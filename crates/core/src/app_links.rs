@@ -89,6 +89,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("workshop", "/account/workshop"),
     ("training", "/account/training"),
     ("apis", "/account/apis"),
+    ("waysOut", "/account/ways-out"),
     ("storage", "/account/storage"),
     ("drives", "/account/drives"),
     ("github", "/account/github"),
@@ -118,6 +119,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("locations", "/admin/locations"),
     ("retention", "/admin/retention"),
     ("network", "/admin/network"),
+    ("sharedWaysOut", "/admin/shared-ways-out"),
     ("updates", "/admin/updates"),
 ];
 

@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { followed, inUnits, liveProblem, namedValues, nextReading, withOwn, type LiveReading } from "./live";
+import {
+  followed,
+  inUnits,
+  liveProblem,
+  namedValues,
+  nextReading,
+  repairedBy,
+  withOwn,
+  type LiveReading,
+} from "./live";
 import { readView, viewOf } from "./views";
 
 const ready: LiveReading = { state: "ready", keep: 300, every: 60, asks: "GET /orders", data: {} };
@@ -49,6 +58,9 @@ describe("a view that reads an API", () => {
     expect(liveProblem("timeout")).toBe("timeout");
     expect(liveProblem("something_new")).toBe("refused");
     expect(liveProblem(null)).toBeNull();
+    // An API that refuses the address of the server is reached another way, not with another key.
+    expect(repairedBy("address_refused")).toBe("waysOut");
+    expect(repairedBy("unreachable")).toBeNull();
   });
 
   it("is told apart from a view the answer holds whole", () => {

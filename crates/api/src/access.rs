@@ -147,6 +147,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (Delete, "/mail/accounts", Nothing),
     (Delete, "/calendar/accounts", Nothing),
     (Delete, "/drives/{id}", Nothing),
+    (Delete, "/ways-out", Nothing),
     (Delete, "/oauth/connections", Nothing),
     (Delete, "/chats", Nothing),
     (Delete, "/apis", Nothing),
@@ -158,6 +159,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/mail/accounts", One(C::Connect)),
     (Write, "/calendar/accounts", One(C::Connect)),
     (Write, "/drives", One(C::Connect)),
+    // Those of the instance ask for more: the handlers check it.
+    (Write, "/ways-out", Any(&[C::Connect, C::Server])),
     (Write, "/oauth", One(C::Connect)),
     (Write, "/chats", One(C::Connect)),
     (Write, "/apis", One(C::Connect)),

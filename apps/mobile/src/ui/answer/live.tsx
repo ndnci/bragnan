@@ -5,6 +5,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
 import { useFormatter, useTranslations } from "use-intl";
 import {
   EVERY_CHOICES,
@@ -225,10 +226,14 @@ function Repair({ problem, say }: { problem: LiveProblem; say: string }) {
   const t = useTranslations("views.live");
   const { ask, asking } = useAnswer();
   const { session } = useApp();
+  const router = useRouter();
   const by = repairedBy(problem);
   if (!by) return null;
   if (by === "assistant")
     return <Button kind="plain" small label={t("fix")} disabled={asking} onPress={() => ask(say)} />;
+  // This one has its screen here.
+  if (by === "waysOut")
+    return <Button kind="plain" small label={t(by)} onPress={() => router.push("/ways-out")} />;
   const site = session?.instance.url.replace(/\/$/, "");
   return site ? (
     <Button

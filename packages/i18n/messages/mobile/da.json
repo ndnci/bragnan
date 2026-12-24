@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# dag} other {# dage}}",
       "apis": "Åbn mine API'er",
       "permissions": "Åbn Tilladelser",
+      "waysOut": "Åbn Internetudgange",
       "fix": "Bed Bragnan om at rette det",
       "fixSay": "“{title}” kunne ikke læses fra {api}. Ret det.",
       "fixSaySend": "Knappen “{title}” kunne ikke sende til {api}. Ret det.",
@@ -261,7 +262,9 @@
         "refused": "{api} afviste anmodningen.",
         "too_large": "{api} sendte for meget til at vise det her.",
         "not_json": "{api} svarede med noget, der ikke er data.",
-        "misfit": "Svaret fra {api} passer ikke her."
+        "misfit": "Svaret fra {api} passer ikke her.",
+        "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
+        "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange."
       }
     }
   },

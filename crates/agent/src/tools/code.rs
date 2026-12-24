@@ -18,6 +18,7 @@ use base64::engine::general_purpose::STANDARD;
 use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::{InputFile, Language, Outcome, RunRequest, RunResult};
+use bragnan_ways_out::Tunnels;
 use serde_json::{Value, json};
 
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
@@ -27,17 +28,19 @@ pub const RUN_ONLINE: &str = "run_code_online";
 /// Text of an output file shown to the model, at most.
 const SHOWN_FILE: usize = 16 * 1024;
 
-pub fn all(client: SandboxClient) -> Vec<Arc<dyn Tool>> {
+pub fn all(client: SandboxClient, tunnels: Option<Tunnels>) -> Vec<Arc<dyn Tool>> {
     let mut tools: Vec<Arc<dyn Tool>> = Vec::new();
     if client.internet() {
         tools.push(Arc::new(RunCode {
             client: client.clone(),
             online: true,
+            tunnels,
         }));
     }
     tools.push(Arc::new(RunCode {
         client,
         online: false,
+        tunnels: None,
     }));
     tools
 }
@@ -107,6 +110,7 @@ static RUN_ONLINE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 struct RunCode {
     client: SandboxClient,
     online: bool,
+    tunnels: Option<Tunnels>,
 }
 
 fn request(args: &Value, network: bool) -> Result<RunRequest, ToolError> {
@@ -142,6 +146,7 @@ fn request(args: &Value, network: bool) -> Result<RunRequest, ToolError> {
         timeout_secs,
         network,
         allow: None,
+        out: None,
     })
 }
 
@@ -221,6 +226,7 @@ impl Tool for RunCode {
             let mut req = request(&args, self.online)?;
             if self.online {
                 req.allow = crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?;
+                req.out = crate::ways::of_program(&ctx, self.tunnels.as_ref()).await?;
             }
             let language = req.language;
             let result = tokio::select! {

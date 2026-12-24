@@ -145,6 +145,8 @@ pub struct Live<'a> {
     pub envelope: &'a Envelope,
     /// Addresses on private networks an administrator allowed for APIs.
     pub private: &'a [String],
+    /// The service of the ways out, when the instance has it (ADR-0137).
+    pub tunnels: Option<&'a bragnan_ways_out::Tunnels>,
 }
 
 /// What holds the views: an answer to the person, or the page of an app they installed (ADR-0139).
@@ -197,6 +199,7 @@ fn unsent(why: Unsent) -> Result<Problem, Error> {
             };
             (code.into(), f.message(&host))
         }
+        Unsent::OnTheWay(code, e) => (code.into(), e.told()),
         Unsent::Error(e) => return Err(e),
     })
 }
@@ -237,6 +240,7 @@ impl Live<'_> {
             scope: self.scope,
             envelope: self.envelope,
             private: self.private,
+            tunnels: self.tunnels,
         }
     }
 

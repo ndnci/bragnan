@@ -76,6 +76,8 @@ const ERRORS = [
   "refused",
   "https_required",
   "not_graphql",
+  "way_out",
+  "address_refused",
   "not_openapi",
   "no_operations",
   "no_schema",

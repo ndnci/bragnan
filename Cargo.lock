@@ -514,6 +514,7 @@ dependencies = [
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-views",
+ "bragnan-ways-out",
  "bytes",
  "csv",
  "flate2",
@@ -587,6 +588,7 @@ dependencies = [
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-views",
+ "bragnan-ways-out",
  "ciborium",
  "csv",
  "dotenvy",
@@ -629,6 +631,7 @@ dependencies = [
  "bragnan-db",
  "bragnan-net",
  "bragnan-vault",
+ "bragnan-ways-out",
  "serde",
  "serde-saphyr",
  "serde_json",
@@ -1149,13 +1152,16 @@ dependencies = [
 name = "bragnan-net"
 version = "0.9.1"
 dependencies = [
+ "base64 0.23.1",
  "reqwest",
  "rustls-platform-verifier",
+ "serde",
  "thiserror 2.0.21",
  "tokio",
  "tokio-rustls",
  "tokio-tungstenite",
  "url",
+ "uuid",
 ]
 
 [[package]]
@@ -1394,6 +1400,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-tunnels"
+version = "0.9.1"
+dependencies = [
+ "axum",
+ "base64 0.23.1",
+ "bragnan-core",
+ "bragnan-net",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
 name = "bragnan-vault"
 version = "0.9.1"
 dependencies = [
@@ -1434,6 +1458,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-ways-out"
+version = "0.9.1"
+dependencies = [
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-net",
+ "bragnan-tunnels",
+ "bragnan-vault",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "utoipa",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
 name = "bragnan-worker"
 version = "0.9.1"
 dependencies = [
@@ -1469,6 +1513,7 @@ dependencies = [
  "bragnan-settings",
  "bragnan-tasks",
  "bragnan-vault",
+ "bragnan-ways-out",
  "dotenvy",
  "jiff",
  "reqwest",

@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# gün} other {# gün}}",
       "apis": "API'lerimi aç",
       "permissions": "İzinler'i aç",
+      "waysOut": "İnternet çıkışları'nı aç",
       "fix": "Bragnan'dan düzeltmesini iste",
       "fixSay": "“{title}” okunamadı ({api}). Düzelt.",
       "fixSaySend": "“{title}” düğmesi gönderemedi ({api}). Düzelt.",
@@ -261,7 +262,9 @@
         "refused": "{api} isteği reddetti.",
         "too_large": "{api} burada gösterilemeyecek kadar çok veri gönderdi.",
         "not_json": "{api} veri olmayan bir şeyle cevap verdi.",
-        "misfit": "{api} yanıtı buraya uymuyor."
+        "misfit": "{api} yanıtı buraya uymuyor.",
+        "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
+        "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin."
       }
     }
   },

@@ -361,6 +361,7 @@ jobs:
         with:
           name: demo-results-${{ matrix.half }}
           path: apps/web/demo-e2e/.results
+          include-hidden-files: true
           retention-days: 7
 
   # The story in three parts, each on a runner and an instance of its own (apps/web/e2e/parts.ts).
@@ -442,7 +443,8 @@ jobs:
     timeout-minutes: 60
     strategy:
       matrix:
-        image: [sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, sandbox-workshop, voice]
+        image:
+          [sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, sandbox-workshop, voice, tunnels]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/image-cache

@@ -340,6 +340,8 @@
       "retention": "Limites e retenção",
       "network": "Rede e confiança",
       "localModels": "Modelos locais",
+      "waysOut": "Vias de saída",
+      "sharedWaysOut": "Vias de saída",
       "support": "Suporte"
     },
     "appearance": "Aparência",
@@ -1539,6 +1541,11 @@
       "no_known_column": "Esta tabela não tem nenhuma das colunas que o modelo conhece.",
       "not_set_up": "Este serviço não está configurado neste servidor.",
       "too_few": "Ainda não há o suficiente.",
+      "wireguard_file": "Isto não é um ficheiro WireGuard.",
+      "wireguard_route": "Este ficheiro não permite a passagem de todo o tráfego: os seus “AllowedIPs” devem ser 0.0.0.0/0.",
+      "wireguard_endpoint": "Este ficheiro não indica onde ligar (o seu “Endpoint”).",
+      "way_out": "A via de saída escolhida para as APIs não deixou passar nada. Verifique-a, ou desligue-a, em Vias de saída.",
+      "again": "Escreva-o novamente: o Bragnan não o envia para outro endereço sem si.",
       "nothing_to_keep": "Esta resposta não tem nada para guardar como aplicação: nem definições, nem quantidades, nem API.",
       "api_gone": "Uma API que esta resposta usa já não está ligada. Ligue-a novamente primeiro.",
       "personal_data": "Esta aplicação contém algo pessoal: mande corrigi-la ou diga que a envia como está.",
@@ -2069,6 +2076,7 @@
       "days": "{n, plural, one {# dia} other {# dias}}",
       "apis": "Abrir as minhas APIs",
       "permissions": "Abrir Permissões",
+      "waysOut": "Abrir Vias de saída",
       "fix": "Pedir ao Bragnan para corrigir",
       "fixSay": "Não foi possível ler “{title}” de {api}. Corrige.",
       "fixSaySend": "O botão “{title}” não conseguiu enviar para {api}. Corrige.",
@@ -2098,7 +2106,9 @@
         "refused": "{api} recusou o pedido.",
         "too_large": "{api} enviou demasiados dados para mostrar aqui.",
         "not_json": "{api} respondeu com algo que não são dados.",
-        "misfit": "A resposta de {api} não se adequa aqui."
+        "misfit": "A resposta de {api} não se adequa aqui.",
+        "way_out": "A via de saída escolhida para as APIs não deixou passar nada. Verifique-a, ou desligue-a, em Vias de saída.",
+        "address_refused": "Esta API recusa o endereço do servidor. Uma via de saída pode ajudar: escolha uma para as APIs em Vias de saída."
       }
     }
   },
@@ -6221,6 +6231,8 @@
       "refused": "A API respondeu com um erro.",
       "https_required": "Insira um endereço que comece com https://.",
       "not_graphql": "Este endereço não responde como uma API GraphQL.",
+      "way_out": "A via de saída escolhida para as APIs não deixou passar nada. Verifique-a, ou desligue-a, em Vias de saída.",
+      "address_refused": "Esta API recusa o endereço do servidor. Uma via de saída pode ajudar: escolha uma para as APIs em Vias de saída.",
       "not_openapi": "Este não é um documento OpenAPI (versão 2 ou 3, JSON ou YAML).",
       "no_operations": "Este documento não lista nada que a API possa fazer.",
       "no_schema": "A API não mostra o seu esquema.",
@@ -7999,6 +8011,11 @@
         "name": "Serviço Signal (signal-cli)",
         "what": "Permite que o assistente escreva e responda no Signal, como uma conta do Signal vinculada a um telefone. Depois de executado, configure o Signal em Administração, Serviços conectados e, em seguida, vincule o telefone.",
         "removing": "O assistente para de responder no Signal. As chaves da conta permanecem no disco e voltam se o instalar novamente."
+      },
+      "tunnels": {
+        "name": "Túneis (WireGuard, Tailscale)",
+        "what": "Permite que o assistente chegue a sites por uma ligação de casa ou uma VPN, quando um site recusa o endereço deste servidor. Depois de ativo, cada pessoa configura a sua em O meu Bragnan, Vias de saída.",
+        "removing": "As vias de saída por WireGuard ou Tailscale deixam de funcionar, e o que passa apenas por elas para com elas: nada sai diretamente em vez disso. Voltam se o instalar novamente."
       }
     },
     "memory": {
@@ -8729,6 +8746,9 @@
       "admin_autonomy_changed": "Mudou quanto o Bragnan faz sem perguntar",
       "admin_kits_install": "Solicitou a instalação de um kit de ciência",
       "admin_kits_remove": "Desinstalou um kit de ciência",
+      "way_out_added": "Via de saída adicionada",
+      "way_out_changed": "Via de saída alterada",
+      "way_out_removed": "Via de saída removida",
       "app_connection_chosen": "Escolheu a ligação pela qual passa uma aplicação"
     },
     "areas": {
@@ -11316,6 +11336,165 @@
       "money": "O que foi gasto.",
       "private": "Pedidos privados.",
       "outside": "Robôs, modelos treinados e oficinas."
+    }
+  },
+  "waysOut": {
+    "title": "Vias de saída",
+    "intro": "Alguns sites recusam tudo o que vem de um servidor. Com uma via de saída, veem outro endereço: o da sua casa, por exemplo.",
+    "sharedTitle": "Vias de saída para todos",
+    "sharedIntro": "Servem todos os membros desta instância. A de um membro é usada antes destas.",
+    "fromInstance": "Da sua instância",
+    "fromInstanceIntro": "Um administrador configurou-as para todos. As suas são usadas primeiro.",
+    "add": "Adicionar uma via de saída",
+    "empty": "Ainda sem via de saída: todos os sites veem o endereço do servidor.",
+    "start": "O melhor endereço é o da sua casa, e é gratuito",
+    "startHint": "Os sites esperam visitantes que estão em casa. Recusam muitas vezes os servidores, e também os serviços VPN.",
+    "others": "Ver as outras opções",
+    "order": "Para cada uso, é usada a primeira que estiver ligada.",
+    "free": "Gratuito",
+    "freeInfo": "Não custa nada.",
+    "limits": "Gratuito, com limites",
+    "limitsInfo": "Um plano gratuito com tráfego ou escolha limitados.",
+    "paid": "Pago",
+    "paidInfo": "Requer uma subscrição com este serviço.",
+    "own": "A sua própria ligação",
+    "vpns": "Serviços VPN e proxy",
+    "needsTunnels": "Requer a parte “Túneis” do servidor, que não está instalada.",
+    "tunnelsMissing": "Tailscale e WireGuard precisam da parte “Túneis” do servidor, que não está instalada.",
+    "tunnelsAsk": "Um administrador pode instalá-la.",
+    "tunnelsInstall": "Instalar",
+    "service": "Sair por",
+    "chooseService": "Escolher um serviço",
+    "services": {
+      "home_tailscale": {
+        "name": "A minha casa, com Tailscale",
+        "about": "Um computador, uma Apple TV ou uma pequena caixa que fica ligada em casa. Nada a mudar no seu router.",
+        "one": "Instale o Tailscale num dispositivo que fique ligado em casa e inicie sessão.",
+        "two": "Na aplicação desse dispositivo, abra “Exit node” e escolha “Run as exit node”.",
+        "three": "No site do Tailscale, abra “Machines”, depois as definições desse dispositivo, e autorize-o como exit node.",
+        "four": "Ainda no mesmo site, em “Settings” e depois “Keys”, gere uma chave de autenticação e cole-a aqui."
+      },
+      "home_router": {
+        "name": "A minha casa, com o meu router",
+        "about": "O seu router fornece-lhe um ficheiro, e mais nada precisa de ficar ligado. Deve ter um servidor WireGuard.",
+        "one": "Nas definições do seu router, abra o servidor VPN e ative o WireGuard.",
+        "two": "Adicione um dispositivo para o Bragnan: não reutilize o ficheiro do seu telemóvel.",
+        "three": "Transfira o ficheiro e escolha-o aqui."
+      },
+      "home_pi": {
+        "name": "A minha casa, com um Raspberry Pi",
+        "about": "Para routers sem servidor VPN: o PiVPN fornece um ficheiro WireGuard.",
+        "one": "Instale o PiVPN no Raspberry Pi e escolha WireGuard.",
+        "two": "No seu router, encaminhe a porta que o PiVPN fornece para o Raspberry Pi.",
+        "three": "Adicione um cliente para o Bragnan com “pivpn add” e escolha o ficheiro aqui."
+      },
+      "own_proxy": {
+        "name": "O meu próprio proxy",
+        "about": "Um proxy HTTP ou SOCKS5 que já possui, num endereço público."
+      },
+      "other_vpn": {
+        "name": "Outra VPN",
+        "about": "Qualquer serviço que forneça um ficheiro WireGuard."
+      }
+    },
+    "vpnFile": "Na sua conta desse serviço, crie um ficheiro de configuração WireGuard, para um router ou para Linux, e escolha-o aqui.",
+    "vpnLogin": "Na sua conta desse serviço, procure o endereço e as credenciais do proxy. Muitas vezes não são as da sua conta.",
+    "vpnWarning": "Os sites rigorosos recusam muitas vezes também os endereços dos serviços VPN. O da sua casa funciona mais vezes, e é gratuito.",
+    "guide": "Ler o guia deles",
+    "guideOf": "Guia para {name}",
+    "label": "Nome",
+    "labelHint": "Se ficar em branco, o nome do serviço.",
+    "kind": "Tipo de proxy",
+    "host": "Endereço",
+    "hostHint": "Pode colar um endereço completo, com a porta e as credenciais.",
+    "port": "Porta",
+    "username": "Nome de utilizador (opcional)",
+    "password": "Palavra-passe (opcional)",
+    "file": "Ficheiro WireGuard",
+    "fileHint": "Cole o texto ou escolha o ficheiro. É guardado encriptado, e ninguém o pode voltar a ler aqui.",
+    "fileChoose": "Escolher o ficheiro",
+    "key": "Chave de autenticação do Tailscale",
+    "keyHint": "É guardada encriptada. O Tailscale termina a sessão dos dispositivos após 180 dias: para o evitar, desligue a expiração da chave do dispositivo do Bragnan em “Machines”.",
+    "kept": "Guardado. Preencha este campo para o substituir.",
+    "device": "Dispositivo por onde sair",
+    "deviceHint": "Os dispositivos da sua rede Tailscale que deixam outros sair por eles.",
+    "deviceOff": "Desligado",
+    "deviceNone": "Nenhum dispositivo deixa ainda outros saírem por ele. Verifique os passos 2 e 3 no dispositivo em casa e tente novamente.",
+    "deviceUse": "Sair por este",
+    "uses": "O que passa por ela",
+    "use": {
+      "pages": "A leitura de páginas",
+      "browser": "O navegador",
+      "apis": "As APIs ligadas",
+      "code": "Os programas"
+    },
+    "useHint": {
+      "pages": "Páginas e documentos que o seu assistente lê.",
+      "browser": "Quando o seu assistente abre um site e clica nele.",
+      "apis": "Os serviços ligados em “APIs”.",
+      "code": "Os programas da sandbox que podem aceder à internet."
+    },
+    "rule": "Quando",
+    "rules": {
+      "refused": "Quando um site recusa o servidor",
+      "sites": "Apenas para alguns sites",
+      "always": "Sempre"
+    },
+    "ruleHint": {
+      "refused": "O servidor tenta primeiro. Se o endereço dele for recusado, a via de saída é tentada uma vez. Nada fica mais lento.",
+      "sites": "Estes sites veem sempre a via de saída, os outros veem o servidor.",
+      "always": "Todos os sites veem a via de saída. As páginas chegam à velocidade dela."
+    },
+    "codeRefused": "Um programa não diz que um site o recusou: com esta opção, os programas saem pelo servidor.",
+    "sites": "Sites",
+    "sitesHint": "Um por linha. O que depende de um site também conta: shop.example.com com example.com.",
+    "sitesShort": "{count, plural, one {Para # site} other {Para # sites}}",
+    "note": "As regras de cada site continuam a aplicar-se, e é o utilizador que responde pelo que passa. Quem gere a via de saída vê que sites são visitados, nunca o que lá escreve.",
+    "saveCheck": "Guardar e verificar",
+    "again": "Verificar novamente",
+    "edit": "Editar",
+    "editOf": "Editar {name}",
+    "check": "Verificar",
+    "checkOf": "Verificar {name}",
+    "remove": "Remover {name}",
+    "removeConfirm": "Remover {name}? Os sites voltarão a ver o endereço do servidor.",
+    "enabled": "Usar {name}",
+    "close": "Concluído",
+    "checking": "A sair por {name}…",
+    "checkingHint": "A primeira vez pode demorar até um minuto.",
+    "found": "Funciona: os sites veem {address}",
+    "foundIn": "Funciona: os sites veem {address} ({country})",
+    "seen": "Os sites veem {address}",
+    "seenIn": "Os sites veem {address} ({country})",
+    "checkedAt": "verificada {date}",
+    "never": "Se deixar de funcionar, nada sai pelo servidor em vez dela: o seu assistente avisa-o.",
+    "status": {
+      "unchecked": "Não verificada",
+      "ok": "Funciona",
+      "same_address": "Não esconde o servidor",
+      "device": "Escolha um dispositivo",
+      "failed": "Não funciona",
+      "off": "Desligada"
+    },
+    "why": {
+      "unchecked": "Verifique-a para saber que endereço os sites veem.",
+      "ok": "Na última verificação, os sites viam o endereço dela.",
+      "same_address": "Os sites ainda veem o endereço do servidor, por isso não é usada. Verifique se o dispositivo em casa, ou o proxy, deixa mesmo passar o tráfego.",
+      "unreachable": "Não responde. Verifique se está ligada, e o endereço.",
+      "login": "Recusa o nome de utilizador, a palavra-passe ou a chave.",
+      "site": "Responde, mas não chega a nenhum site.",
+      "address": "O endereço dela não está na internet pública.",
+      "protocol": "Não responde como um proxy. Tente o outro tipo.",
+      "device": "Escolha o dispositivo em casa por onde sair.",
+      "device_off": "O dispositivo em casa está desligado ou não foi encontrado. Ligue-o e verifique novamente."
+    },
+    "refused": {
+      "title": "{site} recusa o endereço do servidor",
+      "about": "Os sites fazem isto muitas vezes aos servidores. Se vissem o endereço da sua casa, ou o de uma VPN, poderia funcionar.",
+      "setUp": "Configurar uma via de saída",
+      "turnOn": "Usar “{name}” para este site",
+      "turnedOn": "“{name}” passa a ser usada quando um site recusa o servidor. Pergunte novamente.",
+      "retry": "Perguntar novamente"
     }
   },
   "support": {

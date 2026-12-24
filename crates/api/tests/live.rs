@@ -296,6 +296,7 @@ async fn only_what_an_answer_holds_is_asked() {
         },
         envelope: &envelope,
         private: &private,
+        tunnels: None,
     };
     let refused = somebody
         .show(Place::Run(run), "table", &view, Why::Pressed, true)
@@ -328,6 +329,21 @@ async fn only_what_an_answer_holds_is_asked() {
     assert_eq!(
         (v["problem"].as_str(), i.api.calls().len()),
         (Some("not_allowed"), before + 2),
+        "{v}"
+    );
+}
+
+/// The page offers a way out then, never another key (ADR-0137).
+#[tokio::test]
+async fn an_api_that_refuses_the_address_of_the_server_says_so() {
+    let i = Instance::new().await;
+    let mut view = table();
+    view["source"]["path"] = json!("/walled");
+    let run = i.answered("table", &view).await;
+    let (_, v) = i.read(run, "table", &view, "opened", false).await;
+    assert_eq!(
+        (v["state"].as_str(), v["problem"].as_str()),
+        (Some("failed"), Some("address_refused")),
         "{v}"
     );
 }

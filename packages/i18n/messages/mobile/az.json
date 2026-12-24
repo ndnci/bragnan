@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# gün} other {# gün}}",
       "apis": "API-lərimi aç",
       "permissions": "İcazələr bölməsini aç",
+      "waysOut": "İnternet çıxışları bölməsini aç",
       "fix": "Bragnan-dan düzəltməsini istə",
       "fixSay": "“{title}” oxuna bilmədi ({api}). Düzəlt.",
       "fixSaySend": "“{title}” düyməsi göndərə bilmədi ({api}). Düzəlt.",
@@ -261,7 +262,9 @@
         "refused": "{api} sorğunu rədd etdi.",
         "too_large": "{api} burada göstərilə biləcəyindən çox məlumat göndərdi.",
         "not_json": "{api} məlumat olmayan bir şeylə cavab verdi.",
-        "misfit": "{api} cavabı bura uyğun gəlmir."
+        "misfit": "{api} cavabı bura uyğun gəlmir.",
+        "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
+        "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin."
       }
     }
   },

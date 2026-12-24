@@ -340,6 +340,8 @@
       "retention": "Sınırlar ve saklama",
       "network": "Ağ ve güven",
       "localModels": "Yerel modeller",
+      "waysOut": "İnternet çıkışları",
+      "sharedWaysOut": "İnternet çıkışları",
       "support": "Destek"
     },
     "appearance": "Görünüm",
@@ -1539,6 +1541,11 @@
       "no_known_column": "Bu tabloda modelin bildiği sütunlardan hiçbiri yok.",
       "not_set_up": "Bu hizmet bu sunucuda kurulmamış.",
       "too_few": "Henüz yeterli değil.",
+      "wireguard_file": "Bu bir WireGuard dosyası değil.",
+      "wireguard_route": "Bu dosya tüm trafiğin geçmesine izin vermiyor: “AllowedIPs” değeri 0.0.0.0/0 olmalıdır.",
+      "wireguard_endpoint": "Bu dosya nereye bağlanacağını belirtmiyor (“Endpoint” alanı).",
+      "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
+      "again": "Tekrar yazın: Bragnan onu siz olmadan başka bir adrese göndermez.",
       "nothing_to_keep": "Bu yanıtta uygulama olarak saklanacak bir şey yok: ayar, miktar veya API içermiyor.",
       "api_gone": "Bu yanıtın kullandığı bir API artık bağlı değil. Önce onu yeniden bağlayın.",
       "personal_data": "Bu uygulama kişisel bir şey içeriyor: düzeltilmesini isteyin veya olduğu gibi gönderdiğinizi söyleyin.",
@@ -2069,6 +2076,7 @@
       "days": "{n, plural, one {# gün} other {# gün}}",
       "apis": "API'lerimi aç",
       "permissions": "İzinler'i aç",
+      "waysOut": "İnternet çıkışları'nı aç",
       "fix": "Bragnan'dan düzeltmesini iste",
       "fixSay": "“{title}” okunamadı ({api}). Düzelt.",
       "fixSaySend": "“{title}” düğmesi gönderemedi ({api}). Düzelt.",
@@ -2098,7 +2106,9 @@
         "refused": "{api} isteği reddetti.",
         "too_large": "{api} burada gösterilemeyecek kadar çok veri gönderdi.",
         "not_json": "{api} veri olmayan bir şeyle cevap verdi.",
-        "misfit": "{api} yanıtı buraya uymuyor."
+        "misfit": "{api} yanıtı buraya uymuyor.",
+        "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
+        "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin."
       }
     }
   },
@@ -6221,6 +6231,8 @@
       "refused": "API bir hata ile yanıt verdi.",
       "https_required": "https:// ile başlayan bir adres girin.",
       "not_graphql": "Bu adres bir GraphQL API gibi yanıt vermiyor.",
+      "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
+      "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin.",
       "not_openapi": "Bu bir OpenAPI belgesi değil (sürüm 2 veya 3, JSON veya YAML).",
       "no_operations": "Bu belge API'nin yapabileceği hiçbir şeyi listelemiyor.",
       "no_schema": "API şemasını göstermiyor.",
@@ -7999,6 +8011,11 @@
         "name": "Signal hizmeti (signal-cli)",
         "what": "Asistanın, bir telefona bağlı Signal hesabı olarak Signal üzerinde yazıp yanıtlamasını sağlar. Çalıştıktan sonra, Yönetim, Bağlı hizmetler bölümünden Signal'i ayarlayın ve ardından telefonu bağlayın.",
         "removing": "Asistan Signal'de yanıtlamayı durdurur. Hesabın anahtarları diskte kalır ve hizmeti yeniden kurarsanız geri gelir."
+      },
+      "tunnels": {
+        "name": "Tüneller (WireGuard, Tailscale)",
+        "what": "Bir site bu sunucunun adresini reddettiğinde, asistanın sitelere bir ev bağlantısı veya VPN üzerinden ulaşmasını sağlar. Çalışmaya başladığında herkes kendininkini Bragnan'ım, İnternet çıkışları bölümünde ayarlar.",
+        "removing": "WireGuard veya Tailscale üzerinden internet çıkışları çalışmaz olur ve yalnızca onlardan geçen her şey de durur: yerine hiçbir şey doğrudan çıkmaz. Yeniden kurarsanız geri gelirler."
       }
     },
     "memory": {
@@ -8729,6 +8746,9 @@
       "admin_autonomy_changed": "Bragnan'ın sormadan ne kadar yaptığı değiştirildi",
       "admin_kits_install": "Bir bilim kitinin kurulmasını istedi",
       "admin_kits_remove": "Bir bilim kitini kaldırdı",
+      "way_out_added": "İnternet çıkışı eklendi",
+      "way_out_changed": "İnternet çıkışı değiştirildi",
+      "way_out_removed": "İnternet çıkışı kaldırıldı",
       "app_connection_chosen": "Bir uygulamanın kullandığı bağlantıyı seçti"
     },
     "areas": {
@@ -11316,6 +11336,165 @@
       "money": "Harcananlar.",
       "private": "Özel istekler.",
       "outside": "Robotlar, eğitilmiş modeller ve atölyeler."
+    }
+  },
+  "waysOut": {
+    "title": "İnternet çıkışları",
+    "intro": "Bazı siteler bir sunucudan gelen her şeyi reddeder. Bir internet çıkışı ile başka bir adres görürler: örneğin evinizin adresi.",
+    "sharedTitle": "Herkes için internet çıkışları",
+    "sharedIntro": "Bu örneğin tüm üyelerine hizmet ederler. Bir üyenin kendi çıkışı bunlardan önce kullanılır.",
+    "fromInstance": "Örneğinizden",
+    "fromInstanceIntro": "Bir yönetici bunları herkes için ayarladı. Sizinkiler önce kullanılır.",
+    "add": "Bir internet çıkışı ekle",
+    "empty": "Henüz internet çıkışı yok: tüm siteler sunucunun adresini görüyor.",
+    "start": "En iyi adres evinizin adresidir ve ücretsizdir",
+    "startHint": "Siteler, evinde olan ziyaretçiler bekler. Sunucuları ve VPN hizmetlerini de sık sık reddederler.",
+    "others": "Diğer seçenekleri gör",
+    "order": "Her kullanım için, açık olan ilki kullanılır.",
+    "free": "Ücretsiz",
+    "freeInfo": "Ücreti yoktur.",
+    "limits": "Ücretsiz, sınırlı",
+    "limitsInfo": "Sınırlı miktarda trafik veya seçenek sunan ücretsiz bir plan.",
+    "paid": "Ücretli",
+    "paidInfo": "Bu hizmette bir abonelik gerektirir.",
+    "own": "Kendi bağlantınız",
+    "vpns": "VPN ve proxy hizmetleri",
+    "needsTunnels": "Sunucunun “Tüneller” bölümünü gerektirir, ancak bu bölüm kurulu değil.",
+    "tunnelsMissing": "Tailscale ve WireGuard, sunucunun “Tüneller” bölümünü gerektirir, ancak bu bölüm kurulu değil.",
+    "tunnelsAsk": "Bir yönetici bunu kurabilir.",
+    "tunnelsInstall": "Kur",
+    "service": "Çıkış yeri",
+    "chooseService": "Bir hizmet seçin",
+    "services": {
+      "home_tailscale": {
+        "name": "Evim, Tailscale ile",
+        "about": "Evde açık kalan bir bilgisayar, Apple TV veya küçük bir kutu. Modeminizde hiçbir şey değiştirmeniz gerekmez.",
+        "one": "Evde sürekli açık kalan bir cihaza Tailscale kurun ve oturum açın.",
+        "two": "O cihazdaki uygulamada “Exit node” seçeneğini açın ve “Run as exit node” seçeneğini seçin.",
+        "three": "Tailscale'in web sitesinde “Machines” bölümünü, ardından o cihazın ayarlarını açın ve exit node olmasına izin verin.",
+        "four": "Yine orada, “Settings” ve ardından “Keys” bölümünde bir auth key oluşturun ve buraya yapıştırın."
+      },
+      "home_router": {
+        "name": "Evim, modemimle",
+        "about": "Modeminiz size bir dosya verir ve başka hiçbir şeyin açık kalması gerekmez. Bir WireGuard sunucusu olmalıdır.",
+        "one": "Modeminizin ayarlarında VPN sunucusunu açın ve WireGuard'ı etkinleştirin.",
+        "two": "Bragnan için bir cihaz ekleyin: telefonunuzun dosyasını yeniden kullanmayın.",
+        "three": "Dosyasını indirin ve buradan seçin."
+      },
+      "home_pi": {
+        "name": "Evim, bir Raspberry Pi ile",
+        "about": "VPN sunucusu olmayan modemler için: PiVPN size bir WireGuard dosyası verir.",
+        "one": "Raspberry Pi'ye PiVPN'i yükleyin ve WireGuard'ı seçin.",
+        "two": "Modeminizde, PiVPN'in size verdiği portu Raspberry Pi'ye yönlendirin.",
+        "three": "“pivpn add” ile Bragnan için bir istemci ekleyin ve dosyasını buradan seçin."
+      },
+      "own_proxy": {
+        "name": "Kendi proxy'im",
+        "about": "Zaten sahip olduğunuz, herkese açık bir adreste bulunan bir HTTP veya SOCKS5 proxy'si."
+      },
+      "other_vpn": {
+        "name": "Başka bir VPN",
+        "about": "WireGuard dosyası veren herhangi bir hizmet."
+      }
+    },
+    "vpnFile": "Hesabınızda, bir yönlendirici veya Linux için bir WireGuard yapılandırma dosyası oluşturun ve buradan seçin.",
+    "vpnLogin": "Hesabınızda, proxy'nin adresini ve giriş bilgilerini arayın. Bunlar genellikle hesabınızın bilgileri değildir.",
+    "vpnWarning": "Katı siteler VPN hizmetlerinin adreslerini de sık sık reddeder. Evinizin adresi daha sık işe yarar ve ücretsizdir.",
+    "guide": "Kılavuzlarını okuyun",
+    "guideOf": "{name} için kılavuz",
+    "label": "Ad",
+    "labelHint": "Boş bırakılırsa, hizmetin adı.",
+    "kind": "Proxy türü",
+    "host": "Adres",
+    "hostHint": "Portu ve giriş bilgileriyle birlikte tam bir adres yapıştırabilirsiniz.",
+    "port": "Port",
+    "username": "Kullanıcı adı (isteğe bağlı)",
+    "password": "Şifre (isteğe bağlı)",
+    "file": "WireGuard dosyası",
+    "fileHint": "Metnini yapıştırın veya dosyayı seçin. Şifreli olarak saklanır ve burada kimse tekrar okuyamaz.",
+    "fileChoose": "Dosyayı seç",
+    "key": "Tailscale auth key",
+    "keyHint": "Şifreli olarak saklanır. Tailscale, 180 gün sonra cihazların oturumunu kapatır: bunu önlemek için “Machines” bölümünde Bragnan'ın cihazı için anahtarın süre sonunu kapatın.",
+    "kept": "Saklandı. Değiştirmek için bunu doldurun.",
+    "device": "Üzerinden çıkılacak cihaz",
+    "deviceHint": "Tailscale ağınızda, başkalarının kendi üzerinden çıkmasına izin veren cihazlar.",
+    "deviceOff": "Kapalı",
+    "deviceNone": "Henüz başkalarının çıkış yapmasına izin veren bir cihaz yok. Evdeki cihazda 2. ve 3. adımları kontrol edin, sonra tekrar deneyin.",
+    "deviceUse": "Bunu kullan",
+    "uses": "İçinden geçenler",
+    "use": {
+      "pages": "Sayfaları okuma",
+      "browser": "Tarayıcı",
+      "apis": "Bağlı API'ler",
+      "code": "Programlar"
+    },
+    "useHint": {
+      "pages": "Asistanınızın okuduğu sayfalar ve belgeler.",
+      "browser": "Asistanınız bir site açtığında ve içinde tıkladığında.",
+      "apis": "“API'ler” bölümünde bağlı olan hizmetler.",
+      "code": "Sandbox'un internete erişebilen programları."
+    },
+    "rule": "Ne zaman",
+    "rules": {
+      "refused": "Bir site sunucuyu reddettiğinde",
+      "sites": "Yalnızca bazı siteler için",
+      "always": "Her zaman"
+    },
+    "ruleHint": {
+      "refused": "Önce sunucu dener. Adresi reddedilirse internet çıkışı bir kez denenir. Hiçbir şey yavaşlamaz.",
+      "sites": "Bu siteler her zaman internet çıkışını görür, diğerleri sunucuyu görür.",
+      "always": "Tüm siteler internet çıkışını görür. Sayfalar onun hızında gelir."
+    },
+    "codeRefused": "Bir program, bir sitenin onu reddettiğini söylemez: bu seçenekle programlar sunucu üzerinden çıkar.",
+    "sites": "Siteler",
+    "sitesHint": "Her satıra bir tane. Bir sitenin altındakiler de sayılır: shop.example.com ile example.com.",
+    "sitesShort": "{count, plural, one {# site için} other {# site için}}",
+    "note": "Her sitenin kendi kuralları geçerli kalır ve buradan geçenlerden siz sorumlusunuz. İnternet çıkışını yöneten kişi hangi sitelerin ziyaret edildiğini görür, orada ne yazdığınızı asla göremez.",
+    "saveCheck": "Kaydet ve kontrol et",
+    "again": "Tekrar kontrol et",
+    "edit": "Düzenle",
+    "editOf": "Düzenle: {name}",
+    "check": "Kontrol et",
+    "checkOf": "Kontrol et: {name}",
+    "remove": "Kaldır: {name}",
+    "removeConfirm": "{name} kaldırılsın mı? Siteler yeniden sunucunun adresini görecek.",
+    "enabled": "Kullan: {name}",
+    "close": "Tamam",
+    "checking": "{name} üzerinden çıkılıyor…",
+    "checkingHint": "İlk sefer bir dakika kadar sürebilir.",
+    "found": "Çalışıyor: siteler {address} adresini görüyor",
+    "foundIn": "Çalışıyor: siteler {address} ({country}) adresini görüyor",
+    "seen": "Siteler {address} adresini görüyor",
+    "seenIn": "Siteler {address} ({country}) adresini görüyor",
+    "checkedAt": "kontrol edildi: {date}",
+    "never": "Çalışmaz olursa yerine sunucu üzerinden hiçbir şey çıkmaz: asistanınız size söyler.",
+    "status": {
+      "unchecked": "Kontrol edilmedi",
+      "ok": "Çalışıyor",
+      "same_address": "Sunucuyu gizlemiyor",
+      "device": "Bir cihaz seçin",
+      "failed": "Çalışmıyor",
+      "off": "Kapalı"
+    },
+    "why": {
+      "unchecked": "Sitelerin hangi adresi gördüğünü öğrenmek için kontrol edin.",
+      "ok": "Son kontrolde siteler onun adresini görüyordu.",
+      "same_address": "Siteler hâlâ sunucunun adresini görüyor, bu yüzden kullanılmıyor. Evdeki cihazın veya proxy'nin trafiği gerçekten geçirdiğini kontrol edin.",
+      "unreachable": "Yanıt yok. Açık olduğunu ve adresini kontrol edin.",
+      "login": "Kullanıcı adını, şifreyi veya anahtarı reddediyor.",
+      "site": "Yanıt veriyor ancak hiçbir siteye ulaşamıyor.",
+      "address": "Adresi genel internette değil.",
+      "protocol": "Bir proxy gibi yanıt vermiyor. Diğer türü deneyin.",
+      "device": "Üzerinden çıkılacak, evdeki cihazı seçin.",
+      "device_off": "Evdeki cihaz kapalı veya bulunamıyor. Açın ve tekrar kontrol edin."
+    },
+    "refused": {
+      "title": "{site} sunucunun adresini reddediyor",
+      "about": "Siteler bunu sunuculara sık sık yapar. Evinizin veya bir VPN'in adresini görselerdi işe yarayabilirdi.",
+      "setUp": "İnternet çıkışı ayarla",
+      "turnOn": "Bu site için “{name}” kullan",
+      "turnedOn": "Bir site sunucuyu reddettiğinde artık “{name}” kullanılıyor. Tekrar sorun.",
+      "retry": "Tekrar sor"
     }
   },
   "support": {

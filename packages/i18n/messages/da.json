@@ -340,6 +340,8 @@
       "retention": "Grænser og opbevaring",
       "network": "Netværk og tillid",
       "localModels": "Lokale modeller",
+      "waysOut": "Internetudgange",
+      "sharedWaysOut": "Internetudgange",
       "support": "Support"
     },
     "appearance": "Udseende",
@@ -1539,6 +1541,11 @@
       "no_known_column": "Denne tabel har ingen af de kolonner, modellen kender.",
       "not_set_up": "Denne tjeneste er ikke opsat på denne server.",
       "too_few": "Der er ikke nok endnu.",
+      "wireguard_file": "Dette er ikke en WireGuard-fil.",
+      "wireguard_route": "Denne fil tillader ikke al trafik igennem: dens “AllowedIPs” skal være 0.0.0.0/0.",
+      "wireguard_endpoint": "Denne fil angiver ikke, hvor der skal forbindes til (dens “Endpoint”).",
+      "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
+      "again": "Skriv det igen: Bragnan sender det ikke til en anden adresse uden dig.",
       "nothing_to_keep": "Dette svar har intet at beholde som en app: ingen indstillinger, ingen mængder og intet API.",
       "api_gone": "Et API, som dette svar bruger, er ikke længere tilsluttet. Tilslut det igen først.",
       "personal_data": "Denne app indeholder noget personligt: få det rettet, eller sig, at du sender den, som den er.",
@@ -2069,6 +2076,7 @@
       "days": "{n, plural, one {# dag} other {# dage}}",
       "apis": "Åbn mine API'er",
       "permissions": "Åbn Tilladelser",
+      "waysOut": "Åbn Internetudgange",
       "fix": "Bed Bragnan om at rette det",
       "fixSay": "“{title}” kunne ikke læses fra {api}. Ret det.",
       "fixSaySend": "Knappen “{title}” kunne ikke sende til {api}. Ret det.",
@@ -2098,7 +2106,9 @@
         "refused": "{api} afviste anmodningen.",
         "too_large": "{api} sendte for meget til at vise det her.",
         "not_json": "{api} svarede med noget, der ikke er data.",
-        "misfit": "Svaret fra {api} passer ikke her."
+        "misfit": "Svaret fra {api} passer ikke her.",
+        "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
+        "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange."
       }
     }
   },
@@ -6221,6 +6231,8 @@
       "refused": "API'en svarede med en fejl.",
       "https_required": "Indtast en adresse, der starter med https://.",
       "not_graphql": "Denne adresse svarer ikke som en GraphQL API.",
+      "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
+      "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange.",
       "not_openapi": "Dette er ikke et OpenAPI-dokument (version 2 eller 3, JSON eller YAML).",
       "no_operations": "Dette dokument viser ikke noget, API'en kan gøre.",
       "no_schema": "API'en viser ikke sit skema.",
@@ -7999,6 +8011,11 @@
         "name": "Signal-tjeneste (signal-cli)",
         "what": "Lader assistenten skrive og svare på Signal, som en Signalkonto knyttet til en telefon. Når den kører, opsættes Signal i Administration, Tilsluttede tjenester, og derefter linkes telefonen.",
         "removing": "Assistenten stopper med at svare på Signal. Kontonøglerne bliver på disken og kommer tilbage, hvis du installerer det igen."
+      },
+      "tunnels": {
+        "name": "Tunneler (WireGuard, Tailscale)",
+        "what": "Lader assistenten nå websteder via en forbindelse derhjemme eller en VPN, når et websted afviser denne servers adresse. Når den kører, opsætter hver person sin egen under Min Bragnan, Internetudgange.",
+        "removing": "Internetudgangene via WireGuard eller Tailscale holder op med at virke, og det, der kun går gennem dem, stopper også: intet går direkte i stedet. De kommer tilbage, hvis du installerer det igen."
       }
     },
     "memory": {
@@ -8729,6 +8746,9 @@
       "admin_autonomy_changed": "Ændrede hvor meget Bragnan gør uden at spørge",
       "admin_kits_install": "Bad om at få installeret et videnskabssæt",
       "admin_kits_remove": "Afinstallerede et videnskabssæt",
+      "way_out_added": "Tilføjede en internetudgang",
+      "way_out_changed": "Ændrede en internetudgang",
+      "way_out_removed": "Fjernede en internetudgang",
       "app_connection_chosen": "Valgte den forbindelse, en app går igennem"
     },
     "areas": {
@@ -11316,6 +11336,165 @@
       "money": "Hvad der blev brugt.",
       "private": "Private anmodninger.",
       "outside": "Robotter, trænede modeller og værksteder."
+    }
+  },
+  "waysOut": {
+    "title": "Internetudgange",
+    "intro": "Nogle websteder afviser alt, der kommer fra en server. Med en anden internetudgang ser de en anden adresse: den hjemme hos dig, for eksempel.",
+    "sharedTitle": "Internetudgange for alle",
+    "sharedIntro": "De er til for alle medlemmer af denne instans. Et medlems egen går forud for disse.",
+    "fromInstance": "Fra din instans",
+    "fromInstanceIntro": "En administrator har opsat disse for alle. Dine egne går først.",
+    "add": "Tilføj en internetudgang",
+    "empty": "Ingen internetudgang endnu: alle websteder ser serverens adresse.",
+    "start": "Den bedste adresse er den hjemme hos dig, og den er gratis",
+    "startHint": "Websteder forventer besøgende, der er hjemme. De afviser ofte servere og også VPN-tjenester.",
+    "others": "Se de andre valgmuligheder",
+    "order": "Til hver brug gælder den første, der er slået til.",
+    "free": "Gratis",
+    "freeInfo": "Koster ikke noget.",
+    "limits": "Gratis med begrænsninger",
+    "limitsInfo": "En gratis plan med begrænset trafik eller begrænset valg.",
+    "paid": "Koster penge",
+    "paidInfo": "Kræver et abonnement hos denne tjeneste.",
+    "own": "Din egen forbindelse",
+    "vpns": "VPN- og proxytjenester",
+    "needsTunnels": "Kræver “Tunneler”-delen af serveren, som ikke er installeret.",
+    "tunnelsMissing": "Tailscale og WireGuard kræver “Tunneler”-delen af serveren, som ikke er installeret.",
+    "tunnelsAsk": "En administrator kan installere den.",
+    "tunnelsInstall": "Installer den",
+    "service": "Ud via",
+    "chooseService": "Vælg en tjeneste",
+    "services": {
+      "home_tailscale": {
+        "name": "Derhjemme, med Tailscale",
+        "about": "En computer, en Apple TV eller en lille boks, der altid er tændt derhjemme. Intet at ændre på din router.",
+        "one": "Installer Tailscale på en enhed, der altid er tændt derhjemme, og log ind.",
+        "two": "I appen på den enhed åbner du “Exit node” og vælger “Run as exit node”.",
+        "three": "På Tailscales hjemmeside åbner du “Machines”, derefter indstillingerne for den enhed, og tillader den som exit node.",
+        "four": "Samme sted, under “Settings” og derefter “Keys”, opretter du en auth key og indsætter den her."
+      },
+      "home_router": {
+        "name": "Derhjemme, med min router",
+        "about": "Din router giver dig en fil, og intet andet behøver at være tændt. Den skal have en WireGuard-server.",
+        "one": "I indstillingerne for din router åbner du VPN-serveren og slår WireGuard til.",
+        "two": "Tilføj en enhed til Bragnan: genbrug ikke filen fra din telefon.",
+        "three": "Download dens fil og vælg den her."
+      },
+      "home_pi": {
+        "name": "Derhjemme, med en Raspberry Pi",
+        "about": "Til routere uden en VPN-server: PiVPN giver dig en WireGuard-fil.",
+        "one": "Installer PiVPN på Raspberry Pi'en og vælg WireGuard.",
+        "two": "På din router videresender du den port, PiVPN giver dig, til Raspberry Pi'en.",
+        "three": "Tilføj en klient til Bragnan med “pivpn add”, og vælg dens fil her."
+      },
+      "own_proxy": {
+        "name": "Min egen proxy",
+        "about": "En HTTP- eller SOCKS5-proxy, du allerede har, på en offentlig adresse."
+      },
+      "other_vpn": {
+        "name": "En anden VPN",
+        "about": "En hvilken som helst tjeneste, der giver en WireGuard-fil."
+      }
+    },
+    "vpnFile": "Opret en WireGuard-konfigurationsfil i din konto der, til en router eller til Linux, og vælg den her.",
+    "vpnLogin": "I din konto der skal du finde proxyens adresse og login. De er ofte ikke de samme som til din konto.",
+    "vpnWarning": "Strenge websteder afviser ofte også VPN-tjenesters adresser. Den hjemme hos dig virker oftere, og den er gratis.",
+    "guide": "Læs deres guide",
+    "guideOf": "Guide til {name}",
+    "label": "Navn",
+    "labelHint": "Hvis det er tomt, bruges tjenestens navn.",
+    "kind": "Type proxy",
+    "host": "Adresse",
+    "hostHint": "Du kan indsætte en hel adresse med port og login.",
+    "port": "Port",
+    "username": "Brugernavn (valgfrit)",
+    "password": "Adgangskode (valgfrit)",
+    "file": "WireGuard-fil",
+    "fileHint": "Indsæt teksten, eller vælg filen. Den opbevares krypteret, og ingen kan læse den her igen.",
+    "fileChoose": "Vælg filen",
+    "key": "Auth key fra Tailscale",
+    "keyHint": "Den opbevares krypteret. Tailscale logger enheder ud efter 180 dage: for at undgå det skal du slå nøglens udløb fra for Bragnans enhed under “Machines”.",
+    "kept": "Gemt. Udfyld dette for at erstatte det.",
+    "device": "Enhed at gå ud via",
+    "deviceHint": "Enhederne i dit Tailscale-netværk, der lader andre gå ud via dem.",
+    "deviceOff": "Slukket",
+    "deviceNone": "Ingen enhed lader andre gå ud via den endnu. Tjek trin 2 og 3 på enheden derhjemme, og prøv igen.",
+    "deviceUse": "Brug denne",
+    "uses": "Hvad der går igennem den",
+    "use": {
+      "pages": "Læsning af sider",
+      "browser": "Browseren",
+      "apis": "Tilsluttede API'er",
+      "code": "Programmer"
+    },
+    "useHint": {
+      "pages": "Sider og dokumenter, din assistent læser.",
+      "browser": "Når din assistent åbner et websted og klikker i det.",
+      "apis": "Tjenesterne tilsluttet under “API'er”.",
+      "code": "Programmer i sandkassen, der må komme på internettet."
+    },
+    "rule": "Hvornår",
+    "rules": {
+      "refused": "Når et websted afviser serveren",
+      "sites": "Kun for nogle websteder",
+      "always": "Altid"
+    },
+    "ruleHint": {
+      "refused": "Serveren prøver først. Hvis dens adresse afvises, prøves internetudgangen én gang. Intet bliver langsommere.",
+      "sites": "Disse websteder ser altid internetudgangen, de andre ser serveren.",
+      "always": "Alle websteder ser internetudgangen. Siderne kommer med dens hastighed."
+    },
+    "codeRefused": "Et program siger ikke, at et websted afviste det: med dette valg går programmer ud via serveren.",
+    "sites": "Websteder",
+    "sitesHint": "Ét pr. linje. Det, der er under et websted, tæller også: shop.example.com med example.com.",
+    "sitesShort": "{count, plural, one {For # websted} other {For # websteder}}",
+    "note": "Hvert websteds egne regler gælder stadig, og du svarer for det, der går igennem. Den, der driver internetudgangen, ser, hvilke websteder der besøges, aldrig hvad du skriver der.",
+    "saveCheck": "Gem og kontrollér",
+    "again": "Kontrollér igen",
+    "edit": "Redigér",
+    "editOf": "Redigér {name}",
+    "check": "Kontrollér",
+    "checkOf": "Kontrollér {name}",
+    "remove": "Fjern {name}",
+    "removeConfirm": "Fjern {name}? Websteder vil igen se serverens adresse.",
+    "enabled": "Brug {name}",
+    "close": "Færdig",
+    "checking": "Går ud via {name}…",
+    "checkingHint": "Første gang kan tage op til et minut.",
+    "found": "Det virker: websteder ser {address}",
+    "foundIn": "Det virker: websteder ser {address} ({country})",
+    "seen": "Websteder ser {address}",
+    "seenIn": "Websteder ser {address} ({country})",
+    "checkedAt": "kontrolleret {date}",
+    "never": "Hvis den holder op med at virke, går intet ud via serveren i stedet: din assistent fortæller dig det.",
+    "status": {
+      "unchecked": "Ikke kontrolleret",
+      "ok": "Virker",
+      "same_address": "Skjuler ikke serveren",
+      "device": "Vælg en enhed",
+      "failed": "Virker ikke",
+      "off": "Slået fra"
+    },
+    "why": {
+      "unchecked": "Kontrollér det for at se, hvilken adresse websteder ser.",
+      "ok": "Ved sidste kontrol så websteder dens adresse.",
+      "same_address": "Websteder ser stadig serverens adresse, så den bruges ikke. Kontrollér, at enheden derhjemme eller proxyen virkelig lader trafikken gå igennem.",
+      "unreachable": "Intet svar. Kontrollér, at den er tændt, og dens adresse.",
+      "login": "Den afviser brugernavnet, adgangskoden eller nøglen.",
+      "site": "Den svarer, men når intet websted.",
+      "address": "Dens adresse er ikke på det offentlige internet.",
+      "protocol": "Den svarer ikke som en proxy gør. Prøv den anden slags.",
+      "device": "Vælg enheden derhjemme at gå ud via.",
+      "device_off": "Enheden derhjemme er slukket eller kan ikke findes. Tænd den og kontrollér igen."
+    },
+    "refused": {
+      "title": "{site} afviser serverens adresse",
+      "about": "Websteder gør ofte dette over for servere. Hvis de så adressen hjemme hos dig, eller en VPN's, kunne det virke.",
+      "setUp": "Opsæt en internetudgang",
+      "turnOn": "Brug “{name}” for dette websted",
+      "turnedOn": "“{name}” bruges nu, når et websted afviser serveren. Spørg igen.",
+      "retry": "Spørg igen"
     }
   },
   "support": {

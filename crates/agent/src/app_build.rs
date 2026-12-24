@@ -172,6 +172,7 @@ async fn run(
             timeout_secs: Some(BUILD_TIMEOUT),
             network: false,
             allow: None,
+            out: None,
         };
         let r = tokio::select! {
             r = sandbox.run(&req) => r?,
@@ -442,6 +443,7 @@ async fn capture(
         env: Default::default(),
         network: false,
         allow: None,
+        out: None,
         browser: true,
     };
     let session = sandbox.open_session(&req).await.map_err(|e| e.message)?;

@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# 天} other {# 天}}",
       "apis": "打开我的 API",
       "permissions": "打开权限",
+      "waysOut": "打开上网出口",
       "fix": "请 Bragnan 修正",
       "fixSay": "无法从 {api} 读取“{title}”。请修正。",
       "fixSaySend": "按钮“{title}”无法发送到 {api}。请修正。",
@@ -261,7 +262,9 @@
         "refused": "{api} 拒绝了请求。",
         "too_large": "{api} 发送的内容过多，无法在此显示。",
         "not_json": "{api} 的响应不是数据格式。",
-        "misfit": "{api} 的响应与此处的预期不符。"
+        "misfit": "{api} 的响应与此处的预期不符。",
+        "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
+        "address_refused": "此 API 拒绝服务器的地址。换一个出口可能有用：请在“上网出口”中为 API 选择一个。"
       }
     }
   },

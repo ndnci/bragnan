@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# dag} other {# dagar}}",
       "apis": "Öppna mina API:er",
       "permissions": "Öppna Behörigheter",
+      "waysOut": "Öppna Internetutgångar",
       "fix": "Be Bragnan korrigera det",
       "fixSay": "“{title}” kunde inte läsas från {api}. Korrigera det.",
       "fixSaySend": "Knappen “{title}” kunde inte skicka till {api}. Korrigera det.",
@@ -261,7 +262,9 @@
         "refused": "{api} avvisade begäran.",
         "too_large": "{api} skickade för mycket för att visas här.",
         "not_json": "{api} svarade med något som inte är data.",
-        "misfit": "Svaret från {api} passar inte här."
+        "misfit": "Svaret från {api} passar inte här.",
+        "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
+        "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar."
       }
     }
   },

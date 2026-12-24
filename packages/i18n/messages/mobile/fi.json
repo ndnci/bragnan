@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# päivä} other {# päivää}}",
       "apis": "Avaa omat API:t",
       "permissions": "Avaa Käyttöoikeudet",
+      "waysOut": "Avaa Internet-reitit",
       "fix": "Pyydä Bragnania korjaamaan se",
       "fixSay": "Kohdetta “{title}” ei voitu lukea palvelusta {api}. Korjaa se.",
       "fixSaySend": "Painiketta “{title}” ei voitu lähettää kohteeseen {api}. Korjaa se.",
@@ -261,7 +262,9 @@
         "refused": "{api} hylkäsi pyynnön.",
         "too_large": "{api} lähetti liikaa tässä näytettäväksi.",
         "not_json": "{api} vastasi jollakin, joka ei ole dataa.",
-        "misfit": "Palvelun {api} vastaus ei sovi tähän."
+        "misfit": "Palvelun {api} vastaus ei sovi tähän.",
+        "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
+        "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit."
       }
     }
   },

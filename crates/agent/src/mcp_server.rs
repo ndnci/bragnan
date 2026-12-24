@@ -154,7 +154,7 @@ pub async fn call(
             ToolResultRecord {
                 content: e.told(),
                 is_error: true,
-                subject: None,
+                subject: e.into_subject(),
             },
         ),
         Err(_) if def.effect == Effect::Read => (

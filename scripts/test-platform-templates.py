@@ -57,7 +57,7 @@ NAMES = {
 }
 SERVER, WEB, VOICE = (f"{name}:{TAG}" for name in NAMES.values())
 # The optional services of the Compose templates: the profile that starts each one.
-OPTIONAL = {"antivirus": "clamav", "voice": "voice", "models": "models", "sandbox": "sandbox"}
+OPTIONAL = {"antivirus": "clamav", "voice": "voice", "models": "models", "sandbox": "sandbox", "tunnels": "tunnels"}
 # Services that run once and stop.
 ONE_SHOT = {"init"}
 OPENSHIP_SCHEMA = "https://openship.io/app.schema.json"
@@ -369,7 +369,7 @@ def config(project, work, env):
 def check_variables(name, project, work, env):
     """The two variables Bragnan sets through the platform do what they say."""
     base = set(config(project, work, env))
-    for profiles in ("antivirus", "voice", "models", "sandbox", "antivirus,voice,models,sandbox"):
+    for profiles in ("antivirus", "voice", "models", "sandbox", "tunnels", "antivirus,voice,models,sandbox,tunnels"):
         services = config(project, work, {**env, "COMPOSE_PROFILES": profiles, "BRAGNAN_VERSION": "9.8.7"})
         if set(services) - base != {OPTIONAL[p] for p in profiles.split(",")}:
             fail(f"{name}: COMPOSE_PROFILES={profiles} starts {sorted(set(services) - base)}")

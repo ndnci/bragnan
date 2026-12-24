@@ -16,16 +16,20 @@ use std::time::Duration;
 
 use bragnan_apis::connect::{self, Request};
 use bragnan_apis::graphql::{self, Does};
-use bragnan_apis::http::{Answer, Failure};
+use bragnan_apis::http::{Answer, Failure, Key, Net};
 use bragnan_apis::services::{self, ListedOperation};
 use bragnan_apis::store::{self, Connection, Proposal, Update};
 use bragnan_apis::{Auth, Custom, Kind, Setup, Target};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
+use bragnan_net::Policy;
 use bragnan_net::reqwest::Method;
 use bragnan_providers::BoxFuture;
 use bragnan_vault::Envelope;
+use bragnan_ways_out::{Picked, Tunnels, Use};
 use serde_json::{Value, json};
+
+use crate::ways;
 
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
@@ -47,17 +51,19 @@ const MAX_BODY: usize = 1024 * 1024;
 /// The private addresses an administrator allowed for APIs.
 type Private = Arc<Vec<String>>;
 
-pub fn all(private: Private) -> Vec<Arc<dyn Tool>> {
+pub fn all(private: Private, tunnels: Option<Tunnels>) -> Vec<Arc<dyn Tool>> {
     vec![
         Arc::new(ListTool(private.clone())),
         Arc::new(SearchTool),
         Arc::new(CallTool {
             private: private.clone(),
             writes: false,
+            tunnels: tunnels.clone(),
         }),
         Arc::new(CallTool {
             private: private.clone(),
             writes: true,
+            tunnels,
         }),
         Arc::new(ConnectTool(private.clone())),
         Arc::new(UpdateTool(private)),
@@ -321,6 +327,7 @@ impl Tool for SearchTool {
 struct CallTool {
     private: Private,
     writes: bool,
+    tunnels: Option<Tunnels>,
 }
 
 fn call_parameters(methods: &[&str]) -> Value {
@@ -414,6 +421,9 @@ pub(crate) enum Unsent {
     NotReady(&'static str, String),
     /// The API did not answer, with its host.
     Unanswered(Failure, String),
+    /// Something between this server and the API (ADR-0137): a way out that let nothing through, or an API
+    /// that refuses the address it is called from. A stable code, and the same for the assistant.
+    OnTheWay(&'static str, ToolError),
     Error(Error),
 }
 
@@ -429,6 +439,7 @@ impl From<Unsent> for ToolError {
             Unsent::Invalid(m) | Unsent::Unanswered(Failure::Invalid(m), _) => ToolError::Invalid(m),
             Unsent::NotReady(_, m) => ToolError::Failed(m),
             Unsent::Unanswered(f, host) => ToolError::Failed(f.message(&host)),
+            Unsent::OnTheWay(_, e) => e,
             Unsent::Error(e) => e.into(),
         }
     }
@@ -441,6 +452,7 @@ pub(crate) struct Caller<'a> {
     pub scope: Scope,
     pub envelope: &'a Envelope,
     pub private: &'a [String],
+    pub tunnels: Option<&'a Tunnels>,
 }
 
 impl Caller<'_> {
@@ -449,18 +461,16 @@ impl Caller<'_> {
             return Err(Unsent::NotReady(code, why));
         }
         match c.setup.as_ref().map(|s| &s.0) {
-            Some(s) => s.target(self.private).map_err(|e| match explain(e) {
-                ToolError::Invalid(m) | ToolError::Failed(m) => Unsent::Invalid(m),
-            }),
+            Some(s) => s
+                .target(self.private)
+                .map_err(|e| Unsent::Invalid(explain(e).told())),
             None => Err(Unsent::NotReady("waiting", "This API is not ready.".into())),
         }
     }
 
     /// Whether a call only reads.
     pub fn reads(&self, target: &Target, args: &Value) -> Result<bool, Unsent> {
-        reads(target, args).map_err(|e| match e {
-            ToolError::Invalid(m) | ToolError::Failed(m) => Unsent::Invalid(m),
-        })
+        reads(target, args).map_err(|e| Unsent::Invalid(e.told()))
     }
 
     /// Sends `args` (`method`, `path`, `query`, `body`, `headers`, or `graphql` and `variables`).
@@ -492,9 +502,87 @@ impl Caller<'_> {
             (_, m) => Method::from_bytes(m.unwrap_or("GET").as_bytes())
                 .map_err(|_| Unsent::Invalid("unsupported method".into()))?,
         };
-        // Opened last, just before the call, and never out of it.
-        let key = match (&target.auth, c.secret_id) {
-            (Auth::None, _) => None,
+        let request = Request {
+            method: Some(method),
+            path: text(args, "path").unwrap_or_default(),
+            query: args.get("query"),
+            headers,
+            body,
+            max: MAX_ANSWER,
+        };
+        let answer = self.by_the_way_out(c, target, request).await?;
+        if let Err(e) = store::record_use(self.db, self.scope, c.id, answer.status).await {
+            tracing::warn!(error = %e.message, "could not record the use of an API connection");
+        }
+        Ok(answer)
+    }
+
+    /// The call, by the way out the person chose for APIs. When the API refuses the address it is called
+    /// from, once more by the one kept for that.
+    async fn by_the_way_out(
+        &self,
+        c: &Connection,
+        target: &Target,
+        request: Request<'_>,
+    ) -> Result<Answer, Unsent> {
+        // An address of the person's own network is always reached directly.
+        let public = matches!(
+            bragnan_apis::endpoint(&target.base_url, self.private),
+            Ok((_, Policy::PublicOnly))
+        );
+        let host = target.host();
+        let picked = if public {
+            ways::of_person(self.db, self.scope, self.envelope, Use::Apis)
+                .await?
+                .filter(|p| p.sites.hold(&host))
+        } else {
+            None
+        };
+        let open = async |p: &Picked| {
+            ways::open(p, self.tunnels)
+                .await
+                .map_err(|e| Unsent::OnTheWay("way_out", e))
+        };
+        let (mut by, mut spare) = match picked {
+            Some(p) if p.only_when_refused => (None, Some(p)),
+            Some(p) => (Some(open(&p).await?), None),
+            None => (None, None),
+        };
+        loop {
+            let key = self.key(c, &target.auth).await?;
+            let net = Net {
+                private: self.private,
+                out: by.as_ref().map(|t| &t.out),
+            };
+            let answer = connect::request(target, key, c.secret_id, request.clone(), net)
+                .await
+                .map_err(|f| match (f, &by) {
+                    (Failure::WayOut(why), Some(t)) => {
+                        Unsent::OnTheWay("way_out", ways::broken(&t.label, why))
+                    }
+                    (f, _) => Unsent::Unanswered(f, host.clone()),
+                })?;
+            let Some(refusal) = answer.refused else {
+                return Ok(answer);
+            };
+            // The API never read the call: it is sent once more, by the way out kept for this.
+            match spare.take() {
+                Some(p) => by = Some(open(&p).await?),
+                None => {
+                    let tried = by.as_ref().map(|t| t.label.as_str());
+                    return Err(Unsent::OnTheWay(
+                        "address_refused",
+                        ways::refused(refusal, tried, &host),
+                    ));
+                }
+            }
+        }
+    }
+
+    /// Opened last, just before the call, and never out of it.
+    async fn key(&self, c: &Connection, auth: &Auth) -> Result<Option<Key>, Unsent> {
+        let id = match (auth, c.secret_id) {
+            (Auth::None, _) => return Ok(None),
             (_, None) => {
                 return Err(Unsent::NotReady(
                     "no_key",
@@ -504,46 +592,30 @@ impl Caller<'_> {
                     ),
                 ));
             }
-            (auth, Some(id)) => {
-                let mut tx = self.db.scoped(self.scope).await?;
-                let reason = format!("api:{}", c.slug);
-                let key = store::key(
-                    &mut tx,
-                    self.envelope,
-                    self.scope,
-                    id,
-                    auth.needs_login(),
-                    &reason,
-                )
-                .await;
-                tx.commit().await.map_err(db_err)?;
-                Some(key.map_err(|_| {
-                    Unsent::NotReady(
-                        "no_key",
-                        format!(
-                            "The saved key of {} cannot be used any more. The person has to choose another \
-                             in My Bragnan → APIs.",
-                            c.name
-                        ),
-                    )
-                })?)
-            }
+            (_, Some(id)) => id,
         };
-        let request = Request {
-            method: Some(method),
-            path: text(args, "path").unwrap_or_default(),
-            query: args.get("query"),
-            headers,
-            body,
-            max: MAX_ANSWER,
-        };
-        let answer = connect::request(target, key, c.secret_id, request, self.private)
-            .await
-            .map_err(|f| Unsent::Unanswered(f, target.host()))?;
-        if let Err(e) = store::record_use(self.db, self.scope, c.id, answer.status).await {
-            tracing::warn!(error = %e.message, "could not record the use of an API connection");
-        }
-        Ok(answer)
+        let mut tx = self.db.scoped(self.scope).await?;
+        let reason = format!("api:{}", c.slug);
+        let key = store::key(
+            &mut tx,
+            self.envelope,
+            self.scope,
+            id,
+            auth.needs_login(),
+            &reason,
+        )
+        .await;
+        tx.commit().await.map_err(db_err)?;
+        key.map(Some).map_err(|_| {
+            Unsent::NotReady(
+                "no_key",
+                format!(
+                    "The saved key of {} cannot be used any more. The person has to choose another in My \
+                     Bragnan → APIs.",
+                    c.name
+                ),
+            )
+        })
     }
 }
 
@@ -555,6 +627,7 @@ impl CallTool {
             scope: ctx.scope,
             envelope: &ctx.envelope,
             private: &self.private,
+            tunnels: self.tunnels.as_ref(),
         };
         let target = caller.target(&c)?;
         let reads = caller.reads(&target, args)?;

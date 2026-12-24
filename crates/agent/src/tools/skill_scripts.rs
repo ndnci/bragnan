@@ -158,6 +158,7 @@ pub fn script_request(
         timeout_secs: timeout_secs.map(|t| t.min(bragnan_sandbox::MAX_TIMEOUT)),
         network: false,
         allow: None,
+        out: None,
     })
 }
 

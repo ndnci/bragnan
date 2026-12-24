@@ -145,6 +145,7 @@ fn live<'a>(state: &'a AppState, ctx: &AuthContext) -> Live<'a> {
         scope: ctx.scope(),
         envelope: &state.envelope,
         private: &state.cfg.api_private,
+        tunnels: state.tunnels.as_ref(),
     }
 }
 

@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# día} other {# días}}",
       "apis": "Abrir mis APIs",
       "permissions": "Abrir Permisos",
+      "waysOut": "Abrir Vías de salida",
       "fix": "Pedir a Bragnan que lo corrija",
       "fixSay": "No se pudo leer “{title}” de {api}. Corrígelo.",
       "fixSaySend": "El botón “{title}” no pudo enviar a {api}. Corrígelo.",
@@ -261,7 +262,9 @@
         "refused": "{api} rechazó la solicitud.",
         "too_large": "{api} envió demasiado para mostrarlo aquí.",
         "not_json": "{api} respondió con algo que no contiene datos.",
-        "misfit": "La respuesta de {api} no encaja aquí."
+        "misfit": "La respuesta de {api} no encaja aquí.",
+        "way_out": "La vía de salida elegida para las API no dejó pasar nada. Revísala, o desactívala, en Vías de salida.",
+        "address_refused": "Esta API rechaza la dirección del servidor. Una vía de salida puede ayudar: elige una para las APIs en Vías de salida."
       }
     }
   },

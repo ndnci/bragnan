@@ -31,6 +31,7 @@ interface Web {
   demo: Texts;
   errors: { demo: string; fields: Record<string, string> };
   memberBackups: Texts;
+  waysOut: Texts;
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
   settings: { tabs: { permissions: string; notifications: string } };
@@ -135,6 +136,21 @@ function shared() {
               steps: only(
                 web.agentImports.steps,
                 "title titleFailed names checkHint nothing of stoppedHere closable failed progress",
+              ),
+            },
+            waysOut: {
+              // The empty screen, the notes for administrators and the marks explained by a pointer are the web's.
+              ...Object.fromEntries(
+                Object.entries(web.waysOut).filter(
+                  ([key]) =>
+                    !/^(shared.*|empty|others|.*Info|own|vpns|tunnelsInstall|guideOf|editOf|checkOf|again)$/.test(
+                      key,
+                    ),
+                ),
+              ),
+              fields: only(
+                web.errors.fields,
+                "required invalid length too_many wireguard_file wireguard_route wireguard_endpoint again",
               ),
             },
             guide: {

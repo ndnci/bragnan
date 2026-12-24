@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# day} other {# days}}",
       "apis": "Open my APIs",
       "permissions": "Open Permissions",
+      "waysOut": "Open Ways out",
       "fix": "Ask Bragnan to correct it",
       "fixSay": "“{title}” could not be read from {api}. Correct it.",
       "fixSaySend": "The button “{title}” could not send to {api}. Correct it.",
@@ -261,7 +262,9 @@
         "refused": "{api} refused the request.",
         "too_large": "{api} sent too much to show here.",
         "not_json": "{api} answered with something that is not data.",
-        "misfit": "What {api} answered does not fit here."
+        "misfit": "What {api} answered does not fit here.",
+        "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
+        "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out."
       }
     }
   },

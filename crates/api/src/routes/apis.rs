@@ -10,7 +10,7 @@ use axum::{
     http::StatusCode,
 };
 use bragnan_apis::connect::{self, Checked, Found};
-use bragnan_apis::http::Key;
+use bragnan_apis::http::{Key, Net};
 use bragnan_apis::services::{self, Asks, ListedOperation};
 use bragnan_apis::store::{self, Connection, New, Update};
 use bragnan_apis::{Auth, Custom, Kind, Operation, Setup, Target};
@@ -400,10 +400,83 @@ impl Chosen<'_> {
     }
 }
 
+/// The way out of the calls to APIs (ADR-0137), as the person chose it: a check that went directly would say
+/// that a connection does not work when the assistant's calls do, or the other way round.
+struct Way {
+    /// Taken from the start; the reason when it does not open.
+    out: Option<Result<bragnan_net::way_out::Out, ()>>,
+    /// Kept for an API that refuses the address of the server.
+    spare: Option<bragnan_ways_out::Picked>,
+}
+
+impl Way {
+    async fn of(state: &AppState, ctx: &AuthContext) -> Result<Self, Error> {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        let picked = bragnan_ways_out::pick(&mut tx, &state.envelope, bragnan_ways_out::Use::Apis).await?;
+        drop(tx);
+        Ok(match picked {
+            Some(p) if p.only_when_refused => Self {
+                out: None,
+                spare: Some(p),
+            },
+            Some(p) => Self {
+                out: Some(p.open(state.tunnels.as_ref()).await.map_err(|_| ())),
+                spare: None,
+            },
+            None => Self {
+                out: None,
+                spare: None,
+            },
+        })
+    }
+
+    fn net<'a>(&'a self, private: &'a [String]) -> Net<'a> {
+        Net {
+            private,
+            out: self.out.as_ref().and_then(|o| o.as_ref().ok()),
+        }
+    }
+
+    /// Whether the API answers and the key works; once more by the other way when it refuses the server.
+    async fn check(
+        &mut self,
+        state: &AppState,
+        ctx: &AuthContext,
+        target: &Target,
+        key: &Chosen<'_>,
+    ) -> Result<Checked, Error> {
+        let private = &state.cfg.api_private;
+        // An address of the person's own network is always reached directly.
+        let public = matches!(
+            bragnan_apis::endpoint(&target.base_url, private),
+            Ok((_, bragnan_net::Policy::PublicOnly))
+        );
+        if public && matches!(self.out, Some(Err(()))) {
+            return Ok(Checked::Failed("way_out"));
+        }
+        let opened = key.open(state, ctx, &target.auth).await?;
+        let first = connect::check(target, opened, None, self.net(private)).await;
+        let Some(spare) = self
+            .spare
+            .take()
+            .filter(|_| first == Checked::Failed("address_refused"))
+        else {
+            return Ok(first);
+        };
+        self.out = Some(spare.open(state.tunnels.as_ref()).await.map_err(|_| ()));
+        if matches!(self.out, Some(Err(()))) {
+            return Ok(Checked::Failed("way_out"));
+        }
+        let opened = key.open(state, ctx, &target.auth).await?;
+        Ok(connect::check(target, opened, None, self.net(private)).await)
+    }
+}
+
 /// The rules a person describes. Without an address, the one its document gives; the document is
 /// returned when it was read.
 async fn described(
     state: &AppState,
+    ctx: &AuthContext,
     input: SetupInput,
 ) -> Result<(Setup, Option<String>, Option<String>), Error> {
     let blank = |v: Option<String>| v.map(|v| v.trim().to_owned()).filter(|v| !v.is_empty());
@@ -430,9 +503,12 @@ async fn described(
         None => {
             let text = match (&document, &openapi_url) {
                 (Some(text), _) => text.clone(),
-                (None, Some(url)) => connect::document(url, private)
-                    .await
-                    .map_err(|code| Error::field("openapi_url", code))?,
+                (None, Some(url)) => {
+                    let out = Way::of(state, ctx).await?;
+                    connect::document(url, out.net(private))
+                        .await
+                        .map_err(|code| Error::field("openapi_url", code))?
+                }
                 (None, None) => return Err(Error::field("base_url", "required")),
             };
             let (doc, text) = connect::parse(text, openapi_url.clone())
@@ -485,8 +561,8 @@ async fn prepare(
         Setup::Custom(c) if c.test_path.is_some() => "test_path",
         _ => address,
     };
-    let opened = key.open(state, ctx, &target.auth).await?;
-    let status = match connect::check(&target, opened, None, private).await {
+    let mut way = Way::of(state, ctx).await?;
+    let status = match way.check(state, ctx, &target, key).await? {
         Checked::Failed(code @ ("unauthorized" | "login_needed" | "empty_key" | "not_a_header")) => {
             let field = if key.typed.is_some() {
                 "key.secret"
@@ -500,7 +576,10 @@ async fn prepare(
         Checked::Failed(code @ ("unreachable" | "timeout")) if matches!(&setup, Setup::Custom(c) if c.kind == Kind::Rest && c.test_path.is_none()) => {
             code
         }
-        Checked::Failed(code @ ("not_allowed" | "unreachable" | "timeout" | "not_graphql")) => {
+        Checked::Failed(
+            code
+            @ ("not_allowed" | "unreachable" | "timeout" | "not_graphql" | "way_out" | "address_refused"),
+        ) => {
             return Err(Error::field(address, code));
         }
         other => other.status(),
@@ -508,7 +587,7 @@ async fn prepare(
     let custom = matches!(setup, Setup::Custom(_));
     let field = document_field(&document);
     let opened = key.open(state, ctx, &target.auth).await?;
-    let mut found = connect::discover(&target, document.as_deref(), opened, None, private).await;
+    let mut found = connect::discover(&target, document.as_deref(), opened, None, way.net(private)).await;
     let mut source = match target.kind {
         Kind::Graphql => "schema",
         Kind::Rest if document.is_some() || target.openapi_url.is_some() => "document",
@@ -661,7 +740,7 @@ pub async fn create(
         typed: body.key.as_ref(),
         secret_id: body.secret_id,
     };
-    let (setup, title, document) = described(&state, body.setup).await?;
+    let (setup, title, document) = described(&state, &ctx, body.setup).await?;
     let prepared = prepare(&state, &ctx, setup, document, &key, &[]).await?;
     let title = title.or_else(|| prepared.found.as_ref().ok().and_then(|f| f.title.clone()));
     let target = prepared.setup.target(&state.cfg.api_private)?;
@@ -724,7 +803,7 @@ pub async fn update(
         limit(&state, &ctx)?;
         let (setup, document) = match body.setup {
             Some(input) => {
-                let (setup, _, document) = described(&state, input).await?;
+                let (setup, _, document) = described(&state, &ctx, input).await?;
                 (setup, document)
             }
             None => (in_use.clone(), None),
@@ -888,16 +967,16 @@ pub async fn check(
     };
     let private = &state.cfg.api_private;
     let target = setup.target(private);
+    let mut way = Way::of(&state, &ctx).await?;
     let key = Chosen {
         typed: None,
         secret_id: current.secret_id,
     };
     let (status, found) = match &target {
         Err(_) => (Checked::Failed("not_allowed"), None),
-        Ok(target) => match key.open(&state, &ctx, &target.auth).await {
+        Ok(target) => match way.check(&state, &ctx, target, &key).await {
             Err(_) => (Checked::Failed("no_key"), None),
-            Ok(opened) => {
-                let status = connect::check(target, opened, None, private).await;
+            Ok(status) => {
                 // A document given as a file, or operations the assistant wrote, are not read again.
                 let again = target.kind == Kind::Graphql
                     || target.openapi_url.is_some()
@@ -905,7 +984,7 @@ pub async fn check(
                 let usable = !matches!(status, Checked::Failed(_));
                 let found = if again && usable {
                     let opened = key.open(&state, &ctx, &target.auth).await?;
-                    Some(connect::discover(target, None, opened, None, private).await)
+                    Some(connect::discover(target, None, opened, None, way.net(private)).await)
                 } else {
                     None
                 };

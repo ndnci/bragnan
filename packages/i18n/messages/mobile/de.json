@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# Tag} other {# Tage}}",
       "apis": "Meine APIs öffnen",
       "permissions": "Berechtigungen öffnen",
+      "waysOut": "Internet-Ausgänge öffnen",
       "fix": "Bragnan bitten, es zu korrigieren",
       "fixSay": "„{title}“ konnte nicht aus {api} gelesen werden. Korrigiere das.",
       "fixSaySend": "Der Button „{title}“ konnte nichts an {api} senden. Korrigiere das.",
@@ -261,7 +262,9 @@
         "refused": "{api} hat die Anfrage abgelehnt.",
         "too_large": "{api} hat zu viel gesendet, um es hier anzuzeigen.",
         "not_json": "{api} hat mit etwas geantwortet, das keine Daten enthält.",
-        "misfit": "Was {api} geantwortet hat, passt nicht hierher."
+        "misfit": "Was {api} geantwortet hat, passt nicht hierher.",
+        "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
+        "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs."
       }
     }
   },

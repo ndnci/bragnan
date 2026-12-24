@@ -78,6 +78,8 @@ export const LIVE_PROBLEMS = [
   "refused",
   "too_large",
   "not_json",
+  "way_out",
+  "address_refused",
   "misfit",
 ] as const;
 export type LiveProblem = (typeof LIVE_PROBLEMS)[number];
@@ -86,7 +88,7 @@ export type LiveProblem = (typeof LIVE_PROBLEMS)[number];
 export const liveProblem = (code: string | null | undefined): LiveProblem | null =>
   code ? (LIVE_PROBLEMS.find((p) => p === code) ?? "refused") : null;
 
-const REPAIRED: Partial<Record<LiveProblem, "apis" | "permissions" | "assistant">> = {
+const REPAIRED: Partial<Record<LiveProblem, "apis" | "permissions" | "waysOut" | "assistant">> = {
   no_connection: "apis",
   waiting: "apis",
   off: "apis",
@@ -94,6 +96,8 @@ const REPAIRED: Partial<Record<LiveProblem, "apis" | "permissions" | "assistant"
   read_only: "apis",
   unauthorized: "apis",
   not_allowed: "permissions",
+  way_out: "waysOut",
+  address_refused: "waysOut",
   invalid: "assistant",
   not_found: "assistant",
   too_large: "assistant",

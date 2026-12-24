@@ -232,6 +232,7 @@
       "days": "{n, plural, one {# dag} other {# dagen}}",
       "apis": "Mijn API’s openen",
       "permissions": "Machtigingen openen",
+      "waysOut": "Internetuitgangen openen",
       "fix": "Bragnan vragen het te corrigeren",
       "fixSay": "“{title}” kon niet worden gelezen van {api}. Corrigeer het.",
       "fixSaySend": "De knop “{title}” kon niet verzenden naar {api}. Corrigeer het.",
@@ -261,7 +262,9 @@
         "refused": "{api} heeft het verzoek geweigerd.",
         "too_large": "{api} stuurde te veel om hier te tonen.",
         "not_json": "{api} antwoordde met iets dat geen gegevens zijn.",
-        "misfit": "Wat {api} antwoordde past hier niet."
+        "misfit": "Wat {api} antwoordde past hier niet.",
+        "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+        "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen."
       }
     }
   },
