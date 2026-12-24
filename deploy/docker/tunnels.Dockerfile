@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Bragnan tunnels (ADR-0137, docs/operations/ways-out.md): keeps the WireGuard and Tailscale tunnels of the
+# Bragnan tunnels (ADR-0137, docs/guide/ways-out.md): keeps the WireGuard and Tailscale tunnels of the
 # ways out open, for the server alone. Everything runs in user space: no root, no capability, no network
 # device, so that it needs nothing from the machine. Every downloaded program is pinned by its digest.
 # Multi-arch (amd64, arm64).
@@ -57,6 +57,7 @@ RUN apt-get update \
 COPY --from=tailscale /usr/local/bin/tailscaled /usr/local/bin/tailscale /usr/local/bin/
 COPY --from=wireproxy /out/wireproxy /usr/local/bin/wireproxy
 COPY --from=build /out/ /usr/local/bin/
+COPY deploy/docker/tunnels/licenses/ /usr/share/doc/bragnan-tunnels/
 ENV BRAGNAN_TUNNELS_BIND=0.0.0.0:8098 \
     BRAGNAN_LOG_FORMAT=json
 USER 10001:10001

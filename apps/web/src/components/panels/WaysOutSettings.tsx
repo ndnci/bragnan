@@ -35,7 +35,7 @@ import { nameOf } from "@/lib/reference";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { needsTunnel, serviceOf, waysOutServices, type WayOutService } from "@bragnan/client/waysOut";
-import { InfoBadge } from "../Explain";
+import { GuideLink, InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { WayOutForm } from "./WayOutForm";
 
@@ -133,6 +133,7 @@ function Ways({ instance }: { instance: boolean }) {
             {mine.length > 1 && <p className="m-0 text-xs text-muted">{t("order")}</p>}
           </>
         )}
+        <GuideLink page="docs/guide/ways-out" />
       </Card>
       {given.length > 0 && (
         <Card id="ways-out-shared" title={t("fromInstance")} intro={t("fromInstanceIntro")}>

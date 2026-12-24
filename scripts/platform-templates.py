@@ -183,7 +183,7 @@ SERVICES = [
         "name": "tunnels",
         "optional": "tunnels",
         "about": (
-            "The WireGuard and Tailscale tunnels of the ways out (docs/operations/ways-out.md), in user "
+            "The WireGuard and Tailscale tunnels of the ways out (docs/guide/ways-out.md), in user "
             "space: no capability, no network device."
         ),
         "spec": {

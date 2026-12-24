@@ -51,6 +51,16 @@ its Conventional Commits.
   understood, and remembers it once you agree. Then it offers what to begin with.
 - **Your own card** in **Memory → People**, first in the list and marked **You**.
 
+### Ways out
+- **Sites that refuse your server can see another address.** Some shops and services turn away everything that comes from a server. Under
+  **My Bragnan → Ways out**, let your assistant go out by your home: with Tailscale, or with the WireGuard file of your internet box or of a
+  Raspberry Pi. It is free. A VPN or a proxy you already have works too.
+- **You choose what goes through it** (the pages it reads, its browser, your connected APIs, its programs) **and when**: always, for some
+  sites, or only when a site refuses.
+- **Bragnan says when it would help.** When a site refuses the address of the server, a card under the answer offers to set one up.
+- It checks which address sites really see, and nothing leaves by the server in place of a way out that fails.
+- Administrators can set one for everyone, and install the **Tunnels** part that Tailscale and WireGuard need.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.

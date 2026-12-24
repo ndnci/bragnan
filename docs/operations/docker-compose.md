@@ -55,7 +55,7 @@ and OpenShip are described in [Platforms](platforms.md).
 4. Start it: `docker compose up -d`. Add `--profile tls` with `BRAGNAN_DOMAIN` set to let Caddy
    obtain a certificate; otherwise put your own reverse proxy in front of `127.0.0.1:3000`.
    Optional services have their own profiles: `sandbox` ([code sandbox](sandbox.md)), `voice`
-   ([voice](voice.md)) and `models` ([models that run on the server](local-models.md)).
+   ([voice](voice.md)), `tunnels` (the WireGuard and Tailscale [ways out](../guide/ways-out.md)) and `models` ([models that run on the server](local-models.md)).
 5. Open the one-time setup link printed by the API: `docker compose logs api | grep setup`.
 
 ## Building the images yourself
