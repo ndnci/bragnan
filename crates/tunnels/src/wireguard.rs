@@ -71,9 +71,11 @@ fn endpoint(v: &str) -> Option<(String, u16)> {
     let port: u16 = port.parse().ok().filter(|p| *p > 0)?;
     let host = host.trim_start_matches('[').trim_end_matches(']');
     let name = host.len() <= 253
-        && host
-            .split('.')
-            .all(|l| !l.is_empty() && l.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_'));
+        && host.split('.').all(|l| {
+            !l.is_empty()
+                && l.bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+        });
     (name || host.parse::<IpAddr>().is_ok()).then(|| (host.to_owned(), port))
 }
 
@@ -131,7 +133,9 @@ pub fn read(text: &str) -> Result<File, FileError> {
     if peers.is_empty() {
         return Err(FileError::File);
     }
-    let private_key = one(&interface, "privatekey").and_then(key).ok_or(FileError::File)?;
+    let private_key = one(&interface, "privatekey")
+        .and_then(key)
+        .ok_or(FileError::File)?;
     let addresses: Vec<String> = all(&interface, "address")
         .flat_map(list)
         .map(|a| network(a).map(|(ip, len)| format!("{ip}/{len}")))
@@ -139,7 +143,9 @@ pub fn read(text: &str) -> Result<File, FileError> {
         .filter(|a: &Vec<String>| !a.is_empty())
         .ok_or(FileError::File)?;
     let peer = peers.iter().find(|p| everywhere(p)).ok_or(FileError::Route)?;
-    let (host, port) = one(peer, "endpoint").and_then(endpoint).ok_or(FileError::Endpoint)?;
+    let (host, port) = one(peer, "endpoint")
+        .and_then(endpoint)
+        .ok_or(FileError::Endpoint)?;
     // A written address is checked at once; a name, each time it is resolved.
     if let Ok(ip) = host.parse::<IpAddr>() {
         bragnan_net::check_ip(ip, bragnan_net::Policy::PublicOnly).map_err(|_| FileError::Endpoint)?;
@@ -176,7 +182,10 @@ impl File {
         }
         s.push_str(&format!("Endpoint = {end}\nAllowedIPs = 0.0.0.0/0, ::/0\n"));
         // Behind a home router or a cloud firewall, a silent tunnel is forgotten.
-        s.push_str(&format!("PersistentKeepalive = {}\n", self.keepalive.unwrap_or(25)));
+        s.push_str(&format!(
+            "PersistentKeepalive = {}\n",
+            self.keepalive.unwrap_or(25)
+        ));
         s.push_str(&format!("\n[http]\nBindAddress = {proxy}\n"));
         Zeroizing::new(s)
     }
@@ -203,9 +212,17 @@ mod tests {
 
     #[test]
     fn a_file_of_a_home_router_is_read_and_written_again() {
-        let f = read(&file("192.168.27.65/32, fd00::2/128", "0.0.0.0/0, 192.168.27.0/27", "home.example.org:51820")).unwrap();
+        let f = read(&file(
+            "192.168.27.65/32, fd00::2/128",
+            "0.0.0.0/0, 192.168.27.0/27",
+            "home.example.org:51820",
+        ))
+        .unwrap();
         assert_eq!((f.host.as_str(), f.port), ("home.example.org", 51820));
-        let out = f.written("9.9.9.9:51820".parse().unwrap(), "127.0.0.1:4000".parse().unwrap());
+        let out = f.written(
+            "9.9.9.9:51820".parse().unwrap(),
+            "127.0.0.1:4000".parse().unwrap(),
+        );
         for line in [
             &format!("PrivateKey = {A}"),
             "Address = 192.168.27.65/32, fd00::2/128",
@@ -221,18 +238,32 @@ mod tests {
     #[test]
     fn the_two_halves_of_the_internet_are_the_internet() {
         assert!(read(&file("10.2.0.2", "0.0.0.0/1, 128.0.0.0/1", "9.9.9.9:443")).is_ok());
-        assert_eq!(error(&file("10.2.0.2", "0.0.0.0/1", "9.9.9.9:443")), FileError::Route);
-        assert_eq!(error(&file("10.2.0.2", "192.168.1.0/24", "9.9.9.9:443")), FileError::Route);
+        assert_eq!(
+            error(&file("10.2.0.2", "0.0.0.0/1", "9.9.9.9:443")),
+            FileError::Route
+        );
+        assert_eq!(
+            error(&file("10.2.0.2", "192.168.1.0/24", "9.9.9.9:443")),
+            FileError::Route
+        );
     }
 
     #[test]
     fn nothing_but_what_a_tunnel_needs_gets_through() {
         // wireproxy would read its environment, or open another door.
-        assert_eq!(error(&file("10.2.0.2", "0.0.0.0/0", "9.9.9.9:443").replace(A, "$HOME")), FileError::File);
-        let more = format!("{}[TCPServerTunnel]\nListenPort = 1\n", file("10.2.0.2", "0.0.0.0/0", "9.9.9.9:443"));
+        assert_eq!(
+            error(&file("10.2.0.2", "0.0.0.0/0", "9.9.9.9:443").replace(A, "$HOME")),
+            FileError::File
+        );
+        let more = format!(
+            "{}[TCPServerTunnel]\nListenPort = 1\n",
+            file("10.2.0.2", "0.0.0.0/0", "9.9.9.9:443")
+        );
         assert_eq!(error(&more), FileError::File);
         let hooks = file("10.2.0.2", "0.0.0.0/0", "9.9.9.9:443").replace("DNS", "PostUp = sh -c id\r\nDNS");
-        let out = read(&hooks).unwrap().written("9.9.9.9:443".parse().unwrap(), "127.0.0.1:1".parse().unwrap());
+        let out = read(&hooks)
+            .unwrap()
+            .written("9.9.9.9:443".parse().unwrap(), "127.0.0.1:1".parse().unwrap());
         assert!(!out.contains("PostUp") && !out.contains("DNS"));
         for bad in ["", "hello", "[Interface]\nPrivateKey = x", "PrivateKey = x"] {
             assert_eq!(error(bad), FileError::File, "{bad}");
@@ -241,8 +272,21 @@ mod tests {
 
     #[test]
     fn the_other_end_is_on_the_internet() {
-        for bad in ["192.168.1.1:51820", "127.0.0.1:1", "169.254.169.254:80", "[::1]:5", "nowhere", "a b:5", "x:0", "$X:5"] {
-            assert_eq!(error(&file("10.2.0.2", "0.0.0.0/0", bad)), FileError::Endpoint, "{bad}");
+        for bad in [
+            "192.168.1.1:51820",
+            "127.0.0.1:1",
+            "169.254.169.254:80",
+            "[::1]:5",
+            "nowhere",
+            "a b:5",
+            "x:0",
+            "$X:5",
+        ] {
+            assert_eq!(
+                error(&file("10.2.0.2", "0.0.0.0/0", bad)),
+                FileError::Endpoint,
+                "{bad}"
+            );
         }
     }
 }

@@ -388,6 +388,8 @@ pub struct Registry {
     sandbox: Option<bragnan_sandbox::client::SandboxClient>,
     /// Where the browsers of requests run, when there is a browser (ADR-0028).
     browsers: Option<bragnan_sandbox::client::SandboxClient>,
+    /// The tunnels of the ways out, when the instance has the service (ADR-0137).
+    tunnels: Option<bragnan_ways_out::Tunnels>,
     /// What the instance does with what is learned (ADR-0095).
     learning: Option<LearningRule>,
     filing: Filing,
@@ -756,6 +758,12 @@ impl Registry {
         self
     }
 
+    /// The service that keeps the tunnels of the ways out open (ADR-0137): given before the tools that go out.
+    pub fn with_tunnels(mut self, tunnels: Option<bragnan_ways_out::Tunnels>) -> Self {
+        self.tunnels = tunnels;
+        self
+    }
+
     /// Adds the tools that search the web and scientific papers and read pages (ADR-0099).
     pub fn with_web(
         mut self,
@@ -767,6 +775,7 @@ impl Registry {
             search: sources.web.clone(),
             documents,
             seen: seen.clone(),
+            tunnels: self.tunnels.clone(),
         };
         for t in web::all(access)
             .into_iter()

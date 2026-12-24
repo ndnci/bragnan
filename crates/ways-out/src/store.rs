@@ -5,6 +5,8 @@ use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
 use bragnan_net::Policy;
 use bragnan_net::way_out::{self, Failure, Out, Sites};
+use bragnan_tunnels::client::{Closed, Tunnels};
+use bragnan_tunnels::wireguard;
 use bragnan_vault::{Envelope, Sealed};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -123,6 +125,21 @@ impl Row {
         String::from_utf8(plain.to_vec())
             .map(|s| Some(Zeroizing::new(s)))
             .map_err(|_| Error::new(ErrorKind::Internal, "the secret of a way out is unreadable"))
+    }
+
+    fn by(&self, env: &Envelope) -> Result<Option<By>, Error> {
+        let tunnel = match Kind::parse(&self.kind) {
+            Some(Kind::Wireguard) => bragnan_tunnels::Kind::Wireguard,
+            Some(Kind::Tailscale) => bragnan_tunnels::Kind::Tailscale,
+            _ => return Ok(self.proxy(env)?.map(By::Proxy)),
+        };
+        Ok(self.secret(env)?.map(|s| {
+            By::Tunnel(bragnan_tunnels::Ask {
+                kind: tunnel,
+                secret: s.to_string(),
+                exit_node: self.text("exit_node"),
+            })
+        }))
     }
 
     /// The proxy itself, for the kinds that are one.
@@ -267,17 +284,15 @@ fn check(n: &New, has_secret: bool) -> Result<Vec<String>, Error> {
         }
         Kind::Wireguard => {
             say("secret", has_secret || !secret.is_empty(), "required");
-            let file = secret.to_ascii_lowercase();
-            let whole = ["[interface]", "privatekey", "[peer]", "publickey", "endpoint"];
-            say(
-                "secret",
-                secret.is_empty() || whole.iter().all(|w| file.contains(w)),
-                "wireguard_file",
-            );
+            if let Some(Err(e)) = (!secret.is_empty()).then(|| wireguard::read(secret)) {
+                say("secret", false, e.as_str());
+            }
         }
         Kind::Tailscale => {
             say("secret", has_secret || !secret.is_empty(), "required");
-            say("exit_node", n.exit_node.is_some(), "required");
+            // An address of their network: the check gives the devices to choose from.
+            let device = n.exit_node.as_deref().map(str::parse::<std::net::Ipv4Addr>);
+            say("exit_node", !matches!(device, Some(Err(_))), "invalid");
         }
     }
     say("uses", !n.uses.is_empty(), "required");
@@ -397,7 +412,8 @@ pub async fn update(
     };
     let sites = check(&n, now.has_secret)?;
     // The password of one proxy is never sent to another one somebody names after it.
-    if now.has_secret && n.secret.is_none() && (n.host != now_host(tx, id).await?) {
+    let before = row(tx, id).await?;
+    if now.has_secret && n.secret.is_none() && (n.host, n.port) != (before.text("host"), before.port()) {
         return Err(Error::field("secret", "again"));
     }
     let done = sqlx::query(
@@ -433,10 +449,6 @@ pub async fn update(
     }
     write(tx, scope, id, "way_out.changed", &n).await?;
     get(tx, id).await
-}
-
-async fn now_host(tx: &mut Tx, id: Uuid) -> Result<Option<String>, Error> {
-    Ok(row(tx, id).await?.text("host"))
 }
 
 pub async fn delete(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
@@ -494,40 +506,70 @@ pub async fn checked(tx: &mut Tx, id: Uuid, seen: &Seen) -> Result<WayOut, Error
     get(tx, id).await
 }
 
-/// The way out a request takes.
-#[derive(Debug, Clone)]
+/// Through what the traffic goes.
+#[derive(Clone)]
+enum By {
+    Proxy(way_out::WayOut),
+    Tunnel(bragnan_tunnels::Ask),
+}
+
+/// The way out a request takes. Nothing is opened before [`Picked::open`].
+#[derive(Clone)]
 pub struct Picked {
     pub id: Uuid,
     pub label: String,
     /// Taken only after a site refused the server's address.
     pub only_when_refused: bool,
-    pub out: Out,
+    pub sites: Sites,
+    by: By,
+}
+
+impl Picked {
+    /// Ready to be used: a tunnel is opened if it is not. Never while a transaction is open: a tunnel takes
+    /// seconds the first time.
+    pub async fn open(&self, tunnels: Option<&Tunnels>) -> Result<Out, Closed> {
+        let way = match (&self.by, tunnels) {
+            (By::Proxy(way), _) => way.clone(),
+            (By::Tunnel(ask), Some(t)) => t.open(self.id, ask).await?,
+            (By::Tunnel(_), None) => return Err(Failure::Unreachable.into()),
+        };
+        Ok(Out::new(way, self.sites.clone()))
+    }
+}
+
+fn picked(r: Row, env: &Envelope) -> Result<Option<Picked>, Error> {
+    let Some(by) = r.by(env)? else { return Ok(None) };
+    Ok(Some(Picked {
+        id: r.id,
+        only_when_refused: r.rule == Rule::Refused.as_str(),
+        sites: if r.rule == Rule::Sites.as_str() {
+            Sites::These(r.sites)
+        } else {
+            Sites::All
+        },
+        label: r.label,
+        by,
+    }))
+}
+
+/// One way out, whatever it is for: to check it.
+pub async fn one(tx: &mut Tx, env: &Envelope, id: Uuid) -> Result<Picked, Error> {
+    let r = row(tx, id).await?;
+    let mut p = picked(r, env)?.ok_or_else(Error::not_found)?;
+    p.sites = Sites::All;
+    Ok(p)
 }
 
 /// The way out of what the caller does: their own first, then the instance's. One that was found to leave the
 /// server's address in sight is not taken: it would promise what it does not do.
 pub async fn pick(tx: &mut Tx, env: &Envelope, what: Use) -> Result<Option<Picked>, Error> {
-    let rows: Vec<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+    let first: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{SELECT} WHERE enabled AND $1 = ANY (uses) AND status <> 'same_address'
-          ORDER BY (user_id IS NULL), created_at"
+          ORDER BY (user_id IS NULL), created_at LIMIT 1"
     )))
     .bind(what.as_str())
-    .fetch_all(&mut **tx)
+    .fetch_optional(&mut **tx)
     .await
     .map_err(db_err)?;
-    for r in rows {
-        let Some(way) = r.proxy(env)? else { continue };
-        let sites = if r.rule == Rule::Sites.as_str() {
-            Sites::These(r.sites)
-        } else {
-            Sites::All
-        };
-        return Ok(Some(Picked {
-            id: r.id,
-            label: r.label,
-            only_when_refused: r.rule == Rule::Refused.as_str(),
-            out: Out::new(way, sites),
-        }));
-    }
-    Ok(None)
+    first.map_or(Ok(None), |r| picked(r, env))
 }

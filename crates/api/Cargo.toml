@@ -92,6 +92,7 @@ bragnan-github = { workspace = true, features = ["testing"] }
 bragnan-providers = { workspace = true, features = ["testing"] }
 bragnan-drives = { workspace = true, features = ["testing"] }
 bragnan-net.workspace = true
+bragnan-ways-out.workspace = true
 reqwest.workspace = true
 wat.workspace = true
 http-body-util = "0.1"

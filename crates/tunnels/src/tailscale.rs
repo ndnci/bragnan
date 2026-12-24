@@ -38,7 +38,12 @@ impl Status {
             .filter_map(|p| {
                 Some(Device {
                     address: first(p)?,
-                    name: p["HostName"].as_str().unwrap_or_default().chars().take(80).collect(),
+                    name: p["HostName"]
+                        .as_str()
+                        .unwrap_or_default()
+                        .chars()
+                        .take(80)
+                        .collect(),
                     system: p["OS"].as_str().unwrap_or_default().chars().take(20).collect(),
                     online: p["Online"].as_bool() == Some(true),
                 })
@@ -47,7 +52,9 @@ impl Status {
         devices.sort_by(|a, b| b.online.cmp(&a.online).then_with(|| a.name.cmp(&b.name)));
         Self {
             state: v["BackendState"].as_str().unwrap_or_default().to_owned(),
-            out_by: (exit["Online"].as_bool() == Some(true)).then(|| first(exit)).flatten(),
+            out_by: (exit["Online"].as_bool() == Some(true))
+                .then(|| first(exit))
+                .flatten(),
             devices,
         }
     }

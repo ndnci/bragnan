@@ -184,7 +184,10 @@ async fn resolved(host: &str, port: u16) -> Option<SocketAddr> {
         .ok()?
         .ok()?
         .collect();
-    if found.iter().any(|a| check_ip(a.ip(), Policy::PublicOnly).is_err()) {
+    if found
+        .iter()
+        .any(|a| check_ip(a.ip(), Policy::PublicOnly).is_err())
+    {
         return None;
     }
     found.iter().find(|a| a.is_ipv4()).or(found.first()).copied()
@@ -291,7 +294,11 @@ impl Service {
             let inner = free_port().await?;
             let path = self.settings.run_dir.join(format!("{id}.conf"));
             private_file(&path, &file.written(end, inner)).await?;
-            let mut program = command(&self.settings.wireproxy).arg("-s").arg("-c").arg(&path).spawn()?;
+            let mut program = command(&self.settings.wireproxy)
+                .arg("-s")
+                .arg("-c")
+                .arg(&path)
+                .spawn()?;
             let ready = answers(inner, &mut program).await;
             // Read once, at the start.
             let _ = tokio::fs::remove_file(&path).await;
@@ -335,7 +342,10 @@ impl Service {
             slot.running = None;
         }
         let dir = self.settings.state_dir.join(id.to_string());
-        let socket = self.settings.run_dir.join(format!("{}.sock", &id.simple().to_string()[20..]));
+        let socket = self
+            .settings
+            .run_dir
+            .join(format!("{}.sock", &id.simple().to_string()[20..]));
         match self.join(id, ask, &dir, &socket).await {
             Ok((program, inner, status)) => {
                 let device = match &ask.exit_node {
@@ -346,7 +356,11 @@ impl Service {
                     },
                 };
                 let Some(device) = device.cloned() else {
-                    let state = if ask.exit_node.is_some() { State::DeviceOff } else { State::Choose };
+                    let state = if ask.exit_node.is_some() {
+                        State::DeviceOff
+                    } else {
+                        State::Choose
+                    };
                     return slot.waits(state, status.devices);
                 };
                 if !self.go_out_by(&socket, &device.address).await {
@@ -438,7 +452,10 @@ impl Service {
         }
         let until = Instant::now() + START;
         while Instant::now() < until {
-            if tailscale::status(socket).await.is_some_and(|s| s.leads_out_by(device)) {
+            if tailscale::status(socket)
+                .await
+                .is_some_and(|s| s.leads_out_by(device))
+            {
                 return true;
             }
             sleep(Duration::from_millis(300)).await;
@@ -507,5 +524,7 @@ async fn count(
     headers: HeaderMap,
 ) -> Result<Json<serde_json::Value>, StatusCode> {
     s.known(&headers)?;
-    Ok(Json(serde_json::json!({ "open": s.count().await, "most": MAX_TUNNELS })))
+    Ok(Json(
+        serde_json::json!({ "open": s.count().await, "most": MAX_TUNNELS }),
+    ))
 }

@@ -58,7 +58,9 @@ async fn start() -> Result<(), String> {
         tailscale: dir("BRAGNAN_TUNNELS_TAILSCALE", "/usr/local/bin/tailscale"),
         login_server: var("BRAGNAN_TUNNELS_LOGIN_SERVER"),
     });
-    let listener = tokio::net::TcpListener::bind(at).await.map_err(|e| format!("{at}: {e}"))?;
+    let listener = tokio::net::TcpListener::bind(at)
+        .await
+        .map_err(|e| format!("{at}: {e}"))?;
     tracing::info!(%at, "tunnels ready");
     axum::serve(listener, router(Arc::new(service)))
         .with_graceful_shutdown(async {

@@ -193,6 +193,7 @@ impl Configured {
                         scanning: cfg.files.clamav_addr.is_some(),
                     },
                 )
+                .with_tunnels(bragnan_ways_out::Tunnels::from_config(cfg))
                 .with_web(
                     &cfg.research_sources,
                     bragnan_agent::tools::documents::Documents::listed_only(),

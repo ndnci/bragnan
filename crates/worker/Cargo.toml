@@ -56,6 +56,7 @@ bragnan-net.workspace = true
 bragnan-releases.workspace = true
 bragnan-manager.workspace = true
 bragnan-platforms.workspace = true
+bragnan-ways-out.workspace = true
 jiff.workspace = true
 reqwest.workspace = true
 

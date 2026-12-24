@@ -1,7 +1,8 @@
 //! The way out a tool takes (ADR-0137), and what the model is told when a site refuses the server's address.
 
 use bragnan_net::way_out::Failure;
-use bragnan_ways_out::{Picked, Refused, Use};
+use bragnan_net::way_out::Out;
+use bragnan_ways_out::{Picked, Refused, Tunnels, Use};
 
 use crate::tools::{ToolCtx, ToolError};
 
@@ -15,6 +16,22 @@ pub async fn of(ctx: &ToolCtx, what: Use) -> Result<Option<Picked>, ToolError> {
     bragnan_ways_out::pick(&mut tx, &ctx.envelope, what)
         .await
         .map_err(failed)
+}
+
+/// A way out that is open.
+pub struct Taken {
+    pub label: String,
+    pub out: Out,
+}
+
+pub async fn open(p: &Picked, tunnels: Option<&Tunnels>) -> Result<Taken, ToolError> {
+    match p.open(tunnels).await {
+        Ok(out) => Ok(Taken {
+            label: p.label.clone(),
+            out,
+        }),
+        Err(closed) => Err(broken(&p.label, closed.why)),
+    }
 }
 
 /// The way out let nothing through.

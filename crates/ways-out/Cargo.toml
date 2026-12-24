@@ -14,15 +14,14 @@ workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-net.workspace = true
+bragnan-tunnels.workspace = true
 bragnan-vault.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sqlx.workspace = true
 time.workspace = true
+tokio.workspace = true
 tracing.workspace = true
 utoipa.workspace = true
 uuid.workspace = true
 zeroize.workspace = true
-
-[dev-dependencies]
-tokio.workspace = true

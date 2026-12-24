@@ -27,11 +27,22 @@ pub struct Closed {
 
 impl From<Failure> for Closed {
     fn from(why: Failure) -> Self {
-        Self { why, devices: Vec::new() }
+        Self {
+            why,
+            devices: Vec::new(),
+        }
     }
 }
 
 impl Tunnels {
+    /// The service of this instance, when it has one.
+    pub fn from_config(cfg: &bragnan_core::config::Config) -> Option<Self> {
+        let c = cfg.tunnels.as_ref()?;
+        Self::new(&c.url, c.token.clone())
+            .inspect_err(|error| tracing::error!(%error, "BRAGNAN_TUNNELS_URL"))
+            .ok()
+    }
+
     pub fn new(url: &str, token: Secret<String>) -> Result<Self, bragnan_net::NetError> {
         Ok(Self {
             url: bragnan_net::validate_url(url)?,
@@ -66,7 +77,9 @@ impl Tunnels {
 
     /// The proxy that leads into the tunnel `id`, opened if it is not.
     pub async fn open(&self, id: Uuid, ask: &Ask) -> Result<WayOut, Closed> {
-        let res = self.send(bragnan_net::reqwest::Method::PUT, id, Some(ask)).await?;
+        let res = self
+            .send(bragnan_net::reqwest::Method::PUT, id, Some(ask))
+            .await?;
         let opened: Opened = res.json().await.map_err(|_| Failure::Protocol)?;
         let why = match opened.state {
             State::Up => {
@@ -80,7 +93,10 @@ impl Tunnels {
             State::Login => Failure::Login,
             State::Failed | State::Full => Failure::Unreachable,
         };
-        Err(Closed { why, devices: opened.devices })
+        Err(Closed {
+            why,
+            devices: opened.devices,
+        })
     }
 
     /// Closes it, and forgets the identity it had. Nothing is lost when the service does not answer: a tunnel

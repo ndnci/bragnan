@@ -71,7 +71,12 @@ impl Gate {
     }
 
     pub fn idle(&self) -> Duration {
-        Duration::from_secs(self.born.elapsed().as_secs().saturating_sub(self.used.load(Ordering::Relaxed)))
+        Duration::from_secs(
+            self.born
+                .elapsed()
+                .as_secs()
+                .saturating_sub(self.used.load(Ordering::Relaxed)),
+        )
     }
 
     /// Serves until it is dropped.
@@ -97,7 +102,10 @@ impl Gate {
     async fn one(&self, mut s: TcpStream) {
         let refuse = match self.open(&mut s).await {
             Ok(mut site) => {
-                if s.write_all(b"HTTP/1.1 200 Connection established\r\n\r\n").await.is_ok() {
+                if s.write_all(b"HTTP/1.1 200 Connection established\r\n\r\n")
+                    .await
+                    .is_ok()
+                {
                     let _ = tokio::io::copy_bidirectional(&mut s, &mut site).await;
                 }
                 return;
@@ -105,12 +113,18 @@ impl Gate {
             Err(status) => status,
         };
         let _ = s
-            .write_all(format!("HTTP/1.1 {refuse}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n").as_bytes())
+            .write_all(
+                format!("HTTP/1.1 {refuse}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n").as_bytes(),
+            )
             .await;
     }
 
     async fn open(&self, s: &mut TcpStream) -> Result<TcpStream, &'static str> {
-        let head = timeout(HEAD_WAIT, head(s)).await.ok().flatten().ok_or("400 Bad Request")?;
+        let head = timeout(HEAD_WAIT, head(s))
+            .await
+            .ok()
+            .flatten()
+            .ok_or("400 Bad Request")?;
         let ask = Asked::read(&head).ok_or("400 Bad Request")?;
         let expected = bragnan_net::way_out::basic(USER, self.password.expose());
         if !ct_eq(ask.login.unwrap_or_default().as_bytes(), expected.as_bytes()) {
@@ -195,7 +209,9 @@ mod tests {
             while let Ok((mut s, _)) = l.accept().await {
                 tokio::spawn(async move {
                     head(&mut s).await.unwrap();
-                    s.write_all(b"HTTP/1.1 200 OK\r\n\r\nfrom the site").await.unwrap();
+                    s.write_all(b"HTTP/1.1 200 OK\r\n\r\nfrom the site")
+                        .await
+                        .unwrap();
                 });
             }
         });
@@ -213,7 +229,9 @@ mod tests {
                 let _ = s.read(&mut b).await;
                 let body = answers[n.min(answers.len() - 1)];
                 n += 1;
-                let _ = s.write_all(format!("HTTP/1.0 200 OK\r\n\r\n{body}").as_bytes()).await;
+                let _ = s
+                    .write_all(format!("HTTP/1.0 200 OK\r\n\r\n{body}").as_bytes())
+                    .await;
             }
         });
         path
@@ -231,11 +249,15 @@ mod tests {
             .await
     }
 
-    const ON: &str = r#"{"BackendState":"Running","ExitNodeStatus":{"Online":true,"TailscaleIPs":["100.64.0.1/32"]}}"#;
+    const ON: &str =
+        r#"{"BackendState":"Running","ExitNodeStatus":{"Online":true,"TailscaleIPs":["100.64.0.1/32"]}}"#;
     const GONE: &str = r#"{"BackendState":"Running","ExitNodeStatus":null}"#;
 
     fn by(socket: &std::path::Path) -> Leads {
-        Leads::By { socket: socket.to_owned(), device: "100.64.0.1".into() }
+        Leads::By {
+            socket: socket.to_owned(),
+            device: "100.64.0.1".into(),
+        }
     }
 
     #[tokio::test]
@@ -244,13 +266,25 @@ mod tests {
         let mut b = [0u8; 13];
         s.read_exact(&mut b).await.unwrap();
         assert_eq!(&b, b"from the site");
-        assert_eq!(ask(Leads::Always, "wrong", SITE).await.err(), Some(Failure::Login));
+        assert_eq!(
+            ask(Leads::Always, "wrong", SITE).await.err(),
+            Some(Failure::Login)
+        );
     }
 
     #[tokio::test]
     async fn the_home_behind_the_tunnel_stays_out_of_reach() {
-        for to in ["192.168.1.1:80", "127.0.0.1:22", "169.254.169.254:80", "[fd00::1]:443"] {
-            assert_eq!(ask(Leads::Always, "right", to).await.err(), Some(Failure::Site), "{to}");
+        for to in [
+            "192.168.1.1:80",
+            "127.0.0.1:22",
+            "169.254.169.254:80",
+            "[fd00::1]:443",
+        ] {
+            assert_eq!(
+                ask(Leads::Always, "right", to).await.err(),
+                Some(Failure::Site),
+                "{to}"
+            );
         }
     }
 
@@ -262,7 +296,11 @@ mod tests {
         assert!(ask(by(&gone), "right", SITE).await.is_err());
         let between = tailscaled("between", vec![ON, GONE]);
         assert!(ask(by(&between), "right", SITE).await.is_err());
-        assert!(ask(by(std::path::Path::new("/nowhere/at-all")), "right", SITE).await.is_err());
+        assert!(
+            ask(by(std::path::Path::new("/nowhere/at-all")), "right", SITE)
+                .await
+                .is_err()
+        );
         for p in [on, gone, between] {
             let _ = std::fs::remove_file(p);
         }

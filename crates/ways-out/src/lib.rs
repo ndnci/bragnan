@@ -10,13 +10,17 @@
 //! - Its password, its WireGuard file or its key are sealed with the envelope encryption, and never leave
 //!   the server.
 
+mod check;
 mod refused;
 mod store;
 
 use serde::{Deserialize, Serialize};
 
+pub use bragnan_tunnels::Device;
+pub use bragnan_tunnels::client::{Closed, Tunnels};
+pub use check::look;
 pub use refused::{Refused, by_address};
-pub use store::{Changes, New, Picked, Seen, WayOut, checked, create, delete, get, list, pick, update};
+pub use store::{Changes, New, Picked, Seen, WayOut, checked, create, delete, get, list, one, pick, update};
 
 /// AAD purpose of the sealed secret (also listed for key rotation).
 pub const SECRET_PURPOSE: &str = "way_out.secret";

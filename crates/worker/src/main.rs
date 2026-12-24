@@ -471,6 +471,7 @@ impl Process {
                         scanning: cfg.files.clamav_addr.is_some(),
                     },
                 )
+                .with_tunnels(bragnan_ways_out::Tunnels::from_config(cfg))
                 .with_web(&cfg.research_sources, documents.clone())
                 .with_teaching(&cfg.teaching)
                 .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
