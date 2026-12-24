@@ -1,6 +1,8 @@
 //! An app made from an answer (ADR-0139): the files of a draft whose page is the answer itself. The
 //! code writes them, not the assistant: nothing is left out, nothing is added, and it costs nothing.
 
+// cspell:ignore commandes aujourd hui voici
+
 use std::collections::BTreeMap;
 
 use bragnan_apis::Setup;

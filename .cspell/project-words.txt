@@ -824,6 +824,7 @@ statsig
 btrim
 BRGNFIL
 fkey
+pkey
 CLDR
 instancer
 hmtx

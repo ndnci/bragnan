@@ -217,7 +217,7 @@ export function RunResult({
     />
   );
   const stopped = phase === "succeeded" ? view.stopped : null;
-  const appable = useMemo(() => done && canBeApp(text), [done, text]);
+  const canMakeApp = useMemo(() => done && canBeApp(text), [done, text]);
   const [making, setMaking] = useState(false);
   const answered =
     text !== "" || scripts.length > 0 || apis.size > 0 || proposals.length > 0 || view.created.length > 0;
@@ -284,7 +284,7 @@ export function RunResult({
             full={full}
             onFull={showAnswer}
             onDetails={() => showDetails(true)}
-            onApp={appable ? () => setMaking(true) : undefined}
+            onApp={canMakeApp ? () => setMaking(true) : undefined}
             question={whole}
             answered={answered}
             text={text}

@@ -93,7 +93,7 @@ export function AnswerCard({
   const [open] = useStepsOpen();
   const { text, steps } = view;
   const done = isTerminal(view.phase);
-  const appable = useMemo(() => done && canBeApp(text), [done, text]);
+  const canMakeApp = useMemo(() => done && canBeApp(text), [done, text]);
   return (
     <>
       {text !== "" && (
@@ -112,7 +112,7 @@ export function AnswerCard({
               <Markdown source={text} writing={!done} />
             </AnswerValues>
           </View>
-          {appable && <MakeApp runId={id} />}
+          {canMakeApp && <MakeApp runId={id} />}
         </Card>
       )}
     </>

@@ -580,7 +580,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn what_is_somebodys_own_is_found_and_examples_are_not() {
+    fn what_is_personal_is_found_and_examples_are_not() {
         let page = "Customers: Paola Rossi, paola@rossi.it, +39 06 1234 5678.\n\
                     Write to help@example.com. 1 + 2 000 000 000 = a lot.\n\
                     IBAN GB82 WEST 1234 5698 7654 32, order AB12 3456 7890 1234.\n\
@@ -613,7 +613,7 @@ mod tests {
         assert!(
             personal(&files, &author)
                 .iter()
-                .all(|f| !f.english.contains("ossi"))
+                .all(|f| !f.english.to_lowercase().contains("rossi"))
         );
         let mine = BTreeMap::from([("app.js", "send('me@example.com')")]);
         assert_eq!(personal(&mine, &author).len(), 1);
