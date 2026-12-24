@@ -471,14 +471,21 @@ test("home: the sphere projects what it is doing, which opens the real place, an
 
   await page.goto("/account/general");
   const wanted = page.getByRole("switch", { name: "Hologram above the sphere" });
+  // The switch moves at once; the page that comes next asks the server.
+  const kept = () =>
+    page.waitForResponse((r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH" && r.ok());
+  const off = kept();
   await wanted.click({ force: true });
   await expect(wanted).not.toBeChecked();
+  await off;
   await page.goto(`/requests/${id}`);
   await expect(page.getByTestId("run-now")).toBeVisible();
   await expect(hologram).toHaveCount(0);
   await page.goto("/account/general");
+  const on = kept();
   await wanted.click({ force: true });
   await expect(wanted).toBeChecked();
+  await on;
   await page.unrouteAll({ behavior: "ignoreErrors" });
   await page.goto("/");
 });
