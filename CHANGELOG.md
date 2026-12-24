@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Hosted instances
+- **Your subscription, in Bragnan.** When a service hosts your Bragnan, **Administration → Subscription** shows your plan, its
+  price, the next payment, the people and the disk you use, and the credit left for the models. Move to a larger plan, add
+  credit or open your invoices from there: you confirm on the pages of the service. Only the owner sees it, and an instance
+  you host yourself has none. The sign-in page of a hosted instance also offers your account at that service first.
+
+## 0.10.0 — 2026-12-24
+
 ### On your computer
 - **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
   your computer and a shortcut from any program. Type the address of your Bragnan, press **Connect this computer** in your
@@ -19,12 +27,6 @@ its Conventional Commits.
 - **Your inbox keeps up with you.** A notification is read by itself once you answered it, or opened what it is about, wherever
   you did it. When several administrators were asked, one answer is enough. What waits for your decision stays unread until you
   decide. Turn it off in **My Bragnan → Notifications**, or ask Bragnan to.
-
-### Hosted instances
-- **Your subscription, in Bragnan.** When a service hosts your Bragnan, **Administration → Subscription** shows your plan, its
-  price, the next payment, the people and the disk you use, and the credit left for the models. Move to a larger plan, add
-  credit or open your invoices from there: you confirm on the pages of the service. Only the owner sees it, and an instance
-  you host yourself has none. The sign-in page of a hosted instance also offers your account at that service first.
 
 ### Assistant
 - **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
