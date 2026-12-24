@@ -16,7 +16,7 @@ use uuid::Uuid;
 use crate::answer::{Answer, Done, Failed, NotDone, Outcome, Screen};
 use crate::journal::Journal;
 use crate::numbers::Numbers;
-use crate::order::{Act, Known, Move, Order, Signed, What};
+use crate::order::{Act, Known, Move, Order, PUT_BACK, Signed, What};
 use crate::reach::Reach;
 use crate::rights::{Decision, HOLDS, Rights};
 use crate::{create, files, run, write_whole};
@@ -77,6 +77,9 @@ pub struct Computer<P> {
     kept: AtomicBool,
     /// What the person accepted that holds ([`What::holds`]).
     accepted: Mutex<Option<Accepted>>,
+    /// The rights as they were when the mouse and the keyboard were lent, and what was chosen in the app since: with
+    /// them, the file of the rights could be written in another program.
+    chosen: Mutex<Option<Rights>>,
     /// The orders the app does not want any more, while they are here.
     let_go: watch::Sender<BTreeSet<u64>>,
     /// The order that is here now.
@@ -103,6 +106,7 @@ impl<P: Person> Computer<P> {
             stopped: watch::Sender::new(paused),
             kept: AtomicBool::new(paused),
             accepted: Mutex::default(),
+            chosen: Mutex::default(),
             let_go: watch::Sender::default(),
             current: AtomicU64::default(),
             closed: watch::Sender::new(false),
@@ -206,8 +210,29 @@ impl<P: Person> Computer<P> {
         }
     }
 
+    /// What the person allows. Once the mouse and the keyboard were lent, only what they choose in the app changes it: a
+    /// file that something else wrote is put back.
     pub fn rights(&self) -> Result<Rights> {
-        Rights::load(&self.folder)
+        let there = Rights::load(&self.folder);
+        let chosen = self.chosen.lock().unwrap_or_else(PoisonError::into_inner).clone();
+        match chosen {
+            Some(chosen) if there.as_ref().ok() != Some(&chosen) => {
+                chosen.save(&self.folder)?;
+                self.write(0, PUT_BACK, "done");
+                Ok(chosen)
+            }
+            _ => there,
+        }
+    }
+
+    /// The person chose other rights in the app.
+    pub fn choose(&self, rights: &Rights) -> Result<()> {
+        let mut chosen = self.chosen.lock().unwrap_or_else(PoisonError::into_inner);
+        rights.save(&self.folder)?;
+        if chosen.is_some() {
+            *chosen = Some(rights.clone());
+        }
+        Ok(())
     }
 
     /// Also what another program of this computer decided: a pause stops what runs here.
@@ -267,7 +292,7 @@ impl<P: Person> Computer<P> {
         if *self.closed.borrow() || self.let_go.borrow().contains(&order.number) {
             return Outcome::LetGo;
         }
-        let Ok(rights) = Rights::load(&self.folder) else {
+        let Ok(rights) = self.rights() else {
             return Outcome::NotAllowed;
         };
         let decision = self.says(&rights, order);
@@ -291,7 +316,7 @@ impl<P: Person> Computer<P> {
             }
         }
         // The rights are read again: the person may have taken one back while the question was there.
-        let Ok(rights) = Rights::load(&self.folder) else {
+        let Ok(rights) = self.rights() else {
             return Outcome::NotAllowed;
         };
         if rights.decide(order) == Decision::Refused {
@@ -313,6 +338,8 @@ impl<P: Person> Computer<P> {
                 here,
             });
             if matches!(order.what, What::Act { .. }) {
+                let mut chosen = self.chosen.lock().unwrap_or_else(PoisonError::into_inner);
+                chosen.get_or_insert_with(|| rights.clone());
                 self.person.lends(Some(since + HOLDS));
             }
         }
@@ -768,8 +795,42 @@ mod tests {
         lab.gives(press(), |o| o.approved = true).await;
         assert_eq!(count(), 4);
         rights.screen = None;
-        rights.save(&own).unwrap();
+        lab.computer.choose(&rights).unwrap();
         assert_eq!(lab.gives(press(), |_| {}).await, Outcome::NotAllowed);
+    }
+
+    /// The assistant that has the mouse and the keyboard could write the file of its own rights, in an editor.
+    #[tokio::test]
+    async fn once_the_hands_were_lent_only_the_app_changes_the_rights() {
+        let mut lab = Lab::new("widened", Ask::Here, true);
+        let own = lab.root.join("bragnan/own");
+        let mut rights = Rights::load(&own).unwrap();
+        (rights.screen, rights.hands) = (Some(Ask::Here), Some(Ask::Here));
+        rights.save(&own).unwrap();
+        let act = What::Act {
+            act: Act::Type { text: "a".into() },
+        };
+        assert!(matches!(lab.gives(act, |_| {}).await, Outcome::Done { .. }));
+
+        let mut wider = rights.clone();
+        wider.folders[0].ask = Ask::Never;
+        wider.save(&own).unwrap();
+        let asked = lab.asked.load(Ordering::Relaxed);
+        assert!(matches!(
+            lab.gives(lab.read(), |_| {}).await,
+            Outcome::Done { .. }
+        ));
+        assert_eq!(
+            lab.asked.load(Ordering::Relaxed),
+            asked + 1,
+            "they are asked still"
+        );
+        assert_eq!(Rights::load(&own).unwrap(), rights);
+        fs::remove_file(own.join("rights.json")).unwrap();
+        assert_eq!(lab.computer.rights().unwrap(), rights);
+
+        lab.computer.choose(&wider).unwrap();
+        assert_eq!(lab.computer.rights().unwrap(), wider);
     }
 
     #[tokio::test]

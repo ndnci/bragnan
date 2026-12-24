@@ -8,7 +8,7 @@ use std::time::Duration;
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use bragnan_computer::answer::{Answer, Outcome};
-use bragnan_computer::order::{LASTS, Move, Order, PROTOCOL, Signed, What};
+use bragnan_computer::order::{ACTS, LASTS, Move, Order, PROTOCOL, Signed, What};
 use bragnan_computer::rights::{Decision, HOLDS, Rights};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -270,6 +270,20 @@ pub async fn sweep(db: &Db) -> Result<u64, Error> {
         .await
         .map_err(db_err)?;
     Ok(forgotten.rows_affected() + old.rows_affected())
+}
+
+/// Whether the mouse and the keyboard of a computer of this person were used a moment ago: what answers in their name
+/// from a program of that computer may not be them.
+pub async fn hands_out(tx: &mut Tx) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM computer_orders
+                         WHERE starts_with(line, $1) AND taken_at > now() - make_interval(secs => $2))",
+    )
+    .bind(ACTS)
+    .bind(HOLDS.as_secs_f64())
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
 }
 
 /// Where an order comes from.

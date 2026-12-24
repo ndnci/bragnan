@@ -544,7 +544,8 @@ pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
     let session = desk.store(&id).and_then(|s| s.load()).map_err(|_| "unknown")?;
     let (store, folder) = own(&desk, &id).map_err(|_| "unknown")?;
     let works = works(&app);
-    let rights = Rights::load(&folder);
+    let computer = held(&works.served).get(&id).and_then(|s| s.computer.clone());
+    let rights = computer.map_or_else(|| Rights::load(&folder), |c| c.rights());
     let broken = rights.is_err();
     let rights = rights.unwrap_or_default();
     let journal = journal::read(&folder).ok();
@@ -638,9 +639,14 @@ fn change(app: &AppHandle, id: &str, change: impl FnOnce(&mut Rights) -> Result<
     let works = works(app);
     let _one = held(&works.choosing);
     let (_, folder) = own(&app.state::<Desk>(), id).map_err(|_| "unknown")?;
-    let mut rights = Rights::load(&folder).map_err(|_| "rights")?;
+    let computer = held(&works.served).get(id).and_then(|s| s.computer.clone());
+    let now = computer
+        .as_ref()
+        .map_or_else(|| Rights::load(&folder), |c| c.rights());
+    let mut rights = now.map_err(|_| "rights")?;
     change(&mut rights).map_err(|_| "not_allowed")?;
-    rights.save(&folder).map_err(|_| "unknown")?;
+    let kept = computer.map_or_else(|| rights.save(&folder), |c| c.choose(&rights));
+    kept.map_err(|_| "unknown")?;
     window::changed(app);
     Ok(())
 }
@@ -801,6 +807,7 @@ mod tests {
             "look",
             "act",
         ] {
+            assert!(texts["work"]["did"]["put_back"].is_string());
             assert!(texts["ask"][kind].is_string(), "{kind}");
             assert!(texts["work"]["did"][kind].is_string(), "{kind}");
         }

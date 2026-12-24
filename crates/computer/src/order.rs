@@ -119,8 +119,8 @@ pub enum Act {
     Scroll { x: i32, y: i32, turns: i32 },
 }
 
-/// The longest text that is written at once.
-pub const TYPED: usize = 5000;
+/// The longest text that is written at once: what is compared before it stays true while it is written.
+pub const TYPED: usize = 2000;
 /// The longest name of something on the screen, as an order repeats it.
 const NAMED: usize = 400;
 /// The most turns of the wheel.
@@ -133,7 +133,8 @@ impl Act {
         let typed = |t: &str| {
             !t.is_empty()
                 && t.chars().count() <= TYPED
-                && !t.chars().any(|c| c.is_control() && !matches!(c, '\n' | '\t'))
+                // Not a tab: it goes to the next field, which may be one for a password.
+                && !t.chars().any(|c| c.is_control() && c != '\n')
         };
         match self {
             Self::Press { name, .. } | Self::Click { name, .. } => named(name),
@@ -402,6 +403,8 @@ impl What {
 /// How the lines of a look and of an act begin: what was accepted for one is found by them.
 pub const LOOKS: &str = "look at the screen";
 pub const ACTS: &str = "use the screen: ";
+/// The rights were written by another program, and are again what the person chose.
+pub const PUT_BACK: &str = "put the rights back";
 
 /// The kind of what a line of [`What::line`] says, for a text in the person's language, and what it is about.
 pub fn kind(line: &str) -> (&'static str, &str) {
@@ -424,6 +427,7 @@ pub fn kind(line: &str) -> (&'static str, &str) {
             "stop" => ("stop", ""),
             "start again" => ("start", ""),
             "rights" => ("rights", ""),
+            PUT_BACK => ("put_back", ""),
             LOOKS => ("look", ""),
             _ => ("other", line),
         })

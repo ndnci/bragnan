@@ -107,7 +107,10 @@ impl Rights {
             What::Look {} => asks.extend(self.screen),
             // What it does is seen: without the screen, there is no hand.
             What::Act { .. } => match (self.screen, self.hands) {
-                (Some(_), Some(ask)) => asks.push(if ask == Ask::Never { Ask::App } else { ask }),
+                // A picture comes back with each act: what the screen asks for counts too.
+                (Some(screen), Some(ask)) => {
+                    asks.extend([screen, if ask == Ask::Never { Ask::App } else { ask }]);
+                }
                 _ => return Decision::Refused,
             },
             _ => {}
@@ -195,6 +198,8 @@ mod tests {
         assert_eq!(r.decide(&asked), Decision::Go);
         r.hands = Some(Ask::Here);
         assert_eq!(r.decide(&asked), Decision::AskHere);
+        (r.screen, r.hands) = (Some(Ask::Here), Some(Ask::App));
+        assert_eq!(r.decide(&asked), Decision::AskHere, "each act shows the screen");
         r.screen = None;
         assert_eq!(r.decide(&asked), Decision::Refused);
         (r.screen, r.hands) = (Some(Ask::Never), None);
