@@ -31,7 +31,7 @@ jobs:
         with:
           manifest-path: apps/desktop/src-tauri/Cargo.toml
           command: check advisories bans licenses sources
-          command-arguments: --config apps/desktop/src-tauri/deny.toml
+          arguments: --config apps/desktop/src-tauri/deny.toml
 
   npm-audit:
     runs-on: ubuntu-24.04

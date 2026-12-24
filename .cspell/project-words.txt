@@ -882,3 +882,4 @@ xinitrc
 xprofile
 xsession
 xsessionrc
+keccak

@@ -30,15 +30,16 @@ allow = [
   "MIT",
   "MIT-0",
   "0BSD",
-  "BSD-2-Clause",
   "BSD-3-Clause",
   "ISC",
   "Zlib",
   "Unicode-3.0",
-  "CDLA-Permissive-2.0",
   # Used as they are, never changed: what the MPL asks for is their source, which crates.io has.
   "MPL-2.0",
 ]
+# Given to the public domain, as far as each country allows: nothing is asked of who uses it. Only this one, that
+# the links of the app (`bragnan://`) need while they are built.
+exceptions = [{ name = "tiny-keccak", allow = ["CC0-1.0"] }]
 
 [licenses.private]
 ignore = true
