@@ -32,6 +32,9 @@ pub struct Services {
     /// Models that run on this server (ADR-0087).
     #[serde(default)]
     pub models: bool,
+    /// The WireGuard and Tailscale tunnels of the ways out (ADR-0137).
+    #[serde(default)]
+    pub tunnels: bool,
 }
 
 /// The platform this instance runs on, what Bragnan can do through it, and the connection.
@@ -56,6 +59,8 @@ pub struct PlatformDto {
     pub stops_services: bool,
     /// The template has the service that runs models on this server; older ones do not.
     pub offers_models: bool,
+    /// The template has the service that keeps tunnels open; older ones do not.
+    pub offers_tunnels: bool,
     /// This deployment's id when the platform gave it: no need to ask for it.
     pub known_resource_id: Option<String>,
     /// Absent until an administrator connects the platform.
@@ -159,8 +164,10 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<PlatformDto, Error>
                 antivirus: false,
                 voice: false,
                 models: false,
+                tunnels: false,
             },
             offers_models: false,
+            offers_tunnels: false,
             stops_services: false,
             known_resource_id: None,
             connection: None,
@@ -189,8 +196,10 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<PlatformDto, Error>
             antivirus: i.has(Service::Antivirus),
             voice: i.has(Service::Voice),
             models: i.has(Service::Models),
+            tunnels: i.has(Service::Tunnels),
         },
         offers_models: i.offers_models,
+        offers_tunnels: i.offers_tunnels,
         stops_services: i.platform == Platform::Coolify,
         known_resource_id: i.resource_id.clone(),
         connection,
@@ -423,11 +432,11 @@ pub async fn set_services(
         )
         .into());
     }
-    if req.models && !i.offers_models {
+    if (req.models && !i.offers_models) || (req.tunnels && !i.offers_tunnels) {
         return Err(conflict(
             "platform",
             "platform_old_template",
-            "The template this deployment was made with has no service for models.",
+            "The template this deployment was made with does not have this service.",
         )
         .into());
     }
@@ -435,6 +444,7 @@ pub async fn set_services(
         (Service::Antivirus, req.antivirus),
         (Service::Voice, req.voice),
         (Service::Models, req.models),
+        (Service::Tunnels, req.tunnels),
         // Turned on by the platform's variable once the server is ready for it: kept as it is.
         (Service::Sandbox, i.has(Service::Sandbox)),
     ]

@@ -4,15 +4,17 @@
 
 use std::time::Duration;
 
+use bragnan_core::blocks::{Blocked, Kind};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::Secret;
 use bragnan_net::{Policy, Url, reqwest};
 use serde_json::Value;
 use uuid::Uuid;
 
+use crate::server::WAIT_HEADER;
 use crate::session::{MAX_WAIT, MessageReply, MessageRequest, SessionRequest};
 use crate::workshop::{OpenRequest, Usage};
-use crate::{MAX_TIMEOUT, RunRequest, RunResult};
+use crate::{MAX_TIMEOUT, RunRequest, RunResult, waiting};
 
 /// Opening a workshop another way first waits for the command in progress there.
 const WORKSHOP_WAIT: Duration = Duration::from_secs(420);
@@ -27,6 +29,7 @@ pub struct SandboxClient {
     browser: bool,
     builds: bool,
     workshop: bool,
+    limits: crate::limits::Values,
 }
 
 impl std::fmt::Debug for SandboxClient {
@@ -41,6 +44,9 @@ impl std::fmt::Debug for SandboxClient {
 #[derive(Debug, Clone, serde::Deserialize)]
 pub struct Health {
     pub engine: bool,
+    /// Whether this controller knows ways out: an older one would go directly, without a word.
+    #[serde(default)]
+    pub ways_out: bool,
     /// Whether the last container started; nothing before the first one.
     #[serde(default)]
     pub starts: Option<bool>,
@@ -79,6 +85,14 @@ pub struct Health {
     /// What the sandbox may take of the server.
     #[serde(default)]
     pub capacity: Option<crate::fit::Capacity>,
+}
+
+/// What a controller of an earlier version does not know is nothing, not a failure.
+fn known<T>(answer: Result<T, Error>) -> Result<Option<T>, Error> {
+    match answer {
+        Err(e) if e.kind == ErrorKind::NotFound => Ok(None),
+        other => other.map(Some),
+    }
 }
 
 /// How trying the engine again went.
@@ -127,7 +141,8 @@ impl SandboxClient {
                 c.with_internet(sb.internet)
                     .with_browser(sb.browser)
                     .with_builds(sb.app_builds)
-                    .with_workshop(sb.workshop),
+                    .with_workshop(sb.workshop)
+                    .with_limits(sb.limits.clone()),
             ),
             Err(e) => {
                 tracing::error!(error = %e.message, "code sandbox unavailable");
@@ -146,6 +161,7 @@ impl SandboxClient {
             browser: false,
             builds: false,
             workshop: false,
+            limits: crate::limits::Values::new(),
         })
     }
 
@@ -197,10 +213,28 @@ impl SandboxClient {
 
     fn unavailable() -> Error {
         Error::new(ErrorKind::Unavailable, "The code sandbox is not reachable.")
+            .blocked(Blocked::new(Kind::ServiceUnreachable))
+    }
+
+    /// Refuses a way out that the controller would not take: one of before ADR-0137 reads the request without
+    /// it, and everything would go directly.
+    async fn knows(&self, out: Option<&bragnan_net::way_out::Written>) -> Result<(), Error> {
+        if out.is_none() || self.health().await?.ways_out {
+            return Ok(());
+        }
+        Err(Error::new(
+            ErrorKind::Unavailable,
+            "The code sandbox is older than Bragnan and does not know ways out: update it.",
+        ))
     }
 
     /// Runs a program; the error message is safe to show.
     pub async fn run(&self, req: &RunRequest) -> Result<RunResult, Error> {
+        self.knows(req.out.as_ref()).await?;
+        waiting::for_a_place(|| self.run_now(req)).await
+    }
+
+    async fn run_now(&self, req: &RunRequest) -> Result<RunResult, Error> {
         let url = self.endpoint("v1/runs")?;
         // The run's own limit, the queue and the container's start and stop.
         let limit = u64::from(
@@ -214,6 +248,7 @@ impl SandboxClient {
         let res = client
             .post(url)
             .bearer_auth(self.token.expose())
+            .header(WAIT_HEADER, waiting::PATIENCE.as_secs())
             .json(req)
             .send()
             .await
@@ -233,7 +268,10 @@ impl SandboxClient {
         let client = bragnan_net::client_for(&url, Policy::AllowPrivate, timeout)
             .await
             .map_err(|_| Self::unavailable())?;
-        let mut req = client.request(method, url).bearer_auth(self.token.expose());
+        let mut req = client
+            .request(method, url)
+            .bearer_auth(self.token.expose())
+            .header(WAIT_HEADER, waiting::PATIENCE.as_secs());
         if let Some(b) = body {
             req = req.json(b);
         }
@@ -265,14 +303,11 @@ impl SandboxClient {
 
     /// Opens a workshop, creating its home the first time; returns its session.
     pub async fn open_workshop(&self, id: Uuid, req: &OpenRequest) -> Result<SandboxSession, Error> {
-        let v: Value = self
-            .send(
-                reqwest::Method::POST,
-                &format!("v1/workshops/{id}/open"),
-                Some(req),
-                WORKSHOP_WAIT,
-            )
-            .await?;
+        self.knows(req.out.as_ref()).await?;
+        let path = format!("v1/workshops/{id}/open");
+        let v: Value =
+            waiting::for_a_place(|| self.send(reqwest::Method::POST, &path, Some(req), WORKSHOP_WAIT))
+                .await?;
         self.session(v["id"].as_str().unwrap_or_default())
             .ok_or_else(Self::unavailable)
     }
@@ -377,6 +412,37 @@ impl SandboxClient {
         .await
     }
 
+    /// The limits set for this instance, brought by [`SandboxClient::bring_limits`].
+    #[must_use]
+    pub fn with_limits(mut self, limits: crate::limits::Values) -> Self {
+        self.limits = limits;
+        self
+    }
+
+    /// The limits of the controller, and what it recommends (ADR-0133). `None`: one of an earlier version,
+    /// whose limits are in its environment only.
+    pub async fn limits(&self) -> Result<Option<crate::limits::Report>, Error> {
+        let sent = self.send(
+            reqwest::Method::GET,
+            "v1/limits",
+            None::<&Value>,
+            Duration::from_secs(5),
+        );
+        known(sent.await)
+    }
+
+    /// Brings the limits set for this instance; those left out follow the server. Doing it again changes
+    /// nothing. `None`: as for [`SandboxClient::limits`].
+    pub async fn bring_limits(&self) -> Result<Option<crate::limits::Report>, Error> {
+        let sent = self.send(
+            reqwest::Method::PUT,
+            "v1/limits",
+            Some(&self.limits),
+            Duration::from_secs(5),
+        );
+        known(sent.await)
+    }
+
     /// The kits on this server (ADR-0100), and the installation in progress.
     pub async fn kits(&self) -> Result<crate::kits::KitsState, Error> {
         self.send(reqwest::Method::GET, "v1/kits", None::<&Value>, KEEP_WAIT)
@@ -430,15 +496,12 @@ impl SandboxClient {
 
     /// Starts a program that answers JSON-RPC on its standard streams (an MCP server over stdio).
     pub async fn open_session(&self, req: &SessionRequest) -> Result<SandboxSession, Error> {
+        self.knows(req.out.as_ref()).await?;
         // The queue, the network and the container's start.
-        let v: Value = self
-            .send(
-                reqwest::Method::POST,
-                "v1/sessions",
-                Some(req),
-                Duration::from_secs(90),
-            )
-            .await?;
+        let longest = Duration::from_secs(90);
+        let v: Value =
+            waiting::for_a_place(|| self.send(reqwest::Method::POST, "v1/sessions", Some(req), longest))
+                .await?;
         let id = v["id"].as_str().unwrap_or_default();
         self.session(id).ok_or_else(Self::unavailable)
     }
@@ -461,7 +524,12 @@ async fn answer<T: serde::de::DeserializeOwned>(res: reqwest::Response) -> Resul
     if status == 204 {
         return serde_json::from_value(Value::Null).map_err(|_| SandboxClient::unavailable());
     }
-    let body: Value = res.json().await.map_err(|_| SandboxClient::unavailable())?;
+    let body: Value = match res.json().await {
+        Ok(body) => body,
+        // A path this controller does not have answers nothing.
+        Err(_) if status == 404 => Value::Null,
+        Err(_) => return Err(SandboxClient::unavailable()),
+    };
     let message = || {
         body["error"]
             .as_str()
@@ -473,7 +541,13 @@ async fn answer<T: serde::de::DeserializeOwned>(res: reqwest::Response) -> Resul
     match status {
         200 => serde_json::from_value(body.clone()).map_err(|_| SandboxClient::unavailable()),
         422 => Err(Error::new(ErrorKind::Validation, message())),
-        429 => Err(Error::new(ErrorKind::RateLimited, message())),
+        429 => {
+            let e = Error::new(ErrorKind::RateLimited, message());
+            Err(match serde_json::from_value(body["blocked"].clone()) {
+                Ok(b) => e.blocked(b),
+                Err(_) => e,
+            })
+        }
         404 => Err(Error::new(ErrorKind::NotFound, message())),
         401 => {
             tracing::error!("the sandbox refused the token (BRAGNAN_SANDBOX_TOKEN differs)");

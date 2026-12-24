@@ -54,6 +54,7 @@
     "greetingNamed": "What’s on your mind, {name}?",
     "start": "I don’t know where to start",
     "startAsk": "I don’t know where to start. Get to know me, so that you can help me.",
+    "fromAnother": "I come from another assistant",
     "state": {
       "idle": "Ready",
       "watching": "Listening for its phrase",
@@ -316,6 +317,7 @@
       "connections": "Connected accounts",
       "voice": "Voice",
       "import": "Import",
+      "backups": "Backups",
       "providers": "Shared models",
       "limits": "Limits & prices",
       "voices": "Voice models",
@@ -340,6 +342,8 @@
       "retention": "Limits and retention",
       "network": "Network and trust",
       "localModels": "Local models",
+      "waysOut": "Ways out",
+      "sharedWaysOut": "Ways out",
       "support": "Support"
     },
     "appearance": "Appearance",
@@ -938,6 +942,17 @@
       "container": "Without gVisor",
       "unreachable": "Not answering",
       "initial": "These are the server's initial settings until you change one here.",
+      "limits": {
+        "title": "Limits",
+        "intro": "This server has {memory} of memory and {processors}. A field left empty follows it, and changes with it. A change applies to what starts next: nothing that is open is stopped.",
+        "processors": "{count, plural, one {# processor} other {# processors}}",
+        "auto": "Automatic: {value}",
+        "recommended": "Recommended here: {value}. From {min} to {max}.",
+        "fixed": "Set on the server, in the environment of the sandbox: it is changed there.",
+        "tooMuch": "With everything open at once, this server may run short of memory: programs would be stopped before their end.",
+        "save": "Save the limits",
+        "allAuto": "Back to automatic"
+      },
       "internet": {
         "label": "Internet access for programs",
         "hint": "Programs and MCP servers may reach the sites the sandbox allows. Each use asks the person first unless they allowed it.",
@@ -1369,8 +1384,8 @@
       "token_url": "Enter the address that gives tokens.",
       "not_the_login_site": "Use the login's own site (or a subdomain of it).",
       "unsafe_archive": "This archive cannot be opened safely (paths outside it, or damaged).",
-      "not_an_archive": "Choose a zip or tar.gz archive.",
-      "not_from_an_agent": "This archive is not from OpenClaw, Hermes Agent, Claude Code or a ChatGPT export.",
+      "not_an_archive": "Choose a zip, a tar.gz, or the file your assistant exports.",
+      "not_from_an_agent": "No assistant that Bragnan can read was recognised in this file. Check in the list above how to get its data.",
       "invalid_card_number": "This is not a valid card number.",
       "invalid_expiry": "Write the expiry as MM/YY.",
       "invalid_cvc": "The security code has 3 or 4 digits.",
@@ -1528,7 +1543,33 @@
       "no_known_column": "This table has none of the columns the model knows.",
       "not_set_up": "This service is not set up on this server.",
       "too_few": "There are not enough yet.",
-      "no_room": "This server has no room left for this archive. Free some space, then try again."
+      "wireguard_file": "This is not a WireGuard file.",
+      "wireguard_route": "This file does not let all traffic through: its “AllowedIPs” must be 0.0.0.0/0.",
+      "wireguard_endpoint": "This file does not say where to connect (its “Endpoint”).",
+      "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
+      "again": "Type it again: Bragnan does not send it to another address without you.",
+      "nothing_to_keep": "This answer has nothing to keep as an app: no settings, no quantities and no API.",
+      "api_gone": "An API this answer uses is no longer connected. Connect it again first.",
+      "personal_data": "This app holds something personal: have it corrected, or say that you send it as it is.",
+      "no_room": "This server has no room left for this archive. Free some space, then try again.",
+      "remembers_nothing": "“Remember nothing for now” is on in Memory. Turn it off to import.",
+      "upload_again": "The archive of this import is no longer here. Upload it again.",
+      "import_not_waiting": "This import is no longer waiting for your answer.",
+      "archive_needed": "This import still needs its archive.",
+      "nothing_to_undo": "This import brought nothing that could be taken away.",
+      "import_under_way": "An import is under way. Wait until it ends.",
+      "request_under_way": "Bragnan is working for you. Wait until it ends, or stop it.",
+      "going_back": "You are going back to a backup. Wait until it ends.",
+      "backup_under_way": "A backup is already being made.",
+      "too_many_backups": "You keep as many backups as possible. Delete one first.",
+      "backup_in_use": "This backup is being used right now.",
+      "backup_not_ready": "This backup is not ready yet.",
+      "backup_gone": "The file of this backup is no longer on the server.",
+      "backup_too_new": "This backup was made by a later version of Bragnan. Update Bragnan first.",
+      "damaged_backup": "This backup is damaged: it cannot be put back.",
+      "backup_encrypted": "This backup is encrypted, and what opens it is not on this server. Restore it from the server.",
+      "backup_no_checksum": "This backup has no checksum, so nothing says that it is whole. Restore it from the server.",
+      "backup_no_room": "The disk has too little room left to restore this backup safely."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -1749,6 +1790,7 @@
     },
     "say": {
       "queued": "I’m reading your message.",
+      "held": "I’m waiting for a place.",
       "doing": "{what}…",
       "answering": "I’m writing the answer.",
       "done": "{count, plural, one {Done in one action.} other {Done in # actions.}}",
@@ -1814,7 +1856,44 @@
       "researchOff": "Turn deep research off",
       "over": "This request is over.",
       "researchNotAllowed": "Your role does not include deep research."
-    }
+    },
+    "readsPictures": "Moved to {model}, which reads pictures"
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {No place is free to run a program.} =2 {Both places to run a program are taken.} one {The only place to run a program is taken.} other {All # places to run a program are taken.}}",
+      "sandbox_workshops": "{limit, plural, =0 {No other workshop can be open now.} =2 {Both workshops that can be open are in use.} one {The only workshop that can be open is in use.} other {All # workshops that can be open are in use.}}",
+      "requests_at_once": "{limit, plural, =0 {You have as many requests in progress as you can.} one {You can have one request in progress at a time.} other {You have {used} requests in progress, and # is the most at the same time.}}",
+      "worker_full": "The server is already working on as many requests as it can at the same time.",
+      "server_strained": "The server has more work than it can do right now: everything is slower.",
+      "storage_quota": "Your storage is full.",
+      "file_size": "{limit, plural, =0 {This file is larger than this Bragnan accepts.} other {This file is larger than # MB, the most this Bragnan accepts.}}",
+      "service_unreachable": "A part of the server that this needs does not answer."
+    },
+    "names": {
+      "sandbox_programs": "Places to run programs",
+      "sandbox_workshops": "Open workshops",
+      "requests_at_once": "Requests in progress for one person",
+      "worker_full": "Requests in progress on the server",
+      "server_strained": "Load of the server",
+      "storage_quota": "Storage of one person",
+      "file_size": "Size of a file",
+      "service_unreachable": "Parts of the server"
+    },
+    "buttons": {
+      "sandbox_workshops": "See the workshop",
+      "requests_at_once": "See my requests",
+      "worker_full": "See what the server is doing",
+      "server_strained": "See what the server is doing",
+      "storage_quota": "Open Files",
+      "service_unreachable": "Open Health"
+    },
+    "wait": "It goes on by itself as soon as it can.",
+    "waited": "Waiting time: {time}",
+    "raise": "Change the limit",
+    "room": "{count, plural, one {This server can take # at the same time.} other {This server can take up to # at the same time.}}",
+    "noRoom": "This server has no room for more: only a larger one would allow it.",
+    "ask": "The people who run this Bragnan can allow more."
   },
   "cards": {
     "title": "Requests",
@@ -1897,6 +1976,16 @@
     "table": "Table",
     "ticked": "Done",
     "notTicked": "Not done",
+    "app": {
+      "title": "Make an app of this",
+      "intro": "This answer becomes an app of yours, to open again whenever you need it.",
+      "keeps": "Its settings, tables and buttons work as they do here.",
+      "keys": "Your keys stay in your vault: the app only knows which APIs it needs.",
+      "private": "It stays a draft that only you can see until you install or publish it.",
+      "name": "Name",
+      "nameHint": "Leave it empty to take the title of the answer.",
+      "make": "Make the app"
+    },
     "asked": "You asked:",
     "none": "This request has no answer.",
     "copy": {
@@ -2006,6 +2095,61 @@
       "onAnother": "This model is too detailed for the phone’s own view. Open it with another app, or in Bragnan on a computer.",
       "open": "Open with another app",
       "turn": "Slide a finger to turn it around."
+    },
+    "live": {
+      "settings": "How this is kept up to date",
+      "refresh": "Read it again now",
+      "stale": "Could not be read again: this is what it showed before.",
+      "empty": "{api} has nothing to show here.",
+      "ask": "This part reads {asks} from {api}. You chose to be asked first.",
+      "allow": "Read it",
+      "readsOnly": "It only reads. Your key stays on the server.",
+      "keep": "Keep what was read",
+      "keepHelp": "Opening this answer again within that time asks {api} nothing.",
+      "keepNone": "Do not keep it",
+      "every": "Read it again by itself",
+      "everyHelp": "Only while it is on screen.",
+      "everyNone": "Never",
+      "seconds": "{n, plural, one {# second} other {# seconds}}",
+      "minutes": "{n, plural, one {# minute} other {# minutes}}",
+      "hours": "{n, plural, one {# hour} other {# hours}}",
+      "days": "{n, plural, one {# day} other {# days}}",
+      "apis": "Open my APIs",
+      "permissions": "Open Permissions",
+      "waysOut": "Open Ways out",
+      "fix": "Ask Bragnan to correct it",
+      "fixSay": "“{title}” could not be read from {api}. Correct it.",
+      "fixSaySend": "The button “{title}” could not send to {api}. Correct it.",
+      "unfinished": "Wait for the end of the answer.",
+      "sendTitle": "Send to {api}?",
+      "sendFields": "What you filled in is sent: {fields}.",
+      "sendWritten": "Only what this answer holds is sent, nothing else about you.",
+      "sendOnce": "You will not be asked again for this button.",
+      "sendEach": "This deletes something: you are asked every time.",
+      "sentTo": "Sent to {api}.",
+      "said": "{api} answered: “{said}”",
+      "changed": "What this shows has just changed. Check it, then press again.",
+      "again": "Fill it in again",
+      "problems": {
+        "invalid": "This part is not written correctly.",
+        "waiting": "{api} is waiting for your approval.",
+        "off": "{api} is turned off.",
+        "no_key": "{api} has no key that works.",
+        "read_only": "{api} may be read, not changed. You can allow changes in its settings.",
+        "no_connection": "No API named {api} is connected.",
+        "not_allowed": "Your permissions do not let Bragnan use this API.",
+        "unauthorized": "{api} refused the key, or the key does not give access to this.",
+        "not_found": "{api} has nothing at this address.",
+        "rate_limited": "{api} was asked too often. Try again later.",
+        "unreachable": "{api} does not answer for now.",
+        "timeout": "{api} took too long to answer.",
+        "refused": "{api} refused the request.",
+        "too_large": "{api} sent too much to show here.",
+        "not_json": "{api} answered with something that is not data.",
+        "misfit": "What {api} answered does not fit here.",
+        "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
+        "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out."
+      }
     }
   },
   "memory": {
@@ -2649,6 +2793,8 @@
       "instance": {
         "strain": "The server suffers",
         "sandbox_off": "The code sandbox is off",
+        "sandbox_limits": "Limits of the code sandbox",
+        "limit_reached": "Limit often reached",
         "update": "Update of Bragnan",
         "slow_request": "Slow request",
         "feature_request": "Feature asked for",
@@ -4240,7 +4386,9 @@
     "kinds": {
       "mobile": "Phone",
       "extension": "Browser extension",
-      "cli": "Terminal"
+      "cli": "Terminal",
+      "desktop": "Computer",
+      "web": "Browser"
     },
     "label": "Name (optional)",
     "labelHelp": "Shown in your devices until the device names itself.",
@@ -4248,7 +4396,8 @@
     "steps": {
       "mobile": "In the Bragnan app, choose “Scan the code” and scan this QR code, then check that the app shows the same instance key.",
       "extension": "In the Bragnan extension, enter this address and the code, then check that it shows the same instance key.",
-      "cli": "On your computer, run this command. It checks the key of this server before it sends the code."
+      "cli": "On your computer, run this command. It checks the key of this server before it sends the code.",
+      "desktop": "Your browser asks whether it may open Bragnan: accept, and the app connects by itself. If nothing happens, press the button, or type this code in the app."
     },
     "qrAlt": "QR code to pair a device with this Bragnan",
     "install": "The bragnan program is not on that computer yet? The guide says how to install it, on Linux and macOS.",
@@ -4263,7 +4412,20 @@
     "paired": "The device is paired. It appears in the list below.",
     "cancel": "Cancel",
     "close": "Close",
-    "devices": "Signed-in devices"
+    "devices": "Signed-in devices",
+    "openApp": "Open the Bragnan app",
+    "connect": {
+      "title": "Connect this computer",
+      "asks": "The Bragnan app on “{name}” asks to be connected to your account.",
+      "asksUnnamed": "The Bragnan app on this computer asks to be connected to your account.",
+      "account": "Account: {email}",
+      "gives": "It will open your Bragnan in its own window, signed in as you, and show your notifications. You can disconnect it at any time in My Bragnan, Devices.",
+      "careful": "Only continue if you have just asked for it in the app on this computer. If a page or a message sent you here, close this page.",
+      "connect": "Connect this computer",
+      "done": "This computer is connected. You can close this page and go back to the app.",
+      "invalid": "This address is not complete. Open the Bragnan app on your computer, type the address of your Bragnan, and it opens this page again by itself."
+    },
+    "desktopHelp": "The Bragnan app for Linux, Windows and macOS opens your Bragnan in its own window, with notifications and a shortcut. Install it, then type the address of your Bragnan in it: that is enough. Already installed? A code connects it from here."
   },
   "people": {
     "forMe": "Invitations for you",
@@ -4626,6 +4788,13 @@
           "other": "Something else"
         }
       },
+      "limits": {
+        "title": "Limits often reached",
+        "ok": "None in the last seven days: nobody had to wait for a place.",
+        "warning": "{count, plural, one {People often waited because of this limit in the last seven days.} other {People often waited because of these limits in the last seven days.}}",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "item": "{what}: limit reached {times, plural, one {# time} other {# times}} since {since}."
+      },
       "web_search": {
         "title": "Web search",
         "ok": "Bragnan searches the web with {service}.",
@@ -4899,7 +5068,9 @@
       "secret": "Use a secret you give it: {name} (it never sees the value)",
       "notifications": "Send you notifications",
       "toolWrite": "Change its data with “{tool}”",
-      "toolExternal": "Act outside Bragnan with “{tool}” (asks you first)"
+      "toolExternal": "Act outside Bragnan with “{tool}” (asks you first)",
+      "apiRead": "Read {asks} from {api}, through the connection you choose",
+      "apiSend": "Send {asks} to {api}, when you press its button"
     },
     "secrets": {
       "isSet": "Saved.",
@@ -5096,6 +5267,37 @@
         "hint": "Apps and skills written here stay on this instance."
       },
       "quotas": "In any case, each person sends at most {$personPerDay} apps or skills a day, with {$personPending} waiting for review, and the whole instance {$instancePerDay} a day, with {$instancePending} waiting."
+    },
+    "connect": {
+      "gone": "This app is no longer installed, or it is turned off.",
+      "through": "Goes through: {connections}",
+      "missing": "{name} is waiting for a connection to {apis}.",
+      "setUp": "Configure",
+      "askSetUp": "Ask Bragnan to configure it for me",
+      "askSetUpSay": "Configure the app “{name}” ({id}) for me: find which of my API connections it needs, and connect it.",
+      "title": "Configure {name}",
+      "intro": "Choose which of your connections the app goes through. Your keys stay in your vault: the app never sees them.",
+      "listLabel": "APIs this app needs",
+      "reads": "It reads",
+      "sends": "Its buttons send",
+      "connection": "Connection",
+      "connectionHint": "One of your connections to {api}.",
+      "noneFits": "You have no connection to {api} yet: add one, with a key of yours.",
+      "choose": "Choose a connection",
+      "sameApi": "To this API",
+      "otherApis": "Your other APIs",
+      "add": "Add a connection",
+      "otherTitle": "Use another API?",
+      "otherBody": "This app was made for {api}. With “{connection}”, what it reads may not be shown, and its buttons send there instead.",
+      "otherConfirm": "Use it anyway",
+      "openApis": "Open my APIs",
+      "turnOn": "Turn it on",
+      "allowChanges": "Allow changes",
+      "problems": {
+        "off": "“{connection}” is turned off.",
+        "waiting": "“{connection}” is waiting for your approval.",
+        "read_only": "“{connection}” may be read, not changed: the buttons of this app cannot send anything."
+      }
     }
   },
   "skills": {
@@ -6093,6 +6295,8 @@
       "refused": "The API answered with an error.",
       "https_required": "Enter an address that starts with https://.",
       "not_graphql": "This address does not answer like a GraphQL API.",
+      "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
+      "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out.",
       "not_openapi": "This is not an OpenAPI document (version 2 or 3, JSON or YAML).",
       "no_operations": "This document lists nothing the API can do.",
       "no_schema": "The API does not show its schema.",
@@ -7282,12 +7486,27 @@
         "hidden": "Hidden code",
         "instructions": "Orders given to an assistant",
         "injection": "Unsafe use of what someone typed",
+        "personal": "Something personal",
         "other": "Other"
       },
       "codes": {
         "hidden_characters": "Invisible characters, or characters that change the order the code is shown in.",
         "packed_code": "Code written on one very long line, which nobody can read.",
-        "unused_host": "The app asks to reach {value}, but none of its files uses this address."
+        "unused_host": "The app asks to reach {value}, but none of its files uses this address.",
+        "personal_email": "An email address: {value}",
+        "personal_phone": "A phone number: {value}",
+        "personal_iban": "A bank account: {value}",
+        "personal_name": "Your full name: {value}",
+        "personal_link": "A link to one of your files or to somebody in People."
+      },
+      "personal": {
+        "title": "It holds something personal",
+        "body": "Everybody who installs this app would see it. Bragnan can take it out for you, or you can send the app as it is.",
+        "fix": "Ask Bragnan to correct it",
+        "fixSay": "The app draft “{name}” ({id}) holds something personal, as its security review says. Take it out, build it again and tell me what you changed.",
+        "first": "Have it corrected, or say that you send it as it is.",
+        "keep": "Send it without changing anything",
+        "keepHint": "What the review found stays in the app, for everybody to see."
       }
     }
   },
@@ -7383,9 +7602,37 @@
   },
   "agentImports": {
     "title": "Import from another assistant",
-    "intro": "Bring your instructions, memory, skills, conversations and keys from OpenClaw, Hermes Agent, Claude Code or ChatGPT. You see everything before anything is imported.",
-    "sources": "Stop the assistant, then upload a zip or tar.gz of its folder (~/.openclaw, ~/.hermes or ~/.claude), or the data export ChatGPT sends you. The archive you import is kept, encrypted, until you delete it: nothing can be lost on the way.",
-    "choose": "Choose an archive",
+    "intro": "Bring your instructions, memory, conversations, automations, tasks, skills, files and keys from another assistant. You see everything before anything is imported.",
+    "sources": "Upload a zip or tar.gz of its folder, or the file it exports, as it comes: Bragnan sees by itself which assistant it is from. The archive you import is kept, encrypted, until you delete it: nothing can be lost on the way.",
+    "from": "Which assistant do you come from?",
+    "fromHint": "To see where its data is. Bragnan recognises it by itself.",
+    "how": {
+      "openclaw": "Stop it, then make a zip or tar.gz of the whole ~/.openclaw folder. Its own backup command leaves out older conversations. Bragnan can also fetch the folder from its server (SSH).",
+      "hermes": "Stop it, then make a zip or tar.gz of the whole ~/.hermes folder. Exporting a profile leaves out the conversations. Bragnan can also fetch the folder from its server (SSH).",
+      "claude_code": "Make a zip or tar.gz of the ~/.claude folder, or let Bragnan fetch it from its server (SSH).",
+      "chatgpt": "In ChatGPT: Settings, Data controls, Export data. A link to a zip comes by email. If there are several zips, import them one after the other.",
+      "claude": "In Claude: Settings, Privacy, Export data. If there are several zips (conversations, projects, memory), import them one after the other. The files you had sent are not in it.",
+      "gemini": "On takeout.google.com: choose My Activity, only Gemini Apps, and JSON as its format. Google does not say which conversation a question was in: those asked close together are put together.",
+      "grok": "In Grok: Settings, Data controls, Download your data. Import the zip as it comes.",
+      "deepseek": "In DeepSeek: Settings, Data, Export data. Import the zip as it comes.",
+      "mistral": "On admin.mistral.ai, Account: export your data. Import the zip as it comes.",
+      "perplexity": "In Perplexity: Settings, export your data. It has the questions and answers, not their sources.",
+      "openbot": "In OpenBot: make a transfer file, with the history and the files ticked. Passwords and keys are never in it.",
+      "nanobot": "Stop it, then make a zip or tar.gz of the whole ~/.nanobot folder, or let Bragnan fetch it from its server (SSH).",
+      "zeroclaw": "Stop it, then make a zip or tar.gz of the whole ~/.zeroclaw folder, or let Bragnan fetch it from its server (SSH).",
+      "nullclaw": "Stop it, then make a zip or tar.gz of the whole ~/.nullclaw folder, or let Bragnan fetch it from its server (SSH).",
+      "picoclaw": "Stop it, then make a zip or tar.gz of the whole ~/.picoclaw folder, or let Bragnan fetch it from its server (SSH).",
+      "nanoclaw": "Stop it, then make a zip or tar.gz of its data and groups folders together, or let Bragnan fetch them from its server (SSH).",
+      "open_webui": "The best is its data folder, with webui.db and the uploads. Without it, the export of all chats in its settings has the conversations only.",
+      "librechat": "It exports one conversation at a time, as JSON: put several in a zip to import them together.",
+      "lobehub": "In its settings, export all your data: a JSON file. Your files and knowledge bases are not in it.",
+      "anythingllm": "Its storage folder, with anythingllm.db, in a zip. Its chat export leaves out most of it.",
+      "khoj": "In its settings, export your chats: a JSON file.",
+      "goose": "The ~/.local/share/goose folder in a zip, with sessions/sessions.db.",
+      "jan": "Its data folder in a zip: the settings say where it is. The threads folder is in it.",
+      "chatbox": "In its settings, Data backup: export everything, conversations included."
+    },
+    "choose": "Choose a file",
     "uploading": "Uploading the archive",
     "reading": "Reading the archive…",
     "history": "Your imports",
@@ -7395,14 +7642,36 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Waiting for you",
       "running": "Importing",
       "done": "Imported",
       "failed": "Stopped",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "undoing": "Being undone",
+      "undone": "Undone"
     },
     "layers": {
       "profile": "About you",
@@ -7626,6 +7895,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Another folder"
       },
       "path": "Folder",
@@ -7673,7 +7946,9 @@
       "running": "What you chose is being imported. You can leave this page.",
       "done": "Everything you chose is now in Bragnan.",
       "failed": "The import stopped before its end. What was already imported stays.",
-      "cancelled": "This import was cancelled: nothing more comes from it."
+      "cancelled": "This import was cancelled: nothing more comes from it.",
+      "undoing": "What it brought is being taken away. You can leave this page.",
+      "undone": "What it had brought was taken away. The original archive stays, to import it again."
     },
     "platformInfo": "The assistant this conversation was imported from.",
     "cards": {
@@ -7722,6 +7997,7 @@
       "titleFailed": "The import from {platform} stopped",
       "titleDone": "Imported from {platform}",
       "names": {
+        "backup": "Backup of what you have now",
         "memory": "Instructions and memory",
         "skills": "Skills",
         "secrets": "Passwords and keys",
@@ -7738,7 +8014,8 @@
       "failed": "What was already imported is there, and the archive is kept. Try again: the import goes on from where it stopped, and nothing is added twice.",
       "progress": "Import progress",
       "show": "See the steps",
-      "see": "See the result"
+      "see": "See the result",
+      "backupHint": "Everything you have in Bragnan, so that you can go back to it."
     },
     "check": {
       "whole": "Everything the archive holds is here",
@@ -7759,6 +8036,23 @@
       "hint": "Kept encrypted, for you alone. Delete it once you are sure that nothing is missing.",
       "download": "Download",
       "confirm": "Delete the original archive? What was imported stays, but what was not can no longer be taken from it."
+    },
+    "undo": {
+      "button": "Undo this import",
+      "title": "Undo the import from {platform}?",
+      "message": "Everything it brought goes away: conversations, memory and what Bragnan learned from it, automations, tasks, skills, passwords and keys. Its files go to the trash. What you had before, and what you did since, stays. What you have now is backed up first, and the original archive stays.",
+      "confirm": "Undo the import",
+      "running": "Undoing the import from {platform}",
+      "steps": {
+        "backup": "Backup of what you have now",
+        "undo": "Taking away what the import brought"
+      },
+      "closable": "You can leave this page: it goes on by itself.",
+      "done": "The import from {platform} was undone",
+      "doneHint": "What it had brought is no longer in Bragnan. Its files are in the trash, and the backup made just before is in Backups.",
+      "again": "Import it again",
+      "backups": "See the backups",
+      "failed": "The import could not be undone. Nothing was taken away: try again."
     }
   },
   "outgoing": {
@@ -7852,6 +8146,47 @@
         "name": "Signal service (signal-cli)",
         "what": "Lets the assistant write and answer on Signal, as a Signal account linked to a phone. Once it runs, set Signal up in Administration, Connected services, then link the phone.",
         "removing": "The assistant stops answering on Signal. The account’s keys stay on the disk and come back if you install it again."
+      },
+      "tunnels": {
+        "name": "Tunnels (WireGuard, Tailscale)",
+        "what": "Lets the assistant reach websites through a home connection or a VPN, when a site refuses the address of this server. Once it runs, each person sets theirs up in My Bragnan, Ways out.",
+        "removing": "The ways out by WireGuard or Tailscale stop working, and what goes only through them stops with them: nothing goes directly instead. They come back if you install it again."
+      }
+    },
+    "memory": {
+      "title": "Memory of each service",
+      "intro": "The most each service may take of this server. Without a limit, one of them could leave nothing to the others.",
+      "needsManager": "Bragnan can change these limits with a button, once its manager runs. Until then, on the server, in the folder where Bragnan was installed, for example for 3 GB:",
+      "silent": "The manager does not answer. Check that its container runs with this command, on the server, in the folder where Bragnan was installed:",
+      "onPlatform": "Your platform sets the memory of each service: change it there.",
+      "uses": "Uses {used} of {most}.",
+      "usesUnlimited": "Uses {used}, without a limit.",
+      "limit": "{most} at most.",
+      "unlimited": "Without a limit.",
+      "chosen": "Chosen here.",
+      "busy": "Another job is running. Wait until it is finished.",
+      "change": "Change",
+      "changeOf": "Change the memory of: {name}",
+      "most": "Memory at most",
+      "range": "From {min} to {max}, which is all the memory of this server.",
+      "auto": "Automatic: {value}",
+      "empty": "When the field is empty, Bragnan chooses the amount.",
+      "belowUse": "It uses {used} now: with less, it could stop in the middle of its work.",
+      "restarts": "Only this service starts again, once what is under way has finished. If it does not run with that much memory, Bragnan gives it back what it had.",
+      "api": {
+        "name": "Bragnan itself (API)",
+        "about": "Answers the screens, the phone and the terminal. More memory helps when many people use Bragnan at the same time."
+      },
+      "worker": {
+        "name": "Work in the background (worker)",
+        "about": "Answers requests, reads files, and searches the memories by meaning. More memory helps with large files, several requests at once, and the precise model of the search."
+      },
+      "web": {
+        "name": "Screens (web)",
+        "about": "Sends the screens to browsers. It rarely needs more."
+      },
+      "part": {
+        "about": "This optional part has a limit of its own, apart from the rest of Bragnan."
       }
     },
     "backups": {
@@ -7872,7 +8207,23 @@
       "byHost": "My host backs this server up",
       "byHostHelp": "Health then stops asking for backups. Test a restore from time to time.",
       "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile.",
-      "kept": "Kept now: the {count, plural, one {last backup} other {last # backups}}{days, plural, =0 {} one {, not older than # day} other {, not older than # days}}{gb, plural, =0 {} other {, up to # GB in all}}."
+      "kept": "Kept now: the {count, plural, one {last backup} other {last # backups}}{days, plural, =0 {} one {, not older than # day} other {, not older than # days}}{gb, plural, =0 {} other {, up to # GB in all}}.",
+      "list": "Backups on this server",
+      "none": "None in the backups folder yet.",
+      "restore": "Restore",
+      "more": "{count, plural, one {Show # older backup} other {Show # older backups}}",
+      "blocked": {
+        "encrypted": "Encrypted: what opens it is not on this server, and that is what protects it. Restore it from the server, with your key:",
+        "no_checksum": "Its checksum file is missing, so nothing says that the backup is whole. Restore it from the server:",
+        "no_room": "The disk has too little room left to restore it safely. Free some space first."
+      },
+      "restoring": {
+        "everyone": "Everyone goes back to what they had when this backup was made: conversations, memory, files, settings and accounts.",
+        "lost": "What was done since then is no longer there.",
+        "first": "What is there now is backed up first. That backup will be at the top of this list.",
+        "stops": "Bragnan stops while it is restored: a few minutes, longer with many files. You may have to sign in again.",
+        "fails": "If Bragnan does not start with it, everything comes back by itself as it is now."
+      }
     },
     "antivirus": {
       "title": "Antivirus address",
@@ -7911,11 +8262,18 @@
         "backing_up": "Backing up",
         "downloading": "Downloading the new version",
         "starting": "Starting it and checking that it answers",
-        "going_back": "It did not start: going back to the previous version"
+        "going_back": "It did not start: going back to the previous version",
+        "restoring": "Putting the database and the files back"
       },
       "mainDomain": "Make {domain} the main domain",
       "restart": "Restart Bragnan",
-      "reboot": "Restart the server"
+      "reboot": "Restart the server",
+      "memory": "Change the memory: {part}",
+      "restore": "Go back to the backup of {date}",
+      "restoring": {
+        "verifying": "Checking that the backup is whole",
+        "going_back": "Bragnan did not start with it: what was there before is coming back"
+      }
     },
     "restart": {
       "title": "Restart",
@@ -8389,6 +8747,10 @@
       "agent_import_digest": "Read what was imported from another assistant",
       "agent_import_run": "Imported from another assistant",
       "agent_import_archive_deleted": "Deleted the archive of an import",
+      "agent_import_undo": "Took away what an import had brought",
+      "backups_make": "Asked for a backup of their own data",
+      "backups_delete": "Deleted a backup of their own data",
+      "backups_restore": "Went back to a backup of their own data",
       "app_blocked": "Blocked an app",
       "app_draft_installed": "Installed an app written by the assistant",
       "app_draft_submitted": "Sent an app written by the assistant to the registry",
@@ -8506,6 +8868,7 @@
       "admin_models_choice": "Changed who may choose a model per message",
       "admin_models_code_on_performance": "Turned the performance models for code on or off",
       "workspace_models_choice": "Changed who may choose a model in a space",
+      "answer_sent": "Sent something to an API from an answer",
       "api_connection_added": "Connected an API",
       "api_connection_proposed": "Proposed an API to connect",
       "api_connection_declined": "Declined a proposed API",
@@ -8517,7 +8880,11 @@
       "admin_user_role_changed": "Gave an account another role",
       "admin_autonomy_changed": "Changed how much Bragnan does without asking",
       "admin_kits_install": "Asked for a science kit to be installed",
-      "admin_kits_remove": "Uninstalled a science kit"
+      "admin_kits_remove": "Uninstalled a science kit",
+      "way_out_added": "Added a way out",
+      "way_out_changed": "Changed a way out",
+      "way_out_removed": "Removed a way out",
+      "app_connection_chosen": "Chose the connection an app goes through"
     },
     "areas": {
       "admin": "administration",
@@ -8525,6 +8892,7 @@
       "app": "apps",
       "apps": "apps",
       "auth": "sign-in",
+      "backups": "backups",
       "bootstrap": "setup",
       "browser": "the browser",
       "chat": "chats",
@@ -9042,6 +9410,36 @@
         "all": "Any model",
         "list": "{count, plural, one {# model} other {# models}}"
       }
+    },
+    "readsPictures": "Reads pictures.",
+    "textOnly": "Reads text only, no pictures."
+  },
+  "modelTrouble": {
+    "title": "The original error",
+    "original": "See the original error",
+    "hideOriginal": "Hide the original error",
+    "failed": {
+      "auth_failed": "The provider of this model refused its key. Check the key in the model settings, or choose another model.",
+      "rate_limited": "The provider of this model is receiving too many requests. Try again in a minute, or choose another model.",
+      "quota_exceeded": "There is no credit left at the provider of this model. Add some on its site, or choose another model.",
+      "bad_request": "The provider of this model refused the request. Try again, or choose another model.",
+      "model_not_found": "Its provider does not offer this model any more, or not with this key. Choose another model.",
+      "unavailable": "The provider of this model has a problem at the moment. Try again in a few minutes, or choose another model.",
+      "network_error": "The server could not reach the provider of this model. Try again in a moment, or choose another model.",
+      "destination_blocked": "This server is not allowed to connect to the address of this model. An administrator can allow it.",
+      "protocol_error": "The provider of this model sent an answer that could not be understood. Try again, or choose another model.",
+      "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
+      "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
+      "model_without_pictures": "This model does not read pictures. Choose one that does."
+    },
+    "pictures": {
+      "blind": "{model} does not read pictures",
+      "refused": "The pictures could not be read",
+      "about": "This answer was written without your pictures.",
+      "again": "You have a model that reads them: ask it the same thing.",
+      "choose": "Choose a model that reads pictures, then ask again.",
+      "settings": "Choose a model that reads pictures in your model settings, then ask again.",
+      "with": "Ask {model}"
     }
   },
   "tools": {
@@ -9178,7 +9576,10 @@
       "change_instance_setting": "Change a setting of the instance",
       "propose_setting": "Propose a setting",
       "teach_model": "Teach a small model a task",
-      "train_robot": "Train a robot in a simulation"
+      "train_robot": "Train a robot in a simulation",
+      "app_from_answer": "Make an app from an answer",
+      "app_page_apis": "See the APIs an app needs",
+      "app_page_connect": "Connect an app to an API"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -9295,7 +9696,10 @@
       "change_instance_setting": "Changes a setting for everyone on this Bragnan, once an administrator agrees.",
       "propose_setting": "Shows you a card with a setting filled in when one is in the way of what you asked; nothing changes before you accept.",
       "teach_model": "Has examples written to teach a small model one task, and says where each one stands.",
-      "train_robot": "Has a simulated robot learn by trying, and says how well it does."
+      "train_robot": "Has a simulated robot learn by trying, and says how well it does.",
+      "app_from_answer": "Turns an answer with settings or buttons into an app of yours.",
+      "app_page_apis": "Looks at which APIs your apps need, and which of your connections fit.",
+      "app_page_connect": "Chooses which of your API connections an app goes through."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -9412,7 +9816,10 @@
       "change_instance_setting": "For administrators: file sizes, space per person, retention, sign-in durations, limits of requests, model retries and learning. It asks every time, in every mode, with the value now and the new one. What asks for your password or a key (sign-in, network, trust, services, chat apps) is never changed from a conversation: it gives you the link to the screen. Every change is in the audit log.",
       "propose_setting": "When something off, not set up or set too low keeps it from doing what you asked, it shows a card under its answer with the setting filled in, the value now and the new one. Nothing changes until you accept, with the same checks as the screen: your password for what is sensitive, and the screen itself, filled in, when a key is needed. What your role does not cover is sent to your administrators, if you want. It never proposes a key, nor what decides who signs in or whose code is trusted. After reading a web page or an email, it fills in no address and nothing that asks for a password.",
       "teach_model": "The assistant has your main model write the examples, which counts in your usage, and tells you when they can be read. It cannot read them for you, choose the service or its price, or send anything: only you do, on the page of the model.",
-      "train_robot": "The robot is simulated on this server, in a workshop without internet, for {$robotMinutes} to {$robotMostMinutes} minutes, one at a time. The result, a scene and a table of numbers, goes to your Files. It drives no real robot."
+      "train_robot": "The robot is simulated on this server, in a workshop without internet, for {$robotMinutes} to {$robotMostMinutes} minutes, one at a time. The result, a scene and a table of numbers, goes to your Files. It drives no real robot.",
+      "app_from_answer": "Keeps an earlier answer of the conversation as the page of an app, word for word, when you ask for it. It is a draft only you can see: installing it asks you first, and your keys are never in it.",
+      "app_page_apis": "Lists the APIs that the pages of your installed apps read or send to, with what they ask of them, and your connections to the same APIs. It never sees your keys, and changes nothing.",
+      "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app."
     }
   },
   "notFound": {
@@ -10197,6 +10604,46 @@
         "count": "How many",
         "days": "Not older than, in days",
         "gb": "Not more than, in GB, all together"
+      },
+      "sandbox_programs": {
+        "name": "Programs and browser",
+        "about": "What the programs the assistant writes, the MCP servers and its browser may take of this server. A limit left empty follows the server's memory and processors.",
+        "runs": "At the same time",
+        "runsHint": "Programs and browsers together. The others wait their turn.",
+        "run_memory_mb": "Memory of a program",
+        "run_memory_mbHint": "A program that needs more is stopped.",
+        "run_cpus": "Processors of a program",
+        "run_cpusHint": "How fast one program may work.",
+        "run_pids": "Processes of a program",
+        "run_pidsHint": "How many things one program may do side by side.",
+        "run_work_mb": "Disk space of a program",
+        "run_work_mbHint": "For the files it reads and writes. Emptied when it ends.",
+        "browser_memory_mb": "Memory of a browser",
+        "browser_memory_mbHint": "Heavy pages need more."
+      },
+      "sandbox_workshops": {
+        "name": "Workshops",
+        "about": "What the workshops, where each person's assistant installs software, may take of this server. A limit left empty follows the server's memory and processors.",
+        "workshops": "Open at the same time",
+        "workshopsHint": "A workshop closes by itself when it is no longer used. The others wait their turn.",
+        "workshop_memory_mb": "Memory of a workshop",
+        "workshop_memory_mbHint": "Taken only while it is open.",
+        "workshop_cpus": "Processors of a workshop",
+        "workshop_cpusHint": "How fast it installs and computes.",
+        "workshop_disk_mb": "Disk space per person",
+        "workshop_disk_mbHint": "What each person's workshop may hold, its saved copies not counted.",
+        "workshop_keep_free_mb": "Always left free on the disk",
+        "workshop_keep_free_mbHint": "Under this, workshops install nothing more, so that Bragnan never runs out of space."
+      },
+      "sandbox_builds": {
+        "name": "Apps in Rust",
+        "about": "What building an app in Rust may take of this server. A limit left empty follows the server's memory and processors.",
+        "build_memory_mb": "Memory of a build",
+        "build_memory_mbHint": "With too little, large apps cannot be built.",
+        "build_cpus": "Processors of a build",
+        "build_cpusHint": "How fast an app is built.",
+        "build_work_mb": "Disk space of a build",
+        "build_work_mbHint": "Emptied when the build ends."
       }
     },
     "amounts": {
@@ -10917,6 +11364,9 @@
       "agent_import_digest": "Reading an import",
       "apps_new_versions": "Looking for new versions of apps and skills",
       "agent_import_run": "Importing from another assistant",
+      "agent_import_undo": "Taking away what an import brought",
+      "backups_make": "Backing up a member's data",
+      "backups_restore": "Putting a member's backup back",
       "apps_publications_check": "Asking the catalog what it decided",
       "apps_python_runtime": "Preparing Python for apps",
       "apps_review": "Security review of an app",
@@ -10939,6 +11389,7 @@
       "manager_backup": "Backup",
       "manager_install": "Installing a part of the server",
       "manager_main_domain": "Changing the main domain",
+      "manager_memory": "Changing the memory of a service",
       "manager_reboot": "Restarting the server",
       "manager_restart": "Restarting Bragnan",
       "manager_uninstall": "Removing a part of the server",
@@ -10964,7 +11415,8 @@
       "vault_sources_sync": "Syncing a password manager",
       "voice_install": "Installing a voice",
       "workshop_removals": "Removing workshop programs",
-      "workshop_work": "Work in the workshop"
+      "workshop_work": "Work in the workshop",
+      "manager_restore": "Restoring a backup of the server"
     }
   },
   "hologram": {
@@ -10976,6 +11428,244 @@
       "made": "Open what it made",
       "place": "Open {place}",
       "details": "See everything it did"
+    }
+  },
+  "memberBackups": {
+    "title": "Your backups",
+    "intro": "Everything you have in Bragnan at one moment, kept encrypted on this server. You can go back to any of them.",
+    "byItself": "One is also made by itself just before an import, before an import is undone, and before you go back to another one. The last {$backupsByItself} of those are kept.",
+    "now": "Back up now",
+    "full": "You keep {$backupsAsked} backups that you asked for, which is the most. Delete one to make another.",
+    "empty": "No backup yet. Make the first one now: it takes a few seconds, and nothing stops meanwhile.",
+    "making": "Being made…",
+    "failed": "This backup could not be made. Nothing else changed.",
+    "reasons": {
+      "asked": "Asked for by you",
+      "before_import": "Before an import",
+      "before_undo": "Before an import was undone",
+      "before_restore": "Before going back"
+    },
+    "reasonInfo": {
+      "asked": "You made this one with “Back up now”. It stays until you delete it.",
+      "before_import": "Made by itself just before an import started.",
+      "before_undo": "Made by itself just before an import was undone.",
+      "before_restore": "Made by itself just before you went back to another backup. Restore it to come back to where you were."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# conversation} other {# conversations}}",
+      "memory": "{count, plural, one {# memory} other {# memories}}",
+      "documents": "{count, plural, one {# document in memory} other {# documents in memory}}",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "files": "{count, plural, one {# file} other {# files}}",
+      "tasks": "{count, plural, one {# task} other {# tasks}}",
+      "automations": "{count, plural, one {# automation} other {# automations}}",
+      "vault": "{count, plural, one {# item in the vault} other {# items in the vault}}",
+      "skills": "{count, plural, one {# skill} other {# skills}}",
+      "events": "{count, plural, one {# event} other {# events}}",
+      "apps": "{count, plural, one {# app} other {# apps}}"
+    },
+    "nothing": "Nothing yet",
+    "size": "{size} on the server",
+    "held": "{size} of files you deleted since are kept for it",
+    "restore": "Restore",
+    "delete": "Delete this backup",
+    "deleteConfirm": "Delete the backup of {date}? What you have now does not change, but you will no longer be able to go back to that moment.",
+    "ask": {
+      "title": "Go back to {date}?",
+      "intro": "Everything you have in Bragnan becomes again what it was then.",
+      "back": "What you deleted since comes back.",
+      "changed": "What changed since is again as it was.",
+      "removed": "What you added since goes away.",
+      "safe": "What you have now is backed up first. To come back to it, restore that backup.",
+      "wait": "Until it ends, Bragnan takes no new request. It lasts from a few seconds to a few minutes.",
+      "password": "Your password",
+      "passwordWhy": "This replaces everything you have in Bragnan.",
+      "signInAgain": "Sign out and in again first: this replaces everything you have in Bragnan.",
+      "confirm": "Go back"
+    },
+    "going": {
+      "title": "Going back to {date}",
+      "titleDone": "You are back to {date}",
+      "titleFailed": "Going back to {date} did not work",
+      "saving": "Backup of what you have now",
+      "running": "Putting everything back",
+      "closable": "You can close this window or leave the page: it goes on by itself.",
+      "nothingChanged": "Nothing was changed: you have what you had before.",
+      "same": "Nothing had changed since that backup.",
+      "back": "{count, plural, one {# thing came back} other {# things came back}}",
+      "changed": "{count, plural, one {# thing is again as it was} other {# things are again as they were}}",
+      "removed": "{count, plural, one {# thing added since went away} other {# things added since went away}}",
+      "comeBack": "To come back to where you were, restore the backup “{reason}” made {time}.",
+      "show": "See"
+    },
+    "left": {
+      "title": "What is not in it",
+      "intro": "Going back leaves these as they are now:",
+      "account": "Your account: password, sign-ins and devices.",
+      "rights": "What you share and what you allowed: something you took back since does not come back by itself.",
+      "connections": "Connections to other services: mail, chat apps, GitHub, online drives, calendars. What is there stays there.",
+      "money": "What was spent.",
+      "private": "Private requests.",
+      "outside": "Robots, trained models and workshops."
+    }
+  },
+  "waysOut": {
+    "title": "Ways out",
+    "intro": "Some sites refuse everything that comes from a server. With a way out, they see another address: your home’s, for example.",
+    "sharedTitle": "Ways out for everyone",
+    "sharedIntro": "They serve every member of this instance. A member’s own way out is taken before these.",
+    "fromInstance": "From your instance",
+    "fromInstanceIntro": "An administrator set these up for everyone. Yours are taken first.",
+    "add": "Add a way out",
+    "empty": "No way out yet: every site sees the address of the server.",
+    "start": "The best address is your home’s, and it is free",
+    "startHint": "Sites expect visitors who are at home. They often refuse servers, and VPN services too.",
+    "others": "See the other choices",
+    "order": "For each use, the first one that is on is taken.",
+    "free": "Free",
+    "freeInfo": "Costs nothing.",
+    "limits": "Free with limits",
+    "limitsInfo": "A free plan with a limited amount of traffic or choice.",
+    "paid": "Paid",
+    "paidInfo": "Asks for a subscription with this service.",
+    "own": "Your own connection",
+    "vpns": "VPN and proxy services",
+    "needsTunnels": "Needs the “Tunnels” part of the server, which is not installed.",
+    "tunnelsMissing": "Tailscale and WireGuard need the “Tunnels” part of the server, which is not installed.",
+    "tunnelsAsk": "An administrator can install it.",
+    "tunnelsInstall": "Install it",
+    "service": "Go out by",
+    "chooseService": "Choose a service",
+    "services": {
+      "home_tailscale": {
+        "name": "My home, with Tailscale",
+        "about": "A computer, an Apple TV or a small box that stays on at home. Nothing to change on your internet box.",
+        "one": "Install Tailscale on a device that stays on at home, and sign in.",
+        "two": "In the app on that device, open “Exit node” and choose “Run as exit node”.",
+        "three": "On Tailscale’s website, open “Machines”, then the settings of that device, and allow it as an exit node.",
+        "four": "Still there, in “Settings” then “Keys”, generate an auth key and paste it here."
+      },
+      "home_router": {
+        "name": "My home, with my internet box",
+        "about": "Your box gives you a file, and nothing else has to stay on. It must have a WireGuard server.",
+        "one": "In the settings of your box, open the VPN server and turn on WireGuard.",
+        "two": "Add a device for Bragnan: do not reuse the file of your phone.",
+        "three": "Download its file and choose it here."
+      },
+      "home_pi": {
+        "name": "My home, with a Raspberry Pi",
+        "about": "For boxes without a VPN server: PiVPN gives you a WireGuard file.",
+        "one": "Install PiVPN on the Raspberry Pi and choose WireGuard.",
+        "two": "On your internet box, send the port PiVPN gives you to the Raspberry Pi.",
+        "three": "Add a client for Bragnan with “pivpn add”, and choose its file here."
+      },
+      "own_proxy": {
+        "name": "My own proxy",
+        "about": "An HTTP or SOCKS5 proxy you already have, at a public address."
+      },
+      "other_vpn": {
+        "name": "Another VPN",
+        "about": "Any service that gives a WireGuard file."
+      }
+    },
+    "vpnFile": "In your account there, create a WireGuard configuration file, for a router or for Linux, and choose it here.",
+    "vpnLogin": "In your account there, look for the address and the login of the proxy. They are often not those of your account.",
+    "vpnWarning": "Strict sites often refuse the addresses of VPN services too. Your home’s works more often, and it is free.",
+    "guide": "Read their guide",
+    "guideOf": "Guide for {name}",
+    "label": "Name",
+    "labelHint": "Left empty, the name of the service.",
+    "kind": "Kind of proxy",
+    "host": "Address",
+    "hostHint": "You can paste a whole address, with its port and its login.",
+    "port": "Port",
+    "username": "User name (optional)",
+    "password": "Password (optional)",
+    "file": "WireGuard file",
+    "fileHint": "Paste its text, or choose the file. It is kept encrypted, and nobody can read it here again.",
+    "fileChoose": "Choose the file",
+    "key": "Tailscale auth key",
+    "keyHint": "It is kept encrypted. Tailscale signs devices out after 180 days: to avoid it, turn off key expiry for Bragnan’s device in “Machines”.",
+    "kept": "Kept. Fill this in to replace it.",
+    "device": "Device to go out by",
+    "deviceHint": "The devices of your Tailscale network that let others go out by them.",
+    "deviceOff": "Switched off",
+    "deviceNone": "No device lets others go out by it yet. Check steps 2 and 3 on the device at home, then try again.",
+    "deviceUse": "Go out by it",
+    "uses": "What goes through it",
+    "use": {
+      "pages": "Reading pages",
+      "browser": "The browser",
+      "apis": "Connected APIs",
+      "code": "Programs"
+    },
+    "useHint": {
+      "pages": "Pages and documents your assistant reads.",
+      "browser": "When your assistant opens a site and clicks in it.",
+      "apis": "The services connected in “APIs”.",
+      "code": "Programs of the sandbox that may reach the internet."
+    },
+    "rule": "When",
+    "rules": {
+      "refused": "When a site refuses the server",
+      "sites": "Only for some sites",
+      "always": "Always"
+    },
+    "ruleHint": {
+      "refused": "The server tries first. If its address is refused, the way out is tried once. Nothing gets slower.",
+      "sites": "These sites always see the way out, the others the server.",
+      "always": "Every site sees the way out. Pages come at its speed."
+    },
+    "codeRefused": "Programs do not say that a site refused them: with this choice, they go out by the server.",
+    "sites": "Sites",
+    "sitesHint": "One per line. What is under a site counts too: shop.example.com with example.com.",
+    "sitesShort": "{count, plural, one {For # site} other {For # sites}}",
+    "note": "Each site’s own rules still apply, and you answer for what goes through. Whoever runs the way out sees which sites are visited, never what you write there.",
+    "saveCheck": "Save and check",
+    "again": "Check again",
+    "edit": "Edit",
+    "editOf": "Edit {name}",
+    "check": "Check",
+    "checkOf": "Check {name}",
+    "remove": "Remove {name}",
+    "removeConfirm": "Remove {name}? Sites will see the address of the server again.",
+    "enabled": "Use {name}",
+    "close": "Done",
+    "checking": "Going out by {name}…",
+    "checkingHint": "The first time can take up to a minute.",
+    "found": "It works: sites see {address}",
+    "foundIn": "It works: sites see {address} ({country})",
+    "seen": "Sites see {address}",
+    "seenIn": "Sites see {address} ({country})",
+    "checkedAt": "checked {date}",
+    "never": "If it stops working, nothing goes out by the server in its place: your assistant tells you.",
+    "status": {
+      "unchecked": "Not checked",
+      "ok": "Works",
+      "same_address": "Does not hide the server",
+      "device": "Choose a device",
+      "failed": "Does not work",
+      "off": "Off"
+    },
+    "why": {
+      "unchecked": "Check it to see which address sites see.",
+      "ok": "At the last check, sites saw its address.",
+      "same_address": "Sites still see the address of the server, so it is not used. Check that the device at home, or the proxy, really lets the traffic through.",
+      "unreachable": "It does not answer. Check that it is on, and its address.",
+      "login": "It refuses the user name, the password or the key.",
+      "site": "It answers, but reaches no site.",
+      "address": "Its address is not on the public internet.",
+      "protocol": "It does not answer as a proxy does. Try the other kind.",
+      "device": "Choose the device at home to go out by.",
+      "device_off": "The device at home is off, or cannot be found. Turn it on and check again."
+    },
+    "refused": {
+      "title": "{site} refuses the address of the server",
+      "about": "Sites often do this to servers. If they saw your home’s address, or a VPN’s, it could work.",
+      "setUp": "Set up a way out",
+      "turnOn": "Use “{name}” for this site",
+      "turnedOn": "“{name}” is now used when a site refuses the server. Ask again.",
+      "retry": "Ask again"
     }
   },
   "support": {
@@ -10991,6 +11681,11 @@
       "about": "Report a bug or propose an idea. Say which version you run, and what you did just before.",
       "open": "Open GitHub"
     },
-    "careful": "Both are public: never post a password, a key or a private conversation there. Found a security problem? <private>Report it in private</private>."
+    "careful": "Both are public: never post a password, a key or a private conversation there. Found a security problem? <private>Report it in private</private>.",
+    "sponsor": {
+      "title": "Sponsor Bragnan",
+      "intro": "Bragnan is free and open source. If it is useful to you, you can give once or every month on GitHub Sponsors, to NDNCI, the organization that makes it.",
+      "open": "Sponsor on GitHub"
+    }
   }
 }

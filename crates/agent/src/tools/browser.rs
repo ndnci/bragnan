@@ -30,6 +30,7 @@ use base64::engine::general_purpose::STANDARD;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::sqlx;
 use bragnan_files::{Limits, Stores, Upload};
+use bragnan_net::way_out::Written;
 use bragnan_notify::text;
 use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::{SandboxClient, SandboxSession};
@@ -37,6 +38,7 @@ use bragnan_sandbox::session::SessionRequest;
 use bragnan_vault::broker::{self, Resolved};
 use bragnan_vault::created;
 use bragnan_vault::totp::Totp;
+use bragnan_ways_out::{Refused, Tunnels, Use};
 use futures_util::StreamExt;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -46,6 +48,7 @@ use crate::browser_recording as recording;
 use crate::browser_sessions::{self as sessions, Control, DriverError};
 use crate::given::site;
 use crate::purchases;
+use crate::ways::{self, Taken};
 
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
@@ -92,10 +95,19 @@ impl BrowserAccess {
 
 struct Shared {
     access: BrowserAccess,
+    tunnels: Option<Tunnels>,
 }
 
 fn failed(e: bragnan_core::Error) -> ToolError {
-    ToolError::Failed(e.message)
+    e.into()
+}
+
+/// Whether the site refused the address the page was asked from, as the driver saw it.
+fn refusal_of(opened: &Value) -> Option<Refused> {
+    let seen = opened.get("refused")?;
+    let header = |name: &str| seen["headers"][name].as_str().map(str::to_owned);
+    let status = u16::try_from(opened["status"].as_u64()?).ok()?;
+    bragnan_ways_out::by_address(status, header, seen["page"].as_str().unwrap_or_default())
 }
 
 const PERSON_HAS_CONTROL: &str = "The person has taken over the browser in the live view: wait for them \
@@ -103,8 +115,14 @@ const PERSON_HAS_CONTROL: &str = "The person has taken over the browser in the l
 
 impl Shared {
     /// The run's browser (recorded in the database, so any worker finds it), started for `open`;
-    /// refused while the person drives it and past the per-person limit.
-    async fn session(&self, ctx: &ToolCtx, start: bool) -> Result<SandboxSession, ToolError> {
+    /// refused while the person drives it and past the per-person limit. A browser that starts takes `by`,
+    /// or the way out the person chose for it.
+    async fn session(
+        &self,
+        ctx: &ToolCtx,
+        start: bool,
+        by: Option<&Taken>,
+    ) -> Result<SandboxSession, ToolError> {
         let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
         if let Some(row) = sessions::get(&mut tx, ctx.run_id).await.map_err(failed)? {
             if row.control(time::OffsetDateTime::now_utc()) == Control::Person {
@@ -137,11 +155,20 @@ impl Shared {
         let allow = crate::sandbox_features::read_sites(&ctx.db, ctx.scope)
             .await
             .map_err(failed)?;
+        let chosen = match by {
+            Some(_) => None,
+            None => match ways::of(ctx, Use::Browser).await? {
+                Some(p) if !p.only_when_refused => Some(ways::open(&p, self.tunnels.as_ref()).await?),
+                _ => None,
+            },
+        };
+        let by = by.or(chosen.as_ref());
         let req = SessionRequest {
             command: Vec::new(),
             env: Default::default(),
             network: true,
             allow,
+            out: by.map(|t| Written::from(&t.out)),
             browser: true,
         };
         let opened = tokio::select! {
@@ -156,7 +183,8 @@ impl Shared {
             }
         })?;
         let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
-        sessions::insert(&mut tx, ctx.scope, ctx.run_id, session.id())
+        let label = by.map(|t| t.label.as_str());
+        sessions::insert(&mut tx, ctx.scope, ctx.run_id, session.id(), label)
             .await
             .map_err(failed)?;
         tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
@@ -535,11 +563,69 @@ impl Shared {
     /// Sends one command to the run's browser, starting it for `open` (again, when the controller
     /// closed it).
     async fn call(&self, ctx: &ToolCtx, method: &str, params: Value) -> Result<Value, ToolError> {
+        self.call_by(ctx, method, params, None).await
+    }
+
+    /// Opens a page. When the site refuses the address of the server, and the person keeps a way out for
+    /// that, the browser is started again by it, once. Not when it holds other sites, a sign-in or a cart
+    /// perhaps: they would be lost.
+    async fn open(&self, ctx: &ToolCtx, params: Value) -> Result<Value, ToolError> {
+        let asked = params["url"].as_str().and_then(site);
+        let r = self.call(ctx, "open", params.clone()).await;
+        let row = {
+            let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+            sessions::get(&mut tx, ctx.run_id).await.map_err(failed)?
+        };
+        let taken = row.as_ref().and_then(|b| b.way_out.clone());
+        let r = match (r, &taken) {
+            (Err(ToolError::Failed(m)), Some(label)) => {
+                return Err(ToolError::Failed(format!(
+                    "{m} This browser goes out by the way out “{label}”, which may be what fails: the person can \
+                     check it or turn it off: [Ways out]({}).",
+                    ways::PLACE
+                )));
+            }
+            (r, _) => r?,
+        };
+        let Some(by) = refusal_of(&r) else {
+            return Ok(r);
+        };
+        let spare = match &taken {
+            Some(_) => None,
+            None => ways::of(ctx, Use::Browser).await?.filter(|p| p.only_when_refused),
+        };
+        let Some(spare) = spare else {
+            return Err(ways::refused(by, taken.as_deref(), &asked.unwrap_or_default()));
+        };
+        let others = row.is_some_and(|b| b.opened_hosts.iter().any(|h| Some(h) != asked.as_ref()));
+        if others {
+            return Err(ToolError::Failed(format!(
+                "This site refuses the address of this server. The way out “{}” can be tried, in a new browser: \
+                 finish with the other sites, call browser_close, then open this page first.",
+                spare.label
+            )));
+        }
+        let other = ways::open(&spare, self.tunnels.as_ref()).await?;
+        self.close(ctx).await?;
+        let r = self.call_by(ctx, "open", params, Some(&other)).await?;
+        match refusal_of(&r) {
+            Some(by) => Err(ways::refused(by, Some(&other.label), "")),
+            None => Ok(r),
+        }
+    }
+
+    async fn call_by(
+        &self,
+        ctx: &ToolCtx,
+        method: &str,
+        params: Value,
+        by: Option<&Taken>,
+    ) -> Result<Value, ToolError> {
         let start = method == "open";
         let mut attempt = 0;
         loop {
             attempt += 1;
-            let session = self.session(ctx, start).await?;
+            let session = self.session(ctx, start, by).await?;
             let r = tokio::select! {
                 r = sessions::command(&session, method, params.clone(), WAIT) => r,
                 () = ctx.cancel.cancelled() => return Err(ToolError::Failed("Cancelled.".into())),
@@ -558,7 +644,7 @@ impl Shared {
                 Err(DriverError::Timeout) => {
                     Err(ToolError::Failed("The browser did not answer in time.".into()))
                 }
-                Err(DriverError::Unavailable(e)) => Err(ToolError::Failed(e.message)),
+                Err(DriverError::Unavailable(e)) => Err(e.into()),
                 Err(DriverError::Refused { message, reason }) => Err(
                     if reason.starts_with("invalid") || matches!(reason.as_str(), "not_found" | "ambiguous") {
                         ToolError::Invalid(message)
@@ -710,8 +796,8 @@ fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
-pub fn all(access: BrowserAccess) -> Vec<Arc<dyn Tool>> {
-    let shared = Arc::new(Shared { access });
+pub fn all(access: BrowserAccess, tunnels: Option<Tunnels>) -> Vec<Arc<dyn Tool>> {
+    let shared = Arc::new(Shared { access, tunnels });
     [
         Kind::Open,
         Kind::Read,
@@ -1348,7 +1434,7 @@ impl Tool for BrowserTool {
             match self.kind {
                 Kind::Open => {
                     let asked = args["url"].as_str().map(str::to_owned);
-                    let r = s.call(&ctx, "open", args).await?;
+                    let r = s.open(&ctx, args).await?;
                     s.visited(&ctx, asked.as_deref(), true).await;
                     s.visited(&ctx, r["url"].as_str(), true).await;
                     let status = r["status"]

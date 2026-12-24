@@ -30,7 +30,7 @@ use uuid::Uuid;
 
 use crate::{
     auth::Authed,
-    error::{ApiResult, Problem},
+    error::{ApiResult, BlockedDto, Problem},
     state::AppState,
 };
 
@@ -153,6 +153,9 @@ pub struct RunDto {
     pub finished_at: Option<String>,
     /// Its conversation is private: `with_memory` or `blank` (ADR-0118).
     pub private: Option<String>,
+    /// Why it has not started yet, in the answer to `GET /runs/{id}` only (ADR-0142).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub waits: Option<BlockedDto>,
     /// What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub question: Option<String>,
@@ -223,6 +226,7 @@ impl From<Run> for RunDto {
             started_at: r.started_at.map(rfc3339),
             finished_at: r.finished_at.map(rfc3339),
             private: r.private,
+            waits: None,
             question: None,
             attachments: None,
             files: None,
@@ -268,8 +272,8 @@ impl From<Message> for MessageDto {
 pub struct ConversationDto {
     pub id: Uuid,
     pub title: Option<String>,
-    /// The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an
-    /// imported conversation is read only.
+    /// The agent it was imported from (`openclaw`, `chatgpt`…, and the others an import reads);
+    /// an imported conversation is read only.
     pub imported_from: Option<String>,
     #[schema(format = DateTime)]
     pub created_at: String,
@@ -396,7 +400,10 @@ pub async fn get(
         }
         _ => None,
     };
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    let waits = runs::waits(&state.db, ctx.scope(), &run).await?.map(Into::into);
     Ok(Json(RunDto {
+        waits,
         question,
         attachments,
         files,

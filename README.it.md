@@ -108,6 +108,19 @@ I template per **Coolify**, **Dokploy** e **OpenShip** si trovano in [`deploy/pl
 
 A riposo i quattro servizi usano insieme circa 150 MiB di memoria; vedi [Utilizzo delle risorse](docs/operations/resources.md) per le misurazioni a riposo e sotto carico.
 
+<!-- from 404e9eb7a8f8 -->
+## Passare da un altro assistente
+
+Quello che hai costruito altrove viene con te: conversazioni, memoria, istruzioni, skill, automazioni, attività, file e chiavi.
+
+1. Consegna a Bragnan il file che l'altro assistente esporta, oppure lascia che recuperi la cartella dal tuo server via SSH.
+2. Riconosce da solo da quale assistente arrivano i dati e mostra cosa ha trovato e dove finirà ogni cosa.
+3. Deseleziona ciò che non vuoi, poi premi **Importa**.
+
+Legge i dati di 24 assistenti: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan e
+Chatbox. Quello che hai viene salvato in un backup subito prima, un'importazione può essere annullata e le automazioni arrivano in pausa. L'archivio originale viene conservato crittografato, finché non lo elimini. La [guida](docs/guide/import-from-another-assistant.md) spiega come ottenere il file da ciascuno e che cosa alcuni non vi includono.
+
 <!-- from 1f497189a5c1 -->
 ## Cosa fa
 
@@ -197,18 +210,18 @@ Tutto il resto è opzionale e può essere aggiunto in seguito: OpenID Connect pe
 descritta in [`.env.example`](.env.example); i segreti possono anche essere forniti come file (`*_FILE`). I provider
 di modelli, la posta in uscita, i budget, lo storage, le persone e i permessi vengono impostati nell'app, da un amministratore.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API e riga di comando
 
-Tutto ciò che fa l'app passa attraverso un'API HTTP documentata sotto `/api/v1`; ogni istanza serve
-il proprio documento OpenAPI all'indirizzo `/api/openapi.json`. I token API personali permettono agli script di agire come te:
+Tutto ciò che fa l'app passa attraverso un'API HTTP documentata sotto `/api/v1`; ogni istanza fornisce il proprio documento OpenAPI all'indirizzo `/api/openapi.json`. I token API personali permettono agli script di agire come te:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Da un terminale del tuo computer, `bragnan` parla con il tuo assistente, gli invia ciò che un pipe gli passa, risponde alle sue
-domande e accede ai tuoi file, alle tue attività e alle tue impostazioni:
+Sul tuo computer, [un'app](docs/guide/desktop.md) per Linux, Windows e macOS apre il tuo Bragnan in una finestra dedicata, con le sue notifiche e una scorciatoia da qualsiasi programma.
+
+Da un terminale del tuo computer, `bragnan` parla con il tuo assistente, gli invia ciò che arriva da un pipe, risponde alle sue domande e accede ai tuoi file, attività e impostazioni:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -216,10 +229,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Vedi [Bragnan in un terminale](docs/guide/terminal.md).
 
-Il client TypeScript tipizzato si trova in [`packages/sdk`](packages/sdk). Il comando `bragnan` all'interno
-del container API è un altro, e copre ciò di cui un operatore ha bisogno: `doctor`, migrazioni, link di configurazione, account,
-lavori in background, rotazione delle chiavi. Vedi [L'API](docs/reference/api.md) e
-[Il comando bragnan](docs/operations/cli.md).
+Il client TypeScript tipizzato si trova in [`packages/sdk`](packages/sdk). Il comando `bragnan` all'interno del container API è un altro comando, e copre ciò di cui un operatore ha bisogno: `doctor`, migrazioni, link di configurazione, account, lavori in background, rotazione delle chiavi. Vedi [L'API](docs/reference/api.md) e [Il comando bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Risoluzione dei problemi
@@ -242,14 +252,15 @@ Bragnan detiene le chiavi della tua posta, dei tuoi file e del tuo denaro, quind
 
 **<https://docs.bragnan.com>**: installazione, l'assistente di configurazione, guide per ogni funzionalità, modelli e costi, backup e ripristini, abbinamento dei dispositivi, creazione di app, l'API, sicurezza e architettura. I sorgenti sono in [`docs/`](docs); `make docs-dev` li serve in locale.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Community
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: fai una domanda, ottieni aiuto con un'installazione, mostra cosa hai creato.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: segnala un bug o proponi un'idea. Un problema di sicurezza passa attraverso
   [SECURITY.md](SECURITY.md), mai un issue pubblico.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: dona una volta o ogni mese a NDNCI, l'organizzazione che sviluppa Bragnan, se ti è utile.
 
-Nell'app, entrambi sono in **Il mio Bragnan → Supporto**.
+Nell'app, tutti e tre sono in **Il mio Bragnan → Supporto**.
 
 <!-- from 0d743703ccfd -->
 ## Contribuire

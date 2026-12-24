@@ -42,6 +42,7 @@ crates/
   api/             Axum HTTP server, OpenAPI, SSE, middleware
   worker/          job runner + scheduler binary
   cli/             `bragnan` admin CLI, inside the server image
+  paired/          what the programs of people's computers share: pairing, tokens, calls (ADR-0143)
   terminal/        `bragnan` for people's computers: a client of the HTTP API (ADR-0113)
   storage/         object stores: local disk and S3-compatible (SigV4), staging, probes
   views/           what an answer shows besides text (contracts/answer-views.json), as text and pictures
@@ -148,6 +149,10 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     `crates/agent/src/settings_catalog.rs`, a new instance setting is found by `find_settings` by itself, and
     what asks for a password or a key on its screen is never changed from a conversation. A new screen says
     how the terminal does the same in `crates/terminal/src/places.rs`. Tests compare the lists; do not add an exception to them, add the missing side.
+14. **Alerts**: what went wrong, or needs care, is said in the `Alert` of Mantine, with its colour and its mark, never in a
+    paragraph in red or orange nor beside a warning icon drawn by hand (`apps/web/src/lib/alerts.test.ts` checks; the
+    list of what was there before only gets shorter). The phone app has `Notice` (`apps/mobile/src/ui/kit.tsx`). The
+    state of something in a list is a badge at the top of its card, at the end of the line, above its buttons.
 
 ## Disk space
 

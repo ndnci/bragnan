@@ -69,13 +69,13 @@ function incomplete(locale: string, catalog: Map<string, string>): string[] {
 describe("counts", () => {
   for (const locale of locales) {
     it(`have every form ${locale} needs`, () => {
-      for (const app of ["", "mobile", "extension", "demo"])
+      for (const app of ["", "mobile", "extension", "desktop", "demo"])
         expect(incomplete(locale, flatten(load(locale, app))), app || "web").toEqual([]);
     });
   }
 });
 
-for (const app of ["mobile", "extension", "demo"]) {
+for (const app of ["mobile", "extension", "desktop", "demo"]) {
   describe(`${app} catalogs`, () => {
     const reference = flatten(load("en", app));
     for (const locale of locales) {
@@ -115,7 +115,7 @@ describe("translation catalogs", () => {
   }
 
   it("writes the name the same everywhere: never spelled out in another alphabet", () => {
-    for (const app of ["", "mobile", "extension"]) {
+    for (const app of ["", "mobile", "extension", "desktop"]) {
       const named = [...flatten(load("en", app))].filter(([, text]) => text.includes("Bragnan"));
       for (const locale of locales) {
         const cat = flatten(load(locale, app));

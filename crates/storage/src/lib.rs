@@ -45,6 +45,7 @@ pub enum StoreError {
 
 impl From<StoreError> for bragnan_core::Error {
     fn from(e: StoreError) -> Self {
+        use bragnan_core::blocks::{Blocked, Kind};
         use bragnan_core::error::ErrorKind;
         let kind = match &e {
             StoreError::NotFound => ErrorKind::NotFound,
@@ -58,7 +59,13 @@ impl From<StoreError> for bragnan_core::Error {
             StoreError::TooLarge => "The file is larger than allowed.".to_owned(),
             _ => "File storage is not available right now.".to_owned(),
         };
-        bragnan_core::Error::new(kind, message).with_source(e)
+        let full = matches!(e, StoreError::TooLarge);
+        let error = bragnan_core::Error::new(kind, message).with_source(e);
+        if full {
+            error.blocked(Blocked::new(Kind::FileSize))
+        } else {
+            error
+        }
     }
 }
 

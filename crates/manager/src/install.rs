@@ -5,6 +5,7 @@ use std::process::Stdio;
 
 use tokio::process::Command;
 
+use crate::memory::{self, Service, ServiceMemory};
 use crate::usage::{self, Gpu, Part};
 use crate::{Component, ComponentStatus};
 
@@ -41,6 +42,15 @@ impl Install {
         self.dir.join("manager")
     }
 
+    pub fn backups_dir(&self) -> PathBuf {
+        self.dir.join("backups")
+    }
+
+    /// The backups there are, newest first.
+    pub fn backups(&self) -> Vec<crate::backups::BackupFile> {
+        crate::backups::list(&self.backups_dir(), machine(&self.dir).2)
+    }
+
     /// A value of `.env`, read as the installer reads it: the last line that sets it.
     pub fn setting(&self, key: &str) -> Option<String> {
         let text = std::fs::read_to_string(self.dir.join(".env")).ok()?;
@@ -69,9 +79,22 @@ impl Install {
             .unwrap_or_else(|| "bragnan".into())
     }
 
-    fn installed(&self, c: Component) -> bool {
+    fn has_profile(&self, name: &str) -> bool {
         self.setting("COMPOSE_PROFILES")
-            .is_some_and(|p| p.split(',').any(|p| p.trim() == c.name()))
+            .is_some_and(|p| p.split(',').any(|p| p.trim() == name))
+    }
+
+    fn installed(&self, c: Component) -> bool {
+        self.has_profile(c.name())
+    }
+
+    /// The memory each service may use, on a machine with `machine_bytes`.
+    pub fn memory(&self, machine_bytes: u64) -> Vec<ServiceMemory> {
+        memory::read(
+            machine_bytes,
+            |key| self.setting(key),
+            |s| matches!(s, Service::Api | Service::Worker | Service::Web) || self.has_profile(s.name()),
+        )
     }
 
     pub async fn components(&self) -> Vec<ComponentStatus> {
@@ -98,6 +121,15 @@ fn setting_in(text: &str, key: &str) -> Option<String> {
         .filter(|v| !v.is_empty())
 }
 
+/// Why Docker refused: its last line, without the advice to read its help that recent versions end with.
+fn why(said: &str) -> String {
+    said.lines()
+        .map(str::trim)
+        .rfind(|l| !l.is_empty() && !(l.starts_with("Run 'docker ") && l.contains("--help")))
+        .unwrap_or("docker failed")
+        .to_owned()
+}
+
 /// Runs the Docker command line and returns what it printed.
 pub async fn docker<S: AsRef<std::ffi::OsStr>>(args: &[S]) -> Result<String, String> {
     let out = Command::new("docker")
@@ -108,13 +140,7 @@ pub async fn docker<S: AsRef<std::ffi::OsStr>>(args: &[S]) -> Result<String, Str
         .await
         .map_err(|e| format!("docker: {e}"))?;
     if !out.status.success() {
-        let said = String::from_utf8_lossy(&out.stderr);
-        return Err(said
-            .lines()
-            .next_back()
-            .unwrap_or("docker failed")
-            .trim()
-            .to_owned());
+        return Err(why(&String::from_utf8_lossy(&out.stderr)));
     }
     Ok(String::from_utf8_lossy(&out.stdout).trim().to_owned())
 }
@@ -220,6 +246,15 @@ mod tests {
     #![allow(clippy::unwrap_used)]
 
     use super::*;
+
+    #[test]
+    fn what_docker_refused_is_said_and_not_its_advice() {
+        let conflict = "docker: Error response from daemon: Conflict. The container name \"/a\" is already in use.\n\n\
+                        Run 'docker run --help' for more information\n";
+        assert!(why(conflict).ends_with("is already in use."));
+        assert_eq!(why("one\ntwo\n"), "two");
+        assert_eq!(why(""), "docker failed");
+    }
 
     #[test]
     fn settings_are_read_like_the_installer_does() {

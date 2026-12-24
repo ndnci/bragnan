@@ -158,7 +158,9 @@ async fn login_and_revocation() {
         .await
         .expect("auth")
         .expect("ok");
-    let sessions = session::list(&db, ctx.scope()).await.expect("list");
+    let sessions = session::list(&db, ctx.scope(), ctx.session_id)
+        .await
+        .expect("list");
     assert_eq!(sessions.len(), 2);
 
     // Revoke the bootstrap web session from the mobile session.

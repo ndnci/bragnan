@@ -3,6 +3,8 @@
  * events the web app follows): the streamed answer, the actions taken and the approvals asked.
  */
 import type { Shown } from "./asked";
+import { blockedOf, type Blocked } from "./blocks";
+import { modelFailure, picturesUnseen, type ModelFailure, type PicturesUnseen } from "./modelTrouble";
 import type { PlanStep } from "./stages";
 
 export type RunPhase =
@@ -20,6 +22,10 @@ export interface RunStep {
   summary: string | null;
   /** What it created or changed: `task`, `api`… with its id. */
   subject?: { kind: string; id: string } | null;
+  /** What it waits for while it runs, or what was full when it failed (ADR-0142). */
+  blocked?: Blocked | null;
+  /** Since when it waits. */
+  since?: string | null;
 }
 
 export interface Approval {
@@ -110,7 +116,12 @@ export interface RunView {
   /** What it means to do, when it made a plan. */
   plan: PlanStep[];
   approvals: Approval[];
+  /** What went wrong, in the words of the server or of the provider of the model. */
   error: string | null;
+  /** What the model failed at, when it is why the request failed: said in a sentence of the app. */
+  failure: ModelFailure | null;
+  /** The pictures its model could not read (ADR-0145). */
+  unseen: PicturesUnseen | null;
   /**
    * The limit it waits at with what it found, while paused there (ADR-0098): `request_budget`,
    * `cost_unknown` (a budget that cannot be followed) and `time_limit` may be the person's own, the
@@ -133,6 +144,8 @@ export const emptyRun: RunView = {
   plan: [],
   approvals: [],
   error: null,
+  failure: null,
+  unseen: null,
   limit: null,
   pausing: false,
   stopping: false,
@@ -228,6 +241,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
                 status: str(p.status) ?? s.status,
                 summary: str(p.summary) ?? s.summary,
                 ...(kind && of ? { subject: { kind, id: of } } : {}),
+                blocked: blockedOf(p.blocked),
+                since: str(p.since) ?? null,
               }
             : s,
         ),
@@ -263,12 +278,14 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
         approvals: v.approvals.map((a) => (a.id === id ? { ...a, status: str(p.status) ?? a.status } : a)),
       };
     }
+    case "pictures.unseen":
+      return { ...v, unseen: picturesUnseen(p) };
     case "run.choices":
       return p.limit === true ? { ...v, limit: str(p.reason) ?? null } : v;
     case "run.status": {
       const phase = str(p.status) as RunPhase | undefined;
       if (!phase) return v;
-      const error = (p.error ?? null) as { message?: string } | null;
+      const error = (p.error ?? null) as { code?: string; message?: string } | null;
       // Going on again, or over: it no longer waits at a limit.
       const works = phase === "queued" || phase === "running";
       const told = (asked: unknown, before: boolean) => (typeof asked === "boolean" ? asked : before);
@@ -276,6 +293,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
         ...v,
         phase,
         error: error?.message ?? v.error,
+        failure: error ? modelFailure(error.code) : v.failure,
         limit: phase === "paused" ? v.limit : null,
         pausing: phase === "running" && told(p.pause_requested, v.pausing),
         stopping: !isTerminal(phase) && told(p.cancel_requested, v.stopping),

@@ -1,3 +1,4 @@
+import { apiPermission } from "@bragnan/client/answerApp";
 import type { App } from "@/lib/api";
 
 type Localized = Record<string, string>;
@@ -10,7 +11,11 @@ export function localized(text: Localized, locale: string): string {
 type T = (key: string, values?: Record<string, string | number>) => string;
 
 /** What names the tools of a permission list: a version of an app, or an app's page. */
-export type ToolTitles = { tools: { name: string; title: Localized }[] };
+export type ToolTitles = {
+  tools: { name: string; title: Localized }[];
+  /** The APIs its page needs, where they are known by more than their short name. */
+  apis?: { name: string; title: Localized }[];
+};
 
 /** The tool titles of an app's page, keyed by tool name. */
 export function toolsOf(titles: Record<string, Localized>): ToolTitles {
@@ -28,6 +33,14 @@ export function describePermission(
   version?: ToolTitles,
   secretLabels?: Record<string, string>,
 ): string {
+  const asked = apiPermission(permission);
+  if (asked) {
+    const api = version?.apis?.find((x) => x.name === asked.api);
+    return t(asked.sends ? "permissions.apiSend" : "permissions.apiRead", {
+      asks: asked.asks,
+      api: api ? localized(api.title, locale) : asked.api,
+    });
+  }
   const [kind, a, b] = permission.split(":");
   const toolTitle = (name: string) => {
     const tool = version?.tools.find((x) => x.name === name);

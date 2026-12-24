@@ -1,6 +1,6 @@
 # A version tag (v1.2.3, v1.2.3-rc.1) is published as a GitHub release, with no further step:
 # the installer, the deployment bundle, the platform templates, the browser extension and the
-# terminal client, listed
+# terminal client and the desktop app, listed
 # in SHA256SUMS. SHA256SUMS is signed with Sigstore (keyless, this workflow's identity) and every
 # file gets a build provenance attestation. From the same tag, images.yml builds and signs the
 # images. Once the release is out, this workflow starts docs.yml on main, so the documentation
@@ -40,8 +40,13 @@ jobs:
     with:
       ref: ${{ inputs.tag || github.ref_name }}
 
+  desktop:
+    uses: ./.github/workflows/desktop.yml
+    with:
+      ref: ${{ inputs.tag || github.ref_name }}
+
   release:
-    needs: [checked, terminal]
+    needs: [checked, terminal, desktop]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -74,6 +79,21 @@ jobs:
           pattern: terminal-*
           merge-multiple: true
           path: dist/release/${{ env.TAG }}
+      - name: Desktop app for each system
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: dist/release/${{ env.TAG }}
+      - name: Sign what the desktop app updates itself with
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.BRAGNAN_DESKTOP_SIGNING_KEY }}
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo "::warning::BRAGNAN_DESKTOP_SIGNING_KEY is not set: the desktop app will not update itself to $TAG"
+            exit 0
+          fi
+          node scripts/desktop-updates.mjs "$TAG" "dist/release/$TAG"
       - name: Release files
         env:
           # The project's own addresses (repository variables); without them, GitHub's.

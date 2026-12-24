@@ -15,7 +15,8 @@ import {
   type ViewStyle,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useTheme } from "./theme";
+import { Icon } from "./icons";
+import { mix, useTheme } from "./theme";
 import { Text, TextInput } from "@/ui/Text";
 
 export function Screen({
@@ -32,33 +33,39 @@ export function Screen({
   const body = <View style={styles.body}>{children}</View>;
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: t.bg }]} edges={["left", "right", "bottom"]}>
-      {scroll ? (
+      {!scroll ? (
+        body
+      ) : Platform.OS === "ios" ? (
         <ScrollView ref={scroller} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
           {body}
         </ScrollView>
       ) : (
-        body
+        <AboveKeyboard>
+          <ScrollView ref={scroller} keyboardShouldPersistTaps="handled">
+            {body}
+          </ScrollView>
+        </AboveKeyboard>
       )}
     </SafeAreaView>
   );
 }
 
 /**
- * Keeps what it holds above the keyboard, on an iPhone: how far down the screen it starts is measured,
- * since what is above it (a header, a notice) is not in what the system says of the keyboard. Android
- * counts the open keyboard in the safe area at the bottom, which the screens and the tabs leave free.
+ * Keeps what it holds above the keyboard: how far down the screen it starts is measured, since what is
+ * above it (a header, a notice) is not in what the system says of the keyboard. The safe area at the
+ * bottom does not count the keyboard, on Android either. Where the system makes the window smaller by
+ * itself, nothing is under the keyboard any more and nothing is added.
  */
 export function AboveKeyboard({ children }: { children: ReactNode }) {
   const box = useRef<HostInstance>(null);
   const [top, setTop] = useState(0);
   return (
-    <View ref={box} style={styles.fill} onLayout={() => box.current?.measureInWindow((_x, y) => setTop(y))}>
-      <KeyboardAvoidingView
-        style={styles.fill}
-        behavior="padding"
-        enabled={Platform.OS === "ios"}
-        keyboardVerticalOffset={top}
-      >
+    <View
+      ref={box}
+      style={styles.fill}
+      onLayout={() => box.current?.measure((_x, _y, _w, _h, _left, top) => setTop(top))}
+    >
+      <KeyboardAvoidingView style={styles.fill} behavior="padding" keyboardVerticalOffset={top}>
         {children}
       </KeyboardAvoidingView>
     </View>
@@ -86,6 +93,33 @@ export function Note({ children, tone }: { children: ReactNode; tone?: "danger" 
     <Text accessibilityLiveRegion={tone ? "polite" : "none"} style={[styles.note, { color }]}>
       {children}
     </Text>
+  );
+}
+
+/**
+ * What went wrong or needs care, on a background of its own with its mark, as the Alert of the web app: never only
+ * words in a colour.
+ */
+export function Notice({
+  children,
+  tone = "warn",
+}: {
+  children: ReactNode;
+  tone?: "danger" | "warn" | "ok";
+}) {
+  const t = useTheme();
+  return (
+    <View
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
+      style={[
+        styles.alert,
+        { backgroundColor: mix(t[tone], t.surface, 0.12), borderColor: mix(t[tone], t.surface, 0.3) },
+      ]}
+    >
+      <Icon name={tone === "ok" ? "check" : "alert"} color={t[tone]} size={18} />
+      <Text style={[styles.note, { flex: 1, color: t.text }]}>{children}</Text>
+    </View>
   );
 }
 
@@ -226,6 +260,14 @@ const styles = StyleSheet.create({
   body: { padding: 16, gap: 12 },
   title: { fontSize: 22, fontWeight: "600" },
   label: { fontSize: 16 },
+  alert: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 10,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+  },
   note: { fontSize: 13, lineHeight: 18 },
   card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 14, padding: 14, gap: 10 },
   button: {

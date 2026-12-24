@@ -30,9 +30,11 @@ bragnan-db = { path = "crates/db" }
 bragnan-queue = { path = "crates/queue" }
 bragnan-identity = { path = "crates/identity" }
 bragnan-vault = { path = "crates/vault" }
+bragnan-ways-out = { path = "crates/ways-out" }
 bragnan-settings = { path = "crates/settings" }
 bragnan-agent = { path = "crates/agent" }
 bragnan-net = { path = "crates/net" }
+bragnan-paired = { path = "crates/paired" }
 bragnan-storage = { path = "crates/storage" }
 bragnan-files = { path = "crates/files" }
 bragnan-drives = { path = "crates/drives" }
@@ -43,6 +45,7 @@ bragnan-evals = { path = "crates/evals" }
 bragnan-notify = { path = "crates/notify" }
 bragnan-views = { path = "crates/views" }
 bragnan-automations = { path = "crates/automations" }
+bragnan-backups = { path = "crates/backups" }
 bragnan-tasks = { path = "crates/tasks" }
 bragnan-apps = { path = "crates/apps" }
 bragnan-apis = { path = "crates/apis" }
@@ -51,6 +54,7 @@ bragnan-channels = { path = "crates/channels" }
 bragnan-mcp = { path = "crates/mcp" }
 bragnan-oauth = { path = "crates/oauth" }
 bragnan-sandbox = { path = "crates/sandbox" }
+bragnan-tunnels = { path = "crates/tunnels" }
 bragnan-releases = { path = "crates/releases" }
 bragnan-manager = { path = "crates/manager" }
 bragnan-addresses = { path = "crates/addresses" }

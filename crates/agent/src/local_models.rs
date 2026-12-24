@@ -586,7 +586,9 @@ impl LocalModels {
             .filter_map(|m| {
                 let known = abilities.iter().find(|a| a.id == m.name);
                 let mut wanted: Vec<ModelUse> = Vec::new();
-                for u in uses(&m.name, known.map_or(&[], |a| &a.can)) {
+                let does = uses(&m.name, known.map_or(&[], |a| &a.can));
+                let sees = known.map(|_| does.contains(&Use::Vision));
+                for u in does {
                     let u = model_use(u);
                     if !wanted.contains(&u) {
                         wanted.push(u);
@@ -597,6 +599,7 @@ impl LocalModels {
                     display_name: None,
                     context_window: known.and_then(|a| a.context),
                     uses: wanted,
+                    sees,
                 })
             })
             .collect();

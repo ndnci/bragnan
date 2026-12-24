@@ -17,6 +17,7 @@ import {
   UnstyledButton,
 } from "@mantine/core";
 import type {
+  ApiCall,
   ChecklistView,
   ChoicesView,
   ControlInput,
@@ -26,12 +27,14 @@ import type {
   QuizView,
 } from "@bragnan/client/views";
 import { niceStep } from "@bragnan/client/chart";
+import { namedValues } from "@bragnan/client/live";
 import { advisedFirst, answersAsMessage, fieldOptions, type FormValue, IN_VIEW } from "@bragnan/client/views";
 import { IconCheck, IconRestore, IconSend, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { MultiSelect, Select } from "../../Select";
 import { DisabledReason, SubmitButton } from "../../Explain";
+import { Came, useSend } from "../useSend";
 import { Frame, Line, Prose, useAnswer, useWrite } from "./parts";
 
 /** Values people change: every formula of the answer follows, at once and here. */
@@ -131,31 +134,54 @@ function Control({
   }
 }
 
-/** Questions; what is answered leaves as the next message, in words the person can read again. */
-export function Form({ title, text, submit, fields }: FormView) {
+/**
+ * Questions; what is answered leaves as the next message, in words the person can read again, or goes
+ * to an API they connected, by the button they press (ADR-0138).
+ */
+export function Form({ title, text, submit, actions, fields }: FormView) {
   const t = useTranslations("views");
+  const tc = useTranslations("common");
   const { ask, asking } = useAnswer();
+  const api = useSend();
   const [values, setValues] = useState<Record<number, FormValue>>({});
   const [sent, setSent] = useState(false);
+  /** Changes with each new start: the fields forget what was typed. */
+  const [round, setRound] = useState(0);
   const empty = (v: FormValue | undefined) =>
     v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
   const missing = fields.some((f, i) => f.required && f.type !== "switch" && empty(values[i]));
   const said = { yes: t("yes"), no: t("no") };
+  const tell = () => {
+    setSent(true);
+    ask?.(
+      answersAsMessage(
+        title,
+        fields.map((f, i) => [f.label, values[i] ?? (f.type === "switch" ? false : "")]),
+        said,
+      ),
+    );
+  };
+  const buttons = actions ?? [{ label: submit ?? t("send"), call: undefined }];
+  const off = (call: ApiCall | undefined) => {
+    if (sent) return t("sent");
+    if (!call) return ask ? undefined : t("readOnly");
+    return api.off ? t(api.off === "readOnly" ? api.off : `live.${api.off}`) : undefined;
+  };
+  const gone = sent && !!api.outcome;
+  const press = async (i: number) => {
+    const { label, call } = buttons[i]!;
+    if (missing || sent || off(call) || api.sending) return;
+    if (!call) return asking ? undefined : tell();
+    if (await api.send({ label, api: call.api, action: i, values: namedValues(fields, values) }))
+      setSent(true);
+  };
   return (
     <Frame title={title}>
       <form
         className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
-          if (missing || asking || sent || !ask) return;
-          setSent(true);
-          ask(
-            answersAsMessage(
-              title,
-              fields.map((f, i) => [f.label, values[i] ?? (f.type === "switch" ? false : "")]),
-              said,
-            ),
-          );
+          void press(0);
         }}
       >
         {text && <Prose>{text}</Prose>}
@@ -163,25 +189,71 @@ export function Form({ title, text, submit, fields }: FormView) {
         <fieldset disabled={sent} data-reason-shown className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
           {fields.map((field, i) => (
             <Field
-              key={i}
+              key={`${round}-${i}`}
               field={field}
               value={values[i]}
-              onChange={(value) => setValues((v) => ({ ...v, [i]: value }))}
+              onChange={(value) => {
+                api.forget();
+                setValues((v) => ({ ...v, [i]: value }));
+              }}
             />
           ))}
         </fieldset>
-        <div className="flex items-center gap-3">
-          <SubmitButton
-            size="sm"
-            loading={asking && sent}
-            disabled={missing || sent || !ask}
-            reason={sent ? t("sent") : ask ? undefined : t("readOnly")}
-            leftSection={
-              sent ? <IconCheck size={15} aria-hidden="true" /> : <IconSend size={15} aria-hidden="true" />
-            }
-          >
-            {sent ? t("sentShort") : (submit ?? t("send"))}
-          </SubmitButton>
+        <Came outcome={api.outcome} />
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Sent to an API, the button has nothing more to say than the line above it. */}
+          {!gone &&
+            buttons.map(({ label, call }, i) => {
+              const loading = call ? api.sending : asking && sent;
+              if (i === 0)
+                return (
+                  <SubmitButton
+                    key={i}
+                    size="sm"
+                    loading={loading}
+                    disabled={missing || !!off(call)}
+                    reason={off(call)}
+                    leftSection={
+                      sent ? (
+                        <IconCheck size={15} aria-hidden="true" />
+                      ) : (
+                        <IconSend size={15} aria-hidden="true" />
+                      )
+                    }
+                  >
+                    {sent ? t("sentShort") : label}
+                  </SubmitButton>
+                );
+              const reason = off(call) ?? (missing ? tc("fillRequired") : null);
+              return (
+                <DisabledReason key={i} reason={reason}>
+                  <Button
+                    size="sm"
+                    variant="default"
+                    loading={loading}
+                    disabled={reason !== null}
+                    onClick={() => void press(i)}
+                  >
+                    {label}
+                  </Button>
+                </DisabledReason>
+              );
+            })}
+          {gone && (
+            <Button
+              size="sm"
+              variant="default"
+              leftSection={<IconRestore size={15} aria-hidden="true" />}
+              onClick={() => {
+                api.forget();
+                setValues({});
+                setSent(false);
+                setRound(round + 1);
+              }}
+            >
+              {t("live.again")}
+            </Button>
+          )}
         </div>
       </form>
     </Frame>

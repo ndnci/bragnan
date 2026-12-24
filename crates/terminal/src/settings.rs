@@ -5,9 +5,9 @@ use reqwest::Method;
 use serde_json::{Map, Value, json};
 
 use crate::ask;
-use crate::http::{Client, part};
 use crate::show::clean;
 use crate::things::{Out, rows, text};
+use bragnan_paired::http::{Client, part};
 
 /// The person's settings: how it is called here, where it is in `/api/v1/me`, what it is.
 const MINE: &[(&str, &str, &str)] = &[
@@ -212,8 +212,8 @@ fn accepts(field: &Value) -> String {
                 .collect();
             all.join(", ")
         }
-        "number" => {
-            let bound = |name: &str| field[name].as_i64().map(|n| n.to_string()).unwrap_or_default();
+        "number" | "decimal" => {
+            let bound = |name: &str| field[name].as_f64().map(|n| n.to_string()).unwrap_or_default();
             let zero = if field["zero"] == true {
                 ", 0: no limit"
             } else {

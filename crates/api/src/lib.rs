@@ -109,6 +109,13 @@ pub fn router(state: AppState) -> Router {
         .route("/apps/{app_id}/version", post(routes::apps::switch_version))
         .route("/apps/{app_id}/rollback", post(routes::apps::rollback))
         .route("/apps/{app_id}/call", post(routes::apps::call))
+        .route("/apps/{app_id}/page", get(routes::app_page::get))
+        .route("/apps/{app_id}/connections/{name}", put(routes::app_page::choose))
+        .route(
+            "/apps/{app_id}/live",
+            post(routes::live::read_app).put(routes::live::settle_app),
+        )
+        .route("/apps/{app_id}/press", post(routes::live::press_app))
         .route("/skills", get(routes::skills::list).post(routes::skills::create))
         .route("/skills/import", post(routes::skills::import))
         .route("/skills/learning", get(routes::skills::learning_mode))
@@ -367,6 +374,7 @@ pub fn router(state: AppState) -> Router {
             get(routes::pairing::get).delete(routes::pairing::cancel),
         )
         .route("/auth/logout", post(routes::auth::logout))
+        .route("/auth/window", post(routes::auth::window))
         .route("/auth/sessions", get(routes::auth::list_sessions))
         .route("/auth/sessions/{id}", delete(routes::auth::revoke_session))
         .route("/me", get(routes::me::get_me).patch(routes::me::update_me))
@@ -491,6 +499,12 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}", get(routes::runs::get))
         .route("/runs/{id}/answer", get(routes::runs::copy_answer))
         .route("/runs/{id}/picture", get(routes::runs::answer_picture))
+        .route(
+            "/runs/{id}/live",
+            post(routes::live::read).put(routes::live::settle),
+        )
+        .route("/runs/{id}/press", post(routes::live::press))
+        .route("/runs/{id}/app", post(routes::app_page::from_answer))
         .route("/runs/topics", get(routes::requests::topics))
         .route("/runs/search", get(routes::requests::search))
         .route("/runs/find", post(routes::requests::find))
@@ -765,6 +779,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/notifications", get(routes::tasks::list_notifications))
         .route("/notifications/count", get(routes::tasks::count_notifications))
+        .route("/notifications/computer", get(routes::notifications::computer))
         .route("/notifications/read", post(routes::tasks::mark_read))
         .route("/notifications/seen", post(routes::notifications::seen))
         .route(
@@ -882,6 +897,15 @@ pub fn router(state: AppState) -> Router {
             post(routes::automations::cancel),
         )
         .route("/hooks/{id}", post(routes::automations::receive))
+        .route(
+            "/ways-out",
+            get(routes::ways_out::list).post(routes::ways_out::add),
+        )
+        .route(
+            "/ways-out/{id}",
+            axum::routing::patch(routes::ways_out::update).delete(routes::ways_out::delete),
+        )
+        .route("/ways-out/{id}/check", post(routes::ways_out::check))
         .route("/drives", get(routes::drives::list))
         .route("/drives/webdav", post(routes::drives::add_webdav))
         .route("/drives/s3", post(routes::drives::add_s3))
@@ -904,6 +928,12 @@ pub fn router(state: AppState) -> Router {
             "/drives/{id}/shares",
             get(routes::drives::shares).put(routes::drives::set_shares),
         )
+        .route(
+            "/backups",
+            get(routes::backups::list).post(routes::backups::create),
+        )
+        .route("/backups/{id}", delete(routes::backups::delete))
+        .route("/backups/{id}/restore", post(routes::backups::restore))
         .route("/files", get(routes::files::list))
         .route("/files/usage", get(routes::files::usage))
         .route(
@@ -1178,6 +1208,7 @@ pub fn router(state: AppState) -> Router {
             get(routes::imports::get).delete(routes::imports::cancel),
         )
         .route("/imports/{id}/run", post(routes::imports::run))
+        .route("/imports/{id}/undo", post(routes::imports::undo))
         .route(
             "/imports/{id}/archive",
             get(routes::imports::archive).delete(routes::imports::forget_archive),

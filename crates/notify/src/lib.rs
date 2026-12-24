@@ -6,12 +6,15 @@
 //! the inbox fold a burst of the same kind into one line.
 
 pub mod birthdays;
+pub mod blocks;
 pub mod deliver;
+pub mod desktop;
 pub mod email;
 pub mod expo;
 pub mod follow;
 pub mod invitation;
 pub mod outgoing;
+pub mod readings;
 pub mod settings;
 pub mod subjects;
 pub mod test_send;

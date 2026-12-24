@@ -59,7 +59,7 @@ quiz".
 | | |
 | --- | --- |
 | **Values to move** | Sliders, numbers, switches and lists that change the rest of the answer at once |
-| **Form** | Questions; your answers leave as your next message |
+| **Form** | Questions; your answers leave as your next message, or go to an API you connected |
 | **Choices** | One question, with answers to press |
 | **Quiz** | Questions to learn with, checked at once |
 
@@ -90,6 +90,31 @@ written like any other message. When your assistant advises one of the answers, 
 question: what needs your approval still asks
 for it, with its own buttons.
 
+## Data that stays up to date, buttons that send
+
+When you have [connected an API](apis.md), an answer can show what it says **now**: "Show me the open orders of my
+shop, and keep them up to date." A table, a chart, figures or cards then read the API again when you open the
+answer. Under the view, you see where the data comes from and how old it is.
+
+At the top right of such a view:
+
+- **Read it again now** asks the API at once;
+- the gear sets how long what was read is kept (opening the answer again within that time asks nothing), and
+  whether the view is read again by itself while it is on screen. Your assistant sets both to begin with.
+
+An answer can also hold buttons and forms that **send** to one of your APIs: a booking, a new contact, an order
+marked as sent. You press them, never your assistant. The first time, a window says where it goes and which of your
+answers leave; after that, the button works at once. Deleting is asked every time. Only what you filled in and what
+the button says is sent, nothing else about you, and every sending is written in the audit log.
+
+In both cases:
+
+- your server makes the call: your key never reaches the page, your browser or your phone;
+- a view can only read. A button only changes something when you allowed changes for that API;
+- what you decided in **Permissions** counts here too: if you want to be asked before an API is read, the view waits
+  for your press;
+- an API that stops answering is left alone longer and longer. The view keeps showing what it read last, and says so.
+
 ## On the phone, in a chat, by email
 
 | Where | What you get |
@@ -100,6 +125,9 @@ for it, with its own buttons.
 | ntfy, Gotify, Pushover, webhooks | Notifications only, as text |
 | Emails and notifications | Text |
 | Read aloud | The words; of a chart or a map, only its title |
+
+What a view reads from an API arrives in a chat or an email as it was when the answer was written. A form that sends to an
+API is filled in in the app.
 
 In a chat, sliders cannot move: you get the result for the values they start with, and you can ask for
 others. Charts with Chinese, Japanese or Korean text arrive as tables.
@@ -619,6 +647,54 @@ Questions whose answers are sent back to you as the next message.
 }
 ```
 ````
+
+With `actions` instead of `submit`, a form has buttons of its own. One with a `call` sends to a connected API:
+`{{email}}` stands for the answer to the field named `email`. The button of a card can have a `call` too.
+
+````text
+```view:form
+{
+  "title": "Book a visit",
+  "fields": [
+    { "name": "email", "label": "Email", "type": "text", "required": true },
+    { "name": "day", "label": "Day", "type": "date", "required": true }
+  ],
+  "actions": [
+    {
+      "label": "Book",
+      "call": {
+        "api": "visits",
+        "method": "POST",
+        "path": "/bookings",
+        "body": { "email": "{{email}}", "date": "{{day}}" },
+        "done": "Your visit is booked."
+      }
+    },
+    { "label": "Ask a question first" }
+  ]
+}
+```
+````
+
+### Data of an API
+
+Most views can have a `source`: what to read of a connected API, by its name. `{{/pointer}}` is where a value is in its
+answer (a [JSON pointer](https://www.rfc-editor.org/rfc/rfc6901)). `each` writes one item per entry of a list, with
+pointers that start from the entry; `{{^/pointer}}` starts from the whole answer, and `{{}}` is the entry itself.
+`keep` and `every` are in seconds.
+
+````text
+```view:table
+{
+  "source": { "api": "shop", "path": "/orders", "query": { "status": "open" }, "keep": 300, "every": 60 },
+  "title": "Open orders",
+  "columns": [{ "label": "Order" }, { "label": "Total", "type": "number", "unit": "EUR" }],
+  "rows": { "each": "/orders", "most": 20, "give": ["No. {{/number}}", "{{/total}}"] }
+}
+```
+````
+
+For GraphQL, `graphql` and `variables` replace `path`, `query` and `body`.
 
 ### `view:choices`
 

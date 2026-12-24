@@ -6,12 +6,14 @@
 use std::io::Write as _;
 
 use anyhow::Result;
+use bragnan_core::blocks::Blocked;
+use bragnan_views::live;
 use reqwest::Method;
 use serde_json::{Value, json};
 
 use crate::ask;
-use crate::http::{Client, part};
 use crate::show::{self, Ink, clean, short};
+use bragnan_paired::http::{Client, part};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Approval {
@@ -105,6 +107,10 @@ pub struct Run {
     pub status: String,
     pub text: String,
     pub error: Option<String>,
+    /// What the model failed at, in plain words, when it is why.
+    pub trouble: Option<&'static str>,
+    /// The pictures its model could not read, and which one reads them (ADR-0145).
+    pub unseen: Option<String>,
     /// The limit it waits at, with what it found.
     pub limit: Option<String>,
     steps: Vec<(String, String)>,
@@ -125,6 +131,8 @@ pub enum News {
         summary: String,
         failed: bool,
     },
+    /// A step waits for a place: for what, and what can be done (ADR-0142).
+    Waits(String),
     /// The answer grew, or was replaced.
     Text,
     /// It waits for the person, or is over.
@@ -187,7 +195,8 @@ impl Run {
                         summary: text(&p["summary"]).unwrap_or_default(),
                         failed,
                     },
-                    _ => News::Nothing,
+                    _ => serde_json::from_value::<Blocked>(p["blocked"].clone())
+                        .map_or(News::Nothing, |b| News::Waits(b.plainly())),
                 }
             }
             "approval.requested" => {
@@ -209,6 +218,10 @@ impl Run {
                 self.filed = Filed::read(p);
                 News::Nothing
             }
+            "pictures.unseen" => {
+                self.unseen = Some(crate::trouble::unseen(p));
+                News::Nothing
+            }
             "run.choices" if p["limit"] == true => {
                 self.limit = text(&p["reason"]);
                 News::Nothing
@@ -220,6 +233,7 @@ impl Run {
                 self.status = status;
                 if let Some(message) = text(&p["error"]["message"]) {
                     self.error = Some(message);
+                    self.trouble = p["error"]["code"].as_str().and_then(crate::trouble::plainly);
                 }
                 if self.status != "paused" {
                     self.limit = None;
@@ -274,6 +288,27 @@ impl Printed {
     }
 }
 
+/// What comes before the first view that reads an API: it has its data once the answer is whole.
+fn before_live(text: &str) -> &str {
+    live::all(text).first().map_or(text, |l| &text[..l.range.start])
+}
+
+/// What the live views of an answer show now (ADR-0138), each asked once. One the person has to allow, or
+/// whose API does not answer, is left for the app, which says why.
+async fn readings(client: &mut Client, id: &str, text: &str) -> Vec<(live::Live, Value)> {
+    let mut read = Vec::new();
+    for view in live::all(text) {
+        let asked = json!({ "name": view.name, "body": view.body.to_string(), "why": "opened" });
+        let Ok(found) = client.post(&format!("/api/v1/runs/{id}/live"), &asked).await else {
+            continue;
+        };
+        if found["data"].is_object() {
+            read.push((view, found["data"].clone()));
+        }
+    }
+    read
+}
+
 pub struct Look<'a> {
     pub ink: Ink,
     pub locale: &'a str,
@@ -300,11 +335,16 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
     let (mut run, mut after, mut printed) = (Run::default(), None, Printed::default());
     let id = part(id);
     let path = format!("/api/v1/runs/{id}/events/stream");
-    let print = |printed: &mut Printed, text: &str, done: bool| {
+    let print = |printed: &mut Printed, text: &str, done: bool, read: &[(live::Live, Value)]| {
         if look.quiet {
             return;
         }
-        let (part, again) = printed.rest(text, done);
+        let (part, again) = printed.rest(if done { text } else { before_live(text) }, done);
+        let part = &live::with_data(part, |l| {
+            read.iter()
+                .find(|(view, _)| view.name == l.name && view.body == l.body)
+                .map(|(_, data)| data.clone())
+        });
         if again {
             eprintln!("{}", look.ink.quiet("The answer was corrected. All of it again:"));
         }
@@ -336,10 +376,16 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
                 }
                 false
             }
+            News::Waits(why) => {
+                if look.steps {
+                    eprintln!("  {}", look.ink.warning(&why));
+                }
+                false
+            }
             News::Text => {
                 // In a file or a pipe, the answer is written once, as it ended.
                 if look.ink.0 {
-                    print(&mut printed, &run.text, false);
+                    print(&mut printed, &run.text, false, &[]);
                 }
                 false
             }
@@ -350,9 +396,26 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             _ = tokio::signal::ctrl_c() => return Ok((run, End::Left)),
         }
         if run.over() {
-            print(&mut printed, &run.text, true);
+            let read = match look.quiet {
+                true => Vec::new(),
+                false => readings(client, &id, &run.text).await,
+            };
+            print(&mut printed, &run.text, true, &read);
             if let Some(why) = run.error.as_deref().filter(|_| run.status == "failed") {
-                eprintln!("{}", look.ink.warning(&clean(why)));
+                match run.trouble {
+                    Some(plain) => {
+                        eprintln!("{}", look.ink.warning(plain));
+                        eprintln!("{}", look.ink.quiet(crate::trouble::ANOTHER));
+                        eprintln!(
+                            "{}",
+                            look.ink.quiet(&format!("The original error: {}", clean(why)))
+                        );
+                    }
+                    None => eprintln!("{}", look.ink.warning(&clean(why))),
+                }
+            }
+            if let Some(unseen) = &run.unseen {
+                eprintln!("{}", look.ink.warning(&clean(unseen)));
             }
             if run.status == "cancelled" {
                 eprintln!("{}", look.ink.warning("This request was cancelled."));
@@ -373,7 +436,7 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             if now["status"] != "paused" {
                 continue;
             }
-            print(&mut printed, &run.text, true);
+            print(&mut printed, &run.text, true, &[]);
             if !ask::someone() || !go_on(client, &id, &run, look).await? {
                 return Ok((run, End::Waits));
             }
@@ -535,7 +598,7 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
             Ok(_) => Ok(Some(*said)),
             // Answered in the app meanwhile, or out of time: the request says what came of it.
             Err(e)
-                if e.downcast_ref::<crate::http::Refused>()
+                if e.downcast_ref::<bragnan_paired::http::Refused>()
                     .is_some_and(|r| r.status == 409) =>
             {
                 eprintln!("  It was already answered elsewhere.");
@@ -642,6 +705,12 @@ mod tests {
             ),
             News::Ended { failed: true, .. }
         ));
+        // It waits for a place, then has it.
+        let waits = json!({ "step_id": "1", "status": "running",
+                            "blocked": { "kind": "sandbox_programs", "used": 2, "limit": 2 } });
+        assert!(matches!(heard(&mut run, "step.updated", waits), News::Waits(w) if w.contains("2 of 2")));
+        let works = json!({ "step_id": "1", "status": "running", "blocked": null });
+        assert_eq!(heard(&mut run, "step.updated", works), News::Nothing);
         // What the person adds is not the answer.
         heard(
             &mut run,
@@ -690,6 +759,15 @@ mod tests {
         assert_eq!(ways.iter().map(|w| w.0).collect::<String>(), "yrhaon");
         assert_eq!(ways[0].1, "allow these");
         assert_eq!(listed(&waiting, None).len(), 3);
+    }
+
+    #[test]
+    fn an_answer_stops_before_what_it_reads_from_an_api() {
+        let said = "Your orders:\n\n";
+        let source = r#"{"source": {"api": "shop", "path": "/orders"}}"#;
+        let live = format!("{said}```view:table\n{source}\n```\n\nThat is all.\n\n");
+        assert_eq!(before_live(&live), said);
+        assert_eq!(before_live(said), said);
     }
 
     #[test]

@@ -124,8 +124,8 @@ impl Hand {
 
     async fn refused(&self, tool: &str, args: Value) -> String {
         match self.call(tool, args).await {
-            Err(ToolError::Invalid(m) | ToolError::Failed(m)) => m,
-            other => panic!("expected a refusal, got {:?}", other.map(|o| o.content)),
+            Err(e) => e.told(),
+            Ok(o) => panic!("expected a refusal, got {:?}", o.content),
         }
     }
 }
@@ -324,12 +324,16 @@ async fn a_graphql_api_reads_with_queries_and_changes_with_mutations() {
     let rules = setup(Kind::Graphql, format!("{}/graphql", api.origin), Auth::Bearer);
     let c = connected(&db, ada, "Graph", &rules, key).await;
     let target = rules.target(&private).unwrap();
+    let net = bragnan_apis::http::Net {
+        private: &private,
+        out: None,
+    };
     let opened = || Some(bragnan_apis::http::Key::new(None, KEY));
     assert_eq!(
-        connect::check(&target, opened(), None, &private).await,
+        connect::check(&target, opened(), None, net).await,
         connect::Checked::Works
     );
-    let found = connect::discover(&target, None, opened(), None, &private)
+    let found = connect::discover(&target, None, opened(), None, net)
         .await
         .unwrap();
     let mut tx = db.scoped(ada).await.unwrap();
@@ -390,6 +394,58 @@ async fn a_login_is_exchanged_for_a_token_kept_in_memory() {
         );
     }
     assert_eq!(api.tokens_given(), 1);
+}
+
+#[tokio::test]
+async fn a_name_that_is_nearly_right_is_the_connection_and_another_gets_the_names_there_are() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let api = testing::start(KEY).await;
+    let key = secret(&db, ada, SecretKind::ApiKey, json!({ "key": KEY })).await;
+    let notes = setup(Kind::Rest, format!("{}/v1", api.origin), Auth::Bearer);
+    connected(&db, ada, "Task board", &notes, key).await;
+    let hand = Hand::new(&db, ada, &api).await;
+
+    hand.said("api_read", json!({ "api": "Task board", "path": "/notes" }))
+        .await;
+    let told = hand
+        .refused("api_read", json!({ "api": "tasks", "path": "/notes" }))
+        .await;
+    assert!(told.contains("The names are: taskboard."), "{told}");
+    let again = json!({ "name": "Task board", "base_url": format!("{}/v1/", api.origin),
+                        "auth": { "as": "bearer" }, "reason": "To read it." });
+    let told = hand.refused("api_connect", again).await;
+    assert!(
+        told.contains("already connected") && told.contains("taskboard"),
+        "{told}"
+    );
+
+    let answer = |table: &str, form: &str| {
+        format!(
+            "Here:\n\n```view:table\n{}\n```\n\n```view:form\n{}\n```",
+            json!({ "source": { "api": table, "path": "/notes" }, "columns": [{ "label": "Note" }],
+                    "rows": { "each": "", "give": ["{{/title}}"] } }),
+            json!({ "fields": [{ "name": "title", "label": "Title", "type": "text" }],
+                    "actions": [{ "label": "Add", "call": { "api": form, "path": "/notes", "body": { "title": "{{title}}" } } }] }),
+        )
+    };
+    let right = async |text: &str| {
+        bragnan_agent::live::names_put_right(&db, ada, text)
+            .await
+            .unwrap()
+    };
+    let (text, wrong) = right(&answer("Task-Board", "taskboard")).await;
+    assert_eq!(
+        (bragnan_views::page::apis(&text), wrong.len()),
+        (vec!["taskboard".to_owned()], 0)
+    );
+    let (_, wrong) = right(&answer("taskboard", "tasks")).await;
+    assert_eq!(wrong.len(), 1);
+    assert!(
+        wrong[0].name == "form" && wrong[0].why.contains("the names are: taskboard"),
+        "{}",
+        wrong[0].why
+    );
 }
 
 #[tokio::test]

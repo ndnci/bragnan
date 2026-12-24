@@ -488,6 +488,7 @@ fn publication(r: PublicationRow) -> (Publication, String) {
 
 /// Sends the last build of a draft to the catalog, signed with the person's publisher key. The
 /// person confirmed it; callers ask every time.
+#[allow(clippy::too_many_arguments)]
 pub async fn publish(
     db: &Db,
     env: &Envelope,
@@ -496,6 +497,7 @@ pub async fn publish(
     signer: &InstanceSigner<'_>,
     draft_id: Uuid,
     notes: &str,
+    keep_personal: bool,
 ) -> Result<Publication, Error> {
     let (d, bytes) = drafts::signed_package(db, env, scope, draft_id).await?;
     let pkg = package::read(&bytes)?;
@@ -504,7 +506,7 @@ pub async fn publish(
         err.message = e.to_string();
         err
     })?;
-    let review = review::gate(&d)?.sent();
+    let review = review::gate(&d, keep_personal)?.sent();
     let from = From::Draft(d.id, review);
     send(db, scope, cat, signer, &pkg, &bytes, notes, from).await
 }

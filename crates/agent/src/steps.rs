@@ -1,10 +1,13 @@
 //! Run steps: each creation and change is mirrored in the event log.
 
+use bragnan_core::blocks::Blocked;
 use bragnan_core::error::Error;
 use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
+use time::OffsetDateTime;
+use time::format_description::well_known::Rfc3339;
 use uuid::Uuid;
 
 use crate::events;
@@ -167,6 +170,9 @@ pub struct ToolResultRecord {
     /// What the call created or changed (shown as a link in the result, never to the model).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<crate::tools::Subject>,
+    /// What was full, when that is why it failed: shown with what can be done (ADR-0142).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub blocked: Option<Blocked>,
 }
 
 #[derive(Debug, Clone)]
@@ -301,7 +307,31 @@ pub async fn finish_tool(
         Some(step_id),
         EventType::StepUpdated,
         json!({ "step_id": step_id, "status": status.as_str(), "summary": summary,
-                "subject": result.subject }),
+                "subject": result.subject, "blocked": result.blocked }),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// A step that runs waits for a place, or has it (`None`): said while it does (ADR-0142).
+pub async fn waits(
+    db: &Db,
+    scope: Scope,
+    run_id: Uuid,
+    step_id: Uuid,
+    blocked: Option<&Blocked>,
+    since: OffsetDateTime,
+) -> Result<(), Error> {
+    let since = since.format(&Rfc3339).map_err(Error::internal)?;
+    let mut tx = db.scoped(scope).await?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        run_id,
+        Some(step_id),
+        EventType::StepUpdated,
+        json!({ "step_id": step_id, "status": StepStatus::Running.as_str(), "blocked": blocked,
+                "since": blocked.map(|_| since) }),
     )
     .await?;
     tx.commit().await.map_err(db_err)

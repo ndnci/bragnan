@@ -110,6 +110,19 @@ Quraşdırıcı domeni soruşur, maşını yoxlayır, Docker yoxdursa onu quraş
 
 İstirahət halında dörd xidmət birlikdə təxminən 150 MiB yaddaş istifadə edir; istirahət və yük altında ölçmələr üçün [Resurs istifadəsi](docs/operations/resources.md) bölməsinə baxın.
 
+<!-- from 404e9eb7a8f8 -->
+## Başqa bir köməkçidən köçmək
+
+Başqa yerdə qurduğunuz hər şey sizinlə gəlir: söhbətlər, yaddaş, təlimatlar, bacarıqlar, avtomatlaşdırmalar, tapşırıqlar, fayllar və açarlar.
+
+1. Bragnan-a digər köməkçinin ixrac etdiyi faylı verin və ya ona SSH vasitəsilə serverinizdən qovluğu gətirməsinə icazə verin.
+2. Məlumatların hansı köməkçidən gəldiyini özü tanıyır və nə tapdığını, hər şeyin hara gedəcəyini göstərir.
+3. İstəmədiyiniz şeylərin işarəsini silin, sonra **İdxal** düyməsini basın.
+
+O, 24 köməkçinin məlumatlarını oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
+Chatbox. Mövcud məlumatlarınız idxaldan dərhal əvvəl yedəklənir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış vəziyyətdə gəlir. Orijinal arxiv siz onu silənə qədər şifrələnmiş şəkildə saxlanılır. [Bələdçi](docs/guide/import-from-another-assistant.md) hər birindən faylın necə alınacağını və bəzilərinin ora nəyi daxil etmədiyini izah edir.
+
 <!-- from 1f497189a5c1 -->
 ## Nə edir
 
@@ -198,14 +211,16 @@ Qalan hər şey isteğe bağlıdır və sonradan ora əlavə edilə bilər: tək
 [`.env.example`](.env.example) faylında təsvir edilmişdir; sirlər fayl kimi də verilə bilər (`*_FILE`). Model
 təminatçıları, gedən e-poçt, büdcələr, saxlama, istifadəçilər və icazələr tətbiq daxilində, administrator tərəfindən təyin edilir.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API və komanda sətri
 
-Tətbiqin etdiyi hər şey `/api/v1` altında sənədləşdirilmiş HTTP API vasitəsilə işləyir; hər bir nüsxə öz OpenAPI sənədini `/api/openapi.json` ünvanında təqdim edir. Şəxsi API tokenləri skriptlərin sizin kimi hərəkət etməsinə imkan verir:
+Tətbiqin etdiyi hər şey `/api/v1` altında sənədləşdirilmiş HTTP API vasitəsilə işləyir; hər bir nüsxə öz OpenAPI sənədini `/api/openapi.json` ünvanında təqdim edir. Şəxsi API tokenləri skriptlərin sizin adınızdan işləməsinə imkan verir:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
+
+Kompüterinizdə, Linux, Windows və macOS üçün [bir tətbiq](docs/guide/desktop.md) Bragnan-ı öz pəncərəsində, bildirişləri və istənilən proqramdan qısayolu ilə açır.
 
 Kompüterinizin terminalından `bragnan` köməkçinizlə danışır, borunun verdiyini ona göndərir, suallarını cavablandırır və fayllarınıza, tapşırıqlarınıza və parametrlərinizə çatır:
 
@@ -213,9 +228,9 @@ Kompüterinizin terminalından `bragnan` köməkçinizlə danışır, borunun ve
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-Baxın: [Terminalda Bragnan](docs/guide/terminal.md).
+[Bragnan terminalda](docs/guide/terminal.md) baxın.
 
-Tipli TypeScript müştərisi [`packages/sdk`](packages/sdk) qovluğundadır. API konteynerinin içindəki `bragnan` əmri isə başqa biridir və operatorun ehtiyac duyduğu hər şeyi əhatə edir: `doctor`, miqrasiyalar, quraşdırma linkləri, hesablar, fon işləri, açar rotasiyası. Baxın: [API](docs/reference/api.md) və [bragnan əmri](docs/operations/cli.md).
+Yazılmış TypeScript müştərisi [`packages/sdk`](packages/sdk) qovluğundadır. API konteynerinin içindəki `bragnan` əmri başqa biridir və operatorun ehtiyac duyduğu hər şeyi əhatə edir: `doctor`, miqrasiyalar, quraşdırma keçidləri, hesablar, arxa plan işləri, açar dövriyyəsi. [API](docs/reference/api.md) və [bragnan əmri](docs/operations/cli.md) bölmələrinə baxın.
 
 <!-- from a399e0c7781b -->
 ## Problemlərin həlli
@@ -243,14 +258,15 @@ bildirin, [SECURITY.md](SECURITY.md) faylında təsvir edildiyi kimi.
 
 **<https://docs.bragnan.com>**: quraşdırma, qurulum asistenti, hər bir xüsusiyyət üçün təlimatlar, modellər və xərclər, ehtiyat nüsxələr və bərpalar, cihazları cütləşdirmə, tətbiqlər yazmaq, API, təhlükəsizlik və arxitektura. Mənbələr [`docs/`](docs) qovluğundadır; `make docs-dev` onları lokal olaraq təqdim edir.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## İcma
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: sual verin, quraşdırma ilə bağlı kömək alın, hazırladıqlarınızı göstərin.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: xəta bildirin və ya ideya təklif edin. Təhlükəsizlik problemi
   [SECURITY.md](SECURITY.md) səhifəsi vasitəsilə bildirilir, heç vaxt ictimai issue kimi deyil.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: sizə faydalıdırsa, Bragnan-ı hazırlayan NDNCI təşkilatına bir dəfə və ya hər ay ianə edin.
 
-Tətbiqdə hər ikisi **Mənim Bragnan → Dəstək** bölməsində yerləşir.
+Tətbiqdə hər üçü **Mənim Bragnan → Dəstək** bölməsində yerləşir.
 
 <!-- from 0d743703ccfd -->
 ## Töhfə vermək

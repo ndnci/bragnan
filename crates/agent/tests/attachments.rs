@@ -98,7 +98,7 @@ async fn messages_carry_readable_files_and_the_model_sees_them() {
     assert_eq!(history[0].attachments, vec![notes.id, photo.id]);
     drop(tx);
 
-    // With vision: named, the text as data, the image inline.
+    // Named, the text as data, the image inline.
     // Asking again sends the same words and files.
     let mut tx = db.scoped(me).await.unwrap();
     let asked = runs::question(&mut tx, &run).await.unwrap().unwrap();
@@ -111,7 +111,6 @@ async fn messages_carry_readable_files_and_the_model_sees_them() {
         &msg.attachments,
         Some(Inline {
             stores: Some(&stores),
-            vision: true,
         }),
         true,
     )
@@ -128,18 +127,8 @@ async fn messages_carry_readable_files_and_the_model_sees_them() {
     assert!(texts[2].starts_with("[Attached file: photo.png (image/png"));
     assert!(matches!(parts.last(), Some(Part::Image { mime, .. }) if mime == "image/png"));
 
-    // Without vision, or for earlier messages: names only for images.
-    let parts = attachments::parts(
-        &db,
-        me,
-        &[photo.id],
-        Some(Inline {
-            stores: Some(&stores),
-            vision: false,
-        }),
-        true,
-    )
-    .await;
+    // For earlier messages: names only.
+    let parts = attachments::parts(&db, me, &[photo.id], None, true).await;
     assert_eq!(parts.len(), 1);
     let parts = attachments::parts(&db, me, &[notes.id], None, true).await;
     assert_eq!(parts.len(), 1);
@@ -197,7 +186,6 @@ async fn a_text_too_long_to_include_is_announced_and_read_in_full() {
     // The model is told the contents are missing, and what to call with which id.
     let inline = Some(Inline {
         stores: Some(&stores),
-        vision: true,
     });
     let parts = attachments::parts(&db, me, &[file.id], inline, true).await;
     let [Part::Text { text }] = parts.as_slice() else {

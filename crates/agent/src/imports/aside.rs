@@ -50,7 +50,11 @@ fn top(platform: Platform) -> &'static [(&'static str, &'static str)] {
             ("telemetry", "logs"),
             ("shell-snapshots", "logs"),
         ],
-        Platform::Chatgpt => &[],
+        // The programs that live in the folder of the claws.
+        Platform::Nanobot | Platform::Zeroclaw | Platform::Nullclaw | Platform::Picoclaw => {
+            &[("logs", "logs"), ("bin", "installed")]
+        }
+        _ => &[],
     }
 }
 
@@ -112,6 +116,10 @@ pub fn excludes(folder: Folder, name: &str) -> String {
         Folder::Openclaw => Some(Platform::Openclaw),
         Folder::Hermes => Some(Platform::Hermes),
         Folder::ClaudeCode => Some(Platform::ClaudeCode),
+        Folder::Nanobot => Some(Platform::Nanobot),
+        Folder::Zeroclaw => Some(Platform::Zeroclaw),
+        Folder::Nullclaw => Some(Platform::Nullclaw),
+        Folder::Picoclaw => Some(Platform::Picoclaw),
         Folder::Path if name.starts_with(".hermes") => Some(Platform::Hermes),
         Folder::Path if name.starts_with(".openclaw") => Some(Platform::Openclaw),
         Folder::Path if name.starts_with(".claude") => Some(Platform::ClaudeCode),

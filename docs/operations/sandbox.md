@@ -166,32 +166,41 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_BIND` | `127.0.0.1:8095` | Address it listens on (compose: `0.0.0.0:8095`). |
 | `BRAGNAN_SANDBOX_DOCKER_SOCKET` | `/var/run/docker.sock` | The engine socket. |
 | `BRAGNAN_SANDBOX_RUNTIME` | `runsc` | `runsc` (gVisor, required), `runc` (standard containers: an explicit choice) or `auto` (gVisor when available; for development). |
-| `BRAGNAN_SANDBOX_MEMORY_MB` | `512` | Memory per run, no swap. |
-| `BRAGNAN_SANDBOX_CPUS` | `1` | CPUs per run. |
-| `BRAGNAN_SANDBOX_PIDS` | `128` | Processes and threads per run. |
-| `BRAGNAN_SANDBOX_WORK_MB` | `256` | Size of the run's working directory. |
-| `BRAGNAN_SANDBOX_MAX_RUNS` | follows the server | Runs at the same time; others wait up to 30 seconds. |
+| `BRAGNAN_SANDBOX_MEMORY_MB` | set in the app, 512 | Memory per run, no swap. |
+| `BRAGNAN_SANDBOX_CPUS` | set in the app, 1 | CPUs per run. |
+| `BRAGNAN_SANDBOX_PIDS` | set in the app, 128 | Processes and threads per run. |
+| `BRAGNAN_SANDBOX_WORK_MB` | set in the app, 256 | Size of the run's working directory. |
+| `BRAGNAN_SANDBOX_MAX_RUNS` | set in the app, follows the server | Runs at the same time; others wait up to 30 seconds. |
 | `BRAGNAN_SANDBOX_EGRESS_ALLOW` | — | Hosts runs with internet access may reach (see below). Empty: none. The installer writes `*`, so that administrators decide in the app. |
 | `BRAGNAN_SANDBOX_EGRESS_PRIVATE` | — | Private `host:port` destinations they may reach as well. |
 | `BRAGNAN_SANDBOX_PROXY_ON_HOST` | `false` | Allow internet access with the controller outside a container (see below). |
 | `BRAGNAN_SANDBOX_BROWSER_IMAGE` | — | The browser image (see [The browser](#the-browser)), downloaded when the browser is turned on and removed when it is turned off. Empty: no browser. |
-| `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` | follows the server | Memory of each browser, no swap. |
+| `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` | set in the app, follows the server | Memory of each browser, no swap. |
 | `BRAGNAN_SANDBOX_BUILD_IMAGE` | — | The app build image (see [App builds](#app-builds)), downloaded when apps in Rust are turned on and removed when they are turned off. Empty: no app builds. |
-| `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` | follows the server | Memory of each app build, no swap. |
-| `BRAGNAN_SANDBOX_BUILD_CPUS` | follows the server | CPUs of each app build. |
-| `BRAGNAN_SANDBOX_BUILD_WORK_MB` | `1024` | Size of an app build's working directory (sources, cache copy, output). |
+| `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` | set in the app, follows the server | Memory of each app build, no swap. |
+| `BRAGNAN_SANDBOX_BUILD_CPUS` | set in the app, follows the server | CPUs of each app build. |
+| `BRAGNAN_SANDBOX_BUILD_WORK_MB` | set in the app, 1024 | Size of an app build's working directory (sources, cache copy, output). |
 | `BRAGNAN_SANDBOX_WORKSHOP_IMAGE` | — | The workshop image (see [Workshops](#workshops)), downloaded when workshops are turned on and removed when they are turned off. Empty: no workshops. |
-| `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB` | follows the server | Memory of each open workshop, no swap. |
-| `BRAGNAN_SANDBOX_WORKSHOP_CPUS` | follows the server | CPUs of each open workshop. |
-| `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB` | `4096` | What each person's workshop may hold, its saved copies not counted. |
-| `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` | `5120` | With less free space than this on the disk, no workshop opens and the open ones stop. |
-| `BRAGNAN_SANDBOX_WORKSHOP_MAX` | follows the server | Workshops open at the same time, beside `BRAGNAN_SANDBOX_MAX_RUNS`; others wait up to 30 seconds. |
+| `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB` | set in the app, follows the server | Memory of each open workshop, no swap. |
+| `BRAGNAN_SANDBOX_WORKSHOP_CPUS` | set in the app, follows the server | CPUs of each open workshop. |
+| `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB` | set in the app, 4096 | What each person's workshop may hold, its saved copies not counted. |
+| `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` | set in the app, 5120 | With less free space than this on the disk, no workshop opens and the open ones stop. |
+| `BRAGNAN_SANDBOX_WORKSHOP_MAX` | set in the app, follows the server | Workshops open at the same time, beside `BRAGNAN_SANDBOX_MAX_RUNS`; others wait up to 30 seconds. |
 | `BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES` | `pypi.org, files.pythonhosted.org, registry.npmjs.org, conda.anaconda.org` | The only hosts an installation reaches, in the format of `BRAGNAN_SANDBOX_EGRESS_ALLOW`. |
 
-### Limits that follow the server
+### Limits
 
-A limit left empty is worked out from the server's memory and processors when the controller starts, so that
-the containers never take the whole server. The **Code sandbox** card shows the result.
+What the sandbox may take of the server is set in **Administration → Instance → Code sandbox → Limits**, with what is
+recommended for this server beside each field (design: ADR-0133). A change applies to what starts next: nothing that is
+open is stopped. The same limits are the settings `sandbox_programs`, `sandbox_workshops` and `sandbox_builds` of the
+terminal (`bragnan admin settings sandbox`) and of the assistant.
+
+- A field left empty follows the server: it is worked out from its memory and processors, so that the containers never
+  take the whole of it, and it changes with them.
+- When everything open at once would take more than three quarters of the memory, the field says so. It is still saved.
+- When the server changes under a limit set by hand, administrators are told once that another one is recommended.
+- A variable of the controller wins over the app, which then shows the limit without letting anyone change it. One that
+  holds exactly what is recommended counts as not set: older Compose files passed one for each.
 
 | Limit | How | 2 GB, 1 CPU | 4 GB, 2 CPUs | 8 GB, 4 CPUs | 32 GB, 16 CPUs |
 |---|---|---|---|---|---|
@@ -439,8 +448,8 @@ Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
   `BRAGNAN_DOCKER_GID` shows as a permission error on the socket.
 - **"The container engine refuses to start anything"**, or a request that says the sandbox is off: see
   [When nothing starts](#when-nothing-starts).
-- **Runs fail with "busy"**: raise `BRAGNAN_SANDBOX_MAX_RUNS` if the host has room.
-- **"killed" results**: the program used more than `BRAGNAN_SANDBOX_MEMORY_MB`.
+- **Runs fail with "busy"**: raise how many run at the same time in [Limits](#limits), if the server has room.
+- **"killed" results**: the program used more than the memory of a program in [Limits](#limits).
 - The controller removes its containers and run networks after every run and any leftovers
   (label `bragnan.sandbox=run`) when it starts.
 - **An MCP program "stopped before it answered"**: start it by hand from the image with the

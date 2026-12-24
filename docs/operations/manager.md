@@ -22,18 +22,21 @@ The manager knows a closed list of actions. Each one runs one fixed command of t
 |---|---|
 | Update to a version | `install.sh update` from the new version's own files, after checking that version itself |
 | Back up now | `./install.sh backup --prune` |
+| Restore a backup | `./install.sh restore backups/FILE --tidy`, for a file of the `backups` folder |
 | Install or remove the antivirus | `./install.sh component add antivirus` (or `remove`) |
 | Install or remove the voice service | `./install.sh component add voice` (or `remove`) |
 | Install or remove the part that runs models | `./install.sh component add models` (or `remove`, with `--delete-models` when the box is ticked) |
 | Install or remove the code sandbox | `./install.sh component add sandbox` (gVisor must be on the server) |
 | Install or remove the email addresses | `./install.sh component add relaynest` (see [Addresses on your domain](own-addresses.md)) |
+| Change the memory of a service | `./install.sh memory worker 3072` (in MB, or `default`) |
 | Make a verified domain the main one | `./install.sh main-domain NAME` (see [Domains](domains.md)) |
 | Restart Bragnan | `./install.sh restart` |
 | Restart the server | `./install.sh work pause`, then `systemctl reboot` |
 
 It accepts nothing else. No text from a request reaches a command line, except a version that is
-in the signed release list and a host name (lower-case letters, digits, hyphens and dots, checked
-again by the manager and by `install.sh`). The main domain is changed from **Administration →
+in the signed release list, the name of a file that is in the `backups` folder, a host name (lower-case
+letters, digits, hyphens and dots) and a number of megabytes for a service of a fixed list, all checked again
+by the manager and by `install.sh`. The main domain is changed from **Administration →
 Domains** only, never from the Server tab.
 
 ## Where to find it
@@ -42,10 +45,17 @@ In **Administration → Server**:
 
 - **Optional parts**: whether each part is installed and running, the memory it needs and what
   the server has free, and an **Install** or **Remove** button.
+- **Memory of each service**: what each one uses now and the most it may take, with a **Change** button.
+  Only that service starts again, once what is under way has finished; when it does not run with that much
+  memory, it goes back to what it had. A service never gets less than it needs to start, nor more than the
+  server has.
 - **Backups**: when the last good backup was made, its size, whether it is encrypted, a
   **Back up now** button, and a switch for a **nightly backup** at 03:00. If your host already
   backs the server up, say so there: Health stops asking for backups. **Which backups are kept** sets
-  how many stay, their age and their total size.
+  how many stay, their age and their total size. The list shows the backups on the server, and **Restore**
+  goes back to one, for everybody: what is there now is backed up first, and comes back by itself if Bragnan
+  does not start. An encrypted backup shows the command instead, because its key is not on the server. See
+  [Restoring](install.md#restoring).
 - **Restart**: **Restart Bragnan** stops and starts its services; **Restart the server** restarts the
   machine, with everything else that runs on it, and is not offered where Docker runs without root.
 - **Antivirus**: the ClamAV server in use. You can give the address of one you already run, and
@@ -55,7 +65,7 @@ In **Administration → Server**:
 that opens a window following the job: checking the files, backing up, downloading, starting.
 
 Every action asks for your password again, unless you signed in less than ten minutes ago;
-restarting the server asks for it every time. Each one is recorded in the audit log.
+restarting the server and restoring a backup ask for it every time. Each one is recorded in the audit log.
 
 ## What an update does
 

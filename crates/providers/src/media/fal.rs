@@ -83,6 +83,7 @@ fn listed(m: &Value, made: ModelUse) -> Option<ModelInfo> {
         display_name: text_at(m, "/metadata/display_name").map(str::to_owned),
         context_window: None,
         uses,
+        sees: None,
     })
 }
 

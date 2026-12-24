@@ -57,6 +57,13 @@ pub struct Texts {
     /// To administrators, once: the code sandbox turned itself off. `{reason}`: the engine's words.
     pub sandbox_off_title: &'static str,
     pub sandbox_off_body: &'static str,
+    pub sandbox_limits_title: &'static str,
+    pub sandbox_limits_body: &'static str,
+    /// Something is often full (ADR-0142), then what it is.
+    pub limit_reached_title: &'static str,
+    pub limit_programs_body: &'static str,
+    pub limit_workshops_body: &'static str,
+    pub limit_worker_body: &'static str,
     /// `{domain}`: a verified domain no longer reaches the server (ADR-0075).
     pub domain_failing_title: &'static str,
     pub domain_failing_body: &'static str,

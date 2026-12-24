@@ -105,6 +105,10 @@ await silhouette("apps/mobile/assets/notification-icon.png", 96);
 // Browser extension: toolbar and store icons (WXT picks up public/icon/<size>.png).
 for (const size of [16, 32, 48, 96, 128]) await transparent(`apps/extension/public/icon/${size}.png`, size);
 
+// Desktop app: its page, and the picture `tauri icon` makes the icons of each system from.
+await transparent("apps/desktop/public/logo.png", 128);
+await transparent("apps/desktop/app-icon.png", 1024, 0.92);
+
 // Deployment platform catalogues (Coolify, Dokploy, OpenShip).
 await opaque("deploy/platforms/coolify/bragnan.png", 512, 0.86);
 await opaque("deploy/platforms/dokploy/bragnan/bragnan.png", 512, 0.86);

@@ -107,6 +107,17 @@ Kurulum programı alan adını sorar, makineyi kontrol eder, eksikse Docker kuru
 
 Dinlenme hâlinde dört hizmet birlikte yaklaşık 150 MiB bellek kullanır; dinlenme ve yük altındaki ölçümler için [Kaynak kullanımı](docs/operations/resources.md) bölümüne bakın.
 
+<!-- from 404e9eb7a8f8 -->
+## Başka bir asistandan geçiş
+
+Başka bir yerde oluşturduğunuz her şey sizinle gelir: konuşmalar, bellek, talimatlar, beceriler, otomasyonlar, görevler, dosyalar ve anahtarlar.
+
+1. Bragnan'a diğer asistanın dışa aktardığı dosyayı verin veya SSH üzerinden sunucunuzdaki klasörü çekmesini sağlayın.
+2. Hangi asistandan geldiğini kendisi anlar; bulduklarını ve her öğenin nereye gideceğini size gösterir.
+3. İstemediklerinizin işaretini kaldırın, ardından **İçe Aktar** düğmesine basın.
+
+24 asistanın verilerini okur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity, OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve Chatbox. Sahip olduğunuz veriler hemen öncesinde yedeklenir; bir içe aktarma işlemi geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş şekilde saklanır. [Rehber](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının hangi verileri dışarıda bıraktığını anlatır.
+
 <!-- from 1f497189a5c1 -->
 ## Ne İşe Yarar
 
@@ -192,24 +203,32 @@ Tek bir Rust kod tabanı, tek veritabanı olan PostgreSQL etrafında birkaç sü
 
 Yükleyici, `compose.yml` dosyasının yanına, rastgele sırlar ve verdiğiniz adresle birlikte `.env` dosyasını yazar. Diğer her şey isteğe bağlıdır ve daha sonra oraya eklenebilir: Tek oturum açma için OpenID Connect, kod atölyesi, ses, ClamAV, Telegram. Her ayar [`.env.example`](.env.example) dosyasında açıklanmıştır; sırlar ayrıca dosya olarak da verilebilir (`*_FILE`). Model sağlayıcıları, giden e-posta, bütçeler, depolama, kişiler ve izinler uygulama içinde bir yönetici tarafından ayarlanır.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API ve komut satırı
 
-Uygulamanın yaptığı her şey, `/api/v1` altında belgelenmiş bir HTTP API üzerinden gerçekleşir; her örnek, OpenAPI belgesini `/api/openapi.json` adresinde sunar. Kişisel API belirteçleri, betiklerin sizin adınıza hareket etmesini sağlar:
+Uygulamanın yaptığı her şey, `/api/v1` altında belgelenmiş bir HTTP API'si üzerinden gerçekleşir; her bir örnek
+OpenAPI belgesini `/api/openapi.json` adresinde sunar. Kişisel API belirteçleri, betiklerin sizin adınıza işlem yapmasını sağlar:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Bilgisayarınızın bir terminalinden `bragnan`, asistanınızla konuşur, bir pipe'ın çıktısını ona gönderir, asistanınızın sorularını yanıtlar ve dosyalarınıza, görevlerinize ve ayarlarınıza erişir:
+Bilgisayarınızda, Linux, Windows ve macOS için [bir uygulama](docs/guide/desktop.md), Bragnan'ınızı kendi penceresinde açar,
+bildirimleri ve herhangi bir programdan kısayolu ile birlikte.
+
+Bilgisayarınızın bir terminalinden `bragnan`, asistanınızla konuşur, bir borunun (pipe) verdiğini ona gönderir, sorularını
+yanıtlar ve dosyalarınıza, görevlerinize ve ayarlarınıza erişir:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-Bkz. [Bir terminalde Bragnan](docs/guide/terminal.md).
+Bkz. [Terminalde Bragnan](docs/guide/terminal.md).
 
-Tür belirtilmiş TypeScript istemcisi [`packages/sdk`](packages/sdk) içindedir. API konteyneri içindeki `bragnan` komutu ise başka bir komuttur ve bir operatörün ihtiyaç duyduğu şeyleri kapsar: `doctor`, migrasyonlar, kurulum bağlantıları, hesaplar, arka plan işleri, anahtar döndürme. Bkz. [API](docs/reference/api.md) ve [bragnan komutu](docs/operations/cli.md).
+Tür güvenli TypeScript istemcisi [`packages/sdk`](packages/sdk) dizininde bulunur. `bragnan` komutu
+API konteynırı içinde başka bir komuttur ve bir operatörün ihtiyaç duyduğu şeyleri kapsar: `doctor`, geçişler, kurulum bağlantıları, hesaplar,
+arka plan işleri, anahtar döndürme. Bkz. [API](docs/reference/api.md) ve
+[bragnan komutu](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Sorun Giderme
@@ -232,14 +251,15 @@ Bragnan, e-postanızın, dosyalarınızın ve paranızın anahtarlarını elinde
 
 **<https://docs.bragnan.com>**: kurulum, kurulum asistanı, her bir özellik için kılavuzlar, modeller ve maliyetler, yedekleme ve geri yükleme, cihaz eşleme, uygulama yazma, API, güvenlik ve mimari. Kaynaklar [`docs/`](docs) dizininde yer alır; `make docs-dev` komutu bunları yerel olarak sunar.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Topluluk
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: soru sorun, kurulumla ilgili yardım alın, yaptıklarınızı gösterin.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: bir hata bildirin veya bir fikir önerin. Güvenlik sorunları
   [SECURITY.md](SECURITY.md) üzerinden iletilir, asla herkese açık bir konu olarak açılmaz.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: işinize yarıyorsa, Bragnan'ı geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapın.
 
-Uygulamada her ikisi de **Bragnan'ım → Destek** bölümünde yer alır.
+Uygulamada üçü de **Bragnan'ım → Destek** bölümünde yer alır.
 
 <!-- from 0d743703ccfd -->
 ## Katkıda Bulunma

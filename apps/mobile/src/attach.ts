@@ -80,6 +80,9 @@ export function textFile(name: string, text: string): PhoneFile {
   return { uri: file.uri, name, type: "text/plain", size: file.size ?? 0, lastModified: Date.now() };
 }
 
+/** What a small text file says (the configuration of a VPN). */
+export const textOf = (file: PhoneFile): Promise<string> => new File(file.uri).text();
+
 /** Deletes the copies: they were sent, or taken away. */
 export function forget(files: readonly PhoneFile[]) {
   for (const { uri } of files) {

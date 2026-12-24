@@ -1,0 +1,80 @@
+# Bragnan on your computer
+
+The app for computers opens your Bragnan in a window of its own. It stays by the clock, shows your
+notifications, and comes to the front with a shortcut from any program. What you see is your own Bragnan, always
+in the version of your server
+([ADR-0143](../architecture/adr/0143-a-desktop-app-that-opens-the-instance.md)).
+
+## Install it
+
+| Computer | File |
+|---|---|
+| Windows 10 and 11 | [Installer](@REPOSITORY@/releases/latest/download/bragnan-desktop-windows-setup.exe) |
+| macOS 14 and later, any Mac | [Disk image](@REPOSITORY@/releases/latest/download/bragnan-desktop-macos.dmg) |
+| Ubuntu, Debian and their relatives | [Package `.deb`](@REPOSITORY@/releases/latest/download/bragnan-desktop-linux.deb) |
+| Fedora, openSUSE and their relatives | [Package `.rpm`](@REPOSITORY@/releases/latest/download/bragnan-desktop-linux.rpm) |
+| Another Linux | [AppImage](@REPOSITORY@/releases/latest/download/bragnan-desktop-linux.AppImage) |
+
+The files for Linux are for x86-64 processors. To check that a file comes from the project's releases:
+`gh attestation verify <file> --repo OWNER/REPO`.
+
+### What Windows and macOS say the first time
+
+These files do not have the paid signature of Microsoft or Apple yet, so both systems warn you:
+
+- **Windows** shows “Windows protected your PC”. Choose **More info**, then **Run anyway**.
+- **macOS** says that the app cannot be checked. Close the message, open **System Settings → Privacy &
+  Security**, go down to **Security**, and choose **Open Anyway**. It asks once.
+
+## Connect it
+
+1. Open the app and type the address of your Bragnan, the one you type in your browser.
+2. Your browser opens, where you are signed in already. Press **Connect this computer**.
+3. The browser asks whether it may open Bragnan: accept. The window of your Bragnan opens.
+
+If the browser cannot open the app, type in the app the code that the page shows. A code works once, for ten
+minutes, and only in the app that asked for it.
+
+You can also start from **My Bragnan → Devices → Pair a device → Computer**. The app then shows which Bragnan
+the link is for, and waits for you to accept.
+
+The app can be connected to several Bragnan, each in its own window: **Connections and options**, in the menu of
+the icon by the clock.
+
+## By the clock
+
+Closing the window leaves the app by the clock. Its menu opens Bragnan, says how many notifications are unread, and
+stops the app (**Quit Bragnan**). On GNOME, the icon needs the **AppIndicator** extension, which Ubuntu has.
+
+In **Connections and options**:
+
+| Option | What it does |
+|---|---|
+| Show notifications | The same ones as your phone: **My Bragnan → Notifications** chooses the kinds and the quiet hours. A click opens what it is about |
+| Start with the computer | Without a window |
+| Stay by the clock when the window is closed | Turned off, closing the window stops the app |
+| Shortcut to talk to Bragnan | The window comes to the front, ready to write or to talk. On Linux with Wayland, your system asks you to accept the keys and lets you change them in its settings |
+
+## Update it
+
+When your Bragnan has a later version than the app, the menu of the icon and **Connections and options** say so.
+**Update now** takes the app from the releases of the project, checks its signature, installs it and starts it
+again. Nothing is downloaded before you press it.
+
+- A file that the project did not sign, or an older version presented as a new one, is refused.
+- With the `.deb` and `.rpm` packages, your system asks for your password: the app never sees it.
+- An AppImage replaces its own file: it has to be in a folder where you may write.
+
+If it does not work, **Download it myself** opens this page: install the new file over the old one. You stay
+connected.
+
+## Disconnect it
+
+**Disconnect** in the app, **Sign out** in its window, or **Sign out** in **My Bragnan → Devices** from any other
+device: each closes the window and removes the keys of this computer.
+
+## What it can do on your computer
+
+The page of your Bragnan has no access to your computer: it can open no file, start no program and read no
+setting, exactly as in a browser. The app itself keeps its keys in a folder only you can read, talks to the
+Bragnan you connected and to no other server, except GitHub when you press **Update now**.

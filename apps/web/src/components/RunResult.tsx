@@ -1,5 +1,6 @@
 "use client";
 
+import { canBeApp } from "@bragnan/client/answerApp";
 import { Button } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
@@ -21,14 +22,17 @@ import { ApiReview } from "./panels/ApisSettings";
 import { ScriptReview } from "./panels/automations/Script";
 import { Attached } from "./run/Attached";
 import { Created } from "./run/Created";
+import { PicturesNote } from "./run/ModelTrouble";
 import { ProposalReview } from "./run/Proposal";
 import { AtLimit, Reports } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
+import { SiteRefused } from "./run/SiteRefused";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerCard } from "./answer/AnswerCard";
 import { TopicNav } from "./requests/TopicNav";
 import { AnswerValues } from "./answer/context";
+import { MakeApp } from "./answer/MakeApp";
 import { HelperCorona, HelperCount } from "./helpers/HelperCorona";
 import { Hologram } from "./hologram/Hologram";
 import type { Projection } from "@bragnan/presence/projection";
@@ -193,6 +197,15 @@ export function RunResult({
         .map((s) => s.subject?.id ?? ""),
     ),
   ].filter(Boolean);
+
+  // Sites that refused the server's address, one card each, three at most (ADR-0137).
+  const refusedSites = [
+    ...new Set(
+      steps.flatMap((s) =>
+        s.status === "failed" && s.subject?.kind === "refused_site" ? [s.subject.id] : [],
+      ),
+    ),
+  ].slice(0, 3);
   // The live view of the run's browser, when it used one (BR-002).
   const [live, setLive] = useState<{ reason?: string } | null>(null);
   const details = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.details);
@@ -220,6 +233,8 @@ export function RunResult({
     />
   );
   const stopped = phase === "succeeded" ? view.stopped : null;
+  const canMakeApp = useMemo(() => done && canBeApp(text), [done, text]);
+  const [making, setMaking] = useState(false);
   const answered =
     text !== "" || scripts.length > 0 || apis.size > 0 || proposals.length > 0 || view.created.length > 0;
   useLayoutEffect(() => {
@@ -285,6 +300,7 @@ export function RunResult({
             full={full}
             onFull={showAnswer}
             onDetails={() => showDetails(true)}
+            onApp={canMakeApp ? () => setMaking(true) : undefined}
             question={whole}
             answered={answered}
             text={text}
@@ -294,7 +310,7 @@ export function RunResult({
           >
             {text && (
               <div data-testid="agent-reply">
-                <AnswerValues id={runId} ask={onAsk} asking={asking}>
+                <AnswerValues id={runId} ask={onAsk} asking={asking} written={done}>
                   <Markdown views writing={!done} source={shownText} className="answer-text" />
                 </AnswerValues>
               </div>
@@ -311,10 +327,18 @@ export function RunResult({
             {proposals.map((id) => (
               <ProposalReview key={id} id={id} onAsk={onAsk} asking={asking} />
             ))}
+
+            {view.unseen && (
+              <PicturesNote unseen={view.unseen} onRetry={done ? onRetry : undefined} asking={asking} />
+            )}
+            {refusedSites.map((site) => (
+              <SiteRefused key={site} site={site} onRetry={done ? onRetry : undefined} />
+            ))}
             {stopped && <GoOn stopped={stopped} onAsk={onAsk} asking={asking} />}
           </AnswerCard>
         )}
       </section>
+      {making && <MakeApp runId={runId} onClose={() => setMaking(false)} />}
       {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
       {helpers && <HelpersWindow runId={runId} helper={helpers === true ? null : helpers} busy={!done} />}
       {details && (

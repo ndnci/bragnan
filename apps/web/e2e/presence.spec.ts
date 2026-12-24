@@ -1,6 +1,6 @@
 // Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
 import AxeBuilder from "@axe-core/playwright";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -268,6 +268,18 @@ test("presence screen: sphere, status, composer, guide", async () => {
   const named = await engine.withRules(["label-content-name-mismatch"]).analyze();
   expect(named.violations.map((v) => v.id)).toEqual([]);
   expect(named.passes.map((v) => v.id)).toEqual(["label-content-name-mismatch"]);
+  // Nobody asked anything yet: who comes from another assistant finds the way in, before any model.
+  const another = page.getByRole("button", { name: "I come from another assistant" });
+  await expect(another).toBeVisible();
+  // The sphere leaves it its room: nothing is under the composer, so the screen has nothing to scroll.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
+    .toBe(0);
+  await another.click();
+  await expect(page).toHaveURL(/\/account\/import$/);
+  await expect(page.getByRole("heading", { name: "Import from another assistant" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "My Bragnan" })).toHaveCount(0);
 });
 
 test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where a click closes it", async () => {
@@ -292,9 +304,13 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await expect(orb).toBeFocused();
 
-  // A click just beside a button is a miss; one far from all closes the menu.
+  // A click just beside a button is a miss; one far from all closes the menu. Its buttons come from the
+  // sphere one after the other: beside one is known once they are all in their place.
   await orb.click();
-  await page.mouse.click(first.x + first.width / 2, first.y + first.height + 20);
+  await expect(items.first()).toBeFocused();
+  await still();
+  const placed = (await items.first().boundingBox())!;
+  await page.mouse.click(placed.x + placed.width / 2, placed.y + placed.height + 20);
   await expect(orb).toHaveAttribute("aria-expanded", "true");
   await page.mouse.click(30, 300);
   await expect(orb).toHaveAttribute("aria-expanded", "false");
@@ -2923,6 +2939,50 @@ test("devices: pair a terminal with a one-time code", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("devices: the desktop app is connected from the browser", async () => {
+  const verifier = randomBytes(32).toString("base64url");
+  const challenge = createHash("sha256").update(verifier).digest("base64url");
+  await page.goto(`/connect?${new URLSearchParams({ challenge, name: "Ada's laptop" })}`);
+  await expect(page.getByRole("heading", { name: "Connect this computer" })).toBeVisible();
+  await expect(page.getByText("The Bragnan app on “Ada's laptop”", { exact: false })).toBeVisible();
+  await expect(page.getByText(`Account: ${email}`)).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/connect.png" });
+  const results = await (await still()).analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  await page.getByRole("button", { name: "Connect this computer" }).click();
+  await expect(page.getByRole("link", { name: "Open the Bragnan app" })).toHaveAttribute(
+    "href",
+    /^bragnan:\/\/pair\?url=/,
+  );
+  const code = (await page.getByTestId("pairing-code").textContent()) ?? "";
+  // Another program that saw the link can do nothing with it.
+  const stolen = await page.request.post("/api/v1/auth/pair", { data: { code } });
+  expect(stolen.status()).toBe(401);
+  const paired = await page.request.post("/api/v1/auth/pair", {
+    data: { code, verifier, device_name: "Ada's laptop" },
+  });
+  expect(paired.ok()).toBe(true);
+  expect(((await paired.json()) as { kind: string }).kind).toBe("desktop");
+  await expect(page.getByText("This computer is connected.", { exact: false })).toBeVisible({
+    timeout: 10_000,
+  });
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Devices" }).click();
+  const device = page
+    .getByRole("list", { name: "Signed-in devices" })
+    .getByRole("listitem")
+    .filter({ hasText: "Ada's laptop" });
+  await expect(device).toContainText("Computer");
+  await device.getByRole("button", { name: "Sign out" }).click();
+  await expect(device).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("browser extension: pair with a one-time code, then share a selection with the assistant", async () => {
   const dir = process.env.EXTENSION_DIR;
   test.skip(!dir, "EXTENSION_DIR not provided");
@@ -3959,6 +4019,23 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(job.getByText("Done.")).toBeVisible({ timeout: 20_000 });
   await job.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
   await expect(antivirus).toContainText("Running", { timeout: 10_000 });
+
+  // Its limit is chosen beside what it uses: never less than it starts with, and it starts again with the new one.
+  const worker = dialog.getByTestId("memory-worker");
+  await expect(worker).toContainText("2 GB");
+  await worker.getByRole("button", { name: "Change the memory of: Work in the background (worker)" }).click();
+  const change = page.getByRole("dialog", { name: "Change the memory: Work in the background (worker)" });
+  const most = change.getByLabel("Memory at most");
+  await most.fill("100");
+  await expect(change.getByRole("button", { name: "Save" })).toBeDisabled();
+  await most.fill("3072");
+  const again = change.getByLabel("Your password");
+  if (await again.isVisible()) await again.fill(password);
+  await change.getByRole("button", { name: "Save" }).click();
+  await expect(change.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await change.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
+  await expect(worker).toContainText("3 GB", { timeout: 10_000 });
+  await expect(worker).toContainText("Chosen here.");
 
   // A backup changes nothing that runs: no password.
   await dialog.getByRole("button", { name: "Back up now" }).click();
@@ -5952,11 +6029,13 @@ test("settings: sections, theme and language", async () => {
     "Chats",
     "Connected accounts",
     "APIs",
+    "Ways out",
     "Other apps (MCP)",
     "Storage",
     "Drives",
     "GitHub",
     "Import",
+    "Backups",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
   const frame = page.locator(".mantine-Modal-content").first();
@@ -6014,6 +6093,7 @@ test("settings: sections, theme and language", async () => {
     "File storage",
     "Limits and retention",
     "Network and trust",
+    "Ways out",
     "Updates",
   ]);
   await page.mouse.move(0, 0);

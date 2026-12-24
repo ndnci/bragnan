@@ -102,6 +102,17 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 
 空闲时，四个服务总共使用约 150 MiB 内存；请参阅[资源使用](docs/operations/resources.md)了解空闲和负载下的测量数据。
 
+<!-- from 404e9eb7a8f8 -->
+## 从其他助手迁移
+
+您在其他地方构建的内容会随您一起迁移：对话、记忆、指令、技能、自动化流程、任务、文件以及密钥。
+
+1. 给 Bragnan 提供其他助手导出的文件，或者让它通过 SSH 从您的服务器拉取文件夹。
+2. 它会自动识别来自哪个助手，并展示找到的内容以及每一项将被放置的位置。
+3. 取消勾选您不需要的项目，然后点击 **导入**。
+
+它能读取 24 种助手的数据：**OpenClaw、Hermes Agent、Claude Code、ChatGPT、Claude、Gemini**、Grok、DeepSeek、Mistral、Perplexity、OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、LibreChat、LobeHub、AnythingLLM、Khoj、Goose、Jan 和 Chatbox。在导入之前，系统会自动对当前内容进行备份，导入操作可以撤销，且自动化流程会以暂停状态导入。原始归档文件会被加密保留，直到您主动删除。这份[指南](docs/guide/import-from-another-assistant.md)说明了如何从每种工具获取文件，以及其中某些工具会遗漏哪些内容。
+
 <!-- from 1f497189a5c1 -->
 ## 功能概览
 
@@ -187,17 +198,18 @@ flowchart LR
 
 安装程序会在 `compose.yml` 旁写入 `.env` 文件，其中包含随机生成的密钥和您提供的地址。其余配置均为可选，可后续添加：用于单点登录的 OpenID Connect、代码沙箱、语音功能、ClamAV、Telegram。每项设置均在 [`.env.example`](.env.example) 中有详细说明；密钥也可通过文件形式提供（`*_FILE`）。模型提供商、外发邮件、预算、存储、人员及权限，需由管理员在应用内进行设置。
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API 与命令行
 
-应用的所有功能都通过 `/api/v1` 下文档完善的 HTTP API 实现；每个实例都提供
-其 OpenAPI 文档，位于 `/api/openapi.json`。个人 API 令牌可让脚本以您的身份操作：
+应用的所有功能均通过 `/api/v1` 下文档化的 HTTP API 实现；每个实例都在 `/api/openapi.json` 提供其 OpenAPI 文档。个人 API 令牌让脚本能以您的身份执行操作：
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-在您的计算机终端中，`bragnan` 与您的助手通信，将管道输出发送给助手，回答助手的问题，并访问您的文件、任务和设置：
+在您的电脑上，[一款适用于 Linux、Windows 和 macOS 的应用](docs/guide/desktop.md) 可将您的 Bragnan 打开在独立窗口中，附带其通知以及可从任何程序调用的快捷方式。
+
+在您电脑的终端中，`bragnan` 可与您的助手对话，将管道输入的内容发送给它，回答它的提问，并访问您的文件、任务与设置：
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -205,10 +217,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 参见 [终端中的 Bragnan](docs/guide/terminal.md)。
 
-类型化的 TypeScript 客户端位于 [`packages/sdk`](packages/sdk)。API 容器中的 `bragnan` 命令是另一个，
-它涵盖了操作员所需的功能：`doctor`、迁移、设置链接、账户、
-后台作业、密钥轮换。参见 [API](docs/reference/api.md) 和
-[bragnan 命令](docs/operations/cli.md)。
+类型化的 TypeScript 客户端位于 [`packages/sdk`](packages/sdk)。API 容器内的 `bragnan` 命令则是另一套，涵盖了运维人员所需的功能：`doctor`、迁移、设置链接、账户、后台作业、密钥轮换。请参见 [API 文档](docs/reference/api.md) 与 [bragnan 命令说明](docs/operations/cli.md)。
 
 <!-- from a399e0c7781b -->
 ## 故障排除
@@ -231,13 +240,14 @@ Bragnan 掌握着您的邮件、文件和资金的密钥，因此其设计遵循
 
 **<https://docs.bragnan.com>**：安装指南、设置助手、各功能详解、模型与成本、备份与恢复、设备配对、应用开发、API 接口、安全机制及架构说明。文档源码位于 [`docs/`](docs) 目录；运行 `make docs-dev` 可在本地启动文档服务。
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## 社区
 
 - **[Discord](https://discord.gg/mxJagshw8j)**：提问、获取安装帮助、展示您的作品。
 - **[GitHub Issues](https://github.com/ndnci/bragnan/issues)**：报告错误或提出建议。安全问题请通过 [SECURITY.md](SECURITY.md) 提交，切勿公开提交 Issue。
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**：如果 Bragnan 对您有用，可以向开发它的组织 NDNCI 一次性或按月捐助。
 
-在应用中，这两项均位于 **我的 Bragnan → 支持** 中。
+在应用中，这三项均位于 **我的 Bragnan → 支持** 中。
 
 <!-- from 0d743703ccfd -->
 ## 贡献

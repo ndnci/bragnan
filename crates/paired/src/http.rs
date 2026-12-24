@@ -3,13 +3,15 @@
 use std::time::Duration;
 
 use anyhow::{Context as _, Result, anyhow, bail};
+use bragnan_core::blocks::Blocked;
 use futures_util::StreamExt as _;
 use reqwest::{Method, RequestBuilder, Response, StatusCode};
 use serde_json::{Value, json};
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
-use crate::show::{clean, short};
+use crate::Program;
 use crate::store::{Session, Store};
+use crate::text::{clean, short};
 
 /// What the instance refused, in its words.
 #[derive(Debug)]
@@ -18,10 +20,15 @@ pub struct Refused {
     /// `field: code`, for what does not fit.
     fields: Vec<(String, String)>,
     title: String,
+    /// What is full, when that is why (ADR-0142).
+    blocked: Option<Blocked>,
 }
 
 impl std::fmt::Display for Refused {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        if let Some(b) = &self.blocked {
+            return write!(f, "{}", b.plainly());
+        }
         write!(f, "{}", clean(&self.title))?;
         for (field, code) in &self.fields {
             write!(f, "\n  {}: {}", clean(field), clean(code))?;
@@ -32,9 +39,9 @@ impl std::fmt::Display for Refused {
 
 impl std::error::Error for Refused {}
 
-pub fn plain_client() -> Result<reqwest::Client> {
+pub fn plain_client(program: &Program) -> Result<reqwest::Client> {
     Ok(reqwest::Client::builder()
-        .user_agent(concat!("bragnan-terminal/", env!("CARGO_PKG_VERSION")))
+        .user_agent(program.agent)
         .connect_timeout(Duration::from_secs(15))
         // The token goes to the paired instance and nowhere else.
         .redirect(reqwest::redirect::Policy::none())
@@ -57,7 +64,7 @@ fn about_to_end(session: &Session) -> bool {
 impl Client {
     pub fn open(store: Store) -> Result<Self> {
         Ok(Self {
-            http: plain_client()?,
+            http: plain_client(store.program())?,
             session: store.load()?,
             store,
             gone: false,
@@ -77,7 +84,7 @@ impl Client {
         self.gone
     }
 
-    /// Another terminal may have renewed the tokens meanwhile: they are read again under the lock.
+    /// Another program may have renewed the tokens meanwhile: they are read again under the lock.
     async fn fresh(&mut self) -> Result<()> {
         if !about_to_end(&self.session) {
             return Ok(());
@@ -97,9 +104,9 @@ impl Client {
             .with_context(|| format!("{} does not answer", self.session.url))?;
         if matches!(answer.status(), StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN) {
             self.gone = true;
-            bail!("this computer was signed out: pair it again with `bragnan pair`");
+            bail!(signed_out(self.store.program()));
         }
-        let got: Value = checked(answer).await?.json().await?;
+        let got: Value = self.checked(answer).await?.json().await?;
         let part = |name: &str| {
             got[name]
                 .as_str()
@@ -131,7 +138,7 @@ impl Client {
             .await
             .with_context(|| format!("{} does not answer", self.session.url))?;
         self.gone = answer.status() == StatusCode::UNAUTHORIZED;
-        checked(answer).await
+        self.checked(answer).await
     }
 
     /// The answer as JSON; null when there is none.
@@ -151,6 +158,11 @@ impl Client {
         self.call(Method::POST, path, Some(body)).await
     }
 
+    /// What the instance answered, or why it refused.
+    pub async fn checked(&self, answer: Response) -> Result<Response> {
+        checked(self.store.program(), answer).await
+    }
+
     /// Follows the events of a request from `after`, and gives each one to `each`, until it says to stop.
     /// A connection that breaks is opened again from the last event.
     pub async fn follow(
@@ -167,7 +179,7 @@ impl Client {
             }
             match request.header("accept", "text/event-stream").send().await {
                 Ok(answer) if answer.status().is_client_error() => {
-                    checked(answer).await?;
+                    self.checked(answer).await?;
                 }
                 Ok(answer) if answer.status().is_success() => {
                     let mut events = Events::default();
@@ -202,8 +214,11 @@ fn said(status: StatusCode, body: &str) -> String {
     }
 }
 
-/// What the instance answered, or why it refused.
-pub async fn checked(answer: Response) -> Result<Response> {
+fn signed_out(program: &Program) -> String {
+    format!("this computer was signed out: {}", program.pair_again)
+}
+
+async fn checked(program: &Program, answer: Response) -> Result<Response> {
     let status = answer.status();
     if status.is_success() {
         return Ok(answer);
@@ -216,9 +231,7 @@ pub async fn checked(answer: Response) -> Result<Response> {
     let problem: Value = serde_json::from_str(&body).unwrap_or(Value::Null);
     let text = |v: &Value| v.as_str().unwrap_or_default().to_owned();
     if status == StatusCode::UNAUTHORIZED && text(&problem["code"]) == "unauthorized" {
-        return Err(anyhow!(
-            "this computer was signed out: pair it again with `bragnan pair`"
-        ));
+        return Err(anyhow!(signed_out(program)));
     }
     Err(Refused {
         status: status.as_u16(),
@@ -228,6 +241,7 @@ pub async fn checked(answer: Response) -> Result<Response> {
             .flatten()
             .map(|f| (text(&f["field"]), text(&f["code"])))
             .collect(),
+        blocked: serde_json::from_value(problem["blocked"].clone()).ok(),
         title: problem["title"]
             .as_str()
             .map_or_else(|| said(status, if html { "" } else { &body }), str::to_owned),

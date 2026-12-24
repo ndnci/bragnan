@@ -108,6 +108,21 @@ Asennusohjelma kysyy verkkotunnusta, tarkistaa koneen, tarjoaa Dockerin asennust
 
 Levossa neljä palvelua käyttävät yhteensä noin 150 MiB muistia; katso [Resurssien käyttö](docs/operations/resources.md) mittauksista levossa ja kuormituksen alla.
 
+<!-- from 404e9eb7a8f8 -->
+## Siirtyminen toisesta avustajasta
+
+Muualla rakentamasi tulee mukanasi: keskustelut, muisti, ohjeet, taidot, automaatiot, tehtävät, tiedostot ja avaimet.
+
+1. Anna Bragnanille tiedosto, jonka toinen avustaja vie, tai anna sen hakea kansio palvelimeltasi SSH:n yli.
+2. Se tunnistaa itse, mistä avustajasta tiedot ovat peräisin, ja näyttää, mitä löytyi ja minne mikäkin asia sijoitetaan.
+3. Poista valinta niistä, joita et halua, ja paina **Tuo**.
+
+Se lukee 24 avustajan tietoja: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ja
+Chatbox. Nykyiset tietosi varmuuskopioidaan juuri ennen tuontia, tuonnin voi perua, ja automaatiot tulevat pysäytettyinä.
+Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedosto saadaan jokaisesta
+ja mitä jotkut niistä jättävät pois siitä.
+
 <!-- from 1f497189a5c1 -->
 ## Mitä se tekee
 
@@ -232,24 +247,31 @@ Yksi Rust-koodipohja rakennettuna muutamaksi prosessiksi PostgreSQL:n, ainoan ti
 Asennusohjelma kirjoittaa `.env`-tiedoston `compose.yml`:n viereen, sisältäen satunnaiset salaisuudet ja antamasi osoitteen.
 Kaikki muu on valinnaista ja voidaan lisätä sinne myöhemmin: OpenID Connect kertakirjautumiseen, koodin eristysympäristö, ääni, ClamAV, Telegram. Jokainen asetus on kuvattu tiedostossa [`.env.example`](.env.example); salaisuudet voidaan antaa myös tiedostoina (`*_FILE`). Mallintarjoajat, lähtevä sähköposti, budjetit, tallennustila, henkilöt ja käyttöoikeudet asetetaan sovelluksessa ylläpitäjän toimesta.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API ja komentorivi
 
-Kaikki mitä sovellus tekee, tapahtuu dokumentoidun HTTP API:n kautta polussa `/api/v1`; jokainen instanssi tarjoilee OpenAPI-dokumenttinsa osoitteessa `/api/openapi.json`. Henkilökohtaiset API-tokenit antavat skriptien toimia sinuna:
+Kaikki mitä sovellus tekee, tapahtuu dokumentoidun HTTP API:n kautta osoitteessa `/api/v1`; jokainen instanssi tarjoilee
+OpenAPI-dokumenttinsa osoitteessa `/api/openapi.json`. Henkilökohtaiset API-tokenit antavat skriptien toimia sinuna:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Tietokoneesi päätteestä `bragnan` keskustelee assistenttisi kanssa, lähettää sille putken antaman tiedon, vastaa sen kysymyksiin, ja pääsee käsiksi tiedostoihisi, tehtäviisi ja asetuksiisi:
+Tietokoneellasi [sovellus](docs/guide/desktop.md) Linuxille, Windowsille ja macOS:lle avaa Bragnanisi omassa ikkunassaan, ilmoituksineen
+ja pikakuvakkeineen mistä tahansa ohjelmasta.
+
+Tietokoneesi terminaalista `bragnan` keskustelee avustajasi kanssa, lähettää sille mitä putki antaa, vastaa sen
+kysymyksiin ja pääsee käsiksi tiedostoihisi, tehtäviisi ja asetuksiisi:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-Katso [Bragnan päätteessä](docs/guide/terminal.md).
+Katso [Bragnan terminaalissa](docs/guide/terminal.md).
 
-Tyypitetty TypeScript-asiakasohjelma on [`packages/sdk`](packages/sdk). `bragnan`-komento API-kontin sisällä on eri asia, ja kattaa mitä operaattori tarvitsee: `doctor`, migraatiot, asennuslinkit, tilit, taustatyöt, avainten kierto. Katso [API](docs/reference/api.md) ja [bragnan-komento](docs/operations/cli.md).
+Tyypitetty TypeScript-asiakasohjelma on [`packages/sdk`](packages/sdk):ssä. `bragnan`-komento API-verstaan sisällä on toinen,
+ja se kattaa mitä operaattori tarvitsee: `doctor`, migraatiot, asennuslinkit, tilit, taustatyöt, avainten vaihto.
+Katso [API](docs/reference/api.md) ja [bragnan-komento](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Vianmääritys
@@ -278,14 +300,15 @@ Bragnan hallitsee sähköpostisi, tiedostojesi ja rahojesi avaimia, joten se on 
 ominaisuudelle, mallit ja kustannukset, varmuuskopiot ja palautukset, laitteiden yhdistäminen, sovellusten kirjoittaminen, API, turvallisuus
 ja arkkitehtuuri. Lähdetiedostot ovat kansiossa [`docs/`](docs); `make docs-dev` tarjoilee ne paikallisesti.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Yhteisö
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: kysy kysymys, saa apua asennukseen, näytä mitä olet tehnyt.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: ilmoita bugista tai ehdota ideaa. Turvallisuusongelma hoidetaan
   [SECURITY.md](SECURITY.md):n kautta, ei koskaan julkisena ongelmana.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: lahjoita kerran tai joka kuukausi NDNCI:lle, Bragnania tekevälle organisaatiolle, jos siitä on sinulle hyötyä.
 
-Sovelluksessa molemmat löytyvät kohdasta **Oma Bragnan → Tuki**.
+Sovelluksessa kaikki kolme löytyvät kohdasta **Oma Bragnan → Tuki**.
 
 <!-- from 0d743703ccfd -->
 ## Osallistuminen

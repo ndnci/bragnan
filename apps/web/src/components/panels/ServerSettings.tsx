@@ -26,7 +26,9 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { Command } from "../Copy";
 import { OptionRows } from "./OptionsSettings";
+import { InstanceBackups } from "./server/InstanceBackups";
 import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
+import { ServicesMemory } from "./server/ServicesMemory";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 /** The installer of this server as a command: from any folder, by who owns the install. */
@@ -53,6 +55,7 @@ export function ServerSettings() {
   return (
     <div className="flex flex-col gap-4">
       <Parts server={s} onAction={setAction} busy={busy} platform={platform.data} />
+      <ServicesMemory server={s} busy={busy} onPlatform={Boolean(platform.data?.platform)} />
       <Backups server={s} onAction={setAction} busy={busy} />
       <Restart server={s} onAction={setAction} busy={busy} onPlatform={Boolean(platform.data?.platform)} />
       <Antivirus server={s} />
@@ -89,9 +92,12 @@ function Parts({
         intro={t("parts.onPlatform", { platform: platform.platform })}
       >
         <div className="flex flex-col gap-3">
-          {(["antivirus", "voice", "models"] as const).map((part) => {
-            // A template made before the models had a service of their own.
-            const off = blocked ?? (part === "models" && !platform.offers_models ? "old_template" : null);
+          {(["antivirus", "voice", "models", "tunnels"] as const).map((part) => {
+            // A template made before the models, or the tunnels, had a service of their own.
+            const missing =
+              (part === "models" && !platform.offers_models) ||
+              (part === "tunnels" && !platform.offers_tunnels);
+            const off = blocked ?? (missing ? "old_template" : null);
             return (
               <DisabledReason key={part} reason={off && t(`parts.blocked.${off}`)} className="flex">
                 <Switch
@@ -123,25 +129,25 @@ function Parts({
       >
         <Command>{server.manager ? "./install.sh status" : "./install.sh install --manager"}</Command>
         <ul className="m-0 mt-3 flex list-none flex-col gap-3 p-0">
-          {(["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal"] as const).map(
-            (part) => (
-              <li
-                key={part}
-                className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-surface p-3"
-              >
-                <div className="flex min-w-0 flex-col gap-1 sm:flex-[1_1_280px]">
-                  <b className="text-sm">{t(`parts.${part}.name`)}</b>
-                  <span className="text-xs text-muted">{t(`parts.${part}.what`)}</span>
-                  <Command>{`./install.sh component add ${part}`}</Command>
-                </div>
-                <DisabledReason reason={t(server.manager ? "manager.notAnswering" : "manager.needed")}>
-                  <Button size="xs" leftSection={<IconDownload size={14} aria-hidden="true" />} disabled>
-                    {t("parts.install")}
-                  </Button>
-                </DisabledReason>
-              </li>
-            ),
-          )}
+          {(
+            ["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal", "tunnels"] as const
+          ).map((part) => (
+            <li
+              key={part}
+              className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-surface p-3"
+            >
+              <div className="flex min-w-0 flex-col gap-1 sm:flex-[1_1_280px]">
+                <b className="text-sm">{t(`parts.${part}.name`)}</b>
+                <span className="text-xs text-muted">{t(`parts.${part}.what`)}</span>
+                <Command>{`./install.sh component add ${part}`}</Command>
+              </div>
+              <DisabledReason reason={t(server.manager ? "manager.notAnswering" : "manager.needed")}>
+                <Button size="xs" leftSection={<IconDownload size={14} aria-hidden="true" />} disabled>
+                  {t("parts.install")}
+                </Button>
+              </DisabledReason>
+            </li>
+          ))}
         </ul>
       </Card>
     );
@@ -318,6 +324,15 @@ function Backups({
           onChange={(e) => set({ by_host: e.currentTarget.checked })}
         />
       </div>
+      {st && (
+        <InstanceBackups
+          backups={st.backups ?? []}
+          installer={installer(st)}
+          folder={st.folder ?? ""}
+          busy={busy}
+          onAction={onAction}
+        />
+      )}
       {st && kept != null && (
         <p className="m-0 text-xs text-muted">
           {t("kept", { count: kept, days: st.backups_kept_days ?? 0, gb: st.backups_kept_gb ?? 0 })}

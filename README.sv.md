@@ -108,6 +108,19 @@ Mallar för **Coolify**, **Dokploy** och **OpenShip** finns i [`deploy/platforms
 
 I vila använder de fyra tjänsterna tillsammans cirka 150 MiB minne; se [Resursanvändning](docs/operations/resources.md) för mätningar i vila och under belastning.
 
+<!-- from 404e9eb7a8f8 -->
+## Flytta från en annan assistent
+
+Det du har byggt på annat håll följer med dig: konversationer, minne, instruktioner, färdigheter, automatiseringar, uppgifter, filer och nycklar.
+
+1. Ge Bragnan filen som den andra assistenten exporterar, eller låt den hämta mappen från din server via SSH.
+2. Den ser själv vilken assistent filen kommer från och visar vad den har hittat och vart varje sak ska hamna.
+3. Avmarkera det du inte vill ha, tryck sedan på **Importera**.
+
+Den läser data från 24 assistenter: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan och
+Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar är pausade när de kommer. Det ursprungliga arkivet sparas, krypterat, tills du tar bort det. [Guiden](docs/guide/import-from-another-assistant.md) beskriver hur du får filen från var och en, och vad vissa av dem utelämnar.
+
 <!-- from 1f497189a5c1 -->
 ## Vad den gör
 
@@ -199,18 +212,18 @@ vakt. Läs [arkitektursöversikten](docs/architecture/overview.md) och
 Installationsprogrammet skriver `.env` bredvid `compose.yml` med slumpmässiga hemligheter och adressen du angav.
 Allt annat är valfritt och kan läggas till där senare: OpenID Connect för enkel inloggning, kodsandlådan, röst, ClamAV, Telegram. Varje inställning beskrivs i [`.env.example`](.env.example); hemligheter kan också anges som filer (`*_FILE`). Modellleverantörer, utgående e-post, budgetar, lagring, personer och behörigheter sätts i appen av en administratör.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API och kommandorad
 
-Allt appen gör går via ett dokumenterat HTTP-API under `/api/v1`; varje instans serverar
-sitt OpenAPI-dokument på `/api/openapi.json`. Personliga API-tokens låter skript agera som du:
+Allt appen gör går via ett dokumenterat HTTP-API under `/api/v1`; varje instans serverar sitt OpenAPI-dokument på `/api/openapi.json`. Personliga API-tokens låter skript agera som du:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Från en terminal på din dator pratar `bragnan` med din assistent, skickar vad en pipe ger, svarar på dess
-frågor och når dina filer, uppgifter och inställningar:
+På din dator öppnar [en app](docs/guide/desktop.md) för Linux, Windows och macOS din Bragnan i ett eget fönster, med sina notifikationer och en genväg från vilket program som helst.
+
+Från en terminal på din dator pratar `bragnan` med din assistent, skickar den vad en pipe ger, svarar på dess frågor, och når dina filer, uppgifter och inställningar:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -218,10 +231,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Se [Bragnan i en terminal](docs/guide/terminal.md).
 
-Den typade TypeScript-klienten finns i [`packages/sdk`](packages/sdk). Kommandot `bragnan` inuti
-API-containern är ett annat och täcker vad en operatör behöver: `doctor`, migreringar, installationslänkar, konton,
-bakgrundsjobb, nyckelrotation. Se [API:t](docs/reference/api.md) och
-[Kommandot bragnan](docs/operations/cli.md).
+Den typade TypeScript-klienten finns i [`packages/sdk`](packages/sdk). `bragnan`-kommandot inuti API-containern är ett annat, och täcker vad en operator behöver: `doctor`, migrationer, setup-länkar, konton, bakgrundsjobb, nyckelrotation. Se [API:t](docs/reference/api.md) och [Kommandot bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Felsökning
@@ -255,14 +265,15 @@ sårbarheter privat, som beskrivs i [SECURITY.md](SECURITY.md).
 funktion, modeller och kostnader, säkerhetskopiering och återställning, ihopparning av enheter, skrivande av appar, API:et, säkerhet
 och arkitektur. Du hittar källorna i [`docs/`](docs); `make docs-dev` serverar dem lokalt.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Community
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: ställ en fråga, få hjälp med en installation, visa vad du har gjort.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: rapportera en bugg eller föreslå en idé. Ett säkerhetsproblem går via
   [SECURITY.md](SECURITY.md), aldrig en offentlig issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: ge en gång eller varje månad till NDNCI, organisationen som gör Bragnan, om du har nytta av det.
 
-I appen finns båda under **Min Bragnan → Support**.
+I appen finns alla tre under **Min Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Bidra
