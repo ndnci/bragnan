@@ -193,16 +193,21 @@ flowchart LR
 [`.env.example`](.env.example)에 설명되어 있습니다; 비밀값은 파일(`*_FILE`)로도 제공할 수 있습니다. 모델
 제공자, 발신 이메일, 예산, 저장소, 사용자 및 권한은 앱 내에서 관리자가 설정합니다.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API 및 명령줄
 
-앱이 수행하는 모든 작업은 `/api/v1` 아래에 문서화된 HTTP API를 통해 이루어집니다. 모든 인스턴스는 `/api/openapi.json`에서 OpenAPI 문서를 제공합니다. 개인 API 토큰을 사용하면 스크립트가 사용자 대신 작업을 수행할 수 있습니다:
+앱이 수행하는 모든 작업은 `/api/v1` 아래의 문서화된 HTTP API를 통해 이루어집니다. 모든 인스턴스는
+`/api/openapi.json`에서 OpenAPI 문서를 제공합니다. 개인 API 토큰을 사용하면 스크립트가 사용자 대신 작업을 수행할 수 있습니다:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-컴퓨터의 터미널에서 `bragnan`은 어시스턴트와 대화하고, 파이프로 전달된 내용을 보내며, 질문에 답하고, 파일, 작업 및 설정에 접근합니다:
+사용자의 컴퓨터에서 Linux, Windows 및 macOS용 [앱](docs/guide/desktop.md)은 별도의 창에서 Bragnan을 열고,
+알림과 모든 프로그램에서 사용할 수 있는 바로 가기를 제공합니다.
+
+사용자의 컴퓨터 터미널에서 `bragnan`은 어시스턴트와 대화하고, 파이프가 전달하는 내용을 보내며, 어시스턴트의 질문에 답하고,
+파일, 작업 및 설정에 접근합니다:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -210,7 +215,10 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 [터미널에서 Bragnan 사용하기](docs/guide/terminal.md)를 참조하세요.
 
-타입이 지정된 TypeScript 클라이언트는 [`packages/sdk`](packages/sdk)에 있습니다. API 컨테이너 내부의 `bragnan` 명령은 또 다른 것으로, 운영자에게 필요한 기능을 제공합니다: `doctor`, 마이그레이션, 설정 링크, 계정, 백그라운드 작업, 키 순환 등이 포함됩니다. [API](docs/reference/api.md) 및 [bragnan 명령](docs/operations/cli.md)을 참조하세요.
+타입이 지정된 TypeScript 클라이언트는 [`packages/sdk`](packages/sdk)에 있습니다. `bragnan` 명령어는
+API 컨테이너 내부의 또 다른 명령어로, 운영자에게 필요한 기능을 제공합니다: `doctor`, 마이그레이션, 설정 링크, 계정,
+백그라운드 작업, 키 교체. [API](docs/reference/api.md) 및
+[bragnan 명령어](docs/operations/cli.md)를 참조하세요.
 
 <!-- from a399e0c7781b -->
 ## 문제 해결
