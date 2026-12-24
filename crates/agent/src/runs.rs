@@ -693,11 +693,11 @@ pub async fn has_attachments(tx: &mut Tx, conversation_id: Uuid) -> Result<bool,
     .map_err(db_err)
 }
 
-/// Whether the assistant already said something in the conversation of this run.
-pub async fn answered_before(tx: &mut Tx, run: &Run) -> Result<bool, Error> {
+/// How many earlier requests of the conversation of this run the assistant answered.
+pub async fn answers_before(tx: &mut Tx, run: &Run) -> Result<i64, Error> {
     sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM messages
-                        WHERE conversation_id = $1 AND role = 'agent' AND run_id IS DISTINCT FROM $2)",
+        "SELECT count(DISTINCT run_id) FROM messages
+         WHERE conversation_id = $1 AND role = 'agent' AND run_id <> $2",
     )
     .bind(run.conversation_id)
     .bind(run.id)
