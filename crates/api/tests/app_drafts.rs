@@ -198,6 +198,7 @@ fn habits() -> BTreeMap<String, Option<String>> {
     files.insert("icon.svg".into(), Some(read("app/icon.svg")));
     files.insert("LICENSE".into(), Some(read("app/LICENSE")));
     files.insert("README.md".into(), Some(read("app/README.md")));
+    files.insert("CHANGELOG.md".into(), Some(read("app/CHANGELOG.md")));
     files.insert(
         "preview.json".into(),
         Some(r#"{"calls": {"habit_summary": []}}"#.into()),
