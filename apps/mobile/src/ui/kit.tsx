@@ -8,8 +8,6 @@ import {
   ScrollView,
   StyleSheet,
   Switch,
-  Text,
-  TextInput,
   View,
   type AccessibilityState,
   type HostInstance,
@@ -18,6 +16,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "./theme";
+import { Text, TextInput } from "@/ui/Text";
 
 export function Screen({
   children,

@@ -1,7 +1,7 @@
 /** Private conversations (ADR-0118): starting one, and knowing that one is on. */
 import type { Private } from "@bragnan/presence/states";
 import { useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, StyleSheet, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
@@ -9,6 +9,7 @@ import { useApi, useApp } from "@/state";
 import { Button, Note } from "./kit";
 import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
+import { Text } from "@/ui/Text";
 
 export type { Private };
 const WAYS: Private[] = ["with_memory", "blank"];

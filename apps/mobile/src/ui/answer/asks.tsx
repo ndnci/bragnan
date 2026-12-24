@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState, type ReactNode } from "react";
-import { Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Switch, View } from "react-native";
 import Slider from "@react-native-community/slider";
 import { useTranslations } from "use-intl";
 import { mix, niceStep } from "@bragnan/client/chart";
@@ -23,6 +23,7 @@ import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { Bar } from "./figures";
 import { Act, Frame, Line, Prose, Small } from "./parts";
+import { Text, TextInput } from "@/ui/Text";
 
 /** Values people change: every formula of the answer follows, at once and here. */
 export function Controls({ title, inputs }: ControlsView) {

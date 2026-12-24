@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import Svg, { Circle, G, Line as Stroke, Path, Rect, Text as Ink } from "react-native-svg";
 import { useLocale, useTranslations } from "use-intl";
 import {
@@ -29,6 +29,7 @@ import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { Act, Frame, Small, useWidth } from "./parts";
 import { Table } from "./Table";
+import { Text } from "@/ui/Text";
 
 const HEIGHT = 230;
 const SIZE = 11;
@@ -137,7 +138,7 @@ function Along({ chart, series, width }: Kind) {
       <>
         <Marks marks={plot.marks} box={box} />
         {plot.below.map((m) => (
-          <Ink key={m.value} {...text} x={m.x} y={height - 6} textAnchor="middle">
+          <Ink fontFamily="Inter-Regular" key={m.value} {...text} x={m.x} y={height - 6} textAnchor="middle">
             {say(m.value)}
           </Ink>
         ))}
@@ -159,7 +160,7 @@ function Along({ chart, series, width }: Kind) {
           plot.marks.map((m) => (
             <G key={m.value}>
               <Stroke x1={m.at} x2={m.at} y1={box.top} y2={box.bottom} stroke={theme.line} />
-              <Ink {...text} x={m.at} y={height - 6} textAnchor="middle">
+              <Ink fontFamily="Inter-Regular" {...text} x={m.at} y={height - 6} textAnchor="middle">
                 {say(m.value)}
               </Ink>
             </G>
@@ -215,12 +216,12 @@ function Along({ chart, series, width }: Kind) {
           {drawn}
           {across.map((p, i) =>
             lying ? (
-              <Ink key={i} {...text} x={beside - 6} y={p + 4} textAnchor="end">
+              <Ink fontFamily="Inter-Regular" key={i} {...text} x={beside - 6} y={p + 4} textAnchor="end">
                 {cut(names[i] ?? "")}
               </Ink>
             ) : (
               i % step === 0 && (
-                <Ink key={i} {...text} x={p} y={height - 6} textAnchor="middle">
+                <Ink fontFamily="Inter-Regular" key={i} {...text} x={p} y={height - 6} textAnchor="middle">
                   {names[i]}
                 </Ink>
               )
@@ -276,7 +277,14 @@ function Marks({ marks, box }: { marks: { value: number; y: number }[]; box: Box
   return marks.map((m) => (
     <G key={m.y}>
       <Stroke x1={box.left} x2={box.right} y1={m.y} y2={m.y} stroke={theme.line} />
-      <Ink x={box.left - 6} y={m.y + 4} fill={theme.muted} fontSize={SIZE} textAnchor="end">
+      <Ink
+        fontFamily="Inter-Regular"
+        x={box.left - 6}
+        y={m.y + 4}
+        fill={theme.muted}
+        fontSize={SIZE}
+        textAnchor="end"
+      >
         {say(m.value)}
       </Ink>
     </G>
@@ -319,7 +327,7 @@ function Parts({ chart, series, width }: Kind) {
             y={size / 2 + 6}
             textAnchor="middle"
             fontSize={17}
-            fontWeight="600"
+            fontFamily="Inter-SemiBold"
             fill={theme.text}
           >
             {write(whole, chart)}
@@ -360,6 +368,7 @@ function Radar({ chart, series, width }: Kind) {
         ))}
         {web.names.map(([x, y], i) => (
           <Ink
+            fontFamily="Inter-Regular"
             key={i}
             x={x}
             y={y + 4}

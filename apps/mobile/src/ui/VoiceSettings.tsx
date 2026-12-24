@@ -1,6 +1,6 @@
 /** How the person talks with the assistant: what hears and reads, and whether it goes on by itself. */
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { hasVoice, providerName } from "@bragnan/client/providers";
@@ -9,6 +9,7 @@ import { useApi, useApp } from "@/state";
 import { Note, Row, Title, Toggle } from "./kit";
 import { Pick } from "./Pick";
 import { useTheme } from "./theme";
+import { Text } from "@/ui/Text";
 
 type Settings = Schemas["VoiceSettings"];
 

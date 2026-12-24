@@ -1,5 +1,5 @@
 /** What the message goes with besides its words: its model, deep research, its budget and its time. */
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { formatMoney } from "@bragnan/client/money";
 import { formatMinutes } from "@bragnan/client/requestLimits";
@@ -7,6 +7,7 @@ import { Icon, type IconName } from "../icons";
 import { useTheme } from "../theme";
 import { useCurrency, useModels, type Change, type Message } from "./message";
 import type { Pane } from "./More";
+import { Text } from "@/ui/Text";
 
 export function MessageChips({
   message,

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-import { Image, Linking, Pressable, Share, StyleSheet, Text, View } from "react-native";
+import { Image, Linking, Pressable, Share, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { chartColorOf } from "@bragnan/client/chart";
 import { valueOf } from "@bragnan/client/formula";
@@ -22,6 +22,7 @@ import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { FactList } from "./figures";
 import { Act, Frame, Line, Prose, Small, Tag } from "./parts";
+import { Text } from "@/ui/Text";
 
 const open = (url: string) => void Linking.openURL(url).catch(() => undefined);
 

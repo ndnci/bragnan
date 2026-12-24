@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useTranslations } from "use-intl";
 import { valueOf } from "@bragnan/client/formula";
@@ -7,6 +7,7 @@ import type { FactsView, ProgressItem, ProgressView, Stat, StatsView } from "@br
 import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { Frame, Line, Small, toneInk, useWidth } from "./parts";
+import { Text } from "@/ui/Text";
 
 /** Key figures, side by side. */
 export function Stats({ title, items }: StatsView) {

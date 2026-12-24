@@ -2,7 +2,7 @@
  * One subject of the inbox (ADR-0068): its messages, read or not, and how they reach this person
  * (at once, one daily digest, or silently). A push for this subject opens this screen.
  */
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
@@ -12,6 +12,7 @@ import { hourLabel, subjectName } from "@/subjects";
 import { Button, Card, Label, Note, Screen } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
+import { Text } from "@/ui/Text";
 
 type Delivery = components["schemas"]["SubjectDelivery"];
 const DELIVERIES: Delivery[] = ["immediate", "digest", "silent"];
