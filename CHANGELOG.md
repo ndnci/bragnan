@@ -6,14 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Assistant
+- **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
+  English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
+
 ### Shortcuts at the top
 - **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
-
-### Assistant
-- **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
-  English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
 
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
