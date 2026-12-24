@@ -102,6 +102,7 @@ function Navigation() {
         <Stack.Protected guard={!!instance} redirectTo="connect">
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
+          <Stack.Screen name="backups" options={{ title: t("shared.backups.title") }} />
           <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
           <Stack.Screen name="import" options={{ title: t("shared.imports.title") }} />
           <Stack.Screen name="ways-out" options={{ title: t("shared.waysOut.title") }} />

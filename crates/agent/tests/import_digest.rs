@@ -270,6 +270,31 @@ async fn imported_text_is_read_with_the_memory_tools_only_and_learned_the_usual_
     .await
     .unwrap();
     assert_eq!(archived, (1, 0));
+    tx.commit().await.unwrap();
+
+    // Undone: what was learned goes with what it was learned from, and may be learned again.
+    imports::undo::start(&w.x, w.me, done.id).await.unwrap();
+    imports::undo::carry_out(&w.x, w.me, done.id).await.unwrap();
+    for table in [
+        "memory_items",
+        "memory_tombstones",
+        "sources",
+        "chunks",
+        "embeddings",
+        "entities",
+        "people",
+        "relations",
+        "contexts",
+        "conversations",
+        "messages",
+        "runs",
+    ] {
+        let left: i64 = sqlx::query_scalar(sqlx::AssertSqlSafe(format!("SELECT count(*) FROM {table}")))
+            .fetch_one(w.db.system())
+            .await
+            .unwrap();
+        assert_eq!(left, 0, "{table}");
+    }
 }
 
 #[tokio::test]

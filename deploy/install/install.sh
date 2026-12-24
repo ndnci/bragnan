@@ -102,7 +102,7 @@ usage() {
 Usage: install.sh [command] [options]
 
 Commands: check, install (the default), update, restart, backup, restore FILE,
-component add|remove NAME, main-domain NAME, work pause|resume, status, setup-link, uninstall,
+component add|remove NAME, memory NAME MB|default, main-domain NAME, work pause|resume, status, setup-link, uninstall,
 host --sandbox, help.
 
 work pause, before you restart this server yourself: what is under way finishes and nothing else
@@ -114,6 +114,10 @@ then goes on afterwards.
 host --sandbox prepares this server for the code sandbox when Bragnan runs from a platform
 template (Coolify, Dokploy) instead of this installer: it installs gVisor and prints the values
 to set on the platform (docs/operations/platforms.md). It installs nothing else.
+
+memory NAME MB gives a service that many megabytes at most, and memory NAME default what Bragnan
+gives by itself. Only that service starts again. The services: api, worker, web, voice, models,
+antivirus, search, signal. The same is in Administration, Server.
 
 main-domain NAME makes NAME the address of Bragnan (https://NAME, and Caddy's certificate when
 Caddy is in front). The previous domain keeps working: Bragnan redirects it to the new one once
@@ -212,6 +216,8 @@ Backups
   --save-keep           with backup or update: these limits also apply to the next backups
   --prune               remove backups beyond these limits (never without this flag)
   --no-backup           update or restore without the safety backup first
+  --tidy                with restore: once Bragnan runs again, remove the copies it kept aside, when
+                        the safety backup holds the same and can be read on this server
 
 Behaviour
   -y, --yes             answer yes to questions; needed when there is no terminal
@@ -228,8 +234,8 @@ CMD=""
 INSTALL_DEPS=0 ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
-AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
-SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN="" WORK_ACTION=""
+AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 YES=0 DRY=0 RESTORE_FILE=""
+SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION=""
 LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
@@ -262,6 +268,13 @@ while [ $# -gt 0 ]; do
       WORK_ACTION="${2:-}"
       case "$WORK_ACTION" in pause | resume) ;; *) die "work pause, or work resume" ;; esac
       shift
+      ;;
+    memory)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD=memory
+      MEMORY_OF="${2:-}" MEMORY_MB="${3:-}"
+      [ -n "$MEMORY_OF" ] && [ -n "$MEMORY_MB" ] || die "memory NAME MB, or memory NAME default"
+      shift 2
       ;;
     main-domain)
       [ -z "$CMD" ] || die "one command at a time"
@@ -314,6 +327,7 @@ while [ $# -gt 0 ]; do
     --admin-name) need_value "$@"; ADMIN_NAME="$2"; shift ;;
     --admin-password-file) need_value "$@"; ADMIN_PASSWORD_FILE="$2"; shift ;;
     --no-backup) NO_BACKUP=1 ;;
+    --tidy) TIDY=1 ;;
     -y | --yes) YES=1 ;;
     --dry-run) DRY=1 ;;
     -h | --help) CMD=help ;;
@@ -407,6 +421,7 @@ DIR="${DIR%/}"
 ENV_FILE="$DIR/.env"
 TMP=""
 BACKING_UP=0
+LAST_BACKUP=""
 QUIET=0
 # shellcheck disable=SC2329 # called by the trap
 cleanup() {
@@ -1768,6 +1783,77 @@ cmd_component() {
   rm -f "$ENV_FILE.before-$STAMP"
 }
 
+memory_of() { # service -> the variable that limits it, and the least it starts with, in MB
+  case "$1" in
+    api) echo BRAGNAN_API_MEMORY 256 ;;
+    worker) echo BRAGNAN_WORKER_MEMORY 512 ;;
+    web) echo BRAGNAN_WEB_MEMORY 256 ;;
+    voice) echo BRAGNAN_VOICE_MEMORY 1024 ;;
+    models) echo BRAGNAN_LOCAL_MODELS_MEMORY 1024 ;;
+    antivirus) echo BRAGNAN_ANTIVIRUS_MEMORY 2048 ;;
+    search) echo BRAGNAN_SEARCH_MEMORY 256 ;;
+    signal) echo BRAGNAN_SIGNAL_MEMORY 384 ;;
+    *) return 1 ;;
+  esac
+}
+
+cmd_memory() {
+  need_installed
+  local name="$MEMORY_OF" of key least value="" mem_kb
+  of="$(memory_of "$name")" || die "the services are: api, worker, web, voice, models, antivirus, search, signal"
+  key="${of% *}" least="${of#* }"
+  mem_kb="$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo 2>/dev/null || echo 0)"
+  if [ "$MEMORY_MB" = default ]; then
+    [ "$name" != models ] || [ "${mem_kb:-0}" -eq 0 ] || value="$((mem_kb * 3 / 4 / 1024))m"
+  else
+    [[ "$MEMORY_MB" =~ ^[1-9][0-9]{0,6}$ ]] || die "the memory is a number of megabytes, or default"
+    [ "$MEMORY_MB" -ge "$least" ] || die "$name needs at least $least MB"
+    [ "${mem_kb:-0}" -eq 0 ] || [ "$MEMORY_MB" -le "$((mem_kb / 1024))" ] ||
+      die "this server has $((mem_kb / 1024)) MB of memory"
+    value="${MEMORY_MB}m"
+  fi
+  if [ "$(env_get "$key")" = "$value" ]; then
+    ok "nothing to change"
+    return
+  fi
+  STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+  step "Changing the memory of $name"
+  [ "$DRY" = 1 ] || cp -p "$ENV_FILE" "$ENV_FILE.before-$STAMP"
+  env_put "$key" "$value"
+  [ "$DRY" = 1 ] && return
+  case "$name" in
+    api | worker | web) ;;
+    *)
+      if ! has_profile "$name"; then
+        rm -f "$ENV_FILE.before-$STAMP"
+        ok "$name is not installed: this counts once it is"
+        return
+      fi
+      ;;
+  esac
+  # The API and the worker hold what is under way.
+  case "$name" in api | worker) quiet_down restart ;; esac
+  step "Starting Bragnan"
+  if ! restart_alone "$name"; then
+    warn "$name does not run with that much memory; going back"
+    dc logs --no-color --tail 40 "$name" >&2 2>/dev/null || true
+    cp -p "$ENV_FILE.before-$STAMP" "$ENV_FILE"
+    restart_alone "$name" || true
+    rm -f "$ENV_FILE.before-$STAMP"
+    die "$name does not run with that much memory; it has what it had before"
+  fi
+  rm -f "$ENV_FILE.before-$STAMP"
+  ok "$name runs with its new limit"
+}
+
+restart_alone() { # service: made again with its new settings, the others left alone
+  dc up -d --no-deps --quiet-pull --pull missing "$1" || return 1
+  # The antivirus reads its whole list first, and the models' engine may be large.
+  case "$1" in antivirus | models) wait_healthy 600 "$1" ;; *) wait_healthy 240 "$1" ;; esac || return 1
+  sleep 5
+  wait_healthy 30 "$1"
+}
+
 # A host name as Bragnan stores it (ADR-0075): lower-case ASCII (internationalized names in
 # punycode), at least two labels, no address, no wildcard, no final dot. Nothing else reaches .env.
 valid_host() {
@@ -2009,6 +2095,7 @@ EOF
   chmod 600 "$out"
   (cd "$(backup_dir)" && sha256sum "$(basename "$out")" >"$(basename "$out").sha256")
   BACKING_UP=0
+  LAST_BACKUP="$out"
   record_backup true "$(stat -c %s "$out")" "$([ -n "$recipient" ] && echo true || echo false)"
   ok "backup written: $out ($(du -h "$out" | cut -f1))"
   if [ -z "$recipient" ]; then
@@ -2096,9 +2183,39 @@ SQL
   ok "database restored; the previous one is kept as $aside"
 }
 
+# Whether a version is another one or newer: a pre-release comes before its release.
+version_reached() { version_ge "${1//-/\~}" "${2//-/\~}"; } # version wanted
+
+# What was restored does not run here: the database, the files and the key of before come back.
+undo_restore() { # files-volume copy-of-it
+  local vol="$1" copy="$2" refused="bragnan_refused_${ts,,}"
+  step "Going back to the data of before"
+  dc logs --no-color --tail 300 >"$DIR/restore-failed-$ts.log" 2>&1 || true
+  chmod 600 "$DIR/restore-failed-$ts.log"
+  info "what Bragnan said is kept in restore-failed-$ts.log"
+  local -a services=()
+  mapfile -t services < <(dc ps --services --all | grep -vx postgres || true)
+  [ "${#services[@]}" -eq 0 ] || dc stop "${services[@]}" >/dev/null
+  dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q <<SQL
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN ('bragnan', '$aside') AND pid <> pg_backend_pid();
+ALTER DATABASE bragnan RENAME TO $refused;
+ALTER DATABASE $aside RENAME TO bragnan;
+DROP DATABASE $refused;
+SQL
+  if [ -n "$copy" ]; then
+    helper -v "$vol:/data" -v "$copy:/before:ro" --entrypoint sh "$PG_IMAGE" -c \
+      'find /data -mindepth 1 -delete && cp -a /before/. /data/'
+    docker volume rm "$copy" >/dev/null || true
+  fi
+  helper -v "$DIR/secrets:/s" --entrypoint sh "$PG_IMAGE" -c \
+    "[ ! -f /s/master.key.before-restore-$ts ] || mv /s/master.key.before-restore-$ts /s/master.key"
+  bring_up missing 300 ||
+    die "your data is back as it was before, but Bragnan does not start; see: cd $DIR && docker compose logs"
+}
+
 do_restore() {
   need_installed
-  local file="$RESTORE_FILE" work created ts aside
+  local file="$RESTORE_FILE" work created made_by running ts aside vol="" copy="" safety="" size
   [ -f "$file" ] || die "no such file: $file"
   file="$(cd "$(dirname "$file")" && pwd)/$(basename "$file")"
   step "Restoring $(basename "$file")"
@@ -2123,7 +2240,13 @@ do_restore() {
   esac
   [ -s "$work/database.dump" ] && [ -f "$work/manifest.json" ] || die "this is not a Bragnan backup"
   created="$(grep -o '"created_at":"[^"]*"' "$work/manifest.json" | cut -d'"' -f4)"
-  info "backup made $created, of version $(grep -o '"bragnan_version":"[^"]*"' "$work/manifest.json" | cut -d'"' -f4)"
+  made_by="$(grep -o '"bragnan_version":"[^"]*"' "$work/manifest.json" | cut -d'"' -f4)"
+  running="$(env_get BRAGNAN_VERSION)"
+  info "backup made $created, of version $made_by"
+  # A version cannot read the database of a newer one. Names such as latest say nothing of it.
+  if [[ "$made_by" =~ ^[0-9]+\. && "$running" =~ ^[0-9]+\. ]] && ! version_reached "$running" "$made_by"; then
+    die "this backup was made by Bragnan $made_by, newer than the $running that runs here: update Bragnan first"
+  fi
   say ""
   say "  This replaces the database and the files of $(project) with the backup's."
   say "  Nothing is deleted: the current database is renamed, the current files are copied to"
@@ -2138,7 +2261,11 @@ do_restore() {
     return
   fi
 
-  [ "$NO_BACKUP" = 1 ] || do_backup "before the restore"
+  quiet_down restart
+  if [ "$NO_BACKUP" = 0 ]; then
+    do_backup "before the restore"
+    safety="$LAST_BACKUP"
+  fi
   # do_backup replaced the trap; keep the unpacked backup until the end.
   # shellcheck disable=SC2064
   trap "rm -rf '$work'; cleanup" EXIT
@@ -2147,7 +2274,6 @@ do_restore() {
 
   if [ -f "$work/objects.tar" ]; then
     step "Restoring the files"
-    local vol copy
     vol="$(volume objects)"
     [ -n "$vol" ] || die "the files volume of $(project) is missing"
     copy="${vol}-before-restore-${ts,,}"
@@ -2176,11 +2302,29 @@ do_restore() {
     info "this backup has no vault key: the current secrets/master.key stays; it must be the one the backup was made with"
   fi
 
-  start missing
+  # The pause was written in the database that was replaced; the worker ends the backup's own.
+  QUIET=0
+  if ! bring_up missing 300; then
+    undo_restore "$vol" "$copy"
+    die "Bragnan did not start with this backup, so your data is back as it was before"
+  fi
+  # The restored database knows nothing of the backup made just now, which Health shows.
+  if [ -n "$safety" ]; then
+    size="$(stat -c %s "$safety")"
+    case "$safety" in *.age) record_backup true "$size" true ;; *) record_backup true "$size" false ;; esac
+  fi
   say ""
-  say "  Restored from the backup of $created. Kept aside, to remove once you are satisfied:"
-  say "    database: docker compose exec postgres dropdb -U postgres $aside"
-  [ -z "${copy:-}" ] || say "    files:    docker volume rm $copy"
+  say "  Restored from the backup of $created."
+  # An encrypted one cannot be read on this machine: the copies are then the quick way back.
+  if [ "$TIDY" = 1 ] && [ -n "$safety" ] && [ "${safety%.age}" = "$safety" ]; then
+    if dc exec -T postgres dropdb -U postgres "$aside"; then aside=""; fi
+    if [ -n "$copy" ] && docker volume rm "$copy" >/dev/null; then copy=""; fi
+    say "  What was there before is in $(basename "$safety")."
+  fi
+  [ -n "$aside$copy" ] || return 0
+  say "  Kept aside, to remove once you are satisfied:"
+  [ -z "$aside" ] || say "    database: docker compose exec postgres dropdb -U postgres $aside"
+  [ -z "$copy" ] || say "    files:    docker volume rm $copy"
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -2640,6 +2784,7 @@ case "$CMD" in
   backup) do_backup "" ;;
   restore) do_restore ;;
   component) cmd_component ;;
+  memory) cmd_memory ;;
   main-domain) cmd_main_domain ;;
   status) cmd_status ;;
   setup-link) need_installed; setup_link ;;

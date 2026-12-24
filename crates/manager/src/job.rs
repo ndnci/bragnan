@@ -244,6 +244,16 @@ async fn perform(
             args.extend(keep_args(job.keep));
             args
         }
+        // The list is read again here: only a backup that is in it, and that nothing blocks.
+        Action::Restore { file } => match install.backups().iter().find(|b| b.file == *file) {
+            None => return Err("this backup is not there any more".into()),
+            Some(b) if b.blocked.is_some() => return Err("this backup cannot be restored from here".into()),
+            Some(b) => vec![
+                "restore".into(),
+                install.backups_dir().join(&b.file).to_string_lossy().into_owned(),
+                "--tidy".into(),
+            ],
+        },
         Action::Restart => vec!["restart".into()],
         Action::Reboot => return reboot(install, job, log).await,
         Action::Install { component } => vec!["component".into(), "add".into(), component.name().into()],
@@ -262,6 +272,12 @@ async fn perform(
             vec!["main-domain".into(), domain.clone()]
         }
         Action::MainDomain { .. } => return Err("not a host name".into()),
+        Action::Memory { service, mb } if mb.is_none_or(|n| service.accepts(n)) => vec![
+            "memory".into(),
+            service.name().into(),
+            mb.map_or_else(|| "default".to_owned(), |n| n.to_string()),
+        ],
+        Action::Memory { .. } => return Err("not a limit of memory this service starts with".into()),
         Action::Update { version } => {
             let version = version.clone();
             return update(install, job, log, updates, &version).await;
@@ -495,6 +511,8 @@ fn step_of(line: &str) -> Option<Step> {
         ("Letting what is under way finish", Step::Finishing),
         ("Backing up", Step::BackingUp),
         ("Downloading", Step::Downloading),
+        ("Restoring bragnan-", Step::Verifying),
+        ("Restoring the ", Step::Restoring),
         ("Going back", Step::GoingBack),
         ("Starting Bragnan", Step::Starting),
     ]
@@ -645,6 +663,15 @@ mod tests {
             Some(Step::BackingUp)
         );
         assert_eq!(step_of("==> Going back to 0.2.0"), Some(Step::GoingBack));
+        assert_eq!(
+            step_of("==> Restoring bragnan-20270110T031500Z.tar"),
+            Some(Step::Verifying)
+        );
+        assert_eq!(step_of("==> Restoring the files"), Some(Step::Restoring));
+        assert_eq!(
+            step_of("==> Going back to the data of before"),
+            Some(Step::GoingBack)
+        );
         assert_eq!(step_of("==> Writing the settings"), None);
         assert_eq!(step_of("  Backing up"), None);
     }

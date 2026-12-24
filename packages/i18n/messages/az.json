@@ -315,6 +315,7 @@
       "connections": "Bağlı hesablar",
       "voice": "Səs",
       "import": "İdxal",
+      "backups": "Ehtiyat nüsxələri",
       "providers": "Paylaşılan modellər",
       "limits": "Limitlər və qiymətlər",
       "voices": "Səs modelləri",
@@ -939,6 +940,17 @@
       "container": "gVisor olmadan",
       "unreachable": "Cavab vermir",
       "initial": "Buradakıları dəyişməyincə bunlar serverin ilkin parametrləridir.",
+      "limits": {
+        "title": "Limitlər",
+        "intro": "Bu serverdə {memory} yaddaş və {processors} var. Boş qoyulan sahə serveri izləyir və onunla birlikdə dəyişir. Dəyişiklik bundan sonra başlayanlara tətbiq olunur: açıq olan heç nə dayandırılmır.",
+        "processors": "{count, plural, one {# prosessor} other {# prosessor}}",
+        "auto": "Avtomatik: {value}",
+        "recommended": "Burada tövsiyə olunan: {value}. {min} ilə {max} arasında.",
+        "fixed": "Serverdə, qum qutusunun mühitində təyin olunub: orada dəyişdirilir.",
+        "tooMuch": "Hər şey eyni anda açıq olduqda, bu serverdə yaddaş çatışmazlığı ola bilər: proqramlar bitməmiş dayandırıla bilər.",
+        "save": "Limitləri yadda saxla",
+        "allAuto": "Avtomatikə qayıt"
+      },
       "internet": {
         "label": "Proqramlar üçün internetə giriş",
         "hint": "Proqramlar və MCP serverləri qum qutusunun icazə verdiyi saytlara çata bilər. Hər istifadə əvvəlcə şəxsdən soruşur, icazə verməyibsə.",
@@ -1370,8 +1382,8 @@
       "token_url": "Token verən ünvanı daxil edin.",
       "not_the_login_site": "Girişin öz saytından (və ya onun alt domenindən) istifadə edin.",
       "unsafe_archive": "Bu arxiv təhlükəsiz açıla bilmir (ondan kənar yollar və ya zədələnmiş).",
-      "not_an_archive": "Zip və ya tar.gz arxivi seçin.",
-      "not_from_an_agent": "Bu arxiv OpenClaw, Hermes Agent, Claude Code və ya ChatGPT ixracından deyil.",
+      "not_an_archive": "Bir zip, tar.gz və ya köməkçinizin ixrac etdiyi faylı seçin.",
+      "not_from_an_agent": "Bu faylda Bragnan'ın oxuya biləcəyi heç bir köməkçi tanınmadı. Məlumatlarını necə əldə edəcəyinizi yuxarıdakı siyahıda yoxlayın.",
       "invalid_card_number": "Bu etibarlı kart nömrəsi deyil.",
       "invalid_expiry": "Son istifadə tarixini AA/YY formatında yazın.",
       "invalid_cvc": "Təhlükəsizlik kodu 3 və ya 4 rəqəmdən ibarətdir.",
@@ -1534,7 +1546,25 @@
       "wireguard_endpoint": "Bu fayl hara qoşulacağını göstərmir (onun “Endpoint” hissəsi).",
       "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
       "again": "Yenidən yazın: Bragnan onu sizsiz başqa ünvana göndərmir.",
-      "no_room": "Bu serverdə bu arxiv üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin."
+      "no_room": "Bu serverdə bu arxiv üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin.",
+      "remembers_nothing": "“Hələlik heç nəyi xatırlamayın” Yaddaş bölməsində aktivdir. İdxal etmək üçün onu söndürün.",
+      "upload_again": "Bu idxalın arxivi artıq burada deyil. Onu yenidən yükləyin.",
+      "import_not_waiting": "Bu idxal artıq cavabınızı gözləmir.",
+      "archive_needed": "Bu idxal hələ də arxivinə ehtiyac duyur.",
+      "nothing_to_undo": "Bu idxal götürülə biləcək heç nə gətirmədi.",
+      "import_under_way": "İdxal davam edir. Bitənə qədər gözləyin.",
+      "request_under_way": "Bragnan sizin üçün işləyir. Bitənə qədər gözləyin və ya dayandırın.",
+      "going_back": "Siz ehtiyat nüsxəyə qayıdırsınız. Bitənə qədər gözləyin.",
+      "backup_under_way": "Artıq ehtiyat nüsxə hazırlanır.",
+      "too_many_backups": "Artıq mümkün olan ən çox sayda ehtiyat nüsxəniz var. Əvvəlcə birini silin.",
+      "backup_in_use": "Bu ehtiyat nüsxə hazırda istifadə olunur.",
+      "backup_not_ready": "Bu ehtiyat nüsxə hələ hazır deyil.",
+      "backup_gone": "Bu ehtiyat nüsxənin faylı artıq serverdə deyil.",
+      "backup_too_new": "Bu ehtiyat nüsxə Bragnan-ın daha yeni versiyası ilə hazırlanmışdır. Əvvəlcə Bragnan-ı yeniləyin.",
+      "damaged_backup": "Bu ehtiyat nüsxə zədələnmişdir: onu bərpa etmək mümkün deyil.",
+      "backup_encrypted": "Bu ehtiyat nüsxə şifrələnmişdir və onu açan şey bu serverdə deyil. Onu serverdən bərpa edin.",
+      "backup_no_checksum": "Bu ehtiyat nüsxənin yoxlama cəmi yoxdur, ona görə də onun tam olduğu bilinmir. Onu serverdən bərpa edin.",
+      "backup_no_room": "Diskdə bu ehtiyat nüsxəni təhlükəsiz şəkildə bərpa etmək üçün çox az yer qalıb."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -2655,6 +2685,7 @@
       "instance": {
         "strain": "Server əziyyət çəkir",
         "sandbox_off": "Kod sandbox-ı söndürülüb",
+        "sandbox_limits": "Kod qum qutusunun limitləri",
         "update": "Bragnan yeniləməsi",
         "slow_request": "Yavaş sorğu",
         "feature_request": "İstənilən xüsusiyyət",
@@ -7320,9 +7351,37 @@
   },
   "agentImports": {
     "title": "Başqa köməkçidən idxal",
-    "intro": "OpenClaw, Hermes Agent, Claude Code və ya ChatGPT-dən təlimatlarınızı, yaddaşınızı, bacarıqlarınızı, söhbətlərinizi və açarlarınızı gətirin. Heç nə idxal olunmazdan əvvəl hər şeyi görürsünüz.",
-    "sources": "Köməkçini dayandırın, sonra onun qovluğunun (~/.openclaw, ~/.hermes və ya ~/.claude) zip və ya tar.gz faylını və ya ChatGPT-nin sizə göndərdiyi məlumat ixracını yükləyin. İdxal etdiyiniz arxiv silənə qədər şifrələnmiş şəkildə saxlanılır: heç nə itirilə bilməz.",
-    "choose": "Arxiv seçin",
+    "intro": "Başqa bir köməkçidən təlimatlarınızı, yaddaşınızı, söhbətlərinizi, avtomatlaşdırmalarınızı, tapşırıqlarınızı, bacarıqlarınızı, fayllarınızı və açarlarınızı gətirin. Heç bir şey idxal edilməzdən əvvəl hər şeyi görürsünüz.",
+    "sources": "Qovluğunun zip və ya tar.gz faylını və ya ixrac etdiyi faylı olduğu kimi yükləyin: Bragnan hansı köməkçidən olduğunu özü görür. İdxal etdiyiniz arxiv, siz onu silənə qədər şifrələnmiş şəkildə saxlanılır: yolda heç nə itirilə bilməz.",
+    "from": "Hansı köməkçidən gəlirsiniz?",
+    "fromHint": "Məlumatlarının harada olduğunu görmək üçün. Bragnan onu özü tanıyır.",
+    "how": {
+      "openclaw": "Onu dayandırın, sonra bütün ~/.openclaw qovluğunun zip və ya tar.gz faylını yaradın. Onun öz ehtiyat nüsxə əmri köhnə söhbətləri buraxır. Bragnan qovluğu onun serverindən də götürə bilər (SSH).",
+      "hermes": "Onu dayandırın, sonra bütün ~/.hermes qovluğunun zip və ya tar.gz faylını yaradın. Profil ixrac etmək söhbətləri buraxır. Bragnan qovluğu onun serverindən də götürə bilər (SSH).",
+      "claude_code": "~/.claude qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "chatgpt": "ChatGPT-də: Parametrlər, Məlumat nəzarəti, Məlumatları ixrac et. E-poçt vasitəsilə zip-ə keçid gəlir. Bir neçə zip varsa, onları bir-bir idxal edin.",
+      "claude": "Claude-da: Parametrlər, Məxfilik, Məlumatları ixrac et. Bir neçə zip varsa (söhbətlər, layihələr, yaddaş), onları bir-bir idxal edin. Göndərdiyiniz fayllar onun içərisində deyil.",
+      "gemini": "takeout.google.com saytında: Fəaliyyətim, yalnız Gemini Tətbiqləri və format olaraq JSON seçin. Google bir sualın hansı söhbətdə olduğunu demir: yaxın vaxtlarda soruşulanlar birlikdə qoyulur.",
+      "grok": "Grok-da: Parametrlər, Məlumat nəzarəti, Məlumatlarınızı yükləyin. Zip faylını olduğu kimi idxal edin.",
+      "deepseek": "DeepSeek-də: Parametrlər, Məlumat, Məlumatları ixrac et. Zip faylını olduğu kimi idxal edin.",
+      "mistral": "admin.mistral.ai saytında, Hesab: məlumatlarınızı ixrac edin. Zip faylını olduğu kimi idxal edin.",
+      "perplexity": "Perplexity-də: Parametrlər, məlumatlarınızı ixrac edin. Sual və cavabları var, mənbələrini deyil.",
+      "openbot": "OpenBot-da: tarixçə və fayllar işarələnmiş şəkildə köçürmə faylı yaradın. Parollar və açarlar heç vaxt onun içərisində olmur.",
+      "nanobot": "Onu dayandırın, sonra bütün ~/.nanobot qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "zeroclaw": "Onu dayandırın, sonra bütün ~/.zeroclaw qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "nullclaw": "Onu dayandırın, sonra bütün ~/.nullclaw qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "picoclaw": "Onu dayandırın, sonra bütün ~/.picoclaw qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "nanoclaw": "Onu dayandırın, sonra data və groups qovluqlarını birlikdə zip və ya tar.gz faylına çevirin və ya Bragnan'ın onları olduqları serverdən (SSH) götürməsinə icazə verin.",
+      "open_webui": "Ən yaxşısı məlumat qovluğudur, webui.db və yükləmələr ilə. Onsuz, parametrlərindəki bütün söhbətlərin ixracı yalnız söhbətləri ehtiva edir.",
+      "librechat": "Bir dəfəyə bir söhbəti JSON olaraq ixrac edir: bir neçəsini birlikdə idxal etmək üçün zip-ə qoyun.",
+      "lobehub": "Parametrlərində bütün məlumatlarınızı ixrac edin: bir JSON faylı. Fayllarınız və bilik bazalarınız onun içərisində deyil.",
+      "anythingllm": "Saxlama qovluğu, anythingllm.db ilə birlikdə, zip-də. Onun söhbət ixracı çox hissəsini buraxır.",
+      "khoj": "Parametrlərində söhbətlərinizi ixrac edin: bir JSON faylı.",
+      "goose": "~/.local/share/goose qovluğu zip-də, sessions/sessions.db ilə.",
+      "jan": "Məlumat qovluğu zip-də: parametrlər onun harada olduğunu deyir. Threads qovluğu onun içərisindədir.",
+      "chatbox": "Parametrlərində, Məlumat ehtiyat nüsxəsi: söhbətlər də daxil olmaqla hər şeyi ixrac edin."
+    },
+    "choose": "Bir fayl seçin",
     "uploading": "Arxiv yüklənir",
     "reading": "Arxiv oxunur…",
     "history": "İdxallarınız",
@@ -7332,14 +7391,36 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Sizi gözləyir",
       "running": "İdxal edilir",
       "done": "İdxal edildi",
       "failed": "Dayandırıldı",
-      "cancelled": "Ləğv edildi"
+      "cancelled": "Ləğv edildi",
+      "undoing": "Ləğv edilir",
+      "undone": "Ləğv edildi"
     },
     "layers": {
       "profile": "Sizin haqqınızda",
@@ -7563,6 +7644,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Başqa qovluq"
       },
       "path": "Qovluq",
@@ -7610,7 +7695,9 @@
       "running": "Seçdiyiniz idxal edilir. Bu səhifəni tərk edə bilərsiniz.",
       "done": "Seçdiyiniz hər şey indi Bragnan'dadır.",
       "failed": "İdxal sona çatmadan dayandı. Artıq idxal edilənlər qalır.",
-      "cancelled": "Bu idxal ləğv edildi: ondan daha heç nə gəlmir."
+      "cancelled": "Bu idxal ləğv edildi: ondan daha heç nə gəlmir.",
+      "undoing": "Onun gətirdikləri götürülür. Bu səhifəni tərk edə bilərsiniz.",
+      "undone": "Onun gətirdikləri götürüldü. Yenidən idxal etmək üçün orijinal arxiv qalır."
     },
     "platformInfo": "Bu söhbətin idxal edildiyi köməkçi.",
     "cards": {
@@ -7659,6 +7746,7 @@
       "titleFailed": "{platform} platformasından idxal dayandı",
       "titleDone": "{platform} platformasından idxal edildi",
       "names": {
+        "backup": "İndi sahib olduqlarınızın ehtiyat nüsxəsi",
         "memory": "Təlimatlar və yaddaş",
         "skills": "Bacarıqlar",
         "secrets": "Parollar və açarlar",
@@ -7675,7 +7763,8 @@
       "failed": "Artıq idxal edilmiş olanlar qalır və arxiv saxlanılır. Yenidən cəhd edin: idxal dayandığı yerdən davam edir və heç nə iki dəfə əlavə edilmir.",
       "progress": "İdxalın gedişi",
       "show": "Addımlara baxın",
-      "see": "Nəticəyə baxın"
+      "see": "Nəticəyə baxın",
+      "backupHint": "Bragnan-da sahib olduğunuz hər şey, ona qayıda bilməyiniz üçün."
     },
     "check": {
       "whole": "Arxivdəki hər şey buradadır",
@@ -7696,6 +7785,23 @@
       "hint": "Yalnız sizin üçün şifrələnmiş şəkildə saxlanılır. Heç nəyin çatışmadığına əmin olduqdan sonra silin.",
       "download": "Yüklə",
       "confirm": "Orijinal arxiv silinsin? İdxal edilənlər qalır, lakin edilməyənlər artıq ondan götürülə bilməz."
+    },
+    "undo": {
+      "button": "Bu idxalı ləğv et",
+      "title": "{platform} idxalını ləğv etmək istəyirsiniz?",
+      "message": "Onun gətirdiyi hər şey yox olur: söhbətlər, yaddaş və Bragnan-ın ondan öyrəndikləri, avtomatlaşdırmalar, tapşırıqlar, bacarıqlar, parollar və açarlar. Onun faylları zibil qutusuna gedir. Əvvəllər sahib olduqlarınız və o vaxtdan bəri etdikləriniz qalır. İndi sahib olduqlarınız əvvəlcə ehtiyat nüsxəyə alınır və orijinal arxiv qalır.",
+      "confirm": "İdxalı ləğv et",
+      "running": "{platform} idxalı ləğv edilir",
+      "steps": {
+        "backup": "İndi sahib olduqlarınızın ehtiyat nüsxəsi",
+        "undo": "İdxalın gətirdikləri götürülür"
+      },
+      "closable": "Bu səhifəni tərk edə bilərsiniz: öz-özünə davam edir.",
+      "done": "{platform} idxalı ləğv edildi",
+      "doneHint": "Onun gətirdikləri artıq Bragnan-da deyil. Onun faylları zibil qutusundadır və az əvvəl hazırlanmış ehtiyat nüsxə “Ehtiyat nüsxələri” bölməsindədir.",
+      "again": "Onu yenidən idxal et",
+      "backups": "Ehtiyat nüsxələrə bax",
+      "failed": "İdxal ləğv edilə bilmədi. Heç nə götürülmədi: yenidən cəhd edin."
     }
   },
   "outgoing": {
@@ -7796,6 +7902,42 @@
         "removing": "WireGuard və ya Tailscale ilə internet çıxışları işləmir və yalnız onlardan keçənlər də dayanır: əvəzinə heç nə birbaşa çıxmır. Yenidən quraşdırsanız, geri qayıdırlar."
       }
     },
+    "memory": {
+      "title": "Hər xidmətin yaddaşı",
+      "intro": "Hər xidmətin bu serverdən götürə biləcəyi ən çox yaddaş. Limit olmasa, biri digərlərinə heç nə saxlamaya bilər.",
+      "needsManager": "Bragnan meneceri işləyəndən sonra bu limitləri bir düymə ilə dəyişə bilər. O vaxta qədər, serverdə, Bragnanın quraşdırıldığı qovluqda, məsələn 3 GB üçün:",
+      "silent": "Menecer cavab vermir. Onun konteynerinin işlədiyini bu əmr ilə yoxlayın, serverdə, Bragnanın quraşdırıldığı qovluqda:",
+      "onPlatform": "Platformanız hər xidmətin yaddaşını təyin edir: onu orada dəyişdirin.",
+      "uses": "{most} yaddaşın {used} hissəsini istifadə edir.",
+      "usesUnlimited": "{used} istifadə edir, limit olmadan.",
+      "limit": "Ən çox {most}.",
+      "unlimited": "Limitsiz.",
+      "chosen": "Burada seçilmiş.",
+      "busy": "Başqa bir iş işləyir. Tamamlanmasını gözləyin.",
+      "change": "Dəyişdir",
+      "changeOf": "Yaddaşı dəyişdir: {name}",
+      "most": "Maksimum yaddaş",
+      "range": "{min}-dən {max}-ə qədər, bu serverin bütün yaddaşıdır.",
+      "auto": "Avtomatik: {value}",
+      "empty": "Sahə boş olduqda, Bragnan miqdarı seçir.",
+      "belowUse": "İndi {used} istifadə edir: daha az olsa, işinin ortasında dayana bilər.",
+      "restarts": "Yalnız bu xidmət yenidən başlayır, davam edən iş bitdikdən sonra. Əgər o qədər yaddaşla işləmirsə, Bragnan ona əvvəlki yaddaşını qaytarır.",
+      "api": {
+        "name": "Bragnan özü (API)",
+        "about": "Ekranlara, telefona və terminala cavab verir. Çox yaddaş eyni zamanda çox insan Bragnan istifadə etdikdə kömək edir."
+      },
+      "worker": {
+        "name": "Arxa planda iş (worker)",
+        "about": "Sorğulara cavab verir, faylları oxuyur və xatirələrdə mənasına görə axtarır. Daha çox yaddaş böyük fayllar, eyni anda bir neçə sorğu və axtarışın dəqiq modeli ilə kömək edir."
+      },
+      "web": {
+        "name": "Ekranlar (web)",
+        "about": "Ekranları brauzerlərə göndərir. Nadir hallarda daha çox ehtiyac duyur."
+      },
+      "part": {
+        "about": "Bu isteğe bağlı hissənin öz limiti var, Bragnanın qalanından ayrı."
+      }
+    },
     "backups": {
       "title": "Ehtiyat nüsxələr",
       "intro": "Verilənlər bazası, fayllar və ehtiyat nüsxələr şifrələndikdə, anbar açarı.",
@@ -7814,7 +7956,23 @@
       "byHost": "Hostum bu serverin ehtiyat nüsxəsini yaradır",
       "byHostHelp": "Sağlamlıq daha sonra ehtiyat nüsxə tələb etməyi dayandırır. Zaman-zaman bərpanı sınayın.",
       "what": "Ehtiyat nüsxə quraşdırmanın ehtiyat nüsxələr qovluğuna gedir. Bu vaxt Bragnan işləməyə davam edir.",
-      "kept": "İndi saxlanılır: {count, plural, one {son ehtiyat nüsxə} other {son # ehtiyat nüsxə}}{days, plural, =0 {} one {, # gündən köhnə deyil} other {, # gündən köhnə deyil}}{gb, plural, =0 {} other {, cəmi # GB-ə qədər}}."
+      "kept": "İndi saxlanılır: {count, plural, one {son ehtiyat nüsxə} other {son # ehtiyat nüsxə}}{days, plural, =0 {} one {, # gündən köhnə deyil} other {, # gündən köhnə deyil}}{gb, plural, =0 {} other {, cəmi # GB-ə qədər}}.",
+      "list": "Bu serverdəki ehtiyat nüsxələr",
+      "none": "Ehtiyat nüsxələr qovluğunda hələ heç biri yoxdur.",
+      "restore": "Bərpa edin",
+      "more": "{count, plural, one {# köhnə ehtiyat nüsxəni göstərin} other {# köhnə ehtiyat nüsxəni göstərin}}",
+      "blocked": {
+        "encrypted": "Şifrələnmiş: onu açan şey bu serverdə deyil və onu qoruyan da budur. Onu serverdən, açarınızla bərpa edin:",
+        "no_checksum": "Onun yoxlama cəmi faylı yoxdur, ona görə də ehtiyat nüsxənin tam olduğu bilinmir. Onu serverdən bərpa edin:",
+        "no_room": "Diskdə onu təhlükəsiz bərpa etmək üçün çox az yer qalıb. Əvvəlcə bir az yer boşaldın."
+      },
+      "restoring": {
+        "everyone": "Hər kəs bu ehtiyat nüsxə hazırlanarkən sahib olduqlarına qayıdır: söhbətlər, yaddaş, fayllar, parametrlər və hesablar.",
+        "lost": "O vaxtdan bəri edilənlər artıq orada deyil.",
+        "first": "İndi orada olanlar əvvəlcə ehtiyat nüsxəyə alınır. Həmin ehtiyat nüsxə bu siyahının ən yuxarısında olacaq.",
+        "stops": "Bragnan bərpa olunarkən dayanır: bir neçə dəqiqə, çox fayl varsa daha uzun. Yenidən daxil olmağınız lazım gələ bilər.",
+        "fails": "Əgər Bragnan onunla başlamazsa, hər şey öz-özünə indiki kimi geri qayıdır."
+      }
     },
     "antivirus": {
       "title": "Antivirus ünvanı",
@@ -7853,11 +8011,18 @@
         "backing_up": "Ehtiyat nüsxə yaradılır",
         "downloading": "Yeni versiya endirilir",
         "starting": "Başladılır və cavab verdiyi yoxlanılır",
-        "going_back": "Başlamadı: əvvəlki versiyaya qayıdılır"
+        "going_back": "Başlamadı: əvvəlki versiyaya qayıdılır",
+        "restoring": "Verilənlər bazası və fayllar geri qaytarılır"
       },
       "mainDomain": "{domain} əsas domen et",
       "restart": "Bragnanı yenidən başladın",
-      "reboot": "Serveri yenidən başladın"
+      "reboot": "Serveri yenidən başladın",
+      "memory": "Yaddaşı dəyişdir: {part}",
+      "restore": "{date} tarixli ehtiyat nüsxəyə qayıdın",
+      "restoring": {
+        "verifying": "Ehtiyat nüsxənin tam olduğu yoxlanılır",
+        "going_back": "Bragnan bu nüsxə ilə işə düşmədi: əvvəlki vəziyyət geri qayıdır"
+      }
     },
     "restart": {
       "title": "Yenidən başlatma",
@@ -8331,6 +8496,10 @@
       "agent_import_digest": "Başqa bir köməkçidən idxal edilənləri oxudu",
       "agent_import_run": "Başqa bir köməkçidən idxal etdi",
       "agent_import_archive_deleted": "İdxalın arxivini sildi",
+      "agent_import_undo": "Bir idxalın gətirdiklərini götürdü",
+      "backups_make": "Öz məlumatlarının ehtiyat nüsxəsini istədi",
+      "backups_delete": "Öz məlumatlarının ehtiyat nüsxəsini sildi",
+      "backups_restore": "Öz məlumatlarının ehtiyat nüsxəsinə qayıtdı",
       "app_blocked": "Bir tətbiqi blokladı",
       "app_draft_installed": "Köməkçi tərəfindən yazılmış bir tətbiqi quraşdırdı",
       "app_draft_submitted": "Köməkçi tərəfindən yazılmış bir tətbiqi reyestrə göndərdi",
@@ -8470,6 +8639,7 @@
       "app": "tətbiqlər",
       "apps": "tətbiqlər",
       "auth": "giriş",
+      "backups": "ehtiyat nüsxələr",
       "bootstrap": "qurulum",
       "browser": "brauzer",
       "chat": "söhbətlər",
@@ -10136,6 +10306,46 @@
         "count": "Neçə ədəd",
         "days": "Gün olaraq, köhnə deyil",
         "gb": "GB olaraq, hamısı birlikdə, çox deyil"
+      },
+      "sandbox_programs": {
+        "name": "Proqramlar və brauzer",
+        "about": "Köməkçinin yazdığı proqramların, MCP serverlərinin və brauzerinin bu serverdən istifadə edə biləcəyi miqdar. Boş qoyulan limit serverin yaddaşını və prosessorlarını izləyir.",
+        "runs": "Eyni anda",
+        "runsHint": "Proqramlar və brauzerlər birlikdə. Digərləri növbələrini gözləyir.",
+        "run_memory_mb": "Bir proqramın yaddaşı",
+        "run_memory_mbHint": "Daha çox yaddaş tələb edən proqram dayandırılır.",
+        "run_cpus": "Bir proqramın prosessorları",
+        "run_cpusHint": "Bir proqramın nə qədər sürətli işləyə biləcəyi.",
+        "run_pids": "Bir proqramın prosesləri",
+        "run_pidsHint": "Bir proqramın eyni anda neçə işi yerinə yetirə biləcəyi.",
+        "run_work_mb": "Bir proqramın disk sahəsi",
+        "run_work_mbHint": "Oxuduğu və yazdığı fayllar üçün. Bitdikdə təmizlənir.",
+        "browser_memory_mb": "Bir brauzerin yaddaşı",
+        "browser_memory_mbHint": "Ağır səhifələr daha çox tələb edir."
+      },
+      "sandbox_workshops": {
+        "name": "Emalatxanalar",
+        "about": "Hər kəsin köməkçisinin proqram təminatı quraşdırdığı emalatxanaların bu serverdən istifadə edə biləcəyi miqdar. Boş qoyulan limit serverin yaddaşını və prosessorlarını izləyir.",
+        "workshops": "Eyni anda açıq",
+        "workshopsHint": "Bir emalatxana istifadə edilmədikdə öz-özünə bağlanır. Digərləri növbələrini gözləyir.",
+        "workshop_memory_mb": "Bir emalatxananın yaddaşı",
+        "workshop_memory_mbHint": "Yalnız açıq olduğu müddətdə istifadə olunur.",
+        "workshop_cpus": "Bir emalatxananın prosessorları",
+        "workshop_cpusHint": "Nə qədər sürətli quraşdırdığı və hesabladığı.",
+        "workshop_disk_mb": "Adambaşına disk sahəsi",
+        "workshop_disk_mbHint": "Hər kəsin emalatxanasının saxlaya biləcəyi miqdar, saxlanmış surətləri sayılmır.",
+        "workshop_keep_free_mb": "Diskdə həmişə boş qalan",
+        "workshop_keep_free_mbHint": "Bundan aşağı düşdükdə emalatxanalar daha heç nə quraşdırmır ki, Bragnan üçün yer heç vaxt tükənməsin."
+      },
+      "sandbox_builds": {
+        "name": "Rust tətbiqləri",
+        "about": "Rust-da tətbiq qurmağın bu serverdən istifadə edə biləcəyi miqdar. Boş qoyulan limit serverin yaddaşını və prosessorlarını izləyir.",
+        "build_memory_mb": "Bir qurmanın yaddaşı",
+        "build_memory_mbHint": "Çox az olduqda, böyük tətbiqlər qurula bilməz.",
+        "build_cpus": "Bir qurmanın prosessorları",
+        "build_cpusHint": "Tətbiqin nə qədər sürətli qurulduğu.",
+        "build_work_mb": "Bir qurmanın disk sahəsi",
+        "build_work_mbHint": "Qurma bitdikdə təmizlənir."
       }
     },
     "amounts": {
@@ -10856,6 +11066,9 @@
       "agent_import_digest": "İdxalın oxunması",
       "apps_new_versions": "Tətbiqlərin və bacarıqların yeni versiyalarının axtarışı",
       "agent_import_run": "Başqa köməkçidən idxal",
+      "agent_import_undo": "Bir idxalın gətirdikləri götürülür",
+      "backups_make": "Üzvün məlumatlarının ehtiyat nüsxəsi yaradılır",
+      "backups_restore": "Üzvün ehtiyat nüsxəsi geri qaytarılır",
       "apps_publications_check": "Kataloqdan onun nə qərara gəldiyini soruşmaq",
       "apps_python_runtime": "Tətbiqlər üçün Python-un hazırlanması",
       "apps_review": "Tətbiqin təhlükəsizlik yoxlaması",
@@ -10878,6 +11091,7 @@
       "manager_backup": "Ehtiyat nüsxə",
       "manager_install": "Server hissəsinin quraşdırılması",
       "manager_main_domain": "Əsas domenin dəyişdirilməsi",
+      "manager_memory": "Xidmətin yaddaşının dəyişdirilməsi",
       "manager_reboot": "Serverin yenidən başladılması",
       "manager_restart": "Bragnan-ın yenidən başladılması",
       "manager_uninstall": "Server hissəsinin silinməsi",
@@ -10903,7 +11117,8 @@
       "vault_sources_sync": "Parol menecerinin sinxronizasiyası",
       "voice_install": "Səsin quraşdırılması",
       "workshop_removals": "Emalatxana proqramlarının silinməsi",
-      "workshop_work": "Emalatxanada iş"
+      "workshop_work": "Emalatxanada iş",
+      "manager_restore": "Serverin ehtiyat nüsxəsi bərpa olunur"
     }
   },
   "hologram": {
@@ -10915,6 +11130,85 @@
       "made": "Yaratdığını aç",
       "place": "{place} bölməsini aç",
       "details": "Etdiyi hər şeyə bax"
+    }
+  },
+  "memberBackups": {
+    "title": "Sizin ehtiyat nüsxələriniz",
+    "intro": "Bragnan-da müəyyən bir anda sahib olduğunuz hər şey, bu serverdə şifrələnmiş şəkildə saxlanılır. Onlardan hər hansı birinə qayıda bilərsiniz.",
+    "byItself": "İdxaldan əvvəl, idxalın geri alınmasından əvvəl və başqa birinə qayıtmazdan əvvəl avtomatik olaraq da bir nüsxə yaradılır. Bunlardan son {$backupsByItself} nüsxə saxlanılır.",
+    "now": "İndi ehtiyat nüsxə yaradın",
+    "full": "Siz istədiyiniz {$backupsAsked} ehtiyat nüsxəni saxlayırsınız, bu maksimumdur. Başqa birini yaratmaq üçün birini silin.",
+    "empty": "Hələ ehtiyat nüsxə yoxdur. İlkini indi yaradın: bu bir neçə saniyə çəkir və bu müddətdə heç nə dayanmır.",
+    "making": "Yaradılır…",
+    "failed": "Bu ehtiyat nüsxə yaradıla bilmədi. Başqa heç nə dəyişmədi.",
+    "reasons": {
+      "asked": "Sizin tərəfinizdən istənilib",
+      "before_import": "İdxaldan əvvəl",
+      "before_undo": "İdxal geri alınmazdan əvvəl",
+      "before_restore": "Geri qayıtmazdan əvvəl"
+    },
+    "reasonInfo": {
+      "asked": "Bunu “İndi ehtiyat nüsxə yaradın” ilə siz yaratdınız. Siz silənə qədər qalır.",
+      "before_import": "İdxal başlamazdan əvvəl avtomatik yaradılıb.",
+      "before_undo": "İdxal geri alınmazdan əvvəl avtomatik yaradılıb.",
+      "before_restore": "Başqa bir ehtiyat nüsxəyə qayıtmazdan əvvəl avtomatik yaradılıb. Olduğunuz yerə qayıtmaq üçün onu bərpa edin."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# söhbət} other {# söhbət}}",
+      "memory": "{count, plural, one {# xatirə} other {# xatirə}}",
+      "documents": "{count, plural, one {Yaddaşda # sənəd} other {Yaddaşda # sənəd}}",
+      "people": "{count, plural, one {# şəxs} other {# şəxslər}}",
+      "files": "{count, plural, one {# fayl} other {# fayllar}}",
+      "tasks": "{count, plural, one {# tapşırıq} other {# tapşırıqlar}}",
+      "automations": "{count, plural, one {# avtomatlaşdırma} other {# avtomatlaşdırmalar}}",
+      "vault": "{count, plural, one {# anbarda maddə} other {# anbarda maddələr}}",
+      "skills": "{count, plural, one {# bacarıq} other {# bacarıqlar}}",
+      "events": "{count, plural, one {# hadisə} other {# hadisələr}}",
+      "apps": "{count, plural, one {# tətbiq} other {# tətbiqlər}}"
+    },
+    "nothing": "Hələ heç nə yoxdur",
+    "size": "Serverdə {size}",
+    "held": "O vaxtdan bəri sildiyiniz faylların {size} qədəri onun üçün saxlanılır",
+    "restore": "Bərpa edin",
+    "delete": "Bu ehtiyat nüsxəni silin",
+    "deleteConfirm": "{date} tarixli ehtiyat nüsxə silinsin? Hazırda nəyiniz varsa, dəyişmir, ancaq artıq o ana qayıda bilməyəcəksiniz.",
+    "ask": {
+      "title": "{date} tarixinə qayıdılsın?",
+      "intro": "Bragnan-da sahib olduğunuz hər şey yenidən o zamankı kimi olur.",
+      "back": "O vaxtdan bəri sildiyiniz şeylər geri qayıdır.",
+      "changed": "O vaxtdan bəri dəyişən şeylər yenidən əvvəlki kimi olur.",
+      "removed": "O vaxtdan bəri əlavə etdiyiniz şeylər gedir.",
+      "safe": "Hazırda olanların əvvəlcə ehtiyat nüsxəsi yaradılır. Onlara qayıtmaq üçün həmin nüsxəni bərpa edin.",
+      "wait": "Bitənə qədər Bragnan yeni sorğu qəbul etmir. Bu, bir neçə saniyədən bir neçə dəqiqəyə qədər davam edir.",
+      "password": "Parolunuz",
+      "passwordWhy": "Bu, Bragnan-dakı hər şeyi əvəz edir.",
+      "signInAgain": "Əvvəlcə çıxın və yenidən daxil olun: bu, Bragnan-dakı hər şeyi əvəz edir.",
+      "confirm": "Geri qayıdın"
+    },
+    "going": {
+      "title": "{date} tarixinə qayıdılır",
+      "titleDone": "{date} tarixinə qayıtdınız",
+      "titleFailed": "{date} tarixinə qayıtmaq alınmadı",
+      "saving": "Hazırda olanların ehtiyat nüsxəsi",
+      "running": "Hər şey geri qaytarılır",
+      "closable": "Bu pəncərəni bağlaya və ya səhifəni tərk edə bilərsiniz: öz-özünə davam edir.",
+      "nothingChanged": "Heç nə dəyişmədi: əvvəlki kimi qalır.",
+      "same": "Həmin ehtiyat nüsxədən bəri heç nə dəyişməmişdi.",
+      "back": "{count, plural, one {# şey geri qayıtdı} other {# şey geri qayıtdı}}",
+      "changed": "{count, plural, one {# şey yenidən əvvəlki kimi oldu} other {# şey yenidən əvvəlki kimi oldu}}",
+      "removed": "{count, plural, one {O vaxtdan bəri əlavə edilmiş # şey getdi} other {O vaxtdan bəri əlavə edilmiş # şey getdi}}",
+      "comeBack": "Əvvəlki vəziyyətinizə qayıtmaq üçün {time} yaradılmış “{reason}” ehtiyat nüsxəsini bərpa edin.",
+      "show": "Baxın"
+    },
+    "left": {
+      "title": "Nə daxil deyil",
+      "intro": "Geri qayıtmaq bunları olduğu kimi buraxır:",
+      "account": "Hesabınız: parol, girişlər və cihazlar.",
+      "rights": "Paylaşdıqlarınız və icazə verdikləriniz: o vaxtdan bəri geri götürdüyünüz bir şey öz-özünə qayıtmır.",
+      "connections": "Digər xidmətlərə qoşulmalar: poçt, söhbət proqramları, GitHub, onlayn yaddaş xidmətləri, təqvimlər. Oradakılar orada qalır.",
+      "money": "Xərclənənlər.",
+      "private": "Şəxsi sorğular.",
+      "outside": "Robotlar, təlim keçmiş modellər və emalatxanalar."
     }
   },
   "waysOut": {

@@ -26,7 +26,9 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { Command } from "../Copy";
 import { OptionRows } from "./OptionsSettings";
+import { InstanceBackups } from "./server/InstanceBackups";
 import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
+import { ServicesMemory } from "./server/ServicesMemory";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 /** The installer of this server as a command: from any folder, by who owns the install. */
@@ -53,6 +55,7 @@ export function ServerSettings() {
   return (
     <div className="flex flex-col gap-4">
       <Parts server={s} onAction={setAction} busy={busy} platform={platform.data} />
+      <ServicesMemory server={s} busy={busy} onPlatform={Boolean(platform.data?.platform)} />
       <Backups server={s} onAction={setAction} busy={busy} />
       <Restart server={s} onAction={setAction} busy={busy} onPlatform={Boolean(platform.data?.platform)} />
       <Antivirus server={s} />
@@ -321,6 +324,15 @@ function Backups({
           onChange={(e) => set({ by_host: e.currentTarget.checked })}
         />
       </div>
+      {st && (
+        <InstanceBackups
+          backups={st.backups ?? []}
+          installer={installer(st)}
+          folder={st.folder ?? ""}
+          busy={busy}
+          onAction={onAction}
+        />
+      )}
       {st && kept != null && (
         <p className="m-0 text-xs text-muted">
           {t("kept", { count: kept, days: st.backups_kept_days ?? 0, gb: st.backups_kept_gb ?? 0 })}

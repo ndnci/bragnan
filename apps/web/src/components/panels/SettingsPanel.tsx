@@ -24,6 +24,7 @@ import { NameFields, type PersonName } from "../NameFields";
 import { DeviceIcon } from "../DeviceIcon";
 import { InfoBadge } from "../Explain";
 import { RoleNotice } from "../RoleNotice";
+import { BackupsSettings } from "./BackupsSettings";
 import { BrowserSettings } from "./BrowserSettings";
 import { VoiceModelsSettings, VoiceSettings } from "./VoiceSettings";
 import { BudgetsSettings, InstanceLimitsSettings } from "./BudgetsSettings";
@@ -104,6 +105,7 @@ export const sections: Record<string, React.ComponentType> = {
   training: TrainingSettings,
   mcp: McpSettings,
   import: ImportSettings,
+  backups: BackupsSettings,
   people: PeopleSettings,
   support: SupportSettings,
   agent: Agent,

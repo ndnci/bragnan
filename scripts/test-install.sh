@@ -74,6 +74,17 @@ objects() { docker volume ls -q --filter "label=com.docker.compose.project=$proj
 in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.1-pg17 sh -c "$1"; }
 manager_up() { (cd "$dir" && docker compose exec -T manager bragnan-manager check); }
 manager_api() { (cd "$dir" && docker compose exec -T manager curl -fsS -H "Authorization: Bearer $(cat "$dir/manager/token")" "$@"); }
+# How the manager's job ended. It does not answer while a restore replaces it.
+job_state() {
+  local state=running
+  for _ in $(seq 300); do
+    state="$(manager_api http://127.0.0.1:8097/v1/status 2>/dev/null |
+      python3 -c 'import json, sys; print((json.load(sys.stdin).get("job") or {}).get("state", ""))' 2>/dev/null)" || state=running
+    [ "$state" = running ] || break
+    sleep 2
+  done
+  echo "$state"
+}
 export -f manager_api
 export dir
 key_sum() { docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.1-pg17 sha256sum /s/master.key | cut -d' ' -f1; }
@@ -149,6 +160,14 @@ check "a dry run changes nothing" test "$(sha256sum <"$dir/.env")" = "$env_befor
 for bad in "203.0.113.7" "*.example.org" "Example.org" "a.example.org;reboot" "localhost"; do
   check "a main domain such as $bad is refused" bash -c "! '$dir/install.sh' main-domain '$bad' --dry-run --yes >/dev/null 2>&1"
 done
+for bad in "postgres 1024" "worker 64" "worker 4g" "worker 0" "worker 99999999" "worker"; do
+  # shellcheck disable=SC2086
+  check "the memory of \"$bad\" is refused" bash -c "! '$dir/install.sh' memory $bad --dry-run --yes >/dev/null 2>&1"
+done
+"$dir/install.sh" memory worker 1536 --dry-run --yes >"$log" 2>&1
+check "the memory of a service is one variable" grep -q "would set:.*BRAGNAN_WORKER_MEMORY=1536m" "$log"
+"$dir/install.sh" memory worker default --dry-run --yes >"$log" 2>&1
+check "a service that has its own default already changes nothing" grep -q "nothing to change" "$log"
 "$dir/install.sh" main-domain bragnan.example.org --dry-run --yes >"$log" 2>&1
 check "a new main domain says what it would set" grep -q "BRAGNAN_PUBLIC_URL=https://bragnan.example.org" "$log"
 check "and a dry run changes nothing there either" test "$(sha256sum <"$dir/.env")" = "$env_before"
@@ -184,13 +203,7 @@ step "a backup asked through the manager"
 check "without its token, the manager refuses" bash -c "! (cd '$dir' && docker compose exec -T manager curl -fsS -o /dev/null -X POST -d '{\"kind\":\"backup\"}' http://127.0.0.1:8097/v1/jobs)"
 check "an action it does not know is refused" bash -c "! manager_api -X POST -d '{\"kind\":\"shell\",\"command\":\"id\"}' http://127.0.0.1:8097/v1/jobs >/dev/null"
 manager_api -X POST -d '{"kind":"backup"}' http://127.0.0.1:8097/v1/jobs >/dev/null
-state=running
-for _ in $(seq 150); do
-  state="$(manager_api http://127.0.0.1:8097/v1/status | python3 -c 'import json, sys; print((json.load(sys.stdin).get("job") or {}).get("state", ""))')"
-  [ "$state" = running ] || break
-  sleep 2
-done
-check "the backup job finished" test "$state" = "done"
+check "the backup job finished" test "$(job_state)" = "done"
 check "it is recorded for Health" test "$(psql "SELECT count(*) FROM backup_runs WHERE ok")" -ge 1
 check "the manager's backup sits with the others" test -n "$(find "$dir/backups" -name "bragnan-*.tar*" ! -name "*.sha256")"
 
@@ -245,6 +258,45 @@ step "restore the plain backup (no vault key in it)"
 "$dir/install.sh" restore "$plain" --yes --no-backup >"$log" 2>&1
 check "it keeps the current vault key" grep -q "the current secrets/master.key stays" "$log"
 check "the user is there" test "$(psql "SELECT display_name FROM users")" = Ada
+
+step "a restore asked through the manager"
+psql "UPDATE users SET display_name = 'Changed again'"
+in_objects 'echo changed again > /data/restore-marker'
+sed -i 's/^BACKUP_AGE_RECIPIENT=.*/BACKUP_AGE_RECIPIENT=/' "$dir/.env"
+listed="$(manager_api http://127.0.0.1:8097/v1/status | python3 -c 'import json, sys
+for b in json.load(sys.stdin)["backups"]: print(b["file"], b.get("blocked"))')"
+check "the plain backup is listed and can be restored" grep -qx "$(basename "$plain") None" <<<"$listed"
+check "an encrypted one is listed with its reason" grep -qx "$(basename "$enc") encrypted" <<<"$listed"
+check "a file that is not a backup of the list is refused" bash -c "! manager_api -X POST -d '{\"kind\":\"restore\",\"file\":\"../.env\"}' http://127.0.0.1:8097/v1/jobs >/dev/null"
+aside_before="$(psql "SELECT count(*) FROM pg_database WHERE datname LIKE 'bragnan_before_restore_%'")"
+manager_api -X POST -d "{\"kind\":\"restore\",\"file\":\"$(basename "$plain")\"}" http://127.0.0.1:8097/v1/jobs >/dev/null
+check "the restore finished" test "$(job_state)" = "done"
+check "the user is back as in the backup" test "$(psql "SELECT display_name FROM users")" = Ada
+check "nothing is left aside: the backup made first has it" \
+  test "$(psql "SELECT count(*) FROM pg_database WHERE datname LIKE 'bragnan_before_restore_%'")" = "$aside_before"
+check "that backup is recorded for Health" test "$(psql "SELECT at > now() - interval '15 minutes' FROM backup_runs WHERE ok ORDER BY at DESC LIMIT 1")" = t
+
+step "a backup Bragnan cannot run with"
+psql "INSERT INTO _sqlx_migrations (version, description, success, checksum, execution_time) VALUES (99990101000001, 'of a later version', true, '', 0)"
+"$dir/install.sh" backup >"$log" 2>&1
+broken="$(find "$dir/backups" -name "bragnan-*.tar" | sort | tail -n 1)"
+psql "DELETE FROM _sqlx_migrations WHERE version = 99990101000001"
+psql "UPDATE users SET display_name = 'Before'"
+check "the restore fails" bash -c "! '$dir/install.sh' restore '$broken' --yes >'$log' 2>&1"
+check "and says that everything is as before" grep -q "your data is back as it was before" "$log"
+check "the data of before is back" test "$(psql "SELECT display_name FROM users")" = Before
+check "Bragnan answers again" curl -fsS -o /dev/null "$url/login"
+newer="$tmp/newer"
+mkdir -p "$newer"
+tar -C "$newer" -xf "$plain"
+sed -i 's/"bragnan_version":"[^"]*"/"bragnan_version":"999.0.0"/' "$newer/manifest.json"
+tar -C "$newer" -cf "$tmp/newer.tar" .
+version_was="$(sed -n 's/^BRAGNAN_VERSION=//p' "$dir/.env")"
+sed -i 's/^BRAGNAN_VERSION=.*/BRAGNAN_VERSION=0.9.0/' "$dir/.env"
+check "a backup of a newer version is refused before anything changes" \
+  bash -c "! '$dir/install.sh' restore '$tmp/newer.tar' --yes >'$log' 2>&1 && grep -q 'update Bragnan first' '$log'"
+sed -i "s/^BRAGNAN_VERSION=.*/BRAGNAN_VERSION=$version_was/; s/^BACKUP_AGE_RECIPIENT=.*/BACKUP_AGE_RECIPIENT=$recipient/" "$dir/.env"
+psql "UPDATE users SET display_name = 'Ada'"
 
 step "update from a release tarball (same images; a backup comes first)"
 mkdir -p "$tmp/release/bragnan-deploy-$TAG"

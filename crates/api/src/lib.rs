@@ -907,6 +907,12 @@ pub fn router(state: AppState) -> Router {
             "/drives/{id}/shares",
             get(routes::drives::shares).put(routes::drives::set_shares),
         )
+        .route(
+            "/backups",
+            get(routes::backups::list).post(routes::backups::create),
+        )
+        .route("/backups/{id}", delete(routes::backups::delete))
+        .route("/backups/{id}/restore", post(routes::backups::restore))
         .route("/files", get(routes::files::list))
         .route("/files/usage", get(routes::files::usage))
         .route(
@@ -1181,6 +1187,7 @@ pub fn router(state: AppState) -> Router {
             get(routes::imports::get).delete(routes::imports::cancel),
         )
         .route("/imports/{id}/run", post(routes::imports::run))
+        .route("/imports/{id}/undo", post(routes::imports::undo))
         .route(
             "/imports/{id}/archive",
             get(routes::imports::archive).delete(routes::imports::forget_archive),

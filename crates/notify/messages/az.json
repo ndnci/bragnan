@@ -30,6 +30,8 @@
   "strain_memory": "Demək olar ki, heç bir yaddaş qalmayıb. Bragnan öz fon işlərini dayandırdı: yaddaş axtarışı, öyrənmə və təlim server yaxşılaşana qədər gözləyirlər. İnsanların istədiyi hələ də işləyir. Sağlamlıq daha çoxunu göstərir.",
   "strain_worker": "Bragnanın işi görən hissəsi yaddaş limitinə yaxındır. O, fon işlərini dayandırdı: yaddaş axtarışı, öyrənmə və təlim gözləyirlər. İnsanların istədiyi hələ də işləyir. Sağlamlıq daha çoxunu göstərir.",
   "sandbox_off_title": "Kod qum qutusu özünü söndürdü",
+  "sandbox_limits_title": "Bu server, qum qutusunun limitlərinin təyin olunduğu server deyil",
+  "sandbox_limits_body": "Onun yaddaşı və ya prosessorları dəyişdi, buna görə Bragnan kod qum qutusu üçün başqa limitlər tövsiyə edir. Əllə təyin olunanlar olduğu kimi qalır: onları Administrasiyada müqayisə edin.",
   "sandbox_off_body": "Artıq heç bir proqram işə salmır, ona görə də Bragnan serveri qorumaq üçün cəhd etməyi dayandırdı. Konteyner mühərriki deyir: {reason}. Sağlamlıq nə edəcəyini göstərir.",
   "domain_failing_title": "{domain} artıq Bragnan-a çatmır",
   "domain_failing_body": "Onun DNS qeydləri dəyişib: artıq bu serverə işarə etmir. Onları İdarəetmə, Domenlər bölməsində yoxlayın.",

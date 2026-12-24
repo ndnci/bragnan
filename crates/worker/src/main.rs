@@ -149,6 +149,11 @@ async fn serve() -> anyhow::Result<()> {
             cfg.public_url.clone(),
             chats_stop.clone(),
         ));
+        let limits = tokio::spawn(bragnan_worker::sandbox_jobs::follow_limits(
+            db.clone(),
+            current.sandbox,
+            chats_stop.clone(),
+        ));
         workers.spawn(
             current
                 .worker
@@ -158,6 +163,7 @@ async fn serve() -> anyhow::Result<()> {
         // One loop at a time talks to the chat apps: Telegram refuses two pollers.
         chats_stop.cancel();
         let _ = chats.await;
+        let _ = limits.await;
         replaced.cancel();
         while workers.try_join_next().is_some() {}
         match next {
@@ -242,6 +248,7 @@ struct Process {
 struct Configured {
     worker: Worker,
     chats: bragnan_channels::Clients,
+    sandbox: Option<bragnan_sandbox::client::SandboxClient>,
 }
 
 impl Process {
@@ -304,6 +311,11 @@ impl Process {
             catalog: cfg.apps.catalog.clone(),
             production: cfg.mode == bragnan_core::config::Mode::Production,
         });
+        let backups = bragnan_backups::Backups {
+            db: self.queue.db().clone(),
+            stores: stores.clone(),
+            env: envelope.clone(),
+        };
         // What is learned from requests (ADR-0095).
         let learner = bragnan_agent::learning::Learner {
             envelope: envelope.clone(),
@@ -425,6 +437,21 @@ impl Process {
                 },
             },
         ))
+        .register(bragnan_agent::imports::undo::Undoer(
+            bragnan_agent::imports::Imports {
+                db: self.queue.db().clone(),
+                stores: stores.clone(),
+                env: envelope.clone(),
+                mode: cfg.mode,
+                limits: bragnan_files::Limits {
+                    default_quota: cfg.files.default_quota_bytes,
+                    scanning: cfg.files.clamav_addr.is_some(),
+                },
+            },
+        ))
+        // The members' own backups (ADR-0136).
+        .register(bragnan_backups::Maker(backups.clone()))
+        .register(bragnan_backups::Restorer(backups.clone()))
         .register(bragnan_agent::imports::digest::Digester {
             envelope: envelope.clone(),
             mode: cfg.mode,
@@ -517,7 +544,11 @@ impl Process {
         .register(bragnan_agent::voice_local::Install {
             voice: bragnan_agent::voice_local::LocalVoice::from_config(cfg),
         });
-        Ok(Configured { worker, chats })
+        Ok(Configured {
+            worker,
+            chats,
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+        })
     }
 }
 

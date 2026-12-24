@@ -84,5 +84,13 @@ function Before({ action, onChange }: { action: ServerAction; onChange: (a: Serv
         <p className="m-0 text-muted">{t("restart.nothingLost")}</p>
       </div>
     );
+  if (action.kind === "restore")
+    return (
+      <ul className="m-0 flex list-disc flex-col gap-1 ps-5 text-sm">
+        {(["everyone", "lost", "first", "stops", "fails"] as const).map((line) => (
+          <li key={line}>{t(`backups.restoring.${line}`)}</li>
+        ))}
+      </ul>
+    );
   return <p className="m-0 text-sm">{t("backups.what")}</p>;
 }
