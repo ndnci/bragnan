@@ -738,6 +738,7 @@ gmsh
 highspy
 linalg
 Lipinski
+llms
 lmer
 meshio
 mpileup
