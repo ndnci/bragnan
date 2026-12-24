@@ -9947,6 +9947,11 @@ export interface components {
             on_instance: boolean;
             /** @description Where the caller's last publication of this app stands: `pending`, `accepted`, `refused`. */
             publication?: string | null;
+            /**
+             * @description The identifier the app has from that version on, when its publisher changed it: once updated, the
+             *     app is there, with its data, its secrets and its settings.
+             */
+            replaced_by?: string | null;
             /** @description The caller asked the administrators for it. */
             requested: boolean;
             /**
@@ -16950,6 +16955,11 @@ export interface components {
             status: components["schemas"]["Status"];
             title: string;
         };
+        /**
+         * @description How often a task comes back.
+         * @enum {string}
+         */
+        TaskRepeat: "daily" | "weekdays" | "weekly" | "biweekly" | "monthly" | "yearly";
         TaskRequest: {
             assignee_agent?: boolean | null;
             /** Format: uuid */
@@ -16973,6 +16983,7 @@ export interface components {
             priority?: number | null;
             /** Format: int32 */
             progress?: number | null;
+            repeat?: components["schemas"]["TaskRepeat"] | null;
             status?: components["schemas"]["Status"] | null;
             /** @description Required when creating. */
             title?: string | null;
@@ -17023,6 +17034,7 @@ export interface components {
             priority: number;
             /** Format: int32 */
             progress: number;
+            repeat?: components["schemas"]["TaskRepeat"] | null;
             status: components["schemas"]["Status"];
             /** Format: int64 */
             subtasks_done: number;

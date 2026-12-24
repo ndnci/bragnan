@@ -21,6 +21,7 @@ use uuid::Uuid;
 use zeroize::Zeroizing;
 
 use crate::{
+    answer_picture::{self, Answer},
     catalog::{self, Install},
     manifest::{self, Manifest},
     package::{self, Package},
@@ -178,7 +179,12 @@ pub fn check_path(p: &str) -> Result<(), String> {
     if !manifest::valid_path(p) {
         return Err(format!("{p}: invalid path"));
     }
-    if p == MODULE || p == BRIDGE || p.starts_with("screenshots/") || p.starts_with("META/") {
+    if p == MODULE
+        || p == BRIDGE
+        || p == answer_picture::PAGE
+        || p.starts_with("screenshots/")
+        || p.starts_with("META/")
+    {
         return Err(format!("{p} is made by the build; do not write it"));
     }
     if let Some(name) = p.strip_prefix("src/") {
@@ -418,6 +424,8 @@ pub struct Screen {
     pub width: u32,
     pub height: u32,
     pub calls: serde_json::Map<String, Value>,
+    /// An answer that uses the app, drawn in place of its interface.
+    pub answer: Option<Answer>,
 }
 
 #[derive(Deserialize)]
@@ -443,14 +451,21 @@ struct ScreenFile {
     height: Option<u32>,
     #[serde(default)]
     calls: serde_json::Map<String, Value>,
+    #[serde(default)]
+    answer: Option<Answer>,
 }
 
 /// The screenshots `preview.json` asks for (one light screen with its sample outputs when it
 /// names none). Without `preview.json`, none.
 pub fn screens(d: &Draft) -> Result<Vec<Screen>, String> {
-    let Some(text) = d.files.get(PREVIEW) else {
-        return Ok(Vec::new());
-    };
+    match d.files.get(PREVIEW) {
+        Some(text) => read_screens(text, parse_manifest(&d.files).ok().as_ref()),
+        None => Ok(Vec::new()),
+    }
+}
+
+/// The screens of a `preview.json`, checked against the app's manifest when it can be read.
+pub fn read_screens(text: &str, m: Option<&Manifest>) -> Result<Vec<Screen>, String> {
     let p: PreviewFile = serde_json::from_str(text).map_err(|e| format!("preview.json: {e}"))?;
     let list = if p.screens.is_empty() {
         vec![ScreenFile {
@@ -460,6 +475,7 @@ pub fn screens(d: &Draft) -> Result<Vec<Screen>, String> {
             width: None,
             height: None,
             calls: serde_json::Map::new(),
+            answer: None,
         }]
     } else {
         p.screens
@@ -484,6 +500,18 @@ pub fn screens(d: &Draft) -> Result<Vec<Screen>, String> {
         if theme != "light" && theme != "dark" {
             return Err("preview.json: theme is light or dark".into());
         }
+        if let Some(m) = m {
+            match &s.answer {
+                Some(a) => a.check(m).map_err(|e| format!("preview.json, {}: {e}", s.name))?,
+                None if m.ui.is_none() => {
+                    return Err(format!(
+                        "preview.json, {}: this app has no interface, so its screens are answers: give an \"answer\"",
+                        s.name
+                    ));
+                }
+                None => {}
+            }
+        }
         let mut calls = p.calls.clone();
         calls.extend(s.calls);
         out.push(Screen {
@@ -493,6 +521,7 @@ pub fn screens(d: &Draft) -> Result<Vec<Screen>, String> {
             width: s.width.unwrap_or(800).clamp(320, 1600),
             height: s.height.unwrap_or(600).clamp(240, 1200),
             calls,
+            answer: s.answer,
         });
     }
     Ok(out)
@@ -1087,6 +1116,26 @@ mod tests {
         assert!(!pkg.files.contains_key("src/lib.rs"));
         assert!(!pkg.files.contains_key(PREVIEW));
         assert_eq!(interface_files(&d).len(), 4); // manifest, page, licence, bridge
+    }
+
+    #[test]
+    fn an_app_without_an_interface_shows_an_answer() {
+        let manifest = include_str!("../../../examples/apps/shopping/manifest.json");
+        let shown =
+            |preview: &str| screens(&draft(&[("manifest.json", manifest), ("preview.json", preview)]));
+        let s = shown(
+            r#"{"screens": [{"name": "list", "answer":
+                {"question": "Add bread", "tool": "add_items", "text": "Done."}}]}"#,
+        )
+        .unwrap();
+        assert_eq!(s[0].answer.as_ref().unwrap().tool, "add_items");
+        // Neither a screen without an answer, nor a tool the app does not have.
+        assert!(shown("{}").unwrap_err().contains("answer"));
+        assert!(
+            shown(r#"{"screens": [{"name": "a", "answer": {"question": "?", "tool": "fly", "text": "."}}]}"#)
+                .is_err()
+        );
+        assert!(check_path(answer_picture::PAGE).is_err());
     }
 
     #[test]

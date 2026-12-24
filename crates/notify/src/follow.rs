@@ -20,6 +20,7 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("app.notification", Follow::Opened),
     ("approval.api", Follow::Settled),
     ("approval.requested", Follow::Settled),
+    ("apps.new_version", Follow::Opened),
     ("apps.publication_settled", Follow::Opened),
     ("apps.request", Follow::Settled),
     ("apps.request_settled", Follow::Opened),

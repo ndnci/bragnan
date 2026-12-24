@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Meest gebruikt",
       "others": "Alle overige"
+    },
+    "dates": {
+      "none": "Geen datum",
+      "clear": "Datum verwijderen",
+      "clearTime": "Tijd verwijderen",
+      "time": "Tijd",
+      "timeOptional": "Tijd (optioneel)",
+      "months": "Kies een maand",
+      "years": "Kies een jaar",
+      "nextMonth": "Volgende maand",
+      "previousMonth": "Vorige maand",
+      "nextYear": "Volgend jaar",
+      "previousYear": "Vorig jaar",
+      "nextYears": "Latere jaren",
+      "previousYears": "Eerdere jaren"
     }
   },
   "presence": {
@@ -2405,7 +2420,7 @@
       "dismiss": "Afwijzen"
     },
     "lists": {
-      "manage": "Lijsten en labels",
+      "manage": "Beheer lijsten en labels",
       "title": "Lijsten, projecten en labels",
       "intro": "Het verwijderen van een lijst verplaatst de taken terug naar het postvak IN.",
       "lists": "Lijsten en projecten",
@@ -2453,17 +2468,13 @@
       "notes": "Notities",
       "status": "Status",
       "priority": "Prioriteit",
-      "dueDate": "Einddatum",
-      "dueTime": "Tijd (optioneel)",
       "list": "Lijst",
       "assignee": "Toegewezen aan",
       "nobody": "Niemand",
       "labels": "Labels",
       "progress": "Voortgang",
-      "agent": "Bragnan werkt eraan",
+      "agent": "Laat het aan Bragnan over",
       "delete": "Verwijderen",
-      "confirmDelete": "Definitief verwijderen",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Verwijderen en de subtaak} other {Verwijderen en de # subtaken}}",
       "subtasks": "Subtaken",
       "noSubtasks": "Geen subtaken.",
       "addSubtask": "Subtaak toevoegen",
@@ -2482,7 +2493,21 @@
       "removeReminder": "Verwijder de herinnering",
       "addReminder": "Herinner me om",
       "newReminder": "Voeg een herinnering toe",
-      "needsDate": "Kies eerst een vervaldatum."
+      "needsDate": "Kies eerst een vervaldatum.",
+      "due": "Uiterste datum",
+      "repeat": "Herhalen",
+      "repeatHelp": "Als deze taak is voltooid, wordt de volgende automatisch toegevoegd.",
+      "newList": "Nieuwe lijst…",
+      "newLabel": "Nieuw label…",
+      "noLabels": "Geen",
+      "addNamed": "“{name}” toevoegen",
+      "percent": "Voortgang in procenten",
+      "agentHelp": "Markeert de taak als “Voor Bragnan”, zodat hij deze vindt wanneer je vraagt wat er nog voor hem is. Niets start vanzelf: vraag het wanneer je het gedaan wilt hebben.",
+      "agentAsk": "Vraag het nu",
+      "agentAskHelp": "Bereidt de vraag voor in de chat. Je leest het en verzendt het.",
+      "agentRequest": "Werk aan mijn taak “{title}”.",
+      "deleteAsk": "“{title}” verwijderen? Het kan niet worden teruggehaald.",
+      "deleteWithSubtasks": "{count, plural, one {“{title}” en de bijbehorende subtaak verwijderen? Ze kunnen niet worden teruggehaald.} other {“{title}” en de # subtaken verwijderen? Ze kunnen niet worden teruggehaald.}}"
     },
     "linkKinds": {
       "run": "gesprek",
@@ -2506,7 +2531,8 @@
         "dependency_removed": "heeft een wacht verwijderd",
         "link_added": "heeft een link toegevoegd",
         "link_removed": "heeft een link verwijderd",
-        "reminder_added": "heeft een herinnering ingesteld"
+        "reminder_added": "heeft een herinnering ingesteld",
+        "repeated": "heeft de volgende toegevoegd"
       },
       "fields": {
         "title": "titel",
@@ -2520,7 +2546,8 @@
         "assignee_user_id": "toegewezene",
         "assignee_agent": "Bragnan",
         "label_ids": "labels",
-        "accepted": "geaccepteerd"
+        "accepted": "geaccepteerd",
+        "repeat": "herhaling"
       }
     },
     "calendar": {
@@ -2541,6 +2568,15 @@
       "in_progress": "Iemand werkt aan deze taak.",
       "done": "Deze taak is voltooid: hij houdt niets tegen.",
       "cancelled": "Deze taak is opgegeven."
+    },
+    "repeats": {
+      "never": "Herhaalt niet",
+      "daily": "Elke dag",
+      "weekdays": "Maandag tot en met vrijdag",
+      "weekly": "Elke week",
+      "biweekly": "Elke twee weken",
+      "monthly": "Elke maand",
+      "yearly": "Elk jaar"
     }
   },
   "inbox": {
@@ -2603,7 +2639,8 @@
       "apps": {
         "request": "Gevraagde app of vaardigheid",
         "request_settled": "Jouw aanvraag voor een app of vaardigheid",
-        "publication_settled": "Beslissing van de catalogus"
+        "publication_settled": "Beslissing van de catalogus",
+        "new_version": "Nieuwe versie van een app of een vaardigheid"
       },
       "app": {
         "notification": "Bericht van een app"
@@ -4563,6 +4600,7 @@
           "embed": "Iemands geheugen indexeren",
           "python_runtime": "Python voorbereiden voor de apps",
           "kit": "Een wetenschapskit installeren",
+          "app_updates": "De catalogus vragen naar nieuwe versies van de gebruikte apps en vaardigheden",
           "publications": "De catalogus vragen of de apps en vaardigheden die ernaartoe zijn gestuurd, zijn geaccepteerd",
           "other": "Iets anders"
         }
@@ -4823,6 +4861,9 @@
       "intro": "Deze app kan:",
       "listLabel": "Machtigingen",
       "nothing": "Niets buiten zijn eigen tools: geen netwerk, geen opslag, geen geheimen.",
+      "nothingNew": "De app vraagt niets meer dan wat je hebt geaccepteerd.",
+      "changes": "Wat er verandert",
+      "renamed": "De uitgever heeft deze app een nieuwe id gegeven. Je gegevens, je sleutels en je instellingen gaan mee.",
       "always": "Jouw toolregels in Mijn Bragnan <arrow></arrow> Machtigingen blijven van toepassing, en je kunt het op elk moment verwijderen.",
       "install": "Installeren",
       "update": "Bijwerken",
@@ -7932,9 +7973,6 @@
       "calendarFixed": "Een evenement blijft in de agenda waarin het is aangemaakt.",
       "allDay": "Hele dag",
       "startDate": "Startdatum",
-      "startTime": "Starttijd",
-      "endDate": "Einddatum",
-      "endTime": "Eindtijd",
       "lastDay": "Laatste dag",
       "series": "Dit evenement herhaalt zich: wijzigen ervan wijzigt elk voorkomen.",
       "seriesOutlook": "Dit evenement herhaalt zich: in Outlook wijzigt alleen dit voorkomen.",
@@ -7953,7 +7991,9 @@
       "delete": "Verwijderen",
       "deleteConfirm": "Dit evenement verwijderen?",
       "deleteSeriesConfirm": "Dit evenement en elke herhaling ervan verwijderen?",
-      "create": "Aanmaken"
+      "create": "Aanmaken",
+      "starts": "Begint",
+      "ends": "Eindigt"
     },
     "openDayWith": "Toon {day} ({count, plural, one {# item} other {# items}})"
   },
@@ -10777,6 +10817,7 @@
       "agent_research": "Diepgaand onderzoek",
       "agent_run": "Verzoek",
       "agent_import_digest": "Een import lezen",
+      "apps_new_versions": "Zoeken naar nieuwe versies van apps en vaardigheden",
       "agent_import_run": "Importeren vanuit een andere assistent",
       "apps_publications_check": "De catalogus vragen wat deze heeft besloten",
       "apps_python_runtime": "Python voor apps voorbereiden",

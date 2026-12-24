@@ -56,6 +56,7 @@ error rather than a silent no-op. Localized texts are objects keyed by language 
 | `icon`         | no              | SVG or PNG in the package.                                                               |
 | `cover`        | no              | A wide picture (PNG, JPEG or WebP, about 3:1) shown at the top of the app's page.        |
 | `changelog`    | no              | A Markdown file with `## [1.2.0] - 2027-02-01` sections; each version shows its own.     |
+| `replaces`     | no              | The identifier the app had before ([below](#change-the-identifier)).                     |
 | `permissions`  | no              | What the app may reach (below). Everything is off by default.                            |
 | `limits`       | no              | Per-call resources (below).                                                              |
 | `module`       | with tools      | The WebAssembly module, or:                                                              |
@@ -124,3 +125,21 @@ every file) and, when signed, `META/signature.json` (an Ed25519 signature of the
 50 MB compressed, 100 MB unpacked, 20 MB and 500 files at most. Allowed files: `json`, `wasm`,
 `html`, `js`, `mjs`, `css`, `svg`, `png`, `jpg`, `jpeg`, `webp`, `sql`, `md`, `txt`, `woff2`,
 `LICENSE` and `NOTICE`. `bragnan app package` builds it; never assemble one by hand.
+
+## Change the identifier
+
+An identifier is meant to stay. When it has to change (a new domain, for instance), publish the
+following version under the new one and name the old one:
+
+```json
+{ "id": "com.example.weather", "replaces": "org.example.weather", "version": "1.4.0" }
+```
+
+Who has the app under its former identifier is offered this version as an update, with its new
+permissions to accept as for any update. Their data, their secrets and their settings follow, and the
+former name leaves the list. Three rules:
+
+- both packages are signed with the same publisher key: nobody takes over the app of somebody else;
+- the last part of the identifier stays the same (`weather`), because the tools carry it: permissions
+  and automations go on working;
+- there is no way back to the former identifier once updated.

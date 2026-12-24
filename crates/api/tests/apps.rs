@@ -735,7 +735,7 @@ async fn the_habits_example_runs_through_the_api() {
     let (s, _, body) = call(&i.app, req("POST", "/api/v1/apps/install", &i.bob, install)).await;
     assert_eq!(s, StatusCode::NO_CONTENT, "{body}");
 
-    let uri = "/api/v1/apps/org.bragnan.examples.habits/call";
+    let uri = "/api/v1/apps/com.bragnan.examples.habits/call";
     let log = json!({"tool": "log_habit", "args": {"habit": "Read"}});
     let (s, _, body) = call(&i.app, req("POST", uri, &i.bob, log)).await;
     assert_eq!(s, StatusCode::OK, "{body}");

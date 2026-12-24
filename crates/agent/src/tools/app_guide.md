@@ -84,5 +84,14 @@ text, like real calls). Use realistic, invented data, never the person's.
 ```
 
 `screens` (up to 4; one `main` light screen by default) may set `theme` (`light`, `dark`),
-`locale`, `width` and `height`, and override `calls`. Publishing needs at least one screenshot
+`locale`, `width` and `height`, and override `calls`. An app without an interface is shown by an
+answer that uses it, drawn for you: give each of its screens an `answer` (its `text` is Markdown: a
+list, a table), in place of `calls`.
+
+```json
+{ "screens": [{ "name": "list", "answer": {
+  "question": "Add oat milk and bread to the shopping list", "tool": "add_items",
+  "text": "Done. Your list:\n\n- [ ] Oat milk, 2 L\n- [ ] Bread" } }] }
+```
+ Publishing needs at least one screenshot
 and a `homepage` or `author.url` in the manifest.

@@ -20,6 +20,17 @@ its Conventional Commits.
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
 
+### Tasks
+- **A task can come back**: every day, Monday to Friday, every week, every two weeks, every month or every year. Once it is done,
+  the next one is added with its subtasks, labels, links and reminders. Say it to your assistant, or choose it under **Repeats**.
+- **A clearer form.** The due date and its time are one field, with a calendar and **Today**, **Tomorrow**, **Next week**; the
+  progress can be typed; statuses, priorities, lists and labels have their icon or colour. **Save** and **Delete** are where you expect them.
+- **New lists and labels are made from the task**: type a name in the list, and add it. Managing them is at the end of **Show**.
+- **Leave it to Bragnan** says what it does, with **Ask it now** to have it done.
+- Every date and time of the app is picked the same way, in your language, on every browser.
+- **The week starts where it does in your language**, in every calendar: on Saturday in Arabic, on Sunday in Japanese, Korean,
+  Hindi and Portuguese.
+
 ### Support
 - **My Bragnan → Support**, and the settings of the phone app: the Discord to ask and talk, and GitHub to report a bug or propose an idea.
 - **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
@@ -66,6 +77,13 @@ its Conventional Commits.
 - No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
   it could hide.
 - The phone app shows the pictures of cards on Android again: it asked for them without its access.
+
+### Apps and skills
+- **You are told when an app or a skill you use has a new version**, once for each version, if you can take it.
+- **The window of an update says what changes**: the notes of every version it goes through, and only what the app may do in addition.
+- **An app can change its identifier.** You see it as an update: your data, your keys and your settings follow. The example apps
+  go from `org.bragnan.examples.*` to `com.bragnan.examples.*` this way.
+- An app without a screen has pictures too: an answer that uses it.
 
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is

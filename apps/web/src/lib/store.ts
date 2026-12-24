@@ -275,6 +275,8 @@ export function openSubject(
   else if (subject.kind === "file" && subject.id) ui.openFile(subject.id);
   else if (subject.kind === "app" && subject.id) ui.openApp(subject.id);
   else if (subject.kind === "skill" && subject.id) ui.go({ panel: "skills", skill: subject.id });
+  else if (subject.kind === "catalog_skill" && subject.id)
+    ui.go({ panel: "skills", view: "catalog", entry: subject.id });
   // A request, as its address opens it: one that waits at a limit, for instance (ADR-0098).
   else if (subject.kind === "run" && subject.id) ui.go({ panel: null, request: subject.id });
   else if (subject.kind === "health") ui.openPanel("health");

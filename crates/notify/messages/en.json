@@ -40,6 +40,8 @@
   "rejected_title": "{app} {version} was not published",
   "catalog_accepted_body": "It passed the review of the catalog: people can install it now.",
   "catalog_refused_body": "The reviewers of the catalog say: “{reason}” Correct it, then send it again.",
+  "new_version_title": "{app} {version} is available",
+  "new_version_body": "Open it to read what changed, then update it. If it may do more than before, you are asked first.",
   "unpublished_title": "{app} {version} was removed from the registry",
   "app_request_title": "{name} asks for {app}",
   "app_request_body": "Install it from Apps: its card shows the request.",

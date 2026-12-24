@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Eniten käytetyt",
       "others": "Kaikki muut"
+    },
+    "dates": {
+      "none": "Ei päivämäärää",
+      "clear": "Poista päivämäärä",
+      "clearTime": "Poista kellonaika",
+      "time": "Kellonaika",
+      "timeOptional": "Kellonaika (valinnainen)",
+      "months": "Valitse kuukausi",
+      "years": "Valitse vuosi",
+      "nextMonth": "Seuraava kuukausi",
+      "previousMonth": "Edellinen kuukausi",
+      "nextYear": "Seuraava vuosi",
+      "previousYear": "Edellinen vuosi",
+      "nextYears": "Myöhemmät vuodet",
+      "previousYears": "Aikaisemmat vuodet"
     }
   },
   "presence": {
@@ -2405,7 +2420,7 @@
       "dismiss": "Hylkää"
     },
     "lists": {
-      "manage": "Luettelot ja tunnisteet",
+      "manage": "Hallitse listoja ja tunnisteita",
       "title": "Luettelot, projektit ja tunnisteet",
       "intro": "Luettelon poistaminen siirtää sen tehtävät takaisin saapuneisiin.",
       "lists": "Luettelot ja projektit",
@@ -2453,17 +2468,13 @@
       "notes": "Muistiinpanot",
       "status": "Tila",
       "priority": "Prioriteetti",
-      "dueDate": "Eräpäivä",
-      "dueTime": "Aika (valinnainen)",
       "list": "Lista",
       "assignee": "Vastuuhenkilö",
       "nobody": "Ei kukaan",
       "labels": "Tunnisteet",
       "progress": "Edistyminen",
-      "agent": "Bragnan työstää sitä",
+      "agent": "Jätä se Bragnanille",
       "delete": "Poista",
-      "confirmDelete": "Poista pysyvästi",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Poista se ja sen alitehtävä} other {Poista se ja sen # alitehtävää}}",
       "subtasks": "Alitehtävät",
       "noSubtasks": "Ei alitehtäviä.",
       "addSubtask": "Lisää alitehtävä",
@@ -2482,7 +2493,21 @@
       "removeReminder": "Poista muistutus",
       "addReminder": "Muistuta minut",
       "newReminder": "Lisää muistutus",
-      "needsDate": "Valitse ensin eräpäivä."
+      "needsDate": "Valitse ensin eräpäivä.",
+      "due": "Eräpäivä",
+      "repeat": "Toistuu",
+      "repeatHelp": "Kun tämä tehtävä on tehty, seuraava lisätään automaattisesti.",
+      "newList": "Uusi lista…",
+      "newLabel": "Uusi tunniste…",
+      "noLabels": "Ei mitään",
+      "addNamed": "Lisää “{name}”",
+      "percent": "Edistyminen prosentteina",
+      "agentHelp": "Merkitsee tehtävän “Bragnanille”, jotta se löytää sen, kun kysyt mitä sille on jäljellä. Mikään ei käynnisty itsestään: kysy siltä, kun haluat sen tehtäväksi.",
+      "agentAsk": "Pyydä sitä nyt",
+      "agentAskHelp": "Valmistelee pyynnön chatissa. Luet sen ja lähetät sen.",
+      "agentRequest": "Työskentele tehtäväni “{title}” parissa.",
+      "deleteAsk": "Poista “{title}”? Sitä ei voi palauttaa.",
+      "deleteWithSubtasks": "{count, plural, one {Poistetaanko “{title}” ja sen alitehtävä? Niitä ei voi palauttaa.} other {Poistetaanko “{title}” ja sen # alitehtävää? Niitä ei voi palauttaa.}}"
     },
     "linkKinds": {
       "run": "keskustelu",
@@ -2506,7 +2531,8 @@
         "dependency_removed": "poisti odotuksen",
         "link_added": "lisäsi linkin",
         "link_removed": "poisti linkin",
-        "reminder_added": "asetti muistutuksen"
+        "reminder_added": "asetti muistutuksen",
+        "repeated": "lisäsi seuraavan"
       },
       "fields": {
         "title": "otsikko",
@@ -2520,7 +2546,8 @@
         "assignee_user_id": "vastuuhenkilö",
         "assignee_agent": "Bragnan",
         "label_ids": "tunnisteet",
-        "accepted": "hyväksytty"
+        "accepted": "hyväksytty",
+        "repeat": "toisto"
       }
     },
     "calendar": {
@@ -2541,6 +2568,15 @@
       "in_progress": "Joku työskentelee tämän tehtävän parissa.",
       "done": "Tämä tehtävä on valmis: se ei pidättele mitään.",
       "cancelled": "Tästä tehtävästä luovuttiin."
+    },
+    "repeats": {
+      "never": "Ei toistu",
+      "daily": "Joka päivä",
+      "weekdays": "Maanantaista perjantaihin",
+      "weekly": "Joka viikko",
+      "biweekly": "Joka toinen viikko",
+      "monthly": "Joka kuukausi",
+      "yearly": "Joka vuosi"
     }
   },
   "inbox": {
@@ -2603,7 +2639,8 @@
       "apps": {
         "request": "Sovellusta tai taitoa pyydetty",
         "request_settled": "Pyyntösi sovelluksesta tai taidosta",
-        "publication_settled": "Luettelon päätös"
+        "publication_settled": "Luettelon päätös",
+        "new_version": "Sovelluksen tai taidon uusi versio"
       },
       "app": {
         "notification": "Viesti sovelluksesta"
@@ -4563,6 +4600,7 @@
           "embed": "Jonkun muistin indeksointi",
           "python_runtime": "Pythonin valmistelu sovelluksia varten",
           "kit": "Tiedepaketin asentaminen",
+          "app_updates": "Kysytään luettelosta ihmisten käyttämien sovellusten ja taitojen uusia versioita",
           "publications": "Kysytään luettelosta, hyväksyttiinkö sille lähetetyt sovellukset ja taidot",
           "other": "Jotain muuta"
         }
@@ -4823,6 +4861,9 @@
       "intro": "Tämä sovellus pystyy:",
       "listLabel": "Käyttöoikeudet",
       "nothing": "Ei mitään omien työkalujensa lisäksi: ei verkkoa, ei tallennustilaa, ei salaisuuksia.",
+      "nothingNew": "Se ei pyydä enempää kuin mitä olet jo hyväksynyt.",
+      "changes": "Mikä muuttuu",
+      "renamed": "Sen julkaisija antoi sovellukselle uuden tunnisteen. Tietosi, avaimesi ja asetuksesi seuraavat mukana.",
       "always": "Työkalujesi säännöt kohdassa Oma Bragnan <arrow></arrow> Käyttöoikeudet ovat edelleen voimassa, ja voit poistaa sen milloin tahansa.",
       "install": "Asenna",
       "update": "Päivitä",
@@ -7932,9 +7973,6 @@
       "calendarFixed": "Tapahtuma pysyy siinä kalenterissa, johon se luotiin.",
       "allDay": "Koko päivä",
       "startDate": "Alkamispäivä",
-      "startTime": "Alkamisaika",
-      "endDate": "Päättymispäivä",
-      "endTime": "Päättymisaika",
       "lastDay": "Viimeinen päivä",
       "series": "Tämä tapahtuma toistuu: sen muuttaminen muuttaa jokaista toistumaa.",
       "seriesOutlook": "Tämä tapahtuma toistuu: Outlookissa vain tämä toistuma muuttuu.",
@@ -7953,7 +7991,9 @@
       "delete": "Poista",
       "deleteConfirm": "Poistetaanko tämä tapahtuma?",
       "deleteSeriesConfirm": "Poistetaanko tämä tapahtuma ja kaikki sen toistumakerrat?",
-      "create": "Luo"
+      "create": "Luo",
+      "starts": "Alkaa",
+      "ends": "Päättyy"
     },
     "openDayWith": "Näytä {day} ({count, plural, one {# merkintä} other {# merkintää}})"
   },
@@ -10777,6 +10817,7 @@
       "agent_research": "Syvätutkimus",
       "agent_run": "Pyyntö",
       "agent_import_digest": "Luetaan tuontia",
+      "apps_new_versions": "Etsitään sovellusten ja taitojen uusia versioita",
       "agent_import_run": "Tuodaan toisesta avustajasta",
       "apps_publications_check": "Kysytään luettelolta, mitä se päätti",
       "apps_python_runtime": "Valmistellaan Pythonia sovelluksille",

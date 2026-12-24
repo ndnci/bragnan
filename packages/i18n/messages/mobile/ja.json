@@ -298,7 +298,15 @@
     "complete": "{title} を完了にする",
     "reopen": "{title} を未完了に戻す",
     "showDone": "完了したタスクを表示",
-    "hideDone": "完了したタスクを非表示"
+    "hideDone": "完了したタスクを非表示",
+    "repeats": {
+      "daily": "毎日",
+      "weekdays": "月曜日から金曜日",
+      "weekly": "毎週",
+      "biweekly": "隔週",
+      "monthly": "毎月",
+      "yearly": "毎年"
+    }
   },
   "files": {
     "upload": "アップロード",

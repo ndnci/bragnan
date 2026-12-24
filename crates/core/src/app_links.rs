@@ -57,6 +57,11 @@ pub fn app(id: &str) -> Option<String> {
     valid_app_id(id).then(|| format!("/apps/{id}"))
 }
 
+/// A skill in the catalog, by its id there; None for anything else.
+pub fn catalog_skill(id: &str) -> Option<String> {
+    valid_app_id(id).then(|| format!("/skills/catalog/{id}"))
+}
+
 /// A draft of an app.
 pub fn app_draft(id: Uuid) -> String {
     format!("/apps/drafts/{id}")

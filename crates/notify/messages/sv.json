@@ -40,6 +40,8 @@
   "rejected_title": "{app} {version} publicerades inte",
   "catalog_accepted_body": "Den godkändes i katalogens granskning: användare kan nu installera den.",
   "catalog_refused_body": "Katalogens granskare säger: “{reason}” Rätta till det och skicka in det igen.",
+  "new_version_title": "{app} {version} är tillgänglig",
+  "new_version_body": "Öppna den för att läsa vad som har ändrats, uppdatera den sedan. Om den kan göra mer än tidigare, blir du tillfrågad först.",
   "unpublished_title": "{app} {version} togs bort från registret",
   "app_request_title": "{name} frågar efter {app}",
   "app_request_body": "Installera den från Appar: dess kort visar begäran.",

@@ -32691,6 +32691,13 @@
             ],
             "description": "Where the caller's last publication of this app stands: `pending`, `accepted`, `refused`."
           },
+          "replaced_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The identifier the app has from that version on, when its publisher changed it: once updated, the\napp is there, with its data, its secrets and its settings."
+          },
           "requested": {
             "type": "boolean",
             "description": "The caller asked the administrators for it."
@@ -52855,6 +52862,18 @@
           }
         }
       },
+      "TaskRepeat": {
+        "type": "string",
+        "description": "How often a task comes back.",
+        "enum": [
+          "daily",
+          "weekdays",
+          "weekly",
+          "biweekly",
+          "monthly",
+          "yearly"
+        ]
+      },
       "TaskRequest": {
         "type": "object",
         "properties": {
@@ -52936,6 +52955,17 @@
               "null"
             ],
             "format": "int32"
+          },
+          "repeat": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TaskRepeat",
+                "description": "Marked done, the task comes back this often; `null` for no more. Needs a due date, and a subtask\ncomes back with its task."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "status": {
             "oneOf": [
@@ -53098,6 +53128,17 @@
           "progress": {
             "type": "integer",
             "format": "int32"
+          },
+          "repeat": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TaskRepeat",
+                "description": "Marked done, it comes back this often."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "status": {
             "$ref": "#/components/schemas/Status"

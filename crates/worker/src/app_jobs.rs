@@ -90,3 +90,37 @@ impl Handler for Publications {
         })
     }
 }
+
+pub const NEW_VERSIONS_KIND: &str = "apps.new_versions";
+
+/// Twice a day, who has an app or a skill with a new version is told, once for each version (ADR-0065).
+pub struct NewVersions {
+    pub catalog: Option<RegistrySource>,
+    pub production: bool,
+}
+
+impl NewVersions {
+    pub fn from_config(cfg: &Config) -> Self {
+        Self {
+            catalog: cfg.apps.catalog.clone(),
+            production: cfg.mode == Mode::Production,
+        }
+    }
+}
+
+impl Handler for NewVersions {
+    fn kind(&self) -> &'static str {
+        NEW_VERSIONS_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let (catalog, production) = (self.catalog.clone(), self.production);
+        Box::pin(async move {
+            let catalog = catalog.as_ref().map(|source| Catalog { source, production });
+            market::tell_new_versions(ctx.db(), catalog)
+                .await
+                .map(|_| ())
+                .map_err(|e| JobError::Retryable(e.to_string()))
+        })
+    }
+}

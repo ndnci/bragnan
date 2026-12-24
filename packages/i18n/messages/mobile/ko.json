@@ -298,7 +298,15 @@
     "complete": "{title}을(를) 완료로 표시",
     "reopen": "{title}을(를) 미완료로 표시",
     "showDone": "완료된 작업 보기",
-    "hideDone": "완료된 작업 숨기기"
+    "hideDone": "완료된 작업 숨기기",
+    "repeats": {
+      "daily": "매일",
+      "weekdays": "월요일부터 금요일까지",
+      "weekly": "매주",
+      "biweekly": "격주",
+      "monthly": "매달",
+      "yearly": "매년"
+    }
   },
   "files": {
     "upload": "업로드",

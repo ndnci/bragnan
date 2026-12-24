@@ -155,8 +155,8 @@ You can ask your assistant for an app instead (design:
 [ADR-0046](../architecture/adr/0046-javascript-apps.md)):
 
 1. It writes a draft: the manifest, the tools in [JavaScript](javascript.md), their tests in
-   `tests.json`, an optional interface and `preview.json`, sample tool outputs for the
-   screenshots.
+   `tests.json`, an optional interface and `preview.json`: sample tool outputs for the
+   screenshots or, for an app without an interface, an answer that uses it.
 2. It builds the draft in seconds: it checks the script, runs the tests on an empty database
    with no network, then takes screenshots of the interface when the sandbox has a browser and
    runs the registry's checks. It reads the report and fixes the draft until everything passes.

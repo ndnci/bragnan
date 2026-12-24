@@ -11,7 +11,9 @@ use std::time::Duration;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_apps::{
+    answer_picture,
     drafts::{self, BuildReport, Draft, Screen, ScriptTest},
+    manifest::Manifest,
     package::Package,
     publish::{self, Check, CheckStatus},
     runtime::{CallError, HttpRequest, HttpResponse, LoadedApp, Runtime, Services},
@@ -225,24 +227,22 @@ async fn run(
     }
 
     let mut shots = Vec::new();
-    if let Some(ui) = &m.ui {
-        if screens.is_empty() {
-            notes.push("No preview.json, so no screenshots: registries ask for at least one.".to_string());
-        } else if let Some(sandbox) = b
-            .sandbox
-            .as_ref()
-            .filter(|_| health.as_ref().is_some_and(|h| h.browser))
-        {
-            match capture(sandbox, d, &m.id, &ui.entry, &screens, cancel).await {
-                Ok(s) => shots = s,
-                Err(e) => notes.push(format!("No screenshots: {e}")),
-            }
-        } else {
-            notes.push(
-                "No screenshots: they need the sandbox's browser, which is off or still being downloaded."
-                    .into(),
-            );
+    // An app without an interface is seen through an answer that uses it.
+    if screens.is_empty() {
+        notes.push("No preview.json, so no screenshots: registries ask for at least one (an app without an interface shows an \"answer\").".to_string());
+    } else if let Some(sandbox) = b
+        .sandbox
+        .as_ref()
+        .filter(|_| health.as_ref().is_some_and(|h| h.browser))
+    {
+        match capture(sandbox, d, &m, &screens, cancel).await {
+            Ok(s) => shots = s,
+            Err(e) => notes.push(format!("No screenshots: {e}")),
         }
+    } else {
+        notes.push(
+            "No screenshots: they need the sandbox's browser, which is off or still being downloaded.".into(),
+        );
     }
 
     let (bytes, pkg) = match drafts::assemble(d, module.as_deref(), &shots) {
@@ -413,8 +413,7 @@ async fn run_script_tests(
 async fn capture(
     sandbox: &SandboxClient,
     d: &Draft,
-    app_id: &str,
-    entry: &str,
+    m: &Manifest,
     screens: &[Screen],
     cancel: &CancellationToken,
 ) -> Result<Vec<(String, Vec<u8>)>, String> {
@@ -433,10 +432,20 @@ async fn capture(
     let mut out = Vec::new();
     let mut result = Ok(());
     for s in screens {
+        let mut files = files.clone();
+        let entry = match (&s.answer, &m.ui) {
+            (Some(a), _) => {
+                let page = answer_picture::page(m, a, &s.theme, &s.locale);
+                files.insert(answer_picture::PAGE.into(), json!(STANDARD.encode(page)));
+                answer_picture::PAGE
+            }
+            (None, Some(ui)) => ui.entry.as_str(),
+            (None, None) => continue,
+        };
         let params = json!({
             "files": files,
             "entry": entry,
-            "app_id": app_id,
+            "app_id": m.id,
             "calls": s.calls,
             "theme": s.theme,
             "locale": s.locale,

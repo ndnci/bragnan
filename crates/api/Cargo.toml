@@ -74,6 +74,7 @@ dotenvy.workspace = true
 anyhow.workspace = true
 
 [dev-dependencies]
+rusqlite.workspace = true
 bragnan-channels = { workspace = true, features = ["testing"] }
 jsonschema.workspace = true
 sha2.workspace = true

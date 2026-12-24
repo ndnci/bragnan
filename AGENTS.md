@@ -119,6 +119,10 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
    server, the agent's tools and the catalog refuse anything else (`bragnan_core::reference`).
    Typing stays only for what is people's own words, or where a service gives no list of its
    values (`creatable`).
+   **Dates and times** are picked in `DateField`, `DateTimeField` or `TimeField`
+   (`apps/web/src/components/DateField.tsx`), never in a field of the browser: a date and its time are
+   one field (`apps/web/src/lib/dateWords.test.ts` checks).
+   What a list lacks is made from the list itself (`actions`), not from another screen.
 10. **Tools**: what people read of an agent tool is in the catalogs: its name (`tools.names`), one
     sentence saying what it does, for lists (`tools.about`), and everything they need to decide what
     it may do, for Permissions (`tools.details`): its limits, what asks them first, what is for good,

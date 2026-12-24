@@ -60,6 +60,36 @@ async function pick(field: Locator, text: string) {
   await page.getByRole("option").filter({ hasText: text }).first().click();
 }
 
+/** Chooses a date (`YYYY-MM-DD`) in our calendar, and its time when there is one, on 24 hours. */
+async function pickDate(field: Locator, date: string, time?: string) {
+  await field.click();
+  const calendar = page
+    .getByRole("dialog")
+    .filter({ has: page.getByRole("button", { name: "Choose a month" }) })
+    .last();
+  const year = Number(date.slice(0, 4));
+  const named = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("en", { ...options, timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+  await calendar.getByRole("button", { name: "Choose a month" }).click();
+  await page.getByRole("button", { name: "Choose a year" }).click();
+  for (let decade = Math.floor(new Date().getFullYear() / 10); decade < Math.floor(year / 10); decade++)
+    await page.getByRole("button", { name: "Later years" }).click();
+  await page.getByRole("button", { name: String(year), exact: true }).click();
+  await page.getByRole("button", { name: named({ month: "short" }), exact: true }).click();
+  await page.getByRole("button", { name: named({ dateStyle: "full" }), exact: true }).click();
+  if (time) await typeTime(calendar, time);
+  if (await page.getByRole("button", { name: "Done", exact: true }).isVisible())
+    await page.getByRole("button", { name: "Done", exact: true }).click();
+}
+
+/** Types a time given on 24 hours, in a field that has English's twelve. */
+async function typeTime(field: Locator, time: string) {
+  const [hours, minutes] = time.split(":").map(Number) as [number, number];
+  await field.getByRole("spinbutton", { name: "hour" }).fill(String(hours % 12 || 12));
+  await field.getByRole("spinbutton", { name: "minute" }).fill(String(minutes));
+  await field.locator("[data-am-pm]").press(hours < 12 ? "a" : "p");
+}
+
 /** What a request that changes something carries, as the app sends it. */
 async function csrfToken(): Promise<string> {
   return (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
@@ -587,6 +617,8 @@ test("answers: quantities of cards change the total and the page, and nothing mo
   // An address nobody gave the assistant is never fetched: a letter keeps the place of the picture.
   // It is asked for once in view only.
   const picture = reply.locator(".view-card-picture").first();
+  // Pointed at, as by a person: until then the answer that just ended is brought back to its last words.
+  await reply.hover();
   await picture.scrollIntoViewIfNeeded();
   await expect(picture).toHaveText("M");
   // From the corner of the answer: a click may scroll. The total stays in view then, on purpose: it is
@@ -1620,7 +1652,9 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   const editor = dialog.getByRole("region", { name: "Book the train" });
   await editor.getByLabel("Priority").click();
   await page.getByRole("option", { name: "High" }).click();
-  await editor.getByLabel("Due date").fill("2031-03-12");
+  await pickDate(editor.getByLabel("Due", { exact: true }), "2031-03-12");
+  await editor.getByLabel("Repeats").click();
+  await page.getByRole("option", { name: "Every month" }).click();
   // A subtask being typed survives saving the task.
   const subtask = editor.getByRole("textbox", { name: "Add a subtask" });
   await subtask.fill("Compare prices");
@@ -1631,12 +1665,13 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await reloaded;
   await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Due");
   await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("High");
+  await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Every month");
   await expect(subtask).toHaveValue("Compare prices");
   await editor.getByRole("button", { name: "Add", exact: true }).first().click();
   await expect(editor).toContainText("Compare prices");
   await editor.getByRole("button", { name: "Add a reminder" }).click();
   const reminder = page.getByRole("form", { name: "Add a reminder" });
-  await reminder.getByLabel("Remind me at").fill("2031-03-10T09:00");
+  await pickDate(reminder.getByLabel("Remind me at"), "2031-03-10", "09:00");
   await reminder.getByRole("button", { name: "Add", exact: true }).click();
   await expect(editor.getByRole("button", { name: "Remove the reminder" })).toBeVisible();
   await page.mouse.move(0, 0);
@@ -1663,7 +1698,7 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await dialog.getByText("List", { exact: true }).click();
   await dialog.getByRole("button", { name: /^Pay the rent/ }).click();
   const rent = dialog.getByRole("region", { name: "Pay the rent" });
-  await rent.getByLabel("Due date").fill(mid);
+  await pickDate(rent.getByLabel("Due", { exact: true }), mid);
   await rent.getByRole("button", { name: "Save", exact: true }).click();
   await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Due");
   await rent.getByRole("button", { name: "Close" }).click();
@@ -1684,8 +1719,9 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await dialog.getByText("List", { exact: true }).click();
 
   // Lists and labels.
-  await dialog.getByRole("button", { name: "Lists and labels" }).click();
-  const manager = dialog.getByRole("region", { name: "Lists, projects and labels" });
+  await dialog.getByLabel("Show", { exact: true }).click();
+  await page.getByRole("option", { name: "Manage lists and labels" }).click();
+  const manager = page.getByRole("dialog", { name: "Lists, projects and labels" });
   await manager.getByRole("button", { name: "New list" }).click();
   const newList = page.getByRole("form", { name: "New list" });
   await newList.getByRole("textbox", { name: "Name" }).fill("Trip");
@@ -1699,6 +1735,19 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   // While the form fades out, Escape would still be for it.
   await expect(newLabel).toHaveCount(0);
   await page.screenshot({ path: "e2e/.results/tasks-lists.png" });
+  await page.keyboard.press("Escape");
+  await expect(manager).toHaveCount(0);
+  // One more is made from the task it is for, with the name searched in the list.
+  await dialog.getByRole("button", { name: /^Pay the rent/ }).click();
+  await rent.getByLabel("Labels").press("ArrowDown");
+  await page.getByRole("option", { name: "New label…" }).click();
+  const fromTask = page.getByRole("form", { name: "New label" });
+  await fromTask.getByRole("textbox", { name: "Label" }).fill("Home");
+  await fromTask.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(fromTask).toHaveCount(0);
+  await rent.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Home");
+  await rent.getByRole("button", { name: "Close" }).click();
   await page.keyboard.press("Escape");
   // Closing Tasks comes back to the details of the request it was opened from.
   await expect(page.getByRole("dialog", { name: "This request" })).toBeVisible();
@@ -1739,7 +1788,7 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
   await channels.getByRole("switch", { name: "Assigned to you · Push" }).click({ force: true });
   const quiet = dialog.getByRole("region", { name: "Quiet hours" });
   await quiet.getByRole("switch", { name: "Use quiet hours" }).click({ force: true });
-  await quiet.getByLabel("From", { exact: true }).fill("21:30");
+  await typeTime(quiet.getByRole("group", { name: "From" }), "21:30");
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
 
@@ -1811,7 +1860,10 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
     .click();
   await expect(dialog.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
   // The saved settings are still there.
-  await expect(dialog.getByLabel("From", { exact: true })).toHaveValue("21:30");
+  const from = dialog.getByRole("group", { name: "From" });
+  await expect(from.getByRole("spinbutton", { name: "hour" })).toHaveValue("09");
+  await expect(from.getByRole("spinbutton", { name: "minute" })).toHaveValue("30");
+  await expect(from.locator("[data-am-pm]")).toHaveValue("PM");
 
   // The next stories run without email.
   await emailSwitch.dispatchEvent("click");
@@ -4244,7 +4296,7 @@ test("apps: add a package, review its permissions, install it and use its interf
   );
   await review.getByRole("button", { name: "Install", exact: true }).click();
   await expect(review).toHaveCount(0);
-  await expect(page.getByText("Habits 1.0.0 is installed.")).toBeVisible();
+  await expect(page.getByText("Habits 1.1.0 is installed.")).toBeVisible();
 
   // The interface runs sandboxed and reaches its tools only through the bridge.
   await about.getByRole("button", { name: "Open" }).click();
@@ -4286,7 +4338,7 @@ test("apps: add a package, review its permissions, install it and use its interf
 
 test("apps catalog: an update from the catalog, its notes, and who may install", async () => {
   test.skip(!process.env.REGISTRY_PACKAGE, "example apps were not built (no wasm32 toolchain)");
-  // The local test catalog (scripts/e2e.sh) has Habits 1.1.0: the installed 1.0.0 offers it.
+  // The local test catalog (scripts/e2e.sh) has Habits 1.2.0: the installed 1.1.0 offers it.
   await openMenuItem("Apps");
   const dialog = page.getByRole("dialog");
   await dialog
@@ -4294,16 +4346,16 @@ test("apps catalog: an update from the catalog, its notes, and who may install",
     .filter({ hasText: /^Updates$/ })
     .click();
   const cards = dialog.getByRole("list", { name: "Apps" });
-  await expect(cards.getByText("Update 1.1.0")).toBeVisible();
+  await expect(cards.getByText("Update 1.2.0")).toBeVisible();
   await cards.getByRole("button", { name: "About Habits" }).click();
   const about = page.getByRole("dialog", { name: "Habits", exact: true });
   await about.getByRole("tab", { name: "Versions" }).click();
-  await expect(about.getByRole("list", { name: "Versions", exact: true })).toContainText("1.1.0");
+  await expect(about.getByRole("list", { name: "Versions", exact: true })).toContainText("1.2.0");
   await about.getByRole("button", { name: "Update · Habits" }).click();
-  const review = page.getByRole("dialog", { name: "Update Habits to 1.1.0" });
+  const review = page.getByRole("dialog", { name: "Update Habits to 1.2.0" });
   await review.getByRole("button", { name: "Update", exact: true }).click();
   await expect(review).toHaveCount(0);
-  await expect(page.getByText("Habits is now at version 1.1.0.")).toBeVisible();
+  await expect(page.getByText("Habits is now at version 1.2.0.")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog.getByText("Your apps are up to date.")).toBeVisible();
   await dialog.locator("label").filter({ hasText: /^All$/ }).click();
@@ -5768,6 +5820,7 @@ test("settings: sections, theme and language", async () => {
     "Security",
     "Devices",
     "People",
+    "Support",
     "Assistant",
     "Models",
     "Voice",
