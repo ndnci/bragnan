@@ -30,6 +30,8 @@ interface Web {
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
   settings: { tabs: { permissions: string; notifications: string } };
+  agentImports: Texts &
+    Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
     tour: Record<"sphere" | "inbox" | "composer", { title: string; body: string }>;
   };
@@ -99,6 +101,25 @@ function shared() {
           voice: {
             ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
             ...only(web.voice.modes, "localHint providerHint providerMissing"),
+          },
+          imports: {
+            ...only(
+              web.agentImports,
+              "title intro sources choose uploading reading history platforms providers status cards check",
+            ),
+            preview: only(
+              web.agentImports.preview,
+              "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel",
+            ),
+            report: only(web.agentImports.report, "title failed paused byHand left"),
+            digest: only(
+              web.agentImports.digest,
+              "choose chooseIntro documents files conversations none recent all nothing estimate title progress count status",
+            ),
+            steps: only(
+              web.agentImports.steps,
+              "title titleFailed names checkHint nothing of stoppedHere closable failed progress",
+            ),
           },
           guide: {
             next,

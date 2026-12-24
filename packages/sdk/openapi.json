@@ -12132,6 +12132,60 @@
         }
       }
     },
+    "/api/v1/files/{id}/picture": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "A small copy of a picture (PNG, JPEG or WebP), for a message or a gallery: decoded within limits and\nencoded again, so that nothing else the file holds comes with it. 404 for anything else.",
+        "operationId": "getFilePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/{id}/restore": {
       "post": {
         "tags": [
@@ -13225,7 +13279,7 @@
         "tags": [
           "imports"
         ],
-        "summary": "Uploads an archive (zip or tar.gz, as the raw body, at most `BRAGNAN_MAX_UPLOAD_MB`) and\nreturns its preview. Nothing is imported yet; the archive is unpacked and deleted.",
+        "summary": "Uploads an archive (zip or tar.gz, as the raw body, at most 8 GB, or `BRAGNAN_MAX_UPLOAD_MB` when it is\nmore) and returns its preview. Nothing is imported yet; the archive is kept, encrypted.",
         "operationId": "createAgentImport",
         "parameters": [
           {
@@ -13276,6 +13330,134 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/conversations": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "The conversations that came from other assistants, the latest first.",
+        "operationId": "listImportedConversations",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Words of the title or of a message.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "by_itself",
+            "in": "query",
+            "description": "What the other assistant ran by itself, instead of the conversations.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "beside",
+            "in": "query",
+            "description": "What goes with this conversation: other ways it took, work of helpers.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "The page after this conversation.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportedConversations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/conversations/{id}/messages": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "The messages of an imported conversation, the first ones first, with what the other assistant did.",
+        "operationId": "listImportedMessages",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "The page after this message.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportedMessages"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13617,6 +13799,107 @@
         }
       }
     },
+    "/api/v1/imports/{id}/archive": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "The archive an import came from, as it was sent. It is kept encrypted until its owner deletes it.",
+        "operationId": "getAgentImportArchive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Deletes the archive an import came from. What it brought stays.",
+        "operationId": "deleteAgentImportArchive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/imports/{id}/digest/cancel": {
       "post": {
         "tags": [
@@ -13769,7 +14052,7 @@
         "tags": [
           "imports"
         ],
-        "summary": "Imports a previewed archive, then deletes its files and starts reading what was chosen.",
+        "summary": "Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
         "operationId": "runAgentImport",
         "parameters": [
           {
@@ -18638,6 +18921,45 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MarkedRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/seen": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "The caller opened something: what they were told about it is read, unless it waits for a decision or\nthey turned this off.",
+        "operationId": "seenElsewhere",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Seen"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeenResult"
                 }
               }
             }
@@ -29306,10 +29628,30 @@
           "platform",
           "status",
           "preview",
+          "steps",
           "digest",
           "created_at"
         ],
         "properties": {
+          "archive_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The archive as it came, kept encrypted: its size."
+          },
+          "asked": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportAsked",
+                "description": "What was asked of it, once started: to ask the same again when it stopped."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -29365,6 +29707,88 @@
           "status": {
             "type": "string",
             "description": "`previewed`, `running`, `done`, `failed` or `cancelled`."
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportStep"
+            },
+            "description": "Where it is, once started."
+          }
+        }
+      },
+      "AgentImportAsked": {
+        "type": "object",
+        "description": "What was asked of an import: which secrets, what to leave aside, and what to read afterwards.",
+        "properties": {
+          "digest": {
+            "$ref": "#/components/schemas/AgentImportDigestChoice",
+            "default": {
+              "conversations": 0,
+              "documents": false,
+              "files": false
+            }
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportChoice"
+            },
+            "default": []
+          },
+          "skip": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportPart"
+            },
+            "description": "What stays in the archive.",
+            "default": []
+          }
+        }
+      },
+      "AgentImportAutomation": {
+        "type": "object",
+        "description": "Something the other agent ran by itself. It arrives paused.",
+        "required": [
+          "name",
+          "rhythm",
+          "was_on",
+          "by_hand"
+        ],
+        "properties": {
+          "by_hand": {
+            "type": "boolean",
+            "description": "Its rhythm is not kept here: it is started by hand."
+          },
+          "name": {
+            "type": "string"
+          },
+          "rhythm": {
+            "type": "string",
+            "description": "Its rhythm, in the other agent's words."
+          },
+          "was_on": {
+            "type": "boolean",
+            "description": "It was running there."
+          }
+        }
+      },
+      "AgentImportCheck": {
+        "type": "object",
+        "required": [
+          "whole",
+          "lines"
+        ],
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportCounted"
+            }
+          },
+          "whole": {
+            "type": "boolean",
+            "description": "Nothing is missing."
           }
         }
       },
@@ -29407,22 +29831,56 @@
       },
       "AgentImportConversations": {
         "type": "object",
-        "required": [
-          "path",
-          "conversations",
-          "messages"
-        ],
         "properties": {
+          "aside": {
+            "$ref": "#/components/schemas/ImportedAside",
+            "description": "What is seen and not shown among the messages, and why.",
+            "default": {
+              "copies": 0,
+              "internal": 0,
+              "masked": 0,
+              "missing": 0,
+              "undone": 0
+            }
+          },
+          "automations": {
+            "type": "integer",
+            "description": "What it ran by itself.",
+            "default": 0,
+            "minimum": 0
+          },
+          "branches": {
+            "type": "integer",
+            "description": "Those that went another way from a point of another one.",
+            "default": 0,
+            "minimum": 0
+          },
           "conversations": {
             "type": "integer",
+            "description": "Conversations with the person.",
+            "default": 0,
+            "minimum": 0
+          },
+          "helpers": {
+            "type": "integer",
+            "description": "Work the other agent gave to helpers of its own.",
+            "default": 0,
             "minimum": 0
           },
           "messages": {
             "type": "integer",
+            "default": 0,
             "minimum": 0
           },
           "path": {
-            "type": "string"
+            "type": "string",
+            "default": ""
+          },
+          "records": {
+            "type": "integer",
+            "description": "The records of the other agent they are put together from: a long conversation is several.",
+            "default": 0,
+            "minimum": 0
           }
         }
       },
@@ -29449,6 +29907,31 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          }
+        }
+      },
+      "AgentImportCounted": {
+        "type": "object",
+        "description": "One kind of thing, counted at both ends.",
+        "required": [
+          "what",
+          "expected",
+          "there"
+        ],
+        "properties": {
+          "expected": {
+            "type": "integer",
+            "description": "In the archive.",
+            "minimum": 0
+          },
+          "there": {
+            "type": "integer",
+            "description": "In Bragnan.",
+            "minimum": 0
+          },
+          "what": {
+            "type": "string",
+            "description": "`conversations`, `messages`, `files`, `tasks` or `automations`."
           }
         }
       },
@@ -29749,6 +30232,23 @@
           }
         }
       },
+      "AgentImportLeftOut": {
+        "type": "object",
+        "description": "What the person chose not to import, and how many there are in the archive.",
+        "required": [
+          "part",
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "part": {
+            "$ref": "#/components/schemas/AgentImportPart"
+          }
+        }
+      },
       "AgentImportNote": {
         "type": "object",
         "description": "A file (or part of one) that is not imported, and why.",
@@ -29762,9 +30262,21 @@
           },
           "reason": {
             "type": "string",
-            "description": "`holds_secret`, `subscription_login`, `login_state`, `database`, `session_database`,\n`derived_index`, `too_large`, `too_many_files`, `unreadable`, `skill_invalid`, …."
+            "description": "`holds_secret`, `subscription_login`, `login_state`, `database`, `damaged`, `derived_index`,\n`installed`, `git_history`, `older_copies`, `logs`, `link`, `too_large`, `too_many_files`,\n`unreadable`, `program`, …."
           }
         }
+      },
+      "AgentImportPart": {
+        "type": "string",
+        "description": "A kind of thing an import can leave aside when it is asked to: it stays in the archive. Secrets are ticked\none by one instead ([`Choice`]).",
+        "enum": [
+          "memory",
+          "skills",
+          "files",
+          "conversations",
+          "automations",
+          "tasks"
+        ]
       },
       "AgentImportPreview": {
         "type": "object",
@@ -29774,6 +30286,8 @@
           "memory",
           "skills",
           "conversations",
+          "automations",
+          "projects",
           "secrets",
           "logins",
           "files",
@@ -29783,6 +30297,12 @@
           "digest"
         ],
         "properties": {
+          "automations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportAutomation"
+            }
+          },
           "conversations": {
             "type": "array",
             "items": {
@@ -29836,6 +30356,12 @@
           "platform": {
             "$ref": "#/components/schemas/Platform"
           },
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportProject"
+            }
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -29874,6 +30400,22 @@
           "output_per_mtok": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "AgentImportProject": {
+        "type": "object",
+        "required": [
+          "name",
+          "tasks"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "tasks": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       },
@@ -29976,20 +30518,65 @@
           "skills",
           "conversations",
           "conversation_duplicates",
+          "background",
           "messages",
+          "aside",
+          "automations",
+          "automations_by_hand",
+          "automations_known",
+          "projects",
+          "tasks",
+          "tasks_known",
           "secrets",
           "files_copied",
           "files_bytes",
           "logins",
-          "not_imported"
+          "not_imported",
+          "left_out"
         ],
         "properties": {
+          "aside": {
+            "$ref": "#/components/schemas/ImportedAside",
+            "description": "What was seen in them and is not among their messages, and why."
+          },
+          "automations": {
+            "type": "integer",
+            "description": "What it ran by itself, paused here.",
+            "minimum": 0
+          },
+          "automations_by_hand": {
+            "type": "integer",
+            "description": "Those whose rhythm is not kept here: they are started by hand.",
+            "minimum": 0
+          },
+          "automations_known": {
+            "type": "integer",
+            "description": "Those an earlier import made.",
+            "minimum": 0
+          },
+          "background": {
+            "type": "integer",
+            "description": "Work of helpers and automations, kept with the conversations.",
+            "minimum": 0
+          },
+          "check": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportCheck",
+                "description": "What is there once all is done, against what the archive holds."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "conversation_duplicates": {
             "type": "integer",
             "minimum": 0
           },
           "conversations": {
             "type": "integer",
+            "description": "Conversations with the person, those that went another way included.",
             "minimum": 0
           },
           "documents": {
@@ -30031,6 +30618,13 @@
             "description": "Instructions files that became memory documents.",
             "minimum": 0
           },
+          "left_out": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportLeftOut"
+            },
+            "description": "What was left aside because the person asked for it: it can still be imported from the archive."
+          },
           "logins": {
             "type": "array",
             "items": {
@@ -30052,6 +30646,10 @@
               "$ref": "#/components/schemas/AgentImportNote"
             }
           },
+          "projects": {
+            "type": "integer",
+            "minimum": 0
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -30063,6 +30661,14 @@
             "items": {
               "$ref": "#/components/schemas/AgentImportSkillResult"
             }
+          },
+          "tasks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tasks_known": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       },
@@ -30206,6 +30812,35 @@
               "null"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "AgentImportStep": {
+        "type": "object",
+        "description": "One step of an import, as its window shows it.",
+        "required": [
+          "id",
+          "state",
+          "done",
+          "total"
+        ],
+        "properties": {
+          "done": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "id": {
+            "type": "string",
+            "description": "`memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`."
+          },
+          "state": {
+            "type": "string",
+            "description": "`waiting`, `running`, `done` or `failed`."
+          },
+          "total": {
+            "type": "integer",
+            "description": "How many there are to do, 0 when there is nothing.",
+            "minimum": 0
           }
         }
       },
@@ -39420,6 +40055,271 @@
           }
         }
       },
+      "ImportedAside": {
+        "type": "object",
+        "description": "What was seen in a conversation and is not among its messages, counted: nothing is left out\nwithout a word.",
+        "required": [
+          "copies",
+          "undone",
+          "internal",
+          "masked"
+        ],
+        "properties": {
+          "copies": {
+            "type": "integer",
+            "description": "Copies of a message already there (a long conversation continued in another record).",
+            "minimum": 0
+          },
+          "internal": {
+            "type": "integer",
+            "description": "Notes the other agent wrote for its model only: summaries, reminders, scaffolding.",
+            "minimum": 0
+          },
+          "masked": {
+            "type": "integer",
+            "description": "Lines hidden because they looked like a password or a key.",
+            "minimum": 0
+          },
+          "missing": {
+            "type": "integer",
+            "description": "Messages the other agent names, whose text is not in what was given.",
+            "minimum": 0
+          },
+          "undone": {
+            "type": "integer",
+            "description": "Messages the person had undone in the other agent, or answers another one took the place of.",
+            "minimum": 0
+          }
+        }
+      },
+      "ImportedAttachment": {
+        "type": "object",
+        "description": "A file or a picture of a message.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Its copy in Files, once imported."
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the other agent had it."
+          }
+        }
+      },
+      "ImportedConversation": {
+        "type": "object",
+        "required": [
+          "id",
+          "platform",
+          "kind",
+          "messages",
+          "beside",
+          "started_at",
+          "last_at"
+        ],
+        "properties": {
+          "beside": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Other ways it took and work of helpers, to open under it."
+          },
+          "channel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where it took place, as the other assistant names it (`telegram`, `cli`…)."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`chat`, `branch`, `helper` or `automation`."
+          },
+          "last_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "messages": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "platform": {
+            "type": "string",
+            "description": "The assistant it came from."
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ImportedConversations": {
+        "type": "object",
+        "required": [
+          "conversations",
+          "total",
+          "more"
+        ],
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportedConversation"
+            }
+          },
+          "more": {
+            "type": "boolean",
+            "description": "Ask again with `before` = the last one's id."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many there are in all, on every page."
+          }
+        }
+      },
+      "ImportedExtra": {
+        "type": "object",
+        "description": "What goes with a message besides its text.",
+        "properties": {
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportedAttachment"
+            }
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportedStep"
+            }
+          },
+          "thinking": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ImportedMessage": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "content",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "content": {
+            "type": "string",
+            "description": "Markdown, as it was written."
+          },
+          "extra": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImportedExtra",
+                "description": "The model, the reasoning, the tools used and the files shown."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role": {
+            "type": "string",
+            "description": "`user` or `agent`."
+          }
+        }
+      },
+      "ImportedMessages": {
+        "type": "object",
+        "required": [
+          "conversation",
+          "messages",
+          "more"
+        ],
+        "properties": {
+          "conversation": {
+            "$ref": "#/components/schemas/ImportedConversation"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportedMessage"
+            }
+          },
+          "more": {
+            "type": "boolean",
+            "description": "Ask again with `after` = the last one's id."
+          }
+        }
+      },
+      "ImportedStep": {
+        "type": "object",
+        "description": "One thing the other agent did on its way to an answer.",
+        "required": [
+          "tool"
+        ],
+        "properties": {
+          "cut": {
+            "type": "boolean",
+            "description": "The input or the result was longer than what is kept here."
+          },
+          "failed": {
+            "type": "boolean"
+          },
+          "input": {
+            "type": "string"
+          },
+          "output": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool": {
+            "type": "string",
+            "description": "The tool, as the other agent named it."
+          }
+        }
+      },
       "Inbox": {
         "type": "object",
         "required": [
@@ -44270,6 +45170,10 @@
           "email_enabled": {
             "type": "boolean"
           },
+          "follow": {
+            "type": "boolean",
+            "description": "What was decided or seen elsewhere is read by itself in the inbox (`crate::follow`)."
+          },
           "kinds": {
             "type": "object",
             "additionalProperties": {
@@ -48638,6 +49542,13 @@
               "$ref": "#/components/schemas/AgentImportChoice"
             },
             "description": "The secrets to import, by their id in the preview; the others are left out."
+          },
+          "skip": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportPart"
+            },
+            "description": "What stays in the archive, to import later or never. Everything comes by default."
           }
         }
       },
@@ -48718,6 +49629,16 @@
               "string",
               "null"
             ]
+          },
+          "files": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SentFileDto"
+            },
+            "description": "Those of them the person can still open, as they are shown with what was asked."
           },
           "finished_at": {
             "type": [
@@ -49399,6 +50320,40 @@
           "note"
         ]
       },
+      "Seen": {
+        "type": "object",
+        "description": "What was just opened, as the `subject` of a notification says it.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it names; none when there is only one (`health`)."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`task`, `automation`, `settings`…"
+          }
+        }
+      },
+      "SeenResult": {
+        "type": "object",
+        "required": [
+          "updated"
+        ],
+        "properties": {
+          "updated": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many notifications are read now.",
+            "minimum": 0
+          }
+        }
+      },
       "SendTeaching": {
         "type": "object",
         "description": "Where the examples go, asked by the person from the screen.",
@@ -49422,6 +50377,33 @@
           },
           "service": {
             "$ref": "#/components/schemas/TeachingServiceName"
+          }
+        }
+      },
+      "SentFileDto": {
+        "type": "object",
+        "description": "A file sent with a request.",
+        "required": [
+          "id",
+          "name",
+          "mime",
+          "size"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mime": {
+            "type": "string",
+            "description": "Read from its bytes: a picture (`image/…`) has a small copy at `/files/{id}/picture`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },

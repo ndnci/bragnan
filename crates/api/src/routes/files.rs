@@ -514,6 +514,48 @@ pub async fn content(
     Ok(serve(&state, d, q.download, &headers).await?)
 }
 
+/// The longest side of the small copy of a picture: sharp in a message, on a dense screen.
+const SMALL_SIDE: u32 = 640;
+/// Pictures decoded at the same time: a message holds up to ten.
+static DECODING: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(2);
+
+/// A small copy of a picture (PNG, JPEG or WebP), for a message or a gallery: decoded within limits and
+/// encoded again, so that nothing else the file holds comes with it. 404 for anything else.
+#[utoipa::path(get, operation_id = "getFilePicture", path = "/api/v1/files/{id}/picture", tag = "files",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, content_type = "image/jpeg", body = Vec<u8>), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn picture(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Response> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let d = files::download(&mut tx, id, None).await?;
+    tx.commit().await.map_err(db_err)?;
+    let small = matches!(d.mime.as_str(), "image/png" | "image/jpeg" | "image/webp")
+        && usize::try_from(d.size).is_ok_and(|size| size <= files::picture::MAX_UPLOAD_BYTES);
+    if !small {
+        return Err(Error::not_found().into());
+    }
+    let _permit = DECODING
+        .acquire()
+        .await
+        .map_err(|_| Error::new(ErrorKind::Unavailable, "Try again in a moment."))?;
+    let stream = files::open(&state.files, state.db.system(), &d).await?;
+    let raw = axum::body::to_bytes(Body::from_stream(stream), files::picture::MAX_UPLOAD_BYTES)
+        .await
+        .map_err(Error::internal)?;
+    let p = tokio::task::spawn_blocking(move || files::picture::fitted(&raw, SMALL_SIDE))
+        .await
+        .map_err(Error::internal)?
+        // Not a picture after all, or one too big to be decoded.
+        .map_err(|_| Error::not_found())?;
+    Ok(super::avatars::serve(bragnan_identity::avatar::StoredPicture {
+        content_type: p.content_type.to_owned(),
+        bytes: p.bytes,
+    })?)
+}
+
 async fn signer(state: &AppState) -> Result<&UrlSigner, Error> {
     state
         .url_signer

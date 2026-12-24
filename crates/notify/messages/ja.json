@@ -76,7 +76,7 @@
   "feature_note_admin": "{feature}: 承認すると、この Bragnan の全員に対して有効になります。管理画面のインスタンス設定でいつでも無効にできます。",
   "feature_note_member": "{feature}: 有効化できるのは管理者のみです。承認すると、上記の理由とともにリクエストが管理者に送信され、回答が通知されます。",
   "assistant_reason": "アシスタントの理由: 「{reason}」",
-  "instance_setting": "あなたのアシスタントは、このブラグナンの全員に対して、これを一度に変更します:",
+  "instance_setting": "あなたのアシスタントは、このBragnanの全員に対して、これを一度に変更します:",
   "page_click": "アシスタントが「{target}」をクリックしようとしています",
   "page_write": "アシスタントが「{target}」に「{value}」を書き込もうとしています",
   "page_write_send": "アシスタントが「{target}」に「{value}」を書き込み、フォームを送信しようとしています",

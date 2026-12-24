@@ -222,8 +222,35 @@ pub async fn enqueue(tx: &mut Tx, scope: Scope, import_id: Uuid, delay_secs: i64
     Ok(())
 }
 
+/// The conversation of a reading, out of the person's sight.
+async fn reading_talk(tx: &mut Tx, scope: Scope, platform: Platform) -> Result<Uuid, Error> {
+    let (agent_id, workspace_id): (Uuid, Uuid) =
+        sqlx::query_as("SELECT id, workspace_id FROM agents WHERE owner_user_id = $1")
+            .bind(scope.user_id)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?
+            .ok_or_else(|| invalid_state("Your agent has not been set up yet."))?;
+    let id = Uuid::now_v7();
+    sqlx::query(
+        "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, archived_at)
+         VALUES ($1, $2, $3, $4, $5, $6, now())",
+    )
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(workspace_id)
+    .bind(scope.user_id)
+    .bind(agent_id)
+    .bind(format!("Reading the {} import", platform.label()))
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(id)
+}
+
 /// After an import: records what to read, in order (instructions, memory, other documents, then
-/// the most recent conversations), and starts reading.
+/// the most recent conversations), and starts reading. When the rest of an archive comes later, it goes after
+/// what is read already.
 pub async fn start(
     tx: &mut Tx,
     scope: Scope,
@@ -243,6 +270,20 @@ pub async fn start(
         "document" => choice.files,
         _ => choice.conversations > 0,
     });
+    // Locked first: a reading that ends now sees what is added, or is over when it is read here.
+    let status = locked_status(tx, import_id).await?;
+    let (given, last, talk): (Vec<Uuid>, i32, Option<Uuid>) = sqlx::query_as(
+        "SELECT coalesce(array_agg(coalesce(p.source_id, p.conversation_id))
+                             FILTER (WHERE coalesce(p.source_id, p.conversation_id) IS NOT NULL), '{}'),
+                coalesce(max(p.position), -1),
+                (SELECT i.digest_conversation_id FROM agent_imports i WHERE i.id = $1)
+         FROM agent_import_pieces p WHERE p.import_id = $1",
+    )
+    .bind(import_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let again = !given.is_empty();
     let mut conversations: Vec<Piece> = pieces
         .iter()
         .filter(|p| p.kind == "conversation")
@@ -257,7 +298,15 @@ pub async fn start(
             .then_with(|| a.title.cmp(&b.title))
     });
     pieces.extend(conversations);
+    pieces.retain(|p| {
+        !p.source_id
+            .or(p.conversation_id)
+            .is_some_and(|id| given.contains(&id))
+    });
     let scope_json = serde_json::to_value(choice).map_err(Error::internal)?;
+    if pieces.is_empty() && again {
+        return Ok(());
+    }
     if pieces.is_empty() {
         sqlx::query("UPDATE agent_imports SET digest_status = 'none', digest_scope = $2 WHERE id = $1")
             .bind(import_id)
@@ -267,27 +316,10 @@ pub async fn start(
             .map_err(db_err)?;
         return Ok(());
     }
-    let (agent_id, workspace_id): (Uuid, Uuid) =
-        sqlx::query_as("SELECT id, workspace_id FROM agents WHERE owner_user_id = $1")
-            .bind(scope.user_id)
-            .fetch_optional(&mut **tx)
-            .await
-            .map_err(db_err)?
-            .ok_or_else(|| invalid_state("Your agent has not been set up yet."))?;
-    let conversation_id = Uuid::now_v7();
-    sqlx::query(
-        "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, archived_at)
-         VALUES ($1, $2, $3, $4, $5, $6, now())",
-    )
-    .bind(conversation_id)
-    .bind(scope.tenant_id)
-    .bind(workspace_id)
-    .bind(scope.user_id)
-    .bind(agent_id)
-    .bind(format!("Reading the {} import", platform.label()))
-    .execute(&mut **tx)
-    .await
-    .map_err(db_err)?;
+    let conversation_id = match talk {
+        Some(id) => id,
+        None => reading_talk(tx, scope, platform).await?,
+    };
     for (i, p) in pieces.iter().enumerate() {
         sqlx::query(
             "INSERT INTO agent_import_pieces (id, tenant_id, user_id, import_id, position, kind, title, source_id,
@@ -298,7 +330,7 @@ pub async fn start(
         .bind(scope.tenant_id)
         .bind(scope.user_id)
         .bind(import_id)
-        .bind(i as i32)
+        .bind(last + 1 + i as i32)
         .bind(p.kind)
         .bind(p.title.chars().take(300).collect::<String>())
         .bind(p.source_id)
@@ -307,6 +339,10 @@ pub async fn start(
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    }
+    // The reading that goes on, or that the person paused, finds them at its end.
+    if matches!(status.as_str(), "running" | "paused") {
+        return Ok(());
     }
     let private = bragnan_memory::store::private_mode(tx).await?;
     sqlx::query(
@@ -764,6 +800,19 @@ impl Digester {
 
     async fn finish(db: &Db, scope: Scope, import_id: Uuid) -> Result<(), Error> {
         let mut tx = db.scoped(scope).await?;
+        locked_status(&mut tx, import_id).await?;
+        let more: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM agent_import_pieces WHERE import_id = $1 AND status = 'pending')",
+        )
+        .bind(import_id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        if more {
+            // The rest of the archive came meanwhile.
+            enqueue(&mut tx, scope, import_id, 0).await?;
+            return tx.commit().await.map_err(db_err);
+        }
         let report = report(&mut tx, import_id).await?;
         let n = sqlx::query(
             "UPDATE agent_imports SET digest_status = 'done', digest_reason = NULL, digest_report = $2

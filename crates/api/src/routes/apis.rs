@@ -841,7 +841,7 @@ pub async fn approve(
         ..Update::default()
     };
     store::update(&mut tx, ctx.scope(), "user", id, change).await?;
-    bragnan_notify::settled(&mut tx, &store::told(id)).await?;
+    bragnan_notify::follow::settled(&mut tx, &store::told(id)).await?;
     record(&mut tx, &ctx, id, &prepared, in_use).await?;
     let c = store::get(&mut tx, id).await?;
     let out = dto(&mut tx, c).await?;
@@ -859,7 +859,7 @@ pub async fn decline(
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     store::decline(&mut tx, ctx.scope(), id).await?;
-    bragnan_notify::settled(&mut tx, &store::told(id)).await?;
+    bragnan_notify::follow::settled(&mut tx, &store::told(id)).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(StatusCode::NO_CONTENT)
 }
@@ -938,7 +938,7 @@ pub async fn delete(
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     store::delete(&mut tx, ctx.scope(), "user", id).await?;
-    bragnan_notify::settled(&mut tx, &store::told(id)).await?;
+    bragnan_notify::follow::settled(&mut tx, &store::told(id)).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(StatusCode::NO_CONTENT)
 }

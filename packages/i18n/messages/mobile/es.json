@@ -154,6 +154,9 @@
     "added": "Añadido",
     "removed": "Eliminado",
     "enlarge": "Ver más grande",
+    "previousPicture": "Imagen anterior",
+    "nextPicture": "Imagen siguiente",
+    "pictureAt": "{at} de {total}",
     "close": "Cerrar",
     "copyColor": "Copiar este color",
     "copied": "Copiado",
@@ -418,5 +421,9 @@
     "composer": "Pide lo que quieras aquí. El clip añade fotos y archivos, el micrófono escribe lo que dices, y con el + eliges la investigación profunda, el modelo o el presupuesto. Mientras trabaja, lo que hace aparece encima de la esfera.",
     "tabsTitle": "Y todo lo demás",
     "tabs": "Tu bandeja, tus tareas y tus archivos. El último icono abre la memoria y los ajustes, donde puedes mostrar los nombres de estos iconos."
+  },
+  "imports": {
+    "server": "Desde un servidor (SSH), en la aplicación web",
+    "notRead": "No se pudo leer este archivo: no parece la copia comprimida de un asistente."
   }
 }

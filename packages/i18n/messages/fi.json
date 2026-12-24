@@ -1349,7 +1349,7 @@
       "login_needed": "Tämä vaatii käyttäjätunnuksen ja salasanan: valitse kirjautuminen.",
       "token_url": "Anna osoite, joka antaa tunnuksia.",
       "not_the_login_site": "Käytä kirjautumisen omaa sivustoa (tai sen aliverkkotunnusta).",
-      "unsafe_archive": "Tätä arkistoa ei voida avata turvallisesti (linkit, sen ulkopuoliset polut tai vaurioitunut).",
+      "unsafe_archive": "Tätä arkistoa ei voi avata turvallisesti (polut sen ulkopuolella tai se on vaurioitunut).",
       "not_an_archive": "Valitse zip- tai tar.gz-arkisto.",
       "not_from_an_agent": "Tämä arkisto ei ole peräisin OpenClaw'sta, Hermes Agentista, Claude Codesta tai ChatGPT-viennistä.",
       "invalid_card_number": "Tämä ei ole kelvollinen korttinumero.",
@@ -1508,7 +1508,8 @@
       "model_gone": "Mallin tiedostoa ei enää ole Tiedostoissa: sitä ei voi enää käyttää. Sen raportti jää.",
       "no_known_column": "Tässä taulukossa ei ole yhtäkään saraketta, jonka malli tuntee.",
       "not_set_up": "Tätä palvelua ei ole määritetty tällä palvelimella.",
-      "too_few": "Niitä ei ole vielä tarpeeksi."
+      "too_few": "Niitä ei ole vielä tarpeeksi.",
+      "no_room": "Tällä palvelimella ei ole tilaa tälle arkistolle. Vapauta tilaa ja yritä uudelleen."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -1917,6 +1918,9 @@
     "added": "Lisätty",
     "removed": "Poistettu",
     "enlarge": "Katso isompana",
+    "previousPicture": "Edellinen kuva",
+    "nextPicture": "Seuraava kuva",
+    "pictureAt": "{at} / {total}",
     "close": "Sulje",
     "copyColor": "Kopioi tämä väri",
     "copied": "Kopioitu",
@@ -2732,6 +2736,11 @@
       "enable": "Lähetä päivittäinen kooste",
       "hour": "Aika",
       "needsEmail": "Kooste lähetetään sähköpostitse: ota sähköposti ensin käyttöön kohdasta Minne ilmoitukset menevät."
+    },
+    "follow": {
+      "title": "Saapuneet, jotka pysyvät mukana",
+      "intro": "Ilmoituksella ei ole enää mitään sanottavaa, kun olet vastannut siihen tai avannut sen sisällön sovelluksessa, päätteellä tai avustajasi kautta. Se, mikä vielä odottaa päätöstäsi, pysyy lukemattomana, kunnes päätät.",
+      "enable": "Merkitse ne automaattisesti luetuiksi"
     },
     "try": {
       "title": "Saapuvatko ne?",
@@ -7220,7 +7229,7 @@
   "agentImports": {
     "title": "Tuo toisesta avustajasta",
     "intro": "Tuo ohjeesi, muistisi, taitosi, keskustelusi ja avaimesi OpenClawista, Hermes Agentista, Claude Codesta tai ChatGPT:stä. Näet kaiken ennen kuin mitään tuodaan.",
-    "sources": "Lataa zip- tai tar.gz-tiedosto avustajan kansiosta (~/.openclaw, ~/.hermes tai ~/.claude) tai ChatGPT:n lähettämä data-export. Arkisto poistetaan tuonnin päätyttyä.",
+    "sources": "Pysäytä avustaja ja lähetä sitten zip- tai tar.gz-tiedosto sen kansiosta (~/.openclaw, ~/.hermes tai ~/.claude) tai ChatGPT:n sinulle lähettämä tietojen vienti. Tuomasi arkisto säilytetään salattuna, kunnes poistat sen: mitään ei voi kadota matkalla.",
     "choose": "Valitse arkisto",
     "uploading": "Ladataan arkistoa",
     "reading": "Luetaan arkistoa…",
@@ -7266,7 +7275,7 @@
     },
     "preview": {
       "title": "Ennen tuontia kohteesta {platform}",
-      "intro": "Mitään ei ole vielä tuotu. Tarkista, mikä menee minne, valitse salaisuudet, jotka haluat säilyttää, ja tuo sitten.",
+      "intro": "Mitään ei ole vielä tuotu. Tarkista, mitä menee minne, ja tuo sitten.",
       "instructions": "Ohjeet, luetaan kuinka työskennellä puolestasi",
       "memory": "Muisti",
       "skills": "Taidot, odottavat tarkistustasi",
@@ -7279,24 +7288,48 @@
       "logins": "Kirjautumiset, jotka jäävät taakse",
       "loginsIntro": "Toisen tuotteen tilaukseen liittyviä kirjautumisia ei koskaan tuoda. Kirjaudu uudelleen siihen palveluun, jossa tarvitset sitä.",
       "files": "Kopioitu kohteeseen Tiedostot, Tuonnit, {platform}",
-      "filesSize": "{count, plural, one {# tiedosto} other {# tiedostoa}}, {size}",
       "filesMore": "ja {count} lisää",
       "notImported": "Ei tuotu",
-      "empty": "Ei muuta tiedostoa.",
       "run": "Tuo",
-      "cancel": "Peruuta"
+      "cancel": "Peruuta",
+      "conversationsIntro": "Jokainen keskustelu tulee kokonaisena, järjestyksessään, muotoiluineen, koodeineen, vaiheineen ja tiedostoineen. Toisen avustajan katkaisemat pitkän keskustelun osat yhdistetään takaisin.",
+      "joined": "{count, plural, one {koottu # osasta} other {koottu # osasta}}",
+      "helpers": "{count, plural, one {# apulaisen keskustelu, oman keskustelunsa sisällä} other {# apulaisten keskustelua, omien keskustelujensa sisällä}}",
+      "itself": "{count, plural, one {# automaation aloittama} other {# automaatioiden aloittamaa}}",
+      "people": "Heitä ei voi laskea ennen kuin keskustelut ja muistiinpanot on luettu. Kun alla oleva lukeminen on päällä, Bragnan lisää löytämänsä ihmiset kohtaan Muisti, Ihmiset.",
+      "automationsIntro": "Ne saapuvat keskeytettyinä, jotta mitään ei suoriteta kahdesti. Ota kukin käyttöön, kun toinen avustaja ei enää suorita sitä.",
+      "byHand": "sen aikataululle ei ole vastinetta täällä: käynnistät sen itse",
+      "tasks": "{count, plural, one {# tehtävä} other {# tehtävää}}",
+      "vault": "Löydetyt salasanat ja avaimet on listattu alla: valitse ne, jotka haluat säilyttää.",
+      "behindIntro": "Nämä osat eivät ole hyödyllisiä toisen avustajan ulkopuolella, tai niitä ei voitu lukea. Ne pysyvät alkuperäisessä arkistossa, jonka Bragnan säilyttää.",
+      "allSecrets": "Säilytä ne kaikki",
+      "kept": "Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen.",
+      "choose": "Poista valinta niistä, joita et halua: ne jäävät alkuperäiseen arkistoon, ja voit tuoda ne myöhemmin.",
+      "all": "Valitse kaikki",
+      "none": "Poista kaikki valinnat",
+      "nothing": "Mitään ei ole valittu."
     },
     "report": {
       "title": "Tuotu kohteesta {platform}",
-      "failed": "Tuonti keskeytyi ennen loppua. Lataa arkisto uudelleen yrittääksesi uudelleen.",
-      "instructions": "{count, plural, one {# ohjetiedosto} other {# ohjetiedostoa}} muistiasiakirjoissasi",
-      "memory": "{count, plural, one {# muistitiedosto} other {# muistitiedostoa}} muistiasiakirjoissasi",
-      "skills": "{count, plural, one {# taito} other {# taitoa}} odottamassa tarkistustasi",
-      "conversations": "{count, plural, one {# keskustelu} other {# keskustelua}} ({messages, plural, one {# viesti} other {# viestiä}})",
-      "files": "{count, plural, one {# tiedosto} other {# tiedostoa}} kopioitu kohteeseen Tiedostot, Tuonnit, {platform}",
+      "failed": "Tuonti pysähtyi ennen loppua, eikä sen arkisto ole enää täällä. Yritä uudelleen lähettämällä se uudestaan: mitään ei lisätä kahdesti.",
       "duplicates": "{count, plural, one {# oli jo täällä} other {# oli jo täällä}}",
       "skillErrors": "Taitoja ei tuotu",
-      "documents": "{count, plural, one {# muu asiakirja} other {# muuta asiakirjaa}}, joihin Bragnan voi viitata"
+      "intro": "Jokainen kortti avaa paikan, jossa asiat nyt ovat.",
+      "paused": "{count, plural, one {# automaatio on keskeytetty: ota se käyttöön, kun toinen avustaja ei enää suorita sitä.} other {# automaatiota on keskeytetty: ota kukin käyttöön, kun toinen avustaja ei enää suorita sitä.}}",
+      "byHand": "{count, plural, one {# automaation aikataululle ei ole vastinetta täällä: käynnistät sen itse, ja kuvaus kertoo, milloin se suoritettiin.} other {# automaation aikataululle ei ole vastinetta täällä: käynnistät ne itse, ja kuvaukset kertovat, milloin ne suoritettiin.}}",
+      "aside": {
+        "copies": "{count, plural, one {# viesti oli siellä kahdesti: se tuotiin vain kerran.} other {# viestiä oli siellä kahdesti: ne tuotiin vain kerran.}}",
+        "undone": "{count, plural, one {# viesti, jonka olit perunut tai johon olit pyytänyt uuden vastauksen, jätettiin pois.} other {# viestiä, jotka olit perunut tai joihin olit pyytänyt uuden vastauksen, jätettiin pois.}}",
+        "internal": "{count, plural, one {# muistiinpano, jonka toinen avustaja kirjoitti itselleen, jätettiin pois.} other {# muistiinpanoa, jotka toinen avustaja kirjoitti itselleen, jätettiin pois.}}",
+        "masked": "{count, plural, one {# rivi, joka näytti salasanalta tai avaimelta, on piilotettu.} other {# riviä, jotka näyttivät salasanalta tai avaimelta, on piilotettu.}}",
+        "missing": "{count, plural, one {Toinen avustaja mainitsee # viestin, jonka tekstiä ei ole arkistossa.} other {Toinen avustaja mainitsee # viestiä, joiden tekstiä ei ole arkistossa.}}"
+      },
+      "left": {
+        "title": "Ei tuotu, kuten pyysit",
+        "hint": "Se on edelleen alkuperäisessä arkistossa.",
+        "gone": "Alkuperäinen arkisto poistettiin: lataa se uudelleen tuodaksesi tämän.",
+        "run": "Tuo se nyt"
+      }
     },
     "outcomes": {
       "vault": "Holvissasi",
@@ -7309,22 +7342,50 @@
       "subscription_login": "Kirjautuminen tilaukseen",
       "login_state": "Kirjautumisen ja keskustelusovelluksen tila",
       "database": "Tietokanta",
-      "session_database": "Istuntotietokanta, ei vielä luettu",
       "derived_index": "Hakemisto, jonka Bragnan rakentaa uudelleen",
       "too_large": "Liian suuri",
-      "too_many_files": "Liian monta tiedostoa",
+      "too_many_files": "Liikaa tiedostoja Tiedostot-osioon",
       "unreadable": "Ei voitu lukea",
       "quota": "Tallennustilasi on täynnä",
       "failed": "Ei voitu kopioida",
-      "agent_not_set_up": "Avustajaasi ei ole vielä määritetty"
+      "agent_not_set_up": "Avustajaasi ei ole vielä määritetty",
+      "program": "Suoritettiin ilman avustajan mallia: tiedosto on Tiedostoissa",
+      "automation_refused": "Automaatio, jota ei voitu luoda",
+      "project_refused": "Projekti, jota ei voitu luoda",
+      "notes_cut": "Muistiinpanot ovat liian pitkiä tehtävään: alku on tehtävässä, koko teksti Tiedostoissa",
+      "installed": "Osa avustajan omaa ohjelmaa tai sen asentamia kirjastoja",
+      "git_history": "Koodiprojektin versiohistoria; projektin tiedostot tuodaan",
+      "older_copies": "Vanhemmat kopiot samasta datasta",
+      "logs": "Lokit ja väliaikaistiedostot",
+      "link": "Linkki toiseen paikkaan: sitä ei koskaan seurata",
+      "damaged": "Kopioitu, kun avustaja kirjoitti siihen: loppu saattaa puuttua. Pysäytä avustaja ja tee arkisto uudelleen."
     },
     "conversations": {
       "title": "Tuodut keskustelut",
-      "intro": "Vain luku. Jos haluat jatkaa aihetta, aloita uusi keskustelu: mukanasi tulee tuomasi muisti.",
+      "intro": "Kaikki mitä sinä ja toinen avustaja sanoitte, luettavaksi ja haettavaksi. Ota aihe uudelleen käsittelyyn aloittamalla uusi keskustelu: tuomasi muisti tulee mukanasi.",
       "none": "Ei vielä tuotua keskustelua.",
       "untitled": "Nimetön",
       "you": "Sinä",
-      "assistant": "Avustaja"
+      "assistant": "Avustaja",
+      "views": {
+        "chats": "Kanssasi",
+        "itself": "Itsestään"
+      },
+      "search": "Hae näistä keskusteluista",
+      "notFound": "Mikään keskustelu ei sisällä näitä sanoja.",
+      "noneItself": "Täällä ei ole mitään: nämä ovat keskusteluja, jotka toisen avustajan automaatiot aloittivat.",
+      "total": "{count, plural, one {# keskustelu} other {# keskustelua}}",
+      "more": "Näytä lisää keskusteluja",
+      "moreMessages": "Näytä loput",
+      "messages": "{count, plural, one {# viesti} other {# viestiä}}",
+      "beside": "{count, plural, one {# muu liittyy siihen} other {# muuta liittyy siihen}}",
+      "gone": "Tätä keskustelua ei voitu avata. Se on saatettu poistaa.",
+      "thinking": "Näin se päätteli",
+      "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
+      "stepFailed": "epäonnistui",
+      "stepCut": "Liian pitkä näytettäväksi kokonaan: alkuperäisessä arkistossa on loput.",
+      "attachmentAt": "Tämä tiedosto oli sijainnissa {path}. Sitä ei tuotu.",
+      "attachmentMissing": "Vain tämän tiedoston nimi on arkistossa."
     },
     "digest": {
       "choose": "Mitä Bragnan lukee oppiakseen siitä",
@@ -7434,7 +7495,7 @@
       },
       "fetch": {
         "title": "Nouda kansio",
-        "intro": "Kansio arkistoidaan palvelimella, lähetetään tänne SSH:n yli ja esikatsellaan ennen kuin mitään tuodaan.",
+        "intro": "Pysäytä ensin toinen avustaja, jotta sen viimeiset viestit ovat sen kansiossa. Kansio arkistoidaan sitten palvelimella, lähetetään tänne SSH:n yli ja esikatsellaan ennen kuin mitään tuodaan. Sen oma ohjelma ja vanhemmat varmuuskopiot jäävät palvelimelle.",
         "go": "Nouda ja esikatsele",
         "running": "Noudetaan…",
         "needs": "Näytä palvelimen sormenjälki ensin, sitten merkitse, että se on sama."
@@ -7454,12 +7515,96 @@
     },
     "statusInfo": {
       "previewed": "Arkisto luettiin. Mitään ei tuoda, ennen kuin valitset, mitä säilytetään.",
-      "running": "Valitsemaasi kopioidaan. Voit poistua tältä sivulta.",
+      "running": "Valitsemiasi asioita tuodaan parhaillaan. Voit poistua tältä sivulta.",
       "done": "Kaikki valitsemasi on nyt Bragnanissa.",
-      "failed": "Virhe keskeytti tuonnin ennen sen loppua.",
+      "failed": "Tuonti pysähtyi ennen loppua. Jo tuodut asiat säilyvät.",
       "cancelled": "Tämä tuonti peruutettiin: siitä ei tule enää mitään."
     },
-    "platformInfo": "Avustaja, josta tämä keskustelu tuotiin."
+    "platformInfo": "Avustaja, josta tämä keskustelu tuotiin.",
+    "cards": {
+      "names": {
+        "memory": "Muisti",
+        "conversations": "Keskustelut",
+        "people": "Ihmiset",
+        "automations": "Automaatiot",
+        "tasks": "Tehtävät",
+        "vault": "Holvi",
+        "skills": "Taidot",
+        "files": "Tiedostot",
+        "behind": "Ei tuotu"
+      },
+      "goes": {
+        "memory": "muistiasiakirjoihisi",
+        "conversations": "tuotuihin keskusteluihin",
+        "people": "kohtaan Muisti, Ihmiset",
+        "automations": "keskeytettyinä, kohtaan Automaatiot",
+        "tasks": "tehtäviin",
+        "vault": "vain se, minkä valitset",
+        "skills": "kohtaan Taidot, sinun tarkistettavaksesi",
+        "files": "kohtaan Tiedostot, Imports",
+        "behind": "katso miksi"
+      },
+      "there": {
+        "memory": "muistiasiakirjoissasi",
+        "conversations": "luettavana ja haettavana alla",
+        "people": "kohdassa Muisti, Ihmiset",
+        "automations": "keskeytettyinä, kohdassa Automaatiot",
+        "tasks": "tehtävissä",
+        "vault": "holvissasi",
+        "skills": "kohdassa Taidot, sinun tarkistettavanasi",
+        "files": "kohdassa Tiedostot, Imports",
+        "behind": "katso miksi"
+      },
+      "peopleLater": "löytyvät, kun Bragnan lukee",
+      "messages": "{count, plural, one {# viesti} other {# viestiä}}",
+      "background": "{count, plural, one {# avustajan itsekseen tekemä} other {# avustajan itsekseen tekemää}}",
+      "projects": "{count, plural, one {# projekti} other {# projektia}}",
+      "short": "Tästä puuttuu jotain",
+      "choose": "Tuo: {what}"
+    },
+    "steps": {
+      "title": "Tuodaan kohteesta {platform}",
+      "titleFailed": "Tuonti kohteesta {platform} pysähtyi",
+      "titleDone": "Tuotu kohteesta {platform}",
+      "names": {
+        "memory": "Ohjeet ja muisti",
+        "skills": "Taidot",
+        "secrets": "Salasanat ja avaimet",
+        "files": "Tiedostot",
+        "conversations": "Keskustelut",
+        "projects": "Automaatiot, projektit ja tehtävät",
+        "check": "Tarkistus"
+      },
+      "checkHint": "Kaikki lasketaan uudelleen ja verrataan arkistoon.",
+      "nothing": "Ei mitään tuotavaa täällä",
+      "of": "{done} / {total}",
+      "stoppedHere": "Tuonti pysähtyi tähän vaiheeseen.",
+      "closable": "Voit sulkea tämän ikkunan tai poistua sivulta: tuonti jatkuu, ja voit palata tänne myöhemmin.",
+      "failed": "Jo tuodut tiedot ovat tallessa, ja arkisto säilytetään. Yritä uudelleen: tuonti jatkuu siitä, mihin se pysähtyi, eikä mitään lisätä kahdesti.",
+      "progress": "Tuonnin edistyminen",
+      "show": "Näytä vaiheet",
+      "see": "Näytä tulos"
+    },
+    "check": {
+      "whole": "Kaikki arkiston sisältämä on täällä",
+      "chosen": "Kaikki valitsemasi on täällä",
+      "missing": "Jotain puuttuu",
+      "line": "{what}: {there} / {expected}",
+      "what": {
+        "conversations": "Keskustelut",
+        "messages": "Viestit",
+        "files": "Tiedostot",
+        "tasks": "Tehtävät",
+        "automations": "Automaatiot"
+      },
+      "missingHint": "Se on yhä arkistossa: ”Ei tuotu” kertoo, mitä puuttuu ja miksi."
+    },
+    "archive": {
+      "title": "Alkuperäinen arkisto, {size}",
+      "hint": "Säilytetty salattuna, vain sinulle. Poista se, kun olet varma, ettei mitään puutu.",
+      "download": "Lataa",
+      "confirm": "Poistetaanko alkuperäinen arkisto? Tuodut tiedot jäävät, mutta niitä, joita ei tuotu, ei voida enää ottaa siitä."
+    }
   },
   "outgoing": {
     "title": "Lähtevä sähköposti",
@@ -8089,6 +8234,7 @@
       "admin_user_reactivated": "Tilin uudelleenaktivointi",
       "agent_import_digest": "Toisesta avustajasta tuodun lukeminen",
       "agent_import_run": "Tuonti toisesta avustajasta",
+      "agent_import_archive_deleted": "Poisti tuonnin arkiston",
       "app_blocked": "Sovelluksen estäminen",
       "app_draft_installed": "Avustajan kirjoittaman sovelluksen asentaminen",
       "app_draft_submitted": "Avustajan kirjoittaman sovelluksen lähettäminen rekisteriin",
@@ -10609,6 +10755,7 @@
       "agent_research": "Syvätutkimus",
       "agent_run": "Pyyntö",
       "agent_import_digest": "Luetaan tuontia",
+      "agent_import_run": "Tuodaan toisesta avustajasta",
       "apps_publications_check": "Kysytään luettelolta, mitä se päätti",
       "apps_python_runtime": "Valmistellaan Pythonia sovelluksille",
       "apps_review": "Sovelluksen tietoturvatarkistus",

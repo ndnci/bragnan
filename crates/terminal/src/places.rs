@@ -116,6 +116,11 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/account/github", Api("GET /github")),
     ("/account/import", Api("GET /imports")),
     ("/account/import/ssh", Api("GET /imports/remote")),
+    ("/account/import/conversations", Api("GET /imports/conversations")),
+    (
+        "/account/import/conversations/{id}",
+        Api("GET /imports/conversations/{id}/messages"),
+    ),
     ("/admin/members", Api("GET /admin/users")),
     ("/admin/roles", Api("GET /admin/roles")),
     ("/admin/autonomy", Api("GET /admin/autonomy")),

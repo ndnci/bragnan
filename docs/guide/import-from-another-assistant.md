@@ -1,10 +1,12 @@
 # Moving from another assistant
 
 Bragnan can take over what another assistant knows about you: the instructions you gave it, its
-memory, its skills, your past conversations and the keys it used. It reads **OpenClaw**,
-**Hermes Agent** and **Claude Code** folders, and the **ChatGPT** data export. You see everything
-before anything is imported, and you choose the secrets one by one.
-([ADR-0055](../architecture/adr/0055-imports-from-other-agents.md))
+memory, its skills, your past conversations, its automations and tasks, your files and the keys it used.
+It reads **OpenClaw**, **Hermes Agent** and **Claude Code** folders, and the **ChatGPT** data export. You
+see everything before anything is imported, you choose the secrets one by one, and the original archive is
+kept, encrypted, until you delete it.
+([ADR-0055](../architecture/adr/0055-imports-from-other-agents.md),
+[ADR-0135](../architecture/adr/0135-imports-that-lose-nothing.md))
 
 ## 1. Make an archive, or let Bragnan fetch the folder
 
@@ -18,35 +20,49 @@ If the other assistant runs on a server you reach with SSH, you do not need an a
 | Claude Code | the `~/.claude` folder |
 | ChatGPT | the zip that ChatGPT emails you from **Settings → Data controls → Export data** |
 
-A zip or a tar.gz is fine, for example `tar czf openclaw.tar.gz -C ~ .openclaw`. The archive may
-be as large as the instance allows uploads (`BRAGNAN_MAX_UPLOAD_MB`).
+**Stop the other assistant first**, so that its last messages are written and its databases are whole. A
+zip or a tar.gz is fine, for example `tar czf openclaw.tar.gz -C ~ .openclaw`. The archive may weigh up to
+8 GB, or what this server has room for if that is less.
 
 ## 2. Preview
 
-Open **My Bragnan → Import** and choose the archive. Bragnan unpacks it on the server, deletes the
-archive file and shows what it found:
+Open **My Bragnan → Import** and choose the archive, or, in the phone app, **More → Import from another assistant**: the export that
+ChatGPT emails you can be opened there. Bragnan unpacks it on the server and shows a card for
+each kind of thing it found, with how many there are and where they will go. Every card has a box: untick
+what you do not want. It stays in the archive, and the result offers to import it later. Nothing is
+imported yet:
 
-- **Instructions** (`SOUL.md`, `AGENTS.md`, `IDENTITY.md`, `CLAUDE.md`, …) and **memory**
-  (`MEMORY.md`, `USER.md`, daily notes, Claude Code's memory files) become documents of your
-  memory, which Bragnan can cite. When it reads them (step 3), it learns from them how you want it
-  to work and what the other assistant knew. Bragnan keeps its own rules for the agent itself: an
-  instruction from another tool is remembered and used as information, it never overrides them.
-  The files are also copied as written.
-- **Skills** are imported with their references and scripts and **wait for your review** before
-  the agent can use them ([Skills](../apps/skills.md)).
-- **Conversations** are imported **read only**. They are listed under **My Bragnan → Import**; to go
-  on with a topic, start a new conversation, the memory you imported comes with you.
-- **Secrets** found in settings files (`.env`, `openclaw.json`, `settings.json`, …) are listed by
-  name with their value hidden. Nothing is imported unless you tick it. A key of OpenAI,
-  Anthropic, Gemini, DeepSeek, Mistral, OpenRouter, Groq, xAI and the other services named after
-  their variable can become one of your **model providers**.
-  A Telegram, Discord or Slack bot token is not used as a bot: Bragnan reaches you through this
-  server's own bot once you link your chat in **My Bragnan → Chats**.
-- **Sign-ins to a subscription** (Claude Code's login, Hermes Agent's `auth.json`, OpenClaw's
-  OAuth profiles) are never imported. Sign in again to those services where you need them.
-- **Every other file** is copied into **Files → Imports**, in a folder named after the
-  assistant, keeping its folders. A file in which a secret is detected is not copied, and is
-  listed with that reason.
+- **Memory**: instructions (`SOUL.md`, `AGENTS.md`, `IDENTITY.md`, `CLAUDE.md`, …) and memory files
+  (`MEMORY.md`, `USER.md`, daily notes, Claude Code's memory files) become documents of your memory, which
+  Bragnan can cite. When it reads them (step 3), it learns from them how you want it to work and what the
+  other assistant knew. Bragnan keeps its own rules for the agent itself: an instruction from another tool
+  is remembered and used as information, it never overrides them. The files are also copied as written.
+- **Conversations** come whole and in their order, with their formatting, their code, the steps of each
+  answer and the files shown. The parts of a long conversation that the other assistant had cut up are put
+  back together as one; what its helpers did, and the other ways a conversation took, are inside the
+  conversation they belong to; what its automations started is listed apart. They are to read and search,
+  under **My Bragnan → Import → Imported conversations**; to go on with a topic, start a new conversation,
+  the memory you imported comes with you.
+- **People**: nobody can count them before the conversations and notes are read. With the reading of
+  step 3, Bragnan adds the people it finds to **Memory → People**.
+- **Automations** arrive **paused**, so that nothing runs twice while the other assistant is still
+  there. Turn each one on when it no longer does it. One whose timing has no equal in Bragnan is started
+  by hand, and its description says when it ran.
+- **Tasks** and projects go to **Tasks**, with their state, their priority and their notes.
+- **Vault**: the secrets found in settings files (`.env`, `openclaw.json`, `settings.json`, …) are listed
+  by name with their value hidden. They are all ticked: untick those you do not want to keep. A key of OpenAI, Anthropic,
+  Gemini, DeepSeek, Mistral, OpenRouter, Groq, xAI and the other services named after their variable can
+  become one of your **model providers**. A Telegram, Discord or Slack bot token is not used as a bot:
+  Bragnan reaches you through this server's own bot once you link your chat in **My Bragnan → Chats**.
+- **Skills** are imported with their references and scripts and **wait for your review** before the agent
+  can use them ([Skills](../apps/skills.md)).
+- **Files**: every other file is copied into **Files → Imports**, in a folder named after the assistant,
+  keeping its folders. A file in which a secret is detected is not copied, and is listed with that reason.
+- **Not imported** says what stays behind and why: the assistant's own program and the libraries it
+  installed, its logs, its older copies of the same data, links to other places, and **sign-ins to a
+  subscription** (Claude Code's login, Hermes Agent's `auth.json`, OpenClaw's OAuth profiles). Sign in again
+  to those services where you need them. A database that was copied while the assistant was writing in it is
+  named there too: stop the assistant and make the archive again.
 
 ## 3. Choose what Bragnan reads
 
@@ -65,10 +81,17 @@ what you told Bragnan: a contradiction is kept aside for you in **Memory**.
 
 ## 4. Import
 
-Tick the secrets to keep and press **Import**. The report says how many documents, skills,
-conversations and files were imported and what was left out. The unpacked files are deleted when
-the import ends, whether it succeeded or not, and a preview you leave is deleted after a day.
-Importing the same conversations again does not duplicate them.
+Tick the secrets to keep and press **Import**. A window shows the steps: instructions and memory, skills,
+passwords and keys, files, conversations, automations and tasks, then a check. You can close it or leave
+the page, the import goes on by itself; **See the steps** on the Import page opens it again. If the server
+stops meanwhile, the import goes on from where it was.
+
+The last step counts everything again and compares it with the archive: the result says that everything is
+here, or what is missing and why. Each card then opens the place where things now are.
+
+Importing the same archive again adds nothing twice. The unpacked files are deleted when the import ends,
+and a preview you leave is deleted after a day. **The original archive** stays, encrypted, for you alone:
+download it, or delete it once you are sure that nothing is missing.
 
 The import then shows the reading: how far it is, what is being read, and buttons to pause, resume
 or stop it. When it ends, it lists what Bragnan learned (new and updated memories, people, links,
@@ -90,11 +113,13 @@ another folder). ([ADR-0057](../architecture/adr/0057-imports-over-ssh.md))
    `ssh-keygen -lf` command shown and compare the `SHA256:` value. Tick the box only if they are
    the same: Bragnan then refuses any other server.
 3. **Fetch.** Bragnan connects, the folder is archived on the server and comes straight to your
-   instance, then you see the same preview as for an archive (steps 2 to 4 above). The key is
+   instance, then you see the same preview as for an archive (steps 2 to 4 above). The assistant's own
+   program, its libraries and its older copies stay on the server: they can weigh gigabytes and hold
+   nothing of yours. The key is
    deleted from Bragnan once the folder is here; remove the line from `authorized_keys` too.
 
 A server on your own network (a `192.168.…` address, for example) is refused unless the
-administrator lists it in **Administration → Network and trust**. Links in the folder are left out. A
+administrator lists it in **Administration → Network and trust**. A
 key you do not use is deleted after a day; **Delete this key** does it at once.
 
 ## Good to know
@@ -102,8 +127,6 @@ key you do not use is deleted after a day; **Delete this key** does it at once.
 - The preview and the report never contain a secret's value, and neither do the server's logs.
 - Reading needs a model that can use tools. Without one, the import still works and the reading
   waits until you set one up.
-- OpenClaw's newer session database (`openclaw-agent.sqlite`) is not read yet: export the
-  sessions as transcripts if you need them.
 - On a hosted instance, the import still happens between your browser, or your old server, and
   your instance: the archive never goes through the hosting service. A link from the hosting
   service may open the SSH tab directly.

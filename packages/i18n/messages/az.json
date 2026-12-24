@@ -1349,7 +1349,7 @@
       "login_needed": "Bunun üçün istifadəçi adı və şifrə tələb olunur: giriş seçin.",
       "token_url": "Token verən ünvanı daxil edin.",
       "not_the_login_site": "Girişin öz saytından (və ya onun alt domenindən) istifadə edin.",
-      "unsafe_archive": "Bu arxiv təhlükəsiz açıla bilməz (keçidlər, onun xaricindəki yollar və ya zədələnmiş).",
+      "unsafe_archive": "Bu arxiv təhlükəsiz açıla bilmir (ondan kənar yollar və ya zədələnmiş).",
       "not_an_archive": "Zip və ya tar.gz arxivi seçin.",
       "not_from_an_agent": "Bu arxiv OpenClaw, Hermes Agent, Claude Code və ya ChatGPT ixracından deyil.",
       "invalid_card_number": "Bu etibarlı kart nömrəsi deyil.",
@@ -1508,7 +1508,8 @@
       "model_gone": "Modelin faylı artıq Fayllarda deyil: ondan daha istifadə edilə bilməz. Onun hesabatı qalır.",
       "no_known_column": "Bu cədvəldə modelin tanıdığı sütunlardan heç biri yoxdur.",
       "not_set_up": "Bu xidmət bu serverdə qurulmayıb.",
-      "too_few": "Hələ kifayət qədər deyil."
+      "too_few": "Hələ kifayət qədər deyil.",
+      "no_room": "Bu serverdə bu arxiv üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -1917,6 +1918,9 @@
     "added": "Əlavə edildi",
     "removed": "Silindi",
     "enlarge": "Daha böyük görün",
+    "previousPicture": "Əvvəlki şəkil",
+    "nextPicture": "Növbəti şəkil",
+    "pictureAt": "{at} / {total}",
     "close": "Bağlayın",
     "copyColor": "Bu rəngi kopyalayın",
     "copied": "Kopyalandı",
@@ -2732,6 +2736,11 @@
       "enable": "Gündəlik xülasə göndərin",
       "hour": "Vaxt",
       "needsEmail": "Xülasə e-poçtla göndərilir: əvvəlcə e-poçtu, Bildirişlər hara gedir bölməsində yandırın."
+    },
+    "follow": {
+      "title": "Həmişə aktual gələnlər qutusu",
+      "intro": "Bir bildiriş, siz ona cavab verdikdən və ya tətbiqdə, terminalda və ya köməkçiniz vasitəsilə onun haqqında olanı açdıqdan sonra deyəcək heç nəyi qalmır. Sizin qərarınızı gözləyənlər isə qərar verənə qədər oxunmamış qalır.",
+      "enable": "Onları avtomatik oxunmuş kimi qeyd etmək"
     },
     "try": {
       "title": "Gəlirlər?",
@@ -7220,7 +7229,7 @@
   "agentImports": {
     "title": "Başqa köməkçidən idxal",
     "intro": "OpenClaw, Hermes Agent, Claude Code və ya ChatGPT-dən təlimatlarınızı, yaddaşınızı, bacarıqlarınızı, söhbətlərinizi və açarlarınızı gətirin. Heç nə idxal olunmazdan əvvəl hər şeyi görürsünüz.",
-    "sources": "Köməkçi qovluğunun (~/.openclaw, ~/.hermes və ya ~/.claude) zip və ya tar.gz faylını və ya ChatGPT-nin sizə göndərdiyi məlumat ixracını yükləyin. İdxal bitdikdən sonra arxiv silinir.",
+    "sources": "Köməkçini dayandırın, sonra onun qovluğunun (~/.openclaw, ~/.hermes və ya ~/.claude) zip və ya tar.gz faylını və ya ChatGPT-nin sizə göndərdiyi məlumat ixracını yükləyin. İdxal etdiyiniz arxiv silənə qədər şifrələnmiş şəkildə saxlanılır: heç nə itirilə bilməz.",
     "choose": "Arxiv seçin",
     "uploading": "Arxiv yüklənir",
     "reading": "Arxiv oxunur…",
@@ -7266,7 +7275,7 @@
     },
     "preview": {
       "title": "{platform} platformundan idxal etməzdən əvvəl",
-      "intro": "Hələ heç nə idxal edilməyib. Nəyin hara getdiyini yoxlayın, saxlamaq istədiyiniz sirləri qeyd edin, sonra idxal edin.",
+      "intro": "Hələ heç nə idxal edilməyib. Nəyin hara getdiyini yoxlayın, sonra idxal edin.",
       "instructions": "Təlimatlar, sizin üçün necə işləmək kimi oxunur",
       "memory": "Yaddaş",
       "skills": "Bacarıqlar, nəzərdən keçirmənizi gözləyir",
@@ -7279,24 +7288,48 @@
       "logins": "Geri qalan girişlər",
       "loginsIntro": "Başqa bir məhsulun abunəsinə olan girişlər heç vaxt idxal olunmur. Həmin xidmətə ehtiyacınız olan yerdə yenidən daxil olun.",
       "files": "Fayllar, İdxal, {platform} bölməsinə kopyalanıb",
-      "filesSize": "{count, plural, one {# fayl} other {# fayl}}, {size}",
       "filesMore": "və {count} daha",
       "notImported": "İdxal edilməmişdir",
-      "empty": "Başqa fayl yoxdur.",
       "run": "İdxal",
-      "cancel": "Ləğv et"
+      "cancel": "Ləğv et",
+      "conversationsIntro": "Hər söhbət bütöv, öz sırası ilə, formatlaşdırması, kodu, addımları və faylları ilə gəlir. Digər köməkçinin kəsdiyi uzun söhbətin hissələri yenidən birləşdirilir.",
+      "joined": "{count, plural, one {# hissədən yenidən birləşdirildi} other {# hissədən yenidən birləşdirildi}}",
+      "helpers": "{count, plural, one {# köməkçi agentin, öz söhbəti daxilində} other {# köməkçi agentlərin, öz söhbətləri daxilində}}",
+      "itself": "{count, plural, one {# avtomatlaşdırma tərəfindən başladılıb} other {# avtomatlaşdırmalar tərəfindən başladılıb}}",
+      "people": "Söhbətlər və qeydlər oxunmadan onları saymaq mümkün deyil. Aşağıdakı oxuma aktiv olduqda, Bragnan tapdığı insanları Yaddaşın İnsanlar bölməsinə əlavə edir.",
+      "automationsIntro": "Heç nə iki dəfə işləməsin deyə, onlar dayandırılmış vəziyyətdə gəlir. Digər köməkçi onları artıq icra etmədikdə hər birini aktivləşdirin.",
+      "byHand": "onun vaxt cədvəlinin burada qarşılığı yoxdur: onu özünüz başladırsınız",
+      "tasks": "{count, plural, one {# tapşırıq} other {# tapşırıq}}",
+      "vault": "Tapılan parollar və açarlar aşağıdadır: saxlamaq istədiklərinizi işarələyin.",
+      "behindIntro": "Bu hissələr digər köməkçidən kənarda faydasızdır və ya oxuna bilməyib. Onlar Bragnanın saxladığı orijinal arxivdə qalır.",
+      "allSecrets": "Hamısını saxla",
+      "kept": "Orijinal arxiv siz onu silənə qədər şifrələnmiş şəkildə saxlanılır.",
+      "choose": "İstəmədiklərinizin işarəsini götürün: onlar orijinal arxivdə qalır və daha sonra idxal edə bilərsiniz.",
+      "all": "Hamısını işarələ",
+      "none": "Bütün işarələri götür",
+      "nothing": "Heç nə işarələnməyib."
     },
     "report": {
       "title": "{platform} platformundan idxal edildi",
-      "failed": "İdxal sona çatmadan dayandı. Yenidən cəhd etmək üçün arxivi yenidən yükləyin.",
-      "instructions": "{count, plural, one {# təlimat faylı} other {# təlimat faylı}} yaddaş sənədlərinizdə",
-      "memory": "{count, plural, one {# yaddaş faylı} other {# yaddaş faylı}} yaddaş sənədlərinizdə",
-      "skills": "{count, plural, one {# bacarıq} other {# bacarıq}} nəzərdən keçirməyinizi gözləyir",
-      "conversations": "{count, plural, one {# söhbət} other {# söhbət}} ({messages, plural, one {# mesaj} other {# mesaj}})",
-      "files": "{count, plural, one {# fayl} other {# fayl}} Fayllar, İdxal, {platform} bölməsinə kopyalanıb",
+      "failed": "İdxal sona çatmadan dayandı və onun arxivi artıq burada deyil. Yenidən cəhd etmək üçün onu yenidən yükləyin: heç nə iki dəfə əlavə edilmir.",
       "duplicates": "{count, plural, one {# artıq burada idi} other {# artıq burada idi}}",
       "skillErrors": "İdxal edilməmiş bacarıqlar",
-      "documents": "{count, plural, one {# digər sənəd} other {# digər sənəd}} Bragnanın istinad edə biləcəyi"
+      "intro": "Hər kart idxal edilənlərin indi olduğu yeri açır.",
+      "paused": "{count, plural, one {# avtomatlaşdırma dayandırılıb: digər köməkçi onu artıq icra etmədikdə aktivləşdirin.} other {# avtomatlaşdırma dayandırılıb: digər köməkçi onları artıq icra etmədikdə hər birini aktivləşdirin.}}",
+      "byHand": "{count, plural, one {# avtomatlaşdırmanın vaxt cədvəlinin burada qarşılığı yoxdur: onu özünüz başladırsınız, təsvirində nə vaxt işlədiyi yazılıb.} other {# avtomatlaşdırmanın vaxt cədvəlinin burada qarşılığı yoxdur: onları özünüz başladırsınız, təsvirlərində nə vaxt işlədikləri yazılıb.}}",
+      "aside": {
+        "copies": "{count, plural, one {# mesaj iki dəfə var idi: yalnız bir dəfə idxal edildi.} other {# mesaj iki dəfə var idi: yalnız bir dəfə idxal edildi.}}",
+        "undone": "{count, plural, one {Geri aldığınız və ya yenidən cavablandırılmasını istədiyiniz # mesaj idxal edilmədi.} other {Geri aldığınız və ya yenidən cavablandırılmasını istədiyiniz # mesaj idxal edilmədi.}}",
+        "internal": "{count, plural, one {Digər köməkçinin özü üçün yazdığı # qeyd idxal edilmədi.} other {Digər köməkçinin özü üçün yazdığı # qeyd idxal edilmədi.}}",
+        "masked": "{count, plural, one {Parola və ya açara oxşayan # sətir gizlədilib.} other {Parola və ya açara oxşayan # sətir gizlədilib.}}",
+        "missing": "{count, plural, one {Digər köməkçidə adı çəkilən # mesajın mətni arxivdə yoxdur.} other {Digər köməkçidə adı çəkilən # mesajın mətni arxivdə yoxdur.}}"
+      },
+      "left": {
+        "title": "Xahiş etdiyiniz kimi idxal edilmədi",
+        "hint": "O, hələ də orijinal arxivdədir.",
+        "gone": "Orijinal arxiv silindi: bunu idxal etmək üçün yenidən yükləyin.",
+        "run": "İndi idxal et"
+      }
     },
     "outcomes": {
       "vault": "Anbarınızda",
@@ -7309,22 +7342,50 @@
       "subscription_login": "Abunəyə giriş",
       "login_state": "Giriş və söhbət tətbiqinin vəziyyəti",
       "database": "Verilənlər bazası",
-      "session_database": "Sessiya verilənlər bazası, hələ oxunmadı",
       "derived_index": "Axtarış indeksi, Bragnan tərəfindən yenidən quruldu",
       "too_large": "Çox böyük",
-      "too_many_files": "Çox sayda fayl",
+      "too_many_files": "Fayllar bölməsi üçün həddən çox fayl",
       "unreadable": "Oxuna bilmədi",
       "quota": "Yaddaşınız doludur",
       "failed": "Kopyalana bilmədi",
-      "agent_not_set_up": "Köməkçiniz hələ qurulmayıb"
+      "agent_not_set_up": "Köməkçiniz hələ qurulmayıb",
+      "program": "Köməkçinin modeli olmadan işləyirdi: faylı Fayllar bölməsindədir",
+      "automation_refused": "Yaradıla bilməyən avtomatlaşdırma",
+      "project_refused": "Yaradıla bilməyən layihə",
+      "notes_cut": "Qeydlər tapşırıq üçün çox uzundur: əvvəli tapşırıqda, tam mətni Fayllar bölməsindədir",
+      "installed": "Köməkçinin öz proqramının bir hissəsi və ya onun quraşdırdığı kitabxanalar",
+      "git_history": "Kod layihəsinin versiya tarixçəsi, faylları idxal edilir",
+      "older_copies": "Eyni məlumatların köhnə nüsxələri",
+      "logs": "Jurnallar və müvəqqəti fayllar",
+      "link": "Başqa yerə keçid: heç vaxt izlənmir",
+      "damaged": "Köməkçi ona yazarkən kopyalanıb: sonu əskik ola bilər. Köməkçini dayandırın, sonra arxivi yenidən yaradın."
     },
     "conversations": {
       "title": "İdxal edilmiş söhbətlər",
-      "intro": "Yalnız oxumaq üçün. Bir mövzunu davam etdirmək üçün yeni söhbət başladın: idxal etdiyiniz yaddaş sizinlə gəlir.",
+      "intro": "Sizin və digər köməkçinin yazdığı hər şey: oxuyun və axtarın. Bir mövzuya davam etmək üçün yeni söhbətə başlayın: idxal etdiyiniz yaddaş sizinlə gəlir.",
       "none": "Hələ idxal edilmiş söhbət yoxdur.",
       "untitled": "Adsız",
       "you": "Siz",
-      "assistant": "Köməkçi"
+      "assistant": "Köməkçi",
+      "views": {
+        "chats": "Sizinlə",
+        "itself": "Öz-özünə"
+      },
+      "search": "Bu söhbətlərdə axtarın",
+      "notFound": "Heç bir söhbət bu sözləri ehtiva etmir.",
+      "noneItself": "Burada heç nə yoxdur: bunlar digər köməkçinin avtomatlaşdırmalarının başlatdığı söhbətlərdir.",
+      "total": "{count, plural, one {# söhbət} other {# söhbət}}",
+      "more": "Daha çox söhbət göstər",
+      "moreMessages": "Qalanını göstər",
+      "messages": "{count, plural, one {# mesaj} other {# mesaj}}",
+      "beside": "{count, plural, one {onunla bağlı daha #} other {onunla bağlı daha #}}",
+      "gone": "Bu söhbət açıla bilmədi. O, silinmiş ola bilər.",
+      "thinking": "Düşünmə gedişi",
+      "steps": "{count, plural, one {# addım} other {# addım}}",
+      "stepFailed": "alınmadı",
+      "stepCut": "Bütünü göstərmək üçün çox uzun: orijinal arxivdə qalanı var.",
+      "attachmentAt": "Bu fayl {path} ünvanında idi. İdxal edilmədi.",
+      "attachmentMissing": "Bu faylın yalnız adı arxivdədir."
     },
     "digest": {
       "choose": "Bragnanın ondan öyrənmək üçün oxuduğu şey",
@@ -7434,7 +7495,7 @@
       },
       "fetch": {
         "title": "Qovluğu gətir",
-        "intro": "Qovluq serverdə arxivləşdirilir, SSH vasitəsilə buraya göndərilir və heç bir şey idxal edilməzdən əvvəl önizlənir.",
+        "intro": "Əvvəlcə digər köməkçini dayandırın ki, onun son mesajları qovluğunda olsun. Sonra qovluq serverdə arxivlənir, SSH vasitəsilə buraya göndərilir və heç nə idxal edilməzdən əvvəl önizlənir. Onun öz proqramı və köhnə ehtiyat nüsxələri serverdə qalır.",
         "go": "Gətir və önizlə",
         "running": "Gətirilir…",
         "needs": "Əvvəlcə serverin barmaq izini göstərin, sonra eyni olduğunu işarələyin."
@@ -7454,12 +7515,96 @@
     },
     "statusInfo": {
       "previewed": "Arxiv oxundu. Nəyi saxlamaq istədiyinizi seçənə qədər heç nə idxal edilmir.",
-      "running": "Seçdikləriniz kopyalanır. Bu səhifəni tərk edə bilərsiniz.",
+      "running": "Seçdiyiniz idxal edilir. Bu səhifəni tərk edə bilərsiniz.",
       "done": "Seçdiyiniz hər şey indi Bragnan'dadır.",
-      "failed": "Bir xəta idxalı sona çatmadan dayandırdı.",
+      "failed": "İdxal sona çatmadan dayandı. Artıq idxal edilənlər qalır.",
       "cancelled": "Bu idxal ləğv edildi: ondan daha heç nə gəlmir."
     },
-    "platformInfo": "Bu söhbətin idxal edildiyi köməkçi."
+    "platformInfo": "Bu söhbətin idxal edildiyi köməkçi.",
+    "cards": {
+      "names": {
+        "memory": "Yaddaş",
+        "conversations": "Söhbətlər",
+        "people": "İnsanlar",
+        "automations": "Avtomatlaşdırmalar",
+        "tasks": "Tapşırıqlar",
+        "vault": "Anbar",
+        "skills": "Bacarıqlar",
+        "files": "Fayllar",
+        "behind": "İdxal edilməyib"
+      },
+      "goes": {
+        "memory": "yaddaş sənədlərinizə",
+        "conversations": "İdxal edilmiş söhbətlərə",
+        "people": "Yaddaş, İnsanlar bölməsinə",
+        "automations": "dayandırılıb, Avtomatlaşdırmalara",
+        "tasks": "Tapşırıqlara",
+        "vault": "yalnız işarələdikləriniz",
+        "skills": "Bacarıqlara, nəzərdən keçirməyiniz üçün",
+        "files": "Fayllar, Imports bölməsinə",
+        "behind": "səbəbini gör"
+      },
+      "there": {
+        "memory": "yaddaş sənədlərinizdə",
+        "conversations": "aşağıda oxumaq və axtarmaq üçün",
+        "people": "Yaddaş, İnsanlar bölməsində",
+        "automations": "dayandırılıb, Avtomatlaşdırmalarda",
+        "tasks": "Tapşırıqlarda",
+        "vault": "anbarınızda",
+        "skills": "Bacarıqlarda, nəzərdən keçirməyiniz üçün",
+        "files": "Fayllar, Imports bölməsində",
+        "behind": "səbəbini görün"
+      },
+      "peopleLater": "Bragnan oxuduqca tapılır",
+      "messages": "{count, plural, one {# mesaj} other {# mesaj}}",
+      "background": "{count, plural, one {# köməkçinin təkbaşına gördüyü iş} other {# köməkçinin təkbaşına gördüyü iş}}",
+      "projects": "{count, plural, one {# layihə} other {# layihə}}",
+      "short": "Burada nəsə çatışmır",
+      "choose": "İdxal: {what}"
+    },
+    "steps": {
+      "title": "{platform} platformasından idxal",
+      "titleFailed": "{platform} platformasından idxal dayandı",
+      "titleDone": "{platform} platformasından idxal edildi",
+      "names": {
+        "memory": "Təlimatlar və yaddaş",
+        "skills": "Bacarıqlar",
+        "secrets": "Parollar və açarlar",
+        "files": "Fayllar",
+        "conversations": "Söhbətlər",
+        "projects": "Avtomatlaşdırmalar, layihələr və tapşırıqlar",
+        "check": "Yoxlama"
+      },
+      "checkHint": "Hər şey yenidən sayılır və arxivlə müqayisə edilir.",
+      "nothing": "Burada idxal ediləcək heç nə yoxdur",
+      "of": "{done} / {total}",
+      "stoppedHere": "İdxal bu addımda dayandı.",
+      "closable": "Bu pəncərəni bağlaya bilərsiniz və ya səhifəni tərk edə bilərsiniz: idxal davam edir və siz buraya qayıda bilərsiniz.",
+      "failed": "Artıq idxal edilmiş olanlar qalır və arxiv saxlanılır. Yenidən cəhd edin: idxal dayandığı yerdən davam edir və heç nə iki dəfə əlavə edilmir.",
+      "progress": "İdxalın gedişi",
+      "show": "Addımlara baxın",
+      "see": "Nəticəyə baxın"
+    },
+    "check": {
+      "whole": "Arxivdəki hər şey buradadır",
+      "chosen": "Seçdiyiniz hər şey buradadır",
+      "missing": "Nəsə çatışmır",
+      "line": "{what}: {there} / {expected}",
+      "what": {
+        "conversations": "Söhbətlər",
+        "messages": "Mesajlar",
+        "files": "Fayllar",
+        "tasks": "Tapşırıqlar",
+        "automations": "Avtomatlaşdırmalar"
+      },
+      "missingHint": "O, hələ də arxivdədir: “İdxal edilməyib” nəyin və niyə çatışmadığını göstərir."
+    },
+    "archive": {
+      "title": "Orijinal arxiv, {size}",
+      "hint": "Yalnız sizin üçün şifrələnmiş şəkildə saxlanılır. Heç nəyin çatışmadığına əmin olduqdan sonra silin.",
+      "download": "Yüklə",
+      "confirm": "Orijinal arxiv silinsin? İdxal edilənlər qalır, lakin edilməyənlər artıq ondan götürülə bilməz."
+    }
   },
   "outgoing": {
     "title": "Gedən e-poçt",
@@ -8089,6 +8234,7 @@
       "admin_user_reactivated": "Bir hesabı yenidən aktiv etdi",
       "agent_import_digest": "Başqa bir köməkçidən idxal edilənləri oxudu",
       "agent_import_run": "Başqa bir köməkçidən idxal etdi",
+      "agent_import_archive_deleted": "İdxalın arxivini sildi",
       "app_blocked": "Bir tətbiqi blokladı",
       "app_draft_installed": "Köməkçi tərəfindən yazılmış bir tətbiqi quraşdırdı",
       "app_draft_submitted": "Köməkçi tərəfindən yazılmış bir tətbiqi reyestrə göndərdi",
@@ -10609,6 +10755,7 @@
       "agent_research": "Dərin araşdırma",
       "agent_run": "Sorğu",
       "agent_import_digest": "İdxalın oxunması",
+      "agent_import_run": "Başqa köməkçidən idxal",
       "apps_publications_check": "Kataloqdan onun nə qərara gəldiyini soruşmaq",
       "apps_python_runtime": "Tətbiqlər üçün Python-un hazırlanması",
       "apps_review": "Tətbiqin təhlükəsizlik yoxlaması",

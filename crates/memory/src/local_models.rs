@@ -203,7 +203,7 @@ impl Machine {
 }
 
 /// Free space on the file system that holds `dir` (or will).
-fn disk_free(dir: &Path) -> Option<u64> {
+pub fn disk_free(dir: &Path) -> Option<u64> {
     let dir = dir.ancestors().find_map(|d| std::fs::canonicalize(d).ok())?;
     sysinfo::Disks::new_with_refreshed_list()
         .ok()?

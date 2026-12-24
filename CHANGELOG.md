@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Notifications
+- **Your inbox keeps up with you.** A notification is read by itself once you answered it, or opened what it is about, wherever
+  you did it. When several administrators were asked, one answer is enough. What waits for your decision stays unread until you
+  decide. Turn it off in **My Bragnan → Notifications**, or ask Bragnan to.
+
 ### Assistant
 - **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
   English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
@@ -42,6 +47,15 @@ its Conventional Commits.
 - A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
 - The inbox of the phone app reads what is new each time you open it.
 
+### Pictures
+- **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
+  Files. In the browser and in the phone app.
+- **Bragnan shows pictures of web pages in galleries too**, all at a glance or one after the other, with the page each one comes
+  from. Large, they follow one another with arrows, the keyboard or a finger, and a counter says where you are.
+- No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
+  it could hide.
+- The phone app shows the pictures of cards on Android again: it asked for them without its access.
+
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
   proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove
@@ -53,6 +67,18 @@ its Conventional Commits.
   asks once whether to stop. In the same place, tick what it may learn from.
 - The buttons under an answer say what they do: put it back, move it to a topic by its name, **Choose an existing
   topic…** or **Create a new topic…**. The phone app has them all too.
+
+### Moving from another assistant
+- **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
+- **Choose what comes**: untick a card, and import it later from the same archive if you change your mind.
+- **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,
+  the steps of each answer and the files. Read and search them all under **My Bragnan → Import**.
+- **Automations, tasks and projects come too.** Automations arrive paused, so that nothing runs twice.
+- **Watch the steps**, close the window, come back to it: the import goes on by itself, and goes on from where it was if the server stops.
+- **Nothing is lost without you knowing.** Everything is counted at the end and compared with the archive, and the archive itself is
+  kept, encrypted, until you delete it.
+- **On your phone too**: open the archive in the phone app, choose what comes and follow the steps.
+- **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
 
 ## 0.9.1 — 2026-12-23
 

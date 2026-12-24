@@ -331,6 +331,7 @@ pub async fn propose(tx: &mut Tx, automation_id: Uuid, draft: &Draft) -> Result<
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    answered(tx, automation_id).await?;
     let last: Option<i32> =
         sqlx::query_scalar("SELECT max(version) FROM automation_scripts WHERE automation_id = $1")
             .bind(automation_id)
@@ -389,6 +390,11 @@ fn entry(scope: Scope, action: &str, automation_id: Uuid, metadata: Value) -> Au
     }
 }
 
+/// The version that waited is decided, or replaced: its notification is read.
+async fn answered(tx: &mut Tx, automation_id: Uuid) -> Result<(), Error> {
+    bragnan_notify::follow::settled_about(tx, "automation.approval", automation_id).await
+}
+
 async fn pending(tx: &mut Tx, automation_id: Uuid, version_id: Uuid) -> Result<Version, Error> {
     crate::get(tx, automation_id).await?;
     let v: Version = sqlx::query_as(sqlx::AssertSqlSafe(format!(
@@ -434,6 +440,7 @@ pub async fn approve(
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    answered(tx, automation_id).await?;
     let a = crate::get(tx, automation_id).await?;
     // Occurrences waited for the approval: the next one is computed from now.
     let next = if a.status == Status::Active {
@@ -480,6 +487,7 @@ pub async fn reject(
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    answered(tx, automation_id).await?;
     let metadata = json!({ "version": v.version });
     audit(
         tx,

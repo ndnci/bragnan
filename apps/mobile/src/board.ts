@@ -29,6 +29,25 @@ export function useInboxCount() {
   });
 }
 
+/**
+ * What is on this screen needs no notification any more, unless it waits for a decision; `kind` and `id`
+ * as a notification names it. An instance not updated yet does not know this, and nothing is lost.
+ */
+export function useSeen(kind: string, id: string | null | undefined) {
+  const api = useApi();
+  const qc = useQueryClient();
+  const inFront = useInFront();
+  const unread = useInboxCount().data?.unread ?? 0;
+  useEffect(() => {
+    if (!inFront || !id || unread === 0) return;
+    unwrap(api.POST("/api/v1/notifications/seen", { body: { kind, id } }))
+      .then((r) => {
+        if (r.updated > 0) void qc.invalidateQueries({ queryKey: ["inbox"] });
+      })
+      .catch(() => undefined);
+  }, [inFront, kind, id, unread, api, qc]);
+}
+
 /** The cards, the topic asked about last first, kept up to date while the screen is in front. */
 export function useCards(inFront: boolean): RequestCard[] {
   const api = useApi();

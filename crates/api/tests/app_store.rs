@@ -334,6 +334,13 @@ async fn members_install_only_when_allowed_and_within_the_limit() {
     // it for himself, since it is on the instance.
     let (s, v) = install(&i, &i.ada, "org.example.lists").await;
     assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+    let waits: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM notifications WHERE kind = 'apps.request' AND read_at IS NULL",
+    )
+    .fetch_one(i.db.system())
+    .await
+    .unwrap();
+    assert_eq!(waits, 0, "nobody else has to answer");
     let bob_scope = scope_of(&i.db, "bob@example.test").await;
     let told: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM notifications WHERE user_id = $1 AND kind = 'apps.request_settled'",

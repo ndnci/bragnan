@@ -530,6 +530,7 @@ pub async fn decide(db: &Db, scope: Scope, p: &Proposal, accept: bool) -> Result
     };
     record(&mut tx, scope, action, thing, json!({ "asked_by": p.user_id })).await?;
     tx.commit().await.map_err(db_err)?;
+    nobody_waits(db, &[p.id]).await?;
     // One's own answer is on the screen.
     if p.status == "asked" && p.user_id != scope.user_id {
         tell(db, p.id, p.user_id, p.run_id, thing, accept).await?;
@@ -553,12 +554,22 @@ pub async fn settled(db: &Db, by: Scope, unit: &'static Unit) -> Result<(), Erro
     .fetch_all(db.system())
     .await
     .map_err(db_err)?;
+    nobody_waits(db, &done.iter().map(|(id, ..)| *id).collect::<Vec<_>>()).await?;
     for (id, user, run, was) in done {
         if was == "asked" && user != by.user_id {
             tell(db, id, user, run, Thing::Instance(unit), true).await?;
         }
     }
     Ok(())
+}
+
+/// These are decided: everyone who was asked has nothing left to answer.
+async fn nobody_waits(db: &Db, decided: &[Uuid]) -> Result<(), Error> {
+    let told: Vec<String> = decided
+        .iter()
+        .map(|id| format!("instance.setting_request:{id}"))
+        .collect();
+    bragnan_notify::follow::settled_for_everyone(db.system(), &told).await
 }
 
 /// Tells the person who asked what the administrators decided. It opens their request, where they can ask it

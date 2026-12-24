@@ -131,6 +131,8 @@ russh = { version = "0.66.1", default-features = false, features = ["aws-lc-rs",
 # Vault import/export: CSV files and zip archives (1Password 1PUX, Proton Pass), read in memory only.
 csv = "1.4"
 zip = { version = "9.9", default-features = false, features = ["deflate"] }
+# Conversations OpenClaw keeps compressed (ADR-0135): Zstandard in Rust only.
+ruzstd = "0.9"
 
 # Agent tools: JSON Schema validation without remote $ref resolution; IANA time zones bundled.
 jsonschema = { version = "0.66", default-features = false }

@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, CopyButton, Modal, Tooltip, UnstyledButton } from "@mantine/core";
+import { ActionIcon, CopyButton, Tooltip, UnstyledButton } from "@mantine/core";
 import { useElementSize } from "@mantine/hooks";
 import { layoutDiagram } from "@bragnan/client/diagram";
 import { framed, mapLink, project, shades, type World } from "@bragnan/client/map";
@@ -8,8 +8,10 @@ import type { ColorsView, DiagramView, GalleryView, MapView } from "@bragnan/cli
 import { IconExternalLink } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useState } from "react";
-import { FilePicture } from "../FilePicture";
-import { Frame, Line, useWrite } from "./parts";
+import { Carousel } from "../../pictures/Carousel";
+import { Picture, type Shown, webPicture } from "../../pictures/Picture";
+import { Viewer } from "../../pictures/Viewer";
+import { Frame, Line, useAnswer, useWrite } from "./parts";
 
 /** Boxes and arrows, in the theme's own lines. */
 export function Diagram(view: DiagramView) {
@@ -271,36 +273,32 @@ export function MapOf({ title, points = [], countries = [], ...measure }: MapVie
   );
 }
 
-/** Pictures of Files; one press shows a picture as large as the window. */
-export function Gallery({ title, items }: GalleryView) {
+/** Pictures of Files or of pages; one press shows a picture as large as the window. */
+export function Gallery({ title, items, layout }: GalleryView) {
   const t = useTranslations("views");
+  const { id } = useAnswer();
   const [open, setOpen] = useState<number | null>(null);
-  const shown = open === null ? null : items[open];
+  const pictures = items.map(({ file, image, caption, link }): Shown => ({
+    file,
+    src: image && id ? webPicture(id, image) : undefined,
+    caption,
+    link,
+  }));
   return (
     <Frame title={title} bare>
-      <ul className="view-gallery">
-        {items.map((item, i) => (
-          <li key={i}>
-            <UnstyledButton
-              onClick={() => setOpen(i)}
-              aria-label={item.caption ? `${t("enlarge")}: ${item.caption}` : t("enlarge")}
-            >
-              <FilePicture id={item.file} alt={item.caption ?? ""} />
-            </UnstyledButton>
-            {item.caption && <span className="text-xs text-muted">{item.caption}</span>}
-          </li>
-        ))}
-      </ul>
-      <Modal
-        opened={shown !== null && shown !== undefined}
-        onClose={() => setOpen(null)}
-        size="auto"
-        centered
-        title={shown?.caption ?? title ?? t("picture")}
-        closeButtonProps={{ "aria-label": t("close") }}
-      >
-        {shown && <FilePicture id={shown.file} alt={shown.caption ?? ""} />}
-      </Modal>
+      {layout === "carousel" ? (
+        <Carousel pictures={pictures} onOpen={setOpen} label={title ?? t("picture")} />
+      ) : (
+        <ul className="view-gallery">
+          {pictures.map((p, i) => (
+            <li key={i}>
+              <Picture picture={p} small onOpen={() => setOpen(i)} />
+              {p.caption && <span className="text-xs text-muted">{p.caption}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <Viewer pictures={pictures} at={open} onAt={setOpen} />
     </Frame>
   );
 }

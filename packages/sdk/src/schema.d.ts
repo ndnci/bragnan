@@ -3589,6 +3589,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A small copy of a picture (PNG, JPEG or WebP), for a message or a gallery: decoded within limits and
+         *     encoded again, so that nothing else the file holds comes with it. 404 for anything else.
+         */
+        get: operations["getFilePicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/{id}/restore": {
         parameters: {
             query?: never;
@@ -3978,10 +3998,44 @@ export interface paths {
         get: operations["listAgentImports"];
         put?: never;
         /**
-         * Uploads an archive (zip or tar.gz, as the raw body, at most `BRAGNAN_MAX_UPLOAD_MB`) and
-         *     returns its preview. Nothing is imported yet; the archive is unpacked and deleted.
+         * Uploads an archive (zip or tar.gz, as the raw body, at most 8 GB, or `BRAGNAN_MAX_UPLOAD_MB` when it is
+         *     more) and returns its preview. Nothing is imported yet; the archive is kept, encrypted.
          */
         post: operations["createAgentImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The conversations that came from other assistants, the latest first. */
+        get: operations["listImportedConversations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/conversations/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The messages of an imported conversation, the first ones first, with what the other assistant did. */
+        get: operations["listImportedMessages"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4083,6 +4137,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The archive an import came from, as it was sent. It is kept encrypted until its owner deletes it. */
+        get: operations["getAgentImportArchive"];
+        put?: never;
+        post?: never;
+        /** Deletes the archive an import came from. What it brought stays. */
+        delete: operations["deleteAgentImportArchive"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/{id}/digest/cancel": {
         parameters: {
             query?: never;
@@ -4143,7 +4215,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Imports a previewed archive, then deletes its files and starts reading what was chosen. */
+        /**
+         * Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
+         *     starts reading what was chosen.
+         */
         post: operations["runAgentImport"];
         delete?: never;
         options?: never;
@@ -5664,6 +5739,26 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["markNotificationsRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/seen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The caller opened something: what they were told about it is read, unless it waits for a decision or
+         *     they turned this off.
+         */
+        post: operations["seenElsewhere"];
         delete?: never;
         options?: never;
         head?: never;
@@ -8893,6 +8988,12 @@ export interface components {
             id: string;
         };
         AgentImport: {
+            /**
+             * Format: int64
+             * @description The archive as it came, kept encrypted: its size.
+             */
+            archive_bytes?: number | null;
+            asked?: components["schemas"]["AgentImportAsked"] | null;
             /** Format: date-time */
             created_at: string;
             /** @description The reading of what was imported (ADR-0056). */
@@ -8908,6 +9009,41 @@ export interface components {
             report?: components["schemas"]["AgentImportReport"] | null;
             /** @description `previewed`, `running`, `done`, `failed` or `cancelled`. */
             status: string;
+            /** @description Where it is, once started. */
+            steps: components["schemas"]["AgentImportStep"][];
+        };
+        /** @description What was asked of an import: which secrets, what to leave aside, and what to read afterwards. */
+        AgentImportAsked: {
+            /**
+             * @default {
+             *       "conversations": 0,
+             *       "documents": false,
+             *       "files": false
+             *     }
+             */
+            digest: components["schemas"]["AgentImportDigestChoice"];
+            /** @default [] */
+            secrets: components["schemas"]["AgentImportChoice"][];
+            /**
+             * @description What stays in the archive.
+             * @default []
+             */
+            skip: components["schemas"]["AgentImportPart"][];
+        };
+        /** @description Something the other agent ran by itself. It arrives paused. */
+        AgentImportAutomation: {
+            /** @description Its rhythm is not kept here: it is started by hand. */
+            by_hand: boolean;
+            name: string;
+            /** @description Its rhythm, in the other agent's words. */
+            rhythm: string;
+            /** @description It was running there. */
+            was_on: boolean;
+        };
+        AgentImportCheck: {
+            lines: components["schemas"]["AgentImportCounted"][];
+            /** @description Nothing is missing. */
+            whole: boolean;
         };
         /**
          * @description A secret the person ticked: into the vault, or into a model provider when it is a key of
@@ -8926,9 +9062,46 @@ export interface components {
             title: string;
         };
         AgentImportConversations: {
+            /**
+             * @description What is seen and not shown among the messages, and why.
+             * @default {
+             *       "copies": 0,
+             *       "internal": 0,
+             *       "masked": 0,
+             *       "missing": 0,
+             *       "undone": 0
+             *     }
+             */
+            aside: components["schemas"]["ImportedAside"];
+            /**
+             * @description What it ran by itself.
+             * @default 0
+             */
+            automations: number;
+            /**
+             * @description Those that went another way from a point of another one.
+             * @default 0
+             */
+            branches: number;
+            /**
+             * @description Conversations with the person.
+             * @default 0
+             */
             conversations: number;
+            /**
+             * @description Work the other agent gave to helpers of its own.
+             * @default 0
+             */
+            helpers: number;
+            /** @default 0 */
             messages: number;
+            /** @default  */
             path: string;
+            /**
+             * @description The records of the other agent they are put together from: a long conversation is several.
+             * @default 0
+             */
+            records: number;
         };
         /** @description Estimated tokens to read some imported text, by pieces (ADR-0056). */
         AgentImportCost: {
@@ -8938,6 +9111,15 @@ export interface components {
             tokens_in: number;
             /** Format: int64 */
             tokens_out: number;
+        };
+        /** @description One kind of thing, counted at both ends. */
+        AgentImportCounted: {
+            /** @description In the archive. */
+            expected: number;
+            /** @description In Bragnan. */
+            there: number;
+            /** @description `conversations`, `messages`, `files`, `tasks` or `automations`. */
+            what: string;
         };
         /** @description Where the reading stands, shown with the import. */
         AgentImportDigest: {
@@ -9045,16 +9227,29 @@ export interface components {
             /** @description `new`, `updated` (a newer value of a known fact) or `conflict` (the person decides). */
             outcome: string;
         };
+        /** @description What the person chose not to import, and how many there are in the archive. */
+        AgentImportLeftOut: {
+            count: number;
+            part: components["schemas"]["AgentImportPart"];
+        };
         /** @description A file (or part of one) that is not imported, and why. */
         AgentImportNote: {
             path: string;
             /**
-             * @description `holds_secret`, `subscription_login`, `login_state`, `database`, `session_database`,
-             *     `derived_index`, `too_large`, `too_many_files`, `unreadable`, `skill_invalid`, ….
+             * @description `holds_secret`, `subscription_login`, `login_state`, `database`, `damaged`, `derived_index`,
+             *     `installed`, `git_history`, `older_copies`, `logs`, `link`, `too_large`, `too_many_files`,
+             *     `unreadable`, `program`, ….
              */
             reason: string;
         };
+        /**
+         * @description A kind of thing an import can leave aside when it is asked to: it stays in the archive. Secrets are ticked
+         *     one by one instead ([`Choice`]).
+         * @enum {string}
+         */
+        AgentImportPart: "memory" | "skills" | "files" | "conversations" | "automations" | "tasks";
         AgentImportPreview: {
+            automations: components["schemas"]["AgentImportAutomation"][];
             conversations: components["schemas"]["AgentImportConversations"][];
             digest: components["schemas"]["AgentImportDigestPlan"];
             /** @description Files copied into Files, under `Imports/<platform>/` (the first 2,000 listed). */
@@ -9068,6 +9263,7 @@ export interface components {
             memory: components["schemas"]["AgentImportDoc"][];
             not_imported: components["schemas"]["AgentImportNote"][];
             platform: components["schemas"]["Platform"];
+            projects: components["schemas"]["AgentImportProject"][];
             secrets: components["schemas"]["AgentImportSecret"][];
             skills: components["schemas"]["AgentImportSkill"][];
         };
@@ -9082,6 +9278,10 @@ export interface components {
             model: string;
             /** Format: int64 */
             output_per_mtok: number;
+        };
+        AgentImportProject: {
+            name: string;
+            tasks: number;
         };
         /** @description An import over SSH waiting for its folder, or what became of it. */
         AgentImportRemote: {
@@ -9118,7 +9318,19 @@ export interface components {
         };
         /** @description What an import did. Names, paths and counts only. */
         AgentImportReport: {
+            /** @description What was seen in them and is not among their messages, and why. */
+            aside: components["schemas"]["ImportedAside"];
+            /** @description What it ran by itself, paused here. */
+            automations: number;
+            /** @description Those whose rhythm is not kept here: they are started by hand. */
+            automations_by_hand: number;
+            /** @description Those an earlier import made. */
+            automations_known: number;
+            /** @description Work of helpers and automations, kept with the conversations. */
+            background: number;
+            check?: components["schemas"]["AgentImportCheck"] | null;
             conversation_duplicates: number;
+            /** @description Conversations with the person, those that went another way included. */
             conversations: number;
             /** @description Other documents copied to Files that also became memory documents. */
             documents: number;
@@ -9136,13 +9348,18 @@ export interface components {
             folder_id?: string | null;
             /** @description Instructions files that became memory documents. */
             instructions: number;
+            /** @description What was left aside because the person asked for it: it can still be imported from the archive. */
+            left_out: components["schemas"]["AgentImportLeftOut"][];
             logins: components["schemas"]["AgentImportNote"][];
             /** @description Memory files that became memory documents. */
             memory_documents: number;
             messages: number;
             not_imported: components["schemas"]["AgentImportNote"][];
+            projects: number;
             secrets: components["schemas"]["AgentImportSecretResult"][];
             skills: components["schemas"]["AgentImportSkillResult"][];
+            tasks: number;
+            tasks_known: number;
         };
         AgentImportSecret: {
             /** @description A chat bot token (`telegram`, `discord`, `slack`). */
@@ -9182,6 +9399,16 @@ export interface components {
             path: string;
             /** Format: uuid */
             skill_id?: string | null;
+        };
+        /** @description One step of an import, as its window shows it. */
+        AgentImportStep: {
+            done: number;
+            /** @description `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`. */
+            id: string;
+            /** @description `waiting`, `running`, `done` or `failed`. */
+            state: string;
+            /** @description How many there are to do, 0 when there is nothing. */
+            total: number;
         };
         /** @description Where a verified domain redirects. */
         AllowedDomain: {
@@ -12258,6 +12485,99 @@ export interface components {
             skipped: number;
             sources: number;
         };
+        /**
+         * @description What was seen in a conversation and is not among its messages, counted: nothing is left out
+         *     without a word.
+         */
+        ImportedAside: {
+            /** @description Copies of a message already there (a long conversation continued in another record). */
+            copies: number;
+            /** @description Notes the other agent wrote for its model only: summaries, reminders, scaffolding. */
+            internal: number;
+            /** @description Lines hidden because they looked like a password or a key. */
+            masked: number;
+            /** @description Messages the other agent names, whose text is not in what was given. */
+            missing?: number;
+            /** @description Messages the person had undone in the other agent, or answers another one took the place of. */
+            undone: number;
+        };
+        /** @description A file or a picture of a message. */
+        ImportedAttachment: {
+            /**
+             * Format: uuid
+             * @description Its copy in Files, once imported.
+             */
+            file_id?: string | null;
+            name: string;
+            /** @description Where the other agent had it. */
+            path?: string | null;
+        };
+        ImportedConversation: {
+            /**
+             * Format: int64
+             * @description Other ways it took and work of helpers, to open under it.
+             */
+            beside: number;
+            /** @description Where it took place, as the other assistant names it (`telegram`, `cli`…). */
+            channel?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description `chat`, `branch`, `helper` or `automation`. */
+            kind: string;
+            /** Format: date-time */
+            last_at: string;
+            /** Format: int64 */
+            messages: number;
+            /** @description The assistant it came from. */
+            platform: string;
+            /** Format: date-time */
+            started_at: string;
+            title?: string | null;
+        };
+        ImportedConversations: {
+            conversations: components["schemas"]["ImportedConversation"][];
+            /** @description Ask again with `before` = the last one's id. */
+            more: boolean;
+            /**
+             * Format: int64
+             * @description How many there are in all, on every page.
+             */
+            total: number;
+        };
+        /** @description What goes with a message besides its text. */
+        ImportedExtra: {
+            attachments?: components["schemas"]["ImportedAttachment"][];
+            model?: string | null;
+            steps?: components["schemas"]["ImportedStep"][];
+            thinking?: string | null;
+        };
+        ImportedMessage: {
+            /** Format: date-time */
+            at: string;
+            /** @description Markdown, as it was written. */
+            content: string;
+            extra?: components["schemas"]["ImportedExtra"] | null;
+            /** Format: uuid */
+            id: string;
+            /** @description `user` or `agent`. */
+            role: string;
+        };
+        ImportedMessages: {
+            conversation: components["schemas"]["ImportedConversation"];
+            messages: components["schemas"]["ImportedMessage"][];
+            /** @description Ask again with `after` = the last one's id. */
+            more: boolean;
+        };
+        /** @description One thing the other agent did on its way to an answer. */
+        ImportedStep: {
+            /** @description The input or the result was longer than what is kept here. */
+            cut?: boolean;
+            failed?: boolean;
+            input?: string;
+            output?: string | null;
+            /** @description The tool, as the other agent named it. */
+            tool: string;
+        };
         Inbox: {
             items: components["schemas"]["Notification"][];
             /**
@@ -13946,6 +14266,8 @@ export interface components {
              */
             digest_hour: number;
             email_enabled: boolean;
+            /** @description What was decided or seen elsewhere is read by itself in the inbox (`crate::follow`). */
+            follow?: boolean;
             kinds?: {
                 [key: string]: components["schemas"]["NotificationKindChannels"];
             };
@@ -15470,6 +15792,8 @@ export interface components {
             digest?: components["schemas"]["AgentImportDigestChoice"];
             /** @description The secrets to import, by their id in the preview; the others are left out. */
             secrets?: components["schemas"]["AgentImportChoice"][];
+            /** @description What stays in the archive, to import later or never. Everything comes by default. */
+            skip?: components["schemas"]["AgentImportPart"][];
         };
         RunDto: {
             /** @description The files sent with it (ids in Files), in the same answer only: what asking again needs. */
@@ -15498,6 +15822,8 @@ export interface components {
             created_at: string;
             error_code?: string | null;
             error_message?: string | null;
+            /** @description Those of them the person can still open, as they are shown with what was asked. */
+            files?: components["schemas"]["SentFileDto"][] | null;
             /** Format: date-time */
             finished_at?: string | null;
             /** Format: uuid */
@@ -15767,6 +16093,20 @@ export interface components {
         };
         /** @enum {string} */
         SecretKind: "api_key" | "login" | "note";
+        /** @description What was just opened, as the `subject` of a notification says it. */
+        Seen: {
+            /** @description What it names; none when there is only one (`health`). */
+            id?: string | null;
+            /** @description `task`, `automation`, `settings`… */
+            kind: string;
+        };
+        SeenResult: {
+            /**
+             * Format: int64
+             * @description How many notifications are read now.
+             */
+            updated: number;
+        };
         /** @description Where the examples go, asked by the person from the screen. */
         SendTeaching: {
             /** @description The small model to start from. */
@@ -15777,6 +16117,16 @@ export interface components {
              */
             limit_usd?: number | null;
             service: components["schemas"]["TeachingServiceName"];
+        };
+        /** @description A file sent with a request. */
+        SentFileDto: {
+            /** Format: uuid */
+            id: string;
+            /** @description Read from its bytes: a picture (`image/…`) has a small copy at `/files/{id}/picture`. */
+            mime: string;
+            name: string;
+            /** Format: int64 */
+            size: number;
         };
         /** @description Everything the manager can do. */
         ServerAction: {
@@ -27134,6 +27484,43 @@ export interface operations {
             };
         };
     };
+    getFilePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     restoreFile: {
         parameters: {
             query?: never;
@@ -27977,6 +28364,68 @@ export interface operations {
             };
         };
     };
+    listImportedConversations: {
+        parameters: {
+            query?: {
+                /** @description Words of the title or of a message. */
+                search?: string;
+                /** @description What the other assistant ran by itself, instead of the conversations. */
+                by_itself?: boolean;
+                /** @description What goes with this conversation: other ways it took, work of helpers. */
+                beside?: string;
+                /** @description The page after this conversation. */
+                before?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportedConversations"];
+                };
+            };
+        };
+    };
+    listImportedMessages: {
+        parameters: {
+            query?: {
+                /** @description The page after this message. */
+                after?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportedMessages"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listAgentImportRemotes: {
         parameters: {
             query?: never;
@@ -28220,6 +28669,80 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAgentImportArchive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteAgentImportArchive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             409: {
@@ -32129,6 +32652,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MarkedRead"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    seenElsewhere: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Seen"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeenResult"];
                 };
             };
             422: {

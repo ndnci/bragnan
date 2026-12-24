@@ -1183,7 +1183,7 @@ pub async fn purge(
     for (id, backend, key) in due {
         // A key may be in use again (a migration copied it back): never delete a live object.
         let live: bool = sqlx::query_scalar(
-            "SELECT EXISTS (SELECT 1 FROM file_versions WHERE backend_id = $1 AND object_key = $2)",
+            "SELECT EXISTS (SELECT 1 FROM stored_objects WHERE backend_id = $1 AND object_key = $2)",
         )
         .bind(backend)
         .bind(&key)

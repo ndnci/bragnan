@@ -154,6 +154,9 @@
     "added": "Tillagd",
     "removed": "Borttagen",
     "enlarge": "Se större",
+    "previousPicture": "Föregående bild",
+    "nextPicture": "Nästa bild",
+    "pictureAt": "{at} av {total}",
     "close": "Stäng",
     "copyColor": "Kopiera denna färg",
     "copied": "Kopierad",
@@ -418,5 +421,9 @@
     "composer": "Be om vad du vill här. Med gemet lägger du till bilder och filer, mikrofonen skriver det du säger, och med + väljer du djup forskning, modell eller budget. Medan den arbetar visas det den gör ovanför sfären.",
     "tabsTitle": "Och allt annat",
     "tabs": "Din inkorg, dina uppgifter och dina filer. Den sista ikonen öppnar minnet och inställningarna, där du kan visa ikonernas namn."
+  },
+  "imports": {
+    "server": "Från en server (SSH), i webbappen",
+    "notRead": "Denna fil kunde inte läsas som ett arkiv av en assistent."
   }
 }

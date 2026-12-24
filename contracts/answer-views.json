@@ -1311,7 +1311,7 @@
       }
     },
     "gallery": {
-      "about": "pictures of the person's Files",
+      "about": "pictures of the person's Files, or of pages you read; layout grid: all at a glance, carousel: one after the other, to look through",
       "schema": {
         "type": "object",
         "required": ["items"],
@@ -1320,16 +1320,28 @@
             "type": "string",
             "maxLength": 200
           },
+          "layout": {
+            "type": "string",
+            "enum": ["grid", "carousel"]
+          },
           "items": {
             "type": "array",
             "minItems": 1,
             "maxItems": 60,
             "items": {
               "type": "object",
-              "required": ["file"],
+              "anyOf": [{ "required": ["file"] }, { "required": ["image"] }],
               "properties": {
                 "file": {
                   "$ref": "#/$defs/file"
+                },
+                "image": {
+                  "$ref": "#/$defs/link",
+                  "description": "address of a picture, exactly as web_read or web_search gave it"
+                },
+                "link": {
+                  "$ref": "#/$defs/link",
+                  "description": "the page it comes from"
                 },
                 "caption": {
                   "type": "string",
@@ -1341,10 +1353,16 @@
         }
       },
       "example": {
+        "layout": "carousel",
         "items": [
           {
             "file": "0190b5a0-0000-7000-8000-000000000001",
             "caption": "The station"
+          },
+          {
+            "image": "https://example.org/tram.jpg",
+            "caption": "Tram 28",
+            "link": "https://example.org/lisbon"
           }
         ]
       }

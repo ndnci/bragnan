@@ -64,6 +64,28 @@ describe("views of an answer", () => {
     expect(out).not.toMatch(/undefined|NaN|\[object/);
   });
 
+  it("never asks an address outside of the instance for a picture, whatever is written", () => {
+    const outside = `https://evil.example/a.png?"onerror="alert(1)`;
+    for (const layout of ["grid", "carousel"] as const) {
+      const out = view("gallery", { layout, items: [{ image: outside, caption: `"><script>x</script>` }] });
+      const sources = [...out.matchAll(/ (?:src|srcset|href|poster)="([^"]*)"/g)].map((m) => m[1]!);
+      expect(sources).toEqual([`/api/v1/runs/r1/picture?url=${encodeURIComponent(outside)}`]);
+      expect(out).not.toMatch(/<script|<[^>]* onerror=/);
+    }
+    // An address that is not one of the web is no view at all: it stays as text.
+    for (const image of [
+      "javascript:alert(1)",
+      "data:text/html,<script>x</script>",
+      "//evil.example/a.png",
+      "/x",
+    ])
+      for (const item of [{ image }, { file: "0190b5a0-0000-7000-8000-000000000001", link: image }]) {
+        const text = JSON.stringify({ items: [item] });
+        const block = { kind: "code", lang: "view:gallery", text, closed: true } as const;
+        expect(readView(block)?.state).toBe("unknown");
+      }
+  });
+
   it.each([
     ["line"],
     ["area"],

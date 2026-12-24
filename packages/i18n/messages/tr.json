@@ -1349,7 +1349,7 @@
       "login_needed": "Bu bir kullanıcı adı ve parola gerektirir: bir giriş seçin.",
       "token_url": "Token veren adresi girin.",
       "not_the_login_site": "Girişin kendi sitesini (veya onun bir alt alan adını) kullanın.",
-      "unsafe_archive": "Bu arşiv güvenli bir şekilde açılamıyor (bağlantılar, dışındaki yollar veya hasarlı).",
+      "unsafe_archive": "Bu arşiv güvenli bir şekilde açılamıyor: dışarıya giden yollar içeriyor veya hasarlı.",
       "not_an_archive": "Bir zip veya tar.gz arşivi seçin.",
       "not_from_an_agent": "Bu arşiv OpenClaw, Hermes Agent, Claude Code veya bir ChatGPT dışa aktarmasından değil.",
       "invalid_card_number": "Bu geçerli bir kart numarası değil.",
@@ -1508,7 +1508,8 @@
       "model_gone": "Modelin dosyası artık Dosyalar'da değil: artık kullanılamaz. Raporu kalır.",
       "no_known_column": "Bu tabloda modelin bildiği sütunlardan hiçbiri yok.",
       "not_set_up": "Bu hizmet bu sunucuda kurulmamış.",
-      "too_few": "Henüz yeterli değil."
+      "too_few": "Henüz yeterli değil.",
+      "no_room": "Bu sunucuda bu arşiv için yer yok. Biraz yer açın, ardından tekrar deneyin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -1917,6 +1918,9 @@
     "added": "Eklendi",
     "removed": "Kaldırıldı",
     "enlarge": "Daha büyük görün",
+    "previousPicture": "Önceki resim",
+    "nextPicture": "Sonraki resim",
+    "pictureAt": "{at} / {total}",
     "close": "Kapatın",
     "copyColor": "Bu rengi kopyalayın",
     "copied": "Kopyalandı",
@@ -2732,6 +2736,11 @@
       "enable": "Günlük özet gönder",
       "hour": "Saat",
       "needsEmail": "Özet e-posta ile gönderilir: önce Bildirimlerin nereye gideceği bölümünde e-postayı açın."
+    },
+    "follow": {
+      "title": "Güncel kalan bir gelen kutusu",
+      "intro": "Bir bildirimin, uygulamada, terminalde veya asistanınız aracılığıyla yanıtladığınızda veya ilgili içeriği açtığınızda söyleyecek bir şeyi kalmaz. Hâlâ kararınızı bekleyenler, karar verene kadar okunmamış olarak kalır.",
+      "enable": "Otomatik olarak okundu olarak işaretle"
     },
     "try": {
       "title": "Geliyorlar mı?",
@@ -7220,7 +7229,7 @@
   "agentImports": {
     "title": "Başka bir asistandan içe aktar",
     "intro": "OpenClaw, Hermes Agent, Claude Code veya ChatGPT'den talimatlarınızı, hafızanızı, becerilerinizi, konuşmalarınızı ve anahtarlarınızı getirin. Hiçbir şey içe aktarılmadan önce her şeyi görürsünüz.",
-    "sources": "Asistanın klasörünün (~/.openclaw, ~/.hermes veya ~/.claude) bir zip veya tar.gz dosyasını veya ChatGPT'nin size gönderdiği veri dışa aktarımını yükleyin. İçe aktarma bittiğinde arşiv silinir.",
+    "sources": "Asistanı durdurun, ardından klasörünün (~/.openclaw, ~/.hermes veya ~/.claude) zip ya da tar.gz arşivini veya ChatGPT'nin size gönderdiği veri dışa aktarımını yükleyin. İçe aktardığınız arşiv, siz silene kadar şifreli olarak saklanır: yolda hiçbir şey kaybolamaz.",
     "choose": "Bir arşiv seç",
     "uploading": "Arşiv yükleniyor",
     "reading": "Arşiv okunuyor…",
@@ -7266,7 +7275,7 @@
     },
     "preview": {
       "title": "{platform}'dan içe aktarmadan önce",
-      "intro": "Henüz hiçbir şey içe aktarılmadı. Neyin nereye gittiğini kontrol edin, saklanacak sırları işaretleyin, ardından içe aktarın.",
+      "intro": "Henüz hiçbir şey içe aktarılmadı. Neyin nereye gittiğini kontrol edin, ardından içe aktarın.",
       "instructions": "Talimatlar, sizin için nasıl çalışılacağı olarak okunur",
       "memory": "Hafıza",
       "skills": "Beceriler, incelemenizi bekliyor",
@@ -7279,24 +7288,48 @@
       "logins": "Arkada kalan oturum açmalar",
       "loginsIntro": "Başka bir ürünün aboneliğine yapılan oturum açmalar asla içe aktarılmaz. İhtiyacınız olan yerde o hizmete tekrar oturum açın.",
       "files": "Dosyalar, İçe Aktarımlar, {platform} klasörüne kopyalandı",
-      "filesSize": "{count, plural, one {# dosya} other {# dosya}}, {size}",
       "filesMore": "ve {count} tane daha",
       "notImported": "İçe aktarılmadı",
-      "empty": "Başka dosya yok.",
       "run": "İçe Aktar",
-      "cancel": "İptal"
+      "cancel": "İptal",
+      "conversationsIntro": "Her konuşma, sırası, biçimlendirmesi, kodu, adımları ve dosyalarıyla bütün olarak gelir. Diğer asistanın böldüğü uzun bir konuşmanın parçaları yeniden birleştirilir.",
+      "joined": "{count, plural, one {# parçadan yeniden birleştirildi} other {# parçadan yeniden birleştirildi}}",
+      "helpers": "{count, plural, one {kendi konuşması içinde # yardımcı} other {kendi konuşmaları içinde # yardımcı}}",
+      "itself": "{count, plural, one {# tanesini bir otomasyon başlattı} other {# tanesini otomasyonlar başlattı}}",
+      "people": "Konuşmalar ve notlar okunmadan onları kimse sayamaz. Aşağıdaki okuma açıksa Bragnan bulduğu kişileri Bellek, Kişiler bölümüne ekler.",
+      "automationsIntro": "Hiçbir şey iki kez çalışmasın diye duraklatılmış olarak gelirler. Diğer asistan bunu artık yapmadığında her birini açın.",
+      "byHand": "zamanlamasının burada bir karşılığı yok: kendiniz başlatırsınız",
+      "tasks": "{count, plural, one {# görev} other {# görev}}",
+      "vault": "Bulunan parolalar ve anahtarlar aşağıda listelenmiştir: saklamak için işaretleyin.",
+      "behindIntro": "Bu parçalar diğer asistanın dışında işe yaramaz veya okunamadı. Bragnan'ın sakladığı orijinal arşivde kalırlar.",
+      "allSecrets": "Hepsini sakla",
+      "kept": "Orijinal arşiv, siz silene kadar şifreli olarak saklanır.",
+      "choose": "İstemediklerinizin işaretini kaldırın: orijinal arşivde kalır ve daha sonra içe aktarabilirsiniz.",
+      "all": "Hepsini işaretle",
+      "none": "Tüm işaretleri kaldır",
+      "nothing": "Hiçbir şey işaretlenmedi."
     },
     "report": {
       "title": "{platform} kaynağından içe aktarıldı",
-      "failed": "İçe aktarma işlemi bitmeden durdu. Tekrar denemek için arşivi yeniden yükleyin.",
-      "instructions": "Bellek belgelerinizde {count, plural, one {# talimat dosyası} other {# talimat dosyası}}",
-      "memory": "Bellek belgelerinizde {count, plural, one {# bellek dosyası} other {# bellek dosyası}}",
-      "skills": "İncelemenizi bekleyen {count, plural, one {# beceri} other {# beceri}}",
-      "conversations": "{count, plural, one {# sohbet} other {# sohbet}} ({messages, plural, one {# mesaj} other {# mesaj}})",
-      "files": "Dosyalar, İçe Aktarımlar, {platform} klasörüne kopyalanan {count, plural, one {# dosya} other {# dosya}}",
+      "failed": "İçe aktarma bitmeden durdu ve arşivi artık burada değil. Tekrar denemek için yeniden yükleyin: hiçbir şey iki kez eklenmez.",
       "duplicates": "{count, plural, one {# zaten buradaydı} other {# zaten buradaydı}}",
       "skillErrors": "Beceriler içe aktarılmadı",
-      "documents": "Bragnan'ın alıntı yapabileceği {count, plural, one {# diğer belge} other {# diğer belge}}"
+      "intro": "Her kart, içe aktarılanların şimdi bulunduğu yeri açar.",
+      "paused": "{count, plural, one {# otomasyon duraklatıldı: diğer asistan bunu artık yapmadığında açın.} other {# otomasyon duraklatıldı: diğer asistan bunu artık yapmadığında her birini açın.}}",
+      "byHand": "{count, plural, one {# otomasyonun zamanlamasının burada bir karşılığı yok: kendiniz başlatırsınız, açıklamasında ne zaman çalıştığı yazar.} other {# otomasyonun zamanlamasının burada bir karşılığı yok: kendiniz başlatırsınız, açıklamalarında ne zaman çalıştıkları yazar.}}",
+      "aside": {
+        "copies": "{count, plural, one {# mesaj iki kez vardı: bir kez içe aktarıldı.} other {# mesaj iki kez vardı: bir kez içe aktarıldı.}}",
+        "undone": "{count, plural, one {Geri aldığınız veya yeniden yanıtlanmasını istediğiniz # mesaj atlandı.} other {Geri aldığınız veya yeniden yanıtlanmasını istediğiniz # mesaj atlandı.}}",
+        "internal": "{count, plural, one {Diğer asistanın kendisi için yazdığı # not atlandı.} other {Diğer asistanın kendisi için yazdığı # not atlandı.}}",
+        "masked": "{count, plural, one {Parola veya anahtara benzeyen # satır gizlendi.} other {Parola veya anahtara benzeyen # satır gizlendi.}}",
+        "missing": "{count, plural, one {Diğer asistan # mesajdan söz ediyor, ancak metni arşivde değil.} other {Diğer asistan # mesajdan söz ediyor, ancak metinleri arşivde değil.}}"
+      },
+      "left": {
+        "title": "İsteğiniz üzerine içe aktarılmadı",
+        "hint": "Hâlâ orijinal arşivde.",
+        "gone": "Orijinal arşiv silindi: bunu içe aktarmak için tekrar yükleyin.",
+        "run": "Şimdi içe aktar"
+      }
     },
     "outcomes": {
       "vault": "Kasanızda",
@@ -7309,22 +7342,50 @@
       "subscription_login": "Bir aboneliğe oturum açma",
       "login_state": "Oturum açma ve sohbet uygulaması durumu",
       "database": "Veritabanı",
-      "session_database": "Oturum veritabanı, henüz okunmadı",
       "derived_index": "Arama dizini, Bragnan tarafından yeniden oluşturuldu",
       "too_large": "Çok büyük",
-      "too_many_files": "Çok fazla dosya",
+      "too_many_files": "Dosyalar bölümü için çok fazla dosya",
       "unreadable": "Okunamadı",
       "quota": "Depolama alanınız dolu",
       "failed": "Kopyalanamadı",
-      "agent_not_set_up": "Asistanınız henüz ayarlanmadı"
+      "agent_not_set_up": "Asistanınız henüz ayarlanmadı",
+      "program": "Asistanın modeli olmadan çalışıyordu: dosyası Dosyalar'da",
+      "automation_refused": "Oluşturulamayan otomasyon",
+      "project_refused": "Oluşturulamayan proje",
+      "notes_cut": "Bir görev için çok uzun notlar: başlangıcı görevde, tamamı Dosyalar'da",
+      "installed": "Asistanın kendi programının veya yüklediği kütüphanelerin parçası",
+      "git_history": "Bir kod projesinin sürüm geçmişi, dosyaları içe aktarıldı",
+      "older_copies": "Aynı verilerin eski kopyaları",
+      "logs": "Günlükler ve geçici dosyalar",
+      "link": "Başka bir yere giden bağlantı, asla izlenmez",
+      "damaged": "Asistan içine yazarken kopyalandı: sonu eksik olabilir. Asistanı durdurun, ardından arşivi tekrar oluşturun."
     },
     "conversations": {
       "title": "İçe aktarılan sohbetler",
-      "intro": "Salt okunur. Bir konuyu ele almak için yeni bir sohbet başlatın: içe aktardığınız bellek sizinle gelir.",
+      "intro": "Sizin ve diğer asistanın söylediği her şey, okumak ve aramak için. Bir konuya devam etmek için yeni bir konuşma başlatın: içe aktardığınız bellek sizinle gelir.",
       "none": "Henüz içe aktarılmış sohbet yok.",
       "untitled": "Başlıksız",
       "you": "Siz",
-      "assistant": "Asistan"
+      "assistant": "Asistan",
+      "views": {
+        "chats": "Sizinle",
+        "itself": "Kendi başına"
+      },
+      "search": "Bu konuşmalarda ara",
+      "notFound": "Hiçbir konuşma bu kelimeleri içermiyor.",
+      "noneItself": "Burada hiçbir şey yok: bunlar diğer asistanın otomasyonlarının başlattığı konuşmalar.",
+      "total": "{count, plural, one {# konuşma} other {# konuşma}}",
+      "more": "Daha fazla konuşma göster",
+      "moreMessages": "Geri kalanını göster",
+      "messages": "{count, plural, one {# mesaj} other {# mesaj}}",
+      "beside": "{count, plural, one {onunla birlikte # tane daha} other {onunla birlikte # tane daha}}",
+      "gone": "Bu konuşma açılamadı. Silinmiş olabilir.",
+      "thinking": "Nasıl düşündüğü",
+      "steps": "{count, plural, one {# adım} other {# adım}}",
+      "stepFailed": "başarısız",
+      "stepCut": "Tamamını göstermek için çok uzun: kalanı orijinal arşivde.",
+      "attachmentAt": "Bu dosya {path} konumundaydı. İçe aktarılmadı.",
+      "attachmentMissing": "Arşivde bu dosyanın yalnızca adı var."
     },
     "digest": {
       "choose": "Bragnan'ın ondan öğrenmek için okuduğu şey",
@@ -7434,7 +7495,7 @@
       },
       "fetch": {
         "title": "Klasörü getir",
-        "intro": "Klasör sunucuda arşivlenir, SSH üzerinden buraya gönderilir ve bir şey içe aktarılmadan önce önizlenir.",
+        "intro": "Önce diğer asistanı durdurun, böylece son mesajları klasöründe olur. Klasör daha sonra sunucuda arşivlenir, SSH üzerinden buraya gönderilir ve hiçbir şey içe aktarılmadan önce her şeyi görürsünüz. Kendi programı ve eski yedekleri sunucuda kalır.",
         "go": "Getir ve önizle",
         "running": "Getiriliyor…",
         "needs": "Önce sunucunun parmak izini gösterin, ardından aynı olduğunu işaretleyin."
@@ -7454,12 +7515,96 @@
     },
     "statusInfo": {
       "previewed": "Arşiv okundu. Ne tutacağınızı seçene kadar hiçbir şey içe aktarılmaz.",
-      "running": "Seçtiğiniz şey kopyalanıyor. Bu sayfadan ayrılabilirsiniz.",
+      "running": "Seçtikleriniz içe aktarılıyor. Bu sayfadan ayrılabilirsiniz.",
       "done": "Seçtiğiniz her şey artık Bragnan'da.",
-      "failed": "Bir hata, içe aktarmayı bitmeden durdurdu.",
+      "failed": "İçe aktarma bitmeden durdu. O ana kadar içe aktarılanlar kalır.",
       "cancelled": "Bu içe aktarma iptal edildi: ondan başka bir şey gelmez."
     },
-    "platformInfo": "Bu sohbetin içe aktarıldığı asistan."
+    "platformInfo": "Bu sohbetin içe aktarıldığı asistan.",
+    "cards": {
+      "names": {
+        "memory": "Bellek",
+        "conversations": "Sohbetler",
+        "people": "Kişiler",
+        "automations": "Otomasyonlar",
+        "tasks": "Görevler",
+        "vault": "Kasa",
+        "skills": "Beceriler",
+        "files": "Dosyalar",
+        "behind": "İçe aktarılmadı"
+      },
+      "goes": {
+        "memory": "bellek belgelerinize",
+        "conversations": "içe aktarılan konuşmalara",
+        "people": "Bellek, Kişiler",
+        "automations": "duraklatıldı, Otomasyonlar'a",
+        "tasks": "Görevler'e",
+        "vault": "yalnızca işaretledikleriniz",
+        "skills": "Beceriler'e, incelemenizi bekler",
+        "files": "Dosyalar, Imports",
+        "behind": "nedenini gör"
+      },
+      "there": {
+        "memory": "bellek belgelerinizde",
+        "conversations": "aşağıda, okumak ve aramak için",
+        "people": "Bellek, Kişiler",
+        "automations": "duraklatıldı, Otomasyonlar'da",
+        "tasks": "Görevler'de",
+        "vault": "kasanızda",
+        "skills": "Beceriler'de, incelemenizi bekler",
+        "files": "Dosyalar, Imports",
+        "behind": "nedenini görün"
+      },
+      "peopleLater": "Bragnan okurken bulacak",
+      "messages": "{count, plural, one {# mesaj} other {# mesaj}}",
+      "background": "{count, plural, one {# tanesini asistan tek başına yaptı} other {# tanesini asistan tek başına yaptı}}",
+      "projects": "{count, plural, one {# proje} other {# proje}}",
+      "short": "Burada bir şey eksik",
+      "choose": "İçe aktar: {what}"
+    },
+    "steps": {
+      "title": "{platform} içe aktarılıyor",
+      "titleFailed": "{platform} içe aktarımı durdu",
+      "titleDone": "{platform} içe aktarıldı",
+      "names": {
+        "memory": "Talimatlar ve bellek",
+        "skills": "Beceriler",
+        "secrets": "Parolalar ve anahtarlar",
+        "files": "Dosyalar",
+        "conversations": "Sohbetler",
+        "projects": "Otomasyonlar, projeler ve görevler",
+        "check": "Kontrol"
+      },
+      "checkHint": "Her şey yeniden sayılır ve arşivle karşılaştırılır.",
+      "nothing": "Burada içe aktarılacak bir şey yok",
+      "of": "{done} / {total}",
+      "stoppedHere": "İçe aktarma bu adımda durdu.",
+      "closable": "Bu pencereyi kapatabilir veya sayfadan ayrılabilirsiniz: içe aktarma devam eder ve buradan ona dönebilirsiniz.",
+      "failed": "İçe aktarılmış olanlar yerinde ve arşiv duruyor. Tekrar deneyin: içe aktarma kaldığı yerden devam eder ve hiçbir şey iki kez eklenmez.",
+      "progress": "İçe aktarma ilerlemesi",
+      "show": "Adımları gör",
+      "see": "Sonucu gör"
+    },
+    "check": {
+      "whole": "Arşivin içerdiği her şey burada",
+      "chosen": "Seçtiğiniz her şey burada",
+      "missing": "Bir şey eksik",
+      "line": "{what}: {there} / {expected}",
+      "what": {
+        "conversations": "Konuşmalar",
+        "messages": "Mesajlar",
+        "files": "Dosyalar",
+        "tasks": "Görevler",
+        "automations": "Otomasyonlar"
+      },
+      "missingHint": "Arşivde hâlâ var: “İçe aktarılmadı” neyin ve neden eksik olduğunu gösterir."
+    },
+    "archive": {
+      "title": "Orijinal arşiv, {size}",
+      "hint": "Yalnızca sizin için şifreli olarak saklanır. Hiçbir şeyin eksik olmadığından emin olduğunuzda silin.",
+      "download": "İndir",
+      "confirm": "Orijinal arşiv silinsin mi? İçe aktarılanlar kalır, ancak içe aktarılmayanlar artık ondan alınamaz."
+    }
   },
   "outgoing": {
     "title": "Giden e-posta",
@@ -8089,6 +8234,7 @@
       "admin_user_reactivated": "Bir hesabı yeniden etkinleştirdi",
       "agent_import_digest": "Başka bir asistandan içe aktarılanı okudu",
       "agent_import_run": "Başka bir asistandan içe aktardı",
+      "agent_import_archive_deleted": "Bir içe aktarmanın arşivini sildi",
       "app_blocked": "Bir uygulamayı engelledi",
       "app_draft_installed": "Asistan tarafından yazılan bir uygulamayı yükledi",
       "app_draft_submitted": "Asistan tarafından yazılan bir uygulamayı kayıt defterine gönderdi",
@@ -10609,6 +10755,7 @@
       "agent_research": "Derin araştırma",
       "agent_run": "İstek",
       "agent_import_digest": "Bir içe aktarmayı okuma",
+      "agent_import_run": "Başka bir asistandan içe aktarma",
       "apps_publications_check": "Kataloğa ne karar verdiğini sorma",
       "apps_python_runtime": "Uygulamalar için Python hazırlama",
       "apps_review": "Bir uygulamanın güvenlik incelemesi",

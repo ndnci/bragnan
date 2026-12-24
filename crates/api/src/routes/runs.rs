@@ -153,6 +153,30 @@ pub struct RunDto {
     /// The files sent with it (ids in Files), in the same answer only: what asking again needs.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub attachments: Option<Vec<Uuid>>,
+    /// Those of them the person can still open, as they are shown with what was asked.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub files: Option<Vec<SentFileDto>>,
+}
+
+/// A file sent with a request.
+#[derive(Serialize, ToSchema)]
+pub struct SentFileDto {
+    pub id: Uuid,
+    pub name: String,
+    /// Read from its bytes: a picture (`image/…`) has a small copy at `/files/{id}/picture`.
+    pub mime: String,
+    pub size: i64,
+}
+
+impl From<runs::SentFile> for SentFileDto {
+    fn from(f: runs::SentFile) -> Self {
+        SentFileDto {
+            id: f.id,
+            name: f.name,
+            mime: f.mime,
+            size: f.size,
+        }
+    }
 }
 
 pub(crate) fn rfc3339(t: time::OffsetDateTime) -> String {
@@ -195,6 +219,7 @@ impl From<Run> for RunDto {
             private: r.private,
             question: None,
             attachments: None,
+            files: None,
         }
     }
 }
@@ -357,9 +382,17 @@ pub async fn get(
     let run = runs::get(&mut tx, id).await?;
     let asked = runs::question(&mut tx, &run).await?;
     let (question, attachments) = asked.map(|m| (m.content, m.attachments)).unzip();
+    let files = match &attachments {
+        Some(ids) if !ids.is_empty() => {
+            let sent = runs::sent_files(&mut tx, ids).await?;
+            Some(sent.into_iter().map(Into::into).collect())
+        }
+        _ => None,
+    };
     Ok(Json(RunDto {
         question,
         attachments,
+        files,
         ..run.into()
     }))
 }

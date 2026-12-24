@@ -437,18 +437,19 @@ async fn sharing_roles_assignment_and_reminders() {
     assert!(tasks::get(&mut tx, private.id).await.is_err());
     let seen = tasks::get(&mut tx, shared.id).await.unwrap();
     assert!(seen.can_edit);
-    tasks::update(
-        &mut tx,
-        Actor::user(bob.user_id),
-        shared.id,
-        Fields {
-            status: Some(Status::InProgress),
-            ..Default::default()
-        },
-    )
-    .await
-    .unwrap();
-    assert_eq!(notify::mark_read(&mut tx, None).await.unwrap(), 1);
+    // What his agent does with it, he has not seen; what he changes himself, he has.
+    let by_agent = Actor::agent(bob.user_id, Uuid::now_v7());
+    tasks::update(&mut tx, by_agent, shared.id, Fields::default())
+        .await
+        .unwrap();
+    assert_eq!(notify::unread_count(&mut tx).await.unwrap(), 1);
+    let started = Fields {
+        status: Some(Status::InProgress),
+        ..Default::default()
+    };
+    tasks::update(&mut tx, Actor::user(bob.user_id), shared.id, started)
+        .await
+        .unwrap();
     assert_eq!(notify::unread_count(&mut tx).await.unwrap(), 0);
     tx.commit().await.unwrap();
 

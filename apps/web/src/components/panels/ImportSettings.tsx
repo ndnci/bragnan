@@ -11,7 +11,15 @@ import {
   SegmentedControl,
   Switch,
 } from "@mantine/core";
-import { IconAlertTriangle, IconBrain, IconFileImport, IconMessages } from "@tabler/icons-react";
+import {
+  IconAlertTriangle,
+  IconArchive,
+  IconBrain,
+  IconDownload,
+  IconFileImport,
+  IconListDetails,
+  IconTrash,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { assistantBrands } from "@/lib/brands";
@@ -19,20 +27,33 @@ import {
   useAgentImportDigest,
   useAgentImports,
   useCancelAgentImport,
-  useConversationMessages,
-  useImportedConversations,
+  useDeleteAgentImportArchive,
   useRunAgentImport,
   useUploadAgentImport,
   type AgentImport,
   type AgentImportChoice,
-  type AgentImportCost,
+  type AgentImportDigestChoice,
+  type AgentImportPart,
 } from "@/lib/api";
+import { confirmAction } from "@/lib/confirm";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import {
+  cardsOfPreview,
+  cardsOfReport,
+  costOf,
+  IMPORT_PARTS,
+  isPart,
+  priceOf,
+  type ImportPlace,
+} from "@/lib/importCards";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { ServiceMark } from "../BrandLogo";
 import { ProviderMark } from "../ProviderMark";
-import { InfoBadge } from "../Explain";
+import { DisabledReason, InfoBadge } from "../Explain";
+import { ImportCards, useFileSize } from "./agentImport/ImportCards";
+import { ImportedConversations } from "./agentImport/ImportedConversations";
+import { Counted, ImportProgress, ProgressLine } from "./agentImport/ImportProgress";
 import { SshImport } from "./ImportSsh";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -44,19 +65,85 @@ const STATUS_COLOR: Record<string, string> = {
   cancelled: "gray",
 };
 
-/** My Bragnan → Import (ADR-0055): bring what another assistant knows, after a preview. */
+const NOT_READ: AgentImportDigestChoice = { documents: false, files: false, conversations: 0 };
+
+/** My Bragnan → Import (ADR-0055, ADR-0135): bring what another assistant knows, after seeing all of it. */
 export function ImportSettings() {
   const t = useTranslations("agentImports");
   const ago = useRelativeTime();
+  const notify = useNotify();
   const imports = useAgentImports();
+  const run = useRunAgentImport();
+  const { view, entry } = usePanelRoute("account");
   const [shown, setShown] = useState<string | null>(null);
+  const [steps, setSteps] = useState(false);
   const current = imports.data?.find((i) => i.id === shown) ?? imports.data?.[0];
+  const start = (
+    item: AgentImport,
+    secrets: AgentImportChoice[],
+    digest: AgentImportDigestChoice,
+    skip: AgentImportPart[],
+  ) =>
+    run.mutate(
+      { id: item.id, secrets, digest, skip },
+      {
+        onSuccess: () => {
+          setShown(item.id);
+          setSteps(true);
+        },
+        onError: notify.error,
+      },
+    );
+  const again = (item: AgentImport) =>
+    start(item, item.asked?.secrets ?? [], item.asked?.digest ?? NOT_READ, item.asked?.skip ?? []);
+  /** One of the things left aside, from the same archive. A reading that was stopped stays so. */
+  const alsoImport = (item: AgentImport, part: AgentImportPart) =>
+    start(
+      item,
+      item.asked?.secrets ?? [],
+      item.digest.status === "cancelled" ? NOT_READ : (item.asked?.digest ?? NOT_READ),
+      (item.report?.left_out ?? []).map((l) => l.part).filter((p) => p !== part),
+    );
 
   return (
     <div className="flex flex-col gap-4">
       <Upload onUploaded={setShown} />
-      {current?.status === "previewed" && <PreviewCard key={current.id} item={current} />}
-      {current && (current.status === "done" || current.status === "failed") && <ReportCard item={current} />}
+      {current?.status === "previewed" && (
+        <PreviewCard
+          key={current.id}
+          item={current}
+          starting={run.isPending}
+          onStart={(secrets, digest, skip) => start(current, secrets, digest, skip)}
+        />
+      )}
+      {current?.status === "running" && (
+        <Card
+          id="agent-import-running"
+          title={t("steps.title", { platform: t(`platforms.${current.platform}`) })}
+          intro={t("steps.closable")}
+          actions={<StepsButton onClick={() => setSteps(true)} />}
+        >
+          <ProgressLine item={current} />
+        </Card>
+      )}
+      {current && (current.status === "done" || current.status === "failed") && (
+        <ReportCard
+          item={current}
+          onSteps={() => setSteps(true)}
+          onAlso={(part) => alsoImport(current, part)}
+          onRetry={() => again(current)}
+          retrying={run.isPending}
+        />
+      )}
+      {current && current.steps.length > 0 && (
+        <ImportProgress
+          item={current}
+          opened={steps}
+          onClose={() => setSteps(false)}
+          onRetry={() => again(current)}
+          retrying={run.isPending}
+        />
+      )}
       {current && current.digest.status !== "none" && <DigestCard item={current} />}
       {imports.data && imports.data.length > 0 && (
         <Card id="agent-import-history" title={t("history")}>
@@ -94,8 +181,17 @@ export function ImportSettings() {
           </ul>
         </Card>
       )}
-      <ImportedConversations />
+      <ImportedConversations opened={view === "conversations" ? entry : undefined} />
     </div>
+  );
+}
+
+function StepsButton({ onClick }: { onClick: () => void }) {
+  const t = useTranslations("agentImports.steps");
+  return (
+    <Button size="xs" variant="default" leftSection={<IconListDetails size={14} />} onClick={onClick}>
+      {t("show")}
+    </Button>
   );
 }
 
@@ -200,15 +296,145 @@ function Paths({ rows }: { rows: { path: string; detail?: string }[] }) {
   );
 }
 
-function PreviewCard({ item }: { item: AgentImport }) {
+/** What one of the cards holds, by name. */
+function Held({ item, place }: { item: AgentImport; place: ImportPlace }) {
+  const t = useTranslations("agentImports");
+  const size = useFileSize();
+  const p = item.preview;
+  const reasons = (rows: typeof p.logins) => (
+    <Paths rows={rows.map((n) => ({ path: n.path, detail: t(`reasons.${n.reason}`) }))} />
+  );
+  const doc = (d: (typeof p.memory)[number]) => ({ path: d.path, detail: t(`layers.${d.layer}`) });
+  switch (place) {
+    case "memory":
+      return (
+        <>
+          {p.instructions.length > 0 && (
+            <Section title={t("preview.instructions")} count={p.instructions.length}>
+              <Paths rows={p.instructions.map(doc)} />
+            </Section>
+          )}
+          {p.memory.length > 0 && (
+            <Section title={t("preview.memory")} count={p.memory.length}>
+              <Paths rows={p.memory.map(doc)} />
+            </Section>
+          )}
+        </>
+      );
+    case "conversations":
+      return (
+        <>
+          <p className="m-0 text-xs text-muted">{t("preview.conversationsIntro")}</p>
+          <Paths
+            rows={p.conversations.map((c) => ({
+              path: c.path,
+              detail: [
+                t("conversationsCount", { count: c.conversations + c.branches, messages: c.messages }),
+                c.records > c.conversations + c.branches + c.helpers + c.automations &&
+                  t("preview.joined", { count: c.records }),
+                c.helpers > 0 && t("preview.helpers", { count: c.helpers }),
+                c.automations > 0 && t("preview.itself", { count: c.automations }),
+              ]
+                .filter(Boolean)
+                .join(" · "),
+            }))}
+          />
+        </>
+      );
+    case "people":
+      return <p className="m-0 text-xs text-muted">{t("preview.people")}</p>;
+    case "automations":
+      return (
+        <>
+          <p className="m-0 text-xs text-muted">{t("preview.automationsIntro")}</p>
+          <ul className="m-0 flex list-none flex-col gap-1 p-0">
+            {p.automations.map((a, i) => (
+              <li key={i} className="flex flex-wrap items-baseline gap-2 text-[13px]">
+                <span className="font-medium">{a.name}</span>
+                <code className="text-[11px] text-muted">{a.rhythm}</code>
+                {a.by_hand && <small className="text-[11px] text-muted">{t("preview.byHand")}</small>}
+              </li>
+            ))}
+          </ul>
+        </>
+      );
+    case "tasks":
+      return (
+        <ul className="m-0 flex list-none flex-col gap-1 p-0">
+          {p.projects.map((x, i) => (
+            <li key={i} className="flex flex-wrap items-baseline gap-2 text-[13px]">
+              <span className="font-medium">{x.name}</span>
+              <small className="text-[11px] text-muted">{t("preview.tasks", { count: x.tasks })}</small>
+            </li>
+          ))}
+        </ul>
+      );
+    case "vault":
+      return <p className="m-0 text-xs text-muted">{t("preview.vault")}</p>;
+    case "skills":
+      return (
+        <Paths
+          rows={p.skills.map((s) => ({
+            path: s.path,
+            detail: s.error ? `${t("preview.skillError")}: ${s.error}` : (s.name ?? undefined),
+          }))}
+        />
+      );
+    case "files":
+      return (
+        <>
+          <p className="m-0 text-xs text-muted">
+            {t("preview.files", { platform: t(`platforms.${item.platform}`) })}
+          </p>
+          <div className="max-h-80 overflow-auto">
+            <Paths rows={p.files.map((f) => ({ path: f.path, detail: size(f.bytes) }))} />
+          </div>
+          {p.files_total > p.files.length && (
+            <small className="text-[11px] text-muted">
+              {t("preview.filesMore", { count: p.files_total - p.files.length })}
+            </small>
+          )}
+        </>
+      );
+    case "behind":
+      return (
+        <>
+          {p.logins.length > 0 && (
+            <Section title={t("preview.logins")} count={p.logins.length}>
+              <p className="m-0 text-xs text-muted">{t("preview.loginsIntro")}</p>
+              {reasons(p.logins)}
+            </Section>
+          )}
+          {p.not_imported.length > 0 && (
+            <Section title={t("preview.notImported")} count={p.not_imported.length}>
+              <p className="m-0 text-xs text-muted">{t("preview.behindIntro")}</p>
+              {reasons(p.not_imported)}
+            </Section>
+          )}
+        </>
+      );
+  }
+}
+
+function PreviewCard({
+  item,
+  starting,
+  onStart,
+}: {
+  item: AgentImport;
+  starting: boolean;
+  onStart: (secrets: AgentImportChoice[], digest: AgentImportDigestChoice, skip: AgentImportPart[]) => void;
+}) {
   const t = useTranslations("agentImports");
   const format = useFormatter();
-  const notify = useNotify();
-  const run = useRunAgentImport();
   const cancel = useCancelAgentImport();
   const p = item.preview;
   const platform = t(`platforms.${item.platform}`);
-  const [chosen, setChosen] = useState<Record<string, AgentImportChoice>>({});
+  const [open, setOpen] = useState<ImportPlace | null>(null);
+  // Everything comes unless they say otherwise: a key left out by mistake would be missed later.
+  const [chosen, setChosen] = useState<Record<string, AgentImportChoice>>(() =>
+    Object.fromEntries(p.secrets.map((s) => [s.id, { id: s.id, as_provider: false }])),
+  );
   const toggle = (id: string, on: boolean) =>
     setChosen((c) => {
       const next = { ...c };
@@ -216,57 +442,93 @@ function PreviewCard({ item }: { item: AgentImport }) {
       else delete next[id];
       return next;
     });
-  const doc = (d: (typeof p.memory)[number]) => ({ path: d.path, detail: t(`layers.${d.layer}`) });
+  const kept = Object.keys(chosen).length;
+  const keepAll = (on: boolean) =>
+    setChosen(
+      on
+        ? Object.fromEntries(p.secrets.map((s) => [s.id, chosen[s.id] ?? { id: s.id, as_provider: false }]))
+        : {},
+    );
+  const [skip, setSkip] = useState<AgentImportPart[]>([]);
+  const comes = (part: AgentImportPart) => !skip.includes(part);
   const conversationsTotal = p.digest.conversations.length;
   const [documents, setDocuments] = useState(true);
   const [files, setFiles] = useState(false);
   const [which, setWhich] = useState<"none" | "recent" | "all">(conversationsTotal > 0 ? "recent" : "none");
   const [recent, setRecent] = useState(Math.min(20, conversationsTotal));
-  const conversations = which === "all" ? conversationsTotal : which === "recent" ? recent : 0;
-  const estimate = total([
-    documents ? p.digest.documents : null,
-    files ? p.digest.files : null,
-    ...p.digest.conversations.slice(0, conversations),
+  // Only what comes can be read.
+  const read: AgentImportDigestChoice = {
+    documents: documents && comes("memory"),
+    files: files && comes("files"),
+    conversations: !comes("conversations")
+      ? 0
+      : which === "all"
+        ? conversationsTotal
+        : which === "recent"
+          ? recent
+          : 0,
+  };
+  const estimate = costOf([
+    read.documents ? p.digest.documents : null,
+    read.files ? p.digest.files : null,
+    ...p.digest.conversations.slice(0, read.conversations),
   ]);
+  const price = priceOf(estimate, item.price);
+  const cards = cardsOfPreview(p);
+  const parts = IMPORT_PARTS.filter((part) => cards.some((c) => c.place === part));
+  const nothing = kept === 0 && parts.every((part) => !comes(part));
 
   return (
     <Card id="agent-import-preview" title={t("preview.title", { platform })} intro={t("preview.intro")}>
-      {p.instructions.length > 0 && (
-        <Section title={t("preview.instructions")} count={p.instructions.length}>
-          <Paths rows={p.instructions.map(doc)} />
-        </Section>
+      {parts.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="m-0 min-w-0 flex-1 basis-56 text-xs text-muted">{t("preview.choose")}</p>
+          {parts.length > 4 && (
+            <Button
+              size="compact-xs"
+              variant="subtle"
+              onClick={() => setSkip(skip.length > 0 ? [] : [...parts])}
+            >
+              {t(skip.length > 0 ? "preview.all" : "preview.none")}
+            </Button>
+          )}
+        </div>
       )}
-      {p.memory.length > 0 && (
-        <Section title={t("preview.memory")} count={p.memory.length}>
-          <Paths rows={p.memory.map(doc)} />
-        </Section>
-      )}
-      {p.skills.length > 0 && (
-        <Section title={t("preview.skills")} count={p.skills.length}>
-          <Paths
-            rows={p.skills.map((s) => ({
-              path: s.path,
-              detail: s.error ? `${t("preview.skillError")}: ${s.error}` : (s.name ?? undefined),
-            }))}
-          />
-        </Section>
-      )}
-      {p.conversations.length > 0 && (
-        <Section
-          title={t("preview.conversations")}
-          count={p.conversations.reduce((n, c) => n + c.conversations, 0)}
+      <ImportCards
+        cards={cards}
+        open={open}
+        onOpen={(place) => setOpen((now) => (now === place ? null : place))}
+        chosen={(place) =>
+          isPart(place)
+            ? comes(place)
+            : place === "vault"
+              ? kept === p.secrets.length || (kept > 0 ? "some" : false)
+              : null
+        }
+        onChoose={(place, on) => {
+          if (place === "vault") keepAll(on);
+          else if (isPart(place)) setSkip((s) => (on ? s.filter((x) => x !== place) : [...s, place]));
+        }}
+      />
+      {open && (
+        <div
+          role="region"
+          aria-label={t(`cards.names.${open}`)}
+          className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-3"
         >
-          <Paths
-            rows={p.conversations.map((c) => ({
-              path: c.path,
-              detail: t("conversationsCount", { count: c.conversations, messages: c.messages }),
-            }))}
-          />
-        </Section>
+          <h4 className="m-0 text-[13px] font-semibold">{t(`cards.names.${open}`)}</h4>
+          <Held item={item} place={open} />
+        </div>
       )}
       {p.secrets.length > 0 && (
         <Section title={t("preview.secrets")} count={p.secrets.length}>
           <p className="m-0 text-xs text-muted">{t("preview.secretsIntro")}</p>
+          <Checkbox
+            checked={kept === p.secrets.length}
+            indeterminate={kept > 0 && kept < p.secrets.length}
+            onChange={(e) => keepAll(e.currentTarget.checked)}
+            label={<b className="text-[13px] font-medium">{t("preview.allSecrets")}</b>}
+          />
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {p.secrets.map((s) => (
               <li
@@ -310,53 +572,23 @@ function PreviewCard({ item }: { item: AgentImport }) {
           </ul>
         </Section>
       )}
-      {p.logins.length > 0 && (
-        <Section title={t("preview.logins")} count={p.logins.length}>
-          <p className="m-0 text-xs text-muted">{t("preview.loginsIntro")}</p>
-          <Paths rows={p.logins.map((n) => ({ path: n.path, detail: t(`reasons.${n.reason}`) }))} />
-        </Section>
-      )}
-      <Section title={t("preview.files", { platform })} count={p.files_total}>
-        {p.files_total === 0 ? (
-          <Empty>{t("preview.empty")}</Empty>
-        ) : (
-          <details>
-            <summary className="cursor-pointer text-xs text-muted">
-              {t("preview.filesSize", { count: p.files_total, size: format_bytes(p.files_bytes) })}
-            </summary>
-            <div className="mt-2">
-              <Paths rows={p.files.map((f) => ({ path: f.path }))} />
-              {p.files_total > p.files.length && (
-                <small className="text-[11px] text-muted">
-                  {t("preview.filesMore", { count: p.files_total - p.files.length })}
-                </small>
-              )}
-            </div>
-          </details>
-        )}
-      </Section>
-      {p.not_imported.length > 0 && (
-        <Section title={t("preview.notImported")} count={p.not_imported.length}>
-          <Paths rows={p.not_imported.map((n) => ({ path: n.path, detail: t(`reasons.${n.reason}`) }))} />
-        </Section>
-      )}
       <Section title={t("digest.choose")} count={estimate.pieces}>
         <p className="m-0 text-xs text-muted">{t("digest.chooseIntro")}</p>
-        {p.digest.documents.pieces > 0 && (
+        {comes("memory") && p.digest.documents.pieces > 0 && (
           <Checkbox
             checked={documents}
             onChange={(e) => setDocuments(e.currentTarget.checked)}
             label={t("digest.documents", { count: p.digest.documents.pieces })}
           />
         )}
-        {p.digest.files.pieces > 0 && (
+        {comes("files") && p.digest.files.pieces > 0 && (
           <Checkbox
             checked={files}
             onChange={(e) => setFiles(e.currentTarget.checked)}
             label={t("digest.files", { count: p.digest.files.pieces })}
           />
         )}
-        {conversationsTotal > 0 && (
+        {comes("conversations") && conversationsTotal > 0 && (
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-[13px]">{t("digest.conversations")}</span>
             <SegmentedControl
@@ -387,36 +619,35 @@ function PreviewCard({ item }: { item: AgentImport }) {
             ? t("digest.nothing")
             : t("digest.estimate", {
                 tokens: format.number(estimate.tokens_in + estimate.tokens_out),
-                cost: item.price
-                  ? format.number(
-                      (estimate.tokens_in * item.price.input_per_mtok +
-                        estimate.tokens_out * item.price.output_per_mtok) /
-                        1e12,
-                      { style: "currency", currency: item.price.currency },
-                    )
-                  : "none",
+                cost:
+                  item.price && price !== null
+                    ? format.number(price, { style: "currency", currency: item.price.currency })
+                    : "none",
               })}
         </p>
       </Section>
+      <p className="m-0 text-xs text-muted">{t("preview.kept")}</p>
       <div className="flex flex-wrap gap-2">
-        <Button
-          loading={run.isPending}
-          onClick={() =>
-            run.mutate(
-              { id: item.id, secrets: Object.values(chosen), digest: { documents, files, conversations } },
-              {
-                onSuccess: () => notify.saved(t("report.title", { platform })),
-                onError: notify.error,
-              },
-            )
-          }
-        >
-          {t("preview.run")}
-        </Button>
+        <DisabledReason reason={nothing ? t("preview.nothing") : null}>
+          <Button
+            loading={starting}
+            disabled={nothing}
+            onClick={() =>
+              onStart(
+                Object.values(chosen),
+                read,
+                skip.filter((part) => parts.includes(part)),
+              )
+            }
+          >
+            {t("preview.run")}
+          </Button>
+        </DisabledReason>
         <Button
           variant="default"
           loading={cancel.isPending}
-          disabled={run.isPending}
+          disabled={starting}
+          data-reason-shown
           onClick={() => cancel.mutate(item.id)}
         >
           {t("preview.cancel")}
@@ -426,64 +657,112 @@ function PreviewCard({ item }: { item: AgentImport }) {
   );
 }
 
-/** The estimate of what was chosen (ADR-0056). */
-function total(costs: (AgentImportCost | null | undefined)[]): AgentImportCost {
-  return costs.reduce<AgentImportCost>(
-    (sum, c) =>
-      c
-        ? {
-            pieces: sum.pieces + c.pieces,
-            tokens_in: sum.tokens_in + c.tokens_in,
-            tokens_out: sum.tokens_out + c.tokens_out,
-          }
-        : sum,
-    { pieces: 0, tokens_in: 0, tokens_out: 0 },
-  );
-}
-
-function format_bytes(n: number): string {
-  if (n < 1024) return `${n} B`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
-  if (n < 1024 * 1024 * 1024) return `${(n / 1024 / 1024).toFixed(1)} MB`;
-  return `${(n / 1024 / 1024 / 1024).toFixed(1)} GB`;
-}
-
-function ReportCard({ item }: { item: AgentImport }) {
+/** What is in Bragnan now, what is not and why, and the archive it came from. */
+function ReportCard({
+  item,
+  onSteps,
+  onAlso,
+  onRetry,
+  retrying,
+}: {
+  item: AgentImport;
+  onSteps: () => void;
+  onAlso: (part: AgentImportPart) => void;
+  onRetry: () => void;
+  retrying: boolean;
+}) {
   const t = useTranslations("agentImports");
+  const format = useFormatter();
+  const tc = useTranslations("common");
+  const [behind, setBehind] = useState(false);
   const r = item.report;
   const platform = t(`platforms.${item.platform}`);
   if (!r) return null;
-  const lines = [
-    t("report.instructions", { count: r.instructions }),
-    t("report.memory", { count: r.memory_documents }),
-    t("report.documents", { count: r.documents }),
-    t("report.skills", { count: r.skills.filter((s) => s.skill_id).length }),
-    t("report.conversations", { count: r.conversations, messages: r.messages }),
-    t("report.files", { count: r.files_copied, platform }),
-  ];
-  return (
-    <Card id="agent-import-report" title={t("report.title", { platform })}>
-      {r.error ? (
+  const actions = item.steps.length > 0 ? <StepsButton onClick={onSteps} /> : undefined;
+  if (r.error)
+    return (
+      <Card id="agent-import-report" title={t("steps.titleFailed", { platform })} actions={actions}>
         <Alert color="red" icon={<IconAlertTriangle size={16} />}>
-          {t("report.failed")}
+          {item.archive_bytes == null ? t("report.failed") : t("steps.failed")}
         </Alert>
-      ) : (
-        <ul className="m-0 flex list-disc flex-col gap-1 ps-5 text-[13px]">
-          {lines.map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-          {r.documents_known + r.conversation_duplicates > 0 && (
-            <li>{t("report.duplicates", { count: r.documents_known + r.conversation_duplicates })}</li>
+        {item.archive_bytes != null && (
+          <Button className="self-start" loading={retrying} onClick={onRetry}>
+            {tc("retry")}
+          </Button>
+        )}
+        <KeptArchive item={item} />
+      </Card>
+    );
+  const cards = cardsOfReport(item);
+  const aside = Object.entries(r.aside).filter(([, count]) => count > 0) as [keyof typeof r.aside, number][];
+  const skillErrors = r.skills.filter((s) => s.error);
+  return (
+    <Card
+      id="agent-import-report"
+      title={t("report.title", { platform })}
+      intro={t("report.intro")}
+      actions={actions}
+    >
+      {r.check && <Counted check={r.check} some={r.left_out.length > 0} />}
+      <ImportCards
+        done
+        cards={cards}
+        open={behind ? "behind" : null}
+        onOpen={() => setBehind((now) => !now)}
+      />
+      {behind && (
+        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-3">
+          {r.logins.length > 0 && (
+            <Section title={t("preview.logins")} count={r.logins.length}>
+              <Paths rows={r.logins.map((n) => ({ path: n.path, detail: t(`reasons.${n.reason}`) }))} />
+            </Section>
           )}
-        </ul>
+          {r.not_imported.length > 0 && (
+            <Section title={t("preview.notImported")} count={r.not_imported.length}>
+              <Paths rows={r.not_imported.map((n) => ({ path: n.path, detail: t(`reasons.${n.reason}`) }))} />
+            </Section>
+          )}
+        </div>
       )}
-      {r.skills.some((s) => s.error) && (
-        <Section title={t("report.skillErrors")} count={r.skills.filter((s) => s.error).length}>
-          <Paths
-            rows={r.skills
-              .filter((s) => s.error)
-              .map((s) => ({ path: s.path, detail: s.error ?? undefined }))}
-          />
+      <ul className="m-0 flex list-disc flex-col gap-1 ps-5 text-[13px] empty:hidden">
+        {r.automations > 0 && <li>{t("report.paused", { count: r.automations })}</li>}
+        {r.automations_by_hand > 0 && <li>{t("report.byHand", { count: r.automations_by_hand })}</li>}
+        {r.documents_known + r.conversation_duplicates > 0 && (
+          <li>{t("report.duplicates", { count: r.documents_known + r.conversation_duplicates })}</li>
+        )}
+        {aside.map(([why, count]) => (
+          <li key={why}>{t(`report.aside.${why}`, { count })}</li>
+        ))}
+      </ul>
+      {r.left_out.length > 0 && (
+        <Section title={t("report.left.title")} count={r.left_out.length}>
+          <p className="m-0 text-xs text-muted">
+            {t(item.archive_bytes == null ? "report.left.gone" : "report.left.hint")}
+          </p>
+          <ul className="m-0 flex list-none flex-col gap-1 p-0" data-testid="import-left-out">
+            {r.left_out.map((l) => (
+              <li key={l.part} className="flex items-center gap-2 text-[13px]">
+                <span className="font-medium">{t(`cards.names.${l.part}`)}</span>
+                <span className="tabular-nums text-muted">{format.number(l.count)}</span>
+                {item.archive_bytes != null && (
+                  <Button
+                    size="compact-xs"
+                    variant="light"
+                    className="ms-auto"
+                    loading={retrying}
+                    onClick={() => onAlso(l.part)}
+                  >
+                    {t("report.left.run")}
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {skillErrors.length > 0 && (
+        <Section title={t("report.skillErrors")} count={skillErrors.length}>
+          <Paths rows={skillErrors.map((s) => ({ path: s.path, detail: s.error ?? undefined }))} />
         </Section>
       )}
       {r.secrets.length > 0 && (
@@ -491,22 +770,55 @@ function ReportCard({ item }: { item: AgentImport }) {
           <Paths rows={r.secrets.map((s) => ({ path: s.name, detail: t(`outcomes.${s.outcome}`) }))} />
         </Section>
       )}
-      {r.logins.length > 0 && (
-        <Section title={t("preview.logins")} count={r.logins.length}>
-          <Paths rows={r.logins.map((n) => ({ path: n.path, detail: t(`reasons.${n.reason}`) }))} />
-        </Section>
-      )}
-      {r.not_imported.length > 0 && (
-        <Section title={t("preview.notImported")} count={r.not_imported.length}>
-          <Paths rows={r.not_imported.map((n) => ({ path: n.path, detail: t(`reasons.${n.reason}`) }))} />
-        </Section>
-      )}
+      <KeptArchive item={item} />
     </Card>
   );
 }
 
+/** The archive as it came, kept until its owner deletes it. */
+function KeptArchive({ item }: { item: AgentImport }) {
+  const t = useTranslations("agentImports.archive");
+  const tc = useTranslations("common");
+  const size = useFileSize();
+  const notify = useNotify();
+  const forget = useDeleteAgentImportArchive();
+  if (item.archive_bytes == null) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
+      <IconArchive size={18} className="shrink-0 text-accent" aria-hidden="true" />
+      <div className="min-w-48 flex-1">
+        <b className="block text-[13px] font-medium">{t("title", { size: size(item.archive_bytes) })}</b>
+        <small className="block text-[11px] text-muted">{t("hint")}</small>
+      </div>
+      <Button
+        size="xs"
+        variant="default"
+        component="a"
+        href={`/api/v1/imports/${item.id}/archive`}
+        download
+        leftSection={<IconDownload size={14} />}
+      >
+        {t("download")}
+      </Button>
+      <Button
+        size="xs"
+        variant="subtle"
+        color="red"
+        loading={forget.isPending}
+        leftSection={<IconTrash size={14} />}
+        onClick={async () => {
+          if (await confirmAction({ message: t("confirm"), confirmLabel: tc("delete") }))
+            forget.mutate(item.id, { onError: notify.error });
+        }}
+      >
+        {tc("delete")}
+      </Button>
+    </div>
+  );
+}
+
 /** Why a piece was not read, as the server says it; anything else is a failure. */
-const NOT_READ = new Set(["deleted", "not_indexed", "unreadable", "partly_read", "not_read", "skipped"]);
+const REASONS = new Set(["deleted", "not_indexed", "unreadable", "partly_read", "not_read", "skipped"]);
 
 const DIGEST_COLOR: Record<string, string> = {
   running: "yellow",
@@ -631,7 +943,7 @@ function DigestCard({ item }: { item: AgentImport }) {
               <Paths
                 rows={r.not_read.map((n) => ({
                   path: n.path,
-                  detail: t(`notReadReasons.${NOT_READ.has(n.reason) ? n.reason : "failed"}`),
+                  detail: t(`notReadReasons.${REASONS.has(n.reason) ? n.reason : "failed"}`),
                 }))}
               />
             </Section>
@@ -639,62 +951,5 @@ function DigestCard({ item }: { item: AgentImport }) {
         </>
       )}
     </Card>
-  );
-}
-
-function ImportedConversations() {
-  const t = useTranslations("agentImports");
-  const list = useImportedConversations();
-  const [open, setOpen] = useState<string | null>(null);
-  return (
-    <Card id="agent-import-conversations" title={t("conversations.title")} intro={t("conversations.intro")}>
-      {!list.data && !list.isError ? (
-        <ListSkeleton rows={2} />
-      ) : !list.data || list.data.length === 0 ? (
-        <Empty>{t("conversations.none")}</Empty>
-      ) : (
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">
-          {list.data.map((c) => (
-            <li key={c.id} className="rounded-xl border border-line bg-surface px-3 py-2">
-              <button
-                type="button"
-                className="flex w-full items-center gap-2 bg-transparent p-0 text-start text-[13px]"
-                aria-expanded={open === c.id}
-                onClick={() => setOpen(open === c.id ? null : c.id)}
-              >
-                <IconMessages size={16} className="text-accent" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate font-medium">
-                  {c.title ?? t("conversations.untitled")}
-                </span>
-                <InfoBadge info={t("platformInfo")} size="sm" variant="light">
-                  {t(`platforms.${c.imported_from}`)}
-                </InfoBadge>
-              </button>
-              {open === c.id && <Messages id={c.id} />}
-            </li>
-          ))}
-        </ul>
-      )}
-    </Card>
-  );
-}
-
-function Messages({ id }: { id: string }) {
-  const t = useTranslations("agentImports.conversations");
-  const messages = useConversationMessages(id);
-  if (!messages.data) return <ListSkeleton rows={2} />;
-  return (
-    <ol className="m-0 mt-3 flex list-none flex-col gap-2 p-0">
-      {messages.data.map((m) => (
-        <li key={m.id} className={m.role === "user" ? "self-end" : "self-start"}>
-          <small className="block text-[11px] text-muted">
-            {m.role === "user" ? t("you") : t("assistant")}
-          </small>
-          <p className="m-0 max-w-prose whitespace-pre-wrap rounded-xl border border-line bg-bg px-3 py-2 text-[13px]">
-            {m.content}
-          </p>
-        </li>
-      ))}
-    </ol>
   );
 }

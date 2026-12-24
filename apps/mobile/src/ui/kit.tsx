@@ -1,5 +1,5 @@
 /** The few building blocks every screen uses, with accessible names and large touch targets. */
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ComponentRef, type ReactNode, type Ref } from "react";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -11,6 +11,7 @@ import {
   Text,
   TextInput,
   View,
+  type AccessibilityState,
   type HostInstance,
   type TextInputProps,
   type ViewStyle,
@@ -18,13 +19,22 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "./theme";
 
-export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
+export function Screen({
+  children,
+  scroll = true,
+  scroller,
+}: {
+  children: ReactNode;
+  scroll?: boolean;
+  /** For a screen that brings one of its parts into view. */
+  scroller?: Ref<ComponentRef<typeof ScrollView>>;
+}) {
   const t = useTheme();
   const body = <View style={styles.body}>{children}</View>;
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: t.bg }]} edges={["left", "right", "bottom"]}>
       {scroll ? (
-        <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+        <ScrollView ref={scroller} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
           {body}
         </ScrollView>
       ) : (
@@ -159,17 +169,23 @@ export function Row({
   children,
   onPress,
   accessibilityLabel,
+  accessibilityRole = "button",
+  accessibilityState,
 }: {
   children: ReactNode;
   onPress?: () => void;
   accessibilityLabel?: string;
+  /** A row that is ticked, rather than one that opens something. */
+  accessibilityRole?: "button" | "checkbox";
+  accessibilityState?: AccessibilityState;
 }) {
   const t = useTheme();
   const style = [styles.row, { borderColor: t.line }];
   if (!onPress) return <View style={style}>{children}</View>;
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={accessibilityRole}
+      accessibilityState={accessibilityState}
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
       style={style}

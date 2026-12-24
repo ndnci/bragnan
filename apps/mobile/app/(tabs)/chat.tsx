@@ -43,7 +43,7 @@ import { Projection } from "@bragnan/presence/projection";
 import type { PresenceState } from "@bragnan/presence/states";
 import { signalUniverse } from "@bragnan/presence/universe";
 import { forget } from "@/attach";
-import { useCards, useInboxCount, useInFront, type Opened } from "@/board";
+import { useCards, useInboxCount, useInFront, type Opened, useSeen } from "@/board";
 import { useChoices } from "@/phone";
 import { Orb } from "@/presence/Orb";
 import { ASIDE, isTight, placesOf } from "@/presence/place";
@@ -68,6 +68,7 @@ import { TopicNote } from "@/ui/TopicNote";
 import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
 import { RunDone, RunNow } from "@/ui/run/RunNow";
+import { Sent } from "@/ui/pictures";
 import { Asked } from "@/ui/run/Bubble";
 import { RunSteps } from "@/ui/run/RunSteps";
 import { Sheet } from "@/ui/Sheet";
@@ -79,7 +80,7 @@ import { useVoice } from "@/voice";
 interface Turn {
   runId: string;
   text: string;
-  /** The names of what went with it. */
+  /** The names of what went with it; unknown for a request opened later. */
   files?: string[];
   view: RunView;
   /** It was over before it was opened, and what it did is still on its way. */
@@ -413,6 +414,8 @@ export default function Chat() {
 
   const current = cards.find((c) => turns.some((x) => x.runId === c.run_id))?.id ?? null;
 
+  useSeen("run", last?.runId);
+
   // What the sphere says: the voice first, then the request, then whether the instance answers.
   const doing = last ? presenceOf(last.view) : "idle";
   const done = useJust(doing === "success" ? last?.runId : undefined);
@@ -580,12 +583,8 @@ export default function Chat() {
                     land();
                   }}
                 >
-                  <Asked>{turn.text || turn.files?.join(", ")}</Asked>
-                  {!!turn.text && !!turn.files?.length && (
-                    <Text numberOfLines={2} style={[styles.files, { color: theme.muted }]}>
-                      {turn.files.join(", ")}
-                    </Text>
-                  )}
+                  {!!turn.text && <Asked>{turn.text}</Asked>}
+                  <Sent runId={turn.runId} names={turn.files} />
                   {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
                     <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />
                   )}
@@ -780,7 +779,6 @@ const styles = StyleSheet.create({
   asked: { gap: 8, paddingBottom: 8 },
   turn: { gap: 8, paddingBottom: 16 },
   coming: { gap: 9, paddingVertical: 8 },
-  files: { alignSelf: "flex-end", maxWidth: "85%", fontSize: 13, lineHeight: 18 },
   answers: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   now: { paddingHorizontal: 16, paddingBottom: 12 },
   // Beside the small sphere.
