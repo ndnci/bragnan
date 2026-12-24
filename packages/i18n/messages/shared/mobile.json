@@ -434,7 +434,7 @@
         "service_unreachable": "Open Health"
       },
       "wait": "It goes on by itself as soon as it can.",
-      "waited": "Waiting time: {time}.",
+      "waited": "Waiting time: {time}",
       "raise": "Change the limit",
       "room": "{count, plural, one {This server can take # at the same time.} other {This server can take up to # at the same time.}}",
       "noRoom": "This server has no room for more: only a larger one would allow it.",
@@ -1100,7 +1100,7 @@
         "service_unreachable": "Ouvrir Santé"
       },
       "wait": "Cela reprend tout seul dès que possible.",
-      "waited": "Temps d’attente : {time}.",
+      "waited": "Temps d’attente : {time}",
       "raise": "Modifier la limite",
       "room": "{count, plural, one {Ce serveur peut prendre # à la fois.} other {Ce serveur peut prendre jusqu’à # à la fois.}}",
       "noRoom": "Ce serveur n’a pas la place pour plus : il en faudrait un plus grand.",
@@ -1766,7 +1766,7 @@
         "service_unreachable": "Abrir Salud"
       },
       "wait": "Continúa solo en cuanto puede.",
-      "waited": "Tiempo de espera: {time}.",
+      "waited": "Tiempo de espera: {time}",
       "raise": "Cambiar el límite",
       "room": "{count, plural, one {Este servidor puede tomar # al mismo tiempo.} other {Este servidor puede tomar hasta # al mismo tiempo.}}",
       "noRoom": "Este servidor no tiene espacio para más: solo uno más grande lo permitiría.",
@@ -2432,7 +2432,7 @@
         "service_unreachable": "Apri Salute"
       },
       "wait": "Riprende da solo appena possibile.",
-      "waited": "Tempo di attesa: {time}.",
+      "waited": "Tempo di attesa: {time}",
       "raise": "Modifica il limite",
       "room": "{count, plural, one {Questo server può gestire # contemporaneamente.} other {Questo server può gestire fino a # contemporaneamente.}}",
       "noRoom": "Questo server non ha spazio per altro: ne servirebbe uno più grande.",
@@ -3098,7 +3098,7 @@
         "service_unreachable": "Zustand öffnen"
       },
       "wait": "Es geht von selbst weiter, sobald es möglich ist.",
-      "waited": "Wartezeit: {time}.",
+      "waited": "Wartezeit: {time}",
       "raise": "Limit ändern",
       "room": "{count, plural, one {Dieser Server kann # gleichzeitig verarbeiten.} other {Dieser Server kann bis zu # gleichzeitig verarbeiten.}}",
       "noRoom": "Dieser Server hat keinen Platz für mehr: Das ginge nur mit einem größeren.",
@@ -3764,7 +3764,7 @@
         "service_unreachable": "Open Gezondheid"
       },
       "wait": "Het gaat vanzelf verder zodra het kan.",
-      "waited": "Wachttijd: {time}.",
+      "waited": "Wachttijd: {time}",
       "raise": "Wijzig de limiet",
       "room": "{count, plural, one {Deze server kan # tegelijk aan.} other {Deze server kan tot # tegelijk aan.}}",
       "noRoom": "Deze server heeft geen ruimte voor meer: daar is een grotere voor nodig.",
@@ -4430,7 +4430,7 @@
         "service_unreachable": "Abrir Saúde"
       },
       "wait": "Continua sozinho assim que puder.",
-      "waited": "Tempo de espera: {time}.",
+      "waited": "Tempo de espera: {time}",
       "raise": "Alterar o limite",
       "room": "{count, plural, one {Este servidor pode aceitar # ao mesmo tempo.} other {Este servidor pode aceitar até # ao mesmo tempo.}}",
       "noRoom": "Este servidor não tem espaço para mais: seria preciso um maior.",
@@ -5096,7 +5096,7 @@
         "service_unreachable": "Öppna Hälsa"
       },
       "wait": "Det fortsätter av sig självt så snart det går.",
-      "waited": "Väntetid: {time}.",
+      "waited": "Väntetid: {time}",
       "raise": "Ändra gränsen",
       "room": "{count, plural, one {Denna server kan ta # samtidigt.} other {Denna server kan ta upp till # samtidigt.}}",
       "noRoom": "Denna server har inte plats för fler: bara en större skulle tillåta det.",
@@ -5762,7 +5762,7 @@
         "service_unreachable": "Åbn Sundhed"
       },
       "wait": "Det fortsætter af sig selv, så snart det kan lade sig gøre.",
-      "waited": "Ventetid: {time}.",
+      "waited": "Ventetid: {time}",
       "raise": "Ændr grænsen",
       "room": "{count, plural, one {Denne server kan tage # ad gangen.} other {Denne server kan tage op til # ad gangen.}}",
       "noRoom": "Denne server har ikke plads til flere: kun en større ville tillade det.",
@@ -6428,7 +6428,7 @@
         "service_unreachable": "Åpne Helse"
       },
       "wait": "Det fortsetter av seg selv så snart det går.",
-      "waited": "Ventetid: {time}.",
+      "waited": "Ventetid: {time}",
       "raise": "Endre grensen",
       "room": "{count, plural, one {Denne serveren kan ta # om gangen.} other {Denne serveren kan ta opptil # om gangen.}}",
       "noRoom": "Denne serveren har ikke plass til flere: bare en større server ville tillate det.",
@@ -7094,7 +7094,7 @@
         "service_unreachable": "Avaa Kunto"
       },
       "wait": "Se jatkuu itsestään heti kun mahdollista.",
-      "waited": "Odotusaika: {time}.",
+      "waited": "Odotusaika: {time}",
       "raise": "Muuta rajaa",
       "room": "{count, plural, one {Tämä palvelin voi ottaa # samanaikaisesti.} other {Tämä palvelin voi ottaa enintään # samanaikaisesti.}}",
       "noRoom": "Tällä palvelimella ei ole tilaa enemmälle: siihen tarvittaisiin suurempi.",
@@ -7760,7 +7760,7 @@
         "service_unreachable": "打开“健康”"
       },
       "wait": "一有可能就会自动继续。",
-      "waited": "等待时间：{time}。",
+      "waited": "等待时间：{time}",
       "raise": "更改限制",
       "room": "{count, plural, one {此服务器可以同时处理 # 个。} other {此服务器最多可以同时处理 # 个。}}",
       "noRoom": "此服务器没有余地再多：需要更大的服务器。",
@@ -8426,7 +8426,7 @@
         "service_unreachable": "ヘルスを開く"
       },
       "wait": "可能になり次第、自動的に再開します。",
-      "waited": "待機時間: {time}。",
+      "waited": "待機時間: {time}",
       "raise": "上限を変更",
       "room": "{count, plural, one {このサーバーは同時に#つ処理できます。} other {このサーバーは同時に最大#つまで処理できます。}}",
       "noRoom": "このサーバーにはこれ以上の余裕がありません。より大きなサーバーが必要です。",
@@ -9092,7 +9092,7 @@
         "service_unreachable": "상태 열기"
       },
       "wait": "가능해지면 저절로 계속됩니다.",
-      "waited": "대기 시간: {time}.",
+      "waited": "대기 시간: {time}",
       "raise": "한도 변경",
       "room": "{count, plural, one {이 서버는 동시에 #개를 처리할 수 있습니다.} other {이 서버는 동시에 최대 #개까지 처리할 수 있습니다.}}",
       "noRoom": "이 서버에는 여유가 더 없습니다. 더 큰 서버가 필요합니다.",
@@ -9758,7 +9758,7 @@
         "service_unreachable": "فتح الصحة"
       },
       "wait": "يستمر تلقائيًا حالما يصبح ذلك ممكنًا.",
-      "waited": "وقت الانتظار: {time}.",
+      "waited": "وقت الانتظار: {time}",
       "raise": "تغيير الحد",
       "room": "{count, plural, zero {يمكن لهذا الخادم استيعاب ما يصل إلى # في الوقت نفسه.} one {يمكن لهذا الخادم استيعاب واحد فقط في كل مرة.} two {يمكن لهذا الخادم استيعاب ما يصل إلى اثنين في الوقت نفسه.} few {يمكن لهذا الخادم استيعاب ما يصل إلى # في الوقت نفسه.} many {يمكن لهذا الخادم استيعاب ما يصل إلى # في الوقت نفسه.} other {يمكن لهذا الخادم استيعاب ما يصل إلى # في الوقت نفسه.}}",
       "noRoom": "لا يتسع هذا الخادم للمزيد: يلزم خادم أكبر.",
@@ -10424,7 +10424,7 @@
         "service_unreachable": "स्वास्थ्य खोलें"
       },
       "wait": "जैसे ही संभव होगा, यह अपने आप आगे बढ़ेगा।",
-      "waited": "प्रतीक्षा समय: {time}।",
+      "waited": "प्रतीक्षा समय: {time}",
       "raise": "सीमा बदलें",
       "room": "{count, plural, one {यह सर्वर एक बार में # ले सकता है।} other {यह सर्वर एक बार में अधिकतम # ले सकता है।}}",
       "noRoom": "इस सर्वर में और जगह नहीं है: इसके लिए बड़ा सर्वर चाहिए।",
@@ -11090,7 +11090,7 @@
         "service_unreachable": "Sağlamlığı aç"
       },
       "wait": "Mümkün olduğu kimi öz-özünə davam edir.",
-      "waited": "Gözləmə vaxtı: {time}.",
+      "waited": "Gözləmə vaxtı: {time}",
       "raise": "Limiti dəyiş",
       "room": "{count, plural, one {Bu server eyni anda # qəbul edə bilər.} other {Bu server eyni anda #-ə qədər qəbul edə bilər.}}",
       "noRoom": "Bu serverdə daha çoxu üçün yer yoxdur: bunun üçün daha böyük server lazımdır.",
@@ -11756,7 +11756,7 @@
         "service_unreachable": "Բացել առողջությունը"
       },
       "wait": "Այն ինքն իրեն կշարունակվի, հենց որ հնարավոր լինի։",
-      "waited": "Սպասման ժամանակը: {time}.",
+      "waited": "Սպասման ժամանակը: {time}",
       "raise": "Փոխել սահմանը",
       "room": "{count, plural, one {Այս սերվերը կարող է միաժամանակ ընդունել #:} other {Այս սերվերը կարող է միաժամանակ ընդունել մինչև #:}}",
       "noRoom": "Այս սերվերն ավելիի տեղ չունի․ դրա համար ավելի մեծն է պետք։",
@@ -12422,7 +12422,7 @@
         "service_unreachable": "ჯანმრთელობის გახსნა"
       },
       "wait": "ის თავისით გაგრძელდება, როგორც კი შეძლებს.",
-      "waited": "ლოდინის დრო: {time}.",
+      "waited": "ლოდინის დრო: {time}",
       "raise": "ლიმიტის შეცვლა",
       "room": "{count, plural, one {ამ სერვერს შეუძლია #-ის მიღება ერთდროულად.} other {ამ სერვერს შეუძლია მიიღოს #-მდე ერთდროულად.}}",
       "noRoom": "ამ სერვერს მეტის ადგილი არ აქვს: ამისთვის უფრო დიდია საჭირო.",
@@ -13088,7 +13088,7 @@
         "service_unreachable": "Sağlık’ı aç"
       },
       "wait": "Mümkün olduğunda kendi kendine devam eder.",
-      "waited": "Bekleme süresi: {time}.",
+      "waited": "Bekleme süresi: {time}",
       "raise": "Sınırı değiştir",
       "room": "{count, plural, one {Bu sunucu aynı anda # tane alabilir.} other {Bu sunucu aynı anda en fazla # tane alabilir.}}",
       "noRoom": "Bu sunucuda daha fazlası için yer yok: yalnızca daha büyük bir sunucu buna izin verir.",
@@ -13754,7 +13754,7 @@
         "service_unreachable": "Открыть «Состояние»"
       },
       "wait": "Всё продолжится само, как только станет возможно.",
-      "waited": "Время ожидания: {time}.",
+      "waited": "Время ожидания: {time}",
       "raise": "Изменить лимит",
       "room": "{count, plural, one {Этот сервер может обработать # одновременно.} few {Этот сервер может обработать до # одновременно.} many {Этот сервер может обработать до # одновременно.} other {Этот сервер может обработать до # одновременно.}}",
       "noRoom": "На этом сервере нет места для большего: нужен сервер мощнее.",
@@ -14420,7 +14420,7 @@
         "service_unreachable": "Відкрити «Стан»"
       },
       "wait": "Усе продовжиться само, щойно стане можливо.",
-      "waited": "Час очікування: {time}.",
+      "waited": "Час очікування: {time}",
       "raise": "Змінити ліміт",
       "room": "{count, plural, one {Цей сервер може прийняти # одночасно.} few {Цей сервер може прийняти до # одночасно.} many {Цей сервер може прийняти до # одночасно.} other {Цей сервер може прийняти до # одночасно.}}",
       "noRoom": "На цьому сервері немає місця для більшого: потрібен потужніший.",

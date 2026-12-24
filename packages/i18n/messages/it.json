@@ -1857,7 +1857,7 @@
       "service_unreachable": "Apri Salute"
     },
     "wait": "Riprende da solo appena possibile.",
-    "waited": "Tempo di attesa: {time}.",
+    "waited": "Tempo di attesa: {time}",
     "raise": "Modifica il limite",
     "room": "{count, plural, one {Questo server può gestire # contemporaneamente.} other {Questo server può gestire fino a # contemporaneamente.}}",
     "noRoom": "Questo server non ha spazio per altro: ne servirebbe uno più grande.",

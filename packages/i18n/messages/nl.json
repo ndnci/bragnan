@@ -1857,7 +1857,7 @@
       "service_unreachable": "Open Gezondheid"
     },
     "wait": "Het gaat vanzelf verder zodra het kan.",
-    "waited": "Wachttijd: {time}.",
+    "waited": "Wachttijd: {time}",
     "raise": "Wijzig de limiet",
     "room": "{count, plural, one {Deze server kan # tegelijk aan.} other {Deze server kan tot # tegelijk aan.}}",
     "noRoom": "Deze server heeft geen ruimte voor meer: daar is een grotere voor nodig.",

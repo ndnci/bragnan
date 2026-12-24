@@ -24,16 +24,22 @@ export function BlockedNote({
   const t = useTranslations("blocks");
   const ways = blockWays(blocked, useCan("server"));
   if (!ways) return null;
+  // Under a limit of the past days, nothing waits any more.
+  const text = said
+    ? null
+    : [
+        t(`kinds.${ways.kind}`, { used: blocked.used ?? 0, limit: blocked.limit ?? 0 }),
+        ways.wait && t("wait"),
+      ]
+        .filter(Boolean)
+        .join(" ");
   return (
     <div
       className={`flex flex-col items-start gap-2 text-start text-xs text-muted ${className}`}
       data-testid="blocked-note"
     >
-      <p className="m-0">
-        {!said && `${t(`kinds.${ways.kind}`, { used: blocked.used ?? 0, limit: blocked.limit ?? 0 })} `}
-        {ways.wait && t("wait")}
-        {since && <Waited since={since} />}
-      </p>
+      {text && <p className="m-0">{text}</p>}
+      {since && <Waited since={since} />}
       <Room ways={ways} />
       <BlockedButtons ways={ways} />
     </div>
@@ -84,9 +90,8 @@ function Waited({ since }: { since: string }) {
   const [value, unit] =
     seconds < 60 ? [seconds, "second" as const] : [Math.floor(seconds / 60), "minute" as const];
   return (
-    <span className="tabular-nums" aria-live="off">
-      {" "}
+    <p className="m-0 tabular-nums" aria-live="off">
       {t("waited", { time: format.number(value, { style: "unit", unit, unitDisplay: "short" }) })}
-    </span>
+    </p>
   );
 }

@@ -1857,7 +1857,7 @@
       "service_unreachable": "Avaa Kunto"
     },
     "wait": "Se jatkuu itsestään heti kun mahdollista.",
-    "waited": "Odotusaika: {time}.",
+    "waited": "Odotusaika: {time}",
     "raise": "Muuta rajaa",
     "room": "{count, plural, one {Tämä palvelin voi ottaa # samanaikaisesti.} other {Tämä palvelin voi ottaa enintään # samanaikaisesti.}}",
     "noRoom": "Tällä palvelimella ei ole tilaa enemmälle: siihen tarvittaisiin suurempi.",

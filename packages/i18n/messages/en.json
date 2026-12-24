@@ -1857,7 +1857,7 @@
       "service_unreachable": "Open Health"
     },
     "wait": "It goes on by itself as soon as it can.",
-    "waited": "Waiting time: {time}.",
+    "waited": "Waiting time: {time}",
     "raise": "Change the limit",
     "room": "{count, plural, one {This server can take # at the same time.} other {This server can take up to # at the same time.}}",
     "noRoom": "This server has no room for more: only a larger one would allow it.",

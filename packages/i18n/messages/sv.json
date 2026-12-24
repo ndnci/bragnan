@@ -1857,7 +1857,7 @@
       "service_unreachable": "Öppna Hälsa"
     },
     "wait": "Det fortsätter av sig självt så snart det går.",
-    "waited": "Väntetid: {time}.",
+    "waited": "Väntetid: {time}",
     "raise": "Ändra gränsen",
     "room": "{count, plural, one {Denna server kan ta # samtidigt.} other {Denna server kan ta upp till # samtidigt.}}",
     "noRoom": "Denna server har inte plats för fler: bara en större skulle tillåta det.",

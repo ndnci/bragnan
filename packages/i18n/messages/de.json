@@ -1857,7 +1857,7 @@
       "service_unreachable": "Zustand öffnen"
     },
     "wait": "Es geht von selbst weiter, sobald es möglich ist.",
-    "waited": "Wartezeit: {time}.",
+    "waited": "Wartezeit: {time}",
     "raise": "Limit ändern",
     "room": "{count, plural, one {Dieser Server kann # gleichzeitig verarbeiten.} other {Dieser Server kann bis zu # gleichzeitig verarbeiten.}}",
     "noRoom": "Dieser Server hat keinen Platz für mehr: Das ginge nur mit einem größeren.",

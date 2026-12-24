@@ -1857,7 +1857,7 @@
       "service_unreachable": "Åbn Sundhed"
     },
     "wait": "Det fortsætter af sig selv, så snart det kan lade sig gøre.",
-    "waited": "Ventetid: {time}.",
+    "waited": "Ventetid: {time}",
     "raise": "Ændr grænsen",
     "room": "{count, plural, one {Denne server kan tage # ad gangen.} other {Denne server kan tage op til # ad gangen.}}",
     "noRoom": "Denne server har ikke plads til flere: kun en større ville tillade det.",

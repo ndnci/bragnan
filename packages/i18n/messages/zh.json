@@ -1857,7 +1857,7 @@
       "service_unreachable": "打开“健康”"
     },
     "wait": "一有可能就会自动继续。",
-    "waited": "等待时间：{time}。",
+    "waited": "等待时间：{time}",
     "raise": "更改限制",
     "room": "{count, plural, one {此服务器可以同时处理 # 个。} other {此服务器最多可以同时处理 # 个。}}",
     "noRoom": "此服务器没有余地再多：需要更大的服务器。",

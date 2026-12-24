@@ -1857,7 +1857,7 @@
       "service_unreachable": "Abrir Saúde"
     },
     "wait": "Continua sozinho assim que puder.",
-    "waited": "Tempo de espera: {time}.",
+    "waited": "Tempo de espera: {time}",
     "raise": "Alterar o limite",
     "room": "{count, plural, one {Este servidor pode aceitar # ao mesmo tempo.} other {Este servidor pode aceitar até # ao mesmo tempo.}}",
     "noRoom": "Este servidor não tem espaço para mais: seria preciso um maior.",

@@ -1857,7 +1857,7 @@
       "service_unreachable": "Sağlık’ı aç"
     },
     "wait": "Mümkün olduğunda kendi kendine devam eder.",
-    "waited": "Bekleme süresi: {time}.",
+    "waited": "Bekleme süresi: {time}",
     "raise": "Sınırı değiştir",
     "room": "{count, plural, one {Bu sunucu aynı anda # tane alabilir.} other {Bu sunucu aynı anda en fazla # tane alabilir.}}",
     "noRoom": "Bu sunucuda daha fazlası için yer yok: yalnızca daha büyük bir sunucu buna izin verir.",

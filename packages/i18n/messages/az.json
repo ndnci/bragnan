@@ -1857,7 +1857,7 @@
       "service_unreachable": "Sağlamlığı aç"
     },
     "wait": "Mümkün olduğu kimi öz-özünə davam edir.",
-    "waited": "Gözləmə vaxtı: {time}.",
+    "waited": "Gözləmə vaxtı: {time}",
     "raise": "Limiti dəyiş",
     "room": "{count, plural, one {Bu server eyni anda # qəbul edə bilər.} other {Bu server eyni anda #-ə qədər qəbul edə bilər.}}",
     "noRoom": "Bu serverdə daha çoxu üçün yer yoxdur: bunun üçün daha böyük server lazımdır.",

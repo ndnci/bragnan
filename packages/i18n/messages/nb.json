@@ -1857,7 +1857,7 @@
       "service_unreachable": "Åpne Helse"
     },
     "wait": "Det fortsetter av seg selv så snart det går.",
-    "waited": "Ventetid: {time}.",
+    "waited": "Ventetid: {time}",
     "raise": "Endre grensen",
     "room": "{count, plural, one {Denne serveren kan ta # om gangen.} other {Denne serveren kan ta opptil # om gangen.}}",
     "noRoom": "Denne serveren har ikke plass til flere: bare en større server ville tillate det.",
