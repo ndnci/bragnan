@@ -404,6 +404,7 @@ pub fn remembered(platform: Platform, full: &Path, rel: &str) -> Vec<Doc> {
     let database = matches!(ending(rel), "db" | "sqlite" | "sqlite3");
     match platform {
         Platform::Zeroclaw | Platform::Nullclaw | Platform::OpenWebui if database => of_memories(full, rel),
+        // `memory.json` and `memories.json`. cspell:ignore memor
         Platform::Claude if ending(rel) == "json" && (rel.contains("projects") || rel.contains("memor")) => {
             of_claude(full, rel)
         }
