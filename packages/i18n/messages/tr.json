@@ -1873,7 +1873,9 @@
       "gone": "{time} silinecek",
       "show": "Özel konuşmaları burada göster",
       "hide": "Özel konuşmaları burada gizle"
-    }
+    },
+    "first": "Bu konudaki ilk soru",
+    "last": "Bu konudaki son soru"
   },
   "answer": {
     "title": "Cevap",
@@ -1891,7 +1893,19 @@
     "copied": "Kopyalandı",
     "table": "Tablo",
     "ticked": "Tamamlandı",
-    "notTicked": "Tamamlanmadı"
+    "notTicked": "Tamamlanmadı",
+    "asked": "Sorduğunuz:",
+    "none": "Bu isteğin cevabı yok.",
+    "copy": {
+      "label": "Cevabı kopyala",
+      "text": "Cevabı kopyala",
+      "more": "Diğer kopyalama yolları",
+      "picture": "Resim olarak kopyala",
+      "save": "Resim olarak kaydet",
+      "copied": "Kopyalandı.",
+      "saved": "Resim indirilenlerinizde.",
+      "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın."
+    }
   },
   "views": {
     "drawing": "Çizim…",

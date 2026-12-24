@@ -590,7 +590,7 @@ export default function Chat() {
                 </View>,
                 // One view, whatever is in it: the scroll view counts them.
                 <View key={`${turn.runId}-head`}>
-                  <AnswerHead view={turn.view} />
+                  <AnswerHead id={turn.runId} view={turn.view} />
                 </View>,
                 <View
                   key={`${turn.runId}-answer`}

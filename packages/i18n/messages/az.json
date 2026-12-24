@@ -1873,7 +1873,9 @@
       "gone": "Silinəcək: {time}",
       "show": "Şəxsi söhbətləri burada göstər",
       "hide": "Şəxsi söhbətləri burada gizlət"
-    }
+    },
+    "first": "Bu mövzuda ilk sual",
+    "last": "Bu mövzuda son sual"
   },
   "answer": {
     "title": "Cavab",
@@ -1891,7 +1893,19 @@
     "copied": "Kopyalandı",
     "table": "Cədvəl",
     "ticked": "Tamamlandı",
-    "notTicked": "Tamamlanmadı"
+    "notTicked": "Tamamlanmadı",
+    "asked": "Siz soruşdunuz:",
+    "none": "Bu sorğunun cavabı yoxdur.",
+    "copy": {
+      "label": "Cavabı kopyala",
+      "text": "Cavabı kopyala",
+      "more": "Kopyalamağın digər yolları",
+      "picture": "Şəkil kimi kopyala",
+      "save": "Şəkil kimi yadda saxla",
+      "copied": "Kopyalandı.",
+      "saved": "Şəkil yükləmələrinizdədir.",
+      "failed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın."
+    }
   },
   "views": {
     "drawing": "Çəkilir…",

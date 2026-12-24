@@ -20,6 +20,7 @@ import { useState, type ReactNode } from "react";
 import type { ActivityStep } from "@/lib/activityGraph";
 import { useContexts, useMoveRunToTopic, useRunBrowser } from "@/lib/api";
 import { useTopic } from "@/lib/board";
+import { longLabel } from "@/lib/longLabel";
 import { PROFILE_ICONS } from "@/lib/profiles";
 import type { RunView } from "@/lib/runStream";
 import { openSubject, useUi } from "@/lib/store";
@@ -391,6 +392,8 @@ export function ChangeTopic({
           size="compact-xs"
           variant="subtle"
           color="gray"
+          className="max-w-full"
+          styles={longLabel}
           leftSection={way && <Icon size={13} aria-hidden="true" />}
           onClick={() => setOpened((o) => !o)}
         >

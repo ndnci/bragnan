@@ -1873,7 +1873,9 @@
       "gone": "Will be deleted {time}",
       "show": "Show the private conversations here",
       "hide": "Hide the private conversations here"
-    }
+    },
+    "first": "First question on this topic",
+    "last": "Last question on this topic"
   },
   "answer": {
     "title": "Answer",
@@ -1891,7 +1893,19 @@
     "copied": "Copied",
     "table": "Table",
     "ticked": "Done",
-    "notTicked": "Not done"
+    "notTicked": "Not done",
+    "asked": "You asked:",
+    "none": "This request has no answer.",
+    "copy": {
+      "label": "Copy the answer",
+      "text": "Copy the answer",
+      "more": "Other ways to copy",
+      "picture": "Copy as a picture",
+      "save": "Save as a picture",
+      "copied": "Copied.",
+      "saved": "The picture is in your downloads.",
+      "failed": "Could not copy. Select the text and copy it by hand."
+    }
   },
   "views": {
     "drawing": "Drawing…",

@@ -1873,7 +1873,9 @@
       "gone": "Sarà eliminata {time}",
       "show": "Mostra qui le conversazioni private",
       "hide": "Nascondi qui le conversazioni private"
-    }
+    },
+    "first": "Prima domanda su questo argomento",
+    "last": "Ultima domanda su questo argomento"
   },
   "answer": {
     "title": "Risposta",
@@ -1891,7 +1893,19 @@
     "copied": "Copiato",
     "table": "Tabella",
     "ticked": "Fatto",
-    "notTicked": "Non fatto"
+    "notTicked": "Non fatto",
+    "asked": "Hai chiesto:",
+    "none": "Questa richiesta non ha risposta.",
+    "copy": {
+      "label": "Copia la risposta",
+      "text": "Copia la risposta",
+      "more": "Altri modi per copiare",
+      "picture": "Copia come immagine",
+      "save": "Salva come immagine",
+      "copied": "Copiato.",
+      "saved": "L'immagine è nei tuoi download.",
+      "failed": "Impossibile copiare. Seleziona il testo e copialo a mano."
+    }
   },
   "views": {
     "drawing": "Disegno…",

@@ -20,8 +20,9 @@ use bragnan_agent::{
     runs::{self, Conversation, Message, Run, StartRun},
 };
 use bragnan_core::Error;
-use bragnan_db::Scope;
+use bragnan_db::{Scope, db_err, sqlx};
 use bragnan_identity::avatar::StoredPicture;
+use bragnan_notify::text::texts;
 use serde::{Deserialize, Serialize};
 use tokio::sync::broadcast::error::RecvError;
 use utoipa::{IntoParams, ToSchema};
@@ -394,6 +395,43 @@ pub async fn get(
         attachments,
         files,
         ..run.into()
+    }))
+}
+
+/// The answer of a request, to paste somewhere else: its views (charts, tables, cards) are written out in
+/// the person's language, and its links open this instance.
+#[derive(Serialize, ToSchema)]
+#[schema(as = AnswerCopy)]
+pub struct AnswerCopyDto {
+    pub markdown: String,
+    /// The same with its headings, lists and tables, for an email or a document. No picture, no program.
+    pub html: String,
+}
+
+#[utoipa::path(get, operation_id = "copyAnswer", path = "/api/v1/runs/{id}/answer", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = AnswerCopyDto), (status = 404, body = Problem)))]
+pub async fn copy_answer(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<AnswerCopyDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let run = runs::get(&mut tx, id).await?;
+    let (locale, answer): (String, Option<String>) = sqlx::query_as(
+        "SELECT u.locale, (SELECT m.content FROM messages m WHERE m.run_id = $1 AND m.role = 'agent'
+                           ORDER BY m.created_at DESC LIMIT 1)
+         FROM users u WHERE u.id = app_user()",
+    )
+    .bind(run.id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let answer = answer.ok_or_else(Error::not_found)?;
+    let whole = bragnan_core::app_links::absolute(&answer, &state.cfg.public_url);
+    let copied = bragnan_views::copy(&whole, &texts(&locale).views, &locale);
+    Ok(Json(AnswerCopyDto {
+        markdown: copied.markdown,
+        html: copied.html,
     }))
 }
 

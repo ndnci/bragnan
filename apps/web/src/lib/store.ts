@@ -75,7 +75,8 @@ interface UiState {
   openDraft: (id: string) => void;
   /** What is known of the request on the presence screen (`home.request`). */
   request: ShownRequest | null;
-  openRequest: (r: ShownRequest) => void;
+  /** `full`: its answer takes the whole window. */
+  openRequest: (r: ShownRequest, full?: boolean) => void;
   /** Shows the request of a card; the next messages go on with its topic. */
   openCard: (card: Pick<RequestCard, "run_id" | "question" | "conversation_id" | "context_id">) => void;
   /** The topic of the card that was opened, until the person leaves it. */
@@ -205,9 +206,9 @@ export const useUi = create<UiState>((set, get) => ({
   openApp: (app) => get().go({ panel: "apps", app }),
   openDraft: (draft) => get().go({ panel: "apps", draft }),
   // The presence screen is behind every panel: they close to show the request.
-  openRequest: (request) => {
+  openRequest: (request, full) => {
     set({ request });
-    get().go({ panel: null, request: request.id });
+    get().go({ panel: null, request: request.id, ...(full && { answer: true }) });
   },
   openCard: (card) => {
     set({ heldTopic: card.context_id ?? null });

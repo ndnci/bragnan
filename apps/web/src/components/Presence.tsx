@@ -56,7 +56,6 @@ import { RadialMenu } from "./RadialMenu";
 import { CardNews } from "./requests/RequestCards";
 import { RequestPill } from "./requests/RequestPill";
 import { RequestRail } from "./requests/RequestRail";
-import { TopicNav } from "./requests/TopicNav";
 import { RunResult } from "./RunResult";
 import { makeProjection } from "./hologram/paper";
 import { Orb } from "./sphere/Orb";
@@ -536,16 +535,9 @@ export function Presence({ opening }: { opening?: string }) {
             onAsk={(text) => void send(text, [], false)}
             onRetry={() => void askAgain()}
             asking={startRun.isPending}
-            above={
-              topic && (
-                <TopicNav
-                  topic={topic}
-                  runId={run.id}
-                  onOpen={(r) =>
-                    setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id })
-                  }
-                />
-              )
+            topic={topic}
+            onTopicRequest={(r, full) =>
+              setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full)
             }
           />
         ) : waitingForRun ? null : (

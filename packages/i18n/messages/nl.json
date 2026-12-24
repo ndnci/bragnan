@@ -1873,7 +1873,9 @@
       "gone": "Wordt {time} verwijderd",
       "show": "Toon de privégesprekken hier",
       "hide": "Verberg de privégesprekken hier"
-    }
+    },
+    "first": "Eerste vraag over dit onderwerp",
+    "last": "Laatste vraag over dit onderwerp"
   },
   "answer": {
     "title": "Antwoord",
@@ -1891,7 +1893,19 @@
     "copied": "Gekopieerd",
     "table": "Tabel",
     "ticked": "Gedaan",
-    "notTicked": "Niet gedaan"
+    "notTicked": "Niet gedaan",
+    "asked": "Je vroeg:",
+    "none": "Dit verzoek heeft geen antwoord.",
+    "copy": {
+      "label": "Kopieer het antwoord",
+      "text": "Kopieer het antwoord",
+      "more": "Andere manieren om te kopiëren",
+      "picture": "Kopiëren als afbeelding",
+      "save": "Opslaan als afbeelding",
+      "copied": "Gekopieerd.",
+      "saved": "De afbeelding staat in je downloads.",
+      "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf."
+    }
   },
   "views": {
     "drawing": "Tekening…",
