@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "À quoi pensez-vous ?",
     "greetingNamed": "À quoi pensez-vous, {name} ?",
+    "start": "Je ne sais pas par où commencer",
+    "startAsk": "Je ne sais pas par où commencer. Faisons connaissance, pour que Bragnan puisse m’aider.",
     "state": {
       "idle": "Prêt",
       "listening": "J’écoute",
@@ -2263,6 +2265,10 @@
       "age": "{age} ans",
       "mentions": "{count, plural, one {mentionné une fois} other {mentionné # fois}}",
       "fromAgent": "En partie appris",
+      "self": "Vous",
+      "selfInfo": "Votre propre fiche : Bragnan sait qu’il s’agit de vous. Il la remplit lorsque vous lui dites qui vous êtes.",
+      "isSelf": "C’est moi",
+      "isSelfHelp": "Une seule fiche est la vôtre. Si une autre portait cette marque, elle la perd et reste dans la liste.",
       "name": "Nom",
       "relationship": "Lien",
       "nickname": "Surnom",

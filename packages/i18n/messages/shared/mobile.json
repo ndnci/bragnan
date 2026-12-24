@@ -159,6 +159,8 @@
     },
     "presence": {
       "greeting": "What’s on your mind?",
+      "start": "I don’t know where to start",
+      "startAsk": "I don’t know where to start. Get to know me, so that you can help me.",
       "state": {
         "idle": "Ready",
         "listening": "Listening",
@@ -794,6 +796,8 @@
     },
     "presence": {
       "greeting": "À quoi pensez-vous ?",
+      "start": "Je ne sais pas par où commencer",
+      "startAsk": "Je ne sais pas par où commencer. Faisons connaissance, pour que Bragnan puisse m’aider.",
       "state": {
         "idle": "Prêt",
         "listening": "J’écoute",
@@ -1429,6 +1433,8 @@
     },
     "presence": {
       "greeting": "¿Qué tienes en mente?",
+      "start": "No sé por dónde empezar",
+      "startAsk": "No sé por dónde empezar. Conóceme un poco para poder ayudarme.",
       "state": {
         "idle": "Listo",
         "listening": "Escuchando",
@@ -2064,6 +2070,8 @@
     },
     "presence": {
       "greeting": "A cosa stai pensando?",
+      "start": "Non so da dove iniziare",
+      "startAsk": "Non so da dove iniziare. Conosciamoci, così potrai aiutarmi.",
       "state": {
         "idle": "Pronto",
         "listening": "In ascolto",
@@ -2699,6 +2707,8 @@
     },
     "presence": {
       "greeting": "Was beschäftigt dich?",
+      "start": "Ich weiß nicht, wo ich anfangen soll",
+      "startAsk": "Ich weiß nicht, wo ich anfangen soll. Lern mich kennen, damit du mir helfen kannst.",
       "state": {
         "idle": "Bereit",
         "listening": "Ich höre zu",
@@ -3334,6 +3344,8 @@
     },
     "presence": {
       "greeting": "Waar denk je aan?",
+      "start": "Ik weet niet waar ik moet beginnen",
+      "startAsk": "Ik weet niet waar ik moet beginnen. Leer mij kennen, zodat je me kunt helpen.",
       "state": {
         "idle": "Gereed",
         "listening": "Luisteren",
@@ -3969,6 +3981,8 @@
     },
     "presence": {
       "greeting": "O que está na sua mente?",
+      "start": "Não sei por onde começar",
+      "startAsk": "Não sei por onde começar. Conheça-me, para que me possa ajudar.",
       "state": {
         "idle": "Pronto",
         "listening": "A ouvir",
@@ -4604,6 +4618,8 @@
     },
     "presence": {
       "greeting": "Vad tänker du på?",
+      "start": "Jag vet inte var jag ska börja",
+      "startAsk": "Jag vet inte var jag ska börja. Lär känna mig så att du kan hjälpa mig.",
       "state": {
         "idle": "Redo",
         "listening": "Lyssnar",
@@ -5239,6 +5255,8 @@
     },
     "presence": {
       "greeting": "Hvad har du på hjerte?",
+      "start": "Jeg ved ikke, hvor jeg skal starte",
+      "startAsk": "Jeg ved ikke, hvor jeg skal starte. Lær mig at kende, så du kan hjælpe mig.",
       "state": {
         "idle": "Klar",
         "listening": "Lytter",
@@ -5874,6 +5892,8 @@
     },
     "presence": {
       "greeting": "Hva tenker du på?",
+      "start": "Jeg vet ikke hvor jeg skal begynne",
+      "startAsk": "Jeg vet ikke hvor jeg skal begynne. Bli kjent med meg, slik at du kan hjelpe meg.",
       "state": {
         "idle": "Klar",
         "listening": "Lytter",
@@ -6509,6 +6529,8 @@
     },
     "presence": {
       "greeting": "Mitä mielessäsi on?",
+      "start": "En tiedä mistä aloittaa",
+      "startAsk": "En tiedä mistä aloittaa. Tutustu minuun, jotta voit auttaa minua.",
       "state": {
         "idle": "Valmiina",
         "listening": "Kuuntelee",
@@ -7144,6 +7166,8 @@
     },
     "presence": {
       "greeting": "你在想什么？",
+      "start": "我不知道从哪里开始",
+      "startAsk": "我不知道从哪里开始。先了解一下我，这样你才能帮助我。",
       "state": {
         "idle": "就绪",
         "listening": "正在聆听",
@@ -7779,6 +7803,8 @@
     },
     "presence": {
       "greeting": "何を考えていますか？",
+      "start": "何から始めればいいか分からない",
+      "startAsk": "何から始めればいいか分かりません。私を手伝えるように、まず私のことを知ってください。",
       "state": {
         "idle": "準備完了",
         "listening": "聴取中",
@@ -8414,6 +8440,8 @@
     },
     "presence": {
       "greeting": "무슨 생각을 하고 계신가요?",
+      "start": "어디서부터 시작할지 모르겠어요",
+      "startAsk": "어디서부터 시작할지 모르겠어요. 저를 도울 수 있도록 먼저 저에 대해 알아봐 주세요.",
       "state": {
         "idle": "대기 중",
         "listening": "듣는 중",
@@ -9049,6 +9077,8 @@
     },
     "presence": {
       "greeting": "ما الذي يدور في ذهنك؟",
+      "start": "لا أعرف من أين أبدأ",
+      "startAsk": "لا أعرف من أين أبدأ. تعرّف عليّ حتى تستطيع مساعدتي.",
       "state": {
         "idle": "جاهز",
         "listening": "يستمع",
@@ -9684,6 +9714,8 @@
     },
     "presence": {
       "greeting": "आपके मन में क्या है?",
+      "start": "समझ नहीं आ रहा कि कहाँ से शुरू करूँ",
+      "startAsk": "समझ नहीं आ रहा कि कहाँ से शुरू करूँ। पहले मुझे जान लीजिए, ताकि आप मेरी मदद कर सकें।",
       "state": {
         "idle": "तैयार",
         "listening": "सुन रहा है",
@@ -10319,6 +10351,8 @@
     },
     "presence": {
       "greeting": "Nə düşünürsünüz?",
+      "start": "Haradan başlayacağımı bilmirəm",
+      "startAsk": "Haradan başlayacağımı bilmirəm. Mənə kömək etmək üçün məni tanı.",
       "state": {
         "idle": "Hazır",
         "listening": "Dinləyir",
@@ -10954,6 +10988,8 @@
     },
     "presence": {
       "greeting": "Ի՞նչ կա ձեր մտքում:",
+      "start": "Չգիտեմ՝ որտեղից սկսել",
+      "startAsk": "Չգիտեմ՝ որտեղից սկսել։ Ծանոթացիր ինձ հետ, որ կարողանաս օգնել ինձ։",
       "state": {
         "idle": "Պատրաստ է",
         "listening": "Լսում է",
@@ -11589,6 +11625,8 @@
     },
     "presence": {
       "greeting": "რაზე ფიქრობ?",
+      "start": "არ ვიცი, საიდან დავიწყო",
+      "startAsk": "არ ვიცი, საიდან დავიწყო. გამიცანი, რომ დახმარება შეძლო.",
       "state": {
         "idle": "მზადაა",
         "listening": "უსმენს",
@@ -12224,6 +12262,8 @@
     },
     "presence": {
       "greeting": "Ne düşünüyorsunuz?",
+      "start": "Nereden başlayacağımı bilmiyorum",
+      "startAsk": "Nereden başlayacağımı bilmiyorum. Bana yardım edebilmek için beni tanı.",
       "state": {
         "idle": "Hazır",
         "listening": "Dinliyor",
@@ -12859,6 +12899,8 @@
     },
     "presence": {
       "greeting": "О чем думаете?",
+      "start": "Не знаю, с чего начать",
+      "startAsk": "Не знаю, с чего начать. Познакомься со мной, чтобы помогать мне.",
       "state": {
         "idle": "Готов",
         "listening": "Слушаю",
@@ -13494,6 +13536,8 @@
     },
     "presence": {
       "greeting": "Що у вас на думці?",
+      "start": "Не знаю, з чого почати",
+      "startAsk": "Не знаю, з чого почати. Познайомся зі мною, щоб допомагати мені.",
       "state": {
         "idle": "Готовий",
         "listening": "Слухаю",

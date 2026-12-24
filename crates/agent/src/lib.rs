@@ -36,6 +36,7 @@ pub mod habits;
 pub mod helpers;
 pub mod hub;
 pub mod imports;
+pub mod introduction;
 pub mod kits;
 pub mod learning;
 pub mod local_models;

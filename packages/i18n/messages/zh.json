@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "你在想什么？",
     "greetingNamed": "你在想什么，{name}？",
+    "start": "我不知道从哪里开始",
+    "startAsk": "我不知道从哪里开始。先了解一下我，这样你才能帮助我。",
     "state": {
       "idle": "就绪",
       "listening": "正在聆听",
@@ -2263,6 +2265,10 @@
       "age": "{age}岁",
       "mentions": "{count, plural, one {提及一次} other {提及#次}}",
       "fromAgent": "部分了解",
+      "self": "您",
+      "selfInfo": "您自己的卡片：Bragnan 知道它是关于您的，并在您介绍自己时填写。",
+      "isSelf": "这是我",
+      "isSelfHelp": "只有一张卡片是您自己的。如果另一张带有此标记，标记会被移除，卡片仍保留在列表中。",
       "name": "姓名",
       "relationship": "关系",
       "nickname": "昵称",

@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "무슨 생각을 하고 계신가요?",
     "greetingNamed": "{name}님, 무슨 생각을 하고 계신가요?",
+    "start": "어디서부터 시작할지 모르겠어요",
+    "startAsk": "어디서부터 시작할지 모르겠어요. 저를 도울 수 있도록 먼저 저에 대해 알아봐 주세요.",
     "state": {
       "idle": "대기 중",
       "listening": "듣는 중",
@@ -2263,6 +2265,10 @@
       "age": "{age}세",
       "mentions": "{count, plural, one {1회 언급됨} other {#회 언급됨}}",
       "fromAgent": "부분적으로 학습됨",
+      "self": "나",
+      "selfInfo": "내 카드입니다. Bragnan은 이 카드가 나에 관한 것임을 알고 있으며, 내가 누구인지 말하면 채워 넣습니다.",
+      "isSelf": "이 사람은 나입니다",
+      "isSelfHelp": "내 카드는 하나뿐입니다. 다른 카드에 이 표시가 있었다면 표시만 없어지고 카드는 목록에 남습니다.",
       "name": "이름",
       "relationship": "관계",
       "nickname": "별명",

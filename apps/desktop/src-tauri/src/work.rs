@@ -139,7 +139,10 @@ impl Person for Here {
             question: Question::new(&self.host, order),
             answer,
         });
-        let _asks = Asks { app: &self.app, number };
+        let _asks = Asks {
+            app: &self.app,
+            number,
+        };
         questions(&self.app);
         said.await.unwrap_or(false)
     }
@@ -183,14 +186,15 @@ fn questions(app: &AppHandle) {
             window.show().ok();
         }
         (true, None) => {
-            let Ok(window) = WebviewWindowBuilder::new(app, QUESTIONS, WebviewUrl::App("question.html".into()))
-                .title("Bragnan")
-                .inner_size(520.0, 460.0)
-                .min_inner_size(360.0, 320.0)
-                .always_on_top(true)
-                .center()
-                .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
-                .build()
+            let Ok(window) =
+                WebviewWindowBuilder::new(app, QUESTIONS, WebviewUrl::App("question.html".into()))
+                    .title("Bragnan")
+                    .inner_size(520.0, 460.0)
+                    .min_inner_size(360.0, 320.0)
+                    .always_on_top(true)
+                    .center()
+                    .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
+                    .build()
             else {
                 // Nobody can answer what cannot be shown: it is no.
                 held(&works(app).waiting).clear();
@@ -243,14 +247,23 @@ pub fn answer(app: AppHandle, number: u64, yes: bool) {
 /// Follows the orders of an instance, when this computer was turned on for it.
 pub fn start(app: &AppHandle, id: &str) {
     let desk = app.state::<Desk>();
-    let Ok((store, folder)) = own(&desk, id) else { return };
+    let Ok((store, folder)) = own(&desk, id) else {
+        return;
+    };
     let mut served = held(&works(app).served);
     if store.load().is_err() || served.contains_key(id) {
         return;
     }
     let task = tauri::async_runtime::spawn(serve(app.clone(), id.to_owned(), store, folder.clone()));
     let computer = None;
-    served.insert(id.to_owned(), Served { task, folder, computer });
+    served.insert(
+        id.to_owned(),
+        Served {
+            task,
+            folder,
+            computer,
+        },
+    );
 }
 
 async fn serve(app: AppHandle, id: String, store: Store, folder: PathBuf) {
@@ -333,7 +346,11 @@ pub fn state(app: &AppHandle) -> Option<State> {
     if served.is_empty() {
         return None;
     }
-    let paused = |s: &Served| s.computer.as_ref().map_or_else(|| follow::paused(&s.folder), |c| c.paused());
+    let paused = |s: &Served| {
+        s.computer
+            .as_ref()
+            .map_or_else(|| follow::paused(&s.folder), |c| c.paused())
+    };
     Some(State {
         paused: served.values().all(paused),
         now: held(&works.now).values().next().map(|line| kind(line).0),
@@ -635,21 +652,48 @@ mod tests {
         let given = serde_json::to_value(&asked).unwrap();
         assert_eq!(given["kind"], "run");
         assert_eq!(given["args"][0], "a\u{fffd}b");
-        assert_eq!((&given["host"], &given["outside"]), (&"bragnan.example".into(), &true.into()));
+        assert_eq!(
+            (&given["host"], &given["outside"]),
+            (&"bragnan.example".into(), &true.into())
+        );
     }
 
     #[test]
     fn what_is_asked_and_how_it_ended_have_their_texts() {
         let texts: serde_json::Value =
             serde_json::from_str(include_str!("../../../../packages/i18n/messages/desktop/en.json")).unwrap();
-        for kind in ["list", "find", "read", "write", "replace", "make_folder", "move", "delete", "run"] {
+        for kind in [
+            "list",
+            "find",
+            "read",
+            "write",
+            "replace",
+            "make_folder",
+            "move",
+            "delete",
+            "run",
+        ] {
             assert!(texts["ask"][kind].is_string(), "{kind}");
             assert!(texts["work"]["did"][kind].is_string(), "{kind}");
         }
-        for word in ["done", "begins", "failed: x", "refused: paused", "refused here", "stopped in the app"] {
+        for word in [
+            "done",
+            "begins",
+            "failed: x",
+            "refused: paused",
+            "refused here",
+            "stopped in the app",
+        ] {
             assert!(texts["work"]["outcomes"][outcome(word)].is_string(), "{word}");
         }
-        for code in ["administrator", "busy", "impostor", "rights", "not_allowed", "left_there"] {
+        for code in [
+            "administrator",
+            "busy",
+            "impostor",
+            "rights",
+            "not_allowed",
+            "left_there",
+        ] {
             assert!(texts["errors"][code].is_string(), "{code}");
         }
     }

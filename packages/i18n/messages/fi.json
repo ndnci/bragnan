@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Mitä mielessäsi on?",
     "greetingNamed": "Mitä mielessäsi on, {name}?",
+    "start": "En tiedä mistä aloittaa",
+    "startAsk": "En tiedä mistä aloittaa. Tutustu minuun, jotta voit auttaa minua.",
     "state": {
       "idle": "Valmiina",
       "listening": "Kuuntelee",
@@ -2263,6 +2265,10 @@
       "age": "{age} vuotias",
       "mentions": "{count, plural, one {mainittu kerran} other {mainittu # kertaa}}",
       "fromAgent": "Osittain opittu",
+      "self": "Sinä",
+      "selfInfo": "Oma korttisi: Bragnan tietää, että se kertoo sinusta, ja täyttää sen, kun kerrot kuka olet.",
+      "isSelf": "Tämä olen minä",
+      "isSelfHelp": "Vain yksi kortti on sinun. Jos toisella kortilla oli tämä merkki, se menettää sen ja jää luetteloon.",
       "name": "Nimi",
       "relationship": "Suhde",
       "nickname": "Lempinimi",

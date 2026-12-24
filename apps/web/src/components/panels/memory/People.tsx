@@ -108,13 +108,23 @@ function PersonCard({ person: p, onEdit }: { person: Person; onEdit: () => void 
   const tr = useTranslations("memory.people.relationships");
   const format = useFormatter();
   const birthday = birthdayLabel(p, format);
-  const confirmed = (p.field_status as Record<string, string>) ?? {};
+  // The names of a card come from its title: what the assistant learned is the rest
+  const learned = Object.entries((p.field_status as Record<string, string>) ?? {}).some(
+    ([field, by]) => by === "inferred" && field !== "first_name" && field !== "last_name",
+  );
   return (
     <li className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2">
       <div className="min-w-0 flex-1">
-        <p className="m-0 text-sm font-medium">
-          {p.name}
-          {p.nickname && <span className="text-muted"> · {p.nickname}</span>}
+        <p className="m-0 flex flex-wrap items-center gap-x-2 text-sm font-medium">
+          <span>
+            {p.name}
+            {p.nickname && <span className="text-muted"> · {p.nickname}</span>}
+          </span>
+          {p.is_self && (
+            <InfoBadge info={t("people.selfInfo")} size="xs" variant="light" color="accent">
+              {t("people.self")}
+            </InfoBadge>
+          )}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
           {p.relationship && <span>{relationshipLabel(p.relationship, tr)}</span>}
@@ -126,7 +136,7 @@ function PersonCard({ person: p, onEdit }: { person: Person; onEdit: () => void 
             </span>
           )}
           {p.mentions > 1 && <span>{t("people.mentions", { count: p.mentions - 1 })}</span>}
-          {Object.values(confirmed).includes("agent") && (
+          {learned && (
             <InfoBadge info={t("people.fromAgentInfo")} size="xs" variant="light" color="gray">
               {t("people.fromAgent")}
             </InfoBadge>
@@ -160,6 +170,7 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
   const [month, setMonth] = useState<number | string>(person?.birth_month ?? "");
   const [year, setYear] = useState<number | string>(person?.birth_year ?? "");
   const [remind, setRemind] = useState(person?.remind_birthday ?? false);
+  const [isSelf, setIsSelf] = useState(person?.is_self ?? false);
 
   const submit = () => {
     const hasBirthday = typeof day === "number" && typeof month === "number";
@@ -169,6 +180,7 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
       notes: notes.trim() || null,
       birthday: hasBirthday ? { day, month, year: typeof year === "number" ? year : null } : null,
       remind_birthday: remind,
+      is_self: isSelf,
     };
     const done = {
       onError: notify.error,
@@ -234,6 +246,13 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
         label={t("people.remind")}
         checked={remind}
         onChange={(e) => setRemind(e.currentTarget.checked)}
+      />
+      <Switch
+        color="accent"
+        label={t("people.isSelf")}
+        description={t("people.isSelfHelp")}
+        checked={isSelf}
+        onChange={(e) => setIsSelf(e.currentTarget.checked)}
       />
       <FormActions onCancel={onDone}>
         <SubmitButton disabled={!person && !name.trim()} loading={mutation.isPending}>

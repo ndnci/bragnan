@@ -75,8 +75,10 @@ pub struct Asked {
 pub enum ShortcutState {
     Works,
     /// The system chooses the keys, and asks the person.
+    #[cfg_attr(not(target_os = "linux"), expect(dead_code, reason = "only Wayland says it"))]
     System,
     Taken,
+    #[cfg_attr(not(target_os = "linux"), expect(dead_code, reason = "only Wayland says it"))]
     Missing,
     Off,
 }
@@ -148,7 +150,11 @@ fn forgotten(place: &Path) {
 
 /// What the window of a forgotten instance wrote while it closed: nothing of it stays.
 fn clear(folder: &Path) {
-    for entry in fs::read_dir(folder.join("instances")).into_iter().flatten().flatten() {
+    for entry in fs::read_dir(folder.join("instances"))
+        .into_iter()
+        .flatten()
+        .flatten()
+    {
         let place = entry.path();
         if entry.file_name().to_str().is_some_and(is_id) && !place.join("session.json").exists() {
             forgotten(&place);
@@ -312,7 +318,9 @@ mod tests {
         assert_eq!(again.sessions().len(), 1);
         // What was asked of this computer stays, and nothing else.
         let work = again.place(&other).unwrap().join("computer");
-        journal::Journal::new(&work).add(1, "read /home/ada/a", "done").unwrap();
+        journal::Journal::new(&work)
+            .add(1, "read /home/ada/a", "done")
+            .unwrap();
         fs::write(work.join("rights.json"), "{}").unwrap();
         again.forget(&other).unwrap();
         assert!(again.sessions().is_empty());
