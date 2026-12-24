@@ -265,7 +265,7 @@ fn an_answer_is_copied_with_its_form_and_without_its_programs() {
 
 #[test]
 fn the_views_of_an_answer_are_copied_as_text() {
-    let answer = "```view:figures\n{\"items\":[{\"label\":\"Total\",\"value\":42}]}\n```\n";
+    let answer = "```view:stats\n{\"items\":[{\"label\":\"Total\",\"value\":42}]}\n```\n";
     let copied = copy(answer, &words(), "en");
     assert!(
         copied.html.contains("42") && !copied.html.contains("view:"),
