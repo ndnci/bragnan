@@ -22262,6 +22262,45 @@
         }
       }
     },
+    "/api/v1/runs/{id}/answer": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "copyAnswer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerCopy"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/browser": {
       "get": {
         "tags": [
@@ -31094,6 +31133,23 @@
           }
         }
       },
+      "AnswerCopy": {
+        "type": "object",
+        "description": "The answer of a request, to paste somewhere else: its views (charts, tables, cards) are written out in\nthe person's language, and its links open this instance.",
+        "required": [
+          "markdown",
+          "html"
+        ],
+        "properties": {
+          "html": {
+            "type": "string",
+            "description": "The same with its headings, lists and tables, for an email or a document. No picture, no program."
+          },
+          "markdown": {
+            "type": "string"
+          }
+        }
+      },
       "AnswerProposal": {
         "type": "object",
         "required": [
@@ -37186,6 +37242,10 @@
             "format": "uuid",
             "description": "Continue this conversation. Without it the request stands alone, and the agent finds the topic it\nis about."
           },
+          "introduction": {
+            "type": "boolean",
+            "description": "The first conversation, for a person who does not know where to begin: the assistant asks a few short\nquestions, says what it understood, and saves it once they agree. What follows in the conversation is\npart of it. Without effect on a private request or a deep research."
+          },
           "model": {
             "oneOf": [
               {
@@ -38535,6 +38595,10 @@
               "string",
               "null"
             ]
+          },
+          "is_self": {
+            "type": "boolean",
+            "description": "Their own card. Exports made before there was one do not say it."
           },
           "last_name": {
             "type": [
@@ -46695,6 +46759,13 @@
               "null"
             ]
           },
+          "is_self": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "The person's own card. They have one: another card stops being it."
+          },
           "last_name": {
             "type": [
               "string",
@@ -46745,6 +46816,7 @@
           "remind_birthday",
           "mentions",
           "owned",
+          "is_self",
           "updated_at"
         ],
         "properties": {
@@ -46787,6 +46859,10 @@
               "string",
               "null"
             ]
+          },
+          "is_self": {
+            "type": "boolean",
+            "description": "The card of the person who reads it, among those of the people they know."
           },
           "last_contact_at": {
             "type": [

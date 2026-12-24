@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Hvad har du på hjerte?",
     "greetingNamed": "Hvad har du på hjerte, {name}?",
+    "start": "Jeg ved ikke, hvor jeg skal starte",
+    "startAsk": "Jeg ved ikke, hvor jeg skal starte. Lær mig at kende, så du kan hjælpe mig.",
     "state": {
       "idle": "Klar",
       "listening": "Lytter",
@@ -1892,7 +1894,9 @@
       "gone": "Slettes {time}",
       "show": "Vis de private samtaler her",
       "hide": "Skjul de private samtaler her"
-    }
+    },
+    "first": "Første spørgsmål om dette emne",
+    "last": "Sidste spørgsmål om dette emne"
   },
   "answer": {
     "title": "Svar",
@@ -1910,7 +1914,19 @@
     "copied": "Kopieret",
     "table": "Tabel",
     "ticked": "Udført",
-    "notTicked": "Ikke udført"
+    "notTicked": "Ikke udført",
+    "asked": "Du spurgte:",
+    "none": "Denne anmodning har intet svar.",
+    "copy": {
+      "label": "Kopier svaret",
+      "text": "Kopier svaret",
+      "more": "Andre måder at kopiere på",
+      "picture": "Kopier som billede",
+      "save": "Gem som billede",
+      "copied": "Kopieret.",
+      "saved": "Billedet er i dine downloads.",
+      "failed": "Kunne ikke kopiere. Markér teksten, og kopiér den selv."
+    }
   },
   "views": {
     "drawing": "Tegning…",
@@ -2250,6 +2266,10 @@
       "age": "{age} år gammel",
       "mentions": "{count, plural, one {nævnt én gang} other {nævnt # gange}}",
       "fromAgent": "Delvist lært",
+      "self": "Dig",
+      "selfInfo": "Dit eget kort: Bragnan ved, at det handler om dig, og udfylder det, når du fortæller, hvem du er.",
+      "isSelf": "Det er mig",
+      "isSelfHelp": "Kun ét kort er dit. Havde et andet dette mærke, mister det mærket og bliver på listen.",
       "name": "Navn",
       "relationship": "Relation",
       "nickname": "Kaldenavn",

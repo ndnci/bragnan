@@ -343,6 +343,7 @@ use crate::{error, routes};
         routes::card_issuers::cards,
         routes::card_issuers::close,
         routes::runs::get,
+        routes::runs::copy_answer,
         routes::runs::cancel,
         routes::runs::pause,
         routes::runs::resume,

@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Vad tänker du på?",
     "greetingNamed": "Vad tänker du på, {name}?",
+    "start": "Jag vet inte var jag ska börja",
+    "startAsk": "Jag vet inte var jag ska börja. Lär känna mig så att du kan hjälpa mig.",
     "state": {
       "idle": "Redo",
       "listening": "Lyssnar",
@@ -1892,7 +1894,9 @@
       "gone": "Raderas {time}",
       "show": "Visa de privata konversationerna här",
       "hide": "Dölj de privata konversationerna här"
-    }
+    },
+    "first": "Första frågan i detta ämne",
+    "last": "Sista frågan i detta ämne"
   },
   "answer": {
     "title": "Svar",
@@ -1910,7 +1914,19 @@
     "copied": "Kopierad",
     "table": "Tabell",
     "ticked": "Klar",
-    "notTicked": "Inte klar"
+    "notTicked": "Inte klar",
+    "asked": "Du frågade:",
+    "none": "Denna begäran har inget svar.",
+    "copy": {
+      "label": "Kopiera svaret",
+      "text": "Kopiera svaret",
+      "more": "Andra sätt att kopiera",
+      "picture": "Kopiera som bild",
+      "save": "Spara som bild",
+      "copied": "Kopierat.",
+      "saved": "Bilden finns i dina nedladdningar.",
+      "failed": "Det gick inte att kopiera. Markera texten och kopiera den själv."
+    }
   },
   "views": {
     "drawing": "Ritar…",
@@ -2250,6 +2266,10 @@
       "age": "{age} år gammal",
       "mentions": "{count, plural, one {nämndes en gång} other {nämndes # gånger}}",
       "fromAgent": "Delvis inlärt",
+      "self": "Du",
+      "selfInfo": "Ditt eget kort: Bragnan vet att det handlar om dig och fyller i det när du berättar vem du är.",
+      "isSelf": "Det här är jag",
+      "isSelfHelp": "Bara ett kort är ditt. Om ett annat hade den här märkningen förlorar det den och finns kvar i listan.",
       "name": "Namn",
       "relationship": "Relation",
       "nickname": "Smeknamn",

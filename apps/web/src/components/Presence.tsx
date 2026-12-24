@@ -1,7 +1,8 @@
 "use client";
 
-import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
+import { Button, Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
 import { useElementSize, useMediaQuery } from "@mantine/hooks";
+import { IconCompass } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -36,6 +37,7 @@ import { HOME, routeOf, signInPath } from "@/lib/routes";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { PHONE } from "@/lib/screen";
+import { useNoTopic } from "@/lib/requests";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
@@ -56,7 +58,6 @@ import { RadialMenu } from "./RadialMenu";
 import { CardNews } from "./requests/RequestCards";
 import { RequestPill } from "./requests/RequestPill";
 import { RequestRail } from "./requests/RequestRail";
-import { TopicNav } from "./requests/TopicNav";
 import { RunResult } from "./RunResult";
 import { makeProjection } from "./hologram/paper";
 import { Orb } from "./sphere/Orb";
@@ -128,6 +129,8 @@ export function Presence({ opening }: { opening?: string }) {
         }
       : null;
   const setRun = useUi((s) => s.openRequest);
+  // Someone who never asked anything is offered a way to begin.
+  const lost = useNoTopic(agent.ready && !requestId && can(me.data?.role, "ask"));
   // The cards of the requests (ADR-0094), and the topic of the one on screen.
   const wide = useMediaQuery("(min-width: 1240px)", true, { getInitialValueInEffect: false });
   const news = useLiveCards(!!me.data);
@@ -191,6 +194,8 @@ export function Presence({ opening }: { opening?: string }) {
     options: RequestOptions = NO_OPTIONS,
     /** Files already in Files: those of a request asked again. */
     again: { ids: string[]; names: string[] } = { ids: [], names: [] },
+    /** The first conversation: the assistant gets to know the person. */
+    introduction = false,
   ): Promise<boolean> => {
     signalUniverse({ type: "sent" });
     const attachments = [...again.ids];
@@ -228,6 +233,7 @@ export function Presence({ opening }: { opening?: string }) {
         research: options.research || undefined,
         budget_micros: options.budgetMicros ?? undefined,
         time_limit_min: options.minutes ?? undefined,
+        introduction: introduction || undefined,
       },
       {
         onSuccess: (created) => {
@@ -536,25 +542,32 @@ export function Presence({ opening }: { opening?: string }) {
             onAsk={(text) => void send(text, [], false)}
             onRetry={() => void askAgain()}
             asking={startRun.isPending}
-            above={
-              topic && (
-                <TopicNav
-                  topic={topic}
-                  runId={run.id}
-                  onOpen={(r) =>
-                    setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id })
-                  }
-                />
-              )
+            topic={topic}
+            onTopicRequest={(r, full) =>
+              setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full)
             }
           />
         ) : waitingForRun ? null : (
-          <h1
-            data-sky
-            className="m-0 mt-5 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px] low:mt-0 low:text-[20px] low:tracking-[-0.5px]"
-          >
-            {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
-          </h1>
+          <>
+            <h1
+              data-sky
+              className="m-0 mt-5 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px] low:mt-0 low:text-[20px] low:tracking-[-0.5px]"
+            >
+              {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
+            </h1>
+            {lost && (
+              <Button
+                variant="default"
+                radius="xl"
+                className="first-talk mt-4"
+                leftSection={<IconCompass size={17} stroke={1.6} aria-hidden="true" />}
+                loading={startRun.isPending}
+                onClick={() => void send(t("presence.startAsk"), [], true, NO_OPTIONS, undefined, true)}
+              >
+                {t("presence.start")}
+              </Button>
+            )}
+          </>
         )}
       </main>
       {wide && <RequestRail current={card} />}

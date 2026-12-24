@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "¿Qué tienes en mente?",
     "greetingNamed": "¿Qué tienes en mente, {name}?",
+    "start": "No sé por dónde empezar",
+    "startAsk": "No sé por dónde empezar. Conóceme un poco para poder ayudarme.",
     "state": {
       "idle": "Listo",
       "listening": "Escuchando",
@@ -1892,7 +1894,9 @@
       "gone": "Se eliminará {time}",
       "show": "Mostrar las conversaciones privadas aquí",
       "hide": "Ocultar las conversaciones privadas aquí"
-    }
+    },
+    "first": "Primera pregunta sobre este tema",
+    "last": "Última pregunta sobre este tema"
   },
   "answer": {
     "title": "Respuesta",
@@ -1910,7 +1914,19 @@
     "copied": "Copiado",
     "table": "Tabla",
     "ticked": "Hecho",
-    "notTicked": "No hecho"
+    "notTicked": "No hecho",
+    "asked": "Preguntaste:",
+    "none": "Esta solicitud no tiene respuesta.",
+    "copy": {
+      "label": "Copiar la respuesta",
+      "text": "Copiar la respuesta",
+      "more": "Otras formas de copiar",
+      "picture": "Copiar como imagen",
+      "save": "Guardar como imagen",
+      "copied": "Copiado.",
+      "saved": "La imagen está en tus descargas.",
+      "failed": "No se ha podido copiar. Selecciona el texto y cópialo a mano."
+    }
   },
   "views": {
     "drawing": "Dibujando…",
@@ -2250,6 +2266,10 @@
       "age": "{age} años",
       "mentions": "{count, plural, one {mencionado una vez} other {mencionado # veces}}",
       "fromAgent": "En parte aprendido",
+      "self": "Tú",
+      "selfInfo": "Tu propia ficha: Bragnan sabe que habla de ti. La rellena cuando le dices quién eres.",
+      "isSelf": "Soy yo",
+      "isSelfHelp": "Solo una ficha es la tuya. Si otra tenía esta marca, la pierde y sigue en la lista.",
       "name": "Nombre",
       "relationship": "Relación",
       "nickname": "Apodo",

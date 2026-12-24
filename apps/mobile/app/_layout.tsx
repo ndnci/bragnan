@@ -106,6 +106,7 @@ function Navigation() {
           <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
           <Stack.Screen name="import" options={{ title: t("shared.imports.title") }} />
           <Stack.Screen name="file/[id]" options={{ title: "" }} />
+          <Stack.Screen name="answer/[id]" options={{ title: "" }} />
           <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
         </Stack.Protected>
       </Stack>

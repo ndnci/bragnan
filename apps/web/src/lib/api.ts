@@ -300,6 +300,8 @@ export function useStartRun() {
       time_limit_min?: number;
       /** A private request, in a conversation of its own (ADR-0118). */
       private?: Private;
+      /** The first conversation: the assistant gets to know the person. */
+      introduction?: boolean;
       // The agent may show where things are, over these screens (`show_in_app`).
     }) => unwrap(api.POST("/api/v1/runs", { body: { ...body, shows_guides: true } })),
   });
@@ -356,6 +358,15 @@ export const requestQuery = (id: string) => ({
 
 export function useRequest(id: string | undefined) {
   return useQuery({ ...requestQuery(id ?? ""), enabled: !!id });
+}
+
+/** A list of requests cuts the longest questions there. */
+const QUESTION_CUT = 300;
+
+/** What was asked, whole: a request opened from a list only came with the start of it. */
+export function useWholeQuestion(id: string, question: string, needed: boolean): string {
+  const cut = [...question].length >= QUESTION_CUT;
+  return useRequest(needed && cut ? id : undefined).data?.question ?? question;
 }
 
 /** Moves an exchange to another topic, or to a new one (corrects an automatic attachment). */
@@ -2107,6 +2118,8 @@ export type PersonInput = {
   notes?: string | null;
   birthday?: { day: number; month: number; year?: number | null } | null;
   remind_birthday?: boolean;
+  /** Their own card. */
+  is_self?: boolean;
 };
 
 export function useCreatePerson() {

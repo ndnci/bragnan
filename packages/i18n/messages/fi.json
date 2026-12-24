@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Mitä mielessäsi on?",
     "greetingNamed": "Mitä mielessäsi on, {name}?",
+    "start": "En tiedä mistä aloittaa",
+    "startAsk": "En tiedä mistä aloittaa. Tutustu minuun, jotta voit auttaa minua.",
     "state": {
       "idle": "Valmiina",
       "listening": "Kuuntelee",
@@ -1892,7 +1894,9 @@
       "gone": "Poistetaan {time}",
       "show": "Näytä yksityiset keskustelut tässä",
       "hide": "Piilota yksityiset keskustelut tässä"
-    }
+    },
+    "first": "Ensimmäinen kysymys tästä aiheesta",
+    "last": "Viimeinen kysymys tästä aiheesta"
   },
   "answer": {
     "title": "Vastaus",
@@ -1910,7 +1914,19 @@
     "copied": "Kopioitu",
     "table": "Taulukko",
     "ticked": "Tehty",
-    "notTicked": "Ei tehty"
+    "notTicked": "Ei tehty",
+    "asked": "Kysyit:",
+    "none": "Tähän pyyntöön ei ole vastausta.",
+    "copy": {
+      "label": "Kopioi vastaus",
+      "text": "Kopioi vastaus",
+      "more": "Muut kopiointitavat",
+      "picture": "Kopioi kuvana",
+      "save": "Tallenna kuvana",
+      "copied": "Kopioitu.",
+      "saved": "Kuva on latauksissasi.",
+      "failed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse."
+    }
   },
   "views": {
     "drawing": "Piirros…",
@@ -2250,6 +2266,10 @@
       "age": "{age} vuotias",
       "mentions": "{count, plural, one {mainittu kerran} other {mainittu # kertaa}}",
       "fromAgent": "Osittain opittu",
+      "self": "Sinä",
+      "selfInfo": "Oma korttisi: Bragnan tietää, että se kertoo sinusta, ja täyttää sen, kun kerrot kuka olet.",
+      "isSelf": "Tämä olen minä",
+      "isSelfHelp": "Vain yksi kortti on sinun. Jos toisella kortilla oli tämä merkki, se menettää sen ja jää luetteloon.",
       "name": "Nimi",
       "relationship": "Suhde",
       "nickname": "Lempinimi",

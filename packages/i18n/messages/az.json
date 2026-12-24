@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Nə düşünürsünüz?",
     "greetingNamed": "Nə düşünürsünüz, {name}?",
+    "start": "Haradan başlayacağımı bilmirəm",
+    "startAsk": "Haradan başlayacağımı bilmirəm. Mənə kömək etmək üçün məni tanı.",
     "state": {
       "idle": "Hazır",
       "listening": "Dinləyir",
@@ -1892,7 +1894,9 @@
       "gone": "Silinəcək: {time}",
       "show": "Şəxsi söhbətləri burada göstər",
       "hide": "Şəxsi söhbətləri burada gizlət"
-    }
+    },
+    "first": "Bu mövzuda ilk sual",
+    "last": "Bu mövzuda son sual"
   },
   "answer": {
     "title": "Cavab",
@@ -1910,7 +1914,19 @@
     "copied": "Kopyalandı",
     "table": "Cədvəl",
     "ticked": "Tamamlandı",
-    "notTicked": "Tamamlanmadı"
+    "notTicked": "Tamamlanmadı",
+    "asked": "Siz soruşdunuz:",
+    "none": "Bu sorğunun cavabı yoxdur.",
+    "copy": {
+      "label": "Cavabı kopyala",
+      "text": "Cavabı kopyala",
+      "more": "Kopyalamağın digər yolları",
+      "picture": "Şəkil kimi kopyala",
+      "save": "Şəkil kimi yadda saxla",
+      "copied": "Kopyalandı.",
+      "saved": "Şəkil yükləmələrinizdədir.",
+      "failed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın."
+    }
   },
   "views": {
     "drawing": "Çəkilir…",
@@ -2250,6 +2266,10 @@
       "age": "{age} yaş",
       "mentions": "{count, plural, one {bir dəfə qeyd edilib} other {# dəfə qeyd edilib}}",
       "fromAgent": "Qismən öyrənilib",
+      "self": "Siz",
+      "selfInfo": "Sizin öz kartınız: Bragnan bunun sizin haqqınızda olduğunu bilir və kim olduğunuzu deyəndə onu doldurur.",
+      "isSelf": "Bu mənəm",
+      "isSelfHelp": "Yalnız bir kart sizinkidir. Bu nişan başqa kartda idisə, ondan götürülür, kart isə siyahıda qalır.",
       "name": "Ad",
       "relationship": "Münasibət",
       "nickname": "Ləqəb",

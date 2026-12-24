@@ -42,6 +42,15 @@ Type a request in the composer and send it. The agent shows its steps as it work
 to do something with an effect outside (send a mail, delete a file, spend money), it stops and asks
 you; the request waits in **Inbox** until you decide.
 
+## You do not know where to start?
+
+Until your first request, a button under the greeting says so for you: **I don't know where to start**. Bragnan
+asks a few short questions, one at a time, and reads the page or the site you give it. Then it tells you what it
+understood. Once you agree, and not before, it remembers it, fills in your own card (**Memory → People**, marked
+**You**), and offers two or three things to begin with.
+
+Answer as little as you like, or ask for something else: it follows you. In the terminal, `/start` does the same.
+
 ## Invite people
 
 In **My Bragnan → People**, an administrator invites people. Bragnan sends them the link from the server's

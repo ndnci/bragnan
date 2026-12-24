@@ -80,7 +80,7 @@ pub struct Run {
     pub parent_step_id: Option<Uuid>,
     /// How its conversation is private (`with_memory`, `blank`), if it is.
     pub private: Option<String>,
-    /// `find`: it looks for past requests of the person (ADR-0119).
+    /// `find`: it looks for past requests of the person (ADR-0119). `introduction`: the first conversation.
     pub purpose: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
@@ -205,6 +205,9 @@ pub struct StartRun {
     pub private: Option<Private>,
     /// It only looks for the person's past requests, with [`crate::requests::FINDING_TOOLS`] (ADR-0119).
     pub finding: bool,
+    /// The first conversation: the person lets the assistant get to know them (`crate::introduction`). What
+    /// follows in its conversation is part of it.
+    pub introduction: bool,
 }
 
 /// Checks the budget and the time a person gives a request.
@@ -338,6 +341,18 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         (None, false) => None,
     };
     let private = existing.map_or(input.private, |(_, private)| private);
+    let purpose = if input.finding {
+        Some(crate::requests::FIND)
+    } else if private.is_some() || input.automation.is_some() || input.research {
+        // Nothing is kept of a private request, and the others have a work of their own
+        None
+    } else {
+        let goes_on = match existing {
+            Some((id, _)) if !input.introduction => crate::introduction::goes_on(&mut tx, id).await?,
+            _ => input.introduction,
+        };
+        goes_on.then_some(crate::introduction::INTRODUCTION)
+    };
     let conversation_id = match existing {
         Some((id, _)) => {
             sqlx::query("UPDATE conversations SET updated_at = now() WHERE id = $1")
@@ -431,7 +446,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.time_limit_min)
     .bind(near)
     .bind(input.new_topic)
-    .bind(input.finding.then_some(crate::requests::FIND))
+    .bind(purpose)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -670,6 +685,19 @@ pub async fn has_attachments(tx: &mut Tx, conversation_id: Uuid) -> Result<bool,
                          WHERE m.conversation_id = $1)",
     )
     .bind(conversation_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Whether the assistant already said something in the conversation of this run.
+pub async fn answered_before(tx: &mut Tx, run: &Run) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM messages
+                        WHERE conversation_id = $1 AND role = 'agent' AND run_id IS DISTINCT FROM $2)",
+    )
+    .bind(run.conversation_id)
+    .bind(run.id)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
