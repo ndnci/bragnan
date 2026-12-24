@@ -25,3 +25,4 @@ no such talk: help with these as you would with anything else.
 - [Contributing](CONTRIBUTING.md) and the [working rules of the repository](AGENTS.md), for people and agents
 - [Trademark policy](TRADEMARKS.md), [license](LICENSE), [notice](NOTICE)
 - [Issues](https://github.com/ndnci/bragnan/issues) and [Discord](https://discord.gg/mxJagshw8j)
+- [GitHub Sponsors](https://github.com/sponsors/ndnci), to give to the project

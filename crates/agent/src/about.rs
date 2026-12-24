@@ -251,7 +251,7 @@ pub const THINGS: &[Thing] = &[
     thing("Notifications", "/account/notifications", "On browsers and phones, by email or in a chat app, with quiet hours and a daily digest."),
     // Everyone.
     thing("Shared spaces", "/account/people", "Workspaces shared with other people of this Bragnan: files, tasks, knowledge."),
-    thing("Support", "/account/support", "Where people get help with Bragnan itself: its Discord to ask and talk, its GitHub issues for a bug or an idea."),
+    thing("Support", "/account/support", "Where people get help with Bragnan itself: its Discord to ask and talk, its GitHub issues for a bug or an idea. And where they give to the project: GitHub Sponsors."),
     thing("What Bragnan may do alone", "/account/permissions", "What it does, asks first or never does, action by action, and the stop button."),
     thing("Spending limits", "/account/budgets", "Limits by day or month, with the use so far."),
     thing("Statistics", "/stats", "Tokens, costs and requests over time, by model."),

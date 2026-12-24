@@ -11223,6 +11223,11 @@
       "about": "Comunique um erro ou proponha uma ideia. Diga que versão usa e o que fez imediatamente antes.",
       "open": "Abrir o GitHub"
     },
-    "careful": "Ambos são públicos: nunca publique lá uma palavra-passe, uma chave ou uma conversa privada. Encontrou um problema de segurança? <private>Comunique-o em privado</private>."
+    "careful": "Ambos são públicos: nunca publique lá uma palavra-passe, uma chave ou uma conversa privada. Encontrou um problema de segurança? <private>Comunique-o em privado</private>.",
+    "sponsor": {
+      "title": "Apoiar o Bragnan",
+      "intro": "O Bragnan é gratuito e de código aberto. Se lhe for útil, pode doar uma vez ou todos os meses no GitHub Sponsors, à NDNCI, a organização que o desenvolve.",
+      "open": "Apoiar no GitHub"
+    }
   }
 }

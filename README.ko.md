@@ -246,13 +246,14 @@ SSRF에 대한 이그레스 가드, 비밀에 대한 봉투 암호화, API 또�
 
 **<https://docs.bragnan.com>**: 설치, 설정 도우미, 각 기능별 가이드, 모델 및 비용, 백업 및 복원, 기기 페어링, 앱 작성, API, 보안 및 아키텍처에 대한 내용을 다룹니다. 소스는 [`docs/`](docs)에 있으며, `make docs-dev` 명령어로 로컬에서 문서를 제공할 수 있습니다.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## 커뮤니티
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: 질문을 하거나, 설치 관련 도움을 받거나, 만든 작품을 공유할 수 있습니다.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: 버그를 신고하거나 아이디어를 제안할 수 있습니다. 보안 문제는 공개 이슈가 아닌 [SECURITY.md](SECURITY.md)를 통해 제출해 주세요.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Bragnan이 도움이 되었다면 Bragnan을 만드는 조직인 NDNCI에 한 번 또는 매달 후원할 수 있습니다.
 
-앱에서는 두 항목 모두 **내 Bragnan → 지원**에서 확인할 수 있습니다.
+앱에서는 세 항목 모두 **내 Bragnan → 지원**에서 확인할 수 있습니다.
 
 <!-- from 0d743703ccfd -->
 ## 기여하기

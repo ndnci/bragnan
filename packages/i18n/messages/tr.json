@@ -11223,6 +11223,11 @@
       "about": "Bir hata bildirin veya bir fikir önerin. Hangi sürümü çalıştırdığınızı ve hemen önce ne yaptığınızı belirtin.",
       "open": "GitHub'ı aç"
     },
-    "careful": "İkisi de herkese açıktır: oraya asla şifre, anahtar veya özel bir konuşma koymayın. Bir güvenlik sorunu mu buldunuz? <private>Özel olarak bildirin</private>."
+    "careful": "İkisi de herkese açıktır: oraya asla şifre, anahtar veya özel bir konuşma koymayın. Bir güvenlik sorunu mu buldunuz? <private>Özel olarak bildirin</private>.",
+    "sponsor": {
+      "title": "Bragnan'ı destekle",
+      "intro": "Bragnan ücretsiz ve açık kaynaklıdır. İşinize yarıyorsa, GitHub Sponsors üzerinden onu geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapabilirsiniz.",
+      "open": "GitHub'da destekle"
+    }
   }
 }
