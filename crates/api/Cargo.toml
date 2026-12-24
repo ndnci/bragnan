@@ -51,6 +51,8 @@ bragnan-manager.workspace = true
 bragnan-addresses.workspace = true
 bragnan-domains.workspace = true
 bragnan-releases.workspace = true
+bragnan-net.workspace = true
+bragnan-ways-out.workspace = true
 zeroize.workspace = true
 async-stream.workspace = true
 futures-core.workspace = true
@@ -91,8 +93,6 @@ bragnan-calendar = { workspace = true, features = ["testing"] }
 bragnan-github = { workspace = true, features = ["testing"] }
 bragnan-providers = { workspace = true, features = ["testing"] }
 bragnan-drives = { workspace = true, features = ["testing"] }
-bragnan-net.workspace = true
-bragnan-ways-out.workspace = true
 reqwest.workspace = true
 wat.workspace = true
 http-body-util = "0.1"
