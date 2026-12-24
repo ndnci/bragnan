@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Vad tänker du på?",
     "greetingNamed": "Vad tänker du på, {name}?",
+    "start": "Jag vet inte var jag ska börja",
+    "startAsk": "Jag vet inte var jag ska börja. Lär känna mig så att du kan hjälpa mig.",
     "state": {
       "idle": "Redo",
       "listening": "Lyssnar",
@@ -2245,6 +2247,10 @@
       "age": "{age} år gammal",
       "mentions": "{count, plural, one {nämndes en gång} other {nämndes # gånger}}",
       "fromAgent": "Delvis inlärt",
+      "self": "Du",
+      "selfInfo": "Ditt eget kort: Bragnan vet att det handlar om dig och fyller i det när du berättar vem du är.",
+      "isSelf": "Det här är jag",
+      "isSelfHelp": "Bara ett kort är ditt. Om ett annat hade den här märkningen förlorar det den och finns kvar i listan.",
       "name": "Namn",
       "relationship": "Relation",
       "nickname": "Smeknamn",

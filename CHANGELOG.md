@@ -52,6 +52,12 @@ its Conventional Commits.
 - **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
   proof of calculation, a few seconds once a week. **Administration → Updates** still shows everything that is sent.
 
+### First conversation
+- **"I don't know where to start"**, under the greeting until your first request, on the web and on the phone (`/start` in
+  the terminal): Bragnan gets to know you with a few short questions, looks at the site you give it, says what it
+  understood, and remembers it once you agree. Then it offers what to begin with.
+- **Your own card** in **Memory → People**, first in the list and marked **You**.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.

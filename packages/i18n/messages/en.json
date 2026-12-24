@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "What’s on your mind?",
     "greetingNamed": "What’s on your mind, {name}?",
+    "start": "I don’t know where to start",
+    "startAsk": "I don’t know where to start. Get to know me, so that you can help me.",
     "state": {
       "idle": "Ready",
       "listening": "Listening",
@@ -2245,6 +2247,10 @@
       "age": "{age} years old",
       "mentions": "{count, plural, one {mentioned once} other {mentioned # times}}",
       "fromAgent": "Partly learned",
+      "self": "You",
+      "selfInfo": "Your own card: Bragnan knows that it is about you. It fills it in when you tell it who you are.",
+      "isSelf": "This is me",
+      "isSelfHelp": "Only one card is yours. If another one had this mark, it loses it and stays in the list.",
       "name": "Name",
       "relationship": "Relationship",
       "nickname": "Nickname",

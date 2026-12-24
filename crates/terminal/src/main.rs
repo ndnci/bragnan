@@ -354,6 +354,7 @@ fn with(args: WithArgs) -> talk::With {
         deep: args.deep,
         model: args.model,
         private: args.private,
+        introduction: false,
     }
 }
 

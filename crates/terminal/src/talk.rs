@@ -25,6 +25,8 @@ pub struct With {
     pub model: Option<String>,
     /// The conversation started with it is private.
     pub private: Option<Private>,
+    /// The assistant gets to know the person.
+    pub introduction: bool,
 }
 
 /// What a private conversation may use of the person.
@@ -148,6 +150,7 @@ async fn say(
     let mut body = json!({
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
         "conversation_id": conversation, "private": with.private.map(Private::said),
+        "introduction": with.introduction,
     });
     if let Some(said) = &with.topic {
         body["context_id"] = topic(client, said).await?.0.into();
@@ -256,7 +259,11 @@ pub async fn once(client: &mut Client, said: &str, with: &With, detach: bool, ou
 
 // ── A conversation ──────────────────────────────────────────────────────────
 
+/// What `/start` asks. This program speaks English; the answer does not have to.
+const START: &str = "I do not know where to begin. Get to know me, in the language of my account.";
+
 const HELP: &str = "\
+/start          you do not know where to begin: your assistant gets to know you in a few questions
 /new            the next message starts a new topic
 /topic <name>   talk about this topic; without a name, let your assistant choose
 /move [topic]   file the last request under another topic; without a name, undo or accept what was said
@@ -326,6 +333,16 @@ impl Chat {
                 said(
                     "The next message starts a private conversation: it is deleted by itself. /new leaves it.",
                 );
+            }
+            "start" => {
+                self.with = With {
+                    new: true,
+                    introduction: true,
+                    model: self.with.model.take(),
+                    ..With::default()
+                };
+                eprintln!("{}", ink.quiet(START));
+                self.message(client, START, ink).await?;
             }
             "new" => {
                 self.with.new = true;
@@ -406,7 +423,7 @@ impl Chat {
         self.last = Some(id.clone());
         // These were for one message.
         self.with.files.clear();
-        (self.with.new, self.with.deep) = (false, false);
+        (self.with.new, self.with.deep, self.with.introduction) = (false, false, false);
         let look = Look {
             ink,
             locale: &self.locale,

@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Nə düşünürsünüz?",
     "greetingNamed": "Nə düşünürsünüz, {name}?",
+    "start": "Haradan başlayacağımı bilmirəm",
+    "startAsk": "Haradan başlayacağımı bilmirəm. Mənə kömək etmək üçün məni tanı.",
     "state": {
       "idle": "Hazır",
       "listening": "Dinləyir",
@@ -2245,6 +2247,10 @@
       "age": "{age} yaş",
       "mentions": "{count, plural, one {bir dəfə qeyd edilib} other {# dəfə qeyd edilib}}",
       "fromAgent": "Qismən öyrənilib",
+      "self": "Siz",
+      "selfInfo": "Sizin öz kartınız: Bragnan bunun sizin haqqınızda olduğunu bilir və kim olduğunuzu deyəndə onu doldurur.",
+      "isSelf": "Bu mənəm",
+      "isSelfHelp": "Yalnız bir kart sizinkidir. Bu nişan başqa kartda idisə, ondan götürülür, kart isə siyahıda qalır.",
       "name": "Ad",
       "relationship": "Münasibət",
       "nickname": "Ləqəb",

@@ -79,6 +79,11 @@ pub struct CreateRunRequest {
     /// person; `blank`: the model gets nothing about them. What follows in that conversation is private
     /// too, without saying it again.
     pub private: Option<Private>,
+    /// The first conversation, for a person who does not know where to begin: the assistant asks a few short
+    /// questions, says what it understood, and saves it once they agree. What follows in the conversation is
+    /// part of it. Without effect on a private request or a deep research.
+    #[serde(default)]
+    pub introduction: bool,
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -341,6 +346,7 @@ pub async fn create(
             time_limit_min: req.time_limit_min,
             private: req.private,
             finding: false,
+            introduction: req.introduction,
         },
     )
     .await?;

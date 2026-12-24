@@ -1181,6 +1181,8 @@ pub struct PersonRequest {
     pub notes: Option<Option<String>>,
     /// Remind the user before this person's birthday.
     pub remind_birthday: Option<bool>,
+    /// The person's own card. They have one: another card stops being it.
+    pub is_self: Option<bool>,
 }
 
 impl PersonRequest {
@@ -1200,6 +1202,7 @@ impl PersonRequest {
             notes: self.notes,
             remind_birthday: self.remind_birthday,
             last_contact_at: None,
+            is_self: self.is_self,
         })
     }
 }

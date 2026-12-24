@@ -1,6 +1,6 @@
 "use client";
 
-import { keepPreviousData, useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import type { CardState } from "@bragnan/client/cards";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { api } from "./api";
@@ -47,6 +47,17 @@ export function useRequestTopics({ q, states, sort, ascending }: TopicsQuery, pa
       return last.topics.length > 0 && got < last.total ? got : undefined;
     },
   });
+}
+
+/** Whether the person has no topic yet: known once the list was read, and never asked again after the first one. */
+export function useNoTopic(enabled: boolean): boolean {
+  const all = useQuery({
+    queryKey: ["runs", "topics", "any"],
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/topics", { params: { query: { limit: 1 } } })),
+    select: (page) => page.total === 0,
+  });
+  return enabled && all.data === true;
 }
 
 /** The topics of the pages read, once each: one asked about meanwhile moves from a page to another. */
