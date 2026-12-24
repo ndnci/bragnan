@@ -281,6 +281,7 @@ pub const ASIDE: &[(&str, Option<&str>)] = &[
     ("memory_items", Some("fact_key = NULL")),
     ("model_providers", Some("is_default = false")),
     ("model_routes", None),
+    ("people", Some("is_self = false")),
     ("skills", Some("name = id::text")),
     ("sources", Some("content_hash = md5(id::text) || md5(id::text)")),
     ("task_labels", Some("name = id::text")),

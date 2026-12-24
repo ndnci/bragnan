@@ -532,6 +532,20 @@ async fn what_was_exchanged_goes_back() {
         .execute(pool)
         .await
         .unwrap();
+        // Two people, of whom one is the member.
+        sqlx::query(
+            "WITH e AS (INSERT INTO entities (id, tenant_id, workspace_id, user_id, kind, name)
+                        VALUES ($1, $2, $3, $4, 'person', 'Someone') RETURNING id)
+             INSERT INTO people (entity_id, tenant_id, user_id, is_self) SELECT id, $2, $4, $5 FROM e",
+        )
+        .bind(id)
+        .bind(ada.tenant_id)
+        .bind(w.home)
+        .bind(ada.user_id)
+        .bind(first)
+        .execute(pool)
+        .await
+        .unwrap();
     }
     let token = secret(x, ada, w.home, "Token", "t").await;
     let item = secret(x, ada, w.home, "Item", "i").await;
@@ -581,6 +595,16 @@ async fn what_was_exchanged_goes_back() {
         ),
         (
             "UPDATE model_providers SET is_default = true WHERE id = $2 AND $1::uuid IS NOT NULL",
+            one,
+            two,
+        ),
+        (
+            "UPDATE people SET is_self = false WHERE entity_id = $1 AND $2::uuid IS NOT NULL",
+            one,
+            two,
+        ),
+        (
+            "UPDATE people SET is_self = true WHERE entity_id = $2 AND $1::uuid IS NOT NULL",
             one,
             two,
         ),
