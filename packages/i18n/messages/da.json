@@ -25,6 +25,8 @@
     "nothingChanged": "Intet er ændret endnu.",
     "noMatch": "Intet matcher.",
     "searchList": "Søg i denne liste",
+    "showMore": "Vis mere",
+    "showLess": "Vis mindre",
     "useTyped": "Brug “{text}”",
     "regionHelp": "Regionerne i Amazon S3. Med en anden tjeneste skal du skrive den, den giver dig.",
     "currencies": {

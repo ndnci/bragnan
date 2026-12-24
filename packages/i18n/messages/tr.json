@@ -25,6 +25,8 @@
     "nothingChanged": "Henüz hiçbir şey değişmedi.",
     "noMatch": "Eşleşen bir şey yok.",
     "searchList": "Bu listeyi ara",
+    "showMore": "Daha fazla göster",
+    "showLess": "Daha az göster",
     "useTyped": "“{text}” kullan",
     "regionHelp": "Amazon S3 bölgeleri. Başka bir hizmetle, size verdiği bölgeyi yazın.",
     "currencies": {

@@ -1111,7 +1111,7 @@ export function ApiReview({ id, proposed }: { id: string; proposed: boolean }) {
   if (!proposed) return null;
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-bg px-4 py-3 text-sm">
-      <span className="min-w-0 flex-1">{c ? t("added", { name: c.name }) : t("proposed.declined")}</span>
+      <span className="words">{c ? t("added", { name: c.name }) : t("proposed.declined")}</span>
       {c && (
         <Button size="compact-xs" variant="light" onClick={() => openSettings("apis")}>
           {t("open")}

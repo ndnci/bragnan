@@ -25,7 +25,7 @@ export function PrivateRequests() {
       className="flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="min-w-0 flex-1 text-sm font-medium">{t("left")}</span>
+        <span className="words text-sm font-medium">{t("left")}</span>
         {list.length > 1 && (
           <Button
             size="compact-xs"

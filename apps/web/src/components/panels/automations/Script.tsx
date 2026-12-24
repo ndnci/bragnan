@@ -119,7 +119,7 @@ export function ScriptReview({ automationId, inChat = false }: { automationId: s
     if (!inChat) return null;
     return (
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-bg px-4 py-3 text-sm">
-        <span className="min-w-0 flex-1">
+        <span className="words">
           {a.script_version != null
             ? t("approvedLine", { name: a.name, version: a.script_version })
             : t("declinedLine", { name: a.name })}

@@ -25,6 +25,8 @@
     "nothingChanged": "Inget har ändrats ännu.",
     "noMatch": "Inget matchar.",
     "searchList": "Sök i denna lista",
+    "showMore": "Visa mer",
+    "showLess": "Visa mindre",
     "useTyped": "Använd ”{text}”",
     "regionHelp": "Regionerna för Amazon S3. För en annan tjänst, skriv den som tjänsten ger dig.",
     "currencies": {

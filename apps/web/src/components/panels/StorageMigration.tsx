@@ -244,7 +244,7 @@ function Past({ migration: m, name }: { migration: StorageMigration; name: (id: 
   const format = useFormatter();
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-xs text-muted">
-      <span className="min-w-0 flex-1">
+      <span className="words">
         {t.rich("route", { ...rich, from: name(m.source_id), to: name(m.target_id) })} ·{" "}
         {format.dateTime(new Date(m.finished_at ?? m.updated_at), {
           dateStyle: "medium",

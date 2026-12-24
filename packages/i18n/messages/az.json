@@ -25,6 +25,8 @@
     "nothingChanged": "Hələ heç nə dəyişməyib.",
     "noMatch": "Heç nə uyğun gəlmir.",
     "searchList": "Bu siyahını axtar",
+    "showMore": "Daha çox göstər",
+    "showLess": "Daha az göstər",
     "useTyped": "“{text}” istifadə et",
     "regionHelp": "Amazon S3 regionları. Başqa xidmətdə onun sizə verdiyi regionu yazın.",
     "currencies": {

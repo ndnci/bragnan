@@ -25,6 +25,8 @@
     "nothingChanged": "尚未有任何更改。",
     "noMatch": "没有匹配项。",
     "searchList": "搜索此列表",
+    "showMore": "显示更多",
+    "showLess": "显示更少",
     "useTyped": "使用“{text}”",
     "regionHelp": "Amazon S3 的区域。若使用其他服务，请输入其提供的区域。",
     "currencies": {

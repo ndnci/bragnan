@@ -146,7 +146,7 @@ function RuleRow({ rule, folder, onEdit }: { rule: FileRule; folder: string; onE
 
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <div className="min-w-0 flex-1">
+      <div className="words">
         <span className="flex flex-wrap items-center gap-2 text-sm">
           {rule.name}
           <InfoBadge
@@ -411,7 +411,7 @@ function Suggestion({ action: a, folder }: { action: FileSorting; folder: string
   const decide = useDecideFileSorting();
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <div className="min-w-0 flex-1">
+      <div className="words">
         <span className="block truncate text-sm">{t("moveTo", { file: a.file_name, folder })}</span>
         <span className="block text-xs text-muted">
           {t("byRule", { rule: a.rule_name })}
@@ -457,7 +457,7 @@ function Past({ action: a, folder }: { action: FileSorting; folder: string }) {
   const when = a.decided_at ?? a.created_at;
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <div className="min-w-0 flex-1">
+      <div className="words">
         <span className="block truncate text-sm">
           {t.rich("movedTo", { ...rich, file: a.file_name, folder })}
         </span>

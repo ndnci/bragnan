@@ -76,7 +76,7 @@ export function ServerState() {
         <div
           role="status"
           data-testid="server-state"
-          className="fixed inset-x-0 top-[5.5rem] z-[190] mx-auto flex w-[min(92vw,560px)] items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm shadow-lg xl:top-3"
+          className="fixed inset-x-0 top-[calc(var(--bar-top)+64px)] z-[190] mx-auto flex w-[min(92vw,560px)] items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm shadow-lg xl:top-3"
         >
           {shown === "renewed" ? (
             <IconRefresh size={18} className="shrink-0 text-accent" aria-hidden="true" />

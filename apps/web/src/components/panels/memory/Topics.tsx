@@ -87,7 +87,7 @@ export function Topics() {
           }}
         >
           <TextInput
-            className="min-w-0 flex-1"
+            className="words"
             size="xs"
             label={t("topics.new")}
             value={title}
@@ -122,8 +122,8 @@ function TopicRow({
 
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <div className="flex items-center gap-3">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="words">
           {renaming === null ? (
             <button
               type="button"
@@ -174,7 +174,7 @@ function TopicRow({
           </div>
           {c.summary && <p className="m-0 mt-1 text-xs text-muted">{c.summary}</p>}
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="ms-auto flex shrink-0 items-center gap-1">
           <Tooltip label={t("topics.rename")}>
             <ActionIcon
               variant="subtle"
@@ -264,7 +264,7 @@ function TopicDetail({ context: c, others }: { context: Context; others: Context
       )}
       <div className="flex flex-wrap items-end gap-2">
         <TextInput
-          className="min-w-0 flex-1"
+          className="words"
           size="xs"
           label={t("topics.splitTitle")}
           value={title}
@@ -296,7 +296,7 @@ function TopicDetail({ context: c, others }: { context: Context; others: Context
       {others.length > 0 && (
         <div className="flex flex-wrap items-end gap-2">
           <Select
-            className="min-w-0 flex-1"
+            className="words"
             size="xs"
             label={t("topics.mergeInto")}
             value={into}

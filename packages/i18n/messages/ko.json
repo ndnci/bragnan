@@ -25,6 +25,8 @@
     "nothingChanged": "아직 변경된 사항이 없습니다.",
     "noMatch": "일치하는 항목이 없습니다.",
     "searchList": "이 목록 검색",
+    "showMore": "더 보기",
+    "showLess": "간략히 보기",
     "useTyped": "“{text}” 사용",
     "regionHelp": "Amazon S3의 리전입니다. 다른 서비스를 사용하는 경우, 해당 서비스가 제공하는 리전을 입력하세요.",
     "currencies": {

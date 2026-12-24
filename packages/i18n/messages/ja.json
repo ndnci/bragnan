@@ -25,6 +25,8 @@
     "nothingChanged": "まだ変更されていません。",
     "noMatch": "一致するものがありません。",
     "searchList": "このリストを検索",
+    "showMore": "もっと表示",
+    "showLess": "表示を減らす",
     "useTyped": "“{text}” を使用",
     "regionHelp": "Amazon S3のリージョン。別のサービスの場合は、そのサービスが提供するリージョンを入力してください。",
     "currencies": {

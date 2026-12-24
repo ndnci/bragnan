@@ -14,6 +14,14 @@ its Conventional Commits.
 - What speech recognition does with your voice is said once, in a window, the first time you dictate, and no longer under the
   message box each time. **My Bragnan → Voice** says it too.
 - What Bragnan says after an action starts a new paragraph while you watch it being written.
+- **The full screen of an answer can always be left.** On a phone, its buttons went away with the first lines of a long answer, and
+  the two arrows to its start and its end stopped in the middle of the text. The buttons stay at the top, below the
+  clock, and the arrows have a line of their own under the text.
+- **On a phone held on its side**, the message box is one line and the sphere goes to its corner: there is room for the answer.
+- **Nothing goes under the clock of a phone** when Bragnan is on its home screen: the buttons, the sphere and the windows start below it.
+- **While an answer is written**, the steps are shown whole or not at all, never cut in two.
+- **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
+  buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
 
 ### Settings
 - **Bragnan proposes the setting that is in its way.** When something is off, not set up or set too low for what you asked, a

@@ -217,7 +217,7 @@ function SecretField({ appId, secret }: { appId: string; secret: AppInstall["sec
   const action = secret.set ? t("replace") : t("enter");
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <div className="min-w-0 flex-1">
+      <div className="words">
         <span className="block text-sm font-medium">{label}</span>
         <span className="block text-xs text-muted">{secret.set ? t("isSet") : t("notSet")}</span>
       </div>

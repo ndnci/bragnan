@@ -149,7 +149,7 @@ function CatalogRow({ model: m, status }: { model: LocalCatalogModel; status: Lo
     >
       <div className="flex flex-wrap items-start gap-3 sm:flex-nowrap">
         <RatingFace assessment={m.assessment} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <div className="flex words flex-col gap-1.5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <b className="text-sm break-all">{m.id}</b>
             {m.noncommercial && (

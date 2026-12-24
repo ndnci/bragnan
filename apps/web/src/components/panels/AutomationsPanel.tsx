@@ -140,7 +140,7 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
         aria-label={active ? t("pause", { name: a.name }) : t("resume", { name: a.name })}
         onChange={() => paused.mutate({ id: a.id, paused: active }, { onError: notify.error })}
       />
-      <button type="button" className="min-w-0 flex-1 cursor-pointer text-start" onClick={onOpen}>
+      <button type="button" className="words cursor-pointer text-start" onClick={onOpen}>
         <span className="block text-sm">{a.name}</span>
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
           <span>{describeTrigger(a, t)}</span>

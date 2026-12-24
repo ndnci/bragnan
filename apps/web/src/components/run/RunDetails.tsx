@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Loader, Modal, Popover, TextInput } from "@mantine/core";
+import { Button, Loader, Modal, Popover, Spoiler, TextInput } from "@mantine/core";
 import {
   IconArrowsExchange,
   IconBrain,
@@ -111,12 +111,21 @@ export function RunDetails({
   );
 }
 
+/** A long question starts folded: what this window is about is under it, and it can be a whole page. */
 function Question({ question, files }: { question: string; files: string[] }) {
+  const tc = useTranslations("common");
   return (
     <div>
-      <h3 className="m-0 mb-1.5 whitespace-pre-wrap text-[15px] font-semibold [overflow-wrap:anywhere]">
-        {question}
-      </h3>
+      <Spoiler
+        maxHeight={118}
+        showLabel={tc("showMore")}
+        hideLabel={tc("showLess")}
+        classNames={{ control: "text-xs" }}
+      >
+        <h3 className="m-0 whitespace-pre-wrap text-[15px] font-semibold [overflow-wrap:anywhere]">
+          {question}
+        </h3>
+      </Spoiler>
       <Attached files={files} />
     </div>
   );

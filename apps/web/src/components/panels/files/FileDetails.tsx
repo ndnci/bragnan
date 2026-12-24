@@ -388,7 +388,7 @@ function Versions({ file: f }: { file: FileEntry }) {
                 key={v.id}
                 className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
               >
-                <span className="min-w-0 flex-1 text-sm">
+                <span className="words text-sm">
                   {t("versions.number", { n: v.version })}
                   <span className="ms-2 text-xs text-muted">
                     {format.dateTime(new Date(v.created_at), { dateStyle: "medium", timeStyle: "short" })} ·{" "}
@@ -504,7 +504,7 @@ function Links({ file: f }: { file: FileEntry }) {
                 key={l.id}
                 className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
               >
-                <span className="min-w-0 flex-1 text-xs text-muted">
+                <span className="words text-xs text-muted">
                   {t("links.summary", {
                     created: format.dateTime(new Date(l.created_at), { dateStyle: "medium" }),
                     expires: format.dateTime(new Date(l.expires_at), {
