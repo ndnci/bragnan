@@ -421,7 +421,9 @@ test("a long answer has a way to its start and to its end", async ({ page }) => 
   await expect(start).toBeVisible();
   await expect(end).toHaveCount(0);
   const text = card.getByRole("group", { name: "Text of the answer" });
-  await text.evaluate((box) => box.scrollTo({ top: box.scrollHeight / 2, behavior: "instant" }));
+  // With the wheel, as a person: what a program scrolls is brought back to the end while the answer settles.
+  await text.hover();
+  await page.mouse.wheel(0, -(await text.evaluate((box) => box.scrollHeight / 2)));
   await expect(start).toBeVisible();
   await expect(end).toBeVisible();
   await start.click();
