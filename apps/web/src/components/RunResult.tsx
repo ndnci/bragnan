@@ -237,8 +237,9 @@ export function RunResult({
         {above}
         {aside && helped && <HelperCount runId={runId} busy={!done} />}
         <p className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
+          <span className="sr-only">{t("you")}: </span>
+          {/* Its own first letter says its direction, not the word before it. */}
           <span className="line-clamp-2" dir="auto">
-            <span className="sr-only">{t("you")}: </span>
             {question}
           </span>
         </p>

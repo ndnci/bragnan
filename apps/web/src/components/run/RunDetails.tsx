@@ -122,7 +122,7 @@ function Question({ runId, question, files }: { runId: string; question: string;
         hideLabel={tc("showLess")}
         classNames={{ control: "text-xs" }}
       >
-        <h3 className="m-0 whitespace-pre-wrap text-[15px] font-semibold [overflow-wrap:anywhere]">
+        <h3 className="m-0 whitespace-pre-wrap text-[15px] font-semibold [overflow-wrap:anywhere]" dir="auto">
           {question}
         </h3>
       </Spoiler>
