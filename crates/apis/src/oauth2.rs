@@ -11,7 +11,7 @@ use serde::Deserialize;
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
-use crate::http::{Call, Failure, Key, send};
+use crate::http::{Call, Failure, Key, Net, send};
 use crate::{Auth, endpoint};
 
 /// A token is renewed when it has less than this left.
@@ -69,7 +69,7 @@ pub async fn exchange(
     auth: &Auth,
     key: Key,
     secret_id: Option<Uuid>,
-    private: &[String],
+    net: Net<'_>,
 ) -> Result<(Auth, Key), Failure> {
     let Auth::Oauth2 { token_url, scopes } = auth else {
         return Ok((auth.clone(), key));
@@ -82,7 +82,7 @@ pub async fn exchange(
     if key.username().is_none_or(str::is_empty) {
         return Err(Failure::Key("login_needed"));
     }
-    let (url, policy) = endpoint(token_url, private).map_err(|_| Failure::NotAllowed)?;
+    let (url, policy) = endpoint(token_url, net.private).map_err(|_| Failure::NotAllowed)?;
     let mut form = vec![("grant_type", "client_credentials")];
     if !scope.is_empty() {
         form.push(("scope", &scope));
@@ -107,7 +107,7 @@ pub async fn exchange(
         timeout: Duration::from_secs(20),
     };
     let mut signer = Key::new(key.username(), key.secret());
-    let answer = send(call, &Auth::Basic { username: None }, Some(&mut signer)).await?;
+    let answer = send(call, &Auth::Basic { username: None }, Some(&mut signer), net.out).await?;
     if !answer.ok() {
         return Err(if answer.status >= 500 {
             Failure::Unreachable

@@ -5,10 +5,11 @@ use std::time::Duration;
 
 use bragnan_net::reqwest::Method;
 use bragnan_net::reqwest::header::{ACCEPT, CONTENT_TYPE, HeaderMap, HeaderValue};
+use bragnan_net::way_out::Out;
 use serde_json::json;
 use uuid::Uuid;
 
-use crate::http::{Answer, Call, Failure, Key, address, send};
+use crate::http::{Answer, Call, Failure, Key, Net, address, send};
 use crate::services::Check;
 use crate::{Kind, MAX_DOCUMENT, Operation, Target, endpoint, graphql, http, oauth2, openapi};
 
@@ -31,10 +32,10 @@ pub async fn request(
     key: Option<Key>,
     secret_id: Option<Uuid>,
     request: Request<'_>,
-    private: &[String],
+    net: Net<'_>,
 ) -> Result<Answer, Failure> {
     let url = address(&target.base_url, request.path, request.query, &target.auth)?;
-    let (_, policy) = endpoint(&target.base_url, private).map_err(|_| Failure::NotAllowed)?;
+    let (_, policy) = endpoint(&target.base_url, net.private).map_err(|_| Failure::NotAllowed)?;
     let mut headers = HeaderMap::new();
     headers.insert(ACCEPT, HeaderValue::from_static("application/json, */*;q=0.5"));
     let mut body = Vec::new();
@@ -75,8 +76,8 @@ pub async fn request(
     };
     match key {
         Some(key) => {
-            let (auth, mut key) = oauth2::exchange(&target.auth, key, secret_id, private).await?;
-            let answer = send(call, &auth, Some(&mut key)).await?;
+            let (auth, mut key) = oauth2::exchange(&target.auth, key, secret_id, net).await?;
+            let answer = send(call, &auth, Some(&mut key), net.out).await?;
             if answer.status == 401
                 && let Some(id) = secret_id
             {
@@ -84,7 +85,7 @@ pub async fn request(
             }
             Ok(answer)
         }
-        None if target.auth == crate::Auth::None => send(call, &target.auth, None).await,
+        None if target.auth == crate::Auth::None => send(call, &target.auth, None, net.out).await,
         None => Err(Failure::Key("no_key")),
     }
 }
@@ -113,12 +114,7 @@ impl Checked {
 }
 
 /// Whether the API answers and the key works. A request is always made.
-pub async fn check(
-    target: &Target,
-    key: Option<Key>,
-    secret_id: Option<Uuid>,
-    private: &[String],
-) -> Checked {
+pub async fn check(target: &Target, key: Option<Key>, secret_id: Option<Uuid>, net: Net<'_>) -> Checked {
     let graphql_query;
     let asked = match (&target.check, target.kind) {
         (Some(Check::Rest { method, path }), _) => Request {
@@ -148,10 +144,13 @@ pub async fn check(
             ..Request::default()
         },
     };
-    let answer = match request(target, key, secret_id, asked, private).await {
+    let answer = match request(target, key, secret_id, asked, net).await {
         Ok(answer) => answer,
         Err(f) => return Checked::Failed(f.code()),
     };
+    if answer.refused.is_some() {
+        return Checked::Failed(ADDRESS_REFUSED);
+    }
     if target.check.is_none() && target.kind == Kind::Rest {
         return at_its_address(target, &answer);
     }
@@ -160,6 +159,10 @@ pub async fn check(
         Err(code) => Checked::Failed(code),
     }
 }
+
+/// The code of an answer that comes from what protects the site, not from the API: the address of this server
+/// is refused, whatever the key is.
+const ADDRESS_REFUSED: &str = "address_refused";
 
 /// What the answer at the address of an API says: often "nothing here", which is an answer all the same.
 /// Only "who are you?" says something of the key.
@@ -216,7 +219,7 @@ pub async fn discover(
     document: Option<&str>,
     key: Option<Key>,
     secret_id: Option<Uuid>,
-    private: &[String],
+    net: Net<'_>,
 ) -> Result<Found, &'static str> {
     if target.kind == Kind::Graphql {
         let body = json!({ "query": graphql::INTROSPECTION });
@@ -225,7 +228,7 @@ pub async fn discover(
             max: MAX_DOCUMENT,
             ..Request::default()
         };
-        let answer = request(target, key, secret_id, asked, private)
+        let answer = request(target, key, secret_id, asked, net)
             .await
             .map_err(|f| f.code())?;
         state_of(Kind::Graphql, &answer)?;
@@ -245,7 +248,7 @@ pub async fn discover(
     }
     let (text, from) = match (document, &target.openapi_url) {
         (Some(text), _) => (text.to_owned(), None),
-        (None, Some(url)) => (read_document(target, url, key, private).await?, Some(url.clone())),
+        (None, Some(url)) => (read_document(target, url, key, net).await?, Some(url.clone())),
         (None, None) => {
             let operations = target.operations.iter().filter_map(|o| o.operation().ok());
             return Ok(Found {
@@ -268,9 +271,9 @@ pub async fn discover(
 }
 
 /// Downloads a document whose API has no address yet: without any key.
-pub async fn document(url: &str, private: &[String]) -> Result<String, &'static str> {
-    let (_, policy) = endpoint(url, private)?;
-    fetch(url, policy).await
+pub async fn document(url: &str, net: Net<'_>) -> Result<String, &'static str> {
+    let (_, policy) = endpoint(url, net.private)?;
+    fetch(url, policy, net.out).await
 }
 
 /// Reads a document and gives it back.
@@ -297,9 +300,9 @@ async fn read_document(
     target: &Target,
     url: &str,
     key: Option<Key>,
-    private: &[String],
+    net: Net<'_>,
 ) -> Result<String, &'static str> {
-    let (document, policy) = endpoint(url, private)?;
+    let (document, policy) = endpoint(url, net.private)?;
     let base = bragnan_net::Url::parse(&target.base_url).map_err(|_| "invalid")?;
     if document.origin() == base.origin() {
         let mut headers = HeaderMap::new();
@@ -315,12 +318,12 @@ async fn read_document(
         };
         let answer = match key {
             Some(key) => {
-                let (auth, mut key) = oauth2::exchange(&target.auth, key, None, private)
+                let (auth, mut key) = oauth2::exchange(&target.auth, key, None, net)
                     .await
                     .map_err(|f| f.code())?;
-                send(call, &auth, Some(&mut key)).await
+                send(call, &auth, Some(&mut key), net.out).await
             }
-            None => send(call, &crate::Auth::None, None).await,
+            None => send(call, &crate::Auth::None, None, net.out).await,
         }
         .map_err(|f| f.code())?;
         if answer.truncated {
@@ -333,12 +336,12 @@ async fn read_document(
             return Err(state_of(Kind::Rest, &answer).err().unwrap_or("refused"));
         }
     }
-    fetch(url, policy).await
+    fetch(url, policy, net.out).await
 }
 
 /// A public download, redirects included; nothing secret is sent.
-async fn fetch(url: &str, policy: bragnan_net::Policy) -> Result<String, &'static str> {
-    let bytes = bragnan_net::download(url, policy, Duration::from_secs(60), MAX_DOCUMENT)
+async fn fetch(url: &str, policy: bragnan_net::Policy, out: Option<&Out>) -> Result<String, &'static str> {
+    let bytes = bragnan_net::download_by(url, policy, Duration::from_secs(60), MAX_DOCUMENT, out)
         .await
         .map_err(|e| match e {
             bragnan_net::DownloadError::TooLarge => "too_large",

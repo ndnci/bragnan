@@ -4,7 +4,8 @@
 
 use std::time::Duration;
 
-use crate::{NetError, Policy, client_for, validate_url};
+use crate::way_out::{Out, client_by};
+use crate::{NetError, Policy, validate_url};
 
 /// Redirects followed (the file hosts send one to their CDN).
 const MAX_REDIRECTS: usize = 5;
@@ -45,16 +46,20 @@ pub(crate) async fn follow(
     raw: &str,
     policy: Policy,
     timeout: Duration,
+    out: Option<&Out>,
 ) -> Result<reqwest::Response, FollowError> {
     let mut url = validate_url(raw).map_err(FollowError::Address)?;
     for _ in 0..=MAX_REDIRECTS {
-        let res = client_for(&url, policy, timeout)
+        let res = client_by(&url, policy, timeout, out)
             .await
             .map_err(FollowError::Net)?
             .get(url.clone())
             .send()
             .await
-            .map_err(FollowError::Failed)?;
+            .map_err(|e| match out.and_then(Out::why) {
+                Some(why) => FollowError::Net(NetError::WayOut(why)),
+                None => FollowError::Failed(e),
+            })?;
         if !res.status().is_redirection() {
             return Ok(res);
         }
@@ -72,7 +77,17 @@ pub(crate) async fn follow(
 /// Opens `raw`, whose size is not known beforehand: the caller bounds what it reads. `timeout`
 /// covers the whole download; the answer may be any status but a redirect.
 pub async fn fetch(raw: &str, policy: Policy, timeout: Duration) -> Result<reqwest::Response, NetError> {
-    follow(raw, policy, timeout).await.map_err(|e| match e {
+    fetch_by(raw, policy, timeout, None).await
+}
+
+/// [`fetch`], by a way out.
+pub async fn fetch_by(
+    raw: &str,
+    policy: Policy,
+    timeout: Duration,
+    out: Option<&Out>,
+) -> Result<reqwest::Response, NetError> {
+    follow(raw, policy, timeout, out).await.map_err(|e| match e {
         FollowError::Address(e) | FollowError::Net(e) => e,
         FollowError::Failed(_) => NetError::Unresolvable,
         FollowError::Redirect => NetError::Client,
@@ -86,7 +101,7 @@ pub async fn open(
     policy: Policy,
     timeout: Duration,
 ) -> Result<reqwest::Response, OpenError> {
-    let res = follow(raw, policy, timeout).await.map_err(|e| match e {
+    let res = follow(raw, policy, timeout, None).await.map_err(|e| match e {
         FollowError::Address(_) => OpenError::Address,
         FollowError::Net(NetError::HttpsRequired) => OpenError::NotHttps,
         FollowError::Net(NetError::Unresolvable) => OpenError::NoAnswer,

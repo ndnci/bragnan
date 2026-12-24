@@ -109,6 +109,13 @@ pub fn router(state: AppState) -> Router {
         .route("/apps/{app_id}/version", post(routes::apps::switch_version))
         .route("/apps/{app_id}/rollback", post(routes::apps::rollback))
         .route("/apps/{app_id}/call", post(routes::apps::call))
+        .route("/apps/{app_id}/page", get(routes::app_page::get))
+        .route("/apps/{app_id}/connections/{name}", put(routes::app_page::choose))
+        .route(
+            "/apps/{app_id}/live",
+            post(routes::live::read_app).put(routes::live::settle_app),
+        )
+        .route("/apps/{app_id}/press", post(routes::live::press_app))
         .route("/skills", get(routes::skills::list).post(routes::skills::create))
         .route("/skills/import", post(routes::skills::import))
         .route("/skills/learning", get(routes::skills::learning_mode))
@@ -502,6 +509,12 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}", get(routes::runs::get))
         .route("/runs/{id}/answer", get(routes::runs::copy_answer))
         .route("/runs/{id}/picture", get(routes::runs::answer_picture))
+        .route(
+            "/runs/{id}/live",
+            post(routes::live::read).put(routes::live::settle),
+        )
+        .route("/runs/{id}/press", post(routes::live::press))
+        .route("/runs/{id}/app", post(routes::app_page::from_answer))
         .route("/runs/topics", get(routes::requests::topics))
         .route("/runs/search", get(routes::requests::search))
         .route("/runs/find", post(routes::requests::find))
@@ -888,6 +901,15 @@ pub fn router(state: AppState) -> Router {
             post(routes::automations::cancel),
         )
         .route("/hooks/{id}", post(routes::automations::receive))
+        .route(
+            "/ways-out",
+            get(routes::ways_out::list).post(routes::ways_out::add),
+        )
+        .route(
+            "/ways-out/{id}",
+            axum::routing::patch(routes::ways_out::update).delete(routes::ways_out::delete),
+        )
+        .route("/ways-out/{id}/check", post(routes::ways_out::check))
         .route("/drives", get(routes::drives::list))
         .route("/drives/webdav", post(routes::drives::add_webdav))
         .route("/drives/s3", post(routes::drives::add_s3))

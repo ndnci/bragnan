@@ -54,6 +54,7 @@
     "greetingNamed": "Waar denk je aan, {name}?",
     "start": "Ik weet niet waar ik moet beginnen",
     "startAsk": "Ik weet niet waar ik moet beginnen. Leer mij kennen, zodat je me kunt helpen.",
+    "fromAnother": "Ik kom van een andere assistent",
     "state": {
       "idle": "Gereed",
       "listening": "Luisteren",
@@ -341,6 +342,8 @@
       "retention": "Limieten en retentie",
       "network": "Netwerk en vertrouwen",
       "localModels": "Lokale modellen",
+      "waysOut": "Internetuitgangen",
+      "sharedWaysOut": "Internetuitgangen",
       "support": "Ondersteuning"
     },
     "appearance": "Weergave",
@@ -1540,6 +1543,14 @@
       "no_known_column": "Deze tabel heeft geen van de kolommen die het model kent.",
       "not_set_up": "Deze service is niet ingesteld op deze server.",
       "too_few": "Er zijn er nog niet genoeg.",
+      "wireguard_file": "Dit is geen WireGuard-bestand.",
+      "wireguard_route": "Dit bestand laat niet al het verkeer door: de “AllowedIPs” moet 0.0.0.0/0 zijn.",
+      "wireguard_endpoint": "Dit bestand geeft niet aan waar verbinding moet worden gemaakt (het “Endpoint”).",
+      "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+      "again": "Typ het opnieuw: Bragnan stuurt het niet zonder jou naar een ander adres.",
+      "nothing_to_keep": "Dit antwoord heeft niets om als app te bewaren: geen instellingen, geen hoeveelheden en geen API.",
+      "api_gone": "Een API die dit antwoord gebruikt, is niet meer verbonden. Verbind deze eerst opnieuw.",
+      "personal_data": "Deze app bevat iets persoonlijks: laat het verbeteren, of geef aan dat je de app verstuurt zoals hij is.",
       "no_room": "Deze server heeft geen ruimte meer voor dit archief. Maak wat ruimte vrij en probeer het opnieuw.",
       "remembers_nothing": "“Onthoud voorlopig niets” staat aan in Geheugen. Zet het uit om te importeren.",
       "upload_again": "Het archief van deze import is niet meer hier. Upload het opnieuw.",
@@ -1944,6 +1955,16 @@
     "table": "Tabel",
     "ticked": "Gedaan",
     "notTicked": "Niet gedaan",
+    "app": {
+      "title": "Hier een app van maken",
+      "intro": "Dit antwoord wordt een app van jou, die je weer opent wanneer je hem nodig hebt.",
+      "keeps": "De instellingen, tabellen en knoppen werken zoals ze hier doen.",
+      "keys": "Je sleutels blijven in je kluis: de app weet alleen welke API's hij nodig heeft.",
+      "private": "Het blijft een concept dat alleen jij kunt zien totdat je het installeert of publiceert.",
+      "name": "Naam",
+      "nameHint": "Laat leeg om de titel van het antwoord over te nemen.",
+      "make": "App maken"
+    },
     "asked": "Je vroeg:",
     "none": "Dit verzoek heeft geen antwoord.",
     "copy": {
@@ -2053,6 +2074,61 @@
       "onAnother": "Dit model is te gedetailleerd voor de eigen weergave van de telefoon. Open het met een andere app, of in Bragnan op een computer.",
       "open": "Openen met een andere app",
       "turn": "Veeg met een vinger om het te draaien."
+    },
+    "live": {
+      "settings": "Bijwerken van de gegevens",
+      "refresh": "Nu opnieuw lezen",
+      "stale": "Kon niet opnieuw worden gelezen: dit is wat het eerder liet zien.",
+      "empty": "{api} heeft hier niets om te tonen.",
+      "ask": "Dit deel leest {asks} uit {api}. Je hebt gekozen dat het je eerst wordt gevraagd.",
+      "allow": "Lezen",
+      "readsOnly": "Alleen lezen: je sleutel blijft op de server.",
+      "keep": "Bewaren wat is gelezen",
+      "keepHelp": "Open je dit antwoord binnen die tijd opnieuw, dan wordt {api} niets gevraagd.",
+      "keepNone": "Niet bewaren",
+      "every": "Automatisch opnieuw lezen",
+      "everyHelp": "Alleen zolang het antwoord op het scherm staat.",
+      "everyNone": "Nooit",
+      "seconds": "{n, plural, one {# seconde} other {# seconden}}",
+      "minutes": "{n, plural, one {# minuut} other {# minuten}}",
+      "hours": "{n, plural, one {# uur} other {# uren}}",
+      "days": "{n, plural, one {# dag} other {# dagen}}",
+      "apis": "Mijn API’s openen",
+      "permissions": "Machtigingen openen",
+      "waysOut": "Internetuitgangen openen",
+      "fix": "Bragnan vragen het te corrigeren",
+      "fixSay": "“{title}” kon niet worden gelezen van {api}. Corrigeer het.",
+      "fixSaySend": "De knop “{title}” kon niet verzenden naar {api}. Corrigeer het.",
+      "unfinished": "Wacht tot het antwoord klaar is.",
+      "sendTitle": "Verzenden naar {api}?",
+      "sendFields": "Wat je hebt ingevuld, wordt verzonden: {fields}.",
+      "sendWritten": "Alleen wat dit antwoord bevat wordt verzonden, niets anders over jou.",
+      "sendOnce": "Voor deze knop wordt het je niet opnieuw gevraagd.",
+      "sendEach": "Dit verwijdert iets: het wordt je elke keer gevraagd.",
+      "sentTo": "Verzonden naar {api}.",
+      "said": "{api} antwoordde: “{said}”",
+      "changed": "Wat hier staat, is zojuist veranderd. Controleer het en druk opnieuw.",
+      "again": "Opnieuw invullen",
+      "problems": {
+        "invalid": "Dit deel is niet correct geschreven.",
+        "waiting": "{api} wacht op jouw goedkeuring.",
+        "off": "{api} is uitgeschakeld.",
+        "no_key": "{api} heeft geen werkende sleutel.",
+        "read_only": "{api} mag worden gelezen, niet gewijzigd. Je kunt wijzigingen toestaan in de instellingen.",
+        "no_connection": "Er is geen API met de naam {api} verbonden.",
+        "not_allowed": "Je machtigingen staan Bragnan niet toe deze API te gebruiken.",
+        "unauthorized": "{api} heeft de sleutel geweigerd, of de sleutel geeft hier geen toegang toe.",
+        "not_found": "{api} heeft niets op dit adres.",
+        "rate_limited": "{api} heeft te veel verzoeken gekregen. Probeer het later opnieuw.",
+        "unreachable": "{api} antwoordt momenteel niet.",
+        "timeout": "{api} deed er te lang over om te antwoorden.",
+        "refused": "{api} heeft het verzoek geweigerd.",
+        "too_large": "{api} stuurde te veel om hier te tonen.",
+        "not_json": "{api} antwoordde met iets dat geen gegevens zijn.",
+        "misfit": "Wat {api} antwoordde past hier niet.",
+        "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+        "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen."
+      }
     }
   },
   "memory": {
@@ -5054,7 +5130,9 @@
       "secret": "Gebruik een geheim dat je het geeft: {name} (het ziet de waarde nooit)",
       "notifications": "Meldingen naar je sturen",
       "toolWrite": "Zijn gegevens wijzigen met “{tool}”",
-      "toolExternal": "Buiten Bragnan handelen met “{tool}” (vraagt eerst aan jou)"
+      "toolExternal": "Buiten Bragnan handelen met “{tool}” (vraagt eerst aan jou)",
+      "apiRead": "{asks} lezen van {api}, via de verbinding die je kiest",
+      "apiSend": "{asks} versturen naar {api}, wanneer je op de knop drukt"
     },
     "secrets": {
       "isSet": "Opgeslagen.",
@@ -5251,6 +5329,37 @@
         "hint": "Apps en vaardigheden die hier zijn geschreven, blijven op deze instantie."
       },
       "quotas": "In ieder geval stuurt elke persoon maximaal {$personPerDay} apps of vaardigheden per dag, met {$personPending} in afwachting van beoordeling, en de hele instantie {$instancePerDay} per dag, met {$instancePending} in afwachting."
+    },
+    "connect": {
+      "gone": "Deze app is niet meer geïnstalleerd of is uitgeschakeld.",
+      "through": "Gaat via: {connections}",
+      "missing": "{name} wacht op een verbinding met {apis}.",
+      "setUp": "Configureren",
+      "askSetUp": "Bragnan vragen hem voor mij te configureren",
+      "askSetUpSay": "Configureer de app “{name}” ({id}) voor mij: zoek uit welke van mijn API-verbindingen hij nodig heeft en verbind hem.",
+      "title": "{name} configureren",
+      "intro": "Kies via welke van jouw verbindingen de app werkt. Je sleutels blijven in je kluis: de app ziet ze nooit.",
+      "listLabel": "API's die deze app nodig heeft",
+      "reads": "Hij leest",
+      "sends": "De knoppen versturen",
+      "connection": "Verbinding",
+      "connectionHint": "Een van jouw verbindingen met {api}.",
+      "noneFits": "Je hebt nog geen verbinding met {api}: voeg er een toe met een eigen sleutel.",
+      "choose": "Verbinding kiezen",
+      "sameApi": "Met deze API",
+      "otherApis": "Je andere API's",
+      "add": "Verbinding toevoegen",
+      "otherTitle": "Een andere API gebruiken?",
+      "otherBody": "Deze app is gemaakt voor {api}. Met “{connection}” wordt wat hij leest misschien niet getoond, en versturen de knoppen daarheen.",
+      "otherConfirm": "Toch gebruiken",
+      "openApis": "Mijn API's openen",
+      "turnOn": "Inschakelen",
+      "allowChanges": "Wijzigingen toestaan",
+      "problems": {
+        "off": "“{connection}” is uitgeschakeld.",
+        "waiting": "“{connection}” wacht op jouw goedkeuring.",
+        "read_only": "“{connection}” mag worden gelezen, niet gewijzigd: de knoppen van deze app kunnen niets versturen."
+      }
     }
   },
   "skills": {
@@ -6248,6 +6357,8 @@
       "refused": "De API antwoordde met een fout.",
       "https_required": "Voer een adres in dat begint met https://.",
       "not_graphql": "Dit adres antwoordt niet als een GraphQL API.",
+      "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+      "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen.",
       "not_openapi": "Dit is geen OpenAPI-document (versie 2 of 3, JSON of YAML).",
       "no_operations": "Dit document vermeldt niets wat de API kan doen.",
       "no_schema": "De API toont zijn schema niet.",
@@ -7366,12 +7477,27 @@
         "hidden": "Verborgen code",
         "instructions": "Opdrachten gegeven aan een assistent",
         "injection": "Onveilig gebruik van wat iemand heeft getypt",
+        "personal": "Iets persoonlijks",
         "other": "Overig"
       },
       "codes": {
         "hidden_characters": "Onzichtbare tekens, of tekens die de volgorde veranderen waarin de code wordt weergegeven.",
         "packed_code": "Code geschreven op één zeer lange regel, die niemand kan lezen.",
-        "unused_host": "De app vraagt om {value} te bereiken, maar geen van de bestanden gebruikt dit adres."
+        "unused_host": "De app vraagt om {value} te bereiken, maar geen van de bestanden gebruikt dit adres.",
+        "personal_email": "Een e-mailadres: {value}",
+        "personal_phone": "Een telefoonnummer: {value}",
+        "personal_iban": "Een bankrekening: {value}",
+        "personal_name": "Je volledige naam: {value}",
+        "personal_link": "Een link naar een van je bestanden of naar iemand in Personen."
+      },
+      "personal": {
+        "title": "Het bevat iets persoonlijks",
+        "body": "Iedereen die deze app installeert, zou het zien. Bragnan kan het voor je weghalen, of je verstuurt de app zoals hij is.",
+        "fix": "Bragnan vragen het te verbeteren",
+        "fixSay": "Het app-concept “{name}” ({id}) bevat iets persoonlijks, zoals de beveiligingsbeoordeling aangeeft. Verwijder het, bouw het opnieuw en vertel me wat je hebt gewijzigd.",
+        "first": "Laat het verbeteren, of geef aan dat je de app verstuurt zoals hij is.",
+        "keep": "Versturen zonder iets te wijzigen",
+        "keepHint": "Wat de beoordeling heeft gevonden, blijft in de app, voor iedereen zichtbaar."
       }
     }
   },
@@ -8011,6 +8137,11 @@
         "name": "Signal-service (signal-cli)",
         "what": "Laat de assistent schrijven en antwoorden op Signal, als een Signal-account dat aan een telefoon is gekoppeld. Zodra het draait, stel je Signal in bij Beheer, Verbonden diensten, en koppel dan de telefoon.",
         "removing": "De assistent stopt met antwoorden op Signal. De sleutels van het account blijven op de schijf staan en komen terug als je het opnieuw installeert."
+      },
+      "tunnels": {
+        "name": "Tunnels (WireGuard, Tailscale)",
+        "what": "Laat de assistent websites bereiken via een verbinding thuis of een VPN, wanneer een site het adres van deze server weigert. Zodra het draait, stelt iedereen zijn eigen uitgang in bij Mijn Bragnan, Internetuitgangen.",
+        "removing": "De internetuitgangen via WireGuard of Tailscale werken dan niet meer, en wat alleen daarlangs gaat, stopt ook: er gaat niets rechtstreeks in plaats daarvan. Ze komen terug als je het opnieuw installeert."
       }
     },
     "memory": {
@@ -8728,6 +8859,7 @@
       "admin_models_choice": "Gewijzigd wie per bericht een model mag kiezen",
       "admin_models_code_on_performance": "De prestatiesmodellen voor code aan- of uitgezet",
       "workspace_models_choice": "Gewijzigd wie in een ruimte een model mag kiezen",
+      "answer_sent": "Iets naar een API verzonden vanuit een antwoord",
       "api_connection_added": "Een API verbonden",
       "api_connection_proposed": "Een API voorgesteld om te verbinden",
       "api_connection_declined": "Een voorgestelde API geweigerd",
@@ -8739,7 +8871,11 @@
       "admin_user_role_changed": "Account een andere rol gegeven",
       "admin_autonomy_changed": "Hoeveel Bragnan zonder te vragen doet, is gewijzigd",
       "admin_kits_install": "Vroeg om een wetenschapskit te installeren",
-      "admin_kits_remove": "De-installeerde een wetenschapskit"
+      "admin_kits_remove": "De-installeerde een wetenschapskit",
+      "way_out_added": "Internetuitgang toegevoegd",
+      "way_out_changed": "Internetuitgang gewijzigd",
+      "way_out_removed": "Internetuitgang verwijderd",
+      "app_connection_chosen": "Heeft de verbinding gekozen die een app gebruikt"
     },
     "areas": {
       "admin": "administratie",
@@ -9406,7 +9542,10 @@
       "change_instance_setting": "Een instelling van de instantie wijzigen",
       "propose_setting": "Stel een instelling voor",
       "teach_model": "Een klein model een taak leren",
-      "train_robot": "Train een robot in een simulatie"
+      "train_robot": "Train een robot in een simulatie",
+      "app_from_answer": "Een app maken van een antwoord",
+      "app_page_apis": "De API's bekijken die een app nodig heeft",
+      "app_page_connect": "Een app met een API verbinden"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij u bezorgt.",
@@ -9527,7 +9666,10 @@
       "change_instance_setting": "Wijzigt een instelling voor iedereen op deze Bragnan, zodra een beheerder akkoord gaat.",
       "propose_setting": "Toont je een kaart met een ingevulde instelling wanneer er een in de weg staat van wat je hebt gevraagd; er verandert niets voordat je accepteert.",
       "teach_model": "Heeft voorbeelden geschreven om een klein model één taak te leren, en zegt hoe elk ervoor staat.",
-      "train_robot": "Laat een gesimuleerde robot leren door te proberen, en zegt hoe goed het gaat."
+      "train_robot": "Laat een gesimuleerde robot leren door te proberen, en zegt hoe goed het gaat.",
+      "app_from_answer": "Zet een antwoord met instellingen of knoppen om in een app van jou.",
+      "app_page_apis": "Kijkt welke API's jouw apps nodig hebben en welke van jouw verbindingen passen.",
+      "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -9648,7 +9790,10 @@
       "change_instance_setting": "Voor beheerders: bestandsgroottes, ruimte per persoon, retentie, aanmeldingsduur, limieten van verzoeken, modelpogingen en leren. Het vraagt elke keer, in elke modus, met de huidige waarde en de nieuwe. Wat om je wachtwoord of een sleutel vraagt (aanmelding, netwerk, vertrouwen, diensten, chat-apps) wordt nooit vanuit een gesprek gewijzigd: het geeft je de link naar het scherm. Elke wijziging staat in het audittrail.",
       "propose_setting": "Wanneer iets uit staat, niet is ingesteld of te laag is ingesteld, waardoor het niet kan doen wat je hebt gevraagd, toont het een kaart onder het antwoord met de ingevulde instelling, de huidige waarde en de nieuwe. Er verandert niets totdat je accepteert, met dezelfde controles als het scherm: je wachtwoord voor wat gevoelig is, en het scherm zelf, ingevuld, wanneer een sleutel nodig is. Wat jouw rol niet dekt, wordt naar je beheerders gestuurd, als je dat wilt. Het stelt nooit een sleutel voor, noch wat bepaalt wie inlogt of wiens code wordt vertrouwd. Na het lezen van een webpagina of een e-mail vult het geen adres in en niets dat om een wachtwoord vraagt.",
       "teach_model": "De assistent laat jouw hoofdmodel de voorbeelden schrijven, wat meetelt in jouw gebruik, en vertelt je wanneer ze kunnen worden gelezen. Het kan ze niet voor je lezen, de dienst of de prijs kiezen, of iets verzenden: alleen jij doet dat, op de pagina van het model.",
-      "train_robot": "De robot wordt op deze server gesimuleerd, in een werkplaats zonder internet, voor {$robotMinutes} tot {$robotMostMinutes} minuten, één tegelijk. Het resultaat, een scène en een tabel met getallen, gaat naar jouw Bestanden. Het bestuurt geen echte robot."
+      "train_robot": "De robot wordt op deze server gesimuleerd, in een werkplaats zonder internet, voor {$robotMinutes} tot {$robotMostMinutes} minuten, één tegelijk. Het resultaat, een scène en een tabel met getallen, gaat naar jouw Bestanden. Het bestuurt geen echte robot.",
+      "app_from_answer": "Bewaart een eerder antwoord van het gesprek woord voor woord als pagina van een app, wanneer je erom vraagt. Het is een concept dat alleen jij ziet: voor het installeren wordt eerst je toestemming gevraagd, en je sleutels staan er nooit in.",
+      "app_page_apis": "Geeft een lijst van de API's die de pagina's van je geïnstalleerde apps lezen of waarnaar ze versturen, wat ze daar vragen, en je verbindingen met dezelfde API's. Het ziet je sleutels nooit en verandert niets.",
+      "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen."
     }
   },
   "notFound": {
@@ -11330,6 +11475,165 @@
       "money": "Wat is uitgegeven.",
       "private": "Privéverzoeken.",
       "outside": "Robots, getrainde modellen en werkplaatsen."
+    }
+  },
+  "waysOut": {
+    "title": "Internetuitgangen",
+    "intro": "Sommige sites weigeren alles wat van een server komt. Met een andere internetuitgang zien ze een ander adres: dat van je huis, bijvoorbeeld.",
+    "sharedTitle": "Internetuitgangen voor iedereen",
+    "sharedIntro": "Ze zijn er voor elk lid van deze instantie. De eigen internetuitgang van een lid gaat voor.",
+    "fromInstance": "Van je instantie",
+    "fromInstanceIntro": "Een beheerder heeft deze voor iedereen ingesteld. Die van jou gaan voor.",
+    "add": "Internetuitgang toevoegen",
+    "empty": "Nog geen internetuitgang: elke site ziet het adres van de server.",
+    "start": "Het beste adres is dat van je huis, en het is gratis",
+    "startHint": "Sites verwachten bezoekers die thuis zijn. Ze weigeren vaak servers, en ook VPN-diensten.",
+    "others": "Bekijk de andere keuzes",
+    "order": "Voor elk gebruik geldt de eerste die aanstaat.",
+    "free": "Gratis",
+    "freeInfo": "Kost niets.",
+    "limits": "Gratis, met limieten",
+    "limitsInfo": "Een gratis abonnement met beperkt verkeer of beperkte keuze.",
+    "paid": "Betaald",
+    "paidInfo": "Vraagt een abonnement bij deze dienst.",
+    "own": "Je eigen verbinding",
+    "vpns": "VPN- en proxydiensten",
+    "needsTunnels": "Heeft het onderdeel “Tunnels” van de server nodig, dat niet is geïnstalleerd.",
+    "tunnelsMissing": "Tailscale en WireGuard hebben het onderdeel “Tunnels” van de server nodig, dat niet is geïnstalleerd.",
+    "tunnelsAsk": "Een beheerder kan het installeren.",
+    "tunnelsInstall": "Installeren",
+    "service": "Naar buiten via",
+    "chooseService": "Kies een dienst",
+    "services": {
+      "home_tailscale": {
+        "name": "Thuis, met Tailscale",
+        "about": "Een computer, een Apple TV of een klein kastje dat thuis aan blijft. Aan je router hoef je niets te veranderen.",
+        "one": "Installeer Tailscale op een apparaat dat thuis aan blijft, en log in.",
+        "two": "Open in de app op dat apparaat “Exit node” en kies “Run as exit node”.",
+        "three": "Open op de website van Tailscale “Machines”, dan de instellingen van dat apparaat, en sta het toe als exit node.",
+        "four": "Maak daar, in “Settings” en dan “Keys”, een auth key aan en plak die hier."
+      },
+      "home_router": {
+        "name": "Thuis, met mijn router",
+        "about": "Je router geeft je een bestand, en verder hoeft er niets aan te blijven. Hij moet een WireGuard-server hebben.",
+        "one": "Open in de instellingen van je router de VPN-server en zet WireGuard aan.",
+        "two": "Voeg een apparaat toe voor Bragnan: gebruik niet het bestand van je telefoon.",
+        "three": "Download het bestand en kies het hier."
+      },
+      "home_pi": {
+        "name": "Thuis, met een Raspberry Pi",
+        "about": "Voor routers zonder VPN-server: PiVPN geeft je een WireGuard-bestand.",
+        "one": "Installeer PiVPN op de Raspberry Pi en kies WireGuard.",
+        "two": "Stuur op je router de poort die PiVPN je geeft door naar de Raspberry Pi.",
+        "three": "Voeg een client toe voor Bragnan met “pivpn add” en kies het bestand hier."
+      },
+      "own_proxy": {
+        "name": "Mijn eigen proxy",
+        "about": "Een HTTP- of SOCKS5-proxy die je al hebt, op een openbaar adres."
+      },
+      "other_vpn": {
+        "name": "Een andere VPN",
+        "about": "Elke dienst die een WireGuard-bestand geeft."
+      }
+    },
+    "vpnFile": "Maak daar in je account een WireGuard-configuratiebestand aan, voor een router of voor Linux, en kies het hier.",
+    "vpnLogin": "Zoek daar in je account naar het adres en de inloggegevens van de proxy. Dit zijn vaak niet die van je account.",
+    "vpnWarning": "Strenge sites weigeren vaak ook de adressen van VPN-diensten. Dat van je huis werkt vaker, en het is gratis.",
+    "guide": "Lees hun handleiding",
+    "guideOf": "Handleiding voor {name}",
+    "label": "Naam",
+    "labelHint": "Laat je dit leeg, dan de naam van de dienst.",
+    "kind": "Soort proxy",
+    "host": "Adres",
+    "hostHint": "Je kunt een heel adres plakken, met de poort en inloggegevens.",
+    "port": "Poort",
+    "username": "Gebruikersnaam (optioneel)",
+    "password": "Wachtwoord (optioneel)",
+    "file": "WireGuard-bestand",
+    "fileHint": "Plak de tekst of kies het bestand. Het wordt versleuteld bewaard, en niemand kan het hier nog lezen.",
+    "fileChoose": "Kies het bestand",
+    "key": "Auth key van Tailscale",
+    "keyHint": "Hij wordt versleuteld bewaard. Tailscale meldt apparaten na 180 dagen af: zet om dat te voorkomen in “Machines” het verlopen van de sleutel uit voor het apparaat van Bragnan.",
+    "kept": "Bewaard. Vul dit in om het te vervangen.",
+    "device": "Apparaat waarlangs het naar buiten gaat",
+    "deviceHint": "De apparaten in je Tailscale-netwerk die anderen via zich naar buiten laten.",
+    "deviceOff": "Uit",
+    "deviceNone": "Nog geen apparaat laat anderen via zich naar buiten. Controleer stap 2 en 3 op het apparaat thuis en probeer het opnieuw.",
+    "deviceUse": "Dit gebruiken",
+    "uses": "Wat erlangs gaat",
+    "use": {
+      "pages": "Pagina's lezen",
+      "browser": "De browser",
+      "apis": "Verbonden API's",
+      "code": "Programma's"
+    },
+    "useHint": {
+      "pages": "Pagina's en documenten die je assistent leest.",
+      "browser": "Wanneer je assistent een site opent en erin klikt.",
+      "apis": "De diensten die zijn verbonden in “API's”.",
+      "code": "Programma's van de sandbox die op internet mogen."
+    },
+    "rule": "Wanneer",
+    "rules": {
+      "refused": "Wanneer een site de server weigert",
+      "sites": "Alleen voor sommige sites",
+      "always": "Altijd"
+    },
+    "ruleHint": {
+      "refused": "De server probeert het eerst. Wordt zijn adres geweigerd, dan wordt de internetuitgang één keer geprobeerd. Niets wordt langzamer.",
+      "sites": "Deze sites zien altijd de internetuitgang, de andere de server.",
+      "always": "Elke site ziet de internetuitgang. Pagina's komen op zijn snelheid binnen."
+    },
+    "codeRefused": "Een programma zegt niet dat een site het weigerde: met deze keuze gaan programma's via de server naar buiten.",
+    "sites": "Sites",
+    "sitesHint": "Eén per regel. Wat onder een site valt, telt ook mee: shop.example.com met example.com.",
+    "sitesShort": "{count, plural, one {Voor # site} other {Voor # sites}}",
+    "note": "De regels van elke site blijven gelden, en jij bent verantwoordelijk voor wat erlangs gaat. Wie de internetuitgang beheert, ziet welke sites worden bezocht, nooit wat je er schrijft.",
+    "saveCheck": "Opslaan en controleren",
+    "again": "Opnieuw controleren",
+    "edit": "Bewerken",
+    "editOf": "{name} bewerken",
+    "check": "Controleren",
+    "checkOf": "{name} controleren",
+    "remove": "{name} verwijderen",
+    "removeConfirm": "{name} verwijderen? Sites zullen het adres van de server weer zien.",
+    "enabled": "{name} gebruiken",
+    "close": "Klaar",
+    "checking": "Naar buiten via {name}…",
+    "checkingHint": "De eerste keer kan tot een minuut duren.",
+    "found": "Het werkt: sites zien {address}",
+    "foundIn": "Het werkt: sites zien {address} ({country})",
+    "seen": "Sites zien {address}",
+    "seenIn": "Sites zien {address} ({country})",
+    "checkedAt": "gecontroleerd {date}",
+    "never": "Werkt hij niet meer, dan gaat er niets via de server in plaats daarvan: je assistent zegt het je.",
+    "status": {
+      "unchecked": "Niet gecontroleerd",
+      "ok": "Werkt",
+      "same_address": "Verbergt de server niet",
+      "device": "Kies een apparaat",
+      "failed": "Werkt niet",
+      "off": "Uit"
+    },
+    "why": {
+      "unchecked": "Controleer hem om te zien welk adres sites zien.",
+      "ok": "Bij de laatste controle zagen sites zijn adres.",
+      "same_address": "Sites zien nog steeds het adres van de server, dus hij wordt niet gebruikt. Controleer of het apparaat thuis, of de proxy, het verkeer echt doorlaat.",
+      "unreachable": "Geen antwoord. Controleer of hij aanstaat, en zijn adres.",
+      "login": "De gebruikersnaam, het wachtwoord of de sleutel wordt geweigerd.",
+      "site": "Hij antwoordt, maar bereikt geen enkele site.",
+      "address": "Zijn adres staat niet op het openbare internet.",
+      "protocol": "Hij antwoordt niet zoals een proxy. Probeer de andere soort.",
+      "device": "Kies het apparaat thuis waarlangs het naar buiten gaat.",
+      "device_off": "Het apparaat thuis is uit of kan niet worden gevonden. Zet het aan en controleer opnieuw."
+    },
+    "refused": {
+      "title": "{site} weigert het adres van de server",
+      "about": "Sites doen dit vaak bij servers. Als ze het adres van je huis zagen, of dat van een VPN, zou het kunnen werken.",
+      "setUp": "Een internetuitgang instellen",
+      "turnOn": "“{name}” voor deze site gebruiken",
+      "turnedOn": "“{name}” wordt nu gebruikt wanneer een site de server weigert. Stel je vraag opnieuw.",
+      "retry": "Opnieuw vragen"
     }
   },
   "support": {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, NumberInput, Progress } from "@mantine/core";
+import { Alert, Button, NumberInput, Progress } from "@mantine/core";
 import { IconAdjustments, IconAlertTriangle } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -162,10 +162,9 @@ function Change({
           />
           <p className="m-0 text-xs text-muted">{t("empty")}</p>
           {now != null && (mb ?? m.default_mb) * 2 ** 20 < now && (
-            <p className="m-0 flex items-start gap-2" role="status">
-              <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+            <Alert color="yellow" icon={<IconAlertTriangle size={16} />} role="status">
               {t("belowUse", { used: bytes(now) })}
-            </p>
+            </Alert>
           )}
           <p className="m-0 text-muted">{t("restarts")}</p>
         </div>

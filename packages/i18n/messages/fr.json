@@ -54,6 +54,7 @@
     "greetingNamed": "À quoi pensez-vous, {name} ?",
     "start": "Je ne sais pas par où commencer",
     "startAsk": "Je ne sais pas par où commencer. Faisons connaissance, pour que Bragnan puisse m’aider.",
+    "fromAnother": "Je viens d’un autre assistant",
     "state": {
       "idle": "Prêt",
       "listening": "J’écoute",
@@ -341,6 +342,8 @@
       "retention": "Limites et conservation",
       "network": "Réseau et confiance",
       "localModels": "Modèles locaux",
+      "waysOut": "Voies de sortie",
+      "sharedWaysOut": "Voies de sortie",
       "support": "Support"
     },
     "appearance": "Apparence",
@@ -1540,6 +1543,14 @@
       "no_known_column": "Ce tableau n’a aucune des colonnes que le modèle connaît.",
       "not_set_up": "Ce service n’est pas configuré sur ce serveur.",
       "too_few": "Il n’y en a pas encore assez.",
+      "wireguard_file": "Ce n’est pas un fichier WireGuard.",
+      "wireguard_route": "Ce fichier ne laisse pas passer tout le trafic : ses « AllowedIPs » doivent être 0.0.0.0/0.",
+      "wireguard_endpoint": "Ce fichier n’indique pas où se connecter (son « Endpoint »).",
+      "way_out": "La voie de sortie choisie pour les API n’a rien laissé passer. Vérifiez-la, ou désactivez-la, dans Voies de sortie.",
+      "again": "Saisissez-le à nouveau : Bragnan ne l’envoie pas à une autre adresse sans vous.",
+      "nothing_to_keep": "Cette réponse n’a rien à conserver en tant qu’app : pas de paramètres, pas de quantités et pas d’API.",
+      "api_gone": "Une API utilisée par cette réponse n’est plus connectée. Reconnectez-la d’abord.",
+      "personal_data": "Cette app contient quelque chose de personnel : faites-la corriger, ou dites que vous l’envoyez telle quelle.",
       "no_room": "Ce serveur n’a plus assez de place pour cette archive. Libérez de l’espace, puis réessayez.",
       "remembers_nothing": "« Ne rien retenir pour l'instant » est activé dans Mémoire. Désactivez-le pour importer.",
       "upload_again": "L’archive de cette importation n’est plus là. Envoyez-la de nouveau.",
@@ -1944,6 +1955,16 @@
     "table": "Tableau",
     "ticked": "Fait",
     "notTicked": "Non fait",
+    "app": {
+      "title": "En faire une app",
+      "intro": "Cette réponse devient une de vos apps, que vous pouvez rouvrir quand vous en avez besoin.",
+      "keeps": "Ses paramètres, tableaux et boutons fonctionnent comme ici.",
+      "keys": "Vos clés restent dans votre coffre : l’app sait seulement de quelles API elle a besoin.",
+      "private": "Elle reste un brouillon que vous seul pouvez voir, jusqu’à ce que vous l’installiez ou la publiiez.",
+      "name": "Nom",
+      "nameHint": "Laissez vide pour reprendre le titre de la réponse.",
+      "make": "Créer l’app"
+    },
     "asked": "Vous avez demandé :",
     "none": "Cette demande n’a pas de réponse.",
     "copy": {
@@ -2053,6 +2074,61 @@
       "onAnother": "Ce modèle est trop détaillé pour la vue du téléphone. Ouvrez-le avec une autre application, ou dans Bragnan sur un ordinateur.",
       "open": "Ouvrir avec une autre application",
       "turn": "Faites glisser un doigt pour le faire pivoter."
+    },
+    "live": {
+      "settings": "Mise à jour des données",
+      "refresh": "Relire maintenant",
+      "stale": "Impossible de relire : voici ce qui était affiché avant.",
+      "empty": "{api} n’a rien à montrer ici.",
+      "ask": "Cette partie lit {asks} dans {api}. Vous avez choisi que Bragnan vous demande d’abord.",
+      "allow": "Lire",
+      "readsOnly": "Lecture seule : votre clé reste sur le serveur.",
+      "keep": "Conserver ce qui a été lu",
+      "keepHelp": "Rouvrir cette réponse dans ce délai ne demande rien à {api}.",
+      "keepNone": "Ne pas conserver",
+      "every": "Relire automatiquement",
+      "everyHelp": "Seulement quand la réponse est à l’écran.",
+      "everyNone": "Jamais",
+      "seconds": "{n, plural, one {# seconde} other {# secondes}}",
+      "minutes": "{n, plural, one {# minute} other {# minutes}}",
+      "hours": "{n, plural, one {# heure} other {# heures}}",
+      "days": "{n, plural, one {# jour} other {# jours}}",
+      "apis": "Ouvrir mes API",
+      "permissions": "Ouvrir Permissions",
+      "waysOut": "Ouvrir Voies de sortie",
+      "fix": "Demander à Bragnan de corriger",
+      "fixSay": "« {title} » n’a pas pu être lu dans {api}. Peux-tu corriger ?",
+      "fixSaySend": "Le bouton « {title} » n’a pas pu envoyer à {api}. Peux-tu corriger ?",
+      "unfinished": "Attendez la fin de la réponse.",
+      "sendTitle": "Envoyer à {api} ?",
+      "sendFields": "Ce que vous avez rempli est envoyé : {fields}.",
+      "sendWritten": "Rien d’autre sur vous n’est envoyé, seulement ce que contient cette réponse.",
+      "sendOnce": "La question ne sera plus posée pour ce bouton.",
+      "sendEach": "Ce bouton supprime quelque chose : la question est posée à chaque fois.",
+      "sentTo": "Envoyé à {api}.",
+      "said": "{api} a répondu : « {said} »",
+      "changed": "Ce qui est affiché vient de changer. Vérifiez, puis appuyez de nouveau.",
+      "again": "Remplir de nouveau",
+      "problems": {
+        "invalid": "Cette partie n’est pas écrite correctement.",
+        "waiting": "{api} attend votre approbation.",
+        "off": "L’API {api} est désactivée.",
+        "no_key": "L’API {api} n’a pas de clé qui fonctionne.",
+        "read_only": "L’API {api} peut être lue, mais pas modifiée. Vous pouvez autoriser les modifications dans ses réglages.",
+        "no_connection": "Aucune API nommée {api} n’est connectée.",
+        "not_allowed": "Vos permissions ne laissent pas Bragnan utiliser cette API.",
+        "unauthorized": "{api} a refusé la clé, ou la clé ne donne pas accès à cette partie.",
+        "not_found": "{api} n’a rien à cette adresse.",
+        "rate_limited": "{api} a reçu trop de demandes. Réessayez plus tard.",
+        "unreachable": "{api} ne répond pas pour le moment.",
+        "timeout": "{api} a mis trop de temps à répondre.",
+        "refused": "{api} a refusé la demande.",
+        "too_large": "{api} a envoyé trop de données pour les afficher ici.",
+        "not_json": "La réponse de {api} ne contient pas de données lisibles.",
+        "misfit": "La réponse de {api} ne correspond pas à ce qui était prévu ici.",
+        "way_out": "La voie de sortie choisie pour les API n’a rien laissé passer. Vérifiez-la, ou désactivez-la, dans Voies de sortie.",
+        "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie."
+      }
     }
   },
   "memory": {
@@ -5054,7 +5130,9 @@
       "secret": "Utiliser un secret que vous lui donnez : {name} (elle n’en voit jamais la valeur)",
       "notifications": "Vous envoyer des notifications",
       "toolWrite": "Modifier ses données avec « {tool} »",
-      "toolExternal": "Agir hors de Bragnan avec « {tool} » (vous demande d’abord)"
+      "toolExternal": "Agir hors de Bragnan avec « {tool} » (vous demande d’abord)",
+      "apiRead": "Lire {asks} sur {api}, par la connexion que vous choisissez",
+      "apiSend": "Envoyer {asks} à {api}, quand vous appuyez sur son bouton"
     },
     "secrets": {
       "isSet": "Enregistré.",
@@ -5251,6 +5329,37 @@
         "hint": "Les applications et skills écrits ici restent sur cette instance."
       },
       "quotas": "Dans tous les cas, chaque personne envoie au maximum {$personPerDay} applications ou skills par jour, avec {$personPending} en attente de révision, et l'instance entière {$instancePerDay} par jour, avec {$instancePending} en attente."
+    },
+    "connect": {
+      "gone": "Cette app n’est plus installée ou elle est désactivée.",
+      "through": "Passe par : {connections}",
+      "missing": "{name} attend une connexion à {apis}.",
+      "setUp": "Configurer",
+      "askSetUp": "Demander à Bragnan de la configurer pour moi",
+      "askSetUpSay": "Configure l’app « {name} » ({id}) pour moi : trouve de quelles connexions API elle a besoin parmi les miennes, et connecte-la.",
+      "title": "Configurer {name}",
+      "intro": "Choisissez par lesquelles de vos connexions l’app passe. Vos clés restent dans votre coffre : l’app ne les voit jamais.",
+      "listLabel": "Les API dont cette app a besoin",
+      "reads": "Elle lit",
+      "sends": "Ses boutons envoient",
+      "connection": "Connexion",
+      "connectionHint": "Une de vos connexions à {api}.",
+      "noneFits": "Vous n’avez pas encore de connexion à {api} : ajoutez-en une, avec une de vos clés.",
+      "choose": "Choisir une connexion",
+      "sameApi": "Vers cette API",
+      "otherApis": "Vos autres API",
+      "add": "Ajouter une connexion",
+      "otherTitle": "Utiliser une autre API ?",
+      "otherBody": "Cette app a été faite pour {api}. Avec « {connection} », ce qu’elle lit peut ne pas s’afficher, et c’est là que ses boutons enverront.",
+      "otherConfirm": "L’utiliser quand même",
+      "openApis": "Ouvrir mes API",
+      "turnOn": "Activer",
+      "allowChanges": "Autoriser les modifications",
+      "problems": {
+        "off": "« {connection} » est désactivée.",
+        "waiting": "« {connection} » attend votre approbation.",
+        "read_only": "« {connection} » peut être lue, mais pas modifiée : les boutons de cette app ne peuvent rien envoyer."
+      }
     }
   },
   "skills": {
@@ -6248,6 +6357,8 @@
       "refused": "L'API a répondu avec une erreur.",
       "https_required": "Saisissez une adresse commençant par https://.",
       "not_graphql": "Cette adresse ne répond pas comme une API GraphQL.",
+      "way_out": "La voie de sortie choisie pour les API n’a rien laissé passer. Vérifiez-la, ou désactivez-la, dans Voies de sortie.",
+      "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie.",
       "not_openapi": "Ce n'est pas un document OpenAPI (version 2 ou 3, JSON ou YAML).",
       "no_operations": "Ce document ne répertorie rien que l'API puisse faire.",
       "no_schema": "L'API n'affiche pas son schéma.",
@@ -7366,12 +7477,27 @@
         "hidden": "Code caché",
         "instructions": "Ordres donnés à un assistant",
         "injection": "Utilisation non sécurisée de ce que quelqu’un a tapé",
+        "personal": "Quelque chose de personnel",
         "other": "Autre"
       },
       "codes": {
         "hidden_characters": "Caractères invisibles, ou caractères qui modifient l’ordre d’affichage du code.",
         "packed_code": "Code écrit sur une seule ligne très longue, que personne ne peut lire.",
-        "unused_host": "L’application demande à atteindre {value}, mais aucun de ses fichiers n’utilise cette adresse."
+        "unused_host": "L’application demande à atteindre {value}, mais aucun de ses fichiers n’utilise cette adresse.",
+        "personal_email": "Une adresse e-mail : {value}",
+        "personal_phone": "Un numéro de téléphone : {value}",
+        "personal_iban": "Un compte bancaire : {value}",
+        "personal_name": "Votre nom complet : {value}",
+        "personal_link": "Un lien vers l’un de vos fichiers ou vers quelqu’un dans Personnes."
+      },
+      "personal": {
+        "title": "Elle contient quelque chose de personnel",
+        "body": "Toutes les personnes qui installent cette app le verraient. Bragnan peut le retirer pour vous, ou vous pouvez envoyer l’app telle quelle.",
+        "fix": "Demander à Bragnan de le corriger",
+        "fixSay": "Le brouillon d’app « {name} » ({id}) contient quelque chose de personnel, d’après son examen de sécurité. Retire-le, reconstruis l’app et dis-moi ce que tu as changé.",
+        "first": "Faites-la corriger, ou dites que vous l’envoyez telle quelle.",
+        "keep": "Envoyer sans rien changer",
+        "keepHint": "Ce que l’examen a trouvé reste dans l’app, visible par tout le monde."
       }
     }
   },
@@ -8011,6 +8137,11 @@
         "name": "Service Signal (signal-cli)",
         "what": "Permet à l’assistant d’écrire et de répondre sur Signal, en tant que compte Signal lié à un téléphone. Une fois lancé, configurez Signal dans Administration, Services connectés, puis liez le téléphone.",
         "removing": "L’assistant cesse de répondre sur Signal. Les clés du compte restent sur le disque et réapparaissent si vous le réinstallez."
+      },
+      "tunnels": {
+        "name": "Tunnels (WireGuard, Tailscale)",
+        "what": "Permet à l’assistant d’accéder à des sites par une connexion à la maison ou un VPN, quand un site refuse l’adresse de ce serveur. Une fois en marche, chacun configure la sienne dans Mon Bragnan, Voies de sortie.",
+        "removing": "Les voies de sortie par WireGuard ou Tailscale cessent de fonctionner, et ce qui ne passe que par elles s’arrête avec elles : rien ne sort directement à la place. Elles reviennent si vous le réinstallez."
       }
     },
     "memory": {
@@ -8728,6 +8859,7 @@
       "admin_models_choice": "A changé qui peut choisir un modèle par message",
       "admin_models_code_on_performance": "A activé ou désactivé les modèles performants pour le code",
       "workspace_models_choice": "A changé qui peut choisir un modèle dans un espace",
+      "answer_sent": "Envoyé quelque chose à une API depuis une réponse",
       "api_connection_added": "Connexion d'une API",
       "api_connection_proposed": "Proposition de connexion d'une API",
       "api_connection_declined": "A refusé une API proposée",
@@ -8739,7 +8871,11 @@
       "admin_user_role_changed": "A donné un autre rôle à un compte",
       "admin_autonomy_changed": "A modifié ce que Bragnan fait sans demander",
       "admin_kits_install": "A demandé l’installation d’un kit scientifique",
-      "admin_kits_remove": "A désinstallé un kit scientifique"
+      "admin_kits_remove": "A désinstallé un kit scientifique",
+      "way_out_added": "Voie de sortie ajoutée",
+      "way_out_changed": "Voie de sortie modifiée",
+      "way_out_removed": "Voie de sortie supprimée",
+      "app_connection_chosen": "A choisi la connexion par laquelle passe une app"
     },
     "areas": {
       "admin": "l’administration",
@@ -9406,7 +9542,10 @@
       "change_instance_setting": "Modifier un paramètre de l'instance",
       "propose_setting": "Proposer un réglage",
       "teach_model": "Enseigner une tâche à un petit modèle",
-      "train_robot": "Entraîner un robot dans une simulation"
+      "train_robot": "Entraîner un robot dans une simulation",
+      "app_from_answer": "Créer une app à partir d’une réponse",
+      "app_page_apis": "Voir les API dont une app a besoin",
+      "app_page_connect": "Connecter une app à une API"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -9527,7 +9666,10 @@
       "change_instance_setting": "Modifie un paramètre pour tous les utilisateurs de ce Bragnan, une fois qu'un administrateur est d'accord.",
       "propose_setting": "Affiche une carte avec un réglage prérempli lorsque celui-ci bloque votre demande ; rien ne change avant que vous n'acceptiez.",
       "teach_model": "Contient des exemples rédigés pour enseigner une tâche à un petit modèle, et indique où en est chacun.",
-      "train_robot": "Fait apprendre un robot simulé par essais, et indique ses performances."
+      "train_robot": "Fait apprendre un robot simulé par essais, et indique ses performances.",
+      "app_from_answer": "Transforme une réponse qui a des réglages ou des boutons en une de vos apps.",
+      "app_page_apis": "Regarde de quelles API vos apps ont besoin, et lesquelles de vos connexions conviennent.",
+      "app_page_connect": "Choisit par laquelle de vos connexions API passe une app."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -9648,7 +9790,10 @@
       "change_instance_setting": "Pour les administrateurs : tailles de fichiers, espace par personne, rétention, durées de connexion, limites de requêtes, tentatives de modèle et apprentissage. Il demande à chaque fois, dans tous les modes, avec la valeur actuelle et la nouvelle. Ce qui nécessite votre mot de passe ou une clé (connexion, réseau, confiance, services, applications de chat) n'est jamais modifié depuis une conversation : il vous donne le lien vers l'écran. Chaque modification est consignée dans le journal d'audit.",
       "propose_setting": "Lorsque quelque chose est désactivé, non configuré ou réglé trop bas et empêche l'exécution de votre demande, une carte s'affiche sous sa réponse avec le réglage prérempli, la valeur actuelle et la nouvelle. Rien ne change tant que vous n'acceptez pas, avec les mêmes vérifications que l'écran : votre mot de passe pour ce qui est sensible, et l'écran lui-même, prérempli, lorsqu'une clé est nécessaire. Ce qui dépasse votre rôle est envoyé à vos administrateurs, si vous le souhaitez. Il ne propose jamais de clé, ni ce qui décide qui se connecte ou dont le code est approuvé. Après avoir lu une page web ou un e-mail, il ne remplit aucune adresse et rien qui demande un mot de passe.",
       "teach_model": "L’assistant fait rédiger les exemples par votre modèle principal, ce qui compte dans votre utilisation, et vous prévient quand ils peuvent être lus. Il ne peut pas les lire pour vous, choisir le service ou son prix, ni envoyer quoi que ce soit : vous seul le faites, sur la page du modèle.",
-      "train_robot": "Le robot est simulé sur ce serveur, dans un atelier sans accès Internet, pendant {$robotMinutes} à {$robotMostMinutes} minutes, un à la fois. Le résultat, une scène et un tableau de nombres, va dans vos Fichiers. Il ne conduit aucun robot réel."
+      "train_robot": "Le robot est simulé sur ce serveur, dans un atelier sans accès Internet, pendant {$robotMinutes} à {$robotMostMinutes} minutes, un à la fois. Le résultat, une scène et un tableau de nombres, va dans vos Fichiers. Il ne conduit aucun robot réel.",
+      "app_from_answer": "Garde une réponse de la conversation comme page d’une app, mot pour mot, quand vous le demandez. C’est un brouillon que vous seul voyez : l’installer vous demande d’abord votre accord, et vos clés n’y sont jamais.",
+      "app_page_apis": "Liste les API que les pages de vos apps installées lisent ou auxquelles elles envoient, ce qu’elles leur demandent, et vos connexions aux mêmes API. Il ne voit jamais vos clés et ne change rien.",
+      "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app."
     }
   },
   "notFound": {
@@ -11330,6 +11475,165 @@
       "money": "Ce qui a été dépensé.",
       "private": "Demandes privées.",
       "outside": "Robots, modèles entraînés et ateliers."
+    }
+  },
+  "waysOut": {
+    "title": "Voies de sortie",
+    "intro": "Certains sites refusent tout ce qui vient d’un serveur. Avec une voie de sortie, ils voient une autre adresse : celle de chez vous, par exemple.",
+    "sharedTitle": "Voies de sortie pour tout le monde",
+    "sharedIntro": "Elles servent à chaque membre de cette instance. Celle d’un membre passe avant celles-ci.",
+    "fromInstance": "De votre instance",
+    "fromInstanceIntro": "Un administrateur les a configurées pour tout le monde. Les vôtres passent en premier.",
+    "add": "Ajouter une voie de sortie",
+    "empty": "Aucune voie de sortie pour l’instant : tous les sites voient l’adresse du serveur.",
+    "start": "La meilleure adresse est celle de chez vous, et elle est gratuite",
+    "startHint": "Les sites s’attendent à des visiteurs qui sont chez eux. Ils refusent souvent les serveurs, et les services VPN aussi.",
+    "others": "Voir les autres choix",
+    "order": "Pour chaque usage, la première qui est activée est utilisée.",
+    "free": "Gratuit",
+    "freeInfo": "Ne coûte rien.",
+    "limits": "Gratuit, avec des limites",
+    "limitsInfo": "Une offre gratuite, avec un trafic ou un choix limité.",
+    "paid": "Payant",
+    "paidInfo": "Demande un abonnement à ce service.",
+    "own": "Votre propre connexion",
+    "vpns": "Services VPN et proxy",
+    "needsTunnels": "Nécessite la partie « Tunnels » du serveur, qui n’est pas installée.",
+    "tunnelsMissing": "Tailscale et WireGuard nécessitent la partie « Tunnels » du serveur, qui n’est pas installée.",
+    "tunnelsAsk": "Un administrateur peut l’installer.",
+    "tunnelsInstall": "Installer",
+    "service": "Sortir par",
+    "chooseService": "Choisir un service",
+    "services": {
+      "home_tailscale": {
+        "name": "Chez moi, avec Tailscale",
+        "about": "Un ordinateur, une Apple TV ou un petit boîtier qui reste allumé à la maison. Rien à changer sur votre box internet.",
+        "one": "Installez Tailscale sur un appareil qui reste allumé à la maison, et connectez-vous.",
+        "two": "Dans l’application, sur cet appareil, ouvrez « Exit node » et choisissez « Run as exit node ».",
+        "three": "Sur le site de Tailscale, ouvrez « Machines », puis les réglages de cet appareil, et autorisez-le comme « exit node ».",
+        "four": "Toujours sur ce site, dans « Settings » puis « Keys », créez une clé d’authentification et collez-la ici."
+      },
+      "home_router": {
+        "name": "Chez moi, avec ma box internet",
+        "about": "Votre box vous donne un fichier, et rien d’autre n’a besoin de rester allumé. Il lui faut un serveur WireGuard.",
+        "one": "Dans les paramètres de votre box, ouvrez le serveur VPN et activez WireGuard.",
+        "two": "Ajoutez un appareil pour Bragnan : ne réutilisez pas le fichier de votre téléphone.",
+        "three": "Téléchargez son fichier et choisissez-le ici."
+      },
+      "home_pi": {
+        "name": "Chez moi, avec un Raspberry Pi",
+        "about": "Pour les box sans serveur VPN : PiVPN vous fournit un fichier WireGuard.",
+        "one": "Installez PiVPN sur le Raspberry Pi et choisissez WireGuard.",
+        "two": "Sur votre box internet, redirigez vers le Raspberry Pi le port que PiVPN vous donne.",
+        "three": "Ajoutez un client pour Bragnan avec « pivpn add », et choisissez son fichier ici."
+      },
+      "own_proxy": {
+        "name": "Mon propre proxy",
+        "about": "Un proxy HTTP ou SOCKS5 que vous possédez déjà, à une adresse publique."
+      },
+      "other_vpn": {
+        "name": "Un autre VPN",
+        "about": "N’importe quel service qui fournit un fichier WireGuard."
+      }
+    },
+    "vpnFile": "Dans votre compte chez eux, créez un fichier de configuration WireGuard, pour un routeur ou pour Linux, et choisissez-le ici.",
+    "vpnLogin": "Dans votre compte chez eux, cherchez l’adresse et les identifiants du proxy. Ce ne sont souvent pas ceux de votre compte.",
+    "vpnWarning": "Les sites stricts refusent souvent aussi les adresses des services VPN. Celle de chez vous marche plus souvent, et elle est gratuite.",
+    "guide": "Lire leur guide",
+    "guideOf": "Guide pour {name}",
+    "label": "Nom",
+    "labelHint": "Laissez vide pour utiliser le nom du service.",
+    "kind": "Type de proxy",
+    "host": "Adresse",
+    "hostHint": "Vous pouvez coller une adresse complète, avec son port et ses identifiants.",
+    "port": "Port",
+    "username": "Nom d’utilisateur (facultatif)",
+    "password": "Mot de passe (facultatif)",
+    "file": "Fichier WireGuard",
+    "fileHint": "Collez son texte, ou choisissez le fichier. Il est gardé chiffré, et personne ne peut le relire ici.",
+    "fileChoose": "Choisir le fichier",
+    "key": "Clé d’authentification Tailscale",
+    "keyHint": "Elle est gardée chiffrée. Tailscale déconnecte les appareils au bout de 180 jours : pour l’éviter, désactivez l’expiration de la clé pour l’appareil de Bragnan dans « Machines ».",
+    "kept": "Gardé. Remplissez ce champ pour le remplacer.",
+    "device": "Appareil par lequel sortir",
+    "deviceHint": "Les appareils de votre réseau Tailscale qui laissent les autres sortir par eux.",
+    "deviceOff": "Éteint",
+    "deviceNone": "Aucun appareil ne laisse encore les autres sortir par lui. Vérifiez les étapes 2 et 3 sur l’appareil à la maison, puis réessayez.",
+    "deviceUse": "Sortir par celui-ci",
+    "uses": "Ce qui passe par elle",
+    "use": {
+      "pages": "La lecture de pages",
+      "browser": "Le navigateur",
+      "apis": "Les API connectées",
+      "code": "Les programmes"
+    },
+    "useHint": {
+      "pages": "Les pages et les documents que lit votre assistant.",
+      "browser": "Quand votre assistant ouvre un site et clique dedans.",
+      "apis": "Les services connectés dans « API ».",
+      "code": "Les programmes du bac à sable qui ont accès à Internet."
+    },
+    "rule": "Quand",
+    "rules": {
+      "refused": "Quand un site refuse le serveur",
+      "sites": "Uniquement pour certains sites",
+      "always": "Toujours"
+    },
+    "ruleHint": {
+      "refused": "Le serveur essaie d’abord. Si son adresse est refusée, la voie de sortie est essayée une fois. Rien n’est ralenti.",
+      "sites": "Ces sites voient toujours la voie de sortie, les autres le serveur.",
+      "always": "Tous les sites voient la voie de sortie. Les pages arrivent à sa vitesse."
+    },
+    "codeRefused": "Un programme ne dit pas qu’un site l’a refusé : avec ce choix, les programmes sortent par le serveur.",
+    "sites": "Sites",
+    "sitesHint": "Un par ligne. Ce qui dépend d’un site compte aussi : shop.example.com avec example.com.",
+    "sitesShort": "{count, plural, one {Pour # site} other {Pour # sites}}",
+    "note": "Les règles de chaque site s’appliquent toujours, et vous répondez de ce qui passe par là. Celui qui gère la voie de sortie voit quels sites sont visités, jamais ce que vous y écrivez.",
+    "saveCheck": "Enregistrer et vérifier",
+    "again": "Vérifier à nouveau",
+    "edit": "Modifier",
+    "editOf": "Modifier {name}",
+    "check": "Vérifier",
+    "checkOf": "Vérifier {name}",
+    "remove": "Supprimer {name}",
+    "removeConfirm": "Supprimer {name} ? Les sites verront de nouveau l’adresse du serveur.",
+    "enabled": "Utiliser {name}",
+    "close": "Terminé",
+    "checking": "Sortie par {name}…",
+    "checkingHint": "La première fois peut prendre jusqu’à une minute.",
+    "found": "Ça marche : les sites voient {address}",
+    "foundIn": "Ça marche : les sites voient {address} ({country})",
+    "seen": "Les sites voient {address}",
+    "seenIn": "Les sites voient {address} ({country})",
+    "checkedAt": "vérifié {date}",
+    "never": "Si elle cesse de fonctionner, rien ne sort par le serveur à sa place : votre assistant vous le dit.",
+    "status": {
+      "unchecked": "Non vérifié",
+      "ok": "Fonctionne",
+      "same_address": "Ne cache pas le serveur",
+      "device": "Choisissez un appareil",
+      "failed": "Ne fonctionne pas",
+      "off": "Désactivée"
+    },
+    "why": {
+      "unchecked": "Vérifiez-la pour savoir quelle adresse voient les sites.",
+      "ok": "À la dernière vérification, les sites voyaient son adresse.",
+      "same_address": "Les sites voient toujours l’adresse du serveur, donc elle n’est pas utilisée. Vérifiez que l’appareil à la maison, ou le proxy, laisse vraiment passer le trafic.",
+      "unreachable": "Pas de réponse. Vérifiez qu’elle est en marche, et son adresse.",
+      "login": "Le nom d’utilisateur, le mot de passe ou la clé est refusé.",
+      "site": "Elle répond, mais n’atteint aucun site.",
+      "address": "Son adresse n’est pas sur l’Internet public.",
+      "protocol": "Elle ne répond pas comme un proxy. Essayez l’autre type.",
+      "device": "Choisissez l’appareil à la maison par lequel sortir.",
+      "device_off": "L’appareil à la maison est éteint ou introuvable. Allumez-le et vérifiez à nouveau."
+    },
+    "refused": {
+      "title": "{site} refuse l’adresse du serveur",
+      "about": "Les sites font souvent cela aux serveurs. S’ils voyaient l’adresse de chez vous, ou celle d’un VPN, cela pourrait marcher.",
+      "setUp": "Configurer une voie de sortie",
+      "turnOn": "Utiliser « {name} » pour ce site",
+      "turnedOn": "« {name} » sert maintenant quand un site refuse le serveur. Posez de nouveau votre question.",
+      "retry": "Redemander"
     }
   },
   "support": {

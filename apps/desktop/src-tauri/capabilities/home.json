@@ -16,6 +16,7 @@
     "allow-forget",
     "allow-set-option",
     "allow-update",
+    "allow-update-now",
     "allow-work",
     "allow-work-on",
     "allow-work-off",

@@ -1,0 +1,162 @@
+{
+  "$comment": "What a way out can be made from (ADR-0137), in the order the lists show it: the person's own connection first, which is free. `kinds`: how the traffic goes out, the first one by default. `cost`: free, limits (free with limits) or paid, left out when nobody can say. `own`: the person's own connection, whose address strict sites expect. `name`: a brand, the same in every language; the others are named by the catalogs (waysOut.services). `guides`: the official pages that explain it, with the name of the device when there are several. The server refuses any other service. No residential proxy brand is listed, on purpose.",
+  "services": [
+    {
+      "id": "home_tailscale",
+      "kinds": ["tailscale"],
+      "cost": "free",
+      "own": true,
+      "guides": [
+        {
+          "url": "https://tailscale.com/docs/features/exit-nodes/how-to/setup"
+        }
+      ]
+    },
+    {
+      "id": "home_router",
+      "kinds": ["wireguard"],
+      "cost": "free",
+      "own": true,
+      "guides": [
+        {
+          "name": "Freebox",
+          "url": "https://assistance.free.fr/articles/1639"
+        },
+        {
+          "name": "FRITZ!Box",
+          "url": "https://uk.fritz.com/service/knowledge-base/dok/FRITZ-Box-7530/3685_Setting-up-a-WireGuard-VPN-to-the-FRITZ-Box-on-the-computer/"
+        },
+        {
+          "name": "ASUS",
+          "url": "https://www.asus.com/support/FAQ/1048280"
+        },
+        {
+          "name": "GL.iNet",
+          "url": "https://docs.gl-inet.com/router/en/4/interface_guide/wireguard_server/"
+        }
+      ]
+    },
+    {
+      "id": "home_pi",
+      "kinds": ["wireguard"],
+      "cost": "free",
+      "own": true,
+      "guides": [
+        {
+          "url": "https://docs.pivpn.io/"
+        }
+      ]
+    },
+    {
+      "id": "own_proxy",
+      "kinds": ["http", "socks5"],
+      "cost": "free",
+      "own": true,
+      "guides": []
+    },
+    {
+      "id": "proton",
+      "name": "Proton VPN",
+      "kinds": ["wireguard"],
+      "cost": "limits",
+      "guides": [
+        {
+          "url": "https://protonvpn.com/support/wireguard-configurations/"
+        }
+      ]
+    },
+    {
+      "id": "webshare",
+      "name": "Webshare",
+      "kinds": ["http", "socks5"],
+      "cost": "limits",
+      "guides": [
+        {
+          "url": "https://apidocs.webshare.io/proxy-connection"
+        }
+      ]
+    },
+    {
+      "id": "mullvad",
+      "name": "Mullvad VPN",
+      "kinds": ["wireguard"],
+      "cost": "paid",
+      "guides": [
+        {
+          "url": "https://mullvad.net/en/account/wireguard-config"
+        }
+      ]
+    },
+    {
+      "id": "ivpn",
+      "name": "IVPN",
+      "kinds": ["wireguard"],
+      "cost": "paid",
+      "guides": [
+        {
+          "url": "https://www.ivpn.net/en/account/wireguard-config"
+        }
+      ]
+    },
+    {
+      "id": "airvpn",
+      "name": "AirVPN",
+      "kinds": ["wireguard"],
+      "cost": "paid",
+      "guides": [
+        {
+          "url": "https://airvpn.org/generator/"
+        }
+      ]
+    },
+    {
+      "id": "surfshark",
+      "name": "Surfshark",
+      "kinds": ["wireguard"],
+      "cost": "paid",
+      "guides": [
+        {
+          "url": "https://support.surfshark.com/hc/en-us/articles/12672238950290"
+        }
+      ]
+    },
+    {
+      "id": "windscribe",
+      "name": "Windscribe",
+      "kinds": ["wireguard"],
+      "cost": "paid",
+      "guides": [
+        {
+          "url": "https://windscribe.com/knowledge-base/articles/where-do-i-access-my-wireguard-configs"
+        }
+      ]
+    },
+    {
+      "id": "nordvpn",
+      "name": "NordVPN",
+      "kinds": ["socks5"],
+      "cost": "paid",
+      "guides": [
+        {
+          "url": "https://support.nordvpn.com/hc/en-us/articles/20341624031505-NordVPN-proxy-setup-on-Deluge"
+        }
+      ]
+    },
+    {
+      "id": "pia",
+      "name": "Private Internet Access",
+      "kinds": ["socks5"],
+      "cost": "paid",
+      "guides": [
+        {
+          "url": "https://helpdesk.privateinternetaccess.com/kb/articles/do-you-offer-a-socks5-proxy"
+        }
+      ]
+    },
+    {
+      "id": "other_vpn",
+      "kinds": ["wireguard"],
+      "guides": []
+    }
+  ]
+}

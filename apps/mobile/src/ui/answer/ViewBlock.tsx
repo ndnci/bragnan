@@ -2,13 +2,14 @@ import { Component, useMemo, type ComponentType, type ReactNode } from "react";
 import { ActivityIndicator } from "react-native";
 import { useTranslations } from "use-intl";
 import type { Block } from "@bragnan/client";
-import { readView, type ViewName, type Views } from "@bragnan/client/views";
+import { readView, type View as AnswerView, type ViewName, type Views } from "@bragnan/client/views";
 import { useTheme } from "../theme";
 import { Checklist, Choices, Controls, Form, Quiz } from "./asks";
 import { Cards, DocumentOf } from "./Cards";
 import { Chart } from "./Chart";
 import { Colors, Diagram, Gallery, MapOf } from "./drawn";
 import { Facts, ProgressOf, Stats } from "./figures";
+import { LiveView, WrittenAs } from "./live";
 import { Frame } from "./parts";
 import { Scene } from "./Scene";
 import { Table } from "./Table";
@@ -69,12 +70,30 @@ export function ViewBlock({
   const { lang, text, closed } = block;
   // The same text gives the same view: a slider that moves does not read it again.
   const read = useMemo(() => readView({ kind: "code", lang, text, closed }), [lang, text, closed]);
+  const here = useMemo(
+    () => (read?.state === "ready" ? { name: read.view.name, body: text, readAt: null } : null),
+    [read, text],
+  );
   if (read?.state === "writing") return <Waiting />;
+  if (read?.state === "live")
+    return (
+      <LiveView name={read.name} body={text} title={read.title} api={read.api} instead={instead}>
+        {(view) => <Drawn view={view} instead={instead} />}
+      </LiveView>
+    );
   if (read?.state !== "ready") return instead;
-  const View = components[read.view.name] as ComponentType<object>;
+  return (
+    <WrittenAs.Provider value={here}>
+      <Drawn view={read.view} instead={instead} />
+    </WrittenAs.Provider>
+  );
+}
+
+function Drawn({ view, instead }: { view: AnswerView; instead: ReactNode }) {
+  const View = components[view.name] as ComponentType<object>;
   return (
     <Whole instead={instead}>
-      <View {...read.view.data} />
+      <View {...view.data} />
     </Whole>
   );
 }

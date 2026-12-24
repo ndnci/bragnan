@@ -92,6 +92,7 @@
     "/account/computers",
     "/account/connections",
     "/account/apis",
+    "/account/ways-out",
     "/account/mcp",
     "/account/storage",
     "/account/drives",
@@ -124,6 +125,7 @@
     "/admin/locations",
     "/admin/retention",
     "/admin/network",
+    "/admin/shared-ways-out",
     "/admin/updates",
     "/login",
     "/setup",
@@ -152,6 +154,7 @@
     "computers": "/account/computers",
     "connections": "/account/connections",
     "apis": "/account/apis",
+    "waysOut": "/account/ways-out",
     "mcp": "/account/mcp",
     "storage": "/account/storage",
     "drives": "/account/drives",
@@ -182,6 +185,7 @@
     "locations": "/admin/locations",
     "retention": "/admin/retention",
     "network": "/admin/network",
+    "sharedWaysOut": "/admin/shared-ways-out",
     "updates": "/admin/updates"
   }
 }

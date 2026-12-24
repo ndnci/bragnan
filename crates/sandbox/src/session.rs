@@ -67,6 +67,9 @@ pub struct SessionRequest {
     /// With `network`, the sites the instance allows, as for a run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow: Option<Vec<String>>,
+    /// With `network`, the way out everything goes by (ADR-0137). Nothing goes directly in its place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out: Option<bragnan_net::way_out::Written>,
     /// Start the browser driver (ADR-0028) instead of a command: `command` and `env` stay empty.
     #[serde(default)]
     pub browser: bool,
@@ -262,7 +265,7 @@ impl Sessions {
             (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
             (true, Some(egress)) => {
                 let rules = egress.rules_for(req.allow.as_deref())?;
-                Some(runner::open_network(docker, egress, rules, &name).await?)
+                Some(runner::open_network(docker, egress, rules, req.out.clone(), &name).await?)
             }
         };
         let spec = if req.browser {
@@ -551,6 +554,7 @@ mod tests {
                 .collect(),
             network: false,
             allow: None,
+            out: None,
             browser: false,
         }
     }

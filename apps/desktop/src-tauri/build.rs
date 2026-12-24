@@ -10,6 +10,7 @@ fn main() {
         "forget",
         "set_option",
         "update",
+        "update_now",
         "work",
         "work_on",
         "work_off",

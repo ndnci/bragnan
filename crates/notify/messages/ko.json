@@ -134,6 +134,8 @@
     "picture": "사진",
     "change_in_app": "Bragnan 앱에서 이 값을 변경하세요: 모든 것이 다시 계산됩니다.",
     "play_in_app": "뒤집어서 Bragnan 앱에서 플레이하세요.",
+    "live_in_app": "이 데이터는 실시간으로 읽습니다. Bragnan 앱에서 답변을 열어 확인하세요.",
+    "send_in_app": "작성한 후 Bragnan 앱에서 보내주세요.",
     "answer_form": "여기에 한 메시지로 답변하세요.",
     "answer_choice": "숫자나 자신의 말로 답변하세요.",
     "answer_choices": "하나 이상의 숫자나 자신의 말로 답변하세요.",

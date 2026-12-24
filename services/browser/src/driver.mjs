@@ -361,7 +361,21 @@ const methods = {
     const url = checkUrl(params.url);
     const p = params.new_tab === true ? await context.newPage() : await page();
     const response = await p.goto(url, { waitUntil: "domcontentloaded" });
-    return { ...(await where(p)), status: response?.status() ?? null };
+    const status = response?.status() ?? null;
+    // What tells a site that refuses the server's address from a page that is private (ADR-0137): the
+    // server reads it, the assistant never does.
+    const refused =
+      response && (status === 403 || status === 409)
+        ? {
+            headers: Object.fromEntries(
+              Object.entries(response.headers()).filter(([name]) =>
+                ["cf-ray", "cf-mitigated"].includes(name),
+              ),
+            ),
+            page: (await response.text().catch(() => "")).slice(0, 20_000),
+          }
+        : undefined;
+    return { ...(await where(p)), status, refused };
   },
   async read(params) {
     const p = await page();

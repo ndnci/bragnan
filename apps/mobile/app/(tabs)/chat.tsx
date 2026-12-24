@@ -54,6 +54,8 @@ import { AnswerCard, AnswerHead } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
 import { Proposal } from "@/ui/Proposal";
+
+import { SitesRefused } from "@/ui/SitesRefused";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import { emptyMessage, uploadAll, type Message } from "@/ui/composer/message";
@@ -201,6 +203,14 @@ export default function Chat() {
     queryFn: () => unwrap(api.GET("/api/v1/runs/topics", { params: { query: { limit: 1 } } })),
   });
   const lost = !demo && topics.data?.total === 0;
+  // Coming from another assistant: offered until something was brought.
+  const writes = me.data?.role?.capabilities.includes("write") ?? false;
+  const imports = useQuery({
+    queryKey: ["imports", instance?.id],
+    enabled: lost && writes,
+    queryFn: () => unwrap(api.GET("/api/v1/imports")),
+  });
+  const comes = lost && writes && imports.data?.length === 0;
 
   useEffect(() => {
     const all = follows.current;
@@ -584,6 +594,14 @@ export default function Chat() {
                       onPress={() => void send(asking(tp("startAsk")), true, true)}
                     />
                   )}
+                  {comes && (
+                    <Button
+                      small
+                      kind="plain"
+                      label={tp("fromAnother")}
+                      onPress={() => router.push("/import")}
+                    />
+                  )}
                   {demo && (
                     <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text))} />
                   )}
@@ -651,6 +669,8 @@ export default function Chat() {
                         asking={sending || busy}
                       />
                     ))}
+
+                  <SitesRefused steps={turn.view.steps} />
                   {turn.view.phase === "paused" && turn.view.limit && (
                     <AtLimit runId={turn.runId} limit={turn.view.limit} />
                   )}

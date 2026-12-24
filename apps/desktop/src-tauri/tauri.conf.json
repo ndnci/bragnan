@@ -39,6 +39,11 @@
     }
   },
   "plugins": {
-    "deep-link": { "desktop": { "schemes": ["bragnan"] } }
+    "deep-link": { "desktop": { "schemes": ["bragnan"] } },
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQwNzYzNzMxQzExRTdCN0IKUldSN2V4N0JNVGQyMEZEOUhaVzEwN29XOUx0ZTRCQWIzRktvQkFmTGxpOGhianJoeFBYZE5oTHoK",
+      "endpoints": ["https://github.com/ndnci/bragnan/releases/latest/download/bragnan-desktop-updates.json"],
+      "requireSignedVersion": true
+    }
   }
 }

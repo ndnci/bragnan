@@ -248,6 +248,18 @@ test("presence screen: sphere, status, composer, guide", async () => {
   const named = await engine.withRules(["label-content-name-mismatch"]).analyze();
   expect(named.violations.map((v) => v.id)).toEqual([]);
   expect(named.passes.map((v) => v.id)).toEqual(["label-content-name-mismatch"]);
+  // Nobody asked anything yet: who comes from another assistant finds the way in, before any model.
+  const another = page.getByRole("button", { name: "I come from another assistant" });
+  await expect(another).toBeVisible();
+  // The sphere leaves it its room: nothing is under the composer, so the screen has nothing to scroll.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
+    .toBe(0);
+  await another.click();
+  await expect(page).toHaveURL(/\/account\/import$/);
+  await expect(page.getByRole("heading", { name: "Import from another assistant" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "My Bragnan" })).toHaveCount(0);
 });
 
 test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where a click closes it", async () => {
@@ -5968,6 +5980,7 @@ test("settings: sections, theme and language", async () => {
     "Chats",
     "Connected accounts",
     "APIs",
+    "Ways out",
     "Other apps (MCP)",
     "Storage",
     "Drives",
@@ -6031,6 +6044,7 @@ test("settings: sections, theme and language", async () => {
     "File storage",
     "Limits and retention",
     "Network and trust",
+    "Ways out",
     "Updates",
   ]);
   await page.mouse.move(0, 0);

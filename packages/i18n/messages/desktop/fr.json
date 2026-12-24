@@ -35,13 +35,17 @@
     "shortcutMissing": "Votre système ne permet pas aux programmes d’avoir un raccourci. Ses propres paramètres peuvent en attribuer un à Bragnan.",
     "version": "Version {version}",
     "newer": "La version {version} de cette application est disponible.",
-    "update": "Voir comment mettre à jour"
+    "updateNow": "Mettre à jour maintenant",
+    "updateHelp": "L’application la prend dans les versions publiées par le projet, vérifie que le projet l’a signée, puis redémarre. Votre système peut demander votre mot de passe.",
+    "updating": "Mise à jour en cours. L’application redémarre toute seule.",
+    "update": "La télécharger moi-même"
   },
   "tray": {
     "open": "Ouvrir Bragnan",
     "talk": "Parler à Bragnan",
     "unread": "Notifications non lues : {count}",
     "settings": "Connexions et options…",
+    "update": "Mettre à jour vers la version {version}…",
     "quit": "Quitter Bragnan",
     "ready": "Bragnan peut travailler sur cet ordinateur",
     "now": "Sur cet ordinateur maintenant : {what}",
@@ -74,6 +78,12 @@
     "browser": "Votre navigateur n’a pas pu être ouvert. Ouvrez vous-même cette adresse :",
     "signed_out": "Ce Bragnan a fermé la session de cet ordinateur. Reconnectez-le.",
     "unknown": "Une erreur s’est produite. Réessayez.",
+    "update": "La mise à jour n’a pas pu être installée. Rien n’a changé. Vous pouvez la télécharger vous-même.",
+    "update_unreachable": "Les versions du projet ne répondent pas. Vérifiez votre connexion, puis réessayez.",
+    "update_not_yet": "Cette version est encore en cours de publication. Réessayez dans une heure.",
+    "update_not_ours": "Ce fichier n’est pas signé par le projet. Il n’a pas été installé.",
+    "update_working": "Bragnan est en train de faire quelque chose sur cet ordinateur. Laissez-le terminer, ou arrêtez tout, puis mettez à jour.",
+    "update_declined": "Rien n’a été installé : votre système n’a pas obtenu votre accord.",
     "administrator": "Bragnan ne travaille jamais sur un ordinateur en tant qu’administrateur. Lancez l’application en tant que vous-même.",
     "busy": "Un autre programme de cet ordinateur travaille déjà pour ce Bragnan.",
     "rights": "Ce que vous avez autorisé ne peut pas être lu. Rien n’est autorisé tant que vous ne choisissez pas à nouveau.",
@@ -112,15 +122,15 @@
       "app": "Demander dans Bragnan",
       "never": "Pas à chaque fois"
     },
-    "neverHelp": "Avec « Pas à chaque fois », une modification est encore demandée dans Bragnan une fois que la requête a lu quelque chose de l'extérieur, comme une page web ou un e-mail.",
+    "neverHelp": "Avec « Pas à chaque fois », une modification est encore demandée dans Bragnan une fois que la requête a lu quelque chose de l’extérieur, comme une page web ou un e-mail.",
     "remove": "Supprimer",
-    "doubt": "Ce programme exécute tout ce qu'on lui donne : avec lui, votre assistant peut faire tout ce que vous pouvez faire sur cet ordinateur.",
+    "doubt": "Ce programme exécute tout ce qu’on lui donne : avec lui, votre assistant peut faire tout ce que vous pouvez faire sur cet ordinateur.",
     "sure": "Autoriser quand même",
     "journal": "Ce qui a été fait ici",
     "journalHelp": "Conservé sur cet ordinateur. Votre Bragnan ne peut ni le lire ni le modifier.",
     "changed": "Attention : ce journal a été modifié par autre chose que Bragnan.",
     "gone": "Les lignes plus anciennes ont été supprimées car il y en avait trop : {count}",
-    "nothing": "Rien pour l'instant.",
+    "nothing": "Rien pour l’instant.",
     "did": {
       "list": "Lister un dossier",
       "find": "Trouver des fichiers",
@@ -139,14 +149,14 @@
     "outcomes": {
       "done": "fait",
       "begins": "commencé",
-      "failed": "n'a pas fonctionné",
+      "failed": "n’a pas fonctionné",
       "refused": "refusé",
       "stopped": "arrêté"
     }
   },
   "ask": {
     "title": "{host} demande à faire quelque chose sur cet ordinateur",
-    "list": "Voir ce qu'il y a dans ce dossier",
+    "list": "Voir ce qu’il y a dans ce dossier",
     "find": "Trouver des fichiers dans ce dossier",
     "read": "Lire ce fichier",
     "write": "Écrire ce fichier",
@@ -162,7 +172,7 @@
     "text": "Ce qui sera écrit",
     "lines": "Nombre de lignes : {lines}",
     "size": "Taille de ce qui sera écrit, en octets : {size}",
-    "outside": "Cette demande a lu quelque chose de l'extérieur, comme une page web ou un e-mail. Assurez-vous d’avoir demandé cela vous-même.",
+    "outside": "Cette demande a lu quelque chose de l’extérieur, comme une page web ou un e-mail. Assurez-vous d’avoir demandé cela vous-même.",
     "no": "Refuser",
     "yes": "Autoriser",
     "ends": "Sans réponse, c’est refusé après {minutes} minutes."

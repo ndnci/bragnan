@@ -171,6 +171,7 @@ fn tell(app: &AppHandle, id: &str, news: News, after: &mut OffsetDateTime, shown
         && held(&desk.newer).replace(news.version.clone()).is_none()
     {
         window::changed(app);
+        crate::tray::refresh(app);
     }
     if held(&desk.unread).insert(id.to_owned(), news.unread) != Some(news.unread) {
         crate::tray::refresh(app);

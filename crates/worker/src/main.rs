@@ -378,6 +378,8 @@ impl Process {
         .register(bragnan_worker::automation_jobs::Tick {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
+            envelope: envelope.clone(),
+            tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
         })
         .register(bragnan_worker::mail_jobs::Commands {
             envelope: envelope.clone(),
@@ -498,6 +500,7 @@ impl Process {
                         scanning: cfg.files.clamav_addr.is_some(),
                     },
                 )
+                .with_tunnels(bragnan_ways_out::Tunnels::from_config(cfg))
                 .with_web(&cfg.research_sources, documents.clone())
                 .with_teaching(&cfg.teaching)
                 .with_media(bragnan_agent::tools::media::MediaAccess::from_config(

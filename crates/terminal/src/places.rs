@@ -118,6 +118,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/account/chats", Api("GET /chats")),
     ("/account/connections", Api("GET /oauth/connections")),
     ("/account/apis", Api("GET /apis")),
+    ("/account/ways-out", Api("GET /ways-out")),
     ("/account/mcp", Api("GET /mcp/servers")),
     ("/account/storage", Api("GET /files/usage")),
     ("/account/drives", Api("GET /drives")),
@@ -154,6 +155,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/admin/locations", Api("GET /admin/storage")),
     ("/admin/retention", Command("admin settings limits")),
     ("/admin/network", Command("admin settings network")),
+    ("/admin/shared-ways-out", Api("GET /ways-out")),
     ("/admin/updates", Api("GET /admin/updates")),
     ("/login", Command("pair")),
     (

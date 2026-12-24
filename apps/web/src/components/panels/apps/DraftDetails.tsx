@@ -17,6 +17,7 @@ import {
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
 import { fieldErrors } from "@/lib/errors";
+import { useUi } from "@/lib/store";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { LicenseSelect } from "../../LicenseSelect";
 import { Select } from "../../Select";
@@ -54,6 +55,7 @@ export function DraftDetails({
   const notify = useNotify();
   const install = useInstallAppDraft();
   const remove = useDeleteAppDraft();
+  const go = useUi((s) => s.go);
   const [reviewing, setReviewing] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -154,6 +156,7 @@ export function DraftDetails({
       <PermissionReview
         opened={reviewing}
         title={t("reviewTitle", { name })}
+        version={{ tools: [], apis: d.apis }}
         permissions={d.permissions}
         confirmLabel={t("install")}
         busy={install.isPending}
@@ -164,6 +167,9 @@ export function DraftDetails({
               onSuccess: () => {
                 setReviewing(false);
                 notify.saved(t("installed", { name }));
+                // The page of an answer is there to be used at once.
+                if (d.app_id && d.files.some((f) => f.path === "page.md"))
+                  go({ panel: "apps", app: d.app_id, open: true });
               },
               onError: notify.error,
             },
@@ -349,7 +355,15 @@ export function PublishModal({
   const [reviewed, setReviewed] = useState(false);
   const errs = fieldErrors(publish.error, useTranslations());
   const blocked = reviewBlocks(draft);
-  const off = blocked ? t(`review.blocked.${blocked}`) : reviewed ? null : t("needsReviewed");
+  const personal = !blocked && !!draft.review?.personal;
+  const [kept, setKept] = useState(false);
+  const off = blocked
+    ? t(`review.blocked.${blocked}`)
+    : personal && !kept
+      ? t("review.personal.first")
+      : reviewed
+        ? null
+        : t("needsReviewed");
   return (
     <Modal
       opened
@@ -364,6 +378,14 @@ export function PublishModal({
           <span className="text-sm font-medium">{t("review.title")}</span>
           <span className="text-xs text-muted">{t("review.intro")}</span>
           <DraftReview draft={draft} />
+          {personal && (
+            <Checkbox
+              checked={kept}
+              onChange={(e) => setKept(e.currentTarget.checked)}
+              label={t("review.personal.keep")}
+              description={t("review.personal.keepHint")}
+            />
+          )}
         </section>
         <LicenseSelect
           label={t("license")}
@@ -396,7 +418,7 @@ export function PublishModal({
               loading={publish.isPending}
               onClick={() =>
                 publish.mutate(
-                  { id: draft.id, notes, license: license || null },
+                  { id: draft.id, notes, license: license || null, keep_personal: personal && kept },
                   {
                     onSuccess: () => {
                       onClose();

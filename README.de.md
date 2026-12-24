@@ -112,6 +112,19 @@ Vorlagen für **Coolify**, **Dokploy** und **OpenShip** findest du in
 Im Ruhezustand verbrauchen die vier Dienste zusammen etwa 150 MiB Arbeitsspeicher; siehe
 [Ressourcennutzung](docs/operations/resources.md) für Messungen im Ruhezustand und unter Last.
 
+<!-- from 404e9eb7a8f8 -->
+## Von einem anderen Assistenten umziehen
+
+Was du woanders aufgebaut hast, kommt mit: Gespräche, Gedächtnis, Anweisungen, Skills, Automatisierungen, Aufgaben, Dateien und Schlüssel.
+
+1. Gib Bragnan die Datei, die der andere Assistent exportiert, oder lass es den Ordner per SSH von deinem Server holen.
+2. Es erkennt selbst, von welchem Assistenten die Daten stammen, und zeigt, was es gefunden hat und wohin alles kommt.
+3. Deaktiviere, was du nicht haben willst, und drücke dann **Importieren**.
+
+Es liest die Daten von 24 Assistenten: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan und
+Chatbox. Deine Daten werden kurz zuvor gesichert, ein Import kann rückgängig gemacht werden, und Automatisierungen werden pausiert importiert. Das ursprüngliche Archiv wird verschlüsselt aufbewahrt, bis du es löschst. Die [Anleitung](docs/guide/import-from-another-assistant.md) erklärt, wie du die Datei bei jedem bekommst und was bei manchen darin fehlt.
+
 <!-- from 1f497189a5c1 -->
 ## Was es macht
 

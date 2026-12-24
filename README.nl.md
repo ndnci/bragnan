@@ -108,6 +108,21 @@ Sjablonen voor **Coolify**, **Dokploy** en **OpenShip** staan in [`deploy/platfo
 
 In rust gebruiken de vier diensten samen ongeveer 150 MiB geheugen; zie [Resourcegebruik](docs/operations/resources.md) voor metingen in rust en onder belasting.
 
+<!-- from 404e9eb7a8f8 -->
+## Overstappen van een andere assistent
+
+Wat je elders hebt opgebouwd, neem je mee: gesprekken, geheugen, instructies, vaardigheden, automatiseringen, taken, bestanden en sleutels.
+
+1. Geef Bragnan het bestand dat de andere assistent exporteert, of laat het de map ophalen van je server via SSH.
+2. Het ziet zelf van welke assistent het afkomstig is en toont wat het heeft gevonden en waar elk onderdeel terechtkomt.
+3. Vink uit wat je niet wilt en druk op **Importeren**.
+
+Het leest de gegevens van 24 assistenten: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan en
+Chatbox. Wat je hebt, wordt vlak daarvoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief
+wordt versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) vertelt hoe je het bestand bij
+elke assistent krijgt en wat sommige er niet in zetten.
+
 <!-- from 1f497189a5c1 -->
 ## Wat het doet
 

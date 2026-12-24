@@ -57,7 +57,7 @@ NAMES = {
 }
 SERVER, WEB, VOICE = (f"{name}:{TAG}" for name in NAMES.values())
 # The optional services of the Compose templates: the profile that starts each one.
-OPTIONAL = {"antivirus": "clamav", "voice": "voice", "models": "models", "sandbox": "sandbox"}
+OPTIONAL = {"antivirus": "clamav", "voice": "voice", "models": "models", "sandbox": "sandbox", "tunnels": "tunnels"}
 # Services that run once and stop.
 ONE_SHOT = {"init"}
 OPENSHIP_SCHEMA = "https://openship.io/app.schema.json"
@@ -153,6 +153,7 @@ def render_coolify(url, work):
         "SERVICE_PASSWORD_64_VOICE": alnum(64),
         "SERVICE_PASSWORD_64_MODELS": alnum(64),
         "SERVICE_PASSWORD_64_SANDBOX": alnum(64),
+        "SERVICE_PASSWORD_64_TUNNELS": alnum(64),
         "BRAGNAN_VERSION": TAG,
         "COMPOSE_PROFILES": "",
     }
@@ -369,7 +370,7 @@ def config(project, work, env):
 def check_variables(name, project, work, env):
     """The two variables Bragnan sets through the platform do what they say."""
     base = set(config(project, work, env))
-    for profiles in ("antivirus", "voice", "models", "sandbox", "antivirus,voice,models,sandbox"):
+    for profiles in ("antivirus", "voice", "models", "sandbox", "tunnels", "antivirus,voice,models,sandbox,tunnels"):
         services = config(project, work, {**env, "COMPOSE_PROFILES": profiles, "BRAGNAN_VERSION": "9.8.7"})
         if set(services) - base != {OPTIONAL[p] for p in profiles.split(",")}:
             fail(f"{name}: COMPOSE_PROFILES={profiles} starts {sorted(set(services) - base)}")
@@ -388,6 +389,12 @@ def check_variables(name, project, work, env):
     token = sandbox["environment"].get("BRAGNAN_SANDBOX_TOKEN")
     if not token or len(token) < 32 or token != api["environment"].get("BRAGNAN_SANDBOX_TOKEN"):
         fail(f"{name}: the sandbox and the server do not share a token of 32 characters or more")
+    write_env(work, {**env, "COMPOSE_PROFILES": "tunnels"})
+    doc = json.loads(run(project, work, "config", "--format", "json", capture=True).stdout)
+    tunnels, api = doc["services"]["tunnels"], doc["services"]["api"]
+    token = tunnels["environment"].get("BRAGNAN_TUNNELS_TOKEN")
+    if not token or len(token) < 32 or token != api["environment"].get("BRAGNAN_TUNNELS_TOKEN"):
+        fail(f"{name}: the tunnels and the server do not share a token of 32 characters or more")
     write_env(work, env)
     ok(f"{name}: every image follows BRAGNAN_VERSION, COMPOSE_PROFILES chooses the optional services")
     ok(f"{name}: the sandbox alone gets the engine's socket, in its group, with the server's token")
