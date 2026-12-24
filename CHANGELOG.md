@@ -10,14 +10,6 @@ its Conventional Commits.
 - **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
   English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
 
-### Pictures
-- **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
-  Files. In the browser and in the phone app.
-- **Bragnan shows pictures of web pages in galleries too**, all at a glance or one after the other, with the page each one comes
-  from. Large, they follow one another with arrows, the keyboard or a finger, and a counter says where you are.
-- No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
-  it could hide.
-
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
