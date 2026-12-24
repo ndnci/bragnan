@@ -2541,7 +2541,9 @@
         "slow_request": "Hidas pyyntö",
         "feature_request": "Ominaisuutta pyydetty",
         "feature_settled": "Pyyntösi ominaisuudesta",
-        "domain_failing": "Ongelma verkkotunnuksen kanssa"
+        "domain_failing": "Ongelma verkkotunnuksen kanssa",
+        "setting_request": "Asetuksen pyyntö",
+        "setting_settled": "Pyyntösi asetuksesta"
       },
       "apps": {
         "request": "Sovellusta tai taitoa pyydetty",
@@ -2625,7 +2627,8 @@
       "delete": "Peruuta tämä muistutus",
       "deleteNamed": "Peruuta muistutus {text}",
       "deleteConfirm": "Peruuta muistutus “{text}”?"
-    }
+    },
+    "proposalsTitle": "Ihmisten pyytämät"
   },
   "notificationSettings": {
     "test": "Lähetä testi",
@@ -6028,6 +6031,37 @@
       "zendesk": "Tiketit, käyttäjät ja artikkelit."
     }
   },
+  "proposals": {
+    "title": "Avustajasi ehdottama asetus",
+    "askedBy": "{name} pyytää tätä",
+    "everyone": "Kaikille tällä Bragnanilla",
+    "onlyYou": "Vain sinulle",
+    "install": "Asennettava osa palvelinta",
+    "empty": "ei asetettu",
+    "change": "Arvosta {before} arvoon {after}",
+    "on": "päällä",
+    "off": "pois päältä",
+    "outside": "Avustajasi on lukenut sisältöä ulkopuolelta (verkkosivu, sähköposti, toinen palvelu), mikä saattaa yrittää ohjata sitä. Tarkista arvot ennen hyväksymistä.",
+    "accept": "Hyväksy",
+    "acceptInstall": "Asenna",
+    "fillIn": "Avaa lomake",
+    "fillInInfo": "Ehdotettu on jo täytetty. Kirjoitat avaimen itse.",
+    "open": "Avaa näyttö",
+    "ask": "Kysy ylläpitäjältä",
+    "askInfo": "Tämä koskee kaikkia: ylläpitäjä päättää. He näkevät yllä olevan syyn, ja sinulle kerrotaan heidän vastauksestaan.",
+    "decline": "Ei kiitos",
+    "refuse": "Hylkää",
+    "waiting": "Lähetetty ylläpitäjillesi. Sinulle kerrotaan heidän vastauksestaan.",
+    "managed": "Palvelimen ylläpitäjä asettaa tämän: sitä ei voi muuttaa täällä.",
+    "already": "Se on jo niin.",
+    "tell": "Kerro heille, että se on tehty",
+    "command": "Tällä asennuksella ei ole ylläpitäjää: suorita tämä palvelimella Bragnanin kansiossa.",
+    "accepted": "Hyväksytty: {name}",
+    "installing": "Asennetaan: {name}. Se kestää muutaman minuutin.",
+    "declined": "Jätetty ennalleen: {name}",
+    "goOn": "Jatka pyynnölläni",
+    "goOnMessage": "Se on tehty. Jatka pyynnölläni."
+  },
   "workshop": {
     "title": "Verstas",
     "intro": "Tila, jossa avustajasi asentaa ohjelmistoja ja säilyttää ne seuraavaa kertaa varten: työkalut, kirjastot, kokonaiset projektit. Pyydä jotain, joka tarvitsee ohjelmaa, ja se asentaa sen tänne suostumuksellasi.",
@@ -8792,6 +8826,7 @@
       "share_progress": "Jaa edistyminen",
       "about_bragnan": "Katso, mitä Bragnan osaa tehdä",
       "change_instance_setting": "Muuta instanssin asetusta",
+      "propose_setting": "Ehdota asetusta",
       "teach_model": "Opeta pienelle mallille tehtävä",
       "train_robot": "Kouluta robottia simulaatiossa"
     },
@@ -8908,6 +8943,7 @@
       "share_progress": "Kertoo sinulle, miten pitkä pyyntö sujuu, sen työskennellessä.",
       "about_bragnan": "Tietää, mitä Bragnan tarjoaa täällä, ja antaa sinulle tien siihen.",
       "change_instance_setting": "Muuttaa asetusta kaikille tässä Bragnanissa, kun ylläpitäjä hyväksyy.",
+      "propose_setting": "Näyttää kortin, jossa on täytetty asetus, kun jokin on tiellä pyyntösi toteutumiselle; mikään ei muutu ennen kuin hyväksyt.",
       "teach_model": "Sisältää esimerkkejä, jotka on kirjoitettu opettamaan pienelle mallille yksi tehtävä, ja kertoo missä kukin on.",
       "train_robot": "Sisältää simuloidun robotin, joka oppii yrittämällä, ja kertoo kuinka hyvin se pärjää."
     },
@@ -9024,6 +9060,7 @@
       "share_progress": "Syvätutkimuksen aikana lähettää sinulle lyhyen viestin tähän mennessä löydetystä: sovelluksessa ja siinä chat-sovelluksessa, josta pyyntö tuli. Enintään yksi minuutissa. Se ei vaikuta mihinkään muuhun.",
       "about_bragnan": "Se lukee listan siitä, mitä Bragnan tekee: mikä on valmista, mikä on pois päältä tai ei ole määritetty, mitä et ole vielä yhdistänyt ja mitä roolisi ei salli. Se ei muuta mitään eikä näe mitään tiliesi sisällöstä.",
       "change_instance_setting": "Ylläpitäjille: tiedostokoot, tila henkilöä kohden, säilytysaika, kirjautumisen kestot, pyyntöjen rajoitukset, mallin uudelleenyritykset ja oppiminen. Se kysyy joka kerta, jokaisessa tilassa, nykyisen ja uuden arvon kanssa. Se, mikä vaatii salasanasi tai avaimen (kirjautuminen, verkko, luottamus, palvelut, keskustelusovellukset), ei koskaan muutu keskustelusta: se antaa sinulle linkin näyttöön. Jokainen muutos on tarkastuslokiin.",
+      "propose_setting": "Kun jokin on pois päältä, ei asetettu tai liian alhainen estää sitä tekemästä mitä pyysit, se näyttää kortin vastauksensa alla, jossa asetus on täytetty, nykyinen arvo ja uusi arvo. Mikään ei muutu ennen kuin hyväksyt, samoilla tarkistuksilla kuin näyttö: salasanasi arkaluonteisille asioille, ja itse näyttö täytettynä, kun avainta tarvitaan. Mitä roolisi ei kata, lähetetään ylläpitäjillesi, jos haluat. Se ei koskaan ehdota avainta, eikä sitä, mikä päättää kuka kirjautuu sisään tai kenen koodiin luotetaan. Luettuaan verkkosivun tai sähköpostin, se ei täytä mitään osoitetta eikä mitään, mikä kysyy salasanaa.",
       "teach_model": "Avustaja antaa päämallisi kirjoittaa esimerkit, mikä lasketaan käyttöösi, ja kertoo kun ne ovat luettavissa. Se ei voi lukea niitä puolestasi, valita palvelua tai sen hintaa, tai lähettää mitään: vain sinä teet sen mallin sivulla.",
       "train_robot": "Robottia simuloidaan tällä palvelimella, internetittömässä verstaassa, {$robotMinutes} – {$robotMostMinutes} minuuttia, yksi kerrallaan. Tulos, kohtaus ja numerotaulukko, menee Tiedostoihisi. Se ei ohjaa oikeaa robottia."
     }

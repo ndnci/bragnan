@@ -108,6 +108,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/tools/{name}/policy", Nothing),
     (All, "/tool-grants/{id}", Nothing),
     (All, "/feature-requests", Nothing),
+    // Their own; for those of others, the handlers and the database ask what each one is about.
+    (All, "/proposals", Nothing),
     (All, "/subjects/{id}/read", Nothing),
     (All, "/runs/{id}/cancel", Nothing),
     (All, "/runs/{id}/pause", Nothing),

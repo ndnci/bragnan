@@ -5,6 +5,7 @@ mod ask;
 mod http;
 mod pair;
 mod places;
+mod proposals;
 mod run;
 mod settings;
 mod show;

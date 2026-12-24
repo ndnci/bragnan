@@ -119,6 +119,17 @@ impl Feature {
         app_links::section(section).map(|path| (section, path))
     }
 
+    /// What `propose_setting` calls it, for what an administrator sets up (ADR-0140).
+    pub fn proposed_as(self) -> Option<&'static str> {
+        Some(match self {
+            Self::Code => "part.sandbox",
+            Self::Voice => "part.voice",
+            Self::Search => "web_search, or part.search for one on this server",
+            Self::ChatApp => "telegram, slack… : find_settings has them all",
+            _ => return None,
+        })
+    }
+
     /// What the role of an administrator must cover to set it up or turn it on.
     pub fn capability(self) -> Capability {
         self.set_up_in()
@@ -268,8 +279,8 @@ pub struct Request {
 /// The open requests: the person's own, and everyone's for an administrator. Oldest first.
 pub async fn pending(tx: &mut Tx) -> Result<Vec<Request>, Error> {
     sqlx::query_as(
-        "SELECT id, user_id, user_name, feature, note, created_at FROM feature_requests
-          WHERE status = 'pending' ORDER BY created_at, id",
+        "SELECT id, user_id, user_name, target AS feature, note, created_at FROM proposals
+          WHERE kind = 'feature' AND status = 'asked' ORDER BY created_at, id",
     )
     .fetch_all(&mut **tx)
     .await
@@ -279,8 +290,8 @@ pub async fn pending(tx: &mut Tx) -> Result<Vec<Request>, Error> {
 /// When the person already asked for `feature` and nobody answered.
 pub async fn asked_at(tx: &mut Tx, feature: Feature) -> Result<Option<OffsetDateTime>, Error> {
     sqlx::query_scalar(
-        "SELECT created_at FROM feature_requests
-          WHERE user_id = app_user() AND feature = $1 AND status = 'pending'",
+        "SELECT created_at FROM proposals
+          WHERE user_id = app_user() AND kind = 'feature' AND target = $1 AND status = 'asked'",
     )
     .bind(feature.as_str())
     .fetch_optional(&mut **tx)
@@ -294,9 +305,10 @@ pub async fn ask(db: &Db, scope: Scope, feature: Feature, note: &str) -> Result<
     let id = Uuid::now_v7();
     let mut tx = db.scoped(scope).await?;
     let name: Option<String> = sqlx::query_scalar(
-        "INSERT INTO feature_requests (id, tenant_id, user_id, user_name, feature, note)
-         VALUES ($1, $2, $3, COALESCE((SELECT left(display_name, 200) FROM users WHERE id = app_user()), ''), $4, $5)
-         ON CONFLICT (tenant_id, user_id, feature) WHERE status = 'pending' DO NOTHING
+        "INSERT INTO proposals (id, tenant_id, user_id, user_name, kind, target, capability, note, status)
+         VALUES ($1, $2, $3, COALESCE((SELECT left(display_name, 200) FROM users WHERE id = app_user()), ''),
+                 'feature', $4, $6, $5, 'asked')
+         ON CONFLICT (tenant_id, user_id, kind, target) WHERE status IN ('open', 'asked') DO NOTHING
          RETURNING user_name",
     )
     .bind(id)
@@ -304,6 +316,7 @@ pub async fn ask(db: &Db, scope: Scope, feature: Feature, note: &str) -> Result<
     .bind(scope.user_id)
     .bind(feature.as_str())
     .bind(&note)
+    .bind(feature.capability().as_str())
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -325,7 +338,7 @@ pub async fn ask(db: &Db, scope: Scope, feature: Feature, note: &str) -> Result<
     tx.commit().await.map_err(db_err)?;
 
     for (admin, locale) in
-        bragnan_db::who_can(db.system(), Capability::Features, Some(scope.tenant_id)).await?
+        bragnan_db::who_can(db.system(), feature.capability(), Some(scope.tenant_id)).await?
     {
         let t = text::texts(&locale);
         let what = [("name", name.as_str()), ("feature", feature.name(&locale))];
@@ -334,11 +347,11 @@ pub async fn ask(db: &Db, scope: Scope, feature: Feature, note: &str) -> Result<
             kind: "instance.feature_request",
             title: text::fill(t.feature_request_title, &what),
             body: Some(if note.is_empty() {
-                t.feature_request_body.to_owned()
+                t.setting_request_body.to_owned()
             } else {
-                format!("{note}\n\n{}", t.feature_request_body)
+                format!("{note}\n\n{}", t.setting_request_body)
             }),
-            subject: json!({ "kind": "settings", "id": "instance" }),
+            subject: json!({ "kind": "proposal", "id": id }),
             priority: Priority::Normal,
             group_key: Some("instance.feature_request".into()),
             dedup_key: Some(format!("instance.feature_request:{id}")),
@@ -348,7 +361,7 @@ pub async fn ask(db: &Db, scope: Scope, feature: Feature, note: &str) -> Result<
     Ok(true)
 }
 
-/// Declines the open requests for `feature` and tells who asked. Administrators only: the
+/// Declines the open requests for `feature` and tells who asked. Only for who may set it up: the
 /// database lets nobody else see or change them.
 pub async fn decline(db: &Db, scope: Scope, feature: Feature) -> Result<(), Error> {
     answer(db, scope, feature, false).await
@@ -361,15 +374,15 @@ pub async fn done(db: &Db, scope: Scope, feature: Feature) -> Result<(), Error> 
 
 async fn answer(db: &Db, scope: Scope, feature: Feature, on: bool) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
-    if !bragnan_db::can(&mut tx, Capability::Features).await? {
+    if !bragnan_db::can(&mut tx, feature.capability()).await? {
         return Err(Error::new(
             ErrorKind::Forbidden,
             "Only instance administrators can do this.",
         ));
     }
     let asked: Vec<(Uuid, Uuid)> = sqlx::query_as(
-        "UPDATE feature_requests SET status = $3, decided_by = $2, decided_at = now()
-          WHERE feature = $1 AND status = 'pending' RETURNING id, user_id",
+        "UPDATE proposals SET status = $3, decided_by = $2, decided_at = now()
+          WHERE kind = 'feature' AND target = $1 AND status = 'asked' RETURNING id, user_id",
     )
     .bind(feature.as_str())
     .bind(scope.user_id)
@@ -415,8 +428,8 @@ pub async fn settle(db: &Db, by: Option<Scope>, here: &Here) -> Result<(), Error
         .map(Feature::as_str)
         .collect();
     let asked: Vec<(Uuid, Uuid, String)> = sqlx::query_as(
-        "UPDATE feature_requests SET status = 'accepted', decided_by = $2, decided_at = now()
-          WHERE feature = ANY($1) AND status = 'pending' RETURNING id, user_id, feature",
+        "UPDATE proposals SET status = 'accepted', decided_by = $2, decided_at = now()
+          WHERE kind = 'feature' AND target = ANY($1) AND status = 'asked' RETURNING id, user_id, target",
     )
     .bind(&now_on)
     .bind(by.map(|s| s.user_id))

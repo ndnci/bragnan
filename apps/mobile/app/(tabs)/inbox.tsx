@@ -11,6 +11,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useInboxCount } from "@/board";
 import { useApi, useApp } from "@/state";
 import { ApprovalCard } from "@/ui/ApprovalCard";
+import { ProposalCard } from "@/ui/Proposal";
 import { hourLabel, subjectName, subjectPreview } from "@/subjects";
 import { Button, Label, Note, Row, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
@@ -26,6 +27,11 @@ export default function Inbox() {
   const approvals = useQuery({
     queryKey: ["inbox", "approvals", instance?.id],
     queryFn: () => unwrap(api.GET("/api/v1/approvals")),
+  });
+  // Settings people asked for, for who may decide (ADR-0140).
+  const proposals = useQuery({
+    queryKey: ["inbox", "proposals", instance?.id],
+    queryFn: () => unwrap(api.GET("/api/v1/proposals")),
   });
   const router = useRouter();
   const subjects = useQuery({
@@ -54,7 +60,7 @@ export default function Inbox() {
       status: a.status,
     }));
   const items = subjects.data ?? [];
-  const refreshing = approvals.isFetching || subjects.isFetching;
+  const refreshing = approvals.isFetching || subjects.isFetching || proposals.isFetching;
 
   return (
     <ScrollView
@@ -72,6 +78,14 @@ export default function Inbox() {
           <Title>{t("approvals")}</Title>
           {approvalBatches(pending).map((asked) => (
             <ApprovalCard key={asked[0].id} asked={asked} />
+          ))}
+        </View>
+      )}
+      {(proposals.data?.length ?? 0) > 0 && (
+        <View style={styles.section}>
+          <Title>{t("proposals")}</Title>
+          {proposals.data?.map((p) => (
+            <ProposalCard key={p.id} proposal={p} />
           ))}
         </View>
       )}

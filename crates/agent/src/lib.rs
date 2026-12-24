@@ -44,6 +44,7 @@ pub mod memory;
 pub mod model_choice;
 pub mod policy;
 pub mod private;
+pub mod proposals;
 pub mod protocol;
 pub mod providers;
 pub mod purchases;

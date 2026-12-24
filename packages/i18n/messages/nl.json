@@ -2541,7 +2541,9 @@
         "slow_request": "Langzame aanvraag",
         "feature_request": "Gevraagde functie",
         "feature_settled": "Jouw functieaanvraag",
-        "domain_failing": "Probleem met een domein"
+        "domain_failing": "Probleem met een domein",
+        "setting_request": "Instelling gevraagd",
+        "setting_settled": "Jouw verzoek voor een instelling"
       },
       "apps": {
         "request": "Gevraagde app of vaardigheid",
@@ -2625,7 +2627,8 @@
       "delete": "Deze herinnering annuleren",
       "deleteNamed": "Herinnering {text} annuleren",
       "deleteConfirm": "Herinnering “{text}” annuleren?"
-    }
+    },
+    "proposalsTitle": "Gevraagd door mensen"
   },
   "notificationSettings": {
     "test": "Stuur een test",
@@ -6028,6 +6031,37 @@
       "zendesk": "Tickets, gebruikers en artikelen."
     }
   },
+  "proposals": {
+    "title": "Instelling voorgesteld door je assistent",
+    "askedBy": "{name} vraagt hierom",
+    "everyone": "Voor iedereen op deze Bragnan",
+    "onlyYou": "Alleen voor jou",
+    "install": "Een deel van de server om te installeren",
+    "empty": "niet ingesteld",
+    "change": "Van {before} naar {after}",
+    "on": "aan",
+    "off": "uit",
+    "outside": "Je assistent heeft inhoud van buitenaf gelezen (een webpagina, een e-mail, een andere dienst), die het zou kunnen sturen. Controleer de waarden voordat je accepteert.",
+    "accept": "Accepteren",
+    "acceptInstall": "Installeren",
+    "fillIn": "Open het formulier",
+    "fillInInfo": "Wat wordt voorgesteld is al ingevuld. Je typt de sleutel zelf.",
+    "open": "Open het scherm",
+    "ask": "Vraag een beheerder",
+    "askInfo": "Dit geldt voor iedereen: een beheerder beslist. Zij zien de reden hierboven, en jij krijgt hun antwoord te horen.",
+    "decline": "Nee, bedankt",
+    "refuse": "Afwijzen",
+    "waiting": "Verzonden naar je beheerders. Je krijgt hun antwoord te horen.",
+    "managed": "Wie de server beheert stelt dit in: het kan hier niet worden gewijzigd.",
+    "already": "Het is al zo.",
+    "tell": "Laten weten dat het klaar is",
+    "command": "Deze installatie heeft geen beheerder: voer dit uit op de server, in de map van Bragnan.",
+    "accepted": "Geaccepteerd: {name}",
+    "installing": "Wordt geïnstalleerd: {name}. Het duurt een paar minuten.",
+    "declined": "Gelaten zoals het is: {name}",
+    "goOn": "Ga door met mijn verzoek",
+    "goOnMessage": "Het is gedaan. Ga door met mijn verzoek."
+  },
   "workshop": {
     "title": "Werkplaats",
     "intro": "Een ruimte waar je assistent software installeert en bewaart voor de volgende keer: tools, bibliotheken, hele projecten. Vraag om iets dat een programma nodig heeft, en hij installeert het hier, met jouw toestemming.",
@@ -8792,6 +8826,7 @@
       "share_progress": "Voortgang delen",
       "about_bragnan": "Opzoeken wat Bragnan kan doen",
       "change_instance_setting": "Een instelling van de instantie wijzigen",
+      "propose_setting": "Stel een instelling voor",
       "teach_model": "Een klein model een taak leren",
       "train_robot": "Train een robot in een simulatie"
     },
@@ -8908,6 +8943,7 @@
       "share_progress": "Vertelt je hoe een lang verzoek vordert, terwijl het werkt.",
       "about_bragnan": "Weet wat Bragnan hier biedt en geeft je de weg ernaartoe.",
       "change_instance_setting": "Wijzigt een instelling voor iedereen op deze Bragnan, zodra een beheerder akkoord gaat.",
+      "propose_setting": "Toont je een kaart met een ingevulde instelling wanneer er een in de weg staat van wat je hebt gevraagd; er verandert niets voordat je accepteert.",
       "teach_model": "Heeft voorbeelden geschreven om een klein model één taak te leren, en zegt hoe elk ervoor staat.",
       "train_robot": "Laat een gesimuleerde robot leren door te proberen, en zegt hoe goed het gaat."
     },
@@ -9024,6 +9060,7 @@
       "share_progress": "Tijdens diepgaand onderzoek stuurt het je een korte notitie van wat het tot nu toe vond: in de app en in de chat-app waar het verzoek vandaan kwam. Maximaal één per minuut. Het heeft geen invloed op iets anders.",
       "about_bragnan": "Het leest de lijst van wat Bragnan doet: wat klaar is, wat uit staat of niet is ingesteld, wat je nog niet hebt verbonden, en wat jouw rol niet toestaat. Het verandert niets en ziet geen inhoud van je accounts.",
       "change_instance_setting": "Voor beheerders: bestandsgroottes, ruimte per persoon, retentie, aanmeldingsduur, limieten van verzoeken, modelpogingen en leren. Het vraagt elke keer, in elke modus, met de huidige waarde en de nieuwe. Wat om je wachtwoord of een sleutel vraagt (aanmelding, netwerk, vertrouwen, diensten, chat-apps) wordt nooit vanuit een gesprek gewijzigd: het geeft je de link naar het scherm. Elke wijziging staat in het audittrail.",
+      "propose_setting": "Wanneer iets uit staat, niet is ingesteld of te laag is ingesteld, waardoor het niet kan doen wat je hebt gevraagd, toont het een kaart onder het antwoord met de ingevulde instelling, de huidige waarde en de nieuwe. Er verandert niets totdat je accepteert, met dezelfde controles als het scherm: je wachtwoord voor wat gevoelig is, en het scherm zelf, ingevuld, wanneer een sleutel nodig is. Wat jouw rol niet dekt, wordt naar je beheerders gestuurd, als je dat wilt. Het stelt nooit een sleutel voor, noch wat bepaalt wie inlogt of wiens code wordt vertrouwd. Na het lezen van een webpagina of een e-mail vult het geen adres in en niets dat om een wachtwoord vraagt.",
       "teach_model": "De assistent laat jouw hoofdmodel de voorbeelden schrijven, wat meetelt in jouw gebruik, en vertelt je wanneer ze kunnen worden gelezen. Het kan ze niet voor je lezen, de dienst of de prijs kiezen, of iets verzenden: alleen jij doet dat, op de pagina van het model.",
       "train_robot": "De robot wordt op deze server gesimuleerd, in een werkplaats zonder internet, voor {$robotMinutes} tot {$robotMostMinutes} minuten, één tegelijk. Het resultaat, een scène en een tabel met getallen, gaat naar jouw Bestanden. Het bestuurt geen echte robot."
     }

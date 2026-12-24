@@ -2541,7 +2541,9 @@
         "slow_request": "Yavaş sorğu",
         "feature_request": "İstənilən xüsusiyyət",
         "feature_settled": "Xüsusiyyət üçün sorğunuz",
-        "domain_failing": "Domenlə bağlı problem"
+        "domain_failing": "Domenlə bağlı problem",
+        "setting_request": "Parametr sorğusu",
+        "setting_settled": "Parametr üçün sorğunuz"
       },
       "apps": {
         "request": "İstənilən tətbiq və ya bacarıq",
@@ -2625,7 +2627,8 @@
       "delete": "Bu xatırlatmanı ləğv et",
       "deleteNamed": "{text} xatırlatmasını ləğv et",
       "deleteConfirm": "“{text}” xatırlatması ləğv edilsin?"
-    }
+    },
+    "proposalsTitle": "İnsanlar tərəfindən soruşuldu"
   },
   "notificationSettings": {
     "test": "Test göndər",
@@ -6028,6 +6031,37 @@
       "zendesk": "Biletlər, istifadəçilər və məqalələr."
     }
   },
+  "proposals": {
+    "title": "Köməkçiniz tərəfindən təklif olunan parametr",
+    "askedBy": "{name} bunu istəyir",
+    "everyone": "Bu Bragnan'dakı hər kəs üçün",
+    "onlyYou": "Yalnız sizin üçün",
+    "install": "Quraşdırmaq üçün serverin bir hissəsi",
+    "empty": "təyin edilməyib",
+    "change": "{before} -dən {after} -ə",
+    "on": "aktiv",
+    "off": "deaktiv",
+    "outside": "Köməkçiniz kənardan (veb səhifə, e-poçt, başqa xidmət) məzmun oxumuşdur, bu onu yönləndirməyə cəhd edə bilər. Qəbul etməzdən əvvəl dəyərləri yoxlayın.",
+    "accept": "Qəbul et",
+    "acceptInstall": "Quraşdır",
+    "fillIn": "Formanı aç",
+    "fillInInfo": "Təklif olunan artıq doldurulub. Açarı özünüz yazırsınız.",
+    "open": "Ekranı aç",
+    "ask": "Administratordan soruş",
+    "askInfo": "Bu hər kəsə aiddir: administrator qərar verir. Onlar yuxarıdakı səbəbi görürlər və sizə onların cavabı bildirilir.",
+    "decline": "Xeyr, təşəkkürlər",
+    "refuse": "Rədd et",
+    "waiting": "Administratorlarınıza göndərildi. Onların cavabı sizə bildiriləcək.",
+    "managed": "Serveri kim idarə edirsə, bunu təyin edir: burada dəyişdirilə bilməz.",
+    "already": "Artıq belədir.",
+    "tell": "Onlara deyin ki, iş bitdi",
+    "command": "Bu quraşdırmanın meneceri yoxdur: bunu serverdə, Bragnan qovluğunda işə salın.",
+    "accepted": "Qəbul edildi: {name}",
+    "installing": "Quraşdırılır: {name}. Bu bir neçə dəqiqə çəkir.",
+    "declined": "Olduğu kimi qaldı: {name}",
+    "goOn": "Sorğumla davam et",
+    "goOnMessage": "İş bitdi. Sorğumla davam et."
+  },
   "workshop": {
     "title": "Emalatxana",
     "intro": "Köməkçinizin proqram təminatı quraşdırdığı və növbəti dəfəyə qədər saxladığı bir yer: alətlər, kitabxanalar, bütün layihələr. Proqram tələb edən bir şey istəyin və o, Sizin razılığınızla onu burada quraşdıracaq.",
@@ -8792,6 +8826,7 @@
       "share_progress": "Tərəqqini paylaş",
       "about_bragnan": "Bragnanın nə edə biləcəyinə baxın",
       "change_instance_setting": "Instansiyanın parametrini dəyişin",
+      "propose_setting": "Parametr təklif et",
       "teach_model": "Kiçik bir modelə tapşırıq öyrət",
       "train_robot": "Simulyasiyada robot öyrət"
     },
@@ -8908,6 +8943,7 @@
       "share_progress": "Uzun bir sorğunun işləyərkən necə getdiyini sizə bildirir.",
       "about_bragnan": "Bragnanın burada nə təklif etdiyini bilir və sizə ona yol göstərir.",
       "change_instance_setting": "Bir administrator razılaşdıqdan sonra bu Bragnandakı hər kəs üçün bir parametr dəyişir.",
+      "propose_setting": "Sizə sorğunuzun qarşısında olan bir parametr doldurulmuş kart göstərir; qəbul etməzdən əvvəl heç nə dəyişmir.",
       "teach_model": "Kiçik bir modelə bir tapşırığı öyrətmək üçün yazılmış nümunələr var və hər birinin harada olduğunu göstərir.",
       "train_robot": "Simulyasiya edilmiş bir robotun sınaqla öyrənməsini təmin edir və nə qədər yaxşı iş gördüyünü göstərir."
     },
@@ -9024,6 +9060,7 @@
       "share_progress": "Dərin araşdırma zamanı, indiyə qədər tapdıqlarının qısa bir qeydini sizə göndərir: tətbiqdə və sorğunun gəldiyi söhbət tətbiqində. Dəqiqədə ən çoxu bir dənə. Başqa heç bir şeyə təsir etmir.",
       "about_bragnan": "Bragnanın nə etdiyinin siyahısını oxuyur: nə hazırdır, nə söndürülmüş və ya qurulmamışdır, nəyi hələ bağlamamısınız və rolunuz nəyə icazə vermir. Heç nəyi dəyişmir və hesablarınızın heç bir məzmununu görmür.",
       "change_instance_setting": "Administratorlar üçün: fayl ölçüləri, adam başına yer, saxlama müddəti, giriş müddətləri, sorğu limitləri, model yenidən cəhdləri və öyrənmə. Hər dəfə, hər rejimdə, indiki və yeni dəyər ilə soruşur. Şifrə və ya açar tələb edənlər (giriş, şəbəkə, etibar, xidmətlər, söhbət tətbiqləri) heç vaxt söhbətdən dəyişdirilmir: sizə ekranın linkini verir. Hər dəyişiklik audit jurnalındadır.",
+      "propose_setting": "Bir şey söndürüldükdə, qurulmadıqda və ya çox aşağı qurulduqda, sorğunuzu yerinə yetirməsinə mane olur, cavabının altında parametr doldurulmuş, indiki dəyər və yeni dəyər olan bir kart göstərir. Qəbul edənə qədər heç nə dəyişmir, ekranla eyni yoxlamalarla: həssas şeylər üçün şifrəniz və açar lazım olduqda doldurulmuş ekranın özü. Rolunuzun əhatə etmədiyi şeylər, istəsəniz, administratorlarınıza göndərilir. Heç vaxt açar, kimin daxil olduğunu və ya kimin kodunun etibarlı olduğunu müəyyən edən şeyi təklif etmir. Veb səhifə və ya e-poçt oxuduqdan sonra heç bir ünvan və şifrə tələb edən heç bir şey doldurmur.",
       "teach_model": "Köməkçi əsas modelinizə nümunələri yazdırır, bu da istifadənizə daxildir və nə vaxt oxuna biləcəyini bildirir. O, sizin üçün nümunələri oxuya, xidməti və ya onun qiymətini seçə və ya heç nə göndərə bilməz: bunları yalnız siz, modelin səhifəsində edirsiniz.",
       "train_robot": "Robot bu serverdə, interneti olmayan bir emalatxanada, bir dəfəyə {$robotMinutes}-dən {$robotMostMinutes} dəqiqəyə qədər simulyasiya olunur. Nəticə, bir səhnə və rəqəmlər cədvəli, Fayllarınıza gedir. Heç bir real robotu idarə etmir."
     }

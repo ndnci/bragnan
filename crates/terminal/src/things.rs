@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 use crate::http::{Client, Refused, checked, part};
 use crate::run::{decide_all, listed};
 use crate::show::{Ink, clean, columns, short, size};
-use crate::{ask, store};
+use crate::{ask, proposals, store};
 
 /// How commands print.
 #[derive(Clone, Copy)]
@@ -389,13 +389,14 @@ pub async fn inbox(client: &mut Client, answer: bool, out: Out) -> Result<()> {
     let waiting = client.get("/api/v1/approvals").await?;
     if answer {
         decide_all(client, listed(&waiting, None), out.ink).await?;
-        return Ok(());
+        return proposals::answer(client, out.ink).await;
     }
+    let asked = client.get(proposals::ASKED).await?;
     let news = client.get("/api/v1/notifications?unread=true&limit=50").await?;
     if out.json {
         println!(
             "{}",
-            json_text(&json!({ "approvals": waiting, "notifications": news["items"] }))
+            json_text(&json!({ "approvals": waiting, "proposals": asked, "notifications": news["items"] }))
         );
         return Ok(());
     }
@@ -409,7 +410,15 @@ pub async fn inbox(client: &mut Client, answer: bool, out: Out) -> Result<()> {
     };
     println!("{}", out.ink.bold("Waiting for your answer"));
     table(rows(&waiting).iter().map(row).collect(), "Nothing.");
-    if !rows(&waiting).is_empty() && ask::someone() {
+    if !rows(&asked).is_empty() {
+        println!("\n{}", out.ink.bold("Asked by people"));
+        let row = |p: &Value| {
+            let what = format!("{}: {}", text(p, "user_name"), text(p, "name"));
+            vec![tail(text(p, "id")), when(p, "created_at"), short(&what, 90)]
+        };
+        table(rows(&asked).iter().map(row).collect(), "Nothing.");
+    }
+    if (!rows(&waiting).is_empty() || !rows(&asked).is_empty()) && ask::someone() {
         eprintln!("{}", out.ink.quiet("To answer them: bragnan inbox --answer"));
     }
     println!("\n{}", out.ink.bold("Not read yet"));

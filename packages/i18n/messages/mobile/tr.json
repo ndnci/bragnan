@@ -5,6 +5,7 @@
     "save": "Kaydet",
     "back": "Geri",
     "error": "Bir şeyler ters gitti.",
+    "wrongPassword": "Bu şifre doğru değil.",
     "role": "Bu örnekteki rolünüz buna izin vermiyor. Orada insanları yöneten birine sorun.",
     "offline": "{host} adresine ulaşılamıyor. Bağlantınızı kontrol edin.",
     "done": "Tamam",
@@ -255,6 +256,7 @@
   },
   "inbox": {
     "approvals": "Cevabınızı bekliyor",
+    "proposals": "Kişiler tarafından soruldu",
     "notifications": "Bildirimler",
     "empty": "Yeni bir şey yok.",
     "markAll": "Tümünü okundu olarak işaretle",

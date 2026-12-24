@@ -5,6 +5,7 @@
     "save": "Speichern",
     "back": "Zurück",
     "error": "Etwas ist schiefgelaufen.",
+    "wrongPassword": "Dieses Passwort ist falsch.",
     "role": "Deine Rolle auf dieser Instanz erlaubt dies nicht. Frage jemanden, der dort für die Verwaltung von Personen zuständig ist.",
     "offline": "{host} ist nicht erreichbar. Prüfe deine Verbindung.",
     "done": "Fertig",
@@ -255,6 +256,7 @@
   },
   "inbox": {
     "approvals": "Wartet auf deine Antwort",
+    "proposals": "Von Personen angefragt",
     "notifications": "Benachrichtigungen",
     "empty": "Nichts Neues.",
     "markAll": "Alle als gelesen markieren",

@@ -1383,6 +1383,62 @@ export function useDecideApproval() {
   });
 }
 
+// ── What the assistant proposes to change (ADR-0140) ─────────────────────────
+
+export type Proposal = Schemas["Proposal"];
+const proposalKeys = {
+  all: ["inbox", "proposals"] as const,
+  asked: ["inbox", "proposals", "asked"] as const,
+  one: (id: string) => ["inbox", "proposals", id] as const,
+};
+
+/** What people asked for, that the role of the person covers. */
+export function useAskedProposals(enabled: boolean) {
+  return useQuery({
+    queryKey: proposalKeys.asked,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/proposals")),
+  });
+}
+
+export function useProposal(id: string) {
+  return useQuery({
+    queryKey: proposalKeys.one(id),
+    queryFn: () => unwrap(api.GET("/api/v1/proposals/{id}", { params: { path: { id } } })),
+  });
+}
+
+function useProposalAnswer<V>(answer: (v: V) => Promise<Proposal>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: answer,
+    // What it changed may be on any screen, this one included.
+    onSuccess: (data) => {
+      qc.setQueryData(proposalKeys.one(data.id), data);
+      return qc.invalidateQueries();
+    },
+  });
+}
+
+export function useAcceptProposal() {
+  return useProposalAnswer(({ id, password }: { id: string; password: string | null }) =>
+    unwrap(api.POST("/api/v1/proposals/{id}/accept", { params: { path: { id } }, body: { password } })),
+  );
+}
+
+export function useDeclineProposal() {
+  return useProposalAnswer((id: string) =>
+    unwrap(api.POST("/api/v1/proposals/{id}/decline", { params: { path: { id } } })),
+  );
+}
+
+/** Sends it to the administrators. */
+export function useAskForProposal() {
+  return useProposalAnswer((id: string) =>
+    unwrap(api.POST("/api/v1/proposals/{id}/ask", { params: { path: { id } } })),
+  );
+}
+
 export function usePendingApprovals(enabled: boolean) {
   return useQuery({
     queryKey: ["inbox", "approvals"],

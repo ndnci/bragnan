@@ -15,6 +15,14 @@ its Conventional Commits.
   message box each time. **My Bragnan → Voice** says it too.
 - What Bragnan says after an action starts a new paragraph while you watch it being written.
 
+### Settings
+- **Bragnan proposes the setting that is in its way.** When something is off, not set up or set too low for what you asked, a
+  card under the answer shows the value now, the new one and why. **Accept** does it at once; a key is typed in the form, already
+  filled in; what is sensitive asks for your password. Nothing changes before you accept.
+- **Not an administrator? Ask one in one click.** They get the same card in their inbox, and you are told of the answer, with a
+  button to go on with your request. In the web app, on the phone and in the terminal (`bragnan inbox --answer`).
+- Requests for a feature that is off now reach the people who may set it up, and wait in their inbox.
+
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
   proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove

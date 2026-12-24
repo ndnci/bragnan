@@ -5,6 +5,7 @@
     "save": "Gem",
     "back": "Tilbage",
     "error": "Noget gik galt.",
+    "wrongPassword": "Denne adgangskode er ikke korrekt.",
     "role": "Din rolle på denne instans tillader ikke dette. Spørg en, der administrerer folk der.",
     "offline": "Kan ikke nå {host}. Tjek din forbindelse.",
     "done": "Færdig",
@@ -255,6 +256,7 @@
   },
   "inbox": {
     "approvals": "Venter på dit svar",
+    "proposals": "Spurgt af folk",
     "notifications": "Notifikationer",
     "empty": "Intet nyt.",
     "markAll": "Markér alle som læst",

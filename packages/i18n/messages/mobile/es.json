@@ -5,6 +5,7 @@
     "save": "Guardar",
     "back": "Atrás",
     "error": "Algo salió mal.",
+    "wrongPassword": "Esta contraseña no es correcta.",
     "role": "Tu rol en esta instancia no lo permite. Pregunta a alguien que gestione personas allí.",
     "offline": "No se puede conectar con {host}. Revisa tu conexión.",
     "done": "Listo",
@@ -255,6 +256,7 @@
   },
   "inbox": {
     "approvals": "Esperando tu respuesta",
+    "proposals": "Preguntado por personas",
     "notifications": "Notificaciones",
     "empty": "Nada nuevo.",
     "markAll": "Marcar todo como leído",

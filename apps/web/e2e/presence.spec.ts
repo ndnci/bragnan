@@ -1554,6 +1554,36 @@ test("topics: a note that was closed does not come back with an approval, the me
   await expect(note).toHaveCount(0);
 });
 
+test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {
+  const card = page.getByTestId("proposal");
+  await page.getByRole("button", { name: "New request" }).click();
+  await send(
+    'My film is too large. [[tool:propose_setting {"id":"max_upload","values":{"value":2048},"reason":"To send your film"}]]',
+  );
+  await expect(card).toContainText("To send your film", { timeout: 30_000 });
+  await expect(card).toContainText("2048");
+  await page.screenshot({ path: "e2e/.results/proposal-setting.png" });
+  await card.getByRole("button", { name: "Accept", exact: true }).click();
+  await expect(card).toContainText("Accepted: Largest file");
+  // It is answered for good, and the request can go on.
+  await page.reload();
+  await expect(card).toContainText("Accepted: Largest file", { timeout: 30_000 });
+  await expect(card.getByRole("button", { name: "Go on with my request" })).toBeVisible();
+
+  // A service with a key: its form opens with what was proposed.
+  await page.getByRole("button", { name: "New request" }).click();
+  await send(
+    'What is new today? [[tool:propose_setting {"id":"web_search","values":{"service":"tavily"},"reason":"To search the web"}]]',
+  );
+  await card.getByRole("button", { name: "Open the form" }).click();
+  const form = page.getByRole("dialog", { name: "Search on the web" });
+  await expect(form.getByRole("combobox")).toHaveValue("Tavily");
+  await page.screenshot({ path: "e2e/.results/proposal-form.png" });
+  await form.getByRole("button", { name: "Cancel" }).click();
+  await card.getByRole("button", { name: "No, thanks" }).click();
+  await expect(card).toContainText("Left as it is");
+});
+
 test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox", async () => {
   // Something the agent adds on its own is only proposed.
   await send(

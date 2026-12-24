@@ -1,8 +1,8 @@
 //! Settings from the chat (ADR-0040): `find_settings` says which settings exist, their current
 //! values and where they are in the app; `change_setting` changes a comfort setting through the
 //! same functions as the Settings screens. Settings that guard the account or the permissions are
-//! found but never changed here (see [`crate::settings_catalog`]). An administrator also finds those of
-//! the instance ([`super::instance_settings`], ADR-0111).
+//! found but never changed here (see [`crate::settings_catalog`]). Those of the instance are found too
+//! ([`super::instance_settings`], ADR-0111): with their values by who may change them.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -14,7 +14,9 @@ use bragnan_providers::BoxFuture;
 use bragnan_settings::Environment;
 use serde_json::{Value, json};
 
-use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput, instance_settings};
+use super::{
+    Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput, instance_settings, propose,
+};
 use crate::settings_catalog::{self as catalog, Kind, Setting};
 
 pub const FIND_SETTINGS: &str = "find_settings";
@@ -30,7 +32,8 @@ pub fn of_the_instance(environment: Environment) -> Vec<Arc<dyn Tool>> {
         Arc::new(FindSettings {
             instance: Some(environment.clone()),
         }),
-        instance_settings::tool(environment),
+        instance_settings::tool(environment.clone()),
+        propose::tool(environment),
     ]
 }
 
@@ -42,10 +45,11 @@ static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: FIND_SETTINGS,
     title: "Find settings",
     description: "Lists the person's settings and preferences (appearance, language, time zone, voice, \
-                  notifications, quiet hours, browser recording, permissions, sign-in...) and, for an \
-                  administrator, those of the instance (file sizes, limits, retention, proxies, \
-                  services...): what each does, its current value and a link to it. Use it when they ask \
-                  whether an option exists or want something changed. Search with English words.",
+                  notifications, quiet hours, browser recording, permissions, sign-in...) and those of the \
+                  instance (file sizes, limits, retention, proxies, services...): what each does, its \
+                  current value, a link to it, and who changes it. Use it when they ask whether an option \
+                  exists or want something changed, or when a setting keeps you from doing what they \
+                  asked. Search with English words.",
     parameters: json!({
         "type": "object",
         "properties": {

@@ -302,30 +302,43 @@ pub async fn answer(
     Path(feature): Path<Feature>,
     Json(req): Json<AnswerBody>,
 ) -> ApiResult<Json<SandboxDto>> {
-    if !req.accept {
-        requests::decline(&state.db, ctx.scope(), feature).await?;
-        return Ok(Json(view(&state, ctx.scope()).await?));
+    settle(&state, ctx.scope(), feature, req.accept).await?;
+    Ok(Json(view(&state, ctx.scope()).await?))
+}
+
+/// Answers everyone who asked for a feature, and turns it on when that is all it takes.
+pub(super) async fn settle(
+    state: &AppState,
+    scope: Scope,
+    feature: Feature,
+    accept: bool,
+) -> Result<(), Error> {
+    if !accept {
+        return requests::decline(&state.db, scope, feature).await;
     }
     if feature.set_up_in().is_some() {
-        let on = features_on(&state, ctx.scope()).await?;
         // Those that can be seen to work have to; a chat app or a kit is one among many.
-        if !matches!(feature, Feature::ChatApp | Feature::Kit) && !feature.is_on(&here(&state, on)) {
+        if !matches!(feature, Feature::ChatApp | Feature::Kit) && !is_on(state, scope, feature).await? {
             let why = "Set it up on its screen first.";
-            return Err(Error::new(ErrorKind::Conflict, why).into());
+            return Err(Error::new(ErrorKind::Conflict, why));
         }
-        requests::done(&state.db, ctx.scope(), feature).await?;
-        return Ok(Json(view(&state, ctx.scope()).await?));
+        return requests::done(&state.db, scope, feature).await;
     }
     let Some(sandbox) = state.sandbox.as_ref() else {
         let why = "The code sandbox is installed in Administration, Server.";
-        return Err(Error::new(ErrorKind::Conflict, why).into());
+        return Err(Error::new(ErrorKind::Conflict, why));
     };
     if let Some(why) = feature.impossible(&sandbox.health().await?) {
-        return Err(Error::new(ErrorKind::Conflict, why).into());
+        return Err(Error::new(ErrorKind::Conflict, why));
     }
     let initial = Features::from_config(&state.cfg);
-    requests::turn_on(&state.db, ctx.scope(), feature, initial, sandbox).await?;
-    Ok(Json(view(&state, ctx.scope()).await?))
+    requests::turn_on(&state.db, scope, feature, initial, sandbox).await?;
+    Ok(())
+}
+
+pub(super) async fn is_on(state: &AppState, scope: Scope, feature: Feature) -> Result<bool, Error> {
+    let on = features_on(state, scope).await?;
+    Ok(feature.is_on(&here(state, on)))
 }
 
 #[utoipa::path(put, operation_id = "setSandboxSites", path = "/api/v1/admin/sandbox/sites", tag = "agent",

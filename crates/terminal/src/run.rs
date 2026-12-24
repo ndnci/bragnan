@@ -109,6 +109,8 @@ pub struct Run {
     pub limit: Option<String>,
     steps: Vec<(String, String)>,
     pub approvals: Vec<Approval>,
+    /// The settings it proposed to change (ADR-0140).
+    pub proposals: Vec<String>,
     /// Where it was filed by itself, or could be.
     pub filed: Option<Filed>,
 }
@@ -173,6 +175,12 @@ impl Run {
             "step.updated" => {
                 let step = self.steps.iter().find(|(id, _)| p["step_id"] == id.as_str());
                 let failed = p["status"] == "failed";
+                if p["subject"]["kind"] == "proposal"
+                    && let Some(id) = text(&p["subject"]["id"])
+                    && !self.proposals.contains(&id)
+                {
+                    self.proposals.push(id);
+                }
                 match (step, p["status"].as_str()) {
                     (Some((_, title)), Some("succeeded" | "failed")) => News::Ended {
                         title: title.clone(),
@@ -348,6 +356,9 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             }
             if run.status == "cancelled" {
                 eprintln!("{}", look.ink.warning("This request was cancelled."));
+            }
+            if !look.quiet {
+                crate::proposals::offer(client, &run.proposals, look.ink).await?;
             }
             let end = if run.status == "succeeded" {
                 End::Done

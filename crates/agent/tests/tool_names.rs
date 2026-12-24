@@ -179,11 +179,12 @@ async fn every_tool_that_acts_needs_a_capability() {
     }
 }
 
-/// Their own settings (those of the instance are checked one by one), asking for a feature, and the
-/// steps and progress of the request itself.
+/// Their own settings (those of the instance are checked one by one), asking for a feature, proposing a
+/// setting (nothing changes before a click, which is checked), and the steps and progress of the request.
 const NEEDS_NOTHING: &[&str] = &[
     "change_instance_setting",
     "change_setting",
+    "propose_setting",
     "request_feature",
     "share_progress",
     "update_plan",

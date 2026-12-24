@@ -5,6 +5,7 @@
     "save": "保存",
     "back": "返回",
     "error": "出了点问题。",
+    "wrongPassword": "此密码不正确。",
     "role": "您在此实例中的角色不允许执行此操作。请向那里负责人员管理的人咨询。",
     "offline": "无法连接到 {host}。请检查您的网络连接。",
     "done": "完成",
@@ -255,6 +256,7 @@
   },
   "inbox": {
     "approvals": "等待您的答复",
+    "proposals": "由他人提出",
     "notifications": "通知",
     "empty": "没有新内容。",
     "markAll": "全部标记为已读",

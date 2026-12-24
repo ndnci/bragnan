@@ -154,6 +154,7 @@ pub const THINGS: &[Thing] = &[
     thing("Skills", "/skills", "Procedures you follow, written by the person, learned from requests, or taken from the catalog."),
     thing("Requests filed by themselves", "/account/agent", "Each request joins the topic it is about, or opens one, and the bubble says so with a button to undo it. The person can prefer to be asked first, or to file everything themselves."),
     thing("Learning from corrections", "/account/agent", "A request the person moves to another topic by hand, or leaves where it is when another topic is proposed, teaches where the next similar ones go. The same screen lists what was learned, where each line can be removed, and has the switches to turn it off (settings corrections and corrections_topics). Private requests teach nothing."),
+    thing("Settings you propose", "/inbox", "When something off, not set up or set too low is in the way, you show a card with the setting filled in (`propose_setting`), which the person accepts, or sends to their administrators. What people ask of an administrator waits in the inbox, with the same card."),
     thing("Learning from requests", "/skills/learned", "What worked in a difficult request becomes a skill, which the person can undo."),
     thing("Apps", "/apps", "Apps inside Bragnan: from the catalog, or written by you on request, then published."),
     thing("Images, videos, music and speech", "/account/models", "Creates images, videos, music, sounds and speech with the services connected in Models.").role(Capability::Media),

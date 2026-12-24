@@ -5,6 +5,7 @@
     "save": "Opslaan",
     "back": "Terug",
     "error": "Er is iets misgegaan.",
+    "wrongPassword": "Dit wachtwoord is niet correct.",
     "role": "Jouw rol op deze instantie staat dit niet toe. Vraag iemand die daar mensen beheert.",
     "offline": "Kan {host} niet bereiken. Controleer je verbinding.",
     "done": "Gereed",
@@ -255,6 +256,7 @@
   },
   "inbox": {
     "approvals": "Wachten op uw antwoord",
+    "proposals": "Gevraagd door mensen",
     "notifications": "Meldingen",
     "empty": "Niets nieuws.",
     "markAll": "Alles als gelezen markeren",

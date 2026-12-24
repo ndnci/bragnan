@@ -49,6 +49,7 @@ export const SCENE_OF_TOOL = {
   find_settings: "settings",
   change_setting: "settings",
   change_instance_setting: "settings",
+  propose_setting: "settings",
   show_in_app: "settings",
   view_help: null,
   request_feature: "send",

@@ -290,6 +290,8 @@ export function openSubject(
   else if (subject.kind === "app_submission") ui.openPanel("apps");
   else if (subject.kind === "app_draft" && subject.id) ui.openDraft(subject.id);
   else if (subject.kind === "inbox_subject" && subject.id) ui.openInboxSubject(subject.id);
+  // What someone asked for waits at the top of the inbox (ADR-0140).
+  else if (subject.kind === "proposal") ui.setInboxOpen(true);
   // An issue or a pull request on GitHub (ADR-0078): opened there, in a new tab, never as a script.
   else if (subject.kind === "github" && githubPage(subject.url))
     window.open(subject.url, "_blank", "noopener,noreferrer");

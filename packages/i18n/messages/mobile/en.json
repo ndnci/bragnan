@@ -5,6 +5,7 @@
     "save": "Save",
     "back": "Back",
     "error": "Something went wrong.",
+    "wrongPassword": "This password is not right.",
     "role": "Your role on this instance does not allow this. Ask someone who manages people there.",
     "offline": "Cannot reach {host}. Check your connection.",
     "done": "Done",
@@ -255,6 +256,7 @@
   },
   "inbox": {
     "approvals": "Waiting for your answer",
+    "proposals": "Asked by people",
     "notifications": "Notifications",
     "empty": "Nothing new.",
     "markAll": "Mark all as read",
