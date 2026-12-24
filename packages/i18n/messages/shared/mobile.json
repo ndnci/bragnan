@@ -535,7 +535,8 @@
         "choose": "Choose a model that reads pictures, then ask again.",
         "settings": "Choose a model that reads pictures in your model settings, then ask again.",
         "with": "Ask {model}"
-      }
+      },
+      "choose": "Choose another model"
     },
     "voice": {
       "conversation": "Keep the conversation going",
@@ -1526,7 +1527,8 @@
         "choose": "Choisissez un modèle qui lit les images, puis redemandez.",
         "settings": "Choisissez un modèle qui lit les images dans les réglages des modèles, puis redemandez.",
         "with": "Demander à {model}"
-      }
+      },
+      "choose": "Choisir un autre modèle"
     },
     "voice": {
       "conversation": "Poursuivre la conversation",
@@ -2517,7 +2519,8 @@
         "choose": "Elige un modelo que lea imágenes y vuelve a preguntar.",
         "settings": "Elige un modelo que lea imágenes en los ajustes de modelos y vuelve a preguntar.",
         "with": "Preguntar a {model}"
-      }
+      },
+      "choose": "Elegir otro modelo"
     },
     "voice": {
       "conversation": "Seguir la conversación",
@@ -3508,7 +3511,8 @@
         "choose": "Scegli un modello che legge le immagini, poi chiedi di nuovo.",
         "settings": "Scegli un modello che legge le immagini nelle impostazioni dei modelli, poi chiedi di nuovo.",
         "with": "Chiedi a {model}"
-      }
+      },
+      "choose": "Scegli un altro modello"
     },
     "voice": {
       "conversation": "Continua la conversazione",
@@ -4499,7 +4503,8 @@
         "choose": "Wähle ein Modell, das Bilder liest, und frage dann erneut.",
         "settings": "Wähle in den Modelleinstellungen ein Modell, das Bilder liest, und frage dann erneut.",
         "with": "{model} fragen"
-      }
+      },
+      "choose": "Anderes Modell wählen"
     },
     "voice": {
       "conversation": "Gespräch fortsetzen",
@@ -5490,7 +5495,8 @@
         "choose": "Kies een model dat afbeeldingen leest en vraag het opnieuw.",
         "settings": "Kies in de modelinstellingen een model dat afbeeldingen leest en vraag het opnieuw.",
         "with": "Vraag het aan {model}"
-      }
+      },
+      "choose": "Kies een ander model"
     },
     "voice": {
       "conversation": "Het gesprek gaande houden",
@@ -6481,7 +6487,8 @@
         "choose": "Escolha um modelo que leia imagens e pergunte novamente.",
         "settings": "Escolha um modelo que leia imagens nas definições do modelo e pergunte novamente.",
         "with": "Perguntar a {model}"
-      }
+      },
+      "choose": "Escolher outro modelo"
     },
     "voice": {
       "conversation": "Manter a conversa em andamento",
@@ -7472,7 +7479,8 @@
         "choose": "Välj en modell som läser bilder och fråga igen.",
         "settings": "Välj en modell som läser bilder i modellinställningarna och fråga igen.",
         "with": "Fråga {model}"
-      }
+      },
+      "choose": "Välj en annan modell"
     },
     "voice": {
       "conversation": "Fortsätt konversationen",
@@ -8463,7 +8471,8 @@
         "choose": "Vælg en model, der læser billeder, og spørg igen.",
         "settings": "Vælg en model, der læser billeder, i modelindstillingerne, og spørg igen.",
         "with": "Spørg {model}"
-      }
+      },
+      "choose": "Vælg en anden model"
     },
     "voice": {
       "conversation": "Fortsæt samtalen",
@@ -9454,7 +9463,8 @@
         "choose": "Velg en modell som leser bilder, og spør igjen.",
         "settings": "Velg en modell som leser bilder, i modellinnstillingene, og spør igjen.",
         "with": "Spør {model}"
-      }
+      },
+      "choose": "Velg en annen modell"
     },
     "voice": {
       "conversation": "Fortsett samtalen",
@@ -10445,7 +10455,8 @@
         "choose": "Valitse malli, joka lukee kuvia, ja kysy uudelleen.",
         "settings": "Valitse malliasetuksista malli, joka lukee kuvia, ja kysy uudelleen.",
         "with": "Kysy mallilta {model}"
-      }
+      },
+      "choose": "Valitse toinen malli"
     },
     "voice": {
       "conversation": "Jatka keskustelua",
@@ -11436,7 +11447,8 @@
         "choose": "请选择能读取图片的模型，然后再次提问。",
         "settings": "请在模型设置中选择能读取图片的模型，然后再次提问。",
         "with": "询问 {model}"
-      }
+      },
+      "choose": "选择其他模型"
     },
     "voice": {
       "conversation": "保持对话进行",
@@ -12427,7 +12439,8 @@
         "choose": "画像を読み取れるモデルを選択して、もう一度質問してください。",
         "settings": "モデル設定で画像を読み取れるモデルを選択して、もう一度質問してください。",
         "with": "{model} に質問"
-      }
+      },
+      "choose": "別のモデルを選択"
     },
     "voice": {
       "conversation": "会話を続ける",
@@ -13418,7 +13431,8 @@
         "choose": "이미지를 읽는 모델을 선택한 후 다시 질문하세요.",
         "settings": "모델 설정에서 이미지를 읽는 모델을 선택한 후 다시 질문하세요.",
         "with": "{model}에 질문"
-      }
+      },
+      "choose": "다른 모델 선택"
     },
     "voice": {
       "conversation": "대화 유지",
@@ -14409,7 +14423,8 @@
         "choose": "اختر نموذجًا يقرأ الصور، ثم اسأل مرة أخرى.",
         "settings": "اختر نموذجًا يقرأ الصور في إعدادات النموذج، ثم اسأل مرة أخرى.",
         "with": "اسأل {model}"
-      }
+      },
+      "choose": "اختر نموذجًا آخر"
     },
     "voice": {
       "conversation": "استمرار المحادثة",
@@ -15400,7 +15415,8 @@
         "choose": "ऐसा मॉडल चुनें जो चित्र पढ़ता हो, फिर दोबारा पूछें।",
         "settings": "मॉडल सेटिंग्स में ऐसा मॉडल चुनें जो चित्र पढ़ता हो, फिर दोबारा पूछें।",
         "with": "{model} से पूछें"
-      }
+      },
+      "choose": "दूसरा मॉडल चुनें"
     },
     "voice": {
       "conversation": "बातचीत जारी रखें",
@@ -16391,7 +16407,8 @@
         "choose": "Şəkilləri oxuyan model seçin, sonra yenidən soruşun.",
         "settings": "Model parametrlərində şəkilləri oxuyan model seçin, sonra yenidən soruşun.",
         "with": "Bu modeldən soruş: {model}"
-      }
+      },
+      "choose": "Başqa model seç"
     },
     "voice": {
       "conversation": "Söhbəti davam etdir",
@@ -17382,7 +17399,8 @@
         "choose": "Ընտրեք մոդել, որը նկարներ է կարդում, ապա կրկին հարցրեք։",
         "settings": "Մոդելի կարգավորումներում ընտրեք մոդել, որը նկարներ է կարդում, ապա կրկին հարցրեք։",
         "with": "Հարցնել {model} մոդելին"
-      }
+      },
+      "choose": "Ընտրել մեկ այլ մոդել"
     },
     "voice": {
       "conversation": "Շարունակել զրույցը",
@@ -18373,7 +18391,8 @@
         "choose": "აირჩიეთ მოდელი, რომელიც სურათებს კითხულობს, შემდეგ ჰკითხეთ ხელახლა.",
         "settings": "მოდელის პარამეტრებში აირჩიეთ მოდელი, რომელიც სურათებს კითხულობს, შემდეგ ჰკითხეთ ხელახლა.",
         "with": "ჰკითხეთ მოდელს {model}"
-      }
+      },
+      "choose": "აირჩიეთ სხვა მოდელი"
     },
     "voice": {
       "conversation": "საუბრის გაგრძელება",
@@ -19364,7 +19383,8 @@
         "choose": "Resimleri okuyan bir model seçin, ardından tekrar sorun.",
         "settings": "Model ayarlarında resimleri okuyan bir model seçin, ardından tekrar sorun.",
         "with": "Şuna sor: {model}"
-      }
+      },
+      "choose": "Başka bir model seç"
     },
     "voice": {
       "conversation": "Sohbete devam et",
@@ -20355,7 +20375,8 @@
         "choose": "Выберите модель, которая читает изображения, и спросите снова.",
         "settings": "Выберите в настройках модели ту, которая читает изображения, и спросите снова.",
         "with": "Спросить {model}"
-      }
+      },
+      "choose": "Выбрать другую модель"
     },
     "voice": {
       "conversation": "Продолжать разговор",
@@ -21346,7 +21367,8 @@
         "choose": "Оберіть модель, яка читає зображення, і запитайте знову.",
         "settings": "Оберіть у налаштуваннях моделі ту, яка читає зображення, і запитайте знову.",
         "with": "Запитати {model}"
-      }
+      },
+      "choose": "Обрати іншу модель"
     },
     "voice": {
       "conversation": "Продовжувати розмову",

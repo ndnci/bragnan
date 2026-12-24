@@ -60,6 +60,7 @@ import { PicturesNote, RunFailed } from "@/ui/ModelTrouble";
 import { SitesRefused } from "@/ui/SitesRefused";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
+import type { Pane } from "@/ui/composer/More";
 import { emptyMessage, uploadAll, type Message } from "@/ui/composer/message";
 import { DemoRequests, LEAVE_HEIGHT, LeaveDemo } from "@/ui/Demo";
 import { useFailure } from "@/ui/failure";
@@ -136,6 +137,7 @@ export default function Chat() {
   const { session, instance, streaming, demo } = useApp();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [message, setMessage] = useState<Message>(emptyMessage);
+  const [pane, setPane] = useState<Pane | null>(null);
   const [uploading, setUploading] = useState<number | null>(null);
   const [conversation, setConversation] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
@@ -395,8 +397,8 @@ export default function Chat() {
     }
   };
 
-  /** Asks the same again, with its files, to a model that can read them. */
-  const askAgain = async ({ runId, text, files = [] }: Turn, model: NextModel) => {
+  /** Asks the same again, with its files, to this model if there is one. */
+  const askAgain = async ({ runId, text, files = [] }: Turn, model: NextModel | null) => {
     try {
       const whole = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }));
       const kept = { ids: whole.attachments ?? [], names: files };
@@ -713,10 +715,17 @@ export default function Chat() {
                       <Button small kind="plain" label={t("stop")} onPress={() => stop(turn.runId)} />
                     </View>
                   )}
+                  {turn.view.phase === "failed" && !turn.loading && (
+                    <RunFailed
+                      view={turn.view}
+                      busy={sending}
+                      onAgain={turn === last ? () => void askAgain(turn, message.model) : undefined}
+                      onChoose={() => setPane("model")}
+                    />
+                  )}
                   {turn.view.filed && (
                     <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />
                   )}
-                  {turn.view.phase === "failed" && !turn.loading && <RunFailed view={turn.view} />}
                   {turn.view.phase === "cancelled" && <Note>{t("cancelled")}</Note>}
                 </View>,
                 <View key={`${turn.runId}-end`} />,
@@ -744,6 +753,8 @@ export default function Chat() {
             ref={guided.composer}
             input={input}
             message={message}
+            pane={pane}
+            onPane={setPane}
             onChange={(change) => {
               setError(null);
               setMessage(change);

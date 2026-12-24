@@ -118,7 +118,7 @@ function shared() {
               web.modelChoice,
               "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip readsPictures textOnly",
             ),
-            modelTrouble: web.modelTrouble,
+            modelTrouble: { ...web.modelTrouble, choose: web.run.chooseModel },
             voice: {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
