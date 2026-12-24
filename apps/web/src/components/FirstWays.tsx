@@ -5,6 +5,7 @@ import { IconCompass, IconFileImport } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { can } from "@/lib/access";
 import { useAgentImports, useMe } from "@/lib/api";
+import { useCssSize } from "@/lib/cssSize";
 import { useNoTopic } from "@/lib/requests";
 import { useUi } from "@/lib/store";
 
@@ -21,15 +22,14 @@ export function FirstWays({ ready, busy, onStart }: { ready: boolean; busy: bool
   const imports = useAgentImports(comes);
   const openSettings = useUi((s) => s.openSettings);
   const menuOpen = useUi((s) => s.menuOpen);
+  // The sphere leaves them their room: on a laptop, they were half under the composer.
+  const room = useCssSize("--first-ways", "offsetHeight");
   const start = nothing && ready && can(role, "ask");
   const bring = comes && imports.data?.length === 0;
-  if (!start && !bring) return null;
+  // The open menu needs the whole circle, and a click that misses one of its places starts nothing here.
+  if (menuOpen || (!start && !bring)) return null;
   return (
-    // The open menu comes down to these buttons: a click that misses one of its places starts nothing here.
-    <div
-      inert={menuOpen}
-      className="first-talk mt-4 flex flex-wrap justify-center gap-2 px-4 transition-opacity duration-200 inert:opacity-40 motion-reduce:transition-none"
-    >
+    <div ref={room} className="first-talk flex flex-wrap justify-center gap-2 px-4 pt-4">
       {start && (
         <Button
           variant="default"
