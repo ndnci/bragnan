@@ -110,6 +110,7 @@ its Conventional Commits.
 - In the phone app, a PDF, a video or a sound you send is a small card with its icon, as in the browser, and no longer its name in grey.
 - **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
   buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
+- **On Android, the keyboard no longer hides what you write**: the message box and the forms stay above it.
 
 ### Settings
 - **Bragnan proposes the setting that is in its way.** When something is off, not set up or set too low for what you asked, a
@@ -148,6 +149,7 @@ its Conventional Commits.
 ### When a model does not answer
 - **Errors are said in plain words**, in your language, with what you can do: the key was refused, there is no credit left, the
   provider has a problem… **See the original error** shows what the provider answered, word for word.
+- On the phone too, with the same buttons: try again, or choose another model.
 
 ### Pictures
 - **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in

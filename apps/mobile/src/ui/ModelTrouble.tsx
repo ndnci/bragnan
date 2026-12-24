@@ -41,15 +41,36 @@ function OriginalError({ text }: { text: string }) {
   );
 }
 
-/** Why the request failed. */
-export function RunFailed({ view }: { view: RunView }) {
-  const t = useTranslations("shared.modelTrouble.failed");
-  const tc = useTranslations("chat");
-  if (!view.failure) return <Notice tone="danger">{tc("failed", { error: view.error ?? "" })}</Notice>;
+/** Why the request failed, and what can be done. */
+export function RunFailed({
+  view,
+  onAgain,
+  onChoose,
+  busy,
+}: {
+  view: RunView;
+  /** Asks the same again: for the last request on screen. */
+  onAgain?: () => void;
+  /** Opens the list of models. */
+  onChoose: () => void;
+  busy: boolean;
+}) {
+  const t = useTranslations("shared.modelTrouble");
+  const tc = useTranslations("common");
+  const said = useTranslations("chat");
+  const mayChoose = useModels(null).choice?.allowed === true;
   return (
     <View style={styles.trouble}>
-      <Notice tone="danger">{t(view.failure)}</Notice>
-      {view.error && <OriginalError text={view.error} />}
+      <Notice tone="danger">
+        {view.failure ? t(`failed.${view.failure}`) : said("failed", { error: view.error ?? "" })}
+      </Notice>
+      {onAgain && (
+        <View style={styles.row}>
+          <Button small label={tc("retry")} busy={busy} onPress={onAgain} />
+          {view.failure && mayChoose && <Button small kind="plain" label={t("choose")} onPress={onChoose} />}
+        </View>
+      )}
+      {view.failure && view.error && <OriginalError text={view.error} />}
     </View>
   );
 }

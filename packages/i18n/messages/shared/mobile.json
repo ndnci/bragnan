@@ -535,7 +535,8 @@
         "choose": "Choose a model that reads pictures, then ask again.",
         "settings": "Choose a model that reads pictures in your model settings, then ask again.",
         "with": "Ask {model}"
-      }
+      },
+      "choose": "Choose another model"
     },
     "voice": {
       "conversation": "Keep the conversation going",
@@ -547,6 +548,7 @@
       "providerMissing": "Not available: none of your model providers offers speech. Add one in Models."
     },
     "imports": {
+      "tab": "Import",
       "title": "Import from another assistant",
       "intro": "Bring your instructions, memory, conversations, automations, tasks, skills, files and keys from another assistant. You see everything before anything is imported.",
       "sources": "Upload a zip or tar.gz of its folder, or the file it exports, as it comes: Bragnan sees by itself which assistant it is from. The archive you import is kept, encrypted, until you delete it: nothing can be lost on the way.",
@@ -1526,7 +1528,8 @@
         "choose": "Choisissez un modèle qui lit les images, puis redemandez.",
         "settings": "Choisissez un modèle qui lit les images dans les réglages des modèles, puis redemandez.",
         "with": "Demander à {model}"
-      }
+      },
+      "choose": "Choisir un autre modèle"
     },
     "voice": {
       "conversation": "Poursuivre la conversation",
@@ -1538,6 +1541,7 @@
       "providerMissing": "Indisponible : aucun de vos fournisseurs de modèles ne gère la voix. Ajoutez-en un dans Modèles."
     },
     "imports": {
+      "tab": "Importer",
       "title": "Importer depuis un autre assistant",
       "intro": "Importez vos instructions, mémoire, conversations, automatisations, tâches, skills, fichiers et clés depuis un autre assistant. Vous voyez tout avant que quoi que ce soit ne soit importé.",
       "sources": "Envoyez un zip ou tar.gz de son dossier, ou le fichier qu’il exporte, tel quel : Bragnan reconnaît tout seul de quel assistant il s’agit. L’archive que vous importez est conservée, chiffrée, jusqu’à ce que vous la supprimiez : rien ne peut être perdu en cours de route.",
@@ -2517,7 +2521,8 @@
         "choose": "Elige un modelo que lea imágenes y vuelve a preguntar.",
         "settings": "Elige un modelo que lea imágenes en los ajustes de modelos y vuelve a preguntar.",
         "with": "Preguntar a {model}"
-      }
+      },
+      "choose": "Elegir otro modelo"
     },
     "voice": {
       "conversation": "Seguir la conversación",
@@ -2529,6 +2534,7 @@
       "providerMissing": "No disponible: ninguno de tus proveedores de modelos ofrece voz. Añade uno en Modelos."
     },
     "imports": {
+      "tab": "Importar",
       "title": "Importar desde otro asistente",
       "intro": "Trae tus instrucciones, memoria, conversaciones, automatizaciones, tareas, skills, archivos y claves de otro asistente. Ves todo antes de que se importe cualquier cosa.",
       "sources": "Sube un zip o tar.gz de su carpeta, o el archivo que exporta, tal como viene: Bragnan ve por sí mismo de qué asistente es. El archivo comprimido que importas se conserva, cifrado, hasta que lo elimines: nada se puede perder en el camino.",
@@ -3508,7 +3514,8 @@
         "choose": "Scegli un modello che legge le immagini, poi chiedi di nuovo.",
         "settings": "Scegli un modello che legge le immagini nelle impostazioni dei modelli, poi chiedi di nuovo.",
         "with": "Chiedi a {model}"
-      }
+      },
+      "choose": "Scegli un altro modello"
     },
     "voice": {
       "conversation": "Continua la conversazione",
@@ -3520,6 +3527,7 @@
       "providerMissing": "Non disponibile: nessuno dei tuoi fornitori di modelli gestisce la voce. Aggiungine uno in Modelli."
     },
     "imports": {
+      "tab": "Importa",
       "title": "Importa da un altro assistente",
       "intro": "Importa le tue istruzioni, memoria, conversazioni, automazioni, attività, skill, file e chiavi da un altro assistente. Vedi tutto prima che venga importato qualsiasi elemento.",
       "sources": "Carica un file zip o tar.gz della sua cartella, o il file che esporta, così com'è: Bragnan riconosce automaticamente da quale assistente proviene. L'archivio importato viene conservato crittografato fino alla sua eliminazione: nulla può andare perso durante il processo.",
@@ -4499,7 +4507,8 @@
         "choose": "Wähle ein Modell, das Bilder liest, und frage dann erneut.",
         "settings": "Wähle in den Modelleinstellungen ein Modell, das Bilder liest, und frage dann erneut.",
         "with": "{model} fragen"
-      }
+      },
+      "choose": "Anderes Modell wählen"
     },
     "voice": {
       "conversation": "Unterhaltung fortsetzen",
@@ -4511,6 +4520,7 @@
       "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu."
     },
     "imports": {
+      "tab": "Importieren",
       "title": "Aus einem anderen Assistenten importieren",
       "intro": "Bringe deine Anweisungen, Gedächtnis, Gespräche, Automatisierungen, Aufgaben, Skills, Dateien und Schlüssel von einem anderen Assistenten mit. Du siehst alles, bevor etwas importiert wird.",
       "sources": "Lade eine Zip- oder Tar.gz-Datei seines Ordners oder die Datei, die er exportiert, so hoch, wie sie ist: Bragnan erkennt selbst, von welchem Assistenten sie stammt. Das importierte Archiv wird verschlüsselt aufbewahrt, bis du es löschst: nichts kann auf dem Weg verloren gehen.",
@@ -5490,7 +5500,8 @@
         "choose": "Kies een model dat afbeeldingen leest en vraag het opnieuw.",
         "settings": "Kies in de modelinstellingen een model dat afbeeldingen leest en vraag het opnieuw.",
         "with": "Vraag het aan {model}"
-      }
+      },
+      "choose": "Kies een ander model"
     },
     "voice": {
       "conversation": "Het gesprek gaande houden",
@@ -5502,6 +5513,7 @@
       "providerMissing": "Niet beschikbaar: geen van je modelproviders biedt spraak aan. Voeg er een toe in Modellen."
     },
     "imports": {
+      "tab": "Importeren",
       "title": "Importeren van een andere assistent",
       "intro": "Breng je instructies, geheugen, gesprekken, automatiseringen, taken, vaardigheden, bestanden en sleutels van een andere assistent over. Je ziet alles voordat er iets wordt geïmporteerd.",
       "sources": "Upload een zip of tar.gz van de map, of het bestand dat het exporteert, zoals het is: Bragnan ziet zelf van welke assistent het afkomstig is. Het archief dat je importeert, wordt versleuteld bewaard totdat je het verwijdert: er kan onderweg niets verloren gaan.",
@@ -6481,7 +6493,8 @@
         "choose": "Escolha um modelo que leia imagens e pergunte novamente.",
         "settings": "Escolha um modelo que leia imagens nas definições do modelo e pergunte novamente.",
         "with": "Perguntar a {model}"
-      }
+      },
+      "choose": "Escolher outro modelo"
     },
     "voice": {
       "conversation": "Manter a conversa a decorrer",
@@ -6493,6 +6506,7 @@
       "providerMissing": "Indisponível: nenhum dos seus fornecedores de modelo oferece fala. Adicione um em Modelos."
     },
     "imports": {
+      "tab": "Importar",
       "title": "Importar de outro assistente",
       "intro": "Traga as suas instruções, memória, conversas, automações, tarefas, competências, ficheiros e chaves de outro assistente. Vê tudo antes de qualquer coisa ser importada.",
       "sources": "Carregue um zip ou tar.gz da sua pasta, ou o ficheiro que ele exporta, como está: o Bragnan vê por si mesmo de qual assistente é. O arquivo comprimido que importa é guardado, encriptado, até o eliminar: nada se pode perder pelo caminho.",
@@ -7472,7 +7486,8 @@
         "choose": "Välj en modell som läser bilder och fråga igen.",
         "settings": "Välj en modell som läser bilder i modellinställningarna och fråga igen.",
         "with": "Fråga {model}"
-      }
+      },
+      "choose": "Välj en annan modell"
     },
     "voice": {
       "conversation": "Fortsätt konversationen",
@@ -7484,6 +7499,7 @@
       "providerMissing": "Inte tillgänglig: ingen av dina modellleverantörer erbjuder tal. Lägg till en i Modeller."
     },
     "imports": {
+      "tab": "Importera",
       "title": "Importera från en annan assistent",
       "intro": "Ta med dina instruktioner, minne, konversationer, automatiseringar, uppgifter, färdigheter, filer och nycklar från en annan assistent. Du ser allt innan något importeras.",
       "sources": "Ladda upp en zip eller tar.gz av dess mapp, eller filen den exporterar, precis som den är: Bragnan ser själv vilken assistent den kommer ifrån. Arkivet du importerar sparas, krypterat, tills du tar bort det: ingenting kan gå förlorat på vägen.",
@@ -8463,7 +8479,8 @@
         "choose": "Vælg en model, der læser billeder, og spørg igen.",
         "settings": "Vælg en model, der læser billeder, i modelindstillingerne, og spørg igen.",
         "with": "Spørg {model}"
-      }
+      },
+      "choose": "Vælg en anden model"
     },
     "voice": {
       "conversation": "Fortsæt samtalen",
@@ -8475,6 +8492,7 @@
       "providerMissing": "Ikke tilgængelig: ingen af dine modeludbydere tilbyder tale. Tilføj en i Modeller."
     },
     "imports": {
+      "tab": "Import",
       "title": "Importer fra en anden assistent",
       "intro": "Bring dine instruktioner, hukommelse, samtaler, automatiseringer, opgaver, færdigheder, filer og nøgler fra en anden assistent. Du ser alt, før noget importeres.",
       "sources": "Upload en zip eller tar.gz af dens mappe, eller den fil, den eksporterer, som den kommer: Bragnan ser selv, hvilken assistent den er fra. Det arkiv, du importerer, opbevares krypteret, indtil du sletter det: intet kan gå tabt undervejs.",
@@ -9454,7 +9472,8 @@
         "choose": "Velg en modell som leser bilder, og spør igjen.",
         "settings": "Velg en modell som leser bilder, i modellinnstillingene, og spør igjen.",
         "with": "Spør {model}"
-      }
+      },
+      "choose": "Velg en annen modell"
     },
     "voice": {
       "conversation": "Fortsett samtalen",
@@ -9466,6 +9485,7 @@
       "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller."
     },
     "imports": {
+      "tab": "Importer",
       "title": "Importer fra en annen assistent",
       "intro": "Ta med instruksjoner, minne, samtaler, automatiseringer, oppgaver, ferdigheter, filer og nøkler fra en annen assistent. Du ser alt før noe importeres.",
       "sources": "Last opp en zip eller tar.gz av mappen, eller filen den eksporterer, akkurat som den er: Bragnan ser selv hvilken assistent den kommer fra. Arkivet du importerer beholdes kryptert til du sletter det: ingenting kan gå tapt underveis.",
@@ -10445,7 +10465,8 @@
         "choose": "Valitse malli, joka lukee kuvia, ja kysy uudelleen.",
         "settings": "Valitse malliasetuksista malli, joka lukee kuvia, ja kysy uudelleen.",
         "with": "Kysy mallilta {model}"
-      }
+      },
+      "choose": "Valitse toinen malli"
     },
     "voice": {
       "conversation": "Jatka keskustelua",
@@ -10457,6 +10478,7 @@
       "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit."
     },
     "imports": {
+      "tab": "Tuo",
       "title": "Tuo toisesta avustajasta",
       "intro": "Tuo ohjeesi, muistisi, keskustelusi, automaatiosi, tehtäväsi, taitosi, tiedostosi ja avaimesi toisesta avustajasta. Näet kaiken ennen kuin mitään tuodaan.",
       "sources": "Lähetä zip tai tar.gz sen kansiosta tai tiedosto, jonka se vie, sellaisenaan: Bragnan näkee itse, minkä avustajan se on. Tuomasi arkisto säilytetään salattuna, kunnes poistat sen: mikään ei voi kadota matkalla.",
@@ -11436,7 +11458,8 @@
         "choose": "请选择能读取图片的模型，然后再次提问。",
         "settings": "请在模型设置中选择能读取图片的模型，然后再次提问。",
         "with": "询问 {model}"
-      }
+      },
+      "choose": "选择其他模型"
     },
     "voice": {
       "conversation": "保持对话进行",
@@ -11448,6 +11471,7 @@
       "providerMissing": "不可用：您的模型提供商均未提供语音服务。请在“模型”中添加一个。"
     },
     "imports": {
+      "tab": "导入",
       "title": "从其他助手导入",
       "intro": "从另一个助手导入您的指令、记忆、对话、自动化、任务、技能、文件和密钥。在导入任何内容之前，您可以看到所有内容。",
       "sources": "上传其文件夹的 zip 或 tar.gz 文件，或它导出的文件，原样上传：Bragnan 会自动识别它来自哪个助手。您导入的存档会被加密保存，直到您删除它：途中不会丢失任何内容。",
@@ -12427,7 +12451,8 @@
         "choose": "画像を読み取れるモデルを選択して、もう一度質問してください。",
         "settings": "モデル設定で画像を読み取れるモデルを選択して、もう一度質問してください。",
         "with": "{model} に質問"
-      }
+      },
+      "choose": "別のモデルを選択"
     },
     "voice": {
       "conversation": "会話を続ける",
@@ -12439,6 +12464,7 @@
       "providerMissing": "利用不可：モデルプロバイダーのいずれも音声を提供していません。モデルで追加してください。"
     },
     "imports": {
+      "tab": "インポート",
       "title": "別のアシスタントからインポート",
       "intro": "別のアシスタントから指示、記憶、会話、自動化、タスク、スキル、ファイル、キーを取り込みます。インポート前にすべてを確認できます。",
       "sources": "フォルダのzipまたはtar.gz、またはエクスポートされたファイルをそのままアップロードしてください。Bragnanが自動的にどのアシスタントからのものかを認識します。インポートしたアーカイブは削除するまで暗号化されて保持され、途中で失われることはありません。",
@@ -13418,7 +13444,8 @@
         "choose": "이미지를 읽는 모델을 선택한 후 다시 질문하세요.",
         "settings": "모델 설정에서 이미지를 읽는 모델을 선택한 후 다시 질문하세요.",
         "with": "{model}에 질문"
-      }
+      },
+      "choose": "다른 모델 선택"
     },
     "voice": {
       "conversation": "대화 유지",
@@ -13430,6 +13457,7 @@
       "providerMissing": "사용 불가: 설정된 모델 제공업체 중 음성 기능을 제공하는 업체가 없습니다. 모델에서 추가하세요."
     },
     "imports": {
+      "tab": "가져오기",
       "title": "다른 어시스턴트에서 가져오기",
       "intro": "다른 어시스턴트의 지침, 메모리, 대화, 자동화, 작업, 스킬, 파일 및 키를 가져옵니다. 가져오기 전에 모든 내용을 확인할 수 있습니다.",
       "sources": "해당 폴더의 zip 또는 tar.gz 파일, 또는 내보낸 파일을 그대로 업로드하세요. Bragnan이 어떤 어시스턴트인지 스스로 인식합니다. 가져온 아카이브는 삭제할 때까지 암호화된 상태로 보관되며, 과정 중에 손실되지 않습니다.",
@@ -14409,7 +14437,8 @@
         "choose": "اختر نموذجًا يقرأ الصور، ثم اسأل مرة أخرى.",
         "settings": "اختر نموذجًا يقرأ الصور في إعدادات النموذج، ثم اسأل مرة أخرى.",
         "with": "اسأل {model}"
-      }
+      },
+      "choose": "اختر نموذجًا آخر"
     },
     "voice": {
       "conversation": "استمرار المحادثة",
@@ -14421,6 +14450,7 @@
       "providerMissing": "غير متاح: لا يقدم أي من مزودي النماذج لديك الكلام. أضف واحدًا في النماذج."
     },
     "imports": {
+      "tab": "استيراد",
       "title": "استيراد من مساعد آخر",
       "intro": "اجلب تعليماتك وذاكرتك ومحادثاتك وأتمتتك ومهامك ومهاراتك وملفاتك ومفاتيحك من مساعد آخر. ترى كل شيء قبل استيراد أي شيء.",
       "sources": "حمّل ملف zip أو tar.gz لمجلده، أو الملف الذي يصدره، كما هو: يرى Bragnan بنفسه من أي مساعد هو. يتم الاحتفاظ بالأرشيف الذي تستورده، مشفرًا، حتى تقوم بحذفه: لا يمكن فقدان أي شيء في الطريق.",
@@ -15400,7 +15430,8 @@
         "choose": "ऐसा मॉडल चुनें जो चित्र पढ़ता हो, फिर दोबारा पूछें।",
         "settings": "मॉडल सेटिंग्स में ऐसा मॉडल चुनें जो चित्र पढ़ता हो, फिर दोबारा पूछें।",
         "with": "{model} से पूछें"
-      }
+      },
+      "choose": "दूसरा मॉडल चुनें"
     },
     "voice": {
       "conversation": "बातचीत जारी रखें",
@@ -15412,6 +15443,7 @@
       "providerMissing": "उपलब्ध नहीं: आपका कोई भी मॉडल प्रदाता भाषण प्रदान नहीं करता है। मॉडल में एक जोड़ें।"
     },
     "imports": {
+      "tab": "आयात",
       "title": "किसी अन्य सहायक से आयात करें",
       "intro": "किसी अन्य सहायक से अपने निर्देश, मेमोरी, वार्तालाप, स्वचालन, कार्य, कौशल, फ़ाइलें और कुंजियाँ लाएँ। कुछ भी आयात करने से पहले आप सब कुछ देख सकते हैं।",
       "sources": "इसके फ़ोल्डर का zip या tar.gz अपलोड करें, या वह फ़ाइल जो यह निर्यात करता है, जैसे आती है: Bragnan स्वयं देख लेता है कि यह किस सहायक से है। आपके द्वारा आयात किया गया संग्रह तब तक एन्क्रिप्टेड रखा जाता है जब तक आप इसे हटा नहीं देते: रास्ते में कुछ भी खो नहीं सकता।",
@@ -16391,7 +16423,8 @@
         "choose": "Şəkilləri oxuyan model seçin, sonra yenidən soruşun.",
         "settings": "Model parametrlərində şəkilləri oxuyan model seçin, sonra yenidən soruşun.",
         "with": "Bu modeldən soruş: {model}"
-      }
+      },
+      "choose": "Başqa model seç"
     },
     "voice": {
       "conversation": "Söhbəti davam etdir",
@@ -16403,6 +16436,7 @@
       "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin."
     },
     "imports": {
+      "tab": "İdxal",
       "title": "Başqa köməkçidən idxal",
       "intro": "Başqa bir köməkçidən təlimatlarınızı, yaddaşınızı, söhbətlərinizi, avtomatlaşdırmalarınızı, tapşırıqlarınızı, bacarıqlarınızı, fayllarınızı və açarlarınızı gətirin. Heç bir şey idxal edilməzdən əvvəl hər şeyi görürsünüz.",
       "sources": "Qovluğunun zip və ya tar.gz faylını və ya ixrac etdiyi faylı olduğu kimi yükləyin: Bragnan hansı köməkçidən olduğunu özü görür. İdxal etdiyiniz arxiv, siz onu silənə qədər şifrələnmiş şəkildə saxlanılır: yolda heç nə itirilə bilməz.",
@@ -17382,7 +17416,8 @@
         "choose": "Ընտրեք մոդել, որը նկարներ է կարդում, ապա կրկին հարցրեք։",
         "settings": "Մոդելի կարգավորումներում ընտրեք մոդել, որը նկարներ է կարդում, ապա կրկին հարցրեք։",
         "with": "Հարցնել {model} մոդելին"
-      }
+      },
+      "choose": "Ընտրել մեկ այլ մոդել"
     },
     "voice": {
       "conversation": "Շարունակել զրույցը",
@@ -17394,6 +17429,7 @@
       "providerMissing": "Հասանելի չէ. ձեր մոդելի մատակարարներից ոչ մեկը խոսք չի առաջարկում։ Ավելացրեք մեկը Մոդելներ բաժնում։"
     },
     "imports": {
+      "tab": "Ներմուծել",
       "title": "Ներմուծել մեկ այլ օգնականից",
       "intro": "Բերեք ձեր հրահանգները, հիշողությունը, զրույցները, ավտոմատացումները, առաջադրանքները, հմտությունները, ֆայլերը և բանալիները մեկ այլ օգնականից։ Դուք տեսնում եք ամեն ինչ, նախքան որևէ բան ներմուծվելը։",
       "sources": "Վերբեռնեք նրա թղթապանակի zip կամ tar.gz արխիվը, կամ այն ֆայլը, որը նա արտահանում է, ինչպես կա: Bragnan-ն ինքն է տեսնում, թե որ օգնականից է այն: Ձեր ներմուծած արխիվը պահվում է գաղտնագրված, մինչև դուք ջնջեք այն. ոչինչ չի կարող կորչել ճանապարհին։",
@@ -18373,7 +18409,8 @@
         "choose": "აირჩიეთ მოდელი, რომელიც სურათებს კითხულობს, შემდეგ ჰკითხეთ ხელახლა.",
         "settings": "მოდელის პარამეტრებში აირჩიეთ მოდელი, რომელიც სურათებს კითხულობს, შემდეგ ჰკითხეთ ხელახლა.",
         "with": "ჰკითხეთ მოდელს {model}"
-      }
+      },
+      "choose": "აირჩიეთ სხვა მოდელი"
     },
     "voice": {
       "conversation": "საუბრის გაგრძელება",
@@ -18385,6 +18422,7 @@
       "providerMissing": "მიუწვდომელია: თქვენი მოდელის არცერთი პროვაიდერი არ გვთავაზობს მეტყველებას. დაამატეთ ერთი მოდელებში."
     },
     "imports": {
+      "tab": "იმპორტი",
       "title": "იმპორტი სხვა ასისტენტიდან",
       "intro": "შემოიტანეთ თქვენი ინსტრუქციები, მეხსიერება, საუბრები, ავტომატიზაციები, დავალებები, უნარები, ფაილები და გასაღებები სხვა ასისტენტიდან. თქვენ ხედავთ ყველაფერს, სანამ რაიმე შემოტანილი იქნება.",
       "sources": "ატვირთეთ მისი საქაღალდის zip ან tar.gz, ან ფაილი, რომელსაც ის ექსპორტს უკეთებს, ისე, როგორც არის: Bragnan თავად ხედავს, რომელი ასისტენტისგან არის ის. თქვენ მიერ შემოტანილი არქივი ინახება დაშიფრულად, სანამ თქვენ არ წაშლით: ვერაფერი დაიკარგება გზაზე.",
@@ -19364,7 +19402,8 @@
         "choose": "Resimleri okuyan bir model seçin, ardından tekrar sorun.",
         "settings": "Model ayarlarında resimleri okuyan bir model seçin, ardından tekrar sorun.",
         "with": "Şuna sor: {model}"
-      }
+      },
+      "choose": "Başka bir model seç"
     },
     "voice": {
       "conversation": "Sohbete devam et",
@@ -19376,6 +19415,7 @@
       "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin."
     },
     "imports": {
+      "tab": "İçe Aktar",
       "title": "Başka bir asistandan içe aktar",
       "intro": "Başka bir asistandan talimatlarınızı, belleğinizi, konuşmalarınızı, otomasyonlarınızı, görevlerinizi, becerilerinizi, dosyalarınızı ve anahtarlarınızı getirin. Hiçbir şey içe aktarılmadan önce her şeyi görürsünüz.",
       "sources": "Klasörünün bir zip veya tar.gz dosyasını ya da dışa aktardığı dosyayı olduğu gibi yükleyin: Bragnan hangi asistandan geldiğini kendi başına görür. İçe aktardığınız arşiv, siz silene kadar şifreli olarak saklanır: yolda hiçbir şey kaybolamaz.",
@@ -20355,7 +20395,8 @@
         "choose": "Выберите модель, которая читает изображения, и спросите снова.",
         "settings": "Выберите в настройках модели ту, которая читает изображения, и спросите снова.",
         "with": "Спросить {model}"
-      }
+      },
+      "choose": "Выбрать другую модель"
     },
     "voice": {
       "conversation": "Продолжать разговор",
@@ -20367,6 +20408,7 @@
       "providerMissing": "Недоступно: ни один из ваших поставщиков моделей не предлагает речь. Добавьте поставщика в разделе Модели."
     },
     "imports": {
+      "tab": "Импорт",
       "title": "Импорт из другого ассистента",
       "intro": "Перенесите инструкции, память, разговоры, автоматизации, задачи, навыки, файлы и ключи от другого ассистента. Вы видите всё до того, как что-либо будет импортировано.",
       "sources": "Загрузите zip или tar.gz его папки или файл, который он экспортирует, как есть: Bragnan сам определяет, от какого ассистента он получен. Импортируемый архив хранится зашифрованным, пока вы его не удалите: ничего не может потеряться по пути.",
@@ -21346,7 +21388,8 @@
         "choose": "Оберіть модель, яка читає зображення, і запитайте знову.",
         "settings": "Оберіть у налаштуваннях моделі ту, яка читає зображення, і запитайте знову.",
         "with": "Запитати {model}"
-      }
+      },
+      "choose": "Обрати іншу модель"
     },
     "voice": {
       "conversation": "Продовжувати розмову",
@@ -21358,6 +21401,7 @@
       "providerMissing": "Недоступно: жоден із ваших постачальників моделей не пропонує мовлення. Додайте його в Моделях."
     },
     "imports": {
+      "tab": "Імпорт",
       "title": "Імпорт з іншого помічника",
       "intro": "Перенесіть ваші інструкції, пам’ять, розмови, автоматизації, завдання, навички, файли та ключі з іншого помічника. Ви бачите все до того, як щось імпортується.",
       "sources": "Завантажте zip або tar.gz його папки, або файл, який він експортує, як є: Bragnan сам визначає, від якого це помічника. Імпортований архів зберігається зашифрованим, поки ви його не видалите: нічого не може загубитися по дорозі.",

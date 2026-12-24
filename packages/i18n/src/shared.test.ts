@@ -118,12 +118,13 @@ function shared() {
               web.modelChoice,
               "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip readsPictures textOnly",
             ),
-            modelTrouble: web.modelTrouble,
+            modelTrouble: { ...web.modelTrouble, choose: web.run.chooseModel },
             voice: {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
             },
             imports: {
+              tab: web.settings.tabs.import,
               ...only(
                 web.agentImports,
                 "title intro sources choose uploading reading history platforms providers status cards check undo",
