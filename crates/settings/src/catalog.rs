@@ -149,7 +149,7 @@ impl Unit {
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "request_limits" | "research" | "papers"
-            | "mobile_push" => Accept::Apply,
+            | "mobile_push" | "sandbox_programs" | "sandbox_workshops" | "sandbox_builds" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -1116,7 +1116,7 @@ mod tests {
     #[test]
     fn every_limit_of_the_sandbox_is_a_setting_that_accepts_the_same() {
         for l in bragnan_core::sandbox_limits::LIMITS {
-            let (_, f) = of_variable(l.variable).unwrap();
+            let (_, f) = of_variable(l.variable).expect("every limit has its setting");
             assert_eq!(f.name, l.key);
             assert_eq!(f.default, None, "{}: it follows the server", l.key);
             let (min, max) = match f.kind {
