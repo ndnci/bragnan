@@ -5,6 +5,7 @@
  */
 @layer theme, base, mantine, components, utilities;
 @import "tailwindcss";
+@import "@bragnan/client/fonts/inter.css" layer(base);
 @import "@mantine/core/styles.css" layer(mantine);
 @import "@mantine/dates/styles.css" layer(mantine);
 @import "@mantine/notifications/styles.css" layer(mantine);

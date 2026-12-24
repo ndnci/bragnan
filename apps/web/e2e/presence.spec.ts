@@ -1704,7 +1704,7 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await expect(manager).toHaveCount(0);
   // One more is made from the task it is for, with the name searched in the list.
   await dialog.getByRole("button", { name: /^Pay the rent/ }).click();
-  await rent.getByLabel("Labels").click();
+  await rent.getByLabel("Labels").press("ArrowDown");
   await page.getByRole("option", { name: "New label…" }).click();
   const fromTask = page.getByRole("form", { name: "New label" });
   await fromTask.getByRole("textbox", { name: "Label" }).fill("Home");
@@ -5729,6 +5729,7 @@ test("settings: sections, theme and language", async () => {
     "Security",
     "Devices",
     "People",
+    "Support",
     "Assistant",
     "Models",
     "Voice",

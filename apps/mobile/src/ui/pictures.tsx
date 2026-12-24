@@ -15,7 +15,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -26,6 +25,7 @@ import { keepPicture } from "@/native";
 import { useApp } from "@/state";
 import { Act } from "./answer/parts";
 import { useTheme } from "./theme";
+import { Text } from "@/ui/Text";
 
 const open = (url: string) => void Linking.openURL(url).catch(() => undefined);
 

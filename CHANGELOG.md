@@ -86,6 +86,12 @@ its Conventional Commits.
 - **On your phone too**: open the archive in the phone app, choose what comes and follow the steps.
 - **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
 
+### Font
+- **Inter comes with Bragnan**, on the web, in the browser extension, on the phone and on paper: the app looks the same on every
+  computer, and downloads nothing from another site. Arabic, Hindi, Armenian, Georgian, Chinese, Japanese and Korean keep the
+  device's own font.
+- **Zeros are slashed everywhere**, so that a 0 is never read as an O.
+
 ## 0.9.1 — 2026-12-23
 
 ### Requests and settings

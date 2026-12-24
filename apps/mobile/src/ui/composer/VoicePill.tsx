@@ -3,13 +3,14 @@
  * microphone measures and nothing else: no voice, no movement.
  */
 import { useEffect, useRef, useState, type ComponentRef, type RefObject } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { clock, loudness } from "@bragnan/client/waveform";
 import { useStill } from "@/presence/still";
 import type { Voice } from "@/voice";
 import { Icon } from "../icons";
 import { useTheme } from "../theme";
+import { Text } from "@/ui/Text";
 
 const BARS = 34;
 /** How often a bar joins the others. */

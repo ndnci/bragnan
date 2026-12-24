@@ -825,3 +825,10 @@ btrim
 BRGNFIL
 fkey
 CLDR
+instancer
+hmtx
+gvar
+notdef
+Subsetter
+unicodes
+HVAR

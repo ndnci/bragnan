@@ -1,10 +1,10 @@
 /** Everything that does not need a tab of its own. */
-import { Text } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslations } from "use-intl";
 import { Icon } from "@/ui/icons";
 import { Row, Screen } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
+import { Text } from "@/ui/Text";
 
 export default function More() {
   const tm = useTranslations("memory");

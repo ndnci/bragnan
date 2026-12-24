@@ -1,12 +1,13 @@
 /** Lists to choose from and dates, in a sheet at the bottom of the screen. */
 import { useState, type ReactNode } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useLocale, useTranslations } from "use-intl";
 import { addMonths, utc, weeksOf } from "@bragnan/client/calendar";
 import { fold } from "@bragnan/client/table";
 import { Button } from "./kit";
 import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
+import { Text, TextInput } from "@/ui/Text";
 
 /** From this many options, the list has its own search, as on the web. */
 export const SEARCH_FROM = 7;

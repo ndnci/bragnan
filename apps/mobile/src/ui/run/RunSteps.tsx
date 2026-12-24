@@ -11,7 +11,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ColorValue,
@@ -27,6 +26,7 @@ import { Sheet } from "../Sheet";
 import { mix, useTheme, type Theme } from "../theme";
 import { useToolName } from "../toolName";
 import { useStageWords, type PhoneStage } from "./stageWords";
+import { Text } from "@/ui/Text";
 
 const CIRCLE = 54;
 /** The widest a step is, however few there are. */

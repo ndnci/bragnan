@@ -1,5 +1,5 @@
 /** An import under way, then what it brought: its steps, what is there against what was expected, and the rest. */
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { cardsOfReport, progressOf } from "@bragnan/client/imports";
 import type { Schemas } from "@bragnan/sdk";
@@ -7,6 +7,7 @@ import { Icon } from "../icons";
 import { Button, Card, Label, Note, Title } from "../kit";
 import { mix, useTheme } from "../theme";
 import { ImportCards } from "./Cards";
+import { Text } from "@/ui/Text";
 
 type Item = Schemas["AgentImport"];
 type Part = Schemas["AgentImportPart"];

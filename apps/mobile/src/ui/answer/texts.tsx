@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useLocale, useTranslations } from "use-intl";
 import { utc, weeksOf } from "@bragnan/client/calendar";
 import { mix } from "@bragnan/client/chart";
@@ -22,6 +22,7 @@ import {
 import { MONO } from "../fonts";
 import { useTheme } from "../theme";
 import { Frame, Line, Prose, Small, Tag, toneInk } from "./parts";
+import { Text } from "@/ui/Text";
 
 const open = (url: string) => void Linking.openURL(url).catch(() => undefined);
 

@@ -1,11 +1,12 @@
 /** The person's recent requests, from the message box: one opened again shows its answer, and goes on. */
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { useRecentRequests, type Opened } from "@/board";
 import { Field, Note } from "../kit";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
+import { Text } from "@/ui/Text";
 
 export function Recent({
   open,

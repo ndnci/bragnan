@@ -3,7 +3,7 @@
  * there is and one for a new one. Each teaches where the next ones go, as saying no to a proposal does.
  */
 import { useState } from "react";
-import { Pressable, StyleSheet, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import type { Filed } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
@@ -14,6 +14,7 @@ import { Button, Note } from "./kit";
 import { PickList } from "./Pick";
 import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
+import { TextInput } from "@/ui/Text";
 
 export function TopicNote({
   runId,
