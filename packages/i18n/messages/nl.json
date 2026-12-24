@@ -1622,7 +1622,8 @@
         "files_to_delete": "Bestanden om in de prullenbak te zetten",
         "program_to_run": "Programma om uit te voeren",
         "arguments": "Argumenten",
-        "starts_in": "Start in"
+        "starts_in": "Start in",
+        "for_minutes": "Voor dit verzoek, maximaal in minuten"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -1721,6 +1722,7 @@
     },
     "live": {
       "open": "Bekijk de browser",
+      "screen": "Zien wat het van mijn scherm zag",
       "pictures": "{count, plural, one {Bekijk de afbeelding van de browser} other {Bekijk de # afbeeldingen van de browser}}"
     },
     "stopping": "Ik ben aan het stoppen…",
@@ -4302,11 +4304,13 @@
   },
   "computers": {
     "title": "Mijn computers",
+    "intro": "Laat je assistent op je eigen computer werken: bestanden openen, sorteren, programma's starten, jouw scherm bekijken om je te helpen. Je kiest wat het op de computer zelf mag doen, en niemand kan dat vanaf hier wijzigen.",
     "none": "Er is geen computer verbonden.",
     "unnamed": "Computer zonder naam",
     "connect": "Een computer verbinden",
     "nothingAllowed": "Er is nog niets toegestaan",
     "allows": "{folders, plural, =0 {Geen map} one {# map} other {# mappen}}, {programs, plural, =0 {geen programma} one {# programma} other {# programma's}}",
+    "allowsScreen": "Het mag het scherm zien",
     "limit": "Wie de controle over deze Bragnan krijgt, kan op jouw computers doen wat je daar toestaat zonder dat er om toestemming wordt gevraagd, en niets meer. Sta alleen toe wat je nodig hebt.",
     "all": "Al mijn computers",
     "gone": "Deze computer is niet meer verbonden.",
@@ -4325,6 +4329,7 @@
     "folderRead": "Alleen lezen",
     "folderWrite": "Lezen en wijzigen",
     "program": "Dit programma starten",
+    "screen": "Het scherm bekijken",
     "ask": {
       "here": "vraagt je elke keer op de computer",
       "app": "vraagt je elke keer in Bragnan",
@@ -4347,7 +4352,8 @@
       "make_folder": "Map maken",
       "move": "Verplaatsen of hernoemen",
       "delete": "In de prullenbak zetten",
-      "run": "Programma starten"
+      "run": "Programma starten",
+      "look": "Naar het scherm kijken"
     },
     "outcomes": {
       "working": "Bezig",
@@ -7125,6 +7131,14 @@
     "send": "Verzenden",
     "privacy": "Wat u typt, gaat alleen naar de pagina en wordt niet opgeslagen. Wachtwoorden blijven verborgen voor uw assistent."
   },
+  "sight": {
+    "title": "Wat je assistent van je scherm zag",
+    "seen": "{computer}, {date}",
+    "picture": "Afbeelding van het scherm van {computer}",
+    "waiting": "Wachten op de afbeelding…",
+    "gone": "Er is geen afbeelding meer: het verzoek is beëindigd, of het was te lang geleden.",
+    "privacy": "Alleen de laatste afbeelding, zoals je assistent deze ontving. Deze wordt verwijderd wanneer het verzoek eindigt."
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "Wat uw assistent bewaart van de pagina's die hij voor u opent.",
@@ -9174,6 +9188,7 @@
       "computer_files": "Bestanden op mijn computer lezen",
       "computer_change": "Bestanden op mijn computer wijzigen",
       "computer_run": "Een programma op mijn computer uitvoeren",
+      "computer_look": "Mijn computerscherm bekijken",
       "github_commit": "Commit op GitHub",
       "github_pull_request": "Open een pull-aanvraag",
       "github_read": "Lees op GitHub",
@@ -9295,6 +9310,7 @@
       "computer_files": "Lijst, zoekt en leest bestanden in de mappen die je op jouw computer hebt toegestaan.",
       "computer_change": "Schrijft, verplaatst en verwijdert bestanden in de mappen die je op jouw computer hebt toegestaan.",
       "computer_run": "Start een programma dat je op jouw computer hebt toegestaan en leest wat het antwoordt.",
+      "computer_look": "Bekijkt het scherm van je computer, wanneer je dat daar hebt toegestaan.",
       "github_commit": "Slaat wijzigingen op in bestanden op een aparte branch, nooit de main branch.",
       "github_pull_request": "Stelt de wijzigingen van een branch voor ter beoordeling.",
       "github_read": "Leest een bestand of map van een repository.",
@@ -9416,6 +9432,7 @@
       "computer_files": "Toont een map, zoekt bestanden op naam, leest een tekstbestand of kopieert een bestand naar je Bestanden om het daar te openen. Alleen in de mappen die je op die computer hebt gekozen; mappen met sleutels en wachtwoorden blijven altijd buiten bereik. Het vraagt je elke keer, op de computer of in Bragnan, tenzij je anders hebt gekozen voor die map, op de computer zelf.",
       "computer_change": "Schrijft een tekstbestand, kopieert een van je Bestanden daarheen, maakt een map, verplaatst, hernoemt of verwijdert. Alleen in de mappen waar je wijzigingen hebt toegestaan, op die computer. Wat het verwijdert, gaat naar de prullenbak van de computer. Het vraagt je elke keer, op de computer of in Bragnan, tenzij je anders hebt gekozen voor die map. Nadat het iets van buitenaf heeft gelezen, vraagt het je altijd.",
       "computer_run": "Start een van de programma's die je op die computer hebt toegestaan, met de bijbehorende argumenten, voor maximaal {$computerRunMinutes} minuten, en leest wat het antwoordt. Er is geen opdrachtregel: er kan niets anders worden gestart. Het programma draait als jij en kan alles doen wat jij ermee kunt doen. Het vraagt je elke keer, op de computer of in Bragnan, tenzij je anders hebt gekozen voor dat programma. Nadat het iets van buitenaf heeft gelezen, vraagt het je altijd.",
+      "computer_look": "Maakt een afbeelding van het scherm van je computer zoals het op dat moment is, met de namen van de vensters en de woorden van het voorste venster, om je te helpen met wat je open hebt staan. Alleen als je dat op die computer hebt toegestaan. Jouw ja, op de computer of in Bragnan, geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten. De vensters van de wachtwoordbeheerders die Bragnan kent, worden bedekt voordat de afbeelding de computer verlaat, en een vergrendeld scherm toont niets. Het model dat antwoordt, ziet de afbeelding; Bragnan verwijdert deze wanneer het verzoek eindigt.",
       "github_commit": "Schrijft en verwijdert bestanden van een repository in één commit, op een aparte branch en nooit op de main-branch. Alleen tekstbestanden, maximaal {$githubFiles} tegelijk. Jouw main-branch verandert alleen wanneer je het pull-verzoek merge.",
       "github_pull_request": "Opent een pull-verzoek in een van jouw repositories om de wijzigingen van een branch ter beoordeling voor te stellen. Het merge niet.",
       "github_read": "Leest een bestand van een van jouw repositories, of toont een map, op de door jou opgegeven branch, tag of commit.",
