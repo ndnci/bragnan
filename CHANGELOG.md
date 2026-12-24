@@ -37,6 +37,9 @@ its Conventional Commits.
   a line, or turn it off.
 - **A note about a topic that you close stays closed**, after an approval, the menu or a new visit. A request that goes on in
   the topic it was in, such as a button of an answer, says nothing any more. The phone app can close these notes too.
+- **It learns from the rest too**: the folder you choose for its files, the list, the labels and the priority of its tasks, what
+  you change in an email before you send it. When you approve the same tool each time, or never open a kind of message, it
+  asks once whether to stop. In the same place, tick what it may learn from.
 - The buttons under an answer say what they do: put it back, move it to a topic by its name, **Choose an existing
   topic…** or **Create a new topic…**. The phone app has them all too.
 

@@ -2290,15 +2290,56 @@
       "help": "Bir isteği başka bir konuya taşırsın veya Bragnan başka bir konu önerdiğinde olduğu yerde bırakırsın: bir dahaki sefere benzer bir istek doğru konuya gider.",
       "filingOff": "Şimdilik bu hiçbir şeyi değiştirmez: isteklerin asla kendi kendine taşınmamasını seçtin."
     },
+    "files": {
+      "label": "Oluşturduğu dosyalar",
+      "help": "Bragnan'ın oluşturduğu bir dosyayı başka bir klasöre koyarsınız: benzer bir dosyada aynısını yaptığınızda, Bragnan sonrakileri kendisi oraya koyar ve bunu size söyler."
+    },
+    "tasks": {
+      "label": "Oluşturduğu görevler",
+      "help": "Bragnan'ın oluşturduğu bir görevin listesini, etiketlerini veya önceliğini değiştirirsiniz: benzer bir görevde aynısını yaptığınızda, sonrakiler o şekilde oluşturulur."
+    },
+    "drafts": {
+      "label": "Yazdığı e-posta taslakları",
+      "help": "Göndermeden önce bir taslağı yeniden yazarsınız: Bragnan bunu gönderdiğiniz e-postayla karşılaştırır ve bir sonrakini yazmadan önce farkı okur. Birkaç gün boyunca o e-postayı arar, sonra vazgeçer."
+    },
+    "approvals": {
+      "label": "Her zaman onayladıklarım",
+      "help": "Her seferinde aynı eylemi onaylarsınız: Bragnan sormayı bırakmayı önerir. Sormayı kendiliğinden asla bırakmaz."
+    },
+    "notifications": {
+      "label": "Hiç açmadığım mesajlar",
+      "help": "Aynı türden mesajları açmadan kaldırırsınız: Bragnan bunları cihazlarınıza, e-postayla ve sohbetlerinize göndermeyi bırakmayı önerir. Uygulamada kalırlar ve siz evet diyene kadar hiçbir şey değişmez."
+    },
+    "proposals": {
+      "title": "Bragnan sizi bundan kurtarabilir",
+      "approval": "{count, plural, one {Son zamanlarda “{name}” eylemini {count} istekte onayladınız ve hiç reddetmediniz. Size sorulmadan izin verilsin mi?} other {Son zamanlarda “{name}” eylemini {count} istekte onayladınız ve hiç reddetmediniz. Size sorulmadan izin verilsin mi?}}",
+      "allow": "Bundan sonra izin ver",
+      "ask": "Bana sormaya devam et",
+      "allowed": "Bragnan artık bunu sormayacak. Geri almak için: {place}.",
+      "notification": "{count, plural, one {{count} “{name}” mesajını açmadan kaldırdınız. Uygulama dışına gönderilmesin mi?} other {Üst üste {count} “{name}” mesajını açmadan kaldırdınız. Uygulama dışına gönderilmesin mi?}}",
+      "stop": "Göndermeyi bırak",
+      "send": "Göndermeye devam et",
+      "stopped": "Bu mesajlar artık uygulamada kalıyor. Geri almak için: {place}."
+    },
     "learned": {
       "title": "Bragnan'ın öğrendikleri",
-      "none": "Henüz bir şey yok. Bir isteği başka bir konuya taşıdığında burada göreceksin.",
+      "none": "Henüz bir şey yok. Yukarıda listelenen bir şeyi düzelttiğinizde, burada göreceksiniz.",
       "goes": "“{title}” konusuna gider",
       "not": "“{title}” konusuna gitmez",
       "notNew": "ayrı bir konuya gitmez",
+      "top": "Dosyaların en üst düzeyine gider",
+      "list": "Liste: “{title}”",
+      "noList": "Listesiz",
+      "labels": "Etiketler: {names}",
+      "noLabels": "Etiketsiz",
+      "priority": "Öncelik: {name}",
+      "draft": "Gönderilmeden önce yeniden yazıldı",
+      "both": "İki metni karşılaştır",
+      "written": "Bragnan'ın yazdığı",
+      "sent": "Sizin gönderdiğiniz",
       "forget": "Bu düzeltmeyi unut",
       "forgetAll": "Hepsini unut",
-      "forgetAllConfirm": "{count, plural, one {Bragnan bu düzeltmeyi unutur. İsteğin konusu altında kalır.} other {Bragnan bu {count} düzeltmeyi unutur. İsteklerin konuları altında kalır.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan bu düzeltmeyi unutur. Düzelttiğiniz şey olduğu gibi kalır.} other {Bragnan bu {count} düzeltmeyi unutur. Düzelttiğiniz şey olduğu gibi kalır.}}",
       "more": "Tümünü göster ({count})"
     }
   },
@@ -10572,6 +10613,7 @@
       "files_purge": "Çöpü boşaltma",
       "files_scan": "Bir dosyanın virüs taraması",
       "github_push_drafts": "GitHub'da yanıtlar hazırlama",
+      "habits_draft": "Bir e-posta taslağını gönderilenle karşılaştırma",
       "installs_count": "Kurulum sayısı",
       "learning_reflect": "Bir istekten öğrenme",
       "learning_review": "İncelenecekleri seçme",

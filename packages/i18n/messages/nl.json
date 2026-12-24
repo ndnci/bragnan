@@ -2290,15 +2290,56 @@
       "help": "Je verplaatst een verzoek naar een ander topic, of laat het waar het is wanneer Bragnan een ander voorstelt: de volgende keer gaat een soortgelijk verzoek naar het juiste topic.",
       "filingOff": "Voor nu verandert dit niets: je hebt gekozen dat verzoeken nooit vanzelf worden verplaatst."
     },
+    "files": {
+      "label": "De bestanden die het maakt",
+      "help": "Je zet een bestand dat Bragnan heeft gemaakt in een andere map: als je hetzelfde doet met een ander bestand van die soort, zet Bragnan de volgende daar zelf neer, en zegt het je."
+    },
+    "tasks": {
+      "label": "De taken die het aanmaakt",
+      "help": "Je wijzigt de lijst, de labels of de prioriteit van een taak die Bragnan heeft aangemaakt: als je hetzelfde doet met een andere taak van die soort, worden de volgende op die manier aangemaakt."
+    },
+    "drafts": {
+      "label": "De e-mailconcepten die het schrijft",
+      "help": "Je herschrijft een concept voordat je het verzendt: Bragnan vergelijkt het met de e-mail die je hebt verzonden en leest het verschil voordat het de volgende schrijft. Het zoekt een paar dagen naar die e-mail en geeft het dan op."
+    },
+    "approvals": {
+      "label": "Wat ik altijd goedkeur",
+      "help": "Je keurt elke keer dezelfde actie goed: Bragnan stelt voor om te stoppen met vragen. Het stopt nooit uit zichzelf."
+    },
+    "notifications": {
+      "label": "De berichten die ik nooit open",
+      "help": "Je verwijdert berichten van dezelfde soort zonder ze te openen: Bragnan stelt voor ze niet meer te verzenden naar je apparaten, per e-mail en in je chats. Ze blijven in de app en er verandert niets totdat je ja zegt."
+    },
+    "proposals": {
+      "title": "Bragnan kan je dit besparen",
+      "approval": "{count, plural, one {Je hebt “{name}” de laatste tijd in {count} verzoek goedgekeurd en nooit geweigerd. Toestaan zonder het je te vragen?} other {Je hebt “{name}” de laatste tijd in {count} verzoeken goedgekeurd en nooit geweigerd. Toestaan zonder het je te vragen?}}",
+      "allow": "Voortaan toestaan",
+      "ask": "Blijf het mij vragen",
+      "allowed": "Bragnan vraagt er niet meer om. Terugdraaien: {place}.",
+      "notification": "{count, plural, one {Je hebt {count} bericht “{name}” verwijderd zonder het te openen. Ze niet meer buiten de app verzenden?} other {Je hebt {count} berichten “{name}” op rij verwijderd zonder ze te openen. Ze niet meer buiten de app verzenden?}}",
+      "stop": "Niet meer verzenden",
+      "send": "Blijven verzenden",
+      "stopped": "Deze berichten blijven nu in de app. Terugdraaien: {place}."
+    },
     "learned": {
       "title": "Wat Bragnan heeft geleerd",
-      "none": "Nog niets. Wanneer je een verzoek naar een ander topic verplaatst, zie je het hier.",
+      "none": "Nog niets. Wanneer je iets corrigeert dat hierboven staat, zie je het hier.",
       "goes": "Hoort in “{title}”",
       "not": "niet in “{title}”",
       "notNew": "niet in een apart topic",
+      "top": "Gaat naar het hoogste niveau van Bestanden",
+      "list": "Lijst: “{title}”",
+      "noList": "Zonder lijst",
+      "labels": "Labels: {names}",
+      "noLabels": "Zonder labels",
+      "priority": "Prioriteit: {name}",
+      "draft": "Herschreven voordat het werd verzonden",
+      "both": "Vergelijk de twee teksten",
+      "written": "Wat Bragnan schreef",
+      "sent": "Wat jij verzond",
       "forget": "Deze correctie vergeten",
       "forgetAll": "Alles vergeten",
-      "forgetAllConfirm": "{count, plural, one {Bragnan vergeet deze correctie. Je verzoek blijft in zijn topic.} other {Bragnan vergeet deze {count} correcties. Je verzoeken blijven in hun topics.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan vergeet deze correctie. Wat je hebt gecorrigeerd blijft zoals het is.} other {Bragnan vergeet deze {count} correcties. Wat je hebt gecorrigeerd blijft zoals het is.}}",
       "more": "Alles tonen ({count})"
     }
   },
@@ -10572,6 +10613,7 @@
       "files_purge": "De prullenbak legen",
       "files_scan": "Viruscontrole van een bestand",
       "github_push_drafts": "Antwoorden op GitHub voorbereiden",
+      "habits_draft": "Een e-mailconcept vergelijken met wat is verzonden",
       "installs_count": "Aantal installaties",
       "learning_reflect": "Leren van een verzoek",
       "learning_review": "Kiezen wat te beoordelen",

@@ -417,6 +417,10 @@ impl Process {
         })
         .register(bragnan_agent::learning::Reflect(learner.clone()))
         .register(bragnan_agent::learning::Review)
+        .register(bragnan_agent::habits::CompareDraft {
+            settings: mail_settings.clone(),
+            envelope: envelope.clone(),
+        })
         .register(bragnan_agent::teaching::writing::Write(
             bragnan_agent::teaching::writing::Teacher {
                 envelope: envelope.clone(),

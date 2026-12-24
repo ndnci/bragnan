@@ -17,6 +17,8 @@ use bragnan_mail::{Credentials, Settings, parse};
 use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 
+use crate::habits;
+
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const SEARCH: &str = "mail_search";
@@ -312,6 +314,18 @@ impl Tool for MailDraft {
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
+            let to = list_arg(&args, "to");
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let call = ctx.idempotency_key.split_once(':').map_or("", |(_, call)| call);
+            let ways = habits::before_draft(&mut tx, ctx.run_id, ctx.step_id, call, &to).await?;
+            tx.commit().await.map_err(db_err)?;
+            if let Some(content) = ways {
+                return Ok(ToolOutput {
+                    content,
+                    summary: "Looked at how you rewrite email drafts.".into(),
+                    subject: None,
+                });
+            }
             let (account, creds) = open(&ctx, &self.0, &args).await?;
             let out = Outgoing {
                 key: Some(draft_key(&ctx)),
@@ -339,6 +353,16 @@ impl Tool for MailDraft {
             let stored = s.append(&folder, "(\\Draft \\Seen)", &message.formatted()).await;
             s.logout().await;
             stored?;
+            // The draft is saved: what it may teach later is no reason to say otherwise.
+            let written = habits::Draft {
+                account_id: account.id,
+                to: &out.to,
+                subject: &out.subject,
+                body: &out.body,
+            };
+            if let Err(e) = habits::draft_written(&ctx.db, ctx.scope, ctx.run_id, written).await {
+                tracing::warn!(error = %e, run_id = %ctx.run_id, "a draft will not be compared");
+            }
             Ok(ToolOutput {
                 content: format!(
                     "Draft saved in {folder} of {} (to {}). The person can review and send it.",

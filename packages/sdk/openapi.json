@@ -12955,6 +12955,135 @@
         }
       }
     },
+    "/api/v1/habits": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "What the files, tasks and drafts they correct taught, and what is proposed to them.",
+        "operationId": "listHabits",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Habits"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Forgets all of them.",
+        "operationId": "forgetHabits",
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/habits/proposals": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Yes or no to what is proposed: a tool that stops asking, messages that stay in the app.",
+        "operationId": "answerHabitProposal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerProposal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/habits/{id}": {
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Forgets one: the file, the task or the email stays as it is.",
+        "operationId": "forgetHabit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/health": {
       "get": {
         "tags": [
@@ -30093,6 +30222,26 @@
           }
         }
       },
+      "AnswerProposal": {
+        "type": "object",
+        "required": [
+          "kind",
+          "key",
+          "accept"
+        ],
+        "properties": {
+          "accept": {
+            "type": "boolean",
+            "description": "`false`: it goes on as before, and is never proposed again."
+          },
+          "key": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HabitProposalKind"
+          }
+        }
+      },
       "AntivirusChoice": {
         "type": "object",
         "properties": {
@@ -38854,6 +39003,113 @@
           }
         }
       },
+      "Habit": {
+        "type": "object",
+        "description": "One thing learned, as its owner sees it.",
+        "required": [
+          "id",
+          "kind",
+          "field",
+          "about",
+          "created_at"
+        ],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "The name of the file, the title of the task, the subject of the email."
+          },
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What they want instead."
+          },
+          "before": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the assistant had chosen, by its name; nothing when it had chosen nothing. A priority is a\nnumber from 0 to 4."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field": {
+            "type": "string",
+            "description": "`folder`, `list`, `labels`, `priority` or `text`."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`file`, `task` or `draft`."
+          }
+        }
+      },
+      "HabitProposal": {
+        "type": "object",
+        "description": "Something the person does each time, that could be done once.",
+        "required": [
+          "kind",
+          "key",
+          "times"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The name of the tool, or the kind of message."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HabitProposalKind"
+          },
+          "times": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many times they did it."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The tool in English, for one that the apps have no name for."
+          }
+        }
+      },
+      "HabitProposalKind": {
+        "type": "string",
+        "enum": [
+          "approval",
+          "notification"
+        ]
+      },
+      "Habits": {
+        "type": "object",
+        "required": [
+          "learned",
+          "proposals"
+        ],
+        "properties": {
+          "learned": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Habit"
+            },
+            "description": "What was learned, the latest first."
+          },
+          "proposals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HabitProposal"
+            },
+            "description": "What they could decide once instead of each time."
+          }
+        }
+      },
       "HaltRequest": {
         "type": "object",
         "required": [
@@ -45428,7 +45684,12 @@
           "learning",
           "topics",
           "corrections",
-          "corrections_topics"
+          "corrections_topics",
+          "corrections_files",
+          "corrections_tasks",
+          "corrections_approvals",
+          "corrections_notifications",
+          "corrections_drafts"
         ],
         "properties": {
           "cards_hours": {
@@ -45447,6 +45708,26 @@
           "corrections": {
             "type": "boolean",
             "description": "What they correct by hand teaches their assistant; `false` turns off all the ones below."
+          },
+          "corrections_approvals": {
+            "type": "boolean",
+            "description": "What they approve each time: it is proposed to stop asking."
+          },
+          "corrections_drafts": {
+            "type": "boolean",
+            "description": "The email drafts they rewrite before sending them."
+          },
+          "corrections_files": {
+            "type": "boolean",
+            "description": "The files the assistant made that they put in another folder."
+          },
+          "corrections_notifications": {
+            "type": "boolean",
+            "description": "The messages they remove without opening them: it is proposed to stop sending them."
+          },
+          "corrections_tasks": {
+            "type": "boolean",
+            "description": "The tasks it created that they change."
           },
           "corrections_topics": {
             "type": "boolean",
@@ -53327,6 +53608,36 @@
             ]
           },
           "corrections": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "corrections_approvals": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "corrections_drafts": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "corrections_files": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "corrections_notifications": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "corrections_tasks": {
             "type": [
               "boolean",
               "null"

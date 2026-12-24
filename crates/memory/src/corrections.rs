@@ -248,7 +248,7 @@ pub(crate) async fn near(
 }
 
 /// The share of their words two texts have in common.
-fn shared(a: &[String], b: &[String]) -> f32 {
+pub fn shared(a: &[String], b: &[String]) -> f32 {
     let (a, b): (HashSet<_>, HashSet<_>) = (a.iter().collect(), b.iter().collect());
     let all = a.union(&b).count();
     if all == 0 {

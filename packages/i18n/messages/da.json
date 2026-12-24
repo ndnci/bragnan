@@ -2290,15 +2290,56 @@
       "help": "Du flytter en anmodning til et andet emne, eller lader den blive, hvor den er, når Bragnan foreslår et andet: næste gang går en lignende anmodning til det rigtige emne.",
       "filingOff": "Indtil videre ændrer dette intet: du valgte, at anmodninger aldrig flyttes af sig selv."
     },
+    "files": {
+      "label": "De filer, den opretter",
+      "help": "Du lægger en fil, som Bragnan har oprettet, i en anden mappe: når du gør det samme med en anden fil af samme type, placerer Bragnan de næste der selv og siger det."
+    },
+    "tasks": {
+      "label": "De opgaver, den opretter",
+      "help": "Du ændrer listen, etiketterne eller prioriteten for en opgave, som Bragnan har oprettet: når du gør det samme med en anden opgave af samme type, oprettes de næste på den måde."
+    },
+    "drafts": {
+      "label": "De e-mail-kladder, den skriver",
+      "help": "Du omskriver en kladde, før du sender den: Bragnan sammenligner den med den e-mail, du sendte, og læser forskellen, før den skriver den næste. Den leder efter den e-mail i et par dage, og giver så op."
+    },
+    "approvals": {
+      "label": "Det, jeg altid godkender",
+      "help": "Du godkender den samme handling hver gang: Bragnan foreslår at holde op med at spørge. Den stopper aldrig af sig selv."
+    },
+    "notifications": {
+      "label": "De beskeder, jeg aldrig åbner",
+      "help": "Du fjerner beskeder af samme type uden at åbne dem: Bragnan foreslår at stoppe med at sende dem til dine enheder, via e-mail og i dine chats. De bliver i appen, og intet ændrer sig, før du siger ja."
+    },
+    "proposals": {
+      "title": "Bragnan kan spare dig for det her",
+      "approval": "{count, plural, one {Du har for nylig godkendt “{name}” i {count} anmodning og aldrig afvist det. Tillade det uden at spørge dig?} other {Du har for nylig godkendt “{name}” i {count} anmodninger og aldrig afvist det. Tillade det uden at spørge dig?}}",
+      "allow": "Tillad det fra nu af",
+      "ask": "Bliv ved med at spørge mig",
+      "allowed": "Bragnan spørger ikke om det mere. Fortryd det her: {place}.",
+      "notification": "{count, plural, one {Du fjernede {count} besked “{name}” uden at åbne den. Stop med at sende dem uden for appen?} other {Du fjernede {count} beskeder “{name}” i træk uden at åbne dem. Stop med at sende dem uden for appen?}}",
+      "stop": "Stop med at sende dem",
+      "send": "Bliv ved med at sende dem",
+      "stopped": "Disse beskeder bliver nu i appen. Fortryd det her: {place}."
+    },
     "learned": {
       "title": "Hvad Bragnan har lært",
-      "none": "Intet endnu. Når du flytter en anmodning til et andet emne, vil du se det her.",
+      "none": "Intet endnu. Når du retter noget, der er anført ovenfor, vil du se det her.",
       "goes": "Går til “{title}”",
       "not": "ikke til “{title}”",
       "notNew": "ikke til et separat emne",
+      "top": "Går til øverste niveau i Filer",
+      "list": "Liste: “{title}”",
+      "noList": "Uden en liste",
+      "labels": "Etiketter: {names}",
+      "noLabels": "Uden etiketter",
+      "priority": "Prioritet: {name}",
+      "draft": "Omskrevet, før den blev sendt",
+      "both": "Sammenlign de to tekster",
+      "written": "Det, Bragnan skrev",
+      "sent": "Det, du sendte",
       "forget": "Glem denne rettelse",
       "forgetAll": "Glem alt",
-      "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne rettelse. Din anmodning forbliver under sit emne.} other {Bragnan glemmer disse {count} rettelser. Dine anmodninger forbliver under deres emner.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne rettelse. Det, du rettede, forbliver, som det er.} other {Bragnan glemmer disse {count} rettelser. Det, du rettede, forbliver, som det er.}}",
       "more": "Vis alle {count}"
     }
   },
@@ -10572,6 +10613,7 @@
       "files_purge": "Tømning af papirkurven",
       "files_scan": "Viruskontrol af en fil",
       "github_push_drafts": "Forberedelse af svar på GitHub",
+      "habits_draft": "Sammenligning af en e-mail-kladde med det, der blev sendt",
       "installs_count": "Antal installationer",
       "learning_reflect": "Læring fra en anmodning",
       "learning_review": "Valg af, hvad der skal gennemgås",

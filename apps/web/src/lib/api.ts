@@ -4177,6 +4177,41 @@ export function useForgetCorrections() {
   });
 }
 
+/** What the files, tasks and drafts they correct taught, and what is proposed to them once (ADR-0134). */
+export type Habit = Schemas["Habit"];
+export type HabitProposal = Schemas["HabitProposal"];
+const habitKeys = ["habits"] as const;
+export function useHabits(enabled = true) {
+  return useQuery({
+    queryKey: habitKeys,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/habits")),
+  });
+}
+
+/** Forgets one of them, or all of them with `null`. */
+export function useForgetHabits() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string | null) => {
+      if (id) await unwrap(api.DELETE("/api/v1/habits/{id}", { params: { path: { id } } }));
+      else await unwrap(api.DELETE("/api/v1/habits"));
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: habitKeys }),
+  });
+}
+
+/** Yes or no to a proposal: no is for good. */
+export function useAnswerProposal() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ kind, key, accept }: Pick<HabitProposal, "kind" | "key"> & { accept: boolean }) =>
+      unwrap(api.POST("/api/v1/habits/proposals", { body: { kind, key, accept } })),
+    // What it changed shows in Permissions or in Notifications.
+    onSettled: () => qc.invalidateQueries(),
+  });
+}
+
 export function useSkillLearning() {
   return useQuery({
     queryKey: [...skillsKey, "learning"],

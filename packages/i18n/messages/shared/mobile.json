@@ -176,6 +176,95 @@
       "approvals": "{count, plural, one {An action is waiting for your answer.} other {# actions are waiting for your answer.}}"
     },
     "hologram": "What Bragnan is doing: {action}",
+    "habits": {
+      "title": "Bragnan can spare you this",
+      "approval": "{count, plural, one {You approved “{name}” in {count} request lately, and never refused it. Allow it without being asked?} other {You approved “{name}” in {count} requests lately, and never refused it. Allow it without being asked?}}",
+      "allow": "Allow it from now on",
+      "ask": "Keep asking me",
+      "allowed": "Bragnan will not ask for it any more. To take it back: {place}.",
+      "notification": "{count, plural, one {You removed {count} message “{name}” without opening it. Stop sending them outside of the app?} other {You removed {count} messages “{name}” in a row without opening them. Stop sending them outside of the app?}}",
+      "stop": "Stop sending them",
+      "send": "Keep sending them",
+      "stopped": "These messages now stay in the app. To take it back: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Reminder",
+          "assigned": "Assigned to you"
+        },
+        "person": {
+          "birthday": "Birthday",
+          "birthday_soon": "Birthday soon"
+        },
+        "system": {
+          "test": "Test"
+        },
+        "automation": {
+          "notice": "Automation",
+          "failed": "Automation failed",
+          "budget": "Automation budget reached",
+          "approval": "Program to approve",
+          "wake_limit": "Automation: wake limit reached",
+          "result": "Automation result",
+          "paused": "Automation paused"
+        },
+        "file": {
+          "quarantined": "File quarantined"
+        },
+        "approval": {
+          "requested": "Approval needed",
+          "api": "Connection to approve"
+        },
+        "reminder": {
+          "due": "Reminder"
+        },
+        "github": {
+          "review_requested": "Review requested",
+          "assigned": "Assigned on GitHub",
+          "mentioned": "Mentioned on GitHub",
+          "installation_removed": "GitHub access removed"
+        },
+        "instance": {
+          "strain": "The server suffers",
+          "sandbox_off": "The code sandbox is off",
+          "update": "Update of Bragnan",
+          "slow_request": "Slow request",
+          "feature_request": "Feature asked for",
+          "feature_settled": "Your request for a feature",
+          "domain_failing": "Problem with a domain",
+          "setting_request": "Setting asked for",
+          "setting_settled": "Your request for a setting"
+        },
+        "apps": {
+          "request": "App or skill asked for",
+          "request_settled": "Your request for an app or a skill",
+          "publication_settled": "Decision of the catalog"
+        },
+        "app": {
+          "notification": "Message from an app"
+        },
+        "registry": {
+          "submission": "App to review",
+          "decision": "Decision on your app"
+        },
+        "skill": {
+          "learned": "Skill learned"
+        },
+        "run": {
+          "limit": "Request at a limit",
+          "stopped_by_admin": "Request stopped by an administrator"
+        },
+        "training": {
+          "finished": "Learning finished"
+        },
+        "subject": {
+          "digest": "Daily summary"
+        }
+      },
+      "places": {
+        "permissions": "Permissions",
+        "notifications": "Notifications"
+      }
+    },
     "steered": "Instruction added. Bragnan will take it into account.",
     "demo": {
       "notice": "Fictional data. What you change is gone when you leave.",
@@ -554,6 +643,95 @@
       "approvals": "{count, plural, one {Une action attend votre réponse.} other {# actions attendent votre réponse.}}"
     },
     "hologram": "Ce que fait Bragnan : {action}",
+    "habits": {
+      "title": "Bragnan peut vous épargner cela",
+      "approval": "{count, plural, one {Vous avez approuvé « {name} » dans {count} demande récemment, sans jamais refuser. L’autoriser sans vous demander ?} other {Vous avez approuvé « {name} » dans {count} demandes récemment, sans jamais refuser. L’autoriser sans vous demander ?}}",
+      "allow": "Autoriser désormais",
+      "ask": "Continuer à me demander",
+      "allowed": "Bragnan ne vous le demandera plus. Pour revenir en arrière : {place}.",
+      "notification": "{count, plural, one {Vous avez supprimé {count} message « {name} » sans l’ouvrir. Arrêter de les envoyer en dehors de l’application ?} other {Vous avez supprimé {count} messages « {name} » d’affilée sans les ouvrir. Arrêter de les envoyer en dehors de l’application ?}}",
+      "stop": "Arrêter de les envoyer",
+      "send": "Continuer à les envoyer",
+      "stopped": "Ces messages restent désormais dans l’application. Pour revenir en arrière : {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Rappel",
+          "assigned": "Assignée à vous"
+        },
+        "person": {
+          "birthday": "Anniversaire",
+          "birthday_soon": "Anniversaire bientôt"
+        },
+        "system": {
+          "test": "Test"
+        },
+        "automation": {
+          "notice": "Automatisation",
+          "failed": "Échec d'une automatisation",
+          "budget": "Budget d'automatisation atteint",
+          "approval": "Programme à approuver",
+          "wake_limit": "Automatisation : limite de réveils atteinte",
+          "result": "Résultat d'automatisation",
+          "paused": "Automatisation en pause"
+        },
+        "file": {
+          "quarantined": "Fichier en quarantaine"
+        },
+        "approval": {
+          "requested": "Accord nécessaire",
+          "api": "Connexion à approuver"
+        },
+        "reminder": {
+          "due": "Rappel"
+        },
+        "github": {
+          "review_requested": "Revue demandée",
+          "assigned": "Assigné sur GitHub",
+          "mentioned": "Mentionné sur GitHub",
+          "installation_removed": "Accès GitHub retiré"
+        },
+        "instance": {
+          "strain": "Le serveur souffre",
+          "sandbox_off": "Le bac à sable de code est désactivé",
+          "update": "Mise à jour de Bragnan",
+          "slow_request": "Requête lente",
+          "feature_request": "Fonctionnalité demandée",
+          "feature_settled": "Votre demande de fonctionnalité",
+          "domain_failing": "Problème avec un domaine",
+          "setting_request": "Réglage demandé",
+          "setting_settled": "Votre demande de réglage"
+        },
+        "apps": {
+          "request": "Application ou skill demandé",
+          "request_settled": "Votre demande d’application ou de skill",
+          "publication_settled": "Décision du catalogue"
+        },
+        "app": {
+          "notification": "Message d’une application"
+        },
+        "registry": {
+          "submission": "Application à examiner",
+          "decision": "Décision sur votre application"
+        },
+        "skill": {
+          "learned": "Skill appris"
+        },
+        "run": {
+          "limit": "Requête à une limite",
+          "stopped_by_admin": "Requête arrêtée par un administrateur"
+        },
+        "training": {
+          "finished": "Apprentissage terminé"
+        },
+        "subject": {
+          "digest": "Résumé quotidien"
+        }
+      },
+      "places": {
+        "permissions": "Permissions",
+        "notifications": "Notifications"
+      }
+    },
     "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
     "demo": {
       "notice": "Données fictives. Vos changements disparaissent quand vous partez.",
@@ -932,6 +1110,95 @@
       "approvals": "{count, plural, one {Una acción espera tu respuesta.} other {# acciones esperan tu respuesta.}}"
     },
     "hologram": "Lo que Bragnan está haciendo: {action}",
+    "habits": {
+      "title": "Bragnan puede ahorrarte esto",
+      "approval": "{count, plural, one {Has aprobado “{name}” en {count} solicitud últimamente, y nunca la has rechazado. ¿Permitirla sin que te pregunten?} other {Has aprobado “{name}” en {count} solicitudes últimamente, y nunca la has rechazado. ¿Permitirla sin que te pregunten?}}",
+      "allow": "Permitirlo de ahora en adelante",
+      "ask": "Seguir preguntándome",
+      "allowed": "Bragnan ya no lo preguntará más. Para deshacerlo: {place}.",
+      "notification": "{count, plural, one {Has eliminado {count} mensaje “{name}” sin abrirlo. ¿Dejar de enviarlos fuera de la aplicación?} other {Has eliminado {count} mensajes “{name}” seguidos sin abrirlos. ¿Dejar de enviarlos fuera de la aplicación?}}",
+      "stop": "Dejar de enviarlos",
+      "send": "Seguir enviándolos",
+      "stopped": "Estos mensajes ahora se quedan en la aplicación. Para deshacerlo: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Recordatorio",
+          "assigned": "Asignada a ti"
+        },
+        "person": {
+          "birthday": "Cumpleaños",
+          "birthday_soon": "Cumpleaños pronto"
+        },
+        "system": {
+          "test": "Prueba"
+        },
+        "automation": {
+          "notice": "Automatización",
+          "failed": "Falló una automatización",
+          "budget": "Presupuesto de automatización alcanzado",
+          "approval": "Programa por aprobar",
+          "wake_limit": "Automatización: límite de despertares alcanzado",
+          "result": "Resultado de la automatización",
+          "paused": "Automatización pausada"
+        },
+        "file": {
+          "quarantined": "Archivo en cuarentena"
+        },
+        "approval": {
+          "requested": "Aprobación necesaria",
+          "api": "Conexión para aprobar"
+        },
+        "reminder": {
+          "due": "Recordatorio"
+        },
+        "github": {
+          "review_requested": "Revisión solicitada",
+          "assigned": "Asignado en GitHub",
+          "mentioned": "Mencionado en GitHub",
+          "installation_removed": "Acceso a GitHub retirado"
+        },
+        "instance": {
+          "strain": "El servidor sufre",
+          "sandbox_off": "El sandbox de código está apagado",
+          "update": "Actualización de Bragnan",
+          "slow_request": "Solicitud lenta",
+          "feature_request": "Función solicitada",
+          "feature_settled": "Tu solicitud de una función",
+          "domain_failing": "Problema con un dominio",
+          "setting_request": "Configuración solicitada",
+          "setting_settled": "Tu solicitud de configuración"
+        },
+        "apps": {
+          "request": "Aplicación o skill solicitada",
+          "request_settled": "Tu solicitud de una aplicación o una skill",
+          "publication_settled": "Decisión del catálogo"
+        },
+        "app": {
+          "notification": "Mensaje de una aplicación"
+        },
+        "registry": {
+          "submission": "Aplicación para revisar",
+          "decision": "Decisión sobre tu aplicación"
+        },
+        "skill": {
+          "learned": "Skill aprendida"
+        },
+        "run": {
+          "limit": "Solicitud en un límite",
+          "stopped_by_admin": "Solicitud detenida por un administrador"
+        },
+        "training": {
+          "finished": "Aprendizaje finalizado"
+        },
+        "subject": {
+          "digest": "Resumen diario"
+        }
+      },
+      "places": {
+        "permissions": "Permisos",
+        "notifications": "Notificaciones"
+      }
+    },
     "steered": "Instrucción añadida. Bragnan la tendrá en cuenta.",
     "demo": {
       "notice": "Datos ficticios. Lo que cambies desaparece al salir.",
@@ -1310,6 +1577,95 @@
       "approvals": "{count, plural, one {Un’azione attende la tua risposta.} other {# azioni attendono la tua risposta.}}"
     },
     "hologram": "Cosa sta facendo Bragnan: {action}",
+    "habits": {
+      "title": "Bragnan può risparmiarti questo",
+      "approval": "{count, plural, one {Hai approvato “{name}” in {count} richiesta ultimamente e non l'hai mai rifiutata. Consentirla senza chiedertelo?} other {Hai approvato “{name}” in {count} richieste ultimamente e non l'hai mai rifiutata. Consentirla senza chiedertelo?}}",
+      "allow": "Consenti d'ora in poi",
+      "ask": "Continua a chiedermelo",
+      "allowed": "Bragnan non lo chiederà più. Per annullare: {place}.",
+      "notification": "{count, plural, one {Hai rimosso {count} messaggio “{name}” senza aprirlo. Smettere di inviarli fuori dall'app?} other {Hai rimosso {count} messaggi “{name}” di fila senza aprirli. Smettere di inviarli fuori dall'app?}}",
+      "stop": "Smetti di inviarli",
+      "send": "Continua a inviarli",
+      "stopped": "Questi messaggi ora rimangono nell'app. Per annullare: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Promemoria",
+          "assigned": "Assegnata a te"
+        },
+        "person": {
+          "birthday": "Compleanno",
+          "birthday_soon": "Compleanno in arrivo"
+        },
+        "system": {
+          "test": "Prova"
+        },
+        "automation": {
+          "notice": "Automazione",
+          "failed": "Automazione non riuscita",
+          "budget": "Budget dell'automazione raggiunto",
+          "approval": "Programma da approvare",
+          "wake_limit": "Automazione: limite di risvegli raggiunto",
+          "result": "Risultato dell'automazione",
+          "paused": "Automazione in pausa"
+        },
+        "file": {
+          "quarantined": "File in quarantena"
+        },
+        "approval": {
+          "requested": "Approvazione richiesta",
+          "api": "Connessione da approvare"
+        },
+        "reminder": {
+          "due": "Promemoria"
+        },
+        "github": {
+          "review_requested": "Revisione richiesta",
+          "assigned": "Assegnato su GitHub",
+          "mentioned": "Menzionato su GitHub",
+          "installation_removed": "Accesso a GitHub rimosso"
+        },
+        "instance": {
+          "strain": "Il server è sotto stress",
+          "sandbox_off": "Il sandbox del codice è disattivato",
+          "update": "Aggiornamento di Bragnan",
+          "slow_request": "Richiesta lenta",
+          "feature_request": "Funzionalità richiesta",
+          "feature_settled": "La tua richiesta di funzionalità",
+          "domain_failing": "Problema con un dominio",
+          "setting_request": "Richiesta di impostazione",
+          "setting_settled": "La tua richiesta per un'impostazione"
+        },
+        "apps": {
+          "request": "App o skill richiesta",
+          "request_settled": "La tua richiesta di un'app o una skill",
+          "publication_settled": "Decisione del catalogo"
+        },
+        "app": {
+          "notification": "Messaggio da un'app"
+        },
+        "registry": {
+          "submission": "App da revisionare",
+          "decision": "Decisione sulla tua app"
+        },
+        "skill": {
+          "learned": "Skill appresa"
+        },
+        "run": {
+          "limit": "Richiesta al limite",
+          "stopped_by_admin": "Richiesta interrotta da un amministratore"
+        },
+        "training": {
+          "finished": "Apprendimento completato"
+        },
+        "subject": {
+          "digest": "Riepilogo giornaliero"
+        }
+      },
+      "places": {
+        "permissions": "Permessi",
+        "notifications": "Notifiche"
+      }
+    },
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
     "demo": {
       "notice": "Dati fittizi. Le modifiche spariscono quando esci.",
@@ -1688,6 +2044,95 @@
       "approvals": "{count, plural, one {Eine Aktion wartet auf deine Antwort.} other {# Aktionen warten auf deine Antwort.}}"
     },
     "hologram": "Was Bragnan tut: {action}",
+    "habits": {
+      "title": "Bragnan kann dir das ersparen",
+      "approval": "{count, plural, one {Du hast „{name}“ in letzter Zeit in {count} Anfrage freigegeben und nie abgelehnt. Ohne Nachfrage erlauben?} other {Du hast „{name}“ in letzter Zeit in {count} Anfragen freigegeben und nie abgelehnt. Ohne Nachfrage erlauben?}}",
+      "allow": "Ab jetzt erlauben",
+      "ask": "Weiter nachfragen",
+      "allowed": "Bragnan fragt nicht mehr danach. Rückgängig machen: {place}.",
+      "notification": "{count, plural, one {Du hast {count} Nachricht „{name}“ entfernt, ohne sie zu öffnen. Sie nicht mehr außerhalb der App senden?} other {Du hast {count} Nachrichten „{name}“ hintereinander entfernt, ohne sie zu öffnen. Sie nicht mehr außerhalb der App senden?}}",
+      "stop": "Nicht mehr senden",
+      "send": "Weiter senden",
+      "stopped": "Diese Nachrichten bleiben jetzt in der App. Rückgängig machen: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Erinnerung",
+          "assigned": "Dir zugewiesen"
+        },
+        "person": {
+          "birthday": "Geburtstag",
+          "birthday_soon": "Geburtstag bald"
+        },
+        "system": {
+          "test": "Test"
+        },
+        "automation": {
+          "notice": "Automation",
+          "failed": "Automation fehlgeschlagen",
+          "budget": "Automationsbudget erreicht",
+          "approval": "Programm zur Freigabe",
+          "wake_limit": "Automation: Weck-Limit erreicht",
+          "result": "Ergebnis der Automatisierung",
+          "paused": "Automatisierung pausiert"
+        },
+        "file": {
+          "quarantined": "Datei in Quarantäne"
+        },
+        "approval": {
+          "requested": "Zustimmung nötig",
+          "api": "Zu genehmigende Verbindung"
+        },
+        "reminder": {
+          "due": "Erinnerung"
+        },
+        "github": {
+          "review_requested": "Review angefragt",
+          "assigned": "Auf GitHub zugewiesen",
+          "mentioned": "Auf GitHub erwähnt",
+          "installation_removed": "GitHub-Zugriff entfernt"
+        },
+        "instance": {
+          "strain": "Der Server leidet",
+          "sandbox_off": "Die Code-Sandbox ist ausgeschaltet",
+          "update": "Update von Bragnan",
+          "slow_request": "Langsame Anfrage",
+          "feature_request": "Gewünschte Funktion",
+          "feature_settled": "Deine Anfrage für eine Funktion",
+          "domain_failing": "Problem mit einer Domain",
+          "setting_request": "Einstellung angefragt",
+          "setting_settled": "Deine Anfrage für eine Einstellung"
+        },
+        "apps": {
+          "request": "Gewünschte App oder Skill",
+          "request_settled": "Deine Anfrage für eine App oder Skill",
+          "publication_settled": "Entscheidung des Katalogs"
+        },
+        "app": {
+          "notification": "Nachricht von einer App"
+        },
+        "registry": {
+          "submission": "Zu prüfende App",
+          "decision": "Entscheidung über deine App"
+        },
+        "skill": {
+          "learned": "Skill erlernt"
+        },
+        "run": {
+          "limit": "Anfrage an einer Grenze",
+          "stopped_by_admin": "Anfrage von einem Administrator gestoppt"
+        },
+        "training": {
+          "finished": "Lernen abgeschlossen"
+        },
+        "subject": {
+          "digest": "Tägliche Zusammenfassung"
+        }
+      },
+      "places": {
+        "permissions": "Berechtigungen",
+        "notifications": "Benachrichtigungen"
+      }
+    },
     "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
     "demo": {
       "notice": "Fiktive Daten. Änderungen gehen verloren, wenn du die Seite verlässt.",
@@ -2066,6 +2511,95 @@
       "approvals": "{count, plural, one {Er wacht een actie op je antwoord.} other {# acties wachten op je antwoord.}}"
     },
     "hologram": "Wat Bragnan doet: {action}",
+    "habits": {
+      "title": "Bragnan kan je dit besparen",
+      "approval": "{count, plural, one {Je hebt “{name}” de laatste tijd in {count} verzoek goedgekeurd en nooit geweigerd. Toestaan zonder het je te vragen?} other {Je hebt “{name}” de laatste tijd in {count} verzoeken goedgekeurd en nooit geweigerd. Toestaan zonder het je te vragen?}}",
+      "allow": "Voortaan toestaan",
+      "ask": "Blijf het mij vragen",
+      "allowed": "Bragnan vraagt er niet meer om. Terugdraaien: {place}.",
+      "notification": "{count, plural, one {Je hebt {count} bericht “{name}” verwijderd zonder het te openen. Ze niet meer buiten de app verzenden?} other {Je hebt {count} berichten “{name}” op rij verwijderd zonder ze te openen. Ze niet meer buiten de app verzenden?}}",
+      "stop": "Niet meer verzenden",
+      "send": "Blijven verzenden",
+      "stopped": "Deze berichten blijven nu in de app. Terugdraaien: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Herinnering",
+          "assigned": "Aan u toegewezen"
+        },
+        "person": {
+          "birthday": "Verjaardag",
+          "birthday_soon": "Binnenkort jarig"
+        },
+        "system": {
+          "test": "Test"
+        },
+        "automation": {
+          "notice": "Automatisering",
+          "failed": "Automatisering mislukt",
+          "budget": "Budget automatisering bereikt",
+          "approval": "Programma ter goedkeuring",
+          "wake_limit": "Automatisering: weklimiet bereikt",
+          "result": "Resultaat automatisering",
+          "paused": "Automatisering gepauzeerd"
+        },
+        "file": {
+          "quarantined": "Bestand in quarantaine"
+        },
+        "approval": {
+          "requested": "Goedkeuring vereist",
+          "api": "Goed te keuren verbinding"
+        },
+        "reminder": {
+          "due": "Herinnering"
+        },
+        "github": {
+          "review_requested": "Beoordeling aangevraagd",
+          "assigned": "Toegewezen op GitHub",
+          "mentioned": "Vermeld op GitHub",
+          "installation_removed": "GitHub-toegang verwijderd"
+        },
+        "instance": {
+          "strain": "De server heeft het zwaar",
+          "sandbox_off": "De code sandbox is uitgeschakeld",
+          "update": "Update van Bragnan",
+          "slow_request": "Langzame aanvraag",
+          "feature_request": "Gevraagde functie",
+          "feature_settled": "Jouw functieaanvraag",
+          "domain_failing": "Probleem met een domein",
+          "setting_request": "Instelling gevraagd",
+          "setting_settled": "Jouw verzoek voor een instelling"
+        },
+        "apps": {
+          "request": "Gevraagde app of vaardigheid",
+          "request_settled": "Jouw aanvraag voor een app of vaardigheid",
+          "publication_settled": "Beslissing van de catalogus"
+        },
+        "app": {
+          "notification": "Bericht van een app"
+        },
+        "registry": {
+          "submission": "App ter beoordeling",
+          "decision": "Beslissing over jouw app"
+        },
+        "skill": {
+          "learned": "Vaardigheid geleerd"
+        },
+        "run": {
+          "limit": "Aanvraag op een limiet",
+          "stopped_by_admin": "Aanvraag gestopt door een beheerder"
+        },
+        "training": {
+          "finished": "Leren voltooid"
+        },
+        "subject": {
+          "digest": "Dagelijkse samenvatting"
+        }
+      },
+      "places": {
+        "permissions": "Machtigingen",
+        "notifications": "Meldingen"
+      }
+    },
     "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
     "demo": {
       "notice": "Fictieve gegevens. Wat je wijzigt, is verdwenen wanneer je weggaat.",
@@ -2444,6 +2978,95 @@
       "approvals": "{count, plural, one {Uma ação está a aguardar a sua resposta.} other {# ações estão a aguardar a sua resposta.}}"
     },
     "hologram": "O que Bragnan está a fazer: {action}",
+    "habits": {
+      "title": "O Bragnan pode poupar-lhe isto",
+      "approval": "{count, plural, one {Aprovou “{name}” em {count} solicitação recentemente e nunca a recusou. Permitir sem lhe perguntar?} other {Aprovou “{name}” em {count} solicitações recentemente e nunca a recusou. Permitir sem lhe perguntar?}}",
+      "allow": "Permitir a partir de agora",
+      "ask": "Continuar a perguntar-me",
+      "allowed": "O Bragnan deixa de perguntar. Para desfazer: {place}.",
+      "notification": "{count, plural, one {Removeu {count} mensagem “{name}” sem a abrir. Deixar de as enviar para fora da aplicação?} other {Removeu {count} mensagens “{name}” seguidas sem as abrir. Deixar de as enviar para fora da aplicação?}}",
+      "stop": "Deixar de as enviar",
+      "send": "Continuar a enviá-las",
+      "stopped": "Estas mensagens ficam agora na aplicação. Para desfazer: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Lembrete",
+          "assigned": "Atribuída a si"
+        },
+        "person": {
+          "birthday": "Aniversário",
+          "birthday_soon": "Aniversário em breve"
+        },
+        "system": {
+          "test": "Teste"
+        },
+        "automation": {
+          "notice": "Automação",
+          "failed": "Falha na automação",
+          "budget": "Orçamento da automação atingido",
+          "approval": "Programa para aprovar",
+          "wake_limit": "Automação: limite de ativação atingido",
+          "result": "Resultado da automação",
+          "paused": "Automação pausada"
+        },
+        "file": {
+          "quarantined": "Ficheiro em quarentena"
+        },
+        "approval": {
+          "requested": "Aprovação necessária",
+          "api": "Conexão a aprovar"
+        },
+        "reminder": {
+          "due": "Lembrete"
+        },
+        "github": {
+          "review_requested": "Revisão solicitada",
+          "assigned": "Atribuído no GitHub",
+          "mentioned": "Mencionado no GitHub",
+          "installation_removed": "Acesso ao GitHub removido"
+        },
+        "instance": {
+          "strain": "O servidor está sobrecarregado",
+          "sandbox_off": "A sandbox de código está desligada",
+          "update": "Atualização do Bragnan",
+          "slow_request": "Solicitação lenta",
+          "feature_request": "Funcionalidade solicitada",
+          "feature_settled": "A sua solicitação de funcionalidade",
+          "domain_failing": "Problema com um domínio",
+          "setting_request": "Configuração solicitada",
+          "setting_settled": "A sua solicitação de configuração"
+        },
+        "apps": {
+          "request": "Aplicação ou competência solicitada",
+          "request_settled": "A sua solicitação de uma aplicação ou competência",
+          "publication_settled": "Decisão do catálogo"
+        },
+        "app": {
+          "notification": "Mensagem de uma aplicação"
+        },
+        "registry": {
+          "submission": "Aplicação para rever",
+          "decision": "Decisão sobre a sua aplicação"
+        },
+        "skill": {
+          "learned": "Competência aprendida"
+        },
+        "run": {
+          "limit": "Solicitação no limite",
+          "stopped_by_admin": "Solicitação interrompida por um administrador"
+        },
+        "training": {
+          "finished": "Aprendizagem concluída"
+        },
+        "subject": {
+          "digest": "Resumo diário"
+        }
+      },
+      "places": {
+        "permissions": "Permissões",
+        "notifications": "Notificações"
+      }
+    },
     "steered": "Instrução adicionada. O Bragnan terá em conta.",
     "demo": {
       "notice": "Dados fictícios. O que o utilizador altera desaparece quando sai.",
@@ -2822,6 +3445,95 @@
       "approvals": "{count, plural, one {En åtgärd väntar på ditt svar.} other {# åtgärder väntar på ditt svar.}}"
     },
     "hologram": "Vad Bragnan gör: {action}",
+    "habits": {
+      "title": "Bragnan kan bespara dig detta",
+      "approval": "{count, plural, one {Du har godkänt “{name}” i {count} begäran på sistone och aldrig avvisat den. Tillåta utan att fråga dig?} other {Du har godkänt “{name}” i {count} begäranden på sistone och aldrig avvisat den. Tillåta utan att fråga dig?}}",
+      "allow": "Tillåt det från och med nu",
+      "ask": "Fortsätt fråga mig",
+      "allowed": "Bragnan frågar inte om det längre. För att ångra: {place}.",
+      "notification": "{count, plural, one {Du tog bort {count} meddelande “{name}” utan att öppna det. Sluta skicka dem utanför appen?} other {Du tog bort {count} meddelanden “{name}” i rad utan att öppna dem. Sluta skicka dem utanför appen?}}",
+      "stop": "Sluta skicka dem",
+      "send": "Fortsätt skicka dem",
+      "stopped": "Dessa meddelanden stannar nu i appen. För att ångra: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Påminnelse",
+          "assigned": "Tilldelad dig"
+        },
+        "person": {
+          "birthday": "Födelsedag",
+          "birthday_soon": "Födelsedag snart"
+        },
+        "system": {
+          "test": "Test"
+        },
+        "automation": {
+          "notice": "Automatisering",
+          "failed": "Automatisering misslyckades",
+          "budget": "Automatiseringsbudget nådd",
+          "approval": "Program att godkänna",
+          "wake_limit": "Automatisering: väckningsgräns nådd",
+          "result": "Automatiseringsresultat",
+          "paused": "Automatisering pausad"
+        },
+        "file": {
+          "quarantined": "Fil i karantän"
+        },
+        "approval": {
+          "requested": "Godkännande behövs",
+          "api": "Anslutning att godkänna"
+        },
+        "reminder": {
+          "due": "Påminnelse"
+        },
+        "github": {
+          "review_requested": "Granskning begärd",
+          "assigned": "Tilldelad på GitHub",
+          "mentioned": "Nämnd på GitHub",
+          "installation_removed": "GitHub-åtkomst borttagen"
+        },
+        "instance": {
+          "strain": "Servern lider",
+          "sandbox_off": "Kodsandlådan är avstängd",
+          "update": "Uppdatering av Bragnan",
+          "slow_request": "Långsam begäran",
+          "feature_request": "Funktion efterfrågad",
+          "feature_settled": "Din begäran om en funktion",
+          "domain_failing": "Problem med en domän",
+          "setting_request": "Inställning efterfrågad",
+          "setting_settled": "Din begäran om en inställning"
+        },
+        "apps": {
+          "request": "App eller färdighet efterfrågad",
+          "request_settled": "Din begäran om en app eller en färdighet",
+          "publication_settled": "Beslut från katalogen"
+        },
+        "app": {
+          "notification": "Meddelande från en app"
+        },
+        "registry": {
+          "submission": "App att granska",
+          "decision": "Beslut om din app"
+        },
+        "skill": {
+          "learned": "Färdighet inlärd"
+        },
+        "run": {
+          "limit": "Begäran vid en gräns",
+          "stopped_by_admin": "Begäran stoppad av en administratör"
+        },
+        "training": {
+          "finished": "Inlärning avslutad"
+        },
+        "subject": {
+          "digest": "Daglig sammanfattning"
+        }
+      },
+      "places": {
+        "permissions": "Behörigheter",
+        "notifications": "Aviseringar"
+      }
+    },
     "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
     "demo": {
       "notice": "Fiktiva data. Det du ändrar är borta när du lämnar.",
@@ -3200,6 +3912,95 @@
       "approvals": "{count, plural, one {En handling venter på dit svar.} other {# handlinger venter på dit svar.}}"
     },
     "hologram": "Hvad Bragnan laver: {action}",
+    "habits": {
+      "title": "Bragnan kan spare dig for det her",
+      "approval": "{count, plural, one {Du har for nylig godkendt “{name}” i {count} anmodning og aldrig afvist det. Tillade det uden at spørge dig?} other {Du har for nylig godkendt “{name}” i {count} anmodninger og aldrig afvist det. Tillade det uden at spørge dig?}}",
+      "allow": "Tillad det fra nu af",
+      "ask": "Bliv ved med at spørge mig",
+      "allowed": "Bragnan spørger ikke om det mere. Fortryd det her: {place}.",
+      "notification": "{count, plural, one {Du fjernede {count} besked “{name}” uden at åbne den. Stop med at sende dem uden for appen?} other {Du fjernede {count} beskeder “{name}” i træk uden at åbne dem. Stop med at sende dem uden for appen?}}",
+      "stop": "Stop med at sende dem",
+      "send": "Bliv ved med at sende dem",
+      "stopped": "Disse beskeder bliver nu i appen. Fortryd det her: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Påmindelse",
+          "assigned": "Tildelt til dig"
+        },
+        "person": {
+          "birthday": "Fødselsdag",
+          "birthday_soon": "Fødselsdag snart"
+        },
+        "system": {
+          "test": "Test"
+        },
+        "automation": {
+          "notice": "Automatisering",
+          "failed": "Automatisering mislykkedes",
+          "budget": "Automatiseringsbudget nået",
+          "approval": "Program til godkendelse",
+          "wake_limit": "Automatisering: vågegrænse nået",
+          "result": "Automatiseringsresultat",
+          "paused": "Automatisering sat på pause"
+        },
+        "file": {
+          "quarantined": "Fil sat i karantæne"
+        },
+        "approval": {
+          "requested": "Godkendelse nødvendig",
+          "api": "Forbindelse til godkendelse"
+        },
+        "reminder": {
+          "due": "Påmindelse"
+        },
+        "github": {
+          "review_requested": "Anmodning om gennemgang",
+          "assigned": "Tildelt på GitHub",
+          "mentioned": "Nævnt på GitHub",
+          "installation_removed": "GitHub-adgang fjernet"
+        },
+        "instance": {
+          "strain": "Serveren har det svært",
+          "sandbox_off": "Kodesandboksen er slukket",
+          "update": "Opdatering af Bragnan",
+          "slow_request": "Langsom forespørgsel",
+          "feature_request": "Funktion forespurgt",
+          "feature_settled": "Din forespørgsel om en funktion",
+          "domain_failing": "Problem med et domæne",
+          "setting_request": "Indstilling anmodet om",
+          "setting_settled": "Din anmodning om en indstilling"
+        },
+        "apps": {
+          "request": "App eller færdighed forespurgt",
+          "request_settled": "Din forespørgsel om en app eller en færdighed",
+          "publication_settled": "Katalogets afgørelse"
+        },
+        "app": {
+          "notification": "Besked fra en app"
+        },
+        "registry": {
+          "submission": "App til gennemsyn",
+          "decision": "Afgørelse om din app"
+        },
+        "skill": {
+          "learned": "Færdighed lært"
+        },
+        "run": {
+          "limit": "Forespørgsel ved en grænse",
+          "stopped_by_admin": "Forespørgsel stoppet af en administrator"
+        },
+        "training": {
+          "finished": "Læring afsluttet"
+        },
+        "subject": {
+          "digest": "Dagligt resumé"
+        }
+      },
+      "places": {
+        "permissions": "Tilladelser",
+        "notifications": "Notifikationer"
+      }
+    },
     "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
     "demo": {
       "notice": "Fiktive data. Det, du ændrer, er væk, når du forlader siden.",
@@ -3578,6 +4379,95 @@
       "approvals": "{count, plural, one {En handling venter på ditt svar.} other {# handlinger venter på ditt svar.}}"
     },
     "hologram": "Hva Bragnan gjør: {action}",
+    "habits": {
+      "title": "Bragnan kan spare deg for dette",
+      "approval": "{count, plural, one {Du godkjente “{name}” i {count} forespørsel i det siste, og avslo den aldri. Tillate det uten å spørre deg?} other {Du godkjente “{name}” i {count} forespørsler i det siste, og avslo den aldri. Tillate det uten å spørre deg?}}",
+      "allow": "Tillat fra nå av",
+      "ask": "Fortsett å spørre meg",
+      "allowed": "Bragnan spør ikke om det lenger. For å angre: {place}.",
+      "notification": "{count, plural, one {Du fjernet {count} melding “{name}” uten å åpne den. Slutte å sende dem utenfor appen?} other {Du fjernet {count} meldinger “{name}” på rad uten å åpne dem. Slutte å sende dem utenfor appen?}}",
+      "stop": "Slutt å sende dem",
+      "send": "Fortsett å sende dem",
+      "stopped": "Disse meldingene blir nå værende i appen. For å angre: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Påminnelse",
+          "assigned": "Tildelt deg"
+        },
+        "person": {
+          "birthday": "Bursdag",
+          "birthday_soon": "Bursdag snart"
+        },
+        "system": {
+          "test": "Test"
+        },
+        "automation": {
+          "notice": "Automatisering",
+          "failed": "Automatisering mislyktes",
+          "budget": "Automatiseringsbudsjett nådd",
+          "approval": "Program som skal godkjennes",
+          "wake_limit": "Automatisering: vekkgrense nådd",
+          "result": "Automatiseringsresultat",
+          "paused": "Automatisering satt på pause"
+        },
+        "file": {
+          "quarantined": "Fil satt i karantene"
+        },
+        "approval": {
+          "requested": "Godkjenning nødvendig",
+          "api": "Tilkobling som skal godkjennes"
+        },
+        "reminder": {
+          "due": "Påminnelse"
+        },
+        "github": {
+          "review_requested": "Gjennomgang forespurt",
+          "assigned": "Tildelt på GitHub",
+          "mentioned": "Nevnt på GitHub",
+          "installation_removed": "GitHub-tilgang fjernet"
+        },
+        "instance": {
+          "strain": "Serveren lider",
+          "sandbox_off": "Kodesandkassen er av",
+          "update": "Oppdatering av Bragnan",
+          "slow_request": "Treg forespørsel",
+          "feature_request": "Funksjon etterspurt",
+          "feature_settled": "Din forespørsel om en funksjon",
+          "domain_failing": "Problem med et domene",
+          "setting_request": "Innstilling forespurt",
+          "setting_settled": "Din forespørsel om en innstilling"
+        },
+        "apps": {
+          "request": "App eller ferdighet etterspurt",
+          "request_settled": "Din forespørsel om en app eller en ferdighet",
+          "publication_settled": "Avgjørelse fra katalogen"
+        },
+        "app": {
+          "notification": "Melding fra en app"
+        },
+        "registry": {
+          "submission": "App til vurdering",
+          "decision": "Avgjørelse om din app"
+        },
+        "skill": {
+          "learned": "Ferdighet lært"
+        },
+        "run": {
+          "limit": "Forespørsel ved en grense",
+          "stopped_by_admin": "Forespørsel stoppet av en administrator"
+        },
+        "training": {
+          "finished": "Læring fullført"
+        },
+        "subject": {
+          "digest": "Daglig oppsummering"
+        }
+      },
+      "places": {
+        "permissions": "Tillatelser",
+        "notifications": "Varsler"
+      }
+    },
     "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
     "demo": {
       "notice": "Fiktive data. Det du endrer forsvinner når du går.",
@@ -3956,6 +4846,95 @@
       "approvals": "{count, plural, one {Toiminto odottaa vastaustasi.} other {# toimintoa odottavat vastaustasi.}}"
     },
     "hologram": "Mitä Bragnan tekee: {action}",
+    "habits": {
+      "title": "Bragnan voi säästää sinulta tämän",
+      "approval": "{count, plural, one {Hyväksyit “{name}” {count} pyynnössä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?} other {Hyväksyit “{name}” {count} pyynnöissä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?}}",
+      "allow": "Salli se tästä lähtien",
+      "ask": "Kysy minulta edelleen",
+      "allowed": "Bragnan ei enää kysy sitä. Voit perua tämän täällä: {place}.",
+      "notification": "{count, plural, one {Poistit {count} viestin “{name}” avaamatta sitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?} other {Poistit {count} viestiä “{name}” peräkkäin avaamatta niitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?}}",
+      "stop": "Lopeta niiden lähettäminen",
+      "send": "Lähetä niitä edelleen",
+      "stopped": "Nämä viestit jäävät nyt sovellukseen. Voit perua tämän täällä: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Muistutus",
+          "assigned": "Sinulle määritetty"
+        },
+        "person": {
+          "birthday": "Syntymäpäivä",
+          "birthday_soon": "Syntymäpäivä pian"
+        },
+        "system": {
+          "test": "Testi"
+        },
+        "automation": {
+          "notice": "Automaatio",
+          "failed": "Automaatio epäonnistui",
+          "budget": "Automaation budjetti saavutettu",
+          "approval": "Ohjelma hyväksyttäväksi",
+          "wake_limit": "Automaatio: herätysraja saavutettu",
+          "result": "Automaation tulos",
+          "paused": "Automaatio keskeytetty"
+        },
+        "file": {
+          "quarantined": "Tiedosto karanteenissa"
+        },
+        "approval": {
+          "requested": "Hyväksyntä tarvitaan",
+          "api": "Yhteys hyväksyttäväksi"
+        },
+        "reminder": {
+          "due": "Muistutus"
+        },
+        "github": {
+          "review_requested": "Arvostelua pyydetty",
+          "assigned": "Määritetty GitHubissa",
+          "mentioned": "Mainittu GitHubissa",
+          "installation_removed": "GitHub-pääsy poistettu"
+        },
+        "instance": {
+          "strain": "Palvelin on kuormittunut",
+          "sandbox_off": "Koodihiekkalaatikko on pois päältä",
+          "update": "Bragnanin päivitys",
+          "slow_request": "Hidas pyyntö",
+          "feature_request": "Ominaisuutta pyydetty",
+          "feature_settled": "Pyyntösi ominaisuudesta",
+          "domain_failing": "Ongelma verkkotunnuksen kanssa",
+          "setting_request": "Asetuksen pyyntö",
+          "setting_settled": "Pyyntösi asetuksesta"
+        },
+        "apps": {
+          "request": "Sovellusta tai taitoa pyydetty",
+          "request_settled": "Pyyntösi sovelluksesta tai taidosta",
+          "publication_settled": "Luettelon päätös"
+        },
+        "app": {
+          "notification": "Viesti sovelluksesta"
+        },
+        "registry": {
+          "submission": "Sovellus tarkistettavaksi",
+          "decision": "Päätös sovelluksestasi"
+        },
+        "skill": {
+          "learned": "Taito opittu"
+        },
+        "run": {
+          "limit": "Pyyntö rajoituksella",
+          "stopped_by_admin": "Ylläpitäjä pysäytti pyynnön"
+        },
+        "training": {
+          "finished": "Oppiminen valmistui"
+        },
+        "subject": {
+          "digest": "Päivittäinen yhteenveto"
+        }
+      },
+      "places": {
+        "permissions": "Käyttöoikeudet",
+        "notifications": "Ilmoitukset"
+      }
+    },
     "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
     "demo": {
       "notice": "Kuvitteellisia tietoja. Muutokset katoavat, kun poistut.",
@@ -4334,6 +5313,95 @@
       "approvals": "{count, plural, one {有一个操作等待你的回答。} other {有 # 个操作等待你的回答。}}"
     },
     "hologram": "Bragnan正在做什么：{action}",
+    "habits": {
+      "title": "Bragnan 可以为您省去这些",
+      "approval": "{count, plural, other {您最近在 {count} 个请求中批准了“{name}”，且从未拒绝。是否允许它不再询问？}}",
+      "allow": "从现在起允许",
+      "ask": "继续询问我",
+      "allowed": "Bragnan 将不再询问。如需撤销：{place}。",
+      "notification": "{count, plural, other {您连续删除了 {count} 条未打开的“{name}”消息。是否不再向应用之外发送？}}",
+      "stop": "停止发送",
+      "send": "继续发送",
+      "stopped": "这些消息现在仅保留在应用内。如需撤销：{place}。",
+      "kinds": {
+        "task": {
+          "reminder": "提醒",
+          "assigned": "已分配给您"
+        },
+        "person": {
+          "birthday": "生日",
+          "birthday_soon": "即将到来的生日"
+        },
+        "system": {
+          "test": "测试"
+        },
+        "automation": {
+          "notice": "自动化",
+          "failed": "自动化失败",
+          "budget": "自动化预算已用尽",
+          "approval": "待审批的程序",
+          "wake_limit": "自动化：唤醒次数已达上限",
+          "result": "自动化结果",
+          "paused": "自动化已暂停"
+        },
+        "file": {
+          "quarantined": "文件被隔离"
+        },
+        "approval": {
+          "requested": "需要审批",
+          "api": "待批准的连接"
+        },
+        "reminder": {
+          "due": "提醒"
+        },
+        "github": {
+          "review_requested": "请求审阅",
+          "assigned": "在 GitHub 上分配",
+          "mentioned": "在 GitHub 上被提及",
+          "installation_removed": "GitHub 访问权限已移除"
+        },
+        "instance": {
+          "strain": "服务器负载过高",
+          "sandbox_off": "代码沙箱已关闭",
+          "update": "Bragnan 的更新",
+          "slow_request": "慢请求",
+          "feature_request": "功能请求",
+          "feature_settled": "您的功能请求",
+          "domain_failing": "域名问题",
+          "setting_request": "请求的设置",
+          "setting_settled": "您对设置的请求"
+        },
+        "apps": {
+          "request": "请求的应用或技能",
+          "request_settled": "您的应用或技能请求",
+          "publication_settled": "目录的决定"
+        },
+        "app": {
+          "notification": "应用消息"
+        },
+        "registry": {
+          "submission": "待审核的应用",
+          "decision": "您的应用的决定"
+        },
+        "skill": {
+          "learned": "已学习的技能"
+        },
+        "run": {
+          "limit": "达到限制的请求",
+          "stopped_by_admin": "管理员停止的请求"
+        },
+        "training": {
+          "finished": "学习完成"
+        },
+        "subject": {
+          "digest": "每日摘要"
+        }
+      },
+      "places": {
+        "permissions": "权限",
+        "notifications": "通知"
+      }
+    },
     "steered": "已添加指令。Bragnan 将予以考虑。",
     "demo": {
       "notice": "虚构数据。您所做的更改在离开后将消失。",
@@ -4712,6 +5780,95 @@
       "approvals": "{count, plural, one {#件のアクションがあなたの回答を待っています。} other {#件のアクションがあなたの回答を待っています。}}"
     },
     "hologram": "Bragnanが行っていること: {action}",
+    "habits": {
+      "title": "Bragnanがこの手間を省けます",
+      "approval": "{count, plural, other {最近{count}件のリクエストで“{name}”を承認し、一度も拒否していません。今後は確認なしで許可しますか？}}",
+      "allow": "今後は許可する",
+      "ask": "引き続き確認する",
+      "allowed": "Bragnanは今後これを確認しません。元に戻すには：{place}。",
+      "notification": "{count, plural, other {“{name}”のメッセージを{count}件続けて、開かずに削除しました。アプリの外への送信をやめますか？}}",
+      "stop": "送信をやめる",
+      "send": "送信を続ける",
+      "stopped": "これらのメッセージは今後アプリ内にのみ表示されます。元に戻すには：{place}。",
+      "kinds": {
+        "task": {
+          "reminder": "リマインダー",
+          "assigned": "あなたに割り当て"
+        },
+        "person": {
+          "birthday": "誕生日",
+          "birthday_soon": "もうすぐ誕生日"
+        },
+        "system": {
+          "test": "テスト"
+        },
+        "automation": {
+          "notice": "自動化",
+          "failed": "自動化失敗",
+          "budget": "自動化予算到達",
+          "approval": "承認待ちプログラム",
+          "wake_limit": "自動化: 起動制限到達",
+          "result": "自動化結果",
+          "paused": "オートメーションが一時停止しました"
+        },
+        "file": {
+          "quarantined": "ファイル隔離"
+        },
+        "approval": {
+          "requested": "承認依頼",
+          "api": "承認する接続"
+        },
+        "reminder": {
+          "due": "リマインダー"
+        },
+        "github": {
+          "review_requested": "レビュー依頼",
+          "assigned": "GitHubで割り当て",
+          "mentioned": "GitHubでメンション",
+          "installation_removed": "GitHubアクセス削除"
+        },
+        "instance": {
+          "strain": "サーバーに負荷がかかっています",
+          "sandbox_off": "コードサンドボックスがオフです",
+          "update": "Bragnanの更新",
+          "slow_request": "低速リクエスト",
+          "feature_request": "リクエストされた機能",
+          "feature_settled": "あなたの機能リクエスト",
+          "domain_failing": "ドメインの問題",
+          "setting_request": "設定の要求",
+          "setting_settled": "設定の解決"
+        },
+        "apps": {
+          "request": "リクエストされたアプリまたはスキル",
+          "request_settled": "あなたのアプリまたはスキルのリクエスト",
+          "publication_settled": "カタログの決定"
+        },
+        "app": {
+          "notification": "アプリからのメッセージ"
+        },
+        "registry": {
+          "submission": "レビュー待ちのアプリ",
+          "decision": "あなたのアプリの審査結果"
+        },
+        "skill": {
+          "learned": "スキル習得"
+        },
+        "run": {
+          "limit": "制限に達したリクエスト",
+          "stopped_by_admin": "管理者によるリクエスト停止"
+        },
+        "training": {
+          "finished": "学習完了"
+        },
+        "subject": {
+          "digest": "デイリーサマリー"
+        }
+      },
+      "places": {
+        "permissions": "権限",
+        "notifications": "通知"
+      }
+    },
     "steered": "指示が追加されました。Bragnan が考慮します。",
     "demo": {
       "notice": "架空のデータです。変更した内容は離脱時に失われます。",
@@ -5090,6 +6247,95 @@
       "approvals": "{count, plural, one {#개 작업이 답변을 기다리고 있습니다.} other {#개 작업이 답변을 기다리고 있습니다.}}"
     },
     "hologram": "Bragnan이 수행 중인 작업: {action}",
+    "habits": {
+      "title": "Bragnan이 이 수고를 덜어 드릴 수 있습니다",
+      "approval": "{count, plural, other {최근 요청 {count}건에서 “{name}”을(를) 승인했으며 거절한 적이 없습니다. 앞으로 묻지 않고 허용할까요?}}",
+      "allow": "앞으로 허용",
+      "ask": "계속 묻기",
+      "allowed": "Bragnan이 이에 대해 더 이상 묻지 않습니다. 되돌리려면: {place}.",
+      "notification": "{count, plural, other {“{name}” 메시지 {count}개를 연속으로 열지 않고 삭제했습니다. 앱 밖으로 그만 보낼까요?}}",
+      "stop": "그만 보내기",
+      "send": "계속 보내기",
+      "stopped": "이제 이 메시지들은 앱에만 남습니다. 되돌리려면: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "미리 알림",
+          "assigned": "할당됨"
+        },
+        "person": {
+          "birthday": "생일",
+          "birthday_soon": "곧 생일"
+        },
+        "system": {
+          "test": "테스트"
+        },
+        "automation": {
+          "notice": "자동화",
+          "failed": "자동화 실패",
+          "budget": "자동화 예산 도달",
+          "approval": "승인할 프로그램",
+          "wake_limit": "자동화: 웨이크 한계 도달",
+          "result": "자동화 결과",
+          "paused": "자동화가 일시 중지되었습니다"
+        },
+        "file": {
+          "quarantined": "파일 격리됨"
+        },
+        "approval": {
+          "requested": "승인 필요",
+          "api": "승인할 연결"
+        },
+        "reminder": {
+          "due": "미리 알림"
+        },
+        "github": {
+          "review_requested": "리뷰 요청됨",
+          "assigned": "GitHub에서 할당됨",
+          "mentioned": "GitHub에서 언급됨",
+          "installation_removed": "GitHub 액세스 제거됨"
+        },
+        "instance": {
+          "strain": "서버에 부하가 있습니다",
+          "sandbox_off": "코드 샌드박스가 꺼져 있습니다",
+          "update": "Bragnan 업데이트",
+          "slow_request": "느린 요청",
+          "feature_request": "요청된 기능",
+          "feature_settled": "기능 요청",
+          "domain_failing": "도메인 문제",
+          "setting_request": "설정 요청",
+          "setting_settled": "설정 요청 처리됨"
+        },
+        "apps": {
+          "request": "요청된 앱 또는 스킬",
+          "request_settled": "앱 또는 스킬 요청",
+          "publication_settled": "카탈로그 결정"
+        },
+        "app": {
+          "notification": "앱에서 온 메시지"
+        },
+        "registry": {
+          "submission": "검토할 앱",
+          "decision": "앱에 대한 결정"
+        },
+        "skill": {
+          "learned": "스킬 학습됨"
+        },
+        "run": {
+          "limit": "한도에 도달한 요청",
+          "stopped_by_admin": "관리자에 의해 중단된 요청"
+        },
+        "training": {
+          "finished": "학습 완료"
+        },
+        "subject": {
+          "digest": "일일 요약"
+        }
+      },
+      "places": {
+        "permissions": "권한",
+        "notifications": "알림"
+      }
+    },
     "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
     "demo": {
       "notice": "가상 데이터입니다. 변경한 내용은 나가면 사라집니다.",
@@ -5468,6 +6714,95 @@
       "approvals": "{count, plural, zero {# إجراءات تنتظر إجابتك.} one {إجراء ينتظر إجابتك.} two {# إجراءان ينتظران إجابتك.} few {# إجراءات تنتظر إجابتك.} many {# إجراءات تنتظر إجابتك.} other {# إجراءات تنتظر إجابتك.}}"
     },
     "hologram": "ما يفعله Bragnan: {action}",
+    "habits": {
+      "title": "يمكن لـ Bragnan أن يوفر عليك هذا",
+      "approval": "{count, plural, zero {لم توافق على \"{name}\" في أي طلب مؤخرًا. هل تسمح به دون سؤالك؟} one {وافقت على \"{name}\" في طلب واحد مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟} two {وافقت على \"{name}\" في طلبين مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟} few {وافقت على \"{name}\" في {count} طلبات مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟} many {وافقت على \"{name}\" في {count} طلبًا مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟} other {وافقت على \"{name}\" في {count} طلب مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟}}",
+      "allow": "السماح به من الآن فصاعدًا",
+      "ask": "الاستمرار في سؤالي",
+      "allowed": "لن يسألك Bragnan عنه بعد الآن. للتراجع: {place}.",
+      "notification": "{count, plural, zero {لم تُزل أي رسالة \"{name}\" دون فتحها. هل يتوقف إرسالها خارج التطبيق؟} one {أزلت رسالة \"{name}\" واحدة دون فتحها. هل يتوقف إرسالها خارج التطبيق؟} two {أزلت رسالتين \"{name}\" على التوالي دون فتحهما. هل يتوقف إرسالها خارج التطبيق؟} few {أزلت {count} رسائل \"{name}\" على التوالي دون فتحها. هل يتوقف إرسالها خارج التطبيق؟} many {أزلت {count} رسالة \"{name}\" على التوالي دون فتحها. هل يتوقف إرسالها خارج التطبيق؟} other {أزلت {count} رسالة \"{name}\" على التوالي دون فتحها. هل يتوقف إرسالها خارج التطبيق؟}}",
+      "stop": "إيقاف إرسالها",
+      "send": "الاستمرار في إرسالها",
+      "stopped": "تبقى هذه الرسائل الآن في التطبيق. للتراجع: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "تذكير",
+          "assigned": "مُسند إليك"
+        },
+        "person": {
+          "birthday": "عيد ميلاد",
+          "birthday_soon": "عيد ميلاد قريب"
+        },
+        "system": {
+          "test": "اختبار"
+        },
+        "automation": {
+          "notice": "أتمتة",
+          "failed": "فشلت الأتمتة",
+          "budget": "تم الوصول إلى حد ميزانية الأتمتة",
+          "approval": "برنامج للموافقة",
+          "wake_limit": "الأتمتة: تم الوصول إلى حد التنبيه",
+          "result": "نتيجة الأتمتة",
+          "paused": "تم إيقاف التشغيل الآلي مؤقتًا"
+        },
+        "file": {
+          "quarantined": "ملف في الحجر الصحي"
+        },
+        "approval": {
+          "requested": "موافقة مطلوبة",
+          "api": "اتصال للموافقة"
+        },
+        "reminder": {
+          "due": "تذكير"
+        },
+        "github": {
+          "review_requested": "طلب مراجعة",
+          "assigned": "مُسند على GitHub",
+          "mentioned": "مُشار إليه على GitHub",
+          "installation_removed": "تم إزالة الوصول إلى GitHub"
+        },
+        "instance": {
+          "strain": "الخادم يعاني",
+          "sandbox_off": "صندوق الحماية للكود معطل",
+          "update": "تحديث Bragnan",
+          "slow_request": "طلب بطيء",
+          "feature_request": "ميزة مطلوبة",
+          "feature_settled": "طلبك لميزة",
+          "domain_failing": "مشكلة في نطاق",
+          "setting_request": "طلب إعداد",
+          "setting_settled": "طلبك لإعداد"
+        },
+        "apps": {
+          "request": "تطبيق أو مهارة مطلوبة",
+          "request_settled": "طلبك لتطبيق أو مهارة",
+          "publication_settled": "قرار الكتالوج"
+        },
+        "app": {
+          "notification": "رسالة من تطبيق"
+        },
+        "registry": {
+          "submission": "تطبيق للمراجعة",
+          "decision": "قرار بشأن تطبيقك"
+        },
+        "skill": {
+          "learned": "مهارة تم تعلمها"
+        },
+        "run": {
+          "limit": "طلب عند الحد",
+          "stopped_by_admin": "طلب تم إيقافه بواسطة مسؤول"
+        },
+        "training": {
+          "finished": "تم الانتهاء من التعلم"
+        },
+        "subject": {
+          "digest": "ملخص يومي"
+        }
+      },
+      "places": {
+        "permissions": "الأذونات",
+        "notifications": "الإشعارات"
+      }
+    },
     "steered": "تمت إضافة التعليمات. سيراعيها Bragnan.",
     "demo": {
       "notice": "بيانات خيالية. ما تغيره يختفي عندما تغادر.",
@@ -5846,6 +7181,95 @@
       "approvals": "{count, plural, one {एक कार्रवाई आपके उत्तर की प्रतीक्षा कर रही है।} other {# कार्रवाइयां आपके उत्तर की प्रतीक्षा कर रही हैं।}}"
     },
     "hologram": "Bragnan क्या कर रहा है: {action}",
+    "habits": {
+      "title": "Bragnan आपको इससे बचा सकता है",
+      "approval": "{count, plural, one {आपने हाल ही में {count} अनुरोध में “{name}” का अनुमोदन किया, और कभी अस्वीकार नहीं किया। बिना पूछे इसकी अनुमति दें?} other {आपने हाल ही में {count} अनुरोधों में “{name}” का अनुमोदन किया, और कभी अस्वीकार नहीं किया। बिना पूछे इसकी अनुमति दें?}}",
+      "allow": "अब से इसकी अनुमति दें",
+      "ask": "मुझसे पूछते रहें",
+      "allowed": "Bragnan अब इसके लिए नहीं पूछेगा। इसे वापस लेने के लिए: {place}।",
+      "notification": "{count, plural, one {आपने बिना खोले {count} संदेश “{name}” हटा दिया। उन्हें ऐप के बाहर भेजना बंद करें?} other {आपने बिना खोले लगातार {count} संदेश “{name}” हटा दिए। उन्हें ऐप के बाहर भेजना बंद करें?}}",
+      "stop": "उन्हें भेजना बंद करें",
+      "send": "उन्हें भेजते रहें",
+      "stopped": "ये संदेश अब ऐप में ही रहते हैं। इसे वापस लेने के लिए: {place}।",
+      "kinds": {
+        "task": {
+          "reminder": "अनुस्मारक",
+          "assigned": "आपको सौंपा गया"
+        },
+        "person": {
+          "birthday": "जन्मदिन",
+          "birthday_soon": "जल्द ही जन्मदिन"
+        },
+        "system": {
+          "test": "परीक्षण"
+        },
+        "automation": {
+          "notice": "स्वचालन",
+          "failed": "स्वचालन विफल",
+          "budget": "स्वचालन बजट पूरा",
+          "approval": "अनुमोदन के लिए कार्यक्रम",
+          "wake_limit": "स्वचालन: जागरण सीमा पूरी",
+          "result": "स्वचालन परिणाम",
+          "paused": "स्वचालन रोक दिया गया"
+        },
+        "file": {
+          "quarantined": "फ़ाइल क्वारंटीन की गई"
+        },
+        "approval": {
+          "requested": "अनुमोदन आवश्यक",
+          "api": "अनुमोदन के लिए कनेक्शन"
+        },
+        "reminder": {
+          "due": "अनुस्मारक"
+        },
+        "github": {
+          "review_requested": "समीक्षा का अनुरोध किया गया",
+          "assigned": "GitHub पर सौंपा गया",
+          "mentioned": "GitHub पर उल्लेख किया गया",
+          "installation_removed": "GitHub पहुंच हटाई गई"
+        },
+        "instance": {
+          "strain": "सर्वर पर दबाव है",
+          "sandbox_off": "कोड सैंडबॉक्स बंद है",
+          "update": "Bragnan का अपडेट",
+          "slow_request": "धीमा अनुरोध",
+          "feature_request": "सुविधा का अनुरोध किया गया",
+          "feature_settled": "सुविधा के लिए आपका अनुरोध",
+          "domain_failing": "डोमेन में समस्या",
+          "setting_request": "सेटिंग का अनुरोध किया गया",
+          "setting_settled": "सेटिंग के लिए आपका अनुरोध"
+        },
+        "apps": {
+          "request": "ऐप या कौशल का अनुरोध किया गया",
+          "request_settled": "ऐप या कौशल के लिए आपका अनुरोध",
+          "publication_settled": "कैटलॉग का निर्णय"
+        },
+        "app": {
+          "notification": "ऐप से संदेश"
+        },
+        "registry": {
+          "submission": "समीक्षा के लिए ऐप",
+          "decision": "आपके ऐप पर निर्णय"
+        },
+        "skill": {
+          "learned": "कौशल सीखा गया"
+        },
+        "run": {
+          "limit": "सीमा पर अनुरोध",
+          "stopped_by_admin": "प्रशासक द्वारा रोका गया अनुरोध"
+        },
+        "training": {
+          "finished": "सीखना समाप्त"
+        },
+        "subject": {
+          "digest": "दैनिक सारांश"
+        }
+      },
+      "places": {
+        "permissions": "अनुमतियाँ",
+        "notifications": "सूचनाएं"
+      }
+    },
     "steered": "निर्देश जोड़ा गया। Bragnan इसे ध्यान में रखेगा।",
     "demo": {
       "notice": "काल्पनिक डेटा। आप जो बदलते हैं वह आपके जाने पर गायब हो जाता है।",
@@ -6224,6 +7648,95 @@
       "approvals": "{count, plural, one {Bir hərəkət cavabınızı gözləyir.} other {# hərəkət cavabınızı gözləyir.}}"
     },
     "hologram": "Bragnan nə edir: {action}",
+    "habits": {
+      "title": "Bragnan sizi bu zəhmətdən qurtara bilər",
+      "approval": "{count, plural, one {Son vaxtlar “{name}” əməliyyatını {count} sorğuda təsdiqlədiniz və heç vaxt rədd etmədiniz. Sizdən soruşulmadan icazə verilsin?} other {Son vaxtlar “{name}” əməliyyatını {count} sorğuda təsdiqlədiniz və heç vaxt rədd etmədiniz. Sizdən soruşulmadan icazə verilsin?}}",
+      "allow": "Bundan sonra icazə ver",
+      "ask": "Məndən soruşmağa davam et",
+      "allowed": "Bragnan artıq bunu soruşmayacaq. Geri qaytarmaq üçün: {place}.",
+      "notification": "{count, plural, one {Açmadan {count} “{name}” mesajını silmisiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?} other {Açmadan ard-arda {count} “{name}” mesajını silmisiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?}}",
+      "stop": "Göndərməyi dayandır",
+      "send": "Göndərməyə davam et",
+      "stopped": "Bu mesajlar indi tətbiqdə qalır. Geri qaytarmaq üçün: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Xatırlatma",
+          "assigned": "Sizə təyin edildi"
+        },
+        "person": {
+          "birthday": "Ad günü",
+          "birthday_soon": "Tezliklə ad günü"
+        },
+        "system": {
+          "test": "Test"
+        },
+        "automation": {
+          "notice": "Avtomatlaşdırma",
+          "failed": "Avtomatlaşdırma uğursuz oldu",
+          "budget": "Avtomatlaşdırma büdcəsinə çatıldı",
+          "approval": "Təsdiqlənəcək proqram",
+          "wake_limit": "Avtomatlaşdırma: oyanma limitinə çatıldı",
+          "result": "Avtomatlaşdırma nəticəsi",
+          "paused": "Avtomatlaşdırma pauzalandı"
+        },
+        "file": {
+          "quarantined": "Fayl karantinə alındı"
+        },
+        "approval": {
+          "requested": "Təsdiq tələb olunur",
+          "api": "Təsdiq ediləcək əlaqə"
+        },
+        "reminder": {
+          "due": "Xatırlatma"
+        },
+        "github": {
+          "review_requested": "İcmal tələb olundu",
+          "assigned": "GitHub-da təyin edildi",
+          "mentioned": "GitHub-da qeyd edildi",
+          "installation_removed": "GitHub girişi silindi"
+        },
+        "instance": {
+          "strain": "Server əziyyət çəkir",
+          "sandbox_off": "Kod sandbox-ı söndürülüb",
+          "update": "Bragnan yeniləməsi",
+          "slow_request": "Yavaş sorğu",
+          "feature_request": "İstənilən xüsusiyyət",
+          "feature_settled": "Xüsusiyyət üçün sorğunuz",
+          "domain_failing": "Domenlə bağlı problem",
+          "setting_request": "Parametr sorğusu",
+          "setting_settled": "Parametr üçün sorğunuz"
+        },
+        "apps": {
+          "request": "İstənilən tətbiq və ya bacarıq",
+          "request_settled": "Tətbiq və ya bacarıq üçün sorğunuz",
+          "publication_settled": "Kataloqun qərarı"
+        },
+        "app": {
+          "notification": "Tətbiqdən mesaj"
+        },
+        "registry": {
+          "submission": "Nəzərdən keçiriləcək tətbiq",
+          "decision": "Tətbiqinizlə bağlı qərar"
+        },
+        "skill": {
+          "learned": "Öyrənilmiş bacarıq"
+        },
+        "run": {
+          "limit": "Limitdə sorğu",
+          "stopped_by_admin": "Administrator tərəfindən dayandırılmış sorğu"
+        },
+        "training": {
+          "finished": "Öyrənmə tamamlandı"
+        },
+        "subject": {
+          "digest": "Gündəlik xülasə"
+        }
+      },
+      "places": {
+        "permissions": "İcazələr",
+        "notifications": "Bildirişlər"
+      }
+    },
     "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
     "demo": {
       "notice": "Uydurma məlumatlar. Dəyişdirdiyiniz şeylər ayrıldıqda silinir.",
@@ -6602,6 +8115,95 @@
       "approvals": "{count, plural, one {Գործողություն սպասում է ձեր պատասխանին:} other {# գործողություն սպասում են ձեր պատասխանին:}}"
     },
     "hologram": "Ինչ է անում Bragnan-ը՝ {action}",
+    "habits": {
+      "title": "Bragnan-ը կարող է ձեզ ազատել սրանից",
+      "approval": "{count, plural, one {Դուք վերջերս հաստատել եք “{name}”-ը {count} հարցումում և երբեք չեք մերժել այն: Թույլատրե՞լ այն առանց հարցնելու:} other {Դուք վերջերս հաստատել եք “{name}”-ը {count} հարցումներում և երբեք չեք մերժել այն: Թույլատրե՞լ այն առանց հարցնելու:}}",
+      "allow": "Թույլատրել այն այսուհետ",
+      "ask": "Շարունակել հարցնել ինձ",
+      "allowed": "Bragnan-ն այլևս չի հարցնի դրա մասին: Հետարկելու համար՝ {place}:",
+      "notification": "{count, plural, one {Դուք հեռացրել եք {count} «{name}» հաղորդագրություն՝ առանց այն բացելու: Դադարեցնե՞լ դրանք հավելվածից դուրս ուղարկելը:} other {Դուք անընդմեջ հեռացրել եք {count} «{name}» հաղորդագրություն՝ առանց դրանք բացելու: Դադարեցնե՞լ դրանք հավելվածից դուրս ուղարկելը:}}",
+      "stop": "Դադարեցնել դրանց ուղարկումը",
+      "send": "Շարունակել ուղարկել դրանք",
+      "stopped": "Այս հաղորդագրություններն այժմ մնում են հավելվածում: Հետարկելու համար՝ {place}:",
+      "kinds": {
+        "task": {
+          "reminder": "Հիշեցում",
+          "assigned": "Ձեզ հանձնարարված"
+        },
+        "person": {
+          "birthday": "Ծննդյան օր",
+          "birthday_soon": "Շուտով ծննդյան օր"
+        },
+        "system": {
+          "test": "Թեստ"
+        },
+        "automation": {
+          "notice": "Ավտոմատացում",
+          "failed": "Ավտոմատացումը ձախողվեց",
+          "budget": "Ավտոմատացման բյուջեն լրացել է",
+          "approval": "Հաստատման ծրագիր",
+          "wake_limit": "Ավտոմատացում. արթնացման սահմանաչափը լրացել է",
+          "result": "Ավտոմատացման արդյունք",
+          "paused": "Ավտոմատացումը դադարեցված է"
+        },
+        "file": {
+          "quarantined": "Ֆայլը կարանտինում է"
+        },
+        "approval": {
+          "requested": "Հաստատում է պահանջվում",
+          "api": "Հաստատման միացում"
+        },
+        "reminder": {
+          "due": "Հիշեցում"
+        },
+        "github": {
+          "review_requested": "Վերանայում է պահանջվում",
+          "assigned": "Հանձնարարվել է GitHub-ում",
+          "mentioned": "Նշվել է GitHub-ում",
+          "installation_removed": "GitHub մուտքը հանված է"
+        },
+        "instance": {
+          "strain": "Սերվերը ծանրաբեռնված է",
+          "sandbox_off": "Կոդի sandbox-ն անջատված է",
+          "update": "Bragnan-ի թարմացում",
+          "slow_request": "Դանդաղ հարցում",
+          "feature_request": "Պահանջված հատկություն",
+          "feature_settled": "Ձեր հարցումը հատկության համար",
+          "domain_failing": "Դոմենի հետ կապված խնդիր",
+          "setting_request": "Կարգավորում է պահանջվել",
+          "setting_settled": "Ձեր հարցումը կարգավորման համար"
+        },
+        "apps": {
+          "request": "Պահանջված հավելված կամ հմտություն",
+          "request_settled": "Ձեր հարցումը հավելվածի կամ հմտության համար",
+          "publication_settled": "Կատալոգի որոշում"
+        },
+        "app": {
+          "notification": "Հաղորդագրություն հավելվածից"
+        },
+        "registry": {
+          "submission": "Վերանայման հավելված",
+          "decision": "Որոշում Ձեր հավելվածի վերաբերյալ"
+        },
+        "skill": {
+          "learned": "Սովորած հմտություն"
+        },
+        "run": {
+          "limit": "Հարցում սահմանաչափի վրա",
+          "stopped_by_admin": "Ադմինիստրատորի կողմից դադարեցված հարցում"
+        },
+        "training": {
+          "finished": "Ուսուցումն ավարտված է"
+        },
+        "subject": {
+          "digest": "Օրական ամփոփում"
+        }
+      },
+      "places": {
+        "permissions": "Թույլտվություններ",
+        "notifications": "Ծանուցումներ"
+      }
+    },
     "steered": "Հրահանգն ավելացված է: Bragnan-ը հաշվի կառնի այն:",
     "demo": {
       "notice": "Հորինված տվյալներ: Այն, ինչ փոխում եք, կորչում է, երբ դուրս եք գալիս:",
@@ -6980,6 +8582,95 @@
       "approvals": "{count, plural, one {ერთი მოქმედება ელოდება შენს პასუხს.} other {# მოქმედებები ელოდებიან შენს პასუხს.}}"
     },
     "hologram": "რას აკეთებს Bragnan: {action}",
+    "habits": {
+      "title": "Bragnan-ს შეუძლია ეს საქმე აგარიდოთ",
+      "approval": "{count, plural, one {ბოლო დროს “{name}” დაამტკიცეთ {count} მოთხოვნაში და არასოდეს უარგიყვიათ. დავუშვათ კითხვის გარეშე?} other {ბოლო დროს “{name}” დაამტკიცეთ {count} მოთხოვნაში და არასოდეს უარგიყვიათ. დავუშვათ კითხვის გარეშე?}}",
+      "allow": "დაშვება ამიერიდან",
+      "ask": "კვლავ მკითხოს",
+      "allowed": "Bragnan აღარ იკითხავს ამის შესახებ. უკან დასაბრუნებლად: {place}.",
+      "notification": "{count, plural, one {თქვენ წაშალეთ {count} შეტყობინება “{name}” გახსნის გარეშე. შევწყვიტოთ მათი გაგზავნა აპის გარეთ?} other {თქვენ ზედიზედ წაშალეთ {count} შეტყობინება “{name}” გახსნის გარეშე. შევწყვიტოთ მათი გაგზავნა აპის გარეთ?}}",
+      "stop": "გაგზავნის შეწყვეტა",
+      "send": "გაგზავნის გაგრძელება",
+      "stopped": "ეს შეტყობინებები ახლა რჩება აპში. უკან დასაბრუნებლად: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "შეხსენება",
+          "assigned": "თქვენთვის მინიჭებული"
+        },
+        "person": {
+          "birthday": "დაბადების დღე",
+          "birthday_soon": "მალე დაბადების დღე"
+        },
+        "system": {
+          "test": "ტესტი"
+        },
+        "automation": {
+          "notice": "ავტომატიზაცია",
+          "failed": "ავტომატიზაცია ჩავარდა",
+          "budget": "ავტომატიზაციის ბიუჯეტი ამოწურულია",
+          "approval": "დასამტკიცებელი პროგრამა",
+          "wake_limit": "ავტომატიზაცია: გაღვიძების ლიმიტი ამოწურულია",
+          "result": "ავტომატიზაციის შედეგი",
+          "paused": "ავტომატიზაცია შეჩერებულია"
+        },
+        "file": {
+          "quarantined": "ფაილი კარანტინშია"
+        },
+        "approval": {
+          "requested": "საჭიროა დამტკიცება",
+          "api": "დასამტკიცებელი კავშირი"
+        },
+        "reminder": {
+          "due": "შეხსენება"
+        },
+        "github": {
+          "review_requested": "მოთხოვნილია განხილვა",
+          "assigned": "GitHub-ზე მინიჭებული",
+          "mentioned": "ნახსენები GitHub-ზე",
+          "installation_removed": "GitHub-ზე წვდომა მოხსნილია"
+        },
+        "instance": {
+          "strain": "სერვერი იტანჯება",
+          "sandbox_off": "კოდის სანდბოქსი გამორთულია",
+          "update": "Bragnan-ის განახლება",
+          "slow_request": "ნელი მოთხოვნა",
+          "feature_request": "მოთხოვნილი ფუნქცია",
+          "feature_settled": "თქვენი მოთხოვნა ფუნქციაზე",
+          "domain_failing": "პრობლემა დომენთან",
+          "setting_request": "მოთხოვნილი პარამეტრი",
+          "setting_settled": "თქვენი მოთხოვნა პარამეტრზე"
+        },
+        "apps": {
+          "request": "მოთხოვნილი აპი ან უნარი",
+          "request_settled": "თქვენი მოთხოვნა აპზე ან უნარზე",
+          "publication_settled": "კატალოგის გადაწყვეტილება"
+        },
+        "app": {
+          "notification": "შეტყობინება აპიდან"
+        },
+        "registry": {
+          "submission": "აპი განსახილველად",
+          "decision": "გადაწყვეტილება თქვენს აპზე"
+        },
+        "skill": {
+          "learned": "უნარი შესწავლილია"
+        },
+        "run": {
+          "limit": "მოთხოვნა ლიმიტზე",
+          "stopped_by_admin": "მოთხოვნა შეჩერებულია ადმინისტრატორის მიერ"
+        },
+        "training": {
+          "finished": "სწავლა დასრულებულია"
+        },
+        "subject": {
+          "digest": "დღიური შეჯამება"
+        }
+      },
+      "places": {
+        "permissions": "ნებართვები",
+        "notifications": "შეტყობინებები"
+      }
+    },
     "steered": "ინსტრუქცია დამატებულია. Bragnan გაითვალისწინებს.",
     "demo": {
       "notice": "ფიქტიური მონაცემები. რასაც შეცვლით, გაქრება, როცა წახვალთ.",
@@ -7358,6 +9049,95 @@
       "approvals": "{count, plural, one {Bir eylem cevabınızı bekliyor.} other {# eylem cevabınızı bekliyor.}}"
     },
     "hologram": "Bragnan'ın yaptığı: {action}",
+    "habits": {
+      "title": "Bragnan sizi bundan kurtarabilir",
+      "approval": "{count, plural, one {Son zamanlarda “{name}” eylemini {count} istekte onayladınız ve hiç reddetmediniz. Size sorulmadan izin verilsin mi?} other {Son zamanlarda “{name}” eylemini {count} istekte onayladınız ve hiç reddetmediniz. Size sorulmadan izin verilsin mi?}}",
+      "allow": "Bundan sonra izin ver",
+      "ask": "Bana sormaya devam et",
+      "allowed": "Bragnan artık bunu sormayacak. Geri almak için: {place}.",
+      "notification": "{count, plural, one {{count} “{name}” mesajını açmadan kaldırdınız. Uygulama dışına gönderilmesin mi?} other {Üst üste {count} “{name}” mesajını açmadan kaldırdınız. Uygulama dışına gönderilmesin mi?}}",
+      "stop": "Göndermeyi bırak",
+      "send": "Göndermeye devam et",
+      "stopped": "Bu mesajlar artık uygulamada kalıyor. Geri almak için: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Hatırlatıcı",
+          "assigned": "Size atandı"
+        },
+        "person": {
+          "birthday": "Doğum Günü",
+          "birthday_soon": "Yakında doğum günü"
+        },
+        "system": {
+          "test": "Test"
+        },
+        "automation": {
+          "notice": "Otomasyon",
+          "failed": "Otomasyon başarısız",
+          "budget": "Otomasyon bütçesine ulaşıldı",
+          "approval": "Onaylanacak program",
+          "wake_limit": "Otomasyon: uyandırma limitine ulaşıldı",
+          "result": "Otomasyon sonucu",
+          "paused": "Otomasyon duraklatıldı"
+        },
+        "file": {
+          "quarantined": "Dosya karantinaya alındı"
+        },
+        "approval": {
+          "requested": "Onay gerekli",
+          "api": "Onaylanacak bağlantı"
+        },
+        "reminder": {
+          "due": "Hatırlatıcı"
+        },
+        "github": {
+          "review_requested": "İnceleme istendi",
+          "assigned": "GitHub'da atandı",
+          "mentioned": "GitHub'da bahsedildi",
+          "installation_removed": "GitHub erişimi kaldırıldı"
+        },
+        "instance": {
+          "strain": "Sunucu zorlanıyor",
+          "sandbox_off": "Kod korumalı alanı kapalı",
+          "update": "Bragnan Güncellemesi",
+          "slow_request": "Yavaş istek",
+          "feature_request": "Özellik talebi",
+          "feature_settled": "Özellik talebiniz",
+          "domain_failing": "Alan adı sorunu",
+          "setting_request": "Ayar talep edildi",
+          "setting_settled": "Ayar talebiniz"
+        },
+        "apps": {
+          "request": "Uygulama veya beceri talebi",
+          "request_settled": "Uygulama veya beceri talebiniz",
+          "publication_settled": "Katalog kararı"
+        },
+        "app": {
+          "notification": "Bir uygulamadan mesaj"
+        },
+        "registry": {
+          "submission": "İncelenecek uygulama",
+          "decision": "Uygulamanız hakkında karar"
+        },
+        "skill": {
+          "learned": "Beceri öğrenildi"
+        },
+        "run": {
+          "limit": "Sınırdaki istek",
+          "stopped_by_admin": "Yönetici tarafından durdurulan istek"
+        },
+        "training": {
+          "finished": "Öğrenme tamamlandı"
+        },
+        "subject": {
+          "digest": "Günlük özet"
+        }
+      },
+      "places": {
+        "permissions": "İzinler",
+        "notifications": "Bildirimler"
+      }
+    },
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
     "demo": {
       "notice": "Kurgusal veriler. Değiştirdikleriniz ayrıldığınızda kaybolur.",
@@ -7736,6 +9516,95 @@
       "approvals": "{count, plural, one {Одно действие ожидает вашего ответа.} few {# действия ожидают вашего ответа.} many {# действий ожидают вашего ответа.} other {# действий ожидают вашего ответа.}}"
     },
     "hologram": "Что делает Bragnan: {action}",
+    "habits": {
+      "title": "Bragnan может избавить вас от этого",
+      "approval": "{count, plural, one {За последнее время вы одобрили «{name}» в {count} запросе и ни разу не отказали. Разрешить, не спрашивая вас?} few {За последнее время вы одобрили «{name}» в {count} запросах и ни разу не отказали. Разрешить, не спрашивая вас?} many {За последнее время вы одобрили «{name}» в {count} запросах и ни разу не отказали. Разрешить, не спрашивая вас?} other {За последнее время вы одобрили «{name}» в {count} запросах и ни разу не отказали. Разрешить, не спрашивая вас?}}",
+      "allow": "Разрешать впредь",
+      "ask": "Продолжать спрашивать меня",
+      "allowed": "Bragnan больше не будет об этом спрашивать. Чтобы отменить: {place}.",
+      "notification": "{count, plural, one {Вы удалили {count} сообщение «{name}», не открыв его. Больше не отправлять их за пределы приложения?} few {Вы удалили {count} сообщения «{name}» подряд, не открыв их. Больше не отправлять их за пределы приложения?} many {Вы удалили {count} сообщений «{name}» подряд, не открыв их. Больше не отправлять их за пределы приложения?} other {Вы удалили {count} сообщений «{name}» подряд, не открыв их. Больше не отправлять их за пределы приложения?}}",
+      "stop": "Больше не отправлять",
+      "send": "Продолжать отправлять",
+      "stopped": "Теперь эти сообщения остаются в приложении. Чтобы отменить: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Напоминание",
+          "assigned": "Назначено вам"
+        },
+        "person": {
+          "birthday": "День рождения",
+          "birthday_soon": "Скоро день рождения"
+        },
+        "system": {
+          "test": "Тест"
+        },
+        "automation": {
+          "notice": "Автоматизация",
+          "failed": "Автоматизация не удалась",
+          "budget": "Бюджет автоматизации исчерпан",
+          "approval": "Программа на утверждение",
+          "wake_limit": "Автоматизация: достигнут лимит пробуждений",
+          "result": "Результат автоматизации",
+          "paused": "Автоматизация приостановлена"
+        },
+        "file": {
+          "quarantined": "Файл помещен в карантин"
+        },
+        "approval": {
+          "requested": "Требуется утверждение",
+          "api": "Подключение для утверждения"
+        },
+        "reminder": {
+          "due": "Напоминание"
+        },
+        "github": {
+          "review_requested": "Запрошен ревью",
+          "assigned": "Назначено на GitHub",
+          "mentioned": "Упоминание на GitHub",
+          "installation_removed": "Доступ к GitHub удален"
+        },
+        "instance": {
+          "strain": "Сервер перегружен",
+          "sandbox_off": "Песочница кода отключена",
+          "update": "Обновление Bragnan",
+          "slow_request": "Медленный запрос",
+          "feature_request": "Запрос функции",
+          "feature_settled": "ваш запрос функции",
+          "domain_failing": "Проблема с доменом",
+          "setting_request": "Запрошенная настройка",
+          "setting_settled": "Ваш запрос настройки"
+        },
+        "apps": {
+          "request": "Запрос приложения или навыка",
+          "request_settled": "ваш запрос приложения или навыка",
+          "publication_settled": "Решение каталога"
+        },
+        "app": {
+          "notification": "Сообщение от приложения"
+        },
+        "registry": {
+          "submission": "Приложение для проверки",
+          "decision": "Решение по вашему приложению"
+        },
+        "skill": {
+          "learned": "Навык изучен"
+        },
+        "run": {
+          "limit": "Запрос на пределе",
+          "stopped_by_admin": "Запрос остановлен администратором"
+        },
+        "training": {
+          "finished": "Обучение завершено"
+        },
+        "subject": {
+          "digest": "Ежедневная сводка"
+        }
+      },
+      "places": {
+        "permissions": "Разрешения",
+        "notifications": "Уведомления"
+      }
+    },
     "steered": "Инструкция добавлена. Bragnan учтет ее.",
     "demo": {
       "notice": "Вымышленные данные. Всё, что вы измените, исчезнет при выходе.",
@@ -8114,6 +9983,95 @@
       "approvals": "{count, plural, one {Одна дія очікує вашої відповіді.} few {{count} дії очікують вашої відповіді.} many {{count} дій очікують вашої відповіді.} other {{count} дій очікують вашої відповіді.}}"
     },
     "hologram": "Що робить Bragnan: {action}",
+    "habits": {
+      "title": "Bragnan може позбавити вас цього клопоту",
+      "approval": "{count, plural, one {Ви схвалили “{name}” в {count} запиті останнім часом і ніколи не відмовляли. Дозволити без запитання?} few {Ви схвалили “{name}” в {count} запитах останнім часом і ніколи не відмовляли. Дозволити без запитання?} many {Ви схвалили “{name}” в {count} запитах останнім часом і ніколи не відмовляли. Дозволити без запитання?} other {Ви схвалили “{name}” в {count} запитах останнім часом і ніколи не відмовляли. Дозволити без запитання?}}",
+      "allow": "Дозволити відтепер",
+      "ask": "Продовжувати запитувати мене",
+      "allowed": "Bragnan більше не питатиме про це. Щоб скасувати: {place}.",
+      "notification": "{count, plural, one {Ви видалили {count} повідомлення “{name}”, не відкривши його. Більше не надсилати їх поза застосунком?} few {Ви видалили {count} повідомлення “{name}” поспіль, не відкривши їх. Більше не надсилати їх поза застосунком?} many {Ви видалили {count} повідомлень “{name}” поспіль, не відкривши їх. Більше не надсилати їх поза застосунком?} other {Ви видалили {count} повідомлень “{name}” поспіль, не відкривши їх. Більше не надсилати їх поза застосунком?}}",
+      "stop": "Більше не надсилати",
+      "send": "Продовжувати надсилати",
+      "stopped": "Ці повідомлення тепер залишаються в застосунку. Щоб скасувати: {place}.",
+      "kinds": {
+        "task": {
+          "reminder": "Нагадування",
+          "assigned": "Призначено вам"
+        },
+        "person": {
+          "birthday": "День народження",
+          "birthday_soon": "Скоро день народження"
+        },
+        "system": {
+          "test": "Тест"
+        },
+        "automation": {
+          "notice": "Автоматизація",
+          "failed": "Автоматизація не вдалася",
+          "budget": "Бюджет автоматизації вичерпано",
+          "approval": "Програма для затвердження",
+          "wake_limit": "Автоматизація: досягнуто ліміту пробуджень",
+          "result": "Результат автоматизації",
+          "paused": "Автоматизацію призупинено"
+        },
+        "file": {
+          "quarantined": "Файл у карантині"
+        },
+        "approval": {
+          "requested": "Потрібне затвердження",
+          "api": "З'єднання для схвалення"
+        },
+        "reminder": {
+          "due": "Нагадування"
+        },
+        "github": {
+          "review_requested": "Запит на рецензію",
+          "assigned": "Призначено на GitHub",
+          "mentioned": "Згадано на GitHub",
+          "installation_removed": "Доступ до GitHub видалено"
+        },
+        "instance": {
+          "strain": "Сервер страждає",
+          "sandbox_off": "Пісочниця коду вимкнена",
+          "update": "Оновлення Bragnan",
+          "slow_request": "Повільний запит",
+          "feature_request": "Запит функції",
+          "feature_settled": "Ваш запит на функцію",
+          "domain_failing": "Проблема з доменом",
+          "setting_request": "Запит налаштування",
+          "setting_settled": "Ваш запит налаштування"
+        },
+        "apps": {
+          "request": "Запит додатка або навички",
+          "request_settled": "Ваш запит на додаток або навичку",
+          "publication_settled": "Рішення каталогу"
+        },
+        "app": {
+          "notification": "Повідомлення від додатка"
+        },
+        "registry": {
+          "submission": "Додаток на перевірку",
+          "decision": "Рішення щодо вашого додатка"
+        },
+        "skill": {
+          "learned": "Навичка вивчена"
+        },
+        "run": {
+          "limit": "Запит на межі",
+          "stopped_by_admin": "Запит зупинено адміністратором"
+        },
+        "training": {
+          "finished": "Навчання завершено"
+        },
+        "subject": {
+          "digest": "Щоденне зведення"
+        }
+      },
+      "places": {
+        "permissions": "Дозволи",
+        "notifications": "Сповіщення"
+      }
+    },
     "steered": "Інструкцію додано. Bragnan врахує її.",
     "demo": {
       "notice": "Вигадані дані. Те, що ви змінюєте, зникає, коли ви виходите.",

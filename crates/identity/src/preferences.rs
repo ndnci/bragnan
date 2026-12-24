@@ -28,6 +28,16 @@ pub struct Preferences {
     pub corrections: bool,
     /// The requests they file under a topic themselves.
     pub corrections_topics: bool,
+    /// The files the assistant made that they put in another folder.
+    pub corrections_files: bool,
+    /// The tasks it created that they change.
+    pub corrections_tasks: bool,
+    /// What they approve each time: it is proposed to stop asking.
+    pub corrections_approvals: bool,
+    /// The messages they remove without opening them: it is proposed to stop sending them.
+    pub corrections_notifications: bool,
+    /// The email drafts they rewrite before sending them.
+    pub corrections_drafts: bool,
 }
 
 /// As the instance does, or as this person prefers (ADR-0116).
@@ -51,6 +61,11 @@ impl Default for Preferences {
             topics: TOPICS[0].into(),
             corrections: true,
             corrections_topics: true,
+            corrections_files: true,
+            corrections_tasks: true,
+            corrections_approvals: true,
+            corrections_notifications: true,
+            corrections_drafts: true,
         }
     }
 }
@@ -76,6 +91,16 @@ pub struct PreferencesUpdate {
     pub corrections: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections_topics: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corrections_files: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corrections_tasks: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corrections_approvals: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corrections_notifications: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corrections_drafts: Option<bool>,
 }
 
 impl PreferencesUpdate {
@@ -110,7 +135,7 @@ mod tests {
         );
         let later: Preferences = serde_json::from_str(r#"{"steps_open":true,"later":1}"#).unwrap();
         assert!(later.steps_open && later.cards_open && later.cards_private && later.hologram);
-        assert!(later.corrections && later.corrections_topics);
+        assert!(later.corrections && later.corrections_topics && later.corrections_drafts);
         let nothing = serde_json::to_string(&PreferencesUpdate::default()).unwrap();
         assert_eq!(nothing, "{}", "a choice left out is not written");
     }

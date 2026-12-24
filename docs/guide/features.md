@@ -95,7 +95,10 @@ write in it. ([ADR-0116](../architecture/adr/0116-topics-by-themselves.md))
 **Bragnan learns from what you correct.** Move a question about one of your two cats out of the topic about both, and the next
 similar one goes to the right place. One correction is a hint; several that agree become a habit. "Leave it here", when
 another topic is proposed, counts too. The list of what it learned is in **My Bragnan → Assistant**, where you remove a line,
-or turn learning off. Private requests teach it nothing. ([ADR-0134](../architecture/adr/0134-learning-from-corrections.md))
+or turn learning off. Private requests teach it nothing. The same goes for the folder you choose for its files, the list, the labels
+and the priority you give to its tasks, and what you change in the emails it drafts. A tool you approve each time, and messages you
+never open, are only proposed: Bragnan asks once whether to stop asking, or to stop sending, and a no is for good. Each has its
+own box to tick. ([ADR-0134](../architecture/adr/0134-learning-from-corrections.md))
 
 A topic gets a short title by itself; ask for another one ("give this
 conversation a better title") and Bragnan renames it.

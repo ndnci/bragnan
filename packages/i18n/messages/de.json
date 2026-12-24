@@ -2290,15 +2290,56 @@
       "help": "Du verschiebst eine Anfrage in ein anderes Thema oder lässt sie dort, wo sie ist, wenn Bragnan ein anderes vorschlägt: Beim nächsten Mal landet eine ähnliche Anfrage im richtigen Thema.",
       "filingOff": "Das ändert vorerst nichts: Du hast festgelegt, dass Anfragen nie von selbst verschoben werden."
     },
+    "files": {
+      "label": "Die Dateien, die es erstellt",
+      "help": "Du legst eine von Bragnan erstellte Datei in einen anderen Ordner: Wenn du dasselbe mit einer anderen ähnlichen Datei tust, legt Bragnan die nächsten selbst dort ab und sagt es dir."
+    },
+    "tasks": {
+      "label": "Die Aufgaben, die es erstellt",
+      "help": "Du änderst die Liste, die Labels oder die Priorität einer von Bragnan erstellten Aufgabe: Wenn du dasselbe mit einer anderen ähnlichen Aufgabe tust, werden die nächsten auf diese Weise erstellt."
+    },
+    "drafts": {
+      "label": "Die E-Mail-Entwürfe, die es schreibt",
+      "help": "Du schreibst einen Entwurf vor dem Senden um: Bragnan vergleicht ihn mit der von dir gesendeten E-Mail und liest den Unterschied, bevor es den nächsten schreibt. Es sucht einige Tage nach dieser E-Mail und gibt dann auf."
+    },
+    "approvals": {
+      "label": "Was ich immer freigebe",
+      "help": "Du gibst jedes Mal dieselbe Aktion frei: Bragnan schlägt vor, nicht mehr zu fragen. Von selbst hört es nie damit auf."
+    },
+    "notifications": {
+      "label": "Die Nachrichten, die ich nie öffne",
+      "help": "Du entfernst Nachrichten derselben Art, ohne sie zu öffnen: Bragnan schlägt vor, sie nicht mehr an deine Geräte, per E-Mail und in deinen Chats zu senden. Sie bleiben in der App, und nichts ändert sich, bis du zustimmst."
+    },
+    "proposals": {
+      "title": "Bragnan kann dir das ersparen",
+      "approval": "{count, plural, one {Du hast „{name}“ in letzter Zeit in {count} Anfrage freigegeben und nie abgelehnt. Ohne Nachfrage erlauben?} other {Du hast „{name}“ in letzter Zeit in {count} Anfragen freigegeben und nie abgelehnt. Ohne Nachfrage erlauben?}}",
+      "allow": "Ab jetzt erlauben",
+      "ask": "Weiter nachfragen",
+      "allowed": "Bragnan fragt nicht mehr danach. Rückgängig machen: {place}.",
+      "notification": "{count, plural, one {Du hast {count} Nachricht „{name}“ entfernt, ohne sie zu öffnen. Sie nicht mehr außerhalb der App senden?} other {Du hast {count} Nachrichten „{name}“ hintereinander entfernt, ohne sie zu öffnen. Sie nicht mehr außerhalb der App senden?}}",
+      "stop": "Nicht mehr senden",
+      "send": "Weiter senden",
+      "stopped": "Diese Nachrichten bleiben jetzt in der App. Rückgängig machen: {place}."
+    },
     "learned": {
       "title": "Was Bragnan gelernt hat",
-      "none": "Noch nichts. Wenn du eine Anfrage in ein anderes Thema verschiebst, siehst du es hier.",
+      "none": "Noch nichts. Wenn du etwas oben Aufgeführtes korrigierst, siehst du es hier.",
       "goes": "Gehört in „{title}“",
       "not": "nicht in „{title}“",
       "notNew": "nicht in ein eigenes Thema",
+      "top": "Kommt auf die oberste Ebene der Dateien",
+      "list": "Liste: „{title}“",
+      "noList": "Ohne Liste",
+      "labels": "Labels: {names}",
+      "noLabels": "Ohne Labels",
+      "priority": "Priorität: {name}",
+      "draft": "Vor dem Senden umgeschrieben",
+      "both": "Die beiden Texte vergleichen",
+      "written": "Was Bragnan schrieb",
+      "sent": "Was du gesendet hast",
       "forget": "Diese Korrektur vergessen",
       "forgetAll": "Alles vergessen",
-      "forgetAllConfirm": "{count, plural, one {Bragnan vergisst diese Korrektur. Deine Anfrage bleibt in ihrem Thema.} other {Bragnan vergisst diese {count} Korrekturen. Deine Anfragen bleiben in ihren Themen.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan vergisst diese Korrektur. Was du korrigiert hast, bleibt, wie es ist.} other {Bragnan vergisst diese {count} Korrekturen. Was du korrigiert hast, bleibt, wie es ist.}}",
       "more": "Alle {count} anzeigen"
     }
   },
@@ -10572,6 +10613,7 @@
       "files_purge": "Papierkorb leeren",
       "files_scan": "Virenprüfung einer Datei",
       "github_push_drafts": "Vorbereiten von Antworten auf GitHub",
+      "habits_draft": "Einen E-Mail-Entwurf mit dem Gesendeten vergleichen",
       "installs_count": "Anzahl der Installationen",
       "learning_reflect": "Lernen aus einer Anfrage",
       "learning_review": "Auswählen, was überprüft werden soll",

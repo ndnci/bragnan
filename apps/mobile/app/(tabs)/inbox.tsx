@@ -12,6 +12,7 @@ import { useInboxCount } from "@/board";
 import { useApi, useApp } from "@/state";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ProposalCard } from "@/ui/Proposal";
+import { HabitProposals } from "@/ui/HabitProposals";
 import { hourLabel, subjectName, subjectPreview } from "@/subjects";
 import { Button, Label, Note, Row, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
@@ -89,6 +90,7 @@ export default function Inbox() {
           ))}
         </View>
       )}
+      <HabitProposals />
       <View style={styles.section}>
         <Title>{t("notifications")}</Title>
         {items.length === 0 && !subjects.isLoading && <Note>{t("empty")}</Note>}

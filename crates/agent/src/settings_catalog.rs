@@ -82,6 +82,11 @@ pub const CATALOG: &[Setting] = &[
     setting("hologram", "general", "settings.hologram.label", "The sphere projects a small animation of what Bragnan is doing above it, while it works.", TOGGLE),
     setting("corrections", "agent", "corrections.all.label", "What the person corrects by hand (such as moving a request to another topic) teaches Bragnan to do it right the next time. Off: nothing is learned from it, and nothing learned from it is used.", TOGGLE),
     setting("corrections_topics", "agent", "corrections.topics.label", "The topics the person chooses for their requests teach Bragnan where the next ones go (needs corrections). The list of what was learned, where each line can be removed, is on the same screen.", TOGGLE),
+    setting("corrections_files", "agent", "corrections.files.label", "Where the person puts the files Bragnan made teaches it where the next ones like them go (needs corrections).", TOGGLE),
+    setting("corrections_tasks", "agent", "corrections.tasks.label", "What the person changes in the tasks Bragnan created (list, labels, priority) teaches it how to create the next ones like them (needs corrections).", TOGGLE),
+    setting("corrections_approvals", "agent", "corrections.approvals.label", "When the person approves the same tool each time, Bragnan proposes once to stop asking for it; it never stops by itself (needs corrections).", SCREEN),
+    setting("corrections_notifications", "agent", "corrections.notifications.label", "When the person removes the messages of a kind without opening them, Bragnan proposes once to stop sending them by push, email and chat; it never stops by itself (needs corrections).", TOGGLE),
+    setting("corrections_drafts", "agent", "corrections.drafts.label", "How the person rewrites an email draft before sending it teaches Bragnan how to write the next ones: it compares the draft with the sent email (needs corrections).", TOGGLE),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
     setting("voice.read_aloud", "voice", "voice.speakReplies", "Read Bragnan's answers aloud.", TOGGLE),
@@ -249,6 +254,11 @@ impl Snapshot {
             "hologram" => json!(u.preferences.hologram),
             "corrections" => json!(u.preferences.corrections),
             "corrections_topics" => json!(u.preferences.corrections_topics),
+            "corrections_files" => json!(u.preferences.corrections_files),
+            "corrections_tasks" => json!(u.preferences.corrections_tasks),
+            "corrections_approvals" => json!(u.preferences.corrections_approvals),
+            "corrections_notifications" => json!(u.preferences.corrections_notifications),
+            "corrections_drafts" => json!(u.preferences.corrections_drafts),
             "timezone" => json!(u.timezone),
             "voice.read_aloud" => json!(self.voice.speak_replies),
             "voice.conversation" => json!(self.voice.conversation),
@@ -372,8 +382,18 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
     let on = new.as_bool().unwrap_or_default();
     let number = new.as_f64().unwrap_or_default();
     match id {
-        "first_name" | "last_name" | "language" | "theme" | "hologram" | "corrections"
-        | "corrections_topics" | "timezone" => {
+        "first_name"
+        | "last_name"
+        | "language"
+        | "theme"
+        | "hologram"
+        | "corrections"
+        | "corrections_topics"
+        | "corrections_files"
+        | "corrections_tasks"
+        | "corrections_notifications"
+        | "corrections_drafts"
+        | "timezone" => {
             let mut u = ProfileUpdate::default();
             match id {
                 "first_name" => u.first_name = Some(text),
@@ -395,6 +415,30 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "corrections_topics" => {
                     u.preferences = Some(PreferencesUpdate {
                         corrections_topics: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "corrections_files" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        corrections_files: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "corrections_tasks" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        corrections_tasks: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "corrections_notifications" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        corrections_notifications: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "corrections_drafts" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        corrections_drafts: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }
