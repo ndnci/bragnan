@@ -75,6 +75,7 @@ its Conventional Commits.
 - **On a phone held on its side**, the message box is one line and the sphere goes to its corner: there is room for the answer.
 - **Nothing goes under the clock of a phone** when Bragnan is on its home screen: the buttons, the sphere and the windows start below it.
 - **While an answer is written**, the steps are shown whole or not at all, never cut in two.
+- In the phone app, a PDF, a video or a sound you send is a small card with its icon, as in the browser, and no longer its name in grey.
 - **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
   buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
 
