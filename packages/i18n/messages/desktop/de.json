@@ -35,13 +35,17 @@
     "shortcutMissing": "Dein System erlaubt keine Tastenkombinationen für Programme. In den eigenen Einstellungen kann eine für Bragnan vergeben werden.",
     "version": "Version {version}",
     "newer": "Version {version} dieser App ist verfügbar.",
-    "update": "Sieh, wie man aktualisiert"
+    "updateNow": "Jetzt aktualisieren",
+    "updateHelp": "Die App holt sie aus den Veröffentlichungen des Projekts, prüft, dass das Projekt sie signiert hat, und startet dann neu. Dein System fragt möglicherweise nach deinem Passwort.",
+    "updating": "Aktualisierung. Die App startet von selbst neu.",
+    "update": "Selbst herunterladen"
   },
   "tray": {
     "open": "Bragnan öffnen",
     "talk": "Mit Bragnan sprechen",
     "unread": "Ungelesene Benachrichtigungen: {count}",
     "settings": "Verbindungen und Optionen…",
+    "update": "Auf Version {version} aktualisieren…",
     "quit": "Bragnan beenden"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Dieser Code ist für eine andere Art von Gerät. Wähle in My Bragnan unter Geräte „Computer“ aus.",
     "browser": "Dein Browser konnte nicht geöffnet werden. Öffne diese Adresse selbst:",
     "signed_out": "Dieses Bragnan hat die Sitzung dieses Computers beendet. Verbinde den Computer erneut.",
-    "unknown": "Etwas ist schiefgelaufen. Versuche es erneut."
+    "unknown": "Etwas ist schiefgelaufen. Versuche es erneut.",
+    "update": "Das Update konnte nicht installiert werden. Es hat sich nichts geändert. Du kannst es selbst herunterladen.",
+    "update_unreachable": "Die Veröffentlichungen des Projekts antworten nicht. Überprüfe deine Verbindung und versuche es erneut.",
+    "update_not_yet": "Diese Version wird noch veröffentlicht. Versuche es in einer Stunde erneut.",
+    "update_not_ours": "Diese Datei ist nicht vom Projekt signiert. Sie wurde nicht installiert.",
+    "update_declined": "Es wurde nichts installiert: dein System hat deine Zustimmung nicht erhalten."
   }
 }
