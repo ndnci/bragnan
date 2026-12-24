@@ -106,7 +106,8 @@ function Form({
       {units.map((unit) => (
         <fieldset key={unit.id} className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
           <legend className="mb-2 p-0 text-[13px] font-semibold text-ink">{names(`${unit.id}.name`)}</legend>
-          <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
+          {/* Beside each other, two fields share their lines: a name and an explanation of one line or two. */}
+          <div className="grid gap-x-4 sm:grid-cols-2">
             {unit.fields.map((f) => {
               const limit = limits.get(f.name);
               const needs = FIELD_NEEDS[f.name];
@@ -114,9 +115,10 @@ function Form({
               const fixed = limit.source === "environment";
               const kind = kindOf(f.name);
               return (
-                <div key={f.name} className="flex min-w-0 flex-col justify-end gap-1">
+                <div key={f.name} className="row-span-5 grid min-w-0 grid-rows-subgrid pb-3">
                   <NumberInput
                     size="xs"
+                    className="row-span-3 grid grid-rows-subgrid"
                     label={names(`${unit.id}.${f.name}`)}
                     description={names(`${unit.id}.${f.name}Hint`)}
                     placeholder={t("auto", { value: said(f.name, limit.recommended) })}
@@ -133,7 +135,7 @@ function Form({
                     value={fixed ? limit.value : draft[f.name] ? Number(draft[f.name]) : ""}
                     onChange={(v) => setDraft((d) => ({ ...d, [f.name]: v === "" ? "" : String(v) }))}
                   />
-                  <small className="text-xs text-muted">
+                  <small className="mt-1 text-xs text-muted">
                     {fixed
                       ? t("fixed")
                       : t("recommended", {
@@ -143,7 +145,7 @@ function Form({
                         })}
                   </small>
                   {over.includes(f.name) && (
-                    <small role="status" className="flex items-start gap-1 text-xs text-warn">
+                    <small role="status" className="mt-1 flex items-start gap-1 text-xs text-warn">
                       <IconAlertTriangle size={14} className="mt-px shrink-0" aria-hidden="true" />
                       {t("tooMuch")}
                     </small>
