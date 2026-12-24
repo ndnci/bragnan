@@ -1,6 +1,6 @@
 # Bragnan for Dokploy (docs/operations/platforms.md). The values come from template.toml.
-# COMPOSE_PROFILES turns on the optional services: antivirus, voice, models, sandbox, with commas
-# between them. Written by scripts/platform-templates.py: change it there.
+# COMPOSE_PROFILES turns on the optional services: antivirus, voice, models, sandbox,
+# tunnels, with commas between them. Written by scripts/platform-templates.py: change it there.
 
 services:
   # PostgreSQL with pgvector.
@@ -57,6 +57,7 @@ services:
       - "BRAGNAN_LOCAL_MODELS_TOKEN=${BRAGNAN_LOCAL_MODELS_TOKEN}"
       - "BRAGNAN_LOCAL_MODELS_MEMORY=${BRAGNAN_LOCAL_MODELS_MEMORY:-}"
       - "BRAGNAN_SANDBOX_TOKEN=${BRAGNAN_SANDBOX_TOKEN}"
+      - "BRAGNAN_TUNNELS_TOKEN=${BRAGNAN_TUNNELS_TOKEN}"
       - "BRAGNAN_TRUST_PROXY_HEADERS=true"
     volumes:
       - "bragnan-objects:/var/lib/bragnan"
@@ -90,6 +91,7 @@ services:
       - "BRAGNAN_LOCAL_MODELS_TOKEN=${BRAGNAN_LOCAL_MODELS_TOKEN}"
       - "BRAGNAN_LOCAL_MODELS_MEMORY=${BRAGNAN_LOCAL_MODELS_MEMORY:-}"
       - "BRAGNAN_SANDBOX_TOKEN=${BRAGNAN_SANDBOX_TOKEN}"
+      - "BRAGNAN_TUNNELS_TOKEN=${BRAGNAN_TUNNELS_TOKEN}"
     volumes:
       - "bragnan-objects:/var/lib/bragnan"
       - "bragnan-secrets:/run/secrets/bragnan:ro"
@@ -146,6 +148,23 @@ services:
     mem_limit: 2g
     cpus: 2
     pids_limit: 128
+    restart: unless-stopped
+
+  # The WireGuard and Tailscale tunnels of the ways out (docs/operations/ways-out.md), in user
+  # space: no capability, no network device.
+  tunnels:
+    profiles: [tunnels]
+    image: "@IMAGE_PREFIX@/bragnan-tunnels:${BRAGNAN_VERSION:-@VERSION@}"
+    environment:
+      - "BRAGNAN_TUNNELS_TOKEN=${BRAGNAN_TUNNELS_TOKEN}"
+    volumes:
+      - "bragnan-tunnels:/var/lib/bragnan-tunnels"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp, "/run/bragnan-tunnels:uid=10001,gid=10001,mode=0700"]
+    mem_limit: 512m
+    pids_limit: 512
     restart: unless-stopped
 
   # Models that run on this server, with LocalAI (docs/operations/local-models.md); an administrator
@@ -225,6 +244,7 @@ volumes:
   bragnan-objects:
   bragnan-clamav:
   bragnan-voice-models:
+  bragnan-tunnels:
   bragnan-local-models:
   bragnan-local-models-engines:
   bragnan-local-models-settings:

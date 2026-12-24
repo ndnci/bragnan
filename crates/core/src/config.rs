@@ -5,7 +5,7 @@
 
 use std::{fmt, net::SocketAddr, path::PathBuf, str::FromStr};
 
-use crate::platform::{CLAMAV_ADDR, LOCAL_MODELS_URL, SANDBOX_URL, Service, VOICE_URL};
+use crate::platform::{CLAMAV_ADDR, LOCAL_MODELS_URL, SANDBOX_URL, Service, TUNNELS_URL, VOICE_URL};
 use crate::proxies::{Network, TrustedProxies};
 use crate::redact::Secret;
 
@@ -1573,6 +1573,9 @@ impl Config {
         let voice = voice_from(&|key: &str| match get(key).filter(|v| !v.trim().is_empty()) {
             None if key == "BRAGNAN_VOICE_URL" && platform_service(Service::Voice) => {
                 Some(VOICE_URL.to_owned())
+            }
+            None if key == "BRAGNAN_TUNNELS_URL" && platform_service(Service::Tunnels) => {
+                Some(TUNNELS_URL.to_owned())
             }
             value => value,
         })?;
@@ -4620,6 +4623,7 @@ mod tests {
             ("BRAGNAN_VOICE_TOKEN", "0123456789abcdef0123456789abcdef"),
             ("BRAGNAN_LOCAL_MODELS_TOKEN", "0123456789abcdef0123456789abcdef"),
             ("BRAGNAN_SANDBOX_TOKEN", "0123456789abcdef0123456789abcdef"),
+            ("BRAGNAN_TUNNELS_TOKEN", "0123456789abcdef0123456789abcdef"),
         ];
         let with = |pairs: &[(&str, &str)]| cfg(&[&base[..], pairs].concat());
         let on = |services: &'static str| {
@@ -4634,6 +4638,8 @@ mod tests {
         assert!(none.voice.is_none() && none.files.clamav_addr.is_none() && none.local_models.is_none());
         let models = on("models").local_models;
         assert_eq!(models.map(|m| m.url).as_deref(), Some("http://models:8080"));
+        let tunnels = on("tunnels").tunnels;
+        assert_eq!(tunnels.map(|t| t.url).as_deref(), Some("http://tunnels:8098"));
         let both = on("antivirus,voice");
         assert_eq!(both.files.clamav_addr.as_deref(), Some("clamav:3310"));
         assert_eq!(both.voice.map(|v| v.url).as_deref(), Some("http://voice:8096"));

@@ -11,7 +11,7 @@
 #   ./install.sh backup                back up the database, the files and (encrypted) the key
 #   ./install.sh restore FILE          restore a backup; what it replaces is kept aside
 #   ./install.sh component add NAME    turn an optional part on: antivirus, voice, models, sandbox,
-#                                      relaynest, search or signal
+#                                      relaynest, search, signal or tunnels
 #   ./install.sh component remove NAME turn it off again; its data stays
 #   ./install.sh status                containers, health checks and the instance doctor
 #   ./install.sh setup-link            a new one-time link to create the first administrator
@@ -253,7 +253,7 @@ while [ $# -gt 0 ]; do
       CMD=component
       COMPONENT_ACTION="${2:-}" COMPONENT="${3:-}"
       case "$COMPONENT_ACTION" in add | remove) ;; *) die "component add NAME, or component remove NAME" ;; esac
-      case "$COMPONENT" in antivirus | voice | models | sandbox | relaynest | search | signal) ;; *) die "the components are: antivirus, voice, models, sandbox, relaynest, search, signal" ;; esac
+      case "$COMPONENT" in antivirus | voice | models | sandbox | relaynest | search | signal | tunnels) ;; *) die "the components are: antivirus, voice, models, sandbox, relaynest, search, signal, tunnels" ;; esac
       shift 2
       ;;
     work)
@@ -1505,6 +1505,16 @@ voice_on() {
   [ "$DRY" = 1 ] || service_token voice
 }
 
+# The tunnels of the ways out (ADR-0137): each person, or an administrator for everyone, then sets theirs up
+# in the app.
+tunnels_on() {
+  add_profile tunnels
+  env_default BRAGNAN_TUNNELS_IMAGE "$(image_prefix)bragnan-tunnels"
+  env_put BRAGNAN_TUNNELS_URL http://tunnels:8098
+  env_put BRAGNAN_TUNNELS_TOKEN_FILE /run/secrets/bragnan/tunnels.token
+  [ "$DRY" = 1 ] || service_token tunnels
+}
+
 # Models that run on this server (ADR-0087). The image for NVIDIA cards follows this installer, like
 # the other one follows compose.yml; a card is used when Docker has NVIDIA's runtime.
 NVIDIA_MODELS_IMAGE_12="localai/localai:v5.3.0-gpu-nvidia-cuda-12@sha256:869debc49d324b910ddd4b3d56540c4daa9218252a353418599633e06c5c4e1b"
@@ -1709,6 +1719,7 @@ cmd_component() {
       relaynest) env_put BRAGNAN_RELAYNEST_URL "" ;;
       search) search_off ;;
       signal) env_put BRAGNAN_SIGNAL_URL "" ;;
+      tunnels) env_put BRAGNAN_TUNNELS_URL "" ;;
     esac
     drop_profile "$COMPONENT"
     [ "$DRY" = 1 ] && return
@@ -1733,6 +1744,7 @@ cmd_component() {
       relaynest) relaynest_on ;;
       search) search_on ;;
       signal) signal_on ;;
+      tunnels) tunnels_on ;;
       sandbox)
         SANDBOX=1
         sandbox 0

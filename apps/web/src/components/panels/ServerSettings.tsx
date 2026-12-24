@@ -89,9 +89,12 @@ function Parts({
         intro={t("parts.onPlatform", { platform: platform.platform })}
       >
         <div className="flex flex-col gap-3">
-          {(["antivirus", "voice", "models"] as const).map((part) => {
-            // A template made before the models had a service of their own.
-            const off = blocked ?? (part === "models" && !platform.offers_models ? "old_template" : null);
+          {(["antivirus", "voice", "models", "tunnels"] as const).map((part) => {
+            // A template made before the models, or the tunnels, had a service of their own.
+            const missing =
+              (part === "models" && !platform.offers_models) ||
+              (part === "tunnels" && !platform.offers_tunnels);
+            const off = blocked ?? (missing ? "old_template" : null);
             return (
               <DisabledReason key={part} reason={off && t(`parts.blocked.${off}`)} className="flex">
                 <Switch
@@ -123,7 +126,7 @@ function Parts({
       >
         <Command>{server.manager ? "./install.sh status" : "./install.sh install --manager"}</Command>
         <ul className="m-0 mt-3 flex list-none flex-col gap-3 p-0">
-          {(["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal"] as const).map(
+          {(["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal", "tunnels"] as const).map(
             (part) => (
               <li
                 key={part}

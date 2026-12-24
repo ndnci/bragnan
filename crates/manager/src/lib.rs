@@ -37,10 +37,12 @@ pub enum Component {
     Search,
     /// signal-cli, the Signal account the assistant speaks as (ADR-0104).
     Signal,
+    /// The WireGuard and Tailscale tunnels of the ways out (ADR-0137).
+    Tunnels,
 }
 
 impl Component {
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::Antivirus,
         Self::Voice,
         Self::Models,
@@ -48,6 +50,7 @@ impl Component {
         Self::Relaynest,
         Self::Search,
         Self::Signal,
+        Self::Tunnels,
     ];
 
     /// Its name for `install.sh`, which is also its Compose service and profile.
@@ -60,6 +63,7 @@ impl Component {
             Self::Relaynest => "relaynest",
             Self::Search => "search",
             Self::Signal => "signal",
+            Self::Tunnels => "tunnels",
         }
     }
 

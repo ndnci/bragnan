@@ -7762,6 +7762,11 @@
         "name": "Signal service (signal-cli)",
         "what": "Lets the assistant write and answer on Signal, as a Signal account linked to a phone. Once it runs, set Signal up in Administration, Connected services, then link the phone.",
         "removing": "The assistant stops answering on Signal. The account’s keys stay on the disk and come back if you install it again."
+      },
+      "tunnels": {
+        "name": "Tunnels (WireGuard, Tailscale)",
+        "what": "Lets the assistant reach websites through a home connection or a VPN, when a site refuses the address of this server. Once it runs, each person sets theirs up in My Bragnan, Ways out.",
+        "removing": "The ways out by WireGuard or Tailscale stop working, and what goes only through them stops with them: nothing goes directly instead. They come back if you install it again."
       }
     },
     "backups": {

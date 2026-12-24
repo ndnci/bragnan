@@ -454,6 +454,7 @@ async fn pull_images(install: &Install, release: &Release, version: &str) -> Res
             "server" => "BRAGNAN_SERVER_IMAGE",
             "web" => "BRAGNAN_WEB_IMAGE",
             "voice" => "BRAGNAN_VOICE_IMAGE",
+            "tunnels" => "BRAGNAN_TUNNELS_IMAGE",
             "manager" => "BRAGNAN_MANAGER_IMAGE",
             _ => "",
         };
@@ -477,6 +478,7 @@ fn used_images(profiles: &str) -> Vec<&'static str> {
     for (profile, image) in [
         ("manager", "manager"),
         ("voice", "voice"),
+        ("tunnels", "tunnels"),
         ("sandbox", "sandbox-runtime"),
     ] {
         if on(profile) {
