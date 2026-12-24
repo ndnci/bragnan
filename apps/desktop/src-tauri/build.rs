@@ -10,6 +10,7 @@ fn main() {
         "forget",
         "set_option",
         "update",
+        "update_now",
     ]);
     if let Err(e) = tauri_build::try_build(tauri_build::Attributes::new().app_manifest(commands)) {
         panic!("{e:#}");

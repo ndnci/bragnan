@@ -69,17 +69,20 @@ pub enum Topic {
     Instructions,
     /// Queries, pages or commands built from what someone typed.
     Injection,
+    /// What is its author's own, or somebody's around them, and not for everybody who installs it.
+    Personal,
     Other,
 }
 
 impl Topic {
-    pub const ALL: [Topic; 7] = [
+    pub const ALL: [Topic; 8] = [
         Self::Permissions,
         Self::Network,
         Self::Secrets,
         Self::Hidden,
         Self::Instructions,
         Self::Injection,
+        Self::Personal,
         Self::Other,
     ];
 
@@ -91,6 +94,7 @@ impl Topic {
             Self::Hidden => "hidden",
             Self::Instructions => "instructions",
             Self::Injection => "injection",
+            Self::Personal => "personal",
             Self::Other => "other",
         }
     }
@@ -109,8 +113,8 @@ pub struct Finding {
     pub path: Option<String>,
     #[serde(default)]
     pub line: Option<u32>,
-    /// What the host found by itself: `hidden_characters`, `packed_code` or `unused_host`. The
-    /// screens translate it.
+    /// What the host found by itself: `hidden_characters`, `packed_code`, `unused_host`, or one of the
+    /// `personal_` codes (`email`, `phone`, `iban`, `name`, `link`). The screens translate it.
     #[serde(default)]
     pub code: Option<String>,
     /// The explanation, in the person's language; for the host's findings, the value of the code's
@@ -168,6 +172,11 @@ impl Review {
 
     pub fn critical(&self) -> bool {
         self.findings.iter().any(|f| f.severity == Severity::Critical)
+    }
+
+    /// Something of its author, or of somebody else, would be seen by everybody who installs it.
+    pub fn holds_personal(&self) -> bool {
+        self.findings.iter().any(|f| f.topic == Topic::Personal)
     }
 
     /// As it stands now: one that was interrupted has failed.
@@ -275,6 +284,11 @@ fn host(severity: Severity, topic: Topic, code: &str, at: Option<(&str, usize)>,
             "Invisible characters, or characters that change the order the code is shown in.".into()
         }
         "packed_code" => "Code packed or encoded on one very long line, which cannot be read.".into(),
+        "personal_email" => "An email address.".into(),
+        "personal_phone" => "A phone number.".into(),
+        "personal_iban" => "A bank account.".into(),
+        "personal_name" => "The full name of its author.".into(),
+        "personal_link" => "A link to a file or a person of its author.".into(),
         _ => format!("The app asks to reach {value}, and no file names this address."),
     };
     Finding {
@@ -324,8 +338,158 @@ pub fn scan(files: &BTreeMap<&str, &str>, manifest: &Manifest) -> Vec<Finding> {
     out
 }
 
-/// Refuses to send a draft that was not reviewed, or whose review found something critical.
-pub fn gate(d: &Draft) -> Result<&Review, Error> {
+/// Whose draft it is.
+#[derive(Debug, Default)]
+pub struct Author {
+    pub name: String,
+    pub email: String,
+}
+
+/// What of its author, or of people around them, an app would show to everybody who installs it: an
+/// answer kept as an app holds whatever that answer said. The manifest and the license name their
+/// author on purpose.
+pub fn personal(files: &BTreeMap<&str, &str>, author: &Author) -> Vec<Finding> {
+    let mut out: Vec<Finding> = Vec::new();
+    let own_name = author.name.trim().to_lowercase();
+    let own_email = author.email.trim().to_lowercase();
+    // One word alone is also a word of a language.
+    let named = own_name.split_whitespace().count() > 1;
+    let left_out = |p: &str| p == "manifest.json" || p.starts_with("LICENSE") || p == "NOTICE";
+    for (path, text) in files.iter().filter(|(p, _)| !left_out(p)) {
+        for (n, line) in text.lines().enumerate() {
+            let line = readable(line);
+            let mut found = |code: &str, value: &str| {
+                let known = out.iter().any(|f| {
+                    f.code.as_deref() == Some(code) && f.detail == value && f.path.as_deref() == Some(*path)
+                });
+                if !known {
+                    out.push(host(
+                        Severity::High,
+                        Topic::Personal,
+                        code,
+                        Some((path, n + 1)),
+                        value,
+                    ));
+                }
+            };
+            for e in emails(&line) {
+                if e.to_lowercase() == own_email || !is_example(&e) {
+                    found("personal_email", &e);
+                }
+            }
+            for p in phones(&line) {
+                found("personal_phone", &p);
+            }
+            for i in ibans(&line) {
+                found("personal_iban", &i);
+            }
+            if named && *path != crate::manifest::README && line.to_lowercase().contains(&own_name) {
+                found("personal_name", author.name.trim());
+            }
+            if path.ends_with(".md") && (line.contains("](/files") || line.contains("](/people")) {
+                found("personal_link", "");
+            }
+        }
+    }
+    out
+}
+
+fn emails(line: &str) -> Vec<String> {
+    let inside = |c: char| c.is_alphanumeric() || matches!(c, '.' | '_' | '-' | '+' | '@');
+    line.split(|c| !inside(c))
+        .map(|w| w.trim_matches(|c: char| matches!(c, '.' | '-' | '+' | '_')))
+        .filter(|w| {
+            let Some((user, domain)) = w.split_once('@') else {
+                return false;
+            };
+            let end = domain.rsplit_once('.').map_or("", |(_, e)| e);
+            !user.is_empty()
+                && !domain.contains('@')
+                && end.len() >= 2
+                && end.chars().all(char::is_alphabetic)
+        })
+        .map(str::to_owned)
+        .collect()
+}
+
+/// Addresses kept for examples (RFC 2606), which are nobody's.
+fn is_example(email: &str) -> bool {
+    let domain = email.rsplit('@').next().unwrap_or_default().to_lowercase();
+    let last = domain.rsplit('.').next().unwrap_or_default();
+    matches!(last, "example" | "test" | "invalid" | "localhost")
+        || ["example.com", "example.org", "example.net"]
+            .iter()
+            .any(|d| domain == *d || domain.ends_with(&format!(".{d}")))
+}
+
+/// Phone numbers in their international form: any other is a number like another.
+fn phones(line: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for (at, _) in line.match_indices('+') {
+        if line[..at].ends_with(|c: char| c.is_alphanumeric()) {
+            continue;
+        }
+        let rest = &line[at + 1..];
+        let end = rest
+            .find(|c: char| {
+                !(c.is_ascii_digit() || matches!(c, ' ' | '.' | '-' | '(' | ')' | '\u{a0}' | '\u{202f}'))
+            })
+            .unwrap_or(rest.len());
+        let number = rest[..end].trim_end_matches(|c: char| !c.is_ascii_digit());
+        let digits = number.chars().filter(char::is_ascii_digit).count();
+        if (8..=15).contains(&digits) && number.starts_with(|c: char| c.is_ascii_digit() && c != '0') {
+            out.push(format!("+{number}"));
+        }
+    }
+    out
+}
+
+/// Bank accounts: their check digits tell them from any other text.
+fn ibans(line: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let bytes = line.as_bytes();
+    for at in 0..bytes.len() {
+        let starts = bytes[at..].len() >= 15
+            && bytes[at..at + 2].iter().all(u8::is_ascii_uppercase)
+            && bytes[at + 2..at + 4].iter().all(u8::is_ascii_digit)
+            && (at == 0 || !bytes[at - 1].is_ascii_alphanumeric());
+        if !starts {
+            continue;
+        }
+        let mut account = String::new();
+        let mut found = None;
+        for (n, b) in bytes[at..].iter().enumerate() {
+            match b {
+                b'A'..=b'Z' | b'0'..=b'9' if account.len() < 34 => account.push(char::from(*b)),
+                b' ' if !account.is_empty() => continue,
+                _ => break,
+            }
+            if account.len() >= 15 && right_iban(&account) {
+                found = Some(at + n + 1);
+            }
+        }
+        if let Some(end) = found {
+            out.push(line[at..end].to_owned());
+        }
+    }
+    out
+}
+
+fn right_iban(account: &str) -> bool {
+    let (head, body) = account.split_at(4);
+    let mut rest = 0u32;
+    for c in body.chars().chain(head.chars()) {
+        let Some(v) = c.to_digit(36) else {
+            return false;
+        };
+        rest = (rest * if v > 9 { 100 } else { 10 } + v) % 97;
+    }
+    rest == 1
+}
+
+/// Refuses to send a draft that was not reviewed, whose review found something critical, or that shows
+/// something personal to everybody, unless its author says that it stays (`keep_personal`).
+pub fn gate(d: &Draft, keep_personal: bool) -> Result<&Review, Error> {
     let refuse = |code: &str, message: &str| {
         let mut e = Error::field("app", code);
         e.message = message.into();
@@ -347,6 +511,10 @@ pub fn gate(d: &Draft) -> Result<&Review, Error> {
         Some(r) if r.critical() => Err(refuse(
             "review_critical",
             "The security review found a critical problem. Fix it, build the draft and review it again.",
+        )),
+        Some(r) if !keep_personal && r.holds_personal() => Err(refuse(
+            "personal_data",
+            "This draft holds something personal, which everybody who installs the app would see.",
         )),
         Some(r) => Ok(r),
     }
@@ -410,6 +578,58 @@ pub async fn save(db: &Db, scope: Scope, id: Uuid, review: &Review) -> Result<bo
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used)]
     use super::*;
+
+    #[test]
+    fn what_is_personal_is_found_and_examples_are_not() {
+        let page = "Customers: Paola Rossi, paola@rossi.it, +39 06 1234 5678.\n\
+                    Write to help@example.com. 1 + 2 000 000 000 = a lot.\n\
+                    IBAN GB82 WEST 1234 5698 7654 32, order AB12 3456 7890 1234.\n\
+                    [The file](/files?open=1)\n";
+        let files = BTreeMap::from([
+            ("page.md", page),
+            ("README.md", "Made by Paola Rossi."),
+            ("manifest.json", "{\"author\": \"Paola Rossi, me@home.net\"}"),
+        ]);
+        let author = Author {
+            name: "Paola Rossi".into(),
+            email: "me@example.com".into(),
+        };
+        let found: Vec<_> = personal(&files, &author)
+            .into_iter()
+            .map(|f| (f.code.unwrap(), f.detail, f.line.unwrap()))
+            .collect();
+        let one = |code: &str, value: &str, line: u32| (code.to_owned(), value.to_owned(), line);
+        assert_eq!(
+            found,
+            [
+                one("personal_email", "paola@rossi.it", 1),
+                one("personal_phone", "+39 06 1234 5678", 1),
+                one("personal_name", "Paola Rossi", 1),
+                one("personal_iban", "GB82 WEST 1234 5698 7654 32", 3),
+                one("personal_link", "", 4),
+            ]
+        );
+        // The catalog is told what kind of thing it is, never the thing.
+        assert!(
+            personal(&files, &author)
+                .iter()
+                .all(|f| !f.english.to_lowercase().contains("rossi"))
+        );
+        let mine = BTreeMap::from([("app.js", "send('me@example.com')")]);
+        assert_eq!(personal(&mine, &author).len(), 1);
+    }
+
+    #[test]
+    fn something_personal_is_sent_only_when_its_author_says_so() {
+        let mut review = Review::new(1, State::Done);
+        review.findings = personal(
+            &BTreeMap::from([("page.md", "Call +33 6 12 34 56 78")]),
+            &Author::default(),
+        );
+        assert!(review.holds_personal() && !review.critical());
+        assert_eq!(review.sent()["findings"][0]["topic"], "personal");
+        assert_eq!(review.sent()["findings"][0]["detail"], "A phone number.");
+    }
 
     fn manifest(network: &[&str]) -> Manifest {
         Manifest::parse(

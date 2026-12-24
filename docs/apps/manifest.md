@@ -63,6 +63,7 @@ error rather than a silent no-op. Localized texts are objects keyed by language 
 | `script`       | with tools      | A JavaScript file instead of a module, at most 1 MB. See [JavaScript](javascript.md).    |
 | `tools`        | no              | Up to 32 tools (below).                                                                  |
 | `ui`           | no              | `entry`: an HTML page shown in a sandboxed frame. See [Interfaces](interfaces.md).        |
+| `page`         | no              | `entry`: a Markdown page with views, instead of `ui`. See [A page without code](#a-page-without-code). |
 | `migrations`   | no              | SQL files run once each, in order, against the app's database. Needs `storage`.         |
 | `screenshots`  | to publish      | Images of the app at work, ten at most.                                                  |
 
@@ -92,6 +93,33 @@ Schema 2 adds what the Apps screen and the catalog show ([ADR-0065](../architect
 People review these as a list (`network:api.example.org`, `storage:10`, `secret:token`,
 `notifications`, plus `tool:<name>:write` and `tool:<name>:external` for tools that change things).
 An update that adds any entry needs their approval again; lowering storage does not.
+
+## A page without code
+
+`"page"` makes an app of an answer ([ADR-0139](../architecture/adr/0139-apps-made-from-answers.md)): a Markdown file with
+the views of the assistant's answers, sliders, quantities and buttons included. Nothing runs. People get one with **Make an app of
+this** on an answer; it needs schema 2, and goes with neither `ui` nor a skill.
+
+```json
+"page": {
+  "entry": "page.md",
+  "connections": [
+    {
+      "name": "shop",
+      "title": { "en": "Shop" },
+      "setup": { "base_url": "https://api.shop.example/v1", "auth": { "as": "bearer" } },
+      "reads": ["GET /orders"],
+      "sends": ["POST /orders/{id}/sent"]
+    }
+  ]
+}
+```
+
+- `connections` says which APIs the page needs, by the name its views use. `setup` is a service of Bragnan's list, or an
+  address and the way to sign in, **never a key**: each person chooses one of their own connections after the installation.
+- `reads` and `sends` are written by the build, from the views. A package whose lists do not match its page is refused.
+- They are permissions: `api_read:shop:GET /orders`, `api_send:shop:POST /orders/{id}/sent`.
+- A draft is not published with something personal in its page unless its author says so.
 
 ## Tools
 

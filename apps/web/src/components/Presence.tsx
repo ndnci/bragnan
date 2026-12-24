@@ -1,8 +1,7 @@
 "use client";
 
-import { Button, Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
+import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
 import { useElementSize, useMediaQuery } from "@mantine/hooks";
-import { IconCompass } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -37,7 +36,6 @@ import { HOME, routeOf, signInPath } from "@/lib/routes";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { PHONE } from "@/lib/screen";
-import { useNoTopic } from "@/lib/requests";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
@@ -47,9 +45,11 @@ import { Composer, type OutgoingFile } from "./Composer";
 import { confirmAction } from "./Confirm";
 import { choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
+import { FirstWays } from "./FirstWays";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
+import { useNotify } from "./panels/ui";
 import { LateWork } from "./LateWork";
 import { ServerState } from "./ServerState";
 import { SubscriptionReturn } from "./panels/Subscriptions";
@@ -70,6 +70,9 @@ const Onboarding = dynamic(() => import("./Onboarding"));
 
 /** The sphere's area at its full size: smaller when the composer is tall or the window low, so the greeting stays above it. */
 const OPEN_SIZE = "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-170px),min(510px,92vw))]";
+/** The same, less the room of the buttons under the greeting (FirstWays), which leave when the menu opens. */
+const REST_SIZE =
+  "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-var(--first-ways,0px)-170px),min(510px,92vw))]";
 
 const noopSubscribe = () => () => {};
 
@@ -129,8 +132,6 @@ export function Presence({ opening }: { opening?: string }) {
         }
       : null;
   const setRun = useUi((s) => s.openRequest);
-  // Someone who never asked anything is offered a way to begin.
-  const lost = useNoTopic(agent.ready && !requestId && can(me.data?.role, "ask"));
   // The cards of the requests (ADR-0094), and the topic of the one on screen.
   const wide = useMediaQuery("(min-width: 1240px)", true, { getInitialValueInEffect: false });
   const news = useLiveCards(!!me.data);
@@ -175,12 +176,15 @@ export function Presence({ opening }: { opening?: string }) {
     else if (presence === "speaking") setPresence("idle");
   }, [speaking]);
 
-  const fail = (e: unknown) =>
+  const notify = useNotify();
+  const fail = (e: unknown) => {
+    if (e instanceof ApiError && e.blocked) return notify.error(e);
     notifications.show({
       message: errorMessage(e, t),
       color: "red",
       closeButtonProps: { "aria-label": t("common.close") },
     });
+  };
 
   const qc = useQueryClient();
   const place = choicePlace(useCurrentWorkspace());
@@ -502,7 +506,7 @@ export function Presence({ opening }: { opening?: string }) {
               ? ""
               : run && !menuOpen
                 ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
-                : OPEN_SIZE
+                : REST_SIZE
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
@@ -555,17 +559,12 @@ export function Presence({ opening }: { opening?: string }) {
             >
               {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
             </h1>
-            {lost && (
-              <Button
-                variant="default"
-                radius="xl"
-                className="first-talk mt-4"
-                leftSection={<IconCompass size={17} stroke={1.6} aria-hidden="true" />}
-                loading={startRun.isPending}
-                onClick={() => void send(t("presence.startAsk"), [], true, NO_OPTIONS, undefined, true)}
-              >
-                {t("presence.start")}
-              </Button>
+            {!requestId && (
+              <FirstWays
+                ready={agent.ready}
+                busy={startRun.isPending}
+                onStart={() => void send(t("presence.startAsk"), [], true, NO_OPTIONS, undefined, true)}
+              />
             )}
           </>
         )}

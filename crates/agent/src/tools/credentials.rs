@@ -28,9 +28,12 @@ use bragnan_vault::created;
 use bragnan_vault::generate;
 use bragnan_vault::items::{self, ItemQuery};
 use bragnan_vault::store::{self, NewSecret, SecretKind};
+use bragnan_ways_out::{Tunnels, Use};
 use serde::Serialize;
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
+
+use crate::ways::{self, Taken};
 
 use super::{Effect, Risk, Shown, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
@@ -50,7 +53,7 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
         Arc::new(FindCredentials),
         Arc::new(CreateCredential),
         Arc::new(ConfirmCredential),
-        Arc::new(CallApi),
+        Arc::new(CallApi { tunnels: None }),
     ]
 }
 
@@ -459,7 +462,10 @@ async fn personal_workspace(tx: &mut bragnan_db::Tx) -> Result<uuid::Uuid, ToolE
 
 // ── call_api ─────────────────────────────────────────────────────────────────
 
-struct CallApi;
+/// `tunnels`: the service that keeps those of the ways out open.
+pub struct CallApi {
+    pub tunnels: Option<Tunnels>,
+}
 
 static CALL: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: CALL_API,
@@ -659,9 +665,28 @@ impl Tool for CallApi {
                 max: MAX_RESPONSE,
                 timeout: Duration::from_secs(30),
             };
-            let answer = http::send(call, &auth, key.as_mut())
+            let (by, spare) = ways::for_site(&ctx, Use::Apis, &host, self.tunnels.as_ref()).await?;
+            let failed = |f: Failure, by: Option<&Taken>| match (f, by) {
+                (Failure::WayOut(why), Some(t)) => ways::broken(&t.label, why),
+                (f, _) => refused(&f, &host),
+            };
+            let mut answer = http::send(call.clone(), &auth, key.as_mut(), by.as_ref().map(|t| &t.out))
                 .await
-                .map_err(|f| refused(&f, &host))?;
+                .map_err(|f| failed(f, by.as_ref()))?;
+            if let Some(refusal) = answer.refused {
+                // The site never read the call: it is sent once more, by the way out kept for this.
+                let Some(spare) = spare else {
+                    let tried = by.as_ref().map(|t| t.label.as_str());
+                    return Err(ways::refused(refusal, tried, &host));
+                };
+                let other = ways::open(&spare, self.tunnels.as_ref()).await?;
+                answer = http::send(call, &auth, key.as_mut(), Some(&other.out))
+                    .await
+                    .map_err(|f| failed(f, Some(&other)))?;
+                if let Some(refusal) = answer.refused {
+                    return Err(ways::refused(refusal, Some(&other.label), &host));
+                }
+            }
             let mut content = format!("HTTP {}", answer.status);
             if !answer.content_type.is_empty() {
                 content.push_str(&format!("\nContent-Type: {}", answer.content_type));

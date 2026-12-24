@@ -10,7 +10,7 @@ everything once, with these placeholders, and each platform turns them into its 
 
   {public_url}         the https address of the web app
   {secret:NAME}        a password the platform generates (postgres, dbowner)
-  {token:NAME}         a token shared by the server and an optional service (voice, models, sandbox)
+  {token:NAME}         a token shared by the server and an optional service (voice, models, sandbox, tunnels)
   {master_key}         the vault master key the platform generates (Coolify, Dokploy)
 
 There is no shell, SQL or script in any of them: what a deployment needs before the server starts
@@ -57,6 +57,7 @@ SERVER_ENV = [
     "BRAGNAN_LOCAL_MODELS_TOKEN={token:models}",
     "BRAGNAN_LOCAL_MODELS_MEMORY=${BRAGNAN_LOCAL_MODELS_MEMORY:-}",
     "BRAGNAN_SANDBOX_TOKEN={token:sandbox}",
+    "BRAGNAN_TUNNELS_TOKEN={token:tunnels}",
 ]
 
 SERVER_VOLUMES = ["bragnan-objects:/var/lib/bragnan", "bragnan-secrets:/run/secrets/bragnan:ro"]
@@ -179,6 +180,23 @@ SERVICES = [
         },
     },
     {
+        "name": "tunnels",
+        "optional": "tunnels",
+        "about": (
+            "The WireGuard and Tailscale tunnels of the ways out (docs/guide/ways-out.md), in user "
+            "space: no capability, no network device."
+        ),
+        "spec": {
+            "image": image("bragnan-tunnels"),
+            "environment": ["BRAGNAN_TUNNELS_TOKEN={token:tunnels}"],
+            "volumes": ["bragnan-tunnels:/var/lib/bragnan-tunnels"],
+            **LOCKED,
+            "tmpfs": ["/tmp", "/run/bragnan-tunnels:uid=10001,gid=10001,mode=0700"],
+            "mem_limit": "512m",
+            "pids_limit": 512,
+        },
+    },
+    {
         "name": "models",
         "optional": "models",
         "about": (
@@ -278,6 +296,7 @@ COOLIFY = {
     "token:voice": "${SERVICE_PASSWORD_64_VOICE}",
     "token:models": "${SERVICE_PASSWORD_64_MODELS}",
     "token:sandbox": "${SERVICE_PASSWORD_64_SANDBOX}",
+    "token:tunnels": "${SERVICE_PASSWORD_64_TUNNELS}",
 }
 
 # Dokploy: template.toml generates the values, Compose reads them.
@@ -289,6 +308,7 @@ DOKPLOY_ENV = {
     "token:voice": ("BRAGNAN_VOICE_TOKEN", "${password:64}"),
     "token:models": ("BRAGNAN_LOCAL_MODELS_TOKEN", "${password:64}"),
     "token:sandbox": ("BRAGNAN_SANDBOX_TOKEN", "${password:64}"),
+    "token:tunnels": ("BRAGNAN_TUNNELS_TOKEN", "${password:64}"),
 }
 DOKPLOY = {k: "${" + v[0] + "}" for k, v in DOKPLOY_ENV.items()}
 
@@ -414,12 +434,12 @@ COOLIFY_HEADER = f"""# documentation: @DOCS_URL@/operations/platforms
 #
 # Bragnan for Coolify (docs/operations/platforms.md). Coolify generates the passwords, the tokens
 # and the vault key (SERVICE_*). COMPOSE_PROFILES turns on the optional services: antivirus, voice,
-# models, sandbox, with commas between them. {GENERATED}
+# models, sandbox, tunnels, with commas between them. {GENERATED}
 """
 
 DOKPLOY_HEADER = f"""# Bragnan for Dokploy (docs/operations/platforms.md). The values come from template.toml.
-# COMPOSE_PROFILES turns on the optional services: antivirus, voice, models, sandbox, with commas
-# between them. {GENERATED}
+# COMPOSE_PROFILES turns on the optional services: antivirus, voice, models, sandbox,
+# tunnels, with commas between them. {GENERATED}
 """
 
 
@@ -471,7 +491,7 @@ def openship():
     values.update({k: "{{config:" + v[0] + "}}" for k, v in OPENSHIP_CONFIG.items()})
     # It cannot generate a key in that format: `init` creates one in the volume. Without optional
     # services, nothing needs a token. An empty variable is left out.
-    values.update({"master_key": "", "token:voice": "", "token:models": "", "token:sandbox": ""})
+    values.update({"master_key": "", "token:voice": "", "token:models": "", "token:sandbox": "", "token:tunnels": ""})
     services = []
     for svc in SERVICES:
         if svc.get("optional") or "openship" not in svc.get("platforms", ("openship",)):

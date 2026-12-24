@@ -10,6 +10,8 @@ its Conventional Commits.
 - **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
   your computer and a shortcut from any program. Type the address of your Bragnan, press **Connect this computer** in your
   browser, and it is ready. Several Bragnan fit in the same app. The page has no access to your computer.
+- **The app updates itself when you ask.** When your Bragnan has a later version, press **Update now**: the app takes it from the
+  releases of the project, checks its signature, and starts again.
 - The files for Windows and macOS are not signed by Microsoft or Apple yet: the guide says what the system shows, and what to do.
 - **Devices** names what each device is, in your language.
 
@@ -33,6 +35,13 @@ its Conventional Commits.
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
 
+### Backups
+- **Your own backups**, under **My Bragnan → Backups**: everything you have at one moment, to go back to it without touching what the
+  others have. One is made by itself before every import, and before you go back to another one.
+- **The backups of the server are listed in Administration → Server**, and an administrator restores one with a click. What is there now is
+  backed up first, and comes back by itself if Bragnan does not start.
+- `install.sh restore` refuses a backup made by a newer version, and `--tidy` removes what it had kept aside.
+
 ### Reading answers
 - **In full screen, go from one answer to the next.** Arrows on each side of the page, the first and the last question of the topic, and
   the arrow keys of the keyboard. Your question is there too, as a message above its answer.
@@ -55,6 +64,8 @@ its Conventional Commits.
 
 ### Support
 - **My Bragnan → Support**, and the settings of the phone app: the Discord to ask and talk, and GitHub to report a bug or propose an idea.
+- **Sponsor Bragnan.** **My Bragnan → Support** says where to give to the project, once or every month: GitHub Sponsors, on the
+  page of NDNCI, the organization that makes it. The repository has its **Sponsor** button, and Bragnan and the terminal know the address.
 - **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
   proof of calculation, a few seconds once a week. **Administration → Updates** still shows everything that is sent.
 
@@ -73,6 +84,23 @@ its Conventional Commits.
   understood, and remembers it once you agree. Then it offers what to begin with.
 - **Your own card** in **Memory → People**, first in the list and marked **You**.
 
+### When something is full
+- **Bragnan says what it waits for.** All the places to run a program taken, the server busy with other requests, your storage
+  full: it is written under the request, with the time it has waited, and with buttons for what can be done: make room, change
+  the limit, or see what the server is doing. In the web app, on the phone and in the terminal.
+- A program waits for its place, up to half a minute, instead of failing at once.
+- Whoever runs the server is told once when a limit is often reached. **Health** lists these limits, with what the server could take.
+
+### Ways out
+- **Sites that refuse your server can see another address.** Some shops and services turn away everything that comes from a server. Under
+  **My Bragnan → Ways out**, let your assistant go out by your home: with Tailscale, or with the WireGuard file of your internet box or of a
+  Raspberry Pi. It is free. A VPN or a proxy you already have works too.
+- **You choose what goes through it** (the pages it reads, its browser, your connected APIs, its programs) **and when**: always, for some
+  sites, or only when a site refuses.
+- **Bragnan says when it would help.** When a site refuses the address of the server, a card under the answer offers to set one up.
+- It checks which address sites really see, and nothing leaves by the server in place of a way out that fails.
+- Administrators can set one for everyone, and install the **Tunnels** part that Tailscale and WireGuard need.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
@@ -87,6 +115,7 @@ its Conventional Commits.
 - **On a phone held on its side**, the message box is one line and the sphere goes to its corner: there is room for the answer.
 - **Nothing goes under the clock of a phone** when Bragnan is on its home screen: the buttons, the sphere and the windows start below it.
 - **While an answer is written**, the steps are shown whole or not at all, never cut in two.
+- In the phone app, a PDF, a video or a sound you send is a small card with its icon, as in the browser, and no longer its name in grey.
 - **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
   buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
 
@@ -105,6 +134,24 @@ its Conventional Commits.
 - **Health** also says whether web search, memory search and a chat app are set up, with a button to do it.
 - A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
 - The inbox of the phone app reads what is new each time you open it.
+
+### Answers connected to your APIs
+- **A table, a chart, figures or cards can show what an API says now**, once you connected it: the answer reads it again when you
+  open it, or every so often while it is on screen. A gear at the top right says how long what was read is kept and how
+  often it is read again, set by your assistant to begin with.
+- **Buttons and forms can send to your APIs**: a booking, a contact, an order marked as sent. You press, never your assistant; the first
+  time, a window says where it goes and what leaves. Deleting is asked every time.
+- Your key never leaves your server, a view can only read, and only what you filled in is sent.
+- On the phone too; in the terminal and in chats, an answer shows what it read.
+
+### Apps made from an answer
+- **An answer with settings, quantities or an API can become an app of yours**: the button at the top of the answer keeps it as it is, sliders,
+  tables and buttons included, in **Apps**. Ask your assistant, or use the phone app, too.
+- **Configure** chooses which of your connections an app goes through, or adds one; **Ask Bragnan to configure it for me** has your
+  assistant do it. Your keys stay in your vault, whoever made the app.
+- Installing such an app says what it reads and what its buttons send, line by line.
+- **Before an app is published, what is personal in it is shown**: an address, a phone number, your name. Have it corrected, or send it
+  as it is.
 
 ### Pictures
 - **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
@@ -135,6 +182,8 @@ its Conventional Commits.
   topic…** or **Create a new topic…**. The phone app has them all too.
 
 ### Moving from another assistant
+- **I come from another assistant**: a button under the greeting, on the web and on the phone, opens the import until you brought
+  something or asked your first question.
 - **Twenty more assistants**: Claude, Gemini, Grok, DeepSeek, Mistral, Perplexity, OpenBot, Open WebUI, LibreChat, LobeHub,
   AnythingLLM, Jan and others, besides OpenClaw, Hermes Agent, Claude Code and ChatGPT. Choose yours in the list to see where
   its data is.
@@ -148,6 +197,7 @@ its Conventional Commits.
   kept, encrypted, until you delete it.
 - **On your phone too**: open the archive in the phone app, choose what comes and follow the steps.
 - **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
+- **Undo an import** with one button: what it brought goes away, what you did since stays.
 
 ### Font
 - **Inter comes with Bragnan**, on the web, in the browser extension, on the phone and on paper: the app looks the same on every

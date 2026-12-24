@@ -1,10 +1,11 @@
 "use client";
 
 import { Alert, Button, Loader } from "@mantine/core";
-import { IconShieldSearch } from "@tabler/icons-react";
+import { IconShieldSearch, IconSparkles } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { DisabledReason, InfoBadge } from "@/components/Explain";
 import { useReviewAppDraft, type AppDraft, type AppDraftReview } from "@/lib/api";
+import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { useNotify } from "../ui";
 
@@ -37,7 +38,7 @@ export function DraftReview({ draft }: { draft: AppDraft }) {
           {t("running")}
         </p>
       ) : (
-        r && <Outcome review={r} />
+        r && <Outcome review={r} draft={draft} />
       )}
       {!running && (
         <div className="flex flex-col gap-1">
@@ -60,8 +61,9 @@ export function DraftReview({ draft }: { draft: AppDraft }) {
   );
 }
 
-function Outcome({ review }: { review: AppDraftReview }) {
+function Outcome({ review, draft }: { review: AppDraftReview; draft: AppDraft }) {
   const t = useTranslations("drafts.review");
+  const ask = useUi((s) => s.draftRequest);
   const ago = useRelativeTime();
   if (review.state === "failed")
     return (
@@ -74,6 +76,23 @@ function Outcome({ review }: { review: AppDraftReview }) {
       {review.blocks && (
         <Alert color="red" title={t("criticalTitle")}>
           {t("criticalBody")}
+        </Alert>
+      )}
+      {review.personal && (
+        <Alert color="orange" title={t("personal.title")}>
+          <div className="flex flex-col items-start gap-3">
+            {t("personal.body")}
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconSparkles size={14} aria-hidden="true" />}
+              onClick={() =>
+                ask(t("personal.fixSay", { name: draft.name ?? draft.app_id ?? "", id: draft.id }))
+              }
+            >
+              {t("personal.fix")}
+            </Button>
+          </div>
         </Alert>
       )}
       <p className="m-0 text-xs text-muted">

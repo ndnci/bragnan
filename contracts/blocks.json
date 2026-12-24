@@ -1,0 +1,38 @@
+{
+  "about": "What holds a request, a file or a program back, and what can be done about it (ADR-0142). `wait`: it passes by itself. `free`: the screen where people make room. `raise`: the setting of the instance that allows more, by its id and its field (crates/settings/src/catalog.rs), and its screen. `look`: the screen that says more. `server`: a larger server is the last way. `told`: administrators are told when it happens often. Every limit an administrator sets is in a `raise`, or in `silent` with the reason why nothing is held back by it. Each kind has its texts in the catalogs (`blocks.kinds`, `blocks.names`, `blocks.buttons`). A model that does not answer and a request at one of its own limits say what to do on their own cards (ADR-0076, ADR-0098).",
+  "often": 3,
+  "kinds": {
+    "sandbox_programs": {
+      "wait": true,
+      "raise": { "setting": "sandbox_programs", "field": "runs", "screen": "/admin/instance" },
+      "server": true,
+      "told": true
+    },
+    "sandbox_workshops": {
+      "wait": true,
+      "free": "/account/workshop",
+      "raise": { "setting": "sandbox_workshops", "field": "workshops", "screen": "/admin/instance" },
+      "server": true,
+      "told": true
+    },
+    "requests_at_once": { "wait": true, "free": "/requests" },
+    "worker_full": { "wait": true, "look": "/admin/work", "server": true, "told": true },
+    "server_strained": { "wait": true, "look": "/admin/work", "server": true },
+    "storage_quota": {
+      "free": "/files",
+      "raise": { "setting": "storage_quota", "field": "value", "screen": "/admin/retention" }
+    },
+    "file_size": { "raise": { "setting": "max_upload", "field": "value", "screen": "/admin/retention" } },
+    "service_unreachable": { "wait": true, "look": "/health" }
+  },
+  "silent": {
+    "api_rate": "protects the instance from a program that asks without end: a person who uses the app does not reach it",
+    "backups": "how many backups of the server are kept, and for how long",
+    "device": "how long a phone stays connected, after which it asks to sign in",
+    "push_contact": "an address, not a limit",
+    "sandbox_builds": "what compiling an app may take: a program that takes more says so itself",
+    "session": "how long a sign-in lasts, after which it is asked again",
+    "trash": "how long the trash is kept",
+    "usage_detail": "how long the detail of the spending is kept"
+  }
+}

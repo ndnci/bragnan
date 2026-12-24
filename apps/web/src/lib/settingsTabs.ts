@@ -18,6 +18,7 @@ import {
   IconFileImport,
   IconFlask,
   IconGauge,
+  IconHistory,
   IconId,
   IconLifebuoy,
   IconLink,
@@ -30,6 +31,7 @@ import {
   IconPlugConnected,
   IconRefresh,
   IconRobot,
+  IconRouteAltLeft,
   IconServer2,
   IconActivityHeartbeat,
   IconServerCog,
@@ -192,6 +194,14 @@ export const settingsTabs: SettingsTab[] = [
   },
   { id: "connections", panel: "account", uses: "connect", group: "links", icon: IconLink, search: ["oauth"] },
   { id: "apis", panel: "account", uses: "connect", group: "links", icon: IconApi, search: ["apis"] },
+  {
+    id: "waysOut",
+    panel: "account",
+    uses: "connect",
+    group: "links",
+    icon: IconRouteAltLeft,
+    search: ["waysOut"],
+  },
   { id: "mcp", panel: "account", uses: "connect", group: "links", icon: IconPlugConnected, search: ["mcp"] },
   { id: "storage", panel: "account", group: "links", icon: IconDatabase, search: ["files.usage"] },
   { id: "drives", panel: "account", uses: "connect", group: "links", icon: IconCloud, search: ["drives"] },
@@ -211,6 +221,7 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconFileImport,
     search: ["agentImports"],
   },
+  { id: "backups", panel: "account", group: "links", icon: IconHistory, search: ["memberBackups"] },
 
   {
     id: "members",
@@ -427,6 +438,14 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.app_publishers",
       "options.units.trusted_proxies",
     ],
+  },
+  {
+    id: "sharedWaysOut",
+    panel: "admin",
+    needs: "server",
+    group: "server",
+    icon: IconRouteAltLeft,
+    search: ["waysOut"],
   },
   {
     id: "updates",

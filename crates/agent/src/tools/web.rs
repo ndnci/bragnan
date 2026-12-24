@@ -17,9 +17,12 @@ use bragnan_core::config::{SearchService, WebSearchConfig};
 use bragnan_memory::extract::{Extracted, Kind, decode_text};
 use bragnan_net::{Policy, Url};
 use bragnan_providers::BoxFuture;
+use bragnan_ways_out::{Refused, Tunnels, Use};
 use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
+
+use crate::ways::{self, Taken};
 
 use super::documents::{self, Documents};
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
@@ -45,12 +48,15 @@ pub struct WebAccess {
     pub search: Option<WebSearchConfig>,
     pub documents: Arc<Documents>,
     pub seen: Arc<Seen>,
+    /// The service that keeps the tunnels of the ways out open, when there is one.
+    pub tunnels: Option<Tunnels>,
 }
 
 pub fn all(access: WebAccess) -> Vec<Arc<dyn Tool>> {
     let mut tools: Vec<Arc<dyn Tool>> = vec![Arc::new(WebRead {
         documents: access.documents,
         seen: access.seen.clone(),
+        tunnels: access.tunnels.clone(),
     })];
     if let Some(search) = access.search {
         tools.push(Arc::new(WebSearch {
@@ -544,6 +550,7 @@ pub async fn bounded(mut res: bragnan_net::reqwest::Response, max: usize) -> Opt
 struct WebRead {
     documents: Arc<Documents>,
     seen: Arc<Seen>,
+    tunnels: Option<Tunnels>,
 }
 
 static READ_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
@@ -598,7 +605,7 @@ impl Tool for WebRead {
             let text = match self.documents.kept(&key) {
                 Some(t) => t,
                 None => {
-                    let text = read(&self.documents, &url).await?;
+                    let text = read(&ctx, self, &url).await?;
                     self.documents.keep(&key, text)
                 }
             };
@@ -660,9 +667,16 @@ impl Tool for WebRead {
     }
 }
 
-/// Fetches `url` and extracts its text, with the links of a page.
-async fn read(documents: &Documents, url: &str) -> Result<Extracted, ToolError> {
-    let res = bragnan_net::download::fetch(url, Policy::PublicOnly, Duration::from_secs(60))
+fn host_of(url: &str) -> String {
+    Url::parse(url)
+        .ok()
+        .and_then(|u| u.host_str().map(str::to_owned))
+        .unwrap_or_default()
+}
+
+async fn fetch(url: &str, by: Option<&Taken>) -> Result<bragnan_net::reqwest::Response, ToolError> {
+    let out = by.map(|t| &t.out);
+    bragnan_net::download::fetch_by(url, Policy::PublicOnly, Duration::from_secs(60), out)
         .await
         .map_err(|e| {
             ToolError::Failed(match e {
@@ -670,9 +684,49 @@ async fn read(documents: &Documents, url: &str) -> Result<Extracted, ToolError> 
                 bragnan_net::NetError::Forbidden => {
                     "This address is not on the public internet: it cannot be read.".into()
                 }
+                bragnan_net::NetError::WayOut(why) => {
+                    return ways::broken(by.map(|t| t.label.as_str()).unwrap_or_default(), why);
+                }
                 _ => "The page could not be reached.".into(),
             })
-        })?;
+        })
+}
+
+/// Whether the site refused the address the request came from. Reads the start of a refusal only.
+async fn refusal_of(res: &mut bragnan_net::reqwest::Response) -> Option<Refused> {
+    let status = res.status().as_u16();
+    if res.status().is_success() {
+        return None;
+    }
+    let mut page = Vec::new();
+    while page.len() < 20_000 {
+        match res.chunk().await {
+            Ok(Some(chunk)) => page.extend_from_slice(&chunk),
+            _ => break,
+        }
+    }
+    let headers = res.headers();
+    let header = |name: &str| headers.get(name)?.to_str().ok().map(str::to_owned);
+    bragnan_ways_out::by_address(status, header, &String::from_utf8_lossy(&page))
+}
+
+/// Fetches `url` and extracts its text, with the links of a page.
+async fn read(ctx: &ToolCtx, tool: &WebRead, url: &str) -> Result<Extracted, ToolError> {
+    let documents = &tool.documents;
+    let (by, spare) = ways::for_site(ctx, Use::Pages, &host_of(url), tool.tunnels.as_ref()).await?;
+    let mut res = fetch(url, by.as_ref()).await?;
+    if let Some(refusal) = refusal_of(&mut res).await {
+        // Once more, by the way out kept for this; never twice by the same one.
+        let Some(spare) = spare else {
+            let tried = by.as_ref().map(|t| t.label.as_str());
+            return Err(ways::refused(refusal, tried, &host_of(url)));
+        };
+        let other = ways::open(&spare, tool.tunnels.as_ref()).await?;
+        res = fetch(url, Some(&other)).await?;
+        if let Some(refusal) = refusal_of(&mut res).await {
+            return Err(ways::refused(refusal, Some(&other.label), &host_of(url)));
+        }
+    }
     let status = res.status();
     if !status.is_success() {
         return Err(ToolError::Failed(format!(

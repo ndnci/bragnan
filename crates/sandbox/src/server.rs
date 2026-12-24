@@ -14,6 +14,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, post},
 };
+use bragnan_core::blocks::{Blocked, Kind};
 use serde_json::json;
 use zeroize::Zeroizing;
 
@@ -27,8 +28,10 @@ use crate::{RunError, RunRequest};
 
 /// Largest request: the program and its inputs, base64-encoded.
 const MAX_REQUEST: usize = 12 * 1024 * 1024;
-/// How long a run waits for a free slot.
+/// How long what starts waits for a free place, when who asks does not say.
 const QUEUE_WAIT: Duration = Duration::from_secs(30);
+/// Says how many seconds to wait for a place: the client asks again by itself and tells people meanwhile.
+pub(crate) const WAIT_HEADER: &str = "bragnan-wait";
 
 pub struct Controller {
     pub docker: Docker,
@@ -95,6 +98,26 @@ impl Controller {
         decided.choose(chosen)?;
         self.apply(&decided);
         Ok(decided.report())
+    }
+
+    /// Every place is taken: how many there are, and how many this server could have.
+    fn full(&self, kind: Kind) -> Response {
+        let (key, count) = match kind {
+            Kind::SandboxWorkshops => ("workshops", self.workshops.places.count()),
+            _ => ("runs", self.slots.count()),
+        };
+        let recommended = self
+            .limits
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .recommended(key);
+        let count = u32::try_from(count).unwrap_or(u32::MAX);
+        let blocked = Blocked::new(kind).at(count, count).could_take(recommended);
+        (
+            StatusCode::TOO_MANY_REQUESTS,
+            Json(json!({ "error": RunError::Busy.to_string(), "blocked": blocked })),
+        )
+            .into_response()
     }
 
     /// What the sandbox may take of the server, for administrators.
@@ -183,6 +206,7 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
         status,
         Json(json!({
             "engine": engine,
+            "ways_out": true,
             "starts": c.docker.gate.starts(),
             "off": c.docker.gate.off(),
             "isolation": c.settings().isolation(),
@@ -303,9 +327,17 @@ async fn open_workshop(
     };
     match c
         .workshops
-        .open(&c.docker, &c.settings(), &c.sessions, id, &req)
+        .open(
+            &c.docker,
+            &c.settings(),
+            &c.sessions,
+            id,
+            &req,
+            patience(&headers),
+        )
         .await
     {
+        Err(RunError::Busy) => c.full(Kind::SandboxWorkshops),
         Ok(session) => {
             tracing::info!(reach = ?req.reach, "workshop open");
             Json(json!({ "id": session })).into_response()
@@ -441,6 +473,14 @@ fn done(result: Result<(), RunError>) -> Response {
     }
 }
 
+/// How long this request waits for a place.
+fn patience(headers: &HeaderMap) -> Duration {
+    headers
+        .get(WAIT_HEADER)
+        .and_then(|v| v.to_str().ok()?.parse().ok())
+        .map_or(QUEUE_WAIT, |secs| Duration::from_secs(secs).min(QUEUE_WAIT))
+}
+
 fn problem(status: StatusCode, message: &str) -> Response {
     (status, Json(json!({ "error": message }))).into_response()
 }
@@ -463,8 +503,9 @@ async fn run(State(c): State<Arc<Controller>>, headers: HeaderMap, body: axum::b
             "The request is not a valid run.",
         );
     };
-    let Ok(Ok(_permit)) = tokio::time::timeout(QUEUE_WAIT, c.slots.semaphore().acquire()).await else {
-        return problem(StatusCode::TOO_MANY_REQUESTS, &RunError::Busy.to_string());
+    let Ok(Ok(_permit)) = tokio::time::timeout(patience(&headers), c.slots.semaphore().acquire()).await
+    else {
+        return c.full(Kind::SandboxPrograms);
     };
     match runner::run(&c.docker, &c.settings(), &req).await {
         Ok(r) => {
@@ -513,7 +554,13 @@ async fn open_session(
     };
     match c
         .sessions
-        .open(&c.docker, &c.settings(), c.slots.semaphore(), &req)
+        .open(
+            &c.docker,
+            &c.settings(),
+            c.slots.semaphore(),
+            &req,
+            patience(&headers),
+        )
         .await
     {
         Ok(id) => {
@@ -521,6 +568,7 @@ async fn open_session(
             tracing::info!(network = req.network, "sandbox session opened");
             Json(json!({ "id": id })).into_response()
         }
+        Err(RunError::Busy) => c.full(Kind::SandboxPrograms),
         Err(e) => run_error(&e),
     }
 }

@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { locales } from "./index";
+import { withLimits } from "./limits";
 
 const messages = join(__dirname, "..", "messages");
 const file = join(messages, "shared", "mobile.json");
@@ -26,9 +27,12 @@ interface Web {
   presence: Texts & { state: Record<string, string>; speech: { approvals: string } };
   hologram: { label: string };
   cards: Texts;
-  answer: Texts & { copy: Texts };
+  answer: Texts & { copy: Texts; app: Texts };
   demo: Texts;
-  errors: { demo: string };
+  errors: { demo: string; fields: Record<string, string> };
+  memberBackups: Texts;
+  blocks: Texts;
+  waysOut: Texts;
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
   settings: { tabs: { permissions: string; notifications: string } };
@@ -45,8 +49,8 @@ const only = (texts: Texts, keys: string) => Object.fromEntries(keys.split(" ").
 /**
  * The texts of the web app that the phone app says too: the names of the tools and of their subjects,
  * why an action asks, what the sphere is doing, the steps of a request, everything a message can be sent
- * with, what it proposes to decide once, how an answer is read and copied, and the steps of the guide that
- * are the same.
+ * with, what it proposes to decide once, how an answer is read and copied, an app made of an answer, the
+ * person's own backups, and the steps of the guide that are the same.
  * Their catalogs are too big for a phone, and a second translation could say something else.
  */
 function shared() {
@@ -57,91 +61,124 @@ function shared() {
       const { next, back, done, leave, progress, tour } = web.guide;
       return [
         locale,
-        {
-          tools: web.tools.names,
-          subjects: web.tools.groups,
-          approval: { outsideContent, unknownAddress, named, fields },
-          presence: {
-            ...only(web.presence, "greeting start startAsk"),
-            state: web.presence.state,
-            approvals: web.presence.speech.approvals,
-          },
-          hologram: web.hologram.label,
-          habits: {
-            ...web.corrections.proposals,
-            kinds: web.inbox.kinds,
-            places: only(web.settings.tabs, "permissions notifications"),
-          },
-          reading: {
-            ...only(web.cards, "first previous next last noPrevious noNext position"),
-            ...only(web.answer.copy, "text picture copied failed"),
-            none: web.answer.none,
-            full: web.answer.fullScreen,
-          },
-          steered: web.run.steered,
-          demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },
-          run: {
-            ...only(web.run, "pause resume paused pauseRequested stopping thinking success"),
-            ...only(web.run.say, "queued doing answering concluding done"),
-            stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
-          },
-          atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost"),
-          composer: {
-            ...only(
-              web.composer,
-              "attach more remove stopping steer steerPlaceholder uploading stopReading tooLong model modelOffInstance modelOffHere modelLoading research researchHint researchOff budget",
+        withLimits(
+          {
+            tools: web.tools.names,
+            subjects: web.tools.groups,
+            approval: { outsideContent, unknownAddress, named, fields },
+            presence: {
+              ...only(web.presence, "greeting start startAsk fromAnother"),
+              state: web.presence.state,
+              approvals: web.presence.speech.approvals,
+            },
+            hologram: web.hologram.label,
+            habits: {
+              ...web.corrections.proposals,
+              kinds: web.inbox.kinds,
+              places: only(web.settings.tabs, "permissions notifications"),
+            },
+            reading: {
+              ...only(web.cards, "first previous next last noPrevious noNext position"),
+              ...only(web.answer.copy, "text picture copied failed"),
+              none: web.answer.none,
+              full: web.answer.fullScreen,
+            },
+            steered: web.run.steered,
+            makeApp: {
+              ...only(web.answer.app, "title intro keeps keys private name nameHint make"),
+              gone: web.errors.fields.api_gone,
+            },
+            demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },
+            run: {
+              ...only(web.run, "pause resume paused pauseRequested stopping thinking success"),
+              ...only(web.run.say, "queued held doing answering concluding done"),
+              stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
+            },
+            atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost"),
+            composer: {
+              ...only(
+                web.composer,
+                "attach more remove stopping steer steerPlaceholder uploading stopReading tooLong model modelOffInstance modelOffHere modelLoading research researchHint researchOff budget",
+              ),
+              attachments: only(
+                web.composer.attachments,
+                "list viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
+              ),
+              recent: only(web.composer.recent, "open title search empty noMatch error topic"),
+              voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
+            },
+            limits: only(
+              web.requestLimits,
+              "title help amount amountIn amountHelp noBudget invalidAmount time timeHelp noTime save chip",
             ),
-            attachments: only(
-              web.composer.attachments,
-              "list viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
+            blocks: only(web.blocks, "kinds buttons wait waited raise room noRoom ask"),
+            proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
+            models: only(
+              web.modelChoice,
+              "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip",
             ),
-            recent: only(web.composer.recent, "open title search empty noMatch error topic"),
-            voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
+            voice: {
+              ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
+              ...only(web.voice.modes, "localHint providerHint providerMissing"),
+            },
+            imports: {
+              ...only(
+                web.agentImports,
+                "title intro sources choose uploading reading history platforms providers status cards check undo",
+              ),
+              preview: only(
+                web.agentImports.preview,
+                "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel",
+              ),
+              report: only(web.agentImports.report, "title failed paused byHand left"),
+              digest: only(
+                web.agentImports.digest,
+                "choose chooseIntro documents files conversations none recent all nothing estimate title progress count status",
+              ),
+              steps: only(
+                web.agentImports.steps,
+                "title titleFailed names checkHint nothing of stoppedHere closable failed progress",
+              ),
+            },
+            waysOut: {
+              // The empty screen, the notes for administrators and the marks explained by a pointer are the web's.
+              ...Object.fromEntries(
+                Object.entries(web.waysOut).filter(
+                  ([key]) =>
+                    !/^(shared.*|empty|others|.*Info|own|vpns|tunnelsInstall|guideOf|editOf|checkOf|again)$/.test(
+                      key,
+                    ),
+                ),
+              ),
+              fields: only(
+                web.errors.fields,
+                "required invalid length too_many wireguard_file wireguard_route wireguard_endpoint again",
+              ),
+            },
+            guide: {
+              next,
+              back,
+              done,
+              leave,
+              progress,
+              sphereTitle: tour.sphere.title,
+              composerTitle: tour.composer.title,
+              inboxTitle: tour.inbox.title,
+              inbox: tour.inbox.body,
+            },
+            backups: {
+              ...only(
+                web.memberBackups,
+                "title intro byItself now full empty making failed reasons counts nothing size held restore delete deleteConfirm ask going left",
+              ),
+              why: only(
+                web.errors.fields,
+                "incorrect going_back import_under_way request_under_way backup_under_way too_many_backups backup_in_use backup_not_ready damaged_backup backup_too_new",
+              ),
+            },
           },
-          limits: only(
-            web.requestLimits,
-            "title help amount amountIn amountHelp noBudget invalidAmount time timeHelp noTime save chip",
-          ),
-          proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
-          models: only(
-            web.modelChoice,
-            "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip",
-          ),
-          voice: {
-            ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
-            ...only(web.voice.modes, "localHint providerHint providerMissing"),
-          },
-          imports: {
-            ...only(
-              web.agentImports,
-              "title intro sources choose uploading reading history platforms providers status cards check",
-            ),
-            preview: only(
-              web.agentImports.preview,
-              "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel",
-            ),
-            report: only(web.agentImports.report, "title failed paused byHand left"),
-            digest: only(
-              web.agentImports.digest,
-              "choose chooseIntro documents files conversations none recent all nothing estimate title progress count status",
-            ),
-            steps: only(
-              web.agentImports.steps,
-              "title titleFailed names checkHint nothing of stoppedHere closable failed progress",
-            ),
-          },
-          guide: {
-            next,
-            back,
-            done,
-            leave,
-            progress,
-            sphereTitle: tour.sphere.title,
-            composerTitle: tour.composer.title,
-            inboxTitle: tour.inbox.title,
-            inbox: tour.inbox.body,
-          },
-        },
+          locale,
+        ),
       ];
     }),
   );

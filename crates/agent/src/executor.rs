@@ -29,11 +29,13 @@
 use std::borrow::Cow;
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
+use std::pin::pin;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, LazyLock};
 use std::time::{Duration, Instant};
 
 use bragnan_core::access::Capability;
+use bragnan_core::blocks::Blocked;
 use bragnan_core::config::{Mode, RunLimits};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, db_err, sqlx};
@@ -412,7 +414,9 @@ static VIEWS: LazyLock<String> = LazyLock::new(|| {
          show numbers you \
          made up as facts. A number may be a formula (\"= price * people\") of the values of controls, which \
          recalculates as the user moves them; in any text, write {{= price * people | EUR}}. Text inside a \
-         view is Markdown; the text of tabs, accordions and callouts may hold views. Where nothing can be \
+         view is Markdown; the text of tabs, accordions and callouts may hold views. Data of a connected API \
+         that changes is not copied: give the view a source, and it stays up to date; a form or the button \
+         of a card can send to one with a call. Read view_help “live” before either. Where nothing can be \
          drawn (a chat app, an email), the same is written as text for you. The views (? may be left out; \
          what has no type is text):\n{}",
         bragnan_views::index()
@@ -1878,6 +1882,7 @@ fn error_record(content: impl Into<String>) -> ToolResultRecord {
         content: content.into(),
         is_error: true,
         subject: None,
+        blocked: None,
     }
 }
 
@@ -2321,7 +2326,10 @@ impl AgentLoop<'_> {
     /// The answer, its views that could not be drawn written again: asked once, of the same model,
     /// with those blocks alone. Whatever comes of it, there is an answer.
     async fn with_views_mended(&mut self, run: &Run, text: &str) -> Result<String, JobError> {
-        let wrong = bragnan_views::problems(text);
+        let mut wrong = bragnan_views::problems(text);
+        // What it shows of an API is read now: whoever opens the answer finds it there (ADR-0138).
+        wrong.extend(self.first_reading(run, text).await);
+        wrong.sort_by_key(|w| w.range.start);
         if wrong.is_empty() || !self.publish_deltas {
             return Ok(text.to_owned());
         }
@@ -2351,9 +2359,31 @@ impl AgentLoop<'_> {
             .await;
         self.publish_deltas = true;
         Ok(match again? {
-            Ok(turn) if !turn.cancelled => bragnan_views::mend(text, &turn.text),
+            Ok(turn) if !turn.cancelled => {
+                let mended = bragnan_views::mend(text, &wrong, &turn.text);
+                self.first_reading(run, &mended).await;
+                mended
+            }
             _ => text.to_owned(),
         })
+    }
+
+    /// The live views of an answer, read once; those that cannot be shown.
+    async fn first_reading(&self, run: &Run, text: &str) -> Vec<bragnan_views::Problem> {
+        let live = crate::live::Live {
+            db: self.db,
+            scope: self.scope,
+            envelope: self.envelope,
+            private: self.registry.apis_private(),
+            tunnels: self.registry.tunnels(),
+        };
+        crate::live::first_reading(live, run.id, text)
+            .await
+            .unwrap_or_else(|e| {
+                // The page reads them itself, and says what is wrong.
+                tracing::warn!(error = %e.message, "the live views of an answer were not read");
+                Vec::new()
+            })
     }
 
     fn current(&self) -> &Candidate {
@@ -3096,6 +3126,7 @@ impl AgentLoop<'_> {
                         content: reliability::given_back(content),
                         is_error: false,
                         subject: None,
+                        blocked: None,
                     })
                 } else if name == DELEGATE {
                     delegations += 1;
@@ -3315,6 +3346,7 @@ impl AgentLoop<'_> {
                         content: bounded(&out.content),
                         is_error: false,
                         subject: out.subject.clone(),
+                        blocked: None,
                     };
                     self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                         .await
@@ -3523,28 +3555,51 @@ impl AgentLoop<'_> {
                 content: bounded(&content),
                 is_error: false,
                 subject: None,
+                blocked: None,
             };
             return self
                 .finish_call(run, step.id, StepStatus::Succeeded, &summary, record)
                 .await;
         }
 
-        let outcome = tokio::select! {
-            () = self.stop.heard.cancelled() => {
-                // Worker shutdown: the step stays `running`; the next attempt replays or reconciles it.
-                self.stop.by_person()?;
-                let (status, summary, told) = if def.effect == Effect::Read {
-                    (StepStatus::Cancelled, "Stopped at your request.", "The user stopped this action.")
-                } else {
-                    (
-                        StepStatus::Uncertain,
-                        "Stopped at your request: whether this action took effect is unknown.",
-                        "The user stopped this action; whether it took effect is uncertain.",
-                    )
-                };
-                return self.finish_call(run, step.id, status, summary, error_record(told)).await;
+        // What waits for a place says so with its step, and when it has it.
+        let (told, mut heard) = tokio::sync::mpsc::unbounded_channel();
+        let mut calling = pin!(tokio::time::timeout(
+            def.timeout,
+            bragnan_sandbox::waiting::listened(told, tool.call(ctx, args)),
+        ));
+        let mut waits: Option<Blocked> = None;
+        let mut since = OffsetDateTime::now_utc();
+        let outcome = loop {
+            tokio::select! {
+                Some(blocked) = heard.recv() => {
+                    if blocked != waits {
+                        if let (None, Some(b)) = (&waits, &blocked) {
+                            since = OffsetDateTime::now_utc();
+                            bragnan_notify::blocks::met(self.db, b).await;
+                        }
+                        if let Err(e) = steps::waits(self.db, self.scope, run.id, step.id, blocked.as_ref(), since).await {
+                            tracing::warn!(error = %e, "a step that waits could not say so");
+                        }
+                        waits = blocked;
+                    }
+                }
+                () = self.stop.heard.cancelled() => {
+                    // Worker shutdown: the step stays `running`; the next attempt replays or reconciles it.
+                    self.stop.by_person()?;
+                    let (status, summary, told) = if def.effect == Effect::Read {
+                        (StepStatus::Cancelled, "Stopped at your request.", "The user stopped this action.")
+                    } else {
+                        (
+                            StepStatus::Uncertain,
+                            "Stopped at your request: whether this action took effect is unknown.",
+                            "The user stopped this action; whether it took effect is uncertain.",
+                        )
+                    };
+                    return self.finish_call(run, step.id, status, summary, error_record(told)).await;
+                }
+                r = &mut calling => break r,
             }
-            r = tokio::time::timeout(def.timeout, tool.call(ctx, args)) => r,
         };
         match outcome {
             Ok(Ok(out)) => {
@@ -3557,19 +3612,20 @@ impl AgentLoop<'_> {
                     content: bounded(&out.content),
                     is_error: false,
                     subject: out.subject.clone(),
+                    blocked: None,
                 };
                 self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                     .await
             }
             Ok(Err(e)) => {
-                self.finish_call(
-                    run,
-                    step.id,
-                    StepStatus::Failed,
-                    e.shown(),
-                    error_record(e.told()),
-                )
-                .await
+                let (shown, told) = (e.shown().to_owned(), e.told());
+                let record = ToolResultRecord {
+                    blocked: e.blocked(),
+                    subject: e.into_subject(),
+                    ..error_record(told)
+                };
+                self.finish_call(run, step.id, StepStatus::Failed, &shown, record)
+                    .await
             }
             Err(_) if def.effect == Effect::Read => {
                 self.finish_call(
@@ -3978,6 +4034,7 @@ impl AgentLoop<'_> {
                     content: bounded(&text),
                     is_error: false,
                     subject: None,
+                    blocked: None,
                 },
             ),
             LoopEnd::Cancelled(_) => (
@@ -4031,6 +4088,7 @@ impl AgentLoop<'_> {
                     content: bounded(&text),
                     is_error: false,
                     subject: None,
+                    blocked: None,
                 },
             ),
             _ => (

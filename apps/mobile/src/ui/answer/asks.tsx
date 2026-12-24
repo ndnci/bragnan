@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Switch, View } from "react-native";
 import Slider from "@react-native-community/slider";
 import { useTranslations } from "use-intl";
 import { mix, niceStep } from "@bragnan/client/chart";
+import { namedValues } from "@bragnan/client/live";
 import {
   advisedFirst,
   answersAsMessage,
@@ -22,6 +23,7 @@ import { Pick, PickDate } from "../Pick";
 import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { Bar } from "./figures";
+import { Came, useSend } from "./live";
 import { Act, Frame, Line, Prose, Small } from "./parts";
 import { Text, TextInput } from "@/ui/Text";
 
@@ -215,18 +217,28 @@ function Typed({
 }
 
 /** Questions; what is answered leaves as the next message, in words the person can read again. */
-export function Form({ title, text, submit, fields }: FormView) {
+export function Form({ title, text, submit, actions, fields }: FormView) {
   const t = useTranslations("views");
   const { ask, asking } = useAnswer();
+  const api = useSend();
   const [values, setValues] = useState<Record<number, FormValue>>({});
   const [sent, setSent] = useState(false);
+  /** Changes with each new start: the fields forget what was typed. */
+  const [round, setRound] = useState(0);
   const empty = (v: FormValue | undefined) =>
     v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
   const missing = fields.some((f, i) => f.required && f.type !== "switch" && empty(values[i]));
-  const send = () => {
+  const buttons = actions ?? [{ label: submit ?? t("send"), call: undefined }];
+  const send = async (i: number) => {
+    const { label, call } = buttons[i]!;
+    if (call) {
+      if (await api.send({ label, api: call.api, action: i, values: namedValues(fields, values) }))
+        setSent(true);
+      return;
+    }
     setSent(true);
-    const given = fields.map((f, i): [string, FormValue] => {
-      const value = values[i] ?? (f.type === "switch" ? false : "");
+    const given = fields.map((f, n): [string, FormValue] => {
+      const value = values[n] ?? (f.type === "switch" ? false : "");
       return [f.label, value];
     });
     ask(answersAsMessage(title, given, { yes: t("yes"), no: t("no") }));
@@ -237,17 +249,41 @@ export function Form({ title, text, submit, fields }: FormView) {
       <View style={[styles.fields, sent && styles.pale]} pointerEvents={sent ? "none" : "auto"}>
         {fields.map((field, i) => (
           <Field
-            key={i}
+            key={`${round}-${i}`}
             field={field}
             value={values[i]}
-            onChange={(value) => setValues((v) => ({ ...v, [i]: value }))}
+            onChange={(value) => {
+              api.forget();
+              setValues((v) => ({ ...v, [i]: value }));
+            }}
           />
         ))}
       </View>
-      {sent ? (
-        <Small>{t("sent")}</Small>
+      <Came outcome={api.outcome} />
+      {!sent ? (
+        buttons.map(({ label, call }, i) => (
+          <Button
+            key={i}
+            label={label}
+            kind={i ? "plain" : "primary"}
+            busy={!!call && api.sending}
+            disabled={missing || (call ? api.off : asking)}
+            onPress={() => void send(i)}
+          />
+        ))
+      ) : api.outcome ? (
+        <Button
+          kind="plain"
+          label={t("live.again")}
+          onPress={() => {
+            api.forget();
+            setValues({});
+            setSent(false);
+            setRound(round + 1);
+          }}
+        />
       ) : (
-        <Button label={submit ?? t("send")} disabled={missing || asking} onPress={send} />
+        <Small>{t("sent")}</Small>
       )}
     </Frame>
   );

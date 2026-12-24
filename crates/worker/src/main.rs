@@ -210,10 +210,6 @@ async fn next_settings(
     }
 }
 
-/// Requests and what the agent does aside, at the same time: they mostly wait for models and sites.
-const AGENT_PLACES: usize = 12;
-/// How many of them one person takes at most: their long researches never hold up the others.
-const AGENT_PLACES_PER_PERSON: i64 = 4;
 /// Everything else at the same time.
 const OTHER_PLACES: usize = 4;
 /// Each request asks the database for a connection now and then, so the worker keeps enough.
@@ -221,7 +217,8 @@ const DB_CONNECTIONS: u32 = 20;
 
 fn lanes() -> Vec<Lane> {
     vec![
-        Lane::new(vec![bragnan_agent::RUN_QUEUE.into()], AGENT_PLACES).per_person(AGENT_PLACES_PER_PERSON),
+        Lane::new(vec![bragnan_agent::RUN_QUEUE.into()], bragnan_agent::RUN_PLACES)
+            .per_person(bragnan_agent::RUN_PLACES_PER_PERSON),
         Lane::new(
             vec![
                 DEFAULT_QUEUE.into(),
@@ -311,6 +308,11 @@ impl Process {
             catalog: cfg.apps.catalog.clone(),
             production: cfg.mode == bragnan_core::config::Mode::Production,
         });
+        let backups = bragnan_backups::Backups {
+            db: self.queue.db().clone(),
+            stores: stores.clone(),
+            env: envelope.clone(),
+        };
         // What is learned from requests (ADR-0095).
         let learner = bragnan_agent::learning::Learner {
             envelope: envelope.clone(),
@@ -373,6 +375,8 @@ impl Process {
         .register(bragnan_worker::automation_jobs::Tick {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
+            envelope: envelope.clone(),
+            tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
         })
         .register(bragnan_worker::mail_jobs::Commands {
             envelope: envelope.clone(),
@@ -430,6 +434,21 @@ impl Process {
                 },
             },
         ))
+        .register(bragnan_agent::imports::undo::Undoer(
+            bragnan_agent::imports::Imports {
+                db: self.queue.db().clone(),
+                stores: stores.clone(),
+                env: envelope.clone(),
+                mode: cfg.mode,
+                limits: bragnan_files::Limits {
+                    default_quota: cfg.files.default_quota_bytes,
+                    scanning: cfg.files.clamav_addr.is_some(),
+                },
+            },
+        ))
+        // The members' own backups (ADR-0136).
+        .register(bragnan_backups::Maker(backups.clone()))
+        .register(bragnan_backups::Restorer(backups.clone()))
         .register(bragnan_agent::imports::digest::Digester {
             envelope: envelope.clone(),
             mode: cfg.mode,
@@ -478,6 +497,7 @@ impl Process {
                         scanning: cfg.files.clamav_addr.is_some(),
                     },
                 )
+                .with_tunnels(bragnan_ways_out::Tunnels::from_config(cfg))
                 .with_web(&cfg.research_sources, documents.clone())
                 .with_teaching(&cfg.teaching)
                 .with_media(bragnan_agent::tools::media::MediaAccess::from_config(

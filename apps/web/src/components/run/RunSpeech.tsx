@@ -5,7 +5,14 @@ import { notifications } from "@mantine/notifications";
 import { IconBrowser, IconPlayerPause, IconPlayerPlay, IconRefresh, IconRoute } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { useClearModelChoice, useModelChoice, usePauseRun, useResumeRun, useRunBrowser } from "@/lib/api";
+import {
+  useClearModelChoice,
+  useModelChoice,
+  usePauseRun,
+  useResumeRun,
+  useRunBrowser,
+  useRunLimits,
+} from "@/lib/api";
 import { useGuide } from "@/lib/guide";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
 import { currentStage, doing, type Stage } from "@/lib/runSteps";
@@ -13,6 +20,7 @@ import { isTerminal, type ModelTrouble, type RunView } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { choicePlace } from "../composer/ModelPicker";
+import { BlockedNote } from "./BlockedNote";
 import { SlowNote } from "./SlowNote";
 import { useNotify } from "../panels/ui";
 import { useCurrentWorkspace } from "../WorkspaceIcon";
@@ -177,6 +185,9 @@ function Now({
   const done = isTerminal(phase);
   const trouble = useTrouble(done ? null : view.trouble);
   const action = doing(view.steps);
+  // A step that waits for a place says for what, and since when (ADR-0142).
+  const held = done ? undefined : view.steps.findLast((s) => s.status === "running" && s.blocked);
+  const waits = useRunLimits(runId, true, phase === "queued").data?.waits;
   const at = stages[currentStage(stages)]?.from;
   const spent = view.budgets.at(-1);
   const actions = view.steps.filter((s) => s.tool !== "update_plan").length;
@@ -197,7 +208,8 @@ function Now({
   else if (view.concluding) text = t("say.concluding");
   else if (view.pauseRequested) text = t("pauseRequested");
   else if (trouble) text = trouble;
-  else if (phase === "queued") text = t("say.queued");
+  else if (phase === "queued") text = t(waits ? "say.held" : "say.queued");
+  else if (held) text = t("say.held");
   else if (action) text = t("say.doing", { what: title(action.tool, action.title) });
   else if (view.text) text = t("say.answering");
   else if (at?.kind === "plan") text = t("say.doing", { what: at.title });
@@ -279,8 +291,11 @@ function Now({
         )}
       </div>
       {phase === "failed" && <Failure error={view.error} onRetry={onRetry} asking={asking} />}
-      {(phase === "queued" || phase === "running") && !view.cancelRequested && (
-        <SlowNote runId={runId} phase={phase} />
+      {held?.blocked && !view.cancelRequested ? (
+        <BlockedNote blocked={held.blocked} since={held.since} className="mt-2" />
+      ) : (
+        (phase === "queued" || phase === "running") &&
+        !view.cancelRequested && <SlowNote runId={runId} phase={phase} />
       )}
       {hasButtons && <div className="mt-2.5 flex flex-wrap items-center gap-2">{buttons}</div>}
     </>

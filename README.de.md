@@ -112,6 +112,19 @@ Vorlagen für **Coolify**, **Dokploy** und **OpenShip** findest du in
 Im Ruhezustand verbrauchen die vier Dienste zusammen etwa 150 MiB Arbeitsspeicher; siehe
 [Ressourcennutzung](docs/operations/resources.md) für Messungen im Ruhezustand und unter Last.
 
+<!-- from 404e9eb7a8f8 -->
+## Von einem anderen Assistenten umziehen
+
+Was du woanders aufgebaut hast, kommt mit: Gespräche, Gedächtnis, Anweisungen, Skills, Automatisierungen, Aufgaben, Dateien und Schlüssel.
+
+1. Gib Bragnan die Datei, die der andere Assistent exportiert, oder lass es den Ordner per SSH von deinem Server holen.
+2. Es erkennt selbst, von welchem Assistenten die Daten stammen, und zeigt, was es gefunden hat und wohin alles kommt.
+3. Deaktiviere, was du nicht haben willst, und drücke dann **Importieren**.
+
+Es liest die Daten von 24 Assistenten: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan und
+Chatbox. Deine Daten werden kurz zuvor gesichert, ein Import kann rückgängig gemacht werden, und Automatisierungen werden pausiert importiert. Das ursprüngliche Archiv wird verschlüsselt aufbewahrt, bis du es löschst. Die [Anleitung](docs/guide/import-from-another-assistant.md) erklärt, wie du die Datei bei jedem bekommst und was bei manchen darin fehlt.
+
 <!-- from 1f497189a5c1 -->
 ## Was es macht
 
@@ -248,14 +261,15 @@ Schwachstellen vertraulich, wie in [SECURITY.md](SECURITY.md) beschrieben.
 Funktion, Modelle und Kosten, Backups und Wiederherstellungen, Geräte koppeln, Apps schreiben, die API, Sicherheit
 und Architektur. Die Quellen sind in [`docs/`](docs); `make docs-dev` stellt sie lokal bereit.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Community
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: Stelle eine Frage, hol dir Hilfe bei der Installation oder zeig, was du gebaut hast.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: Melde einen Fehler oder schlag eine Idee vor. Ein Sicherheitsproblem meldest du über
   [SECURITY.md](SECURITY.md), niemals über ein öffentliches Issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Spende einmalig oder jeden Monat an NDNCI, die Organisation, die Bragnan entwickelt, wenn es dir nützt.
 
-In der App findest du beides unter **Mein Bragnan → Support**.
+In der App findest du alle drei unter **Mein Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Mitwirken

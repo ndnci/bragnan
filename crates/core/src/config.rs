@@ -5,7 +5,7 @@
 
 use std::{fmt, net::SocketAddr, path::PathBuf, str::FromStr};
 
-use crate::platform::{CLAMAV_ADDR, LOCAL_MODELS_URL, SANDBOX_URL, Service, VOICE_URL};
+use crate::platform::{CLAMAV_ADDR, LOCAL_MODELS_URL, SANDBOX_URL, Service, TUNNELS_URL, VOICE_URL};
 use crate::proxies::{Network, TrustedProxies};
 use crate::redact::Secret;
 
@@ -478,6 +478,8 @@ pub struct Config {
     pub platform: Option<crate::platform::Installation>,
     /// The voice service, when configured (`BRAGNAN_VOICE_URL`).
     pub voice: Option<VoiceConfig>,
+    /// The tunnels of the ways out, when configured (`BRAGNAN_TUNNELS_URL`).
+    pub tunnels: Option<TunnelsConfig>,
     /// The models that run on this server, when that part is installed (`BRAGNAN_LOCAL_MODELS_URL`).
     pub local_models: Option<LocalModelsConfig>,
     /// Notifications to the mobile app through Expo's push service (MO-001, ADR-0033); off unless
@@ -744,6 +746,15 @@ pub struct VoiceConfig {
     /// Base URL of the service (`BRAGNAN_VOICE_URL`, for example `http://voice:8096`).
     pub url: String,
     /// Shared with the service (`BRAGNAN_VOICE_TOKEN` or `_FILE`, at least 32 characters).
+    pub token: Secret<String>,
+}
+
+/// The service that keeps the tunnels of the ways out open (ADR-0137), on the internal network.
+#[derive(Debug, Clone)]
+pub struct TunnelsConfig {
+    /// Base URL of the service (`BRAGNAN_TUNNELS_URL`, for example `http://tunnels:8098`).
+    pub url: String,
+    /// Shared with the service (`BRAGNAN_TUNNELS_TOKEN` or `_FILE`, at least 32 characters).
     pub token: Secret<String>,
 }
 
@@ -1603,6 +1614,12 @@ impl Config {
             }
             value => value,
         })?;
+        let tunnels = tunnels_from(&|key: &str| match get(key).filter(|v| !v.trim().is_empty()) {
+            None if key == "BRAGNAN_TUNNELS_URL" && platform_service(Service::Tunnels) => {
+                Some(TUNNELS_URL.to_owned())
+            }
+            value => value,
+        })?;
         let local_models = local_models_from(&|key: &str| match get(key).filter(|v| !v.trim().is_empty()) {
             None if key == "BRAGNAN_LOCAL_MODELS_URL" && platform_service(Service::Models) => {
                 Some(LOCAL_MODELS_URL.to_owned())
@@ -1813,6 +1830,7 @@ impl Config {
             backups_by_host,
             platform,
             voice,
+            tunnels,
             local_models,
             mobile_push,
             subscriptions,
@@ -2693,6 +2711,18 @@ fn voice_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<VoiceConfi
         token_file: "BRAGNAN_VOICE_TOKEN_FILE",
     };
     Ok(service.read(get)?.map(|(url, token)| VoiceConfig { url, token }))
+}
+
+fn tunnels_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<TunnelsConfig>, ConfigError> {
+    let service = InternalService {
+        url: "BRAGNAN_TUNNELS_URL",
+        url_is: "must be the base URL of the tunnels service, such as http://tunnels:8098",
+        token: "BRAGNAN_TUNNELS_TOKEN",
+        token_file: "BRAGNAN_TUNNELS_TOKEN_FILE",
+    };
+    Ok(service
+        .read(get)?
+        .map(|(url, token)| TunnelsConfig { url, token }))
 }
 
 fn local_models_from(
@@ -4674,6 +4704,7 @@ mod tests {
             ("BRAGNAN_VOICE_TOKEN", "0123456789abcdef0123456789abcdef"),
             ("BRAGNAN_LOCAL_MODELS_TOKEN", "0123456789abcdef0123456789abcdef"),
             ("BRAGNAN_SANDBOX_TOKEN", "0123456789abcdef0123456789abcdef"),
+            ("BRAGNAN_TUNNELS_TOKEN", "0123456789abcdef0123456789abcdef"),
         ];
         let with = |pairs: &[(&str, &str)]| cfg(&[&base[..], pairs].concat());
         let on = |services: &'static str| {
@@ -4688,6 +4719,8 @@ mod tests {
         assert!(none.voice.is_none() && none.files.clamav_addr.is_none() && none.local_models.is_none());
         let models = on("models").local_models;
         assert_eq!(models.map(|m| m.url).as_deref(), Some("http://models:8080"));
+        let tunnels = on("tunnels").tunnels;
+        assert_eq!(tunnels.map(|t| t.url).as_deref(), Some("http://tunnels:8098"));
         let both = on("antivirus,voice");
         assert_eq!(both.files.clamav_addr.as_deref(), Some("clamav:3310"));
         assert_eq!(both.voice.map(|v| v.url).as_deref(), Some("http://voice:8096"));

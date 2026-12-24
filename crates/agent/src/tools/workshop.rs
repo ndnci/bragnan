@@ -14,6 +14,7 @@ use bragnan_files::{self as files, Limits, Stores, Upload};
 use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::workshop::{OpenRequest, Reach};
+use bragnan_ways_out::Tunnels;
 use serde_json::{Value, json};
 use uuid::Uuid;
 
@@ -58,15 +59,17 @@ impl WorkshopAccess {
     }
 }
 
-pub fn all(access: WorkshopAccess) -> Vec<Arc<dyn Tool>> {
+pub fn all(access: WorkshopAccess, tunnels: Option<Tunnels>) -> Vec<Arc<dyn Tool>> {
     vec![
         Arc::new(Run {
             client: access.client.clone(),
             online: false,
+            tunnels: None,
         }),
         Arc::new(Run {
             client: access.client.clone(),
             online: true,
+            tunnels,
         }),
         Arc::new(Install {
             client: access.client.clone(),
@@ -92,7 +95,7 @@ fn bench<'a>(client: &'a SandboxClient, ctx: &'a ToolCtx) -> Bench<'a> {
 fn explain(e: bragnan_core::Error) -> ToolError {
     match e.kind {
         ErrorKind::Validation | ErrorKind::NotFound => ToolError::Invalid(e.message),
-        _ => ToolError::Failed(e.message),
+        _ => e.into(),
     }
 }
 
@@ -186,6 +189,7 @@ static RUN_ONLINE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 struct Run {
     client: SandboxClient,
     online: bool,
+    tunnels: Option<Tunnels>,
 }
 
 static BATCH_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
@@ -380,6 +384,7 @@ impl Tool for Run {
                 OpenRequest {
                     reach: Reach::Sites,
                     allow: crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?,
+                    out: crate::ways::of_program(&ctx, self.tunnels.as_ref()).await?,
                     kits: Vec::new(),
                 }
             } else {

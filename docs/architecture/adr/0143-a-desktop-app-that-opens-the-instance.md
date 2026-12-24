@@ -71,6 +71,20 @@ Tauri needs on Linux, the GTK 3 bindings that nobody maintains any more; a vulne
 The files for Windows and macOS are not signed by their makers' programs yet: the download page says exactly what the system
 shows and how to open the app. The updater checks a signature of ours in every case. Signing later changes nothing else.
 
+### Updates
+The instance says which version it has; a later one than the app's is shown, and nothing is asked of any other server. When the
+person presses **Update now**, the app reads `bragnan-desktop-updates.json` in the latest release, downloads its own kind of
+file, checks it, installs it and starts again.
+
+- The signature (Ed25519, minisign) is made with a key of its own, `BRAGNAN_DESKTOP_SIGNING_KEY`, whose public half is in
+  `tauri.conf.json`. It covers the version too (`requireSignedVersion`): an old file cannot be presented as a new one.
+- The key is given to one step of the release, which only signs (`scripts/desktop-updates.mjs`). The jobs that build the app
+  run the code of hundreds of dependencies, and never have it. The step checks each signature with the public half before
+  anything is published.
+- A `.deb` or `.rpm` package is installed by the system through `pkexec`. The updater of Tauri asks for the password in a window of
+  its own when that fails, and gives it to `sudo`: the app does not use it, because it must never see a password.
+- Losing the key means that the apps people have cannot update themselves any more: they install the next one by hand.
+
 ## Considered
 
 - **Native commands for the page, limited to the origin of the instance.** Convenient, and one mistake of an instance, or

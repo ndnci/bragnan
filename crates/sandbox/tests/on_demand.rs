@@ -22,6 +22,7 @@ fn build() -> RunRequest {
         timeout_secs: Some(20),
         network: false,
         allow: None,
+        out: None,
     }
 }
 

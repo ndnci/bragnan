@@ -6,12 +6,26 @@ use std::sync::LazyLock;
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
+use crate::live;
+
 #[derive(Deserialize)]
 struct Contract {
     #[serde(rename = "$defs")]
     defs: Map<String, Value>,
     views: Map<String, Value>,
+    live: Live,
 }
+
+/// The views that can be filled from an API, and how it is written (`crate::live`).
+#[derive(Deserialize)]
+struct Live {
+    about: String,
+    views: Vec<String>,
+    example: Value,
+}
+
+/// What is explained beside the views themselves.
+pub const LIVE: &str = "live";
 
 /// The contract is part of the program and read by a test: it cannot be invalid here.
 #[allow(clippy::expect_used)]
@@ -27,11 +41,24 @@ pub fn names() -> impl Iterator<Item = (&'static str, &'static str)> {
         .map(|(name, v)| (name.as_str(), v["about"].as_str().unwrap_or_default()))
 }
 
+/// Whether the data of this view can come from an API.
+pub(crate) fn is_live(name: &str) -> bool {
+    CONTRACT.live.views.iter().any(|v| v == name)
+}
+
+/// Where `value` does not fit a definition of the contract.
+pub(crate) fn misfit_def(def: &str, value: &Value, path: &str) -> Option<String> {
+    misfit(CONTRACT.defs.get(def)?, value, path, 1)
+}
+
 /// What a view holds in a short notation: `{title?, items: [{label, value: number|formula}]}`. What is
 /// not said is text.
 fn shape(schema: &'static Value, depth: usize) -> String {
     if schema["$ref"] == "#/$defs/amount" {
         return "number|formula".into();
+    }
+    if schema["$ref"] == "#/$defs/call" {
+        return "call".into();
     }
     if depth > 8 {
         return "…".into();
@@ -92,8 +119,45 @@ pub fn index() -> &'static str {
     &INDEX
 }
 
+/// How data and buttons are tied to an API.
+fn live_help() -> String {
+    let def = |name: &str| CONTRACT.defs.get(name).cloned().unwrap_or_default();
+    let live = &CONTRACT.live;
+    format!(
+        "{about}. Views that can have a source: {views}. Read the API once with api_read first, to know \
+         where each value is. The server reads the source each time and gives the page these values alone; \
+         the key never leaves it. A source only reads: GET, a GraphQL query, a POST that only searches.\n\
+         Values: \"{{{{/a/b}}}}\" is a JSON pointer in the answer of the API; alone it keeps its type, in a \
+         text it is written in it. A list: {{\"each\": \"/orders\", \"most\": 20, \"give\": …}} writes give for \
+         each entry, where pointers start from the entry, {{{{^/x}}}} from the whole answer and {{{{}}}} is the \
+         entry itself; the entries of an object are {{key, value}}. A card's say holds no value of the API.\n\
+         source: {source}\n\nExample:\n```view:table\n{example}\n```\n\n\
+         Buttons: an action of a form or of a card may have a call, which sends to an API the person \
+         connected and lets change things. The person presses it, never you; they are asked once where it \
+         goes. In a form, name the fields and write \"{{{{name}}}}\" in path, query, body or variables where \
+         the value goes: nothing else is sent. An action of a form without a call sends the answers to you.\n\
+         call: {call}\n\nExample:\n```view:form\n{form}\n```",
+        about = live.about,
+        views = live.views.join(", "),
+        source = def("source"),
+        example = live.example,
+        call = def("call"),
+        form = serde_json::json!({
+            "title": "Book a seat",
+            "fields": [{ "name": "email", "label": "Email", "type": "text", "required": true }],
+            "actions": [{ "label": "Book", "call": {
+                "api": "shop", "method": "POST", "path": "/bookings", "body": { "email": "{{email}}" },
+                "done": "Your seat is booked."
+            } }]
+        }),
+    )
+}
+
 /// How one view is written: what it can hold, and an example. `None` when there is no such view.
 pub fn help(name: &str) -> Option<String> {
+    if name == LIVE {
+        return Some(live_help());
+    }
     let view = CONTRACT.views.get(name)?;
     let schema = view["schema"].to_string();
     let used: Map<String, Value> = CONTRACT
@@ -286,15 +350,110 @@ fn settled(schema: Option<&'static Value>, value: Value) -> Value {
     }
 }
 
-/// What a view holds, or what is wrong with it, in words for the assistant that wrote it.
+/// `value` as `schema` wants it, when it says the same in another way: an API gives a number as text, a
+/// text longer than what is shown, a date with its hour. What still does not fit is left for [`misfit`],
+/// and out when nothing had to be said.
+fn fitted(schema: &'static Value, value: Value, depth: usize) -> Value {
+    if depth > 60 {
+        return value;
+    }
+    let schema = resolved(schema);
+    let allowed = list(&schema["type"]);
+    let takes = |t: &str| allowed.is_empty() || allowed.contains(&t);
+    match value {
+        Value::String(s) => {
+            let number = takes("number") || takes("integer");
+            if !takes("string")
+                && number
+                && let Ok(n) = s.trim().parse::<f64>()
+                && let Some(n) = serde_json::Number::from_f64(n)
+            {
+                return Value::Number(n);
+            }
+            if schema["pattern"] == r"^\d{4}-\d{2}-\d{2}$"
+                && let Some(day) = s.get(..10)
+            {
+                return day.into();
+            }
+            match schema["maxLength"].as_u64().and_then(|m| usize::try_from(m).ok()) {
+                Some(most) if s.encode_utf16().count() > most => {
+                    let mut cut = String::new();
+                    let mut room = most.saturating_sub(1);
+                    for c in s.chars() {
+                        let Some(left) = room.checked_sub(c.len_utf16()) else {
+                            break;
+                        };
+                        room = left;
+                        cut.push(c);
+                    }
+                    cut.push('…');
+                    cut.into()
+                }
+                _ => s.into(),
+            }
+        }
+        Value::Number(_) | Value::Bool(_) if !takes(type_of(&value)) && !takes("integer") => {
+            if takes("string") {
+                value.to_string().into()
+            } else {
+                value
+            }
+        }
+        Value::Array(items) => {
+            let most = schema["maxItems"].as_u64().and_then(|m| usize::try_from(m).ok());
+            let Some(of) = schema.get("items") else {
+                return items.into();
+            };
+            items
+                .into_iter()
+                .take(most.unwrap_or(usize::MAX))
+                .map(|i| fitted(of, i, depth + 1))
+                .collect()
+        }
+        Value::Object(given) => {
+            let needed = list(&schema["required"]);
+            given
+                .into_iter()
+                .filter_map(|(key, v)| {
+                    let Some(inner) = schema["properties"].get(&key) else {
+                        return Some((key, v));
+                    };
+                    let v = fitted(inner, v, depth + 1);
+                    let kept = needed.contains(&key.as_str()) || misfit(inner, &v, "", depth + 1).is_none();
+                    kept.then_some((key, v))
+                })
+                .collect::<Map<_, _>>()
+                .into()
+        }
+        other => other,
+    }
+}
+
+/// The data of a view made from what an API answered, or what does not fit.
+pub(crate) fn fits(name: &str, data: Value) -> Result<Value, String> {
+    let schema = CONTRACT
+        .views
+        .get(name)
+        .map(|v| &v["schema"])
+        .ok_or_else(|| format!("there is no view “{name}”"))?;
+    let data = settled(Some(schema), fitted(schema, data, 0));
+    misfit(schema, &data, "", 0).map_or(Ok(data), Err)
+}
+
+/// What a view holds, or what is wrong with it, in words for the assistant that wrote it. A view with a
+/// source is as it was written: what it shows is known once its API answered (`crate::live`).
 pub fn read(name: &str, body: &str) -> Result<Value, String> {
     let view = CONTRACT.views.get(name).ok_or_else(|| {
         let known: Vec<_> = names().map(|(n, _)| n).collect();
         format!("there is no view “{name}”; there are: {}", known.join(", "))
     })?;
     let written: Value = serde_json::from_str(body).map_err(|e| format!("it is not valid JSON ({e})"))?;
+    if live::source(&written).is_some() {
+        let wrong = live::wrong_source(name, &written).or_else(|| live::wrong_calls(name, &written));
+        return wrong.map_or(Ok(written), Err);
+    }
     let data = settled(view.get("schema"), written);
-    match misfit(&view["schema"], &data, "", 0) {
+    match misfit(&view["schema"], &data, "", 0).or_else(|| live::wrong_calls(name, &data)) {
         Some(wrong) => Err(wrong),
         None => Ok(data),
     }

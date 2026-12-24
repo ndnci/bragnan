@@ -11,6 +11,7 @@ pub const CLAMAV_ADDR: &str = "clamav:3310";
 pub const VOICE_URL: &str = "http://voice:8096";
 pub const LOCAL_MODELS_URL: &str = "http://models:8080";
 pub const SANDBOX_URL: &str = "http://sandbox:8095";
+pub const TUNNELS_URL: &str = "http://tunnels:8098";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -50,14 +51,17 @@ pub enum Service {
     /// The code sandbox (ADR-0107). Turned on by the platform's variable once gVisor is on the
     /// server, never from Bragnan: a change of the others keeps it as it is.
     Sandbox,
+    /// The WireGuard and Tailscale tunnels of the ways out (ADR-0137).
+    Tunnels,
 }
 
 impl Service {
-    pub const ALL: [Service; 4] = [
+    pub const ALL: [Service; 5] = [
         Service::Antivirus,
         Service::Voice,
         Service::Models,
         Service::Sandbox,
+        Service::Tunnels,
     ];
 
     /// The Compose profile.
@@ -67,6 +71,7 @@ impl Service {
             Self::Voice => "voice",
             Self::Models => "models",
             Self::Sandbox => "sandbox",
+            Self::Tunnels => "tunnels",
         }
     }
 
@@ -91,6 +96,8 @@ pub struct Installation {
     /// The template has the service that runs models (ADR-0087): older ones do not, and turning it on
     /// there would change nothing.
     pub offers_models: bool,
+    /// The same for the service that keeps tunnels open (ADR-0137).
+    pub offers_tunnels: bool,
 }
 
 impl Installation {
@@ -111,7 +118,12 @@ impl Installation {
     }
 
     pub fn has(&self, service: Service) -> bool {
-        (service != Service::Models || self.offers_models)
+        let offered = match service {
+            Service::Models => self.offers_models,
+            Service::Tunnels => self.offers_tunnels,
+            _ => true,
+        };
+        offered
             && self
                 .profiles
                 .as_ref()
@@ -134,6 +146,8 @@ pub fn detect(get: impl Fn(&str) -> Option<String>) -> Option<Installation> {
         None if coolify_id.is_some() || value("COOLIFY_CONTAINER_NAME").is_some() => Platform::Coolify,
         None => return None,
     };
+    let given =
+        |keys: [&str; 2]| platform != Platform::Openship && keys.into_iter().any(|k| value(k).is_some());
     Some(Installation {
         platform,
         resource_id: coolify_id.filter(|_| platform == Platform::Coolify),
@@ -147,10 +161,8 @@ pub fn detect(get: impl Fn(&str) -> Option<String>) -> Option<Installation> {
                     .filter(|p| !p.is_empty())
                     .collect()
             }),
-        offers_models: platform != Platform::Openship
-            && ["BRAGNAN_LOCAL_MODELS_TOKEN_FILE", "BRAGNAN_LOCAL_MODELS_TOKEN"]
-                .into_iter()
-                .any(|k| value(k).is_some()),
+        offers_models: given(["BRAGNAN_LOCAL_MODELS_TOKEN_FILE", "BRAGNAN_LOCAL_MODELS_TOKEN"]),
+        offers_tunnels: given(["BRAGNAN_TUNNELS_TOKEN_FILE", "BRAGNAN_TUNNELS_TOKEN"]),
     })
 }
 
@@ -210,6 +222,22 @@ mod tests {
         )]);
         assert!(new.offers_models);
         assert_eq!(new.services(), [Service::Voice, Service::Models]);
+    }
+
+    #[test]
+    fn tunnels_run_only_where_the_template_has_their_service() {
+        let with = |token: &'static str| {
+            env(&[
+                ("BRAGNAN_PLATFORM", "coolify"),
+                ("BRAGNAN_VERSION", "0.10.0"),
+                ("BRAGNAN_PLATFORM_SERVICES", "tunnels"),
+                ("BRAGNAN_TUNNELS_TOKEN", token),
+            ])
+            .unwrap()
+        };
+        assert!(with("").services().is_empty());
+        assert!(with("").can_change_services());
+        assert_eq!(with("a token").services(), [Service::Tunnels]);
     }
 
     #[test]

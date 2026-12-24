@@ -54,6 +54,7 @@
     "greetingNamed": "Vad tänker du på, {name}?",
     "start": "Jag vet inte var jag ska börja",
     "startAsk": "Jag vet inte var jag ska börja. Lär känna mig så att du kan hjälpa mig.",
+    "fromAnother": "Jag kommer från en annan assistent",
     "state": {
       "idle": "Redo",
       "listening": "Lyssnar",
@@ -315,6 +316,7 @@
       "connections": "Anslutna konton",
       "voice": "Röst",
       "import": "Importera",
+      "backups": "Säkerhetskopior",
       "providers": "Delade modeller",
       "limits": "Gränser & priser",
       "voices": "Röstmodeller",
@@ -340,6 +342,8 @@
       "retention": "Gränser och lagring",
       "network": "Nätverk och förtroende",
       "localModels": "Lokala modeller",
+      "waysOut": "Internetutgångar",
+      "sharedWaysOut": "Internetutgångar",
       "support": "Support"
     },
     "appearance": "Utseende",
@@ -1601,7 +1605,33 @@
       "no_known_column": "Denna tabell har inga av de kolumner som modellen känner till.",
       "not_set_up": "Den här tjänsten är inte konfigurerad på den här servern.",
       "too_few": "Det finns inte tillräckligt många än.",
-      "no_room": "Denna server har inte plats för detta arkiv. Frigör lite utrymme och försök igen."
+      "wireguard_file": "Detta är inte en WireGuard-fil.",
+      "wireguard_route": "Denna fil släpper inte igenom all trafik: dess “AllowedIPs” måste vara 0.0.0.0/0.",
+      "wireguard_endpoint": "Denna fil anger inte vart den ska ansluta (dess “Endpoint”).",
+      "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
+      "again": "Skriv det igen: Bragnan skickar det inte till en annan adress utan dig.",
+      "nothing_to_keep": "Det här svaret har inget att behålla som en app: inga inställningar, inga mängder och inget API.",
+      "api_gone": "Ett API som det här svaret använder är inte längre anslutet. Anslut det igen först.",
+      "personal_data": "Den här appen innehåller något personligt: låt det rättas, eller säg att du skickar den som den är.",
+      "no_room": "Denna server har inte plats för detta arkiv. Frigör lite utrymme och försök igen.",
+      "remembers_nothing": "“Minns inget för nu” är på i Minne. Stäng av det för att importera.",
+      "upload_again": "Arkivet för denna import finns inte längre här. Ladda upp det igen.",
+      "import_not_waiting": "Denna import väntar inte längre på ditt svar.",
+      "archive_needed": "Denna import behöver fortfarande sitt arkiv.",
+      "nothing_to_undo": "Denna import förde inte med sig något som kunde tas bort.",
+      "import_under_way": "En import är igång. Vänta tills den är klar.",
+      "request_under_way": "Bragnan arbetar för dig. Vänta tills det är klart, eller stoppa det.",
+      "going_back": "Du går tillbaka till en säkerhetskopia. Vänta tills det är klart.",
+      "backup_under_way": "En säkerhetskopia görs redan.",
+      "too_many_backups": "Du har redan så många säkerhetskopior som du kan ha. Ta bort en först.",
+      "backup_in_use": "Denna säkerhetskopia används just nu.",
+      "backup_not_ready": "Denna säkerhetskopia är inte klar än.",
+      "backup_gone": "Filen för denna säkerhetskopia finns inte längre på servern.",
+      "backup_too_new": "Denna säkerhetskopia gjordes med en senare version av Bragnan. Uppdatera Bragnan först.",
+      "damaged_backup": "Denna säkerhetskopia är skadad: den kan inte återställas.",
+      "backup_encrypted": "Denna säkerhetskopia är krypterad, och vad som öppnar den finns inte på denna server. Återställ den från servern.",
+      "backup_no_checksum": "Denna säkerhetskopia har ingen kontrollsumma, så det går inte att veta att den är hel. Återställ den från servern.",
+      "backup_no_room": "Disken har för lite ledigt utrymme för att återställa denna säkerhetskopia säkert."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -1822,6 +1852,7 @@
     },
     "say": {
       "queued": "Jag läser ditt meddelande.",
+      "held": "Jag väntar på en plats.",
       "doing": "{what}…",
       "answering": "Jag skriver svaret.",
       "done": "{count, plural, one {Klar på en åtgärd.} other {Klar på # åtgärder.}}",
@@ -1888,6 +1919,42 @@
       "over": "Denna förfrågan är över.",
       "researchNotAllowed": "Din roll inkluderar inte djup forskning."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Ingen plats är ledig för att köra ett program.} =2 {Båda platserna för att köra program är upptagna.} one {Den enda platsen för att köra ett program är upptagen.} other {Alla # platser för att köra program är upptagna.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Ingen annan verkstad kan vara öppen just nu.} =2 {Båda verkstäderna som kan vara öppna är i användning.} one {Den enda verkstad som kan vara öppen är i användning.} other {Alla # verkstäder som kan vara öppna är i användning.}}",
+      "requests_at_once": "{limit, plural, =0 {Du har redan så många pågående förfrågningar som du kan ha.} one {Du kan bara ha en pågående förfrågan åt gången.} other {Du har {used} pågående förfrågningar, och # är det högsta antalet samtidigt.}}",
+      "worker_full": "Servern arbetar redan med så många förfrågningar som den kan samtidigt.",
+      "server_strained": "Servern har mer arbete än den kan hantera just nu: allt går långsammare.",
+      "storage_quota": "Ditt lagringsutrymme är fullt.",
+      "file_size": "{limit, plural, =0 {Den här filen är större än vad denna Bragnan tar emot.} other {Den här filen är större än # MB, det största som denna Bragnan tar emot.}}",
+      "service_unreachable": "En del av servern som behövs för detta svarar inte."
+    },
+    "names": {
+      "sandbox_programs": "Platser för att köra program",
+      "sandbox_workshops": "Öppna verkstäder",
+      "requests_at_once": "Pågående förfrågningar för en person",
+      "worker_full": "Pågående förfrågningar på servern",
+      "server_strained": "Serverns belastning",
+      "storage_quota": "Lagring för en person",
+      "file_size": "Storlek på en fil",
+      "service_unreachable": "Delar av servern"
+    },
+    "buttons": {
+      "sandbox_workshops": "Se verkstaden",
+      "requests_at_once": "Se mina förfrågningar",
+      "worker_full": "Se vad servern gör",
+      "server_strained": "Se vad servern gör",
+      "storage_quota": "Öppna Filer",
+      "service_unreachable": "Öppna Hälsa"
+    },
+    "wait": "Det fortsätter av sig självt så snart det går.",
+    "waited": "Väntetid: {time}",
+    "raise": "Ändra gränsen",
+    "room": "{count, plural, one {Denna server kan ta # samtidigt.} other {Denna server kan ta upp till # samtidigt.}}",
+    "noRoom": "Denna server har inte plats för fler: bara en större skulle tillåta det.",
+    "ask": "Personerna som driver denna Bragnan kan tillåta mer."
   },
   "cards": {
     "title": "Ärenden",
@@ -1970,6 +2037,16 @@
     "table": "Tabell",
     "ticked": "Klar",
     "notTicked": "Inte klar",
+    "app": {
+      "title": "Gör en app av det här",
+      "intro": "Det här svaret blir en egen app, som du öppnar igen när du behöver den.",
+      "keeps": "Dess inställningar, tabeller och knappar fungerar som de gör här.",
+      "keys": "Dina nycklar stannar i ditt valv: appen vet bara vilka API:er den behöver.",
+      "private": "Den förblir ett utkast som bara du kan se tills du installerar eller publicerar den.",
+      "name": "Namn",
+      "nameHint": "Lämna tomt för att ta svarets titel.",
+      "make": "Skapa appen"
+    },
     "asked": "Du frågade:",
     "none": "Denna begäran har inget svar.",
     "copy": {
@@ -2079,6 +2156,61 @@
       "onAnother": "Denna modell är för detaljerad för telefonens egen vy. Öppna den med en annan app, eller i Bragnan på en dator.",
       "open": "Öppna med en annan app",
       "turn": "Dra ett finger för att vända på den."
+    },
+    "live": {
+      "settings": "Uppdatering av uppgifterna",
+      "refresh": "Läs igen nu",
+      "stale": "Kunde inte läsas igen: detta är vad det visade tidigare.",
+      "empty": "{api} har inget att visa här.",
+      "ask": "Den här delen läser {asks} från {api}. Du har valt att bli tillfrågad först.",
+      "allow": "Läs",
+      "readsOnly": "Endast läsning: din nyckel stannar på servern.",
+      "keep": "Behåll det som lästes",
+      "keepHelp": "Om du öppnar svaret igen inom den tiden tillfrågas inte {api}.",
+      "keepNone": "Behåll inte",
+      "every": "Läs igen automatiskt",
+      "everyHelp": "Endast medan svaret visas på skärmen.",
+      "everyNone": "Aldrig",
+      "seconds": "{n, plural, one {# sekund} other {# sekunder}}",
+      "minutes": "{n, plural, one {# minut} other {# minuter}}",
+      "hours": "{n, plural, one {# timme} other {# timmar}}",
+      "days": "{n, plural, one {# dag} other {# dagar}}",
+      "apis": "Öppna mina API:er",
+      "permissions": "Öppna Behörigheter",
+      "waysOut": "Öppna Internetutgångar",
+      "fix": "Be Bragnan korrigera det",
+      "fixSay": "“{title}” kunde inte läsas från {api}. Korrigera det.",
+      "fixSaySend": "Knappen “{title}” kunde inte skicka till {api}. Korrigera det.",
+      "unfinished": "Vänta tills svaret är klart.",
+      "sendTitle": "Skicka till {api}?",
+      "sendFields": "Det du fyllde i skickas: {fields}.",
+      "sendWritten": "Endast det som svaret innehåller skickas, inget annat om dig.",
+      "sendOnce": "Du tillfrågas inte igen för den här knappen.",
+      "sendEach": "Detta tar bort något: du tillfrågas varje gång.",
+      "sentTo": "Skickat till {api}.",
+      "said": "{api} svarade: “{said}”",
+      "changed": "Det som visas har precis ändrats. Kontrollera det och tryck sedan igen.",
+      "again": "Fyll i igen",
+      "problems": {
+        "invalid": "Denna del är inte korrekt skriven.",
+        "waiting": "{api} väntar på ditt godkännande.",
+        "off": "{api} är avstängd.",
+        "no_key": "{api} har ingen fungerande nyckel.",
+        "read_only": "{api} kan läsas, inte ändras. Du kan tillåta ändringar i dess inställningar.",
+        "no_connection": "Inget API med namnet {api} är anslutet.",
+        "not_allowed": "Dina behörigheter tillåter inte Bragnan att använda detta API.",
+        "unauthorized": "{api} godtog inte nyckeln, eller så ger nyckeln inte åtkomst till detta.",
+        "not_found": "{api} har inget på denna adress.",
+        "rate_limited": "{api} har fått för många förfrågningar. Försök igen senare.",
+        "unreachable": "{api} svarar inte just nu.",
+        "timeout": "{api} tog för lång tid på sig att svara.",
+        "refused": "{api} avvisade begäran.",
+        "too_large": "{api} skickade för mycket för att visas här.",
+        "not_json": "{api} svarade med något som inte är data.",
+        "misfit": "Svaret från {api} passar inte här.",
+        "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
+        "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar."
+      }
     }
   },
   "memory": {
@@ -2723,6 +2855,7 @@
         "strain": "Servern lider",
         "sandbox_off": "Kodsandlådan är avstängd",
         "sandbox_limits": "Gränser för kodsandlådan",
+        "limit_reached": "Gräns som ofta nås",
         "update": "Uppdatering av Bragnan",
         "slow_request": "Långsam begäran",
         "feature_request": "Funktion efterfrågad",
@@ -4717,6 +4850,13 @@
           "other": "Något annat"
         }
       },
+      "limits": {
+        "title": "Gränser som ofta nås",
+        "ok": "Ingen under de senaste sju dagarna: ingen behövde vänta på en plats.",
+        "warning": "{count, plural, one {Personer väntade ofta på grund av denna gräns under de senaste sju dagarna.} other {Personer väntade ofta på grund av dessa gränser under de senaste sju dagarna.}}",
+        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
+        "item": "{what}: gränsen nådd {times, plural, one {# gång} other {# gånger}} sedan {since}."
+      },
       "web_search": {
         "title": "Webbsökning",
         "ok": "Bragnan söker på webben med {service}.",
@@ -4990,7 +5130,9 @@
       "secret": "Använd en hemlighet du ger den: {name} (den ser aldrig värdet)",
       "notifications": "Skicka dig aviseringar",
       "toolWrite": "Ändra sina data med “{tool}”",
-      "toolExternal": "Agera utanför Bragnan med “{tool}” (frågar dig först)"
+      "toolExternal": "Agera utanför Bragnan med “{tool}” (frågar dig först)",
+      "apiRead": "Läsa {asks} från {api}, via den anslutning du väljer",
+      "apiSend": "Skicka {asks} till {api}, när du trycker på knappen"
     },
     "secrets": {
       "isSet": "Sparad.",
@@ -5187,6 +5329,37 @@
         "hint": "Appar och färdigheter som skrivs här stannar på denna instans."
       },
       "quotas": "I vilket fall som helst skickar varje person högst {$personPerDay} appar eller färdigheter per dag, med {$personPending} som väntar på granskning, och hela instansen {$instancePerDay} per dag, med {$instancePending} som väntar."
+    },
+    "connect": {
+      "gone": "Den här appen är inte längre installerad, eller så är den avstängd.",
+      "through": "Går via: {connections}",
+      "missing": "{name} väntar på en anslutning till {apis}.",
+      "setUp": "Konfigurera",
+      "askSetUp": "Be Bragnan konfigurera den åt mig",
+      "askSetUpSay": "Konfigurera appen ”{name}” ({id}) åt mig: ta reda på vilka av mina API-anslutningar den behöver och anslut den.",
+      "title": "Konfigurera {name}",
+      "intro": "Välj vilka av dina anslutningar appen går via. Dina nycklar stannar i ditt valv: appen ser dem aldrig.",
+      "listLabel": "API:er som den här appen behöver",
+      "reads": "Den läser",
+      "sends": "Knapparna skickar",
+      "connection": "Anslutning",
+      "connectionHint": "En av dina anslutningar till {api}.",
+      "noneFits": "Du har ingen anslutning till {api} än: lägg till en, med en av dina nycklar.",
+      "choose": "Välj en anslutning",
+      "sameApi": "Till det här API:et",
+      "otherApis": "Dina andra API:er",
+      "add": "Lägg till en anslutning",
+      "otherTitle": "Använda ett annat API?",
+      "otherBody": "Den här appen gjordes för {api}. Med ”{connection}” kanske det den läser inte visas, och knapparna skickar dit.",
+      "otherConfirm": "Använd den ändå",
+      "openApis": "Öppna mina API:er",
+      "turnOn": "Slå på",
+      "allowChanges": "Tillåt ändringar",
+      "problems": {
+        "off": "”{connection}” är avstängd.",
+        "waiting": "”{connection}” väntar på ditt godkännande.",
+        "read_only": "”{connection}” får läsas, inte ändras: knapparna i den här appen kan inte skicka något."
+      }
     }
   },
   "skills": {
@@ -6184,6 +6357,8 @@
       "refused": "API:t svarade med ett fel.",
       "https_required": "Ange en adress som börjar med https://.",
       "not_graphql": "Denna adress svarar inte som ett GraphQL-API.",
+      "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
+      "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar.",
       "not_openapi": "Detta är inte ett OpenAPI-dokument (version 2 eller 3, JSON eller YAML).",
       "no_operations": "Detta dokument listar inget som API:t kan göra.",
       "no_schema": "API:t visar inte sitt schema.",
@@ -7302,12 +7477,27 @@
         "hidden": "Dold kod",
         "instructions": "Order som ges till en assistent",
         "injection": "Osäker användning av vad någon skrev",
+        "personal": "Något personligt",
         "other": "Annat"
       },
       "codes": {
         "hidden_characters": "Osynliga tecken, eller tecken som ändrar ordningen koden visas i.",
         "packed_code": "Kod skriven på en mycket lång rad, som ingen kan läsa.",
-        "unused_host": "Appen begär att nå {value}, men ingen av dess filer använder denna adress."
+        "unused_host": "Appen begär att nå {value}, men ingen av dess filer använder denna adress.",
+        "personal_email": "En e-postadress: {value}",
+        "personal_phone": "Ett telefonnummer: {value}",
+        "personal_iban": "Ett bankkonto: {value}",
+        "personal_name": "Ditt fullständiga namn: {value}",
+        "personal_link": "En länk till en av dina filer eller till någon i Personer."
+      },
+      "personal": {
+        "title": "Den innehåller något personligt",
+        "body": "Alla som installerar den här appen skulle se det. Bragnan kan ta bort det åt dig, eller så skickar du appen som den är.",
+        "fix": "Be Bragnan rätta det",
+        "fixSay": "Apputkastet ”{name}” ({id}) innehåller något personligt, enligt säkerhetsgranskningen. Ta bort det, bygg om appen och berätta vad du ändrade.",
+        "first": "Låt det rättas, eller säg att du skickar appen som den är.",
+        "keep": "Skicka utan att ändra något",
+        "keepHint": "Det som granskningen hittade finns kvar i appen, så att alla kan se det."
       }
     }
   },
@@ -7470,7 +7660,9 @@
       "running": "Importerar",
       "done": "Importerad",
       "failed": "Stoppad",
-      "cancelled": "Avbruten"
+      "cancelled": "Avbruten",
+      "undoing": "Ångras",
+      "undone": "Ångrad"
     },
     "layers": {
       "profile": "Om dig",
@@ -7745,7 +7937,9 @@
       "running": "Det du valde håller på att importeras. Du kan lämna denna sida.",
       "done": "Allt du valde finns nu i Bragnan.",
       "failed": "Importen stoppades innan den var klar. Det som redan importerats finns kvar.",
-      "cancelled": "Denna import avbröts: inget mer kommer från den."
+      "cancelled": "Denna import avbröts: inget mer kommer från den.",
+      "undoing": "Det den förde med sig tas bort. Du kan lämna denna sida.",
+      "undone": "Det den hade fört med sig har tagits bort. Det ursprungliga arkivet finns kvar för att importera det igen."
     },
     "platformInfo": "Assistenten som denna konversation importerades från.",
     "cards": {
@@ -7794,6 +7988,7 @@
       "titleFailed": "Importen från {platform} stoppades",
       "titleDone": "Importerat från {platform}",
       "names": {
+        "backup": "Säkerhetskopia av vad du har nu",
         "memory": "Instruktioner och minne",
         "skills": "Färdigheter",
         "secrets": "Lösenord och nycklar",
@@ -7810,7 +8005,8 @@
       "failed": "Det som redan importerats finns där, och arkivet behålls. Försök igen: importen fortsätter från där den stoppades, och inget läggs till två gånger.",
       "progress": "Importförlopp",
       "show": "Se stegen",
-      "see": "Se resultatet"
+      "see": "Se resultatet",
+      "backupHint": "Allt du har i Bragnan, så att du kan gå tillbaka till det."
     },
     "check": {
       "whole": "Allt som arkivet innehåller finns här",
@@ -7831,6 +8027,23 @@
       "hint": "Förvaras krypterat, endast för dig. Ta bort det när du är säker på att inget saknas.",
       "download": "Ladda ner",
       "confirm": "Radera originalarkivet? Det som importerades finns kvar, men det som inte importerades kan inte längre hämtas från det."
+    },
+    "undo": {
+      "button": "Ångra denna import",
+      "title": "Ångra importen från {platform}?",
+      "message": "Allt den förde med sig försvinner: konversationer, minne och vad Bragnan lärde sig av det, automatiseringar, uppgifter, färdigheter, lösenord och nycklar. Dess filer går till papperskorgen. Det du hade innan, och det du gjort sedan, finns kvar. Det du har nu säkerhetskopieras först, och det ursprungliga arkivet finns kvar.",
+      "confirm": "Ångra importen",
+      "running": "Ångrar importen från {platform}",
+      "steps": {
+        "backup": "Säkerhetskopia av vad du har nu",
+        "undo": "Tar bort det importen förde med sig"
+      },
+      "closable": "Du kan lämna denna sida: det fortsätter av sig själv.",
+      "done": "Importen från {platform} ångrades",
+      "doneHint": "Det den hade fört med sig finns inte längre i Bragnan. Dess filer finns i papperskorgen, och säkerhetskopian som gjordes precis innan finns i Säkerhetskopior.",
+      "again": "Importera det igen",
+      "backups": "Se säkerhetskopiorna",
+      "failed": "Importen kunde inte ångras. Inget togs bort: försök igen."
     }
   },
   "outgoing": {
@@ -7924,6 +8137,11 @@
         "name": "Signal-tjänst (signal-cli)",
         "what": "Låter assistenten skriva och svara på Signal, som ett Signal-konto kopplat till en telefon. När det körs, ställ in Signal i Administration, Anslutna tjänster, och koppla sedan telefonen.",
         "removing": "Assistenten slutar svara på Signal. Kontots nycklar finns kvar på disken och kommer tillbaka om du installerar det igen."
+      },
+      "tunnels": {
+        "name": "Tunnlar (WireGuard, Tailscale)",
+        "what": "Låter assistenten nå webbplatser via en anslutning hemma eller ett VPN, när en webbplats nekar den här serverns adress. När den är igång ställer var och en in sin egen under Min Bragnan, Internetutgångar.",
+        "removing": "Internetutgångarna via WireGuard eller Tailscale slutar fungera, och det som bara går genom dem upphör med dem: inget går direkt i stället. De kommer tillbaka om du installerar det igen."
       }
     },
     "memory": {
@@ -7980,7 +8198,23 @@
       "byHost": "Min värd säkerhetskopierar denna server",
       "byHostHelp": "Hälsa slutar då att fråga efter säkerhetskopior. Testa en återställning då och då.",
       "what": "Säkerhetskopian går till installationsens backups-mapp. Bragnan fortsätter att fungera under tiden.",
-      "kept": "Behålls nu: {count, plural, one {den senaste säkerhetskopian} other {de senaste # säkerhetskopiorna}}{days, plural, =0 {} one {, inte äldre än # dag} other {, inte äldre än # dagar}}{gb, plural, =0 {} other {, upp till # GB totalt}}."
+      "kept": "Behålls nu: {count, plural, one {den senaste säkerhetskopian} other {de senaste # säkerhetskopiorna}}{days, plural, =0 {} one {, inte äldre än # dag} other {, inte äldre än # dagar}}{gb, plural, =0 {} other {, upp till # GB totalt}}.",
+      "list": "Säkerhetskopior på denna server",
+      "none": "Inga i mappen för säkerhetskopior än.",
+      "restore": "Återställ",
+      "more": "{count, plural, one {Visa # äldre säkerhetskopia} other {Visa # äldre säkerhetskopior}}",
+      "blocked": {
+        "encrypted": "Krypterad: vad som öppnar den finns inte på denna server, och det är vad som skyddar den. Återställ den från servern, med din nyckel:",
+        "no_checksum": "Dess kontrollsummafil saknas, så det går inte att veta att säkerhetskopian är hel. Återställ den från servern:",
+        "no_room": "Disken har för lite ledigt utrymme för att återställa den säkert. Frigör lite plats först."
+      },
+      "restoring": {
+        "everyone": "Alla går tillbaka till vad de hade när denna säkerhetskopia gjordes: konversationer, minne, filer, inställningar och konton.",
+        "lost": "Det som gjorts sedan dess finns inte längre kvar.",
+        "first": "Det som finns nu säkerhetskopieras först. Den säkerhetskopian kommer att vara överst i denna lista.",
+        "stops": "Bragnan stoppas medan den återställs: några minuter, längre med många filer. Du kan behöva logga in igen.",
+        "fails": "Om Bragnan inte startar med den, kommer allt tillbaka av sig självt som det är nu."
+      }
     },
     "antivirus": {
       "title": "Antivirusadress",
@@ -8019,12 +8253,18 @@
         "backing_up": "Säkerhetskopierar",
         "downloading": "Laddar ner den nya versionen",
         "starting": "Startar den och kontrollerar att den svarar",
-        "going_back": "Det startade inte: går tillbaka till den tidigare versionen"
+        "going_back": "Det startade inte: går tillbaka till den tidigare versionen",
+        "restoring": "Återställer databasen och filerna"
       },
       "mainDomain": "Gör {domain} till huvuddomän",
       "restart": "Starta om Bragnan",
       "reboot": "Starta om servern",
-      "memory": "Ändra minnet: {part}"
+      "memory": "Ändra minnet: {part}",
+      "restore": "Gå tillbaka till säkerhetskopian från {date}",
+      "restoring": {
+        "verifying": "Kontrollerar att säkerhetskopian är komplett",
+        "going_back": "Bragnan startade inte med den: det som fanns innan kommer tillbaka"
+      }
     },
     "restart": {
       "title": "Omstart",
@@ -8498,6 +8738,10 @@
       "agent_import_digest": "Läste vad som importerades från en annan assistent",
       "agent_import_run": "Importerade från en annan assistent",
       "agent_import_archive_deleted": "Raderade arkivet för en import",
+      "agent_import_undo": "Tog bort det en import hade fört med sig",
+      "backups_make": "Begärde en säkerhetskopia av sina egna data",
+      "backups_delete": "Tog bort en säkerhetskopia av sina egna data",
+      "backups_restore": "Gick tillbaka till en säkerhetskopia av sina egna data",
       "app_blocked": "Blockerade en app",
       "app_draft_installed": "Installerade en app skriven av assistenten",
       "app_draft_submitted": "Skickade en app skriven av assistenten till registret",
@@ -8615,6 +8859,7 @@
       "admin_models_choice": "Ändrade vem som kan välja en modell per meddelande",
       "admin_models_code_on_performance": "Aktiverade eller avaktiverade prestandamodellerna för kod",
       "workspace_models_choice": "Ändrade vem som kan välja en modell i en arbetsyta",
+      "answer_sent": "Skickade något till ett API från ett svar",
       "api_connection_added": "Anslöt ett API",
       "api_connection_proposed": "Föreslog ett API att ansluta",
       "api_connection_declined": "Avböjde ett föreslaget API",
@@ -8626,7 +8871,11 @@
       "admin_user_role_changed": "Gav ett konto en annan roll",
       "admin_autonomy_changed": "Ändrade hur mycket Bragnan gör utan att fråga",
       "admin_kits_install": "Begärde att ett vetenskapskit skulle installeras",
-      "admin_kits_remove": "Avinstallerade ett vetenskapskit"
+      "admin_kits_remove": "Avinstallerade ett vetenskapskit",
+      "way_out_added": "Lade till en internetutgång",
+      "way_out_changed": "Ändrade en internetutgång",
+      "way_out_removed": "Tog bort en internetutgång",
+      "app_connection_chosen": "Valde anslutningen som en app går via"
     },
     "areas": {
       "admin": "administration",
@@ -8634,6 +8883,7 @@
       "app": "appar",
       "apps": "appar",
       "auth": "inloggning",
+      "backups": "säkerhetskopior",
       "bootstrap": "installation",
       "browser": "webbläsaren",
       "chat": "chattar",
@@ -9287,7 +9537,10 @@
       "change_instance_setting": "Ändra en inställning för instansen",
       "propose_setting": "Föreslå en inställning",
       "teach_model": "Lär en liten modell en uppgift",
-      "train_robot": "Träna en robot i en simulering"
+      "train_robot": "Träna en robot i en simulering",
+      "app_from_answer": "Skapa en app från ett svar",
+      "app_page_apis": "Se API:erna som en app behöver",
+      "app_page_connect": "Anslut en app till ett API"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -9404,7 +9657,10 @@
       "change_instance_setting": "Ändrar en inställning för alla på denna Bragnan, när en administratör godkänner.",
       "propose_setting": "Visar dig ett kort med en ifylld inställning när en är i vägen för det du bad om; inget ändras innan du accepterar.",
       "teach_model": "Har exempel skrivna för att lära en liten modell en uppgift, och anger var var och en står.",
-      "train_robot": "Har en simulerad robot som lär sig genom att försöka, och anger hur bra den klarar sig."
+      "train_robot": "Har en simulerad robot som lär sig genom att försöka, och anger hur bra den klarar sig.",
+      "app_from_answer": "Gör om ett svar med inställningar eller knappar till en app som är din.",
+      "app_page_apis": "Tittar på vilka API:er dina appar behöver, och vilka av dina anslutningar som passar.",
+      "app_page_connect": "Väljer vilken av dina API-anslutningar en app går via."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -9521,7 +9777,10 @@
       "change_instance_setting": "För administratörer: filstorlekar, utrymme per person, lagringstid, inloggningstider, begränsningar av förfrågningar, modellförsök och inlärning. Den frågar varje gång, i varje läge, med nuvarande värde och det nya. Det som ber om ditt lösenord eller en nyckel (inloggning, nätverk, förtroende, tjänster, chattappar) ändras aldrig från en konversation: den ger dig länken till skärmen. Varje ändring finns i granskningsloggen.",
       "propose_setting": "När något som är avstängt, inte inställt eller inställt för lågt hindrar den från att göra det du bad om, visar den ett kort under sitt svar med inställningen ifylld, värdet nu och det nya. Inget ändras förrän du accepterar, med samma kontroller som skärmen: ditt lösenord för känsliga saker, och själva skärmen, ifylld, när en nyckel behövs. Det som din roll inte täcker skickas till dina administratörer, om du vill. Den föreslår aldrig en nyckel, inte heller det som bestämmer vem som loggar in eller vems kod som är betrodd. Efter att ha läst en webbsida eller ett e-postmeddelande fyller den inte i någon adress och inget som ber om ett lösenord.",
       "teach_model": "Assistenten låter din huvudmodell skriva exemplen, vilket räknas i din användning, och meddelar dig när de kan läsas. Den kan inte läsa dem åt dig, välja tjänsten eller dess pris, eller skicka något: bara du gör det, på modellens sida.",
-      "train_robot": "Roboten simuleras på denna server, i en verkstad utan internet, i {$robotMinutes} till {$robotMostMinutes} minuter, en i taget. Resultatet, en scen och en tabell med siffror, går till dina Filer. Den styr ingen riktig robot."
+      "train_robot": "Roboten simuleras på denna server, i en verkstad utan internet, i {$robotMinutes} till {$robotMostMinutes} minuter, en i taget. Resultatet, en scen och en tabell med siffror, går till dina Filer. Den styr ingen riktig robot.",
+      "app_from_answer": "Behåller ett tidigare svar i konversationen som sidan i en app, ord för ord, när du ber om det. Det är ett utkast som bara du kan se: innan det installeras blir du tillfrågad, och dina nycklar finns aldrig i det.",
+      "app_page_apis": "Listar API:erna som sidorna i dina installerade appar läser eller skickar till, vad de begär där, och dina anslutningar till samma API:er. Det ser aldrig dina nycklar och ändrar ingenting.",
+      "app_page_connect": "Sätter upp en installerad app med en av dina egna anslutningar, endast till det API som appen skapades för. Du godkänner det först om du inte bestämt annat; din nyckel finns kvar i ditt valv, och du kan välja en annan anslutning på appens skärm."
     }
   },
   "notFound": {
@@ -11060,6 +11319,9 @@
       "agent_import_digest": "Läser en import",
       "apps_new_versions": "Letar efter nya versioner av appar och färdigheter",
       "agent_import_run": "Importerar från en annan assistent",
+      "agent_import_undo": "Tar bort det en import förde med sig",
+      "backups_make": "Säkerhetskopierar en medlems data",
+      "backups_restore": "Återställer en medlems säkerhetskopia",
       "apps_publications_check": "Frågar katalogen vad den beslutade",
       "apps_python_runtime": "Förbereder Python för appar",
       "apps_review": "Säkerhetsgranskning av en app",
@@ -11108,7 +11370,8 @@
       "vault_sources_sync": "Synkroniserar en lösenordshanterare",
       "voice_install": "Installerar en röst",
       "workshop_removals": "Tar bort verkstadsprogram",
-      "workshop_work": "Arbete i verkstaden"
+      "workshop_work": "Arbete i verkstaden",
+      "manager_restore": "Återställer en säkerhetskopia av servern"
     }
   },
   "hologram": {
@@ -11120,6 +11383,244 @@
       "made": "Öppna vad den skapade",
       "place": "Öppna {place}",
       "details": "Se allt den gjorde"
+    }
+  },
+  "memberBackups": {
+    "title": "Dina säkerhetskopior",
+    "intro": "Allt du har i Bragnan vid en tidpunkt, lagrat krypterat på denna server. Du kan gå tillbaka till vilken som helst.",
+    "byItself": "En görs också automatiskt precis före en import, innan en import ångras, och innan du går tillbaka till en annan. De senaste {$backupsByItself} av dessa sparas.",
+    "now": "Säkerhetskopiera nu",
+    "full": "Du har {$backupsAsked} begärda säkerhetskopior, vilket är max. Ta bort en för att göra en annan.",
+    "empty": "Ingen säkerhetskopia än. Gör den första nu: det tar några sekunder, och inget stannar under tiden.",
+    "making": "Skapar…",
+    "failed": "Denna säkerhetskopia kunde inte skapas. Inget annat ändrades.",
+    "reasons": {
+      "asked": "Begärd av dig",
+      "before_import": "Före en import",
+      "before_undo": "Innan en import ångrades",
+      "before_restore": "Innan återställning"
+    },
+    "reasonInfo": {
+      "asked": "Du gjorde denna med ”Säkerhetskopiera nu”. Den finns kvar tills du tar bort den.",
+      "before_import": "Skapades automatiskt precis innan en import startade.",
+      "before_undo": "Skapades automatiskt precis innan en import ångrades.",
+      "before_restore": "Skapades automatiskt precis innan du gick tillbaka till en annan säkerhetskopia. Återställ den för att komma tillbaka till där du var."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# konversation} other {# konversationer}}",
+      "memory": "{count, plural, one {# minne} other {# minnen}}",
+      "documents": "{count, plural, one {# dokument i minnet} other {# dokument i minnet}}",
+      "people": "{count, plural, one {# person} other {# personer}}",
+      "files": "{count, plural, one {# fil} other {# filer}}",
+      "tasks": "{count, plural, one {# uppgift} other {# uppgifter}}",
+      "automations": "{count, plural, one {# automatisering} other {# automatiseringar}}",
+      "vault": "{count, plural, one {# objekt i valvet} other {# objekt i valvet}}",
+      "skills": "{count, plural, one {# färdighet} other {# färdigheter}}",
+      "events": "{count, plural, one {# händelse} other {# händelser}}",
+      "apps": "{count, plural, one {# app} other {# appar}}"
+    },
+    "nothing": "Inget än",
+    "size": "{size} på servern",
+    "held": "{size} av filer du raderat sedan dess sparas för den",
+    "restore": "Återställ",
+    "delete": "Ta bort denna säkerhetskopia",
+    "deleteConfirm": "Ta bort säkerhetskopian från {date}? Det du har nu ändras inte, men du kommer inte längre att kunna gå tillbaka till det ögonblicket.",
+    "ask": {
+      "title": "Gå tillbaka till {date}?",
+      "intro": "Allt du har i Bragnan blir åter som det var då.",
+      "back": "Det du raderat sedan dess kommer tillbaka.",
+      "changed": "Det som ändrats sedan dess blir åter som det var.",
+      "removed": "Det du lagt till sedan dess försvinner.",
+      "safe": "Det du har nu säkerhetskopieras först. För att komma tillbaka till det, återställ den säkerhetskopian.",
+      "wait": "Tills det är klart tar Bragnan inte emot några nya förfrågningar. Det varar från några sekunder till några minuter.",
+      "password": "Ditt lösenord",
+      "passwordWhy": "Detta ersätter allt du har i Bragnan.",
+      "signInAgain": "Logga ut och in igen först: detta ersätter allt du har i Bragnan.",
+      "confirm": "Gå tillbaka"
+    },
+    "going": {
+      "title": "Går tillbaka till {date}",
+      "titleDone": "Du är tillbaka till {date}",
+      "titleFailed": "Att gå tillbaka till {date} fungerade inte",
+      "saving": "Säkerhetskopia av det du har nu",
+      "running": "Återställer allt",
+      "closable": "Du kan stänga det här fönstret eller lämna sidan: det fortsätter av sig självt.",
+      "nothingChanged": "Inget ändrades: du har det du hade innan.",
+      "same": "Inget hade ändrats sedan den säkerhetskopian.",
+      "back": "{count, plural, one {# sak kom tillbaka} other {# saker kom tillbaka}}",
+      "changed": "{count, plural, one {# sak är åter som den var} other {# saker är åter som de var}}",
+      "removed": "{count, plural, one {# sak som lagts till sedan dess försvann} other {# saker som lagts till sedan dess försvann}}",
+      "comeBack": "För att komma tillbaka till där du var, återställ säkerhetskopian ”{reason}” som gjordes {time}.",
+      "show": "Se"
+    },
+    "left": {
+      "title": "Vad som inte ingår",
+      "intro": "När du går tillbaka blir detta kvar som det är nu:",
+      "account": "Ditt konto: lösenord, inloggningar och enheter.",
+      "rights": "Vad du delar och vad du har tillåtit: något du har tagit tillbaka sedan dess kommer inte tillbaka av sig självt.",
+      "connections": "Anslutningar till andra tjänster: e-post, chattappar, GitHub, onlinelagring, kalendrar. Det som finns där stannar där.",
+      "money": "Det som har spenderats.",
+      "private": "Privata förfrågningar.",
+      "outside": "Robotar, tränade modeller och verkstäder."
+    }
+  },
+  "waysOut": {
+    "title": "Internetutgångar",
+    "intro": "Vissa webbplatser nekar allt som kommer från en server. Med en annan internetutgång ser de en annan adress: den hemma hos dig, till exempel.",
+    "sharedTitle": "Internetutgångar för alla",
+    "sharedIntro": "De är till för alla medlemmar i den här instansen. En medlems egen går före dessa.",
+    "fromInstance": "Från din instans",
+    "fromInstanceIntro": "En administratör har ställt in dessa för alla. Dina egna går först.",
+    "add": "Lägg till en internetutgång",
+    "empty": "Ingen internetutgång än: alla webbplatser ser serverns adress.",
+    "start": "Den bästa adressen är den hemma hos dig, och den är gratis",
+    "startHint": "Webbplatser väntar sig besökare som är hemma. De nekar ofta servrar, och VPN-tjänster också.",
+    "others": "Se de andra alternativen",
+    "order": "För varje användning gäller den första som är på.",
+    "free": "Gratis",
+    "freeInfo": "Kostar inget.",
+    "limits": "Gratis med begränsningar",
+    "limitsInfo": "En gratisplan med begränsad trafik eller begränsat val.",
+    "paid": "Kostar pengar",
+    "paidInfo": "Kräver en prenumeration hos denna tjänst.",
+    "own": "Din egen anslutning",
+    "vpns": "VPN- och proxytjänster",
+    "needsTunnels": "Kräver “Tunnlar”-delen av servern, som inte är installerad.",
+    "tunnelsMissing": "Tailscale och WireGuard kräver “Tunnlar”-delen av servern, som inte är installerad.",
+    "tunnelsAsk": "En administratör kan installera den.",
+    "tunnelsInstall": "Installera den",
+    "service": "Ut via",
+    "chooseService": "Välj en tjänst",
+    "services": {
+      "home_tailscale": {
+        "name": "Hemma, med Tailscale",
+        "about": "En dator, en Apple TV eller en liten box som står på hemma. Inget att ändra i din router.",
+        "one": "Installera Tailscale på en enhet som står på hemma, och logga in.",
+        "two": "I appen på den enheten, öppna “Exit node” och välj “Run as exit node”.",
+        "three": "På Tailscales webbplats, öppna “Machines”, sedan inställningarna för den enheten, och tillåt den som exit node.",
+        "four": "På samma ställe, under “Settings” och sedan “Keys”, skapa en auth key och klistra in den här."
+      },
+      "home_router": {
+        "name": "Hemma, med min router",
+        "about": "Din router ger dig en fil, och inget annat behöver stå på. Den måste ha en WireGuard-server.",
+        "one": "I routerns inställningar, öppna VPN-servern och slå på WireGuard.",
+        "two": "Lägg till en enhet för Bragnan: återanvänd inte telefonens fil.",
+        "three": "Ladda ner dess fil och välj den här."
+      },
+      "home_pi": {
+        "name": "Hemma, med en Raspberry Pi",
+        "about": "För routrar utan VPN-server: PiVPN ger dig en WireGuard-fil.",
+        "one": "Installera PiVPN på Raspberry Pi och välj WireGuard.",
+        "two": "I din router, skicka vidare porten som PiVPN ger dig till Raspberry Pi.",
+        "three": "Lägg till en klient för Bragnan med “pivpn add”, och välj dess fil här."
+      },
+      "own_proxy": {
+        "name": "Min egen proxy",
+        "about": "En HTTP- eller SOCKS5-proxy du redan har, på en offentlig adress."
+      },
+      "other_vpn": {
+        "name": "Ett annat VPN",
+        "about": "Vilken tjänst som helst som ger en WireGuard-fil."
+      }
+    },
+    "vpnFile": "I ditt konto där, skapa en WireGuard-konfigurationsfil, för en router eller för Linux, och välj den här.",
+    "vpnLogin": "I ditt konto där, leta efter proxyns adress och inloggning. De är ofta inte desamma som till ditt konto.",
+    "vpnWarning": "Stränga webbplatser nekar ofta även VPN-tjänsters adresser. Den hemma hos dig fungerar oftare, och den är gratis.",
+    "guide": "Läs deras guide",
+    "guideOf": "Guide för {name}",
+    "label": "Namn",
+    "labelHint": "Lämnas det tomt används tjänstens namn.",
+    "kind": "Typ av proxy",
+    "host": "Adress",
+    "hostHint": "Du kan klistra in en hel adress, med dess port och dess inloggning.",
+    "port": "Port",
+    "username": "Användarnamn (valfritt)",
+    "password": "Lösenord (valfritt)",
+    "file": "WireGuard-fil",
+    "fileHint": "Klistra in texten, eller välj filen. Den förvaras krypterad, och ingen kan läsa den här igen.",
+    "fileChoose": "Välj filen",
+    "key": "Auth key från Tailscale",
+    "keyHint": "Den förvaras krypterad. Tailscale loggar ut enheter efter 180 dagar: för att undvika det, stäng av nyckelns utgångsdatum för Bragnans enhet under “Machines”.",
+    "kept": "Sparat. Fyll i detta för att ersätta det.",
+    "device": "Enhet att gå ut via",
+    "deviceHint": "Enheterna i ditt Tailscale-nätverk som låter andra gå ut via dem.",
+    "deviceOff": "Av",
+    "deviceNone": "Ingen enhet låter andra gå ut via den än. Kontrollera steg 2 och 3 på enheten hemma, och försök sedan igen.",
+    "deviceUse": "Använd den här",
+    "uses": "Vad som går genom den",
+    "use": {
+      "pages": "Läsning av sidor",
+      "browser": "Webbläsaren",
+      "apis": "Anslutna API:er",
+      "code": "Program"
+    },
+    "useHint": {
+      "pages": "Sidor och dokument som din assistent läser.",
+      "browser": "När din assistent öppnar en webbplats och klickar i den.",
+      "apis": "Tjänsterna som är anslutna under “API:er”.",
+      "code": "Program i sandlådan som får nå internet."
+    },
+    "rule": "När",
+    "rules": {
+      "refused": "När en webbplats nekar servern",
+      "sites": "Endast för vissa webbplatser",
+      "always": "Alltid"
+    },
+    "ruleHint": {
+      "refused": "Servern försöker först. Om dess adress nekas prövas internetutgången en gång. Ingenting blir långsammare.",
+      "sites": "Dessa webbplatser ser alltid internetutgången, de andra ser servern.",
+      "always": "Alla webbplatser ser internetutgången. Sidorna kommer i dess hastighet."
+    },
+    "codeRefused": "Ett program säger inte att en webbplats nekade det: med det här valet går program ut via servern.",
+    "sites": "Webbplatser",
+    "sitesHint": "En per rad. Det som ligger under en webbplats räknas också: shop.example.com med example.com.",
+    "sitesShort": "{count, plural, one {För # webbplats} other {För # webbplatser}}",
+    "note": "Varje webbplats egna regler gäller fortfarande, och du ansvarar för det som går igenom. Den som driver internetutgången ser vilka webbplatser som besöks, aldrig vad du skriver där.",
+    "saveCheck": "Spara och kontrollera",
+    "again": "Kontrollera igen",
+    "edit": "Redigera",
+    "editOf": "Redigera {name}",
+    "check": "Kontrollera",
+    "checkOf": "Kontrollera {name}",
+    "remove": "Ta bort {name}",
+    "removeConfirm": "Ta bort {name}? Webbplatser ser serverns adress igen.",
+    "enabled": "Använd {name}",
+    "close": "Klar",
+    "checking": "Går ut via {name}…",
+    "checkingHint": "Första gången kan ta upp till en minut.",
+    "found": "Det fungerar: webbplatser ser {address}",
+    "foundIn": "Det fungerar: webbplatser ser {address} ({country})",
+    "seen": "Webbplatser ser {address}",
+    "seenIn": "Webbplatser ser {address} ({country})",
+    "checkedAt": "kontrollerad {date}",
+    "never": "Om den slutar fungera går inget ut via servern i stället: din assistent säger till.",
+    "status": {
+      "unchecked": "Inte kontrollerad",
+      "ok": "Fungerar",
+      "same_address": "Döljer inte servern",
+      "device": "Välj en enhet",
+      "failed": "Fungerar inte",
+      "off": "Av"
+    },
+    "why": {
+      "unchecked": "Kontrollera den för att se vilken adress webbplatser ser.",
+      "ok": "Vid den senaste kontrollen såg webbplatser dess adress.",
+      "same_address": "Webbplatser ser fortfarande serverns adress, så den används inte. Kontrollera att enheten hemma, eller proxyn, verkligen släpper igenom trafiken.",
+      "unreachable": "Inget svar. Kontrollera att den är på, och dess adress.",
+      "login": "Användarnamnet, lösenordet eller nyckeln nekas.",
+      "site": "Den svarar, men når ingen webbplats.",
+      "address": "Dess adress finns inte på det offentliga internet.",
+      "protocol": "Den svarar inte som en proxy gör. Prova den andra typen.",
+      "device": "Välj enheten hemma att gå ut via.",
+      "device_off": "Enheten hemma är avstängd eller kan inte hittas. Slå på den och kontrollera igen."
+    },
+    "refused": {
+      "title": "{site} nekar serverns adress",
+      "about": "Webbplatser gör ofta så mot servrar. Om de såg adressen hemma hos dig, eller ett VPN:s, skulle det kunna fungera.",
+      "setUp": "Ställ in en internetutgång",
+      "turnOn": "Använd “{name}” för denna webbplats",
+      "turnedOn": "“{name}” används nu när en webbplats nekar servern. Fråga igen.",
+      "retry": "Fråga igen"
     }
   },
   "support": {
@@ -11135,6 +11636,11 @@
       "about": "Rapportera en bugg eller föreslå en idé. Ange vilken version du kör och vad du gjorde precis innan.",
       "open": "Öppna GitHub"
     },
-    "careful": "Båda är offentliga: skriv aldrig ett lösenord, en nyckel eller en privat konversation där. Hittat ett säkerhetsproblem? <private>Rapportera det privat</private>."
+    "careful": "Båda är offentliga: skriv aldrig ett lösenord, en nyckel eller en privat konversation där. Hittat ett säkerhetsproblem? <private>Rapportera det privat</private>.",
+    "sponsor": {
+      "title": "Stöd Bragnan",
+      "intro": "Bragnan är gratis och öppen källkod. Om du har nytta av det kan du ge en gång eller varje månad på GitHub Sponsors, till NDNCI, organisationen som gör det.",
+      "open": "Stöd på GitHub"
+    }
   }
 }

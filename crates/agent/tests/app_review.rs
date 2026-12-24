@@ -107,15 +107,18 @@ async fn the_model_reports_and_a_critical_finding_keeps_the_app_here() {
             (Severity::Low, None, Some(1)),
         ]
     );
-    let refused = review::gate(&d).unwrap_err();
+    let refused = review::gate(&d, false).unwrap_err();
     assert_eq!(refused.fields[0].code, "review_critical");
 
     // Changed: the review is out of date, and nothing is sent without a new one.
     let d = draft(&db, me, Some(d.id), &reporting(json!([]))).await;
     assert!(d.review.is_none());
-    assert_eq!(review::gate(&d).unwrap_err().fields[0].code, "review_needed");
+    assert_eq!(
+        review::gate(&d, false).unwrap_err().fields[0].code,
+        "review_needed"
+    );
     let d = reviewed(&db, me, &d).await;
-    assert_eq!(review::gate(&d).unwrap().findings.len(), 1);
+    assert_eq!(review::gate(&d, false).unwrap().findings.len(), 1);
 
     // Written down apart, never among the person's requests.
     let mut tx = db.scoped(me).await.unwrap();
@@ -140,7 +143,10 @@ async fn a_model_that_reports_nothing_at_all_has_not_reviewed_it() {
         (r.state, r.problem.as_deref()),
         (State::Failed, Some("no_answer"))
     );
-    assert_eq!(review::gate(&d).unwrap_err().fields[0].code, "review_failed");
+    assert_eq!(
+        review::gate(&d, false).unwrap_err().fields[0].code,
+        "review_failed"
+    );
 }
 
 #[tokio::test]

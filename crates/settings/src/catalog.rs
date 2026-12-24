@@ -1113,6 +1113,26 @@ mod tests {
         }
     }
 
+    /// A new limit says what people see when it is reached, or why nothing waits for it (ADR-0142).
+    #[test]
+    fn every_limit_is_explained_when_it_is_reached() {
+        use bragnan_core::blocks;
+        let mut raised = HashSet::new();
+        for kind in blocks::Kind::ALL {
+            let Some(r) = &kind.ways().raise else { continue };
+            let u = unit(&r.setting).unwrap_or_else(|| panic!("no setting is called {}", r.setting));
+            assert!(u.field(&r.field).is_some(), "{}.{}", r.setting, r.field);
+            raised.insert(u.id);
+        }
+        for u in UNITS.iter().filter(|u| u.group == Group::Limits) {
+            assert!(
+                raised.contains(u.id) != blocks::silent(u.id).is_some(),
+                "contracts/blocks.json: `{}` belongs in the `raise` of a kind, or in `silent` with the reason",
+                u.id
+            );
+        }
+    }
+
     #[test]
     fn every_limit_of_the_sandbox_is_a_setting_that_accepts_the_same() {
         for l in bragnan_core::sandbox_limits::LIMITS {

@@ -3,6 +3,7 @@
 import { ActionIcon, Modal, Tooltip } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import {
+  IconApps,
   IconArrowsMaximize,
   IconArrowsMinimize,
   IconChevronsDown,
@@ -42,6 +43,7 @@ export function AnswerCard({
   full,
   onFull,
   onDetails,
+  onApp,
   question,
   answered,
   text,
@@ -59,6 +61,8 @@ export function AnswerCard({
   onFull: (full: boolean) => void;
   /** Opens everything the request did. */
   onDetails: () => void;
+  /** Makes an app of it, when it does something once it is written (ADR-0139). */
+  onApp?: () => void;
   question: string;
   /** Something of it is written, or made. */
   answered: boolean;
@@ -120,6 +124,20 @@ export function AnswerCard({
             onClick={() => setStepsOpen(!stepsOpen)}
           >
             <IconListDetails size={18} stroke={1.7} aria-hidden="true" />
+          </ActionIcon>
+        </Tooltip>
+      )}
+      {onApp && (
+        <Tooltip label={t("app.title")}>
+          <ActionIcon
+            variant="subtle"
+            color="gray"
+            size={32}
+            radius="md"
+            aria-label={t("app.title")}
+            onClick={onApp}
+          >
+            <IconApps size={18} stroke={1.7} aria-hidden="true" />
           </ActionIcon>
         </Tooltip>
       )}
