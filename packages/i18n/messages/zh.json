@@ -9343,6 +9343,7 @@
     "textOnly": "仅读取文本，不读取图片。"
   },
   "modelTrouble": {
+    "title": "原始错误",
     "original": "查看原始错误",
     "hideOriginal": "隐藏原始错误",
     "failed": {

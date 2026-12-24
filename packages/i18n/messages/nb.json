@@ -9343,6 +9343,7 @@
     "textOnly": "Leser bare tekst, ikke bilder."
   },
   "modelTrouble": {
+    "title": "Den opprinnelige feilen",
     "original": "Se den opprinnelige feilen",
     "hideOriginal": "Skjul den opprinnelige feilen",
     "failed": {

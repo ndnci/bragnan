@@ -382,9 +382,9 @@ function Failure({
   return (
     <Alert
       color="red"
-      variant="light"
-      radius="lg"
-      className="mt-1 text-start"
+      variant="transparent"
+      p={0}
+      className="mt-1.5 text-start"
       icon={<IconAlertTriangle size={18} aria-hidden="true" />}
     >
       <p className="m-0 text-xs [overflow-wrap:anywhere]">
@@ -439,7 +439,7 @@ function Failure({
       </div>
       {failure && error.message && (
         <div className="mt-1.5">
-          <OriginalError text={error.message} />
+          <OriginalError text={error.message} apart />
         </div>
       )}
     </Alert>

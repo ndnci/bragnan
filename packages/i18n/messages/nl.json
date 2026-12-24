@@ -9343,6 +9343,7 @@
     "textOnly": "Leest alleen tekst, geen afbeeldingen."
   },
   "modelTrouble": {
+    "title": "De oorspronkelijke fout",
     "original": "Oorspronkelijke fout bekijken",
     "hideOriginal": "Oorspronkelijke fout verbergen",
     "failed": {

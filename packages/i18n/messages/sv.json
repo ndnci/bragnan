@@ -9343,6 +9343,7 @@
     "textOnly": "Läser bara text, inte bilder."
   },
   "modelTrouble": {
+    "title": "Det ursprungliga felet",
     "original": "Visa det ursprungliga felet",
     "hideOriginal": "Dölj det ursprungliga felet",
     "failed": {

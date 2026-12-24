@@ -57,6 +57,11 @@ export function picturesUnseen(p: Record<string, unknown>): PicturesUnseen {
   };
 }
 
+/** A model as people call it: `deepseek/deepseek-v4.1-flash` is said without its maker, which it says itself. */
+export function shortModel(model: string): string {
+  return model.slice(model.lastIndexOf("/") + 1) || model;
+}
+
 /** The words of a provider as they came, with the JSON they often end with laid out on several lines. */
 export function originalError(message: string): string {
   const at = message.indexOf("{");

@@ -510,6 +510,7 @@
       "textOnly": "Reads text only, no pictures."
     },
     "modelTrouble": {
+      "title": "The original error",
       "original": "See the original error",
       "hideOriginal": "Hide the original error",
       "failed": {
@@ -1500,6 +1501,7 @@
       "textOnly": "Lit seulement le texte, pas les images."
     },
     "modelTrouble": {
+      "title": "L’erreur d’origine",
       "original": "Voir l’erreur d’origine",
       "hideOriginal": "Masquer l’erreur d’origine",
       "failed": {
@@ -2490,6 +2492,7 @@
       "textOnly": "Solo lee texto, no imágenes."
     },
     "modelTrouble": {
+      "title": "El error original",
       "original": "Ver el error original",
       "hideOriginal": "Ocultar el error original",
       "failed": {
@@ -3480,6 +3483,7 @@
       "textOnly": "Legge solo il testo, non le immagini."
     },
     "modelTrouble": {
+      "title": "L’errore originale",
       "original": "Vedi l’errore originale",
       "hideOriginal": "Nascondi l’errore originale",
       "failed": {
@@ -4470,6 +4474,7 @@
       "textOnly": "Liest nur Text, keine Bilder."
     },
     "modelTrouble": {
+      "title": "Der ursprüngliche Fehler",
       "original": "Ursprünglichen Fehler anzeigen",
       "hideOriginal": "Ursprünglichen Fehler ausblenden",
       "failed": {
@@ -5460,6 +5465,7 @@
       "textOnly": "Leest alleen tekst, geen afbeeldingen."
     },
     "modelTrouble": {
+      "title": "De oorspronkelijke fout",
       "original": "Oorspronkelijke fout bekijken",
       "hideOriginal": "Oorspronkelijke fout verbergen",
       "failed": {
@@ -6450,6 +6456,7 @@
       "textOnly": "Lê apenas texto, não imagens."
     },
     "modelTrouble": {
+      "title": "O erro original",
       "original": "Ver o erro original",
       "hideOriginal": "Ocultar o erro original",
       "failed": {
@@ -7440,6 +7447,7 @@
       "textOnly": "Läser bara text, inte bilder."
     },
     "modelTrouble": {
+      "title": "Det ursprungliga felet",
       "original": "Visa det ursprungliga felet",
       "hideOriginal": "Dölj det ursprungliga felet",
       "failed": {
@@ -8430,6 +8438,7 @@
       "textOnly": "Læser kun tekst, ikke billeder."
     },
     "modelTrouble": {
+      "title": "Den oprindelige fejl",
       "original": "Se den oprindelige fejl",
       "hideOriginal": "Skjul den oprindelige fejl",
       "failed": {
@@ -9420,6 +9429,7 @@
       "textOnly": "Leser bare tekst, ikke bilder."
     },
     "modelTrouble": {
+      "title": "Den opprinnelige feilen",
       "original": "Se den opprinnelige feilen",
       "hideOriginal": "Skjul den opprinnelige feilen",
       "failed": {
@@ -10410,6 +10420,7 @@
       "textOnly": "Lukee vain tekstiä, ei kuvia."
     },
     "modelTrouble": {
+      "title": "Alkuperäinen virhe",
       "original": "Näytä alkuperäinen virhe",
       "hideOriginal": "Piilota alkuperäinen virhe",
       "failed": {
@@ -11400,6 +11411,7 @@
       "textOnly": "仅读取文本，不读取图片。"
     },
     "modelTrouble": {
+      "title": "原始错误",
       "original": "查看原始错误",
       "hideOriginal": "隐藏原始错误",
       "failed": {
@@ -12390,6 +12402,7 @@
       "textOnly": "テキストのみ対応。画像は読み取れません。"
     },
     "modelTrouble": {
+      "title": "元のエラー",
       "original": "元のエラーを表示",
       "hideOriginal": "元のエラーを隠す",
       "failed": {
@@ -13380,6 +13393,7 @@
       "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다."
     },
     "modelTrouble": {
+      "title": "원래 오류",
       "original": "원래 오류 보기",
       "hideOriginal": "원래 오류 숨기기",
       "failed": {
@@ -14370,6 +14384,7 @@
       "textOnly": "يقرأ النص فقط، لا الصور."
     },
     "modelTrouble": {
+      "title": "الخطأ الأصلي",
       "original": "عرض الخطأ الأصلي",
       "hideOriginal": "إخفاء الخطأ الأصلي",
       "failed": {
@@ -15360,6 +15375,7 @@
       "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।"
     },
     "modelTrouble": {
+      "title": "मूल त्रुटि",
       "original": "मूल त्रुटि देखें",
       "hideOriginal": "मूल त्रुटि छिपाएं",
       "failed": {
@@ -16350,6 +16366,7 @@
       "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
     },
     "modelTrouble": {
+      "title": "İlkin xəta",
       "original": "İlkin xətanı göstər",
       "hideOriginal": "İlkin xətanı gizlət",
       "failed": {
@@ -17340,6 +17357,7 @@
       "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։"
     },
     "modelTrouble": {
+      "title": "Սկզբնական սխալը",
       "original": "Տեսնել սկզբնական սխալը",
       "hideOriginal": "Թաքցնել սկզբնական սխալը",
       "failed": {
@@ -18330,6 +18348,7 @@
       "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა."
     },
     "modelTrouble": {
+      "title": "საწყისი შეცდომა",
       "original": "საწყისი შეცდომის ნახვა",
       "hideOriginal": "საწყისი შეცდომის დამალვა",
       "failed": {
@@ -19320,6 +19339,7 @@
       "textOnly": "Yalnızca metin okur, resimleri okumaz."
     },
     "modelTrouble": {
+      "title": "Özgün hata",
       "original": "Özgün hatayı göster",
       "hideOriginal": "Özgün hatayı gizle",
       "failed": {
@@ -20310,6 +20330,7 @@
       "textOnly": "Читает только текст, без изображений."
     },
     "modelTrouble": {
+      "title": "Исходная ошибка",
       "original": "Показать исходную ошибку",
       "hideOriginal": "Скрыть исходную ошибку",
       "failed": {
@@ -21300,6 +21321,7 @@
       "textOnly": "Читає лише текст, без зображень."
     },
     "modelTrouble": {
+      "title": "Початкова помилка",
       "original": "Показати початкову помилку",
       "hideOriginal": "Сховати початкову помилку",
       "failed": {

@@ -9343,6 +9343,7 @@
     "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다."
   },
   "modelTrouble": {
+    "title": "원래 오류",
     "original": "원래 오류 보기",
     "hideOriginal": "원래 오류 숨기기",
     "failed": {

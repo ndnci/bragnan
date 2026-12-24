@@ -9343,6 +9343,7 @@
     "textOnly": "Lukee vain tekstiä, ei kuvia."
   },
   "modelTrouble": {
+    "title": "Alkuperäinen virhe",
     "original": "Näytä alkuperäinen virhe",
     "hideOriginal": "Piilota alkuperäinen virhe",
     "failed": {

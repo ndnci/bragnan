@@ -9343,6 +9343,7 @@
     "textOnly": "Yalnızca metin okur, resimleri okumaz."
   },
   "modelTrouble": {
+    "title": "Özgün hata",
     "original": "Özgün hatayı göster",
     "hideOriginal": "Özgün hatayı gizle",
     "failed": {

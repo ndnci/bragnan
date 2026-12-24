@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import type { RunView } from "@bragnan/client";
 import type { NextModel } from "@bragnan/client/modelChoice";
-import { originalError, type PicturesUnseen } from "@bragnan/client/modelTrouble";
+import { originalError, shortModel, type PicturesUnseen } from "@bragnan/client/modelTrouble";
 import { useModels } from "./composer/message";
 import { MONO } from "./fonts";
 import { Button, Notice } from "./kit";
@@ -68,7 +68,7 @@ export function PicturesNote({
   const t = useTranslations("shared.modelTrouble.pictures");
   const mayChoose = useModels(null).choice?.allowed === true;
   const offers = mayChoose ? unseen.offers : [];
-  const title = unseen.blind ? t("blind", { model: unseen.model }) : t("refused");
+  const title = unseen.blind ? t("blind", { model: shortModel(unseen.model) }) : t("refused");
   const next = t(offers.length > 0 ? "again" : mayChoose ? "choose" : "settings");
   return (
     <View style={styles.trouble}>
@@ -83,7 +83,7 @@ export function PicturesNote({
               key={`${offer.provider_id} ${offer.model}`}
               small
               kind={i === 0 ? "primary" : "plain"}
-              label={t("with", { model: offer.model })}
+              label={t("with", { model: shortModel(offer.model) })}
               busy={busy}
               onPress={() => onAgain(offer)}
             />

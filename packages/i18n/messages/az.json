@@ -9343,6 +9343,7 @@
     "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
   },
   "modelTrouble": {
+    "title": "İlkin xəta",
     "original": "İlkin xətanı göstər",
     "hideOriginal": "İlkin xətanı gizlət",
     "failed": {

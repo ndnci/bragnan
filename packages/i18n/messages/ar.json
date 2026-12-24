@@ -9343,6 +9343,7 @@
     "textOnly": "يقرأ النص فقط، لا الصور."
   },
   "modelTrouble": {
+    "title": "الخطأ الأصلي",
     "original": "عرض الخطأ الأصلي",
     "hideOriginal": "إخفاء الخطأ الأصلي",
     "failed": {

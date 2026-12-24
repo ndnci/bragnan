@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { modelFailure, originalError, picturesUnseen } from "./modelTrouble";
+import { modelFailure, originalError, picturesUnseen, shortModel } from "./modelTrouble";
 
 it("tells a failure of the model from the others", () => {
   expect(modelFailure("provider_quota_exceeded")).toBe("quota_exceeded");
@@ -14,6 +14,12 @@ it("lays out the words of a provider, and never loses them", () => {
   );
   expect(originalError('HTTP 500: {"error":{"mess')).toBe('HTTP 500: {"error":{"mess');
   expect(originalError("timed out")).toBe("timed out");
+});
+
+it("says a model without its maker", () => {
+  expect(shortModel("deepseek/deepseek-v4.1-flash")).toBe("deepseek-v4.1-flash");
+  expect(shortModel("mistral-large")).toBe("mistral-large");
+  expect(shortModel("odd/")).toBe("odd/");
 });
 
 it("reads which pictures were left out, and by which models they can be read", () => {

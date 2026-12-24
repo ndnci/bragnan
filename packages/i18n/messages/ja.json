@@ -9343,6 +9343,7 @@
     "textOnly": "テキストのみ対応。画像は読み取れません。"
   },
   "modelTrouble": {
+    "title": "元のエラー",
     "original": "元のエラーを表示",
     "hideOriginal": "元のエラーを隠す",
     "failed": {
