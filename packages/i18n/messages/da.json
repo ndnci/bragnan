@@ -54,6 +54,7 @@
     "greetingNamed": "Hvad har du på hjerte, {name}?",
     "start": "Jeg ved ikke, hvor jeg skal starte",
     "startAsk": "Jeg ved ikke, hvor jeg skal starte. Lær mig at kende, så du kan hjælpe mig.",
+    "fromAnother": "Jeg kommer fra en anden assistent",
     "state": {
       "idle": "Klar",
       "listening": "Lytter",

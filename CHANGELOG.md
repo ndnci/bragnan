@@ -136,6 +136,8 @@ its Conventional Commits.
   topic…** or **Create a new topic…**. The phone app has them all too.
 
 ### Moving from another assistant
+- **I come from another assistant**: a button under the greeting, on the web and on the phone, opens the import until you brought
+  something or asked your first question.
 - **Twenty more assistants**: Claude, Gemini, Grok, DeepSeek, Mistral, Perplexity, OpenBot, Open WebUI, LibreChat, LobeHub,
   AnythingLLM, Jan and others, besides OpenClaw, Hermes Agent, Claude Code and ChatGPT. Choose yours in the list to see where
   its data is.

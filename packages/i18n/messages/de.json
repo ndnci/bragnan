@@ -54,6 +54,7 @@
     "greetingNamed": "Was beschäftigt dich, {name}?",
     "start": "Ich weiß nicht, wo ich anfangen soll",
     "startAsk": "Ich weiß nicht, wo ich anfangen soll. Lern mich kennen, damit du mir helfen kannst.",
+    "fromAnother": "Ich komme von einem anderen Assistenten",
     "state": {
       "idle": "Bereit",
       "listening": "Ich höre zu",

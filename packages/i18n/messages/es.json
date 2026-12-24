@@ -54,6 +54,7 @@
     "greetingNamed": "¿Qué tienes en mente, {name}?",
     "start": "No sé por dónde empezar",
     "startAsk": "No sé por dónde empezar. Conóceme un poco para poder ayudarme.",
+    "fromAnother": "Vengo de otro asistente",
     "state": {
       "idle": "Listo",
       "listening": "Escuchando",

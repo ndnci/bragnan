@@ -54,6 +54,7 @@
     "greetingNamed": "Waar denk je aan, {name}?",
     "start": "Ik weet niet waar ik moet beginnen",
     "startAsk": "Ik weet niet waar ik moet beginnen. Leer mij kennen, zodat je me kunt helpen.",
+    "fromAnother": "Ik kom van een andere assistent",
     "state": {
       "idle": "Gereed",
       "listening": "Luisteren",

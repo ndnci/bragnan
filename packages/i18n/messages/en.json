@@ -54,6 +54,7 @@
     "greetingNamed": "What’s on your mind, {name}?",
     "start": "I don’t know where to start",
     "startAsk": "I don’t know where to start. Get to know me, so that you can help me.",
+    "fromAnother": "I come from another assistant",
     "state": {
       "idle": "Ready",
       "listening": "Listening",

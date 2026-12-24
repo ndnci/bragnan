@@ -54,6 +54,7 @@
     "greetingNamed": "Mitä mielessäsi on, {name}?",
     "start": "En tiedä mistä aloittaa",
     "startAsk": "En tiedä mistä aloittaa. Tutustu minuun, jotta voit auttaa minua.",
+    "fromAnother": "Siirryn toisesta avustajasta",
     "state": {
       "idle": "Valmiina",
       "listening": "Kuuntelee",

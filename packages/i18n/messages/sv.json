@@ -54,6 +54,7 @@
     "greetingNamed": "Vad tänker du på, {name}?",
     "start": "Jag vet inte var jag ska börja",
     "startAsk": "Jag vet inte var jag ska börja. Lär känna mig så att du kan hjälpa mig.",
+    "fromAnother": "Jag kommer från en annan assistent",
     "state": {
       "idle": "Redo",
       "listening": "Lyssnar",
