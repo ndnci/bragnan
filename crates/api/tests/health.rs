@@ -129,6 +129,14 @@ async fn health_checks_per_role_workers_and_redacted_diagnostics() {
         .unwrap();
     assert_eq!(backups["facts"]["never"], true, "{backups}");
     assert_eq!(status_of(&report, "email").as_deref(), Some("off"));
+    // What a request may miss, and the assistant then asks for.
+    assert_eq!(status_of(&report, "web_search").as_deref(), Some("off"));
+    assert_eq!(status_of(&report, "chat_apps").as_deref(), Some("off"));
+    assert_eq!(
+        status_of(&report, "memory_search").as_deref(),
+        Some("ok"),
+        "its stand-in"
+    );
     assert_eq!(status_of(&report, "own_sign_in").as_deref(), Some("warning"));
     assert_eq!(status_of(&report, "admins_sign_in").as_deref(), Some("warning"));
     assert_eq!(status_of(&report, "https").as_deref(), Some("ok"), "localhost");

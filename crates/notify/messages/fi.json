@@ -30,6 +30,8 @@
   "strain_memory": "Muistia ei ole juuri jäljellä. Bragnan laittoi oman taustatyönsä tauolle: muistihaku, oppiminen ja harjoittelu odottavat, kunnes palvelin on taas kunnossa. Ihmisten pyynnöt toimivat edelleen. Terveys näyttää lisää.",
   "strain_worker": "Bragnanin työtä tekevä osa on lähellä muistirajaansa. Se laittoi taustatyönsä tauolle: muistihaku, oppiminen ja harjoittelu odottavat. Ihmisten pyynnöt toimivat edelleen. Terveys näyttää lisää.",
   "sandbox_off_title": "Koodihiekkalaatikko sammutti itsensä",
+  "sandbox_limits_title": "Hiekkalaatikon rajat asetettiin toiselle palvelimelle",
+  "sandbox_limits_body": "Tämän palvelimen muisti tai prosessorit ovat muuttuneet, joten Bragnan suosittelee koodihiekkalaatikolle muita rajoja. Käsin asetetut rajat pysyvät ennallaan: vertaa niitä Hallinnassa.",
   "sandbox_off_body": "Se ei enää käynnistä yhtään ohjelmaa, joten Bragnan lopetti yrittämisen säästääkseen palvelinta. Konttimoottori sanoo: {reason}. Terveys kertoo, mitä tehdä.",
   "domain_failing_title": "{domain} ei enää tavoita Bragnania",
   "domain_failing_body": "Sen DNS-tietueet ovat muuttuneet: se ei enää osoita tähän palvelimeen. Tarkista ne kohdasta Hallinta, Verkkotunnukset.",

@@ -315,6 +315,7 @@
       "connections": "Tilknyttede konti",
       "voice": "Stemme",
       "import": "Import",
+      "backups": "Sikkerhedskopier",
       "providers": "Delte modeller",
       "limits": "Grænser & priser",
       "voices": "Stemmemodeller",
@@ -937,6 +938,17 @@
       "container": "Uden gVisor",
       "unreachable": "Svarer ikke",
       "initial": "Dette er serverens oprindelige indstillinger, indtil du ændrer en her.",
+      "limits": {
+        "title": "Grænser",
+        "intro": "Denne server har {memory} hukommelse og {processors}. Et tomt felt følger serveren og ændres med den. En ændring gælder for det, der starter derefter: intet, der er åbent, stoppes.",
+        "processors": "{count, plural, one {# processor} other {# processorer}}",
+        "auto": "Automatisk: {value}",
+        "recommended": "Anbefalet her: {value}. Fra {min} til {max}.",
+        "fixed": "Indstillet på serveren, i sandkassens miljø: det ændres der.",
+        "tooMuch": "Med alt åbent på én gang kan denne server løbe tør for hukommelse: programmer ville blive stoppet før deres afslutning.",
+        "save": "Gem grænserne",
+        "allAuto": "Tilbage til automatisk"
+      },
       "internet": {
         "label": "Internetadgang for programmer",
         "hint": "Programmer og MCP-servere kan nå de sider, sandkassen tillader. Hver brug spørger først personen, medmindre de har tilladt det.",
@@ -1368,8 +1380,8 @@
       "token_url": "Indtast adressen, der udsteder tokens.",
       "not_the_login_site": "Brug loginets eget websted (eller et underdomæne af det).",
       "unsafe_archive": "Dette arkiv kan ikke åbnes sikkert (stier uden for det eller beskadiget).",
-      "not_an_archive": "Vælg et zip- eller tar.gz-arkiv.",
-      "not_from_an_agent": "Dette arkiv er ikke fra OpenClaw, Hermes Agent, Claude Code eller en ChatGPT-eksport.",
+      "not_an_archive": "Vælg en zip, en tar.gz eller den fil, din assistent eksporterer.",
+      "not_from_an_agent": "Ingen assistent, som Bragnan kan læse, blev genkendt i denne fil. Se i listen ovenfor, hvordan du får dens data.",
       "invalid_card_number": "Dette er ikke et gyldigt kortnummer.",
       "invalid_expiry": "Skriv udløbsdatoen som MM/ÅÅ.",
       "invalid_cvc": "Sikkerhedskoden har 3 eller 4 cifre.",
@@ -1527,7 +1539,25 @@
       "no_known_column": "Denne tabel har ingen af de kolonner, modellen kender.",
       "not_set_up": "Denne tjeneste er ikke opsat på denne server.",
       "too_few": "Der er ikke nok endnu.",
-      "no_room": "Denne server har ikke plads til dette arkiv. Frigør noget plads, og prøv igen."
+      "no_room": "Denne server har ikke plads til dette arkiv. Frigør noget plads, og prøv igen.",
+      "remembers_nothing": "“Husk intet for nu” er slået til i Hukommelse. Slå det fra for at importere.",
+      "upload_again": "Arkivet for denne import er ikke længere her. Upload det igen.",
+      "import_not_waiting": "Denne import venter ikke længere på dit svar.",
+      "archive_needed": "Denne import har stadig brug for sit arkiv.",
+      "nothing_to_undo": "Denne import bragte intet, der kunne fjernes.",
+      "import_under_way": "En import er i gang. Vent, indtil den er færdig.",
+      "request_under_way": "Bragnan arbejder for dig. Vent, indtil det er færdigt, eller stop det.",
+      "going_back": "Du går tilbage til en sikkerhedskopi. Vent, indtil det er færdigt.",
+      "backup_under_way": "Der laves allerede en sikkerhedskopi.",
+      "too_many_backups": "Du har allerede så mange sikkerhedskopier, som du kan have. Slet en først.",
+      "backup_in_use": "Denne sikkerhedskopi bliver brugt lige nu.",
+      "backup_not_ready": "Denne sikkerhedskopi er ikke klar endnu.",
+      "backup_gone": "Filen for denne sikkerhedskopi er ikke længere på serveren.",
+      "backup_too_new": "Denne sikkerhedskopi blev lavet af en nyere version af Bragnan. Opdater Bragnan først.",
+      "damaged_backup": "Denne sikkerhedskopi er beskadiget: den kan ikke gendannes.",
+      "backup_encrypted": "Denne sikkerhedskopi er krypteret, og det, der åbner den, er ikke på denne server. Gendan den fra serveren.",
+      "backup_no_checksum": "Denne sikkerhedskopi har ingen kontrolsum, så det er ikke sikkert, at den er hel. Gendan den fra serveren.",
+      "backup_no_room": "Disken har for lidt plads tilbage til at gendanne denne sikkerhedskopi sikkert."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -2700,6 +2730,7 @@
       "instance": {
         "strain": "Serveren har det svært",
         "sandbox_off": "Kodesandboksen er slukket",
+        "sandbox_limits": "Grænser for kodesandkassen",
         "update": "Opdatering af Bragnan",
         "slow_request": "Langsom forespørgsel",
         "feature_request": "Funktion forespurgt",
@@ -4676,6 +4707,26 @@
           "publications": "Spørger kataloget, om de apps og færdigheder, der blev sendt til det, blev accepteret",
           "other": "Noget andet"
         }
+      },
+      "web_search": {
+        "title": "Websøgning",
+        "ok": "Bragnan søger på nettet med {service}.",
+        "off": "Der er ikke konfigureret nogen søgetjeneste. Bragnan kan stadig læse en side, når den har dens adresse, men kan ikke søge efter en.",
+        "warning": "Søgetjenesten på denne server svarer ikke på dens adresse. Bragnan kan ikke søge på nettet, før den gør.",
+        "action": "Opsæt websøgning"
+      },
+      "memory_search": {
+        "title": "Hukommelsessøgning",
+        "ok": "Erindringer og filer findes ved, hvad de betyder, ikke kun ved deres ord.",
+        "preparing": "Modellen er der, og det, Bragnan ved, bliver forberedt til den. Indtil da bruger søgning kun ord.",
+        "off": "Der er ikke installeret nogen model til det: erindringer og filer findes kun ved deres ord.",
+        "action": "Opsæt hukommelsessøgning"
+      },
+      "chat_apps": {
+        "title": "Chat-apps",
+        "ok": "Folk kan tale med Bragnan fra: {apps}.",
+        "off": "Der er ikke opsat nogen chat-app, så ingen kan tale med Bragnan fra Telegram, WhatsApp eller en anden.",
+        "action": "Opsæt en chat-app"
       }
     },
     "engineSays": "Hvad motoren svarede",
@@ -7343,9 +7394,37 @@
   },
   "agentImports": {
     "title": "Importer fra en anden assistent",
-    "intro": "Bring dine instruktioner, hukommelse, færdigheder, samtaler og nøgler fra OpenClaw, Hermes Agent, Claude Code eller ChatGPT. Du ser alt, før noget importeres.",
-    "sources": "Stop assistenten, og upload derefter en zip eller tar.gz af dens mappe (~/.openclaw, ~/.hermes eller ~/.claude), eller dataeksporten ChatGPT sender dig. Det arkiv, du importerer, opbevares krypteret, indtil du sletter det: intet kan gå tabt undervejs.",
-    "choose": "Vælg et arkiv",
+    "intro": "Bring dine instruktioner, hukommelse, samtaler, automatiseringer, opgaver, færdigheder, filer og nøgler fra en anden assistent. Du ser alt, før noget importeres.",
+    "sources": "Upload en zip eller tar.gz af dens mappe, eller den fil, den eksporterer, som den kommer: Bragnan ser selv, hvilken assistent den er fra. Det arkiv, du importerer, opbevares krypteret, indtil du sletter det: intet kan gå tabt undervejs.",
+    "from": "Hvilken assistent kommer du fra?",
+    "fromHint": "For at se, hvor dens data er. Bragnan genkender den selv.",
+    "how": {
+      "openclaw": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.openclaw-mappen. Dens egen backup-kommando udelader ældre samtaler. Bragnan kan også hente mappen fra dens server (SSH).",
+      "hermes": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.hermes-mappen. Eksport af en profil udelader samtalerne. Bragnan kan også hente mappen fra dens server (SSH).",
+      "claude_code": "Lav en zip eller tar.gz af ~/.claude-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "chatgpt": "I ChatGPT: Indstillinger, Datakontrol, Eksporter data. Et link til en zip kommer via e-mail. Hvis der er flere zips, importer dem en efter en.",
+      "claude": "I Claude: Indstillinger, Privatliv, Eksporter data. Hvis der er flere zips (samtaler, projekter, hukommelse), importer dem en efter en. De filer, du har sendt, er ikke inkluderet.",
+      "gemini": "På takeout.google.com: vælg Min aktivitet, kun Gemini Apps, og JSON som format. Google angiver ikke, hvilken samtale et spørgsmål var i: dem, der stilles tæt på hinanden, sættes sammen.",
+      "grok": "I Grok: Indstillinger, Datakontrol, Download dine data. Importer zippen som den er.",
+      "deepseek": "I DeepSeek: Indstillinger, Data, Eksporter data. Importer zippen som den er.",
+      "mistral": "På admin.mistral.ai, Konto: eksporter dine data. Importer zippen som den er.",
+      "perplexity": "I Perplexity: Indstillinger, eksporter dine data. Den indeholder spørgsmål og svar, men ikke deres kilder.",
+      "openbot": "I OpenBot: lav en overførselsfil med historik og filer markeret. Adgangskoder og nøgler er aldrig inkluderet.",
+      "nanobot": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.nanobot-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "zeroclaw": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.zeroclaw-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "nullclaw": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.nullclaw-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "picoclaw": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.picoclaw-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "nanoclaw": "Stop den, og lav derefter en zip eller tar.gz af dens mapper data og groups sammen, eller lad Bragnan hente dem fra dens server (SSH).",
+      "open_webui": "Det bedste er dens datamappe med webui.db og uploads. Uden den har eksporten af alle chats i dens indstillinger kun samtalerne.",
+      "librechat": "Den eksporterer én samtale ad gangen som JSON: læg flere i en zip for at importere dem sammen.",
+      "lobehub": "I dens indstillinger, eksporter alle dine data: en JSON-fil. Dine filer og vidensbaser er ikke inkluderet.",
+      "anythingllm": "Dens opbevaringsmappe med anythingllm.db i en zip. Dens chat-eksport udelader det meste.",
+      "khoj": "I dens indstillinger, eksporter dine chats: en JSON-fil.",
+      "goose": "Mappen ~/.local/share/goose i en zip med sessions/sessions.db.",
+      "jan": "Dens datamappe i en zip: indstillingerne angiver, hvor den er. Mappen threads ligger i den.",
+      "chatbox": "I dens indstillinger, Datasikkerhedskopi: eksporter alt, inklusive samtaler."
+    },
+    "choose": "Vælg en fil",
     "uploading": "Uploader arkivet",
     "reading": "Læser arkivet…",
     "history": "Dine importer",
@@ -7355,14 +7434,36 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Venter på dig",
       "running": "Importerer",
       "done": "Importeret",
       "failed": "Stoppet",
-      "cancelled": "Annulleret"
+      "cancelled": "Annulleret",
+      "undoing": "Bliver fortrydt",
+      "undone": "Fortrydt"
     },
     "layers": {
       "profile": "Om dig",
@@ -7586,6 +7687,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "En anden mappe"
       },
       "path": "Mappe",
@@ -7633,7 +7738,9 @@
       "running": "Det, du valgte, bliver importeret. Du kan forlade denne side.",
       "done": "Alt hvad du valgte er nu i Bragnan.",
       "failed": "Importen stoppede, før den var færdig. Det, der allerede er importeret, forbliver.",
-      "cancelled": "Denne import blev annulleret: intet mere kommer fra den."
+      "cancelled": "Denne import blev annulleret: intet mere kommer fra den.",
+      "undoing": "Det, den bragte, bliver fjernet. Du kan forlade denne side.",
+      "undone": "Det, den havde bragt, blev fjernet. Det originale arkiv bliver, så du kan importere det igen."
     },
     "platformInfo": "Assistenten, som denne samtale blev importeret fra.",
     "cards": {
@@ -7682,6 +7789,7 @@
       "titleFailed": "Importen fra {platform} stoppede",
       "titleDone": "Importeret fra {platform}",
       "names": {
+        "backup": "Sikkerhedskopi af det, du har nu",
         "memory": "Instruktioner og hukommelse",
         "skills": "Færdigheder",
         "secrets": "Adgangskoder og nøgler",
@@ -7698,7 +7806,8 @@
       "failed": "Det, der allerede er importeret, er der, og arkivet bevares. Prøv igen: importen fortsætter, hvor den stoppede, og intet tilføjes to gange.",
       "progress": "Importfremskridt",
       "show": "Se trinene",
-      "see": "Se resultatet"
+      "see": "Se resultatet",
+      "backupHint": "Alt, hvad du har i Bragnan, så du kan gå tilbage til det."
     },
     "check": {
       "whole": "Alt, hvad arkivet indeholder, er her",
@@ -7719,6 +7828,23 @@
       "hint": "Opbevares krypteret, kun for dig. Slet det, når du er sikker på, at intet mangler.",
       "download": "Download",
       "confirm": "Slet det originale arkiv? Det, der blev importeret, forbliver, men resten kan ikke længere hentes fra det."
+    },
+    "undo": {
+      "button": "Fortryd denne import",
+      "title": "Fortryd importen fra {platform}?",
+      "message": "Alt, hvad den bragte, forsvinder: samtaler, hukommelse og hvad Bragnan lærte af det, automatiseringer, opgaver, færdigheder, adgangskoder og nøgler. Dens filer går til papirkurven. Det, du havde før, og det, du har gjort siden, bliver. Det, du har nu, sikkerhedskopieres først, og det originale arkiv bliver.",
+      "confirm": "Fortryd importen",
+      "running": "Fortryder importen fra {platform}",
+      "steps": {
+        "backup": "Sikkerhedskopi af det, du har nu",
+        "undo": "Fjerner det, importen bragte"
+      },
+      "closable": "Du kan forlade denne side: det fortsætter af sig selv.",
+      "done": "Importen fra {platform} blev fortrydt",
+      "doneHint": "Det, den havde bragt, er ikke længere i Bragnan. Dens filer er i papirkurven, og sikkerhedskopien lavet lige før er i Sikkerhedskopier.",
+      "again": "Importer det igen",
+      "backups": "Se sikkerhedskopierne",
+      "failed": "Importen kunne ikke fortrydes. Intet blev fjernet. Prøv igen."
     }
   },
   "outgoing": {
@@ -7814,6 +7940,42 @@
         "removing": "Assistenten stopper med at svare på Signal. Kontonøglerne bliver på disken og kommer tilbage, hvis du installerer det igen."
       }
     },
+    "memory": {
+      "title": "Hukommelse for hver tjeneste",
+      "intro": "Det meste hver tjeneste må tage af denne server. Uden en grænse kunne én af dem efterlade intet til de andre.",
+      "needsManager": "Bragnan kan ændre disse grænser med en knap, når dens manager kører. Indtil da, på serveren, i mappen hvor Bragnan blev installeret, for eksempel for 3 GB:",
+      "silent": "Manageren svarer ikke. Tjek at dens container kører med denne kommando, på serveren, i mappen hvor Bragnan blev installeret:",
+      "onPlatform": "Din platform sætter hukommelsen for hver tjeneste: ændr den der.",
+      "uses": "Bruger {used} af {most}.",
+      "usesUnlimited": "Bruger {used}, uden en grænse.",
+      "limit": "{most} højst.",
+      "unlimited": "Uden en grænse.",
+      "chosen": "Valgt her.",
+      "busy": "Et andet job kører. Vent til det er færdigt.",
+      "change": "Ændr",
+      "changeOf": "Ændr hukommelsen for: {name}",
+      "most": "Hukommelse højst",
+      "range": "Fra {min} til {max}, hvilket er al hukommelsen på denne server.",
+      "auto": "Automatisk: {value}",
+      "empty": "Når feltet er tomt, vælger Bragnan mængden.",
+      "belowUse": "Den bruger {used} nu: med mindre hukommelse, kunne den stoppe midt i sit arbejde.",
+      "restarts": "Kun denne tjeneste starter igen, når det, der er i gang, er færdigt. Hvis den ikke kører med så meget hukommelse, giver Bragnan den det tilbage, den havde.",
+      "api": {
+        "name": "Bragnan selv (API)",
+        "about": "Svarer på skærmene, telefonen og terminalen. Mere hukommelse hjælper når mange mennesker bruger Bragnan på samme tid."
+      },
+      "worker": {
+        "name": "Arbejde i baggrunden (worker)",
+        "about": "Besvarer anmodninger, læser filer og søger i erindringerne efter betydning. Mere hukommelse hjælper med store filer, flere anmodninger på én gang og den præcise søgemodel."
+      },
+      "web": {
+        "name": "Skærme (web)",
+        "about": "Sender skærmene til browsere. Den har sjældent brug for mere."
+      },
+      "part": {
+        "about": "Denne valgfrie del har en egen grænse, adskilt fra resten af Bragnan."
+      }
+    },
     "backups": {
       "title": "Sikkerhedskopier",
       "intro": "Databasen, filerne og, når sikkerhedskopier er krypterede, vault-nøglen.",
@@ -7832,7 +7994,23 @@
       "byHost": "Min vært sikkerhedskopierer denne server",
       "byHostHelp": "Sundhed stopper så med at bede om sikkerhedskopier. Test en gendannelse fra tid til anden.",
       "what": "Sikkerhedskopien går til installationsmappen for sikkerhedskopier. Bragnan fortsætter med at arbejde imens.",
-      "kept": "Beholdt nu: {count, plural, one {den sidste sikkerhedskopi} other {de sidste # sikkerhedskopier}}{days, plural, =0 {} one {, ikke ældre end # dag} other {, ikke ældre end # dage}}{gb, plural, =0 {} other {, op til # GB i alt}}."
+      "kept": "Beholdt nu: {count, plural, one {den sidste sikkerhedskopi} other {de sidste # sikkerhedskopier}}{days, plural, =0 {} one {, ikke ældre end # dag} other {, ikke ældre end # dage}}{gb, plural, =0 {} other {, op til # GB i alt}}.",
+      "list": "Sikkerhedskopier på denne server",
+      "none": "Ingen i sikkerhedskopimappen endnu.",
+      "restore": "Gendan",
+      "more": "{count, plural, one {Vis # ældre sikkerhedskopi} other {Vis # ældre sikkerhedskopier}}",
+      "blocked": {
+        "encrypted": "Krypteret: det, der åbner den, er ikke på denne server, og det er det, der beskytter den. Gendan den fra serveren med din nøgle:",
+        "no_checksum": "Dens kontrolsumfil mangler, så det er ikke sikkert, at sikkerhedskopien er hel. Gendan den fra serveren:",
+        "no_room": "Disken har for lidt plads tilbage til at gendanne den sikkert. Frigør noget plads først."
+      },
+      "restoring": {
+        "everyone": "Alle går tilbage til, hvad de havde, da denne sikkerhedskopi blev lavet: samtaler, hukommelse, filer, indstillinger og konti.",
+        "lost": "Det, der er gjort siden da, er der ikke længere.",
+        "first": "Det, der er der nu, sikkerhedskopieres først. Den sikkerhedskopi vil være øverst på denne liste.",
+        "stops": "Bragnan stopper, mens den gendannes: et par minutter, længere med mange filer. Du skal muligvis logge ind igen.",
+        "fails": "Hvis Bragnan ikke starter med den, kommer alt tilbage af sig selv, som det er nu."
+      }
     },
     "antivirus": {
       "title": "Antivirus-adresse",
@@ -7871,11 +8049,18 @@
         "backing_up": "Sikkerhedskopierer",
         "downloading": "Downloader den nye version",
         "starting": "Starter den og kontrollerer, at den svarer",
-        "going_back": "Det startede ikke: går tilbage til den forrige version"
+        "going_back": "Det startede ikke: går tilbage til den forrige version",
+        "restoring": "Gendanner databasen og filerne"
       },
       "mainDomain": "Gør {domain} til hoveddomænet",
       "restart": "Genstart Bragnan",
-      "reboot": "Genstart serveren"
+      "reboot": "Genstart serveren",
+      "memory": "Ændr hukommelsen: {part}",
+      "restore": "Gå tilbage til sikkerhedskopien fra {date}",
+      "restoring": {
+        "verifying": "Kontrollerer, at sikkerhedskopien er komplet",
+        "going_back": "Bragnan startede ikke med den: det, der var før, kommer tilbage"
+      }
     },
     "restart": {
       "title": "Genstart",
@@ -8349,6 +8534,10 @@
       "agent_import_digest": "Læste, hvad der blev importeret fra en anden assistent",
       "agent_import_run": "Importerede fra en anden assistent",
       "agent_import_archive_deleted": "Slettede arkivet for en import",
+      "agent_import_undo": "Fjernede, hvad en import havde bragt",
+      "backups_make": "Bad om en sikkerhedskopi af egne data",
+      "backups_delete": "Slettede en sikkerhedskopi af egne data",
+      "backups_restore": "Gik tilbage til en sikkerhedskopi af egne data",
       "app_blocked": "Blokerede en app",
       "app_draft_installed": "Installerede en app skrevet af assistenten",
       "app_draft_submitted": "Sendte en app skrevet af assistenten til registret",
@@ -8486,6 +8675,7 @@
       "app": "apps",
       "apps": "apps",
       "auth": "login",
+      "backups": "sikkerhedskopier",
       "bootstrap": "opsætning",
       "browser": "browseren",
       "chat": "chat",
@@ -10152,6 +10342,46 @@
         "count": "Hvor mange",
         "days": "Ikke ældre end, i dage",
         "gb": "Ikke mere end, i GB, samlet"
+      },
+      "sandbox_programs": {
+        "name": "Programmer og browser",
+        "about": "Hvad de programmer, assistenten skriver, MCP-serverne og dens browser må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "runs": "Samtidig",
+        "runsHint": "Programmer og browsere sammen. De andre venter på deres tur.",
+        "run_memory_mb": "Hukommelse for et program",
+        "run_memory_mbHint": "Et program, der har behov for mere, stoppes.",
+        "run_cpus": "Processorer for et program",
+        "run_cpusHint": "Hvor hurtigt et program kan arbejde.",
+        "run_pids": "Processer for et program",
+        "run_pidsHint": "Hvor mange ting et program kan gøre sideløbende.",
+        "run_work_mb": "Diskplads for et program",
+        "run_work_mbHint": "For de filer, det læser og skriver. Tømmes, når det afsluttes.",
+        "browser_memory_mb": "Hukommelse for en browser",
+        "browser_memory_mbHint": "Tunge sider har brug for mere."
+      },
+      "sandbox_workshops": {
+        "name": "Værksteder",
+        "about": "Hvad værkstederne, hvor hver persons assistent installerer software, må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "workshops": "Åbne på samme tid",
+        "workshopsHint": "Et værksted lukker af sig selv, når det ikke længere bruges. De andre venter på deres tur.",
+        "workshop_memory_mb": "Hukommelse for et værksted",
+        "workshop_memory_mbHint": "Bruges kun, mens det er åbent.",
+        "workshop_cpus": "Processorer for et værksted",
+        "workshop_cpusHint": "Hvor hurtigt det installerer og beregner.",
+        "workshop_disk_mb": "Diskplads pr. person",
+        "workshop_disk_mbHint": "Hvad hver persons værksted må indeholde, de gemte kopier ikke medregnet.",
+        "workshop_keep_free_mb": "Altid fri plads på disken",
+        "workshop_keep_free_mbHint": "Under dette installerer værksteder ikke mere, så Bragnan aldrig løber tør for plads."
+      },
+      "sandbox_builds": {
+        "name": "Apps i Rust",
+        "about": "Hvad bygning af en app i Rust må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "build_memory_mb": "Hukommelse for en build",
+        "build_memory_mbHint": "Med for lidt kan store apps ikke bygges.",
+        "build_cpus": "Processorer for en build",
+        "build_cpusHint": "Hvor hurtigt en app bygges.",
+        "build_work_mb": "Diskplads for en build",
+        "build_work_mbHint": "Tømmes, når buildet er færdigt."
       }
     },
     "amounts": {
@@ -10872,6 +11102,9 @@
       "agent_import_digest": "Læsning af en import",
       "apps_new_versions": "Søger efter nye versioner af apps og færdigheder",
       "agent_import_run": "Importerer fra en anden assistent",
+      "agent_import_undo": "Fjerner, hvad en import bragte",
+      "backups_make": "Sikkerhedskopierer et medlems data",
+      "backups_restore": "Gendanner et medlems sikkerhedskopi",
       "apps_publications_check": "Spørger kataloget, hvad det besluttede",
       "apps_python_runtime": "Forberedelse af Python til apps",
       "apps_review": "Sikkerhedsgennemgang af en app",
@@ -10894,6 +11127,7 @@
       "manager_backup": "Backup",
       "manager_install": "Installation af en del af serveren",
       "manager_main_domain": "Ændring af hoveddomænet",
+      "manager_memory": "Ændring af en tjenestes hukommelse",
       "manager_reboot": "Genstart af serveren",
       "manager_restart": "Genstart af Bragnan",
       "manager_uninstall": "Fjernelse af en del af serveren",
@@ -10919,7 +11153,8 @@
       "vault_sources_sync": "Synkronisering af en adgangskodeadministrator",
       "voice_install": "Installation af en stemme",
       "workshop_removals": "Fjernelse af værkstedsprogrammer",
-      "workshop_work": "Arbejde i værkstedet"
+      "workshop_work": "Arbejde i værkstedet",
+      "manager_restore": "Gendanner en sikkerhedskopi af serveren"
     }
   },
   "hologram": {
@@ -10931,6 +11166,85 @@
       "made": "Åbn, hvad den lavede",
       "place": "Åbn {place}",
       "details": "Se alt, hvad den gjorde"
+    }
+  },
+  "memberBackups": {
+    "title": "Dine sikkerhedskopier",
+    "intro": "Alt, hvad du har i Bragnan på ét tidspunkt, opbevaret krypteret på denne server. Du kan gå tilbage til enhver af dem.",
+    "byItself": "Der laves også automatisk en lige før en import, før en import fortrydes, og før du går tilbage til en anden. De sidste {$backupsByItself} af disse beholdes.",
+    "now": "Sikkerhedskopier nu",
+    "full": "Du beholder {$backupsAsked} sikkerhedskopier, som du har bedt om, hvilket er maksimum. Slet en for at lave en ny.",
+    "empty": "Ingen sikkerhedskopi endnu. Lav den første nu: det tager et par sekunder, og intet stopper i mellemtiden.",
+    "making": "Bliver lavet…",
+    "failed": "Denne sikkerhedskopi kunne ikke laves. Intet andet er ændret.",
+    "reasons": {
+      "asked": "Anmodet af dig",
+      "before_import": "Før en import",
+      "before_undo": "Før en import blev fortrudt",
+      "before_restore": "Før gendannelse"
+    },
+    "reasonInfo": {
+      "asked": "Du lavede denne med “Sikkerhedskopier nu”. Den bliver, indtil du sletter den.",
+      "before_import": "Lavet automatisk lige før en import startede.",
+      "before_undo": "Lavet automatisk lige før en import blev fortrudt.",
+      "before_restore": "Lavet automatisk lige før du gik tilbage til en anden sikkerhedskopi. Gendan den for at komme tilbage til, hvor du var."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# samtale} other {# samtaler}}",
+      "memory": "{count, plural, one {# erindring} other {# erindringer}}",
+      "documents": "{count, plural, one {# dokument i hukommelsen} other {# dokumenter i hukommelsen}}",
+      "people": "{count, plural, one {# person} other {# personer}}",
+      "files": "{count, plural, one {# fil} other {# filer}}",
+      "tasks": "{count, plural, one {# opgave} other {# opgaver}}",
+      "automations": "{count, plural, one {# automatisering} other {# automatiseringer}}",
+      "vault": "{count, plural, one {# element i boksen} other {# elementer i boksen}}",
+      "skills": "{count, plural, one {# færdighed} other {# færdigheder}}",
+      "events": "{count, plural, one {# begivenhed} other {# begivenheder}}",
+      "apps": "{count, plural, one {# app} other {# apps}}"
+    },
+    "nothing": "Intet endnu",
+    "size": "{size} på serveren",
+    "held": "{size} af filer, du har slettet siden, beholdes for den",
+    "restore": "Gendan",
+    "delete": "Slet denne sikkerhedskopi",
+    "deleteConfirm": "Slet sikkerhedskopien fra {date}? Det, du har nu, ændres ikke, men du vil ikke længere kunne gå tilbage til det tidspunkt.",
+    "ask": {
+      "title": "Gå tilbage til {date}?",
+      "intro": "Alt, hvad du har i Bragnan, bliver igen, som det var dengang.",
+      "back": "Det, du har slettet siden, kommer tilbage.",
+      "changed": "Det, der er ændret siden, er igen, som det var.",
+      "removed": "Det, du har tilføjet siden, forsvinder.",
+      "safe": "Det, du har nu, bliver først sikkerhedskopieret. For at vende tilbage til det, gendan den sikkerhedskopi.",
+      "wait": "Indtil det er slut, tager Bragnan ikke imod nye anmodninger. Det varer fra et par sekunder til et par minutter.",
+      "password": "Din adgangskode",
+      "passwordWhy": "Dette erstatter alt, du har i Bragnan.",
+      "signInAgain": "Log ud og ind igen først: dette erstatter alt, du har i Bragnan.",
+      "confirm": "Gå tilbage"
+    },
+    "going": {
+      "title": "Vender tilbage til {date}",
+      "titleDone": "Du er tilbage til {date}",
+      "titleFailed": "Det lykkedes ikke at vende tilbage til {date}",
+      "saving": "Sikkerhedskopi af det, du har nu",
+      "running": "Sætter alt tilbage",
+      "closable": "Du kan lukke dette vindue eller forlade siden: det fortsætter af sig selv.",
+      "nothingChanged": "Intet blev ændret: du har det, du havde før.",
+      "same": "Intet havde ændret sig siden den sikkerhedskopi.",
+      "back": "{count, plural, one {# ting kom tilbage} other {# ting kom tilbage}}",
+      "changed": "{count, plural, one {# ting er igen, som det var} other {# ting er igen, som de var}}",
+      "removed": "{count, plural, one {# ting, der er tilføjet siden, forsvandt} other {# ting, der er tilføjet siden, forsvandt}}",
+      "comeBack": "For at vende tilbage til, hvor du var, gendan sikkerhedskopien “{reason}”, som blev lavet {time}.",
+      "show": "Se"
+    },
+    "left": {
+      "title": "Hvad der ikke er i den",
+      "intro": "Når du går tilbage, bliver dette, som det er nu:",
+      "account": "Din konto: adgangskode, login og enheder.",
+      "rights": "Hvad du deler, og hvad du har tilladt: noget, du har trukket tilbage siden, kommer ikke tilbage af sig selv.",
+      "connections": "Forbindelser til andre tjenester: mail, chat-apps, GitHub, onlinelager, kalendere. Det, der er der, bliver der.",
+      "money": "Hvad der blev brugt.",
+      "private": "Private anmodninger.",
+      "outside": "Robotter, trænede modeller og værksteder."
     }
   },
   "support": {

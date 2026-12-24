@@ -315,6 +315,7 @@
       "connections": "Comptes connectés",
       "voice": "Voix",
       "import": "Importer",
+      "backups": "Sauvegardes",
       "providers": "Modèles partagés",
       "limits": "Limites et prix",
       "voices": "Modèles vocaux",
@@ -937,6 +938,17 @@
       "container": "Sans gVisor",
       "unreachable": "Ne répond pas",
       "initial": "Ce sont les réglages initiaux du serveur, jusqu'à ce que vous en changiez un ici.",
+      "limits": {
+        "title": "Limites",
+        "intro": "Ce serveur dispose de {memory} de mémoire et de {processors}. Un champ laissé vide suit le serveur et change avec lui. Une modification s'applique à ce qui démarre ensuite : rien de ce qui est ouvert n'est arrêté.",
+        "processors": "{count, plural, one {# processeur} other {# processeurs}}",
+        "auto": "Automatique : {value}",
+        "recommended": "Recommandé ici : {value}. De {min} à {max}.",
+        "fixed": "Défini sur le serveur, dans l'environnement du bac à sable : c'est là que cela se modifie.",
+        "tooMuch": "Si tout est ouvert en même temps, ce serveur pourrait manquer de mémoire : des programmes seraient arrêtés avant leur fin.",
+        "save": "Enregistrer les limites",
+        "allAuto": "Revenir en automatique"
+      },
       "internet": {
         "label": "Accès internet pour les programmes",
         "hint": "Les programmes et les serveurs MCP peuvent joindre les sites que le bac à sable autorise. Chaque usage demande d'abord à la personne, sauf si elle l'a autorisé.",
@@ -1368,8 +1380,8 @@
       "token_url": "Saisissez l'adresse qui fournit les jetons.",
       "not_the_login_site": "Utilisez le site de l’identifiant (ou un de ses sous-domaines).",
       "unsafe_archive": "Cette archive ne peut pas être ouverte sans risque : elle est endommagée, ou des chemins en sortent.",
-      "not_an_archive": "Choisissez une archive zip ou tar.gz.",
-      "not_from_an_agent": "Cette archive ne vient ni d'OpenClaw, ni de Hermes Agent, ni de Claude Code, ni d'un export ChatGPT.",
+      "not_an_archive": "Choisissez un zip, un tar.gz ou le fichier exporté par votre assistant.",
+      "not_from_an_agent": "Aucun assistant lisible par Bragnan n’a été reconnu dans ce fichier. Vérifiez dans la liste ci-dessus comment obtenir ses données.",
       "invalid_card_number": "Ce n’est pas un numéro de carte valide.",
       "invalid_expiry": "Écrivez l’expiration au format MM/AA.",
       "invalid_cvc": "Le code de sécurité a 3 ou 4 chiffres.",
@@ -1527,7 +1539,25 @@
       "no_known_column": "Ce tableau n’a aucune des colonnes que le modèle connaît.",
       "not_set_up": "Ce service n’est pas configuré sur ce serveur.",
       "too_few": "Il n’y en a pas encore assez.",
-      "no_room": "Ce serveur n’a plus assez de place pour cette archive. Libérez de l’espace, puis réessayez."
+      "no_room": "Ce serveur n’a plus assez de place pour cette archive. Libérez de l’espace, puis réessayez.",
+      "remembers_nothing": "« Ne rien retenir pour l'instant » est activé dans Mémoire. Désactivez-le pour importer.",
+      "upload_again": "L’archive de cette importation n’est plus là. Envoyez-la de nouveau.",
+      "import_not_waiting": "Cette importation n’attend plus votre réponse.",
+      "archive_needed": "Cette importation a toujours besoin de son archive.",
+      "nothing_to_undo": "Cette importation n’a rien apporté qui puisse être retiré.",
+      "import_under_way": "Une importation est en cours. Attendez qu’elle se termine.",
+      "request_under_way": "Bragnan travaille pour vous. Attendez qu’il termine, ou arrêtez-le.",
+      "going_back": "Vous revenez à une sauvegarde. Attendez que cela se termine.",
+      "backup_under_way": "Une sauvegarde est déjà en cours.",
+      "too_many_backups": "Vous conservez autant de sauvegardes que possible. Supprimez-en d’abord une.",
+      "backup_in_use": "Cette sauvegarde est utilisée actuellement.",
+      "backup_not_ready": "Cette sauvegarde n’est pas encore prête.",
+      "backup_gone": "Le fichier de cette sauvegarde n’est plus sur le serveur.",
+      "backup_too_new": "Cette sauvegarde a été faite par une version ultérieure de Bragnan. Mettez d’abord Bragnan à jour.",
+      "damaged_backup": "Cette sauvegarde est endommagée : elle ne peut pas être restaurée.",
+      "backup_encrypted": "Cette sauvegarde est chiffrée, et ce qui l’ouvre n’est pas sur ce serveur. Restaurez-la depuis le serveur.",
+      "backup_no_checksum": "Cette sauvegarde n’a pas de somme de contrôle, donc rien ne dit qu’elle est intacte. Restaurez-la depuis le serveur.",
+      "backup_no_room": "Le disque a trop peu d’espace libre pour restaurer cette sauvegarde en toute sécurité."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -2700,6 +2730,7 @@
       "instance": {
         "strain": "Le serveur souffre",
         "sandbox_off": "Le bac à sable de code est désactivé",
+        "sandbox_limits": "Limites du bac à sable de code",
         "update": "Mise à jour de Bragnan",
         "slow_request": "Requête lente",
         "feature_request": "Fonctionnalité demandée",
@@ -4676,6 +4707,26 @@
           "publications": "Demander au catalogue si les applications et les skills qui lui ont été envoyés ont été acceptés",
           "other": "Autre chose"
         }
+      },
+      "web_search": {
+        "title": "Recherche web",
+        "ok": "Bragnan effectue des recherches sur le web avec {service}.",
+        "off": "Aucun service de recherche n’est configuré. Bragnan peut toujours lire une page lorsqu’il en a l’adresse, mais ne peut pas en chercher une.",
+        "warning": "Le service de recherche de ce serveur ne répond pas à son adresse. Bragnan ne peut pas chercher sur le web tant que ce n’est pas le cas.",
+        "action": "Configurer la recherche web"
+      },
+      "memory_search": {
+        "title": "Recherche dans la mémoire",
+        "ok": "Les souvenirs et fichiers sont trouvés par leur sens, pas seulement par leurs mots.",
+        "preparing": "Le modèle est là, et ce que Bragnan sait est en cours de préparation pour lui. En attendant, la recherche utilise uniquement les mots.",
+        "off": "Aucun modèle n’est installé pour cela : les souvenirs et fichiers sont trouvés uniquement par leurs mots.",
+        "action": "Configurer la recherche mémoire"
+      },
+      "chat_apps": {
+        "title": "Applications de chat",
+        "ok": "Les gens peuvent parler à Bragnan depuis : {apps}.",
+        "off": "Aucune application de chat n’est configurée, donc personne ne peut parler à Bragnan depuis Telegram, WhatsApp ou une autre.",
+        "action": "Configurer une application de chat"
       }
     },
     "engineSays": "Ce que le moteur a répondu",
@@ -7343,9 +7394,37 @@
   },
   "agentImports": {
     "title": "Importer depuis un autre assistant",
-    "intro": "Récupérez vos instructions, votre mémoire, vos skills, vos conversations et vos clés depuis OpenClaw, Hermes Agent, Claude Code ou ChatGPT. Vous voyez tout avant que rien ne soit importé.",
-    "sources": "Arrêtez l’assistant, puis envoyez ici un zip ou un tar.gz de son dossier (~/.openclaw, ~/.hermes ou ~/.claude), ou l’export de données que ChatGPT vous donne. L’archive que vous importez est conservée, chiffrée, jusqu’à ce que vous la supprimiez : rien ne peut se perdre en chemin.",
-    "choose": "Choisir une archive",
+    "intro": "Importez vos instructions, mémoire, conversations, automatisations, tâches, skills, fichiers et clés depuis un autre assistant. Vous voyez tout avant que quoi que ce soit ne soit importé.",
+    "sources": "Envoyez un zip ou tar.gz de son dossier, ou le fichier qu’il exporte, tel quel : Bragnan reconnaît tout seul de quel assistant il s’agit. L’archive que vous importez est conservée, chiffrée, jusqu’à ce que vous la supprimiez : rien ne peut être perdu en cours de route.",
+    "from": "De quel assistant venez-vous ?",
+    "fromHint": "Pour voir où se trouvent ses données. Bragnan le reconnaît tout seul.",
+    "how": {
+      "openclaw": "Arrêtez-le, puis faites un zip ou tar.gz de tout le dossier ~/.openclaw. Sa propre commande de sauvegarde omet les conversations plus anciennes. Bragnan peut aussi récupérer le dossier depuis son serveur (SSH).",
+      "hermes": "Arrêtez-le, puis faites un zip ou tar.gz de tout le dossier ~/.hermes. L’exportation d’un profil omet les conversations. Bragnan peut aussi récupérer le dossier depuis son serveur (SSH).",
+      "claude_code": "Faites un zip ou tar.gz du dossier ~/.claude, ou laissez Bragnan le récupérer depuis son serveur (SSH).",
+      "chatgpt": "Dans ChatGPT : Paramètres, Contrôle des données, Exporter les données. Un lien vers un zip arrive par e-mail. S’il y a plusieurs zips, importez-les l’un après l’autre.",
+      "claude": "Dans Claude : Paramètres, Confidentialité, Exporter les données. S’il y a plusieurs zips (conversations, projets, mémoire), importez-les l’un après l’autre. Les fichiers que vous aviez envoyés n’y sont pas.",
+      "gemini": "Sur takeout.google.com : choisissez Mon activité, uniquement Applications Gemini, et JSON comme format. Google ne dit pas dans quelle conversation une question a été posée : celles posées à peu de temps d’écart sont regroupées.",
+      "grok": "Dans Grok : Paramètres, Contrôle des données, Télécharger vos données. Importez le zip tel quel.",
+      "deepseek": "Dans DeepSeek : Paramètres, Données, Exporter les données. Importez le zip tel quel.",
+      "mistral": "Sur admin.mistral.ai, Compte : exportez vos données. Importez le zip tel quel.",
+      "perplexity": "Dans Perplexity : Paramètres, exportez vos données. Il contient les questions et réponses, mais pas leurs sources.",
+      "openbot": "Dans OpenBot : créez un fichier de transfert, avec l’historique et les fichiers cochés. Les mots de passe et clés n’y sont jamais inclus.",
+      "nanobot": "Arrêtez-le, puis faites un zip ou tar.gz de tout le dossier ~/.nanobot, ou laissez Bragnan le récupérer depuis son serveur (SSH).",
+      "zeroclaw": "Arrêtez-le, puis faites un zip ou tar.gz de tout le dossier ~/.zeroclaw, ou laissez Bragnan le récupérer depuis son serveur (SSH).",
+      "nullclaw": "Arrêtez-le, puis faites un zip ou tar.gz de tout le dossier ~/.nullclaw, ou laissez Bragnan le récupérer depuis son serveur (SSH).",
+      "picoclaw": "Arrêtez-le, puis faites un zip ou tar.gz de tout le dossier ~/.picoclaw, ou laissez Bragnan le récupérer depuis son serveur (SSH).",
+      "nanoclaw": "Arrêtez-le, puis faites un zip ou tar.gz de ses dossiers data et groups ensemble, ou laissez Bragnan les récupérer depuis son serveur (SSH).",
+      "open_webui": "Le mieux est son dossier de données, avec webui.db et les fichiers envoyés. Sans cela, l’exportation de toutes les discussions dans ses paramètres ne contient que les conversations.",
+      "librechat": "Il exporte une conversation à la fois, en JSON : mettez-en plusieurs dans un zip pour les importer ensemble.",
+      "lobehub": "Dans ses paramètres, exportez toutes vos données : un fichier JSON. Vos fichiers et bases de connaissances n’y sont pas.",
+      "anythingllm": "Son dossier de stockage, avec anythingllm.db, dans un zip. L’exportation de ses discussions en laisse de côté la plus grande partie.",
+      "khoj": "Dans ses paramètres, exportez vos discussions : un fichier JSON.",
+      "goose": "Le dossier ~/.local/share/goose dans un zip, avec sessions/sessions.db.",
+      "jan": "Son dossier de données dans un zip : les paramètres indiquent où il se trouve. Le dossier threads y est inclus.",
+      "chatbox": "Dans ses paramètres, Sauvegarde des données : exportez tout, conversations incluses."
+    },
+    "choose": "Choisissez un fichier",
     "uploading": "Envoi de l'archive",
     "reading": "Lecture de l'archive…",
     "history": "Vos imports",
@@ -7355,14 +7434,36 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "En attente de vous",
       "running": "Import en cours",
       "done": "Importé",
       "failed": "Interrompu",
-      "cancelled": "Annulé"
+      "cancelled": "Annulé",
+      "undoing": "En cours d’annulation",
+      "undone": "Annulé"
     },
     "layers": {
       "profile": "À propos de vous",
@@ -7586,6 +7687,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Un autre dossier"
       },
       "path": "Dossier",
@@ -7633,7 +7738,9 @@
       "running": "Ce que vous avez choisi est en cours d’import. Vous pouvez quitter cette page.",
       "done": "Tout ce que vous avez choisi est maintenant dans Bragnan.",
       "failed": "L’import s’est arrêté avant la fin. Ce qui a déjà été importé reste.",
-      "cancelled": "Cet import a été annulé : il n’apportera plus rien."
+      "cancelled": "Cet import a été annulé : il n’apportera plus rien.",
+      "undoing": "Ce qu’elle a apporté est en train d’être retiré. Vous pouvez quitter cette page.",
+      "undone": "Ce qu’elle avait apporté a été retiré. L’archive originale reste, pour l’importer à nouveau."
     },
     "platformInfo": "L’assistant depuis lequel cette conversation a été importée.",
     "cards": {
@@ -7682,6 +7789,7 @@
       "titleFailed": "L’import depuis {platform} s’est arrêté",
       "titleDone": "Importé depuis {platform}",
       "names": {
+        "backup": "Sauvegarde de ce que vous avez maintenant",
         "memory": "Instructions et mémoire",
         "skills": "Skills",
         "secrets": "Mots de passe et clés",
@@ -7698,7 +7806,8 @@
       "failed": "Ce qui a déjà été importé est là, et l’archive est conservée. Réessayez : l’import reprend là où il s’est arrêté, et rien n’est ajouté deux fois.",
       "progress": "Progression de l’import",
       "show": "Voir les étapes",
-      "see": "Voir le résultat"
+      "see": "Voir le résultat",
+      "backupHint": "Tout ce que vous avez dans Bragnan, afin que vous puissiez y revenir."
     },
     "check": {
       "whole": "Tout ce que contient l’archive est là",
@@ -7719,6 +7828,23 @@
       "hint": "Conservée chiffrée, pour vous uniquement. Supprimez-la quand vous avez vérifié que rien ne manque.",
       "download": "Télécharger",
       "confirm": "Supprimer l’archive d’origine ? Ce qui a été importé reste, mais ce qui ne l’a pas été ne pourra plus en être tiré."
+    },
+    "undo": {
+      "button": "Annuler cette importation",
+      "title": "Annuler l’importation depuis {platform} ?",
+      "message": "Tout ce qu’elle a apporté disparaît : conversations, mémoire et ce que Bragnan en a appris, automatisations, tâches, skills, mots de passe et clés. Ses fichiers vont à la corbeille. Ce que vous aviez avant, et ce que vous avez fait depuis, reste. Ce que vous avez maintenant est d’abord sauvegardé, et l’archive originale reste.",
+      "confirm": "Annuler l’importation",
+      "running": "Annulation de l’importation depuis {platform}",
+      "steps": {
+        "backup": "Sauvegarde de ce que vous avez maintenant",
+        "undo": "Retrait de ce que l’importation a apporté"
+      },
+      "closable": "Vous pouvez quitter cette page : cela continue tout seul.",
+      "done": "L’importation depuis {platform} a été annulée",
+      "doneHint": "Ce qu’elle avait apporté n’est plus dans Bragnan. Ses fichiers sont dans la corbeille, et la sauvegarde faite juste avant est dans Sauvegardes.",
+      "again": "Importer à nouveau",
+      "backups": "Voir les sauvegardes",
+      "failed": "L’importation n’a pas pu être annulée. Rien n’a été retiré : réessayez."
     }
   },
   "outgoing": {
@@ -7814,6 +7940,42 @@
         "removing": "L’assistant cesse de répondre sur Signal. Les clés du compte restent sur le disque et réapparaissent si vous le réinstallez."
       }
     },
+    "memory": {
+      "title": "Mémoire de chaque service",
+      "intro": "Le maximum que chaque service peut prendre sur ce serveur. Sans limite, l’un d’eux pourrait ne rien laisser aux autres.",
+      "needsManager": "Bragnan peut modifier ces limites avec un bouton, une fois que son gestionnaire fonctionne. Jusque-là, sur le serveur, dans le dossier où Bragnan a été installé, par exemple pour 3 Go :",
+      "silent": "Le gestionnaire ne répond pas. Vérifiez que son conteneur s’exécute avec cette commande, sur le serveur, dans le dossier où Bragnan a été installé :",
+      "onPlatform": "Votre plateforme définit la mémoire de chaque service : modifiez-la là-bas.",
+      "uses": "Utilise {used} sur {most}.",
+      "usesUnlimited": "Utilise {used}, sans limite.",
+      "limit": "{most} au maximum.",
+      "unlimited": "Sans limite.",
+      "chosen": "Choisi ici.",
+      "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
+      "change": "Modifier",
+      "changeOf": "Modifier la mémoire de : {name}",
+      "most": "Mémoire maximale",
+      "range": "De {min} à {max}, toute la mémoire de ce serveur.",
+      "auto": "Automatique : {value}",
+      "empty": "Si le champ est vide, Bragnan choisit la quantité.",
+      "belowUse": "Il utilise {used} en ce moment : avec moins, il pourrait s’arrêter en plein travail.",
+      "restarts": "Seul ce service redémarre, une fois terminé ce qui est en cours. S’il ne fonctionne pas avec autant de mémoire, Bragnan lui rend ce qu’il avait.",
+      "api": {
+        "name": "Bragnan lui-même (API)",
+        "about": "Répond aux écrans, au téléphone et au terminal. Plus de mémoire aide quand beaucoup de personnes utilisent Bragnan en même temps."
+      },
+      "worker": {
+        "name": "Travail en arrière-plan (worker)",
+        "about": "Répond aux demandes, lit les fichiers et cherche dans les souvenirs par le sens. Plus de mémoire aide avec de gros fichiers, plusieurs demandes à la fois et le modèle précis de la recherche."
+      },
+      "web": {
+        "name": "Écrans (web)",
+        "about": "Envoie les écrans aux navigateurs. Il a rarement besoin de plus."
+      },
+      "part": {
+        "about": "Cette partie optionnelle a sa propre limite, à part du reste de Bragnan."
+      }
+    },
     "backups": {
       "title": "Sauvegardes",
       "intro": "La base de données, les fichiers et, quand les sauvegardes sont chiffrées, la clé du coffre.",
@@ -7832,7 +7994,23 @@
       "byHost": "Mon hébergeur sauvegarde ce serveur",
       "byHostHelp": "Santé ne réclame alors plus de sauvegardes. Testez une restauration de temps en temps.",
       "what": "La sauvegarde va dans le dossier backups de l’installation. Bragnan continue de fonctionner pendant ce temps.",
-      "kept": "Conservées maintenant : {count, plural, one {la dernière sauvegarde} other {les # dernières sauvegardes}}{days, plural, =0 {} one {, pas plus vieux que # jour} other {, pas plus vieux que # jours}}{gb, plural, =0 {} other {, jusqu’à # Go au total}}."
+      "kept": "Conservées maintenant : {count, plural, one {la dernière sauvegarde} other {les # dernières sauvegardes}}{days, plural, =0 {} one {, pas plus vieux que # jour} other {, pas plus vieux que # jours}}{gb, plural, =0 {} other {, jusqu’à # Go au total}}.",
+      "list": "Sauvegardes sur ce serveur",
+      "none": "Aucune dans le dossier de sauvegardes pour l’instant.",
+      "restore": "Restaurer",
+      "more": "{count, plural, one {Afficher # sauvegarde plus ancienne} other {Afficher # sauvegardes plus anciennes}}",
+      "blocked": {
+        "encrypted": "Chiffrée : ce qui l’ouvre n’est pas sur ce serveur, et c’est ce qui la protège. Restaurez-la depuis le serveur, avec votre clé :",
+        "no_checksum": "Son fichier de somme de contrôle est manquant, donc rien ne dit que la sauvegarde est intacte. Restaurez-la depuis le serveur :",
+        "no_room": "Le disque a trop peu d’espace libre pour la restaurer en toute sécurité. Libérez d’abord de l’espace."
+      },
+      "restoring": {
+        "everyone": "Tout le monde revient à ce qu’il avait lorsque cette sauvegarde a été faite : conversations, mémoire, fichiers, paramètres et comptes.",
+        "lost": "Ce qui a été fait depuis n’est plus là.",
+        "first": "Ce qui est là maintenant est d’abord sauvegardé. Cette sauvegarde sera en haut de cette liste.",
+        "stops": "Bragnan s’arrête pendant qu’elle est restaurée : quelques minutes, plus longtemps avec beaucoup de fichiers. Vous devrez peut-être vous reconnecter.",
+        "fails": "Si Bragnan ne démarre pas avec elle, tout revient tout seul comme maintenant."
+      }
     },
     "antivirus": {
       "title": "Adresse de l’antivirus",
@@ -7871,11 +8049,18 @@
         "backing_up": "Sauvegarde",
         "downloading": "Téléchargement de la nouvelle version",
         "starting": "Démarrage et vérification qu’elle répond",
-        "going_back": "Elle n’a pas démarré : retour à la version précédente"
+        "going_back": "Elle n’a pas démarré : retour à la version précédente",
+        "restoring": "Remise en place de la base de données et des fichiers"
       },
       "mainDomain": "Faire de {domain} le domaine principal",
       "restart": "Redémarrer Bragnan",
-      "reboot": "Redémarrer le serveur"
+      "reboot": "Redémarrer le serveur",
+      "memory": "Modifier la mémoire : {part}",
+      "restore": "Revenir à la sauvegarde du {date}",
+      "restoring": {
+        "verifying": "Vérification de l’intégrité de la sauvegarde",
+        "going_back": "Bragnan n’a pas démarré avec cette sauvegarde : ce qui était avant revient"
+      }
     },
     "restart": {
       "title": "Redémarrage",
@@ -8349,6 +8534,10 @@
       "agent_import_digest": "A lu ce qui a été importé d’un autre assistant",
       "agent_import_run": "A importé depuis un autre assistant",
       "agent_import_archive_deleted": "A supprimé l’archive d’un import",
+      "agent_import_undo": "A annulé ce qu’une importation avait apporté",
+      "backups_make": "A demandé une sauvegarde de ses propres données",
+      "backups_delete": "A supprimé une sauvegarde de ses propres données",
+      "backups_restore": "Est revenu à une sauvegarde de ses propres données",
       "app_blocked": "A bloqué une app",
       "app_draft_installed": "A installé une app écrite par l’assistant",
       "app_draft_submitted": "A envoyé au registre une app écrite par l’assistant",
@@ -8486,6 +8675,7 @@
       "app": "les apps",
       "apps": "les apps",
       "auth": "la connexion",
+      "backups": "sauvegardes",
       "bootstrap": "l’installation",
       "browser": "le navigateur",
       "chat": "les messageries",
@@ -10152,6 +10342,46 @@
         "count": "Combien",
         "days": "Pas plus vieilles que, en jours",
         "gb": "Pas plus de, en Go, au total"
+      },
+      "sandbox_programs": {
+        "name": "Programmes et navigateur",
+        "about": "Ce que les programmes écrits par l'assistant, les serveurs MCP et son navigateur peuvent prendre sur ce serveur. Une limite laissée vide suit la mémoire et les processeurs du serveur.",
+        "runs": "En même temps",
+        "runsHint": "Programmes et navigateurs ensemble. Les autres attendent leur tour.",
+        "run_memory_mb": "Mémoire d'un programme",
+        "run_memory_mbHint": "Un programme qui en demande plus est arrêté.",
+        "run_cpus": "Processeurs d'un programme",
+        "run_cpusHint": "À quelle vitesse un programme peut fonctionner.",
+        "run_pids": "Processus d'un programme",
+        "run_pidsHint": "Combien de choses un programme peut faire en parallèle.",
+        "run_work_mb": "Espace disque d'un programme",
+        "run_work_mbHint": "Pour les fichiers qu'il lit et écrit. Vidé quand le programme se termine.",
+        "browser_memory_mb": "Mémoire d'un navigateur",
+        "browser_memory_mbHint": "Les pages lourdes en nécessitent davantage."
+      },
+      "sandbox_workshops": {
+        "name": "Ateliers",
+        "about": "Ce que les ateliers, où l'assistant de chaque personne installe des logiciels, peuvent prendre sur ce serveur. Une limite laissée vide suit la mémoire et les processeurs du serveur.",
+        "workshops": "Ouverts en même temps",
+        "workshopsHint": "Un atelier se ferme tout seul lorsqu'il n'est plus utilisé. Les autres attendent leur tour.",
+        "workshop_memory_mb": "Mémoire d'un atelier",
+        "workshop_memory_mbHint": "Utilisée uniquement lorsqu'il est ouvert.",
+        "workshop_cpus": "Processeurs d'un atelier",
+        "workshop_cpusHint": "À quelle vitesse il installe et calcule.",
+        "workshop_disk_mb": "Espace disque par personne",
+        "workshop_disk_mbHint": "Ce que l'atelier de chaque personne peut contenir, sans compter ses copies de sauvegarde.",
+        "workshop_keep_free_mb": "Espace toujours laissé libre sur le disque",
+        "workshop_keep_free_mbHint": "En dessous de ce seuil, les ateliers n'installent plus rien, afin que Bragnan ne manque jamais d'espace."
+      },
+      "sandbox_builds": {
+        "name": "Applications en Rust",
+        "about": "Ce que la compilation d'une application en Rust peut prendre sur ce serveur. Une limite laissée vide suit la mémoire et les processeurs du serveur.",
+        "build_memory_mb": "Mémoire d'une compilation",
+        "build_memory_mbHint": "Avec trop peu, les grandes applications ne peuvent pas être compilées.",
+        "build_cpus": "Processeurs d'une compilation",
+        "build_cpusHint": "À quelle vitesse une application est compilée.",
+        "build_work_mb": "Espace disque d'une compilation",
+        "build_work_mbHint": "Vidé à la fin de la compilation."
       }
     },
     "amounts": {
@@ -10872,6 +11102,9 @@
       "agent_import_digest": "Lecture d'un import",
       "apps_new_versions": "Recherche de nouvelles versions des applications et des skills",
       "agent_import_run": "Import depuis un autre assistant",
+      "agent_import_undo": "Annulation de ce qu’une importation a apporté",
+      "backups_make": "Sauvegarde des données d’un membre",
+      "backups_restore": "Restauration de la sauvegarde d’un membre",
       "apps_publications_check": "Demander au catalogue ce qu’il a décidé",
       "apps_python_runtime": "Préparation de Python pour les applications",
       "apps_review": "Examen de sécurité d'une application",
@@ -10894,6 +11127,7 @@
       "manager_backup": "Sauvegarde",
       "manager_install": "Installation d'un élément du serveur",
       "manager_main_domain": "Changement du domaine principal",
+      "manager_memory": "Modification de la mémoire d’un service",
       "manager_reboot": "Redémarrage du serveur",
       "manager_restart": "Redémarrage de Bragnan",
       "manager_uninstall": "Retrait d'un élément du serveur",
@@ -10919,7 +11153,8 @@
       "vault_sources_sync": "Synchronisation d'un gestionnaire de mots de passe",
       "voice_install": "Installation d'une voix",
       "workshop_removals": "Retrait de programmes de l'atelier",
-      "workshop_work": "Travail dans l'atelier"
+      "workshop_work": "Travail dans l'atelier",
+      "manager_restore": "Restauration d’une sauvegarde du serveur"
     }
   },
   "hologram": {
@@ -10931,6 +11166,85 @@
       "made": "Ouvrir ce qu’il a créé",
       "place": "Ouvrir {place}",
       "details": "Voir tout ce qu’il a fait"
+    }
+  },
+  "memberBackups": {
+    "title": "Vos sauvegardes",
+    "intro": "Tout ce que vous avez dans Bragnan à un moment donné, conservé chiffré sur ce serveur. Vous pouvez revenir à n’importe laquelle.",
+    "byItself": "Une sauvegarde est également faite automatiquement juste avant une importation, avant l’annulation d’une importation, et avant de revenir à une autre sauvegarde. Les {$backupsByItself} dernières sont conservées.",
+    "now": "Sauvegarder maintenant",
+    "full": "Vous conservez {$backupsAsked} sauvegardes demandées, ce qui est le maximum. Supprimez-en une pour en faire une autre.",
+    "empty": "Pas encore de sauvegarde. Faites la première maintenant : cela prend quelques secondes, et rien ne s’arrête entre-temps.",
+    "making": "En cours de création…",
+    "failed": "Cette sauvegarde n’a pas pu être créée. Rien d’autre n’a changé.",
+    "reasons": {
+      "asked": "Demandée par vous",
+      "before_import": "Avant une importation",
+      "before_undo": "Avant l’annulation d’une importation",
+      "before_restore": "Avant un retour en arrière"
+    },
+    "reasonInfo": {
+      "asked": "Vous avez fait celle-ci avec « Sauvegarder maintenant ». Elle reste jusqu’à ce que vous la supprimiez.",
+      "before_import": "Faite automatiquement juste avant le début d’une importation.",
+      "before_undo": "Faite automatiquement juste avant l’annulation d’une importation.",
+      "before_restore": "Faite automatiquement juste avant que vous ne reveniez à une autre sauvegarde. Restaurez-la pour revenir là où vous étiez."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# conversation} other {# conversations}}",
+      "memory": "{count, plural, one {# souvenir} other {# souvenirs}}",
+      "documents": "{count, plural, one {# document en mémoire} other {# documents en mémoire}}",
+      "people": "{count, plural, one {# personne} other {# personnes}}",
+      "files": "{count, plural, one {# fichier} other {# fichiers}}",
+      "tasks": "{count, plural, one {# tâche} other {# tâches}}",
+      "automations": "{count, plural, one {# automatisation} other {# automatisations}}",
+      "vault": "{count, plural, one {# élément dans le coffre} other {# éléments dans le coffre}}",
+      "skills": "{count, plural, one {# skill} other {# skills}}",
+      "events": "{count, plural, one {# événement} other {# événements}}",
+      "apps": "{count, plural, one {# application} other {# applications}}"
+    },
+    "nothing": "Rien encore",
+    "size": "{size} sur le serveur",
+    "held": "{size} de fichiers que vous avez supprimés depuis sont conservés pour celle-ci",
+    "restore": "Restaurer",
+    "delete": "Supprimer cette sauvegarde",
+    "deleteConfirm": "Supprimer la sauvegarde du {date} ? Ce que vous avez maintenant ne change pas, mais vous ne pourrez plus revenir à ce moment.",
+    "ask": {
+      "title": "Revenir au {date} ?",
+      "intro": "Tout ce que vous avez dans Bragnan redevient ce qu’il était à ce moment.",
+      "back": "Ce que vous avez supprimé depuis revient.",
+      "changed": "Ce qui a changé depuis redevient comme avant.",
+      "removed": "Ce que vous avez ajouté depuis disparaît.",
+      "safe": "Ce que vous avez maintenant est d’abord sauvegardé. Pour y revenir, restaurez cette sauvegarde.",
+      "wait": "Jusqu’à la fin, Bragnan n’accepte aucune nouvelle demande. Cela dure de quelques secondes à quelques minutes.",
+      "password": "Votre mot de passe",
+      "passwordWhy": "Cela remplace tout ce que vous avez dans Bragnan.",
+      "signInAgain": "Déconnectez-vous et reconnectez-vous d’abord : cela remplace tout ce que vous avez dans Bragnan.",
+      "confirm": "Revenir en arrière"
+    },
+    "going": {
+      "title": "Retour au {date}",
+      "titleDone": "Vous êtes de retour au {date}",
+      "titleFailed": "Le retour au {date} n’a pas fonctionné",
+      "saving": "Sauvegarde de ce que vous avez maintenant",
+      "running": "Remise en place de tout",
+      "closable": "Vous pouvez fermer cette fenêtre ou quitter la page : cela continue tout seul.",
+      "nothingChanged": "Rien n’a été modifié : vous avez ce que vous aviez avant.",
+      "same": "Rien n’avait changé depuis cette sauvegarde.",
+      "back": "{count, plural, one {# chose est revenue} other {# choses sont revenues}}",
+      "changed": "{count, plural, one {# chose est à nouveau comme avant} other {# choses sont à nouveau comme avant}}",
+      "removed": "{count, plural, one {# chose ajoutée depuis a disparu} other {# choses ajoutées depuis ont disparu}}",
+      "comeBack": "Pour revenir là où vous étiez, restaurez la sauvegarde « {reason} », faite {time}.",
+      "show": "Voir"
+    },
+    "left": {
+      "title": "Ce qui n’en fait pas partie",
+      "intro": "Le retour en arrière laisse ces éléments tels qu’ils sont maintenant :",
+      "account": "Votre compte : mot de passe, connexions et appareils.",
+      "rights": "Ce que vous partagez et ce que vous avez autorisé : quelque chose que vous avez retiré depuis ne revient pas tout seul.",
+      "connections": "Connexions à d’autres services : courrier, applications de chat, GitHub, stockages en ligne, calendriers. Ce qui est là reste là.",
+      "money": "Ce qui a été dépensé.",
+      "private": "Demandes privées.",
+      "outside": "Robots, modèles entraînés et ateliers."
     }
   },
   "support": {

@@ -471,14 +471,21 @@ test("home: the sphere projects what it is doing, which opens the real place, an
 
   await page.goto("/account/general");
   const wanted = page.getByRole("switch", { name: "Hologram above the sphere" });
+  // The switch moves at once; the page that comes next asks the server.
+  const kept = () =>
+    page.waitForResponse((r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH" && r.ok());
+  const off = kept();
   await wanted.click({ force: true });
   await expect(wanted).not.toBeChecked();
+  await off;
   await page.goto(`/requests/${id}`);
   await expect(page.getByTestId("run-now")).toBeVisible();
   await expect(hologram).toHaveCount(0);
   await page.goto("/account/general");
+  const on = kept();
   await wanted.click({ force: true });
   await expect(wanted).toBeChecked();
+  await on;
   await page.unrouteAll({ behavior: "ignoreErrors" });
   await page.goto("/");
 });
@@ -3789,7 +3796,14 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   // The server itself, and nothing that Bragnan stopped trying (ADR-0127).
   await expect(dialog.getByTestId("health-host")).toContainText("processor");
   await expect(dialog.getByTestId("health-given_up")).toHaveAttribute("data-status", "ok");
+  // What makes Bragnan more useful, set up or not (ADR-0141).
+  await expect(dialog.getByTestId("health-web_search")).toHaveAttribute("data-status", /^(ok|off)$/);
+  await expect(dialog.getByTestId("health-memory_search")).toHaveAttribute("data-status", /^(ok|off)$/);
+  await expect(dialog.getByTestId("health-chat_apps")).toHaveAttribute("data-status", "ok");
+  await expect(dialog.getByTestId("health-chat_apps")).toContainText("Telegram");
   await page.screenshot({ path: "e2e/.results/health.png" });
+  await dialog.getByTestId("health-chat_apps").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/health-optional.png" });
 
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
@@ -3925,6 +3939,23 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(job.getByText("Done.")).toBeVisible({ timeout: 20_000 });
   await job.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
   await expect(antivirus).toContainText("Running", { timeout: 10_000 });
+
+  // Its limit is chosen beside what it uses: never less than it starts with, and it starts again with the new one.
+  const worker = dialog.getByTestId("memory-worker");
+  await expect(worker).toContainText("2 GB");
+  await worker.getByRole("button", { name: "Change the memory of: Work in the background (worker)" }).click();
+  const change = page.getByRole("dialog", { name: "Change the memory: Work in the background (worker)" });
+  const most = change.getByLabel("Memory at most");
+  await most.fill("100");
+  await expect(change.getByRole("button", { name: "Save" })).toBeDisabled();
+  await most.fill("3072");
+  const again = change.getByLabel("Your password");
+  if (await again.isVisible()) await again.fill(password);
+  await change.getByRole("button", { name: "Save" }).click();
+  await expect(change.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await change.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
+  await expect(worker).toContainText("3 GB", { timeout: 10_000 });
+  await expect(worker).toContainText("Chosen here.");
 
   // A backup changes nothing that runs: no password.
   await dialog.getByRole("button", { name: "Back up now" }).click();
@@ -5833,6 +5864,7 @@ test("settings: sections, theme and language", async () => {
     "Drives",
     "GitHub",
     "Import",
+    "Backups",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
   const frame = page.locator(".mantine-Modal-content").first();

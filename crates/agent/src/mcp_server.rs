@@ -19,7 +19,7 @@ use crate::policy::{self, Decision};
 use crate::protocol::StepStatus;
 use crate::runs::{self, Outcome};
 use crate::steps::{self, ToolResultRecord};
-use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, ToolError, mcp::is_mcp_tool};
+use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, mcp::is_mcp_tool};
 
 /// What the caller's credentials allow.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -148,11 +148,11 @@ pub async fn call(
                 },
             )
         }
-        Ok(Err(ToolError::Invalid(m) | ToolError::Failed(m))) => (
+        Ok(Err(e)) => (
             StepStatus::Failed,
-            m.clone(),
+            e.shown().to_owned(),
             ToolResultRecord {
-                content: m,
+                content: e.told(),
                 is_error: true,
                 subject: None,
             },

@@ -30,6 +30,8 @@
   "strain_memory": "Almost no memory is left. Bragnan put its own background work on hold: memory search, learning and training wait until the server is well again. What people ask still runs. Health shows more.",
   "strain_worker": "The part of Bragnan that does the work is close to its memory limit. It put its background work on hold: memory search, learning and training wait. What people ask still runs. Health shows more.",
   "sandbox_off_title": "The code sandbox turned itself off",
+  "sandbox_limits_title": "This server is not the one the sandbox’s limits were set for",
+  "sandbox_limits_body": "Its memory or its processors changed, so Bragnan recommends other limits for the code sandbox. Those set by hand stay as they are: compare them in Administration.",
   "sandbox_off_body": "It starts no program any more, so Bragnan stopped trying in order to spare the server. The container engine says: {reason}. Health says what to do.",
   "domain_failing_title": "{domain} no longer reaches Bragnan",
   "domain_failing_body": "Its DNS records changed: it no longer points to this server. Check them in Administration, Domains.",

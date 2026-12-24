@@ -1,5 +1,7 @@
 {
   "$comment": "Numbers the texts of the apps give. A text writes {$documentMb}, and its catalog gets the value when it is loaded, written as its language writes numbers (packages/i18n/src/limits.ts). The value lives in the code: `file` and `find` say where, and a test compares them (packages/i18n/src/limits.test.ts). `per` divides what the code says (bytes in a megabyte). Those with `measured` come from no constant: a download, what a service needs. When one changes, read the sentences again in the languages whose words follow the number.",
+  "backupsAsked": { "value": 10, "file": "crates/backups/src/lib.rs", "find": "ASKED: i64 = " },
+  "backupsByItself": { "value": 5, "file": "crates/backups/src/lib.rs", "find": "BY_ITSELF: i64 = " },
   "passwordLength": { "value": 12, "file": "crates/identity/src/password.rs", "find": "MIN_LEN: usize = " },
   "inviteDays": {
     "value": 7,
@@ -33,8 +35,8 @@
   "workshopGb": {
     "value": 4,
     "per": 1024,
-    "file": "crates/sandbox/src/main.rs",
-    "find": "\"BRAGNAN_SANDBOX_WORKSHOP_DISK_MB\", "
+    "file": "crates/sandbox/src/limits.rs",
+    "find": "\"workshop_disk_mb\" => "
   },
   "workshopCopyMb": {
     "value": 512,

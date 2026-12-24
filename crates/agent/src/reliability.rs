@@ -125,6 +125,32 @@ pub fn is_resting(provider: Option<Uuid>, model: &str) -> bool {
     })
 }
 
+/// How long a model that refused tools is asked without them. Its server may be set up for them meanwhile.
+const NO_TOOLS: Duration = Duration::from_secs(60 * 60);
+
+/// The models that refused tools, by provider and name: they answer without (ADR-0141). In this process
+/// only: once forgotten, one refused call tells it again.
+static WITHOUT_TOOLS: LazyLock<Mutex<HashMap<(Uuid, String), Instant>>> = LazyLock::new(Mutex::default);
+
+/// A model just said that it cannot use tools.
+pub fn refused_tools(provider: Option<Uuid>, model: &str) {
+    let Some(provider) = provider else { return };
+    let mut without = WITHOUT_TOOLS.lock().unwrap_or_else(PoisonError::into_inner);
+    without.retain(|_, until| *until > Instant::now());
+    without.insert((provider, model.to_owned()), Instant::now() + NO_TOOLS);
+}
+
+/// Whether a model said not long ago that it cannot use tools.
+pub fn refuses_tools(provider: Option<Uuid>, model: &str) -> bool {
+    provider.is_some_and(|provider| {
+        WITHOUT_TOOLS
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .get(&(provider, model.to_owned()))
+            .is_some_and(|until| *until > Instant::now())
+    })
+}
+
 /// An action the run asked for, as the guard sees it.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Action {

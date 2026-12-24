@@ -186,6 +186,66 @@ fn html_to_text(html: &[u8]) -> Result<String, ExtractError> {
         .map_err(|e| ExtractError::Unreadable(e.to_string()))
 }
 
+/// A piece of a page as Markdown: its emphasis, its lists, its links and its blocks of code.
+pub fn html_markdown(html: &str) -> Result<String, ExtractError> {
+    // The converter keeps the lines of a block of code, but not that it is one, and marks what is in
+    // bold or in `code` inside of it. Each block waits outside while the rest is converted.
+    let lower = html.to_ascii_lowercase();
+    let mut marked = String::with_capacity(html.len());
+    let mut blocks = Vec::new();
+    let mut from = 0;
+    while let Some(at) = lower[from..].find("<pre").map(|i| from + i) {
+        let Some(end) = lower[at..].find("</pre>").map(|i| at + i) else {
+            break;
+        };
+        marked.push_str(&html[from..at]);
+        marked.push_str(&format!("<p>{}</p>", place_of(blocks.len())));
+        blocks.push(fenced(&html[at..end])?);
+        from = end + "</pre>".len();
+    }
+    marked.push_str(&html[from..]);
+    let mut text = html_to_text(marked.as_bytes())?;
+    for (i, block) in blocks.iter().enumerate() {
+        text = text.replacen(&place_of(i), block, 1);
+    }
+    Ok(text)
+}
+
+/// Where a block of code goes back: private characters, which no page writes.
+fn place_of(block: usize) -> String {
+    format!("\u{e000}{block}\u{e001}")
+}
+
+/// A `<pre>` without its end, as a block of code in its language.
+fn fenced(pre: &str) -> Result<String, ExtractError> {
+    let mut code = String::with_capacity(pre.len());
+    let mut language = "";
+    let mut rest = pre;
+    while let Some(at) = rest.find('<') {
+        code.push_str(&rest[..at]);
+        let Some(end) = rest[at..].find('>') else { break };
+        let tag = &rest[at..at + end];
+        if tag.to_ascii_lowercase().starts_with("<br") {
+            code.push('\n');
+        }
+        if let Some((_, named)) = tag.split_once("language-") {
+            let len = named
+                .find(|c: char| !c.is_ascii_alphanumeric() && !"+-#_".contains(c))
+                .unwrap_or(named.len());
+            language = &named[..len];
+        }
+        rest = &rest[at + end + 1..];
+    }
+    code.push_str(rest);
+    // Its characters are still written as a page writes them (`&lt;`).
+    let code = html_to_text(format!("<pre>{code}</pre>").as_bytes())?;
+    let fence = if code.contains("```") { "`````" } else { "```" };
+    Ok(format!(
+        "{fence}{language}\n{}\n{fence}\n",
+        code.trim_matches('\n')
+    ))
+}
+
 pub fn extract(kind: Kind, bytes: &[u8]) -> Result<Extracted, ExtractError> {
     if bytes.len() > MAX_INPUT_BYTES {
         return Err(ExtractError::TooLarge);
@@ -356,6 +416,19 @@ mod tests {
         );
         assert!(out.text.contains("See you at 8."));
         assert_eq!(out.metadata["to"][0], "me@example.org");
+    }
+
+    #[test]
+    fn a_piece_of_a_page_keeps_its_shape() {
+        let md = html_markdown(
+            "<p>Use <b>this</b>:</p><pre><code class=\"language-rust\">if a &lt; 1 {<br>  <b>b</b>()\n}</code></pre>\
+             <ul><li>one</li></ul><PRE>two</PRE>",
+        )
+        .unwrap();
+        assert!(md.contains("**this**"), "{md}");
+        assert!(md.contains("```rust\nif a < 1 {\n  b()\n}\n```\n"), "{md}");
+        assert!(md.contains("* one"), "{md}");
+        assert!(md.contains("```\ntwo\n```"), "{md}");
     }
 
     #[test]

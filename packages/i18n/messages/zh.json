@@ -315,6 +315,7 @@
       "connections": "已关联账户",
       "voice": "语音",
       "import": "导入",
+      "backups": "备份",
       "providers": "共享模型",
       "limits": "限制与价格",
       "voices": "语音模型",
@@ -937,6 +938,17 @@
       "container": "不使用 gVisor",
       "unreachable": "无响应",
       "initial": "这些是服务器的初始设置，直到您在此处更改某项。",
+      "limits": {
+        "title": "限制",
+        "intro": "此服务器拥有 {memory} 内存和 {processors}。留空的字段会跟随服务器设置，并随之变化。更改仅影响新启动的内容：已打开的程序不会停止。",
+        "processors": "{count, plural, one {# 个处理器} other {# 个处理器}}",
+        "auto": "自动：{value}",
+        "recommended": "此服务器的推荐值：{value}。范围从 {min} 到 {max}。",
+        "fixed": "在服务器的沙箱环境中设置：在服务器上更改。",
+        "tooMuch": "如果同时打开所有程序，此服务器可能内存不足：程序会在结束前被停止。",
+        "save": "保存限制",
+        "allAuto": "恢复自动"
+      },
       "internet": {
         "label": "程序的互联网访问",
         "hint": "程序和 MCP 服务器可以访问沙箱允许的站点。每次使用时都会先询问用户，除非用户已允许。",
@@ -1368,8 +1380,8 @@
       "token_url": "输入提供令牌的地址。",
       "not_the_login_site": "使用登录信息所属的网站（或其子域名）。",
       "unsafe_archive": "此存档无法安全打开（路径超出范围或已损坏）。",
-      "not_an_archive": "请选择 zip 或 tar.gz 存档。",
-      "not_from_an_agent": "此存档并非来自 OpenClaw、Hermes Agent、Claude Code 或 ChatGPT 导出。",
+      "not_an_archive": "请选择一个 zip、tar.gz 或您的助手导出的文件。",
+      "not_from_an_agent": "此文件中未识别出 Bragnan 可读取的助手。请查看上方列表以了解如何获取其数据。",
       "invalid_card_number": "这不是有效的卡号。",
       "invalid_expiry": "请将有效期写成 MM/YY 格式。",
       "invalid_cvc": "安全码有 3 或 4 位数字。",
@@ -1527,7 +1539,25 @@
       "no_known_column": "此表格不包含模型所知的任何列。",
       "not_set_up": "此服务未在此服务器上设置。",
       "too_few": "数量还不够。",
-      "no_room": "此服务器没有空间存放此存档。请释放一些空间，然后重试。"
+      "no_room": "此服务器没有空间存放此存档。请释放一些空间，然后重试。",
+      "remembers_nothing": "“暂时不记住任何内容”已在记忆中开启。请关闭它以导入。",
+      "upload_again": "此导入的归档文件已不存在。请重新上传。",
+      "import_not_waiting": "此导入不再等待您的答复。",
+      "archive_needed": "此导入仍需要其归档文件。",
+      "nothing_to_undo": "此导入未带来任何可移除的内容。",
+      "import_under_way": "导入正在进行中。请等待其结束。",
+      "request_under_way": "Bragnan 正在为您工作。请等待其结束，或将其停止。",
+      "going_back": "您正在恢复到一个备份。请等待其结束。",
+      "backup_under_way": "备份正在进行中。",
+      "too_many_backups": "您的备份数量已达上限。请先删除一个。",
+      "backup_in_use": "此备份当前正在使用中。",
+      "backup_not_ready": "此备份尚未就绪。",
+      "backup_gone": "此备份的文件已不在服务器上。",
+      "backup_too_new": "此备份由更高版本的 Bragnan 创建。请先更新 Bragnan。",
+      "damaged_backup": "此备份已损坏，无法恢复。",
+      "backup_encrypted": "此备份已加密，且解密密钥不在本服务器上。请直接在服务器上恢复它。",
+      "backup_no_checksum": "此备份没有校验和，无法确认其完整性。请直接在服务器上恢复它。",
+      "backup_no_room": "磁盘剩余空间不足，无法安全恢复此备份。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -2700,6 +2730,7 @@
       "instance": {
         "strain": "服务器负载过高",
         "sandbox_off": "代码沙箱已关闭",
+        "sandbox_limits": "代码沙箱的限制",
         "update": "Bragnan 的更新",
         "slow_request": "慢请求",
         "feature_request": "功能请求",
@@ -4676,6 +4707,26 @@
           "publications": "询问目录发送给它的应用和技能是否被接受",
           "other": "其他"
         }
+      },
+      "web_search": {
+        "title": "网络搜索",
+        "ok": "Bragnan 使用 {service} 进行网络搜索。",
+        "off": "未设置搜索服务。Bragnan 仍可读取已知地址的页面，但无法主动查找。",
+        "warning": "此服务器的搜索服务未响应其地址。Bragnan 无法进行网络搜索，直到服务恢复。",
+        "action": "设置网络搜索"
+      },
+      "memory_search": {
+        "title": "记忆搜索",
+        "ok": "记忆和文件不仅通过关键词，还通过其含义被找到。",
+        "preparing": "模型已就绪，Bragnan 的知识正在为其准备中。在此之前，搜索仅使用关键词。",
+        "off": "未安装相关模型：记忆和文件仅通过关键词被找到。",
+        "action": "设置记忆搜索"
+      },
+      "chat_apps": {
+        "title": "聊天应用",
+        "ok": "人们可以通过以下应用与 Bragnan 对话：{apps}。",
+        "off": "未设置任何聊天应用，因此无法通过 Telegram、WhatsApp 或其他应用与 Bragnan 对话。",
+        "action": "设置聊天应用"
       }
     },
     "engineSays": "引擎的回复",
@@ -7343,9 +7394,37 @@
   },
   "agentImports": {
     "title": "从其他助手导入",
-    "intro": "从OpenClaw、Hermes Agent、Claude Code或ChatGPT导入您的指令、记忆、技能、对话和密钥。导入前您将看到所有内容。",
-    "sources": "停止助手，然后上传其文件夹（~/.openclaw、~/.hermes 或 ~/.claude）的 zip 或 tar.gz 文件，或 ChatGPT 发送给您的数据导出文件。您导入的存档将被加密保存，直到您删除它：过程中不会丢失任何内容。",
-    "choose": "选择存档",
+    "intro": "从另一个助手导入您的指令、记忆、对话、自动化、任务、技能、文件和密钥。在导入任何内容之前，您可以看到所有内容。",
+    "sources": "上传其文件夹的 zip 或 tar.gz 文件，或它导出的文件，原样上传：Bragnan 会自动识别它来自哪个助手。您导入的存档会被加密保存，直到您删除它：途中不会丢失任何内容。",
+    "from": "您来自哪个助手？",
+    "fromHint": "用于查看其数据所在位置。Bragnan 会自动识别。",
+    "how": {
+      "openclaw": "停止它，然后对整个 ~/.openclaw 文件夹进行 zip 或 tar.gz 打包。它自己的备份命令会遗漏较旧的对话。Bragnan 也可以从其服务器（SSH）获取该文件夹。",
+      "hermes": "停止它，然后对整个 ~/.hermes 文件夹进行 zip 或 tar.gz 打包。导出配置文件会遗漏对话。Bragnan 也可以从其服务器（SSH）获取该文件夹。",
+      "claude_code": "对 ~/.claude 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "chatgpt": "在 ChatGPT 中：设置、数据控制、导出数据。一个 zip 链接会通过电子邮件发送。如果有多个 zip，请逐一导入。",
+      "claude": "在 Claude 中：设置、隐私、导出数据。如果有多个 zip（对话、项目、记忆），请逐一导入。您发送的文件不在其中。",
+      "gemini": "在 takeout.google.com 上：选择“我的活动”，仅限 Gemini 应用，格式选择 JSON。Google 不会说明某个问题属于哪个对话：时间相近的问题会被放在一起。",
+      "grok": "在 Grok 中：设置、数据控制、下载您的数据。原样导入 zip。",
+      "deepseek": "在 DeepSeek 中：设置、数据、导出数据。原样导入 zip。",
+      "mistral": "在 admin.mistral.ai 上，账户：导出您的数据。原样导入 zip。",
+      "perplexity": "在 Perplexity 中：设置，导出您的数据。它包含问题和答案，但不包含来源。",
+      "openbot": "在 OpenBot 中：创建一个传输文件，勾选历史记录和文件。密码和密钥永远不会包含在内。",
+      "nanobot": "停止它，然后对整个 ~/.nanobot 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "zeroclaw": "停止它，然后对整个 ~/.zeroclaw 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "nullclaw": "停止它，然后对整个 ~/.nullclaw 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "picoclaw": "停止它，然后对整个 ~/.picoclaw 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "nanoclaw": "停止它，然后将其 data 和 groups 文件夹一起进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取它们。",
+      "open_webui": "最好是它的 data 文件夹，包含 webui.db 和上传文件。如果没有它，在其设置中导出所有聊天只会包含对话。",
+      "librechat": "它一次导出一个对话，格式为 JSON：将多个放入一个 zip 中以便一起导入。",
+      "lobehub": "在其设置中，导出您的所有数据：一个 JSON 文件。您的文件和知识库不在其中。",
+      "anythingllm": "它的 storage 文件夹，包含 anythingllm.db，打包成 zip。它的聊天导出会遗漏大部分内容。",
+      "khoj": "在其设置中，导出您的聊天：一个 JSON 文件。",
+      "goose": "将 ~/.local/share/goose 文件夹打包成 zip，包含 sessions/sessions.db。",
+      "jan": "将其 data 文件夹打包成 zip：设置中会说明其位置。threads 文件夹包含在内。",
+      "chatbox": "在其设置中，数据备份：导出所有内容，包括对话。"
+    },
+    "choose": "选择一个文件",
     "uploading": "正在上传存档",
     "reading": "正在读取存档…",
     "history": "您的导入记录",
@@ -7355,14 +7434,36 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "等待您确认",
       "running": "正在导入",
       "done": "已导入",
       "failed": "已停止",
-      "cancelled": "已取消"
+      "cancelled": "已取消",
+      "undoing": "正在撤销",
+      "undone": "已撤销"
     },
     "layers": {
       "profile": "关于您",
@@ -7586,6 +7687,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "其他文件夹"
       },
       "path": "文件夹",
@@ -7633,7 +7738,9 @@
       "running": "您选择的内容正在导入中。您可以离开此页面。",
       "done": "您选择的所有内容现在已存入Bragnan。",
       "failed": "导入在完成前已停止。已导入的内容将保留。",
-      "cancelled": "此导入已取消，不再导入任何内容。"
+      "cancelled": "此导入已取消，不再导入任何内容。",
+      "undoing": "其带来的内容正在被移除。您可以离开此页面。",
+      "undone": "其带来的内容已被移除。原始归档文件保留，以便再次导入。"
     },
     "platformInfo": "此对话所导入的助手。",
     "cards": {
@@ -7682,6 +7789,7 @@
       "titleFailed": "从 {platform} 的导入已停止",
       "titleDone": "已从 {platform} 导入",
       "names": {
+        "backup": "当前内容的备份",
         "memory": "指令和记忆",
         "skills": "技能",
         "secrets": "密码和密钥",
@@ -7698,7 +7806,8 @@
       "failed": "已导入的内容会保留，存档也会保留。请重试：导入将从停止处继续，不会重复添加任何内容。",
       "progress": "导入进度",
       "show": "查看步骤",
-      "see": "查看结果"
+      "see": "查看结果",
+      "backupHint": "您在 Bragnan 中的所有内容，以便您可以恢复到该状态。"
     },
     "check": {
       "whole": "存档中的所有内容均已导入",
@@ -7719,6 +7828,23 @@
       "hint": "加密保存，仅供您个人使用。确认没有遗漏后，即可删除。",
       "download": "下载",
       "confirm": "删除原始存档？已导入的内容会保留，但未导入的内容将无法再从中提取。"
+    },
+    "undo": {
+      "button": "撤销此导入",
+      "title": "撤销从 {platform} 的导入？",
+      "message": "它带来的所有内容都将消失：对话、记忆以及 Bragnan 从中学习到的内容、自动化、任务、技能、密码和密钥。其文件将被移至回收站。您之前拥有的内容以及之后所做的更改将保留。当前内容将首先备份，原始归档文件也将保留。",
+      "confirm": "撤销导入",
+      "running": "正在撤销从 {platform} 的导入",
+      "steps": {
+        "backup": "当前内容的备份",
+        "undo": "移除导入带来的内容"
+      },
+      "closable": "您可以离开此页面：它会自动继续。",
+      "done": "从 {platform} 的导入已撤销",
+      "doneHint": "其带来的内容已不再存在于 Bragnan。其文件在回收站中，在此之前刚创建的备份位于“备份”中。",
+      "again": "再次导入",
+      "backups": "查看备份",
+      "failed": "无法撤销导入。未移除任何内容：请重试。"
     }
   },
   "outgoing": {
@@ -7814,6 +7940,42 @@
         "removing": "助手停止在 Signal 上回复。账号密钥保留在磁盘上，如果重新安装，密钥会恢复。"
       }
     },
+    "memory": {
+      "title": "每个服务的内存",
+      "intro": "每个服务可能占用此服务器的最大内存。如果没有限制，其中一个服务可能会耗尽其他服务的内存。",
+      "needsManager": "一旦管理器运行，Bragnan 就可以通过一个按钮更改这些限制。在此之前，请在服务器上 Bragnan 安装的文件夹中操作，例如设置为 3 GB：",
+      "silent": "管理器没有响应。请检查其容器是否在服务器上 Bragnan 安装的文件夹中运行，使用以下命令：",
+      "onPlatform": "您的平台会设置每个服务的内存：请在那里更改。",
+      "uses": "已使用 {used}，上限 {most}。",
+      "usesUnlimited": "已使用 {used}，无限制。",
+      "limit": "最多 {most}。",
+      "unlimited": "无限制。",
+      "chosen": "在此处选择的。",
+      "busy": "另一个任务正在运行。请等待其完成。",
+      "change": "更改",
+      "changeOf": "更改内存：{name}",
+      "most": "最大内存",
+      "range": "从 {min} 到 {max}，即此服务器的全部内存。",
+      "auto": "自动：{value}",
+      "empty": "当此字段为空时，Bragnan 会自动选择内存量。",
+      "belowUse": "当前使用 {used}：如果减少，它可能会在工作中途停止。",
+      "restarts": "只有此服务会重新启动，并且会等到正在进行的工作完成。如果它无法以这么多内存运行，Bragnan 会恢复它原来的内存。",
+      "api": {
+        "name": "Bragnan 本身（API）",
+        "about": "响应屏幕、手机和终端。当多人同时使用 Bragnan 时，更多内存有助于提升性能。"
+      },
+      "worker": {
+        "name": "后台工作（worker）",
+        "about": "处理请求、读取文件，并按含义搜索记忆。更多内存有助于处理大文件、同时处理多个请求以及使用精确的搜索模型。"
+      },
+      "web": {
+        "name": "屏幕（web）",
+        "about": "将屏幕内容发送到浏览器。它很少需要更多内存。"
+      },
+      "part": {
+        "about": "此可选部分有自己独立的限制，与 Bragnan 的其他部分分开。"
+      }
+    },
     "backups": {
       "title": "备份",
       "intro": "数据库、文件，以及当备份加密时的保险库密钥。",
@@ -7832,7 +7994,23 @@
       "byHost": "我的主机备份此服务器",
       "byHostHelp": "健康 将不再要求备份。请不时测试恢复。",
       "what": "备份会保存到安装的备份文件夹中。在此期间 Bragnan 继续工作。",
-      "kept": "当前保留：{count, plural, one {最后一个备份} other {最后 # 个备份}}{days, plural, =0 {} one {，不超过 # 天} other {，不超过 # 天}}{gb, plural, =0 {} other {，总计不超过 # GB}}。"
+      "kept": "当前保留：{count, plural, one {最后一个备份} other {最后 # 个备份}}{days, plural, =0 {} one {，不超过 # 天} other {，不超过 # 天}}{gb, plural, =0 {} other {，总计不超过 # GB}}。",
+      "list": "此服务器上的备份",
+      "none": "备份文件夹中尚无备份。",
+      "restore": "恢复",
+      "more": "{count, plural, one {显示 # 个较早的备份} other {显示 # 个较早的备份}}",
+      "blocked": {
+        "encrypted": "已加密：解密密钥不在本服务器上，这正是对它的保护。请直接在服务器上使用您的密钥恢复：",
+        "no_checksum": "其校验和文件缺失，无法确认备份的完整性。请直接在服务器上恢复：",
+        "no_room": "磁盘剩余空间不足，无法安全恢复。请先释放一些空间。"
+      },
+      "restoring": {
+        "everyone": "所有人将恢复到创建此备份时的状态：对话、记忆、文件、设置和帐户。",
+        "lost": "此后所做的更改将不再存在。",
+        "first": "当前内容将首先备份。该备份将位于此列表的顶部。",
+        "stops": "恢复过程中 Bragnan 将停止运行：可能需要几分钟，如果文件较多则时间更长。您可能需要重新登录。",
+        "fails": "如果 Bragnan 无法通过该备份启动，所有内容将自动恢复到当前状态。"
+      }
     },
     "antivirus": {
       "title": "防病毒地址",
@@ -7871,11 +8049,18 @@
         "backing_up": "正在备份",
         "downloading": "正在下载新版本",
         "starting": "正在启动并检查其响应",
-        "going_back": "未启动：回退到上一个版本"
+        "going_back": "未启动：回退到上一个版本",
+        "restoring": "正在恢复数据库和文件"
       },
       "mainDomain": "将 {domain} 设为主域名",
       "restart": "重启 Bragnan",
-      "reboot": "重启服务器"
+      "reboot": "重启服务器",
+      "memory": "更改内存：{part}",
+      "restore": "恢复到 {date} 的备份",
+      "restoring": {
+        "verifying": "正在验证备份完整性",
+        "going_back": "Bragnan 未能使用该备份启动：正在恢复之前的内容"
+      }
     },
     "restart": {
       "title": "重启",
@@ -8349,6 +8534,10 @@
       "agent_import_digest": "读取了从其他助手导入的内容",
       "agent_import_run": "从其他助手导入",
       "agent_import_archive_deleted": "删除了导入的存档",
+      "agent_import_undo": "移除了导入带来的内容",
+      "backups_make": "请求了自己数据的备份",
+      "backups_delete": "删除了自己数据的备份",
+      "backups_restore": "恢复到了自己数据的备份",
       "app_blocked": "阻止了一个应用",
       "app_draft_installed": "安装了助手编写的应用",
       "app_draft_submitted": "将助手编写的应用提交到注册表",
@@ -8486,6 +8675,7 @@
       "app": "应用",
       "apps": "应用",
       "auth": "登录",
+      "backups": "备份",
       "bootstrap": "设置",
       "browser": "浏览器",
       "chat": "聊天",
@@ -10152,6 +10342,46 @@
         "count": "数量",
         "days": "不超过多少天",
         "gb": "总计不超过多少 GB"
+      },
+      "sandbox_programs": {
+        "name": "程序和浏览器",
+        "about": "助手编写的程序、MCP 服务器和浏览器可占用的服务器资源。留空的限制将跟随服务器的内存和处理器设置。",
+        "runs": "同时运行",
+        "runsHint": "程序和浏览器合计。其余的需排队等待。",
+        "run_memory_mb": "单个程序内存",
+        "run_memory_mbHint": "需要更多内存的程序将被停止。",
+        "run_cpus": "单个程序处理器",
+        "run_cpusHint": "单个程序的工作速度。",
+        "run_pids": "单个程序进程数",
+        "run_pidsHint": "单个程序可同时执行的任务数。",
+        "run_work_mb": "单个程序磁盘空间",
+        "run_work_mbHint": "用于读写文件。程序结束时清空。",
+        "browser_memory_mb": "单个浏览器内存",
+        "browser_memory_mbHint": "大型页面需要更多内存。"
+      },
+      "sandbox_workshops": {
+        "name": "工坊",
+        "about": "工坊（每个用户的助手在此安装软件）可占用的服务器资源。留空的限制将跟随服务器的内存和处理器设置。",
+        "workshops": "同时打开",
+        "workshopsHint": "工坊在不再使用时自动关闭。其余的需排队等待。",
+        "workshop_memory_mb": "单个工坊内存",
+        "workshop_memory_mbHint": "仅在打开时占用。",
+        "workshop_cpus": "单个工坊处理器",
+        "workshop_cpusHint": "安装和计算的速度。",
+        "workshop_disk_mb": "每用户磁盘空间",
+        "workshop_disk_mbHint": "每个用户工坊可占用的空间，不包括其保存的副本。",
+        "workshop_keep_free_mb": "磁盘上始终保留的空闲空间",
+        "workshop_keep_free_mbHint": "低于此值时，工坊不再安装新内容，以确保 Bragnan 不会耗尽空间。"
+      },
+      "sandbox_builds": {
+        "name": "Rust 应用",
+        "about": "构建 Rust 应用可占用的服务器资源。留空的限制将跟随服务器的内存和处理器设置。",
+        "build_memory_mb": "单个构建内存",
+        "build_memory_mbHint": "内存过少时，大型应用无法构建。",
+        "build_cpus": "构建的处理器",
+        "build_cpusHint": "应用构建的速度。",
+        "build_work_mb": "构建的磁盘空间",
+        "build_work_mbHint": "构建结束时清空。"
       }
     },
     "amounts": {
@@ -10872,6 +11102,9 @@
       "agent_import_digest": "读取导入内容",
       "apps_new_versions": "正在查找应用和技能的新版本",
       "agent_import_run": "从其他助手导入",
+      "agent_import_undo": "移除导入带来的内容",
+      "backups_make": "备份成员数据",
+      "backups_restore": "恢复成员备份",
       "apps_publications_check": "询问目录它决定了什么",
       "apps_python_runtime": "为应用准备 Python",
       "apps_review": "应用安全审查",
@@ -10894,6 +11127,7 @@
       "manager_backup": "备份",
       "manager_install": "安装服务器部件",
       "manager_main_domain": "更改主域名",
+      "manager_memory": "更改服务的内存",
       "manager_reboot": "重启服务器",
       "manager_restart": "重启 Bragnan",
       "manager_uninstall": "移除服务器部件",
@@ -10919,7 +11153,8 @@
       "vault_sources_sync": "同步密码管理器",
       "voice_install": "安装语音",
       "workshop_removals": "移除工坊程序",
-      "workshop_work": "在工坊中工作"
+      "workshop_work": "在工坊中工作",
+      "manager_restore": "恢复服务器备份"
     }
   },
   "hologram": {
@@ -10931,6 +11166,85 @@
       "made": "打开它制作的内容",
       "place": "打开 {place}",
       "details": "查看它所做的所有事情"
+    }
+  },
+  "memberBackups": {
+    "title": "您的备份",
+    "intro": "您在 Bragnan 中某一时刻的所有内容，均在此服务器上加密保存。您可以恢复到任意一个备份。",
+    "byItself": "系统还会在导入前、撤销导入前以及恢复其他备份前自动创建备份。系统会保留最近 {$backupsByItself} 个此类自动备份。",
+    "now": "立即备份",
+    "full": "您已保留 {$backupsAsked} 个手动备份，已达上限。请删除一个后再创建新备份。",
+    "empty": "暂无备份。立即创建第一个备份：只需几秒钟，期间一切照常运行。",
+    "making": "正在创建…",
+    "failed": "此备份创建失败。其他内容未受影响。",
+    "reasons": {
+      "asked": "应您的要求",
+      "before_import": "导入之前",
+      "before_undo": "撤销导入之前",
+      "before_restore": "恢复之前"
+    },
+    "reasonInfo": {
+      "asked": "您通过“立即备份”创建了此备份。它将保留直至您手动删除。",
+      "before_import": "在导入开始前自动创建。",
+      "before_undo": "在撤销导入前自动创建。",
+      "before_restore": "在您恢复其他备份前自动创建。恢复此备份可回到之前的状态。"
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# 条对话} other {# 条对话}}",
+      "memory": "{count, plural, one {# 条记忆} other {# 条记忆}}",
+      "documents": "{count, plural, one {记忆中的 # 个文档} other {记忆中的 # 个文档}}",
+      "people": "{count, plural, one {# 人} other {# 人}}",
+      "files": "{count, plural, one {# 个文件} other {# 个文件}}",
+      "tasks": "{count, plural, one {# 个任务} other {# 个任务}}",
+      "automations": "{count, plural, one {# 个自动化} other {# 个自动化}}",
+      "vault": "{count, plural, one {保险库中的 # 个项目} other {保险库中的 # 个项目}}",
+      "skills": "{count, plural, one {# 项技能} other {# 项技能}}",
+      "events": "{count, plural, one {# 个事件} other {# 个事件}}",
+      "apps": "{count, plural, one {# 个应用} other {# 个应用}}"
+    },
+    "nothing": "暂无内容",
+    "size": "服务器上占用 {size}",
+    "held": "为此备份保留了 {size} 您之后删除的文件",
+    "restore": "恢复",
+    "delete": "删除此备份",
+    "deleteConfirm": "删除 {date} 的备份？当前数据不会改变，但您将无法再恢复到该时刻。",
+    "ask": {
+      "title": "恢复到 {date}？",
+      "intro": "您在 Bragnan 中的所有数据将恢复至该时刻的状态。",
+      "back": "之后删除的内容将恢复。",
+      "changed": "之后修改的内容将恢复原状。",
+      "removed": "您之后添加的内容将会移除。",
+      "safe": "您当前的内容会先被备份。要恢复它，请还原该备份。",
+      "wait": "在此过程结束前，Bragnan 不会接受新请求。过程持续几秒到几分钟。",
+      "password": "您的密码",
+      "passwordWhy": "这将替换您在 Bragnan 中的所有内容。",
+      "signInAgain": "请先退出并重新登录：这将替换您在 Bragnan 中的所有内容。",
+      "confirm": "恢复"
+    },
+    "going": {
+      "title": "正在恢复到 {date}",
+      "titleDone": "您已恢复到 {date}",
+      "titleFailed": "恢复到 {date} 失败",
+      "saving": "当前内容的备份",
+      "running": "正在恢复所有内容",
+      "closable": "您可以关闭此窗口或离开页面：过程会自动继续。",
+      "nothingChanged": "未发生任何更改：您的内容与之前相同。",
+      "same": "自该备份以来没有任何变化。",
+      "back": "{count, plural, one {# 项内容已恢复} other {# 项内容已恢复}}",
+      "changed": "{count, plural, one {# 项内容已恢复原状} other {# 项内容已恢复原状}}",
+      "removed": "{count, plural, one {之后添加的 # 项内容已移除} other {之后添加的 # 项内容已移除}}",
+      "comeBack": "要回到之前的状态，请恢复{time}创建的备份“{reason}”。",
+      "show": "查看"
+    },
+    "left": {
+      "title": "不包含的内容",
+      "intro": "恢复操作会保留以下内容的当前状态：",
+      "account": "您的账户：密码、登录方式和设备。",
+      "rights": "您分享的内容和授权：您之后收回的授权不会自动恢复。",
+      "connections": "与其他服务的连接：邮件、聊天应用、GitHub、在线网盘、日历。这些内容保持不变。",
+      "money": "已消费的金额。",
+      "private": "私人请求。",
+      "outside": "机器人、训练好的模型和工坊。"
     }
   },
   "support": {

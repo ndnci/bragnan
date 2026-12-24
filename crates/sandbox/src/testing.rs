@@ -122,6 +122,22 @@ pub async fn controller_keeping_free(home_mb: u64, keep_free_bytes: u64) -> (San
     )
 }
 
+/// Settings for a controller that starts nothing: its sizes are those of its limits.
+pub fn without_an_engine() -> Settings {
+    Settings {
+        image: "none".into(),
+        runtime: None,
+        memory_bytes: 0,
+        nano_cpus: 0,
+        pids: 0,
+        work_bytes: 0,
+        egress: None,
+        browser: None,
+        builds: None,
+        workshop: None,
+    }
+}
+
 /// The app build image tests use (`BRAGNAN_TEST_SANDBOX_BUILD_IMAGE`); app builds are offered
 /// only when it is set, as building that image takes minutes.
 pub fn build_image() -> Option<String> {
@@ -581,7 +597,7 @@ pub async fn controller_of(engine: &FakeEngine, pace: crate::gate::Pace) -> Sand
         2,
     ));
     let guarded = c.clone();
-    tokio::spawn(async move { crate::gate::guard(&guarded.docker, &guarded.settings).await });
+    tokio::spawn(async move { crate::gate::guard(&guarded.docker, &guarded.settings()).await });
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("http://{}", listener.local_addr().unwrap());
     tokio::spawn(async move {

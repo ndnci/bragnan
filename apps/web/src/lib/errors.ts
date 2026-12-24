@@ -42,6 +42,9 @@ export function errorMessage(err: unknown, t: Translator): string {
       (f) => f.field === "model" && (CHOICE_FIELD_CODES as readonly string[]).includes(f.code),
     );
     if (choice) return t(`errors.fields.${choice.code}`);
+    // Refused because of what is going on now: the server says what.
+    const why = err.code === "conflict" && err.fields.find((f) => t.has?.(`errors.fields.${f.code}`));
+    if (why) return t(`errors.fields.${why.code}`);
     return t(`errors.${known.has(err.code) ? err.code : "generic"}`);
   }
   return t("errors.generic");

@@ -44,6 +44,7 @@ pub mod mcp_server;
 pub mod media_jobs;
 pub mod media_routes;
 pub mod memory;
+pub mod missing;
 pub mod model_choice;
 pub mod policy;
 pub mod private;

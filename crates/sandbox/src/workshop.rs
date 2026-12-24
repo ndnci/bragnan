@@ -20,7 +20,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use tokio::io::AsyncReadExt;
 use tokio::net::UnixStream;
-use tokio::sync::{Mutex, Semaphore, oneshot};
+use tokio::sync::{Mutex, oneshot};
 use tokio::task::JoinHandle;
 use uuid::Uuid;
 
@@ -28,6 +28,7 @@ use crate::RunError;
 use crate::docker::{Demux, Docker, DockerError};
 use crate::images::OnDemandImage;
 use crate::kits;
+use crate::limits::Places;
 use crate::runner::{self, Egress, Settings};
 use crate::session::{IDLE_WORKSHOP, Launch, MAX_LIFE_WORKSHOP, Sessions};
 
@@ -214,14 +215,14 @@ pub struct Workshops {
     /// One lock per workshop: opening, saving and restoring never overlap.
     open: StdMutex<HashMap<Uuid, Arc<Mutex<Option<Open>>>>>,
     /// Open workshops have their own places: one left open never keeps a run waiting.
-    places: Arc<Semaphore>,
+    pub(crate) places: Places,
 }
 
 impl Workshops {
     pub fn new(places: usize) -> Self {
         Workshops {
             open: StdMutex::default(),
-            places: Arc::new(Semaphore::new(places)),
+            places: Places::new(places),
         }
     }
 
@@ -260,7 +261,7 @@ impl Workshops {
         }
         self.finish(docker, settings, sessions, id, slot.take()).await;
 
-        let permit = tokio::time::timeout(QUEUE_WAIT, self.places.clone().acquire_owned())
+        let permit = tokio::time::timeout(QUEUE_WAIT, self.places.semaphore().clone().acquire_owned())
             .await
             .map_err(|_| RunError::Busy)?
             .map_err(|_| RunError::Busy)?;
