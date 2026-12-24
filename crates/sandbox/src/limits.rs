@@ -235,6 +235,7 @@ impl Places {
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
     use super::*;
 
     const USUAL: Machine = Machine {
