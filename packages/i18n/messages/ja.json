@@ -4680,7 +4680,7 @@
         "ok": "過去7日間で該当なし: 誰も場所を待つ必要はありませんでした。",
         "warning": "{count, plural, one {過去7日間、この制限のために人々が頻繁に待機しました。} other {過去7日間、これらの制限のために人々が頻繁に待機しました。}}",
         "unknown": "Bragnan はこれを確認できませんでした。OK としてカウントされません。",
-        "item": "{what}: {since} 以降 {times, plural, one {#回} other {#回}} 到達しました。"
+        "item": "{what}: {since} 以降、上限に {times, plural, one {#回} other {#回}} 達しました。"
       },
       "web_search": {
         "title": "ウェブ検索",

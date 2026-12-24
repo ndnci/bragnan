@@ -1829,8 +1829,8 @@
   },
   "blocks": {
     "kinds": {
-      "sandbox_programs": "{limit, plural, =0 {Er is geen plek vrij om een programma uit te voeren.} one {De enige plek om een programma uit te voeren is bezet.} other {Alle # plekken om een programma uit te voeren zijn bezet.}}",
-      "sandbox_workshops": "{limit, plural, =0 {Er kan nu geen andere werkplaats geopend worden.} one {De enige werkplaats die geopend kan worden, is in gebruik.} other {Alle # werkplaatsen die geopend kunnen worden, zijn in gebruik.}}",
+      "sandbox_programs": "{limit, plural, =0 {Er is geen plek vrij om een programma uit te voeren.} =2 {Beide plekken om een programma uit te voeren zijn bezet.} one {De enige plek om een programma uit te voeren is bezet.} other {Alle # plekken om een programma uit te voeren zijn bezet.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Er kan nu geen andere werkplaats geopend worden.} =2 {Beide werkplaatsen die geopend kunnen worden, zijn in gebruik.} one {De enige werkplaats die geopend kan worden, is in gebruik.} other {Alle # werkplaatsen die geopend kunnen worden, zijn in gebruik.}}",
       "requests_at_once": "{limit, plural, =0 {Je hebt al zoveel verzoeken in behandeling als je kunt.} one {Je kunt maar één verzoek tegelijk in behandeling hebben.} other {Je hebt {used} verzoeken in behandeling, en # is het maximum tegelijk.}}",
       "worker_full": "De server werkt al aan zoveel verzoeken als hij tegelijk aankan.",
       "server_strained": "De server heeft nu meer werk dan hij aankan: alles is trager.",
@@ -4680,7 +4680,7 @@
         "ok": "Geen in de afgelopen zeven dagen: niemand hoefde te wachten op een plek.",
         "warning": "{count, plural, one {Mensen hebben vaak gewacht vanwege deze limiet in de afgelopen zeven dagen.} other {Mensen hebben vaak gewacht vanwege deze limieten in de afgelopen zeven dagen.}}",
         "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
-        "item": "{what}: bereikt {times, plural, one {# keer} other {# keer}} sinds {since}."
+        "item": "{what}: limiet {times, plural, one {# keer} other {# keer}} bereikt sinds {since}."
       },
       "web_search": {
         "title": "Web zoeken",

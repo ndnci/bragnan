@@ -4680,7 +4680,7 @@
         "ok": "Son yeddi gündə heç biri: heç kim bir yer gözləməli olmadı.",
         "warning": "{count, plural, one {Son yeddi gündə insanlar bu limitə görə tez-tez gözlədilər.} other {Son yeddi gündə insanlar bu limitlərə görə tez-tez gözlədilər.}}",
         "unknown": "Bragnan bunu yoxlaya bilmədi. Bu, OK sayılmır.",
-        "item": "{what}: {since} tarixindən etibarən {times, plural, one {# dəfə} other {# dəfə}} çatıldı."
+        "item": "{what}: {since} tarixindən etibarən limitə {times, plural, one {# dəfə} other {# dəfə}} çatılıb."
       },
       "web_search": {
         "title": "Veb axtarış",

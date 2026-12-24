@@ -108,7 +108,7 @@ test("a step that waits says for what, since when, and what can be done", async 
     ],
   ]);
   const note = says(page).getByTestId("blocked-note");
-  await expect(note).toContainText("All 2 places to run a program are taken.");
+  await expect(note).toContainText("Both places to run a program are taken. It goes on by itself");
   await expect(note).toContainText(/Waiting time: \d+ sec/);
   await expect(note).toContainText("up to 4 at the same time");
   await note.getByRole("button", { name: "Change the limit" }).click();

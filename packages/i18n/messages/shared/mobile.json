@@ -416,8 +416,8 @@
     },
     "blocks": {
       "kinds": {
-        "sandbox_programs": "{limit, plural, =0 {No place is free to run a program.} one {The only place to run a program is taken.} other {All # places to run a program are taken.}}",
-        "sandbox_workshops": "{limit, plural, =0 {No other workshop can be open now.} one {The only workshop that can be open is in use.} other {All # workshops that can be open are in use.}}",
+        "sandbox_programs": "{limit, plural, =0 {No place is free to run a program.} =2 {Both places to run a program are taken.} one {The only place to run a program is taken.} other {All # places to run a program are taken.}}",
+        "sandbox_workshops": "{limit, plural, =0 {No other workshop can be open now.} =2 {Both workshops that can be open are in use.} one {The only workshop that can be open is in use.} other {All # workshops that can be open are in use.}}",
         "requests_at_once": "{limit, plural, =0 {You have as many requests in progress as you can.} one {You can have one request in progress at a time.} other {You have {used} requests in progress, and # is the most at the same time.}}",
         "worker_full": "The server is already working on as many requests as it can at the same time.",
         "server_strained": "The server has more work than it can do right now: everything is slower.",
@@ -3080,8 +3080,8 @@
     },
     "blocks": {
       "kinds": {
-        "sandbox_programs": "{limit, plural, =0 {Kein Platz ist frei, um ein Programm auszuführen.} one {Der einzige Platz zum Ausführen eines Programms ist belegt.} other {Alle # Plätze zum Ausführen eines Programms sind belegt.}}",
-        "sandbox_workshops": "{limit, plural, =0 {Es kann jetzt kein weiterer Workshop geöffnet werden.} one {Der einzige Workshop, der geöffnet werden kann, ist in Benutzung.} other {Alle # Workshops, die geöffnet werden können, sind in Benutzung.}}",
+        "sandbox_programs": "{limit, plural, =0 {Kein Platz ist frei, um ein Programm auszuführen.} =2 {Beide Plätze zum Ausführen eines Programms sind belegt.} one {Der einzige Platz zum Ausführen eines Programms ist belegt.} other {Alle # Plätze zum Ausführen eines Programms sind belegt.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Es kann jetzt kein weiterer Workshop geöffnet werden.} =2 {Beide Workshops, die geöffnet werden können, sind in Benutzung.} one {Der einzige Workshop, der geöffnet werden kann, ist in Benutzung.} other {Alle # Workshops, die geöffnet werden können, sind in Benutzung.}}",
         "requests_at_once": "{limit, plural, =0 {Bei dir laufen schon so viele Anfragen wie möglich.} one {Du kannst immer nur eine Anfrage gleichzeitig laufen lassen.} other {Bei dir laufen {used} Anfragen, und # sind gleichzeitig höchstens möglich.}}",
         "worker_full": "Der Server arbeitet schon an so vielen Anfragen, wie er gleichzeitig kann.",
         "server_strained": "Der Server hat derzeit mehr Arbeit, als er bewältigen kann: alles läuft langsamer.",
@@ -3746,8 +3746,8 @@
     },
     "blocks": {
       "kinds": {
-        "sandbox_programs": "{limit, plural, =0 {Er is geen plek vrij om een programma uit te voeren.} one {De enige plek om een programma uit te voeren is bezet.} other {Alle # plekken om een programma uit te voeren zijn bezet.}}",
-        "sandbox_workshops": "{limit, plural, =0 {Er kan nu geen andere werkplaats geopend worden.} one {De enige werkplaats die geopend kan worden, is in gebruik.} other {Alle # werkplaatsen die geopend kunnen worden, zijn in gebruik.}}",
+        "sandbox_programs": "{limit, plural, =0 {Er is geen plek vrij om een programma uit te voeren.} =2 {Beide plekken om een programma uit te voeren zijn bezet.} one {De enige plek om een programma uit te voeren is bezet.} other {Alle # plekken om een programma uit te voeren zijn bezet.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Er kan nu geen andere werkplaats geopend worden.} =2 {Beide werkplaatsen die geopend kunnen worden, zijn in gebruik.} one {De enige werkplaats die geopend kan worden, is in gebruik.} other {Alle # werkplaatsen die geopend kunnen worden, zijn in gebruik.}}",
         "requests_at_once": "{limit, plural, =0 {Je hebt al zoveel verzoeken in behandeling als je kunt.} one {Je kunt maar één verzoek tegelijk in behandeling hebben.} other {Je hebt {used} verzoeken in behandeling, en # is het maximum tegelijk.}}",
         "worker_full": "De server werkt al aan zoveel verzoeken als hij tegelijk aankan.",
         "server_strained": "De server heeft nu meer werk dan hij aankan: alles is trager.",
@@ -4412,8 +4412,8 @@
     },
     "blocks": {
       "kinds": {
-        "sandbox_programs": "{limit, plural, =0 {Nenhum lugar está livre para executar um programa.} one {O único lugar para executar um programa está ocupado.} other {Todos os # lugares para executar um programa estão ocupados.}}",
-        "sandbox_workshops": "{limit, plural, =0 {Nenhum outro workshop pode estar aberto agora.} one {O único workshop que pode estar aberto está em uso.} other {Todos os # workshops que podem estar abertos estão em uso.}}",
+        "sandbox_programs": "{limit, plural, =0 {Nenhum lugar está livre para executar um programa.} =2 {Os dois lugares para executar um programa estão ocupados.} one {O único lugar para executar um programa está ocupado.} other {Todos os # lugares para executar um programa estão ocupados.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Nenhum outro workshop pode estar aberto agora.} =2 {Os dois workshops que podem estar abertos estão em uso.} one {O único workshop que pode estar aberto está em uso.} other {Todos os # workshops que podem estar abertos estão em uso.}}",
         "requests_at_once": "{limit, plural, =0 {Já tem tantos pedidos em curso quantos pode.} one {Só pode ter um pedido em curso de cada vez.} other {Tem {used} pedidos em curso, e # é o máximo ao mesmo tempo.}}",
         "worker_full": "O servidor já está a trabalhar em tantos pedidos quantos consegue ao mesmo tempo.",
         "server_strained": "O servidor tem mais trabalho do que pode fazer agora: tudo está mais lento.",
@@ -5078,8 +5078,8 @@
     },
     "blocks": {
       "kinds": {
-        "sandbox_programs": "{limit, plural, =0 {Ingen plats är ledig för att köra ett program.} one {Den enda platsen för att köra ett program är upptagen.} other {Alla # platser för att köra program är upptagna.}}",
-        "sandbox_workshops": "{limit, plural, =0 {Ingen annan verkstad kan vara öppen just nu.} one {Den enda verkstad som kan vara öppen är i användning.} other {Alla # verkstäder som kan vara öppna är i användning.}}",
+        "sandbox_programs": "{limit, plural, =0 {Ingen plats är ledig för att köra ett program.} =2 {Båda platserna för att köra program är upptagna.} one {Den enda platsen för att köra ett program är upptagen.} other {Alla # platser för att köra program är upptagna.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Ingen annan verkstad kan vara öppen just nu.} =2 {Båda verkstäderna som kan vara öppna är i användning.} one {Den enda verkstad som kan vara öppen är i användning.} other {Alla # verkstäder som kan vara öppna är i användning.}}",
         "requests_at_once": "{limit, plural, =0 {Du har redan så många pågående förfrågningar som du kan ha.} one {Du kan bara ha en pågående förfrågan åt gången.} other {Du har {used} pågående förfrågningar, och # är det högsta antalet samtidigt.}}",
         "worker_full": "Servern arbetar redan med så många förfrågningar som den kan samtidigt.",
         "server_strained": "Servern har mer arbete än den kan hantera just nu: allt går långsammare.",
@@ -5744,8 +5744,8 @@
     },
     "blocks": {
       "kinds": {
-        "sandbox_programs": "{limit, plural, =0 {Ingen plads er ledig til at køre et program.} one {Den eneste plads til at køre et program er optaget.} other {Alle # pladser til at køre et program er optaget.}}",
-        "sandbox_workshops": "{limit, plural, =0 {Der kan ikke åbnes flere værksteder lige nu.} one {Det eneste værksted, der kan være åbent, er i brug.} other {Alle # værksteder, der kan være åbne, er i brug.}}",
+        "sandbox_programs": "{limit, plural, =0 {Ingen plads er ledig til at køre et program.} =2 {Begge pladser til at køre et program er optaget.} one {Den eneste plads til at køre et program er optaget.} other {Alle # pladser til at køre et program er optaget.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Der kan ikke åbnes flere værksteder lige nu.} =2 {Begge værksteder, der kan være åbne, er i brug.} one {Det eneste værksted, der kan være åbent, er i brug.} other {Alle # værksteder, der kan være åbne, er i brug.}}",
         "requests_at_once": "{limit, plural, =0 {Du har så mange anmodninger i gang, som du kan.} one {Du kan have én anmodning i gang ad gangen.} other {Du har {used} anmodninger i gang, og # er det maksimale på samme tid.}}",
         "worker_full": "Serveren arbejder allerede på så mange anmodninger, som den kan på samme tid.",
         "server_strained": "Serveren har mere arbejde, end den kan klare lige nu: alt er langsommere.",
@@ -6410,8 +6410,8 @@
     },
     "blocks": {
       "kinds": {
-        "sandbox_programs": "{limit, plural, =0 {Ingen plass er ledig for å kjøre et program.} one {Den eneste plassen for å kjøre et program er opptatt.} other {Alle de # plassene for å kjøre et program er opptatt.}}",
-        "sandbox_workshops": "{limit, plural, =0 {Ingen annen workshop kan være åpen nå.} one {Den eneste workshopen som kan være åpen, er i bruk.} other {Alle # workshoper som kan være åpne, er i bruk.}}",
+        "sandbox_programs": "{limit, plural, =0 {Ingen plass er ledig for å kjøre et program.} =2 {Begge plassene for å kjøre et program er opptatt.} one {Den eneste plassen for å kjøre et program er opptatt.} other {Alle de # plassene for å kjøre et program er opptatt.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Ingen annen workshop kan være åpen nå.} =2 {Begge workshopene som kan være åpne, er i bruk.} one {Den eneste workshopen som kan være åpen, er i bruk.} other {Alle # workshoper som kan være åpne, er i bruk.}}",
         "requests_at_once": "{limit, plural, =0 {Du har så mange forespørsler under arbeid som mulig.} one {Du kan ha én forespørsel under arbeid om gangen.} other {Du har {used} forespørsler under arbeid, og # er maks samtidig.}}",
         "worker_full": "Serveren jobber allerede med så mange forespørsler som den kan samtidig.",
         "server_strained": "Serveren har mer arbeid enn den kan håndtere akkurat nå: alt går tregere.",
@@ -7076,8 +7076,8 @@
     },
     "blocks": {
       "kinds": {
-        "sandbox_programs": "{limit, plural, =0 {Yhtään paikkaa ohjelman suorittamiseen ei ole vapaana.} one {Ainoa paikka ohjelman suorittamiseen on varattu.} other {Kaikki # paikkaa ohjelman suorittamiseen ovat varattuja.}}",
-        "sandbox_workshops": "{limit, plural, =0 {Yhtään muuta verstasta ei voi nyt olla auki.} one {Ainoa verstas, joka voi olla auki, on käytössä.} other {Kaikki # verstasta, jotka voivat olla auki, ovat käytössä.}}",
+        "sandbox_programs": "{limit, plural, =0 {Yhtään paikkaa ohjelman suorittamiseen ei ole vapaana.} =2 {Molemmat paikat ohjelman suorittamiseen ovat varattuja.} one {Ainoa paikka ohjelman suorittamiseen on varattu.} other {Kaikki # paikkaa ohjelman suorittamiseen ovat varattuja.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Yhtään muuta verstasta ei voi nyt olla auki.} =2 {Molemmat verstaat, jotka voivat olla auki, ovat käytössä.} one {Ainoa verstas, joka voi olla auki, on käytössä.} other {Kaikki # verstasta, jotka voivat olla auki, ovat käytössä.}}",
         "requests_at_once": "{limit, plural, =0 {Sinulla on niin monta pyyntöä käynnissä kuin mahdollista.} one {Sinulla voi olla yksi pyyntö käynnissä kerrallaan.} other {Sinulla on {used} pyyntöä käynnissä, ja # on enimmäismäärä samanaikaisesti.}}",
         "worker_full": "Palvelin käsittelee jo niin monta pyyntöä kuin se samaan aikaan pystyy.",
         "server_strained": "Palvelimella on enemmän työtä kuin se pystyy tekemään juuri nyt: kaikki on hitaampaa.",

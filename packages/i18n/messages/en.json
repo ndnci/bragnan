@@ -1829,8 +1829,8 @@
   },
   "blocks": {
     "kinds": {
-      "sandbox_programs": "{limit, plural, =0 {No place is free to run a program.} one {The only place to run a program is taken.} other {All # places to run a program are taken.}}",
-      "sandbox_workshops": "{limit, plural, =0 {No other workshop can be open now.} one {The only workshop that can be open is in use.} other {All # workshops that can be open are in use.}}",
+      "sandbox_programs": "{limit, plural, =0 {No place is free to run a program.} =2 {Both places to run a program are taken.} one {The only place to run a program is taken.} other {All # places to run a program are taken.}}",
+      "sandbox_workshops": "{limit, plural, =0 {No other workshop can be open now.} =2 {Both workshops that can be open are in use.} one {The only workshop that can be open is in use.} other {All # workshops that can be open are in use.}}",
       "requests_at_once": "{limit, plural, =0 {You have as many requests in progress as you can.} one {You can have one request in progress at a time.} other {You have {used} requests in progress, and # is the most at the same time.}}",
       "worker_full": "The server is already working on as many requests as it can at the same time.",
       "server_strained": "The server has more work than it can do right now: everything is slower.",
@@ -4680,7 +4680,7 @@
         "ok": "None in the last seven days: nobody had to wait for a place.",
         "warning": "{count, plural, one {People often waited because of this limit in the last seven days.} other {People often waited because of these limits in the last seven days.}}",
         "unknown": "Bragnan could not check this. It is not counted as OK.",
-        "item": "{what}: reached {times, plural, one {# time} other {# times}} since {since}."
+        "item": "{what}: limit reached {times, plural, one {# time} other {# times}} since {since}."
       },
       "web_search": {
         "title": "Web search",

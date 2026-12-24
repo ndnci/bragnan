@@ -1829,8 +1829,8 @@
   },
   "blocks": {
     "kinds": {
-      "sandbox_programs": "{limit, plural, =0 {Ingen plats är ledig för att köra ett program.} one {Den enda platsen för att köra ett program är upptagen.} other {Alla # platser för att köra program är upptagna.}}",
-      "sandbox_workshops": "{limit, plural, =0 {Ingen annan verkstad kan vara öppen just nu.} one {Den enda verkstad som kan vara öppen är i användning.} other {Alla # verkstäder som kan vara öppna är i användning.}}",
+      "sandbox_programs": "{limit, plural, =0 {Ingen plats är ledig för att köra ett program.} =2 {Båda platserna för att köra program är upptagna.} one {Den enda platsen för att köra ett program är upptagen.} other {Alla # platser för att köra program är upptagna.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Ingen annan verkstad kan vara öppen just nu.} =2 {Båda verkstäderna som kan vara öppna är i användning.} one {Den enda verkstad som kan vara öppen är i användning.} other {Alla # verkstäder som kan vara öppna är i användning.}}",
       "requests_at_once": "{limit, plural, =0 {Du har redan så många pågående förfrågningar som du kan ha.} one {Du kan bara ha en pågående förfrågan åt gången.} other {Du har {used} pågående förfrågningar, och # är det högsta antalet samtidigt.}}",
       "worker_full": "Servern arbetar redan med så många förfrågningar som den kan samtidigt.",
       "server_strained": "Servern har mer arbete än den kan hantera just nu: allt går långsammare.",
@@ -4680,7 +4680,7 @@
         "ok": "Ingen under de senaste sju dagarna: ingen behövde vänta på en plats.",
         "warning": "{count, plural, one {Personer väntade ofta på grund av denna gräns under de senaste sju dagarna.} other {Personer väntade ofta på grund av dessa gränser under de senaste sju dagarna.}}",
         "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
-        "item": "{what}: nåddes {times, plural, one {# gång} other {# gånger}} sedan {since}."
+        "item": "{what}: gränsen nådd {times, plural, one {# gång} other {# gånger}} sedan {since}."
       },
       "web_search": {
         "title": "Webbsökning",

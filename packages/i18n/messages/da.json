@@ -1829,8 +1829,8 @@
   },
   "blocks": {
     "kinds": {
-      "sandbox_programs": "{limit, plural, =0 {Ingen plads er ledig til at køre et program.} one {Den eneste plads til at køre et program er optaget.} other {Alle # pladser til at køre et program er optaget.}}",
-      "sandbox_workshops": "{limit, plural, =0 {Der kan ikke åbnes flere værksteder lige nu.} one {Det eneste værksted, der kan være åbent, er i brug.} other {Alle # værksteder, der kan være åbne, er i brug.}}",
+      "sandbox_programs": "{limit, plural, =0 {Ingen plads er ledig til at køre et program.} =2 {Begge pladser til at køre et program er optaget.} one {Den eneste plads til at køre et program er optaget.} other {Alle # pladser til at køre et program er optaget.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Der kan ikke åbnes flere værksteder lige nu.} =2 {Begge værksteder, der kan være åbne, er i brug.} one {Det eneste værksted, der kan være åbent, er i brug.} other {Alle # værksteder, der kan være åbne, er i brug.}}",
       "requests_at_once": "{limit, plural, =0 {Du har så mange anmodninger i gang, som du kan.} one {Du kan have én anmodning i gang ad gangen.} other {Du har {used} anmodninger i gang, og # er det maksimale på samme tid.}}",
       "worker_full": "Serveren arbejder allerede på så mange anmodninger, som den kan på samme tid.",
       "server_strained": "Serveren har mere arbejde, end den kan klare lige nu: alt er langsommere.",
@@ -4680,7 +4680,7 @@
         "ok": "Ingen i de sidste syv dage: ingen behøvede at vente på en plads.",
         "warning": "{count, plural, one {Folk ventede ofte på grund af denne grænse i de sidste syv dage.} other {Folk ventede ofte på grund af disse grænser i de sidste syv dage.}}",
         "unknown": "Bragnan kunne ikke tjekke dette. Det tæller ikke som OK.",
-        "item": "{what}: nået {times, plural, one {# gang} other {# gange}} siden {since}."
+        "item": "{what}: grænsen nået {times, plural, one {# gang} other {# gange}} siden {since}."
       },
       "web_search": {
         "title": "Websøgning",

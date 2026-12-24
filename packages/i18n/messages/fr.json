@@ -4680,7 +4680,7 @@
         "ok": "Aucune au cours des sept derniers jours : personne n’a dû attendre une place.",
         "warning": "{count, plural, one {Ces sept derniers jours, on a souvent attendu à cause de cette limite.} other {Ces sept derniers jours, on a souvent attendu à cause de ces limites.}}",
         "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK.",
-        "item": "{what} : atteint {times, plural, one {# fois} other {# fois}} depuis {since}."
+        "item": "{what} : limite atteinte {times, plural, one {# fois} other {# fois}} depuis le {since}."
       },
       "web_search": {
         "title": "Recherche web",

@@ -35,7 +35,7 @@ export function BlockedNote({ blocked, since }: { blocked: Blocked; since?: stri
     <View style={[styles.note, { backgroundColor: theme.surface, borderColor: theme.line }]}>
       <Text style={[styles.text, { color: theme.text }]}>
         {t(`kinds.${ways.kind}`, { used: blocked.used ?? 0, limit: blocked.limit ?? 0 })}
-        {ways.wait && ` ${t("wait")}`}
+        {ways.wait && since && ` ${t("wait")}`}
       </Text>
       {since && <Waited since={since} />}
       {room && <Text style={[styles.text, { color: theme.muted }]}>{room}</Text>}

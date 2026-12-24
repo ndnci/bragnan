@@ -1829,8 +1829,8 @@
   },
   "blocks": {
     "kinds": {
-      "sandbox_programs": "{limit, plural, =0 {Ingen plass er ledig for å kjøre et program.} one {Den eneste plassen for å kjøre et program er opptatt.} other {Alle de # plassene for å kjøre et program er opptatt.}}",
-      "sandbox_workshops": "{limit, plural, =0 {Ingen annen workshop kan være åpen nå.} one {Den eneste workshopen som kan være åpen, er i bruk.} other {Alle # workshoper som kan være åpne, er i bruk.}}",
+      "sandbox_programs": "{limit, plural, =0 {Ingen plass er ledig for å kjøre et program.} =2 {Begge plassene for å kjøre et program er opptatt.} one {Den eneste plassen for å kjøre et program er opptatt.} other {Alle de # plassene for å kjøre et program er opptatt.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Ingen annen workshop kan være åpen nå.} =2 {Begge workshopene som kan være åpne, er i bruk.} one {Den eneste workshopen som kan være åpen, er i bruk.} other {Alle # workshoper som kan være åpne, er i bruk.}}",
       "requests_at_once": "{limit, plural, =0 {Du har så mange forespørsler under arbeid som mulig.} one {Du kan ha én forespørsel under arbeid om gangen.} other {Du har {used} forespørsler under arbeid, og # er maks samtidig.}}",
       "worker_full": "Serveren jobber allerede med så mange forespørsler som den kan samtidig.",
       "server_strained": "Serveren har mer arbeid enn den kan håndtere akkurat nå: alt går tregere.",
@@ -4680,7 +4680,7 @@
         "ok": "Ingen de siste syv dagene: ingen måtte vente på en plass.",
         "warning": "{count, plural, one {Folk ventet ofte på grunn av denne grensen de siste syv dagene.} other {Folk ventet ofte på grunn av disse grensene de siste syv dagene.}}",
         "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
-        "item": "{what}: nådd {times, plural, one {# gang} other {# ganger}} siden {since}."
+        "item": "{what}: grensen nådd {times, plural, one {# gang} other {# ganger}} siden {since}."
       },
       "web_search": {
         "title": "Nettsøk",

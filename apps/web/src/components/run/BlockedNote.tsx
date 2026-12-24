@@ -24,12 +24,12 @@ export function BlockedNote({
   const t = useTranslations("blocks");
   const ways = blockWays(blocked, useCan("server"));
   if (!ways) return null;
-  // Under a limit of the past days, nothing waits any more.
   const text = said
     ? null
     : [
         t(`kinds.${ways.kind}`, { used: blocked.used ?? 0, limit: blocked.limit ?? 0 }),
-        ways.wait && t("wait"),
+        // Refused or failed, nothing goes on by itself any more.
+        ways.wait && since && t("wait"),
       ]
         .filter(Boolean)
         .join(" ");

@@ -4680,7 +4680,7 @@
         "ok": "Nessuno negli ultimi sette giorni: nessuno ha dovuto aspettare un posto.",
         "warning": "{count, plural, one {Negli ultimi sette giorni le persone hanno spesso aspettato a causa di questo limite.} other {Negli ultimi sette giorni le persone hanno spesso aspettato a causa di questi limiti.}}",
         "unknown": "Bragnan non è riuscito a verificarlo. Non conta come OK.",
-        "item": "{what}: raggiunto {times, plural, one {# volta} other {# volte}} da {since}."
+        "item": "{what}: limite raggiunto {times, plural, one {# volta} other {# volte}} dal {since}."
       },
       "web_search": {
         "title": "Ricerca web",

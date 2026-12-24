@@ -1829,8 +1829,8 @@
   },
   "blocks": {
     "kinds": {
-      "sandbox_programs": "{limit, plural, =0 {Nenhum lugar está livre para executar um programa.} one {O único lugar para executar um programa está ocupado.} other {Todos os # lugares para executar um programa estão ocupados.}}",
-      "sandbox_workshops": "{limit, plural, =0 {Nenhum outro workshop pode estar aberto agora.} one {O único workshop que pode estar aberto está em uso.} other {Todos os # workshops que podem estar abertos estão em uso.}}",
+      "sandbox_programs": "{limit, plural, =0 {Nenhum lugar está livre para executar um programa.} =2 {Os dois lugares para executar um programa estão ocupados.} one {O único lugar para executar um programa está ocupado.} other {Todos os # lugares para executar um programa estão ocupados.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Nenhum outro workshop pode estar aberto agora.} =2 {Os dois workshops que podem estar abertos estão em uso.} one {O único workshop que pode estar aberto está em uso.} other {Todos os # workshops que podem estar abertos estão em uso.}}",
       "requests_at_once": "{limit, plural, =0 {Já tem tantos pedidos em curso quantos pode.} one {Só pode ter um pedido em curso de cada vez.} other {Tem {used} pedidos em curso, e # é o máximo ao mesmo tempo.}}",
       "worker_full": "O servidor já está a trabalhar em tantos pedidos quantos consegue ao mesmo tempo.",
       "server_strained": "O servidor tem mais trabalho do que pode fazer agora: tudo está mais lento.",
@@ -4680,7 +4680,7 @@
         "ok": "Nenhum nos últimos sete dias: ninguém teve de esperar por um lugar.",
         "warning": "{count, plural, one {As pessoas esperaram frequentemente por causa deste limite nos últimos sete dias.} other {As pessoas esperaram frequentemente por causa destes limites nos últimos sete dias.}}",
         "unknown": "Bragnan não pôde verificar isto. Não é contado como OK.",
-        "item": "{what}: atingido {times, plural, one {# vez} other {# vezes}} desde {since}."
+        "item": "{what}: limite atingido {times, plural, one {# vez} other {# vezes}} desde {since}."
       },
       "web_search": {
         "title": "Pesquisa na web",
