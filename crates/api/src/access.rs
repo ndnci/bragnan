@@ -153,6 +153,9 @@ const LINES: &[(On, &str, Needs)] = &[
     (Delete, "/chats", Nothing),
     (Delete, "/apis", Nothing),
     (Delete, "/github", Nothing),
+    // A computer that follows orders: its own routes, that only its session opens.
+    (All, "/computer", Nothing),
+    (Write, "/computers", One(C::Connect)),
     (Delete, "/providers", Nothing),
     (Delete, "/card-issuers", Nothing),
     (Delete, "/files/links", Nothing),

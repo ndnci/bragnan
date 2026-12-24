@@ -260,7 +260,8 @@ curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/
 ```
 
 On your computer, [an app](docs/guide/desktop.md) for Linux, Windows and macOS opens your Bragnan in a window of its own, with
-its notifications and a shortcut from any program.
+its notifications and a shortcut from any program. Your assistant can also [work on your own
+computer](docs/guide/computers.md), in the folders and with the programs you choose there, and nowhere else.
 
 From a terminal of your computer, `bragnan` talks to your assistant, sends it what a pipe gives, answers its
 questions, and reaches your files, tasks and settings:

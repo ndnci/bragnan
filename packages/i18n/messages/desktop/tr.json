@@ -46,7 +46,12 @@
     "unread": "Okunmamış bildirimler: {count}",
     "settings": "Bağlantılar ve seçenekler…",
     "update": "{version} sürümüne güncelle…",
-    "quit": "Bragnan'dan çık"
+    "quit": "Bragnan'dan çık",
+    "ready": "Bragnan bu bilgisayarda çalışabilir",
+    "now": "Bu bilgisayarda şimdi: {what}",
+    "paused": "Bragnan bu bilgisayarda durduruldu",
+    "stop": "Her şeyi durdur",
+    "start": "Bragnan'ın tekrar çalışmasına izin verin"
   },
   "notes": {
     "stays": "Bragnan hâlâ burada",
@@ -55,7 +60,11 @@
     "signedOut": "Bu bilgisayarın bağlantısı kesildi",
     "signedOutBody": "{host} bu bilgisayarın oturumunu kapattı. Devam etmek için yeniden bağlayın.",
     "saved": "Dosya kaydedildi",
-    "notSaved": "Dosya kaydedilemedi"
+    "notSaved": "Dosya kaydedilemedi",
+    "works": "Bragnan bu bilgisayarda çalışıyor",
+    "worksBody": "{host} izin verdiğiniz bir şey istedi. “Her şeyi durdur” saatin yanındaki menüde.",
+    "workClosed": "Bragnan artık bu bilgisayarda çalışmıyor",
+    "workClosedBody": "{host} ile bağlantısı kesildi. İsterseniz uygulamada tekrar açın."
   },
   "errors": {
     "address": "Bu bir adres değil. Bragnan'ınızın adresini yazın, örneğin bragnan.example.org.",
@@ -73,6 +82,99 @@
     "update_unreachable": "Projenin sürümler sayfası yanıt vermiyor. Bağlantınızı kontrol edin, ardından tekrar deneyin.",
     "update_not_yet": "Bu sürüm hâlâ yayınlanıyor. Bir saat sonra tekrar deneyin.",
     "update_not_ours": "Bu dosya proje tarafından imzalanmamış. Yüklenmedi.",
-    "update_declined": "Hiçbir şey yüklenmedi: sisteminiz onayınızı almadı."
+    "update_working": "Bragnan bu bilgisayarda bir şey yapıyor. Bitirmesine izin verin veya her şeyi durdurun, ardından güncelleyin.",
+    "update_declined": "Hiçbir şey yüklenmedi: sisteminiz onayınızı almadı.",
+    "administrator": "Bragnan asla bir bilgisayarda yönetici olarak çalışmaz. Uygulamayı kendiniz olarak başlatın.",
+    "busy": "Bu bilgisayarın başka bir programı zaten bu Bragnan için çalışıyor.",
+    "rights": "İzin verdiğiniz şey okunamıyor. Tekrar seçene kadar hiçbir şeye izin verilmez.",
+    "not_allowed": "Buna izin verilemez: tüm bilgisayar, anahtarlar veya parolalar klasörü, Bragnan'ın kendisi veya program olmayan bir şey.",
+    "left_there": "Burada kapatıldı. Bragnan'ınıza bildirilemedi: Bu bilgisayarı Bragnan'ım, Bilgisayarlarım bölümünde bağlantıyı kesin."
+  },
+  "work": {
+    "open": "Bu bilgisayar",
+    "title": "Bragnan'ın bu bilgisayarda yapabilecekleri",
+    "back": "Geri",
+    "intro": "{host} adresindeki asistanınız burada dosyaları açabilir ve programları başlatabilir, yalnızca aşağıda seçtiklerinizi. Hiç kimse bu seçimi Bragnan'ınızdan değiştiremez.",
+    "careful": "O Bragnan'ın kontrolünü ele geçiren, izin verdiğiniz şeyleri sorulmadan burada yapabilir. Yalnızca ihtiyacınız olana izin verin.",
+    "on": "Bu bilgisayarda çalışmasına izin verin",
+    "off": "Kapatın",
+    "stop": "Her şeyi durdurun",
+    "start": "Tekrar çalışmasına izin verin",
+    "state": {
+      "connecting": "Açık. Bragnan'ınıza bağlanıyor…",
+      "ready": "Açık. Asistanınız aşağıda izin verdiğiniz şeyleri isteyebilir.",
+      "paused": "Sizin tarafınızdan durduruldu. Tekrar çalışmasına izin verene kadar her şey reddedilir."
+    },
+    "folders": "Klasörler",
+    "foldersHelp": "Bu klasörlerdeki dosyaları açar, başka hiçbir şeyi açmaz. Anahtarlar ve parolalar klasörleri her zaman kapalı kalır.",
+    "noFolder": "Henüz klasör yok.",
+    "addFolder": "Klasör ekleyin…",
+    "programs": "Programlar",
+    "programsHelp": "Bu programları sizin yaptığınız gibi başlatır ve ne yanıt verdiklerini okur. Bir program klasörlerinizin içinde tutulmaz: sizin açabildiğiniz her şeyi açabilir.",
+    "noProgram": "Henüz program yok.",
+    "addProgram": "Program ekleyin…",
+    "may": "Yapabilecekleri",
+    "read": "Yalnızca okuyun",
+    "write": "Okuyun ve değiştirin",
+    "who": "Size kim soruyor",
+    "asks": {
+      "here": "Bu bilgisayarda sorun",
+      "app": "Bragnan'da sorun",
+      "never": "Her seferinde değil"
+    },
+    "neverHelp": "“Her seferinde değil” ile, istek bir web sayfası veya e-posta gibi dışarıdan bir şey okuduğunda, değişiklik yine Bragnan'da sorulur.",
+    "remove": "Kaldır",
+    "doubt": "Bu program kendisine verilen her şeyi çalıştırır: onunla asistanınız bu bilgisayarda sizin yapabileceğiniz her şeyi yapabilir.",
+    "sure": "Yine de izin verin",
+    "journal": "Burada yapılanlar",
+    "journalHelp": "Bu bilgisayarda saklanır. Bragnan'ınız onu ne okuyabilir ne de değiştirebilir.",
+    "changed": "Dikkat: bu günlük Bragnan dışında bir şey tarafından değiştirildi.",
+    "gone": "Çok fazla olduğu için eski satırlar kaldırıldı: {count}",
+    "nothing": "Henüz hiçbir şey yok.",
+    "did": {
+      "list": "Bir klasörü listeleyin",
+      "find": "Dosyaları bulun",
+      "read": "Bir dosyayı okuyun",
+      "write": "Bir dosyaya yazın",
+      "replace": "Bir dosyayı değiştirin",
+      "make_folder": "Bir klasör oluşturun",
+      "move": "Taşıyın veya yeniden adlandırın",
+      "delete": "Çöp kutusuna atın",
+      "run": "Bir programı başlatın",
+      "rights": "Neye izin verildiğini söyleyin",
+      "stop": "Her şeyi durdurdunuz",
+      "start": "Bragnan'ın tekrar çalışmasına izin verdiniz",
+      "other": "Bir emir"
+    },
+    "outcomes": {
+      "done": "tamamlandı",
+      "begins": "başlatıldı",
+      "failed": "çalışmadı",
+      "refused": "reddedildi",
+      "stopped": "durduruldu"
+    }
+  },
+  "ask": {
+    "title": "{host} bu bilgisayarda bir şey yapmak istiyor",
+    "list": "Bu klasörde ne olduğunu görün",
+    "find": "Bu klasörde dosya bulun",
+    "read": "Bu dosyayı okuyun",
+    "write": "Bu dosyaya yazın",
+    "replace": "Bu dosyayı değiştirin",
+    "make_folder": "Bu klasörü oluşturun",
+    "move": "Taşıyın veya yeniden adlandırın",
+    "delete": "Çöp kutusuna atın",
+    "run": "Bu programı başlatın",
+    "count": "Kaç tane: {count}",
+    "words": "İsimdeki kelimeler",
+    "args": "İle",
+    "startsIn": "Klasör içinde",
+    "text": "Ne yazılacak",
+    "lines": "Satır sayısı: {lines}",
+    "size": "Yazılacak şeyin boyutu, bayt cinsinden: {size}",
+    "outside": "Bu istek, bir web sayfası veya e-posta gibi dışarıdan bir şey okudu. Bunu kendinizin istediğinden emin olun.",
+    "no": "Reddet",
+    "yes": "İzin ver",
+    "ends": "Cevap verilmezse, {minutes} dakika sonra reddedilir."
   }
 }

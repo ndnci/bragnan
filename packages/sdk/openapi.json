@@ -10386,6 +10386,251 @@
         }
       }
     },
+    "/api/v1/computer": {
+      "put": {
+        "tags": [
+          "computers"
+        ],
+        "summary": "The computer says what its person allows there: first, then at each change.",
+        "operationId": "tellComputer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComputerTold"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "computers"
+        ],
+        "summary": "The computer disconnects itself.",
+        "operationId": "leaveComputer",
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/computer/answers": {
+      "post": {
+        "tags": [
+          "computers"
+        ],
+        "summary": "The computer answers an order.",
+        "operationId": "answerComputerOrder",
+        "requestBody": {
+          "description": "The answer, as `crates/computer` writes it",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/computer/orders": {
+      "get": {
+        "tags": [
+          "computers"
+        ],
+        "summary": "Server-Sent Events for a computer. `order`: `document`, the exact text of an order, its `signature` by\nthe key of this instance, and its `number`, to give back in the answer. `let_go`: the `number` of an order that nobody waits for any more. The stream\nends after ten minutes, or when the computer opens another one: connect again to go on.",
+        "operationId": "streamComputerOrders",
+        "responses": {
+          "200": {
+            "description": "text/event-stream of the orders",
+            "content": {
+              "text/event-stream": {}
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/computers": {
+      "get": {
+        "tags": [
+          "computers"
+        ],
+        "summary": "The person's connected computers, those that answer first.",
+        "operationId": "listComputers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Computer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "computers"
+        ],
+        "summary": "Connects the computer that this program runs on, for a program that is signed in already (the desktop app,\nthe terminal): it is disconnected with that program. Nothing is allowed there until its person chooses it on\nthat computer. Another program uses a pairing code of the kind `computer`.",
+        "operationId": "connectComputer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectComputer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectedComputer"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/computers/{id}/orders": {
+      "get": {
+        "tags": [
+          "computers"
+        ],
+        "summary": "What was asked of a computer in the last 90 days, the last first (at most 200).",
+        "operationId": "listComputerOrders",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ComputerOrder"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/conversations": {
       "get": {
         "tags": [
@@ -37913,6 +38158,90 @@
           }
         }
       },
+      "Computer": {
+        "type": "object",
+        "required": [
+          "id",
+          "system",
+          "version",
+          "there",
+          "paused",
+          "rights",
+          "seen_at",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Also the id of its session: ending it disconnects the computer."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "Its person paused Bragnan there: every order is refused until they start it again, there."
+          },
+          "rights": {
+            "$ref": "#/components/schemas/ComputerRights"
+          },
+          "seen_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "system": {
+            "type": "string",
+            "description": "`linux`, `macos` or `windows`."
+          },
+          "there": {
+            "type": "boolean",
+            "description": "It answers now."
+          },
+          "version": {
+            "type": "string",
+            "description": "The version of Bragnan's program there."
+          }
+        }
+      },
+      "ComputerAsk": {
+        "type": "string",
+        "description": "When a right asks: `here`, a window of the computer each time; `app`, an approval in Bragnan each time;\n`never`, not each time.",
+        "enum": [
+          "here",
+          "app",
+          "never"
+        ]
+      },
+      "ComputerFolder": {
+        "type": "object",
+        "required": [
+          "path",
+          "write",
+          "ask"
+        ],
+        "properties": {
+          "ask": {
+            "$ref": "#/components/schemas/ComputerAsk"
+          },
+          "path": {
+            "type": "string",
+            "description": "The whole path."
+          },
+          "write": {
+            "type": "boolean",
+            "description": "Also change what is in it."
+          }
+        },
+        "additionalProperties": false
+      },
       "ComputerNotification": {
         "type": "object",
         "required": [
@@ -37972,6 +38301,118 @@
           }
         }
       },
+      "ComputerOrder": {
+        "type": "object",
+        "description": "Something that was asked of a computer.",
+        "required": [
+          "id",
+          "kind",
+          "about",
+          "approved",
+          "created_at"
+        ],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "On what: paths, words, a program and its arguments; never the content of a file."
+          },
+          "approved": {
+            "type": "boolean",
+            "description": "The person approved it in Bragnan. Otherwise the computer asked them, or they had chosen not to be asked."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete` or `run`."
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`done`, `failed`, `not_allowed`, `unapproved`, `declined`, `paused`, `stopped`, `no_answer`, `invalid`,\n`trouble` or `forgotten`; absent while it is at work."
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The request it comes from, while it exists."
+          }
+        }
+      },
+      "ComputerProgram": {
+        "type": "object",
+        "required": [
+          "path",
+          "ask"
+        ],
+        "properties": {
+          "ask": {
+            "$ref": "#/components/schemas/ComputerAsk"
+          },
+          "path": {
+            "type": "string",
+            "description": "The whole path."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComputerRights": {
+        "type": "object",
+        "description": "What was chosen on the computer. Everything else is refused there.",
+        "required": [
+          "folders",
+          "programs"
+        ],
+        "properties": {
+          "folders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComputerFolder"
+            }
+          },
+          "programs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComputerProgram"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComputerTold": {
+        "type": "object",
+        "required": [
+          "system",
+          "version",
+          "rights",
+          "paused"
+        ],
+        "properties": {
+          "paused": {
+            "type": "boolean"
+          },
+          "rights": {
+            "$ref": "#/components/schemas/ComputerRights"
+          },
+          "system": {
+            "type": "string",
+            "description": "`linux`, `macos` or `windows`."
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
       "ConnectCardIssuer": {
         "type": "object",
         "description": "What the person typed: the issuer's credentials, as its catalog entry names them, and the\nbilling details a checkout may ask for. Wiped after the request.",
@@ -38011,6 +38452,18 @@
           "label": {
             "type": "string",
             "description": "1 to 60 characters."
+          }
+        }
+      },
+      "ConnectComputer": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "How the computer calls itself."
           }
         }
       },
@@ -38078,6 +38531,34 @@
             }
           }
         ]
+      },
+      "ConnectedComputer": {
+        "type": "object",
+        "required": [
+          "id",
+          "token",
+          "expires_at",
+          "refresh_token"
+        ],
+        "properties": {
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The computer, as its orders name it."
+          },
+          "refresh_token": {
+            "type": "string",
+            "description": "Single-use refresh token for `/auth/refresh`; keep it in secure storage."
+          },
+          "token": {
+            "type": "string",
+            "description": "Access token (15 minutes). It opens the routes under `/computer` and no other."
+          }
+        }
       },
       "Context": {
         "type": "object",
@@ -38419,7 +38900,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`mobile`, `extension`, `cli` or `desktop`."
+            "description": "`mobile`, `extension`, `cli`, `desktop` or `computer`."
           },
           "label": {
             "type": [
@@ -38872,7 +39353,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`mobile`, `extension`, `cli` or `desktop`."
+            "description": "`mobile`, `extension`, `cli`, `desktop` or `computer`."
           },
           "label": {
             "type": [
@@ -48260,6 +48741,7 @@
       "PairedDevice": {
         "type": "object",
         "required": [
+          "id",
           "kind",
           "token",
           "expires_at",
@@ -48276,13 +48758,18 @@
             "type": "string",
             "description": "Pin this: later discovery documents must be signed by the same key."
           },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The session of this device: what the instance calls it."
+          },
           "instance_id": {
             "type": "string",
             "format": "uuid"
           },
           "kind": {
             "type": "string",
-            "description": "`mobile`, `extension`, `cli` or `desktop`."
+            "description": "`mobile`, `extension`, `cli`, `desktop` or `computer`."
           },
           "refresh_token": {
             "type": "string",
@@ -59345,6 +59832,10 @@
     {
       "name": "pairing",
       "description": "Instance identity and device pairing"
+    },
+    {
+      "name": "computers",
+      "description": "The person's own computers: what each one allows, its orders and what was done there (ADR-0144)"
     },
     {
       "name": "vault",

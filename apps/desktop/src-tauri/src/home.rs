@@ -16,7 +16,7 @@ use crate::{notes, shortcut, tray, window};
 /// A code of `errors` in the page's texts.
 pub type Trouble = &'static str;
 
-fn code_of(e: &anyhow::Error) -> Trouble {
+pub fn code_of(e: &anyhow::Error) -> Trouble {
     match pair::kind_of(e) {
         Some(Kind::Address) => "address",
         Some(Kind::Insecure) => "insecure",
@@ -102,7 +102,7 @@ pub fn look(app: AppHandle) -> Look {
 }
 
 /// The name this computer has for its person.
-fn computer() -> String {
+pub fn computer_name() -> String {
     let name = gethostname::gethostname().to_string_lossy().into_owned();
     match name.trim_end_matches(".local").trim() {
         "" => "Computer".to_owned(),
@@ -114,7 +114,7 @@ fn computer() -> String {
 fn page(url: &str, challenge: &str) -> anyhow::Result<Url> {
     Ok(Url::parse_with_params(
         &format!("{url}/connect"),
-        &[("challenge", challenge), ("name", &computer())],
+        &[("challenge", challenge), ("name", &computer_name())],
     )?)
 }
 
@@ -204,7 +204,7 @@ async fn paired(
     let id = who.instance_id.clone();
     let connected = async {
         let store = desk.store(&id)?;
-        let session = pair::redeem(&desk.http, url, code, verifier, &computer(), who, &DESKTOP).await?;
+        let session = pair::redeem(&desk.http, url, code, verifier, &computer_name(), who, &DESKTOP).await?;
         // The session it had is not left open behind.
         if let Ok(mut old) = Client::open(store.clone()) {
             old.post("/api/v1/auth/logout", &Value::Null).await.ok();

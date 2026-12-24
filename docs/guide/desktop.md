@@ -64,6 +64,7 @@ again. Nothing is downloaded before you press it.
 - A file that the project did not sign, or an older version presented as a new one, is refused.
 - With the `.deb` and `.rpm` packages, your system asks for your password: the app never sees it.
 - An AppImage replaces its own file: it has to be in a folder where you may write.
+- While Bragnan is doing something on this computer, the app waits for you to let it finish or stop it.
 
 If it does not work, **Download it myself** opens this page: install the new file over the old one. You stay
 connected.
@@ -76,5 +77,8 @@ device: each closes the window and removes the keys of this computer.
 ## What it can do on your computer
 
 The page of your Bragnan has no access to your computer: it can open no file, start no program and read no
-setting, exactly as in a browser. The app itself keeps its keys in a folder only you can read, talks to the
-Bragnan you connected and to no other server, except GitHub when you press **Update now**.
+setting, exactly as in a browser. Your assistant works on it only if you turn that on in the app, under **This
+computer**, in the folders and with the programs you choose there: see [your computer](computers.md).
+
+The app itself keeps its keys in a folder only you can read, talks to the Bragnan you connected and to no other
+server, except GitHub when you press **Update now**.

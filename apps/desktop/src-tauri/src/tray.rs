@@ -7,7 +7,7 @@ use tauri::{AppHandle, Manager as _, Wry};
 
 use crate::desk::{Desk, held, host};
 use crate::texts::{filled, text};
-use crate::{shortcut, window};
+use crate::{shortcut, window, work};
 
 const ID: &str = "bragnan";
 const OPEN: &str = "open:";
@@ -20,6 +20,8 @@ pub fn build(app: &AppHandle) -> Result<()> {
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id().as_ref() {
             "talk" => shortcut::talk(app),
+            "stop" => work::stop(app),
+            "start" => work::start_again(app),
             "settings" | "update" => drop(window::home(app)),
             "quit" => app.exit(0),
             id => {
@@ -73,6 +75,19 @@ fn menu(app: &AppHandle) -> Result<Menu<Wry>> {
             .enabled(false)
             .build(app)?;
         menu = menu.text("talk", text("tray.talk")).item(&count).separator();
+    }
+    if let Some(state) = work::state(app) {
+        let says = match state.now {
+            _ if state.paused => text("tray.paused"),
+            Some(kind) => filled("tray.now", "what", &text(&format!("work.did.{kind}"))),
+            None => text("tray.ready"),
+        };
+        let says = MenuItemBuilder::new(says).enabled(false).build(app)?;
+        let (id, name) = match state.paused {
+            true => ("start", "tray.start"),
+            false => ("stop", "tray.stop"),
+        };
+        menu = menu.item(&says).text(id, text(name)).separator();
     }
     if let Some(version) = held(&desk.newer).as_deref() {
         menu = menu.text("update", filled("tray.update", "version", version));

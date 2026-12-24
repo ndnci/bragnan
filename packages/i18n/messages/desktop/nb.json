@@ -46,7 +46,12 @@
     "unread": "Uleste varsler: {count}",
     "settings": "Tilkoblinger og alternativer…",
     "update": "Oppdater til versjon {version}…",
-    "quit": "Avslutt Bragnan"
+    "quit": "Avslutt Bragnan",
+    "ready": "Bragnan kan jobbe på denne datamaskinen",
+    "now": "På denne datamaskinen nå: {what}",
+    "paused": "Bragnan er stoppet på denne datamaskinen",
+    "stop": "Stopp alt",
+    "start": "La Bragnan jobbe igjen"
   },
   "notes": {
     "stays": "Bragnan er fortsatt her",
@@ -55,7 +60,11 @@
     "signedOut": "Denne datamaskinen ble koblet fra",
     "signedOutBody": "{host} avsluttet økten til denne datamaskinen. Koble den til igjen for å fortsette.",
     "saved": "Fil lagret",
-    "notSaved": "Filen kunne ikke lagres"
+    "notSaved": "Filen kunne ikke lagres",
+    "works": "Bragnan jobber på denne datamaskinen",
+    "worksBody": "{host} ba om noe du tillater. «Stopp alt» finner du i menyen ved klokken.",
+    "workClosed": "Bragnan jobber ikke lenger på denne datamaskinen",
+    "workClosedBody": "Den ble koblet fra {host}. Slå den på igjen i appen hvis du vil."
   },
   "errors": {
     "address": "Dette er ikke en adresse. Skriv inn adressen til din Bragnan, for eksempel bragnan.example.org.",
@@ -73,6 +82,99 @@
     "update_unreachable": "Siden med prosjektets utgivelser svarer ikke. Sjekk tilkoblingen, og prøv igjen.",
     "update_not_yet": "Denne versjonen er fortsatt under publisering. Prøv igjen om en time.",
     "update_not_ours": "Denne filen er ikke signert av prosjektet. Den ble ikke installert.",
-    "update_declined": "Ingenting ble installert: systemet ditt fikk ikke samtykket ditt."
+    "update_working": "Bragnan gjør noe på denne datamaskinen. La den fullføre, eller stopp alt, og oppdater deretter.",
+    "update_declined": "Ingenting ble installert: systemet ditt fikk ikke samtykket ditt.",
+    "administrator": "Bragnan jobber aldri på en datamaskin som administrator. Start appen som deg selv.",
+    "busy": "Et annet program på denne datamaskinen jobber allerede for denne Bragnan.",
+    "rights": "Det du tillot kan ikke leses. Ingenting er tillatt før du velger på nytt.",
+    "not_allowed": "Dette kan ikke tillates: hele datamaskinen, en mappe med nøkler eller passord, Bragnan selv, eller noe som ikke er et program.",
+    "left_there": "Slått av her. Din Bragnan kunne ikke bli fortalt: koble fra denne datamaskinen i Min Bragnan, Mine datamaskiner."
+  },
+  "work": {
+    "open": "Denne datamaskinen",
+    "title": "Hva Bragnan kan gjøre på denne datamaskinen",
+    "back": "Tilbake",
+    "intro": "Assistenten din på {host} kan åpne filer og starte programmer her, bare de du velger nedenfor. Ingen kan endre dette valget fra din Bragnan.",
+    "careful": "Den som tar kontroll over den Bragnan kan gjøre her det du tillater uten å bli spurt. Tillat bare det du trenger.",
+    "on": "La den jobbe på denne datamaskinen",
+    "off": "Slå av",
+    "stop": "Stopp alt",
+    "start": "La den jobbe igjen",
+    "state": {
+      "connecting": "På. Kobler til din Bragnan…",
+      "ready": "På. Assistenten din kan be om det du tillater nedenfor.",
+      "paused": "Stoppet av deg. Alt avvises til du lar den jobbe igjen."
+    },
+    "folders": "Mapper",
+    "foldersHelp": "Den åpner det som er i disse mappene, og ingenting annet. Mappene med nøkler og passord forblir alltid lukket.",
+    "noFolder": "Ingen mappe ennå.",
+    "addFolder": "Legg til en mappe…",
+    "programs": "Programmer",
+    "programsHelp": "Den starter disse programmene slik du gjør, og leser hva de svarer. Et program er ikke lagret i mappene dine: det kan åpne alt du kan åpne.",
+    "noProgram": "Ingen program ennå.",
+    "addProgram": "Legg til et program…",
+    "may": "Hva den kan gjøre",
+    "read": "Kun lese",
+    "write": "Lese og endre",
+    "who": "Hvem spør deg",
+    "asks": {
+      "here": "Spør på denne datamaskinen",
+      "app": "Spør i Bragnan",
+      "never": "Ikke hver gang"
+    },
+    "neverHelp": "Med «Ikke hver gang» blir en endring fortsatt spurt om i Bragnan når forespørselen har lest noe utenfra, som en nettside eller en e-post.",
+    "remove": "Fjern",
+    "doubt": "Dette programmet kjører uansett hva det får: med det kan assistenten din gjøre alt du kan gjøre på denne datamaskinen.",
+    "sure": "Tillat det likevel",
+    "journal": "Hva som ble gjort her",
+    "journalHelp": "Oppbevart på denne datamaskinen. Din Bragnan kan verken lese eller endre den.",
+    "changed": "Forsiktig: denne journalen ble endret av noe annet enn Bragnan.",
+    "gone": "Eldre linjer ble fjernet fordi det var for mange: {count}",
+    "nothing": "Ingenting ennå.",
+    "did": {
+      "list": "List en mappe",
+      "find": "Finn filer",
+      "read": "Les en fil",
+      "write": "Skriv en fil",
+      "replace": "Erstatt en fil",
+      "make_folder": "Opprett en mappe",
+      "move": "Flytt eller gi nytt navn",
+      "delete": "Legg i søpla",
+      "run": "Start et program",
+      "rights": "Si hva som er tillatt",
+      "stop": "Du stoppet alt",
+      "start": "Du lot Bragnan jobbe igjen",
+      "other": "En ordre"
+    },
+    "outcomes": {
+      "done": "ferdig",
+      "begins": "startet",
+      "failed": "fungerte ikke",
+      "refused": "avvist",
+      "stopped": "stoppet"
+    }
+  },
+  "ask": {
+    "title": "{host} ber om å gjøre noe på denne datamaskinen",
+    "list": "Se hva som er i denne mappen",
+    "find": "Finn filer i denne mappen",
+    "read": "Les denne filen",
+    "write": "Skriv denne filen",
+    "replace": "Erstatt denne filen",
+    "make_folder": "Opprett denne mappen",
+    "move": "Flytt eller gi nytt navn",
+    "delete": "Legg i søpla",
+    "run": "Start dette programmet",
+    "count": "Hvor mange: {count}",
+    "words": "Ord i navnet",
+    "args": "Med",
+    "startsIn": "I mappen",
+    "text": "Hva som skal skrives",
+    "lines": "Antall linjer: {lines}",
+    "size": "Størrelse på det som skal skrives, i byte: {size}",
+    "outside": "Denne forespørselen har lest noe utenfra, for eksempel en nettside eller en e-post. Forsikre deg om at du ba om dette selv.",
+    "no": "Avvis",
+    "yes": "Tillat",
+    "ends": "Uten svar blir det avvist etter {minutes} minutter."
   }
 }

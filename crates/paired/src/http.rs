@@ -106,7 +106,8 @@ impl Client {
             self.gone = true;
             bail!(signed_out(self.store.program()));
         }
-        let got: Value = self.checked(answer).await?.json().await?;
+        let got = whole(self.checked(answer).await?, SHORT).await?;
+        let got: Value = serde_json::from_slice(&got).context("the server's answer cannot be read")?;
         let part = |name: &str| {
             got[name]
                 .as_str()
@@ -127,23 +128,42 @@ impl Client {
             .bearer_auth(&self.session.token))
     }
 
-    async fn send(&mut self, method: Method, path: &str, body: Option<&Value>) -> Result<Response> {
-        let mut request = self.request(method, path).await?;
-        if let Some(body) = body {
-            request = request.json(body);
+    /// Another part of this program renewed the tokens just before: what was refused is asked once more.
+    fn renewed(&mut self) -> bool {
+        match self.store.load() {
+            Ok(session) if session.token != self.session.token => {
+                self.session = session;
+                self.gone = false;
+                true
+            }
+            _ => false,
         }
-        let answer = request
-            .timeout(Duration::from_secs(120))
-            .send()
-            .await
-            .with_context(|| format!("{} does not answer", self.session.url))?;
-        self.gone = answer.status() == StatusCode::UNAUTHORIZED;
-        self.checked(answer).await
+    }
+
+    /// What the instance answered. After an error, [`Client::gone`] says whether it closed the session.
+    pub async fn send(&mut self, method: Method, path: &str, body: Option<&Value>) -> Result<Response> {
+        let mut again = true;
+        loop {
+            let mut request = self.request(method.clone(), path).await?;
+            if let Some(body) = body {
+                request = request.json(body);
+            }
+            let answer = request
+                .timeout(Duration::from_secs(120))
+                .send()
+                .await
+                .with_context(|| format!("{} does not answer", self.session.url))?;
+            self.gone = answer.status() == StatusCode::UNAUTHORIZED;
+            if self.gone && std::mem::take(&mut again) && self.renewed() {
+                continue;
+            }
+            return self.checked(answer).await;
+        }
     }
 
     /// The answer as JSON; null when there is none.
     pub async fn call(&mut self, method: Method, path: &str, body: Option<&Value>) -> Result<Value> {
-        let bytes = self.send(method, path, body).await?.bytes().await?;
+        let bytes = whole(self.send(method, path, body).await?, LONG).await?;
         if bytes.is_empty() {
             return Ok(Value::Null);
         }
@@ -156,6 +176,14 @@ impl Client {
 
     pub async fn post(&mut self, path: &str, body: &Value) -> Result<Value> {
         self.call(Method::POST, path, Some(body)).await
+    }
+
+    pub async fn put(&mut self, path: &str, body: &Value) -> Result<Value> {
+        self.call(Method::PUT, path, Some(body)).await
+    }
+
+    pub async fn delete(&mut self, path: &str) -> Result<Value> {
+        self.call(Method::DELETE, path, None).await
     }
 
     /// What the instance answered, or why it refused.
@@ -179,6 +207,10 @@ impl Client {
             }
             match request.header("accept", "text/event-stream").send().await {
                 Ok(answer) if answer.status().is_client_error() => {
+                    self.gone = answer.status() == StatusCode::UNAUTHORIZED;
+                    if self.gone && self.renewed() {
+                        continue;
+                    }
                     self.checked(answer).await?;
                 }
                 Ok(answer) if answer.status().is_success() => {
@@ -186,6 +218,9 @@ impl Client {
                     let mut body = answer.bytes_stream();
                     while let Some(Ok(piece)) = body.next().await {
                         pause = Duration::from_millis(500);
+                        if events.too_long(piece.len()) {
+                            break;
+                        }
                         for event in events.feed(&piece) {
                             if event.id.is_some() {
                                 after.clone_from(&event.id);
@@ -227,7 +262,8 @@ async fn checked(program: &Program, answer: Response) -> Result<Response> {
         .headers()
         .get("content-type")
         .is_some_and(|t| t.as_bytes().starts_with(b"text/html"));
-    let body = answer.text().await.unwrap_or_default();
+    let body = whole(answer, SHORT).await.unwrap_or_default();
+    let body = String::from_utf8_lossy(&body);
     let problem: Value = serde_json::from_str(&body).unwrap_or(Value::Null);
     let text = |v: &Value| v.as_str().unwrap_or_default().to_owned();
     if status == StatusCode::UNAUTHORIZED && text(&problem["code"]) == "unauthorized" {
@@ -249,6 +285,24 @@ async fn checked(program: &Program, answer: Response) -> Result<Response> {
     .into())
 }
 
+/// The longest answer that is kept in memory, and the longest one of a few words.
+const LONG: usize = 64 * 1024 * 1024;
+pub(crate) const SHORT: usize = 1024 * 1024;
+/// The longest event: an order that writes the largest file.
+const EVENT: usize = 16 * 1024 * 1024;
+
+/// A whole answer: a server that never ends does not fill the memory of this computer.
+pub async fn whole(mut answer: Response, most: usize) -> Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    while let Some(piece) = answer.chunk().await? {
+        if bytes.len() + piece.len() > most {
+            bail!("the server's answer is too long");
+        }
+        bytes.extend_from_slice(&piece);
+    }
+    Ok(bytes)
+}
+
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct Event {
     pub name: String,
@@ -264,6 +318,11 @@ struct Events {
 }
 
 impl Events {
+    /// With `more`, it is not an event any more.
+    fn too_long(&self, more: usize) -> bool {
+        self.line.len() + self.event.data.len() + more > EVENT
+    }
+
     fn feed(&mut self, piece: &[u8]) -> Vec<Event> {
         let mut out = Vec::new();
         for &byte in piece {

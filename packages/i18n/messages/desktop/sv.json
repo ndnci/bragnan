@@ -46,7 +46,12 @@
     "unread": "Olästa aviseringar: {count}",
     "settings": "Anslutningar och alternativ…",
     "update": "Uppdatera till version {version}…",
-    "quit": "Avsluta Bragnan"
+    "quit": "Avsluta Bragnan",
+    "ready": "Bragnan kan arbeta på den här datorn",
+    "now": "På den här datorn nu: {what}",
+    "paused": "Bragnan är stoppad på den här datorn",
+    "stop": "Stoppa allt",
+    "start": "Låt Bragnan arbeta igen"
   },
   "notes": {
     "stays": "Bragnan finns fortfarande här",
@@ -55,7 +60,11 @@
     "signedOut": "Den här datorn kopplades från",
     "signedOutBody": "{host} avslutade sessionen för den här datorn. Anslut den igen för att fortsätta.",
     "saved": "Fil sparad",
-    "notSaved": "Filen kunde inte sparas"
+    "notSaved": "Filen kunde inte sparas",
+    "works": "Bragnan arbetar på den här datorn",
+    "worksBody": "{host} bad om något du tillåter. ”Stoppa allt” finns i menyn vid klockan.",
+    "workClosed": "Bragnan arbetar inte längre på den här datorn",
+    "workClosedBody": "Den kopplades bort från {host}. Sätt på den igen i appen om du vill."
   },
   "errors": {
     "address": "Det här är inte en adress. Skriv adressen till din Bragnan, till exempel bragnan.example.org.",
@@ -73,6 +82,99 @@
     "update_unreachable": "Sidan med projektets utgåvor svarar inte. Kontrollera anslutningen och försök igen.",
     "update_not_yet": "Den här versionen håller fortfarande på att publiceras. Försök igen om en timme.",
     "update_not_ours": "Den här filen är inte signerad av projektet. Den installerades inte.",
-    "update_declined": "Ingenting installerades: systemet fick inte ditt godkännande."
+    "update_working": "Bragnan gör något på den här datorn. Låt den avsluta, eller stoppa allt, och uppdatera sedan.",
+    "update_declined": "Ingenting installerades: systemet fick inte ditt godkännande.",
+    "administrator": "Bragnan arbetar aldrig på en dator som administratör. Starta appen som dig själv.",
+    "busy": "Ett annat program på den här datorn arbetar redan för denna Bragnan.",
+    "rights": "Det du tillät kan inte läsas. Ingenting är tillåtet förrän du väljer igen.",
+    "not_allowed": "Detta kan inte tillåtas: hela datorn, en mapp med nycklar eller lösenord, Bragnan själv, eller något som inte är ett program.",
+    "left_there": "Avstängd här. Din Bragnan kunde inte meddelas: koppla bort den här datorn i Min Bragnan, Mina datorer."
+  },
+  "work": {
+    "open": "Den här datorn",
+    "title": "Vad Bragnan får göra på den här datorn",
+    "back": "Tillbaka",
+    "intro": "Din assistent på {host} kan öppna filer och starta program här, endast de du väljer nedan. Ingen kan ändra detta val från din Bragnan.",
+    "careful": "Den som tar kontroll över den Bragnan kan göra här vad du tillåter utan att frågas. Tillåt endast det du behöver.",
+    "on": "Låt den arbeta på den här datorn",
+    "off": "Stäng av",
+    "stop": "Stoppa allt",
+    "start": "Låt den arbeta igen",
+    "state": {
+      "connecting": "På. Ansluter till din Bragnan…",
+      "ready": "På. Din assistent kan be om det du tillåter nedan.",
+      "paused": "Stoppad av dig. Allt nekas tills du låter den arbeta igen."
+    },
+    "folders": "Mappar",
+    "foldersHelp": "Den öppnar det som finns i dessa mappar, och inget annat. Mapparna med nycklar och lösenord förblir alltid stängda.",
+    "noFolder": "Ingen mapp än.",
+    "addFolder": "Lägg till en mapp…",
+    "programs": "Program",
+    "programsHelp": "Det startar dessa program som du gör, och läser vad de svarar. Ett program hålls inte inuti dina mappar: det kan öppna vad du än kan öppna.",
+    "noProgram": "Inget program än.",
+    "addProgram": "Lägg till ett program…",
+    "may": "Vad den får göra",
+    "read": "Endast läsa",
+    "write": "Läsa och ändra",
+    "who": "Vem frågar dig",
+    "asks": {
+      "here": "Fråga på den här datorn",
+      "app": "Fråga i Bragnan",
+      "never": "Inte varje gång"
+    },
+    "neverHelp": "Med ”Inte varje gång” frågas fortfarande en ändring i Bragnan när förfrågan har läst något utifrån, till exempel en webbsida eller ett e-postmeddelande.",
+    "remove": "Ta bort",
+    "doubt": "Detta program kör vad det än får: med det kan din assistent göra allt som du kan göra på den här datorn.",
+    "sure": "Tillåt det ändå",
+    "journal": "Vad som gjordes här",
+    "journalHelp": "Förvaras på den här datorn. Din Bragnan kan varken läsa eller ändra det.",
+    "changed": "Försiktig: denna logg ändrades av något annat än Bragnan.",
+    "gone": "Äldre rader togs bort eftersom det fanns för många: {count}",
+    "nothing": "Inget än.",
+    "did": {
+      "list": "Lista en mapp",
+      "find": "Hitta filer",
+      "read": "Läs en fil",
+      "write": "Skriv en fil",
+      "replace": "Ersätt en fil",
+      "make_folder": "Skapa en mapp",
+      "move": "Flytta eller byt namn",
+      "delete": "Lägg i papperskorgen",
+      "run": "Starta ett program",
+      "rights": "Säg vad som är tillåtet",
+      "stop": "Du stoppade allt",
+      "start": "Du lät Bragnan arbeta igen",
+      "other": "En order"
+    },
+    "outcomes": {
+      "done": "klart",
+      "begins": "startat",
+      "failed": "fungerade inte",
+      "refused": "nekad",
+      "stopped": "stoppad"
+    }
+  },
+  "ask": {
+    "title": "{host} ber om att göra något på den här datorn",
+    "list": "Se vad som finns i den här mappen",
+    "find": "Hitta filer i den här mappen",
+    "read": "Läs den här filen",
+    "write": "Skriv den här filen",
+    "replace": "Ersätt den här filen",
+    "make_folder": "Skapa den här mappen",
+    "move": "Flytta eller byt namn",
+    "delete": "Lägg i papperskorgen",
+    "run": "Starta det här programmet",
+    "count": "Hur många: {count}",
+    "words": "Ord i namnet",
+    "args": "Med",
+    "startsIn": "I mappen",
+    "text": "Vad som kommer att skrivas",
+    "lines": "Antal rader: {lines}",
+    "size": "Storlek på vad som kommer att skrivas, i byte: {size}",
+    "outside": "Denna begäran har läst något utifrån, till exempel en webbsida eller ett e-postmeddelande. Se till att du själv har bett om detta.",
+    "no": "Neka",
+    "yes": "Tillåt",
+    "ends": "Utan svar nekas det efter {minutes} minuter."
   }
 }

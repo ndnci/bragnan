@@ -2983,6 +2983,71 @@ test("devices: the desktop app is connected from the browser", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("my computers: connect one, see what it allows there, and disconnect it", async () => {
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "My computers" }).click();
+  const settings = page.getByRole("dialog").first();
+  await expect(settings.getByText("No computer is connected.")).toBeVisible();
+  await settings.getByRole("button", { name: "Connect a computer" }).click();
+  const dialog = page.getByRole("dialog", { name: "Connect a computer" });
+  await expect(dialog.getByText("Install the Bragnan app on that computer", { exact: false })).toBeVisible();
+  await dialog.getByText("Without a window", { exact: true }).click();
+  await dialog.getByRole("button", { name: "Create a pairing code" }).click();
+  await expect(dialog.getByText("bragnan computer connect", { exact: false }).first()).toBeVisible();
+  const code = (await dialog.getByTestId("pairing-code").textContent()) ?? "";
+  const paired = await page.request.post("/api/v1/auth/pair", {
+    data: { code, device_name: "Ada's server" },
+  });
+  expect(paired.ok()).toBe(true);
+  const { token } = (await paired.json()) as { token: string };
+  await expect(dialog.getByText("The computer is connected.", { exact: false })).toBeVisible({
+    timeout: 10_000,
+  });
+
+  // The computer says what its person chose there. Its session opens nothing else.
+  const headers = { authorization: `Bearer ${token}`, cookie: "" };
+  const told = await page.request.put("/api/v1/computer", {
+    headers,
+    data: {
+      system: "linux",
+      version: "1.0.0",
+      paused: false,
+      rights: {
+        folders: [{ path: "/home/ada/Documents", write: true, ask: "here" }],
+        programs: [{ path: "/usr/bin/git", ask: "app" }],
+      },
+    },
+  });
+  expect(told.status()).toBe(204);
+  expect((await page.request.get("/api/v1/files", { headers })).status()).toBe(401);
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
+
+  const computers = settings.getByRole("list", { name: "My computers" });
+  await expect(computers).toContainText("1 folder, 1 program", { timeout: 20_000 });
+  await computers.getByRole("button", { name: /Ada's server/ }).click();
+  await expect(page).toHaveURL(/\/account\/computers\/[0-9a-f-]+/);
+  const allowed = settings.getByRole("list", { name: "What you allow there" });
+  await expect(allowed).toContainText("/home/ada/Documents");
+  await expect(allowed).toContainText("Read and change · asks you on the computer each time");
+  await expect(allowed).toContainText("Start this program · asks you in Bragnan each time");
+  await expect(settings.getByText("Nothing yet.", { exact: true })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/computer.png" });
+  const results = await (await still()).analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  await settings.getByRole("button", { name: "Disconnect", exact: true }).click();
+  await page
+    .getByRole("dialog")
+    .filter({ hasText: "Disconnect Ada's server?" })
+    .getByRole("button", { name: "Disconnect", exact: true })
+    .click();
+  await expect(settings.getByText("No computer is connected.")).toBeVisible();
+  expect((await page.request.put("/api/v1/computer", { headers, data: {} })).status()).toBe(401);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("browser extension: pair with a one-time code, then share a selection with the assistant", async () => {
   const dir = process.env.EXTENSION_DIR;
   test.skip(!dir, "EXTENSION_DIR not provided");
@@ -6137,6 +6202,7 @@ test("settings: sections, theme and language", async () => {
     "Calendars",
     "My addresses",
     "Chats",
+    "My computers",
     "Connected accounts",
     "APIs",
     "Ways out",

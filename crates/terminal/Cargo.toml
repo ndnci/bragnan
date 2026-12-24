@@ -17,6 +17,7 @@ path = "src/main.rs"
 
 [dependencies]
 bragnan-core.workspace = true
+bragnan-computer = { workspace = true, features = ["here"] }
 bragnan-paired.workspace = true
 bragnan-views.workspace = true
 anyhow.workspace = true
@@ -29,6 +30,9 @@ serde.workspace = true
 serde_json.workspace = true
 time.workspace = true
 tokio.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["termios"] }
 
 [dev-dependencies]
 aws-lc-rs.workspace = true

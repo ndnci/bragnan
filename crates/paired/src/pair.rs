@@ -9,6 +9,7 @@ use serde_json::{Value, json};
 use url::Url;
 
 use crate::Program;
+use crate::http::{SHORT, whole};
 use crate::store::Session;
 
 /// Why a computer is not paired, for a program that says it in the person's language. The sentence is for
@@ -147,6 +148,15 @@ pub struct Discovery {
     pub fingerprint: String,
 }
 
+impl Discovery {
+    /// The raw Ed25519 key that proved it.
+    pub fn key(&self) -> Result<Vec<u8>> {
+        URL_SAFE_NO_PAD
+            .decode(&self.public_key)
+            .context("the server's answer cannot be read")
+    }
+}
+
 /// The document, once it is proven to come from the holder of the key it names, which must be `pinned`
 /// when that is known.
 pub fn verify(signed: &Value, pinned: Option<&str>) -> Result<Discovery> {
@@ -192,7 +202,8 @@ pub async fn inspect(http: &reqwest::Client, url: &str, pinned: Option<&str>) ->
     if !answer.status().is_success() {
         return Err(other());
     }
-    let signed: Value = answer.json().await.map_err(|_| other())?;
+    let signed = whole(answer, SHORT).await.map_err(|_| other())?;
+    let signed: Value = serde_json::from_slice(&signed).map_err(|_| other())?;
     verify(&signed, pinned)
 }
 
@@ -246,7 +257,7 @@ pub async fn redeem(
             ));
         }
     }
-    let got: Value = answer.json().await?;
+    let got: Value = serde_json::from_slice(&whole(answer, SHORT).await?)?;
     let part = |name: &str| {
         got[name]
             .as_str()
@@ -266,6 +277,8 @@ pub async fn redeem(
         url: url.to_owned(),
         instance_id: who.instance_id.clone(),
         fingerprint: who.fingerprint.clone(),
+        // An instance of before does not say it.
+        id: part("id").ok(),
         token: part("token")?,
         expires_at: part("expires_at")?,
         refresh_token: part("refresh_token")?,
