@@ -2697,6 +2697,7 @@
         "strain": "الخادم يعاني",
         "sandbox_off": "صندوق الحماية للكود معطل",
         "sandbox_limits": "حدود صندوق الرمل للكود",
+        "limit_reached": "حد يُبلَغ كثيرًا",
         "update": "تحديث Bragnan",
         "slow_request": "طلب بطيء",
         "feature_request": "ميزة مطلوبة",

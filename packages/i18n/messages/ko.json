@@ -2697,6 +2697,7 @@
         "strain": "서버에 부하가 있습니다",
         "sandbox_off": "코드 샌드박스가 꺼져 있습니다",
         "sandbox_limits": "코드 샌드박스 제한",
+        "limit_reached": "자주 도달하는 한도",
         "update": "Bragnan 업데이트",
         "slow_request": "느린 요청",
         "feature_request": "요청된 기능",

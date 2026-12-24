@@ -2697,6 +2697,7 @@
         "strain": "Le serveur souffre",
         "sandbox_off": "Le bac à sable de code est désactivé",
         "sandbox_limits": "Limites du bac à sable de code",
+        "limit_reached": "Limite souvent atteinte",
         "update": "Mise à jour de Bragnan",
         "slow_request": "Requête lente",
         "feature_request": "Fonctionnalité demandée",

@@ -2697,6 +2697,7 @@
         "strain": "Serveren lider",
         "sandbox_off": "Kodesandkassen er av",
         "sandbox_limits": "Grenser for kodesandkassen",
+        "limit_reached": "Grense som ofte nås",
         "update": "Oppdatering av Bragnan",
         "slow_request": "Treg forespørsel",
         "feature_request": "Funksjon etterspurt",

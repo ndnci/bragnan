@@ -2697,6 +2697,7 @@
         "strain": "Server əziyyət çəkir",
         "sandbox_off": "Kod sandbox-ı söndürülüb",
         "sandbox_limits": "Kod qum qutusunun limitləri",
+        "limit_reached": "Tez-tez çatılan limit",
         "update": "Bragnan yeniləməsi",
         "slow_request": "Yavaş sorğu",
         "feature_request": "İstənilən xüsusiyyət",

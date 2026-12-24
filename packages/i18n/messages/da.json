@@ -2697,6 +2697,7 @@
         "strain": "Serveren har det svært",
         "sandbox_off": "Kodesandboksen er slukket",
         "sandbox_limits": "Grænser for kodesandkassen",
+        "limit_reached": "Grænse, der ofte nås",
         "update": "Opdatering af Bragnan",
         "slow_request": "Langsom forespørgsel",
         "feature_request": "Funktion forespurgt",

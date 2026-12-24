@@ -2697,6 +2697,7 @@
         "strain": "Palvelin on kuormittunut",
         "sandbox_off": "Koodihiekkalaatikko on pois päältä",
         "sandbox_limits": "Koodihiekkalaatikon rajat",
+        "limit_reached": "Usein täyttyvä raja",
         "update": "Bragnanin päivitys",
         "slow_request": "Hidas pyyntö",
         "feature_request": "Ominaisuutta pyydetty",

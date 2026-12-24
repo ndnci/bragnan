@@ -2697,6 +2697,7 @@
         "strain": "Der Server leidet",
         "sandbox_off": "Die Code-Sandbox ist ausgeschaltet",
         "sandbox_limits": "Grenzen der Code-Sandbox",
+        "limit_reached": "Oft erreichte Grenze",
         "update": "Update von Bragnan",
         "slow_request": "Langsame Anfrage",
         "feature_request": "Gewünschte Funktion",

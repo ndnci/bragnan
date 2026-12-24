@@ -2697,6 +2697,7 @@
         "strain": "सर्वर पर दबाव है",
         "sandbox_off": "कोड सैंडबॉक्स बंद है",
         "sandbox_limits": "कोड सैंडबॉक्स की सीमाएं",
+        "limit_reached": "अक्सर पहुंची जाने वाली सीमा",
         "update": "Bragnan का अपडेट",
         "slow_request": "धीमा अनुरोध",
         "feature_request": "सुविधा का अनुरोध किया गया",

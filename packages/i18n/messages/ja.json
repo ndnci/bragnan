@@ -2697,6 +2697,7 @@
         "strain": "サーバーに負荷がかかっています",
         "sandbox_off": "コードサンドボックスがオフです",
         "sandbox_limits": "コードサンドボックスの制限",
+        "limit_reached": "よく上限に達しています",
         "update": "Bragnanの更新",
         "slow_request": "低速リクエスト",
         "feature_request": "リクエストされた機能",

@@ -31,6 +31,7 @@ Each check has a category and a status.
 | Memory | admins | free memory, within the container limit when there is one | give the container more memory |
 | The server | admins | the load, the memory and the worker's own limit, for the whole server. When they stay bad for two minutes, Bragnan's optional work waits (ADR-0127) | `top` on the server says which programs are responsible |
 | Given up for now | admins | what Bragnan tried several times, then stopped trying: a mailbox, the index of the memory, Python for the apps, a science kit | fix the reason shown, then **Try again now** (`POST /api/v1/admin/health/recheck`) |
+| Limits often reached | admins | the limits people waited for at least three times in a day, in the last seven days: programs and workshops of the sandbox, requests at the same time | **Change the limit**, when this server has room for more (ADR-0142) |
 | HTTPS | admins | the public URL uses HTTPS (not needed on `localhost`) | put Bragnan behind a reverse proxy with a certificate ([Compose](docker-compose.md)) |
 | Vault keys | admins | every secret uses the newest master key | `bragnan vault rotate` |
 | Administrator sign-in | admins | administrators without two-step sign-in or a passkey | ask them to add one |

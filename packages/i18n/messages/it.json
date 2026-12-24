@@ -2697,6 +2697,7 @@
         "strain": "Il server è sotto stress",
         "sandbox_off": "Il sandbox del codice è disattivato",
         "sandbox_limits": "Limiti della sandbox del codice",
+        "limit_reached": "Limite raggiunto spesso",
         "update": "Aggiornamento di Bragnan",
         "slow_request": "Richiesta lenta",
         "feature_request": "Funzionalità richiesta",

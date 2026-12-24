@@ -2697,6 +2697,7 @@
         "strain": "Sunucu zorlanıyor",
         "sandbox_off": "Kod korumalı alanı kapalı",
         "sandbox_limits": "Kod kum havuzunun sınırları",
+        "limit_reached": "Sık ulaşılan sınır",
         "update": "Bragnan Güncellemesi",
         "slow_request": "Yavaş istek",
         "feature_request": "Özellik talebi",

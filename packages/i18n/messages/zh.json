@@ -2697,6 +2697,7 @@
         "strain": "服务器负载过高",
         "sandbox_off": "代码沙箱已关闭",
         "sandbox_limits": "代码沙箱的限制",
+        "limit_reached": "经常达到的限制",
         "update": "Bragnan 的更新",
         "slow_request": "慢请求",
         "feature_request": "功能请求",

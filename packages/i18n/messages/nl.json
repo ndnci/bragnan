@@ -2697,6 +2697,7 @@
         "strain": "De server heeft het zwaar",
         "sandbox_off": "De code sandbox is uitgeschakeld",
         "sandbox_limits": "Limieten van de code-sandbox",
+        "limit_reached": "Vaak bereikte limiet",
         "update": "Update van Bragnan",
         "slow_request": "Langzame aanvraag",
         "feature_request": "Gevraagde functie",

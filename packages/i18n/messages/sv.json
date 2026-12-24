@@ -2697,6 +2697,7 @@
         "strain": "Servern lider",
         "sandbox_off": "Kodsandlådan är avstängd",
         "sandbox_limits": "Gränser för kodsandlådan",
+        "limit_reached": "Gräns som ofta nås",
         "update": "Uppdatering av Bragnan",
         "slow_request": "Långsam begäran",
         "feature_request": "Funktion efterfrågad",

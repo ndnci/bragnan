@@ -2697,6 +2697,7 @@
         "strain": "Сервер перегружен",
         "sandbox_off": "Песочница кода отключена",
         "sandbox_limits": "Лимиты песочницы кода",
+        "limit_reached": "Часто достигаемый лимит",
         "update": "Обновление Bragnan",
         "slow_request": "Медленный запрос",
         "feature_request": "Запрос функции",

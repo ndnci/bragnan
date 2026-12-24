@@ -2697,6 +2697,7 @@
         "strain": "Սերվերը ծանրաբեռնված է",
         "sandbox_off": "Կոդի sandbox-ն անջատված է",
         "sandbox_limits": "Կոդի ավազարկղի սահմանները",
+        "limit_reached": "Հաճախ լրացող սահման",
         "update": "Bragnan-ի թարմացում",
         "slow_request": "Դանդաղ հարցում",
         "feature_request": "Պահանջված հատկություն",
