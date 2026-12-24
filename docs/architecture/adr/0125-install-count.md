@@ -33,6 +33,14 @@ choice about oneself has to be easy to take back. Saying no draws another number
 **Not the update check.** That request already reaches the publisher of the list, and counting it in silence would have needed no code here. It would
 also have been what this decision is against.
 
+**A proof with each message (amended in 0.10.0).** Anyone can send a random number, and no method proves that a message comes from a
+real installation without identifying it. So inventing them is made expensive instead: with the number and the version go the week and a
+`proof`, a value for which the SHA-256 of `bragnan-install:1:<id>:<version>:<week>:<proof>` begins with 22 zero bits
+(`bragnan_core::install_proof`). A server finds it in a few seconds, once a week; somebody who invents installations pays that for each of
+them, each week. The receiver counts a number only once it came in two different weeks, limits how many new ones an address brings, and
+shows its people the bursts. It keeps no address for that: the limit lives in memory. Messages of older versions, without a proof, are
+counted apart.
+
 ## Consequences
 
 - The README, the data retention page and the settings file no longer say that nothing is ever sent; they say what is, and that it is asked.

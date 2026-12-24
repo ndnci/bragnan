@@ -358,7 +358,13 @@
     "moved": "{host} now answers at {url}. Its key proves it is the same instance. Use the new address?",
     "useAddress": "Use the new address",
     "untrusted": "The server at {host} cannot prove it is your instance. Nothing is sent to it until it can.",
-    "signedOut": "This phone was signed out of {host}. Pair it again to continue."
+    "signedOut": "This phone was signed out of {host}. Pair it again to continue.",
+    "support": {
+      "title": "Support",
+      "about": "Ask a question on Discord, or report a bug or an idea on GitHub. Both are public: never post a password or a private conversation there.",
+      "discord": "Join the Discord",
+      "issues": "Open GitHub"
+    }
   },
   "filed": {
     "moved": "This is about something else, so Bragnan filed it under your topic “{title}”.",

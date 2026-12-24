@@ -358,7 +358,13 @@
     "moved": "{host} antwoordt nu op {url}. De sleutel bewijst dat het dezelfde instantie is. Het nieuwe adres gebruiken?",
     "useAddress": "Het nieuwe adres gebruiken",
     "untrusted": "De server op {host} kan niet bewijzen dat het jouw instantie is. Er wordt niets naar gestuurd totdat het dat kan.",
-    "signedOut": "Deze telefoon is uitgelogd bij {host}. Koppel het opnieuw om verder te gaan."
+    "signedOut": "Deze telefoon is uitgelogd bij {host}. Koppel het opnieuw om verder te gaan.",
+    "support": {
+      "title": "Ondersteuning",
+      "about": "Stel een vraag op Discord, of meld een bug of een idee op GitHub. Beide zijn openbaar: plaats daar nooit een wachtwoord of een privégesprek.",
+      "discord": "Naar de Discord",
+      "issues": "GitHub openen"
+    }
   },
   "filed": {
     "moved": "Dit gaat over iets anders, dus Bragnan heeft het onder jouw onderwerp “{title}” geplaatst.",

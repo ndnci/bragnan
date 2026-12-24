@@ -75,6 +75,7 @@ import { OutgoingSettings } from "./OutgoingSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { ServerSettings } from "./ServerSettings";
 import { ServerWorkSettings } from "./ServerWorkSettings";
+import { SupportSettings } from "./SupportSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { GithubAppSettings, GithubSettings } from "./GithubSettings";
 import { PanelSkeleton } from "./ui";
@@ -102,6 +103,7 @@ export const sections: Record<string, React.ComponentType> = {
   mcp: McpSettings,
   import: ImportSettings,
   people: PeopleSettings,
+  support: SupportSettings,
   agent: Agent,
   models: ModelsSettings,
   voice: VoiceSettings,

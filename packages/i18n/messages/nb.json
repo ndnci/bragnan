@@ -321,7 +321,8 @@
       "chatApps": "Chatteapper og telefoner",
       "retention": "Grenser og oppbevaring",
       "network": "Nettverk og tillit",
-      "localModels": "Lokale modeller"
+      "localModels": "Lokale modeller",
+      "support": "Support"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -4755,7 +4756,8 @@
       "unreachable": "Siste gang kom det ikke frem: adressen svarte ikke. Prøvde igjen neste dag.",
       "refused": "Siste gang ble det ikke akseptert. Prøvde igjen neste dag."
     },
-    "notHere": "Ikke mulig her: dette bygget har ingen steder å sende det, eller noen andre kjører denne instansen for deg. Ingenting sendes."
+    "notHere": "Ikke mulig her: dette bygget har ingen steder å sende det, eller noen andre kjører denne instansen for deg. Ingenting sendes.",
+    "proof": "Beviset er en liten beregning serveren din gjør en gang i uken, i noen sekunder: det gjør falske tellinger dyre."
   },
   "apps": {
     "installed": {
@@ -10816,5 +10818,20 @@
       "place": "Åpne {place}",
       "details": "Se alt den gjorde"
     }
+  },
+  "support": {
+    "title": "Support",
+    "intro": "Bragnan er åpen kildekode, laget av folk du kan snakke med.",
+    "discord": {
+      "name": "Discord",
+      "about": "Still et spørsmål, få hjelp med installasjonen din, og vis hva du har laget.",
+      "open": "Bli med på Discord"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "Rapporter en feil eller foreslå en idé. Fortell hvilken versjon du kjører, og hva du gjorde rett før.",
+      "open": "Åpne GitHub"
+    },
+    "careful": "Begge er offentlige: aldri legg ut et passord, en nøkkel eller en privat samtale der. Funnet et sikkerhetsproblem? <private>Rapporter det privat</private>."
   }
 }

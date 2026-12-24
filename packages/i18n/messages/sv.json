@@ -321,7 +321,8 @@
       "chatApps": "Chattappar och telefoner",
       "retention": "Gränser och lagring",
       "network": "Nätverk och förtroende",
-      "localModels": "Lokala modeller"
+      "localModels": "Lokala modeller",
+      "support": "Support"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -4755,7 +4756,8 @@
       "unreachable": "Förra gången kom det inte fram: adressen svarade inte. Försökte igen nästa dag.",
       "refused": "Förra gången accepterades det inte. Försökte igen nästa dag."
     },
-    "notHere": "Inte möjligt här: denna byggnad har ingenstans att skicka det, eller så kör någon annan denna instans åt dig. Ingenting skickas."
+    "notHere": "Inte möjligt här: denna byggnad har ingenstans att skicka det, eller så kör någon annan denna instans åt dig. Ingenting skickas.",
+    "proof": "Beviset är en liten beräkning som din server gör en gång i veckan, under några sekunder: det gör falska räkningar dyra."
   },
   "apps": {
     "installed": {
@@ -10816,5 +10818,20 @@
       "place": "Öppna {place}",
       "details": "Se allt den gjorde"
     }
+  },
+  "support": {
+    "title": "Support",
+    "intro": "Bragnan är öppen källkod, skapad av människor du kan prata med.",
+    "discord": {
+      "name": "Discord",
+      "about": "Ställ en fråga, få hjälp med din installation och visa vad du har skapat.",
+      "open": "Gå med i Discord"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "Rapportera en bugg eller föreslå en idé. Ange vilken version du kör och vad du gjorde precis innan.",
+      "open": "Öppna GitHub"
+    },
+    "careful": "Båda är offentliga: skriv aldrig ett lösenord, en nyckel eller en privat konversation där. Hittat ett säkerhetsproblem? <private>Rapportera det privat</private>."
   }
 }

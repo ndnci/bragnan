@@ -358,7 +358,13 @@
     "moved": "{host} indi {url} ünvanında cavab verir. Açarı eyni nüsxə olduğunu sübut edir. Yeni ünvandan istifadə edək?",
     "useAddress": "Yeni ünvandan istifadə et",
     "untrusted": "{host} serveri sizin nüsxəniz olduğunu sübut edə bilmir. Sübut edənə qədər heç nə göndərilmir.",
-    "signedOut": "Bu telefon {host} hesabından çıxarıldı. Davam etmək üçün yenidən qoşun."
+    "signedOut": "Bu telefon {host} hesabından çıxarıldı. Davam etmək üçün yenidən qoşun.",
+    "support": {
+      "title": "Dəstək",
+      "about": "Discord-da sual verin və ya GitHub-da bir səhv və ya ideya bildirin. Hər ikisi ictimai yerdir: orada heç vaxt şifrə və ya şəxsi söhbət yerləşdirməyin.",
+      "discord": "Discord-a qoşul",
+      "issues": "GitHub-ı aç"
+    }
   },
   "filed": {
     "moved": "Bu başqa bir şey haqqındadır, ona görə də Bragnan onu sizin “{title}” mövzusu altında faylladı.",
