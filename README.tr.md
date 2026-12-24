@@ -107,6 +107,17 @@ Kurulum programı alan adını sorar, makineyi kontrol eder, eksikse Docker kuru
 
 Dinlenme hâlinde dört hizmet birlikte yaklaşık 150 MiB bellek kullanır; dinlenme ve yük altındaki ölçümler için [Kaynak kullanımı](docs/operations/resources.md) bölümüne bakın.
 
+<!-- from 404e9eb7a8f8 -->
+## Başka bir asistandan geçiş
+
+Başka bir yerde oluşturduğunuz her şey sizinle gelir: konuşmalar, bellek, talimatlar, beceriler, otomasyonlar, görevler, dosyalar ve anahtarlar.
+
+1. Bragnan'a diğer asistanın dışa aktardığı dosyayı verin veya SSH üzerinden sunucunuzdaki klasörü çekmesini sağlayın.
+2. Hangi asistandan geldiğini kendisi anlar; bulduklarını ve her öğenin nereye gideceğini size gösterir.
+3. İstemediklerinizin işaretini kaldırın, ardından **İçe Aktar** düğmesine basın.
+
+24 asistanın verilerini okur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity, OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve Chatbox. Sahip olduğunuz veriler hemen öncesinde yedeklenir; bir içe aktarma işlemi geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş şekilde saklanır. [Rehber](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının hangi verileri dışarıda bıraktığını anlatır.
+
 <!-- from 1f497189a5c1 -->
 ## Ne İşe Yarar
 

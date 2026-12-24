@@ -108,6 +108,20 @@ Les modèles pour **Coolify**, **Dokploy** et **OpenShip** se trouvent dans [`de
 
 Au repos, les quatre services utilisent ensemble environ 150 Mio de mémoire ; voir [Utilisation des ressources](docs/operations/resources.md) pour les mesures au repos et en charge.
 
+<!-- from 404e9eb7a8f8 -->
+## Passer d’un autre assistant à Bragnan
+
+Ce que vous avez construit ailleurs vous suit : conversations, mémoire, instructions, skills, automatisations, tâches, fichiers et clés.
+
+1. Donnez à Bragnan le fichier exporté par l’autre assistant, ou laissez-le récupérer le dossier depuis votre serveur via SSH.
+2. Il reconnaît tout seul de quel assistant viennent les données, et affiche ce qu’il a trouvé et où chaque élément sera placé.
+3. Décochez ce que vous ne voulez pas, puis cliquez sur **Importer**.
+
+Il lit l’export de 24 assistants : **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan et
+Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut être annulée, et les automatisations arrivent en pause. L’archive originale est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
+depuis chacun d’eux, et ce que certains n’y mettent pas.
+
 <!-- from 1f497189a5c1 -->
 ## Ce qu’il fait
 

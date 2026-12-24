@@ -108,6 +108,21 @@ Asennusohjelma kysyy verkkotunnusta, tarkistaa koneen, tarjoaa Dockerin asennust
 
 Levossa neljä palvelua käyttävät yhteensä noin 150 MiB muistia; katso [Resurssien käyttö](docs/operations/resources.md) mittauksista levossa ja kuormituksen alla.
 
+<!-- from 404e9eb7a8f8 -->
+## Siirtyminen toisesta avustajasta
+
+Muualla rakentamasi tulee mukanasi: keskustelut, muisti, ohjeet, taidot, automaatiot, tehtävät, tiedostot ja avaimet.
+
+1. Anna Bragnanille tiedosto, jonka toinen avustaja vie, tai anna sen hakea kansio palvelimeltasi SSH:n yli.
+2. Se tunnistaa itse, mistä avustajasta tiedot ovat peräisin, ja näyttää, mitä löytyi ja minne mikäkin asia sijoitetaan.
+3. Poista valinta niistä, joita et halua, ja paina **Tuo**.
+
+Se lukee 24 avustajan tietoja: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ja
+Chatbox. Nykyiset tietosi varmuuskopioidaan juuri ennen tuontia, tuonnin voi perua, ja automaatiot tulevat pysäytettyinä.
+Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedosto saadaan jokaisesta
+ja mitä jotkut niistä jättävät pois siitä.
+
 <!-- from 1f497189a5c1 -->
 ## Mitä se tekee
 

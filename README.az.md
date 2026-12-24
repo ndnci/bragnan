@@ -110,6 +110,19 @@ Quraşdırıcı domeni soruşur, maşını yoxlayır, Docker yoxdursa onu quraş
 
 İstirahət halında dörd xidmət birlikdə təxminən 150 MiB yaddaş istifadə edir; istirahət və yük altında ölçmələr üçün [Resurs istifadəsi](docs/operations/resources.md) bölməsinə baxın.
 
+<!-- from 404e9eb7a8f8 -->
+## Başqa bir köməkçidən köçmək
+
+Başqa yerdə qurduğunuz hər şey sizinlə gəlir: söhbətlər, yaddaş, təlimatlar, bacarıqlar, avtomatlaşdırmalar, tapşırıqlar, fayllar və açarlar.
+
+1. Bragnan-a digər köməkçinin ixrac etdiyi faylı verin və ya ona SSH vasitəsilə serverinizdən qovluğu gətirməsinə icazə verin.
+2. Məlumatların hansı köməkçidən gəldiyini özü tanıyır və nə tapdığını, hər şeyin hara gedəcəyini göstərir.
+3. İstəmədiyiniz şeylərin işarəsini silin, sonra **İdxal** düyməsini basın.
+
+O, 24 köməkçinin məlumatlarını oxuyur: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan və
+Chatbox. Mövcud məlumatlarınız idxaldan dərhal əvvəl yedəklənir, idxal geri alına bilər və avtomatlaşdırmalar dayandırılmış vəziyyətdə gəlir. Orijinal arxiv siz onu silənə qədər şifrələnmiş şəkildə saxlanılır. [Bələdçi](docs/guide/import-from-another-assistant.md) hər birindən faylın necə alınacağını və bəzilərinin ora nəyi daxil etmədiyini izah edir.
+
 <!-- from 1f497189a5c1 -->
 ## Nə edir
 
