@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.10.0 — 2026-12-24
+
 ### On your computer
 - **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
   your computer and a shortcut from any program. Type the address of your Bragnan, press **Connect this computer** in your
