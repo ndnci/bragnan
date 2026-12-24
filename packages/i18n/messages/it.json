@@ -326,6 +326,7 @@
       "calendars": "Calendari",
       "drives": "Archivi online",
       "members": "Membri",
+      "subscription": "Abbonamento",
       "roles": "Ruoli",
       "autonomy": "Autonomia",
       "audit": "Registro di audit",
@@ -1269,6 +1270,69 @@
       "pick": "Scegli un modello",
       "providerFirst": "Scegli prima un fornitore",
       "none": "Questo fornitore non fornisce un elenco dei suoi modelli: digita il nome di quello che desideri."
+    }
+  },
+  "subscription": {
+    "title": "Il tuo piano",
+    "intro": "Quanto paghi per questo Bragnan e quanto ne usi. Solo tu, il proprietario, vedi questa pagina.",
+    "price": {
+      "month": "{price} al mese",
+      "year": "{price} all'anno"
+    },
+    "status": {
+      "active": {
+        "name": "Attivo",
+        "about": "L'abbonamento è pagato."
+      },
+      "payment_failed": {
+        "name": "Pagamento fallito",
+        "about": "L'ultimo pagamento non è andato a buon fine."
+      },
+      "ending": {
+        "name": "Annullato",
+        "about": "L'abbonamento non viene rinnovato. Questo Bragnan funziona fino alla fine del periodo che hai pagato."
+      }
+    },
+    "renews": "Prossimo pagamento il {date}.",
+    "ends": {
+      "title": "Annullato: questo Bragnan si ferma il {date}",
+      "text": "Per mantenerlo, annulla la cancellazione su {site} prima di quel giorno."
+    },
+    "unpaid": {
+      "title": "L'ultimo pagamento non è andato a buon fine",
+      "text": "Controlla la tua carta, così questo Bragnan rimane disponibile."
+    },
+    "changing": {
+      "title": "Passaggio a {plan}",
+      "text": "Il tuo Bragnan viene spostato su un server più grande. Non sarà disponibile per qualche minuto mentre i suoi dati vengono copiati; tutto ciò che hai rimane, così come il suo indirizzo."
+    },
+    "used": {
+      "people": "Persone",
+      "peopleOf": "{count} di {most}",
+      "peopleAll": "{count}",
+      "disk": "Disco",
+      "diskOf": "{used} di {total}"
+    },
+    "payments": "Fatture e carta",
+    "manage": "Gestisci su {site}",
+    "credit": {
+      "title": "Credito AI",
+      "intro": "Quanto rimane per i modelli inclusi nel tuo hosting.",
+      "empty": "Vuoto",
+      "emptyAbout": "Non è rimasto nulla: questi modelli rispondono di nuovo quando c’è credito.",
+      "add": "Aggiungi credito"
+    },
+    "larger": {
+      "title": "Passa a un piano più grande",
+      "intro": "Vedi cosa cambia e confermi su {site}. I tuoi dati e il tuo indirizzo rimangono invariati.",
+      "people": "{count, plural, one {# persona} other {# persone}}",
+      "disk": "{size} di disco",
+      "switch": "Passa a {plan}"
+    },
+    "unread": {
+      "title": "{site} non ha risposto",
+      "text": "Il tuo abbonamento non può essere visualizzato in questo momento. Nulla è cambiato e anche il tuo account lì lo mostra.",
+      "again": "Riprova"
     }
   },
   "guide": {
@@ -4658,7 +4722,8 @@
     "failed": "Il collegamento non ha funzionato. Riprova."
   },
   "account": {
-    "menu": "Menu dell’account di {name}"
+    "menu": "Menu dell’account di {name}",
+    "subscription": "Abbonamento e account"
   },
   "admin": {
     "onlyAdmins": "Il tuo ruolo non apre nulla dell'Amministrazione. Chiedi a qualcuno che gestisce le persone su questa istanza."

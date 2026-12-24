@@ -2061,7 +2061,8 @@ do_backup() { # label
   work="$(mktemp -d "$(backup_dir)/.work-XXXXXX")"
   # shellcheck disable=SC2064
   trap "rm -rf '$work'; cleanup" EXIT
-  dc exec -T postgres pg_dump -U postgres -d bragnan -Fc >"$work/database.dump"
+  # Never the pictures of people's screens: they are of the moment only (ADR-0147).
+  dc exec -T postgres pg_dump -U postgres -d bragnan -Fc --exclude-table-data=computer_sights >"$work/database.dump"
   [ -s "$work/database.dump" ] || die "the database dump is empty"
   ok "database dumped ($(du -h "$work/database.dump" | cut -f1))"
   local vol

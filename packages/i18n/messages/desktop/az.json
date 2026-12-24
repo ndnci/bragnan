@@ -148,6 +148,7 @@
       "run": "Proqramı başlat",
       "look": "Ekrana baxın",
       "rights": "İcazə verilənləri söylə",
+      "put_back": "Başqa bir proqram burada icazə veriləni dəyişdi: seçiminiz bərpa olundu",
       "stop": "Hər şeyi dayandırdınız",
       "start": "Bragnanın yenidən işləməsinə icazə verdiniz",
       "other": "Bir əmr",
@@ -164,7 +165,7 @@
     "handsHelp": "Sizin istəyinizlə qarşınızdakı pəncərədə düymələri basır, sahələri doldurur və sürüşdürür. Həmişə soruşulursunuz: bəli cavabınız bir sorğu üçün, ən çoxu {minutes} dəqiqə etibarlıdır. Siçanı hərəkət etdirdikdə dayanır. Heç vaxt parol sahəsinə yazmır, parol menecerlərindən, terminallardan, sisteminizin suallarından və Bragnanın özündən kənarda qalır.",
     "handsFirst": "Əvvəlcə ekrana icazə verin: o, yalnız gördüklərindən istifadə edir.",
     "handsMac": "Hələ macOS-da deyil: macOS imzalanmamış tətbiqin hər yeniləməsində bu icazəni unudur.",
-    "handsWayland": "Bu sistemdə sınaqdan keçirilir: o, yalnız proqramların ekran oxuyuculara təklif etdiklərini basır və doldurur. Nə siçanı hərəkət etdirə, nə də sərbəst yaza bilər."
+    "handsWayland": "Bu sistemdə sınaqdadır: o, yalnız proqramların ekran oxuyuculara təklif etdiklərini basır və doldurur. Siçanı hərəkət etdirə bilməz, sərbəst yaza da bilməz. Digər pəncərələr Bragnanın kompüterinizdən istifadə etdiyini deyən lentin üstündə ola bilər: saatın yanındakı işarə onu həmişə dayandırır."
   },
   "ask": {
     "title": "{host} bu kompüterdə bir şey etməyi soruşur",

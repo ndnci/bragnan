@@ -380,7 +380,13 @@ impl<P: Person> Computer<P> {
         }
         if let What::Act { act } = &order.what {
             return tokio::select! {
-                seen = self.person.act(order.request, act) => seen.map(Done::Screen),
+                seen = self.person.act(order.request, act) => {
+                    // They took the mouse: it is theirs again, until they are asked and say yes once more.
+                    if matches!(seen, Err(Failed::Moved)) {
+                        self.forget();
+                    }
+                    seen.map(Done::Screen)
+                }
                 _ = self.interrupted(order.number) => Err(Failed::Stopped),
             };
         }

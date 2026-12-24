@@ -292,7 +292,8 @@ function Now({
       )}
     </>
   );
-  const hasButtons = (phase === "paused" && !view.stopped?.limit) || browsing || looked || (done && guide !== null);
+  const hasButtons =
+    (phase === "paused" && !view.stopped?.limit) || browsing || looked || (done && guide !== null);
   return (
     <>
       <div className={`flex items-center gap-2 ${line}`}>

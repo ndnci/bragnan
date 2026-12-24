@@ -7,13 +7,6 @@ its Conventional Commits.
 ## Unreleased
 
 ### On your computer
-- **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
-  your computer and a shortcut from any program. Type the address of your Bragnan, press **Connect this computer** in your
-  browser, and it is ready. Several Bragnan fit in the same app. The page has no access to your computer.
-- **The app updates itself when you ask.** When your Bragnan has a later version, press **Update now**: the app takes it from the
-  releases of the project, checks its signature, and starts again.
-- The files for Windows and macOS are not signed by Microsoft or Apple yet: the guide says what the system shows, and what to do.
-- **Devices** names what each device is, in your language.
 - **Bragnan works on your own computer, where you let it.** Turn it on under **This computer** in the app, or with
   `bragnan computer` on a server, then choose the folders and the programs: it lists, finds, reads, writes, moves files, puts
   them in the bin, and starts a program. For each one, you choose who asks you: the computer, Bragnan, or not each time. Nothing
@@ -28,6 +21,23 @@ its Conventional Commits.
   password, and stays out of password managers, terminals and Bragnan itself. On Wayland, it is on trial: buttons and fields only.
 - **My Bragnan → My computers**, also on the phone: which ones are connected, what each one allows, what was done there, and
   **Disconnect**.
+
+### Hosted instances
+- **Your subscription, in Bragnan.** When a service hosts your Bragnan, **Administration → Subscription** shows your plan, its
+  price, the next payment, the people and the disk you use, and the credit left for the models. Move to a larger plan, add
+  credit or open your invoices from there: you confirm on the pages of the service. Only the owner sees it, and an instance
+  you host yourself has none. The sign-in page of a hosted instance also offers your account at that service first.
+
+## 0.10.0 — 2026-12-24
+
+### On your computer
+- **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
+  your computer and a shortcut from any program. Type the address of your Bragnan, press **Connect this computer** in your
+  browser, and it is ready. Several Bragnan fit in the same app. The page has no access to your computer.
+- **The app updates itself when you ask.** When your Bragnan has a later version, press **Update now**: the app takes it from the
+  releases of the project, checks its signature, and starts again.
+- The files for Windows and macOS are not signed by Microsoft or Apple yet: the guide says what the system shows, and what to do.
+- **Devices** names what each device is, in your language.
 
 ### Notifications
 - **Your inbox keeps up with you.** A notification is read by itself once you answered it, or opened what it is about, wherever

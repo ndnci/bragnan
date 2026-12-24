@@ -326,6 +326,7 @@
       "calendars": "Kalenterit",
       "drives": "Pilvitallennustilat",
       "members": "Jäsenet",
+      "subscription": "Tilaus",
       "roles": "Roolit",
       "autonomy": "Autonomia",
       "audit": "Tarkastusloki",
@@ -1269,6 +1270,69 @@
       "pick": "Valitse malli",
       "providerFirst": "Valitse ensin tarjoaja",
       "none": "Tämä tarjoaja ei anna listaa malleistaan: kirjoita haluamasi mallin nimi."
+    }
+  },
+  "subscription": {
+    "title": "Suunnitelmasi",
+    "intro": "Mitä maksat tästä Bragnanista ja mitä käytät siitä. Vain sinä, sen omistaja, näet tämän sivun.",
+    "price": {
+      "month": "{price} kuukaudessa",
+      "year": "{price} vuodessa"
+    },
+    "status": {
+      "active": {
+        "name": "Aktiivinen",
+        "about": "Tilaus on maksettu."
+      },
+      "payment_failed": {
+        "name": "Maksu epäonnistui",
+        "about": "Viimeisin maksu ei mennyt läpi."
+      },
+      "ending": {
+        "name": "Peruutettu",
+        "about": "Tilausta ei uusita. Tämä Bragnan toimii maksamasi jakson loppuun asti."
+      }
+    },
+    "renews": "Seuraava maksu {date}.",
+    "ends": {
+      "title": "Peruutettu: tämä Bragnan päättyy {date}",
+      "text": "Säilyttääksesi sen, peru peruutus sivustolla {site} ennen sitä päivää."
+    },
+    "unpaid": {
+      "title": "Viimeisin maksu ei mennyt läpi",
+      "text": "Tarkista korttisi, jotta tämä Bragnan pysyy käytettävissä."
+    },
+    "changing": {
+      "title": "Siirtyminen suunnitelmaan {plan}",
+      "text": "Bragnaniasi siirretään suuremmalle palvelimelle. Se on poissa käytöstä muutaman minuutin ajan, kun sen tietoja kopioidaan; kaikki mitä sinulla on säilyy, samoin sen osoite."
+    },
+    "used": {
+      "people": "Ihmiset",
+      "peopleOf": "{count} / {most}",
+      "peopleAll": "{count}",
+      "disk": "Levytila",
+      "diskOf": "{used} / {total}"
+    },
+    "payments": "Laskut ja kortti",
+    "manage": "Hallinnoi sivustolla {site}",
+    "credit": {
+      "title": "AI-krediitti",
+      "intro": "Mitä on jäljellä malleille, jotka tulevat hostingisi mukana.",
+      "empty": "Tyhjä",
+      "emptyAbout": "Mitään ei ole jäljellä: nämä mallit vastaavat uudelleen, kun krediittiä on taas.",
+      "add": "Lisää krediittiä"
+    },
+    "larger": {
+      "title": "Siirry suurempaan suunnitelmaan",
+      "intro": "Näet mitä muuttuu ja vahvistat sivustolla {site}. Tietosi ja osoitteesi pysyvät samoina.",
+      "people": "{count, plural, one {# henkilö} other {# henkilöä}}",
+      "disk": "{size} levytilaa",
+      "switch": "Siirry suunnitelmaan {plan}"
+    },
+    "unread": {
+      "title": "{site} ei vastannut",
+      "text": "Tilaustasi ei voida näyttää juuri nyt. Mikään ei ole muuttunut, ja tilisi siellä näyttää sen myös.",
+      "again": "Yritä uudelleen"
     }
   },
   "guide": {
@@ -4658,7 +4722,8 @@
     "failed": "Linkitys ei onnistunut. Yritä uudelleen."
   },
   "account": {
-    "menu": "Tilin valikko käyttäjälle {name}"
+    "menu": "Tilin valikko käyttäjälle {name}",
+    "subscription": "Tilaus ja tili"
   },
   "admin": {
     "onlyAdmins": "Roolisi ei avaa mitään hallinnosta. Pyydä jotakuta, joka hallinnoi ihmisiä tässä instanssissa."

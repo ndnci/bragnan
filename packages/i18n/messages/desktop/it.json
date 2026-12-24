@@ -148,6 +148,7 @@
       "run": "Avvia un programma",
       "look": "Guarda lo schermo",
       "rights": "Dì cosa è consentito",
+      "put_back": "Un altro programma ha modificato ciò che è consentito qui: la tua scelta è stata ripristinata",
       "stop": "Hai fermato tutto",
       "start": "Hai fatto riprendere Bragnan",
       "other": "Un comando",
@@ -164,7 +165,7 @@
     "handsHelp": "Preme pulsanti, compila campi e scorre nella finestra davanti, per ciò che chiedi. Ti viene sempre chiesto: il tuo sì vale per una richiesta, al massimo {minutes} minuti. Si ferma quando muovi il mouse. Non scrive mai in un campo password e si tiene lontano da gestori di password, terminali, le domande del tuo sistema e di Bragnan stesso.",
     "handsFirst": "Prima concedi lo schermo: usa solo ciò che vede.",
     "handsMac": "Non ancora su macOS: macOS dimentica questa autorizzazione a ogni aggiornamento di un'app non firmata.",
-    "handsWayland": "In prova su questo sistema: preme e compila solo ciò che i programmi offrono agli screen reader. Non può né muovere il mouse né digitare liberamente."
+    "handsWayland": "In prova su questo sistema: preme e compila solo ciò che i programmi offrono agli screen reader. Non può né muovere il mouse né digitare liberamente. Altre finestre potrebbero sovrapporsi alla barra che dice che Bragnan sta usando il tuo computer: l'icona vicino all'orologio lo ferma sempre."
   },
   "ask": {
     "title": "{host} chiede di fare qualcosa su questo computer",

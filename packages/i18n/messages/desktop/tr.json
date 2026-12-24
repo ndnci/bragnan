@@ -148,6 +148,7 @@
       "run": "Bir programı başlatın",
       "look": "Ekrana bakın",
       "rights": "Neye izin verildiğini söyleyin",
+      "put_back": "Başka bir program burada izin verilenleri değiştirdi: seçiminiz geri getirildi",
       "stop": "Her şeyi durdurdunuz",
       "start": "Bragnan'ın tekrar çalışmasına izin verdiniz",
       "other": "Bir emir",
@@ -164,7 +165,7 @@
     "handsHelp": "Önünüzdeki pencerede düğmelere basar, alanları doldurur ve kaydırma yapar, sizin istediğiniz için. Her zaman sorulur: evetiniz bir istek için geçerlidir, en fazla {minutes} dakika. Fareyi hareket ettirdiğinizde durur. Asla bir parola alanına yazmaz ve parola yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur.",
     "handsFirst": "Önce ekrana izin verin: yalnızca gördüklerini kullanır.",
     "handsMac": "Henüz macOS'ta değil: macOS, imzalanmamış bir uygulamanın her güncellemesinde bu izni unutur.",
-    "handsWayland": "Bu sistemde deneme aşamasında: yalnızca programların ekran okuyuculara sunduğu şeylere basar ve doldurur. Fareyi hareket ettiremez veya serbestçe yazamaz."
+    "handsWayland": "Bu sistemde deneme aşamasında: yalnızca programların ekran okuyuculara sunduğu şeylere basar ve doldurur. Fareyi hareket ettiremez veya serbestçe yazamaz. Diğer pencereler, Bragnan'ın bilgisayarınızı kullandığını söyleyen bandın üzerinde olabilir: saatin yanındaki simge onu her zaman durdurur."
   },
   "ask": {
     "title": "{host} bu bilgisayarda bir şey yapmak istiyor",

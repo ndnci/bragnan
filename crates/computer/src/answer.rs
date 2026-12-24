@@ -127,6 +127,8 @@ pub enum Failed {
         "this window stays out of reach: a password manager, a terminal, the system's own questions, or Bragnan"
     )]
     Closed,
+    #[error("its program does not say where the cursor is: what is typed could go in a field for a password")]
+    Unsure,
     #[error("this system lets Bragnan reach only what has a number and a name")]
     OnlyItems,
     #[error("{said}")]

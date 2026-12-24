@@ -157,6 +157,7 @@
     "text_only": "Her leser jeg tekstmeldinger. Send bilder, talenotater og filer fra Bragnan-appen.",
     "bad_button": "Denne knappen er ikke gyldig.",
     "approvals_off": "Godkjenninger fra denne chatten er slått av. Svar i Bragnan-appen.",
+    "approvals_hands": "Assistenten din bruker musen og tastaturet på datamaskinen din, der denne chatten kan være åpen. Svar i Bragnan-appen.",
     "asks": "Assistenten din spør: {summary}",
     "waits": "Assistenten din venter på godkjenningen din i Bragnan-appen: {summary}",
     "allow": "Tillat",

@@ -157,6 +157,7 @@
     "text_only": "Qui leggo messaggi di testo. Invia foto, note vocali e file dall'app Bragnan.",
     "bad_button": "Questo pulsante non è valido.",
     "approvals_off": "Le approvazioni da questa chat sono disattivate. Rispondi nell'app Bragnan.",
+    "approvals_hands": "Il tuo assistente sta usando il mouse e la tastiera del tuo computer, dove questa chat potrebbe essere aperta. Rispondi nell'app Bragnan.",
     "asks": "Il tuo assistente chiede: {summary}",
     "waits": "Il tuo assistente attende la tua approvazione nell'app Bragnan: {summary}",
     "allow": "Consenti",

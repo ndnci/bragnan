@@ -148,6 +148,7 @@
       "run": "Een programma starten",
       "look": "Naar het scherm kijken",
       "rights": "Zeggen wat is toegestaan",
+      "put_back": "Een ander programma heeft gewijzigd wat hier is toegestaan: jouw keuze is teruggezet",
       "stop": "Je hebt alles gestopt",
       "start": "Je laat Bragnan weer werken",
       "other": "Een opdracht",
@@ -164,7 +165,7 @@
     "handsHelp": "Het drukt op knoppen, vult velden in en scrollt in het venster ervoor, voor wat je vraagt. Er wordt altijd gevraagd: jouw ja geldt voor één verzoek, maximaal {minutes} minuten. Het stopt wanneer je de muis beweegt. Het schrijft nooit in een wachtwoordveld en blijft uit wachtwoordbeheerders, terminals, de vragen van je systeem en Bragnan zelf.",
     "handsFirst": "Sta eerst het scherm toe: het gebruikt alleen wat het ziet.",
     "handsMac": "Nog niet op macOS: macOS vergeet deze toestemming bij elke update van een app die niet is ondertekend.",
-    "handsWayland": "In test op dit systeem: het drukt alleen en vult alleen in wat programma's aanbieden aan schermlezers. Het kan de muis niet bewegen noch vrij typen."
+    "handsWayland": "Op proef op dit systeem: het drukt alleen in en vult in wat programma's aan schermlezers aanbieden. Het kan de muis niet verplaatsen noch vrij typen. Andere vensters kunnen over de balk liggen die zegt dat Bragnan jouw computer gebruikt: het pictogram bij de klok stopt het altijd."
   },
   "ask": {
     "title": "{host} vraagt om iets te doen op deze computer",

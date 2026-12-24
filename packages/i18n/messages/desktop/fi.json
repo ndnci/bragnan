@@ -148,6 +148,7 @@
       "run": "Käynnistä ohjelma",
       "look": "Katso näyttöä",
       "rights": "Kerro, mikä on sallittua",
+      "put_back": "Toinen ohjelma muutti sitä, mikä täällä on sallittua: valintasi palautettiin",
       "stop": "Pysäytit kaiken",
       "start": "Annoit Bragnanin työskennellä uudelleen",
       "other": "Käsky",
@@ -164,7 +165,7 @@
     "handsHelp": "Se painaa painikkeita, täyttää kenttiä ja vierittää edessä olevassa ikkunassa, mitä pyydät. Sinulta kysytään aina: kyllä-vastauksesi on voimassa yhden pyynnön ajan, enintään {minutes} minuuttia. Se pysähtyy, kun liikutat hiirtä. Se ei koskaan kirjoita salasanakenttään, ja pysyy poissa salasanojen hallinnoista, päätteistä, järjestelmäsi kysymyksistä ja Bragnanista itsestään.",
     "handsFirst": "Salli ensin näyttö: se käyttää vain sitä, mitä se näkee.",
     "handsMac": "Ei vielä macOS:llä: macOS unohtaa tämän luvan aina, kun allekirjoittamaton sovellus päivitetään.",
-    "handsWayland": "Kokeilussa tässä järjestelmässä: se painaa ja täyttää vain sitä, mitä ohjelmat tarjoavat ruudunlukijoille. Se ei voi liikuttaa hiirtä eikä kirjoittaa vapaasti."
+    "handsWayland": "Kokeilussa tässä järjestelmässä: se painaa ja täyttää vain ne, joita ohjelmat tarjoavat ruudunlukijoille. Se ei voi liikuttaa hiirtä eikä kirjoittaa vapaasti. Muut ikkunat saattavat olla palkin päällä, jossa lukee 'Bragnan käyttää tietokonettasi': kellon vieressä oleva kuvake pysäyttää sen aina."
   },
   "ask": {
     "title": "{host} pyytää tekemään jotain tällä tietokoneella",

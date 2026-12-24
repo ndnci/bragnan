@@ -148,6 +148,7 @@
       "run": "Iniciar un programa",
       "look": "Mirar la pantalla",
       "rights": "Di qué está permitido",
+      "put_back": "Otro programa cambió lo que está permitido aquí: tu elección se ha restablecido",
       "stop": "Detuviste todo",
       "start": "Dejaste que Bragnan trabaje de nuevo",
       "other": "Una orden",
@@ -164,7 +165,7 @@
     "handsHelp": "Pulsa botones, rellena campos y se desplaza en la ventana que tienes delante, para lo que le pidas. Siempre se te pregunta: tu sí vale para una solicitud, {minutes} minutos como máximo. Se detiene cuando mueves el ratón. Nunca escribe en un campo de contraseña, y se mantiene fuera de los gestores de contraseñas, terminales, las preguntas de tu sistema y del propio Bragnan.",
     "handsFirst": "Permite primero la pantalla: solo usa lo que ve.",
     "handsMac": "Aún no en macOS: macOS olvida este permiso en cada actualización de una app que no esté firmada.",
-    "handsWayland": "En prueba en este sistema: solo pulsa y rellena lo que los programas ofrecen a los lectores de pantalla. No puede mover el ratón ni escribir libremente."
+    "handsWayland": "En prueba en este sistema: solo presiona y completa lo que los programas ofrecen a los lectores de pantalla. No puede mover el ratón ni escribir libremente. Otras ventanas pueden estar sobre la banda que dice que Bragnan está usando tu ordenador: el icono junto al reloj siempre lo detiene."
   },
   "ask": {
     "title": "{host} pide hacer algo en este ordenador",

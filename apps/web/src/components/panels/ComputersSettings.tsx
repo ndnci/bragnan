@@ -96,9 +96,7 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
                   <span className="block text-sm font-medium [overflow-wrap:anywhere]">
                     {c.name ?? t("unnamed")}
                   </span>
-                  <span className="block text-xs text-muted">
-                    {onALine(c.rights, t)}
-                  </span>
+                  <span className="block text-xs text-muted">{onALine(c.rights, t)}</span>
                 </span>
                 <State computer={c} />
                 <IconChevronRight size={16} className="shrink-0 text-muted" aria-hidden="true" />

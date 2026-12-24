@@ -12,6 +12,7 @@ import {
   IconCoins,
   IconCpu,
   IconCpu2,
+  IconCreditCard,
   IconDatabase,
   IconDeviceDesktop,
   IconDevices,
@@ -70,6 +71,8 @@ export interface SettingsTab {
   /** What adding something to a section of My Bragnan asks of the role; what is there is shown. */
   uses?: Capability;
   group: SectionGroup;
+  /** Only on an instance that a hosting service runs, when that service tells the subscription (ADR-0148). */
+  hosted?: true;
   icon: Icon;
   /** Catalog paths whose words make it findable. */
   search: readonly string[];
@@ -236,6 +239,15 @@ export const settingsTabs: SettingsTab[] = [
     group: "accounts",
     icon: IconUserCog,
     search: ["accounts"],
+  },
+  {
+    id: "subscription",
+    panel: "admin",
+    needs: "owners",
+    group: "accounts",
+    hosted: true,
+    icon: IconCreditCard,
+    search: ["subscription"],
   },
   { id: "roles", panel: "admin", needs: "roles", group: "accounts", icon: IconUserShield, search: ["roles"] },
   {

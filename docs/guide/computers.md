@@ -93,6 +93,8 @@ allowed it under **This computer → Screen**. It is off at first.
   never read. Bragnan knows them by their names (1Password, Bitwarden, KeePassXC and others): one it does not know, or a password
   written in a note, shows. **Close first what it should not see.** The whole place of such a window is covered, even what is
   in front of it: minimize it if it hides what you want to show.
+- A password manager is recognized by its name. The small panel that an **extension** opens in your browser is not: close it
+  before Bragnan looks.
 - When your screen is **locked**, it sees nothing.
 - While it works, **See what it saw of my screen**, on the request, shows the very picture it got. It is deleted when the
   request ends. The words it read stay in the steps of the request, like those of a file.
@@ -121,21 +123,28 @@ mislead it. A band at the top of the screen says that it works, and you stop it 
 
 - the **Stop** button of the band;
 - **Ctrl+Alt+B**, from any program (not on Wayland);
-- the mouse: as soon as you move it, Bragnan does nothing more before it looked again.
+- the mouse: as soon as you move it, Bragnan stops, and asks you again before it goes on (not on Wayland, where no program
+  knows that you move it).
 
 What it never does:
 
 - write in a password field: it asks you to do it;
-- touch a password manager, a terminal, a question of your system (such as the one for your administrator password), or
+- touch a password manager, a terminal, the menu or the search that start programs, a question of your system (such as the one
+  for your administrator password), or
   Bragnan itself, where you approve things. To use the mouse in a browser, put another page than Bragnan in front;
-- press the keys of your system: its menu, Alt+Tab, Ctrl+Alt with another key.
+- press the keys of your system: its menu, Alt+Tab, Ctrl+Alt with another key;
+- write in a program that does not say where its cursor is: it could be a password field;
+- take your yes from a chat app: it may be open on that very screen. Answer in Bragnan, or on the computer.
+
+An editor or a file manager can change files that your computer starts later. Lend the mouse for what you ask, in the programs
+you have open for it, and watch what it does.
 
 Ctrl+V pastes what you copied last: copy nothing secret before you let it work.
 
 | Your computer | |
 |---|---|
 | Linux, X11 | Works |
-| Linux, Wayland | On trial: it presses and fills in what programs offer to screen readers. It cannot move the mouse or type freely |
+| Linux, Wayland | On trial: it presses and fills in what programs offer to screen readers. It cannot move the mouse or type freely, and the band may be under other windows: stop it from the icon by the clock |
 | Windows | Works |
 | macOS | Not yet, like the screen |
 

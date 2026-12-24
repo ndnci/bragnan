@@ -1343,6 +1343,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getInstanceSubscription"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/updates": {
         parameters: {
             query?: never;
@@ -7171,6 +7187,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/computer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What the assistant saw last of the person's screen, while it works on this request. Nothing of it is kept once
+         *     the request ended.
+         */
+        get: operations["getRunSight"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/conclude": {
         parameters: {
             query?: never;
@@ -11862,7 +11898,7 @@ export interface components {
             created_at: string;
             /** Format: uuid */
             id: string;
-            /** @description What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete` or `run`. */
+            /** @description What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run` or `look`. */
             kind: string;
             /**
              * @description `done`, `failed`, `not_allowed`, `unapproved`, `declined`, `paused`, `stopped`, `no_answer`, `invalid`,
@@ -11884,6 +11920,22 @@ export interface components {
         ComputerRights: {
             folders: components["schemas"]["ComputerFolder"][];
             programs: components["schemas"]["ComputerProgram"][];
+            screen?: components["schemas"]["ComputerAsk"] | null;
+        };
+        /** @description The last picture of a screen that a request looked at. */
+        ComputerSight: {
+            /** @description The name of the computer. */
+            computer?: string | null;
+            /** Format: int32 */
+            height: number;
+            /** Format: uuid */
+            id: string;
+            /** @description A JPEG, in Base64. */
+            picture: string;
+            /** Format: date-time */
+            seen_at: string;
+            /** Format: int32 */
+            width: number;
         };
         ComputerTold: {
             paused: boolean;
@@ -13150,6 +13202,67 @@ export interface components {
         };
         /** @enum {string} */
         HitKind: "memory" | "chunk";
+        /** @enum {string} */
+        HostedInterval: "month" | "year";
+        /** @description What a plan gives; `null` when it has no such limit. */
+        HostedLimits: {
+            /** Format: int32 */
+            disk_gb?: number | null;
+            /**
+             * Format: int32
+             * @description People on the instance, its owner included.
+             */
+            people?: number | null;
+        };
+        /** @description Pages of the hosting service. */
+        HostedLinks: {
+            credit?: string | null;
+            /** @description The invoices and the card. */
+            payments?: string | null;
+        };
+        HostedMoney: {
+            /** Format: int64 */
+            cents: number;
+            /** @description ISO 4217. */
+            currency: string;
+        };
+        HostedPrice: {
+            /** Format: int64 */
+            cents: number;
+            currency: string;
+            interval: components["schemas"]["HostedInterval"];
+        };
+        /** @enum {string} */
+        HostedStatus: "active" | "payment_failed" | "ending";
+        /** @description The subscription as the hosting service tells it. */
+        HostedSubscription: {
+            /** @description The plan the instance is being moved to at this moment. */
+            changing_to?: string | null;
+            credit?: components["schemas"]["HostedMoney"] | null;
+            /** Format: date-time */
+            ends_at?: string | null;
+            limits: components["schemas"]["HostedLimits"];
+            links: components["schemas"]["HostedLinks"];
+            /** @description The instance has its server to itself. */
+            own_server?: boolean;
+            plan: string;
+            price: components["schemas"]["HostedPrice"];
+            /**
+             * Format: date-time
+             * @description The next payment.
+             */
+            renews_at?: string | null;
+            status: components["schemas"]["HostedStatus"];
+            /** @description The larger plans, the nearest first; empty when a change is not possible now. */
+            upgrades: components["schemas"]["HostedUpgrade"][];
+        };
+        /** @description A larger plan. Its page, at the hosting service, asks to confirm: opening it changes nothing. */
+        HostedUpgrade: {
+            limits: components["schemas"]["HostedLimits"];
+            plan: string;
+            price: components["schemas"]["HostedPrice"];
+            url: string;
+        };
         ImportReport: {
             contexts: number;
             duplicates: number;
@@ -13370,6 +13483,12 @@ export interface components {
             /** @description Ed25519 signature of `document`'s UTF-8 bytes, Base64url. */
             signature: string;
         };
+        InstanceDiskUse: {
+            /** Format: int64 */
+            total_bytes: number;
+            /** Format: int64 */
+            used_bytes: number;
+        };
         /** @description A domain of the instance, as administrators see it. */
         InstanceDomain: {
             /** Format: date-time */
@@ -13529,6 +13648,18 @@ export interface components {
         InstanceState: {
             maintenance?: components["schemas"]["InstanceMaintenance"] | null;
             version: string;
+        };
+        /** @description The subscription of this instance, and what it uses of it. */
+        InstanceSubscription: {
+            /** @description The page of the hosting account, where everything can be managed. */
+            account_url: string;
+            disk?: components["schemas"]["InstanceDiskUse"] | null;
+            /**
+             * Format: int64
+             * @description People with an active account here.
+             */
+            people: number;
+            subscription?: components["schemas"]["HostedSubscription"] | null;
         };
         Invitation: {
             /**
@@ -14410,6 +14541,16 @@ export interface components {
         };
         MeDto: {
             agent?: components["schemas"]["AgentDto"] | null;
+            /**
+             * @description Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
+             *     else is told, and an instance people host themselves has none.
+             */
+            hosting_account_url?: string | null;
+            /**
+             * @description The service that hosts this instance also tells it the subscription: the owner has the screen
+             *     Administration, Subscription.
+             */
+            hosting_subscription: boolean;
             /** @description An administrator paused every agent on this instance. */
             instance_halted: boolean;
             /** @description What their role lets them do on this instance, and spend (ADR-0096). */
@@ -15241,6 +15382,11 @@ export interface components {
         };
         OidcStatus: {
             enabled: boolean;
+            /**
+             * @description The provider is the account of who hosts this instance (ADR-0148): most people here have no
+             *     password of their own, so the sign-in page offers it first.
+             */
+            first: boolean;
             /** @description Shown on the button: "Continue with {name}". */
             name?: string | null;
             /**
@@ -22782,6 +22928,41 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getInstanceSubscription: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceSubscription"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -36984,6 +37165,45 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getRunSight: {
+        parameters: {
+            query?: {
+                /** @description The picture the caller has: nothing is sent when it is still the last. */
+                after?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComputerSight"];
+                };
+            };
+            /** @description The caller has the last one */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

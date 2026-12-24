@@ -148,7 +148,7 @@
       "run": "Start a program",
       "look": "Look at the screen",
       "rights": "Say what is allowed",
-      "put_back": "Another program changed what is allowed here: put back",
+      "put_back": "Another program changed what is allowed here: your choice was put back",
       "stop": "You stopped everything",
       "start": "You let Bragnan work again",
       "other": "An order",
@@ -165,7 +165,7 @@
     "handsHelp": "It presses buttons, fills in fields and scrolls in the window in front, for what you ask. You are always asked: your yes holds for one request, {minutes} minutes at most. It stops when you move the mouse. It never writes in a password field, and stays out of password managers, terminals, the questions of your system and Bragnan itself.",
     "handsFirst": "Allow the screen first: it only uses what it sees.",
     "handsMac": "Not on macOS yet: macOS forgets this permission at each update of an app that is not signed.",
-    "handsWayland": "On trial on this system: it only presses and fills in what programs offer to screen readers. It can neither move the mouse nor type freely. Other windows may be over the band that says it works: the icon by the clock always stops it."
+    "handsWayland": "On trial on this system: it only presses and fills in what programs offer to screen readers. It can neither move the mouse nor type freely. Other windows may be over the band that says Bragnan is using your computer: the icon by the clock always stops it."
   },
   "ask": {
     "title": "{host} asks to do something on this computer",

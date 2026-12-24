@@ -5,7 +5,7 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use serde::Serialize;
-use tauri::{AppHandle, Manager as _, WebviewUrl, WebviewWindowBuilder};
+use tauri::{AppHandle, LogicalPosition, Manager as _, WebviewUrl, WebviewWindowBuilder};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt as _, Shortcut};
 
 use crate::desk::held;
@@ -24,6 +24,8 @@ pub struct Band(Mutex<Option<Uses>>);
 
 #[derive(Clone)]
 struct Uses {
+    /// The instance that uses them now.
+    id: String,
     host: String,
     last: Instant,
     /// Whether [`STOPS`] works: another program may have these keys, and on Wayland none may listen to them.
@@ -39,28 +41,40 @@ fn listens(app: &AppHandle) -> bool {
     !wayland && app.global_shortcut().register(STOPS).is_ok()
 }
 
-/// Something is about to be done for `host`.
-pub fn shows(app: &AppHandle, host: &str) -> tauri::Result<()> {
+/// Something is about to be done for an instance, on the screen that has this place.
+pub fn shows(app: &AppHandle, id: &str, host: &str, at: (i32, i32)) -> tauri::Result<()> {
     let there = {
         let mut uses = held(uses(app));
         if let Some(uses) = uses.as_mut() {
             uses.last = Instant::now();
+            id.clone_into(&mut uses.id);
             host.clone_into(&mut uses.host);
         }
         uses.is_some()
     };
     if there {
-        window::tell_page(app, BAND);
+        // Something else may have closed it, or it is on another screen than the one that is worked on.
+        match app.get_webview_window(BAND) {
+            Some(window) => {
+                if let Some(place) = place(app, at)? {
+                    window.set_position(place)?;
+                }
+                window.show()?;
+                window::tell_page(app, BAND);
+            }
+            None => build(app, at)?,
+        }
         return Ok(());
     }
     // Not under the lock: the main thread answers, and may want it.
     let keys = listens(app);
     *held(uses(app)) = Some(Uses {
+        id: id.to_owned(),
         host: host.to_owned(),
         last: Instant::now(),
         keys,
     });
-    if let Err(e) = build(app) {
+    if let Err(e) = build(app, at) {
         leaves(app);
         return Err(e);
     }
@@ -80,7 +94,26 @@ pub fn shows(app: &AppHandle, host: &str) -> tauri::Result<()> {
     Ok(())
 }
 
-fn build(app: &AppHandle) -> tauri::Result<()> {
+/// At the top of the screen that has this place, in its middle.
+fn place(app: &AppHandle, (x, y): (i32, i32)) -> tauri::Result<Option<LogicalPosition<f64>>> {
+    let screen = match app.monitor_from_point(x.into(), y.into())? {
+        None => app.primary_monitor()?,
+        there => there,
+    };
+    Ok(screen.map(|screen| {
+        let at = screen.position().to_logical::<f64>(screen.scale_factor());
+        let size = screen.size().to_logical::<f64>(screen.scale_factor());
+        LogicalPosition::new(at.x + (size.width - SIZE.0) / 2.0, at.y + 8.0)
+    }))
+}
+
+/// Whether the person can see it: nothing is done with their mouse otherwise.
+pub fn there(app: &AppHandle) -> bool {
+    app.get_webview_window(BAND)
+        .is_some_and(|w| w.is_visible().unwrap_or(false) && !w.is_minimized().unwrap_or(true))
+}
+
+fn build(app: &AppHandle, at: (i32, i32)) -> tauri::Result<()> {
     let (width, height) = SIZE;
     let mut builder = WebviewWindowBuilder::new(app, BAND, WebviewUrl::App("hands.html".into()))
         .title(TITLE)
@@ -94,12 +127,17 @@ fn build(app: &AppHandle) -> tauri::Result<()> {
         .focused(false)
         .focusable(false)
         .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny);
-    if let Some(screen) = app.primary_monitor()? {
-        let at = screen.position().to_logical::<f64>(screen.scale_factor());
-        let size = screen.size().to_logical::<f64>(screen.scale_factor());
-        builder = builder.position(at.x + (size.width - width) / 2.0, at.y + 8.0);
+    if let Some(at) = place(app, at)? {
+        builder = builder.position(at.x, at.y);
     }
     builder.build().map(drop)
+}
+
+/// What this instance did is over; another one may be using them.
+pub fn leaves_for(app: &AppHandle, id: &str) {
+    if held(uses(app)).as_ref().is_some_and(|u| u.id == id) {
+        leaves(app);
+    }
 }
 
 /// It is over, or the person took them back.

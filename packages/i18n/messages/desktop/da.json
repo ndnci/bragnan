@@ -148,6 +148,7 @@
       "run": "Start et program",
       "look": "Se på skærmen",
       "rights": "Sig, hvad der er tilladt",
+      "put_back": "Et andet program ændrede, hvad der er tilladt her: dit valg blev sat tilbage",
       "stop": "Du stoppede alt",
       "start": "Du lod Bragnan arbejde igen",
       "other": "En ordre",
@@ -164,7 +165,7 @@
     "handsHelp": "Den trykker på knapper, udfylder felter og ruller i vinduet foran dig, for hvad du beder om. Du bliver altid spurgt: dit ja gælder for én anmodning, {minutes} minutter højst. Den stopper, når du flytter musen. Den skriver aldrig i et adgangskodefelt og holder sig væk fra adgangskodeadministratorer, terminaler, systemets spørgsmål og Bragnan selv.",
     "handsFirst": "Tillad skærmen først: den bruger kun det, den ser.",
     "handsMac": "Ikke på macOS endnu: macOS glemmer denne tilladelse ved hver opdatering af en app, der ikke er signeret.",
-    "handsWayland": "Under afprøvning på dette system: den trykker kun og udfylder det, som programmer tilbyder skærmlæsere. Den kan hverken flytte musen eller skrive frit."
+    "handsWayland": "På prøve på dette system: det trykker og udfylder kun, hvad programmer tilbyder til skærmlæsere. Det kan hverken flytte musen eller skrive frit. Andre vinduer kan være over båndet, der siger, at Bragnan bruger din computer: ikonet ved uret stopper det altid."
   },
   "ask": {
     "title": "{host} beder om at gøre noget på denne computer",

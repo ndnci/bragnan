@@ -22,6 +22,9 @@ const PIECE: usize = 20;
 /// Between what the mouse does, for the window to follow.
 const FOLLOWS: Duration = Duration::from_millis(60);
 
+/// How far from where it was sent the pointer may be.
+const NEAR: u32 = 2;
+
 /// What an act is done on, once compared with what was seen.
 #[derive(Debug, Clone)]
 pub enum Target {
@@ -98,9 +101,24 @@ impl Last {
         Ok((self.area.x + back(x), self.area.y + back(y)))
     }
 
-    /// Whether the front window is still the one that was seen, and what is reached is not out of hand. `windows` are
-    /// those that show now, the front one first.
-    pub fn same(
+    /// Whether the front window is still the one that was seen, where it was, and what is reached is not out of hand.
+    /// `windows` are those that show now, from the highest to the lowest. Once something was done, its title may be
+    /// another ([`Self::again`]): it is what was done that changed it.
+    pub(super) fn same(
+        &self,
+        windows: &[Shown],
+        pointer: Option<(i32, i32)>,
+        at: Option<(i32, i32)>,
+    ) -> Result<(), Failed> {
+        self.again(windows, pointer, at)?;
+        let title = |w: &Shown| w.title.clone();
+        match front(windows).map(title) == self.front.as_ref().map(title) {
+            true => Ok(()),
+            false => Err(Failed::Changed),
+        }
+    }
+
+    fn again(
         &self,
         windows: &[Shown],
         pointer: Option<(i32, i32)>,
@@ -115,32 +133,45 @@ impl Last {
         let same = self
             .front
             .as_ref()
-            .is_some_and(|(app, title)| *app == front.app && *title == front.title);
+            .is_some_and(|seen| seen.id == front.id && seen.app == front.app && seen.area == front.area);
         if !same {
             return Err(Failed::Changed);
         }
         if self.pointer.is_some() && pointer.is_some() && self.pointer != pointer {
             return Err(Failed::Moved);
         }
-        let under = at.and_then(|at| windows.iter().find(|w| w.area.holds(at)));
-        if under.is_some_and(Shown::closed) {
-            return Err(Failed::Closed);
+        // Down to the window that would get it. A menu or a panel above it may be larger than what it shows.
+        for w in windows.iter().filter(|w| at.is_some_and(|at| w.area.holds(at))) {
+            if w.closed() {
+                return Err(Failed::Closed);
+            }
+            if !w.loose {
+                break;
+            }
         }
         Ok(())
     }
 }
 
-/// What is typed goes to what has the focus: never a password, never a terminal inside another window.
-pub fn typed_in(things: &[Thing]) -> Result<(), Failed> {
-    for thing in things.iter().filter(|t| t.focused) {
-        if thing.secret {
-            return Err(Failed::Password);
-        }
-        if thing.kind.to_lowercase().contains("terminal") {
-            return Err(Failed::Closed);
-        }
+/// What is typed goes to what has the focus: never a password, never a terminal inside another window, and nowhere
+/// when nobody says where. Keys that only move or give an order may still be pressed then.
+pub fn typed_in(focused: Option<&Thing>, writes: bool) -> Result<(), Failed> {
+    match focused {
+        None if writes => Err(Failed::Unsure),
+        None => Ok(()),
+        Some(thing) if thing.secret => Err(Failed::Password),
+        Some(thing) if thing.kind.to_lowercase().contains("term") => Err(Failed::Closed),
+        Some(_) => Ok(()),
     }
-    Ok(())
+}
+
+/// Whether these keys write something: a letter alone, or what was copied.
+pub fn writes(keys: &Keys) -> bool {
+    match keys.key {
+        Key::Char(c) => (!keys.ctrl && !keys.alt) || (keys.ctrl && c.eq_ignore_ascii_case(&'v')),
+        Key::Named(Named::Space | Named::Backspace | Named::Delete) => true,
+        Key::Named(Named::Enter | Named::Tab) | Key::Named(_) | Key::Function(_) => false,
+    }
 }
 
 /// Dropped with the order that is stopped: what is being written ends there.
@@ -162,6 +193,10 @@ pub async fn act(last: Last, act: &Act) -> Result<(), Failed> {
 pub struct Hands {
     enigo: Enigo,
     stopped: Arc<AtomicBool>,
+    eyes: system::Eyes,
+    last: Last,
+    /// Something was done already.
+    begun: bool,
 }
 
 fn failed(e: impl std::fmt::Display) -> Failed {
@@ -169,26 +204,64 @@ fn failed(e: impl std::fmt::Display) -> Failed {
 }
 
 impl Hands {
-    pub fn new(stopped: Arc<AtomicBool>) -> Result<Self, Failed> {
+    pub fn new(last: Last, eyes: system::Eyes, stopped: Arc<AtomicBool>) -> Result<Self, Failed> {
         let enigo = Enigo::new(&Settings::default()).map_err(failed)?;
-        Ok(Self { enigo, stopped })
+        Ok(Self {
+            enigo,
+            stopped,
+            eyes,
+            last,
+            begun: false,
+        })
     }
 
-    fn go(&self) -> Result<(), Failed> {
-        match self.stopped.load(Ordering::SeqCst) {
-            true => Err(Failed::Stopped),
+    /// Asked before each thing that is done, and not once for all: a person who takes the mouse, or a window that comes
+    /// in front, ends it there.
+    pub fn go(&mut self, at: Option<(i32, i32)>) -> Result<(), Failed> {
+        if self.stopped.load(Ordering::SeqCst) {
+            return Err(Failed::Stopped);
+        }
+        let there = self.eyes.windows(at.is_some())?;
+        let pointer = self.eyes.pointer();
+        match self.begun {
+            true => self.last.again(&there, pointer, at)?,
+            false => self.last.same(&there, pointer, at)?,
+        }
+        // Read again: a stop may have come while the windows were asked.
+        if self.stopped.load(Ordering::SeqCst) {
+            return Err(Failed::Stopped);
+        }
+        self.begun = true;
+        Ok(())
+    }
+
+    /// The person did not move the mouse while it was done.
+    pub fn ends(&self) -> Result<(), Failed> {
+        let now = self.eyes.pointer();
+        match self.last.pointer.is_some() && now.is_some() && now != self.last.pointer {
+            true => Err(Failed::Moved),
             false => Ok(()),
         }
     }
 
-    pub fn pointer(&self) -> Option<(i32, i32)> {
-        self.enigo.location().ok()
-    }
-
-    pub fn click(&mut self, (x, y): (i32, i32), double: bool, right: bool) -> Result<(), Failed> {
-        self.go()?;
+    /// Moves the pointer there, where it is expected from now on.
+    fn point(&mut self, (x, y): (i32, i32)) -> Result<(), Failed> {
+        self.go(Some((x, y)))?;
         self.enigo.move_mouse(x, y, Coordinate::Abs).map_err(failed)?;
         std::thread::sleep(FOLLOWS);
+        // Windows counts places in its own way, and may be a point or two away: further, it is the person.
+        let now = self.eyes.pointer();
+        let near = |(a, b): (i32, i32)| a.abs_diff(x) <= NEAR && b.abs_diff(y) <= NEAR;
+        if !now.is_none_or(near) {
+            return Err(Failed::Moved);
+        }
+        self.last.pointer = now.or(Some((x, y)));
+        // What is under it may have come with it.
+        self.go(Some((x, y)))
+    }
+
+    pub fn click(&mut self, at: (i32, i32), double: bool, right: bool) -> Result<(), Failed> {
+        self.point(at)?;
         let button = if right { Button::Right } else { Button::Left };
         for _ in 0..if double { 2 } else { 1 } {
             self.enigo.button(button, Direction::Click).map_err(failed)?;
@@ -196,39 +269,35 @@ impl Hands {
         Ok(())
     }
 
-    pub fn wheel(&mut self, (x, y): (i32, i32), turns: i32) -> Result<(), Failed> {
-        self.go()?;
-        self.enigo.move_mouse(x, y, Coordinate::Abs).map_err(failed)?;
-        std::thread::sleep(FOLLOWS);
+    pub fn wheel(&mut self, at: (i32, i32), turns: i32) -> Result<(), Failed> {
+        self.point(at)?;
         self.enigo.scroll(turns, Axis::Vertical).map_err(failed)
     }
 
-    pub fn write(&mut self, text: &str) -> Result<(), Failed> {
-        let mut piece = String::new();
-        for c in text.chars() {
-            let key = match c {
-                '\n' => Some(enigo::Key::Return),
-                '\t' => Some(enigo::Key::Tab),
-                _ => None,
-            };
-            if key.is_none() {
-                piece.push(c);
-            }
-            if key.is_some() || piece.chars().count() >= PIECE {
-                self.go()?;
-                self.enigo.text(&piece).map_err(failed)?;
-                piece.clear();
-            }
-            if let Some(key) = key {
-                self.enigo.key(key, Direction::Click).map_err(failed)?;
-            }
+    /// One line, without its end: what comes after an Enter is another place, which is looked at first.
+    pub fn write(&mut self, line: &str) -> Result<(), Failed> {
+        let mut left = line;
+        while !left.is_empty() {
+            let end = left.char_indices().nth(PIECE).map_or(left.len(), |(at, _)| at);
+            let (piece, rest) = left.split_at(end);
+            self.go(None)?;
+            self.enigo.text(piece).map_err(failed)?;
+            left = rest;
         }
-        self.go()?;
-        self.enigo.text(&piece).map_err(failed)
+        Ok(())
+    }
+
+    pub fn enter(&mut self) -> Result<(), Failed> {
+        self.go(None)?;
+        self.enigo
+            .key(enigo::Key::Return, Direction::Click)
+            .map_err(failed)?;
+        std::thread::sleep(FOLLOWS);
+        Ok(())
     }
 
     pub fn keys(&mut self, keys: &Keys) -> Result<(), Failed> {
-        self.go()?;
+        self.go(None)?;
         let held = [
             (keys.ctrl, enigo::Key::Control),
             (keys.alt, enigo::Key::Alt),
@@ -247,21 +316,18 @@ impl Hands {
         pressed.map_err(failed)
     }
 
-    /// In the place of what the field holds, which has the focus.
-    pub fn replace(&mut self, text: &str) -> Result<(), Failed> {
+    /// Takes away what the field holds, which has the focus.
+    pub fn empty(&mut self) -> Result<(), Failed> {
         self.keys(&Keys {
             ctrl: true,
             alt: false,
             shift: false,
             key: Key::Char('a'),
         })?;
-        if text.is_empty() {
-            return self
-                .enigo
-                .key(enigo::Key::Delete, Direction::Click)
-                .map_err(failed);
-        }
-        self.write(text)
+        self.go(None)?;
+        self.enigo
+            .key(enigo::Key::Delete, Direction::Click)
+            .map_err(failed)
     }
 }
 
@@ -323,6 +389,7 @@ mod tests {
                 width: 500,
                 height: 500,
             },
+            ..Shown::default()
         }
     }
 
@@ -336,7 +403,7 @@ mod tests {
         };
         Last {
             at: Instant::now(),
-            front: Some(("editor".into(), "a.txt".into())),
+            front: Some(window("editor", "a.txt", 0)),
             area: Area {
                 x: 1000,
                 y: 0,
@@ -399,11 +466,7 @@ mod tests {
         let mut last = last();
         let here = Some((5, 5));
         let there = [window("editor", "a.txt", 0), window("KeePassXC", "Vault", 400)];
-        assert_eq!(
-            last.same(&there, here, Some((450, 10))),
-            Ok(()),
-            "the front one is above"
-        );
+        assert_eq!(last.same(&there, here, Some((450, 10))), Ok(()), "it is above");
         assert_eq!(last.same(&there, here, Some((600, 10))), Err(Failed::Closed));
         assert_eq!(last.same(&there, Some((6, 5)), None), Err(Failed::Moved));
         last.answered();
@@ -428,18 +491,68 @@ mod tests {
     }
 
     #[test]
+    fn what_is_above_the_window_counts() {
+        let last = last();
+        let here = Some((5, 5));
+        // Kept above by its person, while they work in the one below.
+        let mut works = window("editor", "a.txt", 0);
+        works.active = true;
+        let mut last_ = last.clone();
+        last_.front = Some(works.clone());
+        let there = [window("KeePassXC", "Vault", 400), works.clone()];
+        assert_eq!(last_.same(&there, here, Some((450, 10))), Err(Failed::Closed));
+        assert_eq!(last_.same(&there, here, Some((10, 10))), Ok(()));
+        // A menu that says nothing does not hide what is under it.
+        let mut menu = window("", "", 300);
+        menu.loose = true;
+        let there = [menu, window("KeePassXC", "Vault", 400), works];
+        assert_eq!(last_.same(&there, here, Some((450, 10))), Err(Failed::Closed));
+    }
+
+    #[test]
+    fn a_window_that_moved_or_another_of_the_same_name_is_not_the_same() {
+        let last = last();
+        let here = Some((5, 5));
+        assert_eq!(
+            last.same(&[window("editor", "a.txt", 1)], here, None),
+            Err(Failed::Changed)
+        );
+        let mut other = window("editor", "a.txt", 0);
+        other.id = 7;
+        assert_eq!(last.same(&[other], here, None), Err(Failed::Changed));
+        // Its title says that it was written in.
+        let written = [window("editor", "a.txt •", 0)];
+        assert_eq!(last.same(&written, here, None), Err(Failed::Changed));
+        assert_eq!(last.again(&written, here, None), Ok(()));
+    }
+
+    #[test]
     fn nothing_is_typed_where_a_password_goes() {
-        let focused = |kind: &str, secret| Thing {
+        let field = |kind: &str, secret| Thing {
             kind: kind.into(),
             secret,
-            focused: true,
             ..Thing::default()
         };
-        assert_eq!(typed_in(&[focused("password text", true)]), Err(Failed::Password));
-        assert_eq!(typed_in(&[focused("terminal", false)]), Err(Failed::Closed));
-        assert_eq!(typed_in(&[focused("text", false)]), Ok(()));
-        let mut elsewhere = focused("password text", true);
-        elsewhere.focused = false;
-        assert_eq!(typed_in(&[elsewhere]), Ok(()));
+        let secret = field("password text", true);
+        for writes in [true, false] {
+            assert_eq!(typed_in(Some(&secret), writes), Err(Failed::Password));
+            assert_eq!(
+                typed_in(Some(&field("terminal", false)), writes),
+                Err(Failed::Closed)
+            );
+            assert_eq!(typed_in(Some(&field("text", false)), writes), Ok(()));
+        }
+        // A program that does not say where the cursor is.
+        assert_eq!(typed_in(None, true), Err(Failed::Unsure));
+        assert_eq!(typed_in(None, false), Ok(()));
+        for (keys, does) in [
+            ("backspace", true),
+            ("ctrl+v", true),
+            ("ctrl+s", false),
+            ("tab", false),
+            ("f5", false),
+        ] {
+            assert_eq!(writes(&Keys::read(keys).unwrap()), does, "{keys}");
+        }
     }
 }

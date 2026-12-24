@@ -154,8 +154,11 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
             make("small", {}, t("work.screenHelp", { minutes: String(look.screen_minutes) })),
             look.screen_note !== null && make("p", { class: "careful" }, t(`work.${look.screen_note}`)),
             look.screen_note !== "screenMac" &&
-              choice(t("work.screen"), look.screen ?? "off", [["off", t("work.asks.off")], ...asks], (ask) =>
-                void run("work_screen", { id, ask: ask === "off" ? null : ask }),
+              choice(
+                t("work.screen"),
+                look.screen ?? "off",
+                [["off", t("work.asks.off")], ...asks],
+                (ask) => void run("work_screen", { id, ask: ask === "off" ? null : ask }),
               ),
           ),
           make(

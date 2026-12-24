@@ -162,7 +162,8 @@ impl Act {
         match self {
             Self::Press { name, .. } | Self::Click { name, .. } | Self::Fill { name, .. } => name,
             Self::Keys { keys } => keys,
-            Self::Scroll { turns, .. } => (if *turns > 0 { "↓" } else { "↑" }),
+            Self::Scroll { turns, .. } if *turns > 0 => "↓",
+            Self::Scroll { .. } => "↑",
             Self::Type { .. } => "",
         }
     }

@@ -76,6 +76,8 @@ pub struct Works {
     /// A program that runs whatever it is given: the person is told before it is allowed.
     doubt: Mutex<Option<(String, PathBuf)>>,
     waiting: Mutex<Vec<Waiting>>,
+    /// There is one mouse and one keyboard, for every instance.
+    hands: tokio::sync::Mutex<()>,
     asked: AtomicU64,
     /// What is being done now, by instance.
     now: Mutex<HashMap<String, String>>,
@@ -198,13 +200,25 @@ impl Person for Here {
     }
 
     async fn act(&self, request: Uuid, act: &Act) -> Result<Screen, Failed> {
+        let works = works(&self.app);
+        let _one = works.hands.lock().await;
+        // A question is there for the person: nothing moves or types while they read it.
+        if !held(&works.waiting).is_empty() {
+            return Err(Failed::Changed);
+        }
         let last = held(&self.last)
             .clone()
             .filter(|(of, _)| *of == request)
             .ok_or(Failed::Changed)?
             .1;
-        band::shows(&self.app, &self.host).map_err(|e| Failed::System { said: e.to_string() })?;
+        band::shows(&self.app, &self.id, &self.host, last.place())
+            .map_err(|e| Failed::System { said: e.to_string() })?;
         tokio::time::sleep(LEAVES).await;
+        if !band::there(&self.app) {
+            return Err(Failed::System {
+                said: "the band that says it could not be shown".into(),
+            });
+        }
         screen::act(last, act).await?;
         tokio::time::sleep(SETTLES).await;
         // It was done, whatever can be seen of it.
@@ -219,7 +233,7 @@ impl Person for Here {
                     last.answered();
                 }
             }
-            None => band::leaves(&self.app),
+            None => band::leaves_for(&self.app, &self.id),
         }
     }
 }

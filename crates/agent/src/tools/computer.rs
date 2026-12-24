@@ -652,7 +652,7 @@ impl Orders {
     async fn told(
         &self,
         ctx: &ToolCtx,
-        computer: &Computer,
+        order: Uuid,
         args: &Value,
         outcome: Outcome,
     ) -> Result<ToolOutput, ToolError> {
@@ -685,7 +685,7 @@ impl Orders {
             Done::Output(output) => said(&output),
             Done::Screen(screen) => {
                 let mut tx = ctx.db.scoped(ctx.scope).await?;
-                let named = sights::keep(&mut tx, ctx.scope, ctx.run_id, computer.id, &screen).await?;
+                let named = sights::line(&mut tx, ctx.run_id, order).await?;
                 tx.commit().await.map_err(db_err)?;
                 seen(named, &screen, self.def.name == COMPUTER_ACT)
             }
@@ -852,10 +852,17 @@ fn seen(named: Option<String>, screen: &Screen, done: bool) -> String {
         told.push_str("In the front window:\n");
     }
     for item in screen.items.iter().take(THINGS) {
+        // On some systems a page chooses this word: nothing in it can look like the end of what is told.
+        let kind: String = item
+            .kind
+            .chars()
+            .filter(|c| c.is_alphanumeric() || *c == ' ')
+            .take(40)
+            .collect();
         told.push_str(&format!(
             "[{}] {} {:?}",
             item.number,
-            short(&item.kind),
+            kind.trim(),
             short(&item.name)
         ));
         if let Some(holds) = &item.holds {
@@ -957,7 +964,7 @@ async fn order(
     computer: &Computer,
     what: &What,
     approved: bool,
-) -> Result<Outcome, ToolError> {
+) -> Result<(Uuid, Outcome), ToolError> {
     let origin = Origin {
         run: ctx.run_id,
         approved,
@@ -978,7 +985,7 @@ async fn order(
         Err(_) => computers::NO_ANSWER,
     };
     given.close(word).await?;
-    ended
+    Ok((id, ended?))
 }
 
 /// Looks for the answer, less and less often: it ends with [`WHOLE`].
@@ -1123,8 +1130,8 @@ impl Tool for Orders {
                 *content = self.content(&ctx, file_id(&args)?, then).await?;
             }
             let approved = asked.is_some();
-            let outcome = order(&ctx, &computer, &what, approved).await?;
-            self.told(&ctx, &computer, &args, outcome).await
+            let (id, outcome) = order(&ctx, &computer, &what, approved).await?;
+            self.told(&ctx, id, &args, outcome).await
         })
     }
 }

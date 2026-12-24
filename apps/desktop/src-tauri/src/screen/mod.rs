@@ -69,7 +69,8 @@ pub const BAND: &str = "Bragnan ✋";
 )]
 pub struct Last {
     at: Instant,
-    front: Option<(String, String)>,
+    #[cfg(any(target_os = "linux", windows))]
+    front: Option<Shown>,
     area: Area,
     /// Pixels of the picture for one of the screen.
     scale: f64,
@@ -81,6 +82,11 @@ pub struct Last {
 }
 
 impl Last {
+    /// A point of the screen that was seen.
+    pub fn place(&self) -> (i32, i32) {
+        self.area.middle()
+    }
+
     /// The person has just answered a question here: the pointer is not where it was.
     pub fn answered(&mut self) {
         self.pointer = None;
@@ -91,7 +97,7 @@ impl Last {
     not(any(target_os = "linux", windows)),
     expect(dead_code, reason = "nothing is seen there")
 )]
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 struct Area {
     x: i32,
     y: i32,
@@ -118,9 +124,17 @@ impl Area {
 
 /// A window as its system tells it.
 #[cfg(any(target_os = "linux", windows))]
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 struct Shown {
+    /// What the system calls it; nothing where it does not say.
+    id: u64,
+    /// The one the person works in, whatever is above it.
+    active: bool,
+    /// A menu or a panel, which the system does not count among the windows.
+    loose: bool,
     app: String,
+    /// The file of its program, where the name of the program says something else.
+    file: String,
     title: String,
     area: Area,
 }
@@ -132,20 +146,26 @@ impl Shown {
     }
 
     fn secret(&self) -> bool {
-        keeps_passwords(&self.app) || keeps_passwords(&self.title)
+        [&self.app, &self.file, &self.title]
+            .into_iter()
+            .any(|n| keeps_passwords(n))
     }
 
     /// Nothing is pressed or written there: what keeps passwords, what runs commands, what the system asks its person,
     /// and Bragnan itself, in its app or in a browser, where approvals are given.
     fn closed(&self) -> bool {
-        self.secret() || out_of_hand(&self.app) || plain(&self.title).contains("bragnan")
+        self.secret()
+            || out_of_hand(&self.app)
+            || out_of_hand(&self.file)
+            || plain(&self.title).contains("bragnan")
     }
 }
 
-/// The window in front: the first, without the band.
+/// The window the person works in, whatever is above it; the highest one when the system does not say. Never the band.
 #[cfg(any(target_os = "linux", windows))]
 fn front(windows: &[Shown]) -> Option<&Shown> {
-    windows.iter().find(|w| !w.band())
+    let mut all = windows.iter().filter(|w| !w.band() && !w.loose);
+    all.clone().find(|w| w.active).or_else(|| all.next())
 }
 
 /// Something in the front window, where it is on the screen.
@@ -158,8 +178,6 @@ struct Thing {
     middle: Option<(i32, i32)>,
     /// A field for a password.
     secret: bool,
-    /// What is typed goes there.
-    focused: bool,
     /// How its program is asked for it again.
     #[cfg(target_os = "linux")]
     reach: Option<linux::At>,
@@ -171,9 +189,10 @@ struct Seen {
     picture: RgbImage,
     /// Where the picture is on the whole screen.
     area: Area,
-    /// Those that show, the front one first.
+    /// Those that show, from the highest to the lowest.
     windows: Vec<Shown>,
-    /// Areas to cover besides: a window may have moved while the picture was taken.
+    /// Areas to cover besides: a window may have moved while the picture was taken, and some that are not told among
+    /// the windows, as a menu or a panel, may belong to a program that keeps passwords.
     also: Vec<Shown>,
     things: Vec<Thing>,
     more: bool,
@@ -186,8 +205,10 @@ impl Seen {
         let mut covered: Vec<String> = Vec::new();
         for w in self.windows.iter().chain(&self.also).filter(|w| w.secret()) {
             cover(&mut self.picture, self.area, w.area);
-            let name = cut(&w.app);
-            if !covered.contains(&name) {
+            let name = cut(if w.app.is_empty() { &w.title } else { &w.app });
+            // Known by its name first, then by its file for a menu or a panel of it.
+            let known = |c: &String| plain(c).contains(&plain(&name)) || plain(&name).contains(&plain(c));
+            if !covered.iter().any(known) {
                 covered.push(name);
             }
         }
@@ -204,7 +225,7 @@ impl Seen {
         things.truncate(THINGS);
         let last = Last {
             at: Instant::now(),
-            front: front(&self.windows).map(|w| (w.app.clone(), w.title.clone())),
+            front: front(&self.windows).cloned(),
             area: self.area,
             scale,
             size: (width, height),
@@ -218,13 +239,14 @@ impl Seen {
                 (scaled(x - origin.x), scaled(y - origin.y))
             })
         };
+        let first = front(&self.windows);
         let screen = Screen {
             picture: base64::Engine::encode(&base64::engine::general_purpose::STANDARD, jpeg),
             width,
             height,
-            windows: self
-                .windows
-                .iter()
+            windows: first
+                .into_iter()
+                .chain(self.windows.iter().filter(|w| Some(*w) != first))
                 .filter(|w| !w.secret() && !w.band())
                 .take(WINDOWS)
                 .map(|w| Window {
@@ -284,7 +306,8 @@ fn smaller(picture: RgbImage) -> (RgbImage, f64) {
     (small, scale)
 }
 
-/// Words that name a program that keeps passwords or the codes that go with them, wherever they are.
+/// Words that name a program that keeps passwords or the codes that go with them, or the page of a browser that
+/// does, wherever they are.
 // cspell:disable
 const KEEPERS: &[&str] = &[
     "1password",
@@ -312,6 +335,72 @@ const KEEPERS: &[&str] = &[
     "myki",
     "gopass",
     "qtpass",
+    "passwordsafe",
+    "pwsafe",
+    "zohovault",
+    "protonauthenticator",
+    "enteauth",
+    // What Linux keeps of a longer name.
+    "gnomeauthentic",
+    // The page of Chrome and of its relatives, in the languages of Bragnan.
+    "passwordmanager",
+    "gestionnairedemotsdepasse",
+    "gestordecontrasenas",
+    "administradordecontrasenas",
+    "gestoredellepassword",
+    "passwortmanager",
+    "wachtwoordmanager",
+    "wachtwoordbeheer",
+    "gestordepalavraspasse",
+    "gestordesenhas",
+    "gerenciadordesenhas",
+    "losenordshanterar",
+    "adgangskodeadministration",
+    "passordbehandling",
+    "passordadministrering",
+    "salasanojenhallinta",
+    "密码管理",
+    "パスワードマネージャ",
+    "비밀번호관리",
+    "مديركلماتالمرور",
+    "पासवरडमैनेजर",
+    "parolmeneceri",
+    "գաղտնաբառերիկառավարիչ",
+    "პაროლებისმმართველი",
+    "sifreyoneticisi",
+    "менеджерпаролей",
+    "менеджерпаролів",
+    "диспетчерпаролів",
+];
+
+/// How a browser names its own list of passwords, which begins the title of its window: Firefox adds its name after.
+const LISTS: &[&str] = &[
+    "passwords",
+    "savedpasswords",
+    "aboutlogins",
+    "motsdepasse",
+    "contrasenas",
+    "password",
+    "passworter",
+    "wachtwoorden",
+    "palavraspasse",
+    "senhas",
+    "losenord",
+    "adgangskoder",
+    "passord",
+    "salasanat",
+    "密码",
+    "パスワード",
+    "비밀번호",
+    "كلماتالمرور",
+    "पासवरड",
+    "parollar",
+    "գաղտնաբառեր",
+    "პაროლები",
+    "parolalar",
+    "sifreler",
+    "пароли",
+    "паролі",
 ];
 // cspell:enable
 
@@ -320,9 +409,32 @@ const KEEPERS: &[&str] = &[
 fn keeps_passwords(name: &str) -> bool {
     let plain = plain(name);
     KEEPERS.iter().any(|k| plain.contains(k))
-        || plain == "secrets"
-        || plain == "passwords"
-        || plain == "keeper"
+        || ["secrets", "passwords", "keeper", "authenticator"].contains(&plain.as_str())
+        // “Passwords — Mozilla Firefox”: alone before the name of the browser.
+        || name
+            .split(['-', '—', '–'])
+            .next()
+            .is_some_and(|first| LISTS.contains(&self::plain(first).as_str()))
+}
+
+/// The letters and digits of a name, without case nor accents.
+fn plain(name: &str) -> String {
+    name.chars()
+        .flat_map(char::to_lowercase)
+        .filter(|c| c.is_alphanumeric())
+        .map(|c| match c {
+            // cspell:disable-next-line
+            'á' | 'à' | 'â' | 'ä' | 'å' | 'ã' => 'a',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'í' | 'ì' | 'î' | 'ï' | 'ı' => 'i',
+            'ó' | 'ò' | 'ô' | 'ö' | 'õ' => 'o',
+            'ú' | 'ù' | 'û' | 'ü' => 'u',
+            'ç' => 'c',
+            'ñ' => 'n',
+            'ş' => 's',
+            other => other,
+        })
+        .collect()
 }
 
 #[cfg(any(target_os = "linux", windows))]
@@ -334,14 +446,6 @@ fn same_name(seen: &str, said: &str) -> bool {
         return cut(seen).trim() == said.trim();
     }
     seen_ == said_ || (said_.chars().count() >= 100 && seen_.starts_with(&said_))
-}
-
-#[cfg(any(target_os = "linux", windows))]
-fn plain(name: &str) -> String {
-    name.chars()
-        .filter(|c| c.is_alphanumeric())
-        .flat_map(char::to_lowercase)
-        .collect()
 }
 
 /// Programs that run what is typed in them, or that ask in the name of the system: for a command, a program is
@@ -369,13 +473,37 @@ const OUT_OF_HAND: &[&str] = &[
     "askpass",
     "gcrprompter",
     "credentialuibroker",
+    "xdgdesktopportal",
+    "kwalletd",
+    "kdesu",
+    "mintty",
+    "coolretroterm",
+    "terminology",
+    "gnomeconsole",
+    // What starts programs: a panel, a menu, a box where a command is typed.
+    "plasmashell",
+    "krunner",
+    "gnomeshell",
+    "cinnamon",
+    "xfce4panel",
+    "xfce4appfinder",
+    "matepanel",
+    "lxqtpanel",
+    "lxqtrunner",
+    "ulauncher",
+    "albert",
+    "searchhost",
+    "searchapp",
+    "startmenuexperiencehost",
+    "shellexperiencehost",
+    "powertoys",
     "bragnan",
 ];
 // cspell:enable
 /// Names too short to be looked for inside others.
 #[cfg(any(target_os = "linux", windows))]
 const OUT_OF_HAND_WHOLE: &[&str] = &[
-    "foot", "kitty", "warp", "hyper", "cmd", "pwsh", "kgx", "st", "consent",
+    "foot", "kitty", "warp", "hyper", "cmd", "pwsh", "kgx", "st", "consent", "tilda", "rofi", "wofi", "dmenu",
 ];
 
 #[cfg(any(target_os = "linux", windows))]
@@ -405,6 +533,7 @@ mod tests {
                 width: 100,
                 height: 100,
             },
+            ..Shown::default()
         }
     }
 
@@ -423,8 +552,8 @@ mod tests {
                 Thing {
                     kind: "button".into(),
                     name: "Save".into(),
-                    holds: None,
                     middle: Some((1200, 100)),
+                    ..Thing::default()
                 },
                 Thing {
                     name: "elsewhere".into(),
@@ -492,6 +621,8 @@ mod tests {
             ("foot", "~"),
             ("WindowsTerminal.exe", "Windows PowerShell"),
             ("cmd.exe", ""),
+            ("krunner", ""),
+            ("org.gnome.Console", "~"),
             ("polkit-gnome-authentication-agent-1", "Authenticate"),
             ("bragnan-desktop Bragnan-desktop", "This computer"),
             ("firefox", "Bragnan — Mozilla Firefox"),
@@ -509,6 +640,23 @@ mod tests {
     }
 
     #[test]
+    fn a_program_is_known_by_its_file_when_its_name_says_something_else() {
+        let mut w = window("Vault", "Bank", 1000, 0);
+        w.file = "KeePass".into();
+        let (given, _) = seen(vec![w]).given().unwrap();
+        assert!(pixel(&given, 25, 25) < 60 && given.windows.is_empty());
+    }
+
+    #[test]
+    fn a_command_line_is_known_by_its_file() {
+        // What Windows calls it, in the language of the system.
+        let mut w = window("Interpréteur de commandes Windows", "ada", 0, 0);
+        assert!(!w.closed());
+        w.file = "cmd.exe".into();
+        assert!(w.closed());
+    }
+
+    #[test]
     fn a_program_that_keeps_passwords_is_known_by_its_name() {
         // cspell:ignore keepassxc belmoussaoui
         for name in [
@@ -519,10 +667,32 @@ mod tests {
             "org.gnome.World.Secrets",
             "Passwords",
             "com.belmoussaoui.gnome-authenticator",
+            "gnome-authentic",
+            "authenticator",
+            "Keeper Password Manager",
+            "Password Safe",
+            "Proton Authenticator",
+            "Google Password Manager - Google Chrome",
+            "Gestionnaire de mots de passe de Google - Google Chrome",
+            "Passwords — Mozilla Firefox",
+            "Mots de passe — Mozilla Firefox",
+            "Contraseñas — Mozilla Firefox",
+            "Parolalar — Mozilla Firefox",
         ] {
             assert!(keeps_passwords(name), "{name}");
         }
-        for name in ["firefox", "Bookkeeper 3", "Compass", "secrets of the sea.pdf", ""] {
+        for word in KEEPERS.iter().chain(LISTS) {
+            assert_eq!(plain(word), *word, "never found as it is written");
+        }
+        for name in [
+            "firefox",
+            "Bookkeeper 3",
+            "Compass",
+            "secrets of the sea.pdf",
+            "How to change a password - Google Chrome",
+            "Passwords of the ancients.pdf",
+            "",
+        ] {
             assert!(!keeps_passwords(name), "{name}");
         }
     }

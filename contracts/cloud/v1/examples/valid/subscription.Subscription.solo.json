@@ -1,0 +1,53 @@
+{
+  "plan": "Solo",
+  "price": {
+    "cents": 2900,
+    "currency": "EUR",
+    "interval": "month"
+  },
+  "status": "active",
+  "renews_at": "2027-01-12T09:30:00Z",
+  "ends_at": null,
+  "changing_to": null,
+  "limits": {
+    "people": 2,
+    "disk_gb": 40
+  },
+  "own_server": true,
+  "credit": {
+    "cents": 412,
+    "currency": "EUR"
+  },
+  "upgrades": [
+    {
+      "plan": "Pro",
+      "price": {
+        "cents": 5900,
+        "currency": "EUR",
+        "interval": "month"
+      },
+      "limits": {
+        "people": 6,
+        "disk_gb": 75
+      },
+      "url": "https://hosting.example.com/account/instances/7/upgrade?plan=pro"
+    },
+    {
+      "plan": "Team",
+      "price": {
+        "cents": 11900,
+        "currency": "EUR",
+        "interval": "month"
+      },
+      "limits": {
+        "people": 26,
+        "disk_gb": 200
+      },
+      "url": "https://hosting.example.com/account/instances/7/upgrade?plan=team"
+    }
+  ],
+  "links": {
+    "credit": "https://hosting.example.com/account/ai",
+    "payments": "https://hosting.example.com/account/billing"
+  }
+}
