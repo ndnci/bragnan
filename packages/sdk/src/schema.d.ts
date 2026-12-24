@@ -7204,6 +7204,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/computer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What the assistant saw last of the person's screen, while it works on this request. Nothing of it is kept once
+         *     the request ended.
+         */
+        get: operations["getRunSight"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/conclude": {
         parameters: {
             query?: never;
@@ -11895,7 +11915,7 @@ export interface components {
             created_at: string;
             /** Format: uuid */
             id: string;
-            /** @description What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete` or `run`. */
+            /** @description What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run` or `look`. */
             kind: string;
             /**
              * @description `done`, `failed`, `not_allowed`, `unapproved`, `declined`, `paused`, `stopped`, `no_answer`, `invalid`,
@@ -11917,6 +11937,22 @@ export interface components {
         ComputerRights: {
             folders: components["schemas"]["ComputerFolder"][];
             programs: components["schemas"]["ComputerProgram"][];
+            screen?: components["schemas"]["ComputerAsk"] | null;
+        };
+        /** @description The last picture of a screen that a request looked at. */
+        ComputerSight: {
+            /** @description The name of the computer. */
+            computer?: string | null;
+            /** Format: int32 */
+            height: number;
+            /** Format: uuid */
+            id: string;
+            /** @description A JPEG, in Base64. */
+            picture: string;
+            /** Format: date-time */
+            seen_at: string;
+            /** Format: int32 */
+            width: number;
         };
         ComputerTold: {
             paused: boolean;
@@ -37232,6 +37268,45 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getRunSight: {
+        parameters: {
+            query?: {
+                /** @description The picture the caller has: nothing is sent when it is still the last. */
+                after?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComputerSight"];
+                };
+            };
+            /** @description The caller has the last one */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

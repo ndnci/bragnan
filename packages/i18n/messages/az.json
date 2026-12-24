@@ -1727,7 +1727,8 @@
         "files_to_delete": "Zibil qutusuna atılacaq fayllar",
         "program_to_run": "İşə salınacaq proqram",
         "arguments": "Arqumentlər",
-        "starts_in": "Başlanğıc qovluğu"
+        "starts_in": "Başlanğıc qovluğu",
+        "for_minutes": "Bu sorğu üçün, ən çoxu dəqiqə ilə"
       },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
@@ -1826,6 +1827,7 @@
     },
     "live": {
       "open": "Brauzeri izlə",
+      "screen": "Ekranımdan gördüklərini görün",
       "pictures": "{count, plural, one {Brauzerin şəklinə bax} other {Brauzerin # şəklinə bax}}"
     },
     "stopping": "Dayandırıram…",
@@ -4512,12 +4514,13 @@
   },
   "computers": {
     "title": "Kompüterlərim",
-    "intro": "Köməkçinizin öz kompüterinizdə işləməsinə icazə verin: faylları açsın, çeşidləsin, proqramları işə salsın. Siz onun kompüterdə nə edə biləcəyini seçirsiniz və heç kim bunu buradan dəyişə bilməz.",
+    "intro": "Köməkçinizin öz kompüterinizdə işləməsinə icazə verin: faylları açmaq, onları çeşidləmək, proqramları işə salmaq, sizə kömək etmək üçün ekranınızı görmək. Siz onun kompüterdə nə edə biləcəyini seçirsiniz və heç kim bunu buradan dəyişə bilməz.",
     "none": "Heç bir kompüter qoşulmayıb.",
     "unnamed": "Adsız kompüter",
     "connect": "Kompüteri qoşun",
     "nothingAllowed": "Hələ heç nəyə icazə verilməyib",
     "allows": "{folders, plural, =0 {Heç bir qovluq} one {# qovluq} other {# qovluq}}, {programs, plural, =0 {heç bir proqram} one {# proqram} other {# proqram}}",
+    "allowsScreen": "Ekranı görə bilər",
     "limit": "Bu Bragnanı ələ keçirən şəxs, sizin icazə verdiyiniz işləri soruşulmadan edə bilər, ancaq ondan artığını yox. Yalnız ehtiyacınız olana icazə verin.",
     "all": "Bütün kompüterlərim",
     "gone": "Bu kompüter artıq qoşulu deyil.",
@@ -4536,6 +4539,7 @@
     "folderRead": "Yalnız oxuma",
     "folderWrite": "Oxuma və dəyişmə",
     "program": "Bu proqramı işə sal",
+    "screen": "Ekranı görün",
     "ask": {
       "here": "hər dəfə kompüterdə sizdən soruşur",
       "app": "hər dəfə Bragnanda sizdən soruşur",
@@ -4558,7 +4562,8 @@
       "make_folder": "Qovluq yarat",
       "move": "Köçür və ya adını dəyiş",
       "delete": "Zibil qutusuna at",
-      "run": "Proqramı işə sal"
+      "run": "Proqramı işə sal",
+      "look": "Ekrana baxın"
     },
     "outcomes": {
       "working": "Davam edir",
@@ -6258,6 +6263,8 @@
     "thenWrite": "Söhbət bir neçə saniyə ərzində burada əlaqələndirilmiş kimi göstərilir. Sonra {channel} üzərində köməkçinizə yazın.",
     "expires": "Kod bir dəfə işləyir, {time} vaxtına qədər.",
     "open": "{channel} açın",
+    "qr": "{channel} açan QR kodu",
+    "scan": "Və ya bu kodu {channel} olan telefonla skan edin.",
     "notifyOnly": "Yalnız bildirişlər",
     "notifyOnlyIntro": "Bu tətbiqlər yalnız bildirişlərinizi qəbul edir: hər birinin onları hara göndərdiyini deyin. Köməkçiniz orada heç nə oxumur.",
     "notSet": "Təyin edilməyib",
@@ -7378,6 +7385,14 @@
     "typeHint": "Səhifədə seçilmiş sahəyə keçir. Yazdıqca gizlənir.",
     "send": "Göndər",
     "privacy": "Yazdıqlarınız yalnız səhifəyə gedir və saxlanılmır. Şifrələr köməkçinizdən gizli qalır."
+  },
+  "sight": {
+    "title": "Köməkçinizin ekranınızdan gördükləri",
+    "seen": "{computer}, {date}",
+    "picture": "{computer} kompüterinin ekranının şəkli",
+    "waiting": "Şəkil gözlənilir...",
+    "gone": "Artıq şəkil yoxdur: sorğu bitdi və ya çox keçmişdir.",
+    "privacy": "Yalnız son şəkil, köməkçinizin aldığı kimi. Sorğu bitdikdə silinir."
   },
   "browserSettings": {
     "title": "Brauzer",
@@ -9622,6 +9637,7 @@
       "computer_files": "Kompüterimdə faylları oxu",
       "computer_change": "Kompüterimdə faylları dəyiş",
       "computer_run": "Kompüterimdə proqram işə sal",
+      "computer_look": "Kompüterimin ekranını görün",
       "github_commit": "GitHub-da commit et",
       "github_pull_request": "Pull request aç",
       "github_read": "GitHub-da oxu",
@@ -9746,6 +9762,7 @@
       "computer_files": "Kompüterinizdə icazə verdiyiniz qovluqlardakı faylları siyahılayır, tapır və oxuyur.",
       "computer_change": "Kompüterinizdə icazə verdiyiniz qovluqlardakı faylları yazır, köçürür və silir.",
       "computer_run": "Kompüterinizdə icazə verdiyiniz bir proqramı işə salır və onun cavabını oxuyur.",
+      "computer_look": "Kompüterinizin ekranına baxır, orada icazə verdiyiniz zaman.",
       "github_commit": "Fayllardakı dəyişiklikləri ayrı bir budaqda saxlayır, heç vaxt əsas budaqda deyil.",
       "github_pull_request": "Bir budağın dəyişikliklərini nəzərdən keçirmək üçün təklif edir.",
       "github_read": "Repozitoriyanın faylını və ya qovluğunu oxuyur.",
@@ -9870,6 +9887,7 @@
       "computer_files": "Bir qovluğu siyahılayır, faylları adına görə tapır, mətn faylını oxuyur və ya faylı Fayllarınıza kopyalayaraq orada açır. Yalnız həmin kompüterdə seçdiyiniz qovluqlarda; açarları və parolları saxlayanlar həmişə əlçatmaz qalır. Hər dəfə sizdən soruşur, kompüterdə və ya Bragnanda, əgər həmin qovluq üçün başqa cür seçməmisinizsə, kompüterin özündə.",
       "computer_change": "Mətn faylı yazır, Fayllarınızdan birini ora kopyalayır, qovluq yaradır, köçürür, adını dəyişir və ya silir. Yalnız həmin kompüterdə dəyişikliklərə icazə verdiyiniz qovluqlarda. Sildiyi şeylər kompüterin zibil qutusuna gedir. Hər dəfə sizdən soruşur, kompüterdə və ya Bragnanda, əgər həmin qovluq üçün başqa cür seçməmisinizsə. Xaricdən bir şey oxuduqdan sonra həmişə sizdən soruşur.",
       "computer_run": "Həmin kompüterdə icazə verdiyiniz proqramlardan birini, onun arqumentləri ilə işə salır, ən çox {$computerRunMinutes} dəqiqə ərzində, və onun cavabını oxuyur. Komanda sətri yoxdur: başqa heç nə işə salına bilməz. Proqram sizin kimi işləyir və sizin onunla edə biləcəyiniz hər şeyi edə bilər. Hər dəfə sizdən soruşur, kompüterdə və ya Bragnanda, əgər həmin proqram üçün başqa cür seçməmisinizsə. Xaricdən bir şey oxuduqdan sonra həmişə sizdən soruşur.",
+      "computer_look": "Kompüterinizin ekranının o andakı vəziyyətini, pəncərələrin adlarını və qarşısındakı sözləri göstərən bir şəkil çəkir, açıq olanlarla sizə kömək etmək üçün. Yalnız o kompüterdə icazə vermisinizsə. Kompüterdə və ya Bragnan'da verdiyiniz razılıq, həmin sorğu üçün, ən çoxu {$computerLookMinutes} dəqiqə keçərlidir. Bragnan'ın tanıdığı parol menecerlərinin pəncərələri şəkil kompüterdən çıxmazdan əvvəl örtülür və kilidlənmiş ekran heç nə göstərmir. Cavab verən model şəkli görür; Bragnan sorğu bitdikdə onu silir.",
       "github_commit": "Repozitoriyanın fayllarını bir commit-də yazır və silir, ayrıca branch-də və heç vaxt əsas branch-də. Yalnız mətn faylları, bir anda {$githubFiles}-ə qədər. Əsas branch-iniz yalnız pull request-i birləşdirdiyiniz zaman dəyişir.",
       "github_pull_request": "Repozitoriyalarınızdan birində pull request açır, branch-dəki dəyişiklikləri nəzərdən keçirmək üçün təklif etmək üçün. Onu birləşdirmir.",
       "github_read": "Repozitoriyalarınızdan birinin faylını oxuyur və ya qovluğu siyahıya alır, adlandırdığınız branch, tag və ya commit-də.",

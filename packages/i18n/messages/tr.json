@@ -1727,7 +1727,8 @@
         "files_to_delete": "Çöp kutusuna atılacak dosyalar",
         "program_to_run": "Çalıştırılacak program",
         "arguments": "Argümanlar",
-        "starts_in": "Başlangıç dizini"
+        "starts_in": "Başlangıç dizini",
+        "for_minutes": "Bu istek için, en fazla dakika cinsinden"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -1826,6 +1827,7 @@
     },
     "live": {
       "open": "Tarayıcıyı izle",
+      "screen": "Ekranımda ne gördüğünü gör",
       "pictures": "{count, plural, one {Tarayıcının resmini gör} other {Tarayıcının # resmini gör}}"
     },
     "stopping": "Durduruyorum…",
@@ -4512,12 +4514,13 @@
   },
   "computers": {
     "title": "Bilgisayarlarım",
-    "intro": "Asistanınızın kendi bilgisayarınızda çalışmasına izin verin: dosyaları açın, sıralayın, programları başlatın. Bilgisayarın kendisinde ne yapabileceğini siz seçersiniz ve buradan kimse bunu değiştiremez.",
+    "intro": "Asistanınızın kendi bilgisayarınızda çalışmasına izin verin: dosyaları açın, sıralayın, programları başlatın, size yardımcı olmak için ekranınızı görün. Bilgisayarda ne yapmasına izin vereceğinizi siz seçersiniz ve bunu buradan kimse değiştiremez.",
     "none": "Hiçbir bilgisayar bağlı değil.",
     "unnamed": "Adsız bilgisayar",
     "connect": "Bir bilgisayar bağlayın",
     "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",
     "allows": "{folders, plural, =0 {Klasör yok} one {# klasör} other {# klasör}}, {programs, plural, =0 {program yok} one {# program} other {# program}}",
+    "allowsScreen": "Ekranı görebilir",
     "limit": "Bu Bragnan'ın kontrolünü ele geçiren, bilgisayarlarınızda orada izin verdiğiniz şeyleri sorulmadan yapabilir, daha fazlasını değil. Yalnızca ihtiyacınız olana izin verin.",
     "all": "Tüm bilgisayarlarım",
     "gone": "Bu bilgisayar artık bağlı değil.",
@@ -4536,6 +4539,7 @@
     "folderRead": "Salt okunur",
     "folderWrite": "Okuma ve değiştirme",
     "program": "Bu programı başlatın",
+    "screen": "Ekranı görün",
     "ask": {
       "here": "her seferinde bilgisayarda size sorar",
       "app": "her seferinde Bragnan'da size sorar",
@@ -4558,7 +4562,8 @@
       "make_folder": "Klasör oluşturma",
       "move": "Taşıma veya yeniden adlandırma",
       "delete": "Çöp kutusuna atma",
-      "run": "Bir program başlat"
+      "run": "Bir program başlat",
+      "look": "Ekrana bakın"
     },
     "outcomes": {
       "working": "Devam ediyor",
@@ -6258,6 +6263,8 @@
     "thenWrite": "Sohbet birkaç saniye içinde burada bağlı olarak görünür. Ardından {channel} üzerinde asistanınıza yazın.",
     "expires": "Kod bir kez kullanılabilir, {time} tarihine kadar geçerlidir.",
     "open": "{channel} aç",
+    "qr": "{channel} açan QR kodu",
+    "scan": "Ya da bu kodu {channel} bulunan telefonla tarayın.",
     "notifyOnly": "Yalnızca bildirimler",
     "notifyOnlyIntro": "Bu uygulamalar yalnızca bildirimlerinizi alır: her birinin nereye gönderdiğini söyleyin. Asistanınız orada hiçbir şey okumaz.",
     "notSet": "Ayarlanmamış",
@@ -7378,6 +7385,14 @@
     "typeHint": "Sayfada seçili alana gider. Yazarken gizlenir.",
     "send": "Gönder",
     "privacy": "Yazdıklarınız yalnızca sayfaya gider ve kaydedilmez. Parolalar asistanınızdan gizli kalır."
+  },
+  "sight": {
+    "title": "Asistanınızın ekranınızda gördükleri",
+    "seen": "{computer}, {date}",
+    "picture": "{computer} bilgisayarının ekran görüntüsü",
+    "waiting": "Görüntü bekleniyor…",
+    "gone": "Artık görüntü yok: istek sona erdi veya çok uzun zaman önceydi.",
+    "privacy": "Yalnızca asistanınızın aldığı son görüntü. İstek sona erdiğinde silinir."
   },
   "browserSettings": {
     "title": "Tarayıcı",
@@ -9622,6 +9637,7 @@
       "computer_files": "Bilgisayarımdaki dosyaları okuyun",
       "computer_change": "Bilgisayarımdaki dosyaları değiştirin",
       "computer_run": "Bilgisayarımda bir program çalıştırın",
+      "computer_look": "Bilgisayarımın ekranını görün",
       "github_commit": "GitHub'da commit yap",
       "github_pull_request": "Bir pull request aç",
       "github_read": "GitHub'da oku",
@@ -9746,6 +9762,7 @@
       "computer_files": "Bilgisayarınızda izin verdiğiniz klasörlerdeki dosyaları listeler, bulur ve okur.",
       "computer_change": "Bilgisayarınızda izin verdiğiniz klasörlerdeki dosyaları yazar, taşır ve siler.",
       "computer_run": "Bilgisayarınızda izin verdiğiniz bir programı başlatır ve verdiği yanıtı okur.",
+      "computer_look": "İzin verdiğinizde bilgisayarınızın ekranına bakar.",
       "github_commit": "Dosyalardaki değişiklikleri ana daldan ayrı bir dala kaydeder.",
       "github_pull_request": "Bir dalın değişikliklerini incelemeye sunar.",
       "github_read": "Bir depodaki dosyayı veya klasörü okur.",
@@ -9870,6 +9887,7 @@
       "computer_files": "Bir klasörü listeler, dosyaları adına göre bulur, bir metin dosyasını okur veya bir dosyayı Dosyalarınıza kopyalayarak orada açar. Yalnızca o bilgisayarda seçtiğiniz klasörlerde; anahtarları ve parolaları tutanlar her zaman erişilemez durumdadır. Her seferinde, bilgisayarda veya Bragnan'da size sorar, o klasör için aksini seçmediyseniz, bilgisayarın kendisinde.",
       "computer_change": "Bir metin dosyası yazar, Dosyalarınızdan birini oraya kopyalar, bir klasör oluşturur, taşır, yeniden adlandırır veya siler. Yalnızca o bilgisayarda değişikliklere izin verdiğiniz klasörlerde. Sildikleri bilgisayarın çöp kutusuna gider. Her seferinde, bilgisayarda veya Bragnan'da size sorar, o klasör için aksini seçmediyseniz. Dışarıdan bir şey okuduktan sonra, her zaman size sorar.",
       "computer_run": "O bilgisayarda izin verdiğiniz programlardan birini, argümanlarıyla birlikte, en fazla {$computerRunMinutes} dakika boyunca başlatır ve yanıtını okur. Komut satırı yok: başka hiçbir şey başlatılamaz. Program sizin olarak çalışır ve onunla yapabileceğiniz her şeyi yapabilir. Her seferinde, bilgisayarda veya Bragnan'da size sorar, o program için aksini seçmediyseniz. Dışarıdan bir şey okuduktan sonra, her zaman size sorar.",
+      "computer_look": "Bilgisayarınızın o anki ekranının, açık olan pencerelerin adları ve öndeki pencerenin sözcükleriyle birlikte bir fotoğrafını çeker; açık olanlarla size yardımcı olmak için. Yalnızca o bilgisayarda izin verdiyseniz. Bilgisayarda veya Bragnan'da verdiğiniz onay, bu istek için en fazla {$computerLookMinutes} dakika geçerlidir. Bragnan'ın bildiği parola yöneticilerinin pencereleri, fotoğraf bilgisayardan ayrılmadan önce kapatılır ve kilitli bir ekran hiçbir şey göstermez. Yanıt veren model fotoğrafı görür; Bragnan, istek sona erdiğinde fotoğrafı siler.",
       "github_commit": "Bir deponun dosyalarını tek bir işlemede, ayrı bir dala ve asla ana dala yazmaz ve kaldırır. Yalnızca metin dosyaları, aynı anda en fazla {$githubFiles} tane. Ana dalınız yalnızca çekme isteğini birleştirdiğinizde değişir.",
       "github_pull_request": "Depolarınızdan birinde, bir dalın değişikliklerini incelemeye sunmak için bir çekme isteği açar. Birleştirmez.",
       "github_read": "Depolarınızdan birinin bir dosyasını okur veya belirttiğiniz dal, etiket veya işlemede bir klasörü listeler.",

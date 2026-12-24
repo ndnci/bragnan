@@ -1,6 +1,6 @@
 # ADR-0144: Bragnan on the person's own computer
 
-- Status: Accepted (2026-12-24); stage 1, files and programs, is built
+- Status: Accepted (2026-12-24); files and programs are built; the screen, the mouse and the keyboard are in ADR-0147
 - Completes: ADR-0009 (tools ask), ADR-0039 (outside content), ADR-0097 (autonomy), ADR-0113 (the terminal),
   ADR-0143 (the desktop app)
 
@@ -23,7 +23,7 @@ Everything is off at first.
 |---|---|
 | Files | a list of folders, each to read, or to read and change |
 | Programs | a list of programs, by their whole path |
-| Screen | off, or on (stage 2) |
+| Screen | off, or on (ADR-0147) |
 | Mouse and keyboard | off, or on (stage 3) |
 
 For each one, who asks: **the computer** (the first choice), **the app** (an approval in Bragnan, on the phone too), or
@@ -117,7 +117,7 @@ allowed program, though, can do much more than its name says. The threat model a
 
 1. Files and programs (this change).
 2. Seeing the screen, as a picture and as the text of the accessibility tree; the windows of password managers and the
-   locked screen are left out.
+   locked screen are left out (ADR-0147).
 3. Mouse and keyboard, never in a password field and never with a value of the vault; off on macOS until the app is
    signed, because macOS forgets its permission at each update of an unsigned app.
 

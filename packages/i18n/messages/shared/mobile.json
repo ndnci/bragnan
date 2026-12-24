@@ -58,6 +58,7 @@
       "computer_files": "Read files on my computer",
       "computer_change": "Change files on my computer",
       "computer_run": "Run a program on my computer",
+      "computer_look": "See my computer's screen",
       "github_commit": "Commit on GitHub",
       "github_pull_request": "Open a pull request",
       "github_read": "Read on GitHub",
@@ -179,7 +180,8 @@
         "files_to_delete": "Files to put in the bin",
         "program_to_run": "Program to run",
         "arguments": "Arguments",
-        "starts_in": "Starts in"
+        "starts_in": "Starts in",
+        "for_minutes": "For this request, in minutes at most"
       }
     },
     "presence": {
@@ -574,6 +576,7 @@
       "unnamed": "Computer without a name",
       "nothingAllowed": "Nothing is allowed yet",
       "allows": "{folders, plural, =0 {No folder} one {# folder} other {# folders}}, {programs, plural, =0 {no program} one {# program} other {# programs}}",
+      "allowsScreen": "It may see the screen",
       "chosenThere": "This is chosen on the computer itself. Bragnan shows it here and cannot change it.",
       "disconnect": "Disconnect",
       "disconnectAsk": "Disconnect {name}? What is going on there stops, and your assistant can no longer reach it. You can connect it again later.",
@@ -1087,6 +1090,7 @@
       "computer_files": "Lire des fichiers sur mon ordinateur",
       "computer_change": "Modifier des fichiers sur mon ordinateur",
       "computer_run": "Lancer un programme sur mon ordinateur",
+      "computer_look": "Voir l’écran de mon ordinateur",
       "github_commit": "Faire un commit sur GitHub",
       "github_pull_request": "Ouvrir une pull request",
       "github_read": "Lire sur GitHub",
@@ -1208,7 +1212,8 @@
         "files_to_delete": "Fichiers à mettre à la corbeille",
         "program_to_run": "Programme à exécuter",
         "arguments": "Arguments",
-        "starts_in": "Démarrer dans"
+        "starts_in": "Démarrer dans",
+        "for_minutes": "Pour cette demande, en minutes au maximum"
       }
     },
     "presence": {
@@ -1603,6 +1608,7 @@
       "unnamed": "Ordinateur sans nom",
       "nothingAllowed": "Rien n’est encore autorisé",
       "allows": "{folders, plural, =0 {Aucun dossier} one {# dossier} other {# dossiers}}, {programs, plural, =0 {aucun programme} one {# programme} other {# programmes}}",
+      "allowsScreen": "Il peut voir l’écran",
       "chosenThere": "Ceci est choisi sur l’ordinateur lui-même. Bragnan l’affiche ici et ne peut pas le modifier.",
       "disconnect": "Déconnecter",
       "disconnectAsk": "Déconnecter {name} ? Ce qui s’y passe s’arrête, et votre assistant ne peut plus l’atteindre. Vous pouvez le reconnecter plus tard.",
@@ -2116,6 +2122,7 @@
       "computer_files": "Leer archivos en mi ordenador",
       "computer_change": "Cambiar archivos en mi ordenador",
       "computer_run": "Ejecutar un programa en mi ordenador",
+      "computer_look": "Ver la pantalla de mi ordenador",
       "github_commit": "Hacer un commit en GitHub",
       "github_pull_request": "Abrir una pull request",
       "github_read": "Leer en GitHub",
@@ -2237,7 +2244,8 @@
         "files_to_delete": "Archivos a poner en la papelera",
         "program_to_run": "Programa a ejecutar",
         "arguments": "Argumentos",
-        "starts_in": "Inicia en"
+        "starts_in": "Inicia en",
+        "for_minutes": "Para esta solicitud, como máximo en minutos"
       }
     },
     "presence": {
@@ -2632,6 +2640,7 @@
       "unnamed": "Ordenador sin nombre",
       "nothingAllowed": "Aún no se permite nada",
       "allows": "{folders, plural, =0 {Ninguna carpeta} one {# carpeta} other {# carpetas}}, {programs, plural, =0 {ningún programa} one {# programa} other {# programas}}",
+      "allowsScreen": "Puede ver la pantalla",
       "chosenThere": "Esto se elige en el ordenador mismo. Bragnan lo muestra aquí y no puede cambiarlo.",
       "disconnect": "Desconectar",
       "disconnectAsk": "¿Desconectar {name}? Lo que esté ocurriendo allí se detiene, y tu asistente ya no podrá alcanzarla. Puedes conectarla de nuevo más tarde.",
@@ -3145,6 +3154,7 @@
       "computer_files": "Leggi file sul mio computer",
       "computer_change": "Modifica file sul mio computer",
       "computer_run": "Esegui un programma sul mio computer",
+      "computer_look": "Vedi lo schermo del mio computer",
       "github_commit": "Fare un commit su GitHub",
       "github_pull_request": "Aprire una pull request",
       "github_read": "Leggere su GitHub",
@@ -3266,7 +3276,8 @@
         "files_to_delete": "File da mettere nel cestino",
         "program_to_run": "Programma da eseguire",
         "arguments": "Argomenti",
-        "starts_in": "Avvia in"
+        "starts_in": "Avvia in",
+        "for_minutes": "Per questa richiesta, al massimo in minuti"
       }
     },
     "presence": {
@@ -3661,6 +3672,7 @@
       "unnamed": "Computer senza nome",
       "nothingAllowed": "Niente è ancora consentito",
       "allows": "{folders, plural, =0 {Nessuna cartella} one {# cartella} other {# cartelle}}, {programs, plural, =0 {nessun programma} one {# programma} other {# programmi}}",
+      "allowsScreen": "Può vedere lo schermo",
       "chosenThere": "Questo è scelto sul computer stesso. Bragnan lo mostra qui e non può cambiarlo.",
       "disconnect": "Disconnetti",
       "disconnectAsk": "Disconnettere {name}? Quello che sta succedendo lì si ferma e il tuo assistente non può più raggiungerlo. Puoi ricollegarlo più tardi.",
@@ -4174,6 +4186,7 @@
       "computer_files": "Dateien auf meinem Computer lesen",
       "computer_change": "Dateien auf meinem Computer ändern",
       "computer_run": "Programm auf meinem Computer ausführen",
+      "computer_look": "Meinen Computerbildschirm sehen",
       "github_commit": "Auf GitHub committen",
       "github_pull_request": "Einen Pull Request öffnen",
       "github_read": "Auf GitHub lesen",
@@ -4295,7 +4308,8 @@
         "files_to_delete": "In den Papierkorb zu legende Dateien",
         "program_to_run": "Programm zum Ausführen",
         "arguments": "Argumente",
-        "starts_in": "Startet in"
+        "starts_in": "Startet in",
+        "for_minutes": "Für diese Anfrage, höchstens in Minuten"
       }
     },
     "presence": {
@@ -4690,6 +4704,7 @@
       "unnamed": "Computer ohne Namen",
       "nothingAllowed": "Noch nichts erlaubt",
       "allows": "{folders, plural, =0 {Kein Ordner} one {# Ordner} other {# Ordner}}, {programs, plural, =0 {kein Programm} one {# Programm} other {# Programme}}",
+      "allowsScreen": "Es darf den Bildschirm sehen",
       "chosenThere": "Dies wird auf dem Computer selbst ausgewählt. Bragnan zeigt es hier an und kann es nicht ändern.",
       "disconnect": "Trennen",
       "disconnectAsk": "{name} trennen? Was dort läuft, wird gestoppt, und dein Assistent kann nicht mehr darauf zugreifen. Du kannst es später wieder verbinden.",
@@ -5203,6 +5218,7 @@
       "computer_files": "Bestanden op mijn computer lezen",
       "computer_change": "Bestanden op mijn computer wijzigen",
       "computer_run": "Een programma op mijn computer uitvoeren",
+      "computer_look": "Mijn computerscherm bekijken",
       "github_commit": "Commit op GitHub",
       "github_pull_request": "Open een pull-aanvraag",
       "github_read": "Lees op GitHub",
@@ -5324,7 +5340,8 @@
         "files_to_delete": "Bestanden om in de prullenbak te zetten",
         "program_to_run": "Programma om uit te voeren",
         "arguments": "Argumenten",
-        "starts_in": "Start in"
+        "starts_in": "Start in",
+        "for_minutes": "Voor dit verzoek, maximaal in minuten"
       }
     },
     "presence": {
@@ -5719,6 +5736,7 @@
       "unnamed": "Computer zonder naam",
       "nothingAllowed": "Er is nog niets toegestaan",
       "allows": "{folders, plural, =0 {Geen map} one {# map} other {# mappen}}, {programs, plural, =0 {geen programma} one {# programma} other {# programma's}}",
+      "allowsScreen": "Het mag het scherm zien",
       "chosenThere": "Dit is gekozen op de computer zelf. Bragnan toont het hier en kan het niet wijzigen.",
       "disconnect": "Verbinding verbreken",
       "disconnectAsk": "{name} verbreken? Wat daar gebeurt stopt en je assistent kan er niet meer bij. Je kunt later opnieuw verbinding maken.",
@@ -6232,6 +6250,7 @@
       "computer_files": "Ler ficheiros no meu computador",
       "computer_change": "Alterar ficheiros no meu computador",
       "computer_run": "Executar um programa no meu computador",
+      "computer_look": "Ver o ecrã do meu computador",
       "github_commit": "Fazer commit no GitHub",
       "github_pull_request": "Abrir um pull request",
       "github_read": "Ler no GitHub",
@@ -6353,7 +6372,8 @@
         "files_to_delete": "Ficheiros para colocar no lixo",
         "program_to_run": "Programa para executar",
         "arguments": "Argumentos",
-        "starts_in": "Iniciar em"
+        "starts_in": "Iniciar em",
+        "for_minutes": "Para este pedido, no máximo em minutos"
       }
     },
     "presence": {
@@ -6748,6 +6768,7 @@
       "unnamed": "Computador sem nome",
       "nothingAllowed": "Nada é permitido ainda",
       "allows": "{folders, plural, =0 {Nenhuma pasta} one {# pasta} other {# pastas}}, {programs, plural, =0 {nenhum programa} one {# programa} other {# programas}}",
+      "allowsScreen": "Ele pode ver o ecrã",
       "chosenThere": "Isto é escolhido no próprio computador. O Bragnan mostra aqui e não pode alterar.",
       "disconnect": "Desligar do Bragnan",
       "disconnectAsk": "Desligar {name} do Bragnan? O que lá está a acontecer para, e o seu assistente deixa de o poder alcançar. Pode voltar a ligá-lo mais tarde.",
@@ -7261,6 +7282,7 @@
       "computer_files": "Läs filer på min dator",
       "computer_change": "Ändra filer på min dator",
       "computer_run": "Kör ett program på min dator",
+      "computer_look": "Se min dators skärm",
       "github_commit": "Gör en commit på GitHub",
       "github_pull_request": "Öppna en pull request",
       "github_read": "Läs på GitHub",
@@ -7382,7 +7404,8 @@
         "files_to_delete": "Filer att lägga i papperskorgen",
         "program_to_run": "Program att köra",
         "arguments": "Argument",
-        "starts_in": "Startar i"
+        "starts_in": "Startar i",
+        "for_minutes": "För denna förfrågan, högst i minuter"
       }
     },
     "presence": {
@@ -7777,6 +7800,7 @@
       "unnamed": "Dator utan namn",
       "nothingAllowed": "Inget är tillåtet än",
       "allows": "{folders, plural, =0 {Ingen mapp} one {# mapp} other {# mappar}}, {programs, plural, =0 {inget program} one {# program} other {# program}}",
+      "allowsScreen": "Den får se skärmen",
       "chosenThere": "Detta är valt på själva datorn. Bragnan visar det här och kan inte ändra det.",
       "disconnect": "Koppla från",
       "disconnectAsk": "Koppla från {name}? Det som pågår där stoppas, och din assistent kan inte längre nå den. Du kan ansluta den igen senare.",
@@ -8290,6 +8314,7 @@
       "computer_files": "Læs filer på min computer",
       "computer_change": "Rediger filer på min computer",
       "computer_run": "Kør et program på min computer",
+      "computer_look": "Se min computers skærm",
       "github_commit": "Commit på GitHub",
       "github_pull_request": "Opret en pull-anmodning",
       "github_read": "Læs på GitHub",
@@ -8411,7 +8436,8 @@
         "files_to_delete": "Filer, der skal lægges i papirkurven",
         "program_to_run": "Program, der skal køres",
         "arguments": "Argumenter",
-        "starts_in": "Starter i"
+        "starts_in": "Starter i",
+        "for_minutes": "For denne anmodning, højst i minutter"
       }
     },
     "presence": {
@@ -8806,6 +8832,7 @@
       "unnamed": "Computer uden navn",
       "nothingAllowed": "Intet er tilladt endnu",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
+      "allowsScreen": "Den må se skærmen",
       "chosenThere": "Dette er valgt på selve computeren. Bragnan viser det her og kan ikke ændre det.",
       "disconnect": "Afbryd",
       "disconnectAsk": "Afbryd {name}? Det, der foregår der, stopper, og din assistent kan ikke længere nå den. Du kan tilslutte den igen senere.",
@@ -9319,6 +9346,7 @@
       "computer_files": "Les filer på min datamaskin",
       "computer_change": "Endre filer på min datamaskin",
       "computer_run": "Kjør et program på min datamaskin",
+      "computer_look": "Se skjermen til datamaskinen min",
       "github_commit": "Commit på GitHub",
       "github_pull_request": "Åpne en pull request",
       "github_read": "Les på GitHub",
@@ -9440,7 +9468,8 @@
         "files_to_delete": "Filer som skal legges i papirkurven",
         "program_to_run": "Program som skal kjøres",
         "arguments": "Argumenter",
-        "starts_in": "Starter i"
+        "starts_in": "Starter i",
+        "for_minutes": "For denne forespørselen, maksimalt i minutter"
       }
     },
     "presence": {
@@ -9835,6 +9864,7 @@
       "unnamed": "Datamaskin uten navn",
       "nothingAllowed": "Ingenting er tillatt ennå",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
+      "allowsScreen": "Den kan se skjermen",
       "chosenThere": "Dette er valgt på selve datamaskinen. Bragnan viser det her og kan ikke endre det.",
       "disconnect": "Koble fra",
       "disconnectAsk": "Koble fra {name}? Det som foregår der stopper, og assistenten din kan ikke lenger nå den. Du kan koble den til igjen senere.",
@@ -10348,6 +10378,7 @@
       "computer_files": "Lue tiedostoja tietokoneeltani",
       "computer_change": "Muuta tiedostoja tietokoneellani",
       "computer_run": "Suorita ohjelma tietokoneellani",
+      "computer_look": "Katso tietokoneeni ruutua",
       "github_commit": "Tee commit GitHubissa",
       "github_pull_request": "Avaa pull request",
       "github_read": "Lue GitHubissa",
@@ -10469,7 +10500,8 @@
         "files_to_delete": "Roskakoriin laitettavat tiedostot",
         "program_to_run": "Suoritettava ohjelma",
         "arguments": "Argumentit",
-        "starts_in": "Aloitussijainti"
+        "starts_in": "Aloitussijainti",
+        "for_minutes": "Tätä pyyntöä varten, enintään minuutteina"
       }
     },
     "presence": {
@@ -10864,6 +10896,7 @@
       "unnamed": "Nimetön tietokone",
       "nothingAllowed": "Mitään ei ole vielä sallittu",
       "allows": "{folders, plural, =0 {Ei kansiota} one {# kansio} other {# kansiota}}, {programs, plural, =0 {ei ohjelmaa} one {# ohjelma} other {# ohjelmaa}}",
+      "allowsScreen": "Se saa nähdä ruudun",
       "chosenThere": "Tämä on valittu tietokoneella itsellään. Bragnan näyttää sen täällä eikä voi muuttaa sitä.",
       "disconnect": "Katkaise yhteys",
       "disconnectAsk": "Katkaistaanko yhteys {name}? Siellä käynnissä oleva toiminta pysähtyy, eikä avustajasi voi enää tavoittaa sitä. Voit yhdistää sen uudelleen myöhemmin.",
@@ -11377,6 +11410,7 @@
       "computer_files": "读取我的计算机上的文件",
       "computer_change": "更改我的计算机上的文件",
       "computer_run": "在我的计算机上运行程序",
+      "computer_look": "查看我的电脑屏幕",
       "github_commit": "在GitHub上提交",
       "github_pull_request": "创建拉取请求",
       "github_read": "在GitHub上阅读",
@@ -11498,7 +11532,8 @@
         "files_to_delete": "要放入回收站的文件",
         "program_to_run": "要运行的程序",
         "arguments": "参数",
-        "starts_in": "起始位置"
+        "starts_in": "起始位置",
+        "for_minutes": "对于此请求，最多（分钟）"
       }
     },
     "presence": {
@@ -11893,6 +11928,7 @@
       "unnamed": "未命名的电脑",
       "nothingAllowed": "尚未允许任何操作",
       "allows": "{folders, plural, =0 {无文件夹} one {# 个文件夹} other {# 个文件夹}}, {programs, plural, =0 {无程序} one {# 个程序} other {# 个程序}}",
+      "allowsScreen": "它可以查看屏幕",
       "chosenThere": "这是在电脑本身上选择的。Bragnan 在此显示，且无法更改。",
       "disconnect": "断开连接",
       "disconnectAsk": "断开 {name} 的连接？正在进行的操作将停止，您的助手将无法再访问它。您可以稍后重新连接。",
@@ -12406,6 +12442,7 @@
       "computer_files": "コンピュータ上のファイルを読み取る",
       "computer_change": "コンピュータ上のファイルを変更",
       "computer_run": "コンピュータでプログラムを実行",
+      "computer_look": "自分のコンピュータの画面を見ます",
       "github_commit": "GitHubでコミットする",
       "github_pull_request": "プルリクエストを作成する",
       "github_read": "GitHubで読む",
@@ -12527,7 +12564,8 @@
         "files_to_delete": "ゴミ箱に入れるファイル",
         "program_to_run": "実行するプログラム",
         "arguments": "引数",
-        "starts_in": "開始ディレクトリ"
+        "starts_in": "開始ディレクトリ",
+        "for_minutes": "このリクエストでは、最大で分間です"
       }
     },
     "presence": {
@@ -12922,6 +12960,7 @@
       "unnamed": "名前のないコンピュータ",
       "nothingAllowed": "まだ何も許可されていません",
       "allows": "{folders, plural, =0 {フォルダなし} one {#フォルダ} other {#フォルダ}}, {programs, plural, =0 {プログラムなし} one {#プログラム} other {#プログラム}}",
+      "allowsScreen": "画面を見ることができます",
       "chosenThere": "これはコンピュータ自体で選択されます。Bragnanはここに表示しますが、変更することはできません。",
       "disconnect": "切断",
       "disconnectAsk": "{name}を切断しますか？そこで行われている処理は停止し、アシスタントはそのコンピュータにアクセスできなくなります。後で再接続できます。",
@@ -13435,6 +13474,7 @@
       "computer_files": "내 컴퓨터에서 파일 읽기",
       "computer_change": "내 컴퓨터에서 파일 변경",
       "computer_run": "내 컴퓨터에서 프로그램 실행",
+      "computer_look": "내 컴퓨터 화면 보기",
       "github_commit": "GitHub에 커밋",
       "github_pull_request": "풀 리퀘스트 열기",
       "github_read": "GitHub에서 읽기",
@@ -13556,7 +13596,8 @@
         "files_to_delete": "휴지통에 넣을 파일",
         "program_to_run": "실행할 프로그램",
         "arguments": "인수",
-        "starts_in": "시작 위치"
+        "starts_in": "시작 위치",
+        "for_minutes": "이 요청에 대해, 최대 분 이내"
       }
     },
     "presence": {
@@ -13951,6 +13992,7 @@
       "unnamed": "이름 없는 컴퓨터",
       "nothingAllowed": "아직 허용된 항목이 없습니다",
       "allows": "{folders, plural, =0 {폴더 없음} one {폴더 #개} other {폴더 #개}}, {programs, plural, =0 {프로그램 없음} one {프로그램 #개} other {프로그램 #개}}",
+      "allowsScreen": "화면을 볼 수 있습니다",
       "chosenThere": "컴퓨터 자체에서 선택한 항목입니다. Bragnan이 여기에 표시하며 변경할 수 없습니다.",
       "disconnect": "연결 해제",
       "disconnectAsk": "{name} 연결을 해제할까요? 진행 중인 작업이 중단되고 어시스턴트가 더 이상 접근할 수 없습니다. 나중에 다시 연결할 수 있습니다.",
@@ -14464,6 +14506,7 @@
       "computer_files": "قراءة الملفات على جهاز الكمبيوتر الخاص بي",
       "computer_change": "تغيير الملفات على جهاز الكمبيوتر الخاص بي",
       "computer_run": "تشغيل برنامج على جهاز الكمبيوتر الخاص بي",
+      "computer_look": "رؤية شاشة جهاز الكمبيوتر الخاص بي",
       "github_commit": "الالتزام على GitHub",
       "github_pull_request": "فتح طلب سحب",
       "github_read": "القراءة على GitHub",
@@ -14585,7 +14628,8 @@
         "files_to_delete": "الملفات لوضعها في سلة المهملات",
         "program_to_run": "البرنامج لتشغيله",
         "arguments": "الوسائط",
-        "starts_in": "يبدأ في"
+        "starts_in": "يبدأ في",
+        "for_minutes": "لهذا الطلب، بالدقائق على الأكثر"
       }
     },
     "presence": {
@@ -14980,6 +15024,7 @@
       "unnamed": "كمبيوتر بدون اسم",
       "nothingAllowed": "لم يُسمح بأي شيء بعد",
       "allows": "{folders, plural, =0 {لا يوجد مجلد} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}، {programs, plural, =0 {لا يوجد برنامج} one {برنامج واحد} two {برنامجان} few {# برامج} many {# برنامجًا} other {# برنامج}}",
+      "allowsScreen": "يمكنه رؤية الشاشة",
       "chosenThere": "تم اختيار هذا على الكمبيوتر نفسه. يعرضه Bragnan هنا ولا يمكنه تغييره.",
       "disconnect": "قطع الاتصال",
       "disconnectAsk": "قطع اتصال {name}؟ ما يحدث هناك سيتوقف، ولن يتمكن مساعدك من الوصول إليه بعد الآن. يمكنك توصيله مرة أخرى لاحقًا.",
@@ -15493,6 +15538,7 @@
       "computer_files": "मेरे कंप्यूटर पर फ़ाइलें पढ़ें",
       "computer_change": "मेरे कंप्यूटर पर फ़ाइलें बदलें",
       "computer_run": "मेरे कंप्यूटर पर एक प्रोग्राम चलाएँ",
+      "computer_look": "मेरे कंप्यूटर की स्क्रीन देखें",
       "github_commit": "GitHub पर कमिट करें",
       "github_pull_request": "पुल रिक्वेस्ट खोलें",
       "github_read": "GitHub पर पढ़ें",
@@ -15614,7 +15660,8 @@
         "files_to_delete": "कचरे में डालने के लिए फ़ाइलें",
         "program_to_run": "चलाने के लिए प्रोग्राम",
         "arguments": "तर्क",
-        "starts_in": "इसमें शुरू होता है"
+        "starts_in": "इसमें शुरू होता है",
+        "for_minutes": "इस अनुरोध के लिए, अधिकतम मिनटों में"
       }
     },
     "presence": {
@@ -16009,6 +16056,7 @@
       "unnamed": "बिना नाम का कंप्यूटर",
       "nothingAllowed": "अभी तक कुछ भी अनुमति नहीं है",
       "allows": "{folders, plural, =0 {कोई फ़ोल्डर नहीं} one {# फ़ोल्डर} other {# फ़ोल्डर}}, {programs, plural, =0 {कोई प्रोग्राम नहीं} one {# प्रोग्राम} other {# प्रोग्राम}}",
+      "allowsScreen": "यह स्क्रीन देख सकता है",
       "chosenThere": "यह कंप्यूटर पर ही चुना गया है। Bragnan इसे यहाँ दिखाता है और इसे बदल नहीं सकता।",
       "disconnect": "डिस्कनेक्ट करें",
       "disconnectAsk": "{name} को डिस्कनेक्ट करें? वहाँ जो चल रहा है वह रुक जाता है, और आपका सहायक उस तक नहीं पहुँच सकता। आप इसे बाद में फिर से कनेक्ट कर सकते हैं।",
@@ -16522,6 +16570,7 @@
       "computer_files": "Kompüterimdə faylları oxu",
       "computer_change": "Kompüterimdə faylları dəyiş",
       "computer_run": "Kompüterimdə proqram işə sal",
+      "computer_look": "Kompüterimin ekranını görün",
       "github_commit": "GitHub-da commit et",
       "github_pull_request": "Pull request aç",
       "github_read": "GitHub-da oxu",
@@ -16643,7 +16692,8 @@
         "files_to_delete": "Zibil qutusuna atılacaq fayllar",
         "program_to_run": "İşə salınacaq proqram",
         "arguments": "Arqumentlər",
-        "starts_in": "Başlanğıc qovluğu"
+        "starts_in": "Başlanğıc qovluğu",
+        "for_minutes": "Bu sorğu üçün, ən çoxu dəqiqə ilə"
       }
     },
     "presence": {
@@ -17038,6 +17088,7 @@
       "unnamed": "Adsız kompüter",
       "nothingAllowed": "Hələ heç nəyə icazə verilməyib",
       "allows": "{folders, plural, =0 {Heç bir qovluq} one {# qovluq} other {# qovluq}}, {programs, plural, =0 {heç bir proqram} one {# proqram} other {# proqram}}",
+      "allowsScreen": "Ekranı görə bilər",
       "chosenThere": "Bu, kompüterin özündə seçilib. Bragnan bunu burada göstərir və dəyişə bilməz.",
       "disconnect": "Əlaqəni kəs",
       "disconnectAsk": "{name} ilə əlaqəni kəssin? Orada davam edən işlər dayanacaq və köməkçiniz artıq ona çata bilməyəcək. Daha sonra yenidən qoşa bilərsiniz.",
@@ -17551,6 +17602,7 @@
       "computer_files": "Կարդալ ֆայլեր իմ համակարգչում",
       "computer_change": "Փոփոխել ֆայլեր իմ համակարգչում",
       "computer_run": "Գործարկել ծրագիր իմ համակարգչում",
+      "computer_look": "Տեսնել իմ համակարգչի էկրանը",
       "github_commit": "Կատարել commit GitHub-ում",
       "github_pull_request": "Բացել pull request",
       "github_read": "Կարդալ GitHub-ում",
@@ -17672,7 +17724,8 @@
         "files_to_delete": "Աղբարկղ դրվող ֆայլեր",
         "program_to_run": "Գործարկվող ծրագիր",
         "arguments": "Արգումենտներ",
-        "starts_in": "Սկսելու թղթապանակ"
+        "starts_in": "Սկսելու թղթապանակ",
+        "for_minutes": "Այս հարցման համար, առավելագույնը րոպեներով"
       }
     },
     "presence": {
@@ -18067,6 +18120,7 @@
       "unnamed": "Անանուն համակարգիչ",
       "nothingAllowed": "Դեռ ոչինչ թույլատրված չէ",
       "allows": "{folders, plural, =0 {Ոչ մի թղթապանակ} one {# թղթապանակ} other {# թղթապանակներ}}, {programs, plural, =0 {ոչ մի ծրագիր} one {# ծրագիր} other {# ծրագրեր}}",
+      "allowsScreen": "Այն կարող է տեսնել էկրանը",
       "chosenThere": "Սա ընտրված է հենց համակարգչի վրա։ Bragnan-ը ցույց է տալիս այն այստեղ և չի կարող փոխել։",
       "disconnect": "Անջատել",
       "disconnectAsk": "Անջատե՞լ {name}-ը։ Այն, ինչ կատարվում է այնտեղ, կդադարի, և ձեր օգնականն այլևս չի կարողանա հասնել դրան։ Դուք կարող եք այն նորից միացնել ավելի ուշ։",
@@ -18580,6 +18634,7 @@
       "computer_files": "ფაილების წაკითხვა ჩემს კომპიუტერზე",
       "computer_change": "ფაილების შეცვლა ჩემს კომპიუტერზე",
       "computer_run": "პროგრამის გაშვება ჩემს კომპიუტერზე",
+      "computer_look": "ჩემი კომპიუტერის ეკრანის ნახვა",
       "github_commit": "GitHub-ზე კომიტის გაკეთება",
       "github_pull_request": "Pull Request-ის გახსნა",
       "github_read": "GitHub-ზე წაკითხვა",
@@ -18701,7 +18756,8 @@
         "files_to_delete": "ფაილები ნაგავში ჩასაყრელად",
         "program_to_run": "პროგრამა გასაშვებად",
         "arguments": "არგუმენტები",
-        "starts_in": "იწყება"
+        "starts_in": "იწყება",
+        "for_minutes": "ამ მოთხოვნისთვის, მაქსიმუმ წუთებში"
       }
     },
     "presence": {
@@ -19096,6 +19152,7 @@
       "unnamed": "კომპიუტერი სახელის გარეშე",
       "nothingAllowed": "ჯერ არაფერია ნებადართული",
       "allows": "{folders, plural, =0 {საქაღალდე არ არის} one {# საქაღალდე} other {# საქაღალდე}}, {programs, plural, =0 {პროგრამა არ არის} one {# პროგრამა} other {# პროგრამა}}",
+      "allowsScreen": "მას შეუძლია ეკრანის ნახვა",
       "chosenThere": "ეს არჩეულია თავად კომპიუტერზე. Bragnan აჩვენებს მას აქ და ვერ შეცვლის.",
       "disconnect": "გათიშვა",
       "disconnectAsk": "გათიშოთ {name}? რაც იქ ხდება, შეჩერდება, და თქვენი ასისტენტი ვეღარ მიაღწევს მას. მოგვიანებით შეგიძლიათ ისევ დააკავშიროთ.",
@@ -19609,6 +19666,7 @@
       "computer_files": "Bilgisayarımdaki dosyaları okuyun",
       "computer_change": "Bilgisayarımdaki dosyaları değiştirin",
       "computer_run": "Bilgisayarımda bir program çalıştırın",
+      "computer_look": "Bilgisayarımın ekranını görün",
       "github_commit": "GitHub'da commit yap",
       "github_pull_request": "Bir pull request aç",
       "github_read": "GitHub'da oku",
@@ -19730,7 +19788,8 @@
         "files_to_delete": "Çöp kutusuna atılacak dosyalar",
         "program_to_run": "Çalıştırılacak program",
         "arguments": "Argümanlar",
-        "starts_in": "Başlangıç dizini"
+        "starts_in": "Başlangıç dizini",
+        "for_minutes": "Bu istek için, en fazla dakika cinsinden"
       }
     },
     "presence": {
@@ -20125,6 +20184,7 @@
       "unnamed": "Adsız bilgisayar",
       "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",
       "allows": "{folders, plural, =0 {Klasör yok} one {# klasör} other {# klasör}}, {programs, plural, =0 {program yok} one {# program} other {# program}}",
+      "allowsScreen": "Ekranı görebilir",
       "chosenThere": "Bu, bilgisayarın kendisinde seçilir. Bragnan burada gösterir ve değiştiremez.",
       "disconnect": "Bağlantıyı kesin",
       "disconnectAsk": "{name} bağlantısı kesilsin mi? Orada olanlar durur ve asistanınız ona artık ulaşamaz. Daha sonra tekrar bağlayabilirsiniz.",
@@ -20638,6 +20698,7 @@
       "computer_files": "Читать файлы на моём компьютере",
       "computer_change": "Изменять файлы на моём компьютере",
       "computer_run": "Запустить программу на моём компьютере",
+      "computer_look": "Посмотреть экран моего компьютера",
       "github_commit": "Сделать коммит на GitHub",
       "github_pull_request": "Открыть pull request на GitHub",
       "github_read": "Прочитать на GitHub",
@@ -20759,7 +20820,8 @@
         "files_to_delete": "Файлы для отправки в корзину",
         "program_to_run": "Программа для запуска",
         "arguments": "Аргументы",
-        "starts_in": "Запуск из"
+        "starts_in": "Запуск из",
+        "for_minutes": "Для этого запроса, максимум в минутах"
       }
     },
     "presence": {
@@ -21154,6 +21216,7 @@
       "unnamed": "Компьютер без имени",
       "nothingAllowed": "Пока ничего не разрешено",
       "allows": "{folders, plural, =0 {Нет папок} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {нет программ} one {# программа} few {# программы} many {# программ} other {# программы}}",
+      "allowsScreen": "Он может видеть экран",
       "chosenThere": "Это выбрано на самом компьютере. Bragnan показывает это здесь и не может изменить.",
       "disconnect": "Отключить",
       "disconnectAsk": "Отключить {name}? Все, что там происходит, остановится, и ваш помощник больше не сможет до него добраться. Вы сможете подключить его снова позже.",
@@ -21667,6 +21730,7 @@
       "computer_files": "Читати файли на моєму комп’ютері",
       "computer_change": "Змінювати файли на моєму комп’ютері",
       "computer_run": "Запустити програму на моєму комп’ютері",
+      "computer_look": "Подивитися на екран мого комп’ютера",
       "github_commit": "Зробити коміт на GitHub",
       "github_pull_request": "Відкрити pull request на GitHub",
       "github_read": "Прочитати на GitHub",
@@ -21788,7 +21852,8 @@
         "files_to_delete": "Файли для видалення",
         "program_to_run": "Програма для запуску",
         "arguments": "Аргументи",
-        "starts_in": "Починається в"
+        "starts_in": "Починається в",
+        "for_minutes": "Для цього запиту, щонайбільше хвилин"
       }
     },
     "presence": {
@@ -22183,6 +22248,7 @@
       "unnamed": "Комп’ютер без назви",
       "nothingAllowed": "Поки нічого не дозволено",
       "allows": "{folders, plural, =0 {Жодної папки} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {жодної програми} one {# програма} few {# програми} many {# програм} other {# програми}}",
+      "allowsScreen": "Він може бачити екран",
       "chosenThere": "Це вибрано на самому комп’ютері. Bragnan показує це тут і не може змінити.",
       "disconnect": "Відключити",
       "disconnectAsk": "Відключити {name}? Те, що там відбувається, зупиниться, і ваш помічник більше не зможе до нього дістатися. Ви можете підключити його пізніше.",

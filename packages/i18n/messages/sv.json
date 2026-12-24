@@ -1727,7 +1727,8 @@
         "files_to_delete": "Filer att lägga i papperskorgen",
         "program_to_run": "Program att köra",
         "arguments": "Argument",
-        "starts_in": "Startar i"
+        "starts_in": "Startar i",
+        "for_minutes": "För denna förfrågan, högst i minuter"
       },
       "oneByOne": "Svara en i taget",
       "together": "Svara alla på en gång ({count})",
@@ -1826,6 +1827,7 @@
     },
     "live": {
       "open": "Titta på webbläsaren",
+      "screen": "Se vad den såg av min skärm",
       "pictures": "{count, plural, one {Se bilden av webbläsaren} other {Se de # bilderna av webbläsaren}}"
     },
     "stopping": "Jag stoppar…",
@@ -4512,12 +4514,13 @@
   },
   "computers": {
     "title": "Mina datorer",
-    "intro": "Låt din assistent arbeta på din egen dator: öppna filer, sortera dem, starta program. Du väljer vad den får göra på själva datorn, och ingen kan ändra det härifrån.",
+    "intro": "Låt din assistent arbeta på din egen dator: öppna filer, sortera dem, starta program, se din skärm för att hjälpa dig. Du väljer vad den får göra på datorn själv, och ingen kan ändra det härifrån.",
     "none": "Ingen dator är ansluten.",
     "unnamed": "Dator utan namn",
     "connect": "Anslut en dator",
     "nothingAllowed": "Inget är tillåtet än",
     "allows": "{folders, plural, =0 {Ingen mapp} one {# mapp} other {# mappar}}, {programs, plural, =0 {inget program} one {# program} other {# program}}",
+    "allowsScreen": "Den får se skärmen",
     "limit": "Den som tar kontroll över denna Bragnan skulle kunna göra på dina datorer vad du tillåter där utan att bli tillfrågad, och inget mer. Tillåt bara det du behöver.",
     "all": "Alla mina datorer",
     "gone": "Denna dator är inte längre ansluten.",
@@ -4536,6 +4539,7 @@
     "folderRead": "Endast läsa",
     "folderWrite": "Läsa och ändra",
     "program": "Starta detta program",
+    "screen": "Se skärmen",
     "ask": {
       "here": "frågar dig på datorn varje gång",
       "app": "frågar dig i Bragnan varje gång",
@@ -4558,7 +4562,8 @@
       "make_folder": "Skapa en mapp",
       "move": "Flytta eller byt namn",
       "delete": "Lägg i papperskorgen",
-      "run": "Starta ett program"
+      "run": "Starta ett program",
+      "look": "Titta på skärmen"
     },
     "outcomes": {
       "working": "Pågår",
@@ -6258,6 +6263,8 @@
     "thenWrite": "Chatten visas här som länkad inom några sekunder. Skriv sedan till din assistent i {channel}.",
     "expires": "Koden fungerar en gång, fram till {time}.",
     "open": "Öppna {channel}",
+    "qr": "QR-kod som öppnar {channel}",
+    "scan": "Eller skanna den här koden med telefonen som har {channel}.",
     "notifyOnly": "Endast aviseringar",
     "notifyOnlyIntro": "Dessa appar tar bara emot dina aviseringar: ange vart var och en skickar dem. Din assistent läser inget där.",
     "notSet": "Inte inställt",
@@ -7378,6 +7385,14 @@
     "typeHint": "Går till det valda fältet på sidan. Döljs när du skriver.",
     "send": "Skicka",
     "privacy": "Det du skriver går endast till sidan och sparas inte. Lösenord förblir dolda för din assistent."
+  },
+  "sight": {
+    "title": "Vad din assistent såg av din skärm",
+    "seen": "{computer}, {date}",
+    "picture": "Bild av skärmen på {computer}",
+    "waiting": "Väntar på bilden…",
+    "gone": "Det finns ingen bild längre: förfrågan avslutades, eller så var det för länge sedan.",
+    "privacy": "Endast den senaste bilden, så som din assistent fick den. Den raderas när förfrågan avslutas."
   },
   "browserSettings": {
     "title": "Webbläsare",
@@ -9622,6 +9637,7 @@
       "computer_files": "Läs filer på min dator",
       "computer_change": "Ändra filer på min dator",
       "computer_run": "Kör ett program på min dator",
+      "computer_look": "Se min dators skärm",
       "github_commit": "Gör en commit på GitHub",
       "github_pull_request": "Öppna en pull request",
       "github_read": "Läs på GitHub",
@@ -9746,6 +9762,7 @@
       "computer_files": "Listar, hittar och läser filer i de mappar du tillåtit på din dator.",
       "computer_change": "Skriver, flyttar och tar bort filer i de mappar du tillåtit på din dator.",
       "computer_run": "Startar ett program som du tillåtit på din dator, och läser vad det svarar.",
+      "computer_look": "Tittar på skärmen på din dator, när du har tillåtit det där.",
       "github_commit": "Sparar ändringar i filer på en separat gren, aldrig huvudgrenen.",
       "github_pull_request": "Föreslår ändringarna i en gren för granskning.",
       "github_read": "Läser en fil eller en mapp i ett arkiv.",
@@ -9870,6 +9887,7 @@
       "computer_files": "Listar en mapp, hittar filer efter deras namn, läser en textfil eller kopierar en fil till dina Filer för att öppna den där. Endast i de mappar du valde på den datorn; de som innehåller nycklar och lösenord är alltid utom räckhåll. Den frågar dig varje gång, på datorn eller i Bragnan, om du inte valde annorlunda för den mappen, på själva datorn.",
       "computer_change": "Skriver en textfil, kopierar en av dina Filer dit, skapar en mapp, flyttar, byter namn eller tar bort. Endast i de mappar där du tillåtit ändringar, på den datorn. Det som tas bort går till datorns papperskorg. Den frågar dig varje gång, på datorn eller i Bragnan, om du inte valde annorlunda för den mappen. Efter att den har läst något utifrån, frågar den dig alltid.",
       "computer_run": "Startar ett av de program du tillåtit på den datorn, med dess argument, i högst {$computerRunMinutes} minuter, och läser vad det svarar. Det finns ingen kommandorad: inget annat kan startas. Programmet körs som du, och kan göra allt som du kan göra med det. Den frågar dig varje gång, på datorn eller i Bragnan, om du inte valde annorlunda för det programmet. Efter att den har läst något utifrån, frågar den dig alltid.",
+      "computer_look": "Tar en bild av skärmen på din dator som den är i det ögonblicket, med namnen på fönstren och orden i det främsta, för att hjälpa dig med vad du har öppet. Endast om du har tillåtit det på den datorn. Ditt ja, på datorn eller i Bragnan, gäller för denna förfrågan, högst {$computerLookMinutes} minuter. Fönstren för de lösenordshanterare som Bragnan känner till täcks över innan bilden lämnar datorn, och en låst skärm visar ingenting. Modellen som svarar ser bilden; Bragnan raderar den när förfrågan avslutas.",
       "github_commit": "Skriver och tar bort filer i ett repository i en commit, på en separat branch och aldrig på main. Endast textfiler, upp till {$githubFiles} åt gången. Din main-branch ändras endast när du mergar pull requesten.",
       "github_pull_request": "Öppnar en pull request i ett av dina repositories, för att föreslå ändringarna i en branch för granskning. Den mergar den inte.",
       "github_read": "Läser en fil i ett av dina repositories, eller listar en mapp, på den branch, tag eller commit du anger.",

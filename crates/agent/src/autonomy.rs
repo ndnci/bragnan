@@ -41,7 +41,8 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         // Their own computer: what they chose there answers, never a setting of the instance (ADR-0144).
         crate::tools::computer::COMPUTER_FILES
         | crate::tools::computer::COMPUTER_CHANGE
-        | crate::tools::computer::COMPUTER_RUN => Some(Stake::Person),
+        | crate::tools::computer::COMPUTER_RUN
+        | crate::tools::computer::COMPUTER_LOOK => Some(Stake::Person),
         "card_issue" => Some(Stake::Pay),
         "browser_act" if arg("action") == Some("pay") => Some(Stake::Pay),
         "find_credentials" if arg("for") == Some("payment") => Some(Stake::Pay),

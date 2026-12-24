@@ -5422,6 +5422,27 @@ export function useRunBrowser(runId: string, enabled = true) {
   });
 }
 
+/** What the assistant saw last of the person's own screen, while it works on a request (ADR-0147). */
+export function useRunSight(runId: string, enabled: boolean) {
+  const qc = useQueryClient();
+  const queryKey = ["runs", runId, "sight"] as const;
+  return useQuery({
+    queryKey,
+    queryFn: async () => {
+      const last = qc.getQueryData<Schemas["ComputerSight"]>(queryKey);
+      const answer = await api.GET("/api/v1/runs/{id}/computer", {
+        params: { path: { id: runId }, query: { after: last?.id } },
+      });
+      // The one that is shown already is still the last.
+      return last && answer.response.status === 204 ? last : unwrap(Promise.resolve(answer));
+    },
+    enabled,
+    // Nothing of a screen stays in the memory of the page.
+    gcTime: 0,
+    refetchInterval: enabled ? 2_000 : false,
+  });
+}
+
 /** Takes over the page of a run's browser, or gives it back to the assistant. */
 export function useBrowserControl(runId: string) {
   const qc = useQueryClient();

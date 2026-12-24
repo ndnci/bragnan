@@ -1727,7 +1727,8 @@
         "files_to_delete": "File da mettere nel cestino",
         "program_to_run": "Programma da eseguire",
         "arguments": "Argomenti",
-        "starts_in": "Avvia in"
+        "starts_in": "Avvia in",
+        "for_minutes": "Per questa richiesta, al massimo in minuti"
       },
       "oneByOne": "Rispondi uno per uno",
       "together": "Rispondi a tutti insieme ({count})",
@@ -1826,6 +1827,7 @@
     },
     "live": {
       "open": "Guarda il browser",
+      "screen": "Vedi cosa ha visto del mio schermo",
       "pictures": "{count, plural, one {Guarda l'immagine del browser} other {Guarda le # immagini del browser}}"
     },
     "stopping": "Mi sto fermando…",
@@ -4512,12 +4514,13 @@
   },
   "computers": {
     "title": "I miei computer",
-    "intro": "Lascia che il tuo assistente lavori sul tuo computer: apra file, li ordini, avvii programmi. Scegli tu cosa può fare sul computer stesso, e nessuno può cambiarlo da qui.",
+    "intro": "Lascia che il tuo assistente lavori sul tuo computer: apra file, li ordini, avvii programmi, veda il tuo schermo per aiutarti. Scegli tu cosa può fare sul computer stesso, e nessuno può cambiarlo da qui.",
     "none": "Nessun computer è collegato.",
     "unnamed": "Computer senza nome",
     "connect": "Collega un computer",
     "nothingAllowed": "Niente è ancora consentito",
     "allows": "{folders, plural, =0 {Nessuna cartella} one {# cartella} other {# cartelle}}, {programs, plural, =0 {nessun programma} one {# programma} other {# programmi}}",
+    "allowsScreen": "Può vedere lo schermo",
     "limit": "Chiunque prenda il controllo di questo Bragnan potrebbe fare sui tuoi computer ciò che permetti lì senza essere chiesto, e niente di più. Permetti solo ciò di cui hai bisogno.",
     "all": "Tutti i miei computer",
     "gone": "Questo computer non è più collegato.",
@@ -4536,6 +4539,7 @@
     "folderRead": "Sola lettura",
     "folderWrite": "Leggi e modifica",
     "program": "Avvia questo programma",
+    "screen": "Vedi lo schermo",
     "ask": {
       "here": "ti chiede sul computer ogni volta",
       "app": "ti chiede in Bragnan ogni volta",
@@ -4558,7 +4562,8 @@
       "make_folder": "Crea una cartella",
       "move": "Sposta o rinomina",
       "delete": "Metti nel cestino",
-      "run": "Avvia un programma"
+      "run": "Avvia un programma",
+      "look": "Guarda lo schermo"
     },
     "outcomes": {
       "working": "In corso",
@@ -6258,6 +6263,8 @@
     "thenWrite": "La chat viene visualizzata qui come collegata entro pochi secondi. Poi scrivi al tuo assistente in {channel}.",
     "expires": "Il codice funziona una volta, fino alle {time}.",
     "open": "Apri {channel}",
+    "qr": "Codice QR che apre {channel}",
+    "scan": "Oppure scansiona questo codice con il telefono che ha {channel}.",
     "notifyOnly": "Solo notifiche",
     "notifyOnlyIntro": "Queste app ricevono solo le tue notifiche: indica dove ciascuna le invia. Il tuo assistente non legge nulla lì.",
     "notSet": "Non impostato",
@@ -7378,6 +7385,14 @@
     "typeHint": "Va nel campo selezionato sulla pagina. Nascosto mentre scrivi.",
     "send": "Invia",
     "privacy": "Ciò che scrivi va solo alla pagina e non viene salvato. Le password restano nascoste al tuo assistente."
+  },
+  "sight": {
+    "title": "Cosa ha visto il tuo assistente del tuo schermo",
+    "seen": "{computer}, {date}",
+    "picture": "Immagine dello schermo di {computer}",
+    "waiting": "In attesa dell'immagine…",
+    "gone": "Non c'è più alcuna immagine: la richiesta è terminata o è passato troppo tempo.",
+    "privacy": "Solo l'ultima immagine, così come l'ha ricevuta il tuo assistente. Viene eliminata quando la richiesta termina."
   },
   "browserSettings": {
     "title": "Browser",
@@ -9622,6 +9637,7 @@
       "computer_files": "Leggi file sul mio computer",
       "computer_change": "Modifica file sul mio computer",
       "computer_run": "Esegui un programma sul mio computer",
+      "computer_look": "Vedi lo schermo del mio computer",
       "github_commit": "Fare un commit su GitHub",
       "github_pull_request": "Aprire una pull request",
       "github_read": "Leggere su GitHub",
@@ -9746,6 +9762,7 @@
       "computer_files": "Elenca, trova e legge file nelle cartelle che hai permesso sul tuo computer.",
       "computer_change": "Scrive, sposta ed elimina file nelle cartelle che hai permesso sul tuo computer.",
       "computer_run": "Avvia un programma che hai permesso sul tuo computer e legge cosa risponde.",
+      "computer_look": "Guarda lo schermo del tuo computer, quando lo hai autorizzato.",
       "github_commit": "Salva modifiche ai file su un ramo separato, mai su quello principale.",
       "github_pull_request": "Propone le modifiche di un ramo per la revisione.",
       "github_read": "Legge un file o una cartella di un repository.",
@@ -9870,6 +9887,7 @@
       "computer_files": "Elenca una cartella, trova file per nome, legge un file di testo o copia un file nei tuoi File per aprirlo lì. Solo nelle cartelle che hai scelto su quel computer; quelle che contengono chiavi e password sono sempre fuori portata. Ti chiede ogni volta, sul computer o in Bragnan, a meno che tu non abbia scelto diversamente per quella cartella, sul computer stesso.",
       "computer_change": "Scrive un file di testo, copia uno dei tuoi File lì, crea una cartella, sposta, rinomina o elimina. Solo nelle cartelle in cui hai permesso modifiche, su quel computer. Ciò che elimina va nel cestino del computer. Ti chiede ogni volta, sul computer o in Bragnan, a meno che tu non abbia scelto diversamente per quella cartella. Dopo aver letto qualcosa dall'esterno, ti chiede sempre.",
       "computer_run": "Avvia uno dei programmi che hai permesso su quel computer, con i suoi argomenti, per al massimo {$computerRunMinutes} minuti, e legge cosa risponde. Non c'è riga di comando: nient'altro può essere avviato. Il programma viene eseguito come te, e può fare tutto ciò che puoi fare con esso. Ti chiede ogni volta, sul computer o in Bragnan, a meno che tu non abbia scelto diversamente per quel programma. Dopo aver letto qualcosa dall'esterno, ti chiede sempre.",
+      "computer_look": "Scatta un'immagine dello schermo del tuo computer così com'è in quel momento, con i nomi delle finestre e le parole di quella in primo piano, per aiutarti con ciò che hai aperto. Solo se lo hai autorizzato su quel computer. Il tuo sì, sul computer o in Bragnan, vale per quella richiesta, al massimo {$computerLookMinutes} minuti. Le finestre dei gestori di password che Bragnan conosce vengono coperte prima che l'immagine lasci il computer, e uno schermo bloccato non mostra nulla. Il modello che risponde vede l'immagine; Bragnan la elimina quando la richiesta termina.",
       "github_commit": "Scrive e toglie file di un repository in un solo commit, su un ramo separato e mai su quello principale. Solo file di testo, fino a {$githubFiles} alla volta. Il ramo principale cambia solo quando unisci la pull request.",
       "github_pull_request": "Apre una pull request in uno dei tuoi repository, per proporre alla revisione le modifiche di un ramo. Non la unisce.",
       "github_read": "Legge un file di uno dei tuoi repository, o elenca una cartella, sul ramo, tag o commit che indichi.",

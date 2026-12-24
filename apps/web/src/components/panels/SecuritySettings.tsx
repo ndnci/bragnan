@@ -1,10 +1,9 @@
 "use client";
 
-import { Alert, Button, PasswordInput, Skeleton, TextInput } from "@mantine/core";
+import { Alert, Button, PasswordInput, TextInput } from "@mantine/core";
 import { IconAlertTriangle, IconCopy, IconDownload, IconShieldCheck } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import QRCode from "qrcode";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import {
   useDisableTwoFactor,
   useRecoveryCodes,
@@ -16,6 +15,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { QrCode } from "../QrCode";
 import { useNoPasswordNote } from "./PasswordSettings";
 import { PanelSkeleton, useNotify } from "./ui";
 
@@ -116,20 +116,8 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
   const confirm = useTwoFactorConfirm();
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
-  const [qr, setQr] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const secret = setup.data;
-
-  useEffect(() => {
-    if (!secret) return;
-    let live = true;
-    void QRCode.toDataURL(secret.uri, { margin: 1, width: 180 }).then((url) => {
-      if (live) setQr(url);
-    });
-    return () => {
-      live = false;
-    };
-  }, [secret]);
 
   const start = (e: FormEvent) => {
     e.preventDefault();
@@ -177,13 +165,7 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
         <li>{t("step2")}</li>
       </ol>
       <div className="flex flex-wrap items-center gap-4">
-        {qr ? (
-          // A data URL generated in the browser; nothing is fetched.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={qr} alt={t("qrAlt")} width={180} height={180} className="rounded-lg bg-white" />
-        ) : (
-          <Skeleton height={180} width={180} radius="md" />
-        )}
+        <QrCode value={secret.uri} alt={t("qrAlt")} size={180} />
         <div className="flex words flex-col gap-1">
           <span className="text-xs text-muted">{t("manual")}</span>
           <code

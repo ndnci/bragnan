@@ -226,6 +226,8 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("answer_live", READ_AGAIN),
     ("proposals", PASSING),
     ("browser_sessions", PASSING),
+    // The last picture of a screen, gone when its request ends.
+    ("computer_sights", PASSING),
     ("notifications", PASSING),
     ("notification_deliveries", PASSING),
     ("app_events", PASSING),
