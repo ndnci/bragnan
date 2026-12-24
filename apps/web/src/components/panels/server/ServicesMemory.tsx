@@ -74,7 +74,7 @@ export function ServicesMemory({
               data-testid={`memory-${m.service}`}
               className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3"
             >
-              <div className="flex min-w-0 flex-col gap-1.5 sm:flex-[1_1_280px]">
+              <div className="flex min-w-0 basis-full flex-col gap-1.5 sm:flex-[1_1_280px]">
                 <b className="text-sm">{name(m.service)}</b>
                 <span className="text-xs text-muted">
                   {most === null
