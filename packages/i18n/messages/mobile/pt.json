@@ -6,7 +6,7 @@
     "back": "Voltar",
     "error": "Algo correu mal.",
     "wrongPassword": "Esta palavra-passe não está correta.",
-    "role": "A sua função nesta instância não permite isso. Pergunte a alguém que gere pessoas lá.",
+    "role": "A sua função nesta instância não permite isso. Peça a alguém que gere pessoas aí.",
     "offline": "Não é possível contactar {host}. Verifique a sua ligação.",
     "done": "Concluído",
     "leaveDemo": "Sair da demonstração"
@@ -74,29 +74,29 @@
     "cameraDenied": "Permita a câmara para tirar uma fotografia."
   },
   "cards": {
-    "title": "Solicitações",
-    "close": "Fechar as solicitações",
-    "topics": "{count, plural, one {# solicitação} other {# solicitações}}",
+    "title": "Pedidos",
+    "close": "Fechar os pedidos",
+    "topics": "{count, plural, one {# pedido} other {# pedidos}}",
     "count": "{count, plural, one {# pergunta} other {# perguntas}}",
     "openLabel": "Abrir “{title}”: {state}",
-    "new": "Nova solicitação",
+    "new": "Novo pedido",
     "putAway": "Guardar “{title}”",
     "gone": "Será eliminada {time}",
-    "step": "Passo {at} de {count}: {title}",
+    "step": "Etapa {at} de {count}: {title}",
     "state": {
       "queued": "A aguardar a sua vez",
-      "running": "Em andamento",
+      "running": "Em curso",
       "waiting": "A aguardar por si",
-      "paused": "Pausada",
-      "blocked": "Bloqueada: não pôde terminar",
-      "stopped": "Parada por si",
-      "unread": "Concluída: nova resposta",
-      "done": "Concluída"
+      "paused": "Em pausa",
+      "blocked": "Bloqueado: não pôde ser concluído",
+      "stopped": "Interrompido por si",
+      "unread": "Concluído: nova resposta",
+      "done": "Concluído"
     },
     "held": {
       "label": "Continua “{title}”",
-      "about": "A sua próxima mensagem continua com este tópico, independentemente do que disser.",
-      "leave": "Deixe o Bragnan escolher o tópico da sua próxima mensagem"
+      "about": "A sua próxima mensagem dará continuidade a este tópico, a menos que seja claramente sobre outra coisa.",
+      "leave": "Deixe Bragnan escolher o tópico da sua próxima mensagem"
     },
     "search": "Encontre um pedido por suas palavras",
     "noneFound": "Nenhum pedido corresponde.",
@@ -206,8 +206,8 @@
       "firstView": "Voltar à primeira vista",
       "gone": "Este ficheiro já não está em Ficheiros.",
       "broken": "Este ficheiro não pode ser exibido em 3D.",
-      "tooLarge": "Este ficheiro é muito grande para ser exibido aqui. Transfira-o para abri-lo num programa 3D.",
-      "noWebGL": "Este navegador não consegue desenhar esta cena em 3D. Ative a aceleração gráfica ou abra o Bragnan em outro navegador.",
+      "tooLarge": "Este ficheiro é muito grande para ser exibido aqui. Transfira-o para o abrir num programa 3D.",
+      "noWebGL": "Este navegador não consegue desenhar esta cena em 3D. Ative a aceleração gráfica ou abra o Bragnan noutro navegador.",
       "onAnother": "Este modelo é demasiado detalhado para a visualização do próprio telemóvel. Abra-o com outra aplicação, ou no Bragnan num computador.",
       "open": "Abrir com outra aplicação",
       "turn": "Deslize um dedo para o rodar."
@@ -252,7 +252,7 @@
         "off": "A API {api} está desligada.",
         "no_key": "{api} não tem uma chave que funcione.",
         "read_only": "A API {api} pode ser lida, mas não alterada. Pode permitir alterações nas definições dela.",
-        "no_connection": "Nenhuma API chamada {api} está conectada.",
+        "no_connection": "Nenhuma API chamada {api} está ligada.",
         "not_allowed": "As suas permissões não permitem que o Bragnan use esta API.",
         "unauthorized": "{api} recusou a chave, ou a chave não dá acesso a isto.",
         "not_found": "{api} não tem nada neste endereço.",
@@ -366,8 +366,8 @@
     }
   },
   "files": {
-    "upload": "Carregar",
-    "uploaded": "{name} carregado.",
+    "upload": "Transferir",
+    "uploaded": "{name} transferido.",
     "empty": "Nenhum ficheiro aqui.",
     "root": "Ficheiros",
     "open": "Abrir {name}",
@@ -432,18 +432,18 @@
     }
   },
   "filed": {
-    "moved": "Isso é sobre outra coisa, então Bragnan o arquivou no seu tópico “{title}”.",
+    "moved": "Isso é sobre outra coisa, então Bragnan arquivou-o no seu tópico “{title}”.",
     "openedNew": "Isso é sobre outra coisa, então Bragnan abriu um tópico para isso: “{title}”.",
     "joined": "Arquivado no seu tópico “{title}”.",
     "exists": "Já tem um tópico sobre isso, “{title}”: o seu pedido está lá.",
-    "looksLike": "Isso parece outro dos seus tópicos: “{title}”.",
-    "looksNew": "Isso parece um novo assunto.",
+    "looksLike": "Isto parece outro dos seus tópicos: “{title}”.",
+    "looksNew": "Isto parece um novo assunto.",
     "putBack": "Coloque de volta em “{title}”",
-    "keepApart": "Criar um novo tópico para esta solicitação",
+    "keepApart": "Criar um novo tópico para este pedido",
     "moveThere": "Mover para “{title}”",
-    "makeNew": "Criar um novo tópico para esta solicitação",
+    "makeNew": "Criar um novo tópico para este pedido",
     "stay": "Deixar aqui",
-    "learned": "Já tinha colocado lá uma solicitação semelhante.",
+    "learned": "Já tinha colocado lá um pedido semelhante.",
     "existing": "Mover para um tópico existente",
     "open_existing": "Escolher um tópico existente…",
     "open_new": "Criar um novo tópico…",
@@ -453,30 +453,30 @@
   "private": {
     "start": "Privado",
     "about": {
-      "with_memory": "Bragnan responde com o que sabe de si, e não se lembra de nada desta conversa.",
+      "with_memory": "Bragnan responde com o que sabe sobre si e não se lembra de nada desta conversa.",
       "blank": "O modelo não obtém nada sobre si: nenhum nome, nenhuma memória, nenhum ficheiro, nenhum calendário. Bragnan não se lembra de nada desta conversa."
     },
     "goes": "A conversa é eliminada {time} após a sua última mensagem.",
-    "limits": "O provedor do modelo ainda recebe as suas mensagens. O que Bragnan cria ou envia a seu pedido permanece, assim como os ficheiros que anexa.",
+    "limits": "O fornecedor do modelo ainda recebe as suas mensagens. O que Bragnan cria ou envia ao seu pedido permanece, assim como os ficheiros que anexa.",
     "chip": {
       "with_memory": "Privado",
       "blank": "Privado, sem memória"
     },
     "leave": "Sair desta conversa privada",
     "deleteNow": "Eliminar agora",
-    "deleteSure": "As mensagens, as etapas e as respostas são eliminadas permanentemente. O que ainda funciona é interrompido."
+    "deleteSure": "As mensagens, as etapas e as respostas são eliminadas permanentemente. O que ainda está a funcionar é interrompido."
   },
   "helpers": {
-    "title": "Ajudantes a trabalhar",
+    "title": "Ajudantes no trabalho",
     "count": "{count, plural, one {# ajudante} other {# ajudantes}}",
-    "working": "{count, plural, one {# ajudante} other {# ajudantes}}, {working} a trabalhar",
+    "working": "{count, plural, one {# ajudante} other {# ajudantes}}, {working} no trabalho",
     "named": "Ajudante {number} · {goal}",
     "nameless": "Ajudante {number}",
     "state": {
       "queued": "A aguardar a sua vez",
       "running": "A trabalhar",
       "waiting_user": "A aguardar",
-      "paused": "Pausado com a sua solicitação",
+      "paused": "Pausado com o seu pedido",
       "succeeded": "Concluído",
       "failed": "Não concluiu a sua parte",
       "cancelled": "Parado",
@@ -495,6 +495,6 @@
   },
   "imports": {
     "server": "De um servidor (SSH), na aplicação web",
-    "notRead": "Não foi possível ler este ficheiro: não parece o arquivo comprimido de um assistente."
+    "notRead": "Não foi possível ler este ficheiro: não parece o ficheiro comprimido de um assistente."
   }
 }

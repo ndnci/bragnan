@@ -122,7 +122,7 @@
       },
       "account": {
         "label": "Min Bragnan",
-        "description": "Dig, din assistent og hvad den er forbundet til"
+        "description": "Dig, din assistent og hvad den er tilknyttet"
       },
       "admin": {
         "label": "Administration",
@@ -322,7 +322,7 @@
       "outgoing": "Udgående e-mail",
       "server": "Server",
       "calendars": "Kalendere",
-      "drives": "Drev",
+      "drives": "Onlinelagring",
       "members": "Medlemmer",
       "roles": "Roller",
       "autonomy": "Autonomi",
@@ -461,7 +461,7 @@
         "devVmOnly": "På din egen computer under udvikling kører rigtige modeller kun i udviklings-VM'et.",
         "chatgpt": {
           "name": "ChatGPT-abonnement",
-          "what": "Bragnan svarer med dit ChatGPT-abonnement (Plus, Pro, Business...) i stedet for en API-nøgle. Hvad det bruger, tæller med i dit abonnements begrænsninger.",
+          "what": "Bragnan svarer med dit ChatGPT-abonnement (Plus, Pro, Business...) i stedet for en API-nøgle. Det, det bruger, tæller med i dit abonnements begrænsninger.",
           "next": "OpenAIs side åbner i denne fane. Log ind og giv Bragnan tilladelse, så kommer du tilbage hertil.",
           "button": "Fortsæt med ChatGPT",
           "again": "Fortsæt som {email}",
@@ -504,7 +504,7 @@
         },
         "welcome": {
           "title": "Du bruger dit ChatGPT-abonnement",
-          "body": "Bragnan svarer nu med dit ChatGPT-abonnement. Hvad det bruger, tæller med i dit abonnements begrænsninger, ligesom når du bruger ChatGPT. Du kan se dit forbrug og slå dette fra i ChatGPTs indstillinger til enhver tid.",
+          "body": "Bragnan svarer nu med dit ChatGPT-abonnement. Det, det bruger, tæller med i dit abonnements begrænsninger, ligesom når du bruger ChatGPT. Du kan se dit forbrug og slå dette fra i ChatGPTs indstillinger til enhver tid.",
           "gotIt": "Forstået"
         },
         "outcome": {
@@ -512,10 +512,10 @@
             "connected": "Logget ind på ChatGPT. Bragnan bruger dit abonnement igen.",
             "plan_off": "Du loggede ind, men Bragnan fik ikke lov til at bruge din plan. Fortsæt med ChatGPT igen og tillad det.",
             "account_mismatch": "OpenAI svarede for en anden ChatGPT-konto end den valgte. Log ind med den konto, eller brug en anden konto.",
-            "loopback_only": "OpenAI sender dig kun tilbage til den computer, Bragnan kører på. Åbn Bragnan på den computer, på http://localhost eller http://127.0.0.1, for at logge ind."
+            "loopback_only": "OpenAI sender dig kun tilbage til den computer, Bragnan kører på. Åbn Bragnan på den computer på http://localhost eller http://127.0.0.1 for at logge ind."
           },
           "openrouter": {
-            "connected": "OpenRouter tilsluttet. Dets nøgle er gemt krypteret."
+            "connected": "OpenRouter forbundet. Dets nøgle er gemt krypteret."
           }
         }
       },
@@ -642,7 +642,7 @@
         },
         "speech": {
           "name": "Oplæsning",
-          "help": "Læser en tekst højt i en lydfil. Stemmen, der svarer dig, vælges i Stemme."
+          "help": "Læser en tekst højt ind i en lydfil. Stemmen, der svarer dig, vælges i Stemme."
         },
         "automatic": "Ingen modeller valgt: {model} ({provider}) bruges, fra den første tilsluttede tjeneste, der kan gøre det.",
         "keptPrivate": "En tilsluttet tjeneste kunne gøre det, men den private profil lader intet forlade din infrastruktur. Tilslut en lokal model, eller vælg en anden profil.",
@@ -668,7 +668,7 @@
         "model": "Let model",
         "remove": "Fjern den lette model",
         "add": "Tilføj en let model",
-        "help": "En billigere, hurtigere model til korte, enkle spørgsmål. Så snart forespørgslen kræver en handling, overtager modellerne ovenfor. Du ser det hver gang."
+        "help": "En billigere, hurtigere model til korte, enkle spørgsmål. Så snart anmodningen kræver en handling, overtager modellerne ovenfor. Du ser det hver gang."
       },
       "addModel": "Tilføj en model",
       "addFallback": "Tilføj en fallback",
@@ -782,7 +782,7 @@
     "embeddings": {
       "title": "Hukommelsessøgning",
       "adminOnly": "Kun en administrator kan ændre, hvordan hukommelsessøgning fungerer.",
-      "intro": "Søgning kan finde dine minder og dokumenter ud fra, hvad de betyder, ikke kun de ord, du skriver. Til det omdanner en model hver tekst til tal, der fanger dens betydning.",
+      "intro": "Søgning kan finde dine erindringer og dokumenter ud fra, hvad de betyder, ikke kun de ord, du skriver. Til det omdanner en model hver tekst til tal, der fanger dens betydning.",
       "state": "Søgning bruger nu:",
       "unavailable": "Kun ord",
       "local": "På denne server",
@@ -798,7 +798,7 @@
       "provider": "Delt udbyder",
       "model": "Indlejringsmodel",
       "allowRemote": "Tillad at sende privat tekst til denne udbyder",
-      "allowRemoteHelp": "Nødvendigt for udbydere uden for dit netværk. Dine minder og dokumenter ville forlade denne server.",
+      "allowRemoteHelp": "Nødvendigt for udbydere uden for dit netværk. Dine erindringer og dokumenter ville forlade denne server.",
       "modelInfo": "Modellen, der gør, at søgning forstår, hvad dine tekster betyder.",
       "unavailableInfo": "Uden en model finder søgning kun de nøjagtige ord, du skriver.",
       "localInfo": "Dine tekster læses her og sendes ikke til nogen.",
@@ -921,7 +921,7 @@
           "server": "Der er ikke brug for hukommelse her til en model. Udbyderen kan opkræve betaling for det, den beregner."
         },
         "off": {
-          "found": "Kun de ord, der er skrevet: en hukommelse på et andet sprog eller sagt med andre ord, bliver overset. Assistenten vælger også sine værktøjer efter ord, på engelsk og på dit sprog: den kan overse et, som en anmodning kun antyder.",
+          "found": "Kun de ord, der er skrevet: en erindring på et andet sprog eller sagt med andre ord, bliver overset. Assistenten vælger også sine værktøjer efter ord, på engelsk og på dit sprog: den kan overse et, som en anmodning kun antyder.",
           "texts": "Læses på denne server og sendes ikke til nogen.",
           "server": "Ingen model forbliver i hukommelsen: {name} ville tage {memory}."
         }
@@ -974,7 +974,7 @@
       },
       "workshop": {
         "label": "Værksted",
-        "hint": "Hver person får et område, hvor sin assistent installerer software og opbevarer det: værktøjer, biblioteker, projekter. Sandkassen downloader sit image (ca. {$workshopImageMb} MB); hvert værksted har plads til op til {$workshopGb} GB, medmindre serveren siger andet. Når det er slukket, fjernes image, og det, folk har installeret, bliver, til det tændes igen.",
+        "hint": "Hver person får et område, hvor sin assistent installerer software og opbevarer det: værktøjer, biblioteker, projekter. Sandkassen downloader sit image (ca. {$workshopImageMb} MB); hvert værksted har plads til op til {$workshopGb} GB, medmindre serveren siger andet. Når det er slukket, fjernes imaget, og det, folk har installeret, bliver, til det tændes igen.",
         "missing": "Sandkassen tilbyder intet værksted: den kræver gVisor og BRAGNAN_SANDBOX_WORKSHOP_IMAGE på serveren.",
         "downloading": "Downloader værkstedets image (ca. {$workshopImageMb} MB)…",
         "ready": "Værkstedets image er på serveren.",
@@ -1023,7 +1023,7 @@
     "groups": {
       "you": "Dig",
       "assistant": "Din assistent",
-      "links": "Forbindelser",
+      "links": "Tilknytninger",
       "accounts": "Personer og regler",
       "intelligence": "Intelligens",
       "integrations": "Integrationer",
@@ -1149,7 +1149,7 @@
       "page": "Dens side",
       "pageOf": "Siden for {name}",
       "installed": "Installeret",
-      "installedInfo": "Den er på denne server. Brug, indstil eller fjern den under \"På denne server\".",
+      "installedInfo": "Den er på denne server. Brug, indstil eller fjern den under “På denne server”.",
       "download": "Download",
       "downloadName": "Download {name}",
       "downloading": "Downloader {name}",
@@ -1418,7 +1418,7 @@
       "no_local": "Denne server har ingen stemmetjeneste.",
       "no_voice": "Denne udbyder tilbyder ingen tale.",
       "secret": "Den indeholder noget, der ligner en hemmelighed. Fjern den først.",
-      "locked": "Hvælvingen er låst. Lås den op først.",
+      "locked": "Boksen er låst. Lås den op først.",
       "too_frequent": "Dette kører for ofte: lad der gå mindst {$scheduleMinutes} minutter mellem to kørsler.",
       "missing": "Dette er ikke sat op på denne server endnu.",
       "not_a_script": "Denne automatisering kører ikke et program.",
@@ -1472,8 +1472,8 @@
       "main_exists": "Du har allerede en hovedadresse.",
       "main_first": "Vælg din hovedadresse først.",
       "not_yours": "Du kan kun sende fra dine egne adresser.",
-      "members_cannot_install": "Kun administratorer installerer nye apps her. Brug Request i stedet.",
-      "member_app_limit": "Medlemmer har allerede tilføjet så mange apps som tilladt. Brug Request i stedet.",
+      "members_cannot_install": "Kun administratorer installerer nye apps her. Brug Anmodning i stedet.",
+      "member_app_limit": "Medlemmer har allerede tilføjet så mange apps som tilladt. Brug Anmodning i stedet.",
       "incompatible": "Denne version af Bragnan kan ikke køre denne app.",
       "already_requested": "Du har allerede spurgt om denne app.",
       "up_to_date": "Denne app er allerede opdateret.",
@@ -1688,7 +1688,7 @@
     "costNote": "Omkostning: {note}",
     "topic": "Emne: {title}",
     "topicNew": "Nyt emne: {title}",
-    "memoryUsed": "{count, plural, one {brugte # hukommelse} other {brugte # hukommelser}}",
+    "memoryUsed": "{count, plural, one {brugte # erindring} other {brugte # erindringer}}",
     "fromDocument": "fra “{title}”",
     "memoryStatus": {
       "confirmed": "bekræftet",
@@ -1801,7 +1801,7 @@
     "success": "Udført.",
     "retrying": "{model} svarer ikke. Nyt forsøg om {seconds, plural, one {# sekund} other {# sekunder}} ({attempt} af {attempts}).",
     "retryingNow": "{model} svarede ikke. Prøver igen ({attempt} af {attempts})…",
-    "stuck": "Den kørte i ring: startet forfra med {model}",
+    "stuck": "Den kørte i ring, så {model} startede forfra",
     "stoppedAt": {
       "max_steps": "Jeg stoppede ved grænsen for trin i én anmodning.",
       "max_tool_calls": "Jeg stoppede ved grænsen for handlinger i én anmodning.",
@@ -1815,21 +1815,21 @@
     "goOn": "Fortsæt",
     "goOnLabel": "Måder at fortsætte på",
     "atLimit": {
-      "paused": "Jeg paused ved en grænse, med alt hvad jeg har fundet indtil videre.",
+      "paused": "Jeg pauserede ved en grænse, med alt hvad jeg har fundet indtil videre.",
       "label": "En grænse blev nået",
       "why": {
-        "max_steps": "Jeg paused ved grænsen for trin i én anmodning, med alt hvad jeg har fundet indtil videre.",
-        "max_tool_calls": "Jeg paused ved grænsen for handlinger i én anmodning, med alt hvad jeg har fundet indtil videre.",
-        "budget_exceeded": "Jeg paused ved grænsen for tokens i én anmodning, med alt hvad jeg har fundet indtil videre.",
-        "time_limit": "Jeg paused på det tidspunkt, denne anmodning må arbejde, med alt hvad jeg har fundet indtil videre.",
-        "request_budget": "Jeg paused på budgettet for denne anmodning, med alt hvad jeg har fundet indtil videre.",
+        "max_steps": "Jeg pauserede ved grænsen for trin i én anmodning, med alt hvad jeg har fundet indtil videre.",
+        "max_tool_calls": "Jeg pauserede ved grænsen for handlinger i én anmodning, med alt hvad jeg har fundet indtil videre.",
+        "budget_exceeded": "Jeg pauserede ved grænsen for tokens i én anmodning, med alt hvad jeg har fundet indtil videre.",
+        "time_limit": "Jeg pauserede på det tidspunkt, denne anmodning må arbejde, med alt hvad jeg har fundet indtil videre.",
+        "request_budget": "Jeg pauserede på budgettet for denne anmodning, med alt hvad jeg har fundet indtil videre.",
         "cost_unknown": "Jeg pauserede: denne anmodning har et budget, men hvad dens model koster er ikke kendt, så intet ville stoppe den ved det beløb."
       },
       "more": "Giv den mere",
       "change": "Ændr budgettet eller tiden",
       "conclude": "Giv mig hvad du har",
       "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
-      "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller det. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
+      "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller den. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
       "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt."
     },
     "reports": {
@@ -1929,7 +1929,7 @@
     },
     "held": {
       "label": "Fortsætter “{title}”",
-      "about": "Din næste besked fortsætter med dette emne, uanset hvad den siger.",
+      "about": "Din næste besked fortsætter med dette emne, medmindre den tydeligvis handler om noget andet.",
       "leave": "Lad Bragnan vælge emnet for din næste besked"
     },
     "keep": {
@@ -2265,7 +2265,7 @@
     },
     "filing": {
       "title": "Anmodninger arkiveret af sig selv",
-      "about": "Du skriver; Bragnan finder ud af, hvad det handler om. Efter et spørgsmål om din ferie går et om din bil til emnet for din bil, selv med feriekortet åbent. Boblen fortæller, hvor en anmodning endte, med en knap til at fortryde det. Et fastgjort emne beholder, hvad du skriver i det.",
+      "about": "Du skriver; Bragnan finder ud af, hvad det handler om. Efter et spørgsmål om din ferie går en om din bil til emnet for din bil, selv med feriekortet åbent. Boblen fortæller, hvor en anmodning endte, med en knap til at fortryde det. Et fastgjort emne beholder, hvad du skriver i det.",
       "label": "Når en anmodning handler om noget andet",
       "value_instance": "Hvad dine administratorer valgte",
       "value_auto": "Flyt det og fortæl mig",
@@ -2285,7 +2285,7 @@
       "rename": "Omdøb",
       "messages": "{count, plural, one {# besked} other {# beskeder}}",
       "messagesInfo": "Beskeder arkiveret under dette emne",
-      "memories": "{count, plural, one {# hukommelse} other {# hukommelser}}",
+      "memories": "{count, plural, one {# erindring} other {# erindringer}}",
       "memoriesInfo": "Hvad Bragnan husker om dette emne",
       "activeInfo": "Sidste besked i dette emne",
       "pinned": "Fastgjort",
@@ -2352,7 +2352,7 @@
       "explore": "Udforsk {name}",
       "selected": "{name} · {kind}. Dens direkte forbindelser vises.",
       "hint": "Vælg en node for at se, hvad der er forbundet til den.",
-      "hidden": "{count, plural, one {# mere ikke vist} other {# flere ikke vist}}",
+      "hidden": "{count, plural, one {# mere ikke vist.} other {# flere ikke vist.}}",
       "depth": "Dybde",
       "steps": "{count, plural, one {# trin} other {# trin}}",
       "side": "Detaljer",
@@ -2705,7 +2705,7 @@
         "progress": "fremdrift",
         "list_id": "liste",
         "parent_id": "overordnet opgave",
-        "assignee_user_id": "tildelt til",
+        "assignee_user_id": "ansvarlig",
         "assignee_agent": "Bragnan",
         "label_ids": "etiketter",
         "accepted": "accepteret",
@@ -2958,7 +2958,7 @@
         "email": "Sendt til {address}.",
         "chat": "Sendt."
       },
-      "unseen": "Intet på skærmen? Din computer eller telefon skjuler det: se dens notifikationsindstillinger og \"Forstyr ikke\".",
+      "unseen": "Intet på skærmen? Din computer eller telefon skjuler det: se dens notifikationsindstillinger og “Forstyr ikke”.",
       "unseenEmail": "E-mail ikke der? Se i din spam-mappe.",
       "reasons": {
         "expired": "Denne enhed modtager ikke længere notifikationer, så den blev fjernet. Slå dem til der igen.",
@@ -3055,9 +3055,9 @@
       "parallel": "Kør parallelt (op til {$runsInParallel})"
     },
     "catchUp": {
-      "skip": "Spring over mislykkede kørsler",
-      "latest": "Kør den seneste mislykkede én gang",
-      "all": "Kør alle mislykkede kørsler (op til {$runsCaughtUp})"
+      "skip": "Spring over manglende kørsler",
+      "latest": "Kør den seneste manglende én gang",
+      "all": "Kør alle manglende kørsler (op til {$runsCaughtUp})"
     },
     "notifyPriorities": {
       "low": "Lav",
@@ -3380,7 +3380,7 @@
     },
     "byAgent": "Af Bragnan",
     "scan": {
-      "infected": "Karantæne",
+      "infected": "I karantæne",
       "pending": "Scanner",
       "quarantined": "En malware-scanning markerede denne fil ({detail}). Den kan ikke åbnes, downloades eller deles."
     },
@@ -3683,7 +3683,7 @@
     "shortcut": "Ctrl K",
     "title": "Søg",
     "close": "Luk søgningen",
-    "placeholder": "Søg efter steder, indstillinger, anmodninger, minder, filer, opgaver, personer…",
+    "placeholder": "Søg efter steder, indstillinger, anmodninger, erindringer, filer, opgaver, personer…",
     "empty": "Intet fundet.",
     "searching": "Søger…",
     "results": "{count, plural, =0 {Ingen resultater} one {# resultat} other {# resultater}}",
@@ -3692,7 +3692,7 @@
       "places": "Gå til",
       "settings": "Indstillinger",
       "requests": "Dine anmodninger",
-      "memories": "Minder",
+      "memories": "Erindringer",
       "files": "Filer",
       "tasks": "Opgaver",
       "people": "Personer"
@@ -3738,8 +3738,8 @@
       "channel": "Chat-app",
       "mcp": "En anden app (MCP)",
       "import": "Import",
-      "learning": "Læring fra en forespørgsel",
-      "teaching": "Skriver eksempler"
+      "learning": "Læring fra en anmodning",
+      "teaching": "Skrivning af eksempler"
     },
     "steps": "{count, plural, one {# trin} other {# trin}}",
     "helpers": "{count, plural, one {# hjælper} other {# hjælpere}}",
@@ -3759,12 +3759,12 @@
     "stop": "Stop",
     "confirmStop": "Stop denne kørsel? Trin allerede udført forbliver udført.",
     "fields": {
-      "kind": "Type",
+      "kind": "Slags",
       "status": "Status",
       "tool": "Værktøj",
       "model": "Model",
       "duration": "Varighed",
-      "usage": "Anvendelse",
+      "usage": "Brug",
       "summary": "Hvad skete der"
     },
     "kind": {
@@ -3806,7 +3806,7 @@
     }
   },
   "vault": {
-    "search": "Søg i vaulten",
+    "search": "Søg i boksen",
     "filter": "Vis",
     "items": "Boks-elementer",
     "loading": "Indlæser",
@@ -3815,7 +3815,7 @@
     "pick": "Vælg et element, eller tilføj et.",
     "gone": "Dette element er ikke længere tilgængeligt.",
     "noMatch": "Intet element matcher.",
-    "emptyList": "Din vault er tom. Tilføj et login, en API-nøgle, en note eller en engangskode.",
+    "emptyList": "Din boks er tom. Tilføj et login, en API-nøgle, en note eller en engangskode.",
     "notice": "Elementer er krypteret i hvile. Bragnan dekrypterer dem på serveren for at vise dem til dig eller bruge dem med din tilladelse: det er ikke zero-knowledge.",
     "filters": {
       "all": "Alle",
@@ -3878,7 +3878,7 @@
       "save": "Gem",
       "expiryPlaceholder": "MM/ÅÅ",
       "cardHelp": "Assistenten ser aldrig dette kort: det udfylder en betaling med det og betaler kun, når du godkender, eller en købsregel tillader det. Et virtuelt kort med et forbrugsloft, som mange banker tilbyder, er det sikreste valg.",
-      "codeDropping": "Fjern markeringen af \"Fjern engangskoden\" for at indtaste en ny."
+      "codeDropping": "Fjern markeringen af “Fjern engangskoden” for at indtaste en ny."
     },
     "show": "Vis",
     "hide": "Skjul",
@@ -4140,7 +4140,7 @@
       "cards": {
         "title": "Kortgrænser",
         "help": "Hvad assistenten må betale med hvert af dine kort, pr. betaling, dag, uge, måned eller i alt. En betaling over en grænse afvises, selvom du ville godkende den. Når et kort har grænser, bedes der om en betaling, hvis kort assistenten ikke kan angive.",
-        "noCards": "Ingen gemte kort endnu. Tilføj et i vaulten for at give det grænser.",
+        "noCards": "Ingen gemte kort endnu. Tilføj et i boksen for at give det grænser.",
         "none": "Ingen grænse: købsregler og dine godkendelser afgør.",
         "set": "Sæt grænser",
         "edit": "Ændr grænser",
@@ -4313,9 +4313,9 @@
       "connectButton": "Forbind",
       "virtualItem": "virtuelt kort, lukker af sig selv",
       "outcome": {
-        "connected": "Kortudsteder tilsluttet.",
+        "connected": "Kortudsteder tilknyttet.",
         "cancelled": "Tilslutning af kortudstederen blev annulleret.",
-        "expired": "Dette link er udløbet: tillad kortudstederen igen fra vaulten.",
+        "expired": "Dette link er udløbet: tillad kortudstederen igen fra boksen.",
         "failed": "Kortudstederen kunne ikke tilsluttes."
       }
     },
@@ -4389,7 +4389,7 @@
     "labelHelp": "Vises på dine enheder, indtil enheden navngiver sig selv.",
     "create": "Opret en parringskode",
     "steps": {
-      "mobile": "I Bragnan-appen skal du vælge \"Scan koden\" og scanne denne QR-kode, og derefter kontrollere, at appen viser den samme instansnøgle.",
+      "mobile": "I Bragnan-appen skal du vælge “Scan koden” og scanne denne QR-kode, og derefter kontrollere, at appen viser den samme instansnøgle.",
       "extension": "I Bragnan-udvidelsen skal du indtaste denne adresse og koden, og derefter kontrollere, at den viser den samme instansnøgle.",
       "cli": "På din computer skal du køre denne kommando. Den kontrollerer nøglen til denne server, før den sender koden."
     },
@@ -4469,7 +4469,7 @@
       "viewer": "Ser, hvad der er i dette rum, men kan ikke ændre det."
     },
     "accountRole": "Rolle på denne instans",
-    "accountRoleHelp": "Hvis denne e-mail endnu ikke har en konto. En, der allerede har en, beholder deres rolle.",
+    "accountRoleHelp": "Hvis denne e-mail endnu ikke har en konto. En, der allerede har en, beholder sin rolle.",
     "placeHelp": "Dette er de delte rum, du administrerer. Dit personlige rum er ikke et af dem: det er kun dit, og ingen kan deltage i det.",
     "sendEmail": "Send dem linket via e-mail",
     "sendEmailHelp": "Fra denne servers udgående e-mail, på dit sprog. Du ser også linket.",
@@ -4546,12 +4546,12 @@
   },
   "apiTokens": {
     "title": "API-tokens",
-    "intro": "Lad et script eller et andet program bruge Bragnan som dig. Et token når aldrig din kontosikkerhed, dit vault eller administration.",
+    "intro": "Lad et script eller et andet program bruge Bragnan som dig. Et token når aldrig din kontosikkerhed, din boks eller administration.",
     "list": "Dine API-tokens",
     "none": "Ingen API-tokens.",
     "accessRead": "Kun læsning",
     "accessFull": "Læs og ændr",
-    "accessReadHelp": "Det kan slå ting op, aldrig ændre dem.",
+    "accessReadHelp": "Det kan slå ting op, men aldrig ændre dem.",
     "accessFullHelp": "Det kan oprette og ændre ting, ligesom dig i appen.",
     "expires": "udløber {date}",
     "lastUsed": "sidst brugt {date}",
@@ -4606,7 +4606,7 @@
       "database": {
         "title": "Database",
         "ok": "Databasen svarer, og dens {migrations} migrationer er anvendt.",
-        "pending": "{pending, plural, one {# database-migration} other {# database-migrationer}} venter. Kør \"bragnan db migrate\", genstart derefter Bragnan.",
+        "pending": "{pending, plural, one {# database-migration} other {# database-migrationer}} venter. Kør “bragnan db migrate”, genstart derefter Bragnan.",
         "down": "Databasen svarer ikke, eller dens migrationer kan ikke læses.",
         "unknown": "Bragnan kunne ikke tjekke dette. Det tæller ikke som OK."
       },
@@ -4798,12 +4798,12 @@
       }
     },
     "engineSays": "Hvad motoren svarede",
-    "leftRunning": "{count, plural, one {# program fra sandboksen kører stadig på serveren, og containermotoren kender det ikke længere.} other {# programmer fra sandboksen kører stadig på serveren, og containermotoren kender dem ikke længere.}} Kun en genstart af serveren fjerner dem med sikkerhed.",
+    "leftRunning": "{count, plural, one {# program fra sandkassen kører stadig på serveren, og containermotoren kender det ikke længere.} other {# programmer fra sandkassen kører stadig på serveren, og containermotoren kender dem ikke længere.}} Kun en genstart af serveren fjerner dem med sikkerhed.",
     "nextTry": "Bragnan prøver én gang til kl. {time}.",
     "noNextTry": "Bragnan prøver ikke igen af sig selv, medmindre containermotoren ændres eller genstartes.",
     "retry": "Prøv igen nu",
-    "retryWorked": "Programmer starter i sandboksen igen.",
-    "retryFailed": "Stadig intet starter i sandboksen.",
+    "retryWorked": "Programmer starter i sandkassen igen.",
+    "retryFailed": "Stadig intet starter i sandkassen.",
     "retryAsked": "Bragnan prøver igen inden for et par minutter."
   },
   "stats": {
@@ -4822,7 +4822,7 @@
     "unpriced": "{count, plural, one {# modelkald har} other {# modelkald har}} ingen kendt pris",
     "tokensSplit": "{input} ind · {output} ud",
     "runsFailed": "{count, plural, =0 {ingen fejlede} one {# fejlede} other {# fejlede}}",
-    "storageHelp": "filer, skrald ekskluderet",
+    "storageHelp": "filer, papirkurv ekskluderet",
     "dailyTitle": "Dag for dag",
     "dailyIntro": "UTC-dage. Hold musen over en søjle for dens værdi.",
     "metric": "Metrik",
@@ -4928,15 +4928,15 @@
         "openship": "OpenShip"
       },
       "title": "Bragnan på {platform}",
-      "connected": "Forbundet til {name} på {address}.",
-      "notConnected": "Bragnan kører på {platform}. Forbind den for at opdatere herfra.",
+      "connected": "Tilknyttet til {name} på {address}.",
+      "notConnected": "Bragnan kører på {platform}. Tilknyt den for at opdatere herfra.",
       "test": "Test",
       "testOk": "Platformen svarer og accepterer tokenet.",
       "testFailed": "Testen virkede ikke: årsagen står på siden.",
       "disconnect": "Afbryd",
       "change": "Skift",
-      "connect": "Forbind",
-      "connectTitle": "Forbind til {platform}",
+      "connect": "Tilknyt",
+      "connectTitle": "Tilknyt til {platform}",
       "how": {
         "coolify": "I Coolify, slå API-adgang til (Indstillinger, Avanceret), opret derefter et token med læse-, skrive- og implementeringsrettigheder, begrænset til Bragnan-tjenesten, hvis din version tillader det (Nøgler & Tokens). Udelad root og read:sensitive.",
         "dokploy": "I Dokploy (0.29 eller nyere), inviter et medlem med adgang kun til Bragnans projekt og tjeneste samt til API/CLI, opret derefter en API-nøgle i det pågældende medlems profil.",
@@ -4951,10 +4951,10 @@
       "resourceHelp": "Kun hvis Bragnan ikke selv kan finde det: det står i adressen på implementeringssiden.",
       "password": "Din adgangskode",
       "passwordHelp": "Tokenet handler på platformen, så din adgangskode bedes om igen.",
-      "testAndSave": "Test og forbind",
-      "saved": "Bragnan er forbundet til platformen.",
+      "testAndSave": "Test og tilknyt",
+      "saved": "Bragnan er tilknyttet platformen.",
       "intro": "{platform} implementerer den nye version: den henter billederne og genstarter Bragnan.",
-      "connectFirst": "Forbind først Bragnan til platformen ovenfor.",
+      "connectFirst": "Tilknyt først Bragnan til platformen ovenfor.",
       "running": "Platformen implementerer {version}…",
       "succeeded": "Bragnan {version} kører.",
       "failed": "Den sidste ændring virkede ikke.",
@@ -4965,7 +4965,7 @@
       "next": "Bragnan {version} installerer sig selv den {time} ({zone}), medmindre nogen gør det før.",
       "nothing": "Intet at installere af sig selv for nu. Tiden aflæses på den første administrators ur ({zone}).",
       "needsManager": "Intet installerer sig selv på denne server: det kræver manageren, som denne installation ikke har.",
-      "connectFirst": "Intet installerer sig selv endnu: tilslut først Bragnan til sin platform.",
+      "connectFirst": "Intet installerer sig selv endnu: tilknyt først Bragnan til sin platform.",
       "failed": "Bragnan {version} installerede ikke sig selv og forsøges ikke igen. Du kan stadig trykke på Opdater."
     }
   },
@@ -5078,9 +5078,9 @@
       "added": "{name} tilføjet til kataloget.",
       "blocks": "Blokeringer",
       "noBlocks": "Intet er blokeret.",
-      "blockedApp": "{name}, hver version",
+      "blockedApp": "{name}, alle versioner",
       "blockedVersion": "{version}",
-      "blockedPublisher": "Hver app fra udgiver {key}…",
+      "blockedPublisher": "Alle apps fra udgiver {key}…",
       "unblock": "Ophæv",
       "versions": "Versioner (administratorer)",
       "versionsIntro": "Hvem bruger hver version, og nødstop.",
@@ -5116,7 +5116,7 @@
       "off": "Du slukkede den: dens værktøjer og grænseflade er utilgængelige, dens data bevares.",
       "update": "En nyere version findes. Opdater den fra dens kort eller dens side.",
       "draft": "Din assistent skrev denne app til dig. Ingen andre har denne version.",
-      "incompatible": "Denne version af Bragnan kan ikke køre den. En opdatering af Bragnan eller appen vil gøre den tilgængelig.",
+      "incompatible": "Denne version af Bragnan kan ikke køre den. En opdatering af Bragnan, eller af appen, vil gøre den tilgængelig.",
       "installed": "Du installerede den: dens værktøjer er tilgængelige for Bragnan, kun for dig.",
       "published": "Katalogets anmeldere accepterede den: alle kan finde og installere den.",
       "refused": "Katalogets anmeldere accepterede ikke denne version. Åbn appen for at læse hvorfor.",
@@ -5174,7 +5174,7 @@
       "update": "Opdater",
       "enable": "Slå til",
       "disable": "Slå fra",
-      "request": "Anmod",
+      "request": "Anmodning",
       "requested": "Anmodet",
       "requestedWhy": "Du har bedt dine administratorer om det: du får besked, når det er klar.",
       "publish": "Publicer",
@@ -5218,7 +5218,7 @@
       "note": "Hvorfor du har brug for det",
       "noteHint": "Valgfrit. Vises for dine administratorer.",
       "send": "Send anmodningen",
-      "sent": "Dine administratorer er blevet spurgt om {name}."
+      "sent": "Dine administratorer er blevet bedt om {name}."
     },
     "policy": {
       "title": "Hvem installerer apps",
@@ -5488,7 +5488,7 @@
         "description": "Tegner et klart diagram ud fra dine tal, i den form der passer til budskabet."
       },
       "clear-writing": {
-        "title": "Gør en tekst klar",
+        "title": "Gør en tekst tydelig",
         "description": "Omskriver en tekst, så den forstås ved første læsning."
       },
       "code-review": {
@@ -5497,7 +5497,7 @@
       },
       "compare-products": {
         "title": "Sammenlign produkter",
-        "description": "Sammenligner produkter eller tjenester til dit brug og anbefaler ét."
+        "description": "Sammenligner produkter eller tjenester til dit brug og anbefaler et."
       },
       "contract-review": {
         "title": "Læs en kontrakt",
@@ -5818,7 +5818,7 @@
     },
     "learning": {
       "title": "Hvad Bragnan lærer",
-      "intro": "Efter en vanskelig forespørgsel ser Bragnan tilbage på, hvad der virkede, og gemmer det som en færdighed, så den næste går hurtigere. Når en færdighed førte den forkert, retter den den færdighed.",
+      "intro": "Efter en vanskelig anmodning ser Bragnan tilbage på, hvad der virkede, og gemmer det som en færdighed, så den næste går hurtigere. Når en færdighed førte den forkert, retter den den færdighed.",
       "change": "Ændring",
       "mode": {
         "off": "Bragnan gemmer intet af sig selv. Du kan stadig bede den om at skrive en færdighed.",
@@ -5826,7 +5826,7 @@
         "apply": "Bragnan bruger straks, hvad den har lært, og fortæller dig det i indbakken. Hvad den har lært efter at have læst eksternt indhold, og ændringer af færdigheder, du har skrevet, venter stadig på dig.",
         "all": "Bragnan bruger alt, hvad det har lært, på én gang, uden at spørge, og fortæller dig det i indbakken. Det inkluderer, hvad det har lært efter at have læst eksternt indhold og ændringer til færdigheder, du har skrevet. Du kan fortryde hver ændring her."
       },
-      "empty": "Intet lært endnu. Færdigheder vises her efter forespørgsler, der krævede mange trin, eller som du rettede.",
+      "empty": "Intet lært endnu. Færdigheder vises her efter anmodninger, der krævede mange trin, eller som du rettede.",
       "decideTitle": "Skal besluttes",
       "decideIntro": "Åbn hver enkelt for at læse den, og accepter eller afvis den.",
       "weekTitle": "Lært denne uge",
@@ -5854,10 +5854,10 @@
       "refused": "Færdigheden forbliver som den er.",
       "usesTitle": "Hvordan det går",
       "usesIntro": "Anmodningerne, der brugte denne færdighed. Private anmodninger tælles ikke.",
-      "notUsed": "Ingen forespørgsel har brugt den endnu.",
+      "notUsed": "Ingen anmodning har brugt den endnu.",
       "followed": "Brugt",
-      "worked": "Forespørgsler, der gik godt",
-      "failed": "Forespørgsler, der mislykkedes",
+      "worked": "Anmodninger, der gik godt",
+      "failed": "Anmodninger, der mislykkedes",
       "last": "Sidste gang",
       "times": "{count, plural, =0 {Aldrig} one {Én gang} other {# gange}}",
       "historyTitle": "Historik",
@@ -5965,7 +5965,7 @@
     },
     "commands": {
       "title": "Kommandoer via e-mail",
-      "help": "Beskeder, du sender til denne postkasse fra adresserne nedenfor, bliver til forespørgsler til din assistent. Fra-linjen alene beviser intet, så en besked accepteres kun, når din mailserver bekræfter, at den virkelig kommer fra den pågældende adresse (DMARC eller justeret DKIM i dens Authentication-Results).",
+      "help": "Beskeder, du sender til denne postkasse fra adresserne nedenfor, bliver til anmodninger til din assistent. Fra-linjen alene beviser intet, så en besked accepteres kun, når din mailserver bekræfter, at den virkelig kommer fra den pågældende adresse (DMARC eller justeret DKIM i dens Authentication-Results).",
       "on": "Kommandoer aktiveret",
       "enable": "Accepter kommandoer via e-mail",
       "senders": "Tilladte afsendere",
@@ -6138,7 +6138,7 @@
     "domainHint": "Den del af adressen, der er din: {example}",
     "address": "Serverens adresse",
     "addressHint": "Adressen du åbner den på. På dit eget netværk skal en administrator først tillade det.",
-    "kind": "Type API",
+    "kind": "Type af API",
     "document": "OpenAPI-dokument",
     "documentHint": "Filen, der viser, hvad API'et kan. Med den ved din assistent, hvordan den bruger alt, hvad API'et tilbyder.",
     "documentUrl": "Adresse",
@@ -6170,23 +6170,23 @@
     "parameterName": "Parameterens navn",
     "prefix": "Ord før nøglen (valgfrit)",
     "tokenUrl": "Adresse, der udsteder tokens",
-    "scopes": "Områder, adskilte med mellemrum (valgfrit)",
+    "scopes": "Områder, adskilt med mellemrum (valgfrit)",
     "more": "Flere muligheder",
     "headers": "Faste headere",
-    "headersHint": "Sendes med hvert kald, én pr. linje, for eksempel en version. Aldrig en nøgle: den hører til i vault'en.",
+    "headersHint": "Sendes med hvert kald, én pr. linje, for eksempel en version. Aldrig en nøgle: den hører til i boksen.",
     "docsUrl": "Dokumentation",
     "key": {
       "title": "Nøgle",
-      "intro": "Den opbevares i din vault, sendes kun til denne API og vises aldrig til assistenten.",
+      "intro": "Den opbevares i din boks, sendes kun til denne API og vises aldrig til assistenten.",
       "current": "Nøglen i brug er i din boks, i “{name}”.",
       "replaces": "Prøvet først, derefter gemt i din boks. Da “{name}” blev oprettet her for dette API alene, erstatter den nye nøgle den gamle der; ellers får den sit eget element.",
       "savedIn": "Prøvet først, derefter gemt i din boks. En nøgle der allerede er der, bruges derfra, aldrig gemt to gange.",
       "new": "Ny nøgle",
-      "vault": "Fra min vault",
-      "item": "Element i vault'en",
+      "vault": "Fra min boks",
+      "item": "Element i boksen",
       "choose": "Vælg et element",
-      "noItem": "Ingen login eller API-nøgle i din vault.",
-      "noLogin": "Ingen login i din vault. Denne API kræver et brugernavn og en adgangskode.",
+      "noItem": "Ingen login eller API-nøgle i din boks.",
+      "noLogin": "Ingen login i din boks. Denne API kræver et brugernavn og en adgangskode.",
       "username": "Brugernavn",
       "secret": "Nøgle",
       "clientId": "Klient-ID",
@@ -6210,7 +6210,7 @@
     "check": "Tjek",
     "checkOf": "Tjek {name}",
     "remove": "Fjern {name}",
-    "removeConfirm": "Fjern {name}? Din assistent vil ikke længere bruge den. Dens nøgle forbliver i din vault.",
+    "removeConfirm": "Fjern {name}? Din assistent vil ikke længere bruge den. Dens nøgle forbliver i din boks.",
     "used": "brugt {date}",
     "keyIn": "Nøgle gemt i din boks, i",
     "checked": {
@@ -6236,7 +6236,7 @@
       "answers": "API'en svarer, men intet på dens adresse fortæller om nøglen er korrekt. Den første brug vil, eller en testadresse angivet i Rediger.",
       "checking": "En anmodning er på vej til API'en.",
       "unchecked": "Intet fortæller på forhånd, om nøglen virker: den første brug vil.",
-      "noKey": "Nøglen blev slettet fra vault'en, eller deles ikke længere med dig. Rediger forbindelsen for at vælge en anden.",
+      "noKey": "Nøglen blev slettet fra boksen, eller deles ikke længere med dig. Rediger forbindelsen for at vælge en anden.",
       "error": "Det sidste forsøg virkede ikke. Årsagen står under navnet."
     },
     "operations": "{count, plural, one {# operation} other {# operationer}}",
@@ -6267,7 +6267,7 @@
       "login_needed": "Denne API kræver et brugernavn og en adgangskode: vælg et login.",
       "empty_key": "Dette element indeholder ingen nøgle.",
       "not_a_header": "Denne nøgle har tegn, der ikke kan sendes.",
-      "no_key": "Nøglen kan ikke længere læses fra vault'en.",
+      "no_key": "Nøglen kan ikke længere læses fra boksen.",
       "not_allowed": "Denne adresse er ikke tilladt fra denne server. En administrator kan tillade adresser på dit netværk under Administration, Netværk og tillid.",
       "unreachable": "API'en kunne ikke nås.",
       "timeout": "API'en svarede for langsomt.",
@@ -6283,8 +6283,8 @@
       "no_schema": "API'en viser ikke sit skema.",
       "too_large": "Dokumentet er for stort (højst {$apiDocumentMb} MB).",
       "cut": "Kun de første {$apiOperations} operationer bevares.",
-      "contains_secret": "Dette ligner en nøgle. Indtast den som nøglen nedenfor, så den bliver gemt i din vault.",
-      "expired": "Dette element i vault'en er udløbet.",
+      "contains_secret": "Dette ligner en nøgle. Indtast den som nøglen nedenfor, så den bliver gemt i din boks.",
+      "expired": "Dette element i boksen er udløbet.",
       "token_url": "Indtast adressen, der udsteder tokens."
     },
     "categories": {
@@ -6674,14 +6674,14 @@
     "title": "Små modeller trænet i en opgave",
     "intro": "Lær en lille model en præcis opgave, altid udført på samme måde: svar i din tone, sorter beskeder, omformater noter til et fast format. En større model skriver eksemplerne, du læser dem, så træner en tjeneste den lille.",
     "new": "Lær en model en opgave",
-    "none": "Ingen endnu. Ofte er en færdighed nok, og koster ikke noget: lær en lille model, når samme opgave gentages tusindvis af gange.",
+    "none": "Ingen endnu. Ofte er en færdighed nok, og koster ikke noget: lær en lille model, når den samme opgave gentages tusindvis af gange.",
     "looking": "Undersøger, hvad denne server kan…",
     "oneAtATime": "En ad gangen: vent på den, der kører, eller stop den.",
     "noService": {
       "title": "Ingen træningstjeneste er opsat",
-      "admin": "Opsæt Together AI, eller en LocalAI fra dig med et grafikkort, under Forbundne tjenester. Indtil da kan eksempler skrives og downloades.",
+      "admin": "Opsæt Together AI, eller en LocalAI fra dig med et grafikkort, under Tilsluttede tjenester. Indtil da kan eksempler skrives og downloades.",
       "member": "En administrator opsætter én for alle under Administration. Indtil da kan eksempler skrives og downloades.",
-      "open": "Åbn Forbundne tjenester"
+      "open": "Åbn Tilknyttede tjenester"
     },
     "status": {
       "writing": "Skrives",
@@ -6695,7 +6695,7 @@
     "statusInfo": {
       "writing": "Din hovedmodel skriver eksemplerne, nogle få ad gangen. Dens svar tæller i dit forbrug.",
       "review": "Eksemplerne venter på dig. Intet sendes, før du beslutter dig.",
-      "sending": "Tjenesten kontrollerer eksemplerne og angiver sin pris. Træningen starter kun inden for din grænse.",
+      "sending": "Tjenesten kontrollerer eksemplerne og angiver sin pris. Træningen starter kun under din grænse.",
       "training": "Tjenesten træner modellen. Det tager fra nogle få minutter til nogle få timer.",
       "ready": "Modellen kan bruges hos tjenesten, der trænede den.",
       "failed": "Det sluttede uden en model. Åbn den for at se hvorfor.",
@@ -6779,7 +6779,7 @@
       "untried": "Dette blev bygget ud fra dokumentationen af disse tjenester og testet mod en erstatning. Hvis noget går galt med en rigtig, så fortæl det til Bragnan-projektet.",
       "do": "Send og træn",
       "confirm": "Send {count, plural, one {# eksempel} other {# eksempler}} til {service} og træn modellen?",
-      "confirmBilled": "Send {count, plural, one {# eksempel} other {# eksempler}} til {service} og træn modellen i højst {limit}?",
+      "confirmBilled": "Send {count, plural, one {# eksempel} other {# eksempler}} til {service} og træn modellen for højst {limit}?",
       "needsExamples": "Der kræves mindst {$examplesMin} eksempler. Gemt nu: {count}.",
       "needsBase": "Vælg en lille model.",
       "needsLimit": "Angiv en grænse på mindst {$trainingMinUsd} dollars."
@@ -7089,7 +7089,7 @@
       "dropbox": "Dropbox"
     },
     "status": {
-      "active": "Forbundet",
+      "active": "Tilknyttet",
       "needs_reconnect": "Log ind igen",
       "missing_scopes": "Manglende tilladelser",
       "unreachable": "Ikke tilgængelig"
@@ -7100,7 +7100,7 @@
     "help": {
       "mail": "Tjenesten accepterer ikke længere denne forbindelse. Brug “Log ind igen” på e-mail-kontoen.",
       "mcp": "Serveren accepterer ikke længere denne forbindelse. Brug “Log ind igen” på serveren under Andre apps (MCP).",
-      "drive": "Tjenesten accepterer ikke længere denne forbindelse. Brug “Log ind igen” på drevet under Drev."
+      "drive": "Tjenesten accepterer ikke længere denne forbindelse. Brug “Log ind igen” på onlinelagringen under Onlinelagring."
     },
     "check": "Tjek",
     "checkOk": "Tjenesten accepterer stadig denne forbindelse.",
@@ -7228,8 +7228,8 @@
     "automaticVoice": "Automatisk (en kvindestemme, når der er en)",
     "noneInstalled": "Intet installeret endnu",
     "gender": {
-      "female": "kvinde",
-      "male": "mand"
+      "female": "kvindelig",
+      "male": "mandlig"
     },
     "rate": "Talehastighed",
     "speakReplies": "Læs svar højt",
@@ -7321,7 +7321,7 @@
       "failedAt": {
         "manifest": "Manifestet er ikke gyldigt",
         "compile": "Koden kompilerer ikke",
-        "tests": "Test mislykkedes",
+        "tests": "Testene mislykkedes",
         "module": "Modulet kunne ikke bygges",
         "package": "Pakken kunne ikke laves",
         "done": "Mislykkedes"
@@ -7341,7 +7341,7 @@
     "holdsSecrets": "Dette udkast ser ud til at indeholde en hemmelighed: fjern den, før du deler appen.",
     "statusInfo": {
       "built": "Den seneste version blev bygget, og dens test bestod. Du kan installere den.",
-      "failed": "Bygningen eller dens test mislykkedes. Bed din assistent om at rette det.",
+      "failed": "Bygningen eller testene mislykkedes",
       "notBuilt": "De seneste ændringer blev ikke bygget endnu. Bed din assistent om at bygge og teste dem."
     },
     "needsReviewed": "Sæt kryds i boksen ovenfor for at sige, at du så på den først.",
@@ -7385,7 +7385,7 @@
       },
       "severityInfo": {
         "critical": "Appen ville skade dem, der installerer den. Den kan ikke udgives, før dette er rettet.",
-        "high": "Nogen kunne drage fordel af den.",
+        "high": "Nogen kunne udnytte det. Bedre at rette før offentliggørelse.",
         "medium": "En risiko, der kræver opmærksomhed.",
         "low": "En detalje værd at rette."
       },
@@ -7754,8 +7754,8 @@
         "no_model": "Ingen model kan læse lige nu. Tjek Min Bragnan, Modeller, og genoptag derefter.",
         "failing": "Flere dele i træk kunne ikke læses. Tjek din modeludbyder, og genoptag derefter."
       },
-      "learned": "{count, plural, one {# ny hukommelse} other {# nye hukommelser}}",
-      "updated": "{count, plural, one {# hukommelse opdateret, den ældre værdi bevaret som historik} other {# hukommelser opdateret, de ældre værdier bevaret som historik}}",
+      "learned": "{count, plural, one {# ny erindring} other {# nye erindringer}}",
+      "updated": "{count, plural, one {# erindring opdateret, den ældre værdi bevaret som historik} other {# erindringer opdateret, de ældre værdier bevaret som historik}}",
       "conflicts": "{count, plural, one {# modsiger, hvad du fortalte Bragnan: holdt til side for dig i Hukommelse} other {# modsiger, hvad du fortalte Bragnan: holdt til side for dig i Hukommelse}}",
       "people": "{count, plural, one {# person} other {# personer}} og {entities, plural, one {# navn} other {# navne}} i din graf",
       "relations": "{count, plural, one {# forbindelse mellem dem} other {# forbindelser mellem dem}}",
@@ -8101,12 +8101,12 @@
     },
     "backups": {
       "title": "Sikkerhedskopier",
-      "intro": "Databasen, filerne og, når sikkerhedskopier er krypterede, vault-nøglen.",
+      "intro": "Databasen, filerne og, når sikkerhedskopier er krypterede, boks-nøglen.",
       "now": "Sikkerhedskopiér nu",
       "busy": "Et andet job kører. Vent, indtil det er færdigt.",
       "last": "Sidste sikkerhedskopi: {time}, {size}.",
-      "encrypted": "Krypteret, med vault-nøglen.",
-      "plain": "Ikke krypteret: behold selv en kopi af vault-nøglen (secrets/master.key).",
+      "encrypted": "Krypteret, med boks-nøglen.",
+      "plain": "Ikke krypteret: behold selv en kopi af boks-nøglen (secrets/master.key).",
       "never": "Der er endnu ikke lavet nogen sikkerhedskopi.",
       "byHostNone": "Din vært laver sikkerhedskopierne: Bragnan ser dem ikke.",
       "failed": "Det sidste forsøg mislykkedes, {time}.",
@@ -8455,11 +8455,11 @@
     }
   },
   "drives": {
-    "title": "Drev",
-    "intro": "Dine egne cloud-drev, ved siden af Bragnans filer. Hvert enkelt er kun dit: ingen andre, heller ikke deres assistent, ser det, medmindre en administrator deler deres eget. Gennemse dem i Filer; din assistent læser dem og spørger dig, før den ændrer noget.",
-    "empty": "Intet drev tilsluttet endnu. Tilføj et nedenfor.",
+    "title": "Onlinelagring",
+    "intro": "Dine egne onlinelagring, ved siden af Bragnans filer. Hvert enkelt er kun dit: ingen andre, heller ikke deres assistent, ser det, medmindre en administrator deler deres eget. Gennemse dem i Filer; din assistent læser dem og spørger dig, før den ændrer noget.",
+    "empty": "Intet onlinelagring tilsluttet endnu. Tilføj et nedenfor.",
     "add": {
-      "title": "Tilslut et drev",
+      "title": "Tilslut et onlinelagring",
       "intro": "Log ind på tjenesten, eller angiv adressen og adgangskoden til din server. Intet kopieres: filer læses og ændres, når du beder om det.",
       "notConfigured": "Ikke konfigureret på denne server endnu. Spørg din administrator.",
       "notConfiguredAdmin": "Ikke konfigureret på denne server endnu. Som administrator kan du gøre det i Administration, Tilsluttede tjenester: trinene er der.",
@@ -8480,23 +8480,23 @@
       "refused": "Nægtet"
     },
     "statusInfo": {
-      "active": "Drevet svarede sidste gang Bragnan brugte det.",
-      "needs_sign_in": "Tjenesten accepterer ikke længere Bragnans adgang. Log ind igen for at bruge drevet.",
-      "unreachable": "Drevet svarede ikke sidste gang. Det kan være offline et stykke tid.",
+      "active": "Onlinelagringen svarede sidste gang Bragnan brugte det.",
+      "needs_sign_in": "Tjenesten accepterer ikke længere Bragnans adgang. Log ind igen for at bruge onlinelagringen.",
+      "unreachable": "Onlinelagringen svarede ikke sidste gang. Det kan være offline et stykke tid.",
       "refused": "Serveren nægtede brugernavnet, adgangskoden eller nøglen."
     },
     "help": {
-      "active": "Drevet svarer.",
+      "active": "Onlinelagringen svarer.",
       "needs_sign_in": "Brug “Log ind igen” for at give Bragnan adgang igen.",
-      "unreachable": "Drevet svarede ikke. Brug Tjek for at prøve igen senere.",
-      "refused": "Serveren nægtede adgangen. Fjern dette drev og tilslut det igen med den rigtige adgangskode eller nøgle."
+      "unreachable": "Onlinelagringen svarede ikke. Brug Tjek for at prøve igen senere.",
+      "refused": "Serveren nægtede adgangen. Fjern dette onlinelagring og tilslut det igen med den rigtige adgangskode eller nøgle."
     },
     "sharedRead": "Kun læsning",
-    "sharedReadInfo": "{name} deler dette drev med et af dine arbejdsområder. Du kan åbne og kopiere dets filer, men ikke ændre dem.",
+    "sharedReadInfo": "{name} deler dette onlinelagring med et af dine arbejdsområder. Du kan åbne og kopiere dets filer, men ikke ændre dem.",
     "sharedWrite": "Delt",
-    "sharedWriteInfo": "{name} deler dette drev med et af dine arbejdsområder. Du kan også uploade, omdøbe og slette filer.",
+    "sharedWriteInfo": "{name} deler dette onlinelagring med et af dine arbejdsområder. Du kan også uploade, omdøbe og slette filer.",
     "sharedOut": "Delt med {count, plural, one {# arbejdsområde} other {# arbejdsområder}}",
-    "sharedOutInfo": "Personer i disse arbejdsområder kan åbne dette drev med din adgang. Ændr det med Del.",
+    "sharedOutInfo": "Personer i disse arbejdsområder kan åbne dette onlinelagring med din adgang. Ændr det med Del.",
     "sharedBy": "delt af {name}",
     "fileOnly": "Kun Bragnans filer",
     "fileOnlyInfo": "Bragnan ser kun de filer, den har placeret i dette Google Drev, ikke dine andre filer. En administrator kan give den fuld adgang.",
@@ -8504,17 +8504,17 @@
     "signInAgain": "Log ind igen",
     "more": "Mere for {name}",
     "check": "Tjek",
-    "checkOk": "Drevet svarer.",
+    "checkOk": "Onlinelagringen svarer.",
     "rename": "Omdøb",
     "remove": "Fjern",
-    "removeConfirm": "Fjern {name} fra Bragnan? Intet slettes i drevet.",
+    "removeConfirm": "Fjern {name} fra Bragnan? Intet slettes i onlinelagringen.",
     "removed": "Fjernet. Bragnans adgang blev trukket tilbage.",
     "removedNotRevoked": "Fjernet her. {service} bekræftede ikke: fjern også Bragnans adgang i din konto der.",
-    "added": "Drev tilsluttet.",
+    "added": "Onlinelagring tilsluttet.",
     "share": {
       "action": "Del",
       "title": "Del {name}",
-      "intro": "Personer i de valgte arbejdsområder ser dette drev i Filer, og deres assistent kan bruge det via din adgang. Vælg, om de også må ændre filer.",
+      "intro": "Personer i de valgte arbejdsområder ser dette onlinelagring i Filer, og deres assistent kan bruge det via din adgang. Vælg, om de også må ændre filer.",
       "noWorkspace": "Du er endnu ikke i noget delt arbejdsområde.",
       "pickFirst": "Vælg først arbejdsområdet.",
       "canWrite": "Kan ændre filer",
@@ -8543,10 +8543,10 @@
       "pathStyleHelp": "Nødvendigt af MinIO og nogle andre tjenester.",
       "connect": "Tilslut",
       "refused": "Serveren afviste dette brugernavn og adgangskode (eller nøgle).",
-      "notAllowed": "Denne adresse er på et privat netværk: slå \"På et privat netværk\" til (kun administratorer)."
+      "notAllowed": "Denne adresse er på et privat netværk: slå “På et privat netværk” til (kun administratorer)."
     },
     "browser": {
-      "results": "Resultater for \"{q}\"",
+      "results": "Resultater for “{q}”",
       "search": "Søg i dette drev efter navn",
       "clearSearch": "Ryd søgningen",
       "path": "Placering i drevet",
@@ -9008,7 +9008,7 @@
       "caddy": "Caddy, foran denne server, får et certifikat for et bekræftet domæne ved dets første besøg.",
       "platform": "Bragnan tilføjer et bekræftet domæne til {platform}, når du beder om det; {platform} genstarter derefter Bragnan.",
       "platformManual": "Tilføj selv et bekræftet domæne til Bragnans webtjeneste i {platform} (forbind {platform} i Opdateringer for at lade Bragnan gøre det, hvor det er muligt).",
-      "manual": "Din egen reverse proxy betjener denne server: når et domæne er bekræftet, tilføj det også der."
+      "manual": "Din egen reverse proxy betjener denne server: når et domæne er bekræftet, skal du også tilføje det der."
     },
     "status": {
       "pending": "Venter på DNS",
@@ -9177,12 +9177,12 @@
       "nameHelp": "Unikt på GitHub, højst {$githubNameLength} tegn.",
       "steps": {
         "one": "GitHub åbner med appen allerede udfyldt: tjek den og opret den.",
-        "two": "GitHub sender dig tilbage hertil, og Bragnan gemmer appens nøgler i sit vault.",
+        "two": "GitHub sender dig tilbage hertil, og Bragnan gemmer appens nøgler i sin boks.",
         "three": "Medlemmer forbinder i Min Bragnan, GitHub."
       },
       "create": "Opret på GitHub",
       "createNeeds": "Giv appen et navn og organisationens login, når den ejer appen.",
-      "appIntro": "Medlemmer installerer denne app på deres konti og organisationer og forbinder derefter i Min Bragnan. Dens nøgler forbliver i vaultet.",
+      "appIntro": "Medlemmer installerer denne app på deres konti og organisationer og forbinder derefter i Min Bragnan. Dens nøgler forbliver i boksen.",
       "webhooksOn": "Begivenheder til",
       "webhooksOff": "Begivenheder fra",
       "webhooksOnInfo": "GitHub sender begivenheder til denne instans: omtaler, anmeldelser og automatiseringer fungerer.",
@@ -9281,13 +9281,13 @@
     "forNext": "Kun til næste besked",
     "forAll": "Til alle beskeder fremover",
     "useSettings": "Brug mine indstillinger",
-    "keptSaved": "{model} svarer på alle beskeder, indtil du ændrer det.",
+    "keptSaved": "{model} svarer på alle beskeder, indtil du ændrer den.",
     "resetDone": "Dine indstillinger vælger modellen igen.",
     "offInstance": "En administrator har slået valg af model fra på denne instans: dine indstillinger vælger modellen.",
     "offHere": "Ejerne af dette rum har slået valg af model fra til arbejde her: dine indstillinger vælger modellen.",
     "chip": {
       "next": "Kun til næste besked",
-      "kept": "Til alle beskeder, indtil du ændrer det",
+      "kept": "Til alle beskeder, indtil du ændrer den",
       "notHere": "Bruges ikke i dette rum, hvis indstilling ikke tillader det. Det gælder stadig andre steder.",
       "refused": "Denne model kan ikke længere vælges: din næste besked fjerner den. × går tilbage til dine indstillinger nu.",
       "label": "Valgt model: {model} ({about}). Skift den"
@@ -9396,7 +9396,7 @@
       "get_current_time": "Tjek tiden",
       "github_comment": "Kommenter på GitHub",
       "github_commit": "Commit på GitHub",
-      "github_pull_request": "Opret en pull request",
+      "github_pull_request": "Opret en pull-anmodning",
       "github_read": "Læs på GitHub",
       "github_repos": "Vis GitHub-repositorier",
       "github_search": "Søg i kode på GitHub",
@@ -9416,7 +9416,7 @@
       "run_skill_script": "Kør et færdighedsskript",
       "save_person": "Opdater et kontaktkort",
       "save_skill": "Behold en færdighed",
-      "improve_skill": "Forbedre en færdighed",
+      "improve_skill": "Forbedr en færdighed",
       "search_conversations": "Søg i tidligere samtaler",
       "find_requests": "Find tidligere anmodninger",
       "rename_topic": "Omdøb dette emne",
@@ -9629,7 +9629,7 @@
       "drive_search": "Finder filer og mapper på et tilsluttet drev, hvis navn indeholder et ord. Giver deres navne og størrelser, aldrig deres indhold.",
       "drive_write": "Lægger en ny fil i en mappe på et tilsluttet drev: en tekst, den har skrevet, eller en kopi af en af dine Filer. Den erstatter aldrig en fil med samme navn og spørger dig først.",
       "find_credentials": "Søger i din boks efter et login, en API-nøgle eller et betalingskort, der passer til et websted, for at bruge det der og kun der under denne anmodning. Modellen lærer, at det findes og dets navn, aldrig adgangskoden, nøglen eller kortnummeret.",
-      "find_files": "Finder filer i dine Filer efter et ord i deres navn, såsom \"pas\" eller \"faktura 2026\": navn, type og størrelse, for at bruge en med et andet værktøj. Den læser ikke, hvad de indeholder.",
+      "find_files": "Finder filer i dine Filer efter et ord i deres navn, såsom “pas” eller “faktura 2026”: navn, type og størrelse, for at bruge en med et andet værktøj. Den læser ikke, hvad de indeholder.",
       "find_settings": "Søger gennem dine indstillinger for at besvare et spørgsmål eller før du ændrer en: hvad hver gør, dens værdi i dag, og hvor den er i appen. Den ændrer intet af sig selv.",
       "find_tools": "Søger efter det rigtige værktøj, når de tilgængelige ikke passer til anmodningen. Det giver ingen ny tilladelse: hvert fundet værktøj følger stadig reglerne på denne side.",
       "forget_memory": "Sletter de minder, du beskriver, med alle deres tidligere versioner. De vil ikke blive lært igen fra en anden kilde.",
@@ -10166,7 +10166,7 @@
       },
       "ntfy": {
         "name": "ntfy",
-        "about": "Kun notifikationer, via en ntfy-server: ntfy.sh eller din egen. Hver person abonnerer på et emne i ntfy-appen og angiver det i My Bragnan; deres assistent læser intet der.",
+        "about": "Kun notifikationer, via en ntfy-server: ntfy.sh eller din egen. Hver person abonnerer på et emne i ntfy-appen og angiver det i Min Bragnan; deres assistent læser intet der.",
         "steps": [
           "Angiv adressen på ntfy-serveren, https://ntfy.sh eller din egen.",
           "Når serveren beder dig om at logge ind for at publicere, skal du angive et adgangstoken for en konto, der har tilladelse til at skrive til folks emner. På ntfy.sh flytter et token også grænserne fra denne servers adresse til den konto.",
@@ -10179,7 +10179,7 @@
       },
       "gotify": {
         "name": "Gotify",
-        "about": "Kun notifikationer, via din Gotify-server. Hver person opretter en applikation i deres egen Gotify-konto og angiver dens token i My Bragnan; kun de ser dens beskeder.",
+        "about": "Kun notifikationer, via din Gotify-server. Hver person opretter en applikation i deres egen Gotify-konto og angiver dens token i Min Bragnan; kun de ser dens beskeder.",
         "steps": [
           "Angiv adressen på din Gotify-server.",
           "Hver person opretter derefter en applikation under Apps i Gotify og angiver dens token i My Bragnan, Chats."
@@ -10189,11 +10189,11 @@
       },
       "pushover": {
         "name": "Pushover",
-        "about": "Kun notifikationer, fra en Pushover-applikation, som du ejer. Hver person giver deres bruger-nøgle i My Bragnan, og Pushover kontrollerer den. Hver besked tæller med i den månedlige kvote for den konto, der ejer applikationen, så notifikationer samles.",
+        "about": "Kun notifikationer, fra en Pushover-applikation, som du ejer. Hver person giver deres brugernøgle i Min Bragnan, og Pushover kontrollerer den. Hver besked tæller med i den månedlige kvote for den konto, der ejer applikationen, så notifikationer samles.",
         "open": "Opret en applikation",
         "steps": [
           "På pushover.net skal du oprette en applikation til Bragnan.",
-          "Angiv dets API-token her. Hver person angiver derefter deres bruger-nøgle i My Bragnan, Chats."
+          "Angiv dets API-token her. Hver person angiver derefter deres brugernøgle i My Bragnan, Chats."
         ],
         "token": "API-token",
         "tokenHint": "30 bogstaver og cifre, på applikationens side."
@@ -10325,7 +10325,7 @@
       },
       "private_hours": {
         "name": "Private samtaler",
-        "about": "Hvor længe en privat samtale forbliver efter dens sidste besked, før den slettes helt. Du starter en fra menuen ved siden af send-knappen, og kan slette den tidligere.",
+        "about": "Hvor længe en privat samtale forbliver efter dens sidste besked, før den slettes helt. Personer starter en fra menuen ved siden af send-knappen, og kan slette den tidligere.",
         "value_1": "En time",
         "value_24": "24 timer",
         "value_168": "7 dage",
@@ -10333,14 +10333,14 @@
       },
       "private_listed": {
         "name": "Private samtaler på listen",
-        "about": "Om en privat samtale er på listen over anmodninger ved siden af sfæren, indtil den slettes, med den tid, den har tilbage. Hver person kan skjule deres.",
+        "about": "Om en privat samtale er på listen over anmodninger ved siden af sfæren, indtil den slettes, med den tid, den har tilbage. Hver person kan skjule sin.",
         "value_on": "Vist, medmindre personen skjuler dem",
         "value_off": "Skjult for alle; de forbliver i hukommelsen, indtil de slettes"
       },
       "learning": {
         "name": "Læring fra anmodninger",
         "about": "Efter en vanskelig anmodning kan Bragnan skrive, hvad der fungerede som en færdighed for den pågældende person, og rette en færdighed, der ikke fungerede. Hver person kan vælge at blive spurgt først eller slet ikke at lære.",
-        "value_mode": "Som tilstanden siger: automatisk, hvor Bragnan er forsigtigt, alt, hvor det er frit",
+        "value_mode": "Som tilstanden siger: automatisk, hvor Bragnan er forsigtig, alt, hvor det er frit",
         "value_off": "Fra: intet læres",
         "value_propose": "Foreslå: hver person godkender, hvad der læres",
         "value_apply": "Automatisk: bruges med det samme, men hvad der kom fra eksternt indhold og ændringer til en færdighed, personen skrev, venter på dem",
@@ -10361,8 +10361,8 @@
         "name": "Dyb research",
         "about": "Grænserne for en forespørgsel i dyb research. En person aktiverer det i +-menuen i komponisten, eller Bragnan selv, når en forespørgsel viser sig at være større end den så ud; roller bestemmer, hvem der må.",
         "by_agent": "Startet af Bragnan",
-        "by_agent_on": "Til: Bragnan må selv aktivere det og forklarer hvorfor",
-        "by_agent_off": "Fra: kun personer aktiverer det",
+        "by_agent_on": "Til: Bragnan må selv aktivere det og forklarer hvorfor.",
+        "by_agent_off": "Fra: kun personer aktiverer det.",
         "turns": "Modelomgange",
         "actions": "Handlinger",
         "ktokens": "Tusindvis af tokens",
@@ -10657,7 +10657,7 @@
       "administrator": "Kører instansen: personer, modeller, grænser, forbindelser og serveren. Kan ikke ændre en ejer.",
       "manager": "Passer på personer og forbrug og læser revisionsloggen. Rører ikke ved serveren eller modellerne.",
       "member": "Bruger alt, hvad Bragnan kan gøre for dem. Intet af Administration.",
-      "restricted": "Spørger Bragnan og gemmer filer, opgaver og minder. Ingen kode, ingen browser, ingen tilknyttede konti, ingen betalinger.",
+      "restricted": "Spørger Bragnan og gemmer filer, opgaver og erindringer. Ingen kode, ingen browser, ingen tilknyttede konti, ingen betalinger.",
       "guest": "Læser kun, hvad der deles med dem, og administrerer deres egen konto."
     },
     "capabilities": {
@@ -10707,7 +10707,7 @@
       },
       "write": {
         "name": "Tilføje og ændre ting",
-        "help": "Tilføje, ændre og slette deres filer, opgaver, begivenheder, minder, adgangskoder, færdigheder og rum. Uden det læser de kun."
+        "help": "Tilføje, ændre og slette deres filer, opgaver, begivenheder, erindringer, adgangskoder, færdigheder og rum. Uden det læser de kun."
       },
       "automations": {
         "name": "Automatiseringer",
@@ -10715,7 +10715,7 @@
       },
       "deep_research": {
         "name": "Dyb research",
-        "help": "Bed om dyb research, og lad Bragnan aktivere det, når en forespørgsel har brug for det: meget længere arbejde, flere kilder, hjælpere side om side."
+        "help": "Bed om dyb research, og lad Bragnan aktivere det, når en anmodning har brug for det: meget længere arbejde, flere kilder, hjælpere side om side."
       },
       "code": {
         "name": "Kør kode",
@@ -10739,7 +10739,7 @@
       },
       "connect": {
         "name": "Forbind konti",
-        "help": "Forbind deres e-mail, kalendere, drev, chats, GitHub, API'er og MCP-servere."
+        "help": "Forbind deres e-mail, kalendere, onlinelagring, chats, GitHub, API'er og MCP-servere."
       },
       "own_models": {
         "name": "Deres egne modeller",
@@ -10846,35 +10846,35 @@
       "intro": "Hvor Bragnan er fri, spørger den stadig før disse. Hvor den er forsigtig, spørger den alligevel. De regler, hver person sætter i deres tilladelser, tæller først.",
       "stop": "Stop med at spørge",
       "pay": {
-        "label": "Betaler",
+        "label": "Betaling",
         "help": "At købe noget eller lave et kort til at købe med.",
         "risk": "Uden dette bruger Bragnan penge, og ingen bliver spurgt først."
       },
       "reveal": {
-        "label": "Bruger en hemmelighed fra boksen",
+        "label": "Brug af en hemmelighed fra boksen",
         "help": "En adgangskode, en API-nøgle eller et kort, som nogen opbevarer i deres boks. Modellen ser aldrig dens værdi.",
         "risk": "Uden dette logger Bragnan ind med folks adgangskoder og nøgler, og ingen bliver spurgt først."
       },
       "erase": {
-        "label": "Sletter permanent",
+        "label": "Permanent sletning",
         "help": "Hvad der ikke kan bringes tilbage, og hvad en app siger ikke kan fortrydes.",
         "risk": "Uden dette sletter Bragnan ting permanent, og ingen bliver spurgt først. Intet bringer dem tilbage."
       },
       "outside": {
-        "label": "Sender noget ud efter at have læst udefra",
-        "help": "Når en anmodning har læst en webside, en e-mail eller en fil fra en anden, spørger sending, offentliggørelse og installation først: sådant indhold kan forsøge at styre Bragnan. Åbning af en adresse har sin egen linje nedenfor.",
+        "label": "Afsendelse efter læsning udefra",
+        "help": "Når en anmodning har læst en webside, en e-mail eller en fil fra en anden, spørger afsendelse, offentliggørelse og installation først: sådant indhold kan forsøge at styre Bragnan. Åbning af en adresse har sin egen linje nedenfor.",
         "risk": "Uden dette kan en side eller en e-mail, der styrer Bragnan, få den til at sende ud, hvad den ved, og ingen bliver spurgt først."
       },
       "open": {
-        "label": "Åbning af en adresse, som ingen gav den, efter at have læst udefra",
+        "label": "Åbning af en adresse, som ingen gav den, efter læsning udefra",
         "help": "Når en anmodning har læst noget udefra, åbner Bragnan uden at spørge om de adresser, du skrev, og dem, den fandt i sine resultater. Den spørger om dem, den opfinder, og du kan acceptere en hel side for anmodningen.",
         "risk": "Uden dette kan en side eller en e-mail, der styrer Bragnan, få den til at åbne en adresse, der bærer det, den ved, og ingen bliver spurgt først."
       }
     }
   },
   "requestLimits": {
-    "title": "Budget for denne forespørgsel",
-    "help": "Hvad denne forespørgsel må bruge, og hvor længe den må arbejde. Den pauserer ved begge grænser med det, den har fundet, og du kan give den mere. Den går aldrig ud over grænserne for din rolle og instansen.",
+    "title": "Budget for denne anmodning",
+    "help": "Hvad denne anmodning må bruge, og hvor længe den må arbejde. Den pauserer ved begge grænser med det, den har fundet, og du kan give den mere. Den går aldrig ud over grænserne for din rolle og instansen.",
     "amount": "Maksimalt forbrug",
     "amountIn": "Maksimalt forbrug ({currency})",
     "amountHelp": "Tælles med dens hjælpere. Lad være tomt for intet eget budget.",
@@ -10886,12 +10886,12 @@
     "save": "Gem",
     "chip": {
       "research": "Dyb research",
-      "researchAbout": "Denne forespørgsel starter i dyb research: den må arbejde meget længere med hjælpere side om side.",
+      "researchAbout": "Denne anmodning starter i dyb research: den må arbejde meget længere med hjælpere side om side.",
       "researchRemove": "Uden dyb research",
       "amount": "Op til {amount}",
       "time": "I {time}",
       "both": "Op til {amount}, i {time}",
-      "budgetAbout": "Hvad denne forespørgsel må bruge, og hvor længe den må arbejde. Tryk for at ændre det.",
+      "budgetAbout": "Hvad denne anmodning må bruge, og hvor længe den må arbejde. Tryk for at ændre det.",
       "budgetRemove": "Uden eget budget"
     }
   },
@@ -11071,7 +11071,7 @@
     "findAbout": "Beskriv anmodningen med dine egne ord: Bragnan gennemgår dine anmodninger og fortæller, hvorfor hver enkelt passer. Den bruger din model, ligesom enhver anden anmodning.",
     "findExample": "Den gang jeg sammenlignede tog med stranden, engang sidste forår",
     "findAsk": "Find den",
-    "findOff": "Ingen model er tilsluttet endnu. Søgning efter ord fungerer uden.",
+    "findOff": "Ingen model er tilknyttet endnu. Søgning efter ord fungerer uden.",
     "finding": "Bragnan gennemgår dine anmodninger…",
     "stopping": "Stopper…",
     "stop": "Stop",
@@ -11260,7 +11260,7 @@
       "mail_commands": "Anmodninger via e-mail",
       "maintenance_private": "Sletning af private samtaler",
       "maintenance_purge": "Sletning af forældede ting",
-      "manager_backup": "Backup",
+      "manager_backup": "Sikkerhedskopi",
       "manager_install": "Installation af en del af serveren",
       "manager_main_domain": "Ændring af hoveddomænet",
       "manager_memory": "Ændring af en tjenestes hukommelse",

@@ -186,6 +186,14 @@ its Conventional Commits.
   device's own font.
 - **Zeros are slashed everywhere**, so that a 0 is never read as an O.
 
+### Languages
+
+- **One word for one thing, in all 21 translations.** More than 5,000 texts were corrected. A text that says
+  where to go now gives the screen the name its menu has, and the web, the phone and the emails say the same thing with the
+  same words. In French, online drives are no longer called disks.
+- Every language is written with its own signs: quotation marks, the apostrophes of French and Ukrainian, the spaces of
+  French, the full stop of Armenian. Counts take the right form in Arabic, Russian and Ukrainian.
+
 ## 0.9.1 — 2026-12-23
 
 ### Requests and settings

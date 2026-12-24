@@ -1,6 +1,6 @@
 {
   "common": {
-    "error": "Nə isə səhv getdi.",
+    "error": "Nə isə səhv oldu.",
     "role": "Bu instansiyadakı rolunuz buna icazə vermir. Orada insanları idarə edən birindən soruşun.",
     "cancel": "Ləğv et",
     "close": "Bağla"

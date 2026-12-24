@@ -84,18 +84,18 @@
     "gone": "Slettes {time}",
     "step": "Trin {at} af {count}: {title}",
     "state": {
-      "queued": "Venter på sin tur",
+      "queued": "Venter på tur",
       "running": "Arbejder",
       "waiting": "Venter på dig",
-      "paused": "Pauset",
-      "blocked": "Blokeret: den kunne ikke afslutte",
+      "paused": "Pauseret",
+      "blocked": "Blokeret: kunne ikke afslutte",
       "stopped": "Stoppet af dig",
       "unread": "Afsluttet: nyt svar",
       "done": "Afsluttet"
     },
     "held": {
       "label": "Fortsætter “{title}”",
-      "about": "Din næste besked fortsætter med dette emne, uanset hvad den siger.",
+      "about": "Din næste besked fortsætter med dette emne, medmindre den tydeligvis handler om noget andet.",
       "leave": "Lad Bragnan vælge emnet for din næste besked"
     },
     "search": "Find en anmodning ud fra dens ord",
@@ -358,7 +358,7 @@
     "hideDone": "Skjul udførte opgaver",
     "repeats": {
       "daily": "Hver dag",
-      "weekdays": "mandag til fredag",
+      "weekdays": "Mandag til fredag",
       "weekly": "Hver uge",
       "biweekly": "Hver anden uge",
       "monthly": "Hver måned",
@@ -453,18 +453,18 @@
   "private": {
     "start": "Privat",
     "about": {
-      "with_memory": "Bragnan svarer med det, den ved om dig, og husker intet fra denne samtale.",
-      "blank": "Modellen får intet at vide om dig: intet navn, ingen hukommelse, ingen filer, ingen kalender. Bragnan husker intet fra denne samtale."
+      "with_memory": "Bragnan svarer med, hvad det ved om dig, og husker intet fra denne samtale.",
+      "blank": "Modellen får intet om dig: intet navn, ingen hukommelse, ingen filer, ingen kalender. Bragnan husker intet fra denne samtale."
     },
     "goes": "Samtalen slettes {time} efter dens sidste besked.",
-    "limits": "Udbyderen af modellen modtager stadig dine beskeder. Hvad Bragnan laver eller sender på dit ord, forbliver, og det samme gør de filer, du vedhæfter.",
+    "limits": "Udbyderen af modellen modtager stadig dine beskeder. Hvad Bragnan laver eller sender på dit ord forbliver, og det samme gør de filer, du vedhæfter.",
     "chip": {
       "with_memory": "Privat",
       "blank": "Privat, uden hukommelse"
     },
     "leave": "Forlad denne private samtale",
     "deleteNow": "Slet nu",
-    "deleteSure": "Beskederne, trinene og svarene slettes for altid. Det, der stadig virker, stoppes."
+    "deleteSure": "Beskederne, trinene og svarene slettes for altid. Hvad der stadig virker, stoppes."
   },
   "helpers": {
     "title": "Hjælpere i arbejde",
