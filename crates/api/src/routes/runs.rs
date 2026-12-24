@@ -20,8 +20,9 @@ use bragnan_agent::{
     runs::{self, Conversation, Message, Run, StartRun},
 };
 use bragnan_core::Error;
-use bragnan_db::Scope;
+use bragnan_db::{Scope, db_err, sqlx};
 use bragnan_identity::avatar::StoredPicture;
+use bragnan_notify::text::texts;
 use serde::{Deserialize, Serialize};
 use tokio::sync::broadcast::error::RecvError;
 use utoipa::{IntoParams, ToSchema};
@@ -29,7 +30,7 @@ use uuid::Uuid;
 
 use crate::{
     auth::Authed,
-    error::{ApiResult, Problem},
+    error::{ApiResult, BlockedDto, Problem},
     state::AppState,
 };
 
@@ -78,6 +79,11 @@ pub struct CreateRunRequest {
     /// person; `blank`: the model gets nothing about them. What follows in that conversation is private
     /// too, without saying it again.
     pub private: Option<Private>,
+    /// The first conversation, for a person who does not know where to begin: the assistant asks a few short
+    /// questions, says what it understood, and saves it once they agree. What follows in the conversation is
+    /// part of it. Without effect on a private request or a deep research.
+    #[serde(default)]
+    pub introduction: bool,
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -147,6 +153,9 @@ pub struct RunDto {
     pub finished_at: Option<String>,
     /// Its conversation is private: `with_memory` or `blank` (ADR-0118).
     pub private: Option<String>,
+    /// Why it has not started yet, in the answer to `GET /runs/{id}` only (ADR-0142).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub waits: Option<BlockedDto>,
     /// What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub question: Option<String>,
@@ -217,6 +226,7 @@ impl From<Run> for RunDto {
             started_at: r.started_at.map(rfc3339),
             finished_at: r.finished_at.map(rfc3339),
             private: r.private,
+            waits: None,
             question: None,
             attachments: None,
             files: None,
@@ -262,8 +272,8 @@ impl From<Message> for MessageDto {
 pub struct ConversationDto {
     pub id: Uuid,
     pub title: Option<String>,
-    /// The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an
-    /// imported conversation is read only.
+    /// The agent it was imported from (`openclaw`, `chatgpt`…, and the others an import reads);
+    /// an imported conversation is read only.
     pub imported_from: Option<String>,
     #[schema(format = DateTime)]
     pub created_at: String,
@@ -340,6 +350,7 @@ pub async fn create(
             time_limit_min: req.time_limit_min,
             private: req.private,
             finding: false,
+            introduction: req.introduction,
         },
     )
     .await?;
@@ -389,11 +400,51 @@ pub async fn get(
         }
         _ => None,
     };
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    let waits = runs::waits(&state.db, ctx.scope(), &run).await?.map(Into::into);
     Ok(Json(RunDto {
+        waits,
         question,
         attachments,
         files,
         ..run.into()
+    }))
+}
+
+/// The answer of a request, to paste somewhere else: its views (charts, tables, cards) are written out in
+/// the person's language, and its links open this instance.
+#[derive(Serialize, ToSchema)]
+#[schema(as = AnswerCopy)]
+pub struct AnswerCopyDto {
+    pub markdown: String,
+    /// The same with its headings, lists and tables, for an email or a document. No picture, no program.
+    pub html: String,
+}
+
+#[utoipa::path(get, operation_id = "copyAnswer", path = "/api/v1/runs/{id}/answer", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = AnswerCopyDto), (status = 404, body = Problem)))]
+pub async fn copy_answer(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<AnswerCopyDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let run = runs::get(&mut tx, id).await?;
+    let (locale, answer): (String, Option<String>) = sqlx::query_as(
+        "SELECT u.locale, (SELECT m.content FROM messages m WHERE m.run_id = $1 AND m.role = 'agent'
+                           ORDER BY m.created_at DESC LIMIT 1)
+         FROM users u WHERE u.id = app_user()",
+    )
+    .bind(run.id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let answer = answer.ok_or_else(Error::not_found)?;
+    let whole = bragnan_core::app_links::absolute(&answer, &state.cfg.public_url);
+    let copied = bragnan_views::copy(&whole, &texts(&locale).views, &locale);
+    Ok(Json(AnswerCopyDto {
+        markdown: copied.markdown,
+        html: copied.html,
     }))
 }
 

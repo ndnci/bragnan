@@ -5,6 +5,7 @@
     "save": "Spara",
     "back": "Tillbaka",
     "error": "Något gick fel.",
+    "wrongPassword": "Detta lösenord är inte korrekt.",
     "role": "Din roll på denna instans tillåter inte detta. Fråga någon som hanterar personer där.",
     "offline": "Kan inte nå {host}. Kontrollera din anslutning.",
     "done": "Klar",
@@ -110,7 +111,9 @@
     "copied": "Kopierad",
     "table": "Tabell",
     "ticked": "Klar",
-    "notTicked": "Inte klar"
+    "notTicked": "Inte klar",
+    "appMade": "”{name}” är klar, som ett utkast. Se på webbplatsen vad appen får göra och installera den sedan.",
+    "openDraft": "Öppna utkastet"
   },
   "views": {
     "drawing": "Ritar…",
@@ -208,6 +211,61 @@
       "onAnother": "Denna modell är för detaljerad för telefonens egen vy. Öppna den med en annan app, eller i Bragnan på en dator.",
       "open": "Öppna med en annan app",
       "turn": "Dra ett finger för att vända på den."
+    },
+    "live": {
+      "settings": "Uppdatering av uppgifterna",
+      "refresh": "Läs igen nu",
+      "stale": "Kunde inte läsas igen: detta är vad det visade tidigare.",
+      "empty": "{api} har inget att visa här.",
+      "ask": "Den här delen läser {asks} från {api}. Du har valt att bli tillfrågad först.",
+      "allow": "Läs",
+      "readsOnly": "Endast läsning: din nyckel stannar på servern.",
+      "keep": "Behåll det som lästes",
+      "keepHelp": "Om du öppnar svaret igen inom den tiden tillfrågas inte {api}.",
+      "keepNone": "Behåll inte",
+      "every": "Läs igen automatiskt",
+      "everyHelp": "Endast medan svaret visas på skärmen.",
+      "everyNone": "Aldrig",
+      "seconds": "{n, plural, one {# sekund} other {# sekunder}}",
+      "minutes": "{n, plural, one {# minut} other {# minuter}}",
+      "hours": "{n, plural, one {# timme} other {# timmar}}",
+      "days": "{n, plural, one {# dag} other {# dagar}}",
+      "apis": "Öppna mina API:er",
+      "permissions": "Öppna Behörigheter",
+      "waysOut": "Öppna Internetutgångar",
+      "fix": "Be Bragnan korrigera det",
+      "fixSay": "“{title}” kunde inte läsas från {api}. Korrigera det.",
+      "fixSaySend": "Knappen “{title}” kunde inte skicka till {api}. Korrigera det.",
+      "unfinished": "Vänta tills svaret är klart.",
+      "sendTitle": "Skicka till {api}?",
+      "sendFields": "Det du fyllde i skickas: {fields}.",
+      "sendWritten": "Endast det som svaret innehåller skickas, inget annat om dig.",
+      "sendOnce": "Du tillfrågas inte igen för den här knappen.",
+      "sendEach": "Detta tar bort något: du tillfrågas varje gång.",
+      "sentTo": "Skickat till {api}.",
+      "said": "{api} svarade: “{said}”",
+      "changed": "Det som visas har precis ändrats. Kontrollera det och tryck sedan igen.",
+      "again": "Fyll i igen",
+      "problems": {
+        "invalid": "Denna del är inte korrekt skriven.",
+        "waiting": "{api} väntar på ditt godkännande.",
+        "off": "{api} är avstängd.",
+        "no_key": "{api} har ingen fungerande nyckel.",
+        "read_only": "{api} kan läsas, inte ändras. Du kan tillåta ändringar i dess inställningar.",
+        "no_connection": "Inget API med namnet {api} är anslutet.",
+        "not_allowed": "Dina behörigheter tillåter inte Bragnan att använda detta API.",
+        "unauthorized": "{api} godtog inte nyckeln, eller så ger nyckeln inte åtkomst till detta.",
+        "not_found": "{api} har inget på denna adress.",
+        "rate_limited": "{api} har fått för många förfrågningar. Försök igen senare.",
+        "unreachable": "{api} svarar inte just nu.",
+        "timeout": "{api} tog för lång tid på sig att svara.",
+        "refused": "{api} avvisade begäran.",
+        "too_large": "{api} skickade för mycket för att visas här.",
+        "not_json": "{api} svarade med något som inte är data.",
+        "misfit": "Svaret från {api} passar inte här.",
+        "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
+        "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar."
+      }
     }
   },
   "pick": {
@@ -258,6 +316,7 @@
   },
   "inbox": {
     "approvals": "Väntar på ditt svar",
+    "proposals": "Frågad av personer",
     "notifications": "Notiser",
     "empty": "Inget nytt.",
     "markAll": "Markera alla som lästa",
@@ -296,7 +355,15 @@
     "complete": "Markera {title} som klar",
     "reopen": "Markera {title} som inte klar",
     "showDone": "Visa klara uppgifter",
-    "hideDone": "Dölj klara uppgifter"
+    "hideDone": "Dölj klara uppgifter",
+    "repeats": {
+      "daily": "Varje dag",
+      "weekdays": "Måndag till fredag",
+      "weekly": "Varje vecka",
+      "biweekly": "Varannan vecka",
+      "monthly": "Varje månad",
+      "yearly": "Varje år"
+    }
   },
   "files": {
     "upload": "Ladda upp",

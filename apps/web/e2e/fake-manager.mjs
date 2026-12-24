@@ -18,17 +18,30 @@ const parts = new Map([
   ["models", { installed: true, running: true }],
   ["search", { installed: false, running: false }],
 ]);
+// The memory of the services: [default, least], in MB, and what was chosen.
+const memory = {
+  api: [1024, 256],
+  worker: [2048, 512],
+  web: [512, 256],
+  voice: [2048, 1024],
+  models: [12288, 1024],
+  antivirus: [3072, 2048],
+  search: [512, 256],
+  signal: [768, 384],
+};
+const chosen = new Map();
 let job = null;
 let log = [];
 
 const steps = {
   update: ["verifying", "finishing", "backing_up", "downloading", "starting"],
+  restore: ["verifying", "finishing", "backing_up", "restoring", "starting"],
   other: ["preparing"],
 };
 
 function start(action) {
   const id = randomUUID();
-  const flow = action.kind === "update" ? steps.update : steps.other;
+  const flow = steps[action.kind] ?? steps.other;
   job = {
     id,
     action,
@@ -50,6 +63,7 @@ function start(action) {
     () => {
       if (job?.id !== id) return;
       const part = parts.get(action.component);
+      if (action.kind === "memory") chosen.set(action.service, action.mb);
       if (action.kind === "install" && part) Object.assign(part, { installed: true, running: true });
       if (action.kind === "uninstall" && part) Object.assign(part, { installed: false, running: false });
       job = { ...job, state: "done", finished_at: new Date().toISOString() };
@@ -84,7 +98,24 @@ createServer((req, res) => {
       backups_kept: 5,
       backups_kept_days: 30,
       backups_kept_gb: 0,
+      backups: [
+        { file: "bragnan-20270112T031500Z.tar", made_at: "2027-01-12T03:15:00Z", bytes: 3 * GiB },
+        {
+          file: "bragnan-20270111T031500Z.tar.age",
+          made_at: "2027-01-11T03:15:00Z",
+          bytes: 3 * GiB,
+          blocked: "encrypted",
+        },
+      ],
       can_reboot: true,
+      memory: Object.entries(memory).map(([service, [default_mb, least_mb]]) => ({
+        service,
+        installed: ["api", "worker", "web"].includes(service) || Boolean(parts.get(service)?.installed),
+        mb: chosen.get(service) ?? default_mb,
+        chosen: chosen.get(service) != null,
+        default_mb,
+        least_mb,
+      })),
       job,
     });
   if (req.method === "GET" && url.pathname === "/v1/jobs/log")
@@ -101,9 +132,17 @@ createServer((req, res) => {
         return send(res, 422, { detail: "unknown action" });
       }
       if (
-        !["update", "backup", "install", "uninstall", "main_domain", "restart", "reboot"].includes(
-          action?.kind,
-        )
+        ![
+          "update",
+          "backup",
+          "restore",
+          "install",
+          "uninstall",
+          "main_domain",
+          "memory",
+          "restart",
+          "reboot",
+        ].includes(action?.kind)
       )
         return send(res, 422, { detail: "unknown action" });
       if (job?.state === "running") return send(res, 409, { detail: "another job is running" });

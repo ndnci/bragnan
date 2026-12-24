@@ -119,6 +119,10 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
    server, the agent's tools and the catalog refuse anything else (`bragnan_core::reference`).
    Typing stays only for what is people's own words, or where a service gives no list of its
    values (`creatable`).
+   **Dates and times** are picked in `DateField`, `DateTimeField` or `TimeField`
+   (`apps/web/src/components/DateField.tsx`), never in a field of the browser: a date and its time are
+   one field (`apps/web/src/lib/dateWords.test.ts` checks).
+   What a list lacks is made from the list itself (`actions`), not from another screen.
 10. **Tools**: what people read of an agent tool is in the catalogs: its name (`tools.names`), one
     sentence saying what it does, for lists (`tools.about`), and everything they need to decide what
     it may do, for Permissions (`tools.details`): its limits, what asks them first, what is for good,
@@ -143,6 +147,10 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     `crates/agent/src/settings_catalog.rs`, a new instance setting is found by `find_settings` by itself, and
     what asks for a password or a key on its screen is never changed from a conversation. A new screen says
     how the terminal does the same in `crates/terminal/src/places.rs`. Tests compare the lists; do not add an exception to them, add the missing side.
+14. **Alerts**: what went wrong, or needs care, is said in the `Alert` of Mantine, with its colour and its mark, never in a
+    paragraph in red or orange nor beside a warning icon drawn by hand (`apps/web/src/lib/alerts.test.ts` checks; the
+    list of what was there before only gets shorter). The phone app has `Notice` (`apps/mobile/src/ui/kit.tsx`). The
+    state of something in a list is a badge at the top of its card, at the end of the line, above its buttons.
 
 ## Disk space
 

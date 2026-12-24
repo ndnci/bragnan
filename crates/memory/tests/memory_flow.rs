@@ -689,6 +689,41 @@ async fn people_graph_and_export_import() {
         .unwrap();
     assert!(merged.row.aliases.contains(&"Anna Moreaux".to_string()));
 
+    // Her own card is one of them, one at most, and what is merged into another card keeps saying it.
+    let own = |is_self| people::PersonFields {
+        is_self: Some(is_self),
+        ..Default::default()
+    };
+    let (me, made) = people::myself(&mut tx, ada, people::PersonFields::default(), "agent")
+        .await
+        .unwrap();
+    assert!(made && me.row.is_self);
+    let (again, made) = people::myself(&mut tx, ada, people::PersonFields::default(), "agent")
+        .await
+        .unwrap();
+    assert!(!made && again.row.entity_id == me.row.entity_id);
+    // Another card that is not hers changes nothing to it; the assistant cannot say whose a card is.
+    people::apply(&mut tx, anna.row.entity_id, own(false), "user")
+        .await
+        .unwrap();
+    people::apply(&mut tx, anna.row.entity_id, own(true), "agent")
+        .await
+        .unwrap();
+    assert!(people::get(&mut tx, me.row.entity_id).await.unwrap().row.is_self);
+    let ada_b = people::create(&mut tx, ada, "Ada B.", own(true), "user")
+        .await
+        .unwrap();
+    assert!(ada_b.row.is_self);
+    assert!(!people::get(&mut tx, me.row.entity_id).await.unwrap().row.is_self);
+    let kept = people::merge(&mut tx, me.row.entity_id, ada_b.row.entity_id)
+        .await
+        .unwrap();
+    assert!(kept.row.is_self);
+    assert_eq!(
+        people::list(&mut tx, None, 10).await.unwrap()[0].row.entity_id,
+        me.row.entity_id
+    );
+
     let g = graph::graph(
         &mut tx,
         &GraphQuery {
@@ -703,7 +738,8 @@ async fn people_graph_and_export_import() {
     assert!(g.edges.iter().any(|e| e.kind == "mentioned_with"));
 
     let dump = export::export(&mut tx).await.unwrap();
-    assert_eq!(dump.people.len(), 1);
+    assert_eq!(dump.people.len(), 2);
+    assert_eq!(dump.people.iter().filter(|p| p.is_self).count(), 1);
     tx.commit().await.unwrap();
 
     let json = serde_json::to_string(&dump).unwrap();
@@ -1358,4 +1394,63 @@ async fn what_was_filed_by_hand_teaches_where_the_next_ones_go() {
     assert_eq!(left.len(), 1);
     assert_eq!(left[0].context_id, both);
     assert_eq!(corrections::forget(&mut tx, None).await.unwrap(), 1);
+}
+
+/// What a reading taught is taken back: what it had replaced counts again, and a later correction stays.
+#[tokio::test]
+async fn what_was_learned_is_taken_back() {
+    let db = fresh_db().await;
+    let (scope, ws) = seed(&db, Uuid::now_v7(), "a@example.org").await;
+    let since = time::OffsetDateTime::now_utc();
+    let (talk, run) = (Uuid::now_v7(), Uuid::now_v7());
+    for sql in [
+        "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id)
+         SELECT $1, $3, $4, $5, a.id FROM agents a WHERE a.owner_user_id = $5 AND $2::uuid IS NOT NULL",
+        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status)
+         SELECT $2, $3, $4, $5, a.id, $1, 'import', 'succeeded' FROM agents a WHERE a.owner_user_id = $5",
+    ] {
+        sqlx::query(sql)
+            .bind(talk)
+            .bind(run)
+            .bind(scope.tenant_id)
+            .bind(ws)
+            .bind(scope.user_id)
+            .execute(db.system())
+            .await
+            .unwrap();
+    }
+    let mut tx = db.scoped(scope).await.unwrap();
+    let item = |r: Remembered| match r {
+        Remembered::Created { item } | Remembered::Superseded { item, .. } => item.id,
+        other => panic!("{other:?}"),
+    };
+    let mut say = async |content: &str, key: &str, run_id: Option<Uuid>| {
+        let m = NewMemory {
+            run_id,
+            ..fact(content, "import", "inferred", Some(key))
+        };
+        item(store::remember(&mut tx, scope, m).await.unwrap())
+    };
+    let lyon = say("Lives in Lyon", "home_city", None).await;
+    say("Lives in Paris", "home_city", Some(run)).await;
+    let tea = say("Drinks tea", "drink", None).await;
+    say("Drinks coffee", "drink", Some(run)).await;
+    let milk = say("Drinks milk", "drink", None).await;
+    let taken = forget::take_back(&mut tx, &[], Some(talk), since).await.unwrap();
+    assert_eq!(taken.items, 2);
+    let now: Vec<(Uuid, bool, Option<Uuid>)> = sqlx::query_as(
+        "SELECT id, superseded_at IS NULL, previous_id FROM memory_items ORDER BY created_at, id",
+    )
+    .fetch_all(&mut *tx)
+    .await
+    .unwrap();
+    assert_eq!(now.len(), 3);
+    for expected in [(lyon, true, None), (tea, false, None), (milk, true, Some(tea))] {
+        assert!(now.contains(&expected), "{expected:?} in {now:?}");
+    }
+    let tombstones: i64 = sqlx::query_scalar("SELECT count(*) FROM memory_tombstones")
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(tombstones, 0, "it can be learned again");
 }

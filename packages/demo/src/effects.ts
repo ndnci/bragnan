@@ -71,6 +71,40 @@ function finished(s: State, input: Item): Item {
   return "status" in input ? { completed_at: input.status === "done" ? s.now() : null } : {};
 }
 
+/** The first date of a repetition after `after`: what `crates/tasks/src/repeat.rs` answers. */
+export function comesBack(due: string, repeat: string, after: string): string {
+  const first = new Date(due);
+  const next = new Date(due);
+  for (let n = 1; next.toISOString().slice(0, 10) <= after.slice(0, 10) || n === 1; n++) {
+    next.setTime(first.getTime());
+    if (repeat === "monthly" || repeat === "yearly") {
+      const months = first.getUTCMonth() + (repeat === "monthly" ? n : 12 * n);
+      const last = new Date(Date.UTC(first.getUTCFullYear(), months + 1, 0)).getUTCDate();
+      next.setUTCMonth(months, Math.min(first.getUTCDate(), last));
+    } else {
+      next.setUTCDate(first.getUTCDate() + n * (repeat === "weekly" ? 7 : repeat === "biweekly" ? 14 : 1));
+      if (repeat === "weekdays") while (next.getUTCDay() % 6 === 0) next.setUTCDate(next.getUTCDate() + 1);
+    }
+  }
+  return next.toISOString();
+}
+
+/** A task that repeats leaves its next one behind when it is done. */
+function repeated(s: State, done: Item): void {
+  const { repeat, due_at } = done;
+  if (typeof repeat !== "string" || typeof due_at !== "string") return;
+  const next = s.make("TaskRow", {
+    ...s.contract.known(s.contract.schema("TaskRow"), done),
+    id: s.uuid(),
+    status: "todo",
+    progress: 0,
+    completed_at: null,
+    due_at: comesBack(due_at, repeat, s.now()),
+  });
+  s.file(`${V1}/tasks`, next);
+  s.change(text(done.id), { repeat: null });
+}
+
 /** The whole of a task, kept from its first change so the next ones add to it. */
 function task(s: State, id: string): Item | null {
   const path = `${V1}/tasks/${id}`;
@@ -273,6 +307,7 @@ function countInbox(s: State) {
   const count = {
     unread: unread(all),
     pending_approvals: items(s.entries.get(`GET ${V1}/approvals`)?.body).length,
+    pending_proposals: 0,
   };
   for (const k of [`GET ${V1}/notifications/count`, ...s.keysOf(`${V1}/notifications`)]) {
     const body = s.entries.get(k)?.body;
@@ -598,7 +633,9 @@ export const EFFECTS: Record<string, Effect> = {
     // Kept whole first: a list it leaves (done, in a list of those to do) no longer has it.
     const detail = task(s, w.params.id!);
     if (!detail) return REFUSED;
+    const wasDone = detail.status === "done";
     s.change(w.params.id!, patch);
+    if (w.input.status === "done" && !wasDone) repeated(s, detail);
     const row = s.contract.known(s.contract.schema("TaskRow"), detail);
     s.file(`${V1}/tasks`, row);
     return row;

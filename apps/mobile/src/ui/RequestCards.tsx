@@ -3,7 +3,7 @@
  * composer with their points, which opens them from the bottom of the screen.
  */
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import {
   isOver,
@@ -24,6 +24,7 @@ import { useForgetPrivate, type Private } from "./PrivateTalk";
 import { useStageWords } from "./run/stageWords";
 import { Sheet } from "./Sheet";
 import { useTheme, type Theme } from "./theme";
+import { Text } from "@/ui/Text";
 
 /** Points shown on the pill; the number beside them counts every card. */
 const POINTS = 5;

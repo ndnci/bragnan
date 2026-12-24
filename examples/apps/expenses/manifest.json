@@ -1,9 +1,10 @@
 {
   "schema": 2,
-  "id": "org.bragnan.examples.expenses",
-  "version": "1.0.0",
+  "id": "com.bragnan.examples.expenses",
+  "replaces": "org.bragnan.examples.expenses",
+  "version": "1.1.0",
   "api": "^1",
-  "bragnan": ">=0.3",
+  "bragnan": ">=0.9.1",
   "categories": ["finance"],
   "name": {
     "en": "Expenses",
@@ -103,5 +104,7 @@
       "effect": "read"
     }
   ],
-  "migrations": ["migrations/0001_expenses.sql"]
+  "migrations": ["migrations/0001_expenses.sql"],
+  "screenshots": ["screenshots/month.png"],
+  "changelog": "CHANGELOG.md"
 }

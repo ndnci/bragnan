@@ -1,12 +1,13 @@
 /** An import under way, then what it brought: its steps, what is there against what was expected, and the rest. */
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { cardsOfReport, progressOf } from "@bragnan/client/imports";
 import type { Schemas } from "@bragnan/sdk";
 import { Icon } from "../icons";
-import { Button, Card, Label, Note, Title } from "../kit";
+import { Button, Card, Label, Note, Notice, Title } from "../kit";
 import { mix, useTheme } from "../theme";
 import { ImportCards } from "./Cards";
+import { Text } from "@/ui/Text";
 
 type Item = Schemas["AgentImport"];
 type Part = Schemas["AgentImportPart"];
@@ -42,10 +43,11 @@ export function After({
       {running && <Note>{t("steps.closable")}</Note>}
       {failed && (
         <>
-          <Note tone="danger">{t(item.archive_bytes == null ? "report.failed" : "steps.failed")}</Note>
+          <Notice tone="danger">{t(item.archive_bytes == null ? "report.failed" : "steps.failed")}</Notice>
           {item.archive_bytes != null && <Button label={tc("retry")} busy={starting} onPress={onRetry} />}
         </>
       )}
+      {item.undo_error && <Notice tone="danger">{t("undo.failed")}</Notice>}
       {item.status === "done" && r && (
         <>
           {r.check && <Counted check={r.check} some={r.left_out.length > 0} />}

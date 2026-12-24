@@ -18,6 +18,8 @@ fn words() -> Words {
         picture: "Picture",
         change_in_app: "Change these values in the app.",
         play_in_app: "Turn it around and play it in the app.",
+        live_in_app: "Open it in the app.",
+        send_in_app: "Send it in the app.",
         answer_form: "Answer in one message.",
         answer_choice: "Answer with a number.",
         answer_choices: "Answer with one or more numbers.",
@@ -102,12 +104,12 @@ fn what_does_not_fit_stays_as_written_and_is_told() {
     assert!(source[wrong[0].range.clone()].starts_with("```view:chart"));
     let good = block("chart", r#"{"type": "line", "series": [{"values": [1, 2]}]}"#);
     assert_eq!(
-        mend(&source, &format!("Here it is:\n\n{good}")),
+        mend(&source, &problems(&source), &format!("Here it is:\n\n{good}")),
         format!("Before.\n\n{good}\n\nAfter.")
     );
     // Nothing better, nothing changed.
-    assert_eq!(mend(&source, "Sorry."), source);
-    assert_eq!(mend(&source, &block("chart", "{}")), source);
+    assert_eq!(mend(&source, &problems(&source), "Sorry."), source);
+    assert_eq!(mend(&source, &problems(&source), &block("chart", "{}")), source);
 }
 
 #[test]
@@ -237,4 +239,67 @@ fn cards_say_how_many_and_a_document_follows_them() {
         !plain.contains("milk.jpg") && !plain.contains("Another milk"),
         "{plain}"
     );
+}
+
+#[test]
+fn an_answer_is_copied_with_its_form_and_without_its_programs() {
+    let answer = "# Trains\n\nTake the **9:12**, see [the timetable](https://example.org/t) or [Files](/files).\n\n\
+                  | From | To |\n|---|---|\n| Paris | Lyon |\n\n- [x] booked\n\n\
+                  <img src=x onerror=alert(1)> [no](javascript:alert(1)) ![A map](/api/v1/files/1/content)\n";
+    let copied = copy(answer, &words(), "en");
+    assert!(copied.markdown.contains("**9:12**"));
+    for part in [
+        "<h1>Trains</h1>",
+        "<strong>9:12</strong>",
+        "<a href=\"https://example.org/t\">the timetable</a>",
+        "or Files.",
+        "<td>Paris</td>",
+        "☑ booked",
+        "&lt;img src=x onerror=alert(1)&gt;",
+        "A map",
+    ] {
+        assert!(copied.html.contains(part), "{part} in {}", copied.html);
+    }
+    for never in ["<img", "href=\"javascript", "/api/v1/files", "href=\"/files"] {
+        assert!(!copied.html.contains(never), "{never} in {}", copied.html);
+    }
+}
+
+#[test]
+fn the_views_of_an_answer_are_copied_as_text() {
+    let answer = "```view:stats\n{\"items\":[{\"label\":\"Total\",\"value\":42}]}\n```\n";
+    let copied = copy(answer, &words(), "en");
+    assert!(
+        copied.html.contains("42") && !copied.html.contains("view:"),
+        "{}",
+        copied.html
+    );
+}
+
+#[test]
+fn a_call_is_told_without_its_values() {
+    use serde_json::json;
+    for (call, told) in [
+        (
+            json!({ "path": "/people/{{email}}?x=1", "body": {} }),
+            "POST /people/{email}",
+        ),
+        (json!({ "path": "/people" }), "GET /people"),
+        (
+            json!({ "path": "/people/1", "method": "PATCH", "body": {} }),
+            "PATCH /people/1",
+        ),
+        (json!({ "graphql": "{ me { name } }" }), "GraphQL: me"),
+        (
+            json!({ "graphql": "mutation Add($t: String!) { # one\n note: addNote(text: $t, in: {a: 1}) @skip(if: false) { id } closeDay }" }),
+            "GraphQL: addNote, closeDay",
+        ),
+        (json!({ "graphql": "nothing" }), "GraphQL"),
+    ] {
+        assert_eq!(crate::live::asks(&call), told);
+        // Sent with the method the person was told, whether it is written or not.
+        if let Some(method) = crate::live::as_told(&call)["method"].as_str() {
+            assert!(told.starts_with(method));
+        }
+    }
 }

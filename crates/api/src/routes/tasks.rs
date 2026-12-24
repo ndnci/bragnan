@@ -14,8 +14,8 @@ use bragnan_db::{Tx, db_err};
 use bragnan_notify::{self as notify, InboxFilter, Notification};
 use bragnan_tasks::{
     self as tasks, Actor, Assignable, AssigneeFilter, Due, Fields, Filter, Label, LabelFields, Link,
-    LinkKind, ListFields, NewLink, NewTask, Place, Reminder, Sort, Status, TaskDetail, TaskEvent, TaskList,
-    TaskRow, reminders,
+    LinkKind, ListFields, NewLink, NewTask, Place, Reminder, Repeat, Sort, Status, TaskDetail, TaskEvent,
+    TaskList, TaskRow, reminders,
 };
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
@@ -152,6 +152,11 @@ pub struct TaskRequest {
     #[serde(default, deserialize_with = "present")]
     #[schema(value_type = Option<String>)]
     pub due: Option<Option<String>>,
+    /// Marked done, the task comes back this often; `null` for no more. Needs a due date, and a subtask
+    /// comes back with its task.
+    #[serde(default, deserialize_with = "present")]
+    #[schema(value_type = Option<Repeat>)]
+    pub repeat: Option<Option<Repeat>>,
     pub progress: Option<i16>,
     #[serde(default, deserialize_with = "present")]
     #[schema(value_type = Option<Uuid>)]
@@ -191,6 +196,7 @@ impl TaskRequest {
             status: self.status,
             priority: self.priority,
             due,
+            repeat: self.repeat,
             progress: self.progress,
             list_id: self.list_id,
             parent_id: self.parent_id,
@@ -563,6 +569,8 @@ pub struct Inbox {
     pub unread: i64,
     /// Approvals waiting for the user (shown with notifications).
     pub pending_approvals: i64,
+    /// What people asked for and the role of the user covers (ADR-0140).
+    pub pending_proposals: i64,
 }
 
 async fn pending_approvals(tx: &mut Tx) -> Result<i64, Error> {
@@ -595,11 +603,13 @@ pub async fn list_notifications(
     .await?;
     let unread = notify::unread_count(&mut tx).await?;
     let pending_approvals = pending_approvals(&mut tx).await?;
+    let pending_proposals = bragnan_agent::proposals::count(&mut tx).await?;
     commit(tx).await?;
     Ok(Json(Inbox {
         items,
         unread,
         pending_approvals,
+        pending_proposals,
     }))
 }
 
@@ -607,6 +617,8 @@ pub async fn list_notifications(
 pub struct InboxCount {
     pub unread: i64,
     pub pending_approvals: i64,
+    /// What people asked for and the role of the user covers (ADR-0140).
+    pub pending_proposals: i64,
 }
 
 #[utoipa::path(get, operation_id = "countNotifications", path = "/api/v1/notifications/count", tag = "notifications",
@@ -618,10 +630,12 @@ pub async fn count_notifications(
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let unread = notify::unread_count(&mut tx).await?;
     let pending_approvals = pending_approvals(&mut tx).await?;
+    let pending_proposals = bragnan_agent::proposals::count(&mut tx).await?;
     commit(tx).await?;
     Ok(Json(InboxCount {
         unread,
         pending_approvals,
+        pending_proposals,
     }))
 }
 

@@ -1,4 +1,4 @@
-import { Text, useColorScheme, View } from "react-native";
+import { useColorScheme, View } from "react-native";
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslations } from "use-intl";
@@ -12,6 +12,7 @@ import { useApp } from "@/state";
 import { LeaveDemo } from "@/ui/Demo";
 import { useTheme } from "@/ui/theme";
 import { MORNING_FOOT } from "@/presence/Morning";
+import { Text } from "@/ui/Text";
 
 const tabs: IconName[] = ["chat", "inbox", "tasks", "files", "more"];
 
@@ -22,7 +23,7 @@ export default function TabsLayout() {
   const { bottom } = useSafeAreaInsets();
   const { demo } = useApp();
   const inbox = useInboxCount().data;
-  const waiting = (inbox?.pending_approvals ?? 0) + (inbox?.unread ?? 0);
+  const waiting = (inbox?.pending_approvals ?? 0) + (inbox?.pending_proposals ?? 0) + (inbox?.unread ?? 0);
   // Icons alone, unless the person wants their names (Settings). A screen reader says them anyway.
   const named = useChoices()?.tabNames ?? false;
   // With names, high enough for two lines: some languages have no short word for a tab.

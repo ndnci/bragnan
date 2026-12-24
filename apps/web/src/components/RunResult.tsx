@@ -1,13 +1,15 @@
 "use client";
 
+import { canBeApp } from "@bragnan/client/answerApp";
 import { Button } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { Schemas } from "@bragnan/sdk";
 import { createPortal } from "react-dom";
-import { useVoiceSettings } from "@/lib/api";
+import { useVoiceSettings, useWholeQuestion } from "@/lib/api";
 import { useSeen } from "@/lib/board";
 import { useGuide } from "@/lib/guide";
 import { stagesOf } from "@/lib/runSteps";
@@ -20,12 +22,16 @@ import { ApiReview } from "./panels/ApisSettings";
 import { ScriptReview } from "./panels/automations/Script";
 import { Attached } from "./run/Attached";
 import { Created } from "./run/Created";
+import { ProposalReview } from "./run/Proposal";
 import { AtLimit, Reports } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
+import { SiteRefused } from "./run/SiteRefused";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerCard } from "./answer/AnswerCard";
+import { TopicNav } from "./requests/TopicNav";
 import { AnswerValues } from "./answer/context";
+import { MakeApp } from "./answer/MakeApp";
 import { HelperCorona, HelperCount } from "./helpers/HelperCorona";
 import { Hologram } from "./hologram/Hologram";
 import type { Projection } from "@bragnan/presence/projection";
@@ -55,7 +61,8 @@ export function RunResult({
   onAsk,
   onRetry,
   asking,
-  above,
+  topic,
+  onTopicRequest,
 }: {
   runId: string;
   question: string;
@@ -81,8 +88,9 @@ export function RunResult({
   onRetry: () => void;
   /** A message is being sent. */
   asking: boolean;
-  /** Above what was asked: its topic, and the way to the others. */
-  above?: ReactNode;
+  /** Its topic, and the way to the others. */
+  topic?: Schemas["TopicRequests"];
+  onTopicRequest: (request: Schemas["TopicRequests"]["requests"][number], full: boolean) => void;
 }) {
   const t = useTranslations("run");
   const notify = useNotify();
@@ -175,6 +183,23 @@ export function RunResult({
     if (s.tool === "api_connect") apis.set(s.subject.id, true);
     else if (s.tool === "api_update" && !apis.has(s.subject.id)) apis.set(s.subject.id, false);
   }
+  // The settings it proposed to change (ADR-0140).
+  const proposals = [
+    ...new Set(
+      steps
+        .filter((s) => s.status === "succeeded" && s.subject?.kind === "proposal")
+        .map((s) => s.subject?.id ?? ""),
+    ),
+  ].filter(Boolean);
+
+  // Sites that refused the server's address, one card each, three at most (ADR-0137).
+  const refusedSites = [
+    ...new Set(
+      steps.flatMap((s) =>
+        s.status === "failed" && s.subject?.kind === "refused_site" ? [s.subject.id] : [],
+      ),
+    ),
+  ].slice(0, 3);
   // The live view of the run's browser, when it used one (BR-002).
   const [live, setLive] = useState<{ reason?: string } | null>(null);
   const details = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.details);
@@ -202,11 +227,15 @@ export function RunResult({
     />
   );
   const stopped = phase === "succeeded" ? view.stopped : null;
-  const answered = text !== "" || scripts.length > 0 || apis.size > 0 || view.created.length > 0;
+  const canMakeApp = useMemo(() => done && canBeApp(text), [done, text]);
+  const [making, setMaking] = useState(false);
+  const answered =
+    text !== "" || scripts.length > 0 || apis.size > 0 || proposals.length > 0 || view.created.length > 0;
   useLayoutEffect(() => {
     onReading(answered);
     return () => onReading(false);
   }, [answered, onReading]);
+  const whole = useWholeQuestion(runId, question, full);
   const shownText = withoutChoices(text, stopped?.choices ?? []);
 
   return (
@@ -234,7 +263,7 @@ export function RunResult({
         aria-label={t("request")}
         className="run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"
       >
-        {above}
+        {topic && <TopicNav topic={topic} runId={runId} onOpen={(r) => onTopicRequest(r, false)} />}
         {aside && helped && <HelperCount runId={runId} busy={!done} />}
         <p className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
           <span className="sr-only">{t("you")}: </span>
@@ -256,19 +285,26 @@ export function RunResult({
         )}
         <AtLimit runId={runId} view={view} />
         <Reports view={view} />
-        {answered && (
+        {(answered || full) && (
           <AnswerCard
+            runId={runId}
             stages={stages}
             done={done}
             writing={view.writing}
             full={full}
             onFull={showAnswer}
             onDetails={() => showDetails(true)}
-            question={question}
+            onApp={canMakeApp ? () => setMaking(true) : undefined}
+            question={whole}
+            answered={answered}
+            text={text}
+            topic={topic}
+            onTopicRequest={onTopicRequest}
+            sent={<Attached runId={runId} names={files} />}
           >
             {text && (
               <div data-testid="agent-reply">
-                <AnswerValues id={runId} ask={onAsk} asking={asking}>
+                <AnswerValues id={runId} ask={onAsk} asking={asking} written={done}>
                   <Markdown views writing={!done} source={shownText} className="answer-text" />
                 </AnswerValues>
               </div>
@@ -282,10 +318,18 @@ export function RunResult({
             {[...apis].map(([id, proposed]) => (
               <ApiReview key={id} id={id} proposed={proposed} />
             ))}
+            {proposals.map((id) => (
+              <ProposalReview key={id} id={id} onAsk={onAsk} asking={asking} />
+            ))}
+
+            {refusedSites.map((site) => (
+              <SiteRefused key={site} site={site} onRetry={done ? onRetry : undefined} />
+            ))}
             {stopped && <GoOn stopped={stopped} onAsk={onAsk} asking={asking} />}
           </AnswerCard>
         )}
       </section>
+      {making && <MakeApp runId={runId} onClose={() => setMaking(false)} />}
       {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
       {helpers && <HelpersWindow runId={runId} helper={helpers === true ? null : helpers} busy={!done} />}
       {details && (

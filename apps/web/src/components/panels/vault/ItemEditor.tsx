@@ -21,6 +21,7 @@ import { DisabledReason } from "../../Explain";
 import { useCurrentWorkspace, useWorkspaceLabel } from "../../WorkspaceIcon";
 import { useNotify } from "../ui";
 import { vaultKinds } from "./kinds";
+import { DateField } from "../../DateField";
 import { Select } from "../../Select";
 import { CountrySelect } from "../../CountrySelect";
 
@@ -313,20 +314,20 @@ export function ItemEditor({
 
       <div className="grid gap-3 sm:grid-cols-3">
         <TagsInput size="xs" label={t("fields.tags")} value={tags} onChange={setTags} error={errors.tags} />
-        <TextInput
+        <DateField
           size="xs"
-          type="date"
           label={t("fields.expires")}
           value={expires}
-          onChange={(e) => setExpires(e.currentTarget.value)}
+          clearable
+          onChange={setExpires}
           error={errors.expires_at}
         />
-        <TextInput
+        <DateField
           size="xs"
-          type="date"
           label={t("fields.rotate")}
           value={rotate}
-          onChange={(e) => setRotate(e.currentTarget.value)}
+          clearable
+          onChange={setRotate}
           error={errors.rotate_after}
         />
       </div>

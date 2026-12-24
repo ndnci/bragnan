@@ -126,21 +126,28 @@ test("the kinds of the vault stay on one line in every language, whichever is ch
     await visit(page, locale);
     await openPlace(page, "vault");
     const kinds = page.getByTestId("vault-kinds");
-    const names = await kinds.getByRole("radio").count();
-    for (let i = 0; i < names; i += 1) {
-      await kinds.locator("label").nth(i).click();
-      // The mark of the choice slides there: the row is measured once it has settled.
-      await expect(async () => {
-        const sizes = await kinds.evaluate((row) => ({
-          beyond: row.scrollWidth - row.clientWidth,
-          lines: new Set(
-            [...row.querySelectorAll("label")].map((l) => Math.round(l.getBoundingClientRect().top)),
-          ).size,
-        }));
-        expect(sizes.lines, `${locale}, kind ${i}`).toBe(1);
-        expect(sizes.beyond, `${locale}, kind ${i}`).toBeLessThanOrEqual(1);
-      }).toPass({ timeout: 5_000 });
-    }
+    await expect(kinds).toBeVisible();
+    // Only the name of the chosen kind is written: the row is the longest with the widest one. All seven in 22
+    // languages took three minutes.
+    const widest = await kinds.evaluate((row) => {
+      const labels = [...row.querySelectorAll("label")];
+      const pen = document.createElement("canvas").getContext("2d")!;
+      pen.font = getComputedStyle(labels[0]!).font;
+      const widths = labels.map((l) => pen.measureText(l.textContent ?? "").width);
+      return widths.indexOf(Math.max(...widths));
+    });
+    await kinds.locator("label").nth(widest).click();
+    // The mark of the choice slides there: the row is measured once it has settled.
+    await expect(async () => {
+      const sizes = await kinds.evaluate((row) => ({
+        beyond: row.scrollWidth - row.clientWidth,
+        lines: new Set(
+          [...row.querySelectorAll("label")].map((l) => Math.round(l.getBoundingClientRect().top)),
+        ).size,
+      }));
+      expect(sizes.lines, locale).toBe(1);
+      expect(sizes.beyond, locale).toBeLessThanOrEqual(1);
+    }).toPass({ timeout: 5_000 });
   }
 });
 

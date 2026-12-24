@@ -69,6 +69,8 @@ fixes the draft and builds again.
 The browser image renders the interface offline:
 - The interface's files are served from a fake origin; any other request is aborted.
 - Each tool the page calls answers with sample content from `preview.json`.
+- An app without an interface is shown by an answer that uses it (a question, the tool, a text in
+  Markdown), written in `preview.json` and drawn by the host: the draft gives no HTML.
 - Up to four screens can be taken: theme, locale and size.
 
 Without a browser image, builds still test apps but take no screenshots. Publishing then fails

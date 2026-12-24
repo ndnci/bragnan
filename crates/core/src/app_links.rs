@@ -57,6 +57,11 @@ pub fn app(id: &str) -> Option<String> {
     valid_app_id(id).then(|| format!("/apps/{id}"))
 }
 
+/// A skill in the catalog, by its id there; None for anything else.
+pub fn catalog_skill(id: &str) -> Option<String> {
+    valid_app_id(id).then(|| format!("/skills/catalog/{id}"))
+}
+
 /// A draft of an app.
 pub fn app_draft(id: Uuid) -> String {
     format!("/apps/drafts/{id}")
@@ -84,10 +89,12 @@ const SECTIONS: &[(&str, &str)] = &[
     ("workshop", "/account/workshop"),
     ("training", "/account/training"),
     ("apis", "/account/apis"),
+    ("waysOut", "/account/ways-out"),
     ("storage", "/account/storage"),
     ("drives", "/account/drives"),
     ("github", "/account/github"),
     ("import", "/account/import"),
+    ("backups", "/account/backups"),
     ("members", "/admin/members"),
     ("roles", "/admin/roles"),
     ("autonomy", "/admin/autonomy"),
@@ -112,6 +119,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("locations", "/admin/locations"),
     ("retention", "/admin/retention"),
     ("network", "/admin/network"),
+    ("sharedWaysOut", "/admin/shared-ways-out"),
     ("updates", "/admin/updates"),
 ];
 

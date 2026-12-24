@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
+use bragnan_backups::Reason;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue};
@@ -33,10 +34,11 @@ const KEPT: &str = "kept.file";
 /// How often a step that goes on writes where it is.
 const TELL_EVERY: Duration = Duration::from_millis(700);
 /// How many times a job cut short is taken again, by itself.
-const TRIES: i32 = 3;
+pub(super) const TRIES: i32 = 3;
 
 /// The steps, in their order.
-pub const STEPS: [&str; 7] = [
+pub const STEPS: [&str; 8] = [
+    "backup",
     "memory",
     "skills",
     "secrets",
@@ -50,7 +52,7 @@ pub const STEPS: [&str; 7] = [
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
 #[schema(as = AgentImportStep)]
 pub struct Step {
-    /// `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`.
+    /// `backup`, `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`.
     pub id: String,
     /// `waiting`, `running`, `done` or `failed`.
     pub state: String,
@@ -71,10 +73,10 @@ pub struct Asked {
 }
 
 #[derive(Debug, Serialize, Deserialize)]
-struct RunJob {
-    tenant_id: Uuid,
-    user_id: Uuid,
-    import_id: Uuid,
+pub(super) struct RunJob {
+    pub tenant_id: Uuid,
+    pub user_id: Uuid,
+    pub import_id: Uuid,
 }
 
 // ── The archive ─────────────────────────────────────────────────────────────
@@ -152,8 +154,9 @@ async fn bring(x: &Imports, scope: Scope, id: Uuid, to: &Path) -> Result<(), Err
         .map_err(db_err)?
     };
     let Some((backend, object, version, wrapped_dek, ciphertext)) = kept else {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "archive",
+            "upload_again",
             "The archive's files are gone: upload it again.",
         ));
     };
@@ -348,9 +351,9 @@ fn waiting(totals: &HashMap<&'static str, usize>) -> Vec<Step> {
         .collect()
 }
 
-/// Starts a previewed import, one that failed, or one that left something aside, with the secrets the person
-/// ticked, what stays in the archive and what Bragnan reads of it afterwards (ADR-0056). The worker does it, and
-/// passes over what this import had already made.
+/// Starts a previewed import, one that failed, one that was undone, or one that left something aside, with the
+/// secrets the person ticked, what stays in the archive and what Bragnan reads of it afterwards (ADR-0056). The
+/// worker does it, and passes over what this import had already made.
 pub async fn start(
     x: &Imports,
     scope: Scope,
@@ -361,8 +364,9 @@ pub async fn start(
 ) -> Result<AgentImport, Error> {
     let mut tx = x.db.scoped(scope).await?;
     if bragnan_memory::store::private_mode(&mut tx).await? {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "memory",
+            "remembers_nothing",
             "“Remember nothing for now” is on in Memory. Turn it off to import.",
         ));
     }
@@ -376,14 +380,16 @@ pub async fn start(
     .await
     .map_err(db_err)?
     .ok_or_else(Error::not_found)?;
+    bragnan_backups::not_going_back(&mut tx, scope).await?;
     let waits = match status.as_str() {
-        "previewed" | "failed" => true,
+        "previewed" | "failed" | "undone" => true,
         "done" => more,
         _ => false,
     };
     if !kept || !waits {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "archive",
+            "upload_again",
             "This import is no longer waiting: upload the archive again.",
         ));
     }
@@ -394,7 +400,10 @@ pub async fn start(
     };
     sqlx::query(
         "UPDATE agent_imports SET status = 'running', asked = $2, steps = $3, report = NULL, finished_at = NULL,
-                started_at = now()
+                -- Undoing it looks at what was made since the first time it ran.
+                started_at = CASE WHEN status IN ('failed', 'done') THEN coalesce(started_at, now()) ELSE now() END,
+                backup_id = CASE WHEN status = 'failed' THEN backup_id END,
+                undo_backup_id = NULL, undo_error = NULL, undone_at = NULL
          WHERE id = $1",
     )
     .bind(id)
@@ -420,14 +429,16 @@ pub async fn start(
 /// Does the whole of an import that [`start`] recorded. What it cannot import is in its report; an error
 /// here is one of the server, and a later try goes on from where this one stopped.
 pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error> {
-    let (status, asked): (String, serde_json::Value) = {
+    let (status, asked, saved): (String, serde_json::Value, Option<Uuid>) = {
         let mut tx = x.db.scoped(scope).await?;
-        sqlx::query_as("SELECT status, coalesce(asked, '{}'::jsonb) FROM agent_imports WHERE id = $1")
-            .bind(id)
-            .fetch_optional(&mut *tx)
-            .await
-            .map_err(db_err)?
-            .ok_or_else(Error::not_found)?
+        sqlx::query_as(
+            "SELECT status, coalesce(asked, '{}'::jsonb), backup_id FROM agent_imports WHERE id = $1",
+        )
+        .bind(id)
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(db_err)?
+        .ok_or_else(Error::not_found)?
     };
     // Done, or taken by an earlier delivery of the same job.
     if status != "running" {
@@ -475,7 +486,11 @@ pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error>
         given: Mutex::new(HashSet::new()),
         steps: Mutex::new((waiting(&totals), Instant::now())),
     };
-    let done = super::perform(&job, found, &asked.secrets, left_out).await;
+    let done = async {
+        save(&job, saved).await?;
+        super::perform(&job, found, &asked.secrets, left_out).await
+    }
+    .await;
     let (report, pieces) = match done {
         Ok(d) => d,
         Err(e) => {
@@ -492,6 +507,23 @@ pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error>
         conversations = report.conversations, files = report.files_copied, tasks = report.tasks,
         automations = report.automations, "agent import finished");
     Ok(())
+}
+
+/// Backs up everything the member has, before anything changes: without it, nothing is imported.
+async fn save(job: &Job<'_>, saved: Option<Uuid>) -> Result<(), Error> {
+    job.begin("backup").await?;
+    if saved.is_none() {
+        let backup = bragnan_backups::make_now(&job.x.backups(), job.scope, Reason::BeforeImport).await?;
+        let mut tx = job.x.db.scoped(job.scope).await?;
+        sqlx::query("UPDATE agent_imports SET backup_id = $2 WHERE id = $1")
+            .bind(job.id)
+            .bind(backup)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        tx.commit().await.map_err(db_err)?;
+    }
+    job.end("backup").await
 }
 
 async fn finish(tx: &mut Tx, scope: Scope, id: Uuid, status: &str, report: &Report) -> Result<(), Error> {

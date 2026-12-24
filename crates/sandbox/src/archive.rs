@@ -146,6 +146,7 @@ mod tests {
             timeout_secs: None,
             network: false,
             allow: None,
+            out: None,
         }
     }
 

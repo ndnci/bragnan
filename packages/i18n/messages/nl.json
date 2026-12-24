@@ -32,11 +32,28 @@
     "currencies": {
       "common": "Meest gebruikt",
       "others": "Alle overige"
+    },
+    "dates": {
+      "none": "Geen datum",
+      "clear": "Datum verwijderen",
+      "clearTime": "Tijd verwijderen",
+      "time": "Tijd",
+      "timeOptional": "Tijd (optioneel)",
+      "months": "Kies een maand",
+      "years": "Kies een jaar",
+      "nextMonth": "Volgende maand",
+      "previousMonth": "Vorige maand",
+      "nextYear": "Volgend jaar",
+      "previousYear": "Vorig jaar",
+      "nextYears": "Latere jaren",
+      "previousYears": "Eerdere jaren"
     }
   },
   "presence": {
     "greeting": "Waar denk je aan?",
     "greetingNamed": "Waar denk je aan, {name}?",
+    "start": "Ik weet niet waar ik moet beginnen",
+    "startAsk": "Ik weet niet waar ik moet beginnen. Leer mij kennen, zodat je me kunt helpen.",
     "state": {
       "idle": "Gereed",
       "listening": "Luisteren",
@@ -298,6 +315,7 @@
       "connections": "Verbonden accounts",
       "voice": "Spraak",
       "import": "Importeren",
+      "backups": "Back-ups",
       "providers": "Gedeelde modellen",
       "limits": "Limieten en prijzen",
       "voices": "Stemmodellen",
@@ -322,6 +340,8 @@
       "retention": "Limieten en retentie",
       "network": "Netwerk en vertrouwen",
       "localModels": "Lokale modellen",
+      "waysOut": "Internetuitgangen",
+      "sharedWaysOut": "Internetuitgangen",
       "support": "Ondersteuning"
     },
     "appearance": "Weergave",
@@ -920,6 +940,17 @@
       "container": "Zonder gVisor",
       "unreachable": "Niet bereikbaar",
       "initial": "Dit zijn de begininstellingen van de server totdat je er hier een wijzigt.",
+      "limits": {
+        "title": "Limieten",
+        "intro": "Deze server heeft {memory} aan geheugen en {processors}. Een veld dat leeg wordt gelaten, volgt de server en verandert mee. Een wijziging is van toepassing op wat hierna start: er wordt niets gestopt dat open is.",
+        "processors": "{count, plural, one {# processor} other {# processors}}",
+        "auto": "Automatisch: {value}",
+        "recommended": "Aanbevolen hier: {value}. Van {min} tot {max}.",
+        "fixed": "Ingesteld op de server, in de omgeving van de sandbox: het wordt daar gewijzigd.",
+        "tooMuch": "Als alles tegelijk open is, kan deze server te weinig geheugen hebben: programma's zouden worden gestopt voordat ze zijn afgelopen.",
+        "save": "Limieten opslaan",
+        "allAuto": "Terug naar automatisch"
+      },
       "internet": {
         "label": "Internettoegang voor programma's",
         "hint": "Programma's en MCP-servers mogen de sites bereiken die de sandbox toestaat. Bij elke gebruiksactie wordt eerst toestemming gevraagd, tenzij de gebruiker het heeft toegestaan.",
@@ -1351,8 +1382,8 @@
       "token_url": "Voer het adres in dat tokens geeft.",
       "not_the_login_site": "Gebruik de eigen site van de login (of een subdomein daarvan).",
       "unsafe_archive": "Dit archief kan niet veilig worden geopend (paden erbuiten of beschadigd).",
-      "not_an_archive": "Kies een zip- of tar.gz-archief.",
-      "not_from_an_agent": "Dit archief is niet afkomstig van OpenClaw, Hermes Agent, Claude Code of een ChatGPT-export.",
+      "not_an_archive": "Kies een zip, een tar.gz of het bestand dat je assistent exporteert.",
+      "not_from_an_agent": "Er is geen assistent herkend die Bragnan kan lezen in dit bestand. Controleer in de lijst hierboven hoe je de gegevens kunt verkrijgen.",
       "invalid_card_number": "Dit is geen geldig kaartnummer.",
       "invalid_expiry": "Vul de vervaldatum in als MM/JJ.",
       "invalid_cvc": "De beveiligingscode heeft 3 of 4 cijfers.",
@@ -1510,7 +1541,33 @@
       "no_known_column": "Deze tabel heeft geen van de kolommen die het model kent.",
       "not_set_up": "Deze service is niet ingesteld op deze server.",
       "too_few": "Er zijn er nog niet genoeg.",
-      "no_room": "Deze server heeft geen ruimte meer voor dit archief. Maak wat ruimte vrij en probeer het opnieuw."
+      "wireguard_file": "Dit is geen WireGuard-bestand.",
+      "wireguard_route": "Dit bestand laat niet al het verkeer door: de “AllowedIPs” moet 0.0.0.0/0 zijn.",
+      "wireguard_endpoint": "Dit bestand geeft niet aan waar verbinding moet worden gemaakt (het “Endpoint”).",
+      "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+      "again": "Typ het opnieuw: Bragnan stuurt het niet zonder jou naar een ander adres.",
+      "nothing_to_keep": "Dit antwoord heeft niets om als app te bewaren: geen instellingen, geen hoeveelheden en geen API.",
+      "api_gone": "Een API die dit antwoord gebruikt, is niet meer verbonden. Verbind deze eerst opnieuw.",
+      "personal_data": "Deze app bevat iets persoonlijks: laat het verbeteren, of geef aan dat je de app verstuurt zoals hij is.",
+      "no_room": "Deze server heeft geen ruimte meer voor dit archief. Maak wat ruimte vrij en probeer het opnieuw.",
+      "remembers_nothing": "“Onthoud voorlopig niets” staat aan in Geheugen. Zet het uit om te importeren.",
+      "upload_again": "Het archief van deze import is niet meer hier. Upload het opnieuw.",
+      "import_not_waiting": "Deze import wacht niet langer op je antwoord.",
+      "archive_needed": "Deze import heeft nog zijn archief nodig.",
+      "nothing_to_undo": "Deze import heeft niets gebracht dat kan worden weggehaald.",
+      "import_under_way": "Er is een import bezig. Wacht tot het klaar is.",
+      "request_under_way": "Bragnan is voor je aan het werk. Wacht tot het klaar is, of stop het.",
+      "going_back": "Je gaat terug naar een back-up. Wacht tot het klaar is.",
+      "backup_under_way": "Er wordt al een back-up gemaakt.",
+      "too_many_backups": "Je hebt het maximale aantal back-ups bereikt. Verwijder er eerst een.",
+      "backup_in_use": "Deze back-up wordt nu gebruikt.",
+      "backup_not_ready": "Deze back-up is nog niet klaar.",
+      "backup_gone": "Het bestand van deze back-up is niet meer op de server.",
+      "backup_too_new": "Deze back-up is gemaakt door een nieuwere versie van Bragnan. Werk Bragnan eerst bij.",
+      "damaged_backup": "Deze back-up is beschadigd: hij kan niet worden teruggezet.",
+      "backup_encrypted": "Deze back-up is versleuteld en wat hem opent staat niet op deze server. Herstel hem vanaf de server.",
+      "backup_no_checksum": "Deze back-up heeft geen checksum, dus het is niet zeker dat hij compleet is. Herstel hem vanaf de server.",
+      "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -1731,6 +1788,7 @@
     },
     "say": {
       "queued": "Ik lees je bericht.",
+      "held": "Ik wacht op een plek.",
       "doing": "{what}…",
       "answering": "Ik schrijf het antwoord.",
       "done": "{count, plural, one {Gedaan in één actie.} other {Gedaan in # acties.}}",
@@ -1798,6 +1856,42 @@
       "researchNotAllowed": "Jouw rol omvat geen diepgaand onderzoek."
     }
   },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Er is geen plek vrij om een programma uit te voeren.} =2 {Beide plekken om een programma uit te voeren zijn bezet.} one {De enige plek om een programma uit te voeren is bezet.} other {Alle # plekken om een programma uit te voeren zijn bezet.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Er kan nu geen andere werkplaats geopend worden.} =2 {Beide werkplaatsen die geopend kunnen worden, zijn in gebruik.} one {De enige werkplaats die geopend kan worden, is in gebruik.} other {Alle # werkplaatsen die geopend kunnen worden, zijn in gebruik.}}",
+      "requests_at_once": "{limit, plural, =0 {Je hebt al zoveel verzoeken in behandeling als je kunt.} one {Je kunt maar één verzoek tegelijk in behandeling hebben.} other {Je hebt {used} verzoeken in behandeling, en # is het maximum tegelijk.}}",
+      "worker_full": "De server werkt al aan zoveel verzoeken als hij tegelijk aankan.",
+      "server_strained": "De server heeft nu meer werk dan hij aankan: alles is trager.",
+      "storage_quota": "Je opslagruimte is vol.",
+      "file_size": "{limit, plural, =0 {Dit bestand is groter dan deze Bragnan accepteert.} other {Dit bestand is groter dan # MB, het maximum dat deze Bragnan accepteert.}}",
+      "service_unreachable": "Een deel van de server dat hiervoor nodig is, reageert niet."
+    },
+    "names": {
+      "sandbox_programs": "Plekken om programma’s uit te voeren",
+      "sandbox_workshops": "Open werkplaatsen",
+      "requests_at_once": "Verzoeken in behandeling voor één persoon",
+      "worker_full": "Verzoeken in behandeling op de server",
+      "server_strained": "Belasting van de server",
+      "storage_quota": "Opslag van één persoon",
+      "file_size": "Grootte van een bestand",
+      "service_unreachable": "Delen van de server"
+    },
+    "buttons": {
+      "sandbox_workshops": "Bekijk de werkplaats",
+      "requests_at_once": "Bekijk mijn verzoeken",
+      "worker_full": "Bekijk wat de server doet",
+      "server_strained": "Bekijk wat de server doet",
+      "storage_quota": "Open Bestanden",
+      "service_unreachable": "Open Gezondheid"
+    },
+    "wait": "Het gaat vanzelf verder zodra het kan.",
+    "waited": "Wachttijd: {time}",
+    "raise": "Wijzig de limiet",
+    "room": "{count, plural, one {Deze server kan # tegelijk aan.} other {Deze server kan tot # tegelijk aan.}}",
+    "noRoom": "Deze server heeft geen ruimte voor meer: daar is een grotere voor nodig.",
+    "ask": "De mensen die deze Bragnan beheren, kunnen meer toestaan."
+  },
   "cards": {
     "title": "Verzoeken",
     "close": "Sluit de verzoeken",
@@ -1858,7 +1952,9 @@
       "gone": "Wordt {time} verwijderd",
       "show": "Toon de privégesprekken hier",
       "hide": "Verberg de privégesprekken hier"
-    }
+    },
+    "first": "Eerste vraag over dit onderwerp",
+    "last": "Laatste vraag over dit onderwerp"
   },
   "answer": {
     "title": "Antwoord",
@@ -1876,7 +1972,29 @@
     "copied": "Gekopieerd",
     "table": "Tabel",
     "ticked": "Gedaan",
-    "notTicked": "Niet gedaan"
+    "notTicked": "Niet gedaan",
+    "app": {
+      "title": "Hier een app van maken",
+      "intro": "Dit antwoord wordt een app van jou, die je weer opent wanneer je hem nodig hebt.",
+      "keeps": "De instellingen, tabellen en knoppen werken zoals ze hier doen.",
+      "keys": "Je sleutels blijven in je kluis: de app weet alleen welke API's hij nodig heeft.",
+      "private": "Het blijft een concept dat alleen jij kunt zien totdat je het installeert of publiceert.",
+      "name": "Naam",
+      "nameHint": "Laat leeg om de titel van het antwoord over te nemen.",
+      "make": "App maken"
+    },
+    "asked": "Je vroeg:",
+    "none": "Dit verzoek heeft geen antwoord.",
+    "copy": {
+      "label": "Kopieer het antwoord",
+      "text": "Kopieer het antwoord",
+      "more": "Andere manieren om te kopiëren",
+      "picture": "Kopiëren als afbeelding",
+      "save": "Opslaan als afbeelding",
+      "copied": "Gekopieerd.",
+      "saved": "De afbeelding staat in je downloads.",
+      "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf."
+    }
   },
   "views": {
     "drawing": "Tekening…",
@@ -1974,6 +2092,61 @@
       "onAnother": "Dit model is te gedetailleerd voor de eigen weergave van de telefoon. Open het met een andere app, of in Bragnan op een computer.",
       "open": "Openen met een andere app",
       "turn": "Veeg met een vinger om het te draaien."
+    },
+    "live": {
+      "settings": "Bijwerken van de gegevens",
+      "refresh": "Nu opnieuw lezen",
+      "stale": "Kon niet opnieuw worden gelezen: dit is wat het eerder liet zien.",
+      "empty": "{api} heeft hier niets om te tonen.",
+      "ask": "Dit deel leest {asks} uit {api}. Je hebt gekozen dat het je eerst wordt gevraagd.",
+      "allow": "Lezen",
+      "readsOnly": "Alleen lezen: je sleutel blijft op de server.",
+      "keep": "Bewaren wat is gelezen",
+      "keepHelp": "Open je dit antwoord binnen die tijd opnieuw, dan wordt {api} niets gevraagd.",
+      "keepNone": "Niet bewaren",
+      "every": "Automatisch opnieuw lezen",
+      "everyHelp": "Alleen zolang het antwoord op het scherm staat.",
+      "everyNone": "Nooit",
+      "seconds": "{n, plural, one {# seconde} other {# seconden}}",
+      "minutes": "{n, plural, one {# minuut} other {# minuten}}",
+      "hours": "{n, plural, one {# uur} other {# uren}}",
+      "days": "{n, plural, one {# dag} other {# dagen}}",
+      "apis": "Mijn API’s openen",
+      "permissions": "Machtigingen openen",
+      "waysOut": "Internetuitgangen openen",
+      "fix": "Bragnan vragen het te corrigeren",
+      "fixSay": "“{title}” kon niet worden gelezen van {api}. Corrigeer het.",
+      "fixSaySend": "De knop “{title}” kon niet verzenden naar {api}. Corrigeer het.",
+      "unfinished": "Wacht tot het antwoord klaar is.",
+      "sendTitle": "Verzenden naar {api}?",
+      "sendFields": "Wat je hebt ingevuld, wordt verzonden: {fields}.",
+      "sendWritten": "Alleen wat dit antwoord bevat wordt verzonden, niets anders over jou.",
+      "sendOnce": "Voor deze knop wordt het je niet opnieuw gevraagd.",
+      "sendEach": "Dit verwijdert iets: het wordt je elke keer gevraagd.",
+      "sentTo": "Verzonden naar {api}.",
+      "said": "{api} antwoordde: “{said}”",
+      "changed": "Wat hier staat, is zojuist veranderd. Controleer het en druk opnieuw.",
+      "again": "Opnieuw invullen",
+      "problems": {
+        "invalid": "Dit deel is niet correct geschreven.",
+        "waiting": "{api} wacht op jouw goedkeuring.",
+        "off": "{api} is uitgeschakeld.",
+        "no_key": "{api} heeft geen werkende sleutel.",
+        "read_only": "{api} mag worden gelezen, niet gewijzigd. Je kunt wijzigingen toestaan in de instellingen.",
+        "no_connection": "Er is geen API met de naam {api} verbonden.",
+        "not_allowed": "Je machtigingen staan Bragnan niet toe deze API te gebruiken.",
+        "unauthorized": "{api} heeft de sleutel geweigerd, of de sleutel geeft hier geen toegang toe.",
+        "not_found": "{api} heeft niets op dit adres.",
+        "rate_limited": "{api} heeft te veel verzoeken gekregen. Probeer het later opnieuw.",
+        "unreachable": "{api} antwoordt momenteel niet.",
+        "timeout": "{api} deed er te lang over om te antwoorden.",
+        "refused": "{api} heeft het verzoek geweigerd.",
+        "too_large": "{api} stuurde te veel om hier te tonen.",
+        "not_json": "{api} antwoordde met iets dat geen gegevens zijn.",
+        "misfit": "Wat {api} antwoordde past hier niet.",
+        "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+        "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen."
+      }
     }
   },
   "memory": {
@@ -2216,6 +2389,10 @@
       "age": "{age} jaar oud",
       "mentions": "{count, plural, one {een keer genoemd} other {# keer genoemd}}",
       "fromAgent": "Gedeeltelijk geleerd",
+      "self": "Jij",
+      "selfInfo": "Je eigen kaart: Bragnan weet dat die over jou gaat en vult hem in als je vertelt wie je bent.",
+      "isSelf": "Dit ben ik",
+      "isSelfHelp": "Maar één kaart is van jou. Had een andere kaart dit label, dan verliest die het en blijft in de lijst staan.",
       "name": "Naam",
       "relationship": "Relatie",
       "nickname": "Bijnaam",
@@ -2405,7 +2582,7 @@
       "dismiss": "Afwijzen"
     },
     "lists": {
-      "manage": "Lijsten en labels",
+      "manage": "Beheer lijsten en labels",
       "title": "Lijsten, projecten en labels",
       "intro": "Het verwijderen van een lijst verplaatst de taken terug naar het postvak IN.",
       "lists": "Lijsten en projecten",
@@ -2453,17 +2630,13 @@
       "notes": "Notities",
       "status": "Status",
       "priority": "Prioriteit",
-      "dueDate": "Einddatum",
-      "dueTime": "Tijd (optioneel)",
       "list": "Lijst",
       "assignee": "Toegewezen aan",
       "nobody": "Niemand",
       "labels": "Labels",
       "progress": "Voortgang",
-      "agent": "Bragnan werkt eraan",
+      "agent": "Laat het aan Bragnan over",
       "delete": "Verwijderen",
-      "confirmDelete": "Definitief verwijderen",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Verwijderen en de subtaak} other {Verwijderen en de # subtaken}}",
       "subtasks": "Subtaken",
       "noSubtasks": "Geen subtaken.",
       "addSubtask": "Subtaak toevoegen",
@@ -2482,7 +2655,21 @@
       "removeReminder": "Verwijder de herinnering",
       "addReminder": "Herinner me om",
       "newReminder": "Voeg een herinnering toe",
-      "needsDate": "Kies eerst een vervaldatum."
+      "needsDate": "Kies eerst een vervaldatum.",
+      "due": "Uiterste datum",
+      "repeat": "Herhalen",
+      "repeatHelp": "Als deze taak is voltooid, wordt de volgende automatisch toegevoegd.",
+      "newList": "Nieuwe lijst…",
+      "newLabel": "Nieuw label…",
+      "noLabels": "Geen",
+      "addNamed": "“{name}” toevoegen",
+      "percent": "Voortgang in procenten",
+      "agentHelp": "Markeert de taak als “Voor Bragnan”, zodat hij deze vindt wanneer je vraagt wat er nog voor hem is. Niets start vanzelf: vraag het wanneer je het gedaan wilt hebben.",
+      "agentAsk": "Vraag het nu",
+      "agentAskHelp": "Bereidt de vraag voor in de chat. Je leest het en verzendt het.",
+      "agentRequest": "Werk aan mijn taak “{title}”.",
+      "deleteAsk": "“{title}” verwijderen? Het kan niet worden teruggehaald.",
+      "deleteWithSubtasks": "{count, plural, one {“{title}” en de bijbehorende subtaak verwijderen? Ze kunnen niet worden teruggehaald.} other {“{title}” en de # subtaken verwijderen? Ze kunnen niet worden teruggehaald.}}"
     },
     "linkKinds": {
       "run": "gesprek",
@@ -2506,7 +2693,8 @@
         "dependency_removed": "heeft een wacht verwijderd",
         "link_added": "heeft een link toegevoegd",
         "link_removed": "heeft een link verwijderd",
-        "reminder_added": "heeft een herinnering ingesteld"
+        "reminder_added": "heeft een herinnering ingesteld",
+        "repeated": "heeft de volgende toegevoegd"
       },
       "fields": {
         "title": "titel",
@@ -2520,7 +2708,8 @@
         "assignee_user_id": "toegewezene",
         "assignee_agent": "Bragnan",
         "label_ids": "labels",
-        "accepted": "geaccepteerd"
+        "accepted": "geaccepteerd",
+        "repeat": "herhaling"
       }
     },
     "calendar": {
@@ -2541,6 +2730,15 @@
       "in_progress": "Iemand werkt aan deze taak.",
       "done": "Deze taak is voltooid: hij houdt niets tegen.",
       "cancelled": "Deze taak is opgegeven."
+    },
+    "repeats": {
+      "never": "Herhaalt niet",
+      "daily": "Elke dag",
+      "weekdays": "Maandag tot en met vrijdag",
+      "weekly": "Elke week",
+      "biweekly": "Elke twee weken",
+      "monthly": "Elke maand",
+      "yearly": "Elk jaar"
     }
   },
   "inbox": {
@@ -2592,16 +2790,21 @@
       "instance": {
         "strain": "De server heeft het zwaar",
         "sandbox_off": "De code sandbox is uitgeschakeld",
+        "sandbox_limits": "Limieten van de code-sandbox",
+        "limit_reached": "Vaak bereikte limiet",
         "update": "Update van Bragnan",
         "slow_request": "Langzame aanvraag",
         "feature_request": "Gevraagde functie",
         "feature_settled": "Jouw functieaanvraag",
-        "domain_failing": "Probleem met een domein"
+        "domain_failing": "Probleem met een domein",
+        "setting_request": "Instelling gevraagd",
+        "setting_settled": "Jouw verzoek voor een instelling"
       },
       "apps": {
         "request": "Gevraagde app of vaardigheid",
         "request_settled": "Jouw aanvraag voor een app of vaardigheid",
-        "publication_settled": "Beslissing van de catalogus"
+        "publication_settled": "Beslissing van de catalogus",
+        "new_version": "Nieuwe versie van een app of een vaardigheid"
       },
       "app": {
         "notification": "Bericht van een app"
@@ -2680,7 +2883,8 @@
       "delete": "Deze herinnering annuleren",
       "deleteNamed": "Herinnering {text} annuleren",
       "deleteConfirm": "Herinnering “{text}” annuleren?"
-    }
+    },
+    "proposalsTitle": "Gevraagd door mensen"
   },
   "notificationSettings": {
     "test": "Stuur een test",
@@ -4560,9 +4764,37 @@
           "embed": "Iemands geheugen indexeren",
           "python_runtime": "Python voorbereiden voor de apps",
           "kit": "Een wetenschapskit installeren",
+          "app_updates": "De catalogus vragen naar nieuwe versies van de gebruikte apps en vaardigheden",
           "publications": "De catalogus vragen of de apps en vaardigheden die ernaartoe zijn gestuurd, zijn geaccepteerd",
           "other": "Iets anders"
         }
+      },
+      "limits": {
+        "title": "Vaak bereikte limieten",
+        "ok": "Geen in de afgelopen zeven dagen: niemand hoefde te wachten op een plek.",
+        "warning": "{count, plural, one {Mensen hebben vaak gewacht vanwege deze limiet in de afgelopen zeven dagen.} other {Mensen hebben vaak gewacht vanwege deze limieten in de afgelopen zeven dagen.}}",
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "item": "{what}: limiet {times, plural, one {# keer} other {# keer}} bereikt sinds {since}."
+      },
+      "web_search": {
+        "title": "Web zoeken",
+        "ok": "Bragnan doorzoekt het web met {service}.",
+        "off": "Er is geen zoekdienst ingesteld. Bragnan leest nog steeds een pagina wanneer het het adres heeft, maar kan er geen zoeken.",
+        "warning": "De zoekdienst van deze server reageert niet op het adres. Bragnan kan het web niet doorzoeken totdat hij weer reageert.",
+        "action": "Stel web zoeken in"
+      },
+      "memory_search": {
+        "title": "Geheugen zoeken",
+        "ok": "Herinneringen en bestanden worden gevonden door wat ze betekenen, niet alleen door hun woorden.",
+        "preparing": "Het model is er, en wat Bragnan weet wordt ervoor voorbereid. Tot die tijd gebruikt het zoeken alleen woorden.",
+        "off": "Er is geen model voor geïnstalleerd: herinneringen en bestanden worden alleen door hun woorden gevonden.",
+        "action": "Stel geheugen zoeken in"
+      },
+      "chat_apps": {
+        "title": "Chat-apps",
+        "ok": "Mensen kunnen met Bragnan praten via: {apps}.",
+        "off": "Er is geen chat-app ingesteld, dus niemand kan met Bragnan praten via Telegram, WhatsApp of een andere.",
+        "action": "Stel een chat-app in"
       }
     },
     "engineSays": "Wat de engine antwoordde",
@@ -4800,6 +5032,9 @@
       "intro": "Deze app kan:",
       "listLabel": "Machtigingen",
       "nothing": "Niets buiten zijn eigen tools: geen netwerk, geen opslag, geen geheimen.",
+      "nothingNew": "De app vraagt niets meer dan wat je hebt geaccepteerd.",
+      "changes": "Wat er verandert",
+      "renamed": "De uitgever heeft deze app een nieuwe id gegeven. Je gegevens, je sleutels en je instellingen gaan mee.",
       "always": "Jouw toolregels in Mijn Bragnan <arrow></arrow> Machtigingen blijven van toepassing, en je kunt het op elk moment verwijderen.",
       "install": "Installeren",
       "update": "Bijwerken",
@@ -4814,7 +5049,9 @@
       "secret": "Gebruik een geheim dat je het geeft: {name} (het ziet de waarde nooit)",
       "notifications": "Meldingen naar je sturen",
       "toolWrite": "Zijn gegevens wijzigen met “{tool}”",
-      "toolExternal": "Buiten Bragnan handelen met “{tool}” (vraagt eerst aan jou)"
+      "toolExternal": "Buiten Bragnan handelen met “{tool}” (vraagt eerst aan jou)",
+      "apiRead": "{asks} lezen van {api}, via de verbinding die je kiest",
+      "apiSend": "{asks} versturen naar {api}, wanneer je op de knop drukt"
     },
     "secrets": {
       "isSet": "Opgeslagen.",
@@ -5011,6 +5248,37 @@
         "hint": "Apps en vaardigheden die hier zijn geschreven, blijven op deze instantie."
       },
       "quotas": "In ieder geval stuurt elke persoon maximaal {$personPerDay} apps of vaardigheden per dag, met {$personPending} in afwachting van beoordeling, en de hele instantie {$instancePerDay} per dag, met {$instancePending} in afwachting."
+    },
+    "connect": {
+      "gone": "Deze app is niet meer geïnstalleerd of is uitgeschakeld.",
+      "through": "Gaat via: {connections}",
+      "missing": "{name} wacht op een verbinding met {apis}.",
+      "setUp": "Configureren",
+      "askSetUp": "Bragnan vragen hem voor mij te configureren",
+      "askSetUpSay": "Configureer de app “{name}” ({id}) voor mij: zoek uit welke van mijn API-verbindingen hij nodig heeft en verbind hem.",
+      "title": "{name} configureren",
+      "intro": "Kies via welke van jouw verbindingen de app werkt. Je sleutels blijven in je kluis: de app ziet ze nooit.",
+      "listLabel": "API's die deze app nodig heeft",
+      "reads": "Hij leest",
+      "sends": "De knoppen versturen",
+      "connection": "Verbinding",
+      "connectionHint": "Een van jouw verbindingen met {api}.",
+      "noneFits": "Je hebt nog geen verbinding met {api}: voeg er een toe met een eigen sleutel.",
+      "choose": "Verbinding kiezen",
+      "sameApi": "Met deze API",
+      "otherApis": "Je andere API's",
+      "add": "Verbinding toevoegen",
+      "otherTitle": "Een andere API gebruiken?",
+      "otherBody": "Deze app is gemaakt voor {api}. Met “{connection}” wordt wat hij leest misschien niet getoond, en versturen de knoppen daarheen.",
+      "otherConfirm": "Toch gebruiken",
+      "openApis": "Mijn API's openen",
+      "turnOn": "Inschakelen",
+      "allowChanges": "Wijzigingen toestaan",
+      "problems": {
+        "off": "“{connection}” is uitgeschakeld.",
+        "waiting": "“{connection}” wacht op jouw goedkeuring.",
+        "read_only": "“{connection}” mag worden gelezen, niet gewijzigd: de knoppen van deze app kunnen niets versturen."
+      }
     }
   },
   "skills": {
@@ -6008,6 +6276,8 @@
       "refused": "De API antwoordde met een fout.",
       "https_required": "Voer een adres in dat begint met https://.",
       "not_graphql": "Dit adres antwoordt niet als een GraphQL API.",
+      "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+      "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen.",
       "not_openapi": "Dit is geen OpenAPI-document (versie 2 of 3, JSON of YAML).",
       "no_operations": "Dit document vermeldt niets wat de API kan doen.",
       "no_schema": "De API toont zijn schema niet.",
@@ -6088,6 +6358,37 @@
       "vikunja": "Taken, projecten en labels.",
       "zendesk": "Tickets, gebruikers en artikelen."
     }
+  },
+  "proposals": {
+    "title": "Instelling voorgesteld door je assistent",
+    "askedBy": "{name} vraagt hierom",
+    "everyone": "Voor iedereen op deze Bragnan",
+    "onlyYou": "Alleen voor jou",
+    "install": "Een deel van de server om te installeren",
+    "empty": "niet ingesteld",
+    "change": "Van {before} naar {after}",
+    "on": "aan",
+    "off": "uit",
+    "outside": "Je assistent heeft inhoud van buitenaf gelezen (een webpagina, een e-mail, een andere dienst), die het zou kunnen sturen. Controleer de waarden voordat je accepteert.",
+    "accept": "Accepteren",
+    "acceptInstall": "Installeren",
+    "fillIn": "Open het formulier",
+    "fillInInfo": "Wat wordt voorgesteld is al ingevuld. Je typt de sleutel zelf.",
+    "open": "Open het scherm",
+    "ask": "Vraag een beheerder",
+    "askInfo": "Dit geldt voor iedereen: een beheerder beslist. Zij zien de reden hierboven, en jij krijgt hun antwoord te horen.",
+    "decline": "Nee, bedankt",
+    "refuse": "Afwijzen",
+    "waiting": "Verzonden naar je beheerders. Je krijgt hun antwoord te horen.",
+    "managed": "Wie de server beheert stelt dit in: het kan hier niet worden gewijzigd.",
+    "already": "Het is al zo.",
+    "tell": "Laten weten dat het klaar is",
+    "command": "Deze installatie heeft geen beheerder: voer dit uit op de server, in de map van Bragnan.",
+    "accepted": "Geaccepteerd: {name}",
+    "installing": "Wordt geïnstalleerd: {name}. Het duurt een paar minuten.",
+    "declined": "Gelaten zoals het is: {name}",
+    "goOn": "Ga door met mijn verzoek",
+    "goOnMessage": "Het is gedaan. Ga door met mijn verzoek."
   },
   "workshop": {
     "title": "Werkplaats",
@@ -7095,12 +7396,27 @@
         "hidden": "Verborgen code",
         "instructions": "Opdrachten gegeven aan een assistent",
         "injection": "Onveilig gebruik van wat iemand heeft getypt",
+        "personal": "Iets persoonlijks",
         "other": "Overig"
       },
       "codes": {
         "hidden_characters": "Onzichtbare tekens, of tekens die de volgorde veranderen waarin de code wordt weergegeven.",
         "packed_code": "Code geschreven op één zeer lange regel, die niemand kan lezen.",
-        "unused_host": "De app vraagt om {value} te bereiken, maar geen van de bestanden gebruikt dit adres."
+        "unused_host": "De app vraagt om {value} te bereiken, maar geen van de bestanden gebruikt dit adres.",
+        "personal_email": "Een e-mailadres: {value}",
+        "personal_phone": "Een telefoonnummer: {value}",
+        "personal_iban": "Een bankrekening: {value}",
+        "personal_name": "Je volledige naam: {value}",
+        "personal_link": "Een link naar een van je bestanden of naar iemand in Personen."
+      },
+      "personal": {
+        "title": "Het bevat iets persoonlijks",
+        "body": "Iedereen die deze app installeert, zou het zien. Bragnan kan het voor je weghalen, of je verstuurt de app zoals hij is.",
+        "fix": "Bragnan vragen het te verbeteren",
+        "fixSay": "Het app-concept “{name}” ({id}) bevat iets persoonlijks, zoals de beveiligingsbeoordeling aangeeft. Verwijder het, bouw het opnieuw en vertel me wat je hebt gewijzigd.",
+        "first": "Laat het verbeteren, of geef aan dat je de app verstuurt zoals hij is.",
+        "keep": "Versturen zonder iets te wijzigen",
+        "keepHint": "Wat de beoordeling heeft gevonden, blijft in de app, voor iedereen zichtbaar."
       }
     }
   },
@@ -7196,9 +7512,37 @@
   },
   "agentImports": {
     "title": "Importeren van een andere assistent",
-    "intro": "Breng je instructies, geheugen, vaardigheden, gesprekken en sleutels van OpenClaw, Hermes Agent, Claude Code of ChatGPT. Je ziet alles voordat er iets wordt geïmporteerd.",
-    "sources": "Stop de assistent en upload vervolgens een zip of tar.gz van zijn map (~/.openclaw, ~/.hermes of ~/.claude), of de gegevensexport die ChatGPT je stuurt. Het geïmporteerde archief wordt bewaard, versleuteld, totdat je het verwijdert: er kan niets verloren gaan onderweg.",
-    "choose": "Kies een archief",
+    "intro": "Breng je instructies, geheugen, gesprekken, automatiseringen, taken, vaardigheden, bestanden en sleutels van een andere assistent over. Je ziet alles voordat er iets wordt geïmporteerd.",
+    "sources": "Upload een zip of tar.gz van de map, of het bestand dat het exporteert, zoals het is: Bragnan ziet zelf van welke assistent het afkomstig is. Het archief dat je importeert, wordt versleuteld bewaard totdat je het verwijdert: er kan onderweg niets verloren gaan.",
+    "from": "Van welke assistent kom je?",
+    "fromHint": "Om te zien waar de gegevens zich bevinden. Bragnan herkent hem vanzelf.",
+    "how": {
+      "openclaw": "Stop hem, maak dan een zip of tar.gz van de hele ~/.openclaw-map. De eigen back-upopdracht laat oudere gesprekken weg. Bragnan kan de map ook ophalen van de server (SSH).",
+      "hermes": "Stop hem, maak dan een zip of tar.gz van de hele ~/.hermes-map. Het exporteren van een profiel laat de gesprekken weg. Bragnan kan de map ook ophalen van de server (SSH).",
+      "claude_code": "Maak een zip of tar.gz van de ~/.claude-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "chatgpt": "In ChatGPT: Instellingen, Gegevensbeheer, Gegevens exporteren. Een link naar een zip komt per e-mail. Als er meerdere zips zijn, importeer ze dan een voor een.",
+      "claude": "In Claude: Instellingen, Privacy, Gegevens exporteren. Als er meerdere zips zijn (gesprekken, projecten, geheugen), importeer ze dan een voor een. De bestanden die je had verzonden, zitten er niet in.",
+      "gemini": "Op takeout.google.com: kies Mijn activiteit, alleen Gemini Apps, en JSON als formaat. Google zegt niet in welk gesprek een vraag stond: vragen die dicht bij elkaar zijn gesteld, worden samengevoegd.",
+      "grok": "In Grok: Instellingen, Gegevensbeheer, Je gegevens downloaden. Importeer de zip zoals hij is.",
+      "deepseek": "In DeepSeek: Instellingen, Gegevens, Gegevens exporteren. Importeer de zip zoals hij is.",
+      "mistral": "Op admin.mistral.ai, Account: exporteer je gegevens. Importeer de zip zoals hij is.",
+      "perplexity": "In Perplexity: Instellingen, exporteer je gegevens. Het bevat de vragen en antwoorden, niet de bronnen.",
+      "openbot": "In OpenBot: maak een overdrachtsbestand, met de geschiedenis en de bestanden aangevinkt. Wachtwoorden en sleutels zitten er nooit in.",
+      "nanobot": "Stop hem, maak dan een zip of tar.gz van de hele ~/.nanobot-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "zeroclaw": "Stop hem, maak dan een zip of tar.gz van de hele ~/.zeroclaw-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "nullclaw": "Stop hem, maak dan een zip of tar.gz van de hele ~/.nullclaw-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "picoclaw": "Stop hem, maak dan een zip of tar.gz van de hele ~/.picoclaw-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "nanoclaw": "Stop hem, maak dan een zip of tar.gz van de mappen data en groups samen, of laat Bragnan ze ophalen van de server (SSH).",
+      "open_webui": "Het beste is de gegevensmap, met webui.db en de uploads. Zonder dat heeft de export van alle chats in de instellingen alleen de gesprekken.",
+      "librechat": "Hij exporteert één gesprek per keer, als JSON: plaats meerdere in een zip om ze samen te importeren.",
+      "lobehub": "Exporteer in de instellingen al je gegevens: een JSON-bestand. Je bestanden en kennisbanken zitten er niet in.",
+      "anythingllm": "De opslagmap, met anythingllm.db, in een zip. De chat-export laat het meeste weg.",
+      "khoj": "Exporteer in de instellingen je chats: een JSON-bestand.",
+      "goose": "De map ~/.local/share/goose in een zip, met sessions/sessions.db.",
+      "jan": "De gegevensmap in een zip: de instellingen vertellen waar deze is. De map threads zit erin.",
+      "chatbox": "In de instellingen, Gegevensback-up: exporteer alles, inclusief gesprekken."
+    },
+    "choose": "Kies een bestand",
     "uploading": "Archief uploaden",
     "reading": "Archief lezen…",
     "history": "Jouw imports",
@@ -7208,14 +7552,36 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Wachtend op jou",
       "running": "Bezig met importeren",
       "done": "Geïmporteerd",
       "failed": "Gestopt",
-      "cancelled": "Geannuleerd"
+      "cancelled": "Geannuleerd",
+      "undoing": "Wordt ongedaan gemaakt",
+      "undone": "Ongedaan gemaakt"
     },
     "layers": {
       "profile": "Over jou",
@@ -7439,6 +7805,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Een andere map"
       },
       "path": "Map",
@@ -7486,7 +7856,9 @@
       "running": "Wat je hebt gekozen wordt geïmporteerd. Je kunt deze pagina verlaten.",
       "done": "Alles wat je hebt gekozen, bevindt zich nu in Bragnan.",
       "failed": "De import is voortijdig gestopt. Wat al geïmporteerd was, blijft behouden.",
-      "cancelled": "Deze import is geannuleerd: er komt niets meer van."
+      "cancelled": "Deze import is geannuleerd: er komt niets meer van.",
+      "undoing": "Wat het heeft gebracht wordt weggehaald. Je kunt deze pagina verlaten.",
+      "undone": "Wat het had gebracht is weggehaald. Het originele archief blijft, om het opnieuw te importeren."
     },
     "platformInfo": "De assistent waarvan dit gesprek is geïmporteerd.",
     "cards": {
@@ -7535,6 +7907,7 @@
       "titleFailed": "De import uit {platform} is gestopt",
       "titleDone": "Geïmporteerd uit {platform}",
       "names": {
+        "backup": "Back-up van wat je nu hebt",
         "memory": "Instructies en geheugen",
         "skills": "Vaardigheden",
         "secrets": "Wachtwoorden en sleutels",
@@ -7551,7 +7924,8 @@
       "failed": "Wat al geïmporteerd is, staat er, en het archief wordt bewaard. Probeer het opnieuw: de import gaat verder waar hij stopte, en er wordt niets twee keer toegevoegd.",
       "progress": "Importvoortgang",
       "show": "Bekijk de stappen",
-      "see": "Bekijk het resultaat"
+      "see": "Bekijk het resultaat",
+      "backupHint": "Alles wat je in Bragnan hebt, zodat je er naar terug kunt gaan."
     },
     "check": {
       "whole": "Alles wat het archief bevat, is hier",
@@ -7572,6 +7946,23 @@
       "hint": "Versleuteld bewaard, alleen voor jou. Verwijder het zodra je zeker weet dat er niets ontbreekt.",
       "download": "Download",
       "confirm": "Het originele archief verwijderen? Wat geïmporteerd is blijft, maar wat niet is geïmporteerd kan er niet meer uit worden gehaald."
+    },
+    "undo": {
+      "button": "Import ongedaan maken",
+      "title": "Import van {platform} ongedaan maken?",
+      "message": "Alles wat het heeft gebracht verdwijnt: gesprekken, geheugen en wat Bragnan ervan heeft geleerd, automatiseringen, taken, vaardigheden, wachtwoorden en sleutels. De bestanden gaan naar de prullenbak. Wat je eerder had en wat je sindsdien hebt gedaan, blijft. Wat je nu hebt wordt eerst geback-upt en het originele archief blijft.",
+      "confirm": "Import ongedaan maken",
+      "running": "Bezig met ongedaan maken van import van {platform}",
+      "steps": {
+        "backup": "Back-up van wat je nu hebt",
+        "undo": "Weghalen wat de import heeft gebracht"
+      },
+      "closable": "Je kunt deze pagina verlaten: het gaat vanzelf verder.",
+      "done": "De import van {platform} is ongedaan gemaakt",
+      "doneHint": "Wat het had gebracht is niet meer in Bragnan. De bestanden zijn in de prullenbak en de back-up die net ervoor is gemaakt staat in Back-ups.",
+      "again": "Opnieuw importeren",
+      "backups": "Back-ups bekijken",
+      "failed": "De import kon niet ongedaan worden gemaakt. Er is niets weggehaald: probeer het opnieuw."
     }
   },
   "outgoing": {
@@ -7665,6 +8056,47 @@
         "name": "Signal-service (signal-cli)",
         "what": "Laat de assistent schrijven en antwoorden op Signal, als een Signal-account dat aan een telefoon is gekoppeld. Zodra het draait, stel je Signal in bij Beheer, Verbonden diensten, en koppel dan de telefoon.",
         "removing": "De assistent stopt met antwoorden op Signal. De sleutels van het account blijven op de schijf staan en komen terug als je het opnieuw installeert."
+      },
+      "tunnels": {
+        "name": "Tunnels (WireGuard, Tailscale)",
+        "what": "Laat de assistent websites bereiken via een verbinding thuis of een VPN, wanneer een site het adres van deze server weigert. Zodra het draait, stelt iedereen zijn eigen uitgang in bij Mijn Bragnan, Internetuitgangen.",
+        "removing": "De internetuitgangen via WireGuard of Tailscale werken dan niet meer, en wat alleen daarlangs gaat, stopt ook: er gaat niets rechtstreeks in plaats daarvan. Ze komen terug als je het opnieuw installeert."
+      }
+    },
+    "memory": {
+      "title": "Geheugen van elke service",
+      "intro": "Het maximum dat elke service van deze server mag gebruiken. Zonder limiet kan een van hen niets overlaten voor de anderen.",
+      "needsManager": "Bragnan kan deze limieten met een knop wijzigen zodra de manager draait. Tot die tijd, op de server, in de map waar Bragnan is geïnstalleerd, bijvoorbeeld voor 3 GB:",
+      "silent": "De manager reageert niet. Controleer of de container draait met dit commando, op de server, in de map waar Bragnan is geïnstalleerd:",
+      "onPlatform": "Je platform stelt het geheugen van elke service in: wijzig het daar.",
+      "uses": "Gebruikt {used} van {most}.",
+      "usesUnlimited": "Gebruikt {used}, zonder limiet.",
+      "limit": "{most} maximaal.",
+      "unlimited": "Zonder limiet.",
+      "chosen": "Hier gekozen.",
+      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
+      "change": "Wijzigen",
+      "changeOf": "Wijzig het geheugen van: {name}",
+      "most": "Geheugen maximaal",
+      "range": "Van {min} tot {max}, dat is al het geheugen van deze server.",
+      "auto": "Automatisch: {value}",
+      "empty": "Wanneer het veld leeg is, kiest Bragnan de hoeveelheid.",
+      "belowUse": "Hij gebruikt nu {used}: met minder kan hij midden in zijn werk stoppen.",
+      "restarts": "Alleen deze service start opnieuw, zodra het lopende werk is afgerond. Als hij niet met zoveel geheugen draait, geeft Bragnan hem terug wat hij had.",
+      "api": {
+        "name": "Bragnan zelf (API)",
+        "about": "Beantwoordt de schermen, de telefoon en de terminal. Meer geheugen helpt wanneer veel mensen tegelijkertijd Bragnan gebruiken."
+      },
+      "worker": {
+        "name": "Werk op de achtergrond (worker)",
+        "about": "Beantwoordt verzoeken, leest bestanden en doorzoekt de herinneringen op betekenis. Meer geheugen helpt bij grote bestanden, meerdere verzoeken tegelijk en het precieze model van de zoekfunctie."
+      },
+      "web": {
+        "name": "Schermen (web)",
+        "about": "Stuurt de schermen naar browsers. Het heeft zelden meer nodig."
+      },
+      "part": {
+        "about": "Dit optionele onderdeel heeft een eigen limiet, los van de rest van Bragnan."
       }
     },
     "backups": {
@@ -7685,7 +8117,23 @@
       "byHost": "Mijn host back-upt deze server",
       "byHostHelp": "Gezondheid stopt dan met vragen om back-ups. Test af en toe een herstel.",
       "what": "De back-up gaat naar de back-upmap van de installatie. Bragnan blijft ondertussen werken.",
-      "kept": "Nu bewaard: {count, plural, one {laatste back-up} other {laatste # back-ups}}{days, plural, =0 {} one {, niet ouder dan # dag} other {, niet ouder dan # dagen}}{gb, plural, =0 {} other {, tot # GB in totaal}}."
+      "kept": "Nu bewaard: {count, plural, one {laatste back-up} other {laatste # back-ups}}{days, plural, =0 {} one {, niet ouder dan # dag} other {, niet ouder dan # dagen}}{gb, plural, =0 {} other {, tot # GB in totaal}}.",
+      "list": "Back-ups op deze server",
+      "none": "Nog geen in de back-upsmap.",
+      "restore": "Herstellen",
+      "more": "{count, plural, one {Toon # oudere back-up} other {Toon # oudere back-ups}}",
+      "blocked": {
+        "encrypted": "Versleuteld: wat hem opent staat niet op deze server, en dat is wat hem beschermt. Herstel hem vanaf de server, met je sleutel:",
+        "no_checksum": "Het checksumbestand ontbreekt, dus het is niet zeker dat de back-up compleet is. Herstel hem vanaf de server:",
+        "no_room": "De schijf heeft te weinig ruimte over om hem veilig te herstellen. Maak eerst wat ruimte vrij."
+      },
+      "restoring": {
+        "everyone": "Iedereen gaat terug naar wat ze hadden toen deze back-up werd gemaakt: gesprekken, geheugen, bestanden, instellingen en accounts.",
+        "lost": "Wat sindsdien is gedaan, is er niet meer.",
+        "first": "Wat er nu is, wordt eerst geback-upt. Die back-up komt bovenaan deze lijst.",
+        "stops": "Bragnan stopt terwijl het wordt hersteld: een paar minuten, langer met veel bestanden. Je moet je misschien opnieuw aanmelden.",
+        "fails": "Als Bragnan er niet mee start, komt alles vanzelf terug zoals het nu is."
+      }
     },
     "antivirus": {
       "title": "Antivirusadres",
@@ -7724,11 +8172,18 @@
         "backing_up": "Back-uppen",
         "downloading": "De nieuwe versie downloaden",
         "starting": "Starten en controleren of het antwoordt",
-        "going_back": "Het is niet gestart: teruggaan naar de vorige versie"
+        "going_back": "Het is niet gestart: teruggaan naar de vorige versie",
+        "restoring": "De database en bestanden terugzetten"
       },
       "mainDomain": "Maak {domain} het hoofddomein",
       "restart": "Bragnan herstarten",
-      "reboot": "Server herstarten"
+      "reboot": "Server herstarten",
+      "memory": "Wijzig het geheugen: {part}",
+      "restore": "Teruggaan naar de back-up van {date}",
+      "restoring": {
+        "verifying": "Controleren of de back-up compleet is",
+        "going_back": "Bragnan is er niet mee gestart: wat er eerder was, komt terug"
+      }
     },
     "restart": {
       "title": "Herstarten",
@@ -7878,9 +8333,6 @@
       "calendarFixed": "Een evenement blijft in de agenda waarin het is aangemaakt.",
       "allDay": "Hele dag",
       "startDate": "Startdatum",
-      "startTime": "Starttijd",
-      "endDate": "Einddatum",
-      "endTime": "Eindtijd",
       "lastDay": "Laatste dag",
       "series": "Dit evenement herhaalt zich: wijzigen ervan wijzigt elk voorkomen.",
       "seriesOutlook": "Dit evenement herhaalt zich: in Outlook wijzigt alleen dit voorkomen.",
@@ -7899,7 +8351,9 @@
       "delete": "Verwijderen",
       "deleteConfirm": "Dit evenement verwijderen?",
       "deleteSeriesConfirm": "Dit evenement en elke herhaling ervan verwijderen?",
-      "create": "Aanmaken"
+      "create": "Aanmaken",
+      "starts": "Begint",
+      "ends": "Eindigt"
     },
     "openDayWith": "Toon {day} ({count, plural, one {# item} other {# items}})"
   },
@@ -8203,6 +8657,10 @@
       "agent_import_digest": "Gelezen wat er is geïmporteerd van een andere assistent",
       "agent_import_run": "Geïmporteerd van een andere assistent",
       "agent_import_archive_deleted": "Archief van een import verwijderd",
+      "agent_import_undo": "Heeft weggehaald wat een import had gebracht",
+      "backups_make": "Heeft een back-up van de eigen gegevens aangevraagd",
+      "backups_delete": "Heeft een back-up van de eigen gegevens verwijderd",
+      "backups_restore": "Is teruggegaan naar een back-up van de eigen gegevens",
       "app_blocked": "Een app geblokkeerd",
       "app_draft_installed": "Een app geïnstalleerd die door de assistent is geschreven",
       "app_draft_submitted": "Een app die door de assistent is geschreven naar het register gestuurd",
@@ -8320,6 +8778,7 @@
       "admin_models_choice": "Gewijzigd wie per bericht een model mag kiezen",
       "admin_models_code_on_performance": "De prestatiesmodellen voor code aan- of uitgezet",
       "workspace_models_choice": "Gewijzigd wie in een ruimte een model mag kiezen",
+      "answer_sent": "Iets naar een API verzonden vanuit een antwoord",
       "api_connection_added": "Een API verbonden",
       "api_connection_proposed": "Een API voorgesteld om te verbinden",
       "api_connection_declined": "Een voorgestelde API geweigerd",
@@ -8331,7 +8790,11 @@
       "admin_user_role_changed": "Account een andere rol gegeven",
       "admin_autonomy_changed": "Hoeveel Bragnan zonder te vragen doet, is gewijzigd",
       "admin_kits_install": "Vroeg om een wetenschapskit te installeren",
-      "admin_kits_remove": "De-installeerde een wetenschapskit"
+      "admin_kits_remove": "De-installeerde een wetenschapskit",
+      "way_out_added": "Internetuitgang toegevoegd",
+      "way_out_changed": "Internetuitgang gewijzigd",
+      "way_out_removed": "Internetuitgang verwijderd",
+      "app_connection_chosen": "Heeft de verbinding gekozen die een app gebruikt"
     },
     "areas": {
       "admin": "administratie",
@@ -8339,6 +8802,7 @@
       "app": "apps",
       "apps": "apps",
       "auth": "aanmelden",
+      "backups": "back-ups",
       "bootstrap": "installatie",
       "browser": "de browser",
       "chat": "chats",
@@ -8990,8 +9454,12 @@
       "share_progress": "Voortgang delen",
       "about_bragnan": "Opzoeken wat Bragnan kan doen",
       "change_instance_setting": "Een instelling van de instantie wijzigen",
+      "propose_setting": "Stel een instelling voor",
       "teach_model": "Een klein model een taak leren",
-      "train_robot": "Train een robot in een simulatie"
+      "train_robot": "Train een robot in een simulatie",
+      "app_from_answer": "Een app maken van een antwoord",
+      "app_page_apis": "De API's bekijken die een app nodig heeft",
+      "app_page_connect": "Een app met een API verbinden"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij u bezorgt.",
@@ -9106,8 +9574,12 @@
       "share_progress": "Vertelt je hoe een lang verzoek vordert, terwijl het werkt.",
       "about_bragnan": "Weet wat Bragnan hier biedt en geeft je de weg ernaartoe.",
       "change_instance_setting": "Wijzigt een instelling voor iedereen op deze Bragnan, zodra een beheerder akkoord gaat.",
+      "propose_setting": "Toont je een kaart met een ingevulde instelling wanneer er een in de weg staat van wat je hebt gevraagd; er verandert niets voordat je accepteert.",
       "teach_model": "Heeft voorbeelden geschreven om een klein model één taak te leren, en zegt hoe elk ervoor staat.",
-      "train_robot": "Laat een gesimuleerde robot leren door te proberen, en zegt hoe goed het gaat."
+      "train_robot": "Laat een gesimuleerde robot leren door te proberen, en zegt hoe goed het gaat.",
+      "app_from_answer": "Zet een antwoord met instellingen of knoppen om in een app van jou.",
+      "app_page_apis": "Kijkt welke API's jouw apps nodig hebben en welke van jouw verbindingen passen.",
+      "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -9222,8 +9694,12 @@
       "share_progress": "Tijdens diepgaand onderzoek stuurt het je een korte notitie van wat het tot nu toe vond: in de app en in de chat-app waar het verzoek vandaan kwam. Maximaal één per minuut. Het heeft geen invloed op iets anders.",
       "about_bragnan": "Het leest de lijst van wat Bragnan doet: wat klaar is, wat uit staat of niet is ingesteld, wat je nog niet hebt verbonden, en wat jouw rol niet toestaat. Het verandert niets en ziet geen inhoud van je accounts.",
       "change_instance_setting": "Voor beheerders: bestandsgroottes, ruimte per persoon, retentie, aanmeldingsduur, limieten van verzoeken, modelpogingen en leren. Het vraagt elke keer, in elke modus, met de huidige waarde en de nieuwe. Wat om je wachtwoord of een sleutel vraagt (aanmelding, netwerk, vertrouwen, diensten, chat-apps) wordt nooit vanuit een gesprek gewijzigd: het geeft je de link naar het scherm. Elke wijziging staat in het audittrail.",
+      "propose_setting": "Wanneer iets uit staat, niet is ingesteld of te laag is ingesteld, waardoor het niet kan doen wat je hebt gevraagd, toont het een kaart onder het antwoord met de ingevulde instelling, de huidige waarde en de nieuwe. Er verandert niets totdat je accepteert, met dezelfde controles als het scherm: je wachtwoord voor wat gevoelig is, en het scherm zelf, ingevuld, wanneer een sleutel nodig is. Wat jouw rol niet dekt, wordt naar je beheerders gestuurd, als je dat wilt. Het stelt nooit een sleutel voor, noch wat bepaalt wie inlogt of wiens code wordt vertrouwd. Na het lezen van een webpagina of een e-mail vult het geen adres in en niets dat om een wachtwoord vraagt.",
       "teach_model": "De assistent laat jouw hoofdmodel de voorbeelden schrijven, wat meetelt in jouw gebruik, en vertelt je wanneer ze kunnen worden gelezen. Het kan ze niet voor je lezen, de dienst of de prijs kiezen, of iets verzenden: alleen jij doet dat, op de pagina van het model.",
-      "train_robot": "De robot wordt op deze server gesimuleerd, in een werkplaats zonder internet, voor {$robotMinutes} tot {$robotMostMinutes} minuten, één tegelijk. Het resultaat, een scène en een tabel met getallen, gaat naar jouw Bestanden. Het bestuurt geen echte robot."
+      "train_robot": "De robot wordt op deze server gesimuleerd, in een werkplaats zonder internet, voor {$robotMinutes} tot {$robotMostMinutes} minuten, één tegelijk. Het resultaat, een scène en een tabel met getallen, gaat naar jouw Bestanden. Het bestuurt geen echte robot.",
+      "app_from_answer": "Bewaart een eerder antwoord van het gesprek woord voor woord als pagina van een app, wanneer je erom vraagt. Het is een concept dat alleen jij ziet: voor het installeren wordt eerst je toestemming gevraagd, en je sleutels staan er nooit in.",
+      "app_page_apis": "Geeft een lijst van de API's die de pagina's van je geïnstalleerde apps lezen of waarnaar ze versturen, wat ze daar vragen, en je verbindingen met dezelfde API's. Het ziet je sleutels nooit en verandert niets.",
+      "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen."
     }
   },
   "notFound": {
@@ -10002,6 +10478,46 @@
         "count": "Hoeveel",
         "days": "Niet ouder dan, in dagen",
         "gb": "Niet meer dan, in GB, alles bij elkaar"
+      },
+      "sandbox_programs": {
+        "name": "Programma's en browser",
+        "about": "Wat de programma's die de assistent schrijft, de MCP-servers en de browser van deze server mogen gebruiken. Een limiet die leeg wordt gelaten, volgt het geheugen en de processors van de server.",
+        "runs": "Tegelijkertijd",
+        "runsHint": "Programma's en browsers samen. De anderen wachten op hun beurt.",
+        "run_memory_mb": "Geheugen van een programma",
+        "run_memory_mbHint": "Een programma dat meer nodig heeft, wordt gestopt.",
+        "run_cpus": "Processors van een programma",
+        "run_cpusHint": "Hoe snel één programma mag werken.",
+        "run_pids": "Processen van een programma",
+        "run_pidsHint": "Hoeveel dingen één programma tegelijk mag doen.",
+        "run_work_mb": "Schijfruimte van een programma",
+        "run_work_mbHint": "Voor de bestanden die het leest en schrijft. Leeggemaakt wanneer het eindigt.",
+        "browser_memory_mb": "Geheugen van een browser",
+        "browser_memory_mbHint": "Zware pagina's hebben meer nodig."
+      },
+      "sandbox_workshops": {
+        "name": "Werkplaatsen",
+        "about": "Wat de werkplaatsen, waar de assistent van elke persoon software installeert, van deze server mogen gebruiken. Een limiet die leeg wordt gelaten, volgt het geheugen en de processors van de server.",
+        "workshops": "Tegelijkertijd open",
+        "workshopsHint": "Een werkplaats sluit vanzelf wanneer deze niet meer wordt gebruikt. De anderen wachten op hun beurt.",
+        "workshop_memory_mb": "Geheugen van een werkplaats",
+        "workshop_memory_mbHint": "Alleen gebruikt zolang hij open is.",
+        "workshop_cpus": "Processors van een werkplaats",
+        "workshop_cpusHint": "Hoe snel hij installeert en rekent.",
+        "workshop_disk_mb": "Schijfruimte per persoon",
+        "workshop_disk_mbHint": "Wat de werkplaats van elke persoon mag bevatten, de opgeslagen kopieën niet meegerekend.",
+        "workshop_keep_free_mb": "Altijd vrije ruimte op de schijf",
+        "workshop_keep_free_mbHint": "Hieronder installeren werkplaatsen niets meer, zodat Bragnan nooit zonder ruimte komt te zitten."
+      },
+      "sandbox_builds": {
+        "name": "Apps in Rust",
+        "about": "Wat het bouwen van een app in Rust van deze server mag gebruiken. Een limiet die leeg wordt gelaten, volgt het geheugen en de processors van de server.",
+        "build_memory_mb": "Geheugen van een build",
+        "build_memory_mbHint": "Met te weinig kunnen grote apps niet worden gebouwd.",
+        "build_cpus": "Processors van een build",
+        "build_cpusHint": "Hoe snel een app wordt gebouwd.",
+        "build_work_mb": "Schijfruimte van een build",
+        "build_work_mbHint": "Leeggemaakt wanneer de build eindigt."
       }
     },
     "amounts": {
@@ -10720,7 +11236,11 @@
       "agent_research": "Diepgaand onderzoek",
       "agent_run": "Verzoek",
       "agent_import_digest": "Een import lezen",
+      "apps_new_versions": "Zoeken naar nieuwe versies van apps en vaardigheden",
       "agent_import_run": "Importeren vanuit een andere assistent",
+      "agent_import_undo": "Weghalen wat een import heeft gebracht",
+      "backups_make": "Back-up maken van gegevens van een lid",
+      "backups_restore": "Back-up van een lid terugzetten",
       "apps_publications_check": "De catalogus vragen wat deze heeft besloten",
       "apps_python_runtime": "Python voor apps voorbereiden",
       "apps_review": "Beveiligingsbeoordeling van een app",
@@ -10743,6 +11263,7 @@
       "manager_backup": "Back-up",
       "manager_install": "Een onderdeel van de server installeren",
       "manager_main_domain": "Het hoofddomein wijzigen",
+      "manager_memory": "Het geheugen van een service wijzigen",
       "manager_reboot": "De server herstarten",
       "manager_restart": "Bragnan herstarten",
       "manager_uninstall": "Een onderdeel van de server verwijderen",
@@ -10768,7 +11289,8 @@
       "vault_sources_sync": "Een wachtwoordbeheerder synchroniseren",
       "voice_install": "Een stem installeren",
       "workshop_removals": "Werkplaatsprogramma's verwijderen",
-      "workshop_work": "Werk in de werkplaats"
+      "workshop_work": "Werk in de werkplaats",
+      "manager_restore": "Back-up van de server herstellen"
     }
   },
   "hologram": {
@@ -10780,6 +11302,244 @@
       "made": "Open wat het heeft gemaakt",
       "place": "Open {place}",
       "details": "Zie alles wat het heeft gedaan"
+    }
+  },
+  "memberBackups": {
+    "title": "Jouw back-ups",
+    "intro": "Alles wat je op een bepaald moment in Bragnan hebt, versleuteld bewaard op deze server. Je kunt naar elk moment teruggaan.",
+    "byItself": "Er wordt er ook automatisch een gemaakt vlak voor een import, voordat een import ongedaan wordt gemaakt, en voordat je teruggaat naar een andere. De laatste {$backupsByItself} daarvan worden bewaard.",
+    "now": "Nu back-uppen",
+    "full": "Je bewaart {$backupsAsked} back-ups die je hebt aangevraagd, dat is het maximum. Verwijder er een om een nieuwe te maken.",
+    "empty": "Nog geen back-up. Maak nu de eerste: het duurt een paar seconden en niets stopt ondertussen.",
+    "making": "Wordt gemaakt…",
+    "failed": "Deze back-up kon niet worden gemaakt. Verder is er niets veranderd.",
+    "reasons": {
+      "asked": "Door jou aangevraagd",
+      "before_import": "Voor een import",
+      "before_undo": "Voordat een import ongedaan werd gemaakt",
+      "before_restore": "Voor het teruggaan"
+    },
+    "reasonInfo": {
+      "asked": "Je hebt deze gemaakt met 'Nu back-uppen'. Hij blijft tot je hem verwijdert.",
+      "before_import": "Automatisch gemaakt vlak voordat een import begon.",
+      "before_undo": "Automatisch gemaakt vlak voordat een import ongedaan werd gemaakt.",
+      "before_restore": "Automatisch gemaakt vlak voordat je terugging naar een andere back-up. Zet hem terug om terug te keren naar waar je was."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# gesprek} other {# gesprekken}}",
+      "memory": "{count, plural, one {# herinnering} other {# herinneringen}}",
+      "documents": "{count, plural, one {# document in het geheugen} other {# documenten in het geheugen}}",
+      "people": "{count, plural, one {# persoon} other {# personen}}",
+      "files": "{count, plural, one {# bestand} other {# bestanden}}",
+      "tasks": "{count, plural, one {# taak} other {# taken}}",
+      "automations": "{count, plural, one {# automatisering} other {# automatiseringen}}",
+      "vault": "{count, plural, one {# item in de kluis} other {# items in de kluis}}",
+      "skills": "{count, plural, one {# vaardigheid} other {# vaardigheden}}",
+      "events": "{count, plural, one {# evenement} other {# evenementen}}",
+      "apps": "{count, plural, one {# app} other {# apps}}"
+    },
+    "nothing": "Nog niets",
+    "size": "{size} op de server",
+    "held": "{size} aan bestanden die je sindsdien hebt verwijderd, wordt ervoor bewaard",
+    "restore": "Herstellen",
+    "delete": "Deze back-up verwijderen",
+    "deleteConfirm": "Back-up van {date} verwijderen? Wat je nu hebt verandert niet, maar je kunt niet meer terug naar dat moment.",
+    "ask": {
+      "title": "Teruggaan naar {date}?",
+      "intro": "Alles wat je in Bragnan hebt, wordt weer zoals het toen was.",
+      "back": "Wat je sindsdien hebt verwijderd, komt terug.",
+      "changed": "Wat sindsdien is veranderd, is weer zoals het was.",
+      "removed": "Wat je sindsdien hebt toegevoegd, verdwijnt.",
+      "safe": "Wat je nu hebt, wordt eerst geback-upt. Herstel die back-up om ernaar terug te keren.",
+      "wait": "Tot het eindigt, neemt Bragnan geen nieuwe aanvragen aan. Het duurt van enkele seconden tot enkele minuten.",
+      "password": "Je wachtwoord",
+      "passwordWhy": "Dit vervangt alles wat je in Bragnan hebt.",
+      "signInAgain": "Log eerst uit en weer in: dit vervangt alles wat je in Bragnan hebt.",
+      "confirm": "Teruggaan"
+    },
+    "going": {
+      "title": "Teruggaan naar {date}",
+      "titleDone": "Je bent terug bij {date}",
+      "titleFailed": "Teruggaan naar {date} is niet gelukt",
+      "saving": "Back-up van wat je nu hebt",
+      "running": "Alles terugzetten",
+      "closable": "Je kunt dit venster sluiten of de pagina verlaten: het gaat vanzelf verder.",
+      "nothingChanged": "Er is niets veranderd: je hebt wat je eerder had.",
+      "same": "Er was niets veranderd sinds die back-up.",
+      "back": "{count, plural, one {# ding is teruggekomen} other {# dingen zijn teruggekomen}}",
+      "changed": "{count, plural, one {# ding is weer zoals het was} other {# dingen zijn weer zoals ze waren}}",
+      "removed": "{count, plural, one {# ding dat sindsdien is toegevoegd, is verdwenen} other {# dingen die sindsdien zijn toegevoegd, zijn verdwenen}}",
+      "comeBack": "Zet de back-up ‘{reason}’ van {time} terug om terug te keren naar waar je was.",
+      "show": "Bekijk"
+    },
+    "left": {
+      "title": "Wat er niet in zit",
+      "intro": "Teruggaan laat dit zoals het nu is:",
+      "account": "Je account: wachtwoord, aanmeldingen en apparaten.",
+      "rights": "Wat je deelt en wat je hebt toegestaan: iets dat je sindsdien hebt teruggenomen, komt niet vanzelf terug.",
+      "connections": "Verbindingen met andere diensten: e-mail, chat-apps, GitHub, online schijven, agenda's. Wat er is, blijft er.",
+      "money": "Wat is uitgegeven.",
+      "private": "Privéverzoeken.",
+      "outside": "Robots, getrainde modellen en werkplaatsen."
+    }
+  },
+  "waysOut": {
+    "title": "Internetuitgangen",
+    "intro": "Sommige sites weigeren alles wat van een server komt. Met een andere internetuitgang zien ze een ander adres: dat van je huis, bijvoorbeeld.",
+    "sharedTitle": "Internetuitgangen voor iedereen",
+    "sharedIntro": "Ze zijn er voor elk lid van deze instantie. De eigen internetuitgang van een lid gaat voor.",
+    "fromInstance": "Van je instantie",
+    "fromInstanceIntro": "Een beheerder heeft deze voor iedereen ingesteld. Die van jou gaan voor.",
+    "add": "Internetuitgang toevoegen",
+    "empty": "Nog geen internetuitgang: elke site ziet het adres van de server.",
+    "start": "Het beste adres is dat van je huis, en het is gratis",
+    "startHint": "Sites verwachten bezoekers die thuis zijn. Ze weigeren vaak servers, en ook VPN-diensten.",
+    "others": "Bekijk de andere keuzes",
+    "order": "Voor elk gebruik geldt de eerste die aanstaat.",
+    "free": "Gratis",
+    "freeInfo": "Kost niets.",
+    "limits": "Gratis, met limieten",
+    "limitsInfo": "Een gratis abonnement met beperkt verkeer of beperkte keuze.",
+    "paid": "Betaald",
+    "paidInfo": "Vraagt een abonnement bij deze dienst.",
+    "own": "Je eigen verbinding",
+    "vpns": "VPN- en proxydiensten",
+    "needsTunnels": "Heeft het onderdeel “Tunnels” van de server nodig, dat niet is geïnstalleerd.",
+    "tunnelsMissing": "Tailscale en WireGuard hebben het onderdeel “Tunnels” van de server nodig, dat niet is geïnstalleerd.",
+    "tunnelsAsk": "Een beheerder kan het installeren.",
+    "tunnelsInstall": "Installeren",
+    "service": "Naar buiten via",
+    "chooseService": "Kies een dienst",
+    "services": {
+      "home_tailscale": {
+        "name": "Thuis, met Tailscale",
+        "about": "Een computer, een Apple TV of een klein kastje dat thuis aan blijft. Aan je router hoef je niets te veranderen.",
+        "one": "Installeer Tailscale op een apparaat dat thuis aan blijft, en log in.",
+        "two": "Open in de app op dat apparaat “Exit node” en kies “Run as exit node”.",
+        "three": "Open op de website van Tailscale “Machines”, dan de instellingen van dat apparaat, en sta het toe als exit node.",
+        "four": "Maak daar, in “Settings” en dan “Keys”, een auth key aan en plak die hier."
+      },
+      "home_router": {
+        "name": "Thuis, met mijn router",
+        "about": "Je router geeft je een bestand, en verder hoeft er niets aan te blijven. Hij moet een WireGuard-server hebben.",
+        "one": "Open in de instellingen van je router de VPN-server en zet WireGuard aan.",
+        "two": "Voeg een apparaat toe voor Bragnan: gebruik niet het bestand van je telefoon.",
+        "three": "Download het bestand en kies het hier."
+      },
+      "home_pi": {
+        "name": "Thuis, met een Raspberry Pi",
+        "about": "Voor routers zonder VPN-server: PiVPN geeft je een WireGuard-bestand.",
+        "one": "Installeer PiVPN op de Raspberry Pi en kies WireGuard.",
+        "two": "Stuur op je router de poort die PiVPN je geeft door naar de Raspberry Pi.",
+        "three": "Voeg een client toe voor Bragnan met “pivpn add” en kies het bestand hier."
+      },
+      "own_proxy": {
+        "name": "Mijn eigen proxy",
+        "about": "Een HTTP- of SOCKS5-proxy die je al hebt, op een openbaar adres."
+      },
+      "other_vpn": {
+        "name": "Een andere VPN",
+        "about": "Elke dienst die een WireGuard-bestand geeft."
+      }
+    },
+    "vpnFile": "Maak daar in je account een WireGuard-configuratiebestand aan, voor een router of voor Linux, en kies het hier.",
+    "vpnLogin": "Zoek daar in je account naar het adres en de inloggegevens van de proxy. Dit zijn vaak niet die van je account.",
+    "vpnWarning": "Strenge sites weigeren vaak ook de adressen van VPN-diensten. Dat van je huis werkt vaker, en het is gratis.",
+    "guide": "Lees hun handleiding",
+    "guideOf": "Handleiding voor {name}",
+    "label": "Naam",
+    "labelHint": "Laat je dit leeg, dan de naam van de dienst.",
+    "kind": "Soort proxy",
+    "host": "Adres",
+    "hostHint": "Je kunt een heel adres plakken, met de poort en inloggegevens.",
+    "port": "Poort",
+    "username": "Gebruikersnaam (optioneel)",
+    "password": "Wachtwoord (optioneel)",
+    "file": "WireGuard-bestand",
+    "fileHint": "Plak de tekst of kies het bestand. Het wordt versleuteld bewaard, en niemand kan het hier nog lezen.",
+    "fileChoose": "Kies het bestand",
+    "key": "Auth key van Tailscale",
+    "keyHint": "Hij wordt versleuteld bewaard. Tailscale meldt apparaten na 180 dagen af: zet om dat te voorkomen in “Machines” het verlopen van de sleutel uit voor het apparaat van Bragnan.",
+    "kept": "Bewaard. Vul dit in om het te vervangen.",
+    "device": "Apparaat waarlangs het naar buiten gaat",
+    "deviceHint": "De apparaten in je Tailscale-netwerk die anderen via zich naar buiten laten.",
+    "deviceOff": "Uit",
+    "deviceNone": "Nog geen apparaat laat anderen via zich naar buiten. Controleer stap 2 en 3 op het apparaat thuis en probeer het opnieuw.",
+    "deviceUse": "Dit gebruiken",
+    "uses": "Wat erlangs gaat",
+    "use": {
+      "pages": "Pagina's lezen",
+      "browser": "De browser",
+      "apis": "Verbonden API's",
+      "code": "Programma's"
+    },
+    "useHint": {
+      "pages": "Pagina's en documenten die je assistent leest.",
+      "browser": "Wanneer je assistent een site opent en erin klikt.",
+      "apis": "De diensten die zijn verbonden in “API's”.",
+      "code": "Programma's van de sandbox die op internet mogen."
+    },
+    "rule": "Wanneer",
+    "rules": {
+      "refused": "Wanneer een site de server weigert",
+      "sites": "Alleen voor sommige sites",
+      "always": "Altijd"
+    },
+    "ruleHint": {
+      "refused": "De server probeert het eerst. Wordt zijn adres geweigerd, dan wordt de internetuitgang één keer geprobeerd. Niets wordt langzamer.",
+      "sites": "Deze sites zien altijd de internetuitgang, de andere de server.",
+      "always": "Elke site ziet de internetuitgang. Pagina's komen op zijn snelheid binnen."
+    },
+    "codeRefused": "Een programma zegt niet dat een site het weigerde: met deze keuze gaan programma's via de server naar buiten.",
+    "sites": "Sites",
+    "sitesHint": "Eén per regel. Wat onder een site valt, telt ook mee: shop.example.com met example.com.",
+    "sitesShort": "{count, plural, one {Voor # site} other {Voor # sites}}",
+    "note": "De regels van elke site blijven gelden, en jij bent verantwoordelijk voor wat erlangs gaat. Wie de internetuitgang beheert, ziet welke sites worden bezocht, nooit wat je er schrijft.",
+    "saveCheck": "Opslaan en controleren",
+    "again": "Opnieuw controleren",
+    "edit": "Bewerken",
+    "editOf": "{name} bewerken",
+    "check": "Controleren",
+    "checkOf": "{name} controleren",
+    "remove": "{name} verwijderen",
+    "removeConfirm": "{name} verwijderen? Sites zullen het adres van de server weer zien.",
+    "enabled": "{name} gebruiken",
+    "close": "Klaar",
+    "checking": "Naar buiten via {name}…",
+    "checkingHint": "De eerste keer kan tot een minuut duren.",
+    "found": "Het werkt: sites zien {address}",
+    "foundIn": "Het werkt: sites zien {address} ({country})",
+    "seen": "Sites zien {address}",
+    "seenIn": "Sites zien {address} ({country})",
+    "checkedAt": "gecontroleerd {date}",
+    "never": "Werkt hij niet meer, dan gaat er niets via de server in plaats daarvan: je assistent zegt het je.",
+    "status": {
+      "unchecked": "Niet gecontroleerd",
+      "ok": "Werkt",
+      "same_address": "Verbergt de server niet",
+      "device": "Kies een apparaat",
+      "failed": "Werkt niet",
+      "off": "Uit"
+    },
+    "why": {
+      "unchecked": "Controleer hem om te zien welk adres sites zien.",
+      "ok": "Bij de laatste controle zagen sites zijn adres.",
+      "same_address": "Sites zien nog steeds het adres van de server, dus hij wordt niet gebruikt. Controleer of het apparaat thuis, of de proxy, het verkeer echt doorlaat.",
+      "unreachable": "Geen antwoord. Controleer of hij aanstaat, en zijn adres.",
+      "login": "De gebruikersnaam, het wachtwoord of de sleutel wordt geweigerd.",
+      "site": "Hij antwoordt, maar bereikt geen enkele site.",
+      "address": "Zijn adres staat niet op het openbare internet.",
+      "protocol": "Hij antwoordt niet zoals een proxy. Probeer de andere soort.",
+      "device": "Kies het apparaat thuis waarlangs het naar buiten gaat.",
+      "device_off": "Het apparaat thuis is uit of kan niet worden gevonden. Zet het aan en controleer opnieuw."
+    },
+    "refused": {
+      "title": "{site} weigert het adres van de server",
+      "about": "Sites doen dit vaak bij servers. Als ze het adres van je huis zagen, of dat van een VPN, zou het kunnen werken.",
+      "setUp": "Een internetuitgang instellen",
+      "turnOn": "“{name}” voor deze site gebruiken",
+      "turnedOn": "“{name}” wordt nu gebruikt wanneer een site de server weigert. Stel je vraag opnieuw.",
+      "retry": "Opnieuw vragen"
     }
   },
   "support": {

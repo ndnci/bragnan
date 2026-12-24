@@ -11,7 +11,9 @@ use std::time::Duration;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_apps::{
+    answer_picture,
     drafts::{self, BuildReport, Draft, Screen, ScriptTest},
+    manifest::Manifest,
     package::Package,
     publish::{self, Check, CheckStatus},
     runtime::{CallError, HttpRequest, HttpResponse, LoadedApp, Runtime, Services},
@@ -170,6 +172,7 @@ async fn run(
             timeout_secs: Some(BUILD_TIMEOUT),
             network: false,
             allow: None,
+            out: None,
         };
         let r = tokio::select! {
             r = sandbox.run(&req) => r?,
@@ -225,24 +228,22 @@ async fn run(
     }
 
     let mut shots = Vec::new();
-    if let Some(ui) = &m.ui {
-        if screens.is_empty() {
-            notes.push("No preview.json, so no screenshots: registries ask for at least one.".to_string());
-        } else if let Some(sandbox) = b
-            .sandbox
-            .as_ref()
-            .filter(|_| health.as_ref().is_some_and(|h| h.browser))
-        {
-            match capture(sandbox, d, &m.id, &ui.entry, &screens, cancel).await {
-                Ok(s) => shots = s,
-                Err(e) => notes.push(format!("No screenshots: {e}")),
-            }
-        } else {
-            notes.push(
-                "No screenshots: they need the sandbox's browser, which is off or still being downloaded."
-                    .into(),
-            );
+    // An app without an interface is seen through an answer that uses it.
+    if screens.is_empty() {
+        notes.push("No preview.json, so no screenshots: registries ask for at least one (an app without an interface shows an \"answer\").".to_string());
+    } else if let Some(sandbox) = b
+        .sandbox
+        .as_ref()
+        .filter(|_| health.as_ref().is_some_and(|h| h.browser))
+    {
+        match capture(sandbox, d, &m, &screens, cancel).await {
+            Ok(s) => shots = s,
+            Err(e) => notes.push(format!("No screenshots: {e}")),
         }
+    } else {
+        notes.push(
+            "No screenshots: they need the sandbox's browser, which is off or still being downloaded.".into(),
+        );
     }
 
     let (bytes, pkg) = match drafts::assemble(d, module.as_deref(), &shots) {
@@ -409,12 +410,27 @@ async fn run_script_tests(
     (all, lines.join("\n"))
 }
 
+/// The page of an app as a picture shows it, with made-up values: never what its author read.
+fn page_picture(m: &Manifest, page: &str, theme: &str, locale: &str) -> String {
+    let words = &bragnan_notify::text::texts(locale).views;
+    let shows = bragnan_views::Shows {
+        pictures: true,
+        buttons: false,
+    };
+    let plain = bragnan_views::plain(&bragnan_views::page::sample(page), words, locale, shows);
+    let charts: Vec<(String, String)> = plain
+        .pictures
+        .into_iter()
+        .map(|p| (STANDARD.encode(p.png), p.title))
+        .collect();
+    answer_picture::of_page(m, &plain.markdown, &charts, theme, locale)
+}
+
 /// Takes the screenshots in one browser session without network.
 async fn capture(
     sandbox: &SandboxClient,
     d: &Draft,
-    app_id: &str,
-    entry: &str,
+    m: &Manifest,
     screens: &[Screen],
     cancel: &CancellationToken,
 ) -> Result<Vec<(String, Vec<u8>)>, String> {
@@ -427,16 +443,34 @@ async fn capture(
         env: Default::default(),
         network: false,
         allow: None,
+        out: None,
         browser: true,
     };
     let session = sandbox.open_session(&req).await.map_err(|e| e.message)?;
     let mut out = Vec::new();
     let mut result = Ok(());
     for s in screens {
+        let mut files = files.clone();
+        let entry = match (&s.answer, &m.ui) {
+            (Some(a), _) => {
+                let page = answer_picture::page(m, a, &s.theme, &s.locale);
+                files.insert(answer_picture::PAGE.into(), json!(STANDARD.encode(page)));
+                answer_picture::PAGE
+            }
+            (None, Some(ui)) => ui.entry.as_str(),
+            (None, None) => {
+                let Some(page) = m.page.as_ref().and_then(|p| d.files.get(&p.entry)) else {
+                    continue;
+                };
+                let html = page_picture(m, page, &s.theme, &s.locale);
+                files.insert(answer_picture::PAGE.into(), json!(STANDARD.encode(html)));
+                answer_picture::PAGE
+            }
+        };
         let params = json!({
             "files": files,
             "entry": entry,
-            "app_id": app_id,
+            "app_id": m.id,
             "calls": s.calls,
             "theme": s.theme,
             "locale": s.locale,

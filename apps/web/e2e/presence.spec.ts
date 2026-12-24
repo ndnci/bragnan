@@ -60,6 +60,36 @@ async function pick(field: Locator, text: string) {
   await page.getByRole("option").filter({ hasText: text }).first().click();
 }
 
+/** Chooses a date (`YYYY-MM-DD`) in our calendar, and its time when there is one, on 24 hours. */
+async function pickDate(field: Locator, date: string, time?: string) {
+  await field.click();
+  const calendar = page
+    .getByRole("dialog")
+    .filter({ has: page.getByRole("button", { name: "Choose a month" }) })
+    .last();
+  const year = Number(date.slice(0, 4));
+  const named = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("en", { ...options, timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+  await calendar.getByRole("button", { name: "Choose a month" }).click();
+  await page.getByRole("button", { name: "Choose a year" }).click();
+  for (let decade = Math.floor(new Date().getFullYear() / 10); decade < Math.floor(year / 10); decade++)
+    await page.getByRole("button", { name: "Later years" }).click();
+  await page.getByRole("button", { name: String(year), exact: true }).click();
+  await page.getByRole("button", { name: named({ month: "short" }), exact: true }).click();
+  await page.getByRole("button", { name: named({ dateStyle: "full" }), exact: true }).click();
+  if (time) await typeTime(calendar, time);
+  if (await page.getByRole("button", { name: "Done", exact: true }).isVisible())
+    await page.getByRole("button", { name: "Done", exact: true }).click();
+}
+
+/** Types a time given on 24 hours, in a field that has English's twelve. */
+async function typeTime(field: Locator, time: string) {
+  const [hours, minutes] = time.split(":").map(Number) as [number, number];
+  await field.getByRole("spinbutton", { name: "hour" }).fill(String(hours % 12 || 12));
+  await field.getByRole("spinbutton", { name: "minute" }).fill(String(minutes));
+  await field.locator("[data-am-pm]").press(hours < 12 ? "a" : "p");
+}
+
 /** What a request that changes something carries, as the app sends it. */
 async function csrfToken(): Promise<string> {
   return (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
@@ -441,14 +471,21 @@ test("home: the sphere projects what it is doing, which opens the real place, an
 
   await page.goto("/account/general");
   const wanted = page.getByRole("switch", { name: "Hologram above the sphere" });
+  // The switch moves at once; the page that comes next asks the server.
+  const kept = () =>
+    page.waitForResponse((r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH" && r.ok());
+  const off = kept();
   await wanted.click({ force: true });
   await expect(wanted).not.toBeChecked();
+  await off;
   await page.goto(`/requests/${id}`);
   await expect(page.getByTestId("run-now")).toBeVisible();
   await expect(hologram).toHaveCount(0);
   await page.goto("/account/general");
+  const on = kept();
   await wanted.click({ force: true });
   await expect(wanted).toBeChecked();
+  await on;
   await page.unrouteAll({ behavior: "ignoreErrors" });
   await page.goto("/");
 });
@@ -587,6 +624,8 @@ test("answers: quantities of cards change the total and the page, and nothing mo
   // An address nobody gave the assistant is never fetched: a letter keeps the place of the picture.
   // It is asked for once in view only.
   const picture = reply.locator(".view-card-picture").first();
+  // Pointed at, as by a person: until then the answer that just ended is brought back to its last words.
+  await reply.hover();
   await picture.scrollIntoViewIfNeeded();
   await expect(picture).toHaveText("M");
   // From the corner of the answer: a click may scroll. The total stays in view then, on purpose: it is
@@ -1554,6 +1593,39 @@ test("topics: a note that was closed does not come back with an approval, the me
   await expect(note).toHaveCount(0);
 });
 
+test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {
+  const card = page.getByTestId("proposal");
+  await page.getByRole("button", { name: "New request" }).click();
+  await send(
+    'My film is too large. [[tool:propose_setting {"id":"max_upload","values":{"value":2048},"reason":"To send your film"}]]',
+  );
+  await expect(card).toContainText("To send your film", { timeout: 30_000 });
+  await expect(card).toContainText("2048");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  // Following the end of the answer never hides what the decision is about.
+  await expect(card.getByText("Largest file", { exact: true })).toBeInViewport();
+  await page.screenshot({ path: "e2e/.results/proposal-setting.png" });
+  await card.getByRole("button", { name: "Accept", exact: true }).click();
+  await expect(card).toContainText("Accepted: Largest file");
+  // It is answered for good, and the request can go on.
+  await page.reload();
+  await expect(card).toContainText("Accepted: Largest file", { timeout: 30_000 });
+  await expect(card.getByRole("button", { name: "Go on with my request" })).toBeVisible();
+
+  // A service with a key: its form opens with what was proposed.
+  await page.getByRole("button", { name: "New request" }).click();
+  await send(
+    'What is new today? [[tool:propose_setting {"id":"web_search","values":{"service":"tavily"},"reason":"To search the web"}]]',
+  );
+  await card.getByRole("button", { name: "Open the form" }).click();
+  const form = page.getByRole("dialog", { name: "Search on the web" });
+  await expect(form.getByRole("combobox")).toContainText("Tavily");
+  await page.screenshot({ path: "e2e/.results/proposal-form.png" });
+  await form.getByRole("button", { name: "Cancel" }).click();
+  await card.getByRole("button", { name: "No, thanks" }).click();
+  await expect(card).toContainText("Left as it is");
+});
+
 test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox", async () => {
   // Something the agent adds on its own is only proposed.
   await send(
@@ -1587,7 +1659,9 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   const editor = dialog.getByRole("region", { name: "Book the train" });
   await editor.getByLabel("Priority").click();
   await page.getByRole("option", { name: "High" }).click();
-  await editor.getByLabel("Due date").fill("2031-03-12");
+  await pickDate(editor.getByLabel("Due", { exact: true }), "2031-03-12");
+  await editor.getByLabel("Repeats").click();
+  await page.getByRole("option", { name: "Every month" }).click();
   // A subtask being typed survives saving the task.
   const subtask = editor.getByRole("textbox", { name: "Add a subtask" });
   await subtask.fill("Compare prices");
@@ -1598,12 +1672,13 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await reloaded;
   await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Due");
   await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("High");
+  await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Every month");
   await expect(subtask).toHaveValue("Compare prices");
   await editor.getByRole("button", { name: "Add", exact: true }).first().click();
   await expect(editor).toContainText("Compare prices");
   await editor.getByRole("button", { name: "Add a reminder" }).click();
   const reminder = page.getByRole("form", { name: "Add a reminder" });
-  await reminder.getByLabel("Remind me at").fill("2031-03-10T09:00");
+  await pickDate(reminder.getByLabel("Remind me at"), "2031-03-10", "09:00");
   await reminder.getByRole("button", { name: "Add", exact: true }).click();
   await expect(editor.getByRole("button", { name: "Remove the reminder" })).toBeVisible();
   await page.mouse.move(0, 0);
@@ -1630,7 +1705,7 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await dialog.getByText("List", { exact: true }).click();
   await dialog.getByRole("button", { name: /^Pay the rent/ }).click();
   const rent = dialog.getByRole("region", { name: "Pay the rent" });
-  await rent.getByLabel("Due date").fill(mid);
+  await pickDate(rent.getByLabel("Due", { exact: true }), mid);
   await rent.getByRole("button", { name: "Save", exact: true }).click();
   await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Due");
   await rent.getByRole("button", { name: "Close" }).click();
@@ -1651,8 +1726,9 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await dialog.getByText("List", { exact: true }).click();
 
   // Lists and labels.
-  await dialog.getByRole("button", { name: "Lists and labels" }).click();
-  const manager = dialog.getByRole("region", { name: "Lists, projects and labels" });
+  await dialog.getByLabel("Show", { exact: true }).click();
+  await page.getByRole("option", { name: "Manage lists and labels" }).click();
+  const manager = page.getByRole("dialog", { name: "Lists, projects and labels" });
   await manager.getByRole("button", { name: "New list" }).click();
   const newList = page.getByRole("form", { name: "New list" });
   await newList.getByRole("textbox", { name: "Name" }).fill("Trip");
@@ -1666,6 +1742,19 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   // While the form fades out, Escape would still be for it.
   await expect(newLabel).toHaveCount(0);
   await page.screenshot({ path: "e2e/.results/tasks-lists.png" });
+  await page.keyboard.press("Escape");
+  await expect(manager).toHaveCount(0);
+  // One more is made from the task it is for, with the name searched in the list.
+  await dialog.getByRole("button", { name: /^Pay the rent/ }).click();
+  await rent.getByLabel("Labels").press("ArrowDown");
+  await page.getByRole("option", { name: "New label…" }).click();
+  const fromTask = page.getByRole("form", { name: "New label" });
+  await fromTask.getByRole("textbox", { name: "Label" }).fill("Home");
+  await fromTask.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(fromTask).toHaveCount(0);
+  await rent.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Home");
+  await rent.getByRole("button", { name: "Close" }).click();
   await page.keyboard.press("Escape");
   // Closing Tasks comes back to the details of the request it was opened from.
   await expect(page.getByRole("dialog", { name: "This request" })).toBeVisible();
@@ -1706,7 +1795,7 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
   await channels.getByRole("switch", { name: "Assigned to you · Push" }).click({ force: true });
   const quiet = dialog.getByRole("region", { name: "Quiet hours" });
   await quiet.getByRole("switch", { name: "Use quiet hours" }).click({ force: true });
-  await quiet.getByLabel("From", { exact: true }).fill("21:30");
+  await typeTime(quiet.getByRole("group", { name: "From" }), "21:30");
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
 
@@ -1778,7 +1867,10 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
     .click();
   await expect(dialog.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
   // The saved settings are still there.
-  await expect(dialog.getByLabel("From", { exact: true })).toHaveValue("21:30");
+  const from = dialog.getByRole("group", { name: "From" });
+  await expect(from.getByRole("spinbutton", { name: "hour" })).toHaveValue("09");
+  await expect(from.getByRole("spinbutton", { name: "minute" })).toHaveValue("30");
+  await expect(from.locator("[data-am-pm]")).toHaveValue("PM");
 
   // The next stories run without email.
   await emailSwitch.dispatchEvent("click");
@@ -3387,6 +3479,52 @@ test("roles: one written from a provided one, given to somebody, who sees what i
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("settings asked for: a member sends one to the administrators, who accept it, and hears about it", async ({
+  browser,
+}) => {
+  // Lord Byron, on a phone, in the dark.
+  const byron = await (
+    await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "dark" })
+  ).newPage();
+  await byron.goto("/login");
+  await byron.getByRole("textbox", { name: "Email", exact: true }).fill("byron@example.test");
+  await byron.getByRole("textbox", { name: "Password", exact: true }).fill("a long passphrase for the poet");
+  await byron.getByRole("button", { name: "Sign in", exact: true }).click();
+  await byron
+    .getByRole("textbox", { name: "Message Bragnan" })
+    .fill(
+      'My poems are too large. [[tool:propose_setting {"id":"max_upload","values":{"value":3000},"reason":"To send the poems"}]]',
+    );
+  await byron.getByRole("button", { name: "Send", exact: true }).click();
+  // It is not his to change, nor to know what it is now.
+  const card = byron.getByTestId("proposal");
+  await expect(card).toContainText("To send the poems", { timeout: 30_000 });
+  await expect(card).toContainText("3000");
+  await expect(card).not.toContainText("→");
+  await expect(card.getByRole("button", { name: "Accept", exact: true })).toHaveCount(0);
+  await byron.screenshot({ path: "e2e/.results/proposal-ask-phone.png" });
+  await card.getByRole("button", { name: "Ask an administrator" }).click();
+  await expect(card).toContainText("Sent to your administrators");
+
+  // Ada finds it in her inbox, with who asks, what it is now and what it would be.
+  await page.goto("/inbox");
+  const asked = page.getByRole("list", { name: "Asked by people" });
+  await expect(asked).toContainText("Lord Byron asks for this");
+  await expect(asked).toContainText("To send the poems");
+  await expect(asked).toContainText("→ 3000");
+  await page.screenshot({ path: "e2e/.results/proposal-inbox.png" });
+  await asked.getByRole("button", { name: "Accept", exact: true }).click();
+  await expect(asked).toHaveCount(0);
+
+  // He is told, and his request can go on.
+  await byron.reload();
+  await expect(card).toContainText("Accepted: Largest file", { timeout: 30_000 });
+  await byron.goto("/inbox");
+  await expect(byron.getByText("Accepted: Largest file")).toBeVisible();
+  await byron.context().close();
+  await page.goto("/");
+});
+
 test("autonomy: a mode says what it changes, then applies; what always asks is taken off with its warning", async () => {
   await openAccount("Administration");
   await page.getByRole("tab", { name: "Autonomy" }).click();
@@ -3658,7 +3796,14 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   // The server itself, and nothing that Bragnan stopped trying (ADR-0127).
   await expect(dialog.getByTestId("health-host")).toContainText("processor");
   await expect(dialog.getByTestId("health-given_up")).toHaveAttribute("data-status", "ok");
+  // What makes Bragnan more useful, set up or not (ADR-0141).
+  await expect(dialog.getByTestId("health-web_search")).toHaveAttribute("data-status", /^(ok|off)$/);
+  await expect(dialog.getByTestId("health-memory_search")).toHaveAttribute("data-status", /^(ok|off)$/);
+  await expect(dialog.getByTestId("health-chat_apps")).toHaveAttribute("data-status", "ok");
+  await expect(dialog.getByTestId("health-chat_apps")).toContainText("Telegram");
   await page.screenshot({ path: "e2e/.results/health.png" });
+  await dialog.getByTestId("health-chat_apps").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/health-optional.png" });
 
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
@@ -3794,6 +3939,23 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(job.getByText("Done.")).toBeVisible({ timeout: 20_000 });
   await job.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
   await expect(antivirus).toContainText("Running", { timeout: 10_000 });
+
+  // Its limit is chosen beside what it uses: never less than it starts with, and it starts again with the new one.
+  const worker = dialog.getByTestId("memory-worker");
+  await expect(worker).toContainText("2 GB");
+  await worker.getByRole("button", { name: "Change the memory of: Work in the background (worker)" }).click();
+  const change = page.getByRole("dialog", { name: "Change the memory: Work in the background (worker)" });
+  const most = change.getByLabel("Memory at most");
+  await most.fill("100");
+  await expect(change.getByRole("button", { name: "Save" })).toBeDisabled();
+  await most.fill("3072");
+  const again = change.getByLabel("Your password");
+  if (await again.isVisible()) await again.fill(password);
+  await change.getByRole("button", { name: "Save" }).click();
+  await expect(change.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await change.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
+  await expect(worker).toContainText("3 GB", { timeout: 10_000 });
+  await expect(worker).toContainText("Chosen here.");
 
   // A backup changes nothing that runs: no password.
   await dialog.getByRole("button", { name: "Back up now" }).click();
@@ -4158,7 +4320,7 @@ test("apps: add a package, review its permissions, install it and use its interf
   );
   await review.getByRole("button", { name: "Install", exact: true }).click();
   await expect(review).toHaveCount(0);
-  await expect(page.getByText("Habits 1.0.0 is installed.")).toBeVisible();
+  await expect(page.getByText("Habits 1.1.0 is installed.")).toBeVisible();
 
   // The interface runs sandboxed and reaches its tools only through the bridge.
   await about.getByRole("button", { name: "Open" }).click();
@@ -4200,7 +4362,7 @@ test("apps: add a package, review its permissions, install it and use its interf
 
 test("apps catalog: an update from the catalog, its notes, and who may install", async () => {
   test.skip(!process.env.REGISTRY_PACKAGE, "example apps were not built (no wasm32 toolchain)");
-  // The local test catalog (scripts/e2e.sh) has Habits 1.1.0: the installed 1.0.0 offers it.
+  // The local test catalog (scripts/e2e.sh) has Habits 1.2.0: the installed 1.1.0 offers it.
   await openMenuItem("Apps");
   const dialog = page.getByRole("dialog");
   await dialog
@@ -4208,16 +4370,16 @@ test("apps catalog: an update from the catalog, its notes, and who may install",
     .filter({ hasText: /^Updates$/ })
     .click();
   const cards = dialog.getByRole("list", { name: "Apps" });
-  await expect(cards.getByText("Update 1.1.0")).toBeVisible();
+  await expect(cards.getByText("Update 1.2.0")).toBeVisible();
   await cards.getByRole("button", { name: "About Habits" }).click();
   const about = page.getByRole("dialog", { name: "Habits", exact: true });
   await about.getByRole("tab", { name: "Versions" }).click();
-  await expect(about.getByRole("list", { name: "Versions", exact: true })).toContainText("1.1.0");
+  await expect(about.getByRole("list", { name: "Versions", exact: true })).toContainText("1.2.0");
   await about.getByRole("button", { name: "Update · Habits" }).click();
-  const review = page.getByRole("dialog", { name: "Update Habits to 1.1.0" });
+  const review = page.getByRole("dialog", { name: "Update Habits to 1.2.0" });
   await review.getByRole("button", { name: "Update", exact: true }).click();
   await expect(review).toHaveCount(0);
-  await expect(page.getByText("Habits is now at version 1.1.0.")).toBeVisible();
+  await expect(page.getByText("Habits is now at version 1.2.0.")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog.getByText("Your apps are up to date.")).toBeVisible();
   await dialog.locator("label").filter({ hasText: /^All$/ }).click();
@@ -5682,6 +5844,7 @@ test("settings: sections, theme and language", async () => {
     "Security",
     "Devices",
     "People",
+    "Support",
     "Assistant",
     "Models",
     "Voice",
@@ -5696,11 +5859,13 @@ test("settings: sections, theme and language", async () => {
     "Chats",
     "Connected accounts",
     "APIs",
+    "Ways out",
     "Other apps (MCP)",
     "Storage",
     "Drives",
     "GitHub",
     "Import",
+    "Backups",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
   const frame = page.locator(".mantine-Modal-content").first();
@@ -5758,6 +5923,7 @@ test("settings: sections, theme and language", async () => {
     "File storage",
     "Limits and retention",
     "Network and trust",
+    "Ways out",
     "Updates",
   ]);
   await page.mouse.move(0, 0);

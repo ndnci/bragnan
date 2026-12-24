@@ -25,6 +25,8 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::feature_requests::Feature;
+use crate::missing::{Missing, What};
 
 pub const CREATE: &str = "create_automation_script";
 pub const UPDATE: &str = "update_automation_script";
@@ -195,7 +197,7 @@ fn tool_error(e: Error) -> ToolError {
             .collect();
         ToolError::Invalid(format!("invalid program ({})", fields.join(", ")))
     } else {
-        ToolError::Failed(e.message)
+        e.into()
     }
 }
 
@@ -416,11 +418,10 @@ impl TestScript {
         };
         let features = crate::sandbox_features::read(&ctx.db, ctx.scope, initial).await?;
         if !features.internet {
-            return Err(ToolError::Failed(
-                "the sandbox has no internet access on this instance: an administrator can turn it on \
-                 in Administration, Sandbox"
-                    .into(),
-            ));
+            return Err(ToolError::Missing(Missing::new(
+                What::Feature(Feature::Internet),
+                "This program reaches websites, and programs have no internet access on this instance.",
+            )));
         }
         let instance = crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?;
         Ok(scripts::allowed_sites(&v.sites, instance.as_deref()))
@@ -475,7 +476,7 @@ impl Tool for TestScript {
             let r = match result {
                 Ok(r) => r,
                 Err(e) if e.kind == ErrorKind::Validation => return Err(ToolError::Invalid(e.message)),
-                Err(e) => return Err(ToolError::Failed(e.message)),
+                Err(e) => return Err(e.into()),
             };
             let reading = scripts::read(&r);
             let (ok, ending, verdict) = match &reading {

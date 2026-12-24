@@ -5,6 +5,7 @@
     "save": "저장",
     "back": "뒤로",
     "error": "문제가 발생했습니다.",
+    "wrongPassword": "이 비밀번호는 올바르지 않습니다.",
     "role": "이 인스턴스에서의 역할이 이 작업을 허용하지 않습니다. 해당 인스턴스에서 사람을 관리하는 담당자에게 문의하세요.",
     "offline": "{host}에 연결할 수 없습니다. 연결 상태를 확인하세요.",
     "done": "완료",
@@ -110,7 +111,9 @@
     "copied": "복사됨",
     "table": "표",
     "ticked": "완료",
-    "notTicked": "미완료"
+    "notTicked": "미완료",
+    "appMade": "“{name}”이(가) 초안으로 준비되었습니다. 사이트에서 어떤 기능을 하는지 확인한 후 설치하세요.",
+    "openDraft": "초안 열기"
   },
   "views": {
     "drawing": "그림 중…",
@@ -208,6 +211,61 @@
       "onAnother": "이 모델은 휴대폰 자체 보기에는 너무 상세합니다. 다른 앱으로 열거나 컴퓨터의 Bragnan에서 여세요.",
       "open": "다른 앱으로 열기",
       "turn": "손가락을 밀어 돌려보세요."
+    },
+    "live": {
+      "settings": "데이터 업데이트",
+      "refresh": "지금 다시 읽기",
+      "stale": "다시 읽을 수 없습니다. 이전에 표시된 내용입니다.",
+      "empty": "{api}에 여기에 표시할 내용이 없습니다.",
+      "ask": "이 부분은 {api}에서 {asks}을(를) 읽습니다. 먼저 물어보도록 선택하셨습니다.",
+      "allow": "읽기",
+      "readsOnly": "읽기 전용입니다. 키는 서버에 남아 있습니다.",
+      "keep": "읽은 내용 보관",
+      "keepHelp": "이 시간 안에 답변을 다시 열면 {api}에 요청하지 않습니다.",
+      "keepNone": "보관하지 않음",
+      "every": "자동으로 다시 읽기",
+      "everyHelp": "답변이 화면에 표시되는 동안만.",
+      "everyNone": "안 함",
+      "seconds": "{n, plural, one {#초} other {#초}}",
+      "minutes": "{n, plural, one {#분} other {#분}}",
+      "hours": "{n, plural, one {#시간} other {#시간}}",
+      "days": "{n, plural, one {#일} other {#일}}",
+      "apis": "내 API 열기",
+      "permissions": "권한 열기",
+      "waysOut": "인터넷 경로 열기",
+      "fix": "Bragnan에게 수정 요청",
+      "fixSay": "“{title}”을(를) {api}에서 읽을 수 없습니다. 수정하세요.",
+      "fixSaySend": "버튼 “{title}”이(가) {api}로 보낼 수 없습니다. 수정하세요.",
+      "unfinished": "답변이 끝날 때까지 기다리세요.",
+      "sendTitle": "{api}(으)로 보낼까요?",
+      "sendFields": "입력한 내용이 전송됩니다: {fields}.",
+      "sendWritten": "이 답변에 포함된 내용만 전송되며, 회원님에 대한 다른 정보는 전송되지 않습니다.",
+      "sendOnce": "이 버튼은 다시 물어보지 않습니다.",
+      "sendEach": "무언가를 삭제하는 작업입니다. 매번 물어봅니다.",
+      "sentTo": "{api}(으)로 보냈습니다.",
+      "said": "{api}의 응답: “{said}”",
+      "changed": "표시된 내용이 방금 변경되었습니다. 확인 후 다시 누르세요.",
+      "again": "다시 입력",
+      "problems": {
+        "invalid": "이 부분이 올바르게 작성되지 않았습니다.",
+        "waiting": "{api}이(가) 승인을 기다리는 중입니다.",
+        "off": "{api}이(가) 꺼져 있습니다.",
+        "no_key": "{api}에 작동하는 키가 없습니다.",
+        "read_only": "{api}는 읽기만 가능하며 변경할 수 없습니다. 설정에서 변경을 허용할 수 있습니다.",
+        "no_connection": "{api}라는 이름의 API가 연결되어 있지 않습니다.",
+        "not_allowed": "권한 설정 때문에 Bragnan이 이 API를 사용할 수 없습니다.",
+        "unauthorized": "{api}이(가) 키를 거부했거나 키로 이 작업에 접근할 수 없습니다.",
+        "not_found": "{api}에 이 주소에 해당하는 내용이 없습니다.",
+        "rate_limited": "{api}에 너무 자주 요청했습니다. 나중에 다시 시도하세요.",
+        "unreachable": "{api}이(가) 현재 응답하지 않습니다.",
+        "timeout": "{api}의 응답 시간이 너무 오래 걸렸습니다.",
+        "refused": "{api}이(가) 요청을 거부했습니다.",
+        "too_large": "{api}이(가) 너무 많은 데이터를 보내서 여기에 표시할 수 없습니다.",
+        "not_json": "{api}이(가) 데이터가 아닌 응답을 보냈습니다.",
+        "misfit": "{api}의 응답이 여기에 맞지 않습니다.",
+        "way_out": "API용으로 선택한 경로가 아무것도 통과시키지 않았습니다. ‘인터넷 경로’에서 확인하거나 끄세요.",
+        "address_refused": "이 API가 서버의 주소를 거부합니다. 다른 경로가 도움이 될 수 있습니다. ‘인터넷 경로’에서 API용 경로를 선택하세요."
+      }
     }
   },
   "pick": {
@@ -258,6 +316,7 @@
   },
   "inbox": {
     "approvals": "답변 대기 중",
+    "proposals": "사람들이 요청했습니다",
     "notifications": "알림",
     "empty": "새로운 항목이 없습니다.",
     "markAll": "모두 읽음으로 표시",
@@ -296,7 +355,15 @@
     "complete": "{title}을(를) 완료로 표시",
     "reopen": "{title}을(를) 미완료로 표시",
     "showDone": "완료된 작업 보기",
-    "hideDone": "완료된 작업 숨기기"
+    "hideDone": "완료된 작업 숨기기",
+    "repeats": {
+      "daily": "매일",
+      "weekdays": "월요일부터 금요일까지",
+      "weekly": "매주",
+      "biweekly": "격주",
+      "monthly": "매달",
+      "yearly": "매년"
+    }
   },
   "files": {
     "upload": "업로드",

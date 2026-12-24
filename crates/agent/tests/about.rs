@@ -12,6 +12,7 @@ use bragnan_agent::feature_requests::Setup;
 use bragnan_agent::runs::RunJob;
 use bragnan_agent::tools::about::ABOUT;
 use bragnan_agent::tools::instance_settings::CHANGE;
+use bragnan_agent::tools::propose::PROPOSE;
 use bragnan_agent::tools::settings::FIND_SETTINGS;
 use bragnan_agent::tools::{Registry, ToolCtx};
 use bragnan_core::config::Mode;
@@ -117,9 +118,14 @@ async fn it_says_where_each_feature_stands_for_the_person() {
     let search = said(&db, admin, ABOUT, json!({ "query": "web search" })).await;
     assert!(search.contains("(/admin/services)"), "{search}");
 
-    // The settings of the instance: for those who may change them.
+    // The settings of the instance: their values, for those who may change them.
     let found = said(&db, ada, FIND_SETTINGS, json!({ "query": "largest file" })).await;
-    assert!(!found.contains("max_upload"), "{found}");
+    // Everyone knows it exists and how to ask for it (ADR-0140), not what it is now.
+    assert!(
+        found.contains("max_upload: Largest file") && found.contains(PROPOSE),
+        "{found}"
+    );
+    assert!(!found.contains("512") && !found.contains(CHANGE), "{found}");
     let found = said(&db, admin, FIND_SETTINGS, json!({ "query": "largest file" })).await;
     assert!(
         found.contains("max_upload: Largest file") && found.contains("value is 512"),

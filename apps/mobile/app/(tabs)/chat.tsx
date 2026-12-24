@@ -13,8 +13,6 @@ import {
   Keyboard,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   useWindowDimensions,
   View,
 } from "react-native";
@@ -55,6 +53,9 @@ import { useApi, useApp } from "@/state";
 import { AnswerCard, AnswerHead } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
+import { Proposal } from "@/ui/Proposal";
+
+import { SitesRefused } from "@/ui/SitesRefused";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import { emptyMessage, uploadAll, type Message } from "@/ui/composer/message";
@@ -66,7 +67,7 @@ import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
 import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
-import { RunDone, RunNow } from "@/ui/run/RunNow";
+import { RunDone, RunHeld, RunNow } from "@/ui/run/RunNow";
 import { Sent } from "@/ui/pictures";
 import { Asked } from "@/ui/run/Bubble";
 import { RunSteps } from "@/ui/run/RunSteps";
@@ -75,6 +76,7 @@ import { Bone, Waiting } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { useToolName } from "@/ui/toolName";
 import { useVoice } from "@/voice";
+import { Text, TextInput } from "@/ui/Text";
 
 interface Turn {
   runId: string;
@@ -194,6 +196,13 @@ export default function Chat() {
       () => undefined,
     );
   };
+  // Someone who never asked anything is offered a way to begin.
+  const topics = useQuery({
+    queryKey: ["topics", "any", instance?.id],
+    enabled: turns.length === 0 && !demo,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/topics", { params: { query: { limit: 1 } } })),
+  });
+  const lost = !demo && topics.data?.total === 0;
 
   useEffect(() => {
     const all = follows.current;
@@ -320,8 +329,9 @@ export default function Chat() {
     }
   };
 
-  /** Sends what is written with all that goes with it, or an answer picked in a card (`apart`). */
-  const send = async (m: Message, apart = false) => {
+  /** Sends what is written with all that goes with it, or an answer picked in a card (`apart`).
+   *  `introduction`: the first conversation, where the assistant gets to know the person. */
+  const send = async (m: Message, apart = false, introduction = false) => {
     const text = m.text.trim();
     const { items } = m.draft;
     if (!session || sending) return;
@@ -347,6 +357,7 @@ export default function Chat() {
             research: m.options.research || undefined,
             budget_micros: m.options.budgetMicros ?? undefined,
             time_limit_min: m.options.minutes ?? undefined,
+            introduction: introduction || undefined,
           },
         }),
       );
@@ -566,6 +577,15 @@ export default function Chat() {
                       onPress={() => router.navigate("/inbox")}
                     />
                   )}
+                  {lost && (
+                    <Button
+                      small
+                      kind="plain"
+                      label={tp("start")}
+                      busy={sending}
+                      onPress={() => void send(asking(tp("startAsk")), true, true)}
+                    />
+                  )}
                   {demo && (
                     <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text))} />
                   )}
@@ -590,7 +610,7 @@ export default function Chat() {
                 </View>,
                 // One view, whatever is in it: the scroll view counts them.
                 <View key={`${turn.runId}-head`}>
-                  <AnswerHead view={turn.view} />
+                  <AnswerHead id={turn.runId} view={turn.view} />
                 </View>,
                 <View
                   key={`${turn.runId}-answer`}
@@ -623,9 +643,22 @@ export default function Chat() {
                     .map((s) => (
                       <ApiProposal key={s.id} id={s.subject?.id ?? ""} />
                     ))}
+                  {turn.view.steps
+                    .filter((s) => s.subject?.kind === "proposal" && s.status === "succeeded")
+                    .map((s) => (
+                      <Proposal
+                        key={s.id}
+                        id={s.subject?.id ?? ""}
+                        ask={(text) => void send(asking(text), true)}
+                        asking={sending || busy}
+                      />
+                    ))}
+
+                  <SitesRefused steps={turn.view.steps} />
                   {turn.view.phase === "paused" && turn.view.limit && (
                     <AtLimit runId={turn.runId} limit={turn.view.limit} />
                   )}
+                  {!isTerminal(turn.view.phase) && <RunHeld runId={turn.runId} view={turn.view} />}
                   {/* The last one is stopped where the person writes. */}
                   {turn !== last && !isTerminal(turn.view.phase) && (
                     <View style={styles.status}>

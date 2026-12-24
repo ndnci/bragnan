@@ -11,6 +11,7 @@
 
 pub mod about;
 pub mod activity;
+pub mod answer_apps;
 pub mod answer_pictures;
 pub mod app_build;
 pub mod app_review;
@@ -35,16 +36,20 @@ pub mod habits;
 pub mod helpers;
 pub mod hub;
 pub mod imports;
+pub mod introduction;
 pub mod kits;
 pub mod learning;
+pub mod live;
 pub mod local_models;
 pub mod mcp_server;
 pub mod media_jobs;
 pub mod media_routes;
 pub mod memory;
+pub mod missing;
 pub mod model_choice;
 pub mod policy;
 pub mod private;
+pub mod proposals;
 pub mod protocol;
 pub mod providers;
 pub mod purchases;
@@ -73,8 +78,13 @@ pub mod turns;
 pub mod usage;
 pub mod voice;
 pub mod voice_local;
+pub mod ways;
 pub mod workshops;
 
 /// Queue and job kind used to execute runs.
 pub const RUN_QUEUE: &str = "agent";
+/// Requests and what the agent does aside, at the same time: they mostly wait for models and sites.
+pub const RUN_PLACES: usize = 12;
+/// How many of them one person takes at most: their long researches never hold up the others.
+pub const RUN_PLACES_PER_PERSON: i64 = 4;
 pub const RUN_JOB_KIND: &str = "agent.run";

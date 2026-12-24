@@ -12,6 +12,8 @@ use serde_json::{Value, json};
 
 use super::workshop::WorkshopAccess;
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::feature_requests::Feature;
+use crate::missing::{self, What};
 use crate::robots::{self, Holds, MINUTES, New, Report, Robot, Score, Task, Tries};
 use crate::training::{Better, Missing, Status};
 
@@ -145,16 +147,16 @@ impl Tool for Train {
             if args["action"] == "start" {
                 // Off, the workshop's tools are not offered at all.
                 if let Err(m) = robots::kit(&ctx.db, true).await? {
-                    return Err(ToolError::Failed(
-                        match m {
-                            Missing::Workshop => "It needs the workshop: use request_feature with `workshop`.",
-                            Missing::Kit | Missing::KitUpdate => {
-                                "It needs the simulation kit, which is not installed: use request_feature with `kit` \
-                                 and name the simulation kit."
-                            }
-                        }
-                        .into(),
-                    ));
+                    return Err(ToolError::Missing(match m {
+                        Missing::Workshop => missing::Missing::new(
+                            What::Feature(Feature::Workshop),
+                            "Robots learn in the workshop, which is off.",
+                        ),
+                        Missing::Kit | Missing::KitUpdate => missing::Missing::new(
+                            What::Kit("simulation"),
+                            "Robots learn with the simulation kit, which is not installed.",
+                        ),
+                    }));
                 }
                 let task = serde_json::from_value(args["task"].clone())
                     .map_err(|_| ToolError::Invalid("task is needed: one of those listed.".into()))?;

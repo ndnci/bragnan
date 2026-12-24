@@ -4,6 +4,7 @@
 use std::collections::HashMap;
 
 use bragnan_core::access::Capability;
+use bragnan_core::blocks::{Blocked, Kind};
 use bragnan_core::config::{RequestLimits, RunLimits};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -18,7 +19,7 @@ use crate::events;
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::private::Private;
 use crate::protocol::{EventType, RunStatus};
-use crate::{RUN_JOB_KIND, RUN_QUEUE};
+use crate::{RUN_JOB_KIND, RUN_PLACES, RUN_PLACES_PER_PERSON, RUN_QUEUE};
 
 pub const MAX_INPUT_CHARS: usize = 32_000;
 /// Queued + running runs a user may have at once, unless their role says otherwise.
@@ -80,7 +81,7 @@ pub struct Run {
     pub parent_step_id: Option<Uuid>,
     /// How its conversation is private (`with_memory`, `blank`), if it is.
     pub private: Option<String>,
-    /// `find`: it looks for past requests of the person (ADR-0119).
+    /// `find`: it looks for past requests of the person (ADR-0119). `introduction`: the first conversation.
     pub purpose: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
@@ -205,6 +206,9 @@ pub struct StartRun {
     pub private: Option<Private>,
     /// It only looks for the person's past requests, with [`crate::requests::FINDING_TOOLS`] (ADR-0119).
     pub finding: bool,
+    /// The first conversation: the person lets the assistant get to know them (`crate::introduction`). What
+    /// follows in its conversation is part of it.
+    pub introduction: bool,
 }
 
 /// Checks the budget and the time a person gives a request.
@@ -259,6 +263,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     }
     check_limits(input.budget_micros, input.time_limit_min)?;
     let mut tx = db.scoped(scope).await?;
+    bragnan_backups::not_going_back(&mut tx, scope).await?;
 
     let role = bragnan_db::capabilities(&mut tx).await?;
     role.require(Capability::Ask)?;
@@ -291,7 +296,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             field: "runs".into(),
             code: "at_once".into(),
         }];
-        return Err(e);
+        let count = |n: i64| u32::try_from(n).unwrap_or(u32::MAX);
+        let limit = at_once.map_or(MAX_ACTIVE_RUNS, i64::from);
+        return Err(e.blocked(Blocked::new(Kind::RequestsAtOnce).at(count(active), count(limit))));
     }
 
     let (agent_id, workspace_id): (Uuid, Uuid) =
@@ -337,6 +344,18 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         (None, false) => None,
     };
     let private = existing.map_or(input.private, |(_, private)| private);
+    let purpose = if input.finding {
+        Some(crate::requests::FIND)
+    } else if private.is_some() || input.automation.is_some() || input.research {
+        // Nothing is kept of a private request, and the others have a work of their own
+        None
+    } else {
+        let goes_on = match existing {
+            Some((id, _)) if !input.introduction => crate::introduction::goes_on(&mut tx, id).await?,
+            _ => input.introduction,
+        };
+        goes_on.then_some(crate::introduction::INTRODUCTION)
+    };
     let conversation_id = match existing {
         Some((id, _)) => {
             sqlx::query("UPDATE conversations SET updated_at = now() WHERE id = $1")
@@ -430,7 +449,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.time_limit_min)
     .bind(near)
     .bind(input.new_topic)
-    .bind(input.finding.then_some(crate::requests::FIND))
+    .bind(purpose)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -669,6 +688,19 @@ pub async fn has_attachments(tx: &mut Tx, conversation_id: Uuid) -> Result<bool,
                          WHERE m.conversation_id = $1)",
     )
     .bind(conversation_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Whether the assistant already said something in the conversation of this run.
+pub async fn answered_before(tx: &mut Tx, run: &Run) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM messages
+                        WHERE conversation_id = $1 AND role = 'agent' AND run_id IS DISTINCT FROM $2)",
+    )
+    .bind(run.conversation_id)
+    .bind(run.id)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
@@ -1635,6 +1667,42 @@ pub async fn settle_lost_often(db: Db, shutdown: tokio_util::sync::CancellationT
     }
 }
 
+/// A request that starts at once waits for nothing.
+const AT_ONCE: time::Duration = time::Duration::seconds(3);
+/// Waiting this long because the server had no place is told to who runs it.
+const LONG_WAIT: time::Duration = time::Duration::minutes(1);
+
+/// Why a request has not started yet (ADR-0142); none when it is about to.
+pub async fn waits(db: &Db, scope: Scope, run: &Run) -> Result<Option<Blocked>, Error> {
+    if run.status != "queued" || OffsetDateTime::now_utc() - run.created_at < AT_ONCE {
+        return Ok(None);
+    }
+    let (mine, all, strained, worker): (i64, i64, bool, bool) = sqlx::query_as(
+        "SELECT count(*) FILTER (WHERE payload->>'user_id' = $2), count(*),
+                EXISTS (SELECT 1 FROM host_strain WHERE seen_at > now() - interval '3 minutes'),
+                EXISTS (SELECT 1 FROM worker_heartbeats WHERE last_seen_at > now() - interval '2 minutes')
+         FROM jobs WHERE status = 'running' AND queue = $1",
+    )
+    .bind(RUN_QUEUE)
+    .bind(scope.user_id.to_string())
+    .fetch_one(db.system())
+    .await
+    .map_err(db_err)?;
+    let count = |n: i64| u32::try_from(n).unwrap_or(u32::MAX);
+    let places = i64::try_from(RUN_PLACES).unwrap_or(i64::MAX);
+    Ok(if !worker {
+        Some(Blocked::new(Kind::ServiceUnreachable))
+    } else if mine >= RUN_PLACES_PER_PERSON {
+        Some(Blocked::new(Kind::RequestsAtOnce).at(count(mine), count(RUN_PLACES_PER_PERSON)))
+    } else if all >= places {
+        Some(Blocked::new(Kind::WorkerFull).at(count(all), count(places)))
+    } else if strained {
+        Some(Blocked::new(Kind::ServerStrained))
+    } else {
+        None
+    })
+}
+
 /// Worker: moves a queued run to running. Returns `None` when the run must not execute (already
 /// cancelled or finished, e.g. a redelivered job after completion).
 pub async fn begin(db: &Db, scope: Scope, id: Uuid) -> Result<Option<Run>, Error> {
@@ -1659,7 +1727,29 @@ pub async fn begin(db: &Db, scope: Scope, id: Uuid) -> Result<Option<Run>, Error
         .await?;
     }
     tx.commit().await.map_err(db_err)?;
+    if let Some(run) = &run {
+        waited(db, run).await;
+    }
     Ok(run)
+}
+
+/// Counts a request that waited long for its first start while every place was taken.
+async fn waited(db: &Db, run: &Run) {
+    let Some(started) = run.started_at else { return };
+    let first = OffsetDateTime::now_utc() - started < time::Duration::seconds(10);
+    if !first || started - run.created_at < LONG_WAIT {
+        return;
+    }
+    let all: Result<i64, _> =
+        sqlx::query_scalar("SELECT count(*) FROM jobs WHERE status = 'running' AND queue = $1")
+            .bind(RUN_QUEUE)
+            .fetch_one(db.system())
+            .await;
+    // Its own job has just taken the last place.
+    if all.is_ok_and(|n| usize::try_from(n).unwrap_or(0) >= RUN_PLACES) {
+        let places = u32::try_from(RUN_PLACES).unwrap_or(u32::MAX);
+        bragnan_notify::blocks::met(db, &Blocked::new(Kind::WorkerFull).at(places, places)).await;
+    }
 }
 
 pub async fn cancel_requested(db: &Db, scope: Scope, id: Uuid) -> Result<bool, Error> {

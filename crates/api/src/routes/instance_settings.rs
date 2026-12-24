@@ -47,8 +47,8 @@ pub struct InstanceSettingField {
     /// What a `choice` accepts.
     pub choices: Vec<String>,
     /// The smallest and largest `number`.
-    pub min: Option<u64>,
-    pub max: Option<u64>,
+    pub min: Option<f64>,
+    pub max: Option<f64>,
     /// Zero is accepted too, and means "no limit".
     pub zero: bool,
 }
@@ -100,7 +100,7 @@ pub struct InstanceSettingInput {
     pub password: Option<String>,
 }
 
-async fn stored(state: &AppState) -> Result<Stored, Error> {
+pub(super) async fn stored(state: &AppState) -> Result<Stored, Error> {
     bragnan_settings::load(state.db.system(), &state.envelope).await
 }
 
@@ -126,8 +126,12 @@ fn field(state: &AppState, stored: &Stored, unit: &Unit, source: Source, f: &Fie
             max: to,
             zero: none,
         } => {
-            (min, max, zero) = (Some(from), Some(to), none);
+            (min, max, zero) = (Some(from as f64), Some(to as f64), none);
             "number"
+        }
+        Kind::Decimal { min: from, max: to } => {
+            (min, max) = (Some(from as f64 / 10.0), Some(to as f64 / 10.0));
+            "decimal"
         }
     };
     InstanceSettingField {
@@ -303,6 +307,13 @@ async fn change(
     if unit.id == "update_channel" {
         super::updates::check_soon(&now).await?;
     }
+    // At once for the screen; the worker brings them again every minute.
+    if unit.id.starts_with("sandbox_")
+        && let Some(sandbox) = &now.sandbox
+        && let Err(e) = sandbox.bring_limits().await
+    {
+        tracing::warn!(error = %e.message, "the sandbox was not given its limits yet");
+    }
     view(&now, ctx).await
 }
 
@@ -340,19 +351,34 @@ pub async fn put_unit(
     Json(body): Json<InstanceSettingInput>,
 ) -> ApiResult<Json<InstanceSettings>> {
     let unit = editable(&state, &ctx, &unit)?;
-    let stored = stored(&state).await?;
-    let values = bragnan_settings::read(&state.environment, unit, &body.values, &stored)?;
+    Ok(Json(save(&state, &ctx, unit, &body.values, body.password).await?))
+}
+
+/// Checks and saves what was typed, or proposed by the assistant and accepted (ADR-0140): the same checks,
+/// the same password, the same line in the audit log.
+pub(super) async fn save(
+    state: &AppState,
+    ctx: &AuthContext,
+    unit: &'static Unit,
+    typed: &HashMap<String, Option<String>>,
+    password: Option<String>,
+) -> Result<InstanceSettings, Error> {
+    let stored = stored(state).await?;
+    let values = bragnan_settings::read(&state.environment, unit, typed, &stored)?;
     let cfg = state
         .environment
         .checked(&stored.with(unit, Some(values.clone())), unit)?;
     if unit.sensitive {
-        super::server::confirm(&state, &ctx, body.password).await?;
+        super::server::confirm(state, ctx, password).await?;
     }
     if !values.is_empty() && has_service(unit) {
-        limit(&state, &ctx)?;
+        limit(state, ctx)?;
         answers(&cfg, unit).await?;
     }
-    Ok(Json(change(&state, &ctx, unit, Some(values)).await?))
+    let now = change(state, ctx, unit, Some(values)).await?;
+    // Whoever had asked for it hears about it, wherever it was saved.
+    bragnan_agent::proposals::settled(&state.db, ctx.scope(), unit).await?;
+    Ok(now)
 }
 
 #[derive(Deserialize, ToSchema)]

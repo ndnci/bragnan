@@ -1,18 +1,41 @@
 /** What the assistant is doing now, in a few words, with the way to pause it and to go on (the web's
  *  bubble beside the sphere). */
-import { useMutation } from "@tanstack/react-query";
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import type { RunView } from "@bragnan/client";
 import { currentStage, doing } from "@bragnan/client/stages";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
+import { BlockedNote } from "../Blocked";
 import { Icon } from "../icons";
 import { Button } from "../kit";
 import { mix, useTheme } from "../theme";
 import { useToolName } from "../toolName";
 import { Said } from "./Bubble";
 import type { PhoneStage } from "./stageWords";
+import { Text } from "@/ui/Text";
+
+/** The step that waits for a place (ADR-0142). */
+const heldStep = (view: RunView) => view.steps.findLast((s) => s.status === "running" && s.blocked);
+
+/** What a request waits for: a step without a place, or its own turn, asked for while it is queued. */
+export function RunHeld({ runId, view }: { runId: string; view: RunView }) {
+  const api = useApi();
+  const queued = view.phase === "queued";
+  const run = useQuery({
+    queryKey: ["runs", "waits", runId],
+    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } })),
+    enabled: queued,
+    refetchInterval: 10_000,
+  });
+  const step = heldStep(view);
+  if (view.stopping) return null;
+  if (step?.blocked) return <BlockedNote blocked={step.blocked} since={step.since} />;
+  if (queued && run.data?.status === "queued" && run.data.waits)
+    return <BlockedNote blocked={run.data.waits} since={run.data.created_at} />;
+  return null;
+}
 
 function useNow(view: RunView, stages: readonly PhoneStage[], stopping: boolean): string {
   const t = useTranslations("shared.run");
@@ -25,6 +48,7 @@ function useNow(view: RunView, stages: readonly PhoneStage[], stopping: boolean)
   if (view.concluding) return t("concluding");
   if (view.pausing) return t("pauseRequested");
   if (view.phase === "queued") return t("queued");
+  if (heldStep(view)) return t("held");
   const action = doing(view.steps);
   if (action) return t("doing", { what: toolName(action.tool, action.title) });
   if (view.text) return t("answering");

@@ -43,6 +43,13 @@ signature, and without a domain written in the code. A fork or a company may run
   cannot be installed.
 - Publishing to the catalog needs format 2, at least one category and the existing publish checks.
 
+An app whose identifier has to change names the former one (`replaces`, added in 0.10). The instance
+offers it as an update of that one: the install, its secrets and its data move to the new identifier in
+one step, new permissions are accepted as for any update. Only the publisher key that signed the
+former package can do it, and the last part of the identifier stays, since tools, permissions and
+automations carry it. A copy under a second identifier was the other way: people would have had two
+apps, and their data in the one they no longer open.
+
 ### The catalog and its trust
 - The contract is [App catalog API](../registry-api.md) (`v1/`): search with paging and a list
   of ids, an app's page with its versions, package download, pictures, signed publication and its
@@ -81,6 +88,14 @@ signature, and without a domain written in the code. A fork or a company may run
   identity key**, `bragnan-publish/1\n{METHOD}\n{path}\n{timestamp}\n{nonce}\n{sha256 of the
   body}`. The catalog's reviewers accept or refuse it; the instance follows the status and the
   card shows it.
+
+### New versions
+
+Twice a day the instance asks the catalog for the newest version of the apps and skills people use,
+and tells each person once for each version, when they can take it: the instance has it, or they may
+bring it. Nothing for an app that is turned off or kept at its version. The window of an update shows
+the notes of every version it goes through and only the permissions it adds. A catalog that does not
+answer is tried a limited number of times (ADR-0127).
 
 ### The assistant
 - `app_catalog_search` (read), `app_catalog_install` (critical: the person approves the

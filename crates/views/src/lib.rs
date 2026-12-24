@@ -2,17 +2,21 @@
 //! ```` ```view:<name> ```` whose body is JSON: the apps draw them, and this crate reads them for
 //! everything else: it says what does not fit to the assistant that wrote it ([`problems`]), tells it
 //! how a view is written ([`help`]), and writes an answer as plain Markdown, with its charts as
-//! pictures, for chat apps, emails and notifications ([`plain`]).
+//! pictures, for chat apps, emails and notifications ([`plain`]), or as a document to paste ([`copy()`]).
 
 mod chart;
 mod contract;
+mod copy;
 mod formula;
+pub mod live;
 mod number;
+pub mod page;
 mod scene;
 mod text;
 
 pub use chart::Picture;
-pub use contract::{help, index, names};
+pub use contract::{LIVE, help, index, names, read};
+pub use copy::{Copy, copy};
 pub use text::{Choices, Plain, Problem, Shows, Words, mend, plain, problems};
 
 #[cfg(test)]

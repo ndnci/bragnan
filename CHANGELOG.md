@@ -20,10 +20,69 @@ its Conventional Commits.
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
 
+### Backups
+- **Your own backups**, under **My Bragnan → Backups**: everything you have at one moment, to go back to it without touching what the
+  others have. One is made by itself before every import, and before you go back to another one.
+- **The backups of the server are listed in Administration → Server**, and an administrator restores one with a click. What is there now is
+  backed up first, and comes back by itself if Bragnan does not start.
+- `install.sh restore` refuses a backup made by a newer version, and `--tidy` removes what it had kept aside.
+
+### Reading answers
+- **In full screen, go from one answer to the next.** Arrows on each side of the page, the first and the last question of the topic, and
+  the arrow keys of the keyboard. Your question is there too, as a message above its answer.
+- **Copy an answer** in one press, with its headings, lists and tables, to paste into an email or a document. Or as a picture, charts included:
+  copied, or saved where the browser does not copy pictures.
+- The first and the last question of a topic are one press away outside of full screen too.
+- The buttons under “Filed under your topic” show their whole text in every language.
+- On the phone too: an answer on the whole screen with the way to the others under your thumb, and both ways to copy it.
+
+### Tasks
+- **A task can come back**: every day, Monday to Friday, every week, every two weeks, every month or every year. Once it is done,
+  the next one is added with its subtasks, labels, links and reminders. Say it to your assistant, or choose it under **Repeats**.
+- **A clearer form.** The due date and its time are one field, with a calendar and **Today**, **Tomorrow**, **Next week**; the
+  progress can be typed; statuses, priorities, lists and labels have their icon or colour. **Save** and **Delete** are where you expect them.
+- **New lists and labels are made from the task**: type a name in the list, and add it. Managing them is at the end of **Show**.
+- **Leave it to Bragnan** says what it does, with **Ask it now** to have it done.
+- Every date and time of the app is picked the same way, in your language, on every browser.
+- **The week starts where it does in your language**, in every calendar: on Saturday in Arabic, on Sunday in Japanese, Korean,
+  Hindi and Portuguese.
+
 ### Support
 - **My Bragnan → Support**, and the settings of the phone app: the Discord to ask and talk, and GitHub to report a bug or propose an idea.
 - **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
   proof of calculation, a few seconds once a week. **Administration → Updates** still shows everything that is sent.
+
+### Code sandbox
+- **Its limits are in the app**: how many programs and workshops at the same time, their memory, processors and disk space, in
+  **Administration → Instance**. What is recommended for your server is always beside the field; left empty, a limit follows the server.
+- A field says when everything open at once would take more memory than the server has, and you are told once when your server
+  changes and another limit is recommended. Limits already set on the server stay, and the app says so.
+- **The memory of each service of Bragnan too**, in **Administration → Server**: what it uses now, the most it may take, and a
+  button to change it. That service alone starts again, and goes back to what it had when it does not run with the new limit.
+  In a terminal of the server: `./install.sh memory worker 3072`.
+
+### First conversation
+- **"I don't know where to start"**, under the greeting until your first request, on the web and on the phone (`/start` in
+  the terminal): Bragnan gets to know you with a few short questions, looks at the site you give it, says what it
+  understood, and remembers it once you agree. Then it offers what to begin with.
+- **Your own card** in **Memory → People**, first in the list and marked **You**.
+
+### When something is full
+- **Bragnan says what it waits for.** All the places to run a program taken, the server busy with other requests, your storage
+  full: it is written under the request, with the time it has waited, and with buttons for what can be done: make room, change
+  the limit, or see what the server is doing. In the web app, on the phone and in the terminal.
+- A program waits for its place, up to half a minute, instead of failing at once.
+- Whoever runs the server is told once when a limit is often reached. **Health** lists these limits, with what the server could take.
+
+### Ways out
+- **Sites that refuse your server can see another address.** Some shops and services turn away everything that comes from a server. Under
+  **My Bragnan → Ways out**, let your assistant go out by your home: with Tailscale, or with the WireGuard file of your internet box or of a
+  Raspberry Pi. It is free. A VPN or a proxy you already have works too.
+- **You choose what goes through it** (the pages it reads, its browser, your connected APIs, its programs) **and when**: always, for some
+  sites, or only when a site refuses.
+- **Bragnan says when it would help.** When a site refuses the address of the server, a card under the answer offers to set one up.
+- It checks which address sites really see, and nothing leaves by the server in place of a way out that fails.
+- Administrators can set one for everyone, and install the **Tunnels** part that Tailscale and WireGuard need.
 
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
@@ -39,8 +98,43 @@ its Conventional Commits.
 - **On a phone held on its side**, the message box is one line and the sphere goes to its corner: there is room for the answer.
 - **Nothing goes under the clock of a phone** when Bragnan is on its home screen: the buttons, the sphere and the windows start below it.
 - **While an answer is written**, the steps are shown whole or not at all, never cut in two.
+- In the phone app, a PDF, a video or a sound you send is a small card with its icon, as in the browser, and no longer its name in grey.
 - **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
   buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
+
+### Settings
+- **Bragnan proposes the setting that is in its way.** When something is off, not set up or set too low for what you asked, a
+  card under the answer shows the value now, the new one and why. **Accept** does it at once; a key is typed in the form, already
+  filled in; what is sensitive asks for your password. Nothing changes before you accept.
+- **Not an administrator? Ask one in one click.** They get the same card in their inbox, and you are told of the answer, with a
+  button to go on with your request. In the web app, on the phone and in the terminal (`bragnan inbox --answer`).
+- Requests for a feature that is off now reach the people who may set it up, and wait in their inbox.
+- **Bragnan knows what it can do, whatever the model.** It knows what is off, not set up or not connected here, says so with the
+  screen to open, and proposes it, instead of answering that it cannot. A model that cannot use tools says that another one can,
+  with the link, instead of denying what Bragnan does.
+- **Models without tools answer.** A small local model that refuses tools (Ollama, vLLM, llama.cpp, some models of OpenRouter) made
+  every request fail; it now answers without them.
+- **Health** also says whether web search, memory search and a chat app are set up, with a button to do it.
+- A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
+- The inbox of the phone app reads what is new each time you open it.
+
+### Answers connected to your APIs
+- **A table, a chart, figures or cards can show what an API says now**, once you connected it: the answer reads it again when you
+  open it, or every so often while it is on screen. A gear at the top right says how long what was read is kept and how
+  often it is read again, set by your assistant to begin with.
+- **Buttons and forms can send to your APIs**: a booking, a contact, an order marked as sent. You press, never your assistant; the first
+  time, a window says where it goes and what leaves. Deleting is asked every time.
+- Your key never leaves your server, a view can only read, and only what you filled in is sent.
+- On the phone too; in the terminal and in chats, an answer shows what it read.
+
+### Apps made from an answer
+- **An answer with settings, quantities or an API can become an app of yours**: the button at the top of the answer keeps it as it is, sliders,
+  tables and buttons included, in **Apps**. Ask your assistant, or use the phone app, too.
+- **Configure** chooses which of your connections an app goes through, or adds one; **Ask Bragnan to configure it for me** has your
+  assistant do it. Your keys stay in your vault, whoever made the app.
+- Installing such an app says what it reads and what its buttons send, line by line.
+- **Before an app is published, what is personal in it is shown**: an address, a phone number, your name. Have it corrected, or send it
+  as it is.
 
 ### Pictures
 - **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
@@ -50,6 +144,13 @@ its Conventional Commits.
 - No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
   it could hide.
 - The phone app shows the pictures of cards on Android again: it asked for them without its access.
+
+### Apps and skills
+- **You are told when an app or a skill you use has a new version**, once for each version, if you can take it.
+- **The window of an update says what changes**: the notes of every version it goes through, and only what the app may do in addition.
+- **An app can change its identifier.** You see it as an update: your data, your keys and your settings follow. The example apps
+  go from `org.bragnan.examples.*` to `com.bragnan.examples.*` this way.
+- An app without a screen has pictures too: an answer that uses it.
 
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
@@ -64,6 +165,9 @@ its Conventional Commits.
   topic…** or **Create a new topic…**. The phone app has them all too.
 
 ### Moving from another assistant
+- **Twenty more assistants**: Claude, Gemini, Grok, DeepSeek, Mistral, Perplexity, OpenBot, Open WebUI, LibreChat, LobeHub,
+  AnythingLLM, Jan and others, besides OpenClaw, Hermes Agent, Claude Code and ChatGPT. Choose yours in the list to see where
+  its data is.
 - **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
 - **Choose what comes**: untick a card, and import it later from the same archive if you change your mind.
 - **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,
@@ -74,6 +178,13 @@ its Conventional Commits.
   kept, encrypted, until you delete it.
 - **On your phone too**: open the archive in the phone app, choose what comes and follow the steps.
 - **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
+- **Undo an import** with one button: what it brought goes away, what you did since stays.
+
+### Font
+- **Inter comes with Bragnan**, on the web, in the browser extension, on the phone and on paper: the app looks the same on every
+  computer, and downloads nothing from another site. Arabic, Hindi, Armenian, Georgian, Chinese, Japanese and Korean keep the
+  device's own font.
+- **Zeros are slashed everywhere**, so that a 0 is never read as an O.
 
 ## 0.9.1 — 2026-12-23
 
@@ -115,6 +226,12 @@ its Conventional Commits.
 - **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
+
+### Code sandbox
+- **Its limits are in the app**: how many programs and workshops at the same time, their memory, processors and disk space, in
+  **Administration → Instance**. What is recommended for your server is always beside the field; left empty, a limit follows the server.
+- A field says when everything open at once would take more memory than the server has, and you are told once when your server
+  changes and another limit is recommended. Limits already set on the server stay, and the app says so.
 
 ### Demo
 - **An inbox and files to try**, on the web too: an action to allow or to refuse, reminders, and documents in folders, which open,

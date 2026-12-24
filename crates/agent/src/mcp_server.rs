@@ -19,7 +19,7 @@ use crate::policy::{self, Decision};
 use crate::protocol::StepStatus;
 use crate::runs::{self, Outcome};
 use crate::steps::{self, ToolResultRecord};
-use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, ToolError, mcp::is_mcp_tool};
+use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, mcp::is_mcp_tool};
 
 /// What the caller's credentials allow.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -145,16 +145,18 @@ pub async fn call(
                     content: text,
                     is_error: false,
                     subject: None,
+                    blocked: None,
                 },
             )
         }
-        Ok(Err(ToolError::Invalid(m) | ToolError::Failed(m))) => (
+        Ok(Err(e)) => (
             StepStatus::Failed,
-            m.clone(),
+            e.shown().to_owned(),
             ToolResultRecord {
-                content: m,
+                content: e.told(),
                 is_error: true,
-                subject: None,
+                blocked: None,
+                subject: e.into_subject(),
             },
         ),
         Err(_) if def.effect == Effect::Read => (
@@ -164,6 +166,7 @@ pub async fn call(
                 content: "The action timed out.".into(),
                 is_error: true,
                 subject: None,
+                blocked: None,
             },
         ),
         Err(_) => (
@@ -174,6 +177,7 @@ pub async fn call(
                     .into(),
                 is_error: true,
                 subject: None,
+                blocked: None,
             },
         ),
     };

@@ -57,6 +57,13 @@ pub struct Texts {
     /// To administrators, once: the code sandbox turned itself off. `{reason}`: the engine's words.
     pub sandbox_off_title: &'static str,
     pub sandbox_off_body: &'static str,
+    pub sandbox_limits_title: &'static str,
+    pub sandbox_limits_body: &'static str,
+    /// Something is often full (ADR-0142), then what it is.
+    pub limit_reached_title: &'static str,
+    pub limit_programs_body: &'static str,
+    pub limit_workshops_body: &'static str,
+    pub limit_worker_body: &'static str,
     /// `{domain}`: a verified domain no longer reaches the server (ADR-0075).
     pub domain_failing_title: &'static str,
     pub domain_failing_body: &'static str,
@@ -72,6 +79,9 @@ pub struct Texts {
     pub catalog_accepted_body: &'static str,
     /// `{reason}`: to the author, after [`Self::rejected_title`]: they refused it.
     pub catalog_refused_body: &'static str,
+    /// `{app}`, `{version}`: to somebody who has an earlier version of an app or of a skill.
+    pub new_version_title: &'static str,
+    pub new_version_body: &'static str,
     /// `{app}`, `{version}`: to the submitter; the body is the reason.
     pub unpublished_title: &'static str,
     /// `{name}`, `{app}`: to administrators, a member asks for an app; the body is their note.
@@ -88,7 +98,18 @@ pub struct Texts {
     /// `{name}`, `{feature}`: to administrators, someone asks for a feature that is off; the body
     /// starts with what it is for.
     pub feature_request_title: &'static str,
-    pub feature_request_body: &'static str,
+    /// `{name}`, `{setting}`: the same for a setting or a part of the server (ADR-0140).
+    pub setting_request_title: &'static str,
+    /// After either, and after what it is for.
+    pub setting_request_body: &'static str,
+    /// `{setting}`: to who asked, an administrator accepted it.
+    pub setting_on_title: &'static str,
+    pub setting_on_body: &'static str,
+    /// The same, for a part that takes a while to install.
+    pub part_on_title: &'static str,
+    pub part_on_body: &'static str,
+    /// `{setting}`: to who asked, an administrator declined; the body is the one of a feature.
+    pub setting_declined_title: &'static str,
     /// `{name}`: to who runs the server, someone finds their request too slow (ADR-0124).
     pub slow_request_title: &'static str,
     pub slow_request_body: &'static str,

@@ -5,6 +5,7 @@
     "save": "Yadda saxla",
     "back": "Geri",
     "error": "Nəsə səhv getdi.",
+    "wrongPassword": "Bu şifrə düzgün deyil.",
     "role": "Bu instansiyadakı rolunuz buna icazə vermir. Orada insanları idarə edən birindən soruşun.",
     "offline": "{host} ilə əlaqə qurmaq mümkün deyil. Bağlantınızı yoxlayın.",
     "done": "Hazır",
@@ -110,7 +111,9 @@
     "copied": "Kopyalandı",
     "table": "Cədvəl",
     "ticked": "Tamamlandı",
-    "notTicked": "Tamamlanmadı"
+    "notTicked": "Tamamlanmadı",
+    "appMade": "“{name}” qaralama şəklində hazırdır. Saytda onun nə edə biləcəyinə baxın, sonra quraşdırın.",
+    "openDraft": "Qaralamanı aç"
   },
   "views": {
     "drawing": "Çəkilir…",
@@ -208,6 +211,61 @@
       "onAnother": "Bu model telefonun öz görünüşü üçün çox detallıdır. Onu başqa bir tətbiq və ya kompüterdə Bragnan ilə açın.",
       "open": "Başqa tətbiq ilə aç",
       "turn": "Barmağınızı sürüşdürərək onu çevirin."
+    },
+    "live": {
+      "settings": "Məlumatların yenilənməsi",
+      "refresh": "İndi yenidən oxu",
+      "stale": "Yenidən oxuna bilmədi: əvvəl göstərdiyi budur.",
+      "empty": "{api}: burada göstəriləcək bir şey yoxdur.",
+      "ask": "Bu hissə bunu oxuyur: {asks} ({api}). Əvvəlcə sizdən soruşulmasını seçmisiniz.",
+      "allow": "Oxu",
+      "readsOnly": "Yalnız oxuma: açarınız serverdə qalır.",
+      "keep": "Oxunanı saxla",
+      "keepHelp": "Bu cavabı həmin müddətdə yenidən açsanız, {api} üçün sorğu göndərilmir.",
+      "keepNone": "Saxlama",
+      "every": "Avtomatik yenidən oxu",
+      "everyHelp": "Yalnız cavab ekranda olanda.",
+      "everyNone": "Heç vaxt",
+      "seconds": "{n, plural, one {# saniyə} other {# saniyə}}",
+      "minutes": "{n, plural, one {# dəqiqə} other {# dəqiqə}}",
+      "hours": "{n, plural, one {# saat} other {# saat}}",
+      "days": "{n, plural, one {# gün} other {# gün}}",
+      "apis": "API-lərimi aç",
+      "permissions": "İcazələr bölməsini aç",
+      "waysOut": "İnternet çıxışları bölməsini aç",
+      "fix": "Bragnan-dan düzəltməsini istə",
+      "fixSay": "“{title}” oxuna bilmədi ({api}). Düzəlt.",
+      "fixSaySend": "“{title}” düyməsi göndərə bilmədi ({api}). Düzəlt.",
+      "unfinished": "Cavabın sonunu gözləyin.",
+      "sendTitle": "Göndərilsin: {api}?",
+      "sendFields": "Doldurduqlarınız göndərilir: {fields}.",
+      "sendWritten": "Yalnız bu cavabın məzmunu göndərilir, sizin haqqınızda başqa heç nə.",
+      "sendOnce": "Bu düymə üçün sizdən bir daha soruşulmayacaq.",
+      "sendEach": "Bu nəyisə silir: sizdən hər dəfə soruşulur.",
+      "sentTo": "Göndərildi: {api}.",
+      "said": "{api} belə cavab verdi: “{said}”",
+      "changed": "Bunun göstərdiyi dəyişdi. Yoxlayın, sonra yenidən basın.",
+      "again": "Yenidən doldur",
+      "problems": {
+        "invalid": "Bu hissə düzgün yazılmayıb.",
+        "waiting": "{api} təsdiqinizi gözləyir.",
+        "off": "{api} söndürülüb.",
+        "no_key": "{api} üçün işləyən açar yoxdur.",
+        "read_only": "{api} oxuna bilər, amma dəyişdirilə bilməz. Dəyişikliklərə onun ayarlarında icazə verə bilərsiniz.",
+        "no_connection": "{api} adlı API qoşulmayıb.",
+        "not_allowed": "İcazələriniz Bragnan-a bu API-dən istifadə etməyə imkan vermir.",
+        "unauthorized": "{api} açarı rədd etdi və ya açar buna giriş imkanı vermir.",
+        "not_found": "{api}: bu ünvanda heç nə yoxdur.",
+        "rate_limited": "{api} çox tez-tez sorğulandı. Daha sonra yenidən cəhd edin.",
+        "unreachable": "{api} hazırda cavab vermir.",
+        "timeout": "{api} cavab verməkdə çox gecikdi.",
+        "refused": "{api} sorğunu rədd etdi.",
+        "too_large": "{api} burada göstərilə biləcəyindən çox məlumat göndərdi.",
+        "not_json": "{api} məlumat olmayan bir şeylə cavab verdi.",
+        "misfit": "{api} cavabı bura uyğun gəlmir.",
+        "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
+        "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin."
+      }
     }
   },
   "pick": {
@@ -258,6 +316,7 @@
   },
   "inbox": {
     "approvals": "Cavabınızı gözləyir",
+    "proposals": "İnsanlar tərəfindən soruşulub",
     "notifications": "Bildirişlər",
     "empty": "Yeni heç nə yoxdur.",
     "markAll": "Hamısını oxunmuş kimi qeyd et",
@@ -296,7 +355,15 @@
     "complete": "{title} tapşırığını tamamlanmış kimi qeyd et",
     "reopen": "{title} tapşırığını tamamlanmamış kimi qeyd et",
     "showDone": "Tamamlanmış tapşırıqları göstər",
-    "hideDone": "Tamamlanmış tapşırıqları gizlət"
+    "hideDone": "Tamamlanmış tapşırıqları gizlət",
+    "repeats": {
+      "daily": "Hər gün",
+      "weekdays": "Bazar ertəsindən cüməyə qədər",
+      "weekly": "Hər həftə",
+      "biweekly": "Hər iki həftədən bir",
+      "monthly": "Hər ay",
+      "yearly": "Hər il"
+    }
   },
   "files": {
     "upload": "Yüklə",

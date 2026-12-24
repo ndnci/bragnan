@@ -5,6 +5,7 @@ mod ask;
 mod http;
 mod pair;
 mod places;
+mod proposals;
 mod run;
 mod settings;
 mod show;
@@ -266,10 +267,13 @@ enum TaskCmd {
         /// A day such as 2027-03-31, or an instant such as 2027-03-31T18:00:00+02:00
         #[arg(long)]
         due: Option<String>,
+        /// It comes back once done: daily, weekdays, weekly, biweekly, monthly or yearly (needs --due)
+        #[arg(long, requires = "due")]
+        repeat: Option<String>,
         #[arg(long)]
         notes: Option<String>,
     },
-    /// It is done
+    /// It is done; one that repeats comes back
     Done { task: String },
     /// It is being done
     Start { task: String },
@@ -344,6 +348,7 @@ fn with(args: WithArgs) -> talk::With {
         deep: args.deep,
         model: args.model,
         private: args.private,
+        introduction: false,
     }
 }
 
@@ -467,8 +472,14 @@ async fn run(cli: Cli) -> Result<u8> {
         },
         Cmd::Tasks { action, search, all } => match action {
             None => things::tasks(c, search.as_deref(), all, out).await?,
-            Some(TaskCmd::Add { title, due, notes }) => {
-                things::task_add(c, &title.join(" "), due.as_deref(), notes.as_deref(), out).await?;
+            Some(TaskCmd::Add {
+                title,
+                due,
+                repeat,
+                notes,
+            }) => {
+                let more = [("due", due), ("repeat", repeat), ("notes", notes)];
+                things::task_add(c, &title.join(" "), &more, out).await?;
             }
             Some(TaskCmd::Done { task }) => things::task_state(c, &task, "done", out).await?,
             Some(TaskCmd::Start { task }) => things::task_state(c, &task, "in_progress", out).await?,

@@ -488,6 +488,7 @@ fn publication(r: PublicationRow) -> (Publication, String) {
 
 /// Sends the last build of a draft to the catalog, signed with the person's publisher key. The
 /// person confirmed it; callers ask every time.
+#[allow(clippy::too_many_arguments)]
 pub async fn publish(
     db: &Db,
     env: &Envelope,
@@ -496,6 +497,7 @@ pub async fn publish(
     signer: &InstanceSigner<'_>,
     draft_id: Uuid,
     notes: &str,
+    keep_personal: bool,
 ) -> Result<Publication, Error> {
     let (d, bytes) = drafts::signed_package(db, env, scope, draft_id).await?;
     let pkg = package::read(&bytes)?;
@@ -504,7 +506,7 @@ pub async fn publish(
         err.message = e.to_string();
         err
     })?;
-    let review = review::gate(&d)?.sent();
+    let review = review::gate(&d, keep_personal)?.sent();
     let from = From::Draft(d.id, review);
     send(db, scope, cat, signer, &pkg, &bytes, notes, from).await
 }
@@ -688,6 +690,183 @@ pub async fn check_publications(
     }
     tries::worked(db.system(), CATALOG_TRIES).await?;
     Ok(decided)
+}
+
+/// The failures in a row of the catalog, for [`tell_new_versions`].
+const NEWS_TRIES: &str = "app_updates:catalog";
+
+/// An app or a skill somebody uses: whose it is, and the version they have.
+#[derive(sqlx::FromRow)]
+struct Held {
+    user_id: Uuid,
+    locale: String,
+    app_id: String,
+    version: String,
+    signer: Option<String>,
+    /// Whether they may bring a version the instance does not have.
+    may_bring: bool,
+}
+
+/// Tells people that an app or a skill they use has a new version, once for each version: from the
+/// instance, or from the catalog when they may bring it. Nothing for an app that is turned off or kept
+/// at its version. A catalog that does not answer is tried a limited number of times (ADR-0127).
+/// Returns how many messages were left.
+pub async fn tell_new_versions(db: &Db, cat: Option<Catalog<'_>>) -> Result<usize, Error> {
+    let apps: Vec<Held> = sqlx::query_as(
+        "SELECT i.user_id, coalesce(u.locale, 'en') AS locale, i.app_id, p.version, p.signer,
+                u.id IN (SELECT id FROM users_who_can('apps'))
+                OR (s.apps_members_install AND s.apps_member_limit > (
+                    SELECT count(DISTINCT b.app_id) FROM app_packages b JOIN users m ON m.id = b.added_by
+                    JOIN roles r ON r.id = m.role_id
+                    WHERE b.owner IS NULL AND b.source = 'registry' AND m.tenant_id = u.tenant_id
+                      AND NOT ('apps' = ANY (r.capabilities)))) AS may_bring
+         FROM app_installs i
+         JOIN app_packages p ON p.checksum = i.checksum
+         JOIN users u ON u.id = i.user_id
+         CROSS JOIN instance_settings s
+         WHERE i.enabled AND NOT i.pinned AND p.owner IS NULL AND u.disabled_at IS NULL",
+    )
+    .fetch_all(db.system())
+    .await
+    .map_err(db_err)?;
+    let skills: Vec<Held> = sqlx::query_as(
+        "SELECT k.user_id, coalesce(u.locale, 'en') AS locale, k.origin ->> 'app_id' AS app_id,
+                k.origin ->> 'version' AS version, k.origin ->> 'signer' AS signer, true AS may_bring
+         FROM skills k JOIN users u ON u.id = k.user_id
+         WHERE k.source = 'catalog' AND k.status <> 'disabled' AND u.disabled_at IS NULL
+           AND k.origin ->> 'app_id' IS NOT NULL AND k.origin ->> 'version' IS NOT NULL",
+    )
+    .fetch_all(db.system())
+    .await
+    .map_err(db_err)?;
+    if apps.is_empty() && skills.is_empty() {
+        return Ok(0);
+    }
+    let mut told = 0;
+    let here = on_instance(db).await?;
+    let mut there: [Vec<remote::RemoteApp>; 2] = [Vec::new(), Vec::new()];
+    if let Some(cat) = cat
+        && tries::may(db.system(), NEWS_TRIES).await?
+    {
+        let ids = |list: &[Held]| -> Vec<String> {
+            let set: std::collections::BTreeSet<&String> =
+                list.iter().filter(|h| h.may_bring).map(|h| &h.app_id).collect();
+            set.into_iter().cloned().collect()
+        };
+        let asked = async {
+            Ok::<_, RemoteError>([
+                cat.newest(manifest::Kind::App, &ids(&apps)).await?,
+                cat.newest(manifest::Kind::Skill, &ids(&skills)).await?,
+            ])
+        };
+        match asked.await {
+            Ok(found) => {
+                there = found;
+                tries::worked(db.system(), NEWS_TRIES).await?;
+            }
+            Err(e) => {
+                tries::failed(db.system(), NEWS_TRIES, &e.to_string(), tries::PATIENT).await?;
+            }
+        }
+    }
+    let [new_apps, new_skills] = &there;
+    for (held, found, subject) in [(&apps, new_apps, "app"), (&skills, new_skills, "catalog_skill")] {
+        for h in held {
+            let catalog = found
+                .iter()
+                .filter(|a| h.may_bring && remote::compatible(a.latest.bragnan.as_deref()))
+                .filter(|a| a.id == h.app_id || a.replaces.as_ref() == Some(&h.app_id))
+                .map(|a| Newer {
+                    app_id: &a.id,
+                    version: &a.latest.version,
+                    name: &a.name,
+                });
+            let local = here
+                .iter()
+                .filter(|p| p.app_id == h.app_id || (p.replaces(h) && p.signer == h.signer))
+                .filter(|_| subject == "app")
+                .map(|p| Newer {
+                    app_id: &p.app_id,
+                    version: &p.version,
+                    name: &p.name.0,
+                });
+            // Under another name, any version is a new one: it is what the app is called from now on.
+            let best = catalog
+                .chain(local)
+                .filter(|n| n.app_id != h.app_id || semver_of(n.version) > semver_of(&h.version))
+                .max_by_key(|n| (n.app_id != h.app_id, semver_of(n.version)));
+            if let Some(n) = best {
+                told += usize::from(tell(db, h, &n, subject).await?);
+            }
+        }
+    }
+    Ok(told)
+}
+
+/// A version somebody does not have yet.
+struct Newer<'a> {
+    app_id: &'a str,
+    version: &'a str,
+    name: &'a manifest::Localized,
+}
+
+/// The newest version of each app of the instance that may be installed.
+#[derive(sqlx::FromRow)]
+struct Here {
+    app_id: String,
+    version: String,
+    signer: Option<String>,
+    name: sqlx::types::Json<manifest::Localized>,
+    bragnan: Option<String>,
+    replaces: Option<String>,
+}
+
+impl Here {
+    fn replaces(&self, h: &Held) -> bool {
+        self.signer.is_some() && self.replaces.as_ref() == Some(&h.app_id)
+    }
+}
+
+async fn on_instance(db: &Db) -> Result<Vec<Here>, Error> {
+    let all: Vec<Here> = sqlx::query_as(
+        "SELECT app_id, version, signer, manifest -> 'name' AS name, manifest ->> 'bragnan' AS bragnan,
+                manifest ->> 'replaces' AS replaces
+         FROM app_packages WHERE owner IS NULL AND app_block_reason(checksum) IS NULL",
+    )
+    .fetch_all(db.system())
+    .await
+    .map_err(db_err)?;
+    Ok(all
+        .into_iter()
+        .filter(|p| remote::compatible(p.bragnan.as_deref()))
+        .collect())
+}
+
+fn semver_of(v: &str) -> semver::Version {
+    semver::Version::parse(v).unwrap_or_else(|_| semver::Version::new(0, 0, 0))
+}
+
+async fn tell(db: &Db, h: &Held, n: &Newer<'_>, subject: &str) -> Result<bool, Error> {
+    let t = text::texts(&h.locale);
+    let name = manifest::localized(n.name, &h.locale);
+    notify_system(
+        db.system(),
+        New {
+            user_id: h.user_id,
+            kind: "apps.new_version",
+            title: text::fill(t.new_version_title, &[("app", name), ("version", n.version)]),
+            body: Some(t.new_version_body.to_owned()),
+            subject: json!({"kind": subject, "id": h.app_id}),
+            priority: Priority::Low,
+            group_key: Some("apps.new_version".into()),
+            dedup_key: Some(format!(
+                "apps.new_version:{}:{}:{}",
+                n.app_id, n.version, h.user_id
+            )),
+        },
+    )
+    .await
+    .map(|id| id.is_some())
 }
 
 /// Whose publication it is and what was sent, to tell them.

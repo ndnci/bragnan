@@ -26,11 +26,13 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, type ComponentType } from "react";
 import { confirmAction } from "./Confirm";
 import { ApprovalCard, type Asked } from "./run/ApprovalCard";
+import { ProposalCard } from "./run/Proposal";
 import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
 import { FormActions, FormModal, useFormOpen } from "./FormModal";
 import { HabitProposals } from "./HabitProposals";
 import { ListSkeleton, useNotify } from "./panels/ui";
 import {
+  useAskedProposals,
   useCreateReminder,
   useDeleteNotification,
   useDeleteReminder,
@@ -58,6 +60,7 @@ import {
 } from "@/lib/subjects";
 import { useRelativeTime } from "@/lib/time";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
+import { DateTimeField } from "./DateField";
 import { Select } from "./Select";
 
 const THEME_ICONS: Record<Theme, ComponentType<{ size?: number; stroke?: number }>> = {
@@ -102,7 +105,8 @@ export function Inbox() {
   const setSubject = useUi((s) => s.openInboxSubject);
   const formOpen = useFormOpen();
   const count = useInboxCount();
-  const unread = (count.data?.unread ?? 0) + (count.data?.pending_approvals ?? 0);
+  const unread =
+    (count.data?.unread ?? 0) + (count.data?.pending_approvals ?? 0) + (count.data?.pending_proposals ?? 0);
   const label = unread > 0 ? t("labelCount", { count: unread }) : t("label");
 
   return (
@@ -194,6 +198,7 @@ function SubjectList({ enabled, onOpen }: { enabled: boolean; onOpen: (id: strin
       </div>
       <div className="flex max-h-[460px] flex-col gap-2 overflow-y-auto p-3">
         {(count.data?.pending_approvals ?? 0) > 0 && <Approvals enabled={enabled} />}
+        {(count.data?.pending_proposals ?? 0) > 0 && <Proposals enabled={enabled} />}
         <HabitProposals enabled={enabled} />
         {!subjects.data ? (
           <ListSkeleton />
@@ -540,12 +545,13 @@ function NewReminderForm({ onDone }: { onDone: () => void }) {
         error={errs.text}
         onChange={(e) => setText(e.currentTarget.value)}
       />
-      <TextInput
-        type="datetime-local"
+      <DateTimeField
         label={t("at")}
-        value={at}
+        date={at.slice(0, 10)}
+        time={at.slice(11, 16)}
+        near
         error={errs.at ?? errs.timezone}
-        onChange={(e) => setAt(e.currentTarget.value)}
+        onChange={(date, time) => setAt(`${date}T${time}`)}
       />
       <Select
         label={t("repeat")}
@@ -592,6 +598,22 @@ function Approvals({ enabled }: { enabled: boolean }) {
       {[...batches].map(([id, asked]) => (
         <li key={id} className="rounded-xl border border-accent/40 bg-bg px-3 py-2">
           <ApprovalCard asked={asked} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Settings people asked for, for who may decide (ADR-0140). */
+function Proposals({ enabled }: { enabled: boolean }) {
+  const t = useTranslations("inbox");
+  const { data } = useAskedProposals(enabled);
+  if (!data?.length) return null;
+  return (
+    <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("proposalsTitle")}>
+      {data.map((p) => (
+        <li key={p.id}>
+          <ProposalCard proposal={p} />
         </li>
       ))}
     </ul>

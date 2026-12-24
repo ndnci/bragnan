@@ -34,6 +34,7 @@ fn program() -> RunRequest {
         timeout_secs: Some(5),
         network: false,
         allow: None,
+        out: None,
     }
 }
 

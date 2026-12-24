@@ -1,9 +1,10 @@
 /** What comes up from the bottom of the screen: a title, a way out, and its content. */
 import { useEffect, useRef, type ReactNode } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "./kit";
 import { useTheme } from "./theme";
+import { Text } from "@/ui/Text";
 
 export function Sheet({
   open,

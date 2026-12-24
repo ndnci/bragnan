@@ -56,12 +56,14 @@ error rather than a silent no-op. Localized texts are objects keyed by language 
 | `icon`         | no              | SVG or PNG in the package.                                                               |
 | `cover`        | no              | A wide picture (PNG, JPEG or WebP, about 3:1) shown at the top of the app's page.        |
 | `changelog`    | no              | A Markdown file with `## [1.2.0] - 2027-02-01` sections; each version shows its own.     |
+| `replaces`     | no              | The identifier the app had before ([below](#change-the-identifier)).                     |
 | `permissions`  | no              | What the app may reach (below). Everything is off by default.                            |
 | `limits`       | no              | Per-call resources (below).                                                              |
 | `module`       | with tools      | The WebAssembly module, or:                                                              |
 | `script`       | with tools      | A JavaScript file instead of a module, at most 1 MB. See [JavaScript](javascript.md).    |
 | `tools`        | no              | Up to 32 tools (below).                                                                  |
 | `ui`           | no              | `entry`: an HTML page shown in a sandboxed frame. See [Interfaces](interfaces.md).        |
+| `page`         | no              | `entry`: a Markdown page with views, instead of `ui`. See [A page without code](#a-page-without-code). |
 | `migrations`   | no              | SQL files run once each, in order, against the app's database. Needs `storage`.         |
 | `screenshots`  | to publish      | Images of the app at work, ten at most.                                                  |
 
@@ -91,6 +93,33 @@ Schema 2 adds what the Apps screen and the catalog show ([ADR-0065](../architect
 People review these as a list (`network:api.example.org`, `storage:10`, `secret:token`,
 `notifications`, plus `tool:<name>:write` and `tool:<name>:external` for tools that change things).
 An update that adds any entry needs their approval again; lowering storage does not.
+
+## A page without code
+
+`"page"` makes an app of an answer ([ADR-0139](../architecture/adr/0139-apps-made-from-answers.md)): a Markdown file with
+the views of the assistant's answers, sliders, quantities and buttons included. Nothing runs. People get one with **Make an app of
+this** on an answer; it needs schema 2, and goes with neither `ui` nor a skill.
+
+```json
+"page": {
+  "entry": "page.md",
+  "connections": [
+    {
+      "name": "shop",
+      "title": { "en": "Shop" },
+      "setup": { "base_url": "https://api.shop.example/v1", "auth": { "as": "bearer" } },
+      "reads": ["GET /orders"],
+      "sends": ["POST /orders/{id}/sent"]
+    }
+  ]
+}
+```
+
+- `connections` says which APIs the page needs, by the name its views use. `setup` is a service of Bragnan's list, or an
+  address and the way to sign in, **never a key**: each person chooses one of their own connections after the installation.
+- `reads` and `sends` are written by the build, from the views. A package whose lists do not match its page is refused.
+- They are permissions: `api_read:shop:GET /orders`, `api_send:shop:POST /orders/{id}/sent`.
+- A draft is not published with something personal in its page unless its author says so.
 
 ## Tools
 
@@ -124,3 +153,21 @@ every file) and, when signed, `META/signature.json` (an Ed25519 signature of the
 50 MB compressed, 100 MB unpacked, 20 MB and 500 files at most. Allowed files: `json`, `wasm`,
 `html`, `js`, `mjs`, `css`, `svg`, `png`, `jpg`, `jpeg`, `webp`, `sql`, `md`, `txt`, `woff2`,
 `LICENSE` and `NOTICE`. `bragnan app package` builds it; never assemble one by hand.
+
+## Change the identifier
+
+An identifier is meant to stay. When it has to change (a new domain, for instance), publish the
+following version under the new one and name the old one:
+
+```json
+{ "id": "com.example.weather", "replaces": "org.example.weather", "version": "1.4.0" }
+```
+
+Who has the app under its former identifier is offered this version as an update, with its new
+permissions to accept as for any update. Their data, their secrets and their settings follow, and the
+former name leaves the list. Three rules:
+
+- both packages are signed with the same publisher key: nobody takes over the app of somebody else;
+- the last part of the identifier stays the same (`weather`), because the tools carry it: permissions
+  and automations go on working;
+- there is no way back to the former identifier once updated.

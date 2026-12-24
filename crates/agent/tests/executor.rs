@@ -10,6 +10,7 @@ use bragnan_agent::providers::{self, NewProvider, ProviderUpdate};
 use bragnan_agent::runs::{self, RunJob};
 use bragnan_agent::tools::Registry;
 use bragnan_agent::{events, steps};
+use bragnan_core::blocks::{Blocked, Kind};
 use bragnan_core::config::Mode;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_tasks::{Actor, Fields, NewTask};
@@ -1780,6 +1781,99 @@ async fn a_call_can_be_riskier_than_its_tool_and_is_then_asked_every_time() {
         .unwrap();
     run_with(&db, &tools, &job).await;
     assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+}
+
+/// A tool that finds everything taken: it says so while it waits, then gives up.
+struct Full(ToolDef);
+
+impl Tool for Full {
+    fn def(&self) -> &ToolDef {
+        &self.0
+    }
+
+    fn call(&self, _: ToolCtx, _: serde_json::Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async {
+            Err(ToolError::Full(
+                "Two programs run already.".into(),
+                Blocked::new(Kind::SandboxPrograms).at(2, 2),
+            ))
+        })
+    }
+}
+
+/// What is full is given to the screen as facts, and to the model with what can be done (ADR-0142).
+#[tokio::test]
+async fn a_step_held_by_a_limit_says_which_one() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let mut tools = Registry::builtin();
+    tools
+        .register(Arc::new(Full(
+            probe("full", Effect::Read, Risk::Low, false).def().clone(),
+        )))
+        .unwrap();
+    let job = run_job(&db, ada, "[[tool:full {}]]").await;
+    run_with(&db, &tools, &job).await;
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let events = events::list_after(&mut tx, job.run_id, 0, 100).await.unwrap();
+    let held = events
+        .iter()
+        .find(|e| e.payload["blocked"].is_object())
+        .expect("the step says what held it");
+    assert_eq!(
+        held.payload["blocked"],
+        serde_json::json!({"kind": "sandbox_programs", "used": 2, "limit": 2})
+    );
+}
+
+/// A request that nobody takes says why, and only once it has waited (ADR-0142).
+#[tokio::test]
+async fn a_request_that_waits_says_what_for() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let job = run_job(&db, ada, "What is on my agenda?").await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(runs::waits(&db, ada, &run).await.unwrap(), None, "it just came");
+
+    sqlx::query("UPDATE runs SET created_at = now() - interval '10 seconds' WHERE id = $1")
+        .bind(run.id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    let run = run_state(&db, ada, job.run_id).await;
+    let why = async || runs::waits(&db, ada, &run).await.unwrap();
+    assert_eq!(why().await, Some(Blocked::new(Kind::ServiceUnreachable)));
+
+    sqlx::query("INSERT INTO worker_heartbeats (worker_id, queues, version) VALUES ('w', '{agent}', '0')")
+        .execute(db.system())
+        .await
+        .unwrap();
+    assert_eq!(why().await, None, "a worker is there, and has room");
+
+    sqlx::query("INSERT INTO host_strain (cause, load, cores, memory_free) VALUES ('load', 9, 2, 0.5)")
+        .execute(db.system())
+        .await
+        .unwrap();
+    assert_eq!(why().await, Some(Blocked::new(Kind::ServerStrained)));
+
+    // Other requests of the same person hold every place that is theirs.
+    for _ in 0..bragnan_agent::RUN_PLACES_PER_PERSON {
+        run_job(&db, ada, "Another one").await;
+    }
+    sqlx::query(
+        "UPDATE jobs SET status = 'running', locked_by = 'w', lease_expires_at = now() + interval '5 minutes'
+         WHERE kind = 'agent.run' AND payload->>'run_id' <> $1",
+    )
+    .bind(run.id.to_string())
+    .execute(db.system())
+    .await
+    .unwrap();
+    let places = u32::try_from(bragnan_agent::RUN_PLACES_PER_PERSON).unwrap();
+    assert_eq!(
+        why().await,
+        Some(Blocked::new(Kind::RequestsAtOnce).at(places, places))
+    );
 }
 
 /// A critical tool whose calls a standing rule of the person may cover (ADR-0054).

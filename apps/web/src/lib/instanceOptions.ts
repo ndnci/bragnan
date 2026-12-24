@@ -56,6 +56,8 @@ export const OPTION_CARDS = {
   updates: ["update_channel", "auto_updates"],
   installCount: ["install_count"],
   backups: ["backups"],
+  // Shown by SandboxLimits, with what the server recommends.
+  sandbox: ["sandbox_programs", "sandbox_workshops", "sandbox_builds"],
   models: [
     "model_retries",
     "model_failover",
@@ -197,12 +199,12 @@ export const fromLines = (text: string) =>
 export type Draft = Record<string, string>;
 
 /** What a form starts with; a secret is never sent back, so it starts empty. */
-export function draftOf(setting: InstanceSetting): Draft {
+export function draftOf(setting: InstanceSetting, proposed: Record<string, string> = {}): Draft {
   return Object.fromEntries(
-    setting.fields.map((f) => [
-      f.name,
-      f.kind === "secret" ? "" : f.kind === "list" ? asLines(f.value) : (f.value ?? ""),
-    ]),
+    setting.fields.map((f) => {
+      const value = proposed[f.name] ?? f.value;
+      return [f.name, f.kind === "secret" ? "" : f.kind === "list" ? asLines(value) : (value ?? "")];
+    }),
   );
 }
 

@@ -45,6 +45,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/topic The trip` | talk about this topic |
 | `/attach report.pdf` | send a file with the next message |
 | `/model <name>` | choose the model of the next messages |
+| `/start` | you do not know where to begin: your assistant gets to know you in a few questions |
 | `/deep` | make the next message a deep research |
 | `/stop` | stop the last request |
 | `/open files` | open a screen of the app |
@@ -79,7 +80,7 @@ script nobody can answer: the approval waits, and `bragnan inbox --answer` asks 
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
 | `bragnan requests helpers` | the helpers of a request and what each does; `--stop 3` stops the third alone |
 | `bragnan private` | your private conversations that are still there; `--delete <id>`, `--delete-all` |
-| `bragnan inbox` | what waits for your answer, and what you did not read; `--answer` answers it |
+| `bragnan inbox` | what waits for your answer, settings people asked for, and what you did not read; `--answer` answers them |
 | `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |
 | `bragnan topics` | your topics |
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |

@@ -26,7 +26,11 @@ export function useSizes() {
     n >= 2 ** 30
       ? gb(n / 2 ** 20)
       : format.number(n / 2 ** 20, { style: "unit", unit: "megabyte", maximumFractionDigits: 0 });
-  return { gb, bytes };
+  /** What follows a number of megabytes someone types: " MB", " Mo"… */
+  const mbSuffix = format
+    .number(1, { style: "unit", unit: "megabyte", maximumFractionDigits: 0 })
+    .replace(/^\p{N}+/u, "");
+  return { gb, bytes, mbSuffix };
 }
 
 /** A reason in words, with its figures; one this version does not know is left out. */

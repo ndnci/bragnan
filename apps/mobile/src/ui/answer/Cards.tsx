@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-import { Image, Linking, Pressable, Share, StyleSheet, Text, View } from "react-native";
+import { Image, Linking, Pressable, Share, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { chartColorOf } from "@bragnan/client/chart";
 import { valueOf } from "@bragnan/client/formula";
@@ -9,6 +9,7 @@ import {
   quantityAfter,
   quantityLimits,
   siteOf,
+  type ApiCall,
   type Card as CardData,
   type CardAction,
   type CardsView,
@@ -21,7 +22,9 @@ import { useSource, webPicture } from "../pictures";
 import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { FactList } from "./figures";
+import { Came, useSend } from "./live";
 import { Act, Frame, Line, Prose, Small, Tag } from "./parts";
+import { Text } from "@/ui/Text";
 
 const open = (url: string) => void Linking.openURL(url).catch(() => undefined);
 
@@ -46,6 +49,7 @@ export function Cards(view: CardsView) {
       {items.map((item, i) => (
         <Card
           key={i}
+          at={i}
           item={item}
           picture={pictures}
           beside={(layout ?? (counted ? "list" : "grid")) === "list"}
@@ -72,8 +76,19 @@ export function Cards(view: CardsView) {
   );
 }
 
-function Card({ item, picture, beside }: { item: CardData; picture: boolean; beside: boolean }) {
+function Card({
+  at,
+  item,
+  picture,
+  beside,
+}: {
+  at: number;
+  item: CardData;
+  picture: boolean;
+  beside: boolean;
+}) {
   const t = useTranslations("views");
+  const api = useSend();
   const theme = useTheme();
   return (
     <View style={[styles.card, { borderColor: theme.line }]}>
@@ -102,10 +117,18 @@ function Card({ item, picture, beside }: { item: CardData; picture: boolean; bes
       {item.actions && (
         <View style={styles.wrap}>
           {item.actions.map((action, i) => (
-            <Action key={i} action={action} />
+            <Action
+              key={i}
+              action={action}
+              // The demo has nobody to send to.
+              off={api.off}
+              busy={api.sending}
+              onSend={(call) => void api.send({ label: action.label, api: call.api, item: at, action: i })}
+            />
           ))}
         </View>
       )}
+      <Came outcome={api.outcome} />
     </View>
   );
 }
@@ -142,9 +165,31 @@ function Thumbnail({ item, small }: { item: CardData; small: boolean }) {
   );
 }
 
-function Action({ action }: { action: CardAction }) {
+function Action({
+  action,
+  off,
+  busy,
+  onSend,
+}: {
+  action: CardAction;
+  off: boolean;
+  busy: boolean;
+  onSend: (call: ApiCall) => void;
+}) {
   const { ask, asking } = useAnswer();
   const { session, demo } = useApp();
+  const { call } = action;
+  if (call)
+    return (
+      <Button
+        kind="plain"
+        small
+        label={action.label}
+        busy={busy}
+        disabled={off}
+        onPress={() => onSend(call)}
+      />
+    );
   // The demo has no Files to open.
   if (demo && !action.say && !action.url) return null;
   const press = () => {

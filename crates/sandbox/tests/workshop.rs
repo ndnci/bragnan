@@ -17,6 +17,7 @@ use uuid::Uuid;
 const OFFLINE: OpenRequest = OpenRequest {
     reach: Reach::Nothing,
     allow: None,
+    out: None,
     kits: Vec::new(),
 };
 
@@ -90,6 +91,7 @@ async fn a_workshop_keeps_its_home_and_nothing_else() {
     let registries = OpenRequest {
         reach: Reach::Registries,
         allow: None,
+        out: None,
         kits: Vec::new(),
     };
     let ps = json!({ "command": "tool; ps -eo comm | grep -c sleep" });
@@ -288,6 +290,7 @@ async fn kits_are_read_only_and_series_run_side_by_side() {
     let with = OpenRequest {
         reach: Reach::Nothing,
         allow: None,
+        out: None,
         kits: vec![folder.clone()],
     };
     let command =

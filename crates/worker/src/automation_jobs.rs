@@ -8,9 +8,12 @@ use bragnan_automations::engine::{self, RunStarter, ScriptFuture, StartFuture};
 use bragnan_automations::script;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope};
+use bragnan_net::way_out::Written;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
 use bragnan_sandbox::RunRequest;
 use bragnan_sandbox::client::SandboxClient;
+use bragnan_vault::Envelope;
+use bragnan_ways_out::{Tunnels, Use};
 use uuid::Uuid;
 
 pub const TICK_KIND: &str = "automations.tick";
@@ -22,6 +25,26 @@ pub struct AgentStarter {
     pub sandbox: Option<SandboxClient>,
     /// The sandbox features until an administrator chooses (ADR-0045).
     pub initial: Features,
+    pub envelope: Envelope,
+    /// The service that keeps the tunnels of the ways out open, when there is one.
+    pub tunnels: Option<Tunnels>,
+}
+
+impl AgentStarter {
+    /// The way out of the programs of the owner (ADR-0137). One that does not open now is tried later with
+    /// the program: nothing goes directly in its place.
+    async fn way_out(&self, scope: Scope) -> Result<Option<Written>, Error> {
+        let mut tx = self.db.scoped(scope).await?;
+        let picked = bragnan_ways_out::pick(&mut tx, &self.envelope, Use::Code).await?;
+        drop(tx);
+        match picked {
+            Some(p) if !p.only_when_refused => match p.open(self.tunnels.as_ref()).await {
+                Ok(out) => Ok(Some(Written::from(&out))),
+                Err(_) => Err(Error::new(ErrorKind::Unavailable, "The way out does not open.")),
+            },
+            _ => Ok(None),
+        }
+    }
 }
 
 fn refused(code: &str) -> Error {
@@ -52,7 +75,7 @@ impl RunStarter for AgentStarter {
 
     /// The program reaches only its approved sites that the instance allows as well, and none
     /// when the instance gives the sandbox no internet access.
-    fn run_script<'a>(&'a self, mut req: RunRequest) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, scope: Scope, mut req: RunRequest) -> ScriptFuture<'a> {
         Box::pin(async move {
             let Some(sandbox) = &self.sandbox else {
                 return Err(refused("missing"));
@@ -71,6 +94,9 @@ impl RunStarter for AgentStarter {
                 req.network = !sites.is_empty();
                 req.allow = (!sites.is_empty()).then_some(sites);
             }
+            if req.network {
+                req.out = self.way_out(scope).await?;
+            }
             sandbox.run(&req).await
         })
     }
@@ -79,6 +105,8 @@ impl RunStarter for AgentStarter {
 pub struct Tick {
     pub sandbox: Option<SandboxClient>,
     pub initial: Features,
+    pub envelope: Envelope,
+    pub tunnels: Option<Tunnels>,
 }
 
 impl Handler for Tick {
@@ -88,12 +116,15 @@ impl Handler for Tick {
 
     fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
         let (sandbox, initial) = (self.sandbox.clone(), self.initial);
+        let (envelope, tunnels) = (self.envelope.clone(), self.tunnels.clone());
         Box::pin(async move {
             let db = ctx.db().clone();
             let starter = AgentStarter {
                 db: db.clone(),
                 sandbox,
                 initial,
+                envelope,
+                tunnels,
             };
             let s = engine::tick(&db, &starter)
                 .await

@@ -7,6 +7,7 @@ import {
   IconBrain,
   IconChecklist,
   IconCircleCheck,
+  IconDeviceFloppy,
   IconFiles,
   IconListCheck,
   IconMessages,
@@ -21,6 +22,7 @@ import type { AgentImport } from "@/lib/api";
 import { progressOf } from "@/lib/importCards";
 
 const STEP_ICONS: Record<string, Icon> = {
+  backup: IconDeviceFloppy,
   memory: IconBrain,
   skills: IconSchool,
   secrets: IconVault,
@@ -71,7 +73,6 @@ export function ImportProgress({
           orientation="vertical"
           size="sm"
           iconSize={34}
-          color={failed ? "red" : undefined}
           allowNextStepsSelect={false}
           classNames={{ step: "cursor-default" }}
         >
@@ -117,6 +118,7 @@ function StepLine({ step }: { step: Step }) {
   const format = useFormatter();
   if (step.state === "failed") return t("stoppedHere");
   if (step.id === "check") return t("checkHint");
+  if (step.id === "backup") return t("backupHint");
   if (step.total === 0) return step.state === "waiting" ? null : t("nothing");
   return t("of", {
     done: format.number(step.state === "done" ? Math.max(step.done, step.total) : step.done),

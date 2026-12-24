@@ -129,6 +129,14 @@ notification channels, quiet hours, daily digest, browser recording). The answer
 Permissions, sign-in, keys and spending limits are never changed from the chat: Bragnan tells you
 where they are. ([ADR-0040](../architecture/adr/0040-settings-from-the-chat.md))
 
+**When a setting is in its way, it proposes it.** A file is too large, no search service is set up, the voice is not
+installed: a card under the answer shows the setting, the value now, the new one and why. **Accept** does it with the
+checks of its screen: your password for what is sensitive, and the form already filled in when a key is needed, which you
+type yourself. Nothing changes before that. If your role does not cover it, **Ask an administrator** sends them the same
+card: it waits in their inbox, and you are told of the answer, with a button to go on with your request. In a terminal, the
+card follows the answer, and `bragnan inbox --answer` shows what people asked you.
+([ADR-0140](../architecture/adr/0140-the-assistant-proposes-settings.md))
+
 ## Showing the way
 
 Ask "where do I add a model?" or "I can't find my tasks": Bragnan opens the right screen, darkens
@@ -145,11 +153,14 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 ([ADR-0011](../architecture/adr/0011-memory-contexts-and-retrieval.md),
 [evaluation](../operations/evaluation.md))
 
-Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **My Bragnan → Import** brings their
+Coming from OpenClaw, Hermes Agent, Claude, ChatGPT, Gemini, OpenBot or another assistant? **My Bragnan → Import** brings their
 instructions, memory, skills, conversations and the keys you choose, after a preview, then reads
 what you choose to learn from it like it learns from you. It can also fetch the folder itself from
 the server the other assistant runs on, over SSH, with a key made for that import only.
 ([Moving from another assistant](import-from-another-assistant.md))
+
+Everything you have is backed up just before an import, and whenever you ask: **My Bragnan → Backups** goes back
+to any of those moments, and an import can be undone alone. ([Your backups](backups.md))
 
 ## Images, videos and sounds
 
@@ -195,8 +206,14 @@ clicks; anyone installs it on their own accounts and organizations. ([GitHub](gi
 
 ## Tasks and automations
 
-The agent writes tasks with due dates and reminders, and you can too. Ask for something that
-repeats or needs watching ("tell me as soon as a PS5 can be bought", "apply to new Rust job
+The agent writes tasks with due dates and reminders, and you can too. A task can come back: choose how
+often under **Repeats** (every day, Monday to Friday, every week, every two weeks, every month, every
+year), or say it ("remind me to water the plants every Monday, as a task"). Once it is done, the next one is
+added with the same subtasks, labels, links and reminders, on the first date after today; reopen it by
+mistake and the next one goes away, as long as you did not touch it. **Leave it to Bragnan** marks a task
+for your assistant: it does not start by itself, **Ask it now** prepares the request.
+
+Ask for something that repeats or needs watching ("tell me as soon as a PS5 can be bought", "apply to new Rust job
 offers in Lyon, 10 a day at most"), or press **New automation** for ideas to fill in: Bragnan
 writes a small program that checks by itself, without a model, and wakes the assistant only
 when something needs judgement. You approve each version of the program once, with the sites it

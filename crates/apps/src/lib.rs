@@ -2,14 +2,17 @@
 //! WebAssembly sandbox with only the capabilities their manifest declares and the user accepted.
 //! See ADR-0018.
 
+pub mod answer_picture;
 pub mod catalog;
 pub mod drafts;
 #[cfg(feature = "fake-registry")]
 pub mod fake_registry;
+pub mod from_answer;
 pub mod limits;
 pub mod manifest;
 pub mod market;
 pub mod package;
+pub mod page;
 pub mod publish;
 pub mod python;
 pub mod registry;

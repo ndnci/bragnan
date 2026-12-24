@@ -285,6 +285,10 @@ pub fn read(bytes: &[u8]) -> Result<Package, AppError> {
         }
     }
     check_kind(&manifest, &raw)?;
+    crate::page::check_package(&manifest, |path| {
+        let text = raw.get(path).and_then(|b| std::str::from_utf8(b).ok());
+        text.map(str::to_owned)
+    })?;
     Ok(Package {
         manifest,
         checksum: sha256_hex(&index_bytes),
@@ -449,6 +453,10 @@ fn collect(root: &Path, dir: &Path, out: &mut BTreeMap<String, Vec<u8>>) -> Resu
             .map_err(|err| bad(err.to_string()))?
             .to_string_lossy()
             .replace('\\', "/");
+        // What the pictures and the tests of a draft are made from is not part of the app.
+        if [crate::drafts::PREVIEW, crate::drafts::TESTS].contains(&rel.as_str()) {
+            continue;
+        }
         if !crate::manifest::valid_path(&rel) || !(allowed_file(&rel) || skill_file(&rel)) {
             return Err(bad(format!(
                 "{rel} cannot be packaged (unsupported file type or name)"

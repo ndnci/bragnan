@@ -7,10 +7,13 @@
 //! from a request ever reaches a command line, except a version that is a semantic version and is
 //! in the signed release list.
 
+pub mod backups;
 pub mod client;
 pub use client::ManagerClient;
 pub mod install;
 pub mod job;
+pub mod memory;
+pub use memory::{Service, ServiceMemory};
 pub mod server;
 pub mod usage;
 pub use usage::Use;
@@ -37,10 +40,12 @@ pub enum Component {
     Search,
     /// signal-cli, the Signal account the assistant speaks as (ADR-0104).
     Signal,
+    /// The WireGuard and Tailscale tunnels of the ways out (ADR-0137).
+    Tunnels,
 }
 
 impl Component {
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::Antivirus,
         Self::Voice,
         Self::Models,
@@ -48,6 +53,7 @@ impl Component {
         Self::Relaynest,
         Self::Search,
         Self::Signal,
+        Self::Tunnels,
     ];
 
     /// Its name for `install.sh`, which is also its Compose service and profile.
@@ -60,6 +66,7 @@ impl Component {
             Self::Relaynest => "relaynest",
             Self::Search => "search",
             Self::Signal => "signal",
+            Self::Tunnels => "tunnels",
         }
     }
 
@@ -83,6 +90,12 @@ pub enum Action {
     },
     /// Backs up the database, the files and, when backups are encrypted, the vault key.
     Backup,
+    /// Puts one of the backups of [`Status::backups`] in place of what is there, which is backed up
+    /// first (ADR-0136).
+    Restore {
+        /// The name of its file, as the list gives it: never a path.
+        file: String,
+    },
     Install {
         component: Component,
     },
@@ -98,6 +111,14 @@ pub enum Action {
     MainDomain {
         domain: String,
     },
+    /// Gives a service another limit of memory, or the one Bragnan gives by itself: `install.sh memory`, which
+    /// writes one variable and recreates that service alone (ADR-0133).
+    Memory {
+        service: Service,
+        /// In MB; `null` for the limit Bragnan gives by itself.
+        #[serde(default)]
+        mb: Option<u32>,
+    },
     /// Stops and starts every service of the install, once what is under way has finished.
     Restart,
     /// Restarts the machine itself. Docker starts Bragnan again with it.
@@ -106,15 +127,18 @@ pub enum Action {
 
 impl Action {
     /// Whether what a request asks for can reach a command line: a version that is a version, a
-    /// domain that is a host name, models deleted only with the part that has them.
+    /// domain that is a host name, a file named as the installer names a backup, models deleted only
+    /// with the part that has them, a limit of memory a service can start with.
     pub fn is_well_formed(&self) -> bool {
         match self {
             Self::Update { version } => semver::Version::parse(version).is_ok(),
             Self::MainDomain { domain } => bragnan_core::hostname::is_normalized(domain),
+            Self::Restore { file } => backups::made_at(file).is_some(),
             Self::Uninstall {
                 component,
                 delete_models,
             } => !delete_models || *component == Component::Models,
+            Self::Memory { service, mb } => mb.is_none_or(|n| service.accepts(n)),
             Self::Backup | Self::Install { .. } | Self::Restart | Self::Reboot => true,
         }
     }
@@ -181,8 +205,10 @@ pub enum Step {
     Finishing,
     BackingUp,
     Downloading,
+    /// The database and the files of a backup take the place of the present ones, kept aside.
+    Restoring,
     Starting,
-    /// The new version did not start: the previous one is coming back.
+    /// The new version, or what was restored, did not start: what was there before is coming back.
     GoingBack,
 }
 
@@ -250,10 +276,16 @@ pub struct Status {
     pub backups_kept_days: u32,
     #[serde(default)]
     pub backups_kept_gb: u32,
+    /// The backups in the install's `backups` folder, newest first. Empty from older managers.
+    #[serde(default)]
+    pub backups: Vec<backups::BackupFile>,
     /// The manager can restart the machine: not where Docker runs without root. Older managers
     /// cannot either.
     #[serde(default)]
     pub can_reboot: bool,
+    /// The memory each service may use. Empty from managers older than this field, which cannot change it.
+    #[serde(default)]
+    pub memory: Vec<ServiceMemory>,
     /// The job that runs, or the last one.
     pub job: Option<Job>,
 }
@@ -278,6 +310,21 @@ mod tests {
             (Action::Reboot, Some(20))
         );
         assert!(Order::read(br#"{"kind":"shell","command":"id"}"#).is_none());
+    }
+
+    #[test]
+    fn a_backup_is_restored_by_the_name_of_its_file_alone() {
+        let read = |file: &str| Action::Restore { file: file.into() }.is_well_formed();
+        assert!(read("bragnan-20270110T031500Z.tar"));
+        for no in [
+            "../.env",
+            "/etc/passwd",
+            "bragnan-20270110T031500Z.tar.sha256",
+            "--yes",
+            "",
+        ] {
+            assert!(!read(no), "{no}");
+        }
     }
 
     #[test]
@@ -325,6 +372,28 @@ mod tests {
         assert!(kept.is_well_formed());
         assert!(read(r#"{"kind":"uninstall","component":"models","delete_models":true}"#).is_well_formed());
         assert!(!read(r#"{"kind":"uninstall","component":"voice","delete_models":true}"#).is_well_formed());
+    }
+
+    #[test]
+    fn the_memory_of_a_known_service_is_a_number_it_can_start_with() {
+        let read = |s: &str| serde_json::from_str::<Action>(s);
+        assert!(
+            read(r#"{"kind":"memory","service":"worker","mb":4096}"#)
+                .unwrap()
+                .is_well_formed()
+        );
+        assert!(
+            read(r#"{"kind":"memory","service":"worker","mb":null}"#)
+                .unwrap()
+                .is_well_formed()
+        );
+        assert!(
+            !read(r#"{"kind":"memory","service":"worker","mb":64}"#)
+                .unwrap()
+                .is_well_formed()
+        );
+        assert!(read(r#"{"kind":"memory","service":"postgres","mb":4096}"#).is_err());
+        assert!(read(r#"{"kind":"memory","service":"worker","mb":"4g --dir /"}"#).is_err());
     }
 
     #[test]

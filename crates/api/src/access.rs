@@ -108,12 +108,21 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/tools/{name}/policy", Nothing),
     (All, "/tool-grants/{id}", Nothing),
     (All, "/feature-requests", Nothing),
+    // Their own; for those of others, the handlers and the database ask what each one is about.
+    (All, "/proposals", Nothing),
     (All, "/subjects/{id}/read", Nothing),
     (All, "/runs/{id}/cancel", Nothing),
     (All, "/runs/{id}/pause", Nothing),
     (All, "/runs/{id}/conclude", Nothing),
     (All, "/runs/{id}/limits", One(C::Ask)),
     (All, "/runs/{id}/seen", Nothing),
+    // What the assistant may read or change through an API is decided there, for what its answers do too.
+    (All, "/runs/{id}/live", Nothing),
+    (All, "/runs/{id}/press", One(C::Write)),
+    (All, "/runs/{id}/app", Nothing),
+    (All, "/apps/{app_id}/live", Nothing),
+    (All, "/apps/{app_id}/press", One(C::Write)),
+    (Write, "/apps/{app_id}/connections/{name}", One(C::Connect)),
     (All, "/runs/board/{card}", Nothing),
     (All, "/private-requests", Nothing),
     // ── Reading, whatever the method ──
@@ -138,6 +147,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (Delete, "/mail/accounts", Nothing),
     (Delete, "/calendar/accounts", Nothing),
     (Delete, "/drives/{id}", Nothing),
+    (Delete, "/ways-out", Nothing),
     (Delete, "/oauth/connections", Nothing),
     (Delete, "/chats", Nothing),
     (Delete, "/apis", Nothing),
@@ -149,6 +159,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/mail/accounts", One(C::Connect)),
     (Write, "/calendar/accounts", One(C::Connect)),
     (Write, "/drives", One(C::Connect)),
+    // Those of the instance ask for more: the handlers check it.
+    (Write, "/ways-out", Any(&[C::Connect, C::Server])),
     (Write, "/oauth", One(C::Connect)),
     (Write, "/chats", One(C::Connect)),
     (Write, "/apis", One(C::Connect)),

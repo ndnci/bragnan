@@ -1,7 +1,8 @@
 //! Settings of the instance from the chat (ADR-0111): `find_settings` lists those the person's role
 //! covers, and `change_instance_setting` changes the ones their screen changes without a password, a key
 //! or a check with another service. It is asked every time, in the person's words, whatever the mode:
-//! only their answer changes the instance. The others are given with the address of their screen.
+//! only their answer changes the instance. The others are proposed on a card ([`super::propose`],
+//! ADR-0140), which anyone may send to the administrators, or given with the address of their screen.
 
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock};
@@ -13,9 +14,10 @@ use bragnan_core::error::Error;
 use bragnan_db::{db_err, sqlx};
 use bragnan_notify::text;
 use bragnan_providers::BoxFuture;
-use bragnan_settings::{Environment, Field, Group, Kind, Source, Stored, UNITS, Unit, Values, texts};
+use bragnan_settings::{Accept, Environment, Field, Group, Kind, Source, Stored, UNITS, Unit, Values, texts};
 use serde_json::{Value, json};
 
+use super::propose::PROPOSE;
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const CHANGE: &str = "change_instance_setting";
@@ -29,6 +31,7 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::SignIn => "signOn",
         Group::Messaging => "chatApps",
         Group::Limits if unit.id == "backups" => "server",
+        Group::Limits if unit.id.starts_with("sandbox_") => "instance",
         Group::Limits => "retention",
         Group::Network if matches!(unit.id, "update_channel" | "auto_updates" | "install_count") => "updates",
         Group::Network => "network",
@@ -40,7 +43,7 @@ fn path(unit: &Unit) -> &'static str {
     app_links::section(section(unit)).unwrap_or("/admin")
 }
 
-fn accepts(field: &Field) -> String {
+pub(crate) fn accepts(field: &Field) -> String {
     match field.kind {
         Kind::Text => "text".into(),
         Kind::Secret => "a key".into(),
@@ -49,24 +52,26 @@ fn accepts(field: &Field) -> String {
         Kind::Number { min, max, zero } => {
             format!("{min} to {max}{}", if zero { ", or 0 for no limit" } else { "" })
         }
+        Kind::Decimal { min, max } => format!("{} to {}", min as f64 / 10.0, max as f64 / 10.0),
         Kind::List => "a list separated by commas".into(),
     }
 }
 
-/// The settings of the instance that `query` names, for the model: those the role covers, with their
-/// values, and how each is changed. Empty when none.
+/// The settings of the instance that `query` names, for the model, and how each is changed: with their
+/// values when the role covers them, and only what they accept otherwise. Empty when none.
 pub async fn describe(
     environment: &Environment,
     ctx: &ToolCtx,
     has: Capabilities,
     query: &str,
 ) -> Result<String, Error> {
-    let mine: Vec<&'static Unit> = UNITS.iter().filter(|u| has.has(u.capability())).collect();
-    if mine.is_empty() {
-        return Ok(String::new());
-    }
-    let found = find(&mine, query);
+    let all: Vec<&'static Unit> = UNITS.iter().collect();
+    let found = find(&all, query);
     if found.is_empty() {
+        let mine: Vec<&&Unit> = all.iter().filter(|u| has.has(u.capability())).collect();
+        if mine.is_empty() {
+            return Ok(String::new());
+        }
         let names: Vec<&str> = mine.iter().map(|u| u.id).collect();
         return Ok(format!(
             "Settings of the whole instance, which this person may change (search for one to see it): {}.",
@@ -77,33 +82,44 @@ pub async fn describe(
     let lines: Vec<String> = found
         .into_iter()
         .map(|unit| {
+            let covered = has.has(unit.capability());
             let fields: Vec<String> = unit
                 .fields
                 .iter()
                 .map(|f| {
                     let now = match f.kind {
+                        _ if !covered => return format!("{} accepts {}", f.name, accepts(f)),
                         Kind::Secret => "never shown".to_owned(),
                         _ => environment
                             .value(unit, f, &stored)
-                            .unwrap_or_else(|| "empty".into()),
+                            .unwrap_or_else(|| "empty (it follows the server or its default)".into()),
                     };
                     format!("{} is {now} (accepts {})", f.name, accepts(f))
                 })
                 .collect();
             let how = if environment.editable(unit).is_err() {
                 "set by whoever runs the server, not changed here".to_owned()
+            } else if unit.accept() == Accept::Never {
+                "changed by an administrator on its screen only".to_owned()
+            } else if !covered {
+                format!("changed by the administrators: {PROPOSE} gives the person a card to ask them")
             } else if unit.from_chat() {
-                format!("changed with {CHANGE}")
+                format!("changed with {CHANGE} when they ask for it, or proposed with {PROPOSE}")
             } else {
-                "changed by the person on its screen only".to_owned()
+                format!("proposed with {PROPOSE} (the person types any key), or changed on its screen")
+            };
+            let screen = if covered {
+                format!(" [Its screen]({}).", path(unit))
+            } else {
+                String::new()
             };
             format!(
-                "- {}: {}. {} {}. It is {how}. [Its screen]({}).",
+                "- {}: {}. {} {}{}. It is {how}.{screen}",
                 unit.id,
                 texts::name("en", unit),
                 texts::about(unit),
                 fields.join("; "),
-                path(unit)
+                texts::example(unit).map_or_else(String::new, |e| format!(", for example `{e}`")),
             )
         })
         .collect();
@@ -187,7 +203,7 @@ fn refused(summary: &'static str, told: String) -> Refusal {
 }
 
 /// What was asked, as the screen would send it.
-fn typed(field: &Field, value: &Value) -> Option<String> {
+pub(crate) fn typed(field: &Field, value: &Value) -> Option<String> {
     match (value, field.kind) {
         (Value::Null, _) => None,
         (Value::Bool(b), Kind::Choice(of)) if of.contains(&"on") => {
@@ -217,17 +233,19 @@ impl ChangeInstanceSetting {
         if !allowed {
             return Err(refused(
                 "Only administrators can change this.",
-                "This applies to everyone, and the person's role does not cover it: tell them to ask an \
-                 administrator."
-                    .into(),
+                format!(
+                    "This applies to everyone, and the person's role does not cover it: {PROPOSE} gives them a \
+                     card to ask their administrators."
+                ),
             ));
         }
         if !unit.from_chat() {
             return Err(refused(
                 "This is changed on its screen only.",
                 format!(
-                    "The person changes this one themselves, on [its screen]({}): give them the link and say \
-                     what to set there. Never ask them for a key or a password.",
+                    "The person changes this one themselves: {PROPOSE} shows them a card with it filled in, or \
+                     give them the link to [its screen]({}) and say what to set there. Never ask them for a \
+                     key or a password.",
                     path(unit)
                 ),
             ));

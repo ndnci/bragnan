@@ -6,7 +6,7 @@
 //! The actions are decided here, not in the interface, so that every client offers the same ones:
 //! `install`, `update`, `enable`, `disable`, `request`, `requested`, `publish`, `in_review`.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use axum::{
     Json,
@@ -75,6 +75,9 @@ pub struct ItemDto {
     pub on_instance: bool,
     /// The version an update would bring.
     pub update: Option<String>,
+    /// The identifier the app has from that version on, when its publisher changed it: once updated, the
+    /// app is there, with its data, its secrets and its settings.
+    pub replaced_by: Option<String>,
     /// One of the caller's drafts, when the app is theirs.
     pub draft_id: Option<Uuid>,
     /// Where the caller's last publication of this app stands: `pending`, `accepted`, `refused`.
@@ -268,11 +271,50 @@ impl Context {
     }
 }
 
+/// The app that took the place of another one, under a new identifier.
+struct Heir {
+    app_id: String,
+    version: String,
+}
+
+/// By former identifier: the apps the instance has, or the catalog when the caller may bring one. Only for
+/// what they installed, which becomes the new one, and never for a version they keep on purpose.
+fn heirs(
+    locals: &BTreeMap<String, Local>,
+    known: &BTreeMap<String, RemoteApp>,
+    c: &Context,
+) -> BTreeMap<String, Heir> {
+    let mut out: BTreeMap<String, Heir> = BTreeMap::new();
+    for (old, l) in locals {
+        let Some(current) = l
+            .current()
+            .filter(|_| l.install.as_ref().is_some_and(|i| !i.pinned))
+        else {
+            continue;
+        };
+        let here = locals.values().filter_map(|n| {
+            n.usable()
+                .filter(|p| p.source != "draft" && current.replaced_by(p))
+                .map(|p| (p.app_id.clone(), p.version.clone()))
+        });
+        let there = known
+            .values()
+            .filter(|a| a.replaces.as_ref() == Some(old) && c.may_bring())
+            .filter(|a| remote::compatible(a.latest.bragnan.as_deref()))
+            .map(|a| (a.id.clone(), a.latest.version.clone()));
+        if let Some((app_id, version)) = here.chain(there).max_by_key(|(_, v)| semver(v)) {
+            out.insert(old.clone(), Heir { app_id, version });
+        }
+    }
+    out
+}
+
 /// The card of an app: from the instance, the catalog, or both.
 fn item(
     app_id: &str,
     local: Option<&Local>,
     remote: Option<&RemoteApp>,
+    heir: Option<&Heir>,
     c: &Context,
     user: Uuid,
     catalog_on: bool,
@@ -338,6 +380,7 @@ fn item(
 
     // An update: a newer version on the instance, or in the catalog when the caller may bring it.
     let update = match (install, current) {
+        (Some(_), Some(_)) if heir.is_some() => heir.map(|h| h.version.clone()),
         (Some(i), Some(cur)) if !i.pinned => {
             let on_instance = local_best
                 .filter(|b| b.manifest.semver() > cur.manifest.semver())
@@ -387,6 +430,7 @@ fn item(
         enabled: install.is_some_and(|i| i.enabled),
         on_instance: local.is_some_and(Local::shared),
         update,
+        replaced_by: heir.map(|h| h.app_id.clone()),
         draft_id: draft.map(|d| d.id),
         publication,
         requested,
@@ -448,14 +492,8 @@ pub async fn list(
             .take(100)
             .collect();
         if !ids.is_empty() {
-            match cat
-                .search(&Search {
-                    ids,
-                    ..Search::default()
-                })
-                .await
-            {
-                Ok(l) => known.extend(l.items.into_iter().map(|a| (a.id.clone(), a))),
+            match cat.newest(manifest::Kind::App, &ids).await {
+                Ok(l) => known.extend(l.into_iter().map(|a| (a.id.clone(), a))),
                 Err(e) => error = Some(e.code().to_owned()),
             }
         }
@@ -475,8 +513,18 @@ pub async fn list(
         }
     }
 
+    let heirs = heirs(&locals, &known, &c);
+    let taken: BTreeSet<&str> = heirs.values().map(|h| h.app_id.as_str()).collect();
+    let former: BTreeSet<&str> = locals
+        .values()
+        .filter_map(Local::usable)
+        .filter(|p| p.source != "draft")
+        .filter_map(|p| p.manifest.replaces.as_deref())
+        .chain(known.values().filter_map(|a| a.replaces.as_deref()))
+        .collect();
+
     let mut items: Vec<ItemDto> = Vec::new();
-    let mut seen = std::collections::BTreeSet::new();
+    let mut seen = BTreeSet::new();
     let catalog_on = cat.is_some();
     // What the instance has (and the caller's drafts) comes first, on the first page only.
     if page == 1 {
@@ -493,7 +541,14 @@ pub async fn list(
                     .as_ref()
                     .and_then(|p| p.items.iter().find(|a| &a.id == id))
             });
-            if let Some(i) = item(id, locals.get(id), remote, &c, scope.user_id, catalog_on)
+            // One card for an app that changed its name: the one the person has, or the new one.
+            let local = locals.get(id);
+            if taken.contains(id.as_str())
+                || (former.contains(id.as_str()) && local.is_none_or(|l| l.install.is_none()))
+            {
+                continue;
+            }
+            if let Some(i) = item(id, local, remote, heirs.get(id), &c, scope.user_id, catalog_on)
                 && matches(&i, &q.q, category)
             {
                 seen.insert(id.clone());
@@ -509,10 +564,10 @@ pub async fn list(
     }
     if let Some(p) = &remote_page {
         for r in &p.items {
-            if seen.contains(&r.id) || locals.contains_key(&r.id) {
+            if seen.contains(&r.id) || locals.contains_key(&r.id) || taken.contains(r.id.as_str()) {
                 continue;
             }
-            if let Some(i) = item(&r.id, None, Some(r), &c, scope.user_id, catalog_on) {
+            if let Some(i) = item(&r.id, None, Some(r), None, &c, scope.user_id, catalog_on) {
                 items.push(i);
             }
         }
@@ -604,14 +659,24 @@ pub async fn page(
     let scope = ctx.scope();
     let c = context(&state, &ctx).await?;
     let mut locals = locals(&state, scope).await?;
+    let asked = async {
+        match catalog_of(&state) {
+            Some(cat) => cat.app(&app_id).await.map(Some),
+            None => Ok(None),
+        }
+    };
+    // Both at once: a catalog that does not answer is waited for once.
+    let (heir, asked) = tokio::join!(heir_of(&state, &c, &locals, &app_id), asked);
+    let heir_local = heir.as_ref().and_then(|h| locals.remove(&h.app_id));
+    let heir_remote = match (catalog_of(&state), &heir) {
+        (Some(cat), Some(h)) if c.may_bring() => cat.app(&h.app_id).await.ok(),
+        _ => None,
+    };
     let local = locals.remove(&app_id);
     // An app the instance has is shown without the catalog; another one only with it.
-    let (remote, failed): (Option<AppPage>, Option<RemoteError>) = match catalog_of(&state) {
-        Some(cat) => match cat.app(&app_id).await {
-            Ok(page) => (Some(page), None),
-            Err(e) => (None, Some(e)),
-        },
-        None => (None, None),
+    let (remote, failed): (Option<AppPage>, Option<RemoteError>) = match asked {
+        Ok(page) => (page, None),
+        Err(e) => (None, Some(e)),
     };
     // Not in the catalog: nothing is wrong with an app of this instance alone, or a draft.
     let catalog_down = failed
@@ -638,11 +703,13 @@ pub async fn page(
                 .and_then(|v| v.bragnan.clone()),
             published_at: String::new(),
         },
+        replaces: None,
     });
     let item = item(
         &app_id,
         local.as_ref(),
         summary.as_ref(),
+        heir.as_ref(),
         &c,
         scope.user_id,
         catalog_of(&state).is_some(),
@@ -662,6 +729,9 @@ pub async fn page(
         license = Some(r.license.clone());
         homepage.clone_from(&r.homepage);
         author_url.clone_from(&r.author.url);
+    }
+    // The versions of an app that changed its name go on under the new one.
+    for r in [&remote, &heir_remote].into_iter().flatten() {
         for v in &r.versions {
             versions.insert(
                 v.version.clone(),
@@ -696,6 +766,10 @@ pub async fn page(
             homepage.clone_from(&m.homepage);
             author_url.clone_from(&m.author.url);
         }
+    }
+    for l in [&local, &heir_local].into_iter().flatten() {
+        let shown = l.shown();
+        let pkg = catalog::package_bytes(&state.db, &shown.checksum).await?;
         for p in &l.versions {
             let changelog = match (&p.manifest.changelog, p.checksum == shown.checksum) {
                 (Some(path), true) => pkg
@@ -733,14 +807,17 @@ pub async fn page(
     // Permissions: what the caller accepted, or what the next install would ask.
     let current = local.as_ref().and_then(Local::current);
     let target_permissions = |version: &str| -> Option<Vec<String>> {
-        local
-            .as_ref()
-            .and_then(|l| l.versions.iter().find(|p| p.version == version))
+        // The new name first: it is what an update brings.
+        [&heir_local, &local]
+            .into_iter()
+            .flatten()
+            .find_map(|l| l.versions.iter().find(|p| p.version == version))
             .map(|p| p.manifest.permission_list())
             .or_else(|| {
-                remote
-                    .as_ref()
-                    .and_then(|r| r.version(version))
+                [&heir_remote, &remote]
+                    .into_iter()
+                    .flatten()
+                    .find_map(|r| r.version(version))
                     .map(|v| v.permissions.clone())
             })
     };
@@ -780,7 +857,7 @@ pub async fn page(
     };
     // Tool titles: the instance's versions, then the catalog's.
     let mut tool_titles: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
-    if let Some(r) = &remote {
+    for r in [&heir_remote, &remote].into_iter().flatten() {
         for v in &r.versions {
             for t in &v.tools {
                 tool_titles
@@ -789,7 +866,7 @@ pub async fn page(
             }
         }
     }
-    if let Some(l) = &local {
+    for l in [&heir_local, &local].into_iter().flatten() {
         for p in &l.versions {
             for t in &p.manifest.tools {
                 tool_titles.insert(t.name.clone(), t.title.clone());
@@ -833,6 +910,33 @@ pub async fn page(
 pub struct InstallBody {
     /// The permission list the person saw and accepted.
     pub accepted_permissions: Vec<String>,
+}
+
+/// The app that takes the place of `app_id`, when the caller has that one. Two apps of the same name in two
+/// lists are one publisher's only when both packages carry the same key: the catalog's page says it before
+/// anything is downloaded, and [`catalog::switch_version`] checks it on the packages.
+async fn heir_of(
+    state: &AppState,
+    c: &Context,
+    locals: &BTreeMap<String, Local>,
+    app_id: &str,
+) -> Option<Heir> {
+    let current = locals.get(app_id)?.current()?;
+    let mut known = BTreeMap::new();
+    if let Some(cat) = catalog_of(state)
+        && c.may_bring()
+        && let Ok(found) = cat.newest(manifest::Kind::App, &[app_id.to_owned()]).await
+    {
+        for a in found {
+            if a.replaces.as_deref() == Some(app_id)
+                && let Ok(page) = cat.app(&a.id).await
+                && page.newest_compatible().map(|v| &v.signer) == current.signer.as_ref()
+            {
+                known.insert(a.id.clone(), a);
+            }
+        }
+    }
+    heirs(locals, &known, c).remove(app_id)
 }
 
 /// The newest usable version on the instance, if any.
@@ -897,16 +1001,21 @@ pub async fn update(
     let scope = ctx.scope();
     let c = context(&state, &ctx).await?;
     let mut all = locals(&state, scope).await?;
+    let heir = heir_of(&state, &c, &all, &app_id).await;
     let local = all.remove(&app_id).ok_or_else(Error::not_found)?;
     let current = local.current().ok_or_else(Error::not_found)?.clone();
-    let mut target = local
-        .usable()
-        .filter(|p| p.manifest.semver() > current.manifest.semver())
+    // The app goes on under another name: its versions are the ones that count from now on.
+    let from = heir.map_or_else(|| app_id.clone(), |h| h.app_id);
+    let renamed = from != app_id;
+    let mut target = if renamed { all.remove(&from) } else { Some(local) }
+        .as_ref()
+        .and_then(Local::usable)
+        .filter(|p| renamed || p.manifest.semver() > current.manifest.semver())
         .cloned();
     // A newer version in the catalog, when the caller may bring it.
     if let Some(cat) = catalog_of(&state)
         && c.may_bring()
-        && let Some(page) = match cat.app(&app_id).await {
+        && let Some(page) = match cat.app(&from).await {
             Ok(page) => Some(page),
             // The instance may hold a newer version itself; without one, say why there is none.
             Err(RemoteError::NotFound) => None,
@@ -914,10 +1023,10 @@ pub async fn update(
             Err(e) => return Err(market::remote_error(e).into()),
         }
         && let Some(v) = page.newest_compatible()
-        && semver(&v.version)
-            > target
-                .as_ref()
-                .map_or(current.manifest.semver(), |t| t.manifest.semver())
+        && target.as_ref().map_or_else(
+            || renamed || semver(&v.version) > current.manifest.semver(),
+            |t| semver(&v.version) > t.manifest.semver(),
+        )
     {
         let runtime = state.app_runtime()?;
         target = Some(
@@ -927,7 +1036,7 @@ pub async fn update(
                 ctx.can(Capability::Apps),
                 &runtime,
                 cat,
-                &app_id,
+                &from,
                 Some(&v.version),
             )
             .await?,
@@ -1109,6 +1218,9 @@ pub struct PublishBody {
     pub notes: String,
     /// Another license than the manifest's (SPDX): the draft takes it before it is sent.
     pub license: Option<String>,
+    /// The review found something personal in it, and the person wants it sent as it is.
+    #[serde(default)]
+    pub keep_personal: bool,
 }
 
 #[utoipa::path(post, operation_id = "publishAppDraft", path = "/api/v1/apps/drafts/{id}/publish", tag = "apps",
@@ -1141,6 +1253,7 @@ pub async fn publish(
         &signer,
         id,
         &body.notes,
+        body.keep_personal,
     )
     .await?;
     Ok((StatusCode::CREATED, Json(publication_dto(p))))

@@ -5,7 +5,7 @@
  * takes its place while it listens.
  */
 import { useState, type ComponentRef, type Ref, type RefObject } from "react";
-import { Alert, Pressable, StyleSheet, TextInput, View, type HostInstance } from "react-native";
+import { Alert, Pressable, StyleSheet, View, type HostInstance } from "react-native";
 import { useTranslations } from "use-intl";
 import {
   addFiles,
@@ -32,6 +32,7 @@ import type { Change, Message } from "./message";
 import { More, type Pane } from "./More";
 import { Recent } from "./Recent";
 import { VoicePill } from "./VoicePill";
+import { TextInput } from "@/ui/Text";
 
 export function Composer({
   ref,

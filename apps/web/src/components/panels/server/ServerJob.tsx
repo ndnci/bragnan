@@ -7,9 +7,12 @@ import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { FormActions, FormModal } from "@/components/FormModal";
 import { useServer, useServerJobLog, useStartServerJob, type ServerAction, type ServerJob } from "@/lib/api";
+import { backupTime } from "@/lib/backups";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useMoment } from "@/lib/time";
 
 const updateSteps = ["verifying", "downloading", "finishing", "backing_up", "starting"] as const;
+const restoreSteps = ["verifying", "finishing", "backing_up", "restoring", "starting"] as const;
 /** What stops Bragnan: its page follows it to the end by itself (ServerState). */
 const restartSteps = ["finishing", "starting"] as const;
 
@@ -17,18 +20,29 @@ const restartSteps = ["finishing", "starting"] as const;
 export function useJobTitle() {
   const t = useTranslations("server.job");
   const tp = useTranslations("server.parts");
+  const moment = useMoment();
+  const tm = useTranslations("server.memory");
   return (a: ServerAction) => {
     switch (a.kind) {
       case "update":
         return t("update", { version: a.version });
       case "backup":
         return t("backup");
+      case "restore":
+        return t("restore", { date: moment(backupTime(a.file)) });
       case "install":
         return t("install", { part: tp(`${a.component}.name`) });
       case "uninstall":
         return t("uninstall", { part: tp(`${a.component}.name`) });
       case "main_domain":
         return t("mainDomain", { domain: a.domain });
+      case "memory":
+        return t("memory", {
+          part:
+            a.service === "api" || a.service === "worker" || a.service === "web"
+              ? tm(`${a.service}.name`)
+              : tp(`${a.service}.name`),
+        });
       case "restart":
         return t("restart");
       case "reboot":
@@ -44,11 +58,14 @@ export function useJobTitle() {
 export function ServerJobModal({
   action,
   onClose,
+  blocked,
   children,
 }: {
   /** The action to confirm; null: closed. */
   action: ServerAction | null;
   onClose: () => void;
+  /** Why it cannot start as it is chosen, when the action has a choice. */
+  blocked?: string | null;
   /** What will happen, shown before it starts. */
   children?: ReactNode;
 }) {
@@ -56,7 +73,7 @@ export function ServerJobModal({
   return (
     <FormModal opened={action !== null} onClose={onClose} title={action ? title(action) : ""} guarded>
       {action && (
-        <JobFlow action={action} onClose={onClose}>
+        <JobFlow action={action} onClose={onClose} blocked={blocked}>
           {children}
         </JobFlow>
       )}
@@ -67,10 +84,12 @@ export function ServerJobModal({
 function JobFlow({
   action,
   onClose,
+  blocked,
   children,
 }: {
   action: ServerAction;
   onClose: () => void;
+  blocked?: string | null;
   children?: ReactNode;
 }) {
   const t = useTranslations("server.job");
@@ -81,7 +100,8 @@ function JobFlow({
   const [started, setStarted] = useState<ServerJob | null>(null);
   const info = server.data;
   // The machine may do more than run Bragnan: its restart asks every time.
-  const always = action.kind === "reboot";
+  // Going back replaces what everyone has.
+  const always = action.kind === "reboot" || action.kind === "restore";
   const asks = Boolean(info?.has_password && (info.needs_password || always));
   const errs = fieldErrors(start.error, tc);
 
@@ -119,8 +139,13 @@ function JobFlow({
       )}
       {start.isError && !errs.password && <Alert color="red">{errorMessage(start.error, tc)}</Alert>}
       <FormActions onCancel={onClose}>
-        <SubmitButton loading={start.isPending} disabled={asks && !password}>
-          {t("start")}
+        <SubmitButton
+          loading={start.isPending}
+          disabled={Boolean(blocked) || (asks && !password)}
+          reason={blocked ?? undefined}
+        >
+          {/* A value is saved; anything else is something that runs. */}
+          {action.kind === "memory" ? tc("common.save") : t("start")}
         </SubmitButton>
       </FormActions>
     </form>
@@ -132,8 +157,23 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
   const t = useTranslations("server.job");
   const running = job.state === "running";
   const log = useServerJobLog(true);
-  const restarts = job.action.kind === "restart" || job.action.kind === "reboot";
-  const steps: string[] = job.action.kind === "update" ? [...updateSteps] : restarts ? [...restartSteps] : [];
+  // The API and the worker hold what is under way: it finishes first, as when all of Bragnan restarts.
+  const restarts =
+    job.action.kind === "restart" ||
+    job.action.kind === "reboot" ||
+    (job.action.kind === "memory" && (job.action.service === "api" || job.action.service === "worker"));
+  const restores = job.action.kind === "restore";
+  const steps: string[] =
+    job.action.kind === "update"
+      ? [...updateSteps]
+      : restores
+        ? [...restoreSteps]
+        : restarts
+          ? [...restartSteps]
+          : [];
+  /** Checking a backup and coming back from it are not what an update says of them. */
+  const say = (step: string) =>
+    t(restores && (step === "verifying" || step === "going_back") ? `restoring.${step}` : `steps.${step}`);
   if (job.step === "going_back") steps.push("going_back");
   const at = steps.indexOf(job.step);
   const tail = (log.data ?? "").trimEnd().split("\n").slice(-8).join("\n");
@@ -148,7 +188,7 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
         ) : (
           <IconAlertTriangle size={18} className="text-danger" aria-hidden="true" />
         )}
-        {running ? t(`steps.${job.step}`) : job.state === "done" ? t("done") : t("failed")}
+        {running ? say(job.step) : job.state === "done" ? t("done") : t("failed")}
       </p>
       {steps.length > 0 && (
         <ol className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
@@ -161,7 +201,7 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
               ) : (
                 <IconCircleDashed size={14} aria-hidden="true" />
               )}
-              {t(`steps.${s}`)}
+              {say(s)}
             </li>
           ))}
         </ol>
@@ -175,11 +215,11 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
           {tail}
         </pre>
       )}
-      {running && (restarts || job.action.kind === "update") && (
+      {running && (restarts || restores || job.action.kind === "update") && (
         <p className="m-0 text-xs text-muted">{t("restartNote")}</p>
       )}
       <div className="flex justify-end gap-2">
-        {!running && job.action.kind === "update" && job.state === "done" ? (
+        {!running && (restores || job.action.kind === "update") && job.state === "done" ? (
           <Button onClick={() => window.location.reload()}>{t("reload")}</Button>
         ) : (
           <Button variant={running ? "default" : "filled"} onClick={onClose}>

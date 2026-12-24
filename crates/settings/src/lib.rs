@@ -30,8 +30,8 @@ use sqlx::PgPool;
 use sqlx::postgres::PgListener;
 use tokio_util::sync::CancellationToken;
 
-pub use catalog::{Field, Group, Kind, UNITS, Unit};
-pub use input::read;
+pub use catalog::{Accept, Field, Group, Kind, UNITS, Unit};
+pub use input::{proposed, read};
 pub use store::{PURPOSE, Stored, Values, clear, load, save};
 
 /// The channel the database announces changes on.

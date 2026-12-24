@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./highlight": "./src/highlight.ts",
+    "./blocks": "./src/blocks.ts",
     "./formula": "./src/formula.ts",
     "./measure": "./src/measure.ts",
     "./views": "./src/views.ts",
@@ -21,7 +22,9 @@
     "./table": "./src/table.ts",
     "./stages": "./src/stages.ts",
     "./tools": "./src/tools.ts",
+    "./topic": "./src/topic.ts",
     "./asked": "./src/asked.ts",
+    "./backups": "./src/backups.ts",
     "./cards": "./src/cards.ts",
     "./map": "./src/map.ts",
     "./money": "./src/money.ts",
@@ -34,7 +37,11 @@
     "./providers": "./src/providers.ts",
     "./listening": "./src/listening.ts",
     "./imports": "./src/imports.ts",
-    "./world.json": "./src/world.json"
+    "./waysOut": "./src/waysOut.ts",
+    "./live": "./src/live.ts",
+    "./answerApp": "./src/answerApp.ts",
+    "./world.json": "./src/world.json",
+    "./fonts/*": "./fonts/*"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

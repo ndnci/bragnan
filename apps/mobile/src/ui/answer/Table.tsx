@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useLocale, useTranslations } from "use-intl";
 import { utc } from "@bragnan/client/calendar";
 import {
@@ -17,6 +17,7 @@ import { shareText } from "@/native";
 import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { Act, Frame, Line, Small } from "./parts";
+import { Text, TextInput } from "@/ui/Text";
 
 /** From this many rows, a search helps; past a page, the others are behind the pages. */
 const SEARCH_FROM = 8;

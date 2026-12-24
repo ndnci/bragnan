@@ -19,6 +19,7 @@
 //! - [`gate`]: whether the engine starts containers, and what stops the sandbox when it does not.
 //! - [`images`]: the images pulled when their feature is turned on, and removed when it is off.
 //! - [`fit`]: the limits that follow the server the sandbox runs on.
+//! - [`limits`]: who decides each limit, and what applies.
 //! - [`session`]: programs that stay up and answer JSON-RPC on their standard streams (MCP
 //!   servers over stdio), in the same containers.
 //! - [`workshop`]: a home that stays, for the software a person's assistant installs.
@@ -32,11 +33,13 @@ pub mod fit;
 pub mod gate;
 pub mod images;
 pub mod kits;
+pub mod limits;
 pub mod runner;
 pub mod server;
 pub mod session;
 #[cfg(feature = "testing")]
 pub mod testing;
+pub mod waiting;
 pub mod workshop;
 
 use serde::{Deserialize, Serialize};
@@ -113,6 +116,9 @@ pub struct RunRequest {
     /// controller allows as well. Absent: everything the controller allows.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow: Option<Vec<String>>,
+    /// With `network`, the way out everything goes by (ADR-0137). Nothing goes directly in its place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out: Option<bragnan_net::way_out::Written>,
 }
 
 /// A destination a run asked the egress proxy for.

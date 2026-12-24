@@ -22,7 +22,7 @@ import {
   type CalendarInfo,
 } from "@/lib/api";
 import { usePanelPage } from "@/lib/scrollMemory";
-import { addDays, utc } from "@bragnan/client/calendar";
+import { addDays, utc, weekStartOf } from "@bragnan/client/calendar";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { DisabledReason } from "../Explain";
@@ -53,7 +53,7 @@ export default function CalendarPanel() {
   // Turning the pages of the calendar is one step of the browser's history, not one per page.
   const setAnchor = (day: string) => show(view, day, { replace: true });
   const [draft, setDraft] = useState<Draft | null>(null);
-  const weekStart = locale === "en" ? 0 : 1;
+  const weekStart = weekStartOf(locale);
   const days = daysOf(view, anchor, weekStart);
   const from = zonedToIso(days[0]!, "00:00", tz);
   const to = zonedToIso(addDays(days[days.length - 1]!, 1), "00:00", tz);

@@ -9,7 +9,7 @@ use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
-use crate::about::{Accounts, Person, THINGS, find};
+use crate::about::{Accounts, Parts, Person, THINGS, find};
 use crate::feature_requests::Here;
 use crate::sandbox_features::{self as features, Features};
 
@@ -68,8 +68,10 @@ impl Tool for About {
                 features: on,
                 ..self.here.clone()
             };
+            let parts = Parts::read(&ctx.db, &here.setup, ctx.embedder.is_some()).await?;
             let person = Person {
                 here: &here,
+                parts,
                 accounts,
                 has,
                 tools: &self.tools,

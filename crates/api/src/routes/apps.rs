@@ -66,11 +66,23 @@ pub struct VersionDto {
     pub has_ui: bool,
     /// The interface page inside the package, served by `getAppFile` in a sandboxed frame.
     pub ui_entry: Option<String>,
+    /// It is a page made from an answer, read with `getAppPage` once installed (ADR-0139).
+    pub has_page: bool,
+    /// The APIs its page needs; each person connects their own.
+    pub apis: Vec<ApiNeedDto>,
     /// Paths inside the package, served by `getAppFile`.
     pub screenshots: Vec<String>,
     pub blocked: Option<String>,
     /// People using this version (administrators only).
     pub installs: Option<i64>,
+}
+
+/// An API the page of an app needs, as its permissions name it.
+#[derive(Serialize, ToSchema)]
+#[schema(as = AppApiNeed)]
+pub struct ApiNeedDto {
+    pub name: String,
+    pub title: BTreeMap<String, String>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -99,6 +111,8 @@ pub struct InstallDto {
     pub pinned: bool,
     pub permissions: Vec<String>,
     pub secrets: Vec<SecretDto>,
+    /// APIs of its page without a connection yet, by their names.
+    pub to_connect: Vec<String>,
     /// Size of the app's own data on disk.
     pub data_bytes: Option<u64>,
     /// Set when this version may not run.
@@ -171,6 +185,17 @@ pub(crate) fn risk(r: Risk) -> &'static str {
     }
 }
 
+pub(crate) fn api_needs(m: &Manifest) -> Vec<ApiNeedDto> {
+    m.page
+        .iter()
+        .flat_map(|p| &p.connections)
+        .map(|c| ApiNeedDto {
+            name: c.name.clone(),
+            title: c.title.clone(),
+        })
+        .collect()
+}
+
 pub(crate) fn version_dto(p: &PackageInfo, usage: Option<&BTreeMap<String, i64>>) -> VersionDto {
     let m = &p.manifest;
     VersionDto {
@@ -196,6 +221,8 @@ pub(crate) fn version_dto(p: &PackageInfo, usage: Option<&BTreeMap<String, i64>>
             .collect(),
         has_ui: m.ui.is_some(),
         ui_entry: m.ui.as_ref().map(|u| u.entry.clone()),
+        has_page: m.page.is_some(),
+        apis: api_needs(m),
         screenshots: m.screenshots.clone(),
         blocked: p.blocked.clone(),
         installs: usage.map(|u| u.get(&p.checksum).copied().unwrap_or(0)),
@@ -233,6 +260,7 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
     for id in installs.keys() {
         secrets_set.insert(id.clone(), catalog::secret_names(&mut tx, id).await?);
     }
+    let chosen = bragnan_apps::page::chosen(&mut tx).await?;
     let blocks = if admin {
         catalog::blocks(&mut tx).await?
     } else {
@@ -297,6 +325,14 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
                             label: s.label.clone(),
                             set: set.contains(&s.name),
                         })
+                        .collect(),
+                    to_connect: current
+                        .manifest
+                        .page
+                        .iter()
+                        .flat_map(|p| &p.connections)
+                        .filter(|c| !chosen.contains(&(app_id.clone(), c.name.clone())))
+                        .map(|c| c.name.clone())
                         .collect(),
                     data_bytes,
                     blocked: current.blocked.clone(),

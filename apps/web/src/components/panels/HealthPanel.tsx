@@ -11,6 +11,7 @@ import {
   IconRefresh,
   type Icon,
 } from "@tabler/icons-react";
+import { blockedOf, type BlockKind } from "@bragnan/client/blocks";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCan } from "@/lib/access";
 import {
@@ -24,6 +25,7 @@ import {
 import { errorMessage } from "@/lib/errors";
 import { rich } from "@/lib/rich";
 import { useUi } from "@/lib/store";
+import { BlockedNote } from "../run/BlockedNote";
 import { PanelSkeleton, useNotify } from "./ui";
 
 type Status = HealthCheck["status"];
@@ -49,6 +51,9 @@ const actions: Partial<Record<string, { section: string; when: Status[]; label?:
   backups: { section: "server", when: ["warning"] },
   malware_scan: { section: "server", when: ["warning", "off"] },
   code_sandbox: { section: "server", when: ["off"] },
+  web_search: { section: "services", when: ["warning", "off"] },
+  memory_search: { section: "memory", when: ["off"] },
+  chat_apps: { section: "chatApps", when: ["off"] },
 };
 
 /** A second fix for another status of the same check. */
@@ -66,7 +71,16 @@ type SandboxOff = {
 };
 type GivenUp = { kind: string; error: string | null; tries: number; since: number };
 
-const GIVEN_UP = ["mail", "embed", "python_runtime", "kit", "publications"] as const;
+/** A limit that people often met, with what this server could take (ADR-0142). */
+type LimitMet = {
+  kind: string;
+  times: number;
+  limit: number | null;
+  recommended: number | null;
+  since: number;
+};
+
+const GIVEN_UP = ["mail", "embed", "python_runtime", "kit", "publications", "app_updates"] as const;
 
 /** Which explanation to show: the status, or a finer case the facts reveal. */
 function variant(c: HealthCheck): string {
@@ -97,6 +111,7 @@ function variant(c: HealthCheck): string {
   if (c.id === "local_models" && c.status === "warning")
     return f.reachable === false ? "unreachable" : f.failed ? "failed" : "unfit";
   if (c.id === "local_models" && c.status === "ok" && f.installed === 0) return "empty";
+  if (c.id === "memory_search" && f.preparing) return "preparing";
   return c.status;
 }
 
@@ -157,6 +172,30 @@ function Stopped({ check }: { check: HealthCheck }) {
         </Button>
       </div>
     </>
+  );
+}
+
+/** Each limit that was often reached, and what can be done about it. */
+function LimitsMet({ items }: { items: LimitMet[] }) {
+  const t = useTranslations();
+  const format = useFormatter();
+  return (
+    <ul className="m-0 flex list-none flex-col gap-3 p-0">
+      {items.map((i) => {
+        const blocked = blockedOf(i);
+        if (!blocked) return null;
+        return (
+          <li key={i.kind} className="text-sm text-muted">
+            {t("health.checks.limits.item", {
+              what: t(`blocks.names.${blocked.kind as BlockKind}`),
+              times: i.times,
+              since: format.dateTime(new Date(i.since * 1000), { dateStyle: "medium", timeStyle: "short" }),
+            })}
+            <BlockedNote blocked={{ ...blocked, used: blocked.limit }} said className="mt-1" />
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -275,6 +314,9 @@ export default function HealthPanel() {
                   (c.id === "given_up" || (c.facts as { starts?: boolean }).starts === false) && (
                     <Stopped check={c} />
                   )}
+                {admin && c.id === "limits" && c.status === "warning" && (
+                  <LimitsMet items={(c.facts as { items: LimitMet[] }).items} />
+                )}
                 {admin &&
                   c.id === "vault_keys" &&
                   c.status === "warning" &&

@@ -15,7 +15,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -25,7 +24,9 @@ import { useTranslations } from "use-intl";
 import { keepPicture } from "@/native";
 import { useApp } from "@/state";
 import { Act } from "./answer/parts";
+import { Icon } from "./icons";
 import { useTheme } from "./theme";
+import { Text } from "@/ui/Text";
 
 const open = (url: string) => void Linking.openURL(url).catch(() => undefined);
 
@@ -291,6 +292,9 @@ export function Carousel({ pictures }: { pictures: readonly Shown[] }) {
   );
 }
 
+const drawingOf = (mime: string) =>
+  mime.startsWith("video/") ? "movie" : mime.startsWith("audio/") ? "music" : "file";
+
 /**
  * The files sent with a request, under it: its pictures small, the others by their name, opened in Files. `names`: of a
  * request sent from here, none means that nothing is asked; unknown for one opened later.
@@ -312,8 +316,21 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
   const others = (data ?? []).filter((f) => !f.mime.startsWith("image/"));
   const { show, viewer } = useViewer(pictures);
   if (names?.length === 0) return null;
+  const name = [styles.sentName, { color: theme.text }];
+  const chip = [styles.sentFile, { backgroundColor: theme.surface, borderColor: theme.line }];
   if (!data)
-    return names ? <Text style={[styles.sentName, { color: theme.muted }]}>{names.join(", ")}</Text> : null;
+    return names ? (
+      <View style={styles.sent}>
+        {names.map((n, i) => (
+          <View key={`${n}-${i}`} style={chip}>
+            <Icon name="file" color={theme.muted} size={18} />
+            <Text numberOfLines={2} style={name}>
+              {n}
+            </Text>
+          </View>
+        ))}
+      </View>
+    ) : null;
   return (
     <>
       {pictures.length > 0 && (
@@ -328,18 +345,26 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
           ))}
         </View>
       )}
-      {others.map((f) => (
-        <Text
-          key={f.id}
-          accessibilityRole="link"
-          numberOfLines={2}
-          // The phone has no Files of its own: the app opens there.
-          onPress={() => session && open(`${session.instance.url}/files/${f.id}`)}
-          style={[styles.sentName, { color: theme.accent }]}
-        >
-          {f.name}
-        </Text>
-      ))}
+      {others.length > 0 && (
+        <View style={styles.sent}>
+          {others.map((f) => (
+            <Pressable
+              key={f.id}
+              accessibilityRole="link"
+              accessibilityLabel={f.name}
+              hitSlop={4}
+              // The phone has no Files of its own: the app opens there.
+              onPress={() => session && open(`${session.instance.url}/files/${f.id}`)}
+              style={chip}
+            >
+              <Icon name={drawingOf(f.mime)} color={theme.accent} size={18} />
+              <Text numberOfLines={2} style={name}>
+                {f.name}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
       {viewer}
     </>
   );
@@ -375,5 +400,15 @@ const styles = StyleSheet.create({
   },
   sentOne: { width: 96, height: 96 },
   sentAlone: { width: 200, height: 150 },
-  sentName: { alignSelf: "flex-end", maxWidth: "85%", fontSize: 13, lineHeight: 18 },
+  sentFile: {
+    maxWidth: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+  },
+  sentName: { flexShrink: 1, fontSize: 14, lineHeight: 19 },
 });

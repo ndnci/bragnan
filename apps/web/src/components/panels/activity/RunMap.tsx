@@ -23,6 +23,8 @@ const NODE_WIDTH = 220;
 const NODE_HEIGHT = 56;
 const COLUMN = 260;
 const ROW = 92;
+/** As many steps are seen at once, without a small map of them. */
+const ALL_SEEN = 8;
 
 type StepData = {
   title: string;
@@ -158,7 +160,15 @@ export function RunMap({
       >
         <Background gap={20} size={1} />
         <Controls showInteractive={false} />
-        <MiniMap pannable zoomable nodeColor={(n) => statusColor((n.data as StepData).status)} />
+        {/* It is for finding one's way among many steps: with a few of them, or on a phone, it only hides them. */}
+        {map.nodes.length > ALL_SEEN && (
+          <MiniMap
+            pannable
+            zoomable
+            className="max-sm:hidden!"
+            nodeColor={(n) => statusColor((n.data as StepData).status)}
+          />
+        )}
       </ReactFlow>
     </div>
   );

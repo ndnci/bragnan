@@ -32,11 +32,28 @@
     "currencies": {
       "common": "Mest brukt",
       "others": "Alle de andre"
+    },
+    "dates": {
+      "none": "Ingen dato",
+      "clear": "Fjern datoen",
+      "clearTime": "Fjern klokkeslettet",
+      "time": "Klokkeslett",
+      "timeOptional": "Klokkeslett (valgfritt)",
+      "months": "Velg en måned",
+      "years": "Velg et år",
+      "nextMonth": "Neste måned",
+      "previousMonth": "Forrige måned",
+      "nextYear": "Neste år",
+      "previousYear": "Forrige år",
+      "nextYears": "Senere år",
+      "previousYears": "Tidligere år"
     }
   },
   "presence": {
     "greeting": "Hva tenker du på?",
     "greetingNamed": "Hva tenker du på, {name}?",
+    "start": "Jeg vet ikke hvor jeg skal begynne",
+    "startAsk": "Jeg vet ikke hvor jeg skal begynne. Bli kjent med meg, slik at du kan hjelpe meg.",
     "state": {
       "idle": "Klar",
       "listening": "Lytter",
@@ -298,6 +315,7 @@
       "connections": "Tilkoblede kontoer",
       "voice": "Stemme",
       "import": "Importer",
+      "backups": "Sikkerhetskopier",
       "providers": "Delte modeller",
       "limits": "Grenser og priser",
       "voices": "Stemmemodeller",
@@ -322,6 +340,8 @@
       "retention": "Grenser og oppbevaring",
       "network": "Nettverk og tillit",
       "localModels": "Lokale modeller",
+      "waysOut": "Internettutganger",
+      "sharedWaysOut": "Internettutganger",
       "support": "Support"
     },
     "appearance": "Utseende",
@@ -920,6 +940,17 @@
       "container": "Uten gVisor",
       "unreachable": "Svarer ikke",
       "initial": "Dette er serverens opprinnelige innstillinger inntil du endrer en her.",
+      "limits": {
+        "title": "Grenser",
+        "intro": "Denne serveren har {memory} minne og {processors}. Et tomt felt følger serveren og endres med den. En endring gjelder for det som starter etterpå: ingenting som er åpent, stoppes.",
+        "processors": "{count, plural, one {# prosessor} other {# prosessorer}}",
+        "auto": "Automatisk: {value}",
+        "recommended": "Anbefalt her: {value}. Fra {min} til {max}.",
+        "fixed": "Satt på serveren, i sandkassens miljø: det endres der.",
+        "tooMuch": "Med alt åpent på en gang, kan denne serveren gå tom for minne: programmer vil bli stoppet før de er ferdige.",
+        "save": "Lagre grensene",
+        "allAuto": "Tilbake til automatisk"
+      },
       "internet": {
         "label": "Internettilgang for programmer",
         "hint": "Programmer og MCP-servere kan nå nettstedene sandkassen tillater. Hver bruk spør personen først med mindre de har tillatt det.",
@@ -1351,8 +1382,8 @@
       "token_url": "Skriv inn adressen som gir tokens.",
       "not_the_login_site": "Bruk påloggingens eget nettsted (eller et underdomene av det).",
       "unsafe_archive": "Dette arkivet kan ikke åpnes trygt (stier utenfor det, eller skadet).",
-      "not_an_archive": "Velg et zip- eller tar.gz-arkiv.",
-      "not_from_an_agent": "Dette arkivet er ikke fra OpenClaw, Hermes Agent, Claude Code eller en ChatGPT-eksport.",
+      "not_an_archive": "Velg en zip, en tar.gz eller filen assistenten din eksporterer.",
+      "not_from_an_agent": "Ingen assistent som Bragnan kan lese ble gjenkjent i denne filen. Sjekk i listen ovenfor hvordan du får tak i dataene.",
       "invalid_card_number": "Dette er ikke et gyldig kortnummer.",
       "invalid_expiry": "Skriv utløpsdato som MM/ÅÅ.",
       "invalid_cvc": "Sikkerhetskoden har 3 eller 4 sifre.",
@@ -1510,7 +1541,33 @@
       "no_known_column": "Denne tabellen har ingen av kolonnene modellen kjenner.",
       "not_set_up": "Denne tjenesten er ikke satt opp på denne serveren.",
       "too_few": "Det er ikke nok ennå.",
-      "no_room": "Denne serveren har ikke plass til dette arkivet. Frigjør litt plass, og prøv igjen."
+      "wireguard_file": "Dette er ikke en WireGuard-fil.",
+      "wireguard_route": "Denne filen slipper ikke all trafikk gjennom: «AllowedIPs» må være 0.0.0.0/0.",
+      "wireguard_endpoint": "Denne filen sier ikke hvor den skal koble til (dens «Endpoint»).",
+      "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
+      "again": "Skriv det på nytt: Bragnan sender det ikke til en annen adresse uten deg.",
+      "nothing_to_keep": "Dette svaret har ingenting å beholde som en app: ingen innstillinger, ingen mengder og ingen API.",
+      "api_gone": "En API som dette svaret bruker, er ikke lenger tilkoblet. Koble den til igjen først.",
+      "personal_data": "Denne appen inneholder noe personlig: få det rettet, eller si at du sender den som den er.",
+      "no_room": "Denne serveren har ikke plass til dette arkivet. Frigjør litt plass, og prøv igjen.",
+      "remembers_nothing": "“Husk ingenting foreløpig” er på i Minne. Slå det av for å importere.",
+      "upload_again": "Arkivet for denne importen er ikke lenger her. Last det opp igjen.",
+      "import_not_waiting": "Denne importen venter ikke lenger på svaret ditt.",
+      "archive_needed": "Denne importen trenger fortsatt arkivet sitt.",
+      "nothing_to_undo": "Denne importen brakte ingenting som kunne fjernes.",
+      "import_under_way": "En import pågår. Vent til den er ferdig.",
+      "request_under_way": "Bragnan jobber for deg. Vent til det er ferdig, eller stopp det.",
+      "going_back": "Du går tilbake til en sikkerhetskopi. Vent til det er ferdig.",
+      "backup_under_way": "En sikkerhetskopi blir allerede laget.",
+      "too_many_backups": "Du har allerede så mange sikkerhetskopier som du kan ha. Slett en først.",
+      "backup_in_use": "Denne sikkerhetskopien blir brukt akkurat nå.",
+      "backup_not_ready": "Denne sikkerhetskopien er ikke klar ennå.",
+      "backup_gone": "Filen til denne sikkerhetskopien er ikke lenger på serveren.",
+      "backup_too_new": "Denne sikkerhetskopien ble laget av en nyere versjon av Bragnan. Oppdater Bragnan først.",
+      "damaged_backup": "Denne sikkerhetskopien er skadet: den kan ikke gjenopprettes.",
+      "backup_encrypted": "Denne sikkerhetskopien er kryptert, og det som åpner den er ikke på denne serveren. Gjenopprett den fra serveren.",
+      "backup_no_checksum": "Denne sikkerhetskopien har ingen sjekksum, så det er ikke sikkert at den er hel. Gjenopprett den fra serveren.",
+      "backup_no_room": "Disken har for lite plass igjen til å gjenopprette denne sikkerhetskopien trygt."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -1731,6 +1788,7 @@
     },
     "say": {
       "queued": "Jeg leser meldingen din.",
+      "held": "Jeg venter på en plass.",
       "doing": "{what}…",
       "answering": "Jeg skriver svaret.",
       "done": "{count, plural, one {Utført på én handling.} other {Utført på # handlinger.}}",
@@ -1798,6 +1856,42 @@
       "researchNotAllowed": "Rollen din inkluderer ikke dyp forskning."
     }
   },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Ingen plass er ledig for å kjøre et program.} =2 {Begge plassene for å kjøre et program er opptatt.} one {Den eneste plassen for å kjøre et program er opptatt.} other {Alle de # plassene for å kjøre et program er opptatt.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Ingen annen workshop kan være åpen nå.} =2 {Begge workshopene som kan være åpne, er i bruk.} one {Den eneste workshopen som kan være åpen, er i bruk.} other {Alle # workshoper som kan være åpne, er i bruk.}}",
+      "requests_at_once": "{limit, plural, =0 {Du har så mange forespørsler under arbeid som mulig.} one {Du kan ha én forespørsel under arbeid om gangen.} other {Du har {used} forespørsler under arbeid, og # er maks samtidig.}}",
+      "worker_full": "Serveren jobber allerede med så mange forespørsler som den kan samtidig.",
+      "server_strained": "Serveren har mer arbeid enn den kan håndtere akkurat nå: alt går tregere.",
+      "storage_quota": "Lagringsplassen din er full.",
+      "file_size": "{limit, plural, =0 {Denne filen er større enn denne Bragnan godtar.} other {Denne filen er større enn # MB, maksimum denne Bragnan godtar.}}",
+      "service_unreachable": "En del av serveren som trengs til dette, svarer ikke."
+    },
+    "names": {
+      "sandbox_programs": "Plasser for å kjøre programmer",
+      "sandbox_workshops": "Åpne verksteder",
+      "requests_at_once": "Forespørsler under arbeid for én person",
+      "worker_full": "Forespørsler under arbeid på serveren",
+      "server_strained": "Belastning på serveren",
+      "storage_quota": "Lagring for én person",
+      "file_size": "Størrelse på en fil",
+      "service_unreachable": "Deler av serveren"
+    },
+    "buttons": {
+      "sandbox_workshops": "Se verkstedet",
+      "requests_at_once": "Se mine forespørsler",
+      "worker_full": "Se hva serveren gjør",
+      "server_strained": "Se hva serveren gjør",
+      "storage_quota": "Åpne Filer",
+      "service_unreachable": "Åpne Helse"
+    },
+    "wait": "Det fortsetter av seg selv så snart det går.",
+    "waited": "Ventetid: {time}",
+    "raise": "Endre grensen",
+    "room": "{count, plural, one {Denne serveren kan ta # om gangen.} other {Denne serveren kan ta opptil # om gangen.}}",
+    "noRoom": "Denne serveren har ikke plass til flere: bare en større server ville tillate det.",
+    "ask": "Personene som driver denne Bragnan, kan tillate mer."
+  },
   "cards": {
     "title": "Forespørsler",
     "close": "Lukk forespørslene",
@@ -1858,7 +1952,9 @@
       "gone": "Slettes {time}",
       "show": "Vis de private samtalene her",
       "hide": "Skjul de private samtalene her"
-    }
+    },
+    "first": "Første spørsmål om dette emnet",
+    "last": "Siste spørsmål om dette emnet"
   },
   "answer": {
     "title": "Svar",
@@ -1876,7 +1972,29 @@
     "copied": "Kopiert",
     "table": "Tabell",
     "ticked": "Fullført",
-    "notTicked": "Ikke fullført"
+    "notTicked": "Ikke fullført",
+    "app": {
+      "title": "Lag en app av dette",
+      "intro": "Dette svaret blir en av appene dine, som du kan åpne igjen når du trenger den.",
+      "keeps": "Innstillingene, tabellene og knappene fungerer som de gjør her.",
+      "keys": "Nøklene dine forblir i hvelvet ditt: appen vet bare hvilke API-er den trenger.",
+      "private": "Den forblir et utkast som bare du kan se til du installerer eller publiserer den.",
+      "name": "Navn",
+      "nameHint": "La det stå tomt for å bruke tittelen på svaret.",
+      "make": "Lag appen"
+    },
+    "asked": "Du spurte:",
+    "none": "Denne forespørselen har ikke noe svar.",
+    "copy": {
+      "label": "Kopier svaret",
+      "text": "Kopier svaret",
+      "more": "Andre måter å kopiere på",
+      "picture": "Kopier som bilde",
+      "save": "Lagre som bilde",
+      "copied": "Kopiert.",
+      "saved": "Bildet er i nedlastingene dine.",
+      "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv."
+    }
   },
   "views": {
     "drawing": "Tegning…",
@@ -1974,6 +2092,61 @@
       "onAnother": "Denne modellen er for detaljert for telefonens egen visning. Åpne den med en annen app, eller i Bragnan på en datamaskin.",
       "open": "Åpne med en annen app",
       "turn": "Sveip med fingeren for å snu den."
+    },
+    "live": {
+      "settings": "Oppdatering av dataene",
+      "refresh": "Les på nytt nå",
+      "stale": "Kunne ikke leses på nytt: dette er hva den viste før.",
+      "empty": "{api} har ingenting å vise her.",
+      "ask": "Denne delen leser {asks} fra {api}. Du valgte å bli spurt først.",
+      "allow": "Les",
+      "readsOnly": "Bare lesing: nøkkelen din blir på serveren.",
+      "keep": "Behold det som ble lest",
+      "keepHelp": "Åpner du svaret igjen innen den tiden, blir ikke {api} spurt.",
+      "keepNone": "Ikke behold det",
+      "every": "Les på nytt automatisk",
+      "everyHelp": "Bare mens svaret er på skjermen.",
+      "everyNone": "Aldri",
+      "seconds": "{n, plural, one {# sekund} other {# sekunder}}",
+      "minutes": "{n, plural, one {# minutt} other {# minutter}}",
+      "hours": "{n, plural, one {# time} other {# timer}}",
+      "days": "{n, plural, one {# dag} other {# dager}}",
+      "apis": "Åpne API-ene mine",
+      "permissions": "Åpne Tillatelser",
+      "waysOut": "Åpne Internettutganger",
+      "fix": "Be Bragnan om å rette det",
+      "fixSay": "“{title}” kunne ikke leses fra {api}. Rett det.",
+      "fixSaySend": "Knappen “{title}” kunne ikke sende til {api}. Rett det.",
+      "unfinished": "Vent til svaret er ferdig.",
+      "sendTitle": "Send til {api}?",
+      "sendFields": "Det du har fylt inn, sendes: {fields}.",
+      "sendWritten": "Bare det svaret inneholder, sendes, ingenting annet om deg.",
+      "sendOnce": "Du blir ikke spurt igjen for denne knappen.",
+      "sendEach": "Dette sletter noe: du blir spurt hver gang.",
+      "sentTo": "Sendt til {api}.",
+      "said": "{api} svarte: “{said}”",
+      "changed": "Det som vises, har nettopp endret seg. Sjekk det, og trykk igjen.",
+      "again": "Fyll inn på nytt",
+      "problems": {
+        "invalid": "Denne delen er ikke skrevet riktig.",
+        "waiting": "{api} venter på godkjenningen din.",
+        "off": "{api} er slått av.",
+        "no_key": "{api} har ingen nøkkel som fungerer.",
+        "read_only": "{api} kan leses, ikke endres. Du kan tillate endringer i innstillingene.",
+        "no_connection": "Ingen API kalt {api} er tilkoblet.",
+        "not_allowed": "Tillatelsene dine lar ikke Bragnan bruke dette API-et.",
+        "unauthorized": "{api} avviste nøkkelen, eller nøkkelen gir ikke tilgang til dette.",
+        "not_found": "{api} har ingenting på denne adressen.",
+        "rate_limited": "{api} ble spurt for ofte. Prøv igjen senere.",
+        "unreachable": "{api} svarer ikke for øyeblikket.",
+        "timeout": "{api} brukte for lang tid på å svare.",
+        "refused": "{api} avviste forespørselen.",
+        "too_large": "{api} sendte for mye til å vises her.",
+        "not_json": "{api} svarte med noe som ikke er data.",
+        "misfit": "Det {api} svarte passer ikke her.",
+        "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
+        "address_refused": "Denne API-en avviser adressen til serveren. En internettutgang kan hjelpe: velg en for API-er i Internettutganger."
+      }
     }
   },
   "memory": {
@@ -2216,6 +2389,10 @@
       "age": "{age} år gammel",
       "mentions": "{count, plural, one {nevnt én gang} other {nevnt # ganger}}",
       "fromAgent": "Delvis lært",
+      "self": "Du",
+      "selfInfo": "Ditt eget kort: Bragnan vet at det handler om deg, og fyller det ut når du forteller hvem du er.",
+      "isSelf": "Dette er meg",
+      "isSelfHelp": "Bare ett kort er ditt. Hadde et annet dette merket, mister det merket og blir i listen.",
       "name": "Navn",
       "relationship": "Relasjon",
       "nickname": "Kallenavn",
@@ -2405,7 +2582,7 @@
       "dismiss": "Avvis"
     },
     "lists": {
-      "manage": "Lister og etiketter",
+      "manage": "Administrer lister og etiketter",
       "title": "Lister, prosjekter og etiketter",
       "intro": "Sletting av en liste flytter oppgavene tilbake til innboksen.",
       "lists": "Lister og prosjekter",
@@ -2453,17 +2630,13 @@
       "notes": "Notater",
       "status": "Status",
       "priority": "Prioritet",
-      "dueDate": "Frist",
-      "dueTime": "Tid (valgfritt)",
       "list": "Liste",
       "assignee": "Tildelt til",
       "nobody": "Ingen",
       "labels": "Merkelapper",
       "progress": "Fremgang",
-      "agent": "Bragnan jobber med den",
+      "agent": "Overlat det til Bragnan",
       "delete": "Slett",
-      "confirmDelete": "Slett permanent",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Slett den og dens underoppgave} other {Slett den og dens # underoppgaver}}",
       "subtasks": "Underoppgaver",
       "noSubtasks": "Ingen underoppgaver.",
       "addSubtask": "Legg til en underoppgave",
@@ -2482,7 +2655,21 @@
       "removeReminder": "Fjern påminnelsen",
       "addReminder": "Påminn meg kl.",
       "newReminder": "Legg til en påminnelse",
-      "needsDate": "Velg en forfallsdato først."
+      "needsDate": "Velg en forfallsdato først.",
+      "due": "Frist",
+      "repeat": "Gjentas",
+      "repeatHelp": "Når denne oppgaven er fullført, legges den neste til av seg selv.",
+      "newList": "Ny liste…",
+      "newLabel": "Ny etikett…",
+      "noLabels": "Ingen",
+      "addNamed": "Legg til “{name}”",
+      "percent": "Fremdrift i prosent",
+      "agentHelp": "Marker oppgaven “For Bragnan”, slik at den finner den når du spør hva som er igjen. Ingenting starter av seg selv: spør den når du vil ha den utført.",
+      "agentAsk": "Be den gjøre det nå",
+      "agentAskHelp": "Forbereder forespørselen i chatten. Du leser den og sender den.",
+      "agentRequest": "Arbeid med oppgaven min “{title}”.",
+      "deleteAsk": "Slett “{title}”? Den kan ikke hentes tilbake.",
+      "deleteWithSubtasks": "{count, plural, one {Slett “{title}” og dens underoppgave? De kan ikke hentes tilbake.} other {Slett “{title}” og dens # underoppgaver? De kan ikke hentes tilbake.}}"
     },
     "linkKinds": {
       "run": "samtale",
@@ -2506,7 +2693,8 @@
         "dependency_removed": "fjernet en avhengighet",
         "link_added": "la til en lenke",
         "link_removed": "fjernet en lenke",
-        "reminder_added": "satte en påminnelse"
+        "reminder_added": "satte en påminnelse",
+        "repeated": "la til den neste"
       },
       "fields": {
         "title": "tittel",
@@ -2520,7 +2708,8 @@
         "assignee_user_id": "tildelt",
         "assignee_agent": "Bragnan",
         "label_ids": "etiketter",
-        "accepted": "akseptert"
+        "accepted": "akseptert",
+        "repeat": "gjentakelse"
       }
     },
     "calendar": {
@@ -2541,6 +2730,15 @@
       "in_progress": "Noen jobber med denne oppgaven.",
       "done": "Denne oppgaven er fullført: den holder ingenting tilbake.",
       "cancelled": "Denne oppgaven ble gitt opp."
+    },
+    "repeats": {
+      "never": "Gjentas ikke",
+      "daily": "Hver dag",
+      "weekdays": "Mandag til fredag",
+      "weekly": "Hver uke",
+      "biweekly": "Hver annen uke",
+      "monthly": "Hver måned",
+      "yearly": "Hvert år"
     }
   },
   "inbox": {
@@ -2592,16 +2790,21 @@
       "instance": {
         "strain": "Serveren lider",
         "sandbox_off": "Kodesandkassen er av",
+        "sandbox_limits": "Grenser for kodesandkassen",
+        "limit_reached": "Grense som ofte nås",
         "update": "Oppdatering av Bragnan",
         "slow_request": "Treg forespørsel",
         "feature_request": "Funksjon etterspurt",
         "feature_settled": "Din forespørsel om en funksjon",
-        "domain_failing": "Problem med et domene"
+        "domain_failing": "Problem med et domene",
+        "setting_request": "Innstilling forespurt",
+        "setting_settled": "Din forespørsel om en innstilling"
       },
       "apps": {
         "request": "App eller ferdighet etterspurt",
         "request_settled": "Din forespørsel om en app eller en ferdighet",
-        "publication_settled": "Avgjørelse fra katalogen"
+        "publication_settled": "Avgjørelse fra katalogen",
+        "new_version": "Ny versjon av en app eller en ferdighet"
       },
       "app": {
         "notification": "Melding fra en app"
@@ -2680,7 +2883,8 @@
       "delete": "Avbryt denne påminnelsen",
       "deleteNamed": "Avbryt påminnelsen {text}",
       "deleteConfirm": "Avbryt påminnelsen “{text}”?"
-    }
+    },
+    "proposalsTitle": "Forespurt av personer"
   },
   "notificationSettings": {
     "test": "Send en test",
@@ -4560,9 +4764,37 @@
           "embed": "Indeksere noens minne",
           "python_runtime": "Forberede Python for appene",
           "kit": "Installere et vitenskapskit",
+          "app_updates": "Spør katalogen etter nye versjoner av appene og ferdighetene folk bruker",
           "publications": "Forespørsel til katalogen om hvorvidt appene og ferdighetene som ble sendt til den ble akseptert",
           "other": "Noe annet"
         }
+      },
+      "limits": {
+        "title": "Grenser som ofte nås",
+        "ok": "Ingen de siste syv dagene: ingen måtte vente på en plass.",
+        "warning": "{count, plural, one {Folk ventet ofte på grunn av denne grensen de siste syv dagene.} other {Folk ventet ofte på grunn av disse grensene de siste syv dagene.}}",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
+        "item": "{what}: grensen nådd {times, plural, one {# gang} other {# ganger}} siden {since}."
+      },
+      "web_search": {
+        "title": "Nettsøk",
+        "ok": "Bragnan søker på nettet med {service}.",
+        "off": "Ingen søketjeneste er satt opp. Bragnan kan fortsatt lese en side når den har adressen, men kan ikke søke etter en.",
+        "warning": "Søketjenesten til denne serveren svarer ikke på adressen sin. Bragnan kan ikke søke på nettet før den gjør det.",
+        "action": "Sett opp nettsøk"
+      },
+      "memory_search": {
+        "title": "Minne-søk",
+        "ok": "Minner og filer blir funnet basert på hva de betyr, ikke bare på ordene deres.",
+        "preparing": "Modellen er der, og det Bragnan vet blir forberedt for den. Inntil da bruker søket bare ord.",
+        "off": "Ingen modell er installert for det: minner og filer blir funnet bare ved ordene deres.",
+        "action": "Sett opp minne-søk"
+      },
+      "chat_apps": {
+        "title": "Chat-apper",
+        "ok": "Folk kan snakke med Bragnan fra: {apps}.",
+        "off": "Ingen chatteapp er satt opp, så ingen kan snakke med Bragnan fra Telegram, WhatsApp eller en annen.",
+        "action": "Sett opp en chatteapp"
       }
     },
     "engineSays": "Hva motoren svarte",
@@ -4800,6 +5032,9 @@
       "intro": "Denne appen vil kunne:",
       "listLabel": "Tillatelser",
       "nothing": "Ingenting utover egne verktøy: intet nettverk, ingen lagring, ingen hemmeligheter.",
+      "nothingNew": "Den ber ikke om mer enn det du har godtatt.",
+      "changes": "Hva som endres",
+      "renamed": "Utgiveren ga denne appen en ny identifikator. Dataene dine, nøklene dine og innstillingene dine følger med.",
       "always": "Dine verktøyregler i Min Bragnan <arrow></arrow> Tillatelser gjelder fortsatt, og du kan avinstallere den når som helst.",
       "install": "Installer",
       "update": "Oppdater",
@@ -4814,7 +5049,9 @@
       "secret": "Bruke en hemmelighet du gir den: {name} (den ser aldri verdien)",
       "notifications": "Sende deg varsler",
       "toolWrite": "Endre sine data med “{tool}”",
-      "toolExternal": "Handle utenfor Bragnan med “{tool}” (spør deg først)"
+      "toolExternal": "Handle utenfor Bragnan med “{tool}” (spør deg først)",
+      "apiRead": "Les {asks} fra {api}, gjennom tilkoblingen du velger",
+      "apiSend": "Send {asks} til {api}, når du trykker på knappen"
     },
     "secrets": {
       "isSet": "Lagret.",
@@ -5011,6 +5248,37 @@
         "hint": "Apper og ferdigheter skrevet her forblir på denne instansen."
       },
       "quotas": "Uansett sender hver person maksimalt {$personPerDay} apper eller ferdigheter per dag, med {$personPending} som venter på gjennomgang, og hele instansen {$instancePerDay} per dag, med {$instancePending} som venter."
+    },
+    "connect": {
+      "gone": "Denne appen er ikke lenger installert, eller den er slått av.",
+      "through": "Går gjennom: {connections}",
+      "missing": "{name} venter på en tilkobling til {apis}.",
+      "setUp": "Konfigurer",
+      "askSetUp": "Be Bragnan om å konfigurere den for meg",
+      "askSetUpSay": "Konfigurer appen «{name}» ({id}) for meg: finn ut hvilke av API-tilkoblingene mine den trenger, og koble den til.",
+      "title": "Konfigurer {name}",
+      "intro": "Velg hvilke av tilkoblingene dine appen skal gå gjennom. Nøklene dine forblir i hvelvet ditt: appen ser dem aldri.",
+      "listLabel": "API-er denne appen trenger",
+      "reads": "Den leser",
+      "sends": "Knappene sender",
+      "connection": "Tilkobling",
+      "connectionHint": "En av tilkoblingene dine til {api}.",
+      "noneFits": "Du har ingen tilkobling til {api} ennå: legg til en, med en av nøklene dine.",
+      "choose": "Velg en tilkobling",
+      "sameApi": "Til denne API-en",
+      "otherApis": "De andre API-ene dine",
+      "add": "Legg til en tilkobling",
+      "otherTitle": "Bruke en annen API?",
+      "otherBody": "Denne appen ble laget for {api}. Med «{connection}» kan det hende at det den leser ikke vises, og knappene sender dit.",
+      "otherConfirm": "Bruk den likevel",
+      "openApis": "Åpne API-ene mine",
+      "turnOn": "Slå på",
+      "allowChanges": "Tillat endringer",
+      "problems": {
+        "off": "«{connection}» er slått av.",
+        "waiting": "«{connection}» venter på godkjenningen din.",
+        "read_only": "«{connection}» kan leses, men ikke endres: knappene i denne appen kan ikke sende noe."
+      }
     }
   },
   "skills": {
@@ -6008,6 +6276,8 @@
       "refused": "API-en svarte med en feil.",
       "https_required": "Skriv inn en adresse som starter med https://.",
       "not_graphql": "Denne adressen svarer ikke som en GraphQL API.",
+      "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
+      "address_refused": "Denne API-en avviser adressen til serveren. En internettutgang kan hjelpe: velg en for API-er i Internettutganger.",
       "not_openapi": "Dette er ikke et OpenAPI-dokument (versjon 2 eller 3, JSON eller YAML).",
       "no_operations": "Dette dokumentet viser ingenting API-en kan gjøre.",
       "no_schema": "API-en viser ikke skjemaet sitt.",
@@ -6088,6 +6358,37 @@
       "vikunja": "Oppgaver, prosjekter og etiketter.",
       "zendesk": "Saker, brukere og artikler."
     }
+  },
+  "proposals": {
+    "title": "Innstilling foreslått av din assistent",
+    "askedBy": "{name} ber om dette",
+    "everyone": "For alle på denne Bragnan",
+    "onlyYou": "Bare for deg",
+    "install": "En del av serveren som skal installeres",
+    "empty": "ikke satt",
+    "change": "Fra {before} til {after}",
+    "on": "på",
+    "off": "av",
+    "outside": "Assistenten din har lest innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre den. Sjekk verdiene før du godtar.",
+    "accept": "Godta",
+    "acceptInstall": "Installer",
+    "fillIn": "Åpne skjemaet",
+    "fillInInfo": "Det som foreslås er allerede fylt inn. Du skriver nøkkelen selv.",
+    "open": "Åpne skjermen",
+    "ask": "Spør en administrator",
+    "askInfo": "Dette gjelder alle: en administrator bestemmer. De ser grunnen ovenfor, og du får beskjed om svaret deres.",
+    "decline": "Nei takk",
+    "refuse": "Avslå",
+    "waiting": "Sendt til dine administratorer. Du vil få beskjed om svaret deres.",
+    "managed": "Den som kjører serveren setter dette: det kan ikke endres her.",
+    "already": "Det er allerede slik.",
+    "tell": "Si ifra at det er gjort",
+    "command": "Denne installasjonen har ingen administrator: kjør dette på serveren, i mappen til Bragnan.",
+    "accepted": "Godtatt: {name}",
+    "installing": "Installerer: {name}. Det tar noen minutter.",
+    "declined": "Forblir som det er: {name}",
+    "goOn": "Fortsett med forespørselen min",
+    "goOnMessage": "Det er gjort. Fortsett med forespørselen min."
   },
   "workshop": {
     "title": "Verksted",
@@ -7095,12 +7396,27 @@
         "hidden": "Skjult kode",
         "instructions": "Ordre gitt til en assistent",
         "injection": "Usikker bruk av det noen skrev",
+        "personal": "Noe personlig",
         "other": "Annet"
       },
       "codes": {
         "hidden_characters": "Usynlige tegn, eller tegn som endrer rekkefølgen koden vises i.",
         "packed_code": "Kode skrevet på én veldig lang linje, som ingen kan lese.",
-        "unused_host": "Appen ber om å nå {value}, men ingen av filene bruker denne adressen."
+        "unused_host": "Appen ber om å nå {value}, men ingen av filene bruker denne adressen.",
+        "personal_email": "En e-postadresse: {value}",
+        "personal_phone": "Et telefonnummer: {value}",
+        "personal_iban": "En bankkonto: {value}",
+        "personal_name": "Ditt fulle navn: {value}",
+        "personal_link": "En lenke til en av filene dine eller til noen i Personer."
+      },
+      "personal": {
+        "title": "Den inneholder noe personlig",
+        "body": "Alle som installerer denne appen, ville sett det. Bragnan kan fjerne det for deg, eller du kan sende appen som den er.",
+        "fix": "Be Bragnan om å rette det",
+        "fixSay": "Apputkastet «{name}» ({id}) inneholder noe personlig, ifølge sikkerhetsgjennomgangen. Ta det ut, bygg appen på nytt og fortell meg hva du endret.",
+        "first": "Få det rettet, eller si at du sender appen som den er.",
+        "keep": "Send uten å endre noe",
+        "keepHint": "Det gjennomgangen fant blir værende i appen, slik at alle kan se det."
       }
     }
   },
@@ -7196,9 +7512,37 @@
   },
   "agentImports": {
     "title": "Importer fra en annen assistent",
-    "intro": "Ta med instruksjoner, minne, ferdigheter, samtaler og nøkler fra OpenClaw, Hermes Agent, Claude Code eller ChatGPT. Du ser alt før noe importeres.",
-    "sources": "Stopp assistenten, og last opp en zip eller tar.gz av mappen (~/.openclaw, ~/.hermes eller ~/.claude), eller dataeksporten ChatGPT sender deg. Arkivet du importerer blir oppbevart, kryptert, til du sletter det: ingenting kan gå tapt på veien.",
-    "choose": "Velg et arkiv",
+    "intro": "Ta med instruksjoner, minne, samtaler, automatiseringer, oppgaver, ferdigheter, filer og nøkler fra en annen assistent. Du ser alt før noe importeres.",
+    "sources": "Last opp en zip eller tar.gz av mappen, eller filen den eksporterer, akkurat som den er: Bragnan ser selv hvilken assistent den kommer fra. Arkivet du importerer beholdes kryptert til du sletter det: ingenting kan gå tapt underveis.",
+    "from": "Hvilken assistent kommer du fra?",
+    "fromHint": "For å se hvor dataene er. Bragnan gjenkjenner den selv.",
+    "how": {
+      "openclaw": "Stopp den, og lag en zip eller tar.gz av hele ~/.openclaw-mappen. Dens egen sikkerhetskopieringskommando utelater eldre samtaler. Bragnan kan også hente mappen fra serveren (SSH).",
+      "hermes": "Stopp den, og lag en zip eller tar.gz av hele ~/.hermes-mappen. Eksport av en profil utelater samtalene. Bragnan kan også hente mappen fra serveren (SSH).",
+      "claude_code": "Lag en zip eller tar.gz av ~/.claude-mappen, eller la Bragnan hente den fra serveren (SSH).",
+      "chatgpt": "I ChatGPT: Innstillinger, Datakontroll, Eksporter data. En lenke til en zip kommer på e-post. Hvis det er flere ziper, importer dem én etter én.",
+      "claude": "I Claude: Innstillinger, Personvern, Eksporter data. Hvis det er flere ziper (samtaler, prosjekter, minne), importer dem én etter én. Filene du har sendt er ikke inkludert.",
+      "gemini": "På takeout.google.com: velg Min aktivitet, kun Gemini-apper, og JSON som format. Google sier ikke hvilken samtale et spørsmål var i: de som er stilt tett i tid settes sammen.",
+      "grok": "I Grok: Innstillinger, Datakontroll, Last ned dataene dine. Importer zip-filen som den er.",
+      "deepseek": "I DeepSeek: Innstillinger, Data, Eksporter data. Importer zip-filen som den er.",
+      "mistral": "På admin.mistral.ai, Konto: eksporter dataene dine. Importer zip-filen som den er.",
+      "perplexity": "I Perplexity: Innstillinger, eksporter dataene dine. Den inneholder spørsmål og svar, men ikke kildene deres.",
+      "openbot": "I OpenBot: lag en overføringsfil, med historikk og filer avmerket. Passord og nøkler er aldri inkludert.",
+      "nanobot": "Stopp den, og lag en zip eller tar.gz av hele ~/.nanobot-mappen, eller la Bragnan hente den fra serveren (SSH).",
+      "zeroclaw": "Stopp den, og lag en zip eller tar.gz av hele ~/.zeroclaw-mappen, eller la Bragnan hente den fra serveren (SSH).",
+      "nullclaw": "Stopp den, og lag en zip eller tar.gz av hele ~/.nullclaw-mappen, eller la Bragnan hente den fra serveren (SSH).",
+      "picoclaw": "Stopp den, og lag en zip eller tar.gz av hele ~/.picoclaw-mappen, eller la Bragnan hente den fra serveren (SSH).",
+      "nanoclaw": "Stopp den, og lag en zip eller tar.gz av mappene data og groups sammen, eller la Bragnan hente dem fra serveren (SSH).",
+      "open_webui": "Det beste er datamappen, med webui.db og opplastinger. Uten den har eksport av alle chatter i innstillingene kun samtalene.",
+      "librechat": "Den eksporterer én samtale om gangen, som JSON: legg flere i en zip for å importere dem sammen.",
+      "lobehub": "I innstillingene, eksporter alle dataene dine: en JSON-fil. Filene og kunnskapsbasene dine er ikke inkludert.",
+      "anythingllm": "Lagringsmappen, med anythingllm.db, i en zip. Chatteksporten utelater det meste.",
+      "khoj": "I innstillingene, eksporter chattene dine: en JSON-fil.",
+      "goose": "Mappen ~/.local/share/goose i en zip, med sessions/sessions.db.",
+      "jan": "Datamappen i en zip: innstillingene sier hvor den er. Mappen threads ligger i den.",
+      "chatbox": "I innstillingene, Datasikkerhetskopi: eksporter alt, inkludert samtaler."
+    },
+    "choose": "Velg en fil",
     "uploading": "Laster opp arkivet",
     "reading": "Leser arkivet…",
     "history": "Dine importer",
@@ -7208,14 +7552,36 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Venter på deg",
       "running": "Importerer",
       "done": "Importert",
       "failed": "Stoppet",
-      "cancelled": "Avbrutt"
+      "cancelled": "Avbrutt",
+      "undoing": "Blir angret",
+      "undone": "Angret"
     },
     "layers": {
       "profile": "Om deg",
@@ -7439,6 +7805,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "En annen mappe"
       },
       "path": "Mappe",
@@ -7486,7 +7856,9 @@
       "running": "Det du valgte blir importert. Du kan forlate denne siden.",
       "done": "Alt du valgte er nå i Bragnan.",
       "failed": "Importen stoppet før den var ferdig. Det som allerede var importert, blir værende.",
-      "cancelled": "Denne importen ble avbrutt: ingenting mer kommer fra den."
+      "cancelled": "Denne importen ble avbrutt: ingenting mer kommer fra den.",
+      "undoing": "Det den brakte blir fjernet. Du kan forlate denne siden.",
+      "undone": "Det den hadde brakt ble fjernet. Det opprinnelige arkivet blir værende, for å importere det igjen."
     },
     "platformInfo": "Assistenten denne samtalen ble importert fra.",
     "cards": {
@@ -7535,6 +7907,7 @@
       "titleFailed": "Importen fra {platform} stoppet",
       "titleDone": "Importert fra {platform}",
       "names": {
+        "backup": "Sikkerhetskopi av det du har nå",
         "memory": "Instruksjoner og minne",
         "skills": "Ferdigheter",
         "secrets": "Passord og nøkler",
@@ -7551,7 +7924,8 @@
       "failed": "Det som allerede er importert er der, og arkivet er beholdt. Prøv igjen: importen fortsetter der den stoppet, og ingenting legges til to ganger.",
       "progress": "Importfremdrift",
       "show": "Se trinnene",
-      "see": "Se resultatet"
+      "see": "Se resultatet",
+      "backupHint": "Alt du har i Bragnan, slik at du kan gå tilbake til det."
     },
     "check": {
       "whole": "Alt arkivet inneholder, er her",
@@ -7572,6 +7946,23 @@
       "hint": "Oppbevares kryptert, kun for deg. Slett det når du er sikker på at ingenting mangler.",
       "download": "Last ned",
       "confirm": "Slette det opprinnelige arkivet? Det som ble importert blir værende, men det som ikke ble importert kan ikke lenger hentes fra det."
+    },
+    "undo": {
+      "button": "Angre denne importen",
+      "title": "Angre importen fra {platform}?",
+      "message": "Alt den brakte forsvinner: samtaler, minne og det Bragnan lærte fra den, automatiseringer, oppgaver, ferdigheter, passord og nøkler. Filene dens går til papirkurven. Det du hadde før, og det du har gjort siden, blir værende. Det du har nå blir sikkerhetskopiert først, og det opprinnelige arkivet blir værende.",
+      "confirm": "Angre importen",
+      "running": "Angrer importen fra {platform}",
+      "steps": {
+        "backup": "Sikkerhetskopi av det du har nå",
+        "undo": "Fjerner det importen brakte"
+      },
+      "closable": "Du kan forlate denne siden: det fortsetter av seg selv.",
+      "done": "Importen fra {platform} ble angret",
+      "doneHint": "Det den hadde brakt er ikke lenger i Bragnan. Filene dens er i papirkurven, og sikkerhetskopien som ble laget rett før er i Sikkerhetskopier.",
+      "again": "Importer den igjen",
+      "backups": "Se sikkerhetskopiene",
+      "failed": "Importen kunne ikke angres. Ingenting ble fjernet: prøv igjen."
     }
   },
   "outgoing": {
@@ -7665,6 +8056,47 @@
         "name": "Signal-tjeneste (signal-cli)",
         "what": "Lar assistenten skrive og svare på Signal, som en Signalkonto knyttet til en telefon. Når den kjører, sett opp Signal i Administrasjon, Tilkoblede tjenester, og koble deretter til telefonen.",
         "removing": "Assistenten slutter å svare på Signal. Kontoens nøkler blir liggende på disken og kommer tilbake hvis du installerer den på nytt."
+      },
+      "tunnels": {
+        "name": "Tunneler (WireGuard, Tailscale)",
+        "what": "Lar assistenten nå nettsteder via en tilkobling hjemme eller en VPN, når et nettsted avviser adressen til denne serveren. Når den kjører, setter hver person opp sin egen i Min Bragnan, Internettutganger.",
+        "removing": "Internettutgangene via WireGuard eller Tailscale slutter å fungere, og det som bare går gjennom dem, stopper også: ingenting går direkte i stedet. De kommer tilbake hvis du installerer det på nytt."
+      }
+    },
+    "memory": {
+      "title": "Minne for hver tjeneste",
+      "intro": "Det meste hver tjeneste kan ta av denne serveren. Uten en grense kan én av dem etterlate ingenting til de andre.",
+      "needsManager": "Bragnan kan endre disse grensene med en knapp, når manageren kjører. Inntil da, på serveren, i mappen der Bragnan ble installert, for eksempel for 3 GB:",
+      "silent": "Manageren svarer ikke. Sjekk at containeren kjører med denne kommandoen, på serveren, i mappen der Bragnan ble installert:",
+      "onPlatform": "Plattformen din setter minnet for hver tjeneste: endre det der.",
+      "uses": "Bruker {used} av {most}.",
+      "usesUnlimited": "Bruker {used}, uten en grense.",
+      "limit": "{most} på det meste.",
+      "unlimited": "Uten en grense.",
+      "chosen": "Valgt her.",
+      "busy": "En annen jobb kjører. Vent til den er ferdig.",
+      "change": "Endre",
+      "changeOf": "Endre minnet for: {name}",
+      "most": "Minne, høyst",
+      "range": "Fra {min} til {max}, som er alt minnet på denne serveren.",
+      "auto": "Automatisk: {value}",
+      "empty": "Når feltet er tomt, velger Bragnan mengden.",
+      "belowUse": "Den bruker {used} nå: med mindre kan den stoppe midt i arbeidet.",
+      "restarts": "Bare denne tjenesten starter på nytt, når det som er i gang er ferdig. Hvis den ikke kjører med så mye minne, gir Bragnan den tilbake det den hadde.",
+      "api": {
+        "name": "Bragnan selv (API)",
+        "about": "Svarer på skjermer, telefonen og terminalen. Mer minne hjelper når mange bruker Bragnan samtidig."
+      },
+      "worker": {
+        "name": "Arbeid i bakgrunnen (worker)",
+        "about": "Svarer på forespørsler, leser filer og søker i minnene etter betydning. Mer minne hjelper med store filer, flere forespørsler samtidig og den presise søkemodellen."
+      },
+      "web": {
+        "name": "Skjermer (web)",
+        "about": "Sender skjermene til nettlesere. Den trenger sjelden mer."
+      },
+      "part": {
+        "about": "Denne valgfrie delen har en egen grense, atskilt fra resten av Bragnan."
       }
     },
     "backups": {
@@ -7685,7 +8117,23 @@
       "byHost": "Vertstjeneren min sikkerhetskopierer denne tjeneren",
       "byHostHelp": "Helse slutter da å be om sikkerhetskopier. Test en gjenoppretting fra tid til annen.",
       "what": "Sikkerhetskopien går til sikkerhetskopimappen i installasjonen. Bragnan fortsetter å fungere i mellomtiden.",
-      "kept": "Beholdt nå: {count, plural, one {siste sikkerhetskopi} other {siste # sikkerhetskopier}}{days, plural, =0 {} one {, ikke eldre enn # dag} other {, ikke eldre enn # dager}}{gb, plural, =0 {} other {, opptil # GB totalt}}."
+      "kept": "Beholdt nå: {count, plural, one {siste sikkerhetskopi} other {siste # sikkerhetskopier}}{days, plural, =0 {} one {, ikke eldre enn # dag} other {, ikke eldre enn # dager}}{gb, plural, =0 {} other {, opptil # GB totalt}}.",
+      "list": "Sikkerhetskopier på denne serveren",
+      "none": "Ingen i sikkerhetskopimappen ennå.",
+      "restore": "Gjenopprett",
+      "more": "{count, plural, one {Vis # eldre sikkerhetskopi} other {Vis # eldre sikkerhetskopier}}",
+      "blocked": {
+        "encrypted": "Kryptert: det som åpner den er ikke på denne serveren, og det er det som beskytter den. Gjenopprett den fra serveren, med nøkkelen din:",
+        "no_checksum": "Sjekksumfilen mangler, så det er ikke sikkert at sikkerhetskopien er hel. Gjenopprett den fra serveren:",
+        "no_room": "Disken har for lite plass igjen til å gjenopprette den trygt. Frigjør litt plass først."
+      },
+      "restoring": {
+        "everyone": "Alle går tilbake til det de hadde da denne sikkerhetskopien ble laget: samtaler, minne, filer, innstillinger og kontoer.",
+        "lost": "Det som ble gjort siden da er ikke lenger der.",
+        "first": "Det som er der nå blir sikkerhetskopiert først. Den sikkerhetskopien vil være øverst på denne listen.",
+        "stops": "Bragnan stopper mens den gjenopprettes: noen minutter, lenger med mange filer. Du må kanskje logge på igjen.",
+        "fails": "Hvis Bragnan ikke starter med den, kommer alt tilbake av seg selv slik det er nå."
+      }
     },
     "antivirus": {
       "title": "Antivirusadresse",
@@ -7724,11 +8172,18 @@
         "backing_up": "Sikkerhetskopierer",
         "downloading": "Laster ned den nye versjonen",
         "starting": "Starter den og kontrollerer at den svarer",
-        "going_back": "Det startet ikke: går tilbake til forrige versjon"
+        "going_back": "Det startet ikke: går tilbake til forrige versjon",
+        "restoring": "Setter tilbake databasen og filene"
       },
       "mainDomain": "Gjør {domain} til hoveddomenet",
       "restart": "Start Bragnan på nytt",
-      "reboot": "Start serveren på nytt"
+      "reboot": "Start serveren på nytt",
+      "memory": "Endre minnet: {part}",
+      "restore": "Gå tilbake til sikkerhetskopien fra {date}",
+      "restoring": {
+        "verifying": "Sjekker at sikkerhetskopien er hel",
+        "going_back": "Bragnan startet ikke med den: det som var der før, kommer tilbake"
+      }
     },
     "restart": {
       "title": "Omstart",
@@ -7878,9 +8333,6 @@
       "calendarFixed": "Et arrangement forblir i kalenderen det ble laget i.",
       "allDay": "Hele dagen",
       "startDate": "Startdato",
-      "startTime": "Starttid",
-      "endDate": "Sluttdato",
-      "endTime": "Sluttid",
       "lastDay": "Siste dag",
       "series": "Dette arrangementet gjentas: å endre det endrer hver forekomst.",
       "seriesOutlook": "Dette arrangementet gjentas: i Outlook endres bare denne forekomsten.",
@@ -7899,7 +8351,9 @@
       "delete": "Slett",
       "deleteConfirm": "Slett dette arrangementet?",
       "deleteSeriesConfirm": "Slett dette arrangementet og hver gang det gjentas?",
-      "create": "Opprett"
+      "create": "Opprett",
+      "starts": "Starter",
+      "ends": "Slutter"
     },
     "openDayWith": "Vis {day} ({count, plural, one {# oppføring} other {# oppføringer}})"
   },
@@ -8203,6 +8657,10 @@
       "agent_import_digest": "Leste hva som ble importert fra en annen assistent",
       "agent_import_run": "Importerte fra en annen assistent",
       "agent_import_archive_deleted": "Slettet arkivet til en import",
+      "agent_import_undo": "Tok bort det en import hadde brakt",
+      "backups_make": "Ba om en sikkerhetskopi av egne data",
+      "backups_delete": "Slettet en sikkerhetskopi av egne data",
+      "backups_restore": "Gikk tilbake til en sikkerhetskopi av egne data",
       "app_blocked": "Blokkerte en app",
       "app_draft_installed": "Installerte en app skrevet av assistenten",
       "app_draft_submitted": "Sendte en app skrevet av assistenten til registeret",
@@ -8320,6 +8778,7 @@
       "admin_models_choice": "Endret hvem som kan velge en modell per melding",
       "admin_models_code_on_performance": "Slå på eller av ytelsesmodeller for kode",
       "workspace_models_choice": "Endret hvem som kan velge en modell i et område",
+      "answer_sent": "Sendte noe til et API fra et svar",
       "api_connection_added": "Koblet til et API",
       "api_connection_proposed": "Foreslo et API for tilkobling",
       "api_connection_declined": "Avslo et foreslått API",
@@ -8331,7 +8790,11 @@
       "admin_user_role_changed": "Ga en konto en annen rolle",
       "admin_autonomy_changed": "Endret hvor mye Bragnan gjør uten å spørre",
       "admin_kits_install": "Ba om å få installert et vitenskapskit",
-      "admin_kits_remove": "Avinstallerte et vitenskapskit"
+      "admin_kits_remove": "Avinstallerte et vitenskapskit",
+      "way_out_added": "La til en internettutgang",
+      "way_out_changed": "Endret en internettutgang",
+      "way_out_removed": "Fjernet en internettutgang",
+      "app_connection_chosen": "Valgte tilkoblingen en app går gjennom"
     },
     "areas": {
       "admin": "administrasjon",
@@ -8339,6 +8802,7 @@
       "app": "apper",
       "apps": "apper",
       "auth": "innlogging",
+      "backups": "sikkerhetskopier",
       "bootstrap": "oppsett",
       "browser": "nettleseren",
       "chat": "samtaler",
@@ -8990,8 +9454,12 @@
       "share_progress": "Del fremdrift",
       "about_bragnan": "Slå opp hva Bragnan kan gjøre",
       "change_instance_setting": "Endre en innstilling for instansen",
+      "propose_setting": "Foreslå en innstilling",
       "teach_model": "Lær en liten modell en oppgave",
-      "train_robot": "Tren en robot i en simulering"
+      "train_robot": "Tren en robot i en simulering",
+      "app_from_answer": "Lag en app fra et svar",
+      "app_page_apis": "Se API-ene en app trenger",
+      "app_page_connect": "Koble en app til en API"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -9106,8 +9574,12 @@
       "share_progress": "Forteller deg hvordan en lang forespørsel går, mens den jobber.",
       "about_bragnan": "Vet hva Bragnan tilbyr her og gir deg veien til det.",
       "change_instance_setting": "Endrer en innstilling for alle på denne Bragnan, når en administrator godkjenner.",
+      "propose_setting": "Viser deg et kort med en innstilling fylt inn når en er i veien for det du ba om; ingenting endres før du godtar.",
       "teach_model": "Har eksempler skrevet for å lære en liten modell én oppgave, og sier hvor hver enkelt står.",
-      "train_robot": "Har en simulert robot som lærer ved å prøve, og sier hvor godt den gjør det."
+      "train_robot": "Har en simulert robot som lærer ved å prøve, og sier hvor godt den gjør det.",
+      "app_from_answer": "Gjør et svar med innstillinger eller knapper om til en av appene dine.",
+      "app_page_apis": "Ser på hvilke API-er appene dine trenger, og hvilke av tilkoblingene dine som passer.",
+      "app_page_connect": "Velger hvilken av API-tilkoblingene dine en app går gjennom."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -9222,8 +9694,12 @@
       "share_progress": "Under dypdykk sender den deg en kort melding om hva den har funnet så langt: i appen, og i chatte-appen forespørselen kom fra. Maks én per minutt. Den påvirker ingenting annet.",
       "about_bragnan": "Den leser listen over hva Bragnan gjør: hva som er klart, hva som er av eller ikke satt opp, hva du ikke har koblet til ennå, og hva rollen din ikke tillater. Den endrer ingenting, og ser ikke noe av innholdet i kontoene dine.",
       "change_instance_setting": "For administratorer: filstørrelser, plass per person, oppbevaring, innloggingsvarigheter, forespørselsgrenser, modellforsøk og læring. Den spør hver gang, i alle moduser, med nåværende verdi og den nye. Det som ber om passordet ditt eller en nøkkel (innlogging, nettverk, tillit, tjenester, chatteapper) endres aldri fra en samtale: den gir deg lenken til skjermen. Hver endring er i revisjonsloggen.",
+      "propose_setting": "Når noe er av, ikke satt opp eller satt for lavt hindrer den i å gjøre det du ba om, viser den et kort under svaret med innstillingen fylt inn, verdien nå og den nye. Ingenting endres før du godtar, med samme kontroller som skjermen: passordet ditt for det som er sensitivt, og selve skjermen, fylt inn, når en nøkkel er nødvendig. Det rollen din ikke dekker sendes til dine administratorer, hvis du vil. Den foreslår aldri en nøkkel, eller det som bestemmer hvem som logger inn eller hvis kode er pålitelig. Etter å ha lest en nettside eller en e-post, fyller den ikke inn noen adresse og ingenting som ber om et passord.",
       "teach_model": "Assistenten får hovedmodellen din til å skrive eksemplene, noe som teller i bruken din, og forteller deg når de kan leses. Den kan ikke lese dem for deg, velge tjenesten eller prisen, eller sende noe: det gjør bare du, på modellens side.",
-      "train_robot": "Roboten simuleres på denne serveren, i et verksted uten internett, i {$robotMinutes} til {$robotMostMinutes} minutter, én om gangen. Resultatet, en scene og en talltabell, går til Filer. Den kjører ingen ekte robot."
+      "train_robot": "Roboten simuleres på denne serveren, i et verksted uten internett, i {$robotMinutes} til {$robotMostMinutes} minutter, én om gangen. Resultatet, en scene og en talltabell, går til Filer. Den kjører ingen ekte robot.",
+      "app_from_answer": "Bevarer et tidligere svar i samtalen som siden til en app, ord for ord, når du ber om det. Det er et utkast bare du kan se: du blir spurt før det installeres, og nøklene dine er aldri i det.",
+      "app_page_apis": "Lister opp API-ene som sidene til de installerte appene dine leser eller sender til, med hva de ber om, og tilkoblingene dine til de samme API-ene. Det ser aldri nøklene dine, og endrer ingenting.",
+      "app_page_connect": "Setter opp en installert app med en av dine egne tilkoblinger, bare til API-en den appen ble laget for. Du godkjenner det først, med mindre du har bestemt noe annet; nøkkelen din forblir i hvelvet ditt, og du kan velge en annen tilkobling på skjermen til appen."
     }
   },
   "notFound": {
@@ -10002,6 +10478,46 @@
         "count": "Hvor mange",
         "days": "Ikke eldre enn, i dager",
         "gb": "Ikke mer enn, i GB, totalt"
+      },
+      "sandbox_programs": {
+        "name": "Programmer og nettleser",
+        "about": "Hva programmene assistenten skriver, MCP-serverne og nettleseren dens kan ta av denne serveren. En tom grense følger serverens minne og prosessorer.",
+        "runs": "Samtidig",
+        "runsHint": "Programmer og nettlesere sammen. De andre venter på tur.",
+        "run_memory_mb": "Minne for et program",
+        "run_memory_mbHint": "Et program som trenger mer stoppes.",
+        "run_cpus": "Prosessorer for et program",
+        "run_cpusHint": "Hvor raskt ett program kan arbeide.",
+        "run_pids": "Prosesser for et program",
+        "run_pidsHint": "Hvor mange ting ett program kan gjøre samtidig.",
+        "run_work_mb": "Diskplass for et program",
+        "run_work_mbHint": "For filene det leser og skriver. Tømmes når det avsluttes.",
+        "browser_memory_mb": "Minne for en nettleser",
+        "browser_memory_mbHint": "Tunge sider trenger mer."
+      },
+      "sandbox_workshops": {
+        "name": "Verksteder",
+        "about": "Hva verkstedene, der hver persons assistent installerer programvare, kan ta av denne serveren. En tom grense følger serverens minne og prosessorer.",
+        "workshops": "Åpne samtidig",
+        "workshopsHint": "Et verksted lukker seg selv når det ikke lenger er i bruk. De andre venter på tur.",
+        "workshop_memory_mb": "Minne for et verksted",
+        "workshop_memory_mbHint": "Brukes bare mens det er åpent.",
+        "workshop_cpus": "Prosessorer for et verksted",
+        "workshop_cpusHint": "Hvor raskt det installerer og beregner.",
+        "workshop_disk_mb": "Diskplass per person",
+        "workshop_disk_mbHint": "Hva hver persons verksted kan inneholde, de lagrede kopiene ikke medregnet.",
+        "workshop_keep_free_mb": "Alltid ledig på disken",
+        "workshop_keep_free_mbHint": "Under dette installerer verkstedene ingenting mer, slik at Bragnan aldri går tom for plass."
+      },
+      "sandbox_builds": {
+        "name": "Apper i Rust",
+        "about": "Hva bygging av en app i Rust kan ta av denne serveren. En tom grense følger serverens minne og prosessorer.",
+        "build_memory_mb": "Minne for en bygging",
+        "build_memory_mbHint": "Med for lite kan store apper ikke bygges.",
+        "build_cpus": "Prosessorer for en bygging",
+        "build_cpusHint": "Hvor raskt en app bygges.",
+        "build_work_mb": "Diskplass for en bygging",
+        "build_work_mbHint": "Tømmes når byggingen er ferdig."
       }
     },
     "amounts": {
@@ -10720,7 +11236,11 @@
       "agent_research": "Dyp forskning",
       "agent_run": "Forespørsel",
       "agent_import_digest": "Leser en import",
+      "apps_new_versions": "Leter etter nye versjoner av apper og ferdigheter",
       "agent_import_run": "Importerer fra en annen assistent",
+      "agent_import_undo": "Tar bort det en import brakte",
+      "backups_make": "Sikkerhetskopierer et medlems data",
+      "backups_restore": "Setter tilbake et medlems sikkerhetskopi",
       "apps_publications_check": "Forespørsel til katalogen om hva den bestemte",
       "apps_python_runtime": "Forbereder Python for apper",
       "apps_review": "Sikkerhetsgjennomgang av en app",
@@ -10743,6 +11263,7 @@
       "manager_backup": "Sikkerhetskopi",
       "manager_install": "Installerer en del av serveren",
       "manager_main_domain": "Endrer hoveddomenet",
+      "manager_memory": "Endrer minnet til en tjeneste",
       "manager_reboot": "Starter serveren på nytt",
       "manager_restart": "Starter Bragnan på nytt",
       "manager_uninstall": "Fjerner en del av serveren",
@@ -10768,7 +11289,8 @@
       "vault_sources_sync": "Synkroniser en passordbehandler",
       "voice_install": "Installer en stemme",
       "workshop_removals": "Fjern verkstedprogrammer",
-      "workshop_work": "Arbeid i verkstedet"
+      "workshop_work": "Arbeid i verkstedet",
+      "manager_restore": "Gjenoppretter en sikkerhetskopi av serveren"
     }
   },
   "hologram": {
@@ -10780,6 +11302,244 @@
       "made": "Åpne det den laget",
       "place": "Åpne {place}",
       "details": "Se alt den gjorde"
+    }
+  },
+  "memberBackups": {
+    "title": "Dine sikkerhetskopier",
+    "intro": "Alt du har i Bragnan på et gitt tidspunkt, lagret kryptert på denne serveren. Du kan gå tilbake til hvilken som helst.",
+    "byItself": "En blir også laget automatisk rett før en import, før en import angres, og før du går tilbake til en annen. De siste {$backupsByItself} av disse beholdes.",
+    "now": "Sikkerhetskopier nå",
+    "full": "Du beholder {$backupsAsked} sikkerhetskopier som du har bedt om, som er maks. Slett en for å lage en annen.",
+    "empty": "Ingen sikkerhetskopi ennå. Lag den første nå: det tar noen sekunder, og ingenting stopper i mellomtiden.",
+    "making": "Lages…",
+    "failed": "Denne sikkerhetskopien kunne ikke lages. Ingenting annet er endret.",
+    "reasons": {
+      "asked": "Bedt om av deg",
+      "before_import": "Før en import",
+      "before_undo": "Før en import ble angret",
+      "before_restore": "Før tilbakeføring"
+    },
+    "reasonInfo": {
+      "asked": "Du laget denne med «Sikkerhetskopier nå». Den blir værende til du sletter den.",
+      "before_import": "Laget automatisk rett før en import startet.",
+      "before_undo": "Laget automatisk rett før en import ble angret.",
+      "before_restore": "Laget automatisk rett før du gikk tilbake til en annen sikkerhetskopi. Gjenopprett den for å komme tilbake til der du var."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# samtale} other {# samtaler}}",
+      "memory": "{count, plural, one {# minne} other {# minner}}",
+      "documents": "{count, plural, one {# dokument i minnet} other {# dokumenter i minnet}}",
+      "people": "{count, plural, one {# person} other {# personer}}",
+      "files": "{count, plural, one {# fil} other {# filer}}",
+      "tasks": "{count, plural, one {# oppgave} other {# oppgaver}}",
+      "automations": "{count, plural, one {# automatisering} other {# automatiseringer}}",
+      "vault": "{count, plural, one {# element i hvelvet} other {# elementer i hvelvet}}",
+      "skills": "{count, plural, one {# ferdighet} other {# ferdigheter}}",
+      "events": "{count, plural, one {# hendelse} other {# hendelser}}",
+      "apps": "{count, plural, one {# app} other {# apper}}"
+    },
+    "nothing": "Ingenting ennå",
+    "size": "{size} på serveren",
+    "held": "{size} av filer du har slettet siden beholdes for den",
+    "restore": "Gjenopprett",
+    "delete": "Slett denne sikkerhetskopien",
+    "deleteConfirm": "Slette sikkerhetskopien fra {date}? Det du har nå endres ikke, men du vil ikke lenger kunne gå tilbake til det tidspunktet.",
+    "ask": {
+      "title": "Gå tilbake til {date}?",
+      "intro": "Alt du har i Bragnan blir igjen som det var da.",
+      "back": "Det du har slettet siden kommer tilbake.",
+      "changed": "Det som endret seg siden er igjen som det var.",
+      "removed": "Det du har lagt til siden forsvinner.",
+      "safe": "Det du har nå blir først sikkerhetskopiert. For å komme tilbake til det, gjenopprett den sikkerhetskopien.",
+      "wait": "Inntil det er ferdig, tar Bragnan imot ingen nye forespørsler. Det varer fra noen sekunder til noen minutter.",
+      "password": "Passordet ditt",
+      "passwordWhy": "Dette erstatter alt du har i Bragnan.",
+      "signInAgain": "Logg ut og inn igjen først: dette erstatter alt du har i Bragnan.",
+      "confirm": "Gå tilbake"
+    },
+    "going": {
+      "title": "Går tilbake til {date}",
+      "titleDone": "Du er tilbake til {date}",
+      "titleFailed": "Å gå tilbake til {date} fungerte ikke",
+      "saving": "Sikkerhetskopi av det du har nå",
+      "running": "Setter alt tilbake",
+      "closable": "Du kan lukke dette vinduet eller forlate siden: det fortsetter av seg selv.",
+      "nothingChanged": "Ingenting ble endret: du har det du hadde før.",
+      "same": "Ingenting hadde endret seg siden den sikkerhetskopien.",
+      "back": "{count, plural, one {# ting kom tilbake} other {# ting kom tilbake}}",
+      "changed": "{count, plural, one {# ting er igjen som det var} other {# ting er igjen som de var}}",
+      "removed": "{count, plural, one {# ting lagt til siden forsvant} other {# ting lagt til siden forsvant}}",
+      "comeBack": "For å komme tilbake til der du var, gjenopprett sikkerhetskopien «{reason}», som ble laget {time}.",
+      "show": "Se"
+    },
+    "left": {
+      "title": "Hva som ikke er i den",
+      "intro": "Når du går tilbake, blir dette som det er nå:",
+      "account": "Kontoen din: passord, pålogginger og enheter.",
+      "rights": "Hva du deler og hva du har tillatt: noe du har trukket tilbake siden kommer ikke tilbake av seg selv.",
+      "connections": "Tilkoblinger til andre tjenester: e-post, chatteapper, GitHub, nettlagring, kalendere. Det som er der blir der.",
+      "money": "Det som ble brukt.",
+      "private": "Private forespørsler.",
+      "outside": "Roboter, trente modeller og verksteder."
+    }
+  },
+  "waysOut": {
+    "title": "Internettutganger",
+    "intro": "Noen nettsteder avviser alt som kommer fra en server. Med en annen internettutgang ser de en annen adresse: den hjemme hos deg, for eksempel.",
+    "sharedTitle": "Internettutganger for alle",
+    "sharedIntro": "De er for alle medlemmer av denne instansen. Et medlems egen går foran disse.",
+    "fromInstance": "Fra din instans",
+    "fromInstanceIntro": "En administrator har satt opp disse for alle. Dine egne går først.",
+    "add": "Legg til en internettutgang",
+    "empty": "Ingen internettutgang ennå: alle nettsteder ser adressen til serveren.",
+    "start": "Den beste adressen er den hjemme hos deg, og den er gratis",
+    "startHint": "Nettsteder venter besøkende som er hjemme. De avviser ofte servere, og VPN-tjenester også.",
+    "others": "Se de andre valgene",
+    "order": "For hver bruk gjelder den første som er på.",
+    "free": "Gratis",
+    "freeInfo": "Koster ingenting.",
+    "limits": "Gratis med begrensninger",
+    "limitsInfo": "En gratisplan med begrenset trafikk eller begrenset valg.",
+    "paid": "Koster penger",
+    "paidInfo": "Krever et abonnement hos denne tjenesten.",
+    "own": "Din egen tilkobling",
+    "vpns": "VPN- og proxy-tjenester",
+    "needsTunnels": "Trenger «Tunneler»-delen av serveren, som ikke er installert.",
+    "tunnelsMissing": "Tailscale og WireGuard trenger «Tunneler»-delen av serveren, som ikke er installert.",
+    "tunnelsAsk": "En administrator kan installere den.",
+    "tunnelsInstall": "Installer den",
+    "service": "Ut via",
+    "chooseService": "Velg en tjeneste",
+    "services": {
+      "home_tailscale": {
+        "name": "Hjemme, med Tailscale",
+        "about": "En datamaskin, en Apple TV eller en liten boks som står på hjemme. Ingenting å endre på ruteren din.",
+        "one": "Installer Tailscale på en enhet som står på hjemme, og logg inn.",
+        "two": "I appen på den enheten, åpne «Exit node» og velg «Run as exit node».",
+        "three": "På Tailscales nettsted, åpne «Machines», deretter innstillingene for den enheten, og tillat den som exit node.",
+        "four": "Samme sted, i «Settings» og deretter «Keys», lag en auth key og lim den inn her."
+      },
+      "home_router": {
+        "name": "Hjemme, med ruteren min",
+        "about": "Ruteren din gir deg en fil, og ingenting annet må stå på. Den må ha en WireGuard-server.",
+        "one": "I innstillingene til ruteren din, åpne VPN-serveren og slå på WireGuard.",
+        "two": "Legg til en enhet for Bragnan: ikke bruk filen til telefonen din om igjen.",
+        "three": "Last ned filen og velg den her."
+      },
+      "home_pi": {
+        "name": "Hjemme, med en Raspberry Pi",
+        "about": "For rutere uten VPN-server: PiVPN gir deg en WireGuard-fil.",
+        "one": "Installer PiVPN på Raspberry Pi og velg WireGuard.",
+        "two": "På ruteren din, videresend porten PiVPN gir deg til Raspberry Pi.",
+        "three": "Legg til en klient for Bragnan med «pivpn add», og velg filen her."
+      },
+      "own_proxy": {
+        "name": "Min egen proxy",
+        "about": "En HTTP- eller SOCKS5-proxy du allerede har, på en offentlig adresse."
+      },
+      "other_vpn": {
+        "name": "En annen VPN",
+        "about": "En hvilken som helst tjeneste som gir en WireGuard-fil."
+      }
+    },
+    "vpnFile": "I kontoen din der, opprett en WireGuard-konfigurasjonsfil, for en ruter eller for Linux, og velg den her.",
+    "vpnLogin": "I kontoen din der, finn adressen og påloggingen til proxyen. De er ofte ikke de samme som for kontoen din.",
+    "vpnWarning": "Strenge nettsteder avviser ofte også adressene til VPN-tjenester. Den hjemme hos deg fungerer oftere, og den er gratis.",
+    "guide": "Les deres guide",
+    "guideOf": "Guide for {name}",
+    "label": "Navn",
+    "labelHint": "Hvis det står tomt, brukes navnet på tjenesten.",
+    "kind": "Type proxy",
+    "host": "Adresse",
+    "hostHint": "Du kan lime inn en hel adresse, med port og påloggingsinformasjon.",
+    "port": "Port",
+    "username": "Brukernavn (valgfritt)",
+    "password": "Passord (valgfritt)",
+    "file": "WireGuard-fil",
+    "fileHint": "Lim inn teksten, eller velg filen. Den lagres kryptert, og ingen kan lese den her igjen.",
+    "fileChoose": "Velg filen",
+    "key": "Auth key fra Tailscale",
+    "keyHint": "Den lagres kryptert. Tailscale logger ut enheter etter 180 dager: for å unngå det, slå av utløpet av nøkkelen for Bragnans enhet under «Machines».",
+    "kept": "Lagret. Fyll ut dette for å erstatte det.",
+    "device": "Enhet å gå ut via",
+    "deviceHint": "Enhetene i Tailscale-nettverket ditt som lar andre gå ut via dem.",
+    "deviceOff": "Av",
+    "deviceNone": "Ingen enhet lar andre gå ut via den ennå. Sjekk trinn 2 og 3 på enheten hjemme, og prøv igjen.",
+    "deviceUse": "Bruk denne",
+    "uses": "Hva som går gjennom den",
+    "use": {
+      "pages": "Lesing av sider",
+      "browser": "Nettleseren",
+      "apis": "Tilkoblede API-er",
+      "code": "Programmer"
+    },
+    "useHint": {
+      "pages": "Sider og dokumenter assistenten din leser.",
+      "browser": "Når assistenten din åpner et nettsted og klikker i det.",
+      "apis": "Tjenestene som er tilkoblet under «API-er».",
+      "code": "Programmer i sandkassen som får nå internett."
+    },
+    "rule": "Når",
+    "rules": {
+      "refused": "Når et nettsted avviser serveren",
+      "sites": "Bare for noen nettsteder",
+      "always": "Alltid"
+    },
+    "ruleHint": {
+      "refused": "Serveren prøver først. Hvis adressen blir avvist, prøves internettutgangen én gang. Ingenting blir tregere.",
+      "sites": "Disse nettstedene ser alltid internettutgangen, de andre ser serveren.",
+      "always": "Alle nettsteder ser internettutgangen. Sidene kommer i dens hastighet."
+    },
+    "codeRefused": "Et program sier ikke at et nettsted avviste det: med dette valget går programmer ut via serveren.",
+    "sites": "Nettsteder",
+    "sitesHint": "Én per linje. Det som er under et nettsted teller også: shop.example.com med example.com.",
+    "sitesShort": "{count, plural, one {For # nettsted} other {For # nettsteder}}",
+    "note": "Reglene til hvert nettsted gjelder fortsatt, og du svarer for det som går gjennom. Den som driver internettutgangen, ser hvilke nettsteder som besøkes, aldri hva du skriver der.",
+    "saveCheck": "Lagre og sjekk",
+    "again": "Sjekk igjen",
+    "edit": "Rediger",
+    "editOf": "Rediger {name}",
+    "check": "Sjekk",
+    "checkOf": "Sjekk {name}",
+    "remove": "Fjern {name}",
+    "removeConfirm": "Fjerne {name}? Nettsteder ser adressen til serveren igjen.",
+    "enabled": "Bruk {name}",
+    "close": "Ferdig",
+    "checking": "Går ut via {name}…",
+    "checkingHint": "Første gang kan ta opptil et minutt.",
+    "found": "Det fungerer: nettsteder ser {address}",
+    "foundIn": "Det fungerer: nettsteder ser {address} ({country})",
+    "seen": "Nettsteder ser {address}",
+    "seenIn": "Nettsteder ser {address} ({country})",
+    "checkedAt": "sjekket {date}",
+    "never": "Hvis den slutter å fungere, går ingenting ut via serveren i stedet: assistenten din sier fra.",
+    "status": {
+      "unchecked": "Ikke sjekket",
+      "ok": "Fungerer",
+      "same_address": "Skjuler ikke serveren",
+      "device": "Velg en enhet",
+      "failed": "Fungerer ikke",
+      "off": "Av"
+    },
+    "why": {
+      "unchecked": "Sjekk den for å se hvilken adresse nettsteder ser.",
+      "ok": "Ved siste sjekk så nettsteder dens adresse.",
+      "same_address": "Nettsteder ser fortsatt adressen til serveren, så den brukes ikke. Kontroller at enheten hjemme, eller proxyen, faktisk lar trafikken gå gjennom.",
+      "unreachable": "Ikke noe svar. Sjekk at den er på, og adressen.",
+      "login": "Den avviser brukernavnet, passordet eller nøkkelen.",
+      "site": "Den svarer, men når ikke noe nettsted.",
+      "address": "Adressen er ikke på det offentlige internett.",
+      "protocol": "Den svarer ikke som en proxy gjør. Prøv den andre typen.",
+      "device": "Velg enheten hjemme som det skal gå ut via.",
+      "device_off": "Enheten hjemme er av eller kan ikke finnes. Slå den på og sjekk igjen."
+    },
+    "refused": {
+      "title": "{site} avviser adressen til serveren",
+      "about": "Nettsteder gjør ofte dette mot servere. Hvis de så adressen hjemme hos deg, eller en VPNs, kunne det fungere.",
+      "setUp": "Sett opp en internettutgang",
+      "turnOn": "Bruk «{name}» for dette nettstedet",
+      "turnedOn": "«{name}» brukes nå når et nettsted avviser serveren. Spør igjen.",
+      "retry": "Spør igjen"
     }
   },
   "support": {

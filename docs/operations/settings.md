@@ -36,6 +36,19 @@ What asks for a key or for your password on its screen is never changed from a c
 services, single sign-on, chat apps, network and trust. The assistant gives the link instead. Design:
 [ADR-0111](../architecture/adr/0111-the-assistant-knows-bragnan.md).
 
+It can also **propose** a setting that is in the way of a request, on a card that the person accepts, or sends to the
+administrators whose role covers it:
+
+| What is proposed | What accepting does |
+|---|---|
+| Sizes, durations, limits of requests, models that do not answer, learning, research papers, notifications on phones | Applies at once |
+| Hosts of the private network Bragnan may reach, updates, counting this installation, a part of the server | Asks for the password, unless you signed in a moment ago |
+| A service with a key: web search, chat apps, Google, Microsoft, Dropbox… | Opens its form, filled in, for you to type the key |
+| Single sign-on, app catalogs and publishers, trusted proxies, calls from the chat to any address | Never proposed: the assistant gives the link |
+
+Once a request has read a web page or an email, no address and nothing that asks for a password is filled in any more.
+Design: [ADR-0140](../architecture/adr/0140-the-assistant-proposes-settings.md).
+
 ## Setting them on the server instead
 
 Each of these settings can also be a variable of the environment, for an install that is described
@@ -99,6 +112,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Updates that install themselves (`none`, `patch`, `minor` or `all`), the hour (`0` to `23`) | `BRAGNAN_AUTO_UPDATES`, `BRAGNAN_AUTO_UPDATE_HOUR` |
 | Whether this installation is counted (`on` or `off`; nothing is sent until someone answers), a starting value that the app can change ([what is sent](install-count.md)) | `BRAGNAN_INSTALL_COUNT` |
 | Which backups the manager keeps: how many, not older than in days, not more than in GB (`0`: no limit) | `BRAGNAN_BACKUP_KEEP`, `BRAGNAN_BACKUP_KEEP_DAYS`, `BRAGNAN_BACKUP_KEEP_GB` |
+| What the code sandbox may take of the server ([Limits](sandbox.md#limits)); set in the environment of the sandbox itself, not of Bragnan | `BRAGNAN_SANDBOX_MAX_RUNS`, `BRAGNAN_SANDBOX_MEMORY_MB`, `BRAGNAN_SANDBOX_CPUS`, `BRAGNAN_SANDBOX_PIDS`, `BRAGNAN_SANDBOX_WORK_MB`, `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB`, `BRAGNAN_SANDBOX_WORKSHOP_MAX`, `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB`, `BRAGNAN_SANDBOX_WORKSHOP_CPUS`, `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB`, `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB`, `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`, `BRAGNAN_SANDBOX_BUILD_CPUS`, `BRAGNAN_SANDBOX_BUILD_WORK_MB` |
+| The most memory each service may take, in **Administration → Server** where the [manager](manager.md) is installed, or with `./install.sh memory NAME MB`; read by `compose.yml` | `BRAGNAN_API_MEMORY`, `BRAGNAN_WORKER_MEMORY`, `BRAGNAN_WEB_MEMORY`, `BRAGNAN_VOICE_MEMORY`, `BRAGNAN_LOCAL_MODELS_MEMORY`, `BRAGNAN_ANTIVIRUS_MEMORY`, `BRAGNAN_SEARCH_MEMORY`, `BRAGNAN_SIGNAL_MEMORY` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose
 files passed one for every setting, and those installs can be set in the app too.
@@ -122,7 +137,8 @@ machine. An administrator's account in the app must not be enough to change them
 
 - the database, the vault's master key, the mode, the public address and the addresses the services
   listen on;
-- the [code sandbox](sandbox.md), the [voice service](voice.md), the
+- the [code sandbox](sandbox.md) (gVisor, its images, the engine's socket, its token, the sites it allows at most;
+  its limits are in the app), the [voice service](voice.md), the
   [local models service](local-models.md), the antivirus and the
   [manager](manager.md), which run beside Bragnan;
 - the release list updates come from and the key it is signed with ([Updates](updates.md));

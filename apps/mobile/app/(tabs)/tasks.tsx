@@ -1,6 +1,6 @@
 /** Tasks to do: add one, tick it off, see the done ones on demand. */
 import { useState } from "react";
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
@@ -10,6 +10,7 @@ import { Icon } from "@/ui/icons";
 import { Button, Field, Note } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
+import { Text } from "@/ui/Text";
 
 export default function Tasks() {
   const t = useTranslations("tasks");
@@ -122,6 +123,7 @@ export default function Tasks() {
                         : { dateStyle: "medium" },
                     ),
                   })}
+                  {task.repeat ? ` · ${t(`repeats.${task.repeat}`)}` : ""}
                 </Note>
               )}
             </View>

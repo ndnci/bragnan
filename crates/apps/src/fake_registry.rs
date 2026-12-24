@@ -190,6 +190,7 @@ fn summary(id: &str, versions: &Versions) -> Value {
         "categories": m.categories,
         "icon": m.icon.as_ref().map(|p| media_path(id, &m.version, p)),
         "latest": {"version": m.version, "bragnan": m.bragnan, "published_at": "2026-12-01T10:00:00Z"},
+        "replaces": m.replaces,
     })
 }
 
@@ -223,8 +224,10 @@ async fn search(State(s): State<Arc<Shared>>, Query(q): Query<BTreeMap<String, S
             (text.is_empty() || words.contains(&text))
                 && q.get("kind").is_none_or(|k| m.kind.as_str() == k)
                 && q.get("category").is_none_or(|c| m.categories.contains(c))
-                && q.get("ids")
-                    .is_none_or(|ids| ids.split(',').any(|i| i == id.as_str()))
+                && q.get("ids").is_none_or(|ids| {
+                    ids.split(',')
+                        .any(|i| i == id.as_str() || m.replaces.as_deref() == Some(i))
+                })
         })
         .map(|(id, versions)| summary(id, versions))
         .collect();

@@ -5,6 +5,7 @@
     "save": "Enregistrer",
     "back": "Retour",
     "error": "Une erreur s’est produite.",
+    "wrongPassword": "Ce mot de passe n'est pas correct.",
     "role": "Votre rôle sur cette instance ne le permet pas. Demandez à une personne qui y gère les comptes.",
     "offline": "Impossible de joindre {host}. Vérifiez votre connexion.",
     "done": "Terminé",
@@ -110,7 +111,9 @@
     "copied": "Copié",
     "table": "Tableau",
     "ticked": "Fait",
-    "notTicked": "Non fait"
+    "notTicked": "Non fait",
+    "appMade": "« {name} » est prête, en brouillon. Sur le site, regardez ce qu’elle peut faire, puis installez-la.",
+    "openDraft": "Ouvrir le brouillon"
   },
   "views": {
     "drawing": "Dessin…",
@@ -208,6 +211,61 @@
       "onAnother": "Ce modèle est trop détaillé pour la vue du téléphone. Ouvrez-le avec une autre application, ou dans Bragnan sur un ordinateur.",
       "open": "Ouvrir avec une autre application",
       "turn": "Faites glisser un doigt pour le faire pivoter."
+    },
+    "live": {
+      "settings": "Mise à jour des données",
+      "refresh": "Relire maintenant",
+      "stale": "Impossible de relire : voici ce qui était affiché avant.",
+      "empty": "{api} n’a rien à montrer ici.",
+      "ask": "Cette partie lit {asks} dans {api}. Vous avez choisi que Bragnan vous demande d’abord.",
+      "allow": "Lire",
+      "readsOnly": "Lecture seule : votre clé reste sur le serveur.",
+      "keep": "Conserver ce qui a été lu",
+      "keepHelp": "Rouvrir cette réponse dans ce délai ne demande rien à {api}.",
+      "keepNone": "Ne pas conserver",
+      "every": "Relire automatiquement",
+      "everyHelp": "Seulement quand la réponse est à l’écran.",
+      "everyNone": "Jamais",
+      "seconds": "{n, plural, one {# seconde} other {# secondes}}",
+      "minutes": "{n, plural, one {# minute} other {# minutes}}",
+      "hours": "{n, plural, one {# heure} other {# heures}}",
+      "days": "{n, plural, one {# jour} other {# jours}}",
+      "apis": "Ouvrir mes API",
+      "permissions": "Ouvrir Permissions",
+      "waysOut": "Ouvrir Voies de sortie",
+      "fix": "Demander à Bragnan de corriger",
+      "fixSay": "« {title} » n’a pas pu être lu dans {api}. Peux-tu corriger ?",
+      "fixSaySend": "Le bouton « {title} » n’a pas pu envoyer à {api}. Peux-tu corriger ?",
+      "unfinished": "Attendez la fin de la réponse.",
+      "sendTitle": "Envoyer à {api} ?",
+      "sendFields": "Ce que vous avez rempli est envoyé : {fields}.",
+      "sendWritten": "Rien d’autre sur vous n’est envoyé, seulement ce que contient cette réponse.",
+      "sendOnce": "La question ne sera plus posée pour ce bouton.",
+      "sendEach": "Ce bouton supprime quelque chose : la question est posée à chaque fois.",
+      "sentTo": "Envoyé à {api}.",
+      "said": "{api} a répondu : « {said} »",
+      "changed": "Ce qui est affiché vient de changer. Vérifiez, puis appuyez de nouveau.",
+      "again": "Remplir de nouveau",
+      "problems": {
+        "invalid": "Cette partie n’est pas écrite correctement.",
+        "waiting": "{api} attend votre approbation.",
+        "off": "L’API {api} est désactivée.",
+        "no_key": "L’API {api} n’a pas de clé qui fonctionne.",
+        "read_only": "L’API {api} peut être lue, mais pas modifiée. Vous pouvez autoriser les modifications dans ses réglages.",
+        "no_connection": "Aucune API nommée {api} n’est connectée.",
+        "not_allowed": "Vos permissions ne laissent pas Bragnan utiliser cette API.",
+        "unauthorized": "{api} a refusé la clé, ou la clé ne donne pas accès à cette partie.",
+        "not_found": "{api} n’a rien à cette adresse.",
+        "rate_limited": "{api} a reçu trop de demandes. Réessayez plus tard.",
+        "unreachable": "{api} ne répond pas pour le moment.",
+        "timeout": "{api} a mis trop de temps à répondre.",
+        "refused": "{api} a refusé la demande.",
+        "too_large": "{api} a envoyé trop de données pour les afficher ici.",
+        "not_json": "La réponse de {api} ne contient pas de données lisibles.",
+        "misfit": "La réponse de {api} ne correspond pas à ce qui était prévu ici.",
+        "way_out": "La voie de sortie choisie pour les API n’a rien laissé passer. Vérifiez-la, ou désactivez-la, dans Voies de sortie.",
+        "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie."
+      }
     }
   },
   "pick": {
@@ -258,6 +316,7 @@
   },
   "inbox": {
     "approvals": "En attente de votre réponse",
+    "proposals": "Demandé par des personnes",
     "notifications": "Notifications",
     "empty": "Rien de nouveau.",
     "markAll": "Tout marquer comme lu",
@@ -296,7 +355,15 @@
     "complete": "Marquer {title} comme faite",
     "reopen": "Marquer {title} comme à faire",
     "showDone": "Afficher les tâches faites",
-    "hideDone": "Masquer les tâches faites"
+    "hideDone": "Masquer les tâches faites",
+    "repeats": {
+      "daily": "Tous les jours",
+      "weekdays": "Du lundi au vendredi",
+      "weekly": "Toutes les semaines",
+      "biweekly": "Toutes les deux semaines",
+      "monthly": "Tous les mois",
+      "yearly": "Tous les ans"
+    }
   },
   "files": {
     "upload": "Envoyer",

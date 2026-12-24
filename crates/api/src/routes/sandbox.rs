@@ -104,6 +104,69 @@ impl From<bragnan_sandbox::fit::Capacity> for Capacity {
     }
 }
 
+/// The limits of the sandbox on this server (ADR-0133). They are changed as settings of the instance:
+/// `sandbox_programs`, `sandbox_workshops` and `sandbox_builds`.
+#[derive(Serialize, ToSchema)]
+#[schema(as = SandboxLimits)]
+pub struct Limits {
+    /// What the server has.
+    pub memory_mb: i64,
+    pub cpus: f64,
+    pub limits: Vec<LimitDto>,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = SandboxLimit)]
+pub struct LimitDto {
+    /// The field of the setting it is.
+    pub key: String,
+    /// What applies now.
+    pub value: f64,
+    pub source: LimitSource,
+    /// What this server is given when nobody chose.
+    pub recommended: f64,
+    pub min: f64,
+    pub max: f64,
+}
+
+#[derive(Serialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = SandboxLimitSource)]
+pub enum LimitSource {
+    /// It follows the server.
+    Auto,
+    /// Set in the app.
+    App,
+    /// Set on the server, in the sandbox's environment: not changed here.
+    Environment,
+}
+
+impl From<bragnan_sandbox::limits::Report> for Limits {
+    fn from(r: bragnan_sandbox::limits::Report) -> Self {
+        use bragnan_sandbox::limits::Source;
+        Self {
+            memory_mb: r.memory_mb,
+            cpus: r.cpus,
+            limits: r
+                .limits
+                .into_iter()
+                .map(|l| LimitDto {
+                    key: l.key,
+                    value: l.value,
+                    source: match l.source {
+                        Source::Auto => LimitSource::Auto,
+                        Source::App => LimitSource::App,
+                        Source::Environment => LimitSource::Environment,
+                    },
+                    recommended: l.recommended,
+                    min: l.min,
+                    max: l.max,
+                })
+                .collect(),
+        }
+    }
+}
+
 /// Where an image of the sandbox pulled on demand stands.
 #[derive(Serialize, ToSchema)]
 #[schema(as = SandboxBuildImage)]
@@ -145,6 +208,8 @@ pub struct SandboxDto {
     /// The sites programs and the browser may reach, inside what the controller allows; `None`:
     /// everything the controller allows.
     pub sites: Option<Vec<String>>,
+    /// Its limits; absent when its controller does not answer, or is of an earlier version.
+    pub limits: Option<Limits>,
 }
 
 /// The sites programs and the browser may reach (ADR-0045).
@@ -162,9 +227,12 @@ async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
     let chosen = features::chosen(&mut tx).await?;
     let sites = features::sites(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
-    let health = match &state.sandbox {
-        Some(c) => c.health().await.ok(),
-        None => None,
+    let (health, limits) = match &state.sandbox {
+        Some(c) => {
+            let (health, limits) = tokio::join!(c.health(), c.limits());
+            (health.ok(), limits.ok().flatten().map(Limits::from))
+        }
+        None => (None, None),
     };
     let controller = health.map(|h| Capabilities {
         isolation: h.isolation,
@@ -184,6 +252,7 @@ async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
         features: on,
         chosen,
         sites,
+        limits,
     })
 }
 
@@ -302,30 +371,43 @@ pub async fn answer(
     Path(feature): Path<Feature>,
     Json(req): Json<AnswerBody>,
 ) -> ApiResult<Json<SandboxDto>> {
-    if !req.accept {
-        requests::decline(&state.db, ctx.scope(), feature).await?;
-        return Ok(Json(view(&state, ctx.scope()).await?));
+    settle(&state, ctx.scope(), feature, req.accept).await?;
+    Ok(Json(view(&state, ctx.scope()).await?))
+}
+
+/// Answers everyone who asked for a feature, and turns it on when that is all it takes.
+pub(super) async fn settle(
+    state: &AppState,
+    scope: Scope,
+    feature: Feature,
+    accept: bool,
+) -> Result<(), Error> {
+    if !accept {
+        return requests::decline(&state.db, scope, feature).await;
     }
     if feature.set_up_in().is_some() {
-        let on = features_on(&state, ctx.scope()).await?;
         // Those that can be seen to work have to; a chat app or a kit is one among many.
-        if !matches!(feature, Feature::ChatApp | Feature::Kit) && !feature.is_on(&here(&state, on)) {
+        if !matches!(feature, Feature::ChatApp | Feature::Kit) && !is_on(state, scope, feature).await? {
             let why = "Set it up on its screen first.";
-            return Err(Error::new(ErrorKind::Conflict, why).into());
+            return Err(Error::new(ErrorKind::Conflict, why));
         }
-        requests::done(&state.db, ctx.scope(), feature).await?;
-        return Ok(Json(view(&state, ctx.scope()).await?));
+        return requests::done(&state.db, scope, feature).await;
     }
     let Some(sandbox) = state.sandbox.as_ref() else {
         let why = "The code sandbox is installed in Administration, Server.";
-        return Err(Error::new(ErrorKind::Conflict, why).into());
+        return Err(Error::new(ErrorKind::Conflict, why));
     };
     if let Some(why) = feature.impossible(&sandbox.health().await?) {
-        return Err(Error::new(ErrorKind::Conflict, why).into());
+        return Err(Error::new(ErrorKind::Conflict, why));
     }
     let initial = Features::from_config(&state.cfg);
-    requests::turn_on(&state.db, ctx.scope(), feature, initial, sandbox).await?;
-    Ok(Json(view(&state, ctx.scope()).await?))
+    requests::turn_on(&state.db, scope, feature, initial, sandbox).await?;
+    Ok(())
+}
+
+pub(super) async fn is_on(state: &AppState, scope: Scope, feature: Feature) -> Result<bool, Error> {
+    let on = features_on(state, scope).await?;
+    Ok(feature.is_on(&here(state, on)))
 }
 
 #[utoipa::path(put, operation_id = "setSandboxSites", path = "/api/v1/admin/sandbox/sites", tag = "agent",

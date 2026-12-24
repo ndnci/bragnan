@@ -1,6 +1,6 @@
 /** The person's files: browse folders, open a file in another app, upload one from the phone. */
 import { useState } from "react";
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { useRouter } from "expo-router";
@@ -15,6 +15,7 @@ import { Icon } from "@/ui/icons";
 import { Button, Note, Row } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
+import { Text } from "@/ui/Text";
 
 interface Place {
   id: string | null;

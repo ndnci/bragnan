@@ -65,6 +65,8 @@ pub struct Error {
     pub kind: ErrorKind,
     pub message: String,
     pub fields: Vec<FieldError>,
+    /// What is full, when that is why (ADR-0142).
+    pub blocked: Option<Box<crate::blocks::Blocked>>,
     pub source: Option<Box<dyn std::error::Error + Send + Sync>>,
 }
 
@@ -76,6 +78,7 @@ impl Error {
             kind,
             message: message.into(),
             fields: Vec::new(),
+            blocked: None,
             source: None,
         }
     }
@@ -85,11 +88,19 @@ impl Error {
         self
     }
 
+    /// Something is full: what, and what can be done, goes with the error.
+    #[must_use]
+    pub fn blocked(mut self, blocked: crate::blocks::Blocked) -> Self {
+        self.blocked = Some(Box::new(blocked));
+        self
+    }
+
     pub fn validation(fields: Vec<FieldError>) -> Self {
         Self {
             kind: ErrorKind::Validation,
             message: "One or more fields are invalid.".into(),
             fields,
+            blocked: None,
             source: None,
         }
     }
@@ -99,6 +110,17 @@ impl Error {
             field: field.into(),
             code: code.into(),
         }])
+    }
+
+    /// Refused because of what is going on now. The code lets a screen say why in the person's language
+    /// (`errors.fields`): without it, a conflict only means that something already exists.
+    pub fn conflict(field: &str, code: &str, message: impl Into<String>) -> Self {
+        let mut e = Self::new(ErrorKind::Conflict, message);
+        e.fields.push(FieldError {
+            field: field.into(),
+            code: code.into(),
+        });
+        e
     }
 
     pub fn not_found() -> Self {

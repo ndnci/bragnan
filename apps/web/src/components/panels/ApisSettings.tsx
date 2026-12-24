@@ -76,6 +76,8 @@ const ERRORS = [
   "refused",
   "https_required",
   "not_graphql",
+  "way_out",
+  "address_refused",
   "not_openapi",
   "no_operations",
   "no_schema",
@@ -883,7 +885,18 @@ function CustomFields({
 
 const firstAddress = (s: ApiService | undefined) => s?.default_address ?? s?.choices[0] ?? "";
 
-function AddApi({ opened, onClose }: { opened: boolean; onClose: () => void }) {
+export function AddApi({
+  opened,
+  start,
+  onAdded,
+  onClose,
+}: {
+  opened: boolean;
+  /** What an app says of the API it needs (ADR-0139): only the key is left to give. */
+  start?: { service?: string; setup?: ApiSetup; name: string; changes: boolean };
+  onAdded?: (connection: ApiConnection) => void;
+  onClose: () => void;
+}) {
   const t = useTranslations("apis");
   const tc = useTranslations();
   const notify = useNotify();
@@ -891,18 +904,19 @@ function AddApi({ opened, onClose }: { opened: boolean; onClose: () => void }) {
   const options = useServiceOptions(services);
   const create = useCreateApiConnection();
   const errs = useFieldErrors(create.error);
-  const [chosen, setChosen] = useState<string | null>(null);
-  const [name, setName] = useState("");
-  const [address, setAddress] = useState("");
-  const [custom, setCustom] = useState(blank);
+  const [chosen, setChosen] = useState<string | null>(start?.service ?? (start?.setup ? OTHER : null));
+  const [name, setName] = useState(start?.name ?? "");
+  const [typed, setAddress] = useState<string | null>(null);
+  const [custom, setCustom] = useState(start?.setup ? customOf(start.setup) : blank);
   const [key, setKey] = useState(noKey);
-  const [changes, setChanges] = useState(false);
+  const [changes, setChanges] = useState(start?.changes ?? false);
   const service = services?.find((s) => s.id === chosen);
+  const address = typed ?? firstAddress(service);
   const auth = service ? service.auth : authOf(custom);
   const close = () => {
     setChosen(null);
     setName("");
-    setAddress("");
+    setAddress(null);
     setCustom(blank);
     setKey(noKey);
     setChanges(false);
@@ -928,6 +942,7 @@ function AddApi({ opened, onClose }: { opened: boolean; onClose: () => void }) {
             {
               onSuccess: (c) => {
                 notify.saved(t("added", { name: c.name }));
+                onAdded?.(c);
                 close();
               },
               onError: (err) => {
@@ -946,7 +961,7 @@ function AddApi({ opened, onClose }: { opened: boolean; onClose: () => void }) {
           error={errs.service}
           onChange={(v) => {
             setChosen(v);
-            setAddress(firstAddress(services?.find((s) => s.id === v)));
+            setAddress(null);
             setKey(noKey);
             create.reset();
           }}
@@ -1101,7 +1116,7 @@ export function ApiReview({ id, proposed }: { id: string; proposed: boolean }) {
   const c = data.find((x) => x.id === id);
   if (c?.proposal)
     return (
-      <section aria-label={t("proposed.title")} data-testid="api-review" className="shrink-0">
+      <section aria-label={t("proposed.title")} data-testid="api-review" data-decide="" className="shrink-0">
         <ul className="m-0 list-none p-0">
           <ProposalRow connection={c} />
         </ul>

@@ -18,11 +18,19 @@ import { useTranslations } from "next-intl";
 import { type KeyboardEvent, type ReactNode, useEffect, useState } from "react";
 import { filterOptions, hasSearch, type Option, type OptionData, optionsOf } from "@/lib/options";
 
+/** `run` gets what was being searched: the name of what to make, most often. */
+export type ListAction = { label: string; icon?: ReactNode; run: (search: string) => void };
+
+/** The value of the option an action is, which no real option has. */
+const ACTION = "bragnan:action:";
+
 /** What a list takes, single or multiple: the look and the field around it are Mantine's. */
 type Common = {
   data: OptionData;
   label?: ReactNode;
   description?: ReactNode;
+  /** Under the field, so that it stays in line with the one beside it. */
+  inputWrapperOrder?: ("label" | "input" | "description" | "error")[];
   error?: ReactNode;
   placeholder?: string;
   "aria-label"?: string;
@@ -40,6 +48,8 @@ type Common = {
   filter?: (option: Option, search: string) => boolean;
   /** What is searched can be taken as it is, when no option says it: a model nobody listed yet. */
   creatable?: boolean;
+  /** What the list can do besides choosing, always at its end: make what is missing, manage the list. */
+  actions?: ListAction[];
   comboboxProps?: ComboboxProps;
   /** The search, for a list whose options come from the server as someone types. */
   searchValue?: string;
@@ -81,12 +91,13 @@ export function Select({
   nothingFoundMessage,
   filter,
   creatable,
+  actions,
   comboboxProps,
   searchValue,
   onSearchChange,
   ...field
 }: SelectProps) {
-  const list = useList({ data, filter, creatable, searchValue, onSearchChange });
+  const list = useList({ data, filter, creatable, actions, searchValue, onSearchChange });
   // The chosen option may leave the list, when the server answers another search.
   const [kept, setKept] = useState<Option | null>(null);
   const chosen =
@@ -101,6 +112,7 @@ export function Select({
       store={list.store}
       size={field.size}
       onOptionSubmit={(v) => {
+        if (list.act(v)) return;
         const next = allowDeselect && v === value ? null : v;
         setKept(list.all.find((o) => o.value === next) ?? null);
         if (next !== value) onChange(next);
@@ -147,6 +159,7 @@ export function MultiSelect({
   nothingFoundMessage,
   filter,
   creatable,
+  actions,
   comboboxProps,
   searchValue,
   onSearchChange,
@@ -154,7 +167,7 @@ export function MultiSelect({
   "data-autofocus": autofocus,
   ...field
 }: MultiSelectProps) {
-  const list = useList({ data, filter, creatable, searchValue, onSearchChange });
+  const list = useList({ data, filter, creatable, actions, searchValue, onSearchChange });
   const without = (v: string) => onChange(value.filter((x) => x !== v));
   const full = maxValues !== undefined && value.length >= maxValues;
 
@@ -163,6 +176,7 @@ export function MultiSelect({
       store={list.store}
       size={field.size}
       onOptionSubmit={(v) => {
+        if (list.act(v)) return;
         if (value.includes(v)) without(v);
         else if (!full) onChange([...value, v]);
         if (list.search) list.setSearch("");
@@ -219,12 +233,15 @@ type ListState = {
   search: string;
   setSearch: (search: string) => void;
   typeAhead: (e: KeyboardEvent) => void;
+  actions: ListAction[];
+  /** Does the action an option stands for; false when the option is a real one. */
+  act: (value: string) => boolean;
 };
 
 function useList(
-  props: Pick<Common, "data" | "filter" | "creatable" | "searchValue" | "onSearchChange">,
+  props: Pick<Common, "data" | "filter" | "creatable" | "actions" | "searchValue" | "onSearchChange">,
 ): ListState {
-  const { data, filter, creatable, searchValue, onSearchChange } = props;
+  const { data, filter, creatable, actions = [], searchValue, onSearchChange } = props;
   const [own, setOwn] = useState("");
   const search = searchValue ?? own;
   const setSearch = (next: string) => {
@@ -261,6 +278,13 @@ function useList(
     searchable,
     search,
     setSearch,
+    actions,
+    act: (value) => {
+      if (!value.startsWith(ACTION)) return false;
+      store.closeDropdown();
+      actions[Number(value.slice(ACTION.length))]?.run(typed);
+      return true;
+    },
     // Typing on the closed field searches at once; a short list goes to the option it starts.
     typeAhead: (e) => {
       if (e.key.length !== 1 || e.key === " " || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -302,6 +326,7 @@ function List(props: { list: ListState; chosen: string[]; nothing?: ReactNode; f
             </span>
             {o.hint && <span className="block text-[11px] leading-4 opacity-70">{o.hint}</span>}
           </span>
+          {o.badge && <span className="inline-flex h-[1lh] shrink-0 items-center">{o.badge}</span>}
           {on && <CheckIcon size={11} className="h-[1lh] shrink-0 opacity-60" />}
         </span>
       </Combobox.Option>
@@ -348,6 +373,18 @@ function List(props: { list: ListState; chosen: string[]; nothing?: ReactNode; f
             <Combobox.Empty>{props.nothing ?? t("noMatch")}</Combobox.Empty>
           )}
         </ScrollArea.Autosize>
+        {list.actions.length > 0 && (
+          <div className="mt-1 border-t border-line pt-1">
+            {list.actions.map((a, i) => (
+              <Combobox.Option key={a.label} value={`${ACTION}${i}`} aria-selected={false}>
+                <span className="flex items-center gap-2 text-accent">
+                  {a.icon && <span className="inline-flex shrink-0">{a.icon}</span>}
+                  {a.label}
+                </span>
+              </Combobox.Option>
+            ))}
+          </div>
+        )}
       </Combobox.Options>
     </Combobox.Dropdown>
   );

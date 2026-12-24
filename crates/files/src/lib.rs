@@ -17,6 +17,7 @@ pub mod picture;
 pub mod scan;
 pub mod sniff;
 
+use bragnan_core::blocks::{Blocked, Kind};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx, tries};
 use bragnan_storage::{SharedStore, Staged};
@@ -592,6 +593,11 @@ fn changed_since(file: &File, base: Option<i32>) -> Result<(), Error> {
     Err(e)
 }
 
+/// Whole megabytes, as limits are shown.
+fn mb(bytes: i64) -> u32 {
+    u32::try_from(bytes / (1024 * 1024)).unwrap_or(0)
+}
+
 /// Stores a staged upload and records it. The staged file is left for the caller to discard.
 pub async fn store_upload(
     db: &Db,
@@ -615,7 +621,7 @@ pub async fn store_upload(
             field: "file".into(),
             code: "quota".into(),
         });
-        return Err(e);
+        return Err(e.blocked(Blocked::new(Kind::StorageQuota).at(mb(u.used), mb(q))));
     }
     let target = match up.replace {
         Some(id) => {
@@ -909,6 +915,37 @@ pub async fn trash(tx: &mut Tx, id: Uuid) -> Result<File, Error> {
     .await
     .map_err(db_err)?;
     get(tx, id).await
+}
+
+/// Moves files to the trash at once, with the folders that this leaves empty.
+pub async fn trash_many(tx: &mut Tx, ids: &[Uuid]) -> Result<u64, Error> {
+    let left: Vec<Option<Uuid>> = sqlx::query_scalar(
+        "UPDATE files SET deleted_at = now(), deleted_by = app_user() WHERE id = ANY ($1) AND deleted_at IS NULL
+         RETURNING folder_id",
+    )
+    .bind(ids)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let n = left.len() as u64;
+    let mut folders: Vec<Uuid> = left.into_iter().flatten().collect();
+    // From the deepest up: a folder empties when those it held did.
+    while !folders.is_empty() {
+        folders.sort_unstable();
+        folders.dedup();
+        let above: Vec<Option<Uuid>> = sqlx::query_scalar(
+            "UPDATE folders d SET deleted_at = now() WHERE d.id = ANY ($1) AND d.deleted_at IS NULL
+               AND NOT EXISTS (SELECT 1 FROM files f WHERE f.folder_id = d.id AND f.deleted_at IS NULL)
+               AND NOT EXISTS (SELECT 1 FROM folders c WHERE c.parent_id = d.id AND c.deleted_at IS NULL)
+             RETURNING d.parent_id",
+        )
+        .bind(&folders)
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        folders = above.into_iter().flatten().collect();
+    }
+    Ok(n)
 }
 
 /// Restores a file from the trash, to its folder when that still exists (else the root).

@@ -7,6 +7,9 @@ when the person asks for an app (or agrees to your suggestion of one). Use Pytho
 person asks for it and the instance has Python apps on (topic `python`), Rust only when the
 person asks for it (topic `rust`).
 
+An answer the person already has, with sliders, fields, quantities or views of an API, becomes an app
+with `app_from_answer`: write nothing yourself.
+
 ## The workflow
 
 0. Before writing anything, look in the app catalog with `app_catalog_search`: when a published
@@ -84,5 +87,14 @@ text, like real calls). Use realistic, invented data, never the person's.
 ```
 
 `screens` (up to 4; one `main` light screen by default) may set `theme` (`light`, `dark`),
-`locale`, `width` and `height`, and override `calls`. Publishing needs at least one screenshot
+`locale`, `width` and `height`, and override `calls`. An app without an interface is shown by an
+answer that uses it, drawn for you: give each of its screens an `answer` (its `text` is Markdown: a
+list, a table), in place of `calls`.
+
+```json
+{ "screens": [{ "name": "list", "answer": {
+  "question": "Add oat milk and bread to the shopping list", "tool": "add_items",
+  "text": "Done. Your list:\n\n- [ ] Oat milk, 2 L\n- [ ] Bread" } }] }
+```
+ Publishing needs at least one screenshot
 and a `homepage` or `author.url` in the manifest.

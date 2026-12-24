@@ -23,7 +23,16 @@ import { OpenOption } from "./OptionsSettings";
 import { ListSkeleton } from "./ui";
 import { Select } from "../Select";
 
-const FOLDERS = ["openclaw", "hermes", "claude_code", "path"] as const;
+const FOLDERS = [
+  "openclaw",
+  "hermes",
+  "claude_code",
+  "nanobot",
+  "zeroclaw",
+  "nullclaw",
+  "picoclaw",
+  "path",
+] as const;
 type FolderChoice = (typeof FOLDERS)[number];
 
 /** Codes of the `ssh` field the server answers with, each with its own explanation. */

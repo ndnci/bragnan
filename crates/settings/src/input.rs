@@ -72,6 +72,25 @@ pub fn read(
     Ok(values)
 }
 
+/// Checks values that are only proposed (ADR-0140), whatever else the setting needs: each field alone, since
+/// a key may be missing, which the person types. Never a key: the error is then `secret`.
+pub fn proposed(
+    unit: &'static Unit,
+    typed: &HashMap<String, Option<String>>,
+) -> Result<std::collections::BTreeMap<String, String>, Error> {
+    let mut values = std::collections::BTreeMap::new();
+    for (name, given) in typed {
+        let f = unit.field(name).ok_or_else(|| Error::field(name, "unknown"))?;
+        if f.kind == Kind::Secret {
+            return Err(Error::field(name, "secret"));
+        }
+        if let Some(v) = normal(f, given.as_deref().unwrap_or_default())? {
+            values.insert(name.clone(), v);
+        }
+    }
+    Ok(values)
+}
+
 /// A value as the configuration reads it, or `None` when it is empty.
 fn normal(f: &Field, typed: &str) -> Result<Option<String>, Error> {
     let invalid = || Error::field(f.name, "invalid");
@@ -106,6 +125,14 @@ fn normal(f: &Field, typed: &str) -> Result<Option<String>, Error> {
         Kind::Number { min, max, zero } => {
             let n: u64 = text.parse().map_err(|_| invalid())?;
             if !((min..=max).contains(&n) || (zero && n == 0)) {
+                return Err(Error::field(f.name, "out_of_range"));
+            }
+            n.to_string()
+        }
+        Kind::Decimal { min, max } => {
+            // Written with a comma in many languages.
+            let n: f64 = text.replace(',', ".").parse().map_err(|_| invalid())?;
+            if !(min as f64 / 10.0..=max as f64 / 10.0).contains(&n) {
                 return Err(Error::field(f.name, "out_of_range"));
             }
             n.to_string()

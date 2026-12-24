@@ -1,8 +1,7 @@
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import {
   Pressable,
   StyleSheet,
-  Text,
   View,
   type LayoutChangeEvent,
   type StyleProp,
@@ -12,6 +11,7 @@ import { parseInline } from "@bragnan/client";
 import type { Tone } from "@bragnan/client/views";
 import { Markdown, Words } from "../Markdown";
 import { useTheme, type Theme } from "../theme";
+import { Text } from "@/ui/Text";
 
 /** One line of text: its marks, and its formulas with the values of now. */
 export function Line({ children, style }: { children: string; style?: StyleProp<TextStyle> }) {
@@ -34,6 +34,9 @@ export function Small({ children, style }: { children: ReactNode; style?: StyleP
   return <Text style={[styles.small, { color: theme.muted }, style]}>{children}</Text>;
 }
 
+/** What acts on the whole view around, whichever it is: how a live one is kept up to date. */
+export const FrameActions = createContext<ReactNode>(null);
+
 /** The place of a view in the answer, under its title, with what acts on it at the end of the line. */
 export function Frame({
   title,
@@ -48,17 +51,20 @@ export function Frame({
   children: ReactNode;
 }) {
   const theme = useTheme();
+  const around = useContext(FrameActions);
   return (
     <View style={[styles.frame, !bare && [styles.framed, { borderColor: theme.line }]]}>
-      {(title || actions) && (
+      {(title || actions || around) && (
         <View style={styles.head}>
           <View style={styles.grow} accessibilityRole="header">
             {title && <Line style={styles.title}>{title}</Line>}
           </View>
           {actions}
+          {around && <View style={styles.around}>{around}</View>}
         </View>
       )}
-      {children}
+      {/* A view inside this one has its own. */}
+      <FrameActions.Provider value={null}>{children}</FrameActions.Provider>
     </View>
   );
 }
@@ -107,6 +113,7 @@ const styles = StyleSheet.create({
   framed: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 12, padding: 12 },
   head: { flexDirection: "row", alignItems: "center", gap: 10 },
   grow: { flex: 1 },
+  around: { flexDirection: "row", alignItems: "center" },
   title: { fontWeight: "600" },
   act: { minHeight: 32, justifyContent: "center" },
   tag: {
