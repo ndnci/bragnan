@@ -1,8 +1,16 @@
 "use client";
 
-import { ActionIcon, Button, Tooltip, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Alert, Button, Tooltip, UnstyledButton } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconBrowser, IconPlayerPause, IconPlayerPlay, IconRefresh, IconRoute } from "@tabler/icons-react";
+import { modelFailure } from "@bragnan/client/modelTrouble";
+import {
+  IconAlertTriangle,
+  IconBrowser,
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconRefresh,
+  IconRoute,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -21,6 +29,7 @@ import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { choicePlace } from "../composer/ModelPicker";
 import { BlockedNote } from "./BlockedNote";
+import { OriginalError } from "./ModelTrouble";
 import { SlowNote } from "./SlowNote";
 import { useNotify } from "../panels/ui";
 import { useCurrentWorkspace } from "../WorkspaceIcon";
@@ -106,6 +115,7 @@ export function RunSpeech({
         data-apart={aside || undefined}
         data-tone={tone}
         data-tall={approval ? "" : undefined}
+        data-wide={!approval && view.phase === "failed" ? "" : undefined}
         data-inline={inline || undefined}
         data-testid="run-speech"
       >
@@ -367,15 +377,25 @@ function Failure({
   const canChoose = choiceFailed || (modelFailed && choice.data?.allowed === true);
   const clearChoice = useClearModelChoice();
   const canReset = choiceFailed && (nextModel !== null || (choice.data?.kept ?? null) !== null);
+  const tm = useTranslations("modelTrouble");
   if (!error) return null;
+  const failure = modelFailure(error.code);
   return (
-    <div role="alert" className="mt-1 text-start">
-      <p className="m-0 text-xs text-muted [overflow-wrap:anywhere]">
-        {choiceFailed
-          ? t(`errors.${error.code}`)
-          : error.code === "worker_lost"
-            ? t("errors.worker_lost")
-            : error.message}
+    <Alert
+      color="red"
+      variant="transparent"
+      p={0}
+      className="mt-1.5 text-start"
+      icon={<IconAlertTriangle size={18} aria-hidden="true" />}
+    >
+      <p className="m-0 text-xs [overflow-wrap:anywhere]">
+        {failure
+          ? tm(`failed.${failure}`)
+          : choiceFailed
+            ? t(`errors.${error.code}`)
+            : error.code === "worker_lost"
+              ? t("errors.worker_lost")
+              : error.message}
       </p>
       <div className="mt-2.5 flex flex-wrap gap-2">
         {needsModels ? (
@@ -418,6 +438,11 @@ function Failure({
           </Button>
         )}
       </div>
-    </div>
+      {failure && error.message && (
+        <div className="mt-1.5">
+          <OriginalError text={error.message} apart />
+        </div>
+      )}
+    </Alert>
   );
 }

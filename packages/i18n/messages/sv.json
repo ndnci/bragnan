@@ -1873,7 +1873,8 @@
       "researchOff": "Stäng av djup forskning",
       "over": "Denna förfrågan är över.",
       "researchNotAllowed": "Din roll inkluderar inte djup forskning."
-    }
+    },
+    "readsPictures": "Bytte till {model}, som läser bilder"
   },
   "blocks": {
     "kinds": {
@@ -9446,6 +9447,36 @@
         "all": "Vilken modell som helst",
         "list": "{count, plural, one {# modell} other {# modeller}}"
       }
+    },
+    "readsPictures": "Läser bilder.",
+    "textOnly": "Läser bara text, inte bilder."
+  },
+  "modelTrouble": {
+    "title": "Det ursprungliga felet",
+    "original": "Visa det ursprungliga felet",
+    "hideOriginal": "Dölj det ursprungliga felet",
+    "failed": {
+      "auth_failed": "Modellens leverantör vägrade nyckeln. Kontrollera den i modellinställningarna eller välj en annan modell.",
+      "rate_limited": "Modellens leverantör får för många förfrågningar. Försök igen om en minut eller välj en annan modell.",
+      "quota_exceeded": "Det finns ingen kredit kvar hos modellens leverantör. Lägg till kredit på leverantörens webbplats eller välj en annan modell.",
+      "bad_request": "Modellens leverantör avvisade förfrågan. Försök igen eller välj en annan modell.",
+      "model_not_found": "Leverantören erbjuder inte längre den här modellen, eller inte med den här nyckeln. Välj en annan modell.",
+      "unavailable": "Modellens leverantör har ett problem just nu. Försök igen om några minuter eller välj en annan modell.",
+      "network_error": "Servern kunde inte nå modellens leverantör. Försök igen om en stund eller välj en annan modell.",
+      "destination_blocked": "Den här servern får inte ansluta till modellens adress. En administratör kan tillåta det.",
+      "protocol_error": "Modellens leverantör skickade ett svar som inte gick att förstå. Försök igen eller välj en annan modell.",
+      "capability_unsupported": "Den här modellen kan inte göra det som förfrågan kräver. Välj en annan modell.",
+      "model_without_tools": "Den här modellen kan inte använda verktyg, och förfrågan behöver dem. Välj en annan modell.",
+      "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det."
+    },
+    "pictures": {
+      "blind": "{model} läser inte bilder",
+      "refused": "Bilderna kunde inte läsas",
+      "about": "Det här svaret skrevs utan dina bilder.",
+      "again": "Du har en modell som läser dem: ställ samma fråga till den.",
+      "choose": "Välj en modell som läser bilder och fråga igen.",
+      "settings": "Välj en modell som läser bilder i modellinställningarna och fråga igen.",
+      "with": "Fråga {model}"
     }
   },
   "tools": {

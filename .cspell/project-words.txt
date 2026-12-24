@@ -715,6 +715,7 @@ luma
 lumalabs
 lyria
 mmaudio
+mmproj
 peekable
 playai
 recraft

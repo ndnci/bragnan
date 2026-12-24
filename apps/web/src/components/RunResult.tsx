@@ -22,6 +22,7 @@ import { ApiReview } from "./panels/ApisSettings";
 import { ScriptReview } from "./panels/automations/Script";
 import { Attached } from "./run/Attached";
 import { Created } from "./run/Created";
+import { PicturesNote } from "./run/ModelTrouble";
 import { ProposalReview } from "./run/Proposal";
 import { AtLimit, Reports } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
@@ -322,6 +323,9 @@ export function RunResult({
               <ProposalReview key={id} id={id} onAsk={onAsk} asking={asking} />
             ))}
 
+            {view.unseen && (
+              <PicturesNote unseen={view.unseen} onRetry={done ? onRetry : undefined} asking={asking} />
+            )}
             {refusedSites.map((site) => (
               <SiteRefused key={site} site={site} onRetry={done ? onRetry : undefined} />
             ))}

@@ -1873,7 +1873,8 @@
       "researchOff": "Désactiver la recherche approfondie",
       "over": "Cette demande est terminée.",
       "researchNotAllowed": "Votre rôle n'inclut pas la recherche approfondie."
-    }
+    },
+    "readsPictures": "Passage à {model}, qui lit les images"
   },
   "blocks": {
     "kinds": {
@@ -9446,6 +9447,36 @@
         "all": "Tout modèle",
         "list": "{count, plural, one {# modèle} other {# modèles}}"
       }
+    },
+    "readsPictures": "Lit les images.",
+    "textOnly": "Lit seulement le texte, pas les images."
+  },
+  "modelTrouble": {
+    "title": "L’erreur d’origine",
+    "original": "Voir l’erreur d’origine",
+    "hideOriginal": "Masquer l’erreur d’origine",
+    "failed": {
+      "auth_failed": "Le fournisseur de ce modèle a refusé la clé. Vérifiez-la dans les réglages des modèles, ou choisissez un autre modèle.",
+      "rate_limited": "Le fournisseur de ce modèle reçoit trop de demandes. Réessayez dans une minute, ou choisissez un autre modèle.",
+      "quota_exceeded": "Il n’y a plus de crédit chez le fournisseur de ce modèle. Ajoutez-en sur son site, ou choisissez un autre modèle.",
+      "bad_request": "Le fournisseur de ce modèle a refusé la demande. Réessayez, ou choisissez un autre modèle.",
+      "model_not_found": "Le fournisseur ne propose plus ce modèle, ou pas avec cette clé. Choisissez un autre modèle.",
+      "unavailable": "Le fournisseur de ce modèle a un problème en ce moment. Réessayez dans quelques minutes, ou choisissez un autre modèle.",
+      "network_error": "Le serveur n’a pas pu joindre le fournisseur de ce modèle. Réessayez dans un instant, ou choisissez un autre modèle.",
+      "destination_blocked": "Ce serveur n’a pas le droit de se connecter à l’adresse de ce modèle. Un administrateur peut l’autoriser.",
+      "protocol_error": "Le fournisseur de ce modèle a envoyé une réponse incompréhensible. Réessayez, ou choisissez un autre modèle.",
+      "capability_unsupported": "Ce modèle ne sait pas faire ce que la demande exige. Choisissez un autre modèle.",
+      "model_without_tools": "Ce modèle ne sait pas utiliser d’outils, et la demande en a besoin. Choisissez un autre modèle.",
+      "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit."
+    },
+    "pictures": {
+      "blind": "{model} ne lit pas les images",
+      "refused": "Les images n’ont pas pu être lues",
+      "about": "Cette réponse a été écrite sans vos images.",
+      "again": "Vous avez un modèle qui les lit : posez-lui la même question.",
+      "choose": "Choisissez un modèle qui lit les images, puis redemandez.",
+      "settings": "Choisissez un modèle qui lit les images dans les réglages des modèles, puis redemandez.",
+      "with": "Demander à {model}"
     }
   },
   "tools": {

@@ -1873,7 +1873,8 @@
       "researchOff": "Deep Research ausschalten",
       "over": "Diese Anfrage ist beendet.",
       "researchNotAllowed": "Deine Rolle beinhaltet kein Deep Research."
-    }
+    },
+    "readsPictures": "Gewechselt zu {model}, das Bilder liest"
   },
   "blocks": {
     "kinds": {
@@ -9446,6 +9447,36 @@
         "all": "Jedes Modell",
         "list": "{count, plural, one {# Modell} other {# Modelle}}"
       }
+    },
+    "readsPictures": "Liest Bilder.",
+    "textOnly": "Liest nur Text, keine Bilder."
+  },
+  "modelTrouble": {
+    "title": "Der ursprüngliche Fehler",
+    "original": "Ursprünglichen Fehler anzeigen",
+    "hideOriginal": "Ursprünglichen Fehler ausblenden",
+    "failed": {
+      "auth_failed": "Der Anbieter dieses Modells hat den Schlüssel abgelehnt. Prüfe ihn in den Modelleinstellungen oder wähle ein anderes Modell.",
+      "rate_limited": "Der Anbieter dieses Modells bekommt gerade zu viele Anfragen. Versuche es in einer Minute erneut oder wähle ein anderes Modell.",
+      "quota_exceeded": "Beim Anbieter dieses Modells ist kein Guthaben mehr. Lade es auf seiner Website auf oder wähle ein anderes Modell.",
+      "bad_request": "Der Anbieter dieses Modells hat die Anfrage abgelehnt. Versuche es erneut oder wähle ein anderes Modell.",
+      "model_not_found": "Der Anbieter bietet dieses Modell nicht mehr an oder nicht mit diesem Schlüssel. Wähle ein anderes Modell.",
+      "unavailable": "Der Anbieter dieses Modells hat gerade ein Problem. Versuche es in ein paar Minuten erneut oder wähle ein anderes Modell.",
+      "network_error": "Der Server konnte den Anbieter dieses Modells nicht erreichen. Versuche es gleich noch einmal oder wähle ein anderes Modell.",
+      "destination_blocked": "Dieser Server darf sich nicht mit der Adresse dieses Modells verbinden. Ein Administrator kann es erlauben.",
+      "protocol_error": "Der Anbieter dieses Modells hat eine unverständliche Antwort geschickt. Versuche es erneut oder wähle ein anderes Modell.",
+      "capability_unsupported": "Dieses Modell kann nicht, was die Anfrage braucht. Wähle ein anderes Modell.",
+      "model_without_tools": "Dieses Modell kann keine Werkzeuge benutzen, und die Anfrage braucht welche. Wähle ein anderes Modell.",
+      "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest."
+    },
+    "pictures": {
+      "blind": "{model} liest keine Bilder",
+      "refused": "Die Bilder konnten nicht gelesen werden",
+      "about": "Diese Antwort wurde ohne deine Bilder geschrieben.",
+      "again": "Du hast ein Modell, das sie liest: Stell ihm dieselbe Frage.",
+      "choose": "Wähle ein Modell, das Bilder liest, und frage dann erneut.",
+      "settings": "Wähle in den Modelleinstellungen ein Modell, das Bilder liest, und frage dann erneut.",
+      "with": "{model} fragen"
     }
   },
   "tools": {

@@ -1873,7 +1873,8 @@
       "researchOff": "Poista syvätutkimus käytöstä",
       "over": "Tämä pyyntö on päättynyt.",
       "researchNotAllowed": "Roolisi ei sisällä syvätutkimusta."
-    }
+    },
+    "readsPictures": "Vaihdettiin malliin {model}, joka lukee kuvia"
   },
   "blocks": {
     "kinds": {
@@ -9446,6 +9447,36 @@
         "all": "Mikä tahansa malli",
         "list": "{count, plural, one {# malli} other {# mallia}}"
       }
+    },
+    "readsPictures": "Lukee kuvia.",
+    "textOnly": "Lukee vain tekstiä, ei kuvia."
+  },
+  "modelTrouble": {
+    "title": "Alkuperäinen virhe",
+    "original": "Näytä alkuperäinen virhe",
+    "hideOriginal": "Piilota alkuperäinen virhe",
+    "failed": {
+      "auth_failed": "Mallin tarjoaja hylkäsi avaimen. Tarkista se malliasetuksista tai valitse toinen malli.",
+      "rate_limited": "Mallin tarjoaja saa liikaa pyyntöjä. Yritä uudelleen minuutin kuluttua tai valitse toinen malli.",
+      "quota_exceeded": "Mallin tarjoajalla ei ole enää saldoa jäljellä. Lisää saldoa tarjoajan sivustolla tai valitse toinen malli.",
+      "bad_request": "Mallin tarjoaja hylkäsi pyynnön. Yritä uudelleen tai valitse toinen malli.",
+      "model_not_found": "Tarjoajalla ei ole enää tätä mallia, tai sitä ei saa tällä avaimella. Valitse toinen malli.",
+      "unavailable": "Mallin tarjoajalla on juuri nyt ongelma. Yritä uudelleen muutaman minuutin kuluttua tai valitse toinen malli.",
+      "network_error": "Palvelin ei saanut yhteyttä mallin tarjoajaan. Yritä uudelleen hetken kuluttua tai valitse toinen malli.",
+      "destination_blocked": "Tämä palvelin ei saa muodostaa yhteyttä mallin osoitteeseen. Ylläpitäjä voi sallia sen.",
+      "protocol_error": "Mallin tarjoaja lähetti vastauksen, jota ei voitu ymmärtää. Yritä uudelleen tai valitse toinen malli.",
+      "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
+      "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
+      "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee."
+    },
+    "pictures": {
+      "blind": "{model} ei lue kuvia",
+      "refused": "Kuvia ei voitu lukea",
+      "about": "Tämä vastaus kirjoitettiin ilman kuviasi.",
+      "again": "Sinulla on malli, joka lukee ne: kysy siltä samaa.",
+      "choose": "Valitse malli, joka lukee kuvia, ja kysy uudelleen.",
+      "settings": "Valitse malliasetuksista malli, joka lukee kuvia, ja kysy uudelleen.",
+      "with": "Kysy mallilta {model}"
     }
   },
   "tools": {

@@ -176,8 +176,11 @@ body {
 html:root[data-mantine-color-scheme] {
   --mantine-color-error: var(--danger);
 }
-/* In dark, Mantine writes a quiet red button almost in white: what deletes must still look like it. */
+/* In dark, Mantine writes a quiet red button almost in white, on a solid dark red that shouts: what deletes must
+   still look like it, and an error is read without it. */
 html:root[data-mantine-color-scheme="dark"] {
+  --mantine-color-red-light: color-mix(in srgb, var(--danger) 14%, transparent);
+  --mantine-color-red-light-hover: color-mix(in srgb, var(--danger) 22%, transparent);
   --mantine-color-red-light-color: var(--mantine-color-red-4);
 }
 
@@ -591,6 +594,11 @@ main:has(.answer-card) .hologram {
     arc to 20px 11px of 20px cw,
     close
   );
+  /*
+   * The blur is on the card itself, which only has round corners: cut to a shape, a browser that shows the
+   * page inside another one (the demo on the website) blurs the whole rectangle around it.
+   */
+  backdrop-filter: blur(20px) saturate(1.7) brightness(var(--glass-light, 0.92));
   box-shadow:
     0 1px 2px #0000001f,
     0 14px 40px -8px #0000004d;
@@ -600,8 +608,8 @@ main:has(.answer-card) .hologram {
   animation: speech-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 /*
- * The glass: the card and its arrow towards the sphere are one shape, so that the blur, the sheen and the
- * colour go from one to the other. An arrow of its own never has quite the colour of its card.
+ * The glass: the card and its arrow towards the sphere are one shape, so that the sheen and the colour go
+ * from one to the other. An arrow of its own never has quite the colour of its card.
  */
 .speech::before {
   content: "";
@@ -617,7 +625,6 @@ main:has(.answer-card) .hologram {
       color-mix(in srgb, var(--tone) 12%, transparent) 100%
     ),
     var(--glass);
-  backdrop-filter: blur(20px) saturate(1.7) brightness(var(--glass-light, 0.92));
   clip-path: var(--cut);
 }
 /* The edge catches the light, open where the arrow leaves it. */
@@ -714,6 +721,7 @@ main:has(.answer-card) .hologram {
   .speech {
     border: 1px solid;
     background: Canvas;
+    backdrop-filter: none;
   }
   .speech::before {
     display: none;
@@ -732,6 +740,18 @@ main:has(.answer-card) .hologram {
 /* Its middle may be far above the sphere: the arrow stays at the height of the sphere. */
 .speech[data-tall]:not([data-inline]) {
   --at: calc(100% - min(100% - 40px, 110px) - 9px);
+}
+/*
+ * What went wrong, with what to do about it: wide enough for its buttons side by side, and a little higher
+ * than the sphere, so that it leaves the arrows of the topic below it alone on the window of a laptop.
+ */
+@media (min-width: 900px) {
+  .speech[data-wide]:not([data-inline]) {
+    --at: 62%;
+    max-width: min(380px, calc(50vw - 140px));
+    transform: translateY(-62%);
+    animation-name: speech-in-place;
+  }
 }
 /* In the page, under the sphere, where it covers nothing. */
 .speech[data-inline] {

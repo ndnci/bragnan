@@ -64,6 +64,7 @@ pub mod sandbox_features;
 pub mod script_grants;
 pub mod settings_catalog;
 pub mod shipped_skills;
+pub mod sight;
 pub mod sign_ins;
 pub mod skill_catalog;
 pub mod skill_files;

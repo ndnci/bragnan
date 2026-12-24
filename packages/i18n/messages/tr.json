@@ -1873,7 +1873,8 @@
       "researchOff": "Derin araştırmayı kapat",
       "over": "Bu istek bitti.",
       "researchNotAllowed": "Rolünüz derin araştırma içermiyor."
-    }
+    },
+    "readsPictures": "Resimleri okuyan {model} modeline geçildi"
   },
   "blocks": {
     "kinds": {
@@ -9446,6 +9447,36 @@
         "all": "Herhangi bir model",
         "list": "{count, plural, one {# model} other {# model}}"
       }
+    },
+    "readsPictures": "Resimleri okur.",
+    "textOnly": "Yalnızca metin okur, resimleri okumaz."
+  },
+  "modelTrouble": {
+    "title": "Özgün hata",
+    "original": "Özgün hatayı göster",
+    "hideOriginal": "Özgün hatayı gizle",
+    "failed": {
+      "auth_failed": "Bu modelin sağlayıcısı anahtarı reddetti. Anahtarı model ayarlarında kontrol edin veya başka bir model seçin.",
+      "rate_limited": "Bu modelin sağlayıcısı çok fazla istek alıyor. Bir dakika sonra tekrar deneyin veya başka bir model seçin.",
+      "quota_exceeded": "Bu modelin sağlayıcısında kredi kalmamış. Sağlayıcının sitesinde kredi ekleyin veya başka bir model seçin.",
+      "bad_request": "Bu modelin sağlayıcısı isteği reddetti. Tekrar deneyin veya başka bir model seçin.",
+      "model_not_found": "Sağlayıcı bu modeli artık sunmuyor veya bu anahtarla sunmuyor. Başka bir model seçin.",
+      "unavailable": "Bu modelin sağlayıcısında şu anda bir sorun var. Birkaç dakika sonra tekrar deneyin veya başka bir model seçin.",
+      "network_error": "Sunucu bu modelin sağlayıcısına ulaşamadı. Biraz sonra tekrar deneyin veya başka bir model seçin.",
+      "destination_blocked": "Bu sunucunun, modelin adresine bağlanmasına izin verilmiyor. Bir yönetici buna izin verebilir.",
+      "protocol_error": "Bu modelin sağlayıcısı anlaşılamayan bir yanıt gönderdi. Tekrar deneyin veya başka bir model seçin.",
+      "capability_unsupported": "Bu model, isteğin gerektirdiğini yapamıyor. Başka bir model seçin.",
+      "model_without_tools": "Bu model araç kullanamıyor, istek ise araç gerektiriyor. Başka bir model seçin.",
+      "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin."
+    },
+    "pictures": {
+      "blind": "{model} resimleri okumuyor",
+      "refused": "Resimler okunamadı",
+      "about": "Bu yanıt resimleriniz olmadan yazıldı.",
+      "again": "Onları okuyan bir modeliniz var: aynı şeyi ona sorun.",
+      "choose": "Resimleri okuyan bir model seçin, ardından tekrar sorun.",
+      "settings": "Model ayarlarında resimleri okuyan bir model seçin, ardından tekrar sorun.",
+      "with": "Şuna sor: {model}"
     }
   },
   "tools": {

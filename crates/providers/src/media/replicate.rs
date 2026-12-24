@@ -39,6 +39,7 @@ pub(super) async fn models(w: &Wire<'_>) -> Result<Vec<ModelInfo>, ProviderError
                     display_name: None,
                     context_window: None,
                     uses: vec![made],
+                    sees: None,
                 }),
             }
         }

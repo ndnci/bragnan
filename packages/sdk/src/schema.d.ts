@@ -11706,6 +11706,8 @@ export interface components {
             provider_id: string;
             provider_kind: string;
             provider_label: string;
+            /** @description Whether it reads pictures; null when its provider does not say. */
+            sees?: boolean | null;
             /** @description Lent to everyone by an administrator. */
             shared: boolean;
         };
