@@ -145,19 +145,22 @@ export function Before({
           />
         )}
         {comes("conversations") && total > 0 && (
-          <Pick
-            label={t("digest.conversations")}
-            options={[
-              { value: "none", label: t("digest.none") },
-              // The last twenty are all of them when there are no more.
-              ...(recent < total
-                ? [{ value: "recent", label: `${t("digest.recent")} (${format.number(recent)})` }]
-                : []),
-              { value: "all", label: t("digest.all", { count: total }) },
-            ]}
-            chosen={[last === "recent" && recent === total ? "all" : last]}
-            onChange={([v]) => setLast(v as typeof last)}
-          />
+          <View style={{ gap: 6 }}>
+            <Label>{t("digest.conversations")}</Label>
+            <Pick
+              label={t("digest.conversations")}
+              options={[
+                { value: "none", label: t("digest.none") },
+                // The last twenty are all of them when there are no more.
+                ...(recent < total
+                  ? [{ value: "recent", label: `${t("digest.recent")} (${format.number(recent)})` }]
+                  : []),
+                { value: "all", label: t("digest.all", { count: total }) },
+              ]}
+              chosen={[last === "recent" && recent === total ? "all" : last]}
+              onChange={([v]) => setLast(v as typeof last)}
+            />
+          </View>
         )}
         <Text accessibilityLiveRegion="polite" style={{ color: theme.text, fontSize: 13, lineHeight: 18 }}>
           {cost.pieces === 0

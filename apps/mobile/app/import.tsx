@@ -1,6 +1,6 @@
 /** Bringing what another assistant knows: an archive of the phone, what comes of it, and how far it is. */
-import { useState } from "react";
-import { Linking, View } from "react-native";
+import { useRef, useState, type ComponentRef } from "react";
+import { Linking, ScrollView, View } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
@@ -30,6 +30,13 @@ export default function Import() {
   const [said, setSaid] = useState<string>();
   /** How much of the archive is sent. */
   const [sent, setSent] = useState<number>();
+  /** The import that is shown is above the list it is chosen in: choosing one goes up to it. */
+  const screen = useRef<ComponentRef<typeof ScrollView>>(null);
+  const top = useRef(0);
+  const show = (id: string) => {
+    setShown(id);
+    screen.current?.scrollTo({ y: top.current, animated: true });
+  };
   const key = ["imports", instance?.id];
   const fail = (e: unknown) =>
     setSaid(failure(e, e instanceof ApiError && e.status === 422 ? tm("notRead") : undefined));
@@ -59,7 +66,7 @@ export default function Import() {
     },
     onMutate: () => setSaid(undefined),
     onSuccess: (item) => {
-      if (item) setShown(item.id);
+      if (item) show(item.id);
       return refresh();
     },
     onError: fail,
@@ -101,7 +108,7 @@ export default function Import() {
     });
 
   return (
-    <Screen>
+    <Screen scroller={screen}>
       <Stack.Screen options={{ title: t("title") }} />
       <Note>{t("intro")}</Note>
       <Note>{t("sources")}</Note>
@@ -121,23 +128,27 @@ export default function Import() {
       {said && <Note tone="danger">{said}</Note>}
       {all.isLoading && <SkeletonRows />}
 
-      {now?.status === "previewed" && (
-        <Before
-          key={now.id}
-          item={now}
-          starting={run.isPending}
-          cancelling={cancel.isPending}
-          onStart={(asked) => run.mutate({ id: now.id, asked })}
-          onCancel={() => cancel.mutate(now.id)}
-        />
-      )}
-      {now && ["running", "failed", "done"].includes(now.status) && (
-        <After
-          item={now}
-          starting={run.isPending}
-          onRetry={() => again(now)}
-          onAlso={(part) => also(now, part)}
-        />
+      {now && now.status !== "cancelled" && (
+        <View style={{ gap: 12 }} onLayout={(e) => (top.current = e.nativeEvent.layout.y)}>
+          {now?.status === "previewed" && (
+            <Before
+              key={now.id}
+              item={now}
+              starting={run.isPending}
+              cancelling={cancel.isPending}
+              onStart={(asked) => run.mutate({ id: now.id, asked })}
+              onCancel={() => cancel.mutate(now.id)}
+            />
+          )}
+          {now && ["running", "failed", "done"].includes(now.status) && (
+            <After
+              item={now}
+              starting={run.isPending}
+              onRetry={() => again(now)}
+              onAlso={(part) => also(now, part)}
+            />
+          )}
+        </View>
       )}
 
       {items.length > 1 && (
@@ -152,7 +163,7 @@ export default function Import() {
               <Row
                 key={i.id}
                 accessibilityLabel={[name, state, when].join(", ")}
-                onPress={other ? () => setShown(i.id) : undefined}
+                onPress={other ? () => show(i.id) : undefined}
               >
                 <View style={{ flex: 1, gap: 2 }}>
                   <Label>{name}</Label>
