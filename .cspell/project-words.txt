@@ -846,3 +846,8 @@ notdef
 Subsetter
 unicodes
 HVAR
+zbus
+randr
+atspi
+uiautomation
+xcap

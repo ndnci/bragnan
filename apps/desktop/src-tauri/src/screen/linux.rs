@@ -13,7 +13,9 @@ use bragnan_computer::answer::Failed;
 use image::RgbImage;
 use x11rb::connection::Connection as _;
 use x11rb::protocol::randr::ConnectionExt as _;
-use x11rb::protocol::xproto::{Atom, AtomEnum, ConnectionExt as _, ImageFormat, ImageOrder, MapState, Window};
+use x11rb::protocol::xproto::{
+    Atom, AtomEnum, ConnectionExt as _, ImageFormat, ImageOrder, MapState, Window,
+};
 use x11rb::rust_connection::RustConnection;
 
 use super::{Area, Seen, Shown, THINGS, Thing, WORDS, keeps_passwords};
@@ -36,7 +38,11 @@ pub async fn look() -> Result<Seen, Failed> {
         return on_wayland().await;
     }
     let mut seen = tokio::task::spawn_blocking(on_x11).await.map_err(system)??;
-    let front = seen.windows.first().filter(|w| !w.secret()).map(|w| w.title.clone());
+    let front = seen
+        .windows
+        .first()
+        .filter(|w| !w.secret())
+        .map(|w| w.title.clone());
     if let Some(title) = front {
         let told = words(Some(&title)).await;
         (seen.things, seen.more) = (told.things, told.more);
@@ -240,7 +246,13 @@ impl Display {
         let rgb = image
             .data
             .chunks_exact(4)
-            .flat_map(|p| if first { [p[2], p[1], p[0]] } else { [p[1], p[2], p[3]] })
+            .flat_map(|p| {
+                if first {
+                    [p[2], p[1], p[0]]
+                } else {
+                    [p[1], p[2], p[3]]
+                }
+            })
             .collect();
         RgbImage::from_raw(area.width, area.height, rgb).ok_or_else(|| system("the picture is not whole"))
     }
@@ -248,7 +260,12 @@ impl Display {
 
 fn on_x11() -> Result<Seen, Failed> {
     let (x, screen) = x11rb::connect(None).map_err(system)?;
-    let root = x.setup().roots.get(screen).ok_or_else(|| system("no screen"))?.root;
+    let root = x
+        .setup()
+        .roots
+        .get(screen)
+        .ok_or_else(|| system("no screen"))?
+        .root;
     let display = Display { x, root };
     let windows = display.windows();
     let area = display.screen(windows.first())?;
@@ -327,7 +344,12 @@ fn keeper_runs() -> bool {
         return true;
     };
     all.flatten()
-        .filter(|p| p.file_name().to_string_lossy().bytes().all(|b| b.is_ascii_digit()))
+        .filter(|p| {
+            p.file_name()
+                .to_string_lossy()
+                .bytes()
+                .all(|b| b.is_ascii_digit())
+        })
         .any(|p| {
             let name = std::fs::read_to_string(p.path().join("comm")).unwrap_or_default();
             let program = std::fs::read_link(p.path().join("exe")).unwrap_or_default();

@@ -79,6 +79,7 @@ impl Person for Says {
 }
 
 /// What starts and ends a JPEG, in Base64: nothing here draws it.
+// cspell:ignore ABAQAAAQABAAD
 const PICTURE: &str = "/9j/4AAQSkZJRgABAQAAAQABAAD/2Q==";
 
 struct Lab {
@@ -574,7 +575,10 @@ async fn a_look_gives_its_picture_to_the_model_and_to_its_person_until_the_reque
     // Its person sees the same one, once.
     let (s, seen) = lab.call(Method::GET, &sight, Value::Null).await;
     assert_eq!(s, StatusCode::OK, "{seen}");
-    assert_eq!((&seen["picture"], &seen["computer"]), (&json!(PICTURE), &json!("Desk")));
+    assert_eq!(
+        (&seen["picture"], &seen["computer"]),
+        (&json!(PICTURE), &json!("Desk"))
+    );
     let after = format!("{sight}?after={}", seen["id"].as_str().unwrap());
     assert_eq!(
         lab.call(Method::GET, &after, Value::Null).await.0,

@@ -35,7 +35,10 @@ pub async fn look() -> Result<Screen, Failed> {
     Err(Failed::NoScreen)
 }
 
-#[cfg_attr(not(any(target_os = "linux", windows)), expect(dead_code, reason = "nothing is seen there"))]
+#[cfg_attr(
+    not(any(target_os = "linux", windows)),
+    expect(dead_code, reason = "nothing is seen there")
+)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct Area {
     x: i32,
@@ -195,6 +198,7 @@ fn smaller(picture: RgbImage) -> (RgbImage, f64) {
 }
 
 /// Words that name a program that keeps passwords or the codes that go with them, wherever they are.
+// cspell:disable
 const KEEPERS: &[&str] = &[
     "1password",
     "bitwarden",
@@ -222,6 +226,7 @@ const KEEPERS: &[&str] = &[
     "gopass",
     "qtpass",
 ];
+// cspell:enable
 
 /// Whether a program, a window or a page keeps passwords, from its name. One that only speaks of them is covered too:
 /// that costs a look, the other mistake costs a password.
@@ -231,7 +236,10 @@ fn keeps_passwords(name: &str) -> bool {
         .filter(|c| c.is_alphanumeric())
         .flat_map(char::to_lowercase)
         .collect();
-    KEEPERS.iter().any(|k| plain.contains(k)) || plain == "secrets" || plain == "passwords" || plain == "keeper"
+    KEEPERS.iter().any(|k| plain.contains(k))
+        || plain == "secrets"
+        || plain == "passwords"
+        || plain == "keeper"
 }
 
 #[cfg(all(test, any(target_os = "linux", windows)))]
@@ -286,12 +294,18 @@ mod tests {
         let jpeg = base64::engine::general_purpose::STANDARD
             .decode(&screen.picture)
             .unwrap();
-        image::load_from_memory(&jpeg).unwrap().to_rgb8().get_pixel(x, y).0[0]
+        image::load_from_memory(&jpeg)
+            .unwrap()
+            .to_rgb8()
+            .get_pixel(x, y)
+            .0[0]
     }
 
     #[test]
     fn a_picture_is_smaller_and_things_are_where_it_shows_them() {
-        let given = seen(vec![window("editor", "notes.txt", 1100, 50)]).given().unwrap();
+        let given = seen(vec![window("editor", "notes.txt", 1100, 50)])
+            .given()
+            .unwrap();
         assert_eq!((given.width, given.height), (1400, 500));
         assert_eq!(given.items[0].at, Some((100, 50)));
         assert_eq!(given.items[1].at, None, "on another screen");
@@ -324,6 +338,7 @@ mod tests {
 
     #[test]
     fn a_program_that_keeps_passwords_is_known_by_its_name() {
+        // cspell:ignore keepassxc belmoussaoui
         for name in [
             "org.keepassxc.KeePassXC",
             "1Password",
