@@ -42,7 +42,7 @@ export function MakeApp({ runId, onClose }: { runId: string; onClose: () => void
         }}
       >
         <p className="m-0 text-sm">{t("intro")}</p>
-        <ul className="m-0 flex flex-col gap-1 ps-5 text-sm text-muted">
+        <ul className="m-0 flex list-disc flex-col gap-1 ps-5 text-sm text-muted">
           <li>{t("keeps")}</li>
           <li>{t("keys")}</li>
           <li>{t("private")}</li>
