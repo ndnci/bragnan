@@ -3,6 +3,8 @@
 
 # Rust
 /target/
+/apps/desktop/src-tauri/target/
+/apps/desktop/src-tauri/gen/
 **/*.rs.bk
 
 # Node / JS

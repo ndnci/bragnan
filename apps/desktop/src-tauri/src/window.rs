@@ -1,0 +1,425 @@
+//! The windows. The one of an instance shows the instance itself and nothing of the computer is in its reach
+//! (ADR-0143): it is in no capability, stays on its origin, and only this side ever speaks first.
+
+use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use anyhow::{Context as _, Result};
+use bragnan_paired::http::Client;
+use tauri::webview::{
+    Cookie, DownloadEvent, NewWindowResponse, PageLoadEvent, PermissionKind, PermissionResponse,
+};
+use tauri::{
+    AppHandle, Emitter as _, Manager as _, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent,
+};
+use tauri_plugin_opener::OpenerExt as _;
+
+use crate::desk::{Desk, held, host};
+use crate::notes;
+use crate::texts::text;
+
+pub const HOME: &str = "home";
+/// The app's own page, shown until the window has its session.
+const WAITING: &str = "waiting.html";
+/// A window that finds itself signed out asks for a session again, no more than once in this time.
+const AGAIN: Duration = Duration::from_secs(60);
+
+fn label(id: &str) -> String {
+    format!("instance-{id}")
+}
+
+pub fn of_instance(app: &AppHandle, id: &str) -> Option<WebviewWindow> {
+    app.get_webview_window(&label(id))
+}
+
+fn show(window: &WebviewWindow) -> Result<()> {
+    window.unminimize().ok();
+    window.show()?;
+    window.set_focus()?;
+    Ok(())
+}
+
+/// The app's own window: connections and options.
+pub fn home(app: &AppHandle) -> Result<()> {
+    if let Some(window) = app.get_webview_window(HOME) {
+        changed(app);
+        return show(&window);
+    }
+    WebviewWindowBuilder::new(app, HOME, WebviewUrl::App("index.html".into()))
+        .title("Bragnan")
+        .inner_size(520.0, 720.0)
+        .min_inner_size(360.0, 480.0)
+        .on_new_window(|_, _| NewWindowResponse::Deny)
+        .build()?;
+    Ok(())
+}
+
+/// The app's own page reads everything again.
+pub fn changed(app: &AppHandle) {
+    app.emit_to(HOME, "changed", ()).ok();
+}
+
+/// Shows what went wrong in the app's own window.
+pub fn trouble(app: &AppHandle, code: &'static str) {
+    *held(&app.state::<Desk>().trouble) = Some(code);
+    home(app).ok();
+    changed(app);
+}
+
+/// Whether the window of an instance may go there by itself.
+fn stays(base: &Url, to: &Url) -> bool {
+    match to.scheme() {
+        "blob" => Url::parse(to.path()).is_ok_and(|inner| inner.origin() == base.origin()),
+        "about" => matches!(to.path(), "blank" | "srcdoc"),
+        _ => to.origin() == base.origin(),
+    }
+}
+
+/// Anything else opens where the person reads the web. Never a program of the computer: only these kinds
+/// of links.
+fn elsewhere(app: &AppHandle, to: &Url) {
+    if matches!(to.scheme(), "https" | "http" | "mailto" | "tel") {
+        app.opener().open_url(to.as_str(), None::<&str>).ok();
+    }
+}
+
+/// `path` on the instance, or its first page: never another address, whoever wrote it.
+fn address(base: &Url, path: Option<&str>) -> Url {
+    path.and_then(|p| base.join(p).ok())
+        .filter(|to| to.origin() == base.origin())
+        .unwrap_or_else(|| base.clone())
+}
+
+/// A cookie of the instance, as the window's engine wants it: with the name of its server.
+fn cookie(header: &str, base: &Url) -> Option<Cookie<'static>> {
+    let mut read = Cookie::parse(header.to_owned()).ok()?;
+    read.set_domain(base.host_str()?.to_owned());
+    Some(read)
+}
+
+/// The session of the window: what the instance would have given to a browser that signs in.
+async fn session(desk: &Desk, id: &str, base: &Url) -> Result<Vec<Cookie<'static>>, Failed> {
+    let mut client = Client::open(desk.store(id)?)?;
+    let answer = async {
+        let answer = client
+            .request(reqwest::Method::POST, "/api/v1/auth/window")
+            .await?
+            .timeout(Duration::from_secs(30))
+            .send()
+            .await?;
+        let gone = answer.status() == reqwest::StatusCode::UNAUTHORIZED;
+        Ok::<_, anyhow::Error>((client.checked(answer).await, gone))
+    }
+    .await;
+    match answer {
+        Ok((Ok(answer), _)) => Ok(answer
+            .headers()
+            .get_all(reqwest::header::SET_COOKIE)
+            .iter()
+            .filter_map(|h| cookie(h.to_str().ok()?, base))
+            .collect()),
+        Ok((Err(_), true)) => Err(Failed::Gone),
+        Ok((Err(e), false)) => Err(Failed::Other(e)),
+        Err(_) if client.gone() => Err(Failed::Gone),
+        Err(e) => Err(Failed::Other(e)),
+    }
+}
+
+#[derive(Debug)]
+enum Failed {
+    /// The instance closed the session of this computer.
+    Gone,
+    Other(anyhow::Error),
+}
+
+impl From<anyhow::Error> for Failed {
+    fn from(e: anyhow::Error) -> Self {
+        Self::Other(e)
+    }
+}
+
+/// Gives the window its session, then sends it to `path`.
+async fn enter(
+    app: &AppHandle,
+    id: &str,
+    window: &WebviewWindow,
+    base: &Url,
+    path: Option<&str>,
+) -> Result<()> {
+    let desk = app.state::<Desk>();
+    held(&desk.entered).insert(id.to_owned(), Instant::now());
+    match session(&desk, id, base).await {
+        Ok(cookies) => {
+            for cookie in cookies {
+                window.set_cookie(cookie)?;
+            }
+            window.navigate(address(base, path))?;
+            Ok(())
+        }
+        Err(Failed::Gone) => {
+            signed_out(app, id);
+            Ok(())
+        }
+        Err(Failed::Other(e)) => Err(e),
+    }
+}
+
+/// Opens an instance, at `path` when there is one.
+pub async fn open(app: &AppHandle, id: &str, path: Option<&str>) -> Result<()> {
+    let desk = app.state::<Desk>();
+    let base = Url::parse(&desk.store(id)?.load()?.url).context("not an address")?;
+    desk.change(|o| o.last = Some(id.to_owned())).ok();
+    if let Some(window) = of_instance(app, id) {
+        if let Some(path) = path {
+            tell(&window, &serde_json::json!({ "open": path }));
+        }
+        return show(&window);
+    }
+    let window = build(app, id, &base)?;
+    if let Err(e) = enter(app, id, &window, &base, path).await {
+        window.destroy().ok();
+        return Err(e);
+    }
+    if let Some(home) = app.get_webview_window(HOME) {
+        home.close().ok();
+    }
+    Ok(())
+}
+
+fn build(app: &AppHandle, id: &str, base: &Url) -> Result<WebviewWindow> {
+    let (here, links, windows) = (base.clone(), app.clone(), app.clone());
+    let builder = WebviewWindowBuilder::new(app, label(id), WebviewUrl::App(WAITING.into()))
+        .title(format!("Bragnan, {}", host(base.as_str())))
+        .inner_size(1200.0, 820.0)
+        .min_inner_size(360.0, 480.0)
+        .data_directory(app.state::<Desk>().window_data(id)?)
+        .on_navigation(move |to| {
+            // The app's own page comes first, before the window has a session.
+            let first = matches!(to.host_str(), Some("localhost" | "tauri.localhost"))
+                && to.path().trim_start_matches('/') == WAITING;
+            if first || stays(&here, to) {
+                return true;
+            }
+            elsewhere(&links, to);
+            false
+        })
+        .on_new_window(move |to, _| {
+            elsewhere(&windows, &to);
+            NewWindowResponse::Deny
+        })
+        .on_permission_request(|_, kind| match kind {
+            // The page asks for the microphone when the person presses its button.
+            PermissionKind::Microphone => PermissionResponse::Allow,
+            _ => PermissionResponse::Default,
+        })
+        .on_download(|webview, event| {
+            match event {
+                DownloadEvent::Requested { destination, .. } => {
+                    if let Ok(folder) = webview.path().download_dir() {
+                        *destination = free(&folder, destination);
+                    }
+                }
+                DownloadEvent::Finished { path, success, .. } => {
+                    let title = text(if success { "notes.saved" } else { "notes.notSaved" });
+                    let name = path.and_then(|p| Some(p.file_name()?.to_string_lossy().into_owned()));
+                    notes::show(
+                        webview.app_handle(),
+                        None,
+                        &title,
+                        name.as_deref().unwrap_or_default(),
+                    );
+                }
+                _ => {}
+            }
+            true
+        })
+        .on_page_load({
+            let (id, base) = (id.to_owned(), base.clone());
+            move |window, page| {
+                if page.event() == PageLoadEvent::Finished && page.url().path() == "/login" {
+                    again(&window, &id, &base, page.url());
+                }
+            }
+        });
+    // macOS keeps what a window stores under a name, not in a folder.
+    #[cfg(target_os = "macos")]
+    let builder = builder.data_store_identifier(name_of_store(id));
+    let window = builder.build()?;
+    let (app, seen) = (app.clone(), window.clone());
+    window.on_window_event(move |event| {
+        if let WindowEvent::CloseRequested { api, .. } = event
+            && app.state::<Desk>().keeps()
+        {
+            api.prevent_close();
+            seen.hide().ok();
+            notes::stays(&app);
+        }
+    });
+    Ok(window)
+}
+
+/// The web session ended before the one of the computer: another is asked for, and the page comes back.
+fn again(window: &WebviewWindow, id: &str, base: &Url, at: &Url) {
+    let app = window.app_handle().clone();
+    if held(&app.state::<Desk>().entered)
+        .get(id)
+        .is_some_and(|last| last.elapsed() < AGAIN)
+    {
+        return;
+    }
+    let asked = at
+        .query_pairs()
+        .find(|(k, _)| k == "next")
+        .map(|(_, v)| v.into_owned());
+    let (window, id, base) = (window.clone(), id.to_owned(), base.clone());
+    tauri::async_runtime::spawn(async move {
+        // When it does not work, the page shows its own sign-in.
+        enter(&app, &id, &window, &base, asked.as_deref()).await.ok();
+    });
+}
+
+/// A place for a file that does not replace another.
+fn free(folder: &Path, wanted: &Path) -> PathBuf {
+    let name = wanted
+        .file_name()
+        .map(PathBuf::from)
+        .unwrap_or_else(|| "bragnan".into());
+    let stem = name
+        .file_stem()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .into_owned();
+    let end = name
+        .extension()
+        .map(|e| format!(".{}", e.to_string_lossy()))
+        .unwrap_or_default();
+    (0..1000)
+        .map(|n| match n {
+            0 => folder.join(&name),
+            n => folder.join(format!("{stem} ({n}){end}")),
+        })
+        .find(|p| !p.exists())
+        .unwrap_or_else(|| folder.join(&name))
+}
+
+/// The instance closed the session of this computer: nothing of it stays here.
+pub fn signed_out(app: &AppHandle, id: &str) {
+    let name = app
+        .state::<Desk>()
+        .store(id)
+        .and_then(|s| s.load())
+        .map(|s| host(&s.url))
+        .unwrap_or_default();
+    leave(app, id);
+    notes::signed_out(app, &name);
+    trouble(app, "signed_out");
+}
+
+/// Closes the window of an instance and forgets it.
+pub fn leave(app: &AppHandle, id: &str) {
+    if let Some(window) = of_instance(app, id) {
+        window.clear_all_browsing_data().ok();
+        window.destroy().ok();
+    }
+    app.state::<Desk>().forget(id).ok();
+    crate::tray::refresh(app);
+    changed(app);
+}
+
+/// Says something to the page. It is written as JSON, which is also JavaScript: nothing in it runs.
+pub fn tell(window: &WebviewWindow, what: &serde_json::Value) {
+    window
+        .eval(format!(
+            "window.dispatchEvent(new CustomEvent('bragnan:desktop', {{ detail: {what} }}))"
+        ))
+        .ok();
+}
+
+#[cfg(target_os = "macos")]
+fn name_of_store(id: &str) -> [u8; 16] {
+    let digits: Vec<u8> = id
+        .bytes()
+        .filter_map(|b| (b as char).to_digit(16))
+        .map(|d| d as u8)
+        .collect();
+    std::array::from_fn(|i| digits.get(2 * i).unwrap_or(&0) << 4 | digits.get(2 * i + 1).unwrap_or(&0))
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    fn url(text: &str) -> Url {
+        Url::parse(text).unwrap()
+    }
+
+    #[test]
+    fn a_window_stays_on_its_instance() {
+        let base = url("https://bragnan.example");
+        for own in [
+            "https://bragnan.example/tasks",
+            "https://bragnan.example:443/",
+            "blob:https://bragnan.example/0195",
+            "about:blank",
+        ] {
+            assert!(stays(&base, &url(own)), "{own}");
+        }
+        for other in [
+            "https://bragnan.example.evil.example/",
+            "http://bragnan.example/",
+            "https://bragnan.example:8443/",
+            "https://user@evil.example/",
+            "blob:https://evil.example/0195",
+            "tauri://localhost/index.html",
+            "file:///etc/passwd",
+            "data:text/html,x",
+            "javascript:alert(1)",
+            "bragnan://pair?url=x",
+        ] {
+            assert!(!stays(&base, &url(other)), "{other}");
+        }
+    }
+
+    #[test]
+    fn a_path_never_leads_elsewhere() {
+        let base = url("https://bragnan.example");
+        assert_eq!(
+            address(&base, Some("/tasks/1?x=2")).as_str(),
+            "https://bragnan.example/tasks/1?x=2"
+        );
+        for bad in [
+            "//evil.example/x",
+            "https://evil.example",
+            "javascript:alert(1)",
+            "\\\\evil.example",
+        ] {
+            assert_eq!(address(&base, Some(bad)), base, "{bad}");
+        }
+        assert_eq!(address(&base, None), base);
+    }
+
+    #[test]
+    fn a_cookie_belongs_to_the_server_of_the_window() {
+        let base = url("https://bragnan.example:8443");
+        let read = cookie(
+            "bragnan_session=bgs_x; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=60; Domain=evil.example",
+            &base,
+        )
+        .unwrap();
+        assert_eq!((read.name(), read.value()), ("bragnan_session", "bgs_x"));
+        assert_eq!(read.domain(), Some("bragnan.example"));
+        assert_eq!((read.http_only(), read.secure()), (Some(true), Some(true)));
+    }
+
+    #[test]
+    fn a_download_never_replaces_a_file() {
+        let folder = std::env::temp_dir().join(format!("bragnan-downloads-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let wanted = Path::new("/elsewhere/report.pdf");
+        assert_eq!(free(&folder, wanted), folder.join("report.pdf"));
+        std::fs::write(folder.join("report.pdf"), "x").unwrap();
+        assert_eq!(free(&folder, wanted), folder.join("report (1).pdf"));
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
+}

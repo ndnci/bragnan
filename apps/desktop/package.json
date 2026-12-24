@@ -1,0 +1,24 @@
+{
+  "name": "@bragnan/desktop",
+  "version": "0.9.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Bragnan on a computer: a window on your instance, an icon by the clock, notifications.",
+  "scripts": {
+    "page:dev": "vite",
+    "page:build": "vite build",
+    "tauri": "tauri",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}
