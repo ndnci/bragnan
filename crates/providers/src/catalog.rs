@@ -675,7 +675,6 @@ impl ProviderKind {
                 embeddings: true,
                 ..chat
             },
-            ProviderKind::Deepseek => chat,
             ProviderKind::Elevenlabs => Capabilities {
                 speech: true,
                 ..Capabilities::default()
@@ -687,8 +686,8 @@ impl ProviderKind {
     }
 }
 
-/// Features a provider kind offers. Individual models may still lack one (e.g. a text-only model
-/// given an image): the provider's error is then reported as is.
+/// Features a provider kind offers. Individual models may still lack one: a model that refuses tools
+/// (ADR-0141) or pictures (ADR-0145) is asked again without them.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
 pub struct Capabilities {
     pub chat: bool,

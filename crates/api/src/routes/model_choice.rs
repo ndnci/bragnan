@@ -37,6 +37,8 @@ pub struct ChoosableModelDto {
     /// Lent to everyone by an administrator.
     pub shared: bool,
     pub model: String,
+    /// Whether it reads pictures; null when its provider does not say.
+    pub sees: Option<bool>,
 }
 
 impl From<Choosable> for ChoosableModelDto {
@@ -47,6 +49,7 @@ impl From<Choosable> for ChoosableModelDto {
             provider_kind: c.provider_kind,
             shared: c.shared,
             model: c.model,
+            sees: c.sees,
         }
     }
 }

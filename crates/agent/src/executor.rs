@@ -16,7 +16,8 @@
 //!    the model grows long, its older part is replaced by notes the model writes (the transcript
 //!    itself stays whole). Deep research gives larger limits and its own instructions.
 //! 5. A model call that fails before saying anything is made again when the failure is a passing
-//!    one, then made to the next model ([`crate::reliability`]).
+//!    one, then made to the next model ([`crate::reliability`]). One that fails for the pictures it was
+//!    sent goes to a model that sees them, else is made without them ([`crate::sight`]).
 //!
 //! Checkpoints: the transcript and every tool result are persisted before moving on. A redelivered
 //! job (worker crash) replays the transcript: finished turns are not re-asked, finished calls are
@@ -27,11 +28,11 @@
 //! run parks in `waiting_user`; the user's answer (or its expiry) schedules the run again.
 
 use std::borrow::Cow;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::fmt::Write as _;
 use std::pin::pin;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{Arc, LazyLock};
+use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use bragnan_core::access::Capability;
@@ -67,6 +68,7 @@ use crate::reliability::{self, Reliability, Verdict};
 use crate::runs::{self, Outcome, Run, RunJob, Unanswered};
 use crate::sandbox_features as features;
 use crate::script_grants;
+use crate::sight;
 use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
 use crate::tiering::{self, Tier};
@@ -1205,11 +1207,7 @@ async fn work(
     // What was said of the choice of the model is not said twice.
     let taken_up = before.is_some();
     let opened = before.and_then(|b| b.opened).or_else(|| recall.opened.clone());
-    let capabilities = models.candidates[models.main_from].provider.capabilities();
-    let inline = attachments::Inline {
-        stores: files,
-        vision: capabilities.vision,
-    };
+    let inline = attachments::Inline { stores: files };
     let can_read = models.candidates[models.main_from].takes_tools() && tools.get(READ_FILE).is_some();
     let ctx = load_context(db, scope, &run, recall, inline, can_read)
         .await
@@ -1360,6 +1358,7 @@ async fn work(
         publish_deltas: true,
         max_turns: None,
         reliability,
+        sight: Sight::new(mode),
     };
     let answering = async {
         let end = agent.run(&run).await;
@@ -1524,6 +1523,7 @@ pub async fn read(
         publish_deltas: false,
         max_turns: Some(reading.max_turns),
         reliability,
+        sight: Sight::new(mode),
     };
     let end = tokio::select! {
         end = agent.run(run) => end?,
@@ -1787,6 +1787,43 @@ struct AgentLoop<'a> {
     /// Model turns before the step limit stops the loop; `None`: the request's limits.
     max_turns: Option<usize>,
     reliability: Reliability,
+    sight: Sight,
+}
+
+/// What is known of the pictures of a request, and of who sees them (ADR-0145).
+struct Sight {
+    mode: Mode,
+    /// By provider, the models that do and do not see: read once, when the request has a picture.
+    known: tokio::sync::OnceCell<HashMap<uuid::Uuid, HashMap<String, bool>>>,
+    /// These pictures were refused, whatever the model sees.
+    refused: AtomicBool,
+    /// The words of the provider that refused them.
+    error: Mutex<Option<String>>,
+    /// They are left out, and why; `true` once the person was told.
+    unseen: Mutex<Option<(sight::Unseen, bool)>>,
+}
+
+impl Sight {
+    fn new(mode: Mode) -> Self {
+        Self {
+            mode,
+            known: tokio::sync::OnceCell::new(),
+            refused: AtomicBool::new(false),
+            error: Mutex::default(),
+            unseen: Mutex::default(),
+        }
+    }
+
+    fn sees(&self, c: &Candidate) -> Option<bool> {
+        self.known.get()?.get(&c.provider_id?)?.get(&c.model).copied()
+    }
+
+    /// Whether a model sees pictures, as far as is known: one nothing is said of is sent them.
+    fn takes(&self, c: &Candidate) -> bool {
+        c.provider.capabilities().vision
+            && self.sees(c) != Some(false)
+            && !reliability::refuses_pictures(c.provider_id, &c.model)
+    }
 }
 
 /// What follows a call that failed before saying anything.
@@ -2426,8 +2463,14 @@ impl AgentLoop<'_> {
         took: Duration,
         again: &mut Again,
         needs_tools: bool,
+        pictures: bool,
     ) -> Result<AfterFailure, JobError> {
         let cand = self.current();
+        if pictures && sight::may_be_the_pictures(error.kind) {
+            self.refused_pictures(run, step, cand, error).await?;
+            *again = Again::default();
+            return Ok(AfterFailure::Again);
+        }
         if error.kind == ErrorKind::NoTools {
             reliability::refused_tools(cand.provider_id, &cand.model);
             // The model that was chosen answers, without them: the request is taken up again that way,
@@ -2456,6 +2499,172 @@ impl AgentLoop<'_> {
         } else {
             AfterFailure::Over
         })
+    }
+
+    /// The call failed, and its pictures may be why: it is made again to a model that sees them, else
+    /// without them. Once per model that does not see, once for pictures that were refused.
+    async fn refused_pictures(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+        cand: &Candidate,
+        error: &ProviderError,
+    ) -> Result<(), JobError> {
+        if error.kind == ErrorKind::NoPictures && cand.provider_id.is_some() {
+            reliability::refused_pictures(cand.provider_id, &cand.model);
+        } else {
+            self.sight.refused.store(true, Ordering::Relaxed);
+        }
+        *self.sight.error.lock().unwrap_or_else(PoisonError::into_inner) = Some(sight::words(error));
+        let said = format!("{} could not read the picture.", cand.model);
+        steps::finish(
+            self.db,
+            self.scope,
+            run.id,
+            step,
+            StepStatus::Failed,
+            Some(&said),
+            StepUsage::default(),
+        )
+        .await
+        .map_err(retry)
+    }
+
+    /// A request with pictures goes to a model that sees them, when the person set one up and the one in
+    /// use does not. Whether it does is read once in the lists of their providers.
+    async fn toward_sight(&self, run: &Run, needs_tools: bool) -> Result<(), JobError> {
+        self.sight
+            .known
+            .get_or_init(|| async {
+                let mut known = HashMap::new();
+                for id in self.candidates.iter().filter_map(|c| c.provider_id) {
+                    if !known.contains_key(&id) {
+                        let models =
+                            sight::known(self.db, self.envelope, self.sight.mode, self.scope, id).await;
+                        known.insert(id, models);
+                    }
+                }
+                known
+            })
+            .await;
+        if self.sight.refused.load(Ordering::Relaxed) || self.sight.takes(self.current()) {
+            return Ok(());
+        }
+        let active = self.active.load(Ordering::Relaxed);
+        let performance = self.perf_from.is_some_and(|perf| active >= perf);
+        let end = self
+            .perf_from
+            .filter(|_| !performance)
+            .unwrap_or(self.candidates.len());
+        let seeing = (active + 1..end).find(|&i| {
+            let c = &self.candidates[i];
+            self.sight.takes(c)
+                && self.sight.sees(c) == Some(true)
+                && (!needs_tools || c.takes_tools())
+                && !self.is_resting(i)
+        });
+        let Some(seeing) = seeing else {
+            return Ok(());
+        };
+        let to = &self.candidates[seeing];
+        let tier = if performance {
+            "performance"
+        } else {
+            Tier::Main.as_str()
+        };
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            self.scope.tenant_id,
+            run.id,
+            None,
+            EventType::ModelRouted,
+            json!({ "tier": tier, "reason": "pictures", "model": to.model, "provider": to.label }),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        self.active.store(seeing, Ordering::Relaxed);
+        Ok(())
+    }
+
+    /// What the model in use is told in place of the pictures it cannot be sent.
+    async fn unseen(&self, run: &Run, cand: &Candidate) -> String {
+        let of = || self.sight.unseen.lock().unwrap_or_else(PoisonError::into_inner);
+        let kept = of()
+            .as_ref()
+            .filter(|(u, _)| u.model == cand.model)
+            .map(|(u, _)| u.told());
+        if let Some(told) = kept {
+            return told;
+        }
+        let none = HashMap::new();
+        let known = self
+            .sight
+            .known
+            .get()
+            .zip(cand.provider_id)
+            .and_then(|(known, id)| known.get(&id))
+            .unwrap_or(&none);
+        // A model that sees had these very pictures refused: another one would not read them either.
+        let offers = if self.sight.takes(cand) && self.sight.sees(cand) == Some(true) {
+            Vec::new()
+        } else {
+            sight::offers(
+                self.db,
+                self.scope,
+                run.workspace_id,
+                cand.provider_id,
+                &cand.model,
+                known,
+            )
+            .await
+        };
+        let error = self
+            .sight
+            .error
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone();
+        let unseen = sight::Unseen {
+            model: cand.model.clone(),
+            provider: cand.label.clone(),
+            blind: !self.sight.takes(cand),
+            error,
+            offers,
+        };
+        let told = unseen.told();
+        let mut kept = of();
+        let said = kept.as_ref().is_some_and(|(_, said)| *said);
+        *kept = Some((unseen, said));
+        told
+    }
+
+    /// The model answers without the pictures: whoever follows the run is told so, once.
+    async fn say_unseen(&self, run: &Run) -> Result<(), JobError> {
+        let unseen = {
+            let mut kept = self.sight.unseen.lock().unwrap_or_else(PoisonError::into_inner);
+            match kept.as_mut() {
+                Some((unseen, said)) if !*said => {
+                    *said = true;
+                    unseen.clone()
+                }
+                _ => return Ok(()),
+            }
+        };
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            self.scope.tenant_id,
+            run.id,
+            None,
+            EventType::PicturesUnseen,
+            json!({ "model": unseen.model, "provider": unseen.provider, "blind": unseen.blind,
+                    "error": unseen.error, "offers": unseen.offers }),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)
     }
 
     /// Tells whoever follows the run that the same model is asked again, and when.
@@ -2736,8 +2945,19 @@ impl AgentLoop<'_> {
             {
                 return Ok(Err(self.cost_unknown(run).await?));
             }
+            let with_pictures = sight::has_pictures(&messages);
+            if with_pictures {
+                self.toward_sight(run, !tools.is_empty()).await?;
+            }
             let cand = self.current();
-            let (micros, tokens) = self.worst_case(cand, &messages, room).await?;
+            let left_out =
+                with_pictures && (self.sight.refused.load(Ordering::Relaxed) || !self.sight.takes(cand));
+            let sent = if left_out {
+                sight::without_pictures(&messages, &self.unseen(run, cand).await)
+            } else {
+                messages.clone()
+            };
+            let (micros, tokens) = self.worst_case(cand, &sent, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
                 .map_err(retry)?
@@ -2771,7 +2991,7 @@ impl AgentLoop<'_> {
                 reuse_history: self.reuse_history,
                 brief: false,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
-                messages: messages.clone(),
+                messages: sent,
                 max_tokens: room,
                 temperature: None,
                 tools: tools.clone(),
@@ -2794,7 +3014,15 @@ impl AgentLoop<'_> {
                         .await
                         .map_err(retry)?;
                     match self
-                        .after_failure(run, step, &e, called.elapsed(), &mut again, !tools.is_empty())
+                        .after_failure(
+                            run,
+                            step,
+                            &e,
+                            called.elapsed(),
+                            &mut again,
+                            !tools.is_empty(),
+                            with_pictures && !left_out,
+                        )
                         .await?
                     {
                         AfterFailure::Again => continue,
@@ -2826,6 +3054,9 @@ impl AgentLoop<'_> {
                 }
             };
 
+            if left_out {
+                self.say_unseen(run).await?;
+            }
             let (mut text, mut pending) = (String::new(), String::new());
             let mut calls = Vec::new();
             let mut reported = CallUsage::default();
@@ -2896,7 +3127,15 @@ impl AgentLoop<'_> {
                     .await
                     .map_err(retry)?;
                 match self
-                    .after_failure(run, step, e, called.elapsed(), &mut again, !tools.is_empty())
+                    .after_failure(
+                        run,
+                        step,
+                        e,
+                        called.elapsed(),
+                        &mut again,
+                        !tools.is_empty(),
+                        with_pictures && !left_out,
+                    )
                     .await?
                 {
                     AfterFailure::Again => continue,
@@ -4004,6 +4243,7 @@ impl AgentLoop<'_> {
             publish_deltas: false,
             max_turns: None,
             reliability: self.reliability,
+            sight: Sight::new(self.sight.mode),
         };
         if let Some(p) = perf {
             if new {
