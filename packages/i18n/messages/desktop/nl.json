@@ -140,7 +140,8 @@
       "rights": "Zeggen wat is toegestaan",
       "stop": "Je hebt alles gestopt",
       "start": "Je laat Bragnan weer werken",
-      "other": "Een opdracht"
+      "other": "Een opdracht",
+      "act": "Muis en toetsenbord"
     },
     "outcomes": {
       "done": "gedaan",
@@ -148,7 +149,12 @@
       "failed": "lukte niet",
       "refused": "geweigerd",
       "stopped": "gestopt"
-    }
+    },
+    "hands": "Muis en toetsenbord",
+    "handsHelp": "Het drukt op knoppen, vult velden in en scrollt in het venster ervoor, voor wat je vraagt. Er wordt altijd gevraagd: jouw ja geldt voor één verzoek, maximaal {minutes} minuten. Het stopt wanneer je de muis beweegt. Het schrijft nooit in een wachtwoordveld en blijft uit wachtwoordbeheerders, terminals, de vragen van je systeem en Bragnan zelf.",
+    "handsFirst": "Sta eerst het scherm toe: het gebruikt alleen wat het ziet.",
+    "handsMac": "Nog niet op macOS: macOS vergeet deze toestemming bij elke update van een app die niet is ondertekend.",
+    "handsWayland": "In test op dit systeem: het drukt alleen en vult alleen in wat programma's aanbieden aan schermlezers. Het kan de muis niet bewegen noch vrij typen."
   },
   "ask": {
     "title": "{host} vraagt om iets te doen op deze computer",
@@ -174,6 +180,21 @@
     "outside": "Deze aanvraag heeft iets van buitenaf gelezen, zoals een webpagina of een e-mail. Zorg ervoor dat je hier zelf om hebt gevraagd.",
     "no": "Weigeren",
     "yes": "Toestaan",
-    "ends": "Zonder antwoord wordt het geweigerd na {minutes} minuten."
+    "ends": "Zonder antwoord wordt het geweigerd na {minutes} minuten.",
+    "act": "Je muis en toetsenbord gebruiken",
+    "actHelp": "Het drukt, schrijft en scrollt in het venster ervoor, zoals jij zou doen. Blijf bij je computer: een balk bovenaan het scherm geeft aan wanneer het actief is en stopt het op elk moment.",
+    "first": {
+      "press": "Eerst drukt het op",
+      "fill": "Eerst schrijft het in",
+      "click": "Eerst klikt het op",
+      "type": "Eerst schrijft het dit",
+      "keys": "Eerst drukt het deze toetsen in",
+      "scroll": "Eerst scrollt het"
+    }
+  },
+  "hands": {
+    "using": "Bragnan gebruikt je muis en toetsenbord",
+    "keys": "{host} · {keys} stopt het ook",
+    "stop": "Stop"
   }
 }

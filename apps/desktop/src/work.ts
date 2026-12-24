@@ -17,6 +17,9 @@ type Work = {
   /** Why the screen cannot be seen, or what is particular here: a text of `work`. */
   screen_note: "screenMac" | "screenWayland" | null;
   screen_minutes: number;
+  hands: Ask | null;
+  /** Why they cannot be allowed, or what is particular here: a text of `work`. */
+  hands_note: "handsMac" | "handsFirst" | "handsWayland" | null;
   broken: boolean;
   lines: { at: string; kind: string; about: string; outcome: string }[];
   changed: boolean;
@@ -147,6 +150,22 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
             look.screen_note !== "screenMac" &&
               choice(t("work.screen"), look.screen ?? "off", [["off", t("work.asks.off")], ...asks], (ask) =>
                 void run("work_screen", { id, ask: ask === "off" ? null : ask }),
+              ),
+          ),
+          make(
+            "section",
+            {},
+            make("h2", {}, t("work.hands")),
+            make("small", {}, t("work.handsHelp", { minutes: String(look.screen_minutes) })),
+            look.hands_note !== null && make("p", { class: "careful" }, t(`work.${look.hands_note}`)),
+            look.hands_note !== "handsMac" &&
+              look.hands_note !== "handsFirst" &&
+              choice(
+                t("work.hands"),
+                look.hands ?? "off",
+                // Somebody is always asked.
+                [["off", t("work.asks.off")], ...asks.filter(([ask]) => ask !== "never")],
+                (ask) => void run("work_hands", { id, ask: ask === "off" ? null : ask }),
               ),
           ),
         ]

@@ -1623,7 +1623,13 @@
         "program_to_run": "Programa a ejecutar",
         "arguments": "Argumentos",
         "starts_in": "Inicia en",
-        "for_minutes": "Para esta solicitud, como máximo en minutos"
+        "for_minutes": "Para esta solicitud, como máximo en minutos",
+        "first_press": "Primero, presiona",
+        "first_fill": "Primero, escribe en",
+        "first_click": "Primero, haz clic en",
+        "first_type": "Primero, escribe",
+        "first_keys": "Primero, presiona estas teclas",
+        "first_scroll": "Primero, desplázate"
       },
       "oneByOne": "Responde una por una",
       "together": "Responde todas a la vez ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Mover o renombrar",
       "delete": "Poner en la papelera",
       "run": "Iniciar un programa",
-      "look": "Mirar la pantalla"
+      "look": "Mirar la pantalla",
+      "act": "Ratón y teclado"
     },
     "outcomes": {
       "working": "En progreso",
@@ -4392,7 +4399,9 @@
       "desktop": "Instala la aplicación de Bragnan en esa computadora y conéctala a tu Bragnan. Luego abre “Esta computadora” en la aplicación y elige lo que tu asistente puede hacer allí. Nada está permitido antes de eso.",
       "terminal": "Para un servidor, o una computadora que usas desde una terminal: el programa “bragnan” lo hace solo. Abre archivos e inicia programas, y no ve la pantalla. Crea un código, luego ejecuta el comando mostrado."
     },
-    "connected": "La computadora está conectada. Elige lo que está permitido en ella, allí."
+    "connected": "La computadora está conectada. Elige lo que está permitido en ella, allí.",
+    "allowsHands": "Puede usar el ratón y el teclado",
+    "hands": "Ratón y teclado"
   },
   "people": {
     "forMe": "Invitaciones para ti",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Cambiar una configuración de la instancia",
       "propose_setting": "Proponer una configuración",
       "teach_model": "Enseñar una tarea a un modelo pequeño",
-      "train_robot": "Entrenar un robot en una simulación"
+      "train_robot": "Entrenar un robot en una simulación",
+      "computer_act": "Usa el ratón y el teclado de mi computadora"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Cambia una configuración para todos en este Bragnan, una vez que un administrador esté de acuerdo.",
       "propose_setting": "Te muestra una tarjeta con una configuración rellenada cuando algo interfiere con lo que solicitaste; nada cambia hasta que aceptes.",
       "teach_model": "Tiene ejemplos escritos para enseñar una tarea a un modelo pequeño, e indica en qué punto se encuentra cada uno.",
-      "train_robot": "Hace que un robot simulado aprenda mediante prueba y error, e indica qué tan bien lo hace."
+      "train_robot": "Hace que un robot simulado aprenda mediante prueba y error, e indica qué tan bien lo hace.",
+      "computer_act": "Presiona, escribe y se desplaza en la pantalla de tu computadora, cuando lo hayas permitido allí."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "Para administradores: tamaños de archivo, espacio por persona, retención, duraciones de inicio de sesión, límites de peticiones, reintentos de modelo y aprendizaje. Pregunta cada vez, en cada modo, con el valor actual y el nuevo. Lo que solicita tu contraseña o una clave (inicio de sesión, red, confianza, servicios, aplicaciones de chat) nunca se cambia desde una conversación: te da el enlace a la pantalla. Cada cambio queda en el registro de auditoría.",
       "propose_setting": "Cuando algo está desactivado, no configurado o configurado demasiado bajo impide que haga lo que solicitaste, muestra una tarjeta debajo de su respuesta con la configuración rellenada, el valor actual y el nuevo. Nada cambia hasta que aceptes, con las mismas comprobaciones que en la pantalla: tu contraseña para lo sensible, y la pantalla misma, rellenada, cuando se necesita una clave. Lo que tu rol no cubre se envía a tus administradores, si lo deseas. Nunca propone una clave, ni lo que decide quién inicia sesión o cuyo código es de confianza. Después de leer una página web o un correo electrónico, no rellena ninguna dirección ni nada que solicite una contraseña.",
       "teach_model": "El asistente hace que tu modelo principal escriba los ejemplos, lo que cuenta en tu uso, y te avisa cuando se pueden leer. No puede leerlos por ti, elegir el servicio o su precio, ni enviar nada: solo tú lo haces, en la página del modelo.",
-      "train_robot": "El robot se simula en este servidor, en un taller sin internet, durante {$robotMinutes} a {$robotMostMinutes} minutos, uno a la vez. El resultado, una escena y una tabla de números, va a tus Archivos. No conduce ningún robot real."
+      "train_robot": "El robot se simula en este servidor, en un taller sin internet, durante {$robotMinutes} a {$robotMostMinutes} minutos, uno a la vez. El resultado, una escena y una tabla de números, va a tus Archivos. No conduce ningún robot real.",
+      "computer_act": "Usa el ratón y el teclado de tu computadora en la ventana que está al frente, una cosa a la vez: presionar un botón, llenar un campo, escribir, presionar teclas, desplazarse. Mira la pantalla después de cada acción. Solo si lo has permitido en esa computadora. Siempre pregunta: tu sí, en la computadora o en Bragnan, es válido para esa solicitud, {$computerLookMinutes} minutos como máximo, y cubre todo lo que hace allí para ello. Lo que tú mismo hiciste con estos programas, también puede hacerlo: enviar, comprar o eliminar. Una banda en la pantalla indica cuando funciona, y la detiene; mover el ratón también la detiene. Nunca escribe en un campo de contraseña, y se mantiene fuera de los gestores de contraseñas que conoce, terminales, las preguntas de tu sistema y de Bragnan mismo."
     }
   },
   "notFound": {

@@ -1623,7 +1623,13 @@
         "program_to_run": "Program som skal kjøres",
         "arguments": "Argumenter",
         "starts_in": "Starter i",
-        "for_minutes": "For denne forespørselen, i minutter maksimalt"
+        "for_minutes": "For denne forespørselen, i minutter maksimalt",
+        "first_press": "Først, trykk",
+        "first_fill": "Først, skriv inn",
+        "first_click": "Først, klikk på",
+        "first_type": "Først, skriv",
+        "first_keys": "Først, trykk disse tastene",
+        "first_scroll": "Først, rull"
       },
       "oneByOne": "Svar én etter én",
       "together": "Svar alle på én gang ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Flytt eller gi nytt navn",
       "delete": "Legg i søpla",
       "run": "Start et program",
-      "look": "Se på skjermen"
+      "look": "Se på skjermen",
+      "act": "Mus og tastatur"
     },
     "outcomes": {
       "working": "Pågår",
@@ -4392,7 +4399,9 @@
       "desktop": "Installer Bragnan-appen på den datamaskinen og koble den til din Bragnan. Åpne deretter «Denne datamaskinen» i appen og velg hva assistenten din kan gjøre der. Ingenting er tillatt før det.",
       "terminal": "For en server, eller en datamaskin du bruker fra en terminal: «bragnan»-programmet gjør det alene. Det åpner filer og starter programmer, og ser ikke skjermen. Lag en kode, og kjør deretter kommandoen som vises."
     },
-    "connected": "Datamaskinen er tilkoblet. Velg hva som er tillatt på den der."
+    "connected": "Datamaskinen er tilkoblet. Velg hva som er tillatt på den der.",
+    "allowsHands": "Den kan bruke musen og tastaturet",
+    "hands": "Mus og tastatur"
   },
   "people": {
     "forMe": "Invitasjoner til deg",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Endre en innstilling for instansen",
       "propose_setting": "Foreslå en innstilling",
       "teach_model": "Lær en liten modell en oppgave",
-      "train_robot": "Tren en robot i en simulering"
+      "train_robot": "Tren en robot i en simulering",
+      "computer_act": "Bruk musen og tastaturet på datamaskinen min"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Endrer en innstilling for alle på denne Bragnan, når en administrator godkjenner.",
       "propose_setting": "Viser deg et kort med en innstilling fylt inn når en er i veien for det du ba om; ingenting endres før du godtar.",
       "teach_model": "Har eksempler skrevet for å lære en liten modell én oppgave, og sier hvor hver enkelt står.",
-      "train_robot": "Har en simulert robot som lærer ved å prøve, og sier hvor godt den gjør det."
+      "train_robot": "Har en simulert robot som lærer ved å prøve, og sier hvor godt den gjør det.",
+      "computer_act": "Trykker, skriver og ruller på skjermen til datamaskinen din, når du har tillatt det der."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "For administratorer: filstørrelser, plass per person, oppbevaring, innloggingsvarigheter, forespørselsgrenser, modellforsøk og læring. Den spør hver gang, i alle moduser, med nåværende verdi og den nye. Det som ber om passordet ditt eller en nøkkel (innlogging, nettverk, tillit, tjenester, chatteapper) endres aldri fra en samtale: den gir deg lenken til skjermen. Hver endring er i revisjonsloggen.",
       "propose_setting": "Når noe er av, ikke satt opp eller satt for lavt hindrer den i å gjøre det du ba om, viser den et kort under svaret med innstillingen fylt inn, verdien nå og den nye. Ingenting endres før du godtar, med samme kontroller som skjermen: passordet ditt for det som er sensitivt, og selve skjermen, fylt inn, når en nøkkel er nødvendig. Det rollen din ikke dekker sendes til dine administratorer, hvis du vil. Den foreslår aldri en nøkkel, eller det som bestemmer hvem som logger inn eller hvis kode er pålitelig. Etter å ha lest en nettside eller en e-post, fyller den ikke inn noen adresse og ingenting som ber om et passord.",
       "teach_model": "Assistenten får hovedmodellen din til å skrive eksemplene, noe som teller i bruken din, og forteller deg når de kan leses. Den kan ikke lese dem for deg, velge tjenesten eller prisen, eller sende noe: det gjør bare du, på modellens side.",
-      "train_robot": "Roboten simuleres på denne serveren, i et verksted uten internett, i {$robotMinutes} til {$robotMostMinutes} minutter, én om gangen. Resultatet, en scene og en talltabell, går til Filer. Den kjører ingen ekte robot."
+      "train_robot": "Roboten simuleres på denne serveren, i et verksted uten internett, i {$robotMinutes} til {$robotMostMinutes} minutter, én om gangen. Resultatet, en scene og en talltabell, går til Filer. Den kjører ingen ekte robot.",
+      "computer_act": "Bruker musen og tastaturet til datamaskinen din i vinduet foran, én ting om gangen: trykk på en knapp, fyll inn et felt, skriv, trykk på taster, rull. Den ser på skjermen etter hver handling. Bare hvis du har tillatt det på den datamaskinen. Den spør alltid: ditt ja, på datamaskinen eller i Bragnan, gjelder for den forespørselen, {$computerLookMinutes} minutter maks, og dekker alt den gjør der for den. Hva du selv gjorde med disse programmene, kan den også gjøre: sende, kjøpe eller slette. Et bånd på skjermen sier når den jobber, og stopper den; å flytte musen stopper den også. Den skriver aldri i et passordfelt, og holder seg unna passordbehandlerne den kjenner, terminaler, spørsmålene fra systemet ditt og Bragnan selv."
     }
   },
   "notFound": {

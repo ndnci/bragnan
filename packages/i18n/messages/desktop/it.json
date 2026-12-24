@@ -140,7 +140,8 @@
       "rights": "Dì cosa è permesso",
       "stop": "Hai fermato tutto",
       "start": "Hai fatto riprendere Bragnan",
-      "other": "Un comando"
+      "other": "Un comando",
+      "act": "Mouse e tastiera"
     },
     "outcomes": {
       "done": "fatto",
@@ -148,7 +149,12 @@
       "failed": "non ha funzionato",
       "refused": "rifiutato",
       "stopped": "fermato"
-    }
+    },
+    "hands": "Mouse e tastiera",
+    "handsHelp": "Preme pulsanti, compila campi e scorre nella finestra davanti, per ciò che chiedi. Ti viene sempre chiesto: il tuo sì vale per una richiesta, al massimo {minutes} minuti. Si ferma quando muovi il mouse. Non scrive mai in un campo password e si tiene lontano da gestori di password, terminali, le domande del tuo sistema e di Bragnan stesso.",
+    "handsFirst": "Prima concedi lo schermo: usa solo ciò che vede.",
+    "handsMac": "Non ancora su macOS: macOS dimentica questa autorizzazione a ogni aggiornamento di un'app non firmata.",
+    "handsWayland": "In prova su questo sistema: preme e compila solo ciò che i programmi offrono agli screen reader. Non può né muovere il mouse né digitare liberamente."
   },
   "ask": {
     "title": "{host} chiede di fare qualcosa su questo computer",
@@ -174,6 +180,21 @@
     "outside": "Questa richiesta ha letto qualcosa dall'esterno, come una pagina web o un'email. Assicurati di averlo richiesto tu stesso.",
     "no": "Rifiuta",
     "yes": "Consenti",
-    "ends": "Senza risposta, viene rifiutato dopo {minutes} minuti."
+    "ends": "Senza risposta, viene rifiutato dopo {minutes} minuti.",
+    "act": "Usare il tuo mouse e la tua tastiera",
+    "actHelp": "Preme, scrive e scorre nella finestra davanti, come faresti tu. Resta al computer: una banda in cima allo schermo indica quando lo fa e lo ferma in qualsiasi momento.",
+    "first": {
+      "press": "Prima preme",
+      "fill": "Prima scrive in",
+      "click": "Prima clicca su",
+      "type": "Prima scrive questo",
+      "keys": "Prima preme questi tasti",
+      "scroll": "Prima scorre"
+    }
+  },
+  "hands": {
+    "using": "Bragnan sta usando il tuo mouse e la tua tastiera",
+    "keys": "{host} · {keys} lo ferma anche",
+    "stop": "Ferma"
   }
 }

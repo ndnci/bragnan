@@ -80,6 +80,9 @@ pub struct RightsDto {
     /// Seeing the screen; absent when it is not allowed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub screen: Option<AskDto>,
+    /// Using the mouse and the keyboard; absent when it is not allowed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hands: Option<AskDto>,
 }
 
 impl From<rights::Ask> for AskDto {
@@ -123,6 +126,7 @@ impl From<rights::Rights> for RightsDto {
                 })
                 .collect(),
             screen: r.screen.map(Into::into),
+            hands: r.hands.map(Into::into),
         }
     }
 }
@@ -148,6 +152,7 @@ impl From<RightsDto> for rights::Rights {
                 })
                 .collect(),
             screen: r.screen.map(Into::into),
+            hands: r.hands.map(Into::into),
         }
     }
 }

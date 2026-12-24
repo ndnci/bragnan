@@ -55,6 +55,7 @@ tauri-plugin-single-instance = { version = "2.5.5", features = ["deep-link"] }
 tauri-plugin-window-state = "2.5.1"
 time = { version = "0.3", features = ["formatting", "parsing"] }
 tokio = { version = "1", features = ["sync", "time"] }
+uuid = "1"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 ashpd = { version = "0.14.3", default-features = false, features = ["tokio", "global_shortcuts", "screenshot"] }

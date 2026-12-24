@@ -144,14 +144,33 @@ impl Act {
         }
     }
 
-    /// What it is done on, or the text it writes, for the question.
-    pub fn told(&self) -> String {
+    /// One word for it, that each program has a text for.
+    pub fn word(&self) -> &'static str {
         match self {
-            Self::Press { name, .. } | Self::Click { name, .. } => name.clone(),
-            Self::Fill { name, text, .. } => format!("{name}: {text}"),
-            Self::Type { text } => text.clone(),
-            Self::Keys { keys } => keys.clone(),
-            Self::Scroll { turns, .. } => (if *turns > 0 { "↓" } else { "↑" }).to_owned(),
+            Self::Press { .. } => "press",
+            Self::Fill { .. } => "fill",
+            Self::Click { .. } => "click",
+            Self::Type { .. } => "type",
+            Self::Keys { .. } => "keys",
+            Self::Scroll { .. } => "scroll",
+        }
+    }
+
+    /// What it is done on.
+    pub fn on(&self) -> &str {
+        match self {
+            Self::Press { name, .. } | Self::Click { name, .. } | Self::Fill { name, .. } => name,
+            Self::Keys { keys } => keys,
+            Self::Scroll { turns, .. } => (if *turns > 0 { "↓" } else { "↑" }),
+            Self::Type { .. } => "",
+        }
+    }
+
+    /// What it writes.
+    pub fn text(&self) -> Option<&str> {
+        match self {
+            Self::Fill { text, .. } | Self::Type { text } => Some(text),
+            _ => None,
         }
     }
 

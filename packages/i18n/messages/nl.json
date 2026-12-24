@@ -1623,7 +1623,13 @@
         "program_to_run": "Programma om uit te voeren",
         "arguments": "Argumenten",
         "starts_in": "Start in",
-        "for_minutes": "Voor dit verzoek, maximaal in minuten"
+        "for_minutes": "Voor dit verzoek, maximaal in minuten",
+        "first_press": "Druk eerst op",
+        "first_fill": "Vul eerst in",
+        "first_click": "Klik eerst op",
+        "first_type": "Typ eerst",
+        "first_keys": "Druk eerst op deze toetsen",
+        "first_scroll": "Scroll eerst"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Verplaatsen of hernoemen",
       "delete": "In de prullenbak zetten",
       "run": "Programma starten",
-      "look": "Naar het scherm kijken"
+      "look": "Naar het scherm kijken",
+      "act": "Muis en toetsenbord"
     },
     "outcomes": {
       "working": "Bezig",
@@ -4392,7 +4399,9 @@
       "desktop": "Installeer de Bragnan-app op die computer en verbind deze met jouw Bragnan. Open vervolgens 'Deze computer' in de app en kies wat jouw assistent daar mag doen. Daarvoor is niets toegestaan.",
       "terminal": "Voor een server of een computer die je via een terminal gebruikt: het programma 'bragnan' doet het alleen. Het opent bestanden en start programma's, en ziet het scherm niet. Maak een code en voer de getoonde opdracht uit."
     },
-    "connected": "De computer is verbonden. Kies daar wat erop is toegestaan."
+    "connected": "De computer is verbonden. Kies daar wat erop is toegestaan.",
+    "allowsHands": "Het mag de muis en het toetsenbord gebruiken",
+    "hands": "Muis en toetsenbord"
   },
   "people": {
     "forMe": "Uitnodigingen voor u",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Een instelling van de instantie wijzigen",
       "propose_setting": "Stel een instelling voor",
       "teach_model": "Een klein model een taak leren",
-      "train_robot": "Train een robot in een simulatie"
+      "train_robot": "Train een robot in een simulatie",
+      "computer_act": "Gebruik de muis en het toetsenbord van mijn computer"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij u bezorgt.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Wijzigt een instelling voor iedereen op deze Bragnan, zodra een beheerder akkoord gaat.",
       "propose_setting": "Toont je een kaart met een ingevulde instelling wanneer er een in de weg staat van wat je hebt gevraagd; er verandert niets voordat je accepteert.",
       "teach_model": "Heeft voorbeelden geschreven om een klein model één taak te leren, en zegt hoe elk ervoor staat.",
-      "train_robot": "Laat een gesimuleerde robot leren door te proberen, en zegt hoe goed het gaat."
+      "train_robot": "Laat een gesimuleerde robot leren door te proberen, en zegt hoe goed het gaat.",
+      "computer_act": "Drukt, schrijft en scrollt op het scherm van je computer, wanneer je het daar hebt toegestaan."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "Voor beheerders: bestandsgroottes, ruimte per persoon, retentie, aanmeldingsduur, limieten van verzoeken, modelpogingen en leren. Het vraagt elke keer, in elke modus, met de huidige waarde en de nieuwe. Wat om je wachtwoord of een sleutel vraagt (aanmelding, netwerk, vertrouwen, diensten, chat-apps) wordt nooit vanuit een gesprek gewijzigd: het geeft je de link naar het scherm. Elke wijziging staat in het audittrail.",
       "propose_setting": "Wanneer iets uit staat, niet is ingesteld of te laag is ingesteld, waardoor het niet kan doen wat je hebt gevraagd, toont het een kaart onder het antwoord met de ingevulde instelling, de huidige waarde en de nieuwe. Er verandert niets totdat je accepteert, met dezelfde controles als het scherm: je wachtwoord voor wat gevoelig is, en het scherm zelf, ingevuld, wanneer een sleutel nodig is. Wat jouw rol niet dekt, wordt naar je beheerders gestuurd, als je dat wilt. Het stelt nooit een sleutel voor, noch wat bepaalt wie inlogt of wiens code wordt vertrouwd. Na het lezen van een webpagina of een e-mail vult het geen adres in en niets dat om een wachtwoord vraagt.",
       "teach_model": "De assistent laat jouw hoofdmodel de voorbeelden schrijven, wat meetelt in jouw gebruik, en vertelt je wanneer ze kunnen worden gelezen. Het kan ze niet voor je lezen, de dienst of de prijs kiezen, of iets verzenden: alleen jij doet dat, op de pagina van het model.",
-      "train_robot": "De robot wordt op deze server gesimuleerd, in een werkplaats zonder internet, voor {$robotMinutes} tot {$robotMostMinutes} minuten, één tegelijk. Het resultaat, een scène en een tabel met getallen, gaat naar jouw Bestanden. Het bestuurt geen echte robot."
+      "train_robot": "De robot wordt op deze server gesimuleerd, in een werkplaats zonder internet, voor {$robotMinutes} tot {$robotMostMinutes} minuten, één tegelijk. Het resultaat, een scène en een tabel met getallen, gaat naar jouw Bestanden. Het bestuurt geen echte robot.",
+      "computer_act": "Gebruikt de muis en het toetsenbord van je computer in het voorste venster, één ding tegelijk: drukt op een knop, vult een veld in, typt, drukt op toetsen, scrollt. Het kijkt na elke handeling naar het scherm. Alleen als je het op die computer hebt toegestaan. Het vraagt altijd: je ja, op de computer of in Bragnan, geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor dat verzoek doet. Wat je zelf met deze programma's deed, kan het ook: verzenden, kopen of verwijderen. Een balk op het scherm geeft aan wanneer het werkt, en stopt het; het verplaatsen van de muis stopt het ook. Het schrijft nooit in een wachtwoordveld, en blijft weg van de wachtwoordbeheerders die het kent, terminals, de vragen van je systeem en Bragnan zelf."
     }
   },
   "notFound": {

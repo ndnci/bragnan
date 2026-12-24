@@ -140,7 +140,8 @@
       "rights": "İcazə verilənləri söylə",
       "stop": "Hər şeyi dayandırdınız",
       "start": "Bragnanın yenidən işləməsinə icazə verdiniz",
-      "other": "Bir əmr"
+      "other": "Bir əmr",
+      "act": "Siçan və klaviatura"
     },
     "outcomes": {
       "done": "tamamlandı",
@@ -148,7 +149,12 @@
       "failed": "işləmədi",
       "refused": "rədd edildi",
       "stopped": "dayandırıldı"
-    }
+    },
+    "hands": "Siçan və klaviatura",
+    "handsHelp": "Sizin istəyinizlə qarşınızdakı pəncərədə düymələri basır, sahələri doldurur və sürüşdürür. Həmişə soruşulursunuz: bəli cavabınız bir sorğu üçün, ən çoxu {minutes} dəqiqə etibarlıdır. Siçanı hərəkət etdirdikdə dayanır. Heç vaxt parol sahəsinə yazmır, parol menecerlərindən, terminallardan, sisteminizin suallarından və Bragnanın özündən kənarda qalır.",
+    "handsFirst": "Əvvəlcə ekrana icazə verin: o, yalnız gördüklərindən istifadə edir.",
+    "handsMac": "Hələ macOS-da deyil: macOS imzalanmamış tətbiqin hər yeniləməsində bu icazəni unudur.",
+    "handsWayland": "Bu sistemdə sınaqdan keçirilir: o, yalnız proqramların ekran oxuyuculara təklif etdiklərini basır və doldurur. Nə siçanı hərəkət etdirə, nə də sərbəst yaza bilər."
   },
   "ask": {
     "title": "{host} bu kompüterdə bir şey etməyi soruşur",
@@ -174,6 +180,21 @@
     "outside": "Bu sorğu kənardan bir şey oxudu, məsələn veb səhifə və ya e-poçt. Bunu özünüzün istədiyinizə əmin olun.",
     "no": "Rədd edin",
     "yes": "İcazə verin",
-    "ends": "Cavab olmadan, {minutes} dəqiqədən sonra rədd edilir."
+    "ends": "Cavab olmadan, {minutes} dəqiqədən sonra rədd edilir.",
+    "act": "Siçan və klaviaturadan istifadə edin",
+    "actHelp": "Sizin kimi qarşınızdakı pəncərədə basır, yazır və sürüşdürür. Kompüterinizin başında qalın: ekranın yuxarısındakı zolaq bunu nə vaxt etdiyini göstərir və istənilən vaxt dayandırır.",
+    "first": {
+      "press": "Əvvəlcə, basır",
+      "fill": "Əvvəlcə, yazır",
+      "click": "Əvvəlcə, tıklayır",
+      "type": "Əvvəlcə, bunu yazır",
+      "keys": "Əvvəlcə, bu düymələri basır",
+      "scroll": "Əvvəlcə, sürüşdürür"
+    }
+  },
+  "hands": {
+    "using": "Bragnan siçan və klaviaturanızdan istifadə edir",
+    "keys": "{host} · {keys} də onu dayandırır",
+    "stop": "Dayandır"
   }
 }

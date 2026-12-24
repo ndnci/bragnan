@@ -2,6 +2,7 @@
 //! anywhere and notifications. The interface is always the one of the server.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod band;
 mod desk;
 mod home;
 mod notes;
@@ -36,6 +37,7 @@ fn start(app: &AppHandle) -> anyhow::Result<()> {
     let ids: Vec<String> = desk.sessions().into_iter().map(|s| s.instance_id).collect();
     app.manage(desk);
     app.manage(work::Works::default());
+    app.manage(band::Band::default());
     let icon = tray::build(app).is_ok();
     app.state::<Desk>().icon.store(icon, Ordering::Relaxed);
     shortcut::apply(app);
@@ -78,13 +80,18 @@ fn main() {
         .plugin(tauri_plugin_autostart::Builder::new().args([HIDDEN]).build())
         .plugin(
             tauri_plugin_window_state::Builder::new()
-                .with_denylist(&[window::HOME, work::QUESTIONS])
+                .with_denylist(&[window::HOME, work::QUESTIONS, band::BAND])
                 .build(),
         )
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
-                .with_handler(|app, _, event| {
-                    if event.state() == ShortcutState::Pressed {
+                .with_handler(|app, keys, event| {
+                    if event.state() != ShortcutState::Pressed {
+                        return;
+                    }
+                    if band::stops(keys) {
+                        work::take_back(app);
+                    } else {
                         shortcut::talk(app);
                     }
                 })
@@ -110,8 +117,11 @@ fn main() {
             work::work_remove,
             work::work_pause,
             work::work_screen,
+            work::work_hands,
             work::question,
             work::answer,
+            band::hands,
+            band::hands_off,
         ])
         .setup(|app| Ok(start(app.handle())?))
         .build(tauri::generate_context!());

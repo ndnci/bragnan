@@ -1623,7 +1623,13 @@
         "program_to_run": "Programme à exécuter",
         "arguments": "Arguments",
         "starts_in": "Démarrer dans",
-        "for_minutes": "Pour cette demande, en minutes au maximum"
+        "for_minutes": "Pour cette demande, en minutes au maximum",
+        "first_press": "D’abord, appuyer sur",
+        "first_fill": "D’abord, écrire dans",
+        "first_click": "D’abord, cliquer sur",
+        "first_type": "D’abord, écrire",
+        "first_keys": "D’abord, appuyer sur ces touches",
+        "first_scroll": "D’abord, faire défiler"
       },
       "oneByOne": "Répondre un par un",
       "together": "Répondre à tous en une fois ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Déplacer ou renommer",
       "delete": "Mettre à la corbeille",
       "run": "Lancer un programme",
-      "look": "Regarder l’écran"
+      "look": "Regarder l’écran",
+      "act": "Souris et clavier"
     },
     "outcomes": {
       "working": "En cours",
@@ -4392,7 +4399,9 @@
       "desktop": "Installez l’application Bragnan sur cet ordinateur et connectez-la à votre Bragnan. Ouvrez ensuite « Cet ordinateur » dans l’application et choisissez ce que votre assistant peut y faire. Rien n’est autorisé avant cela.",
       "terminal": "Pour un serveur ou un ordinateur que vous utilisez depuis un terminal : le programme « bragnan » le fait seul. Il ouvre des fichiers et lance des programmes, et ne voit pas l’écran. Créez un code, puis exécutez la commande affichée."
     },
-    "connected": "L’ordinateur est connecté. Choisissez ce qui y est autorisé, là."
+    "connected": "L’ordinateur est connecté. Choisissez ce qui y est autorisé, là.",
+    "allowsHands": "Il peut utiliser la souris et le clavier",
+    "hands": "Souris et clavier"
   },
   "people": {
     "forMe": "Invitations pour vous",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Modifier un paramètre de l'instance",
       "propose_setting": "Proposer un réglage",
       "teach_model": "Enseigner une tâche à un petit modèle",
-      "train_robot": "Entraîner un robot dans une simulation"
+      "train_robot": "Entraîner un robot dans une simulation",
+      "computer_act": "Utiliser la souris et le clavier de mon ordinateur"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Modifie un paramètre pour tous les utilisateurs de ce Bragnan, une fois qu'un administrateur est d'accord.",
       "propose_setting": "Affiche une carte avec un réglage prérempli lorsque celui-ci bloque votre demande ; rien ne change avant que vous n'acceptiez.",
       "teach_model": "Contient des exemples rédigés pour enseigner une tâche à un petit modèle, et indique où en est chacun.",
-      "train_robot": "Fait apprendre un robot simulé par essais, et indique ses performances."
+      "train_robot": "Fait apprendre un robot simulé par essais, et indique ses performances.",
+      "computer_act": "Appuie, écrit et fait défiler sur l'écran de votre ordinateur, lorsque vous l'y avez autorisé."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "Pour les administrateurs : tailles de fichiers, espace par personne, rétention, durées de connexion, limites de requêtes, tentatives de modèle et apprentissage. Il demande à chaque fois, dans tous les modes, avec la valeur actuelle et la nouvelle. Ce qui nécessite votre mot de passe ou une clé (connexion, réseau, confiance, services, applications de chat) n'est jamais modifié depuis une conversation : il vous donne le lien vers l'écran. Chaque modification est consignée dans le journal d'audit.",
       "propose_setting": "Lorsque quelque chose est désactivé, non configuré ou réglé trop bas et empêche l'exécution de votre demande, une carte s'affiche sous sa réponse avec le réglage prérempli, la valeur actuelle et la nouvelle. Rien ne change tant que vous n'acceptez pas, avec les mêmes vérifications que l'écran : votre mot de passe pour ce qui est sensible, et l'écran lui-même, prérempli, lorsqu'une clé est nécessaire. Ce qui dépasse votre rôle est envoyé à vos administrateurs, si vous le souhaitez. Il ne propose jamais de clé, ni ce qui décide qui se connecte ou dont le code est approuvé. Après avoir lu une page web ou un e-mail, il ne remplit aucune adresse et rien qui demande un mot de passe.",
       "teach_model": "L’assistant fait rédiger les exemples par votre modèle principal, ce qui compte dans votre utilisation, et vous prévient quand ils peuvent être lus. Il ne peut pas les lire pour vous, choisir le service ou son prix, ni envoyer quoi que ce soit : vous seul le faites, sur la page du modèle.",
-      "train_robot": "Le robot est simulé sur ce serveur, dans un atelier sans accès Internet, pendant {$robotMinutes} à {$robotMostMinutes} minutes, un à la fois. Le résultat, une scène et un tableau de nombres, va dans vos Fichiers. Il ne conduit aucun robot réel."
+      "train_robot": "Le robot est simulé sur ce serveur, dans un atelier sans accès Internet, pendant {$robotMinutes} à {$robotMostMinutes} minutes, un à la fois. Le résultat, une scène et un tableau de nombres, va dans vos Fichiers. Il ne conduit aucun robot réel.",
+      "computer_act": "Utilise la souris et le clavier de votre ordinateur dans la fenêtre active, une chose à la fois : appuyer sur un bouton, remplir un champ, écrire, appuyer sur des touches, faire défiler. Il regarde l'écran après chaque action. Seulement si vous l'avez autorisé sur cet ordinateur. Il demande toujours votre autorisation, sur l'ordinateur ou dans Bragnan, valable pour cette demande, {$computerLookMinutes} minutes au maximum, et couvre tout ce qu'il y fait pour cela. Ce que vous avez fait vous-même avec ces programmes, il peut le faire aussi : envoyer, acheter ou supprimer. Une bande à l'écran indique quand il fonctionne, et l'arrête ; déplacer la souris l'arrête aussi. Il n'écrit jamais dans un champ de mot de passe, et reste en dehors des gestionnaires de mots de passe qu'il connaît, des terminaux, des questions de votre système et de Bragnan lui-même."
     }
   },
   "notFound": {

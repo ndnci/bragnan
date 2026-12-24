@@ -7,6 +7,7 @@ import {
   IconDeviceDesktop,
   IconEye,
   IconFolder,
+  IconMouse,
   IconPlugConnectedX,
   IconPlus,
   IconTerminal2,
@@ -36,7 +37,11 @@ import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "./ui";
 /** What a computer allows, on one line. */
 function onALine(rights: Computer["rights"], t: ReturnType<typeof useTranslations<"computers">>) {
   const [folders, programs] = [rights.folders.length, rights.programs.length];
-  const said = [folders + programs > 0 && t("allows", { folders, programs }), rights.screen && t("allowsScreen")];
+  const said = [
+    folders + programs > 0 && t("allows", { folders, programs }),
+    rights.screen && t("allowsScreen"),
+    rights.hands && t("allowsHands"),
+  ];
   return said.filter(Boolean).join(" · ") || t("nothingAllowed");
 }
 
@@ -199,7 +204,7 @@ function One({ computer: c, onGone }: { computer: Computer; onGone: () => void }
 
 function Rights({ computer: c }: { computer: Computer }) {
   const t = useTranslations("computers");
-  const { folders, programs, screen } = c.rights;
+  const { folders, programs, screen, hands } = c.rights;
   return (
     <div className="flex flex-col gap-3">
       <h4 className="m-0 text-[13px] font-semibold">{t("allowed")}</h4>
@@ -226,6 +231,7 @@ function Rights({ computer: c }: { computer: Computer }) {
             />
           ))}
           {screen && <Right icon={IconEye} what={t("screen")} ask={t(`ask.${screen}`)} />}
+          {hands && <Right icon={IconMouse} what={t("hands")} ask={t(`ask.${hands}`)} />}
         </ul>
       )}
       <p className="m-0 text-xs text-muted">{t("chosenThere")}</p>

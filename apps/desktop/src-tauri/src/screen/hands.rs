@@ -13,7 +13,7 @@ use enigo::{Axis, Button, Coordinate, Direction, Enigo, Keyboard as _, Mouse as 
 use super::linux as system;
 #[cfg(windows)]
 use super::windows as system;
-use super::{Last, Shown, Thing, cut};
+use super::{Last, Shown, Thing, front, same_name};
 
 /// What was seen longer ago is looked at again first.
 const FRESH: Duration = Duration::from_secs(120);
@@ -60,7 +60,7 @@ impl Last {
             let at = usize::try_from(item).ok().and_then(|n| n.checked_sub(1));
             let thing = at.and_then(|n| self.things.get(n)).ok_or(Failed::Changed)?;
             // The number of one and the name of another: it is not what the assistant thinks.
-            if cut(&thing.name) != name.trim() {
+            if !same_name(&thing.name, name) {
                 return Err(Failed::Changed);
             }
             if thing.secret {
@@ -106,8 +106,10 @@ impl Last {
         pointer: Option<(i32, i32)>,
         at: Option<(i32, i32)>,
     ) -> Result<(), Failed> {
-        let front = windows.first().ok_or(Failed::Changed)?;
-        if front.closed() {
+        let front = front(windows).ok_or(Failed::Changed)?;
+        // The band is above everything: a click there would be one on its button.
+        let band = |at| windows.iter().any(|w| w.band() && w.area.holds(at));
+        if front.closed() || at.is_some_and(band) {
             return Err(Failed::Closed);
         }
         let same = self
@@ -380,6 +382,14 @@ mod tests {
             assert_eq!(last.target(&act).unwrap_err(), why, "{act:?}");
         }
         assert_eq!(last.target(&click(100, 50)).unwrap().at(), Some((1200, 100)));
+        last.things[0].name = format!("Send\u{200b} {}", "a".repeat(500));
+        let told = format!("Send\u{fffd} {}…", "a".repeat(190));
+        assert!(last.target(&press(1, &told)).is_ok(), "a name that was cut");
+        assert!(last.target(&press(1, "Send")).is_err());
+        last.things[0].name = "×".into();
+        assert!(last.target(&press(1, "×")).is_ok());
+        assert!(last.target(&press(1, "+")).is_err());
+        last.things[0].name = "Send".into();
         last.at = Instant::now().checked_sub(FRESH * 2).unwrap();
         assert_eq!(last.target(&press(1, "Send")).unwrap_err(), Failed::Changed);
     }
@@ -411,6 +421,10 @@ mod tests {
             Err(Failed::Closed)
         );
         assert_eq!(last.same(&[], here, None), Err(Failed::Changed));
+        let band = window("bragnan-desktop", super::super::BAND, 0);
+        let with = [band, window("editor", "a.txt", 0)];
+        assert_eq!(last.same(&with, here, None), Ok(()), "the band is not in front");
+        assert_eq!(last.same(&with, here, Some((450, 10))), Err(Failed::Closed));
     }
 
     #[test]

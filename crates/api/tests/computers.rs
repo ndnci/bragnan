@@ -13,14 +13,14 @@ use bragnan_agent::computers;
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_agent::sights;
 use bragnan_agent::tools::computer::{
-    COMPUTER_CHANGE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_LOOK, COMPUTER_RUN, ComputerAccess,
+    COMPUTER_ACT, COMPUTER_CHANGE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_LOOK, COMPUTER_RUN, ComputerAccess,
 };
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
 use bragnan_api::{AppState, router};
 use bragnan_computer::answer::{Failed, Item, Screen, Window};
 use bragnan_computer::follow::{Computer, Person};
 use bragnan_computer::link::{self, Ended};
-use bragnan_computer::order::{Order, What};
+use bragnan_computer::order::{Act, Order, What};
 use bragnan_computer::rights::{Ask, Folder, Program as Allowed, Rights};
 use bragnan_core::config::Config;
 use bragnan_db::testing::fresh_db;
@@ -56,7 +56,10 @@ impl Person for Says {
         self.0
     }
     fn sees(&self, _: Option<&What>) {}
-    async fn look(&self) -> Result<Screen, Failed> {
+    async fn act(&self, request: Uuid, _: &Act) -> Result<Screen, Failed> {
+        self.look(request).await
+    }
+    async fn look(&self, _: Uuid) -> Result<Screen, Failed> {
         Ok(Screen {
             picture: PICTURE.into(),
             width: 1400,
@@ -225,6 +228,7 @@ impl Lab {
             }],
             programs: vec![Allowed { path: shell(), ask }],
             screen: Some(ask),
+            hands: Some(ask),
         }
     }
 
@@ -457,6 +461,7 @@ async fn an_instance_that_widens_the_rights_gets_nothing_more() {
         }],
         programs: vec![],
         screen: None,
+        hands: None,
     };
     sqlx::query("UPDATE computers SET rights = $1")
         .bind(sqlx::types::Json(&all))
@@ -574,7 +579,10 @@ async fn a_look_gives_its_picture_to_the_model_and_to_its_person_until_the_reque
     // Its person sees the same one, once.
     let (s, seen) = lab.call(Method::GET, &sight, Value::Null).await;
     assert_eq!(s, StatusCode::OK, "{seen}");
-    assert_eq!((&seen["picture"], &seen["computer"]), (&json!(PICTURE), &json!("Desk")));
+    assert_eq!(
+        (&seen["picture"], &seen["computer"]),
+        (&json!(PICTURE), &json!("Desk"))
+    );
     let after = format!("{sight}?after={}", seen["id"].as_str().unwrap());
     assert_eq!(
         lab.call(Method::GET, &after, Value::Null).await.0,
@@ -645,6 +653,80 @@ async fn a_look_is_approved_once_for_its_request() {
         .await
         .unwrap();
     assert!(!lab.settled(false, COMPUTER_LOOK, &json!({})).await);
+}
+
+#[tokio::test]
+async fn the_mouse_is_accepted_apart_from_the_screen_and_taken_back_there() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::App), true)
+        .await;
+    let press = json!({ "action": "press", "item": 1, "name": "Send" });
+    // A yes for the screen is not one for the mouse.
+    lab.approve("look", COMPUTER_LOOK).await;
+    lab.ask_in(lab.ctx("look", false), COMPUTER_LOOK, json!({}))
+        .await
+        .unwrap();
+    assert!(lab.settled(false, COMPUTER_LOOK, &json!({})).await);
+    assert!(!lab.settled(false, COMPUTER_ACT, &press).await);
+    let why = lab
+        .ask_in(lab.ctx("one", false), COMPUTER_ACT, press.clone())
+        .await;
+    assert!(why.unwrap_err().contains("wants an approval"));
+
+    lab.approve("one", COMPUTER_ACT).await;
+    let told = lab
+        .ask_in(lab.ctx("one", false), COMPUTER_ACT, press.clone())
+        .await
+        .unwrap();
+    assert!(told.contains("Done. The screen after it"), "{told}");
+    // It holds for the rest of the request, the looks included, whatever was read since.
+    let fill = json!({ "action": "fill", "item": 1, "name": "Address", "text": "12 Baker Street" });
+    assert!(lab.settled(true, COMPUTER_ACT, &fill).await);
+    assert!(lab.settled(true, COMPUTER_LOOK, &json!({})).await);
+    lab.ask_in(lab.ctx("two", true), COMPUTER_ACT, fill)
+        .await
+        .unwrap();
+    let lines = lab.told(there.id).await;
+    assert_eq!(lines[0]["kind"], "act");
+    assert!(
+        !lines.iter().any(|l| l.to_string().contains("Baker")),
+        "the text is not in the list: {lines:?}"
+    );
+
+    // Taken back on the computer: the app asks again, it does not try in vain.
+    there.computer.take_back();
+    let why = lab
+        .ask_in(lab.ctx("three", false), COMPUTER_ACT, press.clone())
+        .await;
+    assert!(why.unwrap_err().contains("wants an approval"));
+    assert!(!lab.settled(false, COMPUTER_ACT, &press).await);
+}
+
+#[tokio::test]
+async fn the_mouse_always_asks_and_never_works_blind() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    let press = json!({ "action": "press", "item": 1, "name": "Send" });
+    assert!(lab.settled(false, COMPUTER_LOOK, &json!({})).await);
+    assert!(!lab.settled(false, COMPUTER_ACT, &press).await);
+    let blind = Rights {
+        screen: None,
+        ..lab.rights(Ask::App)
+    };
+    blind.save(&there.folder).unwrap();
+    lab.until("the computer said it", async || {
+        lab.seen(there.id).await["rights"]["screen"].is_null()
+    })
+    .await;
+    let tool = lab.tools.get(COMPUTER_ACT).unwrap();
+    let refused = tool.refusal(&lab.ctx("c", false), &press).await.unwrap();
+    assert!(refused.told.contains("not allowed"), "{}", refused.told);
+    lab.approve("c", COMPUTER_ACT).await;
+    let why = lab.ask(COMPUTER_ACT, press).await.unwrap_err();
+    assert!(why.contains("does not allow this"), "{why}");
 }
 
 #[tokio::test]

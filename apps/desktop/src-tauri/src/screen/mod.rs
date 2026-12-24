@@ -53,6 +53,14 @@ pub async fn act(last: Last, act: &bragnan_computer::order::Act) -> Result<(), F
     }
 }
 
+/// The title of the window that says that Bragnan uses the mouse and the keyboard. It is above the others, and never the
+/// one the person works in.
+#[cfg_attr(
+    not(any(target_os = "linux", windows)),
+    expect(dead_code, reason = "nothing is done there")
+)]
+pub const BAND: &str = "Bragnan ✋";
+
 /// What a look leaves here. None of it goes to the instance.
 #[derive(Debug, Clone)]
 #[cfg_attr(
@@ -119,6 +127,10 @@ struct Shown {
 
 #[cfg(any(target_os = "linux", windows))]
 impl Shown {
+    fn band(&self) -> bool {
+        self.title == BAND && plain(&self.app).contains("bragnan")
+    }
+
     fn secret(&self) -> bool {
         keeps_passwords(&self.app) || keeps_passwords(&self.title)
     }
@@ -128,6 +140,12 @@ impl Shown {
     fn closed(&self) -> bool {
         self.secret() || out_of_hand(&self.app) || plain(&self.title).contains("bragnan")
     }
+}
+
+/// The window in front: the first, without the band.
+#[cfg(any(target_os = "linux", windows))]
+fn front(windows: &[Shown]) -> Option<&Shown> {
+    windows.iter().find(|w| !w.band())
 }
 
 /// Something in the front window, where it is on the screen.
@@ -173,7 +191,7 @@ impl Seen {
                 covered.push(name);
             }
         }
-        let secret = self.windows.first().is_some_and(Shown::secret);
+        let secret = front(&self.windows).is_some_and(Shown::secret);
         let (picture, scale) = smaller(self.picture);
         let (width, height) = picture.dimensions();
         let mut jpeg = Vec::new();
@@ -186,7 +204,7 @@ impl Seen {
         things.truncate(THINGS);
         let last = Last {
             at: Instant::now(),
-            front: self.windows.first().map(|w| (w.app.clone(), w.title.clone())),
+            front: front(&self.windows).map(|w| (w.app.clone(), w.title.clone())),
             area: self.area,
             scale,
             size: (width, height),
@@ -207,7 +225,7 @@ impl Seen {
             windows: self
                 .windows
                 .iter()
-                .filter(|w| !w.secret())
+                .filter(|w| !w.secret() && !w.band())
                 .take(WINDOWS)
                 .map(|w| Window {
                     app: cut(&w.app),
@@ -303,6 +321,17 @@ fn keeps_passwords(name: &str) -> bool {
         || plain == "secrets"
         || plain == "passwords"
         || plain == "keeper"
+}
+
+#[cfg(any(target_os = "linux", windows))]
+/// Whether two names are the same thing on the screen: one of them went to the assistant and came back, cut when it was
+/// long, with marks in the place of what cannot be seen.
+fn same_name(seen: &str, said: &str) -> bool {
+    let (seen_, said_) = (plain(seen), plain(said));
+    if seen_.is_empty() || said_.is_empty() {
+        return cut(seen).trim() == said.trim();
+    }
+    seen_ == said_ || (said_.chars().count() >= 100 && seen_.starts_with(&said_))
 }
 
 #[cfg(any(target_os = "linux", windows))]

@@ -24,7 +24,7 @@ Everything is off at first.
 | Files | a list of folders, each to read, or to read and change |
 | Programs | a list of programs, by their whole path |
 | Screen | off, or on (ADR-0147) |
-| Mouse and keyboard | off, or on (stage 3) |
+| Mouse and keyboard | off, or on; always asked (ADR-0147) |
 
 For each one, who asks: **the computer** (the first choice), **the app** (an approval in Bragnan, on the phone too), or
 **nobody each time**, for exactly the folder or program that the person names.
@@ -119,7 +119,7 @@ allowed program, though, can do much more than its name says. The threat model a
 2. Seeing the screen, as a picture and as the text of the accessibility tree; the windows of password managers and the
    locked screen are left out (ADR-0147).
 3. Mouse and keyboard, never in a password field and never with a value of the vault; off on macOS until the app is
-   signed, because macOS forgets its permission at each update of an unsigned app.
+   signed, because macOS forgets its permission at each update of an unsigned app (ADR-0147).
 
 ## Considered
 

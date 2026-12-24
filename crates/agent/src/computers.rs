@@ -92,7 +92,7 @@ impl Computer {
     fn compared(&self, what: &What) -> What {
         let mut what = what.clone();
         match &mut what {
-            What::Rights {} | What::Look {} => {}
+            What::Rights {} | What::Look {} | What::Act { .. } => {}
             What::List { path }
             | What::Find { path, .. }
             | What::Read { path }
@@ -318,12 +318,20 @@ pub async fn holds(tx: &mut Tx, computer: Uuid, run: Uuid, what: &What) -> Resul
     }
     sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM computer_orders
-                         WHERE computer_id = $1 AND run_id = $2 AND line = $3 AND approved
-                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $4))",
+                         WHERE computer_id = $1 AND run_id = $2 AND approved
+                           AND (starts_with(line, $3) OR ($4 AND line = $5))
+                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $6)
+                           -- Its person took it back there.
+                           AND NOT EXISTS (SELECT 1 FROM computer_orders later
+                                            WHERE later.computer_id = $1 AND later.run_id = $2
+                                              AND later.outcome = 'unapproved'
+                                              AND later.created_at > computer_orders.created_at))",
     )
     .bind(computer)
     .bind(run)
-    .bind(what.line())
+    .bind(ACTS)
+    .bind(matches!(what, What::Look {}))
+    .bind(LOOKS)
     .bind(HOLDS.as_secs_f64() - 60.0)
     .fetch_one(&mut **tx)
     .await
@@ -598,6 +606,7 @@ mod tests {
                     ask,
                 }],
                 screen: None,
+                hands: None,
             },
             paused: false,
             there: true,

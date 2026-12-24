@@ -1623,7 +1623,13 @@
         "program_to_run": "Suoritettava ohjelma",
         "arguments": "Argumentit",
         "starts_in": "Aloitussijainti",
-        "for_minutes": "Tätä pyyntöä varten, enintään minuutteina"
+        "for_minutes": "Tätä pyyntöä varten, enintään minuutteina",
+        "first_press": "Paina ensin",
+        "first_fill": "Kirjoita ensin",
+        "first_click": "Klikkaa ensin",
+        "first_type": "Kirjoita ensin",
+        "first_keys": "Paina ensin näitä näppäimiä",
+        "first_scroll": "Vieritä ensin"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Siirrä tai nimeä uudelleen",
       "delete": "Laita roskakoriin",
       "run": "Käynnistä ohjelma",
-      "look": "Katso ruutua"
+      "look": "Katso ruutua",
+      "act": "Hiiri ja näppäimistö"
     },
     "outcomes": {
       "working": "Käynnissä",
@@ -4392,7 +4399,9 @@
       "desktop": "Asenna Bragnan-sovellus kyseiselle tietokoneelle ja yhdistä se Bragnaniisi. Avaa sitten sovelluksesta \"Tämä tietokone\" ja valitse, mitä avustajasi saa siellä tehdä. Mitään ei ole sallittu ennen sitä.",
       "terminal": "Palvelimelle tai tietokoneelle, jota käytät päätteeltä: \"bragnan\"-ohjelma tekee sen yksin. Se avaa tiedostoja ja käynnistää ohjelmia, eikä näe näyttöä. Luo koodi ja suorita sitten näytetty komento."
     },
-    "connected": "Tietokone on yhdistetty. Valitse, mitä sillä on sallittu, tuolla."
+    "connected": "Tietokone on yhdistetty. Valitse, mitä sillä on sallittu, tuolla.",
+    "allowsHands": "Se voi käyttää hiirtä ja näppäimistöä",
+    "hands": "Hiiri ja näppäimistö"
   },
   "people": {
     "forMe": "Kutsut sinulle",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Muuta instanssin asetusta",
       "propose_setting": "Ehdota asetusta",
       "teach_model": "Opeta pienelle mallille tehtävä",
-      "train_robot": "Kouluta robottia simulaatiossa"
+      "train_robot": "Kouluta robottia simulaatiossa",
+      "computer_act": "Käytä tietokoneeni hiirtä ja näppäimistöä"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Muuttaa asetusta kaikille tässä Bragnanissa, kun ylläpitäjä hyväksyy.",
       "propose_setting": "Näyttää kortin, jossa on täytetty asetus, kun jokin on tiellä pyyntösi toteutumiselle; mikään ei muutu ennen kuin hyväksyt.",
       "teach_model": "Sisältää esimerkkejä, jotka on kirjoitettu opettamaan pienelle mallille yksi tehtävä, ja kertoo missä kukin on.",
-      "train_robot": "Sisältää simuloidun robotin, joka oppii yrittämällä, ja kertoo kuinka hyvin se pärjää."
+      "train_robot": "Sisältää simuloidun robotin, joka oppii yrittämällä, ja kertoo kuinka hyvin se pärjää.",
+      "computer_act": "Painaa, kirjoittaa ja vierittää tietokoneesi näytöllä, kun olet sallinut sen siellä."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "Ylläpitäjille: tiedostokoot, tila henkilöä kohden, säilytysaika, kirjautumisen kestot, pyyntöjen rajoitukset, mallin uudelleenyritykset ja oppiminen. Se kysyy joka kerta, jokaisessa tilassa, nykyisen ja uuden arvon kanssa. Se, mikä vaatii salasanasi tai avaimen (kirjautuminen, verkko, luottamus, palvelut, keskustelusovellukset), ei koskaan muutu keskustelusta: se antaa sinulle linkin näyttöön. Jokainen muutos on tarkastuslokiin.",
       "propose_setting": "Kun jokin on pois päältä, ei asetettu tai liian alhainen estää sitä tekemästä mitä pyysit, se näyttää kortin vastauksensa alla, jossa asetus on täytetty, nykyinen arvo ja uusi arvo. Mikään ei muutu ennen kuin hyväksyt, samoilla tarkistuksilla kuin näyttö: salasanasi arkaluonteisille asioille, ja itse näyttö täytettynä, kun avainta tarvitaan. Mitä roolisi ei kata, lähetetään ylläpitäjillesi, jos haluat. Se ei koskaan ehdota avainta, eikä sitä, mikä päättää kuka kirjautuu sisään tai kenen koodiin luotetaan. Luettuaan verkkosivun tai sähköpostin, se ei täytä mitään osoitetta eikä mitään, mikä kysyy salasanaa.",
       "teach_model": "Avustaja antaa päämallisi kirjoittaa esimerkit, mikä lasketaan käyttöösi, ja kertoo kun ne ovat luettavissa. Se ei voi lukea niitä puolestasi, valita palvelua tai sen hintaa, tai lähettää mitään: vain sinä teet sen mallin sivulla.",
-      "train_robot": "Robottia simuloidaan tällä palvelimella, internetittömässä verstaassa, {$robotMinutes} – {$robotMostMinutes} minuuttia, yksi kerrallaan. Tulos, kohtaus ja numerotaulukko, menee Tiedostoihisi. Se ei ohjaa oikeaa robottia."
+      "train_robot": "Robottia simuloidaan tällä palvelimella, internetittömässä verstaassa, {$robotMinutes} – {$robotMostMinutes} minuuttia, yksi kerrallaan. Tulos, kohtaus ja numerotaulukko, menee Tiedostoihisi. Se ei ohjaa oikeaa robottia.",
+      "computer_act": "Käyttää tietokoneesi hiirtä ja näppäimistöä edessä olevassa ikkunassa, yksi asia kerrallaan: painaa painiketta, täyttää kentän, kirjoittaa, painaa näppäimiä, vierittää. Se katsoo näyttöä jokaisen jälkeen. Vain jos olet sallinut sen kyseisellä tietokoneella. Se kysyy aina: sinun kyllä, tietokoneella tai Bragnanissa, pätee tähän pyyntöön, enintään {$computerLookMinutes} minuuttia, ja kattaa kaiken, mitä se siellä tekee sen puolesta. Mitä teit itse näillä ohjelmilla, se voi tehdä myös: lähettää, ostaa tai poistaa. Näytöllä oleva nauha kertoo, kun se toimii, ja pysäyttää sen; hiiren liikuttaminen pysäyttää sen myös. Se ei koskaan kirjoita salasanakenttään, ja pysyy poissa tuntemiensa salasananhallintaohjelmien, päätteiden, järjestelmäsi kysymysten ja itse Bragnanin ulkopuolella."
     }
   },
   "notFound": {

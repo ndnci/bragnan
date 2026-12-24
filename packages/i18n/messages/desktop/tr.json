@@ -140,7 +140,8 @@
       "rights": "Neye izin verildiğini söyleyin",
       "stop": "Her şeyi durdurdunuz",
       "start": "Bragnan'ın tekrar çalışmasına izin verdiniz",
-      "other": "Bir emir"
+      "other": "Bir emir",
+      "act": "Fare ve klavye"
     },
     "outcomes": {
       "done": "tamamlandı",
@@ -148,7 +149,12 @@
       "failed": "çalışmadı",
       "refused": "reddedildi",
       "stopped": "durduruldu"
-    }
+    },
+    "hands": "Fare ve klavye",
+    "handsHelp": "Önünüzdeki pencerede düğmelere basar, alanları doldurur ve kaydırma yapar, sizin istediğiniz için. Her zaman sorulur: evetiniz bir istek için geçerlidir, en fazla {minutes} dakika. Fareyi hareket ettirdiğinizde durur. Asla bir şifre alanına yazmaz ve şifre yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur.",
+    "handsFirst": "Önce ekrana izin verin: yalnızca gördüklerini kullanır.",
+    "handsMac": "Henüz macOS'ta değil: macOS, imzalanmamış bir uygulamanın her güncellemesinde bu izni unutur.",
+    "handsWayland": "Bu sistemde deneme aşamasında: yalnızca programların ekran okuyuculara sunduğu şeylere basar ve doldurur. Fareyi hareket ettiremez veya serbestçe yazamaz."
   },
   "ask": {
     "title": "{host} bu bilgisayarda bir şey yapmak istiyor",
@@ -174,6 +180,21 @@
     "outside": "Bu istek, bir web sayfası veya e-posta gibi dışarıdan bir şey okudu. Bunu kendinizin istediğinden emin olun.",
     "no": "Reddet",
     "yes": "İzin ver",
-    "ends": "Cevap verilmezse, {minutes} dakika sonra reddedilir."
+    "ends": "Cevap verilmezse, {minutes} dakika sonra reddedilir.",
+    "act": "Farenizi ve klavyenizi kullanın",
+    "actHelp": "Sizin yapacağınız gibi önünüzdeki pencerede basar, yazar ve kaydırma yapar. Bilgisayarınızın başında kalın: ekranın üst kısmındaki bir bant, ne zaman yaptığını söyler ve istediğiniz zaman durdurur.",
+    "first": {
+      "press": "Önce, basar",
+      "fill": "Önce, yazar",
+      "click": "Önce, tıklar",
+      "type": "Önce, bunu yazar",
+      "keys": "Önce, bu tuşlara basar",
+      "scroll": "Önce, kaydırma yapar"
+    }
+  },
+  "hands": {
+    "using": "Bragnan farenizi ve klavyenizi kullanıyor",
+    "keys": "{host} · {keys} ayrıca durdurur",
+    "stop": "Durdur"
   }
 }

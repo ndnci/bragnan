@@ -155,6 +155,18 @@ impl<P: Person> Computer<P> {
         }
     }
 
+    /// The person takes the mouse and the keyboard back: what is being done with them ends, and more is asked again.
+    pub fn take_back(&self) {
+        let acts = self
+            .accepted()
+            .as_ref()
+            .is_some_and(|a| matches!(a.what, What::Act { .. }));
+        if acts {
+            self.forget();
+            self.let_go(self.current.load(Ordering::SeqCst));
+        }
+    }
+
     fn accepted(&self) -> std::sync::MutexGuard<'_, Option<Accepted>> {
         self.accepted.lock().unwrap_or_else(PoisonError::into_inner)
     }

@@ -140,7 +140,8 @@
       "rights": "Si hva som er tillatt",
       "stop": "Du stoppet alt",
       "start": "Du lot Bragnan jobbe igjen",
-      "other": "En ordre"
+      "other": "En ordre",
+      "act": "Mus og tastatur"
     },
     "outcomes": {
       "done": "ferdig",
@@ -148,7 +149,12 @@
       "failed": "fungerte ikke",
       "refused": "avvist",
       "stopped": "stoppet"
-    }
+    },
+    "hands": "Mus og tastatur",
+    "handsHelp": "Den trykker på knapper, fyller ut felt og ruller i vinduet foran, for det du ber om. Du blir alltid spurt: ditt ja gjelder for én forespørsel, {minutes} minutter maks. Den stopper når du beveger musen. Den skriver aldri i et passordfelt, og holder seg unna passordbehandlere, terminaler, spørsmålene fra systemet og Bragnan selv.",
+    "handsFirst": "Tillat skjermen først: den bruker bare det den ser.",
+    "handsMac": "Ikke på macOS ennå: macOS glemmer denne tillatelsen ved hver oppdatering av en app som ikke er signert.",
+    "handsWayland": "Under utprøving på dette systemet: den trykker og fyller kun inn det programmer tilbyr til skjermlesere. Den kan ikke bevege musen eller skrive fritt."
   },
   "ask": {
     "title": "{host} ber om å gjøre noe på denne datamaskinen",
@@ -174,6 +180,21 @@
     "outside": "Denne forespørselen har lest noe utenfra, for eksempel en nettside eller en e-post. Forsikre deg om at du ba om dette selv.",
     "no": "Avvis",
     "yes": "Tillat",
-    "ends": "Uten svar blir det avvist etter {minutes} minutter."
+    "ends": "Uten svar blir det avvist etter {minutes} minutter.",
+    "act": "Bruk musen og tastaturet ditt",
+    "actHelp": "Den trykker, skriver og ruller i vinduet foran, slik du ville gjort. Hold deg ved datamaskinen: et felt øverst på skjermen sier når den gjør det, og stopper den når som helst.",
+    "first": {
+      "press": "Først trykker den",
+      "fill": "Først skriver den i",
+      "click": "Først klikker den på",
+      "type": "Først skriver den dette",
+      "keys": "Først trykker den disse tastene",
+      "scroll": "Først ruller den"
+    }
+  },
+  "hands": {
+    "using": "Bragnan bruker musen og tastaturet ditt",
+    "keys": "{host} · {keys} stopper den også",
+    "stop": "Stopp"
   }
 }

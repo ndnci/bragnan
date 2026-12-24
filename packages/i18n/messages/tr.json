@@ -1623,7 +1623,13 @@
         "program_to_run": "Çalıştırılacak program",
         "arguments": "Argümanlar",
         "starts_in": "Başlangıç dizini",
-        "for_minutes": "Bu talep için, en fazla dakika cinsinden"
+        "for_minutes": "Bu talep için, en fazla dakika cinsinden",
+        "first_press": "İlk olarak, basın",
+        "first_fill": "İlk olarak, yazın",
+        "first_click": "İlk olarak, tıklayın",
+        "first_type": "İlk olarak, yazın",
+        "first_keys": "İlk olarak, bu tuşlara basın",
+        "first_scroll": "İlk olarak, kaydırın"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Taşıma veya yeniden adlandırma",
       "delete": "Çöp kutusuna atma",
       "run": "Bir program başlat",
-      "look": "Ekrana bakın"
+      "look": "Ekrana bakın",
+      "act": "Fare ve klavye"
     },
     "outcomes": {
       "working": "Devam ediyor",
@@ -4392,7 +4399,9 @@
       "desktop": "Bilgisayara Bragnan uygulamasını kurun ve Bragnan'ınıza bağlayın. Ardından uygulamada “Bu bilgisayar”ı açın ve asistanınızın orada ne yapabileceğini seçin. Bundan önce hiçbir şeye izin verilmez.",
       "terminal": "Bir sunucu veya terminalden kullandığınız bir bilgisayar için: “bragnan” programı tek başına çalışır. Dosyaları açar, programları başlatır ve ekranı görmez. Bir kod oluşturun, ardından gösterilen komutu çalıştırın."
     },
-    "connected": "Bilgisayar bağlandı. Orada neye izin verileceğini seçin."
+    "connected": "Bilgisayar bağlandı. Orada neye izin verileceğini seçin.",
+    "allowsHands": "Fareyi ve klavyeyi kullanabilir",
+    "hands": "Fare ve klavye"
   },
   "people": {
     "forMe": "Sizin için davetler",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Örnek ayarını değiştirin",
       "propose_setting": "Ayar önerin",
       "teach_model": "Küçük bir modele bir görev öğret",
-      "train_robot": "Bir simülasyonda robot eğit"
+      "train_robot": "Bir simülasyonda robot eğit",
+      "computer_act": "Bilgisayarımın faresini ve klavyesini kullanın"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Bir yönetici onayladığında bu Bragnan'daki herkes için bir ayarı değiştirir.",
       "propose_setting": "İstediğiniz şeyin önünde bir ayar olduğunda, size doldurulmuş bir ayar kartı gösterir; kabul etmeden önce hiçbir şey değişmez.",
       "teach_model": "Küçük bir modele bir görev öğretmek için yazılmış örnekler içerir ve her birinin durumunu belirtir.",
-      "train_robot": "Simüle edilmiş bir robotun deneyerek öğrenmesini sağlar ve ne kadar iyi yaptığını belirtir."
+      "train_robot": "Simüle edilmiş bir robotun deneyerek öğrenmesini sağlar ve ne kadar iyi yaptığını belirtir.",
+      "computer_act": "İzin verdiğinizde, bilgisayarınızın ekranında tuşlara basar, yazar ve kaydırır."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "Yöneticiler için: dosya boyutları, kişi başına alan, saklama süresi, oturum açma süreleri, istek limitleri, model yeniden denemeleri ve öğrenme. Her seferinde, her modda, şimdiki ve yeni değerle sorar. Şifrenizi veya anahtarınızı (oturum açma, ağ, güven, hizmetler, sohbet uygulamaları) isteyen şeyler asla bir konuşmadan değiştirilmez: size ekranın bağlantısını verir. Her değişiklik denetim günlüğündedir.",
       "propose_setting": "Bir şey kapalıyken, ayarlanmamışken veya çok düşük ayarlanmışken istediğiniz şeyi yapmasını engelliyorsa, cevabının altında ayarın doldurulduğu, mevcut değer ve yeni değerin olduğu bir kart gösterir. Kabul edene kadar hiçbir şey değişmez, ekranla aynı kontrollerle: hassas olanlar için şifreniz ve bir anahtar gerektiğinde doldurulmuş ekranın kendisi. Rolünüzün kapsamadığı şeyler, isterseniz yöneticilerinize gönderilir. Asla bir anahtar, kimin oturum açacağını veya kimin koduna güvenileceğini belirleyen bir şey önermez. Bir web sayfası veya e-posta okuduktan sonra, hiçbir adres ve şifre isteyen hiçbir şey doldurmaz.",
       "teach_model": "Asistan, ana modelinizin örnekleri yazmasını sağlar, bu kullanımınıza dahildir ve ne zaman okunabilir olduklarını size söyler. Örnekleri sizin için okuyamaz, hizmeti veya ücretini seçemez veya bir şey gönderemez: bunları yalnızca siz, model sayfasında yaparsınız.",
-      "train_robot": "Robot, internet bağlantısı olmayan bir atölyede, bu sunucuda simüle edilir, {$robotMinutes} ila {$robotMostMinutes} dakika arası, bir seferde bir robot. Sonuç (bir sahne ve bir sayı tablosu) Dosyalarınıza gider. Gerçek bir robotu sürmez."
+      "train_robot": "Robot, internet bağlantısı olmayan bir atölyede, bu sunucuda simüle edilir, {$robotMinutes} ila {$robotMostMinutes} dakika arası, bir seferde bir robot. Sonuç (bir sahne ve bir sayı tablosu) Dosyalarınıza gider. Gerçek bir robotu sürmez.",
+      "computer_act": "Önünüzdeki pencerede bilgisayarınızın faresini ve klavyesini kullanır, bir seferde bir iş: bir düğmeye basmak, bir alanı doldurmak, yazmak, tuşlara basmak, kaydırmak. Her birinin ardından ekrana bakar. Yalnızca o bilgisayarda izin verdiyseniz. Her zaman sorar: sizin onayınız, bilgisayarda veya Bragnan'da, bu istek için geçerlidir, en fazla {$computerLookMinutes} dakika sürer ve o istek için yaptığı her şeyi kapsar. Bu programlarla kendinizin yaptıklarını, o da yapabilir: gönderme, satın alma veya silme. Ekranda bir şerit, çalıştığında bunu belirtir ve durdurur; fareyi hareket ettirmek de durdurur. Şifre alanına hiçbir zaman yazmaz ve bildiği şifre yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur."
     }
   },
   "notFound": {

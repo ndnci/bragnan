@@ -66,7 +66,8 @@ pub struct Said {
     pub lines: Option<usize>,
     /// The bytes to write.
     pub size: Option<usize>,
-    /// What is done first with the mouse or the keyboard.
+    /// What is done first with the mouse or the keyboard, in one word, and on what. The text it writes is in `text`.
+    pub act: Option<&'static str>,
     pub first: Option<String>,
 }
 
@@ -78,7 +79,11 @@ impl Said {
         };
         match what {
             // The first of several: the question says that it holds for them too.
-            What::Act { act } => said.first = Some(on_a_line(&act.told())),
+            What::Act { act } => {
+                said.act = Some(act.word());
+                said.first = Some(on_a_line(act.on())).filter(|on| !on.trim().is_empty());
+                said.text = act.text().map(seen);
+            }
             What::Rights {} | What::Look {} => {}
             What::List { path: p } | What::Read { path: p } | What::MakeFolder { path: p } => {
                 said.paths.push(path(p));

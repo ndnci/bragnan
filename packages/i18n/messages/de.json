@@ -1623,7 +1623,13 @@
         "program_to_run": "Programm zum Ausführen",
         "arguments": "Argumente",
         "starts_in": "Startet in",
-        "for_minutes": "Für diese Anfrage, höchstens in Minuten"
+        "for_minutes": "Für diese Anfrage, höchstens in Minuten",
+        "first_press": "Zuerst drücken",
+        "first_fill": "Zuerst eingeben",
+        "first_click": "Zuerst klicken",
+        "first_type": "Zuerst schreiben",
+        "first_keys": "Zuerst diese Tasten drücken",
+        "first_scroll": "Zuerst scrollen"
       },
       "oneByOne": "Eins nach dem anderen beantworten",
       "together": "Alle auf einmal beantworten ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Verschieben oder umbenennen",
       "delete": "In den Papierkorb legen",
       "run": "Programm starten",
-      "look": "Auf den Bildschirm geschaut"
+      "look": "Auf den Bildschirm geschaut",
+      "act": "Maus und Tastatur"
     },
     "outcomes": {
       "working": "In Bearbeitung",
@@ -4392,7 +4399,9 @@
       "desktop": "Installiere die Bragnan-App auf dem Computer und verbinde sie mit deinem Bragnan. Öffne dann in der App „Dieser Computer“ und wähle, was dein Assistent dort tun darf. Vorher ist nichts erlaubt.",
       "terminal": "Für einen Server oder einen Computer, den du über ein Terminal nutzt: Das Programm „bragnan“ erledigt alles allein. Es öffnet Dateien und startet Programme und sieht den Bildschirm nicht. Erstelle einen Code und führe dann den angezeigten Befehl aus."
     },
-    "connected": "Der Computer ist verbunden. Wähle dort, was darauf erlaubt ist."
+    "connected": "Der Computer ist verbunden. Wähle dort, was darauf erlaubt ist.",
+    "allowsHands": "Es darf die Maus und die Tastatur verwenden",
+    "hands": "Maus und Tastatur"
   },
   "people": {
     "forMe": "Einladungen für dich",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Eine Einstellung der Instanz ändern",
       "propose_setting": "Einstellung vorschlagen",
       "teach_model": "Einem kleinen Modell eine Aufgabe beibringen",
-      "train_robot": "Einen Roboter in einer Simulation trainieren"
+      "train_robot": "Einen Roboter in einer Simulation trainieren",
+      "computer_act": "Maus und Tastatur meines Computers verwenden"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Ändert eine Einstellung für alle auf diesem Bragnan, sobald ein Administrator zustimmt.",
       "propose_setting": "Zeigt dir eine Karte mit einer ausgefüllten Einstellung, wenn eine im Weg dessen ist, was du angefragt hast; nichts ändert sich, bevor du akzeptierst.",
       "teach_model": "Lässt Beispiele schreiben, um einem kleinen Modell eine Aufgabe beizubringen, und zeigt, wo jedes steht.",
-      "train_robot": "Lässt einen simulierten Roboter durch Versuche lernen und zeigt, wie gut er abschneidet."
+      "train_robot": "Lässt einen simulierten Roboter durch Versuche lernen und zeigt, wie gut er abschneidet.",
+      "computer_act": "Drückt, schreibt und scrollt auf dem Bildschirm Ihres Computers, wenn Sie es dort erlaubt haben."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "Für Administratoren: Dateigrößen, Speicherplatz pro Person, Aufbewahrung, Anmeldedauern, Anfragenlimits, Modellwiederholungen und Lernen. Es fragt jedes Mal, in jedem Modus, mit dem aktuellen und dem neuen Wert. Was nach deinem Passwort oder einem Schlüssel fragt (Anmeldung, Netzwerk, Vertrauen, Dienste, Chat-Apps), wird niemals über eine Konversation geändert: Es gibt dir den Link zum Bildschirm. Jede Änderung ist im Prüfprotokoll.",
       "propose_setting": "Wenn etwas ausgeschaltet, nicht eingerichtet oder zu niedrig eingestellt ist und es daran hindert, das zu tun, was du angefragt hast, zeigt es unter seiner Antwort eine Karte mit der ausgefüllten Einstellung, dem aktuellen Wert und dem neuen Wert. Nichts ändert sich, bis du akzeptierst, mit denselben Prüfungen wie auf dem Bildschirm: dein Passwort für sensible Dinge und der Bildschirm selbst, ausgefüllt, wenn ein Schlüssel benötigt wird. Was deine Rolle nicht abdeckt, wird an deine Administratoren gesendet, wenn du möchtest. Es schlägt niemals einen Schlüssel vor, noch etwas, das entscheidet, wer sich anmeldet oder wessen Code vertraut wird. Nach dem Lesen einer Webseite oder einer E-Mail füllt es keine Adresse und nichts, das nach einem Passwort fragt, aus.",
       "teach_model": "Der Assistent lässt dein Hauptmodell die Beispiele schreiben, was in deine Nutzung einfließt, und teilt dir mit, wann sie gelesen werden können. Er kann sie nicht für dich lesen, den Dienst oder dessen Preis auswählen oder etwas senden: Nur du tust das, auf der Seite des Modells.",
-      "train_robot": "Der Roboter wird auf diesem Server in einer Werkstatt ohne Internet simuliert, für {$robotMinutes} bis {$robotMostMinutes} Minuten, jeweils einer. Das Ergebnis, eine Szene und eine Zahlentabelle, geht in deine Files. Er steuert keinen echten Roboter."
+      "train_robot": "Der Roboter wird auf diesem Server in einer Werkstatt ohne Internet simuliert, für {$robotMinutes} bis {$robotMostMinutes} Minuten, jeweils einer. Das Ergebnis, eine Szene und eine Zahlentabelle, geht in deine Files. Er steuert keinen echten Roboter.",
+      "computer_act": "Verwendet die Maus und die Tastatur Ihres Computers im vorderen Fenster, eine Sache nach der anderen: einen Knopf drücken, ein Feld ausfüllen, schreiben, Tasten drücken, scrollen. Es schaut nach jedem Schritt auf den Bildschirm. Nur wenn Sie es auf diesem Computer erlaubt haben. Es fragt immer: Ihre Zustimmung, auf dem Computer oder in Bragnan, gilt für diese Anfrage, höchstens {$computerLookMinutes} Minuten, und deckt alles ab, was es dort dafür tut. Was Sie selbst mit diesen Programmen gemacht haben, kann es auch tun: senden, kaufen oder löschen. Ein Band auf dem Bildschirm zeigt an, wann es arbeitet, und stoppt es; das Bewegen der Maus stoppt es ebenfalls. Es schreibt nie in ein Passwortfeld und hält sich von den ihm bekannten Passwortmanagern, Terminals, den Fragen Ihres Systems und Bragnan selbst fern."
     }
   },
   "notFound": {

@@ -1623,7 +1623,13 @@
         "program_to_run": "İşə salınacaq proqram",
         "arguments": "Arqumentlər",
         "starts_in": "Başlanğıc qovluğu",
-        "for_minutes": "Bu sorğu üçün, ən çoxu dəqiqə ilə"
+        "for_minutes": "Bu sorğu üçün, ən çoxu dəqiqə ilə",
+        "first_press": "Əvvəlcə, basın",
+        "first_fill": "Əvvəlcə, yazın",
+        "first_click": "Əvvəlcə, klikləyin",
+        "first_type": "Əvvəlcə, yazın",
+        "first_keys": "Əvvəlcə, bu düymələri basın",
+        "first_scroll": "Əvvəlcə, sürüşdürün"
       },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Köçür və ya adını dəyiş",
       "delete": "Zibil qutusuna at",
       "run": "Proqramı işə sal",
-      "look": "Ekrana baxın"
+      "look": "Ekrana baxın",
+      "act": "Siçan və klaviatura"
     },
     "outcomes": {
       "working": "Davam edir",
@@ -4392,7 +4399,9 @@
       "desktop": "Həmin kompüterə Bragnan proqramını quraşdırın və onu Bragnan hesabınıza qoşun. Sonra proqramda 'Bu kompüter' bölməsini açın və köməkçinizin nə edə biləcəyini seçin. Bundan əvvəl heç nəyə icazə verilmir.",
       "terminal": "Server və ya terminaldan istifadə etdiyiniz kompüter üçün: 'bragnan' proqramı təkbaşına işləyir. Faylları açır, proqramları işə salır və ekranı görmür. Bir kod yaradın, sonra göstərilən əmri işə salın."
     },
-    "connected": "Kompüter qoşulub. Orada nəyə icazə verildiyini seçin."
+    "connected": "Kompüter qoşulub. Orada nəyə icazə verildiyini seçin.",
+    "allowsHands": "Siçan və klaviaturadan istifadə edə bilər",
+    "hands": "Siçan və klaviatura"
   },
   "people": {
     "forMe": "Sizin üçün dəvətlər",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Instansiyanın parametrini dəyişin",
       "propose_setting": "Parametr təklif et",
       "teach_model": "Kiçik bir modelə tapşırıq öyrət",
-      "train_robot": "Simulyasiyada robot öyrət"
+      "train_robot": "Simulyasiyada robot öyrət",
+      "computer_act": "Kompüterimin siçan və klaviaturasından istifadə edin"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Bir administrator razılaşdıqdan sonra bu Bragnandakı hər kəs üçün bir parametr dəyişir.",
       "propose_setting": "Sizə sorğunuzun qarşısında olan bir parametr doldurulmuş kart göstərir; qəbul etməzdən əvvəl heç nə dəyişmir.",
       "teach_model": "Kiçik bir modelə bir tapşırığı öyrətmək üçün yazılmış nümunələr var və hər birinin harada olduğunu göstərir.",
-      "train_robot": "Simulyasiya edilmiş bir robotun sınaqla öyrənməsini təmin edir və nə qədər yaxşı iş gördüyünü göstərir."
+      "train_robot": "Simulyasiya edilmiş bir robotun sınaqla öyrənməsini təmin edir və nə qədər yaxşı iş gördüyünü göstərir.",
+      "computer_act": "Kompüterinizin ekranında basır, yazır və sürüşdürür, siz ona icazə verdikdə."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "Administratorlar üçün: fayl ölçüləri, adam başına yer, saxlama müddəti, giriş müddətləri, sorğu limitləri, model yenidən cəhdləri və öyrənmə. Hər dəfə, hər rejimdə, indiki və yeni dəyər ilə soruşur. Şifrə və ya açar tələb edənlər (giriş, şəbəkə, etibar, xidmətlər, söhbət tətbiqləri) heç vaxt söhbətdən dəyişdirilmir: sizə ekranın linkini verir. Hər dəyişiklik audit jurnalındadır.",
       "propose_setting": "Bir şey söndürüldükdə, qurulmadıqda və ya çox aşağı qurulduqda, sorğunuzu yerinə yetirməsinə mane olur, cavabının altında parametr doldurulmuş, indiki dəyər və yeni dəyər olan bir kart göstərir. Qəbul edənə qədər heç nə dəyişmir, ekranla eyni yoxlamalarla: həssas şeylər üçün şifrəniz və açar lazım olduqda doldurulmuş ekranın özü. Rolunuzun əhatə etmədiyi şeylər, istəsəniz, administratorlarınıza göndərilir. Heç vaxt açar, kimin daxil olduğunu və ya kimin kodunun etibarlı olduğunu müəyyən edən şeyi təklif etmir. Veb səhifə və ya e-poçt oxuduqdan sonra heç bir ünvan və şifrə tələb edən heç bir şey doldurmur.",
       "teach_model": "Köməkçi əsas modelinizə nümunələri yazdırır, bu da istifadənizə daxildir və nə vaxt oxuna biləcəyini bildirir. O, sizin üçün nümunələri oxuya, xidməti və ya onun qiymətini seçə və ya heç nə göndərə bilməz: bunları yalnız siz, modelin səhifəsində edirsiniz.",
-      "train_robot": "Robot bu serverdə, interneti olmayan bir emalatxanada, bir dəfəyə {$robotMinutes}-dən {$robotMostMinutes} dəqiqəyə qədər simulyasiya olunur. Nəticə, bir səhnə və rəqəmlər cədvəli, Fayllarınıza gedir. Heç bir real robotu idarə etmir."
+      "train_robot": "Robot bu serverdə, interneti olmayan bir emalatxanada, bir dəfəyə {$robotMinutes}-dən {$robotMostMinutes} dəqiqəyə qədər simulyasiya olunur. Nəticə, bir səhnə və rəqəmlər cədvəli, Fayllarınıza gedir. Heç bir real robotu idarə etmir.",
+      "computer_act": "Kompüterinizin siçan və klaviaturasından qarşınızdakı pəncərədə istifadə edir, bir anda bir şey: düymə basmaq, sahə doldurmaq, yazmaq, düymələrə basmaq, sürüşdürmək. Hər birindən sonra ekrana baxır. Yalnız siz ona həmin kompüterdə icazə verdikdə. Həmişə soruşur: sizin təsdiqiniz, kompüterdə və ya Bragnanda, bu sorğu üçün ən çox {$computerLookMinutes} dəqiqə etibarlıdır və bunun üçün orada etdiyi hər şeyi əhatə edir. Bu proqramlarla özünüzün etdiklərinizi, o da edə bilər: göndərmək, almaq və ya silmək. Ekrandakı bir zolaq işlədiyini göstərir və onu dayandırır; siçanı hərəkət etdirmək də onu dayandırır. Heç vaxt parol sahəsinə yazmır və tanıdığı parol menecerlərindən, terminallardan, sisteminizin suallarından və Bragnanın özündən kənarda qalır."
     }
   },
   "notFound": {

@@ -140,7 +140,8 @@
       "rights": "Decir qué está permitido",
       "stop": "Detuviste todo",
       "start": "Dejaste que Bragnan trabaje de nuevo",
-      "other": "Una orden"
+      "other": "Una orden",
+      "act": "Ratón y teclado"
     },
     "outcomes": {
       "done": "hecho",
@@ -148,7 +149,12 @@
       "failed": "no funcionó",
       "refused": "rechazado",
       "stopped": "detenido"
-    }
+    },
+    "hands": "Ratón y teclado",
+    "handsHelp": "Pulsa botones, rellena campos y se desplaza en la ventana que tienes delante, para lo que le pidas. Siempre se te pregunta: tu sí vale para una solicitud, {minutes} minutos como máximo. Se detiene cuando mueves el ratón. Nunca escribe en un campo de contraseña, y se mantiene fuera de los gestores de contraseñas, terminales, las preguntas de tu sistema y del propio Bragnan.",
+    "handsFirst": "Permite primero la pantalla: solo usa lo que ve.",
+    "handsMac": "Aún no en macOS: macOS olvida este permiso en cada actualización de una aplicación que no esté firmada.",
+    "handsWayland": "En prueba en este sistema: solo pulsa y rellena lo que los programas ofrecen a los lectores de pantalla. No puede mover el ratón ni escribir libremente."
   },
   "ask": {
     "title": "{host} pide hacer algo en esta computadora",
@@ -174,6 +180,21 @@
     "outside": "Esta solicitud ha leído algo de fuera, como una página web o un correo electrónico. Asegúrate de que lo has solicitado tú mismo.",
     "no": "Rechazar",
     "yes": "Permitir",
-    "ends": "Sin respuesta, se rechaza después de {minutes} minutos."
+    "ends": "Sin respuesta, se rechaza después de {minutes} minutos.",
+    "act": "Usar tu ratón y tu teclado",
+    "actHelp": "Pulsa, escribe y se desplaza en la ventana que tienes delante, como lo harías tú. Permanece en tu computadora: una banda en la parte superior de la pantalla indica cuándo lo hace, y lo detiene en cualquier momento.",
+    "first": {
+      "press": "Primero, pulsa",
+      "fill": "Primero, escribe en",
+      "click": "Primero, hace clic en",
+      "type": "Primero, escribe esto",
+      "keys": "Primero, pulsa estas teclas",
+      "scroll": "Primero, se desplaza"
+    }
+  },
+  "hands": {
+    "using": "Bragnan está usando tu ratón y teclado",
+    "keys": "{host} · {keys} también lo detiene",
+    "stop": "Detener"
   }
 }

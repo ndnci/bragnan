@@ -140,7 +140,8 @@
       "rights": "Säg vad som är tillåtet",
       "stop": "Du stoppade allt",
       "start": "Du lät Bragnan arbeta igen",
-      "other": "En order"
+      "other": "En order",
+      "act": "Mus och tangentbord"
     },
     "outcomes": {
       "done": "klart",
@@ -148,7 +149,12 @@
       "failed": "fungerade inte",
       "refused": "nekad",
       "stopped": "stoppad"
-    }
+    },
+    "hands": "Mus och tangentbord",
+    "handsHelp": "Den trycker på knappar, fyller i fält och rullar i fönstret framför, för vad du ber om. Du blir alltid tillfrågad: ditt ja gäller för en begäran, högst {minutes} minuter. Den stannar när du flyttar musen. Den skriver aldrig i ett lösenordsfält och håller sig borta från lösenordshanterare, terminaler, ditt systems frågor och Bragnan själv.",
+    "handsFirst": "Tillåt skärmen först: den använder bara det den ser.",
+    "handsMac": "Inte på macOS än: macOS glömmer denna behörighet vid varje uppdatering av en app som inte är signerad.",
+    "handsWayland": "På prov på detta system: den trycker bara och fyller i vad program erbjuder till skärmläsare. Den kan varken flytta musen eller skriva fritt."
   },
   "ask": {
     "title": "{host} ber om att göra något på den här datorn",
@@ -174,6 +180,21 @@
     "outside": "Denna begäran har läst något utifrån, till exempel en webbsida eller ett e-postmeddelande. Se till att du själv har bett om detta.",
     "no": "Neka",
     "yes": "Tillåt",
-    "ends": "Utan svar nekas det efter {minutes} minuter."
+    "ends": "Utan svar nekas det efter {minutes} minuter.",
+    "act": "Använd din mus och ditt tangentbord",
+    "actHelp": "Den trycker, skriver och rullar i fönstret framför, precis som du skulle göra. Stanna vid din dator: ett band högst upp på skärmen visar när den gör det och stoppar den när som helst.",
+    "first": {
+      "press": "Först trycker den",
+      "fill": "Först skriver den i",
+      "click": "Först klickar den på",
+      "type": "Först skriver den detta",
+      "keys": "Först trycker den på dessa tangenter",
+      "scroll": "Först rullar den"
+    }
+  },
+  "hands": {
+    "using": "Bragnan använder din mus och ditt tangentbord",
+    "keys": "{host} · {keys} stoppar den också",
+    "stop": "Stoppa"
   }
 }

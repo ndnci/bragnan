@@ -207,6 +207,7 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
         ("calendar_delete_event", Stake::Erase),
         ("card_issue", Stake::Pay),
         ("change_instance_setting", Stake::Person),
+        ("computer_act", Stake::Person),
         ("computer_change", Stake::Person),
         ("computer_files", Stake::Person),
         ("computer_look", Stake::Person),

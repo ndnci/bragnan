@@ -140,7 +140,8 @@
       "rights": "Kerro, mikä on sallittua",
       "stop": "Pysäytit kaiken",
       "start": "Annoit Bragnanin työskennellä uudelleen",
-      "other": "Käsky"
+      "other": "Käsky",
+      "act": "Hiiri ja näppäimistö"
     },
     "outcomes": {
       "done": "valmis",
@@ -148,7 +149,12 @@
       "failed": "ei toiminut",
       "refused": "kielletty",
       "stopped": "pysäytetty"
-    }
+    },
+    "hands": "Hiiri ja näppäimistö",
+    "handsHelp": "Se painaa painikkeita, täyttää kenttiä ja vierittää edessä olevassa ikkunassa, mitä pyydät. Sinulta kysytään aina: kyllä-vastauksesi on voimassa yhden pyynnön ajan, enintään {minutes} minuuttia. Se pysähtyy, kun liikutat hiirtä. Se ei koskaan kirjoita salasanakenttään, ja pysyy poissa salasanojen hallinnoista, päätteistä, järjestelmäsi kysymyksistä ja Bragnanista itsestään.",
+    "handsFirst": "Salli ensin näyttö: se käyttää vain sitä, mitä se näkee.",
+    "handsMac": "Ei vielä macOS:llä: macOS unohtaa tämän luvan aina, kun allekirjoittamaton sovellus päivitetään.",
+    "handsWayland": "Kokeilussa tässä järjestelmässä: se painaa ja täyttää vain sitä, mitä ohjelmat tarjoavat ruudunlukijoille. Se ei voi liikuttaa hiirtä eikä kirjoittaa vapaasti."
   },
   "ask": {
     "title": "{host} pyytää tekemään jotain tällä tietokoneella",
@@ -174,6 +180,21 @@
     "outside": "Tämä pyyntö on lukenut jotain ulkopuolelta, kuten verkkosivulta tai sähköpostista. Varmista, että pyysit tätä itse.",
     "no": "Kieltäydy",
     "yes": "Salli",
-    "ends": "Ilman vastausta pyyntösi hylätään {minutes} minuutin kuluttua."
+    "ends": "Ilman vastausta pyyntösi hylätään {minutes} minuutin kuluttua.",
+    "act": "Käytä hiirtäsi ja näppäimistöäsi",
+    "actHelp": "Se painaa, kirjoittaa ja vierittää edessä olevassa ikkunassa, kuten sinä tekisit. Pysy tietokoneellasi: nauha näytön yläreunassa kertoo, kun se toimii, ja pysäyttää sen milloin tahansa.",
+    "first": {
+      "press": "Ensin se painaa",
+      "fill": "Ensin se kirjoittaa",
+      "click": "Ensin se napsauttaa",
+      "type": "Ensin se kirjoittaa tämän",
+      "keys": "Ensin se painaa näitä näppäimiä",
+      "scroll": "Ensin se vierittää"
+    }
+  },
+  "hands": {
+    "using": "Bragnan käyttää hiirtäsi ja näppäimistöäsi",
+    "keys": "{host} · {keys} pysäyttää sen myös",
+    "stop": "Pysäytä"
   }
 }

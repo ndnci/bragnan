@@ -1623,7 +1623,13 @@
         "program_to_run": "Programa para executar",
         "arguments": "Argumentos",
         "starts_in": "Iniciar em",
-        "for_minutes": "Para esta solicitação, no máximo em minutos"
+        "for_minutes": "Para esta solicitação, no máximo em minutos",
+        "first_press": "Primeiro, pressione",
+        "first_fill": "Primeiro, escreva em",
+        "first_click": "Primeiro, clique em",
+        "first_type": "Primeiro, escreva",
+        "first_keys": "Primeiro, pressione estas teclas",
+        "first_scroll": "Primeiro, role"
       },
       "oneByOne": "Responder um por um",
       "together": "Responder todos de uma vez ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Mover ou renomear",
       "delete": "Colocar no lixo",
       "run": "Iniciar um programa",
-      "look": "Olhar para o ecrã"
+      "look": "Olhar para o ecrã",
+      "act": "Rato e teclado"
     },
     "outcomes": {
       "working": "Em andamento",
@@ -4392,7 +4399,9 @@
       "desktop": "Instale a aplicação Bragnan naquele computador e conecte-a ao seu Bragnan. Em seguida, abra “Este computador” na aplicação e escolha o que o seu assistente pode fazer lá. Nada é permitido antes disso.",
       "terminal": "Para um servidor, ou um computador que usa a partir de um terminal: o programa “bragnan” faz isso sozinho. Ele abre ficheiros e inicia programas, e não vê o ecrã. Crie um código e execute o comando mostrado."
     },
-    "connected": "O computador está conectado. Escolha o que é permitido nele, ali."
+    "connected": "O computador está conectado. Escolha o que é permitido nele, ali.",
+    "allowsHands": "Pode usar o rato e o teclado",
+    "hands": "Rato e teclado"
   },
   "people": {
     "forMe": "Convites para si",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Alterar uma configuração da instância",
       "propose_setting": "Propor uma configuração",
       "teach_model": "Ensinar uma tarefa a um modelo pequeno",
-      "train_robot": "Treinar um robô numa simulação"
+      "train_robot": "Treinar um robô numa simulação",
+      "computer_act": "Usar o rato e o teclado do meu computador"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Altera uma configuração para todos neste Bragnan, uma vez que um administrador concorde.",
       "propose_setting": "Mostra um cartão com uma configuração preenchida quando uma está no caminho do que pediu; nada muda antes de aceitar.",
       "teach_model": "Tem exemplos escritos para ensinar uma tarefa a um modelo pequeno e indica onde cada um se encontra.",
-      "train_robot": "Faz um robô simulado aprender por tentativa e erro, e indica o seu desempenho."
+      "train_robot": "Faz um robô simulado aprender por tentativa e erro, e indica o seu desempenho.",
+      "computer_act": "Pressiona, escreve e rola no ecrã do seu computador, quando permitir isso lá."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "Para administradores: tamanhos de ficheiro, espaço por pessoa, retenção, durações de início de sessão, limites de solicitações, repetições de modelo e aprendizagem. Pergunta toda vez, em todos os modos, com o valor atual e o novo. O que pede a sua senha ou uma chave (início de sessão, rede, confiança, serviços, aplicações de chat) nunca é alterado a partir de uma conversa: fornece o link para o ecrã. Cada alteração está no registo de auditoria.",
       "propose_setting": "Quando algo desligado, não configurado ou definido muito baixo impede que ele faça o que pediu, mostra um cartão abaixo da resposta com a configuração preenchida, o valor atual e o novo. Nada muda até aceitar, com as mesmas verificações do ecrã: a sua senha para o que é sensível, e o próprio ecrã, preenchido, quando uma chave é necessária. O que a sua função não cobre é enviado para os seus administradores, se quiser. Nunca propõe uma chave, nem o que decide quem faz login ou qual código é confiável. Depois de ler uma página da web ou um e-mail, não preenche nenhum endereço e nada que peça uma senha.",
       "teach_model": "O assistente faz o seu modelo principal escrever os exemplos, o que conta no seu uso, e informa-o quando podem ser lidos. Não pode lê-los por si, escolher o serviço ou o seu preço, nem enviar nada: só o utilizador o faz, na página do modelo.",
-      "train_robot": "O robô é simulado neste servidor, numa oficina sem internet, por {$robotMinutes} a {$robotMostMinutes} minutos, um de cada vez. O resultado, uma cena e uma tabela de números, vai para os seus Ficheiros. Não conduz nenhum robô real."
+      "train_robot": "O robô é simulado neste servidor, numa oficina sem internet, por {$robotMinutes} a {$robotMostMinutes} minutos, um de cada vez. O resultado, uma cena e uma tabela de números, vai para os seus Ficheiros. Não conduz nenhum robô real.",
+      "computer_act": "Usa o rato e o teclado do seu computador na janela à frente, uma coisa de cada vez: pressionar um botão, preencher um campo, escrever, pressionar teclas, rolar. Ele olha para o ecrã após cada ação. Somente se o permitiu naquele computador. Ele sempre pergunta: o seu sim, no computador ou no Bragnan, vale para essa solicitação, {$computerLookMinutes} minutos no máximo, e cobre tudo o que ele fizer lá para isso. O que fez com esses programas, ele pode fazer também: enviar, comprar ou eliminar. Uma faixa no ecrã indica quando está a funcionar e o interrompe; mover o mouse também o interrompe. Ele nunca escreve num campo de palavra-passe e fica fora dos gestores de palavras-passe que conhece, terminais, as perguntas do seu sistema e do próprio Bragnan."
     }
   },
   "notFound": {

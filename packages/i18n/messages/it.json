@@ -1623,7 +1623,13 @@
         "program_to_run": "Programma da eseguire",
         "arguments": "Argomenti",
         "starts_in": "Avvia in",
-        "for_minutes": "Per questa richiesta, al massimo in minuti"
+        "for_minutes": "Per questa richiesta, al massimo in minuti",
+        "first_press": "Prima, premi",
+        "first_fill": "Prima, compila",
+        "first_click": "Prima, clicca su",
+        "first_type": "Prima, scrivi",
+        "first_keys": "Prima, premi questi tasti",
+        "first_scroll": "Prima, scorri"
       },
       "oneByOne": "Rispondi uno per uno",
       "together": "Rispondi a tutti insieme ({count})",
@@ -4353,7 +4359,8 @@
       "move": "Sposta o rinomina",
       "delete": "Metti nel cestino",
       "run": "Avvia un programma",
-      "look": "Guarda lo schermo"
+      "look": "Guarda lo schermo",
+      "act": "Mouse e tastiera"
     },
     "outcomes": {
       "working": "In corso",
@@ -4392,7 +4399,9 @@
       "desktop": "Installa l'app Bragnan su quel computer e collegalo al tuo Bragnan. Poi apri “Questo computer” nell'app e scegli cosa il tuo assistente può fare lì. Niente è permesso prima di questo.",
       "terminal": "Per un server, o un computer che usi da terminale: il programma “bragnan” fa tutto da solo. Apre file e avvia programmi, e non vede lo schermo. Crea un codice, poi esegui il comando mostrato."
     },
-    "connected": "Il computer è connesso. Scegli cosa è permesso su di esso, lì."
+    "connected": "Il computer è connesso. Scegli cosa è permesso su di esso, lì.",
+    "allowsHands": "Può usare il mouse e la tastiera",
+    "hands": "Mouse e tastiera"
   },
   "people": {
     "forMe": "Inviti per te",
@@ -9250,7 +9259,8 @@
       "change_instance_setting": "Modifica un'impostazione dell'istanza",
       "propose_setting": "Proponi un'impostazione",
       "teach_model": "Insegna un compito a un piccolo modello",
-      "train_robot": "Addestra un robot in una simulazione"
+      "train_robot": "Addestra un robot in una simulazione",
+      "computer_act": "Usa il mouse e la tastiera del mio computer"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -9372,7 +9382,8 @@
       "change_instance_setting": "Modifica un'impostazione per tutti su questo Bragnan, una volta che un amministratore è d'accordo.",
       "propose_setting": "Mostra una scheda con un'impostazione compilata quando qualcosa ostacola la tua richiesta; nulla cambia finché non accetti.",
       "teach_model": "Ha esempi scritti per insegnare un compito a un piccolo modello e dice dove si trova ciascuno.",
-      "train_robot": "Fa imparare un robot simulato provando e dice quanto bene si comporta."
+      "train_robot": "Fa imparare un robot simulato provando e dice quanto bene si comporta.",
+      "computer_act": "Preme, scrive e scorre sullo schermo del tuo computer, quando glielo hai permesso."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a {$addressDays} giorni. Approvi ogni indirizzo prima che esista.",
@@ -9494,7 +9505,8 @@
       "change_instance_setting": "Per amministratori: dimensioni dei file, spazio per persona, conservazione, durate di accesso, limiti delle richieste, tentativi del modello e apprendimento. Chiede ogni volta, in ogni modalità, con il valore attuale e quello nuovo. Ciò che richiede la tua password o una chiave (accesso, rete, fiducia, servizi, app di chat) non viene mai modificato da una conversazione: ti fornisce il collegamento alla schermata. Ogni modifica è nel registro di controllo.",
       "propose_setting": "Quando qualcosa di spento, non configurato o impostato troppo basso impedisce di eseguire la tua richiesta, mostra una scheda sotto la risposta con l'impostazione compilata, il valore attuale e quello nuovo. Nulla cambia finché non accetti, con gli stessi controlli della schermata: la tua password per ciò che è sensibile, e la schermata stessa, compilata, quando è necessaria una chiave. Ciò che non rientra nel tuo ruolo viene inviato ai tuoi amministratori, se lo desideri. Non propone mai una chiave, né ciò che decide chi accede o di cui il codice è attendibile. Dopo aver letto una pagina web o un'email, non compila alcun indirizzo né nulla che richieda una password.",
       "teach_model": "L'assistente fa scrivere gli esempi al tuo modello principale, che conta nel tuo utilizzo, e ti dice quando possono essere letti. Non può leggerli per te, scegliere il servizio o il suo prezzo, né inviare nulla: solo tu lo fai, nella pagina del modello.",
-      "train_robot": "Il robot è simulato su questo server, in un'officina senza internet, per {$robotMinutes} a {$robotMostMinutes} minuti, uno alla volta. Il risultato, una scena e una tabella di numeri, va nei tuoi File. Non guida un robot reale."
+      "train_robot": "Il robot è simulato su questo server, in un'officina senza internet, per {$robotMinutes} a {$robotMostMinutes} minuti, uno alla volta. Il risultato, una scena e una tabella di numeri, va nei tuoi File. Non guida un robot reale.",
+      "computer_act": "Usa il mouse e la tastiera del tuo computer nella finestra davanti, una cosa alla volta: premere un pulsante, compilare un campo, scrivere, premere tasti, scorrere. Guarda lo schermo dopo ciascuna azione. Solo se glielo hai permesso su quel computer. Chiede sempre: il tuo sì, sul computer o in Bragnan, vale per quella richiesta, al massimo {$computerLookMinutes} minuti, e copre tutto ciò che fa lì per essa. Quello che hai fatto tu stesso con questi programmi, può farlo anche lui: inviare, acquistare o eliminare. Una banda sullo schermo dice quando funziona e lo ferma; muovere il mouse lo ferma anche. Non scrive mai in un campo password e si tiene fuori dai gestori di password che conosce, dai terminali, dalle domande del tuo sistema e da Bragnan stesso."
     }
   },
   "notFound": {

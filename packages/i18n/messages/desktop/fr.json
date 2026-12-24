@@ -140,7 +140,8 @@
       "rights": "Dire ce qui est autorisé",
       "stop": "Vous avez tout arrêté",
       "start": "Vous avez laissé Bragnan travailler à nouveau",
-      "other": "Une commande"
+      "other": "Une commande",
+      "act": "Souris et clavier"
     },
     "outcomes": {
       "done": "fait",
@@ -148,7 +149,12 @@
       "failed": "n'a pas fonctionné",
       "refused": "refusé",
       "stopped": "arrêté"
-    }
+    },
+    "hands": "Souris et clavier",
+    "handsHelp": "Il appuie sur les boutons, remplit les champs et fait défiler la fenêtre devant vous, pour ce que vous demandez. On vous demande toujours : votre oui vaut pour une requête, {minutes} minutes au maximum. Il s’arrête lorsque vous bougez la souris. Il n’écrit jamais dans un champ de mot de passe et reste à l’écart des gestionnaires de mots de passe, des terminaux, des questions de votre système et de Bragnan lui-même.",
+    "handsFirst": "Autorisez d’abord l’écran : il n’utilise que ce qu’il voit.",
+    "handsMac": "Pas encore sur macOS : macOS oublie cette autorisation à chaque mise à jour d’une application non signée.",
+    "handsWayland": "En test sur ce système : il n’appuie et ne remplit que ce que les programmes proposent aux lecteurs d’écran. Il ne peut ni déplacer la souris ni taper librement."
   },
   "ask": {
     "title": "{host} demande à faire quelque chose sur cet ordinateur",
@@ -174,6 +180,21 @@
     "outside": "Cette demande a lu quelque chose de l'extérieur, comme une page web ou un e-mail. Assurez-vous d’avoir demandé cela vous-même.",
     "no": "Refuser",
     "yes": "Autoriser",
-    "ends": "Sans réponse, c’est refusé après {minutes} minutes."
+    "ends": "Sans réponse, c’est refusé après {minutes} minutes.",
+    "act": "Utiliser votre souris et votre clavier",
+    "actHelp": "Il appuie, écrit et fait défiler la fenêtre devant vous, comme vous le feriez. Restez à votre ordinateur : une bande en haut de l’écran indique quand il agit et l’arrête à tout moment.",
+    "first": {
+      "press": "D’abord, il appuie sur",
+      "fill": "D’abord, il écrit dans",
+      "click": "D’abord, il clique sur",
+      "type": "D’abord, il écrit ceci",
+      "keys": "D’abord, il appuie sur ces touches",
+      "scroll": "D’abord, il fait défiler"
+    }
+  },
+  "hands": {
+    "using": "Bragnan utilise votre souris et votre clavier",
+    "keys": "{host} · {keys} l’arrête aussi",
+    "stop": "Arrêter"
   }
 }

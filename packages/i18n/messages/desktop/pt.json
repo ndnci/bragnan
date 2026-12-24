@@ -140,7 +140,8 @@
       "rights": "Dizer o que é permitido",
       "stop": "Parou tudo",
       "start": "Deixou Bragnan trabalhar novamente",
-      "other": "Um comando"
+      "other": "Um comando",
+      "act": "Rato e teclado"
     },
     "outcomes": {
       "done": "concluído",
@@ -148,7 +149,12 @@
       "failed": "não funcionou",
       "refused": "recusado",
       "stopped": "parado"
-    }
+    },
+    "hands": "Rato e teclado",
+    "handsHelp": "Ele pressiona botões, preenche campos e rola na janela à sua frente, para o que pedir. Perguntam-lhe sempre: o seu sim vale para um pedido, no máximo {minutes} minutos. Ele para quando move o rato. Nunca escreve num campo de senha e fica fora de gestores de senhas, terminais, das perguntas do seu sistema e do próprio Bragnan.",
+    "handsFirst": "Permita o ecrã primeiro: ele só usa o que vê.",
+    "handsMac": "Ainda não no macOS: o macOS esquece essa permissão a cada atualização de uma aplicação que não é assinada.",
+    "handsWayland": "Em teste neste sistema: ele só pressiona e preenche o que os programas oferecem aos leitores de ecrã. Não pode mover o rato nem escrever livremente."
   },
   "ask": {
     "title": "{host} pede para fazer algo neste computador",
@@ -174,6 +180,21 @@
     "outside": "Este pedido leu algo de fora, como uma página da web ou um e-mail. Certifique-se de que pediu isso por si próprio.",
     "no": "Recusar",
     "yes": "Permitir",
-    "ends": "Sem resposta, é recusado após {minutes} minutos."
+    "ends": "Sem resposta, é recusado após {minutes} minutos.",
+    "act": "Usar o seu rato e o seu teclado",
+    "actHelp": "Ele pressiona, escreve e rola na janela à sua frente, como faria. Fique no seu computador: uma faixa no topo do ecrã indica quando ele está a agir e o interrompe a qualquer momento.",
+    "first": {
+      "press": "Primeiro, ele pressiona",
+      "fill": "Primeiro, ele escreve em",
+      "click": "Primeiro, ele clica em",
+      "type": "Primeiro, ele escreve isto",
+      "keys": "Primeiro, ele pressiona estas teclas",
+      "scroll": "Primeiro, ele rola"
+    }
+  },
+  "hands": {
+    "using": "Bragnan está a usar o seu rato e o seu teclado",
+    "keys": "{host} · {keys} também o interrompe",
+    "stop": "Parar"
   }
 }

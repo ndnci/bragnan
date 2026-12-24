@@ -84,7 +84,7 @@
     "open": "This computer",
     "title": "What Bragnan may do on this computer",
     "back": "Back",
-    "intro": "Your assistant at {host} can open files, start programs and see your screen here, only what you choose below. Nobody can change this choice from your Bragnan.",
+    "intro": "Your assistant at {host} can open files, start programs, see your screen and use your mouse and keyboard here, only what you choose below. Nobody can change this choice from your Bragnan.",
     "careful": "Whoever takes control of that Bragnan could do here what you allow without being asked. Allow only what you need.",
     "on": "Let it work on this computer",
     "off": "Turn off",
@@ -140,7 +140,8 @@
       "rights": "Say what is allowed",
       "stop": "You stopped everything",
       "start": "You let Bragnan work again",
-      "other": "An order"
+      "other": "An order",
+      "act": "Mouse and keyboard"
     },
     "outcomes": {
       "done": "done",
@@ -148,7 +149,12 @@
       "failed": "did not work",
       "refused": "refused",
       "stopped": "stopped"
-    }
+    },
+    "hands": "Mouse and keyboard",
+    "handsHelp": "It presses buttons, fills in fields and scrolls in the window in front, for what you ask. You are always asked: your yes holds for one request, {minutes} minutes at most. It stops when you move the mouse. It never writes in a password field, and stays out of password managers, terminals, the questions of your system and Bragnan itself.",
+    "handsFirst": "Allow the screen first: it only uses what it sees.",
+    "handsMac": "Not on macOS yet: macOS forgets this permission at each update of an app that is not signed.",
+    "handsWayland": "On trial on this system: it only presses and fills in what programs offer to screen readers. It can neither move the mouse nor type freely."
   },
   "ask": {
     "title": "{host} asks to do something on this computer",
@@ -174,6 +180,21 @@
     "outside": "This request has read something from outside, such as a web page or an email. Make sure that you asked for this yourself.",
     "no": "Refuse",
     "yes": "Allow",
-    "ends": "Without an answer, it is refused after {minutes} minutes."
+    "ends": "Without an answer, it is refused after {minutes} minutes.",
+    "act": "Use your mouse and keyboard",
+    "actHelp": "It presses, writes and scrolls in the window in front, as you would. Stay at your computer: a band at the top of the screen says when it does, and stops it at any time.",
+    "first": {
+      "press": "First, it presses",
+      "fill": "First, it writes in",
+      "click": "First, it clicks on",
+      "type": "First, it writes this",
+      "keys": "First, it presses these keys",
+      "scroll": "First, it scrolls"
+    }
+  },
+  "hands": {
+    "using": "Bragnan is using your mouse and keyboard",
+    "keys": "{host} · {keys} also stops it",
+    "stop": "Stop"
   }
 }
