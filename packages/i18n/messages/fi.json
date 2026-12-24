@@ -6272,6 +6272,8 @@
     "thenWrite": "Keskustelu näkyy linkitettynä täällä muutamassa sekunnissa. Kirjoita sitten avustajallesi kanavalla {channel}.",
     "expires": "Koodi toimii kerran, {time} asti.",
     "open": "Avaa {channel}",
+    "qr": "QR-koodi, joka avaa sovelluksen {channel}",
+    "scan": "Tai skannaa tämä koodi puhelimella, jossa on {channel}.",
     "notifyOnly": "Vain ilmoitukset",
     "notifyOnlyIntro": "Nämä sovellukset vastaanottavat vain ilmoituksesi: kerro mihin kukin niistä lähettää ne. Avustajasi ei lue sieltä mitään.",
     "notSet": "Ei asetettu",

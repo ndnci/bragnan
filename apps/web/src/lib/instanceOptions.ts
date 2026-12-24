@@ -88,7 +88,15 @@ export const AMOUNTS: Record<string, "mb" | "days" | "hours" | "perMinute" | "ti
 };
 
 /** Where to register Bragnan at the service, and the page that explains it all. */
-export const SERVICES: Record<string, { console?: string; guide: `docs/${string}` }> = {
+export const SERVICES: Record<
+  string,
+  {
+    console?: string;
+    guide: `docs/${string}`;
+    /** The app this opens in, when it is one people have on their phone: a code to scan is shown too. */
+    onPhone?: string;
+  }
+> = {
   google: {
     console: "https://console.cloud.google.com/apis/credentials",
     guide: "docs/operations/oauth#google",
@@ -99,7 +107,11 @@ export const SERVICES: Record<string, { console?: string; guide: `docs/${string}
   },
   dropbox: { console: "https://www.dropbox.com/developers/apps", guide: "docs/operations/drives#dropbox" },
   oidc: { guide: "docs/operations/single-sign-on" },
-  telegram: { console: "https://t.me/BotFather", guide: "docs/operations/chat-apps#telegram" },
+  telegram: {
+    console: "https://t.me/BotFather",
+    guide: "docs/operations/chat-apps#telegram",
+    onPhone: "Telegram",
+  },
   whatsapp: {
     console: "https://developers.facebook.com/apps/",
     guide: "docs/operations/chat-apps#whatsapp-cloud-api",

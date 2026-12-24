@@ -6272,6 +6272,8 @@
     "thenWrite": "Sohbet birkaç saniye içinde burada bağlı olarak görünür. Ardından {channel} üzerinde asistanınıza yazın.",
     "expires": "Kod bir kez kullanılabilir, {time} tarihine kadar geçerlidir.",
     "open": "{channel} aç",
+    "qr": "{channel} açan QR kodu",
+    "scan": "Ya da bu kodu {channel} bulunan telefonla tarayın.",
     "notifyOnly": "Yalnızca bildirimler",
     "notifyOnlyIntro": "Bu uygulamalar yalnızca bildirimlerinizi alır: her birinin nereye gönderdiğini söyleyin. Asistanınız orada hiçbir şey okumaz.",
     "notSet": "Ayarlanmamış",

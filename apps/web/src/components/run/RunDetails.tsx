@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Loader, Modal, Popover, Spoiler, TextInput } from "@mantine/core";
+import { Button, Loader, Popover, Spoiler, TextInput } from "@mantine/core";
 import {
   IconArrowsExchange,
   IconBrain,
@@ -29,6 +29,7 @@ import { openSubject, useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { useFormOpen } from "../FormModal";
+import { LargeWindow } from "../LargeWindow";
 import { RunDetail } from "../panels/activity/RunDetail";
 import { useNotify } from "../panels/ui";
 import { Select } from "../Select";
@@ -62,7 +63,6 @@ export function RunDetails({
   onScreen: () => void;
 }) {
   const t = useTranslations("run");
-  const tc = useTranslations("common");
   // The live view opens over this window: Escape closes it first, then this one.
   const formOpen = useFormOpen();
   const openFile = useUi((s) => s.openFile);
@@ -70,15 +70,12 @@ export function RunDetails({
   const { data: browser } = useRunBrowser(runId, opened && browsed);
   const picture = browser?.first_picture;
   return (
-    <Modal
+    <LargeWindow
       opened={opened}
       onClose={onClose}
       size={900}
-      className="panel-modal"
-      centered
       closeOnEscape={!formOpen}
       title={<span className="text-[19px] font-semibold tracking-[-0.4px]">{t("details.title")}</span>}
-      closeButtonProps={{ "aria-label": tc("close") }}
     >
       <div className="flex flex-col gap-5" data-testid="run-details">
         <RunDetail
@@ -124,7 +121,7 @@ export function RunDetails({
           )}
         </RunDetail>
       </div>
-    </Modal>
+    </LargeWindow>
   );
 }
 

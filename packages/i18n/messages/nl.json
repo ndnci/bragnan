@@ -6272,6 +6272,8 @@
     "thenWrite": "De chat wordt hier binnen enkele seconden als gekoppeld weergegeven. Schrijf dan naar je assistent in {channel}.",
     "expires": "De code werkt eenmalig, tot {time}.",
     "open": "Open {channel}",
+    "qr": "QR-code die {channel} opent",
+    "scan": "Of scan deze code met de telefoon waarop {channel} staat.",
     "notifyOnly": "Alleen meldingen",
     "notifyOnlyIntro": "Deze apps ontvangen alleen je meldingen: geef aan waar elke app ze naartoe stuurt. Je assistent leest daar niets.",
     "notSet": "Niet ingesteld",
