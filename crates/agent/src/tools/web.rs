@@ -17,9 +17,12 @@ use bragnan_core::config::{SearchService, WebSearchConfig};
 use bragnan_memory::extract::{Extracted, Kind, decode_text};
 use bragnan_net::{Policy, Url};
 use bragnan_providers::BoxFuture;
+use bragnan_ways_out::{Picked, Refused, Use};
 use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
+
+use crate::ways;
 
 use super::documents::{self, Documents};
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
@@ -598,7 +601,7 @@ impl Tool for WebRead {
             let text = match self.documents.kept(&key) {
                 Some(t) => t,
                 None => {
-                    let text = read(&self.documents, &url).await?;
+                    let text = read(&ctx, &self.documents, &url).await?;
                     self.documents.keep(&key, text)
                 }
             };
@@ -660,9 +663,16 @@ impl Tool for WebRead {
     }
 }
 
-/// Fetches `url` and extracts its text, with the links of a page.
-async fn read(documents: &Documents, url: &str) -> Result<Extracted, ToolError> {
-    let res = bragnan_net::download::fetch(url, Policy::PublicOnly, Duration::from_secs(60))
+fn host_of(url: &str) -> String {
+    Url::parse(url)
+        .ok()
+        .and_then(|u| u.host_str().map(str::to_owned))
+        .unwrap_or_default()
+}
+
+async fn fetch(url: &str, by: Option<&Picked>) -> Result<bragnan_net::reqwest::Response, ToolError> {
+    let out = by.map(|p| &p.out);
+    bragnan_net::download::fetch_by(url, Policy::PublicOnly, Duration::from_secs(60), out)
         .await
         .map_err(|e| {
             ToolError::Failed(match e {
@@ -670,9 +680,51 @@ async fn read(documents: &Documents, url: &str) -> Result<Extracted, ToolError> 
                 bragnan_net::NetError::Forbidden => {
                     "This address is not on the public internet: it cannot be read.".into()
                 }
+                bragnan_net::NetError::WayOut(why) => {
+                    return ways::broken(by.map(|p| p.label.as_str()).unwrap_or_default(), why);
+                }
                 _ => "The page could not be reached.".into(),
             })
-        })?;
+        })
+}
+
+/// Whether the site refused the address the request came from. Reads the start of a refusal only.
+async fn refusal_of(res: &mut bragnan_net::reqwest::Response) -> Option<Refused> {
+    let status = res.status().as_u16();
+    if res.status().is_success() {
+        return None;
+    }
+    let mut page = Vec::new();
+    while page.len() < 20_000 {
+        match res.chunk().await {
+            Ok(Some(chunk)) => page.extend_from_slice(&chunk),
+            _ => break,
+        }
+    }
+    let headers = res.headers();
+    let header = |name: &str| headers.get(name)?.to_str().ok().map(str::to_owned);
+    bragnan_ways_out::by_address(status, header, &String::from_utf8_lossy(&page))
+}
+
+/// Fetches `url` and extracts its text, with the links of a page.
+async fn read(ctx: &ToolCtx, documents: &Documents, url: &str) -> Result<Extracted, ToolError> {
+    let picked = ways::of(ctx, Use::Pages).await?;
+    let mut by = picked.as_ref().filter(|p| !p.only_when_refused);
+    let mut res = fetch(url, by).await?;
+    if let Some(refusal) = refusal_of(&mut res).await {
+        // Once more, by the way out kept for this; never twice by the same one.
+        let Some(other) = picked
+            .as_ref()
+            .filter(|p| by.is_none() && p.out.sites.hold(&host_of(url)))
+        else {
+            return Err(ways::refused(refusal, by.map(|p| p.label.as_str())));
+        };
+        by = Some(other);
+        res = fetch(url, by).await?;
+        if let Some(refusal) = refusal_of(&mut res).await {
+            return Err(ways::refused(refusal, Some(&other.label)));
+        }
+    }
     let status = res.status();
     if !status.is_success() {
         return Err(ToolError::Failed(format!(
