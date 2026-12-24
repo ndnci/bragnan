@@ -252,14 +252,15 @@ sårbarheter privat, som beskrivs i [SECURITY.md](SECURITY.md).
 funktion, modeller och kostnader, säkerhetskopiering och återställning, ihopparning av enheter, skrivande av appar, API:et, säkerhet
 och arkitektur. Du hittar källorna i [`docs/`](docs); `make docs-dev` serverar dem lokalt.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Community
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: ställ en fråga, få hjälp med en installation, visa vad du har gjort.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: rapportera en bugg eller föreslå en idé. Ett säkerhetsproblem går via
   [SECURITY.md](SECURITY.md), aldrig en offentlig issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: ge en gång eller varje månad till NDNCI, organisationen som gör Bragnan, om du har nytta av det.
 
-I appen finns båda under **Min Bragnan → Support**.
+I appen finns alla tre under **Min Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Bidra

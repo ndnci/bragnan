@@ -240,14 +240,15 @@ Bragnan, e-postanızın, dosyalarınızın ve paranızın anahtarlarını elinde
 
 **<https://docs.bragnan.com>**: kurulum, kurulum asistanı, her bir özellik için kılavuzlar, modeller ve maliyetler, yedekleme ve geri yükleme, cihaz eşleme, uygulama yazma, API, güvenlik ve mimari. Kaynaklar [`docs/`](docs) dizininde yer alır; `make docs-dev` komutu bunları yerel olarak sunar.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Topluluk
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: soru sorun, kurulumla ilgili yardım alın, yaptıklarınızı gösterin.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: bir hata bildirin veya bir fikir önerin. Güvenlik sorunları
   [SECURITY.md](SECURITY.md) üzerinden iletilir, asla herkese açık bir konu olarak açılmaz.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: işinize yarıyorsa, Bragnan'ı geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapın.
 
-Uygulamada her ikisi de **Bragnan'ım → Destek** bölümünde yer alır.
+Uygulamada üçü de **Bragnan'ım → Destek** bölümünde yer alır.
 
 <!-- from 0d743703ccfd -->
 ## Katkıda Bulunma

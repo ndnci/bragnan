@@ -229,13 +229,14 @@ Bragnan 掌握着您的邮件、文件和资金的密钥，因此其设计遵循
 
 **<https://docs.bragnan.com>**：安装指南、设置助手、各功能详解、模型与成本、备份与恢复、设备配对、应用开发、API 接口、安全机制及架构说明。文档源码位于 [`docs/`](docs) 目录；运行 `make docs-dev` 可在本地启动文档服务。
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## 社区
 
 - **[Discord](https://discord.gg/mxJagshw8j)**：提问、获取安装帮助、展示您的作品。
 - **[GitHub Issues](https://github.com/ndnci/bragnan/issues)**：报告错误或提出建议。安全问题请通过 [SECURITY.md](SECURITY.md) 提交，切勿公开提交 Issue。
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**：如果 Bragnan 对您有用，可以向开发它的组织 NDNCI 一次性或按月捐助。
 
-在应用中，这两项均位于 **我的 Bragnan → 支持** 中。
+在应用中，这三项均位于 **我的 Bragnan → 支持** 中。
 
 <!-- from 0d743703ccfd -->
 ## 贡献

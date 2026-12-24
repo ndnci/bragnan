@@ -35,12 +35,13 @@ let log = [];
 
 const steps = {
   update: ["verifying", "finishing", "backing_up", "downloading", "starting"],
+  restore: ["verifying", "finishing", "backing_up", "restoring", "starting"],
   other: ["preparing"],
 };
 
 function start(action) {
   const id = randomUUID();
-  const flow = action.kind === "update" ? steps.update : steps.other;
+  const flow = steps[action.kind] ?? steps.other;
   job = {
     id,
     action,
@@ -97,6 +98,15 @@ createServer((req, res) => {
       backups_kept: 5,
       backups_kept_days: 30,
       backups_kept_gb: 0,
+      backups: [
+        { file: "bragnan-20270112T031500Z.tar", made_at: "2027-01-12T03:15:00Z", bytes: 3 * GiB },
+        {
+          file: "bragnan-20270111T031500Z.tar.age",
+          made_at: "2027-01-11T03:15:00Z",
+          bytes: 3 * GiB,
+          blocked: "encrypted",
+        },
+      ],
       can_reboot: true,
       memory: Object.entries(memory).map(([service, [default_mb, least_mb]]) => ({
         service,
@@ -122,9 +132,17 @@ createServer((req, res) => {
         return send(res, 422, { detail: "unknown action" });
       }
       if (
-        !["update", "backup", "install", "uninstall", "main_domain", "memory", "restart", "reboot"].includes(
-          action?.kind,
-        )
+        ![
+          "update",
+          "backup",
+          "restore",
+          "install",
+          "uninstall",
+          "main_domain",
+          "memory",
+          "restart",
+          "reboot",
+        ].includes(action?.kind)
       )
         return send(res, 422, { detail: "unknown action" });
       if (job?.state === "running") return send(res, 409, { detail: "another job is running" });

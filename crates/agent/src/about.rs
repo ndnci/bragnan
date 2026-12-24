@@ -259,11 +259,12 @@ pub const THINGS: &[Thing] = &[
     thing("Notifications", "/account/notifications", "On browsers and phones, by email or in a chat app, with quiet hours and a daily digest."),
     // Everyone.
     thing("Shared spaces", "/account/people", "Workspaces shared with other people of this Bragnan: files, tasks, knowledge."),
-    thing("Support", "/account/support", "Where people get help with Bragnan itself: its Discord to ask and talk, its GitHub issues for a bug or an idea."),
+    thing("Support", "/account/support", "Where people get help with Bragnan itself: its Discord to ask and talk, its GitHub issues for a bug or an idea. And where they give to the project: GitHub Sponsors."),
     thing("What Bragnan may do alone", "/account/permissions", "What it does, asks first or never does, action by action, and the stop button."),
     thing("Spending limits", "/account/budgets", "Limits by day or month, with the use so far."),
     thing("Statistics", "/stats", "Tokens, costs and requests over time, by model."),
-    thing("Import from another assistant", "/account/import", "Brings memories, conversations, automations (paused), tasks, skills, files and keys of another assistant, shows them before, counts them after, and keeps the original archive."),
+    thing("Import from another assistant", "/account/import", "Brings memories, conversations, automations (paused), tasks, skills, files and keys of another assistant, shows them before, counts them after, and keeps the original archive. What an import brought can be taken away again, whole, from the same screen."),
+    thing("Backups of one's own data", "/account/backups", "Everything the person has at one moment, encrypted on the server: one more on request, others by themselves before an import, before it is undone and before going back. Going back to one asks for the password on the screen and backs up the present first."),
     thing("Health", "/health", "The state of the server and of each part, and what to do when one is wrong. What Bragnan tried several times and gave up is there, with a button to try it again."),
     // Administration.
     thing("Search by meaning", "/admin/memory", "Memories, files and past requests are found by what they mean, not only by their words, with a small model on this server or a provider's.").needs(Needs::Part(Part::Meaning)),
@@ -275,7 +276,7 @@ pub const THINGS: &[Thing] = &[
     thing("Administration", "/admin", "Accounts, roles, shared models, limits, the server's parts.").role(Capability::Server),
     thing("How free Bragnan is", "/admin/autonomy", "Careful, free for administrators, or free: what it does without asking, for whom, and what always asks.").role(Capability::Features),
     thing("Models on this server", "/admin/local-models", "Installs, downloads and removes models that run on this server, without a provider.").needs(Needs::Part(Part::LocalModels)).role(Capability::Models),
-    thing("Backups and optional parts", "/admin/server", "Backups now or every night and which ones are kept, antivirus, voice, code sandbox, email addresses, how much memory each service of Bragnan may take, restarting Bragnan or the server itself. Only a person can change that memory or restart either, from that screen.").role(Capability::Server),
+    thing("Backups and optional parts", "/admin/server", "Backups now or every night, which ones are kept, going back to one for everybody, antivirus, voice, code sandbox, email addresses, how much memory each service of Bragnan may take, restarting Bragnan or the server itself. Only a person can restore a backup, change that memory or restart either, from that screen.").role(Capability::Server),
     thing("Server activity", "/admin/work", "What the server uses (processor, memory, disk, graphics cards, each part) and everything it works on, for everybody, with what takes longer than it should; only a person can stop something, from that screen.").role(Capability::Server),
     thing("Updates", "/admin/updates", "New versions, what they change, installing one; which ones install themselves, and at what time.").role(Capability::Server),
     thing("Domains and proxies", "/admin/network", "Which proxies are trusted for the visitors' addresses (Cloudflare is recognised), and what private servers may be reached.").role(Capability::Server),

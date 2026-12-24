@@ -316,6 +316,7 @@
       "connections": "Contas ligadas",
       "voice": "Voz",
       "import": "Importar",
+      "backups": "Cópias de segurança",
       "providers": "Modelos partilhados",
       "limits": "Limites e preços",
       "voices": "Modelos de voz",
@@ -1539,7 +1540,25 @@
       "no_known_column": "Esta tabela não tem nenhuma das colunas que o modelo conhece.",
       "not_set_up": "Este serviço não está configurado neste servidor.",
       "too_few": "Ainda não há o suficiente.",
-      "no_room": "Este servidor não tem espaço para este arquivo comprimido. Liberte algum espaço e tente novamente."
+      "no_room": "Este servidor não tem espaço para este arquivo comprimido. Liberte algum espaço e tente novamente.",
+      "remembers_nothing": "“Não lembrar nada por enquanto” está ativado em Memória. Desative-o para importar.",
+      "upload_again": "O arquivo comprimido desta importação já não está aqui. Carregue-o novamente.",
+      "import_not_waiting": "Esta importação já não está à espera da sua resposta.",
+      "archive_needed": "Esta importação ainda precisa do seu arquivo comprimido.",
+      "nothing_to_undo": "Esta importação não trouxe nada que pudesse ser removido.",
+      "import_under_way": "Uma importação está em curso. Aguarde até que termine.",
+      "request_under_way": "O Bragnan está a trabalhar para si. Aguarde até que termine ou pare-o.",
+      "going_back": "Está a voltar a uma cópia de segurança. Aguarde até que termine.",
+      "backup_under_way": "Já está a ser feita uma cópia de segurança.",
+      "too_many_backups": "Já tem o número máximo de cópias de segurança. Elimine uma primeiro.",
+      "backup_in_use": "Esta cópia de segurança está a ser usada neste momento.",
+      "backup_not_ready": "Esta cópia de segurança ainda não está pronta.",
+      "backup_gone": "O ficheiro desta cópia de segurança já não está no servidor.",
+      "backup_too_new": "Esta cópia de segurança foi feita por uma versão mais recente do Bragnan. Atualize o Bragnan primeiro.",
+      "damaged_backup": "Esta cópia de segurança está danificada: não pode ser restaurada.",
+      "backup_encrypted": "Esta cópia de segurança está encriptada e o que a abre não está neste servidor. Restaure-a a partir do servidor.",
+      "backup_no_checksum": "Esta cópia de segurança não tem soma de verificação, por isso nada garante que esteja intacta. Restaure-a a partir do servidor.",
+      "backup_no_room": "O disco tem muito pouco espaço livre para restaurar esta cópia de segurança com segurança."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -7515,7 +7534,9 @@
       "running": "A importar",
       "done": "Importado",
       "failed": "Parado",
-      "cancelled": "Cancelado"
+      "cancelled": "Cancelado",
+      "undoing": "A ser desfeito",
+      "undone": "Desfeito"
     },
     "layers": {
       "profile": "Sobre si",
@@ -7790,7 +7811,9 @@
       "running": "O que escolheu está a ser importado. Pode sair desta página.",
       "done": "Tudo o que escolheu está agora em Bragnan.",
       "failed": "A importação parou antes do fim. O que já foi importado permanece.",
-      "cancelled": "Esta importação foi cancelada: nada mais vem dela."
+      "cancelled": "Esta importação foi cancelada: nada mais vem dela.",
+      "undoing": "O que trouxe está a ser removido. Pode sair desta página.",
+      "undone": "O que tinha trazido foi removido. O arquivo comprimido original permanece, para o importar novamente."
     },
     "platformInfo": "O assistente de onde esta conversa foi importada.",
     "cards": {
@@ -7839,6 +7862,7 @@
       "titleFailed": "A importação de {platform} parou",
       "titleDone": "Importado de {platform}",
       "names": {
+        "backup": "Cópia de segurança do que tem agora",
         "memory": "Instruções e memória",
         "skills": "Competências",
         "secrets": "Palavras-passe e chaves",
@@ -7855,7 +7879,8 @@
       "failed": "O que já foi importado está lá, e o arquivo comprimido é guardado. Tente novamente: a importação continua de onde parou, e nada é adicionado duas vezes.",
       "progress": "Progresso da importação",
       "show": "Ver as etapas",
-      "see": "Ver o resultado"
+      "see": "Ver o resultado",
+      "backupHint": "Tudo o que tem no Bragnan, para que possa voltar a esse estado."
     },
     "check": {
       "whole": "Tudo o que o arquivo comprimido contém está aqui",
@@ -7876,6 +7901,23 @@
       "hint": "Guardado encriptado, apenas para si. Elimine-o quando tiver a certeza de que não falta nada.",
       "download": "Transferir",
       "confirm": "Eliminar o arquivo comprimido original? O que foi importado permanece, mas o que não foi já não poderá ser retirado dele."
+    },
+    "undo": {
+      "button": "Desfazer esta importação",
+      "title": "Desfazer a importação de {platform}?",
+      "message": "Tudo o que trouxe desaparece: conversas, memória e o que o Bragnan aprendeu com ela, automações, tarefas, competências, palavras-passe e chaves. Os seus ficheiros vão para o lixo. O que tinha antes, e o que fez desde então, permanece. O que tem agora é guardado primeiro numa cópia de segurança e o arquivo comprimido original permanece.",
+      "confirm": "Desfazer a importação",
+      "running": "A desfazer a importação de {platform}",
+      "steps": {
+        "backup": "Cópia de segurança do que tem agora",
+        "undo": "A remover o que a importação trouxe"
+      },
+      "closable": "Pode sair desta página: continua por si só.",
+      "done": "A importação de {platform} foi desfeita",
+      "doneHint": "O que tinha trazido já não está no Bragnan. Os seus ficheiros estão no lixo e a cópia de segurança feita antes está em Cópias de segurança.",
+      "again": "Importar novamente",
+      "backups": "Ver as cópias de segurança",
+      "failed": "Não foi possível desfazer a importação. Nada foi removido: tente novamente."
     }
   },
   "outgoing": {
@@ -8025,7 +8067,23 @@
       "byHost": "O meu servidor faz cópia de segurança deste servidor.",
       "byHostHelp": "A Saúde então para de pedir cópias de segurança. Teste um restauro de vez em quando.",
       "what": "A cópia de segurança vai para a pasta de cópias de segurança da instalação. A Bragnan continua a funcionar enquanto isso.",
-      "kept": "Mantidos agora: {count, plural, one {o último backup} other {os últimos # backups}}{days, plural, =0 {} one {, não mais antigo que # dia} other {, não mais antigos que # dias}}{gb, plural, =0 {} other {, até # GB no total}}."
+      "kept": "Mantidos agora: {count, plural, one {o último backup} other {os últimos # backups}}{days, plural, =0 {} one {, não mais antigo que # dia} other {, não mais antigos que # dias}}{gb, plural, =0 {} other {, até # GB no total}}.",
+      "list": "Cópias de segurança neste servidor",
+      "none": "Ainda nenhuma na pasta de cópias de segurança.",
+      "restore": "Restaurar",
+      "more": "{count, plural, one {Mostrar # cópia de segurança mais antiga} other {Mostrar # cópias de segurança mais antigas}}",
+      "blocked": {
+        "encrypted": "Encriptada: o que a abre não está neste servidor, e é isso que a protege. Restaure-a a partir do servidor, com a sua chave:",
+        "no_checksum": "Falta o ficheiro de soma de verificação, por isso nada garante que a cópia de segurança esteja intacta. Restaure-a a partir do servidor:",
+        "no_room": "O disco tem muito pouco espaço livre para a restaurar com segurança. Liberte algum espaço primeiro."
+      },
+      "restoring": {
+        "everyone": "Todos voltam ao que tinham quando esta cópia de segurança foi feita: conversas, memória, ficheiros, definições e contas.",
+        "lost": "O que foi feito desde então já não está lá.",
+        "first": "O que existe agora é guardado primeiro. Essa cópia de segurança estará no topo desta lista.",
+        "stops": "O Bragnan para enquanto é restaurado: alguns minutos, mais tempo com muitos ficheiros. Poderá ter de iniciar sessão novamente.",
+        "fails": "Se o Bragnan não iniciar com ela, tudo volta por si só ao estado atual."
+      }
     },
     "antivirus": {
       "title": "Endereço do antivírus",
@@ -8064,12 +8122,18 @@
         "backing_up": "A fazer cópia de segurança",
         "downloading": "A transferir a nova versão",
         "starting": "A iniciar e a verificar se responde",
-        "going_back": "Não iniciou: a voltar para a versão anterior"
+        "going_back": "Não iniciou: a voltar para a versão anterior",
+        "restoring": "A restaurar a base de dados e os ficheiros"
       },
       "mainDomain": "Tornar {domain} o domínio principal",
       "restart": "Reiniciar o Bragnan",
       "reboot": "Reiniciar o servidor",
-      "memory": "Alterar a memória: {part}"
+      "memory": "Alterar a memória: {part}",
+      "restore": "Voltar à cópia de segurança de {date}",
+      "restoring": {
+        "verifying": "A verificar se a cópia de segurança está completa",
+        "going_back": "O Bragnan não arrancou com ela: o que existia antes está a voltar"
+      }
     },
     "restart": {
       "title": "Reiniciar",
@@ -8543,6 +8607,10 @@
       "agent_import_digest": "Leu o que foi importado de outro assistente",
       "agent_import_run": "Importou de outro assistente",
       "agent_import_archive_deleted": "Eliminou o arquivo comprimido de uma importação",
+      "agent_import_undo": "Removeu o que uma importação trouxe",
+      "backups_make": "Solicitou uma cópia de segurança dos próprios dados",
+      "backups_delete": "Eliminou uma cópia de segurança dos próprios dados",
+      "backups_restore": "Voltou a uma cópia de segurança dos próprios dados",
       "app_blocked": "Bloqueou uma aplicação",
       "app_draft_installed": "Instalou uma aplicação escrita pelo assistente",
       "app_draft_submitted": "Enviou uma aplicação escrita pelo assistente para o registo",
@@ -8679,6 +8747,7 @@
       "app": "aplicações",
       "apps": "aplicações",
       "auth": "início de sessão",
+      "backups": "cópias de segurança",
       "bootstrap": "configuração",
       "browser": "o navegador",
       "chat": "conversas",
@@ -11118,6 +11187,9 @@
       "agent_import_digest": "A ler uma importação",
       "apps_new_versions": "Procura de novas versões de aplicações e competências",
       "agent_import_run": "Importação de outro assistente",
+      "agent_import_undo": "A remover o que uma importação trouxe",
+      "backups_make": "A fazer uma cópia de segurança dos dados de um membro",
+      "backups_restore": "A restaurar a cópia de segurança de um membro",
       "apps_publications_check": "Perguntando ao catálogo o que ele decidiu",
       "apps_python_runtime": "A preparar Python para aplicações",
       "apps_review": "Revisão de segurança de uma aplicação",
@@ -11166,7 +11238,8 @@
       "vault_sources_sync": "Sincronizando um gestor de senhas",
       "voice_install": "Instalando uma voz",
       "workshop_removals": "Removendo programas da oficina",
-      "workshop_work": "Trabalhando na oficina"
+      "workshop_work": "Trabalhando na oficina",
+      "manager_restore": "A restaurar uma cópia de segurança do servidor"
     }
   },
   "hologram": {
@@ -11178,6 +11251,85 @@
       "made": "Abrir o que ele fez",
       "place": "Abrir {place}",
       "details": "Ver tudo o que ele fez"
+    }
+  },
+  "memberBackups": {
+    "title": "As suas cópias de segurança",
+    "intro": "Tudo o que tem no Bragnan num dado momento, guardado encriptado neste servidor. Pode voltar a qualquer uma delas.",
+    "byItself": "Também é feita uma automaticamente pouco antes de uma importação, antes de uma importação ser desfeita e antes de voltar a outra. As últimas {$backupsByItself} dessas são mantidas.",
+    "now": "Fazer uma cópia agora",
+    "full": "Mantém {$backupsAsked} cópias de segurança que pediu, que é o máximo. Elimine uma para fazer outra.",
+    "empty": "Ainda não há nenhuma cópia de segurança. Faça a primeira agora: demora alguns segundos e nada para entretanto.",
+    "making": "A ser feita…",
+    "failed": "Não foi possível fazer esta cópia de segurança. Nada mais mudou.",
+    "reasons": {
+      "asked": "Pedida por si",
+      "before_import": "Antes de uma importação",
+      "before_undo": "Antes de uma importação ser desfeita",
+      "before_restore": "Antes de voltar"
+    },
+    "reasonInfo": {
+      "asked": "Fez esta com “Fazer uma cópia agora”. Permanece até a eliminar.",
+      "before_import": "Feita automaticamente pouco antes de uma importação começar.",
+      "before_undo": "Feita automaticamente pouco antes de uma importação ser desfeita.",
+      "before_restore": "Feita automaticamente pouco antes de voltar a outra cópia de segurança. Restaure-a para voltar aonde estava."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# conversa} other {# conversas}}",
+      "memory": "{count, plural, one {# memória} other {# memórias}}",
+      "documents": "{count, plural, one {# documento na memória} other {# documentos na memória}}",
+      "people": "{count, plural, one {# pessoa} other {# pessoas}}",
+      "files": "{count, plural, one {# ficheiro} other {# ficheiros}}",
+      "tasks": "{count, plural, one {# tarefa} other {# tarefas}}",
+      "automations": "{count, plural, one {# automação} other {# automações}}",
+      "vault": "{count, plural, one {# item no cofre} other {# itens no cofre}}",
+      "skills": "{count, plural, one {# competência} other {# competências}}",
+      "events": "{count, plural, one {# evento} other {# eventos}}",
+      "apps": "{count, plural, one {# aplicação} other {# aplicações}}"
+    },
+    "nothing": "Ainda nada",
+    "size": "{size} no servidor",
+    "held": "{size} de ficheiros que eliminou desde então são mantidos para ela",
+    "restore": "Restaurar",
+    "delete": "Eliminar esta cópia de segurança",
+    "deleteConfirm": "Eliminar a cópia de segurança de {date}? O que tem agora não muda, mas já não poderá voltar a esse momento.",
+    "ask": {
+      "title": "Voltar a {date}?",
+      "intro": "Tudo o que tem no Bragnan volta a ser o que era naquela altura.",
+      "back": "O que eliminou desde então volta.",
+      "changed": "O que mudou desde então volta a ser como era.",
+      "removed": "O que adicionou desde então desaparece.",
+      "safe": "O que tem agora é guardado primeiro. Para voltar a ele, restaure essa cópia de segurança.",
+      "wait": "Até terminar, o Bragnan não aceita novos pedidos. Dura de alguns segundos a alguns minutos.",
+      "password": "A sua palavra-passe",
+      "passwordWhy": "Isto substitui tudo o que tem no Bragnan.",
+      "signInAgain": "Saia e entre novamente primeiro: isto substitui tudo o que tem no Bragnan.",
+      "confirm": "Voltar"
+    },
+    "going": {
+      "title": "A voltar a {date}",
+      "titleDone": "Voltou a {date}",
+      "titleFailed": "Não foi possível voltar a {date}",
+      "saving": "Cópia de segurança do que tem agora",
+      "running": "A colocar tudo de volta",
+      "closable": "Pode fechar esta janela ou sair da página: continua por si só.",
+      "nothingChanged": "Nada foi alterado: tem o que tinha antes.",
+      "same": "Nada tinha mudado desde essa cópia de segurança.",
+      "back": "{count, plural, one {# coisa voltou} other {# coisas voltaram}}",
+      "changed": "{count, plural, one {# coisa está novamente como era} other {# coisas estão novamente como eram}}",
+      "removed": "{count, plural, one {# coisa adicionada desde então desapareceu} other {# coisas adicionadas desde então desapareceram}}",
+      "comeBack": "Para voltar aonde estava, restaure a cópia de segurança “{reason}”, feita {time}.",
+      "show": "Ver"
+    },
+    "left": {
+      "title": "O que não está incluído",
+      "intro": "Voltar atrás deixa isto como está agora:",
+      "account": "A sua conta: palavra-passe, inícios de sessão e dispositivos.",
+      "rights": "O que partilha e o que permitiu: algo que retirou desde então não volta sozinho.",
+      "connections": "Conexões com outros serviços: e-mail, aplicações de chat, GitHub, unidades online, calendários. O que está lá permanece lá.",
+      "money": "O que foi gasto.",
+      "private": "Pedidos privados.",
+      "outside": "Robôs, modelos treinados e oficinas."
     }
   },
   "support": {
@@ -11193,6 +11345,11 @@
       "about": "Comunique um erro ou proponha uma ideia. Diga que versão usa e o que fez imediatamente antes.",
       "open": "Abrir o GitHub"
     },
-    "careful": "Ambos são públicos: nunca publique lá uma palavra-passe, uma chave ou uma conversa privada. Encontrou um problema de segurança? <private>Comunique-o em privado</private>."
+    "careful": "Ambos são públicos: nunca publique lá uma palavra-passe, uma chave ou uma conversa privada. Encontrou um problema de segurança? <private>Comunique-o em privado</private>.",
+    "sponsor": {
+      "title": "Apoiar o Bragnan",
+      "intro": "O Bragnan é gratuito e de código aberto. Se lhe for útil, pode doar uma vez ou todos os meses no GitHub Sponsors, à NDNCI, a organização que o desenvolve.",
+      "open": "Apoiar no GitHub"
+    }
   }
 }

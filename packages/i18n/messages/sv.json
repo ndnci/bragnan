@@ -316,6 +316,7 @@
       "connections": "Anslutna konton",
       "voice": "Röst",
       "import": "Importera",
+      "backups": "Säkerhetskopior",
       "providers": "Delade modeller",
       "limits": "Gränser & priser",
       "voices": "Röstmodeller",
@@ -1539,7 +1540,25 @@
       "no_known_column": "Denna tabell har inga av de kolumner som modellen känner till.",
       "not_set_up": "Den här tjänsten är inte konfigurerad på den här servern.",
       "too_few": "Det finns inte tillräckligt många än.",
-      "no_room": "Denna server har inte plats för detta arkiv. Frigör lite utrymme och försök igen."
+      "no_room": "Denna server har inte plats för detta arkiv. Frigör lite utrymme och försök igen.",
+      "remembers_nothing": "“Minns inget för nu” är på i Minne. Stäng av det för att importera.",
+      "upload_again": "Arkivet för denna import finns inte längre här. Ladda upp det igen.",
+      "import_not_waiting": "Denna import väntar inte längre på ditt svar.",
+      "archive_needed": "Denna import behöver fortfarande sitt arkiv.",
+      "nothing_to_undo": "Denna import förde inte med sig något som kunde tas bort.",
+      "import_under_way": "En import är igång. Vänta tills den är klar.",
+      "request_under_way": "Bragnan arbetar för dig. Vänta tills det är klart, eller stoppa det.",
+      "going_back": "Du går tillbaka till en säkerhetskopia. Vänta tills det är klart.",
+      "backup_under_way": "En säkerhetskopia görs redan.",
+      "too_many_backups": "Du har redan så många säkerhetskopior som du kan ha. Ta bort en först.",
+      "backup_in_use": "Denna säkerhetskopia används just nu.",
+      "backup_not_ready": "Denna säkerhetskopia är inte klar än.",
+      "backup_gone": "Filen för denna säkerhetskopia finns inte längre på servern.",
+      "backup_too_new": "Denna säkerhetskopia gjordes med en senare version av Bragnan. Uppdatera Bragnan först.",
+      "damaged_backup": "Denna säkerhetskopia är skadad: den kan inte återställas.",
+      "backup_encrypted": "Denna säkerhetskopia är krypterad, och vad som öppnar den finns inte på denna server. Återställ den från servern.",
+      "backup_no_checksum": "Denna säkerhetskopia har ingen kontrollsumma, så det går inte att veta att den är hel. Återställ den från servern.",
+      "backup_no_room": "Disken har för lite ledigt utrymme för att återställa denna säkerhetskopia säkert."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -7515,7 +7534,9 @@
       "running": "Importerar",
       "done": "Importerad",
       "failed": "Stoppad",
-      "cancelled": "Avbruten"
+      "cancelled": "Avbruten",
+      "undoing": "Ångras",
+      "undone": "Ångrad"
     },
     "layers": {
       "profile": "Om dig",
@@ -7790,7 +7811,9 @@
       "running": "Det du valde håller på att importeras. Du kan lämna denna sida.",
       "done": "Allt du valde finns nu i Bragnan.",
       "failed": "Importen stoppades innan den var klar. Det som redan importerats finns kvar.",
-      "cancelled": "Denna import avbröts: inget mer kommer från den."
+      "cancelled": "Denna import avbröts: inget mer kommer från den.",
+      "undoing": "Det den förde med sig tas bort. Du kan lämna denna sida.",
+      "undone": "Det den hade fört med sig har tagits bort. Det ursprungliga arkivet finns kvar för att importera det igen."
     },
     "platformInfo": "Assistenten som denna konversation importerades från.",
     "cards": {
@@ -7839,6 +7862,7 @@
       "titleFailed": "Importen från {platform} stoppades",
       "titleDone": "Importerat från {platform}",
       "names": {
+        "backup": "Säkerhetskopia av vad du har nu",
         "memory": "Instruktioner och minne",
         "skills": "Färdigheter",
         "secrets": "Lösenord och nycklar",
@@ -7855,7 +7879,8 @@
       "failed": "Det som redan importerats finns där, och arkivet behålls. Försök igen: importen fortsätter från där den stoppades, och inget läggs till två gånger.",
       "progress": "Importförlopp",
       "show": "Se stegen",
-      "see": "Se resultatet"
+      "see": "Se resultatet",
+      "backupHint": "Allt du har i Bragnan, så att du kan gå tillbaka till det."
     },
     "check": {
       "whole": "Allt som arkivet innehåller finns här",
@@ -7876,6 +7901,23 @@
       "hint": "Förvaras krypterat, endast för dig. Ta bort det när du är säker på att inget saknas.",
       "download": "Ladda ner",
       "confirm": "Radera originalarkivet? Det som importerades finns kvar, men det som inte importerades kan inte längre hämtas från det."
+    },
+    "undo": {
+      "button": "Ångra denna import",
+      "title": "Ångra importen från {platform}?",
+      "message": "Allt den förde med sig försvinner: konversationer, minne och vad Bragnan lärde sig av det, automatiseringar, uppgifter, färdigheter, lösenord och nycklar. Dess filer går till papperskorgen. Det du hade innan, och det du gjort sedan, finns kvar. Det du har nu säkerhetskopieras först, och det ursprungliga arkivet finns kvar.",
+      "confirm": "Ångra importen",
+      "running": "Ångrar importen från {platform}",
+      "steps": {
+        "backup": "Säkerhetskopia av vad du har nu",
+        "undo": "Tar bort det importen förde med sig"
+      },
+      "closable": "Du kan lämna denna sida: det fortsätter av sig själv.",
+      "done": "Importen från {platform} ångrades",
+      "doneHint": "Det den hade fört med sig finns inte längre i Bragnan. Dess filer finns i papperskorgen, och säkerhetskopian som gjordes precis innan finns i Säkerhetskopior.",
+      "again": "Importera det igen",
+      "backups": "Se säkerhetskopiorna",
+      "failed": "Importen kunde inte ångras. Inget togs bort: försök igen."
     }
   },
   "outgoing": {
@@ -8025,7 +8067,23 @@
       "byHost": "Min värd säkerhetskopierar denna server",
       "byHostHelp": "Hälsa slutar då att fråga efter säkerhetskopior. Testa en återställning då och då.",
       "what": "Säkerhetskopian går till installationsens backups-mapp. Bragnan fortsätter att fungera under tiden.",
-      "kept": "Behålls nu: {count, plural, one {den senaste säkerhetskopian} other {de senaste # säkerhetskopiorna}}{days, plural, =0 {} one {, inte äldre än # dag} other {, inte äldre än # dagar}}{gb, plural, =0 {} other {, upp till # GB totalt}}."
+      "kept": "Behålls nu: {count, plural, one {den senaste säkerhetskopian} other {de senaste # säkerhetskopiorna}}{days, plural, =0 {} one {, inte äldre än # dag} other {, inte äldre än # dagar}}{gb, plural, =0 {} other {, upp till # GB totalt}}.",
+      "list": "Säkerhetskopior på denna server",
+      "none": "Inga i mappen för säkerhetskopior än.",
+      "restore": "Återställ",
+      "more": "{count, plural, one {Visa # äldre säkerhetskopia} other {Visa # äldre säkerhetskopior}}",
+      "blocked": {
+        "encrypted": "Krypterad: vad som öppnar den finns inte på denna server, och det är vad som skyddar den. Återställ den från servern, med din nyckel:",
+        "no_checksum": "Dess kontrollsummafil saknas, så det går inte att veta att säkerhetskopian är hel. Återställ den från servern:",
+        "no_room": "Disken har för lite ledigt utrymme för att återställa den säkert. Frigör lite plats först."
+      },
+      "restoring": {
+        "everyone": "Alla går tillbaka till vad de hade när denna säkerhetskopia gjordes: konversationer, minne, filer, inställningar och konton.",
+        "lost": "Det som gjorts sedan dess finns inte längre kvar.",
+        "first": "Det som finns nu säkerhetskopieras först. Den säkerhetskopian kommer att vara överst i denna lista.",
+        "stops": "Bragnan stoppas medan den återställs: några minuter, längre med många filer. Du kan behöva logga in igen.",
+        "fails": "Om Bragnan inte startar med den, kommer allt tillbaka av sig självt som det är nu."
+      }
     },
     "antivirus": {
       "title": "Antivirusadress",
@@ -8064,12 +8122,18 @@
         "backing_up": "Säkerhetskopierar",
         "downloading": "Laddar ner den nya versionen",
         "starting": "Startar den och kontrollerar att den svarar",
-        "going_back": "Det startade inte: går tillbaka till den tidigare versionen"
+        "going_back": "Det startade inte: går tillbaka till den tidigare versionen",
+        "restoring": "Återställer databasen och filerna"
       },
       "mainDomain": "Gör {domain} till huvuddomän",
       "restart": "Starta om Bragnan",
       "reboot": "Starta om servern",
-      "memory": "Ändra minnet: {part}"
+      "memory": "Ändra minnet: {part}",
+      "restore": "Gå tillbaka till säkerhetskopian från {date}",
+      "restoring": {
+        "verifying": "Kontrollerar att säkerhetskopian är komplett",
+        "going_back": "Bragnan startade inte med den: det som fanns innan kommer tillbaka"
+      }
     },
     "restart": {
       "title": "Omstart",
@@ -8543,6 +8607,10 @@
       "agent_import_digest": "Läste vad som importerades från en annan assistent",
       "agent_import_run": "Importerade från en annan assistent",
       "agent_import_archive_deleted": "Raderade arkivet för en import",
+      "agent_import_undo": "Tog bort det en import hade fört med sig",
+      "backups_make": "Begärde en säkerhetskopia av sina egna data",
+      "backups_delete": "Tog bort en säkerhetskopia av sina egna data",
+      "backups_restore": "Gick tillbaka till en säkerhetskopia av sina egna data",
       "app_blocked": "Blockerade en app",
       "app_draft_installed": "Installerade en app skriven av assistenten",
       "app_draft_submitted": "Skickade en app skriven av assistenten till registret",
@@ -8679,6 +8747,7 @@
       "app": "appar",
       "apps": "appar",
       "auth": "inloggning",
+      "backups": "säkerhetskopior",
       "bootstrap": "installation",
       "browser": "webbläsaren",
       "chat": "chattar",
@@ -11118,6 +11187,9 @@
       "agent_import_digest": "Läser en import",
       "apps_new_versions": "Letar efter nya versioner av appar och färdigheter",
       "agent_import_run": "Importerar från en annan assistent",
+      "agent_import_undo": "Tar bort det en import förde med sig",
+      "backups_make": "Säkerhetskopierar en medlems data",
+      "backups_restore": "Återställer en medlems säkerhetskopia",
       "apps_publications_check": "Frågar katalogen vad den beslutade",
       "apps_python_runtime": "Förbereder Python för appar",
       "apps_review": "Säkerhetsgranskning av en app",
@@ -11166,7 +11238,8 @@
       "vault_sources_sync": "Synkroniserar en lösenordshanterare",
       "voice_install": "Installerar en röst",
       "workshop_removals": "Tar bort verkstadsprogram",
-      "workshop_work": "Arbete i verkstaden"
+      "workshop_work": "Arbete i verkstaden",
+      "manager_restore": "Återställer en säkerhetskopia av servern"
     }
   },
   "hologram": {
@@ -11178,6 +11251,85 @@
       "made": "Öppna vad den skapade",
       "place": "Öppna {place}",
       "details": "Se allt den gjorde"
+    }
+  },
+  "memberBackups": {
+    "title": "Dina säkerhetskopior",
+    "intro": "Allt du har i Bragnan vid en tidpunkt, lagrat krypterat på denna server. Du kan gå tillbaka till vilken som helst.",
+    "byItself": "En görs också automatiskt precis före en import, innan en import ångras, och innan du går tillbaka till en annan. De senaste {$backupsByItself} av dessa sparas.",
+    "now": "Säkerhetskopiera nu",
+    "full": "Du har {$backupsAsked} begärda säkerhetskopior, vilket är max. Ta bort en för att göra en annan.",
+    "empty": "Ingen säkerhetskopia än. Gör den första nu: det tar några sekunder, och inget stannar under tiden.",
+    "making": "Skapar…",
+    "failed": "Denna säkerhetskopia kunde inte skapas. Inget annat ändrades.",
+    "reasons": {
+      "asked": "Begärd av dig",
+      "before_import": "Före en import",
+      "before_undo": "Innan en import ångrades",
+      "before_restore": "Innan återställning"
+    },
+    "reasonInfo": {
+      "asked": "Du gjorde denna med ”Säkerhetskopiera nu”. Den finns kvar tills du tar bort den.",
+      "before_import": "Skapades automatiskt precis innan en import startade.",
+      "before_undo": "Skapades automatiskt precis innan en import ångrades.",
+      "before_restore": "Skapades automatiskt precis innan du gick tillbaka till en annan säkerhetskopia. Återställ den för att komma tillbaka till där du var."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# konversation} other {# konversationer}}",
+      "memory": "{count, plural, one {# minne} other {# minnen}}",
+      "documents": "{count, plural, one {# dokument i minnet} other {# dokument i minnet}}",
+      "people": "{count, plural, one {# person} other {# personer}}",
+      "files": "{count, plural, one {# fil} other {# filer}}",
+      "tasks": "{count, plural, one {# uppgift} other {# uppgifter}}",
+      "automations": "{count, plural, one {# automatisering} other {# automatiseringar}}",
+      "vault": "{count, plural, one {# objekt i valvet} other {# objekt i valvet}}",
+      "skills": "{count, plural, one {# färdighet} other {# färdigheter}}",
+      "events": "{count, plural, one {# händelse} other {# händelser}}",
+      "apps": "{count, plural, one {# app} other {# appar}}"
+    },
+    "nothing": "Inget än",
+    "size": "{size} på servern",
+    "held": "{size} av filer du raderat sedan dess sparas för den",
+    "restore": "Återställ",
+    "delete": "Ta bort denna säkerhetskopia",
+    "deleteConfirm": "Ta bort säkerhetskopian från {date}? Det du har nu ändras inte, men du kommer inte längre att kunna gå tillbaka till det ögonblicket.",
+    "ask": {
+      "title": "Gå tillbaka till {date}?",
+      "intro": "Allt du har i Bragnan blir åter som det var då.",
+      "back": "Det du raderat sedan dess kommer tillbaka.",
+      "changed": "Det som ändrats sedan dess blir åter som det var.",
+      "removed": "Det du lagt till sedan dess försvinner.",
+      "safe": "Det du har nu säkerhetskopieras först. För att komma tillbaka till det, återställ den säkerhetskopian.",
+      "wait": "Tills det är klart tar Bragnan inte emot några nya förfrågningar. Det varar från några sekunder till några minuter.",
+      "password": "Ditt lösenord",
+      "passwordWhy": "Detta ersätter allt du har i Bragnan.",
+      "signInAgain": "Logga ut och in igen först: detta ersätter allt du har i Bragnan.",
+      "confirm": "Gå tillbaka"
+    },
+    "going": {
+      "title": "Går tillbaka till {date}",
+      "titleDone": "Du är tillbaka till {date}",
+      "titleFailed": "Att gå tillbaka till {date} fungerade inte",
+      "saving": "Säkerhetskopia av det du har nu",
+      "running": "Återställer allt",
+      "closable": "Du kan stänga det här fönstret eller lämna sidan: det fortsätter av sig självt.",
+      "nothingChanged": "Inget ändrades: du har det du hade innan.",
+      "same": "Inget hade ändrats sedan den säkerhetskopian.",
+      "back": "{count, plural, one {# sak kom tillbaka} other {# saker kom tillbaka}}",
+      "changed": "{count, plural, one {# sak är åter som den var} other {# saker är åter som de var}}",
+      "removed": "{count, plural, one {# sak som lagts till sedan dess försvann} other {# saker som lagts till sedan dess försvann}}",
+      "comeBack": "För att komma tillbaka till där du var, återställ säkerhetskopian ”{reason}” som gjordes {time}.",
+      "show": "Se"
+    },
+    "left": {
+      "title": "Vad som inte ingår",
+      "intro": "När du går tillbaka blir detta kvar som det är nu:",
+      "account": "Ditt konto: lösenord, inloggningar och enheter.",
+      "rights": "Vad du delar och vad du har tillåtit: något du har tagit tillbaka sedan dess kommer inte tillbaka av sig självt.",
+      "connections": "Anslutningar till andra tjänster: e-post, chattappar, GitHub, onlinelagring, kalendrar. Det som finns där stannar där.",
+      "money": "Det som har spenderats.",
+      "private": "Privata förfrågningar.",
+      "outside": "Robotar, tränade modeller och verkstäder."
     }
   },
   "support": {
@@ -11193,6 +11345,11 @@
       "about": "Rapportera en bugg eller föreslå en idé. Ange vilken version du kör och vad du gjorde precis innan.",
       "open": "Öppna GitHub"
     },
-    "careful": "Båda är offentliga: skriv aldrig ett lösenord, en nyckel eller en privat konversation där. Hittat ett säkerhetsproblem? <private>Rapportera det privat</private>."
+    "careful": "Båda är offentliga: skriv aldrig ett lösenord, en nyckel eller en privat konversation där. Hittat ett säkerhetsproblem? <private>Rapportera det privat</private>.",
+    "sponsor": {
+      "title": "Stöd Bragnan",
+      "intro": "Bragnan är gratis och öppen källkod. Om du har nytta av det kan du ge en gång eller varje månad på GitHub Sponsors, till NDNCI, organisationen som gör det.",
+      "open": "Stöd på GitHub"
+    }
   }
 }

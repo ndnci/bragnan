@@ -76,4 +76,5 @@ flags administrators who have neither.
 
 - [A tour of the features](features.md)
 - [Back up the instance](../operations/install.md#backups), and try a restore once
+- Know where [your own backups](backups.md) are
 - Pair your [phone](../operations/mobile.md) or the [browser extension](../operations/extension.md)

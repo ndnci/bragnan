@@ -18,6 +18,7 @@ import {
   IconFileImport,
   IconFlask,
   IconGauge,
+  IconHistory,
   IconId,
   IconLifebuoy,
   IconLink,
@@ -217,6 +218,7 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconFileImport,
     search: ["agentImports"],
   },
+  { id: "backups", panel: "account", group: "links", icon: IconHistory, search: ["memberBackups"] },
 
   {
     id: "members",

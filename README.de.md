@@ -248,14 +248,15 @@ Schwachstellen vertraulich, wie in [SECURITY.md](SECURITY.md) beschrieben.
 Funktion, Modelle und Kosten, Backups und Wiederherstellungen, Geräte koppeln, Apps schreiben, die API, Sicherheit
 und Architektur. Die Quellen sind in [`docs/`](docs); `make docs-dev` stellt sie lokal bereit.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Community
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: Stelle eine Frage, hol dir Hilfe bei der Installation oder zeig, was du gebaut hast.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: Melde einen Fehler oder schlag eine Idee vor. Ein Sicherheitsproblem meldest du über
   [SECURITY.md](SECURITY.md), niemals über ein öffentliches Issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Spende einmalig oder jeden Monat an NDNCI, die Organisation, die Bragnan entwickelt, wenn es dir nützt.
 
-In der App findest du beides unter **Mein Bragnan → Support**.
+In der App findest du alle drei unter **Mein Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Mitwirken

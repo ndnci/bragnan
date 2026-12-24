@@ -42,6 +42,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Email accounts", link: "/guide/email" },
         { text: "Your own domain", link: "/guide/domains" },
         { text: "Moving from another assistant", link: "/guide/import-from-another-assistant" },
+        { text: "Your backups", link: "/guide/backups" },
         { text: "A tour of the features", link: "/guide/features" },
         { text: "Answers you can see and use", link: "/guide/answers" },
         { text: "Deep research and budgets", link: "/guide/deep-research" },

@@ -316,6 +316,7 @@
       "connections": "Connected accounts",
       "voice": "Voice",
       "import": "Import",
+      "backups": "Backups",
       "providers": "Shared models",
       "limits": "Limits & prices",
       "voices": "Voice models",
@@ -1539,7 +1540,25 @@
       "no_known_column": "This table has none of the columns the model knows.",
       "not_set_up": "This service is not set up on this server.",
       "too_few": "There are not enough yet.",
-      "no_room": "This server has no room left for this archive. Free some space, then try again."
+      "no_room": "This server has no room left for this archive. Free some space, then try again.",
+      "remembers_nothing": "“Remember nothing for now” is on in Memory. Turn it off to import.",
+      "upload_again": "The archive of this import is no longer here. Upload it again.",
+      "import_not_waiting": "This import is no longer waiting for your answer.",
+      "archive_needed": "This import still needs its archive.",
+      "nothing_to_undo": "This import brought nothing that could be taken away.",
+      "import_under_way": "An import is under way. Wait until it ends.",
+      "request_under_way": "Bragnan is working for you. Wait until it ends, or stop it.",
+      "going_back": "You are going back to a backup. Wait until it ends.",
+      "backup_under_way": "A backup is already being made.",
+      "too_many_backups": "You keep as many backups as possible. Delete one first.",
+      "backup_in_use": "This backup is being used right now.",
+      "backup_not_ready": "This backup is not ready yet.",
+      "backup_gone": "The file of this backup is no longer on the server.",
+      "backup_too_new": "This backup was made by a later version of Bragnan. Update Bragnan first.",
+      "damaged_backup": "This backup is damaged: it cannot be put back.",
+      "backup_encrypted": "This backup is encrypted, and what opens it is not on this server. Restore it from the server.",
+      "backup_no_checksum": "This backup has no checksum, so nothing says that it is whole. Restore it from the server.",
+      "backup_no_room": "The disk has too little room left to restore this backup safely."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -7515,7 +7534,9 @@
       "running": "Importing",
       "done": "Imported",
       "failed": "Stopped",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "undoing": "Being undone",
+      "undone": "Undone"
     },
     "layers": {
       "profile": "About you",
@@ -7790,7 +7811,9 @@
       "running": "What you chose is being imported. You can leave this page.",
       "done": "Everything you chose is now in Bragnan.",
       "failed": "The import stopped before its end. What was already imported stays.",
-      "cancelled": "This import was cancelled: nothing more comes from it."
+      "cancelled": "This import was cancelled: nothing more comes from it.",
+      "undoing": "What it brought is being taken away. You can leave this page.",
+      "undone": "What it had brought was taken away. The original archive stays, to import it again."
     },
     "platformInfo": "The assistant this conversation was imported from.",
     "cards": {
@@ -7839,6 +7862,7 @@
       "titleFailed": "The import from {platform} stopped",
       "titleDone": "Imported from {platform}",
       "names": {
+        "backup": "Backup of what you have now",
         "memory": "Instructions and memory",
         "skills": "Skills",
         "secrets": "Passwords and keys",
@@ -7855,7 +7879,8 @@
       "failed": "What was already imported is there, and the archive is kept. Try again: the import goes on from where it stopped, and nothing is added twice.",
       "progress": "Import progress",
       "show": "See the steps",
-      "see": "See the result"
+      "see": "See the result",
+      "backupHint": "Everything you have in Bragnan, so that you can go back to it."
     },
     "check": {
       "whole": "Everything the archive holds is here",
@@ -7876,6 +7901,23 @@
       "hint": "Kept encrypted, for you alone. Delete it once you are sure that nothing is missing.",
       "download": "Download",
       "confirm": "Delete the original archive? What was imported stays, but what was not can no longer be taken from it."
+    },
+    "undo": {
+      "button": "Undo this import",
+      "title": "Undo the import from {platform}?",
+      "message": "Everything it brought goes away: conversations, memory and what Bragnan learned from it, automations, tasks, skills, passwords and keys. Its files go to the trash. What you had before, and what you did since, stays. What you have now is backed up first, and the original archive stays.",
+      "confirm": "Undo the import",
+      "running": "Undoing the import from {platform}",
+      "steps": {
+        "backup": "Backup of what you have now",
+        "undo": "Taking away what the import brought"
+      },
+      "closable": "You can leave this page: it goes on by itself.",
+      "done": "The import from {platform} was undone",
+      "doneHint": "What it had brought is no longer in Bragnan. Its files are in the trash, and the backup made just before is in Backups.",
+      "again": "Import it again",
+      "backups": "See the backups",
+      "failed": "The import could not be undone. Nothing was taken away: try again."
     }
   },
   "outgoing": {
@@ -8025,7 +8067,23 @@
       "byHost": "My host backs this server up",
       "byHostHelp": "Health then stops asking for backups. Test a restore from time to time.",
       "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile.",
-      "kept": "Kept now: the {count, plural, one {last backup} other {last # backups}}{days, plural, =0 {} one {, not older than # day} other {, not older than # days}}{gb, plural, =0 {} other {, up to # GB in all}}."
+      "kept": "Kept now: the {count, plural, one {last backup} other {last # backups}}{days, plural, =0 {} one {, not older than # day} other {, not older than # days}}{gb, plural, =0 {} other {, up to # GB in all}}.",
+      "list": "Backups on this server",
+      "none": "None in the backups folder yet.",
+      "restore": "Restore",
+      "more": "{count, plural, one {Show # older backup} other {Show # older backups}}",
+      "blocked": {
+        "encrypted": "Encrypted: what opens it is not on this server, and that is what protects it. Restore it from the server, with your key:",
+        "no_checksum": "Its checksum file is missing, so nothing says that the backup is whole. Restore it from the server:",
+        "no_room": "The disk has too little room left to restore it safely. Free some space first."
+      },
+      "restoring": {
+        "everyone": "Everyone goes back to what they had when this backup was made: conversations, memory, files, settings and accounts.",
+        "lost": "What was done since then is no longer there.",
+        "first": "What is there now is backed up first. That backup will be at the top of this list.",
+        "stops": "Bragnan stops while it is restored: a few minutes, longer with many files. You may have to sign in again.",
+        "fails": "If Bragnan does not start with it, everything comes back by itself as it is now."
+      }
     },
     "antivirus": {
       "title": "Antivirus address",
@@ -8064,12 +8122,18 @@
         "backing_up": "Backing up",
         "downloading": "Downloading the new version",
         "starting": "Starting it and checking that it answers",
-        "going_back": "It did not start: going back to the previous version"
+        "going_back": "It did not start: going back to the previous version",
+        "restoring": "Putting the database and the files back"
       },
       "mainDomain": "Make {domain} the main domain",
       "restart": "Restart Bragnan",
       "reboot": "Restart the server",
-      "memory": "Change the memory: {part}"
+      "memory": "Change the memory: {part}",
+      "restore": "Go back to the backup of {date}",
+      "restoring": {
+        "verifying": "Checking that the backup is whole",
+        "going_back": "Bragnan did not start with it: what was there before is coming back"
+      }
     },
     "restart": {
       "title": "Restart",
@@ -8543,6 +8607,10 @@
       "agent_import_digest": "Read what was imported from another assistant",
       "agent_import_run": "Imported from another assistant",
       "agent_import_archive_deleted": "Deleted the archive of an import",
+      "agent_import_undo": "Took away what an import had brought",
+      "backups_make": "Asked for a backup of their own data",
+      "backups_delete": "Deleted a backup of their own data",
+      "backups_restore": "Went back to a backup of their own data",
       "app_blocked": "Blocked an app",
       "app_draft_installed": "Installed an app written by the assistant",
       "app_draft_submitted": "Sent an app written by the assistant to the registry",
@@ -8679,6 +8747,7 @@
       "app": "apps",
       "apps": "apps",
       "auth": "sign-in",
+      "backups": "backups",
       "bootstrap": "setup",
       "browser": "the browser",
       "chat": "chats",
@@ -11118,6 +11187,9 @@
       "agent_import_digest": "Reading an import",
       "apps_new_versions": "Looking for new versions of apps and skills",
       "agent_import_run": "Importing from another assistant",
+      "agent_import_undo": "Taking away what an import brought",
+      "backups_make": "Backing up a member's data",
+      "backups_restore": "Putting a member's backup back",
       "apps_publications_check": "Asking the catalog what it decided",
       "apps_python_runtime": "Preparing Python for apps",
       "apps_review": "Security review of an app",
@@ -11166,7 +11238,8 @@
       "vault_sources_sync": "Syncing a password manager",
       "voice_install": "Installing a voice",
       "workshop_removals": "Removing workshop programs",
-      "workshop_work": "Work in the workshop"
+      "workshop_work": "Work in the workshop",
+      "manager_restore": "Restoring a backup of the server"
     }
   },
   "hologram": {
@@ -11178,6 +11251,85 @@
       "made": "Open what it made",
       "place": "Open {place}",
       "details": "See everything it did"
+    }
+  },
+  "memberBackups": {
+    "title": "Your backups",
+    "intro": "Everything you have in Bragnan at one moment, kept encrypted on this server. You can go back to any of them.",
+    "byItself": "One is also made by itself just before an import, before an import is undone, and before you go back to another one. The last {$backupsByItself} of those are kept.",
+    "now": "Back up now",
+    "full": "You keep {$backupsAsked} backups that you asked for, which is the most. Delete one to make another.",
+    "empty": "No backup yet. Make the first one now: it takes a few seconds, and nothing stops meanwhile.",
+    "making": "Being made…",
+    "failed": "This backup could not be made. Nothing else changed.",
+    "reasons": {
+      "asked": "Asked for by you",
+      "before_import": "Before an import",
+      "before_undo": "Before an import was undone",
+      "before_restore": "Before going back"
+    },
+    "reasonInfo": {
+      "asked": "You made this one with “Back up now”. It stays until you delete it.",
+      "before_import": "Made by itself just before an import started.",
+      "before_undo": "Made by itself just before an import was undone.",
+      "before_restore": "Made by itself just before you went back to another backup. Restore it to come back to where you were."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# conversation} other {# conversations}}",
+      "memory": "{count, plural, one {# memory} other {# memories}}",
+      "documents": "{count, plural, one {# document in memory} other {# documents in memory}}",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "files": "{count, plural, one {# file} other {# files}}",
+      "tasks": "{count, plural, one {# task} other {# tasks}}",
+      "automations": "{count, plural, one {# automation} other {# automations}}",
+      "vault": "{count, plural, one {# item in the vault} other {# items in the vault}}",
+      "skills": "{count, plural, one {# skill} other {# skills}}",
+      "events": "{count, plural, one {# event} other {# events}}",
+      "apps": "{count, plural, one {# app} other {# apps}}"
+    },
+    "nothing": "Nothing yet",
+    "size": "{size} on the server",
+    "held": "{size} of files you deleted since are kept for it",
+    "restore": "Restore",
+    "delete": "Delete this backup",
+    "deleteConfirm": "Delete the backup of {date}? What you have now does not change, but you will no longer be able to go back to that moment.",
+    "ask": {
+      "title": "Go back to {date}?",
+      "intro": "Everything you have in Bragnan becomes again what it was then.",
+      "back": "What you deleted since comes back.",
+      "changed": "What changed since is again as it was.",
+      "removed": "What you added since goes away.",
+      "safe": "What you have now is backed up first. To come back to it, restore that backup.",
+      "wait": "Until it ends, Bragnan takes no new request. It lasts from a few seconds to a few minutes.",
+      "password": "Your password",
+      "passwordWhy": "This replaces everything you have in Bragnan.",
+      "signInAgain": "Sign out and in again first: this replaces everything you have in Bragnan.",
+      "confirm": "Go back"
+    },
+    "going": {
+      "title": "Going back to {date}",
+      "titleDone": "You are back to {date}",
+      "titleFailed": "Going back to {date} did not work",
+      "saving": "Backup of what you have now",
+      "running": "Putting everything back",
+      "closable": "You can close this window or leave the page: it goes on by itself.",
+      "nothingChanged": "Nothing was changed: you have what you had before.",
+      "same": "Nothing had changed since that backup.",
+      "back": "{count, plural, one {# thing came back} other {# things came back}}",
+      "changed": "{count, plural, one {# thing is again as it was} other {# things are again as they were}}",
+      "removed": "{count, plural, one {# thing added since went away} other {# things added since went away}}",
+      "comeBack": "To come back to where you were, restore the backup “{reason}” made {time}.",
+      "show": "See"
+    },
+    "left": {
+      "title": "What is not in it",
+      "intro": "Going back leaves these as they are now:",
+      "account": "Your account: password, sign-ins and devices.",
+      "rights": "What you share and what you allowed: something you took back since does not come back by itself.",
+      "connections": "Connections to other services: mail, chat apps, GitHub, online drives, calendars. What is there stays there.",
+      "money": "What was spent.",
+      "private": "Private requests.",
+      "outside": "Robots, trained models and workshops."
     }
   },
   "support": {
@@ -11193,6 +11345,11 @@
       "about": "Report a bug or propose an idea. Say which version you run, and what you did just before.",
       "open": "Open GitHub"
     },
-    "careful": "Both are public: never post a password, a key or a private conversation there. Found a security problem? <private>Report it in private</private>."
+    "careful": "Both are public: never post a password, a key or a private conversation there. Found a security problem? <private>Report it in private</private>.",
+    "sponsor": {
+      "title": "Sponsor Bragnan",
+      "intro": "Bragnan is free and open source. If it is useful to you, you can give once or every month on GitHub Sponsors, to NDNCI, the organization that makes it.",
+      "open": "Sponsor on GitHub"
+    }
   }
 }

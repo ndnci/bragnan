@@ -7,6 +7,7 @@
 //! from a request ever reaches a command line, except a version that is a semantic version and is
 //! in the signed release list.
 
+pub mod backups;
 pub mod client;
 pub use client::ManagerClient;
 pub mod install;
@@ -85,6 +86,12 @@ pub enum Action {
     },
     /// Backs up the database, the files and, when backups are encrypted, the vault key.
     Backup,
+    /// Puts one of the backups of [`Status::backups`] in place of what is there, which is backed up
+    /// first (ADR-0136).
+    Restore {
+        /// The name of its file, as the list gives it: never a path.
+        file: String,
+    },
     Install {
         component: Component,
     },
@@ -116,12 +123,13 @@ pub enum Action {
 
 impl Action {
     /// Whether what a request asks for can reach a command line: a version that is a version, a
-    /// domain that is a host name, models deleted only with the part that has them, a limit of memory a
-    /// service can start with.
+    /// domain that is a host name, a file named as the installer names a backup, models deleted only
+    /// with the part that has them, a limit of memory a service can start with.
     pub fn is_well_formed(&self) -> bool {
         match self {
             Self::Update { version } => semver::Version::parse(version).is_ok(),
             Self::MainDomain { domain } => bragnan_core::hostname::is_normalized(domain),
+            Self::Restore { file } => backups::made_at(file).is_some(),
             Self::Uninstall {
                 component,
                 delete_models,
@@ -193,8 +201,10 @@ pub enum Step {
     Finishing,
     BackingUp,
     Downloading,
+    /// The database and the files of a backup take the place of the present ones, kept aside.
+    Restoring,
     Starting,
-    /// The new version did not start: the previous one is coming back.
+    /// The new version, or what was restored, did not start: what was there before is coming back.
     GoingBack,
 }
 
@@ -262,6 +272,9 @@ pub struct Status {
     pub backups_kept_days: u32,
     #[serde(default)]
     pub backups_kept_gb: u32,
+    /// The backups in the install's `backups` folder, newest first. Empty from older managers.
+    #[serde(default)]
+    pub backups: Vec<backups::BackupFile>,
     /// The manager can restart the machine: not where Docker runs without root. Older managers
     /// cannot either.
     #[serde(default)]
@@ -293,6 +306,21 @@ mod tests {
             (Action::Reboot, Some(20))
         );
         assert!(Order::read(br#"{"kind":"shell","command":"id"}"#).is_none());
+    }
+
+    #[test]
+    fn a_backup_is_restored_by_the_name_of_its_file_alone() {
+        let read = |file: &str| Action::Restore { file: file.into() }.is_well_formed();
+        assert!(read("bragnan-20270110T031500Z.tar"));
+        for no in [
+            "../.env",
+            "/etc/passwd",
+            "bragnan-20270110T031500Z.tar.sha256",
+            "--yes",
+            "",
+        ] {
+            assert!(!read(no), "{no}");
+        }
     }
 
     #[test]
