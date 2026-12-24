@@ -455,7 +455,7 @@ function ModelRow({
       className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line px-3 py-2"
       data-testid={`voice-model-${model.id}`}
     >
-      <div className="min-w-0 flex-1">
+      <div className="words">
         <p className="m-0 text-sm font-medium">
           {model.name}
           <span className="ms-2 text-xs font-normal text-muted">

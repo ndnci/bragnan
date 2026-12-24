@@ -21,21 +21,23 @@ export async function open(page: Page) {
 }
 
 /** Opens the demo, where every request goes as `events` say, and sends one. */
-export async function ask(page: Page, events: Event[], theme?: "dark" | "light") {
+export async function ask(page: Page, events: Event[], theme?: "dark" | "light", request = REQUEST) {
   await page.route("**/demo-data.json", async (route) => {
     const response = await route.fetch();
     const body = await response.text();
     const data = JSON.parse(theme ? body.replaceAll(/(theme\\?":\\?")\w+/g, `$1${theme}`) : body) as {
-      runs: { events: string }[];
+      runs: { request: string; events: string }[];
     };
     const stream = events
       .map(([type, payload], i) => `id: ${i + 1}\nevent: ${type}\ndata: ${JSON.stringify({ payload })}\n\n`)
       .join("");
     for (const run of data.runs) run.events = stream;
+    // The demo answers what it has heard before.
+    data.runs[0]!.request = request;
     await route.fulfill({ response, json: data });
   });
   await open(page);
-  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(REQUEST);
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(request);
   await page.getByRole("button", { name: "Send", exact: true }).click();
 }
 

@@ -275,7 +275,7 @@ function ServerRow({ server: s }: { server: McpServer }) {
         ) : (
           <IconPlugConnected size={20} className="text-accent" aria-hidden="true" />
         )}
-        <div className="min-w-0 flex-1">
+        <div className="words">
           <div className="flex flex-wrap items-center gap-2">
             <b className="text-[13px] font-medium">{s.name}</b>
             {status}

@@ -25,6 +25,8 @@
     "nothingChanged": "Er is nog niets veranderd.",
     "noMatch": "Geen overeenkomsten.",
     "searchList": "Doorzoek deze lijst",
+    "showMore": "Meer tonen",
+    "showLess": "Minder tonen",
     "useTyped": "Gebruik “{text}”",
     "regionHelp": "De regio's van Amazon S3. Typ bij een andere service de regio die je krijgt.",
     "currencies": {

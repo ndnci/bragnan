@@ -1,6 +1,7 @@
 "use client";
 
 import { ActionIcon, Anchor, Menu, Progress, Textarea, Tooltip } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowUp,
   IconCheck,
@@ -48,6 +49,7 @@ import { useCssSize } from "@/lib/cssSize";
 import { keepMessage, keptMessage } from "@/lib/fileDrafts";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
+import { LOW } from "@/lib/screen";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
@@ -147,6 +149,7 @@ export function Composer({
   const mayResearch = useCan("deep_research");
   const fileInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
+  const low = useMediaQuery(LOW, false, { getInitialValueInEffect: false });
   const listenRequest = useUi((s) => s.listenRequest);
   const composerDraft = useUi((s) => s.composerDraft);
   const setComposerDraft = useUi((s) => s.setComposerDraft);
@@ -418,7 +421,7 @@ export function Composer({
   return (
     <div
       ref={bar}
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-[var(--sky-foot)] to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-[var(--sky-foot)] to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3 low:px-[max(20px,var(--safe-side))] low:pb-[max(8px,env(safe-area-inset-bottom))] low:pt-2"
     >
       {dragging && (
         <div className="pointer-events-none fixed inset-0 z-30 grid place-items-center bg-bg/70 backdrop-blur-sm">
@@ -515,7 +518,7 @@ export function Composer({
             if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submit();
           }}
           autosize
-          minRows={2}
+          minRows={low ? 1 : 2}
           maxRows={8}
           variant="unstyled"
           styles={{ input: { fontSize: 15, lineHeight: 1.5, paddingInline: 8 } }}
@@ -650,7 +653,7 @@ export function Composer({
           </Menu>
           {onOpenRecent && <RecentRequests onOpen={onOpenRecent} />}
           <span className="ms-auto text-[11px] text-muted">
-            <span className="hidden sm:inline">{t("sendHint")}</span>
+            <span className="hidden sm:inline low:hidden">{t("sendHint")}</span>
           </span>
           {busy ? (
             <>

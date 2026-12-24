@@ -144,7 +144,7 @@ function RunHeader({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-[min(100%,260px)] flex-1">
           {heading ?? (
             <h3 className="m-0 break-words text-[15px] font-semibold">{run.title || t("untitled")}</h3>
           )}
@@ -158,7 +158,7 @@ function RunHeader({
               {t(`status.${run.status}`)}
             </span>
             <span>· {t(`trigger.${run.trigger}`)}</span>
-            {run.model && <span>· {run.model}</span>}
+            {run.model && <span className="[overflow-wrap:anywhere]">· {run.model}</span>}
             {run.model_chosen_by && (
               <InfoBadge
                 info={t(`chosenInfo.${run.model_chosen_by === "kept" ? "kept" : "message"}`)}

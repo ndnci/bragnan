@@ -178,7 +178,7 @@ function Waiting({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={qr} alt={t("qrAlt")} width={200} height={200} className="rounded-lg bg-white" />
             )}
-            <dl className="m-0 flex min-w-0 flex-1 flex-col gap-2 text-sm">
+            <dl className="m-0 flex words flex-col gap-2 text-sm">
               <dt className="text-xs text-muted">{t("server")}</dt>
               <dd className="m-0 break-all">{created.url}</dd>
               <dt className="text-xs text-muted">{t("code")}</dt>

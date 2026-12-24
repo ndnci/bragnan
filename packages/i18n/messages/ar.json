@@ -25,6 +25,8 @@
     "nothingChanged": "لم يتغير شيء بعد.",
     "noMatch": "لا يوجد تطابق.",
     "searchList": "ابحث في هذه القائمة",
+    "showMore": "عرض المزيد",
+    "showLess": "عرض أقل",
     "useTyped": "استخدم “{text}”",
     "regionHelp": "مناطق Amazon S3. مع خدمة أخرى، اكتب المنطقة التي تقدمها لك.",
     "currencies": {

@@ -25,6 +25,8 @@
     "nothingChanged": "अभी तक कुछ नहीं बदला है।",
     "noMatch": "कुछ भी मेल नहीं खाता।",
     "searchList": "इस सूची में खोजें",
+    "showMore": "और दिखाएं",
+    "showLess": "कम दिखाएँ",
     "useTyped": "“{text}” का उपयोग करें",
     "regionHelp": "Amazon S3 के क्षेत्र। किसी अन्य सेवा के साथ, वह टाइप करें जो वह आपको देती है।",
     "currencies": {
