@@ -53,6 +53,8 @@ pub struct BrowserSession {
     pub opened_hosts: Vec<String>,
     /// The site of the page the browser is on, as of the agent's last command.
     pub current_host: Option<String>,
+    /// The way out everything it opens goes by (ADR-0137).
+    pub way_out: Option<String>,
 }
 
 impl BrowserSession {
@@ -70,8 +72,8 @@ impl BrowserSession {
     }
 }
 
-const COLUMNS: &str =
-    "run_id, session_id, control, control_until, created_at, used_at, opened_hosts, current_host";
+const COLUMNS: &str = "run_id, session_id, control, control_until, created_at, used_at, opened_hosts, current_host, \
+     way_out";
 
 pub async fn get(tx: &mut Tx, run_id: Uuid) -> Result<Option<BrowserSession>, Error> {
     sqlx::query_as::<_, BrowserSession>(sqlx::AssertSqlSafe(format!(
@@ -99,17 +101,25 @@ pub async fn others_open(tx: &mut Tx, run_id: Uuid) -> Result<i64, Error> {
     .map_err(db_err)
 }
 
-/// Records the run's new browser (replacing a gone one).
-pub async fn insert(tx: &mut Tx, scope: Scope, run_id: Uuid, session_id: &str) -> Result<(), Error> {
+/// Records the run's new browser (replacing a gone one), and the way out it takes.
+pub async fn insert(
+    tx: &mut Tx,
+    scope: Scope,
+    run_id: Uuid,
+    session_id: &str,
+    way_out: Option<&str>,
+) -> Result<(), Error> {
     sqlx::query(
-        "INSERT INTO browser_sessions (run_id, tenant_id, user_id, session_id) VALUES ($1, $2, $3, $4)
+        "INSERT INTO browser_sessions (run_id, tenant_id, user_id, session_id, way_out)
+         VALUES ($1, $2, $3, $4, $5)
          ON CONFLICT (run_id) DO UPDATE SET session_id = EXCLUDED.session_id, control = 'agent',
-             control_until = NULL, created_at = now(), used_at = now()",
+             control_until = NULL, created_at = now(), used_at = now(), way_out = EXCLUDED.way_out",
     )
     .bind(run_id)
     .bind(scope.tenant_id)
     .bind(scope.user_id)
     .bind(session_id)
+    .bind(way_out)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;

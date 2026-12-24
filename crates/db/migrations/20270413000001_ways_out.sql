@@ -49,3 +49,6 @@ CREATE POLICY ways_out_update ON ways_out FOR UPDATE TO bragnan_app
 CREATE POLICY ways_out_delete ON ways_out FOR DELETE TO bragnan_app
     USING (tenant_id = app_tenant() AND (user_id = app_user() OR (user_id IS NULL AND app_can('server'))));
 GRANT SELECT, INSERT, UPDATE, DELETE ON ways_out TO bragnan_app;
+
+-- The way out a request's browser goes by, by its name: what the assistant says when a site refuses it too.
+ALTER TABLE browser_sessions ADD COLUMN way_out text CHECK (char_length(way_out) <= 80);

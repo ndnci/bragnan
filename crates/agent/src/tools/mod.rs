@@ -592,8 +592,9 @@ impl Registry {
             self.sandbox_initial.internet = c.internet();
         }
         self.sandbox = client.clone();
+        let tunnels = self.tunnels.clone();
         let all = client.map(|c| {
-            let mut tools = code::all(c.clone().with_internet(true));
+            let mut tools = code::all(c.clone().with_internet(true), tunnels);
             // Script automations run their programs in the same sandbox (ADR-0066).
             tools.extend(automation_scripts::all(c.clone()));
             tools.extend(skill_scripts::all(c));
@@ -621,7 +622,8 @@ impl Registry {
             self.browsers = Some(a.client.clone());
             self.sandbox_initial.internet |= a.client.internet();
         }
-        for t in access.into_iter().flat_map(browser::all) {
+        let tunnels = self.tunnels.clone();
+        for t in access.into_iter().flat_map(|a| browser::all(a, tunnels.clone())) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "browser tool rejected");
             }
@@ -635,9 +637,15 @@ impl Registry {
         if let Some(a) = &access {
             self.sandbox_initial.workshop = a.client.workshop();
         }
-        let tools = access
-            .into_iter()
-            .flat_map(|a| [training::all(&a), robots::all(&a), workshop::all(a)].concat());
+        let tunnels = self.tunnels.clone();
+        let tools = access.into_iter().flat_map(|a| {
+            [
+                training::all(&a),
+                robots::all(&a),
+                workshop::all(a, tunnels.clone()),
+            ]
+            .concat()
+        });
         for t in tools {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "workshop tool rejected");

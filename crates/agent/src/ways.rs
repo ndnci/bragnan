@@ -1,7 +1,6 @@
 //! The way out a tool takes (ADR-0137), and what the model is told when a site refuses the server's address.
 
-use bragnan_net::way_out::Failure;
-use bragnan_net::way_out::Out;
+use bragnan_net::way_out::{Failure, Out, Written};
 use bragnan_ways_out::{Picked, Refused, Tunnels, Use};
 
 use crate::tools::{ToolCtx, ToolError};
@@ -31,6 +30,15 @@ pub async fn open(p: &Picked, tunnels: Option<&Tunnels>) -> Result<Taken, ToolEr
             out,
         }),
         Err(closed) => Err(broken(&p.label, closed.why)),
+    }
+}
+
+/// The way out of a program that runs in the sandbox. A program does not say that a site refused it: only one
+/// taken from the start serves it.
+pub async fn of_program(ctx: &ToolCtx, tunnels: Option<&Tunnels>) -> Result<Option<Written>, ToolError> {
+    match of(ctx, Use::Code).await? {
+        Some(p) if !p.only_when_refused => Ok(Some(Written::from(&open(&p, tunnels).await?.out))),
+        _ => Ok(None),
     }
 }
 

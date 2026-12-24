@@ -62,7 +62,7 @@ impl RunStarter for Fake {
         })
     }
 
-    fn run_script<'a>(&'a self, req: RunRequest) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, _scope: Scope, req: RunRequest) -> ScriptFuture<'a> {
         Box::pin(async move {
             self.asked.lock().unwrap().push(req);
             Ok(self
