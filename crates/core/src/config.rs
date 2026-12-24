@@ -466,6 +466,13 @@ pub struct Config {
     /// service runs it (`BRAGNAN_CLOUD_DOMAINS_URL`, ADR-0075): Administration → Domains then
     /// links there instead of adding domains itself.
     pub cloud_domains_url: Option<String>,
+    /// The page of the hosting account where the owner finds what they pay for, when a hosting service
+    /// runs this instance (`BRAGNAN_CLOUD_ACCOUNT_URL`, ADR-0148): the menu of the owner then has a line
+    /// that leads there, and signing in offers the hosting account first.
+    pub cloud_account_url: Option<String>,
+    /// Where the subscription of the owner is read (`BRAGNAN_CLOUD_SUBSCRIPTION_URL`, ADR-0148), when the
+    /// hosting service tells it.
+    pub cloud_subscription: Option<CloudSubscriptionConfig>,
     /// Backups are made by whoever hosts this instance (`BRAGNAN_BACKUPS_BY_HOST`): Health does
     /// not ask for any.
     pub backups_by_host: bool,
@@ -693,6 +700,15 @@ pub struct RelaynestConfig {
     pub url: String,
     /// Relaynest's API token (`BRAGNAN_RELAYNEST_TOKEN` or `_FILE`).
     pub token: Secret<String>,
+}
+
+/// The subscription of a hosted instance, read at the service that hosts it (ADR-0148).
+#[derive(Debug, Clone)]
+pub struct CloudSubscriptionConfig {
+    /// `BRAGNAN_CLOUD_SUBSCRIPTION_URL`: answers `contracts/cloud/v1/subscription.schema.json`.
+    pub url: String,
+    /// The key of this instance, which only reads (`BRAGNAN_CLOUD_SUBSCRIPTION_KEY` or `_FILE`).
+    pub key: Secret<String>,
 }
 
 /// Cloudflare's DNS over HTTPS endpoint, which answers in JSON.
@@ -1592,6 +1608,11 @@ impl Config {
             Some(_) => Some(api_url_from(&get, "BRAGNAN_CLOUD_DOMAINS_URL", "", mode)?),
             None => None,
         };
+        let cloud_account_url = match get("BRAGNAN_CLOUD_ACCOUNT_URL").filter(|v| !v.trim().is_empty()) {
+            Some(_) => Some(api_url_from(&get, "BRAGNAN_CLOUD_ACCOUNT_URL", "", mode)?),
+            None => None,
+        };
+        let cloud_subscription = cloud_subscription_from(&get, mode, cloud_account_url.is_some())?;
         let backups_by_host = parse_or(&get, "BRAGNAN_BACKUPS_BY_HOST", false)?;
         if sandbox.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
             return Err(ConfigError::Invalid {
@@ -1817,6 +1838,8 @@ impl Config {
             relaynest,
             dns_json_url,
             cloud_domains_url,
+            cloud_account_url,
+            cloud_subscription,
             backups_by_host,
             platform,
             voice,
@@ -2313,6 +2336,40 @@ fn api_url_from(
         });
     }
     Ok(url)
+}
+
+/// The subscription read at the hosting service: an address, and the key that service gave this instance.
+fn cloud_subscription_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+    account: bool,
+) -> Result<Option<CloudSubscriptionConfig>, ConfigError> {
+    const URL: &str = "BRAGNAN_CLOUD_SUBSCRIPTION_URL";
+    if get(URL).is_none_or(|v| v.trim().is_empty()) {
+        return Ok(None);
+    }
+    let url = api_url_from(get, URL, "", mode)?;
+    if !account {
+        return Err(ConfigError::Invalid {
+            key: URL,
+            reason: "needs BRAGNAN_CLOUD_ACCOUNT_URL, the page the subscription is managed on".into(),
+        });
+    }
+    let key = secret_from(
+        get,
+        "BRAGNAN_CLOUD_SUBSCRIPTION_KEY",
+        "BRAGNAN_CLOUD_SUBSCRIPTION_KEY_FILE",
+    )?;
+    let Some(key) = key.filter(|k| k.len() >= 32 && k.bytes().all(|b| b.is_ascii_graphic())) else {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_CLOUD_SUBSCRIPTION_KEY_FILE",
+            reason: "must hold the key the hosting service gave (at least 32 characters)".into(),
+        });
+    };
+    Ok(Some(CloudSubscriptionConfig {
+        url,
+        key: Secret::new(key),
+    }))
 }
 
 /// A subscription service's address: the real one in production, movable elsewhere for tests.
@@ -5455,8 +5512,38 @@ mod tests {
         assert!(with(&[path, ("BRAGNAN_RELAYNEST_TOKEN", token)]).is_err());
         // DNS lookups go to an HTTPS endpoint in production.
         assert!(with(&[("BRAGNAN_DNS_JSON_URL", "http://dns.example.test/q")]).is_err());
-        // The hosting account's page for domains is an https:// address, and optional.
-        assert!(with(&[]).is_ok_and(|c| c.cloud_domains_url.is_none()));
+        // The pages of the hosting account are https:// addresses, and optional.
+        assert!(with(&[]).is_ok_and(|c| c.cloud_domains_url.is_none() && c.cloud_account_url.is_none()));
+        let account = "BRAGNAN_CLOUD_ACCOUNT_URL";
+        assert!(
+            with(&[(account, "https://cloud.example.org/account")])
+                .is_ok_and(|c| c.cloud_account_url.as_deref() == Some("https://cloud.example.org/account"))
+        );
+        assert!(with(&[(account, " ")]).is_ok_and(|c| c.cloud_account_url.is_none()));
+        for bad in [
+            "http://cloud.example.org/account",
+            "javascript:alert(1)",
+            "/account",
+        ] {
+            assert!(with(&[(account, bad)]).is_err(), "{bad}");
+        }
+        // The subscription is read with a key, by an instance that knows where it is managed.
+        let page = (account, "https://cloud.example.org/account");
+        let read = (
+            "BRAGNAN_CLOUD_SUBSCRIPTION_URL",
+            "https://cloud.example.org/v1/subscription",
+        );
+        let key = (
+            "BRAGNAN_CLOUD_SUBSCRIPTION_KEY",
+            "brs_0123456789abcdefghij0123456789abcdefghij",
+        );
+        assert!(with(&[page, read, key]).is_ok_and(|c| c.cloud_subscription.is_some()));
+        assert!(with(&[page, key]).is_ok_and(|c| c.cloud_subscription.is_none()));
+        assert!(with(&[page, read]).is_err());
+        assert!(with(&[read, key]).is_err());
+        assert!(with(&[page, read, ("BRAGNAN_CLOUD_SUBSCRIPTION_KEY", "brs_short")]).is_err());
+        let plain = ("BRAGNAN_CLOUD_SUBSCRIPTION_URL", "http://cloud.example.org/v1/s");
+        assert!(with(&[page, plain, key]).is_err());
         assert!(
             with(&[(
                 "BRAGNAN_CLOUD_DOMAINS_URL",

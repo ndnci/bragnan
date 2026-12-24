@@ -326,6 +326,7 @@
       "calendars": "Kalenders",
       "drives": "Online opslag",
       "members": "Leden",
+      "subscription": "Abonnement",
       "roles": "Rollen",
       "autonomy": "Autonomie",
       "audit": "Auditlogboek",
@@ -1269,6 +1270,69 @@
       "pick": "Kies een model",
       "providerFirst": "Kies eerst een provider",
       "none": "Deze provider geeft geen lijst van zijn modellen: typ de naam van het model dat je wilt."
+    }
+  },
+  "subscription": {
+    "title": "Jouw abonnement",
+    "intro": "Wat je betaalt voor deze Bragnan en wat je ervan gebruikt. Alleen jij, de eigenaar, ziet deze pagina.",
+    "price": {
+      "month": "{price} per maand",
+      "year": "{price} per jaar"
+    },
+    "status": {
+      "active": {
+        "name": "Actief",
+        "about": "Het abonnement is betaald."
+      },
+      "payment_failed": {
+        "name": "Betaling mislukt",
+        "about": "De laatste betaling is niet doorgekomen."
+      },
+      "ending": {
+        "name": "Geannuleerd",
+        "about": "Het abonnement wordt niet verlengd. Deze Bragnan werkt tot het einde van de periode waarvoor je hebt betaald."
+      }
+    },
+    "renews": "Volgende betaling op {date}.",
+    "ends": {
+      "title": "Geannuleerd: deze Bragnan stopt op {date}",
+      "text": "Om het te behouden, trek je de annulering vóór die dag in op {site}."
+    },
+    "unpaid": {
+      "title": "De laatste betaling is niet doorgekomen",
+      "text": "Controleer je kaart, zodat deze Bragnan beschikbaar blijft."
+    },
+    "changing": {
+      "title": "Bezig met verhuizen naar {plan}",
+      "text": "Je Bragnan wordt verplaatst naar een grotere server. Het is een paar minuten niet beschikbaar terwijl de gegevens worden gekopieerd; alles wat je hebt blijft behouden, en ook het adres blijft hetzelfde."
+    },
+    "used": {
+      "people": "Mensen",
+      "peopleOf": "{count} van {most}",
+      "peopleAll": "{count}",
+      "disk": "Schijf",
+      "diskOf": "{used} van {total}"
+    },
+    "payments": "Facturen en kaart",
+    "manage": "Beheren op {site}",
+    "credit": {
+      "title": "AI-tegoed",
+      "intro": "Wat er nog over is voor de modellen die bij jouw hosting horen.",
+      "empty": "Leeg",
+      "emptyAbout": "Er is niets meer over: deze modellen antwoorden weer zodra er tegoed is.",
+      "add": "Tegoed toevoegen"
+    },
+    "larger": {
+      "title": "Verhuizen naar een groter abonnement",
+      "intro": "Je ziet wat er verandert en bevestigt op {site}. Je gegevens en je adres blijven hetzelfde.",
+      "people": "{count, plural, one {# persoon} other {# mensen}}",
+      "disk": "{size} schijfruimte",
+      "switch": "Verhuizen naar {plan}"
+    },
+    "unread": {
+      "title": "{site} heeft niet geantwoord",
+      "text": "Je abonnement kan nu niet worden getoond. Er is niets veranderd en je account daar laat het ook zien.",
+      "again": "Opnieuw proberen"
     }
   },
   "guide": {
@@ -4536,7 +4600,8 @@
     "failed": "Koppelen is mislukt. Probeer het opnieuw."
   },
   "account": {
-    "menu": "Accountmenu voor {name}"
+    "menu": "Accountmenu voor {name}",
+    "subscription": "Abonnement en account"
   },
   "admin": {
     "onlyAdmins": "Je rol geeft geen toegang tot Beheer. Vraag iemand die mensen beheert op deze instantie."

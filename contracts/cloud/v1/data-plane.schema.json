@@ -85,6 +85,18 @@
           "pattern": "^https://[^?#@\\s]+$",
           "maxLength": 500
         },
+        "BRAGNAN_CLOUD_ACCOUNT_URL": {
+          "description": "The page of the customer's account where they find their subscription (ADR-0148). The menu of the instance's owner links there, and signing in offers the control plane's account first.",
+          "type": "string",
+          "pattern": "^https://[^?#@\\s]+$",
+          "maxLength": 500
+        },
+        "BRAGNAN_CLOUD_SUBSCRIPTION_URL": {
+          "description": "Where the instance reads the subscription of its owner (subscription.schema.json, ADR-0148), with a key of its own that the data plane writes in the file BRAGNAN_CLOUD_SUBSCRIPTION_KEY_FILE names. Needs BRAGNAN_CLOUD_ACCOUNT_URL.",
+          "type": "string",
+          "pattern": "^https://[^?#@\\s]+$",
+          "maxLength": 500
+        },
         "BRAGNAN_MAX_UPLOAD_MB": { "type": "string", "pattern": "^[0-9]{1,6}$" },
         "BRAGNAN_STORAGE_QUOTA_MB": { "type": "string", "pattern": "^[0-9]{1,9}$" },
         "BRAGNAN_API_RATE_LIMIT": { "type": "string", "pattern": "^[0-9]{1,6}$" },
@@ -156,6 +168,7 @@
             "BRAGNAN_SMTP_PASSWORD_FILE",
             "BRAGNAN_OIDC_CLIENT_SECRET_FILE",
             "BRAGNAN_MANAGED_PROVIDER_KEY_FILE",
+            "BRAGNAN_CLOUD_SUBSCRIPTION_KEY_FILE",
             "BRAGNAN_EXPO_ACCESS_TOKEN_FILE"
           ]
         },

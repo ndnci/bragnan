@@ -37,7 +37,9 @@ export function WakeWatcher() {
   const presence = useUi((s) => s.presence);
   const [ready, setReady] = useState(false);
   const [heard, setHeard] = useState(false);
-  const [failures, setFailures] = useState(0);
+  // Counted for one attempt: when somebody asks to try again, the count starts over.
+  const [failed, setFailed] = useState({ attempt, count: 0 });
+  const failures = failed.attempt === attempt ? failed.count : 0;
   const ear = useRef<Ear | null>(null);
   const phrase = data?.allowed ? data.phrase : null;
 
@@ -71,7 +73,7 @@ export function WakeWatcher() {
       ear.current = mine = null;
       const wait = why === "failed" || why === "unavailable" ? nextTry(failures + 1) : null;
       if (wait === null) return set({ state: "trouble", trouble: why });
-      const timer = window.setTimeout(() => setFailures((n) => n + 1), wait);
+      const timer = window.setTimeout(() => setFailed({ attempt, count: failures + 1 }), wait);
       left.signal.addEventListener("abort", () => window.clearTimeout(timer));
     };
     set({ state: "elsewhere", trouble: null });
@@ -112,9 +114,6 @@ export function WakeWatcher() {
       setReady(false);
     };
   }, [open, attempt, failures, set]);
-
-  // Somebody asked to try again: the count starts over.
-  useEffect(() => setFailures(0), [attempt]);
 
   // It listens once it is ready, and rests while somebody speaks.
   const sounds = phrase?.sounds;

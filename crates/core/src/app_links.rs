@@ -115,6 +115,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("addressDomain", "/admin/address-domain"),
     ("outgoing", "/admin/outgoing"),
     ("server", "/admin/server"),
+    ("subscription", "/admin/subscription"),
     ("work", "/admin/work"),
     ("locations", "/admin/locations"),
     ("retention", "/admin/retention"),

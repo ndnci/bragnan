@@ -326,6 +326,7 @@
       "calendars": "Takvimler",
       "drives": "Çevrimiçi depolama",
       "members": "Üyeler",
+      "subscription": "Abonelik",
       "roles": "Roller",
       "autonomy": "Özerklik",
       "audit": "Denetim günlüğü",
@@ -1269,6 +1270,69 @@
       "pick": "Bir model seçin",
       "providerFirst": "Önce bir sağlayıcı seçin",
       "none": "Bu sağlayıcı modellerinin listesini vermiyor: istediğiniz modelin adını yazın."
+    }
+  },
+  "subscription": {
+    "title": "Planınız",
+    "intro": "Bu Bragnan için ne ödediğiniz ve ne kadarını kullandığınız. Bu sayfayı yalnızca siz, sahibi, görebilirsiniz.",
+    "price": {
+      "month": "Aylık {price}",
+      "year": "Yıllık {price}"
+    },
+    "status": {
+      "active": {
+        "name": "Aktif",
+        "about": "Abonelik ödenmiştir."
+      },
+      "payment_failed": {
+        "name": "Ödeme başarısız",
+        "about": "Son ödeme gerçekleşmedi."
+      },
+      "ending": {
+        "name": "İptal edildi",
+        "about": "Abonelik yenilenmez. Bu Bragnan, ödediğiniz sürenin sonuna kadar çalışır."
+      }
+    },
+    "renews": "{date} tarihinde bir sonraki ödeme.",
+    "ends": {
+      "title": "İptal edildi: Bu Bragnan {date} tarihinde durur",
+      "text": "Korumak için, o günden önce {site} üzerinden iptali geri alın."
+    },
+    "unpaid": {
+      "title": "Son ödeme gerçekleşmedi",
+      "text": "Bu Bragnan'ın kullanılabilir kalması için kartınızı kontrol edin."
+    },
+    "changing": {
+      "title": "{plan} planına geçiliyor",
+      "text": "Bragnan'ınız daha büyük bir sunucuya taşınıyor. Verileri kopyalanırken birkaç dakika kullanılamaz; sahip olduğunuz her şey ve adresi aynı kalır."
+    },
+    "used": {
+      "people": "Kişiler",
+      "peopleOf": "{count} / {most}",
+      "peopleAll": "{count}",
+      "disk": "Disk",
+      "diskOf": "{used} / {total}"
+    },
+    "payments": "Faturalar ve kart",
+    "manage": "{site} üzerinde yönetin",
+    "credit": {
+      "title": "Yapay zeka kredisi",
+      "intro": "Hosting'inizle birlikte gelen modeller için kalan miktar.",
+      "empty": "Boş",
+      "emptyAbout": "Hiçbir şey kalmadı: bu modeller, kredi olduğunda tekrar yanıt verir.",
+      "add": "Kredi ekleyin"
+    },
+    "larger": {
+      "title": "Daha büyük bir plana geçin",
+      "intro": "Değişiklikleri görüp {site} üzerinde onaylıyorsunuz. Verileriniz ve adresiniz aynı kalır.",
+      "people": "{count, plural, one {# kişi} other {# kişi}}",
+      "disk": "{size} disk alanı",
+      "switch": "{plan} planına geçin"
+    },
+    "unread": {
+      "title": "{site} yanıt vermedi",
+      "text": "Aboneliğiniz şu anda gösterilemiyor. Hiçbir şey değişmedi ve oradaki hesabınız da bunu gösteriyor.",
+      "again": "Tekrar deneyin"
     }
   },
   "guide": {
@@ -4536,7 +4600,8 @@
     "failed": "Bağlantı kurulamadı. Tekrar deneyin."
   },
   "account": {
-    "menu": "{name} için hesap menüsü"
+    "menu": "{name} için hesap menüsü",
+    "subscription": "Abonelik ve hesap"
   },
   "admin": {
     "onlyAdmins": "Rolünüz Yönetim bölümünü açmıyor. Bu sunucudaki kişileri yöneten birine sorun."

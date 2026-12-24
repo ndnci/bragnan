@@ -29,6 +29,7 @@ use crate::{error, routes};
         routes::updates::instance_state,
         routes::updates::check_now,
         routes::updates::set_checks,
+        routes::hosting::get,
         routes::domains::list,
         routes::domains::add,
         routes::domains::check,
@@ -686,6 +687,7 @@ use crate::{error, routes};
     tags(
         (name = "addresses", description = "Addresses on the instance's own domain, through Relaynest (ADR-0074)"),
         (name = "domains", description = "The instance's own domains, proved through DNS (ADR-0075)"),
+        (name = "hosting", description = "The subscription of an instance that a service hosts, read at that service (ADR-0148)"),
         (name = "health", description = "Liveness and readiness probes, the health center and diagnostics"),
         (name = "stats", description = "Usage, cost, runs and storage statistics, and their exports"),
         (name = "setup", description = "First-run bootstrap"),

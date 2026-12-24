@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { administers, can, opens, PROVIDED } from "./access";
+import { administers, can, opens, PROVIDED, sectionsFor } from "./access";
 import { ADMINISTRATION, CAPABILITIES } from "./capabilities";
 import { settingsTabs } from "./settingsTabs";
 
@@ -39,6 +39,15 @@ describe("what roles allow", () => {
       expect(opens({ capabilities: [] }, id), id).toBe(false);
       expect(opens({ capabilities: [needs!] }, id), id).toBe(true);
     }
+  });
+
+  it("shows the subscription to the owner of an instance that a service hosts, and to nobody else", () => {
+    const shown = (capabilities: string[], hosting_subscription: boolean) =>
+      sectionsFor({ role: { capabilities }, hosting_subscription }).some((t) => t.id === "subscription");
+    expect(shown([...CAPABILITIES], true)).toBe(true);
+    expect(shown([...CAPABILITIES], false)).toBe(false);
+    expect(shown(["people", "server"], true)).toBe(false);
+    expect(sectionsFor(undefined).every((t) => t.panel === "account")).toBe(true);
   });
 
   it("allows nothing while the role is not known", () => {

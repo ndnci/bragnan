@@ -1,0 +1,11 @@
+{
+  "plan": "Team",
+  "price": {
+    "cents": 119000,
+    "currency": "EUR",
+    "interval": "year"
+  },
+  "status": "ending",
+  "ends_at": "2027-06-01T00:00:00Z",
+  "upgrades": []
+}

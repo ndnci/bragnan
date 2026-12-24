@@ -1343,6 +1343,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getInstanceSubscription"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/updates": {
         parameters: {
             query?: never;
@@ -12964,6 +12980,67 @@ export interface components {
         };
         /** @enum {string} */
         HitKind: "memory" | "chunk";
+        /** @enum {string} */
+        HostedInterval: "month" | "year";
+        /** @description What a plan gives; `null` when it has no such limit. */
+        HostedLimits: {
+            /** Format: int32 */
+            disk_gb?: number | null;
+            /**
+             * Format: int32
+             * @description People on the instance, its owner included.
+             */
+            people?: number | null;
+        };
+        /** @description Pages of the hosting service. */
+        HostedLinks: {
+            credit?: string | null;
+            /** @description The invoices and the card. */
+            payments?: string | null;
+        };
+        HostedMoney: {
+            /** Format: int64 */
+            cents: number;
+            /** @description ISO 4217. */
+            currency: string;
+        };
+        HostedPrice: {
+            /** Format: int64 */
+            cents: number;
+            currency: string;
+            interval: components["schemas"]["HostedInterval"];
+        };
+        /** @enum {string} */
+        HostedStatus: "active" | "payment_failed" | "ending";
+        /** @description The subscription as the hosting service tells it. */
+        HostedSubscription: {
+            /** @description The plan the instance is being moved to at this moment. */
+            changing_to?: string | null;
+            credit?: components["schemas"]["HostedMoney"] | null;
+            /** Format: date-time */
+            ends_at?: string | null;
+            limits: components["schemas"]["HostedLimits"];
+            links: components["schemas"]["HostedLinks"];
+            /** @description The instance has its server to itself. */
+            own_server?: boolean;
+            plan: string;
+            price: components["schemas"]["HostedPrice"];
+            /**
+             * Format: date-time
+             * @description The next payment.
+             */
+            renews_at?: string | null;
+            status: components["schemas"]["HostedStatus"];
+            /** @description The larger plans, the nearest first; empty when a change is not possible now. */
+            upgrades: components["schemas"]["HostedUpgrade"][];
+        };
+        /** @description A larger plan. Its page, at the hosting service, asks to confirm: opening it changes nothing. */
+        HostedUpgrade: {
+            limits: components["schemas"]["HostedLimits"];
+            plan: string;
+            price: components["schemas"]["HostedPrice"];
+            url: string;
+        };
         ImportReport: {
             contexts: number;
             duplicates: number;
@@ -13184,6 +13261,12 @@ export interface components {
             /** @description Ed25519 signature of `document`'s UTF-8 bytes, Base64url. */
             signature: string;
         };
+        InstanceDiskUse: {
+            /** Format: int64 */
+            total_bytes: number;
+            /** Format: int64 */
+            used_bytes: number;
+        };
         /** @description A domain of the instance, as administrators see it. */
         InstanceDomain: {
             /** Format: date-time */
@@ -13343,6 +13426,18 @@ export interface components {
         InstanceState: {
             maintenance?: components["schemas"]["InstanceMaintenance"] | null;
             version: string;
+        };
+        /** @description The subscription of this instance, and what it uses of it. */
+        InstanceSubscription: {
+            /** @description The page of the hosting account, where everything can be managed. */
+            account_url: string;
+            disk?: components["schemas"]["InstanceDiskUse"] | null;
+            /**
+             * Format: int64
+             * @description People with an active account here.
+             */
+            people: number;
+            subscription?: components["schemas"]["HostedSubscription"] | null;
         };
         Invitation: {
             /**
@@ -14224,6 +14319,16 @@ export interface components {
         };
         MeDto: {
             agent?: components["schemas"]["AgentDto"] | null;
+            /**
+             * @description Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
+             *     else is told, and an instance people host themselves has none.
+             */
+            hosting_account_url?: string | null;
+            /**
+             * @description The service that hosts this instance also tells it the subscription: the owner has the screen
+             *     Administration, Subscription.
+             */
+            hosting_subscription: boolean;
             /** @description An administrator paused every agent on this instance. */
             instance_halted: boolean;
             /** @description What their role lets them do on this instance, and spend (ADR-0096). */
@@ -15055,6 +15160,11 @@ export interface components {
         };
         OidcStatus: {
             enabled: boolean;
+            /**
+             * @description The provider is the account of who hosts this instance (ADR-0148): most people here have no
+             *     password of their own, so the sign-in page offers it first.
+             */
+            first: boolean;
             /** @description Shown on the button: "Continue with {name}". */
             name?: string | null;
             /**
@@ -22591,6 +22701,41 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getInstanceSubscription: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceSubscription"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
