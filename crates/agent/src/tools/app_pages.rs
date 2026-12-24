@@ -87,12 +87,17 @@ impl Tool for Make {
                 ));
             };
             let title = args["title"].as_str();
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let there = super::apis::named_as(&bragnan_apis::store::list(&mut tx).await?);
+            tx.commit().await.map_err(db_err)?;
             let d = answer_apps::make(&ctx.db, ctx.scope, &self.0.builder, run, title, &ctx.cancel)
                 .await
                 .map_err(|e| match e.fields.first().map(|f| f.code.as_str()) {
-                    Some("api_gone") => ToolError::Invalid(
-                        "An API this answer uses is no longer connected: connect it again first (api_connect).".into(),
-                    ),
+                    Some("api_gone") => ToolError::Invalid(format!(
+                        "A view of this answer uses an API that is not connected under that name. {there} If the one \
+                         it needs is there, give the answer again with its name, then make the app; otherwise \
+                         connect it (api_connect)."
+                    )),
                     _ if e.kind == ErrorKind::Conflict => ToolError::Invalid(e.message),
                     _ => e.into(),
                 })?;

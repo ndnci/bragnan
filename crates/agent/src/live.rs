@@ -791,6 +791,30 @@ pub async fn first_reading(
     Ok(wrong)
 }
 
+/// An answer whose views name the connections as they are named, when what they wrote is close enough; and
+/// those that name none, whether they read or send. Without any connection there is nothing to say.
+pub async fn names_put_right(
+    db: &Db,
+    scope: Scope,
+    answer: &str,
+) -> Result<(String, Vec<bragnan_views::Problem>), Error> {
+    if bragnan_views::page::apis(answer).is_empty() {
+        return Ok((answer.to_owned(), Vec::new()));
+    }
+    let mut tx = db.scoped(scope).await?;
+    let all = store::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    let answer = bragnan_views::page::with_apis(answer, &|api| {
+        store::meant(&all, api).map_or_else(|| api.to_owned(), |c| c.slug.clone())
+    });
+    if all.is_empty() {
+        return Ok((answer, Vec::new()));
+    }
+    let known: Vec<&str> = all.iter().map(|c| c.slug.as_str()).collect();
+    let wrong = bragnan_views::page::misnamed(&answer, &known);
+    Ok((answer, wrong))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

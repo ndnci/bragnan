@@ -164,6 +164,24 @@ const JOB_ENV: [&str; 4] = [
     "RUST_LOG",
 ];
 
+/// How long a job waits for the container of the one before to be gone: ten seconds, then it is refused.
+const NAME_TRIES: u32 = 20;
+const NAME_WAIT: Duration = Duration::from_millis(500);
+
+/// The last job writes how it ended just before its container goes: its name is free a moment later. Waited for
+/// before the next job is written down, which would look interrupted without a container of that name.
+async fn name_is_free(install: &Install) -> Result<(), StartError> {
+    let filter = format!("name=^{}$", container_name(install));
+    for _ in 0..NAME_TRIES {
+        let there = docker(&["ps", "-aq", "--filter", &filter]).await;
+        if there.map_err(StartError::Failed)?.is_empty() {
+            return Ok(());
+        }
+        tokio::time::sleep(NAME_WAIT).await;
+    }
+    Err(StartError::Busy)
+}
+
 /// Starts a job, unless one runs. The container's name is the lock: the engine refuses a second
 /// container with the same name.
 pub async fn start(install: &Install, order: Order) -> Result<Job, StartError> {
@@ -171,6 +189,7 @@ pub async fn start(install: &Install, order: Order) -> Result<Job, StartError> {
         return Err(StartError::Busy);
     }
     let me = own_container().await.map_err(StartError::Failed)?;
+    name_is_free(install).await?;
     let previous = tokio::fs::read(state_file(install)).await.ok();
     let job = Job {
         id: Uuid::now_v7(),

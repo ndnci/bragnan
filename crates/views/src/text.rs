@@ -887,7 +887,7 @@ pub fn plain(markdown: &str, words: &Words, locale: &str, shows: Shows) -> Plain
 }
 
 /// A view of an answer that cannot be drawn.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Problem {
     /// Its place in the text.
     pub range: Range<usize>,
@@ -913,7 +913,8 @@ pub fn problems(markdown: &str) -> Vec<Problem> {
 }
 
 /// An answer with its views that are `wrong` replaced by those of `again`, one for one. A new one that
-/// cannot be drawn either changes nothing.
+/// cannot be drawn either changes nothing, nor does one that no longer reads what it was made to read: it
+/// would show a table of nothing in place of a live one.
 pub fn mend(markdown: &str, wrong: &[Problem], again: &str) -> String {
     let (new, _) = find(again);
     if new.len() != wrong.len() {
@@ -922,7 +923,8 @@ pub fn mend(markdown: &str, wrong: &[Problem], again: &str) -> String {
     let mut out = markdown.to_owned();
     // From the end: the places of those before stay right.
     for (old, new) in wrong.iter().zip(&new).rev() {
-        if contract::read(&new.name, &new.body).is_ok() {
+        let same_source = !live::meant_live(&markdown[old.range.clone()]) || live::meant_live(&new.body);
+        if same_source && contract::read(&new.name, &new.body).is_ok() {
             let mut block = again[new.range.clone()].to_owned();
             if markdown[old.range.clone()].ends_with('\n') && !block.ends_with('\n') {
                 block.push('\n');
