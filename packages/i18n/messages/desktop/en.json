@@ -35,13 +35,17 @@
     "shortcutMissing": "Your system does not let programs have a shortcut. Its own settings can give one to Bragnan.",
     "version": "Version {version}",
     "newer": "Version {version} of this app is out.",
-    "update": "See how to update"
+    "updateNow": "Update now",
+    "updateHelp": "The app takes it from the releases of the project, checks that the project signed it, then starts again. Your system may ask for your password.",
+    "updating": "Updating. The app starts again by itself.",
+    "update": "Download it myself"
   },
   "tray": {
     "open": "Open Bragnan",
     "talk": "Talk to Bragnan",
     "unread": "Unread notifications: {count}",
     "settings": "Connections and options…",
+    "update": "Update to version {version}…",
     "quit": "Quit Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "This code is for another kind of device. In My Bragnan, Devices, choose “Computer”.",
     "browser": "Your browser could not be opened. Open this address yourself:",
     "signed_out": "This Bragnan closed the session of this computer. Connect it again.",
-    "unknown": "Something went wrong. Try again."
+    "unknown": "Something went wrong. Try again.",
+    "update": "The update could not be installed. Nothing changed. You can download it yourself.",
+    "update_unreachable": "The releases of the project do not answer. Check your connection, then try again.",
+    "update_not_yet": "This version is still being published. Try again in an hour.",
+    "update_not_ours": "This file is not signed by the project. It was not installed.",
+    "update_declined": "Nothing was installed: your system did not get your agreement."
   }
 }

@@ -49,6 +49,8 @@ tauri-plugin-deep-link = "2.6.3"
 tauri-plugin-global-shortcut = "2.4.1"
 tauri-plugin-opener = "2.7.3"
 tauri-plugin-single-instance = { version = "2.5.5", features = ["deep-link"] }
+# Its window for the password of the system is never used (src/update.rs), nor what reads compressed files.
+tauri-plugin-updater = { version = "2.14.1", default-features = false }
 tauri-plugin-window-state = "2.5.1"
 time = { version = "0.3", features = ["formatting", "parsing"] }
 tokio = { version = "1", features = ["time"] }
@@ -56,3 +58,4 @@ tokio = { version = "1", features = ["time"] }
 [target.'cfg(target_os = "linux")'.dependencies]
 ashpd = { version = "0.14.3", default-features = false, features = ["tokio", "global_shortcuts"] }
 futures-util = "0.3"
+tempfile = "3"

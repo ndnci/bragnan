@@ -15,6 +15,7 @@
     "allow-open",
     "allow-forget",
     "allow-set-option",
-    "allow-update"
+    "allow-update",
+    "allow-update-now"
   ]
 }

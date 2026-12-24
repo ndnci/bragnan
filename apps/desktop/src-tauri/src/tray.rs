@@ -20,7 +20,7 @@ pub fn build(app: &AppHandle) -> Result<()> {
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id().as_ref() {
             "talk" => shortcut::talk(app),
-            "settings" => drop(window::home(app)),
+            "settings" | "update" => drop(window::home(app)),
             "quit" => app.exit(0),
             id => {
                 if let Some(id) = id.strip_prefix(OPEN) {
@@ -73,6 +73,9 @@ fn menu(app: &AppHandle) -> Result<Menu<Wry>> {
             .enabled(false)
             .build(app)?;
         menu = menu.text("talk", text("tray.talk")).item(&count).separator();
+    }
+    if let Some(version) = held(&desk.newer).as_deref() {
+        menu = menu.text("update", filled("tray.update", "version", version));
     }
     Ok(menu
         .text("settings", text("tray.settings"))
