@@ -197,7 +197,9 @@ export function WakeSetup({
                     <span
                       key={i}
                       className={`grid h-7 w-7 place-items-center rounded-full border border-solid ${
-                        i < setup.count ? "border-accent bg-accent text-white" : "border-line text-transparent"
+                        i < setup.count
+                          ? "border-accent bg-accent text-white"
+                          : "border-line text-transparent"
                       }`}
                     >
                       <IconCheck size={15} stroke={2.4} aria-hidden="true" />
@@ -240,11 +242,7 @@ export function WakeSetup({
                   ? t("setup.done", { phrase: said })
                   : tc("common.loading")}
             </Alert>
-            <Button
-              className="self-start"
-              loading={save.isPending}
-              onClick={save.isError ? keep : onClose}
-            >
+            <Button className="self-start" loading={save.isPending} onClick={save.isError ? keep : onClose}>
               {save.isError ? tc("common.retry") : tc("common.close")}
             </Button>
           </>

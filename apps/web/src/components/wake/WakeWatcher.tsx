@@ -53,7 +53,9 @@ export function WakeWatcher() {
   const busy = heard || presence === "listening" || presence === "transcribing" || presence === "speaking";
   // On a phone and in Safari, a second microphone silences the first: this one is given back.
   const [shares] = useState(
-    () => typeof navigator !== "undefined" && canMeterRecognition(navigator as Parameters<typeof canMeterRecognition>[0]),
+    () =>
+      typeof navigator !== "undefined" &&
+      canMeterRecognition(navigator as Parameters<typeof canMeterRecognition>[0]),
   );
   const open = wanted && (shares || !busy);
 
