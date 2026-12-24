@@ -80,7 +80,9 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
               >
                 <IconDeviceDesktop size={20} className="shrink-0 text-accent" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium">{c.name ?? t("unnamed")}</span>
+                  <span className="block text-sm font-medium [overflow-wrap:anywhere]">
+                    {c.name ?? t("unnamed")}
+                  </span>
                   <span className="block text-xs text-muted">
                     {c.rights.folders.length + c.rights.programs.length === 0
                       ? t("nothingAllowed")
