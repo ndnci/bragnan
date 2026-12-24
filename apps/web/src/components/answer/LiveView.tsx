@@ -9,7 +9,7 @@ import {
   type Followed,
 } from "@bragnan/client/live";
 import { viewOf, type ViewName } from "@bragnan/client/views";
-import { ActionIcon, Alert, Button, Popover, Tooltip } from "@mantine/core";
+import { ActionIcon, Alert, Button, Popover, Tooltip, useDirection } from "@mantine/core";
 import { useIntersection } from "@mantine/hooks";
 import { IconAlertTriangle, IconPlugConnected, IconRefresh, IconSettings } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -44,6 +44,8 @@ export function LiveView({
   const t = useTranslations("views.live");
   const { id, written } = useAnswer();
   const notify = useNotify();
+  // An answer reads in the direction of its own language; what Bragnan says in it, in that of the app.
+  const { dir } = useDirection();
   const { ref, entry } = useIntersection();
   const seen = entry?.isIntersecting ?? false;
   const { query, again, settle } = useLiveView(id, { name, body }, seen, !!id && written);
@@ -89,7 +91,7 @@ export function LiveView({
       ) : (
         <Frame title={title} actions={actions}>
           {now.state === "ask" ? (
-            <div className="flex flex-col items-start gap-3">
+            <div className="flex flex-col items-start gap-3" dir={dir}>
               <p className="m-0 text-sm [overflow-wrap:anywhere]">{t("ask", { asks: now.asks, api })}</p>
               <Button size="sm" loading={again.isPending} onClick={() => refresh(true)}>
                 {t("allow")}
@@ -98,12 +100,14 @@ export function LiveView({
           ) : problem ? (
             <Problem fix={fix}>{t(`problems.${problem}`, { api })}</Problem>
           ) : (
-            <p className="m-0 text-sm text-muted">{t("empty", { api })}</p>
+            <p className="m-0 text-sm text-muted" dir={dir}>
+              {t("empty", { api })}
+            </p>
           )}
         </Frame>
       )}
       {now.state !== "ask" && now.read_at && (
-        <div className="view-live-foot">
+        <div className="view-live-foot" dir={dir}>
           <From api={api} at={now.read_at} />
         </div>
       )}
@@ -118,8 +122,10 @@ export function LiveView({
 
 /** Why it could not be read, and what repairs it. */
 function Problem({ fix, children }: { fix: ReactNode; children: ReactNode }) {
+  const { dir } = useDirection();
   return (
     <Alert
+      dir={dir}
       color="yellow"
       variant="light"
       role="status"
