@@ -19,18 +19,6 @@ its Conventional Commits.
 - **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
-### Moving from another assistant
-- **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
-- **Choose what comes**: untick a card, and import it later from the same archive if you change your mind.
-- **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,
-  the steps of each answer and the files. Read and search them all under **My Bragnan → Import**.
-- **Automations, tasks and projects come too.** Automations arrive paused, so that nothing runs twice.
-- **Watch the steps**, close the window, come back to it: the import goes on by itself, and goes on from where it was if the server stops.
-- **Nothing is lost without you knowing.** Everything is counted at the end and compared with the archive, and the archive itself is
-  kept, encrypted, until you delete it.
-- **On your phone too**: open the archive in the phone app, choose what comes and follow the steps.
-- **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
-- **Undo an import** with one button: what it brought goes away, what you did since stays.
 
 ### Backups
 - **Your own backups**, under **My Bragnan → Backups**: everything you have at one moment, to go back to it without touching what the
@@ -121,6 +109,7 @@ its Conventional Commits.
   kept, encrypted, until you delete it.
 - **On your phone too**: open the archive in the phone app, choose what comes and follow the steps.
 - **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
+- **Undo an import** with one button: what it brought goes away, what you did since stays.
 
 ### Font
 - **Inter comes with Bragnan**, on the web, in the browser extension, on the phone and on paper: the app looks the same on every
