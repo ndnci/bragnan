@@ -55,7 +55,11 @@ export function PermissionReview({
         {update && update.versions.some((v) => v.changelog) && (
           <section className="flex flex-col gap-2" aria-label={t("review.changes")}>
             <h3 className="m-0 text-sm font-semibold">{t("review.changes")}</h3>
-            <div className="flex max-h-64 flex-col gap-3 overflow-y-auto" tabIndex={0}>
+            {/* A frame, so that notes cut by its edge are seen to go on below. */}
+            <div
+              className="flex max-h-[min(16rem,32dvh)] flex-col gap-3 overflow-y-auto rounded-lg border border-line p-3"
+              tabIndex={0}
+            >
               {update.versions
                 .filter((v) => v.changelog)
                 .map((v) => (
