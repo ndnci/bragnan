@@ -205,6 +205,37 @@ pub fn of_listed(m: &Value) -> Vec<ModelUse> {
     uses
 }
 
+/// Whether a listed model sees pictures. `None` when the list does not say: it is tried then, and a
+/// refusal tells it.
+pub fn sees_listed(m: &Value) -> Option<bool> {
+    // Read by it: OpenRouter, Hugging Face, xAI.
+    let reads = ["/architecture/input_modalities", "/input_modalities"]
+        .iter()
+        .find_map(|p| m.pointer(p)?.as_array())
+        .filter(|list| !list.is_empty())
+        .map(|list| list.iter().any(|w| w.as_str() == Some("image")));
+    // Anthropic, Mistral, Venice.
+    let able = || {
+        [
+            "/capabilities/image_input/supported",
+            "/capabilities/vision",
+            "/model_spec/capabilities/supportsVision",
+        ]
+        .iter()
+        .find_map(|p| m.pointer(p)?.as_bool())
+    };
+    // Labels name what a model does, and may leave something out: Vercel, DeepInfra.
+    let labelled = || {
+        ["/tags", "/metadata/tags"]
+            .iter()
+            .filter_map(|p| m.pointer(p)?.as_array())
+            .flatten()
+            .any(|w| w.as_str() == Some("vision"))
+            .then_some(true)
+    };
+    reads.or_else(able).or_else(labelled)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -231,6 +262,28 @@ mod tests {
         ] {
             assert_eq!(by_name(id), vec![want], "{id}");
         }
+    }
+
+    #[test]
+    fn a_list_says_which_models_see_pictures() {
+        let sees = |v: Value| sees_listed(&v);
+        let reads = |m: &[&str]| json!({"id": "a", "architecture": {"input_modalities": m}});
+        assert_eq!(sees(reads(&["text", "image"])), Some(true));
+        assert_eq!(sees(reads(&["text"])), Some(false));
+        assert_eq!(sees(json!({"input_modalities": ["text", "image"]})), Some(true));
+        assert_eq!(sees(json!({"capabilities": {"vision": false}})), Some(false));
+        assert_eq!(
+            sees(json!({"capabilities": {"image_input": {"supported": true}}})),
+            Some(true)
+        );
+        assert_eq!(
+            sees(json!({"model_spec": {"capabilities": {"supportsVision": true}}})),
+            Some(true)
+        );
+        assert_eq!(sees(json!({"tags": ["vision", "tool-use"]})), Some(true));
+        // A list that does not say it is not a no.
+        assert_eq!(sees(json!({"tags": ["tool-use"]})), None);
+        assert_eq!(sees(json!({"id": "gpt-5.5"})), None);
     }
 
     #[test]

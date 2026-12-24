@@ -1918,7 +1918,8 @@
       "researchOff": "Disattiva la ricerca approfondita",
       "over": "Questa richiesta è terminata.",
       "researchNotAllowed": "Il tuo ruolo non include la ricerca approfondita."
-    }
+    },
+    "readsPictures": "Passaggio a {model}, che legge le immagini"
   },
   "blocks": {
     "kinds": {
@@ -9401,6 +9402,36 @@
         "all": "Qualsiasi modello",
         "list": "{count, plural, one {# modello} other {# modelli}}"
       }
+    },
+    "readsPictures": "Legge le immagini.",
+    "textOnly": "Legge solo il testo, non le immagini."
+  },
+  "modelTrouble": {
+    "title": "L’errore originale",
+    "original": "Vedi l’errore originale",
+    "hideOriginal": "Nascondi l’errore originale",
+    "failed": {
+      "auth_failed": "Il fornitore di questo modello ha rifiutato la chiave. Verificala nelle impostazioni dei modelli o scegli un altro modello.",
+      "rate_limited": "Il fornitore di questo modello riceve troppe richieste. Riprova tra un minuto o scegli un altro modello.",
+      "quota_exceeded": "Non c’è più credito presso il fornitore di questo modello. Ricaricalo sul suo sito o scegli un altro modello.",
+      "bad_request": "Il fornitore di questo modello ha rifiutato la richiesta. Riprova o scegli un altro modello.",
+      "model_not_found": "Il fornitore non offre più questo modello, o non con questa chiave. Scegli un altro modello.",
+      "unavailable": "Il fornitore di questo modello ha un problema in questo momento. Riprova tra qualche minuto o scegli un altro modello.",
+      "network_error": "Il server non è riuscito a raggiungere il fornitore di questo modello. Riprova tra un momento o scegli un altro modello.",
+      "destination_blocked": "Questo server non può collegarsi all’indirizzo di questo modello. Un amministratore può consentirlo.",
+      "protocol_error": "Il fornitore di questo modello ha inviato una risposta incomprensibile. Riprova o scegli un altro modello.",
+      "capability_unsupported": "Questo modello non sa fare ciò che serve alla richiesta. Scegli un altro modello.",
+      "model_without_tools": "Questo modello non sa usare gli strumenti, e la richiesta ne ha bisogno. Scegli un altro modello.",
+      "model_without_pictures": "Questo modello non legge le immagini. Scegline uno che le legge."
+    },
+    "pictures": {
+      "blind": "{model} non legge le immagini",
+      "refused": "Non è stato possibile leggere le immagini",
+      "about": "Questa risposta è stata scritta senza le tue immagini.",
+      "again": "Hai un modello che le legge: fagli la stessa domanda.",
+      "choose": "Scegli un modello che legge le immagini, poi chiedi di nuovo.",
+      "settings": "Scegli un modello che legge le immagini nelle impostazioni dei modelli, poi chiedi di nuovo.",
+      "with": "Chiedi a {model}"
     }
   },
   "tools": {

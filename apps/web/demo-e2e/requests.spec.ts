@@ -280,7 +280,12 @@ test("a model that does not answer: the wait, another one, then what can be done
       { status: "failed", error: { code: "provider_unavailable", message: "It is overloaded." } },
     ],
   ]);
-  await expect(says(page)).toContainText("It is overloaded.");
+  await expect(says(page)).toContainText("The provider of this model has a problem at the moment.");
+  await expect(says(page)).not.toContainText("It is overloaded.");
+  await says(page).getByRole("button", { name: "See the original error" }).click();
+  await expect(page.getByRole("dialog", { name: "The original error" })).toContainText("It is overloaded.");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await says(page).getByRole("button", { name: "Choose another model" }).click();
   await expect(page.getByRole("dialog", { name: "Choose a model" })).toBeVisible();
   await page.keyboard.press("Escape");

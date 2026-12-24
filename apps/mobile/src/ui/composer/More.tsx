@@ -212,6 +212,7 @@ function Models({ message, onChange, onDone }: { message: Message; onChange: Cha
                   <View style={styles.fill}>
                     <Text style={[styles.name, { color: on ? theme.accent : theme.text }]}>{m.model}</Text>
                     {modelKey(m) === current && <Note>{t("currentInfo")}</Note>}
+                    {m.sees != null && <Note>{t(m.sees ? "readsPictures" : "textOnly")}</Note>}
                   </View>
                   {on && <Icon name="check" size={20} color={theme.accent} />}
                 </Pressable>

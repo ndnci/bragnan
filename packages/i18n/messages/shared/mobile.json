@@ -505,7 +505,38 @@
         "notHere": "Not used in this space, whose setting does not allow it. It still applies elsewhere.",
         "refused": "This model can no longer be chosen: your next message removes it. × goes back to your settings now.",
         "label": "Chosen model: {model} ({about}). Change it"
-      }
+      },
+      "readsPictures": "Reads pictures.",
+      "textOnly": "Reads text only, no pictures."
+    },
+    "modelTrouble": {
+      "title": "The original error",
+      "original": "See the original error",
+      "hideOriginal": "Hide the original error",
+      "failed": {
+        "auth_failed": "The provider of this model refused its key. Check the key in the model settings, or choose another model.",
+        "rate_limited": "The provider of this model is receiving too many requests. Try again in a minute, or choose another model.",
+        "quota_exceeded": "There is no credit left at the provider of this model. Add some on its site, or choose another model.",
+        "bad_request": "The provider of this model refused the request. Try again, or choose another model.",
+        "model_not_found": "Its provider does not offer this model any more, or not with this key. Choose another model.",
+        "unavailable": "The provider of this model has a problem at the moment. Try again in a few minutes, or choose another model.",
+        "network_error": "The server could not reach the provider of this model. Try again in a moment, or choose another model.",
+        "destination_blocked": "This server is not allowed to connect to the address of this model. An administrator can allow it.",
+        "protocol_error": "The provider of this model sent an answer that could not be understood. Try again, or choose another model.",
+        "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
+        "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
+        "model_without_pictures": "This model does not read pictures. Choose one that does."
+      },
+      "pictures": {
+        "blind": "{model} does not read pictures",
+        "refused": "The pictures could not be read",
+        "about": "This answer was written without your pictures.",
+        "again": "You have a model that reads them: ask it the same thing.",
+        "choose": "Choose a model that reads pictures, then ask again.",
+        "settings": "Choose a model that reads pictures in your model settings, then ask again.",
+        "with": "Ask {model}"
+      },
+      "choose": "Choose another model"
     },
     "voice": {
       "conversation": "Keep the conversation going",
@@ -517,6 +548,7 @@
       "providerMissing": "Not available: none of your model providers offers speech. Add one in Models."
     },
     "imports": {
+      "tab": "Import",
       "title": "Import from another assistant",
       "intro": "Bring your instructions, memory, conversations, automations, tasks, skills, files and keys from another assistant. You see everything before anything is imported.",
       "sources": "Upload a zip or tar.gz of its folder, or the file it exports, as it comes: Bragnan sees by itself which assistant it is from. The archive you import is kept, encrypted, until you delete it: nothing can be lost on the way.",
@@ -1466,7 +1498,38 @@
         "notHere": "Pas utilisé dans cet espace, dont le réglage ne le permet pas. Il s’applique toujours ailleurs.",
         "refused": "Ce modèle ne peut plus être choisi : votre prochain message le retire. × revient tout de suite à vos réglages.",
         "label": "Modèle choisi : {model} ({about}). Le changer"
-      }
+      },
+      "readsPictures": "Lit les images.",
+      "textOnly": "Lit seulement le texte, pas les images."
+    },
+    "modelTrouble": {
+      "title": "L’erreur d’origine",
+      "original": "Voir l’erreur d’origine",
+      "hideOriginal": "Masquer l’erreur d’origine",
+      "failed": {
+        "auth_failed": "Le fournisseur de ce modèle a refusé la clé. Vérifiez-la dans les réglages des modèles, ou choisissez un autre modèle.",
+        "rate_limited": "Le fournisseur de ce modèle reçoit trop de demandes. Réessayez dans une minute, ou choisissez un autre modèle.",
+        "quota_exceeded": "Il n’y a plus de crédit chez le fournisseur de ce modèle. Ajoutez-en sur son site, ou choisissez un autre modèle.",
+        "bad_request": "Le fournisseur de ce modèle a refusé la demande. Réessayez, ou choisissez un autre modèle.",
+        "model_not_found": "Le fournisseur ne propose plus ce modèle, ou pas avec cette clé. Choisissez un autre modèle.",
+        "unavailable": "Le fournisseur de ce modèle a un problème en ce moment. Réessayez dans quelques minutes, ou choisissez un autre modèle.",
+        "network_error": "Le serveur n’a pas pu joindre le fournisseur de ce modèle. Réessayez dans un instant, ou choisissez un autre modèle.",
+        "destination_blocked": "Ce serveur n’a pas le droit de se connecter à l’adresse de ce modèle. Un administrateur peut l’autoriser.",
+        "protocol_error": "Le fournisseur de ce modèle a envoyé une réponse incompréhensible. Réessayez, ou choisissez un autre modèle.",
+        "capability_unsupported": "Ce modèle ne sait pas faire ce que la demande exige. Choisissez un autre modèle.",
+        "model_without_tools": "Ce modèle ne sait pas utiliser d’outils, et la demande en a besoin. Choisissez un autre modèle.",
+        "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit."
+      },
+      "pictures": {
+        "blind": "{model} ne lit pas les images",
+        "refused": "Les images n’ont pas pu être lues",
+        "about": "Cette réponse a été écrite sans vos images.",
+        "again": "Vous avez un modèle qui les lit : posez-lui la même question.",
+        "choose": "Choisissez un modèle qui lit les images, puis redemandez.",
+        "settings": "Choisissez un modèle qui lit les images dans les réglages des modèles, puis redemandez.",
+        "with": "Demander à {model}"
+      },
+      "choose": "Choisir un autre modèle"
     },
     "voice": {
       "conversation": "Poursuivre la conversation",
@@ -1478,6 +1541,7 @@
       "providerMissing": "Indisponible : aucun de vos fournisseurs de modèles ne gère la voix. Ajoutez-en un dans Modèles."
     },
     "imports": {
+      "tab": "Importer",
       "title": "Importer depuis un autre assistant",
       "intro": "Importez vos instructions, mémoire, conversations, automatisations, tâches, skills, fichiers et clés depuis un autre assistant. Vous voyez tout avant que quoi que ce soit ne soit importé.",
       "sources": "Envoyez un zip ou tar.gz de son dossier, ou le fichier qu’il exporte, tel quel : Bragnan reconnaît tout seul de quel assistant il s’agit. L’archive que vous importez est conservée, chiffrée, jusqu’à ce que vous la supprimiez : rien ne peut être perdu en cours de route.",
@@ -2427,7 +2491,38 @@
         "notHere": "No se usa en este espacio, cuyo ajuste no lo permite. Sigue valiendo en otros lugares.",
         "refused": "Este modelo ya no se puede elegir: tu próximo mensaje lo quita. × vuelve ahora a tus ajustes.",
         "label": "Modelo elegido: {model} ({about}). Cambiarlo"
-      }
+      },
+      "readsPictures": "Lee imágenes.",
+      "textOnly": "Solo lee texto, no imágenes."
+    },
+    "modelTrouble": {
+      "title": "El error original",
+      "original": "Ver el error original",
+      "hideOriginal": "Ocultar el error original",
+      "failed": {
+        "auth_failed": "El proveedor de este modelo rechazó la clave. Compruébala en los ajustes de modelos o elige otro modelo.",
+        "rate_limited": "El proveedor de este modelo recibe demasiadas solicitudes. Vuelve a intentarlo en un minuto o elige otro modelo.",
+        "quota_exceeded": "No queda saldo en el proveedor de este modelo. Añade saldo en su sitio o elige otro modelo.",
+        "bad_request": "El proveedor de este modelo rechazó la solicitud. Vuelve a intentarlo o elige otro modelo.",
+        "model_not_found": "El proveedor ya no ofrece este modelo, o no con esta clave. Elige otro modelo.",
+        "unavailable": "El proveedor de este modelo tiene un problema en este momento. Vuelve a intentarlo en unos minutos o elige otro modelo.",
+        "network_error": "El servidor no pudo conectar con el proveedor de este modelo. Vuelve a intentarlo en un momento o elige otro modelo.",
+        "destination_blocked": "Este servidor no tiene permiso para conectarse a la dirección de este modelo. Un administrador puede permitirlo.",
+        "protocol_error": "El proveedor de este modelo envió una respuesta que no se pudo entender. Vuelve a intentarlo o elige otro modelo.",
+        "capability_unsupported": "Este modelo no puede hacer lo que necesita la solicitud. Elige otro modelo.",
+        "model_without_tools": "Este modelo no puede usar herramientas, y la solicitud las necesita. Elige otro modelo.",
+        "model_without_pictures": "Este modelo no lee imágenes. Elige uno que las lea."
+      },
+      "pictures": {
+        "blind": "{model} no lee imágenes",
+        "refused": "No se pudieron leer las imágenes",
+        "about": "Esta respuesta se escribió sin tus imágenes.",
+        "again": "Tienes un modelo que las lee: hazle la misma pregunta.",
+        "choose": "Elige un modelo que lea imágenes y vuelve a preguntar.",
+        "settings": "Elige un modelo que lea imágenes en los ajustes de modelos y vuelve a preguntar.",
+        "with": "Preguntar a {model}"
+      },
+      "choose": "Elegir otro modelo"
     },
     "voice": {
       "conversation": "Seguir la conversación",
@@ -2439,6 +2534,7 @@
       "providerMissing": "No disponible: ninguno de tus proveedores de modelos ofrece voz. Añade uno en Modelos."
     },
     "imports": {
+      "tab": "Importar",
       "title": "Importar desde otro asistente",
       "intro": "Trae tus instrucciones, memoria, conversaciones, automatizaciones, tareas, skills, archivos y claves de otro asistente. Ves todo antes de que se importe cualquier cosa.",
       "sources": "Sube un zip o tar.gz de su carpeta, o el archivo que exporta, tal como viene: Bragnan ve por sí mismo de qué asistente es. El archivo comprimido que importas se conserva, cifrado, hasta que lo elimines: nada se puede perder en el camino.",
@@ -3388,7 +3484,38 @@
         "notHere": "Non usato in questo spazio, la cui impostazione non lo consente. Vale ancora altrove.",
         "refused": "Questo modello non può più essere scelto: il tuo prossimo messaggio lo rimuove. × torna subito alle tue impostazioni.",
         "label": "Modello scelto: {model} ({about}). Cambialo"
-      }
+      },
+      "readsPictures": "Legge le immagini.",
+      "textOnly": "Legge solo il testo, non le immagini."
+    },
+    "modelTrouble": {
+      "title": "L’errore originale",
+      "original": "Vedi l’errore originale",
+      "hideOriginal": "Nascondi l’errore originale",
+      "failed": {
+        "auth_failed": "Il fornitore di questo modello ha rifiutato la chiave. Verificala nelle impostazioni dei modelli o scegli un altro modello.",
+        "rate_limited": "Il fornitore di questo modello riceve troppe richieste. Riprova tra un minuto o scegli un altro modello.",
+        "quota_exceeded": "Non c’è più credito presso il fornitore di questo modello. Ricaricalo sul suo sito o scegli un altro modello.",
+        "bad_request": "Il fornitore di questo modello ha rifiutato la richiesta. Riprova o scegli un altro modello.",
+        "model_not_found": "Il fornitore non offre più questo modello, o non con questa chiave. Scegli un altro modello.",
+        "unavailable": "Il fornitore di questo modello ha un problema in questo momento. Riprova tra qualche minuto o scegli un altro modello.",
+        "network_error": "Il server non è riuscito a raggiungere il fornitore di questo modello. Riprova tra un momento o scegli un altro modello.",
+        "destination_blocked": "Questo server non può collegarsi all’indirizzo di questo modello. Un amministratore può consentirlo.",
+        "protocol_error": "Il fornitore di questo modello ha inviato una risposta incomprensibile. Riprova o scegli un altro modello.",
+        "capability_unsupported": "Questo modello non sa fare ciò che serve alla richiesta. Scegli un altro modello.",
+        "model_without_tools": "Questo modello non sa usare gli strumenti, e la richiesta ne ha bisogno. Scegli un altro modello.",
+        "model_without_pictures": "Questo modello non legge le immagini. Scegline uno che le legge."
+      },
+      "pictures": {
+        "blind": "{model} non legge le immagini",
+        "refused": "Non è stato possibile leggere le immagini",
+        "about": "Questa risposta è stata scritta senza le tue immagini.",
+        "again": "Hai un modello che le legge: fagli la stessa domanda.",
+        "choose": "Scegli un modello che legge le immagini, poi chiedi di nuovo.",
+        "settings": "Scegli un modello che legge le immagini nelle impostazioni dei modelli, poi chiedi di nuovo.",
+        "with": "Chiedi a {model}"
+      },
+      "choose": "Scegli un altro modello"
     },
     "voice": {
       "conversation": "Continua la conversazione",
@@ -3400,6 +3527,7 @@
       "providerMissing": "Non disponibile: nessuno dei tuoi fornitori di modelli gestisce la voce. Aggiungine uno in Modelli."
     },
     "imports": {
+      "tab": "Importa",
       "title": "Importa da un altro assistente",
       "intro": "Importa le tue istruzioni, memoria, conversazioni, automazioni, attività, competenze, file e chiavi da un altro assistente. Vedi tutto prima che venga importato qualsiasi elemento.",
       "sources": "Carica un file zip o tar.gz della sua cartella, o il file che esporta, così com'è: Bragnan riconosce automaticamente da quale assistente proviene. L'archivio importato viene conservato crittografato fino alla sua eliminazione: nulla può andare perso durante il processo.",
@@ -4349,7 +4477,38 @@
         "notHere": "In diesem Bereich nicht verwendet, dessen Einstellung es nicht erlaubt. Anderswo gilt es weiter.",
         "refused": "Dieses Modell kann nicht mehr gewählt werden: deine nächste Nachricht entfernt es. × kehrt sofort zu deinen Einstellungen zurück.",
         "label": "Gewähltes Modell: {model} ({about}). Ändern"
-      }
+      },
+      "readsPictures": "Liest Bilder.",
+      "textOnly": "Liest nur Text, keine Bilder."
+    },
+    "modelTrouble": {
+      "title": "Der ursprüngliche Fehler",
+      "original": "Ursprünglichen Fehler anzeigen",
+      "hideOriginal": "Ursprünglichen Fehler ausblenden",
+      "failed": {
+        "auth_failed": "Der Anbieter dieses Modells hat den Schlüssel abgelehnt. Prüfe ihn in den Modelleinstellungen oder wähle ein anderes Modell.",
+        "rate_limited": "Der Anbieter dieses Modells bekommt gerade zu viele Anfragen. Versuche es in einer Minute erneut oder wähle ein anderes Modell.",
+        "quota_exceeded": "Beim Anbieter dieses Modells ist kein Guthaben mehr. Lade es auf seiner Website auf oder wähle ein anderes Modell.",
+        "bad_request": "Der Anbieter dieses Modells hat die Anfrage abgelehnt. Versuche es erneut oder wähle ein anderes Modell.",
+        "model_not_found": "Der Anbieter bietet dieses Modell nicht mehr an oder nicht mit diesem Schlüssel. Wähle ein anderes Modell.",
+        "unavailable": "Der Anbieter dieses Modells hat gerade ein Problem. Versuche es in ein paar Minuten erneut oder wähle ein anderes Modell.",
+        "network_error": "Der Server konnte den Anbieter dieses Modells nicht erreichen. Versuche es gleich noch einmal oder wähle ein anderes Modell.",
+        "destination_blocked": "Dieser Server darf sich nicht mit der Adresse dieses Modells verbinden. Ein Administrator kann es erlauben.",
+        "protocol_error": "Der Anbieter dieses Modells hat eine unverständliche Antwort geschickt. Versuche es erneut oder wähle ein anderes Modell.",
+        "capability_unsupported": "Dieses Modell kann nicht, was die Anfrage braucht. Wähle ein anderes Modell.",
+        "model_without_tools": "Dieses Modell kann keine Werkzeuge benutzen, und die Anfrage braucht welche. Wähle ein anderes Modell.",
+        "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest."
+      },
+      "pictures": {
+        "blind": "{model} liest keine Bilder",
+        "refused": "Die Bilder konnten nicht gelesen werden",
+        "about": "Diese Antwort wurde ohne deine Bilder geschrieben.",
+        "again": "Du hast ein Modell, das sie liest: Stell ihm dieselbe Frage.",
+        "choose": "Wähle ein Modell, das Bilder liest, und frage dann erneut.",
+        "settings": "Wähle in den Modelleinstellungen ein Modell, das Bilder liest, und frage dann erneut.",
+        "with": "{model} fragen"
+      },
+      "choose": "Anderes Modell wählen"
     },
     "voice": {
       "conversation": "Gespräch fortsetzen",
@@ -4361,6 +4520,7 @@
       "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu."
     },
     "imports": {
+      "tab": "Importieren",
       "title": "Aus einem anderen Assistenten importieren",
       "intro": "Bringe deine Anweisungen, Gedächtnis, Gespräche, Automatisierungen, Aufgaben, Skills, Dateien und Schlüssel von einem anderen Assistenten mit. Du siehst alles, bevor etwas importiert wird.",
       "sources": "Lade eine Zip- oder Tar.gz-Datei seines Ordners oder die Datei, die er exportiert, so hoch, wie sie ist: Bragnan erkennt selbst, von welchem Assistenten sie stammt. Das importierte Archiv wird verschlüsselt aufbewahrt, bis du es löschst: nichts kann auf dem Weg verloren gehen.",
@@ -5310,7 +5470,38 @@
         "notHere": "Niet gebruikt in deze ruimte, waarvan de instelling dit niet toestaat. Het is elders nog van toepassing.",
         "refused": "Dit model kan niet meer worden gekozen: uw volgende bericht verwijdert het. × gaat nu terug naar uw instellingen.",
         "label": "Gekozen model: {model} ({about}). Wijzig het"
-      }
+      },
+      "readsPictures": "Leest afbeeldingen.",
+      "textOnly": "Leest alleen tekst, geen afbeeldingen."
+    },
+    "modelTrouble": {
+      "title": "De oorspronkelijke fout",
+      "original": "Oorspronkelijke fout bekijken",
+      "hideOriginal": "Oorspronkelijke fout verbergen",
+      "failed": {
+        "auth_failed": "De provider van dit model heeft de sleutel geweigerd. Controleer de sleutel in de modelinstellingen of kies een ander model.",
+        "rate_limited": "De provider van dit model krijgt te veel verzoeken. Probeer het over een minuut opnieuw of kies een ander model.",
+        "quota_exceeded": "Er is geen tegoed meer bij de provider van dit model. Voeg tegoed toe op de site van de provider of kies een ander model.",
+        "bad_request": "De provider van dit model heeft het verzoek geweigerd. Probeer het opnieuw of kies een ander model.",
+        "model_not_found": "De provider biedt dit model niet meer aan, of niet met deze sleutel. Kies een ander model.",
+        "unavailable": "De provider van dit model heeft op dit moment een probleem. Probeer het over een paar minuten opnieuw of kies een ander model.",
+        "network_error": "De server kon de provider van dit model niet bereiken. Probeer het zo opnieuw of kies een ander model.",
+        "destination_blocked": "Deze server mag geen verbinding maken met het adres van dit model. Een beheerder kan dat toestaan.",
+        "protocol_error": "De provider van dit model stuurde een antwoord dat niet te begrijpen was. Probeer het opnieuw of kies een ander model.",
+        "capability_unsupported": "Dit model kan niet wat het verzoek nodig heeft. Kies een ander model.",
+        "model_without_tools": "Dit model kan geen hulpmiddelen gebruiken, en het verzoek heeft die nodig. Kies een ander model.",
+        "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet."
+      },
+      "pictures": {
+        "blind": "{model} leest geen afbeeldingen",
+        "refused": "De afbeeldingen konden niet worden gelezen",
+        "about": "Dit antwoord is zonder je afbeeldingen geschreven.",
+        "again": "Je hebt een model dat ze leest: stel het dezelfde vraag.",
+        "choose": "Kies een model dat afbeeldingen leest en vraag het opnieuw.",
+        "settings": "Kies in de modelinstellingen een model dat afbeeldingen leest en vraag het opnieuw.",
+        "with": "Vraag het aan {model}"
+      },
+      "choose": "Kies een ander model"
     },
     "voice": {
       "conversation": "Het gesprek gaande houden",
@@ -5322,6 +5513,7 @@
       "providerMissing": "Niet beschikbaar: geen van uw modelproviders biedt spraak aan. Voeg er een toe in Modellen."
     },
     "imports": {
+      "tab": "Importeren",
       "title": "Importeren van een andere assistent",
       "intro": "Breng je instructies, geheugen, gesprekken, automatiseringen, taken, vaardigheden, bestanden en sleutels van een andere assistent over. Je ziet alles voordat er iets wordt geïmporteerd.",
       "sources": "Upload een zip of tar.gz van de map, of het bestand dat het exporteert, zoals het is: Bragnan ziet zelf van welke assistent het afkomstig is. Het archief dat je importeert, wordt versleuteld bewaard totdat je het verwijdert: er kan onderweg niets verloren gaan.",
@@ -6271,7 +6463,38 @@
         "notHere": "Não utilizado neste espaço, cuja configuração o não permite. Ainda se aplica noutros locais.",
         "refused": "Este modelo já não pode ser escolhido: a sua próxima mensagem remove-o. × volta para as suas definições agora.",
         "label": "Modelo escolhido: {model} ({about}). Alterar"
-      }
+      },
+      "readsPictures": "Lê imagens.",
+      "textOnly": "Lê apenas texto, não imagens."
+    },
+    "modelTrouble": {
+      "title": "O erro original",
+      "original": "Ver o erro original",
+      "hideOriginal": "Ocultar o erro original",
+      "failed": {
+        "auth_failed": "O fornecedor deste modelo recusou a chave. Verifique-a nas definições do modelo ou escolha outro modelo.",
+        "rate_limited": "O fornecedor deste modelo está a receber demasiados pedidos. Tente novamente dentro de um minuto ou escolha outro modelo.",
+        "quota_exceeded": "Já não há crédito no fornecedor deste modelo. Adicione crédito no site dele ou escolha outro modelo.",
+        "bad_request": "O fornecedor deste modelo recusou o pedido. Tente novamente ou escolha outro modelo.",
+        "model_not_found": "O fornecedor já não oferece este modelo, ou não com esta chave. Escolha outro modelo.",
+        "unavailable": "O fornecedor deste modelo está com um problema neste momento. Tente novamente dentro de alguns minutos ou escolha outro modelo.",
+        "network_error": "O servidor não conseguiu contactar o fornecedor deste modelo. Tente novamente dentro de instantes ou escolha outro modelo.",
+        "destination_blocked": "Este servidor não tem permissão para se ligar ao endereço deste modelo. Um administrador pode permiti-lo.",
+        "protocol_error": "O fornecedor deste modelo enviou uma resposta que não foi possível compreender. Tente novamente ou escolha outro modelo.",
+        "capability_unsupported": "Este modelo não consegue fazer o que o pedido exige. Escolha outro modelo.",
+        "model_without_tools": "Este modelo não consegue usar ferramentas, e o pedido precisa delas. Escolha outro modelo.",
+        "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia."
+      },
+      "pictures": {
+        "blind": "{model} não lê imagens",
+        "refused": "Não foi possível ler as imagens",
+        "about": "Esta resposta foi escrita sem as suas imagens.",
+        "again": "Tem um modelo que as lê: faça-lhe a mesma pergunta.",
+        "choose": "Escolha um modelo que leia imagens e pergunte novamente.",
+        "settings": "Escolha um modelo que leia imagens nas definições do modelo e pergunte novamente.",
+        "with": "Perguntar a {model}"
+      },
+      "choose": "Escolher outro modelo"
     },
     "voice": {
       "conversation": "Manter a conversa em andamento",
@@ -6283,6 +6506,7 @@
       "providerMissing": "Indisponível: nenhum dos seus provedores de modelo oferece fala. Adicione um em Modelos."
     },
     "imports": {
+      "tab": "Importar",
       "title": "Importar de outro assistente",
       "intro": "Traga as suas instruções, memória, conversas, automações, tarefas, competências, ficheiros e chaves de outro assistente. Vê tudo antes de qualquer coisa ser importada.",
       "sources": "Carregue um zip ou tar.gz da sua pasta, ou o ficheiro que ele exporta, como está: o Bragnan vê por si mesmo de qual assistente é. O arquivo comprimido que importa é guardado, encriptado, até o eliminar: nada se pode perder pelo caminho.",
@@ -7232,7 +7456,38 @@
         "notHere": "Används inte i detta utrymme, vars inställning inte tillåter det. Det gäller fortfarande på andra ställen.",
         "refused": "Denna modell kan inte längre väljas: ditt nästa meddelande tar bort den. × går tillbaka till dina inställningar nu.",
         "label": "Vald modell: {model} ({about}). Ändra"
-      }
+      },
+      "readsPictures": "Läser bilder.",
+      "textOnly": "Läser bara text, inte bilder."
+    },
+    "modelTrouble": {
+      "title": "Det ursprungliga felet",
+      "original": "Visa det ursprungliga felet",
+      "hideOriginal": "Dölj det ursprungliga felet",
+      "failed": {
+        "auth_failed": "Modellens leverantör vägrade nyckeln. Kontrollera den i modellinställningarna eller välj en annan modell.",
+        "rate_limited": "Modellens leverantör får för många förfrågningar. Försök igen om en minut eller välj en annan modell.",
+        "quota_exceeded": "Det finns ingen kredit kvar hos modellens leverantör. Lägg till kredit på leverantörens webbplats eller välj en annan modell.",
+        "bad_request": "Modellens leverantör avvisade förfrågan. Försök igen eller välj en annan modell.",
+        "model_not_found": "Leverantören erbjuder inte längre den här modellen, eller inte med den här nyckeln. Välj en annan modell.",
+        "unavailable": "Modellens leverantör har ett problem just nu. Försök igen om några minuter eller välj en annan modell.",
+        "network_error": "Servern kunde inte nå modellens leverantör. Försök igen om en stund eller välj en annan modell.",
+        "destination_blocked": "Den här servern får inte ansluta till modellens adress. En administratör kan tillåta det.",
+        "protocol_error": "Modellens leverantör skickade ett svar som inte gick att förstå. Försök igen eller välj en annan modell.",
+        "capability_unsupported": "Den här modellen kan inte göra det som förfrågan kräver. Välj en annan modell.",
+        "model_without_tools": "Den här modellen kan inte använda verktyg, och förfrågan behöver dem. Välj en annan modell.",
+        "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det."
+      },
+      "pictures": {
+        "blind": "{model} läser inte bilder",
+        "refused": "Bilderna kunde inte läsas",
+        "about": "Det här svaret skrevs utan dina bilder.",
+        "again": "Du har en modell som läser dem: ställ samma fråga till den.",
+        "choose": "Välj en modell som läser bilder och fråga igen.",
+        "settings": "Välj en modell som läser bilder i modellinställningarna och fråga igen.",
+        "with": "Fråga {model}"
+      },
+      "choose": "Välj en annan modell"
     },
     "voice": {
       "conversation": "Fortsätt konversationen",
@@ -7244,6 +7499,7 @@
       "providerMissing": "Inte tillgänglig: ingen av dina modellleverantörer erbjuder tal. Lägg till en i Modeller."
     },
     "imports": {
+      "tab": "Importera",
       "title": "Importera från en annan assistent",
       "intro": "Ta med dina instruktioner, minne, konversationer, automatiseringar, uppgifter, färdigheter, filer och nycklar från en annan assistent. Du ser allt innan något importeras.",
       "sources": "Ladda upp en zip eller tar.gz av dess mapp, eller filen den exporterar, precis som den är: Bragnan ser själv vilken assistent den kommer ifrån. Arkivet du importerar sparas, krypterat, tills du tar bort det: ingenting kan gå förlorat på vägen.",
@@ -8193,7 +8449,38 @@
         "notHere": "Bruges ikke i dette rum, hvis indstilling ikke tillader det. Det gælder stadig andre steder.",
         "refused": "Denne model kan ikke længere vælges: din næste besked fjerner den. × går tilbage til dine indstillinger nu.",
         "label": "Valgt model: {model} ({about}). Skift den"
-      }
+      },
+      "readsPictures": "Læser billeder.",
+      "textOnly": "Læser kun tekst, ikke billeder."
+    },
+    "modelTrouble": {
+      "title": "Den oprindelige fejl",
+      "original": "Se den oprindelige fejl",
+      "hideOriginal": "Skjul den oprindelige fejl",
+      "failed": {
+        "auth_failed": "Udbyderen af denne model afviste nøglen. Kontroller den i modelindstillingerne, eller vælg en anden model.",
+        "rate_limited": "Udbyderen af denne model får for mange anmodninger. Prøv igen om et minut, eller vælg en anden model.",
+        "quota_exceeded": "Der er ingen kredit tilbage hos udbyderen af denne model. Tilføj kredit på udbyderens websted, eller vælg en anden model.",
+        "bad_request": "Udbyderen af denne model afviste anmodningen. Prøv igen, eller vælg en anden model.",
+        "model_not_found": "Udbyderen tilbyder ikke længere denne model, eller ikke med denne nøgle. Vælg en anden model.",
+        "unavailable": "Udbyderen af denne model har et problem lige nu. Prøv igen om et par minutter, eller vælg en anden model.",
+        "network_error": "Serveren kunne ikke nå udbyderen af denne model. Prøv igen om et øjeblik, eller vælg en anden model.",
+        "destination_blocked": "Denne server må ikke oprette forbindelse til modellens adresse. En administrator kan tillade det.",
+        "protocol_error": "Udbyderen af denne model sendte et svar, der ikke kunne forstås. Prøv igen, eller vælg en anden model.",
+        "capability_unsupported": "Denne model kan ikke det, anmodningen kræver. Vælg en anden model.",
+        "model_without_tools": "Denne model kan ikke bruge værktøjer, og anmodningen har brug for dem. Vælg en anden model.",
+        "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør."
+      },
+      "pictures": {
+        "blind": "{model} læser ikke billeder",
+        "refused": "Billederne kunne ikke læses",
+        "about": "Dette svar blev skrevet uden dine billeder.",
+        "again": "Du har en model, der læser dem: stil den det samme spørgsmål.",
+        "choose": "Vælg en model, der læser billeder, og spørg igen.",
+        "settings": "Vælg en model, der læser billeder, i modelindstillingerne, og spørg igen.",
+        "with": "Spørg {model}"
+      },
+      "choose": "Vælg en anden model"
     },
     "voice": {
       "conversation": "Fortsæt samtalen",
@@ -8205,6 +8492,7 @@
       "providerMissing": "Ikke tilgængelig: ingen af dine modeludbydere tilbyder tale. Tilføj en i Modeller."
     },
     "imports": {
+      "tab": "Import",
       "title": "Importer fra en anden assistent",
       "intro": "Bring dine instruktioner, hukommelse, samtaler, automatiseringer, opgaver, færdigheder, filer og nøgler fra en anden assistent. Du ser alt, før noget importeres.",
       "sources": "Upload en zip eller tar.gz af dens mappe, eller den fil, den eksporterer, som den kommer: Bragnan ser selv, hvilken assistent den er fra. Det arkiv, du importerer, opbevares krypteret, indtil du sletter det: intet kan gå tabt undervejs.",
@@ -9154,7 +9442,38 @@
         "notHere": "Ikke brukt i dette rommet, hvis innstilling ikke tillater det. Det gjelder fortsatt andre steder.",
         "refused": "Denne modellen kan ikke lenger velges: din neste melding fjerner den. × går tilbake til innstillingene dine nå.",
         "label": "Valgt modell: {model} ({about}). Endre den"
-      }
+      },
+      "readsPictures": "Leser bilder.",
+      "textOnly": "Leser bare tekst, ikke bilder."
+    },
+    "modelTrouble": {
+      "title": "Den opprinnelige feilen",
+      "original": "Se den opprinnelige feilen",
+      "hideOriginal": "Skjul den opprinnelige feilen",
+      "failed": {
+        "auth_failed": "Leverandøren av denne modellen avviste nøkkelen. Sjekk den i modellinnstillingene, eller velg en annen modell.",
+        "rate_limited": "Leverandøren av denne modellen får for mange forespørsler. Prøv igjen om et minutt, eller velg en annen modell.",
+        "quota_exceeded": "Det er ingen kreditt igjen hos leverandøren av denne modellen. Legg til kreditt på nettstedet deres, eller velg en annen modell.",
+        "bad_request": "Leverandøren av denne modellen avviste forespørselen. Prøv igjen, eller velg en annen modell.",
+        "model_not_found": "Leverandøren tilbyr ikke lenger denne modellen, eller ikke med denne nøkkelen. Velg en annen modell.",
+        "unavailable": "Leverandøren av denne modellen har et problem akkurat nå. Prøv igjen om noen minutter, eller velg en annen modell.",
+        "network_error": "Serveren nådde ikke leverandøren av denne modellen. Prøv igjen om et øyeblikk, eller velg en annen modell.",
+        "destination_blocked": "Denne serveren har ikke lov til å koble til adressen til denne modellen. En administrator kan tillate det.",
+        "protocol_error": "Leverandøren av denne modellen sendte et svar som ikke kunne forstås. Prøv igjen, eller velg en annen modell.",
+        "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
+        "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
+        "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det."
+      },
+      "pictures": {
+        "blind": "{model} leser ikke bilder",
+        "refused": "Bildene kunne ikke leses",
+        "about": "Dette svaret ble skrevet uten bildene dine.",
+        "again": "Du har en modell som leser dem: still den det samme spørsmålet.",
+        "choose": "Velg en modell som leser bilder, og spør igjen.",
+        "settings": "Velg en modell som leser bilder, i modellinnstillingene, og spør igjen.",
+        "with": "Spør {model}"
+      },
+      "choose": "Velg en annen modell"
     },
     "voice": {
       "conversation": "Fortsett samtalen",
@@ -9166,6 +9485,7 @@
       "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller."
     },
     "imports": {
+      "tab": "Importer",
       "title": "Importer fra en annen assistent",
       "intro": "Ta med instruksjoner, minne, samtaler, automatiseringer, oppgaver, ferdigheter, filer og nøkler fra en annen assistent. Du ser alt før noe importeres.",
       "sources": "Last opp en zip eller tar.gz av mappen, eller filen den eksporterer, akkurat som den er: Bragnan ser selv hvilken assistent den kommer fra. Arkivet du importerer beholdes kryptert til du sletter det: ingenting kan gå tapt underveis.",
@@ -10115,7 +10435,38 @@
         "notHere": "Ei käytössä tässä tilassa, jonka asetus ei salli sitä. Se koskee silti muualla.",
         "refused": "Tätä mallia ei voi enää valita: seuraava viestisi poistaa sen. × palaa takaisin asetuksiisi nyt.",
         "label": "Valittu malli: {model} ({about}). Vaihda"
-      }
+      },
+      "readsPictures": "Lukee kuvia.",
+      "textOnly": "Lukee vain tekstiä, ei kuvia."
+    },
+    "modelTrouble": {
+      "title": "Alkuperäinen virhe",
+      "original": "Näytä alkuperäinen virhe",
+      "hideOriginal": "Piilota alkuperäinen virhe",
+      "failed": {
+        "auth_failed": "Mallin tarjoaja hylkäsi avaimen. Tarkista se malliasetuksista tai valitse toinen malli.",
+        "rate_limited": "Mallin tarjoaja saa liikaa pyyntöjä. Yritä uudelleen minuutin kuluttua tai valitse toinen malli.",
+        "quota_exceeded": "Mallin tarjoajalla ei ole enää saldoa jäljellä. Lisää saldoa tarjoajan sivustolla tai valitse toinen malli.",
+        "bad_request": "Mallin tarjoaja hylkäsi pyynnön. Yritä uudelleen tai valitse toinen malli.",
+        "model_not_found": "Tarjoajalla ei ole enää tätä mallia, tai sitä ei saa tällä avaimella. Valitse toinen malli.",
+        "unavailable": "Mallin tarjoajalla on juuri nyt ongelma. Yritä uudelleen muutaman minuutin kuluttua tai valitse toinen malli.",
+        "network_error": "Palvelin ei saanut yhteyttä mallin tarjoajaan. Yritä uudelleen hetken kuluttua tai valitse toinen malli.",
+        "destination_blocked": "Tämä palvelin ei saa muodostaa yhteyttä mallin osoitteeseen. Ylläpitäjä voi sallia sen.",
+        "protocol_error": "Mallin tarjoaja lähetti vastauksen, jota ei voitu ymmärtää. Yritä uudelleen tai valitse toinen malli.",
+        "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
+        "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
+        "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee."
+      },
+      "pictures": {
+        "blind": "{model} ei lue kuvia",
+        "refused": "Kuvia ei voitu lukea",
+        "about": "Tämä vastaus kirjoitettiin ilman kuviasi.",
+        "again": "Sinulla on malli, joka lukee ne: kysy siltä samaa.",
+        "choose": "Valitse malli, joka lukee kuvia, ja kysy uudelleen.",
+        "settings": "Valitse malliasetuksista malli, joka lukee kuvia, ja kysy uudelleen.",
+        "with": "Kysy mallilta {model}"
+      },
+      "choose": "Valitse toinen malli"
     },
     "voice": {
       "conversation": "Jatka keskustelua",
@@ -10127,6 +10478,7 @@
       "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit."
     },
     "imports": {
+      "tab": "Tuo",
       "title": "Tuo toisesta avustajasta",
       "intro": "Tuo ohjeesi, muistisi, keskustelusi, automaatiosi, tehtäväsi, taitosi, tiedostosi ja avaimesi toisesta avustajasta. Näet kaiken ennen kuin mitään tuodaan.",
       "sources": "Lähetä zip tai tar.gz sen kansiosta tai tiedosto, jonka se vie, sellaisenaan: Bragnan näkee itse, minkä avustajan se on. Tuomasi arkisto säilytetään salattuna, kunnes poistat sen: mikään ei voi kadota matkalla.",
@@ -11076,7 +11428,38 @@
         "notHere": "不在此空间使用，其设置不允许。它仍然适用于其他地方。",
         "refused": "此模型无法再选择：您的下一条消息将移除它。× 现在返回您的设置。",
         "label": "已选模型：{model}（{about}）。更改"
-      }
+      },
+      "readsPictures": "能读取图片。",
+      "textOnly": "仅读取文本，不读取图片。"
+    },
+    "modelTrouble": {
+      "title": "原始错误",
+      "original": "查看原始错误",
+      "hideOriginal": "隐藏原始错误",
+      "failed": {
+        "auth_failed": "此模型的提供商拒绝了密钥。请在模型设置中检查密钥，或选择其他模型。",
+        "rate_limited": "此模型的提供商收到的请求过多。请一分钟后重试，或选择其他模型。",
+        "quota_exceeded": "此模型的提供商账户余额不足。请在其网站上充值，或选择其他模型。",
+        "bad_request": "此模型的提供商拒绝了该请求。请重试，或选择其他模型。",
+        "model_not_found": "提供商已不再提供此模型，或此密钥无法使用它。请选择其他模型。",
+        "unavailable": "此模型的提供商目前出现问题。请几分钟后重试，或选择其他模型。",
+        "network_error": "服务器无法连接到此模型的提供商。请稍后重试，或选择其他模型。",
+        "destination_blocked": "此服务器未获准连接到此模型的地址。管理员可以允许连接。",
+        "protocol_error": "此模型的提供商返回了无法理解的响应。请重试，或选择其他模型。",
+        "capability_unsupported": "此模型无法完成该请求所需的操作。请选择其他模型。",
+        "model_without_tools": "此模型无法使用工具，而该请求需要工具。请选择其他模型。",
+        "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。"
+      },
+      "pictures": {
+        "blind": "{model} 无法读取图片",
+        "refused": "无法读取图片",
+        "about": "此回答是在没有您的图片的情况下写成的。",
+        "again": "您有一个能读取图片的模型：可以向它提出同样的问题。",
+        "choose": "请选择能读取图片的模型，然后再次提问。",
+        "settings": "请在模型设置中选择能读取图片的模型，然后再次提问。",
+        "with": "询问 {model}"
+      },
+      "choose": "选择其他模型"
     },
     "voice": {
       "conversation": "保持对话进行",
@@ -11088,6 +11471,7 @@
       "providerMissing": "不可用：您的模型提供商均未提供语音服务。请在“模型”中添加一个。"
     },
     "imports": {
+      "tab": "导入",
       "title": "从其他助手导入",
       "intro": "从另一个助手导入您的指令、记忆、对话、自动化、任务、技能、文件和密钥。在导入任何内容之前，您可以看到所有内容。",
       "sources": "上传其文件夹的 zip 或 tar.gz 文件，或它导出的文件，原样上传：Bragnan 会自动识别它来自哪个助手。您导入的存档会被加密保存，直到您删除它：途中不会丢失任何内容。",
@@ -12037,7 +12421,38 @@
         "notHere": "このスペースでは使用されていません。設定で許可されていませんが、他の場所では適用されます。",
         "refused": "このモデルはもう選択できません。次のメッセージで削除されます。× を押すと設定に戻ります。",
         "label": "選択中のモデル: {model} ({about})。変更する"
-      }
+      },
+      "readsPictures": "画像を読み取れます。",
+      "textOnly": "テキストのみ対応。画像は読み取れません。"
+    },
+    "modelTrouble": {
+      "title": "元のエラー",
+      "original": "元のエラーを表示",
+      "hideOriginal": "元のエラーを隠す",
+      "failed": {
+        "auth_failed": "このモデルのプロバイダーがキーを拒否しました。モデル設定でキーを確認するか、別のモデルを選択してください。",
+        "rate_limited": "このモデルのプロバイダーにリクエストが集中しています。1分ほど待ってからもう一度お試しいただくか、別のモデルを選択してください。",
+        "quota_exceeded": "このモデルのプロバイダーのクレジットが残っていません。プロバイダーのサイトで追加するか、別のモデルを選択してください。",
+        "bad_request": "このモデルのプロバイダーがリクエストを拒否しました。もう一度お試しいただくか、別のモデルを選択してください。",
+        "model_not_found": "プロバイダーがこのモデルの提供を終了したか、このキーでは利用できません。別のモデルを選択してください。",
+        "unavailable": "このモデルのプロバイダーで現在問題が発生しています。数分後にもう一度お試しいただくか、別のモデルを選択してください。",
+        "network_error": "サーバーがこのモデルのプロバイダーに接続できませんでした。しばらくしてからもう一度お試しいただくか、別のモデルを選択してください。",
+        "destination_blocked": "このサーバーには、このモデルのアドレスへの接続が許可されていません。管理者が許可できます。",
+        "protocol_error": "このモデルのプロバイダーから、解釈できない応答が返されました。もう一度お試しいただくか、別のモデルを選択してください。",
+        "capability_unsupported": "このモデルでは、依頼に必要な処理ができません。別のモデルを選択してください。",
+        "model_without_tools": "このモデルはツールを使えませんが、依頼にはツールが必要です。別のモデルを選択してください。",
+        "model_without_pictures": "このモデルは画像を読み取れません。画像を読み取れるモデルを選択してください。"
+      },
+      "pictures": {
+        "blind": "{model} は画像を読み取れません",
+        "refused": "画像を読み取れませんでした",
+        "about": "この回答は、お送りいただいた画像なしで書かれています。",
+        "again": "画像を読み取れるモデルがあります。同じ内容をそのモデルに質問してください。",
+        "choose": "画像を読み取れるモデルを選択して、もう一度質問してください。",
+        "settings": "モデル設定で画像を読み取れるモデルを選択して、もう一度質問してください。",
+        "with": "{model} に質問"
+      },
+      "choose": "別のモデルを選択"
     },
     "voice": {
       "conversation": "会話を続ける",
@@ -12049,6 +12464,7 @@
       "providerMissing": "利用不可：モデルプロバイダーのいずれも音声を提供していません。モデルで追加してください。"
     },
     "imports": {
+      "tab": "インポート",
       "title": "別のアシスタントからインポート",
       "intro": "別のアシスタントから指示、メモリー、会話、自動化、タスク、スキル、ファイル、キーを取り込みます。インポート前にすべてを確認できます。",
       "sources": "フォルダのzipまたはtar.gz、またはエクスポートされたファイルをそのままアップロードしてください。Bragnanが自動的にどのアシスタントからのものかを認識します。インポートしたアーカイブは削除するまで暗号化されて保持され、途中で失われることはありません。",
@@ -12998,7 +13414,38 @@
         "notHere": "이 공간에서는 사용되지 않습니다(설정에서 허용하지 않음). 다른 곳에서는 여전히 적용됩니다.",
         "refused": "이 모델은 더 이상 선택할 수 없습니다: 다음 메시지에서 제거됩니다. ×를 누르면 지금 설정으로 돌아갑니다.",
         "label": "선택한 모델: {model} ({about}). 변경하기"
-      }
+      },
+      "readsPictures": "이미지를 읽습니다.",
+      "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다."
+    },
+    "modelTrouble": {
+      "title": "원래 오류",
+      "original": "원래 오류 보기",
+      "hideOriginal": "원래 오류 숨기기",
+      "failed": {
+        "auth_failed": "이 모델의 제공자가 키를 거부했습니다. 모델 설정에서 키를 확인하거나 다른 모델을 선택하세요.",
+        "rate_limited": "이 모델의 제공자에 요청이 너무 많습니다. 1분 후에 다시 시도하거나 다른 모델을 선택하세요.",
+        "quota_exceeded": "이 모델의 제공자에 남은 크레딧이 없습니다. 제공자 사이트에서 크레딧을 추가하거나 다른 모델을 선택하세요.",
+        "bad_request": "이 모델의 제공자가 요청을 거부했습니다. 다시 시도하거나 다른 모델을 선택하세요.",
+        "model_not_found": "제공자가 이 모델을 더 이상 제공하지 않거나 이 키로는 제공하지 않습니다. 다른 모델을 선택하세요.",
+        "unavailable": "이 모델의 제공자에 현재 문제가 있습니다. 몇 분 후에 다시 시도하거나 다른 모델을 선택하세요.",
+        "network_error": "서버가 이 모델의 제공자에 연결하지 못했습니다. 잠시 후 다시 시도하거나 다른 모델을 선택하세요.",
+        "destination_blocked": "이 서버는 이 모델의 주소에 연결하도록 허용되지 않았습니다. 관리자가 허용할 수 있습니다.",
+        "protocol_error": "이 모델의 제공자가 이해할 수 없는 응답을 보냈습니다. 다시 시도하거나 다른 모델을 선택하세요.",
+        "capability_unsupported": "이 모델은 요청에 필요한 작업을 할 수 없습니다. 다른 모델을 선택하세요.",
+        "model_without_tools": "이 모델은 도구를 사용할 수 없지만 요청에는 도구가 필요합니다. 다른 모델을 선택하세요.",
+        "model_without_pictures": "이 모델은 이미지를 읽지 못합니다. 이미지를 읽는 모델을 선택하세요."
+      },
+      "pictures": {
+        "blind": "이미지를 읽지 못하는 모델: {model}",
+        "refused": "이미지를 읽을 수 없었습니다",
+        "about": "이 답변은 이미지 없이 작성되었습니다.",
+        "again": "이미지를 읽는 모델이 있습니다. 그 모델에 같은 질문을 하세요.",
+        "choose": "이미지를 읽는 모델을 선택한 후 다시 질문하세요.",
+        "settings": "모델 설정에서 이미지를 읽는 모델을 선택한 후 다시 질문하세요.",
+        "with": "{model}에 질문"
+      },
+      "choose": "다른 모델 선택"
     },
     "voice": {
       "conversation": "대화 유지",
@@ -13010,6 +13457,7 @@
       "providerMissing": "사용 불가: 설정된 모델 제공업체 중 음성 기능을 제공하는 업체가 없습니다. 모델에서 추가하세요."
     },
     "imports": {
+      "tab": "가져오기",
       "title": "다른 어시스턴트에서 가져오기",
       "intro": "다른 어시스턴트의 지침, 메모리, 대화, 자동화, 작업, 스킬, 파일 및 키를 가져옵니다. 가져오기 전에 모든 내용을 확인할 수 있습니다.",
       "sources": "해당 폴더의 zip 또는 tar.gz 파일, 또는 내보낸 파일을 그대로 업로드하세요. Bragnan이 어떤 어시스턴트인지 스스로 인식합니다. 가져온 아카이브는 삭제할 때까지 암호화된 상태로 보관되며, 과정 중에 손실되지 않습니다.",
@@ -13959,7 +14407,38 @@
         "notHere": "لا يُستخدم في هذه المساحة، التي لا يسمح إعدادها بذلك. لا يزال ينطبق في مكان آخر.",
         "refused": "لا يمكن اختيار هذا النموذج بعد الآن: رسالتك التالية ستزيله. × يعيدك إلى إعداداتك الآن.",
         "label": "النموذج المختار: {model} ({about}). تغييره"
-      }
+      },
+      "readsPictures": "يقرأ الصور.",
+      "textOnly": "يقرأ النص فقط، لا الصور."
+    },
+    "modelTrouble": {
+      "title": "الخطأ الأصلي",
+      "original": "عرض الخطأ الأصلي",
+      "hideOriginal": "إخفاء الخطأ الأصلي",
+      "failed": {
+        "auth_failed": "رفض مزود هذا النموذج المفتاح. تحقق منه في إعدادات النموذج، أو اختر نموذجًا آخر.",
+        "rate_limited": "يتلقى مزود هذا النموذج طلبات كثيرة جدًا. حاول مرة أخرى بعد دقيقة، أو اختر نموذجًا آخر.",
+        "quota_exceeded": "لم يتبق رصيد لدى مزود هذا النموذج. أضف رصيدًا في موقعه، أو اختر نموذجًا آخر.",
+        "bad_request": "رفض مزود هذا النموذج الطلب. حاول مرة أخرى، أو اختر نموذجًا آخر.",
+        "model_not_found": "لم يعد المزود يقدم هذا النموذج، أو لا يقدمه بهذا المفتاح. اختر نموذجًا آخر.",
+        "unavailable": "يواجه مزود هذا النموذج مشكلة حاليًا. حاول مرة أخرى بعد بضع دقائق، أو اختر نموذجًا آخر.",
+        "network_error": "تعذر على الخادم الوصول إلى مزود هذا النموذج. حاول مرة أخرى بعد قليل، أو اختر نموذجًا آخر.",
+        "destination_blocked": "لا يُسمح لهذا الخادم بالاتصال بعنوان هذا النموذج. يمكن لمسؤول السماح بذلك.",
+        "protocol_error": "أرسل مزود هذا النموذج إجابة تعذر فهمها. حاول مرة أخرى، أو اختر نموذجًا آخر.",
+        "capability_unsupported": "لا يستطيع هذا النموذج القيام بما يتطلبه الطلب. اختر نموذجًا آخر.",
+        "model_without_tools": "لا يستطيع هذا النموذج استخدام الأدوات، والطلب يحتاج إليها. اختر نموذجًا آخر.",
+        "model_without_pictures": "هذا النموذج لا يقرأ الصور. اختر نموذجًا يقرؤها."
+      },
+      "pictures": {
+        "blind": "{model} لا يقرأ الصور",
+        "refused": "تعذرت قراءة الصور",
+        "about": "كُتبت هذه الإجابة من دون صورك.",
+        "again": "لديك نموذج يقرؤها: اطرح عليه السؤال نفسه.",
+        "choose": "اختر نموذجًا يقرأ الصور، ثم اسأل مرة أخرى.",
+        "settings": "اختر نموذجًا يقرأ الصور في إعدادات النموذج، ثم اسأل مرة أخرى.",
+        "with": "اسأل {model}"
+      },
+      "choose": "اختر نموذجًا آخر"
     },
     "voice": {
       "conversation": "استمرار المحادثة",
@@ -13971,6 +14450,7 @@
       "providerMissing": "غير متاح: لا يقدم أي من مزودي النماذج لديك الكلام. أضف واحدًا في النماذج."
     },
     "imports": {
+      "tab": "استيراد",
       "title": "استيراد من مساعد آخر",
       "intro": "اجلب تعليماتك وذاكرتك ومحادثاتك وأتمتتك ومهامك ومهاراتك وملفاتك ومفاتيحك من مساعد آخر. ترى كل شيء قبل استيراد أي شيء.",
       "sources": "حمّل ملف zip أو tar.gz لمجلده، أو الملف الذي يصدره، كما هو: يرى Bragnan بنفسه من أي مساعد هو. يتم الاحتفاظ بالأرشيف الذي تستورده، مشفرًا، حتى تقوم بحذفه: لا يمكن فقدان أي شيء في الطريق.",
@@ -14920,7 +15400,38 @@
         "notHere": "इस स्थान में उपयोग नहीं किया गया, जिसकी सेटिंग इसकी अनुमति नहीं देती। यह अन्यत्र लागू होता है।",
         "refused": "यह मॉडल अब चुना नहीं जा सकता: आपका अगला संदेश इसे हटा देगा। × अब आपकी सेटिंग्स पर वापस जाता है।",
         "label": "चुना गया मॉडल: {model} ({about})। इसे बदलें"
-      }
+      },
+      "readsPictures": "चित्र पढ़ता है।",
+      "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।"
+    },
+    "modelTrouble": {
+      "title": "मूल त्रुटि",
+      "original": "मूल त्रुटि देखें",
+      "hideOriginal": "मूल त्रुटि छिपाएं",
+      "failed": {
+        "auth_failed": "इस मॉडल के प्रदाता ने कुंजी अस्वीकार कर दी। मॉडल सेटिंग्स में कुंजी जांचें, या दूसरा मॉडल चुनें।",
+        "rate_limited": "इस मॉडल के प्रदाता को बहुत अधिक अनुरोध मिल रहे हैं। एक मिनट बाद पुनः प्रयास करें, या दूसरा मॉडल चुनें।",
+        "quota_exceeded": "इस मॉडल के प्रदाता के पास कोई क्रेडिट नहीं बचा है। उसकी साइट पर क्रेडिट जोड़ें, या दूसरा मॉडल चुनें।",
+        "bad_request": "इस मॉडल के प्रदाता ने अनुरोध अस्वीकार कर दिया। पुनः प्रयास करें, या दूसरा मॉडल चुनें।",
+        "model_not_found": "प्रदाता अब यह मॉडल नहीं देता, या इस कुंजी के साथ नहीं देता। दूसरा मॉडल चुनें।",
+        "unavailable": "इस मॉडल के प्रदाता के यहाँ अभी कोई समस्या है। कुछ मिनट बाद पुनः प्रयास करें, या दूसरा मॉडल चुनें।",
+        "network_error": "सर्वर इस मॉडल के प्रदाता तक नहीं पहुँच सका। कुछ देर बाद पुनः प्रयास करें, या दूसरा मॉडल चुनें।",
+        "destination_blocked": "इस सर्वर को इस मॉडल के पते से जुड़ने की अनुमति नहीं है। कोई व्यवस्थापक इसकी अनुमति दे सकता है।",
+        "protocol_error": "इस मॉडल के प्रदाता ने ऐसा उत्तर भेजा जो समझा नहीं जा सका। पुनः प्रयास करें, या दूसरा मॉडल चुनें।",
+        "capability_unsupported": "यह मॉडल वह नहीं कर सकता जो अनुरोध के लिए ज़रूरी है। दूसरा मॉडल चुनें।",
+        "model_without_tools": "यह मॉडल टूल का उपयोग नहीं कर सकता, और अनुरोध को उनकी ज़रूरत है। दूसरा मॉडल चुनें।",
+        "model_without_pictures": "यह मॉडल चित्र नहीं पढ़ता। ऐसा मॉडल चुनें जो पढ़ता हो।"
+      },
+      "pictures": {
+        "blind": "{model} चित्र नहीं पढ़ता",
+        "refused": "चित्र पढ़े नहीं जा सके",
+        "about": "यह उत्तर आपके चित्रों के बिना लिखा गया है।",
+        "again": "आपके पास एक मॉडल है जो उन्हें पढ़ता है: उससे वही सवाल पूछें।",
+        "choose": "ऐसा मॉडल चुनें जो चित्र पढ़ता हो, फिर दोबारा पूछें।",
+        "settings": "मॉडल सेटिंग्स में ऐसा मॉडल चुनें जो चित्र पढ़ता हो, फिर दोबारा पूछें।",
+        "with": "{model} से पूछें"
+      },
+      "choose": "दूसरा मॉडल चुनें"
     },
     "voice": {
       "conversation": "बातचीत जारी रखें",
@@ -14932,6 +15443,7 @@
       "providerMissing": "उपलब्ध नहीं: आपका कोई भी मॉडल प्रदाता भाषण प्रदान नहीं करता है। मॉडल में एक जोड़ें।"
     },
     "imports": {
+      "tab": "आयात",
       "title": "किसी अन्य सहायक से आयात करें",
       "intro": "किसी अन्य सहायक से अपने निर्देश, मेमोरी, वार्तालाप, स्वचालन, कार्य, कौशल, फ़ाइलें और कुंजियाँ लाएँ। कुछ भी आयात करने से पहले आप सब कुछ देख सकते हैं।",
       "sources": "इसके फ़ोल्डर का zip या tar.gz अपलोड करें, या वह फ़ाइल जो यह निर्यात करता है, जैसे आती है: Bragnan स्वयं देख लेता है कि यह किस सहायक से है। आपके द्वारा आयात किया गया संग्रह तब तक एन्क्रिप्टेड रखा जाता है जब तक आप इसे हटा नहीं देते: रास्ते में कुछ भी खो नहीं सकता।",
@@ -15881,7 +16393,38 @@
         "notHere": "Bu məkanda istifadə edilmir, çünki onun parametri buna icazə vermir. Yenə də başqa yerlərdə tətbiq olunur.",
         "refused": "Bu model artıq seçilə bilməz: növbəti mesajınız onu silir. × indi parametrlərinizə qayıdır.",
         "label": "Seçilmiş model: {model} ({about}). Dəyişdir"
-      }
+      },
+      "readsPictures": "Şəkilləri oxuyur.",
+      "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
+    },
+    "modelTrouble": {
+      "title": "İlkin xəta",
+      "original": "İlkin xətanı göstər",
+      "hideOriginal": "İlkin xətanı gizlət",
+      "failed": {
+        "auth_failed": "Bu modelin təminatçısı açarı rədd etdi. Açarı model parametrlərində yoxlayın və ya başqa model seçin.",
+        "rate_limited": "Bu modelin təminatçısı həddindən artıq sorğu alır. Bir dəqiqədən sonra yenidən cəhd edin və ya başqa model seçin.",
+        "quota_exceeded": "Bu modelin təminatçısında kredit qalmayıb. Onun saytında kredit əlavə edin və ya başqa model seçin.",
+        "bad_request": "Bu modelin təminatçısı sorğunu rədd etdi. Yenidən cəhd edin və ya başqa model seçin.",
+        "model_not_found": "Təminatçı bu modeli artıq təklif etmir və ya bu açarla təklif etmir. Başqa model seçin.",
+        "unavailable": "Bu modelin təminatçısında hazırda problem var. Bir neçə dəqiqədən sonra yenidən cəhd edin və ya başqa model seçin.",
+        "network_error": "Server bu modelin təminatçısına qoşula bilmədi. Bir az sonra yenidən cəhd edin və ya başqa model seçin.",
+        "destination_blocked": "Bu serverin həmin modelin ünvanına qoşulmasına icazə verilmir. Administrator buna icazə verə bilər.",
+        "protocol_error": "Bu modelin təminatçısı anlaşılmayan cavab göndərdi. Yenidən cəhd edin və ya başqa model seçin.",
+        "capability_unsupported": "Bu model sorğunun tələb etdiyini edə bilmir. Başqa model seçin.",
+        "model_without_tools": "Bu model alətlərdən istifadə edə bilmir, sorğuya isə onlar lazımdır. Başqa model seçin.",
+        "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin."
+      },
+      "pictures": {
+        "blind": "{model} şəkilləri oxumur",
+        "refused": "Şəkilləri oxumaq mümkün olmadı",
+        "about": "Bu cavab şəkilləriniz olmadan yazılıb.",
+        "again": "Onları oxuyan modeliniz var: eyni sualı ona verin.",
+        "choose": "Şəkilləri oxuyan model seçin, sonra yenidən soruşun.",
+        "settings": "Model parametrlərində şəkilləri oxuyan model seçin, sonra yenidən soruşun.",
+        "with": "Bu modeldən soruş: {model}"
+      },
+      "choose": "Başqa model seç"
     },
     "voice": {
       "conversation": "Söhbəti davam etdir",
@@ -15893,6 +16436,7 @@
       "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin."
     },
     "imports": {
+      "tab": "İdxal",
       "title": "Başqa köməkçidən idxal",
       "intro": "Başqa bir köməkçidən təlimatlarınızı, yaddaşınızı, söhbətlərinizi, avtomatlaşdırmalarınızı, tapşırıqlarınızı, bacarıqlarınızı, fayllarınızı və açarlarınızı gətirin. Heç bir şey idxal edilməzdən əvvəl hər şeyi görürsünüz.",
       "sources": "Qovluğunun zip və ya tar.gz faylını və ya ixrac etdiyi faylı olduğu kimi yükləyin: Bragnan hansı köməkçidən olduğunu özü görür. İdxal etdiyiniz arxiv, siz onu silənə qədər şifrələnmiş şəkildə saxlanılır: yolda heç nə itirilə bilməz.",
@@ -16842,7 +17386,38 @@
         "notHere": "Չի օգտագործվում այս տարածքում, որի կարգավորումը թույլ չի տալիս այն: Այն դեռևս կիրառվում է այլ տեղերում:",
         "refused": "Այս մոդելն այլևս չի կարող ընտրվել. ձեր հաջորդ հաղորդագրությունը հեռացնում է այն: ×-ը վերադառնում է ձեր կարգավորումներին:",
         "label": "Ընտրված մոդել՝ {model} ({about}): Փոխել այն"
-      }
+      },
+      "readsPictures": "Կարդում է նկարներ։",
+      "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։"
+    },
+    "modelTrouble": {
+      "title": "Սկզբնական սխալը",
+      "original": "Տեսնել սկզբնական սխալը",
+      "hideOriginal": "Թաքցնել սկզբնական սխալը",
+      "failed": {
+        "auth_failed": "Այս մոդելի մատակարարը մերժել է բանալին։ Ստուգեք այն մոդելի կարգավորումներում կամ ընտրեք մեկ այլ մոդել։",
+        "rate_limited": "Այս մոդելի մատակարարը չափից շատ հարցումներ է ստանում։ Փորձեք կրկին մեկ րոպեից կամ ընտրեք մեկ այլ մոդել։",
+        "quota_exceeded": "Այս մոդելի մատակարարի մոտ կրեդիտ չի մնացել։ Ավելացրեք կրեդիտ նրա կայքում կամ ընտրեք մեկ այլ մոդել։",
+        "bad_request": "Այս մոդելի մատակարարը մերժել է հարցումը։ Փորձեք կրկին կամ ընտրեք մեկ այլ մոդել։",
+        "model_not_found": "Մատակարարն այլևս չի առաջարկում այս մոդելը, կամ չի առաջարկում այս բանալիով։ Ընտրեք մեկ այլ մոդել։",
+        "unavailable": "Այս մոդելի մատակարարն այս պահին խնդիր ունի։ Փորձեք կրկին մի քանի րոպեից կամ ընտրեք մեկ այլ մոդել։",
+        "network_error": "Սերվերը չկարողացավ կապվել այս մոդելի մատակարարի հետ։ Փորձեք մի փոքր ուշ կամ ընտրեք մեկ այլ մոդել։",
+        "destination_blocked": "Այս սերվերին թույլատրված չէ միանալ այս մոդելի հասցեին։ Ադմինիստրատորը կարող է դա թույլատրել։",
+        "protocol_error": "Այս մոդելի մատակարարն ուղարկել է պատասխան, որը հնարավոր չեղավ հասկանալ։ Փորձեք կրկին կամ ընտրեք մեկ այլ մոդել։",
+        "capability_unsupported": "Այս մոդելը չի կարող անել այն, ինչ պահանջում է հարցումը։ Ընտրեք մեկ այլ մոդել։",
+        "model_without_tools": "Այս մոդելը չի կարող գործիքներ օգտագործել, իսկ հարցմանը դրանք պետք են։ Ընտրեք մեկ այլ մոդել։",
+        "model_without_pictures": "Այս մոդելը նկարներ չի կարդում։ Ընտրեք մեկը, որը կարդում է։"
+      },
+      "pictures": {
+        "blind": "{model}. նկարներ չի կարդում",
+        "refused": "Նկարները հնարավոր չեղավ կարդալ",
+        "about": "Այս պատասխանը գրվել է առանց ձեր նկարների։",
+        "again": "Դուք ունեք մոդել, որը կարդում է դրանք. տվեք նրան նույն հարցը։",
+        "choose": "Ընտրեք մոդել, որը նկարներ է կարդում, ապա կրկին հարցրեք։",
+        "settings": "Մոդելի կարգավորումներում ընտրեք մոդել, որը նկարներ է կարդում, ապա կրկին հարցրեք։",
+        "with": "Հարցնել {model} մոդելին"
+      },
+      "choose": "Ընտրել մեկ այլ մոդել"
     },
     "voice": {
       "conversation": "Շարունակել զրույցը",
@@ -16854,6 +17429,7 @@
       "providerMissing": "Հասանելի չէ. ձեր մոդելի մատակարարներից ոչ մեկը խոսք չի առաջարկում: Ավելացրեք մեկը Մոդելներ բաժնում:"
     },
     "imports": {
+      "tab": "Ներմուծել",
       "title": "Ներմուծել մեկ այլ օգնականից",
       "intro": "Բերեք ձեր հրահանգները, հիշողությունը, զրույցները, ավտոմատացումները, առաջադրանքները, հմտությունները, ֆայլերը և բանալիները մեկ այլ օգնականից: Դուք տեսնում եք ամեն ինչ, նախքան որևէ բան ներմուծվելը:",
       "sources": "Վերբեռնեք նրա թղթապանակի zip կամ tar.gz արխիվը, կամ այն ֆայլը, որը նա արտահանում է, ինչպես կա: Bragnan-ն ինքն է տեսնում, թե որ օգնականից է այն: Ձեր ներմուծած արխիվը պահվում է գաղտնագրված, մինչև դուք ջնջեք այն. ոչինչ չի կարող կորչել ճանապարհին:",
@@ -17803,7 +18379,38 @@
         "notHere": "არ გამოიყენება ამ სივრცეში, რომლის პარამეტრი ამის საშუალებას არ იძლევა. ის მაინც ვრცელდება სხვაგან.",
         "refused": "ამ მოდელის არჩევა აღარ შეიძლება: თქვენი შემდეგი შეტყობინება მას წაშლის. × ახლა ბრუნდება თქვენს პარამეტრებში.",
         "label": "არჩეული მოდელი: {model} ({about}). შეცვლა"
-      }
+      },
+      "readsPictures": "კითხულობს სურათებს.",
+      "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა."
+    },
+    "modelTrouble": {
+      "title": "საწყისი შეცდომა",
+      "original": "საწყისი შეცდომის ნახვა",
+      "hideOriginal": "საწყისი შეცდომის დამალვა",
+      "failed": {
+        "auth_failed": "ამ მოდელის პროვაიდერმა უარყო გასაღები. შეამოწმეთ ის მოდელის პარამეტრებში ან აირჩიეთ სხვა მოდელი.",
+        "rate_limited": "ამ მოდელის პროვაიდერი ძალიან ბევრ მოთხოვნას იღებს. სცადეთ ხელახლა ერთ წუთში ან აირჩიეთ სხვა მოდელი.",
+        "quota_exceeded": "ამ მოდელის პროვაიდერთან კრედიტი აღარ დარჩა. დაამატეთ კრედიტი მის საიტზე ან აირჩიეთ სხვა მოდელი.",
+        "bad_request": "ამ მოდელის პროვაიდერმა უარყო მოთხოვნა. სცადეთ ხელახლა ან აირჩიეთ სხვა მოდელი.",
+        "model_not_found": "პროვაიდერი ამ მოდელს აღარ გთავაზობთ, ან არ გთავაზობთ ამ გასაღებით. აირჩიეთ სხვა მოდელი.",
+        "unavailable": "ამ მოდელის პროვაიდერს ამჟამად პრობლემა აქვს. სცადეთ ხელახლა რამდენიმე წუთში ან აირჩიეთ სხვა მოდელი.",
+        "network_error": "სერვერი ვერ დაუკავშირდა ამ მოდელის პროვაიდერს. სცადეთ ხელახლა ცოტა ხანში ან აირჩიეთ სხვა მოდელი.",
+        "destination_blocked": "ამ სერვერს არ აქვს უფლება, დაუკავშირდეს ამ მოდელის მისამართს. ამის დაშვება ადმინისტრატორს შეუძლია.",
+        "protocol_error": "ამ მოდელის პროვაიდერმა გამოგზავნა პასუხი, რომლის გაგებაც ვერ მოხერხდა. სცადეთ ხელახლა ან აირჩიეთ სხვა მოდელი.",
+        "capability_unsupported": "ამ მოდელს არ შეუძლია ის, რაც მოთხოვნას სჭირდება. აირჩიეთ სხვა მოდელი.",
+        "model_without_tools": "ამ მოდელს არ შეუძლია ხელსაწყოების გამოყენება, მოთხოვნას კი ისინი სჭირდება. აირჩიეთ სხვა მოდელი.",
+        "model_without_pictures": "ეს მოდელი სურათებს არ კითხულობს. აირჩიეთ ისეთი, რომელიც კითხულობს."
+      },
+      "pictures": {
+        "blind": "{model} სურათებს არ კითხულობს",
+        "refused": "სურათების წაკითხვა ვერ მოხერხდა",
+        "about": "ეს პასუხი თქვენი სურათების გარეშე დაიწერა.",
+        "again": "თქვენ გაქვთ მოდელი, რომელიც მათ კითხულობს: დაუსვით მას იგივე შეკითხვა.",
+        "choose": "აირჩიეთ მოდელი, რომელიც სურათებს კითხულობს, შემდეგ ჰკითხეთ ხელახლა.",
+        "settings": "მოდელის პარამეტრებში აირჩიეთ მოდელი, რომელიც სურათებს კითხულობს, შემდეგ ჰკითხეთ ხელახლა.",
+        "with": "ჰკითხეთ მოდელს {model}"
+      },
+      "choose": "აირჩიეთ სხვა მოდელი"
     },
     "voice": {
       "conversation": "საუბრის გაგრძელება",
@@ -17815,6 +18422,7 @@
       "providerMissing": "მიუწვდომელია: თქვენი მოდელის არცერთი პროვაიდერი არ გვთავაზობს მეტყველებას. დაამატეთ ერთი მოდელებში."
     },
     "imports": {
+      "tab": "იმპორტი",
       "title": "იმპორტი სხვა ასისტენტიდან",
       "intro": "შემოიტანეთ თქვენი ინსტრუქციები, მეხსიერება, საუბრები, ავტომატიზაციები, ამოცანები, უნარები, ფაილები და გასაღებები სხვა ასისტენტიდან. თქვენ ხედავთ ყველაფერს, სანამ რაიმე შემოტანილი იქნება.",
       "sources": "ატვირთეთ მისი საქაღალდის zip ან tar.gz, ან ფაილი, რომელსაც ის ექსპორტს უკეთებს, ისე, როგორც არის: Bragnan თავად ხედავს, რომელი ასისტენტისგან არის ის. თქვენ მიერ შემოტანილი არქივი ინახება დაშიფრულად, სანამ თქვენ არ წაშლით: ვერაფერი დაიკარგება გზაზე.",
@@ -18764,7 +19372,38 @@
         "notHere": "Bu alanda kullanılmaz, ayarı buna izin vermez. Yine de başka yerlerde geçerlidir.",
         "refused": "Bu model artık seçilemez: bir sonraki mesajınız onu kaldırır. × şimdi ayarlarınıza geri döner.",
         "label": "Seçilen model: {model} ({about}). Değiştir"
-      }
+      },
+      "readsPictures": "Resimleri okur.",
+      "textOnly": "Yalnızca metin okur, resimleri okumaz."
+    },
+    "modelTrouble": {
+      "title": "Özgün hata",
+      "original": "Özgün hatayı göster",
+      "hideOriginal": "Özgün hatayı gizle",
+      "failed": {
+        "auth_failed": "Bu modelin sağlayıcısı anahtarı reddetti. Anahtarı model ayarlarında kontrol edin veya başka bir model seçin.",
+        "rate_limited": "Bu modelin sağlayıcısı çok fazla istek alıyor. Bir dakika sonra tekrar deneyin veya başka bir model seçin.",
+        "quota_exceeded": "Bu modelin sağlayıcısında kredi kalmamış. Sağlayıcının sitesinde kredi ekleyin veya başka bir model seçin.",
+        "bad_request": "Bu modelin sağlayıcısı isteği reddetti. Tekrar deneyin veya başka bir model seçin.",
+        "model_not_found": "Sağlayıcı bu modeli artık sunmuyor veya bu anahtarla sunmuyor. Başka bir model seçin.",
+        "unavailable": "Bu modelin sağlayıcısında şu anda bir sorun var. Birkaç dakika sonra tekrar deneyin veya başka bir model seçin.",
+        "network_error": "Sunucu bu modelin sağlayıcısına ulaşamadı. Biraz sonra tekrar deneyin veya başka bir model seçin.",
+        "destination_blocked": "Bu sunucunun, modelin adresine bağlanmasına izin verilmiyor. Bir yönetici buna izin verebilir.",
+        "protocol_error": "Bu modelin sağlayıcısı anlaşılamayan bir yanıt gönderdi. Tekrar deneyin veya başka bir model seçin.",
+        "capability_unsupported": "Bu model, isteğin gerektirdiğini yapamıyor. Başka bir model seçin.",
+        "model_without_tools": "Bu model araç kullanamıyor, istek ise araç gerektiriyor. Başka bir model seçin.",
+        "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin."
+      },
+      "pictures": {
+        "blind": "{model} resimleri okumuyor",
+        "refused": "Resimler okunamadı",
+        "about": "Bu yanıt resimleriniz olmadan yazıldı.",
+        "again": "Onları okuyan bir modeliniz var: aynı şeyi ona sorun.",
+        "choose": "Resimleri okuyan bir model seçin, ardından tekrar sorun.",
+        "settings": "Model ayarlarında resimleri okuyan bir model seçin, ardından tekrar sorun.",
+        "with": "Şuna sor: {model}"
+      },
+      "choose": "Başka bir model seç"
     },
     "voice": {
       "conversation": "Sohbete devam et",
@@ -18776,6 +19415,7 @@
       "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin."
     },
     "imports": {
+      "tab": "İçe Aktar",
       "title": "Başka bir asistandan içe aktar",
       "intro": "Başka bir asistandan talimatlarınızı, belleğinizi, konuşmalarınızı, otomasyonlarınızı, görevlerinizi, becerilerinizi, dosyalarınızı ve anahtarlarınızı getirin. Hiçbir şey içe aktarılmadan önce her şeyi görürsünüz.",
       "sources": "Klasörünün bir zip veya tar.gz dosyasını ya da dışa aktardığı dosyayı olduğu gibi yükleyin: Bragnan hangi asistandan geldiğini kendi başına görür. İçe aktardığınız arşiv, siz silene kadar şifreli olarak saklanır: yolda hiçbir şey kaybolamaz.",
@@ -19725,7 +20365,38 @@
         "notHere": "Не используется в этом пространстве, чьи настройки это не разрешают. Это всё ещё применяется в других местах.",
         "refused": "Эту модель больше нельзя выбрать: ваше следующее сообщение удаляет её. × возвращает к вашим настройкам сейчас.",
         "label": "Выбранная модель: {model} ({about}). Изменить"
-      }
+      },
+      "readsPictures": "Читает изображения.",
+      "textOnly": "Читает только текст, без изображений."
+    },
+    "modelTrouble": {
+      "title": "Исходная ошибка",
+      "original": "Показать исходную ошибку",
+      "hideOriginal": "Скрыть исходную ошибку",
+      "failed": {
+        "auth_failed": "Провайдер этой модели отклонил ключ. Проверьте его в настройках модели или выберите другую модель.",
+        "rate_limited": "Провайдер этой модели получает слишком много запросов. Повторите попытку через минуту или выберите другую модель.",
+        "quota_exceeded": "У провайдера этой модели закончились средства на счету. Пополните баланс на его сайте или выберите другую модель.",
+        "bad_request": "Провайдер этой модели отклонил запрос. Повторите попытку или выберите другую модель.",
+        "model_not_found": "Провайдер больше не предлагает эту модель или не даёт её с этим ключом. Выберите другую модель.",
+        "unavailable": "У провайдера этой модели сейчас неполадки. Повторите попытку через несколько минут или выберите другую модель.",
+        "network_error": "Сервер не смог связаться с провайдером этой модели. Повторите попытку чуть позже или выберите другую модель.",
+        "destination_blocked": "Этому серверу не разрешено подключаться к адресу этой модели. Администратор может это разрешить.",
+        "protocol_error": "Провайдер этой модели прислал ответ, который не удалось понять. Повторите попытку или выберите другую модель.",
+        "capability_unsupported": "Эта модель не умеет делать то, что нужно для запроса. Выберите другую модель.",
+        "model_without_tools": "Эта модель не умеет пользоваться инструментами, а для запроса они нужны. Выберите другую модель.",
+        "model_without_pictures": "Эта модель не читает изображения. Выберите ту, которая читает."
+      },
+      "pictures": {
+        "blind": "{model} не читает изображения",
+        "refused": "Не удалось прочитать изображения",
+        "about": "Этот ответ написан без ваших изображений.",
+        "again": "У вас есть модель, которая их читает: задайте ей тот же вопрос.",
+        "choose": "Выберите модель, которая читает изображения, и спросите снова.",
+        "settings": "Выберите в настройках модели ту, которая читает изображения, и спросите снова.",
+        "with": "Спросить {model}"
+      },
+      "choose": "Выбрать другую модель"
     },
     "voice": {
       "conversation": "Продолжать разговор",
@@ -19737,6 +20408,7 @@
       "providerMissing": "Недоступно: ни один из ваших поставщиков моделей не предлагает речь. Добавьте поставщика в разделе Модели."
     },
     "imports": {
+      "tab": "Импорт",
       "title": "Импорт из другого ассистента",
       "intro": "Перенесите инструкции, память, разговоры, автоматизации, задачи, навыки, файлы и ключи от другого ассистента. Вы видите всё до того, как что-либо будет импортировано.",
       "sources": "Загрузите zip или tar.gz его папки или файл, который он экспортирует, как есть: Bragnan сам определяет, от какого ассистента он получен. Импортируемый архив хранится зашифрованным, пока вы его не удалите: ничего не может потеряться по пути.",
@@ -20686,7 +21358,38 @@
         "notHere": "Не використовується в цьому просторі, чиє налаштування це не дозволяє. Воно все ще застосовується в інших місцях.",
         "refused": "Цю модель більше не можна вибрати: ваше наступне повідомлення її видаляє. × повертає до ваших налаштувань.",
         "label": "Вибрана модель: {model} ({about}). Змінити"
-      }
+      },
+      "readsPictures": "Читає зображення.",
+      "textOnly": "Читає лише текст, без зображень."
+    },
+    "modelTrouble": {
+      "title": "Початкова помилка",
+      "original": "Показати початкову помилку",
+      "hideOriginal": "Сховати початкову помилку",
+      "failed": {
+        "auth_failed": "Постачальник цієї моделі відхилив ключ. Перевірте його в налаштуваннях моделі або оберіть іншу модель.",
+        "rate_limited": "Постачальник цієї моделі отримує забагато запитів. Спробуйте ще раз за хвилину або оберіть іншу модель.",
+        "quota_exceeded": "У постачальника цієї моделі закінчилися кошти на рахунку. Поповніть рахунок на його сайті або оберіть іншу модель.",
+        "bad_request": "Постачальник цієї моделі відхилив запит. Спробуйте ще раз або оберіть іншу модель.",
+        "model_not_found": "Постачальник більше не пропонує цю модель або не дає її з цим ключем. Оберіть іншу модель.",
+        "unavailable": "У постачальника цієї моделі зараз проблема. Спробуйте ще раз за кілька хвилин або оберіть іншу модель.",
+        "network_error": "Сервер не зміг зв’язатися з постачальником цієї моделі. Спробуйте трохи пізніше або оберіть іншу модель.",
+        "destination_blocked": "Цьому серверу не дозволено підключатися до адреси цієї моделі. Адміністратор може це дозволити.",
+        "protocol_error": "Постачальник цієї моделі надіслав відповідь, яку не вдалося зрозуміти. Спробуйте ще раз або оберіть іншу модель.",
+        "capability_unsupported": "Ця модель не вміє робити те, що потрібно для запиту. Оберіть іншу модель.",
+        "model_without_tools": "Ця модель не вміє користуватися інструментами, а для запиту вони потрібні. Оберіть іншу модель.",
+        "model_without_pictures": "Ця модель не читає зображення. Оберіть ту, яка читає."
+      },
+      "pictures": {
+        "blind": "{model} не читає зображення",
+        "refused": "Не вдалося прочитати зображення",
+        "about": "Цю відповідь написано без ваших зображень.",
+        "again": "У вас є модель, яка їх читає: поставте їй те саме запитання.",
+        "choose": "Оберіть модель, яка читає зображення, і запитайте знову.",
+        "settings": "Оберіть у налаштуваннях моделі ту, яка читає зображення, і запитайте знову.",
+        "with": "Запитати {model}"
+      },
+      "choose": "Обрати іншу модель"
     },
     "voice": {
       "conversation": "Продовжувати розмову",
@@ -20698,6 +21401,7 @@
       "providerMissing": "Недоступно: жоден із ваших постачальників моделей не пропонує мовлення. Додайте його в Моделях."
     },
     "imports": {
+      "tab": "Імпорт",
       "title": "Імпорт з іншого асистента",
       "intro": "Перенесіть ваші інструкції, пам'ять, розмови, автоматизації, завдання, навички, файли та ключі з іншого асистента. Ви бачите все до того, як щось імпортується.",
       "sources": "Завантажте zip або tar.gz його папки, або файл, який він експортує, як є: Bragnan сам визначає, від якого це асистента. Імпортований архів зберігається зашифрованим, поки ви його не видалите: нічого не може загубитися по дорозі.",

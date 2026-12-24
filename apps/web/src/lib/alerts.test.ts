@@ -41,7 +41,6 @@ const BEFORE: Record<string, number> = {
   "components/panels/memory/Knowledge.tsx": 1,
   "components/panels/server/ServerActionModal.tsx": 1,
   "components/panels/server/ServerJob.tsx": 1,
-  "components/run/RunSpeech.tsx": 1,
 };
 
 function byHand(dir: string, root = dir): [string, number][] {
