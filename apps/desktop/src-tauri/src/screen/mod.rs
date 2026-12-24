@@ -1,3 +1,4 @@
+// cspell:ignore Interpréteur commandes
 //! What is on this screen (ADR-0147): a picture made smaller, and the words of the front window. The windows of
 //! password managers are covered before anything leaves the computer, and a locked screen shows nothing.
 //! And what is done there with the mouse and the keyboard, on what was seen last (`hands.rs`).

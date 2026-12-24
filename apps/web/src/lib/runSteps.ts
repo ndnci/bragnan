@@ -8,7 +8,7 @@ export { currentStage, doing, PLAN_ICONS, type PlanIcon, type StageState } from 
 export type Stage = AnyStage<RunStep, Subject>;
 
 /** It looked at the screen of one of the person's computers, or did something there (ADR-0147). */
-export const lookedAtScreen = (steps: RunStep[]) => 
+export const lookedAtScreen = (steps: RunStep[]) =>
   steps.some((s) => s.tool === "computer_look" || s.tool === "computer_act");
 
 /** What a request goes through (packages/client/src/stages.ts). */

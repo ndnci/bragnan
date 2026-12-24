@@ -949,3 +949,8 @@ xsessionrc
 keccak
 minisign
 pkexec
+tilda
+rofi
+wofi
+dmenu
+krunner

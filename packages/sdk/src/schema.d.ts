@@ -11919,6 +11919,7 @@ export interface components {
         /** @description What was chosen on the computer. Everything else is refused there. */
         ComputerRights: {
             folders: components["schemas"]["ComputerFolder"][];
+            hands?: components["schemas"]["ComputerAsk"] | null;
             programs: components["schemas"]["ComputerProgram"][];
             screen?: components["schemas"]["ComputerAsk"] | null;
         };
