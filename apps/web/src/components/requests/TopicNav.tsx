@@ -94,7 +94,7 @@ export function TopicNav({
     >
       {step("first")}
       {!sides && step("previous")}
-      <span className="truncate ps-0.5" dir="auto">
+      <span className="topic-name truncate ps-0.5" dir="auto">
         {topic.title}
       </span>
       <span className="shrink-0 pe-0.5 tabular-nums">

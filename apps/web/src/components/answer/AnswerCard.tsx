@@ -235,7 +235,13 @@ export function AnswerCard({
         aria-label={t("title")}
         className="answer-full"
       >
-        <div className="answer-page" data-testid="answer-full">
+        <div
+          className="answer-page"
+          data-testid="answer-full"
+          // Reading starts at the top, with no button marked before anyone used the keyboard.
+          tabIndex={-1}
+          data-autofocus={arrivedBy ? undefined : true}
+        >
           <div className="answer-head">
             <div className="min-w-0 flex-1">
               {topic && several ? (

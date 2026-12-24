@@ -1018,6 +1018,14 @@ body:has(.speech-line) .bar-shortcuts {
   margin-inline: auto;
   /* Nothing under the clock of a phone, nor under its rounded corners. */
   padding: max(12px, var(--safe-top)) max(12px, var(--safe-side)) env(safe-area-inset-bottom);
+  /* It only holds the keyboard at first: its buttons show where it is. */
+  outline: none;
+}
+/* Beside the buttons of a phone, one letter of the name of the topic says nothing. */
+@media (max-width: 480px) {
+  .answer-page .topic-name {
+    display: none;
+  }
 }
 .answer-page .run-steps {
   width: 100%;

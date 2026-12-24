@@ -536,11 +536,30 @@ test("an answer is laid out: headings, tables, boxes, code to copy and formulas"
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("price = 34 * 2  # for two");
 });
 
+test("an answer is copied with its layout, or kept as a picture", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await ask(page, [...started, answer(FORMATTED), succeeded]);
+  const card = page.getByTestId("answer-card");
+  await card.getByRole("button", { name: "Copy the answer" }).click();
+  const copied = await page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read();
+    return (await item!.getType("text/html")).text();
+  });
+  expect(copied).toContain("<table");
+  await card.getByRole("button", { name: "Other ways to copy" }).click();
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("menuitem", { name: "Save as a picture" }).click(),
+  ]);
+  expect(file.suggestedFilename()).toMatch(/\.png$/);
+});
+
 test("an answer takes the whole window, at its own address", async ({ page }) => {
   await ask(page, [...started, plan(["Find trains"], 1), answer(FORMATTED), succeeded]);
   await page.getByTestId("answer-card").getByRole("button", { name: "Full screen" }).click();
   await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}\/answer\/?$/);
   const full = page.getByTestId("answer-full");
+  await expect(full).toBeFocused();
   await expect(full).toContainText(REQUEST);
   await expect(full.getByRole("heading", { name: "Trains to Lisbon" })).toBeVisible();
   // Its steps are at its top there too.

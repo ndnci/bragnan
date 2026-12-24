@@ -89,8 +89,8 @@ export function CopyAnswer({
         </ActionIcon>
       </Tooltip>
       <Menu position="bottom-end" withinPortal>
-        <Menu.Target>
-          <Tooltip label={t("more")}>
+        <Tooltip label={t("more")}>
+          <Menu.Target>
             <ActionIcon
               variant="subtle"
               color="gray"
@@ -102,8 +102,8 @@ export function CopyAnswer({
             >
               <IconChevronDown size={14} stroke={1.8} aria-hidden="true" />
             </ActionIcon>
-          </Tooltip>
-        </Menu.Target>
+          </Menu.Target>
+        </Tooltip>
         <Menu.Dropdown>
           <Menu.Item leftSection={<IconTextSize size={16} aria-hidden="true" />} onClick={() => void text()}>
             {t("text")}
