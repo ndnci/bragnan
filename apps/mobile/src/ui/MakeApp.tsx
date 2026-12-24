@@ -9,7 +9,7 @@ import { useTranslations } from "use-intl";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "./failure";
-import { Button, Field, Note } from "./kit";
+import { Button, Field, Note, Notice } from "./kit";
 import { Sheet } from "./Sheet";
 
 const LONGEST_NAME = 60;
@@ -53,7 +53,7 @@ export function MakeApp({ runId }: { runId: string }) {
             <Note>{t("private")}</Note>
             <Field label={t("name")} value={title} onChangeText={setTitle} maxLength={LONGEST_NAME} />
             <Note>{t("nameHint")}</Note>
-            {why && <Note tone="danger">{why}</Note>}
+            {why && <Notice tone="danger">{why}</Notice>}
             <Button label={t("make")} busy={make.isPending} onPress={() => make.mutate()} />
           </>
         )}

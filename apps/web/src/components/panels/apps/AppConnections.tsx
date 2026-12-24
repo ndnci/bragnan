@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@mantine/core";
+import { Alert, Button } from "@mantine/core";
 import { IconAlertTriangle, IconApi, IconArrowDown, IconArrowUp, IconPlus } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
@@ -145,37 +145,44 @@ function Needed({
         </Button>
       </div>
       {problem && n.chosen && (
-        <div role="status" className="flex flex-wrap items-center gap-2 text-sm">
-          <IconAlertTriangle size={16} className="shrink-0 text-yellow-600" aria-hidden="true" />
-          <span className="min-w-0 flex-[1_1_200px]">
-            {t(`problems.${problem}`, { connection: n.chosen.name })}
-          </span>
-          {problem === "waiting" ? (
-            <Button size="compact-sm" variant="default" onClick={() => openSettings("apis")}>
-              {t("openApis")}
-            </Button>
-          ) : (
-            <Button
-              size="compact-sm"
-              variant="default"
-              loading={update.isPending}
-              onClick={() =>
-                update.mutate(
-                  {
-                    id: n.chosen!.id,
-                    body: problem === "off" ? { enabled: true } : { allow_changes: true },
-                  },
-                  {
-                    onSuccess: () => void qc.invalidateQueries({ queryKey: ["apps", appId, "page"] }),
-                    onError: notify.error,
-                  },
-                )
-              }
-            >
-              {t(problem === "off" ? "turnOn" : "allowChanges")}
-            </Button>
-          )}
-        </div>
+        <Alert
+          color="yellow"
+          variant="light"
+          role="status"
+          p="xs"
+          icon={<IconAlertTriangle size={16} aria-hidden="true" />}
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="min-w-0 flex-[1_1_200px]">
+              {t(`problems.${problem}`, { connection: n.chosen.name })}
+            </span>
+            {problem === "waiting" ? (
+              <Button size="compact-sm" variant="default" onClick={() => openSettings("apis")}>
+                {t("openApis")}
+              </Button>
+            ) : (
+              <Button
+                size="compact-sm"
+                variant="default"
+                loading={update.isPending}
+                onClick={() =>
+                  update.mutate(
+                    {
+                      id: n.chosen!.id,
+                      body: problem === "off" ? { enabled: true } : { allow_changes: true },
+                    },
+                    {
+                      onSuccess: () => void qc.invalidateQueries({ queryKey: ["apps", appId, "page"] }),
+                      onError: notify.error,
+                    },
+                  )
+                }
+              >
+                {t(problem === "off" ? "turnOn" : "allowChanges")}
+              </Button>
+            )}
+          </div>
+        </Alert>
       )}
       {adding && (
         <AddApi
