@@ -23,6 +23,11 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
+  # The mail server of the tests, below the ports Linux gives to outgoing connections (from 32768 on):
+  # one of those was taken now and then, and the job stopped before its first test.
+  BRAGNAN_TEST_SMTP_PORT: "23025"
+  BRAGNAN_TEST_IMAP_PORT: "23143"
+  BRAGNAN_TEST_MAIL_API_PORT: "23080"
 
 jobs:
   # Which jobs this run has (.github/scripts/what-runs.sh, ADR-0131). Documentation-only pull requests
@@ -126,7 +131,7 @@ jobs:
           GREENMAIL_OPTS: >-
             -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap -Dgreenmail.hostname=0.0.0.0
             -Dgreenmail.api.hostname=0.0.0.0
-        ports: ["53025:3025", "53143:3143", "53080:8080"]
+        ports: ["23025:3025", "23143:3143", "23080:8080"] # those of `env` above
     env:
       TEST_DATABASE_URL: postgres://bragnan_owner:ci-owner@localhost:5432/bragnan
       # `bragnan init` creates roles and databases: its test signs in as the superuser.
