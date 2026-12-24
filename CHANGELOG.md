@@ -12,6 +12,9 @@ its Conventional Commits.
   credit or open your invoices from there: you confirm on the pages of the service. Only the owner sees it, and an instance
   you host yourself has none. The sign-in page of a hosted instance also offers your account at that service first.
 
+### Commands
+- `bragnan demo seed` makes its fictional account again: it refused its own password.
+
 ## 0.10.0 — 2026-12-24
 
 ### On your computer
