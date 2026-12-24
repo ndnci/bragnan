@@ -28,6 +28,8 @@ pub struct AppState {
     pub hub: EventHub,
     /// Vault envelope (master keyring loaded from BRAGNAN_MASTER_KEY_FILE at startup).
     pub envelope: Envelope,
+    /// The service that keeps the tunnels of the ways out open (ADR-0137).
+    pub tunnels: Option<bragnan_ways_out::Tunnels>,
     /// Tools the agents can use (same registry as the worker), for My Bragnan → Permissions.
     pub tools: Registry,
     /// The instance's embedder (memory search), rebuilt when the settings change.
@@ -113,6 +115,7 @@ impl AppState {
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
             local_models: bragnan_agent::local_models::LocalModels::from_config(&cfg, envelope.clone()),
             manager: bragnan_manager::ManagerClient::from_config(&cfg),
+            tunnels: bragnan_ways_out::Tunnels::from_config(&cfg),
             usage: Arc::default(),
             addresses: bragnan_addresses::Addresses::from_config(&cfg),
             model_stand_in: None,

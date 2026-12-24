@@ -876,6 +876,15 @@ pub fn router(state: AppState) -> Router {
             post(routes::automations::cancel),
         )
         .route("/hooks/{id}", post(routes::automations::receive))
+        .route(
+            "/ways-out",
+            get(routes::ways_out::list).post(routes::ways_out::add),
+        )
+        .route(
+            "/ways-out/{id}",
+            axum::routing::patch(routes::ways_out::update).delete(routes::ways_out::delete),
+        )
+        .route("/ways-out/{id}/check", post(routes::ways_out::check))
         .route("/drives", get(routes::drives::list))
         .route("/drives/webdav", post(routes::drives::add_webdav))
         .route("/drives/s3", post(routes::drives::add_s3))
