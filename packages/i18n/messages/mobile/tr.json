@@ -5,7 +5,7 @@
     "save": "Kaydet",
     "back": "Geri",
     "error": "Bir şeyler ters gitti.",
-    "wrongPassword": "Bu şifre doğru değil.",
+    "wrongPassword": "Bu parola doğru değil.",
     "role": "Bu örnekteki rolünüz buna izin vermiyor. Orada insanları yöneten birine sorun.",
     "offline": "{host} adresine ulaşılamıyor. Bağlantınızı kontrol edin.",
     "done": "Tamam",
@@ -82,7 +82,7 @@
     "new": "Yeni istek",
     "putAway": "“{title}” kaldırın",
     "gone": "{time} silinecek",
-    "step": "Adım {at} / {count}: {title}",
+    "step": "Adım {at}/{count}: {title}",
     "state": {
       "queued": "Sırasını bekliyor",
       "running": "Çalışıyor",
@@ -95,23 +95,23 @@
     },
     "held": {
       "label": "“{title}” devam ediyor",
-      "about": "Bir sonraki mesajınız, ne söylerse söylesin, bu konuyla devam eder.",
-      "leave": "Bragnan'ın bir sonraki mesajınızın konusunu seçmesine izin verin."
+      "about": "Bir sonraki mesajınız, açıkça başka bir şeyle ilgili olmadığı sürece bu konuyla devam eder.",
+      "leave": "Bragnan'ın bir sonraki mesajınızın konusunu seçmesine izin verin"
     },
     "search": "Bir talebi kelimeleriyle bulun",
-    "noneFound": "Uygun talep bulunamadı.",
-    "more": "Daha eski talepleri gösterin"
+    "noneFound": "Uygun istek bulunamadı.",
+    "more": "Daha eski istekleri gösterin"
   },
   "answer": {
     "title": "Cevap",
     "showSteps": "Adımları gösterin",
-    "hideSteps": "Adımları gizleyin",
+    "hideSteps": "Adımları gizle",
     "code": "Kod",
     "copyCode": "Kodu kopyalayın",
     "copied": "Kopyalandı",
     "table": "Tablo",
-    "ticked": "Yapıldı",
-    "notTicked": "Yapılmadı",
+    "ticked": "Tamamlandı",
+    "notTicked": "Tamamlanmadı",
     "appMade": "“{name}” taslak olarak hazır. Sitede neler yapabileceğine bakın, ardından yükleyin.",
     "openDraft": "Taslağı aç"
   },
@@ -159,12 +159,12 @@
     "previousPicture": "Önceki resim",
     "nextPicture": "Sonraki resim",
     "pictureAt": "{at} / {total}",
-    "close": "Kapatın",
+    "close": "Kapat",
     "copyColor": "Bu rengi kopyalayın",
     "copied": "Kopyalandı",
     "tryValues": "Diğer değerleri deneyin",
     "reset": "İlk değerlere dönün",
-    "send": "Gönderin",
+    "send": "Gönder",
     "sendChoice": "Seçimimi gönder",
     "chooseMany": "Önce en az bir tanesinin kaç tane olduğunu seçin.",
     "howMany": "Kaç tane: {title}",
@@ -179,7 +179,7 @@
     "sentShort": "Gönderildi",
     "sent": "Cevabınız zaten gönderildi.",
     "readOnly": "Sadece konuşmanın içinde cevap verebilirsiniz.",
-    "choose": "Seçin",
+    "choose": "Seç",
     "chooseOne": "Önce bir veya daha fazla cevap seçin.",
     "writeOne": "Önce cevabınızı yazın.",
     "recommended": "Önerilen",
@@ -272,7 +272,7 @@
     "choose": "Seçin",
     "search": "Listeyi arayın",
     "nothing": "Eşleşen bir şey yok.",
-    "close": "Kapatın",
+    "close": "Kapat",
     "done": "Tamam",
     "monthBefore": "Önceki ay",
     "monthAfter": "Sonraki ay"
@@ -285,8 +285,8 @@
     "keyKept": "Denenir, ardından kasanızda saklanır. Asistan onu asla görmez.",
     "changes": "Orada değişiklik yapmasına izin verin, sadece okuma değil",
     "changesAsked": "Orada değişiklik yapmasına izin verin, sadece okuma değil: asistanınız bunu ister.",
-    "approve": "Onaylayın ve bağlanın",
-    "decline": "Reddedin",
+    "approve": "Onayla ve bağlan",
+    "decline": "Reddet",
     "onSite": "Sitedeki her şeyi görün",
     "added": "{name} bağlandı",
     "declined": "Bu bağlantı reddedildi veya sonradan kaldırıldı.",
@@ -312,7 +312,7 @@
     "anyAddress": "Diğer seçenekler, site ne olursa olsun herhangi bir adresle ilgilidir.",
     "sameAction": "Diğer seçenekler, bunu yapmak istediği her seferle ilgilidir.",
     "oneByOne": "Tek tek",
-    "denyAll": "Bunları reddedin"
+    "denyAll": "Bunları reddet"
   },
   "inbox": {
     "approvals": "Cevabınızı bekliyor",
@@ -351,7 +351,7 @@
     "add": "Görev ekle",
     "placeholder": "Ekmek al",
     "empty": "Yapılacak görev yok.",
-    "due": "Son tarih {date}",
+    "due": "Son tarih: {date}",
     "complete": "{title} tamamlandı olarak işaretle",
     "reopen": "{title} tamamlanmadı olarak işaretle",
     "showDone": "Tamamlanan görevleri göster",
@@ -386,8 +386,8 @@
     "saveMine": "Kendiminkini kaydedin"
   },
   "memory": {
-    "title": "Hafıza",
-    "search": "Hafızanızda ara",
+    "title": "Bellek",
+    "search": "Belleğinizde ara",
     "empty": "Hiçbir şey bulunamadı.",
     "recent": "Yakın zamanda öğrenilenler",
     "forget": "Unut",
@@ -426,7 +426,7 @@
     "signedOut": "Bu telefon {host} üzerinden çıkış yaptı. Devam etmek için tekrar eşleştirin.",
     "support": {
       "title": "Destek",
-      "about": "Discord'da bir soru sorun veya GitHub'da bir hata ya da fikir bildirin. Her ikisi de herkese açıktır: asla bir şifre veya özel bir konuşmayı oraya göndermeyin.",
+      "about": "Discord'da bir soru sorun veya GitHub'da bir hata ya da fikir bildirin. Her ikisi de herkese açıktır: asla bir parola veya özel bir konuşmayı oraya göndermeyin.",
       "discord": "Discord'a katıl",
       "issues": "GitHub'ı aç"
     }
@@ -453,23 +453,23 @@
   "private": {
     "start": "Özel",
     "about": {
-      "with_memory": "Bragnan, sizin hakkınızda bildikleriyle yanıt verir ve bu konuşmadan hiçbir şey hatırlamaz.",
-      "blank": "Model sizin hakkınızda hiçbir şey bilmez: adınız, hafızanız, dosyalarınız, takviminiz hakkında hiçbir bilgisi yoktur. Bragnan bu konuşmadan hiçbir şey hatırlamaz."
+      "with_memory": "Bragnan sizin hakkınızda bildikleriyle yanıt verir ve bu konuşmadan hiçbir şey hatırlamaz.",
+      "blank": "Model sizin hakkınızda hiçbir şey almaz: adınız, belleğiniz, dosyalarınız, takviminiz yok. Bragnan bu konuşmadan hiçbir şey hatırlamaz."
     },
-    "goes": "Konuşma, son mesajından {time} sonra silinir.",
-    "limits": "Modelin sağlayıcısı mesajlarınızı almaya devam eder. Bragnan'ın sözünüzle oluşturduğu veya gönderdiği şeyler kalır ve eklediğiniz dosyalar da öyle.",
+    "goes": "Sohbet, son mesajından {time} sonra silinir.",
+    "limits": "Modelin sağlayıcısı mesajlarınızı hâlâ alır. Bragnan'ın sizin sözünüzle yaptığı veya gönderdiği şeyler kalır, eklediğiniz dosyalar da öyle.",
     "chip": {
       "with_memory": "Özel",
-      "blank": "Özel, hafızasız"
+      "blank": "Özel, belleksiz"
     },
-    "leave": "Bu özel konuşmadan ayrıl",
-    "deleteNow": "Şimdi sil",
+    "leave": "Bu özel sohbetten ayrılın",
+    "deleteNow": "Şimdi silin",
     "deleteSure": "Mesajlar, adımlar ve yanıtlar kalıcı olarak silinir. Hâlâ çalışan şeyler durdurulur."
   },
   "helpers": {
     "title": "Yardımcılar iş başında",
     "count": "{count, plural, one {# yardımcı} other {# yardımcı}}",
-    "working": "{count, plural, one {# yardımcı} other {# yardımcı}}, {working} iş başında",
+    "working": "{count, plural, one {# yardımcı} other {# yardımcı}}, {working} çalışıyor",
     "named": "Yardımcı {number} · {goal}",
     "nameless": "Yardımcı {number}",
     "state": {
@@ -491,7 +491,7 @@
     "sphere": "Rengi ve hareketi ne yaptığını gösterir. Konuşmak için küreye dokunun veya parmağınızla döndürün.",
     "composer": "Burada istediğinizi sorun. Ataşla fotoğraf ve dosya ekleyin, mikrofon söylediklerinizi yazar; + ile de derin araştırmayı, modeli veya bütçeyi seçin. Çalışırken yaptığı şey kürenin üzerinde görünür.",
     "tabsTitle": "Ve geri kalan her şey",
-    "tabs": "Gelen kutunuz, görevleriniz ve dosyalarınız. Son simge hafızayı ve ayarları açar; ayarlarda bu simgelerin adlarını gösterebilirsiniz."
+    "tabs": "Gelen kutunuz, görevleriniz ve dosyalarınız. Son simge belleği ve ayarları açar; ayarlarda bu simgelerin adlarını gösterebilirsiniz."
   },
   "imports": {
     "server": "Bir sunucudan (SSH), web uygulamasında",

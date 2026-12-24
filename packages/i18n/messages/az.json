@@ -8,14 +8,14 @@
     "loading": "Yüklənir…",
     "retry": "Yenidən cəhd edin",
     "cancel": "Ləğv et",
-    "confirm": "Təsdiqlə",
+    "confirm": "Təsdiq et",
     "confirmTitle": "Əminsiniz?",
     "delete": "Sil",
     "close": "Bağla",
     "copy": "Kopyala",
     "copied": "Kopyalandı",
-    "save": "Yadda saxla",
-    "saved": "Yadda saxlanıldı",
+    "save": "Saxla",
+    "saved": "Saxlanıldı",
     "back": "Geri",
     "continue": "Davam et",
     "finish": "Bitir",
@@ -323,7 +323,7 @@
       "outgoing": "Gedən e-poçt",
       "server": "Server",
       "calendars": "Təqvimlər",
-      "drives": "Disk sürücüləri",
+      "drives": "Bulud yaddaşları",
       "members": "Üzvlər",
       "roles": "Rollar",
       "autonomy": "Muxtariyyət",
@@ -394,7 +394,7 @@
       "managedBadge": "Daxildir",
       "managed": "Hostinqinizlə birlikdə gəlir: heç nə qurmağa ehtiyac yoxdur.",
       "noModels": "Mövcud modelləri yükləmək üçün bağlantını sınayın.",
-      "onlyCreates": "Bu xidmət yaradır, mesajlara cavab vermir. Nə üçün istifadə edildiyi “Modellər” siyahısında seçilir.",
+      "onlyCreates": "Bu xidmət yaradır, mesajlara cavab vermir. Nə üçün istifadə edildiyi “Modellər üçün” siyahısında seçilir.",
       "replaceKey": "Açarı dəyişdir",
       "saveKey": "Açarı yadda saxla",
       "caps": {
@@ -428,15 +428,15 @@
       "devVmOnlyShort": "yalnız dev VM",
       "sharing": {
         "label": "Hər kəslə paylaş",
-        "unshareTitle": "{name} paylaşımını dayandırsın?",
+        "unshareTitle": "{name} paylaşımı dayandırılsın?",
         "shareTitle": "{name} hər kəslə paylaşılsın?",
         "unshareIntro": "Bu, öz açarı ilə sizin şəxsi provayderiniz olur. Başqa heç kim onu istifadə edə və ya qiymətlərini görə bilməz.",
         "shareIntro": "Bu nüsxədəki hər kəs onu istifadə edə bilər. İstifadə etdikləri şey, heç vaxt görmədikləri açarına hesablanır.",
         "affected": "İndi kim istifadə edir",
-        "by_default": "{count, plural, one {# nəfər öz provayderi olmadığı üçün istifadə edir} other {# nəfər öz provayderi olmadığı üçün istifadə edirlər}}",
-        "people": "{count, plural, one {# nəfər modellərində seçdi} other {# nəfər modellərində seçdilər}}",
-        "workspaces": "{count, plural, one {# iş sahəsi istifadə edir} other {# iş sahələri istifadə edirlər}}",
-        "voice": "{count, plural, one {# nəfər səs üçün istifadə edir} other {# nəfər səs üçün istifadə edirlər}}",
+        "by_default": "{count, plural, one {# nəfər öz provayderi olmadığı üçün istifadə edir} other {# nəfər öz provayderi olmadığı üçün istifadə edir}}",
+        "people": "{count, plural, one {# nəfər modellərində seçib} other {# nəfər modellərində seçib}}",
+        "workspaces": "{count, plural, one {# iş sahəsi istifadə edir} other {# iş sahəsi istifadə edir}}",
+        "voice": "{count, plural, one {# nəfər səs üçün istifadə edir} other {# nəfər səs üçün istifadə edir}}",
         "nobody": "Başqa heç kim istifadə etmir.",
         "fallback": "Bragnan onların seçdiyi növbəti modeli və ya başqa paylaşılan provayderi istifadə edir. Heç biri yoxdursa, özlərinə məxsus birinə ehtiyac duyurlar. Yenidən paylaşsanız, seçimləri yenidən işləyəcək.",
         "unshare": "Paylaşımı dayandır",
@@ -575,7 +575,7 @@
         "external": "Bragnan xaricində hərəkət edir: məsələn, göndərir, rezerv edir və ya ödəyir."
       },
       "toolsHelpFree": "Burada Bragnan öz başına hərəkət edir və yalnız administratorun həmişə soruşulanlar siyahısında saxladıqları üçün soruşur. Aşağıda seçdiyiniz qayda birinci sayılır və Bragnan onu heç vaxt dəyişə bilməz.",
-      "freeNote": "Bragnan diqqətli olsaydı, əvvəlcə soruşardı. Burada öz başına işləyir: soruşulması üçün \"Sor\" seçin.",
+      "freeNote": "Bragnan diqqətli olsaydı, əvvəlcə soruşardı. Burada öz başına işləyir: soruşulması üçün “Sor” seçin.",
       "grants": {
         "title": "Cavablarınızla icazə verilənlər",
         "help": "Bragnan sizdən soruşduqda birdən çox sorğu üçün icazə verdiyiniz şeylər. Geri götürün, o yenidən soruşacaq.",
@@ -712,7 +712,7 @@
       "alertAt": "{percent}% xəbərdarlıq",
       "add": "Yeni limit",
       "scopeLabel": "Tətbiq olunur",
-      "workspace": "İş məkanı",
+      "workspace": "İş sahəsi",
       "periodLabel": "Dövr",
       "moneyLimit": "Məbləğ ({currency})",
       "tokenLimit": "Tokenlər",
@@ -724,7 +724,7 @@
       "byAdminInfo": "Bu limit administrator tərəfindən təyin edilib: yalnız administrator dəyişə bilər.",
       "currencyNeeds": "Əvvəlcə başqa bir valyuta seçin.",
       "needsAmount": "Məbləğ, token sayı və ya hər ikisini daxil edin.",
-      "everyoneIntro": "Bütün nüsxə və ya iş məkanı üçün limitlər və insanların özləri üçün təyin etdikləri. Sərt limit Bragnanı dayandırır; yumşaq limit yalnız xəbərdarlıq edir.",
+      "everyoneIntro": "Bütün nüsxə və ya iş sahəsi üçün limitlər və insanların özləri üçün təyin etdikləri. Sərt limit Bragnanı dayandırır; yumşaq limit yalnız xəbərdarlıq edir.",
       "someone": "Başqa biri"
     },
     "usage": {
@@ -892,7 +892,7 @@
       "removeAndWords": "Sil və yalnız sözləri axtar",
       "removeWhatByHand": "Onun faylları bu serverdən silinir. Bragnanın siyahısında deyil, ona görə də buradan yenidən quraşdırıla bilməz.",
       "providerIntro": "Bu serverdə paylaşılan provayder mətnlərinizi rəqəmlərə çevirir. Şəbəkənizdən kənar bir provayder mətnlərinizi qəbul edir.",
-      "noShared": "Hələ heç bir provayder paylaşılmayıb. Administrasiya bölməsində, Paylaşılan modellər altında birini paylaşın.",
+      "noShared": "Hələ heç bir provayder paylaşılmayıb. İdarəetmə bölməsində, Paylaşılan modellər altında birini paylaşın.",
       "useProvider": "Bu provayderi istifadə edin",
       "wordsIntro": "Axtarış yalnız yazdığınız sözləri tapır. Model tələb olunmur və heç bir şey indekslənmir.",
       "wordsChosen": "Axtarış artıq yalnız sözlərdən istifadə edir.",
@@ -975,25 +975,25 @@
       },
       "workshop": {
         "label": "Emalatxana",
-        "hint": "Hər kəs köməkçisinin proqram təminatı quraşdırdığı və saxladığı bir yer əldə edir: alətlər, kitabxanalar, layihələr. Sandbox öz görüntüsünü (təxminən {$workshopImageMb} MB) yükləyir; server başqa cür demədiyi halda hər emalatxana {$workshopGb} GB-a qədər yer tutur. Söndürüldükdə görüntü silinir və insanların quraşdırdıqları qalır, yenidən açıldıqda istifadə üçün.",
-        "missing": "Sandbox emalatxana təklif etmir: bunun üçün gVisor və serverdə BRAGNAN_SANDBOX_WORKSHOP_IMAGE tələb olunur.",
-        "downloading": "Emalatxananın görüntüsü yüklənir (təxminən {$workshopImageMb} MB)…",
+        "hint": "Hər kəs köməkçisinin proqram təminatı quraşdırdığı və saxladığı bir yer əldə edir: alətlər, kitabxanalar, layihələr. Qum qutusu öz görüntüsünü (təxminən {$workshopImageMb} MB) endirir; server başqa cür demədiyi halda hər emalatxana {$workshopGb} GB-a qədər yer tutur. Söndürüldükdə görüntü silinir və insanların quraşdırdıqları qalır, yenidən açıldıqda istifadə üçün.",
+        "missing": "Qum qutusu emalatxana təklif etmir: bunun üçün gVisor və serverdə BRAGNAN_SANDBOX_WORKSHOP_IMAGE tələb olunur.",
+        "downloading": "Emalatxananın görüntüsü endirilir (təxminən {$workshopImageMb} MB)…",
         "ready": "Emalatxananın görüntüsü serverdədir.",
-        "failed": "Emalatxananın görüntüsü yüklənə bilmədi: {error}. Yenidən cəhd etmək üçün seçimi söndürüb açın."
+        "failed": "Emalatxananın görüntüsü endirilə bilmədi: {error}. Yenidən cəhd etmək üçün seçimi söndürüb açın."
       },
       "sites": {
         "title": "Proqramların çata biləcəyi saytlar",
-        "help": "Köməkçinin yazdığı proqramlar, MCP serverləri və brauzeri bu serverin filtrindən keçir. Onlar yalnız burada və sandbox tərəfindən icazə verilən saytlara çatır.",
-        "ceiling": "Sandbox icazə verir: {sites}. Bu limit Bragnanın quraşdırıldığı yerdə müəyyən edilir; buradakı siyahı onu yalnız daralda bilər.",
+        "help": "Köməkçinin yazdığı proqramlar, MCP serverləri və brauzeri bu serverin filtrindən keçir. Onlar yalnız burada və qum qutusu tərəfindən icazə verilən saytlara çatır.",
+        "ceiling": "Qum qutusu icazə verir: {sites}. Bu limit Bragnanın quraşdırıldığı yerdə müəyyən edilir; buradakı siyahı onu yalnız daralda bilər.",
         "all": "Qum qutusunun icazə verdiyi hər şey",
-        "allHelp": "Öz siyahınız yoxdur: limit Bragnanın quraşdırıldığı sandbox üçün müəyyən edilmişdir.",
+        "allHelp": "Öz siyahınız yoxdur: limit Bragnanın quraşdırıldığı qum qutusu üçün müəyyən edilmişdir.",
         "every": "Bütün saytlar",
-        "everyHelp": "İstənilən ictimai sayt: sandbox bu serverdə heç bir limit təyin etmir. Öz şəbəkəniz bağlı qalır, Bragnanın quraşdırıldığı yerdə ona açılan xidmətlər istisna olmaqla.",
+        "everyHelp": "İstənilən ictimai sayt: qum qutusu bu serverdə heç bir limit təyin etmir. Öz şəbəkəniz bağlı qalır, Bragnanın quraşdırıldığı yerdə ona açılan xidmətlər istisna olmaqla.",
         "only": "Yalnız bu saytlar",
         "onlyHelp": "Aşağıda yazdığınız saytlar və başqa heç biri. Başqa birinə ehtiyacı olan proqram, məsələn, paket quraşdırmaq üçün, rədd edilir.",
         "label": "Saytlar",
         "format": "Hər sətirdə bir: host (pypi.org), onun alt domenləri (*.github.com) və ya şəbəkənizdəki xidmət üçün host:port.",
-        "save": "Saytları yadda saxla",
+        "save": "Saytları saxla",
         "invalid": "Bunlardan biri host, *.domain və ya host:port deyil.",
         "tooMany": "Ən çoxu {$sites} sayt.",
         "needs": "Heç olmasa bir sayt yazın və ya hamısına icazə verin."
@@ -1014,7 +1014,7 @@
         },
         "setUpFirst": "İdarəetmədəki ekranı onu qurur. Sonra onun olduğunu deyin: soruşanlara bildirilir.",
         "open": "Onun ekranını açın",
-        "there": "O var",
+        "there": "O, var",
         "accept": "Hamı üçün yandırın",
         "decline": "Rədd et",
         "accepted": "Yandırıldı: {feature}. İstəyən şəxslərə bildirilir.",
@@ -1197,9 +1197,9 @@
         "intro": "Onlar diskdə {size} yer tutur. Buradakı hər kəs onları Modellər bölməsində seçə bilər.",
         "introEmpty": "Buradakı hər kəs sizin quraşdırdığınız modelləri Modellər bölməsində seçə bilər.",
         "empty": "Hələ model yoxdur. Kataloqdan birini seçin.",
-        "default": "Defolt",
+        "default": "Susmaya görə",
         "defaultInfo": "“Bu server”in, modellərindən birini seçməmiş insanlara cavab verdiyi model.",
-        "makeDefault": "Onu defolt et"
+        "makeDefault": "Onu susmaya görə et"
       },
       "remove": {
         "open": "Sil",
@@ -1343,7 +1343,7 @@
       "too_many": "Çox sayda maddə.",
       "too_large": "Çox böyük.",
       "length": "Yanlış uzunluq.",
-      "contains_secret": "Gizli məlumata bənzəyir: onu əvəzinə anbarda saxlayın.",
+      "contains_secret": "Gizli məlumata bənzəyir: onu əvəzinə seyfdə saxlayın.",
       "critical_requires_approval": "Kritik hərəkətlər həmişə təsdiqinizi tələb edir.",
       "local_requires_admin": "Yalnız bir administrator yerli ünvanlara icazə verə bilər.",
       "not_allowed": "İcazə verilmir.",
@@ -1419,7 +1419,7 @@
       "no_local": "Bu serverdə səs xidməti yoxdur.",
       "no_voice": "Bu provayder heç bir nitq təklif etmir.",
       "secret": "O, sirr kimi görünən bir şey saxlayır. Əvvəlcə onu çıxarın.",
-      "locked": "Anbar qıfıllanıb. Əvvəlcə onu açın.",
+      "locked": "Seyf qıfıllanıb. Əvvəlcə onu açın.",
       "too_frequent": "Bu çox tez-tez işləyir: iki işləmə arasında ən azı {$scheduleMinutes} dəqiqə buraxın.",
       "missing": "Bu hələ bu serverdə quraşdırılmayıb.",
       "not_a_script": "Bu avtomatlaşdırma proqram işlətmir.",
@@ -1541,7 +1541,7 @@
       "model_gone": "Modelin faylı artıq Fayllarda deyil: ondan daha istifadə edilə bilməz. Onun hesabatı qalır.",
       "no_known_column": "Bu cədvəldə modelin tanıdığı sütunlardan heç biri yoxdur.",
       "not_set_up": "Bu xidmət bu serverdə qurulmayıb.",
-      "too_few": "Hələ kifayət qədər deyil.",
+      "too_few": "Hələ kifayət qədər yoxdur.",
       "wireguard_file": "Bu WireGuard faylı deyil.",
       "wireguard_route": "Bu fayl bütün trafikin keçməsinə icazə vermir: onun “AllowedIPs” hissəsi 0.0.0.0/0 olmalıdır.",
       "wireguard_endpoint": "Bu fayl hara qoşulacağını göstərmir (onun “Endpoint” hissəsi).",
@@ -1575,9 +1575,9 @@
   },
   "run": {
     "you": "Siz",
-    "stopped": "Sizin tələbinizlə dayandırıldı.",
+    "stopped": "Sizin sorğunuzla dayandırıldı.",
     "failed": "Bragnan cavab verə bilmədi.",
-    "openModels": "Model parametrlərini açın",
+    "openModels": "Model parametrlərini aç",
     "thinking": "Düşünür…",
     "usage": "{model} · {tokens} token",
     "agent": "Bragnan",
@@ -1631,8 +1631,8 @@
       "what": "Etmək istədiyi şey",
       "named": "{name}:",
       "fields": {
-        "request": "Tələb",
-        "key": "Sizin xəzinənizdən açar",
+        "request": "Sorğu",
+        "key": "Sizin seyfinizdən açar",
         "sent_as": "Kimi göndərilib",
         "headers": "Başlıqlar",
         "body": "Göndərilən məzmun",
@@ -1734,8 +1734,8 @@
       "person": "Kartı aç",
       "file": "Faylı aç",
       "app": "Tətbiqi aç",
-      "api": "API-ləri açın",
-      "workshop": "Emalatxananı açın"
+      "api": "API-ləri aç",
+      "workshop": "Emalatxananı aç"
     },
     "created": {
       "title": "Yaradılanlar",
@@ -1744,7 +1744,7 @@
     },
     "live": {
       "open": "Brauzeri izlə",
-      "pictures": "{count, plural, one {Brauzerin şəklinə baxın} other {Brauzerin # şəklinə baxın}}"
+      "pictures": "{count, plural, one {Brauzerin şəklinə bax} other {Brauzerin # şəklinə bax}}"
     },
     "stopping": "Dayandırıram…",
     "codeOmitted": "(kod ekranda göstərilir)",
@@ -1763,7 +1763,7 @@
       "kept_model_cleared": "Hər mesaj üçün seçdiyiniz model artıq istifadə edilə bilməz, buna görə seçim silindi. Mesajınızı yenidən göndərin: ayarlarınız modeli seçir."
     },
     "chooseModel": "Başqa model seç",
-    "useSettings": "Mən ayarlarımdan istifadə et",
+    "useSettings": "Ayarlarımdan istifadə et",
     "settingsBack": "Ayarlarınız modeli yenidən seçir.",
     "request": "Sizin sorğunuz",
     "stage": {
@@ -1830,7 +1830,7 @@
       "change": "Büdcəni və ya vaxtı dəyiş",
       "conclude": "Nəyin varsa ver",
       "hint": "Daha çox ver: instansiyanın bir sorğuya icazə verdiyi qədər. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
-      "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini Administrasiya, Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
+      "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini İdarəetmə, Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
       "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan."
     },
     "reports": {
@@ -1931,7 +1931,7 @@
     },
     "held": {
       "label": "“{title}” davam edir",
-      "about": "Növbəti mesajınız nə deyirsə-desin, bu mövzu ilə davam edir.",
+      "about": "Növbəti mesajınız, açıq şəkildə başqa bir şey haqqında olmadıqca, bu mövzu ilə davam edir.",
       "leave": "Bragnanın növbəti mesajınızın mövzusunu seçməsinə icazə verin"
     },
     "keep": {
@@ -1962,15 +1962,15 @@
     "title": "Cavab",
     "text": "Cavabın mətni",
     "steps": "Bu sorğunun addımları",
-    "showSteps": "Addımları göstərin",
-    "hideSteps": "Addımları gizlədin",
+    "showSteps": "Addımları göstər",
+    "hideSteps": "Addımları gizlət",
     "everything": "Bu sorğu haqqında hər şeyi gör",
     "fullScreen": "Tam ekran",
-    "smaller": "Tam ekrandan çıxın",
+    "smaller": "Tam ekrandan çıx",
     "toTop": "Başlanğıca get",
     "toEnd": "Sona get",
     "code": "Kod",
-    "copyCode": "Kodu kopyalayın",
+    "copyCode": "Kodu kopyala",
     "copied": "Kopyalandı",
     "table": "Cədvəl",
     "ticked": "Tamamlandı",
@@ -2026,8 +2026,8 @@
     "seriesName": "Seriya",
     "value": "Dəyər",
     "others": "Digərləri",
-    "up": "yuxarı getdiniz",
-    "down": "aşağı getdiniz",
+    "up": "yuxarı getdi",
+    "down": "aşağı getdi",
     "of": "{value} / {max}",
     "now": "İndi",
     "done": "hazır",
@@ -2042,13 +2042,13 @@
     "previousPicture": "Əvvəlki şəkil",
     "nextPicture": "Növbəti şəkil",
     "pictureAt": "{at} / {total}",
-    "close": "Bağlayın",
-    "copyColor": "Bu rəngi kopyalayın",
+    "close": "Bağla",
+    "copyColor": "Bu rəngi kopyala",
     "copied": "Kopyalandı",
     "tryValues": "Başqa dəyərlər sınayın",
     "reset": "İlk dəyərlərə qayıdın",
-    "send": "Göndərin",
-    "sendChoice": "Seçimimi göndərin",
+    "send": "Göndər",
+    "sendChoice": "Seçimimi göndər",
     "chooseMany": "Əvvəlcə ən azı birinin neçə olduğunu seçin.",
     "howMany": "Neçə: {title}",
     "less": "Bir ədəd az",
@@ -2057,12 +2057,12 @@
     "moreOf": "Bir ədəd çox: {title}",
     "least": "Minimum: {n}",
     "most": "Maksimum: {n}",
-    "savePdf": "Çap edin və ya PDF kimi saxlayın",
-    "share": "Paylaşın",
+    "savePdf": "Çap et və ya PDF kimi saxla",
+    "share": "Paylaş",
     "sentShort": "Göndərildi",
     "sent": "Cavabınız artıq göndərilib.",
     "readOnly": "Yalnız söhbətin özündə cavab verə bilərsiniz.",
-    "choose": "Seçin",
+    "choose": "Seç",
     "chooseOne": "Əvvəlcə bir və ya daha çox cavab seçin.",
     "writeOne": "Cavabınızı əvvəlcə yazın.",
     "recommended": "Tövsiyə olunan",
@@ -2075,7 +2075,7 @@
     "tones": {
       "info": "Məlumat",
       "good": "Xoş xəbər",
-      "warning": "Diqqətli olun",
+      "warning": "Diqqət",
       "danger": "Təhlükə",
       "neutral": "İpucu"
     },
@@ -2173,7 +2173,7 @@
       "lexical": "Sözlərə görə axtar"
     },
     "private": {
-      "label": "Hələlik heç nəyi xatırlamayın",
+      "label": "Hələlik heç nəyi xatırlama",
       "on": "Bütün hesabınız üçün: heç nə yadda saxlanılmır və bu müddətdə yazılanlar bir gündən sonra silinir. Bragnanın sizin haqqınızda artıq bildikləri hələ də istifadə olunur.",
       "off": "Bragnan söhbətlərinizdən öyrənir. Bunu yandırmaqla, hamısı üçün öyrənməni dayandırın. Yalnız bir söhbət üçün, onu özəl olaraq göndərin: göndər düyməsinin yanındakı menyu."
     },
@@ -2267,7 +2267,7 @@
     },
     "filing": {
       "title": "Öz-özünə fayllanan sorğular",
-      "about": "Siz yazırsınız; Bragnan bunun nə haqqında olduğunu tapır. Tətilləriniz haqqında sualdan sonra, avtomobiliniz haqqında olan sual avtomobiliniz mövzusuna gedir, hətta tətilləriniz kartı açıq olsa belə. Baloncuk sorğunun hara getdiyini göstərir, geri qaytarma düyməsi ilə. Sabitlənmiş mövzu içində yazdıqlarınızı saxlayır.",
+      "about": "Siz yazırsınız; Bragnan bunun nə haqqında olduğunu tapır. Tətilləriniz haqqında sualdan sonra, avtomobiliniz haqqında olan sorğu avtomobiliniz mövzusuna gedir, hətta tətilləriniz kartı açıq olsa belə. Baloncuk sorğunun hara getdiyini göstərir, geri qaytarma düyməsi ilə. Sabitlənmiş mövzu içində yazdıqlarınızı saxlayır.",
       "label": "Bir sorğu başqa bir şey haqqında olduqda",
       "value_instance": "Administratorlarınızın seçdiyi",
       "value_auto": "Onu köçür və mənə de",
@@ -2291,17 +2291,17 @@
       "memoriesInfo": "Bragnanın bu mövzu haqqında xatırladıqları",
       "activeInfo": "Bu mövzudakı son mesaj",
       "pinned": "Sabitlənmiş",
-      "pin": "Bu söhbətə sabitləyin",
-      "unpin": "Sabitləməni ləğv edin",
-      "archive": "Arxivləşdirin",
+      "pin": "Bu söhbətə sabitlə",
+      "unpin": "Sabitləməni ləğv et",
+      "archive": "Arxivləşdir",
       "unarchive": "Bərpa edin",
       "noMessages": "Bu mövzuda mesaj yoxdur.",
       "you": "Siz",
       "agent": "Bragnan",
       "splitTitle": "Seçilmiş mesajlar üçün yeni mövzu",
-      "split": "{count, plural, one {# mesajı köçürün} other {# mesajı köçürün}}",
+      "split": "{count, plural, one {# mesajı köçür} other {# mesajı köçür}}",
       "mergeInto": "Birləşdiriləcək",
-      "merge": "Birləşdirin",
+      "merge": "Birləşdir",
       "pinnedInfo": "Mövzularınızın yuxarısında qalır.",
       "splitNeeds": "Ən azı bir mesajı işarələyin və başlıq yazın.",
       "mergeNeeds": "Əvvəlcə digər mövzunu seçin."
@@ -2320,7 +2320,7 @@
         "failed": "Oxuna bilmədi"
       },
       "passages": "{count, plural, one {# parça} other {# parça}}",
-      "share": "Paylaşın",
+      "share": "Paylaş",
       "passagesButton": "Parçaları göstər",
       "download": "Orijinalı endir",
       "statusesInfo": {
@@ -2335,7 +2335,7 @@
       "shareTitle": "Sənəd paylaş",
       "shareIntro": "Seçdiyiniz məkanın üzvləri “{title}” oxuya bilər və onların Bragnanı sitat gətirə bilər. Bragnanın ondan öyrəndikləri sizin olaraq qalır.",
       "shareWith": "Paylaşılacaq",
-      "shareButton": "Paylaşın",
+      "shareButton": "Paylaş",
       "sharedDone": "{space} məkanında paylaşıldı."
     },
     "notes": {
@@ -2343,7 +2343,7 @@
       "intro": "Qeyd kiçik bir sənəddir: Bragnan onu axtarıb sitat gətirə bilər.",
       "name": "Başlıq",
       "text": "Qeyd (Markdown)",
-      "save": "Qeydi yadda saxlayın"
+      "save": "Qeydi yadda saxla"
     },
     "graph": {
       "title": "Bilik qrafı",
@@ -2507,7 +2507,7 @@
       "allow": "Bundan sonra icazə ver",
       "ask": "Məndən soruşmağa davam et",
       "allowed": "Bragnan artıq bunu soruşmayacaq. Geri qaytarmaq üçün: {place}.",
-      "notification": "{count, plural, one {Açmadan {count} “{name}” mesajını silmisiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?} other {Açmadan ard-arda {count} “{name}” mesajını silmisiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?}}",
+      "notification": "{count, plural, one {Açmadan {count} “{name}” mesajını sildiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?} other {Açmadan ard-arda {count} “{name}” mesajını sildiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?}}",
       "stop": "Göndərməyi dayandır",
       "send": "Göndərməyə davam et",
       "stopped": "Bu mesajlar indi tətbiqdə qalır. Geri qaytarmaq üçün: {place}."
@@ -2647,13 +2647,13 @@
       "removeDependency": "“{title}” üçün gözləməyi dayandır",
       "blocking": "Gecikdirir: {titles}",
       "addDependency": "Başqa tapşırığı gözlə…",
-      "noCandidates": "Bu iş məkanında başqa açıq tapşırıq yoxdur.",
-      "links": "Linklər",
-      "noLinks": "Link yoxdur.",
-      "removeLink": "Linki sil {title}",
-      "addLink": "Veb linki əlavə et",
+      "noCandidates": "Bu iş sahəsində başqa açıq tapşırıq yoxdur.",
+      "links": "Keçidlər",
+      "noLinks": "Keçid yoxdur.",
+      "removeLink": "{title} keçidini sil",
+      "addLink": "Veb keçidi əlavə et",
       "reminders": "Xatırlatmalarım",
-      "noReminders": "Xatırlatma yox. Yalnız sən xatırlatmalarını görürsən.",
+      "noReminders": "Xatırlatma yox. Yalnız siz xatırlatmalarınızı görürsünüz.",
       "removeReminder": "Xatırlatmanı sil",
       "addReminder": "Mənə xatırlat",
       "newReminder": "Xatırlatma əlavə et",
@@ -2685,7 +2685,7 @@
       "title": "Tarixçə",
       "show": "Tarixçəni göstər",
       "agentOf": "Bragnan ({name} üçün)",
-      "you": "Sən",
+      "you": "Siz",
       "someone": "Kimsə",
       "kinds": {
         "created": "yaratdı",
@@ -2693,8 +2693,8 @@
         "updated": "dəyişdirdi",
         "dependency_added": "başqa bir tapşırığı gözləməyə qoydu",
         "dependency_removed": "gözləməni sildi",
-        "link_added": "link əlavə etdi",
-        "link_removed": "linki sildi",
+        "link_added": "keçid əlavə etdi",
+        "link_removed": "keçidi sildi",
         "reminder_added": "xatırlatma təyin etdi",
         "repeated": "növbətini əlavə etdi"
       },
@@ -3241,7 +3241,7 @@
       "tested": "Test keçdi",
       "testedInfo": "Bragnan bu versiyanı qum qutusunda bir dəfə işə saldı və xətasız başa çatdı. Nəticəsi aşağıdadır.",
       "testFailed": "Test uğursuz oldu",
-      "testFailedInfo": "Bragnan-ın bu versiyanın son testi xəta ilə başa çatdı. Nəticəsi aşağıdadır: Bragnan-dan düzəltməsini xahiş edin.",
+      "testFailedInfo": "Bragnanın bu versiyanın son testi xəta ilə başa çatdı. Nəticəsi aşağıdadır: Bragnandan düzəltməsini xahiş edin.",
       "approvedLine": "“{name}”: {version} versiyası təsdiqləndi və işləyir.",
       "declinedLine": "“{name}”: təsdiq gözləyən versiya yoxdur.",
       "open": "Aç",
@@ -3335,20 +3335,20 @@
     "progress": "{name} yüklənir",
     "dropHint": "Faylları bu qovluğa yükləmək üçün buraya sürükləyin.",
     "editor": {
-      "edit": "Redaktə edin",
+      "edit": "Redaktə et",
       "newFile": "Yeni mətn faylı",
       "nameHint": "Sonluğu onun necə redaktə edildiyini göstərir: mətn üçün .txt və ya .md, kod üçün .env, .json, .py... Olmadıqda, .txt-dir.",
       "title": "{name} mətni",
       "close": "Fayla qayıdın",
-      "save": "Yadda saxlayın",
+      "save": "Yadda saxla",
       "saved": "{version} versiyası olaraq yadda saxlanıldı",
-      "discard": "Dəyişikliklərimi geri qaytarın",
+      "discard": "Dəyişikliklərimi geri qaytar",
       "discardConfirm": "Son yaddaşdan sonra burada yazılan hər şeyi geri qaytarmaq? Bunu geri qaytarmaq mümkün deyil.",
       "restored": "Burada yadda saxlamadıqlarınız qayıtdı.",
       "changedTitle": "Siz onu açdığınızdan bəri bu fayl dəyişib",
       "changedText": "Başqası, köməkçiniz və ya başqa bir cihaz yeni versiya yadda saxladı. Sizin heç nəyiniz yadda saxlanılmadı və itirilmədi: onların versiyasını götürün, ya da özünüzü ən yeni kimi yadda saxlayın. Hər ikisi faylın versiyalarında qalır.",
-      "takeTheirs": "Onların versiyasını götürün",
-      "saveMine": "Mənimkini hər halda yadda saxlayın",
+      "takeTheirs": "Onların versiyasını götür",
+      "saveMine": "Mənimkini hər halda yadda saxla",
       "show": {
         "label": "Nə göstərilir",
         "write": "Mətn",
@@ -3810,14 +3810,14 @@
   "vault": {
     "search": "Anbarı axtar",
     "filter": "Göstər",
-    "items": "Anbar elementləri",
+    "items": "Seyf elementləri",
     "loading": "Yüklənir",
     "new": "Yeni",
     "back": "Bütün elementlər",
     "pick": "Bir element seçin və ya yenisini əlavə edin.",
     "gone": "Bu element artıq mövcud deyil.",
     "noMatch": "Uyğun element yoxdur.",
-    "emptyList": "Anbarınız boşdur. Giriş, API açarı, qeyd və ya birdəfəlik kod əlavə edin.",
+    "emptyList": "Seyfiniz boşdur. Giriş, API açarı, qeyd və ya birdəfəlik kod əlavə edin.",
     "notice": "Elementlər istirahət halında şifrələnir. Bragnan onları sizə göstərmək və ya icazənizlə istifadə etmək üçün serverdə şifrəni açır: bu sıfır bilgi deyil.",
     "filters": {
       "all": "Hamısı",
@@ -3877,10 +3877,10 @@
       "totpHelp": "İstəyə bağlı: saytdan quraşdırma açarı və ya otpauth:// linki.",
       "generate": "Güclü şifrə yaradın",
       "dropCode": "Birdəfəlik kodu silin",
-      "save": "Yadda saxla",
+      "save": "Saxla",
       "expiryPlaceholder": "AA/İL",
       "cardHelp": "Köməkçi bu kartı heç vaxt görmür: o, ondan ödəniş məlumatlarını doldurur və yalnız siz təsdiq etdikdə və ya satınalma qaydası icazə verdikdə ödəyir. Bir çox bankın təklif etdiyi xərcləmə limiti olan virtual kart ən təhlükəsiz seçimdir.",
-      "codeDropping": "Yenisini daxil etmək üçün “Birdəfəlik kodu silin” işarəsini silin."
+      "codeDropping": "Yenisini daxil etmək üçün “Birdəfəlik kodu sil” işarəsini silin."
     },
     "show": "Göstər",
     "hide": "Gizlət",
@@ -3916,11 +3916,11 @@
     "sharing": {
       "title": "Paylaşma",
       "intro": "Paylaşdığınız insanlar onu görə və kopyalaya bilər, heç vaxt dəyişdirə və ya yenidən paylaşa bilməz. İstənilən vaxt girişi ləğv edə bilərsiniz.",
-      "with": "İlə paylaş",
+      "with": "Paylaş",
       "share": "Paylaş",
-      "revoke": "Ləğv et",
-      "nobody": "Bu elementin iş məkanında başqa heç kim yoxdur. Onu paylaşmaq üçün paylaşılan iş məkanına qoyun.",
-      "everyone": "İş məkanındakı hamı ilə paylaşıldı.",
+      "revoke": "Girişi ləğv et",
+      "nobody": "Bu elementin iş sahəsində başqa heç kim yoxdur. Onu paylaşmaq üçün paylaşılan iş sahəsinə qoyun.",
+      "everyone": "İş sahəsindəki hamı ilə paylaşıldı.",
       "needs": "Əvvəlcə bir şəxs seçin."
     },
     "history": {
@@ -3949,14 +3949,14 @@
     },
     "transfer": {
       "open": "İdxal və ya ixrac",
-      "importTitle": "Başqa parol menecerindən idxal",
+      "importTitle": "Başqa şifrə menecerindən idxal",
       "importHelp": "Bitwarden, 1Password, Proton Pass və LastPass ixracları dəstəklənir (JSON, CSV, 1PUX və ya ZIP, ən çoxu {$vaultFileMb} MB). Nəyi idxal edəcəyinizi seçməyincə heç nə saxlanılmır.",
       "file": "İxrac faylı",
       "filePlaceholder": "Fayl seçin",
       "plainWarning": "Digər menecerlərin ixrac faylları parollarınızı açıq mətndə saxlayır. Fayl idxal edildikdən sonra onu silin.",
       "reading": "Fayl oxunur…",
-      "found": "{count, plural, one {# element} other {# elementlər}} bu {format} ixracında tapıldı.",
-      "skipped": "{count, plural, one {# giriş kənarda qaldı} other {# girişlər kənarda qaldılar}} (identitetlər, boş girişlər və ya etibarlı nömrəsi olmayan kartlar).",
+      "found": "{count, plural, one {# element} other {# element}} bu {format} ixracında tapıldı.",
+      "skipped": "{count, plural, one {# giriş kənarda qaldı} other {# giriş kənarda qaldı}} (identitetlər, boş girişlər və ya etibarlı nömrəsi olmayan kartlar).",
       "previewTable": "Fayldakı elementlər",
       "selectAll": "Hamısını seç",
       "name": "Ad",
@@ -4019,9 +4019,9 @@
       "importFile": "Faylı idxal et",
       "export": "İxrac et",
       "needs": "İdxal etmək üçün ən azı bir elementi işarələyin.",
-      "duplicateInfo": "Eyni element artıq anbarınızda mövcuddur. Yalnız iki dəfə istəyirsinizsə işarələyin.",
+      "duplicateInfo": "Eyni element artıq seyfinizdə mövcuddur. Yalnız iki dəfə istəyirsinizsə işarələyin.",
       "repeatedInfo": "Faylda bu element birdən çox dəfə var: bir nüsxə kifayətdir.",
-      "hasCodeInfo": "Onun birdəfəlik kodu da gəlir: anbar sizə 6 rəqəmi göstərəcək.",
+      "hasCodeInfo": "Onun birdəfəlik kodu da gəlir: seyf sizə 6 rəqəmi göstərəcək.",
       "codeDroppedInfo": "Birdəfəlik kodun açarı oxunmadı. Kodu saytda yenidən qurun."
     },
     "sources": {
@@ -4039,18 +4039,18 @@
       "disconnect": "Əlaqəni kəs",
       "confirmDisconnect": "{name} əlaqəsini kəsmək istəyirsiniz? Onun elementləri Bragnan'dan çıxır; şifrə menecerində heç nə dəyişmir.",
       "connectTitle": "1Password qoşul",
-      "advice": "1Password'da Bragnan üçün yalnız ehtiyacı olan bir anbar yaradın və yalnız həmin anbarı oxuyan bir Connect token yaradın. Token şifrələnmiş saxlanılır.",
+      "advice": "1Password'da Bragnan üçün yalnız ehtiyacı olan bir seyf yaradın və yalnız həmin seyfi oxuyan bir Connect token yaradın. Token şifrələnmiş saxlanılır.",
       "name": "Ad",
-      "findVaults": "Anbarları tap",
-      "noVaults": "Bu token heç bir anbarı oxumur.",
-      "pickVaults": "Bragnan'ın oxuduğu anbarlar",
+      "findVaults": "Seyfləri tap",
+      "noVaults": "Bu token heç bir seyfi oxumur.",
+      "pickVaults": "Bragnan'ın oxuduğu seyflər",
       "connect": "Qoşul",
       "connected": "Şifrə meneceri qoşuldu.",
       "from": "{name} -dən",
       "readOnly": "Bu element şifrə menecerindən gəlir: onu orada dəyişdirin.",
       "managers": {
         "title": "Qoşul və ya idxal et",
-        "intro": "Qoşulmuş şifrə meneceri həmişə yenilənir. İdxal isə bu anbara birdəfəlik kopyalamadır.",
+        "intro": "Qoşulmuş şifrə meneceri həmişə yenilənir. İdxal isə bu seyfə birdəfəlik kopyalamadır.",
         "other": "Başqa biri (CSV)",
         "importFile": "Faylı idxal et",
         "importFrom": "{name} -dən faylı idxal et",
@@ -4065,13 +4065,13 @@
         },
         "steps": {
           "csv": "Birinci sətri sütunlarını adlandıran CSV faylı seçin: title, sonra url, username, password, otpauth və notes -dan hər hansı biri. Nə idxal edəcəyinizi seçənə qədər heç nə saxlanılmır.",
-          "onepassword": "1Password'da anbarınızı şifrələmədən (1PUX və ya CSV) ixrac edin, sonra faylı burada seçin. Nə idxal edəcəyinizi seçənə qədər heç nə saxlanılmır.",
-          "bitwarden": "Bitwarden'da anbarınızı şifrələmədən (JSON və ya CSV) ixrac edin, sonra faylı burada seçin. Nə idxal edəcəyinizi seçənə qədər heç nə saxlanılmır.",
-          "protonpass": "Proton Pass'da anbarınızı şifrələmədən (ZIP, JSON və ya CSV) ixrac edin, sonra faylı burada seçin. Nə idxal edəcəyinizi seçənə qədər heç nə saxlanılmır.",
-          "lastpass": "LastPass'da anbarınızı şifrələmədən (CSV) ixrac edin, sonra faylı burada seçin. Nə idxal edəcəyinizi seçənə qədər heç nə saxlanılmır."
+          "onepassword": "1Password'da seyfinizi şifrələmədən (1PUX və ya CSV) ixrac edin, sonra faylı burada seçin. Nə idxal edəcəyinizi seçənə qədər heç nə saxlanılmır.",
+          "bitwarden": "Bitwarden'da seyfinizi şifrələmədən (JSON və ya CSV) ixrac edin, sonra faylı burada seçin. Nə idxal edəcəyinizi seçənə qədər heç nə saxlanılmır.",
+          "protonpass": "Proton Pass'da seyfinizi şifrələmədən (ZIP, JSON və ya CSV) ixrac edin, sonra faylı burada seçin. Nə idxal edəcəyinizi seçənə qədər heç nə saxlanılmır.",
+          "lastpass": "LastPass'da seyfinizi şifrələmədən (CSV) ixrac edin, sonra faylı burada seçin. Nə idxal edəcəyinizi seçənə qədər heç nə saxlanılmır."
         }
       },
-      "needs": "Ona bir ad verin və ən azı bir anbarı işarələyin.",
+      "needs": "Ona bir ad verin və ən azı bir seyfi işarələyin.",
       "onepasswordInfo": "Öz 1Password Connect serveriniz vasitəsilə əldə edilir."
     },
     "brands": {
@@ -4142,7 +4142,7 @@
       "cards": {
         "title": "Kart limitləri",
         "help": "Köməkçinin hər bir kartınızla nə qədər ödəyə biləcəyi: hər ödəniş, gün, həftə, ay və ya ümumi. Limit aşan ödəniş, siz təsdiqləsəniz belə, rədd edilir. Bir kartın limitləri olduqda, köməkçinin hansı kart olduğunu deyə bilmədiyi ödəniş soruşulur.",
-        "noCards": "Hələ heç bir kart saxlanılmayıb. Limit vermək üçün anbara bir kart əlavə edin.",
+        "noCards": "Hələ heç bir kart saxlanılmayıb. Limit vermək üçün seyfə bir kart əlavə edin.",
         "none": "Limit yoxdur: alış qaydaları və təsdiqləriniz qərar verir.",
         "set": "Limitləri təyin et",
         "edit": "Limitləri dəyiş",
@@ -4396,10 +4396,10 @@
       "mobile": "Bragnan tətbiqində “Kodu skan et” seçin və bu QR kodu skan edin, sonra tətbiqin eyni nüsxə açarını göstərdiyini yoxlayın.",
       "extension": "Bragnan genişləndirməsində bu ünvanı və kodu daxil edin, sonra eyni nüsxə açarını göstərdiyini yoxlayın.",
       "cli": "Kompüterinizdə bu əmri işə salın. Kod göndərilməzdən əvvəl bu serverin açarını yoxlayır.",
-      "desktop": "Brauzeriniz Bragnan-ı açmağa icazə verib-vermədiyini soruşur: qəbul edin və proqram özü qoşulur. Heç nə baş verməzsə, düyməni basın və ya bu kodu proqrama daxil edin."
+      "desktop": "Brauzeriniz Bragnanı aça bilib-bilməyəcəyini soruşur: qəbul edin və tətbiq özü qoşulur. Heç nə baş verməzsə, düyməni basın və ya bu kodu tətbiqdə yazın."
     },
     "qrAlt": "Bu Bragnan ilə cihazı qoşmaq üçün QR kodu",
-    "install": "Bragnan proqramı hələ o kompüterdə deyil? Təlimat Linux və macOS-da necə quraşdırılacağını izah edir.",
+    "install": "bragnan proqramı hələ o kompüterdə yoxdur? Təlimat onu Linux və macOS-da necə quraşdırmağı izah edir.",
     "server": "Server",
     "code": "Birdəfəlik kod",
     "copyCode": "Kodu köçürün",
@@ -4412,19 +4412,19 @@
     "cancel": "Ləğv et",
     "close": "Bağla",
     "devices": "Daxil olmuş cihazlar",
-    "openApp": "Bragnan proqramını açın",
+    "openApp": "Bragnan tətbiqini aç",
     "connect": {
-      "title": "Bu kompüteri qoşun",
-      "asks": "“{name}” üzərindəki Bragnan proqramı hesabınıza qoşulmağı xahiş edir.",
-      "asksUnnamed": "Bu kompüterdəki Bragnan proqramı hesabınıza qoşulmağı xahiş edir.",
+      "title": "Bu kompüteri qoş",
+      "asks": "“{name}” üzərindəki Bragnan tətbiqi hesabınıza qoşulmağı xahiş edir.",
+      "asksUnnamed": "Bu kompüterdəki Bragnan tətbiqi hesabınıza qoşulmağı xahiş edir.",
       "account": "Hesab: {email}",
-      "gives": "O, Bragnan-ınızı öz pəncərəsində, sizin kimi daxil olaraq açacaq və bildirişlərinizi göstərəcək. İstənilən vaxt Mənim Bragnan, Cihazlar bölməsində onu ayıra bilərsiniz.",
-      "careful": "Yalnız bu kompüterdəki proqramda bunu yenicə tələb etmisinizsə davam edin. Bir səhifə və ya mesaj sizi bura yönləndiribsə, bu səhifəni bağlayın.",
-      "connect": "Bu kompüteri qoşun",
-      "done": "Bu kompüter qoşuldu. Səhifəni bağlayıb proqrama qayıda bilərsiniz.",
-      "invalid": "Bu ünvan tam deyil. Kompüterinizdə Bragnan proqramını açın, Bragnan ünvanınızı yazın və o, bu səhifəni özü yenidən açacaq."
+      "gives": "O, Bragnanınızı öz pəncərəsində, sizin hesabınızla açacaq və bildirişlərinizi göstərəcək. İstənilən vaxt Mənim Bragnan, Cihazlar bölməsində onu ayıra bilərsiniz.",
+      "careful": "Yalnız bunu indicə bu kompüterdəki tətbiqdə istəmisinizsə, davam edin. Sizi bura bir səhifə və ya mesaj göndəribsə, bu səhifəni bağlayın.",
+      "connect": "Bu kompüteri qoş",
+      "done": "Bu kompüter qoşuldu. Bu səhifəni bağlayıb tətbiqə qayıda bilərsiniz.",
+      "invalid": "Bu ünvan tam deyil. Kompüterinizdə Bragnan tətbiqini açın, Bragnanınızın ünvanını yazın və o, bu səhifəni özü yenidən açacaq."
     },
-    "desktopHelp": "Linux, Windows və macOS üçün Bragnan tətbiqi Bragnanınızı öz pəncərəsində, bildirişlər və qısayol ilə açır. Onu quraşdırın, sonra Bragnanınızın ünvanını daxil edin: bu kifayətdir. Artıq quraşdırılıb? Bir kod onu buradan birləşdirir."
+    "desktopHelp": "Linux, Windows və macOS üçün Bragnan tətbiqi Bragnanınızı öz pəncərəsində, bildirişlər və klaviatura qısayolu ilə açır. Onu quraşdırın, sonra orada Bragnanınızın ünvanını yazın: bu kifayətdir. Artıq quraşdırılıb? Bir kod onu buradan qoşur."
   },
   "people": {
     "forMe": "Sizin üçün dəvətlər",
@@ -4564,7 +4564,7 @@
   },
   "apiTokens": {
     "title": "API tokenləri",
-    "intro": "Skript və ya başqa proqramın sizin kimi Bragnan-dan istifadə etməsinə icazə verin. Token heç vaxt hesab təhlükəsizliyinizə, anbarınıza və ya idarəetməyə çatmır.",
+    "intro": "Skript və ya başqa proqramın sizin kimi Bragnan-dan istifadə etməsinə icazə verin. Token heç vaxt hesab təhlükəsizliyinizə, seyfinizə və ya idarəetməyə çatmır.",
     "list": "API tokenləriniz",
     "none": "API tokeniniz yoxdur.",
     "accessRead": "Yalnız oxuma",
@@ -4696,7 +4696,7 @@
         "ok": "{days, plural, =0 {Son ehtiyat nüsxəsi bu gün hazırlanmışdır.} one {Son ehtiyat nüsxəsi dünən hazırlanmışdır.} other {Son ehtiyat nüsxəsi # gün əvvəl hazırlanmışdır.}}",
         "old": "Son ehtiyat nüsxəsi {days} günlükdür. İndi birini hazırlayın və onların hər gecə işləməsini təyin edin.",
         "never": "Hələ heç bir ehtiyat nüsxəsi hazırlanmayıb. İtirilmiş disk hər şeyi itirə bilər.",
-        "failed": "Son ehtiyat nüsxəsi uğursuz oldu. Onun mesajlarına Administrasiya, Server bölməsində baxın.",
+        "failed": "Son ehtiyat nüsxəsi uğursuz oldu. Onun mesajlarına İdarəetmə, Server bölməsində baxın.",
         "byHost": "Hostunuz bu serverin ehtiyat nüsxəsini çıxarır. Zaman-zaman bərpanı sınayın.",
         "action": "Ehtiyat nüsxələrini açın"
       },
@@ -4780,7 +4780,7 @@
         "kinds": {
           "mail": "Poçt qutusunu oxumaq",
           "embed": "Kiminsə yaddaşını indeksləşdirmək",
-          "python_runtime": "Proqramlar üçün Python hazırlamaq",
+          "python_runtime": "Tətbiqlər üçün Python hazırlamaq",
           "kit": "Elm dəsti quraşdırmaq",
           "app_updates": "İstifadə olunan tətbiq və bacarıqların yeni versiyalarının kataloqdan soruşulması",
           "publications": "Kataloqdan ona göndərilən tətbiq və bacarıqların qəbul edilib-edilmədiyini soruşmaq",
@@ -4920,7 +4920,7 @@
     "breaking": "Bu versiyada yeniləmədən əvvəl diqqətinizi tələb edən dəyişikliklər var. Əvvəlcə tam qeydləri oxuyun.",
     "howTitle": "Necə yeniləmək olar",
     "howIntro": "Bu quraşdırmada menecer və platforma əlaqəsi yoxdur, ona görə də yeniləmə serverdə aparılır.",
-    "stepBackup": "Ehtiyat nüsxəsi yaradın və yeni versiya yaxşı işləyənə qədər saxlayın.",
+    "stepBackup": "Ehtiyat nüsxə yaradın və yeni versiya yaxşı işləyənə qədər saxlayın.",
     "stepVersion": ".env faylınızda yeni versiyanı ({version}) təyin edin:",
     "stepPull": "Şəkilləri çəkin və yenidən başladın:",
     "stepCheck": "Sağlamlıq səhifəsini açın və hər şeyin qaydasında olduğunu yoxlayın.",
@@ -4934,9 +4934,9 @@
     "managerSilent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın.",
     "managerBusy": "Başqa bir iş işləyir. Bitənə qədər gözləyin.",
     "updateTitle": "{version} versiyasına yenilə",
-    "managerIntro": "Menecer ehtiyat nüsxəsi yaradır, yeniləyir, yeni versiyanın cavab verdiyini yoxlayır və cavab vermirsə geri qayıdır.",
+    "managerIntro": "Menecer ehtiyat nüsxə yaradır, yeniləyir, yeni versiyanın cavab verdiyini yoxlayır və cavab vermirsə geri qayıdır.",
     "updateNow": "Yenilə",
-    "managerSteps": "Bragnan {version} imzalanmış buraxılış siyahısına qarşı yoxlanılır, sonra ehtiyat nüsxəsi yaradılır, yeni versiya endirilir və başladılır.",
+    "managerSteps": "Bragnan {version} imzalanmış buraxılış siyahısına qarşı yoxlanılır, sonra ehtiyat nüsxə yaradılır, yeni versiya endirilir və başladılır.",
     "stepInstaller": "install.sh ilə quraşdırıldı: qovluğunda işə salın,",
     "otherwise": "Əks halda, Docker Compose ilə:",
     "platform": {
@@ -4977,7 +4977,7 @@
       "succeeded": "Bragnan {version} işləyir.",
       "failed": "Son dəyişiklik işləmədi.",
       "confirm": "{platform} Bragnan {version} versiyasını yerləşdirəcək. Bu müddətdə Bragnan bir-iki dəqiqə dayanır.",
-      "backupFirst": "Əvvəlcə platformanın öz ehtiyat nüsxələri ilə ehtiyat nüsxəsi yaradın: yeni versiya ilə verilənlər bazası dəyişir."
+      "backupFirst": "Əvvəlcə platformanın öz ehtiyat nüsxələri ilə ehtiyat nüsxə yaradın: yeni versiya ilə verilənlər bazası dəyişir."
     },
     "auto": {
       "next": "Bragnan {version} özünü {time} ({zone}) tarixində quraşdırır, əgər kimsə əvvəl etməzsə.",
@@ -5019,7 +5019,7 @@
       "uninstallTitle": "{name} silinsin?",
       "uninstallBody": "Onun alətləri və interfeysi sizin üçün yox olur. Daha sonra yenidən quraşdıra bilərsiniz.",
       "eraseData": "Həmçinin məlumatlarını sil",
-      "eraseDataHint": "Əks halda saxlanılır və proqramı yenidən quraşdırsanız geri qayıdır."
+      "eraseDataHint": "Əks halda saxlanılır və tətbiqi yenidən quraşdırsanız geri qayıdır."
     },
     "badges": {
       "blocked": "Bloklanıb",
@@ -5038,7 +5038,7 @@
       "open": "Aç",
       "homepage": "Veb sayt",
       "blockedTitle": "Administratorunuz tərəfindən bloklanıb",
-      "canIntro": "Qalan hər şey söndürülüb: fayllarınıza, yaddaşınıza, anbarınıza, digər tətbiqlərə və ya hər hansı digər veb sayta çata bilməz.",
+      "canIntro": "Qalan hər şey söndürülüb: fayllarınıza, yaddaşınıza, seyfinizə, digər tətbiqlərə və ya hər hansı digər veb sayta çata bilməz.",
       "tools": "Əlavə etdiyi alətlər"
     },
     "effects": {
@@ -5098,7 +5098,7 @@
       "noBlocks": "Heç nə bloklanmayıb.",
       "blockedApp": "{name}, hər versiya",
       "blockedVersion": "{version}",
-      "blockedPublisher": "Nəşriyyatçı {key} tərəfindən hər proqram…",
+      "blockedPublisher": "Nəşriyyatçı {key} tərəfindən hər tətbiq…",
       "unblock": "Qaldır",
       "versions": "Versiyalar (administratorlar)",
       "versionsIntro": "Hər versiyanı kim istifadə edir və təcili dayandırmalar.",
@@ -5117,37 +5117,37 @@
       "blockedInfo": "Blok qaldırılana qədər heç kim bu versiyanı quraşdıra və ya işlədə bilməz."
     },
     "python": {
-      "title": "Python proqramları",
-      "intro": "Proqramlar JavaScript ilə yanaşı Python ilə də yazıla bilər. Onların işləmə mühiti (təxminən {$pythonMb} MB) siz onları yandırdığınız zaman bu versiyanın buraxılışından endirilir, yoxlanılır və söndürdükdə silinir.",
-      "label": "Python ilə yazılmış proqramlara icazə ver",
-      "hint": "Python proqramının hər çağırışı bir interpretator işə salır: JavaScript-dən bir az yavaş. Köməkçi yalnız kimsə istədikdə Python proqramları yazır.",
+      "title": "Python tətbiqləri",
+      "intro": "Tətbiqlər JavaScript ilə yanaşı Python ilə də yazıla bilər. Onların işləmə mühiti (təxminən {$pythonMb} MB) siz onları yandırdığınız zaman bu versiyanın buraxılışından endirilir, yoxlanılır və söndürdükdə silinir.",
+      "label": "Python ilə yazılmış tətbiqlərə icazə ver",
+      "hint": "Python tətbiqinin hər çağırışı bir interpretator işə salır: JavaScript-dən bir az yavaş. Köməkçi yalnız kimsə istədikdə Python tətbiqləri yazır.",
       "ready": "Hazırdır",
       "downloading": "Endirilir…",
       "failed": "Mövcud deyil",
       "failedWhy": "İşləmə mühiti gətirilə bilmədi.",
-      "byHand": "Bu versiyanın buraxılışından {file} faylını özünüz proqramlar qovluğunun işləmə mühitləri qovluğuna yerləşdirə bilərsiniz: eyni şəkildə yoxlanılır.",
-      "readyInfo": "Python işləmə mühiti bu serverdədir: Python ilə yazılmış proqramlar işləyə bilər.",
+      "byHand": "Bu versiyanın buraxılışından {file} faylını özünüz tətbiqlər qovluğunun işləmə mühitləri qovluğuna yerləşdirə bilərsiniz: eyni şəkildə yoxlanılır.",
+      "readyInfo": "Python işləmə mühiti bu serverdədir: Python ilə yazılmış tətbiqlər işləyə bilər.",
       "downloadingInfo": "Server Python işləmə mühitini gətirir. Bu səhifəni tərk edə bilərsiniz."
     },
     "badgesInfo": {
-      "blocked": "Administratorunuz bu proqramı blokladı: hələlik heç kim onu quraşdıra və ya istifadə edə bilməz.",
+      "blocked": "Administratorunuz bu tətbiqi blokladı: hələlik heç kim onu quraşdıra və ya istifadə edə bilməz.",
       "off": "Siz onu söndürdünüz: alətləri və interfeysi mövcud deyil, məlumatları saxlanılır.",
       "update": "Daha yeni versiya mövcuddur. Onu kartından və ya səhifəsindən yeniləyin.",
-      "draft": "Köməkçiniz bu proqramı sizin üçün yazdı. Başqa heç kimdə bu versiya yoxdur.",
-      "incompatible": "Bragnanın bu versiyası onu işlədə bilməz. Bragnanın və ya proqramın yeniləməsi onu əlçatan edəcək.",
+      "draft": "Köməkçiniz bu tətbiqi sizin üçün yazdı. Başqa heç kimdə bu versiya yoxdur.",
+      "incompatible": "Bragnanın bu versiyası onu işlədə bilməz. Bragnanın və ya tətbiqin yeniləməsi onu əlçatan edəcək.",
       "installed": "Siz onu quraşdırdınız: alətləri yalnız sizin üçün Bragnanda mövcuddur.",
       "published": "Kataloqun rəyçiləri onu qəbul etdi: hər kəs onu tapa və quraşdıra bilər.",
-      "refused": "Kataloqun rəyçiləri bu versiyanı qəbul etmədi. Niyə olduğunu oxumaq üçün proqramı açın.",
-      "requests": "Bu nüsxənin üzvləri bu proqramı istədi. Onu quraşdırmaq onlara istifadə etməyə imkan verir.",
+      "refused": "Kataloqun rəyçiləri bu versiyanı qəbul etmədi. Niyə olduğunu oxumaq üçün tətbiqi açın.",
+      "requests": "Bu nüsxənin üzvləri bu tətbiqi istədi. Onu quraşdırmaq onlara istifadə etməyə imkan verir.",
       "yourVersion": "İstifadə etdiyiniz versiya.",
       "needsBragnan": "Bragnan {range} tələb edir."
     },
     "effectsInfo": {
       "read": "Bu alət yalnız məlumatları axtarır.",
       "write": "Bu alət proqramın öz məlumatlarını dəyişir, başqa heç nəyi.",
-      "external": "Bu alət proqramdan kənarda, vebsaytda və ya başqa xidmətdə fəaliyyət göstərir."
+      "external": "Bu alət tətbiqdən kənarda, vebsaytda və ya başqa xidmətdə fəaliyyət göstərir."
     },
-    "search": "Proqramları axtar",
+    "search": "Tətbiqləri axtar",
     "category": "Kateqoriya",
     "allCategories": "Bütün kateqoriyalar",
     "filter": {
@@ -5243,7 +5243,7 @@
       "intro": "Administratorlar kataloqdan bu nüsxəyə tətbiqlər gətirir. Tətbiq burada olduqdan sonra hər üzv özü üçün quraşdırır; bir üzvün onunla etdiyi heç vaxt başqa üzvə çatmaz.",
       "members": "Üzvlər də kataloqdan tətbiqlər quraşdıra bilər",
       "membersHint": "Əks halda, Sorğu ilə sizdən istəyir və siz xəbərdar olursunuz.",
-      "used": "Üzvlər əlavə edə biləcəkləri {limit} tətbiqdən {used} -ni gətiriblər.",
+      "used": "Üzvlər əlavə edə biləcəkləri {limit} tətbiqdən {used}-ni gətiriblər.",
       "change": "Limiti dəyişdirin",
       "limitTitle": "Üzvlərin əlavə edə biləcəyi tətbiqlər",
       "limit": "Limit",
@@ -5252,7 +5252,7 @@
     },
     "publishing": {
       "title": "Kataloqa tətbiq və bacarıqları kim göndərir",
-      "intro": "Burada yazılan tətbiq və bacarıqlar ictimai kataloqa göndərilə bilər, burada hər kəs quraşdırmadan əvvəl hər birini nəzərdən keçirir. Bunu yalnız etibar etdiyiniz şəxslərə saxlayın ki, bu nümunə onları heç vaxt basmasın.",
+      "intro": "Burada yazılan tətbiq və bacarıqlar ictimai kataloqa göndərilə bilər, burada hər kəs quraşdırmadan əvvəl hər birini nəzərdən keçirir. Bunu yalnız etibar etdiyiniz şəxslərə saxlayın ki, bu nüsxə onları heç vaxt basmasın.",
       "admins": {
         "label": "Administratorlar",
         "hint": "Standartdır. Üzvlər tətbiq və bacarıqlarını özləri üçün saxlayırlar."
@@ -5263,9 +5263,9 @@
       },
       "nobody": {
         "label": "Heç kim",
-        "hint": "Burada yazılan tətbiq və bacarıqlar bu nümunədə qalır."
+        "hint": "Burada yazılan tətbiq və bacarıqlar bu nüsxədə qalır."
       },
-      "quotas": "Hər halda, hər bir şəxs gündə ən çox {$personPerDay} tətbiq və ya bacarıq göndərə bilər, {$personPending}-ü nəzərdən keçirilməyi gözləyir və bütün nümunə gündə {$instancePerDay} göndərə bilər, {$instancePending}-u nəzərdən keçirilməyi gözləyir."
+      "quotas": "Hər halda, hər bir şəxs gündə ən çox {$personPerDay} tətbiq və ya bacarıq göndərə bilər, {$personPending}-i nəzərdən keçirilməyi gözləyir və bütün nüsxə gündə {$instancePerDay} göndərə bilər, {$instancePending}-i nəzərdən keçirilməyi gözləyir."
     },
     "connect": {
       "gone": "Bu tətbiq artıq quraşdırılmayıb və ya söndürülüb.",
@@ -5420,9 +5420,9 @@
       "emptySearch": "Heç bir kataloq bacarığı bu axtarışa uyğun gəlmir.",
       "pageTitle": "Bacarıq",
       "gone": "Bu bacarıq artıq kataloqda yoxdur.",
-      "install": "Quraşdırın",
-      "update": "Yeniləyin",
-      "open": "Özümünkünü görün",
+      "install": "Quraşdır",
+      "update": "Yenilə",
+      "open": "Özümünkünü gör",
       "installedInfo": "Siz onu quraşdırdınız: o, bacarıqlarınız arasındadır.",
       "updateInfo": "Daha yeni versiya mövcuddur. Quraşdırıldıqdan sonra Bragnan istifadə etməzdən əvvəl sizin təsdiqinizi gözləyir.",
       "incompatibleInfo": "Bragnanın bu versiyası onu istifadə edə bilməz. Bragnanın yenilənməsi onu əlçatan edəcək.",
@@ -5526,15 +5526,15 @@
         "description": "Məlumatları çevirir və ya təmizləyir: CSV, JSON, tarixlər, vahidlər, siyahılar."
       },
       "convert-documents": {
-        "title": "Sənədləri çevirin",
+        "title": "Sənədləri çevir",
         "description": "Sənədləri Markdown, Word, HTML, LaTeX və PDF arasında Pandoc ilə çevirir, sitatları qoruyaraq."
       },
       "coordinates": {
-        "title": "Koordinatları çevirin",
+        "title": "Koordinatları çevir",
         "description": "Koordinatları sistemlər arasında çevirir və məsafələri və istiqamətləri pyproj ilə hesablayır."
       },
       "data-analysis": {
-        "title": "Məlumat cədvəlini təhlil edin",
+        "title": "Məlumat cədvəlini təhlil et",
         "description": "Məlumat cədvəlini araşdırır və rəqəmlər, qrafik və onların nə deyə biləcəyi və deyə bilməyəcəyi ilə bir suala cavab verir."
       },
       "day-planner": {
@@ -5606,7 +5606,7 @@
         "description": "Bir vərdişə başlamaq və ya onu dayandırmaq üçün kifayət qədər kiçik bir plan hazırlayır."
       },
       "image-processing": {
-        "title": "Şəkilləri emal edin",
+        "title": "Şəkilləri emal et",
         "description": "Şəkilləri scikit-image və OpenCV ilə ölçür, təmizləyir, seqmentləşdirir və ya müqayisə edir."
       },
       "inbox-triage": {
@@ -5622,7 +5622,7 @@
         "description": "CV-nizi uyğunlaşdırır və bir iş təklifi üçün motivasiya məktubu yazır."
       },
       "latex-document": {
-        "title": "LaTeX-də sənəd yazın",
+        "title": "LaTeX-də sənəd yaz",
         "description": "LaTeX-də elmi məqalə və ya hesabat yazır və Tectonic ilə PDF-ə çevirir."
       },
       "linear-programme": {
@@ -5853,10 +5853,10 @@
       "earlierIntro": "Bragnanın bu həftədən əvvəl yazdığı və ya təkmilləşdirdiyi bacarıqlar.",
       "line": "{count, plural, =0 {Hələ istifadə olunmayıb} one {Bir dəfə istifadə olunub} other {# dəfə istifadə olunub}} · {when} dəyişdirildi",
       "proposed": "Dəyişiklik təklif edildi",
-      "proposedInfo": "Bragnan bu bacarığı dəyişəcək. Qərar vermək üçün açın.",
+      "proposedInfo": "Bragnan bu bacarığı dəyişəcək. Qərar vermək üçün onu açın.",
       "proposal": {
         "improve": "Bragnan daha yaxşı mətn təklif edir",
-        "improveBody": "Dəyişəcək şey budur. Siz qəbul edənə qədər Bragnan mövcud mətnə əməl etməyə davam edir.",
+        "improveBody": "Dəyişəcək şey budur. Siz təsdiq edənə qədər Bragnan mövcud mətnə əməl etməyə davam edir.",
         "improveAccept": "Yeni mətndən istifadə et",
         "merge": "Bragnan iki bacarığı birləşdirməyi təklif edir",
         "mergeBody": "Bu bacarıq “{other}” bacarığını da əhatə edəcək və “{other}” söndürüləcək. Daha sonra onu yenidən aktivləşdirə bilərsiniz.",
@@ -5998,7 +5998,7 @@
         "too_old": "çox köhnə",
         "unreadable": "oxunmaz",
         "no_authentication_results": "server tərəfindən yoxlanılmadı",
-        "not_authenticated": "göndərən təsdiqlənmədi"
+        "not_authenticated": "göndərən təsdiqlənməyib"
       },
       "onInfo": "İcazə verilən ünvanlarınızdan bu poçt qutusuna göndərdiyiniz mesajlar köməkçiniz üçün sorğuya çevrilir.",
       "acceptedInfo": "Göndərən təsdiqləndi və köməkçiniz sorğunu qəbul etdi.",
@@ -6140,7 +6140,7 @@
   },
   "apis": {
     "title": "API-lər",
-    "intro": "Köməkçinizin birbaşa istifadə etdiyi xidmətlər, sizin verdiyiniz açar ilə: onlardan oxuyur və icazə versəniz, orada dəyişikliklər edir. Açarlar sizin anbarınızda qalır və köməkçi onları heç vaxt görmür.",
+    "intro": "Köməkçinizin birbaşa istifadə etdiyi xidmətlər, sizin verdiyiniz açar ilə: onlardan oxuyur və icazə versəniz, orada dəyişikliklər edir. Açarlar sizin seyfinizdə qalır və köməkçi onları heç vaxt görmür.",
     "add": "API-ni qoşun",
     "added": "{name} qoşuldu",
     "saved": "Yadda saxlanıldı",
@@ -6191,20 +6191,20 @@
     "scopes": "Boşluqlarla ayrılmış əhatə dairələri (istəyə bağlı)",
     "more": "Daha çox seçim",
     "headers": "Sabit başlıqlar",
-    "headersHint": "Hər çağırışla göndərilir, hər sətirdə bir, məsələn versiya. Heç vaxt açar: o, anbara aiddir.",
+    "headersHint": "Hər çağırışla göndərilir, hər sətirdə bir, məsələn versiya. Heç vaxt açar: o, seyfə aiddir.",
     "docsUrl": "Sənədlər",
     "key": {
       "title": "Açar",
       "intro": "O, anbarınızda saxlanılır, yalnız bu API-ə göndərilir və köməkçiyə heç vaxt göstərilmir.",
-      "current": "İstifadədə olan açar sizin xəzinənizdədir, “{name}” içərisində.",
-      "replaces": "İlk sınaqdan keçirilir, sonra xəzinənizdə saxlanılır. “{name}” burada yalnız bu API üçün yaradıldıqda, yeni açar orada köhnə açarın yerini alır; əks halda öz elementini alır.",
-      "savedIn": "İlk sınaqdan keçirilir, sonra xəzinənizdə saxlanılır. Artıq orada olan açar oradan istifadə olunur, heç vaxt iki dəfə saxlanılmır.",
+      "current": "İstifadədə olan açar sizin seyfinizdədir, “{name}” içərisində.",
+      "replaces": "İlk sınaqdan keçirilir, sonra seyfinizdə saxlanılır. “{name}” burada yalnız bu API üçün yaradıldıqda, yeni açar orada köhnə açarın yerini alır; əks halda öz elementini alır.",
+      "savedIn": "İlk sınaqdan keçirilir, sonra seyfinizdə saxlanılır. Artıq orada olan açar oradan istifadə olunur, heç vaxt iki dəfə saxlanılmır.",
       "new": "Yeni açar",
-      "vault": "Anbarımdan",
-      "item": "Anbar elementi",
+      "vault": "Seyfimdən",
+      "item": "Seyf elementi",
       "choose": "Bir element seçin",
-      "noItem": "Anbarınızda heç bir giriş və ya API açarı yoxdur.",
-      "noLogin": "Anbarınızda giriş yoxdur. Bu API istifadəçi adı və şifrə tələb edir.",
+      "noItem": "Seyfinizdə heç bir giriş və ya API açarı yoxdur.",
+      "noLogin": "Seyfinizdə giriş yoxdur. Bu API istifadəçi adı və şifrə tələb edir.",
       "username": "İstifadəçi adı",
       "secret": "Açar",
       "clientId": "Kliyent ID",
@@ -6228,9 +6228,9 @@
     "check": "Yoxlayın",
     "checkOf": "{name} yoxlayın",
     "remove": "{name} silin",
-    "removeConfirm": "{name} silinsin? Köməkçiniz artıq ondan istifadə etməyəcək. Onun açarı anbarınızda qalır.",
+    "removeConfirm": "{name} silinsin? Köməkçiniz artıq ondan istifadə etməyəcək. Onun açarı seyfinizdə qalır.",
     "used": "{date} istifadə edildi",
-    "keyIn": "Xəzinənizdə saxlanılan açar, içərisində",
+    "keyIn": "Seyfinizdə saxlanılan açar, içərisində",
     "checked": {
       "ok": "{name} cavab verir və açarı qəbul edir",
       "answers": "{name} cavab verir. Bu ünvanda heç nə açarın düzgün olub-olmadığını bildirmir: öyrənmək üçün Redaktə et bölməsində sınaq ünvanı verin",
@@ -6254,7 +6254,7 @@
       "answers": "API cavab verir, lakin ünvanında heç nə açarın düzgün olub-olmadığını bildirmir. İlk istifadə zamanı və ya Redaktə et bölməsində verilən sınaq ünvanı bildirəcək.",
       "checking": "API-yə sorğu yoldadır.",
       "unchecked": "Heç nə əvvəlcədən açarın işlədiyini demir: ilk istifadə göstərəcək.",
-      "noKey": "Açar anbardan silindi və ya artıq sizinlə paylaşılmır. Başqasını seçmək üçün əlaqəni redaktə edin.",
+      "noKey": "Açar seyfdən silindi və ya artıq sizinlə paylaşılmır. Başqasını seçmək üçün əlaqəni redaktə edin.",
       "error": "Son cəhd işə yaramadı. Səbəb adın altındadır."
     },
     "operations": "{count, plural, one {# əməliyyat} other {# əməliyyat}}",
@@ -6285,7 +6285,7 @@
       "login_needed": "Bu API istifadəçi adı və şifrə tələb edir: bir giriş seçin.",
       "empty_key": "Bu elementdə açar yoxdur.",
       "not_a_header": "Bu açar göndərilə bilməyən simvollara malikdir.",
-      "no_key": "Açar artıq anbardan oxuna bilmir.",
+      "no_key": "Açar artıq seyfdən oxuna bilmir.",
       "not_allowed": "Bu ünvana bu serverdən icazə verilmir. Administrator şəbəkənizdəki ünvanlara İdarəetmə, Şəbəkə və etibar bölməsində icazə verə bilər.",
       "unreachable": "API-yə çatmaq mümkün olmadı.",
       "timeout": "API cavab vermək üçün çox uzun çəkdi.",
@@ -6301,8 +6301,8 @@
       "no_schema": "API öz sxemini göstərmir.",
       "too_large": "Sənəd çox böyükdür (ən çoxu {$apiDocumentMb} MB).",
       "cut": "Yalnız ilk {$apiOperations} əməliyyat saxlanılır.",
-      "contains_secret": "Bu açar kimi görünür. Onu aşağıda açar kimi daxil edin ki, anbarınıza getsin.",
-      "expired": "Anbarın bu elementi vaxtı keçib.",
+      "contains_secret": "Bu açar kimi görünür. Onu aşağıda açar kimi daxil edin ki, seyfinizə getsin.",
+      "expired": "Seyfin bu elementinin vaxtı keçib.",
       "token_url": "Token verən ünvanı daxil edin."
     },
     "categories": {
@@ -6685,7 +6685,7 @@
       "title": "Bu təlimi silin",
       "intro": "Onun hesabatı və cavabları silinir. Model və onun yaratdığı cədvəllər Fayllarda qalır.",
       "confirm": "“{name}” və onun hesabatını silək? Modelin faylı Fayllarda qalır.",
-      "do": "Silin"
+      "do": "Sil"
     }
   },
   "teaching": {
@@ -6744,18 +6744,18 @@
     "examples": {
       "title": "Nümunələr",
       "intro": "Kiçik model onları kopyalayır: üslubunu, uzunluğunu və səhvlərini. Onları oxuyun, düzəldin, pislərini çıxarın.",
-      "count": "{count, plural, one {# nümunə} other {# nümunələr}}",
+      "count": "{count, plural, one {# nümunə} other {# nümunə}}",
       "none": "Hələ nümunə yoxdur.",
       "notFound": "Bu sözləri olan heç bir nümunə yoxdur.",
       "search": "Nümunələrdə axtar",
       "pages": "Nümunələrin səhifələri",
       "add": "Nümunə əlavə et",
       "edit": "Nümunəni düzəldin",
-      "correct": "Düzəldin",
+      "correct": "Düzəlt",
       "more": "Daha çox yazdırın",
-      "moreCount": "Daha neçə?",
+      "moreCount": "Daha neçə",
       "moreHelp": "Əsas modeliniz onları, mövcud olanlardan fərqli olaraq yazır. Bu, istifadənizə daxildir.",
-      "moreDo": "Onları yazın",
+      "moreDo": "Yaz",
       "needsCount": "Neçə olduğunu söyləyin.",
       "download": "Yüklə",
       "wait": "Nümunələri dəyişmək üçün sona çatmasını gözləyin və ya dayandırın.",
@@ -6766,8 +6766,8 @@
       "answerHelp": "Tam olaraq verilməli olduğu kimi.",
       "needsBoth": "Hər ikisini yazın.",
       "taken": "Başqa bir nümunə eyni şeyi alır.",
-      "leaveOut": "Çıxarın",
-      "takeBack": "Geri alın",
+      "leaveOut": "Çıxar",
+      "takeBack": "Geri al",
       "leftOut": "Çıxarılmış",
       "leftOutInfo": "Burada qalır və göndərilmir.",
       "yours": "Sizin",
@@ -6784,7 +6784,7 @@
       }
     },
     "send": {
-      "title": "Modeli təlim edin",
+      "title": "Modeli təlim et",
       "intro": "Yuxarıda saxlanılan nümunələr, modelin nə etməli olduğu ilə birlikdə, seçdiyiniz xidmətə gedir. Başqa heç nə göndərilmir.",
       "none": "Heç bir təlim xidməti qurulmayıb. Nümunələr yüklənərək başqa yerdə istifadə edilə bilər.",
       "service": "Xidmət",
@@ -6803,18 +6803,18 @@
       "needsLimit": "Ən azı {$trainingMinUsd} dollar limiti verin."
     },
     "result": {
-      "title": "Modeli istifadə edin",
-      "together": "Bu, serveri idarə edən şəxsin Together AI hesabındadır. İstifadə etmək üçün onlar orada xüsusi bir endpoint başladır, işlədiyi müddətdə dəqiqəyə görə ödəniş edilir, sonra Administrasiya, Modellər bölməsində əlavə edirlər.",
-      "localai": "Bu, onu təlim edən LocalAI serverindədir. Serveri idarə edən şəxs həmin serveri Administrasiya, Modellər bölməsində əlavə edir, sonra bu ad altında modeli seçir.",
+      "title": "Modeli istifadə et",
+      "together": "Bu, serveri idarə edən şəxsin Together AI hesabındadır. İstifadə etmək üçün onlar orada xüsusi bir endpoint başladır, işlədiyi müddətdə dəqiqəyə görə ödəniş edilir, sonra İdarəetmə, Modellər bölməsində əlavə edirlər.",
+      "localai": "Bu, onu təlim edən LocalAI serverindədir. Serveri idarə edən şəxs həmin serveri İdarəetmə, Modellər bölməsində əlavə edir, sonra bu ad altında modeli seçir.",
       "model": "Modelin adı",
       "instructions": "Ona veriləcək təlimatlar",
       "instructionsHelp": "Bu sözlərlə öyrəndi: hər dəfə cavab verməli olduğu şeydən əvvəl onları yenidən verin."
     },
     "delete": {
-      "title": "Onu silin",
+      "title": "Onu sil",
       "intro": "Nümunələri ilə birlikdə. Model onu təlim edən xidmətdə qalır.",
       "confirm": "“{name}” və onun nümunələrini silək?",
-      "do": "Silin",
+      "do": "Sil",
       "wait": "Əvvəlcə onu dayandırın."
     },
     "reasons": {
@@ -6843,7 +6843,7 @@
     "title": "Simulyasiyada robotlar",
     "intro": "Simulyasiya edilmiş robot sınamaqla öyrənir: hərəkətini bir az dəyişir, daha irəli gedəni saxlayır və minlərlə dəfə yenidən başlayır. Hər şey bu serverdə baş verir.",
     "honest": "Bu kəşf etmək və öyrətmək üçündür. Simulyasiyada işləyən robot onun xaricində işləməyə bilər və Bragnan heç bir real robotu idarə etmir.",
-    "new": "Robot təlim edin",
+    "new": "Robot təlim et",
     "none": "Hələ robot yoxdur. Bir dirəyi tarazlaşdırmaq yaxşı başlanğıcdır: bir neçə dəqiqə çəkir.",
     "looking": "Bu serverin nə edə biləcəyinə baxılır…",
     "oneAtATime": "Bir dəfəyə bir robot: öyrənəni gözləyin və ya onu dayandırın.",
@@ -7117,8 +7117,8 @@
     "scopes": "İcazələr: {scopes}",
     "help": {
       "mail": "Xidmət artıq bu əlaqəni qəbul etmir. E-poçt hesabında “Yenidən daxil olun” istifadə edin.",
-      "mcp": "Server artıq bu əlaqəni qəbul etmir. Digər tətbiqlər (MCP) altında serverdə “Yenidən daxil olun” istifadə edin.",
-      "drive": "Xidmət artıq bu əlaqəni qəbul etmir. Disklər altında diskdə “Yenidən daxil olun” istifadə edin."
+      "mcp": "Server artıq bu əlaqəni qəbul etmir. Digər proqramlar (MCP) altında serverdə “Yenidən daxil olun” istifadə edin.",
+      "drive": "Xidmət artıq bu əlaqəni qəbul etmir. Bulud yaddaşları altında diskdə “Yenidən daxil olun” istifadə edin."
     },
     "check": "Yoxla",
     "checkOk": "Xidmət hələ də bu əlaqəni qəbul edir.",
@@ -7264,7 +7264,7 @@
       "unreachable": "Səs xidməti hazırda cavab vermir.",
       "hardware": "Bu server: {cores} nüvə ({arch}), {memory} yaddaş, modellər üçün {disk} boş yer.",
       "gpuUnused": "Qrafik kartı mövcuddur, lakin istifadə edilmir: nitq prosessorda işləyir.",
-      "honest": "Kiçik bir server qısa mesajları transkripsiya edə bilər, lakin səlis söhbəti davam etdirə bilməz: ona etibar etməzdən əvvəl aşağıdakı ölçüdən istifadə edin.",
+      "honest": "Kiçik server qısa mesajları yazıya çevirə bilər, lakin səlis söhbəti davam etdirə bilməz: ona güvənməzdən əvvəl aşağıdakı ölçüdən istifadə edin.",
       "sttTitle": "Nitqdən mətnə",
       "ttsTitle": "Səslər",
       "multilingual": "çox dillər",
@@ -7272,7 +7272,7 @@
         "memory_low": "Bu model üçün kifayət qədər yaddaş yoxdur.",
         "memory_tight": "Yaddaş sıxdır: digər iş onu yavaşlada bilər.",
         "cpu_few": "Az prosessor nüvəsi: yavaş olacaq.",
-        "disk_low": "Kifayət qədər boş disk sahəsi yoxdur.",
+        "disk_low": "Kifayət qədər boş disk yeri yoxdur.",
         "arch_untested": "Bu tip prosessorda sınaqdan keçirilməyib."
       },
       "rating": {
@@ -7281,12 +7281,12 @@
         "not_recommended": "Tövsiyə edilmir"
       },
       "installed": "Quraşdırılıb",
-      "receiving": "Endirilir {percent} %",
+      "receiving": "{percent} % endirilir",
       "waiting": "Endirilməyi gözləyir",
       "failed": "Endirmə uğursuz oldu: {error}",
       "install": "Quraşdır",
       "installConfirm": "{name} ({size}) {host} -dən endirilsin? Lisenziya: {license}.",
-      "notRecommendedWarning": "Bu server bu model üçün tövsiyə edilmir: çox yavaş ola bilər və ya uğursuz ola bilər.",
+      "notRecommendedWarning": "Bu server bu model üçün tövsiyə edilmir: çox yavaş ola və ya uğursuz ola bilər.",
       "remove": "Sil",
       "removeConfirm": "{name} bu serverdən silinsin?",
       "measure": "Ölç",
@@ -7298,7 +7298,7 @@
         "not_recommended": "Bu server bu model üçün çox kiçikdir. Səbəblər burada sadalanıb."
       },
       "installedInfo": "Bu model serverdədir və istifadəyə hazırdır.",
-      "receivingInfo": "Server bu modeli əldə edir. Bu səhifəni tərk edə bilərsiniz."
+      "receivingInfo": "Server bu modeli yükləyir. Bu səhifəni tərk edə bilərsiniz."
     },
     "conversationNeeds": "Əvvəlcə Cavabları səslə oxu funksiyasını yandırın.",
     "manageModels": "Bu serverin səs modelləri",
@@ -7316,7 +7316,7 @@
     "back": "Bütün qaralamalar",
     "summaryIntro": "Siz onu quraşdırana və ya dərc edənə qədər şəxsi olaraq qalır.",
     "manifestProblem": "Manifest hələ etibarlı deyil",
-    "askBuild": "Quraşdırmadan əvvəl köməkçinizdən ən son dəyişiklikləri qurmağı və sınaqdan keçirməyi xahiş edin.",
+    "askBuild": "Quraşdırmadan əvvəl köməkçinizdən ən son dəyişiklikləri qurmasını və sınaqdan keçirməsini xahiş edin.",
     "install": "Mənim üçün quraşdır",
     "publish": "Dərc et…",
     "download": "İmzalanmışı endir",
@@ -7325,7 +7325,7 @@
     "reviewTitle": "{name} quraşdırılsın?",
     "secrets": {
       "title": "Gizli məlumat kimi görünür",
-      "body": "Bu sətirlər açar və ya parol kimi görünür, ona görə də bu tətbiq dərc edilə bilməz: {lines}. Köməkçinizdən onları silməsini xahiş edin; tətbiq quraşdırıldıqda açarlarını tələb edir."
+      "body": "Bu sətirlər açar və ya şifrə kimi görünür, ona görə də bu tətbiq dərc edilə bilməz: {lines}. Köməkçinizdən onları silməsini xahiş edin; tətbiq quraşdırıldıqda açarlarını tələb edir."
     },
     "deleteTitle": "{name} silinsin?",
     "deleteBody": "Qaralama və onun qurğuları silinir. Əgər quraşdırmısınızsa, tətbiq quraşdırılmış qalır.",
@@ -7609,7 +7609,7 @@
     },
     "kinds": {
       "api_key": "API açarı və ya token",
-      "login": "Parol",
+      "login": "Şifrə",
       "note": "Təhlükəsiz qeyd"
     },
     "providers": {
@@ -7634,7 +7634,7 @@
       "skillError": "Düzgün bacarıq deyil, faylları Fayllar bölməsinə keçir.",
       "conversations": "Söhbətlər, yalnız oxumaq üçün",
       "secrets": "Gizlinlər",
-      "secretsIntro": "Yalnız işarələdiyiniz gizlinlər anbarınıza idxal olunur. Onların dəyərləri gizli qalır.",
+      "secretsIntro": "Yalnız işarələdiyiniz gizlinlər seyfinizə idxal olunur. Onların dəyərləri gizli qalır.",
       "asProvider": "{provider} kimi model təminatçısı kimi istifadə edin",
       "channel": "{channel} bot tokeni. Bragnan sizə bu serverin öz botu vasitəsilə çatır: Mənim Bragnan, Söhbətlər bölməsində çatınızı bağlayın.",
       "logins": "Geri qalan girişlər",
@@ -7652,7 +7652,7 @@
       "automationsIntro": "Heç nə iki dəfə işləməsin deyə, onlar dayandırılmış vəziyyətdə gəlir. Digər köməkçi onları artıq icra etmədikdə hər birini aktivləşdirin.",
       "byHand": "onun vaxt cədvəlinin burada qarşılığı yoxdur: onu özünüz başladırsınız",
       "tasks": "{count, plural, one {# tapşırıq} other {# tapşırıq}}",
-      "vault": "Tapılan parollar və açarlar aşağıdadır: saxlamaq istədiklərinizi işarələyin.",
+      "vault": "Tapılan şifrələr və açarlar aşağıdadır: saxlamaq istədiklərinizi işarələyin.",
       "behindIntro": "Bu hissələr digər köməkçidən kənarda faydasızdır və ya oxuna bilməyib. Onlar Bragnanın saxladığı orijinal arxivdə qalır.",
       "allSecrets": "Hamısını saxla",
       "kept": "Orijinal arxiv siz onu silənə qədər şifrələnmiş şəkildə saxlanılır.",
@@ -7684,7 +7684,7 @@
       }
     },
     "outcomes": {
-      "vault": "Anbarınızda",
+      "vault": "Seyfinizdə",
       "provider": "İndi model təminatçısı",
       "not_chosen": "Kənarda qaldı",
       "failed": "Saxlanıla bilmədi"
@@ -7886,7 +7886,7 @@
         "people": "İnsanlar",
         "automations": "Avtomatlaşdırmalar",
         "tasks": "Tapşırıqlar",
-        "vault": "Anbar",
+        "vault": "Seyf",
         "skills": "Bacarıqlar",
         "files": "Fayllar",
         "behind": "İdxal edilməyib"
@@ -7897,7 +7897,7 @@
         "people": "Yaddaş, İnsanlar bölməsinə",
         "automations": "dayandırılıb, Avtomatlaşdırmalara",
         "tasks": "Tapşırıqlara",
-        "vault": "yalnız işarələdikləriniz",
+        "vault": "yalnız işarələdikləriniz seyfə",
         "skills": "Bacarıqlara, nəzərdən keçirməyiniz üçün",
         "files": "Fayllar, Imports bölməsinə",
         "behind": "səbəbini gör"
@@ -7908,7 +7908,7 @@
         "people": "Yaddaş, İnsanlar bölməsində",
         "automations": "dayandırılıb, Avtomatlaşdırmalarda",
         "tasks": "Tapşırıqlarda",
-        "vault": "anbarınızda",
+        "vault": "seyfinizdə",
         "skills": "Bacarıqlarda, nəzərdən keçirməyiniz üçün",
         "files": "Fayllar, Imports bölməsində",
         "behind": "səbəbini görün"
@@ -8065,7 +8065,7 @@
       },
       "search": {
         "name": "Axtarış mühərriki (SearXNG)",
-        "what": "Köməkçiyə bu serverdən, eyni anda bir çox axtarış mühərriki vasitəsilə, hesab və ya açar olmadan internetdə axtarış etməyə imkan verir. İşə düşən kimi istifadə olunur, əgər Administrasiya, Qoşulmuş xidmətlər, İnternetdə axtarış bölməsində başqa bir xidmət seçilməyibsə.",
+        "what": "Köməkçiyə bu serverdən, eyni anda bir çox axtarış mühərriki vasitəsilə, hesab və ya açar olmadan internetdə axtarış etməyə imkan verir. İşə düşən kimi istifadə olunur, əgər İdarəetmə, Qoşulmuş xidmətlər, İnternetdə axtarış bölməsində başqa bir xidmət seçilməyibsə.",
         "here": "Bu serverdə SearXNG:",
         "byHand": "SearXNG bu serverdə açar olmadan işləyə bilər. Onu quraşdırmaq üçün bu əmri Bragnan qovluğunda işə salın:",
         "removing": "Köməkçi artıq vebi axtarmayacaq, əgər Qoşulmuş xidmətlər başqa bir axtarış xidməti göstərməyibsə. Səhifələri oxumaq və elmi məqalələri axtarmaq davam edir."
@@ -8242,11 +8242,11 @@
   },
   "workspaces": {
     "personal": "Şəxsi",
-    "switch": "Məkanlar",
+    "switch": "İş sahələri",
     "open": "İndi aç",
     "edit": "Redaktə et",
     "editWho": "{name} redaktə et",
-    "onlyManagers": "Yalnız bu məkanın sahibləri və adminləri onun adını və ikonasını dəyişə bilər.",
+    "onlyManagers": "Yalnız bu iş sahəsinin sahibləri və adminləri onun adını və ikonasını dəyişə bilər.",
     "name": "Ad",
     "icon": "İkona",
     "upload": "Şəkil yüklə",
@@ -8428,7 +8428,7 @@
     "calendarsOf": "{name} təqvimləri",
     "shown": "Göstərilir",
     "label": "Bragnan-da ad",
-    "labelHint": "\"İş təqvimimdə\" deməyə imkan verir.",
+    "labelHint": "“İş təqvimimdə” deməyə imkan verir.",
     "checkAndAdd": "Yoxla və əlavə et",
     "added": "Təqvim əlavə edildi.",
     "editTitle": "{name} redaktə et",
@@ -8473,11 +8473,11 @@
     }
   },
   "drives": {
-    "title": "Sürücülər",
-    "intro": "Bragnan fayllarının yanında öz bulud sürücüləriniz. Hər biri yalnız sizə məxsusdur: başqa heç kəs, nə də onların köməkçisi görmür, əgər administrator öz sürücüsünü paylaşmırsa. Fayllar bölməsində onlara baxın; köməkçiniz onları oxuyur və bir şey dəyişməzdən əvvəl sizdən soruşur.",
-    "empty": "Hələ heç bir sürücü qoşulmayıb. Aşağıda birini əlavə edin.",
+    "title": "Bulud yaddaşları",
+    "intro": "Bragnan fayllarının yanında öz bulud yaddaşlarınız. Hər biri yalnız sizə məxsusdur: başqa heç kəs, nə də onların köməkçisi görmür, əgər administrator öz yaddaşını paylaşmırsa. Fayllar bölməsində onlara baxın; köməkçiniz onları oxuyur və bir şey dəyişməzdən əvvəl sizdən soruşur.",
+    "empty": "Hələ heç bir bulud yaddaşı qoşulmayıb. Aşağıda birini əlavə edin.",
     "add": {
-      "title": "Sürücü qoşun",
+      "title": "Bulud yaddaşı qoşun",
       "intro": "Xidmətdə daxil olun və ya serverinizin ünvanını və şifrəsini verin. Heç nə kopyalanmır: fayllar siz istədikdə oxunur və dəyişdirilir.",
       "notConfigured": "Hələ bu serverdə qurulmayıb. Administratorunuzdan soruşun.",
       "notConfiguredAdmin": "Hələ bu serverdə qurulmayıb. Administrator olaraq bunu İdarəetmə, Qoşulmuş xidmətlər bölməsində edə bilərsiniz: addımlar oradadır.",
@@ -8498,23 +8498,23 @@
       "refused": "Rədd edildi"
     },
     "statusInfo": {
-      "active": "Sürücü Bragnanın son istifadə etdiyi vaxt cavab verdi.",
-      "needs_sign_in": "Xidmət artıq Bragnanın girişini qəbul etmir. Sürücünü istifadə etmək üçün yenidən daxil olun.",
-      "unreachable": "Sürücü son dəfə cavab vermədi. Bir müddət oflayn ola bilər.",
+      "active": "Bulud yaddaşı Bragnanın son istifadə etdiyi vaxt cavab verdi.",
+      "needs_sign_in": "Xidmət artıq Bragnanın girişini qəbul etmir. Bulud yaddaşını istifadə etmək üçün yenidən daxil olun.",
+      "unreachable": "Bulud yaddaşı son dəfə cavab vermədi. Bir müddət oflayn ola bilər.",
       "refused": "Server istifadəçi adını, şifrəni və ya açarı rədd etdi."
     },
     "help": {
-      "active": "Sürücü cavab verir.",
-      "needs_sign_in": "Bragnana yenidən giriş vermək üçün \"Yenidən daxil olun\" düyməsini istifadə edin.",
-      "unreachable": "Sürücü cavab vermədi. Daha sonra yenidən cəhd etmək üçün Yoxla düyməsini istifadə edin.",
-      "refused": "Server girişi rədd etdi. Bu sürücünü silin və düzgün şifrə və ya açarla yenidən qoşun."
+      "active": "Bulud yaddaşı cavab verir.",
+      "needs_sign_in": "Bragnana yenidən giriş vermək üçün “Yenidən daxil olun” düyməsini istifadə edin.",
+      "unreachable": "Bulud yaddaşı cavab vermədi. Daha sonra yenidən cəhd etmək üçün Yoxla düyməsini istifadə edin.",
+      "refused": "Server girişi rədd etdi. Bu bulud yaddaşını silin və düzgün şifrə və ya açarla yenidən qoşun."
     },
     "sharedRead": "Yalnız oxumaq",
-    "sharedReadInfo": "{name} bu sürücünü iş məkanlarınızdan biri ilə paylaşır. Fayllarını aça və kopyalaya bilərsiniz, lakin dəyişdirə bilməzsiniz.",
+    "sharedReadInfo": "{name} bu bulud yaddaşını iş məkanlarınızdan biri ilə paylaşır. Fayllarını aça və kopyalaya bilərsiniz, lakin dəyişdirə bilməzsiniz.",
     "sharedWrite": "Paylaşılıb",
-    "sharedWriteInfo": "{name} bu sürücünü iş məkanlarınızdan biri ilə paylaşır. Siz həmçinin faylları yükləyə, adını dəyişdirə və silə bilərsiniz.",
+    "sharedWriteInfo": "{name} bu bulud yaddaşını iş məkanlarınızdan biri ilə paylaşır. Siz həmçinin faylları yükləyə, adını dəyişdirə və silə bilərsiniz.",
     "sharedOut": "{count, plural, one {# iş məkanı} other {# iş məkanı}} ilə paylaşılıb",
-    "sharedOutInfo": "Bu iş məkanlarındakı insanlar bu sürücünü sizin girişinizlə aça bilər. Paylaş düyməsi ilə dəyişdirin.",
+    "sharedOutInfo": "Bu iş məkanlarındakı insanlar bu bulud yaddaşını sizin girişinizlə aça bilər. Paylaş düyməsi ilə dəyişdirin.",
     "sharedBy": "{name} tərəfindən paylaşılıb",
     "fileOnly": "Yalnız Bragnan faylları",
     "fileOnlyInfo": "Bragnan bu Google Drive-da yalnız özünün qoyduğu faylları görür, digər fayllarınızı yox. Administrator tam giriş verə bilər.",
@@ -8522,17 +8522,17 @@
     "signInAgain": "Yenidən daxil olun",
     "more": "{name} üçün daha çox",
     "check": "Yoxla",
-    "checkOk": "Sürücü cavab verir.",
+    "checkOk": "Bulud yaddaşı cavab verir.",
     "rename": "Adını dəyişdir",
     "remove": "Sil",
-    "removeConfirm": "{name} Bragnandan silinsin? Sürücüdə heç nə silinmir.",
+    "removeConfirm": "{name} Bragnandan silinsin? Bulud yaddaşında heç nə silinmir.",
     "removed": "Silindi. Bragnanın girişi geri götürüldü.",
     "removedNotRevoked": "Burada silindi. {service} təsdiqləmədi: orada da hesabınızda Bragnan girişini silin.",
-    "added": "Disk qoşuldu.",
+    "added": "Bulud yaddaşı qoşuldu.",
     "share": {
       "action": "Paylaş",
       "title": "{name} paylaş",
-      "intro": "Seçilmiş iş məkanlarındakı insanlar bu diski Fayllarda görür və onların köməkçisi sizin girişiniz vasitəsilə ondan istifadə edə bilər. Onların da faylları dəyişə biləcəyini seçin.",
+      "intro": "Seçilmiş iş məkanlarındakı insanlar bu bulud yaddaşını Fayllarda görür və onların köməkçisi sizin girişiniz vasitəsilə ondan istifadə edə bilər. Onların da faylları dəyişə biləcəyini seçin.",
       "noWorkspace": "Hələ heç bir paylaşılan iş məkanında deyilsiniz.",
       "pickFirst": "Əvvəlcə iş məkanını seçin.",
       "canWrite": "Faylları dəyişə bilər",
@@ -8602,7 +8602,7 @@
   "accounts": {
     "title": "Hesablar",
     "intro": "Bu nümunədə hesabı olan hər kəs və onların rolu: nə edə bilərlər. Ayrılan birinin hesabını deaktiv edin: daxil olmaq rədd edilir, hər yerdə çıxış edilir, API tokenləri və paylaşma linkləri işləməyi dayandırır və məlumatları yenidən aktivləşdirənə qədər saxlanılır. Onların saxladıqlarını heç vaxt görmürsünüz.",
-    "you": "sən",
+    "you": "siz",
     "active": "Aktiv",
     "activeInfo": "Bu şəxs daxil ola bilər.",
     "deactivated": "Deaktiv edilmiş",
@@ -8619,10 +8619,10 @@
     "reactivated": "{name} yenidən daxil ola bilər.",
     "deactivatedDone": "{name} hesabı deaktiv edildi.",
     "role": "Rol",
-    "changeRole": "Rolu dəyişin",
+    "changeRole": "Rolu dəyiş",
     "changeRoleOf": "{name} rolu",
     "changeRoleHelp": "Dərhal tətbiq olunur, bütün cihazlarında. Saxladıqları onlara qalır; yeni rolun icazə vermədiyi şeylər dayanır.",
-    "giveRole": "Bu rolu verin",
+    "giveRole": "Bu rolu ver",
     "roleGiven": "{name} indi {role} roluna sahibdir.",
     "sameRole": "Əvvəlcə başqa bir rol seçin.",
     "notYourRole": "Öz rolunuzu dəyişə bilməzsiniz.",
@@ -8840,8 +8840,8 @@
       "skill": "bacarıqlar",
       "storage": "yaddaş",
       "task": "tapşırıqlar",
-      "vault": "anbar",
-      "workspace": "məkanlar",
+      "vault": "seyf",
+      "workspace": "iş sahələri",
       "api": "qoşulmuş API-lər"
     },
     "otherIn": "{area} üzrə başqa əməliyyat",
@@ -8876,24 +8876,24 @@
       "providerDocs": "{provider} provayderinin parametrlərini necə əldə etməli",
       "secretHelp": "E-poçt xidməti tərəfindən şifrələnmiş saxlanılır; Bragnan onu saxlamır.",
       "providerRefused": "Provayderin parametrləri rədd edildi.",
-      "domain": "Domain",
-      "domainHelp": "Sizin sahib olduğunuz domain. mail.example.com kimi alt domain digər poçtunuzu ayrı saxlayır.",
-      "domainChoicesHelp": "Bu Bragnan'ın təsdiqlənmiş domainlərindən biri (İdarəetmə, Domainlər) və ya sizin sahib olduğunuz başqa bir domain. mail.example.com kimi alt domain digər poçtunuzu ayrı saxlayır.",
-      "receiving": "Poçtu da qəbul edin",
-      "receivingHelp": "Domainin MX qeydi provayderə işarə edəcək. Domain artıq başqa yerdə poçt qəbul edirsə, onu söndürün.",
+      "domain": "Domen",
+      "domainHelp": "Sizin sahib olduğunuz domen. mail.example.com kimi alt domen digər poçtunuzu ayrı saxlayır.",
+      "domainChoicesHelp": "Bu Bragnan'ın təsdiqlənmiş domenlərindən biri (İdarəetmə, Domenlər) və ya sizin sahib olduğunuz başqa bir domen. mail.example.com kimi alt domen digər poçtunuzu ayrı saxlayır.",
+      "receiving": "Poçtu da qəbul et",
+      "receivingHelp": "Domenin MX qeydi provayderə işarə edəcək. Domen artıq başqa yerdə poçt qəbul edirsə, onu söndürün.",
       "create": "Qurun",
-      "saved": "Domain qurulmuşdur. İndi onun DNS qeydlərini əlavə edin.",
+      "saved": "Domen qurulmuşdur. İndi onun DNS qeydlərini əlavə edin.",
       "ready": "Hər tələb olunan qeyd dərc edilmişdir: insanlar ünvanlarını seçə bilər.",
       "notReady": "Bəzi qeydlər çatışmır. Onlar dərc edilməyincə, poçt rədd edilə və ya spam kimi qeyd oluna bilər.",
       "check": "Yenidən yoxlayın",
-      "records": "Bu qeydləri domaininizin registratorunda və ya DNS hostunda əlavə edin:",
+      "records": "Bu qeydləri domeninizin registratorunda və ya DNS hostunda əlavə edin:",
       "recordsList": "DNS qeydləri",
       "afterRecords": "Dəyişikliyin hər yerdə görünməsi bir neçə dəqiqədən bir günə qədər çəkə bilər. Yoxlama ictimai DNS-də qeydləri axtarır.",
       "type": "Növ",
       "name": "Ad",
       "value": "Dəyər",
       "priority": "prioritet {priority}",
-      "spfMerge": "Domaininizdə artıq SPF qeydi ola bilər: ikinci bir qeyd əlavə etmək əvəzinə {mechanism} əlavə edin.",
+      "spfMerge": "Domeninizdə artıq SPF qeydi ola bilər: ikinci bir qeyd əlavə etmək əvəzinə {mechanism} əlavə edin.",
       "found": "Tapıldı",
       "foundInfo": "İctimai DNS bu qeydi olması lazım olduğu kimi göstərir.",
       "missing": "Çatışmır",
@@ -9129,14 +9129,14 @@
       "confirm": "Onu əsas domain et",
       "platformStarted": "{platform} Bragnanı {domain} ünvanında yenidən başladır. Bir neçə dəqiqə ərzində orada daxil olun.",
       "manualTitle": "Bragnan bunu burada özbaşına dəyişə bilməz. Bunu etmək üçün:",
-      "manualPlatform": "{platform} platformasında, Bragnan'ın web servisinə bu domeni verin və təyin edin:",
+      "manualPlatform": "{platform} platformasında, Bragnan'ın veb xidmətinə bu domeni verin və təyin edin:",
       "manualEnv": "Bragnan'ın parametrlərinin olduğu yerdə (compose.yml-in yanındakı .env faylı və ya platformanızın dəyişənləri) təyin edin:",
-      "manualProxy": "Ters proksinizdə {domain} ünvanını Bragnan'ın veb tətbiqinə sertifikatla göndərin.",
+      "manualProxy": "Tərs proksinizdə {domain} ünvanını Bragnan'ın veb tətbiqinə sertifikatla göndərin.",
       "manualRestart": "Bragnan'ı yenidən başladın (docker compose up -d), sonra yeni ünvanı açın.",
       "signInAgain": "Bunu etmək üçün çıxış edib yenidən daxil olun: hesabınızın yazmaq üçün parolu yoxdur.",
       "starting": "Dəyişiklik tələb olunur…",
-      "password": "Parolunuz",
-      "passwordWhy": "Bragnan'ın ünvanını dəyişdirmək onu yenidən başladır: parolunuz yenidən tələb olunur.",
+      "password": "Şifrəniz",
+      "passwordWhy": "Bragnan'ın ünvanını dəyişdirmək onu yenidən başladır: şifrəniz yenidən tələb olunur.",
       "start": "Əsas domen et"
     }
   },
@@ -9272,8 +9272,8 @@
         "needs_reconnect": "GitHub artıq əlaqənizi qəbul etmir. Mənim Bragnan-da yenidən qoşulun.",
         "not_connected": "GitHub qoşulmayıb.",
         "not_configured": "Bu nüsxədə GitHub qurulmayıb.",
-        "forbidden": "GitHub rədd etdi: proqramın bu depoya girişi artıq ola bilməz.",
-        "not_found": "Depo silinib və ya proqramın ona girişi artıq yoxdur.",
+        "forbidden": "GitHub rədd etdi: tətbiqin bu depoya girişi artıq ola bilməz.",
+        "not_found": "Depo silinib və ya tətbiqin ona girişi artıq yoxdur.",
         "other": "GitHub-a çatmaq mümkün olmadı. Bragnan daha sonra yenidən cəhd edir."
       },
       "divergedHelp": "Son göndərmədən bəri GitHub-da {branch} branch-i dəyişdi. Yenə də göndər bu reviziyanı üstünə əlavə edir: heç nə itirilmir, tarixçə hər ikisini saxlayır.",
@@ -9381,7 +9381,7 @@
       "web": "Veb",
       "apis": "Qoşulmuş API-lər",
       "creation": "Şəkillər, videolar və səslər",
-      "vault": "Anbar və kartlar",
+      "vault": "Seyf və kartlar",
       "github": "GitHub",
       "code": "Kod",
       "workshop": "Emalatxana",
@@ -9417,9 +9417,9 @@
       "calendar_list_events": "Təqvim hadisələrini siyahıla",
       "calendar_move_event": "Təqvim hadisəsini köçür",
       "call_api": "Veb API çağır",
-      "web_search": "Vebi axtarın",
-      "web_read": "Veb səhifəsini oxuyun",
-      "paper_search": "Elmi məqalələri axtarın",
+      "web_search": "Vebi axtar",
+      "web_read": "Veb səhifəsini oxu",
+      "paper_search": "Elmi məqalələri axtar",
       "cancel_reminder": "Xatırlatmanı ləğv et",
       "card_issue": "Virtual kart yarat",
       "change_setting": "Tənzimləməni dəyiş",
@@ -9456,20 +9456,20 @@
       "mail_search": "E-poçt axtar",
       "mail_send": "E-poçt göndər",
       "read_file": "Fayllarda faylı oxu",
-      "write_file": "Fayllarda mətn faylı yazın",
+      "write_file": "Fayllarda mətn faylı yaz",
       "recall": "Yaddaşda axtar",
       "remember": "Bir şeyi xatırla",
       "run_code": "Kodu işə sal",
       "run_code_online": "İnternetə çıxışla kodu işə sal",
       "run_skill_script": "Bacarıq skriptini işə sal",
       "save_person": "Əlaqə kartını yenilə",
-      "save_skill": "Bacarıq saxlayın",
-      "improve_skill": "Bacarıq təkmilləşdirin",
+      "save_skill": "Bacarıq saxla",
+      "improve_skill": "Bacarıq təkmilləşdir",
       "search_conversations": "Keçmiş söhbətləri axtar",
       "find_requests": "Keçmiş sorğuları tap",
-      "rename_topic": "Bu mövzunu yenidən adlandırın",
+      "rename_topic": "Bu mövzunu yenidən adlandır",
       "show_in_app": "Tətbiqdə göstər",
-      "view_help": "Bir şeyi necə göstərəcəyinizi öyrənin",
+      "view_help": "Bir şeyi necə göstərəcəyini öyrən",
       "request_feature": "Söndürülmüş bir funksiya istəyin",
       "test_automation_script": "Avtomatlaşdırma proqramını sınaqdan keçir",
       "update_automation_script": "Avtomatlaşdırma proqramını dəyiş",
@@ -9479,29 +9479,29 @@
       "create_image": "Şəkillər yarat və ya dəyiş",
       "create_video": "Video yarat",
       "create_audio": "Musiqi, səs və ya səsləndirmə yarat",
-      "skill_catalog_search": "Bacarıq kataloqunu axtarın",
-      "skill_catalog_install": "Kataloqdan bacarıq quraşdırın",
-      "skill_publish": "Bacarığı kataloqa dərc edin",
-      "api_list": "Qoşulmuş API-ləri siyahılayın",
-      "api_search": "API-nin əməliyyatlarını axtarın",
-      "api_read": "API-dən oxuyun",
-      "api_write": "API vasitəsilə nəyisə dəyişin",
-      "api_connect": "Qoşulmaq üçün API təklif edin",
-      "api_update": "Qoşulmuş API-ni dəyişin",
-      "api_remove": "Qoşulmuş API-ni silin",
+      "skill_catalog_search": "Bacarıq kataloqunu axtar",
+      "skill_catalog_install": "Kataloqdan bacarıq quraşdır",
+      "skill_publish": "Bacarığı kataloqa dərc et",
+      "api_list": "Qoşulmuş API-ləri siyahıla",
+      "api_search": "API-nin əməliyyatlarını axtar",
+      "api_read": "API-dən oxu",
+      "api_write": "API vasitəsilə nəyisə dəyiş",
+      "api_connect": "Qoşulmaq üçün API təklif et",
+      "api_update": "Qoşulmuş API-ni dəyiş",
+      "api_remove": "Qoşulmuş API-ni sil",
       "workshop_files": "Emalatxana faylları",
-      "workshop_install": "Emalatxanada proqram quraşdırın",
-      "workshop_manage": "Emalatxananı idarə edin",
+      "workshop_install": "Emalatxanada proqram quraşdır",
+      "workshop_manage": "Emalatxananı idarə et",
       "train_model": "Cədvəl üzərində model təlimi",
       "ask_trained_model": "Təlim keçmiş modelə sual verin",
       "trainings": "Təlim keçmiş modellər",
-      "workshop_run": "Emalatxanada işləyin",
-      "workshop_run_online": "Emalatxanada internetə çıxışla işləyin",
-      "workshop_batch": "Emalatxanada bir sıra işlədin",
+      "workshop_run": "Emalatxanada işlə",
+      "workshop_run_online": "Emalatxanada internetə çıxışla işlə",
+      "workshop_batch": "Emalatxanada bir sıra işləd",
       "research_mode": "Dərin araşdırma",
       "share_progress": "Tərəqqini paylaş",
       "about_bragnan": "Bragnanın nə edə biləcəyinə baxın",
-      "change_instance_setting": "Instansiyanın parametrini dəyişin",
+      "change_instance_setting": "Instansiyanın parametrini dəyiş",
       "propose_setting": "Parametr təklif et",
       "teach_model": "Kiçik bir modelə tapşırıq öyrət",
       "train_robot": "Simulyasiyada robot öyrət",
@@ -9546,17 +9546,17 @@
       "confirm_credential": "Qeydiyyat uğurlu olarsa yeni girişi saxlayır, əks halda silir.",
       "create_automation": "Siz təsdiq etdikdən sonra cədvəl və ya hadisə əsasında iş qurur.",
       "create_automation_script": "Avtomatlaşdırma üçün kiçik proqram yazır; işə düşməzdən əvvəl siz təsdiq edirsiniz.",
-      "create_credential": "Yeni hesab üçün güclü parol yaradır və onu anbarınızda saxlayır.",
+      "create_credential": "Yeni hesab üçün güclü şifrə yaradır və onu seyfinizdə saxlayır.",
       "create_reminder": "Müəyyən vaxtda, bir dəfə və ya müntəzəm olaraq bir şeyi xatırladır.",
       "create_task": "Tarix, prioritet, siyahı və ya xatırlatma ilə tapşırıq əlavə edir.",
       "delegate": "İşin bir hissəsini eyni icazələrlə köməkçiyə verir.",
       "delete_task": "Tapşırığı və onun alt tapşırıqlarını tamamilə silir.",
-      "drive_delete": "Diskdəki faylı və ya qovluğu silir; hər dəfə sizdən təsdiq istəyir.",
-      "drive_list": "Qoşulmuş disklərinizi və onların qovluqlarında nə olduğunu göstərir.",
-      "drive_read": "Diskdə saxlanılan faylın mətnini oxuyur.",
-      "drive_search": "Diskdəki fayl və qovluqları adına görə tapır.",
-      "drive_write": "Diskə yeni fayl yerləşdirir; mövcud faylı heç vaxt əvəz etmir.",
-      "find_credentials": "Sayt üçün anbarınızdakı giriş məlumatından və ya açardan istifadə edir, onu göstərmədən.",
+      "drive_delete": "Bulud yaddaşındakı faylı və ya qovluğu silir; hər dəfə sizdən təsdiq istəyir.",
+      "drive_list": "Qoşulmuş bulud yaddaşlarınızı və onların qovluqlarında nə olduğunu göstərir.",
+      "drive_read": "Bulud yaddaşında saxlanılan faylın mətnini oxuyur.",
+      "drive_search": "Bulud yaddaşındakı fayl və qovluqları adına görə tapır.",
+      "drive_write": "Bulud yaddaşına yeni fayl yerləşdirir; mövcud faylı heç vaxt əvəz etmir.",
+      "find_credentials": "Sayt üçün seyfinizdəki giriş məlumatından və ya açardan istifadə edir, onu göstərmədən.",
       "find_files": "Faylı adına görə tapır, oxumadan.",
       "find_settings": "Tənzimləmələrinizi axtarır: hər birinin nə etdiyi, dəyəri və harada olduğu.",
       "find_tools": "Bütün alətlər arasında sorğuya uyğun olanı axtarır.",
@@ -9800,7 +9800,7 @@
     },
     "signOn": {
       "title": "Tək daxil olma",
-      "intro": "İnsanlar Bragnana sizin şəxsiyyət provayderinizdə (Keycloak, Authentik, Microsoft Entra, Google Workspace və ya hər hansı OpenID Connect provayderi) artıq mövcud olan hesabla daxil olurlar. Onların parolu orada qalır."
+      "intro": "İnsanlar Bragnana sizin şəxsiyyət provayderinizdə (Keycloak, Authentik, Microsoft Entra, Google Workspace və ya hər hansı OpenID Connect provayderi) artıq mövcud olan hesabla daxil olurlar. Onların şifrəsi orada qalır."
     },
     "chatApps": {
       "title": "Söhbət tətbiqləri və telefonlar",
@@ -9842,9 +9842,9 @@
         "client_id": "Müştəri ID",
         "client_secret": "Müştəri sirri",
         "drive_access": "Google Drive-a giriş",
-        "drive_accessHint": "Bütün disk, təşkilatınızdan kənar insanlar istifadə etdikdə Google tərəfindən nəzərdən keçirilməlidir.",
+        "drive_accessHint": "Bütün bulud yaddaşı, təşkilatınızdan kənar insanlar istifadə etdikdə Google tərəfindən nəzərdən keçirilməlidir.",
         "drive_access_file": "Yalnız Bragnanın ora qoyduğu fayllar",
-        "drive_access_full": "Bütün disk"
+        "drive_access_full": "Bütün bulud yaddaşı"
       },
       "microsoft": {
         "name": "Microsoft",
@@ -9961,7 +9961,7 @@
         "about": "İnsanların birbaşa mesajlarda yazdığı Mattermost serverinizin bir bot hesabı.",
         "steps": [
           "Sistem Konsolunda, İnteqrasiyalar, Bot Hesabları bölməsində bot hesabı yaradılmasını aktivləşdirin.",
-          "İnteqrasiyalar, Bot Hesabları bölməsində bir bot əlavə edin və onun giriş tokenini serverinizin ünvanı ilə birlikdə buraya kopyalayın."
+          "İnteqrasiyalar, Bot Hesabları bölməsində bir bot əlavə edin və onun giriş tokenini serverinizin ünvanı ilə birlikdə buraya köçürün."
         ],
         "server_url": "Server ünvanı",
         "server_urlHint": "Məsələn https://chat.example.org. Öz şəbəkənizdə ola bilər.",
@@ -9972,7 +9972,7 @@
         "about": "İnsanların birbaşa mesajlarda yazdığı, bot rolu olan Rocket.Chat serverinizin bir istifadəçisi.",
         "steps": [
           "İdarəetmə, İstifadəçilər bölməsində bot rolu olan bir istifadəçi yaradın.",
-          "Həmin istifadəçi kimi daxil olaraq, Profil, Şəxsi Giriş Tokenləri bölməsində iki faktorlu autentifikasiyanı nəzərə almayan bir token yaradın. Onu və onunla birlikdə göstərilən istifadəçi ID-sini buraya kopyalayın."
+          "Həmin istifadəçi kimi daxil olaraq, Profil, Şəxsi Giriş Tokenləri bölməsində iki faktorlu autentifikasiyanı nəzərə almayan bir token yaradın. Onu və onunla birlikdə göstərilən istifadəçi ID-sini buraya köçürün."
         ],
         "server_url": "Server ünvanı",
         "server_urlHint": "Məsələn https://chat.example.org. Öz şəbəkənizdə ola bilər.",
@@ -9984,7 +9984,7 @@
         "about": "İnsanların birbaşa mesajlarda yazdığı Zulip təşkilatınızın bir botu.",
         "steps": [
           "Zulip-də, Şəxsi parametrlər, Botlar bölməsində ümumi bir bot əlavə edin.",
-          "Onun e-poçt ünvanını və API açarını təşkilatınızın ünvanı ilə birlikdə buraya kopyalayın."
+          "Onun e-poçt ünvanını və API açarını təşkilatınızın ünvanı ilə birlikdə buraya köçürün."
         ],
         "server_url": "Təşkilat ünvanı",
         "server_urlHint": "Məsələn https://example.zulipchat.com.",
@@ -9995,8 +9995,8 @@
         "name": "Matrix",
         "about": "İnsanların birbaşa mesajda yazdığı ev serverinizin bir hesabı. Yalnız şifrələnməmiş söhbətlər oxuna bilər.",
         "steps": [
-          "Ev serverinizdə köməkçi üçün bir hesab yaradın, onunla bir dəfə daxil olun və onun giriş tokenini kopyalayın (Element-də: Parametrlər, Yardım və Haqqında).",
-          "Tokeni ev serverinizin ünvanı ilə birlikdə buraya kopyalayın. İnsanlar daha sonra şifrələmə söndürülmüş halda həmin hesabla birbaşa mesaj başladırlar."
+          "Ev serverinizdə köməkçi üçün bir hesab yaradın, onunla bir dəfə daxil olun və onun giriş tokenini köçürün (Element-də: Parametrlər, Yardım və Haqqında).",
+          "Tokeni ev serverinizin ünvanı ilə birlikdə buraya köçürün. İnsanlar daha sonra şifrələmə söndürülmüş halda həmin hesabla birbaşa mesaj başladırlar."
         ],
         "homeserver_url": "Ev serveri ünvanı",
         "homeserver_urlHint": "Məsələn https://matrix.example.org. Öz şəbəkənizdə ola bilər.",
@@ -10237,14 +10237,14 @@
       },
       "pushover": {
         "name": "Pushover",
-        "about": "Yalnız bildirişlər, sizin Pushover proqramınızdan. Hər bir şəxs öz istifadəçi açarını Mənim Bragnan-da verir və Pushover onu yoxlayır. Hər mesaj proqrama sahib olan hesabın aylıq limitinə daxildir, buna görə bildirişlər toplanır.",
-        "open": "Proqram yaradın",
+        "about": "Yalnız bildirişlər, sizin Pushover tətbiqinizdən. Hər bir şəxs öz istifadəçi açarını Mənim Bragnan-da verir və Pushover onu yoxlayır. Hər mesaj tətbiqə sahib olan hesabın aylıq limitinə daxildir, buna görə bildirişlər toplanır.",
+        "open": "Tətbiq yaradın",
         "steps": [
           "pushover.net saytında Bragnan üçün bir tətbiq yaradın.",
           "Onun API tokenini burada verin. Hər bir şəxs daha sonra öz istifadəçi açarını Mənim Bragnan, Söhbətlər bölməsində verir."
         ],
         "token": "API tokeni",
-        "tokenHint": "30 hərf və rəqəm, proqramın səhifəsində."
+        "tokenHint": "30 hərf və rəqəm, tətbiqin səhifəsində."
       },
       "webhooks": {
         "name": "İmzalı webhooklar",
@@ -10636,9 +10636,9 @@
     "new": "Yeni rol",
     "edit": "“{name}” rolunu dəyişin",
     "view": "“{name}” rolu",
-    "open": "Açın",
-    "change": "Dəyişin",
-    "duplicate": "Kopyalayın",
+    "open": "Aç",
+    "change": "Dəyiş",
+    "duplicate": "Kopyala",
     "copyOf": "{name} (kopya)",
     "delete": "Sil",
     "deleteAsk": "“{name}” rolunu silək?",
@@ -10688,7 +10688,7 @@
     },
     "noLimits": "Limit yoxdur",
     "create": "Rolu yarat",
-    "save": "Yadda saxlayın",
+    "save": "Saxla",
     "created": "“{name}” rolu verməyə hazırdır.",
     "saved": "“{name}” rolu dəyişdirildi, kimdə varsa, onlar üçün.",
     "names": {
@@ -10738,8 +10738,8 @@
         "help": "Kod qum qutusunun nə edə biləcəyini, çatdığı saytları açın və ya bağlayın və bütün köməkçiləri eyni anda dayandırın."
       },
       "apps": {
-        "name": "Proqramlar",
-        "help": "Hər kəsin hansı proqramları quraşdıra biləcəyi, onların gəldiyi kataloqlar və insanların nəşr etdiklərinin rəyi."
+        "name": "Tətbiqlər",
+        "help": "Hər kəsin hansı tətbiqləri quraşdıra biləcəyi, onların gəldiyi kataloqlar və insanların nəşr etdiklərinin rəyi."
       },
       "connections": {
         "name": "Qoşulmuş xidmətlər",
@@ -10755,7 +10755,7 @@
       },
       "write": {
         "name": "Şeylər əlavə edin və dəyişin",
-        "help": "Fayllarını, tapşırıqlarını, hadisələrini, xatirələrini, parollarını, bacarıqlarını və boşluqlarını əlavə edin, dəyişin və silin. Onsuz, yalnız oxuyurlar."
+        "help": "Fayllarını, tapşırıqlarını, hadisələrini, xatirələrini, şifrələrini, bacarıqlarını və iş sahələrini əlavə edin, dəyişin və silin. Onsuz, yalnız oxuyurlar."
       },
       "automations": {
         "name": "Avtomatlaşdırmalar",
@@ -10787,7 +10787,7 @@
       },
       "connect": {
         "name": "Hesabları birləşdirin",
-        "help": "E-poçtlarını, təqvimlərini, disklərini, söhbətlərini, GitHub, API və MCP serverlərini birləşdirin."
+        "help": "E-poçtlarını, təqvimlərini, bulud yaddaşlarını, söhbətlərini, GitHub, API və MCP serverlərini birləşdirin."
       },
       "own_models": {
         "name": "Öz modelləri",
@@ -10795,7 +10795,7 @@
       },
       "publish": {
         "name": "Nəşr edin",
-        "help": "Bu instansiyada hamıya bir proqram və ya bacarıq təqdim edin."
+        "help": "Bu instansiyada hamıya bir tətbiq və ya bacarıq təqdim edin."
       },
       "api": {
         "name": "API tokenləri",
@@ -10831,12 +10831,12 @@
     "autonomy": {
       "title": "Bragnan nə qədər soruşur",
       "help": "Bu rola sahib olanlar üçün.",
-      "follow": "Nümunə kimi",
+      "follow": "İnstansiya kimi",
       "followHelp": "Administrasiya, Muxtariyyət nə deyirsə.",
       "careful": "Diqqətli",
       "carefulHelp": "Bragnan hər həssas hərəkətdən əvvəl soruşur.",
       "free": "Sərbəst",
-      "freeHelp": "Bragnan soruşmadan hərəkət edir, bu nümunədə həmişə soruşulanlar istisna olmaqla.",
+      "freeHelp": "Bragnan soruşmadan hərəkət edir, bu instansiyada həmişə soruşulanlar istisna olmaqla.",
       "notYours": "Bragnan öz rolunuz üçün diqqətlidir, ona görə də onu başqası üçün sərbəst edə bilməzsiniz.",
       "lineCareful": "Bragnan diqqətlidir",
       "lineFree": "Bragnan sərbəstdir"
@@ -10856,7 +10856,7 @@
       },
       "free_for_admins": {
         "name": "Administratorlar üçün sərbəst",
-        "about": "Bu nüsxəni idarə edən insanlar üçün Bragnan soruşmadan hərəkət edir və öyrəndiyi hər şeyi istifadə edir. Qalan hər kəs üçün diqqətli qalır.",
+        "about": "Bu instansiyanı idarə edən insanlar üçün Bragnan soruşmadan hərəkət edir və öyrəndiyi hər şeyi istifadə edir. Qalan hər kəs üçün diqqətli qalır.",
         "warning": "Köməkçi səhv edə bilər və ya oxuduqları ilə yanılda bilər və administratorlar başqalarından daha çoxuna çata bilər."
       },
       "free": {
@@ -10865,17 +10865,17 @@
         "warning": "Köməkçi səhv edə bilər və ya oxuduqları ilə yanılda bilər. Bu rejimi yalnız buradakı hər kəs Bragnanın baxmadan hərəkət etməsini qəbul edərsə seçin."
       }
     },
-    "keeps": "O, hələ də ödəməzdən, anbarın sirrini istifadə etməzdən, silməzdən əvvəl və kənardan oxuduqdan sonra, kənara bir şey göndərməzdən və ya heç kimin vermədiyi bir ünvanı açmazdan əvvəl soruşur. Administrator bu siyahını dəyişə bilər.",
+    "keeps": "O, hələ də ödəməzdən, seyfin sirrini istifadə etməzdən, tamamilə silməzdən əvvəl və kənardan oxuduqdan sonra, kənara bir şey göndərməzdən və ya heç kimin vermədiyi bir ünvanı açmazdan əvvəl soruşur. Administrator bu siyahını dəyişə bilər.",
     "opens": "Həmçinin internetə girişi, brauzeri və serverdə varsa kod qum qutusunun emalatxanasını açır.",
-    "later": "Bir rejimin təyin etdiyi hər şey daha sonra Administrasiya, Muxtariyyət bölməsində dəyişdirilə bilər.",
+    "later": "Bir rejimin təyin etdiyi hər şey daha sonra İdarəetmə, Muxtariyyət bölməsində dəyişdirilə bilər.",
     "changes": {
-      "title": "\"{mode}\" nəyi dəyişir",
+      "title": "“{mode}” nəyi dəyişir",
       "becomes": "olur",
       "asksAgain": "Yenidən soruşur: {what}",
       "open": "Kod qum qutusunda bağlı olanı da açın"
     },
     "apply": "Bu rejimi tətbiq edin",
-    "applied": "\"{mode}\" rejimi tətbiq edildi.",
+    "applied": "“{mode}” rejimi tətbiq edildi.",
     "never": "Hər rejimdə Bragnan söndürülmüş bir xüsusiyyəti yandırmazdan və ya nümunənin parametrini dəyişməzdən əvvəl soruşur. Bragnana qoşulmuş proqramlar və başqaları tərəfindən hazırlanmış tətbiqlər həmişə diqqətli qaydalara əməl edir.",
     "who": {
       "title": "Bragnan kimin üçün sərbəstdir",
@@ -10899,9 +10899,9 @@
         "risk": "Bu olmadan, Bragnan pul xərcləyir və heç kimdən əvvəlcədən soruşulmur."
       },
       "reveal": {
-        "label": "Anbarın sirrini istifadə etmək",
-        "help": "Bir parol, API açarı və ya kimsənin anbarında saxladığı kart. Model onun dəyərini heç vaxt görmür.",
-        "risk": "Bu olmadan, Bragnan insanların parolları və açarları ilə daxil olur və heç kimdən əvvəlcədən soruşulmur."
+        "label": "Seyfin sirrini istifadə etmək",
+        "help": "Bir şifrə, API açarı və ya kimsənin seyfində saxladığı kart. Model onun dəyərini heç vaxt görmür.",
+        "risk": "Bu olmadan, Bragnan insanların şifrələri və açarları ilə daxil olur və heç kimdən əvvəlcədən soruşulmur."
       },
       "erase": {
         "label": "Tamamilə silmək",
@@ -10931,7 +10931,7 @@
     "time": "Nə qədər işləyə biləcəyi",
     "timeHelp": "Yalnız işlədiyi vaxt sayılır, sizi gözlədiyi vaxt deyil.",
     "noTime": "İnstansiyanın icazə verdiyi qədər",
-    "save": "Yadda saxlayın",
+    "save": "Saxla",
     "chip": {
       "research": "Dərin araşdırma",
       "researchAbout": "Bu sorğu dərin araşdırma ilə başlayır: yan-yana işləyən köməkçilərlə xeyli uzun işləyə bilər.",

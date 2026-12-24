@@ -173,7 +173,7 @@ function Reader({ id, onClose }: { id: string; onClose: () => void }) {
           {inside && (
             <Tooltip label={tc("back")}>
               <ActionIcon variant="default" size="sm" aria-label={tc("back")} onClick={() => setInside(null)}>
-                <IconArrowLeft size={14} className="rtl:rotate-180" />
+                <IconArrowLeft size={14} />
               </ActionIcon>
             </Tooltip>
           )}

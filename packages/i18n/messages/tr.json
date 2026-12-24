@@ -72,7 +72,7 @@
     "approvals": "{count, plural, one {# eylem cevabınızı bekliyor} other {# eylem cevabınızı bekliyor}}",
     "speech": {
       "noModel": "Düşünmek için bir modele ihtiyacım var. Bir model bağlayın, size cevap verebilirim.",
-      "connect": "Bir model bağla",
+      "connect": "Bir model bağlayın",
       "approvals": "{count, plural, one {Bir eylem cevabınızı bekliyor.} other {# eylem cevabınızı bekliyor.}}",
       "see": "Gör",
       "dismiss": "Bu mesajı gizle",
@@ -269,7 +269,7 @@
     "title": "Giriş Yap",
     "subtitle": "Tekrar hoş geldiniz.",
     "email": "E-posta",
-    "password": "Şifre",
+    "password": "Parola",
     "submit": "Giriş Yap",
     "secondFactorTitle": "İki adımlı giriş",
     "codeHelp": "Kimlik doğrulama uygulamanızdaki 6 haneli kodu girin.",
@@ -282,9 +282,9 @@
     "back": "Geri",
     "wrongCode": "Bu kod doğru değil. Telefonunuzdaki saati kontrol edin ve tekrar deneyin.",
     "wrongRecovery": "Bu kurtarma kodu doğru değil veya zaten kullanılmış.",
-    "expired": "Bu giriş oturumu süresi doldu. E-posta adresinizi ve şifrenizi tekrar girin.",
+    "expired": "Bu giriş oturumunun süresi doldu. E-posta adresinizi ve parolanızı tekrar girin.",
     "continueWith": "{name} ile devam et",
-    "oidcNoAccount": "Bu girişle bağlantılı bir hesap bulunamadı. Zaten bir hesabınız varsa, şifrenizle giriş yapın ve ardından Bragnan'ım, Güvenlik bölümünde bağlayın. Aksi halde bir davet veya erişim isteyin.",
+    "oidcNoAccount": "Bu girişle bağlantılı bir hesap bulunamadı. Zaten bir hesabınız varsa, parolanızla giriş yapın ve ardından Bragnan'ım, Güvenlik bölümünde bağlayın. Aksi halde bir davet veya erişim isteyin.",
     "oidcFailed": "Sağlayıcı ile giriş yapma işlemi çalışmadı. Tekrar deneyin.",
     "or": "veya",
     "withPasskey": "Bir parola anahtarı ile giriş yap",
@@ -323,7 +323,7 @@
       "outgoing": "Giden e-posta",
       "server": "Sunucu",
       "calendars": "Takvimler",
-      "drives": "Sürücüler",
+      "drives": "Çevrimiçi depolama",
       "members": "Üyeler",
       "roles": "Roller",
       "autonomy": "Özerklik",
@@ -389,7 +389,7 @@
       "keyHint": "{hint} ile biten anahtar",
       "noKey": "Anahtar yok",
       "delete": "Kaldır",
-      "confirmDelete": "Kaldırmak için tekrar tıkla",
+      "confirmDelete": "Kaldırmak için tekrar tıklayın",
       "readOnly": "Bir yönetici tarafından yönetiliyor.",
       "managedBadge": "Dahil",
       "managed": "Barındırma hizmetinizle birlikte gelir: kurulum gerektirmez.",
@@ -577,8 +577,8 @@
       "toolsHelpFree": "Burada Bragnan kendi başına hareket eder ve yalnızca bir yöneticinin sürekli sorulanlar listesine eklediği şeyler için sorar. Aşağıda seçtiğiniz bir kural önceliklidir ve Bragnan bunu asla değiştiremez.",
       "freeNote": "Bragnan dikkatli olsaydı önce sorardı. Burada kendi başına çalışır: sorulmasını istiyorsanız 'Sor'u seçin.",
       "grants": {
-        "title": "Cevaplarınızla izin verilenler",
-        "help": "Bragnan size sorduğunda bir talepten daha uzun süre için izin verdikleriniz. Geri alırsanız, tekrar sorar.",
+        "title": "Yanıtlarınızla izin verilenler",
+        "help": "Bragnan size sorduğunda bir istekten daha uzun süre için izin verdikleriniz. Geri alırsanız, tekrar sorar.",
         "addresses": "Dışarıdan içerik okuduktan sonra bile herhangi bir adresi aç",
         "always": "Geri alana kadar.",
         "until": "{date} tarihine kadar.",
@@ -975,11 +975,11 @@
       },
       "workshop": {
         "label": "Atölye",
-        "hint": "Her kişi, asistanının yazılım yüklediği ve sakladığı bir alan alır: araçlar, kütüphaneler, projeler. Sandbox, görüntüsünü (yaklaşık {$workshopImageMb} MB) indirir; sunucu aksini söylemediği sürece her atölye en fazla {$workshopGb} GB tutar. Kapalıyken görüntü kaldırılır ve kişilerin yükledikleri kalır, tekrar açıldığında kullanılmak üzere.",
-        "missing": "Sandbox atölye sunmuyor: gVisor gerekiyor ve sunucuda BRAGNAN_SANDBOX_WORKSHOP_IMAGE ayarı olmalı.",
-        "downloading": "Atölyenin görüntüsü indiriliyor (yaklaşık {$workshopImageMb} MB)…",
-        "ready": "Atölyenin görüntüsü sunucuda hazır.",
-        "failed": "Atölyenin görüntüsü indirilemedi: {error}. Tekrar denemek için seçeneği kapatıp açın."
+        "hint": "Her kişi, asistanının yazılım yüklediği ve sakladığı bir alan alır: araçlar, kütüphaneler, projeler. Kum havuzu kendi imajını (yaklaşık {$workshopImageMb} MB) indirir; sunucu aksini söylemediği sürece her atölye en fazla {$workshopGb} GB tutar. Kapalıyken imaj kaldırılır ve kişilerin yükledikleri kalır, tekrar açıldığında kullanılmak üzere.",
+        "missing": "Kum havuzu atölye sunmuyor: gVisor gerekiyor ve sunucuda BRAGNAN_SANDBOX_WORKSHOP_IMAGE ayarı olmalı.",
+        "downloading": "Atölyenin imajı indiriliyor (yaklaşık {$workshopImageMb} MB)…",
+        "ready": "Atölyenin imajı sunucuda hazır.",
+        "failed": "Atölyenin imajı indirilemedi: {error}. Tekrar denemek için seçeneği kapatıp açın."
       },
       "sites": {
         "title": "Programların erişebileceği siteler",
@@ -1322,8 +1322,8 @@
     "conflict": "Bu zaten mevcut.",
     "rate_limited": "Çok fazla deneme. Birkaç dakika bekleyin ve tekrar deneyin.",
     "validation_failed": "Lütfen vurgulanan alanları kontrol edin.",
-    "invalidCredentials": "Geçersiz e-posta veya şifre.",
-    "invalidSetupToken": "Bu kurulum bağlantısı artık çalışmıyor: süresi doldu veya yenisiyle değiştirildi. Sunucunun yazdırdığı en son bağlantıyı kullanın veya \"bragnan admin bootstrap-token\" ile yeni bir tane alın.",
+    "invalidCredentials": "Geçersiz e-posta veya parola.",
+    "invalidSetupToken": "Bu kurulum bağlantısı artık çalışmıyor: süresi doldu veya yenisiyle değiştirildi. Sunucunun yazdırdığı en son bağlantıyı kullanın veya “bragnan admin bootstrap-token” ile yeni bir tane alın.",
     "webgl": "3D oluşturma kullanılamıyor; basitleştirilmiş bir küre gösteriliyor.",
     "fields": {
       "required": "Bu alan zorunludur.",
@@ -1476,7 +1476,7 @@
       "members_cannot_install": "Buraya yalnızca yöneticiler yeni uygulamalar yükler. Bunun yerine İstek kullanın.",
       "member_app_limit": "Üyeler zaten izin verilen kadar uygulama ekledi. Bunun yerine İstek kullanın.",
       "incompatible": "Bu Bragnan sürümü bu uygulamayı çalıştıramaz.",
-      "already_requested": "Bu uygulamayı zaten talep ettiniz.",
+      "already_requested": "Bu uygulamayı zaten istediniz.",
       "up_to_date": "Bu uygulama zaten güncel.",
       "not_publishable": "Bu taslak henüz yayınlanamaz: bir README, en az bir kategori ve uygun olduğu Bragnan sürümleri gerekiyor.",
       "review_needed": "Önce bu uygulamanın güvenliğini inceleyin.",
@@ -1654,7 +1654,7 @@
         "once": "Bu sefer",
         "these": "Bunlar",
         "onceAbout": "Bir dahaki sefere tekrar sorar.",
-        "request": "Bu talep bitene kadar",
+        "request": "Bu istek bitene kadar",
         "hour": "Bir saatliğine",
         "always": "Her zaman",
         "anyAddress": "Site ne olursa olsun, herhangi bir adres.",
@@ -1709,12 +1709,12 @@
       "moveThere": "“{title}” konusuna taşı",
       "makeNew": "Bu istek için yeni bir konu oluştur",
       "stay": "Burada bırak",
-      "learned": "Benzer bir isteği daha önce oraya sen taşımıştın."
+      "learned": "Benzer bir isteği daha önce oraya siz taşımıştınız."
     },
     "changeTopic": {
       "open": "Konuyu değiştir",
       "title": "Konuyu değiştir",
-      "intro": "Yanlış konu altında mı dosyalandı? Bu isteği ve cevabını taşıyın; sonraki mesajlar takip eder.",
+      "intro": "Yanlış konu altında mı dosyalandı? Bu isteği, cevabını ve ondan öğrenilenleri taşıyın; sonraki mesajlar takip eder.",
       "existing": "Mevcut bir konuya taşı",
       "pick": "Bir konu seç",
       "none": "Başka konu yok",
@@ -1931,7 +1931,7 @@
     },
     "held": {
       "label": "“{title}” devam ediyor",
-      "about": "Bir sonraki mesajınız ne söylerse söylesin bu konuyla devam eder.",
+      "about": "Bir sonraki mesajınız, açıkça başka bir şeyle ilgili olmadığı sürece bu konuyla devam eder.",
       "leave": "Bragnan'ın bir sonraki mesajınızın konusunu seçmesine izin verin"
     },
     "keep": {
@@ -1963,7 +1963,7 @@
     "text": "Yanıt metni",
     "steps": "Bu isteğin adımları",
     "showSteps": "Adımları gösterin",
-    "hideSteps": "Adımları gizleyin",
+    "hideSteps": "Adımları gizle",
     "everything": "Bu istekle ilgili her şeyi gör",
     "fullScreen": "Tam ekran",
     "smaller": "Tam ekrandan çıkın",
@@ -2042,12 +2042,12 @@
     "previousPicture": "Önceki resim",
     "nextPicture": "Sonraki resim",
     "pictureAt": "{at} / {total}",
-    "close": "Kapatın",
+    "close": "Kapat",
     "copyColor": "Bu rengi kopyalayın",
     "copied": "Kopyalandı",
     "tryValues": "Diğer değerleri deneyin",
     "reset": "İlk değerlere dönün",
-    "send": "Gönderin",
+    "send": "Gönder",
     "sendChoice": "Seçimimi gönder",
     "chooseMany": "Önce en az bir tanesinin kaç tane olduğunu seçin.",
     "howMany": "Kaç tane: {title}",
@@ -2062,7 +2062,7 @@
     "sentShort": "Gönderildi",
     "sent": "Cevabınız zaten gönderildi.",
     "readOnly": "Sadece konuşmanın içinde cevap verebilirsiniz.",
-    "choose": "Seçin",
+    "choose": "Seç",
     "chooseOne": "Önce bir veya daha fazla cevap seçin.",
     "writeOne": "Önce cevabınızı yazın.",
     "recommended": "Önerilen",
@@ -2173,7 +2173,7 @@
       "lexical": "Kelimelere göre ara"
     },
     "private": {
-      "label": "Şimdilik hiçbir şey hatırlamayın",
+      "label": "Şimdilik hiçbir şey hatırlama",
       "on": "Tüm hesabınız için: hiçbir şey hatırlanmaz ve bu arada yazılanlar bir gün sonra silinir. Bragnan'ın sizin hakkınızda zaten bildikleri hâlâ kullanılır.",
       "off": "Bragnan, konuşmalarınızdan öğrenir. Bunu açarak tüm konuşmalar için öğrenmeyi duraklatabilirsiniz. Yalnızca bir konuşma için özel olarak gönderin: gönder düğmesinin yanındaki menü."
     },
@@ -2266,9 +2266,9 @@
       "needs": "Önce yukarıdaki alana “{phrase}” yazın."
     },
     "filing": {
-      "title": "Kendiliğinden eklenen talepler",
-      "about": "Siz yazarsınız; Bragnan ne hakkında olduğunu bulur. Tatilinizle ilgili bir sorudan sonra, arabanızla ilgili bir soru, tatil kartınız açık olsa bile araba konunuza gider. Balon, bir talebin nereye gittiğini söyler ve geri almak için bir düğme bulunur. Sabitlenmiş bir konu, içine yazdıklarınızı saklar.",
-      "label": "Bir talep başka bir şeyle ilgili olduğunda",
+      "title": "Kendiliğinden eklenen istekler",
+      "about": "Siz yazarsınız; Bragnan ne hakkında olduğunu bulur. Tatilinizle ilgili bir sorudan sonra, arabanızla ilgili bir soru, tatil kartınız açık olsa bile araba konunuza gider. Balon, bir isteğin nereye gittiğini söyler ve geri almak için bir düğme bulunur. Sabitlenmiş bir konu, içine yazdıklarınızı saklar.",
+      "label": "Bir istek başka bir şeyle ilgili olduğunda",
       "value_instance": "Yöneticilerinizin seçtiği",
       "value_auto": "Taşıyın ve bana söyleyin",
       "value_propose": "Önce önerin",
@@ -2296,7 +2296,7 @@
       "archive": "Arşivle",
       "unarchive": "Geri yükle",
       "noMessages": "Bu konuda mesaj yok.",
-      "you": "Sen",
+      "you": "Siz",
       "agent": "Bragnan",
       "splitTitle": "Seçilen mesajlar için yeni konu",
       "split": "{count, plural, one {# mesajı taşı} other {# mesajı taşı}}",
@@ -2470,16 +2470,16 @@
   },
   "corrections": {
     "title": "Düzeltmelerinden öğrenme",
-    "about": "Bir şeyi elle düzelttiğinde Bragnan bundan öğrenebilir ve bir dahaki sefere doğru yapabilir. Bir düzeltme bir ipucudur; birbirini tutan birkaç düzeltme alışkanlık haline gelir. Özel isteklerin ona hiçbir şey öğretmez.",
+    "about": "Bir şeyi elle düzelttiğinizde Bragnan bundan öğrenebilir ve bir dahaki sefere doğru yapabilir. Bir düzeltme bir ipucudur; birbirini tutan birkaç düzeltme alışkanlık haline gelir. Özel istekleriniz ona hiçbir şey öğretmez.",
     "from": "Bragnan neyden öğrenir",
     "all": {
       "label": "Düzelttiğim şeylerden öğren",
-      "help": "Kapalıyken Bragnan düzeltmelerinden hiçbir şey öğrenmez ve onlardan öğrendiklerini artık kullanmaz. Öğrendikleri, sen kaldırana kadar aşağıdaki listede kalır."
+      "help": "Kapalıyken Bragnan düzeltmelerinizden hiçbir şey öğrenmez ve onlardan öğrendiklerini artık kullanmaz. Öğrendikleri, siz kaldırana kadar aşağıdaki listede kalır."
     },
     "topics": {
       "label": "İsteklerimin konuları",
-      "help": "Bir isteği başka bir konuya taşırsın veya Bragnan başka bir konu önerdiğinde olduğu yerde bırakırsın: bir dahaki sefere benzer bir istek doğru konuya gider.",
-      "filingOff": "Şimdilik bu hiçbir şeyi değiştirmez: isteklerin asla kendi kendine taşınmamasını seçtin."
+      "help": "Bir isteği başka bir konuya taşırsınız veya Bragnan başka bir konu önerdiğinde olduğu yerde bırakırsınız: bir dahaki sefere benzer bir istek doğru konuya gider.",
+      "filingOff": "Şimdilik bu hiçbir şeyi değiştirmez: isteklerin asla kendi kendine taşınmamasını seçtiniz."
     },
     "files": {
       "label": "Oluşturduğu dosyalar",
@@ -2799,7 +2799,7 @@
         "feature_request": "Özellik talebi",
         "feature_settled": "Özellik talebiniz",
         "domain_failing": "Alan adı sorunu",
-        "setting_request": "Ayar talep edildi",
+        "setting_request": "Ayar istendi",
         "setting_settled": "Ayar talebiniz"
       },
       "apps": {
@@ -2886,7 +2886,7 @@
       "deleteNamed": "{text} hatırlatıcısını iptal et",
       "deleteConfirm": "“{text}” hatırlatıcısı iptal edilsin mi?"
     },
-    "proposalsTitle": "İnsanların talepleri"
+    "proposalsTitle": "İnsanların istekleri"
   },
   "notificationSettings": {
     "test": "Test gönder",
@@ -2920,7 +2920,7 @@
       "pushShort": "Push",
       "emailShort": "E-posta",
       "chat": "Sohbet uygulamaları",
-      "chatHint": "My Bragnan, Sohbetler'de bağladığınız sohbetler.",
+      "chatHint": "Bragnan'ım, Sohbetler'de bağladığınız sohbetler.",
       "chatShort": "Sohbet",
       "channelOff": "{channel} kapalı: önce yukarıdan açın.",
       "emailUnavailableAdmin": "Bu sunucunun henüz e-posta gönderecek bir hesabı yok.",
@@ -3311,7 +3311,7 @@
       "label": "Göster",
       "all": "Tüm dosyalar",
       "favorites": "Favoriler",
-      "trash": "Çöp",
+      "trash": "Çöp kutusu",
       "sorting": "Sıralama",
       "sortingCount": "Sıralama ({count})"
     },
@@ -3335,20 +3335,20 @@
     "progress": "{name} yükleniyor",
     "dropHint": "Dosyaları bu klasöre yüklemek için buraya sürükleyin.",
     "editor": {
-      "edit": "Düzenleyin",
+      "edit": "Düzenle",
       "newFile": "Yeni metin dosyası",
       "nameHint": "Uzantısı nasıl düzenleneceğini belirtir: metin için .txt veya .md, kod için .env, .json, .py… Uzantı yoksa .txt olarak kabul edilir.",
       "title": "{name} metni",
-      "close": "Dosyaya geri dönün",
-      "save": "Kaydedin",
+      "close": "Dosyaya geri dön",
+      "save": "Kaydet",
       "saved": "{version} sürümü olarak kaydedildi",
-      "discard": "Değişikliklerimi geri alın",
-      "discardConfirm": "Son kayıttan bu yana buraya yazılan her şeyi geri alın? Bu işlem geri alınamaz.",
+      "discard": "Değişikliklerimi geri al",
+      "discardConfirm": "Son kayıttan bu yana buraya yazılan her şeyi geri al? Bu işlem geri alınamaz.",
       "restored": "Burada kaydetmediğiniz şeyler geri geldi.",
       "changedTitle": "Bu dosya siz açtığınızdan beri değişti",
       "changedText": "Başka biri, asistanınız veya başka bir cihaz yeni bir sürüm kaydetti. Sizin hiçbir şeyiniz kaydedilmedi veya kaybolmadı: onların sürümünü alın veya kendinizinkini en yeni olarak kaydedin. Her ikisi de dosyanın sürümlerinde kalır.",
-      "takeTheirs": "Onların sürümünü alın",
-      "saveMine": "Yine de benimkini kaydedin",
+      "takeTheirs": "Onların sürümünü al",
+      "saveMine": "Yine de benimkini kaydet",
       "show": {
         "label": "Gösterilen",
         "write": "Metin",
@@ -3446,7 +3446,7 @@
     "links": {
       "title": "Paylaşım bağlantıları",
       "intro": "Bağlantıya sahip olan herkes, süresi dolana, iptal edilene veya indirme sınırına ulaşana kadar geçerli sürümü indirebilir.",
-      "expires": "Son kullanma tarihi",
+      "expires": "Geçerlilik süresi",
       "expiry": "{hours, plural, =1 {1 saat} =24 {1 gün} =168 {7 gün} =720 {30 gün} other {90 gün}}",
       "maxDownloads": "İndirme sınırı",
       "unlimited": "Sınırsız",
@@ -3592,7 +3592,7 @@
     "keyHint": "{hint} ile biten anahtar",
     "active": "Kullanımda",
     "testOk": "Test başarılı",
-    "testFailed": "Test başarısız",
+    "testFailed": "Test başarısız oldu",
     "lastTest": "Son test {date}",
     "test": "Test",
     "activate": "Yeni yüklemeler için kullan",
@@ -3818,7 +3818,7 @@
     "gone": "Bu öğe artık mevcut değil.",
     "noMatch": "Eşleşen öğe yok.",
     "emptyList": "Kasanız boş. Bir giriş, bir API anahtarı, bir not veya tek kullanımlık bir kod ekleyin.",
-    "notice": "Öğeler bekleme sırasında şifrelenir. Bragnan, bunları size göstermek veya izninizle kullanmak için sunucuda şifresini çözer: sıfır bilgi değildir.",
+    "notice": "Öğeler bekleme sırasında şifrelenir. Bragnan, bunları size göstermek veya izninizle kullanmak için sunucuda parolasını çözer: sıfır bilgi değildir.",
     "filters": {
       "all": "Tümü",
       "login": "Girişler",
@@ -3930,7 +3930,7 @@
       "empty": "Henüz erişim yok.",
       "actions": {
         "create": "Oluşturuldu",
-        "reveal": "Şifresi çözüldü",
+        "reveal": "Parolası çözüldü",
         "update": "Ayrıntılar değiştirildi",
         "update_fields": "İçerikler değiştirildi",
         "share": "Paylaşıldı",
@@ -3969,10 +3969,10 @@
       "importButton": "{count, plural, one {# öğe içe aktar} other {# öğe içe aktar}}",
       "imported": "{count, plural, one {# öğe içe aktarıldı.} other {# öğe içe aktarıldı.}}",
       "exportTitle": "Öğelerinizi dışa aktar",
-      "exportHelp": "Sahip olduğunuz öğeleri (sizinle paylaşılanları değil) Bitwarden ve çoğu şifre yöneticisinin içe aktarabileceği bir dosya olarak indirir.",
-      "exportWarning": "Dosya şifrelenmemiştir: ona ulaşan herkes her şifreyi okuyabilir. Güvenli bir yerde saklayın ve işiniz bittiğinde silin.",
+      "exportHelp": "Sahip olduğunuz öğeleri (sizinle paylaşılanları değil) Bitwarden ve çoğu parola yöneticisinin içe aktarabileceği bir dosya olarak indirir.",
+      "exportWarning": "Dosya şifrelenmemiştir: ona ulaşan herkes her parolayı okuyabilir. Güvenli bir yerde saklayın ve işiniz bittiğinde silin.",
       "format": "Biçim",
-      "password": "Hesap şifreniz",
+      "password": "Hesap parolanız",
       "exportButton": "Dışa aktarmayı indir",
       "exported": "Dışa aktarma indirildi.",
       "syncLater": "İçe aktarmalar tek seferlik kopyalardır: diğer yöneticide daha sonra yapılan değişiklikler senkronize edilmez.",
@@ -3990,7 +3990,7 @@
       },
       "clearFile": "Dosyayı kaldır",
       "live": {
-        "title": "Çalışan bir şifre yöneticisinden içe aktar",
+        "title": "Çalışan bir parola yöneticisinden içe aktar",
         "help": "Öğelerinizi doğrudan Bitwarden veya 1Password'dan, dışa aktarma dosyası olmadan okur. Bragnan yalnızca okur; diğer yöneticide hiçbir şey değişmez ve adres ile token kaydedilmez.",
         "bitwarden": "Bitwarden (bw serve)",
         "onepassword": "1Password Connect",
@@ -4002,11 +4002,11 @@
         "publicOnly": "Yalnızca herkese açık HTTPS adresleri okunabilir. Ağınızdaki bir sunucuyu okumak için yöneticiniz bunu Yönetim, Ağ ve güven bölümünde izin verebilir.",
         "read": "Öğeleri oku",
         "found": "{count, plural, one {# öğe} other {# öğe}} bulundu.",
-        "previewTable": "Şifre yöneticisindeki öğeler",
-        "changed": "Şifre yöneticisi, siz okuduktan sonra değişti. İçe aktarmadan önce tekrar okuyun.",
+        "previewTable": "Parola yöneticisindeki öğeler",
+        "changed": "Parola yöneticisi, siz okuduktan sonra değişti. İçe aktarmadan önce tekrar okuyun.",
         "errors": {
           "not_allowed": "Bu adres, izin verilmeyen özel bir ağda veya HTTPS değil.",
-          "unreachable": "Şifre yöneticisi bu adreste yanıt vermedi.",
+          "unreachable": "Parola yöneticisi bu adreste yanıt vermedi.",
           "unauthorized": "Token reddedildi.",
           "locked": "Bitwarden kasası kilitli. bw unlock çalıştırın, ardından tekrar deneyin.",
           "too_many": "Bir kerede içe aktarılamayacak kadar çok öğe var (en fazla {$vaultItems}).",
@@ -4091,7 +4091,7 @@
       "rulesHelp": "Asistan, burada bir kuralın izin verdiği durumlar dışında her ödemeden önce size sorar: bir mağazanın sitesinde, bir tutara kadar, isteğe bağlı olarak bir ürün için, aylık bir limitle ve bir tarihe kadar. Sayfa ödenen tutarı göstermelidir. Bankanızın onayı (3-D Secure) her zaman size gelir.",
       "noRules": "Kural yok: her ödeme sorulur.",
       "ruleLine": "{merchant}: {amount} {currency}'a kadar",
-      "product": "yalnızca \"{product}\"",
+      "product": "yalnızca “{product}”",
       "anyProduct": "herhangi bir ürün",
       "cap": "Bu ay {spent} / {cap} {currency}",
       "spent": "Bu ay {spent} {currency}",
@@ -4136,7 +4136,7 @@
         "failed": "Ödeme gerçekleşmedi.",
         "denied": "Bu ödemeyi reddettiniz: hiçbir şey ödenmedi.",
         "expired": "Kimse zamanında yanıt vermedi: hiçbir şey ödenmedi.",
-        "cancelled": "Ödeme öncesinde talep durduruldu."
+        "cancelled": "Ödeme öncesinde istek durduruldu."
       },
       "overCardLimit": "reddedildi: kart limiti aşıldı",
       "cards": {
@@ -4266,8 +4266,8 @@
         "api_key": "API anahtarı",
         "holder": "Kart sahibinin e-postası",
         "signing_key": "İstek imzalama anahtarı",
-        "client_id": "Müşteri kimliği",
-        "client_secret": "Müşteri sırrı",
+        "client_id": "İstemci kimliği",
+        "client_secret": "İstemci sırrı",
         "staging_token": "Test ortamı jetonu",
         "secret_key": "Gizli anahtar",
         "cardholder": "Kart sahibi kimliği",
@@ -4396,10 +4396,10 @@
       "mobile": "Bragnan uygulamasında 'Kodu tara' seçeneğini seçin ve bu QR kodunu tarayın, ardından uygulamanın aynı örnek anahtarını gösterdiğini kontrol edin.",
       "extension": "Bragnan eklentisinde bu adresi ve kodu girin, ardından aynı örnek anahtarını gösterdiğini kontrol edin.",
       "cli": "Bilgisayarınızda şu komutu çalıştırın. Kod göndermeden önce bu sunucunun anahtarını kontrol eder.",
-      "desktop": "Tarayıcınız Bragnan'ı açmasına izin isteyecek: kabul edin, uygulama kendiliğinden bağlanır. Hiçbir şey olmazsa, düğmeye basın veya bu kodu uygulamaya yazın."
+      "desktop": "Tarayıcınız Bragnan'ı açıp açamayacağını sorar: kabul edin, uygulama kendiliğinden bağlanır. Hiçbir şey olmazsa düğmeye basın veya bu kodu uygulamaya yazın."
     },
     "qrAlt": "Bu Bragnan ile bir cihaz eşleştirmek için QR kodu",
-    "install": "Bragnan programı o bilgisayarda henüz yok mu? Kılavuz, Linux ve macOS'ta nasıl kurulacağını anlatıyor.",
+    "install": "bragnan programı o bilgisayarda henüz yok mu? Kılavuz, Linux ve macOS'ta nasıl kurulacağını anlatıyor.",
     "server": "Sunucu",
     "code": "Tek kullanımlık kod",
     "copyCode": "Kodu kopyala",
@@ -4412,19 +4412,19 @@
     "cancel": "İptal",
     "close": "Kapat",
     "devices": "Oturum açılmış cihazlar",
-    "openApp": "Bragnan uygulamasını açın",
+    "openApp": "Bragnan uygulamasını aç",
     "connect": {
-      "title": "Bu bilgisayarı bağlayın",
+      "title": "Bu bilgisayarı bağla",
       "asks": "“{name}” üzerindeki Bragnan uygulaması hesabınıza bağlanmak istiyor.",
       "asksUnnamed": "Bu bilgisayardaki Bragnan uygulaması hesabınıza bağlanmak istiyor.",
       "account": "Hesap: {email}",
-      "gives": "Bragnan'ınızı kendi penceresinde, siz olarak oturum açmış şekilde açar ve bildirimlerinizi gösterir. İstediğiniz zaman Bragnan'ım, Cihazlar bölümünden bağlantıyı kesebilirsiniz.",
+      "gives": "Bragnan'ınızı kendi penceresinde, sizin oturumunuzla açar ve bildirimlerinizi gösterir. Bağlantısını istediğiniz zaman Bragnan'ım, Cihazlar bölümünden kesebilirsiniz.",
       "careful": "Yalnızca bu bilgisayardaki uygulamada az önce bunu istediyseniz devam edin. Bir sayfa veya mesaj sizi buraya yönlendirdiyse bu sayfayı kapatın.",
-      "connect": "Bu bilgisayarı bağlayın",
+      "connect": "Bu bilgisayarı bağla",
       "done": "Bu bilgisayar bağlandı. Bu sayfayı kapatıp uygulamaya dönebilirsiniz.",
-      "invalid": "Bu adres tam değil. Bilgisayarınızda Bragnan uygulamasını açın, Bragnan adresinizi yazın, uygulama bu sayfayı kendiliğinden tekrar açar."
+      "invalid": "Bu adres tam değil. Bilgisayarınızda Bragnan uygulamasını açın, Bragnan'ınızın adresini yazın; uygulama bu sayfayı kendiliğinden yeniden açar."
     },
-    "desktopHelp": "Linux, Windows ve macOS için Bragnan uygulaması, Bragnan'ınızı bildirimler ve bir kısayol ile kendi penceresinde açar. Kurun, ardından içine Bragnan adresinizi yazın: bu yeterlidir. Zaten kurulu mu? Bir kod buradan bağlanmasını sağlar."
+    "desktopHelp": "Linux, Windows ve macOS için Bragnan uygulaması, Bragnan'ınızı kendi penceresinde, bildirimler ve bir klavye kısayoluyla açar. Kurun, ardından içine Bragnan'ınızın adresini yazın: bu yeterlidir. Zaten kurulu mu? Bir kod onu buradan bağlar."
   },
   "people": {
     "forMe": "Sizin için davetler",
@@ -4459,7 +4459,7 @@
       "viewer": "İzleyici"
     },
     "invite": "Birini davet et",
-    "inviteIntro": "Bragnan bağlantıyı e-posta ile gönderir veya siz kişiye kendiniz verirsiniz. Bir kez kullanılır, {$inviteDays} gün boyunca geçerlidir. Burada zaten hesabı olan biri, bunu My Bragnan, People bölümünden kabul eder.",
+    "inviteIntro": "Bragnan bağlantıyı e-posta ile gönderir veya siz kişiye kendiniz verirsiniz. Bir kez kullanılır, {$inviteDays} gün boyunca geçerlidir. Burada zaten hesabı olan biri, bunu Bragnan'ım, Kişiler bölümünden kabul eder.",
     "email": "E-postası",
     "place": "Alan",
     "role": "Rol",
@@ -4514,12 +4514,12 @@
     "toSpace": "{name} sizi {place} alanına {role} olarak katılmaya davet ediyor.",
     "toInstance": "{name} sizi bu Bragnan örneğine davet ediyor.",
     "signIn": "{email} zaten burada bir hesaba sahip. Giriş yapın, ardından Bragnan'ım, Kişiler bölümünden daveti kabul edin.",
-    "otherAccount": "Bu davet {email} içindir. Oturumu kapatın ve kabul etmek için o hesap ile giriş yapın.",
+    "otherAccount": "Bu davet {email} içindir. Oturumu kapatın ve kabul etmek için o hesapla giriş yapın.",
     "create": "Hesabımı oluştur"
   },
   "sso": {
     "title": "{name} ile giriş yap",
-    "intro": "{name} hesabınızı bağlayarak şifreniz olmadan giriş yapın. Şifreniz ve iki aşamalı giriş çalışmaya devam eder.",
+    "intro": "{name} hesabınızı bağlayarak parolanız olmadan giriş yapın. Parolanız ve iki aşamalı giriş çalışmaya devam eder.",
     "linkedList": "Bağlı hesaplar",
     "noEmail": "Bağlı hesap",
     "linkedOn": "{date} tarihinde bağlandı",
@@ -4527,7 +4527,7 @@
     "unlinked": "Bağlantı kesildi.",
     "unlink": "Bağlantıyı kes",
     "link": "{name} hesabınızı bağlayın",
-    "password": "Bragnan şifreniz",
+    "password": "Bragnan parolanız",
     "passwordHelp": "Ardından {name} adresinde giriş yaparak siz olduğunuzu onaylayın.",
     "proceed": "{name} adresine devam et",
     "linked": "Hesap bağlandı. Artık bununla giriş yapabilirsiniz.",
@@ -4538,11 +4538,11 @@
     "menu": "{name} için hesap menüsü"
   },
   "admin": {
-    "onlyAdmins": "Rolünüz Yönetim bölümünü açmıyor. Bu örnekteki kişileri yöneten birine sorun."
+    "onlyAdmins": "Rolünüz Yönetim bölümünü açmıyor. Bu sunucudaki kişileri yöneten birine sorun."
   },
   "passkeys": {
     "title": "Anahtarlar",
-    "intro": "Şifreniz yerine parmak iziniz, yüzünüz veya cihaz PIN'inizle oturum açın. Bir anahtar yalnızca bu sitede çalışır ve kimlik avına karşı korunur.",
+    "intro": "Parolanız yerine parmak iziniz, yüzünüz veya cihaz PIN'inizle oturum açın. Bir parola yalnızca bu sitede çalışır ve kimlik avına karşı korunur.",
     "list": "Anahtarlarınız",
     "none": "Henüz anahtar yok.",
     "synced": "cihazlar arasında senkronize",
@@ -4555,7 +4555,7 @@
     "add": "Anahtar ekle",
     "name": "Ad",
     "nameHelp": "Anahtarlarınızı ayırt etmek için, örneğin “Telefon” veya “Dizüstü” gibi.",
-    "password": "Bragnan şifreniz",
+    "password": "Bragnan parolanız",
     "passwordHelp": "Ardından tarayıcınız sizden cihazınızla onaylamanızı ister.",
     "create": "Anahtar oluştur",
     "added": "Anahtar eklendi.",
@@ -4583,7 +4583,7 @@
     "access": "Erişim",
     "lifetime": "Süre sonu",
     "days": "{count, plural, one {# gün} other {# gün}}",
-    "password": "Bragnan şifreniz",
+    "password": "Bragnan parolanız",
     "createdTitle": "“{name}” belirteci oluşturuldu",
     "createdHelp": "Şimdi kopyalayın: yalnızca bir kez gösterilir. “Authorization: Bearer '<token>'” olarak gönderin.",
     "copy": "Kopyala",
@@ -4616,8 +4616,8 @@
     "checks": {
       "own_sign_in": {
         "title": "Oturum açma işleminiz",
-        "ok": "Hesabınıza giriş yapmak, şifrenizden daha fazlasını gerektirir.",
-        "warning": "Hesabınızı yalnızca şifreniz koruyor. İki adımlı oturum açma veya bir geçiş anahtarı ekleyin.",
+        "ok": "Hesabınıza giriş yapmak, parolanızdan daha fazlasını gerektirir.",
+        "warning": "Hesabınızı yalnızca parolanız koruyor. İki adımlı oturum açma veya bir geçiş anahtarı ekleyin.",
         "unknown": "Bragnan bunu kontrol edemedi. Tamam olarak sayılmaz.",
         "action": "Oturum açma güvenliğini aç"
       },
@@ -4658,8 +4658,8 @@
         "title": "HTTPS",
         "ok": "Genel adres HTTPS kullanıyor.",
         "local": "Bu örnek yalnızca bu makineden erişilebilir, bu nedenle HTTPS gerekli değildir.",
-        "warning": "Genel adres HTTPS kullanmıyor: şifreler ve oturumlar ağ üzerinden korumasız geçiyor. Bragnan'ı bir sertifikaya sahip bir ters proxy'nin arkasına yerleştirin.",
-        "critical": "Genel adres üretimde HTTPS kullanmıyor: şifreler ve oturumlar ağ üzerinden korumasız geçiyor. Bragnan'ı bir sertifikaya sahip bir ters proxy'nin arkasına yerleştirin.",
+        "warning": "Genel adres HTTPS kullanmıyor: parolalar ve oturumlar ağ üzerinden korumasız geçiyor. Bragnan'ı bir sertifikaya sahip bir ters proxy'nin arkasına yerleştirin.",
+        "critical": "Genel adres üretimde HTTPS kullanmıyor: parolalar ve oturumlar ağ üzerinden korumasız geçiyor. Bragnan'ı bir sertifikaya sahip bir ters proxy'nin arkasına yerleştirin.",
         "unknown": "Bragnan bunu kontrol edemedi. Tamam olarak sayılmaz."
       },
       "vault_keys": {
@@ -4692,7 +4692,7 @@
       },
       "backups": {
         "title": "Yedekler",
-        "unknown": "Yedekler Bragnan dışında alınır, bu nedenle onları göremez. \"yedek al\" veya barındırma sağlayıcınızın yedeklerinin düzenli olarak çalıştığından emin olun ve bir geri yükleme testi yapın.",
+        "unknown": "Yedekler Bragnan dışında alınır, bu nedenle onları göremez. “yedek al” veya barındırma sağlayıcınızın yedeklerinin düzenli olarak çalıştığından emin olun ve bir geri yükleme testi yapın.",
         "ok": "{days, plural, =0 {Son yedek bugün alındı.} one {Son yedek dün alındı.} other {Son yedek # gün önce alındı.}}",
         "old": "Son yedek {days} günlük. Hemen bir tane alın ve her gece çalışacak şekilde ayarlayın.",
         "never": "Henüz hiç yedek alınmadı. Kaybolan bir disk her şeyi kaybettirir.",
@@ -4827,7 +4827,7 @@
   "stats": {
     "period": "Dönem",
     "days": "{count, plural, one {# gün} other {# gün}}",
-    "everyone": "Bu örnekteki herkes",
+    "everyone": "Bu sunucudaki herkes",
     "export": "Dışa aktar",
     "exportCsv": "CSV olarak kullanım",
     "exportJson": "JSON olarak kullanım",
@@ -4895,7 +4895,7 @@
     "channel": "Kanal: {channel}",
     "checkedAt": "En son {time} kontrol edildi",
     "errors": {
-      "unreachable": "Son kontrol, üç denemeden sonra sürüm listesine ulaşamadı. Aşağıdaki sürümler, son başarılı kontrolden alınmıştır. Altı saat içinde veya \"Şimdi kontrol et\" ile tekrar denenir.",
+      "unreachable": "Son kontrol, üç denemeden sonra sürüm listesine ulaşamadı. Aşağıdaki sürümler, son başarılı kontrolden alınmıştır. Altı saat içinde veya “Şimdi kontrol et” ile tekrar denenir.",
       "not_published": "Yayınlanıyor ve listesi en sonda geliyor: Bragnan çeyrek saat sonra tekrar bakar. Aşağıdaki sürümler son başarılı kontrolden gelmektedir.",
       "no_answer": "Kontrol, sunucunun işçisini bekliyor, henüz almadı. Bu durum devam ederse, Sağlık'a bakın.",
       "bad_signature": "Sürüm listesi reddedildi: imzası, sürüm anahtarıyla eşleşmiyor. Ondan hiçbir şey gösterilmiyor.",
@@ -4967,8 +4967,8 @@
       "tokenKept": "Kaydedilen token'ı korumak için boş bırakın (…{hint}).",
       "resource": "Bu dağıtımın platformdaki kimliği",
       "resourceHelp": "Yalnızca Bragnan kendi başına bulamazsa: dağıtım sayfasının adresindedir.",
-      "password": "Şifreniz",
-      "passwordHelp": "Token platformda işlem yapar, bu nedenle şifreniz tekrar istenir.",
+      "password": "Parolanız",
+      "passwordHelp": "Token platformda işlem yapar, bu nedenle parolanız tekrar istenir.",
       "testAndSave": "Test et ve bağlan",
       "saved": "Bragnan platforma bağlandı.",
       "intro": "{platform} yeni sürümü dağıtır: görüntüleri çeker ve Bragnan'ı yeniden başlatır.",
@@ -5192,9 +5192,9 @@
       "update": "Güncelle",
       "enable": "Aç",
       "disable": "Kapat",
-      "request": "Talep Et",
-      "requested": "Talep Edildi",
-      "requestedWhy": "Yöneticilerinizden talep ettiniz: hazır olduğunda size bildirim gönderilecek.",
+      "request": "İstek",
+      "requested": "İstekte Bulunuldu",
+      "requestedWhy": "Yöneticilerinizden istediniz: hazır olduğunda size bildirim gönderilecek.",
       "publish": "Yayınla",
       "in_review": "İncelemede",
       "in_reviewWhy": "Kataloğun inceleyicileri bu sürümü inceliyor. Kararları size bildirilecek."
@@ -5212,14 +5212,14 @@
         "permissions": "İzinler",
         "settings": "Ayarlar",
         "draft": "Taslağınız",
-        "requests": "Talepler",
-        "requestsCount": "Talepler ({count})"
+        "requests": "İstekler",
+        "requestsCount": "İstekler ({count})"
       },
       "screenshot": "{name} uygulamasının {n}. ekran görüntüsü",
       "noVersions": "Listelenen bir sürüm yok.",
       "noNotes": "Bu sürüm için not bulunmuyor.",
       "updateAsks": "Güncelleme ayrıca şunları istiyor:",
-      "requestsIntro": "Bu üyeler bu uygulamayı talep etti. Yüklemek, uygulamayı bu örneğe ekler ve onları bilgilendirir; reddetmek de onları bilgilendirir.",
+      "requestsIntro": "Bu üyeler bu uygulamayı istedi. Yüklemek, uygulamayı bu örneğe ekler ve onları bilgilendirir; reddetmek de onları bilgilendirir.",
       "someone": "Bir üye",
       "decline": "İstekleri reddet",
       "declined": "İstekler reddedildi."
@@ -5232,11 +5232,11 @@
     },
     "requestForm": {
       "title": "{name} için istekte bulun",
-      "intro": "Yöneticileriniz bu örneğe yeni uygulamalar yükler. Talebinizden haberdar edilirler ve karar verdiklerinde siz de haberdar edilirsiniz.",
+      "intro": "Yöneticileriniz bu örneğe yeni uygulamalar yükler. İsteğinizden haberdar edilirler ve karar verdiklerinde siz de haberdar edilirsiniz.",
       "note": "Neden ihtiyacınız var",
       "noteHint": "İsteğe bağlı. Yöneticilerinize gösterilir.",
       "send": "İsteği gönder",
-      "sent": "Yöneticilerinize {name} için talepte bulunuldu."
+      "sent": "Yöneticilerinize {name} için istekte bulunuldu."
     },
     "policy": {
       "title": "Uygulamaları kim yükler",
@@ -5328,7 +5328,7 @@
     "reject": "Sil",
     "unknownTools": "Bu örnekte olmayan araçlardan bahsediyor: {tools}. Bu adımlar çalışmayacak.",
     "newTitle": "Yeni beceri",
-    "editorIntro": "Adlandırın, ne zaman geçerli olduğunu belirtin, ardından adımları yazın. Bir beceriye asla şifre veya anahtar koymayın.",
+    "editorIntro": "Adlandırın, ne zaman geçerli olduğunu belirtin, ardından adımları yazın. Bir beceriye asla parola veya anahtar koymayın.",
     "fields": {
       "name": "Ad",
       "nameHint": "küçük harf ve tire ile, örn. weekly-review",
@@ -5534,7 +5534,7 @@
         "description": "Koordinatları sistemler arasında dönüştürür ve pyproj ile mesafeleri ve yönleri hesaplar."
       },
       "data-analysis": {
-        "title": "Bir veri tablosunu analiz edin",
+        "title": "Bir veri tablosunu analiz et",
         "description": "Bir veri tablosunu keşfeder ve bir soruyu şekiller, bir grafik ve bunların ne söyleyip söyleyemeyeceği ile yanıtlar."
       },
       "day-planner": {
@@ -5595,7 +5595,7 @@
       },
       "formal-letter": {
         "title": "Resmî Mektup",
-        "description": "İptal etmek, talep etmek, istemek veya itiraz etmek için bir mektup yazar."
+        "description": "İptal etmek, istemek, talep etmek veya itiraz etmek için bir mektup yazar."
       },
       "gift-ideas": {
         "title": "Hediye Fikirleri",
@@ -5654,7 +5654,7 @@
         "description": "Kiminle ve neden buluştuğunuzu, daha önce ne söylendiğini ve ne sormanız gerektiğini söyler."
       },
       "memory-tidy": {
-        "title": "Hafızayı Düzenle",
+        "title": "Belleği Düzenle",
         "description": "Bragnan'ın sizinle ilgili hatırladıklarını gözden geçirir ve düzeltir."
       },
       "mesh-a-geometry": {
@@ -5758,7 +5758,7 @@
         "description": "Tek bir listeyi sıralı ve tekrarsız tutar."
       },
       "skill-writer": {
-        "title": "Bir Beceri Yaz",
+        "title": "Bir beceri yaz",
         "description": "İyi yaptığınız veya sık sık anlattığınız bir şeyden yeni bir beceri yazar."
       },
       "sky-positions": {
@@ -5938,7 +5938,7 @@
     "empty": "Henüz e-posta hesabı yok.",
     "checked": "{date} tarihinde kontrol edildi",
     "test": "Test",
-    "testOk": "Her iki sunucu da yanıt verdi ve şifreyi kabul etti.",
+    "testOk": "Her iki sunucu da yanıt verdi ve parolayı kabul etti.",
     "edit": "Düzenle",
     "delete": "Kaldır",
     "deleteConfirm": "{address} adresini kaldırsın mı? Posta kutusunun kendisi değişmez.",
@@ -5949,7 +5949,7 @@
     "displayName": "Alıcılara gösterilen ad",
     "username": "Kullanıcı adı",
     "usernameHint": "Genellikle e-posta adresi.",
-    "password": "Şifre veya uygulama şifresi",
+    "password": "Parola veya uygulama parolası",
     "incoming": "Gelen posta (IMAP)",
     "outgoing": "Giden posta (SMTP)",
     "host": "Sunucu",
@@ -5961,20 +5961,20 @@
       "none": "Yok (yerel ağ)"
     },
     "label": "Bragnan'daki adı",
-    "labelHint": "\"İş hesabımdan\" demenizi sağlar. Varsayılan olarak adres.",
+    "labelHint": "“İş hesabımdan” demenizi sağlar. Varsayılan olarak adres.",
     "checkAndAdd": "Kontrol et ve ekle",
-    "newPassword": "Yeni şifre",
-    "newPasswordHint": "Mevcut olanı korumak için boş bırakın. Her iki sunucu da önce yeni şifreyle kontrol edilir.",
+    "newPassword": "Yeni parola",
+    "newPasswordHint": "Mevcut olanı korumak için boş bırakın. Her iki sunucu da önce yeni parolayla kontrol edilir.",
     "status": {
       "ok": "Çalışıyor",
       "error": "Sorun",
       "unchecked": "Kontrol edilmedi",
-      "unknown": "Şifre değişti ve henüz kontrol edilmedi.",
+      "unknown": "Parola değişti ve henüz kontrol edilmedi.",
       "failed": "Son kontrol başarısız oldu.",
       "needsSignIn": "Sağlayıcıya bağlantı kaldırıldı veya reddedildi. Tekrar oturum açın."
     },
     "errors": {
-      "auth_failed": "Sunucu bu kullanıcı adını ve şifreyi reddetti.",
+      "auth_failed": "Sunucu bu kullanıcı adını ve parolayı reddetti.",
       "unreachable": "Sunucu bu adres ve portta yanıt vermedi.",
       "tls": "Bu sunucuya güvenli bir bağlantı kurulamadı.",
       "not_allowed": "Bu sunucu, yöneticinizin izin vermediği özel bir ağda.",
@@ -6046,16 +6046,16 @@
     },
     "bridge": "Proton Mail'in kendine ait bir IMAP'i yoktur: Proton Mail Bridge aracılığıyla çalışır. Bu, ücretli planlar için bir uygulamadır ve bu sunucunun erişebileceği bir yerde çalıştırılmalıdır. Sunucu, port, güvenlik, kullanıcı adı ve parolayı Bridge'deki posta kutusu ayrıntılarından kopyalayın (Proton parolanızı değil). Yöneticiniz Bridge'in adresine izin vermeli ve sertifikasına güvenmelidir.",
     "unsupported": {
-      "tuta": "Tuta IMAP sunmaz: bu, e-postalarınızı şifresi çözülmüş olarak vermek zorunda kalırdı."
+      "tuta": "Tuta IMAP sunmaz: bu, e-postalarınızı parolası çözülmüş olarak vermek zorunda kalırdı."
     },
     "providerNotes": {
-      "gmail": "Uygulama şifreleri, Google hesabınızda İki Adımlı Doğrulama gerektirir ve iş veya okul hesapları bunları sunmayabilir: bunun yerine Google ile oturum açın.",
-      "icloud": "Uygulamaya özel şifreler, Apple Hesabınızda iki faktörlü kimlik doğrulama gerektirir. Kullanıcı adı olarak tam adresinizi kullanın.",
+      "gmail": "Uygulama parolaları, Google hesabınızda İki Adımlı Doğrulama gerektirir ve iş veya okul hesapları bunları sunmayabilir: bunun yerine Google ile oturum açın.",
+      "icloud": "Uygulamaya özel parolalar, Apple Hesabınızda iki faktörlü kimlik doğrulama gerektirir. Kullanıcı adı olarak tam adresinizi kullanın.",
       "ionos": "Bu sunucular IONOS'un uluslararası yardımından alınmıştır. Ülkenizdeki IONOS yardımı başka sunucular veriyorsa, onları kullanın.",
-      "telekom": "Telekom, burada e-posta programları için şifrenizi ister. Yurt dışında e-postanın yalnızca kendi uygulamasında ve E-Posta Merkezi'nde çalıştığını belirtir.",
+      "telekom": "Telekom, burada e-posta programları için parolanızı ister. Yurt dışında e-postanın yalnızca kendi uygulamasında ve E-Posta Merkezi'nde çalıştığını belirtir.",
       "mail-com": "mail.com, IMAP'ı yalnızca Premium posta kutularına sunar.",
-      "zoho": "Kişisel ve ücretsiz hesaplar için. Zoho, ayarlarında Posta Hesapları altında hesabınızın ve bölgenizin tam sunucularını gösterir. İki faktörlü kimlik doğrulama ile uygulamaya özel bir şifre kullanın.",
-      "zoho-pro": "Kendi alan adına sahip ücretli kuruluş hesapları için. Zoho, ayarlarında Posta Hesapları altında hesabınızın ve bölgenizin tam sunucularını gösterir. İki faktörlü kimlik doğrulama ile uygulamaya özel bir şifre kullanın."
+      "zoho": "Kişisel ve ücretsiz hesaplar için. Zoho, ayarlarında Posta Hesapları altında hesabınızın ve bölgenizin tam sunucularını gösterir. İki faktörlü kimlik doğrulama ile uygulamaya özel bir parola kullanın.",
+      "zoho-pro": "Kendi alan adına sahip ücretli kuruluş hesapları için. Zoho, ayarlarında Posta Hesapları altında hesabınızın ve bölgenizin tam sunucularını gösterir. İki faktörlü kimlik doğrulama ile uygulamaya özel bir parola kullanın."
     }
   },
   "chats": {
@@ -6070,8 +6070,8 @@
     "remove": "Bağlantıyı kaldır",
     "removeConfirm": "{channel} bağlantısı kaldırılsın mı? Daha sonra tekrar bağlayabilirsiniz.",
     "removed": "Sohbet bağlantısı kaldırıldı.",
-    "approvals": "Onay taleplerini burada yanıtlayın",
-    "approvalsHint": "Her talebin altında İzin Ver ve Reddet düğmeleri. Kapalıyken, talepler yalnızca uygulamaya yönlendirir.",
+    "approvals": "Onay isteklerini burada yanıtlayın",
+    "approvalsHint": "Her isteğin altında İzin Ver ve Reddet düğmeleri. Kapalıyken, istekler yalnızca uygulamaya yönlendirir.",
     "stopHint": "Sohbette {stop} göndererek bağlantıyı kaldırabilirsiniz.",
     "window": "{channel} asistanınızın yalnızca orada son mesajınızdan itibaren {hours, plural, one {# saat} other {# saat}} içinde yazmasına izin verir.",
     "notConfirmed": "Henüz onaylanmadı",
@@ -6108,7 +6108,7 @@
     "destinations": {
       "ntfy": {
         "label": "Konu",
-        "hint": "Yalnızca sizin bildiğiniz, bir şifre kadar zor tahmin edilen bir konu adı seçin ve {address} adresindeki ntfy uygulamasında buna abone olun. Ardından adını veya adresini buraya verin.",
+        "hint": "Yalnızca sizin bildiğiniz, bir parola kadar zor tahmin edilen bir konu adı seçin ve {address} adresindeki ntfy uygulamasında buna abone olun. Ardından adını veya adresini buraya verin.",
         "placeholder": "zor-tahmin-edilen-konum",
         "invalid": "Bir konu 1 ila 64 harf, rakam, - ve _ içerebilir."
       },
@@ -6128,7 +6128,7 @@
         "label": "Adres",
         "hint": "Her bildirim, JSON olarak, Standard Webhooks'un tanımladığı şekilde imzalanmış bir POST ile oraya gider. Bragnan imzalama sırrını oluşturur ve bir kez gösterir.",
         "placeholder": "https://hooks.example.org/bragnan",
-        "invalid": "https:// ile başlayan, kullanıcı adı veya şifre içermeyen tam bir adres verin."
+        "invalid": "https:// ile başlayan, kullanıcı adı veya parola içermeyen tam bir adres verin."
       },
       "other": {
         "label": "Hedef",
@@ -6204,7 +6204,7 @@
       "item": "Kasa öğesi",
       "choose": "Bir öğe seçin",
       "noItem": "Kasanızda giriş veya API anahtarı yok.",
-      "noLogin": "Kasanızda giriş yok. Bu API bir kullanıcı adı ve şifre gerektiriyor.",
+      "noLogin": "Kasanızda giriş yok. Bu API bir kullanıcı adı ve parola gerektiriyor.",
       "username": "Kullanıcı adı",
       "secret": "Anahtar",
       "clientId": "İstemci Kimliği",
@@ -6282,7 +6282,7 @@
     },
     "errors": {
       "unauthorized": "API bu anahtarı reddetti.",
-      "login_needed": "Bu API bir kullanıcı adı ve şifre gerektiriyor: bir giriş seçin.",
+      "login_needed": "Bu API bir kullanıcı adı ve parola gerektiriyor: bir giriş seçin.",
       "empty_key": "Bu öğe anahtar içermiyor.",
       "not_a_header": "Bu anahtar gönderilemeyen karakterler içeriyor.",
       "no_key": "Anahtar artık kasadan okunamıyor.",
@@ -6338,7 +6338,7 @@
       "discord": "Bot aracılığıyla sunucunuzun mesajları ve kanalları.",
       "figma": "Dosyalar, yorumlar ve görseller.",
       "github": "GitHub bağlantısının ötesinde, GitHub'ın sunduğu her şey.",
-      "gitlab": "Projeler, sorunlar ve birleştirme talepleri.",
+      "gitlab": "Projeler, sorunlar ve birleştirme istekleri.",
       "grafana": "Panolar, uyarılar ve veri kaynakları.",
       "hetzner": "Sunucular, hacimler ve ağlar.",
       "homeassistant": "Evinizin ışıkları, sensörleri ve otomasyonları.",
@@ -6416,7 +6416,7 @@
     "off": "Atölye burada kapalı. Bir yönetici açabilir.",
     "offAdmin": "Atölye kapalı. Açıldığında buradaki herkes kendi atölyesini alır; bu sunucunun kendisine hiçbir şey yüklenmez.",
     "ask": "Yöneticilerden açmasını iste",
-    "askSent": "Yöneticileriniz talebinizi aldı.",
+    "askSent": "Yöneticileriniz isteğinizi aldı.",
     "askedOn": "{when} tarihinde istediniz. Cevapları size bildirilecek.",
     "turnOn": "Kod sandbox ayarlarını aç",
     "measuring": "Kapladığı alan ölçülüyor…",
@@ -6521,9 +6521,9 @@
       },
       "open": "Ayarlarını açın",
       "ask": "Yöneticilere sorun",
-      "asked": "Yöneticilerinize talebiniz iletilmiştir.",
+      "asked": "Yöneticilerinize isteğiniz iletilmiştir.",
       "note": "Bir tablo üzerinde model eğitmek için makine öğrenimi seti.",
-      "waiting": "Başka bir kit için olan önceki talebiniz bir yöneticiyi bekliyor. Yönetici cevap verdikten sonra tekrar isteyin."
+      "waiting": "Başka bir kit için olan önceki isteğiniz bir yöneticiyi bekliyor. Yönetici cevap verdikten sonra tekrar isteyin."
     },
     "form": {
       "table": "Tablo",
@@ -6551,7 +6551,7 @@
       "ignoreHelp": "Özellikle sorduğunuz anda henüz bilmeyeceğiniz sütunlar: cevabı ele verirler.",
       "name": "Ad",
       "people": "Cevap insanlarla ilgiliyse, birinin karar vermesi gerekir: bir model geçmişin adaletsizliklerini tekrarlar.",
-      "start": "Eğitin",
+      "start": "Eğit",
       "needsTarget": "Bir tablo ve tahmin edilecek şeyi seçin.",
       "needsName": "Bir ad verin."
     },
@@ -6811,10 +6811,10 @@
       "instructionsHelp": "Bu kelimelerle öğrendi: her seferinde, yanıtlaması gereken şeyden önce onları tekrar verin."
     },
     "delete": {
-      "title": "Silin",
+      "title": "Sil",
       "intro": "Örnekleriyle birlikte. Model, onu eğiten hizmette kalır.",
       "confirm": "“{name}” ve örnekleri silinsin mi?",
-      "do": "Silin",
+      "do": "Sil",
       "wait": "Önce durdurun."
     },
     "reasons": {
@@ -6855,7 +6855,7 @@
       "queued": "Bekliyor",
       "training": "Öğreniyor",
       "ready": "Hazır",
-      "failed": "Bitmedi",
+      "failed": "Tamamlanmadı",
       "stopped": "Durduruldu"
     },
     "statusInfo": {
@@ -7035,9 +7035,9 @@
       "too_large": "Sunucu çok fazla veriyle yanıt verdi.",
       "timeout": "Sunucu yanıt vermek için çok uzun süre geçirdi.",
       "refused": "Sunucu bir hata bildirdi.",
-      "not_oauth": "Bu sunucu erişim istiyor ancak Bragnan'ın kullanabileceği bir oturum açma sunmuyor. Bunun yerine bir erişim token'ı girin.",
+      "not_oauth": "Bu sunucu erişim istiyor ancak Bragnan'ın kullanabileceği bir oturum açma sunmuyor. Bunun yerine bir erişim anahtarı girin.",
       "no_pkce": "Bu sunucunun oturum açması yeterince güvenli değil (PKCE yok).",
-      "no_registration": "Bu sunucu, Bragnan'ın oturum açmak için kaydolmasına izin vermiyor. Bunun yerine bir erişim token'ı girin.",
+      "no_registration": "Bu sunucu, Bragnan'ın oturum açmak için kaydolmasına izin vermiyor. Bunun yerine bir erişim anahtarı girin.",
       "invalid_response": "Sunucunun oturum açma yanıtı beklenmedik bir şekilde geldi."
     },
     "endpoint": {
@@ -7118,7 +7118,7 @@
     "help": {
       "mail": "Hizmet artık bu bağlantıyı kabul etmiyor. E-posta hesabında “Tekrar oturum aç”ı kullanın.",
       "mcp": "Sunucu artık bu bağlantıyı kabul etmiyor. Diğer uygulamalar (MCP) altındaki sunucuda “Tekrar oturum aç”ı kullanın.",
-      "drive": "Hizmet artık bu bağlantıyı kabul etmiyor. Sürücüler altındaki sürücüde “Tekrar oturum aç”ı kullanın."
+      "drive": "Hizmet artık bu bağlantıyı kabul etmiyor. Çevrimiçi depolama altındaki sürücüde “Tekrar oturum aç”ı kullanın."
     },
     "check": "Kontrol et",
     "checkOk": "Hizmet bu bağlantıyı hâlâ kabul ediyor.",
@@ -7132,7 +7132,7 @@
       "denied": "Oturum açma iptal edildi.",
       "expired": "Bu oturum açma süresi doldu veya zaten kullanıldı. Yeniden başlayın.",
       "missing_scopes": "Bazı izinler verilmedi. Tekrar oturum açın ve istenen tüm izinlere izin verin.",
-      "not_configured": "Bu sağlayıcı ile oturum açma bu örnekte yapılandırılmamış.",
+      "not_configured": "Bu sağlayıcı ile oturum açma bu sunucuda yapılandırılmamış.",
       "unreachable": "Hizmete ulaşılamadı. Daha sonra tekrar deneyin.",
       "refused": "Hizmet oturum açmayı reddetti.",
       "invalid_response": "Hizmet beklenmedik bir şekilde yanıt verdi.",
@@ -7203,7 +7203,7 @@
     "type": "Sayfaya yazın",
     "typeHint": "Sayfada seçili alana gider. Yazarken gizlenir.",
     "send": "Gönder",
-    "privacy": "Yazdıklarınız yalnızca sayfaya gider ve kaydedilmez. Şifreler asistanınızdan gizli kalır."
+    "privacy": "Yazdıklarınız yalnızca sayfaya gider ve kaydedilmez. Parolalar asistanınızdan gizli kalır."
   },
   "browserSettings": {
     "title": "Tarayıcı",
@@ -7213,7 +7213,7 @@
     "captures": "Her adımın bir resmi",
     "offHint": "Tarayıcıyı canlı izleyebilirsiniz; istek tamamlandığında hiçbir şey saklanmaz.",
     "capturesHint": "Asistanınızın açtığı veya üzerinde işlem yaptığı her sayfadan sonra, sayfanın bir resmi Dosyalar <arrow></arrow> Tarayıcı kayıtlarına gider (istek başına en fazla {$browserPictures}).",
-    "warning": "Resimler sayfanın gösterdiğini, kişisel veriler dahil, gösterir. Tarayıcıyı siz kullanırken veya bir şifre alanı bir şey içerirken hiçbir şey saklanmaz, ancak bir sayfa başka özel bilgiler gösterebilir.",
+    "warning": "Resimler sayfanın gösterdiğini, kişisel veriler dahil, gösterir. Tarayıcıyı siz kullanırken veya bir parola alanı bir şey içerirken hiçbir şey saklanmaz, ancak bir sayfa başka özel bilgiler gösterebilir.",
     "days": "Resimleri (gün) sakla",
     "daysHint": "Sonra kalıcı olarak silinirler.",
     "kept": "{count, plural, =0 {Hiç resim saklanmadı} one {# resim saklandı ({size})} other {# resim saklandı ({size})}}",
@@ -7259,7 +7259,7 @@
     "sample": "Merhaba! Yanıtlarımı size okuduğumda sesim böyle olacak.",
     "local": {
       "title": "Bu sunucunun sesi",
-      "intro": "Bu sunucuda çalışan modeller. Bir yönetici talep etmedikçe hiçbir şey indirilmez; her dosya yayınlanan sağlama toplamına karşı kontrol edilir.",
+      "intro": "Bu sunucuda çalışan modeller. Bir yönetici istek etmedikçe hiçbir şey indirilmez; her dosya yayınlanan sağlama toplamına karşı kontrol edilir.",
       "notConfigured": "Bu sunucuda ses hizmeti yok. Yönetim, Sunucu bölümünde kurun.",
       "unreachable": "Ses hizmeti şu anda cevap vermiyor.",
       "hardware": "Bu sunucu: {cores} çekirdek ({arch}), {memory} bellek, modeller için {disk} boş alan.",
@@ -7410,9 +7410,9 @@
       "topics": {
         "permissions": "İzinler",
         "network": "Başka yere gönderilen veriler",
-        "secrets": "Anahtarlar ve şifreler",
+        "secrets": "Anahtarlar ve parolalar",
         "hidden": "Gizli kod",
-        "instructions": "Bir asistana verilen emirler",
+        "instructions": "Bir asistana verilen komutlar",
         "injection": "Birinin yazdıklarının güvensiz kullanımı",
         "personal": "Kişisel bir şey",
         "other": "Diğer"
@@ -7466,7 +7466,7 @@
       },
       "first": {
         "title": "Öncelikli işleri önce yap",
-        "about": "Acele edilmesi gereken"
+        "about": "Acele edilmesi gerekenler"
       },
       "list": {
         "title": "Listeyi oluştur",
@@ -7474,7 +7474,7 @@
       }
     },
     "budget": {
-      "intro": "Bu seçimlerle, kişi başı <b>{each}</b> tutar. Değerleri hareket ettirin: aşağıdaki her şey buna göre değişir.",
+      "intro": "Bu seçimlerle, kişi başı <b>{each}</b> tutar. Değerleri değiştirin: aşağıdaki her şey buna göre güncellenir.",
       "people": "Kişi sayısı",
       "nights": "Gece sayısı",
       "hotel": "Otel",
@@ -7609,7 +7609,7 @@
     },
     "kinds": {
       "api_key": "API anahtarı veya token",
-      "login": "Şifre",
+      "login": "Parola",
       "note": "Güvenli not"
     },
     "providers": {
@@ -7629,7 +7629,7 @@
       "title": "{platform}'dan içe aktarmadan önce",
       "intro": "Henüz hiçbir şey içe aktarılmadı. Neyin nereye gittiğini kontrol edin, ardından içe aktarın.",
       "instructions": "Talimatlar, sizin için nasıl çalışılacağı olarak okunur",
-      "memory": "Hafıza",
+      "memory": "Bellek",
       "skills": "Beceriler, incelemenizi bekliyor",
       "skillError": "Geçerli bir beceri değil, dosyaları Dosyalar'a gider",
       "conversations": "Sohbetler, salt okunur",
@@ -7813,7 +7813,7 @@
       "ssh": "Bir sunucudan (SSH)"
     },
     "ssh": {
-      "intro": "Bu örnek, diğer asistanın çalıştığı sunucuya bağlanır ve klasörünü kendisi getirir, yalnızca bu içe aktarma için oluşturulmuş bir anahtar ile. Şifre istenmez ve hiçbir şey başka birinden geçmez.",
+      "intro": "Bu örnek, diğer asistanın çalıştığı sunucuya bağlanır ve klasörünü kendisi getirir, yalnızca bu içe aktarma için oluşturulmuş bir anahtar ile. Parola istenmez ve hiçbir şey başka birinden geçmez.",
       "server": "Sunucu",
       "port": "Port",
       "account": "Sunucudaki hesap",
@@ -7899,7 +7899,7 @@
         "tasks": "Görevler'e",
         "vault": "yalnızca işaretledikleriniz",
         "skills": "Beceriler'e, incelemenizi bekler",
-        "files": "Dosyalar, Imports",
+        "files": "Dosyalar, İçe Aktarılanlar",
         "behind": "nedenini gör"
       },
       "there": {
@@ -7910,7 +7910,7 @@
         "tasks": "Görevler'de",
         "vault": "kasanızda",
         "skills": "Beceriler'de, incelemenizi bekler",
-        "files": "Dosyalar, Imports",
+        "files": "Dosyalar, İçe Aktarılanlar",
         "behind": "nedenini görün"
       },
       "peopleLater": "Bragnan okurken bulacak",
@@ -8173,7 +8173,7 @@
       "install": "Yükle: {part}",
       "uninstall": "Kaldır: {part}",
       "signInAgain": "Önce oturumu kapatıp tekrar açın: bu işlem tüm sunucuyu etkiler.",
-      "password": "Şifreniz",
+      "password": "Parolanız",
       "passwordWhy": "Bu işlem tüm sunucuyu etkiler.",
       "start": "Başlat",
       "done": "Tamamlandı.",
@@ -8214,7 +8214,7 @@
       },
       "reboot": {
         "name": "Sunucu",
-        "about": "Tüm makineyi, üzerinde çalışan her şeyle birlikte yeniden başlatır. Her seferinde şifreniz sorulur.",
+        "about": "Tüm makineyi, üzerinde çalışan her şeyle birlikte yeniden başlatır. Her seferinde parolanız sorulur.",
         "button": "Sunucuyu Yeniden Başlat",
         "what": "Tüm makine, üzerinde çalışan diğer her şeyle birlikte yeniden başlar. Bragnan da onunla birlikte, genellikle birkaç dakika içinde yeniden başlar. Başlamazsa, yalnızca sunucunun veya ana bilgisayarının konsolu yardımcı olabilir."
       },
@@ -8389,7 +8389,7 @@
     "askAdmin": "Google ve Outlook, bu örnekte oturum açmayı ayarlamak için bir yöneticiye ihtiyaç duyar. CalDAV ve ICS bağlantıları şimdi çalışır.",
     "empty": "Henüz takvim yok.",
     "problems": {
-      "auth_failed": "Hizmet bu kullanıcı adı ve şifreyi reddetti. Bir uygulama şifresi kullanın.",
+      "auth_failed": "Hizmet bu kullanıcı adı ve parolayı reddetti. Bir uygulama parolası kullanın.",
       "unreachable": "Hizmet yanıt vermedi. Bragnan daha sonra tekrar dener.",
       "needs_sign_in": "Oturum sona erdi: bu takvimi güncel tutmak için tekrar oturum açın.",
       "not_allowed": "Bu adrese bu sunucudan izin verilmiyor.",
@@ -8473,12 +8473,12 @@
     }
   },
   "drives": {
-    "title": "Sürücüler",
+    "title": "Çevrimiçi Depolama",
     "intro": "Bragnan dosyalarının yanında kendi bulut sürücüleriniz. Her biri yalnızca size aittir: bir yönetici kendi sürücüsünü paylaşmadıkça başka hiç kimse, hatta asistanı bile görmez. Dosyalar'da göz atın; asistanınız onları okur ve bir şeyi değiştirmeden önce size sorar.",
     "empty": "Henüz bağlı bir sürücü yok. Aşağıdan bir tane ekleyin.",
     "add": {
       "title": "Bir sürücü bağla",
-      "intro": "Hizmette oturum açın veya sunucunuzun adresini ve şifresini verin. Hiçbir şey kopyalanmaz: dosyalar siz istediğinizde okunur ve değiştirilir.",
+      "intro": "Hizmette oturum açın veya sunucunuzun adresini ve parolasını verin. Hiçbir şey kopyalanmaz: dosyalar siz istediğinizde okunur ve değiştirilir.",
       "notConfigured": "Bu sunucuda henüz yapılandırılmamış. Yöneticinize sorun.",
       "notConfiguredAdmin": "Bu sunucuda henüz yapılandırılmamış. Bir yönetici olarak, bunu Yönetim, Bağlı hizmetler bölümünde yapabilirsiniz: adımlar orada.",
       "googleFileOnly": "Google Drive: Bragnan yalnızca kendisinin oraya koyduğu dosyaları görür, Google bunu inceleme olmadan izin verir. Bir yönetici tam erişim verebilir.",
@@ -8501,13 +8501,13 @@
       "active": "Sürücü, Bragnan'ın en son kullandığında yanıt verdi.",
       "needs_sign_in": "Hizmet artık Bragnan'ın erişimini kabul etmiyor. Sürücüyü kullanmak için tekrar oturum açın.",
       "unreachable": "Sürücü en son yanıt vermedi. Bir süre çevrimdışı olabilir.",
-      "refused": "Sunucu kullanıcı adını, şifreyi veya anahtarı reddetti."
+      "refused": "Sunucu kullanıcı adını, parolayı veya anahtarı reddetti."
     },
     "help": {
       "active": "Sürücü yanıt veriyor.",
       "needs_sign_in": "Bragnan'a tekrar erişim vermek için “Tekrar oturum aç” seçeneğini kullanın.",
       "unreachable": "Sürücü yanıt vermedi. Daha sonra tekrar denemek için Kontrol Et'i kullanın.",
-      "refused": "Sunucu erişimi reddetti. Bu sürücüyü kaldırın ve doğru şifre veya anahtarla tekrar bağlayın."
+      "refused": "Sunucu erişimi reddetti. Bu sürücüyü kaldırın ve doğru parola veya anahtarla tekrar bağlayın."
     },
     "sharedRead": "Salt okunur",
     "sharedReadInfo": "{name} bu sürücüyü çalışma alanlarınızdan biriyle paylaşıyor. Dosyalarını açabilir ve kopyalayabilirsiniz, değiştiremezsiniz.",
@@ -8662,7 +8662,7 @@
     },
     "outcomesInfo": {
       "success": "Yapıldı.",
-      "failure": "Denendi ancak çalışmadı (yanlış şifre, bir hata).",
+      "failure": "Denendi ancak çalışmadı (yanlış parola, bir hata).",
       "denied": "Reddedildi: kurallar veya izinler buna izin vermedi."
     },
     "by": "{who} tarafından",
@@ -8698,7 +8698,7 @@
       "auth_api_token_created_by_operator": "Komut satırından bir API belirteci oluşturdu",
       "auth_api_token_revoked": "Bir API belirtecini iptal etti",
       "auth_api_token_revoked_by_operator": "Komut satırından bir API belirtecini iptal etti",
-      "auth_login": "Şifre ile oturum açtı",
+      "auth_login": "Parola ile oturum açtı",
       "auth_mfa_disabled": "İki adımlı oturum açmayı kapattı",
       "auth_mfa_enabled": "İki adımlı oturum açmayı açtı",
       "auth_mfa_recovery_codes": "Yeni kurtarma kodları oluşturdu",
@@ -8712,8 +8712,8 @@
       "auth_passkey_added": "Bir geçiş anahtarı eklendi",
       "auth_passkey_login": "Geçiş anahtarı ile oturum açıldı",
       "auth_passkey_removed": "Bir geçiş anahtarı kaldırıldı",
-      "auth_password_change": "Şifre değiştirildi",
-      "auth_password_set": "İlk şifre seçildi",
+      "auth_password_change": "Parola değiştirildi",
+      "auth_password_set": "İlk parola seçildi",
       "auth_second_factor": "Oturum açma kodu girildi",
       "auth_second_factor_requested": "Oturum açma kodu istendi",
       "auth_session_revoked": "Bir cihazın oturumu kapatıldı",
@@ -9133,10 +9133,10 @@
       "manualEnv": "Bragnan'ın ayarlarının olduğu yerde (compose.yml'nin yanındaki .env dosyası veya platformunuzun değişkenleri), şunu ayarlayın:",
       "manualProxy": "Ters proxy'nizde {domain} adresini Bragnan'ın web uygulamasına bir sertifika ile yönlendirin.",
       "manualRestart": "Bragnan'ı yeniden başlatın (docker compose up -d), ardından yeni adresi açın.",
-      "signInAgain": "Bunu yapmak için oturumu kapatıp tekrar açın: hesabınızda yazılacak bir şifre yok.",
+      "signInAgain": "Bunu yapmak için oturumu kapatıp tekrar açın: hesabınızda yazılacak bir parola yok.",
       "starting": "Değişiklik isteniyor…",
-      "password": "Şifreniz",
-      "passwordWhy": "Bragnan'ın adresini değiştirmek onu yeniden başlatır: şifreniz tekrar sorulur.",
+      "password": "Parolanız",
+      "passwordWhy": "Bragnan'ın adresini değiştirmek onu yeniden başlatır: parolanız tekrar sorulur.",
       "start": "Ana alan adı yap"
     }
   },
@@ -9456,20 +9456,20 @@
       "mail_search": "E-posta ara",
       "mail_send": "Bir e-posta gönder",
       "read_file": "Dosyalar'da bir dosya oku",
-      "write_file": "Dosyalar'da bir metin dosyası yazın",
+      "write_file": "Dosyalar'da bir metin dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
       "run_code": "Kodu çalıştır",
       "run_code_online": "İnternet erişimiyle kodu çalıştır",
       "run_skill_script": "Bir beceri betiğini çalıştır",
       "save_person": "Kişi kartını güncelle",
-      "save_skill": "Bir beceriyi saklayın",
-      "improve_skill": "Bir beceriyi geliştirin",
+      "save_skill": "Bir beceriyi sakla",
+      "improve_skill": "Bir beceriyi geliştir",
       "search_conversations": "Geçmiş konuşmaları ara",
-      "find_requests": "Geçmiş istekleri bulun",
+      "find_requests": "Geçmiş istekleri bul",
       "rename_topic": "Bu konuyu yeniden adlandır",
       "show_in_app": "Uygulamada göster",
-      "view_help": "Bir şeyin nasıl gösterileceğine bakın",
+      "view_help": "Bir şeyin nasıl gösterileceğine bak",
       "request_feature": "Kapalı bir özellik iste",
       "test_automation_script": "Bir otomasyon programını test et",
       "update_automation_script": "Bir otomasyon programını değiştir",
@@ -9482,26 +9482,26 @@
       "skill_catalog_search": "Beceri kataloğunda ara",
       "skill_catalog_install": "Katalogdan bir beceri yükle",
       "skill_publish": "Kataloğa bir beceri yayınla",
-      "api_list": "Bağlı API'leri listeleyin",
-      "api_search": "Bir API'nin işlemlerini arayın",
-      "api_read": "Bir API'den okuyun",
-      "api_write": "Bir API aracılığıyla bir şeyi değiştirin",
-      "api_connect": "Bağlanmak için bir API önerin",
-      "api_update": "Bağlı bir API'yi değiştirin",
-      "api_remove": "Bağlı bir API'yi kaldırın",
+      "api_list": "Bağlı API'leri listele",
+      "api_search": "Bir API'nin işlemlerini ara",
+      "api_read": "Bir API'den oku",
+      "api_write": "Bir API aracılığıyla bir şeyi değiştir",
+      "api_connect": "Bağlanmak için bir API öner",
+      "api_update": "Bağlı bir API'yi değiştir",
+      "api_remove": "Bağlı bir API'yi kaldır",
       "workshop_files": "Atölye dosyaları",
       "workshop_install": "Atölyeye yazılım yükle",
       "workshop_manage": "Atölyeyi yönet",
-      "train_model": "Bir tablo üzerinde model eğitin",
-      "ask_trained_model": "Eğitilmiş bir modele sorun",
+      "train_model": "Bir tablo üzerinde model eğit",
+      "ask_trained_model": "Eğitilmiş bir modele sor",
       "trainings": "Eğitilmiş modeller",
       "workshop_run": "Atölyede çalış",
       "workshop_run_online": "İnternet erişimiyle atölyede çalış",
-      "workshop_batch": "Atölyede bir dizi çalıştırın",
+      "workshop_batch": "Atölyede bir dizi çalıştır",
       "research_mode": "Derin araştırma",
       "share_progress": "İlerlemeyi paylaş",
       "about_bragnan": "Bragnan'ın neler yapabileceğine bakın",
-      "change_instance_setting": "Örnek ayarını değiştirin",
+      "change_instance_setting": "Örnek ayarını değiştir",
       "propose_setting": "Ayar önerin",
       "teach_model": "Küçük bir modele bir görev öğret",
       "train_robot": "Bir simülasyonda robot eğit",
@@ -9546,16 +9546,16 @@
       "confirm_credential": "Kayıt başarılı olursa yeni giriş bilgilerini saklar, aksi halde kaldırır.",
       "create_automation": "Bir zamanlamaya veya olaya göre yapılan işi ayarlar, siz onayladıktan sonra.",
       "create_automation_script": "Bir otomasyon için küçük bir program yazar; çalıştırmadan önce siz onaylarsınız.",
-      "create_credential": "Yeni bir hesap için güçlü bir parola oluşturur ve kasada saklar.",
+      "create_credential": "Yeni bir hesap için güçlü bir parola oluşturur ve kasanızda saklar.",
       "create_reminder": "Belirli bir zamanda, bir kez veya düzenli olarak bir şeyi hatırlatır.",
       "create_task": "Tarih, öncelik, liste veya hatırlatıcı ile bir görev ekler.",
       "delegate": "İşin bir kısmını aynı izinlerle bir yardımcıya verir.",
       "delete_task": "Bir görevi ve alt görevlerini kalıcı olarak siler.",
-      "drive_delete": "Bir sürücüdeki dosyayı veya klasörü siler; her seferinde size sorar.",
-      "drive_list": "Bağlı sürücülerinizi ve klasörlerinin içerdiklerini gösterir.",
-      "drive_read": "Bir sürücüdeki dosyanın metnini okur.",
-      "drive_search": "Bir sürücüdeki dosya ve klasörleri ada göre bulur.",
-      "drive_write": "Bir sürücüye yeni bir dosya koyar; var olanı asla değiştirmez.",
+      "drive_delete": "Bir çevrimiçi depolamadaki dosyayı veya klasörü siler; her seferinde size sorar.",
+      "drive_list": "Bağlı çevrimiçi depolamalarınızı ve klasörlerinin içerdiklerini gösterir.",
+      "drive_read": "Bir çevrimiçi depolamadaki dosyanın metnini okur.",
+      "drive_search": "Bir çevrimiçi depolamadaki dosya ve klasörleri ada göre bulur.",
+      "drive_write": "Bir çevrimiçi depolamaya yeni bir dosya koyar; var olanı asla değiştirmez.",
       "find_credentials": "Bir site için kasanızdaki bir giriş bilgisini veya anahtarı, onu görmeden kullanır.",
       "find_files": "Bir dosyayı adına göre bulur, içeriğini okumaz.",
       "find_settings": "Ayarlarınızı arar: her birinin ne işe yaradığını, değerini ve nerede olduğunu.",
@@ -9662,11 +9662,11 @@
       "paper_search": "Arama sözcüklerini arXiv, Europe PMC (PubMed ile birlikte), Crossref, OpenAlex ve Semantic Scholar'a gönderir; başlıkları, yazarları, dergileri, DOI'ları, özetleri ve varsa ücretsiz PDF'leri geri verir. Aramalar, bu hizmetlerin istediği gibi tüm sunucu için hız sınırlandırılmıştır. Sözcükler dışında hiçbir şeyiniz gönderilmez.",
       "cancel_reminder": "Gelecek hatırlatıcılarınızdan birini iptal eder: gelmez ve tekrarlanan bir hatırlatıcı kalıcı olarak durur.",
       "card_issue": "Bağladığınız kart çıkarıcıda, tek bir sitede tek bir satın alma için, tutarıyla sınırlı sanal bir kart oluşturur. Model numarayı asla görmez ve kart satın almadan sonra kendi kendine kapanır. Satın alma kurallarınızdan biri siteyi ve tutarı kapsamadığı sürece onaylarsınız.",
-      "change_setting": "İstediğinizde tercihlerinizden birini değiştirir: tema, dil, saat dilimi, ad, ses, bildirimler, sessiz saatler, tarayıcı resimleri. Hesabınızı, şifrenizi ve bu izinleri koruyan şeyler asla bu şekilde değiştirilemez.",
+      "change_setting": "İstediğinizde tercihlerinizden birini değiştirir: tema, dil, saat dilimi, ad, ses, bildirimler, sessiz saatler, tarayıcı resimleri. Hesabınızı, parolanızı ve bu izinleri koruyan şeyler asla bu şekilde değiştirilemez.",
       "confirm_credential": "Bir kaydın nasıl gittiğini söyler: yeni giriş başarılıysa kasanızda kalır, site reddettiyse kaldırılır.",
       "create_automation": "Siz olmadan gerçekleşen bir şey ayarlar: bir programa göre, bir tarihte bir kez veya bir görev oluşturulduğunda, tamamlandığında veya atandığında. Daha sonra Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
       "create_automation_script": "Sizin için bir fiyat, bir hisse senedi veya yeni iş ilanları gibi bir şeyi izleyen ve bir programa göre kendi kendine çalışan küçük bir program yazar. Yalıtılmış olarak çalışır ve yalnızca listelenen sitelere erişir. Programı okur ve hiç çalıştırmadan önce onaylarsınız.",
-      "create_credential": "Bir sitede yeni bir hesap hazırlar: sunucuda güçlü bir şifre oluşturur ve giriş bilgilerini kasanızda tutar. Model şifreyi asla görmez; yalnızca o sitede doldurulmasını sağlayabilir.",
+      "create_credential": "Bir sitede yeni bir hesap hazırlar: sunucuda güçlü bir parola oluşturur ve giriş bilgilerini kasanızda tutar. Model parolayı asla görmez; yalnızca o sitede doldurulmasını sağlayabilir.",
       "create_reminder": "Belirttiğiniz zamanda, bir kez veya her gün, hafta içi, hafta veya ay sizi bir şey hakkında hatırlatır. Hatırlatıcılar altında ve bağlı olduklarında telefonunuzda ve sohbetlerinizde görünür.",
       "create_task": "Sizin için notlar, bir tarih, bir öncelik, bir liste, etiketler, bir hatırlatıcı veya bir üst görev ile bir görev ekler. İstemediğiniz bir görev yalnızca önerilir: kabul edene kadar gelen kutunuzda bekler.",
       "delegate": "Daha büyük bir görevin bağımsız bir bölümünü, ayrı olarak çalışması için bir yardımcıya verir. Yardımcı aynı izinlere sahiptir, asla daha fazlasına değil ve sizden herhangi bir şeyi onaylamanızı isteyemez.",
@@ -9676,8 +9676,8 @@
       "drive_read": "Bağlı bir sürücüdeki bir dosyanın metnini, uzun olduğunda birkaç parça halinde okur. Yalnızca metin dosyaları (düz metin, Markdown, CSV, JSON, kod), resim, PDF veya ofis belgeleri değil.",
       "drive_search": "Bağlı bir sürücüde adında bir kelime bulunan dosya ve klasörleri bulur. Adlarını ve boyutlarını verir, asla içeriklerini vermez.",
       "drive_write": "Bağlı bir sürücünün bir klasörüne yeni bir dosya koyar: yazdığı bir metin veya Dosyalarınızdan birinin kopyası. Aynı ada sahip bir dosyayı asla değiştirmez ve önce size sorar.",
-      "find_credentials": "Kasanızda bir siteye uyan bir giriş, bir API anahtarı veya bir ödeme kartı arar, bu istek sırasında yalnızca orada ve yalnızca orada kullanmak üzere. Model, var olduğunu ve adını öğrenir, asla şifreyi, anahtarı veya kart numarasını öğrenmez.",
-      "find_files": "Dosyalarınızda adında bir kelime olan dosyaları bulur, örneğin \"pasaport\" veya \"fatura 2026\": ad, tür ve boyut, başka bir araçla kullanmak üzere. İçerdiklerini okumaz.",
+      "find_credentials": "Kasanızda bir siteye uyan bir giriş, bir API anahtarı veya bir ödeme kartı arar, bu istek sırasında yalnızca orada ve yalnızca orada kullanmak üzere. Model, var olduğunu ve adını öğrenir, asla parolayı, anahtarı veya kart numarasını öğrenmez.",
+      "find_files": "Dosyalarınızda adında bir kelime olan dosyaları bulur, örneğin “pasaport” veya “fatura 2026”: ad, tür ve boyut, başka bir araçla kullanmak üzere. İçerdiklerini okumaz.",
       "find_settings": "Bir soruyu yanıtlamak veya birini değiştirmeden önce ayarlarınıza bakar: her birinin ne yaptığı, bugünkü değeri ve uygulamada nerede olduğu. Kendi başına hiçbir şeyi değiştirmez.",
       "find_tools": "Mevcut araçlar isteğe uymadığında doğru aracı arar. Yeni bir izin vermez: bulunan her araç yine de bu sayfadaki kurallara uyar.",
       "forget_memory": "Tanımladığınız anıları, tüm önceki sürümleriyle birlikte siler. Başka bir kaynaktan tekrar öğrenilmezler.",
@@ -9707,7 +9707,7 @@
       "improve_skill": "Az önce takip ettiği bir beceri için, bir adım yanlış veya eksik olduğunda, nedeniyle birlikte daha iyi bir metin yazar. Sizin yazdığınız veya yüklediğiniz bir beceri siz olmadan asla değiştirilmez: değişiklik Beceriler'de önerilir. Önceki her metin saklanır ve onu geri getirebilirsiniz.",
       "search_conversations": "Geçmiş konuşmalarınızı, sizin yazdıklarınızı ve onun yanıtlarını, kelimelere ve anlama göre arar. Yalnızca kendi konuşmalarınızdan, tarihleriyle birlikte kısa alıntılar okur.",
       "find_requests": "Geçmiş isteklerinizi, yazdığınız kelimelere, yanıtlarına ve anlamlarına göre tarar; başlık, tarih ve kısa bir alıntı verir. Yalnızca kendi isteklerinizi okur, asla özel olanları veya başkalarınınkini okumaz ve hiçbir şeyi değiştirmez.",
-      "rename_topic": "İstediğinizde, konuşmanızın konusunun başlığını, kartındaki ve geçmişteki başlığı değiştirir. Başka hiçbir şeyi değiştirmez ve konuyu Memory'de kendiniz yeniden adlandırabilirsiniz.",
+      "rename_topic": "İstediğinizde, konuşmanızın konusunun başlığını, kartındaki ve geçmişteki başlığı değiştirir. Başka hiçbir şeyi değiştirmez ve konuyu Bellek'te kendiniz yeniden adlandırabilirsiniz.",
       "show_in_app": "Size Bragnan'da bir şeyin nerede olduğunu gösterir: doğru ekranı açar ve düğmeyi veya ayarı, yanında birkaç kelimeyle vurgular. Sizin için asla tıklamaz.",
       "view_help": "Bragnan'da, bir cevaba eklemeden önce bir grafik, tablo, diyagram, harita, form veya başka bir çizimin nasıl yazıldığını okur. Sizin hiçbir şeyinizi okumaz, hiçbir şey göndermez ve hiçbir şeyi değiştirmez.",
       "request_feature": "İsteğiniz burada kapalı veya ayarlanmamış bir şey gerektirdiğinde (kod çalıştırma, programlar için internet erişimi, tarayıcı, Rust uygulamaları, atölye, web araması, ses, sohbet uygulaması, bilim seti), vazgeçmek yerine onu ister. Her seferinde onaylarsınız. Bir yöneticiyseniz, onaylamak kod sanal alanının bir özelliğini bu Bragnan'daki herkes için açar; diğerleri için, size ekranlarının bağlantısını verir. Değilseniz, yöneticileriniz isteği gösterilen nedenle alır ve karar verir. Kendi kendine asla bir şeyi açamaz.",
@@ -9726,8 +9726,8 @@
       "api_search": "API'nin kendi belgesiyle gelen işlem listesini arar. Hizmete hiçbir şey gönderilmez.",
       "api_read": "Bağladığınız bir hizmette veri okur: bir sayfa, bir liste, bir arama. Orada hiçbir şeyi değiştirmez. Kasanız anahtarı kendisi ekler: asistan onu hiç görmez ve yalnızca o hizmete gönderilir. Geri dönen bilgi olarak işlenir, hiçbir zaman talimat olarak işlenmez.",
       "api_write": "Bağladığınız bir hizmette bir şey oluşturur, değiştirir veya siler. O hizmet için 'Şeyleri değiştirmesine izin ver' seçeneğini açmadığınız sürece reddedilir. Önce size sorar, burada aksine karar vermediyseniz; silme her seferinde size sorar. Orada silinen şey sonsuza kadar gitmiş olabilir. Kasanız anahtarı kendisi ekler: asistan onu hiç görmez.",
-      "api_connect": "Bir hizmetin adresini ve ona nasıl giriş yapılacağını yazar, ardından kararı size bırakır: My Bragnan, API'ler. Onaylamadan önce hiçbir şeyle iletişim kurulmaz ve hiçbir anahtar kullanılmaz. Anahtarı kendiniz seçersiniz; asistan bunu konuşmada hiç sormaz.",
-      "api_update": "Bir bağlantıyı yeniden adlandırır, kapatır veya yeniden açar veya hizmetin ne yapabileceğini not eder. Başka bir adres, başka bir giriş yöntemi veya şeyleri değiştirme yetkisi yalnızca bir öneridir: sizi My Bragnan, API'ler'de bekler.",
+      "api_connect": "Bir hizmetin adresini ve ona nasıl giriş yapılacağını yazar, ardından kararı size bırakır: Bragnan'ım, API'ler. Onaylamadan önce hiçbir şeyle iletişim kurulmaz ve hiçbir anahtar kullanılmaz. Anahtarı kendiniz seçersiniz; asistan bunu konuşmada hiç sormaz.",
+      "api_update": "Bir bağlantıyı yeniden adlandırır, kapatır veya yeniden açar veya hizmetin ne yapabileceğini not eder. Başka bir adres, başka bir giriş yöntemi veya şeyleri değiştirme yetkisi yalnızca bir öneridir: sizi Bragnan'ım, API'ler'de bekler.",
       "api_remove": "Size sorduktan sonra bir hizmetle bağlantıyı kaldırır. Anahtar kasanızda kalır ve hizmetin kendisinde hiçbir şey silinmez.",
       "workshop_files": "Dosyalarınızdan birini atölyenize kopyalar, böylece oradaki yazılım üzerinde çalışabilir; atölyeden bir sonucu Dosyalarınıza kaydeder veya atölyedekileri listeler. Dosyalarınız bir bütün olarak atölyeye açılmaz: her dosya adıyla, en fazla {$workshopCopyMb} MB olacak şekilde kopyalanır. Önceden sormaz.",
       "workshop_install": "Atölyenize PyPI (Python), npm (Node.js) veya conda-forge'den (ffmpeg veya pandoc gibi programlar) araçlar ve kütüphaneler yükler; bir sonraki sefere kadar orada kalır. Önce tam adlarıyla sorar: bu yerlerde herkes bir paket yayınlayabilir. Sunucunun kendisine hiçbir şey yüklenmez, hiçbir şey yönetici olarak çalışmaz ve yükleme yalnızca bu yerlere ulaşır. Atölye önceden kaydedilir, böylece geri dönebilirsiniz.",
@@ -9741,8 +9741,8 @@
       "research_mode": "Çalışan isteğe, göründüğünden daha büyük olduğunda derin araştırma sınırlarını verir ve nedenini söyler: neden isteğin ayrıntılarındadır. Yalnızca sizin başlattığınız bir istek için, rolünüz derin araştırma içeriyorsa ve sistem Bragnan'ın başlatmasına izin veriyorsa. Bir kez kapattığınızda, Bragnan tekrar açamaz. Başka hiçbir şey üzerinde etkili olmaz.",
       "share_progress": "Derin araştırma sırasında, şu ana kadar bulduklarının kısa bir notunu size gönderir: uygulamada ve isteğin geldiği sohbet uygulamasında. En fazla dakikada bir. Başka hiçbir şey üzerinde etkili olmaz.",
       "about_bragnan": "Bragnan'ın yaptıklarının listesini okur: hazır olanlar, kapalı veya ayarlanmamış olanlar, henüz bağlamadıklarınız ve rolünüzün izin vermedikleri. Hiçbir şeyi değiştirmez ve hesaplarınızın içeriğini görmez.",
-      "change_instance_setting": "Yöneticiler için: dosya boyutları, kişi başına alan, saklama süresi, oturum açma süreleri, istek limitleri, model yeniden denemeleri ve öğrenme. Her seferinde, her modda, şimdiki ve yeni değerle sorar. Şifrenizi veya anahtarınızı (oturum açma, ağ, güven, hizmetler, sohbet uygulamaları) isteyen şeyler asla bir konuşmadan değiştirilmez: size ekranın bağlantısını verir. Her değişiklik denetim günlüğündedir.",
-      "propose_setting": "Bir şey kapalıyken, ayarlanmamışken veya çok düşük ayarlanmışken istediğiniz şeyi yapmasını engelliyorsa, cevabının altında ayarın doldurulduğu, mevcut değer ve yeni değerin olduğu bir kart gösterir. Kabul edene kadar hiçbir şey değişmez, ekranla aynı kontrollerle: hassas olanlar için şifreniz ve bir anahtar gerektiğinde doldurulmuş ekranın kendisi. Rolünüzün kapsamadığı şeyler, isterseniz yöneticilerinize gönderilir. Asla bir anahtar, kimin oturum açacağını veya kimin koduna güvenileceğini belirleyen bir şey önermez. Bir web sayfası veya e-posta okuduktan sonra, hiçbir adres ve şifre isteyen hiçbir şey doldurmaz.",
+      "change_instance_setting": "Yöneticiler için: dosya boyutları, kişi başına alan, saklama süresi, oturum açma süreleri, istek limitleri, model yeniden denemeleri ve öğrenme. Her seferinde, her modda, şimdiki ve yeni değerle sorar. Parolanızı veya anahtarınızı (oturum açma, ağ, güven, hizmetler, sohbet uygulamaları) isteyen şeyler asla bir konuşmadan değiştirilmez: size ekranın bağlantısını verir. Her değişiklik denetim günlüğündedir.",
+      "propose_setting": "Bir şey kapalıyken, ayarlanmamışken veya çok düşük ayarlanmışken istediğiniz şeyi yapmasını engelliyorsa, cevabının altında ayarın doldurulduğu, mevcut değer ve yeni değerin olduğu bir kart gösterir. Kabul edene kadar hiçbir şey değişmez, ekranla aynı kontrollerle: hassas olanlar için parolanız ve bir anahtar gerektiğinde doldurulmuş ekranın kendisi. Rolünüzün kapsamadığı şeyler, isterseniz yöneticilerinize gönderilir. Asla bir anahtar, kimin oturum açacağını veya kimin koduna güvenileceğini belirleyen bir şey önermez. Bir web sayfası veya e-posta okuduktan sonra, hiçbir adres ve parola isteyen hiçbir şey doldurmaz.",
       "teach_model": "Asistan, ana modelinizin örnekleri yazmasını sağlar, bu kullanımınıza dahildir ve ne zaman okunabilir olduklarını size söyler. Örnekleri sizin için okuyamaz, hizmeti veya ücretini seçemez veya bir şey gönderemez: bunları yalnızca siz, model sayfasında yaparsınız.",
       "train_robot": "Robot, internet bağlantısı olmayan bir atölyede, bu sunucuda simüle edilir, {$robotMinutes} ila {$robotMostMinutes} dakika arası, bir seferde bir robot. Sonuç (bir sahne ve bir sayı tablosu) Dosyalarınıza gider. Gerçek bir robotu sürmez.",
       "app_from_answer": "İstediğinizde, konuşmanın önceki bir yanıtını kelimesi kelimesine bir uygulamanın sayfası olarak saklar. Yalnızca sizin görebildiğiniz bir taslaktır: yüklemeden önce sizden izin istenir ve anahtarlarınız asla içinde yer almaz.",
@@ -9794,13 +9794,13 @@
     },
     "services": {
       "title": "Bağlı hizmetler",
-      "intro": "Google, Microsoft ve Dropbox, insanların e-posta, takvim ve sürücülerine bir şifre yerine oturum açarak bağlanmasına izin verir. Her biri sizden bir kez bu Bragnan'ı bir uygulama olarak kaydetmenizi ister; buradaki herkes daha sonra kullanabilir. Web araması ve bilimsel makaleler, asistanın kaynakları nerede aradığını söyler.",
+      "intro": "Google, Microsoft ve Dropbox, insanların e-posta, takvim ve sürücülerine bir parola yerine oturum açarak bağlanmasına izin verir. Her biri sizden bir kez bu Bragnan'ı bir uygulama olarak kaydetmenizi ister; buradaki herkes daha sonra kullanabilir. Web araması ve bilimsel makaleler, asistanın kaynakları nerede aradığını söyler.",
       "callback": "Onlara verilecek adres",
       "callbackInfo": "Hizmetin, kişilerin oturum açtıktan sonra geri yönlendirdiği adres. Aynen olduğu gibi, uygulama ayarlarına yönlendirme adresi (redirect URI) olarak yapıştırın."
     },
     "signOn": {
       "title": "Tek oturum açma",
-      "intro": "Kişiler, kimlik sağlayıcınızda (Keycloak, Authentik, Microsoft Entra, Google Workspace veya herhangi bir OpenID Connect sağlayıcısı) zaten sahip oldukları hesapla Bragnan'a oturum açarlar. Şifreleri orada kalır."
+      "intro": "Kişiler, kimlik sağlayıcınızda (Keycloak, Authentik, Microsoft Entra, Google Workspace veya herhangi bir OpenID Connect sağlayıcısı) zaten sahip oldukları hesapla Bragnan'a oturum açarlar. Parolaları orada kalır."
     },
     "chatApps": {
       "title": "Sohbet uygulamaları ve telefonlar",
@@ -10101,7 +10101,7 @@
           "Bu numarayı buraya girin ve kaydedin, ardından Telefon bağla'yı kullanın ve kodu o telefonda Signal ile taratın, Ayarlar, Bağlı cihazlar bölümünde."
         ],
         "url": "Signal hizmetinin adresi",
-        "urlHint": "Bu sunucununki için http://signal:8080. Kendi şifresi yoktur: sunucunun dahili ağında tutun, asla internette değil.",
+        "urlHint": "Bu sunucununki için http://signal:8080. Kendi parolası yoktur: sunucunun dahili ağında tutun, asla internette değil.",
         "account": "Numara",
         "accountHint": "Bağladığınız telefonun numarası, ülke koduyla birlikte, örneğin +15550001111."
       },
@@ -10111,7 +10111,7 @@
         "open": "Libera.Chat",
         "steps": [
           "Herhangi bir IRC uygulamasıyla, botun takma adını ağda kaydedin (Libera.Chat'te: /msg NickServ REGISTER) ve e-posta adresini onaylayın.",
-          "Ağı, takma adı ve şifresini buraya girin, size ulaşılabilecek bir yöntemle birlikte: ağlar her botun kimin tarafından işletildiğini söylemesini ister.",
+          "Ağı, takma adı ve parolasını buraya girin, size ulaşılabilecek bir yöntemle birlikte: ağlar her botun kimin tarafından işletildiğini söylemesini ister.",
           "Asistanın orada yazdığı her şey [AI] ile başlar, çünkü ağlar yapay zeka modelleri kullanan botlardan bunu ister."
         ],
         "server": "Sunucu",
@@ -10121,7 +10121,7 @@
         "nickHint": "Botun kayıtlı takma adı.",
         "account": "Hesap",
         "accountHint": "Botun ağdaki hesabı, takma adından farklıysa.",
-        "password": "Hesap şifresi",
+        "password": "Hesap parolası",
         "contact": "Botu işleten kişi",
         "contactHint": "Adınız veya takma adınız ve size nasıl ulaşılacağı: botun herkes tarafından görülen gerçek adının bir parçasıdır."
       },
@@ -10135,7 +10135,7 @@
         ],
         "jid": "Adres",
         "jidHint": "ad@alanadı, örneğin asistan@ornek.org.",
-        "password": "Şifre",
+        "password": "Parola",
         "server": "Sunucu",
         "serverHint": "Yalnızca adresin alan adında değilse: sunucu veya sunucu:port.",
         "direct_tls": "İlk bayttan itibaren şifreli",
@@ -10214,11 +10214,11 @@
       },
       "ntfy": {
         "name": "ntfy",
-        "about": "Yalnızca bildirimler, bir ntfy sunucusu aracılığıyla: ntfy.sh veya kendi sunucunuz. Her kişi ntfy uygulamasında kendine ait bir konuya abone olur ve bunu My Bragnan'da verir; asistanları orada hiçbir şey okumaz.",
+        "about": "Yalnızca bildirimler, bir ntfy sunucusu aracılığıyla: ntfy.sh veya kendi sunucunuz. Her kişi ntfy uygulamasında kendine ait bir konuya abone olur ve bunu Bragnan'ım bölümünde verir; asistanları orada hiçbir şey okumaz.",
         "steps": [
           "ntfy sunucusunun adresini verin, https://ntfy.sh veya kendi adresiniz.",
           "Sunucu yayın yapmak için oturum açmanızı istediğinde, insanların konularına yazma izni olan bir hesabın erişim belirtecini verin. ntfy.sh'de, bir belirteç ayrıca bu sunucunun adresindeki limitleri o hesaba taşır.",
-          "Her kişi daha sonra My Bragnan, Sohbetler'de bir konu seçer."
+          "Her kişi daha sonra Bragnan'ım, Sohbetler bölümünde bir konu seçer."
         ],
         "url": "Sunucu adresi",
         "urlHint": "Örneğin https://ntfy.sh.",
@@ -10227,21 +10227,21 @@
       },
       "gotify": {
         "name": "Gotify",
-        "about": "Yalnızca bildirimler, kendi Gotify sunucunuz aracılığıyla. Her kişi kendi Gotify hesabında bir uygulama oluşturur ve belirtecini My Bragnan'da verir; yalnızca onlar mesajlarını görür.",
+        "about": "Yalnızca bildirimler, kendi Gotify sunucunuz aracılığıyla. Her kişi kendi Gotify hesabında bir uygulama oluşturur ve belirtecini Bragnan'ım bölümünde verir; yalnızca onlar mesajlarını görür.",
         "steps": [
           "Gotify sunucunuzun adresini verin.",
-          "Her kişi daha sonra Gotify'de Uygulamalar altında bir uygulama oluşturur ve belirtecini My Bragnan, Sohbetler'de verir."
+          "Her kişi daha sonra Gotify'de Uygulamalar altında bir uygulama oluşturur ve belirtecini Bragnan'ım, Sohbetler bölümünde verir."
         ],
         "url": "Sunucu adresi",
         "urlHint": "Örneğin https://push.example.org."
       },
       "pushover": {
         "name": "Pushover",
-        "about": "Yalnızca bildirimler, sizin bir Pushover uygulamanızdan. Her kişi kullanıcı anahtarını My Bragnan bölümünde verir ve Pushover bunu kontrol eder. Her mesaj, uygulamaya sahip hesabın aylık kotasından düşülür, bu nedenle bildirimler biriktirilir.",
+        "about": "Yalnızca bildirimler, sizin bir Pushover uygulamanızdan. Her kişi kullanıcı anahtarını Bragnan'ım bölümünde verir ve Pushover bunu kontrol eder. Her mesaj, uygulamaya sahip hesabın aylık kotasından düşülür, bu nedenle bildirimler biriktirilir.",
         "open": "Bir uygulama oluşturun",
         "steps": [
           "pushover.net'te Bragnan için bir uygulama oluşturun.",
-          "API belirtecini buraya verin. Her kişi daha sonra kullanıcı anahtarını My Bragnan, Sohbetler'de verir."
+          "API belirtecini buraya verin. Her kişi daha sonra kullanıcı anahtarını Bragnan'ım, Sohbetler bölümünde verir."
         ],
         "token": "API belirteci",
         "tokenHint": "Uygulamanın sayfasında 30 harf ve rakam."
@@ -10250,7 +10250,7 @@
         "name": "İmzalı web kancaları",
         "about": "Yalnızca bildirimler, her kişinin verdiği bir adrese: bir ev otomasyon sunucusu, bir betik, bir iş akışı aracı. Her çağrı, Standard Webhooks'un tanımladığı şekilde, Bragnan'ın bir kez gösterdiği bir sır ile imzalanır.",
         "steps": [
-          "Bunları açın. Her kişi daha sonra adresini My Bragnan, Sohbetler'de verir.",
+          "Bunları açın. Her kişi daha sonra adresini Bragnan'ım, Sohbetler bölümünde verir.",
           "Yalnızca genel HTTPS adresleri çağrılır. Özel ağlara yalnızca kişiler bu sunucunun ağındaki makinelere (örneğin bir ev otomasyon sunucusu) erişebiliyorsa izin verin."
         ],
         "enabled": "İmzalı web kancaları",
@@ -10365,8 +10365,8 @@
         "value_off": "Kapalı: yalnızca her kişinin ayarladığı modeller"
       },
       "topics": {
-        "name": "Kendiliğinden eklenen talepler",
-        "about": "Bragnan, her talebin hangi konuyla ilgili olduğunu, hafif modele kısa bir soru sorarak veya hafif model yoksa ana modele sorarak bulur. Her kişi Benim Bragnan'ımda farklı bir seçim yapabilir; bu, hiçbir şey seçmeyenler içindir.",
+        "name": "Kendiliğinden eklenen istekler",
+        "about": "Bragnan, her isteğin hangi konuyla ilgili olduğunu, hafif modele kısa bir soru sorarak veya hafif model yoksa ana modele sorarak bulur. Her kişi Benim Bragnan'ımda farklı bir seçim yapabilir; bu, hiçbir şey seçmeyenler içindir.",
         "value_auto": "Otomatik: ilgili olduğu konuya gider ve kişi geri alabilir",
         "value_propose": "Öner: ekranda ne varsa onunla kalır ve diğer konu önerilir",
         "value_off": "Kapalı: ekranda ne varsa onunla kalır"
@@ -10392,7 +10392,7 @@
         "value_off": "Kapalı: hiçbir şey öğrenilmez",
         "value_propose": "Önerin",
         "value_apply": "Otomatik: hemen kullanılır, ancak dış içerikten gelenler ve kişinin yazdığı bir becerideki değişiklikler onu bekler.",
-        "value_all": "Her şeyi uygula: hiçbir şey sorulmaz. Kapana kısılmış bir sayfa veya e-posta, Bragnan'a sonraki talepleri yönlendiren bir alışkanlık öğretebilir."
+        "value_all": "Her şeyi uygula: hiçbir şey sorulmaz. Kapana kısılmış bir sayfa veya e-posta, Bragnan'a sonraki istekleri yönlendiren bir alışkanlık öğretebilir."
       },
       "request_limits": {
         "name": "Bir isteğin ne kadar ileri gittiği",
@@ -10755,7 +10755,7 @@
       },
       "write": {
         "name": "Ekleyin ve değiştirin",
-        "help": "Dosyalarını, görevlerini, etkinliklerini, anılarını, şifrelerini, becerilerini ve alanlarını ekleme, değiştirme ve silme. Olmadan sadece okurlar."
+        "help": "Dosyalarını, görevlerini, etkinliklerini, anılarını, parolalarını, becerilerini ve alanlarını ekleme, değiştirme ve silme. Olmadan sadece okurlar."
       },
       "automations": {
         "name": "Otomasyonlar",
@@ -10787,7 +10787,7 @@
       },
       "connect": {
         "name": "Hesapları bağlayın",
-        "help": "E-postalarını, takvimlerini, sürücülerini, sohbetlerini, GitHub'larını, API'lerini ve MCP sunucularını bağlayın."
+        "help": "E-postalarını, takvimlerini, çevrimiçi depolamalarını, sohbetlerini, GitHub'larını, API'lerini ve MCP sunucularını bağlayın."
       },
       "own_models": {
         "name": "Kendi modelleri",
@@ -10844,7 +10844,7 @@
   },
   "autonomy": {
     "title": "Bragnan'ın kendi başına ne kadar yaptığı",
-    "intro": "Dikkatli modunda Bragnan her hassas eylemden önce sorar. Serbest modunda hareket eder ve yalnızca aşağıdaki listede olanlar için sorar. Bir değişiklik anında uygulanır, çalışan taleplere de.",
+    "intro": "Dikkatli modunda Bragnan her hassas eylemden önce sorar. Serbest modunda hareket eder ve yalnızca aşağıdaki listede olanlar için sorar. Bir değişiklik anında uygulanır, çalışan isteklere de.",
     "mode": "Mod",
     "now": "Şimdi: {mode}",
     "custom": "kendi ayarlarınız",
@@ -10900,8 +10900,8 @@
       },
       "reveal": {
         "label": "Kasanın bir sırrını kullanma",
-        "help": "Bir şifre, bir API anahtarı veya birinin kasasında sakladığı bir kart. Model değerini asla görmez.",
-        "risk": "Bu olmadan, Bragnan insanların şifreleri ve anahtarlarıyla oturum açar ve kimseye önceden sorulmaz."
+        "help": "Bir parola, bir API anahtarı veya birinin kasasında sakladığı bir kart. Model değerini asla görmez.",
+        "risk": "Bu olmadan, Bragnan insanların parolaları ve anahtarlarıyla oturum açar ve kimseye önceden sorulmaz."
       },
       "erase": {
         "label": "Kalıcı olarak silme",
@@ -11053,13 +11053,13 @@
     },
     "about": {
       "with_memory": "Bragnan sizin hakkınızda bildikleriyle yanıt verir ve bu konuşmadan hiçbir şey hatırlamaz.",
-      "blank": "Model sizin hakkınızda hiçbir şey almaz: adınız, hafızanız, dosyalarınız, takviminiz yok. Bragnan bu konuşmadan hiçbir şey hatırlamaz."
+      "blank": "Model sizin hakkınızda hiçbir şey almaz: adınız, belleğiniz, dosyalarınız, takviminiz yok. Bragnan bu konuşmadan hiçbir şey hatırlamaz."
     },
     "goes": "Sohbet, son mesajından {time} sonra silinir.",
     "limits": "Modelin sağlayıcısı mesajlarınızı hâlâ alır. Bragnan'ın sizin sözünüzle yaptığı veya gönderdiği şeyler kalır, eklediğiniz dosyalar da öyle.",
     "chip": {
       "with_memory": "Özel",
-      "blank": "Özel, hafızasız"
+      "blank": "Özel, belleksiz"
     },
     "leave": "Bu özel sohbetten ayrılın",
     "deleteNow": "Şimdi silin",
@@ -11106,7 +11106,7 @@
     },
     "bubbles": "Bir konu ne kadar çok istek içeriyorsa baloncuğu o kadar büyük olur. Renk, son isteğin hangi aşamada olduğunu gösterir.",
     "shown": "{shown} / {total, plural, one {# konu} other {# konu}}",
-    "more": "Daha fazla konu gösterin",
+    "more": "Daha fazla konu göster",
     "empty": "Henüz bir şey yok. Bragnan'a sorduklarınız burada, her konu için bir satır halinde listelenir.",
     "noMatch": "Uyan konu yok. Daha az kelime deneyin veya başka bir durum seçin.",
     "failed": "İstekler okunamadı. Biraz sonra tekrar deneyin.",
@@ -11114,11 +11114,11 @@
     "searchAbout": "Sorduğunuzda, yanıtta veya konu adında her kelimeyi içeren istekleri bulur.",
     "found": "Bulunan istekler",
     "noneFound": "Uygun istek yok.",
-    "moreFound": "Daha fazla istek gösterin",
+    "moreFound": "Daha fazla istek göster",
     "findLabel": "Ne hatırlıyorsunuz?",
     "findAbout": "İsteği kendi kelimelerinizle tanımlayın: Bragnan isteklerinizi tarar ve her birinin neden uyduğunu söyler. Diğer istekler gibi modelinizi kullanır.",
     "findExample": "Geçen bahar trenleri deniz kenarıyla karşılaştırdığım zaman",
-    "findAsk": "Bulun",
+    "findAsk": "Bul",
     "findOff": "Henüz bir model bağlı değil. Kelimelerle arama onsuz çalışır.",
     "finding": "Bragnan isteklerinizi tarıyor…",
     "stopping": "Durduruluyor…",
@@ -11150,7 +11150,7 @@
     "reload": "Yeniden Yükle"
   },
   "helpers": {
-    "title": "Çalışan Yardımcılar",
+    "title": "Yardımcılar iş başında",
     "all": "Tüm yardımcılar",
     "named": "Yardımcı {number} · {goal}",
     "nameless": "Yardımcı {number}",
@@ -11502,7 +11502,7 @@
     "hostHint": "Portu ve giriş bilgileriyle birlikte tam bir adres yapıştırabilirsiniz.",
     "port": "Port",
     "username": "Kullanıcı adı (isteğe bağlı)",
-    "password": "Şifre (isteğe bağlı)",
+    "password": "Parola (isteğe bağlı)",
     "file": "WireGuard dosyası",
     "fileHint": "Metnini yapıştırın veya dosyayı seçin. Şifreli olarak saklanır ve burada kimse tekrar okuyamaz.",
     "fileChoose": "Dosyayı seç",
@@ -11574,7 +11574,7 @@
       "ok": "Son kontrolde siteler onun adresini görüyordu.",
       "same_address": "Siteler hâlâ sunucunun adresini görüyor, bu yüzden kullanılmıyor. Evdeki cihazın veya proxy'nin trafiği gerçekten geçirdiğini kontrol edin.",
       "unreachable": "Yanıt yok. Açık olduğunu ve adresini kontrol edin.",
-      "login": "Kullanıcı adını, şifreyi veya anahtarı reddediyor.",
+      "login": "Kullanıcı adını, parolayı veya anahtarı reddediyor.",
       "site": "Yanıt veriyor ancak hiçbir siteye ulaşamıyor.",
       "address": "Adresi genel internette değil.",
       "protocol": "Bir proxy gibi yanıt vermiyor. Diğer türü deneyin.",
@@ -11603,7 +11603,7 @@
       "about": "Bir hata bildirin veya bir fikir önerin. Hangi sürümü çalıştırdığınızı ve hemen önce ne yaptığınızı belirtin.",
       "open": "GitHub'ı aç"
     },
-    "careful": "İkisi de herkese açıktır: oraya asla şifre, anahtar veya özel bir konuşma koymayın. Bir güvenlik sorunu mu buldunuz? <private>Özel olarak bildirin</private>.",
+    "careful": "İkisi de herkese açıktır: oraya asla parola, anahtar veya özel bir konuşma koymayın. Bir güvenlik sorunu mu buldunuz? <private>Özel olarak bildirin</private>.",
     "sponsor": {
       "title": "Bragnan'ı destekle",
       "intro": "Bragnan ücretsiz ve açık kaynaklıdır. İşinize yarıyorsa, GitHub Sponsors üzerinden onu geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapabilirsiniz.",

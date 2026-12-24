@@ -372,7 +372,7 @@ async fn submissions_are_checked_reviewed_and_read_by_other_instances() {
     assert_eq!(out["status"], "rejected");
     assert_eq!(
         notifications(&reg.db, "bob@example.test", "registry.decision").await,
-        ["Météo 1.0.0 n'a pas été publiée"]
+        ["Météo 1.0.0 n’a pas été publiée"]
     );
     let (s, _) = json_call(&reg.app, review(true, None)).await;
     assert_eq!(s, StatusCode::CONFLICT, "decided once");

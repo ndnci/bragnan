@@ -9,7 +9,7 @@
     "retry": "Erneut versuchen",
     "cancel": "Abbrechen",
     "confirm": "Bestätigen",
-    "confirmTitle": "Sind Sie sicher?",
+    "confirmTitle": "Bist du sicher?",
     "delete": "Löschen",
     "close": "Schließen",
     "copy": "Kopieren",
@@ -106,7 +106,7 @@
         "description": "Eure gemeinsame Aufgabenliste"
       },
       "automations": {
-        "label": "Automationen",
+        "label": "Automatisierungen",
         "description": "Wiederkehrende und ereignisgesteuerte Arbeit"
       },
       "stats": {
@@ -162,7 +162,7 @@
     "browserVoice": {
       "title": "Bevor du diktierst",
       "kept": "Du siehst das nur einmal. Die Auswahl findest du unter Mein Bragnan, Sprache.",
-      "goOn": "Verstanden, zuhören",
+      "goOn": "Verstanden, hör zu",
       "server": "Stimme dieses Servers verwenden",
       "other": "Andere Optionen"
     },
@@ -323,7 +323,7 @@
       "outgoing": "Ausgehende E-Mails",
       "server": "Server",
       "calendars": "Kalender",
-      "drives": "Cloud-Speicher",
+      "drives": "Online-Speicher",
       "members": "Mitglieder",
       "roles": "Rollen",
       "autonomy": "Autonomie",
@@ -435,8 +435,8 @@
         "affected": "Wer ihn jetzt nutzt",
         "by_default": "{count, plural, one {# Person nutzt ihn, weil sie keinen eigenen Anbieter hat} other {# Personen nutzen ihn, weil sie keinen eigenen Anbieter haben}}",
         "people": "{count, plural, one {# Person hat ihn in ihren Modellen gewählt} other {# Personen haben ihn in ihren Modellen gewählt}}",
-        "workspaces": "{count, plural, one {# Bereich nutzt ihn} other {# Bereiche nutzen ihn}}",
-        "voice": "{count, plural, one {# Person nutzt ihn für die Sprache} other {# Personen nutzen ihn für die Sprache}}",
+        "workspaces": "{count, plural, one {# Arbeitsbereich nutzt ihn} other {# Arbeitsbereiche nutzen ihn}}",
+        "voice": "{count, plural, one {# Person nutzt ihn für Sprachausgabe} other {# Personen nutzen ihn für Sprachausgabe}}",
         "nobody": "Niemand sonst nutzt ihn.",
         "fallback": "Bragnan nimmt das nächste Modell, das sie gewählt haben, oder einen anderen geteilten Anbieter. Gibt es keinen, brauchen sie einen eigenen. Ihre Auswahl gilt wieder, wenn du ihn erneut teilst.",
         "unshare": "Nicht mehr teilen",
@@ -590,7 +590,7 @@
         "example": "z.B. E-Mail, löschen, Kalender",
         "subject": "Thema",
         "risk": "Risiko",
-        "now": "Was passiert jetzt?",
+        "now": "Was jetzt passiert",
         "any": "Alle",
         "allow": "Läuft automatisch",
         "ask": "Fragt zuerst",
@@ -691,7 +691,7 @@
       "label": "{scope} · {period}",
       "scope": {
         "instance": "Gesamte Instanz",
-        "workspace": "Bereich",
+        "workspace": "Arbeitsbereich",
         "user": "Du",
         "agent": "Bragnan"
       },
@@ -940,7 +940,7 @@
       "gvisor": "Isoliert mit gVisor",
       "container": "Ohne gVisor",
       "unreachable": "Antwortet nicht",
-      "initial": "Dies sind die Anfangseinstellungen des Servers, bis Sie hier eine ändern.",
+      "initial": "Dies sind die Anfangseinstellungen des Servers, bis du hier eine änderst.",
       "limits": {
         "title": "Grenzen",
         "intro": "Dieser Server hat {memory} Arbeitsspeicher und {processors}. Ein leeres Feld folgt dem Server und ändert sich mit ihm. Eine Änderung gilt für das, was als Nächstes startet: Nichts, was geöffnet ist, wird gestoppt.",
@@ -971,7 +971,7 @@
         "missing": "Die Sandbox hat kein Build-Image (BRAGNAN_SANDBOX_BUILD_IMAGE auf dem Server).",
         "downloading": "Das Build-Image wird heruntergeladen (etwa {$buildImageGb} GB) …",
         "ready": "Das Build-Image ist auf dem Server.",
-        "failed": "Das Build-Image konnte nicht heruntergeladen werden: {error}. Schalten Sie die Option aus und wieder ein, um es erneut zu versuchen."
+        "failed": "Das Build-Image konnte nicht heruntergeladen werden: {error}. Schalte die Option aus und wieder ein, um es erneut zu versuchen."
       },
       "workshop": {
         "label": "Werkstatt",
@@ -1285,7 +1285,7 @@
     "tour": {
       "sphere": {
         "title": "Das ist Bragnan",
-        "body": "Farbe und Bewegung zeigen, was er gerade tut. Klicke darauf, um das Menü zu öffnen, oder ziehe, um sie zu drehen."
+        "body": "Farbe und Bewegung zeigen, was er gerade tut. Klicke darauf, um das Menü zu öffnen, oder ziehe, um ihn zu drehen."
       },
       "menu": {
         "title": "Alles ist drumherum",
@@ -1301,7 +1301,7 @@
       },
       "account": {
         "title": "Mach ihn zu deinem",
-        "body": "Mein Bragnan enthält, was dir gehört: Sprache, Design, Modelle, Stimme und Benachrichtigungen."
+        "body": "Mein Bragnan enthält, was dir gehört: deine Sprache, dein Design, deine Modelle, deine Stimme und deine Benachrichtigungen."
       },
       "voice": {
         "title": "Oder sprich einfach",
@@ -1353,10 +1353,10 @@
       "mismatch": "Das stimmt nicht überein.",
       "count": "Falsche Anzahl.",
       "taken": "Dieser Name wird schon verwendet.",
-      "not_member": "Diese Person ist kein Mitglied des Bereichs.",
+      "not_member": "Diese Person ist kein Mitglied des Arbeitsbereichs.",
       "cycle": "Die Aufgaben würden aufeinander warten.",
       "loop": "Eine Aufgabe kann nicht in sich selbst liegen.",
-      "other_workspace": "Das gehört zu einem anderen Bereich.",
+      "other_workspace": "Das gehört zu einem anderen Arbeitsbereich.",
       "other_server": "Dies befindet sich auf einem anderen Server als dem, den dieser Server verwendet.",
       "unknown": "Nicht gefunden oder nicht mit dir geteilt.",
       "past": "Dieser Zeitpunkt ist schon vorbei.",
@@ -1473,8 +1473,8 @@
       "main_exists": "Du hast schon eine Hauptadresse.",
       "main_first": "Wähle zuerst deine Hauptadresse.",
       "not_yours": "Du kannst nur von deinen eigenen Adressen senden.",
-      "members_cannot_install": "Neue Apps installieren hier nur Administratoren. Nutze stattdessen Anfragen.",
-      "member_app_limit": "Mitglieder haben schon so viele Apps hinzugefügt wie erlaubt. Nutze stattdessen Anfragen.",
+      "members_cannot_install": "Neue Apps installieren hier nur Administratoren. Nutze stattdessen die Anfrage.",
+      "member_app_limit": "Mitglieder haben schon so viele Apps hinzugefügt wie erlaubt. Nutze stattdessen die Anfrage.",
       "incompatible": "Diese Bragnan-Version kann diese App nicht ausführen.",
       "already_requested": "Du hast diese App schon angefragt.",
       "up_to_date": "Diese App ist schon auf dem neuesten Stand.",
@@ -1493,14 +1493,14 @@
       "catalog_refused": "Der Katalog hat es abgelehnt.",
       "catalog_off": "Auf dieser Instanz ist kein Katalog eingerichtet.",
       "ip_address": "Eine IP-Adresse kann hier keine Domain sein.",
-      "wildcard": "Fügen Sie jeden Namen einzeln hinzu: kein Platzhalter.",
-      "not_public": "Geben Sie eine vollständige Domain an, etwa meinedomain.de.",
+      "wildcard": "Füge jeden Namen einzeln hinzu: kein Platzhalter.",
+      "not_public": "Gib eine vollständige Domain an, etwa meinedomain.de.",
       "is_main": "Das ist die Hauptdomain.",
-      "not_verified": "Verifizieren Sie zuerst die Domain.",
-      "use_domains": "Wählen Sie die Hauptdomain unter Domains.",
+      "not_verified": "Verifiziere zuerst die Domain.",
+      "use_domains": "Wähle die Hauptdomain unter Domains.",
       "mail_domain_set": "Die Adressen der Personen liegen bereits auf einer anderen Domain.",
-      "in_cloud": "Ihr Hosting-Konto verwaltet die Domains.",
-      "not_automatic": "Bragnan kann das hier nicht selbst tun: Folgen Sie den angezeigten Schritten.",
+      "in_cloud": "Dein Hosting-Konto verwaltet die Domains.",
+      "not_automatic": "Bragnan kann das hier nicht selbst tun: Folge den angezeigten Schritten.",
       "model_choice_off": "Die Modellwahl ist hier ausgeschaltet.",
       "model_not_allowed": "Dieses Modell kann hier nicht gewählt werden.",
       "model_unavailable": "Der Anbieter dieses Modells kann nicht mehr verwendet werden.",
@@ -1674,7 +1674,7 @@
     "budgetExceeded": "Ausgabenlimit erreicht: {scope}, {period}.",
     "budgetScope": {
       "instance": "Instanz",
-      "workspace": "Bereich",
+      "workspace": "Arbeitsbereich",
       "user": "du",
       "agent": "Bragnan"
     },
@@ -1744,7 +1744,7 @@
     },
     "live": {
       "open": "Browser ansehen",
-      "pictures": "{count, plural, one {Sehen Sie das Bild des Browsers} other {Sehen Sie die # Bilder des Browsers}}"
+      "pictures": "{count, plural, one {Sieh das Bild des Browsers} other {Sieh die # Bilder des Browsers}}"
     },
     "stopping": "Ich stoppe…",
     "codeOmitted": "(Code auf dem Bildschirm)",
@@ -1830,7 +1830,7 @@
       "change": "Ändere das Budget oder die Zeit",
       "conclude": "Gib mir, was du hast",
       "hint": "Mehr geben: noch einmal so viel, wie die Instanz einer Anfrage erlaubt. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
-      "hintCost": "Sie wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Administration, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Er schreibt seine Schlussfolgerung aus dem, was er gefunden hat, ohne etwas Neues zu beginnen.",
+      "hintCost": "Es wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Verwaltung, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
       "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen."
     },
     "reports": {
@@ -1931,7 +1931,7 @@
     },
     "held": {
       "label": "Setzt „{title}“ fort",
-      "about": "Deine nächste Nachricht setzt dieses Thema fort, egal was sie sagt.",
+      "about": "Deine nächste Nachricht setzt dieses Thema fort, es sei denn, sie handelt eindeutig von etwas anderem.",
       "leave": "Lass Bragnan das Thema deiner nächsten Nachricht wählen"
     },
     "keep": {
@@ -2174,7 +2174,7 @@
     },
     "private": {
       "label": "Vorerst nichts merken",
-      "on": "Für Ihr gesamtes Konto: Es wird nichts gespeichert, und das, was in der Zwischenzeit geschrieben wird, wird nach einem Tag gelöscht. Was Bragnan bereits über Sie weiß, wird weiterhin verwendet.",
+      "on": "Für dein gesamtes Konto: Es wird nichts gespeichert, und das, was in der Zwischenzeit geschrieben wird, wird nach einem Tag gelöscht. Was Bragnan bereits über dich weiß, wird weiterhin verwendet.",
       "off": "Bragnan lernt aus deinen Unterhaltungen. Schalte dies ein, um das für alle zu pausieren. Für nur eine Unterhaltung sende es privat: das Menü neben dem Senden-Button."
     },
     "memories": {
@@ -2229,7 +2229,7 @@
       "title": "Woher das stammt",
       "status": "Status",
       "author": "Herkunft",
-      "observed": "Gelernt am",
+      "observed": "Gelernt",
       "lastUsed": "Zuletzt verwendet",
       "about": "Betrifft",
       "fromMessage": "Aus deiner Nachricht",
@@ -2238,7 +2238,7 @@
     },
     "add": {
       "title": "Erinnerung hinzufügen",
-      "intro": "Etwas, das Bragnan immer berücksichtigen soll. Was du selbst hinzufügst, gilt als bestätigt.",
+      "intro": "Etwas, das Bragnan immer im Gedächtnis behalten soll. Was du selbst hinzufügst, gilt als bestätigt.",
       "content": "Erinnerung",
       "placeholder": "Morgens bevorzuge ich kurze Antworten.",
       "submit": "Merken",
@@ -2250,12 +2250,12 @@
       "superseded": "Aktualisiert; die vorherige Version bleibt im Verlauf.",
       "conflict": "Gespeichert; es widerspricht etwas anderem, siehe „Zu prüfen“.",
       "forgotten": "Du hattest gebeten, das zu vergessen, daher wurde es nicht erneut gelernt.",
-      "private": "Bragnan ist so eingestellt, dass es sich vorerst an nichts erinnert, im Speicher."
+      "private": "Bragnan ist so eingestellt, dass es sich vorerst an nichts erinnert, im Gedächtnis."
     },
     "export": "Exportieren",
     "import": "Importieren",
     "imported": "{count, plural, one {# Erinnerung importiert} other {# Erinnerungen importiert}}",
-    "importInvalid": "Diese Datei ist kein Bragnan-Gedächtnisexport.",
+    "importInvalid": "Diese Datei ist kein Bragnan-Export des Gedächtnisses.",
     "forgetAll": {
       "title": "Alles vergessen",
       "intro": "Löscht alle deine Erinnerungen, Themen, Dokumente und Personenkarten. Deine Gespräche bleiben. Das lässt sich nicht rückgängig machen.",
@@ -2379,7 +2379,7 @@
       "place": "Orte",
       "event": "Ereignisse",
       "document": "Dokumente",
-      "context": "Gespräche",
+      "context": "Unterhaltungen",
       "thing": "Sonstiges"
     },
     "people": {
@@ -2647,7 +2647,7 @@
       "removeDependency": "Nicht mehr auf „{title}“ warten",
       "blocking": "Hält auf: {titles}",
       "addDependency": "Auf eine andere Aufgabe warten…",
-      "noCandidates": "Keine andere offene Aufgabe in diesem Bereich.",
+      "noCandidates": "Keine andere offene Aufgabe in diesem Arbeitsbereich.",
       "links": "Links",
       "noLinks": "Keine Links.",
       "removeLink": "Link {title} entfernen",
@@ -2765,11 +2765,11 @@
         "test": "Test"
       },
       "automation": {
-        "notice": "Automation",
-        "failed": "Automation fehlgeschlagen",
-        "budget": "Automationsbudget erreicht",
+        "notice": "Automatisierung",
+        "failed": "Automatisierung fehlgeschlagen",
+        "budget": "Automatisierungsbudget erreicht",
         "approval": "Programm zur Freigabe",
-        "wake_limit": "Automation: Weck-Limit erreicht",
+        "wake_limit": "Automatisierung: Weck-Limit erreicht",
         "result": "Ergebnis der Automatisierung",
         "paused": "Automatisierung pausiert"
       },
@@ -2892,14 +2892,14 @@
     "test": "Test senden",
     "browser": {
       "title": "Dieser Browser",
-      "intro": "Erhalten Sie Benachrichtigungen auf diesem Gerät, auch wenn Bragnan geschlossen ist.",
+      "intro": "Erhalte Benachrichtigungen auf diesem Gerät, auch wenn Bragnan geschlossen ist.",
       "on": "Benachrichtigungen sind für diesen Browser aktiviert.",
       "off": "Benachrichtigungen sind für diesen Browser deaktiviert.",
       "turnOn": "Aktivieren",
       "turnOff": "Deaktivieren",
       "enabled": "Dieser Browser erhält Benachrichtigungen.",
       "denied": "Der Browser hat Benachrichtigungen nicht erlaubt.",
-      "blocked": "Benachrichtigungen sind für diese Website blockiert. Erlauben Sie sie in den Website-Einstellungen des Browsers und kommen Sie dann zurück.",
+      "blocked": "Benachrichtigungen sind für diese Website blockiert. Erlaube sie in den Website-Einstellungen des Browsers und komme dann zurück.",
       "unsupported": "Dieser Browser kann keine Benachrichtigungen empfangen.",
       "insecure": "Benachrichtigungen benötigen eine sichere Verbindung (HTTPS)."
     },
@@ -2920,7 +2920,7 @@
       "pushShort": "Push",
       "emailShort": "E-Mail",
       "chat": "Chat-Apps",
-      "chatHint": "Die Chats, die du in My Bragnan, Chats verknüpft hast.",
+      "chatHint": "Die Chats, die du in Mein Bragnan, Chats verknüpft hast.",
       "chatShort": "Chat",
       "channelOff": "{channel} ist aus: Schalte es zuerst oben ein.",
       "emailUnavailableAdmin": "Dieser Server hat noch kein Konto, über das er E-Mails senden kann.",
@@ -2928,7 +2928,7 @@
     },
     "quiet": {
       "title": "Ruhezeiten",
-      "intro": "In diesen Stunden stört Sie nichts, in Ihrer Zeitzone. Benachrichtigungen warten bis zum Ende.",
+      "intro": "In diesen Stunden stört dich nichts, in deiner Zeitzone. Benachrichtigungen warten bis zum Ende.",
       "enable": "Ruhezeiten verwenden",
       "from": "Von",
       "to": "Bis",
@@ -2977,7 +2977,7 @@
     }
   },
   "automations": {
-    "title": "Ihre Automationen",
+    "title": "Deine Automationen",
     "intro": "Bragnan richtet sie ein, wenn du etwas Wiederkehrendes oder zu Beobachtendes verlangst. Hier verfolgst du sie: pausieren, jetzt ausführen, ändern, wann sie laufen, ihr Programm und jeden Lauf lesen.",
     "new": "Neue Automation",
     "empty": "Noch keine Automation. Drücke Neue Automation und sag, was Bragnan beobachten oder wiederholen soll.",
@@ -2998,7 +2998,7 @@
     "create": "Anlegen",
     "moreOptions": "Weitere Optionen",
     "anyPriority": "Jede Priorität",
-    "manualIntro": "Läuft nur, wenn Sie auf Jetzt ausführen klicken.",
+    "manualIntro": "Läuft nur, wenn du auf Jetzt ausführen klickst.",
     "triggers": {
       "schedule": "Wiederholen",
       "once": "Einmal",
@@ -3089,7 +3089,7 @@
       "event": "Ereignis",
       "eventPriority": "Nur für Priorität",
       "prompt": "Anfrage an Bragnan",
-      "promptHelp": "Läuft wie eine Nachricht von Ihnen, mit Ihren Berechtigungen; heikle Aktionen fragen weiterhin vorher.",
+      "promptHelp": "Läuft wie eine Nachricht von dir, mit deinen Berechtigungen; heikle Aktionen fragen weiterhin vorher.",
       "title": "Titel",
       "titleHelp": "'{date}' wird zum Datum der Ausführung.",
       "notes": "Notizen",
@@ -3112,7 +3112,7 @@
       "taskTitle": "Erste Aufgabe: „{title}“"
     },
     "webhook": {
-      "intro": "Ein externes System startet diese Automation mit einer signierten HTTP-Anfrage. Legen Sie das Geheimnis nach dem Speichern an.",
+      "intro": "Ein externes System startet diese Automation mit einer signierten HTTP-Anfrage. Lege das Geheimnis nach dem Speichern an.",
       "title": "Webhook-Geheimnis",
       "noSecret": "Noch kein Geheimnis: Zustellungen werden abgelehnt.",
       "hasSecret": "Ein Geheimnis ist gesetzt. Es wird nie wieder angezeigt.",
@@ -3122,7 +3122,7 @@
       "shownOnce": "Jetzt kopieren: Es wird nicht erneut angezeigt",
       "url": "URL",
       "secret": "Geheimnis",
-      "howTo": "Senden Sie den Inhalt per POST mit X-Bragnan-Timestamp (Unix-Sekunden) und X-Bragnan-Signature: v1='<hexadezimaler HMAC-SHA256 von „timestamp.inhalt“ mit dem Geheimnis>'.",
+      "howTo": "Sende den Inhalt per POST mit X-Bragnan-Timestamp (Unix-Sekunden) und X-Bragnan-Signature: v1='<hexadezimaler HMAC-SHA256 von „timestamp.inhalt“ mit dem Geheimnis>'.",
       "copy": "{what} kopieren",
       "copyShort": "Kopieren",
       "copied": "Kopiert"
@@ -3130,7 +3130,7 @@
     "signIns": {
       "title": "Anmeldungen, die sie verwenden darf",
       "intro": "Gespeicherte Zugangsdaten, die diese Automatisierung auf ihrer eigenen Website eintragen darf, ohne dich jedes Mal zu fragen. Nur du kannst sie hier erteilen; alles andere folgt weiter deinen Berechtigungen.",
-      "empty": "Keine: Sie fragt dich, bevor sie sich irgendwo anmeldet.",
+      "empty": "Keine: sie fragt dich, bevor sie sich irgendwo anmeldet.",
       "item": "{name} auf {site}",
       "remove": "Entfernen",
       "removeNamed": "{name} auf {site} entfernen",
@@ -3158,7 +3158,7 @@
         "once": "Einmal",
         "event": "Ereignis",
         "webhook": "Webhook",
-        "manual": "Sie",
+        "manual": "Du",
         "retry": "Wiederholung"
       },
       "statuses": {
@@ -3214,7 +3214,7 @@
     "byHand": "Geplante Anfrage",
     "byHandInfo": "Schreib selbst eine Anfrage, die Bragnan nach Zeitplan erhält. Um etwas zu beobachten, lässt Neue Automation Bragnan stattdessen ein Programm schreiben.",
     "approval": "Zu bestätigen",
-    "approvalInfo": "Bragnan hat ein Programm für diese Automation geschrieben. Nichts läuft, bevor du es gelesen und freigegeben hast.",
+    "approvalInfo": "Bragnan hat ein Programm für diese Automatisierung geschrieben. Nichts läuft, bevor du es gelesen und freigegeben hast.",
     "on": "An",
     "schedule": {
       "change": "Ändern",
@@ -3258,11 +3258,11 @@
       "version": "Programm, Version {version}",
       "runs": "Läuft",
       "runsInfo": "Das ist die laufende Version. Eine neue ersetzt sie erst, wenn du sie freigibst.",
-      "nothingApproved": "Kein Programm ist freigegeben: Diese Automation läuft nicht."
+      "nothingApproved": "Kein Programm ist freigegeben: Diese Automatisierung läuft nicht."
     },
     "templates": {
       "title": "Neue Automation",
-      "hint": "Wähle eine Idee und ersetze jedes {blank} durch deine Worte. Bragnan schreibt die Automation und bittet dich um Freigabe.",
+      "hint": "Wähle eine Idee und ersetze jedes {blank} durch deine Worte. Bragnan schreibt die Automatisierung und bittet dich um Freigabe.",
       "close": "Ideen schließen",
       "items": {
         "stock": {
@@ -3426,7 +3426,7 @@
       "bragnan": "Bragnans Dateien",
       "none": "Deine Dateien in Google Drive, OneDrive, Dropbox, Nextcloud oder S3 können auch hier erscheinen.",
       "connect": "Speicher verbinden",
-      "manage": "Cloud-Speicher"
+      "manage": "Online-Speicher"
     },
     "versions": {
       "title": "Versionen",
@@ -3447,7 +3447,7 @@
       "title": "Freigabelinks",
       "intro": "Wer einen Link hat, kann die aktuelle Version herunterladen, bis er abläuft, widerrufen wird oder sein Download-Limit erreicht.",
       "expires": "Läuft ab nach",
-      "expiry": "{hours, plural, =1 {1 Stunde} =24 {1 Tag} =168 {7 Tagen} =720 {30 Tagen} other {90 Tagen}}",
+      "expiry": "{hours, plural, =1 {1 Stunde} =24 {1 Tag} =168 {7 Tage} =720 {30 Tage} other {90 Tage}}",
       "maxDownloads": "Download-Limit",
       "unlimited": "Unbegrenzt",
       "create": "Link erstellen",
@@ -3880,7 +3880,7 @@
       "save": "Speichern",
       "expiryPlaceholder": "MM/JJ",
       "cardHelp": "Der Assistent sieht diese Karte nie: Er füllt damit einen Bezahlvorgang aus und bezahlt nur, wenn du zustimmst oder eine Kaufregel es erlaubt. Eine virtuelle Karte mit Ausgabelimit, die viele Banken anbieten, ist die sicherste Wahl.",
-      "codeDropping": "Nimm den Haken zum Entfernen des Einmalcodes weg, um einen neuen einzugeben."
+      "codeDropping": "Entferne den Haken bei „Einmalcode entfernen“, um einen neuen einzugeben."
     },
     "show": "Anzeigen",
     "hide": "Verbergen",
@@ -3991,27 +3991,27 @@
       "clearFile": "Datei entfernen",
       "live": {
         "title": "Aus einem laufenden Passwortmanager importieren",
-        "help": "Liest Ihre Einträge direkt aus Bitwarden oder 1Password, ohne Exportdatei. Bragnan liest nur: Im anderen Manager ändert sich nichts, und Adresse und Token werden nicht gespeichert.",
+        "help": "Liest deine Einträge direkt aus Bitwarden oder 1Password, ohne Exportdatei. Bragnan liest nur: Im anderen Manager ändert sich nichts, und Adresse und Token werden nicht gespeichert.",
         "bitwarden": "Bitwarden (bw serve)",
         "onepassword": "1Password Connect",
-        "bitwardenHelp": "Führen Sie `bw unlock` und dann `bw serve` auf einem Rechner aus, den Bragnan erreicht, und geben Sie dessen Adresse an.",
-        "onepasswordHelp": "Geben Sie die Adresse Ihres 1Password-Connect-Servers und ein Connect-Token mit Lesezugriff auf die zu importierenden Tresore an.",
+        "bitwardenHelp": "Führe `bw unlock` und dann `bw serve` auf einem Rechner aus, den Bragnan erreicht, und gib dessen Adresse an.",
+        "onepasswordHelp": "Gib die Adresse deines 1Password-Connect-Servers und ein Connect-Token mit Lesezugriff auf die zu importierenden Tresore an.",
         "url": "Adresse",
         "token": "Connect-Token",
-        "allowed": "Von Ihrer Administration erlaubte lokale Adressen: {origins}. Andere Quellen müssen eine öffentliche HTTPS-Adresse verwenden.",
-        "publicOnly": "Nur öffentliche HTTPS-Adressen können gelesen werden. Um einen Server in Ihrem Netzwerk zu lesen, kann eine Administratorin oder ein Administrator ihn in der Verwaltung unter „Netzwerk und Vertrauen“ erlauben.",
+        "allowed": "Von deiner Administration erlaubte lokale Adressen: {origins}. Andere Quellen müssen eine öffentliche HTTPS-Adresse verwenden.",
+        "publicOnly": "Nur öffentliche HTTPS-Adressen können gelesen werden. Um einen Server in deinem Netzwerk zu lesen, kann eine Administratorin oder ein Administrator ihn in der Verwaltung unter „Netzwerk und Vertrauen“ erlauben.",
         "read": "Einträge lesen",
         "found": "{count, plural, one {# Eintrag gefunden} other {# Einträge gefunden}}.",
         "previewTable": "Einträge im Passwortmanager",
-        "changed": "Der Passwortmanager hat sich seit dem Lesen geändert. Lesen Sie ihn vor dem Import erneut.",
+        "changed": "Der Passwortmanager hat sich seit dem Lesen geändert. Lies ihn vor dem Import erneut.",
         "errors": {
           "not_allowed": "Diese Adresse liegt in einem nicht erlaubten privaten Netzwerk oder verwendet kein HTTPS.",
           "unreachable": "Der Passwortmanager hat unter dieser Adresse nicht geantwortet.",
           "unauthorized": "Das Token wurde abgelehnt.",
-          "locked": "Der Bitwarden-Tresor ist gesperrt. Führen Sie bw unlock aus und versuchen Sie es erneut.",
+          "locked": "Der Bitwarden-Tresor ist gesperrt. Führe bw unlock aus und versuche es erneut.",
           "too_many": "Es sind zu viele Einträge für einen Import (höchstens {$vaultItems}).",
           "too_large": "Die Antwort war zu groß.",
-          "unreadable": "Die Antwort konnte nicht gelesen werden. Prüfen Sie, ob es die richtige Art von Server ist.",
+          "unreadable": "Die Antwort konnte nicht gelesen werden. Prüfe, ob es die richtige Art von Server ist.",
           "invalid": "Diese Adresse ist ungültig.",
           "token": "Ein Connect-Token ist erforderlich."
         }
@@ -4396,10 +4396,10 @@
       "mobile": "Wähle in der Bragnan-App „Code scannen“ und scanne diesen QR-Code. Prüfe dann, ob die App denselben Instanzschlüssel anzeigt.",
       "extension": "Gib in der Bragnan-Erweiterung diese Adresse und den Code ein und prüfe dann, ob sie denselben Instanzschlüssel anzeigt.",
       "cli": "Führe auf deinem Computer diesen Befehl aus. Er überprüft den Schlüssel dieses Servers, bevor er den Code sendet.",
-      "desktop": "Dein Browser fragt, ob er Bragnan öffnen darf: bestätige, und die App verbindet sich von selbst. Wenn nichts passiert, drücke den Knopf oder gib diesen Code in der App ein."
+      "desktop": "Dein Browser fragt, ob er Bragnan öffnen darf: Stimme zu, und die App verbindet sich von selbst. Wenn nichts passiert, drücke den Knopf oder gib diesen Code in der App ein."
     },
     "qrAlt": "QR-Code, um ein Gerät mit diesem Bragnan zu koppeln",
-    "install": "Das bragnan-Programm ist noch nicht auf diesem Computer? Die Anleitung erklärt, wie man es unter Linux und macOS installiert.",
+    "install": "Das Programm bragnan ist noch nicht auf jenem Computer? Die Anleitung erklärt, wie man es unter Linux und macOS installiert.",
     "server": "Server",
     "code": "Einmalcode",
     "copyCode": "Code kopieren",
@@ -4412,19 +4412,19 @@
     "cancel": "Abbrechen",
     "close": "Schließen",
     "devices": "Angemeldete Geräte",
-    "openApp": "Öffne die Bragnan-App",
+    "openApp": "Bragnan-App öffnen",
     "connect": {
       "title": "Diesen Computer verbinden",
-      "asks": "Die Bragnan-App auf „{name}“ bittet darum, mit deinem Konto verbunden zu werden.",
-      "asksUnnamed": "Die Bragnan-App auf diesem Computer bittet darum, mit deinem Konto verbunden zu werden.",
+      "asks": "Die Bragnan-App auf „{name}“ möchte mit deinem Konto verbunden werden.",
+      "asksUnnamed": "Die Bragnan-App auf diesem Computer möchte mit deinem Konto verbunden werden.",
       "account": "Konto: {email}",
-      "gives": "Es wird dein Bragnan in einem eigenen Fenster öffnen, als du angemeldet, und deine Benachrichtigungen anzeigen. Du kannst es jederzeit unter Mein Bragnan, Geräte trennen.",
+      "gives": "Sie öffnet dein Bragnan in einem eigenen Fenster, mit dir angemeldet, und zeigt deine Benachrichtigungen an. Du kannst sie jederzeit in Mein Bragnan, Geräte, trennen.",
       "careful": "Fahre nur fort, wenn du dies gerade in der App auf diesem Computer angefordert hast. Wenn eine Seite oder eine Nachricht dich hierher geschickt hat, schließe diese Seite.",
       "connect": "Diesen Computer verbinden",
       "done": "Dieser Computer ist verbunden. Du kannst diese Seite schließen und zur App zurückkehren.",
       "invalid": "Diese Adresse ist nicht vollständig. Öffne die Bragnan-App auf deinem Computer, gib die Adresse deines Bragnan ein, und sie öffnet diese Seite von selbst wieder."
     },
-    "desktopHelp": "Die Bragnan-App für Linux, Windows und macOS öffnet dein Bragnan in einem eigenen Fenster, mit Benachrichtigungen und einer Verknüpfung. Installiere sie, gib dann die Adresse deines Bragnan ein: das reicht. Bereits installiert? Ein Code verbindet sie von hier aus."
+    "desktopHelp": "Die Bragnan-App für Linux, Windows und macOS öffnet dein Bragnan in einem eigenen Fenster, mit Benachrichtigungen und einer Tastenkombination. Installiere sie und gib dann darin die Adresse deines Bragnan ein: Das reicht. Bereits installiert? Ein Code verbindet sie von hier aus."
   },
   "people": {
     "forMe": "Einladungen für dich",
@@ -4592,18 +4592,18 @@
   },
   "health": {
     "allGood": "Alles Geprüfte funktioniert.",
-    "attention": "{count, plural, one {# Punkt braucht Ihre Aufmerksamkeit.} other {# Punkte brauchen Ihre Aufmerksamkeit.}}",
-    "introAdmin": "Prüfungen dieser Instanz und Ihres Kontos.",
-    "introUser": "Prüfungen Ihres Kontos. Ihre Administration sieht die Prüfungen der Instanz.",
+    "attention": "{count, plural, one {# Punkt braucht deine Aufmerksamkeit.} other {# Punkte brauchen deine Aufmerksamkeit.}}",
+    "introAdmin": "Prüfungen dieser Instanz und deines Kontos.",
+    "introUser": "Prüfungen deines Kontos. Deine Administration sieht die Prüfungen der Instanz.",
     "checkedAt": "Geprüft um {time} · Version {version}.",
     "refresh": "Erneut prüfen",
     "diagnostics": "Diagnose herunterladen",
     "diagnosticsSaved": "Diagnose heruntergeladen.",
-    "diagnosticsHelp": "Die Diagnose enthält Versionen, Prüfergebnisse und welche Einstellungen gesetzt sind. Geheimnisse, Adressen, Namen und persönliche Daten fehlen darin, sodass Sie sie einem Fehlerbericht beifügen können. Lesen Sie die Datei, bevor Sie sie teilen.",
+    "diagnosticsHelp": "Die Diagnose enthält Versionen, Prüfergebnisse und welche Einstellungen gesetzt sind. Geheimnisse, Adressen, Namen und persönliche Daten fehlen darin, sodass du sie einem Fehlerbericht beifügen kannst. Lies die Datei, bevor du sie teilst.",
     "listLabel": "Prüfungen",
     "status": {
       "critical": "Kritisch",
-      "warning": "Beachten",
+      "warning": "Beachtung nötig",
       "unknown": "Unbekannt",
       "off": "Nicht eingerichtet",
       "ok": "OK"
@@ -4615,37 +4615,37 @@
     },
     "checks": {
       "own_sign_in": {
-        "title": "Ihre Anmeldung",
-        "ok": "Die Anmeldung bei Ihrem Konto braucht mehr als Ihr Passwort.",
-        "warning": "Nur Ihr Passwort schützt Ihr Konto. Fügen Sie die Zwei-Schritt-Anmeldung oder einen Passkey hinzu.",
+        "title": "Deine Anmeldung",
+        "ok": "Die Anmeldung bei deinem Konto braucht mehr als dein Passwort.",
+        "warning": "Nur dein Passwort schützt dein Konto. Füge die Zwei-Schritt-Anmeldung oder einen Passkey hinzu.",
         "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK.",
         "action": "Anmeldesicherheit öffnen"
       },
       "database": {
         "title": "Datenbank",
         "ok": "Die Datenbank antwortet und ihre {migrations} Migrationen sind angewendet.",
-        "pending": "{pending, plural, one {# Datenbankmigration wartet} other {# Datenbankmigrationen warten}}. Führen Sie „bragnan db migrate“ aus und starten Sie Bragnan neu.",
+        "pending": "{pending, plural, one {# Datenbankmigration wartet} other {# Datenbankmigrationen warten}}. Führe „bragnan db migrate“ aus und starte Bragnan neu.",
         "down": "Die Datenbank antwortet nicht oder ihre Migrationen sind nicht lesbar.",
         "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
       },
       "worker": {
         "title": "Hintergrund-Worker",
         "ok": "{workers, plural, one {# Worker läuft} other {# Worker laufen}}.",
-        "silent": "Seit {silent_minutes} Minuten hat sich kein Worker gemeldet. Erinnerungen, Importe und Automatisierungen stehen still. Prüfen Sie, ob der Worker-Dienst läuft.",
-        "never": "Noch nie hat sich ein Worker gemeldet. Starten Sie den Worker-Dienst: Er führt Erinnerungen, Importe und Automatisierungen aus.",
+        "silent": "Seit {silent_minutes} Minuten hat sich kein Worker gemeldet. Erinnerungen, Importe und Automatisierungen stehen still. Prüfe, ob der Worker-Dienst läuft.",
+        "never": "Noch nie hat sich ein Worker gemeldet. Starte den Worker-Dienst: Er führt Erinnerungen, Importe und Automatisierungen aus.",
         "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
       },
       "queue": {
         "title": "Hintergrundaufträge",
         "ok": "Hintergrundaufträge laufen pünktlich.",
-        "warning": "{dead} endgültig fehlgeschlagen, {late} warten seit mehr als fünf Minuten. Wenn Aufträge weiter warten, prüfen Sie den Worker.",
+        "warning": "{dead} endgültig fehlgeschlagen, {late} warten seit mehr als fünf Minuten. Wenn Aufträge weiter warten, prüfe den Worker.",
         "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
       },
       "disk": {
         "title": "Speicherplatz",
         "ok": "{free_bytes} frei von {total_bytes} ({free_percent} %).",
-        "warning": "Nur {free_bytes} frei von {total_bytes} ({free_percent} %). Schaffen Sie bald Platz oder vergrößern Sie die Festplatte.",
-        "critical": "Nur {free_bytes} frei von {total_bytes} ({free_percent} %). Uploads und die Datenbank schlagen fehl, wenn die Festplatte voll ist. Schaffen Sie jetzt Platz.",
+        "warning": "Nur {free_bytes} frei von {total_bytes} ({free_percent} %). Schaffe bald Platz oder vergrößere die Festplatte.",
+        "critical": "Nur {free_bytes} frei von {total_bytes} ({free_percent} %). Uploads und die Datenbank schlagen fehl, wenn die Festplatte voll ist. Schaffe jetzt Platz.",
         "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
       },
       "memory": {
@@ -4658,8 +4658,8 @@
         "title": "HTTPS",
         "ok": "Die öffentliche Adresse verwendet HTTPS.",
         "local": "Diese Instanz ist nur auf diesem Rechner erreichbar, HTTPS ist daher nicht nötig.",
-        "warning": "Die öffentliche Adresse verwendet kein HTTPS: Passwörter und Sitzungen gehen ungeschützt über das Netz. Betreiben Sie Bragnan hinter einem Reverse Proxy mit Zertifikat.",
-        "critical": "Die öffentliche Adresse verwendet im Produktivbetrieb kein HTTPS: Passwörter und Sitzungen gehen ungeschützt über das Netz. Betreiben Sie Bragnan hinter einem Reverse Proxy mit Zertifikat.",
+        "warning": "Die öffentliche Adresse verwendet kein HTTPS: Passwörter und Sitzungen gehen ungeschützt über das Netz. Betreibe Bragnan hinter einem Reverse Proxy mit Zertifikat.",
+        "critical": "Die öffentliche Adresse verwendet im Produktivbetrieb kein HTTPS: Passwörter und Sitzungen gehen ungeschützt über das Netz. Betreibe Bragnan hinter einem Reverse Proxy mit Zertifikat.",
         "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
       },
       "vault_keys": {
@@ -4673,7 +4673,7 @@
       "admins_sign_in": {
         "title": "Anmeldung der Administration",
         "ok": "Alle Administratoren verwenden die Zwei-Schritt-Anmeldung oder einen Passkey.",
-        "warning": "{without, plural, one {# Administrator meldet sich} other {# Administratoren melden sich}} nur mit Passwort an. Bitten Sie sie, die Zwei-Schritt-Anmeldung oder einen Passkey hinzuzufügen.",
+        "warning": "{without, plural, one {# Administrator meldet sich} other {# Administratoren melden sich}} nur mit Passwort an. Bitte sie, die Zwei-Schritt-Anmeldung oder einen Passkey hinzuzufügen.",
         "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
       },
       "models": {
@@ -4692,7 +4692,7 @@
       },
       "backups": {
         "title": "Sicherungen",
-        "unknown": "Sicherungen entstehen außerhalb von Bragnan, deshalb kann es sie nicht sehen. Stellen Sie sicher, dass „make backup“ oder die Sicherungen Ihres Hosts regelmäßig laufen, und testen Sie eine Wiederherstellung.",
+        "unknown": "Sicherungen entstehen außerhalb von Bragnan, deshalb kann es sie nicht sehen. Stelle sicher, dass „make backup“ oder die Sicherungen deines Hosts regelmäßig laufen, und teste eine Wiederherstellung.",
         "ok": "{days, plural, =0 {Die letzte Sicherung ist von heute.} one {Die letzte Sicherung ist von gestern.} other {Die letzte Sicherung ist # Tage alt.}}",
         "old": "Die letzte Sicherung ist {days} Tage alt. Erstelle jetzt eine und plane sie jede Nacht.",
         "never": "Es wurde noch keine Sicherung erstellt. Eine verlorene Festplatte würde alles verlieren.",
@@ -4716,7 +4716,7 @@
       "code_sandbox": {
         "title": "Code-Sandbox",
         "ok": "Code läuft in einer gVisor-Sandbox, ohne Netzwerk.",
-        "container": "Code läuft in Standard-Containern ohne gVisor, weil BRAGNAN_SANDBOX_RUNTIME=runc es so festlegt. Sie teilen den Kernel des Hosts: Installieren Sie gVisor (install.sh install --sandbox) und entfernen Sie diese Zeile.",
+        "container": "Code läuft in Standard-Containern ohne gVisor, weil BRAGNAN_SANDBOX_RUNTIME=runc es so festlegt. Sie teilen den Kernel des Hosts: Installiere gVisor (install.sh install --sandbox) und entferne diese Zeile.",
         "engine": "Der Sandbox-Controller antwortet, seine Container-Engine aber nicht. Bis dahin kann kein Code laufen.",
         "stuck": "Der Sandbox-Controller antwortet, aber es startet nichts darin: Der Assistent kann keinen Code ausführen und keine Seite in seinem Browser öffnen. Das Protokoll des Sandbox-Dienstes sagt, warum.",
         "refused": "Die Container-Engine weigert sich, etwas in der Sandbox zu starten, daher hat Bragnan sie ausgeschaltet, um den Server zu schonen: Der Assistent kann keinen Code ausführen und keine Seite in seinem Browser öffnen. Der übliche Grund ist ein zu altes oder beschädigtes gVisor. Installiere ein aktuelles (install.sh update erledigt das und beweist, dass es funktioniert), und versuche es dann hier erneut.",
@@ -4758,7 +4758,7 @@
         "off": "Auf diesem Server läuft kein Modell; die Benutzer verwenden Modellanbieter.",
         "unreachable": "Der Dienst, der die Modelle ausführt, antwortet nicht. Anfragen werden an den nächsten Anbieter weitergeleitet, bis er wieder antwortet.",
         "failed": "Einige Modelle wurden nicht installiert ({failed}). Der Grund dafür ist in der Verwaltung <arrow></arrow> Lokale Modelle.",
-        "unfit": "Dieser Server ist für einige installierte Modelle zu klein ({unfit}). Wählen Sie kleinere aus.",
+        "unfit": "Dieser Server ist für einige installierte Modelle zu klein ({unfit}). Wähle kleinere aus.",
         "action": "Lokale Modelle öffnen",
         "actionOff": "Anzeigen, was hier laufen kann"
       },
@@ -4842,7 +4842,7 @@
     "runsFailed": "{count, plural, =0 {keine fehlgeschlagen} one {# fehlgeschlagen} other {# fehlgeschlagen}}",
     "storageHelp": "Dateien, ohne Papierkorb",
     "dailyTitle": "Tag für Tag",
-    "dailyIntro": "UTC-Tage. Zeigen Sie auf einen Balken für seinen Wert.",
+    "dailyIntro": "UTC-Tage. Fahre mit der Maus über einen Balken, um seinen Wert zu sehen.",
     "metric": "Messgröße",
     "asTable": "Tabelle",
     "day": "Tag",
@@ -4888,9 +4888,9 @@
     "current": "Diese Instanz läuft mit Bragnan {version}.",
     "checkNow": "Jetzt prüfen",
     "off": "Die Update-Prüfung ist auf diesem Server nicht eingerichtet.",
-    "offHow": "Veröffentlichte Images prüfen die signierte Versionsliste des Projekts von selbst. Dieses wurde ohne sie gebaut, oder BRAGNAN_UPDATE_MANIFEST_URL ist off. Um einer Liste zu folgen, setze BRAGNAN_UPDATE_MANIFEST_URL und BRAGNAN_UPDATE_PUBLIC_KEY.",
+    "offHow": "Veröffentlichte Images prüfen die signierte Versionsliste des Projekts von selbst. Dieses wurde ohne sie gebaut, oder BRAGNAN_UPDATE_MANIFEST_URL ist ausgeschaltet. Um einer Liste zu folgen, setze BRAGNAN_UPDATE_MANIFEST_URL und BRAGNAN_UPDATE_PUBLIC_KEY.",
     "available": "Bragnan {version} ist verfügbar.",
-    "upToDate": "Sie sind auf dem neuesten Stand.",
+    "upToDate": "Du bist auf dem neuesten Stand.",
     "never": "Noch nicht geprüft.",
     "channel": "Kanal: {channel}",
     "checkedAt": "zuletzt geprüft {time}",
@@ -4917,15 +4917,15 @@
     "whatsNew": "Neu in {version}",
     "fullNotes": "Vollständige Hinweise",
     "noNotes": "Keine Hinweise zu dieser Version.",
-    "breaking": "Diese Version enthält Änderungen, die Sie vor dem Update prüfen sollten. Lesen Sie zuerst die vollständigen Hinweise.",
-    "howTitle": "So aktualisieren Sie",
+    "breaking": "Diese Version enthält Änderungen, die du vor dem Update prüfen solltest. Lies zuerst die vollständigen Hinweise.",
+    "howTitle": "So aktualisierst du",
     "howIntro": "Diese Installation hat weder Manager noch Plattformverbindung: Das Update erfolgt auf dem Server.",
     "stepBackup": "Erstelle eine Sicherung und behalte sie, bis die neue Version gut läuft.",
-    "stepVersion": "Setzen Sie in Ihrer .env die neue Version ({version}):",
+    "stepVersion": "Setze in deiner .env die neue Version ({version}):",
     "stepPull": "Images laden und neu starten:",
-    "stepCheck": "Öffnen Sie Zustand und prüfen Sie, dass alles OK ist.",
-    "rollbackSafe": "Zurückgehen ist sicher: Setzen Sie wieder BRAGNAN_VERSION={version} und starten Sie neu.",
-    "rollbackRestore": "Diese Version ändert die Datenbank dauerhaft: Um zu {version} zurückzukehren, stellen Sie die vorher erstellte Sicherung wieder her (make restore) und starten dann {version}.",
+    "stepCheck": "Öffne Zustand und prüfe, dass alles OK ist.",
+    "rollbackSafe": "Zurückgehen ist sicher: Setze wieder BRAGNAN_VERSION={version} und starte neu.",
+    "rollbackRestore": "Diese Version ändert die Datenbank dauerhaft: Um zu {version} zurückzukehren, stelle die vorher erstellte Sicherung wieder her (make restore) und starte dann {version}.",
     "checkNowOff": "Schalte zuerst die Prüfung ein.",
     "checksLabel": "Nach neuen Versionen suchen",
     "checksHelp": "Alle sechs Stunden liest Bragnan die signierte Liste der Veröffentlichungen.",
@@ -4956,14 +4956,14 @@
       "connect": "Verbinden",
       "connectTitle": "Mit {platform} verbinden",
       "how": {
-        "coolify": "Schalte in Coolify den API-Zugriff ein (Settings, Advanced) und erstelle dann ein Token mit read, write und deploy, auf den Bragnan-Dienst beschränkt, wenn deine Version es erlaubt (Keys & Tokens). Lass root und read:sensitive weg.",
-        "dokploy": "Lade in Dokploy (0.29 oder neuer) ein Mitglied ein, das nur Zugriff auf Projekt und Dienst von Bragnan sowie auf API/CLI hat, und erstelle dann einen API-Schlüssel in dessen Profil.",
-        "openship": "Erstelle in OpenShip ein Zugriffstoken, beschränkt auf das Bragnan-Projekt, mit read und write (Settings, Access tokens)."
+        "coolify": "Schalte in Coolify den API-Zugriff ein (Einstellungen, Erweitert) und erstelle dann ein Token mit read, write und deploy, beschränkt auf den Bragnan-Dienst, wenn deine Version es erlaubt (Schlüssel & Token). Lass root und read:sensitive weg.",
+        "dokploy": "Lade in Dokploy (0.29 oder neuer) ein Mitglied ein, das nur Zugriff auf das Projekt und den Dienst von Bragnan sowie auf API/CLI hat, und erstelle dann einen API-Schlüssel in dessen Profil.",
+        "openship": "Erstelle in OpenShip ein Zugriffstoken, beschränkt auf das Bragnan-Projekt, mit read und write (Einstellungen, Zugriffstoken)."
       },
       "address": "Adresse des Dashboards",
       "addressHelp": "Irgendeine Seite davon: Nur die Adresse der Website wird behalten.",
       "token": "Token",
-      "tokenHelp": "Wird verschlüsselt gespeichert. Es kann auf der Plattform bereitstellen, daher setzen es nur Administratoren.",
+      "tokenHelp": "Wird verschlüsselt gespeichert. Es kann auf der Plattform bereitstellen, daher können es nur Administratoren setzen.",
       "tokenKept": "Leer lassen, um das gespeicherte Token zu behalten (…{hint}).",
       "resource": "Id dieser Bereitstellung auf der Plattform",
       "resourceHelp": "Nur wenn Bragnan sie nicht selbst findet: Sie steht in der Adresse der Seite der Bereitstellung.",
@@ -5100,7 +5100,7 @@
       "blockedVersion": "{version}",
       "blockedPublisher": "Alle Apps des Herausgebers {key}…",
       "unblock": "Aufheben",
-      "versions": "Versionen (Administration)",
+      "versions": "Versionen (Administratoren)",
       "versionsIntro": "Wer welche Version nutzt, und Notstopps.",
       "versionLine": "{installs, plural, =0 {Nicht installiert} one {# Person} other {# Personen}} · {size} KB · hinzugefügt am {date}",
       "blockedBadge": "Gesperrt",
@@ -5160,7 +5160,7 @@
     "catalogDown": "Der App-Katalog ist nicht erreichbar",
     "catalogDownBody": "Nur die Apps, die schon auf dieser Instanz sind, werden angezeigt. Versuch es gleich noch einmal.",
     "noCatalog": "Auf dieser Instanz ist kein App-Katalog eingerichtet: Nur ihre eigenen Apps werden angezeigt.",
-    "membersAsk": "Neue Apps installieren deine Administratoren. Nutze Anfragen bei einer App, die du brauchst: Sie werden benachrichtigt.",
+    "membersAsk": "Neue Apps installieren deine Administratoren. Nutze Anfrage bei einer App, die du brauchst: Sie werden benachrichtigt.",
     "empty": {
       "all": "Noch keine App. Bitte Bragnan, eine für dich zu schreiben.",
       "noCatalog": "Noch keine App auf dieser Instanz und kein Katalog eingerichtet. Bitte Bragnan, eine für dich zu schreiben.",
@@ -5971,7 +5971,7 @@
       "unchecked": "Nicht geprüft",
       "unknown": "Das Passwort wurde geändert und noch nicht geprüft.",
       "failed": "Die letzte Prüfung ist fehlgeschlagen.",
-      "needsSignIn": "Die Verbindung zum Anbieter wurde entfernt oder abgelehnt. Melden Sie sich erneut an."
+      "needsSignIn": "Die Verbindung zum Anbieter wurde entfernt oder abgelehnt. Melde dich erneut an."
     },
     "errors": {
       "auth_failed": "Der Server hat Benutzername und Passwort abgelehnt.",
@@ -6005,7 +6005,7 @@
       "refusedInfo": "Dein Assistent hat diese Nachricht ignoriert. Der Grund steht daneben."
     },
     "oauth": {
-      "title": "Mit Ihrem Anbieter anmelden",
+      "title": "Mit deinem Anbieter anmelden",
       "intro": "Empfohlen: Es wird kein Passwort gespeichert, und du kannst den Zugang jederzeit entziehen.",
       "with": {
         "google": "Mit Google anmelden",
@@ -6197,7 +6197,7 @@
       "title": "Schlüssel",
       "intro": "Er wird in deinem Tresor aufbewahrt, nur an diese API gesendet und niemals dem Assistenten gezeigt.",
       "current": "Der verwendete Schlüssel befindet sich in deinem Tresor unter „{name}“.",
-      "replaces": "Zuerst versucht, dann in deinem Tresor aufbewahrt. Wenn „{name}“ hier nur für dieses API erstellt wurde, ersetzt der neue Schlüssel dort den alten; andernfalls erhält er einen eigenen Eintrag.",
+      "replaces": "Zuerst versucht, dann in deinem Tresor aufbewahrt. Wenn „{name}“ hier nur für diese API erstellt wurde, ersetzt der neue Schlüssel dort den alten; andernfalls erhält er einen eigenen Eintrag.",
       "savedIn": "Zuerst versucht, dann in deinem Tresor aufbewahrt. Ein bereits vorhandener Schlüssel wird von dort verwendet, nie zweimal gespeichert.",
       "new": "Neuer Schlüssel",
       "vault": "Aus meinem Tresor",
@@ -6251,8 +6251,8 @@
     },
     "statusInfo": {
       "ok": "Die API antwortet und akzeptiert den Schlüssel.",
-      "answers": "Das API antwortet, aber nichts an seiner Adresse verrät, ob der Schlüssel richtig ist. Die erste Verwendung wird es zeigen, oder eine in „Bearbeiten“ angegebene Testadresse.",
-      "checking": "Eine Anfrage ist auf dem Weg zum API.",
+      "answers": "Die API antwortet, aber nichts an ihrer Adresse verrät, ob der Schlüssel richtig ist. Die erste Verwendung wird es zeigen, oder eine in „Bearbeiten“ angegebene Testadresse.",
+      "checking": "Eine Anfrage ist auf dem Weg zur API.",
       "unchecked": "Nichts sagt im Voraus, ob der Schlüssel funktioniert: Die erste Verwendung wird es zeigen.",
       "noKey": "Der Schlüssel wurde aus dem Tresor gelöscht oder wird nicht mehr mit dir geteilt. Bearbeite die Verbindung, um einen anderen auszuwählen.",
       "error": "Der letzte Versuch hat nicht funktioniert. Der Grund steht unter dem Namen."
@@ -6664,7 +6664,7 @@
       "too_large": "Diese Tabelle ist zu groß, um hier damit zu trainieren. Nimm weniger Zeilen oder Spalten.",
       "unknown_column": "Diese Spalte ist nicht mehr in der Tabelle. Wähle die Tabelle erneut aus.",
       "no_target": "Die vorherzusagende Spalte ist nicht mehr in der Tabelle.",
-      "target_not_a_number": "Die vorherzusagende Spalte besteht nicht aus Zahlen. Wähle “Einer von wenigen Werten”.",
+      "target_not_a_number": "Die vorherzusagende Spalte besteht nicht aus Zahlen. Wähle „Einer von wenigen Werten“.",
       "too_few_rows": "Zu wenige Zeilen haben einen Wert, um daraus zu lernen. Ein paar hundert sind ein guter Anfang.",
       "target_constant": "Die vorherzusagende Spalte hat immer denselben Wert: Es gibt nichts vorherzusagen.",
       "target_changes": "Die neuesten Zeilen haben nicht dieselben Werte wie die ältesten. Trainiere ohne Datum oder gruppiere die Werte.",
@@ -6697,8 +6697,8 @@
     "oneAtATime": "Eines nach dem anderen: Warte auf das laufende oder stoppe es.",
     "noService": {
       "title": "Kein Trainingsdienst eingerichtet",
-      "admin": "Richte Together AI oder eine eigene LocalAI mit Grafikkarte unter \"Verbundene Dienste\" ein. Bis dahin können Beispiele geschrieben und heruntergeladen werden.",
-      "member": "Ein Administrator richtet einen für alle unter \"Verwaltung\" ein. Bis dahin können Beispiele geschrieben und heruntergeladen werden.",
+      "admin": "Richte Together AI oder eine eigene LocalAI mit Grafikkarte unter „Verbundene Dienste“ ein. Bis dahin können Beispiele geschrieben und heruntergeladen werden.",
+      "member": "Ein Administrator richtet einen für alle unter „Verwaltung“ ein. Bis dahin können Beispiele geschrieben und heruntergeladen werden.",
       "open": "Verbundene Dienste öffnen"
     },
     "status": {
@@ -6804,8 +6804,8 @@
     },
     "result": {
       "title": "Modell verwenden",
-      "together": "Es liegt auf dem Together AI-Konto desjenigen, der diesen Server betreibt. Um es zu nutzen, startet er dort einen dedizierten Endpunkt dafür, der pro Minute abgerechnet wird, während er läuft, und fügt ihn dann in Administration, Modelle hinzu.",
-      "localai": "Es liegt auf dem LocalAI-Server, der es trainiert hat. Derjenige, der diesen Server betreibt, fügt diesen Server in Administration, Modelle hinzu und wählt dann das Modell unter diesem Namen aus.",
+      "together": "Es liegt auf dem Together AI-Konto desjenigen, der diesen Server betreibt. Um es zu nutzen, startet er dort einen dedizierten Endpunkt dafür, der pro Minute abgerechnet wird, während er läuft, und fügt ihn dann in Verwaltung, Modelle hinzu.",
+      "localai": "Es liegt auf dem LocalAI-Server, der es trainiert hat. Derjenige, der diesen Server betreibt, fügt diesen Server in Verwaltung, Modelle hinzu und wählt dann das Modell unter diesem Namen aus.",
       "model": "Name des Modells",
       "instructions": "Anweisungen, die ihm gegeben werden sollen",
       "instructionsHelp": "Es hat mit diesen Wörtern gelernt: Gib sie jedes Mal erneut, bevor das, was es beantworten muss."
@@ -6975,7 +6975,7 @@
     },
     "delete": {
       "title": "Lösche es",
-      "intro": "Mit seinem Bericht. Seine Szene und das Gelernte bleiben in Files.",
+      "intro": "Mit seinem Bericht. Seine Szene und das Gelernte bleiben in Dateien.",
       "confirm": "„{name}“ und seinen Bericht löschen?",
       "do": "Löschen"
     },
@@ -6983,7 +6983,7 @@
       "crashed": "Das Programm wurde ohne Angabe von Gründen beendet. Versuche es erneut oder informiere deine Administratoren.",
       "too_slow": "Es hat mehr Speicher benötigt, als dieser Server erlaubt.",
       "no_workshop": "Die Werkstatt oder das Physik- und Roboter-Kit ist nicht mehr vorhanden.",
-      "no_space": "Das Ergebnis konnte nicht in Files gespeichert werden: dein Speicherplatz ist möglicherweise voll.",
+      "no_space": "Das Ergebnis konnte nicht in Dateien gespeichert werden: dein Speicherplatz ist möglicherweise voll.",
       "unavailable": "Die Sandbox hat nicht geantwortet. Versuche es später erneut."
     }
   },
@@ -7035,9 +7035,9 @@
       "too_large": "Der Server hat zu viele Daten gesendet.",
       "timeout": "Der Server hat zu lange gebraucht.",
       "refused": "Der Server hat einen Fehler gemeldet.",
-      "not_oauth": "Dieser Server verlangt Zugang, bietet aber keine Anmeldung, die Bragnan nutzen kann. Geben Sie stattdessen ein Zugriffstoken ein.",
+      "not_oauth": "Dieser Server verlangt Zugang, bietet aber keine Anmeldung, die Bragnan nutzen kann. Gib stattdessen ein Zugriffstoken ein.",
       "no_pkce": "Die Anmeldung dieses Servers ist nicht sicher genug (kein PKCE).",
-      "no_registration": "Dieser Server lässt Bragnan sich nicht für die Anmeldung registrieren. Geben Sie stattdessen ein Zugriffstoken ein.",
+      "no_registration": "Dieser Server lässt Bragnan sich nicht für die Anmeldung registrieren. Gib stattdessen ein Zugriffstoken ein.",
       "invalid_response": "Die Anmeldung des Servers hat unerwartet geantwortet."
     },
     "endpoint": {
@@ -7048,10 +7048,10 @@
     },
     "signIn": {
       "title": "Anmeldung",
-      "required": "Dieser Server verlangt eine Anmeldung. Sie gelangen zu seiner Anmeldeseite und kehren dann hierher zurück.",
+      "required": "Dieser Server verlangt eine Anmeldung. Du gelangst zu seiner Anmeldeseite und kehrst dann hierher zurück.",
       "button": "Anmelden",
       "again": "Erneut anmelden",
-      "needed": "Dieser Server verlangt, dass Sie sich anmelden."
+      "needed": "Dieser Server verlangt, dass du dich anmeldest."
     },
     "kind": "Art des Servers",
     "kindHttp": "Adresse",
@@ -7098,8 +7098,8 @@
   },
   "oauth": {
     "title": "Verbundene Konten",
-    "intro": "Dienste, bei denen Sie sich angemeldet haben, damit Bragnan dort für Sie arbeiten kann: E-Mail bei Google oder Microsoft und MCP-Server. Bragnan speichert den Zugang verschlüsselt und erneuert ihn selbst; trennen Sie eine Verbindung, um ihn zu entziehen.",
-    "empty": "Keine verbundenen Konten. Melden Sie sich unter E-Mail mit Google oder Microsoft an oder fügen Sie einen MCP-Server hinzu, der eine Anmeldung verlangt.",
+    "intro": "Dienste, bei denen du dich angemeldet hast, damit Bragnan dort für dich arbeiten kann: E-Mail bei Google oder Microsoft und MCP-Server. Bragnan speichert den Zugang verschlüsselt und erneuert ihn selbst; trenne eine Verbindung, um ihn zu entziehen.",
+    "empty": "Keine verbundenen Konten. Melde dich unter E-Mail mit Google oder Microsoft an oder füge einen MCP-Server hinzu, der eine Anmeldung verlangt.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
@@ -7116,29 +7116,29 @@
     "lastUsed": "verwendet {date}",
     "scopes": "Berechtigungen: {scopes}",
     "help": {
-      "mail": "Der Dienst akzeptiert diese Verbindung nicht mehr. Verwenden Sie „Erneut anmelden“ beim E-Mail-Konto.",
-      "mcp": "Der Server akzeptiert diese Verbindung nicht mehr. Verwenden Sie „Erneut anmelden“ beim Server unter Andere Apps (MCP).",
-      "drive": "Der Dienst akzeptiert diese Verbindung nicht mehr. Nutze „Neu anmelden“ beim Speicher unter Speicher."
+      "mail": "Der Dienst akzeptiert diese Verbindung nicht mehr. Nutze „Erneut anmelden“ beim E-Mail-Konto.",
+      "mcp": "Der Server akzeptiert diese Verbindung nicht mehr. Nutze „Erneut anmelden“ beim Server unter Andere Apps (MCP).",
+      "drive": "Der Dienst akzeptiert diese Verbindung nicht mehr. Nutze „Neu anmelden“ beim Speicher unter Online-Speicher."
     },
     "check": "Prüfen",
     "checkOk": "Der Dienst akzeptiert diese Verbindung weiterhin.",
     "disconnect": "Trennen",
     "disconnectConfirm": "{account} trennen? Was sie verwendet, muss sich neu anmelden.",
     "disconnected": "Getrennt. Der Dienst hat den Zugang von Bragnan widerrufen.",
-    "notRevoked": "Hier getrennt. {provider} hat es nicht bestätigt: Entfernen Sie den Zugang von Bragnan auch in Ihrem Konto dort.",
+    "notRevoked": "Hier getrennt. {provider} hat es nicht bestätigt: Entferne den Zugang von Bragnan auch in deinem Konto dort.",
     "outcome": {
       "connected": "Angemeldet. Die Verbindung ist bereit.",
-      "failed": "Die Anmeldung konnte nicht abgeschlossen werden. Versuchen Sie es erneut.",
+      "failed": "Die Anmeldung konnte nicht abgeschlossen werden. Versuche es erneut.",
       "denied": "Die Anmeldung wurde abgebrochen.",
-      "expired": "Diese Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie neu.",
-      "missing_scopes": "Einige Berechtigungen wurden nicht erteilt. Melden Sie sich erneut an und erlauben Sie alle angefragten Berechtigungen.",
+      "expired": "Diese Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginne neu.",
+      "missing_scopes": "Einige Berechtigungen wurden nicht erteilt. Melde dich erneut an und erlaube alle angefragten Berechtigungen.",
       "not_configured": "Die Anmeldung bei diesem Anbieter ist auf dieser Instanz nicht eingerichtet.",
-      "unreachable": "Der Dienst war nicht erreichbar. Versuchen Sie es später erneut.",
+      "unreachable": "Der Dienst war nicht erreichbar. Versuche es später erneut.",
       "refused": "Der Dienst hat die Anmeldung abgelehnt.",
       "invalid_response": "Der Dienst hat unerwartet geantwortet.",
       "not_allowed": "Diese Adresse ist von diesem Server aus nicht erlaubt.",
-      "needs_reconnect": "Der Dienst akzeptiert diese Verbindung nicht mehr. Melden Sie sich erneut an.",
-      "auth_failed": "Angemeldet, aber der Mailserver hat den Zugang abgelehnt. Prüfen Sie, ob IMAP für dieses Konto aktiviert ist.",
+      "needs_reconnect": "Der Dienst akzeptiert diese Verbindung nicht mehr. Melde dich erneut an.",
+      "auth_failed": "Angemeldet, aber der Mailserver hat den Zugang abgelehnt. Prüfe, ob IMAP für dieses Konto eingeschaltet ist.",
       "tls": "Angemeldet, aber die sichere Verbindung zum Mailserver ist fehlgeschlagen."
     },
     "statusInfo": {
@@ -7252,7 +7252,7 @@
     "rate": "Sprechtempo",
     "speakReplies": "Antworten vorlesen",
     "speakRepliesHint": "Jederzeit beenden: mit der Taste neben dem Mikrofon, durch Sprechen oder Tippen.",
-    "conversation": "Gespräch fortsetzen",
+    "conversation": "Unterhaltung fortsetzen",
     "conversationHint": "Nach dem Vorlesen einer Antwort öffnet sich das Mikrofon wieder und das Gesagte wird gesendet. Sag nichts, um aufzuhören.",
     "privacy": "Aufnahmen werden nicht aufbewahrt: Sie werden in Text umgewandelt und verworfen. Den Mikrofonzugriff kannst du jederzeit in den Website-Einstellungen deines Browsers entziehen.",
     "try": "Speichern und testen",
@@ -7648,7 +7648,7 @@
       "joined": "{count, plural, one {aus # Teil wieder zusammengesetzt} other {aus # Teilen wieder zusammengesetzt}}",
       "helpers": "{count, plural, one {# eines Helfers, in seiner Unterhaltung} other {# von Helfern, in ihren Unterhaltungen}}",
       "itself": "{count, plural, one {# von einer Automatisierung gestartet} other {# von Automatisierungen gestartet}}",
-      "people": "Niemand kann sie zählen, bevor die Unterhaltungen und Notizen gelesen sind. Ist das Lesen unten eingeschaltet, fügt Bragnan die gefundenen Personen unter Erinnerungen, Personen hinzu.",
+      "people": "Niemand kann sie zählen, bevor die Unterhaltungen und Notizen gelesen sind. Ist das Lesen unten eingeschaltet, fügt Bragnan die gefundenen Personen unter Gedächtnis, Personen hinzu.",
       "automationsIntro": "Sie kommen pausiert an, damit nichts zweimal läuft. Schalte jede ein, wenn der andere Assistent sie nicht mehr ausführt.",
       "byHand": "für ihren Zeitplan gibt es hier keine Entsprechung: du startest sie selbst",
       "tasks": "{count, plural, one {# Aufgabe} other {# Aufgaben}}",
@@ -7668,7 +7668,7 @@
       "skillErrors": "Nicht importierte Skills",
       "intro": "Jede Karte öffnet den Ort, an dem sich die Dinge jetzt befinden.",
       "paused": "{count, plural, one {# Automatisierung ist pausiert: schalte sie ein, wenn der andere Assistent sie nicht mehr ausführt.} other {# Automatisierungen sind pausiert: schalte jede ein, wenn der andere Assistent sie nicht mehr ausführt.}}",
-      "byHand": "{count, plural, one {Für den Zeitplan von # Automatisierung gibt es hier keine Entsprechung: Du startest sie selbst, ihre Beschreibung sagt, wann sie lief.} other {Für den Zeitplan von # Automatisierungen gibt es hier keine Entsprechung: Du startest sie selbst, ihre Beschreibungen sagen, wann sie liefen.}}",
+      "byHand": "{count, plural, one {Für den Zeitplan von # Automatisierung gibt es hier keine Entsprechung: du startest sie selbst, ihre Beschreibung sagt, wann sie lief.} other {Für den Zeitplan von # Automatisierungen gibt es hier keine Entsprechung: du startest sie selbst, ihre Beschreibungen sagen, wann sie liefen.}}",
       "aside": {
         "copies": "{count, plural, one {# Nachricht war zweimal vorhanden: sie wurde einmal importiert.} other {# Nachrichten waren zweimal vorhanden: sie wurden einmal importiert.}}",
         "undone": "{count, plural, one {# Nachricht, die du rückgängig gemacht hattest oder neu beantworten ließest, wurde ausgelassen.} other {# Nachrichten, die du rückgängig gemacht hattest oder neu beantworten ließest, wurden ausgelassen.}}",
@@ -7723,15 +7723,15 @@
         "chats": "Mit dir",
         "itself": "Von allein"
       },
-      "search": "In diesen Konversationen suchen",
-      "notFound": "Keine Konversation enthält diese Wörter.",
+      "search": "In diesen Unterhaltungen suchen",
+      "notFound": "Keine Unterhaltung enthält diese Wörter.",
       "noneItself": "Hier ist nichts: Das sind die Unterhaltungen, die die Automatisierungen des anderen Assistenten gestartet haben.",
-      "total": "{count, plural, one {# Konversation} other {# Konversationen}}",
-      "more": "Weitere Konversationen anzeigen",
+      "total": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
+      "more": "Weitere Unterhaltungen anzeigen",
       "moreMessages": "Den Rest anzeigen",
       "messages": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
       "beside": "{count, plural, one {# weitere gehört dazu} other {# weitere gehören dazu}}",
-      "gone": "Diese Konversation konnte nicht geöffnet werden. Sie wurde möglicherweise gelöscht.",
+      "gone": "Diese Unterhaltung konnte nicht geöffnet werden. Sie wurde möglicherweise gelöscht.",
       "thinking": "Gedankengang",
       "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
       "stepFailed": "fehlgeschlagen",
@@ -7767,7 +7767,7 @@
       },
       "reasons": {
         "person": "Du hast das Lesen pausiert.",
-        "private_mode": "Bragnan ist so eingestellt, dass es sich vorerst an nichts erinnert: schalte das im Speicher aus und setze dann fort.",
+        "private_mode": "Bragnan ist so eingestellt, dass es sich vorerst an nichts erinnert: schalte das im Gedächtnis aus und setze dann fort.",
         "budget": "Ein Ausgabenlimit ist erreicht. Erhöhe es unter Mein Bragnan, Budgets, oder setze später fort.",
         "no_model": "Gerade kann kein Modell lesen. Prüfe Mein Bragnan, Modelle, und setze dann fort.",
         "failing": "Mehrere Teile hintereinander konnten nicht gelesen werden. Prüfe deinen Modellanbieter und setze dann fort."
@@ -7881,7 +7881,7 @@
     "platformInfo": "Der Assistent, aus dem diese Unterhaltung importiert wurde.",
     "cards": {
       "names": {
-        "memory": "Erinnerungen",
+        "memory": "Gedächtnis",
         "conversations": "Unterhaltungen",
         "people": "Personen",
         "automations": "Automatisierungen",
@@ -7892,7 +7892,7 @@
         "behind": "Nicht importiert"
       },
       "goes": {
-        "memory": "zu deinen Erinnerungsdokumenten",
+        "memory": "zu deinen Gedächtnisdokumenten",
         "conversations": "zu den importierten Unterhaltungen",
         "people": "zu Erinnerungen, Personen",
         "automations": "pausiert, zu Automatisierungen",
@@ -7903,9 +7903,9 @@
         "behind": "Grund ansehen"
       },
       "there": {
-        "memory": "in deinen Erinnerungsdokumenten",
+        "memory": "in deinen Gedächtnisdokumenten",
         "conversations": "unten zum Lesen und Durchsuchen",
-        "people": "in Erinnerungen, Personen",
+        "people": "im Gedächtnis, Personen",
         "automations": "pausiert, in Automatisierungen",
         "tasks": "in Aufgaben",
         "vault": "in deinem Tresor",
@@ -7926,7 +7926,7 @@
       "titleDone": "Aus {platform} importiert",
       "names": {
         "backup": "Backup von dem, was du jetzt hast",
-        "memory": "Anweisungen und Erinnerungen",
+        "memory": "Anweisungen und Gedächtnis",
         "skills": "Skills",
         "secrets": "Passwörter und Schlüssel",
         "files": "Dateien",
@@ -8038,7 +8038,7 @@
         "name": "Lokale Modelle (LocalAI)",
         "what": "Führt Modelle auf diesem Server aus: Text, Bilder, Videos, Musik und Sprache. Du wählst aus, welche heruntergeladen werden.",
         "needs": "Benötigt etwa {$modelServiceGb} GB Speicherplatz, mit einer NVIDIA-Karte mehrere GB mehr, dazu den Arbeitsspeicher und Speicherplatz der Modelle, die du auswählst.",
-        "before": "Vor dem ersten Modell werden etwa {$modelServiceGb} GB Speicherplatz benötigt, mit einer NVIDIA-Karte mehrere GB mehr, und {disk} sind jetzt frei. Wähle danach deine Modelle in der Administration unter „Lokale Modelle“.",
+        "before": "Vor dem ersten Modell werden etwa {$modelServiceGb} GB Speicherplatz benötigt, mit einer NVIDIA-Karte mehrere GB mehr, und {disk} sind jetzt frei. Wähle danach deine Modelle in der Verwaltung unter „Lokale Modelle“.",
         "removing": "Die Leute machen mit ihrem nächsten Modellanbieter weiter. Ihre Auswahl kommt zurück, wenn du den Teil wieder installierst.",
         "delete": "Auch die heruntergeladenen Modelle löschen",
         "deleteHelp": "Andernfalls bleiben sie auf der Festplatte, bereit für eine erneute Installation."
@@ -8065,7 +8065,7 @@
       },
       "search": {
         "name": "Suchmaschine (SearXNG)",
-        "what": "Ermöglicht dem Assistenten, von diesem Server aus über viele Suchmaschinen gleichzeitig im Web zu suchen, ohne Konto oder Schlüssel. Es wird verwendet, sobald es läuft, es sei denn, ein anderer Dienst wird in Administration, Verbundene Dienste, Im Web suchen ausgewählt.",
+        "what": "Ermöglicht dem Assistenten, von diesem Server aus über viele Suchmaschinen gleichzeitig im Web zu suchen, ohne Konto oder Schlüssel. Es wird verwendet, sobald es läuft, es sei denn, ein anderer Dienst wird in Verwaltung, Verbundene Dienste, Im Web suchen ausgewählt.",
         "here": "SearXNG auf diesem Server:",
         "byHand": "SearXNG kann auf diesem Server laufen, ohne Schlüssel. Um es zu installieren, führe diesen Befehl im Bragnan-Ordner aus:",
         "removing": "Der Assistent wird nicht mehr im Web suchen, es sei denn, Verbundene Dienste nennt einen anderen Suchdienst. Das Lesen von Seiten und die Suche nach wissenschaftlichen Artikeln laufen weiter."
@@ -8187,7 +8187,7 @@
         "preparing": "Vorbereitung…",
         "verifying": "Signierte Version und ihre Dateien prüfen",
         "finishing": "Laufende Vorgänge abschließen lassen",
-        "backing_up": "Sicherung",
+        "backing_up": "Sichern",
         "downloading": "Neue Version herunterladen",
         "starting": "Starten und prüfen, ob sie antwortet",
         "going_back": "Sie ist nicht gestartet: zurück zur vorherigen Version",
@@ -8242,7 +8242,7 @@
   },
   "workspaces": {
     "personal": "Persönlich",
-    "switch": "Bereiche",
+    "switch": "Arbeitsbereiche",
     "open": "Gerade geöffnet",
     "edit": "Bearbeiten",
     "editWho": "{name} bearbeiten",
@@ -8386,7 +8386,7 @@
       "ics": "ICS-Link"
     },
     "adminSetUp": "Google und Outlook lassen sich hier anbieten, sobald dieses Bragnan dort registriert ist. Das machst du einmal, in der Verwaltung unter „Verbundene Dienste“. CalDAV und ICS-Links funktionieren schon jetzt.",
-    "askAdmin": "Für Google und Outlook muss ein Administrator die Anmeldung auf dieser Instanz einrichten. CalDAV und ICS-Links funktionieren schon.",
+    "askAdmin": "Für Google und Outlook muss ein Administrator die Anmeldung auf dieser Instanz einrichten. CalDAV- und ICS-Links funktionieren schon.",
     "empty": "Noch kein Kalender.",
     "problems": {
       "auth_failed": "Der Dienst hat diesen Benutzernamen und dieses Passwort abgelehnt. Verwende ein App-Passwort.",
@@ -8473,11 +8473,11 @@
     }
   },
   "drives": {
-    "title": "Cloud-Speicher",
-    "intro": "Deine eigenen Cloud-Speicher, neben Bragnans Dateien. Jeder gehört nur dir: Niemand sonst und auch nicht dessen Assistent sieht ihn, außer ein Administrator teilt seinen eigenen. Durchsuche sie unter Dateien; dein Assistent liest sie und fragt dich, bevor er etwas ändert.",
-    "empty": "Noch kein Speicher verbunden. Füge unten einen hinzu.",
+    "title": "Online-Speicher",
+    "intro": "Deine eigenen Online-Speicher, neben Bragnans Dateien. Jeder gehört nur dir: Niemand sonst und auch nicht dessen Assistent sieht ihn, außer ein Administrator teilt seinen eigenen. Durchsuche sie unter Dateien; dein Assistent liest sie und fragt dich, bevor er etwas ändert.",
+    "empty": "Noch kein Online-Speicher verbunden. Füge unten einen hinzu.",
     "add": {
-      "title": "Speicher verbinden",
+      "title": "Online-Speicher verbinden",
       "intro": "Melde dich beim Dienst an oder gib Adresse und Passwort deines Servers an. Nichts wird kopiert: Dateien werden gelesen und geändert, wenn du es verlangst.",
       "notConfigured": "Auf diesem Server noch nicht eingerichtet. Frag deinen Administrator.",
       "notConfiguredAdmin": "Auf diesem Server noch nicht eingerichtet. Als Administrator kannst du es in der Verwaltung unter „Verbundene Dienste“ tun: Die Schritte stehen dort.",
@@ -8498,23 +8498,23 @@
       "refused": "Abgelehnt"
     },
     "statusInfo": {
-      "active": "Der Speicher hat beim letzten Zugriff durch Bragnan geantwortet.",
-      "needs_sign_in": "Der Dienst akzeptiert Bragnans Zugriff nicht mehr. Melde dich neu an, um den Speicher zu nutzen.",
-      "unreachable": "Der Speicher hat beim letzten Mal nicht geantwortet. Vielleicht ist er eine Weile offline.",
+      "active": "Der Online-Speicher hat beim letzten Zugriff durch Bragnan geantwortet.",
+      "needs_sign_in": "Der Dienst akzeptiert Bragnans Zugriff nicht mehr. Melde dich neu an, um den Online-Speicher zu nutzen.",
+      "unreachable": "Der Online-Speicher hat beim letzten Mal nicht geantwortet. Vielleicht ist er eine Weile offline.",
       "refused": "Der Server hat Benutzername, Passwort oder Schlüssel abgelehnt."
     },
     "help": {
-      "active": "Der Speicher antwortet.",
+      "active": "Der Online-Speicher antwortet.",
       "needs_sign_in": "Nutze „Neu anmelden“, um Bragnan wieder Zugriff zu geben.",
-      "unreachable": "Der Speicher hat nicht geantwortet. Nutze Prüfen, um es später erneut zu versuchen.",
-      "refused": "Der Server hat den Zugriff abgelehnt. Entferne diesen Speicher und verbinde ihn erneut mit dem richtigen Passwort oder Schlüssel."
+      "unreachable": "Der Online-Speicher hat nicht geantwortet. Nutze Prüfen, um es später erneut zu versuchen.",
+      "refused": "Der Server hat den Zugriff abgelehnt. Entferne diesen Online-Speicher und verbinde ihn erneut mit dem richtigen Passwort oder Schlüssel."
     },
     "sharedRead": "Nur lesen",
-    "sharedReadInfo": "{name} teilt diesen Speicher mit einem deiner Bereiche. Du kannst seine Dateien öffnen und kopieren, aber nicht ändern.",
+    "sharedReadInfo": "{name} teilt diesen Online-Speicher mit einem deiner Bereiche. Du kannst seine Dateien öffnen und kopieren, aber nicht ändern.",
     "sharedWrite": "Geteilt",
-    "sharedWriteInfo": "{name} teilt diesen Speicher mit einem deiner Bereiche. Du kannst auch Dateien hochladen, umbenennen und löschen.",
+    "sharedWriteInfo": "{name} teilt diesen Online-Speicher mit einem deiner Bereiche. Du kannst auch Dateien hochladen, umbenennen und löschen.",
     "sharedOut": "Geteilt mit {count, plural, one {# Bereich} other {# Bereichen}}",
-    "sharedOutInfo": "Personen in diesen Bereichen können diesen Speicher mit deinem Zugang öffnen. Ändere es mit Teilen.",
+    "sharedOutInfo": "Personen in diesen Bereichen können diesen Online-Speicher mit deinem Zugang öffnen. Ändere es mit Teilen.",
     "sharedBy": "geteilt von {name}",
     "fileOnly": "Nur Bragnans Dateien",
     "fileOnlyInfo": "Bragnan sieht nur die Dateien, die es in diesem Google Drive abgelegt hat, nicht deine anderen Dateien. Ein Administrator kann ihm vollen Zugriff geben.",
@@ -8522,17 +8522,17 @@
     "signInAgain": "Neu anmelden",
     "more": "Mehr für {name}",
     "check": "Prüfen",
-    "checkOk": "Der Speicher antwortet.",
+    "checkOk": "Der Online-Speicher antwortet.",
     "rename": "Umbenennen",
     "remove": "Entfernen",
-    "removeConfirm": "{name} aus Bragnan entfernen? Im Speicher wird nichts gelöscht.",
+    "removeConfirm": "{name} aus Bragnan entfernen? Im Online-Speicher wird nichts gelöscht.",
     "removed": "Entfernt. Bragnans Zugriff wurde zurückgezogen.",
     "removedNotRevoked": "Hier entfernt. {service} hat es nicht bestätigt: Entferne Bragnans Zugriff auch in deinem Konto dort.",
-    "added": "Speicher verbunden.",
+    "added": "Online-Speicher verbunden.",
     "share": {
       "action": "Teilen",
       "title": "{name} teilen",
-      "intro": "Personen in den gewählten Bereichen sehen diesen Speicher unter Dateien, und ihr Assistent kann ihn nutzen, mit deinem Zugang. Wähle, ob sie auch Dateien ändern dürfen.",
+      "intro": "Personen in den gewählten Bereichen sehen diesen Online-Speicher unter Dateien, und ihr Assistent kann ihn nutzen, mit deinem Zugang. Wähle, ob sie auch Dateien ändern dürfen.",
       "noWorkspace": "Du bist noch in keinem geteilten Bereich.",
       "pickFirst": "Wähle zuerst den Bereich.",
       "canWrite": "Darf Dateien ändern",
@@ -8878,7 +8878,7 @@
       "providerRefused": "Die Einstellungen des Anbieters wurden abgelehnt.",
       "domain": "Domain",
       "domainHelp": "Eine Domain, die dir gehört. Eine Subdomain wie mail.example.com hält deine anderen E-Mails getrennt.",
-      "domainChoicesHelp": "Eine der verifizierten Domains dieses Bragnan (Administration, Domains) oder eine andere Domain, die Ihnen gehört. Eine Subdomain wie mail.example.com hält Ihre übrigen E-Mails getrennt.",
+      "domainChoicesHelp": "Eine der verifizierten Domains dieses Bragnan (Administration, Domains) oder eine andere Domain, die dir gehört. Eine Subdomain wie mail.example.com hält deine übrigen E-Mails getrennt.",
       "receiving": "Auch E-Mails empfangen",
       "receivingHelp": "Der MX-Eintrag der Domain zeigt dann auf den Anbieter. Lass es aus, wenn die Domain schon anderswo E-Mails empfängt.",
       "create": "Einrichten",
@@ -9013,8 +9013,8 @@
   "domains": {
     "others": "Weitere Domains",
     "othersIntro": "Domains, die dieses Bragnan ebenfalls öffnen. Jede wird über ihr DNS nachgewiesen und leitet Besucher dann zur Hauptdomain weiter.",
-    "cloud": "Ihr Hosting-Konto verwaltet die Domains dieser Instanz: Fügen Sie sie dort hinzu und wählen Sie dort die Hauptdomain.",
-    "openCloud": "Domains Ihres Kontos öffnen",
+    "cloud": "Dein Hosting-Konto verwaltet die Domains dieser Instanz: füge sie dort hinzu und wähle dort die Hauptdomain aus.",
+    "openCloud": "Domains deines Kontos öffnen",
     "add": "Domain hinzufügen",
     "none": "Noch keine weitere Domain.",
     "list": "Domains",
@@ -9024,15 +9024,15 @@
     "mainBadge": "Haupt",
     "serving": {
       "caddy": "Caddy vor diesem Server holt beim ersten Besuch ein Zertifikat für eine verifizierte Domain.",
-      "platform": "Bragnan fügt eine verifizierte Domain zu {platform} hinzu, wenn Sie es verlangen; {platform} startet Bragnan dann neu.",
-      "platformManual": "Fügen Sie eine verifizierte Domain selbst zum Webdienst von Bragnan in {platform} hinzu (verbinden Sie {platform} unter Updates, damit Bragnan es übernimmt, wo es geht).",
-      "manual": "Ihr eigener Reverse Proxy bedient diesen Server: Fügen Sie eine verifizierte Domain auch dort hinzu."
+      "platform": "Bragnan fügt eine verifizierte Domain zu {platform} hinzu, wenn du es verlangst; {platform} startet Bragnan dann neu.",
+      "platformManual": "Füge eine verifizierte Domain selbst zum Webdienst von Bragnan in {platform} hinzu (verbinde {platform} unter Updates, damit Bragnan es übernimmt, wo es geht).",
+      "manual": "Dein eigener Reverse Proxy bedient diesen Server: Sobald eine Domain verifiziert ist, füge sie auch dort hinzu."
     },
     "status": {
       "pending": "Wartet auf DNS",
-      "pendingInfo": "Ihre Einträge sind noch nicht sichtbar. Legen Sie sie an und prüfen Sie erneut.",
+      "pendingInfo": "Ihre Einträge sind noch nicht sichtbar. Lege sie an und prüfe erneut.",
       "verified": "Verifiziert",
-      "verifiedInfo": "Sie gehört Ihnen und führt zu diesem Server: Sie öffnet dieses Bragnan.",
+      "verifiedInfo": "Sie gehört dir und führt zu diesem Server: Sie öffnet dieses Bragnan.",
       "failing": "Fehlerhaft",
       "failingInfo": "Sie war verifiziert, und ihre Einträge führen nicht mehr zu diesem Server. Sie wird täglich geprüft."
     },
@@ -9041,10 +9041,10 @@
     "onPlatform": "Auf {platform}",
     "onPlatformInfo": "Die Hosting-Plattform bedient diese Domain.",
     "problem": {
-      "missing": "Das DNS zeigt diesen Eintrag noch nicht. Legen Sie ihn bei Ihrem DNS-Anbieter an; ein neuer Eintrag kann von einigen Minuten bis zu einem Tag brauchen, bis er überall sichtbar ist.",
-      "wrong_value": "Das DNS zeigt hier einen anderen Wert. Ändern Sie den Eintrag auf den angezeigten Wert.",
-      "lookup_failed": "Das DNS konnte gerade nicht abgefragt werden. Ihre Einträge sind nicht schuld: Prüfen Sie in einer Minute erneut.",
-      "main_unresolved": "Die Hauptdomain hat noch keine öffentliche Adresse, also gibt es kein Ziel. Geben Sie diesem Bragnan zuerst eine öffentliche Hauptdomain.",
+      "missing": "Das DNS zeigt diesen Eintrag noch nicht. Lege ihn bei deinem DNS-Anbieter an; ein neuer Eintrag kann von einigen Minuten bis zu einem Tag brauchen, bis er überall sichtbar ist.",
+      "wrong_value": "Das DNS zeigt hier einen anderen Wert. Ändere den Eintrag auf den angezeigten Wert.",
+      "lookup_failed": "Das DNS konnte gerade nicht abgefragt werden. Deine Einträge sind nicht schuld: Prüfe in einer Minute erneut.",
+      "main_unresolved": "Die Hauptdomain hat noch keine öffentliche Adresse, also gibt es kein Ziel. Gib diesem Bragnan zuerst eine öffentliche Hauptdomain.",
       "other": "Die Einträge stimmen noch nicht."
     },
     "problemShort": {
@@ -9068,7 +9068,7 @@
     "makeMain": "Zur Hauptdomain machen",
     "remove": {
       "title": "Domain entfernen?",
-      "message": "{domain} öffnet dieses Bragnan nicht mehr. Ihre DNS-Einträge können danach gelöscht werden.",
+      "message": "{domain} öffnet dieses Bragnan nicht mehr. Seine DNS-Einträge können danach gelöscht werden.",
       "mail": "Die Adressen der Personen liegen auf dieser Domain: Sie funktionieren weiter, solange ihre E-Mail-Einträge bleiben.",
       "platform": "{platform} bedient sie nicht mehr und startet Bragnan neu.",
       "confirm": "Entfernen",
@@ -9076,27 +9076,27 @@
       "button": "Entfernen"
     },
     "steps": {
-      "name": "Geben Sie die Domain ein.",
-      "records": "Legen Sie die angezeigten Einträge bei Ihrem DNS-Anbieter an (wo Sie die Domain gekauft haben, oder Cloudflare…).",
-      "check": "Prüfen: Sobald sie sichtbar sind, öffnet die Domain dieses Bragnan."
+      "name": "Gib die Domain ein.",
+      "records": "Lege die angezeigten Einträge bei deinem DNS-Anbieter an (wo du die Domain gekauft hast, oder Cloudflare…).",
+      "check": "Prüfe: Sobald sie sichtbar sind, öffnet die Domain dieses Bragnan."
     },
     "name": "Domain",
-    "nameHelp": "Eine Domain oder Subdomain, die Ihnen gehört, etwa meinedomain.de oder ki.meinedomain.de. Keine IP-Adresse, kein Platzhalter.",
+    "nameHelp": "Eine Domain oder Subdomain, die dir gehört, etwa meinedomain.de oder ki.meinedomain.de. Keine IP-Adresse, kein Platzhalter.",
     "continue": "Weiter",
-    "recordsIntro": "Legen Sie diese Einträge für {domain} bei Ihrem DNS-Anbieter an und prüfen Sie dann.",
+    "recordsIntro": "Lege diese Einträge für {domain} bei deinem DNS-Anbieter an und prüfe dann.",
     "ownershipTitle": "1. Beweisen, dass sie Ihnen gehört",
-    "ownershipHelp": "Ein TXT-Eintrag mit einem Code, den nur Sie kennen. Niemand sonst kann Ihre Domain zu diesem Bragnan hinzufügen.",
+    "ownershipHelp": "Ein TXT-Eintrag mit einem Code, den nur du kennst. Niemand sonst kann deine Domain zu diesem Bragnan hinzufügen.",
     "reachTitle": "2. Auf diesen Server zeigen lassen",
     "reachHelp": "Dieselben Adressen wie {main} oder, für eine Subdomain, ein Alias (CNAME) auf {main}.",
-    "reachUnknown": "{main} hat keine öffentliche Adresse, daher kann der Wert nicht angezeigt werden: Geben Sie diesem Bragnan zuerst eine öffentliche Hauptdomain.",
-    "propagation": "Ihr DNS-Anbieter zeigt den Namen eventuell ohne die Domain am Ende (nur _bragnan, oder @ für die Domain selbst).",
+    "reachUnknown": "{main} hat keine öffentliche Adresse, daher kann der Wert nicht angezeigt werden: Gib diesem Bragnan zuerst eine öffentliche Hauptdomain.",
+    "propagation": "Dein DNS-Anbieter zeigt den Namen eventuell ohne die Domain am Ende (nur _bragnan, oder @ für die Domain selbst).",
     "verifiedTitle": "Die Domain ist verifiziert",
     "next": {
       "caddy": "Sie öffnet dieses Bragnan ab jetzt: Der erste Besuch holt ihr Zertifikat, danach leitet sie Besucher zur Hauptdomain weiter.",
-      "platform": "Stellen Sie sie mit der Schaltfläche daneben auf {platform} bereit: {platform} leitet sie dann zu Bragnan.",
-      "manualPlatform": "Fügen Sie sie dem Webdienst von Bragnan in {platform} hinzu, mit HTTPS.",
-      "manualProxy": "Leiten Sie sie in Ihrem Reverse Proxy zur Web-App von Bragnan, wie die Hauptdomain.",
-      "manualCertificate": "Geben Sie ihr dort ein Zertifikat (die meisten Proxys tun das selbst).",
+      "platform": "Stelle sie mit der Schaltfläche daneben auf {platform} bereit: {platform} leitet sie dann zu Bragnan.",
+      "manualPlatform": "Füge sie dem Webdienst von Bragnan in {platform} hinzu, mit HTTPS.",
+      "manualProxy": "Leite sie in deinem Reverse Proxy zur Web-App von Bragnan, wie die Hauptdomain.",
+      "manualCertificate": "Gib ihr dort ein Zertifikat (die meisten Proxys tun das selbst).",
       "manualRedirect": "Bragnan leitet ihre Besucher dann zu {main} weiter, auf dieselbe Seite."
     },
     "purpose": {
@@ -9114,8 +9114,8 @@
     "serverAddress": "die öffentliche Adresse dieses Servers",
     "observed": "Jetzt gesehen",
     "explain": {
-      "ownership": "Beweist, dass Sie das DNS der Domain kontrollieren. Er darf bleiben; nach der Verifizierung wird er nicht mehr gebraucht.",
-      "address": "Leitet die Domain zu diesem Server. Behalten Sie nur diese Adressen: Eine andere würde einen Teil der Besucher woandershin schicken.",
+      "ownership": "Beweist, dass du das DNS der Domain kontrollierst. Er darf bleiben; nach der Verifizierung wird er nicht mehr gebraucht.",
+      "address": "Leitet die Domain zu diesem Server. Behalte nur diese Adressen: Eine andere würde einen Teil der Besucher woandershin schicken.",
       "alias": "Leitet die Subdomain dorthin, wohin die Hauptdomain führt, auch wenn sich deren Adresse ändert."
     },
     "main": {
@@ -9127,16 +9127,16 @@
       "former": "{main} bleibt eine verifizierte Domain und leitet ihre Besucher zur neuen weiter, damit alte Links funktionieren.",
       "confirmTitle": "{domain} zur Hauptdomain machen?",
       "confirm": "Zur Hauptdomain machen",
-      "platformStarted": "{platform} startet Bragnan unter {domain} neu. Melden Sie sich dort in ein paar Minuten an.",
+      "platformStarted": "{platform} startet Bragnan unter {domain} neu. Melde dich dort in ein paar Minuten an.",
       "manualTitle": "Bragnan kann das hier nicht selbst ändern. So geht es:",
-      "manualPlatform": "Geben Sie in {platform} dem Webdienst von Bragnan diese Domain und setzen Sie:",
-      "manualEnv": "Wo die Einstellungen von Bragnan liegen (die .env-Datei neben compose.yml oder die Variablen Ihrer Plattform), setzen Sie:",
-      "manualProxy": "Leiten Sie {domain} in Ihrem Reverse Proxy zur Web-App von Bragnan, mit einem Zertifikat.",
-      "manualRestart": "Starten Sie Bragnan neu (docker compose up -d) und öffnen Sie dann die neue Adresse.",
-      "signInAgain": "Melden Sie sich dafür ab und wieder an: Ihr Konto hat kein Passwort zum Eingeben.",
+      "manualPlatform": "Gib in {platform} dem Webdienst von Bragnan diese Domain und setze:",
+      "manualEnv": "Wo die Einstellungen von Bragnan liegen (die .env-Datei neben compose.yml oder die Variablen deiner Plattform), setze:",
+      "manualProxy": "Leite {domain} in deinem Reverse Proxy zur Web-App von Bragnan, mit einem Zertifikat.",
+      "manualRestart": "Starte Bragnan neu (docker compose up -d) und öffne dann die neue Adresse.",
+      "signInAgain": "Melde dich dafür ab und wieder an: Dein Konto hat kein Passwort zum Eingeben.",
       "starting": "Änderung wird angefordert…",
-      "password": "Ihr Passwort",
-      "passwordWhy": "Das Ändern der Adresse startet Bragnan neu: Ihr Passwort wird erneut abgefragt.",
+      "password": "Dein Passwort",
+      "passwordWhy": "Das Ändern der Adresse startet Bragnan neu: Dein Passwort wird erneut abgefragt.",
       "start": "Zur Hauptdomain machen"
     }
   },
@@ -9374,10 +9374,10 @@
     "groups": {
       "memory": "Gedächtnis",
       "tasks": "Aufgaben und Erinnerungen",
-      "automations": "Automationen",
+      "automations": "Automatisierungen",
       "calendar": "Kalender",
       "mail": "E-Mail",
-      "files": "Dateien und Cloud-Speicher",
+      "files": "Dateien und Online-Speicher",
       "web": "Web",
       "apis": "Verbundene APIs",
       "creation": "Bilder, Videos und Töne",
@@ -9427,7 +9427,7 @@
       "create_automation": "Eine Automation anlegen",
       "create_automation_script": "Ein Automationsprogramm schreiben",
       "create_credential": "Neue Zugangsdaten speichern",
-      "create_reminder": "Eine Erinnerung stellen",
+      "create_reminder": "Eine Erinnerung einstellen",
       "create_task": "Eine Aufgabe anlegen",
       "delegate": "Eine Teilaufgabe delegieren",
       "delete_task": "Eine Aufgabe löschen",
@@ -9465,20 +9465,20 @@
       "save_person": "Eine Kontaktkarte aktualisieren",
       "save_skill": "Einen Skill behalten",
       "improve_skill": "Einen Skill verbessern",
-      "search_conversations": "Frühere Gespräche durchsuchen",
+      "search_conversations": "Frühere Unterhaltungen durchsuchen",
       "find_requests": "Vergangene Anfragen finden",
       "rename_topic": "Dieses Thema umbenennen",
       "show_in_app": "In der App zeigen",
       "view_help": "Nachschlagen, wie man etwas anzeigt",
       "request_feature": "Eine Funktion anfragen, die deaktiviert ist",
-      "test_automation_script": "Ein Automationsprogramm testen",
-      "update_automation_script": "Ein Automationsprogramm ändern",
+      "test_automation_script": "Ein Automatisierungsskript testen",
+      "update_automation_script": "Ein Automatisierungsskript ändern",
       "update_plan": "Den Plan aktualisieren",
-      "update_task": "Eine Aufgabe ändern",
+      "update_task": "Eine Aufgabe aktualisieren",
       "use_skill": "Einen Skill verwenden",
       "create_image": "Bilder erstellen oder ändern",
       "create_video": "Ein Video erstellen",
-      "create_audio": "Musik, Geräusche oder Vorgelesenes erstellen",
+      "create_audio": "Musik, Geräusche oder Sprache erstellen",
       "skill_catalog_search": "Skillkatalog durchsuchen",
       "skill_catalog_install": "Einen Skill aus dem Katalog installieren",
       "skill_publish": "Einen Skill im Katalog veröffentlichen",
@@ -9498,7 +9498,7 @@
       "workshop_run": "In der Werkstatt arbeiten",
       "workshop_run_online": "In der Werkstatt mit Internetzugang arbeiten",
       "workshop_batch": "Eine Serie in der Werkstatt ausführen",
-      "research_mode": "Deep Research",
+      "research_mode": "Tiefenrecherche",
       "share_progress": "Fortschritt teilen",
       "about_bragnan": "Nachschlagen, was Bragnan kann",
       "change_instance_setting": "Eine Einstellung der Instanz ändern",
@@ -9515,9 +9515,9 @@
       "addresses_list": "Liest die Liste deiner Adressen auf der Domain dieses Servers.",
       "addresses_read": "Liest eine Nachricht an eine dieser Adressen.",
       "addresses_send": "Sendet eine E-Mail von einer dieser Adressen, nachdem du zugestimmt hast.",
-      "app_authoring_guide": "Liest nach, wie eine Bragnan-App geschrieben wird, vor dem Erstellen.",
+      "app_authoring_guide": "Liest nach, wie eine Bragnan-App geschrieben wird, bevor man eine erstellt.",
       "app_catalog_install": "Installiert eine App aus dem Katalog, nachdem du den Rechten zugestimmt hast.",
-      "app_catalog_search": "Sucht eine App, die kann, was du brauchst.",
+      "app_catalog_search": "Sucht eine App, die das kann, was du brauchst.",
       "app_draft_build": "Baut einen App-Entwurf und führt seine Tests aus.",
       "app_draft_install": "Installiert einen App-Entwurf nur für dich, nachdem du den Rechten zugestimmt hast.",
       "app_draft_publish": "Schickt deine App an den Katalog, wo sie geprüft wird, bevor andere sie sehen.",
@@ -9664,18 +9664,18 @@
       "card_issue": "Erstellt beim verbundenen Kartenanbieter eine virtuelle Karte für einen einzigen Kauf auf einer einzigen Website, begrenzt auf den Betrag. Das Modell sieht die Nummer nie, und die Karte schließt sich nach dem Kauf von selbst. Du genehmigst sie, außer eine deiner Kaufregeln deckt Website und Betrag ab.",
       "change_setting": "Ändert auf deine Bitte eine deiner Einstellungen: Design, Sprache, Zeitzone, Name, Stimme, Benachrichtigungen, Ruhezeiten, Bilder aus dem Browser. Was dein Konto schützt, dein Passwort und diese Rechte lassen sich so nie ändern.",
       "confirm_credential": "Hält fest, wie eine Registrierung ausging: Die neuen Zugangsdaten bleiben in deinem Tresor, wenn sie geklappt hat, und werden entfernt, wenn die Website sie abgelehnt hat.",
-      "create_automation": "Richtet etwas ein, das ohne dich geschieht: nach Zeitplan, einmal an einem Datum oder wenn eine Aufgabe angelegt, erledigt oder zugewiesen wird. Dann kann Bragnan etwas gefragt, eine Aufgabe angelegt oder dir Bescheid gegeben werden. Du genehmigst jede Automatisierung, bevor sie beginnt.",
+      "create_automation": "Richtet etwas ein, das ohne dich geschieht: nach Zeitplan, einmal an einem Datum oder wenn eine Aufgabe angelegt, erledigt oder zugewiesen wird. Es kann dann Bragnan etwas fragen, eine Aufgabe anlegen oder dir Bescheid geben. Du gibst jede Automatisierung frei, bevor sie beginnt.",
       "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Bestand oder neue Stellenangebote, und nach Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Du liest das Programm und genehmigst es, bevor es zum ersten Mal läuft.",
       "create_credential": "Bereitet ein neues Konto auf einer Website vor: erzeugt auf dem Server ein starkes Passwort und legt die Zugangsdaten in deinem Tresor ab. Das Modell sieht das Passwort nie; es kann es nur auf dieser Website eintragen lassen.",
       "create_reminder": "Erinnert dich zur genannten Zeit an etwas, einmal oder jeden Tag, Werktag, jede Woche oder jeden Monat. Die Erinnerung kommt unter Erinnerungen an, und auf deinem Telefon und in deinen Chats, wenn sie verbunden sind.",
       "create_task": "Legt eine Aufgabe für dich an, mit Notizen, Datum, Priorität, Liste, Labels, Erinnerung oder übergeordneter Aufgabe. Eine Aufgabe, um die du nicht gebeten hast, wird nur vorgeschlagen: Sie wartet im Posteingang auf deine Zustimmung.",
       "delegate": "Gibt einen unabhängigen Teil einer größeren Aufgabe an einen Helfer, der ihn getrennt bearbeitet. Der Helfer hat dieselben Rechte, nie mehr, und kann dich um keine Genehmigung bitten.",
       "delete_task": "Löscht eine Aufgabe und ihre Unteraufgaben endgültig: sie lassen sich nicht zurückholen. Eine Aufgabe als abgebrochen zu markieren, behält sie dagegen.",
-      "drive_delete": "Löscht eine Datei oder einen Ordner eines verbundenen Cloud-Speichers. Google Drive, OneDrive und Dropbox behalten sie im Papierkorb; WebDAV, Nextcloud und S3 löschen endgültig. Du wirst jedes Mal gefragt.",
-      "drive_list": "Listet deine verbundenen Cloud-Speicher auf (Google Drive, OneDrive, Dropbox, WebDAV oder Nextcloud, S3) und was in ihren Ordnern liegt: Namen und Größen, nicht den Inhalt der Dateien.",
-      "drive_read": "Liest den Text einer Datei in einem verbundenen Cloud-Speicher, bei langen Dateien in mehreren Teilen. Nur Textdateien (reiner Text, Markdown, CSV, JSON, Code), keine Bilder, PDFs oder Office-Dokumente.",
-      "drive_search": "Findet Dateien und Ordner eines verbundenen Cloud-Speichers, deren Name ein Wort enthält. Nennt Namen und Größen, nie den Inhalt.",
-      "drive_write": "Legt eine neue Datei in einem Ordner eines verbundenen Cloud-Speichers ab: einen von Bragnan geschriebenen Text oder eine Kopie aus deinen Dateien. Ersetzt nie eine Datei gleichen Namens und fragt dich vorher.",
+      "drive_delete": "Löscht eine Datei oder einen Ordner eines verbundenen Online-Speichers. Google Drive, OneDrive und Dropbox behalten sie im Papierkorb; WebDAV, Nextcloud und S3 löschen endgültig. Du wirst jedes Mal gefragt.",
+      "drive_list": "Listet deine verbundenen Online-Speicher auf (Google Drive, OneDrive, Dropbox, WebDAV oder Nextcloud, S3) und was in ihren Ordnern liegt: Namen und Größen, nicht den Inhalt der Dateien.",
+      "drive_read": "Liest den Text einer Datei in einem verbundenen Online-Speicher, bei langen Dateien in mehreren Teilen. Nur Textdateien (reiner Text, Markdown, CSV, JSON, Code), keine Bilder, PDFs oder Office-Dokumente.",
+      "drive_search": "Findet Dateien und Ordner eines verbundenen Online-Speichers, deren Name ein Wort enthält. Nennt Namen und Größen, nie den Inhalt.",
+      "drive_write": "Legt eine neue Datei in einem Ordner eines verbundenen Online-Speichers ab: einen von Bragnan geschriebenen Text oder eine Kopie aus deinen Dateien. Ersetzt nie eine Datei gleichen Namens und fragt dich vorher.",
       "find_credentials": "Sucht in deinem Tresor nach Zugangsdaten, einem API-Schlüssel oder einer Zahlungskarte für eine Website, um sie nur dort und nur während dieser Anfrage zu verwenden. Das Modell erfährt, dass es sie gibt und wie sie heißen, nie das Passwort, den Schlüssel oder die Kartennummer.",
       "find_files": "Findet Dateien in deinen Dateien über ein Wort im Namen, etwa „Reisepass“ oder „Rechnung 2026“: Name, Art und Größe, um sie mit einem anderen Werkzeug zu verwenden. Liest den Inhalt nicht.",
       "find_settings": "Durchsucht deine Einstellungen, um eine Frage zu beantworten oder bevor eine geändert wird: was jede tut, ihr aktueller Wert und wo sie in der App ist. Ändert selbst nichts.",
@@ -9690,7 +9690,7 @@
       "github_search": "Durchsucht den Code eines deiner Repositorys auf dem Hauptbranch. Sehr große Dateien bleiben außen vor, und GitHub erlaubt etwa zehn Suchen pro Minute.",
       "list_automations": "Liest deine Automatisierungen: was jede auslöst, was sie tut, ob sie pausiert ist und wann sie das nächste Mal läuft.",
       "list_reminders": "Liest deine kommenden Erinnerungen, die nächste zuerst, und wie oft sich jede wiederholt.",
-      "list_tasks": "Liest deine Aufgaben und die in deinen Bereichen geteilten: die offenen, wenn du nichts anderes möchtest, nach Wörtern, Liste, Datum oder Status.",
+      "list_tasks": "Liest deine Aufgaben und die in deinen Arbeitsbereichen geteilten: die offenen, wenn du nichts anderes möchtest, nach Wörtern, Liste, Datum oder Status.",
       "mail_draft": "Schreibt eine neue E-Mail oder eine Antwort und legt sie in den Entwürfen deines Postfachs ab, damit du sie prüfst und selbst sendest. Gesendet wird nichts.",
       "mail_read": "Liest eine E-Mail aus deinem Postfach: Absender, Empfänger, Datum, Betreff, Text und die Namen der Anhänge. Für dich bleibt sie ungelesen.",
       "mail_search": "Durchsucht deinen Posteingang oder einen anderen Ordner deines Postfachs nach Absender, Wörtern oder Daten, die neuesten zuerst. Nennt Datum, Absender und Betreff jeder E-Mail; nichts wird als gelesen markiert.",
@@ -9707,7 +9707,7 @@
       "improve_skill": "Schreibt einen besseren Text für einen Skill, den es gerade befolgt hat, wenn ein Schritt falsch war oder fehlte, mit der Begründung. Ein von dir geschriebener oder installierter Skill wird nie ohne dich geändert: Die Änderung wird in den Skills vorgeschlagen. Jeder frühere Text wird aufbewahrt, und du kannst ihn wiederherstellen.",
       "search_conversations": "Durchsucht deine vergangenen Unterhaltungen, was du geschrieben hast und was es geantwortet hat, nach Wörtern und nach Bedeutung. Es liest kurze Auszüge mit ihrem Datum, nur aus deinen eigenen Unterhaltungen.",
       "find_requests": "Durchsucht deine vergangenen Anfragen anhand der von dir geschriebenen Wörter, der Antworten und ihrer Bedeutung und gibt deren Titel, Datum und einen kurzen Auszug wieder. Es liest nur deine eigenen Anfragen, niemals private oder die anderer Personen, und ändert nichts.",
-      "rename_topic": "Ändert den Titel des Themas deines Gesprächs, den auf der Karte und im Verlauf, wenn du danach fragst. Es ändert nichts anderes, und du kannst das Thema selbst im Speicher umbenennen.",
+      "rename_topic": "Ändert den Titel des Themas deines Gesprächs, den auf der Karte und im Verlauf, wenn du danach fragst. Es ändert nichts anderes, und du kannst das Thema selbst im Gedächtnis umbenennen.",
       "show_in_app": "Zeigt dir, wo etwas in Bragnan ist: öffnet die richtige Ansicht und hebt die Schaltfläche oder Einstellung mit ein paar Worten daneben hervor. Klickt nie für dich.",
       "view_help": "Liest in Bragnan selbst, wie ein Diagramm, eine Tabelle, ein Schaubild, eine Karte, ein Formular oder eine andere Zeichnung geschrieben wird, bevor es in eine Antwort eingefügt wird. Es liest nichts von dir, sendet nichts und ändert nichts.",
       "request_feature": "Wenn deine Anfrage etwas benötigt, das hier deaktiviert oder nicht eingerichtet ist (Code ausführen, Internetzugriff für Programme, der Browser, Apps in Rust, die Werkstatt, Websuche, Sprache, eine Chat-App, ein Wissenschaftskit), fragt es danach, anstatt aufzugeben. Du stimmst jedes Mal zu. Wenn du Administrator bist, aktiviert die Zustimmung eine Funktion der Code-Sandbox für alle auf diesem Bragnan; für die anderen erhältst du den Link zu deren Bildschirm. Wenn du keiner bist, erhalten deine Administratoren die Anfrage mit dem angezeigten Grund und entscheiden. Es kann niemals von selbst etwas aktivieren.",
@@ -9764,47 +9764,47 @@
     "removeConfirm": "{name} von diesem Server entfernen? Was damit verbunden wurde, funktioniert nicht mehr, bis der Dienst wieder eingerichtet ist.",
     "resetConfirm": "„{name}“ auf den Standard zurücksetzen?",
     "environment": "Auf dem Server festgelegt",
-    "environmentInfo": "Wer diesen Server betreibt, hat es in dessen Konfiguration festgelegt ({variables}). Sie hat immer Vorrang. Ändern Sie es dort.",
+    "environmentInfo": "Wer diesen Server betreibt, hat es in dessen Konfiguration festgelegt ({variables}). Sie hat immer Vorrang. Ändere es dort.",
     "on": "Eingerichtet",
     "off": "Nicht eingerichtet",
     "changed": "Geändert {when}",
-    "byHost": "Der Dienst, der dieses Bragnan hostet, kümmert sich um diese Einstellungen. Bitten Sie ihn um eine Änderung.",
+    "byHost": "Der Dienst, der dieses Bragnan hostet, kümmert sich um diese Einstellungen. Bitte ihn um eine Änderung.",
     "live": "Eine Änderung gilt sofort. Nichts muss neu gestartet werden.",
     "keepSecret": "Ein Wert ist gespeichert. Leer lassen, um ihn zu behalten.",
     "optional": "Optional",
     "guide": "Anleitung lesen",
     "console": "{name} öffnen",
-    "password": "Ihr Passwort",
+    "password": "Dein Passwort",
     "passwordWhy": "Diese Einstellung bestimmt, wer sich anmelden kann oder was Bragnan erreichen darf.",
-    "signInAgain": "Melden Sie sich zuerst ab und wieder an: Diese Einstellung bestimmt, wer sich anmelden kann oder was Bragnan erreichen darf.",
+    "signInAgain": "Melde dich zuerst ab und wieder an: Diese Einstellung bestimmt, wer sich anmelden kann oder was Bragnan erreichen darf.",
     "listHint": "Einer pro Zeile.",
     "noLimit": "0 bedeutet: keine Grenze.",
     "range": "Zwischen {min} und {max}.",
     "default": "Standard: {value}.",
     "errors": {
-      "required": "Bitte ausfüllen.",
+      "required": "Fülle das aus.",
       "invalid": "Das hat nicht die erwartete Form.",
       "too_long": "Das ist zu lang.",
       "out_of_range": "Diese Zahl liegt außerhalb der Grenzen.",
-      "refused": "Der Dienst hat das abgelehnt. Prüfen Sie, ob alles vollständig kopiert wurde.",
-      "unreachable": "Der Dienst hat nicht geantwortet, es wurde nichts gespeichert. Versuchen Sie es gleich noch einmal.",
+      "refused": "Der Dienst hat das abgelehnt. Prüfe, ob alles vollständig kopiert wurde.",
+      "unreachable": "Der Dienst hat nicht geantwortet, es wurde nichts gespeichert. Versuche es gleich noch einmal.",
       "not_allowed": "Diese Adresse ist von diesem Server aus nicht erreichbar.",
-      "managed": "Das ist in der Konfiguration des Servers festgelegt. Ändern Sie es dort.",
+      "managed": "Das ist in der Konfiguration des Servers festgelegt. Ändere es dort.",
       "by_host": "Der Dienst, der dieses Bragnan hostet, kümmert sich um diese Einstellung."
     },
     "services": {
       "title": "Verbundene Dienste",
-      "intro": "Google, Microsoft und Dropbox ermöglichen es den Nutzern, ihre E-Mails, Kalender und Laufwerke mit einem Login statt einem Passwort zu verbinden. Jeder Dienst fordert dich einmal auf, diesen Bragnan als App zu registrieren; dann kann jeder hier ihn nutzen. Die Websuche und wissenschaftliche Arbeiten geben an, wo der Assistent nach Quellen sucht.",
+      "intro": "Google, Microsoft und Dropbox ermöglichen es den Nutzern, ihre E-Mails, Kalender und Online-Speicher mit einem Login statt einem Passwort zu verbinden. Jeder Dienst fordert dich einmal auf, diesen Bragnan als App zu registrieren; dann kann jeder hier ihn nutzen. Die Websuche und wissenschaftliche Arbeiten geben an, wo der Assistent nach Quellen sucht.",
       "callback": "Adresse für den Dienst",
-      "callbackInfo": "Dorthin schickt der Dienst die Person nach der Anmeldung zurück. Fügen Sie sie genau so in den Einstellungen der App als Weiterleitungsadresse (Redirect-URI) ein."
+      "callbackInfo": "Dorthin schickt der Dienst die Person nach der Anmeldung zurück. Füge sie genau so in den Einstellungen der App als Weiterleitungsadresse (Redirect-URI) ein."
     },
     "signOn": {
       "title": "Single Sign-on",
-      "intro": "Man meldet sich bei Bragnan mit dem Konto an, das man bei Ihrem Identitätsanbieter schon hat (Keycloak, Authentik, Microsoft Entra, Google Workspace oder jeder OpenID-Connect-Anbieter). Das Passwort bleibt dort."
+      "intro": "Man meldet sich bei Bragnan mit dem Konto an, das man bei deinem Identitätsanbieter schon hat (Keycloak, Authentik, Microsoft Entra, Google Workspace oder jeder OpenID-Connect-Anbieter). Das Passwort bleibt dort."
     },
     "chatApps": {
       "title": "Chat-Apps und Telefone",
-      "intro": "Alle können über Telegram oder WhatsApp mit Bragnan sprechen und Benachrichtigungen auf dem Telefon erhalten. Sie verbinden jeden Dienst einmal; danach verknüpft jede Person ihr eigenes Konto in Mein Bragnan."
+      "intro": "Alle können über Telegram oder WhatsApp mit Bragnan sprechen und Benachrichtigungen auf dem Telefon erhalten. Du verbindest jeden Dienst einmal; danach verknüpft jede Person ihr eigenes Konto in Mein Bragnan."
     },
     "signalLink": {
       "open": "Telefon verknüpfen",
@@ -9823,8 +9823,8 @@
     },
     "network": {
       "title": "Netzwerk und Vertrauen",
-      "intro": "Bragnan erreicht nur öffentliche Adressen, damit niemand damit Ihr Netzwerk erkunden kann. Tragen Sie hier die Server Ihres Netzwerks ein, die es erreichen darf, und die Herausgeber, denen Sie vertrauen.",
-      "private": "Server in Ihrem Netzwerk",
+      "intro": "Bragnan erreicht nur öffentliche Adressen, damit niemand damit dein Netzwerk erkunden kann. Trage hier die Server deines Netzwerks ein, die es erreichen darf, und die Herausgeber, denen du vertraust.",
+      "private": "Server in deinem Netzwerk",
       "trusted": "Vertrauenswürdige App-Quellen",
       "proxies": "Proxys"
     },
@@ -9834,15 +9834,15 @@
         "about": "Gmail, Google Kalender und Google Drive.",
         "open": "Google Cloud Console",
         "steps": [
-          "Legen Sie in der Google Cloud Console ein Projekt an und darin einen OAuth-Client vom Typ Webanwendung.",
-          "Fügen Sie die Adresse unten als autorisierten Weiterleitungs-URI hinzu.",
-          "Aktivieren Sie die APIs von Gmail, Google Calendar und Google Drive, die Sie anbieten möchten.",
-          "Kopieren Sie die Client-ID und den Clientschlüssel hierher."
+          "Lege in der Google Cloud Console ein Projekt an und darin einen OAuth-Client vom Typ Webanwendung.",
+          "Füge die Adresse unten als autorisierten Weiterleitungs-URI hinzu.",
+          "Schalte die APIs von Gmail, Google Calendar und Google Drive ein, die du anbieten möchtest.",
+          "Kopiere die Client-ID und den Clientschlüssel hierher."
         ],
         "client_id": "Client-ID",
         "client_secret": "Clientschlüssel",
         "drive_access": "Zugriff auf Google Drive",
-        "drive_accessHint": "Für das ganze Drive verlangt Google eine Prüfung, wenn Personen außerhalb Ihrer Organisation es nutzen.",
+        "drive_accessHint": "Für das ganze Drive verlangt Google eine Prüfung, wenn Personen außerhalb deiner Organisation es nutzen.",
         "drive_access_file": "Nur Dateien, die Bragnan dort abgelegt hat",
         "drive_access_full": "Das ganze Drive"
       },
@@ -9851,25 +9851,25 @@
         "about": "Outlook, Microsoft-365-Kalender und OneDrive.",
         "open": "Microsoft Entra Admin Center",
         "steps": [
-          "Registrieren Sie im Microsoft Entra Admin Center eine Anwendung.",
-          "Fügen Sie die Adresse unten als Umleitungs-URI vom Typ Web hinzu.",
-          "Erstellen Sie einen geheimen Clientschlüssel und kopieren Sie seinen Wert, nicht seine ID.",
-          "Kopieren Sie die Anwendungs-ID (Client) und den Schlüssel hierher."
+          "Registriere im Microsoft Entra Admin Center eine Anwendung.",
+          "Füge die Adresse unten als Umleitungs-URI vom Typ Web hinzu.",
+          "Erstelle einen geheimen Clientschlüssel und kopiere seinen Wert, nicht seine ID.",
+          "Kopiere die Anwendungs-ID (Client) und den Schlüssel hierher."
         ],
         "client_id": "Anwendungs-ID (Client)",
         "client_secret": "Geheimer Clientschlüssel",
         "tenant": "Wer sich verbinden kann",
-        "tenantHint": "common: Geschäfts-, Schul- und persönliche Konten. organizations: nur Geschäfts- und Schulkonten. Oder die ID oder Domain Ihrer Organisation."
+        "tenantHint": "common: Geschäfts-, Schul- und persönliche Konten. organizations: nur Geschäfts- und Schulkonten. Oder die ID oder Domain deiner Organisation."
       },
       "dropbox": {
         "name": "Dropbox",
         "about": "Dateien in Dropbox.",
         "open": "Dropbox App Console",
         "steps": [
-          "Erstellen Sie in der Dropbox App Console eine App mit eingeschränktem Zugriff (scoped access).",
-          "Fügen Sie die Adresse unten als Redirect-URI hinzu.",
-          "Erlauben Sie unter Permissions das Lesen und Schreiben von Dateien und ihren Metadaten.",
-          "Kopieren Sie den App key und das App secret hierher."
+          "Erstelle in der Dropbox App Console eine App mit eingeschränktem Zugriff (scoped access).",
+          "Füge die Adresse unten als Redirect-URI hinzu.",
+          "Erlaube unter Permissions das Lesen und Schreiben von Dateien und ihren Metadaten.",
+          "Kopiere den App key und das App secret hierher."
         ],
         "client_id": "App key",
         "client_secret": "App secret"
@@ -9878,11 +9878,11 @@
         "name": "Identitätsanbieter",
         "about": "Auf der Anmeldeseite steht dann „Weiter mit {provider}“.",
         "steps": [
-          "Registrieren Sie Bragnan bei Ihrem Anbieter als vertraulichen Web-Client mit dem Authorization-Code-Ablauf.",
-          "Geben Sie ihm die Adresse unten als Redirect-URI.",
-          "Kopieren Sie seine Aussteller-Adresse (Issuer), die Client-ID und das Geheimnis hierher. Bragnan prüft sie vor dem Speichern."
+          "Registriere Bragnan bei deinem Anbieter als vertraulichen Web-Client mit dem Authorization-Code-Ablauf.",
+          "Gib ihm die Adresse unten als Redirect-URI.",
+          "Kopiere seine Aussteller-Adresse (Issuer), die Client-ID und das Geheimnis hierher. Bragnan prüft sie vor dem Speichern."
         ],
-        "callback": "Adresse für Ihren Anbieter",
+        "callback": "Adresse für deinen Anbieter",
         "issuer": "Adresse des Ausstellers (Issuer)",
         "issuerHint": "So, wie der Anbieter sie angibt, zum Beispiel https://id.example.com/realms/home.",
         "client_id": "Client-ID",
@@ -9893,17 +9893,17 @@
         "scopes": "Angefragte Rechte (Scopes)",
         "scopesHint": "Was Bragnan beim Anbieter anfragt. openid muss dabei sein.",
         "link_by_email": "Personen an ihrer E-Mail-Adresse erkennen",
-        "link_by_emailHint": "Beim ersten Mal kommt eine Person, deren bestätigte Adresse zu einem Konto hier gehört, in dieses Konto. Nur einschalten, wenn Ihr Anbieter Adressen prüft: Sonst könnte jeder ein Konto übernehmen. Ausgeschaltet verknüpft jede Person ihr Konto selbst in Mein Bragnan, Sicherheit.",
+        "link_by_emailHint": "Beim ersten Mal kommt eine Person, deren bestätigte Adresse zu einem Konto hier gehört, in dieses Konto. Nur einschalten, wenn dein Anbieter Adressen prüft: Sonst könnte jeder ein Konto übernehmen. Ausgeschaltet verknüpft jede Person ihr Konto selbst in Mein Bragnan, Sicherheit.",
         "create_accounts": "Konten für neue Personen anlegen",
-        "create_accountsHint": "Wen Ihr Anbieter einlässt, der erhält bei der ersten Anmeldung hier ein Konto. Nur für einen Anbieter einschalten, der begrenzt, wer diesen Client nutzen darf."
+        "create_accountsHint": "Wen dein Anbieter einlässt, der erhält bei der ersten Anmeldung hier ein Konto. Nur für einen Anbieter einschalten, der begrenzt, wer diesen Client nutzen darf."
       },
       "telegram": {
         "name": "Telegram",
         "about": "Ein Bot, dem man privat schreibt.",
         "open": "BotFather",
         "steps": [
-          "Schreiben Sie in Telegram an @BotFather und senden Sie /newbot.",
-          "Wählen Sie einen Namen und kopieren Sie das Token, das Sie erhalten, hierher."
+          "Schreibe in Telegram an @BotFather und sende /newbot.",
+          "Wähle einen Namen und kopiere das Token, das du erhältst, hierher."
         ],
         "bot_token": "Bot-Token",
         "webhook_secret": "Webhook-Geheimnis",
@@ -9914,9 +9914,9 @@
         "about": "Eine WhatsApp-Business-Nummer über die Cloud-API von Meta.",
         "open": "Meta for Developers",
         "steps": [
-          "Erstellen Sie in Meta for Developers eine Business-App und fügen Sie WhatsApp hinzu.",
-          "Legen Sie einen Systembenutzer an und geben Sie ihm ein Token ohne Ablauf mit dem Recht whatsapp_business_messaging.",
-          "Füllen Sie dies aus und speichern Sie. Geben Sie Meta dann die Webhook-Adresse unten mit demselben Prüfwort und abonnieren Sie messages."
+          "Erstelle in Meta for Developers eine Business-App und füge WhatsApp hinzu.",
+          "Lege einen Systembenutzer an und gib ihm ein Token ohne Ablauf mit dem Recht whatsapp_business_messaging.",
+          "Fülle dies aus und speichere. Gib Meta dann die Webhook-Adresse unten mit demselben Prüfwort und abonniere messages."
         ],
         "callback": "Webhook-Adresse für Meta",
         "phone_number_id": "ID der Telefonnummer",
@@ -9925,7 +9925,7 @@
         "app_secret": "App-Geheimcode",
         "app_secretHint": "In den allgemeinen Einstellungen der App. Er beweist, dass Nachrichten von Meta kommen.",
         "verify_token": "Prüfwort",
-        "verify_tokenHint": "Ein Wort Ihrer Wahl. Geben Sie bei Meta dasselbe ein.",
+        "verify_tokenHint": "Ein Wort deiner Wahl. Gib bei Meta dasselbe ein.",
         "number": "Telefonnummer",
         "numberHint": "Wird angezeigt, damit man ihr schreiben kann; nur Ziffern, mit Ländervorwahl.",
         "template": "Nachrichtenvorlage",
@@ -10117,13 +10117,13 @@
         "server": "Server",
         "serverHint": "Z. B. irc.libera.chat. Die Verbindung ist immer verschlüsselt.",
         "port": "Port",
-        "nick": "Spitzname",
-        "nickHint": "Der registrierte Spitzname des Bots.",
+        "nick": "Nickname",
+        "nickHint": "Der registrierte Nickname des Bots.",
         "account": "Konto",
         "accountHint": "Das Konto des Bots im Netzwerk, falls es nicht sein Spitzname ist.",
         "password": "Kontopasswort",
         "contact": "Bot-Betreiber",
-        "contactHint": "Dein Name oder Spitzname und eine Kontaktmöglichkeit: Dies ist Teil des echten Namens des Bots, der für alle sichtbar ist."
+        "contactHint": "Dein Name oder Nickname und eine Kontaktmöglichkeit: Dies ist Teil des echten Namens des Bots, der für alle sichtbar ist."
       },
       "xmpp": {
         "name": "XMPP",
@@ -10143,12 +10143,12 @@
       },
       "nextcloud_talk": {
         "name": "Nextcloud Talk",
-        "about": "Ein Bot deines Nextcloud Talk, den Personen in einem eigenen Gespräch einschalten. Er antwortet nur der Person, die ihn dort verlinkt hat. Antworten zur Auswahl sind nummeriert.",
+        "about": "Ein Bot deines Nextcloud Talk, den Personen in einer eigenen Unterhaltung einschalten. Er antwortet nur der Person, die ihn dort verlinkt hat. Antworten zur Auswahl sind nummeriert.",
         "open": "Talk-Bots",
         "steps": [
           "Erstelle ein Geheimnis mit 40 bis 128 Zeichen, zum Beispiel mit: openssl rand -hex 32",
           "Installiere auf dem Nextcloud-Server den Bot mit occ talk:bot:install, den Funktionen webhook und response, dem Geheimnis und der hier angezeigten Webhook-Adresse.",
-          "Gib hier die Nextcloud-Adresse und das Geheimnis an. Dann schaltet jede Person den Bot in einem eigenen Gespräch unter Gesprächseinstellungen, Bots ein und verlinkt ihn dort."
+          "Gib hier die Nextcloud-Adresse und das Geheimnis an. Dann schaltet jede Person den Bot in einer eigenen Unterhaltung unter Unterhaltungseinstellungen, Bots ein und verlinkt ihn dort."
         ],
         "url": "Nextcloud-Adresse",
         "urlHint": "Zum Beispiel https://cloud.example.org.",
@@ -10265,7 +10265,7 @@
         "service_off": "Nein",
         "service_expo": "Ja, über Expo",
         "access_token": "Expo-Zugriffstoken",
-        "access_tokenHint": "Nur wenn Ihr Expo-Projekt für das Senden eines verlangt."
+        "access_tokenHint": "Nur wenn dein Expo-Projekt für das Senden eines verlangt."
       },
       "max_upload": {
         "name": "Größte Datei",
@@ -10297,7 +10297,7 @@
       },
       "push_contact": {
         "name": "Kontakt für Browser-Benachrichtigungen",
-        "about": "Die Dienste, die Benachrichtigungen an Browser übermitteln (Google, Mozilla, Apple), erreichen Sie darüber bei Problemen. Eine Adresse wie mailto:sie@example.com oder https://example.com. Leer gibt Bragnan seine eigene Adresse an."
+        "about": "Die Dienste, die Benachrichtigungen an Browser übermitteln (Google, Mozilla, Apple), erreichen dich darüber bei Problemen. Eine Adresse wie mailto:du@example.com oder https://example.com. Leer gibt Bragnan seine eigene Adresse an."
       },
       "trusted_proxies": {
         "name": "Proxys vor Bragnan",
@@ -10310,12 +10310,12 @@
       },
       "private_mail": {
         "name": "E-Mail-Server",
-        "about": "E-Mail-Server in Ihrem Netzwerk, die man verbinden darf, auch ohne Verschlüsselung.",
+        "about": "E-Mail-Server in deinem Netzwerk, die man verbinden darf, auch ohne Verschlüsselung.",
         "example": "mail.lan:993"
       },
       "private_calendars": {
         "name": "Kalenderserver",
-        "about": "CalDAV-Server und Kalenderlinks in Ihrem Netzwerk, etwa Nextcloud oder Radicale.",
+        "about": "CalDAV-Server und Kalenderlinks in deinem Netzwerk, etwa Nextcloud oder Radicale.",
         "example": "http://nextcloud.lan:8080"
       },
       "private_apis": {
@@ -10325,17 +10325,17 @@
       },
       "private_mcp": {
         "name": "Werkzeugserver (MCP)",
-        "about": "MCP-Server in Ihrem Netzwerk, die man dem eigenen Assistenten hinzufügen kann.",
+        "about": "MCP-Server in deinem Netzwerk, die man dem eigenen Assistenten hinzufügen kann.",
         "example": "http://tools.lan:3001"
       },
       "private_vaults": {
         "name": "Passwortmanager",
-        "about": "Passwortmanager in Ihrem Netzwerk, aus denen gelesen werden darf, etwa 1Password Connect oder Vaultwarden.",
+        "about": "Passwortmanager in deinem Netzwerk, aus denen gelesen werden darf, etwa 1Password Connect oder Vaultwarden.",
         "example": "http://vault.lan:8087"
       },
       "private_ssh": {
         "name": "Server für den Import",
-        "about": "SSH-Server in Ihrem Netzwerk, von denen man das Gedächtnis eines anderen Assistenten übernehmen kann.",
+        "about": "SSH-Server in deinem Netzwerk, von denen man das Gedächtnis eines anderen Assistenten übernehmen kann.",
         "example": "nas.lan:22"
       },
       "app_registries": {
@@ -10383,7 +10383,7 @@
         "name": "Private Unterhaltungen in der Liste",
         "about": "Ob eine private Unterhaltung in der Liste der Anfragen neben der Sphäre angezeigt wird, bis sie gelöscht wird, mit der verbleibenden Zeit. Jede Person kann ihre eigenen ausblenden.",
         "value_on": "Angezeigt, es sei denn, die Person blendet sie aus",
-        "value_off": "Für alle ausgeblendet; sie bleiben im Speicher, bis sie gelöscht werden"
+        "value_off": "Für alle ausgeblendet; sie bleiben im Gedächtnis, bis sie gelöscht werden"
       },
       "learning": {
         "name": "Lernen aus Anfragen",
@@ -10787,7 +10787,7 @@
       },
       "connect": {
         "name": "Konten verbinden",
-        "help": "Deine E-Mail, Kalender, Laufwerke, Chats, GitHub, APIs und MCP-Server verbinden."
+        "help": "Deine E-Mail, Kalender, Online-Speicher, Chats, GitHub, APIs und MCP-Server verbinden."
       },
       "own_models": {
         "name": "Eigene Modelle",
@@ -10867,7 +10867,7 @@
     },
     "keeps": "Es fragt weiterhin vor dem Bezahlen, der Verwendung eines Tresorgeheimnisses, dem endgültigen Löschen und, nach dem Lesen von außen, vor dem Senden von etwas oder dem Öffnen einer Adresse, die niemand ihm gegeben hat. Ein Administrator kann diese Liste ändern.",
     "opens": "Es öffnet auch den Internetzugang, den Browser und die Werkstatt der Code-Sandbox, sofern der Server eine hat.",
-    "later": "Alles, was ein Modus festlegt, kann später in Administration, Autonomie geändert werden.",
+    "later": "Alles, was ein Modus festlegt, kann später in Verwaltung, Autonomie geändert werden.",
     "changes": {
       "title": "Was „{mode}“ ändert",
       "becomes": "wird zu",
@@ -11198,7 +11198,7 @@
     "contextInfo": "Was er bei seinem letzten Zug gelesen hat, in Token: je voller er ist, desto teurer ist jeder Zug.",
     "stop": "Diesen Helfer stoppen",
     "stopOf": "Stoppen: {name}",
-    "stopSure": "“{name}” stoppen? Die Anfrage läuft ohne ihn weiter, und seine Antwort sagt, was fehlt.",
+    "stopSure": "„{name}“ stoppen? Die Anfrage läuft ohne ihn weiter, und seine Antwort sagt, was fehlt.",
     "shown": "{from} bis {to} von {total}",
     "before": "Vorherige",
     "after": "Nächste",
@@ -11271,7 +11271,7 @@
       "busiest": "Was am meisten verbraucht",
       "part": "Teil",
       "silent": "Die Teile des Servers konnten nicht gelesen werden.",
-      "noManager": "Die Nutzung jedes Teils ist nur bekannt, wenn der Manager installiert ist, in Administration, Server.",
+      "noManager": "Die Nutzung jedes Teils ist nur bekannt, wenn der Manager installiert ist, in Verwaltung, Server.",
       "whose": {
         "sandbox": "Programm",
         "sandboxInfo": "Ein Programm oder ein Browser, den dein Assistent für jemanden ausführt.",
@@ -11308,7 +11308,7 @@
       "mail_commands": "Anfragen per E-Mail",
       "maintenance_private": "Löschen privater Unterhaltungen",
       "maintenance_purge": "Löschen von Abgelaufenem",
-      "manager_backup": "Backup",
+      "manager_backup": "Sicherung",
       "manager_install": "Installieren eines Serverteils",
       "manager_main_domain": "Ändern der Hauptdomain",
       "manager_memory": "Ändern des Speichers eines Dienstes",

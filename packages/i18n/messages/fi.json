@@ -27,7 +27,7 @@
     "searchList": "Etsi tästä listasta",
     "showMore": "Näytä lisää",
     "showLess": "Näytä vähemmän",
-    "useTyped": "Käytä “{text}”",
+    "useTyped": "Käytä ”{text}”",
     "regionHelp": "Amazon S3:n alueet. Jos käytät toista palvelua, kirjoita se, jonka se antaa sinulle.",
     "currencies": {
       "common": "Eniten käytetyt",
@@ -146,8 +146,8 @@
   },
   "header": {
     "shortcuts": "Pikakuvakkeet ylhäällä",
-    "show": "Näytä “{name}” yläpalkissa",
-    "hide": "Poista “{name}” yläpalkista",
+    "show": "Näytä ”{name}” yläpalkissa",
+    "hide": "Poista ”{name}” yläpalkista",
     "themeNow": "Teema: {theme}",
     "workspace": "Avaa työtila {name}"
   },
@@ -205,14 +205,14 @@
       "broken": "Tätä kuvaa ei voi näyttää: tiedosto voi olla vioittunut.",
       "remove": "Poista",
       "removeTitle": "Poista tämä liite?",
-      "removeBody": "“{name}” ei lähetetä viestisi mukana.",
+      "removeBody": "”{name}” ei lähetetä viestisi mukana.",
       "insert": "Lisää",
       "insertHint": "Lisää tämä teksti viestiin kohdistimen kohdalla",
       "insertNamed": "Lisää {name} viestiin",
       "insertTooLong": "Viestin pituus ylittäisi {max, number} merkkiä. Tämä teksti jää liitteeksi.",
       "pastedText": "Liitetty teksti {n}",
       "pastedImage": "Liitetty kuva {n}",
-      "see": "Katso liitettä “{name}”.",
+      "see": "Katso liitettä ”{name}”.",
       "characters": "{count, plural, one {# merkki} other {# merkkiä}}",
       "cut": "Tässä näkyy vain alkuosa. Koko tiedosto lähetetään.",
       "tooMany": "Viesti voi sisältää enintään {max, number} tiedostoa: poista {over, number}."
@@ -250,7 +250,7 @@
     "title": "Tervetuloa Bragnaniin",
     "subtitle": "Luo tämän instanssin ensimmäinen ylläpitäjä.",
     "token": "Asetustunnus",
-    "tokenHelp": "Palvelin tulostaa sen ensimmäisellä käynnistyksellä, tai se annetaan komennolla “bragnan admin bootstrap-token”.",
+    "tokenHelp": "Palvelin tulostaa sen ensimmäisellä käynnistyksellä, tai se annetaan komennolla ”bragnan admin bootstrap-token”.",
     "email": "Sähköposti",
     "password": "Salasana",
     "passwordHelp": "Vähintään {$passwordLength} merkkiä. Salalause on täydellinen.",
@@ -323,7 +323,7 @@
       "outgoing": "Lähtevä sähköposti",
       "server": "Palvelin",
       "calendars": "Kalenterit",
-      "drives": "Asemat",
+      "drives": "Pilvitallennustilat",
       "members": "Jäsenet",
       "roles": "Roolit",
       "autonomy": "Autonomia",
@@ -574,14 +574,14 @@
         "write": "Se muuttaa jotain Bragnanin sisällä, kuten tehtävää tai tiedostoa.",
         "external": "Se toimii Bragnanin ulkopuolella: esimerkiksi lähettää, varaa tai maksaa."
       },
-      "toolsHelpFree": "Täällä Bragnan toimii omillaan ja kysyy vain niitä asioita, jotka ylläpitäjä on pitänyt aina kysyttävien listalla. Alla valitsemasi sääntö on ensisijainen, eikä Bragnan voi koskaan muuttaa sitä.",
-      "freeNote": "Se kysyisi ensin, jos Bragnan olisi varovainen. Täällä se toimii itsenäisesti: valitse “Kysy” tullaksesi kysytyksi.",
+      "toolsHelpFree": "Täällä Bragnan toimii itsestään ja kysyy vain niitä asioita, jotka ylläpitäjä on pitänyt aina kysyttävien listalla. Alla valitsemasi sääntö on ensisijainen, eikä Bragnan voi koskaan muuttaa sitä.",
+      "freeNote": "Se kysyisi ensin, jos Bragnan olisi varovainen. Täällä se toimii itsenäisesti: valitse ”Kysy” tullaksesi kysytyksi.",
       "grants": {
         "title": "Sallittu vastaustesi perusteella",
         "help": "Mitä sallit pidemmäksi aikaa kuin yhden pyynnön, kun Bragnan kysyi sinulta. Peru se, niin se kysyy uudelleen.",
         "addresses": "Avaa mikä tahansa osoite, vaikka luettuaan sisältöä ulkopuolelta",
         "always": "Kunnes perut sen.",
-        "until": "Asti {date}.",
+        "until": "{date} asti.",
         "takeBack": "Peru",
         "takeBackOf": "Peru: {action}"
       },
@@ -642,7 +642,7 @@
           "help": "Tekee ääniä ja tunnelmia: sade, ovi, väkijoukko."
         },
         "speech": {
-          "name": "Ääneen luku",
+          "name": "Puhe",
           "help": "Lukee tekstin ääneen äänitiedostoon. Sinulle vastaava ääni valitaan kohdassa Ääni."
         },
         "automatic": "Malleja ei ole valittu: käytössä on {model} ({provider}), ensimmäisestä yhdistetystä palvelusta, joka pystyy siihen.",
@@ -867,7 +867,7 @@
         "disk": "Tiedostoja ei voitu kirjoittaa tämän palvelimen levylle.",
         "busy": "Tämän mallin toinen asennus oli käynnissä. Yritä uudelleen.",
         "stopped": "Työntekijä pysähtyi latauksen aikana. Yritä uudelleen.",
-        "unknown": "Tämä malli ei ole enää luettelossa.",
+        "unknown": "Tämä malli ei ole enää listassa.",
         "other": "Asennus epäonnistui. Yritä uudelleen."
       },
       "installTitle": "Asenna {name}?",
@@ -890,7 +890,7 @@
       "removeWhat": "Sen tiedostot poistetaan tältä palvelimelta. Voit asentaa sen uudelleen myöhemmin.",
       "removeInUse": "Haku käyttää tätä mallia nyt. Ilman sitä haku löytää vain kirjoittamasi sanat, kunnes valitset toisen mallin.",
       "removeAndWords": "Poista ja hae vain sanoja",
-      "removeWhatByHand": "Sen tiedostot poistetaan tältä palvelimelta. Se ei ole Bragnanin luettelossa, joten sitä ei voi asentaa uudelleen täältä.",
+      "removeWhatByHand": "Sen tiedostot poistetaan tältä palvelimelta. Se ei ole Bragnanin listassa, joten sitä ei voi asentaa uudelleen täältä.",
       "providerIntro": "Tällä palvelimella jaettu tarjoaja muuntaa tekstisi numeroiksi. Verkkosi ulkopuolella oleva tarjoaja vastaanottaa tekstisi.",
       "noShared": "Tarjoajaa ei ole vielä jaettu. Jaa yksi hallinnossa, jaettujen mallien alla.",
       "useProvider": "Käytä tätä palveluntarjoajaa",
@@ -1198,7 +1198,7 @@
         "introEmpty": "Kaikki täällä voivat valita asentamasi mallit kohdasta Mallit.",
         "empty": "Ei vielä yhtään mallia. Valitse yksi luettelosta.",
         "default": "Oletus",
-        "defaultInfo": "Malli, jolla “Tämä palvelin” vastaa niille, jotka eivät ole valinneet sen malleista yhtä.",
+        "defaultInfo": "Malli, jolla ”Tämä palvelin” vastaa niille ihmisille, jotka eivät ole valinneet sen malleista yhtä.",
         "makeDefault": "Aseta oletukseksi"
       },
       "remove": {
@@ -1209,7 +1209,7 @@
         "usedTitle": "Sitä käytetään",
         "places": {
           "profiles": "{count, plural, one {# profiilissa} other {# profiilissa}}",
-          "creations": "{count, plural, one {# luovien mallien luettelossa} other {# luovien mallien luettelossa}}",
+          "creations": "{count, plural, one {# luovien mallien listassa} other {# luovien mallien listassa}}",
           "voices": "{count, plural, one {# henkilön äänelle} other {# henkilön äänelle}}",
           "choices": "{count, plural, one {# henkilö, joka valitsi sen viesteilleen} other {# henkilöä, jotka valitsivat sen viesteilleen}}"
         },
@@ -1253,11 +1253,11 @@
           },
           "idle_minutes": {
             "name": "Minuutit, joiden jälkeen käyttämätön malli poistuu muistista",
-            "help": "Pidempi vastaa nopeammin tauon jälkeen, lyhyempi vapauttaa muistin nopeammin. Suositeltu: {recommended}."
+            "help": "Pidempi vastaa nopeammin tauon jälkeen, lyhyempi vapauttaa muistin nopeammin. Suositus: {recommended}."
           },
           "memory_percent": {
             "name": "Enimmäismuisti, jonka ne saavat täyttää",
-            "help": "Sen yläpuolella mallit poistuvat muistista. Suositeltu: {recommended}%."
+            "help": "Sen yläpuolella mallit poistuvat muistista. Suositus: {recommended}%."
           }
         }
       }
@@ -1323,7 +1323,7 @@
     "rate_limited": "Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.",
     "validation_failed": "Tarkista korostetut kentät.",
     "invalidCredentials": "Virheellinen sähköposti tai salasana.",
-    "invalidSetupToken": "Tämä asetuslinkki ei enää toimi: se on vanhentunut tai uudempi on korvannut sen. Käytä uusinta linkkiä, jonka palvelin tulosti, tai hanki uusi komennolla “bragnan admin bootstrap-token”.",
+    "invalidSetupToken": "Tämä asetuslinkki ei enää toimi: se on vanhentunut tai uudempi on korvannut sen. Käytä uusinta linkkiä, jonka palvelin tulosti, tai hanki uusi komennolla ”bragnan admin bootstrap-token”.",
     "webgl": "3D-renderöinti ei ole käytettävissä; näytetään yksinkertaistettu pallo.",
     "fields": {
       "required": "Tämä kenttä on pakollinen.",
@@ -1474,7 +1474,7 @@
       "main_first": "Valitse ensin pääosoitteesi.",
       "not_yours": "Voit lähettää vain omista osoitteistasi.",
       "members_cannot_install": "Vain ylläpitäjät asentavat uusia sovelluksia tänne. Käytä sen sijaan Pyyntöä.",
-      "member_app_limit": "Jäsenet ovat jo lisänneet niin monta sovellusta kuin sallittu. Käytä sen sijaan Pyyntöä.",
+      "member_app_limit": "Jäsenet ovat jo lisänneet niin monta sovellusta kuin sallittu. Käytä sen sijaan pyyntöä.",
       "incompatible": "Tämä Bragnanin versio ei voi suorittaa tätä sovellusta.",
       "already_requested": "Olet jo pyytänyt tätä sovellusta.",
       "up_to_date": "Tämä sovellus on jo ajan tasalla.",
@@ -1543,15 +1543,15 @@
       "not_set_up": "Tätä palvelua ei ole määritetty tällä palvelimella.",
       "too_few": "Niitä ei ole vielä tarpeeksi.",
       "wireguard_file": "Tämä ei ole WireGuard-tiedosto.",
-      "wireguard_route": "Tämä tiedosto ei päästä kaikkea liikennettä läpi: sen “AllowedIPs”-kentän on oltava 0.0.0.0/0.",
-      "wireguard_endpoint": "Tämä tiedosto ei kerro, mihin yhdistää (sen “Endpoint”-kenttä).",
+      "wireguard_route": "Tämä tiedosto ei päästä kaikkea liikennettä läpi: sen ”AllowedIPs”-kentän on oltava 0.0.0.0/0.",
+      "wireguard_endpoint": "Tämä tiedosto ei kerro, mihin yhdistää (sen ”Endpoint”-kenttä).",
       "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
       "again": "Kirjoita se uudelleen: Bragnan ei lähetä sitä toiseen osoitteeseen ilman sinua.",
       "nothing_to_keep": "Tässä vastauksessa ei ole mitään, mitä säilyttää sovelluksena: ei asetuksia, ei määriä eikä API:a.",
       "api_gone": "Tämän vastauksen käyttämä API ei ole enää yhdistetty. Yhdistä se ensin uudelleen.",
       "personal_data": "Tämä sovellus sisältää jotain henkilökohtaista: korjauta se tai ilmoita, että lähetät sovelluksen sellaisenaan.",
       "no_room": "Tällä palvelimella ei ole tilaa tälle arkistolle. Vapauta tilaa ja yritä uudelleen.",
-      "remembers_nothing": "Muistissa on päällä \"Ei muisteta mitään toistaiseksi\". Poista se käytöstä tuodaksesi.",
+      "remembers_nothing": "Muistissa on päällä ”Ei muisteta mitään toistaiseksi”. Poista se käytöstä tuodaksesi.",
       "upload_again": "Tämän tuonnin arkistoa ei enää ole. Lähetä se uudelleen.",
       "import_not_waiting": "Tämä tuonti ei enää odota vastaustasi.",
       "archive_needed": "Tämä tuonti tarvitsee edelleen arkistonsa.",
@@ -1690,7 +1690,7 @@
     "topic": "Aihe: {title}",
     "topicNew": "Uusi aihe: {title}",
     "memoryUsed": "{count, plural, one {käytetty # muisti} other {käytetty # muistia}}",
-    "fromDocument": "asiakirjasta \"{title}\"",
+    "fromDocument": "asiakirjasta ”{title}”",
     "memoryStatus": {
       "confirmed": "vahvistettu",
       "inferred": "päätelty",
@@ -1698,15 +1698,15 @@
     },
     "attached": "Liitetyt tiedostot",
     "filed": {
-      "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi “{title}” alle.",
-      "openedNew": "Tämä koskee jotain muuta, joten Bragnan avasi sille aiheen: “{title}”.",
-      "joined": "Arkistoitu aiheesi “{title}” alle.",
-      "exists": "Sinulla on jo aihe tästä, “{title}”: pyyntösi on siellä.",
-      "looksLike": "Tämä näyttää toiselta aiheeltasi: “{title}”.",
+      "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi ”{title}” alle.",
+      "openedNew": "Tämä koskee jotain muuta, joten Bragnan avasi sille aiheen: ”{title}”.",
+      "joined": "Arkistoitu aiheesi ”{title}” alle.",
+      "exists": "Sinulla on jo aihe tästä, ”{title}”: pyyntösi on siellä.",
+      "looksLike": "Tämä näyttää toiselta aiheeltasi: ”{title}”.",
       "looksNew": "Tämä näyttää uudelta aiheelta.",
-      "putBack": "Palauta se “{title}” alle",
+      "putBack": "Palauta se ”{title}” alle",
       "keepApart": "Luo uusi aihe tälle pyynnölle",
-      "moveThere": "Siirrä aiheeseen “{title}”",
+      "moveThere": "Siirrä aiheeseen ”{title}”",
       "makeNew": "Luo uusi aihe tälle pyynnölle",
       "stay": "Jätä tähän",
       "learned": "Olet itse jo siirtänyt samankaltaisen pyynnön sinne."
@@ -1721,7 +1721,7 @@
       "move": "Siirrä",
       "new": "Tai luo uusi aihe",
       "create": "Luo ja siirrä",
-      "done": "Siirretty aiheeseen “{title}”.",
+      "done": "Siirretty aiheeseen ”{title}”.",
       "needs": "Valitse ensin aihe listasta.",
       "open_existing": "Valitse olemassa oleva aihe…",
       "open_new": "Luo uusi aihe…",
@@ -1802,7 +1802,7 @@
     "success": "Valmis.",
     "retrying": "{model} ei vastaa. Uusi yritys {seconds, plural, one {# sekunnin} other {# sekunnin}} kuluttua ({attempt}/{attempts}).",
     "retryingNow": "{model} ei vastannut. Yritetään uudelleen ({attempt}/{attempts})…",
-    "stuck": "Se kiersi kehää: aloitti alusta mallilla {model}",
+    "stuck": "Se kiersi kehää, joten {model} aloitti alusta",
     "stoppedAt": {
       "max_steps": "Pysähdyin yhden pyynnön vaiheiden rajaan.",
       "max_tool_calls": "Pysähdyin yhden pyynnön toimintojen rajaan.",
@@ -1900,11 +1900,11 @@
     "topics": "{count, plural, one {# pyyntö} other {# pyyntöä}}",
     "count": "{count, plural, one {# kysymys} other {# kysymystä}}",
     "open": "Avaa tämä pyyntö",
-    "openLabel": "Avaa “{title}”: {state}",
+    "openLabel": "Avaa ”{title}”: {state}",
     "new": "Uusi pyyntö",
     "fold": "Kutista pyynnöt",
     "unfold": "Näytä pyynnöt",
-    "putAway": "Laita “{title}” sivuun",
+    "putAway": "Laita ”{title}” sivuun",
     "putAwayAbout": "Laita se sivuun. Se pysyy viimeaikaisissa pyynnöissäsi ja Toiminnassa.",
     "step": "Vaihe {at}/{count}: {title}",
     "above": "{count, plural, one {# lisää ylhäällä} other {# lisää ylhäällä}}",
@@ -1920,18 +1920,18 @@
       "waiting": "Odottaa sinua",
       "paused": "Keskeytetty",
       "blocked": "Estetty: se ei voinut valmistua",
-      "stopped": "Sinun pysäyttämä",
+      "stopped": "Pysäytit tämän",
       "unread": "Valmis: uusi vastaus",
       "done": "Valmis"
     },
     "news": {
       "unread": "Uusi vastaus: {title}.",
-      "waiting": "“{title}” odottaa sinua.",
-      "blocked": "“{title}” ei voinut valmistua."
+      "waiting": "”{title}” odottaa sinua.",
+      "blocked": "”{title}” ei voinut valmistua."
     },
     "held": {
-      "label": "Jatkaa “{title}”",
-      "about": "Seuraava viestisi jatkaa tätä aihetta, olipa se mikä tahansa.",
+      "label": "Jatkaa ”{title}”",
+      "about": "Seuraava viestisi jatkaa tätä aihetta, ellei se selvästi koske jotain muuta.",
       "leave": "Anna Bragnanin valita seuraavan viestisi aihe"
     },
     "keep": {
@@ -1999,7 +1999,7 @@
     }
   },
   "views": {
-    "drawing": "Piirros…",
+    "drawing": "Piirretään…",
     "table": "Taulukko",
     "chart": "Kaavio",
     "diagram": "Diagrammi",
@@ -2117,8 +2117,8 @@
       "permissions": "Avaa Käyttöoikeudet",
       "waysOut": "Avaa Internet-reitit",
       "fix": "Pyydä Bragnania korjaamaan se",
-      "fixSay": "Kohdetta “{title}” ei voitu lukea palvelusta {api}. Korjaa se.",
-      "fixSaySend": "Painiketta “{title}” ei voitu lähettää kohteeseen {api}. Korjaa se.",
+      "fixSay": "Kohdetta ”{title}” ei voitu lukea palvelusta {api}. Korjaa se.",
+      "fixSaySend": "Painiketta ”{title}” ei voitu lähettää kohteeseen {api}. Korjaa se.",
       "unfinished": "Odota, että vastaus on valmis.",
       "sendTitle": "Lähetetäänkö palveluun {api}?",
       "sendFields": "Täyttämäsi tiedot lähetetään: {fields}.",
@@ -2126,7 +2126,7 @@
       "sendOnce": "Tästä painikkeesta ei kysytä uudelleen.",
       "sendEach": "Tämä poistaa jotain: sinulta kysytään joka kerta.",
       "sentTo": "Lähetetty palveluun {api}.",
-      "said": "{api} vastasi: “{said}”",
+      "said": "{api} vastasi: ”{said}”",
       "changed": "Tämän näyttämä sisältö on juuri muuttunut. Tarkista se ja paina sitten uudelleen.",
       "again": "Täytä uudelleen",
       "problems": {
@@ -2191,7 +2191,7 @@
       "none": "Ei vielä mitään muistissa. Kerro Bragnanille itsestäsi tai lisää muisto.",
       "noResults": "Ei osumia.",
       "results": "Hakutulokset",
-      "fromDocument": "Lähteestä “{title}”",
+      "fromDocument": "Lähteestä ”{title}”",
       "why": "Miksi se tietää tämän?",
       "content": "Teksti",
       "version": "versio {n}",
@@ -2233,7 +2233,7 @@
       "lastUsed": "Viimeksi käytetty",
       "about": "Tietoja",
       "fromMessage": "Viestistäsi",
-      "fromDocument": "Asiakirjasta “{title}”",
+      "fromDocument": "Asiakirjasta ”{title}”",
       "history": "Historia"
     },
     "add": {
@@ -2248,7 +2248,7 @@
       "created": "Muistettu.",
       "duplicate": "Jo tiedossa.",
       "superseded": "Päivitetty; edellinen versio säilyy historiana.",
-      "conflict": "Tallennettu; se on ristiriidassa jonkin muun kanssa, katso “Tarkistettava”.",
+      "conflict": "Tallennettu; se on ristiriidassa jonkin muun kanssa, katso ”Tarkistettava”.",
       "forgotten": "Pyysit unohtamaan tämän aiemmin, joten sitä ei opittu uudelleen.",
       "private": "Bragnan on asetettu olemaan muistamatta mitään toistaiseksi Muistissa."
     },
@@ -2260,10 +2260,10 @@
       "title": "Unohda kaikki",
       "intro": "Poistaa kaikki muistiinpanosi, aiheesi, asiakirjasi ja henkilökorttisi. Keskustelusi säilyvät. Tätä ei voi peruuttaa.",
       "phrase": "unohda kaikki",
-      "type": "Kirjoita “{phrase}” vahvistaaksesi",
+      "type": "Kirjoita ”{phrase}” vahvistaaksesi",
       "button": "Unohda kaikki",
       "done": "Kaikki unohdettiin.",
-      "needs": "Kirjoita “{phrase}” yllä olevaan kenttään ensin."
+      "needs": "Kirjoita ”{phrase}” yllä olevaan kenttään ensin."
     },
     "filing": {
       "title": "Pyynnöt arkistoituvat itsestään",
@@ -2333,7 +2333,7 @@
       "sharedInfo": "Tilan {space} muut jäsenet voivat lukea sen ja heidän Bragnaninsa voi lainata sitä. He eivät voi muuttaa sitä.",
       "sharedByInfo": "{name} jakoi sen tilan {space} jäsenten kanssa: voit lukea sen, mutta et muuttaa sitä.",
       "shareTitle": "Jaa asiakirja",
-      "shareIntro": "Valitsemasi tilan jäsenet voivat lukea “{title}” ja heidän Bragnaninsa voi lainata sitä. Se, mitä Bragnan oppi siitä, pysyy sinun.",
+      "shareIntro": "Valitsemasi tilan jäsenet voivat lukea ”{title}” ja heidän Bragnaninsa voi lainata sitä. Se, mitä Bragnan oppi siitä, pysyy sinun.",
       "shareWith": "Jaa kanssa",
       "shareButton": "Jaa",
       "sharedDone": "Jaettu tilassa {space}."
@@ -2348,7 +2348,7 @@
     "graph": {
       "title": "Tietograafi",
       "intro": "Ihmiset, projektit, paikat ja asiakirjat, jotka Bragnan tuntee, ja miten ne liittyvät toisiinsa. Tämä on sinun tietosi, ei mallin sisäisiä tietoja.",
-      "whole": "Koko graafi",
+      "whole": "Koko verkosto",
       "filter": "Näytä vain",
       "empty": "Ei vielä mitään näytettävää.",
       "explore": "Tutki {name}",
@@ -2394,7 +2394,7 @@
       "self": "Sinä",
       "selfInfo": "Oma korttisi: Bragnan tietää, että se kertoo sinusta, ja täyttää sen, kun kerrot kuka olet.",
       "isSelf": "Tämä olen minä",
-      "isSelfHelp": "Vain yksi kortti on sinun. Jos toisella kortilla oli tämä merkki, se menettää sen ja jää luetteloon.",
+      "isSelfHelp": "Vain yksi kortti on sinun. Jos toisella kortilla oli tämä merkki, se menettää sen ja jää listaan.",
       "name": "Nimi",
       "relationship": "Suhde",
       "nickname": "Lempinimi",
@@ -2407,7 +2407,7 @@
       "turns": "täyttää {age}",
       "duplicates": "Mahdolliset kaksoiskappaleet",
       "duplicatesIntro": "Nämä kortit saattavat olla sama henkilö. Yhdistäminen säilyttää valitsemasi kortin ja siirtää kaiken siihen.",
-      "keep": "Säilytä “{name}”",
+      "keep": "Säilytä ”{name}”",
       "relationshipHint": "Valitse tai kirjoita",
       "relationships": {
         "partner": "Kumppani",
@@ -2464,7 +2464,7 @@
       "you": "sinä",
       "remove": "Poista",
       "removeTitle": "Poista tietopohjasta",
-      "removeConfirm": "Poistetaanko “{title}” ja sen aikaisemmat versiot? Kukaan tilassa ei enää löydä sitä.",
+      "removeConfirm": "Poistetaanko ”{title}” ja sen aikaisemmat versiot? Kukaan tilassa ei enää löydä sitä.",
       "removed": "Poistettu tietokannasta."
     }
   },
@@ -2503,11 +2503,11 @@
     },
     "proposals": {
       "title": "Bragnan voi säästää sinulta tämän",
-      "approval": "{count, plural, one {Hyväksyit “{name}” {count} pyynnössä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?} other {Hyväksyit “{name}” {count} pyynnöissä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?}}",
+      "approval": "{count, plural, one {Hyväksyit ”{name}” {count} pyynnössä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?} other {Hyväksyit ”{name}” {count} pyynnöissä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?}}",
       "allow": "Salli se tästä lähtien",
       "ask": "Kysy minulta edelleen",
       "allowed": "Bragnan ei enää kysy sitä. Voit perua tämän täällä: {place}.",
-      "notification": "{count, plural, one {Poistit {count} viestin “{name}” avaamatta sitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?} other {Poistit {count} viestiä “{name}” peräkkäin avaamatta niitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?}}",
+      "notification": "{count, plural, one {Poistit {count} viestin ”{name}” avaamatta sitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?} other {Poistit {count} viestiä ”{name}” peräkkäin avaamatta niitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?}}",
       "stop": "Lopeta niiden lähettäminen",
       "send": "Lähetä niitä edelleen",
       "stopped": "Nämä viestit jäävät nyt sovellukseen. Voit perua tämän täällä: {place}."
@@ -2515,11 +2515,11 @@
     "learned": {
       "title": "Mitä Bragnan on oppinut",
       "none": "Ei vielä mitään. Kun korjaat jotain yllä lueteltua, näet sen täällä.",
-      "goes": "Kuuluu aiheeseen “{title}”",
-      "not": "ei aiheeseen “{title}”",
+      "goes": "Kuuluu aiheeseen ”{title}”",
+      "not": "ei aiheeseen ”{title}”",
       "notNew": "ei erilliseen aiheeseen",
       "top": "Menee Tiedostojen ylimmälle tasolle",
-      "list": "Lista: “{title}”",
+      "list": "Lista: ”{title}”",
       "noList": "Ilman listaa",
       "labels": "Tunnisteet: {names}",
       "noLabels": "Ilman tunnisteita",
@@ -2539,7 +2539,7 @@
     "search": "Hae",
     "view": "Näkymä",
     "views": {
-      "list": "Luettelo",
+      "list": "Lista",
       "board": "Taulu",
       "calendar": "Kalenteri"
     },
@@ -2554,8 +2554,8 @@
     "newPlaceholder": "Mitä pitää tehdä?",
     "add": "Lisää",
     "listLabel": "Tehtävät",
-    "complete": "Merkitse “{title}” valmiiksi",
-    "reopen": "Avaa uudelleen “{title}”",
+    "complete": "Merkitse ”{title}” valmiiksi",
+    "reopen": "Avaa uudelleen ”{title}”",
     "columnEmpty": "Täällä ei ole mitään.",
     "statuses": {
       "todo": "Tekemättä",
@@ -2585,17 +2585,17 @@
     },
     "lists": {
       "manage": "Hallitse listoja ja tunnisteita",
-      "title": "Luettelot, projektit ja tunnisteet",
-      "intro": "Luettelon poistaminen siirtää sen tehtävät takaisin saapuneisiin.",
-      "lists": "Luettelot ja projektit",
+      "title": "Listat, projektit ja tunnisteet",
+      "intro": "Listan poistaminen siirtää sen tehtävät takaisin saapuneisiin.",
+      "lists": "Listat ja projektit",
       "name": "Nimi",
       "kind": "Tyyppi",
       "kinds": {
-        "list": "Luettelo",
+        "list": "Lista",
         "project": "Projekti"
       },
       "color": "Väri",
-      "none": "Ei luetteloita vielä.",
+      "none": "Ei listoja vielä.",
       "open": "{count, plural, one {# avoin} other {# avointa}}",
       "archive": "Arkistoi",
       "unarchive": "Palauta",
@@ -2644,7 +2644,7 @@
       "addSubtask": "Lisää alitehtävä",
       "waitsFor": "Odottaa",
       "noDependencies": "Ei odota mitään.",
-      "removeDependency": "Lopeta odottaminen \"{title}\"",
+      "removeDependency": "Lopeta odottaminen ”{title}”",
       "blocking": "Estää: {titles}",
       "addDependency": "Odota toista tehtävää…",
       "noCandidates": "Ei muita avoimia tehtäviä tässä työtilassa.",
@@ -2664,14 +2664,14 @@
       "newList": "Uusi lista…",
       "newLabel": "Uusi tunniste…",
       "noLabels": "Ei mitään",
-      "addNamed": "Lisää “{name}”",
+      "addNamed": "Lisää ”{name}”",
       "percent": "Edistyminen prosentteina",
-      "agentHelp": "Merkitsee tehtävän “Bragnanille”, jotta se löytää sen, kun kysyt mitä sille on jäljellä. Mikään ei käynnisty itsestään: kysy siltä, kun haluat sen tehtäväksi.",
+      "agentHelp": "Merkitsee tehtävän ”Bragnanille”, jotta se löytää sen, kun kysyt mitä sille on jäljellä. Mikään ei käynnisty itsestään: kysy siltä, kun haluat sen tehtäväksi.",
       "agentAsk": "Pyydä sitä nyt",
       "agentAskHelp": "Valmistelee pyynnön chatissa. Luet sen ja lähetät sen.",
-      "agentRequest": "Työskentele tehtäväni “{title}” parissa.",
-      "deleteAsk": "Poista “{title}”? Sitä ei voi palauttaa.",
-      "deleteWithSubtasks": "{count, plural, one {Poistetaanko “{title}” ja sen alitehtävä? Niitä ei voi palauttaa.} other {Poistetaanko “{title}” ja sen # alitehtävää? Niitä ei voi palauttaa.}}"
+      "agentRequest": "Työskentele tehtäväni ”{title}” parissa.",
+      "deleteAsk": "Poista ”{title}”? Sitä ei voi palauttaa.",
+      "deleteWithSubtasks": "{count, plural, one {Poistetaanko ”{title}” ja sen alitehtävä? Niitä ei voi palauttaa.} other {Poistetaanko ”{title}” ja sen # alitehtävää? Niitä ei voi palauttaa.}}"
     },
     "linkKinds": {
       "run": "keskustelu",
@@ -2849,7 +2849,7 @@
         "files": "Tiedostot",
         "apps": "Sovellukset",
         "github": "GitHub",
-        "system": "Hallinta",
+        "system": "Hallinto",
         "general": "Muut"
       },
       "delivery": {
@@ -2879,12 +2879,12 @@
       },
       "create": "Aseta muistutus",
       "set": "Muistutus asetettu.",
-      "tip": "Voit myös sanoa sen Bragnanille: “Muistuta minua torstaina kello 9 soittamaan pankkiin.”",
+      "tip": "Voit myös sanoa sen Bragnanille: ”Muistuta minua torstaina kello 9 soittamaan pankkiin.”",
       "coming": "Tulevat muistutukset",
       "none": "Ei tulevia muistutuksia.",
       "delete": "Peruuta tämä muistutus",
       "deleteNamed": "Peruuta muistutus {text}",
-      "deleteConfirm": "Peruuta muistutus “{text}”?"
+      "deleteConfirm": "Peruuta muistutus ”{text}”?"
     },
     "proposalsTitle": "Ihmisten pyytämät"
   },
@@ -2960,7 +2960,7 @@
         "email": "Lähetetty osoitteeseen {address}.",
         "chat": "Lähetetty."
       },
-      "unseen": "Ei mitään näytöllä? Tietokoneesi tai puhelimesi piilottaa sen: tarkista sen ilmoitusasetukset ja \"Älä häiritse\" -tila.",
+      "unseen": "Ei mitään näytöllä? Tietokoneesi tai puhelimesi piilottaa sen: tarkista sen ilmoitusasetukset ja ”Älä häiritse” -tila.",
       "unseenEmail": "Sähköposti ei ole perillä? Katso roskapostikansiosta.",
       "reasons": {
         "expired": "Tämä laite ei enää vastaanota ilmoituksia, joten se poistettiin. Ota ne siellä uudelleen käyttöön.",
@@ -2969,7 +2969,7 @@
         "serverError": "Push-palvelulla on ongelma (vastaus {status}). Yritä myöhemmin uudelleen.",
         "unreachable": "Tämä palvelin ei tavoittanut push-palvelua. Tarkista sen internetyhteys ja palomuuri.",
         "rateLimited": "Liian monta viimeisen tunnin aikana. Yritä myöhemmin uudelleen.",
-        "mailAccount": "Palvelimen lähtevä sähköposti ei toimi. Ylläpitäjä voi testata sen kohdasta Ylläpito, Lähtevä sähköposti.",
+        "mailAccount": "Palvelimen lähtevä sähköposti ei toimi. Ylläpitäjä voi testata sen kohdasta Hallinta, Lähtevä sähköposti.",
         "mailRefused": "Sähköpostipalvelin hylkäsi viestin osoitteelle {address}.",
         "window": "WhatsApp sallii Bragnanin kirjoittaa vain 24 tunnin sisällä viimeisestä viestistäsi. Kirjoita sille ensin.",
         "other": "Sitä ei voitu toimittaa."
@@ -2991,9 +2991,9 @@
     "queued": "Suoritus jonossa.",
     "delete": "Poista",
     "deleteNamed": "Poista {name}",
-    "deleteConfirm": "Poistetaanko automaatio “{name}” ja sen historia?",
+    "deleteConfirm": "Poistetaanko automaatio ”{name}” ja sen historia?",
     "newTitle": "Uusi automaatio",
-    "editTitle": "Muokkaa “{name}”",
+    "editTitle": "Muokkaa ”{name}”",
     "backToList": "Takaisin listaan",
     "create": "Luo",
     "moreOptions": "Lisää vaihtoehtoja",
@@ -3109,7 +3109,7 @@
       "button": "Esikatselu",
       "title": "Seuraavat suoritukset",
       "none": "Tämä aikataulu ei koskaan käynnisty.",
-      "taskTitle": "Ensimmäinen tehtävä: “{title}”"
+      "taskTitle": "Ensimmäinen tehtävä: ”{title}”"
     },
     "webhook": {
       "intro": "Ulkoinen järjestelmä käynnistää tämän automaation allekirjoitetulla HTTP-pyynnöllä. Luo salaisuus tallennuksen jälkeen.",
@@ -3122,7 +3122,7 @@
       "shownOnce": "Kopioi se nyt: sitä ei näytetä enää uudelleen",
       "url": "URL-osoite",
       "secret": "Salaisuus",
-      "howTo": "Lähetä POST-pyyntö, jossa on X-Bragnan-Timestamp (Unix-sekunteina) ja X-Bragnan-Signature: v1='<hex-HMAC-SHA256 “timestamp.body” -arvo salaisuudella>'.",
+      "howTo": "Lähetä POST-pyyntö, jossa on X-Bragnan-Timestamp (Unix-sekunteina) ja X-Bragnan-Signature: v1='<hex-HMAC-SHA256 ”timestamp.body” -arvo salaisuudella>'.",
       "copy": "Kopioi {what}",
       "copyShort": "Kopioi",
       "copied": "Kopioitu"
@@ -3154,7 +3154,7 @@
       "cancel": "Peruuta",
       "causes": {
         "schedule": "Aikataulu",
-        "catch_up": "Kiinniotto",
+        "catch_up": "Kiinniottaminen",
         "once": "Kerran",
         "event": "Tapahtuma",
         "webhook": "Webhook",
@@ -3218,7 +3218,7 @@
     "on": "Päällä",
     "schedule": {
       "change": "Muuta",
-      "title": "Milloin “{name}” suoritetaan",
+      "title": "Milloin ”{name}” suoritetaan",
       "minutes": "Muutaman minuutin välein",
       "calendar": "Kalenterin mukaan",
       "everyMinutes": "Joka (minuutti)",
@@ -3242,13 +3242,13 @@
       "testedInfo": "Bragnan ajoi tämän version kerran hiekkalaatikossa ja se päättyi ilman virhettä. Sen tuloste on alla.",
       "testFailed": "Testi epäonnistui",
       "testFailedInfo": "Bragnanin viimeisin testi tästä versiosta päättyi virheeseen. Sen tuloste on alla: pyydä Bragnania korjaamaan se.",
-      "approvedLine": "“{name}”: versio {version} on hyväksytty ja se toimii.",
-      "declinedLine": "“{name}”: mikään versio ei odota hyväksyntääsi.",
+      "approvedLine": "”{name}”: versio {version} on hyväksytty ja se toimii.",
+      "declinedLine": "”{name}”: mikään versio ei odota hyväksyntääsi.",
       "open": "Avaa",
       "approved": "Hyväksytty. Se toimii seuraavasta kerrasta lähtien.",
       "declined": "Hylätty. Tämä versio ei koskaan toimi.",
-      "reviewTitle": "Hyväksy ohjelma “{name}”?",
-      "newVersionTitle": "“{name}”: hyväksy versio {version}?",
+      "reviewTitle": "Hyväksy ohjelma ”{name}”?",
+      "newVersionTitle": "”{name}”: hyväksy versio {version}?",
       "waiting": "Odottaa sinua",
       "waitingInfo": "Mikään uusi ei toimi ennen kuin hyväksyt. Siihen asti jo hyväksytty versio, jos sellainen on, jatkaa toimintaa.",
       "approveHint": "Hyväksyminen antaa tämän ohjelman toimia aikataulunsa mukaan, käyttää vain näitä sivustoja ja herättää Bragnan kuten yllä on kirjoitettu. Jokainen muutos kysyy sinulta uudelleen.",
@@ -3393,7 +3393,7 @@
     "restoreNamed": "Palauta {name}",
     "deleteForever": "Poista pysyvästi",
     "deleteForeverNamed": "Poista {name} pysyvästi",
-    "deleteForeverConfirm": "Poistetaanko “{name}” ja kaikki sen versiot pysyvästi? Tätä ei voi peruuttaa.",
+    "deleteForeverConfirm": "Poistetaanko ”{name}” ja kaikki sen versiot pysyvästi? Tätä ei voi peruuttaa.",
     "favorite": "Lisää suosikkeihin",
     "unfavorite": "Poista suosikeista",
     "favoriteNamed": "Lisää {name} suosikkeihin",
@@ -3425,8 +3425,8 @@
       "label": "Missä tiedostot ovat",
       "bragnan": "Bragnanin tiedostot",
       "none": "Tiedostosi Google Drivessa, OneDrivessa, Dropboxissa, Nextcloudissa tai S3:ssa voivat näkyä myös täällä.",
-      "connect": "Yhdistä levy",
-      "manage": "Asemat"
+      "connect": "Yhdistä pilvitallennustila",
+      "manage": "Pilvitallennustilat"
     },
     "versions": {
       "title": "Versiot",
@@ -3472,7 +3472,7 @@
       }
     },
     "path": "Kansion polku",
-    "results": "Tulokset haulle “{q}”",
+    "results": "Tulokset haulle ”{q}”",
     "sorting": {
       "waiting": "{count, plural, one {# tiedosto voitaisiin lajitella} other {# tiedostoa voitaisiin lajitella}}",
       "review": "Tarkista",
@@ -3484,12 +3484,12 @@
       "editRule": "Muokkaa sääntöä",
       "empty": "Ei vielä sääntöjä. Tiedostot pysyvät siellä, minne ne saapuvat.",
       "needFolder": "Luo ensin kansio: säännöt lajittelevat tiedostot kansioihin.",
-      "enabled": "Sääntö “{name}” päällä",
+      "enabled": "Sääntö ”{name}” päällä",
       "run": "Lajittele olemassa olevat tiedostot",
       "ran": "{moved, plural, one {# tiedosto siirretty} other {# tiedostoa siirretty}}, {suggested, plural, one {# ehdotus} other {# ehdotusta}}",
       "edit": "Muokkaa",
       "delete": "Poista",
-      "deleteConfirm": "Poistetaanko sääntö “{name}”? Sen jo siirtämät tiedostot pysyvät paikoillaan.",
+      "deleteConfirm": "Poistetaanko sääntö ”{name}”? Sen jo siirtämät tiedostot pysyvät paikoillaan.",
       "check": "Esikatsele",
       "save": "Tallenna sääntö",
       "fields": {
@@ -3531,17 +3531,17 @@
         "import": "Tuonnit"
       },
       "summary": {
-        "contains": "Nimi sisältää “{text}”"
+        "contains": "Nimi sisältää ”{text}”"
       },
       "preview": {
         "matches": "{count, plural, =0 {Yksikään kansioiden ulkopuolella oleva tiedosto ei täsmää nyt.} one {# kansioiden ulkopuolella oleva tiedosto täsmää nyt:} other {# kansioiden ulkopuolella olevaa tiedostoa täsmää nyt:}}",
         "duplicate": "jo kansiossa",
         "more": "ja {count} lisää"
       },
-      "moveTo": "Siirrä “{file}” kansioon {folder}",
-      "movedTo": "“{file}” <arrow></arrow> {folder}",
-      "byRule": "Sääntö “{rule}”",
-      "duplicate": "Sama sisältö on jo olemassa nimellä “{name}”.",
+      "moveTo": "Siirrä ”{file}” kansioon {folder}",
+      "movedTo": "”{file}” <arrow></arrow> {folder}",
+      "byRule": "Sääntö ”{rule}”",
+      "duplicate": "Sama sisältö on jo olemassa nimellä ”{name}”.",
       "accept": "Siirrä",
       "dismiss": "Hylkää",
       "undo": "Peru",
@@ -3596,10 +3596,10 @@
     "lastTest": "Viimeksi testattu {date}",
     "test": "Testaa",
     "activate": "Käytä uusille lähetyksille",
-    "activateConfirm": "Lähetetäänkö uudet lähetykset tallennustilaan “{name}”?",
+    "activateConfirm": "Lähetetäänkö uudet lähetykset tallennustilaan ”{name}”?",
     "activated": "Uudet lähetykset menevät nyt tähän tallennustilaan",
     "delete": "Poista",
-    "deleteConfirm": "Poistetaanko tallennustila “{name}”?",
+    "deleteConfirm": "Poistetaanko tallennustila ”{name}”?",
     "s3Help": "Mikä tahansa S3-yhteensopiva palvelu: Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO… Avaimet salataan tällä palvelimella eikä niitä näytetä enää koskaan. Testi kirjoittaa, lukee ja poistaa pienen tiedoston.",
     "save": "Lisää ja testaa",
     "fields": {
@@ -3635,7 +3635,7 @@
       "route": "{from} <arrow></arrow> {to}",
       "progress": "Kopioinnin edistyminen",
       "copied": "{done} / {total} kopioitu ({size} / {totalSize})",
-      "failedCount": "{count, plural, one {# epäonnistui} other {# epäonnistuivat}}",
+      "failedCount": "{count, plural, one {# epäonnistui} other {# epäonnistui}}",
       "objects": "{count, plural, one {# versio} other {# versiota}} · {size}",
       "status": {
         "copying": "Kopioidaan",
@@ -3661,7 +3661,7 @@
       "rollback": "Palaa takaisin",
       "rollbackConfirm": "Luetaanko jokainen tiedosto uudelleen vanhasta tallennustilasta? Uuteen tallennustilaan tehdyt kopiot poistetaan.",
       "deleteSource": "Poista vanhat kopiot",
-      "deleteSourceConfirm": "Poistetaanko jokainen siirretty tiedosto kohteesta “{name}”? Et voi enää palata takaisin.",
+      "deleteSourceConfirm": "Poistetaanko jokainen siirretty tiedosto kohteesta ”{name}”? Et voi enää palata takaisin.",
       "needsBoth": "Valitse ensin kaksi eri paikkaa.",
       "needsPreview": "Suorita ensin esikatselu nähdäksesi, mikä siirtyy.",
       "statusInfo": {
@@ -3880,7 +3880,7 @@
       "save": "Tallenna",
       "expiryPlaceholder": "KK/VV",
       "cardHelp": "Avustaja ei koskaan näe tätä korttia: se täyttää kassan sillä ja maksaa vain, kun hyväksyt tai ostosääntö sallii sen. Virtuaalikortti, jolla on kulutusraja ja jota monet pankit tarjoavat, on turvallisin valinta.",
-      "codeDropping": "Poista valinta kohdasta \"Poista kertakäyttökoodi\" syöttääksesi uuden."
+      "codeDropping": "Poista valinta kohdasta ”Poista kertakäyttökoodi” syöttääksesi uuden."
     },
     "show": "Näytä",
     "hide": "Piilota",
@@ -3892,7 +3892,7 @@
     "empty": "Ei mitään kopioitavaa.",
     "edit": "Muokkaa",
     "delete": "Poista",
-    "confirmDelete": "Poistetaanko “{name}”? Sitä ei voi palauttaa.",
+    "confirmDelete": "Poistetaanko ”{name}”? Sitä ei voi palauttaa.",
     "expired": "Tämä kohde on vanhentunut: sitä ei voi enää käyttää. Muokkaa sitä asettaaksesi uudet arvot ja uuden päivämäärän.",
     "pending": "Bragnan tallensi tämän kirjautumisen rekisteröitymistä varten, jota se ei vahvistanut. Säilytä se, jos tili on olemassa; muussa tapauksessa poista se.",
     "keep": "Säilytä",
@@ -3915,7 +3915,7 @@
     },
     "sharing": {
       "title": "Jakaminen",
-      "intro": "Henkilöt, joiden kanssa jaat, voivat nähdä ja kopioida sen, mutta eivät koskaan muuttaa tai jakaa sitä uudelleen. Voit peruuttaa pääsyn milloin tahansa.",
+      "intro": "Ihmiset, joiden kanssa jaat, voivat nähdä ja kopioida sen, mutta eivät koskaan muuttaa tai jakaa sitä uudelleen. Voit peruuttaa pääsyn milloin tahansa.",
       "with": "Jaa kanssa",
       "share": "Jaa",
       "revoke": "Peruuta",
@@ -3999,7 +3999,7 @@
         "url": "Osoite",
         "token": "Connect-tunnus",
         "allowed": "Paikalliset osoitteet, jotka ylläpitäjäsi sallii: {origins}. Muiden lähteiden on käytettävä julkista HTTPS-osoitetta.",
-        "publicOnly": "Vain julkisia HTTPS-osoitteita voidaan lukea. Jos haluat lukea palvelinta verkossasi, ylläpitäjä voi sallia sen kohdassa Ylläpito, Verkko ja luottamus.",
+        "publicOnly": "Vain julkisia HTTPS-osoitteita voidaan lukea. Jos haluat lukea palvelinta verkossasi, ylläpitäjä voi sallia sen kohdassa Hallinta, Verkko ja luottamus.",
         "read": "Lue kohteet",
         "found": "{count, plural, one {# kohde} other {# kohdetta}} löydetty.",
         "previewTable": "Kohteet salasanojen hallintaohjelmassa",
@@ -4091,7 +4091,7 @@
       "rulesHelp": "Avustaja kysyy sinulta ennen jokaista maksua, paitsi jos sääntö sallii sen: yhden kaupan sivustolla, enintään tiettyyn summaan, valinnaisesti yhdelle tuotteelle, kuukausittaisen katon alla ja tiettyyn päivämäärään asti. Sivun on näytettävä maksettu summa. Pankkisi vahvistus (3-D Secure) tulee aina takaisin sinulle.",
       "noRules": "Ei sääntöä: jokaista maksua kysytään.",
       "ruleLine": "{merchant}: enintään {amount} {currency}",
-      "product": "vain “{product}”",
+      "product": "vain ”{product}”",
       "anyProduct": "mikä tahansa tuote",
       "cap": "{spent} / {cap} {currency} tässä kuussa",
       "spent": "{spent} {currency} tässä kuussa",
@@ -4199,7 +4199,7 @@
       },
       "sandbox": "Sandbox",
       "sandboxInfo": "Liikkeeseenlaskijan testiympäristö: sen kortit eivät maksa mitään.",
-      "live": "Live",
+      "live": "Tuotanto",
       "environment": "Ympäristö",
       "default": "Oletus",
       "defaultInfo": "Liikkeeseenlaskija, jolla avustaja tekee kortteja.",
@@ -4254,7 +4254,7 @@
         "fills": "Avustajan täyttämä",
         "fillsInfo": "Liikkeeseenlaskija antaa numeron Bragnanille maksutapahtuman hetkellä: avustaja täyttää sen.",
         "personFills": "Täytät itse",
-        "personFillsInfo": "Liikkeeseenlaskija ei koskaan anna korttinumeroita palvelimelle: avustaja luovuttaa kassan ja täytät kortin tiedot liikkeeseenlaskijan sovelluksesta.",
+        "personFillsInfo": "Liikkeeseenlaskija ei koskaan anna korttinumeroita palvelimelle: avustaja luovuttaa kassan ja sinä täytät kortin tiedot liikkeeseenlaskijan sovelluksesta.",
         "singleUse": "Kertakäyttöinen",
         "singleUseInfo": "Kortti lakkaa toimimasta yhden maksun jälkeen, tapahtuipa mitä tahansa.",
         "approval": "Hyväksytty sovelluksessa",
@@ -4305,7 +4305,7 @@
       "noIssuerFound": "Ei tällaista liikkeeseenlaskijaa",
       "where": "Missä: {regions} · Kortit valuutoissa {currencies}",
       "businessOnly": "Vain yritystileille: älä käytä henkilökohtaisiin menoihin.",
-      "personFillsHelp": "Tämä liikkeeseenlaskija ei koskaan anna korttinumeroita Bragnanille: kassalla avustaja luovuttaa ja täytät kortin tiedot liikkeeseenlaskijan sovelluksesta.",
+      "personFillsHelp": "Tämä liikkeeseenlaskija ei koskaan anna korttinumeroita Bragnanille: kassalla avustaja luovuttaa ja sinä täytät kortin tiedot liikkeeseenlaskijan sovelluksesta.",
       "getCredentials": "Hae tunnistetiedot osoitteesta {name}",
       "docs": "API-dokumentaatio",
       "label": "Nimi",
@@ -4393,13 +4393,13 @@
     "labelHelp": "Näkyy laitteissasi, kunnes laite nimeää itsensä.",
     "create": "Luo yhdistämiskoodi",
     "steps": {
-      "mobile": "Valitse Bragnan-sovelluksessa \"Skannaa koodi\" ja skannaa tämä QR-koodi, tarkista sitten, että sovellus näyttää saman instanssiaavaimen.",
+      "mobile": "Valitse Bragnan-sovelluksessa ”Skannaa koodi” ja skannaa tämä QR-koodi, tarkista sitten, että sovellus näyttää saman instanssiaavaimen.",
       "extension": "Syötä Bragnan-laajennukseen tämä osoite ja koodi, tarkista sitten, että se näyttää saman instanssiaavaimen.",
       "cli": "Suorita tämä komento tietokoneellasi. Se tarkistaa tämän palvelimen avaimen ennen koodin lähettämistä.",
       "desktop": "Selaimesi kysyy, saako se avata Bragnanin: hyväksy, niin sovellus yhdistyy itsestään. Jos mitään ei tapahdu, paina painiketta tai kirjoita tämä koodi sovellukseen."
     },
     "qrAlt": "QR-koodi laitteen yhdistämiseksi tähän Bragnaniin",
-    "install": "bragnan-ohjelmaa ei ole vielä sillä tietokoneella? Oppaassa kerrotaan, miten se asennetaan Linuxissa ja macOS:ssä.",
+    "install": "Eikö bragnan-ohjelmaa ole vielä sillä tietokoneella? Oppaassa kerrotaan, miten se asennetaan Linuxissa ja macOS:ssä.",
     "server": "Palvelin",
     "code": "Kertakäyttökoodi",
     "copyCode": "Kopioi koodi",
@@ -4408,15 +4408,15 @@
     "fingerprint": "Palvelimen sormenjälki (laite tarkistaa sen)",
     "waiting": "Odotetaan laitetta… Koodi toimii kerran ja päättyy {minutes}:{seconds}.",
     "expired": "Tämä koodi on vanhentunut. Luo uusi.",
-    "paired": "Laite on yhdistetty. Se näkyy alla olevassa luettelossa.",
+    "paired": "Laite on yhdistetty. Se näkyy alla olevassa listassa.",
     "cancel": "Peruuta",
     "close": "Sulje",
     "devices": "Kirjautuneet laitteet",
     "openApp": "Avaa Bragnan-sovellus",
     "connect": {
       "title": "Yhdistä tämä tietokone",
-      "asks": "Bragnan-sovellus kohteessa “{name}” pyytää yhdistämistä tiliisi.",
-      "asksUnnamed": "Bragnan-sovellus tällä tietokoneella pyytää yhdistämistä tiliisi.",
+      "asks": "Laitteen ”{name}” Bragnan-sovellus pyytää saada yhdistää tiliisi.",
+      "asksUnnamed": "Tämän tietokoneen Bragnan-sovellus pyytää saada yhdistää tiliisi.",
       "account": "Tili: {email}",
       "gives": "Se avaa Bragnanisi omassa ikkunassaan, kirjautuneena sinuna, ja näyttää ilmoituksesi. Voit katkaista yhteyden milloin tahansa kohdassa Oma Bragnan, Laitteet.",
       "careful": "Jatka vain, jos olet juuri pyytänyt tätä tämän tietokoneen sovelluksessa. Jos sivu tai viesti ohjasi sinut tänne, sulje tämä sivu.",
@@ -4424,7 +4424,7 @@
       "done": "Tämä tietokone on yhdistetty. Voit sulkea tämän sivun ja palata sovellukseen.",
       "invalid": "Tämä osoite ei ole täydellinen. Avaa Bragnan-sovellus tietokoneellasi, kirjoita Bragnanisi osoite, niin se avaa tämän sivun uudelleen itsestään."
     },
-    "desktopHelp": "Bragnan-sovellus Linuxille, Windowsille ja macOS:lle avaa Bragnanisi omassa ikkunassaan, ilmoituksilla ja pikakuvakkeella. Asenna se, kirjoita sitten Bragnanisi osoite siihen: se riittää. Jo asennettu? Koodi yhdistää sen täältä."
+    "desktopHelp": "Linuxin, Windowsin ja macOS:n Bragnan-sovellus avaa Bragnanisi omassa ikkunassaan, ja siinä on ilmoitukset ja pikanäppäin. Asenna se ja kirjoita siihen Bragnanisi osoite: se riittää. Onko se jo asennettu? Koodi yhdistää sen täältä."
   },
   "people": {
     "forMe": "Kutsut sinulle",
@@ -4554,7 +4554,7 @@
     "removed": "Pääsyavain poistettu.",
     "add": "Lisää pääsyavain",
     "name": "Nimi",
-    "nameHelp": "Erotellaksesi pääsyavaimet toisistaan, kuten “Puhelin” tai “Kannettava”.",
+    "nameHelp": "Erotellaksesi pääsyavaimet toisistaan, kuten ”Puhelin” tai ”Kannettava”.",
     "password": "Bragnan-salasanasi",
     "passwordHelp": "Sitten selaimesi pyytää sinua vahvistamaan laitteellasi.",
     "create": "Luo pääsyavain",
@@ -4579,13 +4579,13 @@
     "create": "Luo API-tunnus",
     "createShort": "Luo tunnus",
     "name": "Nimi",
-    "nameHelp": "Mikä sitä käyttää, kuten “Varmuuskopiointikomentosarja”.",
+    "nameHelp": "Mikä sitä käyttää, kuten ”Varmuuskopiointikomentosarja”.",
     "access": "Käyttöoikeus",
     "lifetime": "Vanhenee",
     "days": "{count, plural, one {# päivä} other {# päivää}}",
     "password": "Bragnan-salasanasi",
-    "createdTitle": "Tunnus “{name}” luotu",
-    "createdHelp": "Kopioi se nyt: se näytetään vain kerran. Lähetä se muodossa “Authorization: Bearer '<token>'”.",
+    "createdTitle": "Tunnus ”{name}” luotu",
+    "createdHelp": "Kopioi se nyt: se näytetään vain kerran. Lähetä se muodossa ”Authorization: Bearer '<token>'”.",
     "copy": "Kopioi",
     "copied": "Kopioitu",
     "done": "Valmis"
@@ -4624,7 +4624,7 @@
       "database": {
         "title": "Tietokanta",
         "ok": "Tietokanta vastaa ja sen {migrations} siirrosta on otettu käyttöön.",
-        "pending": "{pending, plural, one {# tietokannan siirros} other {# tietokannan siirrosta}} odottaa. Suorita \"bragnan db migrate\" ja käynnistä Bragnan uudelleen.",
+        "pending": "{pending, plural, one {# tietokannan siirros} other {# tietokannan siirrosta}} odottaa. Suorita ”bragnan db migrate” ja käynnistä Bragnan uudelleen.",
         "down": "Tietokanta ei vastaa tai sen siirroksia ei voida lukea.",
         "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa OK:ksi."
       },
@@ -4692,7 +4692,7 @@
       },
       "backups": {
         "title": "Varmuuskopiot",
-        "unknown": "Varmuuskopiot tehdään Bragnanin ulkopuolella, joten se ei näe niitä. Varmista, että \"make backup\" tai isäntäsi varmuuskopiot toimivat säännöllisesti, ja testaa palautus.",
+        "unknown": "Varmuuskopiot tehdään Bragnanin ulkopuolella, joten se ei näe niitä. Varmista, että ”make backup” tai isäntäsi varmuuskopiot toimivat säännöllisesti, ja testaa palautus.",
         "ok": "{days, plural, =0 {Viimeisin varmuuskopio tehtiin tänään.} one {Viimeisin varmuuskopio tehtiin eilen.} other {Viimeisin varmuuskopio tehtiin # päivää sitten.}}",
         "old": "Viimeisin varmuuskopio on {days} päivää vanha. Tee yksi nyt ja aseta ne toimimaan joka yö.",
         "never": "Varmuuskopiota ei ole vielä tehty. Kadonnut levy menettäisi kaiken.",
@@ -4895,7 +4895,7 @@
     "channel": "Kanava: {channel}",
     "checkedAt": "viimeksi tarkistettu {time}",
     "errors": {
-      "unreachable": "Viimeisin tarkistus ei päässyt käsiksi julkaisuluetteloon kolmen yrityksen jälkeen. Alla olevat versiot ovat peräisin viimeisestä onnistuneesta tarkistuksesta. Uusi yritys tehdään kuuden tunnin kuluessa tai napsauttamalla Tarkista nyt.",
+      "unreachable": "Viimeisin tarkistus ei päässyt käsiksi julkaisulistaan kolmen yrityksen jälkeen. Alla olevat versiot ovat peräisin viimeisestä onnistuneesta tarkistuksesta. Uusi yritys tehdään kuuden tunnin kuluessa tai napsauttamalla Tarkista nyt.",
       "not_published": "Sitä julkaistaan, ja sen lista tulee viimeisenä: Bragnan katsoo uudelleen vartin kuluttua. Alla olevat versiot ovat peräisin viimeisestä onnistuneesta tarkistuksesta.",
       "no_answer": "Tarkistus odottaa palvelimen työntekijää, joka ei ole vielä ottanut sitä vastaan. Jos tämä jatkuu, katso Health.",
       "bad_signature": "Julkaisulista hylättiin: sen allekirjoitus ei vastaa julkaisuavainta. Mitään siitä ei näytetä.",
@@ -4928,7 +4928,7 @@
     "rollbackRestore": "Tämä versio muuttaa tietokantaa pysyvästi: palataksesi versioon {version}, palauta tekemäsi varmuuskopio (tee restore), ja käynnistä {version} uudelleen.",
     "checkNowOff": "Kytke tarkistukset päälle ensin.",
     "checksLabel": "Etsi uusia versioita",
-    "checksHelp": "Kuuden tunnin välein Bragnan lukee allekirjoitetun julkaisuluettelon.",
+    "checksHelp": "Kuuden tunnin välein Bragnan lukee allekirjoitetun julkaisulistan.",
     "availableMany": "Bragnan {version} on saatavilla, {count} versiota sinun versionsi jälkeen. Jokaisen muutosloki kertoo, mitä se muuttaa.",
     "noBundle": "Tämä versio ei listaa käyttöönotto tiedostojaan: päivitä se käsin.",
     "managerSilent": "Hallinta ei vastaa. Tarkista, että sen kontti on käynnissä.",
@@ -5012,7 +5012,7 @@
       "enabled": "Käytössä",
       "enabledHint": "Kun pois päältä, sen työkalut ja käyttöliittymä eivät ole käytettävissä; sen tiedot säilytetään.",
       "pinned": "Pysy tässä versiossa",
-      "pinnedHint": "Uudempia versioita ei tarjota ennen kuin otat tämän pois käytöstä.",
+      "pinnedHint": "Uudempia versioita ei tarjota ennen kuin poistat tämän käytöstä.",
       "export": "Vie sen tiedot ({size} KB)",
       "rollback": "Palaa versioon {version}",
       "uninstall": "Poista asennus",
@@ -5066,8 +5066,8 @@
       "storage": "Säilytä omia tietojaan, enintään {mb} Mt",
       "secret": "Käytä sille antamaasi salaista tietoa: {name} (se ei koskaan näe arvoa)",
       "notifications": "Lähetä sinulle ilmoituksia",
-      "toolWrite": "Muuta tietojaan työkalulla “{tool}”",
-      "toolExternal": "Toimi Bragnanin ulkopuolella työkalulla “{tool}” (kysyy ensin lupaasi)",
+      "toolWrite": "Muuta tietojaan työkalulla ”{tool}”",
+      "toolExternal": "Toimi Bragnanin ulkopuolella työkalulla ”{tool}” (kysyy ensin lupaasi)",
       "apiRead": "Lue {asks} kohteesta {api} valitsemasi yhteyden kautta",
       "apiSend": "Lähetä {asks} kohteeseen {api}, kun painat sen painiketta"
     },
@@ -5081,7 +5081,7 @@
     },
     "frame": {
       "confirmTitle": "Sallitaanko tämä toiminto?",
-      "confirmBody": "{app} haluaa suorittaa työkalun “{tool}”.",
+      "confirmBody": "{app} haluaa suorittaa työkalun ”{tool}”.",
       "allow": "Salli",
       "deny": "Älä salli",
       "declined": "Et sallinut tätä toimintoa.",
@@ -5118,7 +5118,7 @@
     },
     "python": {
       "title": "Python-sovellukset",
-      "intro": "Sovelluksia voidaan kirjoittaa Pythonilla sekä JavaScriptillä. Niiden suoritusympäristö (noin {$pythonMb} Mt) ladataan tämän version julkaisusta, kun otat ne käyttöön, tarkistetaan ja poistetaan, kun otat ne pois käytöstä.",
+      "intro": "Sovelluksia voidaan kirjoittaa Pythonilla sekä JavaScriptillä. Niiden suoritusympäristö (noin {$pythonMb} Mt) ladataan tämän version julkaisusta, kun otat ne käyttöön, tarkistetaan ja poistetaan, kun poistat ne käytöstä.",
       "label": "Salli Pythonilla kirjoitetut sovellukset",
       "hint": "Jokainen Python-sovelluksen kutsu käynnistää tulkki: hieman hitaampi kuin JavaScript. Avustaja kirjoittaa Python-sovelluksia vain, kun joku pyytää sellaista.",
       "ready": "Valmis",
@@ -5242,7 +5242,7 @@
       "title": "Kuka asentaa sovelluksia",
       "intro": "Ylläpitäjät tuovat sovelluksia luettelosta tälle instanssille. Kun sovellus on täällä, jokainen jäsen asentaa sen itselleen; se, mitä yksi jäsen tekee sillä, ei koskaan tavoita toista.",
       "members": "Jäsenet voivat asentaa sovelluksia luettelosta myös",
-      "membersHint": "Muuten he pyytävät sinua Pyynnöllä, ja sinulle ilmoitetaan.",
+      "membersHint": "Muuten he pyytävät sinua pyynnöllä, ja sinulle ilmoitetaan.",
       "used": "Jäsenet toivat {used} / {limit} sovelluksesta, joita he saavat lisätä.",
       "change": "Muuta rajaa",
       "limitTitle": "Sovelluksia, joita jäsenet voivat lisätä",
@@ -5273,7 +5273,7 @@
       "missing": "{name} odottaa yhteyttä: {apis}.",
       "setUp": "Määritä",
       "askSetUp": "Pyydä Bragnania määrittämään se puolestani",
-      "askSetUpSay": "Määritä sovellus “{name}” ({id}) puolestani: etsi, mitä API-yhteyksiäni se tarvitsee, ja yhdistä se.",
+      "askSetUpSay": "Määritä sovellus ”{name}” ({id}) puolestani: etsi, mitä API-yhteyksiäni se tarvitsee, ja yhdistä se.",
       "title": "Määritä {name}",
       "intro": "Valitse, minkä yhteyksiesi kautta sovellus toimii. Avaimesi pysyvät holvissasi: sovellus ei koskaan näe niitä.",
       "listLabel": "API:t, joita tämä sovellus tarvitsee",
@@ -5287,15 +5287,15 @@
       "otherApis": "Muut API:si",
       "add": "Lisää yhteys",
       "otherTitle": "Käytetäänkö toista API:a?",
-      "otherBody": "Tämän sovelluksen API on {api}. Yhteydellä “{connection}” sen lukemat tiedot eivät välttämättä näy, ja sen painikkeet lähettävät sinne.",
+      "otherBody": "Tämän sovelluksen API on {api}. Yhteydellä ”{connection}” sen lukemat tiedot eivät välttämättä näy, ja sen painikkeet lähettävät sinne.",
       "otherConfirm": "Käytä silti",
       "openApis": "Avaa omat API:t",
       "turnOn": "Ota käyttöön",
       "allowChanges": "Salli muutokset",
       "problems": {
-        "off": "“{connection}” on pois päältä.",
-        "waiting": "“{connection}” odottaa hyväksyntääsi.",
-        "read_only": "“{connection}” voidaan lukea, mutta ei muuttaa: tämän sovelluksen painikkeet eivät voi lähettää mitään."
+        "off": "”{connection}” on pois päältä.",
+        "waiting": "”{connection}” odottaa hyväksyntääsi.",
+        "read_only": "”{connection}” voidaan lukea, mutta ei muuttaa: tämän sovelluksen painikkeet eivät voi lähettää mitään."
       }
     }
   },
@@ -5310,7 +5310,7 @@
     "reviewIntro": "Bragnan voi käyttää uutta taitoa tai muuttaa olemassa olevaa vain, kun hyväksyt sen.",
     "status": {
       "review": "Tarkistettava",
-      "disabled": "Pois päältä"
+      "disabled": "Pois käytöstä"
     },
     "source": {
       "user": "Sinun kirjoittamasi",
@@ -5719,7 +5719,7 @@
       },
       "price-watch": {
         "title": "Seuraa hintaa",
-        "description": "Seuraa hintaa tai varastosaldoa ja kertoo, kun se on kannattava."
+        "description": "Seuraa hintaa tai osaketta ja kertoo, kun se on kannattava."
       },
       "project-plan": {
         "title": "Suunnittele projekti",
@@ -5859,7 +5859,7 @@
         "improveBody": "Tässä on, mikä muuttuisi. Ennen kuin hyväksyt, Bragnan seuraa edelleen nykyistä tekstiäsi.",
         "improveAccept": "Käytä uutta tekstiä",
         "merge": "Bragnan ehdottaa kahden taidon yhdistämistä",
-        "mergeBody": "Tämä taito kattaisi myös “{other}”, ja “{other}” poistettaisiin käytöstä. Voit palauttaa sen myöhemmin.",
+        "mergeBody": "Tämä taito kattaisi myös ”{other}”, ja ”{other}” poistettaisiin käytöstä. Voit palauttaa sen myöhemmin.",
         "mergeAccept": "Yhdistä ne",
         "retire": "Bragnan ehdottaa tämän taidon poistamista käytöstä",
         "retireBody": "Sitä ei ole käytetty pitkään aikaan. Se pysyy listallasi, ja voit ottaa sen uudelleen käyttöön.",
@@ -6196,8 +6196,8 @@
     "key": {
       "title": "Avain",
       "intro": "Se säilytetään holvissasi, lähetetään vain tälle API:lle, eikä sitä koskaan näytetä avustajalle.",
-      "current": "Käytössä oleva avain on holvissasi kohteessa “{name}”.",
-      "replaces": "Kokeiltu ensin, sitten säilytetty holvissasi. Kun “{name}” luotiin tänne yksinomaan tälle API:lle, uusi avain korvaa vanhan siellä; muuten se saa oman kohteen.",
+      "current": "Käytössä oleva avain on holvissasi kohteessa ”{name}”.",
+      "replaces": "Kokeiltu ensin, sitten säilytetty holvissasi. Kun ”{name}” luotiin tänne yksinomaan tälle API:lle, uusi avain korvaa vanhan siellä; muuten se saa oman kohteen.",
       "savedIn": "Kokeiltu ensin, sitten säilytetty holvissasi. Avain, joka on jo siellä, käytetään sieltä, eikä sitä tallenneta kahdesti.",
       "new": "Uusi avain",
       "vault": "Holvistani",
@@ -6411,8 +6411,8 @@
   "workshop": {
     "title": "Verstas",
     "intro": "Tila, jossa avustajasi asentaa ohjelmistoja ja säilyttää ne seuraavaa kertaa varten: työkalut, kirjastot, kokonaiset projektit. Pyydä jotain, joka tarvitsee ohjelmaa, ja se asentaa sen tänne suostumuksellasi.",
-    "unused": "Täällä ei ole vielä mitään. Kysy esimerkiksi: “Asenna ffmpeg ja muunna tämä video MP3:ksi.”",
-    "apart": "Verstaasi on erillään tästä palvelimesta, tiedostoistasi ja holvistasi. Sen sisältö ei kuulu Bragnanin varmuuskopioihin: asennettujen ohjelmien luettelo kuuluu, jotta ne voidaan asentaa uudelleen.",
+    "unused": "Täällä ei ole vielä mitään. Kysy esimerkiksi: ”Asenna ffmpeg ja muunna tämä video MP3:ksi.”",
+    "apart": "Verstaasi on erillään tästä palvelimesta, tiedostoistasi ja holvistasi. Sen sisältö ei kuulu Bragnanin varmuuskopioihin: asennettujen ohjelmien lista kuuluu, jotta ne voidaan asentaa uudelleen.",
     "off": "Verstas on kytketty pois päältä täällä. Ylläpitäjä voi kytkeä sen päälle.",
     "offAdmin": "Verstas on kytketty pois päältä. Päälle kytkettynä jokainen henkilö saa oman verstaansa; mitään ei asenneta tälle palvelimelle itselleen.",
     "ask": "Pyydä ylläpitäjiä ottamaan se käyttöön",
@@ -6440,7 +6440,7 @@
     "uninstall": "Poista asennus {name}",
     "uninstallConfirm": "Poistatko {name} asennuksen? Muut verstaan ohjelmistot saattavat tarvita sitä.",
     "lost": "Ohjelmisto ei ole enää täällä",
-    "lostHow": "Tämä luettelo on Bragnanin varmuuskopiosta, mutta itse verstas on tyhjä: se oli toisella palvelimella tai se on kadonnut.",
+    "lostHow": "Tämä lista on Bragnanin varmuuskopiosta, mutta itse verstas on tyhjä: se oli toisella palvelimella tai se on kadonnut.",
     "reinstall": "Asenna kaikki uudelleen",
     "snapshots": "Tallennetut kopiot",
     "snapshotsIntro": "Verstas tallennetaan ennen jokaista asennusta ja kun pyydät. Kolme viimeisintä säilytetään.",
@@ -6465,7 +6465,7 @@
     "new": "Kouluta malli",
     "none": "Ei vielä mallia. Laita taulukko (CSV) Tiedostoihin, kouluta sitten malli täällä tai kysy avustajaltasi.",
     "all": "Kaikki mallit",
-    "foresees": "Ennustaa “{target}” tiedostosta {file}",
+    "foresees": "Ennustaa ”{target}” tiedostosta {file}",
     "oneAtATime": "Yksi malli kerrallaan: odota koulutettavaa mallia tai pysäytä se.",
     "stop": "Pysäytä",
     "step": "Vaihe {part} / {parts}.",
@@ -6565,7 +6565,7 @@
         "category": "Arvaus antaa aina yleisimmän arvon.",
         "number": "Arvaus antaa aina keskimmäisen arvon."
       },
-      "byTime": "Sivuun jätetyt rivit ovat uusimpia sarakkeen “{column}” mukaan.",
+      "byTime": "Sivuun jätetyt rivit ovat uusimpia sarakkeen ”{column}” mukaan.",
       "atRandom": "Ne valittiin satunnaisesti ennen kaikkea muuta; malli oppi {count, plural, one {# muusta rivistä} other {# muusta rivistä}}."
     },
     "measures": {
@@ -6598,7 +6598,7 @@
       "few_rows": "{count, plural, one {Vain # rivi} other {Vain # riviä}} opittavaksi: nämä mittarit ovat karkeita.",
       "first_rows": "Taulukko on pitkä: {count, plural, one {ensimmäinen # rivi} other {ensimmäiset # riviä}} käytettiin.",
       "rare_values": "Liian harvinaiset arvot oppimiseen jätettiin pois: {values}.",
-      "too_good": "Tämä on epäilyttävän hyvä. “{values}” saattaa paljastaa vastauksen, esimerkiksi jos se täytetään jälkikäteen. Kouluta uudelleen ilman sitä, jos näin on."
+      "too_good": "Tämä on epäilyttävän hyvä. ”{values}” saattaa paljastaa vastauksen, esimerkiksi jos se täytetään jälkikäteen. Kouluta uudelleen ilman sitä, jos näin on."
     },
     "matters": {
       "title": "Mikä merkitsee eniten",
@@ -6664,7 +6664,7 @@
       "too_large": "Tämä taulukko on liian suuri koulutettavaksi täällä. Pidä vähemmän rivejä tai sarakkeita.",
       "unknown_column": "Tämä sarake ei ole enää taulukossa. Valitse taulukko uudelleen.",
       "no_target": "Saraketta, jota ennustetaan, ei ole enää taulukossa.",
-      "target_not_a_number": "Ennustettava sarake ei koostu numeroista. Valitse \"Yksi muutamasta arvosta\".",
+      "target_not_a_number": "Ennustettava sarake ei koostu numeroista. Valitse ”Yksi muutamasta arvosta”.",
       "too_few_rows": "Liian harvalla rivillä on arvo, josta oppia. Muutama sata on hyvä alku.",
       "target_constant": "Ennustettavalla sarakkeella on aina sama arvo: ei ole mitään ennustettavaa.",
       "target_changes": "Viimeisimmillä riveillä ei ole samoja arvoja kuin vanhimmilla. Kouluta ilman päivämäärää tai ryhmittele arvot.",
@@ -6684,7 +6684,7 @@
     "delete": {
       "title": "Poista tämä harjoitus",
       "intro": "Sen raportti ja vastaukset poistuvat. Malli ja sen luomat taulukot jäävät Tiedostoihin.",
-      "confirm": "Poistetaanko “{name}” ja sen raportti? Mallin tiedosto jää Tiedostoihin.",
+      "confirm": "Poistetaanko ”{name}” ja sen raportti? Mallin tiedosto jää Tiedostoihin.",
       "do": "Poista"
     }
   },
@@ -6813,7 +6813,7 @@
     "delete": {
       "title": "Poista se",
       "intro": "Esimerkkeineen. Malli jää sen kouluttaneeseen palveluun.",
-      "confirm": "Poistetaanko “{name}” ja sen esimerkit?",
+      "confirm": "Poistetaanko ”{name}” ja sen esimerkit?",
       "do": "Poista",
       "wait": "Pysäytä se ensin."
     },
@@ -6976,7 +6976,7 @@
     "delete": {
       "title": "Poista se",
       "intro": "Raporttinsa kanssa. Sen kohtaus ja oppimansa jäävät Tiedostoihin.",
-      "confirm": "Poistetaanko “{name}” ja sen raportti?",
+      "confirm": "Poistetaanko ”{name}” ja sen raportti?",
       "do": "Poista"
     },
     "reasons": {
@@ -7035,9 +7035,9 @@
       "too_large": "Palvelin vastasi liian suurella tietomäärällä.",
       "timeout": "Palvelimen vastaus kesti liian kauan.",
       "refused": "Palvelin ilmoitti virheestä.",
-      "not_oauth": "Tämä palvelin pyytää pääsyä, mutta ei tarjoa Bragnanin käytettävissä olevaa sisäänkirjautumista. Anna sen sijaan käyttötunnus.",
+      "not_oauth": "Tämä palvelin pyytää pääsyä, mutta ei tarjoa Bragnanin käytettävissä olevaa sisäänkirjautumista. Anna sen sijaan käyttöoikeustunnus.",
       "no_pkce": "Tämän palvelimen sisäänkirjautuminen ei ole tarpeeksi turvallinen (ei PKCE).",
-      "no_registration": "Tämä palvelin ei salli Bragnanin rekisteröityä sisäänkirjautumista varten. Anna sen sijaan käyttötunnus.",
+      "no_registration": "Tämä palvelin ei salli Bragnanin rekisteröityä sisäänkirjautumista varten. Anna sen sijaan käyttöoikeustunnus.",
       "invalid_response": "Palvelimen sisäänkirjautuminen vastasi odottamattomalla tavalla."
     },
     "endpoint": {
@@ -7116,9 +7116,9 @@
     "lastUsed": "käytetty {date}",
     "scopes": "Käyttöoikeudet: {scopes}",
     "help": {
-      "mail": "Palvelu ei enää hyväksy tätä yhteyttä. Käytä \"Kirjaudu uudelleen\" -toimintoa sähköpostitilillä.",
-      "mcp": "Palvelin ei enää hyväksy tätä yhteyttä. Käytä \"Kirjaudu uudelleen\" -toimintoa palvelimella Muut sovellukset (MCP) -kohdassa.",
-      "drive": "Palvelu ei enää hyväksy tätä yhteyttä. Käytä \"Kirjaudu uudelleen\" -toimintoa asemassa Asemat-kohdassa."
+      "mail": "Palvelu ei enää hyväksy tätä yhteyttä. Käytä ”Kirjaudu uudelleen” -toimintoa sähköpostitilillä.",
+      "mcp": "Palvelin ei enää hyväksy tätä yhteyttä. Käytä ”Kirjaudu uudelleen” -toimintoa palvelimella Muut sovellukset (MCP) -kohdassa.",
+      "drive": "Palvelu ei enää hyväksy tätä yhteyttä. Käytä ”Kirjaudu uudelleen” -toimintoa pilvitallennustilassa Pilvitallennustilat-kohdassa."
     },
     "check": "Tarkista",
     "checkOk": "Palvelu hyväksyy edelleen tämän yhteyden.",
@@ -7199,7 +7199,7 @@
     "ended": "Selain on suljettu.",
     "waiting": "Odotetaan ensimmäistä kuvaa sivusta…",
     "surface": "Verkkosivu: napsauta kuvaa, kirjoita näppäimistöllä",
-    "picture": "Kuva sivusta “{title}”",
+    "picture": "Kuva sivusta ”{title}”",
     "type": "Kirjoita sivulle",
     "typeHint": "Siirtyy sivulla valittuun kenttään. Piilotetaan kirjoittaessasi.",
     "send": "Lähetä",
@@ -7431,7 +7431,7 @@
         "title": "Se sisältää jotain henkilökohtaista",
         "body": "Kaikki, jotka asentavat tämän sovelluksen, näkisivät sen. Bragnan voi poistaa sen puolestasi, tai voit lähettää sovelluksen sellaisenaan.",
         "fix": "Pyydä Bragnania korjaamaan se",
-        "fixSay": "Sovellusluonnos “{name}” ({id}) sisältää turvatarkastuksen mukaan jotain henkilökohtaista. Poista se, rakenna sovellus uudelleen ja kerro, mitä muutit.",
+        "fixSay": "Sovellusluonnos ”{name}” ({id}) sisältää turvatarkastuksen mukaan jotain henkilökohtaista. Poista se, rakenna sovellus uudelleen ja kerro, mitä muutit.",
         "first": "Korjauta se tai ilmoita, että lähetät sovelluksen sellaisenaan.",
         "keep": "Lähetä muuttamatta mitään",
         "keepHint": "Se, mitä tarkastus löysi, jää sovellukseen kaikkien nähtäväksi."
@@ -7518,12 +7518,12 @@
       "total": "Yhteensä",
       "left": "Puutarhabudjetista jää <b>{left}</b> terassille."
     },
-    "offlineReply": "Offline-testimalli (yhtään tekoälypalvelua ei ole yhdistetty): Vastaanotettu viestisi “{request}”. Yhdistä mallipalvelu kohdassa Oma Bragnan <arrow></arrow> Mallit saadaksesi oikeita vastauksia.",
+    "offlineReply": "Offline-testimalli (yhtään tekoälypalvelua ei ole yhdistetty): Vastaanotettu viestisi ”{request}”. Yhdistä mallipalvelu kohdassa Oma Bragnan <arrow></arrow> Mallit saadaksesi oikeita vastauksia.",
     "install": "Asenna Bragnan",
     "docs": "Dokumentaatio",
     "loading": "Ladataan demoa",
     "failed": "Demo ei latautunut. Lataa sivu uudelleen yrittääksesi uudelleen.",
-    "unknownReply": "Tämä on demo: se vastaa vain “Kokeile kysyä” -kohdan pyyntöihin. Asenna Bragnan omalle palvelimellesi kysyäksesi siltä mitä tahansa.",
+    "unknownReply": "Tämä on demo: se vastaa vain ”Kokeile kysyä” -kohdan pyyntöihin. Asenna Bragnan omalle palvelimellesi kysyäksesi siltä mitä tahansa.",
     "hide": "Pienennä tämä muistiinpano",
     "show": "Tämä on demo: avaa muistiinpano",
     "current": "käytössä"
@@ -7805,7 +7805,7 @@
       "outcomesInfo": {
         "new": "Jotain, mitä Bragnan ei vielä tiennyt.",
         "updated": "Se täydentää jotain, minkä Bragnan jo tiesi.",
-        "conflict": "Se on ristiriidassa jonkin Bragnanin tietämän kanssa. Valitse, kumpi on oikein, muistissa."
+        "conflict": "Se on ristiriidassa jonkin Bragnanin tietämän kanssa. Valitse, kumpi on oikein, Muistissa."
       }
     },
     "methods": {
@@ -8007,7 +8007,7 @@
     "open": "Avaa Palvelin asentaaksesi sen",
     "manager": {
       "none": "Bragnan voi asentaa ja poistaa nämä osat painikkeilla, kun sen hallintaohjelma toimii. Lisätäksesi hallintaohjelman, suorita tämä komento palvelimella siinä kansiossa, johon Bragnan asennettiin (/opt/bragnan, ellet valinnut toista). Jokaisella osalla on myös oma komentonsa.",
-      "silent": "Hallinnoija ei vastaa. Tarkista, että sen säiliö toimii tällä komennolla palvelimella siinä kansiossa, johon Bragnan on asennettu:",
+      "silent": "Hallintaohjelma ei vastaa. Tarkista, että sen säiliö toimii tällä komennolla palvelimella siinä kansiossa, johon Bragnan on asennettu:",
       "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
       "needed": "Tämä painike tarvitsee hallintaohjelman. Yllä oleva komento lisää sen.",
       "notAnswering": "Tämä painike tarvitsee hallintaohjelman, joka ei vastaa."
@@ -8177,7 +8177,7 @@
       "passwordWhy": "Tämä vaikuttaa koko palvelimeen.",
       "start": "Aloita",
       "done": "Valmis.",
-      "failed": "Se ei toiminut.",
+      "failed": "Se ei onnistunut.",
       "log": "Mitä asentaja sanoi viimeksi",
       "restartNote": "Bragnan käynnistyy uudelleen lähellä loppua: tämä sivu saattaa lakata vastaamasta minuutiksi.",
       "reload": "Lataa Bragnan uudelleen",
@@ -8185,7 +8185,7 @@
       "close": "Sulje",
       "steps": {
         "preparing": "Valmistellaan…",
-        "verifying": "Tarkistetaan allekirjoitettua julkaisua ja sen tiedostoja",
+        "verifying": "Tarkistetaan allekirjoitettu julkaisu ja sen tiedostot",
         "finishing": "Annetaan meneillään olevan loppua",
         "backing_up": "Varmuuskopioidaan",
         "downloading": "Ladataan uutta versiota",
@@ -8428,7 +8428,7 @@
     "calendarsOf": "{name}:n kalenterit",
     "shown": "Näytetään",
     "label": "Nimi Bragnanissa",
-    "labelHint": "Antaa sinun sanoa \"työkalenterissani\".",
+    "labelHint": "Antaa sinun sanoa ”työkalenterissani”.",
     "checkAndAdd": "Tarkista ja lisää",
     "added": "Kalenteri lisätty.",
     "editTitle": "Muokkaa {name}",
@@ -8473,7 +8473,7 @@
     }
   },
   "drives": {
-    "title": "Tallennustilat",
+    "title": "Pilvitallennustilat",
     "intro": "Omia pilvitallennustilojasi Bragnanin tiedostojen rinnalla. Jokainen on vain sinun: kukaan muu, ei heidän avustajansa, näe sitä, ellei ylläpitäjä jaa omaansa. Selaa niitä Tiedostot-sovelluksella; avustajasi lukee niitä ja kysyy sinulta ennen kuin muuttaa mitään.",
     "empty": "Ei vielä yhtään tallennustilaa yhdistetty. Lisää yksi alta.",
     "add": {
@@ -8505,7 +8505,7 @@
     },
     "help": {
       "active": "Tallennustila vastaa.",
-      "needs_sign_in": "Käytä \"Kirjaudu uudelleen\" antaaksesi Bragnanille pääsyn uudelleen.",
+      "needs_sign_in": "Käytä ”Kirjaudu uudelleen” antaaksesi Bragnanille pääsyn uudelleen.",
       "unreachable": "Tallennustila ei vastannut. Käytä Tarkista yrittääksesi myöhemmin uudelleen.",
       "refused": "Palvelin kielsi pääsyn. Poista tämä tallennustila ja yhdistä se uudelleen oikealla salasanalla tai avaimella."
     },
@@ -8528,11 +8528,11 @@
     "removeConfirm": "Poistetaanko {name} Bragnanista? Tallennustilassa ei poisteta mitään.",
     "removed": "Poistettu. Bragnanin pääsy peruutettiin.",
     "removedNotRevoked": "Poistettu täältä. {service} ei vahvistanut: poista Bragnanin pääsy tililtäsi myös siellä.",
-    "added": "Asema yhdistetty.",
+    "added": "Pilvitallennustila yhdistetty.",
     "share": {
       "action": "Jaa",
       "title": "Jaa {name}",
-      "intro": "Valittujen työtilojen henkilöt näkevät tämän aseman Tiedostoissa, ja heidän avustajansa voi käyttää sitä sinun pääsysi kautta. Valitse, saavatko he muuttaa myös tiedostoja.",
+      "intro": "Valittujen työtilojen henkilöt näkevät tämän pilvitallennustilan Tiedostoissa, ja heidän avustajansa voi käyttää sitä sinun pääsysi kautta. Valitse, saavatko he muuttaa myös tiedostoja.",
       "noWorkspace": "Et ole vielä missään jaetussa työtilassa.",
       "pickFirst": "Valitse työtila ensin.",
       "canWrite": "Voi muuttaa tiedostoja",
@@ -8561,11 +8561,11 @@
       "pathStyleHelp": "Tarvitaan MinIO:ssa ja joissakin muissa palveluissa.",
       "connect": "Yhdistä",
       "refused": "Palvelin hylkäsi tämän käyttäjätunnuksen ja salasanan (tai avaimen).",
-      "notAllowed": "Tämä osoite on yksityisessä verkossa: ota käyttöön \"Yksityisessä verkossa\" (vain ylläpitäjät)."
+      "notAllowed": "Tämä osoite on yksityisessä verkossa: ota käyttöön ”Yksityisessä verkossa” (vain ylläpitäjät)."
     },
     "browser": {
-      "results": "Tulokset haulle \"{q}\"",
-      "search": "Etsi tästä asemasta nimen perusteella",
+      "results": "Tulokset haulle ”{q}”",
+      "search": "Etsi tästä pilvitallennustilasta nimen perusteella",
       "clearSearch": "Tyhjennä haku",
       "path": "Sijainti asemassa",
       "readOnly": "Tämä asema on jaettu kanssasi vain luku -oikeuksilla.",
@@ -8770,19 +8770,19 @@
       "storage_migration_start": "Aloitti tiedostojen siirtämisen toiseen tallennuspaikkaan",
       "task_delete": "Poisti tehtävän",
       "vault_confirm": "Vahvisti avustajan tallentaman kirjautumisen",
-      "vault_create": "Lisäsi kohteen säilöön",
-      "vault_delete": "Poisti kohteen säilöstä",
+      "vault_create": "Lisäsi kohteen holviin",
+      "vault_delete": "Poisti kohteen holvista",
       "vault_export": "Vein säilön",
-      "vault_grant": "Salli avustajan käyttää säilön kohdetta",
-      "vault_import": "Toi säilöön",
-      "vault_reveal": "Näytti säilön salaisuuden",
-      "vault_share": "Jakoi säilön kohteen",
+      "vault_grant": "Salli avustajan käyttää holvin kohdetta",
+      "vault_import": "Toi holviin",
+      "vault_reveal": "Näytti holvin salaisuuden",
+      "vault_share": "Jakoi holvin kohteen",
       "vault_source_connect": "Yhdisti salasananhallinnan",
       "vault_source_disconnect": "Katkaisi salasananhallinnan yhteyden",
-      "vault_two_factor_added": "Lisäsi kertakoodit säilön kohteeseen",
-      "vault_unshare": "Lopetti säilön kohteen jakamisen",
-      "vault_update": "Muutti säilön kohdetta",
-      "vault_update_fields": "Muutti säilön kohteen kenttiä",
+      "vault_two_factor_added": "Lisäsi kertakoodit holvin kohteeseen",
+      "vault_unshare": "Lopetti holvin kohteen jakamisen",
+      "vault_update": "Muutti holvin kohdetta",
+      "vault_update_fields": "Muutti holvin kohteen kenttiä",
       "workspace_create": "Loi tilan",
       "workspace_member_left": "Poistui tilasta",
       "workspace_member_removed": "Poisti jäsenen tilasta",
@@ -9175,7 +9175,7 @@
       "add": "Lisää tili tai organisaatio",
       "empty": "Sovellusta ei ole vielä asennettu millekään tilillesi tai organisaatiollesi.",
       "suspended": "Keskeytetty",
-      "suspendedInfo": "Sen omistaja keskeytti sovelluksen: Bragnan ei voi käyttää sitä ennen kuin se jatkaa sitä.",
+      "suspendedInfo": "Sen omistaja keskeytti sovelluksen: Bragnan ei voi käyttää sitä ennen kuin hän jatkaa sitä.",
       "organization": "Organisaatio",
       "personal": "Henkilökohtainen tili",
       "allRepositories": "Kaikki repositoriot ({count})",
@@ -9243,12 +9243,12 @@
       "notConnected": "Yhdistä GitHub ensin Oma Bragnanissa.",
       "reconnect": "GitHub ei enää hyväksy yhteyttäsi: yhdistä uudelleen Oma Bragnanissa.",
       "connect": "Yhdistä GitHub",
-      "repository": "Arkisto",
-      "repositoryPlaceholder": "Valitse arkisto",
+      "repository": "Repositorio",
+      "repositoryPlaceholder": "Valitse repositorio",
       "noRepository": "Ei arkistoa, johon voit työntää. Lisää se GitHubissa (Oma Bragnan, GitHub).",
       "branch": "Haara",
       "branchHelp": "Tyhjä: oletushaara. Kirjoita uuden haaran nimi luodaksesi sen siitä.",
-      "emptyRepository": "Bragnanilla ei ole oikeutta luoda arkistoja: luo tyhjä arkisto GitHubissa ja anna sovellukselle pääsy siihen.",
+      "emptyRepository": "Bragnanilla ei ole oikeutta luoda repositorioita: luo tyhjä repositorio GitHubissa ja anna sovellukselle pääsy siihen.",
       "holdsSecrets": "Jotkut rivit näyttävät salaisuuksilta: poista ne ensin.",
       "chooseFirst": "Valitse ensin repositorio.",
       "store": "Tallenna GitHubiin",
@@ -9312,7 +9312,7 @@
     },
     "admin": {
       "title": "Mallin valinta viestiä kohden",
-      "intro": "Voivatko ihmiset valita viestilaatikosta mallin, joka vastaa viestiin, ja mitkä mallit. Jokainen jaettu tila voi kytkeä sen pois tai rajata sitä työskentelyyn siinä tilassa.",
+      "intro": "Voivatko ihmiset valita viestilaatikosta mallin, joka vastaa viestiin, ja mitkä mallit. Jokainen jaettu tila voi poistaa sen käytöstä tai rajata sitä työskentelyyn siinä tilassa.",
       "mode": "Kuka voi valita",
       "modes": {
         "off": "Ei kukaan",
@@ -9377,7 +9377,7 @@
       "automations": "Automaatiot",
       "calendar": "Kalenteri",
       "mail": "Sähköposti",
-      "files": "Tiedostot ja asemat",
+      "files": "Tiedostot ja pilvitallennustilat",
       "web": "Verkko",
       "apis": "Yhdistetyt API:t",
       "creation": "Kuvat, videot ja äänet",
@@ -9431,11 +9431,11 @@
       "create_task": "Luo tehtävä",
       "delegate": "Delegoi alitehtävä",
       "delete_task": "Poista tehtävä",
-      "drive_delete": "Poista levyasemalta",
-      "drive_list": "Listaa levyasema",
-      "drive_read": "Lue tiedosto levyasemalta",
-      "drive_search": "Hae levyasemalta",
-      "drive_write": "Aseta tiedosto levyasemalle",
+      "drive_delete": "Poista pilvitallennustilasta",
+      "drive_list": "Listaa pilvitallennustila",
+      "drive_read": "Lue tiedosto pilvitallennustilasta",
+      "drive_search": "Hae pilvitallennustilasta",
+      "drive_write": "Aseta tiedosto pilvitallennustilaan",
       "find_credentials": "Käytä tallennettuja tunnistetietoja",
       "find_files": "Etsi tiedosto Tiedostot-sovelluksesta",
       "find_settings": "Etsi asetuksia",
@@ -9470,7 +9470,7 @@
       "rename_topic": "Nimeä tämä aihe uudelleen",
       "show_in_app": "Näytä sovelluksessa",
       "view_help": "Katso, miten jokin näytetään",
-      "request_feature": "Pyydä ominaisuutta, joka on pois päältä",
+      "request_feature": "Pyydä ominaisuutta, joka on pois käytöstä",
       "test_automation_script": "Testaa automaatio-ohjelma",
       "update_automation_script": "Muuta automaatio-ohjelmaa",
       "update_plan": "Päivitä suunnitelma",
@@ -9551,11 +9551,11 @@
       "create_task": "Lisää tehtävän, jolla on päivämäärä, prioriteetti, lista tai muistutus.",
       "delegate": "Antaa yhden osan työstä avustajalle, samoilla käyttöoikeuksilla.",
       "delete_task": "Poistaa tehtävän ja sen alitehtävät pysyvästi.",
-      "drive_delete": "Poistaa tiedoston tai kansion asemalta; kysyy joka kerta.",
-      "drive_list": "Näyttää yhdistetyt asemat ja niiden kansioiden sisällön.",
-      "drive_read": "Lukee asemalla olevan tiedoston tekstin.",
-      "drive_search": "Etsii aseman tiedostoja ja kansioita nimen perusteella.",
-      "drive_write": "Lisää uuden tiedoston asemalle; ei koskaan korvaa olemassa olevaa.",
+      "drive_delete": "Poistaa tiedoston tai kansion pilvitallennustilasta; kysyy joka kerta.",
+      "drive_list": "Näyttää yhdistetyt pilvitallennustilat ja niiden kansioiden sisällön.",
+      "drive_read": "Lukee pilvitallennustilassa olevan tiedoston tekstin.",
+      "drive_search": "Etsii pilvitallennustilan tiedostoja ja kansioita nimen perusteella.",
+      "drive_write": "Lisää uuden tiedoston pilvitallennustilaan; ei koskaan korvaa olemassa olevaa.",
       "find_credentials": "Käyttää kirjautumistietoja tai avainta holvistasi sivustolle, näkemättä sitä.",
       "find_files": "Etsii tiedoston nimen perusteella, lukematta sitä.",
       "find_settings": "Hakee asetuksesi: mitä kukin tekee, sen arvon ja missä se on.",
@@ -9586,7 +9586,7 @@
       "save_skill": "Kirjoittaa tavan tehdä jotain taitona, jotta se voidaan tehdä uudelleen myöhemmin.",
       "improve_skill": "Korjaa yhden taitosi vaiheet, jotka eivät toimineet hyvin.",
       "search_conversations": "Löytää, mitä aiemmissa keskusteluissasi on sanottu, sanojen tai merkityksen perusteella.",
-      "find_requests": "Löytää mitkä menneistä pyynnöistäsi sille sopivat kuvaamaasi.",
+      "find_requests": "Löytää, mitkä menneistä pyynnöistäsi sille sopivat kuvaamaasi.",
       "rename_topic": "Antaa keskustelun aiheelle toisen otsikon.",
       "show_in_app": "Avaa oikean näytön ja osoittaa painiketta tai asetusta, klikkaamatta.",
       "view_help": "Etsii ohjeita kaavion, kartan, lomakkeen ja muiden piirtämiseen vastauksessa.",
@@ -9599,7 +9599,7 @@
       "create_image": "Luo kuvia sanojesi mukaan tai muuttaa kuviasi.",
       "create_video": "Luo lyhyen videon sanojesi mukaan tai kuvasta.",
       "create_audio": "Luo musiikkia, äänitehosteen tai ääneen luetun tekstin.",
-      "skill_catalog_search": "Etsii taitoja, joita muut ovat jakaneet.",
+      "skill_catalog_search": "Etsii taitoja, joita muut ihmiset ovat jakaneet.",
       "skill_catalog_install": "Hakee katalogista taidon omiesi joukkoon, jossa se odottaa hyväksyntääsi.",
       "skill_publish": "Lähettää yhden taidoistasi julkiseen katalogiin.",
       "api_list": "Kertoo, mitkä palvelut on yhdistetty ja mitä niissä voidaan tehdä.",
@@ -9607,7 +9607,7 @@
       "api_read": "Lukee jotain yhdistämästäsi palvelusta.",
       "api_write": "Luo, muuttaa tai poistaa jotain yhdistämästäsi palvelusta.",
       "api_connect": "Valmistelee yhteyden uuteen palveluun, jotta voit hyväksyä sen.",
-      "api_update": "Nimeää yhteyden uudelleen, kytkee sen päälle tai pois tai ehdottaa sille toista osoitetta.",
+      "api_update": "Nimeää yhteyden uudelleen, kytkee sen päälle tai poistaa sen käytöstä tai ehdottaa sille toista osoitetta.",
       "api_remove": "Unohtaa yhdistämäsi palvelun.",
       "workshop_files": "Kopioi tiedostoja Tiedostot-osion ja verstaasi välillä.",
       "workshop_install": "Asentaa ohjelmiston verstaaseesi, jossa se pysyy.",
@@ -9677,7 +9677,7 @@
       "drive_search": "Löytää yhdistetyn tallennustilan tiedostot ja kansiot, joiden nimessä on sana. Antaa niiden nimet ja koot, ei koskaan niiden sisältöä.",
       "drive_write": "Laittaa uuden tiedoston yhdistetyn tallennustilan kansioon: sen kirjoittaman tekstin tai kopion yhdestä tiedostostasi. Se ei koskaan korvaa samannimistä tiedostoa ja kysyy sinua ensin.",
       "find_credentials": "Etsii holvistasi kirjautumistietoja, API-avainta tai maksukorttia, joka sopii sivustolle, käyttääkseen sitä siellä ja vain siellä tämän pyynnön aikana. Malli oppii, että se on olemassa ja sen nimen, ei koskaan salasanaa, avainta tai kortin numeroa.",
-      "find_files": "Löytää tiedostoja Tiedostoistasi niiden nimen sanan perusteella, kuten \"passi\" tai \"lasku 2026\": nimi, tyyppi ja koko, käyttääkseen yhtä toisen työkalun kanssa. Se ei lue niiden sisältöä.",
+      "find_files": "Löytää tiedostoja Tiedostoistasi niiden nimen sanan perusteella, kuten ”passi” tai ”lasku 2026”: nimi, tyyppi ja koko, käyttääkseen yhtä toisen työkalun kanssa. Se ei lue niiden sisältöä.",
       "find_settings": "Tutkii asetuksiasi vastatakseen kysymykseen tai ennen muutoksen tekemistä: mitä kukin tekee, sen nykyinen arvo ja missä se on sovelluksessa. Se ei muuta mitään itse.",
       "find_tools": "Etsii oikeaa työkalua, kun käsillä olevat eivät sovi pyyntöön. Se ei anna uusia oikeuksia: jokainen löydetty työkalu noudattaa edelleen tämän sivun sääntöjä.",
       "forget_memory": "Poistaa kuvaamasi muistot kaikkine aiempine versioineen. Niitä ei opita uudelleen toisesta lähteestä.",
@@ -9762,7 +9762,7 @@
     "remove": "Poista",
     "reset": "Palauta oletukseksi",
     "removeConfirm": "Poista {name} tältä palvelimelta? Ihmisten yhteys siihen lakkaa toimimasta, kunnes se määritetään uudelleen.",
-    "resetConfirm": "Palauta oletusarvoksi “{name}”?",
+    "resetConfirm": "Palauta oletusarvoksi ”{name}”?",
     "environment": "Asetettu palvelimella",
     "environmentInfo": "Kuka tahansa, joka pyörittää tätä palvelinta, on asettanut sen kokoonpanossaan ({variables}), joka aina voittaa. Muuta se siellä.",
     "on": "Määritetty",
@@ -9794,7 +9794,7 @@
     },
     "services": {
       "title": "Yhdistetyt palvelut",
-      "intro": "Google, Microsoft ja Dropbox antavat ihmisten yhdistää sähköpostinsa, kalenterinsa ja tallennustilansa kirjautumalla sisään ilman salasanaa. Kukin niistä pyytää sinua kerran rekisteröimään tämän Bragnanin sovelluksena; sitten kaikki täällä voivat käyttää sitä. Verkkohaku ja tieteelliset julkaisut kertovat, mistä avustaja etsii lähteitä.",
+      "intro": "Google, Microsoft ja Dropbox antavat ihmisten yhdistää sähköpostinsa, kalenterinsa ja pilvitallennustilansa kirjautumalla sisään ilman salasanaa. Kukin niistä pyytää sinua kerran rekisteröimään tämän Bragnanin sovelluksena; sitten kaikki täällä voivat käyttää sitä. Verkkohaku ja tieteelliset julkaisut kertovat, mistä avustaja etsii lähteitä.",
       "callback": "Annettava osoite",
       "callbackInfo": "Minne palvelu ohjaa ihmiset takaisin kirjautumisen jälkeen. Liitä se sovelluksen asetuksiin uudelleenohjausosoitteena (redirect URI) täsmälleen sellaisenaan."
     },
@@ -9876,7 +9876,7 @@
       },
       "oidc": {
         "name": "Identiteetintarjoaja",
-        "about": "Ihmisillä on sitten “Jatka {provider}:lla” kirjautumissivulla.",
+        "about": "Ihmisillä on sitten ”Jatka {provider}:lla” kirjautumissivulla.",
         "steps": [
           "Rekisteröi Bragnan luottamukselliseksi verkkosovellukseksi valtuutuskoodivirtauksella palveluntarjoajallasi.",
           "Anna sille alla oleva osoite uudelleenohjaus-URI:ksi.",
@@ -9889,7 +9889,7 @@
         "client_secret": "Asiakassalaisuus",
         "client_secretHint": "Jätä tyhjäksi julkiselle asiakkaalle.",
         "name_": "Painikkeen nimi",
-        "nameHint": "Näytetään muodossa “Jatka …”.",
+        "nameHint": "Näytetään muodossa ”Jatka …”.",
         "scopes": "Laajuudet",
         "scopesHint": "Mitä Bragnan pyytää palveluntarjoajalta. Sen on sisällettävä openid.",
         "link_by_email": "Tunnista ihmiset heidän sähköpostiosoitteensa perusteella",
@@ -10056,7 +10056,7 @@
         "steps": [
           "Luo LINE Developers -konsolissa viestintä-API-kanava viralliselle tilillesi.",
           "Kopioi perusasetuksista kanavan salaisuus tähän. Viestintä-API:ssa myönnä kanavan käyttöoikeustunnus (pitkäikäinen) ja kopioi se tähän.",
-          "Anna LINE:lle alla oleva webhook-URL, ota Käytä webhookia käyttöön ja poista virallisen tilin automaattiset vastausviestit käytöstä."
+          "Anna LINE:lle alla oleva webhook-URL, ota webhook käyttöön ja poista virallisen tilin automaattiset vastausviestit käytöstä."
         ],
         "callback": "Webhook-URL, jonka annat LINE:lle",
         "channel_token": "Kanavan käyttöoikeustunnus",
@@ -10634,15 +10634,15 @@
     "own": "Tämän instanssin roolit",
     "noneOwn": "Ei vielä omaa roolia. Kopioi lähin, tai kirjoita yksi alusta alkaen.",
     "new": "Uusi rooli",
-    "edit": "Muuta roolia “{name}”",
-    "view": "Rooli “{name}”",
+    "edit": "Muuta roolia ”{name}”",
+    "view": "Rooli ”{name}”",
     "open": "Avaa",
     "change": "Muuta",
     "duplicate": "Kopioi",
     "copyOf": "{name} (kopio)",
     "delete": "Poista",
-    "deleteAsk": "Poistatko roolin “{name}”?",
-    "deleted": "Rooli “{name}” on poistettu.",
+    "deleteAsk": "Poistatko roolin ”{name}”?",
+    "deleted": "Rooli ”{name}” on poistettu.",
     "locked": "Tulee Bragnanin mukana",
     "lockedInfo": "Tätä roolia ei voi muuttaa tai poistaa. Kopioi se ja muuta kopiota.",
     "people": "{count, plural, =0 {Kellään ei ole sitä} one {# henkilöllä on se} other {# henkilöillä on se}}",
@@ -10689,8 +10689,8 @@
     "noLimits": "Ei rajoituksia",
     "create": "Luo rooli",
     "save": "Tallenna",
-    "created": "Rooli “{name}” on valmis annettavaksi.",
-    "saved": "Rooli “{name}” on muutettu kaikille, joilla se on.",
+    "created": "Rooli ”{name}” on valmis annettavaksi.",
+    "saved": "Rooli ”{name}” on muutettu kaikille, joilla se on.",
     "names": {
       "owner": "Omistaja",
       "administrator": "Ylläpitäjä",
@@ -10787,7 +10787,7 @@
       },
       "connect": {
         "name": "Yhdistä tilejä",
-        "help": "Yhdistä heidän sähköpostinsa, kalenterinsa, tallennustilansa, chattinsä, GitHubinsa, APInsä ja MCP-palvelimensa."
+        "help": "Yhdistä heidän sähköpostinsa, kalenterinsa, pilvitallennustilansa, chattinsä, GitHubinsa, APInsä ja MCP-palvelimensa."
       },
       "own_models": {
         "name": "Omat mallit",
@@ -10824,7 +10824,7 @@
     },
     "notice": {
       "title": "Roolisi ei sisällä tätä",
-      "body": "“{capability}” ei kuulu rooliisi, {role}. Voit katsoa, mitä täällä on, mutta et voi lisätä siihen. Kysy joltakulta, joka hallinnoi ihmisiä tässä instanssissa.",
+      "body": "”{capability}” ei kuulu rooliisi, {role}. Voit katsoa, mitä täällä on, mutta et voi lisätä siihen. Kysy joltakulta, joka hallinnoi ihmisiä tässä instanssissa.",
       "admin": "Roolisi ei avaa tätä hallinnon osaa."
     },
     "refused": "Roolisi ei salli tätä: {capability}. Kysy joltakulta, joka hallinnoi ihmisiä tässä instanssissa.",
@@ -10865,17 +10865,17 @@
         "warning": "Avustaja voi olla väärässä tai joutua harhaan lukemansa perusteella. Valitse tämä tila, jos kaikki täällä hyväksyvät, että Bragnan toimii ennen kuin he ovat ehtineet tarkistaa."
       }
     },
-    "keeps": "Se kysyy silti ennen maksamista, holvin salaisuuden käyttöä, pysyvää poistamista ja ulkopuolelta lukemisen jälkeen ennen kuin se lähettää jotain ulos tai avaa osoitteen, jota kukaan ei sille antanut. Ylläpitäjä voi muuttaa tätä luetteloa.",
+    "keeps": "Se kysyy silti ennen maksamista, holvin salaisuuden käyttöä, pysyvää poistamista ja ulkopuolelta lukemisen jälkeen ennen kuin se lähettää jotain ulos tai avaa osoitteen, jota kukaan ei sille antanut. Ylläpitäjä voi muuttaa tätä listaa.",
     "opens": "Se avaa myös internet-yhteyden, selaimen ja koodihiekkalaatikon verstaan, jos palvelimella on sellainen.",
     "later": "Kaikkea, mitä tila asettaa, voidaan myöhemmin muuttaa kohdassa Hallinto, Autonomia.",
     "changes": {
-      "title": "Mitä “{mode}” muuttaa",
+      "title": "Mitä ”{mode}” muuttaa",
       "becomes": "tulee",
       "asksAgain": "Kysyy uudelleen: {what}",
       "open": "Avaa myös se, mikä on suljettu koodihiekkalaatikossa"
     },
     "apply": "Käytä tätä tilaa",
-    "applied": "Tila “{mode}” on käytössä.",
+    "applied": "Tila ”{mode}” on käytössä.",
     "never": "Jokaisessa tilassa Bragnan kysyy ennen kuin se ottaa käyttöön ominaisuuden, joka on pois päältä, tai muuttaa instanssin asetusta. Bragnaniin yhdistetyt ohjelmat ja muiden tekemät sovellukset noudattavat aina varovaisia sääntöjä.",
     "who": {
       "title": "Kenelle Bragnan on vapaa",
@@ -11079,9 +11079,9 @@
     },
     "view": "Näytä aiheet",
     "views": {
-      "table": "Taulukkona",
-      "cards": "Kortteina",
-      "canvas": "Kuplina"
+      "table": "Taulukko",
+      "cards": "Kortit",
+      "canvas": "Kuplat"
     },
     "filter": "Vain aiheet, joissa on nämä sanat",
     "states": "Vain tässä vaiheessa",
@@ -11107,11 +11107,11 @@
     "bubbles": "Mitä enemmän pyyntöjä aiheella on, sitä suurempi sen kupla on. Väri kertoo, missä vaiheessa sen viimeisin pyyntö on.",
     "shown": "{shown} / {total, plural, one {# aihe} other {# aihetta}}",
     "more": "Näytä lisää aiheita",
-    "empty": "Ei vielä mitään. Kaikki mitä kysyt Bragnanilta, listataan tänne, yksi rivi aihetta kohden.",
+    "empty": "Ei vielä mitään. Kaikki mitä pyydät Bragnanilta, listataan tänne, yksi rivi aihetta kohden.",
     "noMatch": "Mikään aihe ei sovi. Kokeile vähemmän sanoja tai toista tilaa.",
     "failed": "Pyyntöjä ei voitu lukea. Yritä hetken kuluttua uudelleen.",
     "searchLabel": "Pyynnön sanat",
-    "searchAbout": "Löytää pyynnöt, jotka sisältävät kaikki sanat joko kysymyksessäsi, vastauksessa tai aiheen nimessä.",
+    "searchAbout": "Löytää pyynnöt, jotka sisältävät kaikki sanat joko pyynnössäsi, vastauksessa tai aiheen nimessä.",
     "found": "Pyynnöt löydetty",
     "noneFound": "Mikään pyyntö ei sovi.",
     "moreFound": "Näytä lisää pyyntöjä",
@@ -11198,7 +11198,7 @@
     "contextInfo": "Mitä se luki viimeisellä vuorollaan tokeneina: mitä täydempi se on, sitä enemmän jokainen vuoro maksaa.",
     "stop": "Pysäytä tämä auttaja",
     "stopOf": "Pysäytä: {name}",
-    "stopSure": "Pysäytetäänkö “{name}”? Pyyntö jatkuu ilman sitä, ja sen vastaus kertoo, mitä puuttuu.",
+    "stopSure": "Pysäytetäänkö ”{name}”? Pyyntö jatkuu ilman sitä, ja sen vastaus kertoo, mitä puuttuu.",
     "shown": "{from}–{to} / {total}",
     "before": "Edellinen",
     "after": "Seuraava",
@@ -11368,7 +11368,7 @@
       "before_restore": "Ennen palautusta"
     },
     "reasonInfo": {
-      "asked": "Teit tämän “Varmuuskopioi nyt” -toiminnolla. Se säilyy, kunnes poistat sen.",
+      "asked": "Teit tämän ”Varmuuskopioi nyt” -toiminnolla. Se säilyy, kunnes poistat sen.",
       "before_import": "Tehty automaattisesti juuri ennen tuonnin alkua.",
       "before_undo": "Tehty automaattisesti juuri ennen tuonnin peruutusta.",
       "before_restore": "Tehty automaattisesti juuri ennen kuin palasit toiseen varmuuskopioon. Palauta se palataksesi siihen, missä olit."
@@ -11452,8 +11452,8 @@
     "paidInfo": "Vaatii tämän palvelun tilauksen.",
     "own": "Oma yhteys",
     "vpns": "VPN- ja välityspalvelinpalvelut",
-    "needsTunnels": "Tarvitsee palvelimen “Tunnelit”-osan, jota ei ole asennettu.",
-    "tunnelsMissing": "Tailscale ja WireGuard tarvitsevat palvelimen “Tunnelit”-osan, jota ei ole asennettu.",
+    "needsTunnels": "Tarvitsee palvelimen ”Tunnelit”-osan, jota ei ole asennettu.",
+    "tunnelsMissing": "Tailscale ja WireGuard tarvitsevat palvelimen ”Tunnelit”-osan, jota ei ole asennettu.",
     "tunnelsAsk": "Ylläpitäjä voi asentaa sen.",
     "tunnelsInstall": "Asenna",
     "service": "Ulos kautta",
@@ -11463,9 +11463,9 @@
         "name": "Kotini, Tailscalella",
         "about": "Tietokone, Apple TV tai pieni laite, joka pysyy päällä kotona. Reitittimeesi ei tarvitse muuttaa mitään.",
         "one": "Asenna Tailscale laitteeseen, joka pysyy päällä kotona, ja kirjaudu sisään.",
-        "two": "Avaa sovelluksessa kyseisellä laitteella “Exit node” ja valitse “Run as exit node”.",
-        "three": "Avaa Tailscalen verkkosivustolla “Machines”, sitten kyseisen laitteen asetukset, ja salli se exit nodeksi.",
-        "four": "Luo samassa paikassa, kohdassa “Settings” ja sitten “Keys”, auth key ja liitä se tähän."
+        "two": "Avaa sovelluksessa kyseisellä laitteella ”Exit node” ja valitse ”Run as exit node”.",
+        "three": "Avaa Tailscalen verkkosivustolla ”Machines”, sitten kyseisen laitteen asetukset, ja salli se exit nodeksi.",
+        "four": "Luo samassa paikassa, kohdassa ”Settings” ja sitten ”Keys”, auth key ja liitä se tähän."
       },
       "home_router": {
         "name": "Kotini, omalla reitittimelläni",
@@ -11479,7 +11479,7 @@
         "about": "Reitittimille, joissa ei ole VPN-palvelinta: PiVPN antaa sinulle WireGuard-tiedoston.",
         "one": "Asenna PiVPN Raspberry Pi:hen ja valitse WireGuard.",
         "two": "Ohjaa reitittimessäsi PiVPN:n antama portti Raspberry Pi:lle.",
-        "three": "Lisää asiakas Bragnanille komennolla “pivpn add” ja valitse sen tiedosto tästä."
+        "three": "Lisää asiakas Bragnanille komennolla ”pivpn add” ja valitse sen tiedosto tästä."
       },
       "own_proxy": {
         "name": "Oma välityspalvelimeni",
@@ -11507,7 +11507,7 @@
     "fileHint": "Liitä sen teksti tai valitse tiedosto. Se säilytetään salattuna, eikä kukaan voi enää lukea sitä täällä.",
     "fileChoose": "Valitse tiedosto",
     "key": "Tailscalen auth key",
-    "keyHint": "Se säilytetään salattuna. Tailscale kirjaa laitteet ulos 180 päivän jälkeen: jos haluat välttää sen, poista avaimen vanheneminen käytöstä Bragnanin laitteelta kohdassa “Machines”.",
+    "keyHint": "Se säilytetään salattuna. Tailscale kirjaa laitteet ulos 180 päivän jälkeen: jos haluat välttää sen, poista avaimen vanheneminen käytöstä Bragnanin laitteelta kohdassa ”Machines”.",
     "kept": "Tallennettu. Täytä tämä, jos haluat korvata sen.",
     "device": "Laite, jonka kautta mennään ulos",
     "deviceHint": "Tailscale-verkkosi laitteet, jotka sallivat muiden mennä ulos niiden kautta.",
@@ -11524,7 +11524,7 @@
     "useHint": {
       "pages": "Sivut ja asiakirjat, joita avustajasi lukee.",
       "browser": "Kun avustajasi avaa sivuston ja napsauttaa siinä.",
-      "apis": "Palvelut, jotka on yhdistetty kohdassa “API:t”.",
+      "apis": "Palvelut, jotka on yhdistetty kohdassa ”API:t”.",
       "code": "Hiekkalaatikon ohjelmat, jotka saavat käyttää internetiä."
     },
     "rule": "Milloin",

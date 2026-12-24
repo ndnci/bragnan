@@ -80,7 +80,7 @@
     "count": "{count, plural, one {# vraag} other {# vragen}}",
     "openLabel": "Open “{title}”: {state}",
     "new": "Nieuw verzoek",
-    "putAway": "Berg “{title}” op",
+    "putAway": "Leg “{title}” weg",
     "gone": "Wordt {time} verwijderd",
     "step": "Stap {at} van {count}: {title}",
     "state": {
@@ -95,7 +95,7 @@
     },
     "held": {
       "label": "Gaat verder met “{title}”",
-      "about": "Je volgende bericht gaat verder met dit onderwerp, wat het ook zegt.",
+      "about": "Je volgende bericht gaat verder met dit onderwerp, tenzij het duidelijk over iets anders gaat.",
       "leave": "Laat Bragnan het onderwerp van je volgende bericht kiezen"
     },
     "search": "Zoek een verzoek op trefwoord",
@@ -315,7 +315,7 @@
     "denyAll": "Weiger deze"
   },
   "inbox": {
-    "approvals": "Wachten op uw antwoord",
+    "approvals": "Wachten op jouw antwoord",
     "proposals": "Gevraagd door mensen",
     "notifications": "Meldingen",
     "empty": "Niets nieuws.",
@@ -325,7 +325,7 @@
     "markOneHint": "Markeert dit bericht als gelezen",
     "markRead": "Markeer dit onderwerp als gelezen",
     "themes": {
-      "approvals": "Wacht op u",
+      "approvals": "Wacht op jou",
       "reminders": "Herinneringen",
       "tasks": "Taken",
       "people": "Mensen",
@@ -335,14 +335,14 @@
       "general": "Overig"
     },
     "delivery": {
-      "label": "Hoe deze berichten u bereiken",
+      "label": "Hoe deze berichten jou bereiken",
       "immediate": "Direct",
       "digest": "Dagelijkse samenvatting",
       "silent": "Stil",
       "digestAt": "Dagelijkse samenvatting om {hour}",
-      "immediateInfo": "Elk bericht arriveert zodra het komt, op deze telefoon en ook in uw chats. Stille uren blijven van toepassing.",
+      "immediateInfo": "Elk bericht arriveert zodra het komt, op deze telefoon en ook in je chats. Stille uren blijven van toepassing.",
       "digestInfo": "Eén bericht per dag om {hour} met al het nieuwe, in plaats van één per gebeurtenis.",
-      "silentInfo": "Alleen in deze inbox bewaard: geen melding op deze telefoon, uw chats of e-mail.",
+      "silentInfo": "Alleen in deze inbox bewaard: geen melding op deze telefoon, je chats of e-mail.",
       "earlier": "Eén uur eerder",
       "later": "Eén uur later"
     }
@@ -351,14 +351,14 @@
     "add": "Taak toevoegen",
     "placeholder": "Brood kopen",
     "empty": "Geen taken te doen.",
-    "due": "Uiterlijk {date}",
+    "due": "Vervalt {date}",
     "complete": "Markeer {title} als voltooid",
     "reopen": "Markeer {title} als niet voltooid",
     "showDone": "Toon voltooide taken",
     "hideDone": "Verberg voltooide taken",
     "repeats": {
       "daily": "Elke dag",
-      "weekdays": "Maandag tot vrijdag",
+      "weekdays": "Maandag tot en met vrijdag",
       "weekly": "Elke week",
       "biweekly": "Elke twee weken",
       "monthly": "Elke maand",
@@ -387,7 +387,7 @@
   },
   "memory": {
     "title": "Geheugen",
-    "search": "Doorzoek uw geheugen",
+    "search": "Doorzoek je geheugen",
     "empty": "Niets gevonden.",
     "recent": "Recent geleerd",
     "forget": "Vergeten",
@@ -453,8 +453,8 @@
   "private": {
     "start": "Privé",
     "about": {
-      "with_memory": "Bragnan antwoordt met wat het van je weet en onthoudt niets van dit gesprek.",
-      "blank": "Het model krijgt niets over je te weten: geen naam, geen geheugen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek."
+      "with_memory": "Bragnan antwoordt met wat het van je weet, en onthoudt niets van dit gesprek.",
+      "blank": "Het model krijgt niets over je: geen naam, geen herinneringen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek."
     },
     "goes": "Het gesprek wordt {time} na het laatste bericht verwijderd.",
     "limits": "De aanbieder van het model ontvangt nog steeds je berichten. Wat Bragnan maakt of verzendt op jouw verzoek blijft behouden, evenals de bestanden die je bijvoegt.",
@@ -464,7 +464,7 @@
     },
     "leave": "Verlaat dit privégesprek",
     "deleteNow": "Nu verwijderen",
-    "deleteSure": "De berichten, de stappen en de antwoorden worden definitief verwijderd. Wat nog werkt, wordt gestopt."
+    "deleteSure": "De berichten, de stappen en de antwoorden worden definitief verwijderd. Wat nog actief is, wordt gestopt."
   },
   "helpers": {
     "title": "Helpers aan het werk",
@@ -491,7 +491,7 @@
     "sphere": "De kleur en beweging laten zien wat het doet. Raak de bol aan om te praten, of draai hem met je vinger.",
     "composer": "Vraag hier wat je wilt. Met de paperclip voeg je foto’s en bestanden toe, de microfoon schrijft wat je zegt, en met + kies je diepgaand onderzoek, het model of het budget. Terwijl het werkt, verschijnt boven de bol wat het doet.",
     "tabsTitle": "En al het andere",
-    "tabs": "Je Postvak IN, je taken en je bestanden. Het laatste pictogram opent het geheugen en de instellingen, waar je de namen van deze pictogrammen kunt tonen."
+    "tabs": "Je Postvak IN, je taken en je bestanden. Het laatste pictogram opent de geheugen en de instellingen, waar je de namen van deze pictogrammen kunt tonen."
   },
   "imports": {
     "server": "Van een server (SSH), in de webapp",
