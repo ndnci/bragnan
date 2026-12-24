@@ -937,6 +937,17 @@
       "container": "Sin gVisor",
       "unreachable": "No responde",
       "initial": "Estos son los ajustes iniciales del servidor hasta que cambie uno aquí.",
+      "limits": {
+        "title": "Límites",
+        "intro": "Este servidor tiene {memory} de memoria y {processors}. Un campo vacío sigue al servidor y cambia con él. Un cambio se aplica a lo que comienza después: nada de lo que está abierto se detiene.",
+        "processors": "{count, plural, one {# procesador} other {# procesadores}}",
+        "auto": "Automático: {value}",
+        "recommended": "Recomendado aquí: {value}. De {min} a {max}.",
+        "fixed": "Establecido en el servidor, en el entorno del sandbox: se cambia allí.",
+        "tooMuch": "Con todo abierto a la vez, este servidor podría quedarse sin memoria: los programas se detendrían antes de su final.",
+        "save": "Guardar los límites",
+        "allAuto": "Volver a automático"
+      },
       "internet": {
         "label": "Acceso a internet para los programas",
         "hint": "Los programas y los servidores MCP pueden llegar a los sitios que la sandbox permite. Cada uso pregunta primero a la persona, salvo que lo haya permitido.",
@@ -2648,6 +2659,7 @@
       "instance": {
         "strain": "El servidor sufre",
         "sandbox_off": "El sandbox de código está apagado",
+        "sandbox_limits": "Límites del sandbox de código",
         "update": "Actualización de Bragnan",
         "slow_request": "Solicitud lenta",
         "feature_request": "Función solicitada",
@@ -7782,6 +7794,42 @@
         "removing": "El asistente deja de responder en Signal. Las claves de la cuenta permanecen en el disco y vuelven si lo instalas de nuevo."
       }
     },
+    "memory": {
+      "title": "Memoria de cada servicio",
+      "intro": "Lo máximo que cada servicio puede tomar de este servidor. Sin un límite, uno de ellos podría no dejar nada para los demás.",
+      "needsManager": "Bragnan puede cambiar estos límites con un botón, una vez que su gestor se ejecute. Hasta entonces, en el servidor, en la carpeta donde se instaló Bragnan, por ejemplo para 3 GB:",
+      "silent": "El gestor no responde. Comprueba que su contenedor se ejecute con este comando, en el servidor, en la carpeta donde se instaló Bragnan:",
+      "onPlatform": "Tu plataforma establece la memoria de cada servicio: cámbiala allí.",
+      "uses": "Usa {used} de {most}.",
+      "usesUnlimited": "Usa {used}, sin límite.",
+      "limit": "{most} como máximo.",
+      "unlimited": "Sin límite.",
+      "chosen": "Elegido aquí.",
+      "busy": "Hay otro trabajo en ejecución. Espera hasta que termine.",
+      "change": "Cambiar",
+      "changeOf": "Cambiar la memoria de: {name}",
+      "most": "Memoria como máximo",
+      "range": "Desde {min} hasta {max}, que es toda la memoria de este servidor.",
+      "auto": "Automático: {value}",
+      "empty": "Cuando el campo está vacío, Bragnan elige la cantidad.",
+      "belowUse": "Ahora usa {used}: con menos, podría detenerse en medio de su trabajo.",
+      "restarts": "Solo este servicio se reinicia, una vez que lo que está en marcha ha terminado. Si no se ejecuta con esa cantidad de memoria, Bragnan le devuelve lo que tenía.",
+      "api": {
+        "name": "El propio Bragnan (API)",
+        "about": "Responde a las pantallas, el teléfono y la terminal. Más memoria ayuda cuando muchas personas usan Bragnan al mismo tiempo."
+      },
+      "worker": {
+        "name": "Trabajo en segundo plano (worker)",
+        "about": "Responde solicitudes, lee archivos y busca en los recuerdos por significado. Más memoria ayuda con archivos grandes, varias solicitudes a la vez y el modelo preciso de la búsqueda."
+      },
+      "web": {
+        "name": "Pantallas (web)",
+        "about": "Envía las pantallas a los navegadores. Rara vez necesita más."
+      },
+      "part": {
+        "about": "Esta parte opcional tiene un límite propio, aparte del resto de Bragnan."
+      }
+    },
     "backups": {
       "title": "Copias de seguridad",
       "intro": "La base de datos, los archivos y, cuando las copias están cifradas, la clave de la caja fuerte.",
@@ -7843,7 +7891,8 @@
       },
       "mainDomain": "Convertir {domain} en el dominio principal",
       "restart": "Reiniciar Bragnan",
-      "reboot": "Reiniciar el servidor"
+      "reboot": "Reiniciar el servidor",
+      "memory": "Cambiar la memoria: {part}"
     },
     "restart": {
       "title": "Reiniciar",
@@ -10119,6 +10168,46 @@
         "count": "Cuántas",
         "days": "No más antiguas de, en días",
         "gb": "No más de, en GB, en total"
+      },
+      "sandbox_programs": {
+        "name": "Programas y navegador",
+        "about": "Lo que los programas que escribe el asistente, los servidores MCP y su navegador pueden tomar de este servidor. Un límite dejado vacío sigue la memoria y los procesadores del servidor.",
+        "runs": "Al mismo tiempo",
+        "runsHint": "Programas y navegadores juntos. Los demás esperan su turno.",
+        "run_memory_mb": "Memoria de un programa",
+        "run_memory_mbHint": "Un programa que necesita más se detiene.",
+        "run_cpus": "Procesadores de un programa",
+        "run_cpusHint": "A qué velocidad puede trabajar un programa.",
+        "run_pids": "Procesos de un programa",
+        "run_pidsHint": "Cuántas cosas puede hacer un programa en paralelo.",
+        "run_work_mb": "Espacio en disco de un programa",
+        "run_work_mbHint": "Para los archivos que lee y escribe. Se vacía cuando termina.",
+        "browser_memory_mb": "Memoria de un navegador",
+        "browser_memory_mbHint": "Las páginas pesadas necesitan más."
+      },
+      "sandbox_workshops": {
+        "name": "Talleres",
+        "about": "Lo que los talleres, donde el asistente de cada persona instala software, pueden tomar de este servidor. Un límite dejado vacío sigue la memoria y los procesadores del servidor.",
+        "workshops": "Abiertos al mismo tiempo",
+        "workshopsHint": "Un taller se cierra solo cuando ya no se usa. Los demás esperan su turno.",
+        "workshop_memory_mb": "Memoria de un taller",
+        "workshop_memory_mbHint": "Se usa solo mientras está abierto.",
+        "workshop_cpus": "Procesadores de un taller",
+        "workshop_cpusHint": "A qué velocidad instala y calcula.",
+        "workshop_disk_mb": "Espacio en disco por persona",
+        "workshop_disk_mbHint": "Lo que puede contener el taller de cada persona, sin contar sus copias guardadas.",
+        "workshop_keep_free_mb": "Siempre libre en el disco",
+        "workshop_keep_free_mbHint": "Por debajo de esto, los talleres no instalan nada más, para que Bragnan nunca se quede sin espacio."
+      },
+      "sandbox_builds": {
+        "name": "Aplicaciones en Rust",
+        "about": "Lo que compilar una aplicación en Rust puede tomar de este servidor. Un límite dejado vacío sigue la memoria y los procesadores del servidor.",
+        "build_memory_mb": "Memoria de una compilación",
+        "build_memory_mbHint": "Con muy poca, las aplicaciones grandes no se pueden compilar.",
+        "build_cpus": "Procesadores de una compilación",
+        "build_cpusHint": "A qué velocidad se compila una aplicación.",
+        "build_work_mb": "Espacio en disco de una compilación",
+        "build_work_mbHint": "Se vacía cuando termina la compilación."
       }
     },
     "amounts": {
@@ -10861,6 +10950,7 @@
       "manager_backup": "Copia de seguridad",
       "manager_install": "Instalar una parte del servidor",
       "manager_main_domain": "Cambiar el dominio principal",
+      "manager_memory": "Cambiar la memoria de un servicio",
       "manager_reboot": "Reiniciar el servidor",
       "manager_restart": "Reiniciar Bragnan",
       "manager_uninstall": "Eliminar una parte del servidor",

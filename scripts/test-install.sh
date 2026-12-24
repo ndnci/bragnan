@@ -147,6 +147,14 @@ check "a dry run changes nothing" test "$(sha256sum <"$dir/.env")" = "$env_befor
 for bad in "203.0.113.7" "*.example.org" "Example.org" "a.example.org;reboot" "localhost"; do
   check "a main domain such as $bad is refused" bash -c "! '$dir/install.sh' main-domain '$bad' --dry-run --yes >/dev/null 2>&1"
 done
+for bad in "postgres 1024" "worker 64" "worker 4g" "worker 0" "worker 99999999" "worker"; do
+  # shellcheck disable=SC2086
+  check "the memory of \"$bad\" is refused" bash -c "! '$dir/install.sh' memory $bad --dry-run --yes >/dev/null 2>&1"
+done
+"$dir/install.sh" memory worker 1536 --dry-run --yes >"$log" 2>&1
+check "the memory of a service is one variable" grep -q "would set:.*BRAGNAN_WORKER_MEMORY=1536m" "$log"
+"$dir/install.sh" memory worker default --dry-run --yes >"$log" 2>&1
+check "a service that has its own default already changes nothing" grep -q "nothing to change" "$log"
 "$dir/install.sh" main-domain bragnan.example.org --dry-run --yes >"$log" 2>&1
 check "a new main domain says what it would set" grep -q "BRAGNAN_PUBLIC_URL=https://bragnan.example.org" "$log"
 check "and a dry run changes nothing there either" test "$(sha256sum <"$dir/.env")" = "$env_before"

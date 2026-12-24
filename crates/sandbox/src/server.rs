@@ -4,7 +4,7 @@
 //! ([`crate::gate`]). A fixed number of runs at a time; the others wait briefly, then are told the sandbox
 //! is busy.
 
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError, RwLock};
 use std::time::Duration;
 
 use axum::{
@@ -15,11 +15,11 @@ use axum::{
     routing::{get, post},
 };
 use serde_json::json;
-use tokio::sync::Semaphore;
 use zeroize::Zeroizing;
 
 use crate::docker::Docker;
 use crate::kits::{Kits, Recipe};
+use crate::limits::{Decided, Places, Report, Values};
 use crate::runner::{self, Settings};
 use crate::session::{MessageRequest, SessionError, SessionRequest, Sessions};
 use crate::workshop::{OpenRequest, Workshops};
@@ -32,15 +32,15 @@ const QUEUE_WAIT: Duration = Duration::from_secs(30);
 
 pub struct Controller {
     pub docker: Docker,
-    pub settings: Settings,
+    /// Replaced whole when a limit changes: what started keeps those it started with.
+    settings: RwLock<Arc<Settings>>,
+    limits: Mutex<Decided>,
     pub token: Zeroizing<String>,
     /// Runs and sessions in progress share these.
-    pub slots: Arc<Semaphore>,
+    pub slots: Places,
     pub sessions: Sessions,
     pub workshops: Workshops,
     pub kits: Kits,
-    max_runs: usize,
-    max_workshops: usize,
 }
 
 impl Controller {
@@ -54,26 +54,58 @@ impl Controller {
     ) -> Self {
         Self {
             docker,
-            settings,
+            settings: RwLock::new(Arc::new(settings)),
+            limits: Mutex::default(),
             token,
-            slots: Arc::new(Semaphore::new(max_runs)),
+            slots: Places::new(max_runs),
             sessions: Sessions::default(),
             workshops: Workshops::new(max_workshops),
             kits: Kits::default(),
-            max_runs,
-            max_workshops,
         }
+    }
+
+    /// The same controller, whose limits are those decided: the binary's.
+    pub fn limited(self, decided: Decided) -> Self {
+        self.apply(&decided);
+        *self.limits.lock().unwrap_or_else(PoisonError::into_inner) = decided;
+        self
+    }
+
+    /// The settings of what starts now.
+    pub fn settings(&self) -> Arc<Settings> {
+        self.settings
+            .read()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone()
+    }
+
+    fn apply(&self, decided: &Decided) {
+        let applied = Arc::new(decided.applied(&self.settings()));
+        *self.settings.write().unwrap_or_else(PoisonError::into_inner) = applied;
+        self.slots
+            .resize(usize::try_from(decided.whole("runs")).unwrap_or(1));
+        self.workshops
+            .places
+            .resize(usize::try_from(decided.whole("workshops")).unwrap_or(1));
+    }
+
+    /// What an administrator chose. The key of the one that is refused, when one is.
+    fn choose(&self, chosen: Values) -> Result<Report, String> {
+        let mut decided = self.limits.lock().unwrap_or_else(PoisonError::into_inner);
+        decided.choose(chosen)?;
+        self.apply(&decided);
+        Ok(decided.report())
     }
 
     /// What the sandbox may take of the server, for administrators.
     fn capacity(&self) -> crate::fit::Capacity {
-        let s = &self.settings;
+        let s = self.settings();
         let w = s.workshop.as_ref();
         crate::fit::Capacity {
-            runs: self.max_runs,
+            runs: self.slots.count(),
             run_memory_mb: s.memory_bytes >> 20,
             browser_memory_mb: s.browser.as_ref().map_or(0, |b| b.memory_bytes >> 20),
-            workshops: w.map_or(0, |_| self.max_workshops),
+            workshops: w.map_or(0, |_| self.workshops.places.count()),
             workshop_memory_mb: w.map_or(0, |w| w.memory_bytes >> 20),
             workshop_cpus: w.map_or(0.0, |w| w.nano_cpus as f64 / 1e9),
             workshop_disk_mb: w.map_or(0, |w| w.home_bytes >> 20),
@@ -90,13 +122,14 @@ pub fn router(c: Arc<Controller>) -> Router {
             tick.tick().await;
             let Some(c) = weak.upgrade() else { return };
             c.sessions.reap(&c.docker).await;
-            c.workshops.reap(&c.docker, &c.settings, &c.sessions).await;
+            c.workshops.reap(&c.docker, &c.settings(), &c.sessions).await;
         }
     });
     Router::new()
         .route("/healthz", get(health))
         .route("/v1/runs", post(run))
         .route("/v1/recheck", post(recheck))
+        .route("/v1/limits", get(read_limits).put(choose_limits))
         .route("/v1/images/{which}", axum::routing::put(want_image))
         .route("/v1/workshops/{id}", get(workshop_usage).delete(delete_workshop))
         .route("/v1/workshops/{id}/open", post(open_workshop))
@@ -126,7 +159,7 @@ async fn not_from_runs(
         .extensions()
         .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
         .map(|i| i.0.ip());
-    if peer.is_some_and(|p| c.settings.from_a_run(p)) {
+    if peer.is_some_and(|p| c.settings().from_a_run(p)) {
         return StatusCode::FORBIDDEN.into_response();
     }
     next.run(req).await
@@ -152,19 +185,19 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
             "engine": engine,
             "starts": c.docker.gate.starts(),
             "off": c.docker.gate.off(),
-            "isolation": c.settings.isolation(),
-            "free_slots": c.slots.available_permits(),
-            "network": c.settings.egress.is_some(),
-            "sites": c.settings.egress.as_ref().map(|e| e.rules.sites()).unwrap_or_default(),
-            "browser": c.settings.browser.as_ref().is_some_and(|b| b.on_demand.ready()),
-            "browser_image": c.settings.browser.as_ref().map(|b| b.on_demand.status()),
+            "isolation": c.settings().isolation(),
+            "free_slots": c.slots.available(),
+            "network": c.settings().egress.is_some(),
+            "sites": c.settings().egress.as_ref().map(|e| e.rules.sites()).unwrap_or_default(),
+            "browser": c.settings().browser.as_ref().is_some_and(|b| b.on_demand.ready()),
+            "browser_image": c.settings().browser.as_ref().map(|b| b.on_demand.status()),
             // Builds work once the build image is on this host (it is pulled on demand).
-            "builds": c.settings.builds.as_ref().is_some_and(|b| b.on_demand.ready()),
-            "build_image": c.settings.builds.as_ref().map(|b| b.on_demand.status()),
-            "workshop": c.settings.workshop.as_ref().is_some_and(|w| w.on_demand.ready()),
-            "workshop_image": c.settings.workshop.as_ref().map(|w| w.on_demand.status()),
+            "builds": c.settings().builds.as_ref().is_some_and(|b| b.on_demand.ready()),
+            "build_image": c.settings().builds.as_ref().map(|b| b.on_demand.status()),
+            "workshop": c.settings().workshop.as_ref().is_some_and(|w| w.on_demand.ready()),
+            "workshop_image": c.settings().workshop.as_ref().map(|w| w.on_demand.status()),
             "capacity": c.capacity(),
-            "registries": c.settings.workshop.as_ref().map(|w| w.registries.rules.sites()).unwrap_or_default(),
+            "registries": c.settings().workshop.as_ref().map(|w| w.registries.rules.sites()).unwrap_or_default(),
         })),
     )
         .into_response()
@@ -177,10 +210,41 @@ async fn recheck(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Respon
     }
     c.docker.gate.again();
     let starts = c.docker.gate.settled().await;
-    for i in c.settings.images() {
+    for i in c.settings().images() {
         i.forget_failures();
     }
     Json(json!({ "starts": starts, "off": c.docker.gate.off() })).into_response()
+}
+
+/// Every limit: what it is worth, who decided it, and what this server recommends (ADR-0133).
+async fn read_limits(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    let report = c.limits.lock().unwrap_or_else(PoisonError::into_inner).report();
+    Json(report).into_response()
+}
+
+/// Those an administrator chose in the app, all of them: the others follow the server. They apply to what
+/// starts next.
+async fn choose_limits(
+    State(c): State<Arc<Controller>>,
+    headers: HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    let Ok(chosen) = serde_json::from_slice::<Values>(&body) else {
+        return problem(StatusCode::UNPROCESSABLE_ENTITY, "The request is not valid.");
+    };
+    match c.choose(chosen) {
+        Ok(report) => Json(report).into_response(),
+        Err(key) => problem(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            &format!("{key} is out of range"),
+        ),
+    }
 }
 
 /// Whether the image of a feature should be on this host (ADR-0045): pulled in the background when
@@ -205,7 +269,7 @@ async fn want_image(
     let Ok(req) = serde_json::from_slice::<WantImage>(&body) else {
         return problem(StatusCode::UNPROCESSABLE_ENTITY, "The request is not valid.");
     };
-    let s = &c.settings;
+    let s = c.settings();
     let image = match which.as_str() {
         "browser" => s.browser.as_ref().map(|b| &b.on_demand),
         "build" => s.builds.as_ref().map(|b| &b.on_demand),
@@ -239,7 +303,7 @@ async fn open_workshop(
     };
     match c
         .workshops
-        .open(&c.docker, &c.settings, &c.sessions, id, &req)
+        .open(&c.docker, &c.settings(), &c.sessions, id, &req)
         .await
     {
         Ok(session) => {
@@ -258,7 +322,7 @@ async fn workshop_usage(
     if !authorized(&c, &headers) {
         return problem(StatusCode::UNAUTHORIZED, "unauthorized");
     }
-    match c.workshops.usage(&c.docker, &c.settings, id).await {
+    match c.workshops.usage(&c.docker, &c.settings(), id).await {
         Ok(usage) => Json(usage).into_response(),
         Err(e) => run_error(&e),
     }
@@ -283,7 +347,7 @@ async fn snapshot_workshop(
     };
     done(
         c.workshops
-            .snapshot(&c.docker, &c.settings, &c.sessions, id, &req.name)
+            .snapshot(&c.docker, &c.settings(), &c.sessions, id, &req.name)
             .await,
     )
 }
@@ -302,7 +366,7 @@ async fn restore_workshop(
     };
     done(
         c.workshops
-            .restore(&c.docker, &c.settings, &c.sessions, id, &req.name)
+            .restore(&c.docker, &c.settings(), &c.sessions, id, &req.name)
             .await,
     )
 }
@@ -322,7 +386,7 @@ async fn kits_state(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Res
     if !authorized(&c, &headers) {
         return problem(StatusCode::UNAUTHORIZED, "unauthorized");
     }
-    match c.kits.state(&c.docker, &c.settings).await {
+    match c.kits.state(&c.docker, &c.settings()).await {
         Ok(state) => Json(state).into_response(),
         Err(e) => run_error(&e),
     }
@@ -332,7 +396,7 @@ async fn kits_space(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Res
     if !authorized(&c, &headers) {
         return problem(StatusCode::UNAUTHORIZED, "unauthorized");
     }
-    match c.kits.free(&c.docker, &c.settings).await {
+    match c.kits.free(&c.docker, &c.settings()).await {
         Ok(space) => Json(space).into_response(),
         Err(e) => run_error(&e),
     }
@@ -353,7 +417,7 @@ async fn install_kit(
             "The request is not a valid kit.",
         );
     };
-    match c.kits.install(&c.docker, &c.settings, recipe).await {
+    match c.kits.install(&c.docker, &c.settings(), recipe).await {
         Ok(()) => StatusCode::NO_CONTENT.into_response(),
         Err(e) => run_error(&e),
     }
@@ -367,7 +431,7 @@ async fn remove_kit(
     if !authorized(&c, &headers) {
         return problem(StatusCode::UNAUTHORIZED, "unauthorized");
     }
-    done(c.kits.remove(&c.docker, &c.settings, &folder).await)
+    done(c.kits.remove(&c.docker, &c.settings(), &folder).await)
 }
 
 fn done(result: Result<(), RunError>) -> Response {
@@ -399,10 +463,10 @@ async fn run(State(c): State<Arc<Controller>>, headers: HeaderMap, body: axum::b
             "The request is not a valid run.",
         );
     };
-    let Ok(Ok(_permit)) = tokio::time::timeout(QUEUE_WAIT, c.slots.acquire()).await else {
+    let Ok(Ok(_permit)) = tokio::time::timeout(QUEUE_WAIT, c.slots.semaphore().acquire()).await else {
         return problem(StatusCode::TOO_MANY_REQUESTS, &RunError::Busy.to_string());
     };
-    match runner::run(&c.docker, &c.settings, &req).await {
+    match runner::run(&c.docker, &c.settings(), &req).await {
         Ok(r) => {
             tracing::info!(
                 language = req.language.as_str(),
@@ -447,7 +511,11 @@ async fn open_session(
             "The request is not a valid session.",
         );
     };
-    match c.sessions.open(&c.docker, &c.settings, &c.slots, &req).await {
+    match c
+        .sessions
+        .open(&c.docker, &c.settings(), c.slots.semaphore(), &req)
+        .await
+    {
         Ok(id) => {
             // The command may name a package; its arguments and environment may hold secrets.
             tracing::info!(network = req.network, "sandbox session opened");

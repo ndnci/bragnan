@@ -45,6 +45,15 @@ its Conventional Commits.
 - **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
   proof of calculation, a few seconds once a week. **Administration → Updates** still shows everything that is sent.
 
+### Code sandbox
+- **Its limits are in the app**: how many programs and workshops at the same time, their memory, processors and disk space, in
+  **Administration → Instance**. What is recommended for your server is always beside the field; left empty, a limit follows the server.
+- A field says when everything open at once would take more memory than the server has, and you are told once when your server
+  changes and another limit is recommended. Limits already set on the server stay, and the app says so.
+- **The memory of each service of Bragnan too**, in **Administration → Server**: what it uses now, the most it may take, and a
+  button to change it. That service alone starts again, and goes back to what it had when it does not run with the new limit.
+  In a terminal of the server: `./install.sh memory worker 3072`.
+
 ### First conversation
 - **"I don't know where to start"**, under the greeting until your first request, on the web and on the phone (`/start` in
   the terminal): Bragnan gets to know you with a few short questions, looks at the site you give it, says what it
@@ -170,6 +179,12 @@ its Conventional Commits.
 - **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
+
+### Code sandbox
+- **Its limits are in the app**: how many programs and workshops at the same time, their memory, processors and disk space, in
+  **Administration → Instance**. What is recommended for your server is always beside the field; left empty, a limit follows the server.
+- A field says when everything open at once would take more memory than the server has, and you are told once when your server
+  changes and another limit is recommended. Limits already set on the server stay, and the app says so.
 
 ### Demo
 - **An inbox and files to try**, on the web too: an action to allow or to refuse, reminders, and documents in folders, which open,

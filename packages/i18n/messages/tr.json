@@ -937,6 +937,17 @@
       "container": "gVisor olmadan",
       "unreachable": "Yanıt vermiyor",
       "initial": "Burada birini değiştirene kadar bunlar sunucunun başlangıç ayarlarıdır.",
+      "limits": {
+        "title": "Sınırlar",
+        "intro": "Bu sunucuda {memory} bellek ve {processors} var. Boş bırakılan bir alan sunucuyu takip eder ve onunla birlikte değişir. Değişiklikler bundan sonra başlayanlar için geçerlidir: açık olan hiçbir şey durdurulmaz.",
+        "processors": "{count, plural, one {# işlemci} other {# işlemci}}",
+        "auto": "Otomatik: {value}",
+        "recommended": "Burada önerilen: {value}. {min} ile {max} arasında.",
+        "fixed": "Sunucuda, kum havuzunun ortamında ayarlanmış: orada değiştirilir.",
+        "tooMuch": "Her şey aynı anda açıkken, bu sunucunun belleği yetmeyebilir: programlar bitmeden durdurulur.",
+        "save": "Sınırları kaydet",
+        "allAuto": "Otomatiğe dön"
+      },
       "internet": {
         "label": "Programlar için internet erişimi",
         "hint": "Programlar ve MCP sunucuları, kum havuzunun izin verdiği sitelere erişebilir. Her kullanım, kişi izin vermedikçe önce kişiye sorar.",
@@ -2648,6 +2659,7 @@
       "instance": {
         "strain": "Sunucu zorlanıyor",
         "sandbox_off": "Kod korumalı alanı kapalı",
+        "sandbox_limits": "Kod kum havuzunun sınırları",
         "update": "Bragnan Güncellemesi",
         "slow_request": "Yavaş istek",
         "feature_request": "Özellik talebi",
@@ -7782,6 +7794,42 @@
         "removing": "Asistan Signal'de yanıtlamayı durdurur. Hesabın anahtarları diskte kalır ve hizmeti yeniden kurarsanız geri gelir."
       }
     },
+    "memory": {
+      "title": "Her hizmetin belleği",
+      "intro": "Her hizmetin bu sunucudan alabileceği en fazla miktar. Bir sınır olmazsa, biri diğerlerine hiçbir şey bırakmayabilir.",
+      "needsManager": "Bragnan, yöneticisi çalıştığında bu sınırları bir düğmeyle değiştirebilir. O zamana kadar, sunucuda, Bragnan'ın kurulu olduğu klasörde, örneğin 3 GB için:",
+      "silent": "Yönetici yanıt vermiyor. Sunucuda, Bragnan'ın kurulu olduğu klasörde şu komutla kapsayıcısının çalıştığını kontrol edin:",
+      "onPlatform": "Platformunuz her hizmetin belleğini ayarlar: orada değiştirin.",
+      "uses": "{most} belleğin {used} kadarını kullanıyor.",
+      "usesUnlimited": "{used} kullanıyor, sınırsız.",
+      "limit": "En fazla {most}.",
+      "unlimited": "Sınırsız.",
+      "chosen": "Burada seçildi.",
+      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
+      "change": "Değiştir",
+      "changeOf": "Belleğini değiştir: {name}",
+      "most": "En fazla bellek",
+      "range": "{min} ile {max} arası, bu sunucunun tüm belleği.",
+      "auto": "Otomatik: {value}",
+      "empty": "Alan boş olduğunda, Bragnan miktarı seçer.",
+      "belowUse": "Şu anda {used} kullanıyor: daha azıyla, işinin ortasında durabilir.",
+      "restarts": "Yalnızca bu hizmet yeniden başlar, devam eden işlem tamamlandığında. O kadar bellek ile çalışmazsa, Bragnan ona eskiden sahip olduğu belleği geri verir.",
+      "api": {
+        "name": "Bragnan'ın kendisi (API)",
+        "about": "Ekranlara, telefona ve terminale yanıt verir. Daha fazla bellek, aynı anda birçok kişi Bragnan'ı kullandığında yardımcı olur."
+      },
+      "worker": {
+        "name": "Arka planda çalışma (worker)",
+        "about": "İstekleri yanıtlar, dosyaları okur ve anılarda anlama göre arama yapar. Daha fazla bellek; büyük dosyalar, aynı anda birden çok istek ve aramanın hassas modeli için yardımcı olur."
+      },
+      "web": {
+        "name": "Ekranlar (web)",
+        "about": "Ekranları tarayıcılara gönderir. Nadiren daha fazlasına ihtiyaç duyar."
+      },
+      "part": {
+        "about": "Bu isteğe bağlı bölümün, Bragnan'ın geri kalanından ayrı olarak kendi sınırı vardır."
+      }
+    },
     "backups": {
       "title": "Yedekler",
       "intro": "Veritabanı, dosyalar ve yedekler şifrelendiğinde kasa anahtarı.",
@@ -7843,7 +7891,8 @@
       },
       "mainDomain": "{domain} ana alan adı yap",
       "restart": "Bragnan'ı yeniden başlat",
-      "reboot": "Sunucuyu yeniden başlat"
+      "reboot": "Sunucuyu yeniden başlat",
+      "memory": "Belleği değiştir: {part}"
     },
     "restart": {
       "title": "Yeniden Başlat",
@@ -10119,6 +10168,46 @@
         "count": "Kaç tane",
         "days": "Gün olarak, bundan eski değil",
         "gb": "GB olarak, hepsi birlikte, bundan fazla değil"
+      },
+      "sandbox_programs": {
+        "name": "Programlar ve tarayıcı",
+        "about": "Asistanın yazdığı programların, MCP sunucularının ve tarayıcısının bu sunucudan alabileceği kaynaklar. Boş bırakılan bir sınır, sunucunun belleğini ve işlemcilerini takip eder.",
+        "runs": "Aynı anda",
+        "runsHint": "Programlar ve tarayıcılar birlikte. Diğerleri sıralarını bekler.",
+        "run_memory_mb": "Bir programın belleği",
+        "run_memory_mbHint": "Daha fazlasına ihtiyaç duyan bir program durdurulur.",
+        "run_cpus": "Bir programın işlemcileri",
+        "run_cpusHint": "Bir programın ne kadar hızlı çalışabileceği.",
+        "run_pids": "Bir programın süreçleri",
+        "run_pidsHint": "Bir programın aynı anda kaç şey yapabileceği.",
+        "run_work_mb": "Bir programın disk alanı",
+        "run_work_mbHint": "Okuduğu ve yazdığı dosyalar için. Bittiğinde boşaltılır.",
+        "browser_memory_mb": "Bir tarayıcının belleği",
+        "browser_memory_mbHint": "Ağır sayfalar daha fazlasına ihtiyaç duyar."
+      },
+      "sandbox_workshops": {
+        "name": "Atölyeler",
+        "about": "Her kişinin asistanının yazılım kurduğu atölyelerin bu sunucudan alabileceği kaynaklar. Boş bırakılan bir sınır, sunucunun belleğini ve işlemcilerini takip eder.",
+        "workshops": "Aynı anda açık",
+        "workshopsHint": "Bir atölye kullanılmadığında kendi kendine kapanır. Diğerleri sıralarını bekler.",
+        "workshop_memory_mb": "Bir atölyenin belleği",
+        "workshop_memory_mbHint": "Yalnızca açıkken kullanılır.",
+        "workshop_cpus": "Bir atölyenin işlemcileri",
+        "workshop_cpusHint": "Ne kadar hızlı kurduğu ve hesapladığı.",
+        "workshop_disk_mb": "Kişi başına disk alanı",
+        "workshop_disk_mbHint": "Her kişinin atölyesinin tutabileceği miktar, kaydedilmiş kopyaları sayılmaz.",
+        "workshop_keep_free_mb": "Diskte her zaman boş kalan alan",
+        "workshop_keep_free_mbHint": "Bunun altında, atölyeler daha fazla bir şey kurmaz, böylece Bragnan'ın alanı asla tükenmez."
+      },
+      "sandbox_builds": {
+        "name": "Rust uygulamaları",
+        "about": "Rust'ta bir uygulama oluşturmanın bu sunucudan alabileceği kaynaklar. Boş bırakılan bir sınır, sunucunun belleğini ve işlemcilerini takip eder.",
+        "build_memory_mb": "Bir derlemenin belleği",
+        "build_memory_mbHint": "Çok az olursa, büyük uygulamalar oluşturulamaz.",
+        "build_cpus": "Bir derlemenin işlemcileri",
+        "build_cpusHint": "Bir uygulamanın ne kadar hızlı oluşturulduğu.",
+        "build_work_mb": "Bir derlemenin disk alanı",
+        "build_work_mbHint": "Derleme bittiğinde boşaltılır."
       }
     },
     "amounts": {
@@ -10861,6 +10950,7 @@
       "manager_backup": "Yedekleme",
       "manager_install": "Sunucunun bir bölümünü yükleme",
       "manager_main_domain": "Ana alan adını değiştirme",
+      "manager_memory": "Bir hizmetin belleğini değiştirme",
       "manager_reboot": "Sunucuyu yeniden başlatma",
       "manager_restart": "Bragnan'ı yeniden başlatma",
       "manager_uninstall": "Sunucunun bir bölümünü kaldırma",

@@ -937,6 +937,17 @@
       "container": "Uten gVisor",
       "unreachable": "Svarer ikke",
       "initial": "Dette er serverens opprinnelige innstillinger inntil du endrer en her.",
+      "limits": {
+        "title": "Grenser",
+        "intro": "Denne serveren har {memory} minne og {processors}. Et tomt felt følger serveren og endres med den. En endring gjelder for det som starter etterpå: ingenting som er åpent, stoppes.",
+        "processors": "{count, plural, one {# prosessor} other {# prosessorer}}",
+        "auto": "Automatisk: {value}",
+        "recommended": "Anbefalt her: {value}. Fra {min} til {max}.",
+        "fixed": "Satt på serveren, i sandkassens miljø: det endres der.",
+        "tooMuch": "Med alt åpent på en gang, kan denne serveren gå tom for minne: programmer vil bli stoppet før de er ferdige.",
+        "save": "Lagre grensene",
+        "allAuto": "Tilbake til automatisk"
+      },
       "internet": {
         "label": "Internettilgang for programmer",
         "hint": "Programmer og MCP-servere kan nå nettstedene sandkassen tillater. Hver bruk spør personen først med mindre de har tillatt det.",
@@ -2648,6 +2659,7 @@
       "instance": {
         "strain": "Serveren lider",
         "sandbox_off": "Kodesandkassen er av",
+        "sandbox_limits": "Grenser for kodesandkassen",
         "update": "Oppdatering av Bragnan",
         "slow_request": "Treg forespørsel",
         "feature_request": "Funksjon etterspurt",
@@ -7782,6 +7794,42 @@
         "removing": "Assistenten slutter å svare på Signal. Kontoens nøkler blir liggende på disken og kommer tilbake hvis du installerer den på nytt."
       }
     },
+    "memory": {
+      "title": "Minne for hver tjeneste",
+      "intro": "Det meste hver tjeneste kan ta av denne serveren. Uten en grense kan én av dem etterlate ingenting til de andre.",
+      "needsManager": "Bragnan kan endre disse grensene med en knapp, når manageren kjører. Inntil da, på serveren, i mappen der Bragnan ble installert, for eksempel for 3 GB:",
+      "silent": "Manageren svarer ikke. Sjekk at containeren kjører med denne kommandoen, på serveren, i mappen der Bragnan ble installert:",
+      "onPlatform": "Plattformen din setter minnet for hver tjeneste: endre det der.",
+      "uses": "Bruker {used} av {most}.",
+      "usesUnlimited": "Bruker {used}, uten en grense.",
+      "limit": "{most} på det meste.",
+      "unlimited": "Uten en grense.",
+      "chosen": "Valgt her.",
+      "busy": "En annen jobb kjører. Vent til den er ferdig.",
+      "change": "Endre",
+      "changeOf": "Endre minnet for: {name}",
+      "most": "Minne, høyst",
+      "range": "Fra {min} til {max}, som er alt minnet på denne serveren.",
+      "auto": "Automatisk: {value}",
+      "empty": "Når feltet er tomt, velger Bragnan mengden.",
+      "belowUse": "Den bruker {used} nå: med mindre kan den stoppe midt i arbeidet.",
+      "restarts": "Bare denne tjenesten starter på nytt, når det som er i gang er ferdig. Hvis den ikke kjører med så mye minne, gir Bragnan den tilbake det den hadde.",
+      "api": {
+        "name": "Bragnan selv (API)",
+        "about": "Svarer på skjermer, telefonen og terminalen. Mer minne hjelper når mange bruker Bragnan samtidig."
+      },
+      "worker": {
+        "name": "Arbeid i bakgrunnen (worker)",
+        "about": "Svarer på forespørsler, leser filer og søker i minnene etter betydning. Mer minne hjelper med store filer, flere forespørsler samtidig og den presise søkemodellen."
+      },
+      "web": {
+        "name": "Skjermer (web)",
+        "about": "Sender skjermene til nettlesere. Den trenger sjelden mer."
+      },
+      "part": {
+        "about": "Denne valgfrie delen har en egen grense, atskilt fra resten av Bragnan."
+      }
+    },
     "backups": {
       "title": "Sikkerhetskopier",
       "intro": "Databasen, filene og, når sikkerhetskopier er kryptert, hvelvnøkkelen.",
@@ -7843,7 +7891,8 @@
       },
       "mainDomain": "Gjør {domain} til hoveddomenet",
       "restart": "Start Bragnan på nytt",
-      "reboot": "Start serveren på nytt"
+      "reboot": "Start serveren på nytt",
+      "memory": "Endre minnet: {part}"
     },
     "restart": {
       "title": "Omstart",
@@ -10119,6 +10168,46 @@
         "count": "Hvor mange",
         "days": "Ikke eldre enn, i dager",
         "gb": "Ikke mer enn, i GB, totalt"
+      },
+      "sandbox_programs": {
+        "name": "Programmer og nettleser",
+        "about": "Hva programmene assistenten skriver, MCP-serverne og nettleseren dens kan ta av denne serveren. En tom grense følger serverens minne og prosessorer.",
+        "runs": "Samtidig",
+        "runsHint": "Programmer og nettlesere sammen. De andre venter på tur.",
+        "run_memory_mb": "Minne for et program",
+        "run_memory_mbHint": "Et program som trenger mer stoppes.",
+        "run_cpus": "Prosessorer for et program",
+        "run_cpusHint": "Hvor raskt ett program kan arbeide.",
+        "run_pids": "Prosesser for et program",
+        "run_pidsHint": "Hvor mange ting ett program kan gjøre samtidig.",
+        "run_work_mb": "Diskplass for et program",
+        "run_work_mbHint": "For filene det leser og skriver. Tømmes når det avsluttes.",
+        "browser_memory_mb": "Minne for en nettleser",
+        "browser_memory_mbHint": "Tunge sider trenger mer."
+      },
+      "sandbox_workshops": {
+        "name": "Verksteder",
+        "about": "Hva verkstedene, der hver persons assistent installerer programvare, kan ta av denne serveren. En tom grense følger serverens minne og prosessorer.",
+        "workshops": "Åpne samtidig",
+        "workshopsHint": "Et verksted lukker seg selv når det ikke lenger er i bruk. De andre venter på tur.",
+        "workshop_memory_mb": "Minne for et verksted",
+        "workshop_memory_mbHint": "Brukes bare mens det er åpent.",
+        "workshop_cpus": "Prosessorer for et verksted",
+        "workshop_cpusHint": "Hvor raskt det installerer og beregner.",
+        "workshop_disk_mb": "Diskplass per person",
+        "workshop_disk_mbHint": "Hva hver persons verksted kan inneholde, de lagrede kopiene ikke medregnet.",
+        "workshop_keep_free_mb": "Alltid ledig på disken",
+        "workshop_keep_free_mbHint": "Under dette installerer verkstedene ingenting mer, slik at Bragnan aldri går tom for plass."
+      },
+      "sandbox_builds": {
+        "name": "Apper i Rust",
+        "about": "Hva bygging av en app i Rust kan ta av denne serveren. En tom grense følger serverens minne og prosessorer.",
+        "build_memory_mb": "Minne for en bygging",
+        "build_memory_mbHint": "Med for lite kan store apper ikke bygges.",
+        "build_cpus": "Prosessorer for en bygging",
+        "build_cpusHint": "Hvor raskt en app bygges.",
+        "build_work_mb": "Diskplass for en bygging",
+        "build_work_mbHint": "Tømmes når byggingen er ferdig."
       }
     },
     "amounts": {
@@ -10861,6 +10950,7 @@
       "manager_backup": "Sikkerhetskopi",
       "manager_install": "Installerer en del av serveren",
       "manager_main_domain": "Endrer hoveddomenet",
+      "manager_memory": "Endrer minnet til en tjeneste",
       "manager_reboot": "Starter serveren på nytt",
       "manager_restart": "Starter Bragnan på nytt",
       "manager_uninstall": "Fjerner en del av serveren",

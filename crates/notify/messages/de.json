@@ -30,6 +30,8 @@
   "strain_memory": "Es ist fast kein Speicher mehr übrig. Bragnan hat seine eigenen Hintergrundarbeiten pausiert: Speichersuche, Lernen und Training warten, bis der Server wieder gesund ist. Was Menschen fragen, läuft weiter. Der Gesundheitszustand zeigt mehr.",
   "strain_worker": "Der Teil von Bragnan, der die Arbeit erledigt, ist nahe an seiner Speichergrenze. Er hat seine Hintergrundarbeiten pausiert: Speichersuche, Lernen und Training warten. Was Menschen fragen, läuft weiter. Der Gesundheitszustand zeigt mehr.",
   "sandbox_off_title": "Die Code-Sandbox hat sich selbst ausgeschaltet",
+  "sandbox_limits_title": "Die Grenzen der Sandbox wurden für einen anderen Server festgelegt",
+  "sandbox_limits_body": "Der Arbeitsspeicher oder die Prozessoren dieses Servers haben sich geändert, daher empfiehlt Bragnan andere Grenzen für die Code-Sandbox. Von Hand gesetzte bleiben, wie sie sind: Vergleiche sie in der Administration.",
   "sandbox_off_body": "Sie startet keine Programme mehr, daher hat Bragnan aufgehört, es zu versuchen, um den Server zu schonen. Die Container-Engine sagt: {reason}. Der Gesundheitszustand sagt, was zu tun ist.",
   "domain_failing_title": "{domain} führt nicht mehr zu Bragnan",
   "domain_failing_body": "Seine DNS-Einträge haben sich geändert: Er zeigt nicht mehr auf diesen Server. Prüfen Sie sie unter Administration, Domains.",
