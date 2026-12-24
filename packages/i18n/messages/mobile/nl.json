@@ -296,7 +296,15 @@
     "complete": "Markeer {title} als voltooid",
     "reopen": "Markeer {title} als niet voltooid",
     "showDone": "Toon voltooide taken",
-    "hideDone": "Verberg voltooide taken"
+    "hideDone": "Verberg voltooide taken",
+    "repeats": {
+      "daily": "Elke dag",
+      "weekdays": "Maandag tot vrijdag",
+      "weekly": "Elke week",
+      "biweekly": "Elke twee weken",
+      "monthly": "Elke maand",
+      "yearly": "Elk jaar"
+    }
   },
   "files": {
     "upload": "Uploaden",

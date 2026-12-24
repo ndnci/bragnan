@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useAutomationCalendar, useTasks, type TaskQuery } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { addDays, addMonths, utc, weeksOf } from "@bragnan/client/calendar";
+import { addDays, addMonths, utc, weeksOf, weekStartOf } from "@bragnan/client/calendar";
 import { DisabledReason } from "../../Explain";
 import { isOverdue, type Task } from "./meta";
 
@@ -28,7 +28,7 @@ export function Calendar({ base, onOpen }: { base: TaskQuery; onOpen: (id: strin
   const today = zonedParts(new Date(), tz).date;
   const [month, setMonth] = useState(today.slice(0, 7));
   const [expanded, setExpanded] = useState<string | null>(null);
-  const weekStart = locale === "en" ? 0 : 1;
+  const weekStart = weekStartOf(locale);
   const weeks = weeksOf(month, weekStart);
   const first = weeks[0]![0]!;
   const last = weeks[weeks.length - 1]![6]!;

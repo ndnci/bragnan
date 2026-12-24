@@ -52409,6 +52409,18 @@
           }
         }
       },
+      "TaskRepeat": {
+        "type": "string",
+        "description": "How often a task comes back.",
+        "enum": [
+          "daily",
+          "weekdays",
+          "weekly",
+          "biweekly",
+          "monthly",
+          "yearly"
+        ]
+      },
       "TaskRequest": {
         "type": "object",
         "properties": {
@@ -52490,6 +52502,17 @@
               "null"
             ],
             "format": "int32"
+          },
+          "repeat": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TaskRepeat",
+                "description": "Marked done, the task comes back this often; `null` for no more. Needs a due date, and a subtask\ncomes back with its task."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "status": {
             "oneOf": [
@@ -52652,6 +52675,17 @@
           "progress": {
             "type": "integer",
             "format": "int32"
+          },
+          "repeat": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TaskRepeat",
+                "description": "Marked done, it comes back this often."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "status": {
             "$ref": "#/components/schemas/Status"

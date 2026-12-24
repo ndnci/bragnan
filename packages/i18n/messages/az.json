@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Ən çox istifadə olunan",
       "others": "Qalanları"
+    },
+    "dates": {
+      "none": "Tarix yoxdur",
+      "clear": "Tarixi sil",
+      "clearTime": "Vaxtı sil",
+      "time": "Vaxt",
+      "timeOptional": "Vaxt (istəyə bağlı)",
+      "months": "Ay seçin",
+      "years": "İl seçin",
+      "nextMonth": "Növbəti ay",
+      "previousMonth": "Əvvəlki ay",
+      "nextYear": "Növbəti il",
+      "previousYear": "Əvvəlki il",
+      "nextYears": "Sonrakı illər",
+      "previousYears": "Əvvəlki illər"
     }
   },
   "presence": {
@@ -2405,7 +2420,7 @@
       "dismiss": "Rədd et"
     },
     "lists": {
-      "manage": "Siyahılar və etiketlər",
+      "manage": "Siyahıları və etiketləri idarə edin",
       "title": "Siyahılar, layihələr və etiketlər",
       "intro": "Siyahını silmək onun tapşırıqlarını gələn qutusuna qaytarır.",
       "lists": "Siyahılar və layihələr",
@@ -2453,17 +2468,13 @@
       "notes": "Qeydlər",
       "status": "Status",
       "priority": "Prioritet",
-      "dueDate": "Son tarix",
-      "dueTime": "Vaxt (istəyə bağlı)",
       "list": "Siyahı",
       "assignee": "Təyin edilən",
       "nobody": "Heç kim",
       "labels": "Etiketlər",
       "progress": "İrəliləyiş",
-      "agent": "Bragnan bunun üzərində işləyir",
+      "agent": "Bragnana həvalə et",
       "delete": "Sil",
-      "confirmDelete": "Tamamilə sil",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Onu və alt tapşırığını sil} other {Onu və # alt tapşırığını sil}}",
       "subtasks": "Alt tapşırıqlar",
       "noSubtasks": "Alt tapşırıq yoxdur.",
       "addSubtask": "Alt tapşırıq əlavə et",
@@ -2482,7 +2493,21 @@
       "removeReminder": "Xatırlatmanı sil",
       "addReminder": "Mənə xatırlat",
       "newReminder": "Xatırlatma əlavə et",
-      "needsDate": "Əvvəlcə son tarix seçin."
+      "needsDate": "Əvvəlcə son tarix seçin.",
+      "due": "Son tarix",
+      "repeat": "Təkrarlanır",
+      "repeatHelp": "Bu tapşırıq tamamlandıqdan sonra növbətisi avtomatik əlavə olunur.",
+      "newList": "Yeni siyahı…",
+      "newLabel": "Yeni etiket…",
+      "noLabels": "Heç biri",
+      "addNamed": "“{name}” əlavə edin",
+      "percent": "Faizlə irəliləyiş",
+      "agentHelp": "Tapşırığı “Bragnan üçün” olaraq qeyd edir ki, siz ondan nə qaldığını soruşduqda tapa bilsin. Heç bir şey öz-özünə başlamır: istədiyiniz zaman soruşun.",
+      "agentAsk": "İndi tapşır",
+      "agentAskHelp": "Sorğunu söhbətdə hazırlayır. Siz oxuyub göndərirsiniz.",
+      "agentRequest": "“{title}” tapşırığım üzərində işlə.",
+      "deleteAsk": "“{title}” silinsin? Geri qaytarıla bilməz.",
+      "deleteWithSubtasks": "{count, plural, one {“{title}” və alt tapşırığı silinsin? Geri qaytarıla bilməz.} other {“{title}” və # alt tapşırığı silinsin? Geri qaytarıla bilməz.}}"
     },
     "linkKinds": {
       "run": "söhbət",
@@ -2506,7 +2531,8 @@
         "dependency_removed": "gözləməni sildi",
         "link_added": "link əlavə etdi",
         "link_removed": "linki sildi",
-        "reminder_added": "xatırlatma təyin etdi"
+        "reminder_added": "xatırlatma təyin etdi",
+        "repeated": "növbətini əlavə etdi"
       },
       "fields": {
         "title": "başlıq",
@@ -2520,7 +2546,8 @@
         "assignee_user_id": "təyin edilən",
         "assignee_agent": "Bragnan",
         "label_ids": "etiketlər",
-        "accepted": "qəbul edildi"
+        "accepted": "qəbul edildi",
+        "repeat": "təkrarlama"
       }
     },
     "calendar": {
@@ -2541,6 +2568,15 @@
       "in_progress": "Kimsə bu tapşırıq üzərində işləyir.",
       "done": "Bu tapşırıq tamamlandı: heç nəyi saxlamır.",
       "cancelled": "Bu tapşırıq ləğv edildi."
+    },
+    "repeats": {
+      "never": "Təkrarlanmır",
+      "daily": "Hər gün",
+      "weekdays": "Bazar ertəsindən cüməyə",
+      "weekly": "Hər həftə",
+      "biweekly": "İki həftədən bir",
+      "monthly": "Hər ay",
+      "yearly": "Hər il"
     }
   },
   "inbox": {
@@ -7878,9 +7914,6 @@
       "calendarFixed": "Tədbir yaradıldığı təqvimdə qalır.",
       "allDay": "Bütün gün",
       "startDate": "Başlanğıc tarixi",
-      "startTime": "Başlanğıc vaxtı",
-      "endDate": "Bitmə tarixi",
-      "endTime": "Bitmə vaxtı",
       "lastDay": "Son gün",
       "series": "Bu tədbir təkrarlanır: onu dəyişmək hər təkrarlanmanı dəyişir.",
       "seriesOutlook": "Bu tədbir təkrarlanır: Outlook-da yalnız bu təkrarlanma dəyişir.",
@@ -7899,7 +7932,9 @@
       "delete": "Sil",
       "deleteConfirm": "Bu tədbiri silək?",
       "deleteSeriesConfirm": "Bu tədbiri və onun hər təkrarlanmasını silək?",
-      "create": "Yarat"
+      "create": "Yarat",
+      "starts": "Başlayır",
+      "ends": "Bitir"
     },
     "openDayWith": "Göstər {day} ({count, plural, one {# qeyd} other {# qeyd}})"
   },

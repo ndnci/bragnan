@@ -296,7 +296,15 @@
     "complete": "Markér {title} som udført",
     "reopen": "Markér {title} som ikke udført",
     "showDone": "Vis udførte opgaver",
-    "hideDone": "Skjul udførte opgaver"
+    "hideDone": "Skjul udførte opgaver",
+    "repeats": {
+      "daily": "Hver dag",
+      "weekdays": "mandag til fredag",
+      "weekly": "Hver uge",
+      "biweekly": "Hver anden uge",
+      "monthly": "Hver måned",
+      "yearly": "Hvert år"
+    }
   },
   "files": {
     "upload": "Upload",

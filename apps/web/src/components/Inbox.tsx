@@ -58,6 +58,7 @@ import {
 } from "@/lib/subjects";
 import { useRelativeTime } from "@/lib/time";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
+import { DateTimeField } from "./DateField";
 import { Select } from "./Select";
 
 const THEME_ICONS: Record<Theme, ComponentType<{ size?: number; stroke?: number }>> = {
@@ -540,12 +541,13 @@ function NewReminderForm({ onDone }: { onDone: () => void }) {
         error={errs.text}
         onChange={(e) => setText(e.currentTarget.value)}
       />
-      <TextInput
-        type="datetime-local"
+      <DateTimeField
         label={t("at")}
-        value={at}
+        date={at.slice(0, 10)}
+        time={at.slice(11, 16)}
+        near
         error={errs.at ?? errs.timezone}
-        onChange={(e) => setAt(e.currentTarget.value)}
+        onChange={(date, time) => setAt(`${date}T${time}`)}
       />
       <Select
         label={t("repeat")}

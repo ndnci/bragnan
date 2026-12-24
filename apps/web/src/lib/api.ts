@@ -2210,6 +2210,8 @@ export type TaskInput = {
   status?: "todo" | "in_progress" | "done" | "cancelled";
   priority?: number;
   due?: string | null;
+  /** How often it comes back once done; nothing: it does not. */
+  repeat?: Schemas["TaskRepeat"] | null;
   progress?: number;
   list_id?: string | null;
   parent_id?: string | null;
@@ -2307,7 +2309,7 @@ export function useDeleteTaskList() {
 }
 
 export function useCreateTaskLabel() {
-  return useTaskMutation((body: { name: string; color?: string }) =>
+  return useTaskMutation((body: { name: string; color?: string; workspace_id?: string }) =>
     unwrap(api.POST("/api/v1/task-labels", { body })),
   );
 }

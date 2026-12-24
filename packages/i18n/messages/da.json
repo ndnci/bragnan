@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Mest brugte",
       "others": "Alle de andre"
+    },
+    "dates": {
+      "none": "Ingen dato",
+      "clear": "Fjern datoen",
+      "clearTime": "Fjern tidspunktet",
+      "time": "Tidspunkt",
+      "timeOptional": "Tidspunkt (valgfrit)",
+      "months": "Vælg en måned",
+      "years": "Vælg et år",
+      "nextMonth": "Næste måned",
+      "previousMonth": "Forrige måned",
+      "nextYear": "Næste år",
+      "previousYear": "Forrige år",
+      "nextYears": "Senere år",
+      "previousYears": "Tidligere år"
     }
   },
   "presence": {
@@ -2405,7 +2420,7 @@
       "dismiss": "Afvis"
     },
     "lists": {
-      "manage": "Lister og etiketter",
+      "manage": "Administrer lister og etiketter",
       "title": "Lister, projekter og etiketter",
       "intro": "Sletning af en liste flytter dens opgaver tilbage til indbakken.",
       "lists": "Lister og projekter",
@@ -2453,17 +2468,13 @@
       "notes": "Noter",
       "status": "Status",
       "priority": "Prioritet",
-      "dueDate": "Forfaldsdato",
-      "dueTime": "Tid (valgfrit)",
       "list": "Liste",
       "assignee": "Tildelt til",
       "nobody": "Ingen",
       "labels": "Etiketter",
       "progress": "Fremskridt",
-      "agent": "Bragnan arbejder på den",
+      "agent": "Overlad det til Bragnan",
       "delete": "Slet",
-      "confirmDelete": "Slet permanent",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Slet den og dens underopgave} other {Slet den og dens # underopgaver}}",
       "subtasks": "Underopgaver",
       "noSubtasks": "Ingen underopgaver.",
       "addSubtask": "Tilføj en underopgave",
@@ -2482,7 +2493,21 @@
       "removeReminder": "Fjern påmindelsen",
       "addReminder": "Påmind mig kl.",
       "newReminder": "Tilføj en påmindelse",
-      "needsDate": "Vælg først en forfaldsdato."
+      "needsDate": "Vælg først en forfaldsdato.",
+      "due": "Forfalder",
+      "repeat": "Gentages",
+      "repeatHelp": "Når denne opgave er udført, tilføjes den næste automatisk.",
+      "newList": "Ny liste…",
+      "newLabel": "Ny etiket…",
+      "noLabels": "Ingen",
+      "addNamed": "Tilføj “{name}”",
+      "percent": "Fremskridt i procent",
+      "agentHelp": "Marker opgaven “Til Bragnan”, så den finder den, når du spørger, hvad der er tilbage. Intet starter af sig selv: spørg den, når du vil have det gjort.",
+      "agentAsk": "Bed den om det nu",
+      "agentAskHelp": "Forbereder anmodningen i chatten. Du læser den og sender den.",
+      "agentRequest": "Arbejd på min opgave “{title}”.",
+      "deleteAsk": "Slet “{title}”? Den kan ikke genskabes.",
+      "deleteWithSubtasks": "{count, plural, one {Slet “{title}” og dens underopgave? De kan ikke genskabes.} other {Slet “{title}” og dens # underopgaver? De kan ikke genskabes.}}"
     },
     "linkKinds": {
       "run": "samtale",
@@ -2506,7 +2531,8 @@
         "dependency_removed": "fjernede en afhængighed",
         "link_added": "tilføjede et link",
         "link_removed": "fjernede et link",
-        "reminder_added": "satte en påmindelse"
+        "reminder_added": "satte en påmindelse",
+        "repeated": "tilføjede den næste"
       },
       "fields": {
         "title": "titel",
@@ -2520,7 +2546,8 @@
         "assignee_user_id": "tildelt til",
         "assignee_agent": "Bragnan",
         "label_ids": "etiketter",
-        "accepted": "accepteret"
+        "accepted": "accepteret",
+        "repeat": "gentagelse"
       }
     },
     "calendar": {
@@ -2541,6 +2568,15 @@
       "in_progress": "Nogen arbejder på denne opgave.",
       "done": "Denne opgave er færdig: den blokerer ikke noget.",
       "cancelled": "Denne opgave blev opgivet."
+    },
+    "repeats": {
+      "never": "Gentages ikke",
+      "daily": "Hver dag",
+      "weekdays": "Mandag til fredag",
+      "weekly": "Hver uge",
+      "biweekly": "Hver anden uge",
+      "monthly": "Hver måned",
+      "yearly": "Hvert år"
     }
   },
   "inbox": {
@@ -7878,9 +7914,6 @@
       "calendarFixed": "En begivenhed forbliver i den kalender, den blev oprettet i.",
       "allDay": "Hele dagen",
       "startDate": "Startdato",
-      "startTime": "Starttidspunkt",
-      "endDate": "Slutdato",
-      "endTime": "Sluttidspunkt",
       "lastDay": "Sidste dag",
       "series": "Denne begivenhed gentages: ændring af den ændrer alle forekomster.",
       "seriesOutlook": "Denne begivenhed gentages: i Outlook ændres kun denne forekomst.",
@@ -7899,7 +7932,9 @@
       "delete": "Slet",
       "deleteConfirm": "Slet denne begivenhed?",
       "deleteSeriesConfirm": "Slet denne begivenhed og alle gentagelser?",
-      "create": "Opret"
+      "create": "Opret",
+      "starts": "Starter",
+      "ends": "Slutter"
     },
     "openDayWith": "Vis {day} ({count, plural, one {# indlæg} other {# indlæg}})"
   },

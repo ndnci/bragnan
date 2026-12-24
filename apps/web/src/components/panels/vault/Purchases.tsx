@@ -17,6 +17,7 @@ import { InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
 import { CurrencySelect } from "../../CurrencySelect";
+import { DateField } from "../../DateField";
 import { CardIssuersSection } from "./CardIssuers";
 import { CardLimitsSection } from "./CardLimits";
 
@@ -215,11 +216,11 @@ function RuleForm({ onDone }: { onDone: () => void }) {
           onChange={set("monthly_cap")}
           error={errors.monthly_cap}
         />
-        <TextInput
-          type="date"
+        <DateField
           label={t("expires")}
           value={form.expires}
-          onChange={set("expires")}
+          clearable
+          onChange={(expires) => setForm((f) => ({ ...f, expires }))}
           error={errors.expires_at}
         />
       </div>

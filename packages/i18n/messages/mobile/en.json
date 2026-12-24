@@ -296,7 +296,15 @@
     "complete": "Mark {title} as done",
     "reopen": "Mark {title} as not done",
     "showDone": "Show done tasks",
-    "hideDone": "Hide done tasks"
+    "hideDone": "Hide done tasks",
+    "repeats": {
+      "daily": "Every day",
+      "weekdays": "Monday to Friday",
+      "weekly": "Every week",
+      "biweekly": "Every two weeks",
+      "monthly": "Every month",
+      "yearly": "Every year"
+    }
   },
   "files": {
     "upload": "Upload",

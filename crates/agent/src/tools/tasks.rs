@@ -8,7 +8,10 @@ use std::time::Duration;
 
 use bragnan_db::{Tx, db_err};
 use bragnan_providers::BoxFuture;
-use bragnan_tasks::{self as tasks, Actor, Due, Fields, Filter, NewTask, Place, Sort, Status, reminders};
+use bragnan_tasks::{
+    self as tasks, Actor, AssigneeFilter, Due, Fields, Filter, NewTask, Place, Repeat, Sort, Status,
+    reminders, repeat,
+};
 use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -60,6 +63,10 @@ fn due_arg(args: &Value) -> Result<Option<Option<Due>>, ToolError> {
     }
 }
 
+fn repeat_arg(args: &Value) -> Option<Option<Repeat>> {
+    str_arg(args, "repeat").map(Repeat::parse)
+}
+
 /// Finds a list by name (case-insensitive); the error names the existing ones.
 async fn list_by_name(tx: &mut Tx, name: &str) -> Result<Uuid, ToolError> {
     let lists = tasks::lists(tx, false).await?;
@@ -108,6 +115,12 @@ fn line(t: &tasks::TaskRow, list_names: &[(Uuid, String)]) -> String {
             format!("due {}", d.date())
         });
     }
+    if let Some(r) = t.repeat {
+        parts.push(format!("repeats {}", r.as_str()));
+    }
+    if t.assignee_agent {
+        parts.push("left to you".into());
+    }
     if t.priority > 0 {
         parts.push(format!("priority {}", t.priority));
     }
@@ -134,14 +147,15 @@ static LIST: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: LIST_TASKS,
     title: "List tasks",
     description: "Lists the user's tasks (to-dos), including those shared in their workspaces: open ones by \
-                  default, optionally filtered by words, list, due date or status. Returns ids to use with \
-                  update_task.",
+                  default, optionally filtered by words, list, due date, status or those the user left to \
+                  you. Returns ids to use with update_task.",
     parameters: json!({
         "type": "object",
         "properties": {
             "status": { "type": "string", "enum": ["open", "done", "cancelled", "all"] },
             "query": { "type": "string", "maxLength": 200 },
             "list": { "type": "string", "maxLength": 120, "description": "A list or project name, or \"inbox\"." },
+            "left_to_you": { "type": "boolean", "description": "Only those the user left to you, their assistant" },
             "due_within_days": { "type": "integer", "minimum": 0, "maximum": 366 },
             "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
         },
@@ -184,6 +198,8 @@ impl Tool for ListTasks {
                     place,
                     statuses,
                     due_before,
+                    assignee: (args.get("left_to_you") == Some(&Value::Bool(true)))
+                        .then_some(AssigneeFilter::Agent),
                     q: str_arg(&args, "query").map(str::to_string),
                     sort: if due_before.is_some() {
                         Sort::Due
@@ -226,7 +242,7 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: CREATE_TASK,
     title: "Create a task",
     description: "Adds a task (to-do) for the user, optionally with notes, a due date, a priority, a list or \
-                  project, labels, a parent task (subtask) and a reminder. Set user_requested to true only \
+                  project, labels, a parent task (subtask), a reminder and how often it repeats. Set user_requested to true only \
                   when the user asked for this task; otherwise it is proposed and waits for their approval \
                   in the inbox. Dates: YYYY-MM-DD for a day, or an RFC 3339 date and time with offset.",
     parameters: json!({
@@ -235,6 +251,8 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "title": { "type": "string", "minLength": 1, "maxLength": 300 },
             "notes": { "type": "string", "maxLength": 5000 },
             "due": { "type": "string", "maxLength": 40 },
+            "repeat": { "type": "string", "enum": ["never", "daily", "weekdays", "weekly", "biweekly", "monthly", "yearly"], "description": "The task comes back this often once done; needs a due date" },
+            "left_to_you": { "type": "boolean", "description": "The user leaves this task to you, their assistant. It is a mark: nothing starts by itself" },
             "priority": { "type": "integer", "minimum": 0, "maximum": 4, "description": "0 none, 1 low, 2 medium, 3 high, 4 urgent" },
             "list": { "type": "string", "maxLength": 120 },
             "labels": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 60 } },
@@ -327,6 +345,8 @@ impl Tool for CreateTask {
                         notes: notes.map(Some),
                         priority: given.or(habit.priority),
                         due: due_arg(&args)?,
+                        repeat: repeat_arg(&args),
+                        assignee_agent: args.get("left_to_you").and_then(Value::as_bool),
                         list_id: list_id.or(habit.list_id).map(Some),
                         parent_id: parent_id.map(Some),
                         label_ids: label_ids.or(habit.label_ids),
@@ -394,8 +414,9 @@ static UPDATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: UPDATE_TASK,
     title: "Update a task",
     description: "Changes a task found with list_tasks: title, notes, status (todo, in_progress, done, \
-                  cancelled), priority, due date (null removes it), progress or list. A task waiting for \
-                  unfinished tasks cannot be marked done.",
+                  cancelled), priority, due date (null removes it), how often it repeats, progress or list. A \
+                  task waiting for unfinished tasks cannot be marked done. Marking a repeating task done makes \
+                  the next one.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -405,6 +426,8 @@ static UPDATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "status": { "type": "string", "enum": ["todo", "in_progress", "done", "cancelled"] },
             "priority": { "type": "integer", "minimum": 0, "maximum": 4 },
             "due": { "type": ["string", "null"], "maxLength": 40 },
+            "repeat": { "type": "string", "enum": ["never", "daily", "weekdays", "weekly", "biweekly", "monthly", "yearly"], "description": "The task comes back this often once done; needs a due date" },
+            "left_to_you": { "type": "boolean", "description": "The user leaves this task to you, their assistant. It is a mark: nothing starts by itself" },
             "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
             "list": { "type": "string", "maxLength": 120, "description": "A list name, or \"inbox\"." }
         },
@@ -449,6 +472,8 @@ impl Tool for UpdateTask {
                     status: str_arg(&args, "status").and_then(Status::parse),
                     priority: args.get("priority").and_then(Value::as_i64).map(|p| p as i16),
                     due: due_arg(&args)?,
+                    repeat: repeat_arg(&args),
+                    assignee_agent: args.get("left_to_you").and_then(Value::as_bool),
                     progress: args.get("progress").and_then(Value::as_i64).map(|p| p as i16),
                     list_id,
                     ..Default::default()
@@ -456,9 +481,21 @@ impl Tool for UpdateTask {
             )
             .await
             .map_err(|e| ToolError::Invalid(field_message(&e)))?;
+            let next = match task.status {
+                Status::Done => repeat::next_of(&mut tx, task.id).await?,
+                _ => None,
+            };
             tx.commit().await.map_err(db_err)?;
+            let next = next.map_or_else(String::new, |n| {
+                format!("\nIt repeats. The next one: {}", line(&n, &[]))
+            });
             Ok(ToolOutput {
-                content: format!("Updated: [{}] {} · {}", task.id, task.title, task.status.as_str()),
+                content: format!(
+                    "Updated: [{}] {} · {}{next}",
+                    task.id,
+                    task.title,
+                    task.status.as_str()
+                ),
                 summary: format!("Updated the task “{}”.", task.title),
                 subject: Subject::new("task", task.id),
             })

@@ -8,10 +8,13 @@
 //! a person's agent and the run that acted. A task the agent created without being asked waits in
 //! the inbox (`needs_review`) until someone accepts it.
 //!
+//! A task with a due date can come back ([`repeat`]).
+//!
 //! All functions run in the caller's scoped transaction.
 
 pub mod due;
 pub mod reminders;
+pub mod repeat;
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Tx, audit, db_err, sqlx};
@@ -22,6 +25,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 pub use due::Due;
+pub use repeat::Repeat;
 
 pub const COLORS: [&str; 6] = ["violet", "blue", "green", "amber", "red", "grey"];
 const MAX_LABELS: usize = 20;
@@ -447,6 +451,8 @@ pub struct TaskRow {
     #[serde(with = "time::serde::rfc3339::option")]
     pub due_at: Option<OffsetDateTime>,
     pub due_has_time: bool,
+    /// Marked done, it comes back this often.
+    pub repeat: Option<Repeat>,
     pub progress: i16,
     pub assignee_user_id: Option<Uuid>,
     pub assignee_agent: bool,
@@ -473,7 +479,7 @@ pub struct TaskRow {
 }
 
 const TASK_COLUMNS: &str = "t.id, t.workspace_id, t.list_id, t.parent_id, t.title, t.notes, t.status, t.priority,
-    t.due_at, t.due_has_time, t.progress, t.assignee_user_id, t.assignee_agent, t.position, t.needs_review,
+    t.due_at, t.due_has_time, t.repeat, t.progress, t.assignee_user_id, t.assignee_agent, t.position, t.needs_review,
     t.created_by, t.created_by_agent, t.created_run_id, t.completed_at, t.created_at, t.updated_at,
     coalesce((SELECT array_agg(k.label_id ORDER BY k.label_id) FROM task_label_links k WHERE k.task_id = t.id), '{}') AS label_ids,
     (SELECT count(*) FROM tasks s WHERE s.parent_id = t.id) AS subtasks_total,
@@ -712,6 +718,8 @@ pub struct Fields {
     pub status: Option<Status>,
     pub priority: Option<i16>,
     pub due: Option<Option<Due>>,
+    /// Needs a due date; a subtask comes back with its task.
+    pub repeat: Option<Option<Repeat>>,
     pub progress: Option<i16>,
     pub list_id: Option<Option<Uuid>>,
     pub parent_id: Option<Option<Uuid>>,
@@ -828,6 +836,24 @@ async fn notify_assignee(tx: &mut Tx, task: &TaskRow, actor: Actor, event_key: U
     Ok(())
 }
 
+/// The day of the month a repeating task keeps; an error when it cannot repeat.
+async fn repeat_day(
+    tx: &mut Tx,
+    repeat: Option<Repeat>,
+    due: Option<OffsetDateTime>,
+    subtask: bool,
+) -> Result<Option<i16>, Error> {
+    if repeat.is_none() {
+        return Ok(None);
+    }
+    if subtask {
+        return Err(Error::field("repeat", "invalid"));
+    }
+    let due = due.ok_or_else(|| Error::field("due", "required"))?;
+    let (_, day) = repeat::local(tx, due).await?;
+    Ok(Some(day.day().into()))
+}
+
 pub struct NewTask {
     pub workspace_id: Option<Uuid>,
     pub title: String,
@@ -873,16 +899,18 @@ pub async fn create(tx: &mut Tx, actor: Actor, n: NewTask) -> Result<TaskRow, Er
         None => None,
     };
     let status = f.status.unwrap_or(Status::Todo);
+    let repeat = f.repeat.flatten();
+    let repeat_day = repeat_day(tx, repeat, due.map(|d| d.0), parent.is_some()).await?;
     let id = Uuid::now_v7();
     sqlx::query(
         "INSERT INTO tasks (id, tenant_id, workspace_id, list_id, parent_id, title, notes, status, priority, due_at,
                             due_has_time, progress, assignee_user_id, assignee_agent, position, needs_review,
-                            created_by, created_by_agent, created_run_id, completed_at)
+                            created_by, created_by_agent, created_run_id, repeat, repeat_day, completed_at)
          VALUES ($1, app_tenant(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
                  coalesce($14, (SELECT coalesce(max(position), 0) + 1 FROM tasks
                                 WHERE workspace_id = $2 AND list_id IS NOT DISTINCT FROM $3
                                   AND parent_id IS NOT DISTINCT FROM $4)),
-                 $15, app_user(), $16, $17, CASE WHEN $7 = 'done'::task_status THEN now() END)",
+                 $15, app_user(), $16, $17, $18, $19, CASE WHEN $7 = 'done'::task_status THEN now() END)",
     )
     .bind(id)
     .bind(ws)
@@ -901,6 +929,8 @@ pub async fn create(tx: &mut Tx, actor: Actor, n: NewTask) -> Result<TaskRow, Er
     .bind(n.proposed)
     .bind(actor.by_agent())
     .bind(actor.run_id)
+    .bind(repeat)
+    .bind(repeat_day)
     .execute(&mut **tx)
     .await
     .map_err(|e| {
@@ -1003,6 +1033,14 @@ pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<Ta
         Some(None) => (None, false),
         None => (before.due_at, before.due_has_time),
     };
+    // Without its date, a task no longer comes back.
+    let repeat = match f.repeat {
+        Some(r) => r,
+        None => before.repeat.filter(|_| due_at.is_some() && parent_id.is_none()),
+    };
+    let day = repeat_day(tx, repeat, due_at, parent_id.is_some()).await?;
+    // The day that was chosen stays until another date is.
+    let new_day = day.filter(|_| due_at != before.due_at || before.repeat.is_none());
     let assignee = f.assignee_user_id.unwrap_or(before.assignee_user_id);
     let assignee_agent = f.assignee_agent.unwrap_or(before.assignee_agent);
     let priority = f.priority.unwrap_or(before.priority);
@@ -1016,6 +1054,7 @@ pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<Ta
         "UPDATE tasks SET title = $2, notes = $3, status = $4, priority = $5, due_at = $6, due_has_time = $7,
              progress = $8, list_id = $9, parent_id = $10, assignee_user_id = $11, assignee_agent = $12,
              position = coalesce($13, position), needs_review = $14,
+             repeat = $15, repeat_day = CASE WHEN $15 IS NOT NULL THEN coalesce($16, repeat_day) END,
              completed_at = CASE WHEN $4 = 'done'::task_status THEN coalesce(completed_at, now()) END,
              updated_at = now()
          WHERE id = $1",
@@ -1034,6 +1073,8 @@ pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<Ta
     .bind(assignee_agent)
     .bind(f.position)
     .bind(needs_review)
+    .bind(repeat)
+    .bind(new_day)
     .execute(&mut **tx)
     .await
     .map_err(|e| {
@@ -1081,6 +1122,7 @@ pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<Ta
         json!(before.due_at.map(|d| d.unix_timestamp())),
         json!(task.due_at.map(|d| d.unix_timestamp())),
     );
+    change(&mut changes, "repeat", json!(before.repeat), json!(task.repeat));
     change(
         &mut changes,
         "progress",
@@ -1131,6 +1173,13 @@ pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<Ta
     }
     if task.assignee_user_id != before.assignee_user_id {
         notify_assignee(tx, &task, actor, Uuid::now_v7()).await?;
+    }
+    if task.status == Status::Done && before.status != Status::Done {
+        repeat::follow(tx, actor, &task).await?;
+        task = get(tx, id).await?;
+    } else if before.status == Status::Done && task.status.open() {
+        repeat::take_back(tx, actor, id).await?;
+        task = get(tx, id).await?;
     }
     Ok(task)
 }

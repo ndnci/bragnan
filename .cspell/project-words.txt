@@ -823,6 +823,8 @@ unzstd
 statsig
 btrim
 BRGNFIL
+fkey
+CLDR
 instancer
 hmtx
 gvar

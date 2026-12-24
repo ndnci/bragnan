@@ -296,7 +296,15 @@
     "complete": "Marcar {title} como concluída",
     "reopen": "Marcar {title} como não concluída",
     "showDone": "Mostrar tarefas concluídas",
-    "hideDone": "Ocultar tarefas concluídas"
+    "hideDone": "Ocultar tarefas concluídas",
+    "repeats": {
+      "daily": "Todos os dias",
+      "weekdays": "Segunda a sexta",
+      "weekly": "Todas as semanas",
+      "biweekly": "A cada duas semanas",
+      "monthly": "Todos os meses",
+      "yearly": "Todos os anos"
+    }
   },
   "files": {
     "upload": "Carregar",

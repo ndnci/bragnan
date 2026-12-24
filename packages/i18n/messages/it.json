@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Più usate",
       "others": "Tutte le altre"
+    },
+    "dates": {
+      "none": "Nessuna data",
+      "clear": "Rimuovi la data",
+      "clearTime": "Rimuovi l'ora",
+      "time": "Ora",
+      "timeOptional": "Ora (opzionale)",
+      "months": "Scegli un mese",
+      "years": "Scegli un anno",
+      "nextMonth": "Mese successivo",
+      "previousMonth": "Mese precedente",
+      "nextYear": "Anno successivo",
+      "previousYear": "Anno precedente",
+      "nextYears": "Anni successivi",
+      "previousYears": "Anni precedenti"
     }
   },
   "presence": {
@@ -2405,7 +2420,7 @@
       "dismiss": "Scarta"
     },
     "lists": {
-      "manage": "Elenchi ed etichette",
+      "manage": "Gestisci elenchi ed etichette",
       "title": "Elenchi, progetti ed etichette",
       "intro": "Eliminando un elenco, le sue attività tornano nella posta in arrivo.",
       "lists": "Elenchi e progetti",
@@ -2453,17 +2468,13 @@
       "notes": "Note",
       "status": "Stato",
       "priority": "Priorità",
-      "dueDate": "Scadenza",
-      "dueTime": "Ora (facoltativa)",
       "list": "Elenco",
       "assignee": "Assegnata a",
       "nobody": "Nessuno",
       "labels": "Etichette",
       "progress": "Avanzamento",
-      "agent": "Se ne occupa Bragnan",
+      "agent": "Lascia fare a Bragnan",
       "delete": "Elimina",
-      "confirmDelete": "Elimina definitivamente",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Elimina con la sua sottoattività} other {Elimina con le sue # sottoattività}}",
       "subtasks": "Sottoattività",
       "noSubtasks": "Nessuna sottoattività.",
       "addSubtask": "Aggiungi una sottoattività",
@@ -2482,7 +2493,21 @@
       "removeReminder": "Rimuovi il promemoria",
       "addReminder": "Ricordamelo il",
       "newReminder": "Aggiungi un promemoria",
-      "needsDate": "Prima scegli una scadenza."
+      "needsDate": "Prima scegli una scadenza.",
+      "due": "Scadenza",
+      "repeat": "Ripetizioni",
+      "repeatHelp": "Una volta completata questa attività, la successiva viene aggiunta automaticamente.",
+      "newList": "Nuovo elenco…",
+      "newLabel": "Nuova etichetta…",
+      "noLabels": "Nessuna",
+      "addNamed": "Aggiungi “{name}”",
+      "percent": "Progresso in percentuale",
+      "agentHelp": "Contrassegna l'attività “Per Bragnan”, in modo che la trovi quando chiedi cosa le resta. Niente si avvia da solo: chiedi quando vuoi che sia fatta.",
+      "agentAsk": "Chiediglielo ora",
+      "agentAskHelp": "Prepara la richiesta nella chat. La leggi e la invii.",
+      "agentRequest": "Lavora sulla mia attività “{title}”.",
+      "deleteAsk": "Eliminare “{title}”? Non può essere recuperato.",
+      "deleteWithSubtasks": "{count, plural, one {Eliminare “{title}” e la sua sottoattività? Non possono essere recuperati.} other {Eliminare “{title}” e le sue # sottoattività? Non possono essere recuperati.}}"
     },
     "linkKinds": {
       "run": "conversazione",
@@ -2506,7 +2531,8 @@
         "dependency_removed": "ha rimosso un’attesa",
         "link_added": "ha aggiunto un link",
         "link_removed": "ha rimosso un link",
-        "reminder_added": "ha impostato un promemoria"
+        "reminder_added": "ha impostato un promemoria",
+        "repeated": "aggiunta la successiva"
       },
       "fields": {
         "title": "titolo",
@@ -2520,7 +2546,8 @@
         "assignee_user_id": "assegnazione",
         "assignee_agent": "Bragnan",
         "label_ids": "etichette",
-        "accepted": "accettata"
+        "accepted": "accettata",
+        "repeat": "ripetizione"
       }
     },
     "calendar": {
@@ -2541,6 +2568,15 @@
       "in_progress": "Qualcuno sta lavorando a questa attività.",
       "done": "Questa attività è finita: non blocca più nulla.",
       "cancelled": "Questa attività è stata abbandonata."
+    },
+    "repeats": {
+      "never": "Non si ripete",
+      "daily": "Ogni giorno",
+      "weekdays": "Dal lunedì al venerdì",
+      "weekly": "Ogni settimana",
+      "biweekly": "Ogni due settimane",
+      "monthly": "Ogni mese",
+      "yearly": "Ogni anno"
     }
   },
   "inbox": {
@@ -7878,9 +7914,6 @@
       "calendarFixed": "Un evento resta nel calendario in cui è stato creato.",
       "allDay": "Tutto il giorno",
       "startDate": "Data di inizio",
-      "startTime": "Ora di inizio",
-      "endDate": "Data di fine",
-      "endTime": "Ora di fine",
       "lastDay": "Ultimo giorno",
       "series": "Questo evento si ripete: modificarlo cambia tutte le occorrenze.",
       "seriesOutlook": "Questo evento si ripete: in Outlook cambia solo questa occorrenza.",
@@ -7899,7 +7932,9 @@
       "delete": "Elimina",
       "deleteConfirm": "Eliminare questo evento?",
       "deleteSeriesConfirm": "Eliminare questo evento e tutte le sue ripetizioni?",
-      "create": "Crea"
+      "create": "Crea",
+      "starts": "Inizia",
+      "ends": "Termina"
     },
     "openDayWith": "Mostra {day} ({count, plural, one {# elemento} other {# elementi}})"
   },
