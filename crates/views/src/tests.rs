@@ -113,6 +113,24 @@ fn what_does_not_fit_stays_as_written_and_is_told() {
 }
 
 #[test]
+fn a_live_view_written_again_keeps_what_it_reads() {
+    let source = block(
+        "table",
+        r#"{"source": {"api": "shop", "path": "/x"}, "columns": "Order"}"#,
+    );
+    let wrong = problems(&source);
+    assert_eq!(wrong.len(), 1);
+    let empty = block("table", r#"{"columns": [{"label": "Order"}], "rows": [[":id"]]}"#);
+    assert_eq!(mend(&source, &wrong, &empty), source);
+    let live = block(
+        "table",
+        r#"{"source": {"api": "shop", "path": "/x"}, "columns": [{"label": "Order"}],
+            "rows": {"each": "", "give": ["{{/id}}"]}}"#,
+    );
+    assert_eq!(mend(&source, &wrong, &live), live);
+}
+
+#[test]
 fn what_the_assistant_advises_comes_first_and_says_so() {
     let ask = block(
         "choices",

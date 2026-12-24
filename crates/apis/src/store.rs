@@ -127,6 +127,16 @@ pub async fn by_slug(tx: &mut Tx, slug: &str) -> Result<Option<Connection>, Erro
     .map_err(db_err)
 }
 
+/// The connection meant by a name written by hand or by a model: the one the assistant uses, else the one
+/// people read, whatever its capitals, spaces and dashes.
+pub fn meant<'a>(all: &'a [Connection], name: &str) -> Option<&'a Connection> {
+    let slug = slug_of(name);
+    all.iter()
+        .find(|c| c.slug == name)
+        .or_else(|| all.iter().find(|c| c.slug == slug))
+        .or_else(|| all.iter().find(|c| slug_of(&c.name) == slug))
+}
+
 async fn next_slug(tx: &mut Tx, name: &str) -> Result<String, Error> {
     let taken: Vec<String> = sqlx::query_scalar("SELECT slug FROM api_connections")
         .fetch_all(&mut **tx)

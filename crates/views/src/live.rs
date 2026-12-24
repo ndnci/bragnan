@@ -30,6 +30,16 @@ pub fn source(data: &Value) -> Option<&Value> {
     data.get("source").filter(|s| s.is_object())
 }
 
+/// Whether a block of an answer was meant to be live, even when its JSON cannot be read.
+pub fn meant_live(block: &str) -> bool {
+    block.split("\"source\"").skip(1).any(|after| {
+        after
+            .trim_start()
+            .strip_prefix(':')
+            .is_some_and(|value| value.trim_start().starts_with('{'))
+    })
+}
+
 /// The method of a call to a path; one that has a body and does not say sends it.
 fn method(call: &Value) -> &str {
     let sends = call.get("body").is_some();
@@ -285,6 +295,12 @@ impl Filler<'_> {
         let (from, pointer) = match name.strip_prefix('^') {
             Some(pointer) => (self.whole, pointer),
             None => (entry, name),
+        };
+        // "/" is the entry named "" of an object; whoever writes it of a list means the list itself.
+        let pointer = if pointer == "/" && from.is_array() {
+            ""
+        } else {
+            pointer
         };
         from.pointer(pointer).cloned().unwrap_or(Value::Null)
     }
@@ -596,6 +612,24 @@ mod tests {
         let day = json!({ "events": [{ "title": "Fair", "date": "{{/on}}" }] });
         let data = fill("calendar", &day, &answer).unwrap().unwrap();
         assert_eq!(data["events"][0]["date"], "2027-05-12");
+    }
+
+    #[test]
+    fn the_answer_may_be_the_list_itself() {
+        for each in ["", "/"] {
+            let rows =
+                json!({ "columns": [{ "label": "Task" }], "rows": { "each": each, "give": ["{{/title}}"] } });
+            let data = fill(
+                "table",
+                &rows,
+                &json!([{ "title": "Flour" }, { "title": "Salt" }]),
+            );
+            assert_eq!(
+                data.unwrap().unwrap()["rows"],
+                json!([["Flour"], ["Salt"]]),
+                "{each}"
+            );
+        }
     }
 
     #[test]

@@ -34,6 +34,8 @@ its Conventional Commits.
   others have. One is made by itself before every import, and before you go back to another one.
 - **The backups of the server are listed in Administration → Server**, and an administrator restores one with a click. What is there now is
   backed up first, and comes back by itself if Bragnan does not start.
+- An update, a backup or a restore asked right after another one waits for its turn instead of failing, and when the server refuses
+  one, the app says the real reason.
 - `install.sh restore` refuses a backup made by a newer version, and `--tidy` removes what it had kept aside.
 
 ### Reading answers
