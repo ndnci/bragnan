@@ -258,14 +258,15 @@ bildirin, [SECURITY.md](SECURITY.md) faylında təsvir edildiyi kimi.
 
 **<https://docs.bragnan.com>**: quraşdırma, qurulum asistenti, hər bir xüsusiyyət üçün təlimatlar, modellər və xərclər, ehtiyat nüsxələr və bərpalar, cihazları cütləşdirmə, tətbiqlər yazmaq, API, təhlükəsizlik və arxitektura. Mənbələr [`docs/`](docs) qovluğundadır; `make docs-dev` onları lokal olaraq təqdim edir.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## İcma
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: sual verin, quraşdırma ilə bağlı kömək alın, hazırladıqlarınızı göstərin.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: xəta bildirin və ya ideya təklif edin. Təhlükəsizlik problemi
   [SECURITY.md](SECURITY.md) səhifəsi vasitəsilə bildirilir, heç vaxt ictimai issue kimi deyil.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: sizə faydalıdırsa, Bragnan-ı hazırlayan NDNCI təşkilatına bir dəfə və ya hər ay ianə edin.
 
-Tətbiqdə hər ikisi **Mənim Bragnan → Dəstək** bölməsində yerləşir.
+Tətbiqdə hər üçü **Mənim Bragnan → Dəstək** bölməsində yerləşir.
 
 <!-- from 0d743703ccfd -->
 ## Töhfə vermək

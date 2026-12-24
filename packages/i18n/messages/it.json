@@ -11224,6 +11224,11 @@
       "about": "Segnala un bug o proponi un’idea. Scrivi quale versione usi e cosa hai fatto subito prima.",
       "open": "Apri GitHub"
     },
-    "careful": "Entrambi sono pubblici: non pubblicare mai una password, una chiave o una conversazione privata. Hai trovato un problema di sicurezza? <private>Segnalalo in privato</private>."
+    "careful": "Entrambi sono pubblici: non pubblicare mai una password, una chiave o una conversazione privata. Hai trovato un problema di sicurezza? <private>Segnalalo in privato</private>.",
+    "sponsor": {
+      "title": "Sostieni Bragnan",
+      "intro": "Bragnan è gratuito e open source. Se ti è utile, puoi donare una volta o ogni mese su GitHub Sponsors, a NDNCI, l’organizzazione che lo sviluppa.",
+      "open": "Sostieni su GitHub"
+    }
   }
 }

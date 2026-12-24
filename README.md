@@ -310,8 +310,10 @@ and architecture. The sources are in [`docs/`](docs); `make docs-dev` serves the
 - **[Discord](https://discord.gg/mxJagshw8j)**: ask a question, get help with an installation, show what you made.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: report a bug or propose an idea. A security problem goes through
   [SECURITY.md](SECURITY.md), never a public issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: give once or every month to NDNCI, the organization that makes
+  Bragnan, if it is useful to you.
 
-In the app, both are in **My Bragnan → Support**.
+In the app, all three are in **My Bragnan → Support**.
 
 ## Contributing
 

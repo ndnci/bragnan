@@ -11224,6 +11224,11 @@
       "about": "Səhv barədə bildirin və ya fikir təklif edin. Hansı versiyanı işlətdiyinizi və bundan dərhal əvvəl nə etdiyinizi yazın.",
       "open": "GitHub-ı aç"
     },
-    "careful": "Hər ikisi hamıya açıqdır: orada heç vaxt parol, açar və ya şəxsi söhbət yerləşdirməyin. Təhlükəsizlik problemi tapmısınız? <private>Onu gizli şəkildə bildirin</private>."
+    "careful": "Hər ikisi hamıya açıqdır: orada heç vaxt parol, açar və ya şəxsi söhbət yerləşdirməyin. Təhlükəsizlik problemi tapmısınız? <private>Onu gizli şəkildə bildirin</private>.",
+    "sponsor": {
+      "title": "Bragnan-ı dəstəklə",
+      "intro": "Bragnan pulsuz və açıq mənbəlidir. Sizə faydalıdırsa, GitHub Sponsors-da onu hazırlayan NDNCI təşkilatına bir dəfə və ya hər ay ianə edə bilərsiniz.",
+      "open": "GitHub-da dəstəklə"
+    }
   }
 }
