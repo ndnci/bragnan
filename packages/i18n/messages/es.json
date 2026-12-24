@@ -325,6 +325,7 @@
       "calendars": "Calendarios",
       "drives": "Unidades",
       "members": "Miembros",
+      "subscription": "Suscripción",
       "roles": "Roles",
       "autonomy": "Autonomía",
       "audit": "Registro de auditoría",
@@ -1268,6 +1269,69 @@
       "pick": "Elige un modelo",
       "providerFirst": "Elige primero un proveedor",
       "none": "Este proveedor no proporciona una lista de sus modelos: escribe el nombre del que quieras."
+    }
+  },
+  "subscription": {
+    "title": "Tu plan",
+    "intro": "Lo que pagas por este Bragnan y lo que usas de él. Solo tú, su propietario, ves esta página.",
+    "price": {
+      "month": "{price} al mes",
+      "year": "{price} al año"
+    },
+    "status": {
+      "active": {
+        "name": "Activa",
+        "about": "La suscripción está pagada."
+      },
+      "payment_failed": {
+        "name": "Pago fallido",
+        "about": "El último pago no se realizó."
+      },
+      "ending": {
+        "name": "Cancelada",
+        "about": "La suscripción no se renueva. Este Bragnan funciona hasta el final del período que pagaste."
+      }
+    },
+    "renews": "Próximo pago el {date}.",
+    "ends": {
+      "title": "Cancelado: este Bragnan se detiene el {date}",
+      "text": "Para conservarlo, anula la cancelación en {site} antes de ese día."
+    },
+    "unpaid": {
+      "title": "El último pago no se realizó",
+      "text": "Revisa tu tarjeta para que este Bragnan siga disponible."
+    },
+    "changing": {
+      "title": "Cambiando a {plan}",
+      "text": "Tu Bragnan se está moviendo a un servidor más grande. No estará disponible durante unos minutos mientras se copian sus datos; todo lo que tienes se conserva, y también su dirección."
+    },
+    "used": {
+      "people": "Personas",
+      "peopleOf": "{count} de {most}",
+      "peopleAll": "{count}",
+      "disk": "Disco",
+      "diskOf": "{used} de {total}"
+    },
+    "payments": "Facturas y tarjeta",
+    "manage": "Gestionar en {site}",
+    "credit": {
+      "title": "Crédito de IA",
+      "intro": "Lo que queda para los modelos que vienen con tu hosting.",
+      "empty": "Vacío",
+      "emptyAbout": "No queda nada: estos modelos vuelven a responder una vez que haya crédito.",
+      "add": "Añadir crédito"
+    },
+    "larger": {
+      "title": "Cambiar a un plan más grande",
+      "intro": "Ves los cambios y confirmas en {site}. Tus datos y tu dirección permanecen igual.",
+      "people": "{count, plural, one {# persona} other {# personas}}",
+      "disk": "{size} de disco",
+      "switch": "Cambiar a {plan}"
+    },
+    "unread": {
+      "title": "{site} no respondió",
+      "text": "Tu suscripción no se puede mostrar ahora. Nada ha cambiado, y tu cuenta allí también lo muestra.",
+      "again": "Intentar de nuevo"
     }
   },
   "guide": {
@@ -4535,7 +4599,8 @@
     "failed": "La vinculación no funcionó. Inténtalo de nuevo."
   },
   "account": {
-    "menu": "Menú de la cuenta de {name}"
+    "menu": "Menú de la cuenta de {name}",
+    "subscription": "Suscripción y cuenta"
   },
   "admin": {
     "onlyAdmins": "Tu rol no abre nada de Administración. Pídele a alguien que gestione personas en esta instancia."

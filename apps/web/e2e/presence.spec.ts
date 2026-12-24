@@ -1,10 +1,12 @@
 // Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
 import AxeBuilder from "@axe-core/playwright";
 import { createHash, createHmac, randomBytes } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { chromium, expect, test, type Locator, type Page } from "@playwright/test";
+import { join } from "node:path";
+import { chromium, expect, test, type Locator, type Page, type Route } from "@playwright/test";
 
 // One sequential story on a fresh instance: setup → presence → menu → settings → logout → login.
 test.describe.configure({ mode: "serial" });
@@ -3133,6 +3135,116 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await expect(stranger.getByText(/No account here is linked to that sign-in/)).toBeVisible();
   await expect(stranger).toHaveURL(/\/login$/);
   await other.close();
+});
+
+test("a hosted instance: the way back to the subscription, and the hosting account first to sign in", async () => {
+  // What the server says when a service hosts it (crates/api/tests/oidc.rs); this one is not hosted.
+  const hosting = "https://hosting.example.test/account";
+  const adding = (path: string, more: object) =>
+    page.route(path, async (route) => {
+      const response = await route.fetch();
+      if (!response.ok()) return route.fulfill({ response });
+      await route.fulfill({ response, json: { ...(await response.json()), ...more } });
+    });
+  // The page arrives with the account in it (lib/server.ts), and asks for it again later: both say the same.
+  let subscribed = false;
+  const account = "**/api/v1/me";
+  const documents = async (route: Route) => {
+    if (route.request().resourceType() !== "document") return route.fallback();
+    const response = await route.fetch();
+    const body = (await response.text())
+      .replace('\\"hosting_account_url\\":null', `\\"hosting_account_url\\":\\"${hosting}\\"`)
+      .replace('\\"hosting_subscription\\":false', `\\"hosting_subscription\\":${subscribed}`);
+    await route.fulfill({ response, body });
+  };
+  await page.route("**/*", documents);
+  await adding(account, { hosting_account_url: hosting });
+  await adding("**/api/v1/auth/oidc", { first: true });
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  const back = page.getByRole("menuitem", { name: "Subscription and account" });
+  await expect(back).toHaveAttribute("href", hosting);
+  await page.screenshot({ path: "e2e/.results/hosted-menu.png" });
+  const menu = await (await still()).include(`[role="menuitem"][href="${hosting}"]`).analyze();
+  expect(menu.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+  await page.keyboard.press("Escape");
+
+  // Someone who is signed out sees the account of the hosting before the fields for a password.
+  const other = await page.context().browser()!.newContext();
+  const visitor = await other.newPage();
+  await visitor.route("**/api/v1/auth/oidc", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...(await response.json()), first: true } });
+  });
+  await visitor.goto("/login");
+  const provider = visitor.getByRole("link", { name: "Continue with Test ID" });
+  await expect(provider).toHaveCount(1);
+  const field = visitor.getByRole("textbox", { name: "Email" });
+  expect((await provider.boundingBox())!.y).toBeLessThan((await field.boundingBox())!.y);
+  await visitor.screenshot({ path: "e2e/.results/hosted-login.png" });
+  await other.close();
+
+  // The service also tells the subscription: the line opens the screen of the app that shows it.
+  await page.unroute(account);
+  subscribed = true;
+  await adding(account, { hosting_account_url: hosting, hosting_subscription: true });
+  const plan = JSON.parse(
+    readFileSync(
+      join(__dirname, "../../../contracts/cloud/v1/examples/valid/subscription.Subscription.solo.json"),
+      "utf8",
+    ),
+  ) as object;
+  let subscription: object | null = plan;
+  await page.route("**/api/v1/admin/subscription", (route) =>
+    route.fulfill({
+      json: {
+        account_url: "https://www.hosting.example.com/account",
+        subscription,
+        people: 1,
+        disk: { used_bytes: 9 * 1024 ** 3, total_bytes: 40 * 1024 ** 3 },
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  await page.getByRole("menuitem", { name: "Subscription and account" }).click();
+  await expect(page).toHaveURL(/\/admin\/subscription$/);
+  await expect(page.getByTestId("plan")).toHaveText("Solo");
+  await expect(page.getByText("€29 per month")).toBeVisible();
+  await expect(page.getByText("9 GB of 40 GB")).toBeVisible();
+  await expect(page.getByTestId("credit")).toHaveText("€4.12");
+  await expect(page.getByRole("link", { name: "Move to Pro" })).toHaveAttribute(
+    "href",
+    "https://hosting.example.com/account/instances/7/upgrade?plan=pro",
+  );
+  await expect(page.getByRole("link", { name: "Manage on hosting.example.com" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/subscription.png", fullPage: true });
+  const screen = await (await still()).analyze();
+  expect(screen.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+
+  // A payment that failed, a move under way, then a service that does not answer.
+  subscription = { ...plan, status: "payment_failed", changing_to: "Pro", upgrades: [] };
+  await page.reload();
+  await expect(page.getByText("The last payment did not go through", { exact: true })).toBeVisible();
+  await expect(page.getByText("Moving to Pro")).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Move to / })).toHaveCount(0);
+  await page.screenshot({ path: "e2e/.results/subscription-unpaid.png", fullPage: true });
+  subscription = null;
+  await page.reload();
+  await expect(page.getByText("hosting.example.com did not answer")).toBeVisible();
+  subscription = plan;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByTestId("plan")).toHaveText("Solo");
+  await page.unroute("**/api/v1/admin/subscription");
+
+  await page.unroute(account);
+  await page.unroute("**/*", documents);
+  await page.unroute("**/api/v1/auth/oidc");
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  await expect(page.getByRole("menuitem", { name: "Sign out of this device" })).toBeVisible();
+  await expect(back).toHaveCount(0);
+  await page.keyboard.press("Escape");
 });
 
 test("passkeys: add one with the device, sign in with it alone, then remove it", async () => {

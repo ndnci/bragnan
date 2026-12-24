@@ -131,6 +131,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/account/backups", Api("GET /backups")),
     ("/admin/members", Api("GET /admin/users")),
     ("/admin/roles", Api("GET /admin/roles")),
+    ("/admin/subscription", Api("GET /admin/subscription")),
     ("/admin/autonomy", Api("GET /admin/autonomy")),
     ("/admin/instance", Command("admin settings")),
     ("/admin/sign-on", Command("admin settings oidc")),
