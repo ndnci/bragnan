@@ -34,6 +34,7 @@ its Conventional Commits.
   from. Large, they follow one another with arrows, the keyboard or a finger, and a counter says where you are.
 - No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
   it could hide.
+- The phone app shows the pictures of cards on Android again: it asked for them without its access.
 
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is

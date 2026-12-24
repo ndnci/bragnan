@@ -25,6 +25,7 @@ import {
 import { fetch as streamingFetch } from "expo/fetch";
 import { openDemo, type Demo } from "./demo";
 import { deviceLocale } from "./i18n";
+import { forgetPictures } from "./native";
 import { secureStore } from "./secure";
 
 /** Development builds also talk to plain-HTTP test instances. */
@@ -139,6 +140,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         await s.fetch(`${target.url}/api/v1/auth/logout`, { method: "POST" }).catch(() => undefined);
       }
       await store.remove(id);
+      forgetPictures();
       qc.clear();
       setNotice(null);
       await reload();

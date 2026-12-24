@@ -22,6 +22,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslations } from "use-intl";
+import { keepPicture } from "@/native";
 import { useApp } from "@/state";
 import { Act } from "./answer/parts";
 import { useTheme } from "./theme";
@@ -42,26 +43,18 @@ export interface Shown {
 export const webPicture = (runId: string, address: string) =>
   `runs/${runId}/picture?url=${encodeURIComponent(address)}`;
 
-/** Where a picture is, with what the instance asks for before giving it; `null` until it is known. */
+/** Where this phone has a picture of the instance, once it has it; `refused` when the instance does not give it. */
 export function useSource(path: string | undefined) {
-  const { session } = useApp();
-  const [access, setAccess] = useState<string | null>(null);
-  const [refused, setRefused] = useState(false);
-  useEffect(() => {
-    let here = true;
-    void session?.accessToken().then(
-      (token) => here && setAccess(token),
-      () => here && setRefused(true),
-    );
-    return () => {
-      here = false;
-    };
-  }, [session]);
-  const source =
-    session && access && path
-      ? { uri: `${session.instance.url}/api/v1/${path}`, headers: { authorization: `Bearer ${access}` } }
-      : null;
-  return { source, refused };
+  const { session, instance } = useApp();
+  const asked = useQuery({
+    queryKey: ["picture", instance?.id, path],
+    queryFn: () => keepPicture(session!, path!),
+    enabled: !!session && !!path,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+  });
+  return { source: asked.data ? { uri: asked.data } : null, refused: asked.isError };
 }
 
 /** The small copy of a file, then the file itself when it has none, then its name. */
