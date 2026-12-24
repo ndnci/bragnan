@@ -2,7 +2,6 @@ import { useState, type ReactNode } from "react";
 import {
   Pressable,
   StyleSheet,
-  Text,
   View,
   type LayoutChangeEvent,
   type StyleProp,
@@ -12,6 +11,7 @@ import { parseInline } from "@bragnan/client";
 import type { Tone } from "@bragnan/client/views";
 import { Markdown, Words } from "../Markdown";
 import { useTheme, type Theme } from "../theme";
+import { Text } from "@/ui/Text";
 
 /** One line of text: its marks, and its formulas with the values of now. */
 export function Line({ children, style }: { children: string; style?: StyleProp<TextStyle> }) {

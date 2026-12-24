@@ -3,7 +3,7 @@
  * of the same kind for longer (not for critical ones), or refuse (ADR-0117).
  */
 import { useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { whatIsAsked, type Shown } from "@bragnan/client/asked";
@@ -13,6 +13,7 @@ import { useTheme } from "./theme";
 import { MONO } from "./fonts";
 import { Button, Card, Label, Note } from "./kit";
 import { useToolName } from "./toolName";
+import { Text } from "@/ui/Text";
 
 export interface ApprovalLike {
   id: string;
