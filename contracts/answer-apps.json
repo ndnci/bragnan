@@ -1,0 +1,57 @@
+{
+  "$comment": "Which answers can be kept as an app (ADR-0139): those that do something once they are written. Read by the server (crates/views/src/page.rs) and by the apps (packages/client/src/answerApp.ts).",
+  "cases": [
+    {
+      "app": false,
+      "answer": "Only words."
+    },
+    {
+      "app": false,
+      "answer": "A formula alone never changes: {= 2 * 3}"
+    },
+    {
+      "app": false,
+      "answer": "```view:table\n{\"columns\": [{\"label\": \"City\"}], \"rows\": [[\"Lisbon\"]]}\n```"
+    },
+    {
+      "app": false,
+      "answer": "```view:form\n{\"fields\": [{\"label\": \"Name\", \"type\": \"text\"}]}\n```"
+    },
+    {
+      "app": true,
+      "answer": "```view:controls\n{\"inputs\": [{\"name\": \"people\", \"label\": \"People\", \"type\": \"slider\", \"value\": 2, \"min\": 1, \"max\": 8}]}\n```"
+    },
+    {
+      "app": false,
+      "answer": "```view:cards\n{\"items\": [{\"title\": \"Hotel\"}]}\n```"
+    },
+    {
+      "app": true,
+      "answer": "```view:cards\n{\"items\": [{\"title\": \"Hotel\"}, {\"title\": \"Milk\", \"quantity\": {\"name\": \"milk\", \"value\": 1}}]}\n```"
+    },
+    {
+      "app": true,
+      "answer": "```view:table\n{\"source\": {\"api\": \"shop\", \"path\": \"/orders\"}, \"columns\": [{\"label\": \"Order\"}], \"rows\": {\"each\": \"/orders\", \"give\": [\"{{/number}}\"]}}\n```"
+    },
+    {
+      "app": true,
+      "answer": "```view:form\n{\"fields\": [{\"name\": \"text\", \"label\": \"Text\", \"type\": \"text\"}], \"actions\": [{\"label\": \"Add\", \"call\": {\"api\": \"notes\", \"path\": \"/notes\", \"body\": {\"text\": \"{{text}}\"}}}]}\n```"
+    },
+    {
+      "app": true,
+      "answer": "```view:cards\n{\"items\": [{\"title\": \"Order 4\", \"actions\": [{\"label\": \"Sent\", \"call\": {\"api\": \"shop\", \"method\": \"POST\", \"path\": \"/orders/4/sent\"}}]}]}\n```"
+    },
+    {
+      "app": false,
+      "answer": "```view:cards\n{\"items\": [{\"title\": \"Order 4\", \"actions\": [{\"label\": \"More\", \"say\": \"Tell me more\"}]}]}\n```"
+    },
+    {
+      "app": true,
+      "answer": "```view:tabs\n{\"items\": [{\"title\": \"Costs\", \"text\": \"```view:controls\\n{\\\"inputs\\\": [{\\\"name\\\": \\\"n\\\", \\\"label\\\": \\\"Nights\\\", \\\"type\\\": \\\"number\\\", \\\"value\\\": 2}]}\\n```\"}]}\n```"
+    },
+    {
+      "app": false,
+      "answer": "```json\n{\"view\": \"controls\"}\n```"
+    }
+  ]
+}

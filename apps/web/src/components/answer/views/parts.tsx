@@ -3,7 +3,7 @@
 import { parseInline } from "@bragnan/client";
 import { CHART_COLORS } from "@bragnan/client/chart";
 import type { Tone } from "@bragnan/client/views";
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { Markdown, Words } from "../../Markdown";
 
 export { useAnswer, useWrite } from "../context";
@@ -18,6 +18,9 @@ export function Prose({ children, muted = false }: { children: string; muted?: b
   return <Markdown views source={children} className={muted ? "text-sm text-muted" : undefined} />;
 }
 
+/** What acts on the whole view around, whichever it is: how a live one is kept up to date. */
+export const FrameActions = createContext<ReactNode>(null);
+
 /** The place of a view in the answer, under its title, with what acts on it at the end of the line. */
 export function Frame({
   title,
@@ -31,17 +34,24 @@ export function Frame({
   bare?: boolean;
   children: ReactNode;
 }) {
+  const around = useContext(FrameActions);
   return (
     <section className={bare ? "view" : "view view-framed"}>
-      {(title || actions) && (
+      {(title || actions || around) && (
         <div className="view-head">
           <h4 className="m-0 min-w-0 flex-1 text-sm font-semibold [overflow-wrap:anywhere]">
             {title && <Line>{title}</Line>}
           </h4>
-          {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
+          {(actions || around) && (
+            <div className="flex shrink-0 items-center gap-1">
+              {actions}
+              {around}
+            </div>
+          )}
         </div>
       )}
-      {children}
+      {/* A view inside this one has its own. */}
+      <FrameActions.Provider value={null}>{children}</FrameActions.Provider>
     </section>
   );
 }

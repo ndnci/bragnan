@@ -171,7 +171,7 @@ function Remove({ model, onDone }: { model: InstalledLocalModel; onDone: () => v
             t("kept")
           ) : (
             <div className="flex flex-col gap-2">
-              <ul className="m-0 ps-4">
+              <ul className="m-0 list-disc ps-4">
                 {usedPlaces(used).map(({ place, count }) => (
                   <li key={place}>{t(`places.${place}`, { count })}</li>
                 ))}

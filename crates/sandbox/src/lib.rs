@@ -116,6 +116,9 @@ pub struct RunRequest {
     /// controller allows as well. Absent: everything the controller allows.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow: Option<Vec<String>>,
+    /// With `network`, the way out everything goes by (ADR-0137). Nothing goes directly in its place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out: Option<bragnan_net::way_out::Written>,
 }
 
 /// A destination a run asked the egress proxy for.

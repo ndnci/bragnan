@@ -11,7 +11,7 @@ use serde_json::Value;
 
 use crate::chart::{self, Picture};
 use crate::formula::{Scope, value_of};
-use crate::{contract, number, scene};
+use crate::{contract, live, number, scene};
 
 /// The words a view needs when it is written, in one language (`bragnan_notify::text`).
 #[derive(Debug, Deserialize)]
@@ -35,7 +35,11 @@ pub struct Words {
     pub change_in_app: &'static str,
     /// A scene is turned around and played in the app.
     pub play_in_app: &'static str,
+    /// A view that reads an API, where nothing read is at hand.
+    pub live_in_app: &'static str,
     pub answer_form: &'static str,
+    /// A form that sends to an API: only the app can.
+    pub send_in_app: &'static str,
     pub answer_choice: &'static str,
     pub answer_choices: &'static str,
     /// Under cards with quantities: they are changed in the app, or said in a message.
@@ -258,7 +262,13 @@ impl Writer<'_> {
                 Ok(data) => {
                     // Asked last, a question can be answered with a press.
                     let asked_last = depth == 0 && i == last && source[from..].trim().is_empty();
-                    let text = self.view(&found.name, &data, asked_last, depth);
+                    let text = if live::source(&data).is_some() {
+                        let title = some(&data, "title").filter(|t| !t.contains("{{"));
+                        let title = title.map(|t| format!("**{t}**\n\n")).unwrap_or_default();
+                        format!("{title}{}\n", self.words.live_in_app)
+                    } else {
+                        self.view(&found.name, &data, asked_last, depth)
+                    };
                     if !out.is_empty() && !out.ends_with("\n\n") {
                         out.push('\n');
                     }
@@ -621,7 +631,14 @@ impl Writer<'_> {
                     };
                     let _ = writeln!(out, "{}. {}{note}", n + 1, str(f, "label"));
                 }
-                format!("{out}\n{}\n", words.answer_form)
+                let actions = rows(data, "actions");
+                let sent = !actions.is_empty() && actions.iter().all(|a| a["call"].is_object());
+                let how = if sent {
+                    words.send_in_app
+                } else {
+                    words.answer_form
+                };
+                format!("{out}\n{how}\n")
             }
             "choices" => return self.choices(data, asked_last),
             "quiz" => {
@@ -895,10 +912,9 @@ pub fn problems(markdown: &str) -> Vec<Problem> {
         .collect()
 }
 
-/// An answer with the views that could not be drawn replaced by those of `again`, one for one. A new
-/// one that cannot be drawn either changes nothing.
-pub fn mend(markdown: &str, again: &str) -> String {
-    let wrong = problems(markdown);
+/// An answer with its views that are `wrong` replaced by those of `again`, one for one. A new one that
+/// cannot be drawn either changes nothing.
+pub fn mend(markdown: &str, wrong: &[Problem], again: &str) -> String {
     let (new, _) = find(again);
     if new.len() != wrong.len() {
         return markdown.to_owned();

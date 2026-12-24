@@ -13,6 +13,7 @@ pub mod expo;
 pub mod follow;
 pub mod invitation;
 pub mod outgoing;
+pub mod readings;
 pub mod settings;
 pub mod subjects;
 pub mod test_send;

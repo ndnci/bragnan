@@ -206,6 +206,7 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
         status,
         Json(json!({
             "engine": engine,
+            "ways_out": true,
             "starts": c.docker.gate.starts(),
             "off": c.docker.gate.off(),
             "isolation": c.settings().isolation(),

@@ -25,6 +25,7 @@ use crate::{
     catalog::{self, Install},
     manifest::{self, Manifest},
     package::{self, Package},
+    page,
     publish::{self, Check, Submission},
     review::{self, Review},
     runtime::Runtime,
@@ -146,11 +147,12 @@ impl Draft {
     }
 }
 
-fn parse_manifest(files: &BTreeMap<String, String>) -> Result<Manifest, String> {
+pub(crate) fn parse_manifest(files: &BTreeMap<String, String>) -> Result<Manifest, String> {
     let text = files.get("manifest.json").ok_or("manifest.json is missing")?;
     // The build fills `module` and `screenshots`: check what will be packaged.
     let mut v: Value = serde_json::from_str(text).map_err(|e| format!("manifest.json is not JSON: {e}"))?;
     patch_manifest(&mut v, files.contains_key("src/lib.rs"), &[]);
+    patch_page(&mut v, |path| files.get(path).map(String::as_str));
     let bytes = serde_json::to_vec(&v).map_err(|e| e.to_string())?;
     let m = Manifest::parse(&bytes).map_err(|e| e.to_string())?;
     m.check_license().map_err(|e| e.to_string())?;
@@ -170,6 +172,15 @@ fn patch_manifest(v: &mut Value, has_code: bool, screenshots: &[String]) {
         } else {
             o.insert("screenshots".into(), json!(screenshots));
         }
+    }
+}
+
+/// What the page asks of its APIs, read from the page itself: people accept it before they install.
+fn patch_page<'a>(v: &mut Value, file: impl Fn(&str) -> Option<&'a str>) {
+    let text = v["page"]["entry"].as_str().and_then(file);
+    let connections = v.pointer_mut("/page/connections").and_then(Value::as_array_mut);
+    if let (Some(text), Some(connections)) = (text, connections) {
+        page::fill(connections, text);
     }
 }
 
@@ -460,7 +471,24 @@ struct ScreenFile {
 pub fn screens(d: &Draft) -> Result<Vec<Screen>, String> {
     match d.files.get(PREVIEW) {
         Some(text) => read_screens(text, parse_manifest(&d.files).ok().as_ref()),
-        None => Ok(Vec::new()),
+        // A page needs no sample: its picture is made by itself, in the language it is written in.
+        None => Ok(parse_manifest(&d.files)
+            .ok()
+            .filter(|m| m.page.is_some())
+            .map(|m| {
+                let own = m.name.keys().find(|l| *l != "en").cloned();
+                Screen {
+                    name: "page".into(),
+                    theme: "light".into(),
+                    locale: own.unwrap_or_else(|| "en".into()),
+                    width: 800,
+                    height: 600,
+                    calls: serde_json::Map::new(),
+                    answer: None,
+                }
+            })
+            .into_iter()
+            .collect()),
     }
 }
 
@@ -503,7 +531,7 @@ pub fn read_screens(text: &str, m: Option<&Manifest>) -> Result<Vec<Screen>, Str
         if let Some(m) = m {
             match &s.answer {
                 Some(a) => a.check(m).map_err(|e| format!("preview.json, {}: {e}", s.name))?,
-                None if m.ui.is_none() => {
+                None if m.ui.is_none() && m.page.is_none() => {
                     return Err(format!(
                         "preview.json, {}: this app has no interface, so its screens are answers: give an \"answer\"",
                         s.name
@@ -590,6 +618,7 @@ pub fn assemble(
     }
     let shots: Vec<String> = screenshots.iter().map(|(n, _)| n.clone()).collect();
     patch_manifest(&mut v, has_code, &shots);
+    patch_page(&mut v, |path| d.files.get(path).map(String::as_str));
     let mut files: BTreeMap<String, Vec<u8>> = d
         .files
         .iter()
@@ -825,6 +854,9 @@ pub async fn install(
     };
 
     let mut tx = db.scoped(scope).await?;
+    if let Some(p) = &m.page {
+        page::keep_own(&mut tx, scope, &m.id, p).await?;
+    }
     // Earlier draft builds nobody uses any more.
     sqlx::query(
         "DELETE FROM app_packages p WHERE p.source = 'draft' AND p.owner = $1 AND p.app_id = $2
@@ -1004,9 +1036,10 @@ pub async fn submit(
     runtime: &Runtime,
     id: Uuid,
     notes: &str,
+    keep_personal: bool,
 ) -> Result<Submission, Error> {
     let (d, bytes) = signed_package(db, env, scope, id).await?;
-    review::gate(&d)?;
+    review::gate(&d, keep_personal)?;
     let s = publish::submit(db, scope, runtime, &bytes, notes).await?;
     let mut tx = db.scoped(scope).await?;
     sqlx::query("UPDATE app_drafts SET submission_id = $2 WHERE id = $1")

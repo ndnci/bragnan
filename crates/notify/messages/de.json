@@ -138,6 +138,8 @@
     "picture": "Bild",
     "change_in_app": "Ändere diese Werte in der Bragnan-App: alles wird neu berechnet.",
     "play_in_app": "Dreh es um und spiele es in der Bragnan-App.",
+    "live_in_app": "Diese Daten werden live gelesen: Öffne die Antwort in der Bragnan-App, um sie zu sehen.",
+    "send_in_app": "Füll es in der Bragnan-App aus und sende es dort.",
     "answer_form": "Antworte hier in einer Nachricht.",
     "answer_choice": "Antworte mit einer Zahl oder in eigenen Worten.",
     "answer_choices": "Antworte mit einer oder mehreren Zahlen oder in eigenen Worten.",

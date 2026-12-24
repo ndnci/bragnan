@@ -7,6 +7,7 @@ use std::io::Write as _;
 
 use anyhow::Result;
 use bragnan_core::blocks::Blocked;
+use bragnan_views::live;
 use reqwest::Method;
 use serde_json::{Value, json};
 
@@ -278,6 +279,27 @@ impl Printed {
     }
 }
 
+/// What comes before the first view that reads an API: it has its data once the answer is whole.
+fn before_live(text: &str) -> &str {
+    live::all(text).first().map_or(text, |l| &text[..l.range.start])
+}
+
+/// What the live views of an answer show now (ADR-0138), each asked once. One the person has to allow, or
+/// whose API does not answer, is left for the app, which says why.
+async fn readings(client: &mut Client, id: &str, text: &str) -> Vec<(live::Live, Value)> {
+    let mut read = Vec::new();
+    for view in live::all(text) {
+        let asked = json!({ "name": view.name, "body": view.body.to_string(), "why": "opened" });
+        let Ok(found) = client.post(&format!("/api/v1/runs/{id}/live"), &asked).await else {
+            continue;
+        };
+        if found["data"].is_object() {
+            read.push((view, found["data"].clone()));
+        }
+    }
+    read
+}
+
 pub struct Look<'a> {
     pub ink: Ink,
     pub locale: &'a str,
@@ -304,11 +326,16 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
     let (mut run, mut after, mut printed) = (Run::default(), None, Printed::default());
     let id = part(id);
     let path = format!("/api/v1/runs/{id}/events/stream");
-    let print = |printed: &mut Printed, text: &str, done: bool| {
+    let print = |printed: &mut Printed, text: &str, done: bool, read: &[(live::Live, Value)]| {
         if look.quiet {
             return;
         }
-        let (part, again) = printed.rest(text, done);
+        let (part, again) = printed.rest(if done { text } else { before_live(text) }, done);
+        let part = &live::with_data(part, |l| {
+            read.iter()
+                .find(|(view, _)| view.name == l.name && view.body == l.body)
+                .map(|(_, data)| data.clone())
+        });
         if again {
             eprintln!("{}", look.ink.quiet("The answer was corrected. All of it again:"));
         }
@@ -349,7 +376,7 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             News::Text => {
                 // In a file or a pipe, the answer is written once, as it ended.
                 if look.ink.0 {
-                    print(&mut printed, &run.text, false);
+                    print(&mut printed, &run.text, false, &[]);
                 }
                 false
             }
@@ -360,7 +387,11 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             _ = tokio::signal::ctrl_c() => return Ok((run, End::Left)),
         }
         if run.over() {
-            print(&mut printed, &run.text, true);
+            let read = match look.quiet {
+                true => Vec::new(),
+                false => readings(client, &id, &run.text).await,
+            };
+            print(&mut printed, &run.text, true, &read);
             if let Some(why) = run.error.as_deref().filter(|_| run.status == "failed") {
                 eprintln!("{}", look.ink.warning(&clean(why)));
             }
@@ -383,7 +414,7 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             if now["status"] != "paused" {
                 continue;
             }
-            print(&mut printed, &run.text, true);
+            print(&mut printed, &run.text, true, &[]);
             if !ask::someone() || !go_on(client, &id, &run, look).await? {
                 return Ok((run, End::Waits));
             }
@@ -706,6 +737,15 @@ mod tests {
         assert_eq!(ways.iter().map(|w| w.0).collect::<String>(), "yrhaon");
         assert_eq!(ways[0].1, "allow these");
         assert_eq!(listed(&waiting, None).len(), 3);
+    }
+
+    #[test]
+    fn an_answer_stops_before_what_it_reads_from_an_api() {
+        let said = "Your orders:\n\n";
+        let source = r#"{"source": {"api": "shop", "path": "/orders"}}"#;
+        let live = format!("{said}```view:table\n{source}\n```\n\nThat is all.\n\n");
+        assert_eq!(before_live(&live), said);
+        assert_eq!(before_live(said), said);
     }
 
     #[test]

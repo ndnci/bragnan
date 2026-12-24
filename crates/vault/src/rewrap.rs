@@ -33,6 +33,7 @@ pub const ENCRYPTED_TABLES: &[(&str, &str)] = &[
     ("instance_options", "instance.option"),
     ("calendar_accounts", "calendar.secret"),
     ("drives", "drive.credentials"),
+    ("ways_out", "way_out.secret"),
     ("github_apps", "github.app"),
     ("github_attempts", "github.attempt"),
     ("github_accounts", "github.tokens"),

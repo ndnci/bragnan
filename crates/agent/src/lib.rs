@@ -11,6 +11,7 @@
 
 pub mod about;
 pub mod activity;
+pub mod answer_apps;
 pub mod answer_pictures;
 pub mod app_build;
 pub mod app_review;
@@ -38,6 +39,7 @@ pub mod imports;
 pub mod introduction;
 pub mod kits;
 pub mod learning;
+pub mod live;
 pub mod local_models;
 pub mod mcp_server;
 pub mod media_jobs;
@@ -76,6 +78,7 @@ pub mod turns;
 pub mod usage;
 pub mod voice;
 pub mod voice_local;
+pub mod ways;
 pub mod workshops;
 
 /// Queue and job kind used to execute runs.

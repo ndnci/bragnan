@@ -45,6 +45,7 @@ jobs:
             sandbox-build,
             sandbox-workshop,
             voice,
+            tunnels,
             manager,
           ]
         arch: [amd64, arm64]
@@ -287,6 +288,7 @@ jobs:
             sandbox-build,
             sandbox-workshop,
             voice,
+            tunnels,
             manager,
             aio,
           ]
@@ -382,7 +384,7 @@ jobs:
         run: |
           version="${TAG#v}"
           args=()
-          for image in server web voice manager sandbox-runtime; do
+          for image in server web voice tunnels manager sandbox-runtime; do
             digest="$(docker buildx imagetools inspect "ghcr.io/${OWNER,,}/bragnan-$image:$version" --format '{{json .Manifest}}' | jq -r .digest)"
             args+=(--image "$image=$digest")
           done

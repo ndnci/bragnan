@@ -138,6 +138,8 @@
     "picture": "画像",
     "change_in_app": "Bragnanアプリでこれらの値を変更してください。すべてが再計算されます。",
     "play_in_app": "向きを変えて、Bragnanアプリで再生してください。",
+    "live_in_app": "このデータはその都度読み取られます。Bragnanアプリで回答を開いてご覧ください。",
+    "send_in_app": "Bragnanアプリで記入して送信してください。",
     "answer_form": "ここに1つのメッセージで回答してください。",
     "answer_choice": "数字または自分の言葉で回答してください。",
     "answer_choices": "1つ以上の数字、または自分の言葉で回答してください。",

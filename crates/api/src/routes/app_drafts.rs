@@ -25,6 +25,7 @@ use uuid::Uuid;
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
+    routes::apps::{ApiNeedDto, api_needs},
     routes::registry::{CheckDto, SubmissionDto, submission_dto},
     state::AppState,
 };
@@ -60,13 +61,14 @@ pub struct BuildDto {
 pub struct FindingDto {
     /// `critical`, `high`, `medium` or `low`.
     pub severity: String,
-    /// `permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection` or `other`.
+    /// `permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection`, `personal` or `other`.
     pub topic: String,
     pub path: Option<String>,
     pub line: Option<u32>,
-    /// What Bragnan found by itself: `hidden_characters`, `packed_code` or `unused_host`.
+    /// What Bragnan found by itself: `hidden_characters`, `packed_code`, `unused_host`,
+    /// `personal_email`, `personal_phone`, `personal_iban`, `personal_name` or `personal_link`.
     pub code: Option<String>,
-    /// The explanation; for `unused_host`, the address.
+    /// The explanation; for `unused_host`, the address; for something personal, what it is.
     pub detail: String,
 }
 
@@ -85,6 +87,8 @@ pub struct ReviewDto {
     pub files: usize,
     /// Something critical was found: the draft cannot be published as it is.
     pub blocks: bool,
+    /// Something personal was found: it is published as it is only when the person says so.
+    pub personal: bool,
     #[serde(with = "time::serde::rfc3339")]
     #[schema(value_type = String, format = DateTime)]
     pub at: OffsetDateTime,
@@ -113,6 +117,7 @@ fn review_dto(r: &Review) -> ReviewDto {
             .collect(),
         files: r.files,
         blocks: r.critical(),
+        personal: r.holds_personal(),
         at: r.at,
     }
 }
@@ -133,6 +138,8 @@ pub struct DraftDto {
     pub manifest_problem: Option<String>,
     /// What the app may do, as the person accepts it on install.
     pub permissions: Vec<String>,
+    /// The APIs its page needs, as its permissions name them.
+    pub apis: Vec<ApiNeedDto>,
     /// The last build, when it is of the current revision.
     pub build: Option<BuildDto>,
     /// The current revision built and passed: it can be installed or submitted.
@@ -204,7 +211,7 @@ fn build_dto(b: &BuildReport) -> BuildDto {
     }
 }
 
-fn draft_dto(d: &Draft) -> DraftDto {
+pub(crate) fn draft_dto(d: &Draft) -> DraftDto {
     let m = d.manifest();
     DraftDto {
         id: d.id,
@@ -221,6 +228,7 @@ fn draft_dto(d: &Draft) -> DraftDto {
                 size: c.len(),
             })
             .collect(),
+        apis: m.as_ref().map(api_needs).unwrap_or_default(),
         permissions: m.as_ref().map(|m| m.permission_list()).unwrap_or_default(),
         manifest_problem: m.err(),
         build: d.build.as_ref().map(build_dto),
@@ -333,6 +341,9 @@ pub struct SubmitBody {
     pub license: Option<String>,
     /// The person confirmed they reviewed the app and want it published.
     pub confirm: bool,
+    /// The review found something personal in it, and the person wants it sent as it is.
+    #[serde(default)]
+    pub keep_personal: bool,
 }
 
 #[utoipa::path(post, operation_id = "submitAppDraft", path = "/api/v1/apps/drafts/{id}/submit", tag = "apps",
@@ -363,7 +374,16 @@ pub async fn submit(
     if let Some(l) = &body.license {
         drafts::set_license(&state.db, ctx.scope(), id, l).await?;
     }
-    let s = drafts::submit(&state.db, &state.envelope, ctx.scope(), &runtime, id, &body.notes).await?;
+    let s = drafts::submit(
+        &state.db,
+        &state.envelope,
+        ctx.scope(),
+        &runtime,
+        id,
+        &body.notes,
+        body.keep_personal,
+    )
+    .await?;
     Ok((StatusCode::CREATED, Json(submission_dto(s))))
 }
 

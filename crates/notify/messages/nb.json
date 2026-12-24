@@ -138,6 +138,8 @@
     "picture": "Bilde",
     "change_in_app": "Endre disse verdiene i Bragnan-appen: alt beregnes på nytt.",
     "play_in_app": "Snu den rundt og spill den i Bragnan-appen.",
+    "live_in_app": "Dette leses direkte: åpne svaret i Bragnan-appen for å se det.",
+    "send_in_app": "Fyll ut og send det i Bragnan-appen.",
     "answer_form": "Svar her, i én melding.",
     "answer_choice": "Svar med et tall eller med egne ord.",
     "answer_choices": "Svar med ett eller flere tall, eller med egne ord.",

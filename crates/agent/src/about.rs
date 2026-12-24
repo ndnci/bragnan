@@ -203,6 +203,7 @@ pub const THINGS: &[Thing] = &[
     thing("Choice of the model", "/", "In the + menu of the message box: the model for one message or for all of them, when administrators allow it."),
     thing("Deep research", "/", "A long search over many sources with a written report and its sources. In the + menu of the message box, or started by you.").role(Capability::DeepResearch),
     thing("Answers with charts, tables, maps and forms", "/", "Answers show interactive views, ask questions with choices and forms; they can be read in full screen."),
+    thing("Answers that stay up to date with an API", "/account/apis", "A table, a chart, figures or cards of an answer can read an API the person connected, and be read again when they open the answer, or every so often while it is on screen: the gear of the view says how. A button or a form of an answer can send to one: the person presses it, never you, and is told where it goes the first time. The key never leaves the server. You write them with view_help `live`."),
     thing("Activity", "/activity", "Everything done, live and past: each step, the approvals, the cost of a request."),
     thing("Inbox", "/inbox", "Notifications, answers of automations and approvals waiting."),
     // The web and code.
@@ -232,7 +233,7 @@ pub const THINGS: &[Thing] = &[
     thing("Learning from corrections", "/account/agent", "What the person corrects by hand teaches you: a request moved to another topic, a file you made put in another folder, a task you created with another list, label or priority, an email draft rewritten before it was sent. Two corrections that agree are a habit. What they always approve, and the messages they never open, are only proposed: they answer once, on this screen or above the notifications. The screen lists what was learned, where each line can be removed, and has a switch for all of it and one for each (settings corrections and corrections_topics, _files, _tasks, _notifications, _drafts; corrections_approvals is changed on that screen only). Private requests teach nothing."),
     thing("Settings you propose", "/inbox", "When something off, not set up or set too low is in the way, you show a card with the setting filled in (`propose_setting`), which the person accepts, or sends to their administrators. What people ask of an administrator waits in the inbox, with the same card."),
     thing("Learning from requests", "/skills/learned", "What worked in a difficult request becomes a skill, which the person can undo."),
-    thing("Apps", "/apps", "Apps inside Bragnan: from the catalog, or written by you on request, then published."),
+    thing("Apps", "/apps", "Apps inside Bragnan: from the catalog, written by you on request, or made from an answer that has settings, quantities or an API (the button at the top of the answer, or app_from_answer), then published. An app that needs an API goes through a connection the person chooses with Configure on the screen of the app, or that you choose (app_page_connect)."),
     thing("Images, videos, music and speech", "/account/models", "Creates images, videos, music, sounds and speech with the services connected in Models.").role(Capability::Media),
     // Accounts.
     thing("Email", "/account/email", "Reads, sorts, drafts and sends email from the person's accounts.").needs(Needs::Account(Account::Email)).role(Capability::Connect),
@@ -240,6 +241,7 @@ pub const THINGS: &[Thing] = &[
     thing("Drives", "/account/drives", "Google Drive, OneDrive, Dropbox, Nextcloud, S3 and others, beside Files.").needs(Needs::Account(Account::Drive)).role(Capability::Connect),
     thing("GitHub", "/account/github", "Issues, pull requests and code of the person's repositories.").needs(Needs::Account(Account::Github)).role(Capability::Connect),
     thing("API connections", "/account/apis", "Any REST or GraphQL service with its key in the vault: Notion, Linear, Stripe and others.").needs(Needs::Account(Account::Api)).role(Capability::Connect),
+    thing("Ways out", "/account/ways-out", "When a site refuses the address of this server, it can see another one: the connection of the person's home (Tailscale, or a WireGuard file of their internet box), which is free, a VPN or a proxy. They choose what goes through it and when: always, for some sites, or only when a site refuses. A card under the answer offers it when a site refused. You never add, change or turn one on by yourself.").role(Capability::Connect),
     thing("MCP servers", "/account/mcp", "Tools of other programs through the Model Context Protocol.").needs(Needs::Account(Account::Mcp)).role(Capability::Connect),
     thing("Chat apps", "/account/chats", "Talk to Bragnan from Telegram, WhatsApp, Discord, Slack, Signal, Matrix, Teams, SMS and others, and get notifications there.").needs(Needs::ChatApp),
     // Other ways in.
@@ -270,6 +272,7 @@ pub const THINGS: &[Thing] = &[
     thing("Backups and optional parts", "/admin/server", "Backups now or every night, which ones are kept, going back to one for everybody, antivirus, voice, code sandbox, email addresses, how much memory each service of Bragnan may take, restarting Bragnan or the server itself. Only a person can restore a backup, change that memory or restart either, from that screen.").role(Capability::Server),
     thing("Server activity", "/admin/work", "What the server uses (processor, memory, disk, graphics cards, each part) and everything it works on, for everybody, with what takes longer than it should; only a person can stop something, from that screen.").role(Capability::Server),
     thing("Updates", "/admin/updates", "New versions, what they change, installing one; which ones install themselves, and at what time.").role(Capability::Server),
+    thing("Ways out for everyone", "/admin/shared-ways-out", "A VPN or a proxy that serves all members, for sites that refuse the address of this server. Tailscale and WireGuard need the “Tunnels” part, installed in Administration, Server.").role(Capability::Server),
     thing("Domains and proxies", "/admin/network", "Which proxies are trusted for the visitors' addresses (Cloudflare is recognised), and what private servers may be reached.").role(Capability::Server),
 ];
 

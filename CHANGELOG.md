@@ -74,6 +74,16 @@ its Conventional Commits.
 - A program waits for its place, up to half a minute, instead of failing at once.
 - Whoever runs the server is told once when a limit is often reached. **Health** lists these limits, with what the server could take.
 
+### Ways out
+- **Sites that refuse your server can see another address.** Some shops and services turn away everything that comes from a server. Under
+  **My Bragnan → Ways out**, let your assistant go out by your home: with Tailscale, or with the WireGuard file of your internet box or of a
+  Raspberry Pi. It is free. A VPN or a proxy you already have works too.
+- **You choose what goes through it** (the pages it reads, its browser, your connected APIs, its programs) **and when**: always, for some
+  sites, or only when a site refuses.
+- **Bragnan says when it would help.** When a site refuses the address of the server, a card under the answer offers to set one up.
+- It checks which address sites really see, and nothing leaves by the server in place of a way out that fails.
+- Administrators can set one for everyone, and install the **Tunnels** part that Tailscale and WireGuard need.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
@@ -88,6 +98,7 @@ its Conventional Commits.
 - **On a phone held on its side**, the message box is one line and the sphere goes to its corner: there is room for the answer.
 - **Nothing goes under the clock of a phone** when Bragnan is on its home screen: the buttons, the sphere and the windows start below it.
 - **While an answer is written**, the steps are shown whole or not at all, never cut in two.
+- In the phone app, a PDF, a video or a sound you send is a small card with its icon, as in the browser, and no longer its name in grey.
 - **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
   buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
 
@@ -106,6 +117,24 @@ its Conventional Commits.
 - **Health** also says whether web search, memory search and a chat app are set up, with a button to do it.
 - A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
 - The inbox of the phone app reads what is new each time you open it.
+
+### Answers connected to your APIs
+- **A table, a chart, figures or cards can show what an API says now**, once you connected it: the answer reads it again when you
+  open it, or every so often while it is on screen. A gear at the top right says how long what was read is kept and how
+  often it is read again, set by your assistant to begin with.
+- **Buttons and forms can send to your APIs**: a booking, a contact, an order marked as sent. You press, never your assistant; the first
+  time, a window says where it goes and what leaves. Deleting is asked every time.
+- Your key never leaves your server, a view can only read, and only what you filled in is sent.
+- On the phone too; in the terminal and in chats, an answer shows what it read.
+
+### Apps made from an answer
+- **An answer with settings, quantities or an API can become an app of yours**: the button at the top of the answer keeps it as it is, sliders,
+  tables and buttons included, in **Apps**. Ask your assistant, or use the phone app, too.
+- **Configure** chooses which of your connections an app goes through, or adds one; **Ask Bragnan to configure it for me** has your
+  assistant do it. Your keys stay in your vault, whoever made the app.
+- Installing such an app says what it reads and what its buttons send, line by line.
+- **Before an app is published, what is personal in it is shown**: an address, a phone number, your name. Have it corrected, or send it
+  as it is.
 
 ### Pictures
 - **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in

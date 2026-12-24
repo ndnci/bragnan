@@ -1793,7 +1793,7 @@ impl Tool for Full {
 
     fn call(&self, _: ToolCtx, _: serde_json::Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async {
-            Err(ToolError::Blocked(
+            Err(ToolError::Full(
                 "Two programs run already.".into(),
                 Blocked::new(Kind::SandboxPrograms).at(2, 2),
             ))

@@ -77,6 +77,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.apis", "API connections: Notion, Linear, Stripe, any REST or GraphQL API"),
     ("section.storage", "space used"),
     ("section.drives", "Google Drive, OneDrive, Dropbox, Nextcloud, S3"),
+    ("section.waysOut", "the person's ways out: their home connection, a VPN or a proxy, for sites that refuse this server"),
     ("section.github", "the person's GitHub connection and where Bragnan's app is installed"),
     ("section.import", "import from another assistant, and undoing an import"),
     ("section.backups", "the person's own backups: make one, go back to one"),
@@ -104,6 +105,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.signOn", "single sign-on with an identity provider (OpenID Connect)"),
     ("section.chatApps", "this server's Telegram bot, WhatsApp number and phone notifications"),
     ("section.retention", "file sizes, space per person, trash, how long a sign-in lasts, request limit"),
+    ("section.sharedWaysOut", "the ways out of everyone: a VPN or a proxy, for sites that refuse this server"),
     ("section.network", "servers of the private network that may be reached, app catalogs, trusted publishers"),
 ];
 

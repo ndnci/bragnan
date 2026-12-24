@@ -340,6 +340,8 @@
       "retention": "Limitlər və saxlama",
       "network": "Şəbəkə və etibar",
       "localModels": "Yerli modellər",
+      "waysOut": "İnternet çıxışları",
+      "sharedWaysOut": "İnternet çıxışları",
       "support": "Dəstək"
     },
     "appearance": "Görünüş",
@@ -1539,6 +1541,14 @@
       "no_known_column": "Bu cədvəldə modelin tanıdığı sütunlardan heç biri yoxdur.",
       "not_set_up": "Bu xidmət bu serverdə qurulmayıb.",
       "too_few": "Hələ kifayət qədər deyil.",
+      "wireguard_file": "Bu WireGuard faylı deyil.",
+      "wireguard_route": "Bu fayl bütün trafikin keçməsinə icazə vermir: onun “AllowedIPs” hissəsi 0.0.0.0/0 olmalıdır.",
+      "wireguard_endpoint": "Bu fayl hara qoşulacağını göstərmir (onun “Endpoint” hissəsi).",
+      "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
+      "again": "Yenidən yazın: Bragnan onu sizsiz başqa ünvana göndərmir.",
+      "nothing_to_keep": "Bu cavabda tətbiq kimi saxlanacaq heç nə yoxdur: nə parametr, nə miqdar, nə də API var.",
+      "api_gone": "Bu cavabın istifadə etdiyi API artıq qoşulu deyil. Əvvəlcə onu yenidən qoşun.",
+      "personal_data": "Bu tətbiqdə şəxsi bir şey var: onun düzəldilməsini istəyin və ya olduğu kimi göndərdiyinizi bildirin.",
       "no_room": "Bu serverdə bu arxiv üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin.",
       "remembers_nothing": "“Hələlik heç nəyi xatırlamayın” Yaddaş bölməsində aktivdir. İdxal etmək üçün onu söndürün.",
       "upload_again": "Bu idxalın arxivi artıq burada deyil. Onu yenidən yükləyin.",
@@ -1963,6 +1973,16 @@
     "table": "Cədvəl",
     "ticked": "Tamamlandı",
     "notTicked": "Tamamlanmadı",
+    "app": {
+      "title": "Bundan tətbiq yarat",
+      "intro": "Bu cavab sizin tətbiqiniz olur, nə vaxt lazım olsa, yenidən aça bilərsiniz.",
+      "keeps": "Onun parametrləri, cədvəlləri və düymələri burada olduğu kimi işləyir.",
+      "keys": "Açarlarınız anbarınızda qalır: tətbiq yalnız hansı API-lərə ehtiyacı olduğunu bilir.",
+      "private": "Siz onu quraşdırana və ya dərc edənə qədər yalnız sizin görə biləcəyiniz qaralama olaraq qalır.",
+      "name": "Ad",
+      "nameHint": "Cavabın başlığını götürmək üçün boş buraxın.",
+      "make": "Tətbiqi yarat"
+    },
     "asked": "Siz soruşdunuz:",
     "none": "Bu sorğunun cavabı yoxdur.",
     "copy": {
@@ -2072,6 +2092,61 @@
       "onAnother": "Bu model telefonun öz görünüşü üçün çox detallıdır. Onu başqa bir tətbiq və ya kompüterdə Bragnan ilə açın.",
       "open": "Başqa tətbiq ilə aç",
       "turn": "Barmağınızı sürüşdürərək onu çevirin."
+    },
+    "live": {
+      "settings": "Məlumatların yenilənməsi",
+      "refresh": "İndi yenidən oxu",
+      "stale": "Yenidən oxuna bilmədi: əvvəl göstərdiyi budur.",
+      "empty": "{api}: burada göstəriləcək bir şey yoxdur.",
+      "ask": "Bu hissə bunu oxuyur: {asks} ({api}). Əvvəlcə sizdən soruşulmasını seçmisiniz.",
+      "allow": "Oxu",
+      "readsOnly": "Yalnız oxuma: açarınız serverdə qalır.",
+      "keep": "Oxunanı saxla",
+      "keepHelp": "Bu cavabı həmin müddətdə yenidən açsanız, {api} üçün sorğu göndərilmir.",
+      "keepNone": "Saxlama",
+      "every": "Avtomatik yenidən oxu",
+      "everyHelp": "Yalnız cavab ekranda olanda.",
+      "everyNone": "Heç vaxt",
+      "seconds": "{n, plural, one {# saniyə} other {# saniyə}}",
+      "minutes": "{n, plural, one {# dəqiqə} other {# dəqiqə}}",
+      "hours": "{n, plural, one {# saat} other {# saat}}",
+      "days": "{n, plural, one {# gün} other {# gün}}",
+      "apis": "API-lərimi aç",
+      "permissions": "İcazələr bölməsini aç",
+      "waysOut": "İnternet çıxışları bölməsini aç",
+      "fix": "Bragnan-dan düzəltməsini istə",
+      "fixSay": "“{title}” oxuna bilmədi ({api}). Düzəlt.",
+      "fixSaySend": "“{title}” düyməsi göndərə bilmədi ({api}). Düzəlt.",
+      "unfinished": "Cavabın sonunu gözləyin.",
+      "sendTitle": "Göndərilsin: {api}?",
+      "sendFields": "Doldurduqlarınız göndərilir: {fields}.",
+      "sendWritten": "Yalnız bu cavabın məzmunu göndərilir, sizin haqqınızda başqa heç nə.",
+      "sendOnce": "Bu düymə üçün sizdən bir daha soruşulmayacaq.",
+      "sendEach": "Bu nəyisə silir: sizdən hər dəfə soruşulur.",
+      "sentTo": "Göndərildi: {api}.",
+      "said": "{api} belə cavab verdi: “{said}”",
+      "changed": "Bunun göstərdiyi dəyişdi. Yoxlayın, sonra yenidən basın.",
+      "again": "Yenidən doldur",
+      "problems": {
+        "invalid": "Bu hissə düzgün yazılmayıb.",
+        "waiting": "{api} təsdiqinizi gözləyir.",
+        "off": "{api} söndürülüb.",
+        "no_key": "{api} üçün işləyən açar yoxdur.",
+        "read_only": "{api} oxuna bilər, amma dəyişdirilə bilməz. Dəyişikliklərə onun ayarlarında icazə verə bilərsiniz.",
+        "no_connection": "{api} adlı API qoşulmayıb.",
+        "not_allowed": "İcazələriniz Bragnan-a bu API-dən istifadə etməyə imkan vermir.",
+        "unauthorized": "{api} açarı rədd etdi və ya açar buna giriş imkanı vermir.",
+        "not_found": "{api}: bu ünvanda heç nə yoxdur.",
+        "rate_limited": "{api} çox tez-tez sorğulandı. Daha sonra yenidən cəhd edin.",
+        "unreachable": "{api} hazırda cavab vermir.",
+        "timeout": "{api} cavab verməkdə çox gecikdi.",
+        "refused": "{api} sorğunu rədd etdi.",
+        "too_large": "{api} burada göstərilə biləcəyindən çox məlumat göndərdi.",
+        "not_json": "{api} məlumat olmayan bir şeylə cavab verdi.",
+        "misfit": "{api} cavabı bura uyğun gəlmir.",
+        "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
+        "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin."
+      }
     }
   },
   "memory": {
@@ -4974,7 +5049,9 @@
       "secret": "Verdiyiniz bir sirrdən istifadə edin: {name} (dəyəri heç vaxt görmür)",
       "notifications": "Sizə bildirişlər göndər",
       "toolWrite": "“{tool}” ilə məlumatlarını dəyiş",
-      "toolExternal": "“{tool}” ilə Bragnan xaricində hərəkət et (əvvəlcə sizdən soruşur)"
+      "toolExternal": "“{tool}” ilə Bragnan xaricində hərəkət et (əvvəlcə sizdən soruşur)",
+      "apiRead": "Seçdiyiniz əlaqə vasitəsilə {api} API-dən {asks} oxumaq",
+      "apiSend": "Düyməsini basdığınız zaman {api} API-yə {asks} göndərmək"
     },
     "secrets": {
       "isSet": "Saxlanıldı.",
@@ -5171,6 +5248,37 @@
         "hint": "Burada yazılan tətbiq və bacarıqlar bu nümunədə qalır."
       },
       "quotas": "Hər halda, hər bir şəxs gündə ən çox {$personPerDay} tətbiq və ya bacarıq göndərə bilər, {$personPending}-ü nəzərdən keçirilməyi gözləyir və bütün nümunə gündə {$instancePerDay} göndərə bilər, {$instancePending}-u nəzərdən keçirilməyi gözləyir."
+    },
+    "connect": {
+      "gone": "Bu tətbiq artıq quraşdırılmayıb və ya söndürülüb.",
+      "through": "İstifadə etdiyi əlaqələr: {connections}",
+      "missing": "{name} bu API ilə əlaqə gözləyir: {apis}.",
+      "setUp": "Konfiqurasiya et",
+      "askSetUp": "Mənim üçün konfiqurasiya etməsini Bragnan’dan xahiş et",
+      "askSetUpSay": "Mənim üçün “{name}” ({id}) tətbiqini konfiqurasiya et: hansı API əlaqələrimə ehtiyacı olduğunu tap və onu qoş.",
+      "title": "{name}: konfiqurasiya",
+      "intro": "Tətbiqın hansı əlaqələrinizdən keçəcəyini seçin. Açarlarınız anbarınızda qalır: tətbiq onları heç vaxt görmür.",
+      "listLabel": "Bu tətbiqın ehtiyac duyduğu API-lər",
+      "reads": "Oxuyur",
+      "sends": "Düymələri göndərir",
+      "connection": "Əlaqə",
+      "connectionHint": "{api} API-yə olan əlaqələrinizdən biri.",
+      "noneFits": "{api} API-yə hələ heç bir əlaqəniz yoxdur: öz açarınızla birini əlavə edin.",
+      "choose": "Əlaqə seçin",
+      "sameApi": "Bu API-yə",
+      "otherApis": "Digər API-ləriniz",
+      "add": "Əlaqə əlavə et",
+      "otherTitle": "Başqa API istifadə edilsin?",
+      "otherBody": "Bu tətbiq {api} üçün yaradılıb. “{connection}” ilə oxuduqları göstərilməyə bilər və düymələri ora göndərəcək.",
+      "otherConfirm": "Yenə də istifadə et",
+      "openApis": "API-lərimi aç",
+      "turnOn": "Yandır",
+      "allowChanges": "Dəyişikliklərə icazə ver",
+      "problems": {
+        "off": "“{connection}” söndürülüb.",
+        "waiting": "“{connection}” təsdiqinizi gözləyir.",
+        "read_only": "“{connection}” oxuna bilər, dəyişdirilə bilməz: bu tətbiqın düymələri heç nə göndərə bilməz."
+      }
     }
   },
   "skills": {
@@ -6168,6 +6276,8 @@
       "refused": "API xəta ilə cavab verdi.",
       "https_required": "https:// ilə başlayan bir ünvan daxil edin.",
       "not_graphql": "Bu ünvan GraphQL API kimi cavab vermir.",
+      "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
+      "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin.",
       "not_openapi": "Bu OpenAPI sənədi deyil (versiya 2 və ya 3, JSON və ya YAML).",
       "no_operations": "Bu sənəd API-nin edə biləcəyi heç bir şeyi sadalamır.",
       "no_schema": "API öz sxemini göstərmir.",
@@ -7286,12 +7396,27 @@
         "hidden": "Gizli kod",
         "instructions": "Köməkçiyə verilən əmrlər",
         "injection": "Kiminsə yazdığının təhlükəsiz istifadə edilməməsi",
+        "personal": "Şəxsi bir şey",
         "other": "Digər"
       },
       "codes": {
         "hidden_characters": "Görünməz simvollar və ya kodun göstərilmə sırasını dəyişən simvollar.",
         "packed_code": "Heç kimin oxuya bilmədiyi çox uzun bir sətirdə yazılmış kod.",
-        "unused_host": "Tətbiq {value} ünvanına çatmağı tələb edir, lakin onun fayllarından heç biri bu ünvandan istifadə etmir."
+        "unused_host": "Tətbiq {value} ünvanına çatmağı tələb edir, lakin onun fayllarından heç biri bu ünvandan istifadə etmir.",
+        "personal_email": "E-poçt ünvanı: {value}",
+        "personal_phone": "Telefon nömrəsi: {value}",
+        "personal_iban": "Bank hesabı: {value}",
+        "personal_name": "Tam adınız: {value}",
+        "personal_link": "Fayllarınızdan birinə və ya İnsanlar bölməsindəki birinə keçid."
+      },
+      "personal": {
+        "title": "Tətbiqdə şəxsi bir şey var",
+        "body": "Bu tətbiqı quraşdıran hər kəs onu görəcək. Bragnan sizin üçün onu çıxara bilər və ya tətbiqı olduğu kimi göndərə bilərsiniz.",
+        "fix": "Düzəltməsini Bragnan’dan xahiş et",
+        "fixSay": "“{name}” ({id}) tətbiq qaralaması təhlükəsizlik yoxlamasına görə şəxsi məlumat saxlayır. Onu çıxar, yenidən qur və nəyi dəyişdiyini mənə söylə.",
+        "first": "Düzəldilməsini istəyin və ya olduğu kimi göndərdiyinizi deyin.",
+        "keep": "Heç nəyi dəyişmədən göndər",
+        "keepHint": "Yoxlamanın tapdıqları tətbiqdə qalır, hər kəsin görməsi üçün."
       }
     }
   },
@@ -7931,6 +8056,11 @@
         "name": "Signal xidməti (signal-cli)",
         "what": "Köməkçiyə Signal-da yazmağa və cavab verməyə imkan verir, telefona bağlı Signal hesabı kimi. İşə düşdükdən sonra, İdarəetmə, Bağlı xidmətlər bölməsində Signal-ı qurun, sonra telefonu bağlayın.",
         "removing": "Köməkçi Signal-da cavab verməyi dayandırır. Hesabın açarları diskdə qalır və yenidən quraşdırsanız geri qayıdır."
+      },
+      "tunnels": {
+        "name": "Tunellər (WireGuard, Tailscale)",
+        "what": "Sayt bu serverin ünvanını rədd etdikdə köməkçinin saytlara ev bağlantısı və ya VPN vasitəsilə çatmasına imkan verir. İşə düşdükdən sonra hər kəs özününkünü Mənim Bragnan, İnternet çıxışları bölməsində qurur.",
+        "removing": "WireGuard və ya Tailscale ilə internet çıxışları işləmir və yalnız onlardan keçənlər də dayanır: əvəzinə heç nə birbaşa çıxmır. Yenidən quraşdırsanız, geri qayıdırlar."
       }
     },
     "memory": {
@@ -8648,6 +8778,7 @@
       "admin_models_choice": "Hər mesaj üçün modeli kimin seçə biləcəyini dəyişdi",
       "admin_models_code_on_performance": "Kod üçün performans modellərini açdı və ya bağladı",
       "workspace_models_choice": "Məkanda modeli kimin seçə biləcəyini dəyişdi",
+      "answer_sent": "Cavabdan API-yə bir şey göndərildi",
       "api_connection_added": "API bağlantısı əlavə edildi",
       "api_connection_proposed": "Bağlanmaq üçün API təklif edildi",
       "api_connection_declined": "Təklif olunan API rədd edildi",
@@ -8659,7 +8790,11 @@
       "admin_user_role_changed": "Hesaba başqa rol verildi",
       "admin_autonomy_changed": "Bragnanın soruşmadan nə qədər iş gördüyü dəyişdirildi",
       "admin_kits_install": "Elmi dəstin quraşdırılmasını istədi",
-      "admin_kits_remove": "Elmi dəsti sildi"
+      "admin_kits_remove": "Elmi dəsti sildi",
+      "way_out_added": "İnternet çıxışı əlavə edildi",
+      "way_out_changed": "İnternet çıxışı dəyişdirildi",
+      "way_out_removed": "İnternet çıxışı silindi",
+      "app_connection_chosen": "Tətbiqin keçdiyi əlaqəni seçdi"
     },
     "areas": {
       "admin": "administrasiya",
@@ -9321,7 +9456,10 @@
       "change_instance_setting": "Instansiyanın parametrini dəyişin",
       "propose_setting": "Parametr təklif et",
       "teach_model": "Kiçik bir modelə tapşırıq öyrət",
-      "train_robot": "Simulyasiyada robot öyrət"
+      "train_robot": "Simulyasiyada robot öyrət",
+      "app_from_answer": "Cavabdan tətbiq yarat",
+      "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
+      "app_page_connect": "Tətbiqi API-yə qoş"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -9438,7 +9576,10 @@
       "change_instance_setting": "Bir administrator razılaşdıqdan sonra bu Bragnandakı hər kəs üçün bir parametr dəyişir.",
       "propose_setting": "Sizə sorğunuzun qarşısında olan bir parametr doldurulmuş kart göstərir; qəbul etməzdən əvvəl heç nə dəyişmir.",
       "teach_model": "Kiçik bir modelə bir tapşırığı öyrətmək üçün yazılmış nümunələr var və hər birinin harada olduğunu göstərir.",
-      "train_robot": "Simulyasiya edilmiş bir robotun sınaqla öyrənməsini təmin edir və nə qədər yaxşı iş gördüyünü göstərir."
+      "train_robot": "Simulyasiya edilmiş bir robotun sınaqla öyrənməsini təmin edir və nə qədər yaxşı iş gördüyünü göstərir.",
+      "app_from_answer": "Parametrləri və ya düymələri olan cavabı sizin tətbiqinizə çevirir.",
+      "app_page_apis": "Tətbiqlərinizin hansı API-lərə ehtiyacı olduğuna və hansı əlaqələrinizin uyğun olduğuna baxır.",
+      "app_page_connect": "Tətbiqin hansı API əlaqənizdən keçdiyini seçir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -9555,7 +9696,10 @@
       "change_instance_setting": "Administratorlar üçün: fayl ölçüləri, adam başına yer, saxlama müddəti, giriş müddətləri, sorğu limitləri, model yenidən cəhdləri və öyrənmə. Hər dəfə, hər rejimdə, indiki və yeni dəyər ilə soruşur. Şifrə və ya açar tələb edənlər (giriş, şəbəkə, etibar, xidmətlər, söhbət tətbiqləri) heç vaxt söhbətdən dəyişdirilmir: sizə ekranın linkini verir. Hər dəyişiklik audit jurnalındadır.",
       "propose_setting": "Bir şey söndürüldükdə, qurulmadıqda və ya çox aşağı qurulduqda, sorğunuzu yerinə yetirməsinə mane olur, cavabının altında parametr doldurulmuş, indiki dəyər və yeni dəyər olan bir kart göstərir. Qəbul edənə qədər heç nə dəyişmir, ekranla eyni yoxlamalarla: həssas şeylər üçün şifrəniz və açar lazım olduqda doldurulmuş ekranın özü. Rolunuzun əhatə etmədiyi şeylər, istəsəniz, administratorlarınıza göndərilir. Heç vaxt açar, kimin daxil olduğunu və ya kimin kodunun etibarlı olduğunu müəyyən edən şeyi təklif etmir. Veb səhifə və ya e-poçt oxuduqdan sonra heç bir ünvan və şifrə tələb edən heç bir şey doldurmur.",
       "teach_model": "Köməkçi əsas modelinizə nümunələri yazdırır, bu da istifadənizə daxildir və nə vaxt oxuna biləcəyini bildirir. O, sizin üçün nümunələri oxuya, xidməti və ya onun qiymətini seçə və ya heç nə göndərə bilməz: bunları yalnız siz, modelin səhifəsində edirsiniz.",
-      "train_robot": "Robot bu serverdə, interneti olmayan bir emalatxanada, bir dəfəyə {$robotMinutes}-dən {$robotMostMinutes} dəqiqəyə qədər simulyasiya olunur. Nəticə, bir səhnə və rəqəmlər cədvəli, Fayllarınıza gedir. Heç bir real robotu idarə etmir."
+      "train_robot": "Robot bu serverdə, interneti olmayan bir emalatxanada, bir dəfəyə {$robotMinutes}-dən {$robotMostMinutes} dəqiqəyə qədər simulyasiya olunur. Nəticə, bir səhnə və rəqəmlər cədvəli, Fayllarınıza gedir. Heç bir real robotu idarə etmir.",
+      "app_from_answer": "İstədiyiniz zaman söhbətin əvvəlki cavabını söz-söz tətbiqin səhifəsi kimi saxlayır. Bu, yalnız sizin görə biləcəyiniz qaralamadır: quraşdırmazdan əvvəl sizdən icazə istənilir və açarlarınız heç vaxt orada olmur.",
+      "app_page_apis": "Quraşdırılmış tətbiqlərinizin səhifələrinin oxuduğu və ya göndərdiyi API-ləri, onlardan nə tələb etdiklərini və eyni API-lərə olan əlaqələrinizi sadalayır. Açarlarınızı heç vaxt görmür və heç nəyi dəyişmir.",
+      "app_page_connect": "Quraşdırılmış tətbiqi öz əlaqələrinizdən biri ilə, yalnız həmin tətbiqin yaradıldığı API üçün qurur. Başqa cür qərar verməmisinizsə, əvvəlcə siz təsdiq edirsiniz; açarınız anbarınızda qalır və tətbiqin ekranında başqa əlaqə seçə bilərsiniz."
     }
   },
   "notFound": {
@@ -11237,6 +11381,165 @@
       "money": "Xərclənənlər.",
       "private": "Şəxsi sorğular.",
       "outside": "Robotlar, təlim keçmiş modellər və emalatxanalar."
+    }
+  },
+  "waysOut": {
+    "title": "İnternet çıxışları",
+    "intro": "Bəzi saytlar serverdən gələn hər şeyi rədd edir. İnternet çıxışı ilə onlar başqa ünvan görür: məsələn, evinizin ünvanını.",
+    "sharedTitle": "Hər kəs üçün internet çıxışları",
+    "sharedIntro": "Onlar bu instansiyanın hər bir üzvü üçündür. Üzvün öz çıxışı bunlardan əvvəl istifadə olunur.",
+    "fromInstance": "İnstansiyanızdan",
+    "fromInstanceIntro": "Administrator bunları hər kəs üçün qurub. Sizinkilər əvvəl istifadə olunur.",
+    "add": "İnternet çıxışı əlavə et",
+    "empty": "Hələ internet çıxışı yoxdur: bütün saytlar serverin ünvanını görür.",
+    "start": "Ən yaxşı ünvan evinizin ünvanıdır və pulsuzdur",
+    "startHint": "Saytlar evdə olan ziyarətçiləri gözləyir. Onlar serverləri və VPN xidmətlərini də tez-tez rədd edir.",
+    "others": "Digər seçimlərə baxın",
+    "order": "Hər istifadə üçün açıq olan birinci çıxış istifadə olunur.",
+    "free": "Pulsuz",
+    "freeInfo": "Pulsuzdur.",
+    "limits": "Məhdudiyyətlərlə pulsuz",
+    "limitsInfo": "Məhdud miqdarda trafik və ya seçim olan pulsuz plan.",
+    "paid": "Ödənişli",
+    "paidInfo": "Bu xidmətə abunəlik tələb edir.",
+    "own": "Öz bağlantınız",
+    "vpns": "VPN və proksi xidmətləri",
+    "needsTunnels": "Serverin quraşdırılmamış “Tunellər” hissəsini tələb edir.",
+    "tunnelsMissing": "Tailscale və WireGuard serverin quraşdırılmamış “Tunellər” hissəsini tələb edir.",
+    "tunnelsAsk": "Administrator onu quraşdıra bilər.",
+    "tunnelsInstall": "Quraşdır",
+    "service": "Çıxış yeri",
+    "chooseService": "Xidmət seçin",
+    "services": {
+      "home_tailscale": {
+        "name": "Evim, Tailscale ilə",
+        "about": "Evdə daim açıq qalan kompüter, Apple TV və ya kiçik cihaz. Modeminizdə heç nəyi dəyişmək lazım deyil.",
+        "one": "Evdə daim açıq qalan bir cihaza Tailscale quraşdırın və daxil olun.",
+        "two": "Həmin cihazdakı tətbiqdə “Exit node” bölməsini açın və “Run as exit node” seçin.",
+        "three": "Tailscale saytında “Machines” bölməsini, sonra həmin cihazın parametrlərini açın və onun exit node olmasına icazə verin.",
+        "four": "Yenə orada, “Settings”, sonra “Keys” bölməsində auth key yaradın və bura yapışdırın."
+      },
+      "home_router": {
+        "name": "Evim, modemimlə",
+        "about": "Modeminiz sizə fayl verir və başqa heç nəyin açıq qalması lazım deyil. Onun WireGuard serveri olmalıdır.",
+        "one": "Modeminizin parametrlərində VPN serverini açın və WireGuard-ı yandırın.",
+        "two": "Bragnan üçün cihaz əlavə edin: telefonunuzun faylını təkrar istifadə etməyin.",
+        "three": "Faylını yükləyin və burada seçin."
+      },
+      "home_pi": {
+        "name": "Evim, Raspberry Pi ilə",
+        "about": "VPN serveri olmayan modemlər üçün: PiVPN sizə WireGuard faylı verir.",
+        "one": "Raspberry Pi-ə PiVPN quraşdırın və WireGuard seçin.",
+        "two": "Modeminizdə PiVPN-in verdiyi portu Raspberry Pi-ə yönləndirin.",
+        "three": "“pivpn add” ilə Bragnan üçün bir müştəri əlavə edin və faylını burada seçin."
+      },
+      "own_proxy": {
+        "name": "Öz proksim",
+        "about": "Artıq sahib olduğunuz, ictimai ünvanda olan HTTP və ya SOCKS5 proksi."
+      },
+      "other_vpn": {
+        "name": "Başqa VPN",
+        "about": "WireGuard faylı verən istənilən xidmət."
+      }
+    },
+    "vpnFile": "Oradakı hesabınızda, bir marşrutlaşdırıcı və ya Linux üçün WireGuard konfiqurasiya faylı yaradın və burada seçin.",
+    "vpnLogin": "Oradakı hesabınızda proksinin ünvanını və giriş məlumatlarını axtarın. Onlar çox vaxt hesabınızın məlumatları olmur.",
+    "vpnWarning": "Sərt saytlar çox vaxt VPN xidmətlərinin ünvanlarını da rədd edir. Evinizin ünvanı daha çox işləyir və pulsuzdur.",
+    "guide": "Təlimatı oxu",
+    "guideOf": "{name} üçün təlimat",
+    "label": "Ad",
+    "labelHint": "Boş buraxılsa, xidmətin adı.",
+    "kind": "Proksi növü",
+    "host": "Ünvan",
+    "hostHint": "Bütün ünvanı, portu və giriş məlumatı ilə birlikdə yapışdıra bilərsiniz.",
+    "port": "Port",
+    "username": "İstifadəçi adı (istəyə bağlı)",
+    "password": "Şifrə (istəyə bağlı)",
+    "file": "WireGuard faylı",
+    "fileHint": "Mətnini yapışdırın və ya faylı seçin. Şifrələnmiş saxlanılır və burada heç kim onu yenidən oxuya bilməz.",
+    "fileChoose": "Faylı seçin",
+    "key": "Tailscale auth key",
+    "keyHint": "Şifrələnmiş saxlanılır. Tailscale 180 gündən sonra cihazları hesabdan çıxarır: bunun qarşısını almaq üçün “Machines” bölməsində Bragnan cihazı üçün açarın bitmə müddətini söndürün.",
+    "kept": "Saxlanılıb. Əvəz etmək üçün buranı doldurun.",
+    "device": "Üzərindən çıxılacaq cihaz",
+    "deviceHint": "Tailscale şəbəkənizdə başqalarının onlar vasitəsilə çıxmasına icazə verən cihazlar.",
+    "deviceOff": "Söndürülüb",
+    "deviceNone": "Hələ heç bir cihaz başqalarının onun vasitəsilə çıxmasına icazə vermir. Evdəki cihazda 2 və 3-cü addımları yoxlayın, sonra yenidən cəhd edin.",
+    "deviceUse": "Bunu istifadə et",
+    "uses": "Ondan keçənlər",
+    "use": {
+      "pages": "Səhifələri oxumaq",
+      "browser": "Brauzer",
+      "apis": "Qoşulmuş API-lər",
+      "code": "Proqramlar"
+    },
+    "useHint": {
+      "pages": "Köməkçinizin oxuduğu səhifələr və sənədlər.",
+      "browser": "Köməkçiniz bir sayt açıb orada kliklədikdə.",
+      "apis": "“API-lər” bölməsində qoşulmuş xidmətlər.",
+      "code": "İnternetə çata bilən sandbox proqramları."
+    },
+    "rule": "Nə vaxt",
+    "rules": {
+      "refused": "Sayt serveri rədd etdikdə",
+      "sites": "Yalnız bəzi saytlar üçün",
+      "always": "Həmişə"
+    },
+    "ruleHint": {
+      "refused": "Əvvəlcə server cəhd edir. Ünvanı rədd edilərsə, internet çıxışı bir dəfə sınanır. Heç nə yavaşlamır.",
+      "sites": "Bu saytlar həmişə internet çıxışını görür, digərləri serveri görür.",
+      "always": "Bütün saytlar internet çıxışını görür. Səhifələr onun sürəti ilə gəlir."
+    },
+    "codeRefused": "Proqram saytın onu rədd etdiyini demir: bu seçimlə proqramlar server vasitəsilə çıxır.",
+    "sites": "Saytlar",
+    "sitesHint": "Hər sətirdə bir. Saytın altında olan da sayılır: shop.example.com ilə example.com.",
+    "sitesShort": "{count, plural, one {# sayt üçün} other {# sayt üçün}}",
+    "note": "Hər saytın öz qaydaları qüvvədə qalır və buradan keçənlərə görə siz cavabdehsiniz. İnternet çıxışını idarə edən hansı saytlara girildiyini görür, orada nə yazdığınızı isə heç vaxt görmür.",
+    "saveCheck": "Yadda saxla və yoxla",
+    "again": "Yenidən yoxla",
+    "edit": "Redaktə et",
+    "editOf": "Redaktə et: {name}",
+    "check": "Yoxla",
+    "checkOf": "Yoxla: {name}",
+    "remove": "Sil: {name}",
+    "removeConfirm": "{name} silinsin? Saytlar serverin ünvanını yenidən görəcək.",
+    "enabled": "İstifadə et: {name}",
+    "close": "Tamam",
+    "checking": "{name} vasitəsilə çıxılır…",
+    "checkingHint": "İlk dəfə bir dəqiqəyə qədər çəkə bilər.",
+    "found": "İşləyir: saytlar {address} ünvanını görür",
+    "foundIn": "İşləyir: saytlar {address} ({country}) ünvanını görür",
+    "seen": "Saytlar {address} ünvanını görür",
+    "seenIn": "Saytlar {address} ({country}) ünvanını görür",
+    "checkedAt": "yoxlanılıb: {date}",
+    "never": "İşləməsə, onun yerinə server vasitəsilə heç nə çıxmır: köməkçiniz sizə deyir.",
+    "status": {
+      "unchecked": "Yoxlanılmayıb",
+      "ok": "İşləyir",
+      "same_address": "Serveri gizlətmir",
+      "device": "Cihaz seçin",
+      "failed": "İşləmir",
+      "off": "Söndürülüb"
+    },
+    "why": {
+      "unchecked": "Saytların hansı ünvanı gördüyünü görmək üçün yoxlayın.",
+      "ok": "Son yoxlamada saytlar onun ünvanını görürdü.",
+      "same_address": "Saytlar hələ də serverin ünvanını görür, buna görə istifadə edilmir. Evdəki cihazın və ya proksinin trafiki həqiqətən buraxdığını yoxlayın.",
+      "unreachable": "Cavab yoxdur. Açıq olduğunu və ünvanını yoxlayın.",
+      "login": "İstifadəçi adını, şifrəni və ya açarı rədd edir.",
+      "site": "Cavab verir, lakin heç bir sayta çatmır.",
+      "address": "Onun ünvanı ictimai internetdə deyil.",
+      "protocol": "Proksi kimi cavab vermir. Digər növü sınayın.",
+      "device": "Çıxmaq üçün evdəki cihazı seçin.",
+      "device_off": "Evdəki cihaz söndürülmüşdür və ya tapıla bilmir. Onu yandırın və yenidən yoxlayın."
+    },
+    "refused": {
+      "title": "{site} serverin ünvanını rədd edir",
+      "about": "Saytlar serverlərə qarşı tez-tez belə edir. Evinizin və ya VPN-in ünvanını görsəydilər, işləyə bilərdi.",
+      "setUp": "İnternet çıxışı qur",
+      "turnOn": "Bu sayt üçün “{name}” istifadə et",
+      "turnedOn": "İndi sayt serveri rədd etdikdə “{name}” istifadə olunur. Yenidən soruşun.",
+      "retry": "Yenidən soruş"
     }
   },
   "support": {

@@ -12,6 +12,7 @@ adrs
 agentskills
 ahosts
 AILABS
+airvpn
 Airwallex
 AKIA
 AKIAIOSFODNN
@@ -19,6 +20,7 @@ AKIDEXAMPLE
 AKTEST
 Alfama
 alikes
+allowedips
 altzone
 amazonses
 anchore
@@ -48,6 +50,7 @@ Backblaze
 badexample
 barchart
 bavail
+bcher
 bitwarden
 blockedbyclient
 boldsymbol
@@ -72,6 +75,7 @@ BYSECOND
 BYSETPOS
 BYWEEKNO
 BYYEARDAY
+bücher
 cacheonly
 caddytls
 calcom
@@ -142,6 +146,7 @@ Dockerfiles
 dokploy
 domainkey
 domcontentloaded
+Donenfeld
 dotenvy
 DPEHPK
 dropboxapi
@@ -190,12 +195,14 @@ formatjs
 FOWNER
 fract
 frameloop
+Freebox
 fromdate
 frsize
 Fruntime
 FSIZE
 ftyp
 ftypisom
+Fung
 gapless
 geminicli
 geoms
@@ -231,6 +238,7 @@ gsub
 gvisor
 hashtext
 hashtextextended
+Headscale
 healthz
 heix
 hexdigit
@@ -275,6 +283,7 @@ iphonesimulator
 isready
 italiaonline
 iurl
+IVPN
 Jalr
 JBSWY
 jellyfin
@@ -312,6 +321,7 @@ linkding
 listdir
 listrow
 LocalAI
+localapi
 logcat
 mailboxorg
 mailcom
@@ -358,6 +368,7 @@ msword
 MTOK
 mudler
 mujoco
+Mullvad
 multiarch
 multiget
 multistatus
@@ -427,6 +438,7 @@ pacman
 pannable
 Perc
 perpage
+persistentkeepalive
 PGBIN
 pgcrypto
 pgdata
@@ -435,12 +447,14 @@ PGPASSWORD
 pgvector
 picoclaw
 pipedrive
+pivpn
 plainto
 plpgsql
 posteo
 Posteo
 preopened
 presentationml
+presharedkey
 Pressable
 procps
 prodid
@@ -550,6 +564,7 @@ sqlx
 sslmode
 standin
 standups
+statedir
 statfs
 statvfs
 stix
@@ -557,6 +572,7 @@ strerror
 strs
 stty
 subsec
+Surfshark
 svix
 swapfile
 swapon
@@ -566,6 +582,7 @@ swould
 Syft
 syncer
 tabler
+tailscaled
 targz
 taskset
 teamnotes
@@ -586,6 +603,7 @@ TQOJQGEZD
 TQOJQGEZDGNBVGY
 trgm
 trimpath
+tskey
 tuta
 Tuta
 Tutanota
@@ -610,6 +628,7 @@ valarm
 vaultimport
 vcalendar
 vcard
+vdoc
 vertadr
 vertnum
 vevent
@@ -631,8 +650,11 @@ webdav
 webde
 webmock
 webpush
+Webshare
 webui
 whsec
+Windscribe
+wireproxy
 wizardback
 wizardfoot
 wizardnext
@@ -854,6 +876,7 @@ statsig
 btrim
 BRGNFIL
 fkey
+pkey
 CLDR
 instancer
 hmtx
