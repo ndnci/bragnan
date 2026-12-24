@@ -51300,9 +51300,9 @@
           "finishing",
           "backing_up",
           "downloading",
+          "restoring",
           "starting",
-          "going_back",
-          "restoring"
+          "going_back"
         ]
       },
       "ServerPartOf": {

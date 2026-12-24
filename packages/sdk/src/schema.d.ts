@@ -16488,7 +16488,7 @@ export interface components {
          * @description What a job is doing, or was doing when it stopped.
          * @enum {string}
          */
-        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "starting" | "going_back" | "restoring";
+        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "restoring" | "starting" | "going_back";
         /** @enum {string} */
         ServerPartOf: "bragnan" | "sandbox" | "other";
         /** @description One container. */
