@@ -433,7 +433,9 @@ impl Live<'_> {
             let state = (row.read_at.is_none() && row.failures == 0).then_some(State::Reading);
             return Ok(shown(&row, state));
         }
-        let found = self.fetch(connection.as_ref(), name, body, source).await?;
+        // A list that was there once may be left out by its API when it is empty.
+        let first = row.read_at.is_none();
+        let found = self.fetch(connection.as_ref(), name, body, source, first).await?;
         let mut tx = self.db.scoped(self.scope).await?;
         let why = match found {
             Ok(data) => {
@@ -473,6 +475,7 @@ impl Live<'_> {
         name: &str,
         body: &Value,
         source: &Value,
+        first: bool,
     ) -> Result<Result<Option<Value>, Problem>, Error> {
         let problem = |code: &str, words: String| Ok(Err((code.to_owned(), words)));
         let Some(c) = connection else {
@@ -516,6 +519,10 @@ impl Live<'_> {
                 "too_large",
                 "there is too much to show: ask for less, or lower most".into(),
             ),
+            Ok(None) if first => match live::no_list(body, &value) {
+                Some(why) => problem("misfit", why),
+                None => Ok(Ok(None)),
+            },
             Ok(data) => Ok(Ok(data)),
             Err(wrong) => problem(
                 "misfit",
@@ -789,6 +796,30 @@ pub async fn first_reading(
         }
     }
     Ok(wrong)
+}
+
+/// An answer whose views name the connections as they are named, when what they wrote is close enough; and
+/// those that name none, whether they read or send. Without any connection there is nothing to say.
+pub async fn names_put_right(
+    db: &Db,
+    scope: Scope,
+    answer: &str,
+) -> Result<(String, Vec<bragnan_views::Problem>), Error> {
+    if bragnan_views::page::apis(answer).is_empty() {
+        return Ok((answer.to_owned(), Vec::new()));
+    }
+    let mut tx = db.scoped(scope).await?;
+    let all = store::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    let answer = bragnan_views::page::with_apis(answer, &|api| {
+        store::meant(&all, api).map_or_else(|| api.to_owned(), |c| c.slug.clone())
+    });
+    if all.is_empty() {
+        return Ok((answer, Vec::new()));
+    }
+    let known: Vec<&str> = all.iter().map(|c| c.slug.as_str()).collect();
+    let wrong = bragnan_views::page::misnamed(&answer, &known);
+    Ok((answer, wrong))
 }
 
 #[cfg(test)]

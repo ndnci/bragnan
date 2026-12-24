@@ -56,7 +56,7 @@ export function Carousel({
           data-off={off || undefined}
           onClick={() => go(at + by)}
         >
-          <Icon size={18} className="rtl:-scale-x-100" aria-hidden="true" />
+          <Icon size={18} aria-hidden="true" />
         </ActionIcon>
       </Tooltip>
     );

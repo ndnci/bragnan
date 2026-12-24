@@ -224,7 +224,7 @@ function Pairs({ pairs }: { pairs: NonNullable<TrainingReport["pairs"]> }) {
           <span>{number(low)}</span>
           <span className="flex items-center gap-1">
             {t("pairs.axis")}
-            <IconArrowRight size={12} aria-hidden="true" className="rtl:rotate-180" />
+            <IconArrowRight size={12} aria-hidden="true" />
           </span>
           <span>{number(high)}</span>
         </figcaption>

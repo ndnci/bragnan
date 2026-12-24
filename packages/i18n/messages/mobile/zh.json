@@ -52,7 +52,7 @@
     "send": "发送",
     "stop": "停止",
     "newTopic": "新话题",
-    "hello": "你在想什么，{name}？",
+    "hello": "您在想什么，{name}？",
     "waiting": "等待您的回答",
     "failed": "操作失败：{error}",
     "cancelled": "已停止。",
@@ -78,25 +78,25 @@
     "close": "关闭请求",
     "topics": "{count, plural, one {# 个请求} other {# 个请求}}",
     "count": "{count, plural, one {# 个问题} other {# 个问题}}",
-    "openLabel": "打开“{title}”: {state}",
+    "openLabel": "打开“{title}”：{state}",
     "new": "新请求",
     "putAway": "收起“{title}”",
     "gone": "{time}删除",
-    "step": "第 {at} 步，共 {count} 步: {title}",
+    "step": "第 {at} 步，共 {count} 步：{title}",
     "state": {
       "queued": "排队等待中",
-      "running": "正在处理",
+      "running": "处理中",
       "waiting": "等待您",
       "paused": "已暂停",
-      "blocked": "受阻：无法完成",
-      "stopped": "您已停止",
-      "unread": "已完成：有新回复",
+      "blocked": "已阻塞：无法完成",
+      "stopped": "已被您停止",
+      "unread": "已完成：新答案",
       "done": "已完成"
     },
     "held": {
       "label": "继续“{title}”",
-      "about": "您的下一条消息将继续此话题，无论内容如何。",
-      "leave": "让 Bragnan 选择您下一条消息的话题"
+      "about": "您的下一条消息将继续此主题，除非内容明显涉及其他话题。",
+      "leave": "让 Bragnan 为您下一条消息选择主题"
     },
     "search": "通过关键词查找请求",
     "noneFound": "没有符合条件的请求。",
@@ -318,7 +318,7 @@
     "approvals": "等待您的答复",
     "proposals": "由他人提出",
     "notifications": "通知",
-    "empty": "没有新内容。",
+    "empty": "没有新消息。",
     "markAll": "全部标记为已读",
     "openUnread": "{name}, {count, plural, =0 {没有新内容} one {# 条未读} other {# 条未读}}",
     "unreadItem": "未读：{title}",
@@ -351,7 +351,7 @@
     "add": "添加任务",
     "placeholder": "买面包",
     "empty": "没有待办任务。",
-    "due": "截止 {date}",
+    "due": "截止日期 {date}",
     "complete": "将 {title} 标记为已完成",
     "reopen": "将 {title} 标记为未完成",
     "showDone": "显示已完成任务",
@@ -453,18 +453,18 @@
   "private": {
     "start": "私密",
     "about": {
-      "with_memory": "Bragnan 会根据它对您的了解来回答，并且不会记住本次对话的任何内容。",
-      "blank": "模型对您一无所知：没有姓名、没有记忆、没有文件、没有日历。Bragnan 不会记住本次对话的任何内容。"
+      "with_memory": "Bragnan 会根据对您的了解来回答，但不会记住本次对话的任何内容。",
+      "blank": "模型不会获取关于您的任何信息：没有姓名、记忆、文件或日历。Bragnan 不会记住本次对话的任何内容。"
     },
-    "goes": "对话在其最后一条消息发送后 {time} 被删除。",
-    "limits": "模型提供商仍会收到您的消息。Bragnan 根据您的指令生成或发送的内容会保留，您附加的文件也会保留。",
+    "goes": "对话在最后一条消息后{time}被删除。",
+    "limits": "模型的提供商仍然会收到您的消息。Bragnan根据您的指令生成或发送的内容会保留，您附加的文件也会保留。",
     "chip": {
       "with_memory": "私密",
       "blank": "私密，无记忆"
     },
     "leave": "离开此私密对话",
     "deleteNow": "立即删除",
-    "deleteSure": "消息、步骤和答案将被永久删除。仍在运行的操作将被停止。"
+    "deleteSure": "消息、步骤和答案将被永久删除。仍在运行的内容将被停止。"
   },
   "helpers": {
     "title": "工作中的助手",
@@ -489,7 +489,7 @@
   "guide": {
     "skip": "跳过",
     "sphere": "它的颜色和动作显示其状态。轻触球体即可说话，也可以用手指转动它。",
-    "composer": "在这里提出任何要求。回形针可添加照片和文件，麦克风会写下你说的话，+ 可选择深度研究、模型或预算。它工作时，正在做的事会显示在球体上方。",
+    "composer": "在这里提出任何要求。回形针可添加照片和文件，麦克风会写下您说的话，+ 可选择深度研究、模型或预算。它工作时，正在做的事会显示在球体上方。",
     "tabsTitle": "还有其他内容",
     "tabs": "收件箱、任务和文件。最后一个图标打开记忆和设置，您可以在设置中显示这些图标的名称。"
   },

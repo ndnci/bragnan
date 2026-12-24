@@ -30,6 +30,16 @@ pub fn source(data: &Value) -> Option<&Value> {
     data.get("source").filter(|s| s.is_object())
 }
 
+/// Whether a block of an answer was meant to be live, even when its JSON cannot be read.
+pub fn meant_live(block: &str) -> bool {
+    block.split("\"source\"").skip(1).any(|after| {
+        after
+            .trim_start()
+            .strip_prefix(':')
+            .is_some_and(|value| value.trim_start().starts_with('{'))
+    })
+}
+
 /// The method of a call to a path; one that has a body and does not say sends it.
 fn method(call: &Value) -> &str {
     let sends = call.get("body").is_some();
@@ -289,6 +299,15 @@ impl Filler<'_> {
         from.pointer(pointer).cloned().unwrap_or(Value::Null)
     }
 
+    /// The list an `each` names. Of an answer that is a list, a name that is not there means the list itself:
+    /// `/todos`, say, when that is the address it was read at.
+    fn list_at(&self, entry: &Value, name: &str) -> Value {
+        match self.at(entry, name) {
+            Value::Null if entry.is_array() && !name.starts_with('^') => entry.clone(),
+            found => found,
+        }
+    }
+
     fn text(&self, text: &str, entry: &Value) -> Value {
         match pieces(text).as_slice() {
             // Alone, a value keeps its type.
@@ -319,7 +338,7 @@ impl Filler<'_> {
             .and_then(Value::as_u64)
             .map_or(ENTRIES, |n| usize::try_from(n).unwrap_or(ENTRIES))
             .min(MOST_ENTRIES);
-        let found: Vec<Value> = match self.at(entry, each) {
+        let found: Vec<Value> = match self.list_at(entry, each) {
             Value::Array(all) => all.into_iter().take(most).collect(),
             // An object is read as its names and values: the rates of currencies, for example.
             Value::Object(all) => all
@@ -379,6 +398,29 @@ pub fn fill(name: &str, template: &Value, answer: &Value) -> Result<Option<Value
         Ok(data) => Ok(Some(data)),
         Err(_) if filler.empty => Ok(None),
         Err(wrong) => Err(wrong),
+    }
+}
+
+/// The first list a view reads that the answer does not have, in words for whoever wrote the view: nothing is
+/// shown then, as when a list is empty, but it will never show anything.
+pub fn no_list(template: &Value, answer: &Value) -> Option<String> {
+    match template {
+        Value::Object(map) => match map.get("each").and_then(Value::as_str) {
+            Some(each) => {
+                let pointer = each.strip_prefix('^').unwrap_or(each);
+                if answer.is_array() || answer.pointer(pointer).is_some() {
+                    return None;
+                }
+                let names = answer.as_object()?.keys().take(20);
+                Some(format!(
+                    "\"each\": \"{each}\" names no list of the answer, which has: {}",
+                    names.cloned().collect::<Vec<_>>().join(", ")
+                ))
+            }
+            None => map.values().find_map(|v| no_list(v, answer)),
+        },
+        Value::Array(all) => all.iter().find_map(|v| no_list(v, answer)),
+        _ => None,
     }
 }
 
@@ -599,9 +641,35 @@ mod tests {
     }
 
     #[test]
+    fn the_answer_may_be_the_list_itself() {
+        for each in ["", "/", "/todos"] {
+            let rows =
+                json!({ "columns": [{ "label": "Task" }], "rows": { "each": each, "give": ["{{/title}}"] } });
+            let data = fill(
+                "table",
+                &rows,
+                &json!([{ "title": "Flour" }, { "title": "Salt" }]),
+            );
+            assert_eq!(
+                data.unwrap().unwrap()["rows"],
+                json!([["Flour"], ["Salt"]]),
+                "{each}"
+            );
+        }
+    }
+
+    #[test]
     fn nothing_to_show_is_not_a_mistake_and_a_missing_value_is() {
         let each = json!({ "items": { "each": "/orders", "give": { "label": "{{/number}}", "value": "{{/total}}" } } });
         assert_eq!(fill("stats", &each, &json!({ "orders": [] })), Ok(None));
+        assert_eq!(no_list(&each, &json!({ "orders": [] })), None);
+        let other = json!({ "data": [{ "number": 1 }], "total": 1 });
+        assert_eq!(fill("stats", &each, &other), Ok(None));
+        let why = no_list(&each, &other).unwrap();
+        assert!(
+            why.contains("/orders") && why.ends_with("which has: data, total"),
+            "{why}"
+        );
         let wrong = json!({ "items": [{ "label": "Total", "value": "{{/totals}}" }] });
         assert_eq!(
             fill("stats", &wrong, &orders()).unwrap_err(),

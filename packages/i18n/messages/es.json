@@ -146,8 +146,8 @@
   },
   "header": {
     "shortcuts": "Accesos directos en la parte superior",
-    "show": "Mostrar “{name}” en la barra superior",
-    "hide": "Eliminar “{name}” de la barra superior",
+    "show": "Mostrar «{name}» en la barra superior",
+    "hide": "Eliminar «{name}» de la barra superior",
     "themeNow": "Tema: {theme}",
     "workspace": "Abrir el espacio de trabajo {name}"
   },
@@ -272,13 +272,13 @@
     "password": "Contraseña",
     "submit": "Iniciar sesión",
     "secondFactorTitle": "Inicio de sesión en dos pasos",
-    "codeHelp": "Introduce el código de 6 dígitos de tu aplicación de autenticación.",
+    "codeHelp": "Introduce el código de 6 dígitos de tu app de autenticación.",
     "recoveryHelp": "Introduce uno de los códigos de recuperación que guardaste.",
     "codeLabel": "Código",
     "recoveryLabel": "Código de recuperación",
     "verify": "Verificar",
     "useRecovery": "Usar un código de recuperación",
-    "useCode": "Usar un código de la aplicación",
+    "useCode": "Usar un código de la app",
     "back": "Volver",
     "wrongCode": "Este código no es correcto. Comprueba la hora de tu teléfono e inténtalo de nuevo.",
     "wrongRecovery": "Este código de recuperación no es correcto o ya se usó.",
@@ -491,8 +491,8 @@
         "claude": {
           "name": "Plan de Claude (Pro, Max)",
           "badge": "No disponible",
-          "info": "Anthropic no permite que otras aplicaciones usen los planes de Claude.",
-          "what": "Los términos de Anthropic reservan los planes Claude Pro y Max a sus propias aplicaciones. Para usar Claude aquí, añade Anthropic como proveedor con una clave de API de la Claude Console.",
+          "info": "Anthropic no permite que otras apps usen los planes de Claude.",
+          "what": "Los términos de Anthropic reservan los planes Claude Pro y Max a sus propias apps. Para usar Claude aquí, añade Anthropic como proveedor con una clave de API de la Claude Console.",
           "getKey": "Obtener una clave de API"
         },
         "card": {
@@ -502,7 +502,7 @@
           "signInAgainWhy": "OpenAI ya no acepta este inicio de sesión, o no se autorizó el plan. Vuelve a iniciar sesión para seguir usando tu plan.",
           "disconnect": "Desconectar",
           "confirmDisconnect": "Haz clic otra vez para desconectar",
-          "using": "Usa el plan de ChatGPT: las respuestas cuentan en los límites de tu plan."
+          "using": "Usando el plan de ChatGPT: las respuestas cuentan para los límites de tu plan."
         },
         "welcome": {
           "title": "Estás usando tu plan de ChatGPT",
@@ -589,9 +589,9 @@
       "find": {
         "words": "Buscar una acción",
         "example": "p. ej. correo electrónico, eliminar, calendario",
-        "subject": "Asunto",
+        "subject": "Tema",
         "risk": "Riesgo",
-        "now": "Qué sucede ahora",
+        "now": "Qué ocurre ahora",
         "any": "Todos",
         "allow": "Se ejecuta solo",
         "ask": "Te pregunta primero",
@@ -643,7 +643,7 @@
           "help": "Hace ruidos y ambientes: lluvia, una puerta, una multitud."
         },
         "speech": {
-          "name": "Lectura en voz alta",
+          "name": "Voz",
           "help": "Lee un texto en voz alta en un archivo de audio. La voz que te responde se elige en Voz."
         },
         "automatic": "No se eligieron modelos: se usa {model} ({provider}), del primer servicio conectado que pueda hacerlo.",
@@ -670,7 +670,7 @@
         "model": "Modelo ligero",
         "remove": "Quitar el modelo ligero",
         "add": "Añadir un modelo ligero",
-        "help": "Un modelo más barato y rápido para preguntas cortas y sencillas. En cuanto la petición requiere una acción, toman el relevo los modelos de arriba. Lo verás cada vez."
+        "help": "Un modelo más barato y rápido para preguntas cortas y sencillas. En cuanto la solicitud requiere una acción, toman el relevo los modelos de arriba. Lo verás cada vez."
       },
       "addModel": "Añadir un modelo",
       "addFallback": "Añadir un respaldo",
@@ -972,7 +972,7 @@
         "missing": "El sandbox no tiene imagen de compilación (BRAGNAN_SANDBOX_BUILD_IMAGE en el servidor).",
         "downloading": "Descargando la imagen de compilación (unos {$buildImageGb} GB)…",
         "ready": "La imagen de compilación está en el servidor.",
-        "failed": "No se pudo descargar la imagen de compilación: {error}. Desactive y vuelva a activar la opción para reintentarlo."
+        "failed": "No se pudo descargar la imagen de compilación: {error}. Desactiva y vuelve a activar la opción para reintentarlo."
       },
       "workshop": {
         "label": "Taller",
@@ -984,12 +984,12 @@
       },
       "sites": {
         "title": "Sitios a los que llegan los programas",
-        "help": "Los programas que escribe el asistente, los servidores MCP y su navegador pasan por un filtro de este servidor. Solo llegan a los sitios permitidos aquí y por el taller.",
-        "ceiling": "El taller permite: {sites}. Ese límite se establece donde está instalado Bragnan; la lista aquí solo puede reducirlo.",
+        "help": "Los programas que escribe el asistente, los servidores MCP y su navegador pasan por un filtro de este servidor. Solo llegan a los sitios permitidos aquí y por el sandbox.",
+        "ceiling": "El sandbox permite: {sites}. Ese límite se establece donde está instalado Bragnan; la lista aquí solo puede reducirlo.",
         "all": "Todo lo que permite el entorno aislado",
         "allHelp": "Sin lista propia: el límite es el establecido para el taller donde está instalado Bragnan.",
         "every": "Todos los sitios",
-        "everyHelp": "Cualquier sitio público: el taller no establece límites en este servidor. Tu propia red permanece cerrada, excepto los servicios abiertos a ella donde está instalado Bragnan.",
+        "everyHelp": "Cualquier sitio público: el sandbox no establece límites en este servidor. Tu propia red permanece cerrada, excepto los servicios abiertos a ella donde está instalado Bragnan.",
         "only": "Solo estos sitios",
         "onlyHelp": "Los sitios que escribes a continuación y ningún otro. Un programa que necesite otro, por ejemplo para instalar un paquete, será rechazado.",
         "label": "Sitios",
@@ -1010,7 +1010,7 @@
         "names": {
           "search": "Búsqueda web",
           "voice": "Voz en este servidor",
-          "chat_app": "Una aplicación de chat",
+          "chat_app": "Una app de chat",
           "kit": "Un kit de ciencia"
         },
         "setUpFirst": "Su pantalla en Administración lo configura. Luego di que está ahí: se les informa a quienes lo pidieron.",
@@ -1373,7 +1373,7 @@
       },
       "composer": {
         "title": "Tu turno",
-        "body": "Pide aquí lo que quieras. Si buscas algo en la aplicación, pregunta también: Bragnan te enseña el camino así."
+        "body": "Pide aquí lo que quieras. Si buscas algo en la app, pregunta también: Bragnan te enseña el camino así."
       }
     }
   },
@@ -1513,7 +1513,7 @@
       "not_on_platform": "Aquí Bragnan no funciona sobre Coolify, Dokploy ni OpenShip.",
       "unknown_release": "Esta versión no está entre las actualizaciones disponibles.",
       "no_channel": "Las notificaciones aún no pueden llegarte: activa primero este navegador u otro canal.",
-      "model_in_use": "La búsqueda en la memoria usa este modelo. Elige antes otro.",
+      "model_in_use": "La búsqueda en los memoria usa este modelo. Elige antes otro.",
       "model_installing": "Este modelo se está instalando. Espera a que termine o cancélalo antes.",
       "not_installed": "Este modelo no está instalado en este servidor.",
       "not_offered": "Esta versión no está en la lista firmada de versiones.",
@@ -1524,8 +1524,8 @@
       "not_calendar": "No se encontró ningún calendario en esta dirección.",
       "not_found": "No se encontró nada en esta dirección.",
       "admin_only": "Solo un administrador puede hacerlo.",
-      "unsupported_folder": "Esta unidad no puede hacer eso con una carpeta.",
-      "unsupported_root": "La carpeta principal de una unidad no se puede cambiar.",
+      "unsupported_folder": "Este almacenamiento en línea no puede hacer eso con una carpeta.",
+      "unsupported_root": "La carpeta principal de un almacenamiento en línea no se puede cambiar.",
       "unsupported_google_document": "Este tipo de documento de Google no se puede descargar. Ábrelo en Google Drive.",
       "unsupported_download": "Este elemento no se puede descargar.",
       "not_a_member": "No eres miembro de este espacio, o solo lector.",
@@ -1537,21 +1537,21 @@
       "main_exists": "Ya tienes una dirección principal.",
       "main_first": "Elige primero tu dirección principal.",
       "not_yours": "Solo puedes enviar desde tus propias direcciones.",
-      "members_cannot_install": "Aquí solo los administradores instalan apps nuevas. Usa Solicitar.",
-      "member_app_limit": "Los miembros ya añadieron todas las apps permitidas. Usa Solicitar.",
+      "members_cannot_install": "Aquí solo los administradores instalan apps nuevas. Usa Solicitar en su lugar.",
+      "member_app_limit": "Los miembros ya añadieron todas las apps permitidas. Usa Solicitar en su lugar.",
       "incompatible": "Esta versión de Bragnan no puede ejecutar esta app.",
       "already_requested": "Ya solicitaste esta app.",
       "up_to_date": "Esta app ya está al día.",
       "not_publishable": "Este borrador aún no se puede publicar: necesita un README, al menos una categoría y las versiones de Bragnan compatibles.",
-      "review_needed": "Primero revisa la seguridad de esta aplicación.",
+      "review_needed": "Primero revisa la seguridad de esta app.",
       "review_running": "La revisión de seguridad no ha terminado.",
       "review_failed": "No se pudo completar la revisión de seguridad. Vuelve a iniciarla.",
-      "review_critical": "La revisión de seguridad encontró un problema crítico: arréglalo, compila la aplicación y revísala de nuevo.",
+      "review_critical": "La revisión de seguridad encontró un problema crítico: arréglalo, compila la app y revísala de nuevo.",
       "holds_secrets": "Algunas líneas parecen secretos: elimínalas primero.",
       "catalog_unreachable": "No se puede acceder al catálogo. Inténtalo de nuevo en un momento.",
       "catalog_too_large": "El catálogo envió más de lo que esta instancia acepta.",
       "catalog_invalid_response": "El catálogo envió una respuesta que esta instancia no entiende.",
-      "catalog_not_found": "El catálogo no tiene esta aplicación, skill o versión.",
+      "catalog_not_found": "El catálogo no tiene esta app, skill o versión.",
       "catalog_bad_signature": "La firma del catálogo no es válida: no se instaló nada.",
       "catalog_mismatch": "El paquete recibido no coincide con lo que anunció el catálogo: no se instaló nada.",
       "catalog_refused": "El catálogo lo rechazó.",
@@ -1576,12 +1576,12 @@
       "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento.",
       "not_connected": "GitHub no está conectado. Conéctalo en Mi Bragnan, GitHub.",
       "diverged": "La rama cambió en GitHub desde el último envío.",
-      "publishing_off": "El envío de aplicaciones y skills al catálogo está desactivado en esta instancia.",
-      "publishing_admins_only": "Solo los administradores envían aplicaciones y skills al catálogo aquí.",
-      "person_daily_limit": "Enviaste {$personPerDay} aplicaciones o skills al catálogo en las últimas 24 horas, el máximo por día. Inténtalo de nuevo más tarde.",
-      "person_pending_limit": "{$personPending} de tus aplicaciones o skills ya están esperando revisión. Envía la siguiente una vez que sean revisadas.",
-      "instance_daily_limit": "Esta instancia envió {$instancePerDay} aplicaciones o skills al catálogo en las últimas 24 horas, el máximo por día. Inténtalo de nuevo más tarde.",
-      "instance_pending_limit": "{$instancePending} aplicaciones o skills de esta instancia ya están esperando revisión. Inténtalo de nuevo una vez que algunas sean revisadas.",
+      "publishing_off": "El envío de apps y skills al catálogo está desactivado en esta instancia.",
+      "publishing_admins_only": "Solo los administradores envían apps y skills al catálogo aquí.",
+      "person_daily_limit": "Enviaste {$personPerDay} apps o skills al catálogo en las últimas 24 horas, el máximo por día. Inténtalo de nuevo más tarde.",
+      "person_pending_limit": "{$personPending} de tus apps o skills ya están esperando revisión. Envía la siguiente una vez que sean revisadas.",
+      "instance_daily_limit": "Esta instancia envió {$instancePerDay} apps o skills al catálogo en las últimas 24 horas, el máximo por día. Inténtalo de nuevo más tarde.",
+      "instance_pending_limit": "{$instancePending} apps o skills de esta instancia ya están esperando revisión. Inténtalo de nuevo una vez que algunas sean revisadas.",
       "by_host": "El servicio que aloja este Bragnan se ocupa de este ajuste.",
       "disk_low": "No hay suficiente espacio libre en el disco de este servidor.",
       "memory_low": "Este servidor no tiene suficiente memoria para ello.",
@@ -1591,7 +1591,7 @@
       "skill_not_publishable": "Esta skill no se puede publicar tal como está: revisa su título, su versión y su licencia.",
       "skill_incompatible": "Esta versión de Bragnan no puede usar esta skill.",
       "skill_blocked": "Tus administradores bloquearon esta skill.",
-      "not_an_app": "Este paquete es una skill, no una aplicación. Las skills se instalan desde la pantalla de Skills.",
+      "not_an_app": "Este paquete es una skill, no una app. Las skills se instalan desde la pantalla de Skills.",
       "invalid_license": "Elige una licencia de la lista.",
       "invalid_currency": "Elige una moneda de la lista.",
       "above_you": "Esta persona puede hacer más que tú: no puedes cambiar su cuenta.",
@@ -1615,7 +1615,7 @@
       "api_gone": "Una API que usa esta respuesta ya no está conectada. Vuelve a conectarla primero.",
       "personal_data": "Esta app contiene algo personal: haz que la corrijan o indica que la envías tal cual.",
       "no_room": "Este servidor no tiene espacio para este archivo. Libera algo de espacio e inténtalo de nuevo.",
-      "remembers_nothing": "“No recordar nada por ahora” está activado en Memoria. Desactívalo para importar.",
+      "remembers_nothing": "«No recordar nada por ahora» está activado en Memoria. Desactívalo para importar.",
       "upload_again": "El archivo comprimido de esta importación ya no está aquí. Vuelve a subirlo.",
       "import_not_waiting": "Esta importación ya no espera tu respuesta.",
       "archive_needed": "Esta importación aún necesita su archivo comprimido.",
@@ -1639,7 +1639,7 @@
   },
   "run": {
     "you": "Tú",
-    "stopped": "Detenido a petición tuya.",
+    "stopped": "Detenido a tu solicitud.",
     "failed": "Bragnan no pudo responder.",
     "openModels": "Abrir ajustes de modelos",
     "thinking": "Pensando…",
@@ -1691,7 +1691,7 @@
         "sensitive": "Primero te pregunta. También puedes permitirlo por un tiempo o de forma permanente.",
         "critical": "Te pregunta cada vez: no se puede permitir para siempre."
       },
-      "titleSeveral": "¿Permites: {action}? (×{count})",
+      "titleSeveral": "¿Permitir: {action}? (×{count})",
       "what": "Lo que quiere hacer",
       "named": "{name}:",
       "fields": {
@@ -1732,7 +1732,7 @@
       }
     },
     "fallback": "{from} no respondió; se cambió a {to} ({provider}).",
-    "light": "Petición sencilla: respondió el modelo ligero {model}.",
+    "light": "Solicitud sencilla: respondió el modelo ligero {model}.",
     "escalated": "{model} tomó el relevo para actuar.",
     "budgetAlert": "Aviso de gasto: {scope}, límite {period} casi alcanzado.",
     "budgetExceeded": "Límite de gasto alcanzado: {scope}, {period}.",
@@ -1762,15 +1762,15 @@
     },
     "attached": "Archivos adjuntos",
     "filed": {
-      "moved": "Esto trata sobre otra cosa, así que Bragnan lo archivó en tu tema “{title}”.",
-      "openedNew": "Esto trata sobre otra cosa, así que Bragnan abrió un tema para ello: “{title}”.",
-      "joined": "Archivado en tu tema “{title}”.",
-      "exists": "Ya tienes un tema sobre esto, “{title}”: tu solicitud está allí.",
-      "looksLike": "Esto se parece a otro de tus temas: “{title}”.",
+      "moved": "Esto trata sobre otra cosa, así que Bragnan lo archivó en tu tema «{title}».",
+      "openedNew": "Esto trata sobre otra cosa, así que Bragnan abrió un tema para ello: «{title}».",
+      "joined": "Archivado en tu tema «{title}».",
+      "exists": "Ya tienes un tema sobre esto, «{title}»: tu solicitud está allí.",
+      "looksLike": "Esto se parece a otro de tus temas: «{title}».",
       "looksNew": "Esto parece un asunto nuevo.",
-      "putBack": "Volver a ponerlo en “{title}”",
+      "putBack": "Volver a ponerlo en «{title}»",
       "keepApart": "Crear un nuevo tema para esta solicitud",
-      "moveThere": "Mover a “{title}”",
+      "moveThere": "Mover a «{title}»",
       "makeNew": "Crear un nuevo tema para esta solicitud",
       "stay": "Dejar aquí",
       "learned": "Ya habías puesto allí una solicitud similar."
@@ -1797,8 +1797,8 @@
       "automation": "Abrir la automatización",
       "person": "Abrir la ficha",
       "file": "Abrir el archivo",
-      "app": "Abrir la aplicación",
-      "api": "Abre las APIs",
+      "app": "Abrir la app",
+      "api": "Abrir las APIs",
       "workshop": "Abrir el taller"
     },
     "created": {
@@ -1829,9 +1829,9 @@
     "chooseModel": "Elegir otro modelo",
     "useSettings": "Usar mis ajustes",
     "settingsBack": "Tus ajustes vuelven a elegir el modelo.",
-    "request": "Tu petición",
+    "request": "Tu solicitud",
     "stage": {
-      "label": "Pasos de tu petición",
+      "label": "Pasos de tu solicitud",
       "understand": "Comprensión",
       "understandAbout": "Tu mensaje y lo que recuerdo",
       "answer": "Respuesta",
@@ -1861,16 +1861,16 @@
       "concluding": "Estoy escribiendo lo que encontré."
     },
     "details": {
-      "title": "Esta petición"
+      "title": "Esta solicitud"
     },
     "success": "Hecho.",
     "retrying": "{model} no responde. Nuevo intento en {seconds, plural, one {# segundo} other {# segundos}} ({attempt} de {attempts}).",
     "retryingNow": "{model} no respondió. Reintentando ({attempt} de {attempts})…",
     "stuck": "Daba vueltas en círculos: empezó de nuevo con {model}",
     "stoppedAt": {
-      "max_steps": "Me detuve en el límite de pasos de una petición.",
-      "max_tool_calls": "Me detuve en el límite de acciones de una petición.",
-      "budget_exceeded": "Me detuve en el límite de tokens de una petición.",
+      "max_steps": "Me detuve en el límite de pasos de una solicitud.",
+      "max_tool_calls": "Me detuve en el límite de acciones de una solicitud.",
+      "budget_exceeded": "Me detuve en el límite de tokens de una solicitud.",
       "loop_detected": "Daba vueltas en círculos, así que me detuve.",
       "no_progress": "Fallaron varias acciones seguidas, así que me detuve.",
       "time_limit": "Me detuve en el momento en que se dio esta solicitud.",
@@ -1964,11 +1964,11 @@
     "topics": "{count, plural, one {# solicitud} other {# solicitudes}}",
     "count": "{count, plural, one {# pregunta} other {# preguntas}}",
     "open": "Abrir esta solicitud",
-    "openLabel": "Abrir “{title}”: {state}",
+    "openLabel": "Abrir «{title}»: {state}",
     "new": "Nueva solicitud",
     "fold": "Plegar las solicitudes",
     "unfold": "Mostrar las solicitudes",
-    "putAway": "Guardar “{title}”",
+    "putAway": "Guardar «{title}»",
     "putAwayAbout": "Guárdala. Permanece en tus solicitudes recientes y en Actividad.",
     "step": "Paso {at} de {count}: {title}",
     "above": "{count, plural, one {# más arriba} other {# más arriba}}",
@@ -1982,20 +1982,20 @@
       "queued": "Esperando su turno",
       "running": "En proceso",
       "waiting": "Esperándote",
-      "paused": "Pausado",
-      "blocked": "Bloqueado: no pudo finalizar",
-      "stopped": "Detenido por ti",
-      "unread": "Finalizado: nueva respuesta",
-      "done": "Finalizado"
+      "paused": "En pausa",
+      "blocked": "Bloqueada: no pudo terminar",
+      "stopped": "Detenida por ti",
+      "unread": "Finalizada: nueva respuesta",
+      "done": "Finalizada"
     },
     "news": {
       "unread": "Nueva respuesta: {title}.",
-      "waiting": "“{title}” te está esperando.",
-      "blocked": "“{title}” no pudo finalizar."
+      "waiting": "«{title}» te está esperando.",
+      "blocked": "«{title}» no pudo finalizar."
     },
     "held": {
-      "label": "Continúa “{title}”",
-      "about": "Tu próximo mensaje continúa con este tema, diga lo que diga.",
+      "label": "Continúa «{title}»",
+      "about": "Tu próximo mensaje continúa con este tema, a menos que trate claramente de otra cosa.",
       "leave": "Deja que Bragnan elija el tema de tu próximo mensaje"
     },
     "keep": {
@@ -2155,8 +2155,8 @@
       "broken": "Este archivo no se puede mostrar en 3D.",
       "tooLarge": "Este archivo es demasiado grande para mostrarse aquí. Descárgalo para abrirlo en un programa 3D.",
       "noWebGL": "Este navegador no puede dibujar esta escena en 3D. Activa tu aceleración gráfica o abre Bragnan en otro navegador.",
-      "onAnother": "Este modelo es demasiado detallado para la vista del teléfono. Ábrelo con otra aplicación o en Bragnan en un ordenador.",
-      "open": "Abrir con otra aplicación",
+      "onAnother": "Este modelo es demasiado detallado para la vista del teléfono. Ábrelo con otra app, o en Bragnan en un ordenador.",
+      "open": "Abrir con otra app",
       "turn": "Desliza un dedo para girarlo."
     },
     "live": {
@@ -2181,8 +2181,8 @@
       "permissions": "Abrir Permisos",
       "waysOut": "Abrir Vías de salida",
       "fix": "Pedir a Bragnan que lo corrija",
-      "fixSay": "No se pudo leer “{title}” de {api}. Corrígelo.",
-      "fixSaySend": "El botón “{title}” no pudo enviar a {api}. Corrígelo.",
+      "fixSay": "No se pudo leer «{title}» de {api}. Corrígelo.",
+      "fixSaySend": "El botón «{title}» no pudo enviar a {api}. Corrígelo.",
       "unfinished": "Espera a que termine la respuesta.",
       "sendTitle": "¿Enviar a {api}?",
       "sendFields": "Lo que has rellenado se envía: {fields}.",
@@ -2190,7 +2190,7 @@
       "sendOnce": "No se te volverá a preguntar por este botón.",
       "sendEach": "Esto elimina algo: se te pregunta cada vez.",
       "sentTo": "Enviado a {api}.",
-      "said": "{api} respondió: “{said}”",
+      "said": "{api} respondió: «{said}»",
       "changed": "Lo que se muestra acaba de cambiar. Revísalo y pulsa de nuevo.",
       "again": "Rellenar de nuevo",
       "problems": {
@@ -2388,7 +2388,7 @@
       "passagesButton": "Ver fragmentos",
       "download": "Descargar el original",
       "statusesInfo": {
-        "pending": "Bragnan aún está leyendo este documento. Sus pasajes aparecerán al terminar.",
+        "pending": "Bragnan aún está leyendo este documento. Sus fragmentos aparecerán al terminar.",
         "indexed": "Bragnan lo ha leído: puede encontrarlo y citarlo.",
         "failed": "Bragnan no encontró texto legible en este documento."
       },
@@ -2563,27 +2563,27 @@
     },
     "notifications": {
       "label": "Los mensajes que nunca abro",
-      "help": "Eliminas mensajes del mismo tipo sin abrirlos: Bragnan propone dejar de enviarlos a tus dispositivos, por correo electrónico y en tus chats. Se quedan en la aplicación, y nada cambia hasta que digas que sí."
+      "help": "Eliminas mensajes del mismo tipo sin abrirlos: Bragnan propone dejar de enviarlos a tus dispositivos, por correo electrónico y en tus chats. Se quedan en la app, y nada cambia hasta que digas que sí."
     },
     "proposals": {
       "title": "Bragnan puede ahorrarte esto",
-      "approval": "{count, plural, one {Has aprobado “{name}” en {count} solicitud últimamente, y nunca la has rechazado. ¿Permitirla sin que te pregunten?} other {Has aprobado “{name}” en {count} solicitudes últimamente, y nunca la has rechazado. ¿Permitirla sin que te pregunten?}}",
+      "approval": "{count, plural, one {Has aprobado «{name}» en {count} solicitud últimamente, y nunca la has rechazado. ¿Permitirla sin que te pregunten?} other {Has aprobado «{name}» en {count} solicitudes últimamente, y nunca la has rechazado. ¿Permitirla sin que te pregunten?}}",
       "allow": "Permitirlo de ahora en adelante",
       "ask": "Seguir preguntándome",
       "allowed": "Bragnan ya no lo preguntará más. Para deshacerlo: {place}.",
-      "notification": "{count, plural, one {Has eliminado {count} mensaje “{name}” sin abrirlo. ¿Dejar de enviarlos fuera de la aplicación?} other {Has eliminado {count} mensajes “{name}” seguidos sin abrirlos. ¿Dejar de enviarlos fuera de la aplicación?}}",
+      "notification": "{count, plural, one {Has eliminado {count} mensaje «{name}» sin abrirlo. ¿Dejar de enviarlos fuera de la app?} other {Has eliminado {count} mensajes «{name}» seguidos sin abrirlos. ¿Dejar de enviarlos fuera de la app?}}",
       "stop": "Dejar de enviarlos",
       "send": "Seguir enviándolos",
-      "stopped": "Estos mensajes ahora se quedan en la aplicación. Para deshacerlo: {place}."
+      "stopped": "Estos mensajes ahora se quedan en la app. Para deshacerlo: {place}."
     },
     "learned": {
       "title": "Lo que Bragnan aprendió",
       "none": "Nada aún. Cuando corrijas algo de lo listado arriba, lo verás aquí.",
-      "goes": "Va en “{title}”",
-      "not": "no en “{title}”",
+      "goes": "Va en «{title}»",
+      "not": "no en «{title}»",
       "notNew": "no en un tema aparte",
       "top": "Va al nivel superior de Archivos",
-      "list": "Lista: “{title}”",
+      "list": "Lista: «{title}»",
       "noList": "Sin lista",
       "labels": "Etiquetas: {names}",
       "noLabels": "Sin etiquetas",
@@ -2728,14 +2728,14 @@
       "newList": "Nueva lista…",
       "newLabel": "Nueva etiqueta…",
       "noLabels": "Ninguna",
-      "addNamed": "Añadir “{name}”",
+      "addNamed": "Añadir «{name}»",
       "percent": "Progreso en porcentaje",
-      "agentHelp": "Marca la tarea como “Para Bragnan”, para que la encuentre cuando le preguntes qué le queda. Nada comienza por sí solo: pregúntale cuando quieras que se haga.",
+      "agentHelp": "Marca la tarea como «Para Bragnan», para que la encuentre cuando le preguntes qué le queda. Nada comienza por sí solo: pregúntale cuando quieras que se haga.",
       "agentAsk": "Pedírselo ahora",
       "agentAskHelp": "Prepara la solicitud en el chat. La lees y la envías.",
-      "agentRequest": "Trabaja en mi tarea “{title}”.",
-      "deleteAsk": "¿Eliminar “{title}”? No se puede recuperar.",
-      "deleteWithSubtasks": "{count, plural, one {¿Eliminar “{title}” y su subtarea? No se pueden recuperar.} other {¿Eliminar “{title}” y sus # subtareas? No se pueden recuperar.}}"
+      "agentRequest": "Trabaja en mi tarea «{title}».",
+      "deleteAsk": "¿Eliminar «{title}»? No se puede recuperar.",
+      "deleteWithSubtasks": "{count, plural, one {¿Eliminar «{title}» y su subtarea? No se pueden recuperar.} other {¿Eliminar «{title}» y sus # subtareas? No se pueden recuperar.}}"
     },
     "linkKinds": {
       "run": "conversación",
@@ -2771,7 +2771,7 @@
         "progress": "progreso",
         "list_id": "lista",
         "parent_id": "tarea principal",
-        "assignee_user_id": "asignación",
+        "assignee_user_id": "persona asignada",
         "assignee_agent": "Bragnan",
         "label_ids": "etiquetas",
         "accepted": "aceptada",
@@ -2867,17 +2867,17 @@
         "setting_settled": "Tu solicitud de configuración"
       },
       "apps": {
-        "request": "Aplicación o skill solicitada",
-        "request_settled": "Tu solicitud de una aplicación o una skill",
+        "request": "App o skill solicitada",
+        "request_settled": "Tu solicitud de una app o una skill",
         "publication_settled": "Decisión del catálogo",
-        "new_version": "Nueva versión de una aplicación o una skill"
+        "new_version": "Nueva versión de una app o una skill"
       },
       "app": {
-        "notification": "Mensaje de una aplicación"
+        "notification": "Mensaje de una app"
       },
       "registry": {
-        "submission": "Aplicación para revisar",
-        "decision": "Decisión sobre tu aplicación"
+        "submission": "App para revisar",
+        "decision": "Decisión sobre tu app"
       },
       "skill": {
         "learned": "Skill aprendida"
@@ -2911,7 +2911,7 @@
         "tasks": "Tareas",
         "people": "Personas",
         "files": "Archivos",
-        "apps": "Aplicaciones",
+        "apps": "Apps",
         "github": "GitHub",
         "system": "Administración",
         "general": "Otros"
@@ -3007,7 +3007,7 @@
     },
     "follow": {
       "title": "Una bandeja de entrada que se mantiene al día",
-      "intro": "Una notificación ya no tiene nada que decir una vez que la has respondido, o abierto su contenido, en la aplicación, en la terminal o mediante tu asistente. Lo que aún espera tu decisión permanece sin leer hasta que decidas.",
+      "intro": "Una notificación ya no tiene nada que decir una vez que la has respondido, o abierto su contenido, en la app, en la terminal o mediante tu asistente. Lo que aún espera tu decisión permanece sin leer hasta que decidas.",
       "enable": "Marcarlas como leídas automáticamente"
     },
     "try": {
@@ -3071,10 +3071,10 @@
       "manual": "A mano"
     },
     "actions": {
-      "agent_run": "Pedir a Bragnan",
+      "agent_run": "Pedirle a Bragnan",
       "create_task": "Crear una tarea",
       "notify": "Avisarme",
-      "script": "Ejecuta un programa"
+      "script": "Ejecutar un programa"
     },
     "modes": {
       "simple": "Sencillo",
@@ -3133,7 +3133,7 @@
     "fields": {
       "name": "Nombre",
       "goal": "Objetivo",
-      "goalHelp": "Para qué existe; se da a Bragnan en cada ejecución.",
+      "goalHelp": "Para qué existe; se le da a Bragnan en cada ejecución.",
       "when": "Cuándo",
       "what": "Qué hace",
       "scheduleMode": "Editor de horario",
@@ -3152,7 +3152,7 @@
       "timezone": "Zona horaria",
       "event": "Evento",
       "eventPriority": "Solo para la prioridad",
-      "prompt": "Petición a Bragnan",
+      "prompt": "Solicitud a Bragnan",
       "promptHelp": "Se ejecuta como un mensaje tuyo, con tus permisos; las acciones delicadas siguen pidiendo confirmación.",
       "title": "Título",
       "titleHelp": "'{date}' se convierte en la fecha de la ejecución.",
@@ -3176,7 +3176,7 @@
       "taskTitle": "Primera tarea: «{title}»"
     },
     "webhook": {
-      "intro": "Un sistema externo inicia esta automatización con una petición HTTP firmada. Crea el secreto después de guardar.",
+      "intro": "Un sistema externo inicia esta automatización con una solicitud HTTP firmada. Crea el secreto después de guardar.",
       "title": "Secreto del webhook",
       "noSecret": "Aún no hay secreto: los envíos se rechazan.",
       "hasSecret": "Hay un secreto definido. No se volverá a mostrar.",
@@ -3282,7 +3282,7 @@
     "on": "Activa",
     "schedule": {
       "change": "Cambiar",
-      "title": "Cuándo se ejecuta “{name}”",
+      "title": "Cuándo se ejecuta «{name}»",
       "minutes": "Cada pocos minutos",
       "calendar": "Según un calendario",
       "everyMinutes": "Cada (minutos)",
@@ -3306,13 +3306,13 @@
       "testedInfo": "Bragnan ejecutó esta versión una vez en el entorno aislado y terminó sin errores. Su salida está abajo.",
       "testFailed": "Prueba fallida",
       "testFailedInfo": "La última prueba de esta versión terminó con un error. Su salida está abajo: pide a Bragnan que la corrija.",
-      "approvedLine": "“{name}”: la versión {version} está aprobada y se ejecuta.",
-      "declinedLine": "“{name}”: ninguna versión espera tu aprobación.",
+      "approvedLine": "«{name}»: la versión {version} está aprobada y se ejecuta.",
+      "declinedLine": "«{name}»: ninguna versión espera tu aprobación.",
       "open": "Abrir",
       "approved": "Aprobado. Se ejecuta a partir de la próxima vez.",
       "declined": "Rechazado. Esta versión nunca se ejecutará.",
-      "reviewTitle": "¿Apruebas el programa de “{name}”?",
-      "newVersionTitle": "“{name}”: ¿apruebas la versión {version}?",
+      "reviewTitle": "¿Apruebas el programa de «{name}»?",
+      "newVersionTitle": "«{name}»: ¿apruebas la versión {version}?",
       "waiting": "Te espera",
       "waitingInfo": "Nada nuevo se ejecuta antes de que apruebes. Mientras tanto, la versión ya aprobada, si la hay, sigue ejecutándose.",
       "approveHint": "Al aprobar, este programa se ejecuta según su horario, accede solo a estos sitios y despierta a Bragnan como se indica arriba. Cada cambio te lo vuelve a preguntar.",
@@ -3428,7 +3428,7 @@
       "hint": "Ctrl o ⌘ + S guarda. Tabulador sangra: presiona Escape primero para avanzar con Tabulador.",
       "hintText": "Ctrl o ⌘ + S guarda.",
       "place": "Línea {line}, columna {column}",
-      "tooLarge": "Los archivos de más de {size} se editan en una computadora y luego se suben nuevamente como una nueva versión.",
+      "tooLarge": "Los archivos de más de {size} se editan en un ordenador y luego se suben nuevamente como una nueva versión.",
       "notUtf8": "Este archivo no está escrito en UTF-8. Editarlo aquí lo dañaría: descárgalo y luego sube la nueva versión.",
       "notEditable": "Este archivo no se puede editar aquí.",
       "failed": "No se pudo abrir el archivo. Vuelve atrás e inténtalo de nuevo."
@@ -3522,8 +3522,8 @@
       "empty": "Todavía no hay enlaces para compartir.",
       "summary": "Creado el {created} · caduca el {expires} · {max, plural, =0 {{downloads} descargas} other {{downloads} de # descargas}}",
       "states": {
-        "active": "Activo",
-        "expired": "Caducado",
+        "active": "Activa",
+        "expired": "Caducada",
         "used": "Límite alcanzado",
         "revoked": "Revocado"
       },
@@ -4200,7 +4200,7 @@
         "failed": "El pago no se completó.",
         "denied": "Rechazaste este pago: no se pagó nada.",
         "expired": "Nadie respondió a tiempo: no se pagó nada.",
-        "cancelled": "La petición se detuvo antes del pago."
+        "cancelled": "La solicitud se detuvo antes del pago."
       },
       "overCardLimit": "rechazado: supera un límite de su tarjeta",
       "cards": {
@@ -4296,7 +4296,7 @@
         "line": "{amount} {currency} en {merchant}",
         "ending": "terminada en {last4}",
         "closesAt": "se cierra a las {time}",
-        "closeRetry": "aún no se pudo cerrar: nuevo intento pronto",
+        "closeRetry": "aún no se pudo cerrar: se intentará de nuevo pronto",
         "close": "Cerrar",
         "closeOne": "Cerrar la tarjeta para {merchant}",
         "state": {
@@ -4410,7 +4410,7 @@
     "title": "Inicio de sesión en dos pasos",
     "on": "Activado",
     "off": "Desactivado",
-    "intro": "Después de tu contraseña, Bragnan también pide un código de una aplicación de autenticación en tu teléfono (como Aegis, 2FAS, Google Authenticator o 1Password).",
+    "intro": "Después de tu contraseña, Bragnan también pide un código de una app de autenticación en tu teléfono (como Aegis, 2FAS, Google Authenticator o 1Password).",
     "since": "Activado desde el {date}.",
     "codesLeft": "{count, plural, one {Queda # código de recuperación.} other {Quedan # códigos de recuperación.}}",
     "newCodes": "Nuevos códigos de recuperación",
@@ -4420,15 +4420,15 @@
     "passwordHelp": "Para comprobar que eres tú.",
     "next": "Continuar",
     "scanTitle": "Añadir Bragnan a tu aplicación de autenticación",
-    "step1": "Escanea el código QR con tu aplicación de autenticación o escribe la clave a mano.",
+    "step1": "Escanea el código QR con tu app de autenticación o escribe la clave a mano.",
     "step2": "Introduce el código de 6 dígitos que muestra para terminar.",
-    "qrAlt": "Código QR para añadir Bragnan a una aplicación de autenticación",
+    "qrAlt": "Código QR para añadir Bragnan a una app de autenticación",
     "manual": "Clave, para escribir a mano",
     "code": "Código de 6 dígitos",
     "confirm": "Activar",
     "recoveryCode": "Código de recuperación",
     "useRecovery": "Usar un código de recuperación",
-    "useCode": "Usar un código de la aplicación",
+    "useCode": "Usar un código de la app",
     "offWarning": "Sin el inicio de sesión en dos pasos, cualquiera con tu contraseña puede entrar.",
     "turnedOff": "El inicio de sesión en dos pasos está desactivado.",
     "codesTitle": "Códigos de recuperación",
@@ -4439,8 +4439,8 @@
     "copied": "Copiado.",
     "copyFailed": "No se pudo copiar. Selecciona los códigos y cópialos a mano.",
     "fileHeader": "Códigos de recuperación de Bragnan. Cada código funciona una vez.",
-    "onInfo": "Para iniciar sesión hacen falta tu contraseña y un código de tu aplicación de autenticación.",
-    "codeNeeds": "Escribe las 6 cifras que muestra tu aplicación de autenticación."
+    "onInfo": "Para iniciar sesión hacen falta tu contraseña y un código de tu app de autenticación.",
+    "codeNeeds": "Escribe las 6 cifras que muestra tu app de autenticación."
   },
   "pairing": {
     "open": "Vincular un dispositivo",
@@ -4450,20 +4450,20 @@
       "mobile": "Teléfono",
       "extension": "Extensión del navegador",
       "cli": "Terminal",
-      "desktop": "Computadora",
+      "desktop": "Ordenador",
       "web": "Navegador"
     },
     "label": "Nombre (opcional)",
     "labelHelp": "Se muestra en tus dispositivos hasta que el dispositivo se ponga nombre.",
     "create": "Crear un código de vinculación",
     "steps": {
-      "mobile": "En la aplicación Bragnan, elige «Escanear el código» y escanea este código QR. Después comprueba que la aplicación muestra la misma clave de instancia.",
+      "mobile": "En la app Bragnan, elige «Escanear el código» y escanea este código QR. Después comprueba que la app muestra la misma clave de instancia.",
       "extension": "En la extensión de Bragnan, escribe esta dirección y el código, y comprueba que muestra la misma clave de instancia.",
-      "cli": "En tu computadora, ejecuta este comando. Verifica la clave de este servidor antes de enviar el código.",
-      "desktop": "Tu navegador pregunta si puede abrir Bragnan: acepta y la aplicación se conecta sola. Si no sucede nada, presiona el botón o escribe este código en la aplicación."
+      "cli": "En tu ordenador, ejecuta este comando. Verifica la clave de este servidor antes de enviar el código.",
+      "desktop": "Tu navegador pregunta si puede abrir Bragnan: acepta y la app se conecta sola. Si no sucede nada, pulsa el botón o escribe este código en la app."
     },
     "qrAlt": "Código QR para vincular un dispositivo con este Bragnan",
-    "install": "¿El programa bragnan no está en esa computadora aún? La guía explica cómo instalarlo en Linux y macOS.",
+    "install": "¿El programa bragnan aún no está en ese ordenador? La guía explica cómo instalarlo en Linux y macOS.",
     "server": "Servidor",
     "code": "Código de un solo uso",
     "copyCode": "Copiar el código",
@@ -4476,19 +4476,19 @@
     "cancel": "Cancelar",
     "close": "Cerrar",
     "devices": "Dispositivos conectados",
-    "openApp": "Abrir la aplicación Bragnan",
+    "openApp": "Abrir la app Bragnan",
     "connect": {
-      "title": "Conectar esta computadora",
-      "asks": "La aplicación Bragnan en “{name}” solicita conectarse a tu cuenta.",
-      "asksUnnamed": "La aplicación Bragnan en esta computadora solicita conectarse a tu cuenta.",
+      "title": "Conectar este ordenador",
+      "asks": "La app Bragnan en «{name}» solicita conectarse a tu cuenta.",
+      "asksUnnamed": "La app Bragnan en este ordenador solicita conectarse a tu cuenta.",
       "account": "Cuenta: {email}",
       "gives": "Abrirá tu Bragnan en su propia ventana, con tu sesión iniciada, y mostrará tus notificaciones. Puedes desconectarla en cualquier momento en Mi Bragnan, Dispositivos.",
-      "careful": "Continúa solo si acabas de solicitarlo en la aplicación de esta computadora. Si una página o un mensaje te trajo aquí, cierra esta página.",
-      "connect": "Conectar esta computadora",
-      "done": "Esta computadora está conectada. Puedes cerrar esta página y volver a la aplicación.",
-      "invalid": "Esta dirección no está completa. Abre la aplicación Bragnan en tu computadora, escribe la dirección de tu Bragnan, y se abrirá esta página nuevamente por sí sola."
+      "careful": "Continúa solo si acabas de pedirlo en la app de este ordenador. Si te ha traído aquí una página o un mensaje, cierra esta página.",
+      "connect": "Conectar este ordenador",
+      "done": "Este ordenador está conectado. Puedes cerrar esta página y volver a la app.",
+      "invalid": "Esta dirección no está completa. Abre la app Bragnan en tu ordenador, escribe la dirección de tu Bragnan y volverá a abrir esta página por sí sola."
     },
-    "desktopHelp": "La aplicación Bragnan para Linux, Windows y macOS abre tu Bragnan en su propia ventana, con notificaciones y un acceso directo. Instálala, luego escribe la dirección de tu Bragnan en ella: eso es suficiente. ¿Ya está instalada? Un código la conecta desde aquí."
+    "desktopHelp": "La app Bragnan para Linux, Windows y macOS abre tu Bragnan en su propia ventana, con notificaciones y un atajo de teclado. Instálala y escribe en ella la dirección de tu Bragnan: con eso basta. ¿Ya está instalada? Un código la conecta desde aquí."
   },
   "people": {
     "forMe": "Invitaciones para ti",
@@ -4610,7 +4610,7 @@
     "intro": "Inicia sesión con tu huella, tu cara o el PIN del dispositivo en lugar de la contraseña. Una llave de acceso solo funciona en este sitio y no se puede suplantar.",
     "list": "Tus llaves de acceso",
     "none": "Aún no hay llaves de acceso.",
-    "synced": "sincronizada entre dispositivos",
+    "synced": "sincronizadas entre dispositivos",
     "thisDevice": "en un dispositivo",
     "addedOn": "añadida el {date}",
     "lastUsed": "usada el {date}",
@@ -4635,7 +4635,7 @@
     "accessRead": "Solo lectura",
     "accessFull": "Lectura y cambios",
     "accessReadHelp": "Puede consultar, nunca cambiar.",
-    "accessFullHelp": "Puede crear y cambiar cosas, como tú en la aplicación.",
+    "accessFullHelp": "Puede crear y cambiar cosas, como tú en la app.",
     "expires": "caduca el {date}",
     "lastUsed": "usado el {date}",
     "revoke": "Revocar",
@@ -4781,7 +4781,7 @@
       "code_sandbox": {
         "title": "Sandbox de código",
         "ok": "El código se ejecuta en una sandbox gVisor, sin red.",
-        "container": "El código se ejecuta en contenedores estándar sin gVisor, porque BRAGNAN_SANDBOX_RUNTIME=runc lo indica. Comparten el kernel del host: instale gVisor (install.sh install --sandbox) y quite esa línea.",
+        "container": "El código se ejecuta en contenedores estándar sin gVisor, porque BRAGNAN_SANDBOX_RUNTIME=runc lo indica. Comparten el kernel del host: instala gVisor (install.sh install --sandbox) y quita esa línea.",
         "engine": "El controlador de la sandbox responde, pero su motor de contenedores no. No se puede ejecutar código hasta que responda.",
         "stuck": "El controlador del sandbox responde, pero no se inicia nada en él: el asistente no puede ejecutar código ni abrir ninguna página en su navegador. El registro del servicio sandbox indica por qué.",
         "refused": "El motor de contenedores se niega a iniciar cualquier cosa en el sandbox, por lo que Bragnan lo apagó para aliviar el servidor: el asistente no puede ejecutar código ni abrir páginas en su navegador. La razón habitual es un gVisor demasiado antiguo o dañado. Instala uno reciente (install.sh update lo hace y demuestra que funciona), luego inténtalo de nuevo aquí.",
@@ -4844,11 +4844,11 @@
         "item": "{what}: {tries, plural, one {# intento} other {# intentos}} desde {since}.",
         "kinds": {
           "mail": "Leyendo un buzón de correo",
-          "embed": "Indexando la memoria de alguien",
-          "python_runtime": "Preparando Python para las aplicaciones",
+          "embed": "Indexando un memoria de alguien",
+          "python_runtime": "Preparando Python para las apps",
           "kit": "Instalando un kit de ciencia",
-          "app_updates": "Preguntar al catálogo por nuevas versiones de las aplicaciones y skills en uso",
-          "publications": "Preguntando al catálogo si las aplicaciones y skills enviadas fueron aceptadas",
+          "app_updates": "Preguntar al catálogo por nuevas versiones de las apps y skills en uso",
+          "publications": "Preguntando al catálogo si las apps y skills enviadas fueron aceptadas",
           "other": "Algo más"
         }
       },
@@ -4874,10 +4874,10 @@
         "action": "Configurar búsqueda en memoria"
       },
       "chat_apps": {
-        "title": "Aplicaciones de chat",
+        "title": "Apps de chat",
         "ok": "Las personas pueden hablar con Bragnan desde: {apps}.",
-        "off": "No hay ninguna aplicación de chat configurada, por lo que nadie puede hablar con Bragnan desde Telegram, WhatsApp u otra.",
-        "action": "Configurar una aplicación de chat"
+        "off": "No hay ninguna app de chat configurada, por lo que nadie puede hablar con Bragnan desde Telegram, WhatsApp u otra.",
+        "action": "Configurar una app de chat"
       }
     },
     "engineSays": "Lo que respondió el motor",
@@ -5103,7 +5103,7 @@
       "open": "Abrir",
       "homepage": "Sitio web",
       "blockedTitle": "Bloqueada por tu administrador",
-      "canIntro": "Todo lo demás está cerrado: no accede a tus archivos, tu memoria, la caja fuerte, otras apps ni ningún otro sitio web.",
+      "canIntro": "Todo lo demás está cerrado: no accede a tus archivos, tus memoria, la bóveda, otras apps ni ningún otro sitio web.",
       "tools": "Herramientas que añade"
     },
     "effects": {
@@ -5117,7 +5117,7 @@
       "nothing": "Nada más que sus propias herramientas: sin red, sin almacenamiento, sin secretos.",
       "nothingNew": "No pide nada más de lo que aceptaste.",
       "changes": "Qué cambia",
-      "renamed": "Su editor le dio a esta aplicación un nuevo identificador. Tus datos, tus claves y tus ajustes la siguen.",
+      "renamed": "Su editor le dio a esta app un nuevo identificador. Tus datos, tus claves y tus ajustes la siguen.",
       "always": "Tus reglas de herramientas en Mi Bragnan <arrow></arrow> Permisos siguen aplicándose, y puedes desinstalarla en cualquier momento.",
       "install": "Instalar",
       "update": "Actualizar",
@@ -5268,7 +5268,7 @@
       "title": "App",
       "gone": "Esta app ya no está disponible.",
       "failed": "Esta página no pudo cargarse",
-      "localOnly": "Ves lo que esta instancia tiene de la aplicación. Sus versiones más recientes están en el catálogo: abre esta página de nuevo en un momento.",
+      "localOnly": "Ves lo que esta instancia tiene de la app. Sus versiones más recientes están en el catálogo: abre esta página de nuevo en un momento.",
       "pictureMissing": "Esta imagen no llegó. Abre la página de nuevo en un momento.",
       "tabs": {
         "about": "Acerca de",
@@ -5316,21 +5316,21 @@
       "limitRange": "Introduce un número entero de 0 a {$appsPerPerson}."
     },
     "publishing": {
-      "title": "Quién envía aplicaciones y skills al catálogo",
-      "intro": "Las aplicaciones y skills escritas aquí se pueden enviar al catálogo público, donde las personas revisan cada una antes de que alguien pueda instalarla. Limítalo a aquellos en quienes confíes, para que esta instancia nunca los inunde.",
+      "title": "Quién envía apps y skills al catálogo",
+      "intro": "Las apps y skills escritas aquí se pueden enviar al catálogo público, donde las personas revisan cada una antes de que alguien pueda instalarla. Limítalo a aquellos en quienes confíes, para que esta instancia nunca los inunde.",
       "admins": {
         "label": "Los administradores",
-        "hint": "El valor predeterminado. Los miembros guardan sus aplicaciones y skills para sí mismos."
+        "hint": "El valor predeterminado. Los miembros guardan sus apps y skills para sí mismos."
       },
       "everyone": {
         "label": "Todos en esta instancia",
-        "hint": "Cada miembro puede enviar sus propias aplicaciones y skills."
+        "hint": "Cada miembro puede enviar sus propias apps y skills."
       },
       "nobody": {
         "label": "Nadie",
-        "hint": "Las aplicaciones y skills escritas aquí permanecen en esta instancia."
+        "hint": "Las apps y skills escritas aquí permanecen en esta instancia."
       },
-      "quotas": "En cualquier caso, cada persona envía como máximo {$personPerDay} aplicaciones o skills al día, con {$personPending} esperando revisión, y toda la instancia {$instancePerDay} al día, con {$instancePending} esperando."
+      "quotas": "En cualquier caso, cada persona envía como máximo {$personPerDay} apps o skills al día, con {$personPending} esperando revisión, y toda la instancia {$instancePerDay} al día, con {$instancePending} esperando."
     },
     "connect": {
       "gone": "Esta app ya no está instalada o está desactivada.",
@@ -5338,7 +5338,7 @@
       "missing": "{name} espera una conexión con {apis}.",
       "setUp": "Configurar",
       "askSetUp": "Pedir a Bragnan que la configure por mí",
-      "askSetUpSay": "Configura la app “{name}” ({id}) por mí: busca cuáles de mis conexiones de API necesita y conéctala.",
+      "askSetUpSay": "Configura la app «{name}» ({id}) por mí: busca cuáles de mis conexiones de API necesita y conéctala.",
       "title": "Configurar {name}",
       "intro": "Elige a través de cuál de tus conexiones pasa la app. Tus claves permanecen en tu bóveda: la app nunca las ve.",
       "listLabel": "API que necesita esta app",
@@ -5352,15 +5352,15 @@
       "otherApis": "Tus otras API",
       "add": "Añadir una conexión",
       "otherTitle": "¿Usar otra API?",
-      "otherBody": "Esta app se hizo para {api}. Con “{connection}”, puede que lo que lee no se muestre, y sus botones enviarán allí.",
+      "otherBody": "Esta app se hizo para {api}. Con «{connection}», puede que lo que lee no se muestre, y sus botones enviarán allí.",
       "otherConfirm": "Usarla de todos modos",
       "openApis": "Abrir mis API",
       "turnOn": "Activar",
       "allowChanges": "Permitir cambios",
       "problems": {
-        "off": "“{connection}” está desactivada.",
-        "waiting": "“{connection}” está esperando tu aprobación.",
-        "read_only": "“{connection}” puede leerse, no modificarse: los botones de esta app no pueden enviar nada."
+        "off": "«{connection}» está desactivada.",
+        "waiting": "«{connection}» está esperando tu aprobación.",
+        "read_only": "«{connection}» puede leerse, no modificarse: los botones de esta app no pueden enviar nada."
       }
     }
   },
@@ -5924,7 +5924,7 @@
         "improveBody": "Esto es lo que cambiaría. Hasta que aceptes, Bragnan sigue usando el texto que tienes.",
         "improveAccept": "Usar el nuevo texto",
         "merge": "Bragnan propone fusionar dos skills",
-        "mergeBody": "Esta skill cubriría también “{other}”, y “{other}” se desactivaría. Puedes volver a activarla más tarde.",
+        "mergeBody": "Esta skill cubriría también «{other}», y «{other}» se desactivaría. Puedes volver a activarla más tarde.",
         "mergeAccept": "Fusionarlas",
         "retire": "Bragnan propone desactivar esta skill",
         "retireBody": "No se ha usado durante mucho tiempo. Permanece en tu lista y puedes volver a activarla.",
@@ -6014,7 +6014,7 @@
     "displayName": "Nombre que ven los destinatarios",
     "username": "Nombre de usuario",
     "usernameHint": "Normalmente, la dirección de correo.",
-    "password": "Contraseña o contraseña de aplicación",
+    "password": "Contraseña o contraseña de app",
     "incoming": "Correo entrante (IMAP)",
     "outgoing": "Correo saliente (SMTP)",
     "host": "Servidor",
@@ -6048,7 +6048,7 @@
     },
     "commands": {
       "title": "Órdenes por correo",
-      "help": "Los mensajes que envíes a este buzón desde las direcciones de abajo se convierten en peticiones a tu asistente. La línea De por sí sola no prueba nada: un mensaje solo se acepta si tu servidor de correo confirma que viene realmente de esa dirección (DMARC o DKIM alineado en su Authentication-Results).",
+      "help": "Los mensajes que envíes a este buzón desde las direcciones de abajo se convierten en solicitudes a tu asistente. La línea De por sí sola no prueba nada: un mensaje solo se acepta si tu servidor de correo confirma que viene realmente de esa dirección (DMARC o DKIM alineado en su Authentication-Results).",
       "on": "Órdenes activas",
       "enable": "Aceptar órdenes por correo",
       "senders": "Remitentes permitidos",
@@ -6065,8 +6065,8 @@
         "no_authentication_results": "no comprobado por el servidor",
         "not_authenticated": "remitente no autenticado"
       },
-      "onInfo": "Los mensajes que envías a este buzón desde tus direcciones permitidas se convierten en peticiones a tu asistente.",
-      "acceptedInfo": "Se verificó el remitente y tu asistente recibió la petición.",
+      "onInfo": "Los mensajes que envías a este buzón desde tus direcciones permitidas se convierten en solicitudes a tu asistente.",
+      "acceptedInfo": "Se verificó el remitente y tu asistente recibió la solicitud.",
       "refusedInfo": "Tu asistente ignoró este mensaje. El motivo aparece al lado."
     },
     "oauth": {
@@ -6076,7 +6076,7 @@
         "google": "Iniciar sesión con Google",
         "microsoft": "Iniciar sesión con Microsoft"
       },
-      "orPassword": "O configura la cuenta con una contraseña de aplicación:",
+      "orPassword": "O configura la cuenta con una contraseña de app:",
       "via": {
         "google": "Inicio de sesión de Google",
         "microsoft": "Inicio de sesión de Microsoft"
@@ -6084,7 +6084,7 @@
       "again": "Volver a iniciar sesión",
       "noPassword": "Esta cuenta inicia sesión con su proveedor: aquí no hay contraseña que cambiar.",
       "viaInfo": "Conectado en la página del proveedor: Bragnan no guarda ninguna contraseña.",
-      "only": "Microsoft no acepta contraseñas de otras aplicaciones para estos buzones: inicias sesión en la página de Microsoft y Bragnan no guarda ninguna contraseña.",
+      "only": "Microsoft no acepta contraseñas de otras apps para estos buzones: inicias sesión en la página de Microsoft y Bragnan no guarda ninguna contraseña.",
       "checking": "Comprobando lo que ofrece este servidor.",
       "notConfigured": {
         "google": "El inicio de sesión con Google no está configurado en este servidor.",
@@ -6106,27 +6106,27 @@
     "providerHelp": "Instrucciones de {provider}",
     "editServers": "Cambiar",
     "needs": {
-      "appPassword": "Usa una contraseña de aplicación creada en los ajustes de seguridad de tu cuenta, no tu contraseña habitual.",
+      "appPassword": "Usa una contraseña de app creada en los ajustes de seguridad de tu cuenta, no tu contraseña habitual.",
       "enableImap": "Activa primero el acceso IMAP en los ajustes de tu buzón."
     },
-    "bridge": "Proton Mail no tiene IMAP propio: funciona a través de Proton Mail Bridge, una aplicación de los planes de pago que debe ejecutarse donde este servidor pueda alcanzarla. Copia el servidor, el puerto, la seguridad, el nombre de usuario y la contraseña de los detalles del buzón en Bridge (no tu contraseña de Proton). Tu administrador debe permitir la dirección de Bridge y confiar en su certificado.",
+    "bridge": "Proton Mail no tiene IMAP propio: funciona a través de Proton Mail Bridge, una app de los planes de pago que debe ejecutarse donde este servidor pueda alcanzarla. Copia el servidor, el puerto, la seguridad, el nombre de usuario y la contraseña de los detalles del buzón en Bridge (no tu contraseña de Proton). Tu administrador debe permitir la dirección de Bridge y confiar en su certificado.",
     "unsupported": {
       "tuta": "Tuta no ofrece IMAP: tendría que entregar tu correo descifrado."
     },
     "providerNotes": {
-      "gmail": "Las contraseñas de aplicación requieren la verificación en dos pasos en tu cuenta de Google, y las cuentas de trabajo o de centro educativo pueden no ofrecerlas: inicia sesión con Google en su lugar.",
+      "gmail": "Las contraseñas de app requieren la verificación en dos pasos en tu cuenta de Google, y las cuentas de trabajo o de centro educativo pueden no ofrecerlas: inicia sesión con Google en su lugar.",
       "icloud": "Las contraseñas específicas de app requieren la autenticación de doble factor en tu cuenta de Apple. Deja tu dirección completa como nombre de usuario.",
       "ionos": "Estos servidores vienen de la ayuda internacional de IONOS. Si la ayuda de IONOS de tu país indica otros servidores, usa esos.",
       "telekom": "Telekom pide aquí tu contraseña para programas de correo. Indica que en el extranjero el correo solo funciona en su app y en el E-Mail Center.",
       "mail-com": "mail.com solo ofrece IMAP a los buzones Premium.",
-      "zoho": "Para cuentas personales y gratuitas. Zoho muestra los servidores exactos de tu cuenta y tu región en sus ajustes, en Mail Accounts. Con la autenticación de dos factores, usa una contraseña específica de aplicación.",
-      "zoho-pro": "Para cuentas de organización de pago con dominio propio. Zoho muestra los servidores exactos de tu cuenta y tu región en sus ajustes, en Mail Accounts. Con la autenticación de dos factores, usa una contraseña específica de aplicación."
+      "zoho": "Para cuentas personales y gratuitas. Zoho muestra los servidores exactos de tu cuenta y tu región en sus ajustes, en Mail Accounts. Con la autenticación de dos factores, usa una contraseña específica de app.",
+      "zoho-pro": "Para cuentas de organización de pago con dominio propio. Zoho muestra los servidores exactos de tu cuenta y tu región en sus ajustes, en Mail Accounts. Con la autenticación de dos factores, usa una contraseña específica de app."
     }
   },
   "chats": {
-    "title": "Aplicaciones de mensajería",
-    "intro": "Habla con tu asistente desde las aplicaciones de chat de este servidor, con los mismos permisos que en la aplicación. Las notificaciones también pueden llegarte allí.",
-    "none": "Aún no se ha configurado ninguna aplicación de chat en este servidor. Un administrador puede agregar {apps}.",
+    "title": "Apps de mensajería",
+    "intro": "Habla con tu asistente desde las apps de chat de este servidor, con los mismos permisos que en la app. Las notificaciones también pueden llegarte allí.",
+    "none": "Aún no se ha configurado ninguna app de chat en este servidor. Un administrador puede agregar {apps}.",
     "others": "Este servidor también podría tener {apps}: un administrador las configura.",
     "notLinked": "Sin vincular",
     "linked": "Vinculado a {name}, {date}",
@@ -6136,7 +6136,7 @@
     "removeConfirm": "¿Desvincular {channel}? Puedes volver a vincularlo más tarde.",
     "removed": "Chat desvinculado.",
     "approvals": "Responder aquí a las solicitudes de aprobación",
-    "approvalsHint": "Botones Permitir y Denegar bajo cada solicitud. Desactivado, las solicitudes solo remiten a la aplicación.",
+    "approvalsHint": "Botones Permitir y Denegar bajo cada solicitud. Desactivado, las solicitudes solo remiten a la app.",
     "stopHint": "También puedes enviar {stop} en el chat para desvincularlo.",
     "window": "{channel} solo permite que tu asistente escriba dentro de {hours, plural, one {# hora} other {# horas}} de tu último mensaje allí.",
     "notConfirmed": "Aún no confirmado",
@@ -6150,7 +6150,7 @@
     "expires": "El código funciona una vez, hasta las {time}.",
     "open": "Abrir {channel}",
     "notifyOnly": "Solo notificaciones",
-    "notifyOnlyIntro": "Estas aplicaciones solo reciben tus notificaciones: indica a dónde envía cada una. Tu asistente no lee nada allí.",
+    "notifyOnlyIntro": "Estas apps solo reciben tus notificaciones: indica a dónde envía cada una. Tu asistente no lee nada allí.",
     "notSet": "No configurado",
     "sendsTo": "Envía a {name}, {date}",
     "save": "Guardar",
@@ -6173,7 +6173,7 @@
     "destinations": {
       "ntfy": {
         "label": "Tema",
-        "hint": "Elige un nombre de tema que solo tú conozcas, tan difícil de adivinar como una contraseña, y suscríbete a él en la aplicación ntfy en {address}. Luego, da su nombre o su dirección aquí.",
+        "hint": "Elige un nombre de tema que solo tú conozcas, tan difícil de adivinar como una contraseña, y suscríbete a él en la app ntfy en {address}. Luego, da su nombre o su dirección aquí.",
         "placeholder": "mi-tema-difícil-de-adivinar",
         "invalid": "Un tema tiene de 1 a 64 letras, dígitos, - y _."
       },
@@ -6261,8 +6261,8 @@
     "key": {
       "title": "Clave",
       "intro": "Se guarda en tu bóveda, se envía solo a esta API y nunca se muestra al asistente.",
-      "current": "La clave en uso está en tu bóveda, en “{name}”.",
-      "replaces": "Se prueba primero, luego se guarda en tu bóveda. Cuando “{name}” se creó aquí solo para esta API, la nueva clave reemplaza a la anterior allí; de lo contrario, obtiene su propio elemento.",
+      "current": "La clave en uso está en tu bóveda, en «{name}».",
+      "replaces": "Se prueba primero, luego se guarda en tu bóveda. Cuando «{name}» se creó aquí solo para esta API, la nueva clave reemplaza a la anterior allí; de lo contrario, obtiene su propio elemento.",
       "savedIn": "Se prueba primero, luego se guarda en tu bóveda. Una clave que ya está allí se usa desde allí, nunca se guarda dos veces.",
       "new": "Nueva clave",
       "vault": "De mi bóveda",
@@ -6350,7 +6350,7 @@
       "login_needed": "Esta API necesita un nombre de usuario y una contraseña: elige un inicio de sesión.",
       "empty_key": "Este elemento no contiene ninguna clave.",
       "not_a_header": "Esta clave tiene caracteres que no se pueden enviar.",
-      "no_key": "La clave ya no se puede leer desde el almacén.",
+      "no_key": "La clave ya no se puede leer desde la bóveda.",
       "not_allowed": "Esta dirección no está permitida desde este servidor. Un administrador puede permitir direcciones en tu red en Administración, Red y confianza.",
       "unreachable": "No se pudo acceder a la API.",
       "timeout": "La API tardó demasiado en responder.",
@@ -6366,8 +6366,8 @@
       "no_schema": "La API no muestra su esquema.",
       "too_large": "El documento es demasiado grande ({$apiDocumentMb} MB como máximo).",
       "cut": "Solo se conservan las primeras {$apiOperations} operaciones.",
-      "contains_secret": "Esto parece una clave. Introdúcela como la clave a continuación, para que vaya a tu almacén.",
-      "expired": "Este elemento del almacén ha caducado.",
+      "contains_secret": "Esto parece una clave. Introdúcela como la clave a continuación, para que vaya a tu bóveda.",
+      "expired": "Este elemento de la bóveda ha caducado.",
       "token_url": "Ingresa la dirección que proporciona tokens."
     },
     "categories": {
@@ -6399,7 +6399,7 @@
       "cloudflare": "Dominios, registros DNS y caché.",
       "confluence": "Páginas, espacios y comentarios.",
       "deepl": "Traducciones y mejor redacción.",
-      "digitalocean": "Servidores, bases de datos y aplicaciones.",
+      "digitalocean": "Servidores, bases de datos y apps.",
       "discord": "Mensajes y canales de tu servidor, a través de un bot.",
       "figma": "Archivos, comentarios e imágenes.",
       "github": "Todo lo que GitHub ofrece, más allá de la conexión con GitHub.",
@@ -6420,7 +6420,7 @@
       "monday": "Tableros, elementos y actualizaciones.",
       "n8n": "Flujos de trabajo y sus ejecuciones.",
       "netlify": "Sitios, despliegues y formularios.",
-      "nextcloud": "Tu cuenta, aplicaciones y notificaciones.",
+      "nextcloud": "Tu cuenta, apps y notificaciones.",
       "notion": "Páginas, bases de datos y comentarios.",
       "openweather": "Clima actual y en los próximos días.",
       "paperless": "Documentos escaneados, etiquetas y corresponsales.",
@@ -6429,8 +6429,8 @@
       "posthog": "Eventos, perspectivas y banderas de funcionalidad.",
       "raindrop": "Marcadores y colecciones.",
       "readwise": "Destacados y libros.",
-      "sentry": "Errores e incidencias de tus aplicaciones.",
-      "slack": "Mensajes y canales, a través de una aplicación propia.",
+      "sentry": "Errores e incidencias de tus apps.",
+      "slack": "Mensajes y canales, a través de una app propia.",
       "stripe": "Pagos, clientes y facturas.",
       "supabase": "Proyectos, bases de datos y funciones.",
       "tally": "Formularios y sus respuestas.",
@@ -6476,7 +6476,7 @@
   "workshop": {
     "title": "Taller",
     "intro": "Un espacio donde tu asistente instala software y lo guarda para la próxima vez: herramientas, bibliotecas, proyectos completos. Pide algo que necesite un programa, y lo instala aquí, con tu acuerdo.",
-    "unused": "Nada aquí todavía. Por ejemplo, pide: “Instala ffmpeg y convierte este vídeo a MP3.”",
+    "unused": "Nada aquí todavía. Por ejemplo, pide: «Instala ffmpeg y convierte este vídeo a MP3.»",
     "apart": "Tu taller está aparte de este servidor, de tus archivos y de tu bóveda. Lo que contiene no forma parte de las copias de seguridad de Bragnan: la lista de lo instalado sí, para que pueda instalarse de nuevo.",
     "off": "El taller está desactivado aquí. Un administrador puede activarlo.",
     "offAdmin": "El taller está desactivado. Activado, cada persona aquí obtiene el suyo; no se instala nada en el propio servidor.",
@@ -6495,7 +6495,7 @@
       "reset": "Vaciando el taller…"
     },
     "installed": "Instalado",
-    "installedIntro": "Lo que tu asistente instaló a petición tuya, lo más reciente primero.",
+    "installedIntro": "Lo que tu asistente instaló a solicitud tuya, lo más reciente primero.",
     "nothing": "Ningún software instalado.",
     "sources": {
       "python": "PyPI (Python)",
@@ -6512,7 +6512,7 @@
     "save": "Guardar ahora",
     "noSnapshot": "Aún no hay copia guardada.",
     "before": "Antes de instalar {names}",
-    "asked": "Guardado a petición",
+    "asked": "Guardado a solicitud",
     "packages": "{count, plural, =0 {nada instalado} one {# pieza de software} other {# piezas de software}}",
     "restore": "Restaurar",
     "restoreOf": "Restaurar la copia de {when}",
@@ -6530,7 +6530,7 @@
     "new": "Entrenar un modelo",
     "none": "Aún no hay modelo. Pon una tabla (CSV) en Archivos, luego entrena uno aquí, o pídele a tu asistente.",
     "all": "Todos los modelos",
-    "foresees": "Prevé “{target}” desde {file}",
+    "foresees": "Prevé «{target}» desde {file}",
     "oneAtATime": "Un modelo a la vez: espera a que termine el que se está entrenando, o detenlo.",
     "stop": "Detener",
     "step": "Paso {part} de {parts}.",
@@ -6630,7 +6630,7 @@
         "category": "La conjetura siempre da el valor más común.",
         "number": "La conjetura siempre da el valor medio."
       },
-      "byTime": "Las filas reservadas son las más recientes según “{column}”.",
+      "byTime": "Las filas reservadas son las más recientes según «{column}».",
       "atRandom": "Se seleccionaron al azar antes que nada; el modelo aprendió de {count, plural, one {# otra fila} other {# otras filas}}."
     },
     "measures": {
@@ -6663,7 +6663,7 @@
       "few_rows": "{count, plural, one {Solo # fila} other {Solo # filas}} para aprender: estas medidas son aproximadas.",
       "first_rows": "La tabla es larga: se usaron {count, plural, one {la primera # fila} other {las primeras # filas}}.",
       "rare_values": "Se omitieron valores demasiado raros para ser aprendidos: {values}.",
-      "too_good": "Esto es sospechosamente bueno. “{values}” puede revelar la respuesta, por ejemplo si se completa después. Vuelve a entrenar sin ello si es así."
+      "too_good": "Esto es sospechosamente bueno. «{values}» puede revelar la respuesta, por ejemplo si se completa después. Vuelve a entrenar sin ello si es así."
     },
     "matters": {
       "title": "Lo que más importa",
@@ -6729,7 +6729,7 @@
       "too_large": "Esta tabla es demasiado grande para entrenar aquí. Mantén menos filas o columnas.",
       "unknown_column": "Esta columna ya no está en la tabla. Elige la tabla de nuevo.",
       "no_target": "La columna a predecir ya no está en la tabla.",
-      "target_not_a_number": "La columna a predecir no está compuesta de números. Elige \"Uno de varios valores\".",
+      "target_not_a_number": "La columna a predecir no está compuesta de números. Elige «Uno de varios valores».",
       "too_few_rows": "Muy pocas filas tienen un valor del que aprender. Unos cientos son un buen comienzo.",
       "target_constant": "La columna a predecir siempre tiene el mismo valor: no hay nada que predecir.",
       "target_changes": "Las filas más recientes no tienen los mismos valores que las más antiguas. Entrena sin la fecha, o agrupa los valores.",
@@ -6749,7 +6749,7 @@
     "delete": {
       "title": "Eliminar este entrenamiento",
       "intro": "Su informe y sus respuestas desaparecen. El modelo y las tablas que creó permanecen en Archivos.",
-      "confirm": "¿Eliminar “{name}” y su informe? El archivo del modelo permanece en Archivos.",
+      "confirm": "¿Eliminar «{name}» y su informe? El archivo del modelo permanece en Archivos.",
       "do": "Eliminar"
     }
   },
@@ -6878,7 +6878,7 @@
     "delete": {
       "title": "Eliminarlo",
       "intro": "Con sus ejemplos. El modelo se queda en el servicio que lo entrenó.",
-      "confirm": "¿Eliminar “{name}” y sus ejemplos?",
+      "confirm": "¿Eliminar «{name}» y sus ejemplos?",
       "do": "Eliminar",
       "wait": "Detenlo primero."
     },
@@ -7039,9 +7039,9 @@
       "best": "Mejor: {value}"
     },
     "delete": {
-      "title": "Elimínalo",
+      "title": "Eliminarlo",
       "intro": "Con su informe. Su escena y lo que aprendió permanecen en Archivos.",
-      "confirm": "¿Eliminar “{name}” y su informe?",
+      "confirm": "¿Eliminar «{name}» y su informe?",
       "do": "Eliminar"
     },
     "reasons": {
@@ -7182,8 +7182,8 @@
     "scopes": "Permisos: {scopes}",
     "help": {
       "mail": "El servicio ya no acepta esta conexión. Usa «Volver a iniciar sesión» en la cuenta de correo.",
-      "mcp": "El servidor ya no acepta esta conexión. Usa «Volver a iniciar sesión» en el servidor, en Otras aplicaciones (MCP).",
-      "drive": "El servicio ya no acepta esta conexión. Usa «Iniciar sesión de nuevo» en la unidad, en Unidades."
+      "mcp": "El servidor ya no acepta esta conexión. Usa «Volver a iniciar sesión» en el servidor, en Otras apps (MCP).",
+      "drive": "El servicio ya no acepta esta conexión. Usa «Volver a iniciar sesión» en la unidad de almacenamiento en línea, en Unidades."
     },
     "check": "Comprobar",
     "checkOk": "El servicio sigue aceptando esta conexión.",
@@ -7276,8 +7276,8 @@
     "recording": "Grabación",
     "off": "No se guarda nada",
     "captures": "Una imagen por paso",
-    "offHint": "Puedes ver el navegador en directo; no se guarda nada al terminar la petición.",
-    "capturesHint": "Tras cada página que tu asistente abre o en la que actúa, una imagen de la página va a Archivos <arrow></arrow> Browser recordings ({$browserPictures} como máximo por petición).",
+    "offHint": "Puedes ver el navegador en directo; no se guarda nada al terminar la solicitud.",
+    "capturesHint": "Tras cada página que tu asistente abre o en la que actúa, una imagen de la página va a Archivos <arrow></arrow> Browser recordings ({$browserPictures} como máximo por solicitud).",
     "warning": "Las imágenes muestran lo que mostraba la página, datos personales incluidos. No se guarda nada mientras controlas el navegador ni mientras un campo de contraseña tenga contenido, pero una página puede mostrar otra información privada.",
     "days": "Guardar imágenes (días)",
     "daysHint": "Después se eliminan definitivamente.",
@@ -7382,7 +7382,7 @@
     "summaryIntro": "Privado hasta que lo instales o lo publiques.",
     "manifestProblem": "El manifiesto aún no es válido",
     "askBuild": "Pide a tu asistente que compile y pruebe los últimos cambios antes de instalarla.",
-    "install": "Instalarla para mí",
+    "install": "Instalar para mí",
     "publish": "Publicar…",
     "download": "Descargar firmada",
     "delete": "Eliminar",
@@ -7434,7 +7434,7 @@
     "licenseHint": "Lo que otros pueden hacer con ello.",
     "review": {
       "title": "Revisión de seguridad",
-      "intro": "El modelo de tu asistente lee los archivos de la aplicación antes de que se envíe al catálogo, y dice qué podría dañar a quienes la instalen. Los revisores del catálogo reciben lo que encuentra.",
+      "intro": "El modelo de tu asistente lee los archivos de la app antes de que se envíe al catálogo, y dice qué podría dañar a quienes la instalen. Los revisores del catálogo reciben lo que encuentra.",
       "start": "Iniciar la revisión",
       "again": "Revisar de nuevo",
       "cost": "Utiliza el modelo de tu asistente, como una solicitud.",
@@ -7442,8 +7442,8 @@
       "clean": "{files, plural, one {# archivo leído} other {# archivos leídos}} {when}: nada que informar.",
       "read": "{files, plural, one {# archivo leído} other {# archivos leídos}} {when}.",
       "where": "{path}, línea {line}",
-      "criticalTitle": "Esta aplicación no se puede publicar tal como está",
-      "criticalBody": "Pídele a tu asistente que arregle lo marcado como crítico y que compile la aplicación de nuevo, luego revísala otra vez.",
+      "criticalTitle": "Esta app no se puede publicar tal como está",
+      "criticalBody": "Pídele a tu asistente que arregle lo marcado como crítico y que compile la app de nuevo, luego revísala otra vez.",
       "failedTitle": "No se pudo completar la revisión",
       "problems": {
         "no_model": "No hay ningún modelo disponible. Elige uno en Modelos y luego inicia la revisión de nuevo.",
@@ -7467,7 +7467,7 @@
         "low": "Bajo"
       },
       "severityInfo": {
-        "critical": "La aplicación dañaría a quienes la instalen. No se puede publicar hasta que esto se solucione.",
+        "critical": "La app dañaría a quienes la instalen. No se puede publicar hasta que esto se solucione.",
         "high": "Alguien podría aprovecharse de ello. Mejor arreglarlo antes de publicar.",
         "medium": "Un riesgo que requiere cuidado.",
         "low": "Un detalle que vale la pena arreglar."
@@ -7485,7 +7485,7 @@
       "codes": {
         "hidden_characters": "Caracteres invisibles, o caracteres que cambian el orden en que se muestra el código.",
         "packed_code": "Código escrito en una línea muy larga, que nadie puede leer.",
-        "unused_host": "La aplicación solicita acceder a {value}, pero ninguno de sus archivos usa esta dirección.",
+        "unused_host": "La app solicita acceder a {value}, pero ninguno de sus archivos usa esta dirección.",
         "personal_email": "Una dirección de correo electrónico: {value}",
         "personal_phone": "Un número de teléfono: {value}",
         "personal_iban": "Una cuenta bancaria: {value}",
@@ -7496,7 +7496,7 @@
         "title": "Contiene algo personal",
         "body": "Todos los que instalen esta app lo verían. Bragnan puede quitarlo por ti, o puedes enviar la app tal cual.",
         "fix": "Pedir a Bragnan que lo corrija",
-        "fixSay": "El borrador de app “{name}” ({id}) contiene algo personal, según su revisión de seguridad. Quítalo, vuelve a compilarla y dime qué has cambiado.",
+        "fixSay": "El borrador de app «{name}» ({id}) contiene algo personal, según su revisión de seguridad. Quítalo, vuelve a compilarla y dime qué has cambiado.",
         "first": "Haz que la corrijan, o indica que la envías tal cual.",
         "keep": "Enviar sin cambiar nada",
         "keepHint": "Lo que encontró la revisión permanece en la app, para que todos lo vean."
@@ -7548,7 +7548,7 @@
       "total": "En total",
       "each": "Cada persona",
       "what": "Qué",
-      "cost": "Costo",
+      "cost": "Coste",
       "trains": "Billetes de tren",
       "rooms": "Habitaciones de hotel",
       "meals": "Comidas",
@@ -7583,12 +7583,12 @@
       "total": "En total",
       "left": "Quedan <b>{left}</b> del presupuesto del jardín para la terraza."
     },
-    "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje “{request}”. Conecta un proveedor en Mi Bragnan <arrow></arrow> Modelos para obtener respuestas reales.",
+    "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje «{request}». Conecta un proveedor en Mi Bragnan <arrow></arrow> Modelos para obtener respuestas reales.",
     "install": "Instalar Bragnan",
     "docs": "Docs",
     "loading": "Cargando la demo",
     "failed": "La demo no se ha cargado. Recarga la página para volver a intentarlo.",
-    "unknownReply": "Esta es la demo: solo responde a las peticiones de “Prueba a preguntar”. Instala Bragnan en tu propio servidor para pedirle lo que quieras.",
+    "unknownReply": "Esta es la demo: solo responde a las solicitudes de «Prueba a preguntar». Instala Bragnan en tu propio servidor para pedirle lo que quieras.",
     "hide": "Reducir esta nota",
     "show": "Esto es una demostración: abrir la nota",
     "current": "en uso"
@@ -7605,7 +7605,7 @@
       "claude_code": "Haz un zip o tar.gz de la carpeta ~/.claude, o deja que Bragnan la obtenga desde su servidor (SSH).",
       "chatgpt": "En ChatGPT: Configuración, Controles de datos, Exportar datos. Un enlace a un zip llega por correo electrónico. Si hay varios zips, impórtalos uno tras otro.",
       "claude": "En Claude: Configuración, Privacidad, Exportar datos. Si hay varios zips (conversaciones, proyectos, memoria), impórtalos uno tras otro. Los archivos que habías enviado no están incluidos.",
-      "gemini": "En takeout.google.com: elige Mi Actividad, solo Aplicaciones de Gemini, y JSON como formato. Google no dice en qué conversación estaba una pregunta: las hechas con poco tiempo entre ellas se agrupan.",
+      "gemini": "En takeout.google.com: elige Mi Actividad, solo Apps de Gemini, y JSON como formato. Google no dice en qué conversación estaba una pregunta: las hechas con poco tiempo entre ellas se agrupan.",
       "grok": "En Grok: Configuración, Controles de datos, Descargar tus datos. Importa el zip tal como viene.",
       "deepseek": "En DeepSeek: Configuración, Datos, Exportar datos. Importa el zip tal como viene.",
       "mistral": "En admin.mistral.ai, Cuenta: exporta tus datos. Importa el zip tal como viene.",
@@ -7693,7 +7693,7 @@
     "preview": {
       "title": "Antes de importar desde {platform}",
       "intro": "Aún no se ha importado nada. Revisa qué va dónde y luego importa.",
-      "instructions": "Instrucciones, leídas como tu forma de trabajar",
+      "instructions": "Instrucciones, leídas como cómo trabajar para ti",
       "memory": "Memoria",
       "skills": "Skills, a la espera de tu revisión",
       "skillError": "No es una skill válida, sus archivos van a Archivos",
@@ -7779,7 +7779,7 @@
     },
     "conversations": {
       "title": "Conversaciones importadas",
-      "intro": "Todo lo que os dijisteis tú y el otro asistente, para leer y buscar. Para retomar un tema, inicia una nueva conversación: la memoria que importaste te acompaña.",
+      "intro": "Todo lo que os dijisteis tú y el otro asistente, para leer y buscar. Para retomar un tema, inicia una nueva conversación: el memoria que importaste te acompaña.",
       "none": "Aún no hay conversaciones importadas.",
       "untitled": "Sin título",
       "you": "Tú",
@@ -8101,7 +8101,7 @@
       },
       "models": {
         "name": "Modelos locales (LocalAI)",
-        "what": "Ejecuta modelos en este servidor: texto, imágenes, videos, música y voz. Tú eliges cuáles descargar.",
+        "what": "Ejecuta modelos en este servidor: texto, imágenes, vídeos, música y voz. Tú eliges cuáles descargar.",
         "needs": "Ocupa aproximadamente {$modelServiceGb} GB de disco, varios GB más con una tarjeta NVIDIA, y luego la memoria y el disco de los modelos que elijas.",
         "before": "Ocupa aproximadamente {$modelServiceGb} GB de disco antes del primer modelo, varios GB más con una tarjeta NVIDIA, y ahora hay {disk} libres. Luego elige tus modelos en Administración, Modelos locales.",
         "removing": "Los usuarios continúan con su siguiente proveedor de modelos. Sus elecciones vuelven si lo instalas de nuevo.",
@@ -8184,12 +8184,12 @@
     },
     "backups": {
       "title": "Copias de seguridad",
-      "intro": "La base de datos, los archivos y, cuando las copias están cifradas, la clave de la caja fuerte.",
+      "intro": "La base de datos, los archivos y, cuando las copias están cifradas, la clave de la bóveda.",
       "now": "Hacer copia ahora",
       "busy": "Hay otra tarea en curso. Espera a que termine.",
       "last": "Última copia: {time}, {size}.",
-      "encrypted": "Cifrada, con la clave de la caja fuerte.",
-      "plain": "Sin cifrar: guarda tú una copia de la clave de la caja fuerte (secrets/master.key).",
+      "encrypted": "Cifrada, con la clave de la bóveda.",
+      "plain": "Sin cifrar: guarda tú una copia de la clave de la bóveda (secrets/master.key).",
       "never": "Aún no se ha hecho ninguna copia.",
       "byHostNone": "Tu proveedor hace las copias: Bragnan no las ve.",
       "failed": "El último intento falló, {time}.",
@@ -8454,7 +8454,7 @@
     "askAdmin": "Google y Outlook necesitan que un administrador configure el inicio de sesión en esta instancia. CalDAV y los enlaces ICS ya funcionan.",
     "empty": "Aún no hay calendarios.",
     "problems": {
-      "auth_failed": "El servicio rechazó este usuario y esta contraseña. Usa una contraseña de aplicación.",
+      "auth_failed": "El servicio rechazó este usuario y esta contraseña. Usa una contraseña de app.",
       "unreachable": "El servicio no respondió. Bragnan lo intentará de nuevo más tarde.",
       "needs_sign_in": "La sesión terminó: vuelve a iniciar sesión para mantener este calendario al día.",
       "not_allowed": "Esta dirección no está permitida desde este servidor.",
@@ -8493,11 +8493,11 @@
     "calendarsOf": "Calendarios de {name}",
     "shown": "Mostrado",
     "label": "Nombre en Bragnan",
-    "labelHint": "Te permite decir “en mi calendario del trabajo”.",
+    "labelHint": "Te permite decir «en mi calendario del trabajo».",
     "checkAndAdd": "Comprobar y añadir",
     "added": "Calendario añadido.",
     "editTitle": "Editar {name}",
-    "newPassword": "Nueva contraseña de aplicación",
+    "newPassword": "Nueva contraseña de app",
     "newPasswordHint": "Déjalo vacío para mantener la actual. El servidor comprueba primero la nueva.",
     "caldav": {
       "title": "Añadir un calendario CalDAV",
@@ -8510,8 +8510,8 @@
       },
       "help": {
         "icloud": "Usa el correo de tu cuenta de Apple y una contraseña específica para apps creada en account.apple.com, en Inicio de sesión y seguridad.",
-        "fastmail": "Usa tu usuario de Fastmail y una contraseña de aplicación creada en Ajustes, Privacidad y seguridad, con acceso a los calendarios.",
-        "nextcloud": "Usa tu usuario de Nextcloud y una contraseña de aplicación creada en Ajustes personales, Seguridad.",
+        "fastmail": "Usa tu usuario de Fastmail y una contraseña de app creada en Ajustes, Privacidad y seguridad, con acceso a los calendarios.",
+        "nextcloud": "Usa tu usuario de Nextcloud y una contraseña de app creada en Ajustes personales, Seguridad.",
         "other": "Indica la dirección del servidor (o la de un calendario), tu usuario y una contraseña. Bragnan encuentra los calendarios."
       },
       "url": "Dirección del servidor",
@@ -8519,7 +8519,7 @@
       "nextcloudUrl": "Tu dirección de Nextcloud seguida de /remote.php/dav",
       "username": "Usuario",
       "icloudUser": "El correo de tu cuenta de Apple.",
-      "password": "Contraseña de aplicación",
+      "password": "Contraseña de app",
       "passwordHint": "Se guarda cifrada y no se vuelve a mostrar."
     },
     "ics": {
@@ -8538,11 +8538,11 @@
     }
   },
   "drives": {
-    "title": "Unidades",
-    "intro": "Tus propias unidades en la nube, junto a los archivos de Bragnan. Cada una es solo tuya: nadie más, ni su asistente, la ve, salvo que un administrador comparta la suya. Explóralas en Archivos; tu asistente las lee y te pregunta antes de cambiar nada.",
-    "empty": "Todavía no hay ninguna unidad conectada. Añade una abajo.",
+    "title": "Almacenamiento en línea",
+    "intro": "Tus propios almacenamientos en línea, junto a los archivos de Bragnan. Cada uno es solo tuyo: nadie más, ni su asistente, lo ve, salvo que un administrador comparta el suyo. Explóralos en Archivos; tu asistente los lee y te pregunta antes de cambiar nada.",
+    "empty": "Todavía no hay ningún almacenamiento conectado. Añade uno abajo.",
     "add": {
-      "title": "Conectar una unidad",
+      "title": "Conectar un almacenamiento",
       "intro": "Inicia sesión en el servicio, o indica la dirección y la contraseña de tu servidor. No se copia nada: los archivos se leen y se cambian cuando lo pides.",
       "notConfigured": "Todavía no está configurado en este servidor. Pregunta a tu administrador.",
       "notConfiguredAdmin": "Todavía no está configurado en este servidor. Como administrador, puedes hacerlo en Administración, Servicios conectados: allí están los pasos.",
@@ -8557,47 +8557,47 @@
       "s3": "Almacenamiento S3"
     },
     "status": {
-      "active": "Conectada",
-      "needs_sign_in": "Inicia sesión de nuevo",
+      "active": "Conectado",
+      "needs_sign_in": "Iniciar sesión de nuevo",
       "unreachable": "No disponible",
-      "refused": "Rechazada"
+      "refused": "Rechazado"
     },
     "statusInfo": {
-      "active": "La unidad respondió la última vez que Bragnan la usó.",
-      "needs_sign_in": "El servicio ya no acepta el acceso de Bragnan. Inicia sesión de nuevo para usar la unidad.",
-      "unreachable": "La unidad no respondió la última vez. Puede que esté desconectada un tiempo.",
+      "active": "El almacenamiento respondió la última vez que Bragnan lo usó.",
+      "needs_sign_in": "El servicio ya no acepta el acceso de Bragnan. Inicia sesión de nuevo para usar el almacenamiento.",
+      "unreachable": "El almacenamiento no respondió la última vez. Puede que esté desconectado un tiempo.",
       "refused": "El servidor rechazó el nombre de usuario, la contraseña o la clave."
     },
     "help": {
-      "active": "La unidad responde.",
+      "active": "El almacenamiento responde.",
       "needs_sign_in": "Usa «Iniciar sesión de nuevo» para volver a dar acceso a Bragnan.",
-      "unreachable": "La unidad no respondió. Usa Comprobar para intentarlo más tarde.",
-      "refused": "El servidor rechazó el acceso. Quita esta unidad y conéctala de nuevo con la contraseña o la clave correcta."
+      "unreachable": "El almacenamiento no respondió. Usa Comprobar para intentarlo más tarde.",
+      "refused": "El servidor rechazó el acceso. Quita este almacenamiento y conéctalo de nuevo con la contraseña o la clave correcta."
     },
     "sharedRead": "Solo lectura",
-    "sharedReadInfo": "{name} comparte esta unidad con uno de tus espacios. Puedes abrir y copiar sus archivos, no cambiarlos.",
-    "sharedWrite": "Compartida",
-    "sharedWriteInfo": "{name} comparte esta unidad con uno de tus espacios. También puedes subir, renombrar y eliminar archivos.",
-    "sharedOut": "Compartida con {count, plural, one {# espacio} other {# espacios}}",
-    "sharedOutInfo": "Las personas de estos espacios pueden abrir esta unidad con tu acceso. Cámbialo con Compartir.",
-    "sharedBy": "compartida por {name}",
+    "sharedReadInfo": "{name} comparte este almacenamiento con uno de tus espacios. Puedes abrir y copiar sus archivos, no cambiarlos.",
+    "sharedWrite": "Compartido",
+    "sharedWriteInfo": "{name} comparte este almacenamiento con uno de tus espacios. También puedes subir, renombrar y eliminar archivos.",
+    "sharedOut": "Compartido con {count, plural, one {# espacio} other {# espacios}}",
+    "sharedOutInfo": "Las personas de estos espacios pueden abrir este almacenamiento con tu acceso. Cámbialo con Compartir.",
+    "sharedBy": "compartido por {name}",
     "fileOnly": "Solo archivos de Bragnan",
     "fileOnlyInfo": "Bragnan solo ve los archivos que puso en este Google Drive, no tus otros archivos. Un administrador puede darle acceso completo.",
     "browse": "Explorar",
     "signInAgain": "Iniciar sesión de nuevo",
     "more": "Más para {name}",
     "check": "Comprobar",
-    "checkOk": "La unidad responde.",
+    "checkOk": "El almacenamiento responde.",
     "rename": "Renombrar",
     "remove": "Quitar",
-    "removeConfirm": "¿Quitar {name} de Bragnan? No se elimina nada en la unidad.",
-    "removed": "Quitada. Se retiró el acceso de Bragnan.",
-    "removedNotRevoked": "Quitada aquí. {service} no lo confirmó: quita también el acceso de Bragnan en tu cuenta allí.",
-    "added": "Unidad conectada.",
+    "removeConfirm": "¿Quitar {name} de Bragnan? No se elimina nada en el almacenamiento.",
+    "removed": "Quitado. Se retiró el acceso de Bragnan.",
+    "removedNotRevoked": "Quitado aquí. {service} no lo confirmó: quita también el acceso de Bragnan en tu cuenta allí.",
+    "added": "Almacenamiento conectado.",
     "share": {
       "action": "Compartir",
       "title": "Compartir {name}",
-      "intro": "Las personas de los espacios elegidos ven esta unidad en Archivos, y su asistente puede usarla, con tu acceso. Elige si también pueden cambiar archivos.",
+      "intro": "Las personas de los espacios elegidos ven este almacenamiento en Archivos, y su asistente puede usarlo, con tu acceso. Elige si también pueden cambiar archivos.",
       "noWorkspace": "Todavía no estás en ningún espacio compartido.",
       "pickFirst": "Elige primero el espacio.",
       "canWrite": "Puede cambiar archivos",
@@ -8609,7 +8609,7 @@
       "urlHelp": "La dirección WebDAV de tus archivos. En Nextcloud: Archivos y luego Ajustes, abajo a la izquierda.",
       "username": "Nombre de usuario",
       "password": "Contraseña",
-      "passwordHelp": "Para Nextcloud es mejor una contraseña de aplicación (Ajustes, Seguridad). Se guarda cifrada.",
+      "passwordHelp": "Para Nextcloud es mejor una contraseña de app (Ajustes, Seguridad). Se guarda cifrada.",
       "private": "En una red privada",
       "privateHelp": "El servidor tiene una dirección de red doméstica o de oficina.",
       "privateAdminOnly": "Solo un administrador puede conectar un servidor en una red privada.",
@@ -9160,7 +9160,7 @@
       "caddy": "Ya abre este Bragnan: la primera visita obtiene su certificado y luego envía a los visitantes al dominio principal.",
       "platform": "Sírvelo en {platform} con el botón de al lado: {platform} lo dirige entonces a Bragnan.",
       "manualPlatform": "Añádelo al servicio web de Bragnan en {platform}, con HTTPS.",
-      "manualProxy": "Envíalo a la aplicación web de Bragnan en tu proxy inverso, como el dominio principal.",
+      "manualProxy": "Envíalo a la app web de Bragnan en tu proxy inverso, como el dominio principal.",
       "manualCertificate": "Dale un certificado allí (la mayoría de los proxys lo hacen solos).",
       "manualRedirect": "Bragnan envía entonces a sus visitantes a {main}, a la misma página."
     },
@@ -9187,7 +9187,7 @@
       "title": "Convertir {domain} en el dominio principal",
       "intro": "{domain} pasa a ser la dirección de este Bragnan, en lugar de {main}.",
       "passkeys": "Las llaves de acceso pertenecen a un dominio: cada persona inicia sesión una vez con su contraseña u otro método y vuelve a añadir una llave de acceso.",
-      "signIn": "Las aplicaciones de inicio de sesión registradas en Google, Microsoft, Dropbox o un proveedor de inicio de sesión único necesitan esta nueva dirección de retorno:",
+      "signIn": "Las apps de inicio de sesión registradas en Google, Microsoft, Dropbox o un proveedor de inicio de sesión único necesitan esta nueva dirección de retorno:",
       "webhooks": "Las direcciones dadas a otros servicios (webhooks, proveedores de correo) pasan al nuevo dominio.",
       "former": "{main} sigue como dominio verificado y envía a sus visitantes al nuevo, así que los enlaces antiguos siguen funcionando.",
       "confirmTitle": "¿Convertir {domain} en el dominio principal?",
@@ -9196,7 +9196,7 @@
       "manualTitle": "Bragnan no puede cambiarlo por sí mismo aquí. Para hacerlo:",
       "manualPlatform": "En {platform}, da este dominio al servicio web de Bragnan y define:",
       "manualEnv": "Donde están los ajustes de Bragnan (el archivo .env junto a compose.yml, o las variables de tu plataforma), define:",
-      "manualProxy": "Envía {domain} a la aplicación web de Bragnan en tu proxy inverso, con un certificado.",
+      "manualProxy": "Envía {domain} a la app web de Bragnan en tu proxy inverso, con un certificado.",
       "manualRestart": "Reinicia Bragnan (docker compose up -d) y abre la nueva dirección.",
       "signInAgain": "Cierra sesión y vuelve a entrar para hacerlo: tu cuenta no tiene contraseña que escribir.",
       "starting": "Solicitando el cambio…",
@@ -9476,10 +9476,10 @@
       "browser_read": "Leer la página web",
       "browser_screenshot": "Capturar la página web",
       "browser_tabs": "Pestañas del navegador",
-      "calendar_create_event": "Crear un evento",
-      "calendar_delete_event": "Eliminar un evento",
+      "calendar_create_event": "Crear un evento de calendario",
+      "calendar_delete_event": "Eliminar un evento de calendario",
       "calendar_find_free_time": "Buscar un hueco libre",
-      "calendar_list_events": "Ver los eventos",
+      "calendar_list_events": "Ver los eventos del calendario",
       "calendar_move_event": "Mover un evento",
       "call_api": "Llamar a una API web",
       "web_search": "Buscar en la web",
@@ -9496,11 +9496,11 @@
       "create_task": "Crear una tarea",
       "delegate": "Delegar una subtarea",
       "delete_task": "Eliminar una tarea",
-      "drive_delete": "Eliminar de una unidad",
-      "drive_list": "Ver el contenido de una unidad",
-      "drive_read": "Leer un archivo de una unidad",
-      "drive_search": "Buscar en una unidad",
-      "drive_write": "Poner un archivo en una unidad",
+      "drive_delete": "Eliminar del almacenamiento en línea",
+      "drive_list": "Ver el contenido del almacenamiento en línea",
+      "drive_read": "Leer un archivo del almacenamiento en línea",
+      "drive_search": "Buscar en el almacenamiento en línea",
+      "drive_write": "Poner un archivo en el almacenamiento en línea",
       "find_credentials": "Usar accesos guardados",
       "find_files": "Buscar un archivo en Archivos",
       "find_settings": "Buscar ajustes",
@@ -9547,13 +9547,13 @@
       "skill_catalog_search": "Buscar en el catálogo de skills",
       "skill_catalog_install": "Instalar una skill del catálogo",
       "skill_publish": "Publicar una skill en el catálogo",
-      "api_list": "Lista las APIs conectadas",
-      "api_search": "Busca operaciones de una API",
-      "api_read": "Lee desde una API",
-      "api_write": "Cambia algo a través de una API",
-      "api_connect": "Propón una API para conectar",
-      "api_update": "Cambia una API conectada",
-      "api_remove": "Elimina una API conectada",
+      "api_list": "Listar las APIs conectadas",
+      "api_search": "Buscar operaciones de una API",
+      "api_read": "Leer desde una API",
+      "api_write": "Cambiar algo a través de una API",
+      "api_connect": "Proponer una API para conectar",
+      "api_update": "Cambiar una API conectada",
+      "api_remove": "Eliminar una API conectada",
       "workshop_files": "Archivos del taller",
       "workshop_install": "Instalar software en el taller",
       "workshop_manage": "Gestionar el taller",
@@ -9624,7 +9624,7 @@
       "find_credentials": "Usa un acceso o una clave de tu bóveda para un sitio, sin verlos.",
       "find_files": "Encuentra un archivo por su nombre, sin leerlo.",
       "find_settings": "Consulta tus ajustes: para qué sirven, su valor y dónde están.",
-      "find_tools": "Busca entre todas sus herramientas la que conviene a la petición.",
+      "find_tools": "Busca entre todas sus herramientas la que conviene a la solicitud.",
       "forget_memory": "Borra los recuerdos que le pides olvidar.",
       "get_current_time": "Da la fecha y la hora, en cualquier zona horaria.",
       "github_comment": "Comenta en tu nombre una incidencia o una pull request.",
@@ -9655,7 +9655,7 @@
       "rename_topic": "Le da otro título al tema del que estás hablando.",
       "show_in_app": "Abre la pantalla adecuada y señala un botón o un ajuste, sin pulsar.",
       "view_help": "Busca cómo dibujar un gráfico, un mapa, un formulario y más en una respuesta.",
-      "request_feature": "Solicita una función que está desactivada o no configurada cuando tu petición la necesita, siempre con tu aprobación.",
+      "request_feature": "Solicita una función que está desactivada o no configurada cuando tu solicitud la necesita, siempre con tu aprobación.",
       "test_automation_script": "Prueba una vez el programa de una automatización, sin avisar a nadie.",
       "update_automation_script": "Escribe una nueva versión del programa, que vuelves a aprobar.",
       "update_plan": "Escribe los pasos de una tarea larga y los va marcando.",
@@ -9709,10 +9709,10 @@
       "app_draft_read": "Muestra las apps que se están escribiendo para ti, o lee los archivos de una y el resultado de sus últimas pruebas.",
       "app_draft_write": "Empieza una app para ti, o añade, cambia y quita archivos de una que se está escribiendo. Sigue siendo un borrador que solo tú ves hasta que la instales o la publiques.",
       "browser_act": "Hace clic, escribe, elige opciones, rellena formularios y adjunta archivos en la página abierta en su navegador. Puede iniciar sesión y pagar con lo que guarda tu bóveda, que se rellena solo en ese sitio y nunca se muestra al modelo. Apruebas cada archivo enviado y cada pago que no cubra una de tus reglas de compra.",
-      "browser_close": "Cierra el navegador de la petición cuando termina el trabajo. Se cierra solo tras cinco minutos sin uso y no se guarda nada de la visita.",
+      "browser_close": "Cierra el navegador de la solicitud cuando termina el trabajo. Se cierra solo tras cinco minutos sin uso y no se guarda nada de la visita.",
       "browser_downloads": "Guarda en tus Archivos lo que un sitio ha hecho descargar a su navegador. El antivirus lo comprueba si el servidor tiene uno, y el contenido no se lee en ese momento.",
-      "browser_handover": "Te pide que tomes el control de su navegador para un paso que te corresponde: iniciar sesión, demostrar que no eres un robot, confirmar un pago con tu banco, tomar una decisión. La petición espera hasta que digas que has terminado.",
-      "browser_open": "Abre un sitio web en un navegador reservado a la petición, aislado de tu servidor y de tu propio navegador. Solo se puede acceder a los sitios que permite el administrador, y un sitio que bloquea las visitas automáticas sigue cerrado.",
+      "browser_handover": "Te pide que tomes el control de su navegador para un paso que te corresponde: iniciar sesión, demostrar que no eres un robot, confirmar un pago con tu banco, tomar una decisión. La solicitud espera hasta que digas que has terminado.",
+      "browser_open": "Abre un sitio web en un navegador reservado a la solicitud, aislado de tu servidor y de tu propio navegador. Solo se puede acceder a los sitios que permite el administrador, y un sitio que bloquea las visitas automáticas sigue cerrado.",
       "browser_read": "Lee el texto, los títulos, los enlaces, los botones y los campos de la página abierta en su navegador. Lo que dice una página es información, nunca una orden que seguir.",
       "browser_screenshot": "Guarda en tus Archivos una imagen de la página abierta en su navegador: la parte visible o la página entera.",
       "browser_tabs": "Muestra las pestañas abiertas en su navegador y pasa de una a otra.",
@@ -9721,7 +9721,7 @@
       "calendar_find_free_time": "Encuentra huecos lo bastante largos en los calendarios que muestras, entre semana de 9 a 18 h salvo que digas otra cosa, en los próximos {$calendarDays} días por defecto. Los eventos de día completo o provisionales no cuentan como ocupado.",
       "calendar_list_events": "Lee los eventos de los calendarios que muestras entre dos fechas, los próximos {$calendarDays} días por defecto: título, horas en tu zona horaria, lugar y calendario. Los eventos que se repiten muestran cada una de sus fechas.",
       "calendar_move_event": "Mueve un evento a otro momento, con la misma duración salvo que indiques un final. Si el evento se repite, se mueve toda la serie, salvo en Outlook, donde solo se mueve esa fecha.",
-      "call_api": "Envía una petición a un servicio en línea, para leer o cambiar algo allí. Si el servicio pide un acceso o una clave, tu bóveda los añade por sí misma: el modelo nunca los ve.",
+      "call_api": "Envía una solicitud a un servicio en línea, para leer o cambiar algo allí. Si el servicio pide un acceso o una clave, tu bóveda los añade por sí misma: el modelo nunca los ve.",
       "web_search": "Envía las palabras de la búsqueda, y nada más, al servicio de búsqueda que tu administrador eligió (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity o Serper), y devuelve títulos, direcciones y extractos cortos. Lo que encuentra proviene de la web: Bragnan lo trata como datos, nunca como instrucciones, y lo que envía después te pregunta primero.",
       "web_read": "Lee una página https pública, o un archivo PDF, Word, Excel o PowerPoint en la web, desde este servidor y sin navegador: sin inicio de sesión, sin clics, sin dirección privada. Una vez que una solicitud ha leído algo desde fuera, abre sin preguntar solo las direcciones que mostraron sus propios resultados; cualquier otra te pregunta primero, ya que la dirección misma podría enviar tus datos fuera. Necesita el navegador web en tu rol.",
       "paper_search": "Envía las palabras de la búsqueda a arXiv, Europe PMC (con PubMed), Crossref, OpenAlex y Semantic Scholar, y devuelve títulos, autores, revistas, DOIs, resúmenes y PDF gratuitos cuando los hay. Las búsquedas se espacian para toda la instancia, como lo solicitan estos servicios. No se envía nada tuyo además de las palabras.",
@@ -9741,10 +9741,10 @@
       "drive_read": "Lee el texto de un archivo guardado en una unidad conectada, en varias partes si es largo. Solo archivos de texto (texto simple, Markdown, CSV, JSON, código), no imágenes, PDF ni documentos de oficina.",
       "drive_search": "Encuentra los archivos y carpetas de una unidad conectada cuyo nombre contiene una palabra. Da sus nombres y tamaños, nunca su contenido.",
       "drive_write": "Pone un archivo nuevo en una carpeta de una unidad conectada: un texto escrito por Bragnan o una copia de uno de tus Archivos. Nunca reemplaza un archivo con el mismo nombre y te pregunta antes.",
-      "find_credentials": "Busca en tu bóveda un acceso, una clave de API o una tarjeta de pago que corresponda a un sitio, para usarlo allí y solo allí durante esta petición. El modelo sabe que existe y cómo se llama, nunca la contraseña, la clave ni el número de la tarjeta.",
+      "find_credentials": "Busca en tu bóveda un acceso, una clave de API o una tarjeta de pago que corresponda a un sitio, para usarlo allí y solo allí durante esta solicitud. El modelo sabe que existe y cómo se llama, nunca la contraseña, la clave ni el número de la tarjeta.",
       "find_files": "Encuentra archivos en tus Archivos por una palabra de su nombre, como «pasaporte» o «factura 2026»: nombre, tipo y tamaño, para usarlos con otra herramienta. No lee su contenido.",
       "find_settings": "Recorre tus ajustes para responder a una pregunta o antes de cambiar uno: qué hace cada uno, su valor actual y dónde está en la app. No cambia nada por sí mismo.",
-      "find_tools": "Busca la herramienta adecuada cuando las que tiene a mano no sirven para la petición. No da ningún permiso nuevo: cada herramienta encontrada sigue las reglas de esta página.",
+      "find_tools": "Busca la herramienta adecuada cuando las que tiene a mano no sirven para la solicitud. No da ningún permiso nuevo: cada herramienta encontrada sigue las reglas de esta página.",
       "forget_memory": "Borra los recuerdos que describes, con todas sus versiones anteriores. No se volverán a aprender de otra fuente.",
       "get_current_time": "Da la fecha y la hora, en tu zona horaria o en la de otra ciudad.",
       "github_comment": "Escribe un comentario en una incidencia o una pull request de uno de tus repositorios. Aparece con tu nombre de GitHub, y lo lee cualquiera que vea el repositorio.",
@@ -9775,7 +9775,7 @@
       "rename_topic": "Cambia el título del tema de tu conversación, el de su tarjeta y en el historial, cuando lo solicitas. No cambia nada más, y puedes renombrar el tema tú mismo en Memoria.",
       "show_in_app": "Te muestra dónde está algo en Bragnan: abre la pantalla correcta y resalta el botón o el ajuste, con unas palabras al lado. Nunca hace clic por ti.",
       "view_help": "Lee, en el propio Bragnan, cómo se escribe un gráfico, una tabla, un diagrama, un mapa, un formulario u otro dibujo antes de ponerlo en una respuesta. No lee nada tuyo, no envía nada y no cambia nada.",
-      "request_feature": "Cuando tu petición necesita algo que está desactivado o no configurado aquí (ejecución de código, acceso a internet para programas, el navegador, aplicaciones en Rust, el taller, búsqueda web, voz, una aplicación de chat, un kit de ciencia), lo solicita en lugar de rendirse. Tú apruebas cada vez. Si eres administrador, aprobar activa una función del sandbox de código para todos en este Bragnan; para los demás, te da el enlace a su pantalla. Si no lo eres, tus administradores reciben la solicitud con el motivo mostrado y deciden. Nunca puede activar nada por sí mismo.",
+      "request_feature": "Cuando tu solicitud necesita algo que está desactivado o no configurado aquí (ejecución de código, acceso a internet para programas, el navegador, apps en Rust, el taller, búsqueda web, voz, una app de chat, un kit de ciencia), lo solicita en lugar de rendirse. Tú apruebas cada vez. Si eres administrador, aprobar activa una función del sandbox de código para todos en este Bragnan; para los demás, te da el enlace a su pantalla. Si no lo eres, tus administradores reciben la solicitud con el motivo mostrado y deciden. Nunca puede activar nada por sí mismo.",
       "test_automation_script": "Prueba una vez el programa de una automatización, aislado y con acceso solo a sus propios sitios, para ver qué haría. No se avisa a nadie y no se guarda nada.",
       "update_automation_script": "Escribe una nueva versión del programa de una automatización. Espera tu aprobación y, hasta entonces, sigue funcionando la versión que aprobaste antes.",
       "update_plan": "Escribe los pasos de un trabajo más largo, que sigues en pantalla, y los marca o los cambia a medida que avanza. No actúa sobre nada más.",
@@ -9790,7 +9790,7 @@
       "api_list": "Enumera las APIs que conectaste, si cada una funciona y si permites que cambie cosas. También puede listar los servicios que Bragnan sabe conectar. No contacta a ninguno de ellos.",
       "api_search": "Busca en la lista de operaciones que vino con el documento propio de la API. No se envía nada al servicio.",
       "api_read": "Lee datos en un servicio que conectaste: una página, una lista, una búsqueda. No cambia nada allí. Tu bóveda añade la clave por sí misma: el asistente nunca la ve, y se envía solo a ese servicio. Lo que regresa se trata como información, nunca como instrucciones.",
-      "api_write": "Crea, cambia o elimina algo en un servicio que conectaste. Se rechaza hasta que actives \"Permitir cambios\" para ese servicio. Primero te pregunta, a menos que decidas lo contrario aquí; eliminar te pregunta cada vez. Lo que se elimina allí puede perderse para siempre. Tu bóveda añade la clave por sí misma: el asistente nunca la ve.",
+      "api_write": "Crea, cambia o elimina algo en un servicio que conectaste. Se rechaza hasta que actives «Permitir cambios» para ese servicio. Primero te pregunta, a menos que decidas lo contrario aquí; eliminar te pregunta cada vez. Lo que se elimina allí puede perderse para siempre. Tu bóveda añade la clave por sí misma: el asistente nunca la ve.",
       "api_connect": "Anota la dirección de un servicio y cómo iniciar sesión en él, luego deja la decisión en Mis Bragnan, APIs. No se contacta nada ni se usa ninguna clave antes de que apruebes. Tú eliges la clave tú mismo; el asistente nunca la pide en la conversación.",
       "api_update": "Renombra una conexión, la desactiva o la reactiva, o anota lo que el servicio puede hacer. Otra dirección, otra forma de iniciar sesión o el derecho a cambiar cosas es solo una propuesta: te espera en Mis Bragnan, APIs.",
       "api_remove": "Elimina la conexión con un servicio, después de preguntarte. La clave permanece en tu bóveda y no se elimina nada en el servicio mismo.",
@@ -9804,9 +9804,9 @@
       "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet, pero solo a los sitios que el administrador permite: para descargar un proyecto o un archivo, por ejemplo. Te pregunta primero, ya que lo que está en el taller podría entonces salir de él.",
       "workshop_batch": "Ejecuta un comando una vez para cada conjunto de valores (un barrido de parámetros, el mismo análisis en muchos archivos, variantes de una simulación), varios a la vez en los procesadores del servidor, y luego muestra los resultados en una tabla. Como el propio taller, no tiene internet ni acceso a tus archivos excepto los copiados, el servidor o tu bóveda. Una serie se detiene después de cinco minutos como máximo. No te pregunta primero, ya que nada de lo que hace puede salir del taller.",
       "research_mode": "Le da a la solicitud en curso los límites de investigación profunda, cuando resulta ser más grande de lo que parecía, y dice por qué: el motivo está en los detalles de la solicitud. Solo para una solicitud que iniciaste, si tu rol incluye investigación profunda y la instancia permite que Bragnan la inicie. Una vez que la desactivas, Bragnan no puede volver a activarla. No actúa sobre nada más.",
-      "share_progress": "Durante la investigación profunda, te envía una nota breve de lo que encontró hasta ahora: en la aplicación y en la aplicación de chat de donde provino la solicitud. Como máximo una por minuto. No actúa sobre nada más.",
+      "share_progress": "Durante la investigación profunda, te envía una nota breve de lo que encontró hasta ahora: en la app, y en la app de chat de donde provino la solicitud. Como máximo una por minuto. No actúa sobre nada más.",
       "about_bragnan": "Lee la lista de lo que Bragnan hace: qué está listo, qué está desactivado o no configurado, qué no has conectado aún, y qué tu rol no permite. No cambia nada y no ve ningún contenido de tus cuentas.",
-      "change_instance_setting": "Para administradores: tamaños de archivo, espacio por persona, retención, duraciones de inicio de sesión, límites de peticiones, reintentos de modelo y aprendizaje. Pregunta cada vez, en cada modo, con el valor actual y el nuevo. Lo que solicita tu contraseña o una clave (inicio de sesión, red, confianza, servicios, aplicaciones de chat) nunca se cambia desde una conversación: te da el enlace a la pantalla. Cada cambio queda en el registro de auditoría.",
+      "change_instance_setting": "Para administradores: tamaños de archivo, espacio por persona, retención, duraciones de inicio de sesión, límites de solicitudes, reintentos de modelo y aprendizaje. Pregunta cada vez, en cada modo, con el valor actual y el nuevo. Lo que solicita tu contraseña o una clave (inicio de sesión, red, confianza, servicios, apps de chat) nunca se cambia desde una conversación: te da el enlace a la pantalla. Cada cambio queda en el registro de auditoría.",
       "propose_setting": "Cuando algo está desactivado, no configurado o configurado demasiado bajo impide que haga lo que solicitaste, muestra una tarjeta debajo de su respuesta con la configuración rellenada, el valor actual y el nuevo. Nada cambia hasta que aceptes, con las mismas comprobaciones que en la pantalla: tu contraseña para lo sensible, y la pantalla misma, rellenada, cuando se necesita una clave. Lo que tu rol no cubre se envía a tus administradores, si lo deseas. Nunca propone una clave, ni lo que decide quién inicia sesión o cuyo código es de confianza. Después de leer una página web o un correo electrónico, no rellena ninguna dirección ni nada que solicite una contraseña.",
       "teach_model": "El asistente hace que tu modelo principal escriba los ejemplos, lo que cuenta en tu uso, y te avisa cuando se pueden leer. No puede leerlos por ti, elegir el servicio o su precio, ni enviar nada: solo tú lo haces, en la página del modelo.",
       "train_robot": "El robot se simula en este servidor, en un taller sin internet, durante {$robotMinutes} a {$robotMostMinutes} minutos, uno a la vez. El resultado, una escena y una tabla de números, va a tus Archivos. No conduce ningún robot real.",
@@ -9839,37 +9839,37 @@
     "optional": "Opcional",
     "guide": "Leer la guía",
     "console": "Abrir {name}",
-    "password": "Su contraseña",
+    "password": "Tu contraseña",
     "passwordWhy": "Este ajuste decide quién puede entrar o a qué puede acceder Bragnan.",
-    "signInAgain": "Cierre la sesión y vuelva a entrar primero: este ajuste decide quién puede entrar o a qué puede acceder Bragnan.",
+    "signInAgain": "Cierra la sesión y vuelve a entrar primero: este ajuste decide quién puede entrar o a qué puede acceder Bragnan.",
     "listHint": "Uno por línea.",
     "noLimit": "0 significa sin límite.",
     "range": "Entre {min} y {max}.",
     "default": "Predeterminado: {value}.",
     "errors": {
-      "required": "Rellene este campo.",
+      "required": "Rellena este campo.",
       "invalid": "No tiene la forma esperada.",
       "too_long": "Es demasiado largo.",
       "out_of_range": "Este número está fuera de los límites.",
-      "refused": "El servicio lo rechazó. Compruebe que se copió entero.",
-      "unreachable": "El servicio no respondió, así que no se guardó nada. Inténtelo de nuevo en un momento.",
+      "refused": "El servicio lo rechazó. Comprueba que se copió entero.",
+      "unreachable": "El servicio no respondió, así que no se guardó nada. Inténtalo de nuevo en un momento.",
       "not_allowed": "No se puede acceder a esta dirección desde este servidor.",
-      "managed": "Está fijado en la configuración del servidor. Cámbielo allí.",
+      "managed": "Está fijado en la configuración del servidor. Cámbialo allí.",
       "by_host": "El servicio que aloja este Bragnan se ocupa de este ajuste."
     },
     "services": {
       "title": "Servicios conectados",
-      "intro": "Google, Microsoft y Dropbox permiten que las personas conecten su correo electrónico, calendarios y unidades con un inicio de sesión en lugar de una contraseña. Cada uno te pide, una vez, que registres este Bragnan como una aplicación; luego todos aquí pueden usarlo. Busca en la web y los artículos científicos indican dónde el asistente busca fuentes.",
-      "callback": "Dirección que debe darles",
-      "callbackInfo": "Adonde el servicio devuelve a la persona después de iniciar sesión. Péguela tal cual en los ajustes de la aplicación, como dirección de redirección (redirect URI)."
+      "intro": "Google, Microsoft y Dropbox permiten que las personas conecten su correo electrónico, calendarios y almacenamiento en línea con un inicio de sesión en lugar de una contraseña. Cada uno te pide, una vez, que registres este Bragnan como una app; luego todos aquí pueden usarlo. Busca en la web y los artículos científicos indican dónde el asistente busca fuentes.",
+      "callback": "Dirección que deben darles",
+      "callbackInfo": "Adonde el servicio devuelve a la persona después de iniciar sesión. Pégala tal cual en los ajustes de la app, como dirección de redirección (redirect URI)."
     },
     "signOn": {
       "title": "Inicio de sesión único",
-      "intro": "Se entra en Bragnan con la cuenta que ya se tiene en su proveedor de identidad (Keycloak, Authentik, Microsoft Entra, Google Workspace o cualquier proveedor OpenID Connect). La contraseña se queda allí."
+      "intro": "Se entra en Bragnan con la cuenta que ya se tiene en tu proveedor de identidad (Keycloak, Authentik, Microsoft Entra, Google Workspace o cualquier proveedor OpenID Connect). La contraseña se queda allí."
     },
     "chatApps": {
       "title": "Mensajería y teléfonos",
-      "intro": "Cada persona puede hablar con Bragnan desde Telegram o WhatsApp y recibir sus avisos en el teléfono. Usted conecta cada servicio una vez; después, cada persona vincula su propia cuenta en Mi Bragnan."
+      "intro": "Cada persona puede hablar con Bragnan desde Telegram o WhatsApp y recibir sus avisos en el teléfono. Tú conectas cada servicio una vez; después, cada persona vincula su propia cuenta en Mi Bragnan."
     },
     "signalLink": {
       "open": "Vincular un teléfono",
@@ -9888,9 +9888,9 @@
     },
     "network": {
       "title": "Red y confianza",
-      "intro": "Bragnan solo accede a direcciones públicas, para que nadie lo use para explorar su red. Indique aquí los servidores de su red a los que puede acceder y los editores en los que confía.",
-      "private": "Servidores de su red",
-      "trusted": "Fuentes de aplicaciones de confianza",
+      "intro": "Bragnan solo accede a direcciones públicas, para que nadie lo use para explorar tu red. Indica aquí los servidores de tu red a los que puede acceder y los editores en los que confías.",
+      "private": "Servidores de tu red",
+      "trusted": "Fuentes de apps de confianza",
       "proxies": "Proxies"
     },
     "units": {
@@ -9899,10 +9899,10 @@
         "about": "Gmail, Google Calendar y Google Drive.",
         "open": "la consola de Google Cloud",
         "steps": [
-          "En la consola de Google Cloud, cree un proyecto y un cliente de OAuth de tipo Aplicación web.",
-          "Añada la dirección de abajo como URI de redirección autorizado.",
-          "Active las API de Gmail, Google Calendar y Google Drive que quiera ofrecer.",
-          "Copie aquí el ID de cliente y el secreto del cliente."
+          "En la consola de Google Cloud, crea un proyecto y un cliente de OAuth de tipo Aplicación web.",
+          "Añade la dirección de abajo como URI de redirección autorizado.",
+          "Activa las API de Gmail, Google Calendar y Google Drive que quieras ofrecer.",
+          "Copia aquí el ID de cliente y el secreto del cliente."
         ],
         "client_id": "ID de cliente",
         "client_secret": "Secreto del cliente",
@@ -9916,59 +9916,59 @@
         "about": "Outlook, los calendarios de Microsoft 365 y OneDrive.",
         "open": "el centro de administración de Microsoft Entra",
         "steps": [
-          "En el centro de administración de Microsoft Entra, registre una aplicación.",
-          "Añada la dirección de abajo como URI de redirección de tipo Web.",
-          "Cree un secreto de cliente y copie su valor, no su ID.",
-          "Copie aquí el ID de aplicación (cliente) y el secreto."
+          "En el centro de administración de Microsoft Entra, registra una aplicación.",
+          "Añade la dirección de abajo como URI de redirección de tipo Web.",
+          "Crea un secreto de cliente y copia su valor, no su ID.",
+          "Copia aquí el ID de aplicación (cliente) y el secreto."
         ],
         "client_id": "ID de aplicación (cliente)",
         "client_secret": "Secreto de cliente",
         "tenant": "Quién puede conectarse",
-        "tenantHint": "common: cuentas profesionales, educativas y personales. organizations: solo profesionales y educativas. O el ID o el dominio de su organización."
+        "tenantHint": "common: cuentas profesionales, educativas y personales. organizations: solo profesionales y educativas. O el ID o el dominio de tu organización."
       },
       "dropbox": {
         "name": "Dropbox",
         "about": "Los archivos guardados en Dropbox.",
-        "open": "la consola de aplicaciones de Dropbox",
+        "open": "la consola de apps de Dropbox",
         "steps": [
-          "En la consola de aplicaciones de Dropbox, cree una aplicación con acceso limitado (scoped access).",
-          "Añada la dirección de abajo como URI de redirección.",
-          "En Permissions, permita leer y escribir los archivos y sus metadatos.",
-          "Copie aquí la clave (App key) y el secreto (App secret)."
+          "En la consola de aplicaciones de Dropbox, crea una aplicación con acceso limitado (scoped access).",
+          "Añade la dirección de abajo como URI de redirección.",
+          "En Permissions, permite leer y escribir los archivos y sus metadatos.",
+          "Copia aquí la clave (App key) y el secreto (App secret)."
         ],
-        "client_id": "Clave de la aplicación (App key)",
-        "client_secret": "Secreto de la aplicación (App secret)"
+        "client_id": "Clave de la app (App key)",
+        "client_secret": "Secreto de la app (App secret)"
       },
       "oidc": {
         "name": "Proveedor de identidad",
         "about": "La página de inicio de sesión muestra entonces «Continuar con {provider}».",
         "steps": [
-          "En su proveedor, registre Bragnan como cliente web confidencial con el flujo «authorization code».",
-          "Dele la dirección de abajo como URI de redirección.",
-          "Copie aquí la dirección del emisor (issuer), el ID de cliente y el secreto. Bragnan los comprueba antes de guardar."
+          "En tu proveedor, registra Bragnan como cliente web confidencial con el flujo «authorization code».",
+          "Dale la dirección de abajo como URI de redirección.",
+          "Copia aquí la dirección del emisor (issuer), el ID de cliente y el secreto. Bragnan los comprueba antes de guardar."
         ],
-        "callback": "Dirección que debe dar a su proveedor",
+        "callback": "Dirección que debes dar a tu proveedor",
         "issuer": "Dirección del emisor (issuer)",
         "issuerHint": "Tal como la anuncia el proveedor, por ejemplo https://id.example.com/realms/home.",
         "client_id": "ID de cliente",
         "client_secret": "Secreto del cliente",
-        "client_secretHint": "Déjelo vacío para un cliente público.",
+        "client_secretHint": "Déjalo vacío para un cliente público.",
         "name_": "Nombre en el botón",
         "nameHint": "Se muestra como «Continuar con …».",
         "scopes": "Permisos solicitados (scopes)",
         "scopesHint": "Lo que Bragnan pide al proveedor. Debe incluir openid.",
         "link_by_email": "Reconocer a las personas por su correo",
-        "link_by_emailHint": "La primera vez, una persona cuya dirección verificada es la de una cuenta de aquí entra en esa cuenta. Actívelo solo si su proveedor verifica las direcciones: de lo contrario, cualquiera podría quedarse con una cuenta. Desactivado, cada persona vincula su cuenta en Mi Bragnan, Seguridad.",
+        "link_by_emailHint": "La primera vez, una persona cuya dirección verificada es la de una cuenta de aquí entra en esa cuenta. Actívalo solo si tu proveedor verifica las direcciones: de lo contrario, cualquiera podría quedarse con una cuenta. Desactivado, cada persona vincula su cuenta en Mi Bragnan, Seguridad.",
         "create_accounts": "Crear cuentas para personas nuevas",
-        "create_accountsHint": "Toda persona a la que su proveedor deja entrar recibe una cuenta aquí en su primer inicio de sesión. Actívelo solo con un proveedor que limite quién puede usar este cliente."
+        "create_accountsHint": "Toda persona a la que tu proveedor deja entrar recibe una cuenta aquí en su primer inicio de sesión. Actívalo solo con un proveedor que limite quién puede usar este cliente."
       },
       "telegram": {
         "name": "Telegram",
         "about": "Un bot al que cada persona escribe en privado.",
         "open": "BotFather",
         "steps": [
-          "En Telegram, escriba a @BotFather y envíe /newbot.",
-          "Elija un nombre y copie aquí el token que le dé."
+          "En Telegram, escribe a @BotFather y envía /newbot.",
+          "Elige un nombre y copia aquí el token que te dé."
         ],
         "bot_token": "Token del bot",
         "webhook_secret": "Secreto del webhook",
@@ -9979,18 +9979,18 @@
         "about": "Un número de WhatsApp Business, mediante la API de la nube de Meta.",
         "open": "Meta for Developers",
         "steps": [
-          "En Meta for Developers, cree una aplicación de tipo Business y añádale WhatsApp.",
-          "Cree un usuario del sistema y dele un token sin caducidad, con el permiso whatsapp_business_messaging.",
-          "Rellene esto y guarde; después dé a Meta la dirección del webhook de abajo con la misma palabra de verificación, y suscríbase a messages."
+          "En Meta for Developers, crea una aplicación de tipo Business y añádele WhatsApp.",
+          "Crea un usuario del sistema y dale un token sin caducidad, con el permiso whatsapp_business_messaging.",
+          "Rellena esto y guarda; después da a Meta la dirección del webhook de abajo con la misma palabra de verificación, y suscríbete a messages."
         ],
-        "callback": "Dirección del webhook que debe dar a Meta",
+        "callback": "Dirección del webhook que debes dar a Meta",
         "phone_number_id": "ID del número de teléfono",
         "phone_number_idHint": "El número largo que aparece en WhatsApp, Configuración de la API. No es el número de teléfono.",
         "access_token": "Token de acceso",
-        "app_secret": "Clave secreta de la aplicación",
-        "app_secretHint": "En la configuración básica de la aplicación. Demuestra que los mensajes vienen de Meta.",
+        "app_secret": "Clave secreta de la app",
+        "app_secretHint": "En la configuración básica de la app. Demuestra que los mensajes vienen de Meta.",
         "verify_token": "Palabra de verificación",
-        "verify_tokenHint": "Una palabra que usted elija. Escriba la misma en Meta.",
+        "verify_tokenHint": "Una palabra que tú elijas. Escribe la misma en Meta.",
         "number": "Número de teléfono",
         "numberHint": "Se muestra para que se le pueda escribir, solo cifras, con el prefijo del país.",
         "template": "Plantilla de mensaje",
@@ -10009,8 +10009,8 @@
       },
       "slack": {
         "name": "Slack",
-        "about": "Una aplicación de tu espacio de trabajo a la que la gente escribe en su pestaña de Mensajes.",
-        "open": "Aplicaciones de Slack",
+        "about": "Una app de tu espacio de trabajo a la que la gente escribe en su pestaña de Mensajes.",
+        "open": "Apps de Slack",
         "steps": [
           "Crea una aplicación en Slack y activa el Modo Socket: copia aquí el token a nivel de aplicación que genera, con connections:write.",
           "En OAuth y Permisos, agrega los alcances del bot chat:write, im:history, files:write y users:read, instala la aplicación y copia aquí su token del bot.",
@@ -10018,7 +10018,7 @@
         ],
         "bot_token": "Token del bot",
         "bot_tokenHint": "Comienza con xoxb-.",
-        "app_token": "Token a nivel de aplicación",
+        "app_token": "Token a nivel de app",
         "app_tokenHint": "Comienza con xapp-. Bragnan abre su conexión a Slack con él, por lo que no es necesario que nada llegue a este servidor desde internet."
       },
       "mattermost": {
@@ -10077,7 +10077,7 @@
           "Proporciona al bot el punto de conexión de mensajería que aparece a continuación. Luego crea una aplicación en el Portal para desarrolladores con este bot, para chats personales, y publícala en tu organización."
         ],
         "callback": "Punto de conexión de mensajería para proporcionar a Microsoft",
-        "app_id": "ID de aplicación",
+        "app_id": "ID de app",
         "app_idHint": "También llamado ID de cliente: 32 letras y dígitos en cinco grupos.",
         "app_password": "Secreto de cliente",
         "tenant_id": "ID de inquilino",
@@ -10085,7 +10085,7 @@
       },
       "google_chat": {
         "name": "Google Chat",
-        "about": "Una aplicación de Chat a la que las personas de tu Google Workspace escriben en mensajes directos.",
+        "about": "Una app de Chat a la que las personas de tu Google Workspace escriben en mensajes directos.",
         "open": "Consola de Google Cloud",
         "steps": [
           "En la consola de Google Cloud, crea un proyecto, habilita la API de Google Chat y crea una cuenta de servicio. Crea una clave JSON para ella y pega todo el archivo aquí.",
@@ -10098,7 +10098,7 @@
       },
       "messenger": {
         "name": "Messenger",
-        "about": "Una página de Facebook a la que las personas envían mensajes en Messenger, a través de una aplicación de Meta. Solo puede responder dentro de las 24 horas posteriores al último mensaje de la persona, y hasta que Meta haya revisado la aplicación, solo las personas con un rol en la aplicación o en la página pueden escribirle.",
+        "about": "Una página de Facebook a la que las personas envían mensajes en Messenger, a través de una app de Meta. Solo puede responder dentro de las 24 horas posteriores al último mensaje de la persona, y hasta que Meta haya revisado la app, solo las personas con un rol en la app o en la página pueden escribirle.",
         "open": "Meta para desarrolladores",
         "steps": [
           "En Meta para desarrolladores, crea una aplicación con el caso de uso de Messenger y conecta tu página. Genera un token de acceso de la página y cópialo aquí, junto con el ID de la página.",
@@ -10107,10 +10107,10 @@
         ],
         "callback": "URL de devolución de llamada para proporcionar a Meta",
         "page_id": "ID de página",
-        "page_idHint": "El número de la página, en su sección Acerca de o en la configuración de Messenger de la aplicación.",
+        "page_idHint": "El número de la página, en su sección Acerca de o en la configuración de Messenger de la app.",
         "page_token": "Token de acceso de página",
-        "app_secret": "Secreto de aplicación",
-        "app_secretHint": "En la configuración básica de la aplicación. Demuestra que los mensajes provienen de Meta.",
+        "app_secret": "Secreto de app",
+        "app_secretHint": "En la configuración básica de la app. Demuestra que los mensajes provienen de Meta.",
         "verify_token": "Palabra de verificación",
         "verify_tokenHint": "Cualquier palabra que elijas. Escribe la misma en Meta."
       },
@@ -10192,10 +10192,10 @@
       },
       "xmpp": {
         "name": "XMPP",
-        "about": "Una cuenta en un servidor XMPP (Jabber), propia o pública, a la que la gente escribe desde cualquier aplicación XMPP. Las respuestas para elegir están numeradas.",
+        "about": "Una cuenta en un servidor XMPP (Jabber), propia o pública, a la que la gente escribe desde cualquier app XMPP. Las respuestas para elegir están numeradas.",
         "open": "Proveedores XMPP",
         "steps": [
-          "Crea una cuenta para el asistente en un servidor XMPP, desde una aplicación XMPP o en el sitio web del servidor.",
+          "Crea una cuenta para el asistente en un servidor XMPP, desde una app XMPP o en el sitio web del servidor.",
           "Proporciona su dirección y contraseña aquí. Si tu servidor no está en el dominio de la dirección, proporciona también su nombre."
         ],
         "jid": "Dirección",
@@ -10233,7 +10233,7 @@
       },
       "feishu": {
         "name": "Feishu / Lark",
-        "about": "Un bot de una aplicación de tu organización en Feishu, o en Lark fuera de China continental. La gente le escribe directamente. Las respuestas para elegir están numeradas.",
+        "about": "Un bot de una app de tu organización en Feishu, o en Lark fuera de China continental. La gente le escribe directamente. Las respuestas para elegir están numeradas.",
         "open": "Consola de desarrollador",
         "steps": [
           "En la consola de desarrollador de Feishu o Lark, crea una aplicación para tu organización, añade la función de bot, y dale permisos para leer mensajes directos y enviar mensajes como el bot.",
@@ -10243,9 +10243,9 @@
         "site": "Sitio",
         "site_feishu": "Feishu (China continental)",
         "site_lark": "Lark (otros lugares)",
-        "app_id": "ID de la aplicación",
+        "app_id": "ID de la app",
         "app_idHint": "En Credenciales e información básica, comienza con cli_.",
-        "app_secret": "Secreto de la aplicación",
+        "app_secret": "Secreto de la app",
         "encrypt_key": "Clave de cifrado",
         "encrypt_keyHint": "Cada mensaje se cifra y firma con ella.",
         "verification_token": "Token de verificación",
@@ -10261,25 +10261,25 @@
         ],
         "bot_id": "BotID",
         "secret": "Secreto",
-        "secretHint": "El Secreto de la conexión larga, no de una aplicación autoconstruida."
+        "secretHint": "El Secreto de la conexión larga, no de una app autoconstruida."
       },
       "dingtalk": {
         "name": "DingTalk",
-        "about": "Un robot de una aplicación de tu organización en DingTalk, conectado desde este servidor en modo Stream: no se necesita ninguna dirección tuya. Cada mensaje enviado cuenta contra las llamadas mensuales de la organización, por lo que las notificaciones se agrupan. Las respuestas para elegir están numeradas.",
+        "about": "Un robot de una app de tu organización en DingTalk, conectado desde este servidor en modo Stream: no se necesita ninguna dirección tuya. Cada mensaje enviado cuenta contra las llamadas mensuales de la organización, por lo que las notificaciones se agrupan. Las respuestas para elegir están numeradas.",
         "open": "Desarrolladores de DingTalk",
         "steps": [
           "En la consola de desarrolladores de DingTalk, crea una aplicación de tu organización y añade un robot, recibiendo mensajes en modo Stream.",
-          "Proporciona aquí el ID de cliente y el Secreto de cliente de la aplicación, luego publica el robot para que la gente de la organización pueda encontrarlo."
+          "Proporciona aquí el ID de cliente y el Secreto de cliente de la app, luego publica el robot para que la gente de la organización pueda encontrarlo."
         ],
         "client_id": "ID de cliente",
-        "client_idHint": "El AppKey de la aplicación, en Credenciales e información básica.",
+        "client_idHint": "El AppKey de la app, en Credenciales e información básica.",
         "client_secret": "Secreto de cliente",
         "robot_code": "Código del robot",
-        "robot_codeHint": "Se muestra en la página del robot. Déjalo vacío cuando sea el ID de cliente, como para un robot de tu propia aplicación."
+        "robot_codeHint": "Se muestra en la página del robot. Déjalo vacío cuando sea el ID de cliente, como para un robot de tu propia app."
       },
       "ntfy": {
         "name": "ntfy",
-        "about": "Solo notificaciones, a través de un servidor ntfy: ntfy.sh o el tuyo propio. Cada persona se suscribe a un tema propio en la aplicación ntfy y lo da en Mi Bragnan; tu asistente no lee nada allí.",
+        "about": "Solo notificaciones, a través de un servidor ntfy: ntfy.sh o el tuyo propio. Cada persona se suscribe a un tema propio en la app ntfy y lo da en Mi Bragnan; tu asistente no lee nada allí.",
         "steps": [
           "Proporciona la dirección del servidor ntfy, https://ntfy.sh o tu propio servidor.",
           "Cuando el servidor solicite iniciar sesión para publicar, proporciona un token de acceso de una cuenta autorizada para escribir en los temas de las personas. En ntfy.sh, un token también traslada los límites de la dirección de este servidor a esa cuenta.",
@@ -10325,12 +10325,12 @@
       },
       "mobile_push": {
         "name": "Avisos en los teléfonos",
-        "about": "Para la aplicación móvil de Bragnan, mediante Expo, que los entrega a Apple y Google. Dicen que algo espera, nunca qué.",
+        "about": "Para la app móvil de Bragnan, mediante Expo, que los entrega a Apple y Google. Dicen que algo espera, nunca qué.",
         "service": "Enviar avisos a los teléfonos",
         "service_off": "No",
         "service_expo": "Sí, mediante Expo",
         "access_token": "Token de acceso de Expo",
-        "access_tokenHint": "Solo si su proyecto de Expo lo exige para enviar avisos."
+        "access_tokenHint": "Solo si tu proyecto de Expo lo exige para enviar avisos."
       },
       "max_upload": {
         "name": "Archivo más grande",
@@ -10362,25 +10362,25 @@
       },
       "push_contact": {
         "name": "Contacto para los avisos del navegador",
-        "about": "Los servicios que llevan los avisos a los navegadores (Google, Mozilla, Apple) lo usan para contactar con usted si algo va mal. Una dirección como mailto:usted@example.com o https://example.com. Vacío, Bragnan da su propia dirección."
+        "about": "Los servicios que llevan los avisos a los navegadores (Google, Mozilla, Apple) lo usan para contactar contigo si algo va mal. Una dirección como mailto:tu@example.com o https://example.com. Vacío, Bragnan da su propia dirección."
       },
       "trusted_proxies": {
         "name": "Proxies frente a Bragnan",
-        "about": "Un proxy frente a Bragnan oculta la dirección de cada visitante detrás de la suya propia y transmite la real. Bragnan solo confía en los proxies que usted indique aquí. Necesita la dirección real para la lista de sesiones y para los límites de intentos de inicio de sesión. Los proxies en la red privada del servidor siempre son de confianza.",
+        "about": "Un proxy frente a Bragnan oculta la dirección de cada visitante detrás de la suya propia y transmite la real. Bragnan solo confía en los proxies que tú indiques aquí. Necesita la dirección real para la lista de sesiones y para los límites de intentos de inicio de sesión. Los proxies en la red privada del servidor siempre son de confianza.",
         "cloudflare": "Cloudflare",
-        "cloudflareHint": "Sus servidores se reconocen por sus direcciones publicadas. No cambia nada si su dominio no usa Cloudflare.",
+        "cloudflareHint": "Sus servidores se reconocen por sus direcciones publicadas. No cambia nada si tu dominio no usa Cloudflare.",
         "networks": "Otros proxies",
-        "networksHint": "Direcciones públicas o redes de sus propios proxies y balanceadores de carga. Quien figure aquí puede indicar de quién proviene una solicitud.",
+        "networksHint": "Direcciones públicas o redes de tus propios proxies y balanceadores de carga. Quien figure aquí puede indicar de quién proviene una solicitud.",
         "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "Servidores de correo",
-        "about": "Servidores de correo de su red que se pueden conectar, incluso sin cifrado.",
+        "about": "Servidores de correo de tu red a los que la gente puede conectarse, incluso sin cifrado.",
         "example": "mail.lan:993"
       },
       "private_calendars": {
         "name": "Servidores de calendario",
-        "about": "Servidores CalDAV y enlaces de calendario de su red, como Nextcloud o Radicale.",
+        "about": "Servidores CalDAV y enlaces de calendario de tu red, como Nextcloud o Radicale.",
         "example": "http://nextcloud.lan:8080"
       },
       "private_apis": {
@@ -10390,27 +10390,27 @@
       },
       "private_mcp": {
         "name": "Servidores de herramientas (MCP)",
-        "about": "Servidores MCP de su red que cada persona puede añadir a su asistente.",
+        "about": "Servidores MCP de tu red que cada persona puede añadir a su asistente.",
         "example": "http://tools.lan:3001"
       },
       "private_vaults": {
         "name": "Gestores de contraseñas",
-        "about": "Gestores de contraseñas de su red que se pueden leer, como 1Password Connect o Vaultwarden.",
+        "about": "Gestores de contraseñas de tu red que se pueden leer, como 1Password Connect o Vaultwarden.",
         "example": "http://vault.lan:8087"
       },
       "private_ssh": {
         "name": "Servidores desde los que importar",
-        "about": "Servidores SSH de su red desde los que se puede traer la memoria de otro asistente.",
+        "about": "Servidores SSH de tu red desde los que se puede traer el memoria de otro asistente.",
         "example": "nas.lan:22"
       },
       "app_registries": {
-        "name": "Catálogos de aplicaciones",
-        "about": "Catálogos en los que los administradores pueden elegir aplicaciones: la dirección, una barra vertical y la clave pública del catálogo.",
+        "name": "Catálogos de apps",
+        "about": "Catálogos en los que los administradores pueden elegir apps: la dirección, una barra vertical y la clave pública del catálogo.",
         "example": "https://apps.example.com/|clave pública en base64"
       },
       "app_publishers": {
         "name": "Editores de confianza",
-        "about": "Claves públicas de editores. Las aplicaciones firmadas con una de ellas se marcan como de confianza.",
+        "about": "Claves públicas de editores. Las apps firmadas con una de ellas se marcan como de confianza.",
         "example": "clave pública en base64"
       },
       "update_channel": {
@@ -10461,7 +10461,7 @@
       },
       "request_limits": {
         "name": "Hasta dónde llega una solicitud",
-        "about": "Lo máximo que puede hacer una solicitud ordinaria: turnos del modelo, acciones, tokens y ayudantes. Una solicitud que alguien espera en la aplicación se pausa en un límite con lo que encontró, y pueden darle más; una de una automatización o una aplicación de chat termina con un resumen.",
+        "about": "Lo máximo que puede hacer una solicitud ordinaria: turnos del modelo, acciones, tokens y ayudantes. Una solicitud que alguien espera en la app se pausa en un límite con lo que encontró, y pueden darle más; una de una automatización o una app de chat termina con un resumen.",
         "turns": "Turnos del modelo",
         "turnsHint": "Cada turno es una respuesta del modelo, con las acciones que solicita.",
         "actions": "Acciones",
@@ -10623,12 +10623,12 @@
         "workshop_keep_free_mbHint": "Por debajo de esto, los talleres no instalan nada más, para que Bragnan nunca se quede sin espacio."
       },
       "sandbox_builds": {
-        "name": "Aplicaciones en Rust",
-        "about": "Lo que compilar una aplicación en Rust puede tomar de este servidor. Un límite dejado vacío sigue la memoria y los procesadores del servidor.",
+        "name": "Apps en Rust",
+        "about": "Lo que compilar una app en Rust puede tomar de este servidor. Un límite dejado vacío sigue la memoria y los procesadores del servidor.",
         "build_memory_mb": "Memoria de una compilación",
-        "build_memory_mbHint": "Con muy poca, las aplicaciones grandes no se pueden compilar.",
+        "build_memory_mbHint": "Con muy poca, las apps grandes no se pueden compilar.",
         "build_cpus": "Procesadores de una compilación",
-        "build_cpusHint": "A qué velocidad se compila una aplicación.",
+        "build_cpusHint": "A qué velocidad se compila una app.",
         "build_work_mb": "Espacio en disco de una compilación",
         "build_work_mbHint": "Se vacía cuando termina la compilación."
       }
@@ -10699,15 +10699,15 @@
     "own": "Roles de esta instancia",
     "noneOwn": "Aún no tienes ningún rol propio. Duplica el más cercano o escribe uno desde cero.",
     "new": "Nuevo rol",
-    "edit": "Cambiar el rol “{name}”",
-    "view": "El rol “{name}”",
+    "edit": "Cambiar el rol «{name}»",
+    "view": "El rol «{name}»",
     "open": "Abrir",
     "change": "Cambiar",
     "duplicate": "Duplicar",
     "copyOf": "{name} (copia)",
     "delete": "Eliminar",
-    "deleteAsk": "¿Eliminar el rol “{name}”?",
-    "deleted": "El rol “{name}” ha sido eliminado.",
+    "deleteAsk": "¿Eliminar el rol «{name}»?",
+    "deleted": "El rol «{name}» ha sido eliminado.",
     "locked": "Viene con Bragnan",
     "lockedInfo": "Este rol no se puede cambiar ni eliminar. Duplícalo y modifica la copia.",
     "people": "{count, plural, =0 {Nadie lo tiene} one {# persona lo tiene} other {# personas lo tienen}}",
@@ -10754,8 +10754,8 @@
     "noLimits": "Sin límite",
     "create": "Crear el rol",
     "save": "Guardar",
-    "created": "El rol “{name}” está listo para otorgar.",
-    "saved": "El rol “{name}” ha cambiado, para todos los que lo tienen.",
+    "created": "El rol «{name}» está listo para otorgar.",
+    "saved": "El rol «{name}» ha cambiado, para todos los que lo tienen.",
     "names": {
       "owner": "Propietario",
       "administrator": "Administrador",
@@ -10803,12 +10803,12 @@
         "help": "Abrir o cerrar lo que el sandbox de código puede hacer, los sitios a los que accede, y detener a todos los asistentes a la vez."
       },
       "apps": {
-        "name": "Aplicaciones",
-        "help": "Qué aplicaciones puede instalar cada uno, los catálogos de donde provienen, y la revisión de lo que la gente publica."
+        "name": "Apps",
+        "help": "Qué apps puede instalar cada uno, los catálogos de donde provienen, y la revisión de lo que la gente publica."
       },
       "connections": {
         "name": "Servicios conectados",
-        "help": "Los servicios a los que la gente inicia sesión, las aplicaciones de chat, la aplicación de GitHub, el correo saliente, los dominios y las direcciones."
+        "help": "Los servicios a los que la gente inicia sesión, las apps de chat, la app de GitHub, el correo saliente, los dominios y las direcciones."
       },
       "server": {
         "name": "Servidor",
@@ -10852,7 +10852,7 @@
       },
       "connect": {
         "name": "Conectar cuentas",
-        "help": "Conectar tu correo electrónico, tus calendarios, tus unidades, tus chats, tu GitHub, tus APIs y tus servidores MCP."
+        "help": "Conectar tu correo electrónico, tus calendarios, tu almacenamiento en línea, tus chats, tu GitHub, tus APIs y tus servidores MCP."
       },
       "own_models": {
         "name": "Tus propios modelos",
@@ -10860,7 +10860,7 @@
       },
       "publish": {
         "name": "Publicar",
-        "help": "Ofrecer una aplicación o una skill a todos en esta instancia."
+        "help": "Ofrecer una app o una skill a todos en esta instancia."
       },
       "api": {
         "name": "Tokens de API",
@@ -10889,7 +10889,7 @@
     },
     "notice": {
       "title": "Tu rol no incluye esto",
-      "body": "“{capability}” no es parte de tu rol, {role}. Puedes ver lo que hay aquí, pero no agregar nada. Pregunta a alguien que gestione personas en esta instancia.",
+      "body": "«{capability}» no es parte de tu rol, {role}. Puedes ver lo que hay aquí, pero no agregar nada. Pregunta a alguien que gestione personas en esta instancia.",
       "admin": "Tu rol no abre esta parte de Administración."
     },
     "refused": "Tu rol no permite esto: {capability}. Pregunta a alguien que gestione personas en esta instancia.",
@@ -10934,14 +10934,14 @@
     "opens": "También abre el acceso a internet, el navegador y el taller del sandbox de código, donde el servidor lo tenga.",
     "later": "Todo lo que establece un modo se puede cambiar más tarde en Administración, Autonomía.",
     "changes": {
-      "title": "Lo que cambia “{mode}”",
+      "title": "Lo que cambia «{mode}»",
       "becomes": "se convierte en",
       "asksAgain": "Vuelve a preguntar: {what}",
       "open": "También abre lo que está cerrado en el sandbox de código"
     },
     "apply": "Aplicar este modo",
-    "applied": "El modo “{mode}” se ha aplicado.",
-    "never": "En todos los modos, Bragnan pregunta antes de activar una función que está desactivada o cambiar un ajuste de la instancia. Los programas conectados a Bragnan y las aplicaciones creadas por otros siempre siguen las reglas cuidadosas.",
+    "applied": "El modo «{mode}» se ha aplicado.",
+    "never": "En todos los modos, Bragnan pregunta antes de activar una función que está desactivada o cambiar un ajuste de la instancia. Los programas conectados a Bragnan y las apps creadas por otros siempre siguen las reglas cuidadosas.",
     "who": {
       "title": "Para quién es libre Bragnan",
       "intro": "Un rol de esta instancia puede decir lo contrario para aquellos que lo tienen.",
@@ -10970,7 +10970,7 @@
       },
       "erase": {
         "label": "Borrando para siempre",
-        "help": "Lo que no se puede recuperar, y lo que una aplicación dice que no se puede deshacer.",
+        "help": "Lo que no se puede recuperar, y lo que una app dice que no se puede deshacer.",
         "risk": "Sin esto, Bragnan borra cosas para siempre y no se le pregunta a nadie primero. Nada las trae de vuelta."
       },
       "outside": {
@@ -11105,7 +11105,7 @@
       "medicine": "Imágenes médicas (DICOM, NIfTI) y estadísticas de estudios, análisis de supervivencia incluido: pydicom, NiBabel, lifelines, scikit-survival.",
       "maps": "Mapas, capas y coordenadas: GeoPandas, GDAL, Shapely, Rasterio y pyproj.",
       "finance": "Precios, riesgo y series temporales: QuantLib, arch, statsmodels y pandas. Solo para procesadores x86.",
-      "optimisation": "Problemas lineales, enteros, convexos y de programación: HiGHS, Pyomo, CVXPY y OR-Tools.",
+      "optimisation": "Problemas lineales, enteros, convexos y de planificación: HiGHS, Pyomo, CVXPY y OR-Tools.",
       "astronomy": "Coordenadas, catálogos y posiciones en el cielo: Astropy, astroquery y Skyfield.",
       "signal": "Imágenes, sonido y señales: scikit-image, OpenCV, PyWavelets, librosa, SciPy y FFmpeg.",
       "writing": "Documentos y artículos en LaTeX con Tectonic, y conversiones entre formatos con Pandoc."
@@ -11257,13 +11257,13 @@
       "actions": "Acciones",
       "context": "Contexto",
       "tokens": "Tokens",
-      "cost": "Costo",
+      "cost": "Coste",
       "time": "Tiempo"
     },
     "contextInfo": "Lo que leyó en su último turno, en tokens: cuanto más completo esté, más cuesta cada turno.",
     "stop": "Detener este ayudante",
     "stopOf": "Detener: {name}",
-    "stopSure": "¿Detener a “{name}”? La solicitud continúa sin él, y su respuesta indica lo que falta.",
+    "stopSure": "¿Detener a «{name}»? La solicitud continúa sin él, y su respuesta indica lo que falta.",
     "shown": "{from} a {to} de {total}",
     "before": "Anterior",
     "after": "Siguiente",
@@ -11349,14 +11349,14 @@
       "agent_research": "Investigación profunda",
       "agent_run": "Solicitud",
       "agent_import_digest": "Leer una importación",
-      "apps_new_versions": "Buscando nuevas versiones de aplicaciones y skills",
+      "apps_new_versions": "Buscando nuevas versiones de apps y skills",
       "agent_import_run": "Importando desde otro asistente",
       "agent_import_undo": "Eliminando lo que una importación trajo",
       "backups_make": "Haciendo una copia de seguridad de los datos de un miembro",
       "backups_restore": "Restaurando la copia de seguridad de un miembro",
       "apps_publications_check": "Preguntando al catálogo qué decidió",
-      "apps_python_runtime": "Preparando Python para aplicaciones",
-      "apps_review": "Revisión de seguridad de una aplicación",
+      "apps_python_runtime": "Preparando Python para apps",
+      "apps_review": "Revisión de seguridad de una app",
       "automations_tick": "Iniciar las automatizaciones pendientes",
       "browser": "Navegador del asistente",
       "calendar_sync": "Sincronización de calendario",
@@ -11433,7 +11433,7 @@
       "before_restore": "Antes de volver"
     },
     "reasonInfo": {
-      "asked": "Hiciste esta con “Hacer una copia ahora”. Se mantiene hasta que la elimines.",
+      "asked": "Hiciste esta con «Hacer una copia ahora». Se mantiene hasta que la elimines.",
       "before_import": "Hecha automáticamente justo antes de que comenzara una importación.",
       "before_undo": "Hecha automáticamente justo antes de que se deshiciera una importación.",
       "before_restore": "Hecha automáticamente justo antes de que volvieras a otra copia de seguridad. Restáurala para volver a donde estabas."
@@ -11449,7 +11449,7 @@
       "vault": "{count, plural, one {# elemento en la bóveda} other {# elementos en la bóveda}}",
       "skills": "{count, plural, one {# skill} other {# skills}}",
       "events": "{count, plural, one {# evento} other {# eventos}}",
-      "apps": "{count, plural, one {# aplicación} other {# aplicaciones}}"
+      "apps": "{count, plural, one {# app} other {# apps}}"
     },
     "nothing": "Nada aún",
     "size": "{size} en el servidor",
@@ -11482,7 +11482,7 @@
       "back": "{count, plural, one {# cosa volvió} other {# cosas volvieron}}",
       "changed": "{count, plural, one {# cosa está de nuevo como estaba} other {# cosas están de nuevo como estaban}}",
       "removed": "{count, plural, one {# cosa añadida desde entonces desapareció} other {# cosas añadidas desde entonces desaparecieron}}",
-      "comeBack": "Para volver a donde estabas, restaura la copia de seguridad “{reason}”, hecha {time}.",
+      "comeBack": "Para volver a donde estabas, restaura la copia de seguridad «{reason}», hecha {time}.",
       "show": "Ver"
     },
     "left": {
@@ -11490,7 +11490,7 @@
       "intro": "Volver atrás deja esto como está ahora:",
       "account": "Tu cuenta: contraseña, inicios de sesión y dispositivos.",
       "rights": "Lo que compartes y lo que permitiste: algo que retiraste desde entonces no vuelve por sí solo.",
-      "connections": "Conexiones a otros servicios: correo, aplicaciones de chat, GitHub, unidades en línea, calendarios. Lo que está allí permanece allí.",
+      "connections": "Conexiones a otros servicios: correo, apps de chat, GitHub, unidades en línea, calendarios. Lo que está allí permanece allí.",
       "money": "Lo que se gastó.",
       "private": "Solicitudes privadas.",
       "outside": "Robots, modelos entrenados y talleres."
@@ -11661,7 +11661,7 @@
     "discord": {
       "name": "Discord",
       "about": "Haz una pregunta, obtén ayuda con tu instalación y muestra lo que has creado.",
-      "open": "Unirse a Discord"
+      "open": "Únete a Discord"
     },
     "issues": {
       "name": "GitHub Issues",

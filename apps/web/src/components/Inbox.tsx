@@ -171,8 +171,9 @@ function SubjectList({ enabled, onOpen }: { enabled: boolean; onOpen: (id: strin
   const [reminding, setReminding] = useState(false);
   return (
     <>
-      <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
-        <h2 className="m-0 flex-1 text-[15px] font-semibold">{t("title")}</h2>
+      {/* Where a language needs the room, the button goes under the title, which stays on one line. */}
+      <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 border-b border-line px-4 py-3">
+        <h2 className="m-0 flex-1 text-[15px] font-semibold whitespace-nowrap">{t("title")}</h2>
         <Tooltip label={t("reminders.new")}>
           <ActionIcon
             variant="subtle"

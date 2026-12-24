@@ -129,7 +129,7 @@ fn live_help() -> String {
          the key never leaves it. A source only reads: GET, a GraphQL query, a POST that only searches.\n\
          Values: \"{{{{/a/b}}}}\" is a JSON pointer in the answer of the API; alone it keeps its type, in a \
          text it is written in it. A list: {{\"each\": \"/orders\", \"most\": 20, \"give\": …}} writes give for \
-         each entry, where pointers start from the entry, {{{{^/x}}}} from the whole answer and {{{{}}}} is the \
+         each entry (\"each\": \"\" when the answer itself is the list), where pointers start from the entry, {{{{^/x}}}} from the whole answer and {{{{}}}} is the \
          entry itself; the entries of an object are {{key, value}}. A card's say holds no value of the API.\n\
          source: {source}\n\nExample:\n```view:table\n{example}\n```\n\n\
          Buttons: an action of a form or of a card may have a call, which sends to an API the person \
