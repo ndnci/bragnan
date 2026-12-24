@@ -214,6 +214,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("budget_alerts", MONEY),
     ("budget_reservations", MONEY),
     ("run_writing", PASSING),
+    ("proposals", PASSING),
     ("browser_sessions", PASSING),
     ("notifications", PASSING),
     ("notification_deliveries", PASSING),
@@ -230,7 +231,6 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("app_registry_state", INSTANCE),
     ("audit_log", INSTANCE),
     ("backup_runs", INSTANCE),
-    ("feature_requests", INSTANCE),
     ("host_strain", INSTANCE),
     ("install_count", INSTANCE),
     ("instance_domains", INSTANCE),
@@ -284,6 +284,7 @@ pub const ASIDE: &[(&str, Option<&str>)] = &[
     ("skills", Some("name = id::text")),
     ("sources", Some("content_hash = md5(id::text) || md5(id::text)")),
     ("task_labels", Some("name = id::text")),
+    ("tasks", Some("repeated_from = NULL")),
 ];
 
 /// A column that goes with a link: one is empty when the other is.
