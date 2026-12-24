@@ -1759,6 +1759,7 @@
     },
     "say": {
       "queued": "Jeg leser meldingen din.",
+      "held": "Jeg venter på en plass.",
       "doing": "{what}…",
       "answering": "Jeg skriver svaret.",
       "done": "{count, plural, one {Utført på én handling.} other {Utført på # handlinger.}}",
@@ -1825,6 +1826,42 @@
       "over": "Denne forespørselen er over.",
       "researchNotAllowed": "Rollen din inkluderer ikke dyp forskning."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Ingen plass er ledig for å kjøre et program.} one {Den eneste plassen for å kjøre et program er opptatt.} other {Alle de # plassene for å kjøre et program er opptatt.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Ingen annen workshop kan være åpen nå.} one {Den eneste workshopen som kan være åpen, er i bruk.} other {Alle # workshoper som kan være åpne, er i bruk.}}",
+      "requests_at_once": "{limit, plural, =0 {Du har så mange forespørsler under arbeid som mulig.} one {Du kan ha én forespørsel under arbeid om gangen.} other {Du har {used} forespørsler under arbeid, og # er maks samtidig.}}",
+      "worker_full": "Serveren jobber allerede med så mange forespørsler som den kan samtidig.",
+      "server_strained": "Serveren har mer arbeid enn den kan håndtere akkurat nå: alt går tregere.",
+      "storage_quota": "Lagringsplassen din er full.",
+      "file_size": "{limit, plural, =0 {Denne filen er større enn denne Bragnan godtar.} other {Denne filen er større enn # MB, maksimum denne Bragnan godtar.}}",
+      "service_unreachable": "En del av serveren som trengs til dette, svarer ikke."
+    },
+    "names": {
+      "sandbox_programs": "Plasser for å kjøre programmer",
+      "sandbox_workshops": "Åpne verksteder",
+      "requests_at_once": "Forespørsler under arbeid for én person",
+      "worker_full": "Forespørsler under arbeid på serveren",
+      "server_strained": "Belastning på serveren",
+      "storage_quota": "Lagring for én person",
+      "file_size": "Størrelse på en fil",
+      "service_unreachable": "Deler av serveren"
+    },
+    "buttons": {
+      "sandbox_workshops": "Se verkstedet",
+      "requests_at_once": "Se mine forespørsler",
+      "worker_full": "Se hva serveren gjør",
+      "server_strained": "Se hva serveren gjør",
+      "storage_quota": "Åpne Filer",
+      "service_unreachable": "Åpne Helse"
+    },
+    "wait": "Det fortsetter av seg selv så snart det går.",
+    "waited": "Ventetid: {time}.",
+    "raise": "Endre grensen",
+    "room": "{count, plural, one {Denne serveren kan ta # om gangen.} other {Denne serveren kan ta opptil # om gangen.}}",
+    "noRoom": "Denne serveren har ikke plass til flere: bare en større server ville tillate det.",
+    "ask": "Personene som driver denne Bragnan, kan tillate mer."
   },
   "cards": {
     "title": "Forespørsler",
@@ -4636,6 +4673,13 @@
           "publications": "Forespørsel til katalogen om hvorvidt appene og ferdighetene som ble sendt til den ble akseptert",
           "other": "Noe annet"
         }
+      },
+      "limits": {
+        "title": "Grenser som ofte nås",
+        "ok": "Ingen de siste syv dagene: ingen måtte vente på en plass.",
+        "warning": "{count, plural, one {Folk ventet ofte på grunn av denne grensen de siste syv dagene.} other {Folk ventet ofte på grunn av disse grensene de siste syv dagene.}}",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det regnes ikke som OK.",
+        "item": "{what}: nådd {times, plural, one {# gang} other {# ganger}} siden {since}."
       },
       "web_search": {
         "title": "Nettsøk",

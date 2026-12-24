@@ -65,7 +65,7 @@ import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
 import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
-import { RunDone, RunNow } from "@/ui/run/RunNow";
+import { RunDone, RunHeld, RunNow } from "@/ui/run/RunNow";
 import { Sent } from "@/ui/pictures";
 import { Asked } from "@/ui/run/Bubble";
 import { RunSteps } from "@/ui/run/RunSteps";
@@ -654,6 +654,7 @@ export default function Chat() {
                   {turn.view.phase === "paused" && turn.view.limit && (
                     <AtLimit runId={turn.runId} limit={turn.view.limit} />
                   )}
+                  {!isTerminal(turn.view.phase) && <RunHeld runId={turn.runId} view={turn.view} />}
                   {/* The last one is stopped where the person writes. */}
                   {turn !== last && !isTerminal(turn.view.phase) && (
                     <View style={styles.status}>

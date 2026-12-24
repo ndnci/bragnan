@@ -39,6 +39,7 @@ pub mod server;
 pub mod session;
 #[cfg(feature = "testing")]
 pub mod testing;
+pub mod waiting;
 pub mod workshop;
 
 use serde::{Deserialize, Serialize};

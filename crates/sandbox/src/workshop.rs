@@ -34,8 +34,6 @@ use crate::session::{IDLE_WORKSHOP, Launch, MAX_LIFE_WORKSHOP, Sessions};
 
 /// Snapshots kept for each workshop.
 pub const SNAPSHOTS: usize = 3;
-/// How long opening waits for a free place.
-const QUEUE_WAIT: Duration = Duration::from_secs(30);
 /// How long the first measure may take (a large home, a cold disk).
 const FIRST_MEASURE: Duration = Duration::from_secs(60);
 /// How long an archive of the home may take to write or to unpack.
@@ -244,6 +242,7 @@ impl Workshops {
         sessions: &Sessions,
         id: Uuid,
         req: &OpenRequest,
+        wait: Duration,
     ) -> Result<String, RunError> {
         let w = ready(settings)?;
         if req.kits.len() > 30 || !req.kits.iter().all(|k| kits::valid_folder(k)) {
@@ -261,7 +260,7 @@ impl Workshops {
         }
         self.finish(docker, settings, sessions, id, slot.take()).await;
 
-        let permit = tokio::time::timeout(QUEUE_WAIT, self.places.semaphore().clone().acquire_owned())
+        let permit = tokio::time::timeout(wait, self.places.semaphore().clone().acquire_owned())
             .await
             .map_err(|_| RunError::Busy)?
             .map_err(|_| RunError::Busy)?;

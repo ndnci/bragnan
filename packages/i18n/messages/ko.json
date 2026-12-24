@@ -1759,6 +1759,7 @@
     },
     "say": {
       "queued": "메시지를 읽는 중입니다.",
+      "held": "빈자리를 기다리고 있습니다.",
       "doing": "{what}…",
       "answering": "답변을 작성하는 중입니다.",
       "done": "{count, plural, one {한 번의 동작으로 완료했습니다.} other {#번의 동작으로 완료했습니다.}}",
@@ -1825,6 +1826,42 @@
       "over": "이 요청이 종료되었습니다.",
       "researchNotAllowed": "귀하의 역할에는 심층 연구가 포함되지 않습니다."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {프로그램을 실행할 빈자리가 없습니다.} other {프로그램을 실행할 자리 #개가 모두 사용 중입니다.}}",
+      "sandbox_workshops": "{limit, plural, =0 {지금은 워크샵을 더 열 수 없습니다.} other {열 수 있는 워크샵 #개가 모두 사용 중입니다.}}",
+      "requests_at_once": "{limit, plural, =0 {진행 중인 요청이 이미 최대치입니다.} one {한 번에 하나의 요청만 진행할 수 있습니다.} other {진행 중인 요청이 {used}개이며, 동시에 최대 #개까지 가능합니다.}}",
+      "worker_full": "서버가 이미 동시에 처리할 수 있는 최대 요청 수를 처리하고 있습니다.",
+      "server_strained": "서버가 현재 처리할 수 있는 것보다 더 많은 작업이 있어 모든 것이 느려지고 있습니다.",
+      "storage_quota": "저장 공간이 가득 찼습니다.",
+      "file_size": "{limit, plural, =0 {이 파일은 이 Bragnan이 허용하는 크기보다 큽니다.} other {이 파일은 이 Bragnan이 허용하는 최대 #MB보다 큽니다.}}",
+      "service_unreachable": "여기에 필요한 서버의 일부가 응답하지 않습니다."
+    },
+    "names": {
+      "sandbox_programs": "프로그램 실행 자리",
+      "sandbox_workshops": "열린 워크샵",
+      "requests_at_once": "한 사람의 진행 중인 요청",
+      "worker_full": "서버에서 진행 중인 요청",
+      "server_strained": "서버 부하",
+      "storage_quota": "한 사람의 저장 공간",
+      "file_size": "파일 크기",
+      "service_unreachable": "서버의 일부"
+    },
+    "buttons": {
+      "sandbox_workshops": "워크샵 보기",
+      "requests_at_once": "내 요청 보기",
+      "worker_full": "서버가 하는 일 보기",
+      "server_strained": "서버가 하는 일 보기",
+      "storage_quota": "파일 열기",
+      "service_unreachable": "상태 열기"
+    },
+    "wait": "가능해지면 저절로 계속됩니다.",
+    "waited": "대기 시간: {time}.",
+    "raise": "한도 변경",
+    "room": "{count, plural, one {이 서버는 동시에 #개를 처리할 수 있습니다.} other {이 서버는 동시에 최대 #개까지 처리할 수 있습니다.}}",
+    "noRoom": "이 서버에는 여유가 더 없습니다. 더 큰 서버가 필요합니다.",
+    "ask": "이 Bragnan을 관리하는 사람이 한도를 늘릴 수 있습니다."
   },
   "cards": {
     "title": "요청",
@@ -4636,6 +4673,13 @@
           "publications": "카탈로그에 전송된 앱과 스킬이 수락되었는지 묻고 있습니다",
           "other": "기타"
         }
+      },
+      "limits": {
+        "title": "자주 도달하는 한도",
+        "ok": "지난 7일 동안 없음: 아무도 장소를 기다릴 필요가 없었습니다.",
+        "warning": "{count, plural, one {지난 7일 동안 사람들이 이 한도 때문에 자주 기다렸습니다.} other {지난 7일 동안 사람들이 이러한 한도 때문에 자주 기다렸습니다.}}",
+        "unknown": "Bragnan이 이를 확인할 수 없습니다. OK로 간주되지 않습니다.",
+        "item": "{what}: {since} 이후 {times, plural, one {#회} other {#회}} 도달했습니다."
       },
       "web_search": {
         "title": "웹 검색",

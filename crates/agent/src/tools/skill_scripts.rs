@@ -209,7 +209,7 @@ impl Tool for RunSkillScript {
                 Err(e) if e.kind == bragnan_core::error::ErrorKind::Validation => {
                     return Err(ToolError::Invalid(e.message));
                 }
-                Err(e) => return Err(ToolError::Failed(e.message)),
+                Err(e) => return Err(e.into()),
             };
             let summary = match r.outcome {
                 Outcome::Exited if r.exit_code == Some(0) => format!("Ran {script} of the skill {name}."),

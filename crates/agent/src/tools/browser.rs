@@ -95,7 +95,7 @@ struct Shared {
 }
 
 fn failed(e: bragnan_core::Error) -> ToolError {
-    ToolError::Failed(e.message)
+    e.into()
 }
 
 const PERSON_HAS_CONTROL: &str = "The person has taken over the browser in the live view: wait for them \
@@ -558,7 +558,7 @@ impl Shared {
                 Err(DriverError::Timeout) => {
                     Err(ToolError::Failed("The browser did not answer in time.".into()))
                 }
-                Err(DriverError::Unavailable(e)) => Err(ToolError::Failed(e.message)),
+                Err(DriverError::Unavailable(e)) => Err(e.into()),
                 Err(DriverError::Refused { message, reason }) => Err(
                     if reason.starts_with("invalid") || matches!(reason.as_str(), "not_found" | "ambiguous") {
                         ToolError::Invalid(message)

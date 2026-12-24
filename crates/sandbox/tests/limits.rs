@@ -122,3 +122,22 @@ async fn a_controller_of_an_earlier_version_has_none() {
             .is_none()
     );
 }
+
+#[tokio::test]
+async fn a_full_sandbox_says_how_many_places_there_are_and_could_be() {
+    use bragnan_core::blocks::{Blocked, Kind};
+    let (c, url) = controller(&[]).await;
+    let one = client(&url, &[("runs", 1.0)]);
+    one.bring_limits().await.unwrap();
+    let _taken = c.slots.semaphore().clone().acquire_owned().await.unwrap();
+    let program: bragnan_sandbox::RunRequest =
+        serde_json::from_value(serde_json::json!({ "language": "python", "code": "1" })).unwrap();
+    let (told, mut heard) = tokio::sync::mpsc::unbounded_channel();
+    let e = bragnan_sandbox::waiting::listened(told, one.run(&program))
+        .await
+        .unwrap_err();
+    let full = Blocked::new(Kind::SandboxPrograms).at(1, 1).could_take(2);
+    assert_eq!(e.blocked.as_deref(), Some(&full));
+    // Told while it waited, not only at the end.
+    assert_eq!(heard.recv().await, Some(Some(full)));
+}

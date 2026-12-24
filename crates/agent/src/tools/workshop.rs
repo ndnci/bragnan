@@ -92,7 +92,7 @@ fn bench<'a>(client: &'a SandboxClient, ctx: &'a ToolCtx) -> Bench<'a> {
 fn explain(e: bragnan_core::Error) -> ToolError {
     match e.kind {
         ErrorKind::Validation | ErrorKind::NotFound => ToolError::Invalid(e.message),
-        _ => ToolError::Failed(e.message),
+        _ => e.into(),
     }
 }
 

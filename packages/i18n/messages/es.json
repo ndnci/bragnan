@@ -1759,6 +1759,7 @@
     },
     "say": {
       "queued": "Estoy leyendo tu mensaje.",
+      "held": "Estoy esperando un lugar.",
       "doing": "{what}…",
       "answering": "Estoy escribiendo la respuesta.",
       "done": "{count, plural, one {Hecho en una acción.} other {Hecho en # acciones.}}",
@@ -1825,6 +1826,42 @@
       "over": "Esta solicitud ha terminado.",
       "researchNotAllowed": "Tu rol no incluye investigación profunda."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {No hay ningún lugar libre para ejecutar un programa.} one {El único lugar para ejecutar un programa está ocupado.} other {Los # lugares para ejecutar un programa están ocupados.}}",
+      "sandbox_workshops": "{limit, plural, =0 {No se puede abrir ningún otro taller ahora.} one {El único taller que se puede abrir está en uso.} other {Los # talleres que se pueden abrir están en uso.}}",
+      "requests_at_once": "{limit, plural, =0 {Ya tienes tantas solicitudes en curso como puedes.} one {Puedes tener una solicitud en curso a la vez.} other {Tienes {used} solicitudes en curso, y # es el máximo al mismo tiempo.}}",
+      "worker_full": "El servidor ya está trabajando en tantas solicitudes como puede al mismo tiempo.",
+      "server_strained": "El servidor tiene más trabajo del que puede hacer ahora: todo va más lento.",
+      "storage_quota": "Tu almacenamiento está lleno.",
+      "file_size": "{limit, plural, =0 {Este archivo es más grande de lo que acepta este Bragnan.} other {Este archivo supera los # MB, el máximo que acepta este Bragnan.}}",
+      "service_unreachable": "Una parte del servidor, necesaria para esto, no responde."
+    },
+    "names": {
+      "sandbox_programs": "Lugares para ejecutar programas",
+      "sandbox_workshops": "Talleres abiertos",
+      "requests_at_once": "Solicitudes en curso por persona",
+      "worker_full": "Solicitudes en curso en el servidor",
+      "server_strained": "Carga del servidor",
+      "storage_quota": "Almacenamiento de una persona",
+      "file_size": "Tamaño de un archivo",
+      "service_unreachable": "Partes del servidor"
+    },
+    "buttons": {
+      "sandbox_workshops": "Ver el taller",
+      "requests_at_once": "Ver mis solicitudes",
+      "worker_full": "Ver qué está haciendo el servidor",
+      "server_strained": "Ver qué está haciendo el servidor",
+      "storage_quota": "Abrir Archivos",
+      "service_unreachable": "Abrir Salud"
+    },
+    "wait": "Continúa solo en cuanto puede.",
+    "waited": "Tiempo de espera: {time}.",
+    "raise": "Cambiar el límite",
+    "room": "{count, plural, one {Este servidor puede tomar # al mismo tiempo.} other {Este servidor puede tomar hasta # al mismo tiempo.}}",
+    "noRoom": "Este servidor no tiene espacio para más: solo uno más grande lo permitiría.",
+    "ask": "Las personas que gestionan este Bragnan pueden permitir más."
   },
   "cards": {
     "title": "Solicitudes",
@@ -4636,6 +4673,13 @@
           "publications": "Preguntando al catálogo si las aplicaciones y skills enviadas fueron aceptadas",
           "other": "Algo más"
         }
+      },
+      "limits": {
+        "title": "Límites alcanzados con frecuencia",
+        "ok": "Ninguno en los últimos siete días: nadie tuvo que esperar por un lugar.",
+        "warning": "{count, plural, one {En los últimos siete días hubo que esperar a menudo por este límite.} other {En los últimos siete días hubo que esperar a menudo por estos límites.}}",
+        "unknown": "Bragnan no pudo verificar esto. No se cuenta como correcto.",
+        "item": "{what}: alcanzado {times, plural, one {# vez} other {# veces}} desde {since}."
       },
       "web_search": {
         "title": "Búsqueda web",

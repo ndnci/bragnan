@@ -232,7 +232,7 @@ impl Tool for RunCode {
                 Err(e) if e.kind == bragnan_core::error::ErrorKind::Validation => {
                     return Err(ToolError::Invalid(e.message));
                 }
-                Err(e) => return Err(ToolError::Failed(e.message)),
+                Err(e) => return Err(e.into()),
             };
             let name = match language {
                 Language::Python => "Python",

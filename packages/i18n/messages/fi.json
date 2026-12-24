@@ -1759,6 +1759,7 @@
     },
     "say": {
       "queued": "Luen viestiäsi.",
+      "held": "Odotan paikkaa.",
       "doing": "{what}…",
       "answering": "Kirjoitan vastausta.",
       "done": "{count, plural, one {Tehty yhdellä toiminnolla.} other {Tehty # toiminnolla.}}",
@@ -1825,6 +1826,42 @@
       "over": "Tämä pyyntö on päättynyt.",
       "researchNotAllowed": "Roolisi ei sisällä syvätutkimusta."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Yhtään paikkaa ohjelman suorittamiseen ei ole vapaana.} one {Ainoa paikka ohjelman suorittamiseen on varattu.} other {Kaikki # paikkaa ohjelman suorittamiseen ovat varattuja.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Yhtään muuta verstasta ei voi nyt olla auki.} one {Ainoa verstas, joka voi olla auki, on käytössä.} other {Kaikki # verstasta, jotka voivat olla auki, ovat käytössä.}}",
+      "requests_at_once": "{limit, plural, =0 {Sinulla on niin monta pyyntöä käynnissä kuin mahdollista.} one {Sinulla voi olla yksi pyyntö käynnissä kerrallaan.} other {Sinulla on {used} pyyntöä käynnissä, ja # on enimmäismäärä samanaikaisesti.}}",
+      "worker_full": "Palvelin käsittelee jo niin monta pyyntöä kuin se samaan aikaan pystyy.",
+      "server_strained": "Palvelimella on enemmän työtä kuin se pystyy tekemään juuri nyt: kaikki on hitaampaa.",
+      "storage_quota": "Tallennustilasi on täynnä.",
+      "file_size": "{limit, plural, =0 {Tämä tiedosto on suurempi kuin tämä Bragnan hyväksyy.} other {Tämä tiedosto on yli # Mt, joka on suurin tämän Bragnanin hyväksymä koko.}}",
+      "service_unreachable": "Tähän tarvittava palvelimen osa ei vastaa."
+    },
+    "names": {
+      "sandbox_programs": "Paikat ohjelmien suorittamiseen",
+      "sandbox_workshops": "Avoimet verstaat",
+      "requests_at_once": "Yhden henkilön käynnissä olevat pyynnöt",
+      "worker_full": "Palvelimen käynnissä olevat pyynnöt",
+      "server_strained": "Palvelimen kuormitus",
+      "storage_quota": "Yhden henkilön tallennustila",
+      "file_size": "Tiedoston koko",
+      "service_unreachable": "Palvelimen osat"
+    },
+    "buttons": {
+      "sandbox_workshops": "Katso verstas",
+      "requests_at_once": "Katso pyyntöni",
+      "worker_full": "Katso, mitä palvelin tekee",
+      "server_strained": "Katso, mitä palvelin tekee",
+      "storage_quota": "Avaa Tiedostot",
+      "service_unreachable": "Avaa Kunto"
+    },
+    "wait": "Se jatkuu itsestään heti kun mahdollista.",
+    "waited": "Odotusaika: {time}.",
+    "raise": "Muuta rajaa",
+    "room": "{count, plural, one {Tämä palvelin voi ottaa # samanaikaisesti.} other {Tämä palvelin voi ottaa enintään # samanaikaisesti.}}",
+    "noRoom": "Tällä palvelimella ei ole tilaa enemmälle: siihen tarvittaisiin suurempi.",
+    "ask": "Tätä Bragnania ylläpitävät henkilöt voivat sallia enemmän."
   },
   "cards": {
     "title": "Pyynnöt",
@@ -4636,6 +4673,13 @@
           "publications": "Kysytään luettelosta, hyväksyttiinkö sille lähetetyt sovellukset ja taidot",
           "other": "Jotain muuta"
         }
+      },
+      "limits": {
+        "title": "Usein saavutetut rajat",
+        "ok": "Ei yhtään viimeisen seitsemän päivän aikana: kenenkään ei tarvinnut odottaa paikkaa.",
+        "warning": "{count, plural, one {Ihmiset odottivat usein tämän rajan vuoksi viimeisen seitsemän päivän aikana.} other {Ihmiset odottivat usein näiden rajojen vuoksi viimeisen seitsemän päivän aikana.}}",
+        "unknown": "Bragnan ei voinut tarkistaa tätä. Sitä ei lasketa OK:ksi.",
+        "item": "{what}: saavutettu {times, plural, one {# kerta} other {# kertaa}} lähtien {since}."
       },
       "web_search": {
         "title": "Verkkohaku",

@@ -145,6 +145,7 @@ pub async fn call(
                     content: text,
                     is_error: false,
                     subject: None,
+                    blocked: None,
                 },
             )
         }
@@ -155,6 +156,7 @@ pub async fn call(
                 content: e.told(),
                 is_error: true,
                 subject: None,
+                blocked: None,
             },
         ),
         Err(_) if def.effect == Effect::Read => (
@@ -164,6 +166,7 @@ pub async fn call(
                 content: "The action timed out.".into(),
                 is_error: true,
                 subject: None,
+                blocked: None,
             },
         ),
         Err(_) => (
@@ -174,6 +177,7 @@ pub async fn call(
                     .into(),
                 is_error: true,
                 subject: None,
+                blocked: None,
             },
         ),
     };

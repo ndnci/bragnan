@@ -1759,6 +1759,7 @@
     },
     "say": {
       "queued": "Mesajınızı oxuyuram.",
+      "held": "Mən bir yer gözləyirəm.",
       "doing": "{what}…",
       "answering": "Cavabı yazıram.",
       "done": "{count, plural, one {Bir hərəkətdə tamamlandı.} other {# hərəkətdə tamamlandı.}}",
@@ -1825,6 +1826,42 @@
       "over": "Bu sorğu bitdi.",
       "researchNotAllowed": "Rolunuz dərin araşdırmanı əhatə etmir."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Proqramı işə salmaq üçün heç bir yer boş deyil.} one {Proqramı işə salmaq üçün yeganə yer tutulub.} other {Proqramı işə salmaq üçün bütün # yerlər tutulub.}}",
+      "sandbox_workshops": "{limit, plural, =0 {İndi başqa heç bir emalatxana açıq ola bilməz.} one {Açıq ola biləcək yeganə emalatxana istifadə olunur.} other {Açıq ola biləcək bütün # emalatxanalar istifadə olunur.}}",
+      "requests_at_once": "{limit, plural, =0 {Mümkün qədər çox sorğunuz davam edir.} one {Bir anda yalnız bir sorğu davam edə bilər.} other {Sizin {used} sorğunuz davam edir və eyni anda ən çox # ola bilər.}}",
+      "worker_full": "Server artıq eyni anda bacardığı qədər çox sorğu üzərində işləyir.",
+      "server_strained": "Serverin hazırda bacardığından daha çox işi var: hər şey daha yavaşdır.",
+      "storage_quota": "Yaddaşınız doludur.",
+      "file_size": "{limit, plural, =0 {Bu fayl bu Bragnanın qəbul etdiyindən böyükdür.} other {Bu fayl # MB-dan böyükdür: bu Bragnan daha böyüyünü qəbul etmir.}}",
+      "service_unreachable": "Serverin bunun üçün lazım olan hissəsi cavab vermir."
+    },
+    "names": {
+      "sandbox_programs": "Proqramları işə salmaq üçün yerlər",
+      "sandbox_workshops": "Açıq emalatxanalar",
+      "requests_at_once": "Bir şəxs üçün davam edən sorğular",
+      "worker_full": "Serverdə davam edən sorğular",
+      "server_strained": "Serverin yükü",
+      "storage_quota": "Bir şəxsin yaddaşı",
+      "file_size": "Faylın ölçüsü",
+      "service_unreachable": "Serverin hissələri"
+    },
+    "buttons": {
+      "sandbox_workshops": "Emalatxanaya bax",
+      "requests_at_once": "Sorğularıma bax",
+      "worker_full": "Serverin nə etdiyinə bax",
+      "server_strained": "Serverin nə etdiyinə bax",
+      "storage_quota": "Faylları aç",
+      "service_unreachable": "Sağlamlığı aç"
+    },
+    "wait": "Mümkün olduğu kimi öz-özünə davam edir.",
+    "waited": "Gözləmə vaxtı: {time}.",
+    "raise": "Limiti dəyiş",
+    "room": "{count, plural, one {Bu server eyni anda # qəbul edə bilər.} other {Bu server eyni anda #-ə qədər qəbul edə bilər.}}",
+    "noRoom": "Bu serverdə daha çoxu üçün yer yoxdur: bunun üçün daha böyük server lazımdır.",
+    "ask": "Bu Bragnanı idarə edən insanlar daha çoxuna icazə verə bilər."
   },
   "cards": {
     "title": "Sorğular",
@@ -4636,6 +4673,13 @@
           "publications": "Kataloqdan ona göndərilən tətbiq və bacarıqların qəbul edilib-edilmədiyini soruşmaq",
           "other": "Başqa bir şey"
         }
+      },
+      "limits": {
+        "title": "Tez-tez dolan limitlər",
+        "ok": "Son yeddi gündə heç biri: heç kim bir yer gözləməli olmadı.",
+        "warning": "{count, plural, one {Son yeddi gündə insanlar bu limitə görə tez-tez gözlədilər.} other {Son yeddi gündə insanlar bu limitlərə görə tez-tez gözlədilər.}}",
+        "unknown": "Bragnan bunu yoxlaya bilmədi. Bu, OK sayılmır.",
+        "item": "{what}: {since} tarixindən etibarən {times, plural, one {# dəfə} other {# dəfə}} çatıldı."
       },
       "web_search": {
         "title": "Veb axtarış",
