@@ -160,6 +160,23 @@ fn whole(source: &Value, key: &str) -> Option<i32> {
     source[key].as_i64().and_then(|n| i32::try_from(n).ok())
 }
 
+/// The method of a call to a path; one that has a body and does not say sends it.
+fn method(call: &Value) -> &str {
+    let sends = call.get("body").is_some();
+    call["method"]
+        .as_str()
+        .unwrap_or(if sends { "POST" } else { "GET" })
+}
+
+/// A call as it is sent: with the method the person was told.
+fn as_told(call: &Value) -> Value {
+    let mut told = call.clone();
+    if call["path"].is_string() {
+        told["method"] = method(call).into();
+    }
+    told
+}
+
 /// `GET /orders/{number}`: what a call does, without its values.
 fn asks(call: &Value) -> String {
     match call["path"].as_str() {
@@ -167,9 +184,7 @@ fn asks(call: &Value) -> String {
             let path = path.split('?').next().unwrap_or(path);
             let path = path.replace("{{", "{").replace("}}", "}");
             let path: String = path.chars().take(160).collect();
-            let method = call["method"].as_str();
-            let sends = call.get("body").is_some();
-            format!("{} {path}", method.unwrap_or(if sends { "POST" } else { "GET" }))
+            format!("{} {path}", method(call))
         }
         None => "GraphQL".into(),
     }
@@ -432,12 +447,13 @@ impl Live<'_> {
             return problem("no_connection", format!("no connected API is named {api}"));
         };
         let caller = self.caller();
+        let told = as_told(source);
         let answer = async {
             let target = caller.target(c)?;
-            if !caller.reads(&target, source)? {
+            if !caller.reads(&target, &told)? {
                 return Err(Unsent::Invalid("a source only reads".into()));
             }
-            caller.send(c, &target, source).await
+            caller.send(c, &target, &told).await
         };
         let answer = match answer.await {
             Ok(answer) => answer,
@@ -543,7 +559,9 @@ impl Live<'_> {
             return Err(Error::not_found());
         }
         let (values, fields) = given(&data, call, press.values)?;
-        let sent = live::with_fields(call, &values).map_err(|m| Error::new(ErrorKind::Validation, m))?;
+        // Told before the values are in: a body whose only value was left empty is still sent.
+        let sent =
+            live::with_fields(&as_told(call), &values).map_err(|m| Error::new(ErrorKind::Validation, m))?;
         // Every card of a live view has the same button: it is agreed to once.
         let which = json!([source.is_none().then_some(press.item).flatten(), press.action]);
         let button = part(&[&json!("press"), &name, press.body, &which]);
@@ -802,6 +820,18 @@ mod tests {
             "POST /people/{email}"
         );
         assert_eq!(asks(&json!({ "graphql": "{ me }" })), "GraphQL");
+        // Sent with the method the person was told, whether it is written or not.
+        for (call, method) in [
+            (json!({ "path": "/people", "body": {} }), "POST"),
+            (json!({ "path": "/people" }), "GET"),
+            (
+                json!({ "path": "/people/1", "method": "PATCH", "body": {} }),
+                "PATCH",
+            ),
+        ] {
+            assert_eq!(as_told(&call)["method"], method);
+            assert!(asks(&call).starts_with(method));
+        }
         assert_eq!(
             said(r#"{"errors":[{"message":" No seat left. "}]}"#).as_deref(),
             Some("No seat left.")
