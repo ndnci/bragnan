@@ -42,7 +42,12 @@
     "talk": "Tal med Bragnan",
     "unread": "Ulæste notifikationer: {count}",
     "settings": "Forbindelser og indstillinger…",
-    "quit": "Afslut Bragnan"
+    "quit": "Afslut Bragnan",
+    "ready": "Bragnan kan arbejde på denne computer",
+    "now": "På denne computer nu: {what}",
+    "paused": "Bragnan er stoppet på denne computer",
+    "stop": "Stop alt",
+    "start": "Lad Bragnan arbejde igen"
   },
   "notes": {
     "stays": "Bragnan er stadig her",
@@ -51,7 +56,11 @@
     "signedOut": "Denne computer blev afbrudt",
     "signedOutBody": "{host} lukkede sessionen for denne computer. Forbind den igen for at fortsætte.",
     "saved": "Fil gemt",
-    "notSaved": "Filen kunne ikke gemmes"
+    "notSaved": "Filen kunne ikke gemmes",
+    "works": "Bragnan arbejder på denne computer",
+    "worksBody": "{host} spurgte om noget, du tillader. “Stop alt” er i menuen ved uret.",
+    "workClosed": "Bragnan arbejder ikke længere på denne computer",
+    "workClosedBody": "Den blev afbrudt fra {host}. Tænd den igen i appen, hvis du vil."
   },
   "errors": {
     "address": "Dette er ikke en adresse. Indtast adressen på din Bragnan, f.eks. bragnan.example.org.",
@@ -61,9 +70,98 @@
     "impostor": "Denne server kunne ikke bevise, at den er din Bragnan. Intet blev sendt til den.",
     "code": "Denne kode accepteres ikke. Den virker én gang i ti minutter: tryk på “Fortsæt i min browser” igen.",
     "too_many": "For mange forsøg. Vent et par minutter, og prøv igen.",
-    "other_kind": "Denne kode er til en anden type enhed. I My Bragnan, Enheder, vælg “Computer”.",
+    "other_kind": "Denne kode er til en anden type enhed. I Min Bragnan, Enheder, vælg “Computer”.",
     "browser": "Din browser kunne ikke åbnes. Åbn denne adresse selv:",
     "signed_out": "Denne Bragnan lukkede sessionen på denne computer. Tilslut den igen.",
-    "unknown": "Noget gik galt. Prøv igen."
+    "unknown": "Noget gik galt. Prøv igen.",
+    "administrator": "Bragnan arbejder aldrig på en computer som administrator. Start appen som dig selv.",
+    "busy": "Et andet program på denne computer arbejder allerede for denne Bragnan.",
+    "rights": "Hvad du tilladte kan ikke læses. Intet er tilladt, før du vælger igen.",
+    "not_allowed": "Dette kan ikke tillades: hele computeren, en mappe med nøgler eller adgangskoder, Bragnan selv, eller noget, der ikke er et program.",
+    "left_there": "Slukket her. Din Bragnan kunne ikke informeres: afbryd denne computer i Min Bragnan, Mine computere."
+  },
+  "work": {
+    "open": "Denne computer",
+    "title": "Hvad Bragnan må gøre på denne computer",
+    "back": "Tilbage",
+    "intro": "Din assistent hos {host} kan åbne filer og starte programmer her, kun dem du vælger nedenfor. Ingen kan ændre dette valg fra din Bragnan.",
+    "careful": "Den, der tager kontrol over den Bragnan, kunne gøre her, hvad du tillader, uden at blive spurgt. Tillad kun, hvad du har brug for.",
+    "on": "Lad den arbejde på denne computer",
+    "off": "Sluk",
+    "stop": "Stop alt",
+    "start": "Lad den arbejde igen",
+    "state": {
+      "connecting": "Tændt. Forbinder til din Bragnan…",
+      "ready": "Tændt. Din assistent kan spørge om, hvad du tillader nedenfor.",
+      "paused": "Stoppet af dig. Alt afvises, indtil du lader den arbejde igen."
+    },
+    "folders": "Mapper",
+    "foldersHelp": "Den åbner, hvad der er i disse mapper, og intet andet. Mapperne med nøgler og adgangskoder forbliver altid lukkede.",
+    "noFolder": "Ingen mappe endnu.",
+    "addFolder": "Tilføj en mappe…",
+    "programs": "Programmer",
+    "programsHelp": "Den starter disse programmer, som du gør, og læser, hvad de svarer.",
+    "noProgram": "Intet program endnu.",
+    "addProgram": "Tilføj et program…",
+    "may": "Hvad den må gøre",
+    "read": "Kun læse",
+    "write": "Læse og ændre",
+    "who": "Hvem spørger dig",
+    "asks": {
+      "here": "Spørg på denne computer",
+      "app": "Spørg i Bragnan",
+      "never": "Ikke hver gang"
+    },
+    "neverHelp": "Med “Ikke hver gang” bliver en ændring stadig spurgt om i Bragnan, når anmodningen har læst noget udefra, såsom en webside eller en e-mail.",
+    "remove": "Fjern",
+    "doubt": "Dette program kører, hvad det får: med det kan din assistent gøre alt, hvad du kan gøre på denne computer.",
+    "sure": "Tillad det alligevel",
+    "journal": "Hvad der blev gjort her",
+    "journalHelp": "Opbevares på denne computer. Din Bragnan kan ikke læse eller ændre det.",
+    "changed": "Forsigtig: denne log blev ændret af noget andet end Bragnan.",
+    "nothing": "Intet endnu.",
+    "did": {
+      "list": "List en mappe",
+      "find": "Find filer",
+      "read": "Læs en fil",
+      "write": "Skriv en fil",
+      "replace": "Erstat en fil",
+      "make_folder": "Opret en mappe",
+      "move": "Flyt eller omdøb",
+      "delete": "Læg i skraldespanden",
+      "run": "Start et program",
+      "rights": "Sig hvad der er tilladt",
+      "stop": "Du stoppede alt",
+      "start": "Du lod Bragnan arbejde igen",
+      "other": "En ordre"
+    },
+    "outcomes": {
+      "done": "udført",
+      "begins": "startet",
+      "failed": "virkede ikke",
+      "refused": "afvist",
+      "stopped": "stoppet"
+    }
+  },
+  "ask": {
+    "title": "{host} beder om at gøre noget på denne computer",
+    "list": "Se hvad der er i denne mappe",
+    "find": "Find filer i denne mappe",
+    "read": "Læs denne fil",
+    "write": "Skriv denne fil",
+    "replace": "Erstat denne fil",
+    "make_folder": "Opret denne mappe",
+    "move": "Flyt eller omdøb",
+    "delete": "Læg i skraldespanden",
+    "run": "Start dette program",
+    "words": "Ord i navnet",
+    "args": "Med",
+    "startsIn": "I mappen",
+    "text": "Hvad der vil blive skrevet",
+    "size": "Størrelse af hvad der vil blive skrevet, i bytes: {size}",
+    "outside": "Denne anmodning har læst noget udefra, såsom en webside eller en e-mail. Sørg for, at du selv har bedt om dette.",
+    "no": "Afvis",
+    "yes": "Tillad",
+    "ends": "Uden et svar afvises det efter {minutes} minutter."
   }
 }

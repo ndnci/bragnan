@@ -70,6 +70,11 @@ When your assistant needs your approval, it asks where you write, with the same 
 similar requests together or one by one, for this time, this request, an hour or always. In a
 script nobody can answer: the approval waits, and `bragnan inbox --answer` asks you later.
 
+## This computer
+
+`bragnan computer` lets your assistant work on this computer, in the folders and with the programs you choose here:
+see [your computer](computers.md#without-a-window).
+
 ## The rest
 
 | Command | What it does |

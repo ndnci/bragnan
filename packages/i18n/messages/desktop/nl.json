@@ -42,7 +42,12 @@
     "talk": "Praten met Bragnan",
     "unread": "Ongelezen meldingen: {count}",
     "settings": "Verbindingen en opties…",
-    "quit": "Bragnan afsluiten"
+    "quit": "Bragnan afsluiten",
+    "ready": "Bragnan kan op deze computer werken",
+    "now": "Nu op deze computer: {what}",
+    "paused": "Bragnan is gestopt op deze computer",
+    "stop": "Stop alles",
+    "start": "Laat Bragnan weer werken"
   },
   "notes": {
     "stays": "Bragnan is er nog",
@@ -51,7 +56,11 @@
     "signedOut": "Deze computer is verbroken",
     "signedOutBody": "{host} heeft de sessie van deze computer beëindigd. Verbind opnieuw om verder te gaan.",
     "saved": "Bestand opgeslagen",
-    "notSaved": "Het bestand kon niet worden opgeslagen"
+    "notSaved": "Het bestand kon niet worden opgeslagen",
+    "works": "Bragnan werkt op deze computer",
+    "worksBody": "{host} heeft iets gevraagd wat je toestaat. “Stop alles” staat in het menu bij de klok.",
+    "workClosed": "Bragnan werkt niet meer op deze computer",
+    "workClosedBody": "Het is losgekoppeld van {host}. Zet het weer aan in de app als je dat wilt."
   },
   "errors": {
     "address": "Dit is geen adres. Typ het adres van je Bragnan, zoals bragnan.example.org.",
@@ -64,6 +73,95 @@
     "other_kind": "Deze code is voor een ander type apparaat. Kies in Mijn Bragnan, Apparaten, 'Computer'.",
     "browser": "Je browser kon niet worden geopend. Open dit adres zelf:",
     "signed_out": "Deze Bragnan heeft de sessie van deze computer beëindigd. Verbind hem opnieuw.",
-    "unknown": "Er is iets misgegaan. Probeer het opnieuw."
+    "unknown": "Er is iets misgegaan. Probeer het opnieuw.",
+    "administrator": "Bragnan werkt nooit op een computer als beheerder. Start de app als jezelf.",
+    "busy": "Een ander programma van deze computer werkt al voor deze Bragnan.",
+    "rights": "Wat je hebt toegestaan kan niet worden gelezen. Er is niets toegestaan totdat je opnieuw kiest.",
+    "not_allowed": "Dit kan niet worden toegestaan: de hele computer, een map met sleutels of wachtwoorden, Bragnan zelf, of iets dat geen programma is.",
+    "left_there": "Hier uitgeschakeld. Je Bragnan kon niet worden geïnformeerd: koppel deze computer los in Mijn Bragnan, Mijn computers."
+  },
+  "work": {
+    "open": "Deze computer",
+    "title": "Wat Bragnan mag doen op deze computer",
+    "back": "Terug",
+    "intro": "Je assistent op {host} kan bestanden openen en programma's starten, alleen die je hieronder kiest. Niemand kan deze keuze wijzigen via jouw Bragnan.",
+    "careful": "Wie de controle over die Bragnan krijgt, kan hier doen wat je toestaat zonder dat er wordt gevraagd. Sta alleen toe wat je nodig hebt.",
+    "on": "Laat het op deze computer werken",
+    "off": "Uitschakelen",
+    "stop": "Stop alles",
+    "start": "Laat het weer werken",
+    "state": {
+      "connecting": "Aan. Verbinding maken met jouw Bragnan…",
+      "ready": "Aan. Je assistent kan vragen om wat je hieronder toestaat.",
+      "paused": "Gestopt door jou. Alles wordt geweigerd totdat je het weer laat werken."
+    },
+    "folders": "Mappen",
+    "foldersHelp": "Het opent wat in deze mappen staat, en niets anders. De mappen met sleutels en wachtwoorden blijven altijd gesloten.",
+    "noFolder": "Nog geen map.",
+    "addFolder": "Map toevoegen…",
+    "programs": "Programma's",
+    "programsHelp": "Het start deze programma's zoals jij dat doet, en leest wat ze antwoorden.",
+    "noProgram": "Nog geen programma.",
+    "addProgram": "Programma toevoegen…",
+    "may": "Wat het mag doen",
+    "read": "Alleen lezen",
+    "write": "Lezen en wijzigen",
+    "who": "Wie vraagt jou",
+    "asks": {
+      "here": "Vragen op deze computer",
+      "app": "Vragen in Bragnan",
+      "never": "Niet elke keer"
+    },
+    "neverHelp": "Bij “Niet elke keer” wordt een wijziging nog steeds gevraagd in Bragnan zodra het verzoek iets van buitenaf heeft gelezen, zoals een webpagina of een e-mail.",
+    "remove": "Verwijderen",
+    "doubt": "Dit programma voert uit wat het krijgt: hiermee kan je assistent alles doen wat jij op deze computer kunt doen.",
+    "sure": "Toch toestaan",
+    "journal": "Wat hier is gedaan",
+    "journalHelp": "Bewaard op deze computer. Je Bragnan kan het niet lezen of wijzigen.",
+    "changed": "Let op: dit logboek is gewijzigd door iets anders dan Bragnan.",
+    "nothing": "Nog niets.",
+    "did": {
+      "list": "Map weergeven",
+      "find": "Bestanden zoeken",
+      "read": "Een bestand lezen",
+      "write": "Een bestand schrijven",
+      "replace": "Een bestand vervangen",
+      "make_folder": "Een map maken",
+      "move": "Verplaatsen of hernoemen",
+      "delete": "In de prullenbak plaatsen",
+      "run": "Een programma starten",
+      "rights": "Zeggen wat is toegestaan",
+      "stop": "Je hebt alles gestopt",
+      "start": "Je laat Bragnan weer werken",
+      "other": "Een opdracht"
+    },
+    "outcomes": {
+      "done": "gedaan",
+      "begins": "gestart",
+      "failed": "lukte niet",
+      "refused": "geweigerd",
+      "stopped": "gestopt"
+    }
+  },
+  "ask": {
+    "title": "{host} vraagt om iets te doen op deze computer",
+    "list": "Zien wat er in deze map zit",
+    "find": "Bestanden zoeken in deze map",
+    "read": "Dit bestand lezen",
+    "write": "Dit bestand schrijven",
+    "replace": "Dit bestand vervangen",
+    "make_folder": "Deze map maken",
+    "move": "Verplaatsen of hernoemen",
+    "delete": "In de prullenbak plaatsen",
+    "run": "Dit programma starten",
+    "words": "Woorden in de naam",
+    "args": "Met",
+    "startsIn": "In de map",
+    "text": "Wat er zal worden geschreven",
+    "size": "Grootte van wat zal worden geschreven, in bytes: {size}",
+    "outside": "Deze aanvraag heeft iets van buitenaf gelezen, zoals een webpagina of een e-mail. Zorg ervoor dat je hier zelf om hebt gevraagd.",
+    "no": "Weigeren",
+    "yes": "Toestaan",
+    "ends": "Zonder antwoord wordt het geweigerd na {minutes} minuten."
   }
 }

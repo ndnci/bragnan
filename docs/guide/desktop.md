@@ -63,5 +63,8 @@ device: each closes the window and removes the keys of this computer.
 ## What it can do on your computer
 
 The page of your Bragnan has no access to your computer: it can open no file, start no program and read no
-setting, exactly as in a browser. The app itself keeps its keys in a folder only you can read, talks to the
-Bragnan you connected and to no other server.
+setting, exactly as in a browser. Your assistant works on it only if you turn that on in the app, under **This
+computer**, in the folders and with the programs you choose there: see [your computer](computers.md).
+
+The app itself keeps its keys in a folder only you can read, talks to the Bragnan you connected and to no other
+server.

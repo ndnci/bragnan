@@ -4316,7 +4316,7 @@
       "no_answer": "The computer went away before it answered. What it had begun may have been done.",
       "invalid": "The computer did not accept the order: it came too late, came twice, or its signature was wrong.",
       "trouble": "The computer could not write in its own journal, and does nothing without it.",
-      "forgotten": "Bragnan lost track of it before the end. The journal of the computer does."
+      "forgotten": "Bragnan lost track of it before the end. The journal kept on that computer says how it ended."
     },
     "way": "How to connect it",
     "ways": {

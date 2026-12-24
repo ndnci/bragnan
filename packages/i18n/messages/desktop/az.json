@@ -11,7 +11,7 @@
     "useCode": "Bu kodu istifadə et",
     "cancel": "Ləğv et",
     "offered": "Bir keçid bu kompüteri {host} ünvanına qoşmağı təklif edir.",
-    "offeredCareful": "Yalnız bu keçidi özünüz My Bragnan, Cihazlar bölməsində yaratmısınızsa qəbul edin. Hər ikisinin eyni açarı göstərdiyini yoxlayın:",
+    "offeredCareful": "Yalnız bu keçidi özünüz Mənim Bragnan, Cihazlar bölməsində yaratmısınızsa qəbul edin. Hər ikisinin eyni açarı göstərdiyini yoxlayın:",
     "accept": "{host} ünvanına qoşul",
     "yours": "Qoşuldu",
     "open": "Aç",
@@ -22,7 +22,7 @@
   "options": {
     "title": "Bu kompüterdə",
     "notifications": "Bildirişləri göstər",
-    "notificationsHelp": "Telefonunuzdakı kimi, My Bragnan, Bildirişlər bölməsində seçildiyi kimi.",
+    "notificationsHelp": "Telefonunuzdakı kimi, Mənim Bragnan, Bildirişlər bölməsində seçildiyi kimi.",
     "autostart": "Kompüterlə birlikdə başla",
     "autostartHelp": "Pəncərəsiz, yalnız saatın yanındakı işarə ilə.",
     "keep": "Pəncərə bağlandıqda saatın yanında qal",
@@ -42,7 +42,12 @@
     "talk": "Bragnan ilə danış",
     "unread": "Oxunmamış bildirişlər: {count}",
     "settings": "Qoşulmalar və seçimlər…",
-    "quit": "Bragnanı bağla"
+    "quit": "Bragnanı bağla",
+    "ready": "Bragnan bu kompüterdə işləyə bilər",
+    "now": "İndi bu kompüterdə: {what}",
+    "paused": "Bragnan bu kompüterdə dayandırılıb",
+    "stop": "Hər şeyi dayandırın",
+    "start": "Bragnanın yenidən işləməsinə icazə verin"
   },
   "notes": {
     "stays": "Bragnan hələ də buradadır",
@@ -51,7 +56,11 @@
     "signedOut": "Bu kompüter ayrıldı",
     "signedOutBody": "{host} bu kompüterin sessiyasını bağladı. Davam etmək üçün onu yenidən qoşun.",
     "saved": "Fayl saxlanıldı",
-    "notSaved": "Fayl saxlanıla bilmədi"
+    "notSaved": "Fayl saxlanıla bilmədi",
+    "works": "Bragnan bu kompüterdə işləyir",
+    "worksBody": "{host} icazə verdiyiniz bir şey istədi. “Hər şeyi dayandırın” saatın yanındakı menyudadır.",
+    "workClosed": "Bragnan artıq bu kompüterdə işləmir",
+    "workClosedBody": "{host} ilə əlaqəsi kəsildi. İstəyirsinizsə, proqramda yenidən yandırın."
   },
   "errors": {
     "address": "Bu ünvan deyil. Bragnanınızın ünvanını yazın, məsələn bragnan.example.org.",
@@ -64,6 +73,95 @@
     "other_kind": "Bu kod başqa bir cihaz növü üçündür. Mənim Bragnan, Cihazlar bölməsində “Kompüter” seçin.",
     "browser": "Brauzeriniz açıla bilmədi. Bu ünvanı özünüz açın:",
     "signed_out": "Bu Bragnan bu kompüterin sessiyasını bağladı. Onu yenidən qoşun.",
-    "unknown": "Nə isə səhv getdi. Yenidən cəhd edin."
+    "unknown": "Nə isə səhv getdi. Yenidən cəhd edin.",
+    "administrator": "Bragnan heç vaxt administrator olaraq kompüterdə işləmir. Proqramı özünüz kimi işə salın.",
+    "busy": "Bu kompüterin başqa bir proqramı artıq bu Bragnan üçün işləyir.",
+    "rights": "İcazə verdiyiniz şey oxuna bilmir. Yenidən seçənə qədər heç nəyə icazə verilmir.",
+    "not_allowed": "Buna icazə verilə bilməz: bütün kompüter, açarlar və ya parollar qovluğu, Bragnanın özü və ya proqram olmayan bir şey.",
+    "left_there": "Burada söndürüldü. Bragnanınıza xəbər verilə bilmədi: bu kompüteri Mənim Bragnan, Kompüterlərim bölməsində ayırın."
+  },
+  "work": {
+    "open": "Bu kompüter",
+    "title": "Bragnanın bu kompüterdə nə edə biləcəyi",
+    "back": "Geri",
+    "intro": "{host} ünvanındakı köməkçiniz faylları aça və proqramları işə sala bilər, yalnız aşağıda seçdikləriniz. Heç kim bu seçimi Bragnanınızdan dəyişə bilməz.",
+    "careful": "Həmin Bragnanı idarə edən hər kəs soruşulmadan burada icazə verdiklərinizi edə bilər. Yalnız ehtiyacınız olana icazə verin.",
+    "on": "Bu kompüterdə işləməsinə icazə verin",
+    "off": "Söndürün",
+    "stop": "Hər şeyi dayandırın",
+    "start": "Yenidən işləməsinə icazə verin",
+    "state": {
+      "connecting": "Açıq. Bragnanınıza qoşulur…",
+      "ready": "Açıq. Köməkçiniz aşağıda icazə verdiklərinizi istəyə bilər.",
+      "paused": "Sizin tərəfinizdən dayandırıldı. Yenidən işləməsinə icazə verənə qədər hər şey rədd edilir."
+    },
+    "folders": "Qovluqlar",
+    "foldersHelp": "Bu qovluqlardakıları açır, başqa heç nəyi. Açarlar və parollar qovluqları həmişə bağlı qalır.",
+    "noFolder": "Hələ qovluq yoxdur.",
+    "addFolder": "Qovluq əlavə edin…",
+    "programs": "Proqramlar",
+    "programsHelp": "Bu proqramları sizin kimi işə salır və cavablarını oxuyur.",
+    "noProgram": "Hələ proqram yoxdur.",
+    "addProgram": "Proqram əlavə edin…",
+    "may": "Nə edə bilər",
+    "read": "Yalnız oxu",
+    "write": "Oxu və dəyiş",
+    "who": "Sizdən kim soruşur",
+    "asks": {
+      "here": "Bu kompüterdə soruşun",
+      "app": "Bragnanda soruşun",
+      "never": "Hər dəfə yox"
+    },
+    "neverHelp": "“Hər dəfə yox” ilə, sorğu kənardan, məsələn, veb səhifə və ya e-poçt kimi bir şey oxuduqdan sonra dəyişiklik yenə də Bragnanda soruşulur.",
+    "remove": "Sil",
+    "doubt": "Bu proqram nə verilirsə onu işlədir: onunla köməkçiniz bu kompüterdə edə biləcəyiniz hər şeyi edə bilər.",
+    "sure": "Yenə də icazə ver",
+    "journal": "Burada nə edildi",
+    "journalHelp": "Bu kompüterdə saxlanılır. Bragnanınız onu nə oxuya, nə də dəyişə bilər.",
+    "changed": "Diqqət: bu jurnal Bragnandan başqa bir şey tərəfindən dəyişdirilib.",
+    "nothing": "Hələ heç nə yoxdur.",
+    "did": {
+      "list": "Qovluğu siyahıla",
+      "find": "Faylları tap",
+      "read": "Faylı oxu",
+      "write": "Faylı yaz",
+      "replace": "Faylı əvəz et",
+      "make_folder": "Qovluq yarat",
+      "move": "Köçür və ya adını dəyiş",
+      "delete": "Zibil qutusuna at",
+      "run": "Proqramı başlat",
+      "rights": "İcazə verilənləri söylə",
+      "stop": "Hər şeyi dayandırdınız",
+      "start": "Bragnanın yenidən işləməsinə icazə verdiniz",
+      "other": "Bir əmr"
+    },
+    "outcomes": {
+      "done": "tamamlandı",
+      "begins": "başladı",
+      "failed": "işləmədi",
+      "refused": "rədd edildi",
+      "stopped": "dayandırıldı"
+    }
+  },
+  "ask": {
+    "title": "{host} bu kompüterdə bir şey etməyi soruşur",
+    "list": "Bu qovluqda nə olduğuna bax",
+    "find": "Bu qovluqda faylları tap",
+    "read": "Bu faylı oxu",
+    "write": "Bu faylı yaz",
+    "replace": "Bu faylı əvəz et",
+    "make_folder": "Bu qovluğu yarat",
+    "move": "Köçür və ya adını dəyiş",
+    "delete": "Zibil qutusuna at",
+    "run": "Bu proqramı başlat",
+    "words": "Adındakı sözlər",
+    "args": "İlə",
+    "startsIn": "Qovluqda",
+    "text": "Nə yazılacaq",
+    "size": "Yazılacaq şeyin ölçüsü, baytla: {size}",
+    "outside": "Bu sorğu kənardan bir şey oxudu, məsələn veb səhifə və ya e-poçt. Bunu özünüzün istədiyinizə əmin olun.",
+    "no": "Rədd edin",
+    "yes": "İcazə verin",
+    "ends": "Cavab olmadan, {minutes} dəqiqədən sonra rədd edilir."
   }
 }

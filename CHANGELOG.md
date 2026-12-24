@@ -12,6 +12,12 @@ its Conventional Commits.
   browser, and it is ready. Several Bragnan fit in the same app. The page has no access to your computer.
 - The files for Windows and macOS are not signed by Microsoft or Apple yet: the guide says what the system shows, and what to do.
 - **Devices** names what each device is, in your language.
+- **Bragnan works on your own computer, where you let it.** Turn it on under **This computer** in the app, or with
+  `bragnan computer` on a server, then choose the folders and the programs: it lists, finds, reads, writes, moves files, puts
+  them in the bin, and starts a program. For each one, you choose who asks you: the computer, Bragnan, or not each time. Nothing
+  is allowed at first, and nothing in Bragnan can change what you chose. **Stop everything** is by the clock.
+- **My Bragnan → My computers**, also on the phone: which ones are connected, what each one allows, what was done there, and
+  **Disconnect**.
 
 ### Notifications
 - **Your inbox keeps up with you.** A notification is read by itself once you answered it, or opened what it is about, wherever

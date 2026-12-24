@@ -293,6 +293,7 @@
       "work": "Sunucu etkinliği",
       "email": "E-posta",
       "chats": "Sohbetler",
+      "computers": "Bilgisayarlarım",
       "apis": "API'ler",
       "mcp": "Diğer uygulamalar (MCP)",
       "connections": "Bağlı hesaplar",
@@ -1587,7 +1588,21 @@
         "title": "Başlık",
         "name": "Ad",
         "code": "Program",
-        "reason": "Neden"
+        "reason": "Neden",
+        "computer": "Bilgisayar",
+        "folder_to_list": "Listelenecek klasör",
+        "folder_to_search": "Aranacak klasör",
+        "words": "Adındaki kelimeler",
+        "file_to_read": "Okunacak dosya",
+        "file_to_write": "Yazılacak dosya",
+        "file_to_replace": "Değiştirilecek dosya",
+        "file_sent": "Oraya kopyalanan dosya",
+        "folder_to_make": "Oluşturulacak klasör",
+        "files_to_move": "Taşınacak dosyalar",
+        "files_to_delete": "Çöp kutusuna atılacak dosyalar",
+        "program_to_run": "Çalıştırılacak program",
+        "arguments": "Argümanlar",
+        "starts_in": "Başlangıç dizini"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -2717,7 +2732,7 @@
       "pushShort": "Push",
       "emailShort": "E-posta",
       "chat": "Sohbet uygulamaları",
-      "chatHint": "My Bragnan, Sohbetler'de bağladığınız sohbetler.",
+      "chatHint": "Bragnan'ım, Sohbetler'de bağladığınız sohbetler.",
       "chatShort": "Sohbet",
       "channelOff": "{channel} kapalı: önce yukarıdan açın.",
       "emailUnavailableAdmin": "Bu sunucunun henüz e-posta gönderecek bir hesabı yok.",
@@ -4184,6 +4199,7 @@
       "extension": "Tarayıcı eklentisi",
       "cli": "Terminal",
       "desktop": "Bilgisayar",
+      "computer": "Bragnan'ın üzerinde çalıştığı bilgisayar",
       "web": "Tarayıcı"
     },
     "label": "Ad (isteğe bağlı)",
@@ -4193,7 +4209,8 @@
       "mobile": "Bragnan uygulamasında 'Kodu tara' seçeneğini seçin ve bu QR kodunu tarayın, ardından uygulamanın aynı örnek anahtarını gösterdiğini kontrol edin.",
       "extension": "Bragnan eklentisinde bu adresi ve kodu girin, ardından aynı örnek anahtarını gösterdiğini kontrol edin.",
       "cli": "Bilgisayarınızda şu komutu çalıştırın. Kod göndermeden önce bu sunucunun anahtarını kontrol eder.",
-      "desktop": "Tarayıcınız Bragnan'ı açmasına izin isteyecek: kabul edin, uygulama kendiliğinden bağlanır. Hiçbir şey olmazsa, düğmeye basın veya bu kodu uygulamaya yazın."
+      "desktop": "Tarayıcınız Bragnan'ı açmasına izin isteyecek: kabul edin, uygulama kendiliğinden bağlanır. Hiçbir şey olmazsa, düğmeye basın veya bu kodu uygulamaya yazın.",
+      "computer": "Bağlanacak bilgisayarda bu komutu çalıştırın. Kodu göndermeden önce bu sunucunun anahtarını kontrol eder. Ardından orada Bragnan'ın neleri açabileceğini seçin, “bragnan computer allow” ile ve “bragnan computer serve” çalışır durumda bırakın."
     },
     "qrAlt": "Bu Bragnan ile bir cihaz eşleştirmek için QR kodu",
     "install": "Bragnan programı o bilgisayarda henüz yok mu? Kılavuz, Linux ve macOS'ta nasıl kurulacağını anlatıyor.",
@@ -4211,17 +4228,106 @@
     "devices": "Oturum açılmış cihazlar",
     "openApp": "Bragnan uygulamasını açın",
     "connect": {
-      "title": "Bu bilgisayarı bağlayın",
+      "title": "Bu bilgisayarı bağla",
       "asks": "“{name}” üzerindeki Bragnan uygulaması hesabınıza bağlanmak istiyor.",
       "asksUnnamed": "Bu bilgisayardaki Bragnan uygulaması hesabınıza bağlanmak istiyor.",
       "account": "Hesap: {email}",
       "gives": "Bragnan'ınızı kendi penceresinde, siz olarak oturum açmış şekilde açar ve bildirimlerinizi gösterir. İstediğiniz zaman Bragnan'ım, Cihazlar bölümünden bağlantıyı kesebilirsiniz.",
       "careful": "Yalnızca bu bilgisayardaki uygulamada az önce bunu istediyseniz devam edin. Bir sayfa veya mesaj sizi buraya yönlendirdiyse bu sayfayı kapatın.",
-      "connect": "Bu bilgisayarı bağlayın",
+      "connect": "Bu bilgisayarı bağla",
       "done": "Bu bilgisayar bağlandı. Bu sayfayı kapatıp uygulamaya dönebilirsiniz.",
       "invalid": "Bu adres tam değil. Bilgisayarınızda Bragnan uygulamasını açın, Bragnan adresinizi yazın, uygulama bu sayfayı kendiliğinden tekrar açar."
     },
     "desktopHelp": "Linux, Windows ve macOS için Bragnan uygulaması, Bragnan'ınızı bildirimler ve bir kısayol ile kendi penceresinde açar. Kurun, ardından içine Bragnan adresinizi yazın: bu yeterlidir. Zaten kurulu mu? Bir kod buradan bağlanmasını sağlar."
+  },
+  "computers": {
+    "title": "Bilgisayarlarım",
+    "intro": "Asistanınızın kendi bilgisayarınızda çalışmasına izin verin: dosyaları açın, sıralayın, programları başlatın. Bilgisayarın kendisinde ne yapabileceğini siz seçersiniz ve buradan kimse bunu değiştiremez.",
+    "none": "Hiçbir bilgisayar bağlı değil.",
+    "unnamed": "Adsız bilgisayar",
+    "connect": "Bir bilgisayar bağlayın",
+    "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",
+    "allows": "{folders, plural, =0 {Klasör yok} one {# klasör} other {# klasör}}, {programs, plural, =0 {program yok} one {# program} other {# program}}",
+    "limit": "Bu Bragnan'ın kontrolünü ele geçiren, bilgisayarlarınızda orada izin verdiğiniz şeyleri sorulmadan yapabilir, daha fazlasını değil. Yalnızca ihtiyacınız olana izin verin.",
+    "all": "Tüm bilgisayarlarım",
+    "gone": "Bu bilgisayar artık bağlı değil.",
+    "seen": "Son görülme {date}",
+    "state": {
+      "there": "Bağlı",
+      "thereInfo": "Artık yanıt veriyor: asistanınız izin verdiğiniz şeyler için ona sorabilir.",
+      "paused": "Duraklatıldı",
+      "pausedInfo": "Bu bilgisayarda Bragnan'ı duraklattınız. Orada tekrar başlatın.",
+      "away": "Uzakta",
+      "awayInfo": "Kapalı, uykuda veya Bragnan üzerinde çalışmıyor. Kendiliğinden tekrar bağlanır."
+    },
+    "allowed": "Orada izin verdikleriniz",
+    "nothingAllowedHelp": "Henüz bir şey yok. O bilgisayarda klasörleri ve programları seçin: Bragnan uygulamasında veya “bragnan computer allow” ile.",
+    "chosenThere": "Bu, bilgisayarın kendisinde seçilir. Bragnan burada gösterir ve değiştiremez.",
+    "folderRead": "Salt okunur",
+    "folderWrite": "Okuma ve değiştirme",
+    "program": "Bu programı başlatın",
+    "ask": {
+      "here": "her seferinde bilgisayarda size sorar",
+      "app": "her seferinde Bragnan'da size sorar",
+      "never": "her seferinde sormaz"
+    },
+    "disconnect": "Bağlantıyı kesin",
+    "disconnectAsk": "{name} bağlantısı kesilsin mi? Orada olanlar durur ve asistanınız ona artık ulaşamaz. Daha sonra tekrar bağlayabilirsiniz.",
+    "disconnected": "{name} bağlantısı kesildi.",
+    "history": "Orada yapılanlar",
+    "historyIntro": "Asistanınızın bu bilgisayardan istedikleri, {$computerHistoryDays} gün boyunca. Bilgisayar kendi günlüğünü tutar.",
+    "historyNone": "Henüz bir şey yok.",
+    "approved": "Bragnan'da onayladınız",
+    "openRequest": "İsteği açın",
+    "did": {
+      "list": "Bir klasör listeleme",
+      "find": "Dosyaları bulma",
+      "read": "Bir dosya okuma",
+      "write": "Bir dosyaya yazma",
+      "replace": "Bir dosyayı değiştirme",
+      "make_folder": "Klasör oluşturma",
+      "move": "Taşıma veya yeniden adlandırma",
+      "delete": "Çöp kutusuna atma",
+      "run": "Bir program başlat"
+    },
+    "outcomes": {
+      "working": "Devam ediyor",
+      "done": "Tamamlandı",
+      "failed": "Çalışmadı",
+      "not_allowed": "İzin verilmiyor",
+      "unapproved": "Onaylanmadı",
+      "declined": "Reddedildi",
+      "paused": "Duraklatıldı",
+      "stopped": "Durduruldu",
+      "no_answer": "Cevap yok",
+      "invalid": "Kabul edilmedi",
+      "trouble": "Yapılmadı",
+      "forgotten": "Bilinmiyor"
+    },
+    "outcomesInfo": {
+      "working": "Bilgisayar üzerinde çalışıyor veya cevabınızı bekliyor.",
+      "done": "Bilgisayar yaptı.",
+      "failed": "Bilgisayar denedi ama olmadı: örneğin eksik veya kullanımda olan bir dosya.",
+      "not_allowed": "O bilgisayarda izin verdiğiniz şeyler bunu kapsamıyor.",
+      "unapproved": "Bilgisayar Bragnan'da onayınızı istedi ve alamadı.",
+      "declined": "Bilgisayarda hayır dediniz veya zamanında cevap vermediniz.",
+      "paused": "Bragnan o bilgisayarda duraklatıldı.",
+      "stopped": "İstek bitmeden durduruldu.",
+      "no_answer": "Bilgisayar cevap vermeden gitti. Başladığı şey yapılmış olabilir.",
+      "invalid": "Bilgisayar emri kabul etmedi: çok geç geldi, iki kez geldi veya imzası yanlıştı.",
+      "trouble": "Bilgisayar kendi günlüğüne yazamadı ve onsuz hiçbir şey yapmaz.",
+      "forgotten": "Bragnan bitmeden izini kaybetti. O bilgisayarda tutulan günlük nasıl bittiğini söyler."
+    },
+    "way": "Bağlantı şekli",
+    "ways": {
+      "desktop": "Uygulama ile",
+      "terminal": "Penceresiz"
+    },
+    "waysHelp": {
+      "desktop": "Bilgisayara Bragnan uygulamasını kurun ve Bragnan'ınıza bağlayın. Ardından uygulamada “Bu bilgisayar”ı açın ve asistanınızın orada ne yapabileceğini seçin. Bundan önce hiçbir şeye izin verilmez.",
+      "terminal": "Bir sunucu veya terminalden kullandığınız bir bilgisayar için: “bragnan” programı tek başına çalışır. Dosyaları açar, programları başlatır ve ekranı görmez. Bir kod oluşturun, ardından gösterilen komutu çalıştırın."
+    },
+    "connected": "Bilgisayar bağlandı. Orada neye izin verileceğini seçin."
   },
   "people": {
     "forMe": "Sizin için davetler",
@@ -4256,7 +4362,7 @@
       "viewer": "İzleyici"
     },
     "invite": "Birini davet et",
-    "inviteIntro": "Bragnan bağlantıyı e-posta ile gönderir veya siz kişiye kendiniz verirsiniz. Bir kez kullanılır, {$inviteDays} gün boyunca geçerlidir. Burada zaten hesabı olan biri, bunu My Bragnan, People bölümünden kabul eder.",
+    "inviteIntro": "Bragnan bağlantıyı e-posta ile gönderir veya siz kişiye kendiniz verirsiniz. Bir kez kullanılır, {$inviteDays} gün boyunca geçerlidir. Burada zaten hesabı olan biri, bunu Bragnan'ım, People bölümünden kabul eder.",
     "email": "E-postası",
     "place": "Alan",
     "role": "Rol",
@@ -8941,6 +9047,7 @@
       "creation": "Görseller, videolar ve sesler",
       "vault": "Kasa ve kartlar",
       "github": "GitHub",
+      "computers": "Bilgisayarlarım",
       "code": "Kod",
       "workshop": "Atölye",
       "apps": "Uygulama yazma",
@@ -9001,6 +9108,10 @@
       "forget_memory": "Bir anıyı unut",
       "get_current_time": "Saati kontrol et",
       "github_comment": "GitHub'da yorum yap",
+      "computer_list": "Bilgisayarlarımı görün",
+      "computer_files": "Bilgisayarımdaki dosyaları okuyun",
+      "computer_change": "Bilgisayarımdaki dosyaları değiştirin",
+      "computer_run": "Bilgisayarımda bir program çalıştırın",
       "github_commit": "GitHub'da commit yap",
       "github_pull_request": "Bir pull request aç",
       "github_read": "GitHub'da oku",
@@ -9118,6 +9229,10 @@
       "forget_memory": "Unutmasını istediğiniz anıları siler.",
       "get_current_time": "Herhangi bir saat diliminde tarih ve saati verir.",
       "github_comment": "Sizin adınıza bir konu veya çekme isteğine yorum yazar.",
+      "computer_list": "Hangi bilgisayarlarınızın bağlı olduğunu ve her birinin neye izin verdiğini söyler.",
+      "computer_files": "Bilgisayarınızda izin verdiğiniz klasörlerdeki dosyaları listeler, bulur ve okur.",
+      "computer_change": "Bilgisayarınızda izin verdiğiniz klasörlerdeki dosyaları yazar, taşır ve siler.",
+      "computer_run": "Bilgisayarınızda izin verdiğiniz bir programı başlatır ve verdiği yanıtı okur.",
       "github_commit": "Dosyalardaki değişiklikleri ana daldan ayrı bir dala kaydeder.",
       "github_pull_request": "Bir dalın değişikliklerini incelemeye sunar.",
       "github_read": "Bir depodaki dosyayı veya klasörü okur.",
@@ -9235,6 +9350,10 @@
       "forget_memory": "Tanımladığınız anıları, tüm önceki sürümleriyle birlikte siler. Başka bir kaynaktan tekrar öğrenilmezler.",
       "get_current_time": "Tarihi ve saati, saat diliminizde veya başka bir şehrinkinde verir.",
       "github_comment": "Depolarınızdan birindeki bir sorun veya çekme isteği hakkında yorum yazar. GitHub adınız altında görünür ve depoyu gören herkes okuyabilir.",
+      "computer_list": "Hangi bilgisayarlarınızın Bragnan'a bağlı olduğunu, şu anda yanıt verip vermediklerini ve her birinin hangi klasörlere ve programlara izin verdiğini söyler. Üzerlerinde hiçbir şey okumaz.",
+      "computer_files": "Bir klasörü listeler, dosyaları adına göre bulur, bir metin dosyasını okur veya bir dosyayı Dosyalarınıza kopyalayarak orada açar. Yalnızca o bilgisayarda seçtiğiniz klasörlerde; anahtarları ve şifreleri tutanlar her zaman erişilemez durumdadır. Her seferinde, bilgisayarda veya Bragnan'da size sorar, o klasör için aksini seçmediyseniz, bilgisayarın kendisinde.",
+      "computer_change": "Bir metin dosyası yazar, Dosyalarınızdan birini oraya kopyalar, bir klasör oluşturur, taşır, yeniden adlandırır veya siler. Yalnızca o bilgisayarda değişikliklere izin verdiğiniz klasörlerde. Sildikleri bilgisayarın çöp kutusuna gider. Her seferinde, bilgisayarda veya Bragnan'da size sorar, o klasör için aksini seçmediyseniz. Dışarıdan bir şey okuduktan sonra, her zaman size sorar.",
+      "computer_run": "O bilgisayarda izin verdiğiniz programlardan birini, argümanlarıyla birlikte, en fazla {$computerRunMinutes} dakika boyunca başlatır ve yanıtını okur. Komut satırı yok: başka hiçbir şey başlatılamaz. Program sizin olarak çalışır ve onunla yapabileceğiniz her şeyi yapabilir. Her seferinde, bilgisayarda veya Bragnan'da size sorar, o program için aksini seçmediyseniz. Dışarıdan bir şey okuduktan sonra, her zaman size sorar.",
       "github_commit": "Bir deponun dosyalarını tek bir işlemede, ayrı bir dala ve asla ana dala yazmaz ve kaldırır. Yalnızca metin dosyaları, aynı anda en fazla {$githubFiles} tane. Ana dalınız yalnızca çekme isteğini birleştirdiğinizde değişir.",
       "github_pull_request": "Depolarınızdan birinde, bir dalın değişikliklerini incelemeye sunmak için bir çekme isteği açar. Birleştirmez.",
       "github_read": "Depolarınızdan birinin bir dosyasını okur veya belirttiğiniz dal, etiket veya işlemede bir klasörü listeler.",
@@ -9278,8 +9397,8 @@
       "api_search": "API'nin kendi belgesiyle gelen işlem listesini arar. Hizmete hiçbir şey gönderilmez.",
       "api_read": "Bağladığınız bir hizmette veri okur: bir sayfa, bir liste, bir arama. Orada hiçbir şeyi değiştirmez. Kasanız anahtarı kendisi ekler: asistan onu hiç görmez ve yalnızca o hizmete gönderilir. Geri dönen bilgi olarak işlenir, hiçbir zaman talimat olarak işlenmez.",
       "api_write": "Bağladığınız bir hizmette bir şey oluşturur, değiştirir veya siler. O hizmet için 'Şeyleri değiştirmesine izin ver' seçeneğini açmadığınız sürece reddedilir. Önce size sorar, burada aksine karar vermediyseniz; silme her seferinde size sorar. Orada silinen şey sonsuza kadar gitmiş olabilir. Kasanız anahtarı kendisi ekler: asistan onu hiç görmez.",
-      "api_connect": "Bir hizmetin adresini ve ona nasıl giriş yapılacağını yazar, ardından kararı size bırakır: My Bragnan, API'ler. Onaylamadan önce hiçbir şeyle iletişim kurulmaz ve hiçbir anahtar kullanılmaz. Anahtarı kendiniz seçersiniz; asistan bunu konuşmada hiç sormaz.",
-      "api_update": "Bir bağlantıyı yeniden adlandırır, kapatır veya yeniden açar veya hizmetin ne yapabileceğini not eder. Başka bir adres, başka bir giriş yöntemi veya şeyleri değiştirme yetkisi yalnızca bir öneridir: sizi My Bragnan, API'ler'de bekler.",
+      "api_connect": "Bir hizmetin adresini ve ona nasıl giriş yapılacağını yazar, ardından kararı size bırakır: Bragnan'ım, API'ler. Onaylamadan önce hiçbir şeyle iletişim kurulmaz ve hiçbir anahtar kullanılmaz. Anahtarı kendiniz seçersiniz; asistan bunu konuşmada hiç sormaz.",
+      "api_update": "Bir bağlantıyı yeniden adlandırır, kapatır veya yeniden açar veya hizmetin ne yapabileceğini not eder. Başka bir adres, başka bir giriş yöntemi veya şeyleri değiştirme yetkisi yalnızca bir öneridir: sizi Bragnan'ım, API'ler'de bekler.",
       "api_remove": "Size sorduktan sonra bir hizmetle bağlantıyı kaldırır. Anahtar kasanızda kalır ve hizmetin kendisinde hiçbir şey silinmez.",
       "workshop_files": "Dosyalarınızdan birini atölyenize kopyalar, böylece oradaki yazılım üzerinde çalışabilir; atölyeden bir sonucu Dosyalarınıza kaydeder veya atölyedekileri listeler. Dosyalarınız bir bütün olarak atölyeye açılmaz: her dosya adıyla, en fazla {$workshopCopyMb} MB olacak şekilde kopyalanır. Önceden sormaz.",
       "workshop_install": "Atölyenize PyPI (Python), npm (Node.js) veya conda-forge'den (ffmpeg veya pandoc gibi programlar) araçlar ve kütüphaneler yükler; bir sonraki sefere kadar orada kalır. Önce tam adlarıyla sorar: bu yerlerde herkes bir paket yayınlayabilir. Sunucunun kendisine hiçbir şey yüklenmez, hiçbir şey yönetici olarak çalışmaz ve yükleme yalnızca bu yerlere ulaşır. Atölye önceden kaydedilir, böylece geri dönebilirsiniz.",
@@ -9763,11 +9882,11 @@
       },
       "ntfy": {
         "name": "ntfy",
-        "about": "Yalnızca bildirimler, bir ntfy sunucusu aracılığıyla: ntfy.sh veya kendi sunucunuz. Her kişi ntfy uygulamasında kendine ait bir konuya abone olur ve bunu My Bragnan'da verir; asistanları orada hiçbir şey okumaz.",
+        "about": "Yalnızca bildirimler, bir ntfy sunucusu aracılığıyla: ntfy.sh veya kendi sunucunuz. Her kişi ntfy uygulamasında kendine ait bir konuya abone olur ve bunu Bragnan'ım'da verir; asistanları orada hiçbir şey okumaz.",
         "steps": [
           "ntfy sunucusunun adresini verin, https://ntfy.sh veya kendi adresiniz.",
           "Sunucu yayın yapmak için oturum açmanızı istediğinde, insanların konularına yazma izni olan bir hesabın erişim belirtecini verin. ntfy.sh'de, bir belirteç ayrıca bu sunucunun adresindeki limitleri o hesaba taşır.",
-          "Her kişi daha sonra My Bragnan, Sohbetler'de bir konu seçer."
+          "Her kişi daha sonra Bragnan'ım, Sohbetler'de bir konu seçer."
         ],
         "url": "Sunucu adresi",
         "urlHint": "Örneğin https://ntfy.sh.",
@@ -9776,21 +9895,21 @@
       },
       "gotify": {
         "name": "Gotify",
-        "about": "Yalnızca bildirimler, kendi Gotify sunucunuz aracılığıyla. Her kişi kendi Gotify hesabında bir uygulama oluşturur ve belirtecini My Bragnan'da verir; yalnızca onlar mesajlarını görür.",
+        "about": "Yalnızca bildirimler, kendi Gotify sunucunuz aracılığıyla. Her kişi kendi Gotify hesabında bir uygulama oluşturur ve belirtecini Bragnan'ım'da verir; yalnızca onlar mesajlarını görür.",
         "steps": [
           "Gotify sunucunuzun adresini verin.",
-          "Her kişi daha sonra Gotify'de Uygulamalar altında bir uygulama oluşturur ve belirtecini My Bragnan, Sohbetler'de verir."
+          "Her kişi daha sonra Gotify'de Uygulamalar altında bir uygulama oluşturur ve belirtecini Bragnan'ım, Sohbetler'de verir."
         ],
         "url": "Sunucu adresi",
         "urlHint": "Örneğin https://push.example.org."
       },
       "pushover": {
         "name": "Pushover",
-        "about": "Yalnızca bildirimler, sizin bir Pushover uygulamanızdan. Her kişi kullanıcı anahtarını My Bragnan bölümünde verir ve Pushover bunu kontrol eder. Her mesaj, uygulamaya sahip hesabın aylık kotasından düşülür, bu nedenle bildirimler biriktirilir.",
+        "about": "Yalnızca bildirimler, sizin bir Pushover uygulamanızdan. Her kişi kullanıcı anahtarını Bragnan'ım bölümünde verir ve Pushover bunu kontrol eder. Her mesaj, uygulamaya sahip hesabın aylık kotasından düşülür, bu nedenle bildirimler biriktirilir.",
         "open": "Bir uygulama oluşturun",
         "steps": [
           "pushover.net'te Bragnan için bir uygulama oluşturun.",
-          "API belirtecini buraya verin. Her kişi daha sonra kullanıcı anahtarını My Bragnan, Sohbetler'de verir."
+          "API belirtecini buraya verin. Her kişi daha sonra kullanıcı anahtarını Bragnan'ım, Sohbetler'de verir."
         ],
         "token": "API belirteci",
         "tokenHint": "Uygulamanın sayfasında 30 harf ve rakam."
@@ -9799,7 +9918,7 @@
         "name": "İmzalı web kancaları",
         "about": "Yalnızca bildirimler, her kişinin verdiği bir adrese: bir ev otomasyon sunucusu, bir betik, bir iş akışı aracı. Her çağrı, Standard Webhooks'un tanımladığı şekilde, Bragnan'ın bir kez gösterdiği bir sır ile imzalanır.",
         "steps": [
-          "Bunları açın. Her kişi daha sonra adresini My Bragnan, Sohbetler'de verir.",
+          "Bunları açın. Her kişi daha sonra adresini Bragnan'ım, Sohbetler'de verir.",
           "Yalnızca genel HTTPS adresleri çağrılır. Özel ağlara yalnızca kişiler bu sunucunun ağındaki makinelere (örneğin bir ev otomasyon sunucusu) erişebiliyorsa izin verin."
         ],
         "enabled": "İmzalı web kancaları",

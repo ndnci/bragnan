@@ -42,7 +42,12 @@
     "talk": "与 Bragnan 对话",
     "unread": "未读通知：{count}",
     "settings": "连接和选项…",
-    "quit": "退出 Bragnan"
+    "quit": "退出 Bragnan",
+    "ready": "Bragnan 可以在本机上工作",
+    "now": "本机当前：{what}",
+    "paused": "Bragnan 在本机上已停止",
+    "stop": "全部停止",
+    "start": "让 Bragnan 重新工作"
   },
   "notes": {
     "stays": "Bragnan 仍在运行",
@@ -51,7 +56,11 @@
     "signedOut": "此电脑已断开连接",
     "signedOutBody": "{host} 已关闭此电脑的会话。请重新连接以继续。",
     "saved": "文件已保存",
-    "notSaved": "文件无法保存"
+    "notSaved": "文件无法保存",
+    "works": "Bragnan 正在本机上工作",
+    "worksBody": "{host} 请求了您允许的操作。点击时钟旁的菜单中的“全部停止”即可停止。",
+    "workClosed": "Bragnan 不再在本机上工作",
+    "workClosedBody": "已与 {host} 断开连接。如需重新开启，请在应用中操作。"
   },
   "errors": {
     "address": "这不是一个地址。请输入您的 Bragnan 地址，例如 bragnan.example.org。",
@@ -64,6 +73,95 @@
     "other_kind": "此代码适用于另一种设备。在“我的Bragnan”的“设备”中，选择“计算机”。",
     "browser": "无法打开您的浏览器。请自行打开此地址：",
     "signed_out": "此Bragnan已关闭此计算机的会话。请重新连接。",
-    "unknown": "出了点问题。请重试。"
+    "unknown": "出了点问题。请重试。",
+    "administrator": "Bragnan 绝不以管理员身份在计算机上运行。请以您自己的身份启动应用。",
+    "busy": "本机上的另一个程序已为此 Bragnan 工作。",
+    "rights": "无法读取您允许的内容。在您重新选择之前，所有操作均不被允许。",
+    "not_allowed": "无法允许此项：整台计算机、密钥或密码文件夹、Bragnan 本身，或非程序的内容。",
+    "left_there": "已在此处关闭。无法通知您的 Bragnan：请在“我的 Bragnan”->“我的电脑”中断开本机连接。"
+  },
+  "work": {
+    "open": "本机",
+    "title": "Bragnan 可在本机上执行的操作",
+    "back": "返回",
+    "intro": "您在 {host} 的助手可以在此处打开文件和启动程序，但仅限于您下方选择的程序。任何人都无法通过您的 Bragnan 更改此选择。",
+    "careful": "任何控制该 Bragnan 的人都可以在未经询问的情况下执行您允许的操作。请仅允许您需要的操作。",
+    "on": "允许在本机上工作",
+    "off": "关闭",
+    "stop": "全部停止",
+    "start": "让它重新工作",
+    "state": {
+      "connecting": "已开启。正在连接您的 Bragnan…",
+      "ready": "已开启。您的助手可以请求您下方允许的操作。",
+      "paused": "已被您停止。在您让它重新工作之前，所有请求均被拒绝。"
+    },
+    "folders": "文件夹",
+    "foldersHelp": "它仅打开这些文件夹中的内容，不会打开其他内容。密钥和密码文件夹始终处于关闭状态。",
+    "noFolder": "暂无文件夹。",
+    "addFolder": "添加文件夹…",
+    "programs": "程序",
+    "programsHelp": "它会像您一样启动这些程序，并读取它们的响应。",
+    "noProgram": "暂无程序。",
+    "addProgram": "添加程序…",
+    "may": "允许的操作",
+    "read": "仅读取",
+    "write": "读取和修改",
+    "who": "询问对象",
+    "asks": {
+      "here": "在本机上询问",
+      "app": "在 Bragnan 中询问",
+      "never": "不每次都询问"
+    },
+    "neverHelp": "选择“不每次都询问”后，当请求从外部（如网页或电子邮件）读取内容时，仍会在 Bragnan 中询问一次修改。",
+    "remove": "移除",
+    "doubt": "此程序会运行任何输入内容：使用它，您的助手可以执行您在本机上能执行的所有操作。",
+    "sure": "仍然允许",
+    "journal": "操作记录",
+    "journalHelp": "保存在本机上。您的 Bragnan 无法读取或修改它。",
+    "changed": "注意：此操作记录已被 Bragnan 以外的程序修改。",
+    "nothing": "暂无记录。",
+    "did": {
+      "list": "列出文件夹",
+      "find": "查找文件",
+      "read": "读取文件",
+      "write": "写入文件",
+      "replace": "替换文件",
+      "make_folder": "创建文件夹",
+      "move": "移动或重命名",
+      "delete": "放入回收站",
+      "run": "启动程序",
+      "rights": "说明允许的操作",
+      "stop": "您已停止所有操作",
+      "start": "您让Bragnan重新工作",
+      "other": "一条指令"
+    },
+    "outcomes": {
+      "done": "已完成",
+      "begins": "已开始",
+      "failed": "未成功",
+      "refused": "已拒绝",
+      "stopped": "已停止"
+    }
+  },
+  "ask": {
+    "title": "{host} 请求在此计算机上执行操作",
+    "list": "查看此文件夹中的内容",
+    "find": "在此文件夹中查找文件",
+    "read": "读取此文件",
+    "write": "写入此文件",
+    "replace": "替换此文件",
+    "make_folder": "创建此文件夹",
+    "move": "移动或重命名",
+    "delete": "放入回收站",
+    "run": "启动此程序",
+    "words": "名称中的关键词",
+    "args": "附带参数",
+    "startsIn": "在文件夹中",
+    "text": "将要写入的内容",
+    "size": "将要写入的大小（字节）：{size}",
+    "outside": "此请求从外部读取了内容，例如网页或电子邮件。请确保这是您自己请求的。",
+    "no": "拒绝",
+    "yes": "允许",
+    "ends": "若无回应，{minutes} 分钟后将自动拒绝。"
   }
 }

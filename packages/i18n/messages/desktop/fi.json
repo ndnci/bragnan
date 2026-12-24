@@ -42,7 +42,12 @@
     "talk": "Keskustele Bragnanin kanssa",
     "unread": "Lukemattomat ilmoitukset: {count}",
     "settings": "Yhteydet ja asetukset…",
-    "quit": "Lopeta Bragnan"
+    "quit": "Lopeta Bragnan",
+    "ready": "Bragnan voi toimia tällä tietokoneella",
+    "now": "Tällä tietokoneella nyt: {what}",
+    "paused": "Bragnan on pysäytetty tällä tietokoneella",
+    "stop": "Pysäytä kaikki",
+    "start": "Anna Bragnanin toimia uudelleen"
   },
   "notes": {
     "stays": "Bragnan on edelleen täällä",
@@ -51,7 +56,11 @@
     "signedOut": "Tämä tietokone katkaistiin yhteydestä",
     "signedOutBody": "{host} sulki tämän tietokoneen istunnon. Yhdistä se uudelleen jatkaaksesi.",
     "saved": "Tiedosto tallennettu",
-    "notSaved": "Tiedostoa ei voitu tallentaa"
+    "notSaved": "Tiedostoa ei voitu tallentaa",
+    "works": "Bragnan työskentelee tällä tietokoneella",
+    "worksBody": "{host} pyysi jotain, jonka olet sallinut. \"Pysäytä kaikki\" on valikossa kellon lähellä.",
+    "workClosed": "Bragnan ei enää toimi tällä tietokoneella",
+    "workClosedBody": "Se katkaistiin {host}:sta. Ota se uudelleen käyttöön sovelluksessa, jos haluat."
   },
   "errors": {
     "address": "Tämä ei ole osoite. Kirjoita Bragnanisi osoite, kuten bragnan.example.org.",
@@ -64,6 +73,95 @@
     "other_kind": "Tämä koodi on tarkoitettu toisenlaiselle laitteelle. Valitse Oma Bragnan, Laitteet -kohdasta “Tietokone”.",
     "browser": "Selaimesi ei auennut. Avaa tämä osoite itse:",
     "signed_out": "Tämä Bragnan sulki tämän tietokoneen istunnon. Yhdistä se uudelleen.",
-    "unknown": "Jotain meni pieleen. Yritä uudelleen."
+    "unknown": "Jotain meni pieleen. Yritä uudelleen.",
+    "administrator": "Bragnan ei koskaan toimi tietokoneella järjestelmänvalvojana. Käynnistä sovellus omana itsenäsi.",
+    "busy": "Tämän tietokoneen toinen ohjelma toimii jo tälle Bragnanille.",
+    "rights": "Sallimaasi ei voida lukea. Mitään ei ole sallittu, ennen kuin valitset uudelleen.",
+    "not_allowed": "Tätä ei voida sallia: koko tietokone, avainten tai salasanojen kansio, Bragnan itse tai jokin, joka ei ole ohjelma.",
+    "left_there": "Sammutettu täällä. Bragnanillesi ei voitu ilmoittaa: poista tämä tietokone käytöstä Oma Bragnan, Omat tietokoneet -kohdassa."
+  },
+  "work": {
+    "open": "Tämä tietokone",
+    "title": "Mitä Bragnan saa tehdä tällä tietokoneella",
+    "back": "Takaisin",
+    "intro": "Avustajasi osoitteessa {host} voi avata tiedostoja ja käynnistää ohjelmia täällä, vain ne, jotka valitset alla. Kukaan ei voi muuttaa tätä valintaa Bragnanistasi.",
+    "careful": "Jokainen, joka ottaa hallintaansa tuon Bragnanin, voi tehdä täällä sen, mitä olet sallinut, ilman kysymistä. Salli vain se, mitä tarvitset.",
+    "on": "Anna sen toimia tällä tietokoneella",
+    "off": "Sammuta",
+    "stop": "Pysäytä kaikki",
+    "start": "Anna sen toimia uudelleen",
+    "state": {
+      "connecting": "Päällä. Yhdistetään Bragnaniisi…",
+      "ready": "Päällä. Avustajasi voi pyytää sitä, minkä sallit alla.",
+      "paused": "Sinun pysäyttämä. Kaikki evätään, kunnes annat sen toimia uudelleen."
+    },
+    "folders": "Kansiot",
+    "foldersHelp": "Se avaa vain nämä kansiot ja niiden sisällön, ei mitään muuta. Avainten ja salasanojen kansiot pysyvät aina suljettuina.",
+    "noFolder": "Ei vielä kansiota.",
+    "addFolder": "Lisää kansio…",
+    "programs": "Ohjelmat",
+    "programsHelp": "Se käynnistää nämä ohjelmat samoin kuin sinä, ja lukee niiden vastaukset.",
+    "noProgram": "Ei vielä ohjelmaa.",
+    "addProgram": "Lisää ohjelma…",
+    "may": "Mitä se saa tehdä",
+    "read": "Vain luku",
+    "write": "Luku ja muokkaus",
+    "who": "Kuka kysyy sinulta",
+    "asks": {
+      "here": "Kysy tällä tietokoneella",
+      "app": "Kysy Bragnanissa",
+      "never": "Ei aina"
+    },
+    "neverHelp": "Kun valittuna on \"Ei aina\", muutoksesta kysytään silti Bragnanissa, kun pyyntö on lukenut jotain ulkopuolelta, kuten verkkosivun tai sähköpostin.",
+    "remove": "Poista",
+    "doubt": "Tämä ohjelma suorittaa kaiken, mitä sille annetaan: sen avulla avustajasi voi tehdä kaiken, minkä sinäkin voit tehdä tällä tietokoneella.",
+    "sure": "Salli se kuitenkin",
+    "journal": "Mitä täällä on tehty",
+    "journalHelp": "Säilytetään tällä tietokoneella. Bragnanisi ei voi lukea eikä muuttaa sitä.",
+    "changed": "Varo: tätä lokia on muuttanut jokin muu kuin Bragnan.",
+    "nothing": "Ei vielä mitään.",
+    "did": {
+      "list": "Listaa kansio",
+      "find": "Etsi tiedostoja",
+      "read": "Lue tiedosto",
+      "write": "Kirjoita tiedosto",
+      "replace": "Korvaa tiedosto",
+      "make_folder": "Luo kansio",
+      "move": "Siirrä tai nimeä uudelleen",
+      "delete": "Laita roskakoriin",
+      "run": "Käynnistä ohjelma",
+      "rights": "Kerro, mikä on sallittua",
+      "stop": "Pysäytit kaiken",
+      "start": "Annoit Bragnanin työskennellä uudelleen",
+      "other": "Käsky"
+    },
+    "outcomes": {
+      "done": "valmis",
+      "begins": "aloitettu",
+      "failed": "ei toiminut",
+      "refused": "kielletty",
+      "stopped": "pysäytetty"
+    }
+  },
+  "ask": {
+    "title": "{host} pyytää tekemään jotain tällä tietokoneella",
+    "list": "Katso, mitä tässä kansiossa on",
+    "find": "Etsi tiedostoja tästä kansiosta",
+    "read": "Lue tämä tiedosto",
+    "write": "Kirjoita tämä tiedosto",
+    "replace": "Korvaa tämä tiedosto",
+    "make_folder": "Luo tämä kansio",
+    "move": "Siirrä tai nimeä uudelleen",
+    "delete": "Laita roskakoriin",
+    "run": "Käynnistä tämä ohjelma",
+    "words": "Sanat nimessä",
+    "args": "Kanssa",
+    "startsIn": "Kansiossa",
+    "text": "Mitä kirjoitat?",
+    "size": "Kirjoitettavan tiedon koko tavuina: {size}",
+    "outside": "Tämä pyyntö on lukenut jotain ulkopuolelta, kuten verkkosivulta tai sähköpostista. Varmista, että pyysit tätä itse.",
+    "no": "Kieltäydy",
+    "yes": "Salli",
+    "ends": "Ilman vastausta pyyntösi hylätään {minutes} minuutin kuluttua."
   }
 }

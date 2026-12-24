@@ -42,7 +42,12 @@
     "talk": "Parla con Bragnan",
     "unread": "Notifiche non lette: {count}",
     "settings": "Connessioni e opzioni…",
-    "quit": "Esci da Bragnan"
+    "quit": "Esci da Bragnan",
+    "ready": "Bragnan può lavorare su questo computer",
+    "now": "Su questo computer ora: {what}",
+    "paused": "Bragnan è fermo su questo computer",
+    "stop": "Ferma tutto",
+    "start": "Fai lavorare di nuovo Bragnan"
   },
   "notes": {
     "stays": "Bragnan è ancora qui",
@@ -51,7 +56,11 @@
     "signedOut": "Questo computer è stato disconnesso",
     "signedOutBody": "{host} ha chiuso la sessione di questo computer. Riconnettilo per continuare.",
     "saved": "File salvato",
-    "notSaved": "Il file non è stato salvato"
+    "notSaved": "Il file non è stato salvato",
+    "works": "Bragnan sta lavorando su questo computer",
+    "worksBody": "{host} ha chiesto qualcosa che permetti. “Ferma tutto” è nel menu vicino all'orologio.",
+    "workClosed": "Bragnan non lavora più su questo computer",
+    "workClosedBody": "È stato disconnesso da {host}. Riaccendilo nell'app se vuoi."
   },
   "errors": {
     "address": "Questo non è un indirizzo. Digita quello del tuo Bragnan, ad esempio bragnan.example.org.",
@@ -61,9 +70,98 @@
     "impostor": "Questo server non ha potuto dimostrare di essere il tuo Bragnan. Non è stato inviato nulla.",
     "code": "Questo codice non è accettato. Funziona una volta, per dieci minuti: premi di nuovo \"Continua nel mio browser\".",
     "too_many": "Troppi tentativi. Attendi qualche minuto e riprova.",
-    "other_kind": "Questo codice è per un altro tipo di dispositivo. In My Bragnan, Dispositivi, scegli “Computer”.",
+    "other_kind": "Questo codice è per un altro tipo di dispositivo. In Il mio Bragnan, Dispositivi, scegli “Computer”.",
     "browser": "Impossibile aprire il browser. Apri manualmente questo indirizzo:",
     "signed_out": "Questo Bragnan ha chiuso la sessione di questo computer. Ricollegalo.",
-    "unknown": "Qualcosa è andato storto. Riprova."
+    "unknown": "Qualcosa è andato storto. Riprova.",
+    "administrator": "Bragnan non lavora mai su un computer come amministratore. Avvia l'app come te stesso.",
+    "busy": "Un altro programma di questo computer lavora già per questo Bragnan.",
+    "rights": "Ciò che hai permesso non può essere letto. Niente è permesso finché non scegli di nuovo.",
+    "not_allowed": "Questo non può essere permesso: l'intero computer, una cartella di chiavi o password, Bragnan stesso, o qualcosa che non è un programma.",
+    "left_there": "Spento qui. Non è stato possibile comunicare al tuo Bragnan: disconnetti questo computer in Il mio Bragnan, I miei computer."
+  },
+  "work": {
+    "open": "Questo computer",
+    "title": "Cosa può fare Bragnan su questo computer",
+    "back": "Indietro",
+    "intro": "Il tuo assistente su {host} può aprire file e avviare programmi qui, solo quelli che scegli qui sotto. Nessuno può cambiare questa scelta dal tuo Bragnan.",
+    "careful": "Chiunque prenda il controllo di quel Bragnan potrebbe fare qui ciò che permetti senza essere chiesto. Permetti solo ciò di cui hai bisogno.",
+    "on": "Lascialo lavorare su questo computer",
+    "off": "Spegni",
+    "stop": "Ferma tutto",
+    "start": "Lascialo lavorare di nuovo",
+    "state": {
+      "connecting": "Acceso. Connessione al tuo Bragnan…",
+      "ready": "Acceso. Il tuo assistente può chiedere ciò che permetti qui sotto.",
+      "paused": "Fermato da te. Tutto viene rifiutato finché non lo fai lavorare di nuovo."
+    },
+    "folders": "Cartelle",
+    "foldersHelp": "Apre ciò che è in queste cartelle, e nient'altro. Le cartelle di chiavi e password rimangono sempre chiuse.",
+    "noFolder": "Ancora nessuna cartella.",
+    "addFolder": "Aggiungi una cartella…",
+    "programs": "Programmi",
+    "programsHelp": "Avvia questi programmi come fai tu, e legge ciò che rispondono.",
+    "noProgram": "Ancora nessun programma.",
+    "addProgram": "Aggiungi un programma…",
+    "may": "Cosa può fare",
+    "read": "Solo lettura",
+    "write": "Lettura e modifica",
+    "who": "Chi ti chiede",
+    "asks": {
+      "here": "Chiedi su questo computer",
+      "app": "Chiedi in Bragnan",
+      "never": "Non ogni volta"
+    },
+    "neverHelp": "Con “Non ogni volta”, una modifica viene comunque chiesta in Bragnan una volta che la richiesta ha letto qualcosa dall'esterno, come una pagina web o un'email.",
+    "remove": "Rimuovi",
+    "doubt": "Questo programma esegue qualsiasi cosa gli venga data: con esso, il tuo assistente può fare tutto ciò che puoi fare tu su questo computer.",
+    "sure": "Permettilo comunque",
+    "journal": "Cosa è stato fatto qui",
+    "journalHelp": "Conservato su questo computer. Il tuo Bragnan non può né leggerlo né modificarlo.",
+    "changed": "Attenzione: questo registro è stato modificato da qualcosa di diverso da Bragnan.",
+    "nothing": "Ancora niente.",
+    "did": {
+      "list": "Elenca una cartella",
+      "find": "Trova file",
+      "read": "Leggi un file",
+      "write": "Scrivi un file",
+      "replace": "Sostituisci un file",
+      "make_folder": "Crea una cartella",
+      "move": "Sposta o rinomina",
+      "delete": "Metti nel cestino",
+      "run": "Avvia un programma",
+      "rights": "Dì cosa è permesso",
+      "stop": "Hai fermato tutto",
+      "start": "Hai fatto riprendere Bragnan",
+      "other": "Un comando"
+    },
+    "outcomes": {
+      "done": "fatto",
+      "begins": "iniziato",
+      "failed": "non ha funzionato",
+      "refused": "rifiutato",
+      "stopped": "fermato"
+    }
+  },
+  "ask": {
+    "title": "{host} chiede di fare qualcosa su questo computer",
+    "list": "Vedi cosa c'è in questa cartella",
+    "find": "Trova file in questa cartella",
+    "read": "Leggi questo file",
+    "write": "Scrivi questo file",
+    "replace": "Sostituisci questo file",
+    "make_folder": "Crea questa cartella",
+    "move": "Sposta o rinomina",
+    "delete": "Metti nel cestino",
+    "run": "Avvia questo programma",
+    "words": "Parole nel nome",
+    "args": "Con",
+    "startsIn": "Nella cartella",
+    "text": "Cosa verrà scritto",
+    "size": "Dimensione di ciò che verrà scritto, in byte: {size}",
+    "outside": "Questa richiesta ha letto qualcosa dall'esterno, come una pagina web o un'email. Assicurati di averlo richiesto tu stesso.",
+    "no": "Rifiuta",
+    "yes": "Consenti",
+    "ends": "Senza risposta, viene rifiutato dopo {minutes} minuti."
   }
 }
