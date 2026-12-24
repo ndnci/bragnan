@@ -6,7 +6,7 @@ import { expect, it } from "vitest";
 const BY_HAND =
   /<(p|div|section)\b[^>]*?(\btext-(danger|warn|red-\d+|orange-\d+|yellow-\d+)\b|role="alert")/g;
 /** The mark of a warning drawn beside a text; the one of an `Alert` is given to it, and has its colour. */
-const MARKS = /<Icon(Alert\w+|Exclamation\w+)\b[^>]*?\btext-(danger|warn)\b/g;
+const MARKS = /<Icon(Alert\w+|Exclamation\w+)\b[^>]*?\btext-(danger|warn|red-\d+|orange-\d+|yellow-\d+)\b/g;
 
 /**
  * Written before the rule, with how many each has: it only goes down. A message becomes an `Alert`, and its line here
