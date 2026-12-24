@@ -69,6 +69,9 @@ const Onboarding = dynamic(() => import("./Onboarding"));
 
 /** The sphere's area at its full size: smaller when the composer is tall or the window low, so the greeting stays above it. */
 const OPEN_SIZE = "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-170px),min(510px,92vw))]";
+/** The same, less the room of the buttons under the greeting (FirstWays), which leave when the menu opens. */
+const REST_SIZE =
+  "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-var(--first-ways,0px)-170px),min(510px,92vw))]";
 
 const noopSubscribe = () => () => {};
 
@@ -499,7 +502,7 @@ export function Presence({ opening }: { opening?: string }) {
               ? ""
               : run && !menuOpen
                 ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
-                : OPEN_SIZE
+                : REST_SIZE
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">

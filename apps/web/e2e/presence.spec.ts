@@ -249,7 +249,13 @@ test("presence screen: sphere, status, composer, guide", async () => {
   expect(named.violations.map((v) => v.id)).toEqual([]);
   expect(named.passes.map((v) => v.id)).toEqual(["label-content-name-mismatch"]);
   // Nobody asked anything yet: who comes from another assistant finds the way in, before any model.
-  await page.getByRole("button", { name: "I come from another assistant" }).click();
+  const another = page.getByRole("button", { name: "I come from another assistant" });
+  await expect(another).toBeVisible();
+  // The sphere leaves it its room: nothing is under the composer, so the screen has nothing to scroll.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
+    .toBe(0);
+  await another.click();
   await expect(page).toHaveURL(/\/account\/import$/);
   await expect(page.getByRole("heading", { name: "Import from another assistant" })).toBeVisible();
   await page.keyboard.press("Escape");
