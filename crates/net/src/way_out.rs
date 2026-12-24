@@ -47,6 +47,11 @@ pub enum Failure {
     Address,
     #[error("the way out does not speak this protocol")]
     Protocol,
+    /// Of a tunnel: several devices could let the traffic out, or none does.
+    #[error("no device to go out by is chosen")]
+    Device,
+    #[error("the device to go out by is off")]
+    DeviceOff,
 }
 
 impl Failure {
@@ -57,6 +62,8 @@ impl Failure {
             Self::Site => "site",
             Self::Address => "address",
             Self::Protocol => "protocol",
+            Self::Device => "device",
+            Self::DeviceOff => "device_off",
         }
     }
 }
@@ -359,7 +366,8 @@ pub async fn client_by(
     client.map_err(|_| NetError::Client)
 }
 
-fn basic(name: &str, password: &str) -> String {
+/// The value of `Proxy-Authorization` for a name and a password.
+pub fn basic(name: &str, password: &str) -> String {
     let login = base64::engine::general_purpose::STANDARD.encode(format!("{name}:{password}"));
     format!("Basic {login}")
 }

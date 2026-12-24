@@ -24,6 +24,8 @@ pub fn broken(label: &str, why: Failure) -> ToolError {
         Failure::Site => "it could not reach this site",
         Failure::Address => "its address is not on the public internet",
         Failure::Protocol => "it does not answer as a proxy does",
+        Failure::Device => "no device to go out by is chosen",
+        Failure::DeviceOff => "the device it goes out by is off, or its address is not found",
         Failure::Unreachable => "it does not answer",
     };
     ToolError::Failed(format!(
