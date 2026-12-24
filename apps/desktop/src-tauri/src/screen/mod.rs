@@ -42,6 +42,7 @@ pub async fn look() -> Result<(Screen, Last), Failed> {
     Err(Failed::NoScreen)
 }
 
+<<<<<<< HEAD
 /// Uses the mouse or the keyboard on what was seen last.
 pub async fn act(last: Last, act: &bragnan_computer::order::Act) -> Result<(), Failed> {
     #[cfg(any(target_os = "linux", windows))]
@@ -87,6 +88,8 @@ impl Last {
     }
 }
 
+=======
+>>>>>>> feat/computer-screen
 #[cfg_attr(
     not(any(target_os = "linux", windows)),
     expect(dead_code, reason = "nothing is seen there")
@@ -285,6 +288,7 @@ fn smaller(picture: RgbImage) -> (RgbImage, f64) {
 }
 
 /// Words that name a program that keeps passwords or the codes that go with them, wherever they are.
+// cspell:disable
 const KEEPERS: &[&str] = &[
     "1password",
     "bitwarden",
@@ -312,6 +316,7 @@ const KEEPERS: &[&str] = &[
     "gopass",
     "qtpass",
 ];
+// cspell:enable
 
 /// Whether a program, a window or a page keeps passwords, from its name. One that only speaks of them is covered too:
 /// that costs a look, the other mistake costs a password.
@@ -339,12 +344,14 @@ fn plain(name: &str) -> String {
     name.chars()
         .filter(|c| c.is_alphanumeric())
         .flat_map(char::to_lowercase)
+<<<<<<< HEAD
         .collect()
 }
 
 /// Programs that run what is typed in them, or that ask in the name of the system: for a command, a program is
 /// allowed by its name (ADR-0144).
 #[cfg(any(target_os = "linux", windows))]
+// cspell:disable
 const OUT_OF_HAND: &[&str] = &[
     "terminal",
     "konsole",
@@ -368,6 +375,7 @@ const OUT_OF_HAND: &[&str] = &[
     "credentialuibroker",
     "bragnan",
 ];
+// cspell:enable
 /// Names too short to be looked for inside others.
 #[cfg(any(target_os = "linux", windows))]
 const OUT_OF_HAND_WHOLE: &[&str] = &[
@@ -382,6 +390,13 @@ fn out_of_hand(app: &str) -> bool {
             .to_lowercase()
             .split(|c: char| !c.is_alphanumeric())
             .any(|word| OUT_OF_HAND_WHOLE.contains(&word))
+=======
+        .collect();
+    KEEPERS.iter().any(|k| plain.contains(k))
+        || plain == "secrets"
+        || plain == "passwords"
+        || plain == "keeper"
+>>>>>>> feat/computer-screen
 }
 
 #[cfg(all(test, any(target_os = "linux", windows)))]
@@ -446,7 +461,11 @@ mod tests {
 
     #[test]
     fn a_picture_is_smaller_and_things_are_where_it_shows_them() {
+<<<<<<< HEAD
         let (given, _) = seen(vec![window("editor", "notes.txt", 1100, 50)])
+=======
+        let given = seen(vec![window("editor", "notes.txt", 1100, 50)])
+>>>>>>> feat/computer-screen
             .given()
             .unwrap();
         assert_eq!((given.width, given.height), (1400, 500));
@@ -482,6 +501,7 @@ mod tests {
 
     #[test]
     fn some_windows_are_out_of_hand() {
+        // cspell:ignore gedit keepassxc
         for (app, title) in [
             ("gnome-terminal-server Gnome-terminal", "ada@desk: ~"),
             ("foot", "~"),
@@ -505,6 +525,7 @@ mod tests {
 
     #[test]
     fn a_program_that_keeps_passwords_is_known_by_its_name() {
+        // cspell:ignore keepassxc belmoussaoui
         for name in [
             "org.keepassxc.KeePassXC",
             "1Password",

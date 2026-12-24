@@ -54,6 +54,7 @@ fn windows() -> Result<(Vec<Shown>, Option<xcap::Window>), Failed> {
 fn locked(windows: &[Shown]) -> bool {
     windows.iter().any(|w| {
         let app = w.app.to_lowercase();
+        // cspell:ignore lockapp logonui
         ["lockapp", "logonui"].iter().any(|l| app.contains(l))
     })
 }

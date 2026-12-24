@@ -82,6 +82,7 @@ impl Person for Says {
 }
 
 /// What starts and ends a JPEG, in Base64: nothing here draws it.
+// cspell:ignore ABAQAAAQABAAD
 const PICTURE: &str = "/9j/4AAQSkZJRgABAQAAAQABAAD/2Q==";
 
 struct Lab {
