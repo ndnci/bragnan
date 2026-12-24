@@ -2108,6 +2108,8 @@ export type PersonInput = {
   notes?: string | null;
   birthday?: { day: number; month: number; year?: number | null } | null;
   remind_birthday?: boolean;
+  /** Their own card. */
+  is_self?: boolean;
 };
 
 export function useCreatePerson() {
