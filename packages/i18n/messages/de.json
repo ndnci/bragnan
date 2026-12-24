@@ -321,7 +321,8 @@
       "chatApps": "Chat-Apps und Telefone",
       "retention": "Grenzen und Aufbewahrung",
       "network": "Netzwerk und Vertrauen",
-      "localModels": "Lokale Modelle"
+      "localModels": "Lokale Modelle",
+      "support": "Support"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -4775,7 +4776,8 @@
       "unreachable": "Beim letzten Mal kam es nicht an: Die Adresse antwortete nicht. Am nächsten Tag erneut versucht.",
       "refused": "Beim letzten Mal wurde es nicht akzeptiert. Am nächsten Tag erneut versucht."
     },
-    "notHere": "Hier nicht möglich: Dieser Build hat keine Zieladresse oder jemand anderes betreibt diese Instanz für dich. Es wird nichts gesendet."
+    "notHere": "Hier nicht möglich: Dieser Build hat keine Zieladresse oder jemand anderes betreibt diese Instanz für dich. Es wird nichts gesendet.",
+    "proof": "Der Nachweis ist eine kleine Berechnung, die dein Server einmal pro Woche ein paar Sekunden lang macht: Die Zahl zu fälschen wird so teuer."
   },
   "apps": {
     "installed": {
@@ -10836,5 +10838,20 @@
       "place": "{place} öffnen",
       "details": "Alles ansehen, was es getan hat"
     }
+  },
+  "support": {
+    "title": "Support",
+    "intro": "Bragnan ist Open-Source-Software, gemacht von Menschen, mit denen du reden kannst.",
+    "discord": {
+      "name": "Discord",
+      "about": "Stell eine Frage, hol dir Hilfe bei deiner Installation und zeig, was du gemacht hast.",
+      "open": "Dem Discord beitreten"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "Melde einen Fehler oder schlage eine Idee vor. Gib an, welche Version du verwendest und was du kurz zuvor getan hast.",
+      "open": "GitHub öffnen"
+    },
+    "careful": "Beide sind öffentlich: Poste niemals ein Passwort, einen Schlüssel oder ein privates Gespräch dort. Ein Sicherheitsproblem gefunden? <private>Melde es privat</private>."
   }
 }

@@ -1,10 +1,11 @@
 /** Paired instances, notifications on this phone, voice, and the app's version. */
 import { useState } from "react";
-import { Alert, Text, View } from "react-native";
+import { Alert, Linking, Text, View } from "react-native";
 import Constants from "expo-constants";
 import { Stack, useRouter } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
+import { SUPPORT } from "@bragnan/client/support";
 import { unwrap } from "@bragnan/sdk";
 import { disablePush, enablePush, type PushState } from "@/native";
 import { choose, useChoices } from "@/phone";
@@ -128,6 +129,19 @@ export default function Settings() {
       )}
 
       <VoiceSettings />
+
+      <Title>{t("support.title")}</Title>
+      <Note>{t("support.about")}</Note>
+      <Button
+        kind="plain"
+        label={t("support.discord")}
+        onPress={() => void Linking.openURL(SUPPORT.discord).catch(() => undefined)}
+      />
+      <Button
+        kind="plain"
+        label={t("support.issues")}
+        onPress={() => void Linking.openURL(SUPPORT.issues).catch(() => undefined)}
+      />
 
       <Note>{t("about", { version: Constants.expoConfig?.version ?? "" })}</Note>
     </Screen>

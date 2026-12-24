@@ -321,7 +321,8 @@
       "chatApps": "Sohbet uygulamaları ve telefonlar",
       "retention": "Sınırlar ve saklama",
       "network": "Ağ ve güven",
-      "localModels": "Yerel modeller"
+      "localModels": "Yerel modeller",
+      "support": "Destek"
     },
     "appearance": "Görünüm",
     "theme": "Tema",
@@ -4775,7 +4776,8 @@
       "unreachable": "Son seferde ulaşmadı: adres yanıt vermedi. Ertesi gün tekrar denendi.",
       "refused": "Son seferde kabul edilmedi. Ertesi gün tekrar denendi."
     },
-    "notHere": "Burada mümkün değil: bu yapının gönderecek yeri yok veya bu örneği sizin için başkası çalıştırıyor. Hiçbir şey gönderilmiyor."
+    "notHere": "Burada mümkün değil: bu yapının gönderecek yeri yok veya bu örneği sizin için başkası çalıştırıyor. Hiçbir şey gönderilmiyor.",
+    "proof": "Kanıt, sunucunuzun haftada bir kez, birkaç saniye yaptığı küçük bir hesaplamadır: sayıyı şişirmeyi pahalı hâle getirir."
   },
   "apps": {
     "installed": {
@@ -10836,5 +10838,20 @@
       "place": "{place} bölümünü aç",
       "details": "Yaptığı her şeyi gör"
     }
+  },
+  "support": {
+    "title": "Destek",
+    "intro": "Bragnan, konuşabileceğiniz insanların yaptığı açık kaynaklı bir yazılımdır.",
+    "discord": {
+      "name": "Discord",
+      "about": "Bir soru sorun, kurulumunuzla ilgili yardım alın ve yaptıklarınızı gösterin.",
+      "open": "Discord'a katıl"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "Bir hata bildirin veya bir fikir önerin. Hangi sürümü çalıştırdığınızı ve hemen önce ne yaptığınızı belirtin.",
+      "open": "GitHub'ı aç"
+    },
+    "careful": "İkisi de herkese açıktır: oraya asla şifre, anahtar veya özel bir konuşma koymayın. Bir güvenlik sorunu mu buldunuz? <private>Özel olarak bildirin</private>."
   }
 }

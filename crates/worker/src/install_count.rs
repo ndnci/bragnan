@@ -1,8 +1,10 @@
 //! The count of installations (ADR-0125): once a week, a random number made for this only and the version
-//! that runs, to the people who make Bragnan. Only where an administrator said yes.
+//! that runs, to the people who make Bragnan, with a proof that costs a few seconds of calculation. Only
+//! where an administrator said yes.
 
 use bragnan_core::config::{Config, InstallCount};
 use bragnan_core::error::Error;
+use bragnan_core::install_proof;
 use bragnan_db::{Db, db_err, sqlx};
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
 use serde::Serialize;
@@ -15,6 +17,7 @@ pub const COUNT_KIND: &str = "installs.count";
 pub const EVERY: Duration = Duration::days(7);
 /// After one that did not arrive.
 pub const AGAIN: Duration = Duration::days(1);
+const VERSION: &str = env!("CARGO_PKG_VERSION");
 const TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
 
 /// Exactly what is sent: nothing else leaves.
@@ -22,14 +25,17 @@ const TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
 struct Sent<'a> {
     id: Uuid,
     version: &'a str,
+    week: &'a str,
+    proof: u64,
 }
 
+/// Where it goes, and how hard its proof is ([`install_proof::BITS`]; less in a test).
 #[derive(Clone)]
-pub struct Count(pub InstallCount);
+pub struct Count(pub InstallCount, pub u32);
 
 impl Count {
     pub fn from_config(cfg: &Config) -> Self {
-        Self(cfg.install_count.clone())
+        Self(cfg.install_count.clone(), install_proof::BITS)
     }
 
     /// Whether something was sent.
@@ -37,7 +43,8 @@ impl Count {
         if self.0.on != Some(true) {
             // Another number from now on: what was sent under the old one is nobody's any more.
             sqlx::query(
-                "UPDATE install_count SET id = gen_random_uuid(), sent_at = NULL, tried_at = NULL, failed = NULL
+                "UPDATE install_count SET id = gen_random_uuid(), sent_at = NULL, tried_at = NULL, failed = NULL,
+                        week = NULL, proof = NULL
                   WHERE tried_at IS NOT NULL",
             )
             .execute(db.system())
@@ -58,12 +65,26 @@ impl Count {
         .await
         .map_err(db_err)?;
         let Some(id) = id else { return Ok(false) };
-        let failed = send(url, id).await.err();
+        let week = install_proof::week(now);
+        let (of, bits) = (week.clone(), self.1);
+        let proof = tokio::task::spawn_blocking(move || install_proof::find(id, VERSION, &of, bits))
+            .await
+            .map_err(Error::internal)?;
+        let message = Sent {
+            id,
+            version: VERSION,
+            week: &week,
+            proof,
+        };
+        let failed = send(url, &message).await.err();
         sqlx::query(
-            "UPDATE install_count SET failed = $1, sent_at = CASE WHEN $1 IS NULL THEN $2 ELSE sent_at END",
+            "UPDATE install_count SET failed = $1, sent_at = CASE WHEN $1 IS NULL THEN $2 ELSE sent_at END,
+                    week = $3, proof = $4",
         )
         .bind(failed)
         .bind(now)
+        .bind(&week)
+        .bind(i64::try_from(proof).unwrap_or(i64::MAX))
         .execute(db.system())
         .await
         .map_err(db_err)?;
@@ -71,17 +92,13 @@ impl Count {
     }
 }
 
-async fn send(url: &str, id: Uuid) -> Result<(), &'static str> {
+async fn send(url: &str, message: &Sent<'_>) -> Result<(), &'static str> {
     let client = reqwest::Client::builder()
         .timeout(TIMEOUT)
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .map_err(|_| "unreachable")?;
-    let body = Sent {
-        id,
-        version: env!("CARGO_PKG_VERSION"),
-    };
-    match client.post(url).json(&body).send().await {
+    match client.post(url).json(message).send().await {
         Ok(r) if r.status().is_success() => Ok(()),
         Ok(_) => Err("refused"),
         Err(_) => Err("unreachable"),

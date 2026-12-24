@@ -321,7 +321,8 @@
       "chatApps": "Messageries et téléphones",
       "retention": "Limites et conservation",
       "network": "Réseau et confiance",
-      "localModels": "Modèles locaux"
+      "localModels": "Modèles locaux",
+      "support": "Support"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -4775,7 +4776,8 @@
       "unreachable": "La dernière fois, ce n'est pas arrivé : l'adresse n'a pas répondu. Nouvel essai le lendemain.",
       "refused": "La dernière fois, l'envoi n'a pas été accepté. Nouvel essai le lendemain."
     },
-    "notHere": "Impossible ici : cette version compilée n'a pas d'adresse où l'envoyer, ou quelqu'un d'autre fait tourner cette instance pour vous. Rien n'est envoyé."
+    "notHere": "Impossible ici : cette version compilée n'a pas d'adresse où l'envoyer, ou quelqu'un d'autre fait tourner cette instance pour vous. Rien n'est envoyé.",
+    "proof": "La preuve est un petit calcul que votre serveur fait une fois par semaine, pendant quelques secondes : gonfler le compte devient coûteux."
   },
   "apps": {
     "installed": {
@@ -10836,5 +10838,20 @@
       "place": "Ouvrir {place}",
       "details": "Voir tout ce qu’il a fait"
     }
+  },
+  "support": {
+    "title": "Support",
+    "intro": "Bragnan est un logiciel libre, fait par des gens à qui vous pouvez parler.",
+    "discord": {
+      "name": "Discord",
+      "about": "Posez une question, faites-vous aider pour votre installation et montrez ce que vous avez fait.",
+      "open": "Rejoindre le Discord"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "Signalez un bug ou proposez une idée. Dites quelle version vous utilisez et ce que vous avez fait juste avant.",
+      "open": "Ouvrir GitHub"
+    },
+    "careful": "Les deux sont publics : n’y publiez jamais un mot de passe, une clé ou une conversation privée. Vous avez trouvé un problème de sécurité ? <private>Signalez-le en privé</private>."
   }
 }

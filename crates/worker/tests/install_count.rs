@@ -1,5 +1,5 @@
 //! The count of installations (ADR-0125) against a local receiver: nothing leaves without a yes, then
-//! exactly a number and the version, once a week; a no draws another number.
+//! exactly a number, the version, the week and its proof, once a week; a no draws another number.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -7,11 +7,15 @@ use std::sync::{Arc, Mutex};
 
 use axum::{Json, Router, extract::State, http::StatusCode, routing::post};
 use bragnan_core::config::InstallCount;
+use bragnan_core::install_proof;
 use bragnan_db::{Db, sqlx, testing::fresh_db};
 use bragnan_worker::install_count::Count;
 use serde_json::Value;
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
+
+/// Found at once, even by a build made for tests.
+const EASY: u32 = 8;
 
 #[derive(Clone)]
 struct Receiver {
@@ -40,10 +44,11 @@ async fn receiver() -> (Receiver, String) {
 }
 
 fn count(on: Option<bool>, url: &str) -> Count {
-    Count(InstallCount {
+    let cfg = InstallCount {
         on,
         url: Some(url.to_owned()),
-    })
+    };
+    Count(cfg, EASY)
 }
 
 async fn number(db: &Db) -> Uuid {
@@ -62,10 +67,11 @@ async fn nothing_leaves_without_a_yes() {
         assert!(!count(on, &url).tick(&db, now).await.unwrap());
     }
     // A yes on a build that has nowhere to send it.
-    let nowhere = Count(InstallCount {
+    let nowhere = InstallCount {
         on: Some(true),
         url: None,
-    });
+    };
+    let nowhere = Count(nowhere, EASY);
     assert!(!nowhere.tick(&db, now).await.unwrap());
     assert!(r.got.lock().unwrap().is_empty());
 }
@@ -81,8 +87,22 @@ async fn a_number_and_the_version_once_a_week() {
     assert!(it.tick(&db, now + Duration::days(7)).await.unwrap());
     let sent = r.got.lock().unwrap().clone();
     assert_eq!(sent.len(), 2);
-    let expected = serde_json::json!({ "id": number(&db).await, "version": env!("CARGO_PKG_VERSION") });
-    assert_eq!(sent, [expected.clone(), expected], "nothing else is in it");
+    let (id, version) = (number(&db).await, env!("CARGO_PKG_VERSION"));
+    for (message, at) in sent.iter().zip([now, now + Duration::days(7)]) {
+        let (week, proof) = (install_proof::week(at), message["proof"].as_u64().unwrap());
+        assert!(install_proof::holds(id, version, &week, proof, EASY));
+        assert_eq!(
+            *message,
+            serde_json::json!({ "id": id, "version": version, "week": week, "proof": proof }),
+            "nothing else is in it"
+        );
+    }
+    let shown: (Option<String>, Option<i64>) = sqlx::query_as("SELECT week, proof FROM install_count")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(shown.0.as_deref(), sent[1]["week"].as_str());
+    assert_eq!(shown.1, sent[1]["proof"].as_i64());
 }
 
 #[tokio::test]
