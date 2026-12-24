@@ -2637,7 +2637,8 @@
       "apps": {
         "request": "Gevraagde app of vaardigheid",
         "request_settled": "Jouw aanvraag voor een app of vaardigheid",
-        "publication_settled": "Beslissing van de catalogus"
+        "publication_settled": "Beslissing van de catalogus",
+        "new_version": "Nieuwe versie van een app of een vaardigheid"
       },
       "app": {
         "notification": "Bericht van een app"
@@ -4596,6 +4597,7 @@
           "embed": "Iemands geheugen indexeren",
           "python_runtime": "Python voorbereiden voor de apps",
           "kit": "Een wetenschapskit installeren",
+          "app_updates": "De catalogus vragen naar nieuwe versies van de gebruikte apps en vaardigheden",
           "publications": "De catalogus vragen of de apps en vaardigheden die ernaartoe zijn gestuurd, zijn geaccepteerd",
           "other": "Iets anders"
         }
@@ -4836,6 +4838,9 @@
       "intro": "Deze app kan:",
       "listLabel": "Machtigingen",
       "nothing": "Niets buiten zijn eigen tools: geen netwerk, geen opslag, geen geheimen.",
+      "nothingNew": "De app vraagt niets meer dan wat je hebt geaccepteerd.",
+      "changes": "Wat er verandert",
+      "renamed": "De uitgever heeft deze app een nieuwe id gegeven. Je gegevens, je sleutels en je instellingen gaan mee.",
       "always": "Jouw toolregels in Mijn Bragnan <arrow></arrow> Machtigingen blijven van toepassing, en je kunt het op elk moment verwijderen.",
       "install": "Installeren",
       "update": "Bijwerken",
@@ -10755,6 +10760,7 @@
       "agent_research": "Diepgaand onderzoek",
       "agent_run": "Verzoek",
       "agent_import_digest": "Een import lezen",
+      "apps_new_versions": "Zoeken naar nieuwe versies van apps en vaardigheden",
       "agent_import_run": "Importeren vanuit een andere assistent",
       "apps_publications_check": "De catalogus vragen wat deze heeft besloten",
       "apps_python_runtime": "Python voor apps voorbereiden",

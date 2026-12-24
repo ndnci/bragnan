@@ -40,6 +40,8 @@
   "rejected_title": "{app} {version} 未发布",
   "catalog_accepted_body": "已通过目录审核：用户现在可以安装它了。",
   "catalog_refused_body": "目录审核者表示：“{reason}” 请修正后重新提交。",
+  "new_version_title": "{app} {version} 已发布",
+  "new_version_body": "打开查看更改内容，然后更新。如果它的权限比以前更多，会先征求您的同意。",
   "unpublished_title": "{app} {version} 已从注册表中移除",
   "app_request_title": "{name} 请求 {app}",
   "app_request_body": "请从“应用”中安装：其卡片会显示该请求。",

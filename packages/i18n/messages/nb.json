@@ -2637,7 +2637,8 @@
       "apps": {
         "request": "App eller ferdighet etterspurt",
         "request_settled": "Din forespørsel om en app eller en ferdighet",
-        "publication_settled": "Avgjørelse fra katalogen"
+        "publication_settled": "Avgjørelse fra katalogen",
+        "new_version": "Ny versjon av en app eller en ferdighet"
       },
       "app": {
         "notification": "Melding fra en app"
@@ -4596,6 +4597,7 @@
           "embed": "Indeksere noens minne",
           "python_runtime": "Forberede Python for appene",
           "kit": "Installere et vitenskapskit",
+          "app_updates": "Spør katalogen etter nye versjoner av appene og ferdighetene folk bruker",
           "publications": "Forespørsel til katalogen om hvorvidt appene og ferdighetene som ble sendt til den ble akseptert",
           "other": "Noe annet"
         }
@@ -4836,6 +4838,9 @@
       "intro": "Denne appen vil kunne:",
       "listLabel": "Tillatelser",
       "nothing": "Ingenting utover egne verktøy: intet nettverk, ingen lagring, ingen hemmeligheter.",
+      "nothingNew": "Den ber ikke om mer enn det du har godtatt.",
+      "changes": "Hva som endres",
+      "renamed": "Utgiveren ga denne appen en ny identifikator. Dataene dine, nøklene dine og innstillingene dine følger med.",
       "always": "Dine verktøyregler i Min Bragnan <arrow></arrow> Tillatelser gjelder fortsatt, og du kan avinstallere den når som helst.",
       "install": "Installer",
       "update": "Oppdater",
@@ -10755,6 +10760,7 @@
       "agent_research": "Dyp forskning",
       "agent_run": "Forespørsel",
       "agent_import_digest": "Leser en import",
+      "apps_new_versions": "Leter etter nye versjoner av apper og ferdigheter",
       "agent_import_run": "Importerer fra en annen assistent",
       "apps_publications_check": "Forespørsel til katalogen om hva den bestemte",
       "apps_python_runtime": "Forbereder Python for apper",

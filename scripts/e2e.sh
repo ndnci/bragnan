@@ -152,14 +152,14 @@ APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
   scripts/build-example-apps.sh >"$LOG_DIR/apps.log" 2>&1 && APP_PACKAGE=/work/examples/apps/dist/habits.bragnan
-  # A local app catalog (ADR-0065, test-only `fake_registry` example) lists a signed Habits 1.1.0:
-  # the installed 1.0.0 is updated from it, and drafts are published to it.
+  # A local app catalog (ADR-0065, test-only `fake_registry` example) lists a signed Habits 1.2.0:
+  # the installed 1.1.0 is updated from it, and drafts are published to it.
   if [ -n "$APP_PACKAGE" ]; then
     bragnan_cli() { "$(host_cargo)" run -q -p bragnan-cli --bin bragnan -- "$@"; }
     mkdir -p "$LOG_DIR/keys" "$LOG_DIR/catalog"
     bragnan_cli app keygen --out "$LOG_DIR/keys/publisher.key" >/dev/null
     rm -rf "$LOG_DIR/habits-next" && cp -r examples/apps/habits/app "$LOG_DIR/habits-next"
-    node -e 'const f=process.argv[1],m=JSON.parse(require("fs").readFileSync(f));m.version="1.1.0";m.homepage="https://example.org/habits";require("fs").writeFileSync(f,JSON.stringify(m,null,2))' \
+    node -e 'const f=process.argv[1],m=JSON.parse(require("fs").readFileSync(f));m.version="1.2.0";m.homepage="https://example.org/habits";require("fs").writeFileSync(f,JSON.stringify(m,null,2))' \
       "$LOG_DIR/habits-next/manifest.json"
     bragnan_cli app package "$LOG_DIR/habits-next" --key "$LOG_DIR/keys/publisher.key" \
       --out examples/apps/dist/habits-next.bragnan >>"$LOG_DIR/apps.log"

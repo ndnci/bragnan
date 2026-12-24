@@ -32444,6 +32444,13 @@
             ],
             "description": "Where the caller's last publication of this app stands: `pending`, `accepted`, `refused`."
           },
+          "replaced_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The identifier the app has from that version on, when its publisher changed it: once updated, the\napp is there, with its data, its secrets and its settings."
+          },
           "requested": {
             "type": "boolean",
             "description": "The caller asked the administrators for it."

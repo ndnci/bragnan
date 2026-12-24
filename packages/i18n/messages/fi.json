@@ -2637,7 +2637,8 @@
       "apps": {
         "request": "Sovellusta tai taitoa pyydetty",
         "request_settled": "Pyyntösi sovelluksesta tai taidosta",
-        "publication_settled": "Luettelon päätös"
+        "publication_settled": "Luettelon päätös",
+        "new_version": "Sovelluksen tai taidon uusi versio"
       },
       "app": {
         "notification": "Viesti sovelluksesta"
@@ -4596,6 +4597,7 @@
           "embed": "Jonkun muistin indeksointi",
           "python_runtime": "Pythonin valmistelu sovelluksia varten",
           "kit": "Tiedepaketin asentaminen",
+          "app_updates": "Kysytään luettelosta ihmisten käyttämien sovellusten ja taitojen uusia versioita",
           "publications": "Kysytään luettelosta, hyväksyttiinkö sille lähetetyt sovellukset ja taidot",
           "other": "Jotain muuta"
         }
@@ -4836,6 +4838,9 @@
       "intro": "Tämä sovellus pystyy:",
       "listLabel": "Käyttöoikeudet",
       "nothing": "Ei mitään omien työkalujensa lisäksi: ei verkkoa, ei tallennustilaa, ei salaisuuksia.",
+      "nothingNew": "Se ei pyydä enempää kuin mitä olet jo hyväksynyt.",
+      "changes": "Mikä muuttuu",
+      "renamed": "Sen julkaisija antoi sovellukselle uuden tunnisteen. Tietosi, avaimesi ja asetuksesi seuraavat mukana.",
       "always": "Työkalujesi säännöt kohdassa Oma Bragnan <arrow></arrow> Käyttöoikeudet ovat edelleen voimassa, ja voit poistaa sen milloin tahansa.",
       "install": "Asenna",
       "update": "Päivitä",
@@ -10755,6 +10760,7 @@
       "agent_research": "Syvätutkimus",
       "agent_run": "Pyyntö",
       "agent_import_digest": "Luetaan tuontia",
+      "apps_new_versions": "Etsitään sovellusten ja taitojen uusia versioita",
       "agent_import_run": "Tuodaan toisesta avustajasta",
       "apps_publications_check": "Kysytään luettelolta, mitä se päätti",
       "apps_python_runtime": "Valmistellaan Pythonia sovelluksille",

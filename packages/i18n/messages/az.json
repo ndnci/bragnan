@@ -2637,7 +2637,8 @@
       "apps": {
         "request": "İstənilən tətbiq və ya bacarıq",
         "request_settled": "Tətbiq və ya bacarıq üçün sorğunuz",
-        "publication_settled": "Kataloqun qərarı"
+        "publication_settled": "Kataloqun qərarı",
+        "new_version": "Tətbiqin və ya bacarığın yeni versiyası"
       },
       "app": {
         "notification": "Tətbiqdən mesaj"
@@ -4596,6 +4597,7 @@
           "embed": "Kiminsə yaddaşını indeksləşdirmək",
           "python_runtime": "Proqramlar üçün Python hazırlamaq",
           "kit": "Elm dəsti quraşdırmaq",
+          "app_updates": "İstifadə olunan tətbiq və bacarıqların yeni versiyalarının kataloqdan soruşulması",
           "publications": "Kataloqdan ona göndərilən tətbiq və bacarıqların qəbul edilib-edilmədiyini soruşmaq",
           "other": "Başqa bir şey"
         }
@@ -4836,6 +4838,9 @@
       "intro": "Bu tətbiq aşağıdakıları edə biləcək:",
       "listLabel": "İcazələr",
       "nothing": "Öz alətlərindən başqa heç nə: şəbəkə yox, yaddaş yox, sirlər yox.",
+      "nothingNew": "Qəbul etdiyinizdən artıq heç nə tələb etmir.",
+      "changes": "Nə dəyişir",
+      "renamed": "Naşiri bu tətbiqə yeni identifikator verdi. Məlumatlarınız, açarlarınız və parametrləriniz onunla qalır.",
       "always": "Mənim Bragnan proqramımdakı alət qaydalarınız <arrow></arrow> İcazələr hələ də tətbiq olunur və istənilən vaxt onu silə bilərsiniz.",
       "install": "Quraşdır",
       "update": "Yenilə",
@@ -10755,6 +10760,7 @@
       "agent_research": "Dərin araşdırma",
       "agent_run": "Sorğu",
       "agent_import_digest": "İdxalın oxunması",
+      "apps_new_versions": "Tətbiqlərin və bacarıqların yeni versiyalarının axtarışı",
       "agent_import_run": "Başqa köməkçidən idxal",
       "apps_publications_check": "Kataloqdan onun nə qərara gəldiyini soruşmaq",
       "apps_python_runtime": "Tətbiqlər üçün Python-un hazırlanması",

@@ -1,0 +1,13 @@
+{
+  "screens": [
+    {
+      "name": "month",
+      "height": 520,
+      "answer": {
+        "question": "How is this month going compared with the last one?",
+        "tool": "month_summary",
+        "text": "You spent **€482.60** in March, €61.40 less than in February.\n\n| Category | February | March |\n|---|---|---|\n| Groceries | €268.10 | €241.30 |\n| Travel | €142.00 | €96.50 |\n| Eating out | €88.40 | €104.80 |\n| Home | €45.50 | €40.00 |\n\nOnly eating out went up."
+      }
+    }
+  ]
+}

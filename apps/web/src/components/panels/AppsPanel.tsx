@@ -28,7 +28,7 @@ import { AppModal } from "./apps/AppModal";
 import { DraftDetails, PublishModal } from "./apps/DraftDetails";
 import { PermissionReview } from "./apps/PermissionReview";
 import { StoreCard, type StoreAction } from "./apps/StoreCard";
-import { localized, toolsOf } from "./apps/text";
+import { localized, toolsOf, versionsBetween } from "./apps/text";
 import { Empty, PanelSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
 
@@ -268,6 +268,14 @@ function Review({
       version={toolsOf(page.tool_titles)}
       permissions={permissions}
       confirmLabel={t(`review.${pending.kind}`)}
+      update={
+        update_
+          ? {
+              versions: versionsBetween(page.versions, page.item.installed, version),
+              renamed: Boolean(page.item.replaced_by),
+            }
+          : undefined
+      }
       busy={install.isPending || update.isPending}
       onConfirm={() =>
         (update_ ? update : install).mutate(
@@ -275,6 +283,10 @@ function Review({
           {
             onSuccess: () => {
               notify.saved(t(update_ ? "toast.updated" : "toast.installed", { name, version }));
+              // The app goes on under another identifier: so does its page.
+              const { route, openApp } = useUi.getState();
+              if (page.item.replaced_by && route.panel === "apps" && route.app === page.item.app_id)
+                openApp(page.item.replaced_by);
               onClose();
             },
             onError: notify.error,

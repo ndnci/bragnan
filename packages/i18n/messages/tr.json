@@ -2637,7 +2637,8 @@
       "apps": {
         "request": "Uygulama veya beceri talebi",
         "request_settled": "Uygulama veya beceri talebiniz",
-        "publication_settled": "Katalog kararı"
+        "publication_settled": "Katalog kararı",
+        "new_version": "Bir uygulama veya becerinin yeni sürümü"
       },
       "app": {
         "notification": "Bir uygulamadan mesaj"
@@ -4596,6 +4597,7 @@
           "embed": "Birinin anısını dizine ekleme",
           "python_runtime": "Uygulamalar için Python'u hazırlama",
           "kit": "Bir bilim seti yükleme",
+          "app_updates": "Kullanılan uygulama ve becerilerin yeni sürümlerini kataloğa sorma",
           "publications": "Kataloğa gönderilen uygulama ve becerilerin kabul edilip edilmediğini sorma",
           "other": "Başka bir şey"
         }
@@ -4836,6 +4838,9 @@
       "intro": "Bu uygulama şunları yapabilecek:",
       "listLabel": "İzinler",
       "nothing": "Kendi araçlarının ötesinde hiçbir şey: ağ yok, depolama yok, sır yok.",
+      "nothingNew": "Kabul ettiğinizden fazlasını istemez.",
+      "changes": "Değişenler",
+      "renamed": "Yayıncısı bu uygulamaya yeni bir tanımlayıcı verdi. Verileriniz, anahtarlarınız ve ayarlarınız onunla kalır.",
       "always": "Bragnan'ımdaki araç kurallarınız <arrow></arrow> İzinler hâlâ geçerlidir ve istediğiniz zaman kaldırabilirsiniz.",
       "install": "Yükle",
       "update": "Güncelle",
@@ -10755,6 +10760,7 @@
       "agent_research": "Derin araştırma",
       "agent_run": "İstek",
       "agent_import_digest": "Bir içe aktarmayı okuma",
+      "apps_new_versions": "Uygulama ve becerilerin yeni sürümleri aranıyor",
       "agent_import_run": "Başka bir asistandan içe aktarma",
       "apps_publications_check": "Kataloğa ne karar verdiğini sorma",
       "apps_python_runtime": "Uygulamalar için Python hazırlama",

@@ -2637,7 +2637,8 @@
       "apps": {
         "request": "リクエストされたアプリまたはスキル",
         "request_settled": "あなたのアプリまたはスキルのリクエスト",
-        "publication_settled": "カタログの決定"
+        "publication_settled": "カタログの決定",
+        "new_version": "アプリまたはスキルの新バージョン"
       },
       "app": {
         "notification": "アプリからのメッセージ"
@@ -4596,6 +4597,7 @@
           "embed": "誰かのメモリのインデックス作成",
           "python_runtime": "アプリ用のPythonの準備",
           "kit": "サイエンスキットのインストール",
+          "app_updates": "使用中のアプリとスキルの新しいバージョンをカタログに問い合わせる",
           "publications": "カタログに送信したアプリやスキルが受け入れられたかどうかを確認中",
           "other": "その他"
         }
@@ -4836,6 +4838,9 @@
       "intro": "このアプリは以下が可能です：",
       "listLabel": "権限",
       "nothing": "自身のツール以外は何もありません：ネットワークなし、ストレージなし、シークレットなし。",
+      "nothingNew": "承認済みの内容以外は何も要求しません。",
+      "changes": "変更点",
+      "renamed": "公開元がこのアプリに新しい識別子を付けました。データ、キー、設定はそのまま引き継がれます。",
       "always": "マイBragnanのツールルール <arrow></arrow> 権限は引き続き適用され、いつでもアンインストールできます。",
       "install": "インストール",
       "update": "更新",
@@ -10755,6 +10760,7 @@
       "agent_research": "深層調査",
       "agent_run": "リクエスト",
       "agent_import_digest": "インポートを読み取り中",
+      "apps_new_versions": "アプリとスキルの新しいバージョンの確認",
       "agent_import_run": "別のアシスタントからのインポート",
       "apps_publications_check": "カタログに問い合わせて、その判断を確認中",
       "apps_python_runtime": "アプリ用にPythonを準備中",

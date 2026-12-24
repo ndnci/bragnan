@@ -2637,7 +2637,8 @@
       "apps": {
         "request": "Aplicación o skill solicitada",
         "request_settled": "Tu solicitud de una aplicación o una skill",
-        "publication_settled": "Decisión del catálogo"
+        "publication_settled": "Decisión del catálogo",
+        "new_version": "Nueva versión de una aplicación o una skill"
       },
       "app": {
         "notification": "Mensaje de una aplicación"
@@ -4596,6 +4597,7 @@
           "embed": "Indexando la memoria de alguien",
           "python_runtime": "Preparando Python para las aplicaciones",
           "kit": "Instalando un kit de ciencia",
+          "app_updates": "Preguntar al catálogo por nuevas versiones de las aplicaciones y skills en uso",
           "publications": "Preguntando al catálogo si las aplicaciones y skills enviadas fueron aceptadas",
           "other": "Algo más"
         }
@@ -4836,6 +4838,9 @@
       "intro": "Esta app podrá:",
       "listLabel": "Permisos",
       "nothing": "Nada más que sus propias herramientas: sin red, sin almacenamiento, sin secretos.",
+      "nothingNew": "No pide nada más de lo que aceptaste.",
+      "changes": "Qué cambia",
+      "renamed": "Su editor le dio a esta aplicación un nuevo identificador. Tus datos, tus claves y tus ajustes la siguen.",
       "always": "Tus reglas de herramientas en Mi Bragnan <arrow></arrow> Permisos siguen aplicándose, y puedes desinstalarla en cualquier momento.",
       "install": "Instalar",
       "update": "Actualizar",
@@ -10755,6 +10760,7 @@
       "agent_research": "Investigación profunda",
       "agent_run": "Solicitud",
       "agent_import_digest": "Leer una importación",
+      "apps_new_versions": "Buscando nuevas versiones de aplicaciones y skills",
       "agent_import_run": "Importando desde otro asistente",
       "apps_publications_check": "Preguntando al catálogo qué decidió",
       "apps_python_runtime": "Preparando Python para aplicaciones",

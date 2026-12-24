@@ -1,0 +1,13 @@
+{
+  "screens": [
+    {
+      "name": "list",
+      "height": 520,
+      "answer": {
+        "question": "Add oat milk, two loaves of bread and coffee to my shopping list. I already have the eggs.",
+        "tool": "add_items",
+        "text": "Done, three things added and the eggs ticked off. Your list:\n\n- [ ] Oat milk, 1 L\n- [ ] Bread, 2 loaves\n- [ ] Coffee\n- [x] Eggs, 6"
+      }
+    }
+  ]
+}
