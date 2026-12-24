@@ -323,6 +323,7 @@
       "calendars": "Calendars",
       "drives": "Drives",
       "members": "Members",
+      "subscription": "Subscription",
       "roles": "Roles",
       "autonomy": "Autonomy",
       "audit": "Audit log",
@@ -1264,6 +1265,68 @@
       "pick": "Choose a model",
       "providerFirst": "Choose a provider first",
       "none": "This provider gives no list of its models: type the name of the one you want."
+    }
+  },
+  "subscription": {
+    "title": "Your plan",
+    "intro": "What you pay for this Bragnan, and what you use of it. Only you, its owner, see this page.",
+    "price": {
+      "month": "{price} per month",
+      "year": "{price} per year"
+    },
+    "status": {
+      "active": {
+        "name": "Active",
+        "about": "The subscription is paid."
+      },
+      "payment_failed": {
+        "name": "Payment failed",
+        "about": "The last payment did not go through."
+      },
+      "ending": {
+        "name": "Cancelled",
+        "about": "The subscription is not renewed. This Bragnan works until the end of the period you paid for."
+      }
+    },
+    "renews": "Next payment on {date}.",
+    "ends": {
+      "title": "Cancelled: this Bragnan stops on {date}",
+      "text": "To keep it, take the cancellation back on {site} before that day."
+    },
+    "unpaid": {
+      "title": "The last payment did not go through",
+      "text": "Check your card, so that this Bragnan stays available."
+    },
+    "changing": {
+      "title": "Moving to {plan}",
+      "text": "Your Bragnan is being moved to a larger server. It is unavailable for a few minutes while its data is copied; everything you have stays, and so does its address."
+    },
+    "used": {
+      "people": "People",
+      "peopleOf": "{count} of {most}",
+      "peopleAll": "{count}",
+      "disk": "Disk",
+      "diskOf": "{used} of {total}"
+    },
+    "payments": "Invoices and card",
+    "manage": "Manage on {site}",
+    "credit": {
+      "title": "AI credit",
+      "intro": "What is left for the models that come with your hosting.",
+      "empty": "Empty",
+      "add": "Add credit"
+    },
+    "larger": {
+      "title": "Move to a larger plan",
+      "intro": "You see what changes and confirm on {site}. Your data and your address stay the same.",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "disk": "{size} of disk",
+      "switch": "Move to {plan}"
+    },
+    "unread": {
+      "title": "{site} did not answer",
+      "text": "Your subscription cannot be shown right now. Nothing changed, and your account there shows it too.",
+      "again": "Try again"
     }
   },
   "guide": {

@@ -1,9 +1,11 @@
 // Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
 import AxeBuilder from "@axe-core/playwright";
 import { createHmac } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
+import { join } from "node:path";
 import { chromium, expect, test, type Locator, type Page } from "@playwright/test";
 
 // One sequential story on a fresh instance: setup → presence → menu → settings → logout → login.
@@ -3109,6 +3111,58 @@ test("a hosted instance: the way back to the subscription, and the hosting accou
   expect((await provider.boundingBox())!.y).toBeLessThan((await field.boundingBox())!.y);
   await visitor.screenshot({ path: "e2e/.results/hosted-login.png" });
   await other.close();
+
+  // The service also tells the subscription: the line opens the screen of the app that shows it.
+  await page.unroute("**/api/v1/me");
+  await adding("**/api/v1/me", { hosting_account_url: hosting, hosting_subscription: true });
+  const plan = JSON.parse(
+    readFileSync(
+      join(__dirname, "../../../contracts/cloud/v1/examples/valid/subscription.Subscription.solo.json"),
+      "utf8",
+    ),
+  ) as object;
+  let subscription: object | null = plan;
+  await page.route("**/api/v1/admin/subscription", (route) =>
+    route.fulfill({
+      json: {
+        account_url: "https://www.hosting.example.com/account",
+        subscription,
+        people: 1,
+        disk: { used_bytes: 9 * 1024 ** 3, total_bytes: 40 * 1024 ** 3 },
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  await page.getByRole("menuitem", { name: "Subscription and account" }).click();
+  await expect(page).toHaveURL(/\/admin\/subscription$/);
+  await expect(page.getByTestId("plan")).toHaveText("Solo");
+  await expect(page.getByText("€29 per month")).toBeVisible();
+  await expect(page.getByText("9 GB of 40 GB")).toBeVisible();
+  await expect(page.getByTestId("credit")).toHaveText("€4.12");
+  await expect(page.getByRole("link", { name: "Move to Pro" })).toHaveAttribute(
+    "href",
+    "https://hosting.example.com/account/instances/7/upgrade?plan=pro",
+  );
+  await expect(page.getByRole("link", { name: "Manage on hosting.example.com" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/subscription.png", fullPage: true });
+  const screen = await (await still()).analyze();
+  expect(screen.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+
+  // A payment that failed, a move under way, then a service that does not answer.
+  subscription = { ...plan, status: "payment_failed", changing_to: "Pro", upgrades: [] };
+  await page.reload();
+  await expect(page.getByText("The last payment did not go through", { exact: true })).toBeVisible();
+  await expect(page.getByText("Moving to Pro")).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Move to / })).toHaveCount(0);
+  await page.screenshot({ path: "e2e/.results/subscription-unpaid.png", fullPage: true });
+  subscription = null;
+  await page.reload();
+  await expect(page.getByText("hosting.example.com did not answer")).toBeVisible();
+  subscription = plan;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByTestId("plan")).toHaveText("Solo");
+  await page.unroute("**/api/v1/admin/subscription");
 
   await page.unroute("**/api/v1/me");
   await page.unroute("**/api/v1/auth/oidc");

@@ -12,9 +12,10 @@ its Conventional Commits.
   decide. Turn it off in **My Bragnan → Notifications**, or ask Bragnan to.
 
 ### Hosted instances
-- **A way back to your subscription.** When a service hosts your Bragnan, the menu of your picture has **Subscription and
-  account**, which opens your account there. Only the owner sees it, and an instance you host yourself has none. The sign-in
-  page of a hosted instance also offers that account first.
+- **Your subscription, in Bragnan.** When a service hosts your Bragnan, **Administration → Subscription** shows your plan, its
+  price, the next payment, the people and the disk you use, and the credit left for the models. Move to a larger plan, add
+  credit or open your invoices from there: you confirm on the pages of the service. Only the owner sees it, and an instance
+  you host yourself has none. The sign-in page of a hosted instance also offers your account at that service first.
 
 ### Assistant
 - **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with

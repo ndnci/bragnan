@@ -62,7 +62,7 @@ fn documents_are_valid_and_examples_pass_or_fail_as_labelled() {
     let dir = contracts();
     // Every schema compiles, and every reference of the OpenAPI documents resolves.
     let mut defs: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-    for file in ["directory", "data-plane", "metering"] {
+    for file in ["directory", "data-plane", "metering", "subscription"] {
         let doc = read(&dir.join(format!("{file}.schema.json")));
         assert_eq!(
             doc["$schema"], "https://json-schema.org/draft/2020-12/schema",

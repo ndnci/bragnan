@@ -24,6 +24,7 @@ pub mod github;
 pub mod habits;
 pub mod health;
 pub mod health_center;
+pub mod hosting;
 pub mod imports;
 pub mod install_count;
 pub mod instance_settings;

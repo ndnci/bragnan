@@ -4,6 +4,7 @@ pub mod access;
 pub mod auth;
 pub mod error;
 pub mod health_center;
+pub mod hosting;
 pub mod live;
 pub mod metrics;
 pub mod openapi;
@@ -324,6 +325,7 @@ pub fn router(state: AppState) -> Router {
             post(routes::domains::serve_on_platform),
         )
         .route("/domains/allowed", get(routes::domains::allowed))
+        .route("/admin/subscription", get(routes::hosting::get))
         .route("/admin/server", get(routes::server::get_server))
         .route("/admin/server/use", get(routes::work::get_use))
         .route(

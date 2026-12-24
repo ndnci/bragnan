@@ -28,6 +28,9 @@ pub struct MeDto {
     /// Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
     /// else is told, and an instance people host themselves has none.
     pub hosting_account_url: Option<String>,
+    /// The service that hosts this instance also tells it the subscription: the owner has the screen
+    /// Administration, Subscription.
+    pub hosting_subscription: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -206,6 +209,7 @@ impl From<Me> for MeDto {
                 .collect(),
             instance_halted: false,
             hosting_account_url: None,
+            hosting_subscription: false,
         }
     }
 }
@@ -221,6 +225,7 @@ pub(crate) async fn with_halt_state(
     dto.instance_halted = policy::instance_halted(&mut tx).await?;
     if dto.role.key.as_deref() == Some("owner") {
         dto.hosting_account_url = state.cfg.cloud_account_url.clone();
+        dto.hosting_subscription = state.cfg.cloud_subscription.is_some();
     }
     if let Some(agent) = dto.agent.as_mut() {
         agent.halted = policy::agent_halted(&mut tx, scope).await?;

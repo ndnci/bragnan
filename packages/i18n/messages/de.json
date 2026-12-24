@@ -323,6 +323,7 @@
       "calendars": "Kalender",
       "drives": "Cloud-Speicher",
       "members": "Mitglieder",
+      "subscription": "Abonnement",
       "roles": "Rollen",
       "autonomy": "Autonomie",
       "audit": "Audit-Protokoll",
@@ -1264,6 +1265,68 @@
       "pick": "Wähle ein Modell",
       "providerFirst": "Wähle zuerst einen Anbieter",
       "none": "Dieser Anbieter gibt keine Liste seiner Modelle an: Gib den Namen des gewünschten Modells ein."
+    }
+  },
+  "subscription": {
+    "title": "Dein Plan",
+    "intro": "Was du für dieses Bragnan bezahlst und was du davon nutzt. Nur du, der Besitzer, siehst diese Seite.",
+    "price": {
+      "month": "{price} pro Monat",
+      "year": "{price} pro Jahr"
+    },
+    "status": {
+      "active": {
+        "name": "Aktiv",
+        "about": "Das Abonnement ist bezahlt."
+      },
+      "payment_failed": {
+        "name": "Zahlung fehlgeschlagen",
+        "about": "Die letzte Zahlung wurde nicht durchgeführt."
+      },
+      "ending": {
+        "name": "Gekündigt",
+        "about": "Das Abonnement wird nicht verlängert. Dieses Bragnan funktioniert bis zum Ende des bezahlten Zeitraums."
+      }
+    },
+    "renews": "Nächste Zahlung am {date}.",
+    "ends": {
+      "title": "Gekündigt: Dieses Bragnan endet am {date}",
+      "text": "Um es zu behalten, widerrufe die Kündigung vor diesem Datum auf {site}."
+    },
+    "unpaid": {
+      "title": "Die letzte Zahlung wurde nicht durchgeführt",
+      "text": "Überprüfe deine Karte, damit dieses Bragnan verfügbar bleibt."
+    },
+    "changing": {
+      "title": "Wechsel zu {plan}",
+      "text": "Dein Bragnan wird auf einen größeren Server verschoben. Es ist für einige Minuten nicht verfügbar, während seine Daten kopiert werden; alles, was du hast, bleibt erhalten, ebenso wie seine Adresse."
+    },
+    "used": {
+      "people": "Personen",
+      "peopleOf": "{count} von {most}",
+      "peopleAll": "{count}",
+      "disk": "Speicher",
+      "diskOf": "{used} von {total}"
+    },
+    "payments": "Rechnungen und Karte",
+    "manage": "Verwalten auf {site}",
+    "credit": {
+      "title": "KI-Guthaben",
+      "intro": "Was für die Modelle übrig ist, die mit deinem Hosting kommen.",
+      "empty": "Leer",
+      "add": "Guthaben aufladen"
+    },
+    "larger": {
+      "title": "Zu einem größeren Plan wechseln",
+      "intro": "Du siehst die Änderungen und bestätigst auf {site}. Deine Daten und deine Adresse bleiben gleich.",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "disk": "{size} of disk",
+      "switch": "Wechseln zu {plan}"
+    },
+    "unread": {
+      "title": "{site} hat nicht geantwortet",
+      "text": "Dein Abonnement kann derzeit nicht angezeigt werden. Es hat sich nichts geändert, und dein Konto dort zeigt es ebenfalls an.",
+      "again": "Erneut versuchen"
     }
   },
   "guide": {

@@ -323,6 +323,7 @@
       "calendars": "Agendas",
       "drives": "Disques en ligne",
       "members": "Membres",
+      "subscription": "Abonnement",
       "roles": "Rôles",
       "autonomy": "Autonomie",
       "audit": "Journal d’audit",
@@ -1264,6 +1265,68 @@
       "pick": "Choisissez un modèle",
       "providerFirst": "Choisissez d’abord un fournisseur",
       "none": "Ce fournisseur ne donne pas de liste de ses modèles : tapez le nom de celui que vous voulez."
+    }
+  },
+  "subscription": {
+    "title": "Votre forfait",
+    "intro": "Ce que vous payez pour ce Bragnan et ce que vous en utilisez. Seul vous, son propriétaire, voyez cette page.",
+    "price": {
+      "month": "{price} par mois",
+      "year": "{price} par an"
+    },
+    "status": {
+      "active": {
+        "name": "Actif",
+        "about": "L'abonnement est payé."
+      },
+      "payment_failed": {
+        "name": "Paiement échoué",
+        "about": "Le dernier paiement n'a pas abouti."
+      },
+      "ending": {
+        "name": "Annulé",
+        "about": "L'abonnement n'est pas renouvelé. Ce Bragnan fonctionne jusqu'à la fin de la période que vous avez payée."
+      }
+    },
+    "renews": "Prochain paiement le {date}.",
+    "ends": {
+      "title": "Annulé : ce Bragnan s'arrête le {date}",
+      "text": "Pour le conserver, annulez l'annulation sur {site} avant cette date."
+    },
+    "unpaid": {
+      "title": "Le dernier paiement n'a pas abouti",
+      "text": "Vérifiez votre carte pour que ce Bragnan reste disponible."
+    },
+    "changing": {
+      "title": "Passage à {plan}",
+      "text": "Votre Bragnan est en cours de transfert vers un serveur plus grand. Il est indisponible pendant quelques minutes le temps de copier ses données ; tout ce que vous avez reste, ainsi que son adresse."
+    },
+    "used": {
+      "people": "Personnes",
+      "peopleOf": "{count} sur {most}",
+      "peopleAll": "{count}",
+      "disk": "Disque",
+      "diskOf": "{used} sur {total}"
+    },
+    "payments": "Factures et carte",
+    "manage": "Gérer sur {site}",
+    "credit": {
+      "title": "Crédit IA",
+      "intro": "Ce qu'il reste pour les modèles inclus dans votre hébergement.",
+      "empty": "Vide",
+      "add": "Ajouter du crédit"
+    },
+    "larger": {
+      "title": "Passer à un forfait supérieur",
+      "intro": "Vous voyez ce qui change et confirmez sur {site}. Vos données et votre adresse restent les mêmes.",
+      "people": "{count, plural, one {# personne} other {# personnes}}",
+      "disk": "{size} de disque",
+      "switch": "Passer à {plan}"
+    },
+    "unread": {
+      "title": "{site} n'a pas répondu",
+      "text": "Votre abonnement ne peut pas être affiché pour le moment. Rien n'a changé, et votre compte là-bas le montre aussi.",
+      "again": "Réessayer"
     }
   },
   "guide": {
