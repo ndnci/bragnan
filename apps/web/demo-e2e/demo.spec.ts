@@ -482,7 +482,9 @@ test("what only a real instance can do is said, and nothing leaves the page", as
   page.on("request", (r) => r.url().includes("/api/") && sent.push(`${r.method()} ${r.url()}`));
   await visit(page);
   await openPlace(page, "files");
+  // Those of the window, once they are there: the message box has one of its own.
   await page
+    .getByRole("dialog")
     .locator('input[type="file"]')
     .first()
     .setInputFiles({
