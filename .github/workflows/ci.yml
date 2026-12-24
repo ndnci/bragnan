@@ -361,6 +361,7 @@ jobs:
         with:
           name: demo-results-${{ matrix.half }}
           path: apps/web/demo-e2e/.results
+          include-hidden-files: true
           retention-days: 7
 
   # The story in three parts, each on a runner and an instance of its own (apps/web/e2e/parts.ts).
