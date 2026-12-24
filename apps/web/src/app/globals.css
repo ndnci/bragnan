@@ -741,6 +741,18 @@ main:has(.answer-card) .hologram {
 .speech[data-tall]:not([data-inline]) {
   --at: calc(100% - min(100% - 40px, 110px) - 9px);
 }
+/*
+ * What went wrong, with what to do about it: wide enough for its buttons side by side, and a little higher
+ * than the sphere, so that it leaves the arrows of the topic below it alone on the window of a laptop.
+ */
+@media (min-width: 900px) {
+  .speech[data-wide]:not([data-inline]) {
+    --at: 62%;
+    max-width: min(380px, calc(50vw - 140px));
+    transform: translateY(-62%);
+    animation-name: speech-in-place;
+  }
+}
 /* In the page, under the sphere, where it covers nothing. */
 .speech[data-inline] {
   position: relative;

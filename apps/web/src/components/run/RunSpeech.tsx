@@ -115,6 +115,7 @@ export function RunSpeech({
         data-apart={aside || undefined}
         data-tone={tone}
         data-tall={approval ? "" : undefined}
+        data-wide={!approval && view.phase === "failed" ? "" : undefined}
         data-inline={inline || undefined}
         data-testid="run-speech"
       >
