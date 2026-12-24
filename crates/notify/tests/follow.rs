@@ -111,10 +111,26 @@ async fn a_decision_settles_it_for_everyone_who_was_asked() {
     let v = Uuid::now_v7();
     let script = json!({ "kind": "automation", "id": v });
     tell(&db, ada, "automation.approval", script, "automation.approval:1").await;
-    tell(&db, ada, "run.limit", json!({ "kind": "run", "id": v }), "run.limit:x:1").await;
-    tell(&db, ada, "run.limit", json!({ "kind": "run", "id": v }), "run.limit:xy").await;
+    tell(
+        &db,
+        ada,
+        "run.limit",
+        json!({ "kind": "run", "id": v }),
+        "run.limit:x:1",
+    )
+    .await;
+    tell(
+        &db,
+        ada,
+        "run.limit",
+        json!({ "kind": "run", "id": v }),
+        "run.limit:xy",
+    )
+    .await;
     let mut tx = db.scoped(ada).await.unwrap();
-    follow::settled_about(&mut tx, "automation.approval", v).await.unwrap();
+    follow::settled_about(&mut tx, "automation.approval", v)
+        .await
+        .unwrap();
     follow::settled(&mut tx, "run.limit:x").await.unwrap();
     tx.commit().await.unwrap();
     assert_eq!(unread(&db, ada).await, ["apps.request:another", "run.limit:xy"]);
@@ -149,9 +165,18 @@ async fn who_turned_it_off_reads_them_alone() {
     assert!(!settings::put(&mut tx, &off).await.unwrap().follow);
     tx.commit().await.unwrap();
     let id = Uuid::now_v7();
-    tell(&db, ada, "task.reminder", json!({ "kind": "task", "id": id }), "k:1").await;
+    tell(
+        &db,
+        ada,
+        "task.reminder",
+        json!({ "kind": "task", "id": id }),
+        "k:1",
+    )
+    .await;
     assert_eq!(open(&db, ada, "task", Some(&id.to_string())).await, 0);
-    follow::settled_for_everyone(db.system(), &["k:1".into()]).await.unwrap();
+    follow::settled_for_everyone(db.system(), &["k:1".into()])
+        .await
+        .unwrap();
     let mut tx = db.scoped(ada).await.unwrap();
     follow::settled(&mut tx, "k").await.unwrap();
     tx.commit().await.unwrap();

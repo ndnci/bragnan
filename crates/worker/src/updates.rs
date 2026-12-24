@@ -21,9 +21,7 @@ pub async fn check(
     let current = env!("CARGO_PKG_VERSION");
     let pool = db.system();
     // Looked at when a version starts too: what announced it has nothing left to say.
-    follow::installed(pool, current)
-        .await
-        .map_err(|e| e.message)?;
+    follow::installed(pool, current).await.map_err(|e| e.message)?;
     // Administrators turn the checks off in Administration, Updates.
     let on: bool = sqlx::query_scalar("SELECT checks_on FROM update_status")
         .fetch_one(pool)
