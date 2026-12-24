@@ -735,7 +735,10 @@ async fn deliveries_reach_only_people_who_see_the_repository() {
             .await
             .unwrap();
     assert_eq!(kind, "github.mentioned");
-    assert_eq!(title, "ada-gh/notes\u{a0}: vous êtes mentionné", "in Ada's language");
+    assert_eq!(
+        title, "ada-gh/notes\u{a0}: vous êtes mentionné",
+        "in Ada's language"
+    );
     let theme: String =
         sqlx::query_scalar("SELECT s.key FROM notifications n JOIN subjects s ON s.id = n.subject_id")
             .fetch_one(i.db.system())
