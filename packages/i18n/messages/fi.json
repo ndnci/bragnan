@@ -1858,7 +1858,9 @@
       "gone": "Poistetaan {time}",
       "show": "Näytä yksityiset keskustelut tässä",
       "hide": "Piilota yksityiset keskustelut tässä"
-    }
+    },
+    "first": "Ensimmäinen kysymys tästä aiheesta",
+    "last": "Viimeinen kysymys tästä aiheesta"
   },
   "answer": {
     "title": "Vastaus",
@@ -1876,7 +1878,19 @@
     "copied": "Kopioitu",
     "table": "Taulukko",
     "ticked": "Tehty",
-    "notTicked": "Ei tehty"
+    "notTicked": "Ei tehty",
+    "asked": "Kysyit:",
+    "none": "Tähän pyyntöön ei ole vastausta.",
+    "copy": {
+      "label": "Kopioi vastaus",
+      "text": "Kopioi vastaus",
+      "more": "Muut kopiointitavat",
+      "picture": "Kopioi kuvana",
+      "save": "Tallenna kuvana",
+      "copied": "Kopioitu.",
+      "saved": "Kuva on latauksissasi.",
+      "failed": "Selaimesi ei antanut Bragnanin kopioida tätä. Valitse teksti ja kopioi se itse."
+    }
   },
   "views": {
     "drawing": "Piirros…",

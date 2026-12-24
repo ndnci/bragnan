@@ -262,6 +262,21 @@
         "notifications": "Notifications"
       }
     },
+    "reading": {
+      "first": "First question on this topic",
+      "previous": "Previous question on this topic",
+      "next": "Next question on this topic",
+      "last": "Last question on this topic",
+      "noPrevious": "This is the first question on this topic.",
+      "noNext": "This is the last question on this topic.",
+      "position": "{at} of {count}",
+      "text": "Copy the answer",
+      "picture": "Copy as a picture",
+      "copied": "Copied.",
+      "failed": "Your browser did not let Bragnan copy this. Select the text and copy it yourself.",
+      "none": "This request has no answer.",
+      "full": "Full screen"
+    },
     "steered": "Instruction added. Bragnan will take it into account.",
     "demo": {
       "notice": "Fictional data. What you change is gone when you leave.",
@@ -843,6 +858,21 @@
         "permissions": "Permissions",
         "notifications": "Notifications"
       }
+    },
+    "reading": {
+      "first": "Première question sur ce sujet",
+      "previous": "Question précédente sur ce sujet",
+      "next": "Question suivante sur ce sujet",
+      "last": "Dernière question sur ce sujet",
+      "noPrevious": "C’est la première question sur ce sujet.",
+      "noNext": "C’est la dernière question sur ce sujet.",
+      "position": "{at} sur {count}",
+      "text": "Copier la réponse",
+      "picture": "Copier en image",
+      "copied": "Copié.",
+      "failed": "Votre navigateur n’a pas laissé Bragnan copier. Sélectionnez le texte et copiez-le vous-même.",
+      "none": "Cette demande n’a pas de réponse.",
+      "full": "Plein écran"
     },
     "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
     "demo": {
@@ -1426,6 +1456,21 @@
         "notifications": "Notificaciones"
       }
     },
+    "reading": {
+      "first": "Primera pregunta sobre este tema",
+      "previous": "Pregunta anterior sobre este tema",
+      "next": "Siguiente pregunta sobre este tema",
+      "last": "Última pregunta sobre este tema",
+      "noPrevious": "Esta es la primera pregunta sobre este tema.",
+      "noNext": "Esta es la última pregunta sobre este tema.",
+      "position": "{at} de {count}",
+      "text": "Copiar la respuesta",
+      "picture": "Copiar como imagen",
+      "copied": "Copiado.",
+      "failed": "Tu navegador no permitió que Bragnan copiara esto. Selecciona el texto y cópialo tú mismo.",
+      "none": "Esta solicitud no tiene respuesta.",
+      "full": "Pantalla completa"
+    },
     "steered": "Instrucción añadida. Bragnan la tendrá en cuenta.",
     "demo": {
       "notice": "Datos ficticios. Lo que cambies desaparece al salir.",
@@ -2007,6 +2052,21 @@
         "permissions": "Permessi",
         "notifications": "Notifiche"
       }
+    },
+    "reading": {
+      "first": "Prima domanda su questo argomento",
+      "previous": "Domanda precedente su questo argomento",
+      "next": "Domanda successiva su questo argomento",
+      "last": "Ultima domanda su questo argomento",
+      "noPrevious": "Questa è la prima domanda su questo argomento.",
+      "noNext": "Questa è l'ultima domanda su questo argomento.",
+      "position": "{at} di {count}",
+      "text": "Copia la risposta",
+      "picture": "Copia come immagine",
+      "copied": "Copiato.",
+      "failed": "Il tuo browser non ha permesso a Bragnan di copiarlo. Seleziona il testo e copialo tu stesso.",
+      "none": "Questa richiesta non ha risposta.",
+      "full": "Schermo intero"
     },
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
     "demo": {
@@ -2590,6 +2650,21 @@
         "notifications": "Benachrichtigungen"
       }
     },
+    "reading": {
+      "first": "Erste Frage zu diesem Thema",
+      "previous": "Vorherige Frage zu diesem Thema",
+      "next": "Nächste Frage zu diesem Thema",
+      "last": "Letzte Frage zu diesem Thema",
+      "noPrevious": "Dies ist die erste Frage zu diesem Thema.",
+      "noNext": "Dies ist die letzte Frage zu diesem Thema.",
+      "position": "{at} von {count}",
+      "text": "Antwort kopieren",
+      "picture": "Als Bild kopieren",
+      "copied": "Kopiert.",
+      "failed": "Dein Browser hat Bragnan nicht erlaubt, dies zu kopieren. Wähle den Text aus und kopiere ihn selbst.",
+      "none": "Diese Anfrage hat keine Antwort.",
+      "full": "Vollbild"
+    },
     "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
     "demo": {
       "notice": "Fiktive Daten. Änderungen gehen verloren, wenn du die Seite verlässt.",
@@ -3171,6 +3246,21 @@
         "permissions": "Machtigingen",
         "notifications": "Meldingen"
       }
+    },
+    "reading": {
+      "first": "Eerste vraag over dit onderwerp",
+      "previous": "Vorige vraag over dit onderwerp",
+      "next": "Volgende vraag over dit onderwerp",
+      "last": "Laatste vraag over dit onderwerp",
+      "noPrevious": "Dit is de eerste vraag over dit onderwerp.",
+      "noNext": "Dit is de laatste vraag over dit onderwerp.",
+      "position": "{at} van {count}",
+      "text": "Kopieer het antwoord",
+      "picture": "Kopiëren als afbeelding",
+      "copied": "Gekopieerd.",
+      "failed": "Je browser liet Bragnan dit niet kopiëren. Selecteer de tekst en kopieer het zelf.",
+      "none": "Dit verzoek heeft geen antwoord.",
+      "full": "Volledig scherm"
     },
     "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
     "demo": {
@@ -3754,6 +3844,21 @@
         "notifications": "Notificações"
       }
     },
+    "reading": {
+      "first": "Primeira pergunta sobre este tópico",
+      "previous": "Pergunta anterior sobre este tópico",
+      "next": "Próxima pergunta sobre este tópico",
+      "last": "Última pergunta sobre este tópico",
+      "noPrevious": "Esta é a primeira pergunta sobre este tópico.",
+      "noNext": "Esta é a última pergunta sobre este tópico.",
+      "position": "{at} de {count}",
+      "text": "Copiar a resposta",
+      "picture": "Copiar como imagem",
+      "copied": "Copiado.",
+      "failed": "O seu navegador não permitiu que o Bragnan copiasse isto. Selecione o texto e copie-o manualmente.",
+      "none": "Esta solicitação não tem resposta.",
+      "full": "Ecrã inteiro"
+    },
     "steered": "Instrução adicionada. O Bragnan terá em conta.",
     "demo": {
       "notice": "Dados fictícios. O que o utilizador altera desaparece quando sai.",
@@ -4335,6 +4440,21 @@
         "permissions": "Behörigheter",
         "notifications": "Aviseringar"
       }
+    },
+    "reading": {
+      "first": "Första frågan i detta ämne",
+      "previous": "Föregående fråga i detta ämne",
+      "next": "Nästa fråga i detta ämne",
+      "last": "Sista frågan i detta ämne",
+      "noPrevious": "Detta är den första frågan i detta ämne.",
+      "noNext": "Detta är den sista frågan i detta ämne.",
+      "position": "{at} av {count}",
+      "text": "Kopiera svaret",
+      "picture": "Kopiera som bild",
+      "copied": "Kopierat.",
+      "failed": "Din webbläsare tillät inte Bragnan att kopiera detta. Markera texten och kopiera den själv.",
+      "none": "Denna begäran har inget svar.",
+      "full": "Fullskärm"
     },
     "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
     "demo": {
@@ -4918,6 +5038,21 @@
         "notifications": "Notifikationer"
       }
     },
+    "reading": {
+      "first": "Første spørgsmål om dette emne",
+      "previous": "Forrige spørgsmål om dette emne",
+      "next": "Næste spørgsmål om dette emne",
+      "last": "Sidste spørgsmål om dette emne",
+      "noPrevious": "Dette er det første spørgsmål om dette emne.",
+      "noNext": "Dette er det sidste spørgsmål om dette emne.",
+      "position": "{at} af {count}",
+      "text": "Kopier svaret",
+      "picture": "Kopier som billede",
+      "copied": "Kopieret.",
+      "failed": "Din browser tillod ikke Bragnan at kopiere dette. Marker teksten og kopier den selv.",
+      "none": "Denne anmodning har intet svar.",
+      "full": "Fuld skærm"
+    },
     "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
     "demo": {
       "notice": "Fiktive data. Det, du ændrer, er væk, når du forlader siden.",
@@ -5499,6 +5634,21 @@
         "permissions": "Tillatelser",
         "notifications": "Varsler"
       }
+    },
+    "reading": {
+      "first": "Første spørsmål om dette emnet",
+      "previous": "Forrige spørsmål om dette emnet",
+      "next": "Neste spørsmål om dette emnet",
+      "last": "Siste spørsmål om dette emnet",
+      "noPrevious": "Dette er det første spørsmålet om dette emnet.",
+      "noNext": "Dette er det siste spørsmålet om dette emnet.",
+      "position": "{at} av {count}",
+      "text": "Kopier svaret",
+      "picture": "Kopier som bilde",
+      "copied": "Kopiert.",
+      "failed": "Nettleseren din lot ikke Bragnan kopiere dette. Marker teksten og kopier den selv.",
+      "none": "Denne forespørselen har ikke noe svar.",
+      "full": "Fullskjerm"
     },
     "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
     "demo": {
@@ -6082,6 +6232,21 @@
         "notifications": "Ilmoitukset"
       }
     },
+    "reading": {
+      "first": "Ensimmäinen kysymys tästä aiheesta",
+      "previous": "Edellinen kysymys tästä aiheesta",
+      "next": "Seuraava kysymys tästä aiheesta",
+      "last": "Viimeinen kysymys tästä aiheesta",
+      "noPrevious": "Tämä on ensimmäinen kysymys tästä aiheesta.",
+      "noNext": "Tämä on viimeinen kysymys tästä aiheesta.",
+      "position": "{at}/{count}",
+      "text": "Kopioi vastaus",
+      "picture": "Kopioi kuvana",
+      "copied": "Kopioitu.",
+      "failed": "Selaimesi ei antanut Bragnanin kopioida tätä. Valitse teksti ja kopioi se itse.",
+      "none": "Tähän pyyntöön ei ole vastausta.",
+      "full": "Koko näyttö"
+    },
     "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
     "demo": {
       "notice": "Kuvitteellisia tietoja. Muutokset katoavat, kun poistut.",
@@ -6663,6 +6828,21 @@
         "permissions": "权限",
         "notifications": "通知"
       }
+    },
+    "reading": {
+      "first": "关于此主题的第一个问题",
+      "previous": "此主题的上一个问题",
+      "next": "此主题的下一个问题",
+      "last": "关于此主题的最后一个问题",
+      "noPrevious": "这是此主题的第一个问题。",
+      "noNext": "这是此主题的最后一个问题。",
+      "position": "第 {at} 个，共 {count} 个",
+      "text": "复制答案",
+      "picture": "以图片形式复制",
+      "copied": "已复制。",
+      "failed": "您的浏览器不允许Bragnan复制此内容。请选择文本并自行复制。",
+      "none": "此请求没有答案。",
+      "full": "全屏"
     },
     "steered": "已添加指令。Bragnan 将予以考虑。",
     "demo": {
@@ -7246,6 +7426,21 @@
         "notifications": "通知"
       }
     },
+    "reading": {
+      "first": "このトピックの最初の質問",
+      "previous": "このトピックの前の質問",
+      "next": "このトピックの次の質問",
+      "last": "このトピックの最後の質問",
+      "noPrevious": "これはこのトピックの最初の質問です。",
+      "noNext": "これはこのトピックの最後の質問です。",
+      "position": "{at}/{count}",
+      "text": "回答をコピー",
+      "picture": "画像としてコピー",
+      "copied": "コピーしました。",
+      "failed": "お使いのブラウザではBragnanがこれをコピーできませんでした。テキストを選択して自分でコピーしてください。",
+      "none": "このリクエストには回答がありません。",
+      "full": "全画面"
+    },
     "steered": "指示が追加されました。Bragnan が考慮します。",
     "demo": {
       "notice": "架空のデータです。変更した内容は離脱時に失われます。",
@@ -7827,6 +8022,21 @@
         "permissions": "권한",
         "notifications": "알림"
       }
+    },
+    "reading": {
+      "first": "이 주제의 첫 번째 질문",
+      "previous": "이 주제의 이전 질문",
+      "next": "이 주제의 다음 질문",
+      "last": "이 주제의 마지막 질문",
+      "noPrevious": "이 주제의 첫 번째 질문입니다.",
+      "noNext": "이 주제의 마지막 질문입니다.",
+      "position": "{count}개 중 {at}",
+      "text": "답변 복사",
+      "picture": "이미지로 복사",
+      "copied": "복사됨.",
+      "failed": "브라우저에서 Bragnan이 이를 복사하지 못하도록 했습니다. 텍스트를 선택하여 직접 복사하세요.",
+      "none": "이 요청에 대한 답변이 없습니다.",
+      "full": "전체 화면"
     },
     "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
     "demo": {
@@ -8410,6 +8620,21 @@
         "notifications": "الإشعارات"
       }
     },
+    "reading": {
+      "first": "السؤال الأول في هذا الموضوع",
+      "previous": "السؤال السابق في هذا الموضوع",
+      "next": "السؤال التالي في هذا الموضوع",
+      "last": "آخر سؤال في هذا الموضوع",
+      "noPrevious": "هذا هو أول سؤال في هذا الموضوع.",
+      "noNext": "هذا هو آخر سؤال في هذا الموضوع.",
+      "position": "{at} من {count}",
+      "text": "نسخ الإجابة",
+      "picture": "النسخ كصورة",
+      "copied": "تم النسخ.",
+      "failed": "لم يسمح متصفحك لـ Bragnan بنسخ هذا. حدد النص وانسخه بنفسك.",
+      "none": "هذا الطلب ليس له إجابة.",
+      "full": "ملء الشاشة"
+    },
     "steered": "تمت إضافة التعليمات. سيراعيها Bragnan.",
     "demo": {
       "notice": "بيانات خيالية. ما تغيره يختفي عندما تغادر.",
@@ -8991,6 +9216,21 @@
         "permissions": "अनुमतियाँ",
         "notifications": "सूचनाएं"
       }
+    },
+    "reading": {
+      "first": "इस विषय पर पहला प्रश्न",
+      "previous": "इस विषय पर पिछला प्रश्न",
+      "next": "इस विषय पर अगला प्रश्न",
+      "last": "इस विषय पर अंतिम प्रश्न",
+      "noPrevious": "यह इस विषय पर पहला प्रश्न है।",
+      "noNext": "यह इस विषय पर अंतिम प्रश्न है।",
+      "position": "{at} का {count}",
+      "text": "उत्तर कॉपी करें",
+      "picture": "चित्र के रूप में कॉपी करें",
+      "copied": "कॉपी हो गया।",
+      "failed": "आपके ब्राउज़र ने Bragnan को इसे कॉपी नहीं करने दिया। टेक्स्ट चुनें और खुद कॉपी करें।",
+      "none": "इस अनुरोध का कोई उत्तर नहीं है।",
+      "full": "पूर्ण स्क्रीन"
     },
     "steered": "निर्देश जोड़ा गया। Bragnan इसे ध्यान में रखेगा।",
     "demo": {
@@ -9574,6 +9814,21 @@
         "notifications": "Bildirişlər"
       }
     },
+    "reading": {
+      "first": "Bu mövzuda ilk sual",
+      "previous": "Bu mövzuda əvvəlki sual",
+      "next": "Bu mövzuda növbəti sual",
+      "last": "Bu mövzuda son sual",
+      "noPrevious": "Bu, bu mövzuda ilk sualdır.",
+      "noNext": "Bu, bu mövzuda son sualdır.",
+      "position": "{at} / {count}",
+      "text": "Cavabı kopyala",
+      "picture": "Şəkil kimi kopyala",
+      "copied": "Kopyalandı.",
+      "failed": "Brauzeriniz Bragnan-a bunu kopyalamağa icazə vermədi. Mətni seçin və özünüz kopyalayın.",
+      "none": "Bu sorğunun cavabı yoxdur.",
+      "full": "Tam ekran"
+    },
     "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
     "demo": {
       "notice": "Uydurma məlumatlar. Dəyişdirdiyiniz şeylər ayrıldıqda silinir.",
@@ -10155,6 +10410,21 @@
         "permissions": "Թույլտվություններ",
         "notifications": "Ծանուցումներ"
       }
+    },
+    "reading": {
+      "first": "Առաջին հարցը այս թեմայով",
+      "previous": "Նախորդ հարցը այս թեմայով",
+      "next": "Հաջորդ հարցը այս թեմայով",
+      "last": "Վերջին հարցը այս թեմայով",
+      "noPrevious": "Սա առաջին հարցն է այս թեմայով:",
+      "noNext": "Սա վերջին հարցն է այս թեմայով:",
+      "position": "{at} {count}-ից",
+      "text": "Պատճենել պատասխանը",
+      "picture": "Պատճենել որպես նկար",
+      "copied": "Պատճենված է։",
+      "failed": "Ձեր զննարկիչը թույլ չտվեց Bragnan-ին պատճենել սա։ Ընտրեք տեքստը և ինքներդ պատճենեք այն։",
+      "none": "Այս հարցումը պատասխան չունի։",
+      "full": "Լիաէկրան"
     },
     "steered": "Հրահանգն ավելացված է: Bragnan-ը հաշվի կառնի այն:",
     "demo": {
@@ -10738,6 +11008,21 @@
         "notifications": "შეტყობინებები"
       }
     },
+    "reading": {
+      "first": "პირველი კითხვა ამ თემაზე",
+      "previous": "წინა კითხვა ამ თემაზე",
+      "next": "შემდეგი კითხვა ამ თემაზე",
+      "last": "ბოლო კითხვა ამ თემაზე",
+      "noPrevious": "ეს არის პირველი კითხვა ამ თემაზე.",
+      "noNext": "ეს არის ბოლო კითხვა ამ თემაზე.",
+      "position": "{at} {count}-დან",
+      "text": "პასუხის კოპირება",
+      "picture": "სურათად კოპირება",
+      "copied": "დაკოპირებულია.",
+      "failed": "თქვენმა ბრაუზერმა არ მისცა Bragnan-ს ამის კოპირების საშუალება. მონიშნეთ ტექსტი და თავად დააკოპირეთ.",
+      "none": "ამ მოთხოვნას პასუხი არ აქვს.",
+      "full": "სრული ეკრანი"
+    },
     "steered": "ინსტრუქცია დამატებულია. Bragnan გაითვალისწინებს.",
     "demo": {
       "notice": "ფიქტიური მონაცემები. რასაც შეცვლით, გაქრება, როცა წახვალთ.",
@@ -11319,6 +11604,21 @@
         "permissions": "İzinler",
         "notifications": "Bildirimler"
       }
+    },
+    "reading": {
+      "first": "Bu konudaki ilk soru",
+      "previous": "Bu konudaki önceki soru",
+      "next": "Bu konudaki sonraki soru",
+      "last": "Bu konudaki son soru",
+      "noPrevious": "Bu, bu konudaki ilk soru.",
+      "noNext": "Bu, bu konudaki son soru.",
+      "position": "{at}/{count}",
+      "text": "Cevabı kopyala",
+      "picture": "Resim olarak kopyala",
+      "copied": "Kopyalandı.",
+      "failed": "Tarayıcınız Bragnan'ın bunu kopyalamasına izin vermedi. Metni seçip kendiniz kopyalayın.",
+      "none": "Bu isteğin cevabı yok.",
+      "full": "Tam ekran"
     },
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
     "demo": {
@@ -11902,6 +12202,21 @@
         "notifications": "Уведомления"
       }
     },
+    "reading": {
+      "first": "Первый вопрос по этой теме",
+      "previous": "Предыдущий вопрос по этой теме",
+      "next": "Следующий вопрос по этой теме",
+      "last": "Последний вопрос по этой теме",
+      "noPrevious": "Это первый вопрос по этой теме.",
+      "noNext": "Это последний вопрос по этой теме.",
+      "position": "{at} из {count}",
+      "text": "Скопировать ответ",
+      "picture": "Скопировать как изображение",
+      "copied": "Скопировано.",
+      "failed": "Ваш браузер не позволил Bragnan скопировать это. Выделите текст и скопируйте его самостоятельно.",
+      "none": "У этого запроса нет ответа.",
+      "full": "Полный экран"
+    },
     "steered": "Инструкция добавлена. Bragnan учтет ее.",
     "demo": {
       "notice": "Вымышленные данные. Всё, что вы измените, исчезнет при выходе.",
@@ -12483,6 +12798,21 @@
         "permissions": "Дозволи",
         "notifications": "Сповіщення"
       }
+    },
+    "reading": {
+      "first": "Перше питання за цією темою",
+      "previous": "Попереднє питання за цією темою",
+      "next": "Наступне питання за цією темою",
+      "last": "Останнє питання за цією темою",
+      "noPrevious": "Це перше питання за цією темою.",
+      "noNext": "Це останнє питання за цією темою.",
+      "position": "{at} з {count}",
+      "text": "Скопіювати відповідь",
+      "picture": "Скопіювати як зображення",
+      "copied": "Скопійовано.",
+      "failed": "Ваш браузер не дозволив Bragnan це скопіювати. Виділіть текст і скопіюйте його самостійно.",
+      "none": "Цей запит не має відповіді.",
+      "full": "Повний екран"
     },
     "steered": "Інструкцію додано. Bragnan врахує її.",
     "demo": {

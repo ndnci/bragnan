@@ -1858,7 +1858,9 @@
       "gone": "Raderas {time}",
       "show": "Visa de privata konversationerna här",
       "hide": "Dölj de privata konversationerna här"
-    }
+    },
+    "first": "Första frågan i detta ämne",
+    "last": "Sista frågan i detta ämne"
   },
   "answer": {
     "title": "Svar",
@@ -1876,7 +1878,19 @@
     "copied": "Kopierad",
     "table": "Tabell",
     "ticked": "Klar",
-    "notTicked": "Inte klar"
+    "notTicked": "Inte klar",
+    "asked": "Du frågade:",
+    "none": "Denna begäran har inget svar.",
+    "copy": {
+      "label": "Kopiera svaret",
+      "text": "Kopiera svaret",
+      "more": "Andra sätt att kopiera",
+      "picture": "Kopiera som bild",
+      "save": "Spara som bild",
+      "copied": "Kopierat.",
+      "saved": "Bilden finns i dina nedladdningar.",
+      "failed": "Din webbläsare tillät inte Bragnan att kopiera detta. Markera texten och kopiera den själv."
+    }
   },
   "views": {
     "drawing": "Ritar…",

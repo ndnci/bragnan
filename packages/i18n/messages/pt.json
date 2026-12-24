@@ -1858,7 +1858,9 @@
       "gone": "Será eliminada {time}",
       "show": "Mostrar as conversas privadas aqui",
       "hide": "Ocultar as conversas privadas aqui"
-    }
+    },
+    "first": "Primeira pergunta sobre este tópico",
+    "last": "Última pergunta sobre este tópico"
   },
   "answer": {
     "title": "Resposta",
@@ -1876,7 +1878,19 @@
     "copied": "Copiado",
     "table": "Tabela",
     "ticked": "Concluído",
-    "notTicked": "Não concluído"
+    "notTicked": "Não concluído",
+    "asked": "Perguntou:",
+    "none": "Esta solicitação não tem resposta.",
+    "copy": {
+      "label": "Copiar a resposta",
+      "text": "Copiar a resposta",
+      "more": "Outras formas de copiar",
+      "picture": "Copiar como imagem",
+      "save": "Guardar como imagem",
+      "copied": "Copiado.",
+      "saved": "A imagem está nas suas transferências.",
+      "failed": "O seu navegador não permitiu que o Bragnan copiasse isto. Selecione o texto e copie-o manualmente."
+    }
   },
   "views": {
     "drawing": "A desenhar…",

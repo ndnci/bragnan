@@ -1858,7 +1858,9 @@
       "gone": "Slettes {time}",
       "show": "Vis de private samtalene her",
       "hide": "Skjul de private samtalene her"
-    }
+    },
+    "first": "Første spørsmål om dette emnet",
+    "last": "Siste spørsmål om dette emnet"
   },
   "answer": {
     "title": "Svar",
@@ -1876,7 +1878,19 @@
     "copied": "Kopiert",
     "table": "Tabell",
     "ticked": "Fullført",
-    "notTicked": "Ikke fullført"
+    "notTicked": "Ikke fullført",
+    "asked": "Du spurte:",
+    "none": "Denne forespørselen har ikke noe svar.",
+    "copy": {
+      "label": "Kopier svaret",
+      "text": "Kopier svaret",
+      "more": "Andre måter å kopiere på",
+      "picture": "Kopier som bilde",
+      "save": "Lagre som bilde",
+      "copied": "Kopiert.",
+      "saved": "Bildet er i nedlastingene dine.",
+      "failed": "Nettleseren din lot ikke Bragnan kopiere dette. Marker teksten og kopier den selv."
+    }
   },
   "views": {
     "drawing": "Tegning…",

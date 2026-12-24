@@ -1858,7 +1858,9 @@
       "gone": "Wird {time} gelöscht",
       "show": "Private Unterhaltungen hier anzeigen",
       "hide": "Private Unterhaltungen hier ausblenden"
-    }
+    },
+    "first": "Erste Frage zu diesem Thema",
+    "last": "Letzte Frage zu diesem Thema"
   },
   "answer": {
     "title": "Antwort",
@@ -1876,7 +1878,19 @@
     "copied": "Kopiert",
     "table": "Tabelle",
     "ticked": "Erledigt",
-    "notTicked": "Nicht erledigt"
+    "notTicked": "Nicht erledigt",
+    "asked": "Du hast gefragt:",
+    "none": "Diese Anfrage hat keine Antwort.",
+    "copy": {
+      "label": "Antwort kopieren",
+      "text": "Antwort kopieren",
+      "more": "Weitere Kopieroptionen",
+      "picture": "Als Bild kopieren",
+      "save": "Als Bild speichern",
+      "copied": "Kopiert.",
+      "saved": "Das Bild ist in deinen Downloads.",
+      "failed": "Dein Browser hat Bragnan nicht erlaubt, dies zu kopieren. Wähle den Text aus und kopiere ihn selbst."
+    }
   },
   "views": {
     "drawing": "Zeichnen…",
