@@ -7,15 +7,17 @@
 //! site would see the address the person wanted to keep from it.
 
 use std::fmt;
-use std::net::{IpAddr, SocketAddr};
-use std::time::Duration;
+use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::{Duration, Instant};
 
 use base64::Engine as _;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
-use tokio::net::TcpStream;
+use tokio::net::{TcpListener, TcpStream};
 use tokio::time::timeout;
+use url::Url;
 
-use crate::{NetError, Policy, check_ip, validate_url};
+use crate::{NetError, Policy, check_ip, proxy, validate_url};
 
 const STEP: Duration = Duration::from_secs(15);
 /// Largest answer read from an HTTP proxy before the tunnel is open.
@@ -168,8 +170,7 @@ impl WayOut {
     async fn http(&self, s: &mut TcpStream, to: SocketAddr) -> Result<(), Failure> {
         let mut head = format!("CONNECT {to} HTTP/1.1\r\nHost: {to}\r\n");
         if let Some((name, password)) = &self.login {
-            let login = base64::engine::general_purpose::STANDARD.encode(format!("{name}:{password}"));
-            head.push_str(&format!("Proxy-Authorization: Basic {login}\r\n"));
+            head.push_str(&format!("Proxy-Authorization: {}\r\n", basic(name, password)));
         }
         head.push_str("\r\n");
         s.write_all(head.as_bytes())
@@ -282,11 +283,91 @@ impl Sites {
     }
 }
 
+#[derive(Debug, Default)]
+struct Last(Mutex<Option<(Failure, Instant)>>);
+
+/// A way out and the sites that use it.
+#[derive(Debug, Clone)]
+pub struct Out {
+    pub way: WayOut,
+    /// The others go directly.
+    pub sites: Sites,
+    last: Arc<Last>,
+}
+
+impl Out {
+    pub fn new(way: WayOut, sites: Sites) -> Self {
+        Self {
+            way,
+            sites,
+            last: Arc::default(),
+        }
+    }
+
+    pub(crate) fn failed(&self, f: Failure) {
+        *self.last.0.lock().unwrap_or_else(PoisonError::into_inner) = Some((f, Instant::now()));
+    }
+
+    /// Why a request that has just failed did: an HTTP client only knows that its proxy said no.
+    pub fn why(&self) -> Option<Failure> {
+        let last = *self.last.0.lock().unwrap_or_else(PoisonError::into_inner);
+        last.filter(|(_, at)| at.elapsed() < STEP).map(|(f, _)| f)
+    }
+}
+
+/// [`crate::client_for`], by a way out. The client talks to a proxy inside this process, which checks
+/// each destination, connects to the address it checked, and asks for a password no one else has.
+pub async fn client_by(
+    url: &Url,
+    policy: Policy,
+    wait: Duration,
+    out: Option<&Out>,
+) -> Result<reqwest::Client, NetError> {
+    let host = url.host_str().ok_or(NetError::InvalidUrl)?;
+    let Some(out) = out.filter(|o| policy == Policy::PublicOnly && o.sites.hold(host)) else {
+        return crate::client_for(url, policy, wait).await;
+    };
+    // The same answers as without a way out, before anything is opened.
+    crate::resolve_checked(url, policy).await?;
+    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))
+        .await
+        .map_err(|_| NetError::Client)?;
+    let port = listener.local_addr().map_err(|_| NetError::Client)?.port();
+    let password = uuid::Uuid::new_v4().simple().to_string();
+    let service = proxy::Service {
+        rules: Arc::new(proxy::Rules::public()),
+        out: Some(Arc::new(out.clone())),
+        login: Some(basic("bragnan", &password)),
+        log: None,
+    };
+    // As long as the client: a request may take all its time, and one client makes a few of them.
+    let serving = tokio::spawn(timeout(wait * 10, proxy::serve_by(listener, service)));
+    let through = reqwest::Proxy::all(format!("http://127.0.0.1:{port}"))
+        .map_err(|_| NetError::Client)?
+        .basic_auth("bragnan", &password);
+    let client = reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .connect_timeout(STEP * 3)
+        .timeout(wait)
+        .https_only(true)
+        .proxy(through)
+        .user_agent(concat!("Bragnan/", env!("CARGO_PKG_VERSION")))
+        .build();
+    if client.is_err() {
+        serving.abort();
+    }
+    client.map_err(|_| NetError::Client)
+}
+
+fn basic(name: &str, password: &str) -> String {
+    let login = base64::engine::general_purpose::STANDARD.encode(format!("{name}:{password}"));
+    format!("Basic {login}")
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
-    use tokio::net::TcpListener;
 
     /// A proxy that writes down what it is asked, answers `says` in turn, then `site` as the site would.
     async fn proxy(says: Vec<(usize, Vec<u8>)>) -> (u16, tokio::task::JoinHandle<Vec<u8>>) {

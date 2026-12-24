@@ -17,7 +17,7 @@ use tokio::net::{TcpListener, TcpStream};
 use tokio::task::JoinSet;
 use tokio::time::timeout;
 
-use crate::way_out::{Failure, Sites, WayOut};
+use crate::way_out::{Failure, Out};
 use crate::{Policy, check_ip};
 
 /// Largest request head read from a client.
@@ -40,6 +40,8 @@ enum HostPattern {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Rules {
     any_public: bool,
+    /// Public destinations on every port, not only those of the web.
+    any_port: bool,
     hosts: Vec<HostPattern>,
     private: Vec<(String, u16)>,
     /// Rules a destination must also pass: an instance's own list inside the controller's.
@@ -96,12 +98,15 @@ pub struct Destination {
     pub received: u64,
 }
 
-/// Where the traffic of a proxy goes out.
-#[derive(Debug, Clone)]
-pub struct Out {
-    pub way: WayOut,
-    /// The others go directly.
-    pub sites: Sites,
+/// How a proxy serves: what it may reach, where that goes out, who may use it and who reads what it saw.
+#[derive(Debug, Clone, Default)]
+pub struct Service {
+    pub rules: Arc<Rules>,
+    pub out: Option<Arc<Out>>,
+    /// The value of `Proxy-Authorization` asked for: for a proxy others could find.
+    pub login: Option<String>,
+    /// Without one, nothing is written down and [`MAX_CONNECTIONS`] is not counted.
+    pub log: Option<Log>,
 }
 
 /// What a proxy saw, shared with its owner.
@@ -126,6 +131,16 @@ fn valid_name(host: &str) -> bool {
 }
 
 impl Rules {
+    /// Every public address, on every port: what the core's own requests may reach
+    /// ([`Policy::PublicOnly`]).
+    pub fn public() -> Self {
+        Self {
+            any_public: true,
+            any_port: true,
+            ..Self::default()
+        }
+    }
+
     /// `allow`: comma-separated host names, `*.domain` for a domain's subdomains, or `*` for every
     /// public host; ports 80 and 443. `private`: comma-separated `host:port` destinations that may
     /// be on a private network (a LAN service); cloud metadata addresses stay refused.
@@ -246,7 +261,7 @@ impl Rules {
         if !named {
             return Err(Refusal::NotAllowed);
         }
-        if !WEB_PORTS.contains(&port) {
+        if !self.any_port && !WEB_PORTS.contains(&port) {
             return Err(Refusal::Port);
         }
         Ok(Policy::PublicOnly)
@@ -277,7 +292,10 @@ async fn connect(rules: &Rules, host: &str, port: u16, out: Option<&Out>) -> Res
     if policy == Policy::PublicOnly
         && let Some(out) = out.filter(|o| o.sites.hold(&host))
     {
-        return out.way.connect(&addrs).await.map_err(Refusal::WayOut);
+        return out.way.connect(&addrs).await.map_err(|f| {
+            out.failed(f);
+            Refusal::WayOut(f)
+        });
     }
     for a in addrs {
         if let Ok(Ok(s)) = timeout(CONNECT_TIMEOUT, TcpStream::connect(a)).await {
@@ -296,6 +314,8 @@ enum Request {
 struct Parsed {
     host: String,
     port: u16,
+    /// What the client sent as `Proxy-Authorization`.
+    login: Option<String>,
     request: Request,
 }
 
@@ -327,6 +347,12 @@ fn parse(head: &[u8]) -> Option<Parsed> {
     let text = std::str::from_utf8(head).ok()?;
     let mut lines = text.split("\r\n");
     let mut first = lines.next()?.split(' ');
+    let login = text.split("\r\n").skip(1).find_map(|l| {
+        let (name, value) = l.split_once(':')?;
+        name.trim()
+            .eq_ignore_ascii_case("proxy-authorization")
+            .then(|| value.trim().to_owned())
+    });
     let (method, target, version) = (first.next()?, first.next()?, first.next()?);
     if first.next().is_some() || !version.starts_with("HTTP/1.") {
         return None;
@@ -336,6 +362,7 @@ fn parse(head: &[u8]) -> Option<Parsed> {
         return Some(Parsed {
             host: normalize(host),
             port: port.parse().ok()?,
+            login,
             request: Request::Connect,
         });
     }
@@ -375,6 +402,7 @@ fn parse(head: &[u8]) -> Option<Parsed> {
     Some(Parsed {
         host,
         port,
+        login,
         request: Request::Forward(out.into_bytes()),
     })
 }
@@ -414,7 +442,7 @@ fn update(log: &Log, i: usize, f: impl FnOnce(&mut Destination)) {
     }
 }
 
-async fn handle(mut client: TcpStream, rules: Arc<Rules>, log: Log, out: Option<Arc<Out>>) {
+async fn handle(mut client: TcpStream, service: Service) {
     let Ok(Some((head, rest))) = timeout(HEAD_TIMEOUT, read_head(&mut client)).await else {
         let _ = client.write_all(&refusal_response(Refusal::BadRequest)).await;
         return;
@@ -423,11 +451,22 @@ async fn handle(mut client: TcpStream, rules: Arc<Rules>, log: Log, out: Option<
         let _ = client.write_all(&refusal_response(Refusal::BadRequest)).await;
         return;
     };
+    if service
+        .login
+        .as_deref()
+        .is_some_and(|l| req.login.as_deref() != Some(l))
+    {
+        let _ = client
+            .write_all(&status(407, "Proxy Authentication Required"))
+            .await;
+        return;
+    }
+    let log = service.log.unwrap_or_default();
     let Some(i) = record(&log, &req.host, req.port) else {
         let _ = client.write_all(&refusal_response(Refusal::Limit)).await;
         return;
     };
-    let mut upstream = match connect(&rules, &req.host, req.port, out.as_deref()).await {
+    let mut upstream = match connect(&service.rules, &req.host, req.port, service.out.as_deref()).await {
         Ok(s) => s,
         Err(r) => {
             update(&log, i, |d| d.refused = Some(r));
@@ -485,17 +524,22 @@ async fn pipe(
 /// Serves the proxy on `listener` until the future is dropped, which also ends every connection
 /// it opened.
 pub async fn serve(listener: TcpListener, rules: Arc<Rules>, log: Log) {
-    serve_by(listener, rules, log, None).await;
+    let service = Service {
+        rules,
+        log: Some(log),
+        ..Service::default()
+    };
+    serve_by(listener, service).await;
 }
 
-/// [`serve`], where what the rules let through goes out by `out`.
-pub async fn serve_by(listener: TcpListener, rules: Arc<Rules>, log: Log, out: Option<Arc<Out>>) {
+/// [`serve`], with a way out, a password, or without a log.
+pub async fn serve_by(listener: TcpListener, service: Service) {
     let mut conns = JoinSet::new();
     loop {
         tokio::select! {
             accepted = listener.accept() => {
                 let Ok((stream, _)) = accepted else { continue };
-                conns.spawn(handle(stream, rules.clone(), log.clone(), out.clone()));
+                conns.spawn(handle(stream, service.clone()));
             }
             Some(_) = conns.join_next(), if !conns.is_empty() => {}
         }
