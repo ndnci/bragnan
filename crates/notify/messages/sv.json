@@ -30,6 +30,8 @@
   "strain_memory": "Nästan inget minne finns kvar. Bragnan satte sitt eget bakgrundsarbete på paus: minnessökning, inlärning och träning väntar tills servern är frisk igen. Det som folk frågar körs fortfarande. Hälsa visar mer.",
   "strain_worker": "Den del av Bragnan som utför arbetet är nära sin minnesgräns. Den satte sitt bakgrundsarbete på paus: minnessökning, inlärning och träning väntar. Det som folk frågar körs fortfarande. Hälsa visar mer.",
   "sandbox_off_title": "Kodsandlådan stängde av sig själv",
+  "sandbox_limits_title": "Denna server är inte den som sandlådans gränser var inställda för",
+  "sandbox_limits_body": "Dess minne eller processorer har ändrats, så Bragnan rekommenderar andra gränser för kodsandlådan. De som ställts in för hand förblir som de är: jämför dem i Administration.",
   "sandbox_off_body": "Den startar inga program längre, så Bragnan slutade försöka för att skona servern. Behållarmotorn säger: {reason}. Hälsa säger vad du ska göra.",
   "domain_failing_title": "{domain} når inte längre Bragnan",
   "domain_failing_body": "Dess DNS-poster har ändrats: den pekar inte längre till denna server. Kontrollera dem i Administration, Domäner.",

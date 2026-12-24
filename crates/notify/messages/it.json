@@ -30,6 +30,8 @@
   "strain_memory": "Non è rimasta quasi più memoria. Bragnan ha messo in pausa i propri lavori in background: la ricerca in memoria, l'apprendimento e l'addestramento aspettano che il server si riprenda. Le richieste degli utenti continuano a funzionare. Salute mostra di più.",
   "strain_worker": "La parte di Bragnan che esegue il lavoro è vicina al limite di memoria. Ha messo in pausa i lavori in background: la ricerca in memoria, l'apprendimento e l'addestramento aspettano. Le richieste degli utenti continuano a funzionare. Salute mostra di più.",
   "sandbox_off_title": "Il sandbox del codice si è spento da solo",
+  "sandbox_limits_title": "Questo server non è quello per cui sono stati impostati i limiti della sandbox",
+  "sandbox_limits_body": "La sua memoria o i suoi processori sono cambiati, quindi Bragnan consiglia altri limiti per la sandbox del codice. Quelli impostati manualmente rimangono invariati: confrontali in Amministrazione.",
   "sandbox_off_body": "Non avvia più alcun programma, quindi Bragnan ha smesso di provare per risparmiare il server. Il motore del contenitore dice: {reason}. Salute dice cosa fare.",
   "domain_failing_title": "{domain} non porta più a Bragnan",
   "domain_failing_body": "I suoi record DNS sono cambiati: non punta più a questo server. Controllali in Amministrazione, Domini.",

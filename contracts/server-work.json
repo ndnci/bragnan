@@ -30,6 +30,7 @@
     "manager.backup": 1800,
     "manager.install": 1800,
     "manager.main_domain": 300,
+    "manager.memory": 600,
     "manager.reboot": 600,
     "manager.restart": 600,
     "manager.uninstall": 600,

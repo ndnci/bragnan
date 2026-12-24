@@ -938,6 +938,17 @@
       "container": "Uden gVisor",
       "unreachable": "Svarer ikke",
       "initial": "Dette er serverens oprindelige indstillinger, indtil du ændrer en her.",
+      "limits": {
+        "title": "Grænser",
+        "intro": "Denne server har {memory} hukommelse og {processors}. Et tomt felt følger serveren og ændres med den. En ændring gælder for det, der starter derefter: intet, der er åbent, stoppes.",
+        "processors": "{count, plural, one {# processor} other {# processorer}}",
+        "auto": "Automatisk: {value}",
+        "recommended": "Anbefalet her: {value}. Fra {min} til {max}.",
+        "fixed": "Indstillet på serveren, i sandkassens miljø: det ændres der.",
+        "tooMuch": "Med alt åbent på én gang kan denne server løbe tør for hukommelse: programmer ville blive stoppet før deres afslutning.",
+        "save": "Gem grænserne",
+        "allAuto": "Tilbage til automatisk"
+      },
       "internet": {
         "label": "Internetadgang for programmer",
         "hint": "Programmer og MCP-servere kan nå de sider, sandkassen tillader. Hver brug spørger først personen, medmindre de har tilladt det.",
@@ -1369,8 +1380,8 @@
       "token_url": "Indtast adressen, der udsteder tokens.",
       "not_the_login_site": "Brug loginets eget websted (eller et underdomæne af det).",
       "unsafe_archive": "Dette arkiv kan ikke åbnes sikkert (stier uden for det eller beskadiget).",
-      "not_an_archive": "Vælg et zip- eller tar.gz-arkiv.",
-      "not_from_an_agent": "Dette arkiv er ikke fra OpenClaw, Hermes Agent, Claude Code eller en ChatGPT-eksport.",
+      "not_an_archive": "Vælg en zip, en tar.gz eller den fil, din assistent eksporterer.",
+      "not_from_an_agent": "Ingen assistent, som Bragnan kan læse, blev genkendt i denne fil. Se i listen ovenfor, hvordan du får dens data.",
       "invalid_card_number": "Dette er ikke et gyldigt kortnummer.",
       "invalid_expiry": "Skriv udløbsdatoen som MM/ÅÅ.",
       "invalid_cvc": "Sikkerhedskoden har 3 eller 4 cifre.",
@@ -2666,6 +2677,7 @@
       "instance": {
         "strain": "Serveren har det svært",
         "sandbox_off": "Kodesandboksen er slukket",
+        "sandbox_limits": "Grænser for kodesandkassen",
         "update": "Opdatering af Bragnan",
         "slow_request": "Langsom forespørgsel",
         "feature_request": "Funktion forespurgt",
@@ -7436,9 +7448,37 @@
   },
   "agentImports": {
     "title": "Importer fra en anden assistent",
-    "intro": "Bring dine instruktioner, hukommelse, færdigheder, samtaler og nøgler fra OpenClaw, Hermes Agent, Claude Code eller ChatGPT. Du ser alt, før noget importeres.",
-    "sources": "Stop assistenten, og upload derefter en zip eller tar.gz af dens mappe (~/.openclaw, ~/.hermes eller ~/.claude), eller dataeksporten ChatGPT sender dig. Det arkiv, du importerer, opbevares krypteret, indtil du sletter det: intet kan gå tabt undervejs.",
-    "choose": "Vælg et arkiv",
+    "intro": "Bring dine instruktioner, hukommelse, samtaler, automatiseringer, opgaver, færdigheder, filer og nøgler fra en anden assistent. Du ser alt, før noget importeres.",
+    "sources": "Upload en zip eller tar.gz af dens mappe, eller den fil, den eksporterer, som den kommer: Bragnan ser selv, hvilken assistent den er fra. Det arkiv, du importerer, opbevares krypteret, indtil du sletter det: intet kan gå tabt undervejs.",
+    "from": "Hvilken assistent kommer du fra?",
+    "fromHint": "For at se, hvor dens data er. Bragnan genkender den selv.",
+    "how": {
+      "openclaw": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.openclaw-mappen. Dens egen backup-kommando udelader ældre samtaler. Bragnan kan også hente mappen fra dens server (SSH).",
+      "hermes": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.hermes-mappen. Eksport af en profil udelader samtalerne. Bragnan kan også hente mappen fra dens server (SSH).",
+      "claude_code": "Lav en zip eller tar.gz af ~/.claude-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "chatgpt": "I ChatGPT: Indstillinger, Datakontrol, Eksporter data. Et link til en zip kommer via e-mail. Hvis der er flere zips, importer dem en efter en.",
+      "claude": "I Claude: Indstillinger, Privatliv, Eksporter data. Hvis der er flere zips (samtaler, projekter, hukommelse), importer dem en efter en. De filer, du har sendt, er ikke inkluderet.",
+      "gemini": "På takeout.google.com: vælg Min aktivitet, kun Gemini Apps, og JSON som format. Google angiver ikke, hvilken samtale et spørgsmål var i: dem, der stilles tæt på hinanden, sættes sammen.",
+      "grok": "I Grok: Indstillinger, Datakontrol, Download dine data. Importer zippen som den er.",
+      "deepseek": "I DeepSeek: Indstillinger, Data, Eksporter data. Importer zippen som den er.",
+      "mistral": "På admin.mistral.ai, Konto: eksporter dine data. Importer zippen som den er.",
+      "perplexity": "I Perplexity: Indstillinger, eksporter dine data. Den indeholder spørgsmål og svar, men ikke deres kilder.",
+      "openbot": "I OpenBot: lav en overførselsfil med historik og filer markeret. Adgangskoder og nøgler er aldrig inkluderet.",
+      "nanobot": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.nanobot-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "zeroclaw": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.zeroclaw-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "nullclaw": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.nullclaw-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "picoclaw": "Stop den, og lav derefter en zip eller tar.gz af hele ~/.picoclaw-mappen, eller lad Bragnan hente den fra dens server (SSH).",
+      "nanoclaw": "Stop den, og lav derefter en zip eller tar.gz af dens mapper data og groups sammen, eller lad Bragnan hente dem fra dens server (SSH).",
+      "open_webui": "Det bedste er dens datamappe med webui.db og uploads. Uden den har eksporten af alle chats i dens indstillinger kun samtalerne.",
+      "librechat": "Den eksporterer én samtale ad gangen som JSON: læg flere i en zip for at importere dem sammen.",
+      "lobehub": "I dens indstillinger, eksporter alle dine data: en JSON-fil. Dine filer og vidensbaser er ikke inkluderet.",
+      "anythingllm": "Dens opbevaringsmappe med anythingllm.db i en zip. Dens chat-eksport udelader det meste.",
+      "khoj": "I dens indstillinger, eksporter dine chats: en JSON-fil.",
+      "goose": "Mappen ~/.local/share/goose i en zip med sessions/sessions.db.",
+      "jan": "Dens datamappe i en zip: indstillingerne angiver, hvor den er. Mappen threads ligger i den.",
+      "chatbox": "I dens indstillinger, Datasikkerhedskopi: eksporter alt, inklusive samtaler."
+    },
+    "choose": "Vælg en fil",
     "uploading": "Uploader arkivet",
     "reading": "Læser arkivet…",
     "history": "Dine importer",
@@ -7448,7 +7488,27 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Venter på dig",
@@ -7679,6 +7739,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "En anden mappe"
       },
       "path": "Mappe",
@@ -7907,6 +7971,42 @@
         "removing": "Assistenten stopper med at svare på Signal. Kontonøglerne bliver på disken og kommer tilbage, hvis du installerer det igen."
       }
     },
+    "memory": {
+      "title": "Hukommelse for hver tjeneste",
+      "intro": "Det meste hver tjeneste må tage af denne server. Uden en grænse kunne én af dem efterlade intet til de andre.",
+      "needsManager": "Bragnan kan ændre disse grænser med en knap, når dens manager kører. Indtil da, på serveren, i mappen hvor Bragnan blev installeret, for eksempel for 3 GB:",
+      "silent": "Manageren svarer ikke. Tjek at dens container kører med denne kommando, på serveren, i mappen hvor Bragnan blev installeret:",
+      "onPlatform": "Din platform sætter hukommelsen for hver tjeneste: ændr den der.",
+      "uses": "Bruger {used} af {most}.",
+      "usesUnlimited": "Bruger {used}, uden en grænse.",
+      "limit": "{most} højst.",
+      "unlimited": "Uden en grænse.",
+      "chosen": "Valgt her.",
+      "busy": "Et andet job kører. Vent til det er færdigt.",
+      "change": "Ændr",
+      "changeOf": "Ændr hukommelsen for: {name}",
+      "most": "Hukommelse højst",
+      "range": "Fra {min} til {max}, hvilket er al hukommelsen på denne server.",
+      "auto": "Automatisk: {value}",
+      "empty": "Når feltet er tomt, vælger Bragnan mængden.",
+      "belowUse": "Den bruger {used} nu: med mindre hukommelse, kunne den stoppe midt i sit arbejde.",
+      "restarts": "Kun denne tjeneste starter igen, når det, der er i gang, er færdigt. Hvis den ikke kører med så meget hukommelse, giver Bragnan den det tilbage, den havde.",
+      "api": {
+        "name": "Bragnan selv (API)",
+        "about": "Svarer på skærmene, telefonen og terminalen. Mere hukommelse hjælper når mange mennesker bruger Bragnan på samme tid."
+      },
+      "worker": {
+        "name": "Arbejde i baggrunden (worker)",
+        "about": "Besvarer anmodninger, læser filer og søger i erindringerne efter betydning. Mere hukommelse hjælper med store filer, flere anmodninger på én gang og den præcise søgemodel."
+      },
+      "web": {
+        "name": "Skærme (web)",
+        "about": "Sender skærmene til browsere. Den har sjældent brug for mere."
+      },
+      "part": {
+        "about": "Denne valgfrie del har en egen grænse, adskilt fra resten af Bragnan."
+      }
+    },
     "backups": {
       "title": "Sikkerhedskopier",
       "intro": "Databasen, filerne og, når sikkerhedskopier er krypterede, vault-nøglen.",
@@ -7968,7 +8068,8 @@
       },
       "mainDomain": "Gør {domain} til hoveddomænet",
       "restart": "Genstart Bragnan",
-      "reboot": "Genstart serveren"
+      "reboot": "Genstart serveren",
+      "memory": "Ændr hukommelsen: {part}"
     },
     "restart": {
       "title": "Genstart",
@@ -10257,6 +10358,46 @@
         "count": "Hvor mange",
         "days": "Ikke ældre end, i dage",
         "gb": "Ikke mere end, i GB, samlet"
+      },
+      "sandbox_programs": {
+        "name": "Programmer og browser",
+        "about": "Hvad de programmer, assistenten skriver, MCP-serverne og dens browser må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "runs": "Samtidig",
+        "runsHint": "Programmer og browsere sammen. De andre venter på deres tur.",
+        "run_memory_mb": "Hukommelse for et program",
+        "run_memory_mbHint": "Et program, der har behov for mere, stoppes.",
+        "run_cpus": "Processorer for et program",
+        "run_cpusHint": "Hvor hurtigt et program kan arbejde.",
+        "run_pids": "Processer for et program",
+        "run_pidsHint": "Hvor mange ting et program kan gøre sideløbende.",
+        "run_work_mb": "Diskplads for et program",
+        "run_work_mbHint": "For de filer, det læser og skriver. Tømmes, når det afsluttes.",
+        "browser_memory_mb": "Hukommelse for en browser",
+        "browser_memory_mbHint": "Tunge sider har brug for mere."
+      },
+      "sandbox_workshops": {
+        "name": "Værksteder",
+        "about": "Hvad værkstederne, hvor hver persons assistent installerer software, må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "workshops": "Åbne på samme tid",
+        "workshopsHint": "Et værksted lukker af sig selv, når det ikke længere bruges. De andre venter på deres tur.",
+        "workshop_memory_mb": "Hukommelse for et værksted",
+        "workshop_memory_mbHint": "Bruges kun, mens det er åbent.",
+        "workshop_cpus": "Processorer for et værksted",
+        "workshop_cpusHint": "Hvor hurtigt det installerer og beregner.",
+        "workshop_disk_mb": "Diskplads pr. person",
+        "workshop_disk_mbHint": "Hvad hver persons værksted må indeholde, de gemte kopier ikke medregnet.",
+        "workshop_keep_free_mb": "Altid fri plads på disken",
+        "workshop_keep_free_mbHint": "Under dette installerer værksteder ikke mere, så Bragnan aldrig løber tør for plads."
+      },
+      "sandbox_builds": {
+        "name": "Apps i Rust",
+        "about": "Hvad bygning af en app i Rust må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "build_memory_mb": "Hukommelse for en build",
+        "build_memory_mbHint": "Med for lidt kan store apps ikke bygges.",
+        "build_cpus": "Processorer for en build",
+        "build_cpusHint": "Hvor hurtigt en app bygges.",
+        "build_work_mb": "Diskplads for en build",
+        "build_work_mbHint": "Tømmes, når buildet er færdigt."
       }
     },
     "amounts": {
@@ -10999,6 +11140,7 @@
       "manager_backup": "Backup",
       "manager_install": "Installation af en del af serveren",
       "manager_main_domain": "Ændring af hoveddomænet",
+      "manager_memory": "Ændring af en tjenestes hukommelse",
       "manager_reboot": "Genstart af serveren",
       "manager_restart": "Genstart af Bragnan",
       "manager_uninstall": "Fjernelse af en del af serveren",

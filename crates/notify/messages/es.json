@@ -30,6 +30,8 @@
   "strain_memory": "Casi no queda memoria. Bragnan puso en pausa su propio trabajo en segundo plano: la búsqueda en memoria, el aprendizaje y el entrenamiento esperan hasta que el servidor se recupere. Lo que la gente solicita aún funciona. Salud muestra más.",
   "strain_worker": "La parte de Bragnan que realiza el trabajo está cerca de su límite de memoria. Puso su trabajo en segundo plano en pausa: la búsqueda en memoria, el aprendizaje y el entrenamiento esperan. Lo que la gente solicita aún funciona. Salud muestra más.",
   "sandbox_off_title": "El entorno de pruebas de código se apagó solo",
+  "sandbox_limits_title": "Los límites del sandbox se fijaron para otro servidor",
+  "sandbox_limits_body": "La memoria o los procesadores de este servidor cambiaron, por lo que Bragnan recomienda otros límites para el sandbox de código. Los establecidos manualmente permanecen como están: compáralos en Administración.",
   "sandbox_off_body": "Ya no inicia ningún programa, por lo que Bragnan dejó de intentarlo para aliviar el servidor. El motor del contenedor dice: {reason}. Salud indica qué hacer.",
   "domain_failing_title": "{domain} ya no lleva a Bragnan",
   "domain_failing_body": "Sus registros DNS han cambiado: ya no apunta a este servidor. Revísalos en Administración, Dominios.",

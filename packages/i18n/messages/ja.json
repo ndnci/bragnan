@@ -938,6 +938,17 @@
       "container": "gVisor なし",
       "unreachable": "応答なし",
       "initial": "これらは、ここで変更するまでのサーバーの初期設定です。",
+      "limits": {
+        "title": "制限",
+        "intro": "このサーバーのメモリは{memory}、プロセッサは{processors}です。空欄のフィールドはサーバーに合わせて決まり、サーバーが変わると一緒に変わります。変更はこれから開始するものに適用され、開いているものは停止されません。",
+        "processors": "{count, plural, other {#個}}",
+        "auto": "自動: {value}",
+        "recommended": "このサーバーでの推奨値: {value}。{min}から{max}まで。",
+        "fixed": "サーバーのサンドボックス環境で設定されています。変更もそこで行います。",
+        "tooMuch": "すべてを同時に開くと、このサーバーはメモリ不足になる可能性があります。プログラムは終了前に停止されます。",
+        "save": "制限を保存",
+        "allAuto": "自動に戻す"
+      },
       "internet": {
         "label": "プログラムのインターネットアクセス",
         "hint": "プログラムとMCPサーバーは、サンドボックスが許可するサイトにアクセスできます。使用のたびに、許可されていない限りユーザーに確認します。",
@@ -1369,8 +1380,8 @@
       "token_url": "トークンを発行するアドレスを入力してください。",
       "not_the_login_site": "ログインのサイト（またはそのサブドメイン）を使用してください。",
       "unsafe_archive": "このアーカイブは安全に開けません（外部パスまたは破損）。",
-      "not_an_archive": "zipまたはtar.gzアーカイブを選択してください。",
-      "not_from_an_agent": "このアーカイブはOpenClaw、Hermes Agent、Claude Code、またはChatGPTのエクスポートからのものではありません。",
+      "not_an_archive": "zip、tar.gz、またはアシスタントがエクスポートしたファイルを選択してください。",
+      "not_from_an_agent": "このファイルにはBragnanが読み取れるアシスタントが認識されませんでした。上記のリストでデータの取得方法を確認してください。",
       "invalid_card_number": "これは有効なカード番号ではありません。",
       "invalid_expiry": "有効期限はMM/YYの形式で入力してください。",
       "invalid_cvc": "セキュリティコードは3桁または4桁です。",
@@ -2666,6 +2677,7 @@
       "instance": {
         "strain": "サーバーに負荷がかかっています",
         "sandbox_off": "コードサンドボックスがオフです",
+        "sandbox_limits": "コードサンドボックスの制限",
         "update": "Bragnanの更新",
         "slow_request": "低速リクエスト",
         "feature_request": "リクエストされた機能",
@@ -7436,9 +7448,37 @@
   },
   "agentImports": {
     "title": "別のアシスタントからインポート",
-    "intro": "OpenClaw、Hermes Agent、Claude Code、ChatGPTから、指示、記憶、スキル、会話、キーを移行します。インポート前にすべてを確認できます。",
-    "sources": "アシスタントを停止し、そのフォルダ（~/.openclaw、~/.hermes、~/.claude）のzipまたはtar.gz、またはChatGPTが送信するデータエクスポートをアップロードしてください。インポートしたアーカイブは、削除するまで暗号化されて保持されます。途中で失われるものはありません。",
-    "choose": "アーカイブを選択",
+    "intro": "別のアシスタントから指示、メモリー、会話、自動化、タスク、スキル、ファイル、キーを取り込みます。インポート前にすべてを確認できます。",
+    "sources": "フォルダのzipまたはtar.gz、またはエクスポートされたファイルをそのままアップロードしてください。Bragnanが自動的にどのアシスタントからのものかを認識します。インポートしたアーカイブは削除するまで暗号化されて保持され、途中で失われることはありません。",
+    "from": "どのアシスタントから移行しますか？",
+    "fromHint": "データの場所を確認するためです。Bragnanが自動的に認識します。",
+    "how": {
+      "openclaw": "停止してから、~/.openclawフォルダ全体のzipまたはtar.gzを作成してください。独自のバックアップコマンドでは古い会話が除外されます。Bragnanはサーバーからフォルダを取得することもできます（SSH）。",
+      "hermes": "停止してから、~/.hermesフォルダ全体のzipまたはtar.gzを作成してください。プロファイルのエクスポートでは会話が除外されます。Bragnanはサーバーからフォルダを取得することもできます（SSH）。",
+      "claude_code": "~/.claudeフォルダのzipまたはtar.gzを作成するか、Bragnanにサーバーから取得させてください（SSH）。",
+      "chatgpt": "ChatGPTの場合：設定、データコントロール、データのエクスポート。zipへのリンクがメールで届きます。複数のzipがある場合は、順番にインポートしてください。",
+      "claude": "Claudeの場合：設定、プライバシー、データのエクスポート。複数のzip（会話、プロジェクト、メモリー）がある場合は、順番にインポートしてください。送信したファイルは含まれません。",
+      "gemini": "takeout.google.comで：マイアクティビティ、Geminiアプリのみを選択し、形式はJSONを選択してください。Googleはどの会話に質問があったかを示しません。近い時間に尋ねられた質問はまとめられます。",
+      "grok": "Grokの場合：設定、データコントロール、データをダウンロード。zipをそのままインポートしてください。",
+      "deepseek": "DeepSeekの場合：設定、データ、データのエクスポート。zipをそのままインポートしてください。",
+      "mistral": "admin.mistral.aiで、アカウント：データをエクスポート。zipをそのままインポートしてください。",
+      "perplexity": "Perplexityの場合：設定、データをエクスポート。質問と回答が含まれますが、その情報源は含まれません。",
+      "openbot": "OpenBotの場合：履歴とファイルにチェックを入れて転送ファイルを作成してください。パスワードとキーは決して含まれません。",
+      "nanobot": "停止してから、~/.nanobotフォルダ全体のzipまたはtar.gzを作成するか、Bragnanにサーバーから取得させてください（SSH）。",
+      "zeroclaw": "停止してから、~/.zeroclawフォルダ全体のzipまたはtar.gzを作成するか、Bragnanにサーバーから取得させてください（SSH）。",
+      "nullclaw": "停止してから、~/.nullclawフォルダ全体のzipまたはtar.gzを作成するか、Bragnanにサーバーから取得させてください（SSH）。",
+      "picoclaw": "停止してから、~/.picoclawフォルダ全体のzipまたはtar.gzを作成するか、Bragnanにサーバーから取得させてください（SSH）。",
+      "nanoclaw": "停止してから、dataフォルダとgroupsフォルダをまとめてzipまたはtar.gzを作成するか、Bragnanにサーバーから取得させてください（SSH）。",
+      "open_webui": "最適なのは、webui.dbとアップロードを含むデータフォルダです。それがなければ、設定内の全チャットのエクスポートには会話のみが含まれます。",
+      "librechat": "一度に1つの会話をJSONとしてエクスポートします。複数をzipにまとめて一度にインポートできます。",
+      "lobehub": "設定で全データをエクスポート：JSONファイル。ファイルやナレッジベースは含まれません。",
+      "anythingllm": "anythingllm.dbを含むストレージフォルダをzipにしてください。チャットのエクスポートではほとんどが除外されます。",
+      "khoj": "設定でチャットをエクスポート：JSONファイル。",
+      "goose": "~/.local/share/gooseフォルダをzipにし、sessions/sessions.dbを含めてください。",
+      "jan": "データフォルダをzipに：設定で場所が確認できます。threadsフォルダが含まれています。",
+      "chatbox": "設定のデータバックアップ：会話を含むすべてをエクスポート。"
+    },
+    "choose": "ファイルを選択",
     "uploading": "アーカイブをアップロード中",
     "reading": "アーカイブを読み取り中…",
     "history": "インポート履歴",
@@ -7448,7 +7488,27 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "確認待ち",
@@ -7679,6 +7739,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "別のフォルダー"
       },
       "path": "フォルダー",
@@ -7907,6 +7971,42 @@
         "removing": "アシスタントはSignalでの応答を停止します。アカウントの鍵はディスクに残り、再インストールすると復元されます。"
       }
     },
+    "memory": {
+      "title": "各サービスのメモリ",
+      "intro": "各サービスがこのサーバーで使用できる最大メモリです。制限がないと、1つのサービスが他のサービスにメモリを残さない可能性があります。",
+      "needsManager": "マネージャーが実行されると、Bragnanはボタンでこれらの制限を変更できます。それまでは、サーバー上でBragnanがインストールされたフォルダーで、例えば3GBの場合:",
+      "silent": "マネージャーが応答しません。サーバー上でBragnanがインストールされたフォルダーで、次のコマンドを使用してコンテナが実行されていることを確認してください:",
+      "onPlatform": "お使いのプラットフォームが各サービスのメモリを設定します。そこで変更してください。",
+      "uses": "{most} 中 {used} を使用中です。",
+      "usesUnlimited": "{used} 使用中、制限なしです。",
+      "limit": "最大 {most}。",
+      "unlimited": "制限なし。",
+      "chosen": "ここで選択されています。",
+      "busy": "別のジョブが実行中です。終了するまでお待ちください。",
+      "change": "変更",
+      "changeOf": "{name} のメモリを変更",
+      "most": "最大メモリ",
+      "range": "{min}から{max}まで、これはこのサーバーの全メモリです。",
+      "auto": "自動: {value}",
+      "empty": "フィールドが空の場合、Bragnanが量を選択します。",
+      "belowUse": "現在 {used} 使用中です。これより少ないと、作業の途中で停止する可能性があります。",
+      "restarts": "進行中の処理が完了すると、このサービスのみが再起動します。そのメモリ量で動作しない場合、Bragnanは元のメモリ量に戻します。",
+      "api": {
+        "name": "Bragnan本体 (API)",
+        "about": "画面、電話、端末に応答します。多くの人が同時にBragnanを使用する場合、メモリが多いと役立ちます。"
+      },
+      "worker": {
+        "name": "バックグラウンド処理 (ワーカー)",
+        "about": "リクエストに応答し、ファイルを読み取り、記憶を意味で検索します。メモリを増やすと、大きなファイル、複数の同時リクエスト、検索の高精度モデルに役立ちます。"
+      },
+      "web": {
+        "name": "画面 (ウェブ)",
+        "about": "画面をブラウザに送信します。通常、これ以上は必要ありません。"
+      },
+      "part": {
+        "about": "このオプション部分には、Bragnanの残りの部分とは別に、独自の制限があります。"
+      }
+    },
     "backups": {
       "title": "バックアップ",
       "intro": "データベース、ファイル、およびバックアップが暗号化されている場合はボールトキー。",
@@ -7968,7 +8068,8 @@
       },
       "mainDomain": "{domain} をメインドメインにする",
       "restart": "Bragnanを再起動",
-      "reboot": "サーバーを再起動"
+      "reboot": "サーバーを再起動",
+      "memory": "メモリを変更: {part}"
     },
     "restart": {
       "title": "再起動",
@@ -10257,6 +10358,46 @@
         "count": "件数",
         "days": "日数以内",
         "gb": "合計GB数以下"
+      },
+      "sandbox_programs": {
+        "name": "プログラムとブラウザ",
+        "about": "アシスタントが作成するプログラム、MCPサーバー、およびそのブラウザがこのサーバーから使用できるリソース。空欄のままにした制限はサーバーのメモリとプロセッサに従います。",
+        "runs": "同時実行",
+        "runsHint": "プログラムとブラウザを合わせた数です。その他は順番を待ちます。",
+        "run_memory_mb": "プログラムのメモリ",
+        "run_memory_mbHint": "より多くのメモリを必要とするプログラムは停止されます。",
+        "run_cpus": "プログラムのプロセッサ",
+        "run_cpusHint": "1つのプログラムが動作する速さです。",
+        "run_pids": "プログラムのプロセス",
+        "run_pidsHint": "1つのプログラムが同時に実行できる処理の数です。",
+        "run_work_mb": "プログラムのディスク容量",
+        "run_work_mbHint": "プログラムが読み書きするファイル用です。終了時に空になります。",
+        "browser_memory_mb": "ブラウザのメモリ",
+        "browser_memory_mbHint": "重いページはより多くのメモリを必要とします。"
+      },
+      "sandbox_workshops": {
+        "name": "工房",
+        "about": "各ユーザーのアシスタントがソフトウェアをインストールする工房が、このサーバーから使用できるリソース。空欄のままにした制限はサーバーのメモリとプロセッサに従います。",
+        "workshops": "同時に開く",
+        "workshopsHint": "工房は使用されなくなると自動的に閉じます。その他は順番を待ちます。",
+        "workshop_memory_mb": "工房のメモリ",
+        "workshop_memory_mbHint": "開いている間のみ使用されます。",
+        "workshop_cpus": "工房のプロセッサ",
+        "workshop_cpusHint": "インストールと計算の速度です。",
+        "workshop_disk_mb": "ユーザーごとのディスク容量",
+        "workshop_disk_mbHint": "各ユーザーの工房が保持できる容量です。保存されたコピーはカウントされません。",
+        "workshop_keep_free_mb": "ディスクに常に空けておく容量",
+        "workshop_keep_free_mbHint": "これを下回ると、工房はそれ以上インストールしなくなります。これにより、Bragnanのディスク容量が不足することを防ぎます。"
+      },
+      "sandbox_builds": {
+        "name": "Rustアプリ",
+        "about": "Rustアプリのビルドがこのサーバーから使用できるリソース。空欄のままにした制限はサーバーのメモリとプロセッサに従います。",
+        "build_memory_mb": "ビルドのメモリ",
+        "build_memory_mbHint": "少なすぎると、大規模なアプリをビルドできません。",
+        "build_cpus": "ビルドのプロセッサ",
+        "build_cpusHint": "アプリのビルド速度です。",
+        "build_work_mb": "ビルドのディスク容量",
+        "build_work_mbHint": "ビルド終了時に空になります。"
       }
     },
     "amounts": {
@@ -10999,6 +11140,7 @@
       "manager_backup": "バックアップ",
       "manager_install": "サーバーのパーツをインストール中",
       "manager_main_domain": "メインドメインを変更中",
+      "manager_memory": "サービスのメモリを変更中",
       "manager_reboot": "サーバーを再起動中",
       "manager_restart": "Bragnanを再起動中",
       "manager_uninstall": "サーバーのパーツを削除中",

@@ -938,6 +938,17 @@
       "container": "gVisor olmadan",
       "unreachable": "Cavab vermir",
       "initial": "Buradakıları dəyişməyincə bunlar serverin ilkin parametrləridir.",
+      "limits": {
+        "title": "Limitlər",
+        "intro": "Bu serverdə {memory} yaddaş və {processors} var. Boş qoyulan sahə serveri izləyir və onunla birlikdə dəyişir. Dəyişiklik bundan sonra başlayanlara tətbiq olunur: açıq olan heç nə dayandırılmır.",
+        "processors": "{count, plural, one {# prosessor} other {# prosessor}}",
+        "auto": "Avtomatik: {value}",
+        "recommended": "Burada tövsiyə olunan: {value}. {min} ilə {max} arasında.",
+        "fixed": "Serverdə, qum qutusunun mühitində təyin olunub: orada dəyişdirilir.",
+        "tooMuch": "Hər şey eyni anda açıq olduqda, bu serverdə yaddaş çatışmazlığı ola bilər: proqramlar bitməmiş dayandırıla bilər.",
+        "save": "Limitləri yadda saxla",
+        "allAuto": "Avtomatikə qayıt"
+      },
       "internet": {
         "label": "Proqramlar üçün internetə giriş",
         "hint": "Proqramlar və MCP serverləri qum qutusunun icazə verdiyi saytlara çata bilər. Hər istifadə əvvəlcə şəxsdən soruşur, icazə verməyibsə.",
@@ -1369,8 +1380,8 @@
       "token_url": "Token verən ünvanı daxil edin.",
       "not_the_login_site": "Girişin öz saytından (və ya onun alt domenindən) istifadə edin.",
       "unsafe_archive": "Bu arxiv təhlükəsiz açıla bilmir (ondan kənar yollar və ya zədələnmiş).",
-      "not_an_archive": "Zip və ya tar.gz arxivi seçin.",
-      "not_from_an_agent": "Bu arxiv OpenClaw, Hermes Agent, Claude Code və ya ChatGPT ixracından deyil.",
+      "not_an_archive": "Bir zip, tar.gz və ya köməkçinizin ixrac etdiyi faylı seçin.",
+      "not_from_an_agent": "Bu faylda Bragnan'ın oxuya biləcəyi heç bir köməkçi tanınmadı. Məlumatlarını necə əldə edəcəyinizi yuxarıdakı siyahıda yoxlayın.",
       "invalid_card_number": "Bu etibarlı kart nömrəsi deyil.",
       "invalid_expiry": "Son istifadə tarixini AA/YY formatında yazın.",
       "invalid_cvc": "Təhlükəsizlik kodu 3 və ya 4 rəqəmdən ibarətdir.",
@@ -2666,6 +2677,7 @@
       "instance": {
         "strain": "Server əziyyət çəkir",
         "sandbox_off": "Kod sandbox-ı söndürülüb",
+        "sandbox_limits": "Kod qum qutusunun limitləri",
         "update": "Bragnan yeniləməsi",
         "slow_request": "Yavaş sorğu",
         "feature_request": "İstənilən xüsusiyyət",
@@ -7436,9 +7448,37 @@
   },
   "agentImports": {
     "title": "Başqa köməkçidən idxal",
-    "intro": "OpenClaw, Hermes Agent, Claude Code və ya ChatGPT-dən təlimatlarınızı, yaddaşınızı, bacarıqlarınızı, söhbətlərinizi və açarlarınızı gətirin. Heç nə idxal olunmazdan əvvəl hər şeyi görürsünüz.",
-    "sources": "Köməkçini dayandırın, sonra onun qovluğunun (~/.openclaw, ~/.hermes və ya ~/.claude) zip və ya tar.gz faylını və ya ChatGPT-nin sizə göndərdiyi məlumat ixracını yükləyin. İdxal etdiyiniz arxiv silənə qədər şifrələnmiş şəkildə saxlanılır: heç nə itirilə bilməz.",
-    "choose": "Arxiv seçin",
+    "intro": "Başqa bir köməkçidən təlimatlarınızı, yaddaşınızı, söhbətlərinizi, avtomatlaşdırmalarınızı, tapşırıqlarınızı, bacarıqlarınızı, fayllarınızı və açarlarınızı gətirin. Heç bir şey idxal edilməzdən əvvəl hər şeyi görürsünüz.",
+    "sources": "Qovluğunun zip və ya tar.gz faylını və ya ixrac etdiyi faylı olduğu kimi yükləyin: Bragnan hansı köməkçidən olduğunu özü görür. İdxal etdiyiniz arxiv, siz onu silənə qədər şifrələnmiş şəkildə saxlanılır: yolda heç nə itirilə bilməz.",
+    "from": "Hansı köməkçidən gəlirsiniz?",
+    "fromHint": "Məlumatlarının harada olduğunu görmək üçün. Bragnan onu özü tanıyır.",
+    "how": {
+      "openclaw": "Onu dayandırın, sonra bütün ~/.openclaw qovluğunun zip və ya tar.gz faylını yaradın. Onun öz ehtiyat nüsxə əmri köhnə söhbətləri buraxır. Bragnan qovluğu onun serverindən də götürə bilər (SSH).",
+      "hermes": "Onu dayandırın, sonra bütün ~/.hermes qovluğunun zip və ya tar.gz faylını yaradın. Profil ixrac etmək söhbətləri buraxır. Bragnan qovluğu onun serverindən də götürə bilər (SSH).",
+      "claude_code": "~/.claude qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "chatgpt": "ChatGPT-də: Parametrlər, Məlumat nəzarəti, Məlumatları ixrac et. E-poçt vasitəsilə zip-ə keçid gəlir. Bir neçə zip varsa, onları bir-bir idxal edin.",
+      "claude": "Claude-da: Parametrlər, Məxfilik, Məlumatları ixrac et. Bir neçə zip varsa (söhbətlər, layihələr, yaddaş), onları bir-bir idxal edin. Göndərdiyiniz fayllar onun içərisində deyil.",
+      "gemini": "takeout.google.com saytında: Fəaliyyətim, yalnız Gemini Tətbiqləri və format olaraq JSON seçin. Google bir sualın hansı söhbətdə olduğunu demir: yaxın vaxtlarda soruşulanlar birlikdə qoyulur.",
+      "grok": "Grok-da: Parametrlər, Məlumat nəzarəti, Məlumatlarınızı yükləyin. Zip faylını olduğu kimi idxal edin.",
+      "deepseek": "DeepSeek-də: Parametrlər, Məlumat, Məlumatları ixrac et. Zip faylını olduğu kimi idxal edin.",
+      "mistral": "admin.mistral.ai saytında, Hesab: məlumatlarınızı ixrac edin. Zip faylını olduğu kimi idxal edin.",
+      "perplexity": "Perplexity-də: Parametrlər, məlumatlarınızı ixrac edin. Sual və cavabları var, mənbələrini deyil.",
+      "openbot": "OpenBot-da: tarixçə və fayllar işarələnmiş şəkildə köçürmə faylı yaradın. Parollar və açarlar heç vaxt onun içərisində olmur.",
+      "nanobot": "Onu dayandırın, sonra bütün ~/.nanobot qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "zeroclaw": "Onu dayandırın, sonra bütün ~/.zeroclaw qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "nullclaw": "Onu dayandırın, sonra bütün ~/.nullclaw qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "picoclaw": "Onu dayandırın, sonra bütün ~/.picoclaw qovluğunun zip və ya tar.gz faylını yaradın və ya Bragnan'ın onu olduğu serverdən (SSH) götürməsinə icazə verin.",
+      "nanoclaw": "Onu dayandırın, sonra data və groups qovluqlarını birlikdə zip və ya tar.gz faylına çevirin və ya Bragnan'ın onları olduqları serverdən (SSH) götürməsinə icazə verin.",
+      "open_webui": "Ən yaxşısı məlumat qovluğudur, webui.db və yükləmələr ilə. Onsuz, parametrlərindəki bütün söhbətlərin ixracı yalnız söhbətləri ehtiva edir.",
+      "librechat": "Bir dəfəyə bir söhbəti JSON olaraq ixrac edir: bir neçəsini birlikdə idxal etmək üçün zip-ə qoyun.",
+      "lobehub": "Parametrlərində bütün məlumatlarınızı ixrac edin: bir JSON faylı. Fayllarınız və bilik bazalarınız onun içərisində deyil.",
+      "anythingllm": "Saxlama qovluğu, anythingllm.db ilə birlikdə, zip-də. Onun söhbət ixracı çox hissəsini buraxır.",
+      "khoj": "Parametrlərində söhbətlərinizi ixrac edin: bir JSON faylı.",
+      "goose": "~/.local/share/goose qovluğu zip-də, sessions/sessions.db ilə.",
+      "jan": "Məlumat qovluğu zip-də: parametrlər onun harada olduğunu deyir. Threads qovluğu onun içərisindədir.",
+      "chatbox": "Parametrlərində, Məlumat ehtiyat nüsxəsi: söhbətlər də daxil olmaqla hər şeyi ixrac edin."
+    },
+    "choose": "Bir fayl seçin",
     "uploading": "Arxiv yüklənir",
     "reading": "Arxiv oxunur…",
     "history": "İdxallarınız",
@@ -7448,7 +7488,27 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Sizi gözləyir",
@@ -7679,6 +7739,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Başqa qovluq"
       },
       "path": "Qovluq",
@@ -7907,6 +7971,42 @@
         "removing": "Köməkçi Signal-da cavab verməyi dayandırır. Hesabın açarları diskdə qalır və yenidən quraşdırsanız geri qayıdır."
       }
     },
+    "memory": {
+      "title": "Hər xidmətin yaddaşı",
+      "intro": "Hər xidmətin bu serverdən götürə biləcəyi ən çox yaddaş. Limit olmasa, biri digərlərinə heç nə saxlamaya bilər.",
+      "needsManager": "Bragnan meneceri işləyəndən sonra bu limitləri bir düymə ilə dəyişə bilər. O vaxta qədər, serverdə, Bragnanın quraşdırıldığı qovluqda, məsələn 3 GB üçün:",
+      "silent": "Menecer cavab vermir. Onun konteynerinin işlədiyini bu əmr ilə yoxlayın, serverdə, Bragnanın quraşdırıldığı qovluqda:",
+      "onPlatform": "Platformanız hər xidmətin yaddaşını təyin edir: onu orada dəyişdirin.",
+      "uses": "{most} yaddaşın {used} hissəsini istifadə edir.",
+      "usesUnlimited": "{used} istifadə edir, limit olmadan.",
+      "limit": "Ən çox {most}.",
+      "unlimited": "Limitsiz.",
+      "chosen": "Burada seçilmiş.",
+      "busy": "Başqa bir iş işləyir. Tamamlanmasını gözləyin.",
+      "change": "Dəyişdir",
+      "changeOf": "Yaddaşı dəyişdir: {name}",
+      "most": "Maksimum yaddaş",
+      "range": "{min}-dən {max}-ə qədər, bu serverin bütün yaddaşıdır.",
+      "auto": "Avtomatik: {value}",
+      "empty": "Sahə boş olduqda, Bragnan miqdarı seçir.",
+      "belowUse": "İndi {used} istifadə edir: daha az olsa, işinin ortasında dayana bilər.",
+      "restarts": "Yalnız bu xidmət yenidən başlayır, davam edən iş bitdikdən sonra. Əgər o qədər yaddaşla işləmirsə, Bragnan ona əvvəlki yaddaşını qaytarır.",
+      "api": {
+        "name": "Bragnan özü (API)",
+        "about": "Ekranlara, telefona və terminala cavab verir. Çox yaddaş eyni zamanda çox insan Bragnan istifadə etdikdə kömək edir."
+      },
+      "worker": {
+        "name": "Arxa planda iş (worker)",
+        "about": "Sorğulara cavab verir, faylları oxuyur və xatirələrdə mənasına görə axtarır. Daha çox yaddaş böyük fayllar, eyni anda bir neçə sorğu və axtarışın dəqiq modeli ilə kömək edir."
+      },
+      "web": {
+        "name": "Ekranlar (web)",
+        "about": "Ekranları brauzerlərə göndərir. Nadir hallarda daha çox ehtiyac duyur."
+      },
+      "part": {
+        "about": "Bu isteğe bağlı hissənin öz limiti var, Bragnanın qalanından ayrı."
+      }
+    },
     "backups": {
       "title": "Ehtiyat nüsxələr",
       "intro": "Verilənlər bazası, fayllar və ehtiyat nüsxələr şifrələndikdə, anbar açarı.",
@@ -7968,7 +8068,8 @@
       },
       "mainDomain": "{domain} əsas domen et",
       "restart": "Bragnanı yenidən başladın",
-      "reboot": "Serveri yenidən başladın"
+      "reboot": "Serveri yenidən başladın",
+      "memory": "Yaddaşı dəyişdir: {part}"
     },
     "restart": {
       "title": "Yenidən başlatma",
@@ -10257,6 +10358,46 @@
         "count": "Neçə ədəd",
         "days": "Gün olaraq, köhnə deyil",
         "gb": "GB olaraq, hamısı birlikdə, çox deyil"
+      },
+      "sandbox_programs": {
+        "name": "Proqramlar və brauzer",
+        "about": "Köməkçinin yazdığı proqramların, MCP serverlərinin və brauzerinin bu serverdən istifadə edə biləcəyi miqdar. Boş qoyulan limit serverin yaddaşını və prosessorlarını izləyir.",
+        "runs": "Eyni anda",
+        "runsHint": "Proqramlar və brauzerlər birlikdə. Digərləri növbələrini gözləyir.",
+        "run_memory_mb": "Bir proqramın yaddaşı",
+        "run_memory_mbHint": "Daha çox yaddaş tələb edən proqram dayandırılır.",
+        "run_cpus": "Bir proqramın prosessorları",
+        "run_cpusHint": "Bir proqramın nə qədər sürətli işləyə biləcəyi.",
+        "run_pids": "Bir proqramın prosesləri",
+        "run_pidsHint": "Bir proqramın eyni anda neçə işi yerinə yetirə biləcəyi.",
+        "run_work_mb": "Bir proqramın disk sahəsi",
+        "run_work_mbHint": "Oxuduğu və yazdığı fayllar üçün. Bitdikdə təmizlənir.",
+        "browser_memory_mb": "Bir brauzerin yaddaşı",
+        "browser_memory_mbHint": "Ağır səhifələr daha çox tələb edir."
+      },
+      "sandbox_workshops": {
+        "name": "Emalatxanalar",
+        "about": "Hər kəsin köməkçisinin proqram təminatı quraşdırdığı emalatxanaların bu serverdən istifadə edə biləcəyi miqdar. Boş qoyulan limit serverin yaddaşını və prosessorlarını izləyir.",
+        "workshops": "Eyni anda açıq",
+        "workshopsHint": "Bir emalatxana istifadə edilmədikdə öz-özünə bağlanır. Digərləri növbələrini gözləyir.",
+        "workshop_memory_mb": "Bir emalatxananın yaddaşı",
+        "workshop_memory_mbHint": "Yalnız açıq olduğu müddətdə istifadə olunur.",
+        "workshop_cpus": "Bir emalatxananın prosessorları",
+        "workshop_cpusHint": "Nə qədər sürətli quraşdırdığı və hesabladığı.",
+        "workshop_disk_mb": "Adambaşına disk sahəsi",
+        "workshop_disk_mbHint": "Hər kəsin emalatxanasının saxlaya biləcəyi miqdar, saxlanmış surətləri sayılmır.",
+        "workshop_keep_free_mb": "Diskdə həmişə boş qalan",
+        "workshop_keep_free_mbHint": "Bundan aşağı düşdükdə emalatxanalar daha heç nə quraşdırmır ki, Bragnan üçün yer heç vaxt tükənməsin."
+      },
+      "sandbox_builds": {
+        "name": "Rust tətbiqləri",
+        "about": "Rust-da tətbiq qurmağın bu serverdən istifadə edə biləcəyi miqdar. Boş qoyulan limit serverin yaddaşını və prosessorlarını izləyir.",
+        "build_memory_mb": "Bir qurmanın yaddaşı",
+        "build_memory_mbHint": "Çox az olduqda, böyük tətbiqlər qurula bilməz.",
+        "build_cpus": "Bir qurmanın prosessorları",
+        "build_cpusHint": "Tətbiqin nə qədər sürətli qurulduğu.",
+        "build_work_mb": "Bir qurmanın disk sahəsi",
+        "build_work_mbHint": "Qurma bitdikdə təmizlənir."
       }
     },
     "amounts": {
@@ -10999,6 +11140,7 @@
       "manager_backup": "Ehtiyat nüsxə",
       "manager_install": "Server hissəsinin quraşdırılması",
       "manager_main_domain": "Əsas domenin dəyişdirilməsi",
+      "manager_memory": "Xidmətin yaddaşının dəyişdirilməsi",
       "manager_reboot": "Serverin yenidən başladılması",
       "manager_restart": "Bragnan-ın yenidən başladılması",
       "manager_uninstall": "Server hissəsinin silinməsi",

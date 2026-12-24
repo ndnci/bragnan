@@ -27,6 +27,7 @@ pub struct SandboxClient {
     browser: bool,
     builds: bool,
     workshop: bool,
+    limits: crate::limits::Values,
 }
 
 impl std::fmt::Debug for SandboxClient {
@@ -81,6 +82,14 @@ pub struct Health {
     pub capacity: Option<crate::fit::Capacity>,
 }
 
+/// What a controller of an earlier version does not know is nothing, not a failure.
+fn known<T>(answer: Result<T, Error>) -> Result<Option<T>, Error> {
+    match answer {
+        Err(e) if e.kind == ErrorKind::NotFound => Ok(None),
+        other => other.map(Some),
+    }
+}
+
 /// How trying the engine again went.
 #[derive(Debug, Clone, serde::Deserialize)]
 pub struct Rechecked {
@@ -127,7 +136,8 @@ impl SandboxClient {
                 c.with_internet(sb.internet)
                     .with_browser(sb.browser)
                     .with_builds(sb.app_builds)
-                    .with_workshop(sb.workshop),
+                    .with_workshop(sb.workshop)
+                    .with_limits(sb.limits.clone()),
             ),
             Err(e) => {
                 tracing::error!(error = %e.message, "code sandbox unavailable");
@@ -146,6 +156,7 @@ impl SandboxClient {
             browser: false,
             builds: false,
             workshop: false,
+            limits: crate::limits::Values::new(),
         })
     }
 
@@ -377,6 +388,37 @@ impl SandboxClient {
         .await
     }
 
+    /// The limits set for this instance, brought by [`SandboxClient::bring_limits`].
+    #[must_use]
+    pub fn with_limits(mut self, limits: crate::limits::Values) -> Self {
+        self.limits = limits;
+        self
+    }
+
+    /// The limits of the controller, and what it recommends (ADR-0133). `None`: one of an earlier version,
+    /// whose limits are in its environment only.
+    pub async fn limits(&self) -> Result<Option<crate::limits::Report>, Error> {
+        let sent = self.send(
+            reqwest::Method::GET,
+            "v1/limits",
+            None::<&Value>,
+            Duration::from_secs(5),
+        );
+        known(sent.await)
+    }
+
+    /// Brings the limits set for this instance; those left out follow the server. Doing it again changes
+    /// nothing. `None`: as for [`SandboxClient::limits`].
+    pub async fn bring_limits(&self) -> Result<Option<crate::limits::Report>, Error> {
+        let sent = self.send(
+            reqwest::Method::PUT,
+            "v1/limits",
+            Some(&self.limits),
+            Duration::from_secs(5),
+        );
+        known(sent.await)
+    }
+
     /// The kits on this server (ADR-0100), and the installation in progress.
     pub async fn kits(&self) -> Result<crate::kits::KitsState, Error> {
         self.send(reqwest::Method::GET, "v1/kits", None::<&Value>, KEEP_WAIT)
@@ -461,7 +503,12 @@ async fn answer<T: serde::de::DeserializeOwned>(res: reqwest::Response) -> Resul
     if status == 204 {
         return serde_json::from_value(Value::Null).map_err(|_| SandboxClient::unavailable());
     }
-    let body: Value = res.json().await.map_err(|_| SandboxClient::unavailable())?;
+    let body: Value = match res.json().await {
+        Ok(body) => body,
+        // A path this controller does not have answers nothing.
+        Err(_) if status == 404 => Value::Null,
+        Err(_) => return Err(SandboxClient::unavailable()),
+    };
     let message = || {
         body["error"]
             .as_str()

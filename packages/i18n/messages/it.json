@@ -938,6 +938,17 @@
       "container": "Senza gVisor",
       "unreachable": "Non risponde",
       "initial": "Queste sono le impostazioni iniziali del server finché non ne cambi una qui.",
+      "limits": {
+        "title": "Limiti",
+        "intro": "Questo server ha {memory} di memoria e {processors}. Un campo lasciato vuoto segue il server e cambia con esso. Una modifica si applica a ciò che inizia dopo: nulla di ciò che è aperto viene fermato.",
+        "processors": "{count, plural, one {# processore} other {# processori}}",
+        "auto": "Automatico: {value}",
+        "recommended": "Consigliato qui: {value}. Da {min} a {max}.",
+        "fixed": "Impostato sul server, nell'ambiente della sandbox: viene modificato lì.",
+        "tooMuch": "Con tutto aperto contemporaneamente, questo server potrebbe esaurire la memoria: i programmi verrebbero fermati prima della loro conclusione.",
+        "save": "Salva i limiti",
+        "allAuto": "Torna ad automatico"
+      },
       "internet": {
         "label": "Accesso a internet per i programmi",
         "hint": "I programmi e i server MCP possono raggiungere i siti che la sandbox consente. Ogni uso chiede prima alla persona, a meno che non l'abbia consentito.",
@@ -1369,8 +1380,8 @@
       "token_url": "Inserisci l'indirizzo che fornisce i token.",
       "not_the_login_site": "Usa il sito della credenziale (o un suo sottodominio).",
       "unsafe_archive": "Questo archivio non può essere aperto in sicurezza (percorsi esterni o danneggiato).",
-      "not_an_archive": "Scegli un archivio zip o tar.gz.",
-      "not_from_an_agent": "Questo archivio non viene da OpenClaw, Hermes Agent, Claude Code né da un'esportazione di ChatGPT.",
+      "not_an_archive": "Scegli un file zip, tar.gz o il file esportato dal tuo assistente.",
+      "not_from_an_agent": "Nessun assistente leggibile da Bragnan è stato riconosciuto in questo file. Controlla nell'elenco sopra come ottenere i suoi dati.",
       "invalid_card_number": "Non è un numero di carta valido.",
       "invalid_expiry": "Scrivi la scadenza come MM/AA.",
       "invalid_cvc": "Il codice di sicurezza ha 3 o 4 cifre.",
@@ -2666,6 +2677,7 @@
       "instance": {
         "strain": "Il server è sotto stress",
         "sandbox_off": "Il sandbox del codice è disattivato",
+        "sandbox_limits": "Limiti della sandbox del codice",
         "update": "Aggiornamento di Bragnan",
         "slow_request": "Richiesta lenta",
         "feature_request": "Funzionalità richiesta",
@@ -7436,9 +7448,37 @@
   },
   "agentImports": {
     "title": "Importa da un altro assistente",
-    "intro": "Porta con te istruzioni, memoria, competenze, conversazioni e chiavi da OpenClaw, Hermes Agent, Claude Code o ChatGPT. Vedi tutto prima che venga importato qualcosa.",
-    "sources": "Ferma l'assistente, poi carica un file zip o tar.gz della sua cartella (~/.openclaw, ~/.hermes o ~/.claude), o l'esportazione dei dati che ChatGPT ti invia. L'archivio importato viene conservato crittografato finché non lo elimini: nulla può andare perso durante il processo.",
-    "choose": "Scegli un archivio",
+    "intro": "Importa le tue istruzioni, memoria, conversazioni, automazioni, attività, competenze, file e chiavi da un altro assistente. Vedi tutto prima che venga importato qualsiasi elemento.",
+    "sources": "Carica un file zip o tar.gz della sua cartella, o il file che esporta, così com'è: Bragnan riconosce automaticamente da quale assistente proviene. L'archivio importato viene conservato crittografato fino alla sua eliminazione: nulla può andare perso durante il processo.",
+    "from": "Da quale assistente provieni?",
+    "fromHint": "Per vedere dove si trovano i suoi dati. Bragnan lo riconosce automaticamente.",
+    "how": {
+      "openclaw": "Arrestalo, quindi crea un file zip o tar.gz dell'intera cartella ~/.openclaw. Il suo comando di backup esclude le conversazioni più vecchie. Bragnan può anche recuperare la cartella dal suo server (SSH).",
+      "hermes": "Arrestalo, quindi crea un file zip o tar.gz dell'intera cartella ~/.hermes. L'esportazione di un profilo esclude le conversazioni. Bragnan può anche recuperare la cartella dal suo server (SSH).",
+      "claude_code": "Crea un file zip o tar.gz della cartella ~/.claude, o lascia che Bragnan la recuperi dal suo server (SSH).",
+      "chatgpt": "In ChatGPT: Impostazioni, Controllo dati, Esporta dati. Un link a un file zip arriva via email. Se ci sono più file zip, importali uno dopo l'altro.",
+      "claude": "In Claude: Impostazioni, Privacy, Esporta dati. Se ci sono più file zip (conversazioni, progetti, memoria), importali uno dopo l'altro. I file che hai inviato non sono inclusi.",
+      "gemini": "Su takeout.google.com: scegli La mia attività, solo App Gemini, e JSON come formato. Google non indica in quale conversazione si trovava una domanda: quelle poste in momenti vicini vengono raggruppate.",
+      "grok": "In Grok: Impostazioni, Controllo dati, Scarica i tuoi dati. Importa il file zip così com'è.",
+      "deepseek": "In DeepSeek: Impostazioni, Dati, Esporta dati. Importa il file zip così com'è.",
+      "mistral": "Su admin.mistral.ai, Account: esporta i tuoi dati. Importa il file zip così com'è.",
+      "perplexity": "In Perplexity: Impostazioni, esporta i tuoi dati. Contiene le domande e le risposte, non le loro fonti.",
+      "openbot": "In OpenBot: crea un file di trasferimento, con la cronologia e i file selezionati. Password e chiavi non sono mai incluse.",
+      "nanobot": "Arrestalo, quindi crea un file zip o tar.gz dell'intera cartella ~/.nanobot, o lascia che Bragnan la recuperi dal suo server (SSH).",
+      "zeroclaw": "Arrestalo, quindi crea un file zip o tar.gz dell'intera cartella ~/.zeroclaw, o lascia che Bragnan la recuperi dal suo server (SSH).",
+      "nullclaw": "Arrestalo, quindi crea un file zip o tar.gz dell'intera cartella ~/.nullclaw, o lascia che Bragnan la recuperi dal suo server (SSH).",
+      "picoclaw": "Arrestalo, quindi crea un file zip o tar.gz dell'intera cartella ~/.picoclaw, o lascia che Bragnan la recuperi dal suo server (SSH).",
+      "nanoclaw": "Arrestalo, quindi crea un file zip o tar.gz delle sue cartelle data e groups insieme, o lascia che Bragnan le recuperi dal suo server (SSH).",
+      "open_webui": "La cosa migliore è la sua cartella dei dati, con webui.db e i file caricati. Senza di essa, l'esportazione di tutte le chat nelle sue impostazioni contiene solo le conversazioni.",
+      "librechat": "Esporta una conversazione alla volta, in formato JSON: mettine diverse in un file zip per importarle insieme.",
+      "lobehub": "Nelle sue impostazioni, esporta tutti i tuoi dati: un file JSON. I tuoi file e le basi di conoscenza non sono inclusi.",
+      "anythingllm": "La sua cartella di archiviazione, con anythingllm.db, in un file zip. La sua esportazione chat omette la maggior parte dei dati.",
+      "khoj": "Nelle sue impostazioni, esporta le tue chat: un file JSON.",
+      "goose": "La cartella ~/.local/share/goose in un file zip, con sessions/sessions.db.",
+      "jan": "La sua cartella dei dati in un file zip: le impostazioni indicano dove si trova. La cartella threads è inclusa.",
+      "chatbox": "Nelle sue impostazioni, Backup dati: esporta tutto, conversazioni incluse."
+    },
+    "choose": "Scegli un file",
     "uploading": "Caricamento dell'archivio",
     "reading": "Lettura dell'archivio…",
     "history": "Le tue importazioni",
@@ -7448,7 +7488,27 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "In attesa di te",
@@ -7679,6 +7739,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Un'altra cartella"
       },
       "path": "Cartella",
@@ -7907,6 +7971,42 @@
         "removing": "L'assistente smette di rispondere su Signal. Le chiavi dell'account rimangono sul disco e tornano se lo reinstalli."
       }
     },
+    "memory": {
+      "title": "Memoria di ogni servizio",
+      "intro": "Il massimo che ogni servizio può occupare di questo server. Senza un limite, uno di essi potrebbe non lasciare nulla agli altri.",
+      "needsManager": "Bragnan può modificare questi limiti con un pulsante, una volta avviato il suo manager. Fino ad allora, sul server, nella cartella in cui è stato installato Bragnan, ad esempio per 3 GB:",
+      "silent": "Il manager non risponde. Verifica che il suo container sia in esecuzione con questo comando, sul server, nella cartella in cui è stato installato Bragnan:",
+      "onPlatform": "La tua piattaforma imposta la memoria di ogni servizio: modificala lì.",
+      "uses": "Usa {used} di {most}.",
+      "usesUnlimited": "Usa {used}, senza limite.",
+      "limit": "Al massimo {most}.",
+      "unlimited": "Senza limite.",
+      "chosen": "Scelto qui.",
+      "busy": "Un altro lavoro è in esecuzione. Attendi che sia terminato.",
+      "change": "Modifica",
+      "changeOf": "Modifica la memoria di: {name}",
+      "most": "Memoria massima",
+      "range": "Da {min} a {max}, che è tutta la memoria di questo server.",
+      "auto": "Automatico: {value}",
+      "empty": "Quando il campo è vuoto, Bragnan sceglie la quantità.",
+      "belowUse": "Al momento utilizza {used}: con meno, potrebbe fermarsi a metà del suo lavoro.",
+      "restarts": "Solo questo servizio si riavvia, una volta che ciò che è in corso è terminato. Se non funziona con così tanta memoria, Bragnan gli restituisce quella che aveva.",
+      "api": {
+        "name": "Bragnan stesso (API)",
+        "about": "Risponde agli schermi, al telefono e al terminale. Più memoria aiuta quando molte persone usano Bragnan contemporaneamente."
+      },
+      "worker": {
+        "name": "Lavoro in background (worker)",
+        "about": "Risponde alle richieste, legge i file e cerca nei ricordi in base al significato. Più memoria aiuta con file di grandi dimensioni, più richieste contemporanee e il modello preciso della ricerca."
+      },
+      "web": {
+        "name": "Schermi (web)",
+        "about": "Invia gli schermi ai browser. Raramente necessita di più."
+      },
+      "part": {
+        "about": "Questa parte opzionale ha un limite proprio, separato dal resto di Bragnan."
+      }
+    },
     "backups": {
       "title": "Backup",
       "intro": "Il database, i file e, quando i backup sono cifrati, la chiave della cassaforte.",
@@ -7968,7 +8068,8 @@
       },
       "mainDomain": "Rendi {domain} il dominio principale",
       "restart": "Riavvia Bragnan",
-      "reboot": "Riavvia il server"
+      "reboot": "Riavvia il server",
+      "memory": "Modifica la memoria: {part}"
     },
     "restart": {
       "title": "Riavvio",
@@ -10257,6 +10358,46 @@
         "count": "Quanti",
         "days": "Non più vecchi di, in giorni",
         "gb": "Non più di, in GB, tutti insieme"
+      },
+      "sandbox_programs": {
+        "name": "Programmi e browser",
+        "about": "Cosa i programmi scritti dall'assistente, i server MCP e il suo browser possono prendere da questo server. Un limite lasciato vuoto segue la memoria e i processori del server.",
+        "runs": "Contemporaneamente",
+        "runsHint": "Programmi e browser insieme. Gli altri aspettano il loro turno.",
+        "run_memory_mb": "Memoria di un programma",
+        "run_memory_mbHint": "Un programma che ne richiede di più viene fermato.",
+        "run_cpus": "Processori di un programma",
+        "run_cpusHint": "Quanto velocemente un programma può lavorare.",
+        "run_pids": "Processi di un programma",
+        "run_pidsHint": "Quante cose un programma può fare contemporaneamente.",
+        "run_work_mb": "Spazio su disco di un programma",
+        "run_work_mbHint": "Per i file che legge e scrive. Viene svuotato quando termina.",
+        "browser_memory_mb": "Memoria di un browser",
+        "browser_memory_mbHint": "Le pagine pesanti ne richiedono di più."
+      },
+      "sandbox_workshops": {
+        "name": "Officine",
+        "about": "Cosa le officine, dove l'assistente di ogni persona installa software, possono prendere da questo server. Un limite lasciato vuoto segue la memoria e i processori del server.",
+        "workshops": "Aperte contemporaneamente",
+        "workshopsHint": "Un'officina si chiude da sola quando non viene più utilizzata. Le altre aspettano il loro turno.",
+        "workshop_memory_mb": "Memoria di un'officina",
+        "workshop_memory_mbHint": "Occupata solo mentre è aperta.",
+        "workshop_cpus": "Processori di un'officina",
+        "workshop_cpusHint": "Quanto velocemente installa e calcola.",
+        "workshop_disk_mb": "Spazio su disco per persona",
+        "workshop_disk_mbHint": "Cosa può contenere l'officina di ogni persona, senza contare le copie salvate.",
+        "workshop_keep_free_mb": "Spazio sempre libero sul disco",
+        "workshop_keep_free_mbHint": "Sotto questo, le officine non installano più nulla, in modo che Bragnan non rimanga mai senza spazio."
+      },
+      "sandbox_builds": {
+        "name": "App in Rust",
+        "about": "Cosa la creazione di un'app in Rust può prendere da questo server. Un limite lasciato vuoto segue la memoria e i processori del server.",
+        "build_memory_mb": "Memoria di una build",
+        "build_memory_mbHint": "Con troppo poca, le app grandi non possono essere create.",
+        "build_cpus": "Processori di una build",
+        "build_cpusHint": "Quanto velocemente viene creata un'app.",
+        "build_work_mb": "Spazio su disco di una build",
+        "build_work_mbHint": "Viene svuotato quando la build termina."
       }
     },
     "amounts": {
@@ -10999,6 +11140,7 @@
       "manager_backup": "Backup",
       "manager_install": "Installazione di una parte del server",
       "manager_main_domain": "Modifica del dominio principale",
+      "manager_memory": "Modifica della memoria di un servizio",
       "manager_reboot": "Riavvio del server",
       "manager_restart": "Riavvio di Bragnan",
       "manager_uninstall": "Rimozione di una parte del server",

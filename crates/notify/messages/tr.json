@@ -30,6 +30,8 @@
   "strain_memory": "Neredeyse hiç bellek kalmadı. Bragnan kendi arka plan işlerini durdurdu: bellek arama, öğrenme ve eğitim, sunucu düzelene kadar bekliyor. İnsanların istediği şeyler hala çalışıyor. Sağlık durumu daha fazlasını gösteriyor.",
   "strain_worker": "Bragnan'ın işi yapan kısmı bellek sınırına yaklaştı. Arka plan işlerini durdurdu: bellek arama, öğrenme ve eğitim bekliyor. İnsanların istediği şeyler hala çalışıyor. Sağlık durumu daha fazlasını gösteriyor.",
   "sandbox_off_title": "Kod kum havuzu kendini kapattı",
+  "sandbox_limits_title": "Bu sunucu, kum havuzunun sınırlarının ayarlandığı sunucu değil",
+  "sandbox_limits_body": "Belleği veya işlemcileri değişti, bu nedenle Bragnan kod kum havuzu için başka sınırlar öneriyor. Elle ayarlananlar olduğu gibi kalır: bunları Yönetim bölümünde karşılaştırın.",
   "sandbox_off_body": "Artık hiçbir program başlatmıyor, bu yüzden Bragnan sunucuyu korumak için denemeyi bıraktı. Konteyner motoru şunu söylüyor: {reason}. Sağlık durumu ne yapılması gerektiğini söylüyor.",
   "domain_failing_title": "{domain} artık Bragnan'a ulaşamıyor",
   "domain_failing_body": "DNS kayıtları değişti: artık bu sunucuyu göstermiyor. Bunları Yönetim, Alan Adları bölümünde kontrol edin.",
