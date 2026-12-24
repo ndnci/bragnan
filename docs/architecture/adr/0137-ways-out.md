@@ -17,7 +17,7 @@ network, the model provider), says nothing when it fails, and is out of reach of
   infected devices of people who do not know it.
 - **Of the instance or of one member.** The instance's serves everyone. A member's own serves their requests only, comes first, and
   is seen by nobody else, administrators included. Row-level security holds it; the secret is sealed.
-- **It says what goes through it** (pages, browser, search, connected APIs, programs) **and when**: always, for listed sites, or once
+- **It says what goes through it** (pages, browser, connected APIs, programs) **and when**: always, for listed sites, or once
   more after a site refused the server's address. The last one is the default: it slows nothing down.
 - **The egress guard decides first.** The name of a site is resolved and checked by the core, and the way out is given an address, never a
   name: at the other end of a tunnel to a home, a name could be a printer. Private destinations never go through it, and the

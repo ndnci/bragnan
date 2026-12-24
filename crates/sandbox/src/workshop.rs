@@ -83,6 +83,9 @@ pub struct OpenRequest {
     /// With [`Reach::Sites`], the sites the instance allows, as for a run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow: Option<Vec<String>>,
+    /// With [`Reach::Sites`], the way out everything goes by (ADR-0137). Nothing goes directly in its place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out: Option<bragnan_net::way_out::Written>,
     /// The folders of the instance's kits to see, read-only (ADR-0100).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub kits: Vec<String>,
@@ -279,7 +282,7 @@ impl Workshops {
         let net = match req.reach {
             Reach::Nothing => None,
             Reach::Registries => {
-                Some(runner::open_network(docker, &w.registries, w.registries.rules.clone(), &name).await?)
+                Some(runner::open_network(docker, &w.registries, w.registries.rules.clone(), None, &name).await?)
             }
             Reach::Sites => {
                 let egress = settings
@@ -287,7 +290,7 @@ impl Workshops {
                     .as_ref()
                     .ok_or_else(|| RunError::Invalid("This sandbox has no network access.".into()))?;
                 let rules = egress.rules_for(req.allow.as_deref())?;
-                Some(runner::open_network(docker, egress, rules, &name).await?)
+                Some(runner::open_network(docker, egress, rules, req.out.clone(), &name).await?)
             }
         };
         let spec = settings.workshop_spec(w, net.as_ref(), id, &req.kits);

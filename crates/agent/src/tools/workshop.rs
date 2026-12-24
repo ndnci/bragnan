@@ -380,6 +380,7 @@ impl Tool for Run {
                 OpenRequest {
                     reach: Reach::Sites,
                     allow: crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?,
+                    out: None,
                     kits: Vec::new(),
                 }
             } else {

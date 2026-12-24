@@ -290,6 +290,62 @@ impl Sites {
     }
 }
 
+/// A way out as it is given to the service whose proxy uses it (the code sandbox), on the internal network.
+#[derive(Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct Written {
+    socks5: bool,
+    host: String,
+    port: u16,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    login: Option<(String, String)>,
+    /// One of the instance's own tunnels, on its internal network.
+    #[serde(default)]
+    internal: bool,
+    /// Only these sites; every one without it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    sites: Option<Vec<String>>,
+}
+
+impl fmt::Debug for Written {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Written")
+            .field("host", &self.host)
+            .field("port", &self.port)
+            .finish_non_exhaustive()
+    }
+}
+
+impl From<&Out> for Written {
+    fn from(o: &Out) -> Self {
+        Self {
+            socks5: o.way.kind == Kind::Socks5,
+            host: o.way.host.clone(),
+            port: o.way.port,
+            login: o.way.login.clone(),
+            internal: o.way.policy == Policy::AllowPrivate,
+            sites: match &o.sites {
+                Sites::All => None,
+                Sites::These(names) => Some(names.clone()),
+            },
+        }
+    }
+}
+
+impl TryFrom<Written> for Out {
+    type Error = NetError;
+
+    fn try_from(w: Written) -> Result<Self, NetError> {
+        let kind = if w.socks5 { Kind::Socks5 } else { Kind::Http };
+        let policy = if w.internal {
+            Policy::AllowPrivate
+        } else {
+            Policy::PublicOnly
+        };
+        let way = WayOut::new(kind, &w.host, w.port, w.login, policy)?;
+        Ok(Self::new(way, w.sites.map_or(Sites::All, Sites::These)))
+    }
+}
+
 #[derive(Debug, Default)]
 struct Last(Mutex<Option<(Failure, Instant)>>);
 

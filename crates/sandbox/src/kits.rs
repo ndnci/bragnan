@@ -249,7 +249,7 @@ impl Kits {
             }
             volume(docker).await?;
             let name = format!("bragnan-sbx-kit-{}", uuid::Uuid::new_v4().simple());
-            let net = runner::open_network(docker, &w.registries, w.registries.rules.clone(), &name).await?;
+            let net = runner::open_network(docker, &w.registries, w.registries.rules.clone(), None, &name).await?;
             let spec = settings.kit_spec(w, &net, &recipe);
             match workshop::start(docker, &name, &spec).await {
                 Ok(started) => Ok((started, net)),

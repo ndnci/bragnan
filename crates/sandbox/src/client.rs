@@ -41,6 +41,9 @@ impl std::fmt::Debug for SandboxClient {
 #[derive(Debug, Clone, serde::Deserialize)]
 pub struct Health {
     pub engine: bool,
+    /// Whether this controller knows ways out: an older one would go directly, without a word.
+    #[serde(default)]
+    pub ways_out: bool,
     /// Whether the last container started; nothing before the first one.
     #[serde(default)]
     pub starts: Option<bool>,

@@ -73,7 +73,6 @@ words! {
         Pages = "pages",
         /// The assistant's browser.
         Browser = "browser",
-        Search = "search",
         /// APIs the person connected.
         Apis = "apis",
         /// Programs of the code sandbox that are allowed some network.

@@ -213,6 +213,7 @@ async fn the_owner_watches_and_takes_over_the_runs_browser() {
             env: Default::default(),
             network: true,
             allow: None,
+            out: None,
             browser: true,
         })
         .await

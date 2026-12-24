@@ -107,7 +107,7 @@ async fn each_serves_who_it_is_for() {
     // A member does not decide for the instance.
     let for_all = |label: &str| New {
         instance: true,
-        uses: vec![Use::Pages, Use::Search],
+        uses: vec![Use::Pages, Use::Apis],
         ..proxy(label)
     };
     assert!(w.add(member, for_all("no")).await.is_err());
@@ -120,7 +120,7 @@ async fn each_serves_who_it_is_for() {
     // The member's own first; the instance's for what theirs is not for.
     assert_eq!(w.taken(member, Use::Pages).await, Some(("mine".into(), false)));
     assert_eq!(
-        w.taken(member, Use::Search).await,
+        w.taken(member, Use::Apis).await,
         Some(("for all".into(), false))
     );
     assert_eq!(w.taken(owner, Use::Pages).await, Some(("for all".into(), false)));

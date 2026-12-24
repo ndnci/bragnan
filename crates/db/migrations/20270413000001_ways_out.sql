@@ -15,9 +15,9 @@ CREATE TABLE ways_out (
     key_version  integer,
     wrapped_dek  bytea,
     ciphertext   bytea,
-    -- What goes through it: pages, browser, search, apis, code.
+    -- What goes through it: pages, browser, apis, code.
     uses         text[] NOT NULL DEFAULT '{pages,browser}'
-                 CHECK (uses <@ ARRAY['pages', 'browser', 'search', 'apis', 'code']),
+                 CHECK (uses <@ ARRAY['pages', 'browser', 'apis', 'code']),
     -- always; sites: only those listed; refused: once more by it when a site refuses the server's address.
     rule         text NOT NULL DEFAULT 'refused' CHECK (rule IN ('always', 'sites', 'refused')),
     sites        text[] NOT NULL DEFAULT '{}' CHECK (cardinality(sites) <= 100),

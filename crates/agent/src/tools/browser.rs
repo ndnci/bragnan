@@ -142,6 +142,7 @@ impl Shared {
             env: Default::default(),
             network: true,
             allow,
+            out: None,
             browser: true,
         };
         let opened = tokio::select! {

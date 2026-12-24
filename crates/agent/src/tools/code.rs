@@ -142,6 +142,7 @@ fn request(args: &Value, network: bool) -> Result<RunRequest, ToolError> {
         timeout_secs,
         network,
         allow: None,
+        out: None,
     })
 }
 
