@@ -3933,11 +3933,11 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   const change = page.getByRole("dialog", { name: "Change the memory: Work in the background (worker)" });
   const most = change.getByLabel("Memory at most");
   await most.fill("100");
-  await expect(change.getByRole("button", { name: "Start" })).toBeDisabled();
+  await expect(change.getByRole("button", { name: "Save" })).toBeDisabled();
   await most.fill("3072");
   const again = change.getByLabel("Your password");
   if (await again.isVisible()) await again.fill(password);
-  await change.getByRole("button", { name: "Start" }).click();
+  await change.getByRole("button", { name: "Save" }).click();
   await expect(change.getByText("Done.")).toBeVisible({ timeout: 20_000 });
   await change.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
   await expect(worker).toContainText("3 GB", { timeout: 10_000 });
