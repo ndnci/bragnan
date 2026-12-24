@@ -30,10 +30,10 @@ CREATE TABLE ways_out (
     checked_at   timestamptz,
     created_at   timestamptz NOT NULL DEFAULT now(),
     updated_at   timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT ways_out_secret_check CHECK (
+    CONSTRAINT ways_out_secret_kept CHECK (
         (ciphertext IS NULL) = (key_version IS NULL) AND (ciphertext IS NULL) = (wrapped_dek IS NULL)
         AND (kind NOT IN ('wireguard', 'tailscale') OR ciphertext IS NOT NULL)),
-    CONSTRAINT ways_out_sites_check CHECK (rule <> 'sites' OR cardinality(sites) > 0)
+    CONSTRAINT ways_out_sites_named CHECK (rule <> 'sites' OR cardinality(sites) > 0)
 );
 CREATE INDEX ways_out_user_idx ON ways_out (tenant_id, user_id);
 
