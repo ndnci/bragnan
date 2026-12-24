@@ -304,7 +304,7 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
     <li className="flex flex-col gap-2 rounded-xl border border-line bg-surface px-3 py-3">
       <div className="flex flex-wrap items-center gap-3">
         <WayMark service={w.service} size={22} />
-        <div className="min-w-0 flex-1 basis-[200px]">
+        <div className="min-w-0 flex-1 basis-[150px]">
           <div className="flex flex-wrap items-center gap-2">
             <b className="text-[13px] font-medium [overflow-wrap:anywhere]">{w.label}</b>
             <InfoBadge
@@ -330,7 +330,8 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
           </small>
         </div>
         {onEdit && (
-          <div className="flex flex-wrap items-center gap-2">
+          // On a phone, the switch stays beside the name and the buttons have a line of their own.
+          <>
             <Switch
               color="accent"
               aria-label={t("enabled", { name: w.label })}
@@ -343,43 +344,45 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
                 )
               }
             />
-            <Button
-              size="compact-sm"
-              variant="default"
-              leftSection={<IconPencil size={14} aria-hidden="true" />}
-              aria-label={t("editOf", { name: w.label })}
-              onClick={onEdit}
-            >
-              {t("edit")}
-            </Button>
-            <Button
-              size="compact-sm"
-              variant="default"
-              leftSection={<IconRefresh size={14} aria-hidden="true" />}
-              aria-label={t("checkOf", { name: w.label })}
-              onClick={onCheck}
-            >
-              {t("check")}
-            </Button>
-            <Tooltip label={t("remove", { name: w.label })}>
+            <div className="flex basis-full flex-wrap items-center gap-2 sm:basis-auto">
               <Button
                 size="compact-sm"
-                variant="subtle"
-                color="red"
-                aria-label={t("remove", { name: w.label })}
-                loading={remove.isPending}
-                onClick={async () => {
-                  const asked = {
-                    message: t("removeConfirm", { name: w.label }),
-                    confirmLabel: t("remove", { name: w.label }),
-                  };
-                  if (await confirmAction(asked)) remove.mutate(w.id, { onError: notify.error });
-                }}
+                variant="default"
+                leftSection={<IconPencil size={14} aria-hidden="true" />}
+                aria-label={t("editOf", { name: w.label })}
+                onClick={onEdit}
               >
-                <IconTrash size={14} aria-hidden="true" />
+                {t("edit")}
               </Button>
-            </Tooltip>
-          </div>
+              <Button
+                size="compact-sm"
+                variant="default"
+                leftSection={<IconRefresh size={14} aria-hidden="true" />}
+                aria-label={t("checkOf", { name: w.label })}
+                onClick={onCheck}
+              >
+                {t("check")}
+              </Button>
+              <Tooltip label={t("remove", { name: w.label })}>
+                <Button
+                  size="compact-sm"
+                  variant="subtle"
+                  color="red"
+                  aria-label={t("remove", { name: w.label })}
+                  loading={remove.isPending}
+                  onClick={async () => {
+                    const asked = {
+                      message: t("removeConfirm", { name: w.label }),
+                      confirmLabel: t("remove", { name: w.label }),
+                    };
+                    if (await confirmAction(asked)) remove.mutate(w.id, { onError: notify.error });
+                  }}
+                >
+                  <IconTrash size={14} aria-hidden="true" />
+                </Button>
+              </Tooltip>
+            </div>
+          </>
         )}
       </div>
       {wrong && w.enabled && (
