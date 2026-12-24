@@ -51,12 +51,12 @@ export function SeenScreen({
               width={seen.width}
               height={seen.height}
               alt={t("picture", { computer: seen.computer ?? tc("computers.unnamed") })}
-              className="block h-auto w-full rounded-xl border border-line bg-surface-2"
+              className="mx-auto block h-auto max-h-[calc(90dvh-10rem)] w-auto max-w-full rounded-xl border border-line bg-surface-2"
             />
           </>
         ) : (
           (gone || sight.isPending) && (
-            <p className="m-0 grid aspect-[16/10] place-items-center rounded-xl border border-line bg-surface-2 p-6 text-center text-sm text-muted">
+            <p className="m-0 grid h-[min(24rem,50dvh)] place-items-center rounded-xl border border-line bg-surface-2 p-6 text-center text-sm text-muted">
               {t(gone ? "gone" : "waiting")}
             </p>
           )
