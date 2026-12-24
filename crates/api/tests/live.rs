@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use axum::{Router, body::Body};
 use bragnan_agent::{
-    live::{Live, Why},
+    live::{Live, Place, Why},
     runs::{self, StartRun},
 };
 use bragnan_api::{AppState, router};
@@ -298,7 +298,7 @@ async fn only_what_an_answer_holds_is_asked() {
         private: &private,
     };
     let refused = somebody
-        .show(run, "table", &view, Why::Pressed, true)
+        .show(Place::Run(run), "table", &view, Why::Pressed, true)
         .await
         .unwrap_err();
     assert_eq!(refused.kind, ErrorKind::NotFound);
@@ -501,4 +501,145 @@ async fn a_deletion_is_asked_every_time_and_only_for_what_is_on_screen() {
     let (s, _) = press(true, &Value::Null).await;
     assert_eq!(s, StatusCode::CONFLICT);
     assert_eq!(i.api.calls().len(), before + 3, "only the reading");
+}
+
+/// An answer kept as an app (ADR-0139): its page asks nothing that its person did not accept, through
+/// the connection they chose and no other.
+#[tokio::test]
+async fn an_answer_becomes_an_app_that_reads_and_sends_through_the_chosen_connection() {
+    let i = Instance::new().await;
+    i.allow_changes().await;
+    let (view, form) = (table(), form());
+    let run = i.answered("table", &view).await;
+    sqlx::query("UPDATE messages SET content = content || $2 WHERE run_id = $1 AND role = 'agent'")
+        .bind(run)
+        .bind(format!("\n```view:form\n{form}\n```\n"))
+        .execute(i.db.system())
+        .await
+        .unwrap();
+
+    // The draft says what it asks, and neither the key nor whose connection it is.
+    let (s, d) = i.ask("POST", &format!("/runs/{run}/app"), json!({})).await;
+    assert_eq!(s, StatusCode::CREATED, "{d}");
+    assert_eq!(
+        (d["name"].as_str(), d["built"].as_bool()),
+        (Some("My notes"), Some(true)),
+        "{d}"
+    );
+    assert_eq!(d["app_id"], "app.mine.my-notes", "{d}");
+    let accepted = json!(["api_read:notes:GET /notes", "api_send:notes:POST /notes"]);
+    assert_eq!(d["permissions"], accepted, "{d}");
+    assert_eq!(d["apis"][0]["title"]["en"], "Notes", "{d}");
+    let before = i.api.calls().len();
+
+    let id = d["id"].as_str().unwrap();
+    let install = format!("/apps/drafts/{id}/install");
+    let (s, v) = i
+        .ask(
+            "POST",
+            &install,
+            json!({ "accepted_permissions": ["api_read:notes:GET /notes"] }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::CONFLICT, "less than it asks: {v}");
+    let (s, v) = i
+        .ask("POST", &install, json!({ "accepted_permissions": accepted }))
+        .await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+
+    // Installed by its author, it goes on with the connection of the answer.
+    let (s, page) = i.ask("GET", "/apps/app.mine.my-notes/page", Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{page}");
+    assert!(
+        page["markdown"].as_str().unwrap().contains("```view:table"),
+        "{page}"
+    );
+    let api = &page["connections"][0];
+    assert_eq!(
+        (
+            api["chosen"]["id"].as_str(),
+            &api["chosen"]["problem"],
+            &api["fitting"]
+        ),
+        (Some(&*i.connection), &Value::Null, &json!([i.connection])),
+        "{page}"
+    );
+
+    // What was accepted with the app is not asked again, and nothing else is ever sent.
+    let read = json!({ "name": "table", "body": view.to_string(), "why": "opened" });
+    i.rule("api_read", "ask").await;
+    let (_, v) = i.ask("POST", "/apps/app.mine.my-notes/live", read.clone()).await;
+    assert_eq!(v["data"]["rows"], json!([[1, "buy milk"]]), "{v}");
+    let press =
+        json!({ "name": "form", "body": form.to_string(), "action": 0, "values": { "text": "call" } });
+    let (_, v) = i
+        .ask("POST", "/apps/app.mine.my-notes/press", press.clone())
+        .await;
+    assert_eq!(
+        (v["state"].as_str(), v["done"].as_str()),
+        (Some("done"), Some("Added.")),
+        "{v}"
+    );
+    assert_eq!(i.api.calls()[before..], ["GET /v1/notes", "POST /v1/notes"]);
+    let mut other = view.clone();
+    other["source"]["path"] = "/echo".into();
+    let other = json!({ "name": "table", "body": other.to_string(), "why": "pressed", "approve": true });
+    let (s, v) = i.ask("POST", "/apps/app.mine.my-notes/live", other).await;
+    assert_eq!(s, StatusCode::NOT_FOUND, "{v}");
+
+    // Without a connection it asks nobody, and says so; a connection of nobody is refused.
+    let choose = "/apps/app.mine.my-notes/connections/notes";
+    let (s, v) = i
+        .ask("PUT", choose, json!({ "connection_id": Uuid::now_v7() }))
+        .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    let (s, _) = i.ask("PUT", choose, json!({ "connection_id": null })).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (_, v) = i.ask("POST", "/apps/app.mine.my-notes/live", read).await;
+    assert_eq!(
+        (v["state"].as_str(), v["problem"].as_str()),
+        (Some("failed"), Some("no_connection")),
+        "{v}"
+    );
+    let (_, v) = i
+        .ask("POST", "/apps/app.mine.my-notes/press", press.clone())
+        .await;
+    assert_eq!(v["problem"], "no_connection", "{v}");
+    let (_, apps) = i.ask("GET", "/apps", Value::Null).await;
+    let app = &apps["apps"][0];
+    assert_eq!(app["installed"]["to_connect"], json!(["notes"]), "{app}");
+    assert_eq!(app["latest"]["has_page"], true, "{app}");
+
+    // Turned off, its page is closed.
+    let (s, v) = i
+        .ask("PATCH", "/apps/app.mine.my-notes", json!({ "enabled": false }))
+        .await;
+    assert!(s.is_success(), "{v}");
+    let (s, v) = i.ask("POST", "/apps/app.mine.my-notes/press", press).await;
+    assert_eq!(s, StatusCode::FORBIDDEN, "{v}");
+    assert_eq!(i.api.calls().len(), before + 2);
+}
+
+#[tokio::test]
+async fn an_answer_that_does_nothing_is_not_an_app() {
+    let i = Instance::new().await;
+    let view = json!({ "columns": [{ "label": "City" }], "rows": [["Lisbon"]] });
+    let run = i.answered("table", &view).await;
+    let make = async |run: Uuid, body: Value| i.ask("POST", &format!("/runs/{run}/app"), body).await;
+    let (s, v) = make(run, json!({})).await;
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, Some("nothing_to_keep")),
+        "{v}"
+    );
+    assert_eq!(make(Uuid::now_v7(), json!({})).await.0, StatusCode::NOT_FOUND);
+
+    // The API of the answer is gone since: said, rather than an app that can never work.
+    let run = i.answered("table", &table()).await;
+    let (s, v) = make(run, json!({ "title": "x".repeat(61) })).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    i.ask("DELETE", &format!("/apis/{}", i.connection), Value::Null)
+        .await;
+    let (_, v) = make(run, json!({})).await;
+    assert_eq!(v["fields"][0]["code"], "api_gone", "{v}");
 }

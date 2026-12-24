@@ -15,6 +15,7 @@
 use std::collections::BTreeSet;
 
 use bragnan_apis::store::{self, Connection};
+use bragnan_apps::page;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, db_err, sqlx};
 use bragnan_notify::readings::part;
@@ -146,38 +147,34 @@ pub struct Live<'a> {
     pub private: &'a [String],
 }
 
+/// What holds the views: an answer to the person, or the page of an app they installed (ADR-0139).
+#[derive(Debug, Clone, Copy)]
+pub enum Place<'a> {
+    Run(Uuid),
+    App(&'a str),
+}
+
+impl<'a> Place<'a> {
+    fn run(self) -> Option<Uuid> {
+        match self {
+            Place::Run(id) => Some(id),
+            Place::App(_) => None,
+        }
+    }
+
+    fn app(self) -> Option<&'a str> {
+        match self {
+            Place::Run(_) => None,
+            Place::App(id) => Some(id),
+        }
+    }
+}
+
+/// One row of `answer_live`: `$1` its request or `$2` its app, and `$3` which view or button.
+const ONE: &str = "part = $3 AND (run_id = $1 OR (app_id = $2 AND user_id = app_user()))";
+
 fn whole(source: &Value, key: &str) -> Option<i32> {
     source[key].as_i64().and_then(|n| i32::try_from(n).ok())
-}
-
-/// The method of a call to a path; one that has a body and does not say sends it.
-fn method(call: &Value) -> &str {
-    let sends = call.get("body").is_some();
-    call["method"]
-        .as_str()
-        .unwrap_or(if sends { "POST" } else { "GET" })
-}
-
-/// A call as it is sent: with the method the person was told.
-fn as_told(call: &Value) -> Value {
-    let mut told = call.clone();
-    if call["path"].is_string() {
-        told["method"] = method(call).into();
-    }
-    told
-}
-
-/// `GET /orders/{number}`: what a call does, without its values.
-fn asks(call: &Value) -> String {
-    match call["path"].as_str() {
-        Some(path) => {
-            let path = path.split('?').next().unwrap_or(path);
-            let path = path.replace("{{", "{").replace("}}", "}");
-            let path: String = path.chars().take(160).collect();
-            format!("{} {path}", method(call))
-        }
-        None => "GraphQL".into(),
-    }
 }
 
 /// How long an API that failed is left alone.
@@ -243,34 +240,67 @@ impl Live<'_> {
         }
     }
 
-    /// The view is one an answer to the person holds, word for word.
-    async fn known(&self, run: Uuid, name: &str, body: &Value) -> Result<(), Error> {
-        let mut tx = self.db.scoped(self.scope).await?;
-        let answers: Vec<String> = sqlx::query_scalar(
-            "SELECT m.content FROM messages m JOIN runs r ON r.id = m.run_id
-             WHERE r.id = $1 AND r.user_id = app_user() AND m.role = 'agent'",
-        )
-        .bind(run)
-        .fetch_all(&mut *tx)
-        .await
-        .map_err(db_err)?;
-        tx.commit().await.map_err(db_err)?;
-        if answers.iter().any(|a| live::holds(a, name, body)) {
+    /// The view is one an answer to the person holds, or the page of their app, word for word.
+    async fn known(&self, place: Place<'_>, name: &str, body: &Value) -> Result<(), Error> {
+        let texts = match place {
+            Place::Run(run) => {
+                let mut tx = self.db.scoped(self.scope).await?;
+                let answers: Vec<String> = sqlx::query_scalar(
+                    "SELECT m.content FROM messages m JOIN runs r ON r.id = m.run_id
+                     WHERE r.id = $1 AND r.user_id = app_user() AND m.role = 'agent'",
+                )
+                .bind(run)
+                .fetch_all(&mut *tx)
+                .await
+                .map_err(db_err)?;
+                tx.commit().await.map_err(db_err)?;
+                answers
+            }
+            Place::App(id) => vec![page::installed(self.db, self.scope, id).await?.markdown],
+        };
+        if texts.iter().any(|t| live::holds(t, name, body)) {
             Ok(())
         } else {
             Err(Error::not_found())
         }
     }
 
-    /// What is kept of a view, or of a button, made when it is new.
-    async fn row(&self, tx: &mut Tx, run: Uuid, part: &[u8], source: &Value) -> Result<Row, Error> {
-        sqlx::query(
-            "INSERT INTO answer_live (run_id, part, tenant_id, keep_s, every_s)
-             SELECT $1, $2, $3, $4, $5
-             WHERE (SELECT count(*) FROM answer_live WHERE run_id = $1) < $6
-             ON CONFLICT (run_id, part) DO NOTHING",
+    /// The connection of the person behind a name: that of an answer is one of theirs, that of an app is
+    /// the one they chose for it.
+    async fn connection(
+        &self,
+        tx: &mut Tx,
+        place: Place<'_>,
+        api: &str,
+    ) -> Result<Option<Connection>, Error> {
+        let Place::App(app) = place else {
+            return store::by_slug(tx, api).await;
+        };
+        let chosen: Option<Uuid> = sqlx::query_scalar(
+            "SELECT connection_id FROM app_connections WHERE app_id = $1 AND name = $2 AND user_id = app_user()",
         )
-        .bind(run)
+        .bind(app)
+        .bind(api)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        match chosen {
+            Some(id) => store::get(tx, id).await.map(Some),
+            None => Ok(None),
+        }
+    }
+
+    /// What is kept of a view, or of a button, made when it is new.
+    async fn row(&self, tx: &mut Tx, place: Place<'_>, part: &[u8], source: &Value) -> Result<Row, Error> {
+        sqlx::query(
+            "INSERT INTO answer_live (run_id, app_id, user_id, part, tenant_id, keep_s, every_s)
+             SELECT $1, $2, CASE WHEN $2::text IS NULL THEN NULL ELSE app_user() END, $3, $4, $5, $6
+             WHERE (SELECT count(*) FROM answer_live
+                    WHERE run_id = $1 OR (app_id = $2 AND user_id = app_user())) < $7
+             ON CONFLICT DO NOTHING",
+        )
+        .bind(place.run())
+        .bind(place.app())
         .bind(part)
         .bind(self.scope.tenant_id)
         .bind(whole(source, "keep").unwrap_or(KEEP))
@@ -279,11 +309,12 @@ impl Live<'_> {
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
-        sqlx::query_as(
+        sqlx::query_as(sqlx::AssertSqlSafe(format!(
             "SELECT approved_at, keep_s, every_s, data, read_at, asked_at, problem, failures
-             FROM answer_live WHERE run_id = $1 AND part = $2",
-        )
-        .bind(run)
+             FROM answer_live WHERE {ONE}"
+        )))
+        .bind(place.run())
+        .bind(place.app())
         .bind(part)
         .fetch_optional(&mut **tx)
         .await
@@ -291,32 +322,35 @@ impl Live<'_> {
         .ok_or_else(Error::not_found)
     }
 
-    async fn approve(&self, tx: &mut Tx, run: Uuid, part: &[u8]) -> Result<(), Error> {
-        sqlx::query("UPDATE answer_live SET approved_at = now() WHERE run_id = $1 AND part = $2")
-            .bind(run)
-            .bind(part)
-            .execute(&mut **tx)
-            .await
-            .map_err(db_err)?;
+    async fn approve(&self, tx: &mut Tx, place: Place<'_>, part: &[u8]) -> Result<(), Error> {
+        sqlx::query(sqlx::AssertSqlSafe(format!(
+            "UPDATE answer_live SET approved_at = now() WHERE {ONE}"
+        )))
+        .bind(place.run())
+        .bind(place.app())
+        .bind(part)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
         Ok(())
     }
 
     /// A live view of an answer of the person: what was kept, or read now.
     pub async fn show(
         &self,
-        run: Uuid,
+        place: Place<'_>,
         name: &str,
         body: &Value,
         why: Why,
         approve: bool,
     ) -> Result<Shown, Error> {
-        self.known(run, name, body).await?;
-        self.read(run, name, body, why, approve).await
+        self.known(place, name, body).await?;
+        self.read(place, name, body, why, approve).await
     }
 
     async fn read(
         &self,
-        run: Uuid,
+        place: Place<'_>,
         name: &str,
         body: &Value,
         why: Why,
@@ -326,12 +360,14 @@ impl Live<'_> {
         let part = part(&[&json!(name), body]);
         let now = OffsetDateTime::now_utc();
         let mut tx = self.db.scoped(self.scope).await?;
-        let mut row = self.row(&mut tx, run, &part, source).await?;
+        let mut row = self.row(&mut tx, place, &part, source).await?;
         if approve {
-            self.approve(&mut tx, run, &part).await?;
+            self.approve(&mut tx, place, &part).await?;
             row.approved_at = Some(now);
         }
-        let connection = store::by_slug(&mut tx, source["api"].as_str().unwrap_or_default()).await?;
+        let connection = self
+            .connection(&mut tx, place, source["api"].as_str().unwrap_or_default())
+            .await?;
         let shown = |row: &Row, state: Option<State>| Shown {
             state: state.unwrap_or(match (&row.data, row.read_at) {
                 (Some(_), _) => State::Ready,
@@ -343,7 +379,7 @@ impl Live<'_> {
             keep: row.keep_s,
             every: row.every_s,
             api: connection.as_ref().map(|c| (c.id, c.name.clone())),
-            asks: asks(source),
+            asks: live::asks(source),
             problem: row.problem.clone(),
             why: None,
         };
@@ -360,7 +396,8 @@ impl Live<'_> {
         }
         match policy::decide(&mut tx, self.scope, &apis::READ_DEF).await? {
             Decision::Allow => {}
-            Decision::Ask if row.approved_at.is_some() => {}
+            // What the page of an app reads and sends was accepted when it was installed.
+            Decision::Ask if row.approved_at.is_some() || place.app().is_some() => {}
             Decision::Ask => {
                 tx.commit().await.map_err(db_err)?;
                 return Ok(shown(&row, Some(State::Ask)));
@@ -374,11 +411,12 @@ impl Live<'_> {
                 });
             }
         }
-        let mine = sqlx::query(
+        let mine = sqlx::query(sqlx::AssertSqlSafe(format!(
             "UPDATE answer_live SET asked_at = now()
-             WHERE run_id = $1 AND part = $2 AND (asked_at IS NULL OR asked_at < now() - make_interval(secs => $3))",
-        )
-        .bind(run)
+             WHERE {ONE} AND (asked_at IS NULL OR asked_at < now() - make_interval(secs => $4))"
+        )))
+        .bind(place.run())
+        .bind(place.app())
         .bind(&part)
         .bind(APART.as_seconds_f64())
         .execute(&mut *tx)
@@ -403,12 +441,13 @@ impl Live<'_> {
                 Some(words)
             }
         };
-        sqlx::query(
-            "UPDATE answer_live SET data = $3, read_at = $4, problem = $5,
-                    failures = CASE WHEN $5::text IS NULL THEN 0 ELSE LEAST(failures + 1, 100) END
-             WHERE run_id = $1 AND part = $2",
-        )
-        .bind(run)
+        sqlx::query(sqlx::AssertSqlSafe(format!(
+            "UPDATE answer_live SET data = $4, read_at = $5, problem = $6,
+                    failures = CASE WHEN $6::text IS NULL THEN 0 ELSE LEAST(failures + 1, 100) END
+             WHERE {ONE}"
+        )))
+        .bind(place.run())
+        .bind(place.app())
         .bind(&part)
         .bind(&row.data)
         .bind(row.read_at)
@@ -437,7 +476,7 @@ impl Live<'_> {
             return problem("no_connection", format!("no connected API is named {api}"));
         };
         let caller = self.caller();
-        let told = as_told(source);
+        let told = live::as_told(source);
         let answer = async {
             let target = caller.target(c)?;
             if !caller.reads(&target, &told)? {
@@ -453,7 +492,7 @@ impl Live<'_> {
             let words = said(&answer.body).unwrap_or_default();
             return problem(
                 code,
-                format!("{} answered {}: {words}", asks(source), answer.status),
+                format!("{} answered {}: {words}", live::asks(source), answer.status),
             );
         }
         if answer.truncated {
@@ -476,7 +515,7 @@ impl Live<'_> {
             Ok(data) => Ok(Ok(data)),
             Err(wrong) => problem(
                 "misfit",
-                format!("filled with what {} answered, {wrong}", asks(source)),
+                format!("filled with what {} answered, {wrong}", live::asks(source)),
             ),
         }
     }
@@ -484,7 +523,7 @@ impl Live<'_> {
     /// How long a view keeps what it read, and how often it is read again on screen, in seconds.
     pub async fn settle(
         &self,
-        run: Uuid,
+        place: Place<'_>,
         name: &str,
         body: &Value,
         keep: i32,
@@ -496,32 +535,35 @@ impl Live<'_> {
         if every != 0 && !(30..=86_400).contains(&every) {
             return Err(Error::field("every", "out_of_range"));
         }
-        self.known(run, name, body).await?;
+        self.known(place, name, body).await?;
         let source = live::source(body).ok_or_else(Error::not_found)?;
         let part = part(&[&json!(name), body]);
         let mut tx = self.db.scoped(self.scope).await?;
-        self.row(&mut tx, run, &part, source).await?;
-        sqlx::query("UPDATE answer_live SET keep_s = $3, every_s = $4 WHERE run_id = $1 AND part = $2")
-            .bind(run)
-            .bind(&part)
-            .bind(keep)
-            .bind(every)
-            .execute(&mut *tx)
-            .await
-            .map_err(db_err)?;
+        self.row(&mut tx, place, &part, source).await?;
+        sqlx::query(sqlx::AssertSqlSafe(format!(
+            "UPDATE answer_live SET keep_s = $4, every_s = $5 WHERE {ONE}"
+        )))
+        .bind(place.run())
+        .bind(place.app())
+        .bind(&part)
+        .bind(keep)
+        .bind(every)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
         tx.commit().await.map_err(db_err)
     }
 
     /// The person presses a button of an answer that sends to an API.
-    pub async fn press(&self, run: Uuid, press: Press<'_>) -> Result<Pressed, Error> {
-        self.known(run, press.name, press.body).await?;
+    pub async fn press(&self, place: Place<'_>, press: Press<'_>) -> Result<Pressed, Error> {
+        self.known(place, press.name, press.body).await?;
         let name = json!(press.name);
         let mut tx = self.db.scoped(self.scope).await?;
         // The buttons of a live view are those of the data the page shows.
         let source = live::source(press.body);
         let data = if let Some(source) = source {
             let row = self
-                .row(&mut tx, run, &part(&[&name, press.body]), source)
+                .row(&mut tx, place, &part(&[&name, press.body]), source)
                 .await?;
             let same = |at: OffsetDateTime| {
                 press
@@ -550,18 +592,20 @@ impl Live<'_> {
         }
         let (values, fields) = given(&data, call, press.values)?;
         // Told before the values are in: a body whose only value was left empty is still sent.
-        let sent =
-            live::with_fields(&as_told(call), &values).map_err(|m| Error::new(ErrorKind::Validation, m))?;
+        let sent = live::with_fields(&live::as_told(call), &values)
+            .map_err(|m| Error::new(ErrorKind::Validation, m))?;
         // Every card of a live view has the same button: it is agreed to once.
         let which = json!([source.is_none().then_some(press.item).flatten(), press.action]);
         let button = part(&[&json!("press"), &name, press.body, &which]);
-        let row = self.row(&mut tx, run, &button, &Value::Null).await?;
-        let connection = store::by_slug(&mut tx, call["api"].as_str().unwrap_or_default()).await?;
+        let row = self.row(&mut tx, place, &button, &Value::Null).await?;
+        let connection = self
+            .connection(&mut tx, place, call["api"].as_str().unwrap_or_default())
+            .await?;
         let every_time = call["method"] == "DELETE";
         let result = |state: PressState, problem: Option<String>| Pressed {
             state,
             api: connection.as_ref().map(|c| (c.id, c.name.clone())),
-            asks: asks(call),
+            asks: live::asks(call),
             fields: fields.clone(),
             every_time,
             problem,
@@ -592,8 +636,8 @@ impl Live<'_> {
             return failed("read_only");
         }
         if press.approve {
-            self.approve(&mut tx, run, &button).await?;
-        } else if row.approved_at.is_none() || every_time {
+            self.approve(&mut tx, place, &button).await?;
+        } else if (row.approved_at.is_none() && place.app().is_none()) || every_time {
             tx.commit().await.map_err(db_err)?;
             return Ok(result(PressState::Ask, None));
         }
@@ -618,8 +662,8 @@ impl Live<'_> {
             request_id: None,
             // Where it went and which fields left, never their values.
             metadata: json!({
-                "api": c.slug, "asks": asks(call), "fields": values.keys().collect::<Vec<_>>(),
-                "status": status, "run_id": run,
+                "api": c.slug, "asks": live::asks(call), "fields": values.keys().collect::<Vec<_>>(),
+                "status": status, "run_id": place.run(), "app_id": place.app(),
             }),
         };
         bragnan_db::audit(&mut tx, entry).await?;
@@ -725,7 +769,9 @@ pub async fn first_reading(
         if bragnan_views::read(&l.name, &l.body.to_string()).is_err() {
             continue;
         }
-        let shown = live.read(run, &l.name, &l.body, Why::Opened, false).await?;
+        let shown = live
+            .read(Place::Run(run), &l.name, &l.body, Why::Opened, false)
+            .await?;
         let its_own = matches!(
             shown.problem.as_deref(),
             Some("invalid" | "no_connection" | "not_found" | "refused" | "too_large" | "not_json" | "misfit")
@@ -786,24 +832,7 @@ mod tests {
     }
 
     #[test]
-    fn a_call_is_told_without_its_values() {
-        assert_eq!(
-            asks(&json!({ "path": "/people/{{email}}?x=1", "body": {} })),
-            "POST /people/{email}"
-        );
-        assert_eq!(asks(&json!({ "graphql": "{ me }" })), "GraphQL");
-        // Sent with the method the person was told, whether it is written or not.
-        for (call, method) in [
-            (json!({ "path": "/people", "body": {} }), "POST"),
-            (json!({ "path": "/people" }), "GET"),
-            (
-                json!({ "path": "/people/1", "method": "PATCH", "body": {} }),
-                "PATCH",
-            ),
-        ] {
-            assert_eq!(as_told(&call)["method"], method);
-            assert!(asks(&call).starts_with(method));
-        }
+    fn what_an_api_says_of_a_refusal_is_found() {
         assert_eq!(
             said(r#"{"errors":[{"message":" No seat left. "}]}"#).as_deref(),
             Some("No seat left.")

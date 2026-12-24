@@ -208,6 +208,11 @@ fn shown_target(setup: &Setup) -> Option<Target> {
     setup.target(&origins).ok()
 }
 
+/// A setup as it is shown, `None` when its address is not complete.
+pub(crate) fn shown(setup: &Setup) -> Option<SetupDto> {
+    shown_target(setup).map(|t| setup_dto(setup, &t))
+}
+
 async fn dto(tx: &mut Tx, c: Connection) -> Result<ConnectionDto, Error> {
     let key = match c.secret_id {
         // Not readable any more (no longer shared): as if it were deleted.

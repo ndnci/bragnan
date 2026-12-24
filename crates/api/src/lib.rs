@@ -109,6 +109,13 @@ pub fn router(state: AppState) -> Router {
         .route("/apps/{app_id}/version", post(routes::apps::switch_version))
         .route("/apps/{app_id}/rollback", post(routes::apps::rollback))
         .route("/apps/{app_id}/call", post(routes::apps::call))
+        .route("/apps/{app_id}/page", get(routes::app_page::get))
+        .route("/apps/{app_id}/connections/{name}", put(routes::app_page::choose))
+        .route(
+            "/apps/{app_id}/live",
+            post(routes::live::read_app).put(routes::live::settle_app),
+        )
+        .route("/apps/{app_id}/press", post(routes::live::press_app))
         .route("/skills", get(routes::skills::list).post(routes::skills::create))
         .route("/skills/import", post(routes::skills::import))
         .route("/skills/learning", get(routes::skills::learning_mode))
@@ -496,6 +503,7 @@ pub fn router(state: AppState) -> Router {
             post(routes::live::read).put(routes::live::settle),
         )
         .route("/runs/{id}/press", post(routes::live::press))
+        .route("/runs/{id}/app", post(routes::app_page::from_answer))
         .route("/runs/topics", get(routes::requests::topics))
         .route("/runs/search", get(routes::requests::search))
         .route("/runs/find", post(routes::requests::find))

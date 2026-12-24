@@ -409,6 +409,22 @@ async fn run_script_tests(
     (all, lines.join("\n"))
 }
 
+/// The page of an app as a picture shows it, with made-up values: never what its author read.
+fn page_picture(m: &Manifest, page: &str, theme: &str, locale: &str) -> String {
+    let words = &bragnan_notify::text::texts(locale).views;
+    let shows = bragnan_views::Shows {
+        pictures: true,
+        buttons: false,
+    };
+    let plain = bragnan_views::plain(&bragnan_views::page::sample(page), words, locale, shows);
+    let charts: Vec<(String, String)> = plain
+        .pictures
+        .into_iter()
+        .map(|p| (STANDARD.encode(p.png), p.title))
+        .collect();
+    answer_picture::of_page(m, &plain.markdown, &charts, theme, locale)
+}
+
 /// Takes the screenshots in one browser session without network.
 async fn capture(
     sandbox: &SandboxClient,
@@ -440,7 +456,14 @@ async fn capture(
                 answer_picture::PAGE
             }
             (None, Some(ui)) => ui.entry.as_str(),
-            (None, None) => continue,
+            (None, None) => {
+                let Some(page) = m.page.as_ref().and_then(|p| d.files.get(&p.entry)) else {
+                    continue;
+                };
+                let html = page_picture(m, page, &s.theme, &s.locale);
+                files.insert(answer_picture::PAGE.into(), json!(STANDARD.encode(html)));
+                answer_picture::PAGE
+            }
         };
         let params = json!({
             "files": files,

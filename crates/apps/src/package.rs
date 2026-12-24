@@ -285,6 +285,10 @@ pub fn read(bytes: &[u8]) -> Result<Package, AppError> {
         }
     }
     check_kind(&manifest, &raw)?;
+    crate::page::check_package(&manifest, |path| {
+        let text = raw.get(path).and_then(|b| std::str::from_utf8(b).ok());
+        text.map(str::to_owned)
+    })?;
     Ok(Package {
         manifest,
         checksum: sha256_hex(&index_bytes),

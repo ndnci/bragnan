@@ -275,3 +275,31 @@ fn the_views_of_an_answer_are_copied_as_text() {
         copied.html
     );
 }
+
+#[test]
+fn a_call_is_told_without_its_values() {
+    use serde_json::json;
+    for (call, told) in [
+        (
+            json!({ "path": "/people/{{email}}?x=1", "body": {} }),
+            "POST /people/{email}",
+        ),
+        (json!({ "path": "/people" }), "GET /people"),
+        (
+            json!({ "path": "/people/1", "method": "PATCH", "body": {} }),
+            "PATCH /people/1",
+        ),
+        (json!({ "graphql": "{ me { name } }" }), "GraphQL: me"),
+        (
+            json!({ "graphql": "mutation Add($t: String!) { # one\n note: addNote(text: $t, in: {a: 1}) @skip(if: false) { id } closeDay }" }),
+            "GraphQL: addNote, closeDay",
+        ),
+        (json!({ "graphql": "nothing" }), "GraphQL"),
+    ] {
+        assert_eq!(crate::live::asks(&call), told);
+        // Sent with the method the person was told, whether it is written or not.
+        if let Some(method) = crate::live::as_told(&call)["method"].as_str() {
+            assert!(told.starts_with(method));
+        }
+    }
+}

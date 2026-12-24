@@ -10,6 +10,7 @@ mod copy;
 mod formula;
 pub mod live;
 mod number;
+pub mod page;
 mod scene;
 mod text;
 

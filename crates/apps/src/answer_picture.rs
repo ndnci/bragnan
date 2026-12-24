@@ -84,6 +84,37 @@ pub fn page(m: &Manifest, a: &Answer, theme: &str, locale: &str) -> String {
     )
 }
 
+/// The page of an app made from an answer (ADR-0139), in the look of Bragnan: `text` is what its views
+/// say with made-up values, `charts` are its pictures (PNG, in base64, and what each shows).
+pub fn of_page(m: &Manifest, text: &str, charts: &[(String, String)], theme: &str, locale: &str) -> String {
+    let lang = locale.split(['-', '_']).next().unwrap_or("en");
+    let rtl = matches!(lang, "ar" | "fa" | "he" | "ur");
+    let icon = m
+        .icon
+        .as_ref()
+        .map(|i| format!("<img src=\"{}\" alt=\"\">", escape(i)))
+        .unwrap_or_default();
+    let charts: String = charts
+        .iter()
+        .map(|(png, title)| {
+            format!(
+                "<img class=\"chart\" src=\"data:image/png;base64,{}\" alt=\"{}\">",
+                escape(png),
+                escape(title)
+            )
+        })
+        .collect();
+    format!(
+        "<!doctype html><html lang=\"{}\" dir=\"{}\" class=\"{}\"><meta charset=\"utf-8\"><style>{STYLE}</style>\
+         <body><main><p class=\"used\">{icon}<b>{}</b></p><article>{}{charts}</article></main></body></html>",
+        escape(lang),
+        if rtl { "rtl" } else { "ltr" },
+        if theme == "dark" { "dark" } else { "light" },
+        escape(localized(&m.name, lang)),
+        markdown(text),
+    )
+}
+
 const STYLE: &str = "
 :root{--bg:#f4f3f9;--card:#fff;--text:#1f1c33;--muted:#5d5875;--line:#e4e1f1;--accent:#5b4bbd;--on:#fff;--glow:#e3d8ff}
 .dark{--bg:#0b0d13;--card:#171b26;--text:#eceaf6;--muted:#a5a1ba;--line:#2a2f3f;--accent:#7c6be0;--on:#fff;--glow:#241f45}
@@ -112,6 +143,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
 th{color:var(--muted);font-size:14px;font-weight:600}
 tr:last-child td{border-bottom:0}
+article .chart{display:block;width:100%;border-radius:12px}
 code{padding:1px 5px;border-radius:6px;background:var(--bg)}
 ";
 
@@ -142,6 +174,21 @@ mod tests {
         assert!(p.contains(manifest::localized(&app().name, "fr")));
         assert!(p.contains("Add &lt;b&gt;bread") && !p.contains("<script"));
         assert!(page(&app(), &a, "light", "ar").contains("dir=\"rtl\""));
+    }
+
+    #[test]
+    fn a_page_is_drawn_and_nothing_of_it_runs() {
+        let charts = [("aGVsbG8=".to_owned(), "Sales \"2027\"".to_owned())];
+        let p = of_page(
+            &app(),
+            "# Orders\n\n<script>alert(1)</script>",
+            &charts,
+            "light",
+            "ar",
+        );
+        assert!(p.contains("<h1>Orders</h1>") && !p.contains("<script"));
+        assert!(p.contains("data:image/png;base64,aGVsbG8=") && p.contains("Sales &quot;2027&quot;"));
+        assert!(p.contains("dir=\"rtl\""));
     }
 
     #[test]

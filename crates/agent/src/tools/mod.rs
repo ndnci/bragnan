@@ -15,6 +15,7 @@ pub mod addresses;
 pub mod apis;
 pub mod app_catalog;
 pub mod app_drafts;
+pub mod app_pages;
 pub mod apps;
 pub mod automation_scripts;
 pub mod automations;

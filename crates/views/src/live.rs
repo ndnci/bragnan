@@ -30,6 +30,86 @@ pub fn source(data: &Value) -> Option<&Value> {
     data.get("source").filter(|s| s.is_object())
 }
 
+/// The method of a call to a path; one that has a body and does not say sends it.
+fn method(call: &Value) -> &str {
+    let sends = call.get("body").is_some();
+    call["method"]
+        .as_str()
+        .unwrap_or(if sends { "POST" } else { "GET" })
+}
+
+/// A call as it is sent: with the method the person was told.
+pub fn as_told(call: &Value) -> Value {
+    let mut told = call.clone();
+    if call["path"].is_string() {
+        told["method"] = method(call).into();
+    }
+    told
+}
+
+/// `GET /orders/{number}`, `GraphQL: orders`: what a call does, without its values.
+pub fn asks(call: &Value) -> String {
+    if let Some(path) = call["path"].as_str() {
+        let path = path.split('?').next().unwrap_or(path);
+        // `{{/id}}` of an entry and `{{number}}` of a field are told alike.
+        let path = ["{{^/", "{{/", "{{"]
+            .iter()
+            .fold(path.to_owned(), |path, open| path.replace(open, "{"))
+            .replace("}}", "}");
+        let path: String = path.chars().take(160).collect();
+        return format!("{} {path}", method(call));
+    }
+    let fields = graphql_fields(call["graphql"].as_str().unwrap_or_default()).join(", ");
+    if fields.is_empty() {
+        return "GraphQL".into();
+    }
+    format!("GraphQL: {}", fields.chars().take(160).collect::<String>())
+}
+
+/// What a GraphQL document asks for: the names at the first level of its operations.
+fn graphql_fields(document: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    let (mut braces, mut round) = (0usize, 0usize);
+    let mut word = String::new();
+    let mut chars = document.chars().peekable();
+    let mut keep = |word: &mut String, level: bool, next: Option<&char>| {
+        let word = std::mem::take(word);
+        // `open: orders`: the first is a name for the page, the second is what is asked.
+        if level && !word.is_empty() && next != Some(&':') && !out.contains(&word) {
+            out.push(word);
+        }
+    };
+    while let Some(c) = chars.next() {
+        if c.is_ascii_alphanumeric() || matches!(c, '_' | '@' | '$' | '.') {
+            word.push(c);
+            continue;
+        }
+        while c.is_whitespace() && chars.peek().is_some_and(|n| n.is_whitespace()) {
+            chars.next();
+        }
+        let next = if c.is_whitespace() {
+            chars.peek().copied()
+        } else {
+            Some(c)
+        };
+        // A directive, a variable and the dots of a fragment are no field.
+        if word.starts_with(['@', '$', '.']) {
+            word.clear();
+        }
+        keep(&mut word, braces == 1 && round == 0, next.as_ref());
+        match c {
+            '{' if round == 0 => braces += 1,
+            '}' if round == 0 => braces = braces.saturating_sub(1),
+            '(' => round += 1,
+            ')' => round = round.saturating_sub(1),
+            '#' => while chars.next_if(|n| *n != '\n').is_some() {},
+            '"' => while chars.next().is_some_and(|n| n != '"') {},
+            _ => {}
+        }
+    }
+    out
+}
+
 /// A piece of a text: as it is, or the name between `{{` and `}}`.
 enum Piece<'a> {
     Said(&'a str),

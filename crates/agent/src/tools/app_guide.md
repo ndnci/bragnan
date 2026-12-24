@@ -7,6 +7,9 @@ when the person asks for an app (or agrees to your suggestion of one). Use Pytho
 person asks for it and the instance has Python apps on (topic `python`), Rust only when the
 person asks for it (topic `rust`).
 
+An answer the person already has, with sliders, fields, quantities or views of an API, becomes an app
+with `app_from_answer`: write nothing yourself.
+
 ## The workflow
 
 0. Before writing anything, look in the app catalog with `app_catalog_search`: when a published
