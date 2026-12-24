@@ -16,15 +16,19 @@ use std::time::Duration;
 
 use bragnan_apis::connect::{self, Request};
 use bragnan_apis::graphql::{self, Does};
-use bragnan_apis::http::{Answer, Failure};
+use bragnan_apis::http::{Answer, Failure, Key, Net};
 use bragnan_apis::services::{self, ListedOperation};
 use bragnan_apis::store::{self, Connection, Proposal, Update};
 use bragnan_apis::{Auth, Custom, Kind, Setup, Target};
 use bragnan_core::error::Error;
 use bragnan_db::{Tx, db_err, sqlx};
+use bragnan_net::Policy;
 use bragnan_net::reqwest::Method;
 use bragnan_providers::BoxFuture;
+use bragnan_ways_out::{Tunnels, Use};
 use serde_json::{Value, json};
+
+use crate::ways;
 
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
@@ -46,17 +50,19 @@ const MAX_BODY: usize = 1024 * 1024;
 /// The private addresses an administrator allowed for APIs.
 type Private = Arc<Vec<String>>;
 
-pub fn all(private: Private) -> Vec<Arc<dyn Tool>> {
+pub fn all(private: Private, tunnels: Option<Tunnels>) -> Vec<Arc<dyn Tool>> {
     vec![
         Arc::new(ListTool(private.clone())),
         Arc::new(SearchTool),
         Arc::new(CallTool {
             private: private.clone(),
             writes: false,
+            tunnels: tunnels.clone(),
         }),
         Arc::new(CallTool {
             private: private.clone(),
             writes: true,
+            tunnels,
         }),
         Arc::new(ConnectTool(private.clone())),
         Arc::new(UpdateTool(private)),
@@ -313,6 +319,7 @@ impl Tool for SearchTool {
 struct CallTool {
     private: Private,
     writes: bool,
+    tunnels: Option<Tunnels>,
 }
 
 fn call_parameters(methods: &[&str]) -> Value {
@@ -399,6 +406,31 @@ fn shown(c: &Connection, args: &Value) -> String {
 }
 
 impl CallTool {
+    /// Opened last, just before the call, and never out of it.
+    async fn key(&self, ctx: &ToolCtx, c: &Connection, auth: &Auth) -> Result<Option<Key>, ToolError> {
+        let id = match (auth, c.secret_id) {
+            (Auth::None, _) => return Ok(None),
+            (_, None) => {
+                return Err(ToolError::Failed(format!(
+                    "{} has no key. The person has to choose one in My Bragnan → APIs.",
+                    c.name
+                )));
+            }
+            (_, Some(id)) => id,
+        };
+        let mut tx = ctx.db.scoped(ctx.scope).await?;
+        let reason = format!("api:{}", c.slug);
+        let key = store::key(&mut tx, &ctx.envelope, ctx.scope, id, auth.needs_login(), &reason).await;
+        tx.commit().await.map_err(db_err)?;
+        key.map(Some).map_err(|_| {
+            ToolError::Failed(format!(
+                "The saved key of {} cannot be used any more. The person has to choose another in My \
+                 Bragnan → APIs.",
+                c.name
+            ))
+        })
+    }
+
     async fn run(&self, ctx: &ToolCtx, args: &Value) -> Result<ToolOutput, ToolError> {
         let c = named(ctx, args).await?;
         if let Some(why) = unusable(&c) {
@@ -445,30 +477,6 @@ impl CallTool {
             (_, m) => Method::from_bytes(m.unwrap_or("GET").as_bytes())
                 .map_err(|_| ToolError::Invalid("unsupported method".into()))?,
         };
-        // Opened last, just before the call, and never out of it.
-        let key = match (&target.auth, c.secret_id) {
-            (Auth::None, _) => None,
-            (_, None) => {
-                return Err(ToolError::Failed(format!(
-                    "{} has no key. The person has to choose one in My Bragnan → APIs.",
-                    c.name
-                )));
-            }
-            (auth, Some(id)) => {
-                let mut tx = ctx.db.scoped(ctx.scope).await?;
-                let reason = format!("api:{}", c.slug);
-                let key =
-                    store::key(&mut tx, &ctx.envelope, ctx.scope, id, auth.needs_login(), &reason).await;
-                tx.commit().await.map_err(db_err)?;
-                Some(key.map_err(|_| {
-                    ToolError::Failed(format!(
-                        "The saved key of {} cannot be used any more. The person has to choose another in My \
-                         Bragnan → APIs.",
-                        c.name
-                    ))
-                })?)
-            }
-        };
         let request = Request {
             method: Some(method),
             path: text(args, "path").unwrap_or_default(),
@@ -477,14 +485,43 @@ impl CallTool {
             body,
             max: MAX_ANSWER,
         };
-        let answer = tokio::select! {
-            r = connect::request(&target, key, c.secret_id, request, &self.private) => r,
-            () = ctx.cancel.cancelled() => return Err(ToolError::Failed("cancelled".into())),
-        }
-        .map_err(|f| match f {
-            Failure::Invalid(m) => ToolError::Invalid(m),
-            f => ToolError::Failed(f.message(&target.host())),
-        })?;
+        // An address of the person's own network is always reached directly.
+        let public = matches!(
+            bragnan_apis::endpoint(&target.base_url, &self.private),
+            Ok((_, Policy::PublicOnly))
+        );
+        let (mut by, mut spare) = if public {
+            ways::for_site(ctx, Use::Apis, &target.host(), self.tunnels.as_ref()).await?
+        } else {
+            (None, None)
+        };
+        let answer = loop {
+            let key = self.key(ctx, &c, &target.auth).await?;
+            let net = Net {
+                private: &self.private,
+                out: by.as_ref().map(|t| &t.out),
+            };
+            let answer = tokio::select! {
+                r = connect::request(&target, key, c.secret_id, request.clone(), net) => r,
+                () = ctx.cancel.cancelled() => return Err(ToolError::Failed("cancelled".into())),
+            }
+            .map_err(|f| match (f, &by) {
+                (Failure::Invalid(m), _) => ToolError::Invalid(m),
+                (Failure::WayOut(why), Some(t)) => ways::broken(&t.label, why),
+                (f, _) => ToolError::Failed(f.message(&target.host())),
+            })?;
+            let Some(refusal) = answer.refused else {
+                break answer;
+            };
+            // The API never read the call: it is sent once more, by the way out kept for this.
+            match spare.take() {
+                Some(p) => by = Some(ways::open(&p, self.tunnels.as_ref()).await?),
+                None => {
+                    let tried = by.as_ref().map(|t| t.label.as_str());
+                    return Err(ways::refused(refusal, tried, &target.host()));
+                }
+            }
+        };
         if let Err(e) = store::record_use(&ctx.db, ctx.scope, c.id, answer.status).await {
             tracing::warn!(error = %e.message, "could not record the use of an API connection");
         }

@@ -63,6 +63,8 @@ pub const TABLES: &[Table] = &[
     t("model_routes", Member),
     t("media_routes", Member),
     t("voice_settings", Member),
+    // The member's own; those of the instance name nobody.
+    t("ways_out", Member),
     t("api_connections", Member),
     t("api_operations", Row("connection_id", "api_connections")),
     t("folders", Workspace),

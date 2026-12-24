@@ -3562,14 +3562,13 @@ impl AgentLoop<'_> {
                     .await
             }
             Ok(Err(e)) => {
-                self.finish_call(
-                    run,
-                    step.id,
-                    StepStatus::Failed,
-                    e.shown(),
-                    error_record(e.told()),
-                )
-                .await
+                let (shown, told) = (e.shown().to_owned(), e.told());
+                let record = ToolResultRecord {
+                    subject: e.into_subject(),
+                    ..error_record(told)
+                };
+                self.finish_call(run, step.id, StepStatus::Failed, &shown, record)
+                    .await
             }
             Err(_) if def.effect == Effect::Read => {
                 self.finish_call(

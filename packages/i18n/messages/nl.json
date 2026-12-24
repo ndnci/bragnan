@@ -341,6 +341,8 @@
       "retention": "Limieten en retentie",
       "network": "Netwerk en vertrouwen",
       "localModels": "Lokale modellen",
+      "waysOut": "Internetuitgangen",
+      "sharedWaysOut": "Internetuitgangen",
       "support": "Ondersteuning"
     },
     "appearance": "Weergave",
@@ -1540,6 +1542,11 @@
       "no_known_column": "Deze tabel heeft geen van de kolommen die het model kent.",
       "not_set_up": "Deze service is niet ingesteld op deze server.",
       "too_few": "Er zijn er nog niet genoeg.",
+      "wireguard_file": "Dit is geen WireGuard-bestand.",
+      "wireguard_route": "Dit bestand laat niet al het verkeer door: de “AllowedIPs” moet 0.0.0.0/0 zijn.",
+      "wireguard_endpoint": "Dit bestand geeft niet aan waar verbinding moet worden gemaakt (het “Endpoint”).",
+      "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+      "again": "Typ het opnieuw: Bragnan stuurt het niet zonder jou naar een ander adres.",
       "no_room": "Deze server heeft geen ruimte meer voor dit archief. Maak wat ruimte vrij en probeer het opnieuw.",
       "remembers_nothing": "“Onthoud voorlopig niets” staat aan in Geheugen. Zet het uit om te importeren.",
       "upload_again": "Het archief van deze import is niet meer hier. Upload het opnieuw.",
@@ -6140,6 +6147,8 @@
       "refused": "De API antwoordde met een fout.",
       "https_required": "Voer een adres in dat begint met https://.",
       "not_graphql": "Dit adres antwoordt niet als een GraphQL API.",
+      "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+      "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen.",
       "not_openapi": "Dit is geen OpenAPI-document (versie 2 of 3, JSON of YAML).",
       "no_operations": "Dit document vermeldt niets wat de API kan doen.",
       "no_schema": "De API toont zijn schema niet.",
@@ -7903,6 +7912,11 @@
         "name": "Signal-service (signal-cli)",
         "what": "Laat de assistent schrijven en antwoorden op Signal, als een Signal-account dat aan een telefoon is gekoppeld. Zodra het draait, stel je Signal in bij Beheer, Verbonden diensten, en koppel dan de telefoon.",
         "removing": "De assistent stopt met antwoorden op Signal. De sleutels van het account blijven op de schijf staan en komen terug als je het opnieuw installeert."
+      },
+      "tunnels": {
+        "name": "Tunnels (WireGuard, Tailscale)",
+        "what": "Laat de assistent websites bereiken via een verbinding thuis of een VPN, wanneer een site het adres van deze server weigert. Zodra het draait, stelt iedereen zijn eigen uitgang in bij Mijn Bragnan, Internetuitgangen.",
+        "removing": "De internetuitgangen via WireGuard of Tailscale werken dan niet meer, en wat alleen daarlangs gaat, stopt ook: er gaat niets rechtstreeks in plaats daarvan. Ze komen terug als je het opnieuw installeert."
       }
     },
     "memory": {
@@ -8631,7 +8645,10 @@
       "admin_user_role_changed": "Account een andere rol gegeven",
       "admin_autonomy_changed": "Hoeveel Bragnan zonder te vragen doet, is gewijzigd",
       "admin_kits_install": "Vroeg om een wetenschapskit te installeren",
-      "admin_kits_remove": "De-installeerde een wetenschapskit"
+      "admin_kits_remove": "De-installeerde een wetenschapskit",
+      "way_out_added": "Internetuitgang toegevoegd",
+      "way_out_changed": "Internetuitgang gewijzigd",
+      "way_out_removed": "Internetuitgang verwijderd"
     },
     "areas": {
       "admin": "administratie",
@@ -11209,6 +11226,165 @@
       "money": "Wat is uitgegeven.",
       "private": "Privéverzoeken.",
       "outside": "Robots, getrainde modellen en werkplaatsen."
+    }
+  },
+  "waysOut": {
+    "title": "Internetuitgangen",
+    "intro": "Sommige sites weigeren alles wat van een server komt. Met een andere internetuitgang zien ze een ander adres: dat van je huis, bijvoorbeeld.",
+    "sharedTitle": "Internetuitgangen voor iedereen",
+    "sharedIntro": "Ze zijn er voor elk lid van deze instantie. De eigen internetuitgang van een lid gaat voor.",
+    "fromInstance": "Van je instantie",
+    "fromInstanceIntro": "Een beheerder heeft deze voor iedereen ingesteld. Die van jou gaan voor.",
+    "add": "Internetuitgang toevoegen",
+    "empty": "Nog geen internetuitgang: elke site ziet het adres van de server.",
+    "start": "Het beste adres is dat van je huis, en het is gratis",
+    "startHint": "Sites verwachten bezoekers die thuis zijn. Ze weigeren vaak servers, en ook VPN-diensten.",
+    "others": "Bekijk de andere keuzes",
+    "order": "Voor elk gebruik geldt de eerste die aanstaat.",
+    "free": "Gratis",
+    "freeInfo": "Kost niets.",
+    "limits": "Gratis, met limieten",
+    "limitsInfo": "Een gratis abonnement met beperkt verkeer of beperkte keuze.",
+    "paid": "Betaald",
+    "paidInfo": "Vraagt een abonnement bij deze dienst.",
+    "own": "Je eigen verbinding",
+    "vpns": "VPN- en proxydiensten",
+    "needsTunnels": "Heeft het onderdeel “Tunnels” van de server nodig, dat niet is geïnstalleerd.",
+    "tunnelsMissing": "Tailscale en WireGuard hebben het onderdeel “Tunnels” van de server nodig, dat niet is geïnstalleerd.",
+    "tunnelsAsk": "Een beheerder kan het installeren.",
+    "tunnelsInstall": "Installeren",
+    "service": "Naar buiten via",
+    "chooseService": "Kies een dienst",
+    "services": {
+      "home_tailscale": {
+        "name": "Thuis, met Tailscale",
+        "about": "Een computer, een Apple TV of een klein kastje dat thuis aan blijft. Aan je router hoef je niets te veranderen.",
+        "one": "Installeer Tailscale op een apparaat dat thuis aan blijft, en log in.",
+        "two": "Open in de app op dat apparaat “Exit node” en kies “Run as exit node”.",
+        "three": "Open op de website van Tailscale “Machines”, dan de instellingen van dat apparaat, en sta het toe als exit node.",
+        "four": "Maak daar, in “Settings” en dan “Keys”, een auth key aan en plak die hier."
+      },
+      "home_router": {
+        "name": "Thuis, met mijn router",
+        "about": "Je router geeft je een bestand, en verder hoeft er niets aan te blijven. Hij moet een WireGuard-server hebben.",
+        "one": "Open in de instellingen van je router de VPN-server en zet WireGuard aan.",
+        "two": "Voeg een apparaat toe voor Bragnan: gebruik niet het bestand van je telefoon.",
+        "three": "Download het bestand en kies het hier."
+      },
+      "home_pi": {
+        "name": "Thuis, met een Raspberry Pi",
+        "about": "Voor routers zonder VPN-server: PiVPN geeft je een WireGuard-bestand.",
+        "one": "Installeer PiVPN op de Raspberry Pi en kies WireGuard.",
+        "two": "Stuur op je router de poort die PiVPN je geeft door naar de Raspberry Pi.",
+        "three": "Voeg een client toe voor Bragnan met “pivpn add” en kies het bestand hier."
+      },
+      "own_proxy": {
+        "name": "Mijn eigen proxy",
+        "about": "Een HTTP- of SOCKS5-proxy die je al hebt, op een openbaar adres."
+      },
+      "other_vpn": {
+        "name": "Een andere VPN",
+        "about": "Elke dienst die een WireGuard-bestand geeft."
+      }
+    },
+    "vpnFile": "Maak daar in je account een WireGuard-configuratiebestand aan, voor een router of voor Linux, en kies het hier.",
+    "vpnLogin": "Zoek daar in je account naar het adres en de inloggegevens van de proxy. Dit zijn vaak niet die van je account.",
+    "vpnWarning": "Strenge sites weigeren vaak ook de adressen van VPN-diensten. Dat van je huis werkt vaker, en het is gratis.",
+    "guide": "Lees hun handleiding",
+    "guideOf": "Handleiding voor {name}",
+    "label": "Naam",
+    "labelHint": "Laat je dit leeg, dan de naam van de dienst.",
+    "kind": "Soort proxy",
+    "host": "Adres",
+    "hostHint": "Je kunt een heel adres plakken, met de poort en inloggegevens.",
+    "port": "Poort",
+    "username": "Gebruikersnaam (optioneel)",
+    "password": "Wachtwoord (optioneel)",
+    "file": "WireGuard-bestand",
+    "fileHint": "Plak de tekst of kies het bestand. Het wordt versleuteld bewaard, en niemand kan het hier nog lezen.",
+    "fileChoose": "Kies het bestand",
+    "key": "Auth key van Tailscale",
+    "keyHint": "Hij wordt versleuteld bewaard. Tailscale meldt apparaten na 180 dagen af: zet om dat te voorkomen in “Machines” het verlopen van de sleutel uit voor het apparaat van Bragnan.",
+    "kept": "Bewaard. Vul dit in om het te vervangen.",
+    "device": "Apparaat waarlangs het naar buiten gaat",
+    "deviceHint": "De apparaten in je Tailscale-netwerk die anderen via zich naar buiten laten.",
+    "deviceOff": "Uit",
+    "deviceNone": "Nog geen apparaat laat anderen via zich naar buiten. Controleer stap 2 en 3 op het apparaat thuis en probeer het opnieuw.",
+    "deviceUse": "Dit gebruiken",
+    "uses": "Wat erlangs gaat",
+    "use": {
+      "pages": "Pagina's lezen",
+      "browser": "De browser",
+      "apis": "Verbonden API's",
+      "code": "Programma's"
+    },
+    "useHint": {
+      "pages": "Pagina's en documenten die je assistent leest.",
+      "browser": "Wanneer je assistent een site opent en erin klikt.",
+      "apis": "De diensten die zijn verbonden in “API's”.",
+      "code": "Programma's van de sandbox die op internet mogen."
+    },
+    "rule": "Wanneer",
+    "rules": {
+      "refused": "Wanneer een site de server weigert",
+      "sites": "Alleen voor sommige sites",
+      "always": "Altijd"
+    },
+    "ruleHint": {
+      "refused": "De server probeert het eerst. Wordt zijn adres geweigerd, dan wordt de internetuitgang één keer geprobeerd. Niets wordt langzamer.",
+      "sites": "Deze sites zien altijd de internetuitgang, de andere de server.",
+      "always": "Elke site ziet de internetuitgang. Pagina's komen op zijn snelheid binnen."
+    },
+    "codeRefused": "Een programma zegt niet dat een site het weigerde: met deze keuze gaan programma's via de server naar buiten.",
+    "sites": "Sites",
+    "sitesHint": "Eén per regel. Wat onder een site valt, telt ook mee: shop.example.com met example.com.",
+    "sitesShort": "{count, plural, one {Voor # site} other {Voor # sites}}",
+    "note": "De regels van elke site blijven gelden, en jij bent verantwoordelijk voor wat erlangs gaat. Wie de internetuitgang beheert, ziet welke sites worden bezocht, nooit wat je er schrijft.",
+    "saveCheck": "Opslaan en controleren",
+    "again": "Opnieuw controleren",
+    "edit": "Bewerken",
+    "editOf": "{name} bewerken",
+    "check": "Controleren",
+    "checkOf": "{name} controleren",
+    "remove": "{name} verwijderen",
+    "removeConfirm": "{name} verwijderen? Sites zullen het adres van de server weer zien.",
+    "enabled": "{name} gebruiken",
+    "close": "Klaar",
+    "checking": "Naar buiten via {name}…",
+    "checkingHint": "De eerste keer kan tot een minuut duren.",
+    "found": "Het werkt: sites zien {address}",
+    "foundIn": "Het werkt: sites zien {address} ({country})",
+    "seen": "Sites zien {address}",
+    "seenIn": "Sites zien {address} ({country})",
+    "checkedAt": "gecontroleerd {date}",
+    "never": "Werkt hij niet meer, dan gaat er niets via de server in plaats daarvan: je assistent zegt het je.",
+    "status": {
+      "unchecked": "Niet gecontroleerd",
+      "ok": "Werkt",
+      "same_address": "Verbergt de server niet",
+      "device": "Kies een apparaat",
+      "failed": "Werkt niet",
+      "off": "Uit"
+    },
+    "why": {
+      "unchecked": "Controleer hem om te zien welk adres sites zien.",
+      "ok": "Bij de laatste controle zagen sites zijn adres.",
+      "same_address": "Sites zien nog steeds het adres van de server, dus hij wordt niet gebruikt. Controleer of het apparaat thuis, of de proxy, het verkeer echt doorlaat.",
+      "unreachable": "Geen antwoord. Controleer of hij aanstaat, en zijn adres.",
+      "login": "De gebruikersnaam, het wachtwoord of de sleutel wordt geweigerd.",
+      "site": "Hij antwoordt, maar bereikt geen enkele site.",
+      "address": "Zijn adres staat niet op het openbare internet.",
+      "protocol": "Hij antwoordt niet zoals een proxy. Probeer de andere soort.",
+      "device": "Kies het apparaat thuis waarlangs het naar buiten gaat.",
+      "device_off": "Het apparaat thuis is uit of kan niet worden gevonden. Zet het aan en controleer opnieuw."
+    },
+    "refused": {
+      "title": "{site} weigert het adres van de server",
+      "about": "Sites doen dit vaak bij servers. Als ze het adres van je huis zagen, of dat van een VPN, zou het kunnen werken.",
+      "setUp": "Een internetuitgang instellen",
+      "turnOn": "“{name}” voor deze site gebruiken",
+      "turnedOn": "“{name}” wordt nu gebruikt wanneer een site de server weigert. Stel je vraag opnieuw.",
+      "retry": "Opnieuw vragen"
     }
   },
   "support": {

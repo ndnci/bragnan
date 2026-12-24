@@ -125,6 +125,7 @@ pub const CATALOG: &[Setting] = &[
     setting("workshop", "workshop", "settings.tabs.workshop", "The software Bragnan installed for the person, the space it takes, its snapshots, starting over.", SCREEN),
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
     setting("api_connections", "apis", "settings.tabs.apis", "APIs Bragnan can call for the person (Notion, Linear, Stripe, any REST or GraphQL API), with their keys in the vault.", SCREEN),
+    setting("ways_out", "waysOut", "settings.tabs.waysOut", "The address sites see instead of the server's, for sites that refuse it: the person's home connection, a VPN or a proxy; what goes through it and when.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
     setting("people", "people", "settings.tabs.people", "People the person shares workspaces with, and each workspace's name and icon.", SCREEN),
     setting("workspace_model_choice", "people", "modelChoice.workspace.title", "A shared space's owners and administrators: whether people may choose a model per message for work in that space, and which models (off by default).", SCREEN),
@@ -144,6 +145,7 @@ pub const CATALOG: &[Setting] = &[
     setting("single_sign_on", "signOn", "settings.tabs.signOn", "Administrators: let people sign in with an OpenID Connect identity provider.", SCREEN),
     setting("chat_app_bots", "chatApps", "settings.tabs.chatApps", "Administrators: the Telegram bot, the WhatsApp number and notifications on phones, for this server.", SCREEN),
     setting("retention", "retention", "settings.tabs.retention", "Administrators: the largest file, space per person, days in the trash, how long a sign-in or a paired device lasts, requests per minute.", SCREEN),
+    setting("shared_ways_out", "sharedWaysOut", "settings.tabs.sharedWaysOut", "Administrators: the VPN or the proxy that serves everyone, for sites that refuse the address of the server.", SCREEN),
     setting("network", "network", "settings.tabs.network", "Administrators: servers of the private network Bragnan may reach (mail, calendars, MCP, password managers, SSH), app catalogs and trusted publishers.", SCREEN),
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan, and whether beta versions are offered.", SCREEN),
     setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox, email addresses), backups and the antivirus address.", SCREEN),
@@ -172,9 +174,8 @@ pub fn needs(section: &str) -> Option<Capability> {
         "services" | "chatApps" | "githubApp" | "domains" | "addressDomain" | "outgoing" => {
             Capability::Connections
         }
-        "signOn" | "server" | "work" | "locations" | "retention" | "network" | "updates" => {
-            Capability::Server
-        }
+        "signOn" | "server" | "work" | "locations" | "retention" | "network" | "sharedWaysOut"
+        | "updates" => Capability::Server,
         _ => return None,
     })
 }

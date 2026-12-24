@@ -61,6 +61,7 @@ import { TopicsFiling } from "./TopicsFiling";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
 import { McpSettings } from "./McpSettings";
+import { SharedWaysOutSettings, WaysOutSettings } from "./WaysOutSettings";
 import { TrainingSettings } from "./TrainingSettings";
 import { WorkshopSettings } from "./WorkshopSettings";
 import { KitsSettings } from "./KitsSettings";
@@ -99,6 +100,7 @@ export const sections: Record<string, React.ComponentType> = {
   chats: ChatsSettings,
   connections: ConnectionsSettings,
   apis: ApisSettings,
+  waysOut: WaysOutSettings,
   workshop: WorkshopSettings,
   training: TrainingSettings,
   mcp: McpSettings,
@@ -136,6 +138,7 @@ export const sections: Record<string, React.ComponentType> = {
   work: ServerWorkSettings,
   retention: RetentionSettings,
   network: NetworkSettings,
+  sharedWaysOut: SharedWaysOutSettings,
   updates: UpdatesSettings,
   members: AccountsSettings,
   roles: RolesSettings,

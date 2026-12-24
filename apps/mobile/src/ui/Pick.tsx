@@ -15,6 +15,10 @@ export const SEARCH_FROM = 7;
 export interface PickOption {
   value: string;
   label: string;
+  /** A second line: what it is, what it costs. */
+  note?: string;
+  /** Cannot be chosen; its note says why. */
+  disabled?: boolean;
 }
 
 /** A field that opens a list: one answer, or several with `many`. */
@@ -69,7 +73,7 @@ export function PickList({
   const theme = useTheme();
   const [search, setSearch] = useState("");
   const words = fold(search).split(/\s+/).filter(Boolean);
-  const shown = options.filter((o) => words.every((w) => fold(o.label).includes(w)));
+  const shown = options.filter((o) => words.every((w) => fold(`${o.label} ${o.note ?? ""}`).includes(w)));
   return (
     <>
       {options.length >= SEARCH_FROM && (
@@ -89,11 +93,19 @@ export function PickList({
             <Pressable
               key={o.value}
               accessibilityRole={many ? "checkbox" : "radio"}
-              accessibilityState={{ checked: on }}
+              accessibilityState={{ checked: on, disabled: o.disabled }}
+              disabled={o.disabled}
               onPress={() => onPick(o.value)}
               style={[styles.option, { borderColor: theme.line }]}
             >
-              <Text style={[styles.text, { color: on ? theme.accent : theme.text }]}>{o.label}</Text>
+              <View style={styles.said}>
+                <Text
+                  style={[styles.text, { color: on ? theme.accent : o.disabled ? theme.muted : theme.text }]}
+                >
+                  {o.label}
+                </Text>
+                {o.note && <Text style={[styles.under, { color: theme.muted }]}>{o.note}</Text>}
+              </View>
               {on && <Text style={[styles.text, { color: theme.accent }]}>✓</Text>}
             </Pressable>
           );
@@ -236,6 +248,8 @@ function Opener({
 
 const styles = StyleSheet.create({
   text: { fontSize: 16, lineHeight: 22 },
+  said: { flex: 1, gap: 2 },
+  under: { fontSize: 13, lineHeight: 18 },
   strong: { fontWeight: "700" },
   grow: { flex: 1 },
   field: {

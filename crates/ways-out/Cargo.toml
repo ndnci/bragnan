@@ -1,0 +1,27 @@
+[package]
+name = "bragnan-ways-out"
+description = "Ways out to the internet: proxies and VPNs the traffic goes through, for the instance and for each member."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-net.workspace = true
+bragnan-tunnels.workspace = true
+bragnan-vault.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+zeroize.workspace = true

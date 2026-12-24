@@ -9,6 +9,8 @@ export type Option = {
   icon?: ReactNode;
   /** A second line: what the option is, or why it is off. */
   hint?: string;
+  /** A short mark at the end of its line: "Free". */
+  badge?: ReactNode;
   /** Other words that find it. */
   keywords?: string;
   /** Stays in the list whatever is searched ("Another provider"). */

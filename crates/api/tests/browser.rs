@@ -213,6 +213,7 @@ async fn the_owner_watches_and_takes_over_the_runs_browser() {
             env: Default::default(),
             network: true,
             allow: None,
+            out: None,
             browser: true,
         })
         .await
@@ -226,7 +227,9 @@ async fn the_owner_watches_and_takes_over_the_runs_browser() {
     .await
     .unwrap();
     let mut tx = i.db.scoped(scope).await.unwrap();
-    sessions::insert(&mut tx, scope, run, session.id()).await.unwrap();
+    sessions::insert(&mut tx, scope, run, session.id(), None)
+        .await
+        .unwrap();
     tx.commit().await.unwrap();
 
     let (s, v) = call(&i.app, i.web("GET", &base, Value::Null)).await;

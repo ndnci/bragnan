@@ -1,7 +1,8 @@
 # Bragnan in production: PostgreSQL + pgvector, the API, the worker and the web app.
 # Optional, each with its profile: Caddy in front with automatic HTTPS (`tls`, needs
 # BRAGNAN_DOMAIN), the code sandbox (`sandbox`, docs/operations/sandbox.md), the voice service
-# (`voice`, docs/operations/voice.md), the models that run on this server (`models`,
+# (`voice`, docs/operations/voice.md), the tunnels of the ways out (`tunnels`,
+# docs/guide/ways-out.md), the models that run on this server (`models`,
 # docs/operations/local-models.md), the antivirus (`antivirus`), Relaynest for addresses on the
 # instance's domain (`relaynest`, docs/operations/own-addresses.md) and the manager, which updates,
 # backs up and turns these parts on from the interface (`manager`, docs/operations/manager.md).
@@ -14,7 +15,7 @@
 #   relaynest/                           Relaynest's own secrets and API token (owned by 1000)
 #   secrets/*                            optional *_FILE secrets (SMTP password, OIDC client secret,
 #                                        Telegram and WhatsApp tokens, OAuth client secrets, the
-#                                        sandbox, voice, models and manager tokens)
+#                                        sandbox, voice, tunnels, models and manager tokens)
 #
 # Only the web app is published, on 127.0.0.1 unless BRAGNAN_HTTP_BIND says otherwise: put your
 # own reverse proxy in front, or use the tls profile. The database and the API stay on the
@@ -232,6 +233,10 @@ x-server-env: &server-env
   # without it people use their browser's speech or a model provider.
   BRAGNAN_VOICE_URL: ${BRAGNAN_VOICE_URL:-}
   BRAGNAN_VOICE_TOKEN_FILE: ${BRAGNAN_VOICE_TOKEN_FILE:-}
+  # The tunnels of the ways out (docs/guide/ways-out.md, ADR-0137): http://tunnels:8098 with
+  # `--profile tunnels`; without it a way out is a proxy, and nothing else.
+  BRAGNAN_TUNNELS_URL: ${BRAGNAN_TUNNELS_URL:-}
+  BRAGNAN_TUNNELS_TOKEN_FILE: ${BRAGNAN_TUNNELS_TOKEN_FILE:-}
   # Models that run on this server (docs/operations/local-models.md, ADR-0087): http://models:8080
   # with `--profile models`; without it every model is at a provider.
   BRAGNAN_LOCAL_MODELS_URL: ${BRAGNAN_LOCAL_MODELS_URL:-}
@@ -442,6 +447,30 @@ services:
     mem_limit: ${BRAGNAN_VOICE_MEMORY:-2g}
     cpus: ${BRAGNAN_VOICE_CPUS:-2}
     pids_limit: 128
+
+  # The tunnels of the ways out (ADR-0137): the WireGuard and Tailscale tunnels people set up, so that sites
+  # see their home's address instead of the server's. In user space: no capability, no network device. The
+  # doors of the tunnels are open to the API, the worker and the sandbox, on the internal network, each with
+  # a password; its volume holds the identity each tunnel has on Tailscale.
+  tunnels:
+    profiles: [tunnels]
+    image: ${BRAGNAN_TUNNELS_IMAGE:-ghcr.io/OWNER/bragnan-tunnels}:${BRAGNAN_VERSION:-latest}
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardening
+    environment:
+      BRAGNAN_TUNNELS_TOKEN_FILE: /run/secrets/bragnan/tunnels.token
+      BRAGNAN_TUNNELS_LOGIN_SERVER: ${BRAGNAN_TUNNELS_LOGIN_SERVER:-}
+    tmpfs:
+      - /tmp
+      - /run/bragnan-tunnels:uid=10001,gid=10001,mode=0700
+    volumes:
+      - tunnels_state:/var/lib/bragnan-tunnels
+      - ./secrets:/run/secrets/bragnan:ro
+    networks: [internal, egress]
+    # About 15 MB for each tunnel that is open.
+    mem_limit: ${BRAGNAN_TUNNELS_MEMORY:-512m}
+    pids_limit: 512
 
   # Models that run on this server (ADR-0087), with LocalAI. Off unless somebody asks for it: at
   # installation, or in Administration. Only the API and the worker reach it, with the token in
@@ -735,6 +764,7 @@ volumes:
   pgdata:
   objects:
   voice_models:
+  tunnels_state:
   local_models:
   local_models_engines:
   local_models_settings:

@@ -26,7 +26,7 @@ pub const MAX_NOTE: usize = 500;
 /// How the assistant names a part of the server: `part.voice`.
 pub const PART: &str = "part.";
 /// The parts the manager installs (`bragnan_manager::Component`, compared by a test of the API).
-pub const PARTS: [&str; 7] = [
+pub const PARTS: [&str; 8] = [
     "antivirus",
     "voice",
     "models",
@@ -34,6 +34,7 @@ pub const PARTS: [&str; 7] = [
     "relaynest",
     "search",
     "signal",
+    "tunnels",
 ];
 /// The only field of a setting of a person.
 const VALUE: &str = "value";

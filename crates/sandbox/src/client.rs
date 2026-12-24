@@ -42,6 +42,9 @@ impl std::fmt::Debug for SandboxClient {
 #[derive(Debug, Clone, serde::Deserialize)]
 pub struct Health {
     pub engine: bool,
+    /// Whether this controller knows ways out: an older one would go directly, without a word.
+    #[serde(default)]
+    pub ways_out: bool,
     /// Whether the last container started; nothing before the first one.
     #[serde(default)]
     pub starts: Option<bool>,
@@ -210,8 +213,21 @@ impl SandboxClient {
         Error::new(ErrorKind::Unavailable, "The code sandbox is not reachable.")
     }
 
+    /// Refuses a way out that the controller would not take: one of before ADR-0137 reads the request without
+    /// it, and everything would go directly.
+    async fn knows(&self, out: Option<&bragnan_net::way_out::Written>) -> Result<(), Error> {
+        if out.is_none() || self.health().await?.ways_out {
+            return Ok(());
+        }
+        Err(Error::new(
+            ErrorKind::Unavailable,
+            "The code sandbox is older than Bragnan and does not know ways out: update it.",
+        ))
+    }
+
     /// Runs a program; the error message is safe to show.
     pub async fn run(&self, req: &RunRequest) -> Result<RunResult, Error> {
+        self.knows(req.out.as_ref()).await?;
         let url = self.endpoint("v1/runs")?;
         // The run's own limit, the queue and the container's start and stop.
         let limit = u64::from(
@@ -276,6 +292,7 @@ impl SandboxClient {
 
     /// Opens a workshop, creating its home the first time; returns its session.
     pub async fn open_workshop(&self, id: Uuid, req: &OpenRequest) -> Result<SandboxSession, Error> {
+        self.knows(req.out.as_ref()).await?;
         let v: Value = self
             .send(
                 reqwest::Method::POST,
@@ -472,6 +489,7 @@ impl SandboxClient {
 
     /// Starts a program that answers JSON-RPC on its standard streams (an MCP server over stdio).
     pub async fn open_session(&self, req: &SessionRequest) -> Result<SandboxSession, Error> {
+        self.knows(req.out.as_ref()).await?;
         // The queue, the network and the container's start.
         let v: Value = self
             .send(

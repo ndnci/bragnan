@@ -326,6 +326,7 @@ function List(props: { list: ListState; chosen: string[]; nothing?: ReactNode; f
             </span>
             {o.hint && <span className="block text-[11px] leading-4 opacity-70">{o.hint}</span>}
           </span>
+          {o.badge && <span className="inline-flex h-[1lh] shrink-0 items-center">{o.badge}</span>}
           {on && <CheckIcon size={11} className="h-[1lh] shrink-0 opacity-60" />}
         </span>
       </Combobox.Option>

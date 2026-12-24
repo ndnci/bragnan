@@ -240,6 +240,7 @@ pub const THINGS: &[Thing] = &[
     thing("Drives", "/account/drives", "Google Drive, OneDrive, Dropbox, Nextcloud, S3 and others, beside Files.").needs(Needs::Account(Account::Drive)).role(Capability::Connect),
     thing("GitHub", "/account/github", "Issues, pull requests and code of the person's repositories.").needs(Needs::Account(Account::Github)).role(Capability::Connect),
     thing("API connections", "/account/apis", "Any REST or GraphQL service with its key in the vault: Notion, Linear, Stripe and others.").needs(Needs::Account(Account::Api)).role(Capability::Connect),
+    thing("Ways out", "/account/ways-out", "When a site refuses the address of this server, it can see another one: the connection of the person's home (Tailscale, or a WireGuard file of their internet box), which is free, a VPN or a proxy. They choose what goes through it and when: always, for some sites, or only when a site refuses. A card under the answer offers it when a site refused. You never add, change or turn one on by yourself.").role(Capability::Connect),
     thing("MCP servers", "/account/mcp", "Tools of other programs through the Model Context Protocol.").needs(Needs::Account(Account::Mcp)).role(Capability::Connect),
     thing("Chat apps", "/account/chats", "Talk to Bragnan from Telegram, WhatsApp, Discord, Slack, Signal, Matrix, Teams, SMS and others, and get notifications there.").needs(Needs::ChatApp),
     // Other ways in.
@@ -271,6 +272,7 @@ pub const THINGS: &[Thing] = &[
     thing("Backups and optional parts", "/admin/server", "Backups now or every night, which ones are kept, going back to one for everybody, antivirus, voice, code sandbox, email addresses, how much memory each service of Bragnan may take, restarting Bragnan or the server itself. Only a person can restore a backup, change that memory or restart either, from that screen.").role(Capability::Server),
     thing("Server activity", "/admin/work", "What the server uses (processor, memory, disk, graphics cards, each part) and everything it works on, for everybody, with what takes longer than it should; only a person can stop something, from that screen.").role(Capability::Server),
     thing("Updates", "/admin/updates", "New versions, what they change, installing one; which ones install themselves, and at what time.").role(Capability::Server),
+    thing("Ways out for everyone", "/admin/shared-ways-out", "A VPN or a proxy that serves all members, for sites that refuse the address of this server. Tailscale and WireGuard need the “Tunnels” part, installed in Administration, Server.").role(Capability::Server),
     thing("Domains and proxies", "/admin/network", "Which proxies are trusted for the visitors' addresses (Cloudflare is recognised), and what private servers may be reached.").role(Capability::Server),
 ];
 

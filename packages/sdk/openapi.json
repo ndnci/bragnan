@@ -28395,6 +28395,243 @@
         }
       }
     },
+    "/api/v1/ways-out": {
+      "get": {
+        "tags": [
+          "ways-out"
+        ],
+        "operationId": "listWaysOut",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WayOutList"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ways-out"
+        ],
+        "operationId": "addWayOut",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewWayOut"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WayOut"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ways-out/{id}": {
+      "delete": {
+        "tags": [
+          "ways-out"
+        ],
+        "operationId": "deleteWayOut",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "ways-out"
+        ],
+        "operationId": "updateWayOut",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WayOutChanges"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WayOut"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ways-out/{id}/check": {
+      "post": {
+        "tags": [
+          "ways-out"
+        ],
+        "summary": "Goes out by it once, to see the address sites see. Takes up to a minute the first time with a tunnel.",
+        "operationId": "checkWayOut",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "What was seen, in `way.status`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WayOutCheck"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workshop": {
       "get": {
         "tags": [
@@ -45644,6 +45881,82 @@
           }
         }
       },
+      "NewWayOut": {
+        "type": "object",
+        "required": [
+          "label",
+          "service",
+          "kind",
+          "uses",
+          "rule"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "exit_node": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instance": {
+            "type": "boolean",
+            "description": "For everyone: asks for the right to manage the server."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/WayOutKind"
+          },
+          "label": {
+            "type": "string"
+          },
+          "port": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "rule": {
+            "$ref": "#/components/schemas/WayOutRule"
+          },
+          "secret": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The password of a proxy, the WireGuard file, or the key of Tailscale."
+          },
+          "service": {
+            "type": "string"
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WayOutUse"
+            }
+          }
+        }
+      },
       "NewWebDavDrive": {
         "type": "object",
         "required": [
@@ -47242,6 +47555,10 @@
             "type": "boolean",
             "description": "Models that run on this server (ADR-0087)."
           },
+          "tunnels": {
+            "type": "boolean",
+            "description": "The WireGuard and Tailscale tunnels of the ways out (ADR-0137)."
+          },
           "voice": {
             "type": "boolean",
             "description": "Speech on this server."
@@ -47255,7 +47572,8 @@
           "current_version",
           "services",
           "stops_services",
-          "offers_models"
+          "offers_models",
+          "offers_tunnels"
         ],
         "properties": {
           "change": {
@@ -47293,6 +47611,10 @@
           "offers_models": {
             "type": "boolean",
             "description": "The template has the service that runs models on this server; older ones do not."
+          },
+          "offers_tunnels": {
+            "type": "boolean",
+            "description": "The template has the service that keeps tunnels open; older ones do not."
           },
           "platform": {
             "type": [
@@ -51464,7 +51786,8 @@
           "sandbox",
           "relaynest",
           "search",
-          "signal"
+          "signal",
+          "tunnels"
         ]
       },
       "ServerComponentStatus": {
@@ -56908,6 +57231,294 @@
           }
         ]
       },
+      "WayOut": {
+        "type": "object",
+        "description": "A way out as the screens show it: never its secret.",
+        "required": [
+          "id",
+          "instance",
+          "label",
+          "service",
+          "kind",
+          "host",
+          "port",
+          "username",
+          "exit_node",
+          "has_secret",
+          "uses",
+          "rule",
+          "sites",
+          "enabled",
+          "status",
+          "seen_address",
+          "seen_country",
+          "checked_at"
+        ],
+        "properties": {
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "exit_node": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The device the traffic goes out by, with Tailscale."
+          },
+          "has_secret": {
+            "type": "boolean"
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of a proxy."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "instance": {
+            "type": "boolean",
+            "description": "Of the instance: it serves everyone. Otherwise the caller's own."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/WayOutKind"
+          },
+          "label": {
+            "type": "string"
+          },
+          "port": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "rule": {
+            "$ref": "#/components/schemas/WayOutRule"
+          },
+          "seen_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The address and the country sites see, at the last check."
+          },
+          "seen_country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service": {
+            "type": "string",
+            "description": "What was chosen in the list, for its name and its guide."
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "`unchecked`, `ok`, `same_address` (sites still see the server's), or why nothing came through:\n`unreachable`, `login`, `site`, `address`, `protocol`."
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WayOutUse"
+            }
+          }
+        }
+      },
+      "WayOutChanges": {
+        "type": "object",
+        "description": "What is given is changed. A new secret takes the place of the one kept; without one, that one stays.",
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "exit_node": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "port": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "rule": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WayOutRule"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secret": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sites": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uses": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WayOutUse"
+            }
+          }
+        }
+      },
+      "WayOutCheck": {
+        "type": "object",
+        "required": [
+          "way",
+          "devices"
+        ],
+        "properties": {
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WayOutDevice"
+            },
+            "description": "To choose from, when `way.status` is `device`: none means that no device lets others out yet."
+          },
+          "way": {
+            "$ref": "#/components/schemas/WayOut"
+          }
+        }
+      },
+      "WayOutDevice": {
+        "type": "object",
+        "description": "A device of the person's Tailscale network that lets others go out by it.",
+        "required": [
+          "address",
+          "name",
+          "system",
+          "online"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "What `exit_node` takes."
+          },
+          "name": {
+            "type": "string"
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "system": {
+            "type": "string",
+            "description": "`windows`, `macOS`, `tvOS`, `linux`…"
+          }
+        }
+      },
+      "WayOutKind": {
+        "type": "string",
+        "description": "How the traffic goes out.",
+        "enum": [
+          "http",
+          "socks5",
+          "wireguard",
+          "tailscale"
+        ]
+      },
+      "WayOutList": {
+        "type": "object",
+        "required": [
+          "ways",
+          "tunnels"
+        ],
+        "properties": {
+          "tunnels": {
+            "type": "boolean",
+            "description": "Whether this instance keeps tunnels open: a WireGuard file and Tailscale need it."
+          },
+          "ways": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WayOut"
+            },
+            "description": "The caller's own first, then those of the instance."
+          }
+        }
+      },
+      "WayOutRule": {
+        "type": "string",
+        "enum": [
+          "always",
+          "sites",
+          "refused"
+        ]
+      },
+      "WayOutUse": {
+        "type": "string",
+        "description": "What can go through a way out.",
+        "enum": [
+          "pages",
+          "browser",
+          "apis",
+          "code"
+        ]
+      },
       "WebhookAccepted": {
         "type": "object",
         "required": [
@@ -57395,6 +58006,10 @@
     {
       "name": "automations",
       "description": "Scheduled, event and webhook automations, their runs and history"
+    },
+    {
+      "name": "ways-out",
+      "description": "Ways out to the internet: the proxies and VPNs requests go through, so that sites see another address"
     },
     {
       "name": "drives",

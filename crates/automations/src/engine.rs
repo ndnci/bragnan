@@ -48,7 +48,7 @@ pub trait RunStarter: Send + Sync {
     /// sites; the implementation narrows them to what the instance allows. Errors:
     /// `Unavailable` (try again), `RateLimited` (busy), `Forbidden` with a field error naming why
     /// it cannot run here (`sandbox:missing`, `sandbox:internet_off`), `Validation`.
-    fn run_script<'a>(&'a self, _req: RunRequest) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, _scope: Scope, _req: RunRequest) -> ScriptFuture<'a> {
         Box::pin(async {
             Err(Error {
                 kind: ErrorKind::Forbidden,
@@ -689,7 +689,11 @@ async fn run_script(
         "data": c.input,
     });
     let req = script::request(&s.language, &s.code, &s.sites, &c.script_state, &input);
-    let result = match starter.run_script(req).await {
+    let owner = Scope {
+        tenant_id: c.tenant_id,
+        user_id: c.user_id,
+    };
+    let result = match starter.run_script(owner, req).await {
         Ok(r) => r,
         Err(e) if e.kind == ErrorKind::RateLimited => return Ok(Outcome::Later("sandbox_busy")),
         Err(e) if e.kind == ErrorKind::Unavailable => {
