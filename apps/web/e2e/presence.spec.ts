@@ -3075,6 +3075,50 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await other.close();
 });
 
+test("a hosted instance: the way back to the subscription, and the hosting account first to sign in", async () => {
+  // What the server says when a service hosts it (crates/api/tests/oidc.rs); this one is not hosted.
+  const hosting = "https://hosting.example.test/account";
+  const adding = (path: string, more: object) =>
+    page.route(path, async (route) => {
+      const response = await route.fetch();
+      if (!response.ok()) return route.fulfill({ response });
+      await route.fulfill({ response, json: { ...(await response.json()), ...more } });
+    });
+  await adding("**/api/v1/me", { hosting_account_url: hosting });
+  await adding("**/api/v1/auth/oidc", { first: true });
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  const back = page.getByRole("menuitem", { name: "Subscription and account" });
+  await expect(back).toHaveAttribute("href", hosting);
+  await page.screenshot({ path: "e2e/.results/hosted-menu.png" });
+  const menu = await (await still()).include('[role="menu"]').analyze();
+  expect(menu.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+  await page.keyboard.press("Escape");
+
+  // Someone who is signed out sees the account of the hosting before the fields for a password.
+  const other = await page.context().browser()!.newContext();
+  const visitor = await other.newPage();
+  await visitor.route("**/api/v1/auth/oidc", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...(await response.json()), first: true } });
+  });
+  await visitor.goto("/login");
+  const provider = visitor.getByRole("link", { name: "Continue with Test ID" });
+  await expect(provider).toHaveCount(1);
+  const field = visitor.getByRole("textbox", { name: "Email" });
+  expect((await provider.boundingBox())!.y).toBeLessThan((await field.boundingBox())!.y);
+  await visitor.screenshot({ path: "e2e/.results/hosted-login.png" });
+  await other.close();
+
+  await page.unroute("**/api/v1/me");
+  await page.unroute("**/api/v1/auth/oidc");
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  await expect(page.getByRole("menuitem", { name: "Sign out of this device" })).toBeVisible();
+  await expect(back).toHaveCount(0);
+  await page.keyboard.press("Escape");
+});
+
 test("passkeys: add one with the device, sign in with it alone, then remove it", async () => {
   // Chrome's virtual authenticator stands in for a fingerprint reader that always says yes.
   const cdp = await page.context().newCDPSession(page);
