@@ -18257,7 +18257,7 @@
         "insertTooLong": "შეტყობინება გადააჭარბებს {max, number} სიმბოლოს. ეს ტექსტი რჩება დანართად.",
         "pastedText": "ჩასმული ტექსტი {n}",
         "see": "იხილეთ დანართი „{name}“.",
-        "characters": "{count, plural, one {# character} other {# characters}}",
+        "characters": "{count, plural, one {# სიმბოლო} other {# სიმბოლო}}",
         "cut": "აქ ნაჩვენებია მხოლოდ დასაწყისი. მთელი ფაილი გაიგზავნება.",
         "tooMany": "შეტყობინება იღებს მაქსიმუმ {max, number} ფაილს: წაშალეთ {over, number}."
       },

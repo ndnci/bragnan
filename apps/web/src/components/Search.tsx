@@ -8,12 +8,11 @@ import { unwrap } from "@bragnan/sdk";
 import { useQuery } from "@tanstack/react-query";
 import { useMessages, useTranslations } from "next-intl";
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { can } from "@/lib/access";
+import { sectionsFor } from "@/lib/access";
 import { api, useMe } from "@/lib/api";
 import { menuFor, placesApart } from "@/lib/menu";
 import { rich } from "@/lib/rich";
 import { matchesSearch, messageStrings } from "@/lib/search";
-import { settingsTabs } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 
 const [store, spotlight] = createSpotlight();
@@ -53,7 +52,8 @@ export function Search() {
   const [query, setQuery] = useState("");
   const [q] = useDebouncedValue(query.trim(), 200);
   const live = q.length >= MIN_LIVE;
-  const role = useMe().data?.role;
+  const me = useMe().data;
+  const role = me?.role;
 
   const files = useQuery({
     queryKey: ["search", "files", q],
@@ -98,8 +98,7 @@ export function Search() {
       .filter((r) => matchesSearch(query, r.label, r.description)),
   );
   const settings: Result[] = rank(
-    settingsTabs
-      .filter((tab) => !tab.needs || can(role, tab.needs))
+    sectionsFor(me)
       .map(({ id, panel, icon: Icon, search }) => ({
         key: `settings-${id}`,
         label: ts(id),

@@ -141,6 +141,7 @@ pub const CATALOG: &[Setting] = &[
     setting("outgoing_email", "outgoing", "settings.tabs.outgoing", "Administrators: the email account (SMTP) this server sends notifications from.", SCREEN),
     setting("address_domain", "addressDomain", "settings.tabs.addressDomain", "Administrators: the domain people's own addresses are at, its mail provider and DNS records.", SCREEN),
     setting("domains", "domains", "settings.tabs.domains", "Administrators: the domains that open this Bragnan (proved through DNS), which one is the main one, and which one people's addresses use.", SCREEN),
+    setting("subscription", "subscription", "settings.tabs.subscription", "The owner of an instance that a hosting service runs: the plan and its price, the state of the payment, what is used of the plan, and the way to a larger one, to the invoices and to the card. Every change is confirmed at the hosting service. An instance people host themselves has nothing of the kind, and nothing to pay for Bragnan.", SCREEN),
     setting("connected_services", "services", "settings.tabs.services", "Administrators: register this Bragnan with Google, Microsoft and Dropbox, so that people can connect their email, calendars and drives by signing in.", SCREEN),
     setting("single_sign_on", "signOn", "settings.tabs.signOn", "Administrators: let people sign in with an OpenID Connect identity provider.", SCREEN),
     setting("chat_app_bots", "chatApps", "settings.tabs.chatApps", "Administrators: the Telegram bot, the WhatsApp number and notifications on phones, for this server.", SCREEN),
@@ -165,6 +166,7 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 pub fn needs(section: &str) -> Option<Capability> {
     Some(match section {
         "members" => Capability::People,
+        "subscription" => Capability::Owners,
         "roles" => Capability::Roles,
         "audit" => Capability::Audit,
         "providers" | "localModels" | "voices" | "memory" => Capability::Models,
