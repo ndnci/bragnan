@@ -315,6 +315,7 @@
       "connections": "Bağlı hesaplar",
       "voice": "Ses",
       "import": "İçe Aktar",
+      "backups": "Yedekler",
       "providers": "Paylaşılan modeller",
       "limits": "Sınırlar ve fiyatlar",
       "voices": "Ses modelleri",
@@ -937,6 +938,17 @@
       "container": "gVisor olmadan",
       "unreachable": "Yanıt vermiyor",
       "initial": "Burada birini değiştirene kadar bunlar sunucunun başlangıç ayarlarıdır.",
+      "limits": {
+        "title": "Sınırlar",
+        "intro": "Bu sunucuda {memory} bellek ve {processors} var. Boş bırakılan bir alan sunucuyu takip eder ve onunla birlikte değişir. Değişiklikler bundan sonra başlayanlar için geçerlidir: açık olan hiçbir şey durdurulmaz.",
+        "processors": "{count, plural, one {# işlemci} other {# işlemci}}",
+        "auto": "Otomatik: {value}",
+        "recommended": "Burada önerilen: {value}. {min} ile {max} arasında.",
+        "fixed": "Sunucuda, kum havuzunun ortamında ayarlanmış: orada değiştirilir.",
+        "tooMuch": "Her şey aynı anda açıkken, bu sunucunun belleği yetmeyebilir: programlar bitmeden durdurulur.",
+        "save": "Sınırları kaydet",
+        "allAuto": "Otomatiğe dön"
+      },
       "internet": {
         "label": "Programlar için internet erişimi",
         "hint": "Programlar ve MCP sunucuları, kum havuzunun izin verdiği sitelere erişebilir. Her kullanım, kişi izin vermedikçe önce kişiye sorar.",
@@ -1368,8 +1380,8 @@
       "token_url": "Token veren adresi girin.",
       "not_the_login_site": "Girişin kendi sitesini (veya onun bir alt alan adını) kullanın.",
       "unsafe_archive": "Bu arşiv güvenli bir şekilde açılamıyor: dışarıya giden yollar içeriyor veya hasarlı.",
-      "not_an_archive": "Bir zip veya tar.gz arşivi seçin.",
-      "not_from_an_agent": "Bu arşiv OpenClaw, Hermes Agent, Claude Code veya bir ChatGPT dışa aktarmasından değil.",
+      "not_an_archive": "Bir zip, tar.gz veya asistanınızın dışa aktardığı dosyayı seçin.",
+      "not_from_an_agent": "Bu dosyada Bragnan'ın okuyabileceği bir asistan tanınmadı. Verilerini nasıl alacağınızı yukarıdaki listeden kontrol edin.",
       "invalid_card_number": "Bu geçerli bir kart numarası değil.",
       "invalid_expiry": "Son kullanma tarihini AA/YY olarak yazın.",
       "invalid_cvc": "Güvenlik kodu 3 veya 4 hanelidir.",
@@ -1530,7 +1542,25 @@
       "nothing_to_keep": "Bu yanıtta uygulama olarak saklanacak bir şey yok: ayar, miktar veya API içermiyor.",
       "api_gone": "Bu yanıtın kullandığı bir API artık bağlı değil. Önce onu yeniden bağlayın.",
       "personal_data": "Bu uygulama kişisel bir şey içeriyor: düzeltilmesini isteyin veya olduğu gibi gönderdiğinizi söyleyin.",
-      "no_room": "Bu sunucuda bu arşiv için yer yok. Biraz yer açın, ardından tekrar deneyin."
+      "no_room": "Bu sunucuda bu arşiv için yer yok. Biraz yer açın, ardından tekrar deneyin.",
+      "remembers_nothing": "Bellek'te “Şimdilik hiçbir şey hatırlamayın” açık. İçe aktarmak için kapatın.",
+      "upload_again": "Bu içe aktarmanın arşivi artık burada değil. Tekrar yükleyin.",
+      "import_not_waiting": "Bu içe aktarma artık yanıtınızı beklemiyor.",
+      "archive_needed": "Bu içe aktarmanın hâlâ arşivine ihtiyacı var.",
+      "nothing_to_undo": "Bu içe aktarma geri alınabilecek bir şey getirmedi.",
+      "import_under_way": "Bir içe aktarma devam ediyor. Bitene kadar bekleyin.",
+      "request_under_way": "Bragnan sizin için çalışıyor. Bitene kadar bekleyin veya durdurun.",
+      "going_back": "Bir yedeğe geri dönüyorsunuz. Bitene kadar bekleyin.",
+      "backup_under_way": "Zaten bir yedekleme yapılıyor.",
+      "too_many_backups": "Zaten en fazla sayıda yedeğiniz var. Önce birini silin.",
+      "backup_in_use": "Bu yedek şu anda kullanılıyor.",
+      "backup_not_ready": "Bu yedek henüz hazır değil.",
+      "backup_gone": "Bu yedeğin dosyası artık sunucuda değil.",
+      "backup_too_new": "Bu yedek, Bragnan'ın daha yeni bir sürümü tarafından oluşturuldu. Önce Bragnan'ı güncelleyin.",
+      "damaged_backup": "Bu yedek hasarlı: geri yüklenemiyor.",
+      "backup_encrypted": "Bu yedek şifreli ve onu açan anahtar bu sunucuda değil. Sunucu üzerinden geri yükleyin.",
+      "backup_no_checksum": "Bu yedeğin sağlama toplamı yok, bu nedenle eksiksiz olduğu bilinmiyor. Sunucu üzerinden geri yükleyin.",
+      "backup_no_room": "Bu yedeği güvenli bir şekilde geri yüklemek için diskte çok az yer kaldı."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -2713,6 +2743,7 @@
       "instance": {
         "strain": "Sunucu zorlanıyor",
         "sandbox_off": "Kod korumalı alanı kapalı",
+        "sandbox_limits": "Kod kum havuzunun sınırları",
         "update": "Bragnan Güncellemesi",
         "slow_request": "Yavaş istek",
         "feature_request": "Özellik talebi",
@@ -4689,6 +4720,26 @@
           "publications": "Kataloğa gönderilen uygulama ve becerilerin kabul edilip edilmediğini sorma",
           "other": "Başka bir şey"
         }
+      },
+      "web_search": {
+        "title": "Web arama",
+        "ok": "Bragnan, web'de {service} ile arama yapar.",
+        "off": "Hiçbir arama hizmeti ayarlanmamış. Bragnan, adresi olduğunda bir sayfayı okuyabilir ancak bir sayfa arayamaz.",
+        "warning": "Bu sunucunun arama hizmeti adresinde yanıt vermiyor. Bragnan, yanıt verene kadar web'de arama yapamaz.",
+        "action": "Web aramayı ayarlayın"
+      },
+      "memory_search": {
+        "title": "Bellek araması",
+        "ok": "Anılar ve dosyalar, sadece sözcükleriyle değil, anlamlarıyla da bulunur.",
+        "preparing": "Model mevcut ve Bragnan'ın bildikleri onun için hazırlanıyor. O zamana kadar arama yalnızca sözcükleri kullanır.",
+        "off": "Bunun için bir model kurulmamış: anılar ve dosyalar yalnızca sözcükleriyle bulunur.",
+        "action": "Bellek aramayı ayarlayın"
+      },
+      "chat_apps": {
+        "title": "Sohbet uygulamaları",
+        "ok": "İnsanlar Bragnan ile şuradan konuşabilir: {apps}.",
+        "off": "Hiçbir sohbet uygulaması ayarlanmamış, bu nedenle kimse Bragnan ile Telegram, WhatsApp veya başka bir uygulamadan konuşamaz.",
+        "action": "Bir sohbet uygulaması ayarlayın"
       }
     },
     "engineSays": "Motorun yanıtladığı",
@@ -7404,9 +7455,37 @@
   },
   "agentImports": {
     "title": "Başka bir asistandan içe aktar",
-    "intro": "OpenClaw, Hermes Agent, Claude Code veya ChatGPT'den talimatlarınızı, hafızanızı, becerilerinizi, konuşmalarınızı ve anahtarlarınızı getirin. Hiçbir şey içe aktarılmadan önce her şeyi görürsünüz.",
-    "sources": "Asistanı durdurun, ardından klasörünün (~/.openclaw, ~/.hermes veya ~/.claude) zip ya da tar.gz arşivini veya ChatGPT'nin size gönderdiği veri dışa aktarımını yükleyin. İçe aktardığınız arşiv, siz silene kadar şifreli olarak saklanır: yolda hiçbir şey kaybolamaz.",
-    "choose": "Bir arşiv seç",
+    "intro": "Başka bir asistandan talimatlarınızı, belleğinizi, konuşmalarınızı, otomasyonlarınızı, görevlerinizi, becerilerinizi, dosyalarınızı ve anahtarlarınızı getirin. Hiçbir şey içe aktarılmadan önce her şeyi görürsünüz.",
+    "sources": "Klasörünün bir zip veya tar.gz dosyasını ya da dışa aktardığı dosyayı olduğu gibi yükleyin: Bragnan hangi asistandan geldiğini kendi başına görür. İçe aktardığınız arşiv, siz silene kadar şifreli olarak saklanır: yolda hiçbir şey kaybolamaz.",
+    "from": "Hangi asistandan geliyorsunuz?",
+    "fromHint": "Verilerinin nerede olduğunu görmek için. Bragnan onu kendi başına tanır.",
+    "how": {
+      "openclaw": "Durdurun, ardından tüm ~/.openclaw klasörünü zip veya tar.gz yapın. Kendi yedekleme komutu eski konuşmaları atlar. Bragnan ayrıca klasörü sunucusundan (SSH) da alabilir.",
+      "hermes": "Durdurun, ardından tüm ~/.hermes klasörünü zip veya tar.gz yapın. Bir profili dışa aktarmak konuşmaları atlar. Bragnan ayrıca klasörü sunucusundan (SSH) da alabilir.",
+      "claude_code": "~/.claude klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "chatgpt": "ChatGPT'de: Ayarlar, Veri kontrolleri, Verileri dışa aktar. E-postayla bir zip bağlantısı gelir. Birden fazla zip varsa, bunları birbiri ardına içe aktarın.",
+      "claude": "Claude'da: Ayarlar, Gizlilik, Verileri dışa aktar. Birden fazla zip (konuşmalar, projeler, bellek) varsa, bunları birbiri ardına içe aktarın. Gönderdiğiniz dosyalar bunun içinde değildir.",
+      "gemini": "takeout.google.com'da: Etkinliğim'i seçin, yalnızca Gemini Uygulamaları'nı ve format olarak JSON'u seçin. Google, bir sorunun hangi konuşmada olduğunu söylemez: yakın zamanda sorulanlar bir araya getirilir.",
+      "grok": "Grok'ta: Ayarlar, Veri kontrolleri, Verilerinizi indirin. Zip'i olduğu gibi içe aktarın.",
+      "deepseek": "DeepSeek'te: Ayarlar, Veri, Verileri dışa aktar. Zip'i olduğu gibi içe aktarın.",
+      "mistral": "admin.mistral.ai'de, Hesap: verilerinizi dışa aktarın. Zip'i olduğu gibi içe aktarın.",
+      "perplexity": "Perplexity'de: Ayarlar, verilerinizi dışa aktarın. Soruları ve cevapları içerir, kaynaklarını değil.",
+      "openbot": "OpenBot'ta: geçmiş ve dosyalar işaretliyken bir aktarım dosyası oluşturun. Parolalar ve anahtarlar asla bunun içinde değildir.",
+      "nanobot": "Durdurun, ardından tüm ~/.nanobot klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "zeroclaw": "Durdurun, ardından tüm ~/.zeroclaw klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "nullclaw": "Durdurun, ardından tüm ~/.nullclaw klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "picoclaw": "Durdurun, ardından tüm ~/.picoclaw klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "nanoclaw": "Durdurun, ardından data ve groups klasörlerini birlikte zip veya tar.gz yapın ya da bırakın, Bragnan bulundukları sunucudan (SSH) alsın.",
+      "open_webui": "En iyisi, webui.db ve yüklemeleri içeren veri klasörüdür. O olmadan, ayarlarındaki tüm sohbetlerin dışa aktarımı yalnızca konuşmaları içerir.",
+      "librechat": "Her seferinde bir konuşmayı JSON olarak dışa aktarır: birkaçını bir zip'e koyarak birlikte içe aktarın.",
+      "lobehub": "Ayarlarında, tüm verilerinizi dışa aktarın: bir JSON dosyası. Dosyalarınız ve bilgi tabanlarınız bunun içinde değildir.",
+      "anythingllm": "anythingllm.db içeren depolama klasörü, bir zip içinde. Sohbet dışa aktarımı çoğunu atlar.",
+      "khoj": "Ayarlarında, sohbetlerinizi dışa aktarın: bir JSON dosyası.",
+      "goose": "~/.local/share/goose klasörü, sessions/sessions.db ile birlikte bir zip içinde.",
+      "jan": "Veri klasörü bir zip içinde: ayarlar nerede olduğunu söyler. Threads klasörü bunun içindedir.",
+      "chatbox": "Ayarlarında, Veri yedekleme: konuşmalar dahil her şeyi dışa aktarın."
+    },
+    "choose": "Bir dosya seçin",
     "uploading": "Arşiv yükleniyor",
     "reading": "Arşiv okunuyor…",
     "history": "İçe aktarımlarınız",
@@ -7416,14 +7495,36 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Sizi bekliyor",
       "running": "İçe aktarılıyor",
       "done": "İçe aktarıldı",
       "failed": "Durduruldu",
-      "cancelled": "İptal edildi"
+      "cancelled": "İptal edildi",
+      "undoing": "Geri alınıyor",
+      "undone": "Geri alındı"
     },
     "layers": {
       "profile": "Hakkınızda",
@@ -7647,6 +7748,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Başka bir klasör"
       },
       "path": "Klasör",
@@ -7694,7 +7799,9 @@
       "running": "Seçtikleriniz içe aktarılıyor. Bu sayfadan ayrılabilirsiniz.",
       "done": "Seçtiğiniz her şey artık Bragnan'da.",
       "failed": "İçe aktarma bitmeden durdu. O ana kadar içe aktarılanlar kalır.",
-      "cancelled": "Bu içe aktarma iptal edildi: ondan başka bir şey gelmez."
+      "cancelled": "Bu içe aktarma iptal edildi: ondan başka bir şey gelmez.",
+      "undoing": "Getirdikleri geri alınıyor. Bu sayfadan ayrılabilirsiniz.",
+      "undone": "Getirdikleri geri alındı. Orijinal arşiv, tekrar içe aktarmak için duruyor."
     },
     "platformInfo": "Bu sohbetin içe aktarıldığı asistan.",
     "cards": {
@@ -7743,6 +7850,7 @@
       "titleFailed": "{platform} içe aktarımı durdu",
       "titleDone": "{platform} içe aktarıldı",
       "names": {
+        "backup": "Şu an sahip olduklarınızın yedeği",
         "memory": "Talimatlar ve bellek",
         "skills": "Beceriler",
         "secrets": "Parolalar ve anahtarlar",
@@ -7759,7 +7867,8 @@
       "failed": "İçe aktarılmış olanlar yerinde ve arşiv duruyor. Tekrar deneyin: içe aktarma kaldığı yerden devam eder ve hiçbir şey iki kez eklenmez.",
       "progress": "İçe aktarma ilerlemesi",
       "show": "Adımları gör",
-      "see": "Sonucu gör"
+      "see": "Sonucu gör",
+      "backupHint": "Bragnan'da sahip olduğunuz her şey, böylece ona geri dönebilirsiniz."
     },
     "check": {
       "whole": "Arşivin içerdiği her şey burada",
@@ -7780,6 +7889,23 @@
       "hint": "Yalnızca sizin için şifreli olarak saklanır. Hiçbir şeyin eksik olmadığından emin olduğunuzda silin.",
       "download": "İndir",
       "confirm": "Orijinal arşiv silinsin mi? İçe aktarılanlar kalır, ancak içe aktarılmayanlar artık ondan alınamaz."
+    },
+    "undo": {
+      "button": "Bu içe aktarmayı geri alın",
+      "title": "{platform} kaynağından içe aktarma geri alınsın mı?",
+      "message": "Getirdiği her şey gider: konuşmalar, bellek ve Bragnan'ın ondan öğrendikleri, otomasyonlar, görevler, beceriler, parolalar ve anahtarlar. Dosyaları çöp kutusuna gider. Daha önce sahip olduklarınız ve o zamandan beri yaptıklarınız kalır. Şu an sahip olduklarınız önce yedeklenir ve orijinal arşiv kalır.",
+      "confirm": "İçe aktarmayı geri alın",
+      "running": "{platform} kaynağından içe aktarma geri alınıyor",
+      "steps": {
+        "backup": "Şu an sahip olduklarınızın yedeği",
+        "undo": "İçe aktarmanın getirdikleri geri alınıyor"
+      },
+      "closable": "Bu sayfadan ayrılabilirsiniz: kendi kendine devam eder.",
+      "done": "{platform} kaynağından içe aktarma geri alındı",
+      "doneHint": "Getirdikleri artık Bragnan'da değil. Dosyaları çöp kutusunda ve hemen önce alınan yedek Yedekler bölümünde.",
+      "again": "Tekrar içe aktarın",
+      "backups": "Yedekleri görün",
+      "failed": "İçe aktarma geri alınamadı. Hiçbir şey geri alınmadı: tekrar deneyin."
     }
   },
   "outgoing": {
@@ -7875,6 +8001,42 @@
         "removing": "Asistan Signal'de yanıtlamayı durdurur. Hesabın anahtarları diskte kalır ve hizmeti yeniden kurarsanız geri gelir."
       }
     },
+    "memory": {
+      "title": "Her hizmetin belleği",
+      "intro": "Her hizmetin bu sunucudan alabileceği en fazla miktar. Bir sınır olmazsa, biri diğerlerine hiçbir şey bırakmayabilir.",
+      "needsManager": "Bragnan, yöneticisi çalıştığında bu sınırları bir düğmeyle değiştirebilir. O zamana kadar, sunucuda, Bragnan'ın kurulu olduğu klasörde, örneğin 3 GB için:",
+      "silent": "Yönetici yanıt vermiyor. Sunucuda, Bragnan'ın kurulu olduğu klasörde şu komutla kapsayıcısının çalıştığını kontrol edin:",
+      "onPlatform": "Platformunuz her hizmetin belleğini ayarlar: orada değiştirin.",
+      "uses": "{most} belleğin {used} kadarını kullanıyor.",
+      "usesUnlimited": "{used} kullanıyor, sınırsız.",
+      "limit": "En fazla {most}.",
+      "unlimited": "Sınırsız.",
+      "chosen": "Burada seçildi.",
+      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
+      "change": "Değiştir",
+      "changeOf": "Belleğini değiştir: {name}",
+      "most": "En fazla bellek",
+      "range": "{min} ile {max} arası, bu sunucunun tüm belleği.",
+      "auto": "Otomatik: {value}",
+      "empty": "Alan boş olduğunda, Bragnan miktarı seçer.",
+      "belowUse": "Şu anda {used} kullanıyor: daha azıyla, işinin ortasında durabilir.",
+      "restarts": "Yalnızca bu hizmet yeniden başlar, devam eden işlem tamamlandığında. O kadar bellek ile çalışmazsa, Bragnan ona eskiden sahip olduğu belleği geri verir.",
+      "api": {
+        "name": "Bragnan'ın kendisi (API)",
+        "about": "Ekranlara, telefona ve terminale yanıt verir. Daha fazla bellek, aynı anda birçok kişi Bragnan'ı kullandığında yardımcı olur."
+      },
+      "worker": {
+        "name": "Arka planda çalışma (worker)",
+        "about": "İstekleri yanıtlar, dosyaları okur ve anılarda anlama göre arama yapar. Daha fazla bellek; büyük dosyalar, aynı anda birden çok istek ve aramanın hassas modeli için yardımcı olur."
+      },
+      "web": {
+        "name": "Ekranlar (web)",
+        "about": "Ekranları tarayıcılara gönderir. Nadiren daha fazlasına ihtiyaç duyar."
+      },
+      "part": {
+        "about": "Bu isteğe bağlı bölümün, Bragnan'ın geri kalanından ayrı olarak kendi sınırı vardır."
+      }
+    },
     "backups": {
       "title": "Yedekler",
       "intro": "Veritabanı, dosyalar ve yedekler şifrelendiğinde kasa anahtarı.",
@@ -7893,7 +8055,23 @@
       "byHost": "Sunucumu barındıran sağlayıcı yedekler",
       "byHostHelp": "Sağlık daha sonra yedek istemeyi durdurur. Zaman zaman bir geri yükleme testi yapın.",
       "what": "Yedek, kurulumun yedekler klasörüne gider. Bu sırada Bragnan çalışmaya devam eder.",
-      "kept": "Şu an saklanan: {count, plural, one {son yedek} other {son # yedek}}{days, plural, =0 {} one {, # günden eski değil} other {, # günden eski değil}}{gb, plural, =0 {} other {, toplam # GB'a kadar}}."
+      "kept": "Şu an saklanan: {count, plural, one {son yedek} other {son # yedek}}{days, plural, =0 {} one {, # günden eski değil} other {, # günden eski değil}}{gb, plural, =0 {} other {, toplam # GB'a kadar}}.",
+      "list": "Bu sunucudaki yedekler",
+      "none": "Yedekler klasöründe henüz yedek yok.",
+      "restore": "Geri yükleyin",
+      "more": "{count, plural, one {# eski yedeği gösterin} other {# eski yedeği gösterin}}",
+      "blocked": {
+        "encrypted": "Şifreli: onu açan anahtar bu sunucuda değil ve onu koruyan da bu. Sunucu üzerinden anahtarınızla geri yükleyin:",
+        "no_checksum": "Sağlama toplamı dosyası eksik, bu nedenle yedeğin eksiksiz olduğu bilinmiyor. Sunucu üzerinden geri yükleyin:",
+        "no_room": "Bu yedeği güvenli bir şekilde geri yüklemek için diskte çok az yer kaldı. Önce biraz yer açın."
+      },
+      "restoring": {
+        "everyone": "Herkes, bu yedek alındığında sahip olduklarına geri döner: konuşmalar, bellek, dosyalar, ayarlar ve hesaplar.",
+        "lost": "O zamandan beri yapılanlar artık orada değil.",
+        "first": "Şu an orada olanlar önce yedeklenir. Bu yedek, listenin en üstünde olacaktır.",
+        "stops": "Bragnan geri yüklenirken durur: birkaç dakika, çok sayıda dosyayla daha uzun. Tekrar oturum açmanız gerekebilir.",
+        "fails": "Bragnan onunla başlamazsa, her şey kendiliğinden şu anki haline döner."
+      }
     },
     "antivirus": {
       "title": "Antivirüs adresi",
@@ -7932,11 +8110,18 @@
         "backing_up": "Yedekleniyor",
         "downloading": "Yeni sürüm indiriliyor",
         "starting": "Başlatılıyor ve yanıt verip vermediği kontrol ediliyor",
-        "going_back": "Başlatılamadı: önceki sürüme geri dönülüyor"
+        "going_back": "Başlatılamadı: önceki sürüme geri dönülüyor",
+        "restoring": "Veritabanı ve dosyalar geri konuyor"
       },
       "mainDomain": "{domain} ana alan adı yap",
       "restart": "Bragnan'ı yeniden başlat",
-      "reboot": "Sunucuyu yeniden başlat"
+      "reboot": "Sunucuyu yeniden başlat",
+      "memory": "Belleği değiştir: {part}",
+      "restore": "{date} tarihli yedeğe geri dönün",
+      "restoring": {
+        "verifying": "Yedeğin eksiksiz olduğu kontrol ediliyor",
+        "going_back": "Bragnan bu yedekle açılmadı: daha önceki durum geri geliyor"
+      }
     },
     "restart": {
       "title": "Yeniden Başlat",
@@ -8410,6 +8595,10 @@
       "agent_import_digest": "Başka bir asistandan içe aktarılanı okudu",
       "agent_import_run": "Başka bir asistandan içe aktardı",
       "agent_import_archive_deleted": "Bir içe aktarmanın arşivini sildi",
+      "agent_import_undo": "Bir içe aktarmanın getirdiklerini geri aldı",
+      "backups_make": "Kendi verilerinin yedeğini istedi",
+      "backups_delete": "Kendi verilerinin bir yedeğini sildi",
+      "backups_restore": "Kendi verilerinin bir yedeğine geri döndü",
       "app_blocked": "Bir uygulamayı engelledi",
       "app_draft_installed": "Asistan tarafından yazılan bir uygulamayı yükledi",
       "app_draft_submitted": "Asistan tarafından yazılan bir uygulamayı kayıt defterine gönderdi",
@@ -8548,6 +8737,7 @@
       "app": "uygulamalar",
       "apps": "uygulamalar",
       "auth": "oturum açma",
+      "backups": "yedekler",
       "bootstrap": "kurulum",
       "browser": "tarayıcı",
       "chat": "sohbetler",
@@ -10223,6 +10413,46 @@
         "count": "Kaç tane",
         "days": "Gün olarak, bundan eski değil",
         "gb": "GB olarak, hepsi birlikte, bundan fazla değil"
+      },
+      "sandbox_programs": {
+        "name": "Programlar ve tarayıcı",
+        "about": "Asistanın yazdığı programların, MCP sunucularının ve tarayıcısının bu sunucudan alabileceği kaynaklar. Boş bırakılan bir sınır, sunucunun belleğini ve işlemcilerini takip eder.",
+        "runs": "Aynı anda",
+        "runsHint": "Programlar ve tarayıcılar birlikte. Diğerleri sıralarını bekler.",
+        "run_memory_mb": "Bir programın belleği",
+        "run_memory_mbHint": "Daha fazlasına ihtiyaç duyan bir program durdurulur.",
+        "run_cpus": "Bir programın işlemcileri",
+        "run_cpusHint": "Bir programın ne kadar hızlı çalışabileceği.",
+        "run_pids": "Bir programın süreçleri",
+        "run_pidsHint": "Bir programın aynı anda kaç şey yapabileceği.",
+        "run_work_mb": "Bir programın disk alanı",
+        "run_work_mbHint": "Okuduğu ve yazdığı dosyalar için. Bittiğinde boşaltılır.",
+        "browser_memory_mb": "Bir tarayıcının belleği",
+        "browser_memory_mbHint": "Ağır sayfalar daha fazlasına ihtiyaç duyar."
+      },
+      "sandbox_workshops": {
+        "name": "Atölyeler",
+        "about": "Her kişinin asistanının yazılım kurduğu atölyelerin bu sunucudan alabileceği kaynaklar. Boş bırakılan bir sınır, sunucunun belleğini ve işlemcilerini takip eder.",
+        "workshops": "Aynı anda açık",
+        "workshopsHint": "Bir atölye kullanılmadığında kendi kendine kapanır. Diğerleri sıralarını bekler.",
+        "workshop_memory_mb": "Bir atölyenin belleği",
+        "workshop_memory_mbHint": "Yalnızca açıkken kullanılır.",
+        "workshop_cpus": "Bir atölyenin işlemcileri",
+        "workshop_cpusHint": "Ne kadar hızlı kurduğu ve hesapladığı.",
+        "workshop_disk_mb": "Kişi başına disk alanı",
+        "workshop_disk_mbHint": "Her kişinin atölyesinin tutabileceği miktar, kaydedilmiş kopyaları sayılmaz.",
+        "workshop_keep_free_mb": "Diskte her zaman boş kalan alan",
+        "workshop_keep_free_mbHint": "Bunun altında, atölyeler daha fazla bir şey kurmaz, böylece Bragnan'ın alanı asla tükenmez."
+      },
+      "sandbox_builds": {
+        "name": "Rust uygulamaları",
+        "about": "Rust'ta bir uygulama oluşturmanın bu sunucudan alabileceği kaynaklar. Boş bırakılan bir sınır, sunucunun belleğini ve işlemcilerini takip eder.",
+        "build_memory_mb": "Bir derlemenin belleği",
+        "build_memory_mbHint": "Çok az olursa, büyük uygulamalar oluşturulamaz.",
+        "build_cpus": "Bir derlemenin işlemcileri",
+        "build_cpusHint": "Bir uygulamanın ne kadar hızlı oluşturulduğu.",
+        "build_work_mb": "Bir derlemenin disk alanı",
+        "build_work_mbHint": "Derleme bittiğinde boşaltılır."
       }
     },
     "amounts": {
@@ -10943,6 +11173,9 @@
       "agent_import_digest": "Bir içe aktarmayı okuma",
       "apps_new_versions": "Uygulama ve becerilerin yeni sürümleri aranıyor",
       "agent_import_run": "Başka bir asistandan içe aktarma",
+      "agent_import_undo": "Bir içe aktarmanın getirdikleri geri alınıyor",
+      "backups_make": "Bir üyenin verileri yedekleniyor",
+      "backups_restore": "Bir üyenin yedeği geri yükleniyor",
       "apps_publications_check": "Kataloğa ne karar verdiğini sorma",
       "apps_python_runtime": "Uygulamalar için Python hazırlama",
       "apps_review": "Bir uygulamanın güvenlik incelemesi",
@@ -10965,6 +11198,7 @@
       "manager_backup": "Yedekleme",
       "manager_install": "Sunucunun bir bölümünü yükleme",
       "manager_main_domain": "Ana alan adını değiştirme",
+      "manager_memory": "Bir hizmetin belleğini değiştirme",
       "manager_reboot": "Sunucuyu yeniden başlatma",
       "manager_restart": "Bragnan'ı yeniden başlatma",
       "manager_uninstall": "Sunucunun bir bölümünü kaldırma",
@@ -10990,7 +11224,8 @@
       "vault_sources_sync": "Bir parola yöneticisi senkronize ediliyor",
       "voice_install": "Bir ses yükleniyor",
       "workshop_removals": "Atölye programları kaldırılıyor",
-      "workshop_work": "Atölyede çalışılıyor"
+      "workshop_work": "Atölyede çalışılıyor",
+      "manager_restore": "Sunucunun bir yedeği geri yükleniyor"
     }
   },
   "hologram": {
@@ -11002,6 +11237,85 @@
       "made": "Yaptığını aç",
       "place": "{place} bölümünü aç",
       "details": "Yaptığı her şeyi gör"
+    }
+  },
+  "memberBackups": {
+    "title": "Yedekleriniz",
+    "intro": "Bragnan'da belirli bir anda sahip olduğunuz her şey, bu sunucuda şifreli olarak saklanır. Yedeklerden herhangi birine geri dönebilirsiniz.",
+    "byItself": "Bir içe aktarmadan hemen önce, bir içe aktarma geri alınmadan önce ve başka bir yedeğe geri dönmeden önce kendiliğinden de bir yedek alınır. Bunlardan son {$backupsByItself} tanesi tutulur.",
+    "now": "Şimdi yedekleyin",
+    "full": "İstediğiniz {$backupsAsked} yedeği saklıyorsunuz, bu en yüksek sayı. Yenisini almak için birini silin.",
+    "empty": "Henüz yedek yok. Şimdi ilkini alın: birkaç saniye sürer ve bu sırada hiçbir şey durmaz.",
+    "making": "Oluşturuluyor…",
+    "failed": "Bu yedek alınamadı. Başka bir şey değişmedi.",
+    "reasons": {
+      "asked": "Sizin tarafınızdan istendi",
+      "before_import": "Bir içe aktarmadan önce",
+      "before_undo": "Bir içe aktarma geri alınmadan önce",
+      "before_restore": "Geri dönmeden önce"
+    },
+    "reasonInfo": {
+      "asked": "Bunu “Şimdi yedekleyin” ile aldınız. Siz silene kadar kalır.",
+      "before_import": "Bir içe aktarma başlamadan hemen önce kendiliğinden oluşturuldu.",
+      "before_undo": "Bir içe aktarma geri alınmadan hemen önce kendiliğinden oluşturuldu.",
+      "before_restore": "Başka bir yedeğe geri dönmeden hemen önce kendiliğinden oluşturuldu. Geri yükleyerek olduğunuz yere dönün."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# sohbet} other {# sohbet}}",
+      "memory": "{count, plural, one {# anı} other {# anı}}",
+      "documents": "{count, plural, one {Bellekte # belge} other {Bellekte # belge}}",
+      "people": "{count, plural, one {# kişi} other {# kişi}}",
+      "files": "{count, plural, one {# dosya} other {# dosya}}",
+      "tasks": "{count, plural, one {# görev} other {# görev}}",
+      "automations": "{count, plural, one {# otomasyon} other {# otomasyon}}",
+      "vault": "{count, plural, one {# kasadaki öğe} other {# kasadaki öğe}}",
+      "skills": "{count, plural, one {# beceri} other {# beceri}}",
+      "events": "{count, plural, one {# etkinlik} other {# etkinlik}}",
+      "apps": "{count, plural, one {# uygulama} other {# uygulama}}"
+    },
+    "nothing": "Henüz bir şey yok",
+    "size": "Sunucuda {size}",
+    "held": "O zamandan beri sildiğiniz {size} dosya bu yedek için saklanıyor",
+    "restore": "Geri yükle",
+    "delete": "Bu yedeği sil",
+    "deleteConfirm": "{date} tarihli yedek silinsin mi? Şu an sahip olduklarınız değişmez, ancak artık o ana geri dönemezsiniz.",
+    "ask": {
+      "title": "{date} tarihine geri dönülsün mü?",
+      "intro": "Bragnan'da sahip olduğunuz her şey, o zamanki haline geri döner.",
+      "back": "O zamandan beri sildiğiniz şeyler geri gelir.",
+      "changed": "O zamandan beri değişen şeyler yeniden eski haline döner.",
+      "removed": "O zamandan beri ekledikleriniz gider.",
+      "safe": "Şu an sahip olduklarınız önce yedeklenir. Onlara geri dönmek için bu yedeği geri yükleyin.",
+      "wait": "Bitene kadar Bragnan yeni istek almaz. Birkaç saniyeden birkaç dakikaya kadar sürer.",
+      "password": "Parolanız",
+      "passwordWhy": "Bu, Bragnan'da sahip olduğunuz her şeyin yerine geçer.",
+      "signInAgain": "Önce çıkış yapıp tekrar giriş yapın: bu, Bragnan'da sahip olduğunuz her şeyin yerine geçer.",
+      "confirm": "Geri dön"
+    },
+    "going": {
+      "title": "{date} tarihine geri dönülüyor",
+      "titleDone": "{date} tarihine geri döndünüz",
+      "titleFailed": "{date} tarihine geri dönme işlemi başarısız oldu",
+      "saving": "Şu an sahip olduklarınızın yedeği",
+      "running": "Her şey geri yükleniyor",
+      "closable": "Bu pencereyi kapatabilir veya sayfadan ayrılabilirsiniz: işlem kendi kendine devam eder.",
+      "nothingChanged": "Hiçbir şey değişmedi: daha önce neye sahipseniz ona sahipsiniz.",
+      "same": "Bu yedekten bu yana hiçbir şey değişmemişti.",
+      "back": "{count, plural, one {# şey geri geldi} other {# şey geri geldi}}",
+      "changed": "{count, plural, one {# şey eski haline döndü} other {# şey eski haline döndü}}",
+      "removed": "{count, plural, one {Eklenen # şey kayboldu} other {Eklenen # şey kayboldu}}",
+      "comeBack": "Önceki halinize dönmek için {time} alınan “{reason}” yedeğini geri yükleyin.",
+      "show": "Gör"
+    },
+    "left": {
+      "title": "İçinde olmayanlar",
+      "intro": "Geri dönme işlemi bunları olduğu gibi bırakır:",
+      "account": "Hesabınız: parola, oturum açma bilgileri ve cihazlar.",
+      "rights": "Paylaştıklarınız ve izin verdikleriniz: o zamandan beri geri aldığınız bir şey kendiliğinden geri gelmez.",
+      "connections": "Diğer hizmetlere bağlantılar: e-posta, sohbet uygulamaları, GitHub, çevrimiçi depolama alanları, takvimler. Orada olan orada kalır.",
+      "money": "Harcananlar.",
+      "private": "Özel istekler.",
+      "outside": "Robotlar, eğitilmiş modeller ve atölyeler."
     }
   },
   "support": {

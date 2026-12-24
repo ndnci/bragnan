@@ -47,8 +47,8 @@ pub struct InstanceSettingField {
     /// What a `choice` accepts.
     pub choices: Vec<String>,
     /// The smallest and largest `number`.
-    pub min: Option<u64>,
-    pub max: Option<u64>,
+    pub min: Option<f64>,
+    pub max: Option<f64>,
     /// Zero is accepted too, and means "no limit".
     pub zero: bool,
 }
@@ -126,8 +126,12 @@ fn field(state: &AppState, stored: &Stored, unit: &Unit, source: Source, f: &Fie
             max: to,
             zero: none,
         } => {
-            (min, max, zero) = (Some(from), Some(to), none);
+            (min, max, zero) = (Some(from as f64), Some(to as f64), none);
             "number"
+        }
+        Kind::Decimal { min: from, max: to } => {
+            (min, max) = (Some(from as f64 / 10.0), Some(to as f64 / 10.0));
+            "decimal"
         }
     };
     InstanceSettingField {
@@ -302,6 +306,13 @@ async fn change(
     };
     if unit.id == "update_channel" {
         super::updates::check_soon(&now).await?;
+    }
+    // At once for the screen; the worker brings them again every minute.
+    if unit.id.starts_with("sandbox_")
+        && let Some(sandbox) = &now.sandbox
+        && let Err(e) = sandbox.bring_limits().await
+    {
+        tracing::warn!(error = %e.message, "the sandbox was not given its limits yet");
     }
     view(&now, ctx).await
 }

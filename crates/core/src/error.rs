@@ -101,6 +101,17 @@ impl Error {
         }])
     }
 
+    /// Refused because of what is going on now. The code lets a screen say why in the person's language
+    /// (`errors.fields`): without it, a conflict only means that something already exists.
+    pub fn conflict(field: &str, code: &str, message: impl Into<String>) -> Self {
+        let mut e = Self::new(ErrorKind::Conflict, message);
+        e.fields.push(FieldError {
+            field: field.into(),
+            code: code.into(),
+        });
+        e
+    }
+
     pub fn not_found() -> Self {
         Self::new(ErrorKind::NotFound, "The requested resource does not exist.")
     }

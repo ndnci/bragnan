@@ -20,6 +20,13 @@ its Conventional Commits.
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
 
+### Backups
+- **Your own backups**, under **My Bragnan → Backups**: everything you have at one moment, to go back to it without touching what the
+  others have. One is made by itself before every import, and before you go back to another one.
+- **The backups of the server are listed in Administration → Server**, and an administrator restores one with a click. What is there now is
+  backed up first, and comes back by itself if Bragnan does not start.
+- `install.sh restore` refuses a backup made by a newer version, and `--tidy` removes what it had kept aside.
+
 ### Reading answers
 - **In full screen, go from one answer to the next.** Arrows on each side of the page, the first and the last question of the topic, and
   the arrow keys of the keyboard. Your question is there too, as a message above its answer.
@@ -44,6 +51,15 @@ its Conventional Commits.
 - **My Bragnan → Support**, and the settings of the phone app: the Discord to ask and talk, and GitHub to report a bug or propose an idea.
 - **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
   proof of calculation, a few seconds once a week. **Administration → Updates** still shows everything that is sent.
+
+### Code sandbox
+- **Its limits are in the app**: how many programs and workshops at the same time, their memory, processors and disk space, in
+  **Administration → Instance**. What is recommended for your server is always beside the field; left empty, a limit follows the server.
+- A field says when everything open at once would take more memory than the server has, and you are told once when your server
+  changes and another limit is recommended. Limits already set on the server stay, and the app says so.
+- **The memory of each service of Bragnan too**, in **Administration → Server**: what it uses now, the most it may take, and a
+  button to change it. That service alone starts again, and goes back to what it had when it does not run with the new limit.
+  In a terminal of the server: `./install.sh memory worker 3072`.
 
 ### First conversation
 - **"I don't know where to start"**, under the greeting until your first request, on the web and on the phone (`/start` in
@@ -75,6 +91,12 @@ its Conventional Commits.
 - **Not an administrator? Ask one in one click.** They get the same card in their inbox, and you are told of the answer, with a
   button to go on with your request. In the web app, on the phone and in the terminal (`bragnan inbox --answer`).
 - Requests for a feature that is off now reach the people who may set it up, and wait in their inbox.
+- **Bragnan knows what it can do, whatever the model.** It knows what is off, not set up or not connected here, says so with the
+  screen to open, and proposes it, instead of answering that it cannot. A model that cannot use tools says that another one can,
+  with the link, instead of denying what Bragnan does.
+- **Models without tools answer.** A small local model that refuses tools (Ollama, vLLM, llama.cpp, some models of OpenRouter) made
+  every request fail; it now answers without them.
+- **Health** also says whether web search, memory search and a chat app are set up, with a button to do it.
 - A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
 - The inbox of the phone app reads what is new each time you open it.
 
@@ -125,6 +147,9 @@ its Conventional Commits.
   topic…** or **Create a new topic…**. The phone app has them all too.
 
 ### Moving from another assistant
+- **Twenty more assistants**: Claude, Gemini, Grok, DeepSeek, Mistral, Perplexity, OpenBot, Open WebUI, LibreChat, LobeHub,
+  AnythingLLM, Jan and others, besides OpenClaw, Hermes Agent, Claude Code and ChatGPT. Choose yours in the list to see where
+  its data is.
 - **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
 - **Choose what comes**: untick a card, and import it later from the same archive if you change your mind.
 - **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,
@@ -135,6 +160,7 @@ its Conventional Commits.
   kept, encrypted, until you delete it.
 - **On your phone too**: open the archive in the phone app, choose what comes and follow the steps.
 - **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
+- **Undo an import** with one button: what it brought goes away, what you did since stays.
 
 ### Font
 - **Inter comes with Bragnan**, on the web, in the browser extension, on the phone and on paper: the app looks the same on every
@@ -182,6 +208,12 @@ its Conventional Commits.
 - **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
+
+### Code sandbox
+- **Its limits are in the app**: how many programs and workshops at the same time, their memory, processors and disk space, in
+  **Administration → Instance**. What is recommended for your server is always beside the field; left empty, a limit follows the server.
+- A field says when everything open at once would take more memory than the server has, and you are told once when your server
+  changes and another limit is recommended. Limits already set on the server stay, and the app says so.
 
 ### Demo
 - **An inbox and files to try**, on the web too: an action to allow or to refuse, reminders, and documents in folders, which open,

@@ -159,10 +159,12 @@ fn is_late(state: WorkState, for_how_long: time::Duration, expected: Option<u32>
 fn manager_kind(action: &Action) -> &'static str {
     match action {
         Action::Backup => "manager.backup",
+        Action::Restore { .. } => "manager.restore",
         Action::Update { .. } => "manager.update",
         Action::Install { .. } => "manager.install",
         Action::Uninstall { .. } => "manager.uninstall",
         Action::MainDomain { .. } => "manager.main_domain",
+        Action::Memory { .. } => "manager.memory",
         Action::Restart => "manager.restart",
         Action::Reboot => "manager.reboot",
     }
@@ -452,6 +454,9 @@ mod tests {
         use bragnan_manager::Component;
         for action in [
             Action::Backup,
+            Action::Restore {
+                file: "bragnan-20270110T031500Z.tar".into(),
+            },
             Action::Restart,
             Action::Reboot,
             Action::Update {
@@ -466,6 +471,10 @@ mod tests {
             },
             Action::MainDomain {
                 domain: "a.example".into(),
+            },
+            Action::Memory {
+                service: bragnan_manager::Service::Worker,
+                mb: None,
             },
         ] {
             assert!(bragnan_queue::expected_secs(manager_kind(&action)).is_some());

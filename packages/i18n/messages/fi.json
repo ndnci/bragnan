@@ -315,6 +315,7 @@
       "connections": "Yhdistetyt tilit",
       "voice": "Ääni",
       "import": "Tuo",
+      "backups": "Varmuuskopiot",
       "providers": "Jaetut mallit",
       "limits": "Rajoitukset ja hinnat",
       "voices": "Äänimallit",
@@ -937,6 +938,17 @@
       "container": "Ilman gVisoria",
       "unreachable": "Ei vastaa",
       "initial": "Nämä ovat palvelimen alkuasetukset, kunnes muutat jotain tässä.",
+      "limits": {
+        "title": "Rajat",
+        "intro": "Tällä palvelimella on {memory} muistia ja {processors}. Tyhjäksi jätetty kenttä seuraa palvelinta ja muuttuu sen mukana. Muutos koskee sitä, mikä käynnistyy seuraavaksi: mitään avoinna olevaa ei pysäytetä.",
+        "processors": "{count, plural, one {# prosessori} other {# prosessoria}}",
+        "auto": "Automaattinen: {value}",
+        "recommended": "Suositus tälle palvelimelle: {value}. Väliltä {min}–{max}.",
+        "fixed": "Asetettu palvelimella, hiekkalaatikon ympäristössä: sitä muutetaan siellä.",
+        "tooMuch": "Jos kaikki on auki kerralla, tältä palvelimelta saattaa loppua muisti: ohjelmia pysäytettäisiin kesken.",
+        "save": "Tallenna rajat",
+        "allAuto": "Takaisin automaattiseen"
+      },
       "internet": {
         "label": "Internet-yhteys ohjelmille",
         "hint": "Ohjelmat ja MCP-palvelimet voivat käyttää sivustoja, jotka hiekkalaatikko sallii. Jokainen käyttö kysyy ensin henkilöltä, ellei hän ole sallinut sitä.",
@@ -1368,8 +1380,8 @@
       "token_url": "Anna osoite, joka antaa tunnuksia.",
       "not_the_login_site": "Käytä kirjautumisen omaa sivustoa (tai sen aliverkkotunnusta).",
       "unsafe_archive": "Tätä arkistoa ei voi avata turvallisesti (polut sen ulkopuolella tai se on vaurioitunut).",
-      "not_an_archive": "Valitse zip- tai tar.gz-arkisto.",
-      "not_from_an_agent": "Tämä arkisto ei ole peräisin OpenClaw'sta, Hermes Agentista, Claude Codesta tai ChatGPT-viennistä.",
+      "not_an_archive": "Valitse zip, tar.gz tai tiedosto, jonka avustajasi vie.",
+      "not_from_an_agent": "Tästä tiedostosta ei tunnistettu mitään avustajaa, jota Bragnan osaa lukea. Tarkista yllä olevasta listasta, miten saat sen tiedot.",
       "invalid_card_number": "Tämä ei ole kelvollinen korttinumero.",
       "invalid_expiry": "Kirjoita voimassaolopäivä muodossa KK/VV.",
       "invalid_cvc": "Turvakoodissa on 3 tai 4 numeroa.",
@@ -1530,7 +1542,25 @@
       "nothing_to_keep": "Tässä vastauksessa ei ole mitään, mitä säilyttää sovelluksena: ei asetuksia, ei määriä eikä API:a.",
       "api_gone": "Tämän vastauksen käyttämä API ei ole enää yhdistetty. Yhdistä se ensin uudelleen.",
       "personal_data": "Tämä sovellus sisältää jotain henkilökohtaista: korjauta se tai ilmoita, että lähetät sovelluksen sellaisenaan.",
-      "no_room": "Tällä palvelimella ei ole tilaa tälle arkistolle. Vapauta tilaa ja yritä uudelleen."
+      "no_room": "Tällä palvelimella ei ole tilaa tälle arkistolle. Vapauta tilaa ja yritä uudelleen.",
+      "remembers_nothing": "Muistissa on päällä \"Ei muisteta mitään toistaiseksi\". Poista se käytöstä tuodaksesi.",
+      "upload_again": "Tämän tuonnin arkistoa ei enää ole. Lähetä se uudelleen.",
+      "import_not_waiting": "Tämä tuonti ei enää odota vastaustasi.",
+      "archive_needed": "Tämä tuonti tarvitsee edelleen arkistonsa.",
+      "nothing_to_undo": "Tämä tuonti ei tuonut mitään, mikä voitaisiin ottaa pois.",
+      "import_under_way": "Tuonti on käynnissä. Odota, kunnes se päättyy.",
+      "request_under_way": "Bragnan työskentelee puolestasi. Odota, kunnes se päättyy, tai pysäytä se.",
+      "going_back": "Olet palaamassa varmuuskopioon. Odota, kunnes se päättyy.",
+      "backup_under_way": "Varmuuskopiota tehdään jo.",
+      "too_many_backups": "Sinulla on jo enimmäismäärä varmuuskopioita. Poista ensin yksi.",
+      "backup_in_use": "Tätä varmuuskopiota käytetään parhaillaan.",
+      "backup_not_ready": "Tämä varmuuskopio ei ole vielä valmis.",
+      "backup_gone": "Tämän varmuuskopion tiedostoa ei ole enää palvelimella.",
+      "backup_too_new": "Tämä varmuuskopio on tehty Bragnanin uudemmalla versiolla. Päivitä Bragnan ensin.",
+      "damaged_backup": "Tämä varmuuskopio on vaurioitunut: sitä ei voida palauttaa.",
+      "backup_encrypted": "Tämä varmuuskopio on salattu, eikä sitä avaavaa avainta ole tällä palvelimella. Palauta se palvelimelta.",
+      "backup_no_checksum": "Tällä varmuuskopiolla ei ole tarkistussummaa, joten mikään ei takaa, että se on ehjä. Palauta se palvelimelta.",
+      "backup_no_room": "Levytilaa on liian vähän tämän varmuuskopion turvalliseen palauttamiseen."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -2713,6 +2743,7 @@
       "instance": {
         "strain": "Palvelin on kuormittunut",
         "sandbox_off": "Koodihiekkalaatikko on pois päältä",
+        "sandbox_limits": "Koodihiekkalaatikon rajat",
         "update": "Bragnanin päivitys",
         "slow_request": "Hidas pyyntö",
         "feature_request": "Ominaisuutta pyydetty",
@@ -4689,6 +4720,26 @@
           "publications": "Kysytään luettelosta, hyväksyttiinkö sille lähetetyt sovellukset ja taidot",
           "other": "Jotain muuta"
         }
+      },
+      "web_search": {
+        "title": "Verkkohaku",
+        "ok": "Bragnan hakee verkkotietoa palvelulla {service}.",
+        "off": "Hakupalvelua ei ole määritetty. Bragnan lukee kyllä sivun, kun sillä on sen osoite, mutta ei pysty hakemaan uusia.",
+        "warning": "Tämän palvelimen hakupalvelu ei vastaa osoitteessaan. Bragnan ei pysty hakemaan verkosta ennen kuin se vastaa.",
+        "action": "Määritä verkkohaku"
+      },
+      "memory_search": {
+        "title": "Muistihaku",
+        "ok": "Muistot ja tiedostot löytyvät merkityksen perusteella, eivät pelkästään sanojen avulla.",
+        "preparing": "Malli on olemassa, ja Bragnanin tietoa valmistellaan sitä varten. Siihen asti haku käyttää vain sanoja.",
+        "off": "Sille ei ole asennettu mallia: muistot ja tiedostot löytyvät vain sanojensa perusteella.",
+        "action": "Määritä muistihaku"
+      },
+      "chat_apps": {
+        "title": "Chat-sovellukset",
+        "ok": "Ihmiset voivat keskustella Bragnanin kanssa seuraavien sovellusten kautta: {apps}.",
+        "off": "Yhtään chat-sovellusta ei ole määritetty, joten kukaan ei voi keskustella Bragnanin kanssa Telegramin, WhatsAppin tai muun sovelluksen kautta.",
+        "action": "Määritä chat-sovellus"
       }
     },
     "engineSays": "Mitä moottori vastasi",
@@ -7404,9 +7455,37 @@
   },
   "agentImports": {
     "title": "Tuo toisesta avustajasta",
-    "intro": "Tuo ohjeesi, muistisi, taitosi, keskustelusi ja avaimesi OpenClawista, Hermes Agentista, Claude Codesta tai ChatGPT:stä. Näet kaiken ennen kuin mitään tuodaan.",
-    "sources": "Pysäytä avustaja ja lähetä sitten zip- tai tar.gz-tiedosto sen kansiosta (~/.openclaw, ~/.hermes tai ~/.claude) tai ChatGPT:n sinulle lähettämä tietojen vienti. Tuomasi arkisto säilytetään salattuna, kunnes poistat sen: mitään ei voi kadota matkalla.",
-    "choose": "Valitse arkisto",
+    "intro": "Tuo ohjeesi, muistisi, keskustelusi, automaatiosi, tehtäväsi, taitosi, tiedostosi ja avaimesi toisesta avustajasta. Näet kaiken ennen kuin mitään tuodaan.",
+    "sources": "Lähetä zip tai tar.gz sen kansiosta tai tiedosto, jonka se vie, sellaisenaan: Bragnan näkee itse, minkä avustajan se on. Tuomasi arkisto säilytetään salattuna, kunnes poistat sen: mikään ei voi kadota matkalla.",
+    "from": "Mistä avustajasta tulet?",
+    "fromHint": "Nähdäksesi, missä sen tiedot ovat. Bragnan tunnistaa sen itse.",
+    "how": {
+      "openclaw": "Pysäytä se, tee sitten zip tai tar.gz koko ~/.openclaw-kansiosta. Sen oma varmuuskopiointikomento jättää vanhemmat keskustelut pois. Bragnan voi myös hakea kansion sen palvelimelta (SSH).",
+      "hermes": "Pysäytä se, tee sitten zip tai tar.gz koko ~/.hermes-kansiosta. Profiilin vienti jättää keskustelut pois. Bragnan voi myös hakea kansion sen palvelimelta (SSH).",
+      "claude_code": "Tee zip tai tar.gz ~/.claude-kansiosta, tai anna Bragnanin hakea se sen palvelimelta (SSH).",
+      "chatgpt": "ChatGPT:ssä: Asetukset, Tietojen hallinta, Vie tiedot. Linkki zipiin tulee sähköpostitse. Jos on useita zippejä, tuo ne peräkkäin.",
+      "claude": "Claudessa: Asetukset, Yksityisyys, Vie tiedot. Jos on useita zippejä (keskustelut, projektit, muisti), tuo ne peräkkäin. Lähettämäsi tiedostot eivät ole siinä.",
+      "gemini": "Osoitteessa takeout.google.com: valitse Oma toimintani, vain Gemini-sovellukset ja JSON-muoto. Google ei kerro, missä keskustelussa kysymys oli: lähekkäin kysytyt yhdistetään.",
+      "grok": "Grokissa: Asetukset, Tietojen hallinta, Lataa tietosi. Tuo zip sellaisenaan.",
+      "deepseek": "DeepSeekissä: Asetukset, Tiedot, Vie tiedot. Tuo zip sellaisenaan.",
+      "mistral": "Osoitteessa admin.mistral.ai, Tili: vie tietosi. Tuo zip sellaisenaan.",
+      "perplexity": "Perplexityssä: Asetukset, vie tietosi. Siinä on kysymykset ja vastaukset, ei niiden lähteitä.",
+      "openbot": "OpenBotissa: tee siirtotiedosto, jossa historia ja tiedostot on valittu. Salasanat ja avaimet eivät ole koskaan siinä.",
+      "nanobot": "Pysäytä se, tee sitten zip tai tar.gz koko ~/.nanobot-kansiosta, tai anna Bragnanin hakea se sen palvelimelta (SSH).",
+      "zeroclaw": "Pysäytä se, tee sitten zip tai tar.gz koko ~/.zeroclaw-kansiosta, tai anna Bragnanin hakea se sen palvelimelta (SSH).",
+      "nullclaw": "Pysäytä se, tee sitten zip tai tar.gz koko ~/.nullclaw-kansiosta, tai anna Bragnanin hakea se sen palvelimelta (SSH).",
+      "picoclaw": "Pysäytä se, tee sitten zip tai tar.gz koko ~/.picoclaw-kansiosta, tai anna Bragnanin hakea se sen palvelimelta (SSH).",
+      "nanoclaw": "Pysäytä se, tee sitten zip tai tar.gz sen data- ja groups-kansioista yhdessä, tai anna Bragnanin hakea ne sen palvelimelta (SSH).",
+      "open_webui": "Paras on sen datakansio, jossa on webui.db ja lähetetyt tiedostot. Ilman sitä kaikkien keskustelujen vienti sen asetuksissa sisältää vain keskustelut.",
+      "librechat": "Se vie yhden keskustelun kerrallaan JSON-muodossa: laita useita zipiin tuodaksesi ne yhdessä.",
+      "lobehub": "Sen asetuksissa vie kaikki tietosi: JSON-tiedosto. Tiedostosi ja tietopohjasi eivät ole siinä.",
+      "anythingllm": "Sen tallennuskansio, jossa on anythingllm.db, zipissä. Sen keskustelujen vienti jättää suurimman osan pois.",
+      "khoj": "Sen asetuksissa vie keskustelusi: JSON-tiedosto.",
+      "goose": "~/.local/share/goose-kansio zipissä, jossa on sessions/sessions.db.",
+      "jan": "Sen datakansio zipissä: asetukset kertovat, missä se on. Threads-kansio on siinä.",
+      "chatbox": "Sen asetuksissa Tietojen varmuuskopiointi: vie kaikki, keskustelut mukaan lukien."
+    },
+    "choose": "Valitse tiedosto",
     "uploading": "Ladataan arkistoa",
     "reading": "Luetaan arkistoa…",
     "history": "Tuontisi",
@@ -7416,14 +7495,36 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Odottaa sinua",
       "running": "Tuodaan",
       "done": "Tuotu",
       "failed": "Pysäytetty",
-      "cancelled": "Peruutettu"
+      "cancelled": "Peruutettu",
+      "undoing": "Perutaan",
+      "undone": "Peruttu"
     },
     "layers": {
       "profile": "Sinusta",
@@ -7647,6 +7748,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Toinen kansio"
       },
       "path": "Kansio",
@@ -7694,7 +7799,9 @@
       "running": "Valitsemiasi asioita tuodaan parhaillaan. Voit poistua tältä sivulta.",
       "done": "Kaikki valitsemasi on nyt Bragnanissa.",
       "failed": "Tuonti pysähtyi ennen loppua. Jo tuodut asiat säilyvät.",
-      "cancelled": "Tämä tuonti peruutettiin: siitä ei tule enää mitään."
+      "cancelled": "Tämä tuonti peruutettiin: siitä ei tule enää mitään.",
+      "undoing": "Sen tuomaa ollaan poistamassa. Voit poistua tältä sivulta.",
+      "undone": "Sen tuoma on poistettu. Alkuperäinen arkisto säilyy, jotta se voidaan tuoda uudelleen."
     },
     "platformInfo": "Avustaja, josta tämä keskustelu tuotiin.",
     "cards": {
@@ -7743,6 +7850,7 @@
       "titleFailed": "Tuonti kohteesta {platform} pysähtyi",
       "titleDone": "Tuotu kohteesta {platform}",
       "names": {
+        "backup": "Varmuuskopio nykyisestä tilanteesta",
         "memory": "Ohjeet ja muisti",
         "skills": "Taidot",
         "secrets": "Salasanat ja avaimet",
@@ -7759,7 +7867,8 @@
       "failed": "Jo tuodut tiedot ovat tallessa, ja arkisto säilytetään. Yritä uudelleen: tuonti jatkuu siitä, mihin se pysähtyi, eikä mitään lisätä kahdesti.",
       "progress": "Tuonnin edistyminen",
       "show": "Näytä vaiheet",
-      "see": "Näytä tulos"
+      "see": "Näytä tulos",
+      "backupHint": "Kaikki mitä sinulla on Bragnanissa, jotta voit palata siihen."
     },
     "check": {
       "whole": "Kaikki arkiston sisältämä on täällä",
@@ -7780,6 +7889,23 @@
       "hint": "Säilytetty salattuna, vain sinulle. Poista se, kun olet varma, ettei mitään puutu.",
       "download": "Lataa",
       "confirm": "Poistetaanko alkuperäinen arkisto? Tuodut tiedot jäävät, mutta niitä, joita ei tuotu, ei voida enää ottaa siitä."
+    },
+    "undo": {
+      "button": "Peru tämä tuonti",
+      "title": "Perutaanko tuonti palvelusta {platform}?",
+      "message": "Kaikki sen tuoma poistetaan: keskustelut, muisti ja mitä Bragnan oppi siitä, automaatiot, tehtävät, taidot, salasanat ja avaimet. Sen tiedostot menevät roskakoriin. Se, mitä sinulla oli ennen, ja mitä olet tehnyt sen jälkeen, säilyy. Nykyisestä tilanteesta tehdään ensin varmuuskopio, ja alkuperäinen arkisto säilyy.",
+      "confirm": "Peru tuonti",
+      "running": "Perutaan tuontia palvelusta {platform}",
+      "steps": {
+        "backup": "Varmuuskopio nykyisestä tilanteesta",
+        "undo": "Poistetaan tuonnin tuomaa"
+      },
+      "closable": "Voit poistua tältä sivulta: se jatkuu itsestään.",
+      "done": "Tuonti palvelusta {platform} on peruttu",
+      "doneHint": "Sen tuomaa ei ole enää Bragnanissa. Sen tiedostot ovat roskakorissa, ja juuri ennen tehty varmuuskopio on kohdassa Varmuuskopiot.",
+      "again": "Tuo se uudelleen",
+      "backups": "Näytä varmuuskopiot",
+      "failed": "Tuontia ei voitu perua. Mitään ei poistettu: yritä uudelleen."
     }
   },
   "outgoing": {
@@ -7875,6 +8001,42 @@
         "removing": "Avustaja lopettaa Signalissa vastaamisen. Tilin avaimet jäävät levylle ja palaavat, jos asennat sen uudelleen."
       }
     },
+    "memory": {
+      "title": "Jokaisen palvelun muisti",
+      "intro": "Enimmäismäärä, jonka kukin palvelu voi ottaa tältä palvelimelta. Ilman rajoitusta yksi niistä voisi jättää muut ilman mitään.",
+      "needsManager": "Bragnan voi muuttaa näitä rajoja painikkeella, kun sen hallintaohjelma on käynnissä. Siihen asti, palvelimella, kansiossa johon Bragnan asennettiin, esimerkiksi 3 Gt:lle:",
+      "silent": "Hallintaohjelma ei vastaa. Tarkista, että sen kontti toimii tällä komennolla, palvelimella, kansiossa johon Bragnan asennettiin:",
+      "onPlatform": "Alustasi asettaa kunkin palvelun muistin: muuta se siellä.",
+      "uses": "Käyttää {used} / {most}.",
+      "usesUnlimited": "Käyttää {used}, ilman rajoitusta.",
+      "limit": "Enintään {most}.",
+      "unlimited": "Ilman rajoitusta.",
+      "chosen": "Valittu täällä.",
+      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
+      "change": "Muuta",
+      "changeOf": "Muuta muistia: {name}",
+      "most": "Muisti enintään",
+      "range": "{min}–{max}, eli tämän palvelimen koko muisti.",
+      "auto": "Automaattinen: {value}",
+      "empty": "Kun kenttä on tyhjä, Bragnan valitsee määrän.",
+      "belowUse": "Se käyttää nyt {used}: vähemmällä se saattaa pysähtyä kesken työn.",
+      "restarts": "Vain tämä palvelu käynnistyy uudelleen, kun käynnissä oleva on valmis. Jos se ei toimi niin suurella muistilla, Bragnan antaa sille takaisin sen, mitä sillä oli.",
+      "api": {
+        "name": "Bragnan itse (API)",
+        "about": "Vastaa näytöille, puhelimelle ja päätteelle. Enemmän muistia auttaa, kun monet ihmiset käyttävät Bragnania samanaikaisesti."
+      },
+      "worker": {
+        "name": "Taustatyö (worker)",
+        "about": "Vastaa pyyntöihin, lukee tiedostoja ja hakee muistoista merkityksen perusteella. Suurempi muisti auttaa suurten tiedostojen, useiden samanaikaisten pyyntöjen ja haun tarkan mallin kanssa."
+      },
+      "web": {
+        "name": "Näytöt (web)",
+        "about": "Lähettää näytöt selaimille. Se tarvitsee harvoin enempää."
+      },
+      "part": {
+        "about": "Tällä valinnaisella osalla on oma rajoituksensa, erillään muusta Bragnanista."
+      }
+    },
     "backups": {
       "title": "Varmuuskopiot",
       "intro": "Tietokanta, tiedostot ja, kun varmuuskopiot on salattu, holvin avain.",
@@ -7893,7 +8055,23 @@
       "byHost": "Isäntäni varmuuskopioi tämän palvelimen",
       "byHostHelp": "Kunto lopettaa sitten varmuuskopioiden pyytämisen. Testaa palautusta ajoittain.",
       "what": "Varmuuskopio menee asennuksen varmuuskopio-kansioon. Bragnan jatkaa toimintaansa samalla.",
-      "kept": "Säilytetään nyt: {count, plural, one {viimeisin varmuuskopio} other {viimeiset # varmuuskopiota}}{days, plural, =0 {} one {, enintään # päivää vanha} other {, enintään # päivää vanhat}}{gb, plural, =0 {} other {, yhteensä enintään # GB}}."
+      "kept": "Säilytetään nyt: {count, plural, one {viimeisin varmuuskopio} other {viimeiset # varmuuskopiota}}{days, plural, =0 {} one {, enintään # päivää vanha} other {, enintään # päivää vanhat}}{gb, plural, =0 {} other {, yhteensä enintään # GB}}.",
+      "list": "Varmuuskopiot tällä palvelimella",
+      "none": "Ei vielä yhtään varmuuskopiota kansiossa.",
+      "restore": "Palauta",
+      "more": "{count, plural, one {Näytä # vanhempi varmuuskopio} other {Näytä # vanhempaa varmuuskopiota}}",
+      "blocked": {
+        "encrypted": "Salattu: sitä avaavaa avainta ei ole tällä palvelimella, ja se suojaa sitä. Palauta se palvelimelta avaimellasi:",
+        "no_checksum": "Sen tarkistussummatiedosto puuttuu, joten mikään ei takaa, että varmuuskopio on ehjä. Palauta se palvelimelta:",
+        "no_room": "Levytilaa on liian vähän sen turvalliseen palauttamiseen. Vapauta ensin tilaa."
+      },
+      "restoring": {
+        "everyone": "Kaikki palaavat siihen, mitä heillä oli, kun tämä varmuuskopio tehtiin: keskustelut, muisti, tiedostot, asetukset ja tilit.",
+        "lost": "Sen jälkeen tehtyä ei ole enää olemassa.",
+        "first": "Nykyisestä tilanteesta tehdään ensin varmuuskopio. Se varmuuskopio on tämän listan ylimpänä.",
+        "stops": "Bragnan pysähtyy, kun sitä palautetaan: muutama minuutti, pidempään jos tiedostoja on paljon. Sinun on ehkä kirjauduttava uudelleen sisään.",
+        "fails": "Jos Bragnan ei käynnisty sen kanssa, kaikki palautuu itsestään nykyiseen tilaan."
+      }
     },
     "antivirus": {
       "title": "Virustorjuntaosoite",
@@ -7932,11 +8110,18 @@
         "backing_up": "Varmuuskopioidaan",
         "downloading": "Ladataan uutta versiota",
         "starting": "Käynnistetään se ja tarkistetaan, että se vastaa",
-        "going_back": "Se ei käynnistynyt: palataan edelliseen versioon"
+        "going_back": "Se ei käynnistynyt: palataan edelliseen versioon",
+        "restoring": "Palautetaan tietokanta ja tiedostot"
       },
       "mainDomain": "Tee {domain} pääverkkotunnukseksi",
       "restart": "Käynnistä Bragnan uudelleen",
-      "reboot": "Käynnistä palvelin uudelleen"
+      "reboot": "Käynnistä palvelin uudelleen",
+      "memory": "Muuta muistia: {part}",
+      "restore": "Palaa varmuuskopioon {date}",
+      "restoring": {
+        "verifying": "Tarkistetaan, että varmuuskopio on ehjä",
+        "going_back": "Bragnan ei käynnistynyt sillä: aiempi sisältö palautuu"
+      }
     },
     "restart": {
       "title": "Uudelleenkäynnistys",
@@ -8410,6 +8595,10 @@
       "agent_import_digest": "Toisesta avustajasta tuodun lukeminen",
       "agent_import_run": "Tuonti toisesta avustajasta",
       "agent_import_archive_deleted": "Poisti tuonnin arkiston",
+      "agent_import_undo": "Poisti tuonnin tuomat tiedot",
+      "backups_make": "Pyysi varmuuskopiota omista tiedoistaan",
+      "backups_delete": "Poisti varmuuskopion omista tiedoistaan",
+      "backups_restore": "Palasi varmuuskopioon omista tiedoistaan",
       "app_blocked": "Sovelluksen estäminen",
       "app_draft_installed": "Avustajan kirjoittaman sovelluksen asentaminen",
       "app_draft_submitted": "Avustajan kirjoittaman sovelluksen lähettäminen rekisteriin",
@@ -8548,6 +8737,7 @@
       "app": "sovellukset",
       "apps": "sovellukset",
       "auth": "kirjautuminen",
+      "backups": "varmuuskopiot",
       "bootstrap": "asetukset",
       "browser": "selain",
       "chat": "keskustelut",
@@ -10223,6 +10413,46 @@
         "count": "Kuinka monta",
         "days": "Enintään, päivissä",
         "gb": "Enintään, yhteensä GB"
+      },
+      "sandbox_programs": {
+        "name": "Ohjelmat ja selain",
+        "about": "Mitä avustajan kirjoittamat ohjelmat, MCP-palvelimet ja sen selain voivat ottaa tältä palvelimelta. Tyhjäksi jätetty raja seuraa palvelimen muistia ja prosessoreita.",
+        "runs": "Samanaikaisesti",
+        "runsHint": "Ohjelmat ja selaimet yhdessä. Muut odottavat vuoroaan.",
+        "run_memory_mb": "Ohjelman muisti",
+        "run_memory_mbHint": "Ohjelma, joka tarvitsee enemmän, pysäytetään.",
+        "run_cpus": "Ohjelman prosessorit",
+        "run_cpusHint": "Kuinka nopeasti yksi ohjelma voi toimia.",
+        "run_pids": "Ohjelman prosessit",
+        "run_pidsHint": "Kuinka monta asiaa yksi ohjelma voi tehdä rinnakkain.",
+        "run_work_mb": "Ohjelman levytila",
+        "run_work_mbHint": "Tiedostoille, joita se lukee ja kirjoittaa. Tyhjennetään, kun se päättyy.",
+        "browser_memory_mb": "Selaimen muisti",
+        "browser_memory_mbHint": "Raskaat sivut tarvitsevat enemmän."
+      },
+      "sandbox_workshops": {
+        "name": "Verstaat",
+        "about": "Mitä verstaat, joissa kunkin henkilön avustaja asentaa ohjelmistoja, voivat ottaa tältä palvelimelta. Tyhjäksi jätetty raja seuraa palvelimen muistia ja prosessoreita.",
+        "workshops": "Auki samanaikaisesti",
+        "workshopsHint": "Verstas sulkeutuu itsestään, kun sitä ei enää käytetä. Muut odottavat vuoroaan.",
+        "workshop_memory_mb": "Verstaan muisti",
+        "workshop_memory_mbHint": "Käytetään vain, kun se on auki.",
+        "workshop_cpus": "Verstaan prosessorit",
+        "workshop_cpusHint": "Kuinka nopeasti se asentaa ja laskee.",
+        "workshop_disk_mb": "Levytila henkilöä kohti",
+        "workshop_disk_mbHint": "Mitä kunkin henkilön verstas voi sisältää, tallennettuja kopioita ei lasketa.",
+        "workshop_keep_free_mb": "Aina vapaana levyllä",
+        "workshop_keep_free_mbHint": "Tämän alapuolella verstaat eivät asenna enempää, jotta Bragnanilta ei koskaan lopu tila."
+      },
+      "sandbox_builds": {
+        "name": "Sovellukset Rustissa",
+        "about": "Mitä Rust-sovelluksen rakentaminen voi ottaa tältä palvelimelta. Tyhjäksi jätetty raja seuraa palvelimen muistia ja prosessoreita.",
+        "build_memory_mb": "Koonnin muisti",
+        "build_memory_mbHint": "Liian vähällä suuria sovelluksia ei voida rakentaa.",
+        "build_cpus": "Koonnin prosessorit",
+        "build_cpusHint": "Kuinka nopeasti sovellus rakennetaan.",
+        "build_work_mb": "Koonnin levytila",
+        "build_work_mbHint": "Tyhjennetään, kun koonti päättyy."
       }
     },
     "amounts": {
@@ -10943,6 +11173,9 @@
       "agent_import_digest": "Luetaan tuontia",
       "apps_new_versions": "Etsitään sovellusten ja taitojen uusia versioita",
       "agent_import_run": "Tuodaan toisesta avustajasta",
+      "agent_import_undo": "Poistetaan tuonnin tuomat tiedot",
+      "backups_make": "Varmuuskopioidaan jäsenen tiedot",
+      "backups_restore": "Palautetaan jäsenen varmuuskopio",
       "apps_publications_check": "Kysytään luettelolta, mitä se päätti",
       "apps_python_runtime": "Valmistellaan Pythonia sovelluksille",
       "apps_review": "Sovelluksen tietoturvatarkistus",
@@ -10965,6 +11198,7 @@
       "manager_backup": "Varmuuskopiointi",
       "manager_install": "Asennetaan palvelimen osaa",
       "manager_main_domain": "Vaihdetaan pääverkkotunnusta",
+      "manager_memory": "Muutetaan palvelun muistia",
       "manager_reboot": "Käynnistetään palvelin uudelleen",
       "manager_restart": "Käynnistetään Bragnan uudelleen",
       "manager_uninstall": "Poistetaan palvelimen osaa",
@@ -10990,7 +11224,8 @@
       "vault_sources_sync": "Salasananhallinnan synkronointi",
       "voice_install": "Äänen asentaminen",
       "workshop_removals": "Verstasohjelmien poistaminen",
-      "workshop_work": "Työskentely verstassa"
+      "workshop_work": "Työskentely verstassa",
+      "manager_restore": "Palautetaan palvelimen varmuuskopio"
     }
   },
   "hologram": {
@@ -11002,6 +11237,85 @@
       "made": "Avaa sen tekemä",
       "place": "Avaa {place}",
       "details": "Katso kaikkea, mitä se teki"
+    }
+  },
+  "memberBackups": {
+    "title": "Omat varmuuskopiot",
+    "intro": "Kaikki mitä sinulla on Bragnanissa tietyllä hetkellä, säilytettynä salattuna tällä palvelimella. Voit palata mihin tahansa niistä.",
+    "byItself": "Yksi tehdään myös automaattisesti juuri ennen tuontia, ennen tuonnin peruutusta ja ennen toiseen varmuuskopioon palaamista. Viimeiset {$backupsByItself} niistä säilytetään.",
+    "now": "Varmuuskopioi nyt",
+    "full": "Säilytät {$backupsAsked} pyytämääsi varmuuskopiota, mikä on enimmäismäärä. Poista yksi tehdäksesi toisen.",
+    "empty": "Ei vielä varmuuskopiota. Tee ensimmäinen nyt: se kestää muutaman sekunnin, eikä mikään keskeytä sillä välin.",
+    "making": "Tehdään…",
+    "failed": "Tätä varmuuskopiota ei voitu tehdä. Mikään muu ei muuttunut.",
+    "reasons": {
+      "asked": "Pyytämäsi varmuuskopio",
+      "before_import": "Ennen tuontia",
+      "before_undo": "Ennen tuonnin peruutusta",
+      "before_restore": "Ennen palautusta"
+    },
+    "reasonInfo": {
+      "asked": "Teit tämän “Varmuuskopioi nyt” -toiminnolla. Se säilyy, kunnes poistat sen.",
+      "before_import": "Tehty automaattisesti juuri ennen tuonnin alkua.",
+      "before_undo": "Tehty automaattisesti juuri ennen tuonnin peruutusta.",
+      "before_restore": "Tehty automaattisesti juuri ennen kuin palasit toiseen varmuuskopioon. Palauta se palataksesi siihen, missä olit."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# keskustelu} other {# keskustelua}}",
+      "memory": "{count, plural, one {# muisto} other {# muistoa}}",
+      "documents": "{count, plural, one {# asiakirja muistissa} other {# asiakirjaa muistissa}}",
+      "people": "{count, plural, one {# henkilö} other {# henkilöä}}",
+      "files": "{count, plural, one {# tiedosto} other {# tiedostoa}}",
+      "tasks": "{count, plural, one {# tehtävä} other {# tehtävää}}",
+      "automations": "{count, plural, one {# automaatio} other {# automaatiota}}",
+      "vault": "{count, plural, one {# kohde holvissa} other {# kohdetta holvissa}}",
+      "skills": "{count, plural, one {# taito} other {# taitoa}}",
+      "events": "{count, plural, one {# tapahtuma} other {# tapahtumaa}}",
+      "apps": "{count, plural, one {# sovellus} other {# sovellusta}}"
+    },
+    "nothing": "Ei vielä mitään",
+    "size": "{size} palvelimella",
+    "held": "{size} poistamiasi tiedostoja säilytetään tätä varten",
+    "restore": "Palauta",
+    "delete": "Poista tämä varmuuskopio",
+    "deleteConfirm": "Poistetaanko varmuuskopio {date}? Nykyinen sisältösi ei muutu, mutta et voi enää palata siihen hetkeen.",
+    "ask": {
+      "title": "Palataanko varmuuskopioon {date}?",
+      "intro": "Kaikki mitä sinulla on Bragnanissa, tulee jälleen sellaiseksi kuin se oli silloin.",
+      "back": "Se, minkä olet poistanut sen jälkeen, palaa takaisin.",
+      "changed": "Se, mikä on muuttunut sen jälkeen, on jälleen ennallaan.",
+      "removed": "Se, mitä olet lisännyt sen jälkeen, katoaa.",
+      "safe": "Se, mitä sinulla nyt on, varmuuskopioidaan ensin. Palataksesi siihen, palauta se varmuuskopio.",
+      "wait": "Kunnes se päättyy, Bragnan ei ota uusia pyyntöjä. Se kestää muutamasta sekunnista muutamaan minuuttiin.",
+      "password": "Salasanasi",
+      "passwordWhy": "Tämä korvaa kaiken, mitä sinulla on Bragnanissa.",
+      "signInAgain": "Kirjaudu ensin ulos ja takaisin sisään: tämä korvaa kaiken, mitä sinulla on Bragnanissa.",
+      "confirm": "Palaa"
+    },
+    "going": {
+      "title": "Palataan varmuuskopioon {date}",
+      "titleDone": "Olet palannut varmuuskopioon {date}",
+      "titleFailed": "Paluu varmuuskopioon {date} ei onnistunut",
+      "saving": "Varmuuskopio nykyisestä tilanteesta",
+      "running": "Palautetaan kaikki",
+      "closable": "Voit sulkea tämän ikkunan tai poistua sivulta: se jatkuu itsestään.",
+      "nothingChanged": "Mikään ei muuttunut: sinulla on se, mitä sinulla oli ennen.",
+      "same": "Mikään ei ollut muuttunut tuon varmuuskopion jälkeen.",
+      "back": "{count, plural, one {# asia palasi} other {# asiaa palasi}}",
+      "changed": "{count, plural, one {# asia on taas kuten ennen} other {# asiaa on taas kuten ennen}}",
+      "removed": "{count, plural, one {# sen jälkeen lisätty asia katosi} other {# sen jälkeen lisättyä asiaa katosi}}",
+      "comeBack": "Pääset takaisin siihen, missä olit, palauttamalla varmuuskopion ”{reason}”, joka tehtiin {time}.",
+      "show": "Katso"
+    },
+    "left": {
+      "title": "Mitä siinä ei ole",
+      "intro": "Palaaminen jättää nämä ennalleen:",
+      "account": "Tilisi: salasana, kirjautumiset ja laitteet.",
+      "rights": "Se, mitä jaat ja mitä olet sallinut: se, minkä olet sen jälkeen perunut, ei palaa itsestään takaisin.",
+      "connections": "Yhteydet muihin palveluihin: sähköposti, chat-sovellukset, GitHub, pilvitallennustilat, kalenterit. Se, mikä on siellä, pysyy siellä.",
+      "money": "Käytetty raha.",
+      "private": "Yksityiset pyynnöt.",
+      "outside": "Robotit, koulutetut mallit ja verstaat."
     }
   },
   "support": {

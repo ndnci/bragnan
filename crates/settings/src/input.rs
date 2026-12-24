@@ -129,6 +129,14 @@ fn normal(f: &Field, typed: &str) -> Result<Option<String>, Error> {
             }
             n.to_string()
         }
+        Kind::Decimal { min, max } => {
+            // Written with a comma in many languages.
+            let n: f64 = text.replace(',', ".").parse().map_err(|_| invalid())?;
+            if !(min as f64 / 10.0..=max as f64 / 10.0).contains(&n) {
+                return Err(Error::field(f.name, "out_of_range"));
+            }
+            n.to_string()
+        }
     };
     Ok((!value.is_empty()).then_some(value))
 }

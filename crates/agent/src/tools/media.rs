@@ -611,8 +611,8 @@ impl Create {
         for (provider_id, model) in choices {
             let maker = match self.maker(ctx, provider_id, &model).await {
                 Ok(m) => m,
-                Err(ToolError::Failed(m) | ToolError::Invalid(m)) => {
-                    why.push(m);
+                Err(e) => {
+                    why.push(e.told());
                     continue;
                 }
             };
@@ -678,8 +678,8 @@ impl Create {
                     call.stored(f.id).await?;
                     stored.push(f.id);
                 }
-                Err(ToolError::Failed(m) | ToolError::Invalid(m)) => {
-                    problem = Some(m);
+                Err(e) => {
+                    problem = Some(e.told());
                     break;
                 }
             }

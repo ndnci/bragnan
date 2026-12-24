@@ -23,3 +23,9 @@ export function useRelativeTime() {
     [format, now],
   );
 }
+
+/** 23 December 2026, 21:40. */
+export function useMoment() {
+  const format = useFormatter();
+  return (at: string) => format.dateTime(new Date(at), { dateStyle: "long", timeStyle: "short" });
+}

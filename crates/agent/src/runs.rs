@@ -262,6 +262,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     }
     check_limits(input.budget_micros, input.time_limit_min)?;
     let mut tx = db.scoped(scope).await?;
+    bragnan_backups::not_going_back(&mut tx, scope).await?;
 
     let role = bragnan_db::capabilities(&mut tx).await?;
     role.require(Capability::Ask)?;

@@ -30,6 +30,8 @@
   "strain_memory": "Il ne reste presque plus de mémoire. Bragnan a mis en pause ses propres tâches de fond : la recherche en mémoire, l’apprentissage et l’entraînement attendent jusqu’à ce que le serveur aille mieux. Ce que les gens demandent continue de fonctionner. La page Santé en dit plus.",
   "strain_worker": "La partie de Bragnan qui effectue le travail est proche de sa limite de mémoire. Elle a mis en pause ses tâches de fond : la recherche en mémoire, l’apprentissage et l’entraînement attendent. Ce que les gens demandent continue de fonctionner. La page Santé en dit plus.",
   "sandbox_off_title": "Le bac à sable de code s’est éteint tout seul",
+  "sandbox_limits_title": "Les limites du bac à sable ont été réglées pour un autre serveur",
+  "sandbox_limits_body": "La mémoire ou les processeurs de ce serveur ont changé : Bragnan recommande d'autres limites pour le bac à sable de code. Celles réglées à la main restent telles quelles : comparez-les dans l'Administration.",
   "sandbox_off_body": "Il ne démarre plus aucun programme, donc Bragnan a cessé d’essayer pour épargner le serveur. Le moteur de conteneurs dit : {reason}. La page Santé dit quoi faire.",
   "domain_failing_title": "{domain} ne mène plus à Bragnan",
   "domain_failing_body": "Ses enregistrements DNS ont changé : il ne pointe plus vers ce serveur. Vérifiez-les dans Administration, Domaines.",

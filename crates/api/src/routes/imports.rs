@@ -116,7 +116,7 @@ pub struct RunRequest {
     pub skip: Vec<Part>,
 }
 
-/// Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
+/// Starts a previewed import, one that failed, one that was undone, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
 /// starts reading what was chosen.
 #[utoipa::path(post, operation_id = "runAgentImport", path = "/api/v1/imports/{id}/run", tag = "imports",
     params(("id" = Uuid, Path)), request_body = RunRequest,
@@ -149,6 +149,19 @@ pub async fn cancel(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<AgentImport>> {
     Ok(Json(imports::cancel(&imports_of(&state), ctx.scope(), id).await?))
+}
+
+/// Takes away everything an import brought, and nothing else: its files go to the trash. The present is backed
+/// up first, and the archive stays, to import it again. The worker does it.
+#[utoipa::path(post, operation_id = "undoAgentImport", path = "/api/v1/imports/{id}/undo", tag = "imports",
+    params(("id" = Uuid, Path)), responses((status = 202, body = AgentImport), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn undo(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<(StatusCode, Json<AgentImport>)> {
+    let started = imports::undo::start(&imports_of(&state), ctx.scope(), id).await?;
+    Ok((StatusCode::ACCEPTED, Json(started)))
 }
 
 /// The archive an import came from, as it was sent. It is kept encrypted until its owner deletes it.

@@ -11,6 +11,7 @@ pub mod auth;
 pub mod automations;
 pub mod autonomy;
 pub mod avatars;
+pub mod backups;
 pub mod billing;
 pub mod board;
 pub mod browser;
