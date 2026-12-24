@@ -20,6 +20,15 @@ its Conventional Commits.
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
 
+### Reading answers
+- **In full screen, go from one answer to the next.** Arrows on each side of the page, the first and the last question of the topic, and
+  the arrow keys of the keyboard. Your question is there too, as a message above its answer.
+- **Copy an answer** in one press, with its headings, lists and tables, to paste into an email or a document. Or as a picture, charts included:
+  copied, or saved where the browser does not copy pictures.
+- The first and the last question of a topic are one press away outside of full screen too.
+- The buttons under “Filed under your topic” show their whole text in every language.
+- On the phone too: an answer on the whole screen with the way to the others under your thumb, and both ways to copy it.
+
 ### Tasks
 - **A task can come back**: every day, Monday to Friday, every week, every two weeks, every month or every year. Once it is done,
   the next one is added with its subtasks, labels, links and reminders. Say it to your assistant, or choose it under **Repeats**.

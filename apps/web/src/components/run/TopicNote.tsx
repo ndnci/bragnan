@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { useMoveRunToTopic } from "@/lib/api";
 import { useTopic } from "@/lib/board";
 import { useClosedNotes } from "@/lib/closedNotes";
+import { longLabel } from "@/lib/longLabel";
 import type { RoutedContext } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
@@ -88,16 +89,7 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
           variant="light"
           className="max-w-full"
           // A long title goes to the next line: cut, nobody knows where it goes back.
-          styles={{
-            root: { height: "auto", minHeight: "var(--button-height)", paddingBlock: 3 },
-            label: {
-              whiteSpace: "normal",
-              textAlign: "start",
-              overflowWrap: "anywhere",
-              height: "auto",
-              lineHeight: 1.35,
-            },
-          }}
+          styles={longLabel}
           leftSection={<act.icon size={13} aria-hidden="true" />}
           loading={move.isPending && move.variables.context_id !== filed.id}
           onClick={() =>
@@ -114,6 +106,8 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
             size="compact-xs"
             variant="light"
             color="gray"
+            className="max-w-full"
+            styles={longLabel}
             leftSection={<IconPin size={13} aria-hidden="true" />}
             loading={move.isPending && move.variables.context_id === filed.id}
             onClick={() =>
