@@ -60,12 +60,7 @@ async function draw() {
   const many = q.paths.length > 1;
   const part = (label: string, ...lines: string[]) =>
     lines.length > 0 &&
-    make(
-      "div",
-      {},
-      make("small", {}, label),
-      ...lines.map((line) => make("bdi", { class: "path" }, line)),
-    );
+    make("div", {}, make("small", {}, label), ...lines.map((line) => make("bdi", { class: "path" }, line)));
   page.replaceChildren(
     make(
       "header",

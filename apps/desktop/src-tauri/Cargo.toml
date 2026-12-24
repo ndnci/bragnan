@@ -36,7 +36,6 @@ strip = "symbols"
 
 [dependencies]
 anyhow = "1"
-base64 = "0.22"
 bragnan-computer = { path = "../../../crates/computer", features = ["here"] }
 bragnan-paired = { path = "../../../crates/paired" }
 gethostname = "1.1"

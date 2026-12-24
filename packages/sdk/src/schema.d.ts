@@ -3031,6 +3031,101 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/computer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** The computer says what its person allows there: first, then at each change. */
+        put: operations["tellComputer"];
+        post?: never;
+        /** The computer disconnects itself. */
+        delete: operations["leaveComputer"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/computer/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The computer answers an order. */
+        post: operations["answerComputerOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/computer/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Server-Sent Events for a computer. `order`: `document`, the exact text of an order, its `signature` by
+         *     the key of this instance, and its `number`, to give back in the answer. `let_go`: the `number` of an order that nobody waits for any more. The stream
+         *     ends after ten minutes, or when the computer opens another one: connect again to go on.
+         */
+        get: operations["streamComputerOrders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/computers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The person's connected computers, those that answer first. */
+        get: operations["listComputers"];
+        put?: never;
+        /**
+         * Connects the computer that this program runs on, for a program that is signed in already (the desktop app,
+         *     the terminal): it is disconnected with that program. Nothing is allowed there until its person chooses it on
+         *     that computer. Another program uses a pairing code of the kind `computer`.
+         */
+        post: operations["connectComputer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/computers/{id}/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What was asked of a computer in the last 90 days, the last first (at most 200). */
+        get: operations["listComputerOrders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/conversations": {
         parameters: {
             query?: never;
@@ -11315,6 +11410,40 @@ export interface components {
         CodeOnPerformanceRequest: {
             enabled: boolean;
         };
+        Computer: {
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: uuid
+             * @description Also the id of its session: ending it disconnects the computer.
+             */
+            id: string;
+            name?: string | null;
+            /** @description Its person paused Bragnan there: every order is refused until they start it again, there. */
+            paused: boolean;
+            rights: components["schemas"]["ComputerRights"];
+            /** Format: date-time */
+            seen_at: string;
+            /** @description `linux`, `macos` or `windows`. */
+            system: string;
+            /** @description It answers now. */
+            there: boolean;
+            /** @description The version of Bragnan's program there. */
+            version: string;
+        };
+        /**
+         * @description When a right asks: `here`, a window of the computer each time; `app`, an approval in Bragnan each time;
+         *     `never`, not each time.
+         * @enum {string}
+         */
+        ComputerAsk: "here" | "app" | "never";
+        ComputerFolder: {
+            ask: components["schemas"]["ComputerAsk"];
+            /** @description The whole path. */
+            path: string;
+            /** @description Also change what is in it. */
+            write: boolean;
+        };
         ComputerNotification: {
             body?: string | null;
             /** Format: uuid */
@@ -11339,6 +11468,46 @@ export interface components {
             /** @description The version of the instance: the app comes with each one, and says when it is behind. */
             version: string;
         };
+        /** @description Something that was asked of a computer. */
+        ComputerOrder: {
+            /** @description On what: paths, words, a program and its arguments; never the content of a file. */
+            about: string;
+            /** @description The person approved it in Bragnan. Otherwise the computer asked them, or they had chosen not to be asked. */
+            approved: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            /** @description What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete` or `run`. */
+            kind: string;
+            /**
+             * @description `done`, `failed`, `not_allowed`, `unapproved`, `declined`, `paused`, `stopped`, `no_answer`, `invalid`,
+             *     `trouble` or `forgotten`; absent while it is at work.
+             */
+            outcome?: string | null;
+            /**
+             * Format: uuid
+             * @description The request it comes from, while it exists.
+             */
+            run_id?: string | null;
+        };
+        ComputerProgram: {
+            ask: components["schemas"]["ComputerAsk"];
+            /** @description The whole path. */
+            path: string;
+        };
+        /** @description What was chosen on the computer. Everything else is refused there. */
+        ComputerRights: {
+            folders: components["schemas"]["ComputerFolder"][];
+            programs: components["schemas"]["ComputerProgram"][];
+        };
+        ComputerTold: {
+            paused: boolean;
+            rights: components["schemas"]["ComputerRights"];
+            /** @description `linux`, `macos` or `windows`. */
+            system: string;
+            version: string;
+        };
         /**
          * @description What the person typed: the issuer's credentials, as its catalog entry names them, and the
          *     billing details a checkout may ask for. Wiped after the request.
@@ -11359,6 +11528,10 @@ export interface components {
             kind: components["schemas"]["CardIssuerKind"];
             /** @description 1 to 60 characters. */
             label: string;
+        };
+        ConnectComputer: {
+            /** @description How the computer calls itself. */
+            name: string;
         };
         ConnectPlatformRequest: {
             /**
@@ -11382,6 +11555,19 @@ export interface components {
              * @description Defaults to the personal workspace.
              */
             workspace_id?: string | null;
+        };
+        ConnectedComputer: {
+            /** Format: date-time */
+            expires_at: string;
+            /**
+             * Format: uuid
+             * @description The computer, as its orders name it.
+             */
+            id: string;
+            /** @description Single-use refresh token for `/auth/refresh`; keep it in secure storage. */
+            refresh_token: string;
+            /** @description Access token (15 minutes). It opens the routes under `/computer` and no other. */
+            token: string;
         };
         Context: {
             /** Format: date-time */
@@ -11502,7 +11688,7 @@ export interface components {
              *     without padding. The code then works only with that secret.
              */
             challenge?: string | null;
-            /** @description `mobile`, `extension`, `cli` or `desktop`. */
+            /** @description `mobile`, `extension`, `cli`, `desktop` or `computer`. */
             kind: string;
             /** @description Shown in the device list until the device names itself. */
             label?: string | null;
@@ -11692,7 +11878,7 @@ export interface components {
             expires_at: string;
             /** Format: uuid */
             id: string;
-            /** @description `mobile`, `extension`, `cli` or `desktop`. */
+            /** @description `mobile`, `extension`, `cli`, `desktop` or `computer`. */
             kind: string;
             label?: string | null;
         };
@@ -14627,9 +14813,14 @@ export interface components {
             expires_at: string;
             /** @description Pin this: later discovery documents must be signed by the same key. */
             fingerprint: string;
+            /**
+             * Format: uuid
+             * @description The session of this device: what the instance calls it.
+             */
+            id: string;
             /** Format: uuid */
             instance_id: string;
-            /** @description `mobile`, `extension`, `cli` or `desktop`. */
+            /** @description `mobile`, `extension`, `cli`, `desktop` or `computer`. */
             kind: string;
             /** @description Single-use refresh token for `/auth/refresh`; keep it in secure storage. */
             refresh_token: string;
@@ -26065,6 +26256,229 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    tellComputer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComputerTold"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    leaveComputer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    answerComputerOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The answer, as `crates/computer` writes it */
+        requestBody: {
+            content: {
+                "application/json": unknown;
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    streamComputerOrders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description text/event-stream of the orders */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listComputers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Computer"][];
+                };
+            };
+        };
+    };
+    connectComputer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectComputer"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectedComputer"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listComputerOrders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComputerOrder"][];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

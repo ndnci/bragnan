@@ -62,15 +62,21 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
           ],
           (v) => void run("work_change", { id, path: one.path, write: v === "true", ask: one.ask }),
         ),
-      choice(`${t("work.who")}: ${one.name}`, one.ask, asks, (ask) =>
-        void run("work_change", { id, path: one.path, write: write ?? false, ask }),
+      choice(
+        `${t("work.who")}: ${one.name}`,
+        one.ask,
+        asks,
+        (ask) => void run("work_change", { id, path: one.path, write: write ?? false, ask }),
       ),
       button(t("work.remove"), () => void run("work_remove", { id, path: one.path }), "quiet"),
     );
   const list = (label: string, rows: Child[], none: string) =>
     rows.length ? make("ul", { ariaLabel: label }, ...rows) : make("small", {}, none);
 
-  const when = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: "short", timeStyle: "short" });
+  const when = new Intl.DateTimeFormat(document.documentElement.lang, {
+    dateStyle: "short",
+    timeStyle: "short",
+  });
   const state = !look.connected ? "connecting" : look.paused ? "paused" : "ready";
 
   return [

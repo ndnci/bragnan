@@ -272,6 +272,7 @@ mod tests {
             url: url.to_owned(),
             instance_id: id.to_owned(),
             fingerprint: "SHA256:x".to_owned(),
+            id: None,
             token: "t".to_owned(),
             expires_at: "2027-01-01T00:00:00Z".to_owned(),
             refresh_token: "r".to_owned(),

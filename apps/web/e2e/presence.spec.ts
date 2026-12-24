@@ -2959,10 +2959,14 @@ test("my computers: connect one, see what it allows there, and disconnect it", a
   await dialog.getByRole("button", { name: "Create a pairing code" }).click();
   await expect(dialog.getByText("bragnan computer connect", { exact: false }).first()).toBeVisible();
   const code = (await dialog.getByTestId("pairing-code").textContent()) ?? "";
-  const paired = await page.request.post("/api/v1/auth/pair", { data: { code, device_name: "Ada's server" } });
+  const paired = await page.request.post("/api/v1/auth/pair", {
+    data: { code, device_name: "Ada's server" },
+  });
   expect(paired.ok()).toBe(true);
   const { token } = (await paired.json()) as { token: string };
-  await expect(dialog.getByText("The computer is connected.", { exact: false })).toBeVisible({ timeout: 10_000 });
+  await expect(dialog.getByText("The computer is connected.", { exact: false })).toBeVisible({
+    timeout: 10_000,
+  });
 
   // The computer says what its person chose there. Its session opens nothing else.
   const headers = { authorization: `Bearer ${token}`, cookie: "" };

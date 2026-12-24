@@ -1,3 +1,4 @@
+// The text of a test, encoded. cspell:ignore Ghlcm
 //! Follows the orders of the instance, one at a time, and keeps what was done.
 
 use std::collections::BTreeSet;
