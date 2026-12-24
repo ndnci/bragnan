@@ -893,7 +893,7 @@
           "server": "Inget minne behövs här för en modell. Leverantören kan ta betalt för vad den beräknar."
         },
         "off": {
-          "found": "Endast orden som skrivs: ett minne på ett annat språk, eller sagt med andra ord, missas. Assistenten väljer också sina verktyg efter ord, vilket fungerar sämre utanför engelskan.",
+          "found": "Endast orden som skrivs: ett minne på ett annat språk, eller sagt med andra ord, missas. Assistenten väljer också sina verktyg efter ord, på engelska och på ditt språk: den kan missa ett som en begäran bara antyder.",
           "texts": "Läses på denna server och skickas inte till någon.",
           "server": "Ingen modell stannar i minnet: {name} skulle ta {memory}."
         }

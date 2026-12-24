@@ -893,7 +893,7 @@
           "server": "No se necesita memoria aquí para un modelo. El proveedor puede cobrar por lo que calcula."
         },
         "off": {
-          "found": "Solo las palabras que están escritas: se pierde un recuerdo en otro idioma, o dicho con otras palabras. El asistente también elige sus herramientas por palabras, lo que funciona menos bien fuera del inglés.",
+          "found": "Solo las palabras que están escritas: se pierde un recuerdo en otro idioma, o dicho con otras palabras. El asistente también elige sus herramientas por palabras, en inglés y en tu idioma: puede pasar por alto una que una solicitud solo sugiere.",
           "texts": "Se lee en este servidor y no se envía a nadie.",
           "server": "Ningún modelo permanece en memoria: {name} ocuparía {memory}."
         }

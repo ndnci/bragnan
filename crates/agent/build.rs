@@ -18,7 +18,7 @@ fn files(dir: &Path, out: &mut Vec<PathBuf>) -> io::Result<()> {
     Ok(())
 }
 
-/// The name and the sentence of every tool, by language: `{"fr": {"send_email": "Envoyer un e-mail. …"}}`.
+/// The name and the sentence of every tool, by language: `{"fr": {"send_email": "…"}}`.
 fn tool_words(out: &Path) -> io::Result<()> {
     let messages =
         Path::new(&env::var("CARGO_MANIFEST_DIR").unwrap_or_default()).join("../../packages/i18n/messages");
