@@ -19,6 +19,7 @@ its Conventional Commits.
 - **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
+
 ### Reading answers
 - **In full screen, go from one answer to the next.** Arrows on each side of the page, the first and the last question of the topic, and
   the arrow keys of the keyboard. Your question is there too, as a message above its answer.
@@ -26,14 +27,6 @@ its Conventional Commits.
   copied, or saved where the browser does not copy pictures.
 - The first and the last question of a topic are one press away outside of full screen too.
 - On the phone too: an answer on the whole screen with the way to the others under your thumb, and both ways to copy it.
-
-### Pictures
-- **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
-  Files. In the browser and in the phone app.
-- **Bragnan shows pictures of web pages in galleries too**, all at a glance or one after the other, with the page each one comes
-  from. Large, they follow one another with arrows, the keyboard or a finger, and a counter says where you are.
-- No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
-  it could hide.
 
 ### Support
 - **My Bragnan → Support**, and the settings of the phone app: the Discord to ask and talk, and GitHub to report a bug or propose an idea.
