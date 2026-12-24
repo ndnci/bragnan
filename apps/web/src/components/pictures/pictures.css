@@ -48,7 +48,7 @@
   width: auto;
   max-width: 100%;
   /* The window takes nine tenths of the screen: its title and the arrows stay inside. */
-  max-height: calc(90dvh - 136px);
+  max-height: calc(100dvh - 2 * max(5dvh, var(--safe-top) + 8px) - 136px);
   margin: 0;
   object-fit: contain;
 }
