@@ -244,7 +244,7 @@ async fn email_quiet_hours_read_skip_grouping_and_digest() {
         let sent = mailer.sent.lock().unwrap();
         assert_eq!(sent.len(), before + 1);
         let digest = sent.last().unwrap();
-        assert_eq!(digest.subject, "Bragnan : 2 notifications");
+        assert_eq!(digest.subject, "Bragnan\u{a0}: 2 notifications");
         assert!(digest.text.contains("• Arroser les plantes — Due today"));
         assert!(digest.text.contains("• Réserver le train"));
     }
