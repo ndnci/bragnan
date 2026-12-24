@@ -10910,6 +10910,7 @@
       "manager_backup": "बैकअप",
       "manager_install": "सर्वर का एक भाग स्थापित करना",
       "manager_main_domain": "मुख्य डोमेन बदलना",
+      "manager_memory": "सेवा की मेमोरी बदलना",
       "manager_reboot": "सर्वर को पुनरारंभ करना",
       "manager_restart": "Bragnan को पुनरारंभ करना",
       "manager_uninstall": "सर्वर का एक भाग हटाना",

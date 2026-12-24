@@ -10910,6 +10910,7 @@
       "manager_backup": "Պահուստավորում",
       "manager_install": "Տեղադրում է սերվերի մի մասը",
       "manager_main_domain": "Փոխում է հիմնական տիրույթը",
+      "manager_memory": "Ծառայության հիշողության փոփոխում",
       "manager_reboot": "Վերագործարկում է սերվերը",
       "manager_restart": "Վերագործարկում է Bragnan-ը",
       "manager_uninstall": "Հեռացնում է սերվերի մի մասը",

@@ -10910,6 +10910,7 @@
       "manager_backup": "Varmuuskopiointi",
       "manager_install": "Asennetaan palvelimen osaa",
       "manager_main_domain": "Vaihdetaan pääverkkotunnusta",
+      "manager_memory": "Muutetaan palvelun muistia",
       "manager_reboot": "Käynnistetään palvelin uudelleen",
       "manager_restart": "Käynnistetään Bragnan uudelleen",
       "manager_uninstall": "Poistetaan palvelimen osaa",

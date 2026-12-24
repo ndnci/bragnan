@@ -10910,6 +10910,7 @@
       "manager_backup": "نسخ احتياطي",
       "manager_install": "تثبيت جزء من الخادم",
       "manager_main_domain": "تغيير النطاق الرئيسي",
+      "manager_memory": "تغيير ذاكرة إحدى الخدمات",
       "manager_reboot": "إعادة تشغيل الخادم",
       "manager_restart": "إعادة تشغيل Bragnan",
       "manager_uninstall": "إزالة جزء من الخادم",

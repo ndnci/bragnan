@@ -10910,6 +10910,7 @@
       "manager_backup": "Резервне копіювання",
       "manager_install": "Встановлення частини сервера",
       "manager_main_domain": "Зміна основного домену",
+      "manager_memory": "Зміна пам'яті сервісу",
       "manager_reboot": "Перезапуск сервера",
       "manager_restart": "Перезапуск Bragnan",
       "manager_uninstall": "Видалення частини сервера",

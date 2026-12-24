@@ -10910,6 +10910,7 @@
       "manager_backup": "Säkerhetskopiering",
       "manager_install": "Installerar en del av servern",
       "manager_main_domain": "Ändrar huvuddomänen",
+      "manager_memory": "Ändrar minnet för en tjänst",
       "manager_reboot": "Startar om servern",
       "manager_restart": "Startar om Bragnan",
       "manager_uninstall": "Tar bort en del av servern",

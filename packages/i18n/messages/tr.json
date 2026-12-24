@@ -10910,6 +10910,7 @@
       "manager_backup": "Yedekleme",
       "manager_install": "Sunucunun bir bölümünü yükleme",
       "manager_main_domain": "Ana alan adını değiştirme",
+      "manager_memory": "Bir hizmetin belleğini değiştirme",
       "manager_reboot": "Sunucuyu yeniden başlatma",
       "manager_restart": "Bragnan'ı yeniden başlatma",
       "manager_uninstall": "Sunucunun bir bölümünü kaldırma",

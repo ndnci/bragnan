@@ -10910,6 +10910,7 @@
       "manager_backup": "Back-up",
       "manager_install": "Een onderdeel van de server installeren",
       "manager_main_domain": "Het hoofddomein wijzigen",
+      "manager_memory": "Het geheugen van een service wijzigen",
       "manager_reboot": "De server herstarten",
       "manager_restart": "Bragnan herstarten",
       "manager_uninstall": "Een onderdeel van de server verwijderen",

@@ -10910,6 +10910,7 @@
       "manager_backup": "バックアップ",
       "manager_install": "サーバーのパーツをインストール中",
       "manager_main_domain": "メインドメインを変更中",
+      "manager_memory": "サービスのメモリを変更中",
       "manager_reboot": "サーバーを再起動中",
       "manager_restart": "Bragnanを再起動中",
       "manager_uninstall": "サーバーのパーツを削除中",

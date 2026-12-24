@@ -10910,6 +10910,7 @@
       "manager_backup": "백업",
       "manager_install": "서버의 파트를 설치합니다",
       "manager_main_domain": "기본 도메인을 변경합니다",
+      "manager_memory": "서비스 메모리를 변경합니다",
       "manager_reboot": "서버를 다시 시작합니다",
       "manager_restart": "Bragnan을 다시 시작합니다",
       "manager_uninstall": "서버의 파트를 제거합니다",

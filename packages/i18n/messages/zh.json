@@ -10910,6 +10910,7 @@
       "manager_backup": "备份",
       "manager_install": "安装服务器部件",
       "manager_main_domain": "更改主域名",
+      "manager_memory": "更改服务的内存",
       "manager_reboot": "重启服务器",
       "manager_restart": "重启 Bragnan",
       "manager_uninstall": "移除服务器部件",

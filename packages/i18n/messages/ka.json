@@ -10910,6 +10910,7 @@
       "manager_backup": "სარეზერვო ასლი",
       "manager_install": "სერვერის ნაწილის დაყენება",
       "manager_main_domain": "მთავარი დომენის შეცვლა",
+      "manager_memory": "სერვისის მეხსიერების შეცვლა",
       "manager_reboot": "სერვერის გადატვირთვა",
       "manager_restart": "Bragnan-ის გადატვირთვა",
       "manager_uninstall": "სერვერის ნაწილის წაშლა",

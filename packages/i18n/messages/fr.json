@@ -10910,6 +10910,7 @@
       "manager_backup": "Sauvegarde",
       "manager_install": "Installation d'un élément du serveur",
       "manager_main_domain": "Changement du domaine principal",
+      "manager_memory": "Modification de la mémoire d’un service",
       "manager_reboot": "Redémarrage du serveur",
       "manager_restart": "Redémarrage de Bragnan",
       "manager_uninstall": "Retrait d'un élément du serveur",

@@ -10910,6 +10910,7 @@
       "manager_backup": "Copia de seguridad",
       "manager_install": "Instalar una parte del servidor",
       "manager_main_domain": "Cambiar el dominio principal",
+      "manager_memory": "Cambiar la memoria de un servicio",
       "manager_reboot": "Reiniciar el servidor",
       "manager_restart": "Reiniciar Bragnan",
       "manager_uninstall": "Eliminar una parte del servidor",

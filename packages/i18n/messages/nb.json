@@ -10910,6 +10910,7 @@
       "manager_backup": "Sikkerhetskopi",
       "manager_install": "Installerer en del av serveren",
       "manager_main_domain": "Endrer hoveddomenet",
+      "manager_memory": "Endrer minnet til en tjeneste",
       "manager_reboot": "Starter serveren på nytt",
       "manager_restart": "Starter Bragnan på nytt",
       "manager_uninstall": "Fjerner en del av serveren",
