@@ -433,7 +433,9 @@ impl Live<'_> {
             let state = (row.read_at.is_none() && row.failures == 0).then_some(State::Reading);
             return Ok(shown(&row, state));
         }
-        let found = self.fetch(connection.as_ref(), name, body, source).await?;
+        // A list that was there once may be left out by its API when it is empty.
+        let first = row.read_at.is_none();
+        let found = self.fetch(connection.as_ref(), name, body, source, first).await?;
         let mut tx = self.db.scoped(self.scope).await?;
         let why = match found {
             Ok(data) => {
@@ -473,6 +475,7 @@ impl Live<'_> {
         name: &str,
         body: &Value,
         source: &Value,
+        first: bool,
     ) -> Result<Result<Option<Value>, Problem>, Error> {
         let problem = |code: &str, words: String| Ok(Err((code.to_owned(), words)));
         let Some(c) = connection else {
@@ -516,6 +519,10 @@ impl Live<'_> {
                 "too_large",
                 "there is too much to show: ask for less, or lower most".into(),
             ),
+            Ok(None) if first => match live::no_list(body, &value) {
+                Some(why) => problem("misfit", why),
+                None => Ok(Ok(None)),
+            },
             Ok(data) => Ok(Ok(data)),
             Err(wrong) => problem(
                 "misfit",
