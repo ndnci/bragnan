@@ -1127,7 +1127,7 @@ mod tests {
         assert_eq!(stem("invoice-2026-11.pdf"), "invoice-2026-11");
         assert_eq!(stem(".env"), ".env");
         assert_eq!(family("image/png"), Some("image"));
-        assert_eq!(family("imageish/x"), None);
+        assert_eq!(family("images/x"), None);
         assert_eq!(family("application/pdf"), None);
     }
 }

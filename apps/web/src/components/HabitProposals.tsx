@@ -64,11 +64,7 @@ function Proposal({ proposal: p }: { proposal: HabitProposal }) {
           {t(tool ? "approval" : "notification", { name, count: p.times })}
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
-          <Button
-            size="compact-sm"
-            loading={answer.isPending && chosen === true}
-            onClick={() => say(true)}
-          >
+          <Button size="compact-sm" loading={answer.isPending && chosen === true} onClick={() => say(true)}>
             {t(tool ? "allow" : "stop")}
           </Button>
           <Button
