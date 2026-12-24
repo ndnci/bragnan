@@ -75,6 +75,9 @@ dotenvy.workspace = true
 anyhow.workspace = true
 
 [dev-dependencies]
+# The program of a computer, for the tests of its orders: the server never has the feature `here`.
+bragnan-computer = { workspace = true, features = ["here"] }
+bragnan-paired.workspace = true
 bragnan-channels = { workspace = true, features = ["testing"] }
 jsonschema.workspace = true
 sha2.workspace = true

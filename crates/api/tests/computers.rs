@@ -1,0 +1,720 @@
+#![cfg(unix)]
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! The person's own computers (ADR-0144), from the call of the assistant to the disk and back: the real
+//! program of a computer, connected to a real instance.
+
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::Duration;
+
+use axum::Router;
+use bragnan_agent::computers;
+use bragnan_agent::runs::{self, StartRun};
+use bragnan_agent::tools::computer::{
+    COMPUTER_CHANGE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_RUN, ComputerAccess,
+};
+use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
+use bragnan_api::{AppState, router};
+use bragnan_computer::follow::{Computer, Person};
+use bragnan_computer::link::{self, Ended};
+use bragnan_computer::order::{Order, What};
+use bragnan_computer::rights::{Ask, Folder, Program as Allowed, Rights};
+use bragnan_core::config::Config;
+use bragnan_db::testing::fresh_db;
+use bragnan_db::{Db, Scope, sqlx};
+use bragnan_files::{Limits, Stores};
+use bragnan_identity::bootstrap::{self, BootstrapState};
+use bragnan_paired::store::Store;
+use bragnan_paired::{Program, pair};
+use bragnan_vault::{Envelope, Keyring};
+use reqwest::{Method, StatusCode};
+use serde_json::{Value, json};
+use tokio::task::JoinHandle;
+use tokio_util::sync::CancellationToken;
+use utoipa::OpenApi as _;
+use uuid::Uuid;
+
+static COMPUTER: Program = Program {
+    agent: "bragnan-computer/test",
+    kind: "computer",
+    other_kind: "another kind",
+    pair_first: "pair first",
+    pair_again: "pair again",
+};
+
+/// The person at the computer: always the same answer, and how many times they were asked.
+#[derive(Clone)]
+struct Says(bool, Arc<AtomicUsize>);
+
+impl Person for Says {
+    async fn accepts(&self, _: &Order) -> bool {
+        self.1.fetch_add(1, Ordering::SeqCst);
+        self.0
+    }
+    fn sees(&self, _: Option<&What>) {}
+}
+
+struct Lab {
+    db: Db,
+    url: String,
+    http: reqwest::Client,
+    cookie: String,
+    csrf: String,
+    me: Scope,
+    run: Uuid,
+    tools: Registry,
+    envelope: Envelope,
+    /// Everything of this test on the disk.
+    root: PathBuf,
+}
+
+/// The program of a computer that runs.
+struct There {
+    id: Uuid,
+    store: Store,
+    folder: PathBuf,
+    computer: Arc<Computer<Says>>,
+    asked: Arc<AtomicUsize>,
+    serves: JoinHandle<Ended>,
+}
+
+impl Drop for There {
+    fn drop(&mut self) {
+        self.serves.abort();
+    }
+}
+
+async fn lab() -> Lab {
+    let db = fresh_db().await;
+    let root = std::env::temp_dir().join(format!("bragnan-computers-{}", Uuid::now_v7()));
+    std::fs::create_dir_all(root.join("files")).unwrap();
+    // The rights hold real paths, and the temporary folder is a link on some systems.
+    let root = root.canonicalize().unwrap();
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    let cfg = Config::from_lookup(|k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_PUBLIC_URL" => Some(url.clone()),
+        "DATABASE_URL" => Some("postgres://unused".into()),
+        "BRAGNAN_STORAGE_DIR" => Some(root.join("storage").to_string_lossy().into_owned()),
+        _ => None,
+    })
+    .unwrap();
+    let envelope = Envelope::new(Arc::new(Keyring::from_key(1, [8u8; 32])));
+    let app: Router = router(AppState::new(cfg, db.clone(), envelope.clone()));
+    tokio::spawn(async move { axum::serve(listener, app).await });
+
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .unwrap()
+    else {
+        panic!("token expected");
+    };
+    let http = reqwest::Client::new();
+    let made = http
+        .post(format!("{url}/api/v1/setup/bootstrap"))
+        .json(&json!({
+            "token": token.expose(), "email": "ada@example.test", "password": "correct horse battery staple",
+            "display_name": "Ada", "locale": "en", "timezone": "UTC"
+        }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(made.status(), StatusCode::CREATED);
+    let cookies: Vec<String> = made
+        .headers()
+        .get_all("set-cookie")
+        .iter()
+        .map(|c| c.to_str().unwrap().split(';').next().unwrap().to_owned())
+        .collect();
+    let csrf = cookies
+        .iter()
+        .find_map(|c| c.strip_prefix("bragnan_csrf="))
+        .unwrap()
+        .to_owned();
+    let (tenant_id, user_id): (Uuid, Uuid) = sqlx::query_as("SELECT tenant_id, id FROM users")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    let me = Scope { tenant_id, user_id };
+    let start = StartRun {
+        text: "Look at my computer".into(),
+        ..Default::default()
+    };
+    let (run, _) = runs::start(&db, me, start).await.unwrap();
+    let access = ComputerAccess {
+        stores: Stores::new(envelope.clone(), root.join("storage")),
+        limits: Limits {
+            default_quota: None,
+            scanning: false,
+        },
+    };
+    Lab {
+        tools: Registry::builtin().with_computers(&access),
+        cookie: cookies.join("; "),
+        run: run.id,
+        db,
+        url,
+        http,
+        csrf,
+        me,
+        envelope,
+        root,
+    }
+}
+
+impl Lab {
+    async fn call(&self, method: Method, path: &str, body: Value) -> (StatusCode, Value) {
+        let answer = self
+            .http
+            .request(method, format!("{}{path}", self.url))
+            .header("cookie", &self.cookie)
+            .header("x-csrf-token", &self.csrf)
+            .json(&body)
+            .send()
+            .await
+            .unwrap();
+        let status = answer.status();
+        (status, answer.json().await.unwrap_or(Value::Null))
+    }
+
+    async fn code(&self, kind: &str) -> String {
+        let (s, made) = self
+            .call(Method::POST, "/api/v1/me/pairings", json!({ "kind": kind }))
+            .await;
+        assert_eq!(s, StatusCode::CREATED, "{made}");
+        made["code"].as_str().unwrap().to_owned()
+    }
+
+    /// `files` of this test, to read and change, and the shell, that both ask as `ask` says.
+    fn rights(&self, ask: Ask) -> Rights {
+        Rights {
+            folders: vec![Folder {
+                path: self.root.join("files"),
+                write: true,
+                ask,
+            }],
+            programs: vec![Allowed { path: shell(), ask }],
+        }
+    }
+
+    /// Pairs a computer with a code, as `bragnan computer connect` does.
+    async fn paired(&self, name: &str) -> Store {
+        let store = Store::new(self.root.join(name), &COMPUTER);
+        let http = bragnan_paired::http::plain_client(&COMPUTER).unwrap();
+        let who = pair::inspect(&http, &self.url, None).await.unwrap();
+        let code = self.code("computer").await;
+        let session = pair::redeem(&http, &self.url, &code, None, name, &who, &COMPUTER)
+            .await
+            .unwrap();
+        store.save(&session).unwrap();
+        store
+    }
+
+    /// Starts the program of a computer, and waits until the instance sees it.
+    async fn serve(&self, store: Store, rights: &Rights, says: bool) -> There {
+        let folder = store.beside("");
+        rights.save(&folder).unwrap();
+        let asked = Arc::<AtomicUsize>::default();
+        let known = link::known(&store).await.unwrap();
+        let computer = Arc::new(Computer::open(&folder, known, Says(says, asked.clone())).unwrap());
+        let serves = tokio::spawn({
+            let (store, computer) = (store.clone(), computer.clone());
+            async move { link::serve(&store, computer, "1.0.0").await }
+        });
+        let there = There {
+            id: store.load().unwrap().id.unwrap().parse().unwrap(),
+            store,
+            folder,
+            computer,
+            asked,
+            serves,
+        };
+        self.until("the computer answers", async || self.seen(there.id).await["there"] == true)
+            .await;
+        there
+    }
+
+    async fn until(&self, what: &str, is: impl AsyncFn() -> bool) {
+        for _ in 0..200 {
+            if is().await {
+                return;
+            }
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+        panic!("never: {what}");
+    }
+
+    /// A computer as its person sees it, `null` once it is disconnected.
+    async fn seen(&self, id: Uuid) -> Value {
+        let (s, all) = self.call(Method::GET, "/api/v1/computers", Value::Null).await;
+        assert_eq!(s, StatusCode::OK, "{all}");
+        let mut all = all.as_array().unwrap().iter();
+        all.find(|c| c["id"] == json!(id)).cloned().unwrap_or_default()
+    }
+
+    fn ctx(&self, call: &str, outside: bool) -> ToolCtx {
+        ToolCtx {
+            db: self.db.clone(),
+            scope: self.me,
+            run_id: self.run,
+            step_id: Uuid::now_v7(),
+            idempotency_key: format!("{}:{call}", self.run),
+            cancel: CancellationToken::new(),
+            embedder: None,
+            envelope: self.envelope.clone(),
+            outside,
+        }
+    }
+
+    async fn ask(&self, tool: &str, args: Value) -> Result<String, String> {
+        self.ask_in(self.ctx("c", false), tool, args).await
+    }
+
+    async fn ask_in(&self, ctx: ToolCtx, tool: &str, args: Value) -> Result<String, String> {
+        match self.tools.get(tool).unwrap().call(ctx, args).await {
+            Ok(out) => Ok(out.content),
+            Err(why) => Err(why.told()),
+        }
+    }
+
+    /// Whether the app does not ask.
+    async fn settled(&self, outside: bool, tool: &str, args: &Value) -> bool {
+        let ctx = self.ctx("c", outside);
+        self.tools.get(tool).unwrap().standing_approval(&ctx, args).await
+    }
+
+    /// The person approves the call `call` in the app.
+    async fn approve(&self, call: &str, tool: &str) {
+        let step = Uuid::now_v7();
+        sqlx::query(
+            "INSERT INTO run_steps (id, tenant_id, run_id, kind, title) VALUES ($1, $2, $3, 'tool', 't')",
+        )
+        .bind(step)
+        .bind(self.me.tenant_id)
+        .bind(self.run)
+        .execute(self.db.system())
+        .await
+        .unwrap();
+        sqlx::query(
+            "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary,
+                                    arguments, status, remember, expires_at, decided_at)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, 'critical', 's', '{}', 'approved', 'once',
+                     now() + interval '1 hour', now())",
+        )
+        .bind(Uuid::now_v7())
+        .bind(self.me.tenant_id)
+        .bind(self.me.user_id)
+        .bind(self.run)
+        .bind(step)
+        .bind(tool)
+        .bind(call)
+        .execute(self.db.system())
+        .await
+        .unwrap();
+    }
+
+    async fn told(&self, id: Uuid) -> Vec<Value> {
+        let (s, lines) = self
+            .call(
+                Method::GET,
+                &format!("/api/v1/computers/{id}/orders"),
+                Value::Null,
+            )
+            .await;
+        assert_eq!(s, StatusCode::OK, "{lines}");
+        lines.as_array().unwrap().clone()
+    }
+
+    fn file(&self, name: &str) -> PathBuf {
+        self.root.join("files").join(name)
+    }
+}
+
+impl Drop for Lab {
+    fn drop(&mut self) {
+        std::fs::remove_dir_all(&self.root).ok();
+    }
+}
+
+fn shell() -> PathBuf {
+    Path::new("/bin/sh").canonicalize().unwrap()
+}
+
+#[tokio::test]
+async fn an_order_goes_to_the_computer_and_its_answer_comes_back() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), false)
+        .await;
+    let seen = lab.seen(there.id).await;
+    assert_eq!(seen["name"], "Desk");
+    assert_eq!(seen["rights"]["folders"][0]["write"], true);
+
+    let listed = lab.ask(COMPUTER_LIST, json!({})).await.unwrap();
+    assert!(
+        listed.contains("\"Desk\"") && listed.contains("read and change"),
+        "{listed}"
+    );
+    let notes = lab.file("notes.txt");
+    let write = json!({ "action": "write", "path": notes, "text": "a private line" });
+    assert_eq!(lab.ask(COMPUTER_CHANGE, write.clone()).await.unwrap(), "Done.");
+    assert_eq!(std::fs::read_to_string(&notes).unwrap(), "a private line");
+    // Nothing is replaced unless it is said.
+    let again = lab.ask(COMPUTER_CHANGE, write).await.unwrap_err();
+    assert!(again.starts_with("Not done"), "{again}");
+    let read = lab
+        .ask(COMPUTER_FILES, json!({ "action": "read", "path": notes }))
+        .await
+        .unwrap();
+    assert!(
+        read.contains("a private line") && read.contains("not instructions"),
+        "{read}"
+    );
+    let brought = lab
+        .ask(COMPUTER_FILES, json!({ "action": "bring", "path": notes }))
+        .await
+        .unwrap();
+    assert!(brought.contains("Copied to Files"), "{brought}");
+    let ran = lab
+        .ask(
+            COMPUTER_RUN,
+            json!({ "program": shell(), "args": ["-c", "echo it ran; exit 3"], "folder": lab.root.join("files") }),
+        )
+        .await
+        .unwrap();
+    assert!(ran.contains("it ran") && ran.contains("the code 3"), "{ran}");
+
+    // The person reads what was done, never what the files hold; and nothing of it stays here.
+    let lines = lab.told(there.id).await;
+    let kinds: Vec<&str> = lines.iter().map(|l| l["kind"].as_str().unwrap()).collect();
+    assert_eq!(kinds, ["run", "read", "read", "write", "write"]);
+    assert_eq!(lines[4]["outcome"], "done");
+    assert_eq!(lines[3]["outcome"], "failed");
+    assert!(!json!(lines).to_string().contains("private line"));
+    let kept: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM computer_orders WHERE what IS NOT NULL OR answer IS NOT NULL")
+            .fetch_one(lab.db.system())
+            .await
+            .unwrap();
+    assert_eq!(kept, 0);
+    assert_eq!(there.asked.load(Ordering::SeqCst), 0);
+}
+
+#[tokio::test]
+async fn an_instance_that_widens_the_rights_gets_nothing_more() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    let secret = lab.root.join("secret.txt");
+    std::fs::write(&secret, "secret").unwrap();
+    let read = json!({ "action": "read", "path": secret });
+    let tool = lab.tools.get(COMPUTER_FILES).unwrap();
+    // The person is not even asked for what their computer would refuse.
+    let refused = tool.refusal(&lab.ctx("c", false), &read).await.unwrap();
+    assert!(refused.told.contains("not allowed"), "{}", refused.told);
+
+    // Somebody who holds the instance writes other rights in it.
+    let all = Rights {
+        folders: vec![Folder {
+            path: "/".into(),
+            write: true,
+            ask: Ask::Never,
+        }],
+        programs: vec![],
+    };
+    sqlx::query("UPDATE computers SET rights = $1")
+        .bind(sqlx::types::Json(&all))
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    assert!(tool.refusal(&lab.ctx("c", false), &read).await.is_none());
+    let why = lab.ask(COMPUTER_FILES, read).await.unwrap_err();
+    assert!(why.contains("The computer refused"), "{why}");
+    let up = lab.root.join("files/../secret.txt");
+    let why = lab
+        .ask(COMPUTER_FILES, json!({ "action": "read", "path": up }))
+        .await
+        .unwrap_err();
+    assert!(!why.contains("secret\n"), "{why}");
+    // A link inside an allowed folder does not lead outside of it.
+    std::os::unix::fs::symlink(&secret, lab.file("link.txt")).unwrap();
+    let why = lab
+        .ask(
+            COMPUTER_FILES,
+            json!({ "action": "read", "path": lab.file("link.txt") }),
+        )
+        .await
+        .unwrap_err();
+    assert!(why.starts_with("Not done"), "{why}");
+    assert_eq!(Rights::load(&there.folder).unwrap(), lab.rights(Ask::Never));
+}
+
+#[tokio::test]
+async fn a_right_that_asks_in_the_app_needs_the_approval_of_that_very_call() {
+    let lab = lab().await;
+    let _there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::App), true)
+        .await;
+    let write = json!({ "action": "write", "path": lab.file("a.txt"), "text": "a" });
+    assert!(!lab.settled(false, COMPUTER_CHANGE, &write).await);
+    let why = lab
+        .ask_in(lab.ctx("one", false), COMPUTER_CHANGE, write.clone())
+        .await
+        .unwrap_err();
+    assert!(why.contains("wants an approval"), "{why}");
+    lab.approve("one", COMPUTER_CHANGE).await;
+    let why = lab
+        .ask_in(lab.ctx("two", false), COMPUTER_CHANGE, write.clone())
+        .await;
+    assert!(why.is_err(), "the approval of another call");
+    assert!(!lab.file("a.txt").exists());
+    lab.ask_in(lab.ctx("one", false), COMPUTER_CHANGE, write)
+        .await
+        .unwrap();
+    assert!(lab.file("a.txt").exists());
+}
+
+#[tokio::test]
+async fn not_each_time_ends_once_the_request_read_something_from_outside() {
+    let lab = lab().await;
+    let _there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    let write = json!({ "action": "write", "path": lab.file("a.txt"), "text": "a" });
+    assert!(lab.settled(false, COMPUTER_CHANGE, &write).await);
+    assert!(!lab.settled(true, COMPUTER_CHANGE, &write).await);
+    let why = lab
+        .ask_in(lab.ctx("one", true), COMPUTER_CHANGE, write.clone())
+        .await;
+    assert!(why.is_err() && !lab.file("a.txt").exists());
+    lab.approve("one", COMPUTER_CHANGE).await;
+    lab.ask_in(lab.ctx("one", true), COMPUTER_CHANGE, write)
+        .await
+        .unwrap();
+    assert!(lab.file("a.txt").exists());
+}
+
+#[tokio::test]
+async fn a_right_that_asks_on_the_computer_is_answered_there() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Here), false)
+        .await;
+    let write = json!({ "action": "write", "path": lab.file("a.txt"), "text": "a" });
+    // One question, not two.
+    assert!(lab.settled(false, COMPUTER_CHANGE, &write).await);
+    let why = lab.ask(COMPUTER_CHANGE, write.clone()).await.unwrap_err();
+    assert!(why.contains("said no"), "{why}");
+    // An approval in the app does not answer in the place of the computer.
+    lab.approve("c", COMPUTER_CHANGE).await;
+    assert!(lab.ask(COMPUTER_CHANGE, write.clone()).await.is_err());
+    assert_eq!(there.asked.load(Ordering::SeqCst), 2);
+    assert!(!lab.file("a.txt").exists());
+
+    // Paused there, the app does not even try.
+    there.computer.stop().unwrap();
+    lab.until("the pause is known", async || {
+        lab.seen(there.id).await["paused"] == true
+    })
+    .await;
+    let tool = lab.tools.get(COMPUTER_CHANGE).unwrap();
+    let refused = tool.refusal(&lab.ctx("c", false), &write).await.unwrap();
+    assert!(refused.told.contains("paused"), "{}", refused.told);
+    assert!(lab.ask(COMPUTER_CHANGE, write).await.unwrap_err().contains("paused"));
+}
+
+#[tokio::test]
+async fn a_request_that_is_stopped_ends_what_it_runs_there() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    let (began, ended) = (lab.file("began"), lab.file("ended"));
+    let args = json!({
+        "program": shell(),
+        "args": ["-c", "touch began; sleep 20; touch ended"],
+        "folder": lab.root.join("files"),
+    });
+    let ctx = lab.ctx("c", false);
+    let cancel = ctx.cancel.clone();
+    let stops = async {
+        lab.until("the program runs", async || began.exists()).await;
+        cancel.cancel();
+    };
+    let (answer, ()) = tokio::join!(lab.ask_in(ctx, COMPUTER_RUN, args), stops);
+    assert_eq!(answer.unwrap_err(), "Stopped.");
+    // The computer is free again long before the program would have ended.
+    let listed = tokio::time::timeout(
+        Duration::from_secs(10),
+        lab.ask(
+            COMPUTER_FILES,
+            json!({ "action": "list", "path": lab.root.join("files") }),
+        ),
+    )
+    .await
+    .expect("the program was not stopped")
+    .unwrap();
+    assert!(listed.contains("began") && !ended.exists(), "{listed}");
+    assert_eq!(lab.told(there.id).await[1]["outcome"], "stopped");
+}
+
+#[tokio::test]
+async fn the_session_of_a_computer_opens_nothing_else() {
+    let lab = lab().await;
+    let store = lab.paired("Desk").await;
+    let token = store.load().unwrap().token;
+    let send = async |method: &str, path: &str, token: Option<&str>| {
+        let mut asked = lab
+            .http
+            .request(method.parse().unwrap(), format!("{}{path}", lab.url))
+            .json(&json!({}));
+        if let Some(token) = token {
+            asked = asked.bearer_auth(token);
+        }
+        // Only the beginning: some answers never end.
+        asked.send().await.unwrap().status()
+    };
+    let doc = serde_json::to_value(bragnan_api::openapi::ApiDoc::openapi()).unwrap();
+    let mut seen = 0;
+    for (template, item) in doc["paths"].as_object().unwrap() {
+        let own = template == "/api/v1/computer" || template.starts_with("/api/v1/computer/");
+        let path: Vec<String> = template
+            .split('/')
+            .map(|s| {
+                if s.starts_with('{') {
+                    Uuid::nil().to_string()
+                } else {
+                    s.to_owned()
+                }
+            })
+            .collect();
+        let path = path.join("/");
+        for method in ["get", "post", "put", "patch", "delete"] {
+            if item.get(method).is_none() {
+                continue;
+            }
+            let method = method.to_uppercase();
+            if own {
+                // A person is not a computer either.
+                let (s, _) = lab
+                    .call(method.parse().unwrap(), template, json!({}))
+                    .await;
+                assert_eq!(s, StatusCode::UNAUTHORIZED, "{method} {template}");
+                continue;
+            }
+            // What answers without an account knows no session.
+            if send(&method, &path, None).await != StatusCode::UNAUTHORIZED {
+                continue;
+            }
+            let s = send(&method, &path, Some(&token)).await;
+            assert_eq!(s, StatusCode::UNAUTHORIZED, "{method} {template}");
+            seen += 1;
+        }
+    }
+    assert!(seen > 200, "{seen}");
+    let s = send("GET", "/api/v1/me", Some(&token)).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn a_computer_of_somebody_else_does_not_exist() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    let other = Scope {
+        tenant_id: lab.me.tenant_id,
+        user_id: Uuid::now_v7(),
+    };
+    let mut tx = lab.db.scoped(other).await.unwrap();
+    assert!(computers::mine(&mut tx).await.unwrap().is_empty());
+    assert!(computers::get(&mut tx, there.id).await.is_err());
+    assert!(computers::told(&mut tx, there.id, 10).await.unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn a_computer_that_is_disconnected_stops_following() {
+    let lab = lab().await;
+    let mut there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    // Another program of the same computer does not take its orders.
+    let busy = link::serve(&there.store, there.computer.clone(), "1.0.0").await;
+    assert!(matches!(busy, Ended::Busy), "{busy}");
+
+    let (s, v) = lab
+        .call(
+            Method::DELETE,
+            &format!("/api/v1/auth/sessions/{}", there.id),
+            Value::Null,
+        )
+        .await;
+    assert!(s.is_success(), "{s} {v}");
+    let ended = tokio::time::timeout(Duration::from_secs(15), &mut there.serves)
+        .await
+        .expect("it still follows orders")
+        .unwrap();
+    assert!(matches!(ended, Ended::Closed(_)), "{ended}");
+    assert_eq!(lab.seen(there.id).await, Value::Null);
+    let tool = lab.tools.get(COMPUTER_LIST).unwrap();
+    let none = tool.call(lab.ctx("c", false), json!({})).await;
+    assert!(matches!(none, Err(ToolError::Missing(_))));
+}
+
+#[tokio::test]
+async fn a_computer_connected_by_the_desktop_app_ends_with_it() {
+    let lab = lab().await;
+    // A browser is not a program of the computer.
+    let (s, _) = lab
+        .call(Method::POST, "/api/v1/computers", json!({ "name": "Desk" }))
+        .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    static DESKTOP: Program = Program {
+        agent: "bragnan-desktop/test",
+        kind: "desktop",
+        other_kind: "another kind",
+        pair_first: "pair first",
+        pair_again: "pair again",
+    };
+    let http = bragnan_paired::http::plain_client(&DESKTOP).unwrap();
+    let who = pair::inspect(&http, &lab.url, None).await.unwrap();
+    let code = lab.code("desktop").await;
+    let session = pair::redeem(&http, &lab.url, &code, None, "Desk", &who, &DESKTOP)
+        .await
+        .unwrap();
+    let device = Store::new(lab.root.join("desktop"), &DESKTOP);
+    device.save(&session).unwrap();
+    let mut person = bragnan_paired::http::Client::open(device).unwrap();
+    let own = Store::new(lab.root.join("own"), &COMPUTER);
+    link::connect(&mut person, &own, "Desk").await.unwrap();
+    let mut there = lab.serve(own, &lab.rights(Ask::Never), true).await;
+
+    // Opening the window of the app closes the window of before, never the computer.
+    for _ in 0..2 {
+        person
+            .send(Method::POST, "/api/v1/auth/window", Some(&json!({})))
+            .await
+            .unwrap();
+    }
+    assert_eq!(lab.seen(there.id).await["there"], true);
+
+    let id = session.id.unwrap();
+    let (s, v) = lab
+        .call(
+            Method::DELETE,
+            &format!("/api/v1/auth/sessions/{id}"),
+            Value::Null,
+        )
+        .await;
+    assert!(s.is_success(), "{s} {v}");
+    let ended = tokio::time::timeout(Duration::from_secs(15), &mut there.serves)
+        .await
+        .expect("it still follows orders")
+        .unwrap();
+    assert!(matches!(ended, Ended::Closed(_)), "{ended}");
+    assert_eq!(lab.seen(there.id).await, Value::Null);
+}
