@@ -50,7 +50,7 @@ restarts discards a download nobody will finish.
 - The worker must reach `huggingface.co` and its download host over HTTPS while it installs a
   model. Nothing else is downloaded, and the model then works without the internet.
 - Memory: see the table above. The default worker limit of the Compose install (2 GB) fits the
-  recommended model; give the worker 3 GB (`BRAGNAN_WORKER_MEMORY`) for the precise one. The model
+  recommended model; give the worker 3 GB in **Administration → Server** (`BRAGNAN_WORKER_MEMORY`) for the precise one. The model
   runs only in the worker: the API asks it for the vector of each search question, so the API
   needs no more memory.
 - Models are stored in `<storage>/models/embeddings/<name>`, on the volume the API and the worker

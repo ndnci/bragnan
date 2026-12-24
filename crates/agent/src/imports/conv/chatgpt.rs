@@ -2,52 +2,16 @@
 //! shown last up to the first is the conversation; an answer asked again leaves the others aside.
 
 use std::collections::HashMap;
-use std::io::BufReader;
 use std::path::Path;
 
-use serde::de::{DeserializeSeed, Deserializer, SeqAccess, Visitor};
 use serde_json::Value;
 
+use super::json::elements;
 use super::{Attachment, Conversation, Turns, iso};
 
 /// Where the export writes its references to pages, between marks of its own.
 const MARK_OPEN: char = '\u{e200}';
 const MARK_CLOSE: char = '\u{e201}';
-
-/// Reads a list one element at a time: an export may weigh hundreds of megabytes.
-struct Each<'a, F>(&'a mut F);
-
-impl<'de, F: FnMut(usize, Value) -> bool> DeserializeSeed<'de> for Each<'_, F> {
-    type Value = ();
-    fn deserialize<D: Deserializer<'de>>(self, d: D) -> Result<(), D::Error> {
-        d.deserialize_seq(self)
-    }
-}
-
-impl<'de, F: FnMut(usize, Value) -> bool> Visitor<'de> for Each<'_, F> {
-    type Value = ();
-    fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("a list")
-    }
-    fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<(), A::Error> {
-        let mut n = 0;
-        let mut on = true;
-        while let Some(v) = seq.next_element::<Value>()? {
-            if on {
-                on = (self.0)(n, v);
-            }
-            n += 1;
-        }
-        Ok(())
-    }
-}
-
-/// Gives each element of a list kept in a file, without holding the whole of it.
-pub(super) fn elements(path: &Path, mut each: impl FnMut(usize, Value) -> bool) -> Result<(), String> {
-    let f = std::fs::File::open(path).map_err(|e| e.to_string())?;
-    let mut d = serde_json::Deserializer::from_reader(BufReader::new(f));
-    Each(&mut each).deserialize(&mut d).map_err(|e| e.to_string())
-}
 
 /// Puts the pages an answer quotes back in it as links, and drops the marks that lead nowhere.
 fn references(text: &str, metadata: Option<&Value>) -> String {
@@ -250,7 +214,7 @@ fn conversation(n: usize, c: &Value) -> Option<Conversation> {
 }
 
 pub fn read(path: &Path, each: &mut dyn FnMut(Conversation) -> bool) -> Result<(), String> {
-    elements(path, |n, c| conversation(n, &c).is_none_or(&mut *each))
+    elements(path, &[], |n, c| conversation(n, &c).is_none_or(&mut *each))
 }
 
 #[cfg(test)]

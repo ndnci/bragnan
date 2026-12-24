@@ -95,6 +95,12 @@ pub enum Kind {
     OpenclawJobs,
     /// `state/openclaw.sqlite`.
     OpenclawDb,
+    /// `cron/jobs.db` of ZeroClaw.
+    ZeroclawJobs,
+    /// The routines in `openbot-transfer.json`.
+    OpenbotRoutines,
+    /// `scheduled_jobs` of AnythingLLM.
+    AnythingllmJobs,
 }
 
 pub fn read(kind: Kind, path: &Path) -> Result<Store, String> {
@@ -111,6 +117,9 @@ pub fn read(kind: Kind, path: &Path) -> Result<Store, String> {
         Kind::HermesTasks => hermes_tasks(path),
         Kind::HermesProjects => hermes_projects(path),
         Kind::OpenclawDb => openclaw_db(path),
+        Kind::ZeroclawJobs => zeroclaw_jobs(path),
+        Kind::AnythingllmJobs => anythingllm_jobs(path),
+        Kind::OpenbotRoutines => Ok(openbot_routines(&json()?)),
     }
 }
 
@@ -265,7 +274,10 @@ fn openclaw_job(j: &Value) -> Option<Job> {
     let s = j.get("schedule").unwrap_or(&Value::Null);
     let state = j.get("state").unwrap_or(&Value::Null);
     let next = moment(state.get("nextRunAtMs")).or_else(|| moment(s.get("anchorMs")));
-    let millis = s.get("everyMs").and_then(Value::as_i64);
+    let millis = s
+        .get("everyMs")
+        .or_else(|| s.get("every_ms"))
+        .and_then(Value::as_i64);
     let (when, said) = match words(s, "kind") {
         Some("cron") => {
             let e = words(s, "expr").unwrap_or_default();
@@ -281,7 +293,7 @@ fn openclaw_job(j: &Value) -> Option<Job> {
             (when, format!("{} min", ms as f64 / 60_000.0))
         }
         Some("at") => {
-            let at = moment(s.get("at")).or_else(|| moment(s.get("atMs")));
+            let at = ["at", "atMs", "at_ms"].iter().find_map(|k| moment(s.get(*k)));
             let said = at.and_then(|t| t.format(&Rfc3339).ok()).unwrap_or_default();
             (at.map_or(When::ByHand, When::Once), said)
         }
@@ -344,6 +356,157 @@ fn openclaw_db(path: &Path) -> Result<Store, String> {
         list.push(Value::Object(j));
     }
     Ok(jobs(&Value::Array(list), openclaw_job))
+}
+
+/// The rows of a table, each as an object of its columns.
+fn objects(path: &Path, table: &str, want: &[&str]) -> Result<Vec<Value>, String> {
+    let conn = sqlite::open(path)?;
+    let mut out = Vec::new();
+    each(&conn, table, want, |r| {
+        let row = want
+            .iter()
+            .enumerate()
+            .filter_map(|(i, k)| Some(((*k).to_owned(), Value::String(sqlite::text(r, i)?))));
+        out.push(Value::Object(row.collect()));
+    })?;
+    Ok(out)
+}
+
+fn is_on(v: &Value, key: &str) -> bool {
+    !matches!(words(v, key), Some("0" | "false"))
+}
+
+/// The fields of ZeroClaw's table are those of OpenClaw's jobs, kept apart.
+fn zeroclaw_jobs(path: &Path) -> Result<Store, String> {
+    let want = [
+        "id",
+        "expression",
+        "command",
+        "schedule",
+        "job_type",
+        "prompt",
+        "name",
+        "enabled",
+        "next_run",
+    ];
+    let list = objects(path, "cron_jobs", &want)?
+        .into_iter()
+        .map(|r| {
+            let schedule = words(&r, "schedule").and_then(|s| serde_json::from_str::<Value>(s).ok());
+            let schedule = schedule
+                .filter(Value::is_object)
+                .unwrap_or_else(|| serde_json::json!({"kind": "cron", "expr": words(&r, "expression")}));
+            let program = words(&r, "job_type").is_some_and(|k| k == "shell");
+            serde_json::json!({
+                "id": r["id"],
+                "name": r.get("name"),
+                "enabled": is_on(&r, "enabled"),
+                "schedule": schedule,
+                "state": {"nextRunAtMs": r.get("next_run")},
+                "payload": if program {
+                    serde_json::json!({"command": r.get("command")})
+                } else {
+                    serde_json::json!({"message": r.get("prompt")})
+                },
+            })
+        })
+        .collect();
+    Ok(jobs(&Value::Array(list), openclaw_job))
+}
+
+fn anythingllm_jobs(path: &Path) -> Result<Store, String> {
+    let mut out = Store::default();
+    for r in objects(
+        path,
+        "scheduled_jobs",
+        &["id", "name", "prompt", "schedule", "enabled"],
+    )? {
+        let Some(prompt) = words(&r, "prompt") else {
+            continue;
+        };
+        let rhythm = words(&r, "schedule").unwrap_or_default();
+        out.automations.push(Automation {
+            key: words(&r, "id").unwrap_or_default().to_owned(),
+            name: words(&r, "name").map_or_else(|| name_from(prompt), str::to_owned),
+            description: None,
+            prompt: prompt.to_owned(),
+            when: cron(rhythm),
+            rhythm: rhythm.to_owned(),
+            timezone: None,
+            was_on: is_on(&r, "enabled"),
+        });
+    }
+    Ok(out)
+}
+
+/// The minute and the hour of `HH:MM`.
+fn clock(v: &Value) -> Option<(u32, u32)> {
+    let (h, m) = words(v, "time")?.split_once(':')?;
+    Some((m.parse().ok()?, h.parse().ok()?))
+}
+
+fn openbot_when(s: &Value) -> When {
+    let n = |k: &str| s.get(k).and_then(Value::as_i64);
+    let line = |days: &str| clock(s).map(|(m, h)| cron(&format!("{m} {h} {days}")));
+    let when = match words(s, "kind") {
+        Some("hourly") => n("minute").map(|m| cron(&format!("{m} * * * *"))),
+        Some("daily") => line("* * *"),
+        Some("weekdays") => line("* * 1-5"),
+        Some("weekly") => n("weekday").and_then(|d| line(&format!("* * {d}"))),
+        Some("monthly") => n("day").and_then(|d| line(&format!("{d} * *"))),
+        Some("custom") => words(s, "expression").map(cron),
+        Some("interval") => {
+            let each = match words(s, "unit") {
+                Some("minutes") => Some(1),
+                Some("hours") => Some(60),
+                Some("days") => Some(1440),
+                _ => None,
+            };
+            n("amount")
+                .zip(each)
+                .and_then(|(n, each)| n.checked_mul(each))
+                .map(|m| every(m, moment(s.get("anchorAt"))))
+        }
+        // A day and an hour without their zone, or months chosen one by one.
+        _ => None,
+    };
+    when.unwrap_or(When::ByHand)
+}
+
+fn openbot_routines(v: &Value) -> Store {
+    let mut out = Store::default();
+    let listed = |v: &Value, key: &str| -> Vec<Value> {
+        v.get(key).and_then(Value::as_array).cloned().unwrap_or_default()
+    };
+    for a in listed(v, "agents").into_iter().chain(listed(v, "channels")) {
+        for (n, r) in listed(&a, "routines").iter().enumerate() {
+            let Some(prompt) = words(r, "instruction") else {
+                continue;
+            };
+            let s = r.get("schedule").unwrap_or(&Value::Null);
+            let name = words(r, "name").map_or_else(|| name_from(prompt), str::to_owned);
+            let key = words(r, "key").map_or_else(|| n.to_string(), str::to_owned);
+            out.automations.push(Automation {
+                key: format!("{}:{key}", words(&a, "key").unwrap_or_default()),
+                name,
+                description: words(&a, "name").map(str::to_owned),
+                prompt: prompt.to_owned(),
+                when: openbot_when(s),
+                rhythm: ["kind", "time", "expression", "date", "amount", "unit"]
+                    .iter()
+                    .filter_map(|k| match s.get(*k) {
+                        Some(Value::String(t)) => Some(t.clone()),
+                        Some(Value::Number(n)) => Some(n.to_string()),
+                        _ => None,
+                    })
+                    .collect::<Vec<_>>()
+                    .join(" "),
+                timezone: words(r, "timezone").map(str::to_owned),
+                was_on: r.get("active").and_then(Value::as_bool).unwrap_or(true),
+            });
+        }
+    }
+    out
 }
 
 // ── Tasks and projects ──────────────────────────────────────────────────────

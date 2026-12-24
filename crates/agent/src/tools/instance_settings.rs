@@ -31,6 +31,7 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::SignIn => "signOn",
         Group::Messaging => "chatApps",
         Group::Limits if unit.id == "backups" => "server",
+        Group::Limits if unit.id.starts_with("sandbox_") => "instance",
         Group::Limits => "retention",
         Group::Network if matches!(unit.id, "update_channel" | "auto_updates" | "install_count") => "updates",
         Group::Network => "network",
@@ -52,6 +53,7 @@ pub(crate) fn accepts(field: &Field) -> String {
         Kind::Number { min, max, zero } => {
             format!("{min} to {max}{}", if zero { ", or 0 for no limit" } else { "" })
         }
+        Kind::Decimal { min, max } => format!("{} to {}", min as f64 / 10.0, max as f64 / 10.0),
         Kind::List => "a list separated by commas".into(),
     }
 }
@@ -91,7 +93,7 @@ pub async fn describe(
                         Kind::Secret => "never shown".to_owned(),
                         _ => environment
                             .value(unit, f, &stored)
-                            .unwrap_or_else(|| "empty".into()),
+                            .unwrap_or_else(|| "empty (it follows the server or its default)".into()),
                     };
                     format!("{} is {now} (accepts {})", f.name, accepts(f))
                 })

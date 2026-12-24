@@ -717,6 +717,9 @@ pub struct SandboxConfig {
     /// Offer the workshop (`BRAGNAN_SANDBOX_WORKSHOP`, default off, ADR-0090): the controller needs
     /// `BRAGNAN_SANDBOX_WORKSHOP_IMAGE` and gVisor.
     pub workshop: bool,
+    /// The limits set for the controller ([`crate::sandbox_limits`], ADR-0133): the worker brings them to it.
+    /// Those left out follow the server.
+    pub limits: crate::sandbox_limits::Values,
 }
 
 /// The voice service (VO-001, ADR-0031): speech to text and text to speech on the instance's own
@@ -2406,6 +2409,10 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
     }
     let app_builds = parse_or(get, "BRAGNAN_SANDBOX_APP_BUILDS", false)?;
     let workshop = parse_or(get, "BRAGNAN_SANDBOX_WORKSHOP", false)?;
+    let limits = crate::sandbox_limits::read(get).map_err(|key| ConfigError::Invalid {
+        key,
+        reason: "is out of range (docs/operations/sandbox.md#limits)".into(),
+    })?;
     Ok(Some(SandboxConfig {
         url,
         token,
@@ -2413,6 +2420,7 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
         browser,
         app_builds,
         workshop,
+        limits,
     }))
 }
 

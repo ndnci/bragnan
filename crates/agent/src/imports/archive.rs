@@ -46,6 +46,26 @@ pub enum Kind {
     Zip,
     Tar,
     TarGz,
+    /// Not an archive: the one file some assistants give, under a name that says how to read it.
+    File(&'static str),
+}
+
+/// A file given on its own: a database, or JSON, whole or line by line.
+fn alone(head: &[u8]) -> Option<Kind> {
+    if head.starts_with(b"SQLite format 3\0") {
+        return Some(Kind::File("export.sqlite3"));
+    }
+    let text = head.strip_prefix(b"\xef\xbb\xbf").unwrap_or(head);
+    let start = text.iter().find(|b| !b.is_ascii_whitespace())?;
+    let first = text.split(|b| *b == b'\n').next()?;
+    let lines = *start == b'{'
+        && first.len() < text.len()
+        && serde_json::from_slice::<serde::de::IgnoredAny>(first).is_ok();
+    match (start, lines) {
+        (_, true) => Some(Kind::File("export.jsonl")),
+        (b'[' | b'{', _) => Some(Kind::File("export.json")),
+        _ => None,
+    }
 }
 
 /// The archive's format, from its first bytes.
@@ -57,7 +77,7 @@ pub fn kind(head: &[u8]) -> Option<Kind> {
     } else if head.len() >= 262 && &head[257..262] == b"ustar" {
         Some(Kind::Tar)
     } else {
-        None
+        alone(head)
     }
 }
 
@@ -194,7 +214,8 @@ pub fn unpack(archive: &Path, dest: &Path) -> Result<Unpacked, Error> {
 
 fn unpack_inner(archive: &Path, dest: &Path) -> Result<Unpacked, Error> {
     let size = fs::metadata(archive).map_err(Error::internal)?.len();
-    let mut head = [0u8; 512];
+    // Enough for the first line of a file of lines.
+    let mut head = vec![0u8; 256 * 1024];
     let n = {
         let mut f = fs::File::open(archive).map_err(Error::internal)?;
         read_up_to(&mut f, &mut head).map_err(Error::internal)?
@@ -203,7 +224,7 @@ fn unpack_inner(archive: &Path, dest: &Path) -> Result<Unpacked, Error> {
         file_error(
             ErrorKind::Validation,
             "not_an_archive",
-            "This is not a zip or tar.gz archive.",
+            "This is not a zip or tar.gz archive, nor the file an assistant exports.",
         )
     })?;
     fs::create_dir_all(dest).map_err(Error::internal)?;
@@ -218,6 +239,12 @@ fn unpack_inner(archive: &Path, dest: &Path) -> Result<Unpacked, Error> {
     };
     let (mut files, mut left) = (Vec::new(), Aside::default());
     match kind {
+        Kind::File(name) => {
+            budget.entry()?;
+            let file = fs::File::open(archive).map_err(Error::internal)?;
+            write_entry(dest, name, file, &mut budget)?;
+            files.push(name.to_owned());
+        }
         Kind::Zip => {
             let file = fs::File::open(archive).map_err(Error::internal)?;
             let mut zip = zip::ZipArchive::new(file).map_err(|_| bad("This is not a zip archive."))?;

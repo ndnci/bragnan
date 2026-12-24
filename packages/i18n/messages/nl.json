@@ -938,6 +938,17 @@
       "container": "Zonder gVisor",
       "unreachable": "Niet bereikbaar",
       "initial": "Dit zijn de begininstellingen van de server totdat je er hier een wijzigt.",
+      "limits": {
+        "title": "Limieten",
+        "intro": "Deze server heeft {memory} aan geheugen en {processors}. Een veld dat leeg wordt gelaten, volgt de server en verandert mee. Een wijziging is van toepassing op wat hierna start: er wordt niets gestopt dat open is.",
+        "processors": "{count, plural, one {# processor} other {# processors}}",
+        "auto": "Automatisch: {value}",
+        "recommended": "Aanbevolen hier: {value}. Van {min} tot {max}.",
+        "fixed": "Ingesteld op de server, in de omgeving van de sandbox: het wordt daar gewijzigd.",
+        "tooMuch": "Als alles tegelijk open is, kan deze server te weinig geheugen hebben: programma's zouden worden gestopt voordat ze zijn afgelopen.",
+        "save": "Limieten opslaan",
+        "allAuto": "Terug naar automatisch"
+      },
       "internet": {
         "label": "Internettoegang voor programma's",
         "hint": "Programma's en MCP-servers mogen de sites bereiken die de sandbox toestaat. Bij elke gebruiksactie wordt eerst toestemming gevraagd, tenzij de gebruiker het heeft toegestaan.",
@@ -1369,8 +1380,8 @@
       "token_url": "Voer het adres in dat tokens geeft.",
       "not_the_login_site": "Gebruik de eigen site van de login (of een subdomein daarvan).",
       "unsafe_archive": "Dit archief kan niet veilig worden geopend (paden erbuiten of beschadigd).",
-      "not_an_archive": "Kies een zip- of tar.gz-archief.",
-      "not_from_an_agent": "Dit archief is niet afkomstig van OpenClaw, Hermes Agent, Claude Code of een ChatGPT-export.",
+      "not_an_archive": "Kies een zip, een tar.gz of het bestand dat je assistent exporteert.",
+      "not_from_an_agent": "Er is geen assistent herkend die Bragnan kan lezen in dit bestand. Controleer in de lijst hierboven hoe je de gegevens kunt verkrijgen.",
       "invalid_card_number": "Dit is geen geldig kaartnummer.",
       "invalid_expiry": "Vul de vervaldatum in als MM/JJ.",
       "invalid_cvc": "De beveiligingscode heeft 3 of 4 cijfers.",
@@ -2649,6 +2660,7 @@
       "instance": {
         "strain": "De server heeft het zwaar",
         "sandbox_off": "De code sandbox is uitgeschakeld",
+        "sandbox_limits": "Limieten van de code-sandbox",
         "update": "Update van Bragnan",
         "slow_request": "Langzame aanvraag",
         "feature_request": "Gevraagde functie",
@@ -7400,9 +7412,37 @@
   },
   "agentImports": {
     "title": "Importeren van een andere assistent",
-    "intro": "Breng je instructies, geheugen, vaardigheden, gesprekken en sleutels van OpenClaw, Hermes Agent, Claude Code of ChatGPT. Je ziet alles voordat er iets wordt geïmporteerd.",
-    "sources": "Stop de assistent en upload vervolgens een zip of tar.gz van zijn map (~/.openclaw, ~/.hermes of ~/.claude), of de gegevensexport die ChatGPT je stuurt. Het geïmporteerde archief wordt bewaard, versleuteld, totdat je het verwijdert: er kan niets verloren gaan onderweg.",
-    "choose": "Kies een archief",
+    "intro": "Breng je instructies, geheugen, gesprekken, automatiseringen, taken, vaardigheden, bestanden en sleutels van een andere assistent over. Je ziet alles voordat er iets wordt geïmporteerd.",
+    "sources": "Upload een zip of tar.gz van de map, of het bestand dat het exporteert, zoals het is: Bragnan ziet zelf van welke assistent het afkomstig is. Het archief dat je importeert, wordt versleuteld bewaard totdat je het verwijdert: er kan onderweg niets verloren gaan.",
+    "from": "Van welke assistent kom je?",
+    "fromHint": "Om te zien waar de gegevens zich bevinden. Bragnan herkent hem vanzelf.",
+    "how": {
+      "openclaw": "Stop hem, maak dan een zip of tar.gz van de hele ~/.openclaw-map. De eigen back-upopdracht laat oudere gesprekken weg. Bragnan kan de map ook ophalen van de server (SSH).",
+      "hermes": "Stop hem, maak dan een zip of tar.gz van de hele ~/.hermes-map. Het exporteren van een profiel laat de gesprekken weg. Bragnan kan de map ook ophalen van de server (SSH).",
+      "claude_code": "Maak een zip of tar.gz van de ~/.claude-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "chatgpt": "In ChatGPT: Instellingen, Gegevensbeheer, Gegevens exporteren. Een link naar een zip komt per e-mail. Als er meerdere zips zijn, importeer ze dan een voor een.",
+      "claude": "In Claude: Instellingen, Privacy, Gegevens exporteren. Als er meerdere zips zijn (gesprekken, projecten, geheugen), importeer ze dan een voor een. De bestanden die je had verzonden, zitten er niet in.",
+      "gemini": "Op takeout.google.com: kies Mijn activiteit, alleen Gemini Apps, en JSON als formaat. Google zegt niet in welk gesprek een vraag stond: vragen die dicht bij elkaar zijn gesteld, worden samengevoegd.",
+      "grok": "In Grok: Instellingen, Gegevensbeheer, Je gegevens downloaden. Importeer de zip zoals hij is.",
+      "deepseek": "In DeepSeek: Instellingen, Gegevens, Gegevens exporteren. Importeer de zip zoals hij is.",
+      "mistral": "Op admin.mistral.ai, Account: exporteer je gegevens. Importeer de zip zoals hij is.",
+      "perplexity": "In Perplexity: Instellingen, exporteer je gegevens. Het bevat de vragen en antwoorden, niet de bronnen.",
+      "openbot": "In OpenBot: maak een overdrachtsbestand, met de geschiedenis en de bestanden aangevinkt. Wachtwoorden en sleutels zitten er nooit in.",
+      "nanobot": "Stop hem, maak dan een zip of tar.gz van de hele ~/.nanobot-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "zeroclaw": "Stop hem, maak dan een zip of tar.gz van de hele ~/.zeroclaw-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "nullclaw": "Stop hem, maak dan een zip of tar.gz van de hele ~/.nullclaw-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "picoclaw": "Stop hem, maak dan een zip of tar.gz van de hele ~/.picoclaw-map, of laat Bragnan deze ophalen van de server (SSH).",
+      "nanoclaw": "Stop hem, maak dan een zip of tar.gz van de mappen data en groups samen, of laat Bragnan ze ophalen van de server (SSH).",
+      "open_webui": "Het beste is de gegevensmap, met webui.db en de uploads. Zonder dat heeft de export van alle chats in de instellingen alleen de gesprekken.",
+      "librechat": "Hij exporteert één gesprek per keer, als JSON: plaats meerdere in een zip om ze samen te importeren.",
+      "lobehub": "Exporteer in de instellingen al je gegevens: een JSON-bestand. Je bestanden en kennisbanken zitten er niet in.",
+      "anythingllm": "De opslagmap, met anythingllm.db, in een zip. De chat-export laat het meeste weg.",
+      "khoj": "Exporteer in de instellingen je chats: een JSON-bestand.",
+      "goose": "De map ~/.local/share/goose in een zip, met sessions/sessions.db.",
+      "jan": "De gegevensmap in een zip: de instellingen vertellen waar deze is. De map threads zit erin.",
+      "chatbox": "In de instellingen, Gegevensback-up: exporteer alles, inclusief gesprekken."
+    },
+    "choose": "Kies een bestand",
     "uploading": "Archief uploaden",
     "reading": "Archief lezen…",
     "history": "Jouw imports",
@@ -7412,7 +7452,27 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Wachtend op jou",
@@ -7643,6 +7703,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Een andere map"
       },
       "path": "Map",
@@ -7871,6 +7935,42 @@
         "removing": "De assistent stopt met antwoorden op Signal. De sleutels van het account blijven op de schijf staan en komen terug als je het opnieuw installeert."
       }
     },
+    "memory": {
+      "title": "Geheugen van elke service",
+      "intro": "Het maximum dat elke service van deze server mag gebruiken. Zonder limiet kan een van hen niets overlaten voor de anderen.",
+      "needsManager": "Bragnan kan deze limieten met een knop wijzigen zodra de manager draait. Tot die tijd, op de server, in de map waar Bragnan is geïnstalleerd, bijvoorbeeld voor 3 GB:",
+      "silent": "De manager reageert niet. Controleer of de container draait met dit commando, op de server, in de map waar Bragnan is geïnstalleerd:",
+      "onPlatform": "Je platform stelt het geheugen van elke service in: wijzig het daar.",
+      "uses": "Gebruikt {used} van {most}.",
+      "usesUnlimited": "Gebruikt {used}, zonder limiet.",
+      "limit": "{most} maximaal.",
+      "unlimited": "Zonder limiet.",
+      "chosen": "Hier gekozen.",
+      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
+      "change": "Wijzigen",
+      "changeOf": "Wijzig het geheugen van: {name}",
+      "most": "Geheugen maximaal",
+      "range": "Van {min} tot {max}, dat is al het geheugen van deze server.",
+      "auto": "Automatisch: {value}",
+      "empty": "Wanneer het veld leeg is, kiest Bragnan de hoeveelheid.",
+      "belowUse": "Hij gebruikt nu {used}: met minder kan hij midden in zijn werk stoppen.",
+      "restarts": "Alleen deze service start opnieuw, zodra het lopende werk is afgerond. Als hij niet met zoveel geheugen draait, geeft Bragnan hem terug wat hij had.",
+      "api": {
+        "name": "Bragnan zelf (API)",
+        "about": "Beantwoordt de schermen, de telefoon en de terminal. Meer geheugen helpt wanneer veel mensen tegelijkertijd Bragnan gebruiken."
+      },
+      "worker": {
+        "name": "Werk op de achtergrond (worker)",
+        "about": "Beantwoordt verzoeken, leest bestanden en doorzoekt de herinneringen op betekenis. Meer geheugen helpt bij grote bestanden, meerdere verzoeken tegelijk en het precieze model van de zoekfunctie."
+      },
+      "web": {
+        "name": "Schermen (web)",
+        "about": "Stuurt de schermen naar browsers. Het heeft zelden meer nodig."
+      },
+      "part": {
+        "about": "Dit optionele onderdeel heeft een eigen limiet, los van de rest van Bragnan."
+      }
+    },
     "backups": {
       "title": "Back-ups",
       "intro": "De database, de bestanden en, wanneer back-ups versleuteld zijn, de kluissleutel.",
@@ -7932,7 +8032,8 @@
       },
       "mainDomain": "Maak {domain} het hoofddomein",
       "restart": "Bragnan herstarten",
-      "reboot": "Server herstarten"
+      "reboot": "Server herstarten",
+      "memory": "Wijzig het geheugen: {part}"
     },
     "restart": {
       "title": "Herstarten",
@@ -10214,6 +10315,46 @@
         "count": "Hoeveel",
         "days": "Niet ouder dan, in dagen",
         "gb": "Niet meer dan, in GB, alles bij elkaar"
+      },
+      "sandbox_programs": {
+        "name": "Programma's en browser",
+        "about": "Wat de programma's die de assistent schrijft, de MCP-servers en de browser van deze server mogen gebruiken. Een limiet die leeg wordt gelaten, volgt het geheugen en de processors van de server.",
+        "runs": "Tegelijkertijd",
+        "runsHint": "Programma's en browsers samen. De anderen wachten op hun beurt.",
+        "run_memory_mb": "Geheugen van een programma",
+        "run_memory_mbHint": "Een programma dat meer nodig heeft, wordt gestopt.",
+        "run_cpus": "Processors van een programma",
+        "run_cpusHint": "Hoe snel één programma mag werken.",
+        "run_pids": "Processen van een programma",
+        "run_pidsHint": "Hoeveel dingen één programma tegelijk mag doen.",
+        "run_work_mb": "Schijfruimte van een programma",
+        "run_work_mbHint": "Voor de bestanden die het leest en schrijft. Leeggemaakt wanneer het eindigt.",
+        "browser_memory_mb": "Geheugen van een browser",
+        "browser_memory_mbHint": "Zware pagina's hebben meer nodig."
+      },
+      "sandbox_workshops": {
+        "name": "Werkplaatsen",
+        "about": "Wat de werkplaatsen, waar de assistent van elke persoon software installeert, van deze server mogen gebruiken. Een limiet die leeg wordt gelaten, volgt het geheugen en de processors van de server.",
+        "workshops": "Tegelijkertijd open",
+        "workshopsHint": "Een werkplaats sluit vanzelf wanneer deze niet meer wordt gebruikt. De anderen wachten op hun beurt.",
+        "workshop_memory_mb": "Geheugen van een werkplaats",
+        "workshop_memory_mbHint": "Alleen gebruikt zolang hij open is.",
+        "workshop_cpus": "Processors van een werkplaats",
+        "workshop_cpusHint": "Hoe snel hij installeert en rekent.",
+        "workshop_disk_mb": "Schijfruimte per persoon",
+        "workshop_disk_mbHint": "Wat de werkplaats van elke persoon mag bevatten, de opgeslagen kopieën niet meegerekend.",
+        "workshop_keep_free_mb": "Altijd vrije ruimte op de schijf",
+        "workshop_keep_free_mbHint": "Hieronder installeren werkplaatsen niets meer, zodat Bragnan nooit zonder ruimte komt te zitten."
+      },
+      "sandbox_builds": {
+        "name": "Apps in Rust",
+        "about": "Wat het bouwen van een app in Rust van deze server mag gebruiken. Een limiet die leeg wordt gelaten, volgt het geheugen en de processors van de server.",
+        "build_memory_mb": "Geheugen van een build",
+        "build_memory_mbHint": "Met te weinig kunnen grote apps niet worden gebouwd.",
+        "build_cpus": "Processors van een build",
+        "build_cpusHint": "Hoe snel een app wordt gebouwd.",
+        "build_work_mb": "Schijfruimte van een build",
+        "build_work_mbHint": "Leeggemaakt wanneer de build eindigt."
       }
     },
     "amounts": {
@@ -10956,6 +11097,7 @@
       "manager_backup": "Back-up",
       "manager_install": "Een onderdeel van de server installeren",
       "manager_main_domain": "Het hoofddomein wijzigen",
+      "manager_memory": "Het geheugen van een service wijzigen",
       "manager_reboot": "De server herstarten",
       "manager_restart": "Bragnan herstarten",
       "manager_uninstall": "Een onderdeel van de server verwijderen",

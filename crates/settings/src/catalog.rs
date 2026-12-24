@@ -59,6 +59,11 @@ pub enum Kind {
         /// Zero is accepted too, and means "no limit".
         zero: bool,
     },
+    /// A number that may have a part (processors), its bounds in tenths.
+    Decimal {
+        min: u64,
+        max: u64,
+    },
     /// One per line; kept separated by commas, as in the environment.
     List,
 }
@@ -144,7 +149,9 @@ impl Unit {
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
-            | "papers" | "mobile_push" => Accept::Apply,
+            | "papers" | "mobile_push" | "sandbox_programs" | "sandbox_workshops" | "sandbox_builds" => {
+                Accept::Apply
+            }
             _ => Accept::Screen,
         }
     }
@@ -228,6 +235,11 @@ const fn number(min: u64, max: u64) -> Kind {
 
 const fn number_or_none(min: u64, max: u64) -> Kind {
     Kind::Number { min, max, zero: true }
+}
+
+/// Bounds in tenths.
+const fn tenths(min: u64, max: u64) -> Kind {
+    Kind::Decimal { min, max }
 }
 
 const fn alone(id: &'static str, group: Group, fields: &'static [Field]) -> Unit {
@@ -1025,6 +1037,64 @@ pub const UNITS: &[Unit] = &[
             field("gb", "BRAGNAN_BACKUP_KEEP_GB", number_or_none(1, 100_000)),
         ],
     ),
+    // The limits of the code sandbox (`bragnan_core::sandbox_limits`, ADR-0133). No defaults: what is left
+    // empty follows the server, and the controller says what it is worth.
+    alone(
+        "sandbox_programs",
+        Group::Limits,
+        &[
+            field("runs", "BRAGNAN_SANDBOX_MAX_RUNS", number(1, 64)),
+            field("run_memory_mb", "BRAGNAN_SANDBOX_MEMORY_MB", number(64, 16_384)),
+            field("run_cpus", "BRAGNAN_SANDBOX_CPUS", tenths(1, 160)),
+            field("run_pids", "BRAGNAN_SANDBOX_PIDS", number(16, 4096)),
+            field("run_work_mb", "BRAGNAN_SANDBOX_WORK_MB", number(16, 4096)),
+            field(
+                "browser_memory_mb",
+                "BRAGNAN_SANDBOX_BROWSER_MEMORY_MB",
+                number(512, 16_384),
+            ),
+        ],
+    ),
+    alone(
+        "sandbox_workshops",
+        Group::Limits,
+        &[
+            field("workshops", "BRAGNAN_SANDBOX_WORKSHOP_MAX", number(1, 64)),
+            field(
+                "workshop_memory_mb",
+                "BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB",
+                number(512, 65_536),
+            ),
+            field("workshop_cpus", "BRAGNAN_SANDBOX_WORKSHOP_CPUS", tenths(5, 640)),
+            field(
+                "workshop_disk_mb",
+                "BRAGNAN_SANDBOX_WORKSHOP_DISK_MB",
+                number(256, 1_048_576),
+            ),
+            field(
+                "workshop_keep_free_mb",
+                "BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB",
+                number(512, 1_048_576),
+            ),
+        ],
+    ),
+    alone(
+        "sandbox_builds",
+        Group::Limits,
+        &[
+            field(
+                "build_memory_mb",
+                "BRAGNAN_SANDBOX_BUILD_MEMORY_MB",
+                number(768, 16_384),
+            ),
+            field("build_cpus", "BRAGNAN_SANDBOX_BUILD_CPUS", tenths(5, 160)),
+            field(
+                "build_work_mb",
+                "BRAGNAN_SANDBOX_BUILD_WORK_MB",
+                number(512, 8192),
+            ),
+        ],
+    ),
 ];
 
 #[cfg(test)]
@@ -1048,6 +1118,45 @@ mod tests {
             if let Some(a) = u.anchor {
                 assert!(u.field(a).is_some_and(|f| f.required), "{}", u.id);
             }
+        }
+    }
+
+    /// A new limit says what people see when it is reached, or why nothing waits for it (ADR-0142).
+    #[test]
+    fn every_limit_is_explained_when_it_is_reached() {
+        use bragnan_core::blocks;
+        let mut raised = HashSet::new();
+        for kind in blocks::Kind::ALL {
+            let Some(r) = &kind.ways().raise else { continue };
+            let u = unit(&r.setting).unwrap_or_else(|| panic!("no setting is called {}", r.setting));
+            assert!(u.field(&r.field).is_some(), "{}.{}", r.setting, r.field);
+            raised.insert(u.id);
+        }
+        for u in UNITS.iter().filter(|u| u.group == Group::Limits) {
+            assert!(
+                raised.contains(u.id) != blocks::silent(u.id).is_some(),
+                "contracts/blocks.json: `{}` belongs in the `raise` of a kind, or in `silent` with the reason",
+                u.id
+            );
+        }
+    }
+
+    #[test]
+    fn every_limit_of_the_sandbox_is_a_setting_that_accepts_the_same() {
+        for l in bragnan_core::sandbox_limits::LIMITS {
+            let (_, f) = of_variable(l.variable).expect("every limit has its setting");
+            assert_eq!(f.name, l.key);
+            assert_eq!(f.default, None, "{}: it follows the server", l.key);
+            let (min, max) = match f.kind {
+                Kind::Number {
+                    min,
+                    max,
+                    zero: false,
+                } if l.whole => (min as f64, max as f64),
+                Kind::Decimal { min, max } if !l.whole => (min as f64 / 10.0, max as f64 / 10.0),
+                other => panic!("{}: {other:?}", l.key),
+            };
+            assert_eq!((min, max), (l.min, l.max), "{}", l.key);
         }
     }
 
