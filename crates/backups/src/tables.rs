@@ -111,6 +111,8 @@ pub const TABLES: &[Table] = &[
     t("task_links", Row("task_id", "tasks")),
     t("task_reminders", Row("task_id", "tasks")),
     told("task_events", Row("task_id", "tasks")),
+    // What was learned from what they corrected by hand, in their files, their tasks and their emails.
+    t("habits", Member),
     t("skills", Member),
     t("skill_files", Row("skill_id", "skills")),
     t("skill_versions", Row("skill_id", "skills")),
@@ -128,6 +130,8 @@ pub const TABLES: &[Table] = &[
     t("calendar_calendars", Row("account_id", "calendar_accounts")),
     t("calendar_events", Row("calendar_id", "calendar_calendars")),
     t("notification_settings", Member),
+    t("notification_habits", Member),
+    t("habit_answers", Member),
     t("browser_settings", Member),
     t("user_pictures", Member),
     // What each import brought: it says what there is to take away again.
