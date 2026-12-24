@@ -6,7 +6,8 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Commands
+- `bragnan demo seed` makes its fictional account again: it refused its own password.
 
 ## 0.10.0 — 2026-12-24
 
