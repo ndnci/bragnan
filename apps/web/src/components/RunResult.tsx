@@ -25,6 +25,7 @@ import { ProposalReview } from "./run/Proposal";
 import { AtLimit, Reports } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
+import { SiteRefused } from "./run/SiteRefused";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerCard } from "./answer/AnswerCard";
 import { TopicNav } from "./requests/TopicNav";
@@ -188,6 +189,15 @@ export function RunResult({
         .map((s) => s.subject?.id ?? ""),
     ),
   ].filter(Boolean);
+
+  // Sites that refused the server's address, one card each, three at most (ADR-0137).
+  const refusedSites = [
+    ...new Set(
+      steps.flatMap((s) =>
+        s.status === "failed" && s.subject?.kind === "refused_site" ? [s.subject.id] : [],
+      ),
+    ),
+  ].slice(0, 3);
   // The live view of the run's browser, when it used one (BR-002).
   const [live, setLive] = useState<{ reason?: string } | null>(null);
   const details = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.details);
@@ -305,6 +315,10 @@ export function RunResult({
             ))}
             {proposals.map((id) => (
               <ProposalReview key={id} id={id} onAsk={onAsk} asking={asking} />
+            ))}
+
+            {refusedSites.map((site) => (
+              <SiteRefused key={site} site={site} onRetry={done ? onRetry : undefined} />
             ))}
             {stopped && <GoOn stopped={stopped} onAsk={onAsk} asking={asking} />}
           </AnswerCard>

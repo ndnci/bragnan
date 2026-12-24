@@ -41,7 +41,7 @@ fn proxy(label: &str) -> New {
     New {
         instance: false,
         label: label.into(),
-        service: "own".into(),
+        service: "own_proxy".into(),
         kind: Kind::Http,
         host: Some("proxy.example.com".into()),
         port: Some(8080),
@@ -119,10 +119,7 @@ async fn each_serves_who_it_is_for() {
 
     // The member's own first; the instance's for what theirs is not for.
     assert_eq!(w.taken(member, Use::Pages).await, Some(("mine".into(), false)));
-    assert_eq!(
-        w.taken(member, Use::Apis).await,
-        Some(("for all".into(), false))
-    );
+    assert_eq!(w.taken(member, Use::Apis).await, Some(("for all".into(), false)));
     assert_eq!(w.taken(owner, Use::Pages).await, Some(("for all".into(), false)));
     assert_eq!(w.taken(member, Use::Code).await, None);
     assert_eq!(w.taken(stranger, Use::Pages).await, None);
@@ -269,7 +266,7 @@ async fn what_is_wrong_is_said_field_by_field() {
     let file = "[Interface]\nPrivateKey = a\nAddress = 10.0.0.2/32\n[Peer]\nPublicKey = b\nEndpoint = home.example:51820\n";
     let home = |secret: Option<&str>| New {
         kind: Kind::Wireguard,
-        service: "freebox".into(),
+        service: "home_router".into(),
         secret: secret.map(Into::into),
         ..n.clone()
     };

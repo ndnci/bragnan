@@ -148,15 +148,18 @@ pub async fn call(
                 },
             )
         }
-        Ok(Err(ToolError::Invalid(m) | ToolError::Failed(m))) => (
-            StepStatus::Failed,
-            m.clone(),
-            ToolResultRecord {
-                content: m,
-                is_error: true,
-                subject: None,
-            },
-        ),
+        Ok(Err(e)) => {
+            let (m, subject) = e.into_parts();
+            (
+                StepStatus::Failed,
+                m.clone(),
+                ToolResultRecord {
+                    content: m,
+                    is_error: true,
+                    subject,
+                },
+            )
+        }
         Err(_) if def.effect == Effect::Read => (
             StepStatus::Failed,
             "Timed out.".into(),

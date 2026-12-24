@@ -239,6 +239,18 @@ pub enum ToolError {
     Invalid(String),
     /// The tool failed; the message is safe to show and to give to the model.
     Failed(String),
+    /// Something the person can act on is in the way: the same, and what it is, for a card under the answer.
+    Blocked(String, Subject),
+}
+
+impl ToolError {
+    /// What is said of it, and what it is about.
+    pub fn into_parts(self) -> (String, Option<Subject>) {
+        match self {
+            Self::Invalid(m) | Self::Failed(m) => (m, None),
+            Self::Blocked(m, subject) => (m, Some(subject)),
+        }
+    }
 }
 
 impl From<Error> for ToolError {

@@ -3410,8 +3410,13 @@ impl AgentLoop<'_> {
                 self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                     .await
             }
-            Ok(Err(ToolError::Invalid(m) | ToolError::Failed(m))) => {
-                self.finish_call(run, step.id, StepStatus::Failed, &m, error_record(m.clone()))
+            Ok(Err(e)) => {
+                let (m, subject) = e.into_parts();
+                let record = ToolResultRecord {
+                    subject,
+                    ..error_record(m.clone())
+                };
+                self.finish_call(run, step.id, StepStatus::Failed, &m, record)
                     .await
             }
             Err(_) if def.effect == Effect::Read => {

@@ -339,6 +339,8 @@
       "retention": "Limits and retention",
       "network": "Network and trust",
       "localModels": "Local models",
+      "waysOut": "Ways out",
+      "sharedWaysOut": "Ways out",
       "support": "Support"
     },
     "appearance": "Appearance",
@@ -1527,6 +1529,10 @@
       "no_known_column": "This table has none of the columns the model knows.",
       "not_set_up": "This service is not set up on this server.",
       "too_few": "There are not enough yet.",
+      "wireguard_file": "This is not a WireGuard file.",
+      "wireguard_route": "This file does not let all traffic through: its “AllowedIPs” must be 0.0.0.0/0.",
+      "wireguard_endpoint": "This file does not say where to connect (its “Endpoint”).",
+      "again": "Type it again: it is never sent to another address by itself.",
       "no_room": "This server has no room left for this archive. Free some space, then try again."
     },
     "payload_too_large": "This is larger than allowed.",
@@ -8432,7 +8438,10 @@
       "admin_user_role_changed": "Gave an account another role",
       "admin_autonomy_changed": "Changed how much Bragnan does without asking",
       "admin_kits_install": "Asked for a science kit to be installed",
-      "admin_kits_remove": "Uninstalled a science kit"
+      "admin_kits_remove": "Uninstalled a science kit",
+      "way_out_added": "Added a way out",
+      "way_out_changed": "Changed a way out",
+      "way_out_removed": "Removed a way out"
     },
     "areas": {
       "admin": "administration",
@@ -10885,6 +10894,165 @@
       "made": "Open what it made",
       "place": "Open {place}",
       "details": "See everything it did"
+    }
+  },
+  "waysOut": {
+    "title": "Ways out",
+    "intro": "Some sites refuse everything that comes from a server. With a way out, they see another address: your home’s, for example.",
+    "sharedTitle": "Ways out for everyone",
+    "sharedIntro": "They serve every member of this instance. A member’s own way out is taken before these.",
+    "fromInstance": "From your instance",
+    "fromInstanceIntro": "An administrator set these up for everyone. Yours are taken first.",
+    "add": "Add a way out",
+    "empty": "No way out yet: every site sees the address of the server.",
+    "start": "The best address is the one of your home, and it is free",
+    "startHint": "Sites expect visitors from homes. They often refuse servers, and VPN services too.",
+    "others": "See the other choices",
+    "order": "For each use, the first one that is on is taken.",
+    "free": "Free",
+    "freeInfo": "Costs nothing.",
+    "limits": "Free with limits",
+    "limitsInfo": "A free plan with a limited amount of traffic or choice.",
+    "paid": "Paid",
+    "paidInfo": "Asks for a subscription with this service.",
+    "own": "Your own connection",
+    "vpns": "VPN and proxy services",
+    "needsTunnels": "Needs the “Tunnels” part of the server, which is not installed.",
+    "tunnelsMissing": "Tailscale and WireGuard need the “Tunnels” part of the server, which is not installed.",
+    "tunnelsAsk": "An administrator can install it.",
+    "tunnelsInstall": "Install it",
+    "service": "Go out by",
+    "chooseService": "Choose a service",
+    "services": {
+      "home_tailscale": {
+        "name": "My home, with Tailscale",
+        "about": "A computer, an Apple TV or a small box that stays on at home. Nothing to change on your internet box.",
+        "one": "Install Tailscale on a device that stays on at home, and sign in.",
+        "two": "In the app on that device, open “Exit node” and choose “Run as exit node”.",
+        "three": "On Tailscale’s website, open “Machines”, then the settings of that device, and allow it as an exit node.",
+        "four": "Still there, in “Settings” then “Keys”, generate an auth key and paste it here."
+      },
+      "home_router": {
+        "name": "My home, with my internet box",
+        "about": "Your box gives you a file, and nothing else has to stay on. It must have a WireGuard server.",
+        "one": "In the settings of your box, open the VPN server and turn on WireGuard.",
+        "two": "Add a device for Bragnan: never use the file of your phone twice.",
+        "three": "Download its file and choose it here."
+      },
+      "home_pi": {
+        "name": "My home, with a Raspberry Pi",
+        "about": "For boxes without a VPN server: PiVPN gives you a WireGuard file.",
+        "one": "Install PiVPN on the Raspberry Pi and choose WireGuard.",
+        "two": "On your internet box, send the port PiVPN gives you to the Raspberry Pi.",
+        "three": "Add a client for Bragnan with “pivpn add”, and choose its file here."
+      },
+      "own_proxy": {
+        "name": "My own proxy",
+        "about": "An HTTP or SOCKS5 proxy you already have, at a public address."
+      },
+      "other_vpn": {
+        "name": "Another VPN",
+        "about": "Any service that gives a WireGuard file."
+      }
+    },
+    "vpnFile": "In your account there, create a WireGuard configuration file, for a router or for Linux, and choose it here.",
+    "vpnLogin": "In your account there, look for the address and the login of the proxy. They are often not those of your account.",
+    "vpnWarning": "Strict sites often refuse the addresses of VPN services too. Your home’s works more often, and it is free.",
+    "guide": "Read their guide",
+    "guideOf": "Guide for {name}",
+    "label": "Name",
+    "labelHint": "Left empty, the name of the service.",
+    "kind": "Kind of proxy",
+    "host": "Address",
+    "hostHint": "You can paste a whole address, with its port and its login.",
+    "port": "Port",
+    "username": "User name (optional)",
+    "password": "Password (optional)",
+    "file": "WireGuard file",
+    "fileHint": "Paste its text, or choose the file. It is kept encrypted, and nobody can read it here again.",
+    "fileChoose": "Choose the file",
+    "key": "Tailscale auth key",
+    "keyHint": "It is kept encrypted. Tailscale signs devices out after 180 days: to avoid it, turn off key expiry for Bragnan’s device in “Machines”.",
+    "kept": "Kept. Fill this in to replace it.",
+    "device": "Device to go out by",
+    "deviceHint": "The devices of your Tailscale network that let others go out by them.",
+    "deviceOff": "Off",
+    "deviceNone": "No device lets others go out by it yet. Check steps 2 and 3 on the device at home, then try again.",
+    "deviceUse": "Go out by it",
+    "uses": "What goes through it",
+    "use": {
+      "pages": "Reading pages",
+      "browser": "The browser",
+      "apis": "Connected APIs",
+      "code": "Programs"
+    },
+    "useHint": {
+      "pages": "Pages and documents your assistant reads.",
+      "browser": "When your assistant opens a site and clicks in it.",
+      "apis": "The services connected in “APIs”.",
+      "code": "Programs of the sandbox that may reach the internet."
+    },
+    "rule": "When",
+    "rules": {
+      "refused": "When a site refuses the server",
+      "sites": "Only for some sites",
+      "always": "Always"
+    },
+    "ruleHint": {
+      "refused": "The server tries first. If its address is refused, the way out is tried once. Nothing gets slower.",
+      "sites": "These sites always see the way out, the others the server.",
+      "always": "Every site sees the way out. Everything is as fast as it is."
+    },
+    "codeRefused": "Programs do not say that a site refused them: with this choice, they go out by the server.",
+    "sites": "Sites",
+    "sitesHint": "One per line. What is under a site counts too: shop.example.com with example.com.",
+    "sitesShort": "{count, plural, one {For # site} other {For # sites}}",
+    "note": "Each site’s own rules still apply, and you answer for what goes through. Whoever runs the way out sees which sites are visited, never what you write there.",
+    "saveCheck": "Save and check",
+    "again": "Check again",
+    "edit": "Edit",
+    "editOf": "Edit {name}",
+    "check": "Check",
+    "checkOf": "Check {name}",
+    "remove": "Remove {name}",
+    "removeConfirm": "Remove {name}? Sites will see the address of the server again.",
+    "enabled": "Use {name}",
+    "close": "Done",
+    "checking": "Going out by {name}…",
+    "checkingHint": "The first time can take up to a minute.",
+    "found": "It works: sites see {address}",
+    "foundIn": "It works: sites see {address} ({country})",
+    "seen": "Sites see {address}",
+    "seenIn": "Sites see {address} ({country})",
+    "checkedAt": "checked {date}",
+    "never": "If it stops working, nothing goes out by the server in its place: your assistant tells you.",
+    "status": {
+      "unchecked": "Not checked",
+      "ok": "Works",
+      "same_address": "Does not hide the server",
+      "device": "Choose a device",
+      "failed": "Does not work",
+      "off": "Off"
+    },
+    "why": {
+      "unchecked": "Check it to see which address sites see.",
+      "ok": "At the last check, sites saw its address.",
+      "same_address": "Sites still see the address of the server, so it is not used. Check that the device at home, or the proxy, really lets the traffic through.",
+      "unreachable": "It does not answer. Check that it is on, and its address.",
+      "login": "It refuses the user name, the password or the key.",
+      "site": "It answers, but reaches no site.",
+      "address": "Its address is not on the public internet.",
+      "protocol": "It does not answer as a proxy does. Try the other kind.",
+      "device": "Choose the device at home to go out by.",
+      "device_off": "The device at home is off, or cannot be found. Turn it on and check again."
+    },
+    "refused": {
+      "title": "{site} refuses the address of the server",
+      "about": "Sites often do this to servers. If they saw your home’s address, or a VPN’s, it could work.",
+      "setUp": "Set up a way out",
+      "turnOn": "Use “{name}” for this site",
+      "turnedOn": "“{name}” is now used when a site refuses the server. Ask again.",
+      "retry": "Ask again"
     }
   },
   "support": {

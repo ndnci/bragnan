@@ -124,8 +124,8 @@ impl Hand {
 
     async fn refused(&self, tool: &str, args: Value) -> String {
         match self.call(tool, args).await {
-            Err(ToolError::Invalid(m) | ToolError::Failed(m)) => m,
-            other => panic!("expected a refusal, got {:?}", other.map(|o| o.content)),
+            Err(e) => e.into_parts().0,
+            Ok(o) => panic!("expected a refusal, got {:?}", o.content),
         }
     }
 }

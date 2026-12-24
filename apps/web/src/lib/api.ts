@@ -4667,6 +4667,51 @@ export function useDeleteApiConnection() {
   );
 }
 
+// Ways out to the internet (ADR-0137)
+
+export type WayOut = Schemas["WayOut"];
+export type WayOutDevice = Schemas["WayOutDevice"];
+export type NewWayOut = Schemas["NewWayOut"];
+export type WayOutChanges = Schemas["WayOutChanges"];
+
+const waysOutKey = ["ways-out"] as const;
+
+/** The person's own, then those of the instance. */
+export function useWaysOut() {
+  return useQuery({ queryKey: waysOutKey, queryFn: () => unwrap(api.GET("/api/v1/ways-out")) });
+}
+
+function useWaysOutMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => qc.invalidateQueries({ queryKey: waysOutKey }),
+  });
+}
+
+export function useAddWayOut() {
+  return useWaysOutMutation((body: NewWayOut) => unwrap(api.POST("/api/v1/ways-out", { body })));
+}
+
+export function useUpdateWayOut() {
+  return useWaysOutMutation((w: { id: string; body: WayOutChanges }) =>
+    unwrap(api.PATCH("/api/v1/ways-out/{id}", { params: { path: { id: w.id } }, body: w.body })),
+  );
+}
+
+export function useDeleteWayOut() {
+  return useWaysOutMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/ways-out/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Goes out by it once, and says which address sites see. Up to a minute the first time. */
+export function useCheckWayOut() {
+  return useWaysOutMutation((id: string) =>
+    unwrap(api.POST("/api/v1/ways-out/{id}/check", { params: { path: { id } } })),
+  );
+}
+
 // The workshop (ADR-0090)
 
 export type WorkshopPackage = Schemas["WorkshopPackage"];

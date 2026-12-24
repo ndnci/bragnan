@@ -12,6 +12,7 @@
 
 mod check;
 mod refused;
+mod services;
 mod store;
 
 use serde::{Deserialize, Serialize};

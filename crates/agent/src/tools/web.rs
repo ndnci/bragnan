@@ -718,12 +718,13 @@ async fn read(ctx: &ToolCtx, tool: &WebRead, url: &str) -> Result<Extracted, Too
     if let Some(refusal) = refusal_of(&mut res).await {
         // Once more, by the way out kept for this; never twice by the same one.
         let Some(spare) = spare else {
-            return Err(ways::refused(refusal, by.as_ref().map(|t| t.label.as_str())));
+            let tried = by.as_ref().map(|t| t.label.as_str());
+            return Err(ways::refused(refusal, tried, &host_of(url)));
         };
         let other = ways::open(&spare, tool.tunnels.as_ref()).await?;
         res = fetch(url, Some(&other)).await?;
         if let Some(refusal) = refusal_of(&mut res).await {
-            return Err(ways::refused(refusal, Some(&other.label)));
+            return Err(ways::refused(refusal, Some(&other.label), &host_of(url)));
         }
     }
     let status = res.status();

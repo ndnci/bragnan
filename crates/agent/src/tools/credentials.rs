@@ -676,14 +676,15 @@ impl Tool for CallApi {
             if let Some(refusal) = answer.refused {
                 // The site never read the call: it is sent once more, by the way out kept for this.
                 let Some(spare) = spare else {
-                    return Err(ways::refused(refusal, by.as_ref().map(|t| t.label.as_str())));
+                    let tried = by.as_ref().map(|t| t.label.as_str());
+                    return Err(ways::refused(refusal, tried, &host));
                 };
                 let other = ways::open(&spare, self.tunnels.as_ref()).await?;
                 answer = http::send(call, &auth, key.as_mut(), Some(&other.out))
                     .await
                     .map_err(|f| failed(f, Some(&other)))?;
                 if let Some(refusal) = answer.refused {
-                    return Err(ways::refused(refusal, Some(&other.label)));
+                    return Err(ways::refused(refusal, Some(&other.label), &host));
                 }
             }
             let mut content = format!("HTTP {}", answer.status);

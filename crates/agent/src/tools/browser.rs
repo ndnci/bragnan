@@ -595,7 +595,7 @@ impl Shared {
             None => ways::of(ctx, Use::Browser).await?.filter(|p| p.only_when_refused),
         };
         let Some(spare) = spare else {
-            return Err(ways::refused(by, taken.as_deref()));
+            return Err(ways::refused(by, taken.as_deref(), &asked.unwrap_or_default()));
         };
         let others = row.is_some_and(|b| b.opened_hosts.iter().any(|h| Some(h) != asked.as_ref()));
         if others {
@@ -609,7 +609,7 @@ impl Shared {
         self.close(ctx).await?;
         let r = self.call_by(ctx, "open", params, Some(&other)).await?;
         match refusal_of(&r) {
-            Some(by) => Err(ways::refused(by, Some(&other.label))),
+            Some(by) => Err(ways::refused(by, Some(&other.label), "")),
             None => Ok(r),
         }
     }
@@ -1276,7 +1276,7 @@ fn pay_request(args: &Value) -> Result<PayRequest, ToolError> {
 /// A short code for a failed payment, from the driver's refusal.
 fn pay_failure(e: &ToolError) -> &'static str {
     let m = match e {
-        ToolError::Invalid(m) | ToolError::Failed(m) => m.as_str(),
+        ToolError::Invalid(m) | ToolError::Failed(m) | ToolError::Blocked(m, _) => m.as_str(),
     };
     if m.contains("does not show this amount") {
         "amount_not_shown"

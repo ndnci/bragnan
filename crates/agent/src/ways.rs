@@ -3,10 +3,12 @@
 use bragnan_net::way_out::{Failure, Out, Written};
 use bragnan_ways_out::{Picked, Refused, Tunnels, Use};
 
-use crate::tools::{ToolCtx, ToolError};
+use crate::tools::{Subject, ToolCtx, ToolError};
 
 /// Where the person sets one up.
 pub const PLACE: &str = "/account/ways-out";
+/// The subject of a step a site refused: under the answer, a card offers to set a way out up.
+pub const REFUSED_SITE: &str = "refused_site";
 
 /// The way out of the caller for `what`. An error is never "none": what the person wanted to hide would show.
 pub async fn of(ctx: &ToolCtx, what: Use) -> Result<Option<Picked>, ToolError> {
@@ -74,8 +76,8 @@ pub fn broken(label: &str, why: Failure) -> ToolError {
     ))
 }
 
-/// The site refuses the server because of its address.
-pub fn refused(by: Refused, tried: Option<&str>) -> ToolError {
+/// The site refuses the server because of its address. `tried`: the way out it refused as well.
+pub fn refused(by: Refused, tried: Option<&str>, host: &str) -> ToolError {
     let what = match by {
         Refused::Network => "the whole network this server is in, as many sites do with data centers",
         Refused::Address => "the address of this server",
@@ -89,9 +91,29 @@ pub fn refused(by: Refused, tried: Option<&str>) -> ToolError {
         None => format!(
             "Trying again changes nothing. Look for the same information elsewhere, or tell the person that a way \
              out can help: their own connection at home, which is free, or a VPN, so that the site sees another \
-             address. They set it up in [Ways out]({PLACE}); never do it without them, and never to get round a \
-             ban of their account or the rules of the site."
+             address. A card under your answer offers it, and they set it up in [Ways out]({PLACE}); never to get \
+             round a ban of their account or the rules of the site."
         ),
     };
-    ToolError::Failed(format!("This site refuses {what}. {next}"))
+    let told = format!("This site refuses {what}. {next}");
+    let host = host.strip_prefix("www.").unwrap_or(host);
+    match Subject::new(REFUSED_SITE, host).filter(|s| tried.is_none() && !s.id.is_empty()) {
+        Some(site) => ToolError::Blocked(told, site),
+        None => ToolError::Failed(told),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_way_out_is_offered_until_one_was_tried() {
+        let (told, site) = refused(Refused::Network, None, "www.shop.example").into_parts();
+        assert!(told.contains(PLACE), "{told}");
+        assert_eq!(site, Subject::new(REFUSED_SITE, "shop.example"));
+        let (told, site) = refused(Refused::Address, Some("Home"), "shop.example").into_parts();
+        assert!(told.contains("“Home”") && !told.contains(PLACE), "{told}");
+        assert_eq!(site, None);
+    }
 }

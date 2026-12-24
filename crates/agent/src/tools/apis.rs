@@ -516,7 +516,10 @@ impl CallTool {
             // The API never read the call: it is sent once more, by the way out kept for this.
             match spare.take() {
                 Some(p) => by = Some(ways::open(&p, self.tunnels.as_ref()).await?),
-                None => return Err(ways::refused(refusal, by.as_ref().map(|t| t.label.as_str()))),
+                None => {
+                    let tried = by.as_ref().map(|t| t.label.as_str());
+                    return Err(ways::refused(refusal, tried, &target.host()));
+                }
             }
         };
         if let Err(e) = store::record_use(&ctx.db, ctx.scope, c.id, answer.status).await {

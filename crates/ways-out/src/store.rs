@@ -14,7 +14,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
-use crate::{Kind, MAX_SECRET, MAX_SITES, MAX_WAYS, Rule, SECRET_PURPOSE, Use, site};
+use crate::{Kind, MAX_SECRET, MAX_SITES, MAX_WAYS, Rule, SECRET_PURPOSE, Use, services, site};
 
 /// A way out as the screens show it: never its secret.
 #[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
@@ -258,15 +258,7 @@ fn check(n: &New, has_secret: bool) -> Result<Vec<String>, Error> {
         (1..=80).contains(&n.label.trim().chars().count()),
         "length",
     );
-    let service = n
-        .service
-        .bytes()
-        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_');
-    say(
-        "service",
-        service && (2..=40).contains(&n.service.len()),
-        "invalid",
-    );
+    say("service", services::gives(&n.service, n.kind), "invalid");
     let secret = n.secret.as_deref().unwrap_or_default();
     say("secret", secret.len() <= MAX_SECRET, "length");
     match n.kind {
