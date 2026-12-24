@@ -5828,6 +5828,7 @@ test("settings: sections, theme and language", async () => {
     "Chats",
     "Connected accounts",
     "APIs",
+    "Ways out",
     "Other apps (MCP)",
     "Storage",
     "Drives",
@@ -5890,6 +5891,7 @@ test("settings: sections, theme and language", async () => {
     "File storage",
     "Limits and retention",
     "Network and trust",
+    "Ways out",
     "Updates",
   ]);
   await page.mouse.move(0, 0);
