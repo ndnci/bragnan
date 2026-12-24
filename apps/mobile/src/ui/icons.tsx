@@ -62,6 +62,15 @@ const drawings = {
   /** A voice: it talks and listens. */
   talk: ["M4 10v4", "M8 7v10", "M12 4v16", "M16 8v8", "M20 10v4"],
   plus: ["M12 5l0 14", "M5 12l14 0"],
+  /** Another way to the same place. */
+  wayOut: [
+    "M8 3h-5v5",
+    "M16 3h5v5",
+    "M3 3l7.536 7.536a5 5 0 0 1 1.464 3.534v6.93",
+    "M18 6.01v-.01",
+    "M16 8.02v-.01",
+    "M14 10v.01",
+  ],
   close: ["M18 6l-12 12", "M6 6l12 12"],
   stop: ["M7.5 7.5h9v9h-9z"],
   quiet: [

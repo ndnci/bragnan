@@ -1,7 +1,12 @@
-import contract from "../../../../contracts/ways-out.json";
-import type { WayOut } from "./api";
+/**
+ * What a way out to the internet can be made from (ADR-0137), and the address of a proxy as people paste it:
+ * the web and the phone show the same list, which the server knows too (`contracts/ways-out.json`).
+ */
+import type { Schemas } from "@bragnan/sdk";
+import contract from "../../../contracts/ways-out.json";
 
-/** What a way out can be made from (`contracts/ways-out.json`): the server knows the same list. */
+type WayOut = Schemas["WayOut"];
+
 export type WayOutService = {
   id: string;
   /** A brand, the same in every language; the catalogs name the others. */

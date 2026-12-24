@@ -18,7 +18,7 @@ import { Select } from "@/components/Select";
 import { useAddWayOut, useUpdateWayOut, type WayOut } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import type { OptionGroup } from "@/lib/options";
-import { readProxy, serviceOf, waysOutServices, type WayOutService } from "@/lib/waysOut";
+import { readProxy, serviceOf, waysOutServices, type WayOutService } from "@bragnan/client/waysOut";
 import { useNotify } from "./ui";
 import { CostBadge, TunnelsMissing, usable, useServiceName, WayMark } from "./WaysOutSettings";
 

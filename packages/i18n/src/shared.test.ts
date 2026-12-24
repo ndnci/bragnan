@@ -28,12 +28,13 @@ interface Web {
   cards: Texts;
   answer: Texts & { copy: Texts };
   demo: Texts;
-  errors: { demo: string };
+  errors: { demo: string; fields: Texts };
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
   settings: { tabs: { permissions: string; notifications: string } };
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
+  waysOut: Texts;
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
     tour: Record<"sphere" | "inbox" | "composer", { title: string; body: string }>;
   };
@@ -128,6 +129,21 @@ function shared() {
             steps: only(
               web.agentImports.steps,
               "title titleFailed names checkHint nothing of stoppedHere closable failed progress",
+            ),
+          },
+          waysOut: {
+            // The empty screen, the notes for administrators and the marks explained by a pointer are the web's.
+            ...Object.fromEntries(
+              Object.entries(web.waysOut).filter(
+                ([key]) =>
+                  !/^(shared.*|empty|others|.*Info|own|vpns|tunnelsInstall|guideOf|editOf|checkOf|again)$/.test(
+                    key,
+                  ),
+              ),
+            ),
+            fields: only(
+              web.errors.fields,
+              "required invalid length too_many wireguard_file wireguard_route wireguard_endpoint again",
             ),
           },
           guide: {

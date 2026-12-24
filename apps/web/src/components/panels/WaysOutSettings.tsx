@@ -34,7 +34,7 @@ import { errorMessage } from "@/lib/errors";
 import { nameOf } from "@/lib/reference";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
-import { needsTunnel, serviceOf, waysOutServices, type WayOutService } from "@/lib/waysOut";
+import { needsTunnel, serviceOf, waysOutServices, type WayOutService } from "@bragnan/client/waysOut";
 import { InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { WayOutForm } from "./WayOutForm";

@@ -54,6 +54,8 @@ import { AnswerCard, AnswerHead } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
 import { Proposal } from "@/ui/Proposal";
+
+import { SitesRefused } from "@/ui/SitesRefused";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import { emptyMessage, uploadAll, type Message } from "@/ui/composer/message";
@@ -651,6 +653,8 @@ export default function Chat() {
                         asking={sending || busy}
                       />
                     ))}
+
+                  <SitesRefused steps={turn.view.steps} />
                   {turn.view.phase === "paused" && turn.view.limit && (
                     <AtLimit runId={turn.runId} limit={turn.view.limit} />
                   )}

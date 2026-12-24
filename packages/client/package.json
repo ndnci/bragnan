@@ -35,6 +35,7 @@
     "./providers": "./src/providers.ts",
     "./listening": "./src/listening.ts",
     "./imports": "./src/imports.ts",
+    "./waysOut": "./src/waysOut.ts",
     "./world.json": "./src/world.json",
     "./fonts/*": "./fonts/*"
   },

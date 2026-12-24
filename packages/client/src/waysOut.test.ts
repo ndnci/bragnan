@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import en from "@bragnan/i18n/messages/en.json";
+import en from "../../i18n/messages/en.json";
 import { readProxy, serviceOf, waysOutServices } from "./waysOut";
 
 describe("the address of a proxy", () => {
