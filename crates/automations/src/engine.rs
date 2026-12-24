@@ -1061,7 +1061,7 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
             if let Some((run, answer, locale)) = answer.filter(|(_, a, _)| !a.trim().is_empty()) {
                 // It is read in a notification, an email or a chat: its views are written as text.
                 let words = &bragnan_notify::text::texts(&locale).views;
-                let answer = bragnan_agent::live::with_last_reading(pool, run, &answer).await?;
+                let answer = bragnan_notify::readings::with_last_reading(pool, run, &answer).await?;
                 let answer = bragnan_views::plain(&answer, words, &locale, Shows::default()).markdown;
                 bragnan_notify::notify_system(
                     pool,

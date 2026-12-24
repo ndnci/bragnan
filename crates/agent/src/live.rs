@@ -17,10 +17,10 @@ use std::collections::BTreeSet;
 use bragnan_apis::store::{self, Connection};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, db_err, sqlx};
+use bragnan_notify::readings::part;
 use bragnan_vault::Envelope;
 use bragnan_views::live;
 use serde_json::{Map, Value, json};
-use sha2::{Digest, Sha256};
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
@@ -144,16 +144,6 @@ pub struct Live<'a> {
     pub envelope: &'a Envelope,
     /// Addresses on private networks an administrator allowed for APIs.
     pub private: &'a [String],
-}
-
-/// Which view or button of a request.
-fn part(what: &[&Value]) -> Vec<u8> {
-    let mut hash = Sha256::new();
-    for one in what {
-        hash.update(one.to_string().as_bytes());
-        hash.update([0]);
-    }
-    hash.finalize().to_vec()
 }
 
 fn whole(source: &Value, key: &str) -> Option<i32> {
@@ -749,24 +739,6 @@ pub async fn first_reading(
         }
     }
     Ok(wrong)
-}
-
-/// An answer with what its live views last read, for a chat, an email or a notification (system path:
-/// the caller knows whose answer it is).
-pub async fn with_last_reading(pool: &sqlx::PgPool, run: Uuid, answer: &str) -> Result<String, Error> {
-    if live::all(answer).is_empty() {
-        return Ok(answer.to_owned());
-    }
-    let rows: Vec<(Vec<u8>, Value)> =
-        sqlx::query_as("SELECT part, data FROM answer_live WHERE run_id = $1 AND data IS NOT NULL")
-            .bind(run)
-            .fetch_all(pool)
-            .await
-            .map_err(db_err)?;
-    Ok(live::with_data(answer, |l| {
-        let part = part(&[&json!(l.name), &l.body]);
-        rows.iter().find(|(p, _)| *p == part).map(|(_, d)| d.clone())
-    }))
 }
 
 #[cfg(test)]

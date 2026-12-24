@@ -333,7 +333,7 @@ async fn send_answer(
     let t = texts(locale);
     // Its links to screens of the app open the instance from there.
     let answer = app_links::absolute(answer, clients.site());
-    let answer = &crate::live::with_last_reading(db.system(), run_id, &answer).await?;
+    let answer = &bragnan_notify::readings::with_last_reading(db.system(), run_id, &answer).await?;
     let mut plain = bragnan_views::plain(answer, &t.views, locale, SHOWS);
     for picture in std::mem::take(&mut plain.pictures) {
         if let Err(e) = clients.send_picture(link, picture.png, &picture.title).await {
