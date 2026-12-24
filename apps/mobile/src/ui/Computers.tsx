@@ -41,17 +41,18 @@ export function Computers() {
     <>
       <Title>{t("title")}</Title>
       {all.data.map((c) => {
-        const { folders, programs } = c.rights;
+        const { folders, programs, screen } = c.rights;
         const state = !c.there ? "away" : c.paused ? "paused" : "there";
         return (
           <Card key={c.id}>
             <Label>{c.name ?? t("unnamed")}</Label>
             <Note tone={state === "there" ? "ok" : undefined}>{t(`state.${state}`)}</Note>
             <Note>
-              {folders.length + programs.length === 0
+              {folders.length + programs.length === 0 && !screen
                 ? t("nothingAllowed")
                 : t("allows", { folders: folders.length, programs: programs.length })}
             </Note>
+            {screen && <Note>{t("allowsScreen")}</Note>}
             <Button
               kind="danger"
               label={t("disconnect")}

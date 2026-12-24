@@ -7,15 +7,18 @@ use std::{convert::Infallible, path::PathBuf, time::Duration};
 
 use axum::{
     Json,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::{HeaderName, StatusCode, header},
     response::{
         IntoResponse,
         sse::{Event, KeepAlive, Sse},
     },
 };
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD;
 use bragnan_agent::computers::{self, Computer, Line, Taken, Told};
 use bragnan_agent::hub::HubMessage;
+use bragnan_agent::sights;
 use bragnan_computer::{answer::Answer, rights};
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, audit, db_err};
@@ -74,6 +77,9 @@ pub struct ProgramDto {
 pub struct RightsDto {
     pub folders: Vec<FolderDto>,
     pub programs: Vec<ProgramDto>,
+    /// Seeing the screen; absent when it is not allowed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub screen: Option<AskDto>,
 }
 
 impl From<rights::Ask> for AskDto {
@@ -116,6 +122,7 @@ impl From<rights::Rights> for RightsDto {
                     ask: p.ask.into(),
                 })
                 .collect(),
+            screen: r.screen.map(Into::into),
         }
     }
 }
@@ -140,6 +147,7 @@ impl From<RightsDto> for rights::Rights {
                     ask: p.ask.into(),
                 })
                 .collect(),
+            screen: r.screen.map(Into::into),
         }
     }
 }
@@ -276,7 +284,7 @@ pub struct LineDto {
     pub id: Uuid,
     /// The request it comes from, while it exists.
     pub run_id: Option<Uuid>,
-    /// What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete` or `run`.
+    /// What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run` or `look`.
     pub kind: String,
     /// On what: paths, words, a program and its arguments; never the content of a file.
     pub about: String,
@@ -318,6 +326,58 @@ pub async fn told(
     let lines = computers::told(&mut tx, id, 200).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(lines.into_iter().map(Into::into).collect()))
+}
+
+/// The last picture of a screen that a request looked at.
+#[derive(Serialize, ToSchema)]
+#[schema(as = ComputerSight)]
+pub struct SightDto {
+    pub id: Uuid,
+    /// The name of the computer.
+    pub computer: Option<String>,
+    /// A JPEG, in Base64.
+    pub picture: String,
+    pub width: i32,
+    pub height: i32,
+    #[schema(format = DateTime)]
+    pub seen_at: String,
+}
+
+#[derive(Deserialize)]
+pub struct AfterQuery {
+    after: Option<Uuid>,
+}
+
+/// What the assistant saw last of the person's screen, while it works on this request. Nothing of it is kept once
+/// the request ended.
+#[utoipa::path(get, operation_id = "getRunSight", path = "/api/v1/runs/{id}/computer", tag = "runs",
+    params(("id" = Uuid, Path), ("after" = Option<Uuid>, Query, description = "The picture the caller has: nothing is sent when it is still the last.")),
+    responses((status = 200, body = SightDto), (status = 204, description = "The caller has the last one"),
+              (status = 404, body = Problem)))]
+pub async fn sight(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<AfterQuery>,
+) -> ApiResult<axum::response::Response> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    // Authorize first (RLS): unknown and foreign requests are both 404.
+    bragnan_agent::runs::get(&mut tx, id).await?;
+    let seen = sights::last(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let seen = seen.ok_or_else(Error::not_found)?;
+    if q.after == Some(seen.id) {
+        return Ok(StatusCode::NO_CONTENT.into_response());
+    }
+    let answer = Json(SightDto {
+        id: seen.id,
+        computer: seen.computer,
+        picture: STANDARD.encode(seen.picture),
+        width: seen.width,
+        height: seen.height,
+        seen_at: rfc3339(seen.seen_at),
+    });
+    Ok(([(header::CACHE_CONTROL, "no-store")], answer).into_response())
 }
 
 // ── The computer itself ─────────────────────────────────────────────────────

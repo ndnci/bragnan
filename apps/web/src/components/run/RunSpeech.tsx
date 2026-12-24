@@ -2,13 +2,20 @@
 
 import { ActionIcon, Button, Tooltip, UnstyledButton } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconBrowser, IconPlayerPause, IconPlayerPlay, IconRefresh, IconRoute } from "@tabler/icons-react";
+import {
+  IconBrowser,
+  IconDeviceDesktop,
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconRefresh,
+  IconRoute,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useClearModelChoice, useModelChoice, usePauseRun, useResumeRun, useRunBrowser } from "@/lib/api";
 import { useGuide } from "@/lib/guide";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
-import { currentStage, doing, type Stage } from "@/lib/runSteps";
+import { currentStage, doing, lookedAtScreen, type Stage } from "@/lib/runSteps";
 import { isTerminal, type ModelTrouble, type RunView } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
@@ -31,6 +38,7 @@ export function RunSpeech({
   inline,
   aside,
   onLive,
+  onScreen,
   onRetry,
   asking,
 }: {
@@ -42,6 +50,8 @@ export function RunSpeech({
   /** In the page, under the sphere: on a narrow screen, where beside it there is no room. */
   inline: boolean;
   onLive: (reason?: string) => void;
+  /** Shows what it saw of the person's own screen. */
+  onScreen: () => void;
   /** Asks the same thing again. */
   onRetry: () => void;
   /** A request is being sent. */
@@ -76,6 +86,7 @@ export function RunSpeech({
           stages={stages}
           runId={runId}
           onLive={onLive}
+          onScreen={onScreen}
           onRetry={onRetry}
           asking={asking}
           line="speech-line"
@@ -116,6 +127,7 @@ export function RunSpeech({
               stages={stages}
               runId={runId}
               onLive={onLive}
+              onScreen={onScreen}
               onRetry={onRetry}
               asking={asking}
             />
@@ -154,6 +166,7 @@ function Now({
   stages,
   runId,
   onLive,
+  onScreen,
   onRetry,
   asking,
   line = "",
@@ -162,6 +175,8 @@ function Now({
   stages: readonly Stage[];
   runId: string;
   onLive: (reason?: string) => void;
+  /** Shows what it saw of the person's own screen. */
+  onScreen: () => void;
   onRetry: () => void;
   asking: boolean;
   /** The class of the line with the sentence, when it has a place of its own. */
@@ -209,6 +224,7 @@ function Now({
   const browsed = !done && view.steps.some((s) => s.tool?.startsWith("browser_"));
   const browser = useRunBrowser(runId, browsed);
   const browsing = browsed && browser.data?.open === true;
+  const looked = !done && lookedAtScreen(view.steps);
   const buttons = (
     <>
       {/* At a limit, the panel under the steps says how to go on. */}
@@ -236,6 +252,17 @@ function Now({
           {t("live.open")}
         </Button>
       )}
+      {looked && (
+        <Button
+          size="compact-sm"
+          radius="xl"
+          variant="light"
+          leftSection={<IconDeviceDesktop size={14} aria-hidden="true" />}
+          onClick={onScreen}
+        >
+          {t("live.screen")}
+        </Button>
+      )}
       {done && guide && (
         <Button
           size="compact-sm"
@@ -249,7 +276,7 @@ function Now({
       )}
     </>
   );
-  const hasButtons = (phase === "paused" && !view.stopped?.limit) || browsing || (done && guide !== null);
+  const hasButtons = (phase === "paused" && !view.stopped?.limit) || browsing || looked || (done && guide !== null);
   return (
     <>
       <div className={`flex items-center gap-2 ${line}`}>

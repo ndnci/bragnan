@@ -84,7 +84,6 @@
     "open": "Questo computer",
     "title": "Cosa può fare Bragnan su questo computer",
     "back": "Indietro",
-    "intro": "Il tuo assistente su {host} può aprire file e avviare programmi qui, solo quelli che scegli qui sotto. Nessuno può cambiare questa scelta dal tuo Bragnan.",
     "careful": "Chiunque prenda il controllo di quel Bragnan potrebbe fare qui ciò che permetti senza essere chiesto. Permetti solo ciò di cui hai bisogno.",
     "on": "Lascialo lavorare su questo computer",
     "off": "Spegni",

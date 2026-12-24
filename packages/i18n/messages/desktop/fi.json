@@ -84,7 +84,6 @@
     "open": "Tämä tietokone",
     "title": "Mitä Bragnan saa tehdä tällä tietokoneella",
     "back": "Takaisin",
-    "intro": "Avustajasi osoitteessa {host} voi avata tiedostoja ja käynnistää ohjelmia täällä, vain ne, jotka valitset alla. Kukaan ei voi muuttaa tätä valintaa Bragnanistasi.",
     "careful": "Jokainen, joka ottaa hallintaansa tuon Bragnanin, voi tehdä täällä sen, mitä olet sallinut, ilman kysymistä. Salli vain se, mitä tarvitset.",
     "on": "Anna sen toimia tällä tietokoneella",
     "off": "Sammuta",

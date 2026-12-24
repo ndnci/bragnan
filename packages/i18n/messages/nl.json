@@ -4302,7 +4302,6 @@
   },
   "computers": {
     "title": "Mijn computers",
-    "intro": "Laat je assistent op je eigen computer werken: bestanden openen, sorteren, programma's starten. Jij kiest wat het op de computer zelf mag doen, en niemand kan dat vanaf hier wijzigen.",
     "none": "Er is geen computer verbonden.",
     "unnamed": "Computer zonder naam",
     "connect": "Een computer verbinden",

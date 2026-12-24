@@ -8,6 +8,7 @@ import {
   IconCheck,
   IconCoins,
   IconCpu,
+  IconDeviceDesktop,
   IconFeather,
   IconFolderPlus,
   IconFolders,
@@ -22,7 +23,8 @@ import { useContexts, useMoveRunToTopic, useRunBrowser } from "@/lib/api";
 import { useTopic } from "@/lib/board";
 import { longLabel } from "@/lib/longLabel";
 import { PROFILE_ICONS } from "@/lib/profiles";
-import type { RunView } from "@/lib/runStream";
+import { lookedAtScreen } from "@/lib/runSteps";
+import { isTerminal, type RunView } from "@/lib/runStream";
 import { openSubject, useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { DisabledReason, SubmitButton } from "../Explain";
@@ -46,6 +48,7 @@ export function RunDetails({
   files,
   view,
   onLive,
+  onScreen,
 }: {
   opened: boolean;
   onClose: () => void;
@@ -55,6 +58,7 @@ export function RunDetails({
   files?: string[];
   view: RunView;
   onLive: () => void;
+  onScreen: () => void;
 }) {
   const t = useTranslations("run");
   const tc = useTranslations("common");
@@ -93,6 +97,17 @@ export function RunDetails({
               onClick={() => openFile(picture)}
             >
               {t("live.pictures", { count: browser.pictures })}
+            </Button>
+          )}
+          {!isTerminal(view.phase) && lookedAtScreen(view.steps) && (
+            <Button
+              size="compact-sm"
+              variant="light"
+              className="self-start"
+              leftSection={<IconDeviceDesktop size={16} aria-hidden="true" />}
+              onClick={onScreen}
+            >
+              {t("live.screen")}
             </Button>
           )}
           {browsed && browser?.open && (

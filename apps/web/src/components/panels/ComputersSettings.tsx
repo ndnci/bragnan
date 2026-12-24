@@ -5,6 +5,7 @@ import {
   IconArrowLeft,
   IconChevronRight,
   IconDeviceDesktop,
+  IconEye,
   IconFolder,
   IconPlugConnectedX,
   IconPlus,
@@ -31,6 +32,13 @@ import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Waiting } from "./DevicePairing";
 import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "./ui";
+
+/** What a computer allows, on one line. */
+function onALine(rights: Computer["rights"], t: ReturnType<typeof useTranslations<"computers">>) {
+  const [folders, programs] = [rights.folders.length, rights.programs.length];
+  const said = [folders + programs > 0 && t("allows", { folders, programs }), rights.screen && t("allowsScreen")];
+  return said.filter(Boolean).join(" · ") || t("nothingAllowed");
+}
 
 /** My Bragnan → My computers (ADR-0144): what each one allows, chosen there, and what was done there. */
 export function ComputersSettings() {
@@ -82,12 +90,7 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{c.name ?? t("unnamed")}</span>
                   <span className="block truncate text-xs text-muted">
-                    {c.rights.folders.length + c.rights.programs.length === 0
-                      ? t("nothingAllowed")
-                      : t("allows", {
-                          folders: c.rights.folders.length,
-                          programs: c.rights.programs.length,
-                        })}
+                    {onALine(c.rights, t)}
                   </span>
                 </span>
                 <State computer={c} />
@@ -196,11 +199,11 @@ function One({ computer: c, onGone }: { computer: Computer; onGone: () => void }
 
 function Rights({ computer: c }: { computer: Computer }) {
   const t = useTranslations("computers");
-  const { folders, programs } = c.rights;
+  const { folders, programs, screen } = c.rights;
   return (
     <div className="flex flex-col gap-3">
       <h4 className="m-0 text-[13px] font-semibold">{t("allowed")}</h4>
-      {folders.length + programs.length === 0 ? (
+      {folders.length + programs.length === 0 && !screen ? (
         <Empty>{t("nothingAllowedHelp")}</Empty>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("allowed")}>
@@ -222,6 +225,7 @@ function Rights({ computer: c }: { computer: Computer }) {
               ask={t(`ask.${p.ask}`)}
             />
           ))}
+          {screen && <Right icon={IconEye} what={t("screen")} ask={t(`ask.${screen}`)} />}
         </ul>
       )}
       <p className="m-0 text-xs text-muted">{t("chosenThere")}</p>
@@ -236,7 +240,7 @@ function Right({
   ask,
 }: {
   icon: typeof IconFolder;
-  path: string;
+  path?: string;
   what: string;
   ask: string;
 }) {
@@ -244,7 +248,7 @@ function Right({
     <li className="flex items-start gap-3 rounded-xl border border-line px-3 py-2">
       <Icon size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
       <span className="min-w-0">
-        <bdi className="block font-mono text-xs [overflow-wrap:anywhere]">{path}</bdi>
+        {path && <bdi className="block font-mono text-xs [overflow-wrap:anywhere]">{path}</bdi>}
         <span className="block text-xs text-muted">
           {what} · {ask}
         </span>
@@ -287,7 +291,7 @@ function Order({ order: o }: { order: ComputerOrder }) {
     <li className="flex flex-wrap items-start justify-between gap-2 py-2">
       <span className="min-w-0 flex-[1_1_260px]">
         <span className="block text-[13px]">{t.has(`did.${o.kind}`) ? t(`did.${o.kind}`) : o.kind}</span>
-        <bdi className="block font-mono text-xs [overflow-wrap:anywhere]">{o.about}</bdi>
+        {o.about && <bdi className="block font-mono text-xs [overflow-wrap:anywhere]">{o.about}</bdi>}
         <span className="block text-xs text-muted">
           {when(o.created_at)}
           {o.approved && ` · ${t("approved")}`}

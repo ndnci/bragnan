@@ -34,6 +34,7 @@ import { Hologram } from "./hologram/Hologram";
 import type { Projection } from "@bragnan/presence/projection";
 import { Markdown } from "./Markdown";
 
+const SeenScreen = dynamic(() => import("./SeenScreen").then((m) => m.SeenScreen));
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
 const HelpersWindow = dynamic(() => import("./helpers/HelpersWindow").then((m) => m.HelpersWindow));
 const RunDetails = dynamic(() => import("./run/RunDetails").then((m) => m.RunDetails));
@@ -190,6 +191,8 @@ export function RunResult({
   ].filter(Boolean);
   // The live view of the run's browser, when it used one (BR-002).
   const [live, setLive] = useState<{ reason?: string } | null>(null);
+  // What it saw of the person's own screen (ADR-0147).
+  const [seen, setSeen] = useState(false);
   const details = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.details);
   const showDetails = useUi((s) => s.showDetails);
   const full = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.answer);
@@ -210,6 +213,7 @@ export function RunResult({
       inline={narrow}
       aside={aside}
       onLive={(reason) => setLive({ reason })}
+      onScreen={() => setSeen(true)}
       onRetry={onRetry}
       asking={asking}
     />
@@ -311,6 +315,7 @@ export function RunResult({
         )}
       </section>
       {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
+      {seen && <SeenScreen runId={runId} opened onClose={() => setSeen(false)} />}
       {helpers && <HelpersWindow runId={runId} helper={helpers === true ? null : helpers} busy={!done} />}
       {details && (
         <RunDetails
@@ -321,6 +326,7 @@ export function RunResult({
           files={files}
           view={view}
           onLive={() => setLive({})}
+          onScreen={() => setSeen(true)}
         />
       )}
     </>

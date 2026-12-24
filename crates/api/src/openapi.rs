@@ -305,6 +305,7 @@ use crate::{error, routes};
         routes::computers::leave,
         routes::computers::answer,
         routes::computers::orders,
+        routes::computers::sight,
         routes::board::cards,
         routes::board::stream,
         routes::board::put_away,

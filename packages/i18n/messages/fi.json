@@ -1622,7 +1622,8 @@
         "files_to_delete": "Roskakoriin laitettavat tiedostot",
         "program_to_run": "Suoritettava ohjelma",
         "arguments": "Argumentit",
-        "starts_in": "Aloitussijainti"
+        "starts_in": "Aloitussijainti",
+        "for_minutes": "Tätä pyyntöä varten, enintään minuutteina"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -1721,6 +1722,7 @@
     },
     "live": {
       "open": "Katso selainta",
+      "screen": "Katso, mitä se näki ruudustani",
       "pictures": "{count, plural, one {Katso selaimen kuva} other {Katso selaimen # kuvaa}}"
     },
     "stopping": "Pysähdyn…",
@@ -4302,12 +4304,13 @@
   },
   "computers": {
     "title": "Omat tietokoneet",
-    "intro": "Anna avustajasi työskennellä omalla tietokoneellasi: avata tiedostoja, järjestellä niitä, käynnistää ohjelmia. Sinä valitset, mitä se saa tehdä tietokoneella, eikä kukaan voi muuttaa sitä täältä.",
+    "intro": "Anna avustajasi työskennellä omalla tietokoneellasi: avata tiedostoja, järjestellä niitä, käynnistää ohjelmia, nähdä ruutusi auttaakseen sinua. Sinä valitset, mitä se saa tehdä tietokoneella, eikä kukaan voi muuttaa sitä täältä.",
     "none": "Yhtään tietokonetta ei ole yhdistetty.",
     "unnamed": "Nimetön tietokone",
     "connect": "Yhdistä tietokone",
     "nothingAllowed": "Mitään ei ole vielä sallittu",
     "allows": "{folders, plural, =0 {Ei kansiota} one {# kansio} other {# kansiota}}, {programs, plural, =0 {ei ohjelmaa} one {# ohjelma} other {# ohjelmaa}}",
+    "allowsScreen": "Se saa nähdä ruudun",
     "limit": "Kuka tahansa, joka ottaa tämän Bragnanin hallintaansa, voi tehdä tietokoneillasi sen, mitä sallit siellä ilman kysymistä, eikä mitään muuta. Salli vain se, mitä tarvitset.",
     "all": "Kaikki tietokoneeni",
     "gone": "Tämä tietokone ei ole enää yhdistetty.",
@@ -4326,6 +4329,7 @@
     "folderRead": "Vain luku",
     "folderWrite": "Luku ja muokkaus",
     "program": "Käynnistä tämä ohjelma",
+    "screen": "Näe ruutu",
     "ask": {
       "here": "kysyy sinulta tietokoneella joka kerta",
       "app": "kysyy sinulta Bragnanissa joka kerta",
@@ -4348,7 +4352,8 @@
       "make_folder": "Luo kansio",
       "move": "Siirrä tai nimeä uudelleen",
       "delete": "Laita roskakoriin",
-      "run": "Käynnistä ohjelma"
+      "run": "Käynnistä ohjelma",
+      "look": "Katso ruutua"
     },
     "outcomes": {
       "working": "Käynnissä",
@@ -7126,6 +7131,14 @@
     "send": "Lähetä",
     "privacy": "Kirjoittamasi menee vain sivulle eikä sitä tallenneta. Salasanat pysyvät piilossa avustajaltasi."
   },
+  "sight": {
+    "title": "Mitä avustajasi näki ruudustasi",
+    "seen": "{computer}, {date}",
+    "picture": "Kuva tietokoneen {computer} ruudusta",
+    "waiting": "Odotetaan kuvaa…",
+    "gone": "Kuvaa ei ole enää: pyyntö päättyi tai se on liian vanha.",
+    "privacy": "Vain viimeisin kuva, sellaisena kuin avustajasi sen sai. Se poistetaan, kun pyyntö päättyy."
+  },
   "browserSettings": {
     "title": "Selain",
     "intro": "Mitä avustajasi säilyttää sivuista, jotka se avaa puolestasi.",
@@ -9175,6 +9188,7 @@
       "computer_files": "Lue tiedostoja tietokoneeltani",
       "computer_change": "Muuta tiedostoja tietokoneellani",
       "computer_run": "Suorita ohjelma tietokoneellani",
+      "computer_look": "Katso tietokoneeni ruutua",
       "github_commit": "Tee commit GitHubissa",
       "github_pull_request": "Avaa pull request",
       "github_read": "Lue GitHubissa",
@@ -9296,6 +9310,7 @@
       "computer_files": "Listaa, etsii ja lukee tiedostoja kansioista, jotka sallit tietokoneellasi.",
       "computer_change": "Kirjoittaa, siirtää ja poistaa tiedostoja kansioista, jotka sallit tietokoneellasi.",
       "computer_run": "Käynnistää ohjelman, jonka sallit tietokoneellasi, ja lukee sen vastauksen.",
+      "computer_look": "Katsoo tietokoneesi ruutua, kun olet sallinut sen siellä.",
       "github_commit": "Tallentaa muutokset tiedostoihin erilliselle haaralle, ei koskaan päähaaralle.",
       "github_pull_request": "Ehdottaa haaran muutoksia tarkasteltavaksi.",
       "github_read": "Lukee repositorion tiedoston tai kansion.",
@@ -9417,6 +9432,7 @@
       "computer_files": "Listaa kansion, etsii tiedostoja niiden nimellä, lukee tekstitiedoston tai kopioi tiedoston Files-kansioosi avatakseen sen siellä. Vain valitsemissasi kansioissa sillä tietokoneella; ne, jotka sisältävät avaimia ja salasanoja, pysyvät aina ulottumattomissa. Se kysyy sinulta joka kerta, tietokoneella tai Bragnanissa, ellet ole valinnut toisin kyseiselle kansiolle, itse tietokoneella.",
       "computer_change": "Kirjoittaa tekstitiedoston, kopioi yhden Files-tiedostostasi sinne, luo kansion, siirtää, nimeää uudelleen tai poistaa. Vain kansioissa, joissa olet sallinut muutokset, sillä tietokoneella. Poistetut menevät tietokoneen roskakoriin. Se kysyy sinulta joka kerta, tietokoneella tai Bragnanissa, ellet ole valinnut toisin kyseiselle kansiolle. Luettuaan jotain ulkopuolelta, se kysyy aina sinulta.",
       "computer_run": "Käynnistää yhden sallimistasi ohjelmista sillä tietokoneella, sen argumenttien kanssa, enintään {$computerRunMinutes} minuutiksi, ja lukee sen vastauksen. Komentoriviä ei ole: mitään muuta ei voida käynnistää. Ohjelma toimii sinuna ja voi tehdä kaiken, mihin sinä pystyt sillä. Se kysyy sinulta joka kerta, tietokoneella tai Bragnanissa, ellet ole valinnut toisin kyseiselle ohjelmalle. Luettuaan jotain ulkopuolelta, se kysyy aina sinulta.",
+      "computer_look": "Ottaa kuvan tietokoneesi ruudusta sellaisena kuin se on sillä hetkellä, ikkunoiden nimillä ja etualalla olevan ikkunan sanoilla, auttaakseen sinua siinä, mitä sinulla on auki. Vain jos olet sallinut sen kyseisellä tietokoneella. Kyllä-vastauksesi, tietokoneella tai Bragnanissa, on voimassa tätä pyyntöä varten, enintään {$computerLookMinutes} minuuttia. Bragnanin tuntemien salasananhallintaohjelmien ikkunat peitetään ennen kuin kuva lähtee tietokoneelta, ja lukittu ruutu ei näytä mitään. Vastaava malli näkee kuvan; Bragnan poistaa sen, kun pyyntö päättyy.",
       "github_commit": "Kirjoittaa ja poistaa repositorion tiedostoja yhdessä commitissa, erillisessä haarassa eikä koskaan päähaarassa. Vain tekstitiedostoja, enintään {$githubFiles} kerralla. Päähaarasi muuttuu vasta, kun yhdistät vetopyynnön.",
       "github_pull_request": "Avaa vetopyynnön yhdessä repositoriossasi ehdottaakseen haaran muutoksia tarkasteltavaksi. Se ei yhdistä sitä.",
       "github_read": "Lukee tiedoston yhdestä repositoriostasi tai listaa kansion nimeämälläsi haaralla, tagilla tai commitilla.",

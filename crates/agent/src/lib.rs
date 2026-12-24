@@ -67,6 +67,7 @@ pub mod skill_catalog;
 pub mod skill_files;
 pub mod skills;
 pub mod stats;
+pub mod sights;
 pub mod steps;
 pub mod teaching;
 pub mod tiering;

@@ -4302,7 +4302,6 @@
   },
   "computers": {
     "title": "Os meus computadores",
-    "intro": "Deixe o seu assistente trabalhar no seu próprio computador: abrir ficheiros, organizá-los, iniciar programas. Escolhe o que ele pode fazer no computador em si, e ninguém pode mudar isso daqui.",
     "none": "Nenhum computador está conectado.",
     "unnamed": "Computador sem nome",
     "connect": "Conectar um computador",

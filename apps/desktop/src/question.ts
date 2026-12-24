@@ -24,6 +24,8 @@ type Asked = {
     size: number | null;
     outside: boolean;
     minutes: number;
+    /** The minutes a yes holds for the rest of the request. */
+    holds: number | null;
   };
 };
 
@@ -77,6 +79,8 @@ async function draw() {
       "section",
       { class: "asked" },
       make("h2", {}, t(`ask.${q.kind}`)),
+      q.kind === "look" && make("p", {}, t("ask.lookHelp")),
+      q.holds !== null && make("p", {}, t("ask.holds", { minutes: String(q.holds) })),
       many && make("small", {}, t("ask.count", { count: count(q.paths.length) })),
       ...q.paths.map((path) => make("bdi", { class: "path" }, path)),
       q.words !== null && part(t("ask.words"), q.words),

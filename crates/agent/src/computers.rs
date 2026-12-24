@@ -9,7 +9,7 @@ use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use bragnan_computer::answer::{Answer, Outcome};
 use bragnan_computer::order::{LASTS, Move, Order, PROTOCOL, Signed, What};
-use bragnan_computer::rights::{Decision, Rights};
+use bragnan_computer::rights::{Decision, HOLDS, Rights};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::sqlx::{self, types::Json};
@@ -63,6 +63,7 @@ impl Computer {
             number: 0,
             ends: OffsetDateTime::UNIX_EPOCH,
             approved: false,
+            request: Uuid::nil(),
             outside,
             what: self.compared(what),
         })
@@ -91,7 +92,7 @@ impl Computer {
     fn compared(&self, what: &What) -> What {
         let mut what = what.clone();
         match &mut what {
-            What::Rights {} => {}
+            What::Rights {} | What::Look {} => {}
             What::List { path }
             | What::Find { path, .. }
             | What::Read { path }
@@ -166,7 +167,9 @@ pub async fn tell(tx: &mut Tx, scope: Scope, id: Uuid, told: &Told) -> Result<()
     if told.version.chars().count() > 60 {
         return Err(Error::field("version", "too_long"));
     }
-    let Rights { folders, programs } = &told.rights;
+    let Rights {
+        folders, programs, ..
+    } = &told.rights;
     let mut paths = folders
         .iter()
         .map(|f| &f.path)
@@ -307,6 +310,26 @@ pub async fn give(
     Ok(id)
 }
 
+/// Whether the person approved such an order in the app, for this very request, a moment ago: its computer goes on
+/// without another approval ([`What::holds`]). A little less than there, so that the app never forgets to ask.
+pub async fn holds(tx: &mut Tx, computer: Uuid, run: Uuid, what: &What) -> Result<bool, Error> {
+    if !what.holds() {
+        return Ok(false);
+    }
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM computer_orders
+                         WHERE computer_id = $1 AND run_id = $2 AND line = $3 AND approved
+                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $4))",
+    )
+    .bind(computer)
+    .bind(run)
+    .bind(what.line())
+    .bind(HOLDS.as_secs_f64() - 60.0)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 /// An order on its way to its computer.
 #[derive(Debug, Clone)]
 pub struct Taken {
@@ -330,8 +353,8 @@ pub async fn take(
         .fetch_optional(&mut *tx)
         .await
         .map_err(db_err)?;
-    let waiting: Option<(Uuid, Json<What>, bool, bool)> = sqlx::query_as(
-        "SELECT id, what, approved, outside FROM computer_orders
+    let waiting: Option<(Uuid, Json<What>, bool, bool, Option<Uuid>)> = sqlx::query_as(
+        "SELECT id, what, approved, outside, run_id FROM computer_orders
           WHERE computer_id = $1 AND closed_at IS NULL AND taken_at IS NULL
             AND created_at > now() - make_interval(secs => $2) AND wanted_at > now() - make_interval(secs => $3)
             AND NOT EXISTS (SELECT 1 FROM computer_orders b WHERE b.computer_id = $1 AND b.closed_at IS NULL
@@ -346,7 +369,7 @@ pub async fn take(
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;
-    let (Some(last), Some((id, Json(what), approved, outside))) = (last, waiting) else {
+    let (Some(last), Some((id, Json(what), approved, outside, run))) = (last, waiting) else {
         tx.commit().await.map_err(db_err)?;
         return Ok(None);
     };
@@ -361,6 +384,8 @@ pub async fn take(
         number: number.unsigned_abs(),
         ends: now + LASTS,
         approved,
+        // One whose request is gone is a request of its own.
+        request: run.unwrap_or(id),
         outside,
         what,
     };
@@ -572,6 +597,7 @@ mod tests {
                     path: program.into(),
                     ask,
                 }],
+                screen: None,
             },
             paused: false,
             there: true,

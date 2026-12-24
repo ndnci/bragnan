@@ -5,6 +5,7 @@
 mod desk;
 mod home;
 mod notes;
+mod screen;
 mod shortcut;
 mod texts;
 mod tray;
@@ -108,6 +109,7 @@ fn main() {
             work::work_change,
             work::work_remove,
             work::work_pause,
+            work::work_screen,
             work::question,
             work::answer,
         ])

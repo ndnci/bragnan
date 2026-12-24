@@ -9,12 +9,13 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use anyhow::Result;
+use bragnan_computer::answer::{Failed, Screen};
 use bragnan_computer::choose::runs_anything;
 use bragnan_computer::follow::{self, Computer, Person, QUESTION};
 use bragnan_computer::journal;
 use bragnan_computer::link::{self, Ended};
 use bragnan_computer::order::{Order, What, kind};
-use bragnan_computer::rights::{Ask, Rights};
+use bragnan_computer::rights::{Ask, HOLDS, Rights};
 use bragnan_computer::said::{Said, on_a_line, path};
 use bragnan_paired::Program;
 use bragnan_paired::http::Client;
@@ -29,7 +30,7 @@ use tokio::sync::oneshot;
 use crate::desk::{Desk, held, host};
 use crate::home::{Trouble, computer_name};
 use crate::texts::{filled, text};
-use crate::{notes, tray, window};
+use crate::{notes, screen, tray, window};
 
 pub static COMPUTER: Program = Program {
     agent: concat!("bragnan-desktop-computer/", env!("CARGO_PKG_VERSION")),
@@ -45,6 +46,8 @@ pub const QUESTIONS: &str = "question";
 const QUIET: Duration = Duration::from_secs(600);
 /// Lines of the journal shown in the window.
 const LINES: usize = 50;
+/// The window that asked takes this long to leave the screen.
+const LEAVES: Duration = Duration::from_millis(400);
 
 /// Bragnan working for one instance.
 struct Served {
@@ -103,6 +106,8 @@ pub struct Question {
     /// The request has read something from outside.
     outside: bool,
     minutes: u64,
+    /// The minutes a yes holds for the rest of the request.
+    holds: Option<u64>,
 }
 
 impl Question {
@@ -112,6 +117,7 @@ impl Question {
             said: Said::new(&order.what),
             outside: order.outside,
             minutes: QUESTION.as_secs() / 60,
+            holds: order.what.holds().then(|| HOLDS.as_secs() / 60),
         }
     }
 }
@@ -170,6 +176,11 @@ impl Person for Here {
         }
         tray::refresh(&self.app);
         window::changed(&self.app);
+    }
+
+    async fn look(&self) -> Result<Screen, Failed> {
+        tokio::time::sleep(LEAVES).await;
+        screen::look().await
     }
 }
 
@@ -402,6 +413,10 @@ pub struct Look {
     doubt: Option<String>,
     folders: Vec<Folder>,
     programs: Vec<Allowed>,
+    screen: Option<Ask>,
+    /// What is particular to this system, as a text of the page.
+    screen_note: Option<&'static str>,
+    screen_minutes: u64,
     /// The rights cannot be read: nothing is allowed.
     broken: bool,
     lines: Vec<Line>,
@@ -446,6 +461,16 @@ fn outcome(word: &str) -> &'static str {
     }
 }
 
+fn screen_note() -> Option<&'static str> {
+    if !screen::POSSIBLE {
+        Some("screenMac")
+    } else if cfg!(target_os = "linux") && std::env::var_os("WAYLAND_DISPLAY").is_some() {
+        Some("screenWayland")
+    } else {
+        None
+    }
+}
+
 #[tauri::command]
 pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
     let desk = app.state::<Desk>();
@@ -487,6 +512,9 @@ pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
                 ask: p.ask,
             })
             .collect(),
+        screen: rights.screen,
+        screen_note: screen_note(),
+        screen_minutes: HOLDS.as_secs() / 60,
         broken,
         lines: journal
             .into_iter()
@@ -614,6 +642,18 @@ pub fn work_remove(app: AppHandle, id: String, path: String) -> Result<(), Troub
     })
 }
 
+/// Whether the screen may be seen, and who is asked.
+#[tauri::command]
+pub fn work_screen(app: AppHandle, id: String, ask: Option<Ask>) -> Result<(), Trouble> {
+    if ask.is_some() && !screen::POSSIBLE {
+        return Err("not_allowed");
+    }
+    change(&app, &id, |rights| {
+        rights.screen = ask;
+        Ok(())
+    })
+}
+
 #[tauri::command]
 pub fn work_pause(app: AppHandle, on: bool) {
     if on { stop(&app) } else { start_again(&app) }
@@ -634,6 +674,7 @@ mod tests {
             number: 1,
             ends: OffsetDateTime::now_utc(),
             approved: false,
+            request: "0195a5a0-0000-7000-8000-000000000002".parse().unwrap(),
             outside: true,
             what,
         }
@@ -672,6 +713,7 @@ mod tests {
             "move",
             "delete",
             "run",
+            "look",
         ] {
             assert!(texts["ask"][kind].is_string(), "{kind}");
             assert!(texts["work"]["did"][kind].is_string(), "{kind}");

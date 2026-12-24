@@ -115,7 +115,7 @@ function shared() {
           computers: {
             ...only(
               web.computers,
-              "title unnamed nothingAllowed allows chosenThere disconnect disconnectAsk",
+              "title unnamed nothingAllowed allows allowsScreen chosenThere disconnect disconnectAsk",
             ),
             state: only(web.computers.state, "there paused away"),
           },

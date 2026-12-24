@@ -4302,7 +4302,6 @@
   },
   "computers": {
     "title": "I miei computer",
-    "intro": "Lascia che il tuo assistente lavori sul tuo computer: apra file, li ordini, avvii programmi. Scegli tu cosa può fare sul computer stesso, e nessuno può cambiarlo da qui.",
     "none": "Nessun computer è collegato.",
     "unnamed": "Computer senza nome",
     "connect": "Collega un computer",

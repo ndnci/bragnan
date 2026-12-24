@@ -4302,7 +4302,6 @@
   },
   "computers": {
     "title": "Mine datamaskiner",
-    "intro": "La assistenten din jobbe på din egen datamaskin: åpne filer, sortere dem, starte programmer. Du velger hva den kan gjøre på selve datamaskinen, og ingen kan endre det herfra.",
     "none": "Ingen datamaskin er tilkoblet.",
     "unnamed": "Datamaskin uten navn",
     "connect": "Koble til en datamaskin",

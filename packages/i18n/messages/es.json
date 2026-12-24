@@ -4302,7 +4302,6 @@
   },
   "computers": {
     "title": "Mis computadoras",
-    "intro": "Permite que tu asistente trabaje en tu propia computadora: abra archivos, los ordene, inicie programas. Tú eliges qué puede hacer en la computadora misma, y nadie puede cambiarlo desde aquí.",
     "none": "Ninguna computadora está conectada.",
     "unnamed": "Computadora sin nombre",
     "connect": "Conectar una computadora",

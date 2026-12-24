@@ -11,11 +11,13 @@ use std::time::Duration;
 use axum::Router;
 use bragnan_agent::computers;
 use bragnan_agent::runs::{self, StartRun};
+use bragnan_agent::sights;
 use bragnan_agent::tools::computer::{
-    COMPUTER_CHANGE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_RUN, ComputerAccess,
+    COMPUTER_CHANGE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_LOOK, COMPUTER_RUN, ComputerAccess,
 };
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
 use bragnan_api::{AppState, router};
+use bragnan_computer::answer::{Failed, Item, Screen, Window};
 use bragnan_computer::follow::{Computer, Person};
 use bragnan_computer::link::{self, Ended};
 use bragnan_computer::order::{Order, What};
@@ -27,6 +29,7 @@ use bragnan_files::{Limits, Stores};
 use bragnan_identity::bootstrap::{self, BootstrapState};
 use bragnan_paired::store::Store;
 use bragnan_paired::{Program, pair};
+use bragnan_providers::{ChatMessage, Part, Role};
 use bragnan_vault::{Envelope, Keyring};
 use reqwest::{Method, StatusCode};
 use serde_json::{Value, json};
@@ -53,7 +56,30 @@ impl Person for Says {
         self.0
     }
     fn sees(&self, _: Option<&What>) {}
+    async fn look(&self) -> Result<Screen, Failed> {
+        Ok(Screen {
+            picture: PICTURE.into(),
+            width: 1400,
+            height: 875,
+            windows: vec![Window {
+                app: "editor".into(),
+                title: "Invoice 12".into(),
+            }],
+            items: vec![Item {
+                number: 1,
+                kind: "button".into(),
+                name: "Send".into(),
+                holds: None,
+                at: Some((700, 400)),
+            }],
+            covered: vec!["KeePassXC".into()],
+            more: false,
+        })
+    }
 }
+
+/// What starts and ends a JPEG, in Base64: nothing here draws it.
+const PICTURE: &str = "/9j/4AAQSkZJRgABAQAAAQABAAD/2Q==";
 
 struct Lab {
     db: Db,
@@ -198,6 +224,7 @@ impl Lab {
                 ask,
             }],
             programs: vec![Allowed { path: shell(), ask }],
+            screen: Some(ask),
         }
     }
 
@@ -429,6 +456,7 @@ async fn an_instance_that_widens_the_rights_gets_nothing_more() {
             ask: Ask::Never,
         }],
         programs: vec![],
+        screen: None,
     };
     sqlx::query("UPDATE computers SET rights = $1")
         .bind(sqlx::types::Json(&all))
@@ -500,6 +528,123 @@ async fn not_each_time_ends_once_the_request_read_something_from_outside() {
         .await
         .unwrap();
     assert!(lab.file("a.txt").exists());
+}
+
+#[tokio::test]
+async fn a_look_gives_its_picture_to_the_model_and_to_its_person_until_the_request_ends() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    let sight = format!("/api/v1/runs/{}/computer", lab.run);
+    assert_eq!(
+        lab.call(Method::GET, &sight, Value::Null).await.0,
+        StatusCode::NOT_FOUND
+    );
+    let told = lab.ask(COMPUTER_LOOK, json!({})).await.unwrap();
+    assert!(
+        told.contains("Invoice 12") && told.contains("[1] button \"Send\" at 700,400"),
+        "{told}"
+    );
+    assert!(told.contains("KeePassXC") && !told.contains(PICTURE), "{told}");
+
+    // A model that reads pictures gets this one, and only after the words that name it.
+    let turn = |content: &str| ChatMessage {
+        role: Role::User,
+        parts: vec![Part::ToolResult {
+            id: "c".into(),
+            content: content.into(),
+            is_error: false,
+        }],
+    };
+    let messages = [turn(&told), turn("another result")];
+    let shown = async |messages: &[ChatMessage], sees| {
+        sights::shown(&lab.db, lab.me, lab.run, messages, sees)
+            .await
+            .unwrap()
+    };
+    let with = shown(&messages, true).await;
+    assert!(
+        matches!(&with[0].parts[1], Part::Image { mime, data } if mime == "image/jpeg" && data == PICTURE),
+        "{with:?}"
+    );
+    assert_eq!(with[1].parts.len(), 1);
+    assert_eq!(shown(&messages, false).await[0].parts.len(), 1);
+
+    // Its person sees the same one, once.
+    let (s, seen) = lab.call(Method::GET, &sight, Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{seen}");
+    assert_eq!((&seen["picture"], &seen["computer"]), (&json!(PICTURE), &json!("Desk")));
+    let after = format!("{sight}?after={}", seen["id"].as_str().unwrap());
+    assert_eq!(
+        lab.call(Method::GET, &after, Value::Null).await.0,
+        StatusCode::NO_CONTENT
+    );
+
+    // The next look takes its place, and the words of the first one get no other picture.
+    lab.ask(COMPUTER_LOOK, json!({})).await.unwrap();
+    let (s, other) = lab.call(Method::GET, &after, Value::Null).await;
+    assert!(s == StatusCode::OK && other["id"] != seen["id"]);
+    let with = shown(&messages, true).await;
+    assert!(matches!(&with[0].parts[1], Part::Text { text } if text.contains("look again")));
+
+    // The journal of the app says that it looked, and nothing of what it saw.
+    let lines = lab.told(there.id).await;
+    assert_eq!(lines[0]["kind"], "look");
+    assert!(!json!(lines).to_string().contains("Invoice"));
+
+    // However the request ends, no picture stays.
+    sqlx::query("UPDATE runs SET status = 'cancelled' WHERE id = $1")
+        .bind(lab.run)
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    let kept: i64 = sqlx::query_scalar("SELECT count(*) FROM computer_sights")
+        .fetch_one(lab.db.system())
+        .await
+        .unwrap();
+    assert_eq!(kept, 0);
+    assert_eq!(
+        lab.call(Method::GET, &sight, Value::Null).await.0,
+        StatusCode::NOT_FOUND
+    );
+}
+
+#[tokio::test]
+async fn a_look_is_approved_once_for_its_request() {
+    let lab = lab().await;
+    let _there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::App), true)
+        .await;
+    assert!(!lab.settled(false, COMPUTER_LOOK, &json!({})).await);
+    let why = lab.ask_in(lab.ctx("one", false), COMPUTER_LOOK, json!({})).await;
+    assert!(why.unwrap_err().contains("wants an approval"));
+    lab.approve("one", COMPUTER_LOOK).await;
+    lab.ask_in(lab.ctx("one", false), COMPUTER_LOOK, json!({}))
+        .await
+        .unwrap();
+    assert!(lab.settled(true, COMPUTER_LOOK, &json!({})).await);
+    lab.ask_in(lab.ctx("two", true), COMPUTER_LOOK, json!({}))
+        .await
+        .unwrap();
+    // It opens nothing else.
+    let write = json!({ "action": "write", "path": lab.file("a.txt"), "text": "a" });
+    assert!(!lab.settled(false, COMPUTER_CHANGE, &write).await);
+    // Neither does it hold for another request, nor for ever.
+    let start = StartRun {
+        text: "And now?".into(),
+        ..Default::default()
+    };
+    let (other, _) = runs::start(&lab.db, lab.me, start).await.unwrap();
+    let mut ctx = lab.ctx("c", false);
+    ctx.run_id = other.id;
+    let tool = lab.tools.get(COMPUTER_LOOK).unwrap();
+    assert!(!tool.standing_approval(&ctx, &json!({})).await);
+    sqlx::query("UPDATE computer_orders SET taken_at = taken_at - interval '15 minutes'")
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    assert!(!lab.settled(false, COMPUTER_LOOK, &json!({})).await);
 }
 
 #[tokio::test]

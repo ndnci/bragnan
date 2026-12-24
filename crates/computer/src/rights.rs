@@ -3,6 +3,8 @@
 
 use std::path::{Path, PathBuf};
 
+use std::time::Duration;
+
 use serde::{Deserialize, Serialize};
 
 use crate::order::{Order, What};
@@ -11,6 +13,9 @@ use crate::order::{Order, What};
 pub const MOST: usize = 200;
 /// The longest path of one of them.
 pub const LONGEST: usize = 1024;
+
+/// How long an acceptance holds for the request it was given to ([`What::holds`]).
+pub const HOLDS: Duration = Duration::from_secs(15 * 60);
 
 /// When a right asks.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -49,6 +54,9 @@ pub struct Program {
 pub struct Rights {
     pub folders: Vec<Folder>,
     pub programs: Vec<Program>,
+    /// See the screen.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub screen: Option<Ask>,
 }
 
 /// What becomes of an order.
@@ -87,8 +95,10 @@ impl Rights {
                 None => return Decision::Refused,
             }
         }
-        if matches!(order.what, What::Rights {}) {
-            return Decision::Go;
+        match order.what {
+            What::Rights {} => return Decision::Go,
+            What::Look {} => asks.extend(self.screen),
+            _ => {}
         }
         if asks.is_empty() {
             return Decision::Refused;
@@ -130,6 +140,7 @@ mod tests {
                 path: "/usr/bin/git".into(),
                 ask,
             }],
+            screen: Some(ask),
         }
     }
 
@@ -159,6 +170,7 @@ mod tests {
             read("/home/ada/a"),
             write("/home/ada/a"),
             run("/usr/bin/git", "/home/ada"),
+            What::Look {},
         ] {
             assert_eq!(Rights::default().decide(&order(what)), Decision::Refused);
         }
@@ -200,6 +212,20 @@ mod tests {
         assert_eq!(r.decide(&asked), Decision::Unapproved);
         asked.approved = true;
         assert_eq!(r.decide(&asked), Decision::Go);
+    }
+
+    #[test]
+    fn the_screen_is_a_right_of_its_own() {
+        let mut r = rights(Ask::Never);
+        let mut asked = order(What::Look {});
+        asked.outside = true;
+        assert_eq!(r.decide(&asked), Decision::Go, "looking changes nothing");
+        r.screen = Some(Ask::App);
+        assert_eq!(r.decide(&asked), Decision::Unapproved);
+        r.screen = Some(Ask::Here);
+        assert_eq!(r.decide(&asked), Decision::AskHere);
+        r.screen = None;
+        assert_eq!(r.decide(&asked), Decision::Refused);
     }
 
     #[test]

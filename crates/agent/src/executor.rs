@@ -2707,7 +2707,12 @@ impl AgentLoop<'_> {
                 return Ok(Err(self.cost_unknown(run).await?));
             }
             let cand = self.current();
-            let (micros, tokens) = self.worst_case(cand, &messages, room).await?;
+            // What a computer showed last goes with it, when this model reads pictures.
+            let sees = cand.provider.capabilities().vision;
+            let sent = crate::sights::shown(self.db, self.scope, run.id, &messages, sees)
+                .await
+                .map_err(retry)?;
+            let (micros, tokens) = self.worst_case(cand, &sent, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
                 .map_err(retry)?
@@ -2741,7 +2746,7 @@ impl AgentLoop<'_> {
                 reuse_history: self.reuse_history,
                 brief: false,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
-                messages: messages.clone(),
+                messages: sent,
                 max_tokens: room,
                 temperature: None,
                 tools: tools.clone(),

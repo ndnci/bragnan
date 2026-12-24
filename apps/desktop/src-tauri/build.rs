@@ -19,6 +19,7 @@ fn main() {
         "work_change",
         "work_remove",
         "work_pause",
+        "work_screen",
         "question",
         "answer",
     ]);

@@ -2975,6 +2975,7 @@ test("my computers: connect one, see what it allows there, and disconnect it", a
       rights: {
         folders: [{ path: "/home/ada/Documents", write: true, ask: "here" }],
         programs: [{ path: "/usr/bin/git", ask: "app" }],
+        screen: "here",
       },
     },
   });
@@ -2983,13 +2984,14 @@ test("my computers: connect one, see what it allows there, and disconnect it", a
   await dialog.getByRole("button", { name: "Done", exact: true }).click();
 
   const computers = settings.getByRole("list", { name: "My computers" });
-  await expect(computers).toContainText("1 folder, 1 program", { timeout: 20_000 });
+  await expect(computers).toContainText("1 folder, 1 program · It may see the screen", { timeout: 20_000 });
   await computers.getByRole("button", { name: /Ada's server/ }).click();
   await expect(page).toHaveURL(/\/account\/computers\/[0-9a-f-]+/);
   const allowed = settings.getByRole("list", { name: "What you allow there" });
   await expect(allowed).toContainText("/home/ada/Documents");
   await expect(allowed).toContainText("Read and change · asks you on the computer each time");
   await expect(allowed).toContainText("Start this program · asks you in Bragnan each time");
+  await expect(allowed).toContainText("See the screen · asks you on the computer each time");
   await expect(settings.getByText("Nothing yet.", { exact: true })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/computer.png" });
   const results = await (await still()).analyze();

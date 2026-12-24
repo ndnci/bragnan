@@ -1622,7 +1622,8 @@
         "files_to_delete": "Filer, der skal lægges i papirkurven",
         "program_to_run": "Program, der skal køres",
         "arguments": "Argumenter",
-        "starts_in": "Starter i"
+        "starts_in": "Starter i",
+        "for_minutes": "For denne anmodning, højst i minutter"
       },
       "oneByOne": "Svar én ad gangen",
       "together": "Svar alle på én gang ({count})",
@@ -1721,6 +1722,7 @@
     },
     "live": {
       "open": "Se browseren",
+      "screen": "Se hvad den så af min skærm",
       "pictures": "{count, plural, one {Se billedet af browseren} other {Se de # billeder af browseren}}"
     },
     "stopping": "Jeg stopper…",
@@ -4302,12 +4304,13 @@
   },
   "computers": {
     "title": "Mine computere",
-    "intro": "Lad din assistent arbejde på din egen computer: åbne filer, sortere dem, starte programmer. Du vælger, hvad den må gøre på selve computeren, og ingen kan ændre det herfra.",
+    "intro": "Lad din assistent arbejde på din egen computer: åbne filer, sortere dem, starte programmer, se din skærm for at hjælpe dig. Du vælger, hvad den må gøre på computeren selv, og ingen kan ændre det herfra.",
     "none": "Ingen computer er tilsluttet.",
     "unnamed": "Computer uden navn",
     "connect": "Tilslut en computer",
     "nothingAllowed": "Intet er tilladt endnu",
     "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
+    "allowsScreen": "Den må se skærmen",
     "limit": "Den, der tager kontrol over denne Bragnan, kunne gøre på dine computere, hvad du tillader der uden at blive spurgt, og intet mere. Tillad kun det, du har brug for.",
     "all": "Alle mine computere",
     "gone": "Denne computer er ikke længere tilsluttet.",
@@ -4326,6 +4329,7 @@
     "folderRead": "Kun læsning",
     "folderWrite": "Læs og rediger",
     "program": "Start dette program",
+    "screen": "Se skærmen",
     "ask": {
       "here": "spørger dig på computeren hver gang",
       "app": "spørger dig i Bragnan hver gang",
@@ -4348,7 +4352,8 @@
       "make_folder": "Opret en mappe",
       "move": "Flyt eller omdøb",
       "delete": "Læg i papirkurven",
-      "run": "Start et program"
+      "run": "Start et program",
+      "look": "Se på skærmen"
     },
     "outcomes": {
       "working": "I gang",
@@ -7126,6 +7131,14 @@
     "send": "Send",
     "privacy": "Det, du skriver, sendes kun til siden og gemmes ikke. Adgangskoder forbliver skjult for din assistent."
   },
+  "sight": {
+    "title": "Hvad din assistent så af din skærm",
+    "seen": "{computer}, {date}",
+    "picture": "Billede af skærmen på {computer}",
+    "waiting": "Venter på billedet…",
+    "gone": "Der er ikke noget billede mere: anmodningen sluttede, eller det var for længe siden.",
+    "privacy": "Kun det sidste billede, som din assistent modtog det. Det slettes, når anmodningen slutter."
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "Hvad din assistent gemmer fra de sider, den åbner for dig.",
@@ -9175,6 +9188,7 @@
       "computer_files": "Læs filer på min computer",
       "computer_change": "Rediger filer på min computer",
       "computer_run": "Kør et program på min computer",
+      "computer_look": "Se min computers skærm",
       "github_commit": "Commit på GitHub",
       "github_pull_request": "Opret en pull request",
       "github_read": "Læs på GitHub",
@@ -9296,6 +9310,7 @@
       "computer_files": "Viser, finder og læser filer i de mapper, du har tilladt på din computer.",
       "computer_change": "Skriver, flytter og sletter filer i de mapper, du har tilladt på din computer.",
       "computer_run": "Starter et program, du har tilladt på din computer, og læser, hvad det svarer.",
+      "computer_look": "Ser på skærmen på din computer, når du har tilladt det der.",
       "github_commit": "Gemmer ændringer til filer på en separat gren, aldrig hovedgrenen.",
       "github_pull_request": "Foreslår ændringerne fra en gren til gennemsyn.",
       "github_read": "Læser en fil eller en mappe i et lager.",
@@ -9417,6 +9432,7 @@
       "computer_files": "Viser en mappe, finder filer efter deres navn, læser en tekstfil eller kopierer en fil ind i dine Filer for at åbne den der. Kun i de mapper, du har valgt på den pågældende computer; dem, der indeholder nøgler og adgangskoder, er altid uden for rækkevidde. Den spørger dig hver gang, på computeren eller i Bragnan, medmindre du har valgt andet for den pågældende mappe på computeren selv.",
       "computer_change": "Skriver en tekstfil, kopierer en af dine Filer derhen, opretter en mappe, flytter, omdøber eller sletter. Kun i de mapper, hvor du har tilladt ændringer på den pågældende computer. Det, den sletter, går til computerens papirkurv. Den spørger dig hver gang, på computeren eller i Bragnan, medmindre du har valgt andet for den pågældende mappe. Efter den har læst noget udefra, spørger den dig altid.",
       "computer_run": "Starter et af de programmer, du har tilladt på den pågældende computer, med dets argumenter, i højst {$computerRunMinutes} minutter, og læser, hvad det svarer. Der er ingen kommandolinje: intet andet kan startes. Programmet kører som dig og kan gøre alt, hvad du kan gøre med det. Den spørger dig hver gang, på computeren eller i Bragnan, medmindre du har valgt andet for det pågældende program. Efter den har læst noget udefra, spørger den dig altid.",
+      "computer_look": "Tager et billede af skærmen på din computer, som den er i det øjeblik, med navnene på vinduerne og ordene fra det forreste, for at hjælpe dig med det, du har åbent. Kun hvis du har tilladt det på den computer. Dit ja, på computeren eller i Bragnan, gælder for den anmodning, højst {$computerLookMinutes} minutter. Vinduerne fra de adgangskodeadministratorer, Bragnan kender, dækkes til, før billedet forlader computeren, og en låst skærm viser intet. Modellen, der svarer, ser billedet; Bragnan sletter det, når anmodningen slutter.",
       "github_commit": "Skriver og fjerner filer i et repository i én commit, på en separat gren og aldrig på hovedgrenen. Kun tekstfiler, op til {$githubFiles} ad gangen. Din hovedgren ændres kun, når du merger pull requesten.",
       "github_pull_request": "Åbner en pull request i et af dine repositories for at foreslå ændringerne fra en gren til gennemsyn. Den merger den ikke.",
       "github_read": "Læser en fil i et af dine repositories eller viser en mappe på den gren, tag eller commit, du nævner.",

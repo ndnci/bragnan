@@ -84,7 +84,6 @@
     "open": "Denne datamaskinen",
     "title": "Hva Bragnan kan gjøre på denne datamaskinen",
     "back": "Tilbake",
-    "intro": "Assistenten din på {host} kan åpne filer og starte programmer her, bare de du velger nedenfor. Ingen kan endre dette valget fra din Bragnan.",
     "careful": "Den som tar kontroll over den Bragnan kan gjøre her det du tillater uten å bli spurt. Tillat bare det du trenger.",
     "on": "La den jobbe på denne datamaskinen",
     "off": "Slå av",
