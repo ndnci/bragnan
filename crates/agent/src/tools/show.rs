@@ -59,7 +59,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.security", "password, two-step sign-in, passkeys"),
     ("section.sessions", "signed-in devices, pairing a phone"),
     ("section.people", "shared workspaces and invitations"),
-    ("section.support", "help from the people of Bragnan: Discord, GitHub issues"),
+    ("section.support", "help from the people of Bragnan: Discord, GitHub issues; giving to the project"),
     ("section.agent", "guide, setup assistant, browser recording"),
     ("section.models", "AI models, providers, API keys"),
     ("section.voice", "speech, reading answers aloud"),

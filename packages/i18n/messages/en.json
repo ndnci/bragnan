@@ -54,6 +54,7 @@
     "greetingNamed": "What’s on your mind, {name}?",
     "start": "I don’t know where to start",
     "startAsk": "I don’t know where to start. Get to know me, so that you can help me.",
+    "fromAnother": "I come from another assistant",
     "state": {
       "idle": "Ready",
       "listening": "Listening",
@@ -11399,6 +11400,11 @@
       "about": "Report a bug or propose an idea. Say which version you run, and what you did just before.",
       "open": "Open GitHub"
     },
-    "careful": "Both are public: never post a password, a key or a private conversation there. Found a security problem? <private>Report it in private</private>."
+    "careful": "Both are public: never post a password, a key or a private conversation there. Found a security problem? <private>Report it in private</private>.",
+    "sponsor": {
+      "title": "Sponsor Bragnan",
+      "intro": "Bragnan is free and open source. If it is useful to you, you can give once or every month on GitHub Sponsors, to NDNCI, the organization that makes it.",
+      "open": "Sponsor on GitHub"
+    }
   }
 }

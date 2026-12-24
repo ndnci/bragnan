@@ -66,7 +66,7 @@ function shared() {
             subjects: web.tools.groups,
             approval: { outsideContent, unknownAddress, named, fields },
             presence: {
-              ...only(web.presence, "greeting start startAsk"),
+              ...only(web.presence, "greeting start startAsk fromAnother"),
               state: web.presence.state,
               approvals: web.presence.speech.approvals,
             },
