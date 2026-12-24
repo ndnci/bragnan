@@ -1622,7 +1622,8 @@
         "files_to_delete": "Archivos a poner en la papelera",
         "program_to_run": "Programa a ejecutar",
         "arguments": "Argumentos",
-        "starts_in": "Inicia en"
+        "starts_in": "Inicia en",
+        "for_minutes": "Para esta solicitud, como máximo en minutos"
       },
       "oneByOne": "Responde una por una",
       "together": "Responde todas a la vez ({count})",
@@ -1721,6 +1722,7 @@
     },
     "live": {
       "open": "Ver el navegador",
+      "screen": "Ver lo que vio de mi pantalla",
       "pictures": "{count, plural, one {Ver la imagen del navegador} other {Ver las # imágenes del navegador}}"
     },
     "stopping": "Me estoy deteniendo…",
@@ -4302,11 +4304,13 @@
   },
   "computers": {
     "title": "Mis computadoras",
+    "intro": "Permite que tu asistente trabaje en tu propio ordenador: abrir archivos, ordenarlos, iniciar programas, ver tu pantalla para ayudarte. Tú eliges lo que puede hacer en el propio ordenador, y nadie puede cambiarlo desde aquí.",
     "none": "Ninguna computadora está conectada.",
     "unnamed": "Computadora sin nombre",
     "connect": "Conectar una computadora",
     "nothingAllowed": "Aún no se permite nada",
     "allows": "{folders, plural, =0 {Ninguna carpeta} one {# carpeta} other {# carpetas}}, {programs, plural, =0 {ningún programa} one {# programa} other {# programas}}",
+    "allowsScreen": "Puede ver la pantalla",
     "limit": "Quien tome el control de este Bragnan podría hacer en tus computadoras lo que permitas allí sin que se te pregunte, y nada más. Permite solo lo que necesites.",
     "all": "Todas mis computadoras",
     "gone": "Esta computadora ya no está conectada.",
@@ -4325,6 +4329,7 @@
     "folderRead": "Solo lectura",
     "folderWrite": "Leer y cambiar",
     "program": "Iniciar este programa",
+    "screen": "Ver la pantalla",
     "ask": {
       "here": "te pregunta en la computadora cada vez",
       "app": "te pregunta en Bragnan cada vez",
@@ -4347,7 +4352,8 @@
       "make_folder": "Crear una carpeta",
       "move": "Mover o renombrar",
       "delete": "Poner en la papelera",
-      "run": "Iniciar un programa"
+      "run": "Iniciar un programa",
+      "look": "Mirar la pantalla"
     },
     "outcomes": {
       "working": "En progreso",
@@ -7125,6 +7131,14 @@
     "send": "Enviar",
     "privacy": "Lo que escribes solo va a la página y no se guarda. Las contraseñas quedan ocultas para tu asistente."
   },
+  "sight": {
+    "title": "Lo que tu asistente vio de tu pantalla",
+    "seen": "{computer}, {date}",
+    "picture": "Imagen de la pantalla de {computer}",
+    "waiting": "Esperando la imagen…",
+    "gone": "Ya no hay imagen: la solicitud terminó, o pasó demasiado tiempo.",
+    "privacy": "Solo la última imagen, tal como la recibió tu asistente. Se elimina cuando la solicitud termina."
+  },
   "browserSettings": {
     "title": "Navegador",
     "intro": "Lo que tu asistente guarda de las páginas que abre por ti.",
@@ -9174,6 +9188,7 @@
       "computer_files": "Leer archivos en mi computadora",
       "computer_change": "Cambiar archivos en mi computadora",
       "computer_run": "Ejecutar un programa en mi computadora",
+      "computer_look": "Ver la pantalla de mi ordenador",
       "github_commit": "Hacer un commit en GitHub",
       "github_pull_request": "Abrir una pull request",
       "github_read": "Leer en GitHub",
@@ -9295,6 +9310,7 @@
       "computer_files": "Lista, busca y lee archivos en las carpetas que permitiste en tu computadora.",
       "computer_change": "Escribe, mueve y elimina archivos en las carpetas que permitiste en tu computadora.",
       "computer_run": "Inicia un programa que permitiste en tu computadora, y lee lo que responde.",
+      "computer_look": "Mira la pantalla de tu ordenador, cuando lo has permitido allí.",
       "github_commit": "Guarda cambios de archivos en una rama aparte, nunca en la principal.",
       "github_pull_request": "Propone los cambios de una rama para su revisión.",
       "github_read": "Lee un archivo o una carpeta de un repositorio.",
@@ -9416,6 +9432,7 @@
       "computer_files": "Enumera una carpeta, encuentra archivos por su nombre, lee un archivo de texto o copia un archivo en tus Archivos para abrirlo allí. Solo en las carpetas que elegiste en esa computadora; aquellas que contienen claves y contraseñas siempre están fuera de alcance. Te pregunta cada vez, en la computadora o en Bragnan, a menos que hayas elegido lo contrario para esa carpeta, en la computadora misma.",
       "computer_change": "Escribe un archivo de texto, copia uno de tus Archivos allí, crea una carpeta, mueve, renombra o elimina. Solo en las carpetas donde permitiste cambios, en esa computadora. Lo que elimina va a la papelera de la computadora. Te pregunta cada vez, en la computadora o en Bragnan, a menos que hayas elegido lo contrario para esa carpeta. Después de haber leído algo desde fuera, siempre te pregunta.",
       "computer_run": "Inicia uno de los programas que permitiste en esa computadora, con sus argumentos, durante {$computerRunMinutes} minutos como máximo, y lee lo que responde. No hay línea de comandos: no se puede iniciar nada más. El programa se ejecuta como tú, y puede hacer todo lo que tú puedes hacer con él. Te pregunta cada vez, en la computadora o en Bragnan, a menos que hayas elegido lo contrario para ese programa. Después de haber leído algo desde fuera, siempre te pregunta.",
+      "computer_look": "Toma una imagen de la pantalla de tu ordenador tal como está en ese momento, con los nombres de las ventanas y las palabras de la que está al frente, para ayudarte con lo que tienes abierto. Solo si lo permitiste en ese ordenador. Tu sí, en el ordenador o en Bragnan, es válido para esa solicitud, {$computerLookMinutes} minutos como máximo. Las ventanas de los gestores de contraseñas que Bragnan conoce se cubren antes de que la imagen salga del ordenador, y una pantalla bloqueada no muestra nada. El modelo que responde ve la imagen; Bragnan la elimina cuando la solicitud termina.",
       "github_commit": "Escribe y quita archivos de un repositorio en un solo commit, en una rama aparte y nunca en la principal. Solo archivos de texto, hasta {$githubFiles} a la vez. Tu rama principal solo cambia cuando fusionas la pull request.",
       "github_pull_request": "Abre una pull request en uno de tus repositorios, para proponer a revisión los cambios de una rama. No la fusiona.",
       "github_read": "Lee un archivo de uno de tus repositorios, o muestra una carpeta, en la rama, etiqueta o commit que indiques.",
