@@ -938,6 +938,17 @@
       "container": "Uden gVisor",
       "unreachable": "Svarer ikke",
       "initial": "Dette er serverens oprindelige indstillinger, indtil du ændrer en her.",
+      "limits": {
+        "title": "Grænser",
+        "intro": "Denne server har {memory} hukommelse og {processors}. Et tomt felt følger serveren og ændres med den. En ændring gælder for det, der starter derefter: intet, der er åbent, stoppes.",
+        "processors": "{count, plural, one {# processor} other {# processorer}}",
+        "auto": "Automatisk: {value}",
+        "recommended": "Anbefalet her: {value}. Fra {min} til {max}.",
+        "fixed": "Indstillet på serveren, i sandkassens miljø: det ændres der.",
+        "tooMuch": "Med alt åbent på én gang kan denne server løbe tør for hukommelse: programmer ville blive stoppet før deres afslutning.",
+        "save": "Gem grænserne",
+        "allAuto": "Tilbage til automatisk"
+      },
       "internet": {
         "label": "Internetadgang for programmer",
         "hint": "Programmer og MCP-servere kan nå de sider, sandkassen tillader. Hver brug spørger først personen, medmindre de har tilladt det.",
@@ -2667,6 +2678,7 @@
       "instance": {
         "strain": "Serveren har det svært",
         "sandbox_off": "Kodesandboksen er slukket",
+        "sandbox_limits": "Grænser for kodesandkassen",
         "update": "Opdatering af Bragnan",
         "slow_request": "Langsom forespørgsel",
         "feature_request": "Funktion forespurgt",
@@ -7824,6 +7836,42 @@
         "removing": "Assistenten stopper med at svare på Signal. Kontonøglerne bliver på disken og kommer tilbage, hvis du installerer det igen."
       }
     },
+    "memory": {
+      "title": "Hukommelse for hver tjeneste",
+      "intro": "Det meste hver tjeneste må tage af denne server. Uden en grænse kunne én af dem efterlade intet til de andre.",
+      "needsManager": "Bragnan kan ændre disse grænser med en knap, når dens manager kører. Indtil da, på serveren, i mappen hvor Bragnan blev installeret, for eksempel for 3 GB:",
+      "silent": "Manageren svarer ikke. Tjek at dens container kører med denne kommando, på serveren, i mappen hvor Bragnan blev installeret:",
+      "onPlatform": "Din platform sætter hukommelsen for hver tjeneste: ændr den der.",
+      "uses": "Bruger {used} af {most}.",
+      "usesUnlimited": "Bruger {used}, uden en grænse.",
+      "limit": "{most} højst.",
+      "unlimited": "Uden en grænse.",
+      "chosen": "Valgt her.",
+      "busy": "Et andet job kører. Vent til det er færdigt.",
+      "change": "Ændr",
+      "changeOf": "Ændr hukommelsen for: {name}",
+      "most": "Hukommelse højst",
+      "range": "Fra {min} til {max}, hvilket er al hukommelsen på denne server.",
+      "auto": "Automatisk: {value}",
+      "empty": "Når feltet er tomt, vælger Bragnan mængden.",
+      "belowUse": "Den bruger {used} nu: med mindre hukommelse, kunne den stoppe midt i sit arbejde.",
+      "restarts": "Kun denne tjeneste starter igen, når det, der er i gang, er færdigt. Hvis den ikke kører med så meget hukommelse, giver Bragnan den det tilbage, den havde.",
+      "api": {
+        "name": "Bragnan selv (API)",
+        "about": "Svarer på skærmene, telefonen og terminalen. Mere hukommelse hjælper når mange mennesker bruger Bragnan på samme tid."
+      },
+      "worker": {
+        "name": "Arbejde i baggrunden (worker)",
+        "about": "Besvarer anmodninger, læser filer og søger i erindringerne efter betydning. Mere hukommelse hjælper med store filer, flere anmodninger på én gang og den præcise søgemodel."
+      },
+      "web": {
+        "name": "Skærme (web)",
+        "about": "Sender skærmene til browsere. Den har sjældent brug for mere."
+      },
+      "part": {
+        "about": "Denne valgfrie del har en egen grænse, adskilt fra resten af Bragnan."
+      }
+    },
     "backups": {
       "title": "Sikkerhedskopier",
       "intro": "Databasen, filerne og, når sikkerhedskopier er krypterede, vault-nøglen.",
@@ -7903,6 +7951,7 @@
       "mainDomain": "Gør {domain} til hoveddomænet",
       "restart": "Genstart Bragnan",
       "reboot": "Genstart serveren",
+      "memory": "Ændr hukommelsen: {part}",
       "restore": "Gå tilbage til sikkerhedskopien fra {date}",
       "restoring": {
         "verifying": "Kontrollerer, at sikkerhedskopien er komplet",
@@ -10188,6 +10237,46 @@
         "count": "Hvor mange",
         "days": "Ikke ældre end, i dage",
         "gb": "Ikke mere end, i GB, samlet"
+      },
+      "sandbox_programs": {
+        "name": "Programmer og browser",
+        "about": "Hvad de programmer, assistenten skriver, MCP-serverne og dens browser må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "runs": "Samtidig",
+        "runsHint": "Programmer og browsere sammen. De andre venter på deres tur.",
+        "run_memory_mb": "Hukommelse for et program",
+        "run_memory_mbHint": "Et program, der har behov for mere, stoppes.",
+        "run_cpus": "Processorer for et program",
+        "run_cpusHint": "Hvor hurtigt et program kan arbejde.",
+        "run_pids": "Processer for et program",
+        "run_pidsHint": "Hvor mange ting et program kan gøre sideløbende.",
+        "run_work_mb": "Diskplads for et program",
+        "run_work_mbHint": "For de filer, det læser og skriver. Tømmes, når det afsluttes.",
+        "browser_memory_mb": "Hukommelse for en browser",
+        "browser_memory_mbHint": "Tunge sider har brug for mere."
+      },
+      "sandbox_workshops": {
+        "name": "Værksteder",
+        "about": "Hvad værkstederne, hvor hver persons assistent installerer software, må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "workshops": "Åbne på samme tid",
+        "workshopsHint": "Et værksted lukker af sig selv, når det ikke længere bruges. De andre venter på deres tur.",
+        "workshop_memory_mb": "Hukommelse for et værksted",
+        "workshop_memory_mbHint": "Bruges kun, mens det er åbent.",
+        "workshop_cpus": "Processorer for et værksted",
+        "workshop_cpusHint": "Hvor hurtigt det installerer og beregner.",
+        "workshop_disk_mb": "Diskplads pr. person",
+        "workshop_disk_mbHint": "Hvad hver persons værksted må indeholde, de gemte kopier ikke medregnet.",
+        "workshop_keep_free_mb": "Altid fri plads på disken",
+        "workshop_keep_free_mbHint": "Under dette installerer værksteder ikke mere, så Bragnan aldrig løber tør for plads."
+      },
+      "sandbox_builds": {
+        "name": "Apps i Rust",
+        "about": "Hvad bygning af en app i Rust må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "build_memory_mb": "Hukommelse for en build",
+        "build_memory_mbHint": "Med for lidt kan store apps ikke bygges.",
+        "build_cpus": "Processorer for en build",
+        "build_cpusHint": "Hvor hurtigt en app bygges.",
+        "build_work_mb": "Diskplads for en build",
+        "build_work_mbHint": "Tømmes, når buildet er færdigt."
       }
     },
     "amounts": {
@@ -10933,6 +11022,7 @@
       "manager_backup": "Backup",
       "manager_install": "Installation af en del af serveren",
       "manager_main_domain": "Ændring af hoveddomænet",
+      "manager_memory": "Ændring af en tjenestes hukommelse",
       "manager_reboot": "Genstart af serveren",
       "manager_restart": "Genstart af Bragnan",
       "manager_uninstall": "Fjernelse af en del af serveren",

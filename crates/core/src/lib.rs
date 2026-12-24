@@ -14,6 +14,7 @@ pub mod platform;
 pub mod proxies;
 pub mod redact;
 pub mod reference;
+pub mod sandbox_limits;
 pub mod telemetry;
 pub mod token;
 

@@ -938,6 +938,17 @@
       "container": "Ilman gVisoria",
       "unreachable": "Ei vastaa",
       "initial": "Nämä ovat palvelimen alkuasetukset, kunnes muutat jotain tässä.",
+      "limits": {
+        "title": "Rajat",
+        "intro": "Tällä palvelimella on {memory} muistia ja {processors}. Tyhjäksi jätetty kenttä seuraa palvelinta ja muuttuu sen mukana. Muutos koskee sitä, mikä käynnistyy seuraavaksi: mitään avoinna olevaa ei pysäytetä.",
+        "processors": "{count, plural, one {# prosessori} other {# prosessoria}}",
+        "auto": "Automaattinen: {value}",
+        "recommended": "Suositus tälle palvelimelle: {value}. Väliltä {min}–{max}.",
+        "fixed": "Asetettu palvelimella, hiekkalaatikon ympäristössä: sitä muutetaan siellä.",
+        "tooMuch": "Jos kaikki on auki kerralla, tältä palvelimelta saattaa loppua muisti: ohjelmia pysäytettäisiin kesken.",
+        "save": "Tallenna rajat",
+        "allAuto": "Takaisin automaattiseen"
+      },
       "internet": {
         "label": "Internet-yhteys ohjelmille",
         "hint": "Ohjelmat ja MCP-palvelimet voivat käyttää sivustoja, jotka hiekkalaatikko sallii. Jokainen käyttö kysyy ensin henkilöltä, ellei hän ole sallinut sitä.",
@@ -2667,6 +2678,7 @@
       "instance": {
         "strain": "Palvelin on kuormittunut",
         "sandbox_off": "Koodihiekkalaatikko on pois päältä",
+        "sandbox_limits": "Koodihiekkalaatikon rajat",
         "update": "Bragnanin päivitys",
         "slow_request": "Hidas pyyntö",
         "feature_request": "Ominaisuutta pyydetty",
@@ -7824,6 +7836,42 @@
         "removing": "Avustaja lopettaa Signalissa vastaamisen. Tilin avaimet jäävät levylle ja palaavat, jos asennat sen uudelleen."
       }
     },
+    "memory": {
+      "title": "Jokaisen palvelun muisti",
+      "intro": "Enimmäismäärä, jonka kukin palvelu voi ottaa tältä palvelimelta. Ilman rajoitusta yksi niistä voisi jättää muut ilman mitään.",
+      "needsManager": "Bragnan voi muuttaa näitä rajoja painikkeella, kun sen hallintaohjelma on käynnissä. Siihen asti, palvelimella, kansiossa johon Bragnan asennettiin, esimerkiksi 3 Gt:lle:",
+      "silent": "Hallintaohjelma ei vastaa. Tarkista, että sen kontti toimii tällä komennolla, palvelimella, kansiossa johon Bragnan asennettiin:",
+      "onPlatform": "Alustasi asettaa kunkin palvelun muistin: muuta se siellä.",
+      "uses": "Käyttää {used} / {most}.",
+      "usesUnlimited": "Käyttää {used}, ilman rajoitusta.",
+      "limit": "Enintään {most}.",
+      "unlimited": "Ilman rajoitusta.",
+      "chosen": "Valittu täällä.",
+      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
+      "change": "Muuta",
+      "changeOf": "Muuta muistia: {name}",
+      "most": "Muisti enintään",
+      "range": "{min}–{max}, eli tämän palvelimen koko muisti.",
+      "auto": "Automaattinen: {value}",
+      "empty": "Kun kenttä on tyhjä, Bragnan valitsee määrän.",
+      "belowUse": "Se käyttää nyt {used}: vähemmällä se saattaa pysähtyä kesken työn.",
+      "restarts": "Vain tämä palvelu käynnistyy uudelleen, kun käynnissä oleva on valmis. Jos se ei toimi niin suurella muistilla, Bragnan antaa sille takaisin sen, mitä sillä oli.",
+      "api": {
+        "name": "Bragnan itse (API)",
+        "about": "Vastaa näytöille, puhelimelle ja päätteelle. Enemmän muistia auttaa, kun monet ihmiset käyttävät Bragnania samanaikaisesti."
+      },
+      "worker": {
+        "name": "Taustatyö (worker)",
+        "about": "Vastaa pyyntöihin, lukee tiedostoja ja hakee muistoista merkityksen perusteella. Suurempi muisti auttaa suurten tiedostojen, useiden samanaikaisten pyyntöjen ja haun tarkan mallin kanssa."
+      },
+      "web": {
+        "name": "Näytöt (web)",
+        "about": "Lähettää näytöt selaimille. Se tarvitsee harvoin enempää."
+      },
+      "part": {
+        "about": "Tällä valinnaisella osalla on oma rajoituksensa, erillään muusta Bragnanista."
+      }
+    },
     "backups": {
       "title": "Varmuuskopiot",
       "intro": "Tietokanta, tiedostot ja, kun varmuuskopiot on salattu, holvin avain.",
@@ -7903,6 +7951,7 @@
       "mainDomain": "Tee {domain} pääverkkotunnukseksi",
       "restart": "Käynnistä Bragnan uudelleen",
       "reboot": "Käynnistä palvelin uudelleen",
+      "memory": "Muuta muistia: {part}",
       "restore": "Palaa varmuuskopioon {date}",
       "restoring": {
         "verifying": "Tarkistetaan, että varmuuskopio on ehjä",
@@ -10188,6 +10237,46 @@
         "count": "Kuinka monta",
         "days": "Enintään, päivissä",
         "gb": "Enintään, yhteensä GB"
+      },
+      "sandbox_programs": {
+        "name": "Ohjelmat ja selain",
+        "about": "Mitä avustajan kirjoittamat ohjelmat, MCP-palvelimet ja sen selain voivat ottaa tältä palvelimelta. Tyhjäksi jätetty raja seuraa palvelimen muistia ja prosessoreita.",
+        "runs": "Samanaikaisesti",
+        "runsHint": "Ohjelmat ja selaimet yhdessä. Muut odottavat vuoroaan.",
+        "run_memory_mb": "Ohjelman muisti",
+        "run_memory_mbHint": "Ohjelma, joka tarvitsee enemmän, pysäytetään.",
+        "run_cpus": "Ohjelman prosessorit",
+        "run_cpusHint": "Kuinka nopeasti yksi ohjelma voi toimia.",
+        "run_pids": "Ohjelman prosessit",
+        "run_pidsHint": "Kuinka monta asiaa yksi ohjelma voi tehdä rinnakkain.",
+        "run_work_mb": "Ohjelman levytila",
+        "run_work_mbHint": "Tiedostoille, joita se lukee ja kirjoittaa. Tyhjennetään, kun se päättyy.",
+        "browser_memory_mb": "Selaimen muisti",
+        "browser_memory_mbHint": "Raskaat sivut tarvitsevat enemmän."
+      },
+      "sandbox_workshops": {
+        "name": "Verstaat",
+        "about": "Mitä verstaat, joissa kunkin henkilön avustaja asentaa ohjelmistoja, voivat ottaa tältä palvelimelta. Tyhjäksi jätetty raja seuraa palvelimen muistia ja prosessoreita.",
+        "workshops": "Auki samanaikaisesti",
+        "workshopsHint": "Verstas sulkeutuu itsestään, kun sitä ei enää käytetä. Muut odottavat vuoroaan.",
+        "workshop_memory_mb": "Verstaan muisti",
+        "workshop_memory_mbHint": "Käytetään vain, kun se on auki.",
+        "workshop_cpus": "Verstaan prosessorit",
+        "workshop_cpusHint": "Kuinka nopeasti se asentaa ja laskee.",
+        "workshop_disk_mb": "Levytila henkilöä kohti",
+        "workshop_disk_mbHint": "Mitä kunkin henkilön verstas voi sisältää, tallennettuja kopioita ei lasketa.",
+        "workshop_keep_free_mb": "Aina vapaana levyllä",
+        "workshop_keep_free_mbHint": "Tämän alapuolella verstaat eivät asenna enempää, jotta Bragnanilta ei koskaan lopu tila."
+      },
+      "sandbox_builds": {
+        "name": "Sovellukset Rustissa",
+        "about": "Mitä Rust-sovelluksen rakentaminen voi ottaa tältä palvelimelta. Tyhjäksi jätetty raja seuraa palvelimen muistia ja prosessoreita.",
+        "build_memory_mb": "Koonnin muisti",
+        "build_memory_mbHint": "Liian vähällä suuria sovelluksia ei voida rakentaa.",
+        "build_cpus": "Koonnin prosessorit",
+        "build_cpusHint": "Kuinka nopeasti sovellus rakennetaan.",
+        "build_work_mb": "Koonnin levytila",
+        "build_work_mbHint": "Tyhjennetään, kun koonti päättyy."
       }
     },
     "amounts": {
@@ -10933,6 +11022,7 @@
       "manager_backup": "Varmuuskopiointi",
       "manager_install": "Asennetaan palvelimen osaa",
       "manager_main_domain": "Vaihdetaan pääverkkotunnusta",
+      "manager_memory": "Muutetaan palvelun muistia",
       "manager_reboot": "Käynnistetään palvelin uudelleen",
       "manager_restart": "Käynnistetään Bragnan uudelleen",
       "manager_uninstall": "Poistetaan palvelimen osaa",

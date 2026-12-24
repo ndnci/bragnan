@@ -467,6 +467,22 @@ async fn the_manager_is_asked_only_after_the_password_and_for_a_listed_version()
     let (s, v) = json_of(&app, req("POST", "/api/v1/admin/server/jobs", &ada, update)).await;
     assert_eq!(s, StatusCode::ACCEPTED, "{v}");
 
+    // The memory of a service: what it cannot start with and what the machine lacks go no further.
+    for (mb, code) in [(64, "out_of_range"), (16_384, "memory_low")] {
+        let much =
+            json!({ "action": { "kind": "memory", "service": "worker", "mb": mb }, "password": PASSWORD });
+        let (s, v) = json_of(&app, req("POST", "/api/v1/admin/server/jobs", &ada, much)).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+        assert_eq!(
+            (&v["fields"][0]["field"], &v["fields"][0]["code"]),
+            (&json!("mb"), &json!(code))
+        );
+    }
+    let more =
+        json!({ "action": { "kind": "memory", "service": "worker", "mb": 4096 }, "password": PASSWORD });
+    let (s, v) = json_of(&app, req("POST", "/api/v1/admin/server/jobs", &ada, more)).await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{v}");
+
     let asked = asked.lock().unwrap().clone();
     assert_eq!(
         asked,
@@ -474,13 +490,14 @@ async fn the_manager_is_asked_only_after_the_password_and_for_a_listed_version()
             json!({ "kind": "install", "component": "antivirus" }),
             json!({ "kind": "backup" }),
             json!({ "kind": "update", "version": "9.0.0" }),
+            json!({ "kind": "memory", "service": "worker", "mb": 4096 }),
         ]
     );
     let audited: i64 = sqlx::query_scalar("SELECT count(*) FROM audit_log WHERE action = 'admin.server.job'")
         .fetch_one(db.system())
         .await
         .unwrap();
-    assert_eq!(audited, 3);
+    assert_eq!(audited, 4);
 }
 
 /// ADR-0136: a restore replaces what everyone has. The password is asked however recent the sign-in,

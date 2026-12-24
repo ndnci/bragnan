@@ -938,6 +938,17 @@
       "container": "Without gVisor",
       "unreachable": "Not answering",
       "initial": "These are the server's initial settings until you change one here.",
+      "limits": {
+        "title": "Limits",
+        "intro": "This server has {memory} of memory and {processors}. A field left empty follows it, and changes with it. A change applies to what starts next: nothing that is open is stopped.",
+        "processors": "{count, plural, one {# processor} other {# processors}}",
+        "auto": "Automatic: {value}",
+        "recommended": "Recommended here: {value}. From {min} to {max}.",
+        "fixed": "Set on the server, in the environment of the sandbox: it is changed there.",
+        "tooMuch": "With everything open at once, this server may run short of memory: programs would be stopped before their end.",
+        "save": "Save the limits",
+        "allAuto": "Back to automatic"
+      },
       "internet": {
         "label": "Internet access for programs",
         "hint": "Programs and MCP servers may reach the sites the sandbox allows. Each use asks the person first unless they allowed it.",
@@ -2667,6 +2678,7 @@
       "instance": {
         "strain": "The server suffers",
         "sandbox_off": "The code sandbox is off",
+        "sandbox_limits": "Limits of the code sandbox",
         "update": "Update of Bragnan",
         "slow_request": "Slow request",
         "feature_request": "Feature asked for",
@@ -7824,6 +7836,42 @@
         "removing": "The assistant stops answering on Signal. The account’s keys stay on the disk and come back if you install it again."
       }
     },
+    "memory": {
+      "title": "Memory of each service",
+      "intro": "The most each service may take of this server. Without a limit, one of them could leave nothing to the others.",
+      "needsManager": "Bragnan can change these limits with a button, once its manager runs. Until then, on the server, in the folder where Bragnan was installed, for example for 3 GB:",
+      "silent": "The manager does not answer. Check that its container runs with this command, on the server, in the folder where Bragnan was installed:",
+      "onPlatform": "Your platform sets the memory of each service: change it there.",
+      "uses": "Uses {used} of {most}.",
+      "usesUnlimited": "Uses {used}, without a limit.",
+      "limit": "{most} at most.",
+      "unlimited": "Without a limit.",
+      "chosen": "Chosen here.",
+      "busy": "Another job is running. Wait until it is finished.",
+      "change": "Change",
+      "changeOf": "Change the memory of: {name}",
+      "most": "Memory at most",
+      "range": "From {min} to {max}, which is all the memory of this server.",
+      "auto": "Automatic: {value}",
+      "empty": "When the field is empty, Bragnan chooses the amount.",
+      "belowUse": "It uses {used} now: with less, it could stop in the middle of its work.",
+      "restarts": "Only this service starts again, once what is under way has finished. If it does not run with that much memory, Bragnan gives it back what it had.",
+      "api": {
+        "name": "Bragnan itself (API)",
+        "about": "Answers the screens, the phone and the terminal. More memory helps when many people use Bragnan at the same time."
+      },
+      "worker": {
+        "name": "Work in the background (worker)",
+        "about": "Answers requests, reads files, and searches the memories by meaning. More memory helps with large files, several requests at once, and the precise model of the search."
+      },
+      "web": {
+        "name": "Screens (web)",
+        "about": "Sends the screens to browsers. It rarely needs more."
+      },
+      "part": {
+        "about": "This optional part has a limit of its own, apart from the rest of Bragnan."
+      }
+    },
     "backups": {
       "title": "Backups",
       "intro": "The database, the files and, when backups are encrypted, the vault key.",
@@ -7903,6 +7951,7 @@
       "mainDomain": "Make {domain} the main domain",
       "restart": "Restart Bragnan",
       "reboot": "Restart the server",
+      "memory": "Change the memory: {part}",
       "restore": "Go back to the backup of {date}",
       "restoring": {
         "verifying": "Checking that the backup is whole",
@@ -10188,6 +10237,46 @@
         "count": "How many",
         "days": "Not older than, in days",
         "gb": "Not more than, in GB, all together"
+      },
+      "sandbox_programs": {
+        "name": "Programs and browser",
+        "about": "What the programs the assistant writes, the MCP servers and its browser may take of this server. A limit left empty follows the server's memory and processors.",
+        "runs": "At the same time",
+        "runsHint": "Programs and browsers together. The others wait their turn.",
+        "run_memory_mb": "Memory of a program",
+        "run_memory_mbHint": "A program that needs more is stopped.",
+        "run_cpus": "Processors of a program",
+        "run_cpusHint": "How fast one program may work.",
+        "run_pids": "Processes of a program",
+        "run_pidsHint": "How many things one program may do side by side.",
+        "run_work_mb": "Disk space of a program",
+        "run_work_mbHint": "For the files it reads and writes. Emptied when it ends.",
+        "browser_memory_mb": "Memory of a browser",
+        "browser_memory_mbHint": "Heavy pages need more."
+      },
+      "sandbox_workshops": {
+        "name": "Workshops",
+        "about": "What the workshops, where each person's assistant installs software, may take of this server. A limit left empty follows the server's memory and processors.",
+        "workshops": "Open at the same time",
+        "workshopsHint": "A workshop closes by itself when it is no longer used. The others wait their turn.",
+        "workshop_memory_mb": "Memory of a workshop",
+        "workshop_memory_mbHint": "Taken only while it is open.",
+        "workshop_cpus": "Processors of a workshop",
+        "workshop_cpusHint": "How fast it installs and computes.",
+        "workshop_disk_mb": "Disk space per person",
+        "workshop_disk_mbHint": "What each person's workshop may hold, its saved copies not counted.",
+        "workshop_keep_free_mb": "Always left free on the disk",
+        "workshop_keep_free_mbHint": "Under this, workshops install nothing more, so that Bragnan never runs out of space."
+      },
+      "sandbox_builds": {
+        "name": "Apps in Rust",
+        "about": "What building an app in Rust may take of this server. A limit left empty follows the server's memory and processors.",
+        "build_memory_mb": "Memory of a build",
+        "build_memory_mbHint": "With too little, large apps cannot be built.",
+        "build_cpus": "Processors of a build",
+        "build_cpusHint": "How fast an app is built.",
+        "build_work_mb": "Disk space of a build",
+        "build_work_mbHint": "Emptied when the build ends."
       }
     },
     "amounts": {
@@ -10933,6 +11022,7 @@
       "manager_backup": "Backup",
       "manager_install": "Installing a part of the server",
       "manager_main_domain": "Changing the main domain",
+      "manager_memory": "Changing the memory of a service",
       "manager_reboot": "Restarting the server",
       "manager_restart": "Restarting Bragnan",
       "manager_uninstall": "Removing a part of the server",

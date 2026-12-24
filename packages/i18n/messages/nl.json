@@ -938,6 +938,17 @@
       "container": "Zonder gVisor",
       "unreachable": "Niet bereikbaar",
       "initial": "Dit zijn de begininstellingen van de server totdat je er hier een wijzigt.",
+      "limits": {
+        "title": "Limieten",
+        "intro": "Deze server heeft {memory} aan geheugen en {processors}. Een veld dat leeg wordt gelaten, volgt de server en verandert mee. Een wijziging is van toepassing op wat hierna start: er wordt niets gestopt dat open is.",
+        "processors": "{count, plural, one {# processor} other {# processors}}",
+        "auto": "Automatisch: {value}",
+        "recommended": "Aanbevolen hier: {value}. Van {min} tot {max}.",
+        "fixed": "Ingesteld op de server, in de omgeving van de sandbox: het wordt daar gewijzigd.",
+        "tooMuch": "Als alles tegelijk open is, kan deze server te weinig geheugen hebben: programma's zouden worden gestopt voordat ze zijn afgelopen.",
+        "save": "Limieten opslaan",
+        "allAuto": "Terug naar automatisch"
+      },
       "internet": {
         "label": "Internettoegang voor programma's",
         "hint": "Programma's en MCP-servers mogen de sites bereiken die de sandbox toestaat. Bij elke gebruiksactie wordt eerst toestemming gevraagd, tenzij de gebruiker het heeft toegestaan.",
@@ -2667,6 +2678,7 @@
       "instance": {
         "strain": "De server heeft het zwaar",
         "sandbox_off": "De code sandbox is uitgeschakeld",
+        "sandbox_limits": "Limieten van de code-sandbox",
         "update": "Update van Bragnan",
         "slow_request": "Langzame aanvraag",
         "feature_request": "Gevraagde functie",
@@ -7824,6 +7836,42 @@
         "removing": "De assistent stopt met antwoorden op Signal. De sleutels van het account blijven op de schijf staan en komen terug als je het opnieuw installeert."
       }
     },
+    "memory": {
+      "title": "Geheugen van elke service",
+      "intro": "Het maximum dat elke service van deze server mag gebruiken. Zonder limiet kan een van hen niets overlaten voor de anderen.",
+      "needsManager": "Bragnan kan deze limieten met een knop wijzigen zodra de manager draait. Tot die tijd, op de server, in de map waar Bragnan is geïnstalleerd, bijvoorbeeld voor 3 GB:",
+      "silent": "De manager reageert niet. Controleer of de container draait met dit commando, op de server, in de map waar Bragnan is geïnstalleerd:",
+      "onPlatform": "Je platform stelt het geheugen van elke service in: wijzig het daar.",
+      "uses": "Gebruikt {used} van {most}.",
+      "usesUnlimited": "Gebruikt {used}, zonder limiet.",
+      "limit": "{most} maximaal.",
+      "unlimited": "Zonder limiet.",
+      "chosen": "Hier gekozen.",
+      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
+      "change": "Wijzigen",
+      "changeOf": "Wijzig het geheugen van: {name}",
+      "most": "Geheugen maximaal",
+      "range": "Van {min} tot {max}, dat is al het geheugen van deze server.",
+      "auto": "Automatisch: {value}",
+      "empty": "Wanneer het veld leeg is, kiest Bragnan de hoeveelheid.",
+      "belowUse": "Hij gebruikt nu {used}: met minder kan hij midden in zijn werk stoppen.",
+      "restarts": "Alleen deze service start opnieuw, zodra het lopende werk is afgerond. Als hij niet met zoveel geheugen draait, geeft Bragnan hem terug wat hij had.",
+      "api": {
+        "name": "Bragnan zelf (API)",
+        "about": "Beantwoordt de schermen, de telefoon en de terminal. Meer geheugen helpt wanneer veel mensen tegelijkertijd Bragnan gebruiken."
+      },
+      "worker": {
+        "name": "Werk op de achtergrond (worker)",
+        "about": "Beantwoordt verzoeken, leest bestanden en doorzoekt de herinneringen op betekenis. Meer geheugen helpt bij grote bestanden, meerdere verzoeken tegelijk en het precieze model van de zoekfunctie."
+      },
+      "web": {
+        "name": "Schermen (web)",
+        "about": "Stuurt de schermen naar browsers. Het heeft zelden meer nodig."
+      },
+      "part": {
+        "about": "Dit optionele onderdeel heeft een eigen limiet, los van de rest van Bragnan."
+      }
+    },
     "backups": {
       "title": "Back-ups",
       "intro": "De database, de bestanden en, wanneer back-ups versleuteld zijn, de kluissleutel.",
@@ -7903,6 +7951,7 @@
       "mainDomain": "Maak {domain} het hoofddomein",
       "restart": "Bragnan herstarten",
       "reboot": "Server herstarten",
+      "memory": "Wijzig het geheugen: {part}",
       "restore": "Teruggaan naar de back-up van {date}",
       "restoring": {
         "verifying": "Controleren of de back-up compleet is",
@@ -10188,6 +10237,46 @@
         "count": "Hoeveel",
         "days": "Niet ouder dan, in dagen",
         "gb": "Niet meer dan, in GB, alles bij elkaar"
+      },
+      "sandbox_programs": {
+        "name": "Programma's en browser",
+        "about": "Wat de programma's die de assistent schrijft, de MCP-servers en de browser van deze server mogen gebruiken. Een limiet die leeg wordt gelaten, volgt het geheugen en de processors van de server.",
+        "runs": "Tegelijkertijd",
+        "runsHint": "Programma's en browsers samen. De anderen wachten op hun beurt.",
+        "run_memory_mb": "Geheugen van een programma",
+        "run_memory_mbHint": "Een programma dat meer nodig heeft, wordt gestopt.",
+        "run_cpus": "Processors van een programma",
+        "run_cpusHint": "Hoe snel één programma mag werken.",
+        "run_pids": "Processen van een programma",
+        "run_pidsHint": "Hoeveel dingen één programma tegelijk mag doen.",
+        "run_work_mb": "Schijfruimte van een programma",
+        "run_work_mbHint": "Voor de bestanden die het leest en schrijft. Leeggemaakt wanneer het eindigt.",
+        "browser_memory_mb": "Geheugen van een browser",
+        "browser_memory_mbHint": "Zware pagina's hebben meer nodig."
+      },
+      "sandbox_workshops": {
+        "name": "Werkplaatsen",
+        "about": "Wat de werkplaatsen, waar de assistent van elke persoon software installeert, van deze server mogen gebruiken. Een limiet die leeg wordt gelaten, volgt het geheugen en de processors van de server.",
+        "workshops": "Tegelijkertijd open",
+        "workshopsHint": "Een werkplaats sluit vanzelf wanneer deze niet meer wordt gebruikt. De anderen wachten op hun beurt.",
+        "workshop_memory_mb": "Geheugen van een werkplaats",
+        "workshop_memory_mbHint": "Alleen gebruikt zolang hij open is.",
+        "workshop_cpus": "Processors van een werkplaats",
+        "workshop_cpusHint": "Hoe snel hij installeert en rekent.",
+        "workshop_disk_mb": "Schijfruimte per persoon",
+        "workshop_disk_mbHint": "Wat de werkplaats van elke persoon mag bevatten, de opgeslagen kopieën niet meegerekend.",
+        "workshop_keep_free_mb": "Altijd vrije ruimte op de schijf",
+        "workshop_keep_free_mbHint": "Hieronder installeren werkplaatsen niets meer, zodat Bragnan nooit zonder ruimte komt te zitten."
+      },
+      "sandbox_builds": {
+        "name": "Apps in Rust",
+        "about": "Wat het bouwen van een app in Rust van deze server mag gebruiken. Een limiet die leeg wordt gelaten, volgt het geheugen en de processors van de server.",
+        "build_memory_mb": "Geheugen van een build",
+        "build_memory_mbHint": "Met te weinig kunnen grote apps niet worden gebouwd.",
+        "build_cpus": "Processors van een build",
+        "build_cpusHint": "Hoe snel een app wordt gebouwd.",
+        "build_work_mb": "Schijfruimte van een build",
+        "build_work_mbHint": "Leeggemaakt wanneer de build eindigt."
       }
     },
     "amounts": {
@@ -10933,6 +11022,7 @@
       "manager_backup": "Back-up",
       "manager_install": "Een onderdeel van de server installeren",
       "manager_main_domain": "Het hoofddomein wijzigen",
+      "manager_memory": "Het geheugen van een service wijzigen",
       "manager_reboot": "De server herstarten",
       "manager_restart": "Bragnan herstarten",
       "manager_uninstall": "Een onderdeel van de server verwijderen",

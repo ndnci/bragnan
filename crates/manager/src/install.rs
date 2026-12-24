@@ -5,6 +5,7 @@ use std::process::Stdio;
 
 use tokio::process::Command;
 
+use crate::memory::{self, Service, ServiceMemory};
 use crate::usage::{self, Gpu, Part};
 use crate::{Component, ComponentStatus};
 
@@ -78,9 +79,22 @@ impl Install {
             .unwrap_or_else(|| "bragnan".into())
     }
 
-    fn installed(&self, c: Component) -> bool {
+    fn has_profile(&self, name: &str) -> bool {
         self.setting("COMPOSE_PROFILES")
-            .is_some_and(|p| p.split(',').any(|p| p.trim() == c.name()))
+            .is_some_and(|p| p.split(',').any(|p| p.trim() == name))
+    }
+
+    fn installed(&self, c: Component) -> bool {
+        self.has_profile(c.name())
+    }
+
+    /// The memory each service may use, on a machine with `machine_bytes`.
+    pub fn memory(&self, machine_bytes: u64) -> Vec<ServiceMemory> {
+        memory::read(
+            machine_bytes,
+            |key| self.setting(key),
+            |s| matches!(s, Service::Api | Service::Worker | Service::Web) || self.has_profile(s.name()),
+        )
     }
 
     pub async fn components(&self) -> Vec<ComponentStatus> {

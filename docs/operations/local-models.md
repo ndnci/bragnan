@@ -125,7 +125,9 @@ Each one is explained on the screen, with its recommended value.
 | Most memory they may fill | 90% |
 
 `BRAGNAN_LOCAL_MODELS_MEMORY` is the limit of the container itself. The installer writes three quarters
-of the server's memory; change it in `.env`, then run `docker compose up -d`.
+of the server's memory; change it in **Administration → Server**, **Memory of each service**, or with
+`./install.sh memory models 12288` (in MB). Without the installer, change it in `.env`, then run
+`docker compose up -d`.
 
 ## Remove a model, or the whole part
 
@@ -159,5 +161,5 @@ whether a model no longer fits the server, and whether none is installed yet.
   registries LocalAI's engines come from.
 - **The first answer is slow**: the model is being loaded in memory. It stays there while it is used; a
   longer time before it leaves, in **Memory**, avoids loading it again after a pause.
-- **The server runs out of memory**: lower `BRAGNAN_LOCAL_MODELS_MEMORY`, keep one model in memory at
+- **The server runs out of memory**: give the models less in **Administration → Server**, keep one model in memory at
   once, or choose a smaller model.

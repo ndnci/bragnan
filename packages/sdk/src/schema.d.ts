@@ -12914,10 +12914,10 @@ export interface components {
             default?: string | null;
             /** @description `text`, `secret`, `toggle`, `choice`, `number` or `list`. */
             kind: string;
-            /** Format: int64 */
+            /** Format: double */
             max?: number | null;
             /**
-             * Format: int64
+             * Format: double
              * @description The smallest and largest `number`.
              */
             min?: number | null;
@@ -16316,6 +16316,41 @@ export interface components {
              */
             workshop?: boolean;
         };
+        SandboxLimit: {
+            /** @description The field of the setting it is. */
+            key: string;
+            /** Format: double */
+            max: number;
+            /** Format: double */
+            min: number;
+            /**
+             * Format: double
+             * @description What this server is given when nobody chose.
+             */
+            recommended: number;
+            source: components["schemas"]["SandboxLimitSource"];
+            /**
+             * Format: double
+             * @description What applies now.
+             */
+            value: number;
+        };
+        /** @enum {string} */
+        SandboxLimitSource: "auto" | "app" | "environment";
+        /**
+         * @description The limits of the sandbox on this server (ADR-0133). They are changed as settings of the instance:
+         *     `sandbox_programs`, `sandbox_workshops` and `sandbox_builds`.
+         */
+        SandboxLimits: {
+            /** Format: double */
+            cpus: number;
+            limits: components["schemas"]["SandboxLimit"][];
+            /**
+             * Format: int64
+             * @description What the server has.
+             */
+            memory_mb: number;
+        };
         /**
          * @description The code sandbox for administrators: whether it is set up, what its controller can do (absent
          *     when it does not answer) and which features are on.
@@ -16328,6 +16363,7 @@ export interface components {
             controller?: components["schemas"]["SandboxCapabilities"] | null;
             /** @description The features on now. */
             features: components["schemas"]["SandboxFeatures"];
+            limits?: components["schemas"]["SandboxLimits"] | null;
             /**
              * @description The sites programs and the browser may reach, inside what the controller allows; `None`:
              *     everything the controller allows.
@@ -16461,6 +16497,15 @@ export interface components {
             kind: "main_domain";
         } | {
             /** @enum {string} */
+            kind: "memory";
+            /**
+             * Format: int32
+             * @description In MB; `null` for the limit Bragnan gives by itself.
+             */
+            mb?: number | null;
+            service: components["schemas"]["ServerService"];
+        } | {
+            /** @enum {string} */
             kind: "restart";
         } | {
             /** @enum {string} */
@@ -16542,6 +16587,28 @@ export interface components {
             /** @description `bragnan`, `sandbox` (a program or a browser of the assistant) or `other` (not Bragnan's). */
             of: components["schemas"]["ServerPartOf"];
         };
+        /**
+         * @description A service whose memory can be chosen.
+         * @enum {string}
+         */
+        ServerService: "api" | "worker" | "web" | "voice" | "models" | "antivirus" | "search" | "signal";
+        /** @description What a service may use, and what it could. */
+        ServerServiceMemory: {
+            /** @description The limit differs from what Bragnan gives by itself. */
+            chosen: boolean;
+            /** Format: int32 */
+            default_mb: number;
+            /** @description It is part of this install now; the choice of one that is not counts once it is added. */
+            installed: boolean;
+            /** Format: int32 */
+            least_mb: number;
+            /**
+             * Format: int32
+             * @description Its limit, in MB; `null` when it has none.
+             */
+            mb: number | null;
+            service: components["schemas"]["ServerService"];
+        };
         /** @description What the manager sees of the machine and the install. */
         ServerStatus: {
             /** @description The backups in the install's `backups` folder, newest first. Empty from older managers. */
@@ -16578,6 +16645,8 @@ export interface components {
             /** @description gVisor is on the machine, so the code sandbox can be installed. */
             gvisor: boolean;
             job?: components["schemas"]["ServerJob"] | null;
+            /** @description The memory each service may use. Empty from managers older than this field, which cannot change it. */
+            memory?: components["schemas"]["ServerServiceMemory"][];
             /** Format: int64 */
             memory_available_bytes: number;
             /**

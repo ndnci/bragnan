@@ -102,7 +102,7 @@ usage() {
 Usage: install.sh [command] [options]
 
 Commands: check, install (the default), update, restart, backup, restore FILE,
-component add|remove NAME, main-domain NAME, work pause|resume, status, setup-link, uninstall,
+component add|remove NAME, memory NAME MB|default, main-domain NAME, work pause|resume, status, setup-link, uninstall,
 host --sandbox, help.
 
 work pause, before you restart this server yourself: what is under way finishes and nothing else
@@ -114,6 +114,10 @@ then goes on afterwards.
 host --sandbox prepares this server for the code sandbox when Bragnan runs from a platform
 template (Coolify, Dokploy) instead of this installer: it installs gVisor and prints the values
 to set on the platform (docs/operations/platforms.md). It installs nothing else.
+
+memory NAME MB gives a service that many megabytes at most, and memory NAME default what Bragnan
+gives by itself. Only that service starts again. The services: api, worker, web, voice, models,
+antivirus, search, signal. The same is in Administration, Server.
 
 main-domain NAME makes NAME the address of Bragnan (https://NAME, and Caddy's certificate when
 Caddy is in front). The previous domain keeps working: Bragnan redirects it to the new one once
@@ -231,7 +235,7 @@ INSTALL_DEPS=0 ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 YES=0 DRY=0 RESTORE_FILE=""
-SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN="" WORK_ACTION=""
+SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION=""
 LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
@@ -264,6 +268,13 @@ while [ $# -gt 0 ]; do
       WORK_ACTION="${2:-}"
       case "$WORK_ACTION" in pause | resume) ;; *) die "work pause, or work resume" ;; esac
       shift
+      ;;
+    memory)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD=memory
+      MEMORY_OF="${2:-}" MEMORY_MB="${3:-}"
+      [ -n "$MEMORY_OF" ] && [ -n "$MEMORY_MB" ] || die "memory NAME MB, or memory NAME default"
+      shift 2
       ;;
     main-domain)
       [ -z "$CMD" ] || die "one command at a time"
@@ -1760,6 +1771,77 @@ cmd_component() {
   rm -f "$ENV_FILE.before-$STAMP"
 }
 
+memory_of() { # service -> the variable that limits it, and the least it starts with, in MB
+  case "$1" in
+    api) echo BRAGNAN_API_MEMORY 256 ;;
+    worker) echo BRAGNAN_WORKER_MEMORY 512 ;;
+    web) echo BRAGNAN_WEB_MEMORY 256 ;;
+    voice) echo BRAGNAN_VOICE_MEMORY 1024 ;;
+    models) echo BRAGNAN_LOCAL_MODELS_MEMORY 1024 ;;
+    antivirus) echo BRAGNAN_ANTIVIRUS_MEMORY 2048 ;;
+    search) echo BRAGNAN_SEARCH_MEMORY 256 ;;
+    signal) echo BRAGNAN_SIGNAL_MEMORY 384 ;;
+    *) return 1 ;;
+  esac
+}
+
+cmd_memory() {
+  need_installed
+  local name="$MEMORY_OF" of key least value="" mem_kb
+  of="$(memory_of "$name")" || die "the services are: api, worker, web, voice, models, antivirus, search, signal"
+  key="${of% *}" least="${of#* }"
+  mem_kb="$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo 2>/dev/null || echo 0)"
+  if [ "$MEMORY_MB" = default ]; then
+    [ "$name" != models ] || [ "${mem_kb:-0}" -eq 0 ] || value="$((mem_kb * 3 / 4 / 1024))m"
+  else
+    [[ "$MEMORY_MB" =~ ^[1-9][0-9]{0,6}$ ]] || die "the memory is a number of megabytes, or default"
+    [ "$MEMORY_MB" -ge "$least" ] || die "$name needs at least $least MB"
+    [ "${mem_kb:-0}" -eq 0 ] || [ "$MEMORY_MB" -le "$((mem_kb / 1024))" ] ||
+      die "this server has $((mem_kb / 1024)) MB of memory"
+    value="${MEMORY_MB}m"
+  fi
+  if [ "$(env_get "$key")" = "$value" ]; then
+    ok "nothing to change"
+    return
+  fi
+  STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+  step "Changing the memory of $name"
+  [ "$DRY" = 1 ] || cp -p "$ENV_FILE" "$ENV_FILE.before-$STAMP"
+  env_put "$key" "$value"
+  [ "$DRY" = 1 ] && return
+  case "$name" in
+    api | worker | web) ;;
+    *)
+      if ! has_profile "$name"; then
+        rm -f "$ENV_FILE.before-$STAMP"
+        ok "$name is not installed: this counts once it is"
+        return
+      fi
+      ;;
+  esac
+  # The API and the worker hold what is under way.
+  case "$name" in api | worker) quiet_down restart ;; esac
+  step "Starting Bragnan"
+  if ! restart_alone "$name"; then
+    warn "$name does not run with that much memory; going back"
+    dc logs --no-color --tail 40 "$name" >&2 2>/dev/null || true
+    cp -p "$ENV_FILE.before-$STAMP" "$ENV_FILE"
+    restart_alone "$name" || true
+    rm -f "$ENV_FILE.before-$STAMP"
+    die "$name does not run with that much memory; it has what it had before"
+  fi
+  rm -f "$ENV_FILE.before-$STAMP"
+  ok "$name runs with its new limit"
+}
+
+restart_alone() { # service: made again with its new settings, the others left alone
+  dc up -d --no-deps --quiet-pull --pull missing "$1" || return 1
+  # The antivirus reads its whole list first, and the models' engine may be large.
+  case "$1" in antivirus | models) wait_healthy 600 "$1" ;; *) wait_healthy 240 "$1" ;; esac || return 1
+  sleep 5
+  wait_healthy 30 "$1"
+}
+
 # A host name as Bragnan stores it (ADR-0075): lower-case ASCII (internationalized names in
 # punycode), at least two labels, no address, no wildcard, no final dot. Nothing else reaches .env.
 valid_host() {
@@ -2690,6 +2772,7 @@ case "$CMD" in
   backup) do_backup "" ;;
   restore) do_restore ;;
   component) cmd_component ;;
+  memory) cmd_memory ;;
   main-domain) cmd_main_domain ;;
   status) cmd_status ;;
   setup-link) need_installed; setup_link ;;

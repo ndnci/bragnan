@@ -149,6 +149,11 @@ async fn serve() -> anyhow::Result<()> {
             cfg.public_url.clone(),
             chats_stop.clone(),
         ));
+        let limits = tokio::spawn(bragnan_worker::sandbox_jobs::follow_limits(
+            db.clone(),
+            current.sandbox,
+            chats_stop.clone(),
+        ));
         workers.spawn(
             current
                 .worker
@@ -158,6 +163,7 @@ async fn serve() -> anyhow::Result<()> {
         // One loop at a time talks to the chat apps: Telegram refuses two pollers.
         chats_stop.cancel();
         let _ = chats.await;
+        let _ = limits.await;
         replaced.cancel();
         while workers.try_join_next().is_some() {}
         match next {
@@ -242,6 +248,7 @@ struct Process {
 struct Configured {
     worker: Worker,
     chats: bragnan_channels::Clients,
+    sandbox: Option<bragnan_sandbox::client::SandboxClient>,
 }
 
 impl Process {
@@ -534,7 +541,11 @@ impl Process {
         .register(bragnan_agent::voice_local::Install {
             voice: bragnan_agent::voice_local::LocalVoice::from_config(cfg),
         });
-        Ok(Configured { worker, chats })
+        Ok(Configured {
+            worker,
+            chats,
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+        })
     }
 }
 

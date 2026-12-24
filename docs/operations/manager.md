@@ -28,13 +28,15 @@ The manager knows a closed list of actions. Each one runs one fixed command of t
 | Install or remove the part that runs models | `./install.sh component add models` (or `remove`, with `--delete-models` when the box is ticked) |
 | Install or remove the code sandbox | `./install.sh component add sandbox` (gVisor must be on the server) |
 | Install or remove the email addresses | `./install.sh component add relaynest` (see [Addresses on your domain](own-addresses.md)) |
+| Change the memory of a service | `./install.sh memory worker 3072` (in MB, or `default`) |
 | Make a verified domain the main one | `./install.sh main-domain NAME` (see [Domains](domains.md)) |
 | Restart Bragnan | `./install.sh restart` |
 | Restart the server | `./install.sh work pause`, then `systemctl reboot` |
 
 It accepts nothing else. No text from a request reaches a command line, except a version that is
-in the signed release list, the name of a file that is in the `backups` folder, and a host name (lower-case
-letters, digits, hyphens and dots, checked again by the manager and by `install.sh`). The main domain is changed from **Administration →
+in the signed release list, the name of a file that is in the `backups` folder, a host name (lower-case
+letters, digits, hyphens and dots) and a number of megabytes for a service of a fixed list, all checked again
+by the manager and by `install.sh`. The main domain is changed from **Administration →
 Domains** only, never from the Server tab.
 
 ## Where to find it
@@ -43,6 +45,10 @@ In **Administration → Server**:
 
 - **Optional parts**: whether each part is installed and running, the memory it needs and what
   the server has free, and an **Install** or **Remove** button.
+- **Memory of each service**: what each one uses now and the most it may take, with a **Change** button.
+  Only that service starts again, once what is under way has finished; when it does not run with that much
+  memory, it goes back to what it had. A service never gets less than it needs to start, nor more than the
+  server has.
 - **Backups**: when the last good backup was made, its size, whether it is encrypted, a
   **Back up now** button, and a switch for a **nightly backup** at 03:00. If your host already
   backs the server up, say so there: Health stops asking for backups. **Which backups are kept** sets
