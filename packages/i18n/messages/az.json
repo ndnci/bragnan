@@ -6258,6 +6258,8 @@
     "thenWrite": "Söhbət bir neçə saniyə ərzində burada əlaqələndirilmiş kimi göstərilir. Sonra {channel} üzərində köməkçinizə yazın.",
     "expires": "Kod bir dəfə işləyir, {time} vaxtına qədər.",
     "open": "{channel} açın",
+    "qr": "{channel} açan QR kodu",
+    "scan": "Və ya bu kodu {channel} olan telefonla skan edin.",
     "notifyOnly": "Yalnız bildirişlər",
     "notifyOnlyIntro": "Bu tətbiqlər yalnız bildirişlərinizi qəbul edir: hər birinin onları hara göndərdiyini deyin. Köməkçiniz orada heç nə oxumur.",
     "notSet": "Təyin edilməyib",

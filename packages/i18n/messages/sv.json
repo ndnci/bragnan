@@ -6258,6 +6258,8 @@
     "thenWrite": "Chatten visas här som länkad inom några sekunder. Skriv sedan till din assistent i {channel}.",
     "expires": "Koden fungerar en gång, fram till {time}.",
     "open": "Öppna {channel}",
+    "qr": "QR-kod som öppnar {channel}",
+    "scan": "Eller skanna den här koden med telefonen som har {channel}.",
     "notifyOnly": "Endast aviseringar",
     "notifyOnlyIntro": "Dessa appar tar bara emot dina aviseringar: ange vart var och en skickar dem. Din assistent läser inget där.",
     "notSet": "Inte inställt",
