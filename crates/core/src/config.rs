@@ -575,6 +575,20 @@ impl SearchService {
         }
     }
 
+    /// Its name for people.
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::Searxng => "SearXNG",
+            Self::Brave => "Brave",
+            Self::Tavily => "Tavily",
+            Self::Exa => "Exa",
+            Self::Kagi => "Kagi",
+            Self::Firecrawl => "Firecrawl",
+            Self::Perplexity => "Perplexity",
+            Self::Serper => "Serper",
+        }
+    }
+
     /// Its address, from its documentation (checked 2026-12-20, the last three 2026-12-22).
     pub fn endpoint(self) -> &'static str {
         match self {

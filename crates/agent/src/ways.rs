@@ -109,11 +109,12 @@ mod tests {
 
     #[test]
     fn a_way_out_is_offered_until_one_was_tried() {
-        let (told, site) = refused(Refused::Network, None, "www.shop.example").into_parts();
-        assert!(told.contains(PLACE), "{told}");
-        assert_eq!(site, Subject::new(REFUSED_SITE, "shop.example"));
-        let (told, site) = refused(Refused::Address, Some("Home"), "shop.example").into_parts();
+        let e = refused(Refused::Network, None, "www.shop.example");
+        assert!(e.told().contains(PLACE), "{e:?}");
+        assert_eq!(e.into_subject(), Subject::new(REFUSED_SITE, "shop.example"));
+        let e = refused(Refused::Address, Some("Home"), "shop.example");
+        let told = e.told();
         assert!(told.contains("“Home”") && !told.contains(PLACE), "{told}");
-        assert_eq!(site, None);
+        assert_eq!(e.into_subject(), None);
     }
 }

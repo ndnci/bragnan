@@ -4631,6 +4631,26 @@
           "publications": "Frågar katalogen om apparna och färdigheterna som skickades till den accepterades",
           "other": "Något annat"
         }
+      },
+      "web_search": {
+        "title": "Webbsökning",
+        "ok": "Bragnan söker på webben med {service}.",
+        "off": "Ingen söktjänst är konfigurerad. Bragnan kan fortfarande läsa en sida när dess adress anges, men kan inte söka efter en.",
+        "warning": "Söktjänsten på denna server svarar inte på sin adress. Bragnan kan inte söka på webben förrän den gör det.",
+        "action": "Konfigurera webbsökning"
+      },
+      "memory_search": {
+        "title": "Minnessökning",
+        "ok": "Minnen och filer hittas baserat på deras betydelse, inte bara på deras ord.",
+        "preparing": "Modellen finns där, och det Bragnan vet förbereds för den. Tills dess använder sökning endast ord.",
+        "off": "Ingen modell är installerad för det: minnen och filer hittas endast baserat på deras ord.",
+        "action": "Konfigurera minnessökning"
+      },
+      "chat_apps": {
+        "title": "Chattappar",
+        "ok": "Personer kan prata med Bragnan från: {apps}.",
+        "off": "Ingen chattapp är konfigurerad, så ingen kan prata med Bragnan från Telegram, WhatsApp eller någon annan.",
+        "action": "Konfigurera en chattapp"
       }
     },
     "engineSays": "Vad motorn svarade",

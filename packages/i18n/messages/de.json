@@ -4631,6 +4631,26 @@
           "publications": "Den Katalog fragen, ob die gesendeten Apps und Skills akzeptiert wurden",
           "other": "Etwas anderes"
         }
+      },
+      "web_search": {
+        "title": "Websuche",
+        "ok": "Bragnan durchsucht das Web mit {service}.",
+        "off": "Es ist kein Suchdienst eingerichtet. Bragnan kann eine Seite lesen, wenn ihre Adresse bekannt ist, aber nicht danach suchen.",
+        "warning": "Der Suchdienst dieses Servers antwortet nicht unter seiner Adresse. Bragnan kann das Web nicht durchsuchen, bis er es tut.",
+        "action": "Websuche einrichten"
+      },
+      "memory_search": {
+        "title": "Gedächtnissuche",
+        "ok": "Erinnerungen und Dateien werden nach ihrer Bedeutung gefunden, nicht nur nach ihren Wörtern.",
+        "preparing": "Das Modell ist vorhanden, und das Wissen von Bragnan wird dafür vorbereitet. Bis dahin verwendet die Suche nur Wörter.",
+        "off": "Es ist kein Modell dafür installiert: Erinnerungen und Dateien werden nur nach ihren Wörtern gefunden.",
+        "action": "Speichersuche einrichten"
+      },
+      "chat_apps": {
+        "title": "Chat-Apps",
+        "ok": "Leute können mit Bragnan von {apps} aus sprechen.",
+        "off": "Es ist keine Chat-App eingerichtet, daher kann niemand mit Bragnan über Telegram, WhatsApp oder eine andere sprechen.",
+        "action": "Eine Chat-App einrichten"
       }
     },
     "engineSays": "Was die Engine antwortete",

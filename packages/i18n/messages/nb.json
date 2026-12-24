@@ -4631,6 +4631,26 @@
           "publications": "Forespørsel til katalogen om hvorvidt appene og ferdighetene som ble sendt til den ble akseptert",
           "other": "Noe annet"
         }
+      },
+      "web_search": {
+        "title": "Nettsøk",
+        "ok": "Bragnan søker på nettet med {service}.",
+        "off": "Ingen søketjeneste er satt opp. Bragnan kan fortsatt lese en side når den har adressen, men kan ikke søke etter en.",
+        "warning": "Søketjenesten til denne serveren svarer ikke på adressen sin. Bragnan kan ikke søke på nettet før den gjør det.",
+        "action": "Sett opp nettsøk"
+      },
+      "memory_search": {
+        "title": "Minne-søk",
+        "ok": "Minner og filer blir funnet basert på hva de betyr, ikke bare på ordene deres.",
+        "preparing": "Modellen er der, og det Bragnan vet blir forberedt for den. Inntil da bruker søket bare ord.",
+        "off": "Ingen modell er installert for det: minner og filer blir funnet bare ved ordene deres.",
+        "action": "Sett opp minne-søk"
+      },
+      "chat_apps": {
+        "title": "Chat-apper",
+        "ok": "Folk kan snakke med Bragnan fra: {apps}.",
+        "off": "Ingen chatteapp er satt opp, så ingen kan snakke med Bragnan fra Telegram, WhatsApp eller en annen.",
+        "action": "Sett opp en chatteapp"
       }
     },
     "engineSays": "Hva motoren svarte",
