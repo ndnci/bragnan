@@ -4458,7 +4458,7 @@
       "viewer": "İzleyici"
     },
     "invite": "Birini davet et",
-    "inviteIntro": "Bragnan bağlantıyı e-posta ile gönderir veya siz kişiye kendiniz verirsiniz. Bir kez kullanılır, {$inviteDays} gün boyunca geçerlidir. Burada zaten hesabı olan biri, bunu My Bragnan, People bölümünden kabul eder.",
+    "inviteIntro": "Bragnan bağlantıyı e-posta ile gönderir veya siz kişiye kendiniz verirsiniz. Bir kez kullanılır, {$inviteDays} gün boyunca geçerlidir. Burada zaten hesabı olan biri, bunu Bragnan'ım, Kişiler bölümünden kabul eder.",
     "email": "E-postası",
     "place": "Alan",
     "role": "Rol",
@@ -10187,7 +10187,7 @@
         "steps": [
           "ntfy sunucusunun adresini verin, https://ntfy.sh veya kendi adresiniz.",
           "Sunucu yayın yapmak için oturum açmanızı istediğinde, insanların konularına yazma izni olan bir hesabın erişim belirtecini verin. ntfy.sh'de, bir belirteç ayrıca bu sunucunun adresindeki limitleri o hesaba taşır.",
-          "Her kişi daha sonra My Bragnan, Sohbetler'de bir konu seçer."
+          "Her kişi daha sonra Bragnan'ım, Sohbetler bölümünde bir konu seçer."
         ],
         "url": "Sunucu adresi",
         "urlHint": "Örneğin https://ntfy.sh.",
@@ -10199,7 +10199,7 @@
         "about": "Yalnızca bildirimler, kendi Gotify sunucunuz aracılığıyla. Her kişi kendi Gotify hesabında bir uygulama oluşturur ve belirtecini Bragnan'ım bölümünde verir; yalnızca onlar mesajlarını görür.",
         "steps": [
           "Gotify sunucunuzun adresini verin.",
-          "Her kişi daha sonra Gotify'de Uygulamalar altında bir uygulama oluşturur ve belirtecini My Bragnan, Sohbetler'de verir."
+          "Her kişi daha sonra Gotify'de Uygulamalar altında bir uygulama oluşturur ve belirtecini Bragnan'ım, Sohbetler bölümünde verir."
         ],
         "url": "Sunucu adresi",
         "urlHint": "Örneğin https://push.example.org."
@@ -10210,7 +10210,7 @@
         "open": "Bir uygulama oluşturun",
         "steps": [
           "pushover.net'te Bragnan için bir uygulama oluşturun.",
-          "API belirtecini buraya verin. Her kişi daha sonra kullanıcı anahtarını My Bragnan, Sohbetler'de verir."
+          "API belirtecini buraya verin. Her kişi daha sonra kullanıcı anahtarını Bragnan'ım, Sohbetler bölümünde verir."
         ],
         "token": "API belirteci",
         "tokenHint": "Uygulamanın sayfasında 30 harf ve rakam."
@@ -10219,7 +10219,7 @@
         "name": "İmzalı web kancaları",
         "about": "Yalnızca bildirimler, her kişinin verdiği bir adrese: bir ev otomasyon sunucusu, bir betik, bir iş akışı aracı. Her çağrı, Standard Webhooks'un tanımladığı şekilde, Bragnan'ın bir kez gösterdiği bir sır ile imzalanır.",
         "steps": [
-          "Bunları açın. Her kişi daha sonra adresini My Bragnan, Sohbetler'de verir.",
+          "Bunları açın. Her kişi daha sonra adresini Bragnan'ım, Sohbetler bölümünde verir.",
           "Yalnızca genel HTTPS adresleri çağrılır. Özel ağlara yalnızca kişiler bu sunucunun ağındaki makinelere (örneğin bir ev otomasyon sunucusu) erişebiliyorsa izin verin."
         ],
         "enabled": "İmzalı web kancaları",

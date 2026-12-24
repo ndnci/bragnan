@@ -57,7 +57,7 @@ describe("audit log wording", () => {
       "Added a document to a knowledge base: handbook.docx",
     );
     expect(entryTitle(t, "knowledge.added", null)).toBe("Added a document to a knowledge base");
-    expect(entryTitle(translator("fr"), "admin.user.deactivated", "Bob")).toBe("A désactivé un compte : Bob");
+    expect(entryTitle(translator("fr"), "admin.user.deactivated", "Bob")).toBe("A désactivé un compte\u00a0: Bob");
   });
 
   it("shows only the details that help, in words", () => {

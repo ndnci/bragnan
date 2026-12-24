@@ -10187,7 +10187,7 @@
         "steps": [
           "Angiv adressen på ntfy-serveren, https://ntfy.sh eller din egen.",
           "Når serveren beder dig om at logge ind for at publicere, skal du angive et adgangstoken for en konto, der har tilladelse til at skrive til folks emner. På ntfy.sh flytter et token også grænserne fra denne servers adresse til den konto.",
-          "Hver person vælger derefter et emne i My Bragnan, Chats."
+          "Hver person vælger derefter et emne i Min Bragnan, Chats."
         ],
         "url": "Serveradresse",
         "urlHint": "For eksempel https://ntfy.sh.",
@@ -10199,7 +10199,7 @@
         "about": "Kun notifikationer, via din Gotify-server. Hver person opretter en applikation i deres egen Gotify-konto og angiver dens token i Min Bragnan; kun de ser dens beskeder.",
         "steps": [
           "Angiv adressen på din Gotify-server.",
-          "Hver person opretter derefter en applikation under Apps i Gotify og angiver dens token i My Bragnan, Chats."
+          "Hver person opretter derefter en applikation under Apps i Gotify og angiver dens token i Min Bragnan, Chats."
         ],
         "url": "Serveradresse",
         "urlHint": "For eksempel https://push.example.org."
@@ -10210,7 +10210,7 @@
         "open": "Opret en applikation",
         "steps": [
           "På pushover.net skal du oprette en applikation til Bragnan.",
-          "Angiv dets API-token her. Hver person angiver derefter deres brugernøgle i My Bragnan, Chats."
+          "Angiv dets API-token her. Hver person angiver derefter deres brugernøgle i Min Bragnan, Chats."
         ],
         "token": "API-token",
         "tokenHint": "30 bogstaver og cifre, på applikationens side."
@@ -10219,7 +10219,7 @@
         "name": "Signerede webhooks",
         "about": "Kun notifikationer, til en adresse som hver person angiver: en hjemmeautomatiseringsserver, et script, et workflow-værktøj. Hvert kald er signeret som beskrevet af Standard Webhooks, med en hemmelighed som Bragnan viser én gang.",
         "steps": [
-          "Slå dem til. Hver person angiver derefter deres adresse i My Bragnan, Chats.",
+          "Slå dem til. Hver person angiver derefter deres adresse i Min Bragnan, Chats.",
           "Kun offentlige HTTPS-adresser kaldes. Tillad private netværk kun, hvis folk kan nå maskinerne på denne servers netværk, såsom en hjemmeautomatiseringsserver."
         ],
         "enabled": "Signerede webhooks",
