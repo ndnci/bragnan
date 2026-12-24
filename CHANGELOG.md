@@ -11,6 +11,10 @@ its Conventional Commits.
   `bragnan computer` on a server, then choose the folders and the programs: it lists, finds, reads, writes, moves files, puts
   them in the bin, and starts a program. For each one, you choose who asks you: the computer, Bragnan, or not each time. Nothing
   is allowed at first, and nothing in Bragnan can change what you chose. **Stop everything** is by the clock.
+- **Bragnan can look at your screen when you ask for help with it**: “what does this error mean?”, “where do I click?”. Off at
+  first, chosen in the app under **This computer → Screen**, on Linux and Windows. One yes holds for one request, 15 minutes at
+  most. The windows of password managers are covered before the picture leaves your computer, you can open the very picture it
+  got, and it is deleted when the request ends.
 - **My Bragnan → My computers**, also on the phone: which ones are connected, what each one allows, what was done there, and
   **Disconnect**.
 

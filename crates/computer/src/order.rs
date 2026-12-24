@@ -34,7 +34,9 @@ pub struct Order {
     pub ends: OffsetDateTime,
     /// The person approved it in the app.
     pub approved: bool,
-    /// The request it comes from has read something from outside: a page, a message, a document.
+    /// The request it comes from: what the person accepts once may hold for the rest of it ([`What::holds`]).
+    pub request: Uuid,
+    /// That request has read something from outside: a page, a message, a document.
     pub outside: bool,
     pub what: What,
 }
@@ -82,6 +84,8 @@ pub enum What {
         /// Where it starts.
         folder: PathBuf,
     },
+    /// A picture of the screen, and the words of its front window.
+    Look {},
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -97,6 +101,12 @@ impl What {
         self.paths().iter().any(|(_, write)| *write)
     }
 
+    /// Whether an acceptance holds for the rest of its request, for a while ([`crate::rights::HOLDS`]): nobody can
+    /// answer the same question ten times for one thing.
+    pub fn holds(&self) -> bool {
+        matches!(self, Self::Look {})
+    }
+
     /// One word for what it does.
     pub fn kind(&self) -> &'static str {
         match self {
@@ -110,6 +120,7 @@ impl What {
             Self::Move { .. } => "move",
             Self::Delete { .. } => "delete",
             Self::Run { .. } => "run",
+            Self::Look {} => "look",
         }
     }
 
@@ -130,7 +141,7 @@ impl What {
     /// The paths it touches, and whether it changes them. A program can change all that is around it.
     pub fn paths(&self) -> Vec<(&Path, bool)> {
         match self {
-            Self::Rights {} => vec![],
+            Self::Rights {} | Self::Look {} => vec![],
             Self::List { path } | Self::Find { path, .. } | Self::Read { path } => vec![(path, false)],
             Self::Write { path, .. } | Self::MakeFolder { path } => vec![(path, true)],
             Self::Delete { paths } => paths.iter().map(|p| (p.as_path(), true)).collect(),
@@ -147,6 +158,7 @@ impl What {
         let show = |p: &Path| p.display().to_string();
         match self {
             Self::Rights {} => "rights".to_owned(),
+            Self::Look {} => "look at the screen".to_owned(),
             Self::List { path } => format!("list {}", show(path)),
             Self::Find { path, words } => format!("find {words:?} in {}", show(path)),
             Self::Read { path } => format!("read {}", show(path)),
@@ -193,6 +205,7 @@ pub fn kind(line: &str) -> (&'static str, &str) {
             "stop" => ("stop", ""),
             "start again" => ("start", ""),
             "rights" => ("rights", ""),
+            "look at the screen" => ("look", ""),
             _ => ("other", line),
         })
 }
@@ -276,6 +289,7 @@ pub(crate) mod tests {
             number: 1,
             ends: OffsetDateTime::now_utc() + Duration::minutes(1),
             approved: false,
+            request: Uuid::from_u128(2),
             outside: false,
             what,
         }

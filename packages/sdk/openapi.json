@@ -23260,6 +23260,59 @@
         }
       }
     },
+    "/api/v1/runs/{id}/computer": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "What the assistant saw last of the person's screen, while it works on this request. Nothing of it is kept once\nthe request ended.",
+        "operationId": "getRunSight",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "The picture the caller has: nothing is sent when it is still the last.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComputerSight"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "The caller has the last one"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/conclude": {
       "post": {
         "tags": [
@@ -38330,7 +38383,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete` or `run`."
+            "description": "What was asked: `list`, `find`, `read`, `write`, `replace`, `make_folder`, `move`, `delete`, `run` or `look`."
           },
           "outcome": {
             "type": [
@@ -38385,9 +38438,60 @@
             "items": {
               "$ref": "#/components/schemas/ComputerProgram"
             }
+          },
+          "screen": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ComputerAsk",
+                "description": "Seeing the screen; absent when it is not allowed."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false
+      },
+      "ComputerSight": {
+        "type": "object",
+        "description": "The last picture of a screen that a request looked at.",
+        "required": [
+          "id",
+          "picture",
+          "width",
+          "height",
+          "seen_at"
+        ],
+        "properties": {
+          "computer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the computer."
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "picture": {
+            "type": "string",
+            "description": "A JPEG, in Base64."
+          },
+          "seen_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
       },
       "ComputerTold": {
         "type": "object",

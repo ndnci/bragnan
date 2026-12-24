@@ -669,6 +669,13 @@ takes the instance and gives orders to the computers connected to it.
   (`crates/computer/src/order.rs`): a proxy, a copy or a replay do nothing.
 - The tools ask in every mode of autonomy, free included. A folder or a program allowed "not each time" asks again for
   every change once the request has read outside content.
+- Seeing the screen is a right of its own, off at first (ADR-0147). One acceptance holds for one request, 15 minutes at
+  most, counted on the computer (`crates/computer/src/follow.rs`). The windows of password managers are covered before
+  the picture leaves, password fields are not read, and a locked screen shows nothing
+  (`apps/desktop/src-tauri/src/screen/`). Password managers are recognized by their names and those of their files: one
+  that Bragnan does not know, or the panel that an extension opens in a browser, shows. The instance keeps the last picture
+  only, outside the logs of the database and its backups, until the request ends (`crates/agent/src/sights.rs`); only its
+  person can open it, and not with an API token.
 - What comes from a computer is outside content, with a limit of size.
 - Paths are resolved with their links, as the disk writes them, and opened inside the allowed folder; `..`, a link, or
   a link changed between the check and the opening do not leave it (`crates/computer/src/files.rs`). Deleting uses the

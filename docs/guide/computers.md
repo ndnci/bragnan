@@ -1,8 +1,8 @@
 # Bragnan working on your computer
 
 Your assistant can work on your own computer: find a file, sort a folder of pictures, bring a document into your
-Files, start a program and read what it answers. It does so only on a computer you connected, in the folders you
-chose, with the programs you chose
+Files, start a program and read what it answers, look at your screen to help you with what you have open. It does so only
+on a computer you connected, in the folders you chose, with the programs you chose
 ([ADR-0144](../architecture/adr/0144-bragnan-on-your-own-computer.md)).
 
 **What is allowed is chosen on the computer itself.** Bragnan shows it in **My Bragnan → My computers**, and nothing
@@ -21,7 +21,7 @@ There are two ways. Both can be used on the same computer.
 
 1. [Install the app and connect it](desktop.md#install-it) to your Bragnan.
 2. Open **This computer** in the menu of the icon by the clock, and turn it on.
-3. Add the folders and programs that your assistant may use.
+3. Add the folders and programs that your assistant may use, and choose whether it may see your screen.
 
 ### Without a window
 
@@ -39,7 +39,7 @@ A computer that is paired already (`bragnan pair`) needs no code: `bragnan compu
 
 ## Who asks you, and when
 
-For each folder and each program, you choose:
+For each folder, each program and the screen, you choose:
 
 | Choice | What happens |
 |---|---|
@@ -51,12 +51,16 @@ With “not each time”, a change is still asked in Bragnan once the request ha
 page, an email, a file. This is known for one request at a time: when you go on from an answer that was made with a
 page, look at what is asked. Several files that go together are asked in one question.
 
+For the screen, one yes holds for the request you gave it for, 15 minutes at most: helping you often takes several looks.
+
 ## What it can do
 
 - **Files**: list a folder, find files by their name, read a text file, bring a file into your Files, write a text
   file, copy one of your Files there, make a folder, move, rename. What it deletes goes to the bin of the computer.
 - **Programs**: start one you allowed, with its arguments, and read what it answers. There is no command line. When it
   ends, what it left running ends too.
+
+- **Screen**: see what it shows, when you ask for help with it. The next section says how.
 
 **A program is not held inside your folders.** It opens whatever you can open, as when you start it yourself. Many
 also run other commands when they are asked to: `bash` and `python`, but also `git`, `make` or `npm`. The computer
@@ -73,6 +77,33 @@ Even inside a folder you allowed, some things stay closed:
 - what Bragnan keeps for itself on this computer.
 
 It refuses to run as an administrator.
+
+## Your screen
+
+Ask “what does this error mean?” or “where do I click to export this?”: your assistant looks at your screen, if you
+allowed it under **This computer → Screen**. It is off at first.
+
+- It gets **one picture** of the screen as it is at that moment, made smaller, with the names of the windows and the words,
+  buttons and fields of the one in front. It never films.
+- The windows of **password managers are covered** before the picture leaves your computer, and what is in a password field is
+  never read. Bragnan knows them by their names (1Password, Bitwarden, KeePassXC and others): one it does not know, or a password
+  written in a note, shows. **Close first what it should not see.** The whole place of such a window is covered, even what is
+  in front of it: minimize it if it hides what you want to show.
+- A password manager is recognized by its name. The small panel that an **extension** opens in your browser is not: close it
+  before Bragnan looks.
+- When your screen is **locked**, it sees nothing.
+- While it works, **See what it saw of my screen**, on the request, shows the very picture it got. It is deleted when the
+  request ends. The words it read stay in the steps of the request, like those of a file.
+- The picture goes to the model that answers you. A model that cannot see pictures gets the words only.
+
+| Your computer | |
+|---|---|
+| Linux, X11 | Works |
+| Linux, Wayland | Your desktop also asks you. While a password manager runs, nothing can be seen: its window cannot be covered there |
+| Windows | Works |
+| macOS | Not yet: macOS forgets this permission at each update of an app that is not signed |
+
+It needs [the app](desktop.md): `bragnan computer` has no screen to show.
 
 ## Stop it
 

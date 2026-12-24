@@ -11,12 +11,13 @@ use std::time::Duration;
 use axum::Router;
 use bragnan_agent::computers;
 use bragnan_agent::runs::{self, StartRun};
+use bragnan_agent::sights;
 use bragnan_agent::tools::computer::{
-    COMPUTER_CHANGE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_RUN, ComputerAccess,
+    COMPUTER_CHANGE, COMPUTER_FILES, COMPUTER_LIST, COMPUTER_LOOK, COMPUTER_RUN, ComputerAccess,
 };
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
 use bragnan_api::{AppState, router};
-use bragnan_computer::answer::{Answer, Outcome};
+use bragnan_computer::answer::{Answer, Done, Failed, Item, Outcome, Screen, Window};
 use bragnan_computer::follow::{Computer, Person};
 use bragnan_computer::link::{self, Ended};
 use bragnan_computer::order::{Order, What};
@@ -28,6 +29,7 @@ use bragnan_files::{Limits, Stores};
 use bragnan_identity::bootstrap::{self, BootstrapState};
 use bragnan_paired::store::Store;
 use bragnan_paired::{Program, pair};
+use bragnan_providers::{ChatMessage, Part, Role};
 use bragnan_vault::{Envelope, Keyring};
 use reqwest::{Method, StatusCode};
 use serde_json::{Value, json};
@@ -54,7 +56,31 @@ impl Person for Says {
         self.0
     }
     fn sees(&self, _: Option<&What>) {}
+    async fn look(&self) -> Result<Screen, Failed> {
+        Ok(Screen {
+            picture: PICTURE.into(),
+            width: 1400,
+            height: 875,
+            windows: vec![Window {
+                app: "editor".into(),
+                title: "Invoice 12".into(),
+            }],
+            items: vec![Item {
+                number: 1,
+                kind: "button".into(),
+                name: "Send".into(),
+                holds: None,
+                at: Some((700, 400)),
+            }],
+            covered: vec!["KeePassXC".into()],
+            more: false,
+        })
+    }
 }
+
+/// What starts and ends a JPEG, in Base64: nothing here draws it.
+// cspell:ignore ABAQAAAQABAAD
+const PICTURE: &str = "/9j/4AAQSkZJRgABAQAAAQABAAD/2Q==";
 
 struct Lab {
     db: Db,
@@ -199,7 +225,24 @@ impl Lab {
                 ask,
             }],
             programs: vec![Allowed { path: shell(), ask }],
+            screen: Some(ask),
         }
+    }
+
+    /// A computer that says what it allows and does not listen: the test takes its orders in its place.
+    async fn known(&self) -> Uuid {
+        let session = self.paired("Desk").await.load().unwrap();
+        let says = json!({ "system": "linux", "version": "1.0.0", "rights": self.rights(Ask::Never), "paused": false });
+        let known = self
+            .http
+            .put(format!("{}/api/v1/computer", self.url))
+            .bearer_auth(session.token)
+            .json(&says)
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(known.status(), StatusCode::NO_CONTENT);
+        session.id.unwrap().parse().unwrap()
     }
 
     /// Pairs a computer with a code, as `bragnan computer connect` does.
@@ -430,6 +473,7 @@ async fn an_instance_that_widens_the_rights_gets_nothing_more() {
             ask: Ask::Never,
         }],
         programs: vec![],
+        screen: None,
     };
     sqlx::query("UPDATE computers SET rights = $1")
         .bind(sqlx::types::Json(&all))
@@ -501,6 +545,201 @@ async fn not_each_time_ends_once_the_request_read_something_from_outside() {
         .await
         .unwrap();
     assert!(lab.file("a.txt").exists());
+}
+
+#[tokio::test]
+async fn a_look_gives_its_picture_to_the_model_and_to_its_person_until_the_request_ends() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    let sight = format!("/api/v1/runs/{}/computer", lab.run);
+    assert_eq!(
+        lab.call(Method::GET, &sight, Value::Null).await.0,
+        StatusCode::NOT_FOUND
+    );
+    let told = lab.ask(COMPUTER_LOOK, json!({})).await.unwrap();
+    assert!(
+        told.contains("Invoice 12") && told.contains("[1] button \"Send\" at 700,400"),
+        "{told}"
+    );
+    assert!(told.contains("KeePassXC") && !told.contains(PICTURE), "{told}");
+
+    // The model gets this one, and only after the words that name it.
+    let turn = |content: &str| ChatMessage {
+        role: Role::User,
+        parts: vec![Part::ToolResult {
+            call_id: "c".into(),
+            name: COMPUTER_LOOK.into(),
+            content: content.into(),
+            is_error: false,
+        }],
+    };
+    let messages = [turn(&told), turn("another result")];
+    let shown =
+        async |messages: &[ChatMessage]| sights::shown(&lab.db, lab.me, lab.run, messages).await.unwrap();
+    let with = shown(&messages).await;
+    assert!(
+        matches!(&with[0].parts[1], Part::Image { mime, data } if mime == "image/jpeg" && data == PICTURE),
+        "{with:?}"
+    );
+    assert_eq!(with[1].parts.len(), 1);
+
+    // Its person sees the same one, once.
+    let (s, seen) = lab.call(Method::GET, &sight, Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{seen}");
+    assert_eq!(
+        (&seen["picture"], &seen["computer"]),
+        (&json!(PICTURE), &json!("Desk"))
+    );
+    let after = format!("{sight}?after={}", seen["id"].as_str().unwrap());
+    assert_eq!(
+        lab.call(Method::GET, &after, Value::Null).await.0,
+        StatusCode::NO_CONTENT
+    );
+
+    // The next look takes its place, and the words of the first one get no other picture.
+    lab.ask(COMPUTER_LOOK, json!({})).await.unwrap();
+    let (s, other) = lab.call(Method::GET, &after, Value::Null).await;
+    assert!(s == StatusCode::OK && other["id"] != seen["id"]);
+    let with = shown(&messages).await;
+    assert!(matches!(&with[0].parts[1], Part::Text { text } if text.contains("look again")));
+
+    // The journal of the app says that it looked, and nothing of what it saw.
+    let lines = lab.told(there.id).await;
+    assert_eq!(lines[0]["kind"], "look");
+    assert!(!json!(lines).to_string().contains("Invoice"));
+
+    // However the request ends, no picture stays.
+    sqlx::query("UPDATE runs SET status = 'cancelled' WHERE id = $1")
+        .bind(lab.run)
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    let kept: i64 = sqlx::query_scalar("SELECT count(*) FROM computer_sights")
+        .fetch_one(lab.db.system())
+        .await
+        .unwrap();
+    assert_eq!(kept, 0);
+    assert_eq!(
+        lab.call(Method::GET, &sight, Value::Null).await.0,
+        StatusCode::NOT_FOUND
+    );
+}
+
+/// The orders are in the logs and the backups of the database: a picture never goes through them. Nor does one
+/// that comes after its request ended stay anywhere.
+#[tokio::test]
+async fn a_picture_is_kept_apart_from_the_answer_and_only_while_its_request_works() {
+    let lab = lab().await;
+    let id = lab.known().await;
+    let look = async || {
+        let origin = computers::Origin {
+            run: lab.run,
+            approved: false,
+            outside: false,
+        };
+        let mut tx = lab.db.scoped(lab.me).await.unwrap();
+        let order = computers::give(&mut tx, lab.me, id, &What::Look {}, origin)
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        let taken = computers::take(&lab.db, &lab.envelope, lab.me, id, None)
+            .await
+            .unwrap()
+            .unwrap();
+        let answer = Answer {
+            number: taken.number,
+            outcome: Outcome::Done {
+                result: Done::Screen(Screen {
+                    picture: PICTURE.into(),
+                    width: 10,
+                    height: 10,
+                    ..Screen::default()
+                }),
+            },
+        };
+        let mut tx = lab.db.scoped(lab.me).await.unwrap();
+        assert!(computers::answer(&mut tx, lab.me, id, answer).await.unwrap());
+        tx.commit().await.unwrap();
+        let written: String = sqlx::query_scalar("SELECT answer::text FROM computer_orders WHERE id = $1")
+            .bind(order)
+            .fetch_one(lab.db.system())
+            .await
+            .unwrap();
+        assert!(
+            written.contains("screen") && !written.contains(PICTURE),
+            "{written}"
+        );
+        let mut tx = lab.db.scoped(lab.me).await.unwrap();
+        let line = sights::line(&mut tx, lab.run, order).await.unwrap();
+        computers::close(&mut tx, order, computers::STOPPED)
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        (order, line)
+    };
+    let (order, line) = look().await;
+    assert_eq!(line, Some(format!("Picture {order}")));
+    sqlx::query("UPDATE runs SET status = 'cancelled' WHERE id = $1")
+        .bind(lab.run)
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    assert_eq!(look().await.1, None);
+    let kept: i64 = sqlx::query_scalar("SELECT count(*) FROM computer_sights")
+        .fetch_one(lab.db.system())
+        .await
+        .unwrap();
+    assert_eq!(kept, 0);
+}
+
+#[tokio::test]
+async fn a_look_is_approved_once_for_its_request() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::App), true)
+        .await;
+    assert!(!lab.settled(false, COMPUTER_LOOK, &json!({})).await);
+    let why = lab.ask_in(lab.ctx("one", false), COMPUTER_LOOK, json!({})).await;
+    assert!(why.unwrap_err().contains("wants an approval"));
+    lab.approve("one", COMPUTER_LOOK).await;
+    lab.ask_in(lab.ctx("one", false), COMPUTER_LOOK, json!({}))
+        .await
+        .unwrap();
+    assert!(lab.settled(true, COMPUTER_LOOK, &json!({})).await);
+    lab.ask_in(lab.ctx("two", true), COMPUTER_LOOK, json!({}))
+        .await
+        .unwrap();
+    // It opens nothing else.
+    let write = json!({ "action": "write", "path": lab.file("a.txt"), "text": "a" });
+    assert!(!lab.settled(false, COMPUTER_CHANGE, &write).await);
+    // Paused and started again, the computer forgot it: it says so once, and the person is asked again.
+    there.computer.stop().unwrap();
+    there.computer.start_again().unwrap();
+    let why = lab.ask_in(lab.ctx("three", true), COMPUTER_LOOK, json!({})).await;
+    assert!(why.unwrap_err().contains("wants an approval"));
+    assert!(!lab.settled(true, COMPUTER_LOOK, &json!({})).await);
+    lab.approve("four", COMPUTER_LOOK).await;
+    lab.ask_in(lab.ctx("four", true), COMPUTER_LOOK, json!({}))
+        .await
+        .unwrap();
+    assert!(lab.settled(true, COMPUTER_LOOK, &json!({})).await);
+    // Neither does it hold for another request, nor for ever.
+    let start = StartRun {
+        text: "And now?".into(),
+        ..Default::default()
+    };
+    let (other, _) = runs::start(&lab.db, lab.me, start).await.unwrap();
+    let mut ctx = lab.ctx("c", false);
+    ctx.run_id = other.id;
+    let tool = lab.tools.get(COMPUTER_LOOK).unwrap();
+    assert!(!tool.standing_approval(&ctx, &json!({})).await);
+    sqlx::query("UPDATE computer_orders SET taken_at = taken_at - interval '15 minutes'")
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    assert!(!lab.settled(false, COMPUTER_LOOK, &json!({})).await);
 }
 
 #[tokio::test]
@@ -577,21 +816,7 @@ async fn a_request_that_is_stopped_ends_what_it_runs_there() {
 #[tokio::test]
 async fn an_order_stopped_when_the_next_is_given_is_let_go() {
     let lab = lab().await;
-    let store = lab.paired("Desk").await;
-    let session = store.load().unwrap();
-    let id: Uuid = session.id.unwrap().parse().unwrap();
-    // It says what it allows, and does not listen: the test takes the orders in its place.
-    let says =
-        json!({ "system": "linux", "version": "1.0.0", "rights": lab.rights(Ask::Never), "paused": false });
-    let known = lab
-        .http
-        .put(format!("{}/api/v1/computer", lab.url))
-        .bearer_auth(session.token)
-        .json(&says)
-        .send()
-        .await
-        .unwrap();
-    assert_eq!(known.status(), StatusCode::NO_CONTENT);
+    let id = lab.known().await;
     let give = async || {
         let origin = computers::Origin {
             run: lab.run,
@@ -629,7 +854,7 @@ async fn an_order_stopped_when_the_next_is_given_is_let_go() {
         outcome: Outcome::Declined,
     };
     let mut tx = lab.db.scoped(lab.me).await.unwrap();
-    assert!(computers::answer(&mut tx, id, &answer).await.unwrap());
+    assert!(computers::answer(&mut tx, lab.me, id, answer).await.unwrap());
     tx.commit().await.unwrap();
     let third = give().await;
     let taken = take(Some(second)).await.unwrap();

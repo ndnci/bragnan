@@ -40,6 +40,10 @@ impl Handler for PrivateRequests {
             if gone > 0 {
                 tracing::info!(gone, "private conversations deleted");
             }
+            // And the pictures of a screen that a request looked at, when it waits for too long (ADR-0147).
+            bragnan_agent::sights::sweep(ctx.db())
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             Ok(())
         })
     }

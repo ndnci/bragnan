@@ -402,6 +402,7 @@ mod tests {
             number: 1,
             ends: OffsetDateTime::now_utc() + LASTS,
             approved: false,
+            request: "0195a5a0-0000-7000-8000-000000000002".parse().unwrap(),
             outside: true,
             what,
         })
