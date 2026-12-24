@@ -1825,7 +1825,10 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
     .click();
   await expect(dialog.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
   // The saved settings are still there.
-  await expect(dialog.getByLabel("From", { exact: true })).toHaveValue("21:30");
+  const from = dialog.getByRole("group", { name: "From" });
+  await expect(from.getByRole("spinbutton", { name: "hour" })).toHaveValue("09");
+  await expect(from.getByRole("spinbutton", { name: "minute" })).toHaveValue("30");
+  await expect(from.locator("[data-am-pm]")).toHaveValue("PM");
 
   // The next stories run without email.
   await emailSwitch.dispatchEvent("click");

@@ -221,6 +221,7 @@ function Clock({
   clearable = false,
   inPopover = false,
   placeholder: _,
+  className,
   ...field
 }: TimeProps & {
   clearable?: boolean;
@@ -236,29 +237,34 @@ function Clock({
   const whole = useRef(true);
   const [again, setAgain] = useState(0);
   return (
-    <TimePicker
-      key={again}
-      {...field}
-      value={value}
-      clearable={clearable}
-      withDropdown
-      format={twelve ? "12h" : "24h"}
-      amPmLabels={{ am, pm }}
-      hoursInputLabel={names.hour}
-      minutesInputLabel={names.minute}
-      amPmInputLabel={`${am} / ${pm}`}
-      clearButtonProps={{ "aria-label": t("clearTime") }}
-      popoverProps={{ withinPortal: !inPopover }}
-      leftSection={<IconClock size={14} aria-hidden="true" />}
-      onChange={(v) => {
-        whole.current = v !== "" || clearable;
-        if (v !== "" || clearable) onChange(v);
-      }}
-      onBlur={() => {
-        if (whole.current) return;
-        whole.current = true;
-        setAgain((n) => n + 1);
-      }}
-    />
+    // Its hours and minutes are fields of their own: the group says which time they are.
+    <div role="group" aria-label={field["aria-label"] ?? words(field.label)} className={className}>
+      <TimePicker
+        key={again}
+        {...field}
+        value={value}
+        clearable={clearable}
+        withDropdown
+        format={twelve ? "12h" : "24h"}
+        amPmLabels={{ am, pm }}
+        hoursInputLabel={names.hour}
+        minutesInputLabel={names.minute}
+        amPmInputLabel={`${am} / ${pm}`}
+        clearButtonProps={{ "aria-label": t("clearTime") }}
+        popoverProps={{ withinPortal: !inPopover }}
+        leftSection={<IconClock size={14} aria-hidden="true" />}
+        onChange={(v) => {
+          whole.current = v !== "" || clearable;
+          if (v !== "" || clearable) onChange(v);
+        }}
+        onBlur={() => {
+          if (whole.current) return;
+          whole.current = true;
+          setAgain((n) => n + 1);
+        }}
+      />
+    </div>
   );
 }
+
+const words = (label: ReactNode) => (typeof label === "string" ? label : undefined);
