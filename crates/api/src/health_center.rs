@@ -8,6 +8,9 @@
 use std::path::Path;
 use std::time::Duration;
 
+use bragnan_agent::feature_requests::Setup;
+use bragnan_agent::memory::DEFAULT_LOCAL_MODEL;
+use bragnan_core::config::SearchService;
 use bragnan_db::{Scope, sqlx};
 use bragnan_local_models::machine::Rating;
 use serde::Serialize;
@@ -88,6 +91,9 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         backups(state).await,
         email(state).await,
         malware_scan(state).await,
+        web_search(state).await,
+        memory_search(state).await,
+        chat_apps(state),
         code_sandbox(state).await,
         voice(state).await,
         local_models(state).await,
@@ -509,6 +515,80 @@ async fn malware_scan(state: &AppState) -> Check {
         if reachable { Status::Ok } else { Status::Warning },
         json!({ "reachable": reachable }),
     )
+}
+
+/// The service that searches the web. Only the one an administrator runs is asked whether it answers: a
+/// search in the others is counted, and sometimes paid.
+async fn web_search(state: &AppState) -> Check {
+    const ID: &str = "web_search";
+    let Some(web) = &state.cfg.research_sources.web else {
+        return check(ID, Category::Optional, Status::Off, json!({}));
+    };
+    let service = web.service.title();
+    if web.service != SearchService::Searxng {
+        return check(ID, Category::Optional, Status::Ok, json!({ "service": service }));
+    }
+    let address = url::Url::parse(&web.url)
+        .ok()
+        .and_then(|u| Some((u.host_str()?.to_owned(), u.port_or_known_default()?)));
+    let reachable = match address {
+        Some((host, port)) => {
+            let connect = tokio::net::TcpStream::connect((host.trim_matches(['[', ']']), port));
+            tokio::time::timeout(Duration::from_secs(2), connect)
+                .await
+                .is_ok_and(|r| r.is_ok())
+        }
+        None => false,
+    };
+    check(
+        ID,
+        Category::Optional,
+        if reachable { Status::Ok } else { Status::Warning },
+        json!({ "service": service, "reachable": reachable }),
+    )
+}
+
+/// Memory and files found by what they mean (ADR-0062). Without it, search uses words only.
+async fn memory_search(state: &AppState) -> Check {
+    const ID: &str = "memory_search";
+    let read: Result<(String, Option<String>, Option<String>), _> = sqlx::query_as(
+        "SELECT embedding_mode, embedding_model, embedding_active FROM instance_settings LIMIT 1",
+    )
+    .fetch_one(state.db.system())
+    .await;
+    let Ok((mode, model, active)) = read else {
+        return check(ID, Category::Optional, Status::Unknown, json!({}));
+    };
+    // The stand-in of the tests plays the model that is not there.
+    let there = mode != "local"
+        || state.cfg.mode.allows_fake_providers()
+        || state
+            .embedders
+            .store()
+            .version(model.as_deref().unwrap_or(DEFAULT_LOCAL_MODEL))
+            .is_some();
+    match active {
+        _ if mode == "off" || !there => check(ID, Category::Optional, Status::Off, json!({})),
+        Some(_) => check(ID, Category::Optional, Status::Ok, json!({})),
+        // What there is to search is being prepared. What fails for good is in `given_up`.
+        None => check(ID, Category::Optional, Status::Ok, json!({ "preparing": true })),
+    }
+}
+
+/// The chat apps people can talk to their assistant from.
+fn chat_apps(state: &AppState) -> Check {
+    const ID: &str = "chat_apps";
+    let apps = Setup::new(&state.cfg, &state.chats).chat_apps;
+    if apps.is_empty() {
+        check(ID, Category::Optional, Status::Off, json!({}))
+    } else {
+        check(
+            ID,
+            Category::Optional,
+            Status::Ok,
+            json!({ "apps": apps.join(", ") }),
+        )
+    }
 }
 
 /// The code sandbox (X-003): reachable, its engine answering, whether runs get the stronger

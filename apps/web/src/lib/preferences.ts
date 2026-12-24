@@ -21,7 +21,8 @@ function usePreference<K extends keyof Preferences>(
   const value = useMe().data?.user.preferences?.[name] ?? otherwise;
   const save = useMutation({
     mutationFn: (value: Preferences[K]) =>
-      unwrap(api.PATCH("/api/v1/me", { body: { preferences: { [name]: value } } })),
+      // Kept even when the page is left at once.
+      unwrap(api.PATCH("/api/v1/me", { body: { preferences: { [name]: value } }, keepalive: true })),
     onMutate: async (value) => {
       await qc.cancelQueries({ queryKey: keys.me });
       const before = qc.getQueryData<Me>(keys.me);
