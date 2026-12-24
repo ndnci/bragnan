@@ -45430,7 +45430,8 @@
           "corrections_tasks",
           "corrections_approvals",
           "corrections_notifications",
-          "corrections_drafts"
+          "corrections_drafts",
+          "header"
         ],
         "properties": {
           "cards_hours": {
@@ -45473,6 +45474,13 @@
           "corrections_topics": {
             "type": "boolean",
             "description": "The requests they file under a topic themselves teach it."
+          },
+          "header": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu\n(`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`."
           },
           "hologram": {
             "type": "boolean",
@@ -53202,6 +53210,16 @@
               "boolean",
               "null"
             ]
+          },
+          "header": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The whole list, empty for none."
           },
           "hologram": {
             "type": [
