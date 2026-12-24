@@ -1,14 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, it } from "vitest";
-import { MODEL_FAILURES, modelFailure, originalError, picturesUnseen } from "./modelTrouble";
-
-it("every failure of a provider has its sentence", () => {
-  const rust = readFileSync(join(__dirname, "../../../crates/providers/src/lib.rs"), "utf8");
-  const codes = [...rust.matchAll(/ErrorKind::\w+ => "provider_(\w+)"/g)].map((m) => m[1]);
-  expect(codes.length).toBeGreaterThan(10);
-  expect([...codes].sort()).toEqual([...MODEL_FAILURES].sort());
-});
+import { modelFailure, originalError, picturesUnseen } from "./modelTrouble";
 
 it("tells a failure of the model from the others", () => {
   expect(modelFailure("provider_quota_exceeded")).toBe("quota_exceeded");

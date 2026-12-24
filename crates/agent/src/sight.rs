@@ -260,7 +260,7 @@ mod tests {
     #[test]
     fn the_nearest_model_that_sees_comes_first() {
         let from = "deepseek/deepseek-v4-flash";
-        let mut all = vec![
+        let mut all = [
             "openai/gpt-5.5",
             "deepseek/deepseek-v4.1-flash:batch",
             "deepseek/deepseek-v4-flash-vision-exp",
