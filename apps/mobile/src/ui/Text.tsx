@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Text as Plain,
   TextInput as PlainInput,
+  type TextInputInstance,
   type TextInputProps,
   type TextProps,
   type TextStyle,
@@ -33,8 +34,8 @@ export function Text({ style, ...rest }: TextProps) {
 }
 
 /** What a `ref` on it gives. */
-export type TextInput = PlainInput;
+export type TextInput = TextInputInstance;
 
-export function TextInput({ style, ...rest }: TextInputProps & { ref?: Ref<PlainInput> }) {
+export function TextInput({ style, ...rest }: TextInputProps & { ref?: Ref<TextInputInstance> }) {
   return <PlainInput {...rest} style={inInter(style, false)} />;
 }
