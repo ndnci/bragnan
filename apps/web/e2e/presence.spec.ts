@@ -587,6 +587,8 @@ test("answers: quantities of cards change the total and the page, and nothing mo
   // An address nobody gave the assistant is never fetched: a letter keeps the place of the picture.
   // It is asked for once in view only.
   const picture = reply.locator(".view-card-picture").first();
+  // Pointed at, as by a person: until then the answer that just ended is brought back to its last words.
+  await reply.hover();
   await picture.scrollIntoViewIfNeeded();
   await expect(picture).toHaveText("M");
   // From the corner of the answer: a click may scroll. The total stays in view then, on purpose: it is
