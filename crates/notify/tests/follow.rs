@@ -92,6 +92,41 @@ async fn what_was_opened_is_read_and_what_waits_is_not() {
     assert_eq!(open(&db, ada, "automation", Some(&id)).await, 0);
 }
 
+/// Bragnan proposes to stop a kind of message that is never opened: one seen on its own screen is not.
+#[tokio::test]
+async fn what_is_seen_on_its_screen_is_not_ignored() {
+    let db = fresh_db().await;
+    let ada = user(&db, Uuid::now_v7()).await;
+    for kind in ["automation.failed", "skill.learned"] {
+        sqlx::query(
+            "INSERT INTO notification_habits (user_id, tenant_id, kind, ignored) VALUES ($1, $2, $3, 4)",
+        )
+        .bind(ada.user_id)
+        .bind(ada.tenant_id)
+        .bind(kind)
+        .execute(db.system())
+        .await
+        .unwrap();
+    }
+    let id = Uuid::now_v7().to_string();
+    tell(
+        &db,
+        ada,
+        "automation.failed",
+        json!({ "kind": "automation", "id": id }),
+        "failed",
+    )
+    .await;
+    assert_eq!(open(&db, ada, "automation", Some(&id)).await, 1);
+    let ignored: Vec<i32> =
+        sqlx::query_scalar("SELECT ignored FROM notification_habits WHERE user_id = $1 ORDER BY kind")
+            .bind(ada.user_id)
+            .fetch_all(db.system())
+            .await
+            .unwrap();
+    assert_eq!(ignored, [0, 4]);
+}
+
 #[tokio::test]
 async fn a_decision_settles_it_for_everyone_who_was_asked() {
     let db = fresh_db().await;

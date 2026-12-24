@@ -133,19 +133,26 @@ pub async fn opened(tx: &mut Tx, subject: &str, id: Option<&str>) -> Result<u64,
         .filter(|(_, f)| *f == Follow::Opened)
         .map(|(k, _)| *k)
         .collect();
-    let r = sqlx::query(sqlx::AssertSqlSafe(format!(
-        "UPDATE notifications SET read_at = now()
-          WHERE user_id = app_user() AND kind = ANY ($1)
-            AND subject ->> 'kind' = $2
-            AND coalesce(subject ->> 'id', subject ->> 'url') IS NOT DISTINCT FROM $3 AND {WAITS}"
+    // Seen where it happened: it is not a kind of message nobody opens (ADR-0134).
+    let read: i64 = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
+        "WITH read AS (
+             UPDATE notifications SET read_at = now()
+              WHERE user_id = app_user() AND kind = ANY ($1)
+                AND subject ->> 'kind' = $2
+                AND coalesce(subject ->> 'id', subject ->> 'url') IS NOT DISTINCT FROM $3 AND {WAITS}
+             RETURNING kind),
+         seen AS (
+             UPDATE notification_habits SET ignored = 0
+              WHERE user_id = app_user() AND kind IN (SELECT kind FROM read))
+         SELECT count(*) FROM read"
     )))
     .bind(kinds)
     .bind(subject)
     .bind(id)
-    .execute(&mut **tx)
+    .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
-    Ok(r.rows_affected())
+    Ok(read.unsigned_abs())
 }
 
 /// This version is installed: nobody needs to hear that it, or an older one, exists.
