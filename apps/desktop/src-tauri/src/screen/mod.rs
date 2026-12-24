@@ -6,7 +6,6 @@ use std::time::Instant;
 
 use bragnan_computer::answer::{Failed, Item, Screen, Window};
 
-#[cfg(any(target_os = "linux", windows))]
 mod hands;
 
 #[cfg(target_os = "linux")]
@@ -14,7 +13,6 @@ mod linux;
 #[cfg(windows)]
 mod windows;
 
-#[cfg(any(target_os = "linux", windows))]
 use image::{DynamicImage, RgbImage, codecs::jpeg::JpegEncoder, imageops::FilterType};
 
 /// The longest side of the picture that is given: enough to read a window, and what models take whole.
@@ -25,9 +23,7 @@ const WINDOWS: usize = 30;
 const THINGS: usize = 250;
 const WORDS: usize = 300;
 
-/// Whether this system lets Bragnan see the screen. macOS forgets the permission of an app that is not signed at
-/// each of its updates.
-pub const POSSIBLE: bool = cfg!(any(target_os = "linux", windows));
+pub const POSSIBLE: bool = true;
 
 /// What is on the screen, and what is kept of it here for what is done next.
 pub async fn look() -> Result<(Screen, Last), Failed> {
@@ -38,44 +34,26 @@ pub async fn look() -> Result<(Screen, Last), Failed> {
         .await
         .map_err(|e| Failed::System { said: e.to_string() })??
         .given();
-    #[cfg(not(any(target_os = "linux", windows)))]
-    Err(Failed::NoScreen)
 }
 
 /// Uses the mouse or the keyboard on what was seen last.
 pub async fn act(last: Last, act: &bragnan_computer::order::Act) -> Result<(), Failed> {
-    #[cfg(any(target_os = "linux", windows))]
-    return hands::act(last, act).await;
-    #[cfg(not(any(target_os = "linux", windows)))]
-    {
-        let _ = (last, act);
-        Err(Failed::NoScreen)
-    }
+    hands::act(last, act).await
 }
 
 /// The title of the window that says that Bragnan uses the mouse and the keyboard. It is above the others, and never the
 /// one the person works in.
-#[cfg_attr(
-    not(any(target_os = "linux", windows)),
-    expect(dead_code, reason = "nothing is done there")
-)]
 pub const BAND: &str = "Bragnan ✋";
 
 /// What a look leaves here. None of it goes to the instance.
 #[derive(Debug, Clone)]
-#[cfg_attr(
-    not(any(target_os = "linux", windows)),
-    expect(dead_code, reason = "nothing is done there")
-)]
 pub struct Last {
     at: Instant,
-    #[cfg(any(target_os = "linux", windows))]
     front: Option<Shown>,
     area: Area,
     /// Pixels of the picture for one of the screen.
     scale: f64,
     size: (u32, u32),
-    #[cfg(any(target_os = "linux", windows))]
     things: Vec<Thing>,
     /// Where the pointer was. The person who moves it has their hand on the computer.
     pointer: Option<(i32, i32)>,
@@ -93,10 +71,6 @@ impl Last {
     }
 }
 
-#[cfg_attr(
-    not(any(target_os = "linux", windows)),
-    expect(dead_code, reason = "nothing is seen there")
-)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 struct Area {
     x: i32,
@@ -105,7 +79,6 @@ struct Area {
     height: u32,
 }
 
-#[cfg(any(target_os = "linux", windows))]
 impl Area {
     fn middle(self) -> (i32, i32) {
         (
@@ -123,7 +96,6 @@ impl Area {
 }
 
 /// A window as its system tells it.
-#[cfg(any(target_os = "linux", windows))]
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 struct Shown {
     /// What the system calls it; nothing where it does not say.
@@ -139,7 +111,6 @@ struct Shown {
     area: Area,
 }
 
-#[cfg(any(target_os = "linux", windows))]
 impl Shown {
     fn band(&self) -> bool {
         self.title == BAND && plain(&self.app).contains("bragnan")
@@ -162,14 +133,12 @@ impl Shown {
 }
 
 /// The window the person works in, whatever is above it; the highest one when the system does not say. Never the band.
-#[cfg(any(target_os = "linux", windows))]
 fn front(windows: &[Shown]) -> Option<&Shown> {
     let mut all = windows.iter().filter(|w| !w.band() && !w.loose);
     all.clone().find(|w| w.active).or_else(|| all.next())
 }
 
 /// Something in the front window, where it is on the screen.
-#[cfg(any(target_os = "linux", windows))]
 #[derive(Debug, Clone, Default)]
 struct Thing {
     kind: String,
@@ -184,7 +153,6 @@ struct Thing {
 }
 
 /// What was seen, before it is made ready to leave.
-#[cfg(any(target_os = "linux", windows))]
 struct Seen {
     picture: RgbImage,
     /// Where the picture is on the whole screen.
@@ -199,7 +167,6 @@ struct Seen {
     pointer: Option<(i32, i32)>,
 }
 
-#[cfg(any(target_os = "linux", windows))]
 impl Seen {
     fn given(mut self) -> Result<(Screen, Last), Failed> {
         let mut covered: Vec<String> = Vec::new();
@@ -271,13 +238,11 @@ impl Seen {
     }
 }
 
-#[cfg(any(target_os = "linux", windows))]
 fn cut(text: &str) -> String {
     text.trim().chars().take(WORDS).collect()
 }
 
 /// Nothing is left of what is there.
-#[cfg(any(target_os = "linux", windows))]
 fn cover(picture: &mut RgbImage, of: Area, area: Area) {
     let (width, height) = picture.dimensions();
     let within = |at: i32, long: u32, origin: i32, most: u32| {
@@ -292,7 +257,6 @@ fn cover(picture: &mut RgbImage, of: Area, area: Area) {
     }
 }
 
-#[cfg(any(target_os = "linux", windows))]
 fn smaller(picture: RgbImage) -> (RgbImage, f64) {
     let (width, height) = picture.dimensions();
     let longest = width.max(height).max(1);
@@ -437,7 +401,6 @@ fn plain(name: &str) -> String {
         .collect()
 }
 
-#[cfg(any(target_os = "linux", windows))]
 /// Whether two names are the same thing on the screen: one of them went to the assistant and came back, cut when it was
 /// long, with marks in the place of what cannot be seen.
 fn same_name(seen: &str, said: &str) -> bool {
@@ -450,7 +413,6 @@ fn same_name(seen: &str, said: &str) -> bool {
 
 /// Programs that run what is typed in them, or that ask in the name of the system: for a command, a program is
 /// allowed by its name (ADR-0144).
-#[cfg(any(target_os = "linux", windows))]
 // cspell:disable
 const OUT_OF_HAND: &[&str] = &[
     "terminal",
@@ -501,12 +463,10 @@ const OUT_OF_HAND: &[&str] = &[
 ];
 // cspell:enable
 /// Names too short to be looked for inside others.
-#[cfg(any(target_os = "linux", windows))]
 const OUT_OF_HAND_WHOLE: &[&str] = &[
     "foot", "kitty", "warp", "hyper", "cmd", "pwsh", "kgx", "st", "consent", "tilda", "rofi", "wofi", "dmenu",
 ];
 
-#[cfg(any(target_os = "linux", windows))]
 fn out_of_hand(app: &str) -> bool {
     let whole = plain(app);
     OUT_OF_HAND.iter().any(|n| whole.contains(n))
@@ -516,7 +476,7 @@ fn out_of_hand(app: &str) -> bool {
             .any(|word| OUT_OF_HAND_WHOLE.contains(&word))
 }
 
-#[cfg(all(test, any(target_os = "linux", windows)))]
+#[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
     use base64::Engine as _;
