@@ -19,6 +19,7 @@ its Conventional Commits.
 - **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
+
 ### Tasks
 - **A task can come back**: every day, Monday to Friday, every week, every two weeks, every month or every year. Once it is done,
   the next one is added with its subtasks, labels, links and reminders. Say it to your assistant, or choose it under **Repeats**.
