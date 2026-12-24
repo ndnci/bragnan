@@ -13,8 +13,6 @@ import {
   Keyboard,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   useWindowDimensions,
   View,
 } from "react-native";
@@ -75,6 +73,7 @@ import { Bone, Waiting } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { useToolName } from "@/ui/toolName";
 import { useVoice } from "@/voice";
+import { Text, TextInput } from "@/ui/Text";
 
 interface Turn {
   runId: string;
