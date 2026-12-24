@@ -98,6 +98,8 @@ async fn lab() -> Lab {
         "BRAGNAN_PUBLIC_URL" => Some(url.clone()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(root.join("storage").to_string_lossy().into_owned()),
+        // One test asks every operation twice.
+        "BRAGNAN_API_RATE_LIMIT" => Some("100000".into()),
         _ => None,
     })
     .unwrap();
@@ -668,10 +670,11 @@ async fn a_computer_that_is_disconnected_stops_following() {
 async fn a_computer_connected_by_the_desktop_app_ends_with_it() {
     let lab = lab().await;
     // A browser is not a program of the computer.
-    let (s, _) = lab
+    let (s, why) = lab
         .call(Method::POST, "/api/v1/computers", json!({ "name": "Desk" }))
         .await;
     assert_eq!(s, StatusCode::FORBIDDEN);
+    assert!(why.to_string().contains("the desktop app and the terminal"), "{why}");
 
     static DESKTOP: Program = Program {
         agent: "bragnan-desktop/test",

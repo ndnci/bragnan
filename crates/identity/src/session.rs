@@ -462,23 +462,47 @@ pub async fn for_window(
 }
 
 /// The session of a computer that follows orders (ADR-0144), asked for by the program of that computer that
-/// is signed in as `who`: it ends with it, and is not one more device.
+/// is signed in with `device`: it ends with it, and is not one more device.
 pub async fn for_computer(
-    tx: &mut Tx,
-    who: &AuthContext,
+    db: &Db,
+    scope: Scope,
+    device: Uuid,
     ttl: time::Duration,
     meta: &SessionMeta,
 ) -> Result<IssuedSession, Error> {
-    let issued = issue_in(tx, who.tenant_id, who.user_id, SessionKind::Computer, ttl, meta).await?;
-    sqlx::query(
-        "UPDATE sessions s SET device_session_id = COALESCE(d.device_session_id, d.id)
-           FROM sessions d WHERE s.id = $1 AND d.id = $2",
+    let mut tx = db.system().begin().await.map_err(db_err)?;
+    // Held until the end: a program signed out meanwhile leaves no computer behind.
+    let program: Option<bool> = sqlx::query_scalar(
+        "SELECT kind::text IN ('desktop', 'cli') FROM sessions
+          WHERE id = $1 AND user_id = $2 AND revoked_at IS NULL FOR UPDATE",
     )
-    .bind(issued.id)
-    .bind(who.session_id)
-    .execute(&mut **tx)
+    .bind(device)
+    .bind(scope.user_id)
+    .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;
+    if program != Some(true) {
+        return Err(Error::new(
+            bragnan_core::ErrorKind::Forbidden,
+            "Only the desktop app and the terminal connect their computer this way.",
+        ));
+    }
+    let issued = issue_in(
+        &mut tx,
+        scope.tenant_id,
+        scope.user_id,
+        SessionKind::Computer,
+        ttl,
+        meta,
+    )
+    .await?;
+    sqlx::query("UPDATE sessions SET device_session_id = $2 WHERE id = $1")
+        .bind(issued.id)
+        .bind(device)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
     Ok(issued)
 }
 

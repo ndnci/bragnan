@@ -212,8 +212,8 @@ pub struct ConnectedDto {
 }
 
 /// Connects the computer that this program runs on, for a program that is signed in already (the desktop app,
-/// the terminal): it is disconnected with that program. Nothing is allowed there until its person chooses it on that computer. Another program
-/// uses a pairing code of the kind `computer`.
+/// the terminal): it is disconnected with that program. Nothing is allowed there until its person chooses it on
+/// that computer. Another program uses a pairing code of the kind `computer`.
 #[utoipa::path(post, operation_id = "connectComputer", path = "/api/v1/computers", tag = "computers", request_body = ConnectRequest,
     responses((status = 201, body = ConnectedDto), (status = 403, body = Problem), (status = 422, body = Problem)))]
 pub async fn connect(
@@ -230,8 +230,8 @@ pub async fn connect(
         device_name: Some(name.to_owned()),
         ..meta
     };
+    let s = session::for_computer(&state.db, ctx.scope(), ctx.session_id, state.cfg.device_ttl, &meta).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let s = session::for_computer(&mut tx, &ctx, state.cfg.device_ttl, &meta).await?;
     audit(
         &mut tx,
         AuditEntry {
@@ -410,6 +410,10 @@ enum Then {
 }
 
 impl Connection {
+    fn ends_to_open_again(&mut self) {
+        self.renewed = true;
+    }
+
     async fn look(&self, state: &AppState, current: &mut Option<(Uuid, u64)>) -> Result<Then, Error> {
         let mut tx = self.db.scoped(self.scope).await?;
         if !computers::beat(&mut tx, self.computer, self.id).await? {
@@ -465,7 +469,7 @@ pub async fn orders(
         let mut current = None;
         'all: loop {
             if Instant::now() >= end {
-                connection.renewed = true;
+                connection.ends_to_open_again();
                 break;
             }
             match connection.look(&state, &mut current).await {
