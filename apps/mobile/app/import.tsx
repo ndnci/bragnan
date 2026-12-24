@@ -11,7 +11,7 @@ import { useFailure } from "@/ui/failure";
 import { After } from "@/ui/importing/After";
 import { Before, type Asked } from "@/ui/importing/Before";
 import { UndoButton, Undone } from "@/ui/importing/Undo";
-import { Button, Label, Note, Row, Screen, Title } from "@/ui/kit";
+import { Button, Label, Note, Notice, Row, Screen, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 
 type Item = Schemas["AgentImport"];
@@ -140,7 +140,7 @@ export default function Import() {
         label={tm("server")}
         onPress={() => void Linking.openURL(`${instance?.url}/account/import/ssh`).catch(() => undefined)}
       />
-      {said && <Note tone="danger">{said}</Note>}
+      {said && <Notice tone="danger">{said}</Notice>}
       {all.isLoading && <SkeletonRows />}
 
       {now && now.status !== "cancelled" && (

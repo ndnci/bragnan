@@ -9,7 +9,7 @@ import { ApiError, unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
-import { Button, Card, Field, Label, Note, Screen, Title } from "@/ui/kit";
+import { Button, Card, Field, Label, Note, Notice, Screen, Title } from "@/ui/kit";
 import { Sheet } from "@/ui/Sheet";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
@@ -92,8 +92,8 @@ export default function Backups() {
         disabled={!data.data || full || going}
         onPress={() => make.mutate()}
       />
-      {(full || going) && <Note tone="warn">{going ? t("why.going_back") : t("full")}</Note>}
-      {failed && <Note tone="danger">{why(failed)}</Note>}
+      {(full || going) && <Notice>{going ? t("why.going_back") : t("full")}</Notice>}
+      {failed && <Notice tone="danger">{why(failed)}</Notice>}
       {data.isLoading && <SkeletonRows />}
       {data.data && backups.length === 0 && <Note>{t("empty")}</Note>}
       {backups.map((b) => (
@@ -155,7 +155,7 @@ function One({
       {underWay(b) ? (
         <Note>{t("making")}</Note>
       ) : b.status === "failed" ? (
-        <Note tone="danger">{t("failed")}</Note>
+        <Notice tone="danger">{t("failed")}</Notice>
       ) : (
         <>
           <Note>
@@ -259,7 +259,7 @@ function Ask({
               autoCapitalize="none"
             />
           )}
-          {restore.isError && <Note tone="danger">{why(restore.error)}</Note>}
+          {restore.isError && <Notice tone="danger">{why(restore.error)}</Notice>}
           <Button
             label={t("confirm")}
             busy={restore.isPending}
@@ -297,14 +297,14 @@ function Going({ last }: { last: Restore }) {
       </View>
       {running && <Note>{t(last.before_id ? "running" : "saving")}</Note>}
       {failed && (
-        <Note tone="danger">
+        <Notice tone="danger">
           {[
             last.error && tw.has(last.error as "incorrect") ? tw(last.error as "incorrect") : null,
             t("nothingChanged"),
           ]
             .filter(Boolean)
             .join(" ")}
-        </Note>
+        </Notice>
       )}
       {!running && !failed && (
         <>
