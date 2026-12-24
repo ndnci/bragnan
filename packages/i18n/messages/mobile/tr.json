@@ -356,7 +356,13 @@
     "moved": "{host} artık {url} adresinde yanıt veriyor. Anahtarı, aynı örnek olduğunu kanıtlıyor. Yeni adresi kullan?",
     "useAddress": "Yeni adresi kullan",
     "untrusted": "{host} adresindeki sunucu, sizin örneğiniz olduğunu kanıtlayamıyor. Kanıtlayana kadar ona hiçbir şey gönderilmez.",
-    "signedOut": "Bu telefon {host} üzerinden çıkış yaptı. Devam etmek için tekrar eşleştirin."
+    "signedOut": "Bu telefon {host} üzerinden çıkış yaptı. Devam etmek için tekrar eşleştirin.",
+    "support": {
+      "title": "Destek",
+      "about": "Discord'da bir soru sorun veya GitHub'da bir hata ya da fikir bildirin. Her ikisi de herkese açıktır: asla bir şifre veya özel bir konuşmayı oraya göndermeyin.",
+      "discord": "Discord'a katıl",
+      "issues": "GitHub'ı aç"
+    }
   },
   "filed": {
     "moved": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunu “{title}” başlıklı konunuzun altına ekledi.",

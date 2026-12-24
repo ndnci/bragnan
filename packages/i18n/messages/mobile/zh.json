@@ -356,7 +356,13 @@
     "moved": "{host} 现在在 {url} 上响应。其密钥证明它是同一个实例。要使用新地址吗？",
     "useAddress": "使用新地址",
     "untrusted": "{host} 上的服务器无法证明它是您的实例。在它能够证明之前，不会向其发送任何内容。",
-    "signedOut": "此手机已从 {host} 注销。请重新配对以继续。"
+    "signedOut": "此手机已从 {host} 注销。请重新配对以继续。",
+    "support": {
+      "title": "支持",
+      "about": "在Discord上提问，或在GitHub上报告错误或想法。两者都是公开的：切勿在此发布密码或私人对话。",
+      "discord": "加入 Discord",
+      "issues": "打开 GitHub"
+    }
   },
   "filed": {
     "moved": "这涉及其他内容，因此 Bragnan 将其归入您的主题“{title}”下。",

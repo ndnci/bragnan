@@ -18,6 +18,7 @@ import {
   IconFlask,
   IconGauge,
   IconId,
+  IconLifebuoy,
   IconLink,
   IconListSearch,
   IconLock,
@@ -99,6 +100,7 @@ export const settingsTabs: SettingsTab[] = [
     search: ["settings.sessionsIntro", "settings.logout", "settings.revoke", "pairing"],
   },
   { id: "people", panel: "account", group: "you", icon: IconUsers, search: ["people", "workspaces"] },
+  { id: "support", panel: "account", group: "you", icon: IconLifebuoy, search: ["support"] },
 
   {
     id: "agent",

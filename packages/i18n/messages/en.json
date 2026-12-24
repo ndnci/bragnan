@@ -321,7 +321,8 @@
       "chatApps": "Chat apps and phones",
       "retention": "Limits and retention",
       "network": "Network and trust",
-      "localModels": "Local models"
+      "localModels": "Local models",
+      "support": "Support"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -4752,7 +4753,8 @@
       "unreachable": "The last time, it did not arrive: the address did not answer. Tried again the next day.",
       "refused": "The last time, it was not accepted. Tried again the next day."
     },
-    "notHere": "Not possible here: this build has nowhere to send it, or someone else runs this instance for you. Nothing is sent."
+    "notHere": "Not possible here: this build has nowhere to send it, or someone else runs this instance for you. Nothing is sent.",
+    "proof": "The proof is a small calculation your server does once a week, for a few seconds: it makes false counts expensive."
   },
   "apps": {
     "installed": {
@@ -10779,5 +10781,20 @@
       "place": "Open {place}",
       "details": "See everything it did"
     }
+  },
+  "support": {
+    "title": "Support",
+    "intro": "Bragnan is open source, made by people you can talk to.",
+    "discord": {
+      "name": "Discord",
+      "about": "Ask a question, get help with your installation, and show what you made.",
+      "open": "Join the Discord"
+    },
+    "issues": {
+      "name": "GitHub issues",
+      "about": "Report a bug or propose an idea. Say which version you run, and what you did just before.",
+      "open": "Open GitHub"
+    },
+    "careful": "Both are public: never post a password, a key or a private conversation there. Found a security problem? <private>Report it in private</private>."
   }
 }

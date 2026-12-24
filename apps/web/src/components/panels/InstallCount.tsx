@@ -25,6 +25,7 @@ function Sent({ count }: { count: InstallCount }) {
       <p className="m-0 text-xs text-muted">
         {count.address && t("to", { address: count.address })} {t("nothingElse")}
       </p>
+      <p className="m-0 text-xs text-muted">{t("proof")}</p>
       <GuideLink page="docs/operations/install-count" />
     </div>
   );

@@ -30,6 +30,7 @@
     "./modelChoice": "./src/modelChoice.ts",
     "./requestLimits": "./src/requestLimits.ts",
     "./speech": "./src/speech.ts",
+    "./support": "./src/support.ts",
     "./providers": "./src/providers.ts",
     "./listening": "./src/listening.ts",
     "./imports": "./src/imports.ts",

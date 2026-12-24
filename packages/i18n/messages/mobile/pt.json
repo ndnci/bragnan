@@ -356,7 +356,13 @@
     "moved": "{host} agora responde em {url}. A sua chave prova que é a mesma instância. Usar o novo endereço?",
     "useAddress": "Usar o novo endereço",
     "untrusted": "O servidor em {host} não pode provar que é a sua instância. Nada é enviado para ele até que o possa fazer.",
-    "signedOut": "A sessão deste telemóvel foi terminada em {host}. Emparelhe-o novamente para continuar."
+    "signedOut": "A sessão deste telemóvel foi terminada em {host}. Emparelhe-o novamente para continuar.",
+    "support": {
+      "title": "Suporte",
+      "about": "Faça uma pergunta no Discord ou reporte um bug ou uma ideia no GitHub. Ambos são públicos: nunca poste uma palavra-passe ou uma conversa privada lá.",
+      "discord": "Entrar no Discord",
+      "issues": "Abrir o GitHub"
+    }
   },
   "filed": {
     "moved": "Isso é sobre outra coisa, então Bragnan o arquivou no seu tópico “{title}”.",

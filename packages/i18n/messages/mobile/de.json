@@ -356,7 +356,13 @@
     "moved": "{host} antwortet jetzt unter {url}. Sein Schlüssel beweist, dass es dieselbe Instanz ist. Die neue Adresse verwenden?",
     "useAddress": "Neue Adresse verwenden",
     "untrusted": "Der Server unter {host} kann nicht beweisen, dass er deine Instanz ist. Ihm wird nichts gesendet, bis er es kann.",
-    "signedOut": "Dieses Telefon wurde von {host} abgemeldet. Kopple es erneut, um fortzufahren."
+    "signedOut": "Dieses Telefon wurde von {host} abgemeldet. Kopple es erneut, um fortzufahren.",
+    "support": {
+      "title": "Support",
+      "about": "Stelle eine Frage auf Discord oder melde einen Fehler oder eine Idee auf GitHub. Beide sind öffentlich: poste dort niemals ein Passwort oder eine private Unterhaltung.",
+      "discord": "Dem Discord beitreten",
+      "issues": "GitHub öffnen"
+    }
   },
   "filed": {
     "moved": "Dies betrifft etwas anderes, daher hat Bragnan es unter dein Thema „{title}“ eingeordnet.",
