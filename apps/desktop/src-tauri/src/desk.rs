@@ -3,7 +3,7 @@
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::io::Write as _;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::Instant;
@@ -89,6 +89,8 @@ pub struct Desk {
     pub offered: Mutex<Option<Link>>,
     /// The code of the last trouble, for the page.
     pub trouble: Mutex<Option<&'static str>>,
+    /// The address of the instance that closed the session of this computer, to connect it again.
+    pub closed: Mutex<Option<String>>,
     pub unread: Mutex<HashMap<String, i64>>,
     pub watched: Mutex<HashSet<String>>,
     /// When the session of a window was last renewed.
@@ -126,12 +128,23 @@ pub fn host(url: &str) -> String {
     }
 }
 
+/// What the window of a forgotten instance wrote while it closed: nothing of it stays.
+fn clear(folder: &Path) {
+    for entry in fs::read_dir(folder.join("instances")).into_iter().flatten().flatten() {
+        let place = entry.path();
+        if entry.file_name().to_str().is_some_and(is_id) && !place.join("session.json").exists() {
+            fs::remove_dir_all(place).ok();
+        }
+    }
+}
+
 impl Desk {
     pub fn new(folder: PathBuf) -> Result<Self> {
         let options = fs::read_to_string(folder.join("options.json"))
             .ok()
             .and_then(|text| serde_json::from_str(&text).ok())
             .unwrap_or_default();
+        clear(&folder);
         Ok(Self {
             http: http::plain_client(&DESKTOP)?,
             folder,
@@ -139,6 +152,7 @@ impl Desk {
             asked: Mutex::default(),
             offered: Mutex::default(),
             trouble: Mutex::default(),
+            closed: Mutex::default(),
             unread: Mutex::default(),
             watched: Mutex::default(),
             entered: Mutex::default(),
@@ -272,7 +286,12 @@ mod tests {
         desk.change(|o| o.last = Some(ID.to_owned())).unwrap();
         assert_eq!(desk.favorite().as_deref(), Some(ID));
         desk.forget(ID).unwrap();
-        assert_eq!(desk.favorite(), Some(other));
+        assert_eq!(desk.favorite(), Some(other.clone()));
+        // Its window was still writing.
+        fs::create_dir_all(desk.window_data(ID).unwrap()).unwrap();
+        let again = Desk::new(desk.folder.clone()).unwrap();
+        assert!(!again.place(ID).unwrap().exists());
+        assert_eq!(again.sessions().len(), 1);
         fs::remove_dir_all(&desk.folder).unwrap();
     }
 

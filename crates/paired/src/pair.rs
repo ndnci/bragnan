@@ -101,7 +101,7 @@ pub fn read_link(text: &str) -> Option<Link> {
     })
 }
 
-/// The address without its end, HTTPS unless it is this same computer.
+/// The address without its end, HTTPS unless it is this same computer, where a Bragnan answers in HTTP.
 pub fn address(raw: &str) -> Result<String> {
     let raw = raw.trim();
     let whole = if raw.contains("://") {
@@ -110,13 +110,16 @@ pub fn address(raw: &str) -> Result<String> {
         format!("https://{raw}")
     };
     let not_one = || trouble(Kind::Address, "this is not an address");
-    let url = Url::parse(&whole).map_err(|_| not_one())?;
+    let mut url = Url::parse(&whole).map_err(|_| not_one())?;
     let here = match url.host() {
         Some(url::Host::Domain(name)) => name == "localhost",
         Some(url::Host::Ipv4(ip)) => ip.is_loopback(),
         Some(url::Host::Ipv6(ip)) => ip.is_loopback(),
         None => return Err(not_one()),
     };
+    if here && whole != raw {
+        url.set_scheme("http").map_err(|()| not_one())?;
+    }
     if url.scheme() != "https" && !(url.scheme() == "http" && here) {
         return Err(trouble(
             Kind::Insecure,
@@ -345,6 +348,8 @@ mod tests {
             "https://bragnan.example.org"
         );
         assert_eq!(address("http://localhost:3000").unwrap(), "http://localhost:3000");
+        assert_eq!(address("localhost:3000").unwrap(), "http://localhost:3000");
+        assert_eq!(address("https://localhost").unwrap(), "https://localhost");
         assert_eq!(
             address("http://127.0.0.1:8080/").unwrap(),
             "http://127.0.0.1:8080"

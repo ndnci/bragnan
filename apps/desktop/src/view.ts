@@ -14,6 +14,8 @@ export type Look = {
   /** A link that nobody here asked for. */
   offered: { host: string; fingerprint: string | null } | null;
   trouble: string | null;
+  /** The address of the instance that closed the session, to connect it again. */
+  closed: string | null;
   options: { notifications: boolean; keep: boolean; shortcut: string | null };
   autostart: boolean;
   shortcuts: string[];

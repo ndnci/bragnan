@@ -40,6 +40,8 @@ pub struct Look {
     waiting: Option<Waiting>,
     offered: Option<Offered>,
     trouble: Option<Trouble>,
+    /// The address to connect again.
+    closed: Option<String>,
     options: Options,
     autostart: bool,
     shortcuts: [&'static str; SHORTCUTS.len()],
@@ -91,6 +93,7 @@ pub fn look(app: AppHandle) -> Look {
             fingerprint: l.fingerprint.clone(),
         }),
         trouble: *held(&desk.trouble),
+        closed: held(&desk.closed).clone(),
         options: desk.options(),
         autostart: app.autolaunch().is_enabled().unwrap_or(false),
         shortcuts: SHORTCUTS,
@@ -120,6 +123,7 @@ fn page(url: &str, challenge: &str) -> anyhow::Result<Url> {
 pub async fn connect(app: AppHandle, address: String) -> Result<(), Trouble> {
     let desk = app.state::<Desk>();
     *held(&desk.trouble) = None;
+    *held(&desk.closed) = None;
     let asked = async {
         let url = pair::address(&address)?;
         let who = pair::inspect(&desk.http, &url, None).await?;
