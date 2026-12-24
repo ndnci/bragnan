@@ -124,6 +124,7 @@ function shared() {
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
             },
             imports: {
+              tab: web.settings.tabs.import,
               ...only(
                 web.agentImports,
                 "title intro sources choose uploading reading history platforms providers status cards check undo",
