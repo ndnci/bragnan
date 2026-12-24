@@ -1,7 +1,7 @@
 //! An app made from an answer (ADR-0139): the files of a draft whose page is the answer itself. The
 //! code writes them, not the assistant: nothing is left out, nothing is added, and it costs nothing.
 
-// cspell:ignore commandes aujourd hui voici
+// cspell:ignore commandes livrer aujourd hui voici
 
 use std::collections::BTreeMap;
 
@@ -179,7 +179,7 @@ mod tests {
                 { "label": "Sent", "call": { "api": "shop", "path": "/orders/{{/id}}/sent", "body": {} } }] } }
         });
         let answer = Answer {
-            title: "Les commandes à envoyer aujourd’hui",
+            title: "Les commandes à livrer aujourd’hui",
             locale: "fr",
             markdown: &format!("Voici :\n\n```view:cards\n{body}\n```"),
             author: "Ada",
@@ -191,7 +191,7 @@ mod tests {
             setup: &setup,
         }];
         let id = app_id(answer.title, 0);
-        assert_eq!(id, "app.mine.les-commandes-envoyer-aujourd");
+        assert_eq!(id, "app.mine.les-commandes-livrer-aujourd");
         let files = files(&id, &answer, &used);
         for path in files.keys() {
             drafts::check_path(path).unwrap();
