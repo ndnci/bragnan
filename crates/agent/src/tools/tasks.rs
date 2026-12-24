@@ -13,6 +13,8 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::habits;
+
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const LIST_TASKS: &str = "list_tasks";
@@ -294,6 +296,27 @@ impl Tool for CreateTask {
                 Some(names) if !names.is_empty() => Some(labels_by_name(&mut tx, names).await?),
                 _ => None,
             };
+            let given = args.get("priority").and_then(Value::as_i64).map(|p| p as i16);
+            // What the user always changes in such a task, for what nobody asked for (ADR-0134).
+            let habit = if parent_id.is_none() {
+                habits::for_task(&mut tx, ctx.run_id, None, &title).await?
+            } else {
+                habits::TaskHabit::default()
+            };
+            let mut kept = Vec::new();
+            if list_id.is_none() && habit.list_id.is_some() {
+                kept.push("list");
+            }
+            if label_ids.is_none() && habit.label_ids.is_some() {
+                kept.push("labels");
+            }
+            if given.is_none() && habit.priority.is_some() {
+                kept.push("priority");
+            }
+            let elsewhere = habit
+                .not_list
+                .filter(|(no, _)| list_id == Some(*no))
+                .map(|(_, name)| name);
             let task = tasks::create(
                 &mut tx,
                 actor(&ctx),
@@ -302,11 +325,11 @@ impl Tool for CreateTask {
                     title,
                     fields: Fields {
                         notes: notes.map(Some),
-                        priority: args.get("priority").and_then(Value::as_i64).map(|p| p as i16),
+                        priority: given.or(habit.priority),
                         due: due_arg(&args)?,
-                        list_id: list_id.map(Some),
+                        list_id: list_id.or(habit.list_id).map(Some),
                         parent_id: parent_id.map(Some),
-                        label_ids,
+                        label_ids: label_ids.or(habit.label_ids),
                         ..Default::default()
                     },
                     proposed: !requested,
@@ -325,8 +348,21 @@ impl Tool for CreateTask {
             } else {
                 "Proposed (waits for the user's approval in the task inbox)"
             };
+            let mut content = format!("{state}: [{}] {}", task.id, task.title);
+            if !kept.is_empty() {
+                content.push_str(&format!(
+                    "\nIts {} as the user sets for tasks like it; say so in a word.",
+                    kept.join(" and ")
+                ));
+            }
+            if let Some(name) = elsewhere {
+                content.push_str(&format!(
+                    "\nThe user always moves tasks like it from this list to “{name}”. Unless they asked for \
+                     this list, move it there with update_task."
+                ));
+            }
             Ok(ToolOutput {
-                content: format!("{state}: [{}] {}", task.id, task.title),
+                content,
                 summary: if requested {
                     format!("Created the task “{}”.", task.title)
                 } else {

@@ -74,6 +74,16 @@ pub struct PreferencesDto {
     pub corrections: bool,
     /// The requests they file under a topic themselves teach it.
     pub corrections_topics: bool,
+    /// The files the assistant made that they put in another folder.
+    pub corrections_files: bool,
+    /// The tasks it created that they change.
+    pub corrections_tasks: bool,
+    /// What they approve each time: it is proposed to stop asking.
+    pub corrections_approvals: bool,
+    /// The messages they remove without opening them: it is proposed to stop sending them.
+    pub corrections_notifications: bool,
+    /// The email drafts they rewrite before sending them.
+    pub corrections_drafts: bool,
 }
 
 /// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
@@ -156,6 +166,11 @@ impl From<Me> for MeDto {
                     topics: m.user.preferences.topics,
                     corrections: m.user.preferences.corrections,
                     corrections_topics: m.user.preferences.corrections_topics,
+                    corrections_files: m.user.preferences.corrections_files,
+                    corrections_tasks: m.user.preferences.corrections_tasks,
+                    corrections_approvals: m.user.preferences.corrections_approvals,
+                    corrections_notifications: m.user.preferences.corrections_notifications,
+                    corrections_drafts: m.user.preferences.corrections_drafts,
                 },
                 avatar,
             },
@@ -237,6 +252,11 @@ pub struct UpdatePreferencesRequest {
     pub topics: Option<String>,
     pub corrections: Option<bool>,
     pub corrections_topics: Option<bool>,
+    pub corrections_files: Option<bool>,
+    pub corrections_tasks: Option<bool>,
+    pub corrections_approvals: Option<bool>,
+    pub corrections_notifications: Option<bool>,
+    pub corrections_drafts: Option<bool>,
 }
 
 #[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
@@ -267,6 +287,11 @@ pub async fn update_me(
                 topics: p.topics,
                 corrections: p.corrections,
                 corrections_topics: p.corrections_topics,
+                corrections_files: p.corrections_files,
+                corrections_tasks: p.corrections_tasks,
+                corrections_approvals: p.corrections_approvals,
+                corrections_notifications: p.corrections_notifications,
+                corrections_drafts: p.corrections_drafts,
             }),
         },
     )

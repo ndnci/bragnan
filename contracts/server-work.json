@@ -17,6 +17,7 @@
     "files.purge": 600,
     "files.scan": 300,
     "github.push_drafts": 300,
+    "habits.draft": 120,
     "installs.count": 60,
     "learning.reflect": 300,
     "learning.review": 120,

@@ -37,6 +37,31 @@ const MINE: &[(&str, &str, &str)] = &[
         "the topics you choose for your requests teach it: true or false",
     ),
     (
+        "corrections-files",
+        "preferences.corrections_files",
+        "where you put the files it made teaches it: true or false",
+    ),
+    (
+        "corrections-tasks",
+        "preferences.corrections_tasks",
+        "what you change in the tasks it created teaches it: true or false",
+    ),
+    (
+        "corrections-approvals",
+        "preferences.corrections_approvals",
+        "it proposes to stop asking for what you always approve: true or false",
+    ),
+    (
+        "corrections-notifications",
+        "preferences.corrections_notifications",
+        "it proposes to stop sending what you never open: true or false",
+    ),
+    (
+        "corrections-drafts",
+        "preferences.corrections_drafts",
+        "how you rewrite its email drafts teaches it: true or false",
+    ),
+    (
         "cards-hours",
         "preferences.cards_hours",
         "hours the card of a finished request stays; 0: for good",

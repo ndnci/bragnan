@@ -170,6 +170,10 @@ body {
 html:root[data-mantine-color-scheme] {
   --mantine-color-error: var(--danger);
 }
+/* In dark, Mantine writes a quiet red button almost in white: what deletes must still look like it. */
+html:root[data-mantine-color-scheme="dark"] {
+  --mantine-color-red-light-color: var(--mantine-color-red-4);
+}
 
 /* Scrollbars: a thin rounded thumb on no track, in our colours. */
 @supports not selector(::-webkit-scrollbar) {

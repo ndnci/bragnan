@@ -2290,15 +2290,56 @@
       "help": "Vous déplacez une demande vers un autre sujet, ou la laissez là où elle est lorsque Bragnan en propose un autre : la prochaine fois, une demande similaire va au bon sujet.",
       "filingOff": "Pour l’instant, cela ne change rien : vous avez choisi que les demandes ne soient jamais déplacées toutes seules."
     },
+    "files": {
+      "label": "Les fichiers qu’il crée",
+      "help": "Vous mettez un fichier créé par Bragnan dans un autre dossier : si vous faites de même avec un autre fichier du même genre, Bragnan y range lui-même les suivants, et vous le dit."
+    },
+    "tasks": {
+      "label": "Les tâches qu’il crée",
+      "help": "Vous changez la liste, les étiquettes ou la priorité d’une tâche créée par Bragnan : si vous faites de même avec une autre tâche du même genre, les suivantes sont créées ainsi."
+    },
+    "drafts": {
+      "label": "Les brouillons d’e-mail qu’il rédige",
+      "help": "Vous réécrivez un brouillon avant de l’envoyer : Bragnan le compare à l’e-mail que vous avez envoyé, et lit la différence avant d’écrire le suivant. Il cherche cet e-mail pendant quelques jours, puis abandonne."
+    },
+    "approvals": {
+      "label": "Ce que j’approuve toujours",
+      "help": "Vous approuvez à chaque fois la même action : Bragnan propose de ne plus demander. Il n’arrête jamais de lui-même."
+    },
+    "notifications": {
+      "label": "Les messages que je n’ouvre jamais",
+      "help": "Vous supprimez des messages du même genre sans les ouvrir : Bragnan propose de ne plus les envoyer sur vos appareils, par e-mail et dans vos messageries. Ils restent dans l’application, et rien ne change tant que vous n’avez pas dit oui."
+    },
+    "proposals": {
+      "title": "Bragnan peut vous épargner cela",
+      "approval": "{count, plural, one {Vous avez approuvé « {name} » dans {count} demande récemment, sans jamais refuser. L’autoriser sans vous demander ?} other {Vous avez approuvé « {name} » dans {count} demandes récemment, sans jamais refuser. L’autoriser sans vous demander ?}}",
+      "allow": "Autoriser désormais",
+      "ask": "Continuer à me demander",
+      "allowed": "Bragnan ne vous le demandera plus. Pour revenir en arrière : {place}.",
+      "notification": "{count, plural, one {Vous avez supprimé {count} message « {name} » sans l’ouvrir. Arrêter de les envoyer en dehors de l’application ?} other {Vous avez supprimé {count} messages « {name} » d’affilée sans les ouvrir. Arrêter de les envoyer en dehors de l’application ?}}",
+      "stop": "Arrêter de les envoyer",
+      "send": "Continuer à les envoyer",
+      "stopped": "Ces messages restent désormais dans l’application. Pour revenir en arrière : {place}."
+    },
     "learned": {
       "title": "Ce que Bragnan a appris",
-      "none": "Rien pour l’instant. Lorsque vous déplacez une demande vers un autre sujet, vous le verrez ici.",
+      "none": "Rien pour l’instant. Quand vous corrigerez quelque chose de la liste ci-dessus, vous le verrez ici.",
       "goes": "Va dans « {title} »",
       "not": "pas dans « {title} »",
       "notNew": "pas dans un sujet à part",
+      "top": "Va au premier niveau de Fichiers",
+      "list": "Liste : « {title} »",
+      "noList": "Sans liste",
+      "labels": "Étiquettes : {names}",
+      "noLabels": "Sans étiquettes",
+      "priority": "Priorité : {name}",
+      "draft": "Réécrit avant d’être envoyé",
+      "both": "Comparer les deux textes",
+      "written": "Ce que Bragnan a écrit",
+      "sent": "Ce que vous avez envoyé",
       "forget": "Oublier cette correction",
       "forgetAll": "Tout oublier",
-      "forgetAllConfirm": "{count, plural, one {Bragnan oublie cette correction. Votre demande reste dans son sujet.} other {Bragnan oublie ces {count} corrections. Vos demandes restent dans leurs sujets.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan oublie cette correction. Ce que vous avez corrigé reste tel quel.} other {Bragnan oublie ces {count} corrections. Ce que vous avez corrigé reste tel quel.}}",
       "more": "Tout afficher ({count})"
     }
   },
@@ -10535,6 +10576,7 @@
       "files_purge": "Vidage de la corbeille",
       "files_scan": "Contrôle antivirus d'un fichier",
       "github_push_drafts": "Préparation de réponses sur GitHub",
+      "habits_draft": "Comparer un brouillon d’e-mail avec ce qui a été envoyé",
       "installs_count": "Compte des installations",
       "learning_reflect": "Apprentissage à partir d'une demande",
       "learning_review": "Choix de ce qu'il faut relire",

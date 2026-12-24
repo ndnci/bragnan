@@ -27,6 +27,9 @@ its Conventional Commits.
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
   proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove
   a line, or turn it off.
+- **It learns from the rest too**: the folder you choose for its files, the list, the labels and the priority of its tasks, what
+  you change in an email before you send it. When you approve the same tool each time, or never open a kind of message, it
+  asks once whether to stop. In the same place, tick what it may learn from.
 - The buttons under an answer say what they do: put it back, move it to a topic by its name, **Choose an existing
   topic…** or **Create a new topic…**. The phone app has them all too.
 

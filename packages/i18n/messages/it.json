@@ -2290,15 +2290,56 @@
       "help": "Sposti una richiesta in un altro argomento, o la lasci dov'è quando Bragnan ne propone un altro: la prossima volta, una richiesta simile finirà nell'argomento giusto.",
       "filingOff": "Per ora questo non cambia nulla: hai scelto che le richieste non vengano mai spostate da sole."
     },
+    "files": {
+      "label": "I file che crea",
+      "help": "Metti un file creato da Bragnan in un'altra cartella: quando fai lo stesso con un altro file simile, Bragnan mette i successivi lì da solo e te lo comunica."
+    },
+    "tasks": {
+      "label": "Le attività che crea",
+      "help": "Modifichi l'elenco, le etichette o la priorità di un'attività creata da Bragnan: quando fai lo stesso con un'altra simile, le successive vengono create in quel modo."
+    },
+    "drafts": {
+      "label": "Le bozze di email che scrive",
+      "help": "Riscrivi una bozza prima di inviarla: Bragnan la confronta con l'email che hai inviato e legge la differenza prima di scrivere la successiva. Cerca quell'email per alcuni giorni, poi rinuncia."
+    },
+    "approvals": {
+      "label": "Ciò che approvo sempre",
+      "help": "Approvi la stessa azione ogni volta: Bragnan propone di non chiedere più. Non smette mai da solo."
+    },
+    "notifications": {
+      "label": "I messaggi che non apro mai",
+      "help": "Rimuovi messaggi dello stesso tipo senza aprirli: Bragnan propone di smettere di inviarli ai tuoi dispositivi, via email e nelle tue chat. Rimangono nell'app e nulla cambia finché non dici di sì."
+    },
+    "proposals": {
+      "title": "Bragnan può risparmiarti questo",
+      "approval": "{count, plural, one {Hai approvato “{name}” in {count} richiesta ultimamente e non l'hai mai rifiutata. Consentirla senza chiedertelo?} other {Hai approvato “{name}” in {count} richieste ultimamente e non l'hai mai rifiutata. Consentirla senza chiedertelo?}}",
+      "allow": "Consenti d'ora in poi",
+      "ask": "Continua a chiedermelo",
+      "allowed": "Bragnan non lo chiederà più. Per annullare: {place}.",
+      "notification": "{count, plural, one {Hai rimosso {count} messaggio “{name}” senza aprirlo. Smettere di inviarli fuori dall'app?} other {Hai rimosso {count} messaggi “{name}” di fila senza aprirli. Smettere di inviarli fuori dall'app?}}",
+      "stop": "Smetti di inviarli",
+      "send": "Continua a inviarli",
+      "stopped": "Questi messaggi ora rimangono nell'app. Per annullare: {place}."
+    },
     "learned": {
       "title": "Cosa ha imparato Bragnan",
-      "none": "Ancora nulla. Quando sposti una richiesta in un altro argomento, la vedrai qui.",
+      "none": "Ancora nulla. Quando correggi qualcosa elencato sopra, lo vedrai qui.",
       "goes": "Va in “{title}”",
       "not": "non in “{title}”",
       "notNew": "non in un argomento a parte",
+      "top": "Va al livello superiore di File",
+      "list": "Elenco: “{title}”",
+      "noList": "Senza elenco",
+      "labels": "Etichette: {names}",
+      "noLabels": "Senza etichette",
+      "priority": "Priorità: {name}",
+      "draft": "Riscritta prima di essere inviata",
+      "both": "Confronta i due testi",
+      "written": "Cosa ha scritto Bragnan",
+      "sent": "Cosa hai inviato",
       "forget": "Dimentica questa correzione",
       "forgetAll": "Dimentica tutto",
-      "forgetAllConfirm": "{count, plural, one {Bragnan dimentica questa correzione. La tua richiesta rimane nel suo argomento.} other {Bragnan dimentica queste {count} correzioni. Le tue richieste rimangono nei loro argomenti.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan dimentica questa correzione. Quello che hai corretto rimane com'è.} other {Bragnan dimentica queste {count} correzioni. Quello che hai corretto rimane com'è.}}",
       "more": "Mostra tutto ({count})"
     }
   },
@@ -10535,6 +10576,7 @@
       "files_purge": "Svuotamento del cestino",
       "files_scan": "Controllo antivirus di un file",
       "github_push_drafts": "Preparazione risposte su GitHub",
+      "habits_draft": "Confronto di una bozza di email con ciò che è stato inviato",
       "installs_count": "Conteggio delle installazioni",
       "learning_reflect": "Apprendimento da una richiesta",
       "learning_review": "Scelta di cosa rivedere",

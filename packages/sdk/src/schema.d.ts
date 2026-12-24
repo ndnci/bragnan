@@ -3879,6 +3879,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/habits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the files, tasks and drafts they correct taught, and what is proposed to them. */
+        get: operations["listHabits"];
+        put?: never;
+        post?: never;
+        /** Forgets all of them. */
+        delete: operations["forgetHabits"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/habits/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Yes or no to what is proposed: a tool that stops asking, messages that stay in the app. */
+        post: operations["answerHabitProposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/habits/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forgets one: the file, the task or the email stays as it is. */
+        delete: operations["forgetHabit"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -9048,6 +9100,12 @@ export interface components {
             /** @description The main address: `BRAGNAN_PUBLIC_URL`. */
             main: string;
         };
+        AnswerProposal: {
+            /** @description `false`: it goes on as before, and is never proposed again. */
+            accept: boolean;
+            key: string;
+            kind: components["schemas"]["HabitProposalKind"];
+        };
         AntivirusChoice: {
             /** @description `host:port` of an existing ClamAV daemon; `null` to scan nothing. */
             address?: string | null;
@@ -11968,6 +12026,47 @@ export interface components {
             };
             nodes: components["schemas"]["Node"][];
         };
+        /** @description One thing learned, as its owner sees it. */
+        Habit: {
+            /** @description The name of the file, the title of the task, the subject of the email. */
+            about: string;
+            /** @description What they want instead. */
+            after?: string | null;
+            /**
+             * @description What the assistant had chosen, by its name; nothing when it had chosen nothing. A priority is a
+             *     number from 0 to 4.
+             */
+            before?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description `folder`, `list`, `labels`, `priority` or `text`. */
+            field: string;
+            /** Format: uuid */
+            id: string;
+            /** @description `file`, `task` or `draft`. */
+            kind: string;
+        };
+        /** @description Something the person does each time, that could be done once. */
+        HabitProposal: {
+            /** @description The name of the tool, or the kind of message. */
+            key: string;
+            kind: components["schemas"]["HabitProposalKind"];
+            /**
+             * Format: int64
+             * @description How many times they did it.
+             */
+            times: number;
+            /** @description The tool in English, for one that the apps have no name for. */
+            title?: string | null;
+        };
+        /** @enum {string} */
+        HabitProposalKind: "approval" | "notification";
+        Habits: {
+            /** @description What was learned, the latest first. */
+            learned: components["schemas"]["Habit"][];
+            /** @description What they could decide once instead of each time. */
+            proposals: components["schemas"]["HabitProposal"][];
+        };
         HaltRequest: {
             /** @description True stops the agent at once (and every active request); false turns it back on. */
             halted: boolean;
@@ -14215,6 +14314,16 @@ export interface components {
             cards_private: boolean;
             /** @description What they correct by hand teaches their assistant; `false` turns off all the ones below. */
             corrections: boolean;
+            /** @description What they approve each time: it is proposed to stop asking. */
+            corrections_approvals: boolean;
+            /** @description The email drafts they rewrite before sending them. */
+            corrections_drafts: boolean;
+            /** @description The files the assistant made that they put in another folder. */
+            corrections_files: boolean;
+            /** @description The messages they remove without opening them: it is proposed to stop sending them. */
+            corrections_notifications: boolean;
+            /** @description The tasks it created that they change. */
+            corrections_tasks: boolean;
             /** @description The requests they file under a topic themselves teach it. */
             corrections_topics: boolean;
             /** @description The sphere projects what the assistant is doing, above it. */
@@ -16873,6 +16982,11 @@ export interface components {
             cards_open?: boolean | null;
             cards_private?: boolean | null;
             corrections?: boolean | null;
+            corrections_approvals?: boolean | null;
+            corrections_drafts?: boolean | null;
+            corrections_files?: boolean | null;
+            corrections_notifications?: boolean | null;
+            corrections_tasks?: boolean | null;
             corrections_topics?: boolean | null;
             hologram?: boolean | null;
             /** @description `instance`, `propose` or `off`. */
@@ -27420,6 +27534,130 @@ export interface operations {
                 };
             };
             413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listHabits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Habits"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetHabits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    answerHabitProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerProposal"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetHabit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -2290,15 +2290,56 @@
       "help": "Move uma solicitação para outro tópico, ou deixa-a onde está quando o Bragnan propõe outro: da próxima vez, uma solicitação semelhante vai para o tópico certo.",
       "filingOff": "Por enquanto isto não muda nada: escolheu que as solicitações nunca sejam movidas sozinhas."
     },
+    "files": {
+      "label": "Os ficheiros que ele cria",
+      "help": "Coloca um ficheiro que o Bragnan fez noutra pasta: quando faz o mesmo com outro parecido, o Bragnan coloca os próximos lá sozinho e avisa."
+    },
+    "tasks": {
+      "label": "As tarefas que ele cria",
+      "help": "Altera a lista, as etiquetas ou a prioridade de uma tarefa que o Bragnan criou: quando faz o mesmo com outra parecida, as próximas são criadas dessa forma."
+    },
+    "drafts": {
+      "label": "Os rascunhos de e-mail que ele escreve",
+      "help": "Reescreve um rascunho antes de o enviar: o Bragnan compara-o com o e-mail que enviou e lê a diferença antes de escrever o próximo. Procura por esse e-mail durante alguns dias e depois desiste."
+    },
+    "approvals": {
+      "label": "O que aprovo sempre",
+      "help": "Aprova a mesma ação todas as vezes: o Bragnan propõe deixar de perguntar. Nunca deixa de o fazer sozinho."
+    },
+    "notifications": {
+      "label": "As mensagens que nunca abro",
+      "help": "Remove mensagens do mesmo tipo sem as abrir: o Bragnan propõe deixar de as enviar para os seus dispositivos, por e-mail e nos seus chats. Elas permanecem na aplicação e nada muda até dizer que sim."
+    },
+    "proposals": {
+      "title": "O Bragnan pode poupar-lhe isto",
+      "approval": "{count, plural, one {Aprovou “{name}” em {count} solicitação recentemente e nunca a recusou. Permitir sem lhe perguntar?} other {Aprovou “{name}” em {count} solicitações recentemente e nunca a recusou. Permitir sem lhe perguntar?}}",
+      "allow": "Permitir a partir de agora",
+      "ask": "Continuar a perguntar-me",
+      "allowed": "O Bragnan deixa de perguntar. Para desfazer: {place}.",
+      "notification": "{count, plural, one {Removeu {count} mensagem “{name}” sem a abrir. Deixar de as enviar para fora da aplicação?} other {Removeu {count} mensagens “{name}” seguidas sem as abrir. Deixar de as enviar para fora da aplicação?}}",
+      "stop": "Deixar de as enviar",
+      "send": "Continuar a enviá-las",
+      "stopped": "Estas mensagens ficam agora na aplicação. Para desfazer: {place}."
+    },
     "learned": {
       "title": "O que o Bragnan aprendeu",
-      "none": "Ainda nada. Quando mover uma solicitação para outro tópico, verá isso aqui.",
+      "none": "Nada ainda. Quando corrigir algo listado acima, vê-lo-á aqui.",
       "goes": "Vai em “{title}”",
       "not": "não em “{title}”",
       "notNew": "não num tópico à parte",
+      "top": "Vai para o nível superior de Ficheiros",
+      "list": "Lista: “{title}”",
+      "noList": "Sem lista",
+      "labels": "Etiquetas: {names}",
+      "noLabels": "Sem etiquetas",
+      "priority": "Prioridade: {name}",
+      "draft": "Reescrito antes de ser enviado",
+      "both": "Comparar os dois textos",
+      "written": "O que o Bragnan escreveu",
+      "sent": "O que enviou",
       "forget": "Esquecer esta correção",
       "forgetAll": "Esquecer tudo",
-      "forgetAllConfirm": "{count, plural, one {O Bragnan esquece esta correção. A sua solicitação permanece no seu tópico.} other {O Bragnan esquece estas {count} correções. As suas solicitações permanecem nos seus tópicos.}}",
+      "forgetAllConfirm": "{count, plural, one {O Bragnan esquece esta correção. O que corrigiu fica como está.} other {O Bragnan esquece estas {count} correções. O que corrigiu fica como está.}}",
       "more": "Mostrar tudo ({count})"
     }
   },
@@ -10535,6 +10576,7 @@
       "files_purge": "A esvaziar a lixeira",
       "files_scan": "Verificação de vírus de um ficheiro",
       "github_push_drafts": "A preparar respostas no GitHub",
+      "habits_draft": "Comparar um rascunho de e-mail com o que foi enviado",
       "installs_count": "Contagem de instalações",
       "learning_reflect": "A aprender com uma solicitação",
       "learning_review": "A escolher o que rever",
