@@ -339,6 +339,8 @@
       "retention": "Gränser och lagring",
       "network": "Nätverk och förtroende",
       "localModels": "Lokala modeller",
+      "waysOut": "Internetutgångar",
+      "sharedWaysOut": "Internetutgångar",
       "support": "Support"
     },
     "appearance": "Utseende",
@@ -1527,6 +1529,10 @@
       "no_known_column": "Denna tabell har inga av de kolumner som modellen känner till.",
       "not_set_up": "Den här tjänsten är inte konfigurerad på den här servern.",
       "too_few": "Det finns inte tillräckligt många än.",
+      "wireguard_file": "Detta är inte en WireGuard-fil.",
+      "wireguard_route": "Denna fil släpper inte igenom all trafik: dess “AllowedIPs” måste vara 0.0.0.0/0.",
+      "wireguard_endpoint": "Denna fil anger inte vart den ska ansluta (dess “Endpoint”).",
+      "again": "Skriv det igen: Bragnan skickar det inte till en annan adress utan dig.",
       "no_room": "Denna server har inte plats för detta arkiv. Frigör lite utrymme och försök igen."
     },
     "payload_too_large": "Detta är större än tillåtet.",
@@ -6072,6 +6078,8 @@
       "refused": "API:t svarade med ett fel.",
       "https_required": "Ange en adress som börjar med https://.",
       "not_graphql": "Denna adress svarar inte som ett GraphQL-API.",
+      "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
+      "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar.",
       "not_openapi": "Detta är inte ett OpenAPI-dokument (version 2 eller 3, JSON eller YAML).",
       "no_operations": "Detta dokument listar inget som API:t kan göra.",
       "no_schema": "API:t visar inte sitt schema.",
@@ -7760,6 +7768,11 @@
         "name": "Signal-tjänst (signal-cli)",
         "what": "Låter assistenten skriva och svara på Signal, som ett Signal-konto kopplat till en telefon. När det körs, ställ in Signal i Administration, Anslutna tjänster, och koppla sedan telefonen.",
         "removing": "Assistenten slutar svara på Signal. Kontots nycklar finns kvar på disken och kommer tillbaka om du installerar det igen."
+      },
+      "tunnels": {
+        "name": "Tunnlar (WireGuard, Tailscale)",
+        "what": "Låter assistenten nå webbplatser via en anslutning hemma eller ett VPN, när en webbplats nekar den här serverns adress. När den är igång ställer var och en in sin egen under Min Bragnan, Internetutgångar.",
+        "removing": "Internetutgångarna via WireGuard eller Tailscale slutar fungera, och det som bara går genom dem upphör med dem: inget går direkt i stället. De kommer tillbaka om du installerar det igen."
       }
     },
     "backups": {
@@ -8425,7 +8438,10 @@
       "admin_user_role_changed": "Gav ett konto en annan roll",
       "admin_autonomy_changed": "Ändrade hur mycket Bragnan gör utan att fråga",
       "admin_kits_install": "Begärde att ett vetenskapskit skulle installeras",
-      "admin_kits_remove": "Avinstallerade ett vetenskapskit"
+      "admin_kits_remove": "Avinstallerade ett vetenskapskit",
+      "way_out_added": "Lade till en internetutgång",
+      "way_out_changed": "Ändrade en internetutgång",
+      "way_out_removed": "Tog bort en internetutgång"
     },
     "areas": {
       "admin": "administration",
@@ -10878,6 +10894,165 @@
       "made": "Öppna vad den skapade",
       "place": "Öppna {place}",
       "details": "Se allt den gjorde"
+    }
+  },
+  "waysOut": {
+    "title": "Internetutgångar",
+    "intro": "Vissa webbplatser nekar allt som kommer från en server. Med en annan internetutgång ser de en annan adress: den hemma hos dig, till exempel.",
+    "sharedTitle": "Internetutgångar för alla",
+    "sharedIntro": "De är till för alla medlemmar i den här instansen. En medlems egen går före dessa.",
+    "fromInstance": "Från din instans",
+    "fromInstanceIntro": "En administratör har ställt in dessa för alla. Dina egna går först.",
+    "add": "Lägg till en internetutgång",
+    "empty": "Ingen internetutgång än: alla webbplatser ser serverns adress.",
+    "start": "Den bästa adressen är den hemma hos dig, och den är gratis",
+    "startHint": "Webbplatser väntar sig besökare som är hemma. De nekar ofta servrar, och VPN-tjänster också.",
+    "others": "Se de andra alternativen",
+    "order": "För varje användning gäller den första som är på.",
+    "free": "Gratis",
+    "freeInfo": "Kostar inget.",
+    "limits": "Gratis med begränsningar",
+    "limitsInfo": "En gratisplan med begränsad trafik eller begränsat val.",
+    "paid": "Kostar pengar",
+    "paidInfo": "Kräver en prenumeration hos denna tjänst.",
+    "own": "Din egen anslutning",
+    "vpns": "VPN- och proxytjänster",
+    "needsTunnels": "Kräver “Tunnlar”-delen av servern, som inte är installerad.",
+    "tunnelsMissing": "Tailscale och WireGuard kräver “Tunnlar”-delen av servern, som inte är installerad.",
+    "tunnelsAsk": "En administratör kan installera den.",
+    "tunnelsInstall": "Installera den",
+    "service": "Ut via",
+    "chooseService": "Välj en tjänst",
+    "services": {
+      "home_tailscale": {
+        "name": "Hemma, med Tailscale",
+        "about": "En dator, en Apple TV eller en liten box som står på hemma. Inget att ändra i din router.",
+        "one": "Installera Tailscale på en enhet som står på hemma, och logga in.",
+        "two": "I appen på den enheten, öppna “Exit node” och välj “Run as exit node”.",
+        "three": "På Tailscales webbplats, öppna “Machines”, sedan inställningarna för den enheten, och tillåt den som exit node.",
+        "four": "På samma ställe, under “Settings” och sedan “Keys”, skapa en auth key och klistra in den här."
+      },
+      "home_router": {
+        "name": "Hemma, med min router",
+        "about": "Din router ger dig en fil, och inget annat behöver stå på. Den måste ha en WireGuard-server.",
+        "one": "I routerns inställningar, öppna VPN-servern och slå på WireGuard.",
+        "two": "Lägg till en enhet för Bragnan: återanvänd inte telefonens fil.",
+        "three": "Ladda ner dess fil och välj den här."
+      },
+      "home_pi": {
+        "name": "Hemma, med en Raspberry Pi",
+        "about": "För routrar utan VPN-server: PiVPN ger dig en WireGuard-fil.",
+        "one": "Installera PiVPN på Raspberry Pi och välj WireGuard.",
+        "two": "I din router, skicka vidare porten som PiVPN ger dig till Raspberry Pi.",
+        "three": "Lägg till en klient för Bragnan med “pivpn add”, och välj dess fil här."
+      },
+      "own_proxy": {
+        "name": "Min egen proxy",
+        "about": "En HTTP- eller SOCKS5-proxy du redan har, på en offentlig adress."
+      },
+      "other_vpn": {
+        "name": "Ett annat VPN",
+        "about": "Vilken tjänst som helst som ger en WireGuard-fil."
+      }
+    },
+    "vpnFile": "I ditt konto där, skapa en WireGuard-konfigurationsfil, för en router eller för Linux, och välj den här.",
+    "vpnLogin": "I ditt konto där, leta efter proxyns adress och inloggning. De är ofta inte desamma som till ditt konto.",
+    "vpnWarning": "Stränga webbplatser nekar ofta även VPN-tjänsters adresser. Den hemma hos dig fungerar oftare, och den är gratis.",
+    "guide": "Läs deras guide",
+    "guideOf": "Guide för {name}",
+    "label": "Namn",
+    "labelHint": "Lämnas det tomt används tjänstens namn.",
+    "kind": "Typ av proxy",
+    "host": "Adress",
+    "hostHint": "Du kan klistra in en hel adress, med dess port och dess inloggning.",
+    "port": "Port",
+    "username": "Användarnamn (valfritt)",
+    "password": "Lösenord (valfritt)",
+    "file": "WireGuard-fil",
+    "fileHint": "Klistra in texten, eller välj filen. Den förvaras krypterad, och ingen kan läsa den här igen.",
+    "fileChoose": "Välj filen",
+    "key": "Auth key från Tailscale",
+    "keyHint": "Den förvaras krypterad. Tailscale loggar ut enheter efter 180 dagar: för att undvika det, stäng av nyckelns utgångsdatum för Bragnans enhet under “Machines”.",
+    "kept": "Sparat. Fyll i detta för att ersätta det.",
+    "device": "Enhet att gå ut via",
+    "deviceHint": "Enheterna i ditt Tailscale-nätverk som låter andra gå ut via dem.",
+    "deviceOff": "Av",
+    "deviceNone": "Ingen enhet låter andra gå ut via den än. Kontrollera steg 2 och 3 på enheten hemma, och försök sedan igen.",
+    "deviceUse": "Använd den här",
+    "uses": "Vad som går genom den",
+    "use": {
+      "pages": "Läsning av sidor",
+      "browser": "Webbläsaren",
+      "apis": "Anslutna API:er",
+      "code": "Program"
+    },
+    "useHint": {
+      "pages": "Sidor och dokument som din assistent läser.",
+      "browser": "När din assistent öppnar en webbplats och klickar i den.",
+      "apis": "Tjänsterna som är anslutna under “API:er”.",
+      "code": "Program i sandlådan som får nå internet."
+    },
+    "rule": "När",
+    "rules": {
+      "refused": "När en webbplats nekar servern",
+      "sites": "Endast för vissa webbplatser",
+      "always": "Alltid"
+    },
+    "ruleHint": {
+      "refused": "Servern försöker först. Om dess adress nekas prövas internetutgången en gång. Ingenting blir långsammare.",
+      "sites": "Dessa webbplatser ser alltid internetutgången, de andra ser servern.",
+      "always": "Alla webbplatser ser internetutgången. Sidorna kommer i dess hastighet."
+    },
+    "codeRefused": "Ett program säger inte att en webbplats nekade det: med det här valet går program ut via servern.",
+    "sites": "Webbplatser",
+    "sitesHint": "En per rad. Det som ligger under en webbplats räknas också: shop.example.com med example.com.",
+    "sitesShort": "{count, plural, one {För # webbplats} other {För # webbplatser}}",
+    "note": "Varje webbplats egna regler gäller fortfarande, och du ansvarar för det som går igenom. Den som driver internetutgången ser vilka webbplatser som besöks, aldrig vad du skriver där.",
+    "saveCheck": "Spara och kontrollera",
+    "again": "Kontrollera igen",
+    "edit": "Redigera",
+    "editOf": "Redigera {name}",
+    "check": "Kontrollera",
+    "checkOf": "Kontrollera {name}",
+    "remove": "Ta bort {name}",
+    "removeConfirm": "Ta bort {name}? Webbplatser ser serverns adress igen.",
+    "enabled": "Använd {name}",
+    "close": "Klar",
+    "checking": "Går ut via {name}…",
+    "checkingHint": "Första gången kan ta upp till en minut.",
+    "found": "Det fungerar: webbplatser ser {address}",
+    "foundIn": "Det fungerar: webbplatser ser {address} ({country})",
+    "seen": "Webbplatser ser {address}",
+    "seenIn": "Webbplatser ser {address} ({country})",
+    "checkedAt": "kontrollerad {date}",
+    "never": "Om den slutar fungera går inget ut via servern i stället: din assistent säger till.",
+    "status": {
+      "unchecked": "Inte kontrollerad",
+      "ok": "Fungerar",
+      "same_address": "Döljer inte servern",
+      "device": "Välj en enhet",
+      "failed": "Fungerar inte",
+      "off": "Av"
+    },
+    "why": {
+      "unchecked": "Kontrollera den för att se vilken adress webbplatser ser.",
+      "ok": "Vid den senaste kontrollen såg webbplatser dess adress.",
+      "same_address": "Webbplatser ser fortfarande serverns adress, så den används inte. Kontrollera att enheten hemma, eller proxyn, verkligen släpper igenom trafiken.",
+      "unreachable": "Inget svar. Kontrollera att den är på, och dess adress.",
+      "login": "Användarnamnet, lösenordet eller nyckeln nekas.",
+      "site": "Den svarar, men når ingen webbplats.",
+      "address": "Dess adress finns inte på det offentliga internet.",
+      "protocol": "Den svarar inte som en proxy gör. Prova den andra typen.",
+      "device": "Välj enheten hemma att gå ut via.",
+      "device_off": "Enheten hemma är avstängd eller kan inte hittas. Slå på den och kontrollera igen."
+    },
+    "refused": {
+      "title": "{site} nekar serverns adress",
+      "about": "Webbplatser gör ofta så mot servrar. Om de såg adressen hemma hos dig, eller ett VPN:s, skulle det kunna fungera.",
+      "setUp": "Ställ in en internetutgång",
+      "turnOn": "Använd “{name}” för denna webbplats",
+      "turnedOn": "“{name}” används nu när en webbplats nekar servern. Fråga igen.",
+      "retry": "Fråga igen"
     }
   },
   "support": {

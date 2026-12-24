@@ -1532,7 +1532,7 @@
       "wireguard_file": "This is not a WireGuard file.",
       "wireguard_route": "This file does not let all traffic through: its “AllowedIPs” must be 0.0.0.0/0.",
       "wireguard_endpoint": "This file does not say where to connect (its “Endpoint”).",
-      "again": "Type it again: it is never sent to another address by itself.",
+      "again": "Type it again: Bragnan does not send it to another address without you.",
       "no_room": "This server has no room left for this archive. Free some space, then try again."
     },
     "payload_too_large": "This is larger than allowed.",
@@ -10905,8 +10905,8 @@
     "fromInstanceIntro": "An administrator set these up for everyone. Yours are taken first.",
     "add": "Add a way out",
     "empty": "No way out yet: every site sees the address of the server.",
-    "start": "The best address is the one of your home, and it is free",
-    "startHint": "Sites expect visitors from homes. They often refuse servers, and VPN services too.",
+    "start": "The best address is your home’s, and it is free",
+    "startHint": "Sites expect visitors who are at home. They often refuse servers, and VPN services too.",
     "others": "See the other choices",
     "order": "For each use, the first one that is on is taken.",
     "free": "Free",
@@ -10936,7 +10936,7 @@
         "name": "My home, with my internet box",
         "about": "Your box gives you a file, and nothing else has to stay on. It must have a WireGuard server.",
         "one": "In the settings of your box, open the VPN server and turn on WireGuard.",
-        "two": "Add a device for Bragnan: never use the file of your phone twice.",
+        "two": "Add a device for Bragnan: do not reuse the file of your phone.",
         "three": "Download its file and choose it here."
       },
       "home_pi": {
@@ -10976,7 +10976,7 @@
     "kept": "Kept. Fill this in to replace it.",
     "device": "Device to go out by",
     "deviceHint": "The devices of your Tailscale network that let others go out by them.",
-    "deviceOff": "Off",
+    "deviceOff": "Switched off",
     "deviceNone": "No device lets others go out by it yet. Check steps 2 and 3 on the device at home, then try again.",
     "deviceUse": "Go out by it",
     "uses": "What goes through it",
@@ -11001,7 +11001,7 @@
     "ruleHint": {
       "refused": "The server tries first. If its address is refused, the way out is tried once. Nothing gets slower.",
       "sites": "These sites always see the way out, the others the server.",
-      "always": "Every site sees the way out. Everything is as fast as it is."
+      "always": "Every site sees the way out. Pages come at its speed."
     },
     "codeRefused": "Programs do not say that a site refused them: with this choice, they go out by the server.",
     "sites": "Sites",

@@ -339,6 +339,8 @@
       "retention": "Grenzen und Aufbewahrung",
       "network": "Netzwerk und Vertrauen",
       "localModels": "Lokale Modelle",
+      "waysOut": "Internet-Ausgänge",
+      "sharedWaysOut": "Internet-Ausgänge",
       "support": "Support"
     },
     "appearance": "Darstellung",
@@ -1527,6 +1529,10 @@
       "no_known_column": "Diese Tabelle hat keine der Spalten, die das Modell kennt.",
       "not_set_up": "Dieser Dienst ist auf diesem Server nicht eingerichtet.",
       "too_few": "Es gibt noch nicht genug.",
+      "wireguard_file": "Dies ist keine WireGuard-Datei.",
+      "wireguard_route": "Diese Datei lässt nicht den gesamten Verkehr durch: Ihre „AllowedIPs“ müssen 0.0.0.0/0 sein.",
+      "wireguard_endpoint": "Diese Datei gibt nicht an, wohin eine Verbindung hergestellt werden soll (ihr „Endpoint“).",
+      "again": "Gib es erneut ein: Bragnan sendet es nicht ohne dich an eine andere Adresse.",
       "no_room": "Auf diesem Server ist kein Platz mehr für dieses Archiv. Gib etwas Speicherplatz frei und versuche es erneut."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
@@ -6072,6 +6078,8 @@
       "refused": "Die API hat mit einem Fehler geantwortet.",
       "https_required": "Gib eine Adresse ein, die mit https:// beginnt.",
       "not_graphql": "Diese Adresse antwortet nicht wie eine GraphQL-API.",
+      "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
+      "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs.",
       "not_openapi": "Dies ist kein OpenAPI-Dokument (Version 2 oder 3, JSON oder YAML).",
       "no_operations": "Dieses Dokument listet nichts auf, was die API tun kann.",
       "no_schema": "Die API zeigt ihr Schema nicht an.",
@@ -7760,6 +7768,11 @@
         "name": "Signal-Dienst (signal-cli)",
         "what": "Ermöglicht dem Assistenten, über Signal zu schreiben und zu antworten, als ein mit einem Telefon verknüpftes Signal-Konto. Nach dem Start richtest du Signal in der Verwaltung unter „Verbundene Dienste“ ein und verknüpfst dann das Telefon.",
         "removing": "Der Assistent antwortet nicht mehr über Signal. Die Schlüssel des Kontos bleiben auf der Festplatte und werden wiederhergestellt, wenn du den Dienst erneut installierst."
+      },
+      "tunnels": {
+        "name": "Tunnel (WireGuard, Tailscale)",
+        "what": "Lässt den Assistenten Websites über eine Verbindung zu Hause oder ein VPN erreichen, wenn eine Website die Adresse dieses Servers ablehnt. Sobald es läuft, richtet jeder seinen eigenen Ausgang unter „Mein Bragnan“, „Internet-Ausgänge“ ein.",
+        "removing": "Die Internet-Ausgänge über WireGuard oder Tailscale funktionieren dann nicht mehr, und was nur über sie läuft, hört mit ihnen auf: Nichts geht stattdessen direkt hinaus. Sie kommen zurück, wenn du es wieder installierst."
       }
     },
     "backups": {
@@ -8425,7 +8438,10 @@
       "admin_user_role_changed": "Einem Konto eine andere Rolle gegeben",
       "admin_autonomy_changed": "Geändert, wie viel Bragnan ohne Nachfragen tut",
       "admin_kits_install": "Hat die Installation eines Wissenschaftskits angefordert",
-      "admin_kits_remove": "Hat ein Wissenschaftskit deinstalliert"
+      "admin_kits_remove": "Hat ein Wissenschaftskit deinstalliert",
+      "way_out_added": "Internet-Ausgang hinzugefügt",
+      "way_out_changed": "Internet-Ausgang geändert",
+      "way_out_removed": "Internet-Ausgang entfernt"
     },
     "areas": {
       "admin": "die Verwaltung",
@@ -10878,6 +10894,165 @@
       "made": "Öffnen, was es erstellt hat",
       "place": "{place} öffnen",
       "details": "Alles ansehen, was es getan hat"
+    }
+  },
+  "waysOut": {
+    "title": "Internet-Ausgänge",
+    "intro": "Manche Websites lehnen alles ab, was von einem Server kommt. Mit einem anderen Internet-Ausgang sehen sie eine andere Adresse: zum Beispiel die deines Zuhauses.",
+    "sharedTitle": "Internet-Ausgänge für alle",
+    "sharedIntro": "Sie dienen allen Mitgliedern dieser Instanz. Der eigene Ausgang eines Mitglieds hat Vorrang.",
+    "fromInstance": "Von deiner Instanz",
+    "fromInstanceIntro": "Ein Administrator hat diese für alle eingerichtet. Deine eigenen haben Vorrang.",
+    "add": "Internet-Ausgang hinzufügen",
+    "empty": "Noch kein Internet-Ausgang: Alle Websites sehen die Adresse des Servers.",
+    "start": "Die beste Adresse ist die deines Zuhauses, und sie ist kostenlos",
+    "startHint": "Websites erwarten Besucher, die zu Hause sind. Server lehnen sie oft ab, und VPN-Dienste auch.",
+    "others": "Weitere Optionen anzeigen",
+    "order": "Für jede Nutzung gilt der erste, der eingeschaltet ist.",
+    "free": "Kostenlos",
+    "freeInfo": "Kostet nichts.",
+    "limits": "Kostenlos mit Grenzen",
+    "limitsInfo": "Ein kostenloser Tarif mit begrenztem Datenvolumen oder begrenzter Auswahl.",
+    "paid": "Kostenpflichtig",
+    "paidInfo": "Erfordert ein Abonnement bei diesem Dienst.",
+    "own": "Deine eigene Verbindung",
+    "vpns": "VPN- und Proxy-Dienste",
+    "needsTunnels": "Benötigt den Teil „Tunnel“ des Servers, der nicht installiert ist.",
+    "tunnelsMissing": "Tailscale und WireGuard benötigen den Teil „Tunnel“ des Servers, der nicht installiert ist.",
+    "tunnelsAsk": "Ein Administrator kann ihn installieren.",
+    "tunnelsInstall": "Installieren",
+    "service": "Hinaus über",
+    "chooseService": "Dienst auswählen",
+    "services": {
+      "home_tailscale": {
+        "name": "Mein Zuhause, mit Tailscale",
+        "about": "Ein Computer, ein Apple TV oder ein kleines Gerät, das zu Hause eingeschaltet bleibt. An deinem Router ändert sich nichts.",
+        "one": "Installiere Tailscale auf einem Gerät, das zu Hause eingeschaltet bleibt, und melde dich an.",
+        "two": "Öffne in der App auf diesem Gerät „Exit node“ und wähle „Run as exit node“.",
+        "three": "Öffne auf der Website von Tailscale „Machines“, dann die Einstellungen dieses Geräts, und erlaube es als Exit Node.",
+        "four": "Erzeuge dort unter „Settings“, dann „Keys“, einen Auth-Schlüssel und füge ihn hier ein."
+      },
+      "home_router": {
+        "name": "Mein Zuhause, mit meinem Router",
+        "about": "Dein Router gibt dir eine Datei, und sonst muss nichts eingeschaltet bleiben. Er braucht einen WireGuard-Server.",
+        "one": "Öffne in den Einstellungen deines Routers den VPN-Server und aktiviere WireGuard.",
+        "two": "Füge ein Gerät für Bragnan hinzu: Verwende nicht die Datei deines Handys.",
+        "three": "Lade die Datei herunter und wähle sie hier aus."
+      },
+      "home_pi": {
+        "name": "Mein Zuhause, mit einem Raspberry Pi",
+        "about": "Für Router ohne VPN-Server: PiVPN gibt dir eine WireGuard-Datei.",
+        "one": "Installiere PiVPN auf dem Raspberry Pi und wähle WireGuard.",
+        "two": "Leite auf deinem Router den Port, den PiVPN angibt, an den Raspberry Pi weiter.",
+        "three": "Füge einen Client für Bragnan mit „pivpn add“ hinzu und wähle hier die Datei aus."
+      },
+      "own_proxy": {
+        "name": "Mein eigener Proxy",
+        "about": "Ein HTTP- oder SOCKS5-Proxy, den du schon hast, mit einer öffentlichen Adresse."
+      },
+      "other_vpn": {
+        "name": "Ein anderes VPN",
+        "about": "Jeder Dienst, der eine WireGuard-Datei bereitstellt."
+      }
+    },
+    "vpnFile": "Erstelle in deinem dortigen Konto eine WireGuard-Konfigurationsdatei für einen Router oder für Linux und wähle sie hier aus.",
+    "vpnLogin": "Suche in deinem dortigen Konto nach der Adresse und den Anmeldedaten des Proxys. Diese sind oft nicht die deines Kontos.",
+    "vpnWarning": "Strenge Websites lehnen oft auch die Adressen von VPN-Diensten ab. Die deines Zuhauses funktioniert häufiger, und sie ist kostenlos.",
+    "guide": "Anleitung des Dienstes lesen",
+    "guideOf": "Anleitung für {name}",
+    "label": "Name",
+    "labelHint": "Wenn leer, der Name des Dienstes.",
+    "kind": "Art des Proxys",
+    "host": "Adresse",
+    "hostHint": "Du kannst eine vollständige Adresse mit Port und Anmeldedaten einfügen.",
+    "port": "Port",
+    "username": "Benutzername (optional)",
+    "password": "Passwort (optional)",
+    "file": "WireGuard-Datei",
+    "fileHint": "Füge den Text ein oder wähle die Datei. Sie wird verschlüsselt aufbewahrt, und niemand kann sie hier wieder lesen.",
+    "fileChoose": "Datei auswählen",
+    "key": "Auth-Schlüssel von Tailscale",
+    "keyHint": "Er wird verschlüsselt aufbewahrt. Tailscale meldet Geräte nach 180 Tagen ab: Um das zu vermeiden, schalte unter „Machines“ den Ablauf des Schlüssels für Bragnans Gerät aus.",
+    "kept": "Gespeichert. Fülle dies aus, um es zu ersetzen.",
+    "device": "Gerät, über das es hinausgeht",
+    "deviceHint": "Die Geräte deines Tailscale-Netzwerks, die andere über sich hinauslassen.",
+    "deviceOff": "Aus",
+    "deviceNone": "Noch kein Gerät lässt andere über sich hinaus. Prüfe die Schritte 2 und 3 auf dem Gerät zu Hause und versuche es dann erneut.",
+    "deviceUse": "Dieses nehmen",
+    "uses": "Was darüber läuft",
+    "use": {
+      "pages": "Seiten lesen",
+      "browser": "Der Browser",
+      "apis": "Verbundene APIs",
+      "code": "Programme"
+    },
+    "useHint": {
+      "pages": "Seiten und Dokumente, die dein Assistent liest.",
+      "browser": "Wenn dein Assistent eine Website öffnet und darin klickt.",
+      "apis": "Die unter „APIs“ verbundenen Dienste.",
+      "code": "Programme der Sandbox, die ins Internet dürfen."
+    },
+    "rule": "Wann",
+    "rules": {
+      "refused": "Wenn eine Website den Server ablehnt",
+      "sites": "Nur für bestimmte Websites",
+      "always": "Immer"
+    },
+    "ruleHint": {
+      "refused": "Der Server versucht es zuerst. Wird seine Adresse abgelehnt, wird der Internet-Ausgang einmal versucht. Nichts wird langsamer.",
+      "sites": "Diese Websites sehen immer den Internet-Ausgang, die anderen den Server.",
+      "always": "Alle Websites sehen den Internet-Ausgang. Seiten kommen in seiner Geschwindigkeit an."
+    },
+    "codeRefused": "Ein Programm meldet nicht, dass eine Website es abgelehnt hat: Mit dieser Wahl gehen Programme über den Server hinaus.",
+    "sites": "Websites",
+    "sitesHint": "Eine pro Zeile. Was zu einer Website gehört, zählt auch: shop.example.com mit example.com.",
+    "sitesShort": "{count, plural, one {Für # Website} other {Für # Websites}}",
+    "note": "Die Regeln jeder Website gelten weiterhin, und du bist verantwortlich für das, was darüber läuft. Wer den Internet-Ausgang betreibt, sieht, welche Websites besucht werden, aber nie, was du dort schreibst.",
+    "saveCheck": "Speichern und prüfen",
+    "again": "Erneut prüfen",
+    "edit": "Bearbeiten",
+    "editOf": "{name} bearbeiten",
+    "check": "Prüfen",
+    "checkOf": "{name} prüfen",
+    "remove": "{name} entfernen",
+    "removeConfirm": "{name} entfernen? Websites sehen dann wieder die Adresse des Servers.",
+    "enabled": "{name} verwenden",
+    "close": "Fertig",
+    "checking": "Es geht hinaus über {name}…",
+    "checkingHint": "Das erste Mal kann bis zu einer Minute dauern.",
+    "found": "Es funktioniert: Websites sehen {address}",
+    "foundIn": "Es funktioniert: Websites sehen {address} ({country})",
+    "seen": "Websites sehen {address}",
+    "seenIn": "Websites sehen {address} ({country})",
+    "checkedAt": "geprüft {date}",
+    "never": "Wenn er nicht mehr funktioniert, geht nichts stattdessen über den Server hinaus: Dein Assistent sagt es dir.",
+    "status": {
+      "unchecked": "Nicht geprüft",
+      "ok": "Funktioniert",
+      "same_address": "Verbirgt den Server nicht",
+      "device": "Gerät wählen",
+      "failed": "Funktioniert nicht",
+      "off": "Aus"
+    },
+    "why": {
+      "unchecked": "Prüfe ihn, um zu sehen, welche Adresse Websites sehen.",
+      "ok": "Bei der letzten Prüfung sahen Websites seine Adresse.",
+      "same_address": "Websites sehen immer noch die Adresse des Servers, daher wird er nicht verwendet. Prüfe, ob das Gerät zu Hause oder der Proxy den Datenverkehr wirklich durchlässt.",
+      "unreachable": "Keine Antwort. Prüfe, ob er eingeschaltet ist und ob seine Adresse stimmt.",
+      "login": "Der Benutzername, das Passwort oder der Schlüssel wird abgelehnt.",
+      "site": "Er antwortet, erreicht aber keine Website.",
+      "address": "Seine Adresse befindet sich nicht im öffentlichen Internet.",
+      "protocol": "Er antwortet nicht wie ein Proxy. Versuche die andere Art.",
+      "device": "Wähle das Gerät zu Hause, über das es hinausgeht.",
+      "device_off": "Das Gerät zu Hause ist ausgeschaltet oder nicht zu finden. Schalte es ein und prüfe erneut."
+    },
+    "refused": {
+      "title": "{site} lehnt die Adresse des Servers ab",
+      "about": "Websites tun das oft bei Servern. Wenn sie die Adresse deines Zuhauses oder die eines VPNs sähen, könnte es klappen.",
+      "setUp": "Internet-Ausgang einrichten",
+      "turnOn": "„{name}“ für diese Website verwenden",
+      "turnedOn": "„{name}“ wird jetzt verwendet, wenn eine Website den Server ablehnt. Frag noch einmal.",
+      "retry": "Noch einmal fragen"
     }
   },
   "support": {

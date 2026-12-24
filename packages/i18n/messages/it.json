@@ -1532,7 +1532,7 @@
       "wireguard_file": "Questo non è un file WireGuard.",
       "wireguard_route": "Questo file non lascia passare tutto il traffico: i suoi “AllowedIPs” devono essere 0.0.0.0/0.",
       "wireguard_endpoint": "Questo file non indica dove connettersi (il suo “Endpoint”).",
-      "again": "Riscrivilo: non viene mai inviato a un altro indirizzo da solo.",
+      "again": "Scrivilo di nuovo: Bragnan non lo invia a un altro indirizzo senza di te.",
       "no_room": "Questo server non ha spazio sufficiente per questo archivio. Libera un po' di spazio e riprova."
     },
     "payload_too_large": "Supera la dimensione consentita.",
@@ -6078,7 +6078,7 @@
       "refused": "L'API ha risposto con un errore.",
       "https_required": "Inserisci un indirizzo che inizi con https://.",
       "not_graphql": "Questo indirizzo non risponde come un'API GraphQL.",
-      "way_out": "La via d'uscita scelta per le API non lascia passare nulla. Controllala o disattivala in Vie d'uscita.",
+      "way_out": "La via d'uscita scelta per le API non ha lasciato passare nulla. Controllala o disattivala in Vie d'uscita.",
       "address_refused": "Questa API rifiuta l'indirizzo del server. Una via d'uscita può aiutare: scegline una per le API in Vie d'uscita.",
       "not_openapi": "Questo non è un documento OpenAPI (versione 2 o 3, JSON o YAML).",
       "no_operations": "Questo documento non elenca nulla che l'API possa fare.",
@@ -7771,8 +7771,8 @@
       },
       "tunnels": {
         "name": "Tunnel (WireGuard, Tailscale)",
-        "what": "Consente all'assistente di raggiungere siti web tramite una connessione domestica o una VPN, quando un sito rifiuta l'indirizzo di questo server. Una volta attivo, ogni persona configura la propria in My Bragnan, Vie d'uscita.",
-        "removing": "Le vie d'uscita tramite WireGuard o Tailscale smettono di funzionare, e ciò che passa solo attraverso di loro si ferma con loro: niente va direttamente al loro posto. Tornano se lo installi di nuovo."
+        "what": "Permette all'assistente di raggiungere siti web tramite una connessione di casa o una VPN, quando un sito rifiuta l'indirizzo di questo server. Una volta attivo, ogni persona configura la propria in Il mio Bragnan, Vie d'uscita.",
+        "removing": "Le vie d'uscita tramite WireGuard o Tailscale smettono di funzionare, e ciò che passa solo da lì si ferma con loro: niente esce direttamente al loro posto. Tornano se lo installi di nuovo."
       }
     },
     "backups": {
@@ -10900,21 +10900,21 @@
     "title": "Vie d'uscita",
     "intro": "Alcuni siti rifiutano tutto ciò che proviene da un server. Con una via d'uscita, vedono un altro indirizzo: quello di casa tua, per esempio.",
     "sharedTitle": "Vie d'uscita per tutti",
-    "sharedIntro": "Servono ogni membro di questa istanza. La via d'uscita personale di un membro viene presa prima di queste.",
+    "sharedIntro": "Servono a tutti i membri di questa istanza. Quella di un membro viene usata prima di queste.",
     "fromInstance": "Dalla tua istanza",
-    "fromInstanceIntro": "Un amministratore le ha configurate per tutti. Le tue vengono prese per prime.",
+    "fromInstanceIntro": "Un amministratore le ha configurate per tutti. Le tue vengono usate per prime.",
     "add": "Aggiungi una via d'uscita",
-    "empty": "Nessuna via d'uscita ancora: ogni sito vede l'indirizzo del server.",
-    "start": "Il miglior indirizzo è quello di casa tua, ed è gratuito",
-    "startHint": "I siti si aspettano visitatori da case. Spesso rifiutano server e anche servizi VPN.",
+    "empty": "Ancora nessuna via d'uscita: tutti i siti vedono l'indirizzo del server.",
+    "start": "L'indirizzo migliore è quello di casa tua, ed è gratuito",
+    "startHint": "I siti si aspettano visitatori che sono a casa. Spesso rifiutano i server, e anche i servizi VPN.",
     "others": "Vedi le altre scelte",
-    "order": "Per ogni utilizzo, viene presa la prima che è attiva.",
-    "free": "Gratuita",
+    "order": "Per ogni uso vale la prima che è attiva.",
+    "free": "Gratis",
     "freeInfo": "Non costa nulla.",
-    "limits": "Gratuita con limiti",
-    "limitsInfo": "Un piano gratuito con una quantità limitata di traffico o scelta.",
+    "limits": "Gratis con limiti",
+    "limitsInfo": "Un piano gratuito con traffico o scelta limitati.",
     "paid": "A pagamento",
-    "paidInfo": "Richiede un abbonamento con questo servizio.",
+    "paidInfo": "Richiede un abbonamento a questo servizio.",
     "own": "La tua connessione",
     "vpns": "Servizi VPN e proxy",
     "needsTunnels": "Necessita della parte “Tunnel” del server, che non è installata.",
@@ -10926,28 +10926,28 @@
     "services": {
       "home_tailscale": {
         "name": "Casa mia, con Tailscale",
-        "about": "Un computer, un Apple TV o un piccolo dispositivo che rimane acceso a casa. Niente da cambiare sul tuo modem.",
+        "about": "Un computer, una Apple TV o un piccolo dispositivo che resta acceso a casa. Niente da cambiare sul tuo router.",
         "one": "Installa Tailscale su un dispositivo che rimane acceso a casa e accedi.",
-        "two": "Nell'app su quel dispositivo, apri “Nodo di uscita” e scegli “Esegui come nodo di uscita”.",
-        "three": "Sul sito web di Tailscale, apri “Macchine”, poi le impostazioni di quel dispositivo e permettilo come nodo di uscita.",
-        "four": "Sempre lì, in “Impostazioni” poi “Chiavi”, genera una chiave di autenticazione e incollala qui."
+        "two": "Nell'app su quel dispositivo, apri “Exit node” e scegli “Run as exit node”.",
+        "three": "Sul sito di Tailscale, apri “Machines”, poi le impostazioni di quel dispositivo, e autorizzalo come exit node.",
+        "four": "Sempre lì, in “Settings” e poi “Keys”, genera una chiave di autenticazione e incollala qui."
       },
       "home_router": {
-        "name": "Casa mia, con il mio modem",
-        "about": "Il tuo modem ti fornisce un file e nient'altro deve rimanere acceso. Deve avere un server WireGuard.",
-        "one": "Nelle impostazioni del tuo modem, apri il server VPN e attiva WireGuard.",
-        "two": "Aggiungi un dispositivo per Bragnan: non usare mai il file del tuo telefono due volte.",
+        "name": "Casa mia, con il mio router",
+        "about": "Il tuo router ti fornisce un file e nient'altro deve restare acceso. Deve avere un server WireGuard.",
+        "one": "Nelle impostazioni del tuo router, apri il server VPN e attiva WireGuard.",
+        "two": "Aggiungi un dispositivo per Bragnan: non riutilizzare il file del tuo telefono.",
         "three": "Scarica il suo file e sceglilo qui."
       },
       "home_pi": {
-        "name": "La mia casa, con un Raspberry Pi",
-        "about": "Per modem senza server VPN: PiVPN ti fornisce un file WireGuard.",
+        "name": "Casa mia, con un Raspberry Pi",
+        "about": "Per i router senza server VPN: PiVPN ti fornisce un file WireGuard.",
         "one": "Installa PiVPN sul Raspberry Pi e scegli WireGuard.",
-        "two": "Sul tuo modem, inoltra la porta fornita da PiVPN al Raspberry Pi.",
+        "two": "Sul tuo router, inoltra al Raspberry Pi la porta indicata da PiVPN.",
         "three": "Aggiungi un client per Bragnan con “pivpn add” e scegli il suo file qui."
       },
       "own_proxy": {
-        "name": "Il mio proxy personale",
+        "name": "Il mio proxy",
         "about": "Un proxy HTTP o SOCKS5 che già possiedi, con un indirizzo pubblico."
       },
       "other_vpn": {
@@ -10955,42 +10955,42 @@
         "about": "Qualsiasi servizio che fornisce un file WireGuard."
       }
     },
-    "vpnFile": "Nel tuo account, crea un file di configurazione WireGuard per un router o per Linux, e sceglilo qui.",
-    "vpnLogin": "Nel tuo account, cerca l'indirizzo e il login del proxy. Spesso non sono quelli del tuo account.",
-    "vpnWarning": "I siti restrittivi spesso rifiutano anche gli indirizzi dei servizi VPN. Quello della tua casa funziona più spesso ed è gratuito.",
+    "vpnFile": "Nel tuo account presso di loro, crea un file di configurazione WireGuard, per un router o per Linux, e sceglilo qui.",
+    "vpnLogin": "Nel tuo account presso di loro, cerca l'indirizzo e le credenziali del proxy. Spesso non sono quelle del tuo account.",
+    "vpnWarning": "I siti severi rifiutano spesso anche gli indirizzi dei servizi VPN. Quello di casa tua funziona più spesso, ed è gratuito.",
     "guide": "Leggi la loro guida",
     "guideOf": "Guida per {name}",
     "label": "Nome",
-    "labelHint": "Lasciato vuoto, il nome del servizio.",
+    "labelHint": "Se lo lasci vuoto, il nome del servizio.",
     "kind": "Tipo di proxy",
     "host": "Indirizzo",
-    "hostHint": "Puoi incollare un intero indirizzo, con la sua porta e il suo login.",
+    "hostHint": "Puoi incollare un indirizzo intero, con la porta e le credenziali.",
     "port": "Porta",
     "username": "Nome utente (opzionale)",
     "password": "Password (opzionale)",
     "file": "File WireGuard",
-    "fileHint": "Incolla il suo testo o scegli il file. Viene conservato crittografato e nessuno può più leggerlo qui.",
+    "fileHint": "Incolla il testo o scegli il file. Viene conservato cifrato, e nessuno può rileggerlo qui.",
     "fileChoose": "Scegli il file",
     "key": "Chiave di autenticazione Tailscale",
-    "keyHint": "Viene conservata crittografata. Tailscale disconnette i dispositivi dopo 180 giorni: per evitarlo, disattiva la scadenza della chiave per il dispositivo di Bragnan in “Macchine”.",
+    "keyHint": "Viene conservata cifrata. Tailscale disconnette i dispositivi dopo 180 giorni: per evitarlo, disattiva la scadenza della chiave per il dispositivo di Bragnan in “Machines”.",
     "kept": "Conservato. Compila questo campo per sostituirlo.",
-    "device": "Dispositivo di uscita",
-    "deviceHint": "I dispositivi della tua rete Tailscale che permettono ad altri di uscire attraverso di essi.",
+    "device": "Dispositivo da cui uscire",
+    "deviceHint": "I dispositivi della tua rete Tailscale che permettono ad altri di uscire da lì.",
     "deviceOff": "Spento",
-    "deviceNone": "Nessun dispositivo permette ancora ad altri di uscire attraverso di esso. Controlla i passaggi 2 e 3 sul dispositivo a casa, poi riprova.",
-    "deviceUse": "Esci attraverso di esso",
-    "uses": "Cosa passa attraverso",
+    "deviceNone": "Nessun dispositivo permette ancora ad altri di uscire da lì. Controlla i passaggi 2 e 3 sul dispositivo a casa, poi riprova.",
+    "deviceUse": "Esci da qui",
+    "uses": "Cosa ci passa",
     "use": {
-      "pages": "Lettura di pagine",
+      "pages": "La lettura delle pagine",
       "browser": "Il browser",
-      "apis": "API connesse",
-      "code": "Programmi"
+      "apis": "Le API connesse",
+      "code": "I programmi"
     },
     "useHint": {
       "pages": "Pagine e documenti letti dal tuo assistente.",
       "browser": "Quando il tuo assistente apre un sito e ci clicca dentro.",
       "apis": "I servizi connessi in “API”.",
-      "code": "Programmi della sandbox che possono raggiungere internet."
+      "code": "I programmi della sandbox che possono raggiungere internet."
     },
     "rule": "Quando",
     "rules": {
@@ -10999,15 +10999,15 @@
       "always": "Sempre"
     },
     "ruleHint": {
-      "refused": "Il server prova prima. Se il suo indirizzo viene rifiutato, la via d'uscita viene tentata una volta. Niente rallenta.",
+      "refused": "Il server prova per primo. Se il suo indirizzo viene rifiutato, la via d'uscita viene provata una volta. Niente rallenta.",
       "sites": "Questi siti vedono sempre la via d'uscita, gli altri il server.",
-      "always": "Ogni sito vede la via d'uscita. Tutto è veloce quanto lo è."
+      "always": "Tutti i siti vedono la via d'uscita. Le pagine arrivano alla sua velocità."
     },
-    "codeRefused": "I programmi non dicono che un sito li ha rifiutati: con questa scelta, escono tramite il server.",
+    "codeRefused": "Un programma non dice che un sito lo ha rifiutato: con questa scelta, i programmi escono dal server.",
     "sites": "Siti",
     "sitesHint": "Uno per riga. Conta anche ciò che è sotto un sito: shop.example.com con example.com.",
     "sitesShort": "{count, plural, one {Per # sito} other {Per # siti}}",
-    "note": "Le regole di ogni sito rimangono valide e tu rispondi di ciò che passa. Chi gestisce l'uscita vede quali siti vengono visitati, mai cosa scrivi lì.",
+    "note": "Le regole di ogni sito restano valide, e di ciò che passa rispondi tu. Chi gestisce la via d'uscita vede quali siti vengono visitati, mai cosa ci scrivi.",
     "saveCheck": "Salva e verifica",
     "again": "Verifica di nuovo",
     "edit": "Modifica",
@@ -11024,34 +11024,34 @@
     "foundIn": "Funziona: i siti vedono {address} ({country})",
     "seen": "I siti vedono {address}",
     "seenIn": "I siti vedono {address} ({country})",
-    "checkedAt": "verificato il {date}",
-    "never": "Se smette di funzionare, nulla esce tramite il server al suo posto: il tuo assistente te lo comunica.",
+    "checkedAt": "verificata {date}",
+    "never": "Se smette di funzionare, niente esce dal server al suo posto: il tuo assistente te lo dice.",
     "status": {
-      "unchecked": "Non verificato",
+      "unchecked": "Non verificata",
       "ok": "Funziona",
       "same_address": "Non nasconde il server",
       "device": "Scegli un dispositivo",
       "failed": "Non funziona",
-      "off": "Spento"
+      "off": "Disattivata"
     },
     "why": {
-      "unchecked": "Verificalo per vedere quale indirizzo vedono i siti.",
+      "unchecked": "Verificala per sapere quale indirizzo vedono i siti.",
       "ok": "All'ultima verifica, i siti vedevano il suo indirizzo.",
-      "same_address": "I siti vedono ancora l'indirizzo del server, quindi non viene utilizzato. Verifica che il dispositivo a casa, o il proxy, faccia davvero passare il traffico.",
-      "unreachable": "Non risponde. Verifica che sia acceso e il suo indirizzo.",
+      "same_address": "I siti vedono ancora l'indirizzo del server, quindi non viene usata. Controlla che il dispositivo a casa, o il proxy, lasci davvero passare il traffico.",
+      "unreachable": "Non risponde. Controlla che sia accesa, e il suo indirizzo.",
       "login": "Rifiuta il nome utente, la password o la chiave.",
-      "site": "Risponde, ma non raggiunge alcun sito.",
+      "site": "Risponde, ma non raggiunge nessun sito.",
       "address": "Il suo indirizzo non è su internet pubblico.",
       "protocol": "Non risponde come farebbe un proxy. Prova l'altro tipo.",
-      "device": "Scegli il dispositivo a casa per uscire.",
-      "device_off": "Il dispositivo a casa è spento o non può essere trovato. Accendilo e verifica di nuovo."
+      "device": "Scegli il dispositivo a casa da cui uscire.",
+      "device_off": "Il dispositivo a casa è spento o non si trova. Accendilo e verifica di nuovo."
     },
     "refused": {
       "title": "{site} rifiuta l'indirizzo del server",
-      "about": "I siti spesso fanno questo ai server. Se vedessero l'indirizzo di casa tua o di una VPN, potrebbe funzionare.",
-      "setUp": "Configura un'uscita",
+      "about": "I siti lo fanno spesso con i server. Se vedessero l'indirizzo di casa tua, o quello di una VPN, potrebbe funzionare.",
+      "setUp": "Configura una via d'uscita",
       "turnOn": "Usa “{name}” per questo sito",
-      "turnedOn": "“{name}” è ora utilizzato quando un sito rifiuta il server. Chiedi di nuovo.",
+      "turnedOn": "“{name}” ora si usa quando un sito rifiuta il server. Chiedi di nuovo.",
       "retry": "Chiedi di nuovo"
     }
   },
