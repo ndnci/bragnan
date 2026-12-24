@@ -43,6 +43,7 @@ pub enum Target {
     },
 }
 
+#[cfg(test)]
 impl Target {
     /// Where on the screen, when it is known.
     pub fn at(&self) -> Option<(i32, i32)> {

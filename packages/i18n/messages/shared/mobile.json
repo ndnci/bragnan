@@ -121,6 +121,7 @@
       "propose_setting": "Propose a setting",
       "teach_model": "Teach a small model a task",
       "train_robot": "Train a robot in a simulation",
+      "computer_act": "Use my computer's mouse and keyboard",
       "app_from_answer": "Make an app from an answer",
       "app_page_apis": "See the APIs an app needs",
       "app_page_connect": "Connect an app to an API"
@@ -181,7 +182,13 @@
         "program_to_run": "Program to run",
         "arguments": "Arguments",
         "starts_in": "Starts in",
-        "for_minutes": "For this request, in minutes at most"
+        "for_minutes": "For this request, in minutes at most",
+        "first_press": "First, press",
+        "first_fill": "First, write in",
+        "first_click": "First, click on",
+        "first_type": "First, write",
+        "first_keys": "First, press these keys",
+        "first_scroll": "First, scroll"
       }
     },
     "presence": {
@@ -1153,6 +1160,7 @@
       "propose_setting": "Proposer un réglage",
       "teach_model": "Enseigner une tâche à un petit modèle",
       "train_robot": "Entraîner un robot dans une simulation",
+      "computer_act": "Utiliser la souris et le clavier de mon ordinateur",
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
       "app_page_connect": "Connecter une app à une API"
@@ -1213,7 +1221,13 @@
         "program_to_run": "Programme à exécuter",
         "arguments": "Arguments",
         "starts_in": "Démarrer dans",
-        "for_minutes": "Pour cette demande, en minutes au maximum"
+        "for_minutes": "Pour cette demande, en minutes au maximum",
+        "first_press": "D’abord, appuyer sur",
+        "first_fill": "D’abord, écrire dans",
+        "first_click": "D’abord, cliquer sur",
+        "first_type": "D’abord, écrire",
+        "first_keys": "D’abord, appuyer sur ces touches",
+        "first_scroll": "D’abord, faire défiler"
       }
     },
     "presence": {
@@ -2185,6 +2199,7 @@
       "propose_setting": "Proponer una configuración",
       "teach_model": "Enseñar una tarea a un modelo pequeño",
       "train_robot": "Entrenar un robot en una simulación",
+      "computer_act": "Usa el ratón y el teclado de mi ordenador",
       "app_from_answer": "Crear una app a partir de una respuesta",
       "app_page_apis": "Ver las API que necesita una app",
       "app_page_connect": "Conectar una app a una API"
@@ -2245,7 +2260,13 @@
         "program_to_run": "Programa a ejecutar",
         "arguments": "Argumentos",
         "starts_in": "Inicia en",
-        "for_minutes": "Para esta solicitud, como máximo en minutos"
+        "for_minutes": "Para esta solicitud, como máximo en minutos",
+        "first_press": "Primero, presiona",
+        "first_fill": "Primero, escribe en",
+        "first_click": "Primero, haz clic en",
+        "first_type": "Primero, escribe",
+        "first_keys": "Primero, presiona estas teclas",
+        "first_scroll": "Primero, desplázate"
       }
     },
     "presence": {
@@ -3217,6 +3238,7 @@
       "propose_setting": "Proponi un'impostazione",
       "teach_model": "Insegna un compito a un piccolo modello",
       "train_robot": "Addestra un robot in una simulazione",
+      "computer_act": "Usa il mouse e la tastiera del mio computer",
       "app_from_answer": "Creare un'app da una risposta",
       "app_page_apis": "Vedere le API di cui un'app ha bisogno",
       "app_page_connect": "Collegare un'app a un'API"
@@ -3277,7 +3299,13 @@
         "program_to_run": "Programma da eseguire",
         "arguments": "Argomenti",
         "starts_in": "Avvia in",
-        "for_minutes": "Per questa richiesta, al massimo in minuti"
+        "for_minutes": "Per questa richiesta, al massimo in minuti",
+        "first_press": "Prima, premi",
+        "first_fill": "Prima, compila",
+        "first_click": "Prima, clicca su",
+        "first_type": "Prima, scrivi",
+        "first_keys": "Prima, premi questi tasti",
+        "first_scroll": "Prima, scorri"
       }
     },
     "presence": {
@@ -4249,6 +4277,7 @@
       "propose_setting": "Einstellung vorschlagen",
       "teach_model": "Einem kleinen Modell eine Aufgabe beibringen",
       "train_robot": "Einen Roboter in einer Simulation trainieren",
+      "computer_act": "Maus und Tastatur meines Computers verwenden",
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
       "app_page_connect": "App mit einer API verbinden"
@@ -4309,7 +4338,13 @@
         "program_to_run": "Programm zum Ausführen",
         "arguments": "Argumente",
         "starts_in": "Startet in",
-        "for_minutes": "Für diese Anfrage, höchstens in Minuten"
+        "for_minutes": "Für diese Anfrage, höchstens in Minuten",
+        "first_press": "Zuerst drücken",
+        "first_fill": "Zuerst eingeben",
+        "first_click": "Zuerst klicken",
+        "first_type": "Zuerst schreiben",
+        "first_keys": "Zuerst diese Tasten drücken",
+        "first_scroll": "Zuerst scrollen"
       }
     },
     "presence": {
@@ -5281,6 +5316,7 @@
       "propose_setting": "Stel een instelling voor",
       "teach_model": "Een klein model een taak leren",
       "train_robot": "Train een robot in een simulatie",
+      "computer_act": "Gebruik de muis en het toetsenbord van mijn computer",
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
       "app_page_connect": "Een app met een API verbinden"
@@ -5341,7 +5377,13 @@
         "program_to_run": "Programma om uit te voeren",
         "arguments": "Argumenten",
         "starts_in": "Start in",
-        "for_minutes": "Voor dit verzoek, maximaal in minuten"
+        "for_minutes": "Voor dit verzoek, maximaal in minuten",
+        "first_press": "Druk eerst op",
+        "first_fill": "Vul eerst in",
+        "first_click": "Klik eerst op",
+        "first_type": "Typ eerst",
+        "first_keys": "Druk eerst op deze toetsen",
+        "first_scroll": "Scroll eerst"
       }
     },
     "presence": {
@@ -6313,6 +6355,7 @@
       "propose_setting": "Propor uma definição",
       "teach_model": "Ensinar uma tarefa a um modelo pequeno",
       "train_robot": "Treinar um robô numa simulação",
+      "computer_act": "Usar o rato e o teclado do meu computador",
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API"
@@ -6373,7 +6416,13 @@
         "program_to_run": "Programa para executar",
         "arguments": "Argumentos",
         "starts_in": "Iniciar em",
-        "for_minutes": "Para este pedido, no máximo em minutos"
+        "for_minutes": "Para este pedido, no máximo em minutos",
+        "first_press": "Primeiro, prima",
+        "first_fill": "Primeiro, preencha",
+        "first_click": "Primeiro, clique em",
+        "first_type": "Primeiro, escreva",
+        "first_keys": "Primeiro, prima estas teclas",
+        "first_scroll": "Primeiro, desloque"
       }
     },
     "presence": {
@@ -7345,6 +7394,7 @@
       "propose_setting": "Föreslå en inställning",
       "teach_model": "Lär en liten modell en uppgift",
       "train_robot": "Träna en robot i en simulering",
+      "computer_act": "Använd min dators mus och tangentbord",
       "app_from_answer": "Skapa en app från ett svar",
       "app_page_apis": "Se API:erna som en app behöver",
       "app_page_connect": "Anslut en app till ett API"
@@ -7405,7 +7455,13 @@
         "program_to_run": "Program att köra",
         "arguments": "Argument",
         "starts_in": "Startar i",
-        "for_minutes": "För denna förfrågan, högst i minuter"
+        "for_minutes": "För denna förfrågan, högst i minuter",
+        "first_press": "Tryck först på",
+        "first_fill": "Skriv först i",
+        "first_click": "Klicka först på",
+        "first_type": "Skriv först",
+        "first_keys": "Tryck först på dessa tangenter",
+        "first_scroll": "Scrolla först"
       }
     },
     "presence": {
@@ -8377,6 +8433,7 @@
       "propose_setting": "Foreslå en indstilling",
       "teach_model": "Lær en lille model en opgave",
       "train_robot": "Træn en robot i en simulering",
+      "computer_act": "Brug min computers mus og tastatur",
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
       "app_page_connect": "Forbind en app til et API"
@@ -8437,7 +8494,13 @@
         "program_to_run": "Program, der skal køres",
         "arguments": "Argumenter",
         "starts_in": "Starter i",
-        "for_minutes": "For denne anmodning, højst i minutter"
+        "for_minutes": "For denne anmodning, højst i minutter",
+        "first_press": "Tryk først på",
+        "first_fill": "Skriv først i",
+        "first_click": "Klik først på",
+        "first_type": "Skriv først",
+        "first_keys": "Tryk først på disse taster",
+        "first_scroll": "Rul først"
       }
     },
     "presence": {
@@ -9409,6 +9472,7 @@
       "propose_setting": "Foreslå en innstilling",
       "teach_model": "Lær en liten modell en oppgave",
       "train_robot": "Tren en robot i en simulering",
+      "computer_act": "Bruk musen og tastaturet på datamaskinen min",
       "app_from_answer": "Lag en app fra et svar",
       "app_page_apis": "Se API-ene en app trenger",
       "app_page_connect": "Koble en app til en API"
@@ -9469,7 +9533,13 @@
         "program_to_run": "Program som skal kjøres",
         "arguments": "Argumenter",
         "starts_in": "Starter i",
-        "for_minutes": "For denne forespørselen, maksimalt i minutter"
+        "for_minutes": "For denne forespørselen, maksimalt i minutter",
+        "first_press": "Først, trykk",
+        "first_fill": "Først, skriv inn",
+        "first_click": "Først, klikk på",
+        "first_type": "Først, skriv",
+        "first_keys": "Først, trykk disse tastene",
+        "first_scroll": "Først, rull"
       }
     },
     "presence": {
@@ -10441,6 +10511,7 @@
       "propose_setting": "Ehdota asetusta",
       "teach_model": "Opeta pienelle mallille tehtävä",
       "train_robot": "Kouluta robottia simulaatiossa",
+      "computer_act": "Käytä tietokoneeni hiirtä ja näppäimistöä",
       "app_from_answer": "Tee sovellus vastauksesta",
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
       "app_page_connect": "Yhdistä sovellus API:iin"
@@ -10501,7 +10572,13 @@
         "program_to_run": "Suoritettava ohjelma",
         "arguments": "Argumentit",
         "starts_in": "Aloitussijainti",
-        "for_minutes": "Tätä pyyntöä varten, enintään minuutteina"
+        "for_minutes": "Tätä pyyntöä varten, enintään minuutteina",
+        "first_press": "Paina ensin",
+        "first_fill": "Kirjoita ensin",
+        "first_click": "Klikkaa ensin",
+        "first_type": "Kirjoita ensin",
+        "first_keys": "Paina ensin näitä näppäimiä",
+        "first_scroll": "Vieritä ensin"
       }
     },
     "presence": {
@@ -11473,6 +11550,7 @@
       "propose_setting": "建议设置",
       "teach_model": "教小模型执行任务",
       "train_robot": "在模拟中训练机器人",
+      "computer_act": "使用我电脑的鼠标和键盘",
       "app_from_answer": "从回答创建应用",
       "app_page_apis": "查看应用所需的API",
       "app_page_connect": "将应用连接到API"
@@ -11533,7 +11611,13 @@
         "program_to_run": "要运行的程序",
         "arguments": "参数",
         "starts_in": "起始位置",
-        "for_minutes": "对于此请求，最多（分钟）"
+        "for_minutes": "对于此请求，最多（分钟）",
+        "first_press": "首先，按下",
+        "first_fill": "首先，填写",
+        "first_click": "首先，点击",
+        "first_type": "首先，输入",
+        "first_keys": "首先，按下这些键",
+        "first_scroll": "首先，滚动"
       }
     },
     "presence": {
@@ -12505,6 +12589,7 @@
       "propose_setting": "設定を提案する",
       "teach_model": "小さなモデルにタスクを教える",
       "train_robot": "シミュレーションでロボットを訓練する",
+      "computer_act": "自分のコンピュータのマウスとキーボードを使用します",
       "app_from_answer": "回答からアプリを作成",
       "app_page_apis": "アプリが必要とするAPIを確認",
       "app_page_connect": "アプリをAPIに接続"
@@ -12565,7 +12650,13 @@
         "program_to_run": "実行するプログラム",
         "arguments": "引数",
         "starts_in": "開始ディレクトリ",
-        "for_minutes": "このリクエストでは、最大で分間です"
+        "for_minutes": "このリクエストでは、最大で分間です",
+        "first_press": "最初に押すもの",
+        "first_fill": "最初に書き込む場所",
+        "first_click": "最初にクリックするもの",
+        "first_type": "最初に入力する文字",
+        "first_keys": "最初に押すキー",
+        "first_scroll": "最初のスクロール"
       }
     },
     "presence": {
@@ -13537,6 +13628,7 @@
       "propose_setting": "설정 제안",
       "teach_model": "소형 모델에 작업 가르치기",
       "train_robot": "시뮬레이션에서 로봇 훈련",
+      "computer_act": "내 컴퓨터의 마우스와 키보드를 사용하세요",
       "app_from_answer": "답변에서 앱 만들기",
       "app_page_apis": "앱에 필요한 API 보기",
       "app_page_connect": "앱을 API에 연결"
@@ -13597,7 +13689,13 @@
         "program_to_run": "실행할 프로그램",
         "arguments": "인수",
         "starts_in": "시작 위치",
-        "for_minutes": "이 요청에 대해, 최대 분 이내"
+        "for_minutes": "이 요청에 대해, 최대 분 이내",
+        "first_press": "먼저 누를 것",
+        "first_fill": "먼저 입력할 곳",
+        "first_click": "먼저 클릭할 것",
+        "first_type": "먼저 입력할 내용",
+        "first_keys": "먼저 누를 키",
+        "first_scroll": "먼저 스크롤"
       }
     },
     "presence": {
@@ -14569,6 +14667,7 @@
       "propose_setting": "اقتراح إعداد",
       "teach_model": "تعليم نموذج صغير مهمة",
       "train_robot": "تدريب روبوت في محاكاة",
+      "computer_act": "استخدم الماوس ولوحة المفاتيح لجهاز الكمبيوتر الخاص بي",
       "app_from_answer": "إنشاء تطبيق من إجابة",
       "app_page_apis": "عرض واجهات برمجة التطبيقات التي يحتاجها التطبيق",
       "app_page_connect": "ربط تطبيق بواجهة برمجة تطبيقات"
@@ -14629,7 +14728,13 @@
         "program_to_run": "البرنامج لتشغيله",
         "arguments": "الوسائط",
         "starts_in": "يبدأ في",
-        "for_minutes": "لهذا الطلب، بالدقائق على الأكثر"
+        "for_minutes": "لهذا الطلب، بالدقائق على الأكثر",
+        "first_press": "أولاً، اضغط",
+        "first_fill": "أولاً، اكتب في",
+        "first_click": "أولاً، انقر على",
+        "first_type": "أولاً، اكتب",
+        "first_keys": "أولاً، اضغط على هذه المفاتيح",
+        "first_scroll": "أولاً، قم بالتمرير"
       }
     },
     "presence": {
@@ -15601,6 +15706,7 @@
       "propose_setting": "एक सेटिंग प्रस्तावित करें",
       "teach_model": "एक छोटे मॉडल को कोई कार्य सिखाएं",
       "train_robot": "सिमुलेशन में एक रोबोट को प्रशिक्षित करें",
+      "computer_act": "मेरे कंप्यूटर के माउस और कीबोर्ड का उपयोग करें",
       "app_from_answer": "उत्तर से ऐप बनाएं",
       "app_page_apis": "ऐप को आवश्यक API देखें",
       "app_page_connect": "ऐप को API से जोड़ें"
@@ -15661,7 +15767,13 @@
         "program_to_run": "चलाने के लिए प्रोग्राम",
         "arguments": "तर्क",
         "starts_in": "इसमें शुरू होता है",
-        "for_minutes": "इस अनुरोध के लिए, अधिकतम मिनटों में"
+        "for_minutes": "इस अनुरोध के लिए, अधिकतम मिनटों में",
+        "first_press": "पहले, दबाएं",
+        "first_fill": "पहले, लिखें",
+        "first_click": "पहले, क्लिक करें",
+        "first_type": "पहले, टाइप करें",
+        "first_keys": "पहले, ये कुंजियाँ दबाएं",
+        "first_scroll": "पहले, स्क्रॉल करें"
       }
     },
     "presence": {
@@ -16633,6 +16745,7 @@
       "propose_setting": "Parametr təklif et",
       "teach_model": "Kiçik bir modelə tapşırıq öyrət",
       "train_robot": "Simulyasiyada robot öyrət",
+      "computer_act": "Kompüterimin siçan və klaviaturasından istifadə edin",
       "app_from_answer": "Cavabdan tətbiq yarat",
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
       "app_page_connect": "Tətbiqi API-yə qoş"
@@ -16693,7 +16806,13 @@
         "program_to_run": "İşə salınacaq proqram",
         "arguments": "Arqumentlər",
         "starts_in": "Başlanğıc qovluğu",
-        "for_minutes": "Bu sorğu üçün, ən çoxu dəqiqə ilə"
+        "for_minutes": "Bu sorğu üçün, ən çoxu dəqiqə ilə",
+        "first_press": "Əvvəlcə, basın",
+        "first_fill": "Əvvəlcə, yazın",
+        "first_click": "Əvvəlcə, klikləyin",
+        "first_type": "Əvvəlcə, yazın",
+        "first_keys": "Əvvəlcə, bu düymələri basın",
+        "first_scroll": "Əvvəlcə, sürüşdürün"
       }
     },
     "presence": {
@@ -17665,6 +17784,7 @@
       "propose_setting": "Առաջարկել կարգավորում",
       "teach_model": "Սովորեցնել փոքր մոդելին մի առաջադրանք",
       "train_robot": "Վարժեցնել ռոբոտին սիմուլյացիայում",
+      "computer_act": "Օգտագործել իմ համակարգչի մկնիկը և ստեղնաշարը",
       "app_from_answer": "Հավելված ստեղծել պատասխանից",
       "app_page_apis": "Տեսնել հավելվածին անհրաժեշտ API-ները",
       "app_page_connect": "Հավելվածը միացնել API-ին"
@@ -17725,7 +17845,13 @@
         "program_to_run": "Գործարկվող ծրագիր",
         "arguments": "Արգումենտներ",
         "starts_in": "Սկսելու թղթապանակ",
-        "for_minutes": "Այս հարցման համար, առավելագույնը րոպեներով"
+        "for_minutes": "Այս հարցման համար, առավելագույնը րոպեներով",
+        "first_press": "Նախ, սեղմեք",
+        "first_fill": "Նախ, գրեք",
+        "first_click": "Նախ, կտտացրեք",
+        "first_type": "Նախ, գրեք",
+        "first_keys": "Նախ, սեղմեք այս ստեղները",
+        "first_scroll": "Նախ, ոլորեք"
       }
     },
     "presence": {
@@ -18697,6 +18823,7 @@
       "propose_setting": "პარამეტრის შემოთავაზება",
       "teach_model": "ასწავლეთ პატარა მოდელს დავალება",
       "train_robot": "ავარჯიშეთ რობოტი სიმულაციაში",
+      "computer_act": "გამოიყენეთ ჩემი კომპიუტერის მაუსი და კლავიატურა",
       "app_from_answer": "აპის შექმნა პასუხიდან",
       "app_page_apis": "აპისთვის საჭირო API-ების ნახვა",
       "app_page_connect": "აპის API-სთან დაკავშირება"
@@ -18757,7 +18884,13 @@
         "program_to_run": "პროგრამა გასაშვებად",
         "arguments": "არგუმენტები",
         "starts_in": "იწყება",
-        "for_minutes": "ამ მოთხოვნისთვის, მაქსიმუმ წუთებში"
+        "for_minutes": "ამ მოთხოვნისთვის, მაქსიმუმ წუთებში",
+        "first_press": "პირველად, დააჭირეთ",
+        "first_fill": "პირველად, ჩაწერეთ",
+        "first_click": "პირველად, დააწკაპუნეთ",
+        "first_type": "პირველად, დაწერეთ",
+        "first_keys": "პირველად, დააჭირეთ ამ კლავიშებს",
+        "first_scroll": "პირველად, გადახვიეთ"
       }
     },
     "presence": {
@@ -19729,6 +19862,7 @@
       "propose_setting": "Ayar önerin",
       "teach_model": "Küçük bir modele bir görev öğret",
       "train_robot": "Bir simülasyonda robot eğit",
+      "computer_act": "Bilgisayarımın faresini ve klavyesini kullanın",
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
       "app_page_connect": "Bir uygulamayı bir API'ye bağla"
@@ -19789,7 +19923,13 @@
         "program_to_run": "Çalıştırılacak program",
         "arguments": "Argümanlar",
         "starts_in": "Başlangıç dizini",
-        "for_minutes": "Bu istek için, en fazla dakika cinsinden"
+        "for_minutes": "Bu istek için, en fazla dakika cinsinden",
+        "first_press": "İlk olarak, basın",
+        "first_fill": "İlk olarak, yazın",
+        "first_click": "İlk olarak, tıklayın",
+        "first_type": "İlk olarak, yazın",
+        "first_keys": "İlk olarak, bu tuşlara basın",
+        "first_scroll": "İlk olarak, kaydırın"
       }
     },
     "presence": {
@@ -20761,6 +20901,7 @@
       "propose_setting": "Предложить настройку",
       "teach_model": "Обучить маленькую модель задаче",
       "train_robot": "Обучить робота в симуляции",
+      "computer_act": "Использовать мышь и клавиатуру моего компьютера",
       "app_from_answer": "Создать приложение из ответа",
       "app_page_apis": "Посмотреть API, которые нужны приложению",
       "app_page_connect": "Подключить приложение к API"
@@ -20821,7 +20962,13 @@
         "program_to_run": "Программа для запуска",
         "arguments": "Аргументы",
         "starts_in": "Запуск из",
-        "for_minutes": "Для этого запроса, максимум в минутах"
+        "for_minutes": "Для этого запроса, максимум в минутах",
+        "first_press": "Сначала нажмите",
+        "first_fill": "Сначала введите",
+        "first_click": "Сначала нажмите на",
+        "first_type": "Сначала напишите",
+        "first_keys": "Сначала нажмите эти клавиши",
+        "first_scroll": "Сначала прокрутите"
       }
     },
     "presence": {
@@ -21793,6 +21940,7 @@
       "propose_setting": "Запропонувати налаштування",
       "teach_model": "Навчити малу модель завданню",
       "train_robot": "Натренувати робота в симуляції",
+      "computer_act": "Використовувати мишу та клавіатуру мого комп’ютера",
       "app_from_answer": "Створити застосунок із відповіді",
       "app_page_apis": "Переглянути API, потрібні застосунку",
       "app_page_connect": "Підключити застосунок до API"
@@ -21853,7 +22001,13 @@
         "program_to_run": "Програма для запуску",
         "arguments": "Аргументи",
         "starts_in": "Починається в",
-        "for_minutes": "Для цього запиту, щонайбільше хвилин"
+        "for_minutes": "Для цього запиту, щонайбільше хвилин",
+        "first_press": "Спочатку натисніть",
+        "first_fill": "Спочатку впишіть",
+        "first_click": "Спочатку натисніть на",
+        "first_type": "Спочатку напишіть",
+        "first_keys": "Спочатку натисніть ці клавіші",
+        "first_scroll": "Спочатку прокрутіть"
       }
     },
     "presence": {

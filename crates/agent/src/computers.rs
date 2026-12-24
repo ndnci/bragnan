@@ -347,7 +347,7 @@ pub async fn holds(tx: &mut Tx, computer: Uuid, run: Uuid, what: &What) -> Resul
     .bind(run)
     .bind(ACTS)
     .bind(matches!(what, What::Look {}))
-    .bind(LOOKS)
+    .bind(What::Look {}.line())
     .bind(HOLDS.as_secs_f64() - 60.0)
     .fetch_one(&mut **tx)
     .await

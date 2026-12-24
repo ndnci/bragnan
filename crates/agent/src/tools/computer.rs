@@ -1151,7 +1151,7 @@ fn in_words(what: &What, args: &Value) -> Vec<Shown> {
         What::Look {} => vec![Shown::text("for_minutes", (HOLDS.as_secs() / 60).to_string())],
         What::Act { act } => {
             let on = said.first.unwrap_or_default();
-            let mut shown = vec![Shown::text(format!("first_{}", act.word()), on)];
+            let mut shown = vec![Shown::text(&format!("first_{}", act.word()), on)];
             if let Some(text) = said.text {
                 shown.push(Shown::text("text", text));
             }
