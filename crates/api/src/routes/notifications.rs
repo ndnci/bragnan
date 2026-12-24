@@ -94,6 +94,39 @@ pub async fn put_settings(
     Ok(Json(saved))
 }
 
+/// What was just opened, as the `subject` of a notification says it.
+#[derive(Deserialize, ToSchema)]
+pub struct Seen {
+    /// `task`, `automation`, `settings`…
+    pub kind: String,
+    /// What it names; none when there is only one (`health`).
+    pub id: Option<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct SeenResult {
+    /// How many notifications are read now.
+    pub updated: u64,
+}
+
+/// The caller opened something: what they were told about it is read, unless it waits for a decision or
+/// they turned this off.
+#[utoipa::path(post, operation_id = "seenElsewhere", path = "/api/v1/notifications/seen", tag = "notifications",
+    request_body = Seen, responses((status = 200, body = SeenResult), (status = 422, body = Problem)))]
+pub async fn seen(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<Seen>,
+) -> ApiResult<Json<SeenResult>> {
+    if req.kind.len() > 60 || req.id.as_ref().is_some_and(|i| i.len() > 2000) {
+        return Err(Error::field("kind", "invalid").into());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let updated = bragnan_notify::follow::opened(&mut tx, &req.kind, req.id.as_deref()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(SeenResult { updated }))
+}
+
 #[utoipa::path(get, operation_id = "listPushDevices", path = "/api/v1/notifications/devices", tag = "notifications",
     responses((status = 200, body = [PushDevice])))]
 pub async fn list_devices(

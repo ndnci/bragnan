@@ -50,8 +50,8 @@ export function RunDetails({
   onClose: () => void;
   runId: string;
   question: string;
-  /** Names of the attached files. */
-  files: string[];
+  /** Names of the files sent with it from here; unknown for a request opened later. */
+  files?: string[];
   view: RunView;
   onLive: () => void;
 }) {
@@ -77,7 +77,7 @@ export function RunDetails({
       <div className="flex flex-col gap-5" data-testid="run-details">
         <RunDetail
           id={runId}
-          heading={<Question question={question} files={files} />}
+          heading={<Question runId={runId} question={question} files={files} />}
           list={(steps, onSelect) => <StepList steps={steps} view={view} onSelect={onSelect} />}
         >
           {(view.context || view.memory.length > 0) && <MemoryLine view={view} runId={runId} />}
@@ -112,7 +112,7 @@ export function RunDetails({
 }
 
 /** A long question starts folded: what this window is about is under it, and it can be a whole page. */
-function Question({ question, files }: { question: string; files: string[] }) {
+function Question({ runId, question, files }: { runId: string; question: string; files?: string[] }) {
   const tc = useTranslations("common");
   return (
     <div>
@@ -122,11 +122,11 @@ function Question({ question, files }: { question: string; files: string[] }) {
         hideLabel={tc("showLess")}
         classNames={{ control: "text-xs" }}
       >
-        <h3 className="m-0 whitespace-pre-wrap text-[15px] font-semibold [overflow-wrap:anywhere]">
+        <h3 className="m-0 whitespace-pre-wrap text-[15px] font-semibold [overflow-wrap:anywhere]" dir="auto">
           {question}
         </h3>
       </Spoiler>
-      <Attached files={files} />
+      <Attached runId={runId} names={files} />
     </div>
   );
 }

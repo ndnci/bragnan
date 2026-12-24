@@ -78,6 +78,42 @@ async fn told(db: &Db, scope: Scope, kind: &str) -> i64 {
         .unwrap()
 }
 
+/// Those of a kind still to read.
+async fn unread(db: &Db, scope: Scope, kind: &str) -> i64 {
+    sqlx::query_scalar(
+        "SELECT count(*) FROM notifications WHERE user_id = $1 AND kind = $2 AND read_at IS NULL",
+    )
+    .bind(scope.user_id)
+    .bind(kind)
+    .fetch_one(db.system())
+    .await
+    .unwrap()
+}
+
+#[tokio::test]
+async fn once_one_decides_nobody_else_is_asked() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let admin = seed(&db, tenant, "admin@example.test", true).await;
+    let other = seed(&db, tenant, "other@example.test", true).await;
+    let ada = seed(&db, tenant, "ada@example.test", false).await;
+
+    let job = propose(&db, ada, upload(1024)).await;
+    let p = made(&db, ada, &job).await.1.unwrap();
+    proposals::ask(&db, ada, &p).await.unwrap();
+    for asked in [admin, other] {
+        assert_eq!(unread(&db, asked, "instance.setting_request").await, 1);
+    }
+    let mut tx = db.scoped(admin).await.unwrap();
+    let p = proposals::get(&mut tx, p.id).await.unwrap().unwrap();
+    tx.commit().await.unwrap();
+    proposals::decide(&db, admin, &p, false).await.unwrap();
+    for asked in [admin, other] {
+        assert_eq!(unread(&db, asked, "instance.setting_request").await, 0);
+    }
+    assert_eq!(unread(&db, ada, "instance.setting_settled").await, 1);
+}
+
 #[tokio::test]
 async fn a_proposal_changes_nothing_and_goes_to_those_who_may_decide() {
     let db = fresh_db().await;
@@ -142,6 +178,7 @@ async fn a_proposal_changes_nothing_and_goes_to_those_who_may_decide() {
     proposals::settled(&db, admin, unit).await.unwrap();
     proposals::settled(&db, admin, unit).await.unwrap();
     assert_eq!(told(&db, ada, "instance.setting_settled").await, 1);
+    assert_eq!(unread(&db, admin, "instance.setting_request").await, 0);
     let mut tx = db.scoped(ada).await.unwrap();
     let now = proposals::get(&mut tx, newer.id).await.unwrap().unwrap();
     assert_eq!(now.status, "accepted");

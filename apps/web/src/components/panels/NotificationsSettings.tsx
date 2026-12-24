@@ -500,6 +500,15 @@ function ChannelsForm({
         </Card>
       </div>
 
+      <Card id="notif-follow" title={t("follow.title")} intro={t("follow.intro")}>
+        <Switch
+          color="accent"
+          label={t("follow.enable")}
+          checked={s.follow ?? true}
+          onChange={(e) => set({ follow: e.currentTarget.checked })}
+        />
+      </Card>
+
       <div>
         <DisabledReason reason={JSON.stringify(s) === JSON.stringify(initial) ? tc("nothingChanged") : null}>
           <Button

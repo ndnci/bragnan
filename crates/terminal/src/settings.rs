@@ -86,7 +86,15 @@ const MINE: &[(&str, &str, &str)] = &[
         "preferences.steps_open",
         "steps shown above an answer: true or false",
     ),
+    (
+        "shortcuts",
+        "preferences.header",
+        "buttons at the top of the app: files,tasks,theme… or none",
+    ),
 ];
+
+/// The setting that is a list, written with commas.
+const LIST: &str = "preferences.header";
 
 pub async fn mine(client: &mut Client, out: Out) -> Result<()> {
     let user = client.get("/api/v1/me").await?["user"].take();
@@ -94,7 +102,12 @@ pub async fn mine(client: &mut Client, out: Out) -> Result<()> {
         .iter()
         .map(|(name, at, about)| {
             let value = at.split('.').fold(&user, |v, key| &v[key]);
-            let value = value.as_str().map_or_else(|| value.to_string(), str::to_owned);
+            let value = match value {
+                Value::String(s) => s.clone(),
+                Value::Array(all) if all.is_empty() => "none".into(),
+                Value::Array(all) => all.iter().filter_map(Value::as_str).collect::<Vec<_>>().join(","),
+                other => other.to_string(),
+            };
             vec![(*name).to_owned(), clean(&value), (*about).to_owned()]
         })
         .collect();
@@ -117,6 +130,8 @@ fn change(name: &str, value: &str) -> Result<Value> {
         bail!("no setting “{}”: {}", clean(name), names.join(", "));
     };
     let value = match value {
+        "none" | "" if *at == LIST => json!([]),
+        all if *at == LIST => all.split(',').map(|i| json!(i.trim())).collect(),
         "true" => json!(true),
         "false" => json!(false),
         v => v.parse::<i64>().map_or_else(|_| json!(v), |n| json!(n)),
@@ -346,6 +361,14 @@ mod tests {
         assert_eq!(
             change("steps-open", "false").unwrap(),
             json!({ "preferences": { "steps_open": false } })
+        );
+        assert_eq!(
+            change("shortcuts", "files, theme").unwrap(),
+            json!({ "preferences": { "header": ["files", "theme"] } })
+        );
+        assert_eq!(
+            change("shortcuts", "none").unwrap(),
+            json!({ "preferences": { "header": [] } })
         );
         assert!(change("colour", "red").is_err());
     }

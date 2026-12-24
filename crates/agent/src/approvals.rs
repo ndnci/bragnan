@@ -503,16 +503,17 @@ async fn notify_pending(tx: &mut Tx, scope: Scope, a: &Approval, action: &str) -
 
 /// The request was answered or expired: its notification is read, unless others of its batch wait.
 async fn settle_notification(tx: &mut Tx, a: &Approval) -> Result<(), Error> {
-    sqlx::query(
-        "UPDATE notifications SET read_at = now() WHERE dedup_key = $1 AND read_at IS NULL
-            AND NOT EXISTS (SELECT 1 FROM approvals WHERE batch_id = $2 AND status = 'pending')",
+    let others: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM approvals WHERE batch_id = $1 AND status = 'pending')",
     )
-    .bind(format!("approval:{}", a.batch_id))
     .bind(a.batch_id)
-    .execute(&mut **tx)
+    .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
-    Ok(())
+    if others {
+        return Ok(());
+    }
+    bragnan_notify::follow::settled(tx, &format!("approval:{}", a.batch_id)).await
 }
 
 /// What waits for an answer, the last questions first; those asked together, in the order of the calls.

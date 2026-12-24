@@ -9,7 +9,7 @@
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
-use bragnan_notify::{New, Priority, notify_system, text};
+use bragnan_notify::{New, Priority, follow, notify_system, text};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
@@ -767,6 +767,7 @@ pub async fn review(
     .await?;
     let (s, _) = load(&mut tx, id, scope.user_id).await?;
     tx.commit().await.map_err(db_err)?;
+    follow::settled_for_everyone(db.system(), &[format!("registry.submission:{id}")]).await?;
     tell_submitter(db, &s, by, status).await?;
     Ok(s)
 }

@@ -23,6 +23,8 @@ no quantity. "Do my shopping" ended as a list of words.
   only), reads it as PNG, JPEG or WebP within limits, encodes it again at 720 pixels at most and keeps it with the
   request (`answer_pictures`). It goes with the request, private ones included. The device of the person never calls the
   site.
+  Galleries show them too, with the page each one comes from; the browser and the phone only know an address of the
+  instance, never the site's.
 - **Nothing moves.** The place of a picture is there before it, a letter on a tint stands for one that does not come, and
   the longest value a quantity can take has its room from the start. A browser test measures the shift while
   quantities change.

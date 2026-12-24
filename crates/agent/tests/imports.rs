@@ -11,7 +11,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use bragnan_agent::imports::digest::Choice as Read;
-use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Platform};
+use bragnan_agent::imports::reading;
+use bragnan_agent::imports::{self, AgentImport, Choice, Imports, LeftOut, Part, Platform};
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_core::config::Mode;
 use bragnan_core::error::ErrorKind;
@@ -107,6 +108,21 @@ async fn world() -> World {
     World { db, x, me }
 }
 
+/// Starts an import, then does the worker's part.
+async fn run_import(
+    x: &Imports,
+    me: Scope,
+    id: Uuid,
+    secrets: &[Choice],
+    read: &Read,
+) -> Result<AgentImport, bragnan_core::Error> {
+    let started = imports::start(x, me, id, secrets, read, &[]).await?;
+    assert_eq!(started.status, "running");
+    imports::job::carry_out(x, me, id).await?;
+    let mut tx = x.db.scoped(me).await?;
+    imports::get(&mut tx, id).await
+}
+
 async fn upload(w: &World, name: &str) -> AgentImport {
     let staged = stage_bytes(&w.x.stores.staging_dir(), &archive(name))
         .await
@@ -195,7 +211,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
     assert_eq!(p.preview.skills.len(), 1);
     assert_eq!(p.preview.skills[0].name.as_deref(), Some("weekly-review"));
     assert_eq!(p.preview.conversations[0].conversations, 1);
-    assert_eq!(p.preview.conversations[0].messages, 2);
+    assert_eq!(p.preview.conversations[0].messages, 3);
     let secrets: Vec<(&str, &str, Option<&str>, Option<&str>)> = p
         .preview
         .secrets
@@ -270,7 +286,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
 
     // The run: the OpenRouter key becomes a model provider, the bot token goes to the vault,
     // the Anthropic key is left out.
-    let done = imports::run(
+    let done = run_import(
         &w.x,
         w.me,
         p.id,
@@ -300,7 +316,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
     assert_eq!(r.memory_documents, 3);
     assert_eq!(r.documents, 2);
     assert_eq!(r.conversations, 1);
-    assert_eq!(r.messages, 2);
+    assert_eq!(r.messages, 3);
     assert_eq!(r.files_copied, 6);
     let outcomes: Vec<(&str, &str)> = r
         .secrets
@@ -390,7 +406,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
         (
             Some("openclaw".into()),
             Some("Can you plan my week? Gym on Tuesday and Thursday.".into()),
-            2
+            3
         )
     );
     drop(tx);
@@ -407,7 +423,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
     );
 
     // An import runs once.
-    let again = imports::run(&w.x, w.me, p.id, &[], &Read::default())
+    let again = run_import(&w.x, w.me, p.id, &[], &Read::default())
         .await
         .unwrap_err();
     assert_eq!(again.kind, ErrorKind::Conflict);
@@ -450,7 +466,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
             .any(|f| f.path == ".hermes/config.yaml"),
         "no secret in it"
     );
-    let r = imports::run(
+    let r = run_import(
         &w.x,
         w.me,
         hermes.id,
@@ -464,7 +480,15 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     .unwrap()
     .report
     .unwrap();
-    assert_eq!((r.conversations, r.messages), (2, 4));
+    assert_eq!((r.conversations, r.messages), (2, 5));
+    let check = r.check.as_ref().unwrap();
+    assert!(check.whole, "{check:?}");
+    assert!(
+        check
+            .lines
+            .iter()
+            .any(|l| l.what == "messages" && l.expected == 5 && l.there == 5)
+    );
     assert_eq!(r.skills[0].name.as_deref(), Some("inbox-zero"));
     assert!(r.skills[0].skill_id.is_some());
     assert_eq!(r.secrets[2].outcome, "vault");
@@ -490,7 +514,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
             .any(|l| l.path == ".claude/.credentials.json" && l.reason == "subscription_login")
     );
     assert_eq!(claude.preview.secrets.len(), 1);
-    let r = imports::run(&w.x, w.me, claude.id, &[], &Read::default())
+    let r = run_import(&w.x, w.me, claude.id, &[], &Read::default())
         .await
         .unwrap()
         .report
@@ -520,7 +544,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     // ChatGPT, twice: the second time adds nothing.
     let chatgpt = upload(&w, "chatgpt").await;
     assert_eq!(chatgpt.platform, Platform::Chatgpt);
-    let r = imports::run(&w.x, w.me, chatgpt.id, &[], &Read::default())
+    let r = run_import(&w.x, w.me, chatgpt.id, &[], &Read::default())
         .await
         .unwrap()
         .report
@@ -528,7 +552,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     assert_eq!((r.conversations, r.messages), (2, 5));
     assert_eq!(r.files_copied, 4);
     let again = upload(&w, "chatgpt").await;
-    let r = imports::run(&w.x, w.me, again.id, &[], &Read::default())
+    let r = run_import(&w.x, w.me, again.id, &[], &Read::default())
         .await
         .unwrap()
         .report
@@ -540,9 +564,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
 async fn imported_conversations_are_read_only_and_never_continued() {
     let w = world().await;
     let p = upload(&w, "chatgpt").await;
-    imports::run(&w.x, w.me, p.id, &[], &Read::default())
-        .await
-        .unwrap();
+    run_import(&w.x, w.me, p.id, &[], &Read::default()).await.unwrap();
     let mut tx = w.db.scoped(w.me).await.unwrap();
     let imported: Uuid =
         sqlx::query_scalar("SELECT id FROM conversations WHERE imported_from = 'chatgpt' LIMIT 1")
@@ -615,10 +637,207 @@ async fn unknown_archives_are_refused_and_previews_can_be_cancelled() {
     assert_eq!(cancelled.status, "cancelled");
     assert!(!imports::dir_of(&w.x.stores, p.id).exists());
     assert_eq!(
-        imports::run(&w.x, w.me, p.id, &[], &Read::default())
+        run_import(&w.x, w.me, p.id, &[], &Read::default())
             .await
             .unwrap_err()
             .kind,
         ErrorKind::Conflict
     );
+}
+
+/// The names of the automations of the person, with whether they run.
+async fn automations_of(w: &World) -> Vec<(String, bool)> {
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    sqlx::query_as("SELECT name, status = 'active' FROM automations ORDER BY name")
+        .fetch_all(&mut *tx)
+        .await
+        .unwrap()
+}
+
+#[tokio::test]
+async fn an_import_goes_on_from_its_archive_and_every_word_can_be_read() {
+    let w = world().await;
+    let p = upload(&w, "hermes").await;
+    assert!(p.archive_bytes.is_some_and(|b| b > 0));
+    imports::start(&w.x, w.me, p.id, &[], &Read::default(), &[])
+        .await
+        .unwrap();
+    // The server started again: what was unpacked is gone, the archive is not.
+    tokio::fs::remove_dir_all(imports::dir_of(&w.x.stores, p.id))
+        .await
+        .unwrap();
+    imports::job::carry_out(&w.x, w.me, p.id).await.unwrap();
+    // The same job, delivered twice, does nothing more.
+    imports::job::carry_out(&w.x, w.me, p.id).await.unwrap();
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let done = imports::get(&mut tx, p.id).await.unwrap();
+    assert_eq!(done.status, "done");
+    assert!(done.steps.iter().all(|s| s.state == "done"), "{:?}", done.steps);
+    assert!(done.report.unwrap().check.unwrap().whole);
+
+    // Nothing starts by itself: the other assistant may still be running.
+    let automations = automations_of(&w).await;
+    assert!(!automations.is_empty());
+    assert!(automations.iter().all(|(_, on)| !on), "{automations:?}");
+
+    // Every conversation is there, page after page, and is found by its words.
+    let ask = |search: Option<&str>, before, limit| reading::Asked {
+        search: search.map(str::to_owned),
+        before,
+        limit: Some(limit),
+        ..reading::Asked::default()
+    };
+    let first = reading::conversations(&mut tx, &ask(None, None, 1))
+        .await
+        .unwrap();
+    assert_eq!((first.conversations.len(), first.total, first.more), (1, 2, true));
+    let next = reading::conversations(&mut tx, &ask(None, Some(first.conversations[0].id), 1))
+        .await
+        .unwrap();
+    assert_eq!((next.conversations.len(), next.more), (1, false));
+    assert_ne!(next.conversations[0].id, first.conversations[0].id);
+    let found = reading::conversations(&mut tx, &ask(Some("MIGRATION test"), None, 10))
+        .await
+        .unwrap();
+    assert_eq!(found.conversations.len(), 1);
+    let atlas = &found.conversations[0];
+    assert_eq!(atlas.title.as_deref(), Some("Atlas release checklist"));
+    let one = reading::messages(&mut tx, atlas.id, None, Some(2)).await.unwrap();
+    assert!(one.more);
+    let two = reading::messages(&mut tx, atlas.id, Some(one.messages[1].id), Some(2))
+        .await
+        .unwrap();
+    assert_eq!((two.messages.len(), two.more), (1, false));
+    let steps = &two.messages[0].extra.as_ref().unwrap().steps;
+    assert_eq!(steps[0].output.as_deref(), Some(r#"{"results": []}"#));
+    drop(tx);
+
+    // The archive comes back as it was sent, until its owner deletes it.
+    let mut file = imports::job::archive_file(&w.x, w.me, p.id).await.unwrap();
+    let mut back = Vec::new();
+    tokio::io::AsyncReadExt::read_to_end(&mut file, &mut back)
+        .await
+        .unwrap();
+    assert_eq!(back.len() as i64, p.archive_bytes.unwrap());
+    assert_eq!(&back[..2], b"PK");
+    let after = imports::forget_archive(&w.x, w.me, p.id).await.unwrap();
+    assert_eq!(after.archive_bytes, None);
+    let gone = imports::job::archive_file(&w.x, w.me, p.id).await.unwrap_err();
+    assert_eq!(gone.kind, ErrorKind::Conflict);
+
+    // The same archive again adds nothing twice.
+    let again = upload(&w, "hermes").await;
+    let r = run_import(&w.x, w.me, again.id, &[], &Read::default())
+        .await
+        .unwrap()
+        .report
+        .unwrap();
+    assert_eq!((r.conversations, r.automations), (0, 0));
+    assert!(r.check.unwrap().whole);
+    assert_eq!(automations_of(&w).await, automations);
+}
+
+#[tokio::test]
+async fn what_is_left_aside_comes_later_from_the_same_archive() {
+    let w = world().await;
+    let p = upload(&w, "hermes").await;
+    let files = p.preview.files_total;
+    let talks: usize = p
+        .preview
+        .conversations
+        .iter()
+        .map(|c| c.conversations + c.branches)
+        .sum();
+    assert!(files > 0 && talks > 0 && !p.preview.automations.is_empty());
+    let read = Read {
+        documents: true,
+        conversations: 50,
+        ..Read::default()
+    };
+    let run = async |skip: &[Part]| {
+        imports::start(&w.x, w.me, p.id, &[], &read, skip).await?;
+        imports::job::carry_out(&w.x, w.me, p.id).await?;
+        let mut tx = w.db.scoped(w.me).await?;
+        imports::get(&mut tx, p.id).await
+    };
+
+    let first = run(&[Part::Files, Part::Conversations, Part::Automations])
+        .await
+        .unwrap();
+    let r = first.report.unwrap();
+    assert_eq!(
+        r.left_out,
+        [
+            LeftOut {
+                part: Part::Conversations,
+                count: talks
+            },
+            LeftOut {
+                part: Part::Automations,
+                count: p.preview.automations.len()
+            },
+            LeftOut {
+                part: Part::Files,
+                count: files
+            },
+        ]
+    );
+    assert_eq!((r.conversations, r.files_copied, r.automations), (0, 0, 0));
+    assert!(r.memory_documents + r.instructions > 0);
+    // Nothing is missing: it was asked for.
+    assert!(r.check.unwrap().whole);
+    assert!(automations_of(&w).await.is_empty());
+    let read_first = first.digest.total;
+    assert!(read_first > 0);
+
+    // The conversations, then their files: the messages find them.
+    let second = run(&[Part::Files]).await.unwrap();
+    let r = second.report.unwrap();
+    assert_eq!(
+        r.left_out,
+        [LeftOut {
+            part: Part::Files,
+            count: files
+        }]
+    );
+    assert!(r.conversations > 0 && r.check.unwrap().whole);
+    assert!(second.digest.total > read_first, "the reading goes on with them");
+    let third = run(&[]).await.unwrap();
+    let r = third.report.unwrap();
+    assert!(r.left_out.is_empty() && r.check.unwrap().whole);
+    assert_eq!(r.files_copied, files);
+    assert_eq!(third.digest.total, second.digest.total, "nothing is read twice");
+
+    // It is all there: there is nothing more to take.
+    let over = run(&[]).await.unwrap_err();
+    assert_eq!(over.kind, ErrorKind::Conflict);
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let all = reading::conversations(&mut tx, &reading::Asked::default())
+        .await
+        .unwrap();
+    assert_eq!(all.total, 2);
+}
+
+#[tokio::test]
+async fn a_picture_that_comes_after_its_conversation_is_shown_in_it() {
+    let w = world().await;
+    let p = upload(&w, "chatgpt").await;
+    let shown = async || -> Vec<Option<String>> {
+        bragnan_db::sqlx::query_scalar(
+            "SELECT a->>'file_id' FROM messages m, jsonb_array_elements(m.imported->'attachments') a
+             WHERE a->>'path' IS NOT NULL",
+        )
+        .fetch_all(w.db.system())
+        .await
+        .unwrap()
+    };
+    for (skip, there) in [(&[Part::Files][..], false), (&[], true)] {
+        imports::start(&w.x, w.me, p.id, &[], &Read::default(), skip)
+            .await
+            .unwrap();
+        imports::job::carry_out(&w.x, w.me, p.id).await.unwrap();
+        let pictures = shown().await;
+        assert!(!pictures.is_empty());
+        assert!(pictures.iter().all(|id| id.is_some() == there), "{pictures:?}");
+    }
 }

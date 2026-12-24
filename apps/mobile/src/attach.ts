@@ -56,10 +56,10 @@ export async function takePicture(): Promise<PhoneFile[] | null> {
   return ofPictures(await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.9 }));
 }
 
-export async function pickFiles(): Promise<PhoneFile[]> {
+export async function pickFiles(multiple = true): Promise<PhoneFile[]> {
   // On Android the picker would put its copies where Expo Go does not let the app read them.
   const ours = Platform.OS === "android";
-  const picked = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: !ours, multiple: true });
+  const picked = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: !ours, multiple });
   return Promise.all(
     (picked.assets ?? []).map(async (a, i) => {
       let uri = a.uri;
@@ -95,7 +95,7 @@ export function forget(files: readonly PhoneFile[]) {
 }
 
 /** Uploads a file as it is on the phone: its bytes do not go through the app's memory. */
-export async function uploadFile(
+export function uploadFile(
   session: Session,
   file: { uri: string; name: string },
   folder: string | null,
@@ -103,13 +103,31 @@ export async function uploadFile(
 ): Promise<Schemas["FileEntry"]> {
   const q = new URLSearchParams({ name: file.name });
   if (folder) q.set("folder_id", folder);
-  const url = `${session.instance.url}/api/v1/files/upload?${q.toString()}`;
+  return send(session, `/api/v1/files/upload?${q.toString()}`, file, onProgress);
+}
+
+/** The archive of another assistant: what comes back is what it holds, nothing is imported yet. */
+export function uploadImport(
+  session: Session,
+  file: { uri: string; name: string },
+  onProgress?: (share: number) => void,
+): Promise<Schemas["AgentImport"]> {
+  return send(session, `/api/v1/imports?${new URLSearchParams({ name: file.name })}`, file, onProgress);
+}
+
+async function send<T>(
+  session: Session,
+  path: string,
+  file: { uri: string },
+  onProgress?: (share: number) => void,
+): Promise<T> {
+  const url = `${session.instance.url}${path}`;
   if (isDemo(session)) {
     // Its file stays on the phone: the demo says what it takes.
     const r = await session.fetch(url, { method: "POST" });
     const said = (await r.json()) as unknown;
     if (!r.ok) throw new ApiError(r.status, said as Partial<Problem>);
-    return said as Schemas["FileEntry"];
+    return said as T;
   }
   const r = await new File(file.uri).upload(url, {
     headers: {
@@ -126,5 +144,5 @@ export async function uploadFile(
     // Not the instance's own words: its status says enough.
   }
   if (r.status < 200 || r.status > 299) throw new ApiError(r.status, body as Partial<Problem>);
-  return body as Schemas["FileEntry"];
+  return body as T;
 }

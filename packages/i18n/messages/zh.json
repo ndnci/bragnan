@@ -126,6 +126,13 @@
     },
     "turn": "拖动或按方向键旋转"
   },
+  "header": {
+    "shortcuts": "顶部的快捷方式",
+    "show": "在顶部栏中显示“{name}”",
+    "hide": "从顶部栏中移除“{name}”",
+    "themeNow": "主题: {theme}",
+    "workspace": "打开工坊 {name}"
+  },
   "composer": {
     "label": "给Bragnan发消息",
     "placeholder": "询问任何问题，或告诉我该做什么……",
@@ -1342,7 +1349,7 @@
       "login_needed": "需要用户名和密码：选择一个登录方式。",
       "token_url": "输入提供令牌的地址。",
       "not_the_login_site": "使用登录信息所属的网站（或其子域名）。",
-      "unsafe_archive": "无法安全打开此存档（包含链接、路径外部文件或已损坏）。",
+      "unsafe_archive": "此存档无法安全打开（路径超出范围或已损坏）。",
       "not_an_archive": "请选择 zip 或 tar.gz 存档。",
       "not_from_an_agent": "此存档并非来自 OpenClaw、Hermes Agent、Claude Code 或 ChatGPT 导出。",
       "invalid_card_number": "这不是有效的卡号。",
@@ -1501,7 +1508,8 @@
       "model_gone": "模型文件已不在文件库中：无法再使用该模型。但其报告仍然保留。",
       "no_known_column": "此表格不包含模型所知的任何列。",
       "not_set_up": "此服务未在此服务器上设置。",
-      "too_few": "数量还不够。"
+      "too_few": "数量还不够。",
+      "no_room": "此服务器没有空间存放此存档。请释放一些空间，然后重试。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -1910,6 +1918,9 @@
     "added": "已添加",
     "removed": "已移除",
     "enlarge": "查看大图",
+    "previousPicture": "上一张图片",
+    "nextPicture": "下一张图片",
+    "pictureAt": "{at} / {total}",
     "close": "关闭",
     "copyColor": "复制此颜色",
     "copied": "已复制",
@@ -2725,6 +2736,11 @@
       "enable": "发送每日摘要",
       "hour": "时间",
       "needsEmail": "摘要通过电子邮件发送：请先在“通知发送位置”中开启邮件。"
+    },
+    "follow": {
+      "title": "一个保持同步的收件箱",
+      "intro": "一旦您在应用、终端或通过助手回复或打开了通知所涉及的内容，该通知就不再有任何信息需要传达。仍等待您决定的通知将保持未读状态，直到您做出决定。",
+      "enable": "自动将它们标记为已读"
     },
     "try": {
       "title": "能收到吗？",
@@ -7233,7 +7249,7 @@
   "agentImports": {
     "title": "从其他助手导入",
     "intro": "从OpenClaw、Hermes Agent、Claude Code或ChatGPT导入您的指令、记忆、技能、对话和密钥。导入前您将看到所有内容。",
-    "sources": "上传助手的文件夹（~/.openclaw、~/.hermes或~/.claude）的zip或tar.gz压缩包，或ChatGPT发送给您的数据导出文件。导入完成后存档将被删除。",
+    "sources": "停止助手，然后上传其文件夹（~/.openclaw、~/.hermes 或 ~/.claude）的 zip 或 tar.gz 文件，或 ChatGPT 发送给您的数据导出文件。您导入的存档将被加密保存，直到您删除它：过程中不会丢失任何内容。",
     "choose": "选择存档",
     "uploading": "正在上传存档",
     "reading": "正在读取存档…",
@@ -7279,7 +7295,7 @@
     },
     "preview": {
       "title": "从{platform}导入前",
-      "intro": "尚未导入任何内容。请检查各项的对应位置，勾选要保留的密钥，然后导入。",
+      "intro": "尚未导入任何内容。请检查各项的对应位置，然后进行导入。",
       "instructions": "指令，作为如何为您工作来读取",
       "memory": "记忆",
       "skills": "技能，等待您的审核",
@@ -7292,24 +7308,48 @@
       "logins": "保留的登录信息",
       "loginsIntro": "其他产品订阅的登录信息永远不会被导入。请在需要的地方重新登录该服务。",
       "files": "已复制到“文件”，“导入”，{platform}",
-      "filesSize": "{count, plural, one {# 个文件} other {# 个文件}}, {size}",
       "filesMore": "以及另外 {count} 个",
       "notImported": "未导入",
-      "empty": "没有其他文件。",
       "run": "导入",
-      "cancel": "取消"
+      "cancel": "取消",
+      "conversationsIntro": "每个对话都完整地按顺序呈现，包含其格式、代码、步骤和文件。其他助手拆分的长对话部分将被重新组合。",
+      "joined": "{count, plural, one {由 # 个部分重新组合} other {由 # 个部分重新组合}}",
+      "helpers": "{count, plural, one {# 个来自子助手，位于其所属对话中} other {# 个来自子助手，位于其所属对话中}}",
+      "itself": "{count, plural, one {# 个由自动化启动} other {# 个由自动化启动}}",
+      "people": "在读完对话和笔记之前，无法统计人数。启用下面的阅读功能后，Bragnan 会将找到的人物添加到“记忆”中的“人物”。",
+      "automationsIntro": "它们导入后处于暂停状态，以免重复运行。当另一个助手不再执行时，再逐个启用。",
+      "byHand": "它的运行时间在此处没有对应的设置：需由您手动启动",
+      "tasks": "{count, plural, one {# 个任务} other {# 个任务}}",
+      "vault": "找到的密码和密钥列在下方：勾选要保留的。",
+      "behindIntro": "这些部分在其他助手之外没有用处，或者无法读取。它们保留在原始存档中，Bragnan 会保留该存档。",
+      "allSecrets": "全部保留",
+      "kept": "原始存档将被加密保存，直到您删除它。",
+      "choose": "取消勾选您不需要的内容：它将保留在原始存档中，您可以稍后导入。",
+      "all": "全选",
+      "none": "全部取消勾选",
+      "nothing": "未勾选任何内容。"
     },
     "report": {
       "title": "从 {platform} 导入",
-      "failed": "导入在结束前停止。请重新上传存档以重试。",
-      "instructions": "{count, plural, one {# 个指令文件} other {# 个指令文件}} 在您的记忆文档中",
-      "memory": "{count, plural, one {# 个记忆文件} other {# 个记忆文件}} 在您的记忆文档中",
-      "skills": "{count, plural, one {# 个技能} other {# 个技能}} 等待您的审核",
-      "conversations": "{count, plural, one {# 个对话} other {# 个对话}}（{messages, plural, one {# 条消息} other {# 条消息}}）",
-      "files": "{count, plural, one {# 个文件} other {# 个文件}} 已复制到“文件”，“导入”，{platform}",
+      "failed": "导入在完成前停止，其存档已不存在。请重新上传以重试：不会重复添加任何内容。",
       "duplicates": "{count, plural, one {# 个已存在} other {# 个已存在}}",
       "skillErrors": "未导入的技能",
-      "documents": "{count, plural, one {# 个其他文档} other {# 个其他文档}} Bragnan 可以引用"
+      "intro": "每张卡片都会打开内容现在所在的位置。",
+      "paused": "{count, plural, one {# 个自动化已暂停：当其他助手不再执行时，将其启用。} other {# 个自动化已暂停：当其他助手不再执行时，逐个启用。}}",
+      "byHand": "{count, plural, one {# 个自动化的运行时间在此处没有对应的设置：需由您手动启动，其描述中写有原来的运行时间。} other {# 个自动化的运行时间在此处没有对应的设置：需由您手动启动，其描述中写有原来的运行时间。}}",
+      "aside": {
+        "copies": "{count, plural, one {# 条消息出现了两次：只导入了一次。} other {# 条消息出现了两次：只导入了一次。}}",
+        "undone": "{count, plural, one {# 条您撤销过或要求重新回答的消息未导入。} other {# 条您撤销过或要求重新回答的消息未导入。}}",
+        "internal": "{count, plural, one {# 条其他助手为自己写的笔记被排除。} other {# 条其他助手为自己写的笔记被排除。}}",
+        "masked": "{count, plural, one {# 行看起来像密码或密钥的内容被隐藏。} other {# 行看起来像密码或密钥的内容被隐藏。}}",
+        "missing": "{count, plural, one {另一个助手提到了 # 条消息，但其文本不在存档中。} other {另一个助手提到了 # 条消息，但其文本不在存档中。}}"
+      },
+      "left": {
+        "title": "按您的要求，未导入",
+        "hint": "它仍在原始存档中。",
+        "gone": "原始存档已被删除：请重新上传以导入此项。",
+        "run": "立即导入"
+      }
     },
     "outcomes": {
       "vault": "在您的保管库中",
@@ -7322,22 +7362,50 @@
       "subscription_login": "订阅的登录信息",
       "login_state": "登录和聊天应用状态",
       "database": "数据库",
-      "session_database": "会话数据库，尚未读取",
       "derived_index": "搜索索引，由 Bragnan 重建",
       "too_large": "太大",
-      "too_many_files": "文件太多",
+      "too_many_files": "文件数量过多，无法放入“文件”",
       "unreadable": "无法读取",
       "quota": "您的存储空间已满",
       "failed": "无法复制",
-      "agent_not_set_up": "您的助手尚未设置"
+      "agent_not_set_up": "您的助手尚未设置",
+      "program": "原本不经助手的模型直接运行：其文件在“文件”中",
+      "automation_refused": "无法创建的自动化",
+      "project_refused": "无法创建的项目",
+      "notes_cut": "笔记过长，无法放入任务：开头在任务中，完整内容在“文件”中",
+      "installed": "助手自身程序的一部分，或其安装的库",
+      "git_history": "代码项目的版本历史；项目文件会被导入",
+      "older_copies": "相同数据的旧副本",
+      "logs": "日志和临时文件",
+      "link": "指向其他位置的链接：从不跟随",
+      "damaged": "在助手写入时复制：结尾可能缺失。请停止助手，然后重新创建存档。"
     },
     "conversations": {
       "title": "已导入的对话",
-      "intro": "只读。要接续话题，请开始新对话：您导入的记忆会随您而来。",
+      "intro": "您和其他助手说过的所有内容，可供阅读和搜索。要接续某个话题，请开始新对话：您导入的记忆会随您而来。",
       "none": "尚无已导入的对话。",
       "untitled": "无标题",
       "you": "您",
-      "assistant": "助手"
+      "assistant": "助手",
+      "views": {
+        "chats": "与您的对话",
+        "itself": "自动运行"
+      },
+      "search": "在这些对话中搜索",
+      "notFound": "没有对话包含这些词语。",
+      "noneItself": "这里没有内容：这些是其他助手的自动化启动的对话。",
+      "total": "{count, plural, one {# 个对话} other {# 个对话}}",
+      "more": "显示更多对话",
+      "moreMessages": "显示其余内容",
+      "messages": "{count, plural, one {# 条消息} other {# 条消息}}",
+      "beside": "{count, plural, one {另有 # 个相关对话} other {另有 # 个相关对话}}",
+      "gone": "无法打开此对话。它可能已被删除。",
+      "thinking": "它的思考过程",
+      "steps": "{count, plural, one {# 个步骤} other {# 个步骤}}",
+      "stepFailed": "失败",
+      "stepCut": "内容过长无法完整显示：原始存档中包含其余部分。",
+      "attachmentAt": "此文件位于 {path}。它未被导入。",
+      "attachmentMissing": "存档中仅包含此文件的名称。"
     },
     "digest": {
       "choose": "Bragnan 读取以从中学习的内容",
@@ -7447,7 +7515,7 @@
       },
       "fetch": {
         "title": "获取文件夹",
-        "intro": "该文件夹将在服务器上归档，通过SSH发送至此，并在导入前进行预览。",
+        "intro": "先停止其他助手，使其最后几条消息保存在其文件夹中。然后该文件夹会在服务器上打包，通过SSH发送至此，并在导入前进行预览。其自身程序及旧备份仍保留在服务器上。",
         "go": "获取并预览",
         "running": "正在获取……",
         "needs": "首先显示服务器指纹，然后确认指纹相同。"
@@ -7467,12 +7535,96 @@
     },
     "statusInfo": {
       "previewed": "压缩包已读取。在您选择保留内容之前，不会导入任何数据。",
-      "running": "您所选的内容正在复制中。您可以离开此页面。",
+      "running": "您选择的内容正在导入中。您可以离开此页面。",
       "done": "您选择的所有内容现在已存入Bragnan。",
-      "failed": "导入过程中发生错误，未能完成。",
+      "failed": "导入在完成前已停止。已导入的内容将保留。",
       "cancelled": "此导入已取消，不再导入任何内容。"
     },
-    "platformInfo": "此对话所导入的助手。"
+    "platformInfo": "此对话所导入的助手。",
+    "cards": {
+      "names": {
+        "memory": "记忆",
+        "conversations": "对话",
+        "people": "人物",
+        "automations": "自动化",
+        "tasks": "任务",
+        "vault": "保险库",
+        "skills": "技能",
+        "files": "文件",
+        "behind": "未导入"
+      },
+      "goes": {
+        "memory": "到您的记忆文档中",
+        "conversations": "到已导入的对话中",
+        "people": "到“记忆”中的“人物”",
+        "automations": "已暂停，到自动化中",
+        "tasks": "到任务中",
+        "vault": "仅您勾选的内容",
+        "skills": "到技能中，供您审阅",
+        "files": "到“文件”中的 Imports",
+        "behind": "查看原因"
+      },
+      "there": {
+        "memory": "在您的记忆文档中",
+        "conversations": "可在下方阅读和搜索",
+        "people": "在“记忆”中的“人物”",
+        "automations": "已暂停，在自动化中",
+        "tasks": "在任务中",
+        "vault": "在您的保险库中",
+        "skills": "在技能中，供您审阅",
+        "files": "在“文件”中的 Imports",
+        "behind": "查看原因"
+      },
+      "peopleLater": "Bragnan 阅读时会找到",
+      "messages": "{count, plural, one {# 条消息} other {# 条消息}}",
+      "background": "{count, plural, one {# 项由助手单独完成} other {# 项由助手单独完成}}",
+      "projects": "{count, plural, one {# 个项目} other {# 个项目}}",
+      "short": "此处缺少某些内容",
+      "choose": "导入：{what}"
+    },
+    "steps": {
+      "title": "正在从 {platform} 导入",
+      "titleFailed": "从 {platform} 的导入已停止",
+      "titleDone": "已从 {platform} 导入",
+      "names": {
+        "memory": "指令和记忆",
+        "skills": "技能",
+        "secrets": "密码和密钥",
+        "files": "文件",
+        "conversations": "对话",
+        "projects": "自动化、项目和任务",
+        "check": "检查"
+      },
+      "checkHint": "所有内容将重新计数并与存档进行比较。",
+      "nothing": "此处无内容可导入",
+      "of": "{done} / {total}",
+      "stoppedHere": "导入在此步骤停止。",
+      "closable": "您可以关闭此窗口或离开页面：导入将继续进行，您可以稍后返回此处查看。",
+      "failed": "已导入的内容会保留，存档也会保留。请重试：导入将从停止处继续，不会重复添加任何内容。",
+      "progress": "导入进度",
+      "show": "查看步骤",
+      "see": "查看结果"
+    },
+    "check": {
+      "whole": "存档中的所有内容均已导入",
+      "chosen": "您选择的所有内容都在这里",
+      "missing": "缺少某些内容",
+      "line": "{what}：{there} / {expected}",
+      "what": {
+        "conversations": "对话",
+        "messages": "消息",
+        "files": "文件",
+        "tasks": "任务",
+        "automations": "自动化"
+      },
+      "missingHint": "存档中仍有此内容：“未导入”会说明具体内容和原因。"
+    },
+    "archive": {
+      "title": "原始存档，{size}",
+      "hint": "加密保存，仅供您个人使用。确认没有遗漏后，即可删除。",
+      "download": "下载",
+      "confirm": "删除原始存档？已导入的内容会保留，但未导入的内容将无法再从中提取。"
+    }
   },
   "outgoing": {
     "title": "外发邮件",
@@ -8102,6 +8254,7 @@
       "admin_user_reactivated": "重新激活了一个账户",
       "agent_import_digest": "读取了从其他助手导入的内容",
       "agent_import_run": "从其他助手导入",
+      "agent_import_archive_deleted": "删除了导入的存档",
       "app_blocked": "阻止了一个应用",
       "app_draft_installed": "安装了助手编写的应用",
       "app_draft_submitted": "将助手编写的应用提交到注册表",
@@ -10622,6 +10775,7 @@
       "agent_research": "深度研究",
       "agent_run": "请求",
       "agent_import_digest": "读取导入内容",
+      "agent_import_run": "从其他助手导入",
       "apps_publications_check": "询问目录它决定了什么",
       "apps_python_runtime": "为应用准备 Python",
       "apps_review": "应用安全审查",

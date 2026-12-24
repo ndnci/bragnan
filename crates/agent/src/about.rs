@@ -252,7 +252,7 @@ pub const THINGS: &[Thing] = &[
     thing("What Bragnan may do alone", "/account/permissions", "What it does, asks first or never does, action by action, and the stop button."),
     thing("Spending limits", "/account/budgets", "Limits by day or month, with the use so far."),
     thing("Statistics", "/stats", "Tokens, costs and requests over time, by model."),
-    thing("Import from another assistant", "/account/import", "Brings memories, skills and conversations of another assistant."),
+    thing("Import from another assistant", "/account/import", "Brings memories, conversations, automations (paused), tasks, skills, files and keys of another assistant, shows them before, counts them after, and keeps the original archive."),
     thing("Health", "/health", "The state of the server and of each part, and what to do when one is wrong. What Bragnan tried several times and gave up is there, with a button to try it again."),
     // Administration.
     thing("Search by meaning", "/admin/memory", "Memories, files and past requests are found by what they mean, not only by their words, with a small model on this server or a provider's.").needs(Needs::Part(Part::Meaning)),

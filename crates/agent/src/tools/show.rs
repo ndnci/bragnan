@@ -35,7 +35,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("voice", "speaks instead of typing"),
     ("search", "finds anything in the app"),
     ("inbox", "notifications and approvals waiting"),
-    ("avatar", "the same places as the menu, the theme and signing out"),
+    ("avatar", "the same places as the menu, the theme and signing out; the eye of a row adds it to the bar at the top"),
     ("menu.activity", "what you did, live and past"),
     ("menu.files", "files and folders"),
     ("menu.memory", "what you remember, topics, documents, people"),

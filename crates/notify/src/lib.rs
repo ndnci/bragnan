@@ -9,6 +9,7 @@ pub mod birthdays;
 pub mod deliver;
 pub mod email;
 pub mod expo;
+pub mod follow;
 pub mod invitation;
 pub mod outgoing;
 pub mod settings;
@@ -72,6 +73,13 @@ fn check(n: &New<'_>) -> Result<(), Error> {
     if !valid_kind(n.kind) {
         return Err(Error::new(ErrorKind::Internal, "invalid notification kind"));
     }
+    // Told to whoever adds a kind, by their first test; never a reason to lose one for real.
+    if cfg!(debug_assertions) && follow::rule(n.kind).is_none() {
+        return Err(Error::new(
+            ErrorKind::Internal,
+            format!("say in follow::KINDS when {} is read by itself", n.kind),
+        ));
+    }
     Ok(())
 }
 
@@ -91,21 +99,6 @@ pub async fn notify(tx: &mut Tx, n: New<'_>) -> Result<Option<Uuid>, Error> {
         .fetch_one(&mut **tx)
         .await
         .map_err(db_err)
-}
-
-/// What the caller was told about has been answered or seen elsewhere: its notifications are read. `key`:
-/// their `dedup_key`, or what comes before its last part (`approval.api:{id}` for all those about one
-/// connection).
-pub async fn settled(tx: &mut Tx, key: &str) -> Result<(), Error> {
-    sqlx::query(
-        "UPDATE notifications SET read_at = now()
-         WHERE user_id = app_user() AND read_at IS NULL AND (dedup_key = $1 OR starts_with(dedup_key, $1 || ':'))",
-    )
-    .bind(key)
-    .execute(&mut **tx)
-    .await
-    .map(|_| ())
-    .map_err(db_err)
 }
 
 /// Notifies from a background job (system path). The tenant comes from the user's row.

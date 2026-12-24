@@ -17,7 +17,7 @@
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx, tries};
-use bragnan_notify::{New, Priority, notify_system, text};
+use bragnan_notify::{New, Priority, follow, notify_system, text};
 use bragnan_vault::Envelope;
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -359,9 +359,9 @@ pub async fn decline(db: &Db, scope: Scope, app_id: &str) -> Result<(), Error> {
 /// Closes the open requests for an app and tells the people who asked.
 async fn settle_requests(db: &Db, scope: Scope, app_id: &str, status: &str) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
-    let asked: Vec<(Uuid,)> = sqlx::query_as(
+    let asked: Vec<(Uuid, Uuid)> = sqlx::query_as(
         "UPDATE app_requests SET status = $2, decided_by = $3, decided_at = now()
-         WHERE app_id = $1 AND status = 'pending' RETURNING user_id",
+         WHERE app_id = $1 AND status = 'pending' RETURNING id, user_id",
     )
     .bind(app_id)
     .bind(status)
@@ -396,7 +396,9 @@ async fn settle_requests(db: &Db, scope: Scope, app_id: &str, status: &str) -> R
     )
     .await?;
     tx.commit().await.map_err(db_err)?;
-    for (user,) in asked {
+    let told: Vec<String> = asked.iter().map(|(id, _)| format!("apps.request:{id}")).collect();
+    follow::settled_for_everyone(db.system(), &told).await?;
+    for (_, user) in asked {
         let locale: Option<String> = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
             .bind(user)
             .fetch_optional(db.system())

@@ -1,5 +1,5 @@
 import { memo, useMemo, useState } from "react";
-import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import Svg, { Circle, Defs, G, Marker, Path, Rect, Text as Ink, TSpan } from "react-native-svg";
 import { useLocale, useTranslations } from "use-intl";
@@ -8,9 +8,9 @@ import { layoutDiagram } from "@bragnan/client/diagram";
 import { framed, mapLink, project, shades, WORLD, type World } from "@bragnan/client/map";
 import type { ColorsView, DiagramView, GalleryView, MapView } from "@bragnan/client/views";
 import shapes from "@bragnan/client/world.json";
-import { FilePicture } from "../FilePicture";
+import { Carousel, Grid, type Shown, webPicture } from "../pictures";
 import { useTheme } from "../theme";
-import { useWrite } from "./context";
+import { useAnswer, useWrite } from "./context";
 import { Act, Frame, Line, Small, useWidth } from "./parts";
 
 const world = shapes as unknown as World;
@@ -228,39 +228,18 @@ function regionNames(locale: string): (code: string) => string {
   }
 }
 
-/** Pictures of Files; one press shows a picture as large as the screen. */
-export function Gallery({ title, items }: GalleryView) {
-  const t = useTranslations("views");
-  const theme = useTheme();
-  const [open, setOpen] = useState<number | null>(null);
-  const shown = open === null ? undefined : items[open];
+/** Pictures of Files or of pages; one press shows a picture as large as the screen. */
+export function Gallery({ title, items, layout }: GalleryView) {
+  const { id } = useAnswer();
+  const pictures = items.map(({ file, image, caption, link }): Shown => ({
+    file,
+    path: image && id ? webPicture(id, image) : undefined,
+    caption,
+    link,
+  }));
   return (
     <Frame title={title} bare>
-      <View style={styles.gallery}>
-        {items.map((item, i) => (
-          <Pressable
-            key={i}
-            accessibilityRole="button"
-            accessibilityLabel={item.caption ? `${t("enlarge")}: ${item.caption}` : t("enlarge")}
-            onPress={() => setOpen(i)}
-            style={styles.picture}
-          >
-            <FilePicture id={item.file} alt={item.caption ?? ""} />
-            {item.caption && <Small>{item.caption}</Small>}
-          </Pressable>
-        ))}
-      </View>
-      <Modal visible={!!shown} animationType="fade" onRequestClose={() => setOpen(null)}>
-        <View style={[styles.large, { backgroundColor: theme.bg }]}>
-          <View style={styles.place}>
-            <Text style={[styles.strong, styles.grow, { color: theme.text }]}>
-              {shown?.caption ?? title ?? t("picture")}
-            </Text>
-            <Act label={t("close")} onPress={() => setOpen(null)} />
-          </View>
-          {shown && <FilePicture id={shown.file} alt={shown.caption ?? ""} />}
-        </View>
-      </Modal>
+      {layout === "carousel" ? <Carousel pictures={pictures} /> : <Grid pictures={pictures} />}
     </Frame>
   );
 }
@@ -298,8 +277,6 @@ const styles = StyleSheet.create({
   grow: { flex: 1 },
   strong: { fontSize: 14, fontWeight: "600" },
   gallery: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  picture: { flexGrow: 1, flexBasis: "44%", gap: 4 },
-  large: { flex: 1, padding: 16, paddingTop: 56, gap: 12 },
   color: { flexBasis: "29%", flexGrow: 1, maxWidth: "48%", gap: 3 },
   swatch: { height: 48, borderRadius: 10, borderWidth: StyleSheet.hairlineWidth },
 });

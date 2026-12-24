@@ -759,6 +759,7 @@ pub fn router(state: AppState) -> Router {
         .route("/notifications", get(routes::tasks::list_notifications))
         .route("/notifications/count", get(routes::tasks::count_notifications))
         .route("/notifications/read", post(routes::tasks::mark_read))
+        .route("/notifications/seen", post(routes::notifications::seen))
         .route(
             "/notifications/settings",
             get(routes::notifications::get_settings).put(routes::notifications::put_settings),
@@ -920,6 +921,7 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::files::trash),
         )
         .route("/files/{id}/content", get(routes::files::content))
+        .route("/files/{id}/picture", get(routes::files::picture))
         .route("/files/{id}/url", post(routes::files::sign_url))
         .route(
             "/files/{id}/favorite",
@@ -1170,6 +1172,15 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/imports/{id}/run", post(routes::imports::run))
         .route(
+            "/imports/{id}/archive",
+            get(routes::imports::archive).delete(routes::imports::forget_archive),
+        )
+        .route("/imports/conversations", get(routes::imports::conversations))
+        .route(
+            "/imports/conversations/{id}/messages",
+            get(routes::imports::conversation_messages),
+        )
+        .route(
             "/imports/remote",
             get(routes::imports::list_remotes).post(routes::imports::create_remote),
         )
@@ -1190,7 +1201,14 @@ pub fn router(state: AppState) -> Router {
         )
         .layer(axum::extract::DefaultBodyLimit::disable())
         .layer(RequestBodyLimitLayer::new(
-            usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),
+            usize::try_from(
+                state
+                    .cfg
+                    .files
+                    .max_upload_bytes
+                    .max(bragnan_agent::imports::MAX_ARCHIVE),
+            )
+            .unwrap_or(usize::MAX),
         ))
         .layer(TimeoutLayer::with_status_code(
             http::StatusCode::REQUEST_TIMEOUT,

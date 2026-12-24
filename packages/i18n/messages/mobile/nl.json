@@ -154,6 +154,9 @@
     "added": "Toegevoegd",
     "removed": "Verwijderd",
     "enlarge": "Groter bekijken",
+    "previousPicture": "Vorige afbeelding",
+    "nextPicture": "Volgende afbeelding",
+    "pictureAt": "{at} van {total}",
     "close": "Sluiten",
     "copyColor": "Kopieer deze kleur",
     "copied": "Gekopieerd",
@@ -418,5 +421,9 @@
     "composer": "Vraag hier wat je wilt. Met de paperclip voeg je foto’s en bestanden toe, de microfoon schrijft wat je zegt, en met + kies je diepgaand onderzoek, het model of het budget. Terwijl het werkt, verschijnt boven de bol wat het doet.",
     "tabsTitle": "En al het andere",
     "tabs": "Je Postvak IN, je taken en je bestanden. Het laatste pictogram opent het geheugen en de instellingen, waar je de namen van deze pictogrammen kunt tonen."
+  },
+  "imports": {
+    "server": "Van een server (SSH), in de webapp",
+    "notRead": "Dit bestand kon niet worden gelezen als een archief van een assistent."
   }
 }

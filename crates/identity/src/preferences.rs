@@ -38,6 +38,44 @@ pub struct Preferences {
     pub corrections_notifications: bool,
     /// The email drafts they rewrite before sending them.
     pub corrections_drafts: bool,
+    /// The rows of the avatar's menu that also have a button in the bar at the top, between the search
+    /// and the notifications: what [`header_item`] knows. The app shows them in the menu's order.
+    pub header: Vec<String>,
+}
+
+/// The rows of the avatar's menu, besides the workspaces: the places of `apps/web/src/lib/menu.ts` in
+/// their order, the theme and signing out.
+pub const HEADER_ITEMS: [&str; 15] = [
+    "activity",
+    "files",
+    "memory",
+    "vault",
+    "tasks",
+    "calendar",
+    "automations",
+    "stats",
+    "apps",
+    "skills",
+    "health",
+    "account",
+    "admin",
+    "theme",
+    "logout",
+];
+
+/// What names a workspace among the shortcuts: `workspace:<its id>`.
+pub const HEADER_WORKSPACE: &str = "workspace:";
+
+/// The most shortcuts one person keeps.
+pub const HEADER_MAX: usize = 64;
+
+/// Whether `item` is a row of the avatar's menu. A workspace that was left stays harmless: the app
+/// shows the ones this person can open.
+pub fn header_item(item: &str) -> bool {
+    match item.strip_prefix(HEADER_WORKSPACE) {
+        Some(id) => uuid::Uuid::try_parse(id).is_ok(),
+        None => HEADER_ITEMS.contains(&item),
+    }
 }
 
 /// As the instance does, or as this person prefers (ADR-0116).
@@ -66,6 +104,7 @@ impl Default for Preferences {
             corrections_approvals: true,
             corrections_notifications: true,
             corrections_drafts: true,
+            header: Vec::new(),
         }
     }
 }
@@ -101,6 +140,8 @@ pub struct PreferencesUpdate {
     pub corrections_notifications: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections_drafts: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub header: Option<Vec<String>>,
 }
 
 impl PreferencesUpdate {
@@ -117,6 +158,13 @@ impl PreferencesUpdate {
         }
         if self.topics.as_deref().is_some_and(|how| !TOPICS.contains(&how)) {
             return Err(Error::field("topics", "invalid"));
+        }
+        if self
+            .header
+            .as_ref()
+            .is_some_and(|items| items.len() > HEADER_MAX || !items.iter().all(|i| header_item(i)))
+        {
+            return Err(Error::field("header", "invalid"));
         }
         Ok(())
     }
@@ -138,5 +186,32 @@ mod tests {
         assert!(later.corrections && later.corrections_topics && later.corrections_drafts);
         let nothing = serde_json::to_string(&PreferencesUpdate::default()).unwrap();
         assert_eq!(nothing, "{}", "a choice left out is not written");
+    }
+
+    #[test]
+    fn shortcuts_are_rows_of_the_menu() {
+        let check = |items: &[&str]| {
+            PreferencesUpdate {
+                header: Some(items.iter().map(|i| (*i).to_owned()).collect()),
+                ..PreferencesUpdate::default()
+            }
+            .check()
+            .is_ok()
+        };
+        assert!(check(&[]) && check(&["files", "theme", "logout"]));
+        assert!(check(&["workspace:0190d5a0-0000-7000-8000-000000000001"]));
+        assert!(!check(&["requests"]) && !check(&["workspace:mine"]) && !check(&["files"; HEADER_MAX + 1]));
+        // The places are those of the web app, in the same order.
+        let menu = concat!(env!("CARGO_MANIFEST_DIR"), "/../../apps/web/src/lib/menu.ts");
+        let menu = std::fs::read_to_string(menu).unwrap();
+        let list = menu.split("menuItems: MenuItem[] = [").nth(1).unwrap();
+        let list = list.split("];").next().unwrap();
+        let mut places: Vec<&str> = list
+            .split("{ id: \"")
+            .skip(1)
+            .map(|i| i.split('"').next().unwrap())
+            .collect();
+        places.extend(["theme", "logout"]);
+        assert_eq!(places, HEADER_ITEMS);
     }
 }

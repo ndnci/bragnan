@@ -586,6 +586,7 @@ vertadr
 vertnum
 vevent
 vevents
+viewability
 vikunja
 Virgilio
 virgilio
@@ -816,3 +817,8 @@ noheader
 nounits
 msaa
 ellipsize
+ruzstd
+unzstd
+statsig
+btrim
+BRGNFIL

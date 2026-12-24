@@ -406,3 +406,97 @@ async fn failures_retry_checksums_and_cancel() {
     assert!(migrate::list(&mut tx).await.unwrap().is_empty());
     assert!(migrate::cancel(&mut tx, m.id).await.is_err());
 }
+
+/// What Bragnan keeps for a member outside of their files (the archive of an import) lives in the same
+/// storage: it moves with the files, is never purged as unused, and goes when its line goes.
+#[tokio::test]
+async fn what_is_kept_beside_the_files_moves_with_them() {
+    let db = fresh_db().await;
+    let stores = Stores::new(
+        Envelope::new(Arc::new(Keyring::from_key(1, [7u8; 32]))),
+        scratch(),
+    );
+    let admin = seed_admin(&db).await;
+    let a = upload(&db, &stores, admin, "a.txt", b"a file").await;
+    let (local, store) = stores.active(db.system(), admin.tenant_id).await.unwrap();
+    let kept = Uuid::now_v7();
+    let key = format!("{}/kept/{kept}", admin.tenant_id);
+    let staged = stage_bytes(&stores.staging_dir(), b"sealed archive")
+        .await
+        .unwrap();
+    store.put(&key, &staged).await.unwrap();
+    sqlx::query(
+        "INSERT INTO kept_files (id, tenant_id, user_id, kind, backend_id, object_key, size, sha256,
+                                 plain_size, key_version, wrapped_dek, ciphertext)
+         VALUES ($1, $2, $3, 'import_archive', $4, $5, $6, $7, 10, 1, '\\x00', '\\x00')",
+    )
+    .bind(kept)
+    .bind(admin.tenant_id)
+    .bind(admin.user_id)
+    .bind(local)
+    .bind(&key)
+    .bind(staged.size as i64)
+    .bind(&staged.sha256)
+    .execute(db.system())
+    .await
+    .unwrap();
+    staged.discard().await;
+
+    let (endpoint, fake) = fake_s3().await;
+    let s3 = s3_backend(&db, &stores, admin, &endpoint).await;
+    let req = Request {
+        source_id: local,
+        target_id: s3,
+    };
+    let mut tx = db.scoped(admin).await.unwrap();
+    let p = migrate::preview(&mut tx, &req).await.unwrap();
+    assert_eq!((p.objects, p.bytes), (2, 20), "the file and what is kept");
+    let m = migrate::start(&mut tx, &req).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(
+        migrate::copy_batch(db.system(), &stores, 50)
+            .await
+            .unwrap()
+            .copied,
+        2
+    );
+    let mut tx = db.scoped(admin).await.unwrap();
+    migrate::switch(&mut tx, m.id).await.unwrap();
+    migrate::delete_source(&mut tx, m.id).await.unwrap();
+    tx.commit().await.unwrap();
+    files::purge(db.system(), &stores, OffsetDateTime::now_utc(), 30)
+        .await
+        .unwrap();
+
+    let on: Uuid = sqlx::query_scalar("SELECT backend_id FROM kept_files WHERE id = $1")
+        .bind(kept)
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(on, s3);
+    assert_eq!(read(&db, &stores, admin, a.id).await.0, s3);
+    let there = |f: &Shared| {
+        let f = f.lock().unwrap();
+        f.objects
+            .iter()
+            .find(|(k, _)| k.ends_with(&key))
+            .map(|(_, bytes)| bytes.clone())
+    };
+    assert_eq!(there(&fake).as_deref(), Some(&b"sealed archive"[..]));
+    let left = walk(&stores.local_root().join(admin.tenant_id.to_string()));
+    assert_eq!(left, 0, "nothing left on the local disk");
+
+    // Deleted by its owner: its object goes at the next purge, the file stays.
+    let mut tx = db.scoped(admin).await.unwrap();
+    sqlx::query("DELETE FROM kept_files WHERE id = $1")
+        .bind(kept)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    files::purge(db.system(), &stores, OffsetDateTime::now_utc(), 30)
+        .await
+        .unwrap();
+    assert_eq!(there(&fake), None);
+    assert_eq!(read(&db, &stores, admin, a.id).await.1, b"a file".to_vec());
+}

@@ -11,6 +11,7 @@ import { useTranslations } from "use-intl";
 import { editKind, savedText, type Opened } from "@bragnan/client/edit";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { readText, saveText } from "@/native";
+import { useSeen } from "@/board";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { MONO } from "@/ui/fonts";
@@ -24,6 +25,7 @@ export default function FileScreen() {
   const tc = useTranslations("common");
   const api = useApi();
   const { instance, session } = useApp();
+  useSeen("file", id);
   const opened = useQuery({
     queryKey: ["file", instance?.id, id],
     // What is on the screen is being changed: it is never replaced under the person's fingers.

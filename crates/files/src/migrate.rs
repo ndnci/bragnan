@@ -1,4 +1,5 @@
-//! Storage migrations (S-004): move every stored version of a tenant from one backend to another.
+//! Storage migrations (S-004): move every stored version of a tenant, and the encrypted files kept for its
+//! members, from one backend to another.
 //!
 //! 1. **Start**: a manifest of every version on the source is recorded, and the target becomes the
 //!    active backend so new uploads go there.
@@ -114,13 +115,11 @@ pub async fn preview(tx: &mut Tx, r: &Request) -> Result<Preview, Error> {
             "Test the target storage successfully first.",
         ));
     }
-    let (objects, bytes): (i64, i64) = sqlx::query_as(
-        "SELECT count(*), coalesce(sum(size), 0)::bigint FROM file_versions WHERE backend_id = $1",
-    )
-    .bind(r.source_id)
-    .fetch_one(&mut **tx)
-    .await
-    .map_err(db_err)?;
+    let (objects, bytes): (i64, i64) = sqlx::query_as("SELECT objects, bytes FROM app_stored_on($1)")
+        .bind(r.source_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
     Ok(Preview { objects, bytes })
 }
 

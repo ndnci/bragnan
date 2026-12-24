@@ -16,9 +16,9 @@ import {
 import { IconCheck, IconExternalLink, IconFile, IconMinus, IconPlus, IconSend } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useState } from "react";
-import { fileContentUrl } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { DisabledReason } from "../../Explain";
+import { webPicture } from "../../pictures/Picture";
 import { FactList } from "./figures";
 import { chartColor, Frame, Line, Prose, Tag, useAnswer, useWrite } from "./parts";
 
@@ -94,8 +94,8 @@ function Thumbnail({ item }: { item: CardData }) {
   const { id } = useAnswer();
   const [gone, setGone] = useState(false);
   const src = item.picture
-    ? fileContentUrl(item.picture, {})
-    : item.image && id && `/api/v1/runs/${id}/picture?url=${encodeURIComponent(item.image)}`;
+    ? `/api/v1/files/${item.picture}/picture`
+    : item.image && id && webPicture(id, item.image);
   return (
     <div className="view-card-picture" style={{ color: chartColor(chartColorOf(item.title)) }}>
       {src && !gone ? (

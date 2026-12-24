@@ -154,6 +154,9 @@
     "added": "Tilføjet",
     "removed": "Fjernet",
     "enlarge": "Se det større",
+    "previousPicture": "Forrige billede",
+    "nextPicture": "Næste billede",
+    "pictureAt": "{at} af {total}",
     "close": "Luk",
     "copyColor": "Kopier denne farve",
     "copied": "Kopieret",
@@ -418,5 +421,9 @@
     "composer": "Bed om hvad som helst her. Papirclipsen tilføjer billeder og filer, mikrofonen skriver det, du siger, og med + vælger du dybdegående research, model eller budget. Mens den arbejder, vises det, den laver, over kuglen.",
     "tabsTitle": "Og alt det andet",
     "tabs": "Din indbakke, dine opgaver og dine filer. Det sidste ikon åbner hukommelsen og indstillingerne, hvor du kan vise navnene på ikonerne."
+  },
+  "imports": {
+    "server": "Fra en server (SSH), i webappen",
+    "notRead": "Denne fil kunne ikke læses som et arkiv for en assistent."
   }
 }

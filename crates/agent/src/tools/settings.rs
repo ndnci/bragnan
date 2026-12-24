@@ -10,6 +10,7 @@ use std::time::Duration;
 use bragnan_core::app_links;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::db_err;
+use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE};
 use bragnan_providers::BoxFuture;
 use bragnan_settings::Environment;
 use serde_json::{Value, json};
@@ -77,6 +78,10 @@ fn describe(s: &Setting, now: Option<&Value>) -> String {
         Kind::Number { min, max, .. } => format!("{min} to {max}"),
         Kind::TimeZone => "an IANA time zone such as Europe/Paris".into(),
         Kind::Hours => "HH:MM-HH:MM, or off".into(),
+        Kind::Shortcuts => format!(
+            "the whole list, separated by commas, or none: {}, {HEADER_WORKSPACE}<name>",
+            HEADER_ITEMS.join(", ")
+        ),
         Kind::ScreenOnly => {
             return format!("- {id}: {about} Changed only by the person, in {place}.");
         }
@@ -132,8 +137,8 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: CHANGE_SETTING,
     title: "Change a setting",
     description: "Changes one of the person's settings found with find_settings (appearance, language, \
-                  time zone, name, voice, notifications, quiet hours, browser recording), when they ask \
-                  for it. Settings that guard the account or the permissions cannot be changed here: \
+                  time zone, name, shortcuts at the top, voice, notifications, quiet hours, browser \
+                  recording), when they ask for it. Settings that guard the account or the permissions cannot be changed here: \
                   tell the person where they are instead.",
     parameters: json!({
         "type": "object",

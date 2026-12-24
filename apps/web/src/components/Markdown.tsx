@@ -1,11 +1,12 @@
 import { parseMarkdown, type Block, type Inline } from "@bragnan/client";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { createContext, Fragment, memo, useContext, useMemo, type ReactNode } from "react";
+import { createContext, Fragment, memo, useContext, useMemo, useState, type ReactNode } from "react";
 import { CodeBlock } from "./answer/CodeBlock";
 import { Filled } from "./answer/context";
 import { FilePicture } from "./answer/FilePicture";
 import { Formula } from "./answer/Formula";
+import { Viewer } from "./pictures/Viewer";
 import { routeOf } from "@/lib/routes";
 import { useUi } from "@/lib/store";
 
@@ -194,7 +195,7 @@ function words(content: Inline[]): ReactNode {
       case "strike":
         return <s key={i}>{words(token.content)}</s>;
       case "image":
-        return <FilePicture key={i} id={token.file} alt={token.alt} />;
+        return <Enlargeable key={i} file={token.file} alt={token.alt} />;
       case "link":
         if (token.href.startsWith("/"))
           return (
@@ -209,6 +210,17 @@ function words(content: Inline[]): ReactNode {
         );
     }
   });
+}
+
+/** A picture of Files among the words: one press shows it as large as the window. */
+function Enlargeable({ file, alt }: { file: string; alt: string }) {
+  const [at, setAt] = useState<number | null>(null);
+  return (
+    <>
+      <FilePicture id={file} alt={alt} onOpen={() => setAt(0)} />
+      <Viewer pictures={[{ file, caption: alt || undefined }]} at={at} onAt={setAt} />
+    </>
+  );
 }
 
 /** A screen of the app named in an answer: it opens here, or in a tab of its own as any link does. */

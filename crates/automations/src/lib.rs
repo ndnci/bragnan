@@ -280,6 +280,9 @@ fn str_field(cfg: &Value, key: &str) -> Option<String> {
 }
 
 /// Checks an action's configuration and returns its normalized form.
+/// The longest request an automation makes. Those of other agents are long.
+pub const MAX_PROMPT: usize = 20_000;
+
 fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Value {
     let field = |k: &str| format!("action_config.{k}");
     match action {
@@ -287,7 +290,7 @@ fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Va
             let prompt = str_field(cfg, "prompt");
             match &prompt {
                 None => errors.push(fe(&field("prompt"), "required")),
-                Some(p) if p.chars().count() > 4000 => errors.push(fe(&field("prompt"), "too_long")),
+                Some(p) if p.chars().count() > MAX_PROMPT => errors.push(fe(&field("prompt"), "too_long")),
                 _ => {}
             }
             json!({ "prompt": prompt })
@@ -801,6 +804,7 @@ pub async fn create_for(
 /// Replaces the definition. The next run is computed again from now.
 pub async fn update(tx: &mut Tx, id: Uuid, d: &Definition, now: OffsetDateTime) -> Result<Automation, Error> {
     let current = get(tx, id).await?;
+    seen(tx, id).await?;
     // A script automation stays one (its program is approved apart), and nothing becomes one here.
     if (current.action == Action::Script) != (d.action == Action::Script) {
         return Err(Error::field("action", "invalid"));
@@ -845,6 +849,8 @@ pub async fn update(tx: &mut Tx, id: Uuid, d: &Definition, now: OffsetDateTime) 
 }
 
 pub async fn delete(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    seen(tx, id).await?;
+    bragnan_notify::follow::settled_about(tx, "automation.approval", id).await?;
     let r = sqlx::query("DELETE FROM automations WHERE id = $1 AND user_id = app_user()")
         .bind(id)
         .execute(&mut **tx)
@@ -881,6 +887,13 @@ pub(crate) fn definition_of(a: &Automation) -> Definition {
     }
 }
 
+/// Whoever changes an automation has seen it: what they were told about it is read.
+async fn seen(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    bragnan_notify::follow::opened(tx, "automation", Some(&id.to_string()))
+        .await
+        .map(|_| ())
+}
+
 /// Pauses: nothing runs, queued runs are cancelled. Resuming computes the next run from now
 /// (missed occurrences while paused are not caught up).
 pub async fn set_paused(
@@ -889,6 +902,7 @@ pub async fn set_paused(
     paused: bool,
     now: OffsetDateTime,
 ) -> Result<Automation, Error> {
+    seen(tx, id).await?;
     let a = get(tx, id).await?;
     let next = if paused {
         None

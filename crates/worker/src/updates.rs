@@ -6,7 +6,7 @@
 
 use bragnan_core::config::{Config, Mode, UpdateConfig};
 use bragnan_db::sqlx;
-use bragnan_notify::{New, Priority, notify_system, text};
+use bragnan_notify::{New, Priority, follow, notify_system, text};
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue};
 use serde_json::Value;
 
@@ -20,6 +20,8 @@ pub async fn check(
 ) -> Result<Option<String>, String> {
     let current = env!("CARGO_PKG_VERSION");
     let pool = db.system();
+    // Looked at when a version starts too: what announced it has nothing left to say.
+    follow::installed(pool, current).await.map_err(|e| e.message)?;
     // Administrators turn the checks off in Administration, Updates.
     let on: bool = sqlx::query_scalar("SELECT checks_on FROM update_status")
         .fetch_one(pool)

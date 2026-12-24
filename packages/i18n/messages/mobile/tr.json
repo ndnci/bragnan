@@ -154,6 +154,9 @@
     "added": "Eklendi",
     "removed": "Kaldırıldı",
     "enlarge": "Daha büyük görün",
+    "previousPicture": "Önceki resim",
+    "nextPicture": "Sonraki resim",
+    "pictureAt": "{at} / {total}",
     "close": "Kapatın",
     "copyColor": "Bu rengi kopyalayın",
     "copied": "Kopyalandı",
@@ -418,5 +421,9 @@
     "composer": "Burada istediğinizi sorun. Ataşla fotoğraf ve dosya ekleyin, mikrofon söylediklerinizi yazar; + ile de derin araştırmayı, modeli veya bütçeyi seçin. Çalışırken yaptığı şey kürenin üzerinde görünür.",
     "tabsTitle": "Ve geri kalan her şey",
     "tabs": "Gelen kutunuz, görevleriniz ve dosyalarınız. Son simge hafızayı ve ayarları açar; ayarlarda bu simgelerin adlarını gösterebilirsiniz."
+  },
+  "imports": {
+    "server": "Bir sunucudan (SSH), web uygulamasında",
+    "notRead": "Bu dosya, bir asistanın arşivi olarak okunamadı."
   }
 }

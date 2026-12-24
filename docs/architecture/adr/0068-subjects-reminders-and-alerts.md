@@ -86,6 +86,17 @@ but every message went out as one item of one list.
   they are and are filed under Reminders too. A reminder does not create a task the person did
   not ask for.
 
+### Read by itself (2026-12-23)
+- A notification has nothing left to say once its matter is **settled** (an approval, a proposed program
+  or API, a request to administrators, a limit) or **opened** (a task, a file, a result, a version).
+  `bragnan_notify::follow::KINDS` says which for every kind: a kind without a rule fails the tests.
+- What asks for a decision is read when it is decided, never when it is only opened. When several people
+  were asked, one answer settles it for all of them.
+- The screens say what they show (`POST /api/v1/notifications/seen`); changing a task or an automation
+  counts as seeing it, so the terminal and the assistant need nothing of their own.
+- On by default, and each person can turn it off (`notification_settings.follow`). A push that waits
+  is not sent once its notification is read, as before.
+
 ### Privacy and isolation
 - Subjects, threads and reminders carry `tenant_id`; the person reads and changes only their
   own (row-level security; the only insert allowed to the application role is their own
