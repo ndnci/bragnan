@@ -182,7 +182,7 @@ fn asks(call: &Value) -> String {
 
 /// How long an API that failed is left alone.
 fn left_alone(failures: i32) -> Duration {
-    let doubled = 1i64 << failures.clamp(1, 8) - 1;
+    let doubled = 1i64 << (failures.clamp(1, 8) - 1);
     Duration::seconds((30 * doubled).min(3600))
 }
 
@@ -674,7 +674,7 @@ fn given(
         }
     }
     match wrong.first() {
-        Some((name, code)) => Err(Error::field(name, *code)),
+        Some((name, code)) => Err(Error::field(name, code)),
         None => Ok((kept, labels)),
     }
 }

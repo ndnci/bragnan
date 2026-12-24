@@ -8,6 +8,7 @@ use axum::{
 };
 use bragnan_agent::live::{Live, Press, PressState, State as Read, Why};
 use bragnan_core::error::Error;
+use bragnan_identity::session::AuthContext;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use time::OffsetDateTime;
@@ -15,7 +16,7 @@ use utoipa::ToSchema;
 use uuid::Uuid;
 
 use crate::{
-    auth::{AuthContext, Authed},
+    auth::Authed,
     error::{ApiResult, Problem},
     state::AppState,
 };
