@@ -260,7 +260,7 @@ function Shortcuts({ rows }: { rows: { id: string; button: ReactNode }[] }) {
       aria-label={t("shortcuts")}
       data-tour="skip"
       // The margin leaves room for the ring of the focus, which a box that scrolls would cut.
-      className="fades-across -m-1 flex min-w-0 max-w-[50vw] items-center gap-2 overflow-x-auto p-1 [scrollbar-width:none]"
+      className="bar-shortcuts fades-across -m-1 flex min-w-0 max-w-[50vw] items-center gap-2 overflow-x-auto p-1 [scrollbar-width:none]"
     >
       {shown.map((r) => (
         <div key={r.id} className="shrink-0" data-shortcut={r.id}>
