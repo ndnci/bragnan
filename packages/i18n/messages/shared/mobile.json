@@ -161,6 +161,7 @@
       "greeting": "What’s on your mind?",
       "start": "I don’t know where to start",
       "startAsk": "I don’t know where to start. Get to know me, so that you can help me.",
+      "fromAnother": "I come from another assistant",
       "state": {
         "idle": "Ready",
         "listening": "Listening",
@@ -924,6 +925,7 @@
       "greeting": "À quoi pensez-vous ?",
       "start": "Je ne sais pas par où commencer",
       "startAsk": "Je ne sais pas par où commencer. Faisons connaissance, pour que Bragnan puisse m’aider.",
+      "fromAnother": "Je viens d’un autre assistant",
       "state": {
         "idle": "Prêt",
         "listening": "J’écoute",
@@ -1687,6 +1689,7 @@
       "greeting": "¿Qué tienes en mente?",
       "start": "No sé por dónde empezar",
       "startAsk": "No sé por dónde empezar. Conóceme un poco para poder ayudarme.",
+      "fromAnother": "Vengo de otro asistente",
       "state": {
         "idle": "Listo",
         "listening": "Escuchando",
@@ -2450,6 +2453,7 @@
       "greeting": "A cosa stai pensando?",
       "start": "Non so da dove iniziare",
       "startAsk": "Non so da dove iniziare. Conosciamoci, così potrai aiutarmi.",
+      "fromAnother": "Vengo da un altro assistente",
       "state": {
         "idle": "Pronto",
         "listening": "In ascolto",
@@ -3213,6 +3217,7 @@
       "greeting": "Was beschäftigt dich?",
       "start": "Ich weiß nicht, wo ich anfangen soll",
       "startAsk": "Ich weiß nicht, wo ich anfangen soll. Lern mich kennen, damit du mir helfen kannst.",
+      "fromAnother": "Ich komme von einem anderen Assistenten",
       "state": {
         "idle": "Bereit",
         "listening": "Ich höre zu",
@@ -3976,6 +3981,7 @@
       "greeting": "Waar denk je aan?",
       "start": "Ik weet niet waar ik moet beginnen",
       "startAsk": "Ik weet niet waar ik moet beginnen. Leer mij kennen, zodat je me kunt helpen.",
+      "fromAnother": "Ik kom van een andere assistent",
       "state": {
         "idle": "Gereed",
         "listening": "Luisteren",
@@ -4739,6 +4745,7 @@
       "greeting": "O que está na sua mente?",
       "start": "Não sei por onde começar",
       "startAsk": "Não sei por onde começar. Conheça-me, para que me possa ajudar.",
+      "fromAnother": "Venho de outro assistente",
       "state": {
         "idle": "Pronto",
         "listening": "A ouvir",
@@ -5502,6 +5509,7 @@
       "greeting": "Vad tänker du på?",
       "start": "Jag vet inte var jag ska börja",
       "startAsk": "Jag vet inte var jag ska börja. Lär känna mig så att du kan hjälpa mig.",
+      "fromAnother": "Jag kommer från en annan assistent",
       "state": {
         "idle": "Redo",
         "listening": "Lyssnar",
@@ -6265,6 +6273,7 @@
       "greeting": "Hvad har du på hjerte?",
       "start": "Jeg ved ikke, hvor jeg skal starte",
       "startAsk": "Jeg ved ikke, hvor jeg skal starte. Lær mig at kende, så du kan hjælpe mig.",
+      "fromAnother": "Jeg kommer fra en anden assistent",
       "state": {
         "idle": "Klar",
         "listening": "Lytter",
@@ -7028,6 +7037,7 @@
       "greeting": "Hva tenker du på?",
       "start": "Jeg vet ikke hvor jeg skal begynne",
       "startAsk": "Jeg vet ikke hvor jeg skal begynne. Bli kjent med meg, slik at du kan hjelpe meg.",
+      "fromAnother": "Jeg kommer fra en annen assistent",
       "state": {
         "idle": "Klar",
         "listening": "Lytter",
@@ -7791,6 +7801,7 @@
       "greeting": "Mitä mielessäsi on?",
       "start": "En tiedä mistä aloittaa",
       "startAsk": "En tiedä mistä aloittaa. Tutustu minuun, jotta voit auttaa minua.",
+      "fromAnother": "Siirryn toisesta avustajasta",
       "state": {
         "idle": "Valmiina",
         "listening": "Kuuntelee",
@@ -8554,6 +8565,7 @@
       "greeting": "你在想什么？",
       "start": "我不知道从哪里开始",
       "startAsk": "我不知道从哪里开始。先了解一下我，这样你才能帮助我。",
+      "fromAnother": "我之前用的是其他助手",
       "state": {
         "idle": "就绪",
         "listening": "正在聆听",
@@ -9317,6 +9329,7 @@
       "greeting": "何を考えていますか？",
       "start": "何から始めればいいか分からない",
       "startAsk": "何から始めればいいか分かりません。私を手伝えるように、まず私のことを知ってください。",
+      "fromAnother": "別のアシスタントから乗り換えたい",
       "state": {
         "idle": "準備完了",
         "listening": "聴取中",
@@ -10080,6 +10093,7 @@
       "greeting": "무슨 생각을 하고 계신가요?",
       "start": "어디서부터 시작할지 모르겠어요",
       "startAsk": "어디서부터 시작할지 모르겠어요. 저를 도울 수 있도록 먼저 저에 대해 알아봐 주세요.",
+      "fromAnother": "다른 어시스턴트를 쓰고 있었어요",
       "state": {
         "idle": "대기 중",
         "listening": "듣는 중",
@@ -10843,6 +10857,7 @@
       "greeting": "ما الذي يدور في ذهنك؟",
       "start": "لا أعرف من أين أبدأ",
       "startAsk": "لا أعرف من أين أبدأ. تعرّف عليّ حتى تستطيع مساعدتي.",
+      "fromAnother": "كنت أستخدم مساعدًا آخر",
       "state": {
         "idle": "جاهز",
         "listening": "يستمع",
@@ -11606,6 +11621,7 @@
       "greeting": "आपके मन में क्या है?",
       "start": "समझ नहीं आ रहा कि कहाँ से शुरू करूँ",
       "startAsk": "समझ नहीं आ रहा कि कहाँ से शुरू करूँ। पहले मुझे जान लीजिए, ताकि आप मेरी मदद कर सकें।",
+      "fromAnother": "मेरे पास पहले से एक दूसरा सहायक है",
       "state": {
         "idle": "तैयार",
         "listening": "सुन रहा है",
@@ -12369,6 +12385,7 @@
       "greeting": "Nə düşünürsünüz?",
       "start": "Haradan başlayacağımı bilmirəm",
       "startAsk": "Haradan başlayacağımı bilmirəm. Mənə kömək etmək üçün məni tanı.",
+      "fromAnother": "Başqa köməkçidən keçirəm",
       "state": {
         "idle": "Hazır",
         "listening": "Dinləyir",
@@ -13132,6 +13149,7 @@
       "greeting": "Ի՞նչ կա ձեր մտքում:",
       "start": "Չգիտեմ՝ որտեղից սկսել",
       "startAsk": "Չգիտեմ՝ որտեղից սկսել։ Ծանոթացիր ինձ հետ, որ կարողանաս օգնել ինձ։",
+      "fromAnother": "Նախկինում այլ օգնական եմ օգտագործել",
       "state": {
         "idle": "Պատրաստ է",
         "listening": "Լսում է",
@@ -13895,6 +13913,7 @@
       "greeting": "რაზე ფიქრობ?",
       "start": "არ ვიცი, საიდან დავიწყო",
       "startAsk": "არ ვიცი, საიდან დავიწყო. გამიცანი, რომ დახმარება შეძლო.",
+      "fromAnother": "აქამდე სხვა ასისტენტს ვიყენებდი",
       "state": {
         "idle": "მზადაა",
         "listening": "უსმენს",
@@ -14658,6 +14677,7 @@
       "greeting": "Ne düşünüyorsunuz?",
       "start": "Nereden başlayacağımı bilmiyorum",
       "startAsk": "Nereden başlayacağımı bilmiyorum. Bana yardım edebilmek için beni tanı.",
+      "fromAnother": "Başka bir asistandan geçiyorum",
       "state": {
         "idle": "Hazır",
         "listening": "Dinliyor",
@@ -15421,6 +15441,7 @@
       "greeting": "О чем думаете?",
       "start": "Не знаю, с чего начать",
       "startAsk": "Не знаю, с чего начать. Познакомься со мной, чтобы помогать мне.",
+      "fromAnother": "Перехожу с другого ассистента",
       "state": {
         "idle": "Готов",
         "listening": "Слушаю",
@@ -16184,6 +16205,7 @@
       "greeting": "Що у вас на думці?",
       "start": "Не знаю, з чого почати",
       "startAsk": "Не знаю, з чого почати. Познайомся зі мною, щоб допомагати мені.",
+      "fromAnother": "Переходжу з іншого асистента",
       "state": {
         "idle": "Готовий",
         "listening": "Слухаю",

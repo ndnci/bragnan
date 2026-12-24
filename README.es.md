@@ -119,6 +119,20 @@ Las plantillas para **Coolify**, **Dokploy** y **OpenShip** están en
 En reposo los cuatro servicios usan unos 150 MiB de memoria juntos; mira
 [Uso de recursos](docs/operations/resources.md) para mediciones en reposo y bajo carga.
 
+<!-- from 404e9eb7a8f8 -->
+## Migrar desde otro asistente
+
+Lo que hayas creado en otro sitio viene contigo: conversaciones, memoria, instrucciones, skills, automatizaciones, tareas, archivos y claves.
+
+1. Dale a Bragnan el archivo que exporta el otro asistente, o deja que recoja la carpeta desde tu servidor por SSH.
+2. Detecta por sí mismo de qué asistente viene, y te muestra lo que ha encontrado y dónde irá cada cosa.
+3. Desmarca lo que no quieras y pulsa **Importar**.
+
+Lee los datos de 24 asistentes: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan y
+Chatbox. Justo antes se hace una copia de seguridad de lo que tienes, la importación se puede deshacer, y las automatizaciones llegan pausadas. El archivo original se conserva cifrado hasta que lo borres. La [guía](docs/guide/import-from-another-assistant.md) explica cómo obtener el archivo
+de cada uno, y qué cosas omiten algunos de ellos.
+
 <!-- from 1f497189a5c1 -->
 ## Lo que hace
 

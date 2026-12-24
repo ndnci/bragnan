@@ -54,6 +54,7 @@
     "greetingNamed": "你在想什么，{name}？",
     "start": "我不知道从哪里开始",
     "startAsk": "我不知道从哪里开始。先了解一下我，这样你才能帮助我。",
+    "fromAnother": "我之前用的是其他助手",
     "state": {
       "idle": "就绪",
       "listening": "正在聆听",

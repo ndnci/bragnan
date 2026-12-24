@@ -101,6 +101,19 @@ get.bragnan.com はそのファイルへのリダイレクトのみを行い、�
 
 アイドル時には4つのサービスで合計約150 MiBのメモリを使用します。アイドル時と負荷時の測定値については[リソース使用量](docs/operations/resources.md)をご覧ください。
 
+<!-- from 404e9eb7a8f8 -->
+## 他のアシスタントからの移行
+
+他のアシスタントで構築したもの（会話、メモリー、指示、スキル、自動化、タスク、ファイル、キー）はそのまま持ち込めます。
+
+1. 他のアシスタントがエクスポートしたファイルをBragnanに渡すか、SSH経由でサーバー上のフォルダを取得させます。
+2. Bragnanはどのアシスタントのデータかを自動で判別し、見つけたものと各項目の移行先を表示します。
+3. 不要なもののチェックを外し、**インポート**を押します。
+
+対応しているアシスタントは24種類です：**OpenClaw、Hermes Agent、Claude Code、ChatGPT、Claude、Gemini**、Grok、DeepSeek、Mistral、Perplexity、
+OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、LibreChat、LobeHub、AnythingLLM、Khoj、Goose、Jan、
+Chatbox。インポート前に現在のデータは自動でバックアップされ、インポートは取り消し可能で、自動化は一時停止状態で取り込まれます。元のアーカイブは暗号化して保管され、削除するまで残ります。[ガイド](docs/guide/import-from-another-assistant.md)では、各アシスタントからファイルを取得する方法と、一部のアシスタントでエクスポートに含まれない項目について説明しています。
+
 <!-- from 1f497189a5c1 -->
 ## できること
 

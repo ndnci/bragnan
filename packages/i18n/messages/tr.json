@@ -54,6 +54,7 @@
     "greetingNamed": "Ne düşünüyorsunuz, {name}?",
     "start": "Nereden başlayacağımı bilmiyorum",
     "startAsk": "Nereden başlayacağımı bilmiyorum. Bana yardım edebilmek için beni tanı.",
+    "fromAnother": "Başka bir asistandan geçiyorum",
     "state": {
       "idle": "Hazır",
       "listening": "Dinliyor",

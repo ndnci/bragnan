@@ -102,6 +102,17 @@ get.bragnan.com은 해당 파일로 리디렉션만 하며, 설치 프로그램�
 
 대기 상태에서 네 서비스가 함께 약 150MiB의 메모리를 사용합니다. 대기 및 부하 상태의 측정값은 [리소스 사용량](docs/operations/resources.md)을 참고하세요.
 
+<!-- from 404e9eb7a8f8 -->
+## 다른 어시스턴트에서 옮겨 오기
+
+다른 곳에서 쌓아 온 것이 그대로 함께 옵니다: 대화, 메모리, 지침, 스킬, 자동화, 작업, 파일 및 키.
+
+1. Bragnan에 다른 어시스턴트가 내보낸 파일을 제공하거나, SSH를 통해 서버에서 폴더를 가져오게 하세요.
+2. 어떤 어시스턴트에서 왔는지 스스로 알아내고, 찾은 내용과 각 항목이 어디로 이동할지 표시합니다.
+3. 원하지 않는 항목은 체크 해제한 후 **가져오기**를 누르세요.
+
+24개 어시스턴트의 데이터를 읽습니다: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity, OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan 및 Chatbox. 지금 있는 데이터는 가져오기 직전에 백업되며, 가져오기는 취소할 수 있고, 자동화는 일시 중지된 상태로 들어옵니다. 원본 아카이브는 삭제할 때까지 암호화된 상태로 보관됩니다. [가이드](docs/guide/import-from-another-assistant.md)에는 각각에서 파일을 가져오는 방법과 일부에서 누락되는 내용이 설명되어 있습니다.
+
 <!-- from 1f497189a5c1 -->
 ## 기능
 

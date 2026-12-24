@@ -201,6 +201,14 @@ export default function Chat() {
     queryFn: () => unwrap(api.GET("/api/v1/runs/topics", { params: { query: { limit: 1 } } })),
   });
   const lost = !demo && topics.data?.total === 0;
+  // Coming from another assistant: offered until something was brought.
+  const writes = me.data?.role?.capabilities.includes("write") ?? false;
+  const imports = useQuery({
+    queryKey: ["imports", instance?.id],
+    enabled: lost && writes,
+    queryFn: () => unwrap(api.GET("/api/v1/imports")),
+  });
+  const comes = lost && writes && imports.data?.length === 0;
 
   useEffect(() => {
     const all = follows.current;
@@ -582,6 +590,14 @@ export default function Chat() {
                       label={tp("start")}
                       busy={sending}
                       onPress={() => void send(asking(tp("startAsk")), true, true)}
+                    />
+                  )}
+                  {comes && (
+                    <Button
+                      small
+                      kind="plain"
+                      label={tp("fromAnother")}
+                      onPress={() => router.push("/import")}
                     />
                   )}
                   {demo && (

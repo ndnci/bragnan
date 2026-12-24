@@ -108,6 +108,19 @@ Mallar för **Coolify**, **Dokploy** och **OpenShip** finns i [`deploy/platforms
 
 I vila använder de fyra tjänsterna tillsammans cirka 150 MiB minne; se [Resursanvändning](docs/operations/resources.md) för mätningar i vila och under belastning.
 
+<!-- from 404e9eb7a8f8 -->
+## Flytta från en annan assistent
+
+Det du har byggt på annat håll följer med dig: konversationer, minne, instruktioner, färdigheter, automatiseringar, uppgifter, filer och nycklar.
+
+1. Ge Bragnan filen som den andra assistenten exporterar, eller låt den hämta mappen från din server via SSH.
+2. Den ser själv vilken assistent filen kommer från och visar vad den har hittat och vart varje sak ska hamna.
+3. Avmarkera det du inte vill ha, tryck sedan på **Importera**.
+
+Den läser data från 24 assistenter: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan och
+Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar är pausade när de kommer. Det ursprungliga arkivet sparas, krypterat, tills du tar bort det. [Guiden](docs/guide/import-from-another-assistant.md) beskriver hur du får filen från var och en, och vad vissa av dem utelämnar.
+
 <!-- from 1f497189a5c1 -->
 ## Vad den gör
 

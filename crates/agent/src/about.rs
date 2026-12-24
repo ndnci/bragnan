@@ -255,7 +255,7 @@ pub const THINGS: &[Thing] = &[
     thing("What Bragnan may do alone", "/account/permissions", "What it does, asks first or never does, action by action, and the stop button."),
     thing("Spending limits", "/account/budgets", "Limits by day or month, with the use so far."),
     thing("Statistics", "/stats", "Tokens, costs and requests over time, by model."),
-    thing("Import from another assistant", "/account/import", "Brings memories, conversations, automations (paused), tasks, skills, files and keys of another assistant, shows them before, counts them after, and keeps the original archive. What an import brought can be taken away again, whole, from the same screen."),
+    thing("Import from another assistant", "/account/import", "Brings memories, conversations, automations (paused), tasks, skills, files and keys of another assistant, shows them before, counts them after, and keeps the original archive. What an import brought can be taken away again, whole, from the same screen. Until the first request, a button under the greeting opens it: I come from another assistant."),
     thing("Backups of one's own data", "/account/backups", "Everything the person has at one moment, encrypted on the server: one more on request, others by themselves before an import, before it is undone and before going back. Going back to one asks for the password on the screen and backs up the present first."),
     thing("Health", "/health", "The state of the server and of each part, and what to do when one is wrong. What Bragnan tried several times and gave up is there, with a button to try it again."),
     // Administration.

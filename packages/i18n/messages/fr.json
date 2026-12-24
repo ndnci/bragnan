@@ -54,6 +54,7 @@
     "greetingNamed": "À quoi pensez-vous, {name} ?",
     "start": "Je ne sais pas par où commencer",
     "startAsk": "Je ne sais pas par où commencer. Faisons connaissance, pour que Bragnan puisse m’aider.",
+    "fromAnother": "Je viens d’un autre assistant",
     "state": {
       "idle": "Prêt",
       "listening": "J’écoute",
