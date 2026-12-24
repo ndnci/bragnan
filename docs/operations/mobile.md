@@ -13,6 +13,7 @@ your instance: no account elsewhere, no relay for content. It has these screens:
 - **Tasks.** Add, tick off and reopen tasks.
 - **Files.** Browse folders, open a file in another app, upload from the phone.
 - **Memory.** Search what the assistant knows, and forget an item.
+- **Your backups.** Back up everything you have, and go back to one of your [backups](../guide/backups.md).
 - **Settings.** Paired instances, notifications on this phone, the voice mode.
 
 Design: ADR-0033.

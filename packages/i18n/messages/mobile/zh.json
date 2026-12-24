@@ -52,7 +52,7 @@
     "send": "发送",
     "stop": "停止",
     "newTopic": "新话题",
-    "hello": "你在想什么，{name}？",
+    "hello": "您在想什么，{name}？",
     "waiting": "等待您的回答",
     "failed": "操作失败：{error}",
     "cancelled": "已停止。",
@@ -78,25 +78,25 @@
     "close": "关闭请求",
     "topics": "{count, plural, one {# 个请求} other {# 个请求}}",
     "count": "{count, plural, one {# 个问题} other {# 个问题}}",
-    "openLabel": "打开“{title}”: {state}",
+    "openLabel": "打开“{title}”：{state}",
     "new": "新请求",
     "putAway": "收起“{title}”",
     "gone": "{time}删除",
-    "step": "第 {at} 步，共 {count} 步: {title}",
+    "step": "第 {at} 步，共 {count} 步：{title}",
     "state": {
       "queued": "排队等待中",
-      "running": "正在处理",
+      "running": "处理中",
       "waiting": "等待您",
       "paused": "已暂停",
-      "blocked": "受阻：无法完成",
-      "stopped": "您已停止",
-      "unread": "已完成：有新回复",
+      "blocked": "已阻塞：无法完成",
+      "stopped": "已被您停止",
+      "unread": "已完成：新答案",
       "done": "已完成"
     },
     "held": {
       "label": "继续“{title}”",
-      "about": "您的下一条消息将继续此话题，无论内容如何。",
-      "leave": "让 Bragnan 选择您下一条消息的话题"
+      "about": "您的下一条消息将继续此主题，除非内容明显涉及其他话题。",
+      "leave": "让 Bragnan 为您下一条消息选择主题"
     },
     "search": "通过关键词查找请求",
     "noneFound": "没有符合条件的请求。",
@@ -111,7 +111,9 @@
     "copied": "已复制",
     "table": "表格",
     "ticked": "已完成",
-    "notTicked": "未完成"
+    "notTicked": "未完成",
+    "appMade": "“{name}”已作为草稿准备就绪。请在网站上查看它可以做什么，然后安装。",
+    "openDraft": "打开草稿"
   },
   "views": {
     "drawing": "绘图…",
@@ -209,6 +211,61 @@
       "onAnother": "此模型过于精细，无法在手机自带视图中显示。请使用其他应用打开，或在电脑上的Bragnan中打开。",
       "open": "使用其他应用打开",
       "turn": "滑动手指以旋转视图。"
+    },
+    "live": {
+      "settings": "数据更新",
+      "refresh": "立即重新读取",
+      "stale": "无法重新读取：这是之前显示的内容。",
+      "empty": "{api} 在此没有可显示的内容。",
+      "ask": "此部分从 {api} 读取 {asks}。您选择了先询问您。",
+      "allow": "读取",
+      "readsOnly": "只读：您的密钥保留在服务器上。",
+      "keep": "保留已读取的内容",
+      "keepHelp": "在此时间内再次打开此回答，不会向 {api} 发出请求。",
+      "keepNone": "不保留",
+      "every": "自动重新读取",
+      "everyHelp": "仅当回答显示在屏幕上时。",
+      "everyNone": "从不",
+      "seconds": "{n, plural, one {# 秒} other {# 秒}}",
+      "minutes": "{n, plural, one {# 分钟} other {# 分钟}}",
+      "hours": "{n, plural, one {# 小时} other {# 小时}}",
+      "days": "{n, plural, one {# 天} other {# 天}}",
+      "apis": "打开我的 API",
+      "permissions": "打开权限",
+      "waysOut": "打开上网出口",
+      "fix": "请 Bragnan 修正",
+      "fixSay": "无法从 {api} 读取“{title}”。请修正。",
+      "fixSaySend": "按钮“{title}”无法发送到 {api}。请修正。",
+      "unfinished": "请等待回答结束。",
+      "sendTitle": "发送到 {api}？",
+      "sendFields": "将发送您填写的内容：{fields}。",
+      "sendWritten": "仅发送此回答包含的内容，不会发送您的其他信息。",
+      "sendOnce": "此按钮不会再次询问您。",
+      "sendEach": "这会删除某些内容：每次都会询问您。",
+      "sentTo": "已发送到 {api}。",
+      "said": "{api} 回复：“{said}”",
+      "changed": "显示的内容刚刚发生变化。请检查后再次按下。",
+      "again": "重新填写",
+      "problems": {
+        "invalid": "此部分编写不正确。",
+        "waiting": "{api} 正在等待您的批准。",
+        "off": "{api} 已关闭。",
+        "no_key": "{api} 没有可用的密钥。",
+        "read_only": "{api} 可以读取，但不能更改。您可以在其设置中允许更改。",
+        "no_connection": "未连接名为 {api} 的 API。",
+        "not_allowed": "您的权限不允许 Bragnan 使用此 API。",
+        "unauthorized": "{api} 拒绝了密钥，或者密钥无权访问此内容。",
+        "not_found": "{api} 在此地址没有内容。",
+        "rate_limited": "对 {api} 的请求过于频繁。请您稍后重试。",
+        "unreachable": "{api} 暂时无响应。",
+        "timeout": "{api} 响应超时。",
+        "refused": "{api} 拒绝了请求。",
+        "too_large": "{api} 发送的内容过多，无法在此显示。",
+        "not_json": "{api} 的响应不是数据格式。",
+        "misfit": "{api} 的响应与此处的预期不符。",
+        "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
+        "address_refused": "此 API 拒绝服务器的地址。换一个出口可能有用：请在“上网出口”中为 API 选择一个。"
+      }
     }
   },
   "pick": {
@@ -261,7 +318,7 @@
     "approvals": "等待您的答复",
     "proposals": "由他人提出",
     "notifications": "通知",
-    "empty": "没有新内容。",
+    "empty": "没有新消息。",
     "markAll": "全部标记为已读",
     "openUnread": "{name}, {count, plural, =0 {没有新内容} one {# 条未读} other {# 条未读}}",
     "unreadItem": "未读：{title}",
@@ -294,7 +351,7 @@
     "add": "添加任务",
     "placeholder": "买面包",
     "empty": "没有待办任务。",
-    "due": "截止 {date}",
+    "due": "截止日期 {date}",
     "complete": "将 {title} 标记为已完成",
     "reopen": "将 {title} 标记为未完成",
     "showDone": "显示已完成任务",
@@ -396,18 +453,18 @@
   "private": {
     "start": "私密",
     "about": {
-      "with_memory": "Bragnan 会根据它对您的了解来回答，并且不会记住本次对话的任何内容。",
-      "blank": "模型对您一无所知：没有姓名、没有记忆、没有文件、没有日历。Bragnan 不会记住本次对话的任何内容。"
+      "with_memory": "Bragnan 会根据对您的了解来回答，但不会记住本次对话的任何内容。",
+      "blank": "模型不会获取关于您的任何信息：没有姓名、记忆、文件或日历。Bragnan 不会记住本次对话的任何内容。"
     },
-    "goes": "对话在其最后一条消息发送后 {time} 被删除。",
-    "limits": "模型提供商仍会收到您的消息。Bragnan 根据您的指令生成或发送的内容会保留，您附加的文件也会保留。",
+    "goes": "对话在最后一条消息后{time}被删除。",
+    "limits": "模型的提供商仍然会收到您的消息。Bragnan根据您的指令生成或发送的内容会保留，您附加的文件也会保留。",
     "chip": {
       "with_memory": "私密",
       "blank": "私密，无记忆"
     },
     "leave": "离开此私密对话",
     "deleteNow": "立即删除",
-    "deleteSure": "消息、步骤和答案将被永久删除。仍在运行的操作将被停止。"
+    "deleteSure": "消息、步骤和答案将被永久删除。仍在运行的内容将被停止。"
   },
   "helpers": {
     "title": "工作中的助手",
@@ -432,7 +489,7 @@
   "guide": {
     "skip": "跳过",
     "sphere": "它的颜色和动作显示其状态。轻触球体即可说话，也可以用手指转动它。",
-    "composer": "在这里提出任何要求。回形针可添加照片和文件，麦克风会写下你说的话，+ 可选择深度研究、模型或预算。它工作时，正在做的事会显示在球体上方。",
+    "composer": "在这里提出任何要求。回形针可添加照片和文件，麦克风会写下您说的话，+ 可选择深度研究、模型或预算。它工作时，正在做的事会显示在球体上方。",
     "tabsTitle": "还有其他内容",
     "tabs": "收件箱、任务和文件。最后一个图标打开记忆和设置，您可以在设置中显示这些图标的名称。"
   },
@@ -445,6 +502,6 @@
     "hereHint": "当Bragnan在屏幕上时，麦克风保持开启。当您离开应用或手机锁定时，它会关闭。每个设备都有自己的开关。",
     "denied": "在此手机的设置中，Bragnan的麦克风已被阻止。",
     "openSettings": "打开此手机的设置",
-    "failed": "监听短语的功能未能启动。请检查此手机是否连接到您的实例，然后重试。"
+    "failed": "监听短语的功能未能启动。请检查此手机是否已连接到您的实例，然后重试。"
   }
 }

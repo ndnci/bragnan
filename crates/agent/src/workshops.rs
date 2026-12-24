@@ -34,11 +34,13 @@ const AT_ONCE: usize = 50;
 pub const OFFLINE: OpenRequest = OpenRequest {
     reach: Reach::Nothing,
     allow: None,
+    out: None,
     kits: Vec::new(),
 };
 const REGISTRIES: OpenRequest = OpenRequest {
     reach: Reach::Registries,
     allow: None,
+    out: None,
     kits: Vec::new(),
 };
 

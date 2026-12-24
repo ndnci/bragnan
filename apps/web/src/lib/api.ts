@@ -18,6 +18,8 @@ import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
+import { appPlace } from "@bragnan/client/answerApp";
+import { underWay } from "@bragnan/client/backups";
 import { providerName } from "@bragnan/client/providers";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
@@ -401,8 +403,9 @@ export function useResumeRun() {
 }
 
 /** A request as the server has it now: what it spent, and what it was given (ADR-0098). */
-export function useRunLimits(id: string, live: boolean) {
+export function useRunLimits(id: string, live: boolean, enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ["runs", "limits", id],
     staleTime: 0,
     refetchInterval: live ? 15_000 : false,
@@ -3412,6 +3415,7 @@ export type ServerInfo = Schemas["ServerInfo"];
 export type ServerStatus = Schemas["ServerStatus"];
 export type ServerJob = Schemas["ServerJob"];
 export type ServerAction = Schemas["ServerAction"];
+export type InstanceBackup = Schemas["InstanceBackup"];
 export type ServerComponent = Schemas["ServerComponent"];
 export type ServerServiceMemory = Schemas["ServerServiceMemory"];
 
@@ -3943,11 +3947,52 @@ export function useDeclineAppRequests() {
 }
 
 export function usePublishAppDraft() {
-  return useStoreMutation((b: { id: string; notes: string; license: string | null }) =>
+  return useStoreMutation(
+    (b: { id: string; notes: string; license: string | null; keep_personal: boolean }) =>
+      unwrap(
+        api.POST("/api/v1/apps/drafts/{id}/publish", {
+          params: { path: { id: b.id } },
+          body: { notes: b.notes, license: b.license, keep_personal: b.keep_personal, confirm: true },
+        }),
+      ),
+  );
+}
+
+// ---- Apps made from an answer (ADR-0139)
+
+export type AppPage = Schemas["AppPage"];
+export type AppPageConnection = Schemas["AppPageConnection"];
+
+/** The page of an installed app: read again when its connections or the app change. */
+export function useAppPage(app_id: string) {
+  return useQuery({
+    queryKey: [...appsKey, app_id, "page"],
+    queryFn: () => unwrap(api.GET("/api/v1/apps/{app_id}/page", { params: { path: { app_id } } })),
+    retry: false,
+  });
+}
+
+export function useChooseAppConnection(app_id: string) {
+  const qc = useQueryClient();
+  return useAppsMutation(async (b: { name: string; connection_id: string | null }) => {
+    await unwrap(
+      api.PUT("/api/v1/apps/{app_id}/connections/{name}", {
+        params: { path: { app_id, name: b.name } },
+        body: { connection_id: b.connection_id },
+      }),
+    );
+    // What its views showed came through the connection of before.
+    void qc.resetQueries({ queryKey: ["live", appPlace(app_id)] });
+  });
+}
+
+/** A draft of an app whose page is the answer to this request. */
+export function useAppFromAnswer() {
+  return useAppsMutation((b: { run: string; title: string }) =>
     unwrap(
-      api.POST("/api/v1/apps/drafts/{id}/publish", {
-        params: { path: { id: b.id } },
-        body: { notes: b.notes, license: b.license, confirm: true },
+      api.POST("/api/v1/runs/{id}/app", {
+        params: { path: { id: b.run } },
+        body: { title: b.title.trim() || null },
       }),
     ),
   );
@@ -4288,13 +4333,14 @@ export type ImportedMessage = Schemas["ImportedMessage"];
 
 const importsKey = ["agent-imports"] as const;
 
-export function useAgentImports() {
+export function useAgentImports(enabled = true) {
   return useQuery({
     queryKey: importsKey,
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/imports")),
     // While the worker imports (ADR-0135) or Bragnan reads it (ADR-0056), it moves.
     refetchInterval: (q) =>
-      q.state.data?.some((i) => i.status === "running")
+      q.state.data?.some((i) => i.status === "running" || i.status === "undoing")
         ? 1000
         : q.state.data?.some((i) => i.digest.status === "running")
           ? 4000
@@ -4357,6 +4403,15 @@ export function useRunAgentImport() {
   });
 }
 
+/** Takes away everything an import brought; the worker does it, then what every screen shows has changed. */
+export function useUndoAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/imports/{id}/undo", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
 /** Deletes the archive kept of an import; what it brought stays. */
 export function useDeleteAgentImportArchive() {
   const qc = useQueryClient();
@@ -4386,6 +4441,50 @@ export function useAgentImportDigest() {
       return unwrap(api.POST("/api/v1/imports/{id}/digest/cancel", params));
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+export type MemberBackup = Schemas["MemberBackup"];
+export type MemberRestore = Schemas["MemberRestore"];
+
+const backupsKey = ["member-backups"] as const;
+/** The person's own backups, and the last times they went back to one (ADR-0136). */
+export function useMemberBackups() {
+  return useQuery({
+    queryKey: backupsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/backups")),
+    refetchInterval: (q) =>
+      q.state.data?.backups.some(underWay) || q.state.data?.restores.some(underWay) ? 1000 : false,
+  });
+}
+
+export function useMakeMemberBackup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/backups")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: backupsKey }),
+  });
+}
+
+export function useDeleteMemberBackup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/backups/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: backupsKey }),
+  });
+}
+
+export function useRestoreMemberBackup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; password: string | null }) =>
+      unwrap(
+        api.POST("/api/v1/backups/{id}/restore", {
+          params: { path: { id: b.id } },
+          body: { password: b.password },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: backupsKey }),
   });
 }
 
@@ -4666,6 +4765,51 @@ export function useCheckApiConnection() {
 export function useDeleteApiConnection() {
   return useApisMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/apis/{id}", { params: { path: { id } } })),
+  );
+}
+
+// Ways out to the internet (ADR-0137)
+
+export type WayOut = Schemas["WayOut"];
+export type WayOutDevice = Schemas["WayOutDevice"];
+export type NewWayOut = Schemas["NewWayOut"];
+export type WayOutChanges = Schemas["WayOutChanges"];
+
+const waysOutKey = ["ways-out"] as const;
+
+/** The person's own, then those of the instance. */
+export function useWaysOut() {
+  return useQuery({ queryKey: waysOutKey, queryFn: () => unwrap(api.GET("/api/v1/ways-out")) });
+}
+
+function useWaysOutMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => qc.invalidateQueries({ queryKey: waysOutKey }),
+  });
+}
+
+export function useAddWayOut() {
+  return useWaysOutMutation((body: NewWayOut) => unwrap(api.POST("/api/v1/ways-out", { body })));
+}
+
+export function useUpdateWayOut() {
+  return useWaysOutMutation((w: { id: string; body: WayOutChanges }) =>
+    unwrap(api.PATCH("/api/v1/ways-out/{id}", { params: { path: { id: w.id } }, body: w.body })),
+  );
+}
+
+export function useDeleteWayOut() {
+  return useWaysOutMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/ways-out/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Goes out by it once, and says which address sites see. Up to a minute the first time. */
+export function useCheckWayOut() {
+  return useWaysOutMutation((id: string) =>
+    unwrap(api.POST("/api/v1/ways-out/{id}/check", { params: { path: { id } } })),
   );
 }
 

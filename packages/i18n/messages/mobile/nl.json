@@ -80,7 +80,7 @@
     "count": "{count, plural, one {# vraag} other {# vragen}}",
     "openLabel": "Open “{title}”: {state}",
     "new": "Nieuw verzoek",
-    "putAway": "Berg “{title}” op",
+    "putAway": "Leg “{title}” weg",
     "gone": "Wordt {time} verwijderd",
     "step": "Stap {at} van {count}: {title}",
     "state": {
@@ -95,7 +95,7 @@
     },
     "held": {
       "label": "Gaat verder met “{title}”",
-      "about": "Je volgende bericht gaat verder met dit onderwerp, wat het ook zegt.",
+      "about": "Je volgende bericht gaat verder met dit onderwerp, tenzij het duidelijk over iets anders gaat.",
       "leave": "Laat Bragnan het onderwerp van je volgende bericht kiezen"
     },
     "search": "Zoek een verzoek op trefwoord",
@@ -111,7 +111,9 @@
     "copied": "Gekopieerd",
     "table": "Tabel",
     "ticked": "Gedaan",
-    "notTicked": "Niet gedaan"
+    "notTicked": "Niet gedaan",
+    "appMade": "“{name}” is klaar, als concept. Bekijk op de site wat de app mag doen en installeer hem dan.",
+    "openDraft": "Concept openen"
   },
   "views": {
     "drawing": "Tekening…",
@@ -209,6 +211,61 @@
       "onAnother": "Dit model is te gedetailleerd voor de eigen weergave van de telefoon. Open het met een andere app, of in Bragnan op een computer.",
       "open": "Openen met een andere app",
       "turn": "Veeg met een vinger om het te draaien."
+    },
+    "live": {
+      "settings": "Bijwerken van de gegevens",
+      "refresh": "Nu opnieuw lezen",
+      "stale": "Kon niet opnieuw worden gelezen: dit is wat het eerder liet zien.",
+      "empty": "{api} heeft hier niets om te tonen.",
+      "ask": "Dit deel leest {asks} uit {api}. Je hebt gekozen dat het je eerst wordt gevraagd.",
+      "allow": "Lezen",
+      "readsOnly": "Alleen lezen: je sleutel blijft op de server.",
+      "keep": "Bewaren wat is gelezen",
+      "keepHelp": "Open je dit antwoord binnen die tijd opnieuw, dan wordt {api} niets gevraagd.",
+      "keepNone": "Niet bewaren",
+      "every": "Automatisch opnieuw lezen",
+      "everyHelp": "Alleen zolang het antwoord op het scherm staat.",
+      "everyNone": "Nooit",
+      "seconds": "{n, plural, one {# seconde} other {# seconden}}",
+      "minutes": "{n, plural, one {# minuut} other {# minuten}}",
+      "hours": "{n, plural, one {# uur} other {# uren}}",
+      "days": "{n, plural, one {# dag} other {# dagen}}",
+      "apis": "Mijn API’s openen",
+      "permissions": "Machtigingen openen",
+      "waysOut": "Internetuitgangen openen",
+      "fix": "Bragnan vragen het te corrigeren",
+      "fixSay": "“{title}” kon niet worden gelezen van {api}. Corrigeer het.",
+      "fixSaySend": "De knop “{title}” kon niet verzenden naar {api}. Corrigeer het.",
+      "unfinished": "Wacht tot het antwoord klaar is.",
+      "sendTitle": "Verzenden naar {api}?",
+      "sendFields": "Wat je hebt ingevuld, wordt verzonden: {fields}.",
+      "sendWritten": "Alleen wat dit antwoord bevat wordt verzonden, niets anders over jou.",
+      "sendOnce": "Voor deze knop wordt het je niet opnieuw gevraagd.",
+      "sendEach": "Dit verwijdert iets: het wordt je elke keer gevraagd.",
+      "sentTo": "Verzonden naar {api}.",
+      "said": "{api} antwoordde: “{said}”",
+      "changed": "Wat hier staat, is zojuist veranderd. Controleer het en druk opnieuw.",
+      "again": "Opnieuw invullen",
+      "problems": {
+        "invalid": "Dit deel is niet correct geschreven.",
+        "waiting": "{api} wacht op jouw goedkeuring.",
+        "off": "{api} is uitgeschakeld.",
+        "no_key": "{api} heeft geen werkende sleutel.",
+        "read_only": "{api} mag worden gelezen, niet gewijzigd. Je kunt wijzigingen toestaan in de instellingen.",
+        "no_connection": "Er is geen API met de naam {api} verbonden.",
+        "not_allowed": "Je machtigingen staan Bragnan niet toe deze API te gebruiken.",
+        "unauthorized": "{api} heeft de sleutel geweigerd, of de sleutel geeft hier geen toegang toe.",
+        "not_found": "{api} heeft niets op dit adres.",
+        "rate_limited": "{api} heeft te veel verzoeken gekregen. Probeer het later opnieuw.",
+        "unreachable": "{api} antwoordt momenteel niet.",
+        "timeout": "{api} deed er te lang over om te antwoorden.",
+        "refused": "{api} heeft het verzoek geweigerd.",
+        "too_large": "{api} stuurde te veel om hier te tonen.",
+        "not_json": "{api} antwoordde met iets dat geen gegevens zijn.",
+        "misfit": "Wat {api} antwoordde past hier niet.",
+        "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
+        "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen."
+      }
     }
   },
   "pick": {
@@ -258,7 +315,7 @@
     "denyAll": "Weiger deze"
   },
   "inbox": {
-    "approvals": "Wachten op uw antwoord",
+    "approvals": "Wachten op jouw antwoord",
     "proposals": "Gevraagd door mensen",
     "notifications": "Meldingen",
     "empty": "Niets nieuws.",
@@ -268,7 +325,7 @@
     "markOneHint": "Markeert dit bericht als gelezen",
     "markRead": "Markeer dit onderwerp als gelezen",
     "themes": {
-      "approvals": "Wacht op u",
+      "approvals": "Wacht op jou",
       "reminders": "Herinneringen",
       "tasks": "Taken",
       "people": "Mensen",
@@ -278,14 +335,14 @@
       "general": "Overig"
     },
     "delivery": {
-      "label": "Hoe deze berichten u bereiken",
+      "label": "Hoe deze berichten jou bereiken",
       "immediate": "Direct",
       "digest": "Dagelijkse samenvatting",
       "silent": "Stil",
       "digestAt": "Dagelijkse samenvatting om {hour}",
-      "immediateInfo": "Elk bericht arriveert zodra het komt, op deze telefoon en ook in uw chats. Stille uren blijven van toepassing.",
+      "immediateInfo": "Elk bericht arriveert zodra het komt, op deze telefoon en ook in je chats. Stille uren blijven van toepassing.",
       "digestInfo": "Eén bericht per dag om {hour} met al het nieuwe, in plaats van één per gebeurtenis.",
-      "silentInfo": "Alleen in deze inbox bewaard: geen melding op deze telefoon, uw chats of e-mail.",
+      "silentInfo": "Alleen in deze inbox bewaard: geen melding op deze telefoon, je chats of e-mail.",
       "earlier": "Eén uur eerder",
       "later": "Eén uur later"
     }
@@ -294,14 +351,14 @@
     "add": "Taak toevoegen",
     "placeholder": "Brood kopen",
     "empty": "Geen taken te doen.",
-    "due": "Uiterlijk {date}",
+    "due": "Vervalt {date}",
     "complete": "Markeer {title} als voltooid",
     "reopen": "Markeer {title} als niet voltooid",
     "showDone": "Toon voltooide taken",
     "hideDone": "Verberg voltooide taken",
     "repeats": {
       "daily": "Elke dag",
-      "weekdays": "Maandag tot vrijdag",
+      "weekdays": "Maandag tot en met vrijdag",
       "weekly": "Elke week",
       "biweekly": "Elke twee weken",
       "monthly": "Elke maand",
@@ -330,7 +387,7 @@
   },
   "memory": {
     "title": "Geheugen",
-    "search": "Doorzoek uw geheugen",
+    "search": "Doorzoek je geheugen",
     "empty": "Niets gevonden.",
     "recent": "Recent geleerd",
     "forget": "Vergeten",
@@ -396,8 +453,8 @@
   "private": {
     "start": "Privé",
     "about": {
-      "with_memory": "Bragnan antwoordt met wat het van je weet en onthoudt niets van dit gesprek.",
-      "blank": "Het model krijgt niets over je te weten: geen naam, geen geheugen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek."
+      "with_memory": "Bragnan antwoordt met wat het van je weet, en onthoudt niets van dit gesprek.",
+      "blank": "Het model krijgt niets over je: geen naam, geen herinneringen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek."
     },
     "goes": "Het gesprek wordt {time} na het laatste bericht verwijderd.",
     "limits": "De aanbieder van het model ontvangt nog steeds je berichten. Wat Bragnan maakt of verzendt op jouw verzoek blijft behouden, evenals de bestanden die je bijvoegt.",
@@ -407,7 +464,7 @@
     },
     "leave": "Verlaat dit privégesprek",
     "deleteNow": "Nu verwijderen",
-    "deleteSure": "De berichten, de stappen en de antwoorden worden definitief verwijderd. Wat nog werkt, wordt gestopt."
+    "deleteSure": "De berichten, de stappen en de antwoorden worden definitief verwijderd. Wat nog actief is, wordt gestopt."
   },
   "helpers": {
     "title": "Helpers aan het werk",
@@ -434,7 +491,7 @@
     "sphere": "De kleur en beweging laten zien wat het doet. Raak de bol aan om te praten, of draai hem met je vinger.",
     "composer": "Vraag hier wat je wilt. Met de paperclip voeg je foto’s en bestanden toe, de microfoon schrijft wat je zegt, en met + kies je diepgaand onderzoek, het model of het budget. Terwijl het werkt, verschijnt boven de bol wat het doet.",
     "tabsTitle": "En al het andere",
-    "tabs": "Je Postvak IN, je taken en je bestanden. Het laatste pictogram opent het geheugen en de instellingen, waar je de namen van deze pictogrammen kunt tonen."
+    "tabs": "Je Postvak IN, je taken en je bestanden. Het laatste pictogram opent de geheugen en de instellingen, waar je de namen van deze pictogrammen kunt tonen."
   },
   "imports": {
     "server": "Van een server (SSH), in de webapp",

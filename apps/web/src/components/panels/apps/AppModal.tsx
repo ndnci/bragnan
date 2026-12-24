@@ -20,6 +20,7 @@ import { LicenseBadge } from "../../LicenseSelect";
 import { Empty, useNotify } from "../ui";
 import { AppVersions } from "./AppAdmin";
 import { AppSettings, AppTools } from "./AppSettings";
+import { AppSetup } from "./AppPageView";
 import { DraftDetails } from "./DraftDetails";
 import { StoreActions, StoreBadges, StoreIcon, type StoreAction } from "./StoreCard";
 import { PageFailure, StorePicture } from "./StorePicture";
@@ -106,7 +107,8 @@ function Page({
   const current = local?.installed
     ? local.versions.find((v) => v.checksum === local.installed?.checksum)
     : undefined;
-  const runnable = !!(local?.installed?.enabled && !local.installed.blocked && current?.ui_entry);
+  const on = !!(local?.installed?.enabled && !local.installed.blocked);
+  const runnable = on && !!(current?.ui_entry || current?.has_page);
   const tabs: Tab[] = [
     "about",
     ...(page.screenshot_urls.length > 0 ? (["screenshots"] as const) : []),
@@ -169,6 +171,9 @@ function Page({
             <Button size="sm" onClick={() => onAction("open")}>
               {t("details.open")}
             </Button>
+          )}
+          {on && !!current?.apis.length && (
+            <AppSetup appId={item.app_id} name={localized(item.name, locale)} />
           )}
           <StoreActions item={item} onAction={onAction} size="sm" limit={4} />
         </div>

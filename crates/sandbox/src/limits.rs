@@ -131,6 +131,11 @@ impl Decided {
         Limit::named(key).map_or(0.0, |l| self.of(l).0)
     }
 
+    /// What this server could take of a limit counted in whole things.
+    pub fn recommended(&self, key: &str) -> u32 {
+        Limit::named(key).map_or(0, |l| recommended(l, self.machine()) as u32)
+    }
+
     /// A number of things, or of megabytes.
     pub fn whole(&self, key: &str) -> i64 {
         self.value(key) as i64

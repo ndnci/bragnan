@@ -1,8 +1,8 @@
 # Bragnan on your computer
 
 The app for computers opens your Bragnan in a window of its own. It stays by the clock, shows your
-notifications, and comes to the front with a shortcut from any program. What you see is your own Bragnan: there
-is nothing to keep up to date between the app and your server
+notifications, and comes to the front with a shortcut from any program. What you see is your own Bragnan, always
+in the version of your server
 ([ADR-0143](../architecture/adr/0143-a-desktop-app-that-opens-the-instance.md)).
 
 ## Install it
@@ -59,6 +59,19 @@ In **Connections and options**:
 | Stay by the clock when the window is closed | Turned off, closing the window stops the app |
 | Shortcut to talk to Bragnan | The window comes to the front, ready to write or to talk. On Linux with Wayland, your system asks you to accept the keys and lets you change them in its settings |
 
+## Update it
+
+When your Bragnan has a later version than the app, the menu of the icon and **Connections and options** say so.
+**Update now** takes the app from the releases of the project, checks its signature, installs it and starts it
+again. Nothing is downloaded before you press it.
+
+- A file that the project did not sign, or an older version presented as a new one, is refused.
+- With the `.deb` and `.rpm` packages, your system asks for your password: the app never sees it.
+- An AppImage replaces its own file: it has to be in a folder where you may write.
+
+If it does not work, **Download it myself** opens this page: install the new file over the old one. You stay
+connected.
+
 ## Disconnect it
 
 **Disconnect** in the app, **Sign out** in its window, or **Sign out** in **My Bragnan → Devices** from any other
@@ -68,4 +81,4 @@ device: each closes the window and removes the keys of this computer.
 
 The page of your Bragnan has no access to your computer: it can open no file, start no program and read no
 setting, exactly as in a browser. The app itself keeps its keys in a folder only you can read, talks to the
-Bragnan you connected and to no other server.
+Bragnan you connected and to no other server, except GitHub when you press **Update now**.

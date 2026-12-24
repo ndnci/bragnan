@@ -20,3 +20,8 @@ authors), both under the Apache License 2.0 (packages/wake/model/README.md).
 The web app, the browser extension, the phone app and the app for computers contain the Inter font (Copyright The
 Inter Project Authors), cut to the letters they use and with its zero slashed (scripts/inter-font.py), under the SIL
 Open Font License 1.1 (packages/client/fonts/LICENSE.txt).
+
+The image of the tunnels (bragnan-tunnels) contains wireproxy, under the ISC License, and Tailscale (Copyright
+Tailscale Inc & contributors), under the BSD 3-Clause License. Their license texts are in the image,
+in /usr/share/doc/bragnan-tunnels.
+WireGuard is a registered trademark of Jason A. Donenfeld.

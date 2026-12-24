@@ -357,6 +357,14 @@ pub struct UploadParams {
 }
 
 /// Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`).
+/// A file over the limit is refused with that limit, in megabytes.
+fn too_large(mut e: bragnan_core::Error, max: u64) -> bragnan_core::Error {
+    if let Some(b) = &mut e.blocked {
+        b.limit = u32::try_from(max / (1024 * 1024)).ok();
+    }
+    e
+}
+
 #[utoipa::path(post, operation_id = "uploadFile", path = "/api/v1/files/upload", tag = "files",
     params(UploadParams), request_body(content = Vec<u8>, content_type = "application/octet-stream"),
     responses((status = 201, body = File), (status = 409, body = Problem), (status = 413, body = Problem), (status = 422, body = Problem)))]
@@ -372,7 +380,7 @@ pub async fn upload(
         state.cfg.files.max_upload_bytes,
     )
     .await
-    .map_err(backends::store_err)?;
+    .map_err(|e| too_large(backends::store_err(e), state.cfg.files.max_upload_bytes))?;
     let up = Upload {
         workspace_id: q.workspace_id,
         folder_id: q.folder_id,

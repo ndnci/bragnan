@@ -6602,6 +6602,73 @@
         }
       }
     },
+    "/api/v1/apps/{app_id}/connections/{name}": {
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Chooses which of the person's connections an API of the page goes through.",
+        "operationId": "chooseAppConnection",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChooseAppConnection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/apps/{app_id}/data": {
       "get": {
         "tags": [
@@ -6626,6 +6693,244 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/live": {
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "How long a live view of an app's page keeps what it read, and how often it is read again.",
+        "operationId": "settleAppLiveView",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettleLiveView"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "What a view of the page of an installed app shows of an API, through the connection its person chose.",
+        "operationId": "readAppLiveView",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadLiveView"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/page": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "getAppPage",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/press": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "The person presses a button of the page of an app that sends to an API. What it sends was accepted\nwhen the app was installed; deleting is asked every time.",
+        "operationId": "pressAppButton",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PressAnswerButton"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerButtonPressed"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -8196,6 +8501,171 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backups": {
+      "get": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Your backups: everything you have in Bragnan at one moment.",
+        "operationId": "listMemberBackups",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberBackups"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Backs up everything you have, now. It is made by the worker: read the list again to follow it.",
+        "operationId": "createMemberBackup",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberBackup"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backups/{id}": {
+      "delete": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Deletes a backup. What you have does not change.",
+        "operationId": "deleteMemberBackup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backups/{id}/restore": {
+      "post": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Goes back to a backup: everything you have becomes what it was then. The present is backed up first, to\ncome back from it.",
+        "operationId": "restoreMemberBackup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreMemberBackup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberRestore"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -11631,7 +12101,6 @@
         "tags": [
           "files"
         ],
-        "summary": "Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`).",
         "operationId": "uploadFile",
         "parameters": [
           {
@@ -14073,7 +14542,7 @@
         "tags": [
           "imports"
         ],
-        "summary": "Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
+        "summary": "Starts a previewed import, one that failed, one that was undone, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
         "operationId": "runAgentImport",
         "parameters": [
           {
@@ -14098,6 +14567,55 @@
         },
         "responses": {
           "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/undo": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Takes away everything an import brought, and nothing else: its files go to the trash. The present is backed\nup first, and the archive stays, to import it again. The worker does it.",
+        "operationId": "undoAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22140,6 +22658,74 @@
         }
       }
     },
+    "/api/v1/runs/{id}/app": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Makes a draft of an app from an answer that does something once it is written (settings, quantities,\nan API), and builds it. Nothing is installed: the person reads what it may do first.",
+        "operationId": "createAppFromAnswer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppFromAnswer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppDraft"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/browser": {
       "get": {
         "tags": [
@@ -22753,6 +23339,105 @@
         }
       }
     },
+    "/api/v1/runs/{id}/live": {
+      "put": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "How long a live view keeps what it read, and how often it is read again while it is on screen.",
+        "operationId": "settleLiveView",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettleLiveView"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "What a view of an answer shows of an API: kept since the last time, or read now. Only a view the\nanswer holds is read; any other is not found.",
+        "operationId": "readLiveView",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadLiveView"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/pause": {
       "post": {
         "tags": [
@@ -22844,6 +23529,74 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/press": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "The person presses a button of an answer that sends to an API they connected. Asked first where it\ngoes, once for each button, every time to delete; only the values of the form's own fields leave.",
+        "operationId": "pressAnswerButton",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PressAnswerButton"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerButtonPressed"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -28181,6 +28934,243 @@
         }
       }
     },
+    "/api/v1/ways-out": {
+      "get": {
+        "tags": [
+          "ways-out"
+        ],
+        "operationId": "listWaysOut",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WayOutList"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ways-out"
+        ],
+        "operationId": "addWayOut",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewWayOut"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WayOut"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ways-out/{id}": {
+      "delete": {
+        "tags": [
+          "ways-out"
+        ],
+        "operationId": "deleteWayOut",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "ways-out"
+        ],
+        "operationId": "updateWayOut",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WayOutChanges"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WayOut"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ways-out/{id}/check": {
+      "post": {
+        "tags": [
+          "ways-out"
+        ],
+        "summary": "Goes out by it once, to see the address sites see. Takes up to a minute the first time with a tunnel.",
+        "operationId": "checkWayOut",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "What was seen, in `way.status`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WayOutCheck"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workshop": {
       "get": {
         "tags": [
@@ -29744,6 +30734,14 @@
               }
             ]
           },
+          "backup_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The backup made by itself just before it."
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -29798,7 +30796,7 @@
           },
           "status": {
             "type": "string",
-            "description": "`previewed`, `running`, `done`, `failed` or `cancelled`."
+            "description": "`previewed`, `running`, `done`, `failed`, `cancelled`, `undoing` or `undone`."
           },
           "steps": {
             "type": "array",
@@ -29806,6 +30804,21 @@
               "$ref": "#/components/schemas/AgentImportStep"
             },
             "description": "Where it is, once started."
+          },
+          "undo_backup_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The one made just before it was undone."
+          },
+          "undo_error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it could not be undone: nothing was taken away."
           }
         }
       },
@@ -30927,7 +31940,7 @@
           },
           "id": {
             "type": "string",
-            "description": "`memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`."
+            "description": "`backup`, `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`."
           },
           "state": {
             "type": "string",
@@ -30950,6 +31963,66 @@
           "main": {
             "type": "string",
             "description": "The main address: `BRAGNAN_PUBLIC_URL`."
+          }
+        }
+      },
+      "AnswerButtonPressed": {
+        "type": "object",
+        "required": [
+          "state",
+          "asks",
+          "fields",
+          "every_time"
+        ],
+        "properties": {
+          "api": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LiveApi"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "string",
+            "description": "What is sent there: `POST /bookings`."
+          },
+          "done": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What to tell the person once it is done."
+          },
+          "every_time": {
+            "type": "boolean",
+            "description": "It is asked every time, not once."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The labels of the fields whose values leave."
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why nothing came of it: the codes of `LiveView`, or `read_only`."
+          },
+          "said": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the API said of its refusal."
+          },
+          "state": {
+            "$ref": "#/components/schemas/PressState"
           }
         }
       },
@@ -30987,6 +32060,24 @@
           },
           "kind": {
             "$ref": "#/components/schemas/HabitProposalKind"
+          }
+        }
+      },
+      "AnswerView": {
+        "type": "object",
+        "description": "A view of an answer, as it is written there.",
+        "required": [
+          "name",
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string",
+            "description": "The body of its block."
+          },
+          "name": {
+            "type": "string",
+            "description": "`table`, `chart`…"
           }
         }
       },
@@ -31872,6 +32963,28 @@
           }
         }
       },
+      "AppApiNeed": {
+        "type": "object",
+        "description": "An API the page of an app needs, as its permissions name it.",
+        "required": [
+          "name",
+          "title"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "AppBlock": {
         "type": "object",
         "required": [
@@ -31979,6 +33092,30 @@
           }
         }
       },
+      "AppChosenConnection": {
+        "type": "object",
+        "description": "The connection chosen for an API of the page.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why nothing goes through it now: `off`, `waiting` (never approved) or `read_only` (the page sends,\nand the connection only lets one read)."
+          }
+        }
+      },
       "AppDraft": {
         "type": "object",
         "required": [
@@ -31986,12 +33123,20 @@
           "revision",
           "files",
           "permissions",
+          "apis",
           "built",
           "secret_lines",
           "created_at",
           "updated_at"
         ],
         "properties": {
+          "apis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppApiNeed"
+            },
+            "description": "The APIs its page needs, as its permissions name them."
+          },
           "app_id": {
             "type": [
               "string",
@@ -32222,11 +33367,11 @@
               "string",
               "null"
             ],
-            "description": "What Bragnan found by itself: `hidden_characters`, `packed_code` or `unused_host`."
+            "description": "What Bragnan found by itself: `hidden_characters`, `packed_code`, `unused_host`,\n`personal_email`, `personal_phone`, `personal_iban`, `personal_name` or `personal_link`."
           },
           "detail": {
             "type": "string",
-            "description": "The explanation; for `unused_host`, the address."
+            "description": "The explanation; for `unused_host`, the address; for something personal, what it is."
           },
           "line": {
             "type": [
@@ -32248,7 +33393,7 @@
           },
           "topic": {
             "type": "string",
-            "description": "`permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection` or `other`."
+            "description": "`permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection`, `personal` or `other`."
           }
         }
       },
@@ -32275,6 +33420,7 @@
           "findings",
           "files",
           "blocks",
+          "personal",
           "at"
         ],
         "properties": {
@@ -32298,6 +33444,10 @@
             },
             "description": "The most serious first."
           },
+          "personal": {
+            "type": "boolean",
+            "description": "Something personal was found: it is published as it is only when the person says so."
+          },
           "problem": {
             "type": [
               "string",
@@ -32320,6 +33470,10 @@
           "confirm": {
             "type": "boolean",
             "description": "The person confirmed they reviewed the app and want it published."
+          },
+          "keep_personal": {
+            "type": "boolean",
+            "description": "The review found something personal in it, and the person wants it sent as it is."
           },
           "license": {
             "type": [
@@ -32382,6 +33536,18 @@
           }
         }
       },
+      "AppFromAnswer": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What to call it; without one, the title of the answer."
+          }
+        }
+      },
       "AppInstall": {
         "type": "object",
         "required": [
@@ -32391,6 +33557,7 @@
           "pinned",
           "permissions",
           "secrets",
+          "to_connect",
           "installed_at"
         ],
         "properties": {
@@ -32445,6 +33612,13 @@
             "items": {
               "$ref": "#/components/schemas/AppSecret"
             }
+          },
+          "to_connect": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "APIs of its page without a connection yet, by their names."
           },
           "update": {
             "oneOf": [
@@ -32529,6 +33703,105 @@
           }
         }
       },
+      "AppPage": {
+        "type": "object",
+        "required": [
+          "checksum",
+          "markdown",
+          "connections"
+        ],
+        "properties": {
+          "checksum": {
+            "type": "string"
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppPageConnection"
+            }
+          },
+          "markdown": {
+            "type": "string",
+            "description": "The answer, with its views as they were written."
+          }
+        }
+      },
+      "AppPageConnection": {
+        "type": "object",
+        "description": "An API the page needs.",
+        "required": [
+          "name",
+          "title",
+          "reads",
+          "sends",
+          "fitting"
+        ],
+        "properties": {
+          "chosen": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppChosenConnection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fitting": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The person's own connections to the same API."
+          },
+          "name": {
+            "type": "string",
+            "description": "How the page names it."
+          },
+          "reads": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What its views read: `GET /orders`."
+          },
+          "sends": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What its buttons send: `POST /orders/{id}/sent`."
+          },
+          "service": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The ready-made service, when it is one."
+          },
+          "setup": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiSetup",
+                "description": "Where another API is and how it is signed in to, to prepare a connection to it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "AppPublication": {
         "type": "object",
         "required": [
@@ -32582,6 +33855,10 @@
           "confirm": {
             "type": "boolean",
             "description": "The person read the draft's files and wants it public once reviewed."
+          },
+          "keep_personal": {
+            "type": "boolean",
+            "description": "The review found something personal in it, and the person wants it sent as it is."
           },
           "license": {
             "type": [
@@ -33075,12 +34352,21 @@
           "permissions",
           "tools",
           "has_ui",
+          "has_page",
+          "apis",
           "screenshots"
         ],
         "properties": {
           "added_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "apis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppApiNeed"
+            },
+            "description": "The APIs its page needs; each person connects their own."
           },
           "blocked": {
             "type": [
@@ -33090,6 +34376,10 @@
           },
           "checksum": {
             "type": "string"
+          },
+          "has_page": {
+            "type": "boolean",
+            "description": "It is a page made from an answer, read with `getAppPage` once installed (ADR-0139)."
           },
           "has_ui": {
             "type": "boolean"
@@ -34338,6 +35628,15 @@
           "type": "string"
         }
       },
+      "BackupBlock": {
+        "type": "string",
+        "description": "Why a backup of the list cannot be restored from the app.",
+        "enum": [
+          "encrypted",
+          "no_checksum",
+          "no_room"
+        ]
+      },
       "BackupSettings": {
         "type": "object",
         "required": [
@@ -34476,6 +35775,44 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "Blocked": {
+        "type": "object",
+        "description": "Something that is full, or that waits for a place.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`sandbox_programs`, `sandbox_workshops`, `requests_at_once`, `worker_full`, `server_strained`,\n`storage_quota`, `file_size` or `service_unreachable`."
+          },
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "recommended": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "What this server could take, when that is known.",
+            "minimum": 0
+          },
+          "used": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
           }
         }
       },
@@ -36265,9 +37602,32 @@
           "provider_label": {
             "type": "string"
           },
+          "sees": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether it reads pictures; null when its provider does not say."
+          },
           "shared": {
             "type": "boolean",
             "description": "Lent to everyone by an administrator."
+          }
+        }
+      },
+      "ChooseAppConnection": {
+        "type": "object",
+        "required": [
+          "connection_id"
+        ],
+        "properties": {
+          "connection_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the person's own connections; null: none any more."
           }
         }
       },
@@ -40765,6 +42125,39 @@
           }
         }
       },
+      "InstanceBackup": {
+        "type": "object",
+        "description": "One backup of the instance.",
+        "required": [
+          "file",
+          "made_at",
+          "bytes"
+        ],
+        "properties": {
+          "blocked": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BackupBlock"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "file": {
+            "type": "string"
+          },
+          "made_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "InstanceDiscovery": {
         "type": "object",
         "required": [
@@ -41974,6 +43367,96 @@
         "enum": [
           "list",
           "project"
+        ]
+      },
+      "LiveApi": {
+        "type": "object",
+        "description": "The connection something goes to.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "LiveState": {
+        "type": "string",
+        "enum": [
+          "ready",
+          "empty",
+          "ask",
+          "reading",
+          "failed"
+        ]
+      },
+      "LiveView": {
+        "type": "object",
+        "required": [
+          "state",
+          "keep",
+          "every",
+          "asks"
+        ],
+        "properties": {
+          "api": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LiveApi"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "string",
+            "description": "What is read there: `GET /orders`."
+          },
+          "data": {
+            "description": "What the view shows, as if the answer held it."
+          },
+          "every": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seconds between two readings while it is on screen; 0: never by itself."
+          },
+          "keep": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seconds during which opening the answer again asks nothing."
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last reading failed: `no_connection`, `waiting`, `off`, `no_key`, `unauthorized`,\n`not_allowed`, `not_found`, `rate_limited`, `unreachable`, `timeout`, `refused`, `too_large`,\n`not_json`, `misfit` or `invalid`."
+          },
+          "read_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "state": {
+            "$ref": "#/components/schemas/LiveState"
+          }
+        }
+      },
+      "LiveWhy": {
+        "type": "string",
+        "enum": [
+          "opened",
+          "again",
+          "pressed"
         ]
       },
       "Liveness": {
@@ -43778,6 +45261,259 @@
           }
         }
       },
+      "MemberBackup": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason",
+          "status",
+          "counts",
+          "bytes",
+          "held_bytes",
+          "created_at"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What it takes on the server, without the files it shares with yours."
+          },
+          "counts": {
+            "$ref": "#/components/schemas/MemberBackupCounts"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "held_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What it alone keeps on the server: files deleted since."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/MemberBackupReason"
+          },
+          "status": {
+            "type": "string",
+            "description": "`waiting`, `running`, `ready` or `failed`."
+          }
+        }
+      },
+      "MemberBackupCounts": {
+        "type": "object",
+        "description": "What a backup holds, for its card.",
+        "properties": {
+          "apps": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "automations": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "conversations": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "documents": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "events": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "files": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "memory": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "people": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "skills": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "tasks": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "vault": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          }
+        }
+      },
+      "MemberBackupReason": {
+        "type": "string",
+        "description": "Why a backup was made.",
+        "enum": [
+          "asked",
+          "before_import",
+          "before_undo",
+          "before_restore"
+        ]
+      },
+      "MemberBackups": {
+        "type": "object",
+        "required": [
+          "backups",
+          "restores",
+          "at_most",
+          "needs_password",
+          "has_password"
+        ],
+        "properties": {
+          "at_most": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many of those you ask for are kept at once."
+          },
+          "backups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberBackup"
+            },
+            "description": "Newest first."
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "needs_password": {
+            "type": "boolean",
+            "description": "Going back needs the password typed again (the sign-in is not recent). Accounts without a password\nsign in again instead."
+          },
+          "restores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberRestore"
+            },
+            "description": "The last times you went back to one, newest first."
+          }
+        }
+      },
+      "MemberRestore": {
+        "type": "object",
+        "description": "Going back to a backup.",
+        "required": [
+          "id",
+          "backup_at",
+          "status",
+          "report",
+          "created_at"
+        ],
+        "properties": {
+          "backup_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When what it goes back to was made."
+          },
+          "backup_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "before_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The backup of the present made just before, to come back from it."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed, as a code. Nothing was changed."
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "report": {
+            "type": "object",
+            "description": "What it did, by table of the database.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MemberRestoreChange"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "`waiting`, `saving` (the present is being backed up), `running`, `done` or `failed`."
+          }
+        }
+      },
+      "MemberRestoreChange": {
+        "type": "object",
+        "description": "What going back did, by table.",
+        "required": [
+          "back",
+          "changed",
+          "removed"
+        ],
+        "properties": {
+          "back": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What was no longer there and came back."
+          },
+          "changed": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What had changed and became again what it was."
+          },
+          "removed": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What came since the backup, and is only in the one made just before."
+          }
+        }
+      },
       "MemoryItem": {
         "type": "object",
         "required": [
@@ -45109,6 +46845,82 @@
           "target": {
             "type": "string",
             "description": "The column to foresee."
+          }
+        }
+      },
+      "NewWayOut": {
+        "type": "object",
+        "required": [
+          "label",
+          "service",
+          "kind",
+          "uses",
+          "rule"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "exit_node": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instance": {
+            "type": "boolean",
+            "description": "For everyone: asks for the right to manage the server."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/WayOutKind"
+          },
+          "label": {
+            "type": "string"
+          },
+          "port": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "rule": {
+            "$ref": "#/components/schemas/WayOutRule"
+          },
+          "secret": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The password of a proxy, the WireGuard file, or the key of Tailscale."
+          },
+          "service": {
+            "type": "string"
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WayOutUse"
+            }
           }
         }
       },
@@ -46710,6 +48522,10 @@
             "type": "boolean",
             "description": "Models that run on this server (ADR-0087)."
           },
+          "tunnels": {
+            "type": "boolean",
+            "description": "The WireGuard and Tailscale tunnels of the ways out (ADR-0137)."
+          },
           "voice": {
             "type": "boolean",
             "description": "Speech on this server."
@@ -46723,7 +48539,8 @@
           "current_version",
           "services",
           "stops_services",
-          "offers_models"
+          "offers_models",
+          "offers_tunnels"
         ],
         "properties": {
           "change": {
@@ -46761,6 +48578,10 @@
           "offers_models": {
             "type": "boolean",
             "description": "The template has the service that runs models on this server; older ones do not."
+          },
+          "offers_tunnels": {
+            "type": "boolean",
+            "description": "The template has the service that keeps tunnels open; older ones do not."
           },
           "platform": {
             "type": [
@@ -46899,6 +48720,57 @@
             "description": "Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,\n`propose` or `off`."
           }
         }
+      },
+      "PressAnswerButton": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AnswerView"
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "approve": {
+                "type": "boolean",
+                "description": "The person was told where it goes, and agrees."
+              },
+              "item": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The card the button is on, from 0; none for a form.",
+                "minimum": 0
+              },
+              "read_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "`read_at` of the data on screen, for a live view."
+              },
+              "values": {
+                "type": "object",
+                "description": "The values of the form's fields, by their names."
+              }
+            }
+          }
+        ]
+      },
+      "PressState": {
+        "type": "string",
+        "enum": [
+          "done",
+          "ask",
+          "failed"
+        ]
       },
       "PriceDto": {
         "type": "object",
@@ -47101,6 +48973,17 @@
           "code"
         ],
         "properties": {
+          "blocked": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Blocked",
+                "description": "What is full, when that is why it was refused, and what the app proposes (ADR-0142)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "code": {
             "type": "string",
             "description": "Stable machine-readable code (e.g. `validation_failed`). Clients translate it."
@@ -47901,6 +49784,28 @@
             "type": "boolean"
           }
         }
+      },
+      "ReadLiveView": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AnswerView"
+          },
+          {
+            "type": "object",
+            "required": [
+              "why"
+            ],
+            "properties": {
+              "approve": {
+                "type": "boolean",
+                "description": "The person lets this view read its API from now on."
+              },
+              "why": {
+                "$ref": "#/components/schemas/LiveWhy"
+              }
+            }
+          }
+        ]
       },
       "Readiness": {
         "type": "object",
@@ -49266,6 +51171,18 @@
           }
         }
       },
+      "RestoreMemberBackup": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Your password, when the sign-in is not recent (`needs_password`)."
+          }
+        }
+      },
       "Robot": {
         "type": "object",
         "required": [
@@ -50006,6 +51923,17 @@
           "tokens_out": {
             "type": "integer",
             "format": "int64"
+          },
+          "waits": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Blocked",
+                "description": "Why it has not started yet, in the answer to `GET /runs/{id}` only (ADR-0142)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "worked_min": {
             "type": "integer",
@@ -50772,6 +52700,26 @@
           },
           {
             "type": "object",
+            "description": "Puts one of the backups of [`Status::backups`] in place of what is there, which is backed up\nfirst (ADR-0136).",
+            "required": [
+              "file",
+              "kind"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "description": "The name of its file, as the list gives it: never a path."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "restore"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "required": [
               "component",
               "kind"
@@ -50900,7 +52848,8 @@
           "sandbox",
           "relaynest",
           "search",
-          "signal"
+          "signal",
+          "tunnels"
         ]
       },
       "ServerComponentStatus": {
@@ -51071,6 +53020,7 @@
           "finishing",
           "backing_up",
           "downloading",
+          "restoring",
           "starting",
           "going_back"
         ]
@@ -51183,6 +53133,13 @@
           "backups_encrypted"
         ],
         "properties": {
+          "backups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceBackup"
+            },
+            "description": "The backups in the install's `backups` folder, newest first. Empty from older managers."
+          },
           "backups_encrypted": {
             "type": "boolean",
             "description": "Backups are encrypted, with the vault key inside."
@@ -51586,6 +53543,30 @@
             "description": "A symbol from the list (`home`, `briefcase`, `rocket`…), or nothing for the first letter\nof the name. A picture the workspace had is deleted."
           }
         }
+      },
+      "SettleLiveView": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AnswerView"
+          },
+          {
+            "type": "object",
+            "required": [
+              "keep",
+              "every"
+            ],
+            "properties": {
+              "every": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "keep": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          }
+        ]
       },
       "SetupStatus": {
         "type": "object",
@@ -56336,6 +58317,294 @@
           }
         ]
       },
+      "WayOut": {
+        "type": "object",
+        "description": "A way out as the screens show it: never its secret.",
+        "required": [
+          "id",
+          "instance",
+          "label",
+          "service",
+          "kind",
+          "host",
+          "port",
+          "username",
+          "exit_node",
+          "has_secret",
+          "uses",
+          "rule",
+          "sites",
+          "enabled",
+          "status",
+          "seen_address",
+          "seen_country",
+          "checked_at"
+        ],
+        "properties": {
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "exit_node": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The device the traffic goes out by, with Tailscale."
+          },
+          "has_secret": {
+            "type": "boolean"
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of a proxy."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "instance": {
+            "type": "boolean",
+            "description": "Of the instance: it serves everyone. Otherwise the caller's own."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/WayOutKind"
+          },
+          "label": {
+            "type": "string"
+          },
+          "port": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "rule": {
+            "$ref": "#/components/schemas/WayOutRule"
+          },
+          "seen_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The address and the country sites see, at the last check."
+          },
+          "seen_country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service": {
+            "type": "string",
+            "description": "What was chosen in the list, for its name and its guide."
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "`unchecked`, `ok`, `same_address` (sites still see the server's), or why nothing came through:\n`unreachable`, `login`, `site`, `address`, `protocol`."
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WayOutUse"
+            }
+          }
+        }
+      },
+      "WayOutChanges": {
+        "type": "object",
+        "description": "What is given is changed. A new secret takes the place of the one kept; without one, that one stays.",
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "exit_node": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "port": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "rule": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WayOutRule"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secret": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sites": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uses": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WayOutUse"
+            }
+          }
+        }
+      },
+      "WayOutCheck": {
+        "type": "object",
+        "required": [
+          "way",
+          "devices"
+        ],
+        "properties": {
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WayOutDevice"
+            },
+            "description": "To choose from, when `way.status` is `device`: none means that no device lets others out yet."
+          },
+          "way": {
+            "$ref": "#/components/schemas/WayOut"
+          }
+        }
+      },
+      "WayOutDevice": {
+        "type": "object",
+        "description": "A device of the person's Tailscale network that lets others go out by it.",
+        "required": [
+          "address",
+          "name",
+          "system",
+          "online"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "What `exit_node` takes."
+          },
+          "name": {
+            "type": "string"
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "system": {
+            "type": "string",
+            "description": "`windows`, `macOS`, `tvOS`, `linux`…"
+          }
+        }
+      },
+      "WayOutKind": {
+        "type": "string",
+        "description": "How the traffic goes out.",
+        "enum": [
+          "http",
+          "socks5",
+          "wireguard",
+          "tailscale"
+        ]
+      },
+      "WayOutList": {
+        "type": "object",
+        "required": [
+          "ways",
+          "tunnels"
+        ],
+        "properties": {
+          "tunnels": {
+            "type": "boolean",
+            "description": "Whether this instance keeps tunnels open: a WireGuard file and Tailscale need it."
+          },
+          "ways": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WayOut"
+            },
+            "description": "The caller's own first, then those of the instance."
+          }
+        }
+      },
+      "WayOutRule": {
+        "type": "string",
+        "enum": [
+          "always",
+          "sites",
+          "refused"
+        ]
+      },
+      "WayOutUse": {
+        "type": "string",
+        "description": "What can go through a way out.",
+        "enum": [
+          "pages",
+          "browser",
+          "apis",
+          "code"
+        ]
+      },
       "WebhookAccepted": {
         "type": "object",
         "required": [
@@ -56825,6 +59094,10 @@
       "description": "Scheduled, event and webhook automations, their runs and history"
     },
     {
+      "name": "ways-out",
+      "description": "Ways out to the internet: the proxies and VPNs requests go through, so that sites see another address"
+    },
+    {
       "name": "drives",
       "description": "Personal drives: Google Drive, OneDrive, Dropbox, WebDAV and S3, browsed on demand, and their sharing"
     },
@@ -56843,6 +59116,10 @@
     {
       "name": "skills",
       "description": "Procedures the agent follows: written, proposed by the agent or imported, reviewed"
+    },
+    {
+      "name": "backups",
+      "description": "A member's own backups: everything they have at one moment, and going back to it"
     },
     {
       "name": "imports",

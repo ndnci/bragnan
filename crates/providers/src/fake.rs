@@ -380,12 +380,14 @@ impl ChatProvider for Fake {
                     display_name: Some("Offline test model".into()),
                     context_window: Some(8192),
                     uses: vec![ModelUse::Chat],
+                    sees: None,
                 },
                 ModelInfo {
                     id: EMBEDDING_MODEL.into(),
                     display_name: Some("Offline test embeddings".into()),
                     context_window: Some(512),
                     uses: vec![ModelUse::Embedding],
+                    sees: None,
                 },
             ];
             models.extend(CREATING.map(|(id, name, makes)| ModelInfo {
@@ -393,6 +395,7 @@ impl ChatProvider for Fake {
                 display_name: Some(name.into()),
                 context_window: None,
                 uses: vec![makes],
+                sees: None,
             }));
             Ok(models)
         })

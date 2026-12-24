@@ -22,13 +22,13 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Look up how to show something",
     description: "Says exactly how one or more views of an answer (chart, controls, diagram…) are written: \
                   their full schema and an example. Use it when the short form in your instructions is not \
-                  enough.",
+                  enough, and “live” before you show data of a connected API or send a form to one.",
     parameters: json!({
         "type": "object",
         "properties": {
             "views": {
                 "type": "array", "minItems": 1, "maxItems": 5,
-                "items": { "type": "string", "enum": bragnan_views::names().map(|(n, _)| n).collect::<Vec<_>>() }
+                "items": { "type": "string", "enum": bragnan_views::names().map(|(n, _)| n).chain([bragnan_views::LIVE]).collect::<Vec<_>>() }
             }
         },
         "required": ["views"],

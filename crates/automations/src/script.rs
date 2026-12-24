@@ -567,6 +567,7 @@ pub fn request(language: &str, code: &str, sites: &[String], state: &Value, inpu
         timeout_secs: Some(TIMEOUT_SECS),
         network: !sites.is_empty(),
         allow: (!sites.is_empty()).then(|| sites.to_vec()),
+        out: None,
     }
 }
 

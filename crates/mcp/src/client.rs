@@ -275,6 +275,7 @@ impl Session {
             env: t.env,
             network: t.network,
             allow: t.allow,
+            out: None,
             browser: false,
         };
         let session = sandbox

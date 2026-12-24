@@ -34,8 +34,6 @@ use crate::session::{IDLE_WORKSHOP, Launch, MAX_LIFE_WORKSHOP, Sessions};
 
 /// Snapshots kept for each workshop.
 pub const SNAPSHOTS: usize = 3;
-/// How long opening waits for a free place.
-const QUEUE_WAIT: Duration = Duration::from_secs(30);
 /// How long the first measure may take (a large home, a cold disk).
 const FIRST_MEASURE: Duration = Duration::from_secs(60);
 /// How long an archive of the home may take to write or to unpack.
@@ -84,6 +82,9 @@ pub struct OpenRequest {
     /// With [`Reach::Sites`], the sites the instance allows, as for a run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow: Option<Vec<String>>,
+    /// With [`Reach::Sites`], the way out everything goes by (ADR-0137). Nothing goes directly in its place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out: Option<bragnan_net::way_out::Written>,
     /// The folders of the instance's kits to see, read-only (ADR-0100).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub kits: Vec<String>,
@@ -244,6 +245,7 @@ impl Workshops {
         sessions: &Sessions,
         id: Uuid,
         req: &OpenRequest,
+        wait: Duration,
     ) -> Result<String, RunError> {
         let w = ready(settings)?;
         if req.kits.len() > 30 || !req.kits.iter().all(|k| kits::valid_folder(k)) {
@@ -261,7 +263,7 @@ impl Workshops {
         }
         self.finish(docker, settings, sessions, id, slot.take()).await;
 
-        let permit = tokio::time::timeout(QUEUE_WAIT, self.places.semaphore().clone().acquire_owned())
+        let permit = tokio::time::timeout(wait, self.places.semaphore().clone().acquire_owned())
             .await
             .map_err(|_| RunError::Busy)?
             .map_err(|_| RunError::Busy)?;
@@ -279,16 +281,16 @@ impl Workshops {
         let name = format!("bragnan-sbx-{session}");
         let net = match req.reach {
             Reach::Nothing => None,
-            Reach::Registries => {
-                Some(runner::open_network(docker, &w.registries, w.registries.rules.clone(), &name).await?)
-            }
+            Reach::Registries => Some(
+                runner::open_network(docker, &w.registries, w.registries.rules.clone(), None, &name).await?,
+            ),
             Reach::Sites => {
                 let egress = settings
                     .egress
                     .as_ref()
                     .ok_or_else(|| RunError::Invalid("This sandbox has no network access.".into()))?;
                 let rules = egress.rules_for(req.allow.as_deref())?;
-                Some(runner::open_network(docker, egress, rules, &name).await?)
+                Some(runner::open_network(docker, egress, rules, req.out.clone(), &name).await?)
             }
         };
         let spec = settings.workshop_spec(w, net.as_ref(), id, &req.kits);

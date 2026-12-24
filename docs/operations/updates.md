@@ -96,6 +96,18 @@ bragnan release keygen --out release.key   # prints the public key
   redirecting to `https://github.com/OWNER/REPO/releases/latest/download/releases.json`. Images
   built after that have both built in.
 
+The desktop app has a key of its own, made once with the tool of Tauri:
+
+```sh
+pnpm --filter @bragnan/desktop exec tauri signer generate --ci -p "" -w "$PWD/desktop.key"
+```
+
+Put the content of `desktop.key` in the repository secret `BRAGNAN_DESKTOP_SIGNING_KEY`, that of `desktop.key.pub` in
+`plugins.updater.pubkey` of `apps/desktop/src-tauri/tauri.conf.json`, and keep a copy of the first offline: without it, the
+apps that people installed cannot update themselves any more. `release.yml` signs the files and writes their list with
+`scripts/desktop-updates.mjs`, which refuses a key that is not the one of the app. Without the secret, the release goes on, with
+a warning and no list.
+
 By hand, `bragnan release sign releases.json --key release.key` writes `releases.json.sig`. It
 refuses a list that instances would reject: another schema, a version that is not semantic, a link
 without HTTPS, an unknown channel or rollback value.

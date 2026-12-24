@@ -164,6 +164,24 @@ const JOB_ENV: [&str; 4] = [
     "RUST_LOG",
 ];
 
+/// How long a job waits for the container of the one before to be gone: ten seconds, then it is refused.
+const NAME_TRIES: u32 = 20;
+const NAME_WAIT: Duration = Duration::from_millis(500);
+
+/// The last job writes how it ended just before its container goes: its name is free a moment later. Waited for
+/// before the next job is written down, which would look interrupted without a container of that name.
+async fn name_is_free(install: &Install) -> Result<(), StartError> {
+    let filter = format!("name=^{}$", container_name(install));
+    for _ in 0..NAME_TRIES {
+        let there = docker(&["ps", "-aq", "--filter", &filter]).await;
+        if there.map_err(StartError::Failed)?.is_empty() {
+            return Ok(());
+        }
+        tokio::time::sleep(NAME_WAIT).await;
+    }
+    Err(StartError::Busy)
+}
+
 /// Starts a job, unless one runs. The container's name is the lock: the engine refuses a second
 /// container with the same name.
 pub async fn start(install: &Install, order: Order) -> Result<Job, StartError> {
@@ -171,6 +189,7 @@ pub async fn start(install: &Install, order: Order) -> Result<Job, StartError> {
         return Err(StartError::Busy);
     }
     let me = own_container().await.map_err(StartError::Failed)?;
+    name_is_free(install).await?;
     let previous = tokio::fs::read(state_file(install)).await.ok();
     let job = Job {
         id: Uuid::now_v7(),
@@ -244,6 +263,16 @@ async fn perform(
             args.extend(keep_args(job.keep));
             args
         }
+        // The list is read again here: only a backup that is in it, and that nothing blocks.
+        Action::Restore { file } => match install.backups().iter().find(|b| b.file == *file) {
+            None => return Err("this backup is not there any more".into()),
+            Some(b) if b.blocked.is_some() => return Err("this backup cannot be restored from here".into()),
+            Some(b) => vec![
+                "restore".into(),
+                install.backups_dir().join(&b.file).to_string_lossy().into_owned(),
+                "--tidy".into(),
+            ],
+        },
         Action::Restart => vec!["restart".into()],
         Action::Reboot => return reboot(install, job, log).await,
         Action::Install { component } => vec!["component".into(), "add".into(), component.name().into()],
@@ -460,6 +489,7 @@ async fn pull_images(install: &Install, release: &Release, version: &str) -> Res
             "server" => "BRAGNAN_SERVER_IMAGE",
             "web" => "BRAGNAN_WEB_IMAGE",
             "voice" => "BRAGNAN_VOICE_IMAGE",
+            "tunnels" => "BRAGNAN_TUNNELS_IMAGE",
             "manager" => "BRAGNAN_MANAGER_IMAGE",
             _ => "",
         };
@@ -483,6 +513,7 @@ fn used_images(profiles: &str) -> Vec<&'static str> {
     for (profile, image) in [
         ("manager", "manager"),
         ("voice", "voice"),
+        ("tunnels", "tunnels"),
         ("sandbox", "sandbox-runtime"),
     ] {
         if on(profile) {
@@ -499,6 +530,8 @@ fn step_of(line: &str) -> Option<Step> {
         ("Letting what is under way finish", Step::Finishing),
         ("Backing up", Step::BackingUp),
         ("Downloading", Step::Downloading),
+        ("Restoring bragnan-", Step::Verifying),
+        ("Restoring the ", Step::Restoring),
         ("Going back", Step::GoingBack),
         ("Starting Bragnan", Step::Starting),
     ]
@@ -649,6 +682,15 @@ mod tests {
             Some(Step::BackingUp)
         );
         assert_eq!(step_of("==> Going back to 0.2.0"), Some(Step::GoingBack));
+        assert_eq!(
+            step_of("==> Restoring bragnan-20270110T031500Z.tar"),
+            Some(Step::Verifying)
+        );
+        assert_eq!(step_of("==> Restoring the files"), Some(Step::Restoring));
+        assert_eq!(
+            step_of("==> Going back to the data of before"),
+            Some(Step::GoingBack)
+        );
         assert_eq!(step_of("==> Writing the settings"), None);
         assert_eq!(step_of("  Backing up"), None);
     }

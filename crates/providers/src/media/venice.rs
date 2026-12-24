@@ -45,6 +45,7 @@ fn listed(m: &Value) -> Option<ModelInfo> {
         display_name: text_at(m, "/model_spec/name").map(str::to_owned),
         context_window: None,
         uses,
+        sees: None,
     })
 }
 

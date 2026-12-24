@@ -168,6 +168,9 @@ export const SCENE_OF_TOOL = {
   app_catalog_search: "apps",
   app_catalog_install: "apps",
   app_draft_publish: "apps",
+  app_from_answer: "apps",
+  app_page_apis: "apps",
+  app_page_connect: "apps",
 } as const satisfies Record<string, Scene | null>;
 
 /** The scene of a step; the tools that apps and MCP servers bring share one. */

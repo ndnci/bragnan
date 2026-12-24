@@ -6,7 +6,7 @@ import type { Option, OptionData } from "./options";
 /** The values the server accepts where the whole list is known (`packages/reference`). */
 
 /** Its name in a language, or in English when the browser does not have that language. */
-function nameOf(type: "currency" | "region", code: string, locale: string): string {
+export function nameOf(type: "currency" | "region", code: string, locale: string): string {
   for (const l of [locale, "en"]) {
     try {
       const name = new Intl.DisplayNames([l], { type, fallback: "none" }).of(code);

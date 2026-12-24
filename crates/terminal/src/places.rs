@@ -96,7 +96,7 @@ pub const PLACES: &[(&str, Way)] = &[
     (
         "/account/support",
         Screen(
-            "it only has two links: https://discord.gg/mxJagshw8j and https://github.com/ndnci/bragnan/issues",
+            "it only has three links: https://discord.gg/mxJagshw8j, https://github.com/ndnci/bragnan/issues and, to give to the project, https://github.com/sponsors/ndnci",
         ),
     ),
     ("/account/agent", Api("GET /skills/learning")),
@@ -116,6 +116,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/account/chats", Api("GET /chats")),
     ("/account/connections", Api("GET /oauth/connections")),
     ("/account/apis", Api("GET /apis")),
+    ("/account/ways-out", Api("GET /ways-out")),
     ("/account/mcp", Api("GET /mcp/servers")),
     ("/account/storage", Api("GET /files/usage")),
     ("/account/drives", Api("GET /drives")),
@@ -127,6 +128,7 @@ pub const PLACES: &[(&str, Way)] = &[
         "/account/import/conversations/{id}",
         Api("GET /imports/conversations/{id}/messages"),
     ),
+    ("/account/backups", Api("GET /backups")),
     ("/admin/members", Api("GET /admin/users")),
     ("/admin/roles", Api("GET /admin/roles")),
     ("/admin/autonomy", Api("GET /admin/autonomy")),
@@ -151,6 +153,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/admin/locations", Api("GET /admin/storage")),
     ("/admin/retention", Command("admin settings limits")),
     ("/admin/network", Command("admin settings network")),
+    ("/admin/shared-ways-out", Api("GET /ways-out")),
     ("/admin/updates", Api("GET /admin/updates")),
     ("/login", Command("pair")),
     (

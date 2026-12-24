@@ -19,6 +19,7 @@ local-embeddings = ["bragnan-agent/local-embeddings"]
 
 [dependencies]
 bragnan-apps.workspace = true
+bragnan-backups.workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-identity.workspace = true
@@ -56,6 +57,7 @@ bragnan-net.workspace = true
 bragnan-releases.workspace = true
 bragnan-manager.workspace = true
 bragnan-platforms.workspace = true
+bragnan-ways-out.workspace = true
 jiff.workspace = true
 reqwest.workspace = true
 

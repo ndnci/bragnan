@@ -31,12 +31,13 @@ Each check has a category and a status.
 | Memory | admins | free memory, within the container limit when there is one | give the container more memory |
 | The server | admins | the load, the memory and the worker's own limit, for the whole server. When they stay bad for two minutes, Bragnan's optional work waits (ADR-0127) | `top` on the server says which programs are responsible |
 | Given up for now | admins | what Bragnan tried several times, then stopped trying: a mailbox, the index of the memory, Python for the apps, a science kit | fix the reason shown, then **Try again now** (`POST /api/v1/admin/health/recheck`) |
+| Limits often reached | admins | the limits people waited for at least three times in a day, in the last seven days: programs and workshops of the sandbox, requests at the same time | **Change the limit**, when this server has room for more (ADR-0142) |
 | HTTPS | admins | the public URL uses HTTPS (not needed on `localhost`) | put Bragnan behind a reverse proxy with a certificate ([Compose](docker-compose.md)) |
 | Vault keys | admins | every secret uses the newest master key | `bragnan vault rotate` |
 | Administrator sign-in | admins | administrators without two-step sign-in or a passkey | ask them to add one |
 | Language models | admins | at least one model provider | My Bragnan → Models |
 | Spending limits | admins | at least one budget | Administration → Limits & prices |
-| Backups | admins | always **unknown**: backups are made outside Bragnan | run `./install.sh backup` on a schedule and test `./install.sh restore` ([Installing](install.md)) |
+| Backups | admins | whether the last backup is recent and worked, unless your host makes them | Administration → Server, or `./install.sh backup` on a schedule; test `./install.sh restore` ([Installing](install.md)) |
 | Code sandbox | admins | whether programs start in it, with the container engine's own message when they do not | [When nothing starts](sandbox.md#when-nothing-starts), then **Try again now** |
 | Web search | admins | whether a search service is set up; SearXNG is asked whether it answers, the others are not, since each search counts | Administration → Connected services |
 | Memory search | admins | whether memories and files are also found by what they mean | Administration → Memory search |

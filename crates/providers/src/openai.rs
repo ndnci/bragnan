@@ -675,6 +675,7 @@ fn parse_models(kind: ProviderKind, v: &Value) -> Vec<ModelInfo> {
                     .map(str::to_string),
                 context_window: context_window(m),
                 uses,
+                sees: uses::sees_listed(m),
             })
         })
         .collect();

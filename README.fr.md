@@ -108,6 +108,20 @@ Les modèles pour **Coolify**, **Dokploy** et **OpenShip** se trouvent dans [`de
 
 Au repos, les quatre services utilisent ensemble environ 150 Mio de mémoire ; voir [Utilisation des ressources](docs/operations/resources.md) pour les mesures au repos et en charge.
 
+<!-- from 404e9eb7a8f8 -->
+## Passer d’un autre assistant à Bragnan
+
+Ce que vous avez construit ailleurs vous suit : conversations, mémoire, instructions, skills, automatisations, tâches, fichiers et clés.
+
+1. Donnez à Bragnan le fichier exporté par l’autre assistant, ou laissez-le récupérer le dossier depuis votre serveur via SSH.
+2. Il reconnaît tout seul de quel assistant viennent les données, et affiche ce qu’il a trouvé et où chaque élément sera placé.
+3. Décochez ce que vous ne voulez pas, puis cliquez sur **Importer**.
+
+Il lit l’export de 24 assistants : **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan et
+Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut être annulée, et les automatisations arrivent en pause. L’archive originale est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
+depuis chacun d’eux, et ce que certains n’y mettent pas.
+
 <!-- from 1f497189a5c1 -->
 ## Ce qu’il fait
 
@@ -243,14 +257,15 @@ worker, et un [modèle de menace](docs/security/threat-model.md) publié. Veuill
 
 **<https://docs.bragnan.com>** : l’installation, l’assistant de configuration, des guides pour chaque fonctionnalité, les modèles et les coûts, les sauvegardes et restaurations, l’appairage d’appareils, l’écriture d’applications, l’API, la sécurité et l’architecture. Les sources se trouvent dans [`docs/`](docs) ; `make docs-dev` les sert localement.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Communauté
 
 - **[Discord](https://discord.gg/mxJagshw8j)** : posez une question, obtenez de l’aide pour une installation, montrez ce que vous avez fait.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)** : signalez un bug ou proposez une idée. Un problème de sécurité passe par
   [SECURITY.md](SECURITY.md), jamais par une issue publique.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)** : donnez une fois ou chaque mois à NDNCI, l’organisation qui développe Bragnan, s’il vous est utile.
 
-Dans l’application, les deux se trouvent dans **Mon Bragnan → Support**.
+Dans l’application, les trois se trouvent dans **Mon Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Contribution

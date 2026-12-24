@@ -22,7 +22,7 @@ pub fn build(app: &AppHandle) -> Result<()> {
             "talk" => shortcut::talk(app),
             "pause" => phrase::set(app, false),
             "listen" => phrase::set(app, true),
-            "settings" => drop(window::home(app)),
+            "settings" | "update" => drop(window::home(app)),
             "quit" => app.exit(0),
             id => {
                 if let Some(id) = id.strip_prefix(OPEN) {
@@ -82,6 +82,9 @@ fn menu(app: &AppHandle) -> Result<Menu<Wry>> {
             false => ("listen", "tray.listenAgain"),
         };
         menu = menu.text(id, text(name)).separator();
+    }
+    if let Some(version) = held(&desk.newer).as_deref() {
+        menu = menu.text("update", filled("tray.update", "version", version));
     }
     Ok(menu
         .text("settings", text("tray.settings"))

@@ -78,24 +78,24 @@
     "close": "Lukk forespørslene",
     "topics": "{count, plural, one {# forespørsel} other {# forespørsler}}",
     "count": "{count, plural, one {# spørsmål} other {# spørsmål}}",
-    "openLabel": "Åpne “{title}”: {state}",
+    "openLabel": "Åpne «{title}»: {state}",
     "new": "Ny forespørsel",
-    "putAway": "Legg bort “{title}”",
+    "putAway": "Legg bort «{title}»",
     "gone": "Slettes {time}",
     "step": "Trinn {at} av {count}: {title}",
     "state": {
       "queued": "Venter på tur",
-      "running": "Pågår",
+      "running": "Arbeider",
       "waiting": "Venter på deg",
-      "paused": "Pauset",
+      "paused": "Satt på pause",
       "blocked": "Blokkert: kunne ikke fullføres",
       "stopped": "Stoppet av deg",
       "unread": "Fullført: nytt svar",
       "done": "Fullført"
     },
     "held": {
-      "label": "Fortsetter “{title}”",
-      "about": "Din neste melding fortsetter med dette emnet, uansett hva den sier.",
+      "label": "Fortsetter «{title}»",
+      "about": "Din neste melding fortsetter med dette emnet, med mindre den tydelig handler om noe annet.",
       "leave": "La Bragnan velge emnet for din neste melding"
     },
     "search": "Søk etter en forespørsel med ord",
@@ -110,8 +110,10 @@
     "copyCode": "Kopier koden",
     "copied": "Kopiert",
     "table": "Tabell",
-    "ticked": "Utført",
-    "notTicked": "Ikke utført"
+    "ticked": "Fullført",
+    "notTicked": "Ikke fullført",
+    "appMade": "«{name}» er klar som utkast. Se på nettstedet hva appen kan gjøre, og installer den deretter.",
+    "openDraft": "Åpne utkastet"
   },
   "views": {
     "drawing": "Tegning…",
@@ -209,6 +211,61 @@
       "onAnother": "Denne modellen er for detaljert for telefonens egen visning. Åpne den med en annen app, eller i Bragnan på en datamaskin.",
       "open": "Åpne med en annen app",
       "turn": "Sveip med fingeren for å snu den."
+    },
+    "live": {
+      "settings": "Oppdatering av dataene",
+      "refresh": "Les på nytt nå",
+      "stale": "Kunne ikke leses på nytt: dette er hva den viste før.",
+      "empty": "{api} har ingenting å vise her.",
+      "ask": "Denne delen leser {asks} fra {api}. Du valgte å bli spurt først.",
+      "allow": "Les",
+      "readsOnly": "Bare lesing: nøkkelen din blir på serveren.",
+      "keep": "Behold det som ble lest",
+      "keepHelp": "Åpner du svaret igjen innen den tiden, blir ikke {api} spurt.",
+      "keepNone": "Ikke behold det",
+      "every": "Les på nytt automatisk",
+      "everyHelp": "Bare mens svaret er på skjermen.",
+      "everyNone": "Aldri",
+      "seconds": "{n, plural, one {# sekund} other {# sekunder}}",
+      "minutes": "{n, plural, one {# minutt} other {# minutter}}",
+      "hours": "{n, plural, one {# time} other {# timer}}",
+      "days": "{n, plural, one {# dag} other {# dager}}",
+      "apis": "Åpne API-ene mine",
+      "permissions": "Åpne Tillatelser",
+      "waysOut": "Åpne Internettutganger",
+      "fix": "Be Bragnan om å rette det",
+      "fixSay": "«{title}» kunne ikke leses fra {api}. Rett det.",
+      "fixSaySend": "Knappen «{title}» kunne ikke sende til {api}. Rett det.",
+      "unfinished": "Vent til svaret er ferdig.",
+      "sendTitle": "Send til {api}?",
+      "sendFields": "Det du har fylt inn, sendes: {fields}.",
+      "sendWritten": "Bare det svaret inneholder, sendes, ingenting annet om deg.",
+      "sendOnce": "Du blir ikke spurt igjen for denne knappen.",
+      "sendEach": "Dette sletter noe: du blir spurt hver gang.",
+      "sentTo": "Sendt til {api}.",
+      "said": "{api} svarte: «{said}»",
+      "changed": "Det som vises, har nettopp endret seg. Sjekk det, og trykk igjen.",
+      "again": "Fyll inn på nytt",
+      "problems": {
+        "invalid": "Denne delen er ikke skrevet riktig.",
+        "waiting": "{api} venter på godkjenningen din.",
+        "off": "{api} er slått av.",
+        "no_key": "{api} har ingen nøkkel som fungerer.",
+        "read_only": "{api} kan leses, ikke endres. Du kan tillate endringer i innstillingene.",
+        "no_connection": "Ingen API kalt {api} er tilkoblet.",
+        "not_allowed": "Tillatelsene dine lar ikke Bragnan bruke dette API-et.",
+        "unauthorized": "{api} avviste nøkkelen, eller nøkkelen gir ikke tilgang til dette.",
+        "not_found": "{api} har ingenting på denne adressen.",
+        "rate_limited": "{api} ble spurt for ofte. Prøv igjen senere.",
+        "unreachable": "{api} svarer ikke for øyeblikket.",
+        "timeout": "{api} brukte for lang tid på å svare.",
+        "refused": "{api} avviste forespørselen.",
+        "too_large": "{api} sendte for mye til å vises her.",
+        "not_json": "{api} svarte med noe som ikke er data.",
+        "misfit": "Det {api} svarte passer ikke her.",
+        "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
+        "address_refused": "Denne API-en avviser adressen til serveren. En internettutgang kan hjelpe: velg en for API-er i Internettutganger."
+      }
     }
   },
   "pick": {
@@ -225,7 +282,7 @@
     "address": "Adresse: {url}",
     "username": "Brukernavn",
     "key": "Nøkkel",
-    "keyKept": "Den blir prøvd, og deretter lagret i din safe. Assistenten ser den aldri.",
+    "keyKept": "Den blir prøvd, og deretter lagret i ditt hvelv. Assistenten ser den aldri.",
     "changes": "La den endre ting der, ikke bare lese",
     "changesAsked": "La den endre ting der, ikke bare lese: assistenten din ber om det",
     "approve": "Godkjenn og koble til",
@@ -368,20 +425,20 @@
     "untrusted": "Serveren på {host} kan ikke bevise at det er instansen din. Ingenting sendes til den før den kan.",
     "signedOut": "Denne telefonen ble logget ut av {host}. Koble til på nytt for å fortsette.",
     "support": {
-      "title": "Support",
+      "title": "Brukerstøtte",
       "about": "Still et spørsmål på Discord, eller rapporter en feil eller en idé på GitHub. Begge er offentlige: legg aldri ut et passord eller en privat samtale der.",
       "discord": "Bli med på Discord",
       "issues": "Åpne GitHub"
     }
   },
   "filed": {
-    "moved": "Dette handler om noe annet, så Bragnan arkiverte det under emnet ditt “{title}”.",
-    "openedNew": "Dette handler om noe annet, så Bragnan åpnet et emne for det: “{title}”.",
-    "joined": "Arkivert under emnet ditt “{title}”.",
-    "exists": "Du har allerede et emne om dette, “{title}”: forespørselen din er der.",
-    "looksLike": "Dette ser ut som et annet av emnene dine: “{title}”.",
+    "moved": "Dette handler om noe annet, så Bragnan arkiverte det under emnet ditt «{title}».",
+    "openedNew": "Dette handler om noe annet, så Bragnan åpnet et emne for det: «{title}».",
+    "joined": "Arkivert under emnet ditt «{title}».",
+    "exists": "Du har allerede et emne om dette, «{title}»: forespørselen din er der.",
+    "looksLike": "Dette ser ut som et annet av emnene dine: «{title}».",
     "looksNew": "Dette ser ut som et nytt emne.",
-    "putBack": "Sett det tilbake under “{title}”",
+    "putBack": "Sett det tilbake under «{title}»",
     "keepApart": "Opprett et nytt emne for denne forespørselen",
     "moveThere": "Flytt til «{title}»",
     "makeNew": "Opprett et nytt emne for denne forespørselen",
@@ -396,11 +453,11 @@
   "private": {
     "start": "Privat",
     "about": {
-      "with_memory": "Bragnan svarer med det den vet om deg, og husker ingenting av denne samtalen.",
-      "blank": "Modellen får ingenting om deg: ikke noe navn, ikke noe minne, ikke noen filer, ikke noen kalender. Bragnan husker ingenting av denne samtalen."
+      "with_memory": "Bragnan svarer med det den vet om deg, og husker ingenting fra denne samtalen.",
+      "blank": "Modellen får ingenting om deg: ikke navn, ikke minne, ikke filer, ikke kalender. Bragnan husker ingenting fra denne samtalen."
     },
-    "goes": "Samtalen slettes {time} etter den siste meldingen.",
-    "limits": "Modellens leverandør mottar fortsatt meldingene dine. Det Bragnan lager eller sender på ditt ord blir værende, og det samme gjør filene du legger ved.",
+    "goes": "Samtalen slettes {time} etter sin siste melding.",
+    "limits": "Modellens leverandør mottar fortsatt meldingene dine. Det Bragnan lager eller sender på ditt ord blir værende, og det samme gjelder filene du legger ved.",
     "chip": {
       "with_memory": "Privat",
       "blank": "Privat, uten minne"
@@ -410,9 +467,9 @@
     "deleteSure": "Meldingene, trinnene og svarene slettes for godt. Det som fortsatt fungerer, stoppes."
   },
   "helpers": {
-    "title": "Hjelpere i arbeid",
+    "title": "Hjelpere på jobb",
     "count": "{count, plural, one {# hjelper} other {# hjelpere}}",
-    "working": "{count, plural, one {# hjelper} other {# hjelpere}}, {working} i arbeid",
+    "working": "{count, plural, one {# hjelper} other {# hjelpere}}, {working} på jobb",
     "named": "Hjelper {number} · {goal}",
     "nameless": "Hjelper {number}",
     "state": {
