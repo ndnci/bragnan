@@ -8509,6 +8509,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/ways-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listWaysOut"];
+        put?: never;
+        post: operations["addWayOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ways-out/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteWayOut"];
+        options?: never;
+        head?: never;
+        patch: operations["updateWayOut"];
+        trace?: never;
+    };
+    "/api/v1/ways-out/{id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Goes out by it once, to see the address sites see. Takes up to a minute the first time with a tunnel. */
+        post: operations["checkWayOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workshop": {
         parameters: {
             query?: never;
@@ -14222,6 +14271,24 @@ export interface components {
             /** @description The column to foresee. */
             target: string;
         };
+        NewWayOut: {
+            enabled?: boolean;
+            exit_node?: string | null;
+            host?: string | null;
+            /** @description For everyone: asks for the right to manage the server. */
+            instance?: boolean;
+            kind: components["schemas"]["WayOutKind"];
+            label: string;
+            /** Format: int32 */
+            port?: number | null;
+            rule: components["schemas"]["WayOutRule"];
+            /** @description The password of a proxy, the WireGuard file, or the key of Tailscale. */
+            secret?: string | null;
+            service: string;
+            sites?: string[];
+            username?: string | null;
+            uses: components["schemas"]["WayOutUse"][];
+        };
         NewWebDavDrive: {
             /** @description A private-network address (instance administrators only). */
             allow_private?: boolean;
@@ -14726,6 +14793,8 @@ export interface components {
             antivirus: boolean;
             /** @description Models that run on this server (ADR-0087). */
             models?: boolean;
+            /** @description The WireGuard and Tailscale tunnels of the ways out (ADR-0137). */
+            tunnels?: boolean;
             /** @description Speech on this server. */
             voice: boolean;
         };
@@ -14738,6 +14807,8 @@ export interface components {
             known_resource_id?: string | null;
             /** @description The template has the service that runs models on this server; older ones do not. */
             offers_models: boolean;
+            /** @description The template has the service that keeps tunnels open; older ones do not. */
+            offers_tunnels: boolean;
             /**
              * @description `coolify`, `dokploy` or `openship`; absent on every other kind of install, where nothing
              *     else here applies.
@@ -16211,7 +16282,7 @@ export interface components {
          * @description Optional parts of an install, turned on and off with a click.
          * @enum {string}
          */
-        ServerComponent: "antivirus" | "voice" | "models" | "sandbox" | "relaynest" | "search" | "signal";
+        ServerComponent: "antivirus" | "voice" | "models" | "sandbox" | "relaynest" | "search" | "signal" | "tunnels";
         /** @description Where an optional part stands. */
         ServerComponentStatus: {
             component: components["schemas"]["ServerComponent"];
@@ -18008,6 +18079,85 @@ export interface components {
              */
             system_told: boolean;
         };
+        /** @description A way out as the screens show it: never its secret. */
+        WayOut: {
+            /** Format: date-time */
+            checked_at: string | null;
+            enabled: boolean;
+            /** @description The device the traffic goes out by, with Tailscale. */
+            exit_node: string | null;
+            has_secret: boolean;
+            /** @description Of a proxy. */
+            host: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description Of the instance: it serves everyone. Otherwise the caller's own. */
+            instance: boolean;
+            kind: components["schemas"]["WayOutKind"];
+            label: string;
+            /** Format: int32 */
+            port: number | null;
+            rule: components["schemas"]["WayOutRule"];
+            /** @description The address and the country sites see, at the last check. */
+            seen_address: string | null;
+            seen_country: string | null;
+            /** @description What was chosen in the list, for its name and its guide. */
+            service: string;
+            sites: string[];
+            /**
+             * @description `unchecked`, `ok`, `same_address` (sites still see the server's), or why nothing came through:
+             *     `unreachable`, `login`, `site`, `address`, `protocol`.
+             */
+            status: string;
+            username: string | null;
+            uses: components["schemas"]["WayOutUse"][];
+        };
+        /** @description What is given is changed. A new secret takes the place of the one kept; without one, that one stays. */
+        WayOutChanges: {
+            enabled?: boolean | null;
+            exit_node?: string | null;
+            host?: string | null;
+            label?: string | null;
+            /** Format: int32 */
+            port?: number | null;
+            rule?: components["schemas"]["WayOutRule"] | null;
+            secret?: string | null;
+            sites?: string[] | null;
+            username?: string | null;
+            uses?: components["schemas"]["WayOutUse"][] | null;
+        };
+        WayOutCheck: {
+            /** @description To choose from, when `way.status` is `device`: none means that no device lets others out yet. */
+            devices: components["schemas"]["WayOutDevice"][];
+            way: components["schemas"]["WayOut"];
+        };
+        /** @description A device of the person's Tailscale network that lets others go out by it. */
+        WayOutDevice: {
+            /** @description What `exit_node` takes. */
+            address: string;
+            name: string;
+            online: boolean;
+            /** @description `windows`, `macOS`, `tvOS`, `linux`… */
+            system: string;
+        };
+        /**
+         * @description How the traffic goes out.
+         * @enum {string}
+         */
+        WayOutKind: "http" | "socks5" | "wireguard" | "tailscale";
+        WayOutList: {
+            /** @description Whether this instance keeps tunnels open: a WireGuard file and Tailscale need it. */
+            tunnels: boolean;
+            /** @description The caller's own first, then those of the instance. */
+            ways: components["schemas"]["WayOut"][];
+        };
+        /** @enum {string} */
+        WayOutRule: "always" | "sites" | "refused";
+        /**
+         * @description What can go through a way out.
+         * @enum {string}
+         */
+        WayOutUse: "pages" | "browser" | "apis" | "code";
         WebhookAccepted: {
             accepted: boolean;
         };
@@ -39480,6 +39630,202 @@ export interface operations {
                 };
             };
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listWaysOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WayOutList"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addWayOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewWayOut"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WayOut"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteWayOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateWayOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WayOutChanges"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WayOut"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkWayOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What was seen, in `way.status` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WayOutCheck"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
