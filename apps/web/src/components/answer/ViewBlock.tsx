@@ -18,11 +18,11 @@ export function ViewBlock({
   const { lang, text, closed } = block;
   // The same text gives the same view: a slider that moves does not read it again.
   const read = useMemo(() => readView({ kind: "code", lang, text, closed }), [lang, text, closed]);
-  if (read?.state === "writing") return <Waiting />;
   const here = useMemo(
     () => (read?.state === "ready" ? { name: read.view.name, body: text, readAt: null } : null),
     [read, text],
   );
+  if (read?.state === "writing") return <Waiting />;
   if (read?.state === "live")
     return <LiveView name={read.name} body={text} title={read.title} api={read.api} instead={instead} />;
   if (read?.state !== "ready") return instead;
