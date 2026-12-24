@@ -2172,7 +2172,7 @@
       "lexical": "Kelimelere göre ara"
     },
     "private": {
-      "label": "Şimdilik hiçbir şey hatırlamayın",
+      "label": "Şimdilik hiçbir şey hatırlama",
       "on": "Tüm hesabınız için: hiçbir şey hatırlanmaz ve bu arada yazılanlar bir gün sonra silinir. Bragnan'ın sizin hakkınızda zaten bildikleri hâlâ kullanılır.",
       "off": "Bragnan, konuşmalarınızdan öğrenir. Bunu açarak tüm konuşmalar için öğrenmeyi duraklatabilirsiniz. Yalnızca bir konuşma için özel olarak gönderin: gönder düğmesinin yanındaki menü."
     },

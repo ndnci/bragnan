@@ -2172,7 +2172,7 @@
       "lexical": "Sök efter ord"
     },
     "private": {
-      "label": "Minns inget för nu",
+      "label": "Kom inte ihåg något just nu",
       "on": "För hela ditt konto: ingenting sparas, och det som skrivs under tiden raderas efter en dag. Det som Bragnan redan vet om dig används fortfarande.",
       "off": "Bragnan lär sig av dina konversationer. Slå på detta för att pausa det för alla konversationer. För endast en konversation, skicka det privat: menyn bredvid skicka-knappen."
     },

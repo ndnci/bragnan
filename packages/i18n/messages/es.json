@@ -588,9 +588,9 @@
       "find": {
         "words": "Buscar una acción",
         "example": "p. ej. correo electrónico, eliminar, calendario",
-        "subject": "Asunto",
+        "subject": "Tema",
         "risk": "Riesgo",
-        "now": "Qué sucede ahora",
+        "now": "Qué ocurre ahora",
         "any": "Todos",
         "allow": "Se ejecuta solo",
         "ask": "Te pregunta primero",
