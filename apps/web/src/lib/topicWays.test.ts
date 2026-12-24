@@ -38,4 +38,9 @@ describe("the ways through a topic", () => {
     expect(wayOfKey(key("ArrowLeft", { altKey: true }), false)).toBeNull();
     expect(wayOfKey(key("Home"), false)).toBeNull();
   });
+
+  it("leave the arrows to a field", () => {
+    const field = { closest: (selector: string) => (selector.includes("input") ? field : null) };
+    expect(wayOfKey(key("ArrowRight", { target: field }), false)).toBeNull();
+  });
 });

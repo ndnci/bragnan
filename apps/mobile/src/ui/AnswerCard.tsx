@@ -6,7 +6,7 @@
  */
 import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View, type HostInstance } from "react-native";
 import { useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { isTerminal, type RunView } from "@bragnan/client";
@@ -25,7 +25,7 @@ const over = (view: RunView) => isTerminal(view.phase) && view.text !== "";
 const stepped = (view: RunView) => view.steps.length > 0 || view.plan.length > 0;
 
 /** What is under each head, for the picture its button takes: the two are apart in the list of the conversation. */
-const sheets = new Map<string, View>();
+const sheets = new Map<string, HostInstance>();
 
 /** The top of the card, with the way to its steps, to copy it and to the whole screen; nothing until there is an answer. */
 export function AnswerHead({ id, view }: { id: string; view: RunView }) {
@@ -99,7 +99,7 @@ export function AnswerCard({
           <View
             ref={(sheet) => {
               if (sheet) sheets.set(id, sheet);
-              return () => sheets.delete(id);
+              return () => void sheets.delete(id);
             }}
             collapsable={false}
             style={{ backgroundColor: theme.surface }}

@@ -1,6 +1,6 @@
 /** Copies an answer: its text with its headings, lists and tables, or a picture of what is on screen. */
 import { useEffect, useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View, type HostInstance } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { captureRef } from "react-native-view-shot";
 import { useTranslations } from "use-intl";
@@ -10,7 +10,7 @@ import { Icon } from "../icons";
 import { useTheme } from "../theme";
 
 /** `sheet`: what its picture shows, once pressed. */
-export function CopyAnswer({ id, sheet }: { id: string; sheet: () => View | null | undefined }) {
+export function CopyAnswer({ id, sheet }: { id: string; sheet: () => HostInstance | null | undefined }) {
   const t = useTranslations("shared.reading");
   const theme = useTheme();
   const api = useApi();

@@ -3,7 +3,7 @@
  * of its topic, under the thumb.
  */
 import { useEffect, useRef, useState } from "react";
-import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View, type HostInstance } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useQuery } from "@tanstack/react-query";
@@ -29,7 +29,7 @@ export default function AnswerScreen() {
   const router = useRouter();
   const api = useApi();
   const { instance } = useApp();
-  const sheet = useRef<View>(null);
+  const sheet = useRef<HostInstance>(null);
   const request = useQuery({
     queryKey: ["request", instance?.id, id],
     queryFn: () => unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } })),

@@ -16,7 +16,8 @@ export function wayOfKey(
 ): Way | null {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return null;
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return null;
-  if (e.target instanceof Element && e.target.closest(TAKES_ARROWS)) return null;
+  // The page itself, pressed with nothing chosen in it, has no `closest`.
+  if ((e.target as Partial<Element> | null)?.closest?.(TAKES_ARROWS)) return null;
   const forward = (e.key === "ArrowRight") !== rtl;
   if (e.shiftKey) return forward ? "last" : "first";
   return forward ? "next" : "previous";
