@@ -131,7 +131,7 @@ function Change({
   const common = useTranslations("common");
   const status = useServer().data?.status;
   const used = useUsed();
-  const { bytes } = useSizes();
+  const { bytes, mbSuffix } = useSizes();
   const m = status?.memory?.find((s) => s.service === action?.service);
   const machine = Math.floor((status?.memory_bytes ?? 0) / 2 ** 20);
   const mb = action?.mb ?? null;
@@ -155,7 +155,7 @@ function Change({
             allowDecimal={false}
             allowNegative={false}
             step={256}
-            suffix=" MB"
+            suffix={mbSuffix}
             thousandSeparator=" "
             value={mb ?? ""}
             onChange={(v) => onChange({ ...action, mb: v === "" ? null : Number(v) })}

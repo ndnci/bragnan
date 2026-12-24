@@ -45,7 +45,7 @@ function Form({
   const names = useTranslations("options.units");
   const common = useTranslations("common");
   const format = useFormatter();
-  const { bytes } = useSizes();
+  const { bytes, mbSuffix } = useSizes();
   const notify = useNotify();
   const save = useSaveInstanceSetting();
   const [saving, setSaving] = useState(false);
@@ -130,7 +130,7 @@ function Form({
                     step={kind === "processors" ? 0.5 : kind === "memory" ? 256 : 1}
                     min={limit.min}
                     max={limit.max}
-                    suffix={kind === "memory" ? " MB" : undefined}
+                    suffix={kind === "memory" ? mbSuffix : undefined}
                     thousandSeparator=" "
                     value={fixed ? limit.value : draft[f.name] ? Number(draft[f.name]) : ""}
                     onChange={(v) => setDraft((d) => ({ ...d, [f.name]: v === "" ? "" : String(v) }))}
