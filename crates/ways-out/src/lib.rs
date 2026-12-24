@@ -113,12 +113,12 @@ mod tests {
     #[test]
     fn a_site_is_written_as_people_write_it() {
         for raw in [
-            "https://www.Leclercdrive.fr/magasin?x=1",
-            "*.leclercdrive.fr",
-            " leclercdrive.fr. ",
-            "leclercdrive.fr:443",
+            "https://www.Example.fr/magasin?x=1",
+            "*.example.fr",
+            " example.fr. ",
+            "example.fr:443",
         ] {
-            assert_eq!(site(raw).as_deref(), Some("leclercdrive.fr"), "{raw}");
+            assert_eq!(site(raw).as_deref(), Some("example.fr"), "{raw}");
         }
         assert_eq!(site("bücher.example").as_deref(), Some("xn--bcher-kva.example"));
         for bad in ["", "localhost", "10.0.0.1", "a b.example", "u@x.example/"] {

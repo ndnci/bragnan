@@ -472,6 +472,7 @@ mod tests {
 
     #[tokio::test]
     async fn an_http_proxy_is_given_the_checked_address_and_its_login() {
+        // cspell:disable-next-line
         let asked = "CONNECT 93.184.216.34:443 HTTP/1.1\r\nHost: 93.184.216.34:443\r\nProxy-Authorization: Basic bWU6cGFzcw==\r\n\r\n";
         let (port, seen) = proxy(vec![(asked.len(), b"HTTP/1.1 200 OK\r\nX: y\r\n\r\n".to_vec())]).await;
         let s = way(Kind::Http, port, Some(("me", "pass")))
@@ -593,9 +594,9 @@ mod tests {
 
     #[test]
     fn sites_are_names_and_what_is_under_them() {
-        let these = Sites::These(vec!["leclercdrive.fr".into()]);
-        assert!(these.hold("leclercdrive.fr") && these.hold("www.LeclercDrive.fr."));
-        assert!(!these.hold("notleclercdrive.fr") && !these.hold("leclercdrive.fr.evil.example"));
+        let these = Sites::These(vec!["example.fr".into()]);
+        assert!(these.hold("example.fr") && these.hold("www.Example.fr."));
+        assert!(!these.hold("my-example.fr") && !these.hold("example.fr.evil.example"));
         assert!(Sites::All.hold("anything.example"));
     }
 }

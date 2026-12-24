@@ -281,9 +281,9 @@ impl Workshops {
         let name = format!("bragnan-sbx-{session}");
         let net = match req.reach {
             Reach::Nothing => None,
-            Reach::Registries => {
-                Some(runner::open_network(docker, &w.registries, w.registries.rules.clone(), None, &name).await?)
-            }
+            Reach::Registries => Some(
+                runner::open_network(docker, &w.registries, w.registries.rules.clone(), None, &name).await?,
+            ),
             Reach::Sites => {
                 let egress = settings
                     .egress

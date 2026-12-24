@@ -368,7 +368,9 @@ const methods = {
       response && (status === 403 || status === 409)
         ? {
             headers: Object.fromEntries(
-              Object.entries(response.headers()).filter(([name]) => ["cf-ray", "cf-mitigated"].includes(name)),
+              Object.entries(response.headers()).filter(([name]) =>
+                ["cf-ray", "cf-mitigated"].includes(name),
+              ),
             ),
             page: (await response.text().catch(() => "")).slice(0, 20_000),
           }

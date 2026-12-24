@@ -126,25 +126,25 @@ function Parts({
       >
         <Command>{server.manager ? "./install.sh status" : "./install.sh install --manager"}</Command>
         <ul className="m-0 mt-3 flex list-none flex-col gap-3 p-0">
-          {(["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal", "tunnels"] as const).map(
-            (part) => (
-              <li
-                key={part}
-                className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-surface p-3"
-              >
-                <div className="flex min-w-0 flex-col gap-1 sm:flex-[1_1_280px]">
-                  <b className="text-sm">{t(`parts.${part}.name`)}</b>
-                  <span className="text-xs text-muted">{t(`parts.${part}.what`)}</span>
-                  <Command>{`./install.sh component add ${part}`}</Command>
-                </div>
-                <DisabledReason reason={t(server.manager ? "manager.notAnswering" : "manager.needed")}>
-                  <Button size="xs" leftSection={<IconDownload size={14} aria-hidden="true" />} disabled>
-                    {t("parts.install")}
-                  </Button>
-                </DisabledReason>
-              </li>
-            ),
-          )}
+          {(
+            ["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal", "tunnels"] as const
+          ).map((part) => (
+            <li
+              key={part}
+              className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-surface p-3"
+            >
+              <div className="flex min-w-0 flex-col gap-1 sm:flex-[1_1_280px]">
+                <b className="text-sm">{t(`parts.${part}.name`)}</b>
+                <span className="text-xs text-muted">{t(`parts.${part}.what`)}</span>
+                <Command>{`./install.sh component add ${part}`}</Command>
+              </div>
+              <DisabledReason reason={t(server.manager ? "manager.notAnswering" : "manager.needed")}>
+                <Button size="xs" leftSection={<IconDownload size={14} aria-hidden="true" />} disabled>
+                  {t("parts.install")}
+                </Button>
+              </DisabledReason>
+            </li>
+          ))}
         </ul>
       </Card>
     );

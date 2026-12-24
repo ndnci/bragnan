@@ -197,6 +197,7 @@ mod tests {
     use super::*;
 
     const A: &str = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    // cspell:disable-next-line
     const B: &str = "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=";
 
     fn file(address: &str, allowed: &str, end: &str) -> String {
