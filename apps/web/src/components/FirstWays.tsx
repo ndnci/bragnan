@@ -20,11 +20,16 @@ export function FirstWays({ ready, busy, onStart }: { ready: boolean; busy: bool
   const comes = nothing && can(role, "write");
   const imports = useAgentImports(comes);
   const openSettings = useUi((s) => s.openSettings);
+  const menuOpen = useUi((s) => s.menuOpen);
   const start = nothing && ready && can(role, "ask");
   const bring = comes && imports.data?.length === 0;
   if (!start && !bring) return null;
   return (
-    <div className="first-talk mt-4 flex flex-wrap justify-center gap-2 px-4">
+    // The open menu comes down to these buttons: a click that misses one of its places starts nothing here.
+    <div
+      inert={menuOpen}
+      className="first-talk mt-4 flex flex-wrap justify-center gap-2 px-4 transition-opacity duration-200 inert:opacity-40 motion-reduce:transition-none"
+    >
       {start && (
         <Button
           variant="default"
