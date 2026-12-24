@@ -5,8 +5,8 @@ export default defineConfig({
   server: { port: 1420, strictPort: true },
   build: {
     target: "es2022",
-    // The app's own page, and the one a window shows until it has its session.
-    rollupOptions: { input: ["index.html", "waiting.html"] },
+    // The app's own page, the one that asks, and the one a window shows until it has its session.
+    rollupOptions: { input: ["index.html", "question.html", "waiting.html"] },
   },
   test: { include: ["src/**/*.test.ts"], environment: "node" },
 });

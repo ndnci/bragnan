@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "question",
+  "description": "The window that asks before Bragnan does something on this computer: it reads the question and answers it, nothing else (ADR-0144).",
+  "local": true,
+  "windows": ["question"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "allow-question", "allow-answer"]
+}

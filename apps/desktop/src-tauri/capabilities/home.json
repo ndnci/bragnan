@@ -15,6 +15,15 @@
     "allow-open",
     "allow-forget",
     "allow-set-option",
-    "allow-update"
+    "allow-update",
+    "allow-work",
+    "allow-work-on",
+    "allow-work-off",
+    "allow-work-folder",
+    "allow-work-program",
+    "allow-work-sure",
+    "allow-work-change",
+    "allow-work-remove",
+    "allow-work-pause"
   ]
 }

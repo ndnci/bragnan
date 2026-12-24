@@ -42,7 +42,12 @@
     "talk": "Talk to Bragnan",
     "unread": "Unread notifications: {count}",
     "settings": "Connections and options…",
-    "quit": "Quit Bragnan"
+    "quit": "Quit Bragnan",
+    "ready": "Bragnan can work on this computer",
+    "now": "On this computer now: {what}",
+    "paused": "Bragnan is stopped on this computer",
+    "stop": "Stop everything",
+    "start": "Let Bragnan work again"
   },
   "notes": {
     "stays": "Bragnan is still here",
@@ -51,7 +56,11 @@
     "signedOut": "This computer was disconnected",
     "signedOutBody": "{host} closed the session of this computer. Connect it again to go on.",
     "saved": "File saved",
-    "notSaved": "The file could not be saved"
+    "notSaved": "The file could not be saved",
+    "works": "Bragnan is working on this computer",
+    "worksBody": "{host} asked for something you allow. “Stop everything” is in the menu by the clock.",
+    "workClosed": "Bragnan no longer works on this computer",
+    "workClosedBody": "It was disconnected from {host}. Turn it on again in the app if you want to."
   },
   "errors": {
     "address": "This is not an address. Type the one of your Bragnan, such as bragnan.example.org.",
@@ -64,6 +73,95 @@
     "other_kind": "This code is for another kind of device. In My Bragnan, Devices, choose “Computer”.",
     "browser": "Your browser could not be opened. Open this address yourself:",
     "signed_out": "This Bragnan closed the session of this computer. Connect it again.",
-    "unknown": "Something went wrong. Try again."
+    "unknown": "Something went wrong. Try again.",
+    "administrator": "Bragnan never works on a computer as an administrator. Start the app as yourself.",
+    "busy": "Another program of this computer already works for this Bragnan.",
+    "rights": "What you allowed cannot be read. Nothing is allowed until you choose again.",
+    "not_allowed": "This cannot be allowed: the whole computer, a folder of keys or passwords, Bragnan itself, or something that is not a program.",
+    "left_there": "Turned off here. Your Bragnan could not be told: disconnect this computer in My Bragnan, My computers."
+  },
+  "work": {
+    "open": "This computer",
+    "title": "What Bragnan may do on this computer",
+    "back": "Back",
+    "intro": "Your assistant at {host} can open files and start programs here, only those you choose below. Nobody can change this choice from your Bragnan.",
+    "careful": "Whoever takes control of that Bragnan could do here what you allow without being asked. Allow only what you need.",
+    "on": "Let it work on this computer",
+    "off": "Turn off",
+    "stop": "Stop everything",
+    "start": "Let it work again",
+    "state": {
+      "connecting": "On. Connecting to your Bragnan…",
+      "ready": "On. Your assistant can ask for what you allow below.",
+      "paused": "Stopped by you. Everything is refused until you let it work again."
+    },
+    "folders": "Folders",
+    "foldersHelp": "It opens what is in these folders, and nothing else. The folders of keys and passwords always stay closed.",
+    "noFolder": "No folder yet.",
+    "addFolder": "Add a folder…",
+    "programs": "Programs",
+    "programsHelp": "It starts these programs as you do, and reads what they answer.",
+    "noProgram": "No program yet.",
+    "addProgram": "Add a program…",
+    "may": "What it may do",
+    "read": "Read only",
+    "write": "Read and change",
+    "who": "Who asks you",
+    "asks": {
+      "here": "Ask on this computer",
+      "app": "Ask in Bragnan",
+      "never": "Not each time"
+    },
+    "neverHelp": "With “Not each time”, a change is still asked in Bragnan once the request has read something from outside, such as a web page or an email.",
+    "remove": "Remove",
+    "doubt": "This program runs whatever it is given: with it, your assistant can do all that you can do on this computer.",
+    "sure": "Allow it anyway",
+    "journal": "What was done here",
+    "journalHelp": "Kept on this computer. Your Bragnan can neither read nor change it.",
+    "changed": "Careful: this journal was changed by something else than Bragnan.",
+    "nothing": "Nothing yet.",
+    "did": {
+      "list": "List a folder",
+      "find": "Find files",
+      "read": "Read a file",
+      "write": "Write a file",
+      "replace": "Replace a file",
+      "make_folder": "Make a folder",
+      "move": "Move or rename",
+      "delete": "Put in the bin",
+      "run": "Start a program",
+      "rights": "Say what is allowed",
+      "stop": "You stopped everything",
+      "start": "You let Bragnan work again",
+      "other": "An order"
+    },
+    "outcomes": {
+      "done": "done",
+      "begins": "started",
+      "failed": "did not work",
+      "refused": "refused",
+      "stopped": "stopped"
+    }
+  },
+  "ask": {
+    "title": "{host} asks to do something on this computer",
+    "list": "See what is in this folder",
+    "find": "Find files in this folder",
+    "read": "Read this file",
+    "write": "Write this file",
+    "replace": "Replace this file",
+    "make_folder": "Make this folder",
+    "move": "Move or rename",
+    "delete": "Put in the bin",
+    "run": "Start this program",
+    "words": "Words in the name",
+    "args": "With",
+    "startsIn": "In the folder",
+    "text": "What will be written",
+    "size": "Size of what will be written, in bytes: {size}",
+    "outside": "This request has read something from outside, such as a web page or an email. Make sure that you asked for this yourself.",
+    "no": "Refuse",
+    "yes": "Allow",
+    "ends": "Without an answer, it is refused after {minutes} minutes."
   }
 }

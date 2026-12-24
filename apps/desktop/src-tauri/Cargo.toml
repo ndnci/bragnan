@@ -36,6 +36,8 @@ strip = "symbols"
 
 [dependencies]
 anyhow = "1"
+base64 = "0.22"
+bragnan-computer = { path = "../../../crates/computer", features = ["here"] }
 bragnan-paired = { path = "../../../crates/paired" }
 gethostname = "1.1"
 notify-rust = "4.19"
@@ -46,12 +48,13 @@ sys-locale = "0.3"
 tauri = { version = "2.13.1", features = ["tray-icon", "image-png"] }
 tauri-plugin-autostart = "2.7.0"
 tauri-plugin-deep-link = "2.6.3"
+tauri-plugin-dialog = "2.9.0"
 tauri-plugin-global-shortcut = "2.4.1"
 tauri-plugin-opener = "2.7.3"
 tauri-plugin-single-instance = { version = "2.5.5", features = ["deep-link"] }
 tauri-plugin-window-state = "2.5.1"
 time = { version = "0.3", features = ["formatting", "parsing"] }
-tokio = { version = "1", features = ["time"] }
+tokio = { version = "1", features = ["sync", "time"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 ashpd = { version = "0.14.3", default-features = false, features = ["tokio", "global_shortcuts"] }

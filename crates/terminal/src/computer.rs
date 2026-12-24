@@ -353,7 +353,7 @@ async fn serve(own: &Store, folder: &Path) -> Result<()> {
     }
     eprintln!("Bragnan reaches this computer. Ctrl+C ends it.");
     tokio::select! {
-        why = link::serve(own, computer.clone(), env!("CARGO_PKG_VERSION")) => Err(why),
+        why = link::serve(own, computer.clone(), env!("CARGO_PKG_VERSION")) => Err(why.into()),
         done = tokio::signal::ctrl_c() => {
             computer.let_go_current();
             // A moment for a program to be stopped.
