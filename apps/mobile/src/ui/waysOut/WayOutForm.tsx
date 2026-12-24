@@ -14,7 +14,7 @@ import { ApiError, unwrap, type Schemas } from "@bragnan/sdk";
 import { forget, pickFiles, textOf } from "@/attach";
 import { useApi } from "@/state";
 import { useFailure } from "../failure";
-import { Button, Card, Field, Label, Note, Row, Toggle } from "../kit";
+import { Button, Card, Field, Label, Note, Notice, Row, Toggle } from "../kit";
 import { Pick } from "../Pick";
 
 type WayOut = Schemas["WayOut"];
@@ -129,9 +129,9 @@ export function WayOutForm({
   return (
     <>
       {!tunnels && !way && (
-        <Note tone="warn">
+        <Notice>
           {t("tunnelsMissing")} {t("tunnelsAsk")}
-        </Note>
+        </Notice>
       )}
       {!way && (
         <Pick
@@ -157,7 +157,7 @@ export function WayOutForm({
                   {s.id === "own_proxy" ? t("services.own_proxy.about") : t(proxy ? "vpnLogin" : "vpnFile")}
                 </Note>
               )}
-              {!s.own && <Note tone="warn">{t("vpnWarning")}</Note>}
+              {!s.own && <Notice>{t("vpnWarning")}</Notice>}
               {s.guides.map((g) => (
                 <Button
                   key={g.url}
@@ -264,7 +264,7 @@ export function WayOutForm({
           <Field label={t("label")} value={label} onChangeText={setLabel} placeholder={nameOf(s)} />
           {wrong("label") ?? <Note>{t("labelHint")}</Note>}
           <Note>{t("note")}</Note>
-          {save.error && fields.length === 0 && <Note tone="danger">{failure(save.error)}</Note>}
+          {save.error && fields.length === 0 && <Notice tone="danger">{failure(save.error)}</Notice>}
           <Button label={t("saveCheck")} busy={save.isPending} onPress={() => save.mutate()} />
         </>
       )}

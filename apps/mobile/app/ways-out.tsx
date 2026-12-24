@@ -7,7 +7,7 @@ import { useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
-import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
+import { Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { CheckResult, useSeen, useWhy } from "@/ui/waysOut/CheckResult";
 import { WayOutForm } from "@/ui/waysOut/WayOutForm";
@@ -89,7 +89,7 @@ export default function WaysOut() {
       {all.isLoading && <SkeletonRows />}
       {all.error && (
         <>
-          <Note tone="danger">{failure(all.error)}</Note>
+          <Notice tone="danger">{failure(all.error)}</Notice>
           <Button kind="plain" label={tc("retry")} onPress={() => void all.refetch()} />
         </>
       )}
@@ -99,7 +99,7 @@ export default function WaysOut() {
           <Note>{t("startHint")}</Note>
         </Card>
       )}
-      {said && <Note tone="danger">{said}</Note>}
+      {said && <Notice tone="danger">{said}</Notice>}
       {mine.map((w) => (
         <Card key={w.id}>
           <Shown way={w} />
@@ -162,9 +162,13 @@ function Shown({ way: w }: { way: WayOut }) {
   return (
     <>
       <Label>{w.label}</Label>
-      <Note tone={!w.enabled || w.status === "unchecked" ? undefined : works ? "ok" : "warn"}>
-        {!w.enabled ? t("status.off") : works ? seen(w) : why(w.status)}
-      </Note>
+      {!w.enabled || works || w.status === "unchecked" ? (
+        <Note tone={w.enabled && works ? "ok" : undefined}>
+          {!w.enabled ? t("status.off") : works ? seen(w) : why(w.status)}
+        </Note>
+      ) : (
+        <Notice>{why(w.status)}</Notice>
+      )}
       <Note>
         {[
           ...w.uses.map((u) => t(`use.${u}`)),

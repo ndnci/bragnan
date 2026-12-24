@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { useFailure } from "../failure";
-import { Button, Label, Note } from "../kit";
+import { Button, Label, Note, Notice } from "../kit";
 import { Pick } from "../Pick";
 import { Waiting } from "../Skeleton";
 
@@ -89,7 +89,9 @@ export function CheckResult({
   const toChoose = way?.kind === "tailscale" && way.status.startsWith("device");
   return (
     <>
-      <Label>{way ? (works ? seen(way, true) : why(way.status)) : failure(error)}</Label>
+      <Notice tone={works ? "ok" : "warn"}>
+        {way ? (works ? seen(way, true) : why(way.status)) : failure(error)}
+      </Notice>
       {works && <Note>{t("never")}</Note>}
       {way && toChoose && <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />}
       {works ? (
@@ -132,7 +134,7 @@ function Devices({ way, devices, onChosen }: { way: WayOut; devices: Device[]; o
           note: [d.system, d.online ? null : t("deviceOff")].filter(Boolean).join(" · "),
         }))}
       />
-      {use.error && <Note tone="danger">{failure(use.error)}</Note>}
+      {use.error && <Notice tone="danger">{failure(use.error)}</Notice>}
       {device && <Button label={t("deviceUse")} busy={use.isPending} onPress={() => use.mutate(device)} />}
     </>
   );

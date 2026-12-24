@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Loader, Switch, Tooltip } from "@mantine/core";
+import { Alert, Button, Loader, Switch, Tooltip } from "@mantine/core";
 import {
   IconArrowBack,
   IconCircleCheck,
@@ -110,12 +110,14 @@ function Ways({ instance }: { instance: boolean }) {
         {isLoading ? (
           <ListSkeleton rows={2} />
         ) : error ? (
-          <div className="flex items-center gap-3 text-sm">
-            {errorMessage(error, tc)}
-            <Button size="xs" variant="default" onClick={() => refetch()}>
-              {tc("common.retry")}
-            </Button>
-          </div>
+          <Alert color="red" variant="light">
+            <div className="flex flex-wrap items-center gap-3">
+              {errorMessage(error, tc)}
+              <Button size="xs" variant="default" onClick={() => refetch()}>
+                {tc("common.retry")}
+              </Button>
+            </div>
+          </Alert>
         ) : mine.length === 0 ? (
           <Start tunnels={!!data?.tunnels} onPick={(service) => setOpen({ at: "form", service })} />
         ) : (
@@ -230,16 +232,23 @@ export function TunnelsMissing() {
   const openSettings = useUi((s) => s.openSettings);
   const admin = opens(role, "server");
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface-2 px-3 py-2">
-      <p className="m-0 min-w-0 flex-1 basis-[220px] text-xs">
-        {t("tunnelsMissing")} {!admin && t("tunnelsAsk")}
-      </p>
-      {admin && (
-        <Button size="compact-sm" variant="default" onClick={() => openSettings("server")}>
-          {t("tunnelsInstall")}
-        </Button>
-      )}
-    </div>
+    <Alert
+      color="yellow"
+      variant="light"
+      role="note"
+      icon={<IconAlertTriangle size={18} aria-hidden="true" />}
+    >
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="min-w-0 flex-1 basis-[220px]">
+          {t("tunnelsMissing")} {!admin && t("tunnelsAsk")}
+        </span>
+        {admin && (
+          <Button size="compact-sm" variant="default" onClick={() => openSettings("server")}>
+            {t("tunnelsInstall")}
+          </Button>
+        )}
+      </div>
+    </Alert>
   );
 }
 
@@ -301,24 +310,24 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
   const state = stateOf(w);
   const wrong = state === "failed" || state === "same_address" || state === "device";
   return (
-    <li className="flex flex-col gap-2 rounded-xl border border-line bg-surface px-3 py-3">
-      <div className="flex flex-wrap items-center gap-3">
+    <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
+      {/* Its state is at the top, at the end of the line, above the buttons: next to a long name it would go under it. */}
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2">
         <WayMark service={w.service} size={22} />
-        <div className="min-w-0 flex-1 basis-[150px]">
-          <div className="flex flex-wrap items-center gap-2">
-            <b className="text-[13px] font-medium [overflow-wrap:anywhere]">{w.label}</b>
-            <InfoBadge
-              info={why(w.status)}
-              size="sm"
-              variant="dot"
-              color={COLORS[state]}
-              data-testid="way-out-status"
-            >
-              {t(`status.${state}`)}
-            </InfoBadge>
-          </div>
+        <b className="text-[13px] font-medium [overflow-wrap:anywhere]">{w.label}</b>
+        <InfoBadge
+          info={why(w.status)}
+          size="sm"
+          variant="dot"
+          color={COLORS[state]}
+          className="justify-self-end"
+          data-testid="way-out-status"
+        >
+          {t(`status.${state}`)}
+        </InfoBadge>
+        <div className="col-span-2 col-start-2 sm:col-span-1">
           {w.status === "ok" && w.seen_address && (
-            <small className="block text-[11px] text-muted">
+            <small className="block text-[11px] text-muted [overflow-wrap:anywhere]">
               {seen(w)}
               {w.checked_at && ` · ${t("checkedAt", { date: ago(w.checked_at) })}`}
             </small>
@@ -330,8 +339,7 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
           </small>
         </div>
         {onEdit && (
-          // On a phone, the switch stays beside the name and the buttons have a line of their own.
-          <>
+          <div className="col-span-3 flex flex-wrap items-center gap-2 sm:col-span-1 sm:justify-end">
             <Switch
               color="accent"
               aria-label={t("enabled", { name: w.label })}
@@ -344,52 +352,55 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
                 )
               }
             />
-            <div className="flex basis-full flex-wrap items-center gap-2 sm:basis-auto">
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconPencil size={14} aria-hidden="true" />}
+              aria-label={t("editOf", { name: w.label })}
+              onClick={onEdit}
+            >
+              {t("edit")}
+            </Button>
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconRefresh size={14} aria-hidden="true" />}
+              aria-label={t("checkOf", { name: w.label })}
+              onClick={onCheck}
+            >
+              {t("check")}
+            </Button>
+            <Tooltip label={t("remove", { name: w.label })}>
               <Button
                 size="compact-sm"
-                variant="default"
-                leftSection={<IconPencil size={14} aria-hidden="true" />}
-                aria-label={t("editOf", { name: w.label })}
-                onClick={onEdit}
+                variant="subtle"
+                color="red"
+                aria-label={t("remove", { name: w.label })}
+                loading={remove.isPending}
+                onClick={async () => {
+                  const asked = {
+                    message: t("removeConfirm", { name: w.label }),
+                    confirmLabel: t("remove", { name: w.label }),
+                  };
+                  if (await confirmAction(asked)) remove.mutate(w.id, { onError: notify.error });
+                }}
               >
-                {t("edit")}
+                <IconTrash size={14} aria-hidden="true" />
               </Button>
-              <Button
-                size="compact-sm"
-                variant="default"
-                leftSection={<IconRefresh size={14} aria-hidden="true" />}
-                aria-label={t("checkOf", { name: w.label })}
-                onClick={onCheck}
-              >
-                {t("check")}
-              </Button>
-              <Tooltip label={t("remove", { name: w.label })}>
-                <Button
-                  size="compact-sm"
-                  variant="subtle"
-                  color="red"
-                  aria-label={t("remove", { name: w.label })}
-                  loading={remove.isPending}
-                  onClick={async () => {
-                    const asked = {
-                      message: t("removeConfirm", { name: w.label }),
-                      confirmLabel: t("remove", { name: w.label }),
-                    };
-                    if (await confirmAction(asked)) remove.mutate(w.id, { onError: notify.error });
-                  }}
-                >
-                  <IconTrash size={14} aria-hidden="true" />
-                </Button>
-              </Tooltip>
-            </div>
-          </>
+            </Tooltip>
+          </div>
         )}
       </div>
       {wrong && w.enabled && (
-        <p className="m-0 flex items-start gap-1.5 text-xs">
-          <IconAlertTriangle size={14} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-          <span>{why(w.status)}</span>
-        </p>
+        <Alert
+          color={COLORS[state]}
+          variant="light"
+          role="note"
+          p="xs"
+          icon={<IconAlertTriangle size={16} aria-hidden="true" />}
+        >
+          {why(w.status)}
+        </Alert>
       )}
     </li>
   );
@@ -431,19 +442,25 @@ function CheckResult({
   const toChoose = way?.kind === "tailscale" && way.status.startsWith("device");
   return (
     <div className="flex flex-col gap-4">
-      <div role="status" className="flex items-start gap-3">
-        {works ? (
-          <IconCircleCheck size={24} className="shrink-0 text-accent" aria-hidden="true" />
-        ) : (
-          <IconAlertTriangle size={24} className="shrink-0 text-warn" aria-hidden="true" />
-        )}
-        <div className="min-w-0">
-          <p className="m-0 text-sm font-medium [overflow-wrap:anywhere]">
+      <Alert
+        role="status"
+        variant="light"
+        color={works ? "teal" : way ? COLORS[stateOf(way)] : "red"}
+        icon={
+          works ? (
+            <IconCircleCheck size={18} aria-hidden="true" />
+          ) : (
+            <IconAlertTriangle size={18} aria-hidden="true" />
+          )
+        }
+        title={
+          <span className="[overflow-wrap:anywhere]">
             {way ? (works ? seen(way, true) : why(way.status)) : errorMessage(error, tc)}
-          </p>
-          {works && <p className="m-0 mt-1 text-xs text-muted">{t("never")}</p>}
-        </div>
-      </div>
+          </span>
+        }
+      >
+        {works && t("never")}
+      </Alert>
       {way && toChoose && <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />}
       <div className="flex flex-wrap justify-end gap-2">
         {works ? (
