@@ -502,7 +502,7 @@ mod tests {
             json!({ "label": "USD", "value": 1.1, "trend": [1.0, 1.1] })
         );
         // A number where a text is wanted, a text too long, a date with its hour.
-        let long = "x".repeat(900);
+        let long = "x".repeat(1900);
         let answer = json!({ "id": 7, "about": long, "on": "2027-05-12T10:00:00Z" });
         let data = fill(
             "facts",
