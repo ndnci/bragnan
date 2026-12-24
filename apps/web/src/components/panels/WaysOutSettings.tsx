@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Loader, Switch, Tooltip } from "@mantine/core";
+import { Button, Loader, Switch, Tooltip } from "@mantine/core";
 import {
   IconArrowBack,
   IconCircleCheck,
@@ -35,7 +35,7 @@ import { nameOf } from "@/lib/reference";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { needsTunnel, serviceOf, waysOutServices, type WayOutService } from "@bragnan/client/waysOut";
-import { GuideLink, InfoBadge } from "../Explain";
+import { GuideLink, InfoBadge, WordBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { WayOutForm } from "./WayOutForm";
 
@@ -62,8 +62,8 @@ export function CostBadge({ cost, plain }: { cost: WayOutService["cost"]; plain?
   const t = useTranslations("waysOut");
   if (!cost) return null;
   const look = { size: "sm", variant: "light", color: { free: "teal", limits: "blue", paid: "gray" }[cost] };
-  // In a list, an option holds one stop only and its badge explains nothing more.
-  if (plain) return <Badge {...look}>{t(cost)}</Badge>;
+  // An option of a list is one stop for the keyboard: what the word means is on the card, once chosen.
+  if (plain) return <WordBadge {...look}>{t(cost)}</WordBadge>;
   return (
     <InfoBadge info={t(`${cost}Info`)} {...look}>
       {t(cost)}
@@ -491,9 +491,9 @@ function Devices({ way, devices, onChosen }: { way: WayOut; devices: WayOutDevic
           label: d.name,
           hint: [d.system, d.address].filter(Boolean).join(" · "),
           badge: d.online ? undefined : (
-            <Badge size="sm" variant="light" color="gray">
+            <WordBadge size="sm" variant="light" color="gray">
               {t("deviceOff")}
-            </Badge>
+            </WordBadge>
           ),
         }))}
       />

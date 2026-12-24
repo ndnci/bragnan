@@ -1532,6 +1532,7 @@
       "wireguard_file": "Dette er ikke en WireGuard-fil.",
       "wireguard_route": "Denne filen slipper ikke all trafikk gjennom: «AllowedIPs» må være 0.0.0.0/0.",
       "wireguard_endpoint": "Denne filen sier ikke hvor den skal koble til (dens «Endpoint»).",
+      "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
       "again": "Skriv det på nytt: Bragnan sender det ikke til en annen adresse uten deg.",
       "no_room": "Denne serveren har ikke plass til dette arkivet. Frigjør litt plass, og prøv igjen."
     },

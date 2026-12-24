@@ -10152,7 +10152,7 @@
           "one": "自宅でつけたままにするデバイスに Tailscale をインストールし、サインインします。",
           "two": "そのデバイスのアプリで「Exit node」を開き、「Run as exit node」を選択します。",
           "three": "Tailscaleのウェブサイトで「Machines」を開き、そのデバイスの設定でexit nodeとして許可します。",
-          "four": "同じサイトの「Settings」→「Keys」で auth key を作成し、ここに貼り付けます。"
+          "four": "同じサイトの「Settings」の「Keys」で auth key を作成し、ここに貼り付けます。"
         },
         "home_router": {
           "name": "自宅(ルーター)",

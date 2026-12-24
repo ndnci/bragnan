@@ -1532,6 +1532,7 @@
       "wireguard_file": "这不是一个 WireGuard 文件。",
       "wireguard_route": "此文件不允许所有流量通过：其“AllowedIPs”必须为 0.0.0.0/0。",
       "wireguard_endpoint": "此文件未说明连接位置（其“Endpoint”）。",
+      "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
       "again": "请重新输入：没有您的操作，Bragnan 不会把它发送到其他地址。",
       "no_room": "此服务器没有空间存放此存档。请释放一些空间，然后重试。"
     },

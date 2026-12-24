@@ -1532,6 +1532,7 @@
       "wireguard_file": "Este no es un archivo de WireGuard.",
       "wireguard_route": "Este archivo no deja pasar todo el tráfico: su «AllowedIPs» debe ser 0.0.0.0/0.",
       "wireguard_endpoint": "Este archivo no indica dónde conectarse (su «Endpoint»).",
+      "way_out": "La vía de salida elegida para las API no dejó pasar nada. Revísala, o desactívala, en Vías de salida.",
       "again": "Escríbelo de nuevo: Bragnan no lo envía a otra dirección sin ti.",
       "no_room": "Este servidor no tiene espacio para este archivo. Libera algo de espacio e inténtalo de nuevo."
     },

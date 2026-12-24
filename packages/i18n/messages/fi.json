@@ -1532,6 +1532,7 @@
       "wireguard_file": "Tämä ei ole WireGuard-tiedosto.",
       "wireguard_route": "Tämä tiedosto ei päästä kaikkea liikennettä läpi: sen “AllowedIPs”-kentän on oltava 0.0.0.0/0.",
       "wireguard_endpoint": "Tämä tiedosto ei kerro, mihin yhdistää (sen “Endpoint”-kenttä).",
+      "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
       "again": "Kirjoita se uudelleen: Bragnan ei lähetä sitä toiseen osoitteeseen ilman sinua.",
       "no_room": "Tällä palvelimella ei ole tilaa tälle arkistolle. Vapauta tilaa ja yritä uudelleen."
     },

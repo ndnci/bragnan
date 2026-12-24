@@ -1532,6 +1532,7 @@
       "wireguard_file": "Bu bir WireGuard dosyası değil.",
       "wireguard_route": "Bu dosya tüm trafiğin geçmesine izin vermiyor: “AllowedIPs” değeri 0.0.0.0/0 olmalıdır.",
       "wireguard_endpoint": "Bu dosya nereye bağlanacağını belirtmiyor (“Endpoint” alanı).",
+      "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
       "again": "Tekrar yazın: Bragnan onu siz olmadan başka bir adrese göndermez.",
       "no_room": "Bu sunucuda bu arşiv için yer yok. Biraz yer açın, ardından tekrar deneyin."
     },

@@ -1532,6 +1532,7 @@
       "wireguard_file": "これはWireGuardファイルではありません。",
       "wireguard_route": "このファイルはすべての通信を通しません。「AllowedIPs」は 0.0.0.0/0 である必要があります。",
       "wireguard_endpoint": "このファイルには接続先（「Endpoint」）が指定されていません。",
+      "way_out": "API 用に選んだ出口は何も通しませんでした。「ネットへの出口」で確認するか、オフにしてください。",
       "again": "もう一度入力してください。Bragnan があなたの操作なしに別のアドレスへ送ることはありません。",
       "no_room": "このサーバーにはこのアーカイブの空き容量がありません。空き容量を確保してから再試行してください。"
     },
@@ -10930,7 +10931,7 @@
         "one": "自宅でつけたままにするデバイスに Tailscale をインストールし、サインインします。",
         "two": "そのデバイスのアプリで「Exit node」を開き、「Run as exit node」を選択します。",
         "three": "Tailscaleのウェブサイトで「Machines」を開き、そのデバイスの設定でexit nodeとして許可します。",
-        "four": "同じサイトの「Settings」→「Keys」で auth key を作成し、ここに貼り付けます。"
+        "four": "同じサイトの「Settings」の「Keys」で auth key を作成し、ここに貼り付けます。"
       },
       "home_router": {
         "name": "自宅(ルーター)",

@@ -1532,6 +1532,7 @@
       "wireguard_file": "Dit is geen WireGuard-bestand.",
       "wireguard_route": "Dit bestand laat niet al het verkeer door: de “AllowedIPs” moet 0.0.0.0/0 zijn.",
       "wireguard_endpoint": "Dit bestand geeft niet aan waar verbinding moet worden gemaakt (het “Endpoint”).",
+      "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
       "again": "Typ het opnieuw: Bragnan stuurt het niet zonder jou naar een ander adres.",
       "no_room": "Deze server heeft geen ruimte meer voor dit archief. Maak wat ruimte vrij en probeer het opnieuw."
     },

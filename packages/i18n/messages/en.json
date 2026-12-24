@@ -1532,6 +1532,7 @@
       "wireguard_file": "This is not a WireGuard file.",
       "wireguard_route": "This file does not let all traffic through: its “AllowedIPs” must be 0.0.0.0/0.",
       "wireguard_endpoint": "This file does not say where to connect (its “Endpoint”).",
+      "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
       "again": "Type it again: Bragnan does not send it to another address without you.",
       "no_room": "This server has no room left for this archive. Free some space, then try again."
     },
