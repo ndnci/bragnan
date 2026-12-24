@@ -261,10 +261,8 @@ function Right({
     <li className="flex items-start gap-3 rounded-xl border border-line px-3 py-2">
       <Icon size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
       <span className="min-w-0">
-        <Path>{path}</Path>
-        <span className="block text-xs text-muted">
-          {what} · {ask}
-        </span>
+        {path ? <Path>{path}</Path> : <span className="block text-sm">{what}</span>}
+        <span className="block text-xs text-muted">{path ? `${what} · ${ask}` : ask}</span>
       </span>
     </li>
   );

@@ -440,7 +440,7 @@ mod tests {
 
     #[test]
     fn a_program_that_keeps_passwords_is_known_by_its_name() {
-        // cspell:ignore keepassxc belmoussaoui
+        // cspell:ignore keepassxc belmoussaoui Gestionnaire Contraseñas Parolalar
         for name in [
             "org.keepassxc.KeePassXC",
             "1Password",

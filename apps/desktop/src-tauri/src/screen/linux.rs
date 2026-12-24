@@ -214,6 +214,7 @@ impl Display {
             )
             .ok()
             .and_then(|c| c.reply().ok());
+        // cspell:ignore ungrab
         self.x.ungrab_keyboard(x11rb::CURRENT_TIME).ok();
         self.x.flush().ok();
         asked.is_some_and(|a| a.status != GrabStatus::SUCCESS)

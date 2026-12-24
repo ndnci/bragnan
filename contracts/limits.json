@@ -156,6 +156,7 @@
   },
   "computerLookMinutes": {
     "value": 15,
+    "per": 60,
     "file": "crates/computer/src/rights.rs",
     "find": "HOLDS: Duration = Duration::from_secs("
   },

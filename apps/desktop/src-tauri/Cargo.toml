@@ -69,5 +69,5 @@ image = { version = "0.25.10", default-features = false, features = ["jpeg", "pn
 
 [target.'cfg(windows)'.dependencies]
 sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
-uiautomation = { version = "0.26.0", default-features = false, features = ["pattern"] }
+uiautomation = { version = "0.26.0", default-features = false, features = ["input", "pattern"] }
 xcap = "0.11.0"

@@ -555,6 +555,7 @@ Sigstore
 siwc
 siwis
 skiptoken
+slock
 smtppro
 SMTPS
 SPDY

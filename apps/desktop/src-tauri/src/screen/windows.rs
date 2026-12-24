@@ -23,10 +23,11 @@ fn system(e: impl std::fmt::Display) -> Failed {
 struct Programs(System);
 
 impl Programs {
-    fn now() -> Self {
-        let mut all = System::new();
+    /// When they cannot be read, nothing says which windows keep passwords: nothing is shown then.
+    fn now() -> Result<Self, Failed> {
+        let mut all = System::new().map_err(system)?;
         all.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
-        Self(all)
+        Ok(Self(all))
     }
 
     fn file(&self, pid: u32) -> String {
@@ -129,7 +130,7 @@ fn locked(programs: &Programs, windows: &[Shown]) -> bool {
 }
 
 pub fn look() -> Result<Seen, Failed> {
-    let programs = Programs::now();
+    let programs = Programs::now()?;
     let (before, front) = windows(&programs)?;
     if locked(&programs, &before) {
         return Err(Failed::Locked);
@@ -147,7 +148,7 @@ pub fn look() -> Result<Seen, Failed> {
         width: picture.width(),
         height: picture.height(),
     };
-    let programs = Programs::now();
+    let programs = Programs::now()?;
     let (after, _) = windows(&programs)?;
     also.extend(after);
     also.extend(everything(&programs).map_err(system)?);
@@ -156,7 +157,7 @@ pub fn look() -> Result<Seen, Failed> {
         _ => Default::default(),
     };
     // Locked meanwhile: what was read may be behind the lock.
-    if locked(&Programs::now(), &also) {
+    if locked(&Programs::now()?, &also) {
         return Err(Failed::Locked);
     }
     Ok(Seen {
@@ -177,7 +178,7 @@ struct Walk {
 }
 
 impl Walk {
-    fn into(&mut self, element: &UIElement, deep: usize) {
+    fn walk(&mut self, element: &UIElement, deep: usize) {
         if self.things.len() >= THINGS || self.began.elapsed() > LONG || deep > DEEP {
             self.more = true;
             return;
@@ -188,7 +189,7 @@ impl Walk {
         self.things.extend(thing(element));
         let mut child = self.walker.get_first_child(element).ok();
         while let Some(c) = child {
-            self.into(&c, deep + 1);
+            self.walk(&c, deep + 1);
             if self.more {
                 return;
             }
@@ -250,6 +251,6 @@ fn things(window: u32) -> uiautomation::Result<(Vec<Thing>, bool)> {
         things: Vec::new(),
         more: false,
     };
-    walk.into(&root, 0);
+    walk.walk(&root, 0);
     Ok((walk.things, walk.more))
 }
