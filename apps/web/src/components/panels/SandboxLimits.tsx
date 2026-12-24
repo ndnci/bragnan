@@ -169,7 +169,6 @@ function Form({
           <Button
             size="xs"
             variant="default"
-            disabled={saving}
             onClick={() => setDraft((d) => Object.fromEntries(Object.keys(d).map((k) => [k, ""])))}
           >
             {t("allAuto")}

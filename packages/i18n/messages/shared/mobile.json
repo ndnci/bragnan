@@ -226,6 +226,7 @@
         "instance": {
           "strain": "The server suffers",
           "sandbox_off": "The code sandbox is off",
+          "sandbox_limits": "Limits of the code sandbox",
           "update": "Update of Bragnan",
           "slow_request": "Slow request",
           "feature_request": "Feature asked for",
@@ -846,6 +847,7 @@
         "instance": {
           "strain": "Le serveur souffre",
           "sandbox_off": "Le bac à sable de code est désactivé",
+          "sandbox_limits": "Limites du bac à sable de code",
           "update": "Mise à jour de Bragnan",
           "slow_request": "Requête lente",
           "feature_request": "Fonctionnalité demandée",
@@ -1466,6 +1468,7 @@
         "instance": {
           "strain": "El servidor sufre",
           "sandbox_off": "El sandbox de código está apagado",
+          "sandbox_limits": "Límites del sandbox de código",
           "update": "Actualización de Bragnan",
           "slow_request": "Solicitud lenta",
           "feature_request": "Función solicitada",
@@ -2086,6 +2089,7 @@
         "instance": {
           "strain": "Il server è sotto stress",
           "sandbox_off": "Il sandbox del codice è disattivato",
+          "sandbox_limits": "Limiti della sandbox del codice",
           "update": "Aggiornamento di Bragnan",
           "slow_request": "Richiesta lenta",
           "feature_request": "Funzionalità richiesta",
@@ -2706,6 +2710,7 @@
         "instance": {
           "strain": "Der Server leidet",
           "sandbox_off": "Die Code-Sandbox ist ausgeschaltet",
+          "sandbox_limits": "Grenzen der Code-Sandbox",
           "update": "Update von Bragnan",
           "slow_request": "Langsame Anfrage",
           "feature_request": "Gewünschte Funktion",
@@ -3326,6 +3331,7 @@
         "instance": {
           "strain": "De server heeft het zwaar",
           "sandbox_off": "De code sandbox is uitgeschakeld",
+          "sandbox_limits": "Limieten van de code-sandbox",
           "update": "Update van Bragnan",
           "slow_request": "Langzame aanvraag",
           "feature_request": "Gevraagde functie",
@@ -3946,6 +3952,7 @@
         "instance": {
           "strain": "O servidor está sobrecarregado",
           "sandbox_off": "A sandbox de código está desligada",
+          "sandbox_limits": "Limites da sandbox de código",
           "update": "Atualização do Bragnan",
           "slow_request": "Solicitação lenta",
           "feature_request": "Funcionalidade solicitada",
@@ -4566,6 +4573,7 @@
         "instance": {
           "strain": "Servern lider",
           "sandbox_off": "Kodsandlådan är avstängd",
+          "sandbox_limits": "Gränser för kodsandlådan",
           "update": "Uppdatering av Bragnan",
           "slow_request": "Långsam begäran",
           "feature_request": "Funktion efterfrågad",
@@ -5186,6 +5194,7 @@
         "instance": {
           "strain": "Serveren har det svært",
           "sandbox_off": "Kodesandboksen er slukket",
+          "sandbox_limits": "Grænser for kodesandkassen",
           "update": "Opdatering af Bragnan",
           "slow_request": "Langsom forespørgsel",
           "feature_request": "Funktion forespurgt",
@@ -5806,6 +5815,7 @@
         "instance": {
           "strain": "Serveren lider",
           "sandbox_off": "Kodesandkassen er av",
+          "sandbox_limits": "Grenser for kodesandkassen",
           "update": "Oppdatering av Bragnan",
           "slow_request": "Treg forespørsel",
           "feature_request": "Funksjon etterspurt",
@@ -6426,6 +6436,7 @@
         "instance": {
           "strain": "Palvelin on kuormittunut",
           "sandbox_off": "Koodihiekkalaatikko on pois päältä",
+          "sandbox_limits": "Koodihiekkalaatikon rajat",
           "update": "Bragnanin päivitys",
           "slow_request": "Hidas pyyntö",
           "feature_request": "Ominaisuutta pyydetty",
@@ -7046,6 +7057,7 @@
         "instance": {
           "strain": "服务器负载过高",
           "sandbox_off": "代码沙箱已关闭",
+          "sandbox_limits": "代码沙箱的限制",
           "update": "Bragnan 的更新",
           "slow_request": "慢请求",
           "feature_request": "功能请求",
@@ -7666,6 +7678,7 @@
         "instance": {
           "strain": "サーバーに負荷がかかっています",
           "sandbox_off": "コードサンドボックスがオフです",
+          "sandbox_limits": "コードサンドボックスの制限",
           "update": "Bragnanの更新",
           "slow_request": "低速リクエスト",
           "feature_request": "リクエストされた機能",
@@ -8286,6 +8299,7 @@
         "instance": {
           "strain": "서버에 부하가 있습니다",
           "sandbox_off": "코드 샌드박스가 꺼져 있습니다",
+          "sandbox_limits": "코드 샌드박스 제한",
           "update": "Bragnan 업데이트",
           "slow_request": "느린 요청",
           "feature_request": "요청된 기능",
@@ -8906,6 +8920,7 @@
         "instance": {
           "strain": "الخادم يعاني",
           "sandbox_off": "صندوق الحماية للكود معطل",
+          "sandbox_limits": "حدود صندوق الرمل للكود",
           "update": "تحديث Bragnan",
           "slow_request": "طلب بطيء",
           "feature_request": "ميزة مطلوبة",
@@ -9526,6 +9541,7 @@
         "instance": {
           "strain": "सर्वर पर दबाव है",
           "sandbox_off": "कोड सैंडबॉक्स बंद है",
+          "sandbox_limits": "कोड सैंडबॉक्स की सीमाएं",
           "update": "Bragnan का अपडेट",
           "slow_request": "धीमा अनुरोध",
           "feature_request": "सुविधा का अनुरोध किया गया",
@@ -10146,6 +10162,7 @@
         "instance": {
           "strain": "Server əziyyət çəkir",
           "sandbox_off": "Kod sandbox-ı söndürülüb",
+          "sandbox_limits": "Kod qum qutusunun limitləri",
           "update": "Bragnan yeniləməsi",
           "slow_request": "Yavaş sorğu",
           "feature_request": "İstənilən xüsusiyyət",
@@ -10766,6 +10783,7 @@
         "instance": {
           "strain": "Սերվերը ծանրաբեռնված է",
           "sandbox_off": "Կոդի sandbox-ն անջատված է",
+          "sandbox_limits": "Կոդի ավազարկղի սահմանները",
           "update": "Bragnan-ի թարմացում",
           "slow_request": "Դանդաղ հարցում",
           "feature_request": "Պահանջված հատկություն",
@@ -11386,6 +11404,7 @@
         "instance": {
           "strain": "სერვერი იტანჯება",
           "sandbox_off": "კოდის სანდბოქსი გამორთულია",
+          "sandbox_limits": "კოდის სანდბოქსის ლიმიტები",
           "update": "Bragnan-ის განახლება",
           "slow_request": "ნელი მოთხოვნა",
           "feature_request": "მოთხოვნილი ფუნქცია",
@@ -12006,6 +12025,7 @@
         "instance": {
           "strain": "Sunucu zorlanıyor",
           "sandbox_off": "Kod korumalı alanı kapalı",
+          "sandbox_limits": "Kod kum havuzunun sınırları",
           "update": "Bragnan Güncellemesi",
           "slow_request": "Yavaş istek",
           "feature_request": "Özellik talebi",
@@ -12626,6 +12646,7 @@
         "instance": {
           "strain": "Сервер перегружен",
           "sandbox_off": "Песочница кода отключена",
+          "sandbox_limits": "Лимиты песочницы кода",
           "update": "Обновление Bragnan",
           "slow_request": "Медленный запрос",
           "feature_request": "Запрос функции",
@@ -13246,6 +13267,7 @@
         "instance": {
           "strain": "Сервер страждає",
           "sandbox_off": "Пісочниця коду вимкнена",
+          "sandbox_limits": "Обмеження пісочниці коду",
           "update": "Оновлення Bragnan",
           "slow_request": "Повільний запит",
           "feature_request": "Запит функції",
