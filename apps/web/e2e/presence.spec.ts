@@ -5682,6 +5682,7 @@ test("settings: sections, theme and language", async () => {
     "Security",
     "Devices",
     "People",
+    "Support",
     "Assistant",
     "Models",
     "Voice",
