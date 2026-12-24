@@ -32,6 +32,7 @@ import {
   type RunView,
 } from "@bragnan/client";
 import { withReferences } from "@bragnan/client/draft";
+import type { NextModel } from "@bragnan/client/modelChoice";
 import { stagesOf } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
 import { spokenCode } from "@bragnan/client/views";
@@ -55,6 +56,7 @@ import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
 import { Proposal } from "@/ui/Proposal";
 
+import { PicturesNote, RunFailed } from "@/ui/ModelTrouble";
 import { SitesRefused } from "@/ui/SitesRefused";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
@@ -106,6 +108,13 @@ function tellUniverse(event: string, data: string) {
 
 /** Only these words, whatever was being written. */
 const asking = (text: string): Message => ({ ...emptyMessage, text });
+
+/** The files of a request asked again: they are not sent a second time. */
+interface Kept {
+  ids: readonly string[];
+  names: readonly string[];
+}
+const NOTHING_KEPT: Kept = { ids: [], names: [] };
 
 /** Requests of a topic shown when its card is opened; the others are in the web app. */
 const SHOWN = 10;
@@ -338,8 +347,9 @@ export default function Chat() {
   };
 
   /** Sends what is written with all that goes with it, or an answer picked in a card (`apart`).
-   *  `introduction`: the first conversation, where the assistant gets to know the person. */
-  const send = async (m: Message, apart = false, introduction = false) => {
+   *  `introduction`: the first conversation, where the assistant gets to know the person. `kept`: files the
+   *  instance has already. */
+  const send = async (m: Message, apart = false, introduction = false, kept: Kept = NOTHING_KEPT) => {
     const text = m.text.trim();
     const { items } = m.draft;
     if (!session || sending) return;
@@ -348,11 +358,11 @@ export default function Chat() {
     // The room it took is for the sphere, its hologram and the answer.
     Keyboard.dismiss();
     if (busy) return text ? steer(text) : undefined;
-    if (!text && items.length === 0) return;
+    if (!text && items.length === 0 && kept.ids.length === 0) return;
     setSending(true);
     signalUniverse({ type: "sent" });
     try {
-      const attachments = await uploadAll(session, m.draft, setUploading);
+      const attachments = [...kept.ids, ...(await uploadAll(session, m.draft, setUploading))];
       const created = await unwrap(
         api.POST("/api/v1/runs", {
           body: {
@@ -372,7 +382,8 @@ export default function Chat() {
       setConversation(created.run.conversation_id);
       if (!apart) setMessage(emptyMessage);
       forget(items.map((i) => i.file));
-      const turn = { runId: created.run.id, text, files: items.map((i) => i.label), view: emptyRun };
+      const files = [...kept.names, ...items.map((i) => i.label)];
+      const turn = { runId: created.run.id, text, files, view: emptyRun };
       setTurns((ts) => [...ts, turn].slice(-30));
       followRun(created.run.id);
       question.current.held = true;
@@ -381,6 +392,17 @@ export default function Chat() {
       setError(said(e));
     } finally {
       setSending(false);
+    }
+  };
+
+  /** Asks the same again, with its files, to a model that can read them. */
+  const askAgain = async ({ runId, text, files = [] }: Turn, model: NextModel) => {
+    try {
+      const whole = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }));
+      const kept = { ids: whole.attachments ?? [], names: files };
+      await send({ ...asking(whole.question ?? text), model }, true, false, kept);
+    } catch (e) {
+      setError(said(e));
     }
   };
 
@@ -671,6 +693,15 @@ export default function Chat() {
                     ))}
 
                   <SitesRefused steps={turn.view.steps} />
+                  {turn.view.unseen && (
+                    <PicturesNote
+                      unseen={turn.view.unseen}
+                      busy={sending || busy}
+                      onAgain={
+                        isTerminal(turn.view.phase) ? (model) => void askAgain(turn, model) : undefined
+                      }
+                    />
+                  )}
                   {turn.view.phase === "paused" && turn.view.limit && (
                     <AtLimit runId={turn.runId} limit={turn.view.limit} />
                   )}
@@ -685,9 +716,7 @@ export default function Chat() {
                   {turn.view.filed && (
                     <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />
                   )}
-                  {turn.view.phase === "failed" && !turn.loading && (
-                    <Note tone="danger">{t("failed", { error: turn.view.error ?? "" })}</Note>
-                  )}
+                  {turn.view.phase === "failed" && !turn.loading && <RunFailed view={turn.view} />}
                   {turn.view.phase === "cancelled" && <Note>{t("cancelled")}</Note>}
                 </View>,
                 <View key={`${turn.runId}-end`} />,

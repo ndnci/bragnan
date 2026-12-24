@@ -23,6 +23,7 @@ interface Web {
   proposals: Texts;
   options: Texts;
   modelChoice: Texts;
+  modelTrouble: Texts;
   voice: Texts & { modes: Texts };
   presence: Texts & { state: Record<string, string>; speech: { approvals: string } };
   hologram: { label: string };
@@ -115,8 +116,9 @@ function shared() {
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
             models: only(
               web.modelChoice,
-              "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip",
+              "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip readsPictures textOnly",
             ),
+            modelTrouble: web.modelTrouble,
             voice: {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),

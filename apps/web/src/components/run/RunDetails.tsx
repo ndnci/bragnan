@@ -140,7 +140,9 @@ function Notices({ view }: { view: RunView }) {
   // Told when a light model answered or handed over to act, when the person chose the model, and
   // when the run moved to the performance models for code (ADR-0076).
   const routed =
-    routing && (routing.tier !== "main" || ["escalated", "chosen"].includes(routing.reason)) ? routing : null;
+    routing && (routing.tier !== "main" || ["escalated", "chosen", "pictures"].includes(routing.reason))
+      ? routing
+      : null;
   // The cost is with the model and the tokens above: here, what makes it less than exact.
   const cost = [view.costUnknown && t("costUnknown"), view.estimated && t("estimated")].filter(Boolean);
   if (!routed && view.fallbacks.length === 0 && view.budgets.length === 0 && cost.length === 0) return null;
@@ -191,7 +193,7 @@ function routingIcon({ reason, tier }: Routing): ReactNode {
       ? IconCpu
       : tier === "performance"
         ? PROFILE_ICONS.performance
-        : reason === "escalated"
+        : reason === "escalated" || reason === "pictures"
           ? IconArrowsExchange
           : IconFeather;
   return <Icon size={14} className="text-accent" />;
@@ -212,6 +214,8 @@ function routingText(
       return t("stuck", { model });
     case "escalated":
       return t("escalated", { model });
+    case "pictures":
+      return t("readsPictures", { model });
     default:
       return t("light", { model });
   }

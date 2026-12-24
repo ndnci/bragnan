@@ -9,6 +9,8 @@ export interface ChoosableModel {
   provider_kind: string;
   shared: boolean;
   model: string;
+  /** Whether it reads pictures; null when its provider does not say. */
+  sees?: boolean | null;
 }
 
 /** A model picked for the next message only, kept in the page until it is sent. */

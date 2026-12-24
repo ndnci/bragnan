@@ -1855,7 +1855,8 @@
       "researchOff": "Turn deep research off",
       "over": "This request is over.",
       "researchNotAllowed": "Your role does not include deep research."
-    }
+    },
+    "readsPictures": "Moved to {model}, which reads pictures"
   },
   "blocks": {
     "kinds": {
@@ -9337,6 +9338,36 @@
         "all": "Any model",
         "list": "{count, plural, one {# model} other {# models}}"
       }
+    },
+    "readsPictures": "Reads pictures.",
+    "textOnly": "Reads text only, no pictures."
+  },
+  "modelTrouble": {
+    "title": "The original error",
+    "original": "See the original error",
+    "hideOriginal": "Hide the original error",
+    "failed": {
+      "auth_failed": "The provider of this model refused its key. Check the key in the model settings, or choose another model.",
+      "rate_limited": "The provider of this model is receiving too many requests. Try again in a minute, or choose another model.",
+      "quota_exceeded": "There is no credit left at the provider of this model. Add some on its site, or choose another model.",
+      "bad_request": "The provider of this model refused the request. Try again, or choose another model.",
+      "model_not_found": "Its provider does not offer this model any more, or not with this key. Choose another model.",
+      "unavailable": "The provider of this model has a problem at the moment. Try again in a few minutes, or choose another model.",
+      "network_error": "The server could not reach the provider of this model. Try again in a moment, or choose another model.",
+      "destination_blocked": "This server is not allowed to connect to the address of this model. An administrator can allow it.",
+      "protocol_error": "The provider of this model sent an answer that could not be understood. Try again, or choose another model.",
+      "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
+      "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
+      "model_without_pictures": "This model does not read pictures. Choose one that does."
+    },
+    "pictures": {
+      "blind": "{model} does not read pictures",
+      "refused": "The pictures could not be read",
+      "about": "This answer was written without your pictures.",
+      "again": "You have a model that reads them: ask it the same thing.",
+      "choose": "Choose a model that reads pictures, then ask again.",
+      "settings": "Choose a model that reads pictures in your model settings, then ask again.",
+      "with": "Ask {model}"
     }
   },
   "tools": {

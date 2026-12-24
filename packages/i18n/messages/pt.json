@@ -1855,7 +1855,8 @@
       "researchOff": "Desativar pesquisa aprofundada",
       "over": "Este pedido terminou.",
       "researchNotAllowed": "O seu perfil não inclui pesquisa aprofundada."
-    }
+    },
+    "readsPictures": "Mudança para {model}, que lê imagens"
   },
   "blocks": {
     "kinds": {
@@ -9337,6 +9338,36 @@
         "all": "Qualquer modelo",
         "list": "{count, plural, one {# modelo} other {# modelos}}"
       }
+    },
+    "readsPictures": "Lê imagens.",
+    "textOnly": "Lê apenas texto, não imagens."
+  },
+  "modelTrouble": {
+    "title": "O erro original",
+    "original": "Ver o erro original",
+    "hideOriginal": "Ocultar o erro original",
+    "failed": {
+      "auth_failed": "O fornecedor deste modelo recusou a chave. Verifique-a nas definições do modelo ou escolha outro modelo.",
+      "rate_limited": "O fornecedor deste modelo está a receber demasiados pedidos. Tente novamente dentro de um minuto ou escolha outro modelo.",
+      "quota_exceeded": "Já não há crédito no fornecedor deste modelo. Adicione crédito no site dele ou escolha outro modelo.",
+      "bad_request": "O fornecedor deste modelo recusou o pedido. Tente novamente ou escolha outro modelo.",
+      "model_not_found": "O fornecedor já não oferece este modelo, ou não com esta chave. Escolha outro modelo.",
+      "unavailable": "O fornecedor deste modelo está com um problema neste momento. Tente novamente dentro de alguns minutos ou escolha outro modelo.",
+      "network_error": "O servidor não conseguiu contactar o fornecedor deste modelo. Tente novamente dentro de instantes ou escolha outro modelo.",
+      "destination_blocked": "Este servidor não tem permissão para se ligar ao endereço deste modelo. Um administrador pode permiti-lo.",
+      "protocol_error": "O fornecedor deste modelo enviou uma resposta que não foi possível compreender. Tente novamente ou escolha outro modelo.",
+      "capability_unsupported": "Este modelo não consegue fazer o que o pedido exige. Escolha outro modelo.",
+      "model_without_tools": "Este modelo não consegue usar ferramentas, e o pedido precisa delas. Escolha outro modelo.",
+      "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia."
+    },
+    "pictures": {
+      "blind": "{model} não lê imagens",
+      "refused": "Não foi possível ler as imagens",
+      "about": "Esta resposta foi escrita sem as suas imagens.",
+      "again": "Tem um modelo que as lê: faça-lhe a mesma pergunta.",
+      "choose": "Escolha um modelo que leia imagens e pergunte novamente.",
+      "settings": "Escolha um modelo que leia imagens nas definições do modelo e pergunte novamente.",
+      "with": "Perguntar a {model}"
     }
   },
   "tools": {
