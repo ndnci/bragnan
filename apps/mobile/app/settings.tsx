@@ -1,7 +1,6 @@
 /** Paired instances, notifications on this phone, voice, and the app's version. */
 import { useState } from "react";
-import { Alert, View } from "react-native";
-import { Alert, Linking, Text, View } from "react-native";
+import { Alert, Linking, View } from "react-native";
 import Constants from "expo-constants";
 import { Stack, useRouter } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";

@@ -823,3 +823,10 @@ unzstd
 statsig
 btrim
 BRGNFIL
+instancer
+hmtx
+gvar
+notdef
+Subsetter
+unicodes
+HVAR
