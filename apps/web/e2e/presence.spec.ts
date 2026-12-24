@@ -5638,7 +5638,9 @@ test("voice: a phrase chosen by saying it wakes Bragnan, on the device that list
     await expect(trial.getByText("without a miss")).toBeVisible({ timeout: 60_000 });
     await expect(trial.getByText("Now say anything else")).toBeVisible({ timeout: 60_000 });
     await device.screenshot({ path: "e2e/.results/wake-trial.png" });
-    await expect(trial.getByText("this device now listens for “Ok Bragnan”")).toBeVisible({ timeout: 60_000 });
+    await expect(trial.getByText("this device now listens for “Ok Bragnan”")).toBeVisible({
+      timeout: 60_000,
+    });
     await trial.getByRole("button", { name: "Close" }).last().click();
     const ear = device.locator("[data-wake]");
     await expect(ear).toHaveAttribute("data-wake", "watching", { timeout: 30_000 });
@@ -5647,7 +5649,9 @@ test("voice: a phrase chosen by saying it wakes Bragnan, on the device that list
     // The phone app has the same engine, in a page of its own that may load nothing else.
     const phone = await context.newPage();
     const news: string[] = [];
-    await phone.exposeFunction("told", (said: string) => news.push((JSON.parse(said) as { kind: string }).kind));
+    await phone.exposeFunction("told", (said: string) =>
+      news.push((JSON.parse(said) as { kind: string }).kind),
+    );
     await phone.addInitScript("window.ReactNativeWebView = { postMessage: (said) => window.told(said) }");
     const served = await phone.goto("/wake/phone.html");
     expect(served?.headers()["cache-control"]).toBe("no-cache");

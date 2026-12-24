@@ -847,3 +847,12 @@ Subsetter
 unicodes
 HVAR
 keccak
+zipformer
+libritts
+FLEURS
+NODERAWFS
+paraformer
+nemo
+hotwords
+Fsts
+Fars
