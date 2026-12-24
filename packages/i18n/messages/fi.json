@@ -321,7 +321,8 @@
       "chatApps": "Chat-sovellukset ja puhelimet",
       "retention": "Rajoitukset ja säilytys",
       "network": "Verkko ja luottamus",
-      "localModels": "Paikalliset mallit"
+      "localModels": "Paikalliset mallit",
+      "support": "Tuki"
     },
     "appearance": "Ulkoasu",
     "theme": "Teema",
@@ -4752,7 +4753,8 @@
       "unreachable": "Viime kerralla se ei saapunut: osoite ei vastannut. Yritettiin uudelleen seuraavana päivänä.",
       "refused": "Viime kerralla sitä ei hyväksytty. Yritettiin uudelleen seuraavana päivänä."
     },
-    "notHere": "Ei mahdollista täällä: tällä versiolla ei ole mihin lähettää, tai joku muu ylläpitää tätä instanssia puolestasi. Mitään ei lähetetä."
+    "notHere": "Ei mahdollista täällä: tällä versiolla ei ole mihin lähettää, tai joku muu ylläpitää tätä instanssia puolestasi. Mitään ei lähetetä.",
+    "proof": "Todiste on pieni laskutoimitus, jonka palvelimesi tekee kerran viikossa muutaman sekunnin ajan: se tekee luvun väärentämisestä kallista."
   },
   "apps": {
     "installed": {
@@ -10779,5 +10781,20 @@
       "place": "Avaa {place}",
       "details": "Katso kaikkea, mitä se teki"
     }
+  },
+  "support": {
+    "title": "Tuki",
+    "intro": "Bragnan on avointa lähdekoodia, ja sen tekijöiden kanssa voi jutella.",
+    "discord": {
+      "name": "Discord",
+      "about": "Kysy, saa apua asennukseen ja näytä, mitä olet tehnyt.",
+      "open": "Liity Discordiin"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "Ilmoita virheestä tai ehdota ideaa. Kerro, mitä versiota käytät ja mitä teit juuri sitä ennen.",
+      "open": "Avaa GitHub"
+    },
+    "careful": "Molemmat ovat julkisia: älä koskaan julkaise siellä salasanaa, avainta tai yksityistä keskustelua. Löysitkö tietoturvaongelman? <private>Ilmoita siitä yksityisesti</private>."
   }
 }

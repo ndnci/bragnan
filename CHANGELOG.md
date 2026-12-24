@@ -20,6 +20,11 @@ its Conventional Commits.
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
 
+### Support
+- **My Bragnan → Support**, and the settings of the phone app: the Discord to ask and talk, and GitHub to report a bug or propose an idea.
+- **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
+  proof of calculation, a few seconds once a week. **Administration → Updates** still shows everything that is sent.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.

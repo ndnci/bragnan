@@ -321,7 +321,8 @@
       "chatApps": "聊天应用和电话",
       "retention": "限制与保留",
       "network": "网络与信任",
-      "localModels": "本地模型"
+      "localModels": "本地模型",
+      "support": "支持"
     },
     "appearance": "外观",
     "theme": "主题",
@@ -4752,7 +4753,8 @@
       "unreachable": "上次发送未成功：地址无响应。次日重试。",
       "refused": "上次发送被拒绝。次日重试。"
     },
-    "notHere": "此处不可用：此构建无发送目标，或此实例由他人为您运行。不发送任何内容。"
+    "notHere": "此处不可用：此构建无发送目标，或此实例由他人为您运行。不发送任何内容。",
+    "proof": "证明是您的服务器每周做一次的小计算，只需几秒钟：这让虚报数量的代价变得很高。"
   },
   "apps": {
     "installed": {
@@ -10779,5 +10781,20 @@
       "place": "打开 {place}",
       "details": "查看它所做的所有事情"
     }
+  },
+  "support": {
+    "title": "支持",
+    "intro": "Bragnan 是开源软件，由您可以直接交流的人开发。",
+    "discord": {
+      "name": "Discord",
+      "about": "提出问题、获取安装帮助，并展示您的成果。",
+      "open": "加入 Discord"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "报告错误或提出想法。请说明您使用的版本，以及出错前做了什么。",
+      "open": "打开 GitHub"
+    },
+    "careful": "两者都是公开的：切勿在那里发布密码、密钥或私人对话。发现安全问题？<private>请私下报告</private>。"
   }
 }

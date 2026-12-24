@@ -1,0 +1,53 @@
+"use client";
+
+import { SUPPORT } from "@bragnan/client/support";
+import { Anchor, Button } from "@mantine/core";
+import { IconBrandDiscord, IconBrandGithub, IconExternalLink, type Icon } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { Card } from "./ui";
+
+const PLACES: { id: "discord" | "issues"; icon: Icon; color: string }[] = [
+  { id: "discord", icon: IconBrandDiscord, color: "#5865f2" },
+  { id: "issues", icon: IconBrandGithub, color: "var(--ink)" },
+];
+
+/** My Bragnan → Support: where to ask, and where to say that something is wrong. */
+export function SupportSettings() {
+  const t = useTranslations("support");
+  return (
+    <Card id="support-title" title={t("title")} intro={t("intro")}>
+      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
+        {PLACES.map(({ id, icon: Logo, color }) => (
+          <li key={id} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4">
+            <div className="flex items-center gap-2.5 text-sm font-semibold">
+              <Logo size={24} stroke={1.6} color={color} aria-hidden="true" />
+              {t(`${id}.name`)}
+            </div>
+            <p className="m-0 flex-1 text-xs text-muted">{t(`${id}.about`)}</p>
+            <Button
+              component="a"
+              href={SUPPORT[id]}
+              target="_blank"
+              rel="noreferrer"
+              size="xs"
+              variant={id === "discord" ? "filled" : "default"}
+              rightSection={<IconExternalLink size={14} aria-hidden="true" />}
+              className="self-start"
+            >
+              {t(`${id}.open`)}
+            </Button>
+          </li>
+        ))}
+      </ul>
+      <p className="m-0 text-xs text-muted">
+        {t.rich("careful", {
+          private: (words) => (
+            <Anchor href={SUPPORT.security} target="_blank" rel="noreferrer" size="xs">
+              {words}
+            </Anchor>
+          ),
+        })}
+      </p>
+    </Card>
+  );
+}

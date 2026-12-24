@@ -321,7 +321,8 @@
       "chatApps": "Chat-apps en telefoons",
       "retention": "Limieten en retentie",
       "network": "Netwerk en vertrouwen",
-      "localModels": "Lokale modellen"
+      "localModels": "Lokale modellen",
+      "support": "Ondersteuning"
     },
     "appearance": "Weergave",
     "theme": "Thema",
@@ -4752,7 +4753,8 @@
       "unreachable": "De laatste keer is het niet aangekomen: het adres reageerde niet. De volgende dag opnieuw geprobeerd.",
       "refused": "De laatste keer werd het niet geaccepteerd. De volgende dag opnieuw geprobeerd."
     },
-    "notHere": "Niet mogelijk hier: deze build heeft geen plek om het naartoe te sturen, of iemand anders beheert deze instantie voor jou. Er wordt niets verzonden."
+    "notHere": "Niet mogelijk hier: deze build heeft geen plek om het naartoe te sturen, of iemand anders beheert deze instantie voor jou. Er wordt niets verzonden.",
+    "proof": "Het bewijs is een kleine berekening die je server een keer per week uitvoert, een paar seconden lang: het maakt valse tellingen duur."
   },
   "apps": {
     "installed": {
@@ -10779,5 +10781,20 @@
       "place": "Open {place}",
       "details": "Zie alles wat het heeft gedaan"
     }
+  },
+  "support": {
+    "title": "Ondersteuning",
+    "intro": "Bragnan is opensourcesoftware, gemaakt door mensen met wie je kunt praten.",
+    "discord": {
+      "name": "Discord",
+      "about": "Stel een vraag, krijg hulp bij je installatie en laat zien wat je hebt gemaakt.",
+      "open": "Naar de Discord"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "Meld een bug of stel een idee voor. Vermeld welke versie je gebruikt en wat je net daarvoor deed.",
+      "open": "GitHub openen"
+    },
+    "careful": "Beide zijn openbaar: plaats nooit een wachtwoord, een sleutel of een privégesprek. Een beveiligingsprobleem gevonden? <private>Meld het privé</private>."
   }
 }
