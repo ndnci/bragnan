@@ -3,7 +3,7 @@
 import { liveProblem, repairedBy, type LiveProblem } from "@bragnan/client/live";
 import type { FormValue } from "@bragnan/client/views";
 import { ApiError, type Schemas } from "@bragnan/sdk";
-import { Alert, Button } from "@mantine/core";
+import { Alert, Button, useDirection } from "@mantine/core";
 import { IconAlertTriangle, IconCheck } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -108,10 +108,12 @@ function Leaves({ pressed }: { pressed: Schemas["AnswerButtonPressed"] }) {
 /** What came of a press, under the button. */
 export function Came({ outcome }: { outcome: Outcome | null }) {
   const t = useTranslations("views.live");
+  const { dir } = useDirection();
   if (!outcome) return null;
   if ("done" in outcome)
     return (
       <Alert
+        dir={dir}
         color="teal"
         variant="light"
         role="status"
@@ -124,7 +126,13 @@ export function Came({ outcome }: { outcome: Outcome | null }) {
       </Alert>
     );
   return (
-    <Alert color="yellow" variant="light" p="xs" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+    <Alert
+      dir={dir}
+      color="yellow"
+      variant="light"
+      p="xs"
+      icon={<IconAlertTriangle size={16} aria-hidden="true" />}
+    >
       <div className="flex flex-col items-start gap-2 [overflow-wrap:anywhere]">
         <span>
           {t(`problems.${outcome.problem}`, { api: outcome.api })}
