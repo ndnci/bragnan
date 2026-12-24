@@ -580,7 +580,10 @@ async fn an_answer_becomes_an_app_that_reads_and_sends_through_the_chosen_connec
         (Some("done"), Some("Added.")),
         "{v}"
     );
-    assert_eq!(i.api.calls()[before..], ["GET /v1/notes", "POST /v1/notes"]);
+    assert_eq!(
+        i.api.calls()[before..],
+        ["GET /v1/notes", r#"POST /v1/notes {"text":"call"}"#]
+    );
     let mut other = view.clone();
     other["source"]["path"] = "/echo".into();
     let other = json!({ "name": "table", "body": other.to_string(), "why": "pressed", "approve": true });

@@ -35,22 +35,28 @@ pub struct Used<'a> {
     pub setup: &'a Setup,
 }
 
-/// `Open orders` as `open-orders`; what no letter of the alphabet says as `page`.
+/// `Open orders` as `open-orders`, in whole words; what no letter of the alphabet says as `page`.
 fn slug(title: &str) -> String {
+    let title = title.to_ascii_lowercase();
     let mut out = String::new();
-    for c in title.chars() {
-        if c.is_ascii_alphanumeric() {
-            out.push(c.to_ascii_lowercase());
-        } else if !out.is_empty() && !out.ends_with('-') {
+    for word in title
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|w| !w.is_empty())
+    {
+        if out.is_empty() {
+            out.extend(word.chars().take(MOST));
+        } else if out.len() + 1 + word.len() <= MOST {
             out.push('-');
-        }
-        if out.len() >= 30 {
+            out.push_str(word);
+        } else {
             break;
         }
     }
-    let out = out.trim_matches('-');
-    if out.len() < 3 { "page".into() } else { out.into() }
+    if out.len() < 3 { "page".into() } else { out }
 }
+
+/// The longest name taken from a title.
+const MOST: usize = 30;
 
 fn short(text: &str, most: usize) -> String {
     let text = text.trim();
