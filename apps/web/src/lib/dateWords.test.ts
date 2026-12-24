@@ -1,3 +1,4 @@
+// cspell:ignore décembre
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { weekStartOf } from "@bragnan/client/calendar";
