@@ -42,7 +42,9 @@
     "talk": "Bragnan과 대화",
     "unread": "읽지 않은 알림: {count}",
     "settings": "연결 및 옵션…",
-    "quit": "Bragnan 종료"
+    "quit": "Bragnan 종료",
+    "pauseListening": "내 문구 듣기 중지",
+    "listenAgain": "다시 내 문구 듣기"
   },
   "notes": {
     "stays": "Bragnan이 계속 실행 중입니다",

@@ -7127,6 +7127,7 @@
     "forgetConfirm": "Glemme frasen din? Ingen av enhetene dine lytter etter den lenger.",
     "here": "Lytt på denne enheten",
     "hereHint": "Mikrofonen forblir åpen mens Bragnan er åpen her. Hver enhet har sin egen bryter.",
+    "hereHintApp": "Mikrofonen forblir åpen, også når dette vinduet er lukket, så lenge Bragnan holder seg ved klokken. Ikonet der setter den på pause. Hver enhet har sin egen bryter.",
     "onDevice": "Mikrofonen lyttes til kun på denne enheten: ingenting du sier sendes eller lagres før frasen høres.",
     "privacy": "Bragnan beholder frasen din og lydene den består av, for dine andre enheter; aldri et opptak. Den kjenner lydene i engelsk best: på et annet språk fungerer en frase med flere tydelige stavelser bedre.",
     "notAllowed": "Ikke tilgjengelig: en administrator har slått av lytting etter en frase på denne instansen.",

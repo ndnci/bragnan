@@ -7127,6 +7127,7 @@
     "forgetConfirm": "Unohda lauseesi? Mikään laitteistasi ei enää kuuntele sitä.",
     "here": "Kuuntele tällä laitteella",
     "hereHint": "Mikrofoni pysyy auki, kun Bragnan on auki täällä. Jokaisella laitteella on oma kytkin.",
+    "hereHintApp": "Mikrofoni pysyy auki, myös kun tämä ikkuna on suljettu, niin kauan kuin Bragnan pysyy kellon luona. Siellä oleva kuvake keskeyttää sen. Jokaisella laitteella on oma kytkin.",
     "onDevice": "Mikrofonia kuunnellaan vain tällä laitteella: mitään sanomaasi ei lähetetä tai tallenneta ennen kuin lause kuullaan.",
     "privacy": "Bragnan säilyttää lauseesi ja sen äänet muita laitteitasi varten; ei koskaan tallennetta. Se tuntee englannin äänet parhaiten: toisella kielellä usean selkeän tavun lause toimii paremmin.",
     "notAllowed": "Ei käytettävissä: ylläpitäjä on poistanut lauseen kuuntelun käytöstä tässä instanssissa.",

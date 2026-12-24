@@ -7127,6 +7127,7 @@
     "forgetConfirm": "Deinen Satz vergessen? Keines deiner Geräte horcht mehr darauf.",
     "here": "Auf diesem Gerät horchen",
     "hereHint": "Das Mikrofon bleibt geöffnet, solange Bragnan hier geöffnet ist. Jedes Gerät hat seinen eigenen Schalter.",
+    "hereHintApp": "Das Mikrofon bleibt geöffnet, auch wenn dieses Fenster geschlossen ist, solange Bragnan in der Nähe der Uhr bleibt. Das Symbol dort pausiert es. Jedes Gerät hat seinen eigenen Schalter.",
     "onDevice": "Das Mikrofon wird nur auf diesem Gerät abgehört: Nichts, was du sagst, wird gesendet oder gespeichert, bis der Satz gehört wird.",
     "privacy": "Bragnan speichert deinen Satz und die darin enthaltenen Laute für deine anderen Geräte; niemals eine Aufnahme. Es versteht die Laute des Englischen am besten: In einer anderen Sprache funktioniert ein Satz mit mehreren deutlichen Silben besser.",
     "notAllowed": "Nicht verfügbar: Ein Administrator hat das Horchen auf einen Satz in dieser Instanz deaktiviert.",

@@ -42,7 +42,9 @@
     "talk": "与 Bragnan 对话",
     "unread": "未读通知：{count}",
     "settings": "连接和选项…",
-    "quit": "退出 Bragnan"
+    "quit": "退出 Bragnan",
+    "pauseListening": "停止监听我的短语",
+    "listenAgain": "重新监听我的短语"
   },
   "notes": {
     "stays": "Bragnan 仍在运行",

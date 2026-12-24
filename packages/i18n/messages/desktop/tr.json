@@ -42,7 +42,9 @@
     "talk": "Bragnan ile konuş",
     "unread": "Okunmamış bildirimler: {count}",
     "settings": "Bağlantılar ve seçenekler…",
-    "quit": "Bragnan'dan çık"
+    "quit": "Bragnan'dan çık",
+    "pauseListening": "Sözümü dinlemeyi durdur",
+    "listenAgain": "Sözümü yeniden dinle"
   },
   "notes": {
     "stays": "Bragnan hala burada",

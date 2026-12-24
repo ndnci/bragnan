@@ -7127,6 +7127,7 @@
     "forgetConfirm": "Je zin vergeten? Geen van je apparaten luistert er meer naar.",
     "here": "Luister op dit apparaat",
     "hereHint": "De microfoon blijft open terwijl Bragnan hier geopend is. Elk apparaat heeft zijn eigen schakelaar.",
+    "hereHintApp": "De microfoon blijft open, ook wanneer dit venster gesloten is, zolang Bragnan bij de klok blijft. Het pictogram daar pauzeert het. Elk apparaat heeft zijn eigen schakelaar.",
     "onDevice": "De microfoon wordt alleen op dit apparaat beluisterd: er wordt niets van wat je zegt verzonden of bewaard totdat de zin wordt gehoord.",
     "privacy": "Bragnan bewaart je zin en de klanken waaruit deze bestaat, voor je andere apparaten; nooit een opname. Het kent de klanken van het Engels het beste: in een andere taal werkt een zin van meerdere duidelijke lettergrepen beter.",
     "notAllowed": "Niet beschikbaar: een beheerder heeft het luisteren naar een zin op deze instantie uitgeschakeld.",

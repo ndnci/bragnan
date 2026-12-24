@@ -42,7 +42,9 @@
     "talk": "Mit Bragnan sprechen",
     "unread": "Ungelesene Benachrichtigungen: {count}",
     "settings": "Verbindungen und Optionen…",
-    "quit": "Bragnan beenden"
+    "quit": "Bragnan beenden",
+    "pauseListening": "Nicht mehr auf meinen Satz hören",
+    "listenAgain": "Wieder auf meinen Satz hören"
   },
   "notes": {
     "stays": "Bragnan ist noch da",

@@ -42,7 +42,9 @@
     "talk": "Поговорить с Bragnan",
     "unread": "Непрочитанные уведомления: {count}",
     "settings": "Подключения и настройки…",
-    "quit": "Выйти из Bragnan"
+    "quit": "Выйти из Bragnan",
+    "pauseListening": "Прекратить прослушивание моей фразы",
+    "listenAgain": "Снова слушать мою фразу"
   },
   "notes": {
     "stays": "Bragnan всё ещё здесь",

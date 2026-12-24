@@ -42,7 +42,9 @@
     "talk": "Поговорити з Bragnan",
     "unread": "Непрочитані сповіщення: {count}",
     "settings": "Підключення та параметри…",
-    "quit": "Вийти з Bragnan"
+    "quit": "Вийти з Bragnan",
+    "pauseListening": "Припинити слухати мою фразу",
+    "listenAgain": "Знову слухати мою фразу"
   },
   "notes": {
     "stays": "Bragnan все ще тут",

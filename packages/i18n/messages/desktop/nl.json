@@ -42,7 +42,9 @@
     "talk": "Praten met Bragnan",
     "unread": "Ongelezen meldingen: {count}",
     "settings": "Verbindingen en opties…",
-    "quit": "Bragnan afsluiten"
+    "quit": "Bragnan afsluiten",
+    "pauseListening": "Stop met luisteren naar mijn zin",
+    "listenAgain": "Luister opnieuw naar mijn zin"
   },
   "notes": {
     "stays": "Bragnan is er nog",

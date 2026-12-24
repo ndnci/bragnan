@@ -42,7 +42,9 @@
     "talk": "Keskustele Bragnanin kanssa",
     "unread": "Lukemattomat ilmoitukset: {count}",
     "settings": "Yhteydet ja asetukset…",
-    "quit": "Lopeta Bragnan"
+    "quit": "Lopeta Bragnan",
+    "pauseListening": "Lopeta lauseeni kuunteleminen",
+    "listenAgain": "Kuuntele lausettani uudelleen"
   },
   "notes": {
     "stays": "Bragnan on edelleen täällä",

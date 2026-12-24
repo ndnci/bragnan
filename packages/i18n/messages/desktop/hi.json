@@ -42,7 +42,9 @@
     "talk": "Bragnan से बात करें",
     "unread": "न पढ़ी गई सूचनाएँ: {count}",
     "settings": "कनेक्शन और विकल्प…",
-    "quit": "Bragnan से बाहर निकलें"
+    "quit": "Bragnan से बाहर निकलें",
+    "pauseListening": "मेरा वाक्यांश सुनना बंद करें",
+    "listenAgain": "मेरा वाक्यांश फिर से सुनें"
   },
   "notes": {
     "stays": "Bragnan अभी भी यहाँ है",

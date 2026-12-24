@@ -42,7 +42,9 @@
     "talk": "Snakk med Bragnan",
     "unread": "Uleste varsler: {count}",
     "settings": "Tilkoblinger og alternativer…",
-    "quit": "Avslutt Bragnan"
+    "quit": "Avslutt Bragnan",
+    "pauseListening": "Slutt å lytte etter frasen min",
+    "listenAgain": "Lytt etter frasen min igjen"
   },
   "notes": {
     "stays": "Bragnan er fortsatt her",

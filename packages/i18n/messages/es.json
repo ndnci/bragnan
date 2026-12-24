@@ -7127,6 +7127,7 @@
     "forgetConfirm": "¿Olvidar tu frase? Ninguno de tus dispositivos la escuchará más.",
     "here": "Escuchar en este dispositivo",
     "hereHint": "El micrófono permanece abierto mientras Bragnan esté abierto aquí. Cada dispositivo tiene su propio interruptor.",
+    "hereHintApp": "El micrófono permanece abierto, incluso cuando esta ventana está cerrada, mientras Bragnan permanezca junto al reloj. El icono allí lo pausa. Cada dispositivo tiene su propio interruptor.",
     "onDevice": "El micrófono solo se escucha en este dispositivo: nada de lo que digas se envía o guarda hasta que se oye la frase.",
     "privacy": "Bragnan guarda tu frase y los sonidos que la componen, para tus otros dispositivos; nunca una grabación. Conoce mejor los sonidos del inglés: en otro idioma, una frase de varias sílabas claras funciona mejor.",
     "notAllowed": "No disponible: un administrador desactivó la escucha de una frase en esta instancia.",

@@ -7127,6 +7127,7 @@
     "forgetConfirm": "Sözünüzü unudum? Artıq heç bir cihazınız onu dinləmir.",
     "here": "Bu cihazda dinlə",
     "hereHint": "Bragnan burada açıq olduğu müddətcə mikrofon açıq qalır. Hər cihazın öz açarı var.",
+    "hereHintApp": "Mikrofon açıq qalır, həmçinin bu pəncərə bağlandıqda da, Bragnan saatın yanında qaldığı müddətcə. Oradakı işarə onu dayandırır. Hər cihazın öz açarı var.",
     "onDevice": "Mikrofon yalnız bu cihazda dinlənilir: söz eşidilənə qədər dediklərinizin heç biri göndərilmir və saxlanılmır.",
     "privacy": "Bragnan sözünüzü və onun səslərini digər cihazlarınız üçün saxlayır; heç vaxt səs yazısı deyil. O, ingilis dilinin səslərini ən yaxşı bilir: başqa dildə bir neçə aydın hecadan ibarət söz daha yaxşı işləyir.",
     "notAllowed": "Mövcud deyil: administrator bu nümunədə söz dinləməyi söndürüb.",

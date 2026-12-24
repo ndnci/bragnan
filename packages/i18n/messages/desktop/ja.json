@@ -42,7 +42,9 @@
     "talk": "Bragnanと話す",
     "unread": "未読の通知: {count}",
     "settings": "接続とオプション…",
-    "quit": "Bragnanを終了"
+    "quit": "Bragnanを終了",
+    "pauseListening": "フレーズの聞き取りを停止",
+    "listenAgain": "フレーズの聞き取りを再開"
   },
   "notes": {
     "stays": "Bragnanはまだここにあります",

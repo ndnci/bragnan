@@ -42,7 +42,9 @@
     "talk": "التحدث مع Bragnan",
     "unread": "إشعارات غير مقروءة: {count}",
     "settings": "الاتصالات والخيارات...",
-    "quit": "إنهاء Bragnan"
+    "quit": "إنهاء Bragnan",
+    "pauseListening": "توقف عن الاستماع لعبارتي",
+    "listenAgain": "استمع لعبارتي مرة أخرى"
   },
   "notes": {
     "stays": "Bragnan لا يزال هنا",

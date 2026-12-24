@@ -42,7 +42,9 @@
     "talk": "Bragnan-თან საუბარი",
     "unread": "წაუკითხავი შეტყობინებები: {count}",
     "settings": "კავშირები და პარამეტრები…",
-    "quit": "Bragnan-იდან გამოსვლა"
+    "quit": "Bragnan-იდან გამოსვლა",
+    "pauseListening": "ჩემი ფრაზის მოსმენის შეწყვეტა",
+    "listenAgain": "ჩემი ფრაზის კვლავ მოსმენა"
   },
   "notes": {
     "stays": "Bragnan ჯერ კიდევ აქ არის",
