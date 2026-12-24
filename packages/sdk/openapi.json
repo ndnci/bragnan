@@ -22700,6 +22700,105 @@
         }
       }
     },
+    "/api/v1/runs/{id}/live": {
+      "put": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "How long a live view keeps what it read, and how often it is read again while it is on screen.",
+        "operationId": "settleLiveView",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettleLiveView"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "What a view of an answer shows of an API: kept since the last time, or read now. Only a view the\nanswer holds is read; any other is not found.",
+        "operationId": "readLiveView",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadLiveView"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/pause": {
       "post": {
         "tags": [
@@ -22791,6 +22890,74 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/press": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "The person presses a button of an answer that sends to an API they connected. Asked first where it\ngoes, once for each button, every time to delete; only the values of the form's own fields leave.",
+        "operationId": "pressAnswerButton",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PressAnswerButton"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerButtonPressed"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -30896,6 +31063,66 @@
           }
         }
       },
+      "AnswerButtonPressed": {
+        "type": "object",
+        "required": [
+          "state",
+          "asks",
+          "fields",
+          "every_time"
+        ],
+        "properties": {
+          "api": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LiveApi"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "string",
+            "description": "What is sent there: `POST /bookings`."
+          },
+          "done": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What to tell the person once it is done."
+          },
+          "every_time": {
+            "type": "boolean",
+            "description": "It is asked every time, not once."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The labels of the fields whose values leave."
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why nothing came of it: the codes of `LiveView`, or `read_only`."
+          },
+          "said": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the API said of its refusal."
+          },
+          "state": {
+            "$ref": "#/components/schemas/PressState"
+          }
+        }
+      },
       "AnswerCopy": {
         "type": "object",
         "description": "The answer of a request, to paste somewhere else: its views (charts, tables, cards) are written out in\nthe person's language, and its links open this instance.",
@@ -30930,6 +31157,24 @@
           },
           "kind": {
             "$ref": "#/components/schemas/HabitProposalKind"
+          }
+        }
+      },
+      "AnswerView": {
+        "type": "object",
+        "description": "A view of an answer, as it is written there.",
+        "required": [
+          "name",
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string",
+            "description": "The body of its block."
+          },
+          "name": {
+            "type": "string",
+            "description": "`table`, `chart`…"
           }
         }
       },
@@ -41855,6 +42100,96 @@
           "project"
         ]
       },
+      "LiveApi": {
+        "type": "object",
+        "description": "The connection something goes to.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "LiveState": {
+        "type": "string",
+        "enum": [
+          "ready",
+          "empty",
+          "ask",
+          "reading",
+          "failed"
+        ]
+      },
+      "LiveView": {
+        "type": "object",
+        "required": [
+          "state",
+          "keep",
+          "every",
+          "asks"
+        ],
+        "properties": {
+          "api": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LiveApi"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "string",
+            "description": "What is read there: `GET /orders`."
+          },
+          "data": {
+            "description": "What the view shows, as if the answer held it."
+          },
+          "every": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seconds between two readings while it is on screen; 0: never by itself."
+          },
+          "keep": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seconds during which opening the answer again asks nothing."
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last reading failed: `no_connection`, `waiting`, `off`, `no_key`, `unauthorized`,\n`not_allowed`, `not_found`, `rate_limited`, `unreachable`, `timeout`, `refused`, `too_large`,\n`not_json`, `misfit` or `invalid`."
+          },
+          "read_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "state": {
+            "$ref": "#/components/schemas/LiveState"
+          }
+        }
+      },
+      "LiveWhy": {
+        "type": "string",
+        "enum": [
+          "opened",
+          "again",
+          "pressed"
+        ]
+      },
       "Liveness": {
         "type": "object",
         "required": [
@@ -46759,6 +47094,57 @@
           }
         }
       },
+      "PressAnswerButton": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AnswerView"
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "approve": {
+                "type": "boolean",
+                "description": "The person was told where it goes, and agrees."
+              },
+              "item": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The card the button is on, from 0; none for a form.",
+                "minimum": 0
+              },
+              "read_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "`read_at` of the data on screen, for a live view."
+              },
+              "values": {
+                "type": "object",
+                "description": "The values of the form's fields, by their names."
+              }
+            }
+          }
+        ]
+      },
+      "PressState": {
+        "type": "string",
+        "enum": [
+          "done",
+          "ask",
+          "failed"
+        ]
+      },
       "PriceDto": {
         "type": "object",
         "required": [
@@ -47760,6 +48146,28 @@
             "type": "boolean"
           }
         }
+      },
+      "ReadLiveView": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AnswerView"
+          },
+          {
+            "type": "object",
+            "required": [
+              "why"
+            ],
+            "properties": {
+              "approve": {
+                "type": "boolean",
+                "description": "The person lets this view read its API from now on."
+              },
+              "why": {
+                "$ref": "#/components/schemas/LiveWhy"
+              }
+            }
+          }
+        ]
       },
       "Readiness": {
         "type": "object",
@@ -51262,6 +51670,30 @@
             "description": "A symbol from the list (`home`, `briefcase`, `rocket`…), or nothing for the first letter\nof the name. A picture the workspace had is deleted."
           }
         }
+      },
+      "SettleLiveView": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AnswerView"
+          },
+          {
+            "type": "object",
+            "required": [
+              "keep",
+              "every"
+            ],
+            "properties": {
+              "every": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "keep": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          }
+        ]
       },
       "SetupStatus": {
         "type": "object",

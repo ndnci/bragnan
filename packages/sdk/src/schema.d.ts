@@ -6969,6 +6969,27 @@ export interface paths {
         patch: operations["setRunLimits"];
         trace?: never;
     };
+    "/api/v1/runs/{id}/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** How long a live view keeps what it read, and how often it is read again while it is on screen. */
+        put: operations["settleLiveView"];
+        /**
+         * What a view of an answer shows of an API: kept since the last time, or read now. Only a view the
+         *     answer holds is read; any other is not found.
+         */
+        post: operations["readLiveView"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/pause": {
         parameters: {
             query?: never;
@@ -7000,6 +7021,26 @@ export interface paths {
         get: operations["getAnswerPicture"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/press": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The person presses a button of an answer that sends to an API they connected. Asked first where it
+         *     goes, once for each button, every time to delete; only the values of the form's own fields leave.
+         */
+        post: operations["pressAnswerButton"];
         delete?: never;
         options?: never;
         head?: never;
@@ -9431,6 +9472,22 @@ export interface components {
             /** @description The main address: `BRAGNAN_PUBLIC_URL`. */
             main: string;
         };
+        AnswerButtonPressed: {
+            api?: components["schemas"]["LiveApi"] | null;
+            /** @description What is sent there: `POST /bookings`. */
+            asks: string;
+            /** @description What to tell the person once it is done. */
+            done?: string | null;
+            /** @description It is asked every time, not once. */
+            every_time: boolean;
+            /** @description The labels of the fields whose values leave. */
+            fields: string[];
+            /** @description Why nothing came of it: the codes of `LiveView`, or `read_only`. */
+            problem?: string | null;
+            /** @description What the API said of its refusal. */
+            said?: string | null;
+            state: components["schemas"]["PressState"];
+        };
         /**
          * @description The answer of a request, to paste somewhere else: its views (charts, tables, cards) are written out in
          *     the person's language, and its links open this instance.
@@ -9445,6 +9502,13 @@ export interface components {
             accept: boolean;
             key: string;
             kind: components["schemas"]["HabitProposalKind"];
+        };
+        /** @description A view of an answer, as it is written there. */
+        AnswerView: {
+            /** @description The body of its block. */
+            body: string;
+            /** @description `table`, `chart`… */
+            name: string;
         };
         AntivirusChoice: {
             /** @description `host:port` of an existing ClamAV daemon; `null` to scan nothing. */
@@ -13139,6 +13203,42 @@ export interface components {
         };
         /** @enum {string} */
         ListKind: "list" | "project";
+        /** @description The connection something goes to. */
+        LiveApi: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        /** @enum {string} */
+        LiveState: "ready" | "empty" | "ask" | "reading" | "failed";
+        LiveView: {
+            api?: components["schemas"]["LiveApi"] | null;
+            /** @description What is read there: `GET /orders`. */
+            asks: string;
+            /** @description What the view shows, as if the answer held it. */
+            data?: unknown;
+            /**
+             * Format: int32
+             * @description Seconds between two readings while it is on screen; 0: never by itself.
+             */
+            every: number;
+            /**
+             * Format: int32
+             * @description Seconds during which opening the answer again asks nothing.
+             */
+            keep: number;
+            /**
+             * @description Why the last reading failed: `no_connection`, `waiting`, `off`, `no_key`, `unauthorized`,
+             *     `not_allowed`, `not_found`, `rate_limited`, `unreachable`, `timeout`, `refused`, `too_large`,
+             *     `not_json`, `misfit` or `invalid`.
+             */
+            problem?: string | null;
+            /** Format: date-time */
+            read_at?: string | null;
+            state: components["schemas"]["LiveState"];
+        };
+        /** @enum {string} */
+        LiveWhy: "opened" | "again" | "pressed";
         Liveness: {
             status: string;
         };
@@ -14816,6 +14916,22 @@ export interface components {
              */
             topics: string;
         };
+        PressAnswerButton: components["schemas"]["AnswerView"] & {
+            action: number;
+            /** @description The person was told where it goes, and agrees. */
+            approve?: boolean;
+            /** @description The card the button is on, from 0; none for a form. */
+            item?: number | null;
+            /**
+             * Format: date-time
+             * @description `read_at` of the data on screen, for a live view.
+             */
+            read_at?: string | null;
+            /** @description The values of the form's fields, by their names. */
+            values?: Record<string, never>;
+        };
+        /** @enum {string} */
+        PressState: "done" | "ask" | "failed";
         PriceDto: {
             /**
              * Format: int64
@@ -15175,6 +15291,11 @@ export interface components {
         };
         PythonAppsSwitch: {
             enabled: boolean;
+        };
+        ReadLiveView: components["schemas"]["AnswerView"] & {
+            /** @description The person lets this view read its API from now on. */
+            approve?: boolean;
+            why: components["schemas"]["LiveWhy"];
         };
         Readiness: {
             database: string;
@@ -16452,6 +16573,12 @@ export interface components {
              *     of the name. A picture the workspace had is deleted.
              */
             symbol?: string | null;
+        };
+        SettleLiveView: components["schemas"]["AnswerView"] & {
+            /** Format: int32 */
+            every: number;
+            /** Format: int32 */
+            keep: number;
         };
         SetupStatus: {
             /** @description `false` until the first administrator has been created. */
@@ -35423,6 +35550,78 @@ export interface operations {
             };
         };
     };
+    settleLiveView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettleLiveView"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readLiveView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadLiveView"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     pauseRun: {
         parameters: {
             query?: never;
@@ -35483,6 +35682,55 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pressAnswerButton: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PressAnswerButton"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnswerButtonPressed"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
