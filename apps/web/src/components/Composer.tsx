@@ -506,6 +506,7 @@ export function Composer({
         )}
         <Textarea
           ref={input}
+          data-composer
           aria-label={t("label")}
           placeholder={busy && onSteer ? t("steerPlaceholder") : t("placeholder")}
           value={text}

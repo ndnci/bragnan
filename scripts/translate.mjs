@@ -15,6 +15,7 @@ const CATALOGS = {
   web: "packages/i18n/messages",
   mobile: "packages/i18n/messages/mobile",
   extension: "packages/i18n/messages/extension",
+  desktop: "packages/i18n/messages/desktop",
   demo: "packages/i18n/messages/demo",
   server: "crates/notify/messages",
 };

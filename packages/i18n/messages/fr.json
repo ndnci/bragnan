@@ -4345,7 +4345,9 @@
     "kinds": {
       "mobile": "Téléphone",
       "extension": "Extension de navigateur",
-      "cli": "Terminal"
+      "cli": "Terminal",
+      "desktop": "Ordinateur",
+      "web": "Navigateur"
     },
     "label": "Nom (facultatif)",
     "labelHelp": "Affiché dans vos appareils tant que l'appareil ne s'est pas nommé.",
@@ -4353,7 +4355,8 @@
     "steps": {
       "mobile": "Dans l'application Bragnan, choisissez « Scanner le code » et scannez ce QR code, puis vérifiez que l'application affiche la même clé d'instance.",
       "extension": "Dans l'extension Bragnan, saisissez cette adresse et le code, puis vérifiez qu'elle affiche la même clé d'instance.",
-      "cli": "Sur votre ordinateur, exécutez cette commande. Elle vérifie la clé de ce serveur avant d’envoyer le code."
+      "cli": "Sur votre ordinateur, exécutez cette commande. Elle vérifie la clé de ce serveur avant d’envoyer le code.",
+      "desktop": "Votre navigateur demande s’il peut ouvrir Bragnan : acceptez, et l’application se connecte automatiquement. Si rien ne se passe, appuyez sur le bouton ou saisissez ce code dans l’application."
     },
     "qrAlt": "QR code pour appairer un appareil avec ce Bragnan",
     "install": "Le programme bragnan n'est pas encore installé sur cet ordinateur ? Le guide explique comment l’installer, sur Linux et macOS.",
@@ -4368,7 +4371,20 @@
     "paired": "L'appareil est appairé. Il apparaît dans la liste ci-dessous.",
     "cancel": "Annuler",
     "close": "Fermer",
-    "devices": "Appareils connectés"
+    "devices": "Appareils connectés",
+    "openApp": "Ouvrir l’application Bragnan",
+    "connect": {
+      "title": "Connecter cet ordinateur",
+      "asks": "L’application Bragnan sur « {name} » demande à être connectée à votre compte.",
+      "asksUnnamed": "L’application Bragnan sur cet ordinateur demande à être connectée à votre compte.",
+      "account": "Compte : {email}",
+      "gives": "Elle ouvrira votre Bragnan dans sa propre fenêtre, connecté en tant que vous, et affichera vos notifications. Vous pouvez la déconnecter à tout moment dans Mon Bragnan, Appareils.",
+      "careful": "Continuez uniquement si vous venez de le demander dans l’application sur cet ordinateur. Si une page ou un message vous a envoyé ici, fermez cette page.",
+      "connect": "Connecter cet ordinateur",
+      "done": "Cet ordinateur est connecté. Vous pouvez fermer cette page et retourner à l’application.",
+      "invalid": "Cette adresse n’est pas complète. Ouvrez l’application Bragnan sur votre ordinateur, saisissez l’adresse de votre Bragnan, et elle ouvrira à nouveau cette page automatiquement."
+    },
+    "desktopHelp": "L’application Bragnan pour Linux, Windows et macOS ouvre votre Bragnan dans sa propre fenêtre, avec des notifications et un raccourci. Installez-la, puis tapez l’adresse de votre Bragnan dedans : cela suffit. Déjà installée ? Un code la connecte depuis ici."
   },
   "people": {
     "forMe": "Invitations pour vous",

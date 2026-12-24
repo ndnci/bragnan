@@ -1,0 +1,116 @@
+//! Bragnan on a computer (ADR-0143): a window on the instance itself, an icon by the clock, a shortcut from
+//! anywhere and notifications. The interface is always the one of the server.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod desk;
+mod home;
+mod notes;
+mod shortcut;
+mod texts;
+mod tray;
+mod window;
+
+use std::sync::atomic::Ordering;
+
+use bragnan_paired::pair;
+use tauri::{AppHandle, Manager as _, RunEvent, Url};
+use tauri_plugin_deep_link::DeepLinkExt as _;
+use tauri_plugin_global_shortcut::ShortcutState;
+
+use desk::Desk;
+
+/// Started with the computer: no window.
+const HIDDEN: &str = "--hidden";
+
+fn links(app: &AppHandle, urls: &[Url]) {
+    if let Some(link) = urls.iter().find_map(|u| pair::read_link(u.as_str())) {
+        let app = app.clone();
+        tauri::async_runtime::spawn(async move { home::linked(&app, link).await });
+    }
+}
+
+fn start(app: &AppHandle) -> anyhow::Result<()> {
+    let desk = Desk::new(app.path().app_data_dir()?)?;
+    let ids: Vec<String> = desk.sessions().into_iter().map(|s| s.instance_id).collect();
+    app.manage(desk);
+    let icon = tray::build(app).is_ok();
+    app.state::<Desk>().icon.store(icon, Ordering::Relaxed);
+    shortcut::apply(app);
+    for id in &ids {
+        notes::watch(app, id);
+    }
+    // The link of a program that was not installed by a package has to be declared by itself.
+    #[cfg(any(target_os = "linux", all(debug_assertions, windows)))]
+    app.deep_link().register_all().ok();
+    let here = app.clone();
+    app.deep_link()
+        .on_open_url(move |event| links(&here, &event.urls()));
+    let first = app.deep_link().get_current().ok().flatten().unwrap_or_default();
+    if first.is_empty() {
+        if !std::env::args().any(|a| a == HIDDEN) {
+            tray::open(app, None);
+        }
+    } else {
+        links(app, &first);
+    }
+    Ok(())
+}
+
+fn main() {
+    let app = tauri::Builder::default()
+        // First: a second start gives its link to the one that runs, then ends.
+        .plugin(tauri_plugin_single_instance::init(|app, args, _| {
+            if !args.iter().any(|a| a.starts_with("bragnan://") || a == HIDDEN) {
+                tray::open(app, None);
+            }
+        }))
+        .plugin(tauri_plugin_deep_link::init())
+        .plugin(
+            tauri_plugin_opener::Builder::new()
+                .open_js_links_on_click(false)
+                .build(),
+        )
+        .plugin(tauri_plugin_autostart::Builder::new().args([HIDDEN]).build())
+        .plugin(
+            tauri_plugin_window_state::Builder::new()
+                .with_denylist(&[window::HOME])
+                .build(),
+        )
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(|app, _, event| {
+                    if event.state() == ShortcutState::Pressed {
+                        shortcut::talk(app);
+                    }
+                })
+                .build(),
+        )
+        .invoke_handler(tauri::generate_handler![
+            home::look,
+            home::connect,
+            home::use_code,
+            home::accept,
+            home::cancel,
+            home::open,
+            home::forget,
+            home::set_option,
+            home::update,
+        ])
+        .setup(|app| Ok(start(app.handle())?))
+        .build(tauri::generate_context!());
+    match app {
+        Ok(app) => app.run(|app, event| match event {
+            // The last window closed: the icon by the clock stays, unless the person chose otherwise.
+            RunEvent::ExitRequested { api, code: None, .. } if app.state::<Desk>().keeps() => {
+                api.prevent_exit();
+            }
+            #[cfg(target_os = "macos")]
+            RunEvent::Reopen { .. } => tray::open(app, None),
+            _ => {}
+        }),
+        Err(e) => {
+            eprintln!("bragnan-desktop: {e}");
+            std::process::exit(1);
+        }
+    }
+}

@@ -232,24 +232,31 @@ Yksi Rust-koodipohja rakennettuna muutamaksi prosessiksi PostgreSQL:n, ainoan ti
 Asennusohjelma kirjoittaa `.env`-tiedoston `compose.yml`:n viereen, sisältäen satunnaiset salaisuudet ja antamasi osoitteen.
 Kaikki muu on valinnaista ja voidaan lisätä sinne myöhemmin: OpenID Connect kertakirjautumiseen, koodin eristysympäristö, ääni, ClamAV, Telegram. Jokainen asetus on kuvattu tiedostossa [`.env.example`](.env.example); salaisuudet voidaan antaa myös tiedostoina (`*_FILE`). Mallintarjoajat, lähtevä sähköposti, budjetit, tallennustila, henkilöt ja käyttöoikeudet asetetaan sovelluksessa ylläpitäjän toimesta.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API ja komentorivi
 
-Kaikki mitä sovellus tekee, tapahtuu dokumentoidun HTTP API:n kautta polussa `/api/v1`; jokainen instanssi tarjoilee OpenAPI-dokumenttinsa osoitteessa `/api/openapi.json`. Henkilökohtaiset API-tokenit antavat skriptien toimia sinuna:
+Kaikki mitä sovellus tekee, tapahtuu dokumentoidun HTTP API:n kautta osoitteessa `/api/v1`; jokainen instanssi tarjoilee
+OpenAPI-dokumenttinsa osoitteessa `/api/openapi.json`. Henkilökohtaiset API-tokenit antavat skriptien toimia sinuna:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Tietokoneesi päätteestä `bragnan` keskustelee assistenttisi kanssa, lähettää sille putken antaman tiedon, vastaa sen kysymyksiin, ja pääsee käsiksi tiedostoihisi, tehtäviisi ja asetuksiisi:
+Tietokoneellasi [sovellus](docs/guide/desktop.md) Linuxille, Windowsille ja macOS:lle avaa Bragnanisi omassa ikkunassaan, ilmoituksineen
+ja pikakuvakkeineen mistä tahansa ohjelmasta.
+
+Tietokoneesi terminaalista `bragnan` keskustelee avustajasi kanssa, lähettää sille mitä putki antaa, vastaa sen
+kysymyksiin ja pääsee käsiksi tiedostoihisi, tehtäviisi ja asetuksiisi:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-Katso [Bragnan päätteessä](docs/guide/terminal.md).
+Katso [Bragnan terminaalissa](docs/guide/terminal.md).
 
-Tyypitetty TypeScript-asiakasohjelma on [`packages/sdk`](packages/sdk). `bragnan`-komento API-kontin sisällä on eri asia, ja kattaa mitä operaattori tarvitsee: `doctor`, migraatiot, asennuslinkit, tilit, taustatyöt, avainten kierto. Katso [API](docs/reference/api.md) ja [bragnan-komento](docs/operations/cli.md).
+Tyypitetty TypeScript-asiakasohjelma on [`packages/sdk`](packages/sdk):ssä. `bragnan`-komento API-verstaan sisällä on toinen,
+ja se kattaa mitä operaattori tarvitsee: `doctor`, migraatiot, asennuslinkit, tilit, taustatyöt, avainten vaihto.
+Katso [API](docs/reference/api.md) ja [bragnan-komento](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Vianmääritys

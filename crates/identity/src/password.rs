@@ -174,7 +174,8 @@ pub async fn set(
         .map_err(db_err)?;
     // Whoever else holds a session (another browser, a paired device) signs in again.
     sqlx::query(
-        "UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND id <> $2 AND revoked_at IS NULL",
+        "UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND id <> $2 AND revoked_at IS NULL
+            AND id IS DISTINCT FROM (SELECT device_session_id FROM sessions WHERE id = $2)",
     )
     .bind(ctx.user_id)
     .bind(ctx.session_id)

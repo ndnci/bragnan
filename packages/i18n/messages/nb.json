@@ -4345,7 +4345,9 @@
     "kinds": {
       "mobile": "Telefon",
       "extension": "Nettleserutvidelse",
-      "cli": "Terminal"
+      "cli": "Terminal",
+      "desktop": "Datamaskin",
+      "web": "Nettleser"
     },
     "label": "Navn (valgfritt)",
     "labelHelp": "Vises i enhetslisten din inntil enheten gir seg selv et navn.",
@@ -4353,7 +4355,8 @@
     "steps": {
       "mobile": "I Bragnan-appen, velg «Skann koden» og skann denne QR-koden, og kontroller at appen viser den samme instansnøkkelen.",
       "extension": "I Bragnan-utvidelsen, skriv inn denne adressen og koden, og kontroller at den viser den samme instansnøkkelen.",
-      "cli": "På datamaskinen din kjører du denne kommandoen. Den sjekker nøkkelen til denne serveren før den sender koden."
+      "cli": "På datamaskinen din kjører du denne kommandoen. Den sjekker nøkkelen til denne serveren før den sender koden.",
+      "desktop": "Nettleseren din spør om den får åpne Bragnan: godta, så kobler appen seg til av seg selv. Hvis ingenting skjer, trykk på knappen eller skriv inn denne koden i appen."
     },
     "qrAlt": "QR-kode for å pare en enhet med denne Bragnan",
     "install": "Bragnan-programmet er ikke på den datamaskinen ennå? Veiledningen forklarer hvordan du installerer det på Linux og macOS.",
@@ -4368,7 +4371,20 @@
     "paired": "Enheten er paret. Den vises i listen nedenfor.",
     "cancel": "Avbryt",
     "close": "Lukk",
-    "devices": "Påloggede enheter"
+    "devices": "Påloggede enheter",
+    "openApp": "Åpne Bragnan-appen",
+    "connect": {
+      "title": "Koble til denne datamaskinen",
+      "asks": "Bragnan-appen på «{name}» ber om å bli koblet til kontoen din.",
+      "asksUnnamed": "Bragnan-appen på denne datamaskinen ber om å bli koblet til kontoen din.",
+      "account": "Konto: {email}",
+      "gives": "Den åpner din Bragnan i et eget vindu, innlogget som deg, og viser varslene dine. Du kan koble den fra når som helst under Min Bragnan, Enheter.",
+      "careful": "Fortsett bare hvis du nettopp har bedt om dette i appen på denne datamaskinen. Hvis en side eller en melding sendte deg hit, lukk denne siden.",
+      "connect": "Koble til denne datamaskinen",
+      "done": "Denne datamaskinen er tilkoblet. Du kan lukke denne siden og gå tilbake til appen.",
+      "invalid": "Denne adressen er ikke fullstendig. Åpne Bragnan-appen på datamaskinen din, skriv inn adressen til din Bragnan, så åpner den denne siden igjen av seg selv."
+    },
+    "desktopHelp": "Bragnan-appen for Linux, Windows og macOS åpner din Bragnan i sitt eget vindu, med varsler og en snarvei. Installer den, skriv deretter inn adressen til din Bragnan i den: det er nok. Allerede installert? En kode kobler den til herfra."
   },
   "people": {
     "forMe": "Invitasjoner til deg",

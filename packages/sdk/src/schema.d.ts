@@ -2377,6 +2377,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/window": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The desktop app opens its window (ADR-0143): a web session for it, in cookies, that ends with this device's. */
+        post: operations["openDesktopWindow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations": {
         parameters: {
             query?: never;
@@ -5781,6 +5798,26 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listNotifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/computer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What the desktop app shows as notifications of the computer (ADR-0143), as the settings of push
+         *     notifications say. Asked every half minute.
+         */
+        get: operations["getComputerNotifications"];
         put?: never;
         post?: never;
         delete?: never;
@@ -11644,6 +11681,30 @@ export interface components {
         CodeOnPerformanceRequest: {
             enabled: boolean;
         };
+        ComputerNotification: {
+            body?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description The address in the app, from its root. */
+            path: string;
+            title: string;
+        };
+        ComputerNotifications: {
+            /** @description To show now, oldest first. */
+            items: components["schemas"]["ComputerNotification"][];
+            /**
+             * Format: date-time
+             * @description What to ask from next time. The same notification may come twice, while quiet hours hold another.
+             */
+            next: string;
+            /**
+             * Format: int64
+             * @description Every unread notification of the inbox.
+             */
+            unread: number;
+            /** @description The version of the instance: the app comes with each one, and says when it is behind. */
+            version: string;
+        };
         /**
          * @description What the person typed: the issuer's credentials, as its catalog entry names them, and the
          *     billing details a checkout may ask for. Wiped after the request.
@@ -11802,7 +11863,12 @@ export interface components {
             workspace_id?: string | null;
         };
         CreatePairing: {
-            /** @description `mobile`, `extension` or `cli`. */
+            /**
+             * @description Given by a program that asks for its own pairing: the SHA-256 of a secret it keeps, in base64url
+             *     without padding. The code then works only with that secret.
+             */
+            challenge?: string | null;
+            /** @description `mobile`, `extension`, `cli` or `desktop`. */
             kind: string;
             /** @description Shown in the device list until the device names itself. */
             label?: string | null;
@@ -11992,7 +12058,7 @@ export interface components {
             expires_at: string;
             /** Format: uuid */
             id: string;
-            /** @description `mobile`, `extension` or `cli`. */
+            /** @description `mobile`, `extension`, `cli` or `desktop`. */
             kind: string;
             label?: string | null;
         };
@@ -15141,7 +15207,7 @@ export interface components {
             fingerprint: string;
             /** Format: uuid */
             instance_id: string;
-            /** @description `mobile`, `extension` or `cli`. */
+            /** @description `mobile`, `extension`, `cli` or `desktop`. */
             kind: string;
             /** @description Single-use refresh token for `/auth/refresh`; keep it in secure storage. */
             refresh_token: string;
@@ -15818,6 +15884,8 @@ export interface components {
             code: string;
             /** @description How the device calls itself (e.g. "Ada's phone"). */
             device_name?: string | null;
+            /** @description The secret whose hash was given as `challenge` when the code was made. */
+            verifier?: string | null;
         };
         /** @description Where to move an exchange: one of the person's topics, or a new one. */
         RefileRequest: {
@@ -17067,7 +17135,7 @@ export interface components {
         SessionDto: {
             /** Format: date-time */
             created_at: string;
-            /** @description `true` for the session making this request. */
+            /** @description `true` for the session making this request; from the window of the desktop app, for that app. */
             current: boolean;
             device_name?: string | null;
             /** Format: date-time */
@@ -24983,6 +25051,31 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openDesktopWindow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33678,6 +33771,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Inbox"];
+                };
+            };
+        };
+    };
+    getComputerNotifications: {
+        parameters: {
+            query: {
+                /** @description `next` of the last answer; the moment the app started, the first time. */
+                after: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComputerNotifications"];
                 };
             };
         };
