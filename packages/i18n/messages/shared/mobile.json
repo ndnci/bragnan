@@ -1299,13 +1299,13 @@
       "unnamed": "Ordinateur sans nom",
       "nothingAllowed": "Rien n’est encore autorisé",
       "allows": "{folders, plural, =0 {Aucun dossier} one {# dossier} other {# dossiers}}, {programs, plural, =0 {aucun programme} one {# programme} other {# programmes}}",
-      "chosenThere": "Ceci est choisi sur l'ordinateur lui-même. Bragnan l'affiche ici et ne peut pas le modifier.",
+      "chosenThere": "Ceci est choisi sur l’ordinateur lui-même. Bragnan l’affiche ici et ne peut pas le modifier.",
       "disconnect": "Déconnecter",
-      "disconnectAsk": "Déconnecter {name} ? Ce qui s'y passe s'arrête, et votre assistant ne peut plus l'atteindre. Vous pouvez le reconnecter plus tard.",
+      "disconnectAsk": "Déconnecter {name} ? Ce qui s’y passe s’arrête, et votre assistant ne peut plus l’atteindre. Vous pouvez le reconnecter plus tard.",
       "state": {
         "there": "Connecté",
         "paused": "En pause",
-        "away": "Absent"
+        "away": "Hors ligne"
       }
     },
     "imports": {

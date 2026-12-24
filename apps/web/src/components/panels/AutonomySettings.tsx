@@ -133,7 +133,7 @@ function ChangeLine({ change: c }: { change: ModeChange }) {
     <>
       <b className="font-medium">{c.what === "learning" ? tl("name") : t(`who.${c.what}`)}:</b>
       <span className="text-muted">{value(c.from)}</span>
-      <IconArrowRight size={12} className="rtl:rotate-180" role="img" aria-label={t("changes.becomes")} />
+      <IconArrowRight size={12} role="img" aria-label={t("changes.becomes")} />
       <span>{value(c.to)}</span>
     </>
   );

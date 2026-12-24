@@ -81,7 +81,7 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
                 <IconDeviceDesktop size={20} className="shrink-0 text-accent" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{c.name ?? t("unnamed")}</span>
-                  <span className="block truncate text-xs text-muted">
+                  <span className="block text-xs text-muted">
                     {c.rights.folders.length + c.rights.programs.length === 0
                       ? t("nothingAllowed")
                       : t("allows", {
@@ -91,11 +91,7 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
                   </span>
                 </span>
                 <State computer={c} />
-                <IconChevronRight
-                  size={16}
-                  className="shrink-0 text-muted rtl:rotate-180"
-                  aria-hidden="true"
-                />
+                <IconChevronRight size={16} className="shrink-0 text-muted" aria-hidden="true" />
               </button>
             </li>
           ))}
@@ -134,7 +130,7 @@ function Details({ id, onBack }: { id: string; onBack: () => void }) {
         variant="subtle"
         size="compact-sm"
         className="self-start"
-        leftSection={<IconArrowLeft size={14} className="rtl:rotate-180" aria-hidden="true" />}
+        leftSection={<IconArrowLeft size={14} aria-hidden="true" />}
         onClick={onBack}
       >
         {t("all")}
@@ -234,6 +230,15 @@ function Rights({ computer: c }: { computer: Computer }) {
   );
 }
 
+/** Read from left to right, and placed where the lines of the page begin. */
+function Path({ children }: { children: string }) {
+  return (
+    <span className="block font-mono text-xs [overflow-wrap:anywhere]">
+      <bdi>{children}</bdi>
+    </span>
+  );
+}
+
 function Right({
   icon: Icon,
   path,
@@ -249,7 +254,7 @@ function Right({
     <li className="flex items-start gap-3 rounded-xl border border-line px-3 py-2">
       <Icon size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
       <span className="min-w-0">
-        <bdi className="block font-mono text-xs [overflow-wrap:anywhere]">{path}</bdi>
+        <Path>{path}</Path>
         <span className="block text-xs text-muted">
           {what} · {ask}
         </span>
@@ -292,7 +297,7 @@ function Order({ order: o }: { order: ComputerOrder }) {
     <li className="flex flex-wrap items-start justify-between gap-2 py-2">
       <span className="min-w-0 flex-[1_1_260px]">
         <span className="block text-[13px]">{t.has(`did.${o.kind}`) ? t(`did.${o.kind}`) : o.kind}</span>
-        <bdi className="block font-mono text-xs [overflow-wrap:anywhere]">{o.about}</bdi>
+        <Path>{o.about}</Path>
         <span className="block text-xs text-muted">
           {when(o.created_at)}
           {o.approved && ` · ${t("approved")}`}

@@ -90,7 +90,7 @@ function Back({ onClose }: { onClose: () => void }) {
         size="compact-sm"
         variant="subtle"
         color="gray"
-        leftSection={<IconArrowLeft size={14} aria-hidden="true" className="rtl:rotate-180" />}
+        leftSection={<IconArrowLeft size={14} aria-hidden="true" />}
         onClick={onClose}
       >
         {t("close")}

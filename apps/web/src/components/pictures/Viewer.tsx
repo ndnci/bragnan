@@ -78,7 +78,7 @@ export function Viewer({
                   data-off={at === 0 || undefined}
                   onClick={() => go(-1)}
                 >
-                  <IconChevronLeft size={18} className="rtl:-scale-x-100" aria-hidden="true" />
+                  <IconChevronLeft size={18} aria-hidden="true" />
                 </ActionIcon>
               </Tooltip>
             )}
@@ -98,7 +98,7 @@ export function Viewer({
                   data-off={at === pictures.length - 1 || undefined}
                   onClick={() => go(1)}
                 >
-                  <IconChevronRight size={18} className="rtl:-scale-x-100" aria-hidden="true" />
+                  <IconChevronRight size={18} aria-hidden="true" />
                 </ActionIcon>
               </Tooltip>
             )}
