@@ -857,7 +857,7 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
     .await
     .unwrap();
     assert_eq!(told.len(), 1, "{told:?}");
-    assert!(told[0].0.contains("Tally 1.0.0 n'a pas été"), "{told:?}");
+    assert!(told[0].0.contains("Tally 1.0.0 n’a pas été"), "{told:?}");
     assert!(told[0].1.contains("Add a screenshot of the counter."), "{told:?}");
     let (_, ada_sees) = call(&i.app, get("/api/v1/apps/publications", &i.ada)).await;
     assert_eq!(ada_sees, json!([]));

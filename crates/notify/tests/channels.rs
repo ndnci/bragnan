@@ -154,7 +154,7 @@ async fn email_quiet_hours_read_skip_grouping_and_digest() {
     {
         let sent = mailer.sent.lock().unwrap();
         assert_eq!(sent[0].subject, "Appeler maman");
-        assert!(sent[0].text.contains("Ouvrir Bragnan : https://b.example/tasks/"));
+        assert!(sent[0].text.contains("Ouvrir Bragnan\u{a0}: https://b.example/tasks/"));
     }
     assert_eq!(
         statuses(&db, n1).await,
