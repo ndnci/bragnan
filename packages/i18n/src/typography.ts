@@ -17,9 +17,19 @@ function french(text: string): string {
   );
 }
 
-/** Armenian: a sentence ends with ։, which looks like a colon. A text whose English has a colon keeps its own. */
+/**
+ * Armenian: a sentence ends with ։, which looks like a colon. Where the English has a colon of its own, a
+ * translation has one at the same kind of place: before a capital, before a quotation, or at the very end.
+ */
 function armenian(text: string, english: string): string {
-  return english.includes(":") ? text : text.replace(/(?<=[\u0531-\u0587»)}]):(?=\s|$)/gu, "։");
+  return text.replace(/(?<=[\u0531-\u0587»)}]):(?=\s|$)/gu, (sign, at: number) => {
+    if (!english.includes(":")) return "։";
+    const after = text.slice(at + 1).trimStart();
+    if (after === "") return /:\s*$/.test(english) ? sign : "։";
+    if (after.startsWith("«")) return /:\s+["“]/.test(english) ? sign : "։";
+    if (/^[\u0531-\u0556]/u.test(after)) return /:\s+\p{Lu}/u.test(english) ? sign : "։";
+    return sign;
+  });
 }
 
 /** The quotation marks of a language, for those whose texts are written with them. French has its own rule above. */

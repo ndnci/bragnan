@@ -7,7 +7,7 @@ import { typography } from "./typography";
 
 type Tree = { [k: string]: string | Tree };
 
-const FOLDERS = ["", "mobile", "extension", "demo", "../../../crates/notify/messages"];
+const FOLDERS = ["", "mobile", "extension", "desktop", "demo", "../../../crates/notify/messages"];
 
 function load(folder: string, locale: string): Map<string, string> {
   const out = new Map<string, string>();
@@ -35,6 +35,9 @@ describe("the signs of a language", () => {
   it("end an Armenian sentence with its own stop", () => {
     expect(typography("hy", "Բարև:", "Hello.")).toBe("Բարև։");
     expect(typography("hy", "Ջնջել: {part}", "Delete: {part}")).toBe("Ջնջել: {part}");
+    // The colon of the English is elsewhere: these two end sentences.
+    expect(typography("hy", "Բարև: Ջնջել. {part}:", "Hello. Delete: {part}.")).toBe("Բարև։ Ջնջել. {part}։");
+    expect(typography("hy", "Ջնջել:", "Delete:")).toBe("Ջնջել:");
   });
 
   it("quote with the marks of the language", () => {
@@ -57,6 +60,20 @@ describe("the signs of a language", () => {
       );
       expect(here).not.toBe("My Bragnan");
       expect(english).toEqual([]);
+    });
+
+  // The computer's app says which button to press, on the web page or in its own menu: by its real name.
+  for (const locale of locales)
+    it(`name the buttons of the computer's app as ${locale} writes them`, () => {
+      const app = load("desktop", locale);
+      const web = load("", locale);
+      const quoted: [string, string | undefined][] = [
+        ["home.waiting", web.get("pairing.connect.connect")],
+        ["errors.code", app.get("home.connect")],
+        ["errors.other_kind", web.get("pairing.kinds.desktop")],
+        ["notes.staysBody", app.get("tray.quit")],
+      ];
+      for (const [key, button] of quoted) expect(app.get(key)).toContain(button ?? "missing");
     });
 
   // After a change: node scripts/translate.mjs --typography

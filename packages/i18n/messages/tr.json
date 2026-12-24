@@ -4395,10 +4395,10 @@
       "mobile": "Bragnan uygulamasında 'Kodu tara' seçeneğini seçin ve bu QR kodunu tarayın, ardından uygulamanın aynı örnek anahtarını gösterdiğini kontrol edin.",
       "extension": "Bragnan eklentisinde bu adresi ve kodu girin, ardından aynı örnek anahtarını gösterdiğini kontrol edin.",
       "cli": "Bilgisayarınızda şu komutu çalıştırın. Kod göndermeden önce bu sunucunun anahtarını kontrol eder.",
-      "desktop": "Tarayıcınız Bragnan'ı açmasına izin isteyecek: kabul edin, uygulama kendiliğinden bağlanır. Hiçbir şey olmazsa, düğmeye basın veya bu kodu uygulamaya yazın."
+      "desktop": "Tarayıcınız Bragnan'ı açıp açamayacağını sorar: kabul edin, uygulama kendiliğinden bağlanır. Hiçbir şey olmazsa düğmeye basın veya bu kodu uygulamaya yazın."
     },
     "qrAlt": "Bu Bragnan ile bir cihaz eşleştirmek için QR kodu",
-    "install": "Bragnan programı o bilgisayarda henüz yok mu? Kılavuz, Linux ve macOS'ta nasıl kurulacağını anlatıyor.",
+    "install": "bragnan programı o bilgisayarda henüz yok mu? Kılavuz, Linux ve macOS'ta nasıl kurulacağını anlatıyor.",
     "server": "Sunucu",
     "code": "Tek kullanımlık kod",
     "copyCode": "Kodu kopyala",
@@ -4411,19 +4411,19 @@
     "cancel": "İptal",
     "close": "Kapat",
     "devices": "Oturum açılmış cihazlar",
-    "openApp": "Bragnan uygulamasını açın",
+    "openApp": "Bragnan uygulamasını aç",
     "connect": {
-      "title": "Bu bilgisayarı bağlayın",
+      "title": "Bu bilgisayarı bağla",
       "asks": "“{name}” üzerindeki Bragnan uygulaması hesabınıza bağlanmak istiyor.",
       "asksUnnamed": "Bu bilgisayardaki Bragnan uygulaması hesabınıza bağlanmak istiyor.",
       "account": "Hesap: {email}",
-      "gives": "Bragnan'ınızı kendi penceresinde, siz olarak oturum açmış şekilde açar ve bildirimlerinizi gösterir. İstediğiniz zaman Bragnan'ım, Cihazlar bölümünden bağlantıyı kesebilirsiniz.",
+      "gives": "Bragnan'ınızı kendi penceresinde, sizin oturumunuzla açar ve bildirimlerinizi gösterir. Bağlantısını istediğiniz zaman Bragnan'ım, Cihazlar bölümünden kesebilirsiniz.",
       "careful": "Yalnızca bu bilgisayardaki uygulamada az önce bunu istediyseniz devam edin. Bir sayfa veya mesaj sizi buraya yönlendirdiyse bu sayfayı kapatın.",
-      "connect": "Bu bilgisayarı bağlayın",
+      "connect": "Bu bilgisayarı bağla",
       "done": "Bu bilgisayar bağlandı. Bu sayfayı kapatıp uygulamaya dönebilirsiniz.",
-      "invalid": "Bu adres tam değil. Bilgisayarınızda Bragnan uygulamasını açın, Bragnan adresinizi yazın, uygulama bu sayfayı kendiliğinden tekrar açar."
+      "invalid": "Bu adres tam değil. Bilgisayarınızda Bragnan uygulamasını açın, Bragnan'ınızın adresini yazın; uygulama bu sayfayı kendiliğinden yeniden açar."
     },
-    "desktopHelp": "Linux, Windows ve macOS için Bragnan uygulaması, Bragnan'ınızı bildirimler ve bir kısayol ile kendi penceresinde açar. Kurun, ardından içine Bragnan adresinizi yazın: bu yeterlidir. Zaten kurulu mu? Bir kod buradan bağlanmasını sağlar."
+    "desktopHelp": "Linux, Windows ve macOS için Bragnan uygulaması, Bragnan'ınızı kendi penceresinde, bildirimler ve bir klavye kısayoluyla açar. Kurun, ardından içine Bragnan'ınızın adresini yazın: bu yeterlidir. Zaten kurulu mu? Bir kod onu buradan bağlar."
   },
   "people": {
     "forMe": "Sizin için davetler",

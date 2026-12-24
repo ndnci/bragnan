@@ -4395,10 +4395,10 @@
       "mobile": "I Bragnan-appen skal du vælge “Scan koden” og scanne denne QR-kode, og derefter kontrollere, at appen viser den samme instansnøgle.",
       "extension": "I Bragnan-udvidelsen skal du indtaste denne adresse og koden, og derefter kontrollere, at den viser den samme instansnøgle.",
       "cli": "På din computer skal du køre denne kommando. Den kontrollerer nøglen til denne server, før den sender koden.",
-      "desktop": "Din browser spørger, om den må åbne Bragnan: accepter, og appen forbinder sig selv. Hvis intet sker, tryk på knappen, eller indtast denne kode i appen."
+      "desktop": "Din browser spørger, om den må åbne Bragnan: accepter, og appen forbinder sig selv. Hvis der ikke sker noget, så tryk på knappen, eller skriv denne kode i appen."
     },
     "qrAlt": "QR-kode til at parre en enhed med denne Bragnan",
-    "install": "Bragnan-programmet er ikke på den computer endnu? Guiden fortæller, hvordan du installerer det på Linux og macOS.",
+    "install": "Er programmet bragnan ikke på den computer endnu? Guiden fortæller, hvordan du installerer det på Linux og macOS.",
     "server": "Server",
     "code": "Engangskode",
     "copyCode": "Kopier koden",
@@ -4421,9 +4421,9 @@
       "careful": "Fortsæt kun, hvis du lige har bedt om det i appen på denne computer. Hvis en side eller en besked sendte dig hertil, så luk denne side.",
       "connect": "Forbind denne computer",
       "done": "Denne computer er forbundet. Du kan lukke denne side og gå tilbage til appen.",
-      "invalid": "Denne adresse er ikke fuldstændig. Åbn Bragnan-appen på din computer, indtast adressen på din Bragnan, og den åbner denne side igen af sig selv."
+      "invalid": "Denne adresse er ikke fuldstændig. Åbn Bragnan-appen på din computer, skriv adressen på din Bragnan, og så åbner den denne side igen af sig selv."
     },
-    "desktopHelp": "Bragnan-appen til Linux, Windows og macOS åbner din Bragnan i sit eget vindue med notifikationer og en genvej. Installer den, og skriv derefter adressen på din Bragnan i den: det er nok. Allerede installeret? En kode forbinder den herfra."
+    "desktopHelp": "Bragnan-appen til Linux, Windows og macOS åbner din Bragnan i sit eget vindue med notifikationer og en tastaturgenvej. Installer den, og skriv derefter adressen på din Bragnan i den: Det er nok. Allerede installeret? En kode forbinder den herfra."
   },
   "people": {
     "forMe": "Invitationer til dig",

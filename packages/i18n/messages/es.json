@@ -3363,7 +3363,7 @@
       "hint": "Ctrl o ⌘ + S guarda. Tabulador sangra: presiona Escape primero para avanzar con Tabulador.",
       "hintText": "Ctrl o ⌘ + S guarda.",
       "place": "Línea {line}, columna {column}",
-      "tooLarge": "Los archivos de más de {size} se editan en una computadora y luego se suben nuevamente como una nueva versión.",
+      "tooLarge": "Los archivos de más de {size} se editan en un ordenador y luego se suben nuevamente como una nueva versión.",
       "notUtf8": "Este archivo no está escrito en UTF-8. Editarlo aquí lo dañaría: descárgalo y luego sube la nueva versión.",
       "notEditable": "Este archivo no se puede editar aquí.",
       "failed": "No se pudo abrir el archivo. Vuelve atrás e inténtalo de nuevo."
@@ -4385,7 +4385,7 @@
       "mobile": "Teléfono",
       "extension": "Extensión del navegador",
       "cli": "Terminal",
-      "desktop": "Computadora",
+      "desktop": "Ordenador",
       "web": "Navegador"
     },
     "label": "Nombre (opcional)",
@@ -4394,11 +4394,11 @@
     "steps": {
       "mobile": "En la app Bragnan, elige «Escanear el código» y escanea este código QR. Después comprueba que la app muestra la misma clave de instancia.",
       "extension": "En la extensión de Bragnan, escribe esta dirección y el código, y comprueba que muestra la misma clave de instancia.",
-      "cli": "En tu computadora, ejecuta este comando. Verifica la clave de este servidor antes de enviar el código.",
-      "desktop": "Tu navegador pregunta si puede abrir Bragnan: acepta y la aplicación se conecta sola. Si no sucede nada, presiona el botón o escribe este código en la aplicación."
+      "cli": "En tu ordenador, ejecuta este comando. Verifica la clave de este servidor antes de enviar el código.",
+      "desktop": "Tu navegador pregunta si puede abrir Bragnan: acepta y la app se conecta sola. Si no sucede nada, pulsa el botón o escribe este código en la app."
     },
     "qrAlt": "Código QR para vincular un dispositivo con este Bragnan",
-    "install": "¿El programa bragnan no está en esa computadora aún? La guía explica cómo instalarlo en Linux y macOS.",
+    "install": "¿El programa bragnan aún no está en ese ordenador? La guía explica cómo instalarlo en Linux y macOS.",
     "server": "Servidor",
     "code": "Código de un solo uso",
     "copyCode": "Copiar el código",
@@ -4411,19 +4411,19 @@
     "cancel": "Cancelar",
     "close": "Cerrar",
     "devices": "Dispositivos conectados",
-    "openApp": "Abrir la aplicación Bragnan",
+    "openApp": "Abrir la app Bragnan",
     "connect": {
-      "title": "Conectar esta computadora",
-      "asks": "La aplicación Bragnan en “{name}” solicita conectarse a tu cuenta.",
-      "asksUnnamed": "La aplicación Bragnan en esta computadora solicita conectarse a tu cuenta.",
+      "title": "Conectar este ordenador",
+      "asks": "La app Bragnan en «{name}» solicita conectarse a tu cuenta.",
+      "asksUnnamed": "La app Bragnan en este ordenador solicita conectarse a tu cuenta.",
       "account": "Cuenta: {email}",
       "gives": "Abrirá tu Bragnan en su propia ventana, con tu sesión iniciada, y mostrará tus notificaciones. Puedes desconectarla en cualquier momento en Mi Bragnan, Dispositivos.",
-      "careful": "Continúa solo si acabas de solicitarlo en la aplicación de esta computadora. Si una página o un mensaje te trajo aquí, cierra esta página.",
-      "connect": "Conectar esta computadora",
-      "done": "Esta computadora está conectada. Puedes cerrar esta página y volver a la aplicación.",
-      "invalid": "Esta dirección no está completa. Abre la aplicación Bragnan en tu computadora, escribe la dirección de tu Bragnan, y se abrirá esta página nuevamente por sí sola."
+      "careful": "Continúa solo si acabas de pedirlo en la app de este ordenador. Si te ha traído aquí una página o un mensaje, cierra esta página.",
+      "connect": "Conectar este ordenador",
+      "done": "Este ordenador está conectado. Puedes cerrar esta página y volver a la app.",
+      "invalid": "Esta dirección no está completa. Abre la app Bragnan en tu ordenador, escribe la dirección de tu Bragnan y volverá a abrir esta página por sí sola."
     },
-    "desktopHelp": "La aplicación Bragnan para Linux, Windows y macOS abre tu Bragnan en su propia ventana, con notificaciones y un acceso directo. Instálala, luego escribe la dirección de tu Bragnan en ella: eso es suficiente. ¿Ya está instalada? Un código la conecta desde aquí."
+    "desktopHelp": "La app Bragnan para Linux, Windows y macOS abre tu Bragnan en su propia ventana, con notificaciones y un atajo de teclado. Instálala y escribe en ella la dirección de tu Bragnan: con eso basta. ¿Ya está instalada? Un código la conecta desde aquí."
   },
   "people": {
     "forMe": "Invitaciones para ti",
