@@ -23,6 +23,7 @@ interface Web {
   proposals: Texts;
   options: Texts;
   modelChoice: Texts;
+  modelTrouble: Texts;
   voice: Texts & { modes: Texts };
   presence: Texts & { state: Record<string, string>; speech: { approvals: string } };
   hologram: { label: string };
@@ -35,7 +36,7 @@ interface Web {
   waysOut: Texts;
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
-  settings: { tabs: { permissions: string; notifications: string } };
+  settings: { tabs: { permissions: string; notifications: string; import: string } };
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
@@ -115,13 +116,15 @@ function shared() {
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
             models: only(
               web.modelChoice,
-              "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip",
+              "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip readsPictures textOnly",
             ),
+            modelTrouble: { ...web.modelTrouble, choose: web.run.chooseModel },
             voice: {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
             },
             imports: {
+              tab: web.settings.tabs.import,
               ...only(
                 web.agentImports,
                 "title intro sources choose uploading reading history platforms providers status cards check undo",

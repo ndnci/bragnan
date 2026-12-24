@@ -124,7 +124,7 @@ export default function Import() {
 
   return (
     <Screen scroller={screen}>
-      <Stack.Screen options={{ title: t("title") }} />
+      <Stack.Screen options={{ title: t("tab") }} />
       <Note>{t("intro")}</Note>
       <Note>{t("sources")}</Note>
       <Button label={t("choose")} busy={upload.isPending} onPress={() => upload.mutate()} />

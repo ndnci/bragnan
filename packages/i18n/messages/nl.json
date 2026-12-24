@@ -1855,7 +1855,8 @@
       "researchOff": "Zet diepgaand onderzoek uit",
       "over": "Dit verzoek is afgelopen.",
       "researchNotAllowed": "Jouw rol omvat geen diepgaand onderzoek."
-    }
+    },
+    "readsPictures": "Overgestapt op {model}, dat afbeeldingen leest"
   },
   "blocks": {
     "kinds": {
@@ -9337,6 +9338,36 @@
         "all": "Elk model",
         "list": "{count, plural, one {# model} other {# modellen}}"
       }
+    },
+    "readsPictures": "Leest afbeeldingen.",
+    "textOnly": "Leest alleen tekst, geen afbeeldingen."
+  },
+  "modelTrouble": {
+    "title": "De oorspronkelijke fout",
+    "original": "Oorspronkelijke fout bekijken",
+    "hideOriginal": "Oorspronkelijke fout verbergen",
+    "failed": {
+      "auth_failed": "De provider van dit model heeft de sleutel geweigerd. Controleer de sleutel in de modelinstellingen of kies een ander model.",
+      "rate_limited": "De provider van dit model krijgt te veel verzoeken. Probeer het over een minuut opnieuw of kies een ander model.",
+      "quota_exceeded": "Er is geen tegoed meer bij de provider van dit model. Voeg tegoed toe op de site van de provider of kies een ander model.",
+      "bad_request": "De provider van dit model heeft het verzoek geweigerd. Probeer het opnieuw of kies een ander model.",
+      "model_not_found": "De provider biedt dit model niet meer aan, of niet met deze sleutel. Kies een ander model.",
+      "unavailable": "De provider van dit model heeft op dit moment een probleem. Probeer het over een paar minuten opnieuw of kies een ander model.",
+      "network_error": "De server kon de provider van dit model niet bereiken. Probeer het zo opnieuw of kies een ander model.",
+      "destination_blocked": "Deze server mag geen verbinding maken met het adres van dit model. Een beheerder kan dat toestaan.",
+      "protocol_error": "De provider van dit model stuurde een antwoord dat niet te begrijpen was. Probeer het opnieuw of kies een ander model.",
+      "capability_unsupported": "Dit model kan niet wat het verzoek nodig heeft. Kies een ander model.",
+      "model_without_tools": "Dit model kan geen hulpmiddelen gebruiken, en het verzoek heeft die nodig. Kies een ander model.",
+      "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet."
+    },
+    "pictures": {
+      "blind": "{model} leest geen afbeeldingen",
+      "refused": "De afbeeldingen konden niet worden gelezen",
+      "about": "Dit antwoord is zonder je afbeeldingen geschreven.",
+      "again": "Je hebt een model dat ze leest: stel het dezelfde vraag.",
+      "choose": "Kies een model dat afbeeldingen leest en vraag het opnieuw.",
+      "settings": "Kies in de modelinstellingen een model dat afbeeldingen leest en vraag het opnieuw.",
+      "with": "Vraag het aan {model}"
     }
   },
   "tools": {

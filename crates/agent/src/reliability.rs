@@ -151,6 +151,28 @@ pub fn refuses_tools(provider: Option<Uuid>, model: &str) -> bool {
     })
 }
 
+/// The models that refused pictures, the same way (ADR-0145).
+static WITHOUT_PICTURES: LazyLock<Mutex<HashMap<(Uuid, String), Instant>>> = LazyLock::new(Mutex::default);
+
+/// A model just said that it does not see pictures.
+pub fn refused_pictures(provider: Option<Uuid>, model: &str) {
+    let Some(provider) = provider else { return };
+    let mut without = WITHOUT_PICTURES.lock().unwrap_or_else(PoisonError::into_inner);
+    without.retain(|_, until| *until > Instant::now());
+    without.insert((provider, model.to_owned()), Instant::now() + NO_TOOLS);
+}
+
+/// Whether a model said not long ago that it does not see pictures.
+pub fn refuses_pictures(provider: Option<Uuid>, model: &str) -> bool {
+    provider.is_some_and(|provider| {
+        WITHOUT_PICTURES
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .get(&(provider, model.to_owned()))
+            .is_some_and(|until| *until > Instant::now())
+    })
+}
+
 /// An action the run asked for, as the guard sees it.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Action {

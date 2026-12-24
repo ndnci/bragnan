@@ -112,6 +112,7 @@ its Conventional Commits.
 - In the phone app, a PDF, a video or a sound you send is a small card with its icon, as in the browser, and no longer its name in grey.
 - **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
   buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
+- **On Android, the keyboard no longer hides what you write**: the message box and the forms stay above it.
 
 ### Settings
 - **Bragnan proposes the setting that is in its way.** When something is off, not set up or set too low for what you asked, a
@@ -147,11 +148,19 @@ its Conventional Commits.
 - **Before an app is published, what is personal in it is shown**: an address, a phone number, your name. Have it corrected, or send it
   as it is.
 
+### When a model does not answer
+- **Errors are said in plain words**, in your language, with what you can do: the key was refused, there is no credit left, the
+  provider has a problem… **See the original error** shows what the provider answered, word for word.
+- On the phone too, with the same buttons: try again, or choose another model.
+
 ### Pictures
 - **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
   Files. In the browser and in the phone app.
 - **Bragnan shows pictures of web pages in galleries too**, all at a glance or one after the other, with the page each one comes
   from. Large, they follow one another with arrows, the keyboard or a finger, and a counter says where you are.
+- **A picture never makes a request fail any more.** When your model reads text alone, another of your models that reads pictures
+  answers. Without one, Bragnan answers, says that it did not see the picture, and a button asks a model that reads them. The list of
+  models says which ones do. Very large photos are made smaller by themselves.
 - No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
   it could hide.
 - The phone app shows the pictures of cards on Android again: it asked for them without its access.
@@ -249,6 +258,7 @@ its Conventional Commits.
 ### Demo
 - **An inbox and files to try**, on the web too: an action to allow or to refuse, reminders, and documents in folders, which open,
   can be changed, moved, and saved on your device.
+- The bubble beside the sphere keeps its round corners when the demo is shown inside another page, as on bragnan.com.
 
 ## 0.9.0 — 2026-12-23
 

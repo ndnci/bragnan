@@ -33,33 +33,39 @@ export function Screen({
   const body = <View style={styles.body}>{children}</View>;
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: t.bg }]} edges={["left", "right", "bottom"]}>
-      {scroll ? (
+      {!scroll ? (
+        body
+      ) : Platform.OS === "ios" ? (
         <ScrollView ref={scroller} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
           {body}
         </ScrollView>
       ) : (
-        body
+        <AboveKeyboard>
+          <ScrollView ref={scroller} keyboardShouldPersistTaps="handled">
+            {body}
+          </ScrollView>
+        </AboveKeyboard>
       )}
     </SafeAreaView>
   );
 }
 
 /**
- * Keeps what it holds above the keyboard, on an iPhone: how far down the screen it starts is measured,
- * since what is above it (a header, a notice) is not in what the system says of the keyboard. Android
- * counts the open keyboard in the safe area at the bottom, which the screens and the tabs leave free.
+ * Keeps what it holds above the keyboard: how far down the screen it starts is measured, since what is
+ * above it (a header, a notice) is not in what the system says of the keyboard. The safe area at the
+ * bottom does not count the keyboard, on Android either. Where the system makes the window smaller by
+ * itself, nothing is under the keyboard any more and nothing is added.
  */
 export function AboveKeyboard({ children }: { children: ReactNode }) {
   const box = useRef<HostInstance>(null);
   const [top, setTop] = useState(0);
   return (
-    <View ref={box} style={styles.fill} onLayout={() => box.current?.measureInWindow((_x, y) => setTop(y))}>
-      <KeyboardAvoidingView
-        style={styles.fill}
-        behavior="padding"
-        enabled={Platform.OS === "ios"}
-        keyboardVerticalOffset={top}
-      >
+    <View
+      ref={box}
+      style={styles.fill}
+      onLayout={() => box.current?.measure((_x, _y, _w, _h, _left, top) => setTop(top))}
+    >
+      <KeyboardAvoidingView style={styles.fill} behavior="padding" keyboardVerticalOffset={top}>
         {children}
       </KeyboardAvoidingView>
     </View>

@@ -68,6 +68,18 @@ async function readTo(text: Locator, share: number) {
 const whole = (page: Page) => page.getByTestId("answer-full");
 const text = (within: Locator) => within.getByRole("group", { name: "Text of the answer" });
 
+/**
+ * Opens the answer over the whole window. Its card still goes up to its place when the first words come: a
+ * press at that moment may miss the button, and is made again, as a person does.
+ */
+async function openWhole(page: Page) {
+  const button = page.getByTestId("answer-card").getByRole("button", { name: "Full screen" });
+  await expect(async () => {
+    if ((await whole(page).count()) === 0) await button.click({ timeout: 5_000 });
+    await expect(whole(page)).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 30_000 });
+}
+
 /** The answer over the whole window, from its start to its end: the way out and the ends are always there. */
 async function readWhole(page: Page) {
   const full = whole(page);
@@ -106,7 +118,7 @@ for (const [screen, use] of Object.entries(SCREENS)) {
         return (Math.min(bottom, box.top) - Math.max(top, 0)) / innerHeight;
       });
       expect(seen).toBeGreaterThan(1 / 3);
-      await card.getByRole("button", { name: "Full screen" }).click();
+      await openWhole(page);
       await expect(whole(page).locator(".view")).toHaveCount(PARTS.length, { timeout: 20_000 });
       await readWhole(page);
       await expect(whole(page).getByText(LAST)).toBeInViewport();
@@ -117,7 +129,7 @@ for (const [screen, use] of Object.entries(SCREENS)) {
 
     test("the whole window follows what is written, and can be left meanwhile", async ({ page }) => {
       await ask(page, [...started, answer(WORDS.join("\n\n")), succeeded]);
-      await page.getByTestId("answer-card").getByRole("button", { name: "Full screen" }).click();
+      await openWhole(page);
       const full = whole(page);
       // The mouse still rests where the button was, over the text now: the last words are followed all the same.
       await expect(full.getByRole("button", { name: "Go to the start" })).toBeVisible({ timeout: 30_000 });
