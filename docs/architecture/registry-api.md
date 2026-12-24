@@ -232,13 +232,19 @@ A request whose signature does not verify gets `401` with code `bad_signature`.
 `review` is optional: what the instance's own security review found in an app written there
 ([ADR-0115](adr/0115-security-review-of-apps.md)), in English. `severity` is `critical`, `high`, `medium` or
 `low` (an app with a `critical` finding is not sent), `topic` is `permissions`, `network`, `secrets`, `hidden`,
-`instructions`, `injection` or `other`, `path` and `line` may be `null`; at most 40 findings of 600 characters.
+`instructions`, `injection`, `personal` or `other`, `path` and `line` may be `null`; at most 40 findings of 600 characters.
+`personal` (0.10) is something about the author or people they know, which they chose to send all the same: reviewers
+ask themselves whether everybody should see it.
 It helps the reviewers and proves nothing: a catalog never accepts a package because of it, and treats its texts
 as written by a stranger.
 
 The package must be schema 2 (README, categories, Bragnan range), signed by its publisher key,
 with at least one screenshot and a homepage or author link. Later versions of an app must be
 signed by the same publisher key as the first one.
+
+From 0.10, an app may be a **page** (`page` in the manifest, [reference](../apps/manifest.md#a-page-without-code)): a Markdown
+file with views, and the APIs it needs with what it reads and sends there. It has no `ui`. A catalog that does not know `page` refuses
+the package with `422`.
 
 A **skill** (`"kind": "skill"`) follows these rules instead of those on screenshots and links:
 
