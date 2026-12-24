@@ -102,6 +102,21 @@ Skabeloner til **Coolify**, **Dokploy** og **OpenShip** findes i [`deploy/platfo
 
 I hvile bruger de fire tjenester omkring 150 MiB hukommelse tilsammen; se [Ressourceforbrug](docs/operations/resources.md) for målinger i hvile og under belastning.
 
+<!-- from 404e9eb7a8f8 -->
+## Skift fra en anden assistent
+
+Det, du har bygget andre steder, følger med dig: samtaler, hukommelse, instruktioner, færdigheder, automatiseringer, opgaver, filer og nøgler.
+
+1. Giv Bragnan den fil, den anden assistent eksporterer, eller lad den hente mappen fra din server over SSH.
+2. Den ser selv, hvilken assistent den kommer fra, og viser, hvad den fandt, og hvor hver ting kommer hen.
+3. Fjern flueben ved det, du ikke vil have, og tryk derefter på **Importer**.
+
+Den læser data fra 24 assistenter: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan og
+Chatbox. Det, du har, bliver sikkerhedskopieret lige før, en import kan fortrydes, og automatiseringer er sat på pause, når de kommer. Det originale arkiv
+opbevares krypteret, indtil du sletter det. [Vejledningen](docs/guide/import-from-another-assistant.md) forklarer, hvordan du får filen
+fra hver enkelt, og hvad nogle af dem ikke tager med i den.
+
 <!-- from 1f497189a5c1 -->
 ## Hvad den gør
 
@@ -249,14 +264,15 @@ sårbarheder privat, som beskrevet i [SECURITY.md](SECURITY.md).
 funktion, modeller og omkostninger, sikkerhedskopier og gendannelser, parring af enheder, udvikling af apps, API'et, sikkerhed
 og arkitektur. Du finder kilderne i [`docs/`](docs); `make docs-dev` serverer dem lokalt.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Fællesskab
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: stil et spørgsmål, få hjælp til en installation, vis hvad du har lavet.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: rapporter en fejl eller foreslå en idé. Et sikkerhedsproblem går gennem
   [SECURITY.md](SECURITY.md), aldrig en offentlig issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: giv et beløb én gang eller hver måned til NDNCI, organisationen bag Bragnan, hvis du har glæde af det.
 
-I appen er begge under **Min Bragnan → Support**.
+I appen er alle tre under **Min Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Bidrag

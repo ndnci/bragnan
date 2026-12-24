@@ -54,6 +54,7 @@
     "greetingNamed": "Vad tänker du på, {name}?",
     "start": "Jag vet inte var jag ska börja",
     "startAsk": "Jag vet inte var jag ska börja. Lär känna mig så att du kan hjälpa mig.",
+    "fromAnother": "Jag kommer från en annan assistent",
     "state": {
       "idle": "Redo",
       "listening": "Lyssnar",
@@ -11571,6 +11572,11 @@
       "about": "Rapportera en bugg eller föreslå en idé. Ange vilken version du kör och vad du gjorde precis innan.",
       "open": "Öppna GitHub"
     },
-    "careful": "Båda är offentliga: skriv aldrig ett lösenord, en nyckel eller en privat konversation där. Hittat ett säkerhetsproblem? <private>Rapportera det privat</private>."
+    "careful": "Båda är offentliga: skriv aldrig ett lösenord, en nyckel eller en privat konversation där. Hittat ett säkerhetsproblem? <private>Rapportera det privat</private>.",
+    "sponsor": {
+      "title": "Stöd Bragnan",
+      "intro": "Bragnan är gratis och öppen källkod. Om du har nytta av det kan du ge en gång eller varje månad på GitHub Sponsors, till NDNCI, organisationen som gör det.",
+      "open": "Stöd på GitHub"
+    }
   }
 }
