@@ -73,6 +73,7 @@ pub struct Upgrade {
     pub plan: String,
     pub price: Price,
     #[serde(default)]
+    #[schema(required = true)]
     pub limits: Limits,
     pub url: String,
 }
@@ -104,6 +105,7 @@ pub struct Subscription {
     #[serde(default)]
     pub changing_to: Option<String>,
     #[serde(default)]
+    #[schema(required = true)]
     pub limits: Limits,
     /// The instance has its server to itself.
     #[serde(default)]
@@ -113,8 +115,10 @@ pub struct Subscription {
     pub credit: Option<Money>,
     /// The larger plans, the nearest first; empty when a change is not possible now.
     #[serde(default)]
+    #[schema(required = true)]
     pub upgrades: Vec<Upgrade>,
     #[serde(default)]
+    #[schema(required = true)]
     pub links: Links,
 }
 

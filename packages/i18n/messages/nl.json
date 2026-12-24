@@ -1318,6 +1318,7 @@
       "title": "AI-tegoed",
       "intro": "Wat er nog over is voor de modellen die bij jouw hosting horen.",
       "empty": "Leeg",
+      "emptyAbout": "Er is niets meer over: deze modellen antwoorden weer zodra er tegoed is.",
       "add": "Tegoed toevoegen"
     },
     "larger": {

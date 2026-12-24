@@ -4419,6 +4419,43 @@
         }
       }
     },
+    "/api/v1/admin/subscription": {
+      "get": {
+        "tags": [
+          "hosting"
+        ],
+        "operationId": "getInstanceSubscription",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceSubscription"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/updates": {
       "get": {
         "tags": [
@@ -41567,6 +41604,197 @@
           "chunk"
         ]
       },
+      "HostedInterval": {
+        "type": "string",
+        "enum": [
+          "month",
+          "year"
+        ]
+      },
+      "HostedLimits": {
+        "type": "object",
+        "description": "What a plan gives; `null` when it has no such limit.",
+        "properties": {
+          "disk_gb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "people": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "People on the instance, its owner included.",
+            "minimum": 0
+          }
+        }
+      },
+      "HostedLinks": {
+        "type": "object",
+        "description": "Pages of the hosting service.",
+        "properties": {
+          "credit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payments": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The invoices and the card."
+          }
+        }
+      },
+      "HostedMoney": {
+        "type": "object",
+        "required": [
+          "cents",
+          "currency"
+        ],
+        "properties": {
+          "cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217."
+          }
+        }
+      },
+      "HostedPrice": {
+        "type": "object",
+        "required": [
+          "cents",
+          "currency",
+          "interval"
+        ],
+        "properties": {
+          "cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "interval": {
+            "$ref": "#/components/schemas/HostedInterval"
+          }
+        }
+      },
+      "HostedStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "payment_failed",
+          "ending"
+        ]
+      },
+      "HostedSubscription": {
+        "type": "object",
+        "description": "The subscription as the hosting service tells it.",
+        "required": [
+          "plan",
+          "price",
+          "status",
+          "limits",
+          "upgrades",
+          "links"
+        ],
+        "properties": {
+          "changing_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The plan the instance is being moved to at this moment."
+          },
+          "credit": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/HostedMoney",
+                "description": "What is left for the models supplied with the hosting."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ends_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/HostedLimits"
+          },
+          "links": {
+            "$ref": "#/components/schemas/HostedLinks"
+          },
+          "own_server": {
+            "type": "boolean",
+            "description": "The instance has its server to itself."
+          },
+          "plan": {
+            "type": "string"
+          },
+          "price": {
+            "$ref": "#/components/schemas/HostedPrice"
+          },
+          "renews_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The next payment."
+          },
+          "status": {
+            "$ref": "#/components/schemas/HostedStatus"
+          },
+          "upgrades": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HostedUpgrade"
+            },
+            "description": "The larger plans, the nearest first; empty when a change is not possible now."
+          }
+        }
+      },
+      "HostedUpgrade": {
+        "type": "object",
+        "description": "A larger plan. Its page, at the hosting service, asks to confirm: opening it changes nothing.",
+        "required": [
+          "plan",
+          "price",
+          "limits",
+          "url"
+        ],
+        "properties": {
+          "limits": {
+            "$ref": "#/components/schemas/HostedLimits"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "price": {
+            "$ref": "#/components/schemas/HostedPrice"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
       "ImportReport": {
         "type": "object",
         "required": [
@@ -42175,6 +42403,25 @@
           }
         }
       },
+      "InstanceDiskUse": {
+        "type": "object",
+        "required": [
+          "used_bytes",
+          "total_bytes"
+        ],
+        "properties": {
+          "total_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "used_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
       "InstanceDomain": {
         "type": "object",
         "description": "A domain of the instance, as administrators see it.",
@@ -42656,6 +42903,47 @@
           },
           "version": {
             "type": "string"
+          }
+        }
+      },
+      "InstanceSubscription": {
+        "type": "object",
+        "description": "The subscription of this instance, and what it uses of it.",
+        "required": [
+          "account_url",
+          "people"
+        ],
+        "properties": {
+          "account_url": {
+            "type": "string",
+            "description": "The page of the hosting account, where everything can be managed."
+          },
+          "disk": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceDiskUse",
+                "description": "Read on the disk of the server, when the instance has it to itself."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "people": {
+            "type": "integer",
+            "format": "int64",
+            "description": "People with an active account here."
+          },
+          "subscription": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/HostedSubscription",
+                "description": "`null` when the hosting service did not answer: the page of the account still does."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -45229,7 +45517,8 @@
           "user",
           "role",
           "workspaces",
-          "instance_halted"
+          "instance_halted",
+          "hosting_subscription"
         ],
         "properties": {
           "agent": {
@@ -45241,6 +45530,17 @@
                 "type": "null"
               }
             ]
+          },
+          "hosting_account_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody\nelse is told, and an instance people host themselves has none."
+          },
+          "hosting_subscription": {
+            "type": "boolean",
+            "description": "The service that hosts this instance also tells it the subscription: the owner has the screen\nAdministration, Subscription."
           },
           "instance_halted": {
             "type": "boolean",
@@ -45258,13 +45558,6 @@
             "items": {
               "$ref": "#/components/schemas/WorkspaceDto"
             }
-          },
-          "hosting_account_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody\nelse is told, and an instance people host themselves has none."
           }
         }
       },
@@ -47428,6 +47721,10 @@
           "enabled": {
             "type": "boolean"
           },
+          "first": {
+            "type": "boolean",
+            "description": "The provider is the account of who hosts this instance (ADR-0148): most people here have no\npassword of their own, so the sign-in page offers it first."
+          },
           "name": {
             "type": [
               "string",
@@ -47438,10 +47735,6 @@
           "owner_sign_in": {
             "type": "boolean",
             "description": "Nobody has set this instance up, and it expects its owner to arrive through the provider:\nthe setup page offers the button instead of asking for a setup link."
-          },
-          "first": {
-            "type": "boolean",
-            "description": "The provider is the account of who hosts this instance (ADR-0148): most people here have no\npassword of their own, so the sign-in page offers it first."
           }
         }
       },
@@ -59032,6 +59325,10 @@
     {
       "name": "domains",
       "description": "The instance's own domains, proved through DNS (ADR-0075)"
+    },
+    {
+      "name": "hosting",
+      "description": "The subscription of an instance that a service hosts, read at that service (ADR-0148)"
     },
     {
       "name": "health",

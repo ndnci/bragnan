@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Badge, Button, Progress } from "@mantine/core";
+import { Alert, Button, Progress } from "@mantine/core";
 import {
   IconArrowUp,
   IconCreditCard,
@@ -263,9 +263,9 @@ function Credit({
       intro={t("intro")}
       badge={
         credit.cents === 0 && (
-          <Badge size="sm" variant="light" color="red">
+          <InfoBadge size="sm" variant="light" color="red" info={t("emptyAbout")}>
             {t("empty")}
-          </Badge>
+          </InfoBadge>
         )
       }
       actions={

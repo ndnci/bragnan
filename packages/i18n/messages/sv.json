@@ -1318,6 +1318,7 @@
       "title": "AI-kredit",
       "intro": "Vad som finns kvar för modellerna som ingår i din hosting.",
       "empty": "Tom",
+      "emptyAbout": "Inget finns kvar: dessa modeller svarar igen när det finns kredit.",
       "add": "Lägg till kredit"
     },
     "larger": {

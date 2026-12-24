@@ -1318,6 +1318,7 @@
       "title": "Crédit IA",
       "intro": "Ce qu'il reste pour les modèles inclus dans votre hébergement.",
       "empty": "Vide",
+      "emptyAbout": "Il ne reste plus rien : ces modèles répondront à nouveau lorsqu’il y aura du crédit.",
       "add": "Ajouter du crédit"
     },
     "larger": {

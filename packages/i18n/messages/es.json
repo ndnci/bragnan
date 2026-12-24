@@ -1318,6 +1318,7 @@
       "title": "Crédito de IA",
       "intro": "Lo que queda para los modelos que vienen con tu hosting.",
       "empty": "Vacío",
+      "emptyAbout": "No queda nada: estos modelos vuelven a responder una vez que haya crédito.",
       "add": "Añadir crédito"
     },
     "larger": {

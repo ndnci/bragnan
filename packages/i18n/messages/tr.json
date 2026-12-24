@@ -1318,6 +1318,7 @@
       "title": "Yapay zeka kredisi",
       "intro": "Hosting'inizle birlikte gelen modeller için kalan miktar.",
       "empty": "Boş",
+      "emptyAbout": "Hiçbir şey kalmadı: bu modeller, kredi olduğunda tekrar yanıt verir.",
       "add": "Kredi ekleyin"
     },
     "larger": {

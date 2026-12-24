@@ -228,8 +228,11 @@ mod tests {
         assert!(admin.len() > 80);
         for (m, p) in admin {
             let ok = match needs(&m, &p) {
-                // `owners` is the line for what has none.
-                One(c) => c.administration() && c != C::Owners,
+                // `owners` is the line for what has none: what is really theirs has a line that says so.
+                One(C::Owners) => LINES.iter().any(|(on, line, _)| {
+                    *line != "/admin" && under(p.trim_start_matches("/api/v1"), line) && on.covers(&m)
+                }),
+                One(c) => c.administration(),
                 Any(list) => list.iter().all(|c| c.administration()),
                 Nothing => false,
             };

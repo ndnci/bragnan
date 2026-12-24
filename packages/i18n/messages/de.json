@@ -1318,6 +1318,7 @@
       "title": "KI-Guthaben",
       "intro": "Was für die Modelle übrig ist, die mit deinem Hosting kommen.",
       "empty": "Leer",
+      "emptyAbout": "Nichts ist übrig: Diese Modelle antworten wieder, sobald Guthaben vorhanden ist.",
       "add": "Guthaben aufladen"
     },
     "larger": {

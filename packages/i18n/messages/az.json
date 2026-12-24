@@ -1318,6 +1318,7 @@
       "title": "AI krediti",
       "intro": "Hostinginizlə gələn modellər üçün qalan məbləğ.",
       "empty": "Boş",
+      "emptyAbout": "Heç nə qalmayıb: bu modellər kredit olduqda yenidən cavab verir.",
       "add": "Kredit əlavə edin"
     },
     "larger": {

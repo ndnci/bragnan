@@ -1318,6 +1318,7 @@
       "title": "AI-kreditt",
       "intro": "Hva som er igjen for modellene som følger med vertstjenesten din.",
       "empty": "Tom",
+      "emptyAbout": "Ingenting er igjen: disse modellene svarer igjen når det er kreditt.",
       "add": "Legg til kreditt"
     },
     "larger": {

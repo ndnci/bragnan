@@ -1318,6 +1318,7 @@
       "title": "Credito AI",
       "intro": "Quanto rimane per i modelli inclusi nel tuo hosting.",
       "empty": "Vuoto",
+      "emptyAbout": "Non è rimasto nulla: questi modelli rispondono di nuovo quando c’è credito.",
       "add": "Aggiungi credito"
     },
     "larger": {

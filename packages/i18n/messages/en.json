@@ -1318,6 +1318,7 @@
       "title": "AI credit",
       "intro": "What is left for the models that come with your hosting.",
       "empty": "Empty",
+      "emptyAbout": "Nothing is left: these models answer again once there is credit.",
       "add": "Add credit"
     },
     "larger": {

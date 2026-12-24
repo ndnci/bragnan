@@ -1318,6 +1318,7 @@
       "title": "AI-krediitti",
       "intro": "Mitä on jäljellä malleille, jotka tulevat hostingisi mukana.",
       "empty": "Tyhjä",
+      "emptyAbout": "Mitään ei ole jäljellä: nämä mallit vastaavat uudelleen, kun krediittiä on taas.",
       "add": "Lisää krediittiä"
     },
     "larger": {
