@@ -4385,7 +4385,8 @@
     "failed": "A ligação não funcionou. Tente novamente."
   },
   "account": {
-    "menu": "Menu da conta de {name}"
+    "menu": "Menu da conta de {name}",
+    "subscription": "Assinatura e conta"
   },
   "admin": {
     "onlyAdmins": "O seu cargo não abre nada da Administração. Peça a alguém que gerencia pessoas nesta instância."

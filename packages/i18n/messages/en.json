@@ -4385,7 +4385,8 @@
     "failed": "Linking did not work. Try again."
   },
   "account": {
-    "menu": "Account menu for {name}"
+    "menu": "Account menu for {name}",
+    "subscription": "Subscription and account"
   },
   "admin": {
     "onlyAdmins": "Your role opens nothing of Administration. Ask someone who manages people on this instance."

@@ -4385,7 +4385,8 @@
     "failed": "Tilknytningen virkede ikke. Prøv igen."
   },
   "account": {
-    "menu": "Kontomenu for {name}"
+    "menu": "Kontomenu for {name}",
+    "subscription": "Abonnement og konto"
   },
   "admin": {
     "onlyAdmins": "Din rolle åbner intet i Administration. Spørg en, der administrerer personer på denne instans."

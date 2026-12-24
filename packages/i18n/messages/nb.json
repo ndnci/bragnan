@@ -4385,7 +4385,8 @@
     "failed": "Tilkoblingen fungerte ikke. Prøv igjen."
   },
   "account": {
-    "menu": "Kontomeny for {name}"
+    "menu": "Kontomeny for {name}",
+    "subscription": "Abonnement og konto"
   },
   "admin": {
     "onlyAdmins": "Rollen din åpner ingenting i Administrasjon. Spør noen som administrerer personer på denne instansen."

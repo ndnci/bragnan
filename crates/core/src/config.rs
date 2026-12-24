@@ -464,6 +464,10 @@ pub struct Config {
     /// service runs it (`BRAGNAN_CLOUD_DOMAINS_URL`, ADR-0075): Administration → Domains then
     /// links there instead of adding domains itself.
     pub cloud_domains_url: Option<String>,
+    /// The page of the hosting account where the owner finds what they pay for, when a hosting service
+    /// runs this instance (`BRAGNAN_CLOUD_ACCOUNT_URL`, ADR-0148): the menu of the owner then has a line
+    /// that leads there, and signing in offers the hosting account first.
+    pub cloud_account_url: Option<String>,
     /// Backups are made by whoever hosts this instance (`BRAGNAN_BACKUPS_BY_HOST`): Health does
     /// not ask for any.
     pub backups_by_host: bool,
@@ -1569,6 +1573,10 @@ impl Config {
             Some(_) => Some(api_url_from(&get, "BRAGNAN_CLOUD_DOMAINS_URL", "", mode)?),
             None => None,
         };
+        let cloud_account_url = match get("BRAGNAN_CLOUD_ACCOUNT_URL").filter(|v| !v.trim().is_empty()) {
+            Some(_) => Some(api_url_from(&get, "BRAGNAN_CLOUD_ACCOUNT_URL", "", mode)?),
+            None => None,
+        };
         let backups_by_host = parse_or(&get, "BRAGNAN_BACKUPS_BY_HOST", false)?;
         if sandbox.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
             return Err(ConfigError::Invalid {
@@ -1787,6 +1795,7 @@ impl Config {
             relaynest,
             dns_json_url,
             cloud_domains_url,
+            cloud_account_url,
             backups_by_host,
             platform,
             voice,
@@ -5409,8 +5418,21 @@ mod tests {
         assert!(with(&[path, ("BRAGNAN_RELAYNEST_TOKEN", token)]).is_err());
         // DNS lookups go to an HTTPS endpoint in production.
         assert!(with(&[("BRAGNAN_DNS_JSON_URL", "http://dns.example.test/q")]).is_err());
-        // The hosting account's page for domains is an https:// address, and optional.
-        assert!(with(&[]).is_ok_and(|c| c.cloud_domains_url.is_none()));
+        // The pages of the hosting account are https:// addresses, and optional.
+        assert!(with(&[]).is_ok_and(|c| c.cloud_domains_url.is_none() && c.cloud_account_url.is_none()));
+        let account = "BRAGNAN_CLOUD_ACCOUNT_URL";
+        assert!(
+            with(&[(account, "https://cloud.example.org/account")])
+                .is_ok_and(|c| c.cloud_account_url.as_deref() == Some("https://cloud.example.org/account"))
+        );
+        assert!(with(&[(account, " ")]).is_ok_and(|c| c.cloud_account_url.is_none()));
+        for bad in [
+            "http://cloud.example.org/account",
+            "javascript:alert(1)",
+            "/account",
+        ] {
+            assert!(with(&[(account, bad)]).is_err(), "{bad}");
+        }
         assert!(
             with(&[(
                 "BRAGNAN_CLOUD_DOMAINS_URL",

@@ -4385,7 +4385,8 @@
     "failed": "Il collegamento non ha funzionato. Riprova."
   },
   "account": {
-    "menu": "Menu dell’account di {name}"
+    "menu": "Menu dell’account di {name}",
+    "subscription": "Abbonamento e account"
   },
   "admin": {
     "onlyAdmins": "Il tuo ruolo non apre nulla dell'Amministrazione. Chiedi a qualcuno che gestisce le persone su questa istanza."

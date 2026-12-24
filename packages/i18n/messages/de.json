@@ -4385,7 +4385,8 @@
     "failed": "Das Verknüpfen hat nicht funktioniert. Versuche es erneut."
   },
   "account": {
-    "menu": "Kontomenü von {name}"
+    "menu": "Kontomenü von {name}",
+    "subscription": "Abo und Konto"
   },
   "admin": {
     "onlyAdmins": "Deine Rolle öffnet nichts in der Verwaltung. Bitte jemanden, der auf dieser Instanz Personen verwaltet."

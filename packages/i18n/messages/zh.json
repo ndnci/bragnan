@@ -4385,7 +4385,8 @@
     "failed": "关联失败。请重试。"
   },
   "account": {
-    "menu": "{name} 的账户菜单"
+    "menu": "{name} 的账户菜单",
+    "subscription": "订阅与账户"
   },
   "admin": {
     "onlyAdmins": "您的角色无法访问任何管理功能。请向管理此实例人员的人请求。"

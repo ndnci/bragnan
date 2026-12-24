@@ -4385,7 +4385,8 @@
     "failed": "La liaison n’a pas fonctionné. Réessayez."
   },
   "account": {
-    "menu": "Menu du compte de {name}"
+    "menu": "Menu du compte de {name}",
+    "subscription": "Abonnement et compte"
   },
   "admin": {
     "onlyAdmins": "Votre rôle n’ouvre rien de l’Administration. Demandez à une personne qui gère les comptes de cette instance."

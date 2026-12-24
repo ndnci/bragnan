@@ -11,6 +11,11 @@ its Conventional Commits.
   you did it. When several administrators were asked, one answer is enough. What waits for your decision stays unread until you
   decide. Turn it off in **My Bragnan → Notifications**, or ask Bragnan to.
 
+### Hosted instances
+- **A way back to your subscription.** When a service hosts your Bragnan, the menu of your picture has **Subscription and
+  account**, which opens your account there. Only the owner sees it, and an instance you host yourself has none. The sign-in
+  page of a hosted instance also offers that account first.
+
 ### Assistant
 - **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
   English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.

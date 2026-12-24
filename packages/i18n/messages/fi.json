@@ -4385,7 +4385,8 @@
     "failed": "Linkitys ei onnistunut. Yritä uudelleen."
   },
   "account": {
-    "menu": "Tilin valikko käyttäjälle {name}"
+    "menu": "Tilin valikko käyttäjälle {name}",
+    "subscription": "Tilaus ja tili"
   },
   "admin": {
     "onlyAdmins": "Roolisi ei avaa mitään hallinnosta. Pyydä jotakuta, joka hallinnoi ihmisiä tässä instanssissa."

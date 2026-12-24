@@ -43652,6 +43652,13 @@
             "items": {
               "$ref": "#/components/schemas/WorkspaceDto"
             }
+          },
+          "hosting_account_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody\nelse is told, and an instance people host themselves has none."
           }
         }
       },
@@ -45479,7 +45486,8 @@
         "type": "object",
         "required": [
           "enabled",
-          "owner_sign_in"
+          "owner_sign_in",
+          "first"
         ],
         "properties": {
           "enabled": {
@@ -45495,6 +45503,10 @@
           "owner_sign_in": {
             "type": "boolean",
             "description": "Nobody has set this instance up, and it expects its owner to arrive through the provider:\nthe setup page offers the button instead of asking for a setup link."
+          },
+          "first": {
+            "type": "boolean",
+            "description": "The provider is the account of who hosts this instance (ADR-0148): most people here have no\npassword of their own, so the sign-in page offers it first."
           }
         }
       },

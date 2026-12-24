@@ -4385,7 +4385,8 @@
     "failed": "Bağlantı kurulamadı. Tekrar deneyin."
   },
   "account": {
-    "menu": "{name} için hesap menüsü"
+    "menu": "{name} için hesap menüsü",
+    "subscription": "Abonelik ve hesap"
   },
   "admin": {
     "onlyAdmins": "Rolünüz Yönetim bölümünü açmıyor. Bu örnekteki kişileri yöneten birine sorun."

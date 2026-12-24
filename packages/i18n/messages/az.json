@@ -4385,7 +4385,8 @@
     "failed": "Bağlantı işləmədi. Yenidən cəhd edin."
   },
   "account": {
-    "menu": "{name} üçün hesab menyusu"
+    "menu": "{name} üçün hesab menyusu",
+    "subscription": "Abunəlik və hesab"
   },
   "admin": {
     "onlyAdmins": "Rolunuz Administrasiyanın heç bir hissəsini açmır. Bu nümunədə insanları idarə edən birindən xahiş edin."

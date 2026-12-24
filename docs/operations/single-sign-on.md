@@ -52,3 +52,20 @@ BRAGNAN_OIDC_CREATE_ACCOUNTS=false
 One setting exists only there: `BRAGNAN_OIDC_OWNER_SUBJECT`, the provider's subject (`sub`) of the
 person a new instance is for. While nobody is set up, their first sign-in creates the first
 administrator, without a setup link.
+
+## When you host Bragnan for others
+
+A service that runs instances for its customers signs them in with its own accounts, and sets the page of
+those accounts where a customer finds their subscription (ADR-0148):
+
+```env
+BRAGNAN_CLOUD_ACCOUNT_URL=https://hosting.example.com/account
+```
+
+- The owner of the instance has the line **Subscription and account** in the menu of their picture, which leads
+  to that page. Nobody else sees it.
+- The sign-in page offers **Continue with** your service first, above the email address and the password.
+
+It is an `https://` address, without anything after `?` or `#`. Without it nothing shows, which is the case of every
+instance people host themselves. The phone app does not show the line: the stores do not allow an app to lead to a
+subscription sold elsewhere.

@@ -4385,7 +4385,8 @@
     "failed": "La vinculación no funcionó. Inténtalo de nuevo."
   },
   "account": {
-    "menu": "Menú de la cuenta de {name}"
+    "menu": "Menú de la cuenta de {name}",
+    "subscription": "Suscripción y cuenta"
   },
   "admin": {
     "onlyAdmins": "Tu rol no abre nada de Administración. Pídele a alguien que gestione personas en esta instancia."

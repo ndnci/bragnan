@@ -3,9 +3,11 @@
 import { ActionIcon, Menu, SegmentedControl, Tooltip, useMantineColorScheme } from "@mantine/core";
 import {
   IconCheck,
+  IconCreditCard,
   IconDeviceDesktop,
   IconEye,
   IconEyeClosed,
+  IconExternalLink,
   IconLogout,
   IconMoon,
   IconSun,
@@ -172,6 +174,20 @@ export function Header() {
                 </Row>
               </div>
             ))}
+            {me.hosting_account_url && (
+              // The way back to the hosting service. Never followed by the screenshot tour: it leaves the app.
+              <Menu.Item
+                component="a"
+                href={me.hosting_account_url}
+                data-tour="skip"
+                leftSection={
+                  <IconCreditCard size={17} stroke={1.6} className="text-muted" aria-hidden="true" />
+                }
+                rightSection={<IconExternalLink size={15} className="text-muted" aria-hidden="true" />}
+              >
+                {t("account.subscription")}
+              </Menu.Item>
+            )}
             <Menu.Divider />
             <ThemeSwitch />
             <Menu.Divider />

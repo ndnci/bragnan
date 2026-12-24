@@ -661,6 +661,40 @@ async fn the_expected_subject_becomes_the_first_administrator() {
     assert_eq!(count(&db, "SELECT count(*) FROM users").await, 1);
 }
 
+/// Only the owner of a hosted instance is told where its subscription is (ADR-0148).
+#[tokio::test]
+async fn the_owner_of_a_hosted_instance_finds_the_hosting_account() {
+    const ACCOUNT: &str = "https://hosting.example.test/account";
+    let idp = idp().await;
+    let hosted = [
+        OWNER,
+        ("BRAGNAN_OIDC_CREATE_ACCOUNTS", "true"),
+        ("BRAGNAN_CLOUD_ACCOUNT_URL", ACCOUNT),
+    ];
+    let (app, _db) = app_with(&idp, &hosted).await;
+    let status = Request::get("/api/v1/auth/oidc").body(Body::empty()).unwrap();
+    assert_eq!(call(&app, status).await.2["first"], true);
+    let person = |sub: &str| {
+        let email = format!("{sub}@example.test");
+        json!({ "sub": sub, "email": email, "email_verified": true, "name": "Ada Lovelace" })
+    };
+    let (_, h) = sign_in(&app, &idp, person("owner-at-idp")).await;
+    let owner = me(&app, &session_of(&h).0).await;
+    assert_eq!(owner["role"]["key"], "owner");
+    assert_eq!(owner["hosting_account_url"], ACCOUNT);
+    let (_, h) = sign_in(&app, &idp, person("a-colleague")).await;
+    let other = me(&app, &session_of(&h).0).await;
+    assert_ne!(other["role"]["key"], "owner");
+    assert!(other["hosting_account_url"].is_null());
+
+    // An instance people host themselves has no such page, and its own sign-in comes first.
+    let (app, _db) = app_with(&idp, &[OWNER]).await;
+    let status = Request::get("/api/v1/auth/oidc").body(Body::empty()).unwrap();
+    assert_eq!(call(&app, status).await.2["first"], false);
+    let (_, h) = sign_in(&app, &idp, person("owner-at-idp")).await;
+    assert!(me(&app, &session_of(&h).0).await["hosting_account_url"].is_null());
+}
+
 #[tokio::test]
 async fn the_expected_subject_gets_nothing_on_an_instance_already_set_up() {
     let idp = idp().await;

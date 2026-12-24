@@ -4385,7 +4385,8 @@
     "failed": "Länkningen fungerade inte. Försök igen."
   },
   "account": {
-    "menu": "Kontomeny för {name}"
+    "menu": "Kontomeny för {name}",
+    "subscription": "Prenumeration och konto"
   },
   "admin": {
     "onlyAdmins": "Din roll öppnar inget i Administration. Fråga någon som hanterar personer på denna instans."

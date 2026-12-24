@@ -4385,7 +4385,8 @@
     "failed": "Koppelen is mislukt. Probeer het opnieuw."
   },
   "account": {
-    "menu": "Accountmenu voor {name}"
+    "menu": "Accountmenu voor {name}",
+    "subscription": "Abonnement en account"
   },
   "admin": {
     "onlyAdmins": "Je rol geeft geen toegang tot Beheer. Vraag iemand die mensen beheert op deze instantie."

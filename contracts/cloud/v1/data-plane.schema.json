@@ -85,6 +85,12 @@
           "pattern": "^https://[^?#@\\s]+$",
           "maxLength": 500
         },
+        "BRAGNAN_CLOUD_ACCOUNT_URL": {
+          "description": "The page of the customer's account where they find their subscription (ADR-0148). The menu of the instance's owner links there, and signing in offers the control plane's account first.",
+          "type": "string",
+          "pattern": "^https://[^?#@\\s]+$",
+          "maxLength": 500
+        },
         "BRAGNAN_MAX_UPLOAD_MB": { "type": "string", "pattern": "^[0-9]{1,6}$" },
         "BRAGNAN_STORAGE_QUOTA_MB": { "type": "string", "pattern": "^[0-9]{1,9}$" },
         "BRAGNAN_API_RATE_LIMIT": { "type": "string", "pattern": "^[0-9]{1,6}$" },
