@@ -128,6 +128,7 @@ pub const THINGS: &[Thing] = &[
     thing("Choice of the model", "/", "In the + menu of the message box: the model for one message or for all of them, when administrators allow it."),
     thing("Deep research", "/", "A long search over many sources with a written report and its sources. In the + menu of the message box, or started by you.").role(Capability::DeepResearch),
     thing("Answers with charts, tables, maps and forms", "/", "Answers show interactive views, ask questions with choices and forms; they can be read in full screen."),
+    thing("Answers that stay up to date with an API", "/account/apis", "A table, a chart, figures or cards of an answer can read an API the person connected, and be read again when they open the answer, or every so often while it is on screen: the gear of the view says how. A button or a form of an answer can send to one: the person presses it, never you, and is told where it goes the first time. The key never leaves the server. You write them with view_help `live`."),
     thing("Activity", "/activity", "Everything done, live and past: each step, the approvals, the cost of a request."),
     thing("Inbox", "/inbox", "Notifications, answers of automations and approvals waiting."),
     // The web and code.

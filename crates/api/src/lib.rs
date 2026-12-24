@@ -491,6 +491,11 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}", get(routes::runs::get))
         .route("/runs/{id}/answer", get(routes::runs::copy_answer))
         .route("/runs/{id}/picture", get(routes::runs::answer_picture))
+        .route(
+            "/runs/{id}/live",
+            post(routes::live::read).put(routes::live::settle),
+        )
+        .route("/runs/{id}/press", post(routes::live::press))
         .route("/runs/topics", get(routes::requests::topics))
         .route("/runs/search", get(routes::requests::search))
         .route("/runs/find", post(routes::requests::find))

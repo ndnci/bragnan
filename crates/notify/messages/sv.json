@@ -132,6 +132,8 @@
     "picture": "Bild",
     "change_in_app": "Ändra dessa värden i Bragnan-appen: allt beräknas om.",
     "play_in_app": "Vänd på det och spela det i Bragnan-appen.",
+    "live_in_app": "Detta läses live: öppna svaret i Bragnan-appen för att se det.",
+    "send_in_app": "Fyll i det och skicka det i Bragnan-appen.",
     "answer_form": "Svara här, i ett meddelande.",
     "answer_choice": "Svara med en siffra eller med egna ord.",
     "answer_choices": "Svara med en eller flera siffror, eller med egna ord.",

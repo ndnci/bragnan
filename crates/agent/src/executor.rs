@@ -411,7 +411,9 @@ static VIEWS: LazyLock<String> = LazyLock::new(|| {
          show numbers you \
          made up as facts. A number may be a formula (\"= price * people\") of the values of controls, which \
          recalculates as the user moves them; in any text, write {{= price * people | EUR}}. Text inside a \
-         view is Markdown; the text of tabs, accordions and callouts may hold views. Where nothing can be \
+         view is Markdown; the text of tabs, accordions and callouts may hold views. Data of a connected API \
+         that changes is not copied: give the view a source, and it stays up to date; a form or the button \
+         of a card can send to one with a call. Read view_help “live” before either. Where nothing can be \
          drawn (a chat app, an email), the same is written as text for you. The views (? may be left out; \
          what has no type is text):\n{}",
         bragnan_views::index()
@@ -2182,7 +2184,10 @@ impl AgentLoop<'_> {
     /// The answer, its views that could not be drawn written again: asked once, of the same model,
     /// with those blocks alone. Whatever comes of it, there is an answer.
     async fn with_views_mended(&mut self, run: &Run, text: &str) -> Result<String, JobError> {
-        let wrong = bragnan_views::problems(text);
+        let mut wrong = bragnan_views::problems(text);
+        // What it shows of an API is read now: whoever opens the answer finds it there (ADR-0138).
+        wrong.extend(self.first_reading(run, text).await);
+        wrong.sort_by_key(|w| w.range.start);
         if wrong.is_empty() || !self.publish_deltas {
             return Ok(text.to_owned());
         }
@@ -2212,9 +2217,30 @@ impl AgentLoop<'_> {
             .await;
         self.publish_deltas = true;
         Ok(match again? {
-            Ok(turn) if !turn.cancelled => bragnan_views::mend(text, &turn.text),
+            Ok(turn) if !turn.cancelled => {
+                let mended = bragnan_views::mend(text, &wrong, &turn.text);
+                self.first_reading(run, &mended).await;
+                mended
+            }
             _ => text.to_owned(),
         })
+    }
+
+    /// The live views of an answer, read once; those that cannot be shown.
+    async fn first_reading(&self, run: &Run, text: &str) -> Vec<bragnan_views::Problem> {
+        let live = crate::live::Live {
+            db: self.db,
+            scope: self.scope,
+            envelope: self.envelope,
+            private: self.registry.apis_private(),
+        };
+        crate::live::first_reading(live, run.id, text)
+            .await
+            .unwrap_or_else(|e| {
+                // The page reads them itself, and says what is wrong.
+                tracing::warn!(error = %e.message, "the live views of an answer were not read");
+                Vec::new()
+            })
     }
 
     fn current(&self) -> &Candidate {

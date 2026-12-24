@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import {
   readView,
@@ -24,7 +25,11 @@ import { Shown } from "./index";
 const messages = withLimits(catalog, "en");
 
 const html = (content: ReactNode, ask?: (text: string) => void) => {
-  const answer = createElement(AnswerValues, { id: "r1", ask, asking: false } as never, content);
+  const answer = createElement(
+    AnswerValues,
+    { id: "r1", ask, asking: false, written: true } as never,
+    content,
+  );
   const missing: string[] = [];
   const intl = createElement(
     NextIntlClientProvider,
@@ -36,7 +41,8 @@ const html = (content: ReactNode, ask?: (text: string) => void) => {
     } as never,
     answer,
   );
-  const out = renderToStaticMarkup(createElement(MantineProvider, null, intl));
+  const page = createElement(QueryClientProvider, { client: new QueryClient() }, intl);
+  const out = renderToStaticMarkup(createElement(MantineProvider, null, page));
   expect(missing).toEqual([]);
   return out.replace(/<style[^>]*>.*?<\/style>/gs, "");
 };
@@ -62,6 +68,20 @@ describe("views of an answer", () => {
     expect(out.length).toBeGreaterThan(60);
     expect(out).not.toContain("BROKEN");
     expect(out).not.toMatch(/undefined|NaN|\[object/);
+  });
+
+  it("a button that sends to an API is off where the answer is not known to the server", () => {
+    const form = {
+      title: "Book",
+      fields: [{ name: "email", label: "Email", type: "text" }],
+      actions: [{ label: "Book it", call: { api: "crm" } }, { label: "Ask first" }],
+    } as const;
+    // Drawn outside of a block of the answer, there is nothing the server could find it by.
+    const alone = view("form", form as never);
+    expect(alone).toContain("Book it");
+    expect(alone.match(/disabled=""/g)?.length).toBeGreaterThan(0);
+    // The person sees the words of the button, never where it goes before they press.
+    expect(alone).not.toContain("crm");
   });
 
   it("never asks an address outside of the instance for a picture, whatever is written", () => {

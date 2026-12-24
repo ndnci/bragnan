@@ -132,6 +132,8 @@
     "picture": "Kuva",
     "change_in_app": "Muuta nämä arvot Bragnan-sovelluksessa: kaikki lasketaan uudelleen.",
     "play_in_app": "Käännä se ympäri ja pelaa sitä Bragnan-sovelluksessa.",
+    "live_in_app": "Tämä luetaan livenä: avaa vastaus Bragnan-sovelluksessa nähdäksesi sen.",
+    "send_in_app": "Täytä se ja lähetä se Bragnan-sovelluksessa.",
     "answer_form": "Vastaa tähän, yhdellä viestillä.",
     "answer_choice": "Vastaa numerolla tai omin sanoin.",
     "answer_choices": "Vastaa yhdellä tai useammalla numerolla, tai omin sanoin.",

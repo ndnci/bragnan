@@ -29,6 +29,7 @@ pub mod install_count;
 pub mod instance_settings;
 pub mod invitations;
 pub mod kits;
+pub mod live;
 pub mod local_models;
 pub mod mail;
 pub mod mcp;

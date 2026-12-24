@@ -78,6 +78,15 @@ its Conventional Commits.
 - A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
 - The inbox of the phone app reads what is new each time you open it.
 
+### Answers connected to your APIs
+- **A table, a chart, figures or cards can show what an API says now**, once you connected it: the answer reads it again when you
+  open it, or every so often while it is on screen. A gear at the top right says how long what was read is kept and how
+  often it is read again, set by your assistant to begin with.
+- **Buttons and forms can send to your APIs**: a booking, a contact, an order marked as sent. You press, never your assistant; the first
+  time, a window says where it goes and what leaves. Deleting is asked every time.
+- Your key never leaves your server, a view can only read, and only what you filled in is sent.
+- On the phone too; in the terminal and in chats, an answer shows what it read.
+
 ### Pictures
 - **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
   Files. In the browser and in the phone app.

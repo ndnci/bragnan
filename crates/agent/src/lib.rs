@@ -38,6 +38,7 @@ pub mod imports;
 pub mod introduction;
 pub mod kits;
 pub mod learning;
+pub mod live;
 pub mod local_models;
 pub mod mcp_server;
 pub mod media_jobs;

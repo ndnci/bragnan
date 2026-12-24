@@ -18,6 +18,8 @@ fn words() -> Words {
         picture: "Picture",
         change_in_app: "Change these values in the app.",
         play_in_app: "Turn it around and play it in the app.",
+        live_in_app: "Open it in the app.",
+        send_in_app: "Send it in the app.",
         answer_form: "Answer in one message.",
         answer_choice: "Answer with a number.",
         answer_choices: "Answer with one or more numbers.",
@@ -102,12 +104,12 @@ fn what_does_not_fit_stays_as_written_and_is_told() {
     assert!(source[wrong[0].range.clone()].starts_with("```view:chart"));
     let good = block("chart", r#"{"type": "line", "series": [{"values": [1, 2]}]}"#);
     assert_eq!(
-        mend(&source, &format!("Here it is:\n\n{good}")),
+        mend(&source, &problems(&source), &format!("Here it is:\n\n{good}")),
         format!("Before.\n\n{good}\n\nAfter.")
     );
     // Nothing better, nothing changed.
-    assert_eq!(mend(&source, "Sorry."), source);
-    assert_eq!(mend(&source, &block("chart", "{}")), source);
+    assert_eq!(mend(&source, &problems(&source), "Sorry."), source);
+    assert_eq!(mend(&source, &problems(&source), &block("chart", "{}")), source);
 }
 
 #[test]

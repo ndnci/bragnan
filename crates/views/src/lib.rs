@@ -8,12 +8,13 @@ mod chart;
 mod contract;
 mod copy;
 mod formula;
+pub mod live;
 mod number;
 mod scene;
 mod text;
 
 pub use chart::Picture;
-pub use contract::{help, index, names};
+pub use contract::{LIVE, help, index, names, read};
 pub use copy::{Copy, copy};
 pub use text::{Choices, Plain, Problem, Shows, Words, mend, plain, problems};
 

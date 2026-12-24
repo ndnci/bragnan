@@ -8,6 +8,7 @@ import {
   quantityAfter,
   quantityLimits,
   siteOf,
+  type ApiCall,
   type Card as CardData,
   type CardAction,
   type CardsView,
@@ -19,6 +20,7 @@ import { useLayoutEffect, useState } from "react";
 import { useUi } from "@/lib/store";
 import { DisabledReason } from "../../Explain";
 import { webPicture } from "../../pictures/Picture";
+import { Came, useSend } from "../useSend";
 import { FactList } from "./figures";
 import { chartColor, Frame, Line, Prose, Tag, useAnswer, useWrite } from "./parts";
 
@@ -37,7 +39,7 @@ export function Cards(view: CardsView) {
     <Frame title={title} bare>
       <ul className="view-cards" data-layout={layout ?? (counted ? "list" : undefined)}>
         {items.map((item, i) => (
-          <Card key={i} item={item} picture={pictures} />
+          <Card key={i} at={i} item={item} picture={pictures} />
         ))}
       </ul>
       {(total || counted) && (
@@ -50,8 +52,9 @@ export function Cards(view: CardsView) {
   );
 }
 
-function Card({ item, picture }: { item: CardData; picture: boolean }) {
+function Card({ at, item, picture }: { at: number; item: CardData; picture: boolean }) {
   const t = useTranslations("views");
+  const api = useSend();
   return (
     <li>
       {picture && <Thumbnail item={item} />}
@@ -80,9 +83,20 @@ function Card({ item, picture }: { item: CardData; picture: boolean }) {
       {(item.actions || item.quantity) && (
         <div className="view-card-ends">
           {item.actions?.map((action, i) => (
-            <Action key={i} action={action} first={i === 0} />
+            <Action
+              key={i}
+              action={action}
+              first={i === 0}
+              api={api}
+              onSend={(call) => void api.send({ label: action.label, api: call.api, item: at, action: i })}
+            />
           ))}
           {item.quantity && <Many of={item.title} quantity={item.quantity} />}
+        </div>
+      )}
+      {api.outcome && (
+        <div className="view-card-came">
+          <Came outcome={api.outcome} />
         </div>
       )}
     </li>
@@ -108,7 +122,17 @@ function Thumbnail({ item }: { item: CardData }) {
   );
 }
 
-function Action({ action, first }: { action: CardAction; first: boolean }) {
+function Action({
+  action,
+  first,
+  api,
+  onSend,
+}: {
+  action: CardAction;
+  first: boolean;
+  api: ReturnType<typeof useSend>;
+  onSend: (call: ApiCall) => void;
+}) {
   const t = useTranslations("views");
   const { ask, asking } = useAnswer();
   const openFile = useUi((s) => s.openFile);
@@ -118,6 +142,17 @@ function Action({ action, first }: { action: CardAction; first: boolean }) {
     return (
       <DisabledReason reason={ask ? null : t("readOnly")}>
         <Button {...look} disabled={!ask || asking} onClick={() => ask?.(say)}>
+          {action.label}
+        </Button>
+      </DisabledReason>
+    );
+  }
+  if (action.call) {
+    const call = action.call;
+    const off = api.off;
+    return (
+      <DisabledReason reason={off && t(off === "readOnly" ? off : `live.${off}`)}>
+        <Button {...look} disabled={!!off} loading={api.sending} onClick={() => onSend(call)}>
           {action.label}
         </Button>
       </DisabledReason>

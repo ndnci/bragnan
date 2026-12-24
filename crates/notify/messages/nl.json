@@ -132,6 +132,8 @@
     "picture": "Afbeelding",
     "change_in_app": "Wijzig deze waarden in de Bragnan-app: alles wordt opnieuw berekend.",
     "play_in_app": "Draai het om en speel het in de Bragnan-app.",
+    "live_in_app": "Deze gegevens worden live gelezen: open het antwoord in de Bragnan-app om ze te zien.",
+    "send_in_app": "Vul het in en verstuur het in de Bragnan-app.",
     "answer_form": "Antwoord hier, in één bericht.",
     "answer_choice": "Antwoord met een getal of in je eigen woorden.",
     "answer_choices": "Antwoord met een of meer getallen, of in je eigen woorden.",

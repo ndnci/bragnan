@@ -132,6 +132,8 @@
     "picture": "图片",
     "change_in_app": "在 Bragnan 应用中更改这些值：所有内容将重新计算。",
     "play_in_app": "翻转并在Bragnan应用中播放。",
+    "live_in_app": "这些数据是实时读取的：请在 Bragnan 应用中打开此回答查看。",
+    "send_in_app": "请在 Bragnan 应用中填写并发送。",
     "answer_form": "在此处用一条消息回答。",
     "answer_choice": "用数字或自己的话回答。",
     "answer_choices": "用一个或多个数字，或用自己的话回答。",

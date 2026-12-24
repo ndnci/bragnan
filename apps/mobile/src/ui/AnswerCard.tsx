@@ -104,7 +104,7 @@ export function AnswerCard({
             collapsable={false}
             style={{ backgroundColor: theme.surface }}
           >
-            <AnswerValues id={id} ask={ask} asking={asking}>
+            <AnswerValues id={id} ask={ask} asking={asking} written={done}>
               <Markdown source={text} writing={!done} />
             </AnswerValues>
           </View>
