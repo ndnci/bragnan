@@ -1591,12 +1591,14 @@ impl Config {
             None if key == "BRAGNAN_VOICE_URL" && platform_service(Service::Voice) => {
                 Some(VOICE_URL.to_owned())
             }
+            value => value,
+        })?;
+        let tunnels = tunnels_from(&|key: &str| match get(key).filter(|v| !v.trim().is_empty()) {
             None if key == "BRAGNAN_TUNNELS_URL" && platform_service(Service::Tunnels) => {
                 Some(TUNNELS_URL.to_owned())
             }
             value => value,
         })?;
-        let tunnels = tunnels_from(&get)?;
         let local_models = local_models_from(&|key: &str| match get(key).filter(|v| !v.trim().is_empty()) {
             None if key == "BRAGNAN_LOCAL_MODELS_URL" && platform_service(Service::Models) => {
                 Some(LOCAL_MODELS_URL.to_owned())
