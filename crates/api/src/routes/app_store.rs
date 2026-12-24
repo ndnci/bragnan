@@ -659,7 +659,14 @@ pub async fn page(
     let scope = ctx.scope();
     let c = context(&state, &ctx).await?;
     let mut locals = locals(&state, scope).await?;
-    let heir = heir_of(&state, &c, &locals, &app_id).await;
+    let asked = async {
+        match catalog_of(&state) {
+            Some(cat) => cat.app(&app_id).await.map(Some),
+            None => Ok(None),
+        }
+    };
+    // Both at once: a catalog that does not answer is waited for once.
+    let (heir, asked) = tokio::join!(heir_of(&state, &c, &locals, &app_id), asked);
     let heir_local = heir.as_ref().and_then(|h| locals.remove(&h.app_id));
     let heir_remote = match (catalog_of(&state), &heir) {
         (Some(cat), Some(h)) if c.may_bring() => cat.app(&h.app_id).await.ok(),
@@ -667,12 +674,9 @@ pub async fn page(
     };
     let local = locals.remove(&app_id);
     // An app the instance has is shown without the catalog; another one only with it.
-    let (remote, failed): (Option<AppPage>, Option<RemoteError>) = match catalog_of(&state) {
-        Some(cat) => match cat.app(&app_id).await {
-            Ok(page) => (Some(page), None),
-            Err(e) => (None, Some(e)),
-        },
-        None => (None, None),
+    let (remote, failed): (Option<AppPage>, Option<RemoteError>) = match asked {
+        Ok(page) => (page, None),
+        Err(e) => (None, Some(e)),
     };
     // Not in the catalog: nothing is wrong with an app of this instance alone, or a draft.
     let catalog_down = failed

@@ -715,8 +715,9 @@ pub async fn tell_new_versions(db: &Db, cat: Option<Catalog<'_>>) -> Result<usiz
                 u.id IN (SELECT id FROM users_who_can('apps'))
                 OR (s.apps_members_install AND s.apps_member_limit > (
                     SELECT count(DISTINCT b.app_id) FROM app_packages b JOIN users m ON m.id = b.added_by
+                    JOIN roles r ON r.id = m.role_id
                     WHERE b.owner IS NULL AND b.source = 'registry' AND m.tenant_id = u.tenant_id
-                      AND NOT m.is_instance_admin)) AS may_bring
+                      AND NOT ('apps' = ANY (r.capabilities)))) AS may_bring
          FROM app_installs i
          JOIN app_packages p ON p.checksum = i.checksum
          JOIN users u ON u.id = i.user_id

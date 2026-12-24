@@ -951,7 +951,8 @@ async fn a_catalog_that_does_not_answer_is_not_an_app_that_is_gone() {
     // Once the instance has it, its page needs no catalog; it says that it could not be read.
     let (s, v) = install(&i, &i.ada, "org.example.lists").await;
     assert!(s.is_success(), "{v}");
-    fake.down_for(2);
+    // Two questions, each asked twice: the app, and whether another one took its place.
+    fake.down_for(4);
     let mine = page(&i, &i.ada, "org.example.lists").await;
     assert_eq!(mine["catalog_error"], "unreachable");
 }
