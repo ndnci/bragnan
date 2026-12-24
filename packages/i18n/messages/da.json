@@ -54,6 +54,7 @@
     "greetingNamed": "Hvad har du på hjerte, {name}?",
     "start": "Jeg ved ikke, hvor jeg skal starte",
     "startAsk": "Jeg ved ikke, hvor jeg skal starte. Lær mig at kende, så du kan hjælpe mig.",
+    "fromAnother": "Jeg kommer fra en anden assistent",
     "state": {
       "idle": "Klar",
       "listening": "Lytter",
@@ -11526,6 +11527,11 @@
       "about": "Rapporter en fejl eller foreslå en idé. Fortæl hvilken version du kører, og hvad du gjorde lige før.",
       "open": "Åbn GitHub"
     },
-    "careful": "Begge er offentlige: post aldrig en adgangskode, en nøgle eller en privat samtale der. Fundet et sikkerhedsproblem? <private>Rapporter det privat</private>."
+    "careful": "Begge er offentlige: post aldrig en adgangskode, en nøgle eller en privat samtale der. Fundet et sikkerhedsproblem? <private>Rapporter det privat</private>.",
+    "sponsor": {
+      "title": "Støt Bragnan",
+      "intro": "Bragnan er gratis og open source. Hvis du har glæde af det, kan du give et beløb én gang eller hver måned på GitHub Sponsors, til NDNCI, organisationen bag Bragnan.",
+      "open": "Støt på GitHub"
+    }
   }
 }

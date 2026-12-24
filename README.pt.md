@@ -108,6 +108,21 @@ Os modelos para **Coolify**, **Dokploy** e **OpenShip** estão em [`deploy/platf
 
 Em repouso, os quatro serviços usam cerca de 150 MiB de memória no total; consulte [Uso de recursos](docs/operations/resources.md) para medições em repouso e sob carga.
 
+<!-- from 404e9eb7a8f8 -->
+## Mudar de outro assistente
+
+O que construiu noutro lado vem consigo: conversas, memória, instruções, competências, automatizações, tarefas, ficheiros e chaves.
+
+1. Dê ao Bragnan o ficheiro que o outro assistente exporta, ou deixe-o obter a pasta do seu servidor via SSH.
+2. Descobre sozinho de que assistente vêm os dados e mostra o que encontrou e para onde cada coisa irá.
+3. Desmarque o que não quiser e prima **Importar**.
+
+Lê os dados de 24 assistentes: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan e
+Chatbox. É feita uma cópia de segurança do que tem imediatamente antes, uma importação pode ser desfeita e as automatizações chegam pausadas. O arquivo original
+é mantido, encriptado, até que o elimine. O [guia](docs/guide/import-from-another-assistant.md) explica como obter o ficheiro
+de cada um e o que alguns deles deixam de fora.
+
 <!-- from 1f497189a5c1 -->
 ## O que faz
 
@@ -245,14 +260,15 @@ O Bragnan detém as chaves do seu correio, dos seus ficheiros e do seu dinheiro,
 funcionalidade, modelos e custos, cópias de segurança e restauros, emparelhamento de dispositivos, criação de aplicações, a API, segurança
 e arquitetura. Os ficheiros fonte estão em [`docs/`](docs); `make docs-dev` serve-os localmente.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Comunidade
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: faça uma pergunta, obtenha ajuda com uma instalação, mostre o que fez.
 - **[Issues do GitHub](https://github.com/ndnci/bragnan/issues)**: reporte um erro ou proponha uma ideia. Um problema de segurança passa pelo
   [SECURITY.md](SECURITY.md), nunca por um issue público.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: doe uma vez ou todos os meses à NDNCI, a organização que desenvolve o Bragnan, se lhe for útil.
 
-Na aplicação, ambos estão em **O meu Bragnan → Suporte**.
+Na aplicação, os três estão em **O meu Bragnan → Suporte**.
 
 <!-- from 0d743703ccfd -->
 ## Contribuir

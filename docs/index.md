@@ -37,6 +37,10 @@ featureCards:
     title: Any model
     details: OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, OpenRouter, Vercel AI Gateway, Groq and many more, any OpenAI-compatible server, or Ollama on your own hardware. Budgets that really stop.
     link: /guide/models
+  - icon: package-import
+    title: Bring your assistant with you
+    details: Conversations, memory, skills, automations and files from OpenClaw, Hermes Agent, ChatGPT, Claude, Gemini and 19 others. You see everything before anything is imported.
+    link: /guide/import-from-another-assistant
   - icon: brain
     title: It remembers, and forgets on request
     details: Memory by context, with sources. You see what it knows, correct it, export it or delete it.
