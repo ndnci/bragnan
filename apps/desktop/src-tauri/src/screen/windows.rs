@@ -1,14 +1,17 @@
 //! Windows: the screen with xcap, the words of a window with UI Automation. Both may wait for another program:
 //! never on a thread that serves the app.
 
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
 use std::time::{Duration, Instant};
 
 use bragnan_computer::answer::Failed;
-use uiautomation::patterns::{UITextPattern, UIValuePattern};
-use uiautomation::types::{ControlType, Handle};
+use uiautomation::patterns::{UIInvokePattern, UITextPattern, UITogglePattern, UIValuePattern};
+use uiautomation::types::{ControlType, Handle, Point};
 use uiautomation::{UIAutomation, UIElement, UITreeWalker};
 
-use super::{Area, Seen, Shown, THINGS, Thing, WORDS};
+use super::hands::{Hands, Target, typed_in};
+use super::{Area, Last, Seen, Shown, THINGS, Thing, WORDS};
 
 /// A window with thousands of things does not hold the look longer than this.
 const LONG: Duration = Duration::from_secs(3);
@@ -84,6 +87,7 @@ pub fn look() -> Result<Seen, Failed> {
         also,
         things,
         more,
+        pointer: Hands::new(Arc::default()).ok().and_then(|h| h.pointer()),
     })
 }
 
@@ -119,9 +123,10 @@ impl Walk {
 fn thing(element: &UIElement) -> Option<Thing> {
     let name = element.get_name().unwrap_or_default();
     let kind = element.get_control_type().ok()?;
+    let secret = element.is_password().unwrap_or(kind == ControlType::Edit);
     let holds = match kind {
         ControlType::Edit | ControlType::ComboBox | ControlType::Spinner | ControlType::Document
-            if !element.is_password().unwrap_or(true) =>
+            if !secret =>
         {
             held(element)
         }
@@ -144,6 +149,8 @@ fn thing(element: &UIElement) -> Option<Thing> {
         name,
         holds,
         middle,
+        secret,
+        focused: element.has_keyboard_focus().unwrap_or(false),
     })
 }
 
@@ -170,4 +177,85 @@ fn things(window: u32) -> uiautomation::Result<(Vec<Thing>, bool)> {
     };
     walk.into(&root, 0);
     Ok((walk.things, walk.more))
+}
+
+// ── The mouse and the keyboard ──────────────────────────────────────────────
+
+pub async fn act(last: Last, target: Target, stopped: Arc<AtomicBool>) -> Result<(), Failed> {
+    tokio::task::spawn_blocking(move || done(&last, target, stopped))
+        .await
+        .map_err(system)?
+}
+
+fn done(last: &Last, target: Target, stopped: Arc<AtomicBool>) -> Result<(), Failed> {
+    let mut hands = Hands::new(stopped)?;
+    let (now, _) = windows()?;
+    if locked(&now) {
+        return Err(Failed::Locked);
+    }
+    last.same(&now, hands.pointer(), target.at())?;
+    let automation = UIAutomation::new().map_err(system)?;
+    match target {
+        Target::Thing(thing, text) => {
+            let (x, y) = thing.middle.ok_or(Failed::Changed)?;
+            let element = automation
+                .element_from_point(Point::new(x, y))
+                .map_err(|_| Failed::Changed)?;
+            if element.is_password().unwrap_or(true) {
+                return Err(Failed::Password);
+            }
+            // What is there may be the picture or the text inside a button: then only the mouse knows.
+            let same = element.get_name().is_ok_and(|n| n == thing.name);
+            match text {
+                None => {
+                    let pressed = same
+                        && (element
+                            .get_pattern::<UIInvokePattern>()
+                            .and_then(|p| p.invoke())
+                            .is_ok()
+                            || element
+                                .get_pattern::<UITogglePattern>()
+                                .and_then(|p| p.toggle())
+                                .is_ok());
+                    if pressed {
+                        Ok(())
+                    } else {
+                        hands.click((x, y), false, false)
+                    }
+                }
+                Some(_) if !same => Err(Failed::Changed),
+                Some(text) => {
+                    let set = element
+                        .get_pattern::<UIValuePattern>()
+                        .and_then(|p| p.set_value(&text));
+                    if set.is_ok() {
+                        return Ok(());
+                    }
+                    element.set_focus().map_err(system)?;
+                    hands.replace(&text)
+                }
+            }
+        }
+        Target::Point { at, double, right } => hands.click(at, double, right),
+        Target::Wheel { at, turns } => hands.wheel(at, turns),
+        Target::Text(text) => {
+            typed_in(&focused(&automation))?;
+            hands.write(&text)
+        }
+        Target::Keys(keys) => {
+            typed_in(&focused(&automation))?;
+            hands.keys(&keys)
+        }
+    }
+}
+
+fn focused(automation: &UIAutomation) -> Vec<Thing> {
+    let element = automation.get_focused_element().ok();
+    let thing = element.map(|e| Thing {
+        kind: e.get_classname().unwrap_or_default(),
+        secret: e.is_password().unwrap_or(false),
+        focused: true,
+        ..Thing::default()
+    });
+    thing.into_iter().collect()
 }

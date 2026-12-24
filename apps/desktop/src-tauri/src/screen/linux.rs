@@ -4,6 +4,8 @@
 
 use std::future::Future;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
 use std::time::{Duration, Instant};
 
 use ashpd::desktop::screenshot::Screenshot;
@@ -13,10 +15,13 @@ use bragnan_computer::answer::Failed;
 use image::RgbImage;
 use x11rb::connection::Connection as _;
 use x11rb::protocol::randr::ConnectionExt as _;
-use x11rb::protocol::xproto::{Atom, AtomEnum, ConnectionExt as _, ImageFormat, ImageOrder, MapState, Window};
+use x11rb::protocol::xproto::{
+    Atom, AtomEnum, ConnectionExt as _, ImageFormat, ImageOrder, MapState, Window,
+};
 use x11rb::rust_connection::RustConnection;
 
-use super::{Area, Seen, Shown, THINGS, Thing, WORDS, keeps_passwords};
+use super::hands::{Hands, Target, typed_in};
+use super::{Area, Last, Seen, Shown, THINGS, Thing, WORDS, keeps_passwords};
 
 /// A window with thousands of things does not hold the look longer than this.
 const LONG: Duration = Duration::from_secs(3);
@@ -36,7 +41,11 @@ pub async fn look() -> Result<Seen, Failed> {
         return on_wayland().await;
     }
     let mut seen = tokio::task::spawn_blocking(on_x11).await.map_err(system)??;
-    let front = seen.windows.first().filter(|w| !w.secret()).map(|w| w.title.clone());
+    let front = seen
+        .windows
+        .first()
+        .filter(|w| !w.secret())
+        .map(|w| w.title.clone());
     if let Some(title) = front {
         let told = words(Some(&title)).await;
         (seen.things, seen.more) = (told.things, told.more);
@@ -210,6 +219,11 @@ impl Display {
         Ok(under.or(areas.first()).copied().unwrap_or(whole))
     }
 
+    fn pointer(&self) -> Option<(i32, i32)> {
+        let at = self.x.query_pointer(self.root).ok()?.reply().ok()?;
+        Some((at.root_x.into(), at.root_y.into()))
+    }
+
     fn picture(&self, area: Area) -> Result<RgbImage, Failed> {
         let short = |v: i32| i16::try_from(v).map_err(system);
         let long = |v: u32| u16::try_from(v).map_err(system);
@@ -240,16 +254,31 @@ impl Display {
         let rgb = image
             .data
             .chunks_exact(4)
-            .flat_map(|p| if first { [p[2], p[1], p[0]] } else { [p[1], p[2], p[3]] })
+            .flat_map(|p| {
+                if first {
+                    [p[2], p[1], p[0]]
+                } else {
+                    [p[1], p[2], p[3]]
+                }
+            })
             .collect();
         RgbImage::from_raw(area.width, area.height, rgb).ok_or_else(|| system("the picture is not whole"))
     }
 }
 
-fn on_x11() -> Result<Seen, Failed> {
+fn display() -> Result<Display, Failed> {
     let (x, screen) = x11rb::connect(None).map_err(system)?;
-    let root = x.setup().roots.get(screen).ok_or_else(|| system("no screen"))?.root;
-    let display = Display { x, root };
+    let root = x
+        .setup()
+        .roots
+        .get(screen)
+        .ok_or_else(|| system("no screen"))?
+        .root;
+    Ok(Display { x, root })
+}
+
+fn on_x11() -> Result<Seen, Failed> {
+    let display = display()?;
     let windows = display.windows();
     let area = display.screen(windows.first())?;
     let picture = display.picture(area)?;
@@ -260,6 +289,7 @@ fn on_x11() -> Result<Seen, Failed> {
         also: display.windows(),
         things: Vec::new(),
         more: false,
+        pointer: display.pointer(),
     })
 }
 
@@ -318,6 +348,8 @@ async fn on_wayland() -> Result<Seen, Failed> {
             .map(|t| Thing { middle: None, ..t })
             .collect(),
         more: told.more,
+        // No program is told where it is.
+        pointer: None,
     })
 }
 
@@ -327,7 +359,12 @@ fn keeper_runs() -> bool {
         return true;
     };
     all.flatten()
-        .filter(|p| p.file_name().to_string_lossy().bytes().all(|b| b.is_ascii_digit()))
+        .filter(|p| {
+            p.file_name()
+                .to_string_lossy()
+                .bytes()
+                .all(|b| b.is_ascii_digit())
+        })
         .any(|p| {
             let name = std::fs::read_to_string(p.path().join("comm")).unwrap_or_default();
             let program = std::fs::read_link(p.path().join("exe")).unwrap_or_default();
@@ -346,15 +383,18 @@ struct Told {
 }
 
 /// Something on the bus: the program, and what it calls it.
-type At = (String, OwnedObjectPath);
+pub type At = (String, OwnedObjectPath);
 
 const ACCESSIBLE: &str = "org.a11y.atspi.Accessible";
 const COMPONENT: &str = "org.a11y.atspi.Component";
 const TEXT: &str = "org.a11y.atspi.Text";
+const EDITS: &str = "org.a11y.atspi.EditableText";
+const ACTION: &str = "org.a11y.atspi.Action";
 
 /// Places in the set of states of AT-SPI.
 const ACTIVE: u32 = 1;
 const EDITABLE: u32 = 7;
+const FOCUSED: u32 = 12;
 const SHOWING: u32 = 25;
 
 struct Bus(Connection);
@@ -460,7 +500,47 @@ impl Bus {
             name,
             holds,
             middle: area.map(Area::middle),
+            secret,
+            focused: states.has(FOCUSED),
+            reach: Some(at.clone()),
         })
+    }
+
+    /// Whether it is still there, and still what it was.
+    async fn still(&self, at: &At, thing: &Thing) -> Result<States, Failed> {
+        let states = self.is(at).await;
+        let now = self.thing(at, &states).await.ok_or(Failed::Changed)?;
+        if now.secret {
+            return Err(Failed::Password);
+        }
+        if !states.has(SHOWING) || now.name != thing.name || now.kind != thing.kind {
+            return Err(Failed::Changed);
+        }
+        Ok(states)
+    }
+
+    async fn press(&self, at: &At, states: &States) -> bool {
+        // The action of a field sends what it holds: only the focus is given to it.
+        if states.has(EDITABLE) {
+            return self.focus(at).await;
+        }
+        let name: Option<String> = self.ask(at, ACTION, "GetName", &0_i32).await;
+        let presses = name.is_some_and(|n| {
+            [
+                "click", "press", "activate", "jump", "toggle", "open", "select", "push",
+            ]
+            .iter()
+            .any(|a| n.to_lowercase().contains(a))
+        });
+        presses && self.ask(at, ACTION, "DoAction", &0_i32).await == Some(true)
+    }
+
+    async fn focus(&self, at: &At) -> bool {
+        self.ask(at, COMPONENT, "GrabFocus", &()).await == Some(true)
+    }
+
+    async fn fill(&self, at: &At, text: &str) -> bool {
+        self.ask(at, EDITS, "SetTextContents", &text).await == Some(true)
     }
 }
 
@@ -539,4 +619,76 @@ async fn words(title: Option<&str>) -> Told {
         }
     }
     told
+}
+
+// ── The mouse and the keyboard ──────────────────────────────────────────────
+
+/// On Wayland, only what a program does when it is asked by the bus of screen readers: no program may move the pointer
+/// or press keys for others there.
+pub async fn act(last: Last, target: Target, stopped: Arc<AtomicBool>) -> Result<(), Failed> {
+    if locked().await {
+        return Err(Failed::Locked);
+    }
+    let wayland = std::env::var_os("WAYLAND_DISPLAY").is_some();
+    let title = last.front.as_ref().map(|(_, title)| title.clone());
+    if wayland {
+        let told = words(None).await;
+        last.same(&told.windows, None, None)?;
+    } else {
+        let at = target.at();
+        let seen = last.clone();
+        tokio::task::spawn_blocking(move || {
+            let display = display()?;
+            seen.same(&display.windows(), display.pointer(), at)
+        })
+        .await
+        .map_err(system)??;
+    }
+    if let Target::Thing(thing, text) = &target {
+        let bus = tokio::time::timeout(LONG, Bus::open())
+            .await
+            .map_err(system)?
+            .map_err(system)?;
+        let at = thing.reach.as_ref().ok_or(Failed::Changed)?;
+        let states = bus.still(at, thing).await?;
+        let done = match text {
+            None => bus.press(at, &states).await,
+            Some(text) if states.has(EDITABLE) => {
+                if bus.fill(at, text).await {
+                    true
+                } else if wayland || !bus.focus(at).await {
+                    return Err(Failed::OnlyItems);
+                } else {
+                    return hands(stopped, Target::Thing(thing.clone(), Some(text.clone()))).await;
+                }
+            }
+            Some(_) => return Err(Failed::Content),
+        };
+        if done {
+            return Ok(());
+        }
+    }
+    if wayland {
+        return Err(Failed::OnlyItems);
+    }
+    if matches!(target, Target::Text(_) | Target::Keys(_)) {
+        typed_in(&words(title.as_deref()).await.things)?;
+    }
+    hands(stopped, target).await
+}
+
+async fn hands(stopped: Arc<AtomicBool>, target: Target) -> Result<(), Failed> {
+    tokio::task::spawn_blocking(move || {
+        let mut hands = Hands::new(stopped)?;
+        match target {
+            Target::Thing(_, Some(text)) => hands.replace(&text),
+            Target::Thing(thing, None) => hands.click(thing.middle.ok_or(Failed::Changed)?, false, false),
+            Target::Point { at, double, right } => hands.click(at, double, right),
+            Target::Text(text) => hands.write(&text),
+            Target::Keys(keys) => hands.keys(&keys),
+            Target::Wheel { at, turns } => hands.wheel(at, turns),
+        }
+    })
+    .await
+    .map_err(system)?
 }

@@ -66,6 +66,8 @@ pub struct Said {
     pub lines: Option<usize>,
     /// The bytes to write.
     pub size: Option<usize>,
+    /// What is done first with the mouse or the keyboard.
+    pub first: Option<String>,
 }
 
 impl Said {
@@ -75,6 +77,8 @@ impl Said {
             ..Self::default()
         };
         match what {
+            // The first of several: the question says that it holds for them too.
+            What::Act { act } => said.first = Some(on_a_line(&act.told())),
             What::Rights {} | What::Look {} => {}
             What::List { path: p } | What::Read { path: p } | What::MakeFolder { path: p } => {
                 said.paths.push(path(p));

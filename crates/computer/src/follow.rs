@@ -15,7 +15,7 @@ use uuid::Uuid;
 use crate::answer::{Answer, Done, Failed, NotDone, Outcome, Screen};
 use crate::journal::Journal;
 use crate::numbers::Numbers;
-use crate::order::{Known, Move, Order, Signed, What};
+use crate::order::{Act, Known, Move, Order, Signed, What};
 use crate::reach::Reach;
 use crate::rights::{Decision, HOLDS, Rights};
 use crate::{create, files, run, write_whole};
@@ -38,9 +38,10 @@ struct Refusals {
 }
 
 /// What the person accepted once for a request.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 struct Accepted {
     request: Uuid,
+    what: What,
     since: Instant,
     /// Answered on this computer.
     here: bool,
@@ -52,10 +53,16 @@ pub trait Person: Send + Sync {
     fn accepts(&self, order: &Order) -> impl Future<Output = bool> + Send;
     /// Something is being done now, or nothing is any more.
     fn sees(&self, what: Option<&What>);
-    /// Looks at the screen. A program without a window of its own does not.
-    fn look(&self) -> impl Future<Output = Result<Screen, Failed>> + Send {
+    /// Looks at the screen for a request. A program without a window of its own does not.
+    fn look(&self, _: Uuid) -> impl Future<Output = Result<Screen, Failed>> + Send {
         async { Err(Failed::NoScreen) }
     }
+    /// Uses the mouse or the keyboard on what this request saw last, then looks at what came of it.
+    fn act(&self, _: Uuid, _: &Act) -> impl Future<Output = Result<Screen, Failed>> + Send {
+        async { Err(Failed::NoScreen) }
+    }
+    /// The mouse and the keyboard may be used until then, for this request; `None` once that is over.
+    fn lends(&self, _: Option<Instant>) {}
 }
 
 pub struct Computer<P> {
@@ -108,7 +115,7 @@ impl<P: Person> Computer<P> {
         // First what runs: a full disk must not keep it going. Until the pause is on the disk, it holds here.
         self.kept.store(false, Ordering::SeqCst);
         self.stopped.send_replace(true);
-        *self.accepted() = None;
+        self.forget();
         self.write(0, "stop", "done");
         pause(&self.folder)?;
         self.kept.store(true, Ordering::SeqCst);
@@ -137,7 +144,15 @@ impl<P: Person> Computer<P> {
     /// nothing that was received is followed.
     pub fn close(&self) {
         self.closed.send_replace(true);
-        *self.accepted() = None;
+        self.forget();
+    }
+
+    /// What was accepted is asked again.
+    pub fn forget(&self) {
+        let had = self.accepted().take();
+        if had.is_some_and(|a| matches!(a.what, What::Act { .. })) {
+            self.person.lends(None);
+        }
     }
 
     fn accepted(&self) -> std::sync::MutexGuard<'_, Option<Accepted>> {
@@ -148,16 +163,19 @@ impl<P: Person> Computer<P> {
     /// stands for an answer given here.
     fn says(&self, rights: &Rights, order: &Order) -> Decision {
         let decision = rights.decide(order);
-        let held = self.accepted().is_some_and(|a| {
-            order.what.holds()
-                && a.request == order.request
-                && a.since.elapsed() < HOLDS
-                && (a.here || decision == Decision::Unapproved)
-        });
+        let held = self.holds(order)
+            && (decision == Decision::Unapproved || self.accepted().as_ref().is_some_and(|a| a.here));
         match decision {
             Decision::AskHere | Decision::Unapproved if held => Decision::Go,
             decision => decision,
         }
+    }
+
+    /// Whether something the person accepted covers this order.
+    fn holds(&self, order: &Order) -> bool {
+        self.accepted().as_ref().is_some_and(|a| {
+            a.what.covers(&order.what) && a.request == order.request && a.since.elapsed() < HOLDS
+        })
     }
 
     pub(crate) fn open_again(&self) {
@@ -184,7 +202,7 @@ impl<P: Person> Computer<P> {
         let there = paused(&self.folder);
         if there {
             // What was accepted before a pause is asked again after it.
-            *self.accepted() = None;
+            self.forget();
             self.kept.store(true, Ordering::SeqCst);
         } else if !self.kept.load(Ordering::SeqCst) {
             // One that could not be written holds here.
@@ -266,12 +284,19 @@ impl<P: Person> Computer<P> {
         }
         // It counts from the acceptance, never from the last look: it ends, however often Bragnan looks.
         let here = decision == Decision::AskHere;
-        if order.what.holds() && (here || order.approved) {
+        if order.what.holds() && (here || (order.approved && !self.holds(order))) {
+            let since = Instant::now();
+            // Of another request, or of less than this.
+            self.forget();
             *self.accepted() = Some(Accepted {
                 request: order.request,
-                since: Instant::now(),
+                what: order.what.clone(),
+                since,
                 here,
             });
+            if matches!(order.what, What::Act { .. }) {
+                self.person.lends(Some(since + HOLDS));
+            }
         }
         // Written before it is done: a program that ends everything leaves its line.
         if self
@@ -304,7 +329,13 @@ impl<P: Person> Computer<P> {
         }
         if matches!(order.what, What::Look {}) {
             return tokio::select! {
-                seen = self.person.look() => seen.map(Done::Screen),
+                seen = self.person.look(order.request) => seen.map(Done::Screen),
+                _ = self.interrupted(order.number) => Err(Failed::Stopped),
+            };
+        }
+        if let What::Act { act } = &order.what {
+            return tokio::select! {
+                seen = self.person.act(order.request, act) => seen.map(Done::Screen),
                 _ = self.interrupted(order.number) => Err(Failed::Stopped),
             };
         }
@@ -380,7 +411,7 @@ fn files_of(reach: &Reach, what: What, stopped: &AtomicBool) -> Result<Done, Fai
             let each = |p: &PathBuf| files::delete(reach, p);
             Ok(several(stopped, paths.iter().map(|p| (p, p)), each))
         }
-        What::Run { .. } | What::Look {} => Err(Failed::NotAllowed),
+        What::Run { .. } | What::Look {} | What::Act { .. } => Err(Failed::NotAllowed),
     }
 }
 
@@ -470,7 +501,10 @@ mod tests {
             self.0
         }
         fn sees(&self, _: Option<&What>) {}
-        async fn look(&self) -> Result<Screen, Failed> {
+        async fn look(&self, _: Uuid) -> Result<Screen, Failed> {
+            Ok(Screen::default())
+        }
+        async fn act(&self, _: Uuid, _: &Act) -> Result<Screen, Failed> {
             Ok(Screen::default())
         }
     }
@@ -641,13 +675,56 @@ mod tests {
         let other = |o: &mut Order| o.request = Uuid::from_u128(5);
         assert_eq!(lab.gives(What::Look {}, other).await, Outcome::Unapproved);
         let approved = |o: &mut Order| (o.request, o.approved) = (Uuid::from_u128(5), true);
-        assert!(matches!(lab.gives(What::Look {}, approved).await, Outcome::Done { .. }));
-        assert!(matches!(lab.gives(What::Look {}, other).await, Outcome::Done { .. }));
+        assert!(matches!(
+            lab.gives(What::Look {}, approved).await,
+            Outcome::Done { .. }
+        ));
+        assert!(matches!(
+            lab.gives(What::Look {}, other).await,
+            Outcome::Done { .. }
+        ));
         assert_eq!(count(), 4);
         rights.screen = Some(Ask::Here);
         rights.save(&own).unwrap();
         lab.gives(What::Look {}, other).await;
         assert_eq!(count(), 5);
+    }
+
+    #[tokio::test]
+    async fn the_hands_are_accepted_apart_from_the_eyes() {
+        let mut lab = Lab::new("act", Ask::Here, true);
+        let own = lab.root.join("bragnan/own");
+        let asked = lab.asked.clone();
+        let count = || asked.load(Ordering::Relaxed);
+        let mut rights = Rights::load(&own).unwrap();
+        (rights.screen, rights.hands) = (Some(Ask::Here), Some(Ask::Here));
+        rights.save(&own).unwrap();
+        let press = || What::Act {
+            act: Act::Press {
+                item: 1,
+                name: "Send".into(),
+            },
+        };
+        lab.gives(What::Look {}, |_| {}).await;
+        assert_eq!(count(), 1);
+        for _ in 0..3 {
+            let done = lab.gives(press(), |_| {}).await;
+            assert!(matches!(done, Outcome::Done { .. }), "{done:?}");
+        }
+        assert_eq!(count(), 2, "seeing was not touching");
+        lab.gives(What::Look {}, |_| {}).await;
+        assert_eq!(count(), 2, "touching is seeing");
+        // Taken back from the band on the screen: the next one asks.
+        lab.computer.forget();
+        lab.gives(press(), |_| {}).await;
+        assert_eq!(count(), 3);
+        // What the app says does not stand for the answer given here.
+        lab.computer.forget();
+        lab.gives(press(), |o| o.approved = true).await;
+        assert_eq!(count(), 4);
+        rights.screen = None;
+        rights.save(&own).unwrap();
+        assert_eq!(lab.gives(press(), |_| {}).await, Outcome::NotAllowed);
     }
 
     #[tokio::test]

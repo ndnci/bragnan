@@ -1,7 +1,13 @@
 //! What is on this screen (ADR-0147): a picture made smaller, and the words of the front window. The windows of
 //! password managers are covered before anything leaves the computer, and a locked screen shows nothing.
+//! And what is done there with the mouse and the keyboard, on what was seen last (`hands.rs`).
+
+use std::time::Instant;
 
 use bragnan_computer::answer::{Failed, Item, Screen, Window};
+
+#[cfg(any(target_os = "linux", windows))]
+mod hands;
 
 #[cfg(target_os = "linux")]
 mod linux;
@@ -23,7 +29,8 @@ const WORDS: usize = 300;
 /// each of its updates.
 pub const POSSIBLE: bool = cfg!(any(target_os = "linux", windows));
 
-pub async fn look() -> Result<Screen, Failed> {
+/// What is on the screen, and what is kept of it here for what is done next.
+pub async fn look() -> Result<(Screen, Last), Failed> {
     #[cfg(target_os = "linux")]
     return linux::look().await?.given();
     #[cfg(windows)]
@@ -35,7 +42,47 @@ pub async fn look() -> Result<Screen, Failed> {
     Err(Failed::NoScreen)
 }
 
-#[cfg_attr(not(any(target_os = "linux", windows)), expect(dead_code, reason = "nothing is seen there"))]
+/// Uses the mouse or the keyboard on what was seen last.
+pub async fn act(last: Last, act: &bragnan_computer::order::Act) -> Result<(), Failed> {
+    #[cfg(any(target_os = "linux", windows))]
+    return hands::act(last, act).await;
+    #[cfg(not(any(target_os = "linux", windows)))]
+    {
+        let _ = (last, act);
+        Err(Failed::NoScreen)
+    }
+}
+
+/// What a look leaves here. None of it goes to the instance.
+#[derive(Debug, Clone)]
+#[cfg_attr(
+    not(any(target_os = "linux", windows)),
+    expect(dead_code, reason = "nothing is done there")
+)]
+pub struct Last {
+    at: Instant,
+    front: Option<(String, String)>,
+    area: Area,
+    /// Pixels of the picture for one of the screen.
+    scale: f64,
+    size: (u32, u32),
+    #[cfg(any(target_os = "linux", windows))]
+    things: Vec<Thing>,
+    /// Where the pointer was. The person who moves it has their hand on the computer.
+    pointer: Option<(i32, i32)>,
+}
+
+impl Last {
+    /// The person has just answered a question here: the pointer is not where it was.
+    pub fn answered(&mut self) {
+        self.pointer = None;
+    }
+}
+
+#[cfg_attr(
+    not(any(target_os = "linux", windows)),
+    expect(dead_code, reason = "nothing is seen there")
+)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct Area {
     x: i32,
@@ -75,6 +122,12 @@ impl Shown {
     fn secret(&self) -> bool {
         keeps_passwords(&self.app) || keeps_passwords(&self.title)
     }
+
+    /// Nothing is pressed or written there: what keeps passwords, what runs commands, what the system asks its person,
+    /// and Bragnan itself, in its app or in a browser, where approvals are given.
+    fn closed(&self) -> bool {
+        self.secret() || out_of_hand(&self.app) || plain(&self.title).contains("bragnan")
+    }
 }
 
 /// Something in the front window, where it is on the screen.
@@ -85,6 +138,13 @@ struct Thing {
     name: String,
     holds: Option<String>,
     middle: Option<(i32, i32)>,
+    /// A field for a password.
+    secret: bool,
+    /// What is typed goes there.
+    focused: bool,
+    /// How its program is asked for it again.
+    #[cfg(target_os = "linux")]
+    reach: Option<linux::At>,
 }
 
 /// What was seen, before it is made ready to leave.
@@ -99,11 +159,12 @@ struct Seen {
     also: Vec<Shown>,
     things: Vec<Thing>,
     more: bool,
+    pointer: Option<(i32, i32)>,
 }
 
 #[cfg(any(target_os = "linux", windows))]
 impl Seen {
-    fn given(mut self) -> Result<Screen, Failed> {
+    fn given(mut self) -> Result<(Screen, Last), Failed> {
         let mut covered: Vec<String> = Vec::new();
         for w in self.windows.iter().chain(&self.also).filter(|w| w.secret()) {
             cover(&mut self.picture, self.area, w.area);
@@ -120,8 +181,18 @@ impl Seen {
             .write_with_encoder(JpegEncoder::new_with_quality(&mut jpeg, QUALITY))
             .map_err(|e| Failed::System { said: e.to_string() })?;
         let origin = self.area;
-        let things = if secret { Vec::new() } else { self.things };
+        let mut things = if secret { Vec::new() } else { self.things };
         let more = self.more || things.len() > THINGS;
+        things.truncate(THINGS);
+        let last = Last {
+            at: Instant::now(),
+            front: self.windows.first().map(|w| (w.app.clone(), w.title.clone())),
+            area: self.area,
+            scale,
+            size: (width, height),
+            things: things.clone(),
+            pointer: self.pointer,
+        };
         #[allow(clippy::cast_possible_truncation)]
         let there = |(x, y): (i32, i32)| {
             origin.holds((x, y)).then(|| {
@@ -129,7 +200,7 @@ impl Seen {
                 (scaled(x - origin.x), scaled(y - origin.y))
             })
         };
-        Ok(Screen {
+        let screen = Screen {
             picture: base64::Engine::encode(&base64::engine::general_purpose::STANDARD, jpeg),
             width,
             height,
@@ -144,7 +215,7 @@ impl Seen {
                 })
                 .collect(),
             items: (1..)
-                .zip(things.into_iter().take(THINGS))
+                .zip(things)
                 .map(|(number, t)| Item {
                     number,
                     kind: cut(&t.kind),
@@ -155,7 +226,8 @@ impl Seen {
                 .collect(),
             more,
             covered,
-        })
+        };
+        Ok((screen, last))
     }
 }
 
@@ -226,12 +298,61 @@ const KEEPERS: &[&str] = &[
 /// Whether a program, a window or a page keeps passwords, from its name. One that only speaks of them is covered too:
 /// that costs a look, the other mistake costs a password.
 fn keeps_passwords(name: &str) -> bool {
-    let plain: String = name
-        .chars()
+    let plain = plain(name);
+    KEEPERS.iter().any(|k| plain.contains(k))
+        || plain == "secrets"
+        || plain == "passwords"
+        || plain == "keeper"
+}
+
+#[cfg(any(target_os = "linux", windows))]
+fn plain(name: &str) -> String {
+    name.chars()
         .filter(|c| c.is_alphanumeric())
         .flat_map(char::to_lowercase)
-        .collect();
-    KEEPERS.iter().any(|k| plain.contains(k)) || plain == "secrets" || plain == "passwords" || plain == "keeper"
+        .collect()
+}
+
+/// Programs that run what is typed in them, or that ask in the name of the system: for a command, a program is
+/// allowed by its name (ADR-0144).
+#[cfg(any(target_os = "linux", windows))]
+const OUT_OF_HAND: &[&str] = &[
+    "terminal",
+    "konsole",
+    "xterm",
+    "rxvt",
+    "alacritty",
+    "wezterm",
+    "ghostty",
+    "tilix",
+    "terminator",
+    "guake",
+    "yakuake",
+    "ptyxis",
+    "powershell",
+    "commandprompt",
+    "conhost",
+    "polkit",
+    "pinentry",
+    "askpass",
+    "gcrprompter",
+    "credentialuibroker",
+    "bragnan",
+];
+/// Names too short to be looked for inside others.
+#[cfg(any(target_os = "linux", windows))]
+const OUT_OF_HAND_WHOLE: &[&str] = &[
+    "foot", "kitty", "warp", "hyper", "cmd", "pwsh", "kgx", "st", "consent",
+];
+
+#[cfg(any(target_os = "linux", windows))]
+fn out_of_hand(app: &str) -> bool {
+    let whole = plain(app);
+    OUT_OF_HAND.iter().any(|n| whole.contains(n))
+        || app
+            .to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .any(|word| OUT_OF_HAND_WHOLE.contains(&word))
 }
 
 #[cfg(all(test, any(target_os = "linux", windows)))]
@@ -279,6 +400,7 @@ mod tests {
                 },
             ],
             more: false,
+            pointer: None,
         }
     }
 
@@ -286,12 +408,18 @@ mod tests {
         let jpeg = base64::engine::general_purpose::STANDARD
             .decode(&screen.picture)
             .unwrap();
-        image::load_from_memory(&jpeg).unwrap().to_rgb8().get_pixel(x, y).0[0]
+        image::load_from_memory(&jpeg)
+            .unwrap()
+            .to_rgb8()
+            .get_pixel(x, y)
+            .0[0]
     }
 
     #[test]
     fn a_picture_is_smaller_and_things_are_where_it_shows_them() {
-        let given = seen(vec![window("editor", "notes.txt", 1100, 50)]).given().unwrap();
+        let (given, _) = seen(vec![window("editor", "notes.txt", 1100, 50)])
+            .given()
+            .unwrap();
         assert_eq!((given.width, given.height), (1400, 500));
         assert_eq!(given.items[0].at, Some((100, 50)));
         assert_eq!(given.items[1].at, None, "on another screen");
@@ -301,7 +429,7 @@ mod tests {
     #[test]
     fn password_managers_are_covered_and_say_nothing() {
         // In front, with a part of it outside the picture.
-        let given = seen(vec![
+        let (given, last) = seen(vec![
             window("KeePassXC", "Bank - KeePassXC", 950, -50),
             window("editor", "a", 1500, 500),
         ])
@@ -311,15 +439,39 @@ mod tests {
         assert!(pixel(&given, 60, 60) > 200, "too much is covered");
         assert_eq!(given.covered, ["KeePassXC"]);
         assert!(given.items.is_empty(), "its words are given");
+        assert!(last.things.is_empty());
         assert_eq!(given.windows.len(), 1);
         assert_eq!(given.windows[0].title, "a");
 
         // Moved while the picture was taken.
         let mut moved = seen(vec![window("editor", "a", 1500, 500)]);
         moved.also.push(window("firefox", "Bitwarden Web vault", 1000, 0));
-        let given = moved.given().unwrap();
+        let (given, _) = moved.given().unwrap();
         assert!(pixel(&given, 25, 25) < 60);
         assert_eq!(given.items.len(), 2);
+    }
+
+    #[test]
+    fn some_windows_are_out_of_hand() {
+        for (app, title) in [
+            ("gnome-terminal-server Gnome-terminal", "ada@desk: ~"),
+            ("foot", "~"),
+            ("WindowsTerminal.exe", "Windows PowerShell"),
+            ("cmd.exe", ""),
+            ("polkit-gnome-authentication-agent-1", "Authenticate"),
+            ("bragnan-desktop Bragnan-desktop", "This computer"),
+            ("firefox", "Bragnan — Mozilla Firefox"),
+            ("keepassxc", "Vault"),
+        ] {
+            assert!(window(app, title, 0, 0).closed(), "{app} {title}");
+        }
+        for (app, title) in [
+            ("firefox", "Best foot forward"),
+            ("libreoffice Calc", "Invoices.ods"),
+            ("gedit", "statement.txt"),
+        ] {
+            assert!(!window(app, title, 0, 0).closed(), "{app} {title}");
+        }
     }
 
     #[test]
