@@ -51,7 +51,9 @@
     "now": "現在このコンピュータで: {what}",
     "paused": "Bragnan はこのコンピュータで停止しています",
     "stop": "すべて停止",
-    "start": "Bragnan を再び作業させます"
+    "start": "Bragnan を再び作業させます",
+    "pauseListening": "フレーズの聞き取りを停止",
+    "listenAgain": "フレーズの聞き取りを再開"
   },
   "notes": {
     "stays": "Bragnanは動作し続けています",

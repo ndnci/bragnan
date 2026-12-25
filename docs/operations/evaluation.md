@@ -1,4 +1,4 @@
-# Evaluating memory and routing
+# Evaluating memory, routing and the phrase that wakes Bragnan
 
 `bragnan eval` measures how well this build remembers and routes, on this machine, with this
 embedding model. It runs against synthetic data in a throwaway database (`bragnan_eval_<random>`),
@@ -112,6 +112,42 @@ With DeepSeek V4 Flash (OpenRouter), on 2026-12-23, on the code of version 0.9.0
 35**. Two runs are few, and one message more or less means nothing. Most of the messages filed elsewhere
 could go in either topic; one was plainly wrong (a question on brake fluid filed with a trip to Portugal).
 A person moves a message with one press, on the line that says where it was filed.
+
+## The phrase that wakes Bragnan
+
+The engine that listens for the phrase (ADR-0146) runs on the device, and nothing measures it on an instance. These figures
+were taken once, on 2026-12-24, with sherpa-onnx 2.0.4 and its model `zh-en-3M`, outside of the checks of a pull request.
+
+**Is it heard?** Voices of Piper said "Ok Bragnan" as people do in the app: a few times to be learned, then six more times, at
+several speeds, once in a quiet room and once with other voices around (10 dB under the phrase). Each cell is how often the
+phrase was found in 100, quiet / with voices around, for the three levels of **How easily it wakes**.
+
+| Language | Times said | Low | Normal | High |
+|---|---|---|---|---|
+| English | 36 | 83 / 67 | 83 / 67 | 83 / 67 |
+| French | 24 | 79 / 67 | 83 / 75 | 83 / 75 |
+| Spanish | 24 | 50 / 25 | 54 / 33 | 54 / 33 |
+| German | 18 | 50 / 44 | 61 / 56 | 72 / 56 |
+| Arabic | 6 | 100 / 50 | 100 / 50 | 100 / 67 |
+| Italian | 6 | 100 / 33 | 100 / 33 | 100 / 50 |
+| Portuguese | 6 | 50 / 50 | 50 / 50 | 50 / 50 |
+| Russian | 6 | 83 / 67 | 83 / 83 | 83 / 83 |
+| Turkish | 6 | 33 / 0 | 67 / 17 | 83 / 33 |
+
+- With six times said, one miss is 17 in 100: the last five lines only tell whether it works at all.
+- Voices that the engine hears badly are counted here. In the app they do not pass the trial, which wants the phrase three
+  times in a row: a person whose phrase was kept is heard more often than this.
+- They are made voices, not people, and no other language was tried.
+
+**Does something else wake it?** Real people reading aloud in eight languages (LibriSpeech and FLEURS):
+
+- at the normal level, 5.35 hours listened to for the phrase as 18 of these voices say it: one false alarm in all, the
+  phrase of a Spanish voice on an Arabic sentence;
+- at each of the three levels, 0.8 hours with the phrases of 17 voices together: none.
+
+That is reading, not a television or a dinner. **Low** is there for a room where it wakes by mistake.
+
+**What it uses**: about 4 % of one core of a laptop in Chromium, microphone included.
 
 ## Reading the figures
 

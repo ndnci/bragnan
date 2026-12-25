@@ -57,6 +57,7 @@
     "fromAnother": "Je viens d’un autre assistant",
     "state": {
       "idle": "Prêt",
+      "watching": "À l’écoute de sa phrase",
       "listening": "J’écoute",
       "transcribing": "Transcription",
       "thinking": "Réflexion",
@@ -7646,6 +7647,78 @@
     "manageModels": "Modèles vocaux de ce serveur",
     "voicesNone": "Ce fournisseur ne donne pas de liste de ses voix : tapez le nom de celle que vous voulez."
   },
+  "wake": {
+    "title": "Réveiller Bragnan par la voix",
+    "intro": "Dites « {phrase} » pendant que Bragnan est ouvert sur cet appareil : il écoute, fait ce que vous demandez et vous lit sa réponse, sans rien toucher.",
+    "quoted": "« {phrase} »",
+    "choose": "Choisir ma phrase",
+    "another": "Choisir une autre phrase",
+    "forget": "Oublier ma phrase",
+    "forgetConfirm": "Oublier votre phrase ? Aucun de vos appareils ne l’écoute plus.",
+    "here": "Écouter sur cet appareil",
+    "hereHint": "Le microphone reste ouvert tant que Bragnan est ouvert ici. Chaque appareil a son propre interrupteur.",
+    "hereHintApp": "Le microphone reste ouvert, même lorsque cette fenêtre est fermée, tant que Bragnan reste près de l’horloge. L’icône qui s’y trouve le met en pause. Chaque appareil a son propre interrupteur.",
+    "onDevice": "Le microphone n’est écouté que sur cet appareil : rien de ce que vous dites n’est envoyé ni conservé jusqu’à ce que la phrase soit entendue.",
+    "privacy": "Bragnan conserve votre phrase et les sons qui la composent, pour vos autres appareils ; jamais d’enregistrement. Il connaît le mieux les sons de l’anglais : dans une autre langue, une phrase de plusieurs syllabes claires fonctionne mieux.",
+    "notAllowed": "Non disponible : un administrateur a désactivé l’écoute d’une phrase sur cette instance.",
+    "settings": "Réglages",
+    "pause": "Arrêter d’écouter pour l’instant",
+    "resume": "Écouter à nouveau",
+    "tryAgain": "Réessayer",
+    "sensitivity": {
+      "label": "Sensibilité au réveil",
+      "low": "Rarement par erreur",
+      "normal": "Équilibré",
+      "high": "Au moindre appel",
+      "lowHint": "Presque rien d’autre ne le réveille. Vous devrez peut-être dire la phrase deux fois, ou parler plus près.",
+      "normalHint": "Idéal pour la plupart des pièces.",
+      "highHint": "Entendu de plus loin et dans le bruit. Quelque chose d’autre peut le réveiller de temps en temps."
+    },
+    "state": {
+      "starting": "Préparation à l’écoute",
+      "watching": "À l’écoute de « {phrase} »",
+      "resting": "À l’écoute de « {phrase} » à nouveau dans un instant",
+      "paused": "Pas à l’écoute de « {phrase} »",
+      "elsewhere": "Un autre onglet de ce navigateur écoute « {phrase} »",
+      "trouble": "Impossible d’écouter « {phrase} »"
+    },
+    "trouble": {
+      "denied": "Le microphone est bloqué pour ce site. Autorisez-le dans les paramètres du site de votre navigateur, puis réessayez.",
+      "unavailable": "Aucun microphone ne répond. Branchez-en un, ou fermez le programme qui l’utilise, puis réessayez.",
+      "unsupported": "Ce navigateur ne peut pas écouter une phrase. Utilisez une version récente de Chrome, Edge, Firefox ou Safari.",
+      "failed": "Ce qui écoute la phrase n’a pas démarré. Rechargez la page, puis réessayez."
+    },
+    "setup": {
+      "title": "Votre phrase",
+      "phrase": "La phrase qui réveille Bragnan",
+      "phraseHint": "Deux ou trois mots que vous ne dites pas autrement, avec des syllabes claires.",
+      "problem": {
+        "short": "Trop courte : des mots courants la réveilleraient. Ajoutez un mot.",
+        "long": "Trop longue pour être dite d’un seul coup.",
+        "characters": "Utilisez uniquement des lettres, des chiffres et une ponctuation simple."
+      },
+      "plan": "Vous la dites quelques fois pour que Bragnan apprenne comment vous la dites, puis il prouve qu’il l’entend, et rien d’autre.",
+      "start": "Commencer",
+      "steps": {
+        "learn": "Dites votre phrase avec votre voix habituelle, puis attendez le repère suivant.",
+        "try": "Dites-la à nouveau. Elle doit être reconnue à chaque fois, sans erreur.",
+        "other": "Maintenant, dites autre chose, ou lisez ceci à voix haute. Rien de cela ne doit réveiller Bragnan."
+      },
+      "other": "Ce matin, j’ai fait du café, puis j’ai regardé la météo. Le magasin ouvre à neuf heures, il y a donc encore le temps de traverser le jardin, d’appeler un ami et de prendre le chemin le plus long par la rivière.",
+      "count": "{count} sur {times}",
+      "waiting": "En attente de votre voix",
+      "hearing": "Quelqu’un parle",
+      "change": "Changer la phrase",
+      "note": {
+        "unclear": "C’était trop court ou trop faible. Parlez un peu plus fort, près du microphone.",
+        "missed": "Non reconnue. Cette façon de la dire est aussi apprise : dites-la à nouveau.",
+        "hard": "Cette phrase est difficile à reconnaître. Une autre, plus longue ou avec des syllabes plus claires, fonctionnera mieux.",
+        "confused": "Quelque chose d’autre a été pris pour votre phrase, donc ce qui y ressemblait a été mis de côté. Dites votre phrase à nouveau. Si cela se reproduit, choisissez-en une plus longue.",
+        "silent": "Rien n’a été entendu. Lisez le texte à voix haute, ou parlez de n’importe quoi."
+      },
+      "done": "Terminé : cet appareil écoute maintenant « {phrase} ». Dites-la, attendez les deux notes, puis parlez."
+    }
+  },
   "drafts": {
     "untitled": "App sans titre",
     "detailLine": "{id} {version} · révision {revision}",
@@ -10745,6 +10818,12 @@
         "about": "Indique si une conversation privée figure dans la liste des demandes à côté de la sphère jusqu’à ce qu’elle soit supprimée, avec le temps restant. Chaque personne peut masquer la sienne.",
         "value_on": "Affichée, sauf si la personne les masque",
         "value_off": "Masquée pour tout le monde ; elles restent dans la Mémoire jusqu’à ce qu’elles soient supprimées"
+      },
+      "wake_phrase": {
+        "name": "Réveiller Bragnan par la voix",
+        "about": "Si les personnes peuvent faire écouter leurs appareils pour une phrase, telle que « Ok Bragnan », pendant que l’application est ouverte. Chaque personne la choisit pour chaque appareil. Ce qui est entendu avant la phrase ne quitte jamais l’appareil.",
+        "value_on": "Autorisé, pour ceux qui l’activent",
+        "value_off": "Désactivé : aucun appareil n’écoute"
       },
       "learning": {
         "name": "Apprentissage à partir des demandes",

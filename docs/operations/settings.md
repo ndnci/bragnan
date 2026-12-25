@@ -104,6 +104,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | The arrangement of the home screen in a browser (`presence`, `presence-thread`, `presence-wide`, `classic`, `workbench`, `workbench-flow`, `focus`), for who chose nothing | `BRAGNAN_HOME_LAYOUT` |
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |
 | Private conversations in the list beside the sphere until they are deleted (`on` or `off`; `on` by default) | `BRAGNAN_PRIVATE_LISTED` |
+| Whether people may have their devices listen for a phrase that wakes Bragnan (`on` or `off`; `on` by default) | `BRAGNAN_WAKE_PHRASE` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |

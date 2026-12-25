@@ -51,7 +51,9 @@
     "now": "På denne computer nu: {what}",
     "paused": "Bragnan er stoppet på denne computer",
     "stop": "Stop alt",
-    "start": "Lad Bragnan arbejde igen"
+    "start": "Lad Bragnan arbejde igen",
+    "pauseListening": "Stop med at lytte efter min sætning",
+    "listenAgain": "Lyt efter min sætning igen"
   },
   "notes": {
     "stays": "Bragnan er stadig her",

@@ -51,7 +51,9 @@
     "now": "Jetzt auf diesem Computer: {what}",
     "paused": "Bragnan ist auf diesem Computer gestoppt",
     "stop": "Alles anhalten",
-    "start": "Bragnan wieder arbeiten lassen"
+    "start": "Bragnan wieder arbeiten lassen",
+    "pauseListening": "Nicht mehr auf meinen Satz hören",
+    "listenAgain": "Wieder auf meinen Satz hören"
   },
   "notes": {
     "stays": "Bragnan ist noch da",

@@ -496,5 +496,13 @@
   "imports": {
     "server": "From a server (SSH), in the web app",
     "notRead": "This file could not be read as an archive of an assistant."
+  },
+  "wake": {
+    "here": "Listen on this phone",
+    "hereHint": "The microphone stays open while Bragnan is on the screen. It closes when you leave the app or the phone locks. Each device has its own switch.",
+    "denied": "The microphone is blocked for Bragnan in this phone’s settings.",
+    "openSettings": "Open this phone’s settings",
+    "old": "What shows web pages on this phone is too old to listen for a phrase. On Android, update “Android System WebView” in the Play Store; on an iPhone, update iOS. Then try again.",
+    "failed": "What listens for the phrase did not start. Check that this phone reaches your instance, then try again."
   }
 }

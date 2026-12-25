@@ -41,6 +41,8 @@ import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
+import { useWake } from "@/lib/wake";
+import { WakeWatcher } from "./wake/WakeWatcher";
 import { OrbSpin } from "@bragnan/presence/orbSpin";
 import { signalUniverse } from "@bragnan/presence/universe";
 import { Composer, type OutgoingFile } from "./Composer";
@@ -465,6 +467,8 @@ export function Presence({ opening }: { opening?: string }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [setMenuOpen]);
 
+  const watching = useWake((s) => s.state === "watching");
+
   if (!me.data) {
     return (
       <main className="grid min-h-dvh place-items-center" aria-busy="true">
@@ -476,7 +480,7 @@ export function Presence({ opening }: { opening?: string }) {
   const name = me.data.user.first_name;
   // Without a model it cannot answer: said at rest, in red, never over what it is doing.
   const unconfigured = !agent.ready && !agent.loading;
-  const shown = shownPresence(presence, unconfigured);
+  const shown = shownPresence(presence, unconfigured, watching);
   const stateColor = stateColors[theme][sphereTargets[shown].state];
   const role = me.data.role;
   const lends = can(role, "models");
@@ -602,9 +606,10 @@ export function Presence({ opening }: { opening?: string }) {
           </div>
         )}
         {/* At rest there is nothing to say; otherwise what it is doing, in the colour of the sphere.
-            With a request on screen the sphere says it in its own words. */}
+            With a request on screen the sphere says it in its own words. It takes no room of its own: what is below
+            stays where it is, and the page never scrolls for it. */}
         <div
-          className={`flex shrink-0 items-center justify-center gap-2 text-xs text-muted ${shown === "idle" || run ? "sr-only" : "mt-3"}`}
+          className={`flex shrink-0 items-center justify-center gap-2 text-xs text-muted ${shown === "idle" || run ? "sr-only" : "-mb-4"}`}
           role="status"
           aria-live="polite"
         >
@@ -713,6 +718,7 @@ export function Presence({ opening }: { opening?: string }) {
           )
         }
       />
+      <WakeWatcher />
       <PointerLight color={stateColor} />
       <PanelHost />
       <ServerState />

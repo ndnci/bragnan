@@ -11,6 +11,7 @@ packages/sdk/openapi.json
 crates/providers/src/media/models.json
 crates/local-models/catalog.json
 packages/client/src/world.json
+apps/web/public/wake/
 apps/web/screenshots/walker.json
 # Written by scripts/platform-templates.py, which checks them (--check)
 deploy/platforms/coolify/bragnan.yaml

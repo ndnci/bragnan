@@ -354,6 +354,14 @@ export const EFFECTS: Record<string, Effect> = {
     if (isItem(me.user)) me.user = { ...me.user, avatar: { drawn: input.drawn ?? null, picture_url: null } };
   }),
 
+  // Learned by this very device: the demo's own page has the engine too (ADR-0146).
+  "PUT /api/v1/voice/wake": settings("/voice/wake", (w, { input }) => {
+    w.phrase = input;
+  }),
+  "DELETE /api/v1/voice/wake": settings("/voice/wake", (w) => {
+    w.phrase = null;
+  }),
+
   // ── Permissions and limits ─────────────────────────────────────────────────
   "PUT /api/v1/tools/{name}/policy": (s, w) => setRule(s, w.params.name!, text(w.input.decision)),
   "DELETE /api/v1/tools/{name}/policy": (s, w) => setRule(s, w.params.name!, null),

@@ -15,6 +15,33 @@ The microphone of the message field works in two ways. **Click it** and it liste
 long you pause (five minutes at most with this server or a provider). **Hold it** and it listens while you hold. In
 conversation mode, where nobody presses anything, a pause ends what you say.
 
+## A phrase that wakes Bragnan
+
+In **My Bragnan → Voice → Wake Bragnan by voice**, each person can choose a phrase, "Ok Bragnan" for example. While the app
+is open on a device that listens for it:
+
+1. say the phrase, and wait for the two notes;
+2. say what you want: a silence sends it;
+3. the answer is read aloud, and the device listens for the phrase again.
+
+Choosing it takes a minute: you say it a few times, it proves that it recognizes it, then you say something else and it
+proves that nothing else wakes it. A phrase of several clear syllables works best. The engine knows the sounds of English
+best; in some languages a phrase may never be recognized, and the trial says so.
+
+- **What is heard stays on the device.** The engine runs in the browser. The server keeps the phrase and the sounds it is
+  made of, for your other devices, and never a recording. After the phrase, what you say goes where the choice above says.
+- **Each device has its own switch**, off at first. The ear in the bar at the top says whether the microphone is open; it also
+  stops it.
+- **One tab listens**, and only while the app is open. [The app for computers](../guide/desktop.md) listens with its window closed
+  too, as long as it stays by the clock: the menu of its icon pauses it. The phone app listens while it is on the screen: turn it on in
+  its **Settings**, and pause it from the home screen. In a phone's browser, it stops when the browser goes to the background.
+- **It knows a phrase, not a voice**: somebody else can say it. Actions that ask first still do.
+- An administrator can turn it off for everyone in **Administration → Voice models** (`BRAGNAN_WAKE_PHRASE=off`).
+
+If it wakes too often or not enough, change **How easily it wakes**, or choose a longer phrase.
+
+## The voice service
+
 The voice service is optional. Without it, the "This server" choice is simply not offered.
 
 ## What the service is

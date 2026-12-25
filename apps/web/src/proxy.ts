@@ -22,6 +22,25 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(target, status);
     }
   }
+  // The worker that listens for the phrase (ADR-0146) runs WebAssembly, which no page may: a policy of its
+  // own lets it, and lets it reach nothing but its files.
+  if (/^\/wake\/[^/]+\/worker\.js$/.test(request.nextUrl.pathname)) {
+    const response = NextResponse.next();
+    response.headers.set(
+      "content-security-policy",
+      "default-src 'none'; script-src 'wasm-unsafe-eval'; connect-src 'self'; frame-ancestors 'none'",
+    );
+    return response;
+  }
+  // The page of the phone app that listens for it: its script, that worker, and nothing else.
+  if (request.nextUrl.pathname === "/wake/phone.html") {
+    const response = NextResponse.next();
+    response.headers.set(
+      "content-security-policy",
+      "default-src 'none'; script-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    );
+    return response;
+  }
   const nonce = btoa(crypto.randomUUID());
   const dev = process.env.NODE_ENV === "development";
   const csp = [

@@ -1,6 +1,6 @@
 //! What the app keeps on this computer: the instances it is connected to, and the person's options.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
@@ -45,6 +45,8 @@ pub struct Options {
     pub shortcut: Option<String>,
     /// It was said once that the app stays by the clock.
     pub said_it_stays: bool,
+    /// The instances whose window listens for the person's phrase (ADR-0146), also when the app starts without one.
+    pub listens: BTreeSet<String>,
 }
 
 impl Default for Options {
@@ -55,6 +57,7 @@ impl Default for Options {
             keep: true,
             shortcut: Some(SHORTCUTS[0].to_owned()),
             said_it_stays: false,
+            listens: BTreeSet::new(),
         }
     }
 }
@@ -99,6 +102,8 @@ pub struct Desk {
     /// When the session of a window was last renewed.
     pub entered: Mutex<HashMap<String, Instant>>,
     pub shortcut: Mutex<ShortcutState>,
+    /// What the window of each instance said last of the phrase it listens for: whether it does, or was paused.
+    pub listening: Mutex<HashMap<String, bool>>,
     /// The version of an instance that is later than this app.
     pub newer: Mutex<Option<String>>,
     /// This desktop has a place for the icon.
@@ -181,6 +186,7 @@ impl Desk {
             watched: Mutex::default(),
             entered: Mutex::default(),
             shortcut: Mutex::new(ShortcutState::Off),
+            listening: Mutex::default(),
             newer: Mutex::default(),
             icon: AtomicBool::new(false),
         })
@@ -249,6 +255,10 @@ impl Desk {
         self.store(id)?.forget()?;
         held(&self.unread).remove(id);
         held(&self.entered).remove(id);
+        held(&self.listening).remove(id);
+        if self.options().listens.contains(id) {
+            self.change(|o| o.listens.retain(|other| other != id)).ok();
+        }
         forgotten(&self.place(id)?);
         Ok(())
     }

@@ -182,6 +182,7 @@ export function OptionCard({ id, only }: OptionsOf) {
     installCount: { title: t("units.install_count.name") },
     backups: { title: t("units.backups.name") },
     home: { title: t("home.title"), intro: t("home.intro") },
+    wake: { title: t("units.wake_phrase.name") },
     models: { title: t("models.title"), intro: t("models.intro") },
   };
   const said = only ? { title: t(`units.${only}.name`) } : titles[id];

@@ -165,6 +165,11 @@ The app follows the person's voice setting:
 The microphone of the message box dictates. **Talk with Bragnan**, or a touch on the sphere, starts a conversation:
 a silence sends what was said, and the answer is read aloud.
 
+**Your phrase** ([voice.md](voice.md#a-phrase-that-wakes-bragnan)) works here too: choose it, or turn it on for this phone,
+in **Settings**. The phone listens while the app is on its screen, and stops when it goes behind or the phone locks. The
+home screen shows it and pauses it. The app opens a page of your instance, `/wake/phone.html`, which nobody sees: a proxy in
+front of the instance has to let it through.
+
 Recordings are deleted from the phone after sending. The instance does not store them
 ([voice.md](voice.md)).
 
@@ -176,4 +181,5 @@ Recordings are deleted from the phone after sending. The instance does not store
 | "The address must start with https://" | Put the instance behind TLS, or use a development build on a test network. |
 | Settings says the instance does not send notifications to phones | `BRAGNAN_MOBILE_PUSH=expo` is not set on the API. |
 | "This build of the app cannot receive notifications" | The app was built without `BRAGNAN_EAS_PROJECT_ID`. |
+| Your phrase: "What shows web pages on this phone is too old" | The app listens with the phone's own web engine: Android System WebView 91 or later (updated in the Play Store, apart from Android), or iOS 16.4 or later. |
 | Notifications stop after a while | The phone's session expired (`BRAGNAN_DEVICE_TTL_DAYS`) or was signed out. Pair it again. |

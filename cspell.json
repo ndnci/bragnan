@@ -94,6 +94,7 @@
     "packages/i18n/messages/**/!(en).json",
     "packages/i18n/wording.json",
     "packages/reference/*.json",
+    "packages/wake/model/*.{onnx,txt}",
     "docs/fr/**",
     "README.*.md",
     "apps/extension/public/_locales/!(en)/**",

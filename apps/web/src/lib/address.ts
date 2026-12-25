@@ -42,8 +42,8 @@ export function useAddress() {
       const route = routeAt(data.url);
       if (route) useUi.getState().go(route);
     };
-    // What the desktop app says to its window (ADR-0143): a notification clicked, the shortcut pressed. It
-    // only speaks: this page has no way to ask it anything.
+    // What the desktop app says to its window (ADR-0143): a notification clicked, the shortcut pressed.
+    // This page can only tell it about the phrase that wakes Bragnan (desktopApp.ts).
     const onDesktop = (e: Event) => {
       const said = (e as CustomEvent<{ open?: unknown; talk?: unknown } | null>).detail;
       const route = typeof said?.open === "string" ? routeAt(said.open) : null;

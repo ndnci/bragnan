@@ -12,6 +12,7 @@ use axum::{
 };
 use bragnan_agent::voice::{self, Engine, Settings};
 use bragnan_agent::voice_local::{self, Benchmark, LocalStatus};
+use bragnan_agent::wake;
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Tx, audit, db_err};
@@ -88,6 +89,61 @@ pub async fn set_settings(
     let out = dto(&state, &mut tx, s).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(out))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct WakeDto {
+    /// Whether this instance lets devices listen for a phrase.
+    pub allowed: bool,
+    /// The person's phrase; none until they said it on one of their devices.
+    pub phrase: Option<wake::Phrase>,
+}
+
+/// The phrase that wakes Bragnan. Whether a device listens for it is chosen on that device.
+#[utoipa::path(get, operation_id = "getWakePhrase", path = "/api/v1/voice/wake", tag = "voice",
+    responses((status = 200, body = WakeDto)))]
+pub async fn get_wake(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<WakeDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let phrase = wake::get(&mut tx).await?;
+    Ok(Json(WakeDto {
+        allowed: state.cfg.wake_phrase,
+        phrase: phrase.filter(|_| state.cfg.wake_phrase),
+    }))
+}
+
+/// Keeps the phrase and its sounds, heard on one of the person's devices, for all of them.
+#[utoipa::path(put, operation_id = "setWakePhrase", path = "/api/v1/voice/wake", tag = "voice",
+    request_body = wake::Phrase,
+    responses((status = 200, body = WakeDto), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn set_wake(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<wake::Phrase>,
+) -> ApiResult<Json<WakeDto>> {
+    if !state.cfg.wake_phrase {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This instance does not let devices listen for a phrase: an administrator decides it in Administration → Voice models.",
+        )
+        .into());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let phrase = wake::set(&mut tx, ctx.scope(), req).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(WakeDto {
+        allowed: true,
+        phrase: Some(phrase),
+    }))
+}
+
+/// Forgets the phrase: no device listens any more.
+#[utoipa::path(delete, operation_id = "forgetWakePhrase", path = "/api/v1/voice/wake", tag = "voice",
+    responses((status = 204)))]
+pub async fn forget_wake(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    wake::forget(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 #[derive(Deserialize, IntoParams)]

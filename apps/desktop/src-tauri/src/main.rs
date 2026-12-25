@@ -6,6 +6,7 @@ mod band;
 mod desk;
 mod home;
 mod notes;
+mod phrase;
 #[cfg_attr(not(any(target_os = "linux", windows)), path = "screen/none.rs")]
 mod screen;
 mod shortcut;
@@ -21,6 +22,7 @@ use bragnan_paired::pair;
 use tauri::{AppHandle, Manager as _, RunEvent, Url};
 use tauri_plugin_deep_link::DeepLinkExt as _;
 use tauri_plugin_global_shortcut::ShortcutState;
+use tauri_plugin_window_state::StateFlags;
 
 use desk::Desk;
 
@@ -37,6 +39,7 @@ fn links(app: &AppHandle, urls: &[Url]) {
 fn start(app: &AppHandle) -> anyhow::Result<()> {
     let desk = Desk::new(app.path().app_data_dir()?)?;
     let ids: Vec<String> = desk.sessions().into_iter().map(|s| s.instance_id).collect();
+    let listens = desk.options().listens;
     app.manage(desk);
     app.manage(work::Works::default());
     app.manage(band::Band::default());
@@ -61,6 +64,12 @@ fn start(app: &AppHandle) -> anyhow::Result<()> {
     } else {
         links(app, &first);
     }
+    // Without an icon, nothing would show that the app runs, nor stop it.
+    if app.state::<Desk>().keeps() {
+        for id in ids.iter().filter(|id| listens.contains(*id)) {
+            phrase::waits(app, id);
+        }
+    }
     Ok(())
 }
 
@@ -82,7 +91,9 @@ fn main() {
         )
         .plugin(tauri_plugin_autostart::Builder::new().args([HIDDEN]).build())
         .plugin(
+            // Not whether it was seen: with the computer, the app starts without a window.
             tauri_plugin_window_state::Builder::new()
+                .with_state_flags(StateFlags::all() - StateFlags::VISIBLE)
                 .with_denylist(&[window::HOME, work::QUESTIONS, band::BAND])
                 .build(),
         )

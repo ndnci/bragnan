@@ -57,6 +57,7 @@
     "fromAnother": "Ik kom van een andere assistent",
     "state": {
       "idle": "Gereed",
+      "watching": "Luistert naar zijn zin",
       "listening": "Luisteren",
       "transcribing": "Transcriberen",
       "thinking": "Denken",
@@ -7646,6 +7647,78 @@
     "manageModels": "Spraakmodellen van deze server",
     "voicesNone": "Deze provider geeft geen lijst van zijn stemmen: typ de naam van de stem die je wilt."
   },
+  "wake": {
+    "title": "Bragnan wakker maken met je stem",
+    "intro": "Zeg “{phrase}” terwijl Bragnan op dit apparaat geopend is: het luistert, doet wat je vraagt en leest het antwoord aan je voor, zonder iets aan te raken.",
+    "quoted": "“{phrase}”",
+    "choose": "Kies mijn zin",
+    "another": "Kies een andere zin",
+    "forget": "Vergeet mijn zin",
+    "forgetConfirm": "Je zin vergeten? Geen van je apparaten luistert er meer naar.",
+    "here": "Luister op dit apparaat",
+    "hereHint": "De microfoon blijft open terwijl Bragnan hier geopend is. Elk apparaat heeft zijn eigen schakelaar.",
+    "hereHintApp": "De microfoon blijft open, ook wanneer dit venster gesloten is, zolang Bragnan bij de klok blijft. Het pictogram daar pauzeert het. Elk apparaat heeft zijn eigen schakelaar.",
+    "onDevice": "De microfoon wordt alleen op dit apparaat beluisterd: er wordt niets van wat je zegt verzonden of bewaard totdat de zin wordt gehoord.",
+    "privacy": "Bragnan bewaart je zin en de klanken waaruit deze bestaat, voor je andere apparaten; nooit een opname. Het kent de klanken van het Engels het beste: in een andere taal werkt een zin van meerdere duidelijke lettergrepen beter.",
+    "notAllowed": "Niet beschikbaar: een beheerder heeft het luisteren naar een zin op deze instantie uitgeschakeld.",
+    "settings": "Instellingen",
+    "pause": "Stop nu met luisteren",
+    "resume": "Luister opnieuw",
+    "tryAgain": "Probeer opnieuw",
+    "sensitivity": {
+      "label": "Hoe gemakkelijk het wakker wordt",
+      "low": "Zelden per ongeluk",
+      "normal": "Gebalanceerd",
+      "high": "Bij de geringste oproep",
+      "lowHint": "Bijna niets anders maakt het wakker. Je moet de zin misschien twee keer zeggen, of dichterbij spreken.",
+      "normalHint": "Geschikt voor de meeste kamers.",
+      "highHint": "Gehoord van verder weg en in lawaai. Af en toe kan iets anders het wakker maken."
+    },
+    "state": {
+      "starting": "Wordt klaar om te luisteren",
+      "watching": "Luistert naar “{phrase}”",
+      "resting": "Luistert over een moment weer naar “{phrase}”",
+      "paused": "Luistert niet naar “{phrase}”",
+      "elsewhere": "Een ander tabblad van deze browser luistert naar “{phrase}”",
+      "trouble": "Kan niet luisteren naar “{phrase}”"
+    },
+    "trouble": {
+      "denied": "De microfoon is geblokkeerd voor deze site. Sta het toe in de site-instellingen van je browser en probeer het opnieuw.",
+      "unavailable": "Geen microfoon reageert. Sluit er een aan, of sluit het programma dat de microfoon gebruikt, en probeer het opnieuw.",
+      "unsupported": "Deze browser kan niet naar een zin luisteren. Gebruik een recente versie van Chrome, Edge, Firefox of Safari.",
+      "failed": "Het onderdeel dat naar de zin luistert is niet gestart. Laad de pagina opnieuw en probeer het opnieuw."
+    },
+    "setup": {
+      "title": "Jouw zin",
+      "phrase": "De zin die Bragnan wakker maakt",
+      "phraseHint": "Twee of drie woorden die je anders niet zegt, met duidelijke lettergrepen.",
+      "problem": {
+        "short": "Te kort: alledaagse woorden zouden het wakker maken. Voeg een woord toe.",
+        "long": "Te lang om in één keer te zeggen.",
+        "characters": "Gebruik alleen letters, cijfers en eenvoudige leestekens."
+      },
+      "plan": "Je zegt het een paar keer zodat Bragnan leert hoe je het zegt, en dan bewijst het dat het het hoort, en niets anders.",
+      "start": "Start",
+      "steps": {
+        "learn": "Zeg je zin in je gebruikelijke stem en wacht dan op het volgende teken.",
+        "try": "Zeg het opnieuw. Het moet elke keer worden herkend, zonder misser.",
+        "other": "Zeg nu iets anders, of lees dit hardop. Niets ervan mag Bragnan wakker maken."
+      },
+      "other": "Vanmorgen heb ik koffie gezet, daarna keek ik naar het weer. De winkel gaat om negen uur open, dus er is nog tijd om door de tuin te gaan, een vriend te bellen en de lange weg langs de rivier te nemen.",
+      "count": "{count} van {times}",
+      "waiting": "Wachten op je stem",
+      "hearing": "Iemand spreekt",
+      "change": "Verander de zin",
+      "note": {
+        "unclear": "Dat was te kort of te zacht. Spreek wat luider, dicht bij de microfoon.",
+        "missed": "Niet herkend. Die manier van zeggen wordt ook geleerd: zeg het opnieuw.",
+        "hard": "Deze zin is moeilijk te herkennen. Een andere, langer of met duidelijkere lettergrepen, werkt beter.",
+        "confused": "Er is iets anders voor je zin aangezien, dus wat erop leek werd opzij gezet. Zeg je zin opnieuw. Als dit terugkomt, kies dan een langere.",
+        "silent": "Er is niets gehoord. Lees de tekst hardop, of praat over wat dan ook."
+      },
+      "done": "Klaar: dit apparaat luistert nu naar “{phrase}”. Zeg het, wacht op de twee tonen, en spreek dan."
+    }
+  },
   "drafts": {
     "untitled": "Naamloze app",
     "detailLine": "{id} {version} · revisie {revision}",
@@ -10745,6 +10818,12 @@
         "about": "Of een privégesprek in de lijst met verzoeken naast de bol staat totdat het wordt verwijderd, met de resterende tijd. Elke persoon kan zijn eigen verbergen.",
         "value_on": "Getoond, tenzij de persoon ze verbergt",
         "value_off": "Verborgen voor iedereen; ze blijven in de geheugen totdat ze worden verwijderd"
+      },
+      "wake_phrase": {
+        "name": "Bragnan wekken met stem",
+        "about": "Of mensen hun apparaten kunnen laten luisteren naar een zin, zoals “Ok Bragnan”, terwijl de app open is. Elke persoon kiest het voor elk apparaat. Wat vóór de zin wordt gehoord, verlaat het apparaat nooit.",
+        "value_on": "Toegestaan, voor degenen die het inschakelen",
+        "value_off": "Uit: geen apparaat luistert"
       },
       "learning": {
         "name": "Leren van verzoeken",

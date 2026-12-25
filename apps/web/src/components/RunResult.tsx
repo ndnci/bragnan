@@ -126,6 +126,11 @@ export function RunResult({
   const requestListen = useUi((s) => s.requestListen);
   const sawRunning = useRef(false);
   const decided = useRef(false);
+  /** It was asked by voice, after the phrase that wakes Bragnan. */
+  const [aloud] = useState(() => !!speak && useUi.getState().readNext);
+  useEffect(() => {
+    if (aloud) useUi.getState().setReadNext(false);
+  }, [aloud]);
   const left = useRef(false);
   const failed = useRef(notify.error);
   useEffect(() => {
@@ -138,7 +143,7 @@ export function RunResult({
     const s = voice.data;
     if (!speak || decided.current || !done || !s) return;
     decided.current = true;
-    if (!sawRunning.current || phase !== "succeeded" || !text || !s.speak_replies) return;
+    if (!sawRunning.current || phase !== "succeeded" || !text || !(s.speak_replies || aloud)) return;
     void speechText(text, t("codeOmitted")).then((words) => {
       if (left.current) return;
       void speaker.speak(words, {
@@ -152,7 +157,7 @@ export function RunResult({
         onError: (e) => failed.current(e),
       });
     });
-  }, [speak, done, phase, text, voice.data, locale, requestListen, t]);
+  }, [speak, aloud, done, phase, text, voice.data, locale, requestListen, t]);
   // What the agent shows opens once, when its answer just finished on this screen; reading an old
   // answer again, or reconnecting, only offers the button.
   const startGuide = useGuide((s) => s.start);
