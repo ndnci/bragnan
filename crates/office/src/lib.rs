@@ -1,3 +1,4 @@
+// The end of a range of Unicode. cspell:ignore fdff
 //! Word, Excel and PowerPoint files (ADR-0162), written from what is in them: a text in Markdown, slides,
 //! or sheets. The files are Office Open XML, written here and by `rust_xlsxwriter`: no program is run and
 //! no office suite is needed, so that every instance can do it, whatever its server.
