@@ -11,10 +11,12 @@
 use bragnan_core::config::Mode as InstanceMode;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Scope, Tx, db_err};
-use bragnan_providers::{ProviderKind, SpeechRequest, TranscribeRequest};
+use bragnan_providers::{ModelUse, ProviderKind, SpeechRequest, TranscribeRequest};
 use bragnan_vault::Envelope;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
+
+use crate::model_ends::usual;
 
 /// Longest text read aloud at once.
 pub const MAX_SPEAK_CHARS: usize = 4000;
@@ -287,10 +289,19 @@ pub async fn engine(
             let kind = cfg.kind;
             let provider = bragnan_providers::build(cfg, mode)
                 .map_err(|e| Error::new(ErrorKind::Validation, e.message))?;
+            // What nobody chose is one of the models the service still has.
+            let (stt, tts, _) = provider_defaults(kind);
+            let mut settings = s.clone();
+            if settings.stt_model.is_none() {
+                settings.stt_model = usual(&row, ModelUse::Transcription, stt);
+            }
+            if settings.tts_model.is_none() {
+                settings.tts_model = usual(&row, ModelUse::Speech, tts);
+            }
             Engine::Provider {
                 provider,
                 kind,
-                settings: s.clone(),
+                settings,
             }
         }
     };

@@ -387,6 +387,10 @@
       "test": "Test connection",
       "testOk": "{count, plural, one {# model available} other {# models available}}",
       "default": "Default",
+      "ending": "{model}, the default model, ends on {date}. Choose another one before that day.",
+      "endingTitle": "This model ends soon",
+      "over": "{model}, the default model, ended on {date}. Choose another one.",
+      "overTitle": "This model has ended",
       "makeDefault": "Use by default",
       "enabled": "Enabled",
       "sharedBadge": "Shared",
@@ -1784,7 +1788,10 @@
       "backup_no_room": "The disk has too little room left to restore this backup safely.",
       "private": "A private conversation is not shared: nothing of it is meant to stay.",
       "no_answer": "There is no answer to share yet.",
-      "too_many_links": "You have many links already. Stop one you no longer need first."
+      "too_many_links": "You have many links already. Stop one you no longer need first.",
+      "feature_off": "This is turned off here. An administrator can turn it on in Administration, Features.",
+      "someone_else": "This task belongs to someone else.",
+      "asks_too_much": "This service asks for something that Bragnan does not give."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -3145,6 +3152,9 @@
         "assigned": "Assigned to you",
         "worked": "Result of a task",
         "unfinished": "Task not finished"
+      },
+      "models": {
+        "ending": "A model that ends"
       },
       "person": {
         "birthday": "Birthday",
@@ -9997,7 +10007,9 @@
       }
     },
     "readsPictures": "Reads pictures.",
-    "textOnly": "Reads text only, no pictures."
+    "textOnly": "Reads text only, no pictures.",
+    "ends": "Its service stops it on {date}.",
+    "ended": "Its service stopped it on {date}."
   },
   "modelTrouble": {
     "title": "The original error",
@@ -12190,6 +12202,7 @@
       "memory_ingest": "Reading a file for the memory",
       "memory_install_model": "Installing the memory search model",
       "memory_sweep": "Tidying the memory",
+      "models_refresh": "Reading again which models your services offer",
       "notify_deliver": "Sending notifications",
       "people_birthdays": "Looking for birthdays",
       "robot_step": "Training a robot",

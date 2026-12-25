@@ -1,3 +1,4 @@
+// Arabic, on purpose. cspell:ignore مرحبا بالعالم nمرحبا
 //! The files are read back with what reads the documents of people, and every part is checked as XML.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]

@@ -43,6 +43,7 @@
       "create_task": "Create a task",
       "delegate": "Delegate a sub-task",
       "delete_task": "Delete a task",
+      "take_task": "Take a task to do it alone",
       "drive_delete": "Delete from a drive",
       "drive_list": "List a drive",
       "drive_read": "Read a file in a drive",
@@ -75,6 +76,7 @@
       "mail_send": "Send an email",
       "read_file": "Read a file in Files",
       "write_file": "Write a text file in Files",
+      "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
       "remember": "Remember something",
       "run_code": "Run code",
@@ -253,7 +255,12 @@
       "kinds": {
         "task": {
           "reminder": "Reminder",
-          "assigned": "Assigned to you"
+          "assigned": "Assigned to you",
+          "worked": "Result of a task",
+          "unfinished": "Task not finished"
+        },
+        "models": {
+          "ending": "A model that ends"
         },
         "person": {
           "birthday": "Birthday",
@@ -607,7 +614,9 @@
         "label": "Chosen model: {model} ({about}). Change it"
       },
       "readsPictures": "Reads pictures.",
-      "textOnly": "Reads text only, no pictures."
+      "textOnly": "Reads text only, no pictures.",
+      "ends": "Its service stops it on {date}.",
+      "ended": "Its service stopped it on {date}."
     },
     "modelTrouble": {
       "title": "The original error",
@@ -1214,6 +1223,7 @@
       "create_task": "Créer une tâche",
       "delegate": "Déléguer une sous-tâche",
       "delete_task": "Supprimer une tâche",
+      "take_task": "Prendre une tâche pour la réaliser seul",
       "drive_delete": "Supprimer d’un stockage en ligne",
       "drive_list": "Lister un stockage en ligne",
       "drive_read": "Lire un fichier d’un stockage en ligne",
@@ -1246,6 +1256,7 @@
       "mail_send": "Envoyer un e-mail",
       "read_file": "Lire un fichier dans Fichiers",
       "write_file": "Écrire un fichier texte dans Fichiers",
+      "write_office_file": "Écrire un fichier Word, Excel ou PowerPoint",
       "recall": "Chercher dans la mémoire",
       "remember": "Retenir quelque chose",
       "run_code": "Exécuter du code",
@@ -1424,7 +1435,12 @@
       "kinds": {
         "task": {
           "reminder": "Rappel",
-          "assigned": "Assignée à vous"
+          "assigned": "Assignée à vous",
+          "worked": "Résultat d’une tâche",
+          "unfinished": "Tâche non terminée"
+        },
+        "models": {
+          "ending": "Un modèle qui s’arrête"
         },
         "person": {
           "birthday": "Anniversaire",
@@ -1778,7 +1794,9 @@
         "label": "Modèle choisi : {model} ({about}). Le changer"
       },
       "readsPictures": "Lit les images.",
-      "textOnly": "Lit seulement le texte, pas les images."
+      "textOnly": "Lit seulement le texte, pas les images.",
+      "ends": "Son service l’arrête le {date}.",
+      "ended": "Son service l’a arrêté le {date}."
     },
     "modelTrouble": {
       "title": "L’erreur d’origine",
@@ -2385,6 +2403,7 @@
       "create_task": "Crear una tarea",
       "delegate": "Delegar una subtarea",
       "delete_task": "Eliminar una tarea",
+      "take_task": "Tomar una tarea para hacerla solo",
       "drive_delete": "Eliminar del almacenamiento en línea",
       "drive_list": "Ver el contenido del almacenamiento en línea",
       "drive_read": "Leer un archivo del almacenamiento en línea",
@@ -2417,6 +2436,7 @@
       "mail_send": "Enviar un correo",
       "read_file": "Leer un archivo en Archivos",
       "write_file": "Escribir un archivo de texto en Archivos",
+      "write_office_file": "Escribir un archivo de Word, Excel o PowerPoint",
       "recall": "Buscar en la memoria",
       "remember": "Recordar algo",
       "run_code": "Ejecutar código",
@@ -2595,7 +2615,12 @@
       "kinds": {
         "task": {
           "reminder": "Recordatorio",
-          "assigned": "Asignada a ti"
+          "assigned": "Asignada a ti",
+          "worked": "Resultado de una tarea",
+          "unfinished": "Tarea no terminada"
+        },
+        "models": {
+          "ending": "Un modelo que finaliza"
         },
         "person": {
           "birthday": "Cumpleaños",
@@ -2949,7 +2974,9 @@
         "label": "Modelo elegido: {model} ({about}). Cambiarlo"
       },
       "readsPictures": "Lee imágenes.",
-      "textOnly": "Solo lee texto, no imágenes."
+      "textOnly": "Solo lee texto, no imágenes.",
+      "ends": "Su servicio lo detiene el {date}.",
+      "ended": "Su servicio lo detuvo el {date}."
     },
     "modelTrouble": {
       "title": "El error original",
@@ -3556,6 +3583,7 @@
       "create_task": "Creare un’attività",
       "delegate": "Delegare una sottoattività",
       "delete_task": "Eliminare un’attività",
+      "take_task": "Prendi un'attività per farla da solo",
       "drive_delete": "Eliminare da un archivio cloud",
       "drive_list": "Elencare un archivio cloud",
       "drive_read": "Leggere un file in un archivio cloud",
@@ -3588,6 +3616,7 @@
       "mail_send": "Inviare un’email",
       "read_file": "Leggere un file in File",
       "write_file": "Scrivi un file di testo in Files",
+      "write_office_file": "Scrivi un file Word, Excel o PowerPoint",
       "recall": "Cercare nella memoria",
       "remember": "Ricordare qualcosa",
       "run_code": "Eseguire codice",
@@ -3766,7 +3795,12 @@
       "kinds": {
         "task": {
           "reminder": "Promemoria",
-          "assigned": "Assegnata a te"
+          "assigned": "Assegnata a te",
+          "worked": "Risultato di un'attività",
+          "unfinished": "Attività non completata"
+        },
+        "models": {
+          "ending": "Un modello che termina"
         },
         "person": {
           "birthday": "Compleanno",
@@ -4120,7 +4154,9 @@
         "label": "Modello scelto: {model} ({about}). Cambialo"
       },
       "readsPictures": "Legge le immagini.",
-      "textOnly": "Legge solo il testo, non le immagini."
+      "textOnly": "Legge solo il testo, non le immagini.",
+      "ends": "Il suo servizio termina il {date}.",
+      "ended": "Il suo servizio è terminato il {date}."
     },
     "modelTrouble": {
       "title": "L’errore originale",
@@ -4727,6 +4763,7 @@
       "create_task": "Eine Aufgabe anlegen",
       "delegate": "Eine Teilaufgabe delegieren",
       "delete_task": "Eine Aufgabe löschen",
+      "take_task": "Eine Aufgabe übernehmen, um sie allein zu erledigen",
       "drive_delete": "Aus einem Cloud-Speicher löschen",
       "drive_list": "Einen Cloud-Speicher auflisten",
       "drive_read": "Eine Datei in einem Cloud-Speicher lesen",
@@ -4759,6 +4796,7 @@
       "mail_send": "Eine E-Mail senden",
       "read_file": "Eine Datei in „Dateien“ lesen",
       "write_file": "Eine Textdatei in Dateien schreiben",
+      "write_office_file": "Word-, Excel- oder PowerPoint-Datei schreiben",
       "recall": "Das Gedächtnis durchsuchen",
       "remember": "Sich etwas merken",
       "run_code": "Code ausführen",
@@ -4937,7 +4975,12 @@
       "kinds": {
         "task": {
           "reminder": "Erinnerung",
-          "assigned": "Dir zugewiesen"
+          "assigned": "Dir zugewiesen",
+          "worked": "Ergebnis einer Aufgabe",
+          "unfinished": "Aufgabe nicht abgeschlossen"
+        },
+        "models": {
+          "ending": "Ein Modell, das endet"
         },
         "person": {
           "birthday": "Geburtstag",
@@ -5291,7 +5334,9 @@
         "label": "Gewähltes Modell: {model} ({about}). Ändern"
       },
       "readsPictures": "Liest Bilder.",
-      "textOnly": "Liest nur Text, keine Bilder."
+      "textOnly": "Liest nur Text, keine Bilder.",
+      "ends": "Sein Dienst stellt es am {date} ein.",
+      "ended": "Sein Dienst hat es am {date} eingestellt."
     },
     "modelTrouble": {
       "title": "Der ursprüngliche Fehler",
@@ -5898,6 +5943,7 @@
       "create_task": "Maak een taak",
       "delegate": "Delegeer een subtaak",
       "delete_task": "Verwijder een taak",
+      "take_task": "Een taak overnemen om deze alleen uit te voeren",
       "drive_delete": "Verwijder van een schijf",
       "drive_list": "Lijst een schijf",
       "drive_read": "Lees een bestand op een schijf",
@@ -5930,6 +5976,7 @@
       "mail_send": "Verstuur een e-mail",
       "read_file": "Lees een bestand in Bestanden",
       "write_file": "Een tekstbestand schrijven in Bestanden",
+      "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
       "remember": "Iets onthouden",
       "run_code": "Code uitvoeren",
@@ -6108,7 +6155,12 @@
       "kinds": {
         "task": {
           "reminder": "Herinnering",
-          "assigned": "Aan jou toegewezen"
+          "assigned": "Aan jou toegewezen",
+          "worked": "Resultaat van een taak",
+          "unfinished": "Taak niet voltooid"
+        },
+        "models": {
+          "ending": "Een model dat eindigt"
         },
         "person": {
           "birthday": "Verjaardag",
@@ -6462,7 +6514,9 @@
         "label": "Gekozen model: {model} ({about}). Wijzig het"
       },
       "readsPictures": "Leest afbeeldingen.",
-      "textOnly": "Leest alleen tekst, geen afbeeldingen."
+      "textOnly": "Leest alleen tekst, geen afbeeldingen.",
+      "ends": "Zijn service stopt het op {date}.",
+      "ended": "Zijn service stopte het op {date}."
     },
     "modelTrouble": {
       "title": "De oorspronkelijke fout",
@@ -7069,6 +7123,7 @@
       "create_task": "Criar uma tarefa",
       "delegate": "Delegar uma subtarefa",
       "delete_task": "Eliminar uma tarefa",
+      "take_task": "Assumir uma tarefa para a fazer sozinho",
       "drive_delete": "Eliminar de um armazenamento online",
       "drive_list": "Listar um armazenamento online",
       "drive_read": "Ler um ficheiro num armazenamento online",
@@ -7101,6 +7156,7 @@
       "mail_send": "Enviar um e-mail",
       "read_file": "Ler um ficheiro em Ficheiros",
       "write_file": "Escrever um ficheiro de texto em Ficheiros",
+      "write_office_file": "Escrever um ficheiro Word, Excel ou PowerPoint",
       "recall": "Pesquisar memória",
       "remember": "Lembrar algo",
       "run_code": "Executar código",
@@ -7279,7 +7335,12 @@
       "kinds": {
         "task": {
           "reminder": "Lembrete",
-          "assigned": "Atribuída a si"
+          "assigned": "Atribuída a si",
+          "worked": "Resultado de uma tarefa",
+          "unfinished": "Tarefa não concluída"
+        },
+        "models": {
+          "ending": "Um modelo que termina"
         },
         "person": {
           "birthday": "Aniversário",
@@ -7633,7 +7694,9 @@
         "label": "Modelo escolhido: {model} ({about}). Alterar"
       },
       "readsPictures": "Lê imagens.",
-      "textOnly": "Lê apenas texto, não imagens."
+      "textOnly": "Lê apenas texto, não imagens.",
+      "ends": "O serviço dele interrompe-o em {date}.",
+      "ended": "O serviço dele interrompeu-o em {date}."
     },
     "modelTrouble": {
       "title": "O erro original",
@@ -8240,6 +8303,7 @@
       "create_task": "Skapa en uppgift",
       "delegate": "Delegera en deluppgift",
       "delete_task": "Ta bort en uppgift",
+      "take_task": "Ta en uppgift för att göra den själv",
       "drive_delete": "Ta bort från onlinelagring",
       "drive_list": "Lista onlinelagring",
       "drive_read": "Läs en fil i onlinelagring",
@@ -8272,6 +8336,7 @@
       "mail_send": "Skicka ett e-postmeddelande",
       "read_file": "Läs en fil i Filer",
       "write_file": "Skriv en textfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Sök i minnet",
       "remember": "Kom ihåg något",
       "run_code": "Kör kod",
@@ -8450,7 +8515,12 @@
       "kinds": {
         "task": {
           "reminder": "Påminnelse",
-          "assigned": "Tilldelad dig"
+          "assigned": "Tilldelad dig",
+          "worked": "Resultat av en uppgift",
+          "unfinished": "Uppgift inte klar"
+        },
+        "models": {
+          "ending": "En modell som upphör"
         },
         "person": {
           "birthday": "Födelsedag",
@@ -8804,7 +8874,9 @@
         "label": "Vald modell: {model} ({about}). Ändra"
       },
       "readsPictures": "Läser bilder.",
-      "textOnly": "Läser bara text, inte bilder."
+      "textOnly": "Läser bara text, inte bilder.",
+      "ends": "Dess tjänst stoppar den {date}.",
+      "ended": "Dess tjänst stoppade den {date}."
     },
     "modelTrouble": {
       "title": "Det ursprungliga felet",
@@ -9411,6 +9483,7 @@
       "create_task": "Opret en opgave",
       "delegate": "Deleger en delopgave",
       "delete_task": "Slet en opgave",
+      "take_task": "Tag en opgave for at udføre den alene",
       "drive_delete": "Slet fra et drev",
       "drive_list": "Vis indholdet af et drev",
       "drive_read": "Læs en fil på et drev",
@@ -9443,6 +9516,7 @@
       "mail_send": "Send en e-mail",
       "read_file": "Læs en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søg i hukommelsen",
       "remember": "Husk noget",
       "run_code": "Kør kode",
@@ -9621,7 +9695,12 @@
       "kinds": {
         "task": {
           "reminder": "Påmindelse",
-          "assigned": "Tildelt til dig"
+          "assigned": "Tildelt til dig",
+          "worked": "Resultat af en opgave",
+          "unfinished": "Opgave ikke færdig"
+        },
+        "models": {
+          "ending": "En model, der slutter"
         },
         "person": {
           "birthday": "Fødselsdag",
@@ -9975,7 +10054,9 @@
         "label": "Valgt model: {model} ({about}). Skift den"
       },
       "readsPictures": "Læser billeder.",
-      "textOnly": "Læser kun tekst, ikke billeder."
+      "textOnly": "Læser kun tekst, ikke billeder.",
+      "ends": "Dens service stopper den {date}.",
+      "ended": "Dens service stoppede den {date}."
     },
     "modelTrouble": {
       "title": "Den oprindelige fejl",
@@ -10582,6 +10663,7 @@
       "create_task": "Opprett en oppgave",
       "delegate": "Deleger en deloppgave",
       "delete_task": "Slett en oppgave",
+      "take_task": "Ta en oppgave for å gjøre den alene",
       "drive_delete": "Slett fra lagring på nett",
       "drive_list": "List opp lagring på nett",
       "drive_read": "Les en fil i lagring på nett",
@@ -10614,6 +10696,7 @@
       "mail_send": "Send en e-post",
       "read_file": "Les en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
       "remember": "Huske noe",
       "run_code": "Kjøre kode",
@@ -10792,7 +10875,12 @@
       "kinds": {
         "task": {
           "reminder": "Påminnelse",
-          "assigned": "Tildelt deg"
+          "assigned": "Tildelt deg",
+          "worked": "Resultat av en oppgave",
+          "unfinished": "Oppgave ikke fullført"
+        },
+        "models": {
+          "ending": "En modell som avsluttes"
         },
         "person": {
           "birthday": "Bursdag",
@@ -11146,7 +11234,9 @@
         "label": "Valgt modell: {model} ({about}). Endre den"
       },
       "readsPictures": "Leser bilder.",
-      "textOnly": "Leser bare tekst, ikke bilder."
+      "textOnly": "Leser bare tekst, ikke bilder.",
+      "ends": "Tjenesten stopper den {date}.",
+      "ended": "Tjenesten stoppet den {date}."
     },
     "modelTrouble": {
       "title": "Den opprinnelige feilen",
@@ -11753,6 +11843,7 @@
       "create_task": "Luo tehtävä",
       "delegate": "Delegoi alitehtävä",
       "delete_task": "Poista tehtävä",
+      "take_task": "Ota tehtävä tehtäväksi yksin",
       "drive_delete": "Poista pilvitallennustilasta",
       "drive_list": "Listaa pilvitallennustila",
       "drive_read": "Lue tiedosto pilvitallennustilasta",
@@ -11785,6 +11876,7 @@
       "mail_send": "Lähetä sähköposti",
       "read_file": "Lue tiedosto Tiedostot-sovelluksesta",
       "write_file": "Kirjoita tekstitiedosto Tiedostoihin",
+      "write_office_file": "Kirjoita Word-, Excel- tai PowerPoint-tiedosto",
       "recall": "Hae muistista",
       "remember": "Muista jotain",
       "run_code": "Suorita koodi",
@@ -11963,7 +12055,12 @@
       "kinds": {
         "task": {
           "reminder": "Muistutus",
-          "assigned": "Sinulle määritetty"
+          "assigned": "Sinulle määritetty",
+          "worked": "Tehtävän tulos",
+          "unfinished": "Tehtävä ei valmis"
+        },
+        "models": {
+          "ending": "Malli, joka päättyy"
         },
         "person": {
           "birthday": "Syntymäpäivä",
@@ -12317,7 +12414,9 @@
         "label": "Valittu malli: {model} ({about}). Vaihda"
       },
       "readsPictures": "Lukee kuvia.",
-      "textOnly": "Lukee vain tekstiä, ei kuvia."
+      "textOnly": "Lukee vain tekstiä, ei kuvia.",
+      "ends": "Sen palvelu lopettaa sen {date}.",
+      "ended": "Sen palvelu lopetti sen {date}."
     },
     "modelTrouble": {
       "title": "Alkuperäinen virhe",
@@ -12924,6 +13023,7 @@
       "create_task": "创建任务",
       "delegate": "委派子任务",
       "delete_task": "删除任务",
+      "take_task": "独自领取任务",
       "drive_delete": "从云端删除",
       "drive_list": "列出云端内容",
       "drive_read": "读取云端文件",
@@ -12956,6 +13056,7 @@
       "mail_send": "发送邮件",
       "read_file": "在文件应用中读取文件",
       "write_file": "在文件中写入文本文件",
+      "write_office_file": "编写 Word、Excel 或 PowerPoint 文件",
       "recall": "搜索记忆",
       "remember": "记住某事",
       "run_code": "运行代码",
@@ -13134,7 +13235,12 @@
       "kinds": {
         "task": {
           "reminder": "提醒",
-          "assigned": "已分配给您"
+          "assigned": "已分配给您",
+          "worked": "任务结果",
+          "unfinished": "未完成的任务"
+        },
+        "models": {
+          "ending": "一个即将结束的模型"
         },
         "person": {
           "birthday": "生日",
@@ -13488,7 +13594,9 @@
         "label": "已选模型：{model}（{about}）。更改"
       },
       "readsPictures": "能读取图片。",
-      "textOnly": "仅读取文本，不读取图片。"
+      "textOnly": "仅读取文本，不读取图片。",
+      "ends": "其服务将于 {date} 停止该模型。",
+      "ended": "其服务已于 {date} 停止该模型。"
     },
     "modelTrouble": {
       "title": "原始错误",
@@ -14095,6 +14203,7 @@
       "create_task": "タスクを作成する",
       "delegate": "サブタスクを委任する",
       "delete_task": "タスクを削除する",
+      "take_task": "タスクを単独で実行する",
       "drive_delete": "オンラインストレージから削除する",
       "drive_list": "オンラインストレージを一覧表示する",
       "drive_read": "オンラインストレージ内のファイルを読む",
@@ -14127,6 +14236,7 @@
       "mail_send": "メールを送信する",
       "read_file": "ファイルアプリでファイルを読む",
       "write_file": "ファイルにテキストファイルを書き込む",
+      "write_office_file": "Word、Excel、PowerPointファイルを作成",
       "recall": "記憶を検索する",
       "remember": "何かを記憶する",
       "run_code": "コードを実行する",
@@ -14305,7 +14415,12 @@
       "kinds": {
         "task": {
           "reminder": "リマインダー",
-          "assigned": "あなたに割り当て"
+          "assigned": "あなたに割り当て",
+          "worked": "タスクの結果",
+          "unfinished": "未完了のタスク"
+        },
+        "models": {
+          "ending": "終了するモデル"
         },
         "person": {
           "birthday": "誕生日",
@@ -14659,7 +14774,9 @@
         "label": "選択中のモデル: {model} ({about})。変更する"
       },
       "readsPictures": "画像を読み取れます。",
-      "textOnly": "テキストのみ対応。画像は読み取れません。"
+      "textOnly": "テキストのみ対応。画像は読み取れません。",
+      "ends": "そのサービスは{date}にモデルを停止します。",
+      "ended": "そのサービスは{date}にモデルを停止しました。"
     },
     "modelTrouble": {
       "title": "元のエラー",
@@ -15266,6 +15383,7 @@
       "create_task": "작업 만들기",
       "delegate": "하위 작업 위임",
       "delete_task": "작업 삭제",
+      "take_task": "작업을 혼자 수행하기 위해 가져오기",
       "drive_delete": "온라인 저장소에서 삭제",
       "drive_list": "온라인 저장소 목록",
       "drive_read": "온라인 저장소 파일 읽기",
@@ -15298,6 +15416,7 @@
       "mail_send": "이메일 보내기",
       "read_file": "파일에서 파일 읽기",
       "write_file": "파일에 텍스트 파일 쓰기",
+      "write_office_file": "Word, Excel 또는 PowerPoint 파일 쓰기",
       "recall": "메모리 검색",
       "remember": "무언가 메모리하기",
       "run_code": "코드 실행",
@@ -15476,7 +15595,12 @@
       "kinds": {
         "task": {
           "reminder": "미리 알림",
-          "assigned": "할당됨"
+          "assigned": "할당됨",
+          "worked": "작업 결과",
+          "unfinished": "완료되지 않은 작업"
+        },
+        "models": {
+          "ending": "종료 예정인 모델"
         },
         "person": {
           "birthday": "생일",
@@ -15830,7 +15954,9 @@
         "label": "선택한 모델: {model} ({about}). 변경하기"
       },
       "readsPictures": "이미지를 읽습니다.",
-      "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다."
+      "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다.",
+      "ends": "서비스가 {date}에 중단됩니다.",
+      "ended": "서비스가 {date}에 중단되었습니다."
     },
     "modelTrouble": {
       "title": "원래 오류",
@@ -16437,6 +16563,7 @@
       "create_task": "إنشاء مهمة",
       "delegate": "تفويض مهمة فرعية",
       "delete_task": "حذف مهمة",
+      "take_task": "تولّي مهمة للقيام بها بمفردك",
       "drive_delete": "حذف من التخزين السحابي",
       "drive_list": "سرد محتويات التخزين السحابي",
       "drive_read": "قراءة ملف في التخزين السحابي",
@@ -16469,6 +16596,7 @@
       "mail_send": "إرسال بريد إلكتروني",
       "read_file": "قراءة ملف في الملفات",
       "write_file": "كتابة ملف نصي في الملفات",
+      "write_office_file": "كتابة ملف Word أو Excel أو PowerPoint",
       "recall": "البحث في الذاكرة",
       "remember": "تذكر شيئًا",
       "run_code": "تشغيل الكود",
@@ -16647,7 +16775,12 @@
       "kinds": {
         "task": {
           "reminder": "تذكير",
-          "assigned": "مُسند إليك"
+          "assigned": "مُسند إليك",
+          "worked": "نتيجة مهمة",
+          "unfinished": "مهمة غير مكتملة"
+        },
+        "models": {
+          "ending": "نموذج ينتهي"
         },
         "person": {
           "birthday": "عيد ميلاد",
@@ -17001,7 +17134,9 @@
         "label": "النموذج المختار: {model} ({about}). تغييره"
       },
       "readsPictures": "يقرأ الصور.",
-      "textOnly": "يقرأ النص فقط، لا الصور."
+      "textOnly": "يقرأ النص فقط، لا الصور.",
+      "ends": "تتوقف خدمته في {date}.",
+      "ended": "توقفت خدمته في {date}."
     },
     "modelTrouble": {
       "title": "الخطأ الأصلي",
@@ -17608,6 +17743,7 @@
       "create_task": "कार्य बनाएं",
       "delegate": "उप-कार्य सौंपें",
       "delete_task": "कार्य हटाएं",
+      "take_task": "अकेले करने के लिए कार्य लें",
       "drive_delete": "क्लाउड स्टोरेज से हटाएं",
       "drive_list": "ड्राइव सूचीबद्ध करें",
       "drive_read": "क्लाउड स्टोरेज में फ़ाइल पढ़ें",
@@ -17640,6 +17776,7 @@
       "mail_send": "ईमेल भेजें",
       "read_file": "फ़ाइलों में फ़ाइल पढ़ें",
       "write_file": "फ़ाइलों में एक टेक्स्ट फ़ाइल लिखें",
+      "write_office_file": "Word, Excel या PowerPoint फ़ाइल लिखें",
       "recall": "मेमोरी खोजें",
       "remember": "कुछ याद रखें",
       "run_code": "कोड चलाएं",
@@ -17818,7 +17955,12 @@
       "kinds": {
         "task": {
           "reminder": "अनुस्मारक",
-          "assigned": "आपको सौंपा गया"
+          "assigned": "आपको सौंपा गया",
+          "worked": "एक कार्य का परिणाम",
+          "unfinished": "कार्य समाप्त नहीं हुआ"
+        },
+        "models": {
+          "ending": "एक मॉडल जो समाप्त होता है"
         },
         "person": {
           "birthday": "जन्मदिन",
@@ -18172,7 +18314,9 @@
         "label": "चुना गया मॉडल: {model} ({about})। इसे बदलें"
       },
       "readsPictures": "चित्र पढ़ता है।",
-      "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।"
+      "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।",
+      "ends": "इसकी सेवा इसे {date} को बंद करती है।",
+      "ended": "इसकी सेवा ने इसे {date} को बंद कर दिया।"
     },
     "modelTrouble": {
       "title": "मूल त्रुटि",
@@ -18779,6 +18923,7 @@
       "create_task": "Tapşırıq yarat",
       "delegate": "Alt tapşırığı həvalə et",
       "delete_task": "Tapşırığı sil",
+      "take_task": "Tək yerinə yetirmək üçün tapşırıq götür",
       "drive_delete": "Diskdən sil",
       "drive_list": "Diskdəkiləri siyahıla",
       "drive_read": "Diskdə faylı oxu",
@@ -18811,6 +18956,7 @@
       "mail_send": "E-poçt göndər",
       "read_file": "Fayllarda faylı oxu",
       "write_file": "Fayllarda mətn faylı yaz",
+      "write_office_file": "Word, Excel və ya PowerPoint faylı yazın",
       "recall": "Yaddaşda axtar",
       "remember": "Bir şeyi xatırla",
       "run_code": "Kodu işə sal",
@@ -18989,7 +19135,12 @@
       "kinds": {
         "task": {
           "reminder": "Xatırlatma",
-          "assigned": "Sizə təyin edildi"
+          "assigned": "Sizə təyin edildi",
+          "worked": "Tapşırığın nəticəsi",
+          "unfinished": "Tapşırıq bitmədi"
+        },
+        "models": {
+          "ending": "Bitən bir model"
         },
         "person": {
           "birthday": "Ad günü",
@@ -19343,7 +19494,9 @@
         "label": "Seçilmiş model: {model} ({about}). Dəyişdir"
       },
       "readsPictures": "Şəkilləri oxuyur.",
-      "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
+      "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur.",
+      "ends": "Onun xidməti onu {date} tarixində dayandırır.",
+      "ended": "Onun xidməti onu {date} tarixində dayandırdı."
     },
     "modelTrouble": {
       "title": "İlkin xəta",
@@ -19950,6 +20103,7 @@
       "create_task": "Ստեղծել առաջադրանք",
       "delegate": "Պատվիրակել ենթաառաջադրանք",
       "delete_task": "Ջնջել առաջադրանք",
+      "take_task": "Վերցնել առաջադրանքը՝ ինքնուրույն կատարելու համար",
       "drive_delete": "Ջնջել առցանց պահեստից",
       "drive_list": "Ցանկել առցանց պահեստ",
       "drive_read": "Կարդալ ֆայլ առցանց պահեստում",
@@ -19982,6 +20136,7 @@
       "mail_send": "Ուղարկել էլ. նամակ",
       "read_file": "Կարդալ ֆայլ Ֆայլերում",
       "write_file": "Գրել տեքստային ֆայլ Ֆայլերում",
+      "write_office_file": "Գրել Word, Excel կամ PowerPoint ֆայլ",
       "recall": "Որոնել հիշողություն",
       "remember": "Հիշել ինչ-որ բան",
       "run_code": "Կոդ գործարկել",
@@ -20160,7 +20315,12 @@
       "kinds": {
         "task": {
           "reminder": "Հիշեցում",
-          "assigned": "Ձեզ հանձնարարված"
+          "assigned": "Ձեզ հանձնարարված",
+          "worked": "Առաջադրանքի արդյունք",
+          "unfinished": "Առաջադրանքն ավարտված չէ"
+        },
+        "models": {
+          "ending": "Մոդել, որը ավարտվում է"
         },
         "person": {
           "birthday": "Ծննդյան օր",
@@ -20514,7 +20674,9 @@
         "label": "Ընտրված մոդել՝ {model} ({about})։ Փոխել այն"
       },
       "readsPictures": "Կարդում է նկարներ։",
-      "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։"
+      "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։",
+      "ends": "Դրա ծառայությունը դադարեցվում է {date}-ին։",
+      "ended": "Դրա ծառայությունը դադարեցվել է {date}-ին։"
     },
     "modelTrouble": {
       "title": "Սկզբնական սխալը",
@@ -21121,6 +21283,7 @@
       "create_task": "დავალების შექმნა",
       "delegate": "ქვე-დავალების დელეგირება",
       "delete_task": "დავალების წაშლა",
+      "take_task": "მიიღეთ დავალება, რომ ის დამოუკიდებლად შეასრულოთ",
       "drive_delete": "დრაივიდან წაშლა",
       "drive_list": "დრაივის ჩამონათვალი",
       "drive_read": "დრაივში ფაილის წაკითხვა",
@@ -21153,6 +21316,7 @@
       "mail_send": "ელ. ფოსტის გაგზავნა",
       "read_file": "ფაილის წაკითხვა",
       "write_file": "ტექსტური ფაილის დაწერა ფაილებში",
+      "write_office_file": "Word, Excel ან PowerPoint ფაილის შექმნა",
       "recall": "მეხსიერების ძებნა",
       "remember": "რაღაცის დამახსოვრება",
       "run_code": "კოდის გაშვება",
@@ -21331,7 +21495,12 @@
       "kinds": {
         "task": {
           "reminder": "შეხსენება",
-          "assigned": "თქვენთვის მინიჭებული"
+          "assigned": "თქვენთვის მინიჭებული",
+          "worked": "დავალების შედეგი",
+          "unfinished": "დავალება არ დასრულებულა"
+        },
+        "models": {
+          "ending": "მოდელი, რომელიც მთავრდება"
         },
         "person": {
           "birthday": "დაბადების დღე",
@@ -21685,7 +21854,9 @@
         "label": "არჩეული მოდელი: {model} ({about}). შეცვლა"
       },
       "readsPictures": "კითხულობს სურათებს.",
-      "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა."
+      "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა.",
+      "ends": "მისი მომსახურება წყდება {date}-ში.",
+      "ended": "მისი მომსახურება შეწყდა {date}-ში."
     },
     "modelTrouble": {
       "title": "საწყისი შეცდომა",
@@ -22292,6 +22463,7 @@
       "create_task": "Bir görev oluştur",
       "delegate": "Bir alt görevi devret",
       "delete_task": "Bir görevi sil",
+      "take_task": "Bir görevi tek başına yapmak için alın",
       "drive_delete": "Bir sürücüden sil",
       "drive_list": "Bir sürücüyü listele",
       "drive_read": "Bir sürücüdeki dosyayı oku",
@@ -22324,6 +22496,7 @@
       "mail_send": "Bir e-posta gönder",
       "read_file": "Dosyalar'da bir dosya oku",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
+      "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
       "run_code": "Kodu çalıştır",
@@ -22502,7 +22675,12 @@
       "kinds": {
         "task": {
           "reminder": "Hatırlatıcı",
-          "assigned": "Size atandı"
+          "assigned": "Size atandı",
+          "worked": "Bir görevin sonucu",
+          "unfinished": "Tamamlanmamış görev"
+        },
+        "models": {
+          "ending": "Sona erecek bir model"
         },
         "person": {
           "birthday": "Doğum Günü",
@@ -22856,7 +23034,9 @@
         "label": "Seçilen model: {model} ({about}). Değiştir"
       },
       "readsPictures": "Resimleri okur.",
-      "textOnly": "Yalnızca metin okur, resimleri okumaz."
+      "textOnly": "Yalnızca metin okur, resimleri okumaz.",
+      "ends": "Hizmeti {date} tarihinde durduruluyor.",
+      "ended": "Hizmeti {date} tarihinde durduruldu."
     },
     "modelTrouble": {
       "title": "Özgün hata",
@@ -23463,6 +23643,7 @@
       "create_task": "Создать задачу",
       "delegate": "Делегировать подзадачу",
       "delete_task": "Удалить задачу",
+      "take_task": "Взять задачу для самостоятельного выполнения",
       "drive_delete": "Удалить из облачного хранилища",
       "drive_list": "Показать содержимое облачного хранилища",
       "drive_read": "Прочитать файл в облачном хранилище",
@@ -23495,6 +23676,7 @@
       "mail_send": "Отправить письмо",
       "read_file": "Прочитать файл в Файлах",
       "write_file": "Написать текстовый файл в Файлах",
+      "write_office_file": "Создать файл Word, Excel или PowerPoint",
       "recall": "Поиск в памяти",
       "remember": "Запомнить что-то",
       "run_code": "Выполнить код",
@@ -23673,7 +23855,12 @@
       "kinds": {
         "task": {
           "reminder": "Напоминание",
-          "assigned": "Назначено вам"
+          "assigned": "Назначено вам",
+          "worked": "Результат задачи",
+          "unfinished": "Задача не завершена"
+        },
+        "models": {
+          "ending": "Модель, которая завершается"
         },
         "person": {
           "birthday": "День рождения",
@@ -24027,7 +24214,9 @@
         "label": "Выбранная модель: {model} ({about}). Изменить"
       },
       "readsPictures": "Читает изображения.",
-      "textOnly": "Читает только текст, без изображений."
+      "textOnly": "Читает только текст, без изображений.",
+      "ends": "Её обслуживание прекращается {date}.",
+      "ended": "Её обслуживание было прекращено {date}."
     },
     "modelTrouble": {
       "title": "Исходная ошибка",
@@ -24634,6 +24823,7 @@
       "create_task": "Створити завдання",
       "delegate": "Делегувати підзавдання",
       "delete_task": "Видалити завдання",
+      "take_task": "Взяти завдання для самостійного виконання",
       "drive_delete": "Видалити з хмарного сховища",
       "drive_list": "Перелічити вміст хмарного сховища",
       "drive_read": "Прочитати файл у хмарному сховищі",
@@ -24666,6 +24856,7 @@
       "mail_send": "Надіслати електронний лист",
       "read_file": "Прочитати файл у Файлах",
       "write_file": "Записати текстовий файл у Файлах",
+      "write_office_file": "Створити файл Word, Excel або PowerPoint",
       "recall": "Пошук у пам’яті",
       "remember": "Запам’ятати щось",
       "run_code": "Виконати код",
@@ -24844,7 +25035,12 @@
       "kinds": {
         "task": {
           "reminder": "Нагадування",
-          "assigned": "Призначено вам"
+          "assigned": "Призначено вам",
+          "worked": "Результат завдання",
+          "unfinished": "Завдання не завершено"
+        },
+        "models": {
+          "ending": "Модель, яка закінчується"
         },
         "person": {
           "birthday": "День народження",
@@ -25198,7 +25394,9 @@
         "label": "Вибрана модель: {model} ({about}). Змінити"
       },
       "readsPictures": "Читає зображення.",
-      "textOnly": "Читає лише текст, без зображень."
+      "textOnly": "Читає лише текст, без зображень.",
+      "ends": "Її обслуговування припиняється {date}.",
+      "ended": "Її обслуговування припинилося {date}."
     },
     "modelTrouble": {
       "title": "Початкова помилка",

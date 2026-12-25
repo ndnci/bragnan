@@ -600,6 +600,7 @@ impl LocalModels {
                     context_window: known.and_then(|a| a.context),
                     uses: wanted,
                     sees,
+                    ..ModelInfo::default()
                 })
             })
             .collect();

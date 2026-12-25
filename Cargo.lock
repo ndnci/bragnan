@@ -1278,7 +1278,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-office"
-version = "0.11.0"
+version = "0.13.0"
 dependencies = [
  "bragnan-memory",
  "pulldown-cmark",
@@ -1594,6 +1594,7 @@ dependencies = [
  "bragnan-identity",
  "bragnan-mail",
  "bragnan-manager",
+ "bragnan-mcp",
  "bragnan-memory",
  "bragnan-net",
  "bragnan-notify",
