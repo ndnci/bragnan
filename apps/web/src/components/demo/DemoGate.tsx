@@ -131,7 +131,10 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
           unknownReply: () => said.current.demo.unknownReply,
           arrangements: (screen) => {
             const { hints, phone } = said.current.settings.layout;
-            return Object.entries(screen === "phone" ? phone.hints : hints).map(([id, text]) => ({ id, text }));
+            return Object.entries(screen === "phone" ? phone.hints : hints).map(([id, text]) => ({
+              id,
+              text,
+            }));
           },
           recordedRequest: (text) => inLanguage(text, said.current.demo, source.demo),
           shown: (text) => shown.current(text),

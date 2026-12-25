@@ -452,6 +452,11 @@ export const EFFECTS: Record<string, Effect> = {
   },
   // Those named, or all of them.
   "POST /api/v1/notifications/read": read((n, { input }) => !input.ids || list(input.ids).includes(n.id)),
+  // What is open on screen says it by itself: refused, every visitor read an error nobody had asked for.
+  "POST /api/v1/notifications/seen": read((n, { input }) => {
+    const { kind, id, url } = isItem(n.subject) ? n.subject : ({} as Item);
+    return kind === input.kind && (id ?? url ?? null) === (input.id ?? null);
+  }),
   "POST /api/v1/subjects/{id}/read": read((n, { params }) => n.subject_id === params.id),
   "DELETE /api/v1/notifications/{id}": (s, w) => {
     if (!s.drop(w.params.id!)) return REFUSED;

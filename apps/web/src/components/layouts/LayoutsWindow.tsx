@@ -366,13 +366,16 @@ function LayoutCard({
         )}
       </div>
       <LayoutPicture layout={layout} phone={phone} name={name} onOpen={onLarge} />
-      {why && (
-        <p className="layout-why m-0 text-[13px] leading-relaxed">
-          <IconSparkles size={14} aria-hidden="true" />
-          <span>{why}</span>
-        </p>
-      )}
-      <p className="m-0 text-xs leading-relaxed text-muted">{hint}</p>
+      {/* One line of the grid for both, so that the buttons side by side stay on the same line. */}
+      <div className="flex flex-col gap-2">
+        {why && why !== hint && (
+          <p className="layout-why m-0 text-[13px] leading-relaxed">
+            <IconSparkles size={14} aria-hidden="true" />
+            <span>{why}</span>
+          </p>
+        )}
+        <p className="m-0 text-xs leading-relaxed text-muted">{hint}</p>
+      </div>
       <Button
         size="xs"
         variant={current ? "default" : "filled"}

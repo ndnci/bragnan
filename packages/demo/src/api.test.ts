@@ -186,6 +186,32 @@ describe("writes stay in memory", () => {
     expect(tasks[0]).toMatchObject({ title: "Buy figs", due_at: "2026-04-22T00:00:00Z", label_ids: [] });
   });
 
+  it("opening what a notice is about reads that notice, and nothing is refused", async () => {
+    const notice = (id: string, subject: Item) => ({ ...blank("Notification"), id, subject, read_at: null });
+    const api = make({
+      responses: {
+        "GET /api/v1/notifications/count": recorded({
+          unread: 2,
+          pending_approvals: 0,
+          pending_proposals: 0,
+        }),
+        "GET /api/v1/notifications?limit=50": recorded({
+          items: [notice("n1", { kind: "task", id: "t1" }), notice("n2", {})],
+          unread: 2,
+          pending_approvals: 0,
+          pending_proposals: 0,
+        }),
+      },
+    });
+    const seen = (subject: Item) =>
+      api.handle("POST", at("/api/v1/notifications/seen"), JSON.stringify(subject));
+    expect(await body(seen({ kind: "settings", id: "general" }))).toEqual({ updated: 0 });
+    expect(await body(seen({ kind: "task", id: "t1" }))).toEqual({ updated: 1 });
+    expect(await body(api.handle("GET", at("/api/v1/notifications/count"), null))).toMatchObject({
+      unread: 1,
+    });
+  });
+
   it("a change shows in the item and in its lists; a removal too", async () => {
     const api = make();
     const list = () => body(api.handle("GET", at("/api/v1/tasks?place=all&status=todo"), null));

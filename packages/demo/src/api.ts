@@ -590,7 +590,9 @@ export class DemoApi {
     const said: Item = isItem(input) ? input : {};
     const question = typeof said.question === "string" ? said.question.trim() : "";
     const wordsOf = (text: string) =>
-      new Set(text.toLowerCase().match(/[\p{L}\p{M}]{4,}|[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}]/gu) ?? []);
+      new Set(
+        text.toLowerCase().match(/[\p{L}\p{M}]{4,}|[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/gu) ?? [],
+      );
     const asked = wordsOf(question);
     const lines = (this.options.arrangements?.(said.screen === "phone" ? "phone" : "wide") ?? [])
       .map((a) => ({ ...a, common: [...wordsOf(a.text)].filter((w) => asked.has(w)).length }))

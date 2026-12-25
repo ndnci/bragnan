@@ -1155,7 +1155,7 @@
       "ask": {
         "about": "يمكنك أيضًا وصف ما يعجبك، ثم اسأل Bragnan: فهو يختار من بين هذه ويشرح السبب. يستخدم نموذجك، مثل أي طلب آخر.",
         "working": "Bragnan يبحث عن الأنسب لك…",
-        "suggested": "{count, plural, one {Bragnan يقترح هذا.} other {Bragnan يقترح هذه، الأفضل أولاً.}}",
+        "suggested": "{count, plural, zero {لا يقترح Bragnan أيًا منها.} one {Bragnan يقترح هذا.} two {Bragnan يقترح هذين، الأفضل أولاً.} few {Bragnan يقترح هذه، الأفضل أولاً.} many {Bragnan يقترح هذه، الأفضل أولاً.} other {Bragnan يقترح هذه، الأفضل أولاً.}}",
         "all": "عرضها جميعًا"
       },
       "filters": "إظهار فقط",
