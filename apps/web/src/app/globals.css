@@ -25,6 +25,22 @@
 }
 
 /*
+ * A page nobody zooms by accident. A phone zooms in on a field written smaller than 16 px when it takes the focus, and
+ * does not zoom out after; and two quick presses zoom too. Zooming with two fingers always works: whoever needs it
+ * must have it (WCAG 1.4.4).
+ */
+@media (pointer: coarse) {
+  :is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]) {
+    font-size: 16px !important;
+  }
+}
+@layer base {
+  * {
+    touch-action: manipulation;
+  }
+}
+
+/*
  * Design tokens: defined once as CSS variables, consumed by Mantine's theme (src/lib/theme.ts)
  * and by Tailwind utilities (@theme below). Values follow docs/assets/reference/bragnan-demo.html.
  */
