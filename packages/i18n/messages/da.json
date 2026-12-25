@@ -3848,6 +3848,10 @@
       "connect": "Tilslut et drev",
       "manage": "Drev"
     },
+    "notes": {
+      "make": "Opret noter",
+      "request": "Opret noter om optagelsen “{name}” i mine Filer: hvad der blev sagt kort, hvad der blev besluttet, og hvem der gør hvad."
+    },
     "versions": {
       "title": "Versioner",
       "intro": "Hvis du uploader en fil igen, beholdes de tidligere versioner. Gendan en når som helst.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Læser en e-mail i din postkasse: afsender, modtagere, dato, emne, tekst og navnene på dens vedhæftninger. Den forbliver ulæst for dig.",
       "mail_search": "Søger i din indbakke eller en anden mappe i din postkasse, efter afsender, ord eller datoer, nyeste først. Giver dato, afsender og emne for hver e-mail; intet markeres som læst.",
       "mail_send": "Sender en ny e-mail eller et svar fra en af dine e-mail-konti. Du ser hver besked og godkender den, før den sendes.",
-      "read_file": "Læser teksten i en fil, der er vedhæftet din besked eller gemt i dine Filer, i flere dele når den er lang: tekstfiler og teksten i PDF-, Word-, Excel- og PowerPoint-filer samt e-mails, udtrukket på denne server i en separat proces. Scanninger og fotos af tekst (PNG, JPEG, WebP) har ingen tekst at udtrække: en model, der ser billeder, en af dine, skriver ned, hvad de siger, {$scanPages} sider højst, medmindre administratoren har slået det fra.",
+      "read_file": "Læser teksten i en fil, der er vedhæftet din besked eller gemt i dine Filer, i flere dele når den er lang: tekstfiler, og teksten fra PDF-, Word-, Excel- og PowerPoint-filer og e-mails, udtrukket på denne server i en separat proces. Scanninger og fotos af tekst (PNG, JPEG, WebP) har ingen tekst at udtrække: en model, der ser billeder, en af dine, skriver ned, hvad de siger, {$scanPages} sider højst, medmindre administratoren har slået det fra. Hvad der siges i en optagelse eller en video, {$recordingHours} timer højst, skrives ned af det, du bruger til din stemme; teksten gemmes lige så længe som filen, så intet gøres to gange.",
       "write_file": "Skriver en tekstfil i dine Filer (noter, Markdown, kode, CSV, indstillinger) eller ændrer en, der er der, helt eller i nogle passager. Hver ændring er en ny version: den forrige bevares, og du kan gå tilbage til den i Filer. Den ændrer aldrig en fil, du har delt via et link, en i papirkurven eller en, der er ændret, siden den blev læst. Ikke til PDF, kontordokumenter eller billeder.",
       "write_office_file": "Skriver et Word-dokument, en Excel-projektmappe eller en PowerPoint-præsentation i dine Filer på denne server: intet sendes nogen steder. Dets diagrammer og formler kan ændres bagefter. Det bruger kun billeder fra dine Filer og afviser formler, der ville nå en hjemmeside, en anden fil eller et program. Det skriver kun igen en fil, det selv har skrevet, som en ny version: en af dine bliver aldrig overskrevet.",
       "recall": "Søger i det, den husker om dig og de dokumenter, du har givet den, for at svare med det, du allerede har fortalt den. Hvert resultat kommer med sin kilde.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan skriver Word-dokumenter, Excel-projektmapper og PowerPoint-præsentationer i Filerne hos den person, der spørger, på denne server og uden sandkassen. Slået fra forbliver de allerede skrevne, og de vises stadig i Filer.",
         "value_on": "Til: folk kan bede om dem",
         "value_off": "Fra: Bragnan skriver kun tekstfiler"
+      },
+      "feature_recordings": {
+        "name": "Noter af optagelser",
+        "about": "Hvad der siges i et møde, en forelæsning, en stemmebesked eller en video skrives ned, med tidspunktet for hvert afsnit, så kan Bragnan opsummere det, liste hvad der blev besluttet og lave opgaver af det. Lyden går til, hvad hver person bruger til deres stemme: denne server eller en udbyder, hvor det tæller med i deres forbrugsgrænser.",
+        "value_on": "Til: optagelser skrives ned",
+        "value_off": "Fra: optagelser gemmes kun"
       },
       "home_layout": {
         "name": "Arrangement af startskærmen",

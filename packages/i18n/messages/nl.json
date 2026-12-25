@@ -3848,6 +3848,10 @@
       "connect": "Een schijf koppelen",
       "manage": "Schijven"
     },
+    "notes": {
+      "make": "Notities maken",
+      "request": "Maak de notities van de opname “{name}” in mijn Bestanden: wat er kort gezegd is, wat er besloten is, en wie wat doet."
+    },
     "versions": {
       "title": "Versies",
       "intro": "Door een bestand opnieuw te uploaden blijven de vorige versies behouden. Herstel op elk moment een versie.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Leest één e-mail uit jouw mailbox: afzender, ontvangers, datum, onderwerp, tekst en de namen van de bijlagen. Het blijft ongelezen voor jou.",
       "mail_search": "Doorzoekt jouw inbox of een andere map van jouw mailbox, op afzender, woorden of data, nieuwste eerst. Geeft de datum, afzender en onderwerp van elke e-mail; niets wordt als gelezen gemarkeerd.",
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van jouw e-mailaccounts. Je ziet elk bericht en keurt het goed voordat het wordt verzonden.",
-      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden staat, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat ze zeggen, maximaal {$scanPages} pagina's, tenzij de beheerder het heeft uitgeschakeld.",
+      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden wordt bewaard, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat er staat, {$scanPages} pagina's maximaal, tenzij de beheerder het heeft uitgeschakeld. Wat er in een opname of video wordt gezegd, {$recordingHours} uur maximaal, wordt opgeschreven door wat je voor je stem gebruikt; de tekst wordt bewaard zolang het bestand bestaat, zodat niets twee keer wordt gedaan.",
       "write_file": "Schrijft een tekstbestand in je Bestanden (notities, Markdown, code, CSV, instellingen), of wijzigt een bestaand bestand, geheel of enkele passages. Elke wijziging is een nieuwe versie: de vorige wordt bewaard en je kunt er in Bestanden naar terugkeren. Het wijzigt nooit een bestand dat je via een link hebt gedeeld, een bestand in de prullenbak, of een bestand dat is gewijzigd sinds het werd gelezen. Niet voor PDF, office-documenten of afbeeldingen.",
       "write_office_file": "Schrijft een Word-document, een Excel-werkmap of een PowerPoint-presentatie in je Bestanden, op deze server: er wordt niets naar elders gestuurd. De grafieken en formules kunnen later worden gewijzigd. Het gebruikt alleen afbeeldingen uit je Bestanden en weigert formules die een website, een ander bestand of een programma zouden bereiken. Het overschrijft alleen een bestand dat het zelf heeft geschreven, als een nieuwe versie: een van jouw bestanden wordt nooit overschreven.",
       "recall": "Doorzoekt wat het over jou onthoudt en de documenten die je het hebt gegeven, om te antwoorden met wat je het al hebt verteld. Elk resultaat komt met zijn bron.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan schrijft Word-documenten, Excel-werkmappen en PowerPoint-presentaties in de Bestanden van de persoon die erom vraagt, op deze server en zonder de sandbox. Uitgeschakeld blijven reeds geschreven bestanden behouden en worden nog steeds getoond in Bestanden.",
         "value_on": "Aan: mensen kunnen erom vragen",
         "value_off": "Uit: Bragnan schrijft alleen tekstbestanden"
+      },
+      "feature_recordings": {
+        "name": "Notities van opnames",
+        "about": "Wat er in een vergadering, een lezing, een spraakmemo of een video wordt gezegd, wordt opgeschreven, met de tijd van elke passage, waarna Bragnan het kan samenvatten, kan opsommen wat er is besloten en er taken van kan maken. Het geluid gaat naar wat elke persoon voor hun stem gebruikt: deze server of een provider, waar het meetelt in hun bestedingslimieten.",
+        "value_on": "Aan: opnames worden uitgeschreven",
+        "value_off": "Uit: opnames worden alleen bewaard"
       },
       "home_layout": {
         "name": "Indeling van het startscherm",

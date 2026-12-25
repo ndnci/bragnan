@@ -3848,6 +3848,10 @@
       "connect": "Yhdistä pilvitallennustila",
       "manage": "Pilvitallennustilat"
     },
+    "notes": {
+      "make": "Tee muistiinpanoja",
+      "request": "Tee tallenteen ”{name}” muistiinpanot Tiedostoissani: mitä sanottiin lyhyesti, mitä päätettiin ja kuka tekee mitä."
+    },
     "versions": {
       "title": "Versiot",
       "intro": "Tiedoston uudelleen lataaminen säilyttää aiemmat versiot. Palauta yksi milloin tahansa.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Lukee yhden sähköpostin postilaatikostasi: lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden nimet. Se pysyy sinulle lukemattomana.",
       "mail_search": "Hakee sähköpostisi saapuneesta tai toisesta kansiosta lähettäjän, sanojen tai päivämäärien perusteella, uusin ensin. Antaa jokaisen sähköpostin päivämäärän, lähettäjän ja aiheen; mitään ei merkitä luetuksi.",
       "mail_send": "Lähettää uuden sähköpostin tai vastauksen yhdeltä sähköpostitililtäsi. Näet jokaisen viestin ja hyväksyt sen ennen kuin se lähtee.",
-      "read_file": "Lukee viestiisi liitetyn tai tiedostoissasi olevan tiedoston tekstin, useassa osassa, kun se on pitkä: tekstitiedostot sekä PDF-, Word-, Excel- ja PowerPoint-tiedostojen ja sähköpostien teksti, joka on erotettu tällä palvelimella omassa prosessissaan. Skannatuilla sivuilla ja tekstivalokuvilla (PNG, JPEG, WebP) ei ole tekstiä erotettavaksi: malli, joka näkee kuvia, yksi sinun malleistasi, kirjoittaa muistiin, mitä ne sanovat, enintään {$scanPages} sivua, ellei ylläpitäjä ole poistanut sitä käytöstä.",
+      "read_file": "Lukee viestiisi liitetyn tai Tiedostoissasi olevan tiedoston tekstin, useassa osassa jos se on pitkä: tekstitiedostot sekä PDF-, Word-, Excel- ja PowerPoint-tiedostojen ja sähköpostien teksti, joka on erotettu tällä palvelimella omassa prosessissaan. Skannatuilla sivuilla ja tekstivalokuvilla (PNG, JPEG, WebP) ei ole tekstiä erotettavaksi: malli, joka näkee kuvia, yksi sinun malleistasi, kirjoittaa ylös mitä ne sanovat, enintään {$scanPages} sivua, ellei ylläpitäjä ole poistanut sitä käytöstä. Mitä tallenteessa tai videossa sanotaan, enintään {$recordingHours} tuntia, kirjoitetaan ylös sillä, mitä käytät äänellesi; teksti säilytetään niin kauan kuin tiedosto, jotta mitään ei tehdä kahdesti.",
       "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi (muistiinpanot, Markdown, koodi, CSV, asetukset) tai muuttaa olemassa olevaa, kokonaan tai muutamia kohtia. Jokainen muutos on uusi versio: edellinen säilyy, ja voit palata siihen Tiedostoissa. Se ei koskaan muuta tiedostoa, jonka olet jakanut linkillä, roskakorissa olevaa tai sellaista, joka on muuttunut lukemisen jälkeen. Ei PDF-, toimisto- tai kuvatiedostoille.",
       "write_office_file": "Kirjoittaa Word-dokumentin, Excel-työkirjan tai PowerPoint-esityksen tiedostoihisi tällä palvelimella: mitään ei lähetetä minnekään. Sen kaavioita ja kaavoja voidaan muuttaa myöhemmin. Se käyttää vain tiedostojesi kuvia ja hylkää kaavat, jotka yrittävät ulottua verkkosivustoon, toiseen tiedostoon tai ohjelmaan. Se kirjoittaa uudelleen vain itse kirjoittamansa tiedoston uutena versiona: mitään sinun tiedostoasi ei koskaan korvata.",
       "recall": "Hakee muististaan sinua ja antamiasi asiakirjoja koskevia tietoja vastatakseen sillä, mitä olet jo kertonut. Jokainen tulos tulee lähteensä kanssa.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan kirjoittaa Word-dokumentteja, Excel-työkirjoja ja PowerPoint-esityksiä kysyjän tiedostoihin tällä palvelimella ja ilman hiekkalaatikkoa. Pois päältä kytkettynä jo kirjoitetut tiedostot säilyvät ja näkyvät edelleen tiedostoissa.",
         "value_on": "Päällä: ihmiset voivat pyytää niitä",
         "value_off": "Pois päältä: Bragnan kirjoittaa vain tekstitiedostoja"
+      },
+      "feature_recordings": {
+        "name": "Tallenteiden muistiinpanot",
+        "about": "Kokouksessa, luennolla, äänimuistiossa tai videossa sanottu kirjoitetaan ylös kunkin kohdan ajankohdan kanssa, minkä jälkeen Bragnan voi tiivistää sen, listata mitä päätettiin ja tehdä siitä tehtäviä. Ääni menee siihen, mitä kukin käyttää äänelleen: tälle palvelimelle tai palveluntarjoajalle, jossa se lasketaan heidän käyttörajoihinsa.",
+        "value_on": "Päällä: tallenteet kirjoitetaan ylös",
+        "value_off": "Pois: tallenteet vain säilytetään"
       },
       "home_layout": {
         "name": "Kotisivun asettelu",

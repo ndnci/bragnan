@@ -10384,7 +10384,7 @@
       "mail_read": "Lee un correo de tu buzón: remitente, destinatarios, fecha, asunto, texto y nombres de los adjuntos. Para ti sigue sin leer.",
       "mail_search": "Busca en tu bandeja de entrada o en otra carpeta de tu buzón, por remitente, palabras o fechas, primero lo más reciente. Da la fecha, el remitente y el asunto de cada correo; nada se marca como leído.",
       "mail_send": "Envía un correo nuevo o una respuesta desde una de tus cuentas de correo. Ves cada mensaje y lo apruebas antes de que salga.",
-      "read_file": "Lee el texto de un archivo adjunto a tu mensaje o guardado en tus Archivos, en varias partes cuando es largo: archivos de texto, y el texto de archivos PDF, Word, Excel y PowerPoint y correos electrónicos, extraído en este servidor en un proceso propio. Las páginas escaneadas y las fotos de texto (PNG, JPEG, WebP) no tienen texto que extraer: un modelo que ve imágenes, uno de los tuyos, escribe lo que dicen, {$scanPages} páginas como máximo, a menos que el administrador lo haya desactivado.",
+      "read_file": "Lee el texto de un archivo adjunto a tu mensaje o guardado en tus Archivos, en varias partes si es largo: archivos de texto y el texto de archivos PDF, Word, Excel y PowerPoint y correos electrónicos, extraídos en este servidor en un proceso propio. Las páginas escaneadas y fotos de texto (PNG, JPEG, WebP) no tienen texto que extraer: un modelo que ve imágenes, uno de los tuyos, escribe lo que dicen, {$scanPages} páginas como máximo, a menos que el administrador lo haya desactivado. Lo que se dice en una grabación o un video, {$recordingHours} horas como máximo, lo escribe lo que usas para tu voz; el texto se conserva mientras dure el archivo, para que no se haga nada dos veces.",
       "write_file": "Escribe un archivo de texto en tus Archivos (notas, Markdown, código, CSV, configuraciones), o modifica uno que ya esté allí, completo o algunos pasajes. Cada cambio es una nueva versión: la anterior se conserva y puedes volver a ella en Archivos. Nunca modifica un archivo que hayas compartido mediante un enlace, uno en la papelera o uno que haya cambiado desde que se leyó. No para PDF, documentos de oficina o imágenes.",
       "write_office_file": "Escribe un documento de Word, un libro de Excel o una presentación de PowerPoint en tus Archivos, en este servidor: no se envía nada a ningún lado. Sus gráficos y fórmulas se pueden modificar después. Solo utiliza imágenes de tus Archivos y rechaza fórmulas que accedan a un sitio web, otro archivo o un programa. Solo reescribe un archivo que él mismo escribió, como una nueva versión: nunca se sobrescribe uno tuyo.",
       "recall": "Busca en lo que recuerda de ti y en los documentos que le has dado, para responder con lo que ya le contaste. Cada resultado viene con su fuente.",
@@ -11328,9 +11328,9 @@
       },
       "feature_recordings": {
         "name": "Notas de grabaciones",
-        "about": "Lo que se dice en una reunión, una conferencia, una nota de voz o un vídeo se escribe, con el acta, luego Bragnan puede resumirlo, listar lo que se decidió y crear tareas a partir de ello. El sonido va a lo que cada persona usa para su voz: este servidor o un proveedor, donde cuenta en sus límites de gasto.",
-        "value_on": "Activado: las grabaciones se transcriben",
-        "value_off": "Desactivado: las grabaciones solo se conservan"
+        "about": "Lo que se dice en una reunión, una conferencia, una nota de voz o un video se escribe, con la hora de cada pasaje, luego Bragnan puede resumirlo, enumerar lo que se decidió y convertirlo en tareas. El sonido va a lo que cada persona usa para su voz: este servidor o un proveedor, donde cuenta en sus límites de gasto.",
+        "value_on": "Activado: las grabaciones se escriben",
+        "value_off": "Desactivado: las grabaciones solo se guardan"
       },
       "home_layout": {
         "name": "Disposición de la pantalla de inicio",

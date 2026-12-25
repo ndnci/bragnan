@@ -3848,6 +3848,10 @@
       "connect": "Ligar um armazenamento online",
       "manage": "Armazenamentos online"
     },
+    "notes": {
+      "make": "Fazer anotações",
+      "request": "Faça as anotações da gravação “{name}” nos meus Ficheiros: o que foi dito em resumo, o que foi decidido e quem faz o quê."
+    },
     "versions": {
       "title": "Versões",
       "intro": "Carregar um ficheiro novamente mantém as versões anteriores. Restaure uma a qualquer momento.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Lê um e-mail da sua caixa de correio: remetente, destinatários, data, assunto, texto e os nomes dos seus anexos. Permanece não lido para si.",
       "mail_search": "Pesquisa na sua caixa de entrada ou noutra pasta da sua caixa de correio, por remetente, palavras ou datas, do mais recente para o mais antigo. Mostra a data, o remetente e o assunto de cada e-mail; nada é marcado como lido.",
       "mail_send": "Envia um novo e-mail ou uma resposta a partir de uma das suas contas de e-mail. Vê cada mensagem e aprova-a antes de ser enviada.",
-      "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou mantido nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraído neste servidor num processo próprio. Páginas digitalizadas e fotos de texto (PNG, JPEG, WebP) não têm texto para extrair: um modelo que vê imagens, um dos seus, escreve o que elas dizem, no máximo {$scanPages} páginas, a menos que o administrador o tenha desativado.",
+      "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou mantido nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto, e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraídos neste servidor num processo próprio. Páginas digitalizadas e fotos de texto (PNG, JPEG, WebP) não têm texto para extrair: um modelo que vê imagens, um dos seus, escreve o que elas dizem, no máximo {$scanPages} páginas, a menos que o administrador o tenha desativado. O que é dito numa gravação ou vídeo, no máximo {$recordingHours} horas, é transcrito pelo que usa para a sua voz; o texto é mantido enquanto o ficheiro existir, para que nada seja feito duas vezes.",
       "write_file": "Escreve um ficheiro de texto nos seus Ficheiros (notas, Markdown, código, CSV, definições) ou altera um existente, inteiro ou algumas passagens. Cada alteração é uma nova versão: a anterior é mantida e pode voltar a ela em Ficheiros. Nunca altera um ficheiro que tenha partilhado por um link, um no lixo ou um que mudou desde que foi lido. Não para PDF, documentos do Office ou imagens.",
       "write_office_file": "Escreve um documento Word, uma pasta de trabalho Excel ou uma apresentação PowerPoint nos seus Arquivos, neste servidor: nada é enviado para lugar nenhum. Os seus gráficos e fórmulas podem ser alterados posteriormente. Usa apenas imagens dos seus Arquivos e recusa fórmulas que acessariam um site, outro ficheiro ou um programa. Reescreve apenas um ficheiro que ele mesmo escreveu, como uma nova versão: um dos seus ficheiros nunca é sobrescrito.",
       "recall": "Pesquisa o que se lembra sobre si e os documentos que lhe deu, para responder com o que já lhe disse. Cada resultado vem com a sua fonte.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan escreve documentos Word, pastas de trabalho Excel e apresentações PowerPoint nos Arquivos da pessoa que pede, neste servidor e sem a sandbox. Desativado, os já escritos permanecem e ainda são exibidos nos Arquivos.",
         "value_on": "Ativado: as pessoas podem pedi-los",
         "value_off": "Desativado: Bragnan escreve apenas ficheiros de texto"
+      },
+      "feature_recordings": {
+        "name": "Anotações de gravações",
+        "about": "O que é dito numa reunião, palestra, memorando de voz ou vídeo é transcrito, com o horário de cada passagem, e depois o Bragnan pode resumir, listar o que foi decidido e criar tarefas a partir disso. O som vai para o que cada pessoa usa para a sua voz: este servidor ou um fornecedor, onde conta nos limites de gastos deles.",
+        "value_on": "Ativado: as gravações são transcritas",
+        "value_off": "Desativado: as gravações são apenas armazenadas"
       },
       "home_layout": {
         "name": "Disposição do ecrã inicial",

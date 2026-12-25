@@ -3848,6 +3848,10 @@
       "connect": "Anslut en enhet",
       "manage": "Onlinelagringar"
     },
+    "notes": {
+      "make": "Gör anteckningar",
+      "request": "Gör anteckningar av inspelningen ”{name}” i mina Filer: vad som sades i korthet, vad som beslutades och vem som gör vad."
+    },
     "versions": {
       "title": "Versioner",
       "intro": "Om du laddar upp en fil igen behålls de tidigare versionerna. Återställ en när som helst.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Läser ett e-postmeddelande i din brevlåda: avsändare, mottagare, datum, ämne, text och namnen på dess bilagor. Det förblir oläst för dig.",
       "mail_search": "Söker i din inkorg eller en annan mapp i din brevlåda, efter avsändare, ord eller datum, nyast först. Ger datum, avsändare och ämne för varje e-post; inget markeras som läst.",
       "mail_send": "Skickar ett nytt e-postmeddelande eller ett svar från ett av dina e-postkonton. Du ser varje meddelande och godkänner det innan det skickas.",
-      "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller som finns i dina filer, i flera delar när den är lång: textfiler, och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherade på denna server i en egen process. Skannade sidor och foton med text (PNG, JPEG, WebP) har ingen text att extrahera: en modell som ser bilder, en av dina, skriver ner vad de säger, högst {$scanPages} sidor, om inte administratören stängt av det.",
+      "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller sparad i dina Filer, i flera delar om den är lång: textfiler och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherad på denna server i en egen process. Skannade sidor och foton av text (PNG, JPEG, WebP) har ingen text att extrahera: en modell som ser bilder, en av dina, skriver ner vad de säger, {$scanPages} sidor som mest, om inte administratören stängt av det. Vad som sägs i en inspelning eller video, {$recordingHours} timmar som mest, skrivs ner av det du använder för din röst; texten sparas lika länge som filen, så att inget görs två gånger.",
       "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som finns där, helt eller några avsnitt. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen eller en som ändrats sedan den lästes. Inte för PDF, kontorsdokument eller bilder.",
       "write_office_file": "Skriver ett Word-dokument, en Excel-arbetsbok eller en PowerPoint-presentation i dina Filer, på den här servern: ingenting skickas någonstans. Dess diagram och formler kan ändras i efterhand. Den använder endast bilder från dina Filer, och vägrar formler som skulle nå en webbplats, en annan fil eller ett program. Den skriver bara om en fil som den själv har skrivit, som en ny version: en av dina skrivs aldrig över.",
       "recall": "Söker i det den kommer ihåg om dig och de dokument du har gett den, för att svara med vad du redan har berättat. Varje resultat kommer med sin källa.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan skriver Word-dokument, Excel-arbetsböcker och PowerPoint-presentationer i Filer för den som frågar, på den här servern och utan sandlådan. När den är avstängd, förblir de redan skrivna kvar och visas fortfarande i Filer.",
         "value_on": "På: personer kan be om dem",
         "value_off": "Av: Bragnan skriver endast textfiler"
+      },
+      "feature_recordings": {
+        "name": "Anteckningar från inspelningar",
+        "about": "Vad som sägs i ett möte, en föreläsning, ett röstmeddelande eller en video skrivs ner, med tiden för varje avsnitt, sedan kan Bragnan sammanfatta det, lista vad som beslutades och skapa uppgifter av det. Ljudet går till vad varje person använder för sin röst: denna server eller en leverantör, där det räknas in i deras utgiftsgränser.",
+        "value_on": "På: inspelningar skrivs ner",
+        "value_off": "Av: inspelningar sparas bara"
       },
       "home_layout": {
         "name": "Layout för startsidan",

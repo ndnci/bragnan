@@ -11328,7 +11328,7 @@
       },
       "feature_recordings": {
         "name": "Notes of recordings",
-        "about": "What is said in a meeting, a lecture, a voice memo or a video is written down, with the minute, then Bragnan can sum it up, list what was decided and make tasks of it. The sound goes to what each person uses for their voice: this server or a provider, where it counts in their spending limits.",
+        "about": "What is said in a meeting, a lecture, a voice memo or a video is written down, with the time of each passage, then Bragnan can sum it up, list what was decided and make tasks of it. The sound goes to what each person uses for their voice: this server or a provider, where it counts in their spending limits.",
         "value_on": "On: recordings are written down",
         "value_off": "Off: recordings are only kept"
       },

@@ -178,7 +178,17 @@
   },
   "mobile_title": "Bragnan",
   "mobile_body": "您有一条新通知。",
-  "themes": ["等待您", "提醒", "任务", "人员", "文件", "应用", "GitHub", "管理", "其他"],
+  "themes": [
+    "等待您",
+    "提醒",
+    "任务",
+    "人员",
+    "文件",
+    "应用",
+    "GitHub",
+    "管理",
+    "其他"
+  ],
   "one_new": "1 条新消息",
   "many_new": "{n} 条新消息",
   "subject_digest_intro": "{subject} 中的新内容：",

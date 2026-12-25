@@ -3848,6 +3848,10 @@
       "connect": "Bir sürücü bağla",
       "manage": "Sürücüler"
     },
+    "notes": {
+      "make": "Not alın",
+      "request": "Kayıt “{name}” için notları Dosyalarım'da oluşturun: kısaca ne söylendi, ne kararlaştırıldı ve kim ne yapacak."
+    },
     "versions": {
       "title": "Sürümler",
       "intro": "Bir dosyayı tekrar yüklemek önceki sürümleri korur. İstediğiniz zaman birini geri yükleyin.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Posta kutunuzdan bir e-posta okur: gönderen, alıcılar, tarih, konu, metin ve eklerinin adları. Sizin için okunmamış olarak kalır.",
       "mail_search": "Gelen kutunuzda veya posta kutunuzun başka bir klasöründe, gönderen, kelimeler veya tarihlere göre, en yeniden en eskiye doğru arama yapar. Her e-postanın tarihini, gönderenini ve konusunu verir; hiçbir şey okunmuş olarak işaretlenmez.",
       "mail_send": "E-posta hesaplarınızdan birinden yeni bir e-posta veya yanıt gönderir. Her mesajı görür ve çıkmadan önce onaylarsınız.",
-      "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda bulunan bir dosyanın metnini, uzun olduğunda birkaç parça halinde okur: metin dosyaları ve PDF, Word, Excel ve PowerPoint dosyaları ile e-postaların metni, bu sunucuda kendine ait bir süreçte çıkarılır. Taranan sayfalar ve metin fotoğrafları (PNG, JPEG, WebP) çıkarılacak metin içermez: resimleri gören bir model (sizinkilerden biri) ne söylediklerini yazar, yönetici kapatmadıysa en fazla {$scanPages} sayfa.",
+      "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda bulunan bir dosyanın metnini okur; uzun olduğunda birkaç parça halinde: metin dosyaları ve PDF, Word, Excel, PowerPoint dosyaları ile e-postaların metni, bu sunucuda kendi sürecinde çıkarılır. Taranmış sayfalar ve metin fotoğrafları (PNG, JPEG, WebP) çıkarılacak metin içermez: resimleri gören bir model, sizinkilerden biri, ne söylendiğini yazar, en fazla {$scanPages} sayfa, yönetici tarafından kapatılmadıysa. Bir kayıt veya videoda söylenenler, en fazla {$recordingHours} saat, sesiniz için kullandığınız şey tarafından yazılır; metin, dosya süresince saklanır, böylece hiçbir şey iki kez yapılmaz.",
       "write_file": "Dosyalarınıza bir metin dosyası (notlar, Markdown, kod, CSV, ayarlar) yazar veya orada olanı tamamen veya birkaç pasaj halinde değiştirir. Her değişiklik yeni bir sürümdür: önceki korunur ve Dosyalar'da ona geri dönebilirsiniz. Bir bağlantıyla paylaştığınız, çöp kutusundaki veya okunduğundan beri değişen bir dosyayı asla değiştirmez. PDF, ofis belgeleri veya resimler için değildir.",
       "write_office_file": "Bu sunucuda, Dosyalarınıza bir Word belgesi, Excel çalışma kitabı veya PowerPoint sunumu yazar: hiçbir şey başka bir yere gönderilmez. Grafikleri ve formülleri daha sonra değiştirilebilir. Yalnızca Dosyalarınızdaki resimleri kullanır ve bir web sitesine, başka bir dosyaya veya bir programa erişecek formülleri reddeder. Yalnızca kendi yazdığı bir dosyayı yeni bir sürüm olarak yeniden yazar: sizin dosyalarınızdan biri asla üzerine yazılmaz.",
       "recall": "Sizinle ilgili hatırladıklarını ve ona verdiğiniz belgeleri arayarak, daha önce söylediklerinizle yanıt verir. Her sonuç kaynağıyla birlikte gelir.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan, soran kişinin Dosyalarına, bu sunucuda ve korumalı alan olmadan Word belgeleri, Excel çalışma kitapları ve PowerPoint sunumları yazar. Kapalıyken, daha önce yazılmış olanlar kalır ve Dosyalar'da gösterilmeye devam eder.",
         "value_on": "Açık: kişiler bunları isteyebilir",
         "value_off": "Kapalı: Bragnan yalnızca metin dosyaları yazar"
+      },
+      "feature_recordings": {
+        "name": "Kayıt notları",
+        "about": "Bir toplantıda, derste, sesli notta veya videoda söylenenler, her bölümün zamanıyla birlikte yazılır, ardından Bragnan bunu özetleyebilir, kararlaştırılanları listeleyebilir ve görevler oluşturabilir. Ses, her kişinin sesi için kullandığı şeye gider: bu sunucuya veya bir sağlayıcıya, bu da onların harcama limitlerinde sayılır.",
+        "value_on": "Açık: kayıtlar yazılır",
+        "value_off": "Kapalı: kayıtlar yalnızca saklanır"
       },
       "home_layout": {
         "name": "Ana ekran düzeni",

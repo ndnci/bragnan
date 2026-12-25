@@ -3848,6 +3848,10 @@
       "connect": "Collega un archivio",
       "manage": "Archivi cloud"
     },
+    "notes": {
+      "make": "Prendere appunti",
+      "request": "Prendi gli appunti della registrazione «{name}» nei miei File: cosa è stato detto in breve, cosa è stato deciso e chi fa cosa."
+    },
     "versions": {
       "title": "Versioni",
       "intro": "Caricare di nuovo un file conserva le versioni precedenti. Puoi ripristinarne una in qualsiasi momento.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Legge un’email della tua casella: mittente, destinatari, data, oggetto, testo e nomi degli allegati. Per te resta non letta.",
       "mail_search": "Cerca nella posta in arrivo o in un’altra cartella della tua casella, per mittente, parole o date, dal più recente. Dà data, mittente e oggetto di ogni email; nulla viene segnato come letto.",
       "mail_send": "Invia una nuova email o una risposta da uno dei tuoi account di posta. Vedi ogni messaggio e lo approvi prima che parta.",
-      "read_file": "Legge il testo di un file allegato al tuo messaggio o conservato nei tuoi File, in più parti quando è lungo: file di testo, e il testo di file PDF, Word, Excel e PowerPoint e email, estratti su questo server in un processo separato. Le pagine scansionate e le foto di testo (PNG, JPEG, WebP) non hanno testo da estrarre: un modello che vede le immagini, uno dei tuoi, trascrive ciò che dicono, al massimo {$scanPages} pagine, a meno che l'amministratore non lo abbia disattivato.",
+      "read_file": "Legge il testo di un file allegato al tuo messaggio o conservato nei tuoi File, in più parti se è lungo: file di testo e il testo di file PDF, Word, Excel e PowerPoint e email, estratti su questo server in un processo proprio. Le pagine scansionate e le foto di testo (PNG, JPEG, WebP) non hanno testo da estrarre: un modello che vede immagini, uno dei tuoi, scrive ciò che dicono, al massimo {$scanPages} pagine, a meno che l'amministratore non lo abbia disattivato. Ciò che viene detto in una registrazione o in un video, al massimo {$recordingHours} ore, viene trascritto da ciò che usi per la tua voce; il testo viene conservato finché esiste il file, in modo che non venga fatto nulla due volte.",
       "write_file": "Scrive un file di testo nei tuoi Files (note, Markdown, codice, CSV, impostazioni), o ne modifica uno esistente, interamente o in alcuni passaggi. Ogni modifica è una nuova versione: quella precedente viene conservata e puoi tornarci in Files. Non modifica mai un file condiviso tramite link, uno nel cestino o uno che è cambiato da quando è stato letto. Non per PDF, documenti Office o immagini.",
       "write_office_file": "Scrive un documento Word, una cartella di lavoro Excel o una presentazione PowerPoint nei tuoi File, su questo server: nulla viene inviato altrove. I suoi grafici e le formule possono essere modificati in seguito. Utilizza solo immagini dei tuoi File e rifiuta formule che raggiungerebbero un sito web, un altro file o un programma. Riscrive solo un file che ha scritto esso stesso, come nuova versione: uno dei tuoi non viene mai sovrascritto.",
       "recall": "Cerca in ciò che ricorda di te e nei documenti che gli hai dato, per rispondere con quello che hai già detto. Ogni risultato arriva con la sua fonte.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan scrive documenti Word, cartelle di lavoro Excel e presentazioni PowerPoint nei File della persona che lo richiede, su questo server e senza sandbox. Se disattivato, quelli già scritti rimangono e vengono ancora mostrati in File.",
         "value_on": "Attivo: le persone possono richiederli",
         "value_off": "Disattivo: Bragnan scrive solo file di testo"
+      },
+      "feature_recordings": {
+        "name": "Appunti delle registrazioni",
+        "about": "Ciò che viene detto in una riunione, una lezione, un memo vocale o un video viene trascritto, con l'ora di ogni passaggio, poi Bragnan può riassumerlo, elencare ciò che è stato deciso e creare attività. L'audio va a ciò che ogni persona usa per la propria voce: questo server o un fornitore, dove conta nei loro limiti di spesa.",
+        "value_on": "Attivo: le registrazioni vengono trascritte",
+        "value_off": "Disattivo: le registrazioni vengono solo conservate"
       },
       "home_layout": {
         "name": "Disposizione della schermata iniziale",

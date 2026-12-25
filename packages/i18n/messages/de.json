@@ -3848,6 +3848,10 @@
       "connect": "Speicher verbinden",
       "manage": "Online-Speicher"
     },
+    "notes": {
+      "make": "Notizen machen",
+      "request": "Erstelle die Notizen zur Aufnahme „{name}“ in meinen Dateien: kurz, was gesagt wurde, was entschieden wurde und wer was tut."
+    },
     "versions": {
       "title": "Versionen",
       "intro": "Lädst du eine Datei erneut hoch, bleiben die früheren Versionen erhalten. Du kannst jederzeit eine wiederherstellen.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Liest eine E-Mail aus deinem Postfach: Absender, Empfänger, Datum, Betreff, Text und die Namen der Anhänge. Für dich bleibt sie ungelesen.",
       "mail_search": "Durchsucht deinen Posteingang oder einen anderen Ordner deines Postfachs nach Absender, Wörtern oder Daten, die neuesten zuerst. Nennt Datum, Absender und Betreff jeder E-Mail; nichts wird als gelesen markiert.",
       "mail_send": "Sendet eine neue E-Mail oder eine Antwort von einem deiner E-Mail-Konten. Du siehst jede Nachricht und genehmigst sie, bevor sie hinausgeht.",
-      "read_file": "Liest den Text einer Datei, die an deine Nachricht angehängt oder in deinen Dateien gespeichert ist, bei langen Dateien in mehreren Teilen: Textdateien sowie den Text von PDF-, Word-, Excel- und PowerPoint-Dateien und E-Mails, die auf diesem Server in einem eigenen Prozess extrahiert werden. Gescannte Seiten und Textfotos (PNG, JPEG, WebP) enthalten keinen zu extrahierenden Text: Ein Modell, das Bilder sieht – eines deiner Modelle – schreibt auf, was sie zeigen, höchstens {$scanPages} Seiten, sofern der Administrator es nicht ausgeschaltet hat.",
+      "read_file": "Liest den Text einer Datei, die an deine Nachricht angehängt oder in deinen Dateien gespeichert ist, bei langen Texten in mehreren Teilen: Textdateien sowie der Text von PDF-, Word-, Excel- und PowerPoint-Dateien und E-Mails, der auf diesem Server in einem eigenen Prozess extrahiert wird. Gescannte Seiten und Fotos von Text (PNG, JPEG, WebP) haben keinen zu extrahierenden Text: Ein Modell, das Bilder sieht, eines deiner Modelle, schreibt auf, was darauf steht, höchstens {$scanPages} Seiten, es sei denn, der Administrator hat es ausgeschaltet. Was in einer Aufnahme oder einem Video gesagt wird, höchstens {$recordingHours} Stunden, wird von dem, was du für deine Stimme verwendest, aufgeschrieben; der Text wird so lange aufbewahrt wie die Datei, damit nichts doppelt gemacht wird.",
       "write_file": "Schreibt eine Textdatei in deinen Dateien (Notizen, Markdown, Code, CSV, Einstellungen) oder ändert eine vorhandene, ganz oder in wenigen Passagen. Jede Änderung ist eine neue Version: Die vorherige bleibt erhalten und du kannst in Dateien darauf zurückgehen. Es ändert niemals eine Datei, die du über einen Link geteilt hast, eine im Papierkorb oder eine, die sich seit dem Lesen geändert hat. Nicht für PDF, Office-Dokumente oder Bilder.",
       "write_office_file": "Schreibt ein Word-Dokument, eine Excel-Arbeitsmappe oder eine PowerPoint-Präsentation in deinen Dateien, auf diesem Server: es wird nichts irgendwohin gesendet. Seine Diagramme und Formeln können nachträglich geändert werden. Es verwendet nur Bilder aus deinen Dateien und lehnt Formeln ab, die auf eine Website, eine andere Datei oder ein Programm zugreifen würden. Es überschreibt nur eine Datei, die es selbst erstellt hat, als neue Version: eine deiner Dateien wird niemals überschrieben.",
       "recall": "Durchsucht, was Bragnan über dich weiß, und die Dokumente, die du ihm gegeben hast, um mit dem zu antworten, was du schon gesagt hast. Jedes Ergebnis nennt seine Quelle.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan schreibt Word-Dokumente, Excel-Arbeitsmappen und PowerPoint-Präsentationen in den Dateien der Person, die danach fragt, auf diesem Server und ohne die Sandbox. Ausgeschaltet bleiben die bereits geschriebenen Dateien erhalten und werden weiterhin in den Dateien angezeigt.",
         "value_on": "Ein: Personen können danach fragen",
         "value_off": "Aus: Bragnan schreibt nur Textdateien"
+      },
+      "feature_recordings": {
+        "name": "Notizen von Aufnahmen",
+        "about": "Was in einem Meeting, einer Vorlesung, einer Sprachnotiz oder einem Video gesagt wird, wird mit dem Zeitpunkt jeder Passage aufgeschrieben. Anschließend kann Bragnan es zusammenfassen, auflisten, was entschieden wurde, und daraus Aufgaben erstellen. Der Ton geht an das, was jede Person für ihre Stimme verwendet: diesen Server oder einen Anbieter, wo er in deren Ausgabenlimits zählt.",
+        "value_on": "Ein: Aufnahmen werden aufgeschrieben",
+        "value_off": "Aus: Aufnahmen werden nur aufbewahrt"
       },
       "home_layout": {
         "name": "Anordnung des Startbildschirms",

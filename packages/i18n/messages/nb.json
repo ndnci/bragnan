@@ -3848,6 +3848,10 @@
       "connect": "Koble til en lagring på nett",
       "manage": "Lagring på nett"
     },
+    "notes": {
+      "make": "Lag notater",
+      "request": "Lag notater av opptaket «{name}» i mine Filer: hva som ble sagt kort, hva som ble bestemt, og hvem som gjør hva."
+    },
     "versions": {
       "title": "Versjoner",
       "intro": "Å laste opp en fil på nytt beholder de tidligere versjonene. Gjenopprett en når som helst.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Leser én e-post i postkassen din: avsender, mottakere, dato, emne, tekst og navnene på vedleggene. Den forblir ulest for deg.",
       "mail_search": "Søker i innboksen eller en annen mappe i postkassen din, etter avsender, ord eller datoer, nyeste først. Gir dato, avsender og emne for hver e-post; ingenting markeres som lest.",
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
-      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider på det meste, med mindre administratoren har slått det av.",
+      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten fra PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider maksimalt, med mindre administratoren har slått det av. Det som sies i et opptak eller en video, {$recordingHours} timer maksimalt, skrives ned av det du bruker for stemmen din; teksten beholdes like lenge som filen, slik at ingenting gjøres to ganger.",
       "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
       "write_office_file": "Skriver et Word-dokument, en Excel-arbeidsbok eller en PowerPoint-presentasjon i filene dine, på denne serveren: ingenting sendes noe sted. Diagrammer og formler kan endres i etterkant. Den bruker kun bilder fra filene dine, og avviser formler som vil nå et nettsted, en annen fil eller et program. Den skriver kun på nytt en fil den selv har skrevet, som en ny versjon: dine filer blir aldri overskrevet.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan skriver Word-dokumenter, Excel-arbeidsbøker og PowerPoint-presentasjoner i filene til personen som spør, på denne serveren og uten sandkasse. Slått av, forblir de allerede skrevne filene, og vises fortsatt i filene.",
         "value_on": "På: personer kan be om dem",
         "value_off": "Av: Bragnan skriver kun tekstfiler"
+      },
+      "feature_recordings": {
+        "name": "Notater av opptak",
+        "about": "Det som sies i et møte, en forelesning, en talemelding eller en video skrives ned, med tidspunkt for hvert avsnitt, deretter kan Bragnan oppsummere det, liste opp hva som ble bestemt og lage oppgaver av det. Lyden går til det hver person bruker for stemmen sin: denne serveren eller en leverandør, hvor det teller med i deres forbruksgrenser.",
+        "value_on": "På: opptak skrives ned",
+        "value_off": "Av: opptak blir bare lagret"
       },
       "home_layout": {
         "name": "Oppstilling av startskjermen",

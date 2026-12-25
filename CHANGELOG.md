@@ -13,7 +13,7 @@ its Conventional Commits.
 
 ### Recordings
 - **Notes of a meeting, from its recording.** Attach a sound or a video to a message, or name one that is in Files, and ask for its notes:
-  Bragnan writes down what is said, with the minute, up to 4 hours, then sums it up, lists what was decided or makes your tasks. The sound goes to
+  Bragnan writes down what is said, with the time of each passage, up to 4 hours, then sums it up, lists what was decided or makes your tasks. The sound goes to
   what you use for your voice, this server or a provider. A long recording goes on where it stopped. An administrator turns it off in
   **Administration → Features**.
 

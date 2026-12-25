@@ -3848,6 +3848,10 @@
       "connect": "Disk bağla",
       "manage": "Disklər"
     },
+    "notes": {
+      "make": "Qeydlər et",
+      "request": "Fayllarımdakı “{name}” yazısının qeydlərini apar: qısaca nə deyildi, nə qərara alındı və kim nə edir."
+    },
     "versions": {
       "title": "Versiyalar",
       "intro": "Faylı yenidən yükləmək əvvəlki versiyaları qoruyur. İstənilən vaxt birini bərpa edin.",
@@ -10380,7 +10384,7 @@
       "mail_read": "Poçt qutunuzdakı bir e-poçtu oxuyur: göndərən, alıcılar, tarix, mövzu, mətn və əlavələrinin adları. Sizin üçün oxunmamış olaraq qalır.",
       "mail_search": "Gələn qutusunda və ya poçt qutusunun başqa bir qovluğunda göndərən, söz və ya tarixlərə görə, ən yenisi ilk olmaqla axtarış aparır. Hər e-poçtun tarixini, göndərənini və mövzusunu göstərir; heç nə oxunmuş kimi qeyd olunmur.",
       "mail_send": "E-poçt hesablarınızdan birindən yeni e-poçt göndərir və ya cavab verir. Hər mesajı görür və göndərilməzdən əvvəl təsdiq edirsiniz.",
-      "read_file": "Mesajınıza əlavə edilmiş və ya Fayllarınızda saxlanılan faylın mətnini, uzun olduqda bir neçə hissədə oxuyur: mətn faylları, PDF, Word, Excel və PowerPoint faylları və e-poçtların mətni, bu serverdə öz prosesində çıxarılır. Skan edilmiş səhifələr və mətn fotoşəkilləri (PNG, JPEG, WebP) çıxarılacaq mətnə malik deyil: şəkilləri görən bir model, sizin modellərinizdən biri, onların dediklərini yazır, ən çox {$scanPages} səhifə, administrator onu söndürməyibsə.",
+      "read_file": "Mesajınıza əlavə edilmiş və ya Fayllarınızda saxlanılan faylın mətnini, uzun olduqda bir neçə hissədə oxuyur: mətn faylları, həmçinin PDF, Word, Excel və PowerPoint fayllarının və e-poçtların mətni, bu serverdə öz prosesində çıxarılır. Skan edilmiş səhifələr və mətn fotoşəkilləri (PNG, JPEG, WebP) çıxarılacaq mətnə malik deyil: şəkilləri görən bir model, sizin modellərinizdən biri, onların dediklərini yazır, ən çox {$scanPages} səhifə, administrator onu söndürməyibsə. Bir yazı və ya videoda deyilənlər, ən çox {$recordingHours} saat, səsiniz üçün istifadə etdiyiniz şey tərəfindən yazılır; mətn faylın özü qədər saxlanılır ki, heç nə iki dəfə edilməsin.",
       "write_file": "Fayllarınızda mətn faylı yazır (qeydlər, Markdown, kod, CSV, parametrlər) və ya mövcud olan birini tamamilə və ya bir neçə hissəni dəyişir. Hər dəyişiklik yeni bir versiyadır: əvvəlki saxlanılır və siz Fayllarda ona qayıda bilərsiniz. Heç vaxt link ilə paylaşdığınız, zibil qutusundakı və ya oxunduqdan sonra dəyişən faylı dəyişmir. PDF, ofis sənədləri və ya şəkillər üçün deyil.",
       "write_office_file": "Fayllarınızda, bu serverdə Word sənədi, Excel iş kitabı və ya PowerPoint təqdimatı yazır: heç bir yerə heç nə göndərilmir. Onun diaqramları və düsturları sonradan dəyişdirilə bilər. Yalnız Fayllarınızdakı şəkillərdən istifadə edir və vebsayta, başqa fayla və ya proqrama çatan düsturları rədd edir. O, yalnız özünün yazdığı faylı yeni versiya kimi yenidən yazır: sizin fayllarınızdan heç biri üzərinə yazılmır.",
       "recall": "Sizin haqqınızda və ona verdiyiniz sənədlər haqqında xatırladıqlarını axtarır, artıq söylədiklərinizlə cavab vermək üçün. Hər nəticə mənbəyi ilə gəlir.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan soruşan şəxsin Fayllarında, bu serverdə və qum qutusu olmadan Word sənədləri, Excel iş kitabları və PowerPoint təqdimatları yazır. Söndürüldükdə, artıq yazılmış olanlar qalır və hələ də Fayllarda göstərilir.",
         "value_on": "Aktiv: insanlar onları istəyə bilər",
         "value_off": "Deaktiv: Bragnan yalnız mətn faylları yazır"
+      },
+      "feature_recordings": {
+        "name": "Yazıların qeydləri",
+        "about": "Görüşdə, mühazirədə, səs qeydində və ya videoda deyilənlər, hər bir hissənin vaxtı ilə birlikdə yazılır, sonra Bragnan onu yekunlaşdıra, qərara alınanları sadalaya və tapşırıqlar yarada bilər. Səs hər kəsin səsi üçün istifadə etdiyi şeyə gedir: bu serverə və ya provayderə, burada onların xərc limitlərində hesablanır.",
+        "value_on": "Aktiv: yazılar yazılır",
+        "value_off": "Deaktiv: yazılar yalnız saxlanılır"
       },
       "home_layout": {
         "name": "Ana ekranın tənzimlənməsi",
