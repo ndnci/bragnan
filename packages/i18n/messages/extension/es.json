@@ -3,7 +3,8 @@
     "error": "Algo salió mal.",
     "role": "Tu rol en esta instancia no lo permite. Pregunta a alguien que gestione personas allí.",
     "cancel": "Cancelar",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "back": "Atrás"
   },
   "pair": {
     "title": "Vincular con tu Bragnan",
@@ -62,5 +63,66 @@
     "moved": "{host} ahora responde en {url}. Su clave demuestra que es la misma instancia. ¿Usar la nueva dirección?",
     "useAddress": "Usar la nueva dirección",
     "untrusted": "El servidor {host} no puede demostrar que es tu instancia. No se le envía nada hasta que pueda hacerlo."
+  },
+  "hands": {
+    "title": "Actuar en este navegador",
+    "intro": "Tu asistente puede abrir, leer y usar páginas aquí, en los sitios que elijas, donde hayas iniciado sesión.",
+    "pointSites": "Al principio no se permite nada. Tú eliges cada sitio, aquí y en ningún otro lugar.",
+    "pointAsks": "Para presionar, escribir o elegir algo, siempre te lo pregunta primero, una vez por cada solicitud.",
+    "pointPrivate": "Nunca lee ni completa contraseñas, códigos ni tarjetas bancarias, y nunca envía un formulario que contenga alguno.",
+    "pointSeen": "Un marco alrededor de la página indica cuando está funcionando allí, con un botón para detenerlo.",
+    "start": "Activar en este navegador",
+    "off": "La persona que gestiona tu Bragnan no ha activado esto.",
+    "other": "Este navegador ya funciona con {name}. Desconéctalo allí primero.",
+    "using": "Bragnan está usando esta página",
+    "stop": "Detener",
+    "ready": "Bragnan puede usar los sitios a continuación.",
+    "noSite": "Conectado. Permite un primer sitio a continuación.",
+    "paused": "Pausado. Bragnan no puede hacer nada en este navegador.",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "disconnect": "Desconectar",
+    "sites": "Sitios permitidos",
+    "add": "Permitir un sitio",
+    "addHelp": "Tu navegador te pedirá confirmación. Solo se abre este sitio exacto: mail.example.com es un sitio diferente a example.com.",
+    "allow": "Permitir este sitio",
+    "notASite": "Escribe la dirección de un sitio, como example.com.",
+    "denied": "Tu navegador no dio acceso a este sitio.",
+    "remove": "Eliminar",
+    "removeSite": "Eliminar {site}",
+    "may": "Tu asistente puede",
+    "level": {
+      "read": "Leer las páginas",
+      "use": "Leer las páginas y actuar en ellas"
+    },
+    "asks": "Te pregunta",
+    "ask": {
+      "here": "En este navegador, por cada solicitud",
+      "app": "En Bragnan, también en tu teléfono, por cada solicitud",
+      "never": "Nunca para leer"
+    },
+    "alwaysAsks": "Para actuar en una página, aún te pregunta en Bragnan, una vez por cada solicitud.",
+    "journal": "Lo que se hizo aquí",
+    "did": {
+      "tabs": "Mirar las pestañas abiertas",
+      "open": "Abrir una página",
+      "page": "Leer una página",
+      "press": "Presionar",
+      "fill": "Escribir en",
+      "choose": "Elegir en",
+      "scroll": "Desplazar",
+      "back": "Volver atrás"
+    },
+    "howDone": "hecho",
+    "howNot": "no hecho",
+    "question": "Bragnan te pregunta",
+    "wantsRead": "Tu asistente quiere leer páginas de este sitio.",
+    "wantsUse": "Tu asistente quiere actuar en las páginas de este sitio.",
+    "first": "Primero:",
+    "holdsRead": "Tu sí es válido para esta solicitud y este sitio, durante {minutes} minutos como máximo.",
+    "holdsUse": "Tu sí se mantiene para todo lo que hace en este sitio para esta solicitud, durante {minutes} minutos como máximo. Lo que tú puedes hacer allí, también puede hacerlo: enviar, comprar o eliminar. Puedes detenerlo en cualquier momento.",
+    "yes": "Permitir",
+    "no": "Rechazar",
+    "nothingAsked": "Bragnan ya no pide nada. Puedes cerrar esta ventana."
   }
 }

@@ -1500,7 +1500,7 @@ export function useDecideApproval() {
       unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id } },
-          body: { approve, remember, all: all ?? false, reply },
+          body: { approve, remember, all: all ?? false, reply: reply as never },
         }),
       ),
     onSuccess: () => {
@@ -5414,7 +5414,7 @@ export function callFromMcpScreen(
   return unwrap(
     api.POST("/api/v1/mcp/screens/{id}/call", {
       params: { path: { id } },
-      body: { tool, args, confirmed },
+      body: { tool, args: args as never, confirmed },
     }),
   );
 }

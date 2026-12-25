@@ -387,6 +387,10 @@
       "test": "Verbinding testen",
       "testOk": "{count, plural, one {# model beschikbaar} other {# modellen beschikbaar}}",
       "default": "Standaard",
+      "ending": "{model}, het standaardmodel, eindigt op {date}. Kies voor die dag een ander model.",
+      "endingTitle": "Dit model eindigt binnenkort",
+      "over": "{model}, het standaardmodel, is beëindigd op {date}. Kies een andere.",
+      "overTitle": "Dit model is beëindigd",
       "makeDefault": "Standaard gebruiken",
       "enabled": "Ingeschakeld",
       "sharedBadge": "Gedeeld",
@@ -1784,7 +1788,10 @@
       "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen.",
       "private": "Een privégesprek wordt niet gedeeld: niets ervan is bedoeld om te blijven.",
       "no_answer": "Er is nog geen antwoord om te delen.",
-      "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt."
+      "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt.",
+      "feature_off": "Dit is hier uitgeschakeld. Een beheerder kan het inschakelen in Beheer, Functies.",
+      "someone_else": "Deze taak is van iemand anders.",
+      "asks_too_much": "Deze service vraagt om iets dat Bragnan niet geeft."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -1885,7 +1892,14 @@
         "first_click": "Klik eerst op",
         "first_type": "Typ eerst",
         "first_keys": "Druk eerst op deze toetsen",
-        "first_scroll": "Scroll eerst"
+        "first_scroll": "Scroll eerst",
+        "browser": "Browser",
+        "site": "Site",
+        "page_to_open": "Te openen pagina",
+        "page_press": "Druk eerst op",
+        "page_fill": "Vul eerst in",
+        "page_choose": "Kies eerst in",
+        "page_scroll": "Scroll eerst"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -3145,6 +3159,9 @@
         "assigned": "Aan jou toegewezen",
         "worked": "Resultaat van een taak",
         "unfinished": "Taak niet voltooid"
+      },
+      "models": {
+        "ending": "Een model dat eindigt"
       },
       "person": {
         "birthday": "Verjaardag",
@@ -4918,7 +4935,11 @@
       "delete": "In de prullenbak zetten",
       "run": "Programma starten",
       "look": "Naar het scherm kijken",
-      "act": "Muis en toetsenbord"
+      "act": "Muis en toetsenbord",
+      "tabs": "Bekijk de open tabbladen",
+      "open": "Open een pagina",
+      "page": "Lees een pagina",
+      "use": "Handel in een pagina"
     },
     "acts": {
       "press": "Op “{name}” drukken",
@@ -4927,7 +4948,9 @@
       "type": "Een tekst schrijven",
       "keys": "{keys} indrukken",
       "down": "Naar beneden scrollen",
-      "up": "Naar boven scrollen"
+      "up": "Naar boven scrollen",
+      "choose": "Kies “{choice}” in “{name}”",
+      "back": "Ga terug naar de vorige pagina"
     },
     "outcomes": {
       "working": "Bezig",
@@ -4960,15 +4983,29 @@
     "way": "Hoe verbinden",
     "ways": {
       "desktop": "Met de app",
-      "terminal": "Zonder venster"
+      "terminal": "Zonder venster",
+      "browser": "Je browser"
     },
     "waysHelp": {
       "desktop": "Installeer de Bragnan-app op die computer en verbind deze met jouw Bragnan. Open vervolgens 'Deze computer' in de app en kies wat jouw assistent daar mag doen. Daarvoor is niets toegestaan.",
-      "terminal": "Voor een server, of een computer die je vanaf een terminal gebruikt: het programma “bragnan” doet het alleen. Het opent bestanden en start programma's, en ziet het scherm niet of gebruikt de muis niet. Maak een code aan en voer vervolgens de getoonde opdracht uit."
+      "terminal": "Voor een server, of een computer die je vanaf een terminal gebruikt: het programma “bragnan” doet het alleen. Het opent bestanden en start programma's, en ziet het scherm niet of gebruikt de muis niet. Maak een code aan en voer vervolgens de getoonde opdracht uit.",
+      "browser": "Je assistent leest en gebruikt de sites die je kiest, waar je bent ingelogd. Installeer in die browser de Bragnan-extensie en koppel deze in Apparaten. Open vervolgens “Handel in deze browser” in de extensie: daarvoor is niets toegestaan."
     },
     "connected": "De computer is verbonden. Kies daar wat erop is toegestaan.",
     "allowsHands": "Het mag de muis en het toetsenbord gebruiken",
-    "hands": "Muis en toetsenbord"
+    "hands": "Muis en toetsenbord",
+    "allowsSites": "{count, plural, one {# site} other {# sites}}",
+    "siteRead": "Lees de pagina's",
+    "siteWrite": "Lees de pagina's en handel erin",
+    "noSiteHelp": "Nog niets. Kies de sites in de Bragnan-extensie van die browser, onder “Handel in deze browser”.",
+    "chosenInBrowser": "Dit is gekozen in de extensie, in de browser zelf. Bragnan toont het hier en kan het niet wijzigen.",
+    "askSite": {
+      "here": "vraagt je in de browser, eenmaal per verzoek",
+      "app": "vraagt je in Bragnan, eenmaal per verzoek",
+      "never": "vraagt niet om te lezen; handelen vraagt altijd"
+    },
+    "browser": "Browser",
+    "browserOff": "Een beheerder kan dit inschakelen in Beheer, Functies."
   },
   "people": {
     "forMe": "Uitnodigingen voor jou",
@@ -9997,7 +10034,9 @@
       }
     },
     "readsPictures": "Leest afbeeldingen.",
-    "textOnly": "Leest alleen tekst, geen afbeeldingen."
+    "textOnly": "Leest alleen tekst, geen afbeeldingen.",
+    "ends": "Zijn service stopt het op {date}.",
+    "ended": "Zijn service stopte het op {date}."
   },
   "modelTrouble": {
     "title": "De oorspronkelijke fout",
@@ -10177,7 +10216,9 @@
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
       "app_page_connect": "Een app met een API verbinden",
-      "delete_requests": "Verwijder verzoeken"
+      "delete_requests": "Verwijder verzoeken",
+      "my_browser_read": "Lees pagina's in mijn browser",
+      "my_browser_act": "Handel in mijn browser"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -10308,7 +10349,9 @@
       "app_from_answer": "Zet een antwoord met instellingen of knoppen om in een app van jou.",
       "app_page_apis": "Kijkt welke API's jouw apps nodig hebben en welke van jouw verbindingen passen.",
       "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt.",
-      "delete_requests": "Verwijdert eerdere verzoeken die je kiest, samen met hun antwoorden."
+      "delete_requests": "Verwijdert eerdere verzoeken die je kiest, samen met hun antwoorden.",
+      "my_browser_read": "Opent en leest pagina's in je eigen browser, op de sites die je daar hebt toegestaan.",
+      "my_browser_act": "Drukt, schrijft en kiest in de pagina's van je eigen browser, op de sites waar je het hebt toegestaan."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -10439,7 +10482,9 @@
       "app_from_answer": "Bewaart een eerder antwoord van het gesprek woord voor woord als pagina van een app, wanneer je erom vraagt. Het is een concept dat alleen jij ziet: voor het installeren wordt eerst je toestemming gevraagd, en je sleutels staan er nooit in.",
       "app_page_apis": "Geeft een lijst van de API's die de pagina's van je geïnstalleerde apps lezen of waarnaar ze versturen, wat ze daar vragen, en je verbindingen met dezelfde API's. Het ziet je sleutels nooit en verandert niets.",
       "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen.",
-      "delete_requests": "Verwijdert de verzoeken die je vraagt te verwijderen, bijvoorbeeld de kopieën van een verzoek dat je meerdere keren hebt verzonden, elk met het antwoord en de stappen. Dit is definitief en het toont je eerst de lijst. Wat ze hebben gemaakt, zoals bestanden of taken, en jouw herinneringen blijven behouden. Het kan het verzoek waarmee het bezig is niet verwijderen, noch een verzoek dat nog in behandeling is."
+      "delete_requests": "Verwijdert de verzoeken die je vraagt te verwijderen, bijvoorbeeld de kopieën van een verzoek dat je meerdere keren hebt verzonden, elk met het antwoord en de stappen. Dit is definitief en het toont je eerst de lijst. Wat ze hebben gemaakt, zoals bestanden of taken, en jouw herinneringen blijven behouden. Het kan het verzoek waarmee het bezig is niet verwijderen, noch een verzoek dat nog in behandeling is.",
+      "my_browser_read": "Toont de tabbladen die een door jou toegestane site weergeven, opent een pagina van zo'n site in een nieuw tabblad en leest de tekst ervan. Het is je eigen browser: de site kent jou zoals wanneer je deze bezoekt. Alleen de sites die je in de Bragnan-extensie hebt gekozen; het ziet je andere tabbladen, je geschiedenis of je cookies niet. Het vraagt je zoals je voor elke site hebt gekozen, daar of in Bragnan, en je ja geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten. Het leest nooit wat er in een veld voor een wachtwoord, een code of een bankkaart staat.",
+      "my_browser_act": "Drukt op een knop, vult een veld in, kiest in een lijst, scrollt of gaat terug in een pagina van je eigen browser, één ding tegelijk, en leest de pagina na elke handeling. Alleen op de sites waar je het hebt toegestaan, in de Bragnan-extensie. Het vraagt altijd: je ja, in de browser of in Bragnan, geldt voor dat verzoek en die site, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor doet. Wat jij op die site kunt doen, kan het ook: verzenden, kopen of verwijderen. Een kader rond de pagina geeft aan wanneer het werkt, met een knop om het te stoppen. Het vult nooit een wachtwoord, een code of een bankkaart in, en verzendt nooit een formulier dat er een bevat: dat doe jij zelf."
     }
   },
   "notFound": {
@@ -11360,6 +11405,12 @@
         "about": "Een gekoppelde dienst (MCP) kan het resultaat tonen op een eigen pagina onder het antwoord: een kaart, een plan, een bord. Die pagina krijgt alleen dit resultaat, en wat het wil wijzigen vraagt het eerst aan de persoon.",
         "value_on": "Aan: de pagina wordt onder het antwoord getoond",
         "value_off": "Uit: resultaten worden als tekst getoond en eerdere schermen worden verborgen"
+      },
+      "feature_your_browser": {
+        "name": "Handelen in de eigen browsers van mensen",
+        "about": "Met de Bragnan-extensie leest en gebruikt de assistent de sites die elke persoon in hun eigen browser toestaat, waar ze zijn ingelogd. Elke persoon kiest de sites daar, één voor één, en handelen vraagt altijd eerst toestemming. Wat zij op deze sites kunnen doen, kan het ook: schakel dit alleen in voor mensen die je vertrouwt om goed te kiezen.",
+        "value_on": "Aan: elke persoon mag hun browser verbinden",
+        "value_off": "Uit: niemands browser kan worden bereikt"
       }
     },
     "amounts": {
@@ -12190,6 +12241,7 @@
       "memory_ingest": "Een bestand lezen voor het geheugen",
       "memory_install_model": "Het geheugenzoekmodel installeren",
       "memory_sweep": "Het geheugen opruimen",
+      "models_refresh": "Opnieuw lezen welke modellen uw diensten aanbieden",
       "notify_deliver": "Meldingen verzenden",
       "people_birthdays": "Verjaardagen zoeken",
       "robot_step": "Een robot trainen",

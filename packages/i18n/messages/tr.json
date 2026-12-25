@@ -387,6 +387,10 @@
       "test": "Bağlantıyı test et",
       "testOk": "{count, plural, one {# model mevcut} other {# model mevcut}}",
       "default": "Varsayılan",
+      "ending": "{model}, varsayılan model, {date} tarihinde sona eriyor. Bu tarihten önce başka bir model seçin.",
+      "endingTitle": "Bu model yakında sona eriyor",
+      "over": "{model} varsayılan modeli {date} tarihinde sona erdi. Lütfen başka bir tane seçin.",
+      "overTitle": "Bu model sona erdi",
       "makeDefault": "Varsayılan olarak kullan",
       "enabled": "Etkin",
       "sharedBadge": "Paylaşılan",
@@ -1784,7 +1788,10 @@
       "backup_no_room": "Bu yedeği güvenli bir şekilde geri yüklemek için diskte çok az yer kaldı.",
       "private": "Özel bir konuşma paylaşılmaz: hiçbir şeyin kalması amaçlanmamıştır.",
       "no_answer": "Henüz paylaşılacak bir cevap yok.",
-      "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun."
+      "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun.",
+      "feature_off": "Bu özellik burada kapalı. Bir yönetici, Yönetim, Özellikler bölümünden açabilir.",
+      "someone_else": "Bu görev başka birine ait.",
+      "asks_too_much": "Bu hizmet, Bragnan'ın vermediği bir şey istiyor."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -1885,7 +1892,14 @@
         "first_click": "İlk olarak, tıklayın",
         "first_type": "İlk olarak, yazın",
         "first_keys": "İlk olarak, bu tuşlara basın",
-        "first_scroll": "İlk olarak, kaydırın"
+        "first_scroll": "İlk olarak, kaydırın",
+        "browser": "Tarayıcı",
+        "site": "Site",
+        "page_to_open": "Açılacak sayfa",
+        "page_press": "Önce, bas",
+        "page_fill": "Önce, yaz",
+        "page_choose": "Önce, seç",
+        "page_scroll": "Önce, kaydır"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -3145,6 +3159,9 @@
         "assigned": "Size atandı",
         "worked": "Bir görevin sonucu",
         "unfinished": "Tamamlanmamış görev"
+      },
+      "models": {
+        "ending": "Sona erecek bir model"
       },
       "person": {
         "birthday": "Doğum Günü",
@@ -4918,7 +4935,11 @@
       "delete": "Çöp kutusuna atma",
       "run": "Bir program başlat",
       "look": "Ekrana bakın",
-      "act": "Fare ve klavye"
+      "act": "Fare ve klavye",
+      "tabs": "Açık sekmelere bak",
+      "open": "Bir sayfa aç",
+      "page": "Bir sayfayı oku",
+      "use": "Bir sayfada işlem yap"
     },
     "acts": {
       "press": "“{name}” öğesine basma",
@@ -4927,7 +4948,9 @@
       "type": "Bir metin yazma",
       "keys": "{keys} tuşlarına basma",
       "down": "Aşağı kaydırma",
-      "up": "Yukarı kaydırma"
+      "up": "Yukarı kaydırma",
+      "choose": "“{name}” içinde “{choice}” seçeneğini seç",
+      "back": "Önceki sayfaya geri dön"
     },
     "outcomes": {
       "working": "Devam ediyor",
@@ -4960,15 +4983,29 @@
     "way": "Bağlantı şekli",
     "ways": {
       "desktop": "Uygulama ile",
-      "terminal": "Penceresiz"
+      "terminal": "Penceresiz",
+      "browser": "Tarayıcınız"
     },
     "waysHelp": {
       "desktop": "Bilgisayara Bragnan uygulamasını kurun ve Bragnan'ınıza bağlayın. Ardından uygulamada “Bu bilgisayar”ı açın ve asistanınızın orada ne yapabileceğini seçin. Bundan önce hiçbir şeye izin verilmez.",
-      "terminal": "Bir sunucu veya terminalden kullandığınız bir bilgisayar için: “bragnan” programı bunu tek başına yapar. Dosyaları açar ve programları başlatır, ekranı görmez veya fareyi kullanmaz. Bir kod oluşturun, ardından gösterilen komutu çalıştırın."
+      "terminal": "Bir sunucu veya terminalden kullandığınız bir bilgisayar için: “bragnan” programı bunu tek başına yapar. Dosyaları açar ve programları başlatır, ekranı görmez veya fareyi kullanmaz. Bir kod oluşturun, ardından gösterilen komutu çalıştırın.",
+      "browser": "Asistanınız, seçtiğiniz siteleri, oturum açtığınız tarayıcıda okur ve kullanır. Bu tarayıcıya Bragnan uzantısını yükleyin ve Cihazlar bölümünde eşleştirin. Ardından uzantıda “Bu tarayıcıda işlem yap” seçeneğini açın: bundan önce hiçbir şeye izin verilmez."
     },
     "connected": "Bilgisayar bağlandı. Orada neye izin verileceğini seçin.",
     "allowsHands": "Fareyi ve klavyeyi kullanabilir",
-    "hands": "Fare ve klavye"
+    "hands": "Fare ve klavye",
+    "allowsSites": "{count, plural, one {# site} other {# site}}",
+    "siteRead": "Sayfaları oku",
+    "siteWrite": "Sayfaları oku ve işlem yap",
+    "noSiteHelp": "Henüz bir şey yok. Tarayıcınızdaki Bragnan uzantısında, “Bu tarayıcıda işlem yap” altından siteleri seçin.",
+    "chosenInBrowser": "Bu, tarayıcının kendisindeki uzantıda seçilmiştir. Bragnan bunu burada gösterir ve değiştiremez.",
+    "askSite": {
+      "here": "her istek için bir kez tarayıcıda size sorar",
+      "app": "her istek için bir kez Bragnan'da size sorar",
+      "never": "okumak için sormaz; işlem yapmak her zaman sorar"
+    },
+    "browser": "Tarayıcı",
+    "browserOff": "Bir yönetici bunu Yönetim, Özellikler bölümünden açabilir."
   },
   "people": {
     "forMe": "Sizin için davetler",
@@ -9997,7 +10034,9 @@
       }
     },
     "readsPictures": "Resimleri okur.",
-    "textOnly": "Yalnızca metin okur, resimleri okumaz."
+    "textOnly": "Yalnızca metin okur, resimleri okumaz.",
+    "ends": "Hizmeti {date} tarihinde durduruluyor.",
+    "ended": "Hizmeti {date} tarihinde durduruldu."
   },
   "modelTrouble": {
     "title": "Özgün hata",
@@ -10177,7 +10216,9 @@
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
       "app_page_connect": "Bir uygulamayı bir API'ye bağla",
-      "delete_requests": "İstekleri sil"
+      "delete_requests": "İstekleri sil",
+      "my_browser_read": "Tarayıcımda sayfaları oku",
+      "my_browser_act": "Tarayıcımda işlem yap"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -10308,7 +10349,9 @@
       "app_from_answer": "Ayarları veya düğmeleri olan bir yanıtı uygulamanıza dönüştürür.",
       "app_page_apis": "Uygulamalarınızın hangi API'lere ihtiyaç duyduğunu ve hangi bağlantılarınızın uygun olduğunu inceler.",
       "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer.",
-      "delete_requests": "Seçtiğiniz geçmiş istekleri, yanıtlarıyla birlikte siler."
+      "delete_requests": "Seçtiğiniz geçmiş istekleri, yanıtlarıyla birlikte siler.",
+      "my_browser_read": "Kendi tarayıcınızda, izin verdiğiniz sitelerde sayfaları açar ve okur.",
+      "my_browser_act": "Kendi tarayıcınızda, izin verdiğiniz sitelerde sayfalara basar, yazar ve seçim yapar."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -10439,7 +10482,9 @@
       "app_from_answer": "İstediğinizde, konuşmanın önceki bir yanıtını kelimesi kelimesine bir uygulamanın sayfası olarak saklar. Yalnızca sizin görebildiğiniz bir taslaktır: yüklemeden önce sizden izin istenir ve anahtarlarınız asla içinde yer almaz.",
       "app_page_apis": "Yüklü uygulamalarınızın sayfalarının okuduğu veya gönderim yaptığı API'leri, onlardan ne istediklerini ve aynı API'lere olan bağlantılarınızı listeler. Anahtarlarınızı asla görmez ve hiçbir şeyi değiştirmez.",
       "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz.",
-      "delete_requests": "Silmek istediğiniz istekleri siler; örneğin, birkaç kez gönderdiğiniz bir isteğin kopyalarını, her birini yanıtı ve adımlarıyla birlikte. Bu kalıcıdır ve önce listeyi size gösterir. Oluşturdukları dosyalar veya görevler gibi şeyler ve anılarınız kalır. Yanıtlamakta olduğu isteği veya hâlâ çalışmakta olan bir isteği silemez."
+      "delete_requests": "Silmek istediğiniz istekleri siler; örneğin, birkaç kez gönderdiğiniz bir isteğin kopyalarını, her birini yanıtı ve adımlarıyla birlikte. Bu kalıcıdır ve önce listeyi size gösterir. Oluşturdukları dosyalar veya görevler gibi şeyler ve anılarınız kalır. Yanıtlamakta olduğu isteği veya hâlâ çalışmakta olan bir isteği silemez.",
+      "my_browser_read": "İzin verdiğiniz bir siteyi gösteren sekmeleri listeler, böyle bir sitenin sayfasını yeni bir sekmede açar ve metnini okur. Bu sizin kendi tarayıcınızdır: site sizi ziyaret ettiğinizdeki gibi tanır. Yalnızca Bragnan uzantısında seçtiğiniz siteler; diğer sekmelerinizi, geçmişinizi veya çerezlerinizi görmez. Her site için seçtiğiniz şekilde, orada veya Bragnan'da size sorar ve onayınız o istek için geçerlidir, en fazla {$computerLookMinutes} dakika. Parola, kod veya banka kartı alanındaki hiçbir şeyi asla okumaz.",
+      "my_browser_act": "Kendi tarayıcınızda bir sayfada bir düğmeye basar, bir alanı doldurur, bir listeden seçim yapar, kaydırır veya geri gider, her seferinde bir işlem yapar ve her işlemden sonra sayfayı okur. Yalnızca Bragnan uzantısında izin verdiğiniz sitelerde. Her zaman sorar: tarayıcıda veya Bragnan'da verdiğiniz onay, o istek ve o site için geçerlidir, en fazla {$computerLookMinutes} dakika ve bu süre içinde yaptığı her şeyi kapsar. O sitede yapabildiğiniz her şeyi o da yapabilir: gönderme, satın alma veya silme. Sayfanın etrafındaki bir çerçeve, çalıştığında bunu belirtir ve durdurma düğmesi bulunur. Parola, kod veya banka kartı alanını asla doldurmaz ve bunları içeren bir formu asla göndermez: o kısmı siz yaparsınız."
     }
   },
   "notFound": {
@@ -11360,6 +11405,12 @@
         "about": "Bağlı bir hizmet (MCP), sonucunu yanıtın altında kendi sayfasında gösterebilir: bir harita, bir plan, bir pano. Bu sayfa yalnızca bu sonucu alır ve değiştirmek istediği şey için önce kişiye sorar.",
         "value_on": "Açık: sayfa yanıtın altında gösterilir",
         "value_off": "Kapalı: sonuçlar metin olarak gösterilir ve önceki ekranlar gizlenir"
+      },
+      "feature_your_browser": {
+        "name": "Kişilerin kendi tarayıcılarında işlem yapma",
+        "about": "Bragnan uzantısı ile asistan, her kişinin kendi tarayıcısında izin verdiği siteleri okur ve kullanır, bu sitelerde oturum açıktır. Her kişi siteleri tek tek seçer ve işlem yapmak her zaman önce onlara sorar. Bu sitelerde yapabildikleri her şeyi asistan da yapabilir: yalnızca iyi seçim yapacaklarına güvendiğiniz kişiler için bunu açın.",
+        "value_on": "Açık: her kişi tarayıcısını bağlayabilir",
+        "value_off": "Kapalı: hiç kimsenin tarayıcısına erişilemez"
       }
     },
     "amounts": {
@@ -12190,6 +12241,7 @@
       "memory_ingest": "Bellek için bir dosyayı okuma",
       "memory_install_model": "Bellek arama modelini yükleme",
       "memory_sweep": "Belleği düzenleme",
+      "models_refresh": "Hizmetlerinizin hangi modelleri sunduğunu tekrar okuma",
       "notify_deliver": "Bildirim gönderme",
       "people_birthdays": "Doğum günlerini arama",
       "robot_step": "Bir robotu eğitme",

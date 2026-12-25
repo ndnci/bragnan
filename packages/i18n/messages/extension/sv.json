@@ -3,7 +3,8 @@
     "error": "Något gick fel.",
     "role": "Din roll på denna instans tillåter inte detta. Fråga någon som hanterar personer där.",
     "cancel": "Avbryt",
-    "close": "Stäng"
+    "close": "Stäng",
+    "back": "Tillbaka"
   },
   "pair": {
     "title": "Koppla till din Bragnan",
@@ -62,5 +63,66 @@
     "moved": "{host} svarar nu på {url}. Dess nyckel bevisar att det är samma instans. Använd den nya adressen?",
     "useAddress": "Använd den nya adressen",
     "untrusted": "Servern på {host} kan inte bevisa att det är din instans. Inget skickas till den förrän den kan."
+  },
+  "hands": {
+    "title": "Agera i den här webbläsaren",
+    "intro": "Din assistent kan öppna, läsa och använda sidor här, på de webbplatser du väljer, där du är inloggad.",
+    "pointSites": "Inget är tillåtet från början. Du väljer varje webbplats, här och ingen annanstans.",
+    "pointAsks": "För att trycka, skriva eller välja något, frågar den alltid dig först, en gång per förfrågan.",
+    "pointPrivate": "Den läser eller fyller aldrig i lösenord, koder och bankkort, och skickar aldrig ett formulär som innehåller ett sådant.",
+    "pointSeen": "En ram runt sidan visar när den fungerar där, med en knapp för att stoppa den.",
+    "start": "Slå på i den här webbläsaren",
+    "off": "Personen som hanterar din Bragnan har inte slagit på detta.",
+    "other": "Den här webbläsaren fungerar redan med {name}. Koppla bort den där först.",
+    "using": "Bragnan använder den här sidan",
+    "stop": "Stoppa",
+    "ready": "Bragnan kan använda webbplatserna nedan.",
+    "noSite": "Ansluten. Tillåt en första webbplats nedan.",
+    "paused": "Pausad. Bragnan kan inte göra något i den här webbläsaren.",
+    "pause": "Pausa",
+    "resume": "Starta igen",
+    "disconnect": "Koppla bort",
+    "sites": "Tillåtna webbplatser",
+    "add": "Tillåt en webbplats",
+    "addHelp": "Din webbläsare kommer att be dig bekräfta. Endast denna exakta webbplats öppnas: mail.example.com är en annan webbplats än example.com.",
+    "allow": "Tillåt denna webbplats",
+    "notASite": "Skriv adressen till en webbplats, till exempel example.com.",
+    "denied": "Din webbläsare gav inte åtkomst till denna webbplats.",
+    "remove": "Ta bort",
+    "removeSite": "Ta bort {site}",
+    "may": "Din assistent får",
+    "level": {
+      "read": "Läsa sidorna",
+      "use": "Läsa sidorna och agera i dem"
+    },
+    "asks": "Den frågar dig",
+    "ask": {
+      "here": "I den här webbläsaren, för varje förfrågan",
+      "app": "I Bragnan, på din telefon också, för varje förfrågan",
+      "never": "Aldrig för att läsa"
+    },
+    "alwaysAsks": "För att agera på en sida, frågar den dig fortfarande i Bragnan, en gång per förfrågan.",
+    "journal": "Vad som gjordes här",
+    "did": {
+      "tabs": "Titta på de öppna flikarna",
+      "open": "Öppna en sida",
+      "page": "Läsa en sida",
+      "press": "Trycka",
+      "fill": "Skriva i",
+      "choose": "Välj i",
+      "scroll": "Rulla",
+      "back": "Gå tillbaka"
+    },
+    "howDone": "gjort",
+    "howNot": "inte gjort",
+    "question": "Bragnan frågar dig",
+    "wantsRead": "Din assistent vill läsa sidor på denna webbplats.",
+    "wantsUse": "Din assistent vill agera på sidorna på denna webbplats.",
+    "first": "Först:",
+    "holdsRead": "Ditt ja gäller för denna förfrågan och denna webbplats, i högst {minutes} minuter.",
+    "holdsUse": "Ditt ja gäller för allt som det gör på denna webbplats för denna förfrågan, i högst {minutes} minuter. Vad du kan göra där, kan det också göra: skicka, köpa eller ta bort. Du kan när som helst stoppa det.",
+    "yes": "Tillåt",
+    "no": "Vägra",
+    "nothingAsked": "Bragnan frågar inte längre om något. Du kan stänga detta fönster."
   }
 }

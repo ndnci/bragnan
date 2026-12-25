@@ -702,6 +702,12 @@ fn parse_models(kind: ProviderKind, v: &Value) -> Vec<ModelInfo> {
                 context_window: context_window(m),
                 uses,
                 sees: uses::sees_listed(m),
+                ends: uses::ends_listed(m),
+                // Mistral.
+                instead: m
+                    .get("deprecation_replacement_model")
+                    .and_then(Value::as_str)
+                    .map(str::to_string),
             })
         })
         .collect();

@@ -43,6 +43,7 @@
       "create_task": "Create a task",
       "delegate": "Delegate a sub-task",
       "delete_task": "Delete a task",
+      "take_task": "Take a task to do it alone",
       "drive_delete": "Delete from a drive",
       "drive_list": "List a drive",
       "drive_read": "Read a file in a drive",
@@ -75,6 +76,7 @@
       "mail_send": "Send an email",
       "read_file": "Read a file in Files",
       "write_file": "Write a text file in Files",
+      "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
       "remember": "Remember something",
       "run_code": "Run code",
@@ -127,7 +129,9 @@
       "app_from_answer": "Make an app from an answer",
       "app_page_apis": "See the APIs an app needs",
       "app_page_connect": "Connect an app to an API",
-      "delete_requests": "Delete requests"
+      "delete_requests": "Delete requests",
+      "my_browser_read": "Read pages in my browser",
+      "my_browser_act": "Act in my browser"
     },
     "subjects": {
       "memory": "Memory",
@@ -191,7 +195,14 @@
         "first_click": "First, click on",
         "first_type": "First, write",
         "first_keys": "First, press these keys",
-        "first_scroll": "First, scroll"
+        "first_scroll": "First, scroll",
+        "browser": "Browser",
+        "site": "Site",
+        "page_to_open": "Page to open",
+        "page_press": "First, press",
+        "page_fill": "First, write in",
+        "page_choose": "First, choose in",
+        "page_scroll": "First, scroll"
       }
     },
     "question": {
@@ -253,7 +264,12 @@
       "kinds": {
         "task": {
           "reminder": "Reminder",
-          "assigned": "Assigned to you"
+          "assigned": "Assigned to you",
+          "worked": "Result of a task",
+          "unfinished": "Task not finished"
+        },
+        "models": {
+          "ending": "A model that ends"
         },
         "person": {
           "birthday": "Birthday",
@@ -607,7 +623,9 @@
         "label": "Chosen model: {model} ({about}). Change it"
       },
       "readsPictures": "Reads pictures.",
-      "textOnly": "Reads text only, no pictures."
+      "textOnly": "Reads text only, no pictures.",
+      "ends": "Its service stops it on {date}.",
+      "ended": "Its service stopped it on {date}."
     },
     "modelTrouble": {
       "title": "The original error",
@@ -716,6 +734,7 @@
       "nothingAllowed": "Nothing is allowed yet",
       "allows": "{folders, plural, =0 {No folder} one {# folder} other {# folders}}, {programs, plural, =0 {no program} one {# program} other {# programs}}",
       "allowsScreen": "It may see the screen",
+      "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "This is chosen on the computer itself. Bragnan shows it here and cannot change it.",
       "disconnect": "Disconnect",
       "disconnectAsk": "Disconnect {name}? What is going on there stops, and your assistant can no longer reach it. You can connect it again later.",
@@ -1214,6 +1233,7 @@
       "create_task": "Créer une tâche",
       "delegate": "Déléguer une sous-tâche",
       "delete_task": "Supprimer une tâche",
+      "take_task": "Prendre une tâche pour la réaliser seul",
       "drive_delete": "Supprimer d’un stockage en ligne",
       "drive_list": "Lister un stockage en ligne",
       "drive_read": "Lire un fichier d’un stockage en ligne",
@@ -1246,6 +1266,7 @@
       "mail_send": "Envoyer un e-mail",
       "read_file": "Lire un fichier dans Fichiers",
       "write_file": "Écrire un fichier texte dans Fichiers",
+      "write_office_file": "Écrire un fichier Word, Excel ou PowerPoint",
       "recall": "Chercher dans la mémoire",
       "remember": "Retenir quelque chose",
       "run_code": "Exécuter du code",
@@ -1298,7 +1319,9 @@
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
       "app_page_connect": "Connecter une app à une API",
-      "delete_requests": "Supprimer des demandes"
+      "delete_requests": "Supprimer des demandes",
+      "my_browser_read": "Lire des pages dans mon navigateur",
+      "my_browser_act": "Agir dans mon navigateur"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -1362,7 +1385,14 @@
         "first_click": "D’abord, cliquer sur",
         "first_type": "D’abord, écrire",
         "first_keys": "D’abord, appuyer sur ces touches",
-        "first_scroll": "D’abord, faire défiler"
+        "first_scroll": "D’abord, faire défiler",
+        "browser": "Navigateur",
+        "site": "Site",
+        "page_to_open": "Page à ouvrir",
+        "page_press": "D’abord, appuyez sur",
+        "page_fill": "D’abord, écrivez dans",
+        "page_choose": "D’abord, choisissez dans",
+        "page_scroll": "D’abord, faites défiler"
       }
     },
     "question": {
@@ -1424,7 +1454,12 @@
       "kinds": {
         "task": {
           "reminder": "Rappel",
-          "assigned": "Assignée à vous"
+          "assigned": "Assignée à vous",
+          "worked": "Résultat d’une tâche",
+          "unfinished": "Tâche non terminée"
+        },
+        "models": {
+          "ending": "Un modèle qui s’arrête"
         },
         "person": {
           "birthday": "Anniversaire",
@@ -1778,7 +1813,9 @@
         "label": "Modèle choisi : {model} ({about}). Le changer"
       },
       "readsPictures": "Lit les images.",
-      "textOnly": "Lit seulement le texte, pas les images."
+      "textOnly": "Lit seulement le texte, pas les images.",
+      "ends": "Son service l’arrête le {date}.",
+      "ended": "Son service l’a arrêté le {date}."
     },
     "modelTrouble": {
       "title": "L’erreur d’origine",
@@ -1887,6 +1924,7 @@
       "nothingAllowed": "Rien n’est encore autorisé",
       "allows": "{folders, plural, =0 {Aucun dossier} one {# dossier} other {# dossiers}}, {programs, plural, =0 {aucun programme} one {# programme} other {# programmes}}",
       "allowsScreen": "Il peut voir l’écran",
+      "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Ceci est choisi sur l’ordinateur lui-même. Bragnan l’affiche ici et ne peut pas le modifier.",
       "disconnect": "Déconnecter",
       "disconnectAsk": "Déconnecter {name} ? Ce qui s’y passe s’arrête, et votre assistant ne peut plus l’atteindre. Vous pouvez le reconnecter plus tard.",
@@ -2385,6 +2423,7 @@
       "create_task": "Crear una tarea",
       "delegate": "Delegar una subtarea",
       "delete_task": "Eliminar una tarea",
+      "take_task": "Tomar una tarea para hacerla solo",
       "drive_delete": "Eliminar del almacenamiento en línea",
       "drive_list": "Ver el contenido del almacenamiento en línea",
       "drive_read": "Leer un archivo del almacenamiento en línea",
@@ -2417,6 +2456,7 @@
       "mail_send": "Enviar un correo",
       "read_file": "Leer un archivo en Archivos",
       "write_file": "Escribir un archivo de texto en Archivos",
+      "write_office_file": "Escribir un archivo de Word, Excel o PowerPoint",
       "recall": "Buscar en la memoria",
       "remember": "Recordar algo",
       "run_code": "Ejecutar código",
@@ -2469,7 +2509,9 @@
       "app_from_answer": "Crear una app a partir de una respuesta",
       "app_page_apis": "Ver las API que necesita una app",
       "app_page_connect": "Conectar una app a una API",
-      "delete_requests": "Eliminar solicitudes"
+      "delete_requests": "Eliminar solicitudes",
+      "my_browser_read": "Leer páginas en mi navegador",
+      "my_browser_act": "Actuar en mi navegador"
     },
     "subjects": {
       "memory": "Memoria",
@@ -2533,7 +2575,14 @@
         "first_click": "Primero, haz clic en",
         "first_type": "Primero, escribe",
         "first_keys": "Primero, presiona estas teclas",
-        "first_scroll": "Primero, desplázate"
+        "first_scroll": "Primero, desplázate",
+        "browser": "Navegador",
+        "site": "Sitio",
+        "page_to_open": "Página a abrir",
+        "page_press": "Primero, presiona",
+        "page_fill": "Primero, escribe en",
+        "page_choose": "Primero, elige en",
+        "page_scroll": "Primero, desplázate"
       }
     },
     "question": {
@@ -2595,7 +2644,12 @@
       "kinds": {
         "task": {
           "reminder": "Recordatorio",
-          "assigned": "Asignada a ti"
+          "assigned": "Asignada a ti",
+          "worked": "Resultado de una tarea",
+          "unfinished": "Tarea no terminada"
+        },
+        "models": {
+          "ending": "Un modelo que finaliza"
         },
         "person": {
           "birthday": "Cumpleaños",
@@ -2949,7 +3003,9 @@
         "label": "Modelo elegido: {model} ({about}). Cambiarlo"
       },
       "readsPictures": "Lee imágenes.",
-      "textOnly": "Solo lee texto, no imágenes."
+      "textOnly": "Solo lee texto, no imágenes.",
+      "ends": "Su servicio lo detiene el {date}.",
+      "ended": "Su servicio lo detuvo el {date}."
     },
     "modelTrouble": {
       "title": "El error original",
@@ -3058,6 +3114,7 @@
       "nothingAllowed": "Aún no se permite nada",
       "allows": "{folders, plural, =0 {Ninguna carpeta} one {# carpeta} other {# carpetas}}, {programs, plural, =0 {ningún programa} one {# programa} other {# programas}}",
       "allowsScreen": "Puede ver la pantalla",
+      "allowsSites": "{count, plural, one {# sitio} other {# sitios}}",
       "chosenThere": "Esto se elige en el ordenador mismo. Bragnan lo muestra aquí y no puede cambiarlo.",
       "disconnect": "Desconectar",
       "disconnectAsk": "¿Desconectar {name}? Lo que esté ocurriendo allí se detiene, y tu asistente ya no podrá alcanzarla. Puedes conectarla de nuevo más tarde.",
@@ -3556,6 +3613,7 @@
       "create_task": "Creare un’attività",
       "delegate": "Delegare una sottoattività",
       "delete_task": "Eliminare un’attività",
+      "take_task": "Prendi un'attività per farla da solo",
       "drive_delete": "Eliminare da un archivio cloud",
       "drive_list": "Elencare un archivio cloud",
       "drive_read": "Leggere un file in un archivio cloud",
@@ -3588,6 +3646,7 @@
       "mail_send": "Inviare un’email",
       "read_file": "Leggere un file in File",
       "write_file": "Scrivi un file di testo in Files",
+      "write_office_file": "Scrivi un file Word, Excel o PowerPoint",
       "recall": "Cercare nella memoria",
       "remember": "Ricordare qualcosa",
       "run_code": "Eseguire codice",
@@ -3640,7 +3699,9 @@
       "app_from_answer": "Creare un'app da una risposta",
       "app_page_apis": "Vedere le API di cui un'app ha bisogno",
       "app_page_connect": "Collegare un'app a un'API",
-      "delete_requests": "Elimina richieste"
+      "delete_requests": "Elimina richieste",
+      "my_browser_read": "Leggi pagine nel mio browser",
+      "my_browser_act": "Agisci nel mio browser"
     },
     "subjects": {
       "memory": "Memoria",
@@ -3704,7 +3765,14 @@
         "first_click": "Prima, clicca su",
         "first_type": "Prima, scrivi",
         "first_keys": "Prima, premi questi tasti",
-        "first_scroll": "Prima, scorri"
+        "first_scroll": "Prima, scorri",
+        "browser": "Browser",
+        "site": "Sito",
+        "page_to_open": "Pagina da aprire",
+        "page_press": "Prima, premi",
+        "page_fill": "Prima, scrivi in",
+        "page_choose": "Prima, scegli in",
+        "page_scroll": "Prima, scorri"
       }
     },
     "question": {
@@ -3766,7 +3834,12 @@
       "kinds": {
         "task": {
           "reminder": "Promemoria",
-          "assigned": "Assegnata a te"
+          "assigned": "Assegnata a te",
+          "worked": "Risultato di un'attività",
+          "unfinished": "Attività non completata"
+        },
+        "models": {
+          "ending": "Un modello che termina"
         },
         "person": {
           "birthday": "Compleanno",
@@ -4120,7 +4193,9 @@
         "label": "Modello scelto: {model} ({about}). Cambialo"
       },
       "readsPictures": "Legge le immagini.",
-      "textOnly": "Legge solo il testo, non le immagini."
+      "textOnly": "Legge solo il testo, non le immagini.",
+      "ends": "Il suo servizio termina il {date}.",
+      "ended": "Il suo servizio è terminato il {date}."
     },
     "modelTrouble": {
       "title": "L’errore originale",
@@ -4229,6 +4304,7 @@
       "nothingAllowed": "Niente è ancora consentito",
       "allows": "{folders, plural, =0 {Nessuna cartella} one {# cartella} other {# cartelle}}, {programs, plural, =0 {nessun programma} one {# programma} other {# programmi}}",
       "allowsScreen": "Può vedere lo schermo",
+      "allowsSites": "{count, plural, one {# sito} other {# siti}}",
       "chosenThere": "Questo è scelto sul computer stesso. Bragnan lo mostra qui e non può cambiarlo.",
       "disconnect": "Disconnetti",
       "disconnectAsk": "Disconnettere {name}? Quello che sta succedendo lì si ferma e il tuo assistente non può più raggiungerlo. Puoi ricollegarlo più tardi.",
@@ -4727,6 +4803,7 @@
       "create_task": "Eine Aufgabe anlegen",
       "delegate": "Eine Teilaufgabe delegieren",
       "delete_task": "Eine Aufgabe löschen",
+      "take_task": "Eine Aufgabe übernehmen, um sie allein zu erledigen",
       "drive_delete": "Aus einem Cloud-Speicher löschen",
       "drive_list": "Einen Cloud-Speicher auflisten",
       "drive_read": "Eine Datei in einem Cloud-Speicher lesen",
@@ -4759,6 +4836,7 @@
       "mail_send": "Eine E-Mail senden",
       "read_file": "Eine Datei in „Dateien“ lesen",
       "write_file": "Eine Textdatei in Dateien schreiben",
+      "write_office_file": "Word-, Excel- oder PowerPoint-Datei schreiben",
       "recall": "Das Gedächtnis durchsuchen",
       "remember": "Sich etwas merken",
       "run_code": "Code ausführen",
@@ -4811,7 +4889,9 @@
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
       "app_page_connect": "App mit einer API verbinden",
-      "delete_requests": "Anfragen löschen"
+      "delete_requests": "Anfragen löschen",
+      "my_browser_read": "Seiten in meinem Browser lesen",
+      "my_browser_act": "In meinem Browser handeln"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -4875,7 +4955,14 @@
         "first_click": "Zuerst klicken",
         "first_type": "Zuerst schreiben",
         "first_keys": "Zuerst diese Tasten drücken",
-        "first_scroll": "Zuerst scrollen"
+        "first_scroll": "Zuerst scrollen",
+        "browser": "Browser",
+        "site": "Seite",
+        "page_to_open": "Zu öffnende Seite",
+        "page_press": "Drücke zuerst",
+        "page_fill": "Schreibe zuerst",
+        "page_choose": "Wähle zuerst",
+        "page_scroll": "Scrolle zuerst"
       }
     },
     "question": {
@@ -4937,7 +5024,12 @@
       "kinds": {
         "task": {
           "reminder": "Erinnerung",
-          "assigned": "Dir zugewiesen"
+          "assigned": "Dir zugewiesen",
+          "worked": "Ergebnis einer Aufgabe",
+          "unfinished": "Aufgabe nicht abgeschlossen"
+        },
+        "models": {
+          "ending": "Ein Modell, das endet"
         },
         "person": {
           "birthday": "Geburtstag",
@@ -5291,7 +5383,9 @@
         "label": "Gewähltes Modell: {model} ({about}). Ändern"
       },
       "readsPictures": "Liest Bilder.",
-      "textOnly": "Liest nur Text, keine Bilder."
+      "textOnly": "Liest nur Text, keine Bilder.",
+      "ends": "Sein Dienst stellt es am {date} ein.",
+      "ended": "Sein Dienst hat es am {date} eingestellt."
     },
     "modelTrouble": {
       "title": "Der ursprüngliche Fehler",
@@ -5400,6 +5494,7 @@
       "nothingAllowed": "Noch nichts erlaubt",
       "allows": "{folders, plural, =0 {Kein Ordner} one {# Ordner} other {# Ordner}}, {programs, plural, =0 {kein Programm} one {# Programm} other {# Programme}}",
       "allowsScreen": "Es darf den Bildschirm sehen",
+      "allowsSites": "{count, plural, one {# Seite} other {# Seiten}}",
       "chosenThere": "Dies wird auf dem Computer selbst ausgewählt. Bragnan zeigt es hier an und kann es nicht ändern.",
       "disconnect": "Trennen",
       "disconnectAsk": "{name} trennen? Was dort läuft, wird gestoppt, und dein Assistent kann nicht mehr darauf zugreifen. Du kannst es später wieder verbinden.",
@@ -5898,6 +5993,7 @@
       "create_task": "Maak een taak",
       "delegate": "Delegeer een subtaak",
       "delete_task": "Verwijder een taak",
+      "take_task": "Een taak overnemen om deze alleen uit te voeren",
       "drive_delete": "Verwijder van een schijf",
       "drive_list": "Lijst een schijf",
       "drive_read": "Lees een bestand op een schijf",
@@ -5930,6 +6026,7 @@
       "mail_send": "Verstuur een e-mail",
       "read_file": "Lees een bestand in Bestanden",
       "write_file": "Een tekstbestand schrijven in Bestanden",
+      "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
       "remember": "Iets onthouden",
       "run_code": "Code uitvoeren",
@@ -5982,7 +6079,9 @@
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
       "app_page_connect": "Een app met een API verbinden",
-      "delete_requests": "Verwijder verzoeken"
+      "delete_requests": "Verwijder verzoeken",
+      "my_browser_read": "Lees pagina's in mijn browser",
+      "my_browser_act": "Handel in mijn browser"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -6046,7 +6145,14 @@
         "first_click": "Klik eerst op",
         "first_type": "Typ eerst",
         "first_keys": "Druk eerst op deze toetsen",
-        "first_scroll": "Scroll eerst"
+        "first_scroll": "Scroll eerst",
+        "browser": "Browser",
+        "site": "Site",
+        "page_to_open": "Te openen pagina",
+        "page_press": "Druk eerst op",
+        "page_fill": "Vul eerst in",
+        "page_choose": "Kies eerst in",
+        "page_scroll": "Scroll eerst"
       }
     },
     "question": {
@@ -6108,7 +6214,12 @@
       "kinds": {
         "task": {
           "reminder": "Herinnering",
-          "assigned": "Aan jou toegewezen"
+          "assigned": "Aan jou toegewezen",
+          "worked": "Resultaat van een taak",
+          "unfinished": "Taak niet voltooid"
+        },
+        "models": {
+          "ending": "Een model dat eindigt"
         },
         "person": {
           "birthday": "Verjaardag",
@@ -6462,7 +6573,9 @@
         "label": "Gekozen model: {model} ({about}). Wijzig het"
       },
       "readsPictures": "Leest afbeeldingen.",
-      "textOnly": "Leest alleen tekst, geen afbeeldingen."
+      "textOnly": "Leest alleen tekst, geen afbeeldingen.",
+      "ends": "Zijn service stopt het op {date}.",
+      "ended": "Zijn service stopte het op {date}."
     },
     "modelTrouble": {
       "title": "De oorspronkelijke fout",
@@ -6571,6 +6684,7 @@
       "nothingAllowed": "Er is nog niets toegestaan",
       "allows": "{folders, plural, =0 {Geen map} one {# map} other {# mappen}}, {programs, plural, =0 {geen programma} one {# programma} other {# programma's}}",
       "allowsScreen": "Het mag het scherm zien",
+      "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Dit is gekozen op de computer zelf. Bragnan toont het hier en kan het niet wijzigen.",
       "disconnect": "Verbinding verbreken",
       "disconnectAsk": "{name} verbreken? Wat daar gebeurt stopt en je assistent kan er niet meer bij. Je kunt later opnieuw verbinding maken.",
@@ -7069,6 +7183,7 @@
       "create_task": "Criar uma tarefa",
       "delegate": "Delegar uma subtarefa",
       "delete_task": "Eliminar uma tarefa",
+      "take_task": "Assumir uma tarefa para a fazer sozinho",
       "drive_delete": "Eliminar de um armazenamento online",
       "drive_list": "Listar um armazenamento online",
       "drive_read": "Ler um ficheiro num armazenamento online",
@@ -7101,6 +7216,7 @@
       "mail_send": "Enviar um e-mail",
       "read_file": "Ler um ficheiro em Ficheiros",
       "write_file": "Escrever um ficheiro de texto em Ficheiros",
+      "write_office_file": "Escrever um ficheiro Word, Excel ou PowerPoint",
       "recall": "Pesquisar memória",
       "remember": "Lembrar algo",
       "run_code": "Executar código",
@@ -7153,7 +7269,9 @@
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API",
-      "delete_requests": "Eliminar pedidos"
+      "delete_requests": "Eliminar pedidos",
+      "my_browser_read": "Ler páginas no meu navegador",
+      "my_browser_act": "Agir no meu navegador"
     },
     "subjects": {
       "memory": "Memória",
@@ -7217,7 +7335,14 @@
         "first_click": "Primeiro, clique em",
         "first_type": "Primeiro, escreva",
         "first_keys": "Primeiro, prima estas teclas",
-        "first_scroll": "Primeiro, desloque"
+        "first_scroll": "Primeiro, desloque",
+        "browser": "Navegador",
+        "site": "Site",
+        "page_to_open": "Página a abrir",
+        "page_press": "Primeiro, pressione",
+        "page_fill": "Primeiro, escreva em",
+        "page_choose": "Primeiro, escolha em",
+        "page_scroll": "Primeiro, role"
       }
     },
     "question": {
@@ -7279,7 +7404,12 @@
       "kinds": {
         "task": {
           "reminder": "Lembrete",
-          "assigned": "Atribuída a si"
+          "assigned": "Atribuída a si",
+          "worked": "Resultado de uma tarefa",
+          "unfinished": "Tarefa não concluída"
+        },
+        "models": {
+          "ending": "Um modelo que termina"
         },
         "person": {
           "birthday": "Aniversário",
@@ -7633,7 +7763,9 @@
         "label": "Modelo escolhido: {model} ({about}). Alterar"
       },
       "readsPictures": "Lê imagens.",
-      "textOnly": "Lê apenas texto, não imagens."
+      "textOnly": "Lê apenas texto, não imagens.",
+      "ends": "O serviço dele interrompe-o em {date}.",
+      "ended": "O serviço dele interrompeu-o em {date}."
     },
     "modelTrouble": {
       "title": "O erro original",
@@ -7742,6 +7874,7 @@
       "nothingAllowed": "Nada é permitido ainda",
       "allows": "{folders, plural, =0 {Nenhuma pasta} one {# pasta} other {# pastas}}, {programs, plural, =0 {nenhum programa} one {# programa} other {# programas}}",
       "allowsScreen": "Ele pode ver o ecrã",
+      "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Isto é escolhido no próprio computador. O Bragnan mostra aqui e não pode alterar.",
       "disconnect": "Desligar do Bragnan",
       "disconnectAsk": "Desligar {name} do Bragnan? O que lá está a acontecer para, e o seu assistente deixa de o poder alcançar. Pode voltar a ligá-lo mais tarde.",
@@ -8240,6 +8373,7 @@
       "create_task": "Skapa en uppgift",
       "delegate": "Delegera en deluppgift",
       "delete_task": "Ta bort en uppgift",
+      "take_task": "Ta en uppgift för att göra den själv",
       "drive_delete": "Ta bort från onlinelagring",
       "drive_list": "Lista onlinelagring",
       "drive_read": "Läs en fil i onlinelagring",
@@ -8272,6 +8406,7 @@
       "mail_send": "Skicka ett e-postmeddelande",
       "read_file": "Läs en fil i Filer",
       "write_file": "Skriv en textfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Sök i minnet",
       "remember": "Kom ihåg något",
       "run_code": "Kör kod",
@@ -8324,7 +8459,9 @@
       "app_from_answer": "Skapa en app från ett svar",
       "app_page_apis": "Se API:erna som en app behöver",
       "app_page_connect": "Anslut en app till ett API",
-      "delete_requests": "Radera förfrågningar"
+      "delete_requests": "Radera förfrågningar",
+      "my_browser_read": "Läs sidor i min webbläsare",
+      "my_browser_act": "Agera i min webbläsare"
     },
     "subjects": {
       "memory": "Minne",
@@ -8388,7 +8525,14 @@
         "first_click": "Klicka först på",
         "first_type": "Skriv först",
         "first_keys": "Tryck först på dessa tangenter",
-        "first_scroll": "Scrolla först"
+        "first_scroll": "Scrolla först",
+        "browser": "Webbläsare",
+        "site": "Webbplats",
+        "page_to_open": "Sida att öppna",
+        "page_press": "Tryck först på",
+        "page_fill": "Skriv först i",
+        "page_choose": "Välj först i",
+        "page_scroll": "Scrolla först"
       }
     },
     "question": {
@@ -8450,7 +8594,12 @@
       "kinds": {
         "task": {
           "reminder": "Påminnelse",
-          "assigned": "Tilldelad dig"
+          "assigned": "Tilldelad dig",
+          "worked": "Resultat av en uppgift",
+          "unfinished": "Uppgift inte klar"
+        },
+        "models": {
+          "ending": "En modell som upphör"
         },
         "person": {
           "birthday": "Födelsedag",
@@ -8804,7 +8953,9 @@
         "label": "Vald modell: {model} ({about}). Ändra"
       },
       "readsPictures": "Läser bilder.",
-      "textOnly": "Läser bara text, inte bilder."
+      "textOnly": "Läser bara text, inte bilder.",
+      "ends": "Dess tjänst stoppar den {date}.",
+      "ended": "Dess tjänst stoppade den {date}."
     },
     "modelTrouble": {
       "title": "Det ursprungliga felet",
@@ -8913,6 +9064,7 @@
       "nothingAllowed": "Inget är tillåtet än",
       "allows": "{folders, plural, =0 {Ingen mapp} one {# mapp} other {# mappar}}, {programs, plural, =0 {inget program} one {# program} other {# program}}",
       "allowsScreen": "Den får se skärmen",
+      "allowsSites": "{count, plural, one {# webbplats} other {# webbplatser}}",
       "chosenThere": "Detta är valt på själva datorn. Bragnan visar det här och kan inte ändra det.",
       "disconnect": "Koppla från",
       "disconnectAsk": "Koppla från {name}? Det som pågår där stoppas, och din assistent kan inte längre nå den. Du kan ansluta den igen senare.",
@@ -9411,6 +9563,7 @@
       "create_task": "Opret en opgave",
       "delegate": "Deleger en delopgave",
       "delete_task": "Slet en opgave",
+      "take_task": "Tag en opgave for at udføre den alene",
       "drive_delete": "Slet fra et drev",
       "drive_list": "Vis indholdet af et drev",
       "drive_read": "Læs en fil på et drev",
@@ -9443,6 +9596,7 @@
       "mail_send": "Send en e-mail",
       "read_file": "Læs en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søg i hukommelsen",
       "remember": "Husk noget",
       "run_code": "Kør kode",
@@ -9495,7 +9649,9 @@
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
       "app_page_connect": "Forbind en app til et API",
-      "delete_requests": "Slet anmodninger"
+      "delete_requests": "Slet anmodninger",
+      "my_browser_read": "Læs sider i min browser",
+      "my_browser_act": "Udfør handling i min browser"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -9559,7 +9715,14 @@
         "first_click": "Klik først på",
         "first_type": "Skriv først",
         "first_keys": "Tryk først på disse taster",
-        "first_scroll": "Rul først"
+        "first_scroll": "Rul først",
+        "browser": "Browser",
+        "site": "Websted",
+        "page_to_open": "Side, der skal åbnes",
+        "page_press": "Tryk først på",
+        "page_fill": "Skriv først i",
+        "page_choose": "Vælg først i",
+        "page_scroll": "Rul først"
       }
     },
     "question": {
@@ -9621,7 +9784,12 @@
       "kinds": {
         "task": {
           "reminder": "Påmindelse",
-          "assigned": "Tildelt til dig"
+          "assigned": "Tildelt til dig",
+          "worked": "Resultat af en opgave",
+          "unfinished": "Opgave ikke færdig"
+        },
+        "models": {
+          "ending": "En model, der slutter"
         },
         "person": {
           "birthday": "Fødselsdag",
@@ -9975,7 +10143,9 @@
         "label": "Valgt model: {model} ({about}). Skift den"
       },
       "readsPictures": "Læser billeder.",
-      "textOnly": "Læser kun tekst, ikke billeder."
+      "textOnly": "Læser kun tekst, ikke billeder.",
+      "ends": "Dens service stopper den {date}.",
+      "ended": "Dens service stoppede den {date}."
     },
     "modelTrouble": {
       "title": "Den oprindelige fejl",
@@ -10084,6 +10254,7 @@
       "nothingAllowed": "Intet er tilladt endnu",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
       "allowsScreen": "Den må se skærmen",
+      "allowsSites": "{count, plural, one {# websted} other {# websteder}}",
       "chosenThere": "Dette er valgt på selve computeren. Bragnan viser det her og kan ikke ændre det.",
       "disconnect": "Afbryd",
       "disconnectAsk": "Afbryd {name}? Det, der foregår der, stopper, og din assistent kan ikke længere nå den. Du kan tilslutte den igen senere.",
@@ -10582,6 +10753,7 @@
       "create_task": "Opprett en oppgave",
       "delegate": "Deleger en deloppgave",
       "delete_task": "Slett en oppgave",
+      "take_task": "Ta en oppgave for å gjøre den alene",
       "drive_delete": "Slett fra lagring på nett",
       "drive_list": "List opp lagring på nett",
       "drive_read": "Les en fil i lagring på nett",
@@ -10614,6 +10786,7 @@
       "mail_send": "Send en e-post",
       "read_file": "Les en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
       "remember": "Huske noe",
       "run_code": "Kjøre kode",
@@ -10666,7 +10839,9 @@
       "app_from_answer": "Lag en app fra et svar",
       "app_page_apis": "Se API-ene en app trenger",
       "app_page_connect": "Koble en app til en API",
-      "delete_requests": "Slett forespørsler"
+      "delete_requests": "Slett forespørsler",
+      "my_browser_read": "Les sider i nettleseren min",
+      "my_browser_act": "Handle i nettleseren min"
     },
     "subjects": {
       "memory": "Minne",
@@ -10730,7 +10905,14 @@
         "first_click": "Først, klikk på",
         "first_type": "Først, skriv",
         "first_keys": "Først, trykk disse tastene",
-        "first_scroll": "Først, rull"
+        "first_scroll": "Først, rull",
+        "browser": "Nettleser",
+        "site": "Nettsted",
+        "page_to_open": "Side som skal åpnes",
+        "page_press": "Trykk først på",
+        "page_fill": "Skriv først i",
+        "page_choose": "Velg først i",
+        "page_scroll": "Rull først"
       }
     },
     "question": {
@@ -10792,7 +10974,12 @@
       "kinds": {
         "task": {
           "reminder": "Påminnelse",
-          "assigned": "Tildelt deg"
+          "assigned": "Tildelt deg",
+          "worked": "Resultat av en oppgave",
+          "unfinished": "Oppgave ikke fullført"
+        },
+        "models": {
+          "ending": "En modell som avsluttes"
         },
         "person": {
           "birthday": "Bursdag",
@@ -11146,7 +11333,9 @@
         "label": "Valgt modell: {model} ({about}). Endre den"
       },
       "readsPictures": "Leser bilder.",
-      "textOnly": "Leser bare tekst, ikke bilder."
+      "textOnly": "Leser bare tekst, ikke bilder.",
+      "ends": "Tjenesten stopper den {date}.",
+      "ended": "Tjenesten stoppet den {date}."
     },
     "modelTrouble": {
       "title": "Den opprinnelige feilen",
@@ -11255,6 +11444,7 @@
       "nothingAllowed": "Ingenting er tillatt ennå",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
       "allowsScreen": "Den kan se skjermen",
+      "allowsSites": "{count, plural, one {# nettsted} other {# nettsteder}}",
       "chosenThere": "Dette er valgt på selve datamaskinen. Bragnan viser det her og kan ikke endre det.",
       "disconnect": "Koble fra",
       "disconnectAsk": "Koble fra {name}? Det som foregår der stopper, og assistenten din kan ikke lenger nå den. Du kan koble den til igjen senere.",
@@ -11753,6 +11943,7 @@
       "create_task": "Luo tehtävä",
       "delegate": "Delegoi alitehtävä",
       "delete_task": "Poista tehtävä",
+      "take_task": "Ota tehtävä tehtäväksi yksin",
       "drive_delete": "Poista pilvitallennustilasta",
       "drive_list": "Listaa pilvitallennustila",
       "drive_read": "Lue tiedosto pilvitallennustilasta",
@@ -11785,6 +11976,7 @@
       "mail_send": "Lähetä sähköposti",
       "read_file": "Lue tiedosto Tiedostot-sovelluksesta",
       "write_file": "Kirjoita tekstitiedosto Tiedostoihin",
+      "write_office_file": "Kirjoita Word-, Excel- tai PowerPoint-tiedosto",
       "recall": "Hae muistista",
       "remember": "Muista jotain",
       "run_code": "Suorita koodi",
@@ -11837,7 +12029,9 @@
       "app_from_answer": "Tee sovellus vastauksesta",
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
       "app_page_connect": "Yhdistä sovellus API:iin",
-      "delete_requests": "Poista pyynnöt"
+      "delete_requests": "Poista pyynnöt",
+      "my_browser_read": "Lue sivuja omassa selaimessani",
+      "my_browser_act": "Toimi omassa selaimessani"
     },
     "subjects": {
       "memory": "Muisti",
@@ -11901,7 +12095,14 @@
         "first_click": "Klikkaa ensin",
         "first_type": "Kirjoita ensin",
         "first_keys": "Paina ensin näitä näppäimiä",
-        "first_scroll": "Vieritä ensin"
+        "first_scroll": "Vieritä ensin",
+        "browser": "Selain",
+        "site": "Sivusto",
+        "page_to_open": "Avattava sivu",
+        "page_press": "Paina ensin",
+        "page_fill": "Kirjoita ensin",
+        "page_choose": "Valitse ensin",
+        "page_scroll": "Vieritä ensin"
       }
     },
     "question": {
@@ -11963,7 +12164,12 @@
       "kinds": {
         "task": {
           "reminder": "Muistutus",
-          "assigned": "Sinulle määritetty"
+          "assigned": "Sinulle määritetty",
+          "worked": "Tehtävän tulos",
+          "unfinished": "Tehtävä ei valmis"
+        },
+        "models": {
+          "ending": "Malli, joka päättyy"
         },
         "person": {
           "birthday": "Syntymäpäivä",
@@ -12317,7 +12523,9 @@
         "label": "Valittu malli: {model} ({about}). Vaihda"
       },
       "readsPictures": "Lukee kuvia.",
-      "textOnly": "Lukee vain tekstiä, ei kuvia."
+      "textOnly": "Lukee vain tekstiä, ei kuvia.",
+      "ends": "Sen palvelu lopettaa sen {date}.",
+      "ended": "Sen palvelu lopetti sen {date}."
     },
     "modelTrouble": {
       "title": "Alkuperäinen virhe",
@@ -12426,6 +12634,7 @@
       "nothingAllowed": "Mitään ei ole vielä sallittu",
       "allows": "{folders, plural, =0 {Ei kansiota} one {# kansio} other {# kansiota}}, {programs, plural, =0 {ei ohjelmaa} one {# ohjelma} other {# ohjelmaa}}",
       "allowsScreen": "Se saa nähdä ruudun",
+      "allowsSites": "{count, plural, one {# sivusto} other {# sivustoa}}",
       "chosenThere": "Tämä on valittu tietokoneella itsellään. Bragnan näyttää sen täällä eikä voi muuttaa sitä.",
       "disconnect": "Katkaise yhteys",
       "disconnectAsk": "Katkaistaanko yhteys {name}? Siellä käynnissä oleva toiminta pysähtyy, eikä avustajasi voi enää tavoittaa sitä. Voit yhdistää sen uudelleen myöhemmin.",
@@ -12924,6 +13133,7 @@
       "create_task": "创建任务",
       "delegate": "委派子任务",
       "delete_task": "删除任务",
+      "take_task": "独自领取任务",
       "drive_delete": "从云端删除",
       "drive_list": "列出云端内容",
       "drive_read": "读取云端文件",
@@ -12956,6 +13166,7 @@
       "mail_send": "发送邮件",
       "read_file": "在文件应用中读取文件",
       "write_file": "在文件中写入文本文件",
+      "write_office_file": "编写 Word、Excel 或 PowerPoint 文件",
       "recall": "搜索记忆",
       "remember": "记住某事",
       "run_code": "运行代码",
@@ -13008,7 +13219,9 @@
       "app_from_answer": "从回答创建应用",
       "app_page_apis": "查看应用所需的API",
       "app_page_connect": "将应用连接到API",
-      "delete_requests": "删除请求"
+      "delete_requests": "删除请求",
+      "my_browser_read": "在我的浏览器中阅读页面",
+      "my_browser_act": "在我的浏览器中操作"
     },
     "subjects": {
       "memory": "记忆",
@@ -13072,7 +13285,14 @@
         "first_click": "首先，点击",
         "first_type": "首先，输入",
         "first_keys": "首先，按下这些键",
-        "first_scroll": "首先，滚动"
+        "first_scroll": "首先，滚动",
+        "browser": "浏览器",
+        "site": "站点",
+        "page_to_open": "要打开的页面",
+        "page_press": "首先，按下",
+        "page_fill": "首先，填写",
+        "page_choose": "首先，选择",
+        "page_scroll": "首先，滚动"
       }
     },
     "question": {
@@ -13134,7 +13354,12 @@
       "kinds": {
         "task": {
           "reminder": "提醒",
-          "assigned": "已分配给您"
+          "assigned": "已分配给您",
+          "worked": "任务结果",
+          "unfinished": "未完成的任务"
+        },
+        "models": {
+          "ending": "一个即将结束的模型"
         },
         "person": {
           "birthday": "生日",
@@ -13488,7 +13713,9 @@
         "label": "已选模型：{model}（{about}）。更改"
       },
       "readsPictures": "能读取图片。",
-      "textOnly": "仅读取文本，不读取图片。"
+      "textOnly": "仅读取文本，不读取图片。",
+      "ends": "其服务将于 {date} 停止该模型。",
+      "ended": "其服务已于 {date} 停止该模型。"
     },
     "modelTrouble": {
       "title": "原始错误",
@@ -13597,6 +13824,7 @@
       "nothingAllowed": "尚未允许任何操作",
       "allows": "{folders, plural, =0 {无文件夹} one {# 个文件夹} other {# 个文件夹}}, {programs, plural, =0 {无程序} one {# 个程序} other {# 个程序}}",
       "allowsScreen": "它可以查看屏幕",
+      "allowsSites": "{count, plural, one {# 个站点} other {# 个站点}}",
       "chosenThere": "这是在电脑本身上选择的。Bragnan 在此显示，且无法更改。",
       "disconnect": "断开连接",
       "disconnectAsk": "断开 {name} 的连接？正在进行的操作将停止，您的助手将无法再访问它。您可以稍后重新连接。",
@@ -14095,6 +14323,7 @@
       "create_task": "タスクを作成する",
       "delegate": "サブタスクを委任する",
       "delete_task": "タスクを削除する",
+      "take_task": "タスクを単独で実行する",
       "drive_delete": "オンラインストレージから削除する",
       "drive_list": "オンラインストレージを一覧表示する",
       "drive_read": "オンラインストレージ内のファイルを読む",
@@ -14127,6 +14356,7 @@
       "mail_send": "メールを送信する",
       "read_file": "ファイルアプリでファイルを読む",
       "write_file": "ファイルにテキストファイルを書き込む",
+      "write_office_file": "Word、Excel、PowerPointファイルを作成",
       "recall": "記憶を検索する",
       "remember": "何かを記憶する",
       "run_code": "コードを実行する",
@@ -14179,7 +14409,9 @@
       "app_from_answer": "回答からアプリを作成",
       "app_page_apis": "アプリが必要とするAPIを確認",
       "app_page_connect": "アプリをAPIに接続",
-      "delete_requests": "リクエスト削除"
+      "delete_requests": "リクエスト削除",
+      "my_browser_read": "自分のブラウザでページを読む",
+      "my_browser_act": "自分のブラウザで操作する"
     },
     "subjects": {
       "memory": "記憶",
@@ -14243,7 +14475,14 @@
         "first_click": "最初にクリックするもの",
         "first_type": "最初に入力する文字",
         "first_keys": "最初に押すキー",
-        "first_scroll": "最初のスクロール"
+        "first_scroll": "最初のスクロール",
+        "browser": "ブラウザ",
+        "site": "サイト",
+        "page_to_open": "開くページ",
+        "page_press": "最初に押す",
+        "page_fill": "最初に記入する",
+        "page_choose": "最初に選択する",
+        "page_scroll": "最初にスクロールする"
       }
     },
     "question": {
@@ -14305,7 +14544,12 @@
       "kinds": {
         "task": {
           "reminder": "リマインダー",
-          "assigned": "あなたに割り当て"
+          "assigned": "あなたに割り当て",
+          "worked": "タスクの結果",
+          "unfinished": "未完了のタスク"
+        },
+        "models": {
+          "ending": "終了するモデル"
         },
         "person": {
           "birthday": "誕生日",
@@ -14659,7 +14903,9 @@
         "label": "選択中のモデル: {model} ({about})。変更する"
       },
       "readsPictures": "画像を読み取れます。",
-      "textOnly": "テキストのみ対応。画像は読み取れません。"
+      "textOnly": "テキストのみ対応。画像は読み取れません。",
+      "ends": "そのサービスは{date}にモデルを停止します。",
+      "ended": "そのサービスは{date}にモデルを停止しました。"
     },
     "modelTrouble": {
       "title": "元のエラー",
@@ -14768,6 +15014,7 @@
       "nothingAllowed": "まだ何も許可されていません",
       "allows": "{folders, plural, =0 {フォルダなし} one {#フォルダ} other {#フォルダ}}, {programs, plural, =0 {プログラムなし} one {#プログラム} other {#プログラム}}",
       "allowsScreen": "画面を見ることができます",
+      "allowsSites": "{count, plural, one {# サイト} other {# サイト}}",
       "chosenThere": "これはコンピュータ自体で選択されます。Bragnanはここに表示しますが、変更することはできません。",
       "disconnect": "切断",
       "disconnectAsk": "{name}を切断しますか？そこで行われている処理は停止し、アシスタントはそのコンピュータにアクセスできなくなります。後で再接続できます。",
@@ -15266,6 +15513,7 @@
       "create_task": "작업 만들기",
       "delegate": "하위 작업 위임",
       "delete_task": "작업 삭제",
+      "take_task": "작업을 혼자 수행하기 위해 가져오기",
       "drive_delete": "온라인 저장소에서 삭제",
       "drive_list": "온라인 저장소 목록",
       "drive_read": "온라인 저장소 파일 읽기",
@@ -15298,6 +15546,7 @@
       "mail_send": "이메일 보내기",
       "read_file": "파일에서 파일 읽기",
       "write_file": "파일에 텍스트 파일 쓰기",
+      "write_office_file": "Word, Excel 또는 PowerPoint 파일 쓰기",
       "recall": "메모리 검색",
       "remember": "무언가 메모리하기",
       "run_code": "코드 실행",
@@ -15350,7 +15599,9 @@
       "app_from_answer": "답변에서 앱 만들기",
       "app_page_apis": "앱에 필요한 API 보기",
       "app_page_connect": "앱을 API에 연결",
-      "delete_requests": "요청 삭제"
+      "delete_requests": "요청 삭제",
+      "my_browser_read": "내 브라우저에서 페이지 읽기",
+      "my_browser_act": "내 브라우저에서 작업"
     },
     "subjects": {
       "memory": "메모리",
@@ -15414,7 +15665,14 @@
         "first_click": "먼저 클릭할 것",
         "first_type": "먼저 입력할 내용",
         "first_keys": "먼저 누를 키",
-        "first_scroll": "먼저 스크롤"
+        "first_scroll": "먼저 스크롤",
+        "browser": "브라우저",
+        "site": "사이트",
+        "page_to_open": "열 페이지",
+        "page_press": "먼저 누르기",
+        "page_fill": "먼저 입력",
+        "page_choose": "먼저 선택",
+        "page_scroll": "먼저 스크롤"
       }
     },
     "question": {
@@ -15476,7 +15734,12 @@
       "kinds": {
         "task": {
           "reminder": "미리 알림",
-          "assigned": "할당됨"
+          "assigned": "할당됨",
+          "worked": "작업 결과",
+          "unfinished": "완료되지 않은 작업"
+        },
+        "models": {
+          "ending": "종료 예정인 모델"
         },
         "person": {
           "birthday": "생일",
@@ -15830,7 +16093,9 @@
         "label": "선택한 모델: {model} ({about}). 변경하기"
       },
       "readsPictures": "이미지를 읽습니다.",
-      "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다."
+      "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다.",
+      "ends": "서비스가 {date}에 중단됩니다.",
+      "ended": "서비스가 {date}에 중단되었습니다."
     },
     "modelTrouble": {
       "title": "원래 오류",
@@ -15939,6 +16204,7 @@
       "nothingAllowed": "아직 허용된 항목이 없습니다",
       "allows": "{folders, plural, =0 {폴더 없음} one {폴더 #개} other {폴더 #개}}, {programs, plural, =0 {프로그램 없음} one {프로그램 #개} other {프로그램 #개}}",
       "allowsScreen": "화면을 볼 수 있습니다",
+      "allowsSites": "{count, plural, one {#개 사이트} other {#개 사이트}}",
       "chosenThere": "컴퓨터 자체에서 선택한 항목입니다. Bragnan이 여기에 표시하며 변경할 수 없습니다.",
       "disconnect": "연결 해제",
       "disconnectAsk": "{name} 연결을 해제할까요? 진행 중인 작업이 중단되고 어시스턴트가 더 이상 접근할 수 없습니다. 나중에 다시 연결할 수 있습니다.",
@@ -16437,6 +16703,7 @@
       "create_task": "إنشاء مهمة",
       "delegate": "تفويض مهمة فرعية",
       "delete_task": "حذف مهمة",
+      "take_task": "تولّي مهمة للقيام بها بمفردك",
       "drive_delete": "حذف من التخزين السحابي",
       "drive_list": "سرد محتويات التخزين السحابي",
       "drive_read": "قراءة ملف في التخزين السحابي",
@@ -16469,6 +16736,7 @@
       "mail_send": "إرسال بريد إلكتروني",
       "read_file": "قراءة ملف في الملفات",
       "write_file": "كتابة ملف نصي في الملفات",
+      "write_office_file": "كتابة ملف Word أو Excel أو PowerPoint",
       "recall": "البحث في الذاكرة",
       "remember": "تذكر شيئًا",
       "run_code": "تشغيل الكود",
@@ -16521,7 +16789,9 @@
       "app_from_answer": "إنشاء تطبيق من إجابة",
       "app_page_apis": "عرض واجهات برمجة التطبيقات التي يحتاجها التطبيق",
       "app_page_connect": "ربط تطبيق بواجهة برمجة تطبيقات",
-      "delete_requests": "حذف الطلبات"
+      "delete_requests": "حذف الطلبات",
+      "my_browser_read": "قراءة الصفحات في متصفحي",
+      "my_browser_act": "التفاعل في متصفحي"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -16585,7 +16855,14 @@
         "first_click": "أولاً، انقر على",
         "first_type": "أولاً، اكتب",
         "first_keys": "أولاً، اضغط على هذه المفاتيح",
-        "first_scroll": "أولاً، قم بالتمرير"
+        "first_scroll": "أولاً، قم بالتمرير",
+        "browser": "المتصفح",
+        "site": "الموقع",
+        "page_to_open": "الصفحة المراد فتحها",
+        "page_press": "أولاً، اضغط",
+        "page_fill": "أولاً، اكتب في",
+        "page_choose": "أولاً، اختر في",
+        "page_scroll": "أولاً، قم بالتمرير"
       }
     },
     "question": {
@@ -16647,7 +16924,12 @@
       "kinds": {
         "task": {
           "reminder": "تذكير",
-          "assigned": "مُسند إليك"
+          "assigned": "مُسند إليك",
+          "worked": "نتيجة مهمة",
+          "unfinished": "مهمة غير مكتملة"
+        },
+        "models": {
+          "ending": "نموذج ينتهي"
         },
         "person": {
           "birthday": "عيد ميلاد",
@@ -17001,7 +17283,9 @@
         "label": "النموذج المختار: {model} ({about}). تغييره"
       },
       "readsPictures": "يقرأ الصور.",
-      "textOnly": "يقرأ النص فقط، لا الصور."
+      "textOnly": "يقرأ النص فقط، لا الصور.",
+      "ends": "تتوقف خدمته في {date}.",
+      "ended": "توقفت خدمته في {date}."
     },
     "modelTrouble": {
       "title": "الخطأ الأصلي",
@@ -17110,6 +17394,7 @@
       "nothingAllowed": "لم يُسمح بأي شيء بعد",
       "allows": "{folders, plural, =0 {لا يوجد مجلد} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}، {programs, plural, =0 {لا يوجد برنامج} one {برنامج واحد} two {برنامجان} few {# برامج} many {# برنامجًا} other {# برنامج}}",
       "allowsScreen": "يمكنه رؤية الشاشة",
+      "allowsSites": "{count, plural, one {# موقع} other {# مواقع}}",
       "chosenThere": "تم اختيار هذا على الكمبيوتر نفسه. يعرضه Bragnan هنا ولا يمكنه تغييره.",
       "disconnect": "قطع الاتصال",
       "disconnectAsk": "قطع اتصال {name}؟ ما يحدث هناك سيتوقف، ولن يتمكن مساعدك من الوصول إليه بعد الآن. يمكنك توصيله مرة أخرى لاحقًا.",
@@ -17608,6 +17893,7 @@
       "create_task": "कार्य बनाएं",
       "delegate": "उप-कार्य सौंपें",
       "delete_task": "कार्य हटाएं",
+      "take_task": "अकेले करने के लिए कार्य लें",
       "drive_delete": "क्लाउड स्टोरेज से हटाएं",
       "drive_list": "ड्राइव सूचीबद्ध करें",
       "drive_read": "क्लाउड स्टोरेज में फ़ाइल पढ़ें",
@@ -17640,6 +17926,7 @@
       "mail_send": "ईमेल भेजें",
       "read_file": "फ़ाइलों में फ़ाइल पढ़ें",
       "write_file": "फ़ाइलों में एक टेक्स्ट फ़ाइल लिखें",
+      "write_office_file": "Word, Excel या PowerPoint फ़ाइल लिखें",
       "recall": "मेमोरी खोजें",
       "remember": "कुछ याद रखें",
       "run_code": "कोड चलाएं",
@@ -17692,7 +17979,9 @@
       "app_from_answer": "उत्तर से ऐप बनाएं",
       "app_page_apis": "ऐप को आवश्यक API देखें",
       "app_page_connect": "ऐप को API से जोड़ें",
-      "delete_requests": "अनुरोध हटाएं"
+      "delete_requests": "अनुरोध हटाएं",
+      "my_browser_read": "मेरे ब्राउज़र में पृष्ठ पढ़ें",
+      "my_browser_act": "मेरे ब्राउज़र में कार्य करें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -17756,7 +18045,14 @@
         "first_click": "पहले, क्लिक करें",
         "first_type": "पहले, टाइप करें",
         "first_keys": "पहले, ये कुंजियाँ दबाएं",
-        "first_scroll": "पहले, स्क्रॉल करें"
+        "first_scroll": "पहले, स्क्रॉल करें",
+        "browser": "ब्राउज़र",
+        "site": "साइट",
+        "page_to_open": "खोलने के लिए पृष्ठ",
+        "page_press": "पहले, दबाएं",
+        "page_fill": "पहले, लिखें",
+        "page_choose": "पहले, चुनें",
+        "page_scroll": "पहले, स्क्रॉल करें"
       }
     },
     "question": {
@@ -17818,7 +18114,12 @@
       "kinds": {
         "task": {
           "reminder": "अनुस्मारक",
-          "assigned": "आपको सौंपा गया"
+          "assigned": "आपको सौंपा गया",
+          "worked": "एक कार्य का परिणाम",
+          "unfinished": "कार्य समाप्त नहीं हुआ"
+        },
+        "models": {
+          "ending": "एक मॉडल जो समाप्त होता है"
         },
         "person": {
           "birthday": "जन्मदिन",
@@ -18172,7 +18473,9 @@
         "label": "चुना गया मॉडल: {model} ({about})। इसे बदलें"
       },
       "readsPictures": "चित्र पढ़ता है।",
-      "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।"
+      "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।",
+      "ends": "इसकी सेवा इसे {date} को बंद करती है।",
+      "ended": "इसकी सेवा ने इसे {date} को बंद कर दिया।"
     },
     "modelTrouble": {
       "title": "मूल त्रुटि",
@@ -18281,6 +18584,7 @@
       "nothingAllowed": "अभी तक कुछ भी अनुमति नहीं है",
       "allows": "{folders, plural, =0 {कोई फ़ोल्डर नहीं} one {# फ़ोल्डर} other {# फ़ोल्डर}}, {programs, plural, =0 {कोई प्रोग्राम नहीं} one {# प्रोग्राम} other {# प्रोग्राम}}",
       "allowsScreen": "यह स्क्रीन देख सकता है",
+      "allowsSites": "{count, plural, one {# साइट} other {# साइटें}}",
       "chosenThere": "यह कंप्यूटर पर ही चुना गया है। Bragnan इसे यहाँ दिखाता है और इसे बदल नहीं सकता।",
       "disconnect": "डिस्कनेक्ट करें",
       "disconnectAsk": "{name} को डिस्कनेक्ट करें? वहाँ जो चल रहा है वह रुक जाता है, और आपका सहायक उस तक नहीं पहुँच सकता। आप इसे बाद में फिर से कनेक्ट कर सकते हैं।",
@@ -18779,6 +19083,7 @@
       "create_task": "Tapşırıq yarat",
       "delegate": "Alt tapşırığı həvalə et",
       "delete_task": "Tapşırığı sil",
+      "take_task": "Tək yerinə yetirmək üçün tapşırıq götür",
       "drive_delete": "Diskdən sil",
       "drive_list": "Diskdəkiləri siyahıla",
       "drive_read": "Diskdə faylı oxu",
@@ -18811,6 +19116,7 @@
       "mail_send": "E-poçt göndər",
       "read_file": "Fayllarda faylı oxu",
       "write_file": "Fayllarda mətn faylı yaz",
+      "write_office_file": "Word, Excel və ya PowerPoint faylı yazın",
       "recall": "Yaddaşda axtar",
       "remember": "Bir şeyi xatırla",
       "run_code": "Kodu işə sal",
@@ -18863,7 +19169,9 @@
       "app_from_answer": "Cavabdan tətbiq yarat",
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
       "app_page_connect": "Tətbiqi API-yə qoş",
-      "delete_requests": "Sorğuları sil"
+      "delete_requests": "Sorğuları sil",
+      "my_browser_read": "Brauzerimdə səhifələri oxu",
+      "my_browser_act": "Brauzerimdə hərəkət et"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -18927,7 +19235,14 @@
         "first_click": "Əvvəlcə, klikləyin",
         "first_type": "Əvvəlcə, yazın",
         "first_keys": "Əvvəlcə, bu düymələri basın",
-        "first_scroll": "Əvvəlcə, sürüşdürün"
+        "first_scroll": "Əvvəlcə, sürüşdürün",
+        "browser": "Brauzer",
+        "site": "Sayt",
+        "page_to_open": "Açılacaq səhifə",
+        "page_press": "Əvvəlcə, basın",
+        "page_fill": "Əvvəlcə, yazın",
+        "page_choose": "Əvvəlcə, seçin",
+        "page_scroll": "Əvvəlcə, sürüşdürün"
       }
     },
     "question": {
@@ -18989,7 +19304,12 @@
       "kinds": {
         "task": {
           "reminder": "Xatırlatma",
-          "assigned": "Sizə təyin edildi"
+          "assigned": "Sizə təyin edildi",
+          "worked": "Tapşırığın nəticəsi",
+          "unfinished": "Tapşırıq bitmədi"
+        },
+        "models": {
+          "ending": "Bitən bir model"
         },
         "person": {
           "birthday": "Ad günü",
@@ -19343,7 +19663,9 @@
         "label": "Seçilmiş model: {model} ({about}). Dəyişdir"
       },
       "readsPictures": "Şəkilləri oxuyur.",
-      "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
+      "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur.",
+      "ends": "Onun xidməti onu {date} tarixində dayandırır.",
+      "ended": "Onun xidməti onu {date} tarixində dayandırdı."
     },
     "modelTrouble": {
       "title": "İlkin xəta",
@@ -19452,6 +19774,7 @@
       "nothingAllowed": "Hələ heç nəyə icazə verilməyib",
       "allows": "{folders, plural, =0 {Heç bir qovluq} one {# qovluq} other {# qovluq}}, {programs, plural, =0 {heç bir proqram} one {# proqram} other {# proqram}}",
       "allowsScreen": "Ekranı görə bilər",
+      "allowsSites": "{count, plural, one {# sayt} other {# sayt}}",
       "chosenThere": "Bu, kompüterin özündə seçilib. Bragnan bunu burada göstərir və dəyişə bilməz.",
       "disconnect": "Əlaqəni kəs",
       "disconnectAsk": "{name} ilə əlaqəni kəssin? Orada davam edən işlər dayanacaq və köməkçiniz artıq ona çata bilməyəcək. Daha sonra yenidən qoşa bilərsiniz.",
@@ -19950,6 +20273,7 @@
       "create_task": "Ստեղծել առաջադրանք",
       "delegate": "Պատվիրակել ենթաառաջադրանք",
       "delete_task": "Ջնջել առաջադրանք",
+      "take_task": "Վերցնել առաջադրանքը՝ ինքնուրույն կատարելու համար",
       "drive_delete": "Ջնջել առցանց պահեստից",
       "drive_list": "Ցանկել առցանց պահեստ",
       "drive_read": "Կարդալ ֆայլ առցանց պահեստում",
@@ -19982,6 +20306,7 @@
       "mail_send": "Ուղարկել էլ. նամակ",
       "read_file": "Կարդալ ֆայլ Ֆայլերում",
       "write_file": "Գրել տեքստային ֆայլ Ֆայլերում",
+      "write_office_file": "Գրել Word, Excel կամ PowerPoint ֆայլ",
       "recall": "Որոնել հիշողություն",
       "remember": "Հիշել ինչ-որ բան",
       "run_code": "Կոդ գործարկել",
@@ -20034,7 +20359,9 @@
       "app_from_answer": "Հավելված ստեղծել պատասխանից",
       "app_page_apis": "Տեսնել հավելվածին անհրաժեշտ API-ները",
       "app_page_connect": "Հավելվածը միացնել API-ին",
-      "delete_requests": "Ջնջել հարցումները"
+      "delete_requests": "Ջնջել հարցումները",
+      "my_browser_read": "Կարդալ էջեր իմ դիտարկչում",
+      "my_browser_act": "Գործել իմ դիտարկչում"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -20098,7 +20425,14 @@
         "first_click": "Նախ, կտտացրեք",
         "first_type": "Նախ, գրեք",
         "first_keys": "Նախ, սեղմեք այս ստեղները",
-        "first_scroll": "Նախ, ոլորեք"
+        "first_scroll": "Նախ, ոլորեք",
+        "browser": "Դիտարկիչ",
+        "site": "Կայք",
+        "page_to_open": "Բացելու էջ",
+        "page_press": "Նախ, սեղմեք",
+        "page_fill": "Նախ, գրեք",
+        "page_choose": "Նախ, ընտրեք",
+        "page_scroll": "Նախ, ոլորեք"
       }
     },
     "question": {
@@ -20160,7 +20494,12 @@
       "kinds": {
         "task": {
           "reminder": "Հիշեցում",
-          "assigned": "Ձեզ հանձնարարված"
+          "assigned": "Ձեզ հանձնարարված",
+          "worked": "Առաջադրանքի արդյունք",
+          "unfinished": "Առաջադրանքն ավարտված չէ"
+        },
+        "models": {
+          "ending": "Մոդել, որը ավարտվում է"
         },
         "person": {
           "birthday": "Ծննդյան օր",
@@ -20514,7 +20853,9 @@
         "label": "Ընտրված մոդել՝ {model} ({about})։ Փոխել այն"
       },
       "readsPictures": "Կարդում է նկարներ։",
-      "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։"
+      "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։",
+      "ends": "Դրա ծառայությունը դադարեցվում է {date}-ին։",
+      "ended": "Դրա ծառայությունը դադարեցվել է {date}-ին։"
     },
     "modelTrouble": {
       "title": "Սկզբնական սխալը",
@@ -20623,6 +20964,7 @@
       "nothingAllowed": "Դեռ ոչինչ թույլատրված չէ",
       "allows": "{folders, plural, =0 {Ոչ մի թղթապանակ} one {# թղթապանակ} other {# թղթապանակներ}}, {programs, plural, =0 {ոչ մի ծրագիր} one {# ծրագիր} other {# ծրագրեր}}",
       "allowsScreen": "Այն կարող է տեսնել էկրանը",
+      "allowsSites": "{count, plural, one {# կայք} other {# կայք}}",
       "chosenThere": "Սա ընտրված է հենց համակարգչի վրա։ Bragnan-ը ցույց է տալիս այն այստեղ և չի կարող փոխել։",
       "disconnect": "Անջատել",
       "disconnectAsk": "Անջատե՞լ {name}-ը։ Այն, ինչ կատարվում է այնտեղ, կդադարի, և ձեր օգնականն այլևս չի կարողանա հասնել դրան։ Դուք կարող եք այն նորից միացնել ավելի ուշ։",
@@ -21121,6 +21463,7 @@
       "create_task": "დავალების შექმნა",
       "delegate": "ქვე-დავალების დელეგირება",
       "delete_task": "დავალების წაშლა",
+      "take_task": "მიიღეთ დავალება, რომ ის დამოუკიდებლად შეასრულოთ",
       "drive_delete": "დრაივიდან წაშლა",
       "drive_list": "დრაივის ჩამონათვალი",
       "drive_read": "დრაივში ფაილის წაკითხვა",
@@ -21153,6 +21496,7 @@
       "mail_send": "ელ. ფოსტის გაგზავნა",
       "read_file": "ფაილის წაკითხვა",
       "write_file": "ტექსტური ფაილის დაწერა ფაილებში",
+      "write_office_file": "Word, Excel ან PowerPoint ფაილის შექმნა",
       "recall": "მეხსიერების ძებნა",
       "remember": "რაღაცის დამახსოვრება",
       "run_code": "კოდის გაშვება",
@@ -21205,7 +21549,9 @@
       "app_from_answer": "აპის შექმნა პასუხიდან",
       "app_page_apis": "აპისთვის საჭირო API-ების ნახვა",
       "app_page_connect": "აპის API-სთან დაკავშირება",
-      "delete_requests": "მოთხოვნების წაშლა"
+      "delete_requests": "მოთხოვნების წაშლა",
+      "my_browser_read": "წაიკითხეთ გვერდები ჩემს ბრაუზერში",
+      "my_browser_act": "იმოქმედეთ ჩემს ბრაუზერში"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -21269,7 +21615,14 @@
         "first_click": "პირველად, დააწკაპუნეთ",
         "first_type": "პირველად, დაწერეთ",
         "first_keys": "პირველად, დააჭირეთ ამ კლავიშებს",
-        "first_scroll": "პირველად, გადახვიეთ"
+        "first_scroll": "პირველად, გადახვიეთ",
+        "browser": "ბრაუზერი",
+        "site": "საიტი",
+        "page_to_open": "გასახსნელი გვერდი",
+        "page_press": "ჯერ დააჭირეთ",
+        "page_fill": "ჯერ ჩაწერეთ",
+        "page_choose": "ჯერ აირჩიეთ",
+        "page_scroll": "ჯერ გადაახვიეთ"
       }
     },
     "question": {
@@ -21331,7 +21684,12 @@
       "kinds": {
         "task": {
           "reminder": "შეხსენება",
-          "assigned": "თქვენთვის მინიჭებული"
+          "assigned": "თქვენთვის მინიჭებული",
+          "worked": "დავალების შედეგი",
+          "unfinished": "დავალება არ დასრულებულა"
+        },
+        "models": {
+          "ending": "მოდელი, რომელიც მთავრდება"
         },
         "person": {
           "birthday": "დაბადების დღე",
@@ -21685,7 +22043,9 @@
         "label": "არჩეული მოდელი: {model} ({about}). შეცვლა"
       },
       "readsPictures": "კითხულობს სურათებს.",
-      "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა."
+      "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა.",
+      "ends": "მისი მომსახურება წყდება {date}-ში.",
+      "ended": "მისი მომსახურება შეწყდა {date}-ში."
     },
     "modelTrouble": {
       "title": "საწყისი შეცდომა",
@@ -21794,6 +22154,7 @@
       "nothingAllowed": "ჯერ არაფერია ნებადართული",
       "allows": "{folders, plural, =0 {საქაღალდე არ არის} one {# საქაღალდე} other {# საქაღალდე}}, {programs, plural, =0 {პროგრამა არ არის} one {# პროგრამა} other {# პროგრამა}}",
       "allowsScreen": "მას შეუძლია ეკრანის ნახვა",
+      "allowsSites": "{count, plural, one {# საიტი} other {# საიტი}}",
       "chosenThere": "ეს არჩეულია თავად კომპიუტერზე. Bragnan აჩვენებს მას აქ და ვერ შეცვლის.",
       "disconnect": "გათიშვა",
       "disconnectAsk": "გათიშოთ {name}? რაც იქ ხდება, შეჩერდება, და თქვენი ასისტენტი ვეღარ მიაღწევს მას. მოგვიანებით შეგიძლიათ ისევ დააკავშიროთ.",
@@ -22292,6 +22653,7 @@
       "create_task": "Bir görev oluştur",
       "delegate": "Bir alt görevi devret",
       "delete_task": "Bir görevi sil",
+      "take_task": "Bir görevi tek başına yapmak için alın",
       "drive_delete": "Bir sürücüden sil",
       "drive_list": "Bir sürücüyü listele",
       "drive_read": "Bir sürücüdeki dosyayı oku",
@@ -22324,6 +22686,7 @@
       "mail_send": "Bir e-posta gönder",
       "read_file": "Dosyalar'da bir dosya oku",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
+      "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
       "run_code": "Kodu çalıştır",
@@ -22376,7 +22739,9 @@
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
       "app_page_connect": "Bir uygulamayı bir API'ye bağla",
-      "delete_requests": "İstekleri sil"
+      "delete_requests": "İstekleri sil",
+      "my_browser_read": "Tarayıcımda sayfaları oku",
+      "my_browser_act": "Tarayıcımda işlem yap"
     },
     "subjects": {
       "memory": "Bellek",
@@ -22440,7 +22805,14 @@
         "first_click": "İlk olarak, tıklayın",
         "first_type": "İlk olarak, yazın",
         "first_keys": "İlk olarak, bu tuşlara basın",
-        "first_scroll": "İlk olarak, kaydırın"
+        "first_scroll": "İlk olarak, kaydırın",
+        "browser": "Tarayıcı",
+        "site": "Site",
+        "page_to_open": "Açılacak sayfa",
+        "page_press": "Önce, bas",
+        "page_fill": "Önce, yaz",
+        "page_choose": "Önce, seç",
+        "page_scroll": "Önce, kaydır"
       }
     },
     "question": {
@@ -22502,7 +22874,12 @@
       "kinds": {
         "task": {
           "reminder": "Hatırlatıcı",
-          "assigned": "Size atandı"
+          "assigned": "Size atandı",
+          "worked": "Bir görevin sonucu",
+          "unfinished": "Tamamlanmamış görev"
+        },
+        "models": {
+          "ending": "Sona erecek bir model"
         },
         "person": {
           "birthday": "Doğum Günü",
@@ -22856,7 +23233,9 @@
         "label": "Seçilen model: {model} ({about}). Değiştir"
       },
       "readsPictures": "Resimleri okur.",
-      "textOnly": "Yalnızca metin okur, resimleri okumaz."
+      "textOnly": "Yalnızca metin okur, resimleri okumaz.",
+      "ends": "Hizmeti {date} tarihinde durduruluyor.",
+      "ended": "Hizmeti {date} tarihinde durduruldu."
     },
     "modelTrouble": {
       "title": "Özgün hata",
@@ -22965,6 +23344,7 @@
       "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",
       "allows": "{folders, plural, =0 {Klasör yok} one {# klasör} other {# klasör}}, {programs, plural, =0 {program yok} one {# program} other {# program}}",
       "allowsScreen": "Ekranı görebilir",
+      "allowsSites": "{count, plural, one {# site} other {# site}}",
       "chosenThere": "Bu, bilgisayarın kendisinde seçilir. Bragnan burada gösterir ve değiştiremez.",
       "disconnect": "Bağlantıyı kesin",
       "disconnectAsk": "{name} bağlantısı kesilsin mi? Orada olanlar durur ve asistanınız ona artık ulaşamaz. Daha sonra tekrar bağlayabilirsiniz.",
@@ -23463,6 +23843,7 @@
       "create_task": "Создать задачу",
       "delegate": "Делегировать подзадачу",
       "delete_task": "Удалить задачу",
+      "take_task": "Взять задачу для самостоятельного выполнения",
       "drive_delete": "Удалить из облачного хранилища",
       "drive_list": "Показать содержимое облачного хранилища",
       "drive_read": "Прочитать файл в облачном хранилище",
@@ -23495,6 +23876,7 @@
       "mail_send": "Отправить письмо",
       "read_file": "Прочитать файл в Файлах",
       "write_file": "Написать текстовый файл в Файлах",
+      "write_office_file": "Создать файл Word, Excel или PowerPoint",
       "recall": "Поиск в памяти",
       "remember": "Запомнить что-то",
       "run_code": "Выполнить код",
@@ -23547,7 +23929,9 @@
       "app_from_answer": "Создать приложение из ответа",
       "app_page_apis": "Посмотреть API, которые нужны приложению",
       "app_page_connect": "Подключить приложение к API",
-      "delete_requests": "Удалить запросы"
+      "delete_requests": "Удалить запросы",
+      "my_browser_read": "Читать страницы в моем браузере",
+      "my_browser_act": "Действовать в моем браузере"
     },
     "subjects": {
       "memory": "Память",
@@ -23611,7 +23995,14 @@
         "first_click": "Сначала нажмите на",
         "first_type": "Сначала напишите",
         "first_keys": "Сначала нажмите эти клавиши",
-        "first_scroll": "Сначала прокрутите"
+        "first_scroll": "Сначала прокрутите",
+        "browser": "Браузер",
+        "site": "Сайт",
+        "page_to_open": "Страница для открытия",
+        "page_press": "Сначала нажмите",
+        "page_fill": "Сначала введите",
+        "page_choose": "Сначала выберите",
+        "page_scroll": "Сначала прокрутите"
       }
     },
     "question": {
@@ -23673,7 +24064,12 @@
       "kinds": {
         "task": {
           "reminder": "Напоминание",
-          "assigned": "Назначено вам"
+          "assigned": "Назначено вам",
+          "worked": "Результат задачи",
+          "unfinished": "Задача не завершена"
+        },
+        "models": {
+          "ending": "Модель, которая завершается"
         },
         "person": {
           "birthday": "День рождения",
@@ -24027,7 +24423,9 @@
         "label": "Выбранная модель: {model} ({about}). Изменить"
       },
       "readsPictures": "Читает изображения.",
-      "textOnly": "Читает только текст, без изображений."
+      "textOnly": "Читает только текст, без изображений.",
+      "ends": "Её обслуживание прекращается {date}.",
+      "ended": "Её обслуживание было прекращено {date}."
     },
     "modelTrouble": {
       "title": "Исходная ошибка",
@@ -24136,6 +24534,7 @@
       "nothingAllowed": "Пока ничего не разрешено",
       "allows": "{folders, plural, =0 {Нет папок} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {нет программ} one {# программа} few {# программы} many {# программ} other {# программы}}",
       "allowsScreen": "Он может видеть экран",
+      "allowsSites": "{count, plural, one {# сайт} few {# сайта} many {# сайтов} other {# сайтов}}",
       "chosenThere": "Это выбрано на самом компьютере. Bragnan показывает это здесь и не может изменить.",
       "disconnect": "Отключить",
       "disconnectAsk": "Отключить {name}? Все, что там происходит, остановится, и ваш помощник больше не сможет до него добраться. Вы сможете подключить его снова позже.",
@@ -24634,6 +25033,7 @@
       "create_task": "Створити завдання",
       "delegate": "Делегувати підзавдання",
       "delete_task": "Видалити завдання",
+      "take_task": "Взяти завдання для самостійного виконання",
       "drive_delete": "Видалити з хмарного сховища",
       "drive_list": "Перелічити вміст хмарного сховища",
       "drive_read": "Прочитати файл у хмарному сховищі",
@@ -24666,6 +25066,7 @@
       "mail_send": "Надіслати електронний лист",
       "read_file": "Прочитати файл у Файлах",
       "write_file": "Записати текстовий файл у Файлах",
+      "write_office_file": "Створити файл Word, Excel або PowerPoint",
       "recall": "Пошук у пам’яті",
       "remember": "Запам’ятати щось",
       "run_code": "Виконати код",
@@ -24718,7 +25119,9 @@
       "app_from_answer": "Створити застосунок із відповіді",
       "app_page_apis": "Переглянути API, потрібні застосунку",
       "app_page_connect": "Підключити застосунок до API",
-      "delete_requests": "Видалити запити"
+      "delete_requests": "Видалити запити",
+      "my_browser_read": "Читати сторінки в моєму браузері",
+      "my_browser_act": "Діяти в моєму браузері"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -24782,7 +25185,14 @@
         "first_click": "Спочатку натисніть на",
         "first_type": "Спочатку напишіть",
         "first_keys": "Спочатку натисніть ці клавіші",
-        "first_scroll": "Спочатку прокрутіть"
+        "first_scroll": "Спочатку прокрутіть",
+        "browser": "Браузер",
+        "site": "Сайт",
+        "page_to_open": "Сторінка для відкриття",
+        "page_press": "Спочатку натисніть",
+        "page_fill": "Спочатку введіть",
+        "page_choose": "Спочатку виберіть",
+        "page_scroll": "Спочатку прокрутіть"
       }
     },
     "question": {
@@ -24844,7 +25254,12 @@
       "kinds": {
         "task": {
           "reminder": "Нагадування",
-          "assigned": "Призначено вам"
+          "assigned": "Призначено вам",
+          "worked": "Результат завдання",
+          "unfinished": "Завдання не завершено"
+        },
+        "models": {
+          "ending": "Модель, яка закінчується"
         },
         "person": {
           "birthday": "День народження",
@@ -25198,7 +25613,9 @@
         "label": "Вибрана модель: {model} ({about}). Змінити"
       },
       "readsPictures": "Читає зображення.",
-      "textOnly": "Читає лише текст, без зображень."
+      "textOnly": "Читає лише текст, без зображень.",
+      "ends": "Її обслуговування припиняється {date}.",
+      "ended": "Її обслуговування припинилося {date}."
     },
     "modelTrouble": {
       "title": "Початкова помилка",
@@ -25307,6 +25724,7 @@
       "nothingAllowed": "Поки нічого не дозволено",
       "allows": "{folders, plural, =0 {Жодної папки} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {жодної програми} one {# програма} few {# програми} many {# програм} other {# програми}}",
       "allowsScreen": "Він може бачити екран",
+      "allowsSites": "{count, plural, one {# сайт} few {# сайти} many {# сайтів} other {# сайтів}}",
       "chosenThere": "Це вибрано на самому комп’ютері. Bragnan показує це тут і не може змінити.",
       "disconnect": "Відключити",
       "disconnectAsk": "Відключити {name}? Те, що там відбувається, зупиниться, і ваш помічник більше не зможе до нього дістатися. Ви можете підключити його пізніше.",

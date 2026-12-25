@@ -11,6 +11,8 @@ export interface ChoosableModel {
   model: string;
   /** Whether it reads pictures; null when its provider does not say. */
   sees?: boolean | null;
+  /** The day its service stops it (`2027-02-10`), when the service says it. */
+  ends?: string | null;
 }
 
 /** A model picked for the next message only, kept in the page until it is sent. */

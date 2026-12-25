@@ -387,6 +387,10 @@
       "test": "Verifica connessione",
       "testOk": "{count, plural, one {# modello disponibile} other {# modelli disponibili}}",
       "default": "Predefinito",
+      "ending": "{model}, il modello predefinito, termina il {date}. Scegline un altro prima di quel giorno.",
+      "endingTitle": "Questo modello termina presto",
+      "over": "{model}, il modello predefinito, è terminato il {date}. Scegline un altro.",
+      "overTitle": "Questo modello è terminato",
       "makeDefault": "Usa come predefinito",
       "enabled": "Attivo",
       "sharedBadge": "Condiviso",
@@ -1784,7 +1788,10 @@
       "backup_no_room": "Il disco ha troppo poco spazio libero per ripristinare questo backup in sicurezza.",
       "private": "Una conversazione privata non è condivisa: nulla di essa è destinato a rimanere.",
       "no_answer": "Non c'è ancora una risposta da condividere.",
-      "too_many_links": "Hai già molti link. Fermane prima uno di cui non hai più bisogno."
+      "too_many_links": "Hai già molti link. Fermane prima uno di cui non hai più bisogno.",
+      "feature_off": "Questa funzione è disattivata qui. Un amministratore può attivarla in Amministrazione, Funzionalità.",
+      "someone_else": "Questa attività appartiene a qualcun altro.",
+      "asks_too_much": "Questo servizio chiede qualcosa che Bragnan non dà."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -1885,7 +1892,14 @@
         "first_click": "Prima, clicca su",
         "first_type": "Prima, scrivi",
         "first_keys": "Prima, premi questi tasti",
-        "first_scroll": "Prima, scorri"
+        "first_scroll": "Prima, scorri",
+        "browser": "Browser",
+        "site": "Sito",
+        "page_to_open": "Pagina da aprire",
+        "page_press": "Prima, premi",
+        "page_fill": "Prima, scrivi in",
+        "page_choose": "Prima, scegli in",
+        "page_scroll": "Prima, scorri"
       },
       "oneByOne": "Rispondi uno per uno",
       "together": "Rispondi a tutti insieme ({count})",
@@ -3145,6 +3159,9 @@
         "assigned": "Assegnata a te",
         "worked": "Risultato di un'attività",
         "unfinished": "Attività non completata"
+      },
+      "models": {
+        "ending": "Un modello che termina"
       },
       "person": {
         "birthday": "Compleanno",
@@ -4918,7 +4935,11 @@
       "delete": "Metti nel cestino",
       "run": "Avvia un programma",
       "look": "Guarda lo schermo",
-      "act": "Mouse e tastiera"
+      "act": "Mouse e tastiera",
+      "tabs": "Guarda le schede aperte",
+      "open": "Apri una pagina",
+      "page": "Leggi una pagina",
+      "use": "Agisci in una pagina"
     },
     "acts": {
       "press": "Premi «{name}»",
@@ -4927,7 +4948,9 @@
       "type": "Scrivi un testo",
       "keys": "Premi {keys}",
       "down": "Scorri verso il basso",
-      "up": "Scorri verso l’alto"
+      "up": "Scorri verso l’alto",
+      "choose": "Scegli «{choice}» in «{name}»",
+      "back": "Torna alla pagina precedente"
     },
     "outcomes": {
       "working": "In corso",
@@ -4960,15 +4983,29 @@
     "way": "Come connetterlo",
     "ways": {
       "desktop": "Con l'app",
-      "terminal": "Senza finestra"
+      "terminal": "Senza finestra",
+      "browser": "Il tuo browser"
     },
     "waysHelp": {
       "desktop": "Installa l'app Bragnan su quel computer e collegalo al tuo Bragnan. Poi apri «Questo computer» nell'app e scegli cosa il tuo assistente può fare lì. Niente è permesso prima di questo.",
-      "terminal": "Per un server, o un computer che usi da terminale: il programma «bragnan» lo fa da solo. Apre file e avvia programmi, e non vede lo schermo né usa il mouse. Crea un codice, poi esegui il comando mostrato."
+      "terminal": "Per un server, o un computer che usi da terminale: il programma «bragnan» lo fa da solo. Apre file e avvia programmi, e non vede lo schermo né usa il mouse. Crea un codice, poi esegui il comando mostrato.",
+      "browser": "Il tuo assistente legge e utilizza i siti che scegli, dove hai effettuato l'accesso. In quel browser, installa l'estensione Bragnan e abbinala in Dispositivi. Poi apri «Agisci in questo browser» nell'estensione: niente è consentito prima di questo."
     },
     "connected": "Il computer è connesso. Scegli cosa è permesso su di esso, lì.",
     "allowsHands": "Può usare il mouse e la tastiera",
-    "hands": "Mouse e tastiera"
+    "hands": "Mouse e tastiera",
+    "allowsSites": "{count, plural, one {# sito} other {# siti}}",
+    "siteRead": "Leggi le pagine",
+    "siteWrite": "Leggi le pagine e agisci in esse",
+    "noSiteHelp": "Ancora niente. Scegli i siti nell'estensione Bragnan di quel browser, sotto «Agisci in questo browser».",
+    "chosenInBrowser": "Questo è scelto nell'estensione, nel browser stesso. Bragnan lo mostra qui e non può cambiarlo.",
+    "askSite": {
+      "here": "ti chiede nel browser, una volta per ogni richiesta",
+      "app": "ti chiede in Bragnan, una volta per ogni richiesta",
+      "never": "non chiede per leggere; agire chiede sempre"
+    },
+    "browser": "Browser",
+    "browserOff": "Un amministratore può attivarlo in Amministrazione, Funzionalità."
   },
   "people": {
     "forMe": "Inviti per te",
@@ -9997,7 +10034,9 @@
       }
     },
     "readsPictures": "Legge le immagini.",
-    "textOnly": "Legge solo il testo, non le immagini."
+    "textOnly": "Legge solo il testo, non le immagini.",
+    "ends": "Il suo servizio termina il {date}.",
+    "ended": "Il suo servizio è terminato il {date}."
   },
   "modelTrouble": {
     "title": "L’errore originale",
@@ -10177,7 +10216,9 @@
       "app_from_answer": "Creare un'app da una risposta",
       "app_page_apis": "Vedere le API di cui un'app ha bisogno",
       "app_page_connect": "Collegare un'app a un'API",
-      "delete_requests": "Elimina richieste"
+      "delete_requests": "Elimina richieste",
+      "my_browser_read": "Leggi pagine nel mio browser",
+      "my_browser_act": "Agisci nel mio browser"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -10308,7 +10349,9 @@
       "app_from_answer": "Trasforma una risposta con impostazioni o pulsanti in una tua app.",
       "app_page_apis": "Esamina di quali API hanno bisogno le tue app e quali delle tue connessioni sono adatte.",
       "app_page_connect": "Sceglie per quale delle tue connessioni API passa un'app.",
-      "delete_requests": "Elimina le richieste passate che scegli, con le loro risposte."
+      "delete_requests": "Elimina le richieste passate che scegli, con le loro risposte.",
+      "my_browser_read": "Apre e legge pagine nel tuo browser, sui siti che hai consentito lì.",
+      "my_browser_act": "Preme, scrive e sceglie nelle pagine del tuo browser, sui siti dove lo hai autorizzato."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a {$addressDays} giorni. Approvi ogni indirizzo prima che esista.",
@@ -10439,7 +10482,9 @@
       "app_from_answer": "Mantiene una risposta precedente della conversazione come pagina di un'app, parola per parola, quando la richiedi. È una bozza visibile solo a te: per installarla ti chiede prima il permesso e le tue chiavi non sono mai incluse.",
       "app_page_apis": "Elenca le API che le pagine delle tue app installate leggono o a cui inviano dati, con ciò che richiedono loro, e le tue connessioni alle stesse API. Non vede mai le tue chiavi e non modifica nulla.",
       "app_page_connect": "Configura un'app installata con una delle tue connessioni, solo all'API per cui quell'app è stata creata. Devi approvarlo prima, a meno che tu non abbia deciso diversamente; la tua chiave rimane nella tua cassaforte e puoi scegliere un'altra connessione nella schermata dell'app.",
-      "delete_requests": "Elimina le richieste che gli chiedi di eliminare, ad esempio le copie di una che hai inviato più volte, ciascuna con la sua risposta e i suoi passaggi. Questo è definitivo, e ti mostra prima l'elenco. Ciò che hanno creato, come file o attività, e i tuoi ricordi rimangono. Non può eliminare la richiesta a cui sta rispondendo, né una che è ancora in lavorazione."
+      "delete_requests": "Elimina le richieste che gli chiedi di eliminare, ad esempio le copie di una che hai inviato più volte, ciascuna con la sua risposta e i suoi passaggi. Questo è definitivo, e ti mostra prima l'elenco. Ciò che hanno creato, come file o attività, e i tuoi ricordi rimangono. Non può eliminare la richiesta a cui sta rispondendo, né una che è ancora in lavorazione.",
+      "my_browser_read": "Elenca le schede che mostrano un sito che hai autorizzato, apre una pagina di tale sito in una nuova scheda e ne legge il testo. È il tuo browser: il sito ti riconosce come quando lo visiti. Solo i siti che hai scelto nell'estensione Bragnan; non vede le altre schede, la cronologia o i cookie. Ti chiede come hai scelto per ogni sito, lì o in Bragnan, e il tuo sì vale per quella richiesta, al massimo {$computerLookMinutes} minuti. Non legge mai ciò che è in un campo per una password, un codice o una carta bancaria.",
+      "my_browser_act": "Preme un pulsante, compila un campo, sceglie in un elenco, scorre o torna indietro in una pagina del tuo browser, una cosa alla volta, e legge la pagina dopo ciascuna. Solo sui siti dove lo hai autorizzato, nell'estensione Bragnan. Chiede sempre: il tuo sì, nel browser o in Bragnan, vale per quella richiesta e quel sito, al massimo {$computerLookMinutes} minuti, e copre tutto ciò che fa lì per essa. Ciò che puoi fare su quel sito, può farlo anche lui: inviare, acquistare o eliminare. Una cornice intorno alla pagina indica quando funziona, con un pulsante per fermarlo. Non compila mai una password, un codice o una carta bancaria, e non invia mai un modulo che ne contenga uno: quella parte la fai tu."
     }
   },
   "notFound": {
@@ -11360,6 +11405,12 @@
         "about": "Un servizio connesso (MCP) può mostrare il suo risultato in una pagina propria sotto la risposta: una mappa, una pianta, una bacheca. Quella pagina riceve solo questo risultato, e per ciò che vuole modificare chiede prima il consenso alla persona.",
         "value_on": "Attivo: la pagina viene mostrata sotto la risposta",
         "value_off": "Disattivo: i risultati vengono mostrati come testo e le schermate precedenti sono nascoste"
+      },
+      "feature_your_browser": {
+        "name": "Agire nei browser delle persone",
+        "about": "Con l'estensione Bragnan, l'assistente legge e utilizza i siti che ogni persona autorizza nel proprio browser, dove ha effettuato l'accesso. Ogni persona sceglie i siti lì, uno per uno, e agire chiede sempre prima. Ciò che possono fare su questi siti, può farlo anche lui: attivalo solo per persone di cui ti fidi che scelgano bene.",
+        "value_on": "Attivo: ogni persona può connettere il proprio browser",
+        "value_off": "Disattivo: nessun browser può essere raggiunto"
       }
     },
     "amounts": {
@@ -12190,6 +12241,7 @@
       "memory_ingest": "Lettura di un file per la memoria",
       "memory_install_model": "Installazione del modello di ricerca in memoria",
       "memory_sweep": "Pulizia della memoria",
+      "models_refresh": "Rileggere quali modelli offrono i tuoi servizi",
       "notify_deliver": "Invio notifiche",
       "people_birthdays": "Ricerca compleanni",
       "robot_step": "Addestramento di un robot",

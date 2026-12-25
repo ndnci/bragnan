@@ -387,6 +387,10 @@
       "test": "Test bağlantısı",
       "testOk": "{count, plural, one {# model mövcuddur} other {# modellər mövcuddur}}",
       "default": "Varsayılan",
+      "ending": "{model}, standart model, {date} tarixində bitir. O gündən əvvəl başqa birini seçin.",
+      "endingTitle": "Bu model tezliklə bitir",
+      "over": "{model}, standart model, {date} tarixində sona çatdı. Başqa birini seçin.",
+      "overTitle": "Bu model sona çatdı",
       "makeDefault": "Varsayılan olaraq istifadə et",
       "enabled": "Aktiv",
       "sharedBadge": "Paylaşılan",
@@ -1784,7 +1788,10 @@
       "backup_no_room": "Diskdə bu ehtiyat nüsxəni təhlükəsiz şəkildə bərpa etmək üçün çox az yer qalıb.",
       "private": "Şəxsi söhbət paylaşılmır: ondan heç nə qalmaq üçün nəzərdə tutulmur.",
       "no_answer": "Hələ paylaşmaq üçün cavab yoxdur.",
-      "too_many_links": "Artıq çoxlu bağlantınız var. Əvvəlcə ehtiyacınız olmayan birini dayandırın."
+      "too_many_links": "Artıq çoxlu bağlantınız var. Əvvəlcə ehtiyacınız olmayan birini dayandırın.",
+      "feature_off": "Burada söndürülmüşdür. Administrator onu İdarəetmə, Xüsusiyyətlər bölməsində yandıra bilər.",
+      "someone_else": "Bu tapşırıq başqa bir şəxsə məxsusdur.",
+      "asks_too_much": "Bu xidmət Bragnanın vermədiyi bir şey tələb edir."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -1885,7 +1892,14 @@
         "first_click": "Əvvəlcə, klikləyin",
         "first_type": "Əvvəlcə, yazın",
         "first_keys": "Əvvəlcə, bu düymələri basın",
-        "first_scroll": "Əvvəlcə, sürüşdürün"
+        "first_scroll": "Əvvəlcə, sürüşdürün",
+        "browser": "Brauzer",
+        "site": "Sayt",
+        "page_to_open": "Açılacaq səhifə",
+        "page_press": "Əvvəlcə, basın",
+        "page_fill": "Əvvəlcə, yazın",
+        "page_choose": "Əvvəlcə, seçin",
+        "page_scroll": "Əvvəlcə, sürüşdürün"
       },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
@@ -3145,6 +3159,9 @@
         "assigned": "Sizə təyin edildi",
         "worked": "Tapşırığın nəticəsi",
         "unfinished": "Tapşırıq bitmədi"
+      },
+      "models": {
+        "ending": "Bitən bir model"
       },
       "person": {
         "birthday": "Ad günü",
@@ -4918,7 +4935,11 @@
       "delete": "Zibil qutusuna at",
       "run": "Proqramı işə sal",
       "look": "Ekrana baxın",
-      "act": "Siçan və klaviatura"
+      "act": "Siçan və klaviatura",
+      "tabs": "Açıq nişanlara baxın",
+      "open": "Səhifə açın",
+      "page": "Səhifə oxuyun",
+      "use": "Səhifədə hərəkət edin"
     },
     "acts": {
       "press": "“{name}” düyməsini bas",
@@ -4927,7 +4948,9 @@
       "type": "Mətn yaz",
       "keys": "{keys} düymələrini bas",
       "down": "Aşağı sürüşdür",
-      "up": "Yuxarı sürüşdür"
+      "up": "Yuxarı sürüşdür",
+      "choose": "“{name}” daxilində “{choice}” seçin",
+      "back": "Əvvəlki səhifəyə qayıdın"
     },
     "outcomes": {
       "working": "Davam edir",
@@ -4960,15 +4983,29 @@
     "way": "Necə qoşulmaq olar",
     "ways": {
       "desktop": "Tətbiqlə",
-      "terminal": "Pəncərəsiz"
+      "terminal": "Pəncərəsiz",
+      "browser": "Sizin brauzeriniz"
     },
     "waysHelp": {
       "desktop": "Həmin kompüterə Bragnan tətbiqini quraşdırın və onu Bragnan hesabınıza qoşun. Sonra tətbiqdə 'Bu kompüter' bölməsini açın və köməkçinizin nə edə biləcəyini seçin. Bundan əvvəl heç nəyə icazə verilmir.",
-      "terminal": "Server və ya terminaldan istifadə etdiyiniz kompüter üçün: 'bragnan' proqramı təkbaşına işləyir. Faylları açır, proqramları işə salır və ekranı görmür, siçandan da istifadə etmir. Bir kod yaradın, sonra göstərilən əmri işə salın."
+      "terminal": "Server və ya terminaldan istifadə etdiyiniz kompüter üçün: 'bragnan' proqramı təkbaşına işləyir. Faylları açır, proqramları işə salır və ekranı görmür, siçandan da istifadə etmir. Bir kod yaradın, sonra göstərilən əmri işə salın.",
+      "browser": "Köməkçiniz seçdiyiniz saytları oxuyur və istifadə edir, burada daxil olmusunuz. Həmin brauzerdə Bragnan genişləndirməsini quraşdırın və onu Cihazlarda cütləşdirin. Sonra genişləndirmədə “Bu brauzerdə hərəkət et”i açın: bundan əvvəl heç nəyə icazə verilmir."
     },
     "connected": "Kompüter qoşulub. Orada nəyə icazə verildiyini seçin.",
     "allowsHands": "Siçan və klaviaturadan istifadə edə bilər",
-    "hands": "Siçan və klaviatura"
+    "hands": "Siçan və klaviatura",
+    "allowsSites": "{count, plural, one {# sayt} other {# sayt}}",
+    "siteRead": "Səhifələri oxuyun",
+    "siteWrite": "Səhifələri oxuyun və onlarda hərəkət edin",
+    "noSiteHelp": "Hələ heç nə yoxdur. Həmin brauzerin Bragnan genişləndirməsində, “Bu brauzerdə hərəkət et” altında saytları seçin.",
+    "chosenInBrowser": "Bu, genişləndirmədə, brauzerin özündə seçilir. Bragnan onu burada göstərir və dəyişdirə bilməz.",
+    "askSite": {
+      "here": "sizdən brauzerdə, hər sorğu üçün bir dəfə soruşur",
+      "app": "sizdən Bragnanda, hər sorğu üçün bir dəfə soruşur",
+      "never": "oxumaq üçün soruşmur; hərəkət etmək həmişə soruşur"
+    },
+    "browser": "Brauzer",
+    "browserOff": "İnzibatçı bunu İdarəetmə, Xüsusiyyətlər bölməsində yandıra bilər."
   },
   "people": {
     "forMe": "Sizin üçün dəvətlər",
@@ -9997,7 +10034,9 @@
       }
     },
     "readsPictures": "Şəkilləri oxuyur.",
-    "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
+    "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur.",
+    "ends": "Onun xidməti onu {date} tarixində dayandırır.",
+    "ended": "Onun xidməti onu {date} tarixində dayandırdı."
   },
   "modelTrouble": {
     "title": "İlkin xəta",
@@ -10177,7 +10216,9 @@
       "app_from_answer": "Cavabdan tətbiq yarat",
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
       "app_page_connect": "Tətbiqi API-yə qoş",
-      "delete_requests": "Sorğuları sil"
+      "delete_requests": "Sorğuları sil",
+      "my_browser_read": "Brauzerimdə səhifələri oxu",
+      "my_browser_act": "Brauzerimdə hərəkət et"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -10308,7 +10349,9 @@
       "app_from_answer": "Parametrləri və ya düymələri olan cavabı sizin tətbiqinizə çevirir.",
       "app_page_apis": "Tətbiqlərinizin hansı API-lərə ehtiyacı olduğuna və hansı əlaqələrinizin uyğun olduğuna baxır.",
       "app_page_connect": "Tətbiqin hansı API əlaqənizdən keçdiyini seçir.",
-      "delete_requests": "Seçdiyiniz keçmiş sorğuları cavabları ilə birlikdə silir."
+      "delete_requests": "Seçdiyiniz keçmiş sorğuları cavabları ilə birlikdə silir.",
+      "my_browser_read": "Öz brauzerinizdə, icazə verdiyiniz saytlarda səhifələri açır və oxuyur.",
+      "my_browser_act": "Öz brauzerinizin səhifələrində, icazə verdiyiniz saytlarda basır, yazır və seçir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -10439,7 +10482,9 @@
       "app_from_answer": "İstədiyiniz zaman söhbətin əvvəlki cavabını söz-söz tətbiqin səhifəsi kimi saxlayır. Bu, yalnız sizin görə biləcəyiniz qaralamadır: quraşdırmazdan əvvəl sizdən icazə istənilir və açarlarınız heç vaxt orada olmur.",
       "app_page_apis": "Quraşdırılmış tətbiqlərinizin səhifələrinin oxuduğu və ya göndərdiyi API-ləri, onlardan nə tələb etdiklərini və eyni API-lərə olan əlaqələrinizi sadalayır. Açarlarınızı heç vaxt görmür və heç nəyi dəyişmir.",
       "app_page_connect": "Quraşdırılmış tətbiqi öz əlaqələrinizdən biri ilə, yalnız həmin tətbiqin yaradıldığı API üçün qurur. Başqa cür qərar verməmisinizsə, əvvəlcə siz təsdiq edirsiniz; açarınız anbarınızda qalır və tətbiqin ekranında başqa əlaqə seçə bilərsiniz.",
-      "delete_requests": "Sizin silməsini istədiyiniz sorğuları silir, məsələn, bir neçə dəfə göndərdiyiniz bir sorğunun surətlərini, hər biri cavabı və addımları ilə birlikdə. Bu, tamamilə silinir və o, sizə əvvəlcə siyahını göstərir. Onların yaratdıqları, məsələn fayllar və ya tapşırıqlar, və yaddaşlarınız qalır. O, cavab verdiyi sorğunu və ya hələ işləyən sorğunu silə bilməz."
+      "delete_requests": "Sizin silməsini istədiyiniz sorğuları silir, məsələn, bir neçə dəfə göndərdiyiniz bir sorğunun surətlərini, hər biri cavabı və addımları ilə birlikdə. Bu, tamamilə silinir və o, sizə əvvəlcə siyahını göstərir. Onların yaratdıqları, məsələn fayllar və ya tapşırıqlar, və yaddaşlarınız qalır. O, cavab verdiyi sorğunu və ya hələ işləyən sorğunu silə bilməz.",
+      "my_browser_read": "İcazə verdiyiniz saytı göstərən nişanları siyahıya alır, belə bir saytın səhifəsini yeni nişanda açır və mətnini oxuyur. Bu sizin öz brauzerinizdir: sayt sizi ziyarət etdiyiniz kimi tanıyır. Yalnız Bragnan genişləndirməsində seçdiyiniz saytlar; digər nişanlarınızı, tarixçənizi və ya kukilərinizi görmür. Hər sayt üçün seçdiyiniz kimi sizdən orada və ya Bragnanda soruşur və bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu üçün keçərlidir. Şifrə, kod və ya bank kartı üçün sahədə olanı heç vaxt oxumur.",
+      "my_browser_act": "Öz brauzerinizin səhifəsində bir düyməni basır, bir sahəni doldurur, siyahıdan seçir, sürüşdürür və ya geri qayıdır, hər dəfə bir şey edir və hər birindən sonra səhifəni oxuyur. Yalnız Bragnan genişləndirməsində icazə verdiyiniz saytlarda. Həmişə soruşur: brauzerdə və ya Bragnanda bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu və həmin sayt üçün keçərlidir və orada etdiyi hər şeyi əhatə edir. Həmin saytda nə edə bilirsinizsə, o da edə bilər: göndərmək, almaq və ya silmək. Səhifənin ətrafında bir çərçivə işlədiyi zamanı göstərir, onu dayandırmaq üçün bir düymə ilə. Şifrə, kod və ya bank kartını heç vaxt doldurmur və belə bir şeyi saxlayan formanı heç vaxt göndərmir: o hissəni siz edirsiniz."
     }
   },
   "notFound": {
@@ -11360,6 +11405,12 @@
         "about": "Qoşulmuş xidmət (MCP) öz nəticəsini cavabın altında ayrıca səhifədə göstərə bilər: xəritə, plan, lövhə. Bu səhifə yalnız bu nəticəni alır və dəyişdirmək istədiyi şey üçün əvvəlcə şəxsdən soruşur.",
         "value_on": "Aktiv: səhifə cavabın altında göstərilir",
         "value_off": "Deaktiv: nəticələr mətn kimi göstərilir və əvvəlki ekranlar gizlədilir"
+      },
+      "feature_your_browser": {
+        "name": "İnsanların öz brauzerlərində hərəkət etmə",
+        "about": "Bragnan genişləndirməsi ilə köməkçi hər bir şəxsin öz brauzerində icazə verdiyi saytları oxuyur və istifadə edir, burada daxil olublar. Hər bir şəxs saytları orada bir-bir seçir və hərəkət etmək həmişə əvvəlcə onlardan soruşur. Bu saytlarda nə edə bilirlərsə, o da edə bilər: bunu yalnız yaxşı seçim edəcəyinə güvəndiyiniz insanlar üçün yandırın.",
+        "value_on": "Açıq: hər bir şəxs öz brauzerini birləşdirə bilər",
+        "value_off": "Bağlı: heç kimin brauzerinə çatmaq mümkün deyil"
       }
     },
     "amounts": {
@@ -12190,6 +12241,7 @@
       "memory_ingest": "Yaddaş üçün faylın oxunması",
       "memory_install_model": "Yaddaş axtarış modelinin quraşdırılması",
       "memory_sweep": "Yaddaşın təmizlənməsi",
+      "models_refresh": "Xidmətlərinizin hansı modelləri təklif etdiyinin yenidən oxunması",
       "notify_deliver": "Bildirişlərin göndərilməsi",
       "people_birthdays": "Ad günlərinin axtarılması",
       "robot_step": "Robotun təlimi",

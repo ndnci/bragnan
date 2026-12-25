@@ -60,13 +60,13 @@ impl ProviderRow {
             .collect()
     }
 
-    /// Its listed models for one use.
+    /// Its listed models for one use, those that are about to end last: the first may be picked for someone.
     pub fn listed_for(&self, wanted: ModelUse) -> Vec<String> {
-        self.listed()
-            .into_iter()
-            .filter(|m| m.uses.contains(&wanted))
-            .map(|m| m.id)
-            .collect()
+        let today = OffsetDateTime::now_utc().date();
+        let mut listed = self.listed();
+        listed.retain(|m| m.uses.contains(&wanted));
+        listed.sort_by_key(|m| crate::model_ends::ending(m, today));
+        listed.into_iter().map(|m| m.id).collect()
     }
 
     /// It answers messages: some services only create, and this server may only have models that do.

@@ -132,7 +132,7 @@ export function ServerQuestion({ id, asks, status }: { id: string; asks: ServerA
       const r = await unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id } },
-          body: { approve, all: false, reply: approve ? replyOf(asks, draft) : undefined },
+          body: { approve, all: false, reply: approve ? (replyOf(asks, draft) as never) : undefined },
         }),
       );
       setAnswered(r.status);

@@ -26,7 +26,7 @@ const signed = (o: unknown, by = secret) => {
   const document = JSON.stringify(o);
   return { document, signature: encoded(ed25519.sign(new TextEncoder().encode(document), by)), number: 11 };
 };
-const read = (o: unknown, by?: Uint8Array) => readOrder(signed(o, by), known, now);
+const read = (o: unknown, by?: typeof secret) => readOrder(signed(o, by), known, now);
 
 describe("an order", () => {
   it("is followed when the instance signed it, for this browser, now, for the first time", async () => {
