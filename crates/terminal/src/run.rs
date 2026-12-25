@@ -638,9 +638,42 @@ async fn settle(client: &mut Client, id: &str, body: &Value) -> Result<()> {
     }
 }
 
+/// Only the phone can answer what the assistant asks of it (ADR-0171): from here, the person says that it will not, or
+/// that it did. What still waits after that is asked again.
+async fn on_phone(client: &mut Client, a: &Approval, why: &str, ink: Ink) -> Result<Option<Said>> {
+    eprintln!(
+        "\n{} {}",
+        ink.warning("?"),
+        ink.bold("Your assistant asks your phone")
+    );
+    for line in why.lines() {
+        eprintln!("  {line}");
+    }
+    eprintln!(
+        "  Open the Bragnan app on your phone: it asks you there, and sends nothing before you say so."
+    );
+    loop {
+        eprintln!(
+            "  [Enter] once your phone has answered\n  [n] do not answer: the request goes on without it"
+        );
+        match ask::line("> ")?.as_deref() {
+            Some("n" | "N") => {
+                let body = json!({ "approve": false });
+                return settle(client, &a.id, &body).await.map(|()| Some(Said::Refuse));
+            }
+            Some("") => return Ok(Some(Said::Allow("once"))),
+            Some(_) => {}
+            None => return Ok(None),
+        }
+    }
+}
+
 /// One line per field of what a service asks. `None` when nobody answered.
 async fn reply(client: &mut Client, a: &Approval, question: &Value, ink: Ink) -> Result<Option<Said>> {
     let words = |v: &Value| clean(v.as_str().unwrap_or_default());
+    if question["phone"].is_object() {
+        return on_phone(client, a, &words(&question["phone"]["why"]), ink).await;
+    }
     eprintln!(
         "\n{} {}",
         ink.warning("?"),

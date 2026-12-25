@@ -291,6 +291,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_mcp_screens",
       "options.units.feature_recordings",
       "options.units.feature_your_browser",
+      "options.units.feature_your_phone",
     ],
   },
   {

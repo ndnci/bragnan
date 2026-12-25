@@ -515,5 +515,27 @@
     "openSettings": "Open this phone’s settings",
     "old": "What shows web pages on this phone is too old to listen for a phrase. On Android, update “Android System WebView” in the Play Store; on an iPhone, update iOS. Then try again.",
     "failed": "What listens for the phrase did not start. Check that this phone reaches your instance, then try again."
+  },
+  "phoneAsks": {
+    "title": "Your assistant asks this phone",
+    "get": {
+      "where": "Find where I am",
+      "contact": "Choose a contact",
+      "events": "Look at my events",
+      "add_event": "Open the calendar"
+    },
+    "willSend": "This is all that is sent, once:",
+    "place": "The position of this phone, within {meters} m",
+    "noEvents": "Nothing in these days.",
+    "events": "{count, plural, one {# event} other {# events}}",
+    "allDay": "All day",
+    "send": "Send",
+    "decline": "Do not answer",
+    "sent": "Sent to your assistant.",
+    "declined": "Not sent.",
+    "notAllowed": "This phone does not let Bragnan see this. You can change it in its settings.",
+    "openSettings": "Open the settings",
+    "failed": "This phone could not give it. Try again, or do not answer.",
+    "unavailable": "This version of the app cannot do this."
   }
 }

@@ -36,6 +36,7 @@ pub mod mcp;
 pub mod media;
 pub mod memory;
 pub mod my_browser;
+pub mod my_phone;
 pub mod needs;
 pub mod office;
 pub mod papers;
@@ -260,7 +261,7 @@ pub enum ToolError {
 /// What a service asks during a call.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ServerAsks {
-    pub asks: bragnan_mcp::modern::Asks,
+    pub asks: crate::asks::Asks,
     /// The service's own, given back with the answer.
     pub state: Option<String>,
 }
@@ -271,6 +272,7 @@ impl ToolError {
         match self {
             Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) | Self::Full(m, _) => m,
             Self::Missing(m) => m.why(),
+            Self::Asks(a) if a.asks.phone.is_some() => "It asks you on your phone first.",
             Self::Asks(_) => "The service asks you something first.",
         }
     }
@@ -288,6 +290,9 @@ impl ToolError {
         match self {
             Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) => m.clone(),
             Self::Missing(m) => m.told(),
+            Self::Asks(a) if a.asks.phone.is_some() => {
+                "Only the person can answer this, on their phone, and nobody can be asked from here.".into()
+            }
             Self::Asks(_) => {
                 "The service asks the user something first, which cannot be answered from here. \
                               Nothing was done."
@@ -968,6 +973,7 @@ impl Registry {
             .chain(skills::all(Learning::Propose.into()))
             .chain(settings::all())
             .chain(show::all())
+            .chain(my_phone::all())
             .chain(views::all())
             .chain(research::all())
         {
@@ -1049,6 +1055,7 @@ mod tests {
                 + skills::all(Learning::Propose.into()).len()
                 + settings::all().len()
                 + show::all().len()
+                + my_phone::all().len()
                 + views::all().len()
                 + research::all().len()
         );

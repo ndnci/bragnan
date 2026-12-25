@@ -69,6 +69,7 @@ export const OPTION_CARDS = {
     "feature_mcp_screens",
     "feature_recordings",
     "feature_your_browser",
+    "feature_your_phone",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [

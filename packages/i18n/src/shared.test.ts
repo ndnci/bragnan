@@ -151,6 +151,7 @@ function shared() {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
             },
+            phoneWant: web.run.phone.want,
             computers: {
               ...only(
                 web.computers,

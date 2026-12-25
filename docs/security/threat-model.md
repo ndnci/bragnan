@@ -446,6 +446,11 @@ style attributes. A style injection could change how a page looks, but it cannot
   instance could read, without a question, the sites set to **Never to read**, and nothing more. What stays: a page can
   still mislead the assistant within the request and the site that the person accepted, and a private field that a page
   names in an unusual way is not recognized.
+- **What the assistant asks of a phone** ([ADR-0171](../architecture/adr/0171-asking-the-phone.md)) is read when the person
+  presses a button, and sent when they press a second one, once they saw all of it. No mode of autonomy answers instead.
+  The app has no access in the background, and cannot write contacts nor calendars. A page that misleads the assistant can
+  make it ask for a place or a contact with a false reason: the person reads that reason and what would be sent, and what
+  was sent is then in the request, where the rules on addresses that carry data to a site apply.
 
 - The health center shows instance details (disk, memory, workers, settings) to administrators
   only. The diagnostics export is administrator-only and redacted: settings say only whether they

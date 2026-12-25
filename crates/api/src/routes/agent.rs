@@ -314,8 +314,8 @@ pub struct ApprovalDto {
     /// The request keeps asking for addresses, and nothing lets it search the web here.
     pub search_missing: bool,
     /// A connected service asks the person something, instead of an approval: answered with `reply`, or
-    /// declined with `approve: false`.
-    pub question: Option<bragnan_mcp::modern::Asks>,
+    /// declined with `approve: false`. With `phone`, the assistant asks the person's phone.
+    pub question: Option<bragnan_agent::asks::Asks>,
     #[schema(format = DateTime)]
     pub expires_at: String,
     #[schema(format = DateTime)]

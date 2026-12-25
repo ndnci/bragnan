@@ -23,6 +23,7 @@ import { useToolTitle } from "@/lib/tools";
 import { CodeBlock } from "../answer/CodeBlock";
 import { InfoBadge } from "../Explain";
 import { useNotify } from "../panels/ui";
+import { PhoneQuestion } from "./PhoneQuestion";
 import { ServerQuestion } from "./ServerQuestion";
 
 /** What the card needs of a request for approval, wherever it comes from. */
@@ -41,9 +42,15 @@ export interface Asked {
   searchMissing: boolean;
 }
 
-/** What waits for the person: an action to allow, or a question of a connected service. */
+/** What waits for the person: an action to allow, a question of a connected service, or one for their phone. */
 export function ApprovalCard(props: Parameters<typeof ActionCard>[0]) {
   const [first] = props.asked;
+  if (first.question?.phone)
+    return (
+      <PhoneQuestion key={first.id} id={first.id} asks={first.question.phone}>
+        {props.children}
+      </PhoneQuestion>
+    );
   if (first.question)
     return (
       <ServerQuestion key={first.id} id={first.id} asks={first.question}>

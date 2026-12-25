@@ -177,6 +177,8 @@ pub struct Texts {
     pub approval_body: &'static str,
     /// `{name}`: a connected service that asks the person something in the middle of an action.
     pub question_title: &'static str,
+    /// The assistant asks the person's phone for something (ADR-0171).
+    pub phone_title: &'static str,
     /// `{name}`: a web API the assistant proposes to connect waits for the person's decision (ADR-0089).
     pub api_title: &'static str,
     pub api_body: &'static str,
@@ -275,6 +277,8 @@ pub struct ChatTexts {
     pub approvals_hands: &'static str,
     /// Before what a connected service asks. Answered in the app only.
     pub question: &'static str,
+    /// The assistant asks the person's phone: only its app can answer.
+    pub phone: &'static str,
     /// `{summary}`: what the assistant wants to do.
     pub asks: &'static str,
     /// `{summary}`

@@ -3,6 +3,8 @@
  * is wrong with them, and what is sent. The web and the phone draw it, the rules are here.
  */
 
+import type { PhoneAsks } from "./phone";
+
 export interface QuestionChoice {
   value: string;
   title: string;
@@ -34,6 +36,8 @@ export interface Question {
 export interface ServerAsks {
   server: string;
   questions: Question[];
+  /** The assistant asks the person's phone, instead of a service that asks them (ADR-0171). */
+  phone?: PhoneAsks | null;
 }
 
 /** The value of a field while it is written: a date with its time is `YYYY-MM-DDTHH:MM`, on the clock here. */
@@ -46,7 +50,8 @@ export type Problem = "required" | "out_of_range" | "invalid";
 /** What an event says, when it is a question. */
 export function readAsks(v: unknown): ServerAsks | null {
   const a = v as ServerAsks | null | undefined;
-  return a && typeof a.server === "string" && Array.isArray(a.questions) && a.questions.length > 0 ? a : null;
+  const asks = a && typeof a.server === "string" && Array.isArray(a.questions);
+  return asks && (a.questions.length > 0 || a.phone) ? a : null;
 }
 
 const two = (n: number) => String(n).padStart(2, "0");

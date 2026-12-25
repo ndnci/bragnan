@@ -341,7 +341,8 @@ async fn an_answer_is_shared_by_link_unless_it_is_off() {
             "office_files",
             "tasks_alone",
             "mcp_screens",
-            "recordings"
+            "recordings",
+            "your_phone"
         ]),
         "{me}"
     );

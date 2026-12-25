@@ -143,6 +143,17 @@
       "sensitive": true,
       "section": "features",
       "tools": ["my_browser_read", "my_browser_act"]
+    },
+    {
+      "id": "your_phone",
+      "name": "Asking people's phones",
+      "about": "Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not",
+      "group": "web",
+      "switch": "own",
+      "default": true,
+      "sensitive": false,
+      "section": "features",
+      "tools": ["my_phone"]
     }
   ]
 }

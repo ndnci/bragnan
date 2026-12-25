@@ -11,6 +11,7 @@ import {
   IconLink,
   IconMicrophone,
   IconNotes,
+  IconDeviceMobileQuestion,
   IconPointer,
   IconScan,
   IconSearch,
@@ -49,6 +50,7 @@ const ICONS: Record<string, Icon> = {
   mcp_screens: IconAppWindow,
   recordings: IconNotes,
   your_browser: IconPointer,
+  your_phone: IconDeviceMobileQuestion,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

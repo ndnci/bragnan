@@ -133,6 +133,7 @@ export const TOOL_GROUPS = {
     "computer_act",
     "my_browser_read",
     "my_browser_act",
+    "my_phone",
   ],
   apps: [
     "app_authoring_guide",

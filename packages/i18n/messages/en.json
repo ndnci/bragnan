@@ -1933,6 +1933,19 @@
         "invalid": "This value is not valid."
       }
     },
+    "phone": {
+      "title": "Your assistant asks your phone",
+      "hint": "Open the Bragnan app on your phone: it asks you there, shows what would be sent, and sends nothing before you say so.",
+      "decline": "Do not answer",
+      "want": {
+        "where": "Where your phone is, within about a kilometer",
+        "wherePrecise": "Exactly where your phone is",
+        "contact": "A contact that you choose",
+        "contactNamed": "A contact that you choose: {name}",
+        "events": "What your phone's calendars hold, from {from} to {to}",
+        "add_event": "An event to add to your phone's calendar"
+      }
+    },
     "screen": {
       "title": "Screen of {server}",
       "sites": "it may use {sites}",
@@ -10206,7 +10219,8 @@
       "app_page_connect": "Connect an app to an API",
       "delete_requests": "Delete requests",
       "my_browser_read": "Read pages in my browser",
-      "my_browser_act": "Act in my browser"
+      "my_browser_act": "Act in my browser",
+      "my_phone": "Ask my phone"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -10339,7 +10353,8 @@
       "app_page_connect": "Chooses which of your API connections an app goes through.",
       "delete_requests": "Deletes past requests you choose, with their answers.",
       "my_browser_read": "Opens and reads pages in your own browser, on the sites you allowed there.",
-      "my_browser_act": "Presses, writes and chooses in the pages of your own browser, on the sites where you allowed it."
+      "my_browser_act": "Presses, writes and chooses in the pages of your own browser, on the sites where you allowed it.",
+      "my_phone": "Asks your phone for a place, a contact or events, and you send it or not."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -10472,7 +10487,8 @@
       "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app.",
       "delete_requests": "Deletes the requests you ask it to delete, for example the copies of one you sent several times, each with its answer and its steps. This is for good, and it shows you the list first. What they made, such as files or tasks, and your memories stay. It cannot delete the request it is answering, nor one that is still at work.",
       "my_browser_read": "Lists the tabs that show a site you allowed, opens a page of such a site in a new tab, and reads its text. It is your own browser: the site knows you as when you visit it. Only the sites you chose in the Bragnan extension; it does not see your other tabs, your history or your cookies. It asks you as you chose for each site, there or in Bragnan, and your yes holds for that request, {$computerLookMinutes} minutes at most. It never reads what is in a field for a password, a code or a bank card.",
-      "my_browser_act": "Presses a button, fills in a field, chooses in a list, scrolls or goes back in a page of your own browser, one thing at a time, and reads the page after each one. Only on the sites where you allowed it, in the Bragnan extension. It always asks: your yes, in the browser or in Bragnan, holds for that request and that site, {$computerLookMinutes} minutes at most, and covers all that it does there for it. What you can do on that site, it can do too: send, buy or delete. A frame around the page says when it works, with a button to stop it. It never fills in a password, a code or a bank card, and never sends a form that holds one: you do that part."
+      "my_browser_act": "Presses a button, fills in a field, chooses in a list, scrolls or goes back in a page of your own browser, one thing at a time, and reads the page after each one. Only on the sites where you allowed it, in the Bragnan extension. It always asks: your yes, in the browser or in Bragnan, holds for that request and that site, {$computerLookMinutes} minutes at most, and covers all that it does there for it. What you can do on that site, it can do too: send, buy or delete. A frame around the page says when it works, with a button to stop it. It never fills in a password, a code or a bank card, and never sends a form that holds one: you do that part.",
+      "my_phone": "Asks the Bragnan app on your phone for one thing: where it is, a contact that you choose, what its calendars hold for {$phoneDays} days at most, or an event to add. The app says why, shows what would be sent, and sends it only when you press the button: nothing is given by itself, and it works only while you use the app. Without your exact position being asked for, it is rounded to about a kilometer. The question waits a day, then the request goes on without it."
     }
   },
   "notFound": {
@@ -11399,6 +11415,12 @@
         "about": "With the Bragnan extension, the assistant reads and uses the sites that each person allows in their own browser, where they are signed in. Each person chooses the sites there, one by one, and acting always asks them first. What they can do on these sites, it can do too: only turn this on for people you trust to choose well.",
         "value_on": "On: each person may connect their browser",
         "value_off": "Off: nobody's browser can be reached"
+      },
+      "feature_your_phone": {
+        "name": "Asking people's phones",
+        "about": "The assistant can ask the phone app for what only the phone has: where it is, a contact, what its calendars hold, or an event to add. The app shows what is asked and why, and each person sends it or not. Nothing is given by itself, and nobody's phone is followed.",
+        "value_on": "On: the assistant may ask, each person decides",
+        "value_off": "Off: phones are never asked"
       }
     },
     "amounts": {

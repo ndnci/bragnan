@@ -384,6 +384,10 @@ Once an administrator turns it on, the assistant can also read and use pages in 
 you allow one by one in the extension, where you are signed in. Acting always asks you first.
 ([Your own browser](browser.md))
 
+When something is only on your phone, the assistant asks the app for it: where you are, a contact, what your
+calendars hold, or an event to add. You see why, and what would be sent, before you send it.
+([What your assistant can ask your phone](../operations/mobile.md#what-your-assistant-can-ask-your-phone))
+
 ## For administrators
 
 - [Health center](../operations/health.md) and diagnostics
