@@ -1,6 +1,7 @@
 //! What the installer was told to add to a new instance, asked for once when the first account is made,
 //! from the terminal or from the browser: the science kits (ADR-0100), the model of memory search
-//! (ADR-0062) and which browser the assistant has (ADR-0153). The worker downloads them in the background.
+//! (ADR-0062), which browser the assistant has (ADR-0153) and how the home screen is arranged (ADR-0156). The
+//! worker downloads what has to be, in the background.
 
 use bragnan_core::config::Config;
 use bragnan_core::error::Error;
@@ -19,6 +20,7 @@ pub enum Missed {
     Kit(String, Error),
     MemorySearch(Error),
     Browser(Error),
+    Layout(Error),
 }
 
 impl std::fmt::Display for Missed {
@@ -37,6 +39,11 @@ impl std::fmt::Display for Missed {
             Self::Browser(e) => write!(
                 f,
                 "The browser you chose was not saved ({}): choose it in Administration, Instance.",
+                e.message
+            ),
+            Self::Layout(e) => write!(
+                f,
+                "The arrangement of the home screen was not saved ({}): choose it in Administration, Instance.",
                 e.message
             ),
         }
@@ -59,28 +66,43 @@ pub async fn ask(cfg: &Config, db: &Db, store: &Store, owner: Uuid) -> Vec<Misse
     missed
 }
 
-/// The setting that says which browser the assistant has.
-const BROWSER: &str = "browser_engine";
-
-/// Saves the browser the installer was told, as the owner who was just created. Its image is only downloaded once
-/// an administrator turns the browser on.
-pub async fn browser(cfg: &Config, db: &Db, envelope: &Envelope, owner: Scope) -> Result<(), Missed> {
-    let Some(engine) = cfg
+/// Saves the settings the installer was told, as the owner who was just created: which browser the assistant has
+/// (its image is only downloaded once an administrator turns the browser on) and how the home screen is arranged.
+pub async fn settings(cfg: &Config, db: &Db, envelope: &Envelope, owner: Scope) -> Vec<Missed> {
+    let mut missed = Vec::new();
+    let browser = cfg
         .install_browser
-        .as_ref()
-        .filter(|b| *b != bragnan_core::browser_engines::AUTO)
-    else {
+        .as_deref()
+        .filter(|b| *b != bragnan_core::browser_engines::AUTO);
+    if let Some(engine) = browser
+        && let Err(e) = start_from(db, envelope, owner, "browser_engine", "engine", engine).await
+    {
+        missed.push(Missed::Browser(e));
+    }
+    let layout = cfg.install_layout.filter(|l| *l != bragnan_core::layouts::FIRST);
+    if let Some(id) = layout
+        && let Err(e) = start_from(db, envelope, owner, "home_layout", "value", id).await
+    {
+        missed.push(Missed::Layout(e));
+    }
+    missed
+}
+
+async fn start_from(
+    db: &Db,
+    envelope: &Envelope,
+    owner: Scope,
+    setting: &str,
+    field: &'static str,
+    value: &str,
+) -> Result<(), Error> {
+    let Some(unit) = bragnan_settings::catalog::unit(setting) else {
         return Ok(());
     };
-    let Some(unit) = bragnan_settings::catalog::unit(BROWSER) else {
-        return Ok(());
-    };
-    let values = bragnan_settings::Values::from([("engine", Zeroizing::new(engine.clone()))]);
-    let mut tx = db.scoped(owner).await.map_err(Missed::Browser)?;
-    bragnan_settings::save(&mut tx, envelope, owner, unit, &values)
-        .await
-        .map_err(Missed::Browser)?;
-    tx.commit().await.map_err(|e| Missed::Browser(db_err(e)))
+    let values = bragnan_settings::Values::from([(field, Zeroizing::new(value.to_owned()))]);
+    let mut tx = db.scoped(owner).await?;
+    bragnan_settings::save(&mut tx, envelope, owner, unit, &values).await?;
+    tx.commit().await.map_err(db_err)
 }
 
 #[cfg(test)]

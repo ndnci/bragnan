@@ -333,6 +333,9 @@ pub struct Config {
     /// The browser the installer was told (`BRAGNAN_INSTALL_BROWSER`, ADR-0153): the setting `browser_engine` starts
     /// from it when the first account is made, and is changed in Administration afterwards.
     pub install_browser: Option<String>,
+    /// How the installer was told to arrange the home screen (`BRAGNAN_INSTALL_LAYOUT`, ADR-0156): the setting
+    /// `home_layout` starts from it when the first account is made, and is changed in Administration afterwards.
+    pub install_layout: Option<&'static str>,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `mode`, `off`, `propose`, `apply` or `all`).
     pub learning: LearningRule,
     /// Whether requests are filed under topics by themselves, for who chose nothing.
@@ -1453,6 +1456,13 @@ impl Config {
                 reason: format!("must be one of {}", crate::browser_engines::CHOICES.join(", ")),
             });
         }
+        let install_layout = match get("BRAGNAN_INSTALL_LAYOUT").as_deref().map(str::trim) {
+            None | Some("") => None,
+            Some(id) => Some(crate::layouts::find(id).ok_or_else(|| ConfigError::Invalid {
+                key: "BRAGNAN_INSTALL_LAYOUT",
+                reason: format!("must be one of {}", crate::layouts::LAYOUTS.join(", ")),
+            })?),
+        };
         let learning = match get("BRAGNAN_LEARNING").as_deref().map(str::trim) {
             None | Some("") => LearningRule::ByMode,
             Some(value) => LearningRule::parse(value).ok_or_else(|| ConfigError::Invalid {
@@ -1803,6 +1813,7 @@ impl Config {
             install_kits,
             install_memory_search,
             install_browser,
+            install_layout,
             learning,
             topics,
             home_layout,
@@ -4032,6 +4043,24 @@ mod tests {
             Some("light")
         );
         assert!(chosen("netscape").is_err());
+    }
+
+    #[test]
+    fn the_installer_says_how_the_home_screen_is_arranged() {
+        let chosen = |value: &str| {
+            cfg(&[
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_INSTALL_LAYOUT", value),
+            ])
+            .map(|c| c.install_layout)
+        };
+        assert_eq!(chosen("").unwrap_or_else(|e| panic!("{e}")), None);
+        assert_eq!(
+            chosen(" classic ").unwrap_or_else(|e| panic!("{e}")),
+            Some("classic")
+        );
+        assert!(chosen("upside-down").is_err());
     }
 
     #[test]

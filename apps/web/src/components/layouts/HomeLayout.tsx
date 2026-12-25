@@ -7,7 +7,7 @@ import { useState } from "react";
 import { usePhoneLayout, useWideLayout } from "@/lib/preferences";
 import { usePhone } from "@/lib/screen";
 import { useUi } from "@/lib/store";
-import { LayoutSketch } from "./LayoutSketch";
+import { LayoutPicture } from "./LayoutPicture";
 import type { Screen } from "./LayoutsWindow";
 
 const LayoutsWindow = dynamic(() => import("./LayoutsWindow"));
@@ -51,7 +51,7 @@ export function HomeLayout() {
           <div key={screen} className="flex min-w-0 items-end gap-2.5" data-screen={screen}>
             <div className="flex w-24 shrink-0 justify-center">
               <div className={screen === "phone" ? "w-9" : "w-full"}>
-                <LayoutSketch layout={layout} phone={screen === "phone"} />
+                <LayoutPicture layout={layout} phone={screen === "phone"} />
               </div>
             </div>
             <div className="min-w-0">

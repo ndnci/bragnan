@@ -127,8 +127,7 @@ pub async fn bootstrap(
         tenant_id: out.tenant_id,
         user_id: out.user_id,
     };
-    if let Err(missed) =
-        bragnan_agent::first_install::browser(&state.cfg, &state.db, &state.envelope, owner).await
+    for missed in bragnan_agent::first_install::settings(&state.cfg, &state.db, &state.envelope, owner).await
     {
         tracing::error!("{missed}");
     }

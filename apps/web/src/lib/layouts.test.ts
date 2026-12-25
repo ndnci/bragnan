@@ -10,6 +10,7 @@ import {
   PHONE_FRAME,
   phoneLayoutOf,
   PHONES,
+  pictureOf,
   SAME,
   traitsOf,
   withSphere,
@@ -116,5 +117,18 @@ describe("the arrangements of the home screen", () => {
     expect(Object.keys(phone.names)).toEqual(PHONES.map((l) => l.id));
     expect(Object.keys(phone.hints)).toEqual(PHONES.map((l) => l.id));
     expect(Object.keys(names)).toHaveLength(LAYOUTS.length);
+  });
+});
+
+describe("pictures of the arrangements", () => {
+  const taken = new Set(["classic", "phone-focus"]);
+  it("one that was taken has its address, in both themes", () => {
+    expect(pictureOf("classic", false, "dark", taken)).toBe("/layouts/classic-dark.webp");
+    expect(pictureOf("focus", true, "light", taken)).toBe("/layouts/phone-focus-light.webp");
+  });
+  it("one that was not is drawn", () => {
+    expect(pictureOf("focus", false, "light", taken)).toBeUndefined();
+    expect(pictureOf("classic", true, "light", taken)).toBeUndefined();
+    expect(pictureOf("classic", false, "light", new Set())).toBeUndefined();
   });
 });

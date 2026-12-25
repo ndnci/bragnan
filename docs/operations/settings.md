@@ -135,6 +135,11 @@ Which [browser](sandbox.md#which-browser) the assistant has is in **Administrati
 `BRAGNAN_INSTALL_BROWSER` (`auto`, `full`, `light`, `chrome` or `text`), which the installer writes, is only read when the
 first account is made.
 
+## The home screen
+
+How the home screen is arranged for who chose nothing is in **Administration → Instance → Home screen**.
+`BRAGNAN_INSTALL_LAYOUT`, which the installer writes (`--layout classic`), is only read when the first account is made.
+
 ## Science kits
 
 Which [science kits](kits.md) the workshop has is in **Administration → Science kits**. `BRAGNAN_INSTALL_KITS`

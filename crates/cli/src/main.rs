@@ -719,8 +719,8 @@ async fn main() -> anyhow::Result<()> {
                 tenant_id: out.tenant_id,
                 user_id: out.user_id,
             };
-            if cfg.install_browser.is_some() {
-                admin::install_browser(&cfg, &db, scope).await;
+            if cfg.install_browser.is_some() || cfg.install_layout.is_some() {
+                admin::install_settings(&cfg, &db, scope).await;
             }
             // The session issued with the account is not needed here: sign in from the browser.
             bragnan_identity::session::revoke(&db, scope, out.session.id).await?;

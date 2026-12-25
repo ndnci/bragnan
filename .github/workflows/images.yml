@@ -78,6 +78,12 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ${{ env.IMAGE }}
+      # What the window that chooses an arrangement shows, taken from the app itself (ADR-0156).
+      - name: Pictures of the arrangements of the home screen
+        if: matrix.image == 'web'
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-pil
+          scripts/screenshots/layouts.sh
       - id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:

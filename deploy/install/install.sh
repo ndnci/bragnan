@@ -206,6 +206,12 @@ The assistant's browser (docs/operations/sandbox.md, The browser)
                         with a terminal a first install asks. It is downloaded once an administrator
                         turns the browser on, and changed in Administration, Instance
 
+The home screen (docs/guide/what-is-bragnan.md)
+  --layout NAME         how it is arranged for who has not chosen: presence (the default),
+                        presence-thread, presence-wide, classic, workbench, workbench-flow or focus.
+                        With a terminal a first install asks and shows each. Changed in
+                        Administration, Instance; everyone chooses their own in My Bragnan
+
 The first administrator
   --admin-email E       create them at the end of the install (with a terminal the installer
   --admin-name N        asks; without one, these three create them, or a setup link is printed).
@@ -243,11 +249,205 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION=""
-LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-" INSTALL_BROWSER=""
+LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-" INSTALL_BROWSER="" INSTALL_LAYOUT=""
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
 # The browsers of contracts/browser-engines.json, and the memory from which the complete one suits a server.
 BROWSERS="auto full light chrome text"
+# How the home screen can be arranged (contracts/layouts.json).
+# <layouts> written by scripts/layout-art.mjs
+LAYOUTS="presence presence-thread presence-wide classic workbench workbench-flow focus"
+about_layout() { # its name and what it is
+  case "$1" in
+    presence) printf '%s' 'Presence: The sphere in the middle, and one answer at a time. Arrows go to the other questions of the topic.' ;;
+    presence-thread) printf '%s' 'Presence, as a thread: The sphere at the top. Under it, every question of the topic and its answer, one after the other: scroll up to read the earlier ones.' ;;
+    presence-wide) printf '%s' 'Presence, wide: On a wide screen, the sphere, its steps and what it is doing stay on the left. The answer has all the room on the right.' ;;
+    classic) printf '%s' 'Classic: Your requests in a column that folds, the conversation as a thread in the middle, the message box under it. No sphere.' ;;
+    workbench) printf '%s' 'Workbench: Your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.' ;;
+    workbench-flow) printf '%s' 'Workbench, in one piece: The same as Workbench, without the lines: the conversation and the answer are one page.' ;;
+    focus) printf '%s' 'Reading: One large answer and nothing else. Your requests are behind a button above the message box.' ;;
+  esac
+}
+draw_layout() {
+  case "$1" in
+    presence) cat <<'DRAWING'
+╭────────────────────────────────────────────────────────────────╮
+│                                                                │
+│                                                                │
+│                              ▄▄▄▄                              │
+│                            ▄██████▄                            │
+│  ▒▒▒▒▒▒▒▒▒▒▒               ████████                            │
+│                            ▀██████▀                            │
+│  ▒▒▒▒▒▒▒▒▒▒▒                 ▀▀▀▀                              │
+│                        ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                        │
+│  ▒▒▒▒▒▒▒▒▒▒▒                                                   │
+│                  ────────────────────────────                  │
+│  ▒▒▒▒▒▒▒▒▒▒▒     ────────────────────────────                  │
+│                  ────────────────────────────                  │
+│  ▒▒▒▒▒▒▒▒▒▒▒     ────────────────────────────                  │
+│                  ────────────────────────────                  │
+│  ▒▒▒▒▒▒▒▒▒▒▒     ────────────────────────────                  │
+│                  ──────────────────                            │
+│                  ╔══════════════════════════╗                  │
+│                  ║                          ║                  │
+│                  ╚══════════════════════════╝                  │
+│                                                                │
+╰────────────────────────────────────────────────────────────────╯
+DRAWING
+      ;;
+    presence-thread) cat <<'DRAWING'
+╭────────────────────────────────────────────────────────────────╮
+│                                                                │
+│                             ▄████▄                             │
+│                             ██████                             │
+│                             ▀████▀                             │
+│  ▒▒▒▒▒▒▒▒▒▒▒                                                   │
+│                               ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  │
+│  ▒▒▒▒▒▒▒▒▒▒▒     ────────────────────────────                  │
+│                  ────────────────────────────                  │
+│  ▒▒▒▒▒▒▒▒▒▒▒     ────────────────────────────                  │
+│                  ──────────────────                            │
+│  ▒▒▒▒▒▒▒▒▒▒▒                     ▓▓▓▓▓▓▓▓▓▓▓▓                  │
+│                                                                │
+│  ▒▒▒▒▒▒▒▒▒▒▒     ────────────────────────────                  │
+│                  ────────────────────────────                  │
+│  ▒▒▒▒▒▒▒▒▒▒▒     ────────────────────────────                  │
+│                  ──────────────────                            │
+│                  ╔══════════════════════════╗                  │
+│                  ║                          ║                  │
+│                  ╚══════════════════════════╝                  │
+│                                                                │
+╰────────────────────────────────────────────────────────────────╯
+DRAWING
+      ;;
+    presence-wide) cat <<'DRAWING'
+╭────────────────────────────────────────────────────────────────╮
+│                                                                │
+│                                                                │
+│                                      ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓          │
+│                ░░░░░░░░░░░░                                    │
+│  ▒▒▒▒▒▒▒▒▒▒▒   ░░░░░░░░░░░░  ────────────────────────────────  │
+│                ░░░░░░░░░░░░  ────────────────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒   ░░░░░░░░░░░░  ────────────────────────────────  │
+│                              ────────────────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒       ▄▄▄       ────────────────────────────────  │
+│                  ███████     ────────────────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒     ███████     ────────────────────────────────  │
+│                  ███████     ────────────────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒       ▀▀▀       ────────────────────────────────  │
+│                              ────────────────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒   • • • • • •   ────────────────────────────────  │
+│                              ────────────────────              │
+│                              ╔══════════════════════════════╗  │
+│                              ║                              ║  │
+│                              ╚══════════════════════════════╝  │
+│                                                                │
+╰────────────────────────────────────────────────────────────────╯
+DRAWING
+      ;;
+    classic) cat <<'DRAWING'
+╭────────────────────────────────────────────────────────────────╮
+│             ┊                                                  │
+│             ┊                                                  │
+│             ┊                           ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓        │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                                                  │
+│             ┊        ──────────────────────────────────        │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊        ──────────────────────────────────        │
+│             ┊        ──────────────────────────────────        │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊        ─────────────────────                     │
+│             ┊                               ▓▓▓▓▓▓▓▓▓▓▓        │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                                                  │
+│             ┊        ──────────────────────────────────        │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊        ──────────────────────────────────        │
+│             ┊        ──────────────────────────────────        │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊        ──────────────────────────────────        │
+│             ┊        ──────────────────────────────────        │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊        ─────────────────────                     │
+│             ┊        ╔════════════════════════════════╗        │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊        ║                                ║        │
+│             ┊        ╚════════════════════════════════╝        │
+│             ┊                                                  │
+╰────────────────────────────────────────────────────────────────╯
+DRAWING
+      ;;
+    workbench) cat <<'DRAWING'
+╭────────────────────────────────────────────────────────────────╮
+│             ┊                       ┊                          │
+│             ┊                       ┊                          │
+│             ┊          ▓▓▓▓▓▓▓▓▓▓▓  ┊   ░░░░░░░░░░░░░░░░░░░    │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                       ┊   ░░░░░░░░░░░░░░░░░░░    │
+│             ┊  ───────────────      ┊   ░░░░░░░░░░░░░░░░░░░    │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊  ───────────────      ┊   ░░░░░░░░░░░░░░░░░░░    │
+│             ┊  ──────────           ┊   ░░░░░░░░░░░░░░░░░░░    │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                       ┊   ░░░░░░░░░░░░░░░░░░░    │
+│             ┊            ▓▓▓▓▓▓▓▓▓  ┊                          │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                       ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈│
+│             ┊  ───────────────      ┊                          │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊  ───────────────      ┊  ──────────────────────  │
+│             ┊  ──────────           ┊  ──────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                       ┊  ──────────────────────  │
+│             ┊                       ┊  ──────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                       ┊  ──────────────────────  │
+│             ┊  ╔═════════════════╗  ┊  ──────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊  ║                 ║  ┊  ──────────────────────  │
+│             ┊  ╚═════════════════╝  ┊  ──────────────          │
+│             ┊                       ┊                          │
+╰────────────────────────────────────────────────────────────────╯
+DRAWING
+      ;;
+    workbench-flow) cat <<'DRAWING'
+╭────────────────────────────────────────────────────────────────╮
+│             ┊                                                  │
+│             ┊                                                  │
+│             ┊          ▓▓▓▓▓▓▓▓▓▓▓      ░░░░░░░░░░░░░░░░░░░    │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                           ░░░░░░░░░░░░░░░░░░░    │
+│             ┊  ───────────────          ░░░░░░░░░░░░░░░░░░░    │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊  ───────────────          ░░░░░░░░░░░░░░░░░░░    │
+│             ┊  ──────────               ░░░░░░░░░░░░░░░░░░░    │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                           ░░░░░░░░░░░░░░░░░░░    │
+│             ┊            ▓▓▓▓▓▓▓▓▓                             │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                          ──────────────────────  │
+│             ┊  ───────────────         ──────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊  ───────────────         ──────────────────────  │
+│             ┊  ──────────              ──────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                          ──────────────────────  │
+│             ┊                          ──────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊                          ──────────────────────  │
+│             ┊  ╔═════════════════╗     ──────────────────────  │
+│  ▒▒▒▒▒▒▒▒▒▒▒┊  ║                 ║     ──────────────────────  │
+│             ┊  ╚═════════════════╝     ──────────────          │
+│             ┊                                                  │
+╰────────────────────────────────────────────────────────────────╯
+DRAWING
+      ;;
+    focus) cat <<'DRAWING'
+╭────────────────────────────────────────────────────────────────╮
+│                                                                │
+│                                                                │
+│                        ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                        │
+│                                                                │
+│         ──────────────────────────────────────────────         │
+│         ──────────────────────────────────────────────         │
+│         ──────────────────────────────────────────────         │
+│         ──────────────────────────────────────────────         │
+│         ──────────────────────────────────────────────         │
+│         ──────────────────────────────────────────────         │
+│         ──────────────────────────────────────────────         │
+│         ──────────────────────────────────────────────         │
+│         ──────────────────────────────────────────────         │
+│         ────────────────────────────                           │
+│                           • • • • •                            │
+│                                                                │
+│         ╔════════════════════════════════════════════╗         │
+│         ║                                            ║         │
+│         ╚════════════════════════════════════════════╝         │
+│                                                                │
+╰────────────────────────────────────────────────────────────────╯
+DRAWING
+      ;;
+  esac
+}
+# </layouts>
 BROWSER_FULL_FROM_MB=6000
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
@@ -332,6 +532,7 @@ while [ $# -gt 0 ]; do
     --kits) need_value "$@"; INSTALL_KITS="${2//,/ }"; shift ;;
     --no-kits) INSTALL_KITS="" ;;
     --browser) need_value "$@"; INSTALL_BROWSER="$2"; shift ;;
+    --layout) need_value "$@"; INSTALL_LAYOUT="$2"; shift ;;
     --manager) MANAGER=1 ;;
     --no-manager) MANAGER=-1 ;;
     --admin-email) need_value "$@"; ADMIN_EMAIL="$2"; shift ;;
@@ -362,6 +563,8 @@ if [ "$INSTALL_KITS" != - ]; then
 fi
 [ -z "$INSTALL_BROWSER" ] || [[ " $BROWSERS " == *" $INSTALL_BROWSER "* ]] ||
   die "--browser takes one of: ${BROWSERS// /, }"
+[ -z "$INSTALL_LAYOUT" ] || [[ " $LAYOUTS " == *" $INSTALL_LAYOUT "* ]] ||
+  die "--layout takes one of: ${LAYOUTS// /, }"
 case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;; esac
 [ -z "$HTTP_PORT" ] || [[ "$HTTP_PORT" =~ ^[0-9]+$ && "$HTTP_PORT" -ge 1 && "$HTTP_PORT" -le 65535 ]] ||
   die "--http-port is a port number"
@@ -2486,6 +2689,35 @@ browser() { # fresh: 1 on a first install, which may ask
   env_put BRAGNAN_INSTALL_BROWSER "$INSTALL_BROWSER"
 }
 
+# How the home screen is arranged (ADR-0156). Only the first account reads the answer; afterwards it is in
+# Administration, Instance, and everyone chooses their own in My Bragnan.
+layout() { # fresh: 1 on a first install, which may ask
+  local n id chosen
+  if [ -z "$INSTALL_LAYOUT" ]; then
+    [ "$1" = 1 ] && can_ask || return 0
+    step "The home screen"
+    say "  How it is arranged for who has not chosen: everyone can choose another in My Bragnan, with"
+    say "  or without the sphere."
+    n=1
+    for id in $LAYOUTS; do
+      say "  $n. $(about_layout "$id" | fold -s -w 88 | sed '2,$s/^/     /')"
+      n=$((n + 1))
+    done
+    while :; do
+      ask "  Your choice (1 to $((n - 1))), to see it" 1
+      [[ "$REPLY" =~ ^[0-9]$ ]] && [ "$REPLY" -ge 1 ] && [ "$REPLY" -lt "$n" ] || continue
+      chosen="$(echo "$LAYOUTS" | cut -d' ' -f"$REPLY")"
+      draw_layout "$chosen" | sed 's/^/  /'
+      confirm_yes "  This one?" && break
+    done
+    INSTALL_LAYOUT="$chosen"
+  elif [ "$1" = 0 ]; then
+    warn "--layout is for a first install: choose it in Administration, Instance"
+    return 0
+  fi
+  env_put BRAGNAN_INSTALL_LAYOUT "$INSTALL_LAYOUT"
+}
+
 # A clickable link where the terminal shows them (OSC 8), the plain address everywhere else.
 link() {
   if [ "$OUT_TTY" = 1 ] && [ "${TERM:-dumb}" != dumb ]; then
@@ -2661,6 +2893,7 @@ cmd_install() {
   models "$fresh"
   autonomy "$fresh"
   browser "$fresh"
+  layout "$fresh"
   kits "$fresh"
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy missing)"

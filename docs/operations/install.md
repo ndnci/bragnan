@@ -37,7 +37,8 @@ It asks what it needs on the terminal, even when piped:
 3. **The optional parts**: the [code sandbox](sandbox.md), the [search engine](web-search.md) of the
    assistant, the [model that searches memories by meaning](local-embeddings.md), [models that run on this
    server](local-models.md), how much the assistant does
-   [without asking](../guide/autonomy.md) and the [science kits](kits.md). Each can be added or changed later.
+   [without asking](../guide/autonomy.md), how the [home screen](settings.md#the-home-screen) is arranged and the
+   [science kits](kits.md). Each can be added or changed later.
 4. **The first administrator**, by default: email, name and a password typed without echo.
    Answer no to get a one-time setup link and create the account in the browser instead.
 
