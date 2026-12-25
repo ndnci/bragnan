@@ -4,7 +4,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useNotify } from "@/components/panels/ui";
 import { api, keys, useMe } from "./api";
-import { layoutOf, OF_THE_INSTANCE, withSphere } from "./layouts";
+import { layoutOf, OF_THE_INSTANCE, phoneLayoutOf, SAME, withSphere } from "./layouts";
+import { usePhone } from "./screen";
 
 type Me = Schemas["MeDto"];
 type Preferences = Me["user"]["preferences"];
@@ -62,15 +63,28 @@ export function useCardsPrivate(): [boolean, (shown: boolean) => void] {
 /** Whether the sphere projects what the assistant is doing (ADR-0126). */
 export const useHologram = () => usePreference("hologram", true);
 
-/** How the home screen is arranged (ADR-0156): on screen, as chosen, and for who chose nothing. */
-export function useShownLayout() {
+/** How the home screen is arranged on a wide screen (ADR-0156): on screen, as chosen, and for who chose nothing. */
+export function useWideLayout() {
   const of = useMe().data?.home_layout;
   const [chosen, choose] = usePreference("layout", OF_THE_INSTANCE);
   return { layout: layoutOf(chosen, of), chosen, instance: layoutOf(of, of), choose };
 }
+/** The same on a phone, which follows the wide screen until the person says otherwise. */
+export function usePhoneLayout() {
+  const wide = useWideLayout().layout;
+  const [chosen, choose] = usePreference("layout_phone", SAME);
+  return { layout: phoneLayoutOf(chosen, wide), chosen, instance: phoneLayoutOf(SAME, wide), choose };
+}
+/** How the home screen is arranged on this screen. */
+export function useShownLayout() {
+  const wide = useWideLayout().layout;
+  const small = usePhoneLayout().layout;
+  return usePhone() ? small : wide;
+}
+
 /** Whether the sphere is on it: as it is arranged, until the person says otherwise. */
 export function useSphere(): [boolean, (on: boolean) => void] {
-  const { layout } = useShownLayout();
+  const layout = useShownLayout();
   const [said, say] = usePreference("sphere", "layout");
   return [withSphere(layout, said), (on) => say(on === layout.sphere ? "layout" : on ? "on" : "off")];
 }

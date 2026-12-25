@@ -82,6 +82,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "the home screen in a browser: instance, presence, presence-thread, presence-wide, classic, workbench, workbench-flow or focus",
     ),
     (
+        "layout-phone",
+        "preferences.layout_phone",
+        "the home screen in the browser of a phone: same (as on a wide screen), presence, presence-thread, classic or focus",
+    ),
+    (
         "sphere",
         "preferences.sphere",
         "the sphere on the home screen: layout (as it is arranged), on or off",

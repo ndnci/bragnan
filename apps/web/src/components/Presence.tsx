@@ -35,7 +35,9 @@ import { takeNext } from "@/lib/nextPage";
 import { HOME, routeOf, signInPath } from "@/lib/routes";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
-import { PHONE } from "@/lib/screen";
+import { topicWays } from "@bragnan/client/topic";
+import { usePhone } from "@/lib/screen";
+import { useSwipe } from "@/lib/swipe";
 import { arrangement } from "@/lib/layouts";
 import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
 import { useUi, type ShownRequest } from "@/lib/store";
@@ -177,11 +179,11 @@ export function Presence({ opening }: { opening?: string }) {
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
   // On a phone the answer needs the screen: from its first words, the sphere is a small one beside the
   // buttons of the header, and what it says is on the same line.
-  const phone = useMediaQuery(PHONE, false, { getInitialValueInEffect: false });
+  const phone = usePhone();
   const [reading, setReading] = useState(false);
   // How the home screen is arranged (ADR-0156): one answer at a time or the topic as a thread, and what is
   // side by side on a wide screen.
-  const { layout } = useShownLayout();
+  const layout = useShownLayout();
   const [sphere] = useSphere();
   const {
     threaded,
@@ -213,6 +215,14 @@ export function Presence({ opening }: { opening?: string }) {
     if (speaking) setPresence("speaking");
     else if (presence === "speaking") setPresence("idle");
   }, [speaking]);
+
+  const openInTopic = (r: Schemas["TopicRequest"], full = false) =>
+    setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full);
+  // One answer per screen: a finger goes to the next one, as the arrows do.
+  const swipe = useSwipe(phone && layout.id === "focus" && run !== null, (way) => {
+    const to = topic && run && topicWays(topic.requests, run.id)?.[way];
+    if (to) openInTopic(to);
+  });
 
   const notify = useNotify();
   const fail = (e: unknown) => {
@@ -506,8 +516,6 @@ export function Presence({ opening }: { opening?: string }) {
         },
   );
 
-  const openInTopic = (r: Schemas["TopicRequest"], full = false) =>
-    setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full);
   const result = run && (
     <RunResult
       key={run.id}
@@ -560,6 +568,7 @@ export function Presence({ opening }: { opening?: string }) {
         <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0" />
       )}
       <main
+        {...swipe}
         data-sky
         className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 low:px-[max(20px,var(--safe-side))] ${
           // A conversation fits the viewport exactly: the answer takes the room left and scrolls.

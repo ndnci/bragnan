@@ -1104,6 +1104,29 @@
     "layout": {
       "label": "Kotisivun asettelu",
       "about": "Vain kotisivu muuttuu jokaisessa selaimessa, johon olet kirjautunut. Puhelinsovellus pitää oman asettelunsa.",
+      "phoneLabel": "Puhelimen aloitusnäytön asettelu",
+      "screens": {
+        "label": "Näyttö",
+        "wide": "Laajakuva",
+        "phone": "Puhelin"
+      },
+      "phone": {
+        "about": "Puhelimen selaimessa ja ikkunassa, joka on yhtä kapea kuin puhelimen selain.",
+        "names": {
+          "presence": "Läsnäolo",
+          "presence-thread": "Viestit, pallon kanssa",
+          "classic": "Viestit",
+          "focus": "Yksi vastaus per näyttö"
+        },
+        "hints": {
+          "presence": "Pallo ja yksi vastaus kerrallaan. Kun vastaus on annettu, pallo on pieni ylhäällä.",
+          "presence-thread": "Keskustelu kuten viestisovelluksessa, pieni pallo ylhäällä, joka kertoo mitä se tekee.",
+          "classic": "Keskustelu kuten viestisovelluksessa, koko näytön levyisenä. Ei palloa.",
+          "focus": "Yksi vastaus koko näytöllä. Pyyhkäise siirtyäksesi aiheen seuraavaan kysymykseen tai edelliseen."
+        },
+        "sameAs": "Se, mitä sinulla on laajakuvalla, antaa ”{name}” puhelimella.",
+        "follow": "Sama kuin laajakuvalla"
+      },
       "names": {
         "presence": "Läsnäolo",
         "presence-thread": "Läsnäolo, keskusteluna",

@@ -72,9 +72,11 @@ pub struct PreferencesDto {
     pub cards_private: bool,
     /// The sphere projects what the assistant is doing, above it.
     pub hologram: bool,
-    /// How the home screen of the web app is arranged: `presence` (one answer at a time) or
-    /// `presence-thread` (the whole topic, one under the other).
+    /// How the home screen of the web app is arranged: `instance` (as `home_layout` says), or one of
+    /// `contracts/layouts.json`.
     pub layout: String,
+    /// The same on a phone: `same` as on a wide screen, or one of the `phones` of `contracts/layouts.json`.
+    pub layout_phone: String,
     /// Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`.
     pub sphere: String,
     /// What the assistant does with what it learns from their requests: `instance` (as the instance
@@ -179,6 +181,7 @@ impl From<Me> for MeDto {
                     cards_private: m.user.preferences.cards_private,
                     hologram: m.user.preferences.hologram,
                     layout: m.user.preferences.layout,
+                    layout_phone: m.user.preferences.layout_phone,
                     sphere: m.user.preferences.sphere,
                     learning: m.user.preferences.learning,
                     topics: m.user.preferences.topics,
@@ -277,6 +280,8 @@ pub struct UpdatePreferencesRequest {
     pub hologram: Option<bool>,
     /// `instance`, or one of `contracts/layouts.json`.
     pub layout: Option<String>,
+    /// `same`, or one of the `phones` of `contracts/layouts.json`.
+    pub layout_phone: Option<String>,
     /// `layout`, `on` or `off`.
     pub sphere: Option<String>,
     /// `instance`, `propose` or `off`.
@@ -318,6 +323,7 @@ pub async fn update_me(
                 cards_private: p.cards_private,
                 hologram: p.hologram,
                 layout: p.layout,
+                layout_phone: p.layout_phone,
                 sphere: p.sphere,
                 learning: p.learning,
                 topics: p.topics,

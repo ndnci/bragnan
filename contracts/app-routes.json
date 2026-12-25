@@ -74,6 +74,7 @@
     "/account/import/conversations/{id}",
     "/account/general",
     "/account/general/layouts",
+    "/account/general/layouts-phone",
     "/account/security",
     "/account/sessions",
     "/account/people",

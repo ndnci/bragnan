@@ -1104,6 +1104,25 @@
     "layout": {
       "label": "Arrangement of the home screen",
       "about": "Only the home screen changes, in every browser where you are signed in. The phone app keeps its own.",
+      "phoneLabel": "Arrangement of the home screen on a phone",
+      "screens": { "label": "Screen", "wide": "Wide screen", "phone": "Phone" },
+      "phone": {
+        "about": "In the browser of a phone, and in a window as narrow as one.",
+        "names": {
+          "presence": "Presence",
+          "presence-thread": "Messages, with the sphere",
+          "classic": "Messages",
+          "focus": "One answer per screen"
+        },
+        "hints": {
+          "presence": "The sphere, and one answer at a time. Once there is an answer, the sphere is a small one at the top.",
+          "presence-thread": "The conversation as in a messaging app, with a small sphere at the top that says what it is doing.",
+          "classic": "The conversation as in a messaging app, over the whole screen. No sphere.",
+          "focus": "One answer over the whole screen. Swipe to go to the next question of the topic, or to the one before."
+        },
+        "sameAs": "What you have on a wide screen gives “{name}” on a phone.",
+        "follow": "Same as on a wide screen"
+      },
       "names": {
         "presence": "Presence",
         "presence-thread": "Presence, as a thread",

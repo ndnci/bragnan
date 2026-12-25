@@ -1104,6 +1104,29 @@
     "layout": {
       "label": "Ana ekranın düzülüşü",
       "about": "Yalnız ana ekran dəyişir, daxil olduğunuz hər brauzerdə. Telefon tətbiqi özününkünü saxlayır.",
+      "phoneLabel": "Telefonda ana ekranın təşkili",
+      "screens": {
+        "label": "Ekran",
+        "wide": "Geniş ekran",
+        "phone": "Telefon"
+      },
+      "phone": {
+        "about": "Telefonun brauzerində və onun qədər dar bir pəncərədə.",
+        "names": {
+          "presence": "Varlıq",
+          "presence-thread": "Mesajlar, sfera ilə",
+          "classic": "Mesajlar",
+          "focus": "Hər ekranda bir cavab"
+        },
+        "hints": {
+          "presence": "Sfera və bir dəfəyə bir cavab. Cavab olduqda, sfera yuxarıda kiçik olur.",
+          "presence-thread": "Mesajlaşma tətbiqindəki kimi söhbət, yuxarıda nə etdiyini deyən kiçik bir sfera ilə.",
+          "classic": "Mesajlaşma tətbiqindəki kimi söhbət, bütün ekran üzərində. Sfera yoxdur.",
+          "focus": "Bütün ekran üzərində bir cavab. Mövzunun növbəti sualına və ya əvvəlkinə keçmək üçün sürüşdürün."
+        },
+        "sameAs": "Geniş ekranda olan, telefonda “{name}” verir.",
+        "follow": "Geniş ekrandakı ilə eyni"
+      },
       "names": {
         "presence": "İştirak",
         "presence-thread": "İştirak, söhbət lenti kimi",

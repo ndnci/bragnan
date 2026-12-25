@@ -1,12 +1,14 @@
 import "./layouts.css";
-import { FRAME, type Layout, type Zone } from "@/lib/layouts";
+import { FRAME, PHONE_FRAME, type Layout, type Zone } from "@/lib/layouts";
 
 /** What an arrangement looks like, drawn from its zones. Its name and its sentence say it in words. */
-export function LayoutSketch({ layout }: { layout: Layout }) {
+export function LayoutSketch({ layout, phone = false }: { layout: Layout; phone?: boolean }) {
+  const { width, height } = phone ? PHONE_FRAME : FRAME;
   return (
     <svg
       className="layout-sketch"
-      viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
+      data-phone={phone || undefined}
+      viewBox={`0 0 ${width} ${height}`}
       aria-hidden="true"
       focusable="false"
     >

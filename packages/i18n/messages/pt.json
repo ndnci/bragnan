@@ -1104,6 +1104,29 @@
     "layout": {
       "label": "Disposição do ecrã inicial",
       "about": "Apenas o ecrã inicial muda, em todos os navegadores onde está ligado. A aplicação do telefone mantém a sua própria.",
+      "phoneLabel": "Disposição do ecrã inicial num telefone",
+      "screens": {
+        "label": "Ecrã",
+        "wide": "Ecrã amplo",
+        "phone": "Telefone"
+      },
+      "phone": {
+        "about": "No navegador de um telefone e numa janela tão estreita quanto um.",
+        "names": {
+          "presence": "Presença",
+          "presence-thread": "Mensagens, com a esfera",
+          "classic": "Mensagens",
+          "focus": "Uma resposta por ecrã"
+        },
+        "hints": {
+          "presence": "A esfera e uma resposta de cada vez. Quando há uma resposta, a esfera fica pequena no topo.",
+          "presence-thread": "A conversa como numa aplicação de mensagens, com uma pequena esfera no topo que indica o que está a fazer.",
+          "classic": "A conversa como numa aplicação de mensagens, ocupando todo o ecrã. Sem esfera.",
+          "focus": "Uma resposta em todo o ecrã. Deslize para ir para a próxima pergunta do tópico ou para a anterior."
+        },
+        "sameAs": "O que tem num ecrã amplo resulta em “{name}” num telefone.",
+        "follow": "Igual ao ecrã amplo"
+      },
       "names": {
         "presence": "Presença",
         "presence-thread": "Presença, como uma conversa",

@@ -1104,6 +1104,29 @@
     "layout": {
       "label": "Disposition de l’écran d’accueil",
       "about": "Seul l’écran d’accueil change, dans chaque navigateur où vous êtes connecté. L’app du téléphone garde le sien.",
+      "phoneLabel": "Disposition de l’écran d’accueil sur un téléphone",
+      "screens": {
+        "label": "Écran",
+        "wide": "Écran large",
+        "phone": "Téléphone"
+      },
+      "phone": {
+        "about": "Dans le navigateur d’un téléphone, et dans une fenêtre aussi étroite que celle d’un téléphone.",
+        "names": {
+          "presence": "Présence",
+          "presence-thread": "Messages, avec la sphère",
+          "classic": "Messages",
+          "focus": "Une réponse par écran"
+        },
+        "hints": {
+          "presence": "La sphère, et une réponse à la fois. Dès qu’il y a une réponse, la sphère devient petite en haut.",
+          "presence-thread": "La conversation comme dans une app de messagerie, avec une petite sphère en haut qui indique ce qu’elle fait.",
+          "classic": "La conversation comme dans une app de messagerie, sur tout l’écran. Pas de sphère.",
+          "focus": "Une réponse sur tout l’écran. Glissez pour passer à la question suivante du sujet, ou à la précédente."
+        },
+        "sameAs": "Ce que vous avez sur un écran large donne « {name} » sur un téléphone.",
+        "follow": "Comme sur un écran large"
+      },
       "names": {
         "presence": "Présence",
         "presence-thread": "Présence en fil",

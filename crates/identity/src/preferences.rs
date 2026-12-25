@@ -21,6 +21,8 @@ pub struct Preferences {
     pub hologram: bool,
     /// How the home screen of the web app is arranged: one of [`layouts::CHOICES`] (ADR-0156).
     pub layout: String,
+    /// The same on a phone: one of [`layouts::PHONES`].
+    pub layout_phone: String,
     /// Whether the sphere is on that home screen: one of [`layouts::SPHERE`].
     pub sphere: String,
     /// What the assistant does with what it learns from this person's requests: one of [`LEARNING`].
@@ -100,6 +102,7 @@ impl Default for Preferences {
             cards_private: true,
             hologram: true,
             layout: layouts::INSTANCE.into(),
+            layout_phone: layouts::SAME.into(),
             sphere: layouts::SPHERE[0].into(),
             learning: LEARNING[0].into(),
             topics: TOPICS[0].into(),
@@ -130,6 +133,8 @@ pub struct PreferencesUpdate {
     pub hologram: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layout: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layout_phone: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sphere: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -165,6 +170,13 @@ impl PreferencesUpdate {
             .is_some_and(|id| !layouts::CHOICES.contains(&id))
         {
             return Err(Error::field("layout", "invalid"));
+        }
+        if self
+            .layout_phone
+            .as_deref()
+            .is_some_and(|id| !layouts::PHONES.contains(&id))
+        {
+            return Err(Error::field("layout_phone", "invalid"));
         }
         if self
             .sphere

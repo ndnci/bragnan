@@ -1,21 +1,45 @@
 "use client";
 
-import { Button, Chip, Switch, TextInput } from "@mantine/core";
+import { Button, Chip, SegmentedControl, Switch, TextInput } from "@mantine/core";
 import { IconCheck, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { findLayouts, LAYOUTS, OF_THE_INSTANCE, traitsOf, type Layout, type Trait } from "@/lib/layouts";
-import { useHologram, useShownLayout, useSphere, useStepsOpen } from "@/lib/preferences";
+import {
+  findLayouts,
+  LAYOUTS,
+  OF_THE_INSTANCE,
+  PHONES,
+  SAME,
+  traitsOf,
+  type Layout,
+  type Trait,
+} from "@/lib/layouts";
+import { useHologram, usePhoneLayout, useSphere, useStepsOpen, useWideLayout } from "@/lib/preferences";
 import { InfoBadge } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
 import { LargeWindow } from "../LargeWindow";
 import { Empty } from "../panels/ui";
 import { LayoutSketch } from "./LayoutSketch";
 
-const FILTERS = traitsOf(LAYOUTS);
+/** The two screens there are arrangements for: which ones, and which of them follows something else. */
+const SCREENS = {
+  wide: { layouts: LAYOUTS, filters: traitsOf(LAYOUTS), follows: OF_THE_INSTANCE },
+  phone: { layouts: PHONES, filters: traitsOf(PHONES), follows: SAME },
+} as const;
+export type Screen = keyof typeof SCREENS;
 
 /** Every arrangement of the home screen: what it looks like, what it is for, and choosing it. */
-export default function LayoutsWindow({ opened, onClose }: { opened: boolean; onClose: () => void }) {
+export default function LayoutsWindow({
+  opened,
+  screen,
+  onScreen,
+  onClose,
+}: {
+  opened: boolean;
+  screen: Screen;
+  onScreen: (screen: Screen) => void;
+  onClose: () => void;
+}) {
   const t = useTranslations("settings.layout");
   useHoldsEscape(opened, onClose);
   return (
@@ -30,24 +54,42 @@ export default function LayoutsWindow({ opened, onClose }: { opened: boolean; on
         </span>
       }
     >
-      <Choice />
+      <div className="flex flex-col gap-4" data-testid="layouts-window">
+        <SegmentedControl
+          data-views
+          className="self-start"
+          aria-label={t("screens.label")}
+          value={screen}
+          onChange={(v) => onScreen(v === "phone" ? "phone" : "wide")}
+          data={[
+            { value: "wide", label: t("screens.wide") },
+            { value: "phone", label: t("screens.phone") },
+          ]}
+        />
+        <Choice key={screen} screen={screen} />
+      </div>
     </LargeWindow>
   );
 }
 
-function Choice() {
+function Choice({ screen }: { screen: Screen }) {
   const t = useTranslations("settings.layout");
-  const { layout: shown, chosen, instance, choose } = useShownLayout();
+  const { layouts, filters, follows } = SCREENS[screen];
+  const phone = screen === "phone";
+  const of = { wide: useWideLayout(), phone: usePhoneLayout() };
+  const { layout: shown, chosen, instance, choose } = of[screen];
+  const at = phone ? "phone." : "";
   const [words, setWords] = useState("");
   const [traits, setTraits] = useState<string[]>([]);
   const found = findLayouts(
-    LAYOUTS,
+    layouts,
     words,
     traits as Trait[],
-    ({ id }) => `${t(`names.${id}`)} ${t(`hints.${id}`)}`,
+    ({ id }) => `${t(`${at}names.${id}`)} ${t(`${at}hints.${id}`)}`,
   );
   return (
-    <div className="flex flex-col gap-4" data-testid="layouts-window">
+    <>
+      {phone && <p className="m-0 text-xs text-muted">{t("phone.about")}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <TextInput
           type="search"
@@ -58,10 +100,10 @@ function Choice() {
           value={words}
           onChange={(e) => setWords(e.currentTarget.value)}
         />
-        {FILTERS.length > 0 && (
+        {filters.length > 0 && (
           <Chip.Group multiple value={traits} onChange={setTraits}>
             <div role="group" aria-label={t("filters")} className="flex flex-wrap gap-1.5">
-              {FILTERS.map((trait) => (
+              {filters.map((trait) => (
                 <Chip key={trait} value={trait} size="xs" variant="light" color="accent">
                   {t(`traits.${trait}`)}
                 </Chip>
@@ -73,30 +115,33 @@ function Choice() {
       {found.length === 0 ? (
         <Empty>{t("none")}</Empty>
       ) : (
-        <ul className="layout-cards" aria-label={t("label")}>
+        <ul className="layout-cards" aria-label={t(`screens.${screen}`)} data-screen={screen}>
           {found.map((layout) => (
             <LayoutCard
               key={layout.id}
               layout={layout}
+              phone={phone}
+              name={t(`${at}names.${layout.id}`)}
+              hint={t(`${at}hints.${layout.id}`)}
               current={layout.id === shown.id}
-              ofInstance={layout.id === instance.id}
+              ofInstance={!phone && layout.id === instance.id}
               onChoose={() => choose(layout.id)}
             />
           ))}
         </ul>
       )}
       <Options />
-      {chosen !== OF_THE_INSTANCE && (
+      {chosen !== follows && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-3 py-2">
           <p className="m-0 min-w-0 flex-[1_1_260px] text-xs text-muted">
-            {t("instanceHas", { name: t(`names.${instance.id}`) })}
+            {t(phone ? "phone.sameAs" : "instanceHas", { name: t(`${at}names.${instance.id}`) })}
           </p>
-          <Button size="xs" variant="default" onClick={() => choose(OF_THE_INSTANCE)}>
-            {t("follow")}
+          <Button size="xs" variant="default" onClick={() => choose(follows)}>
+            {t(phone ? "phone.follow" : "follow")}
           </Button>
         </div>
       )}
-    </div>
+    </>
   );
 }
 
@@ -134,17 +179,22 @@ function Options() {
 
 function LayoutCard({
   layout,
+  phone,
+  name,
+  hint,
   current,
   ofInstance,
   onChoose,
 }: {
   layout: Layout;
+  phone: boolean;
+  name: string;
+  hint: string;
   current: boolean;
   ofInstance: boolean;
   onChoose: () => void;
 }) {
   const t = useTranslations("settings.layout");
-  const name = t(`names.${layout.id}`);
   return (
     <li
       className="layout-card"
@@ -152,7 +202,7 @@ function LayoutCard({
       aria-current={current ? "true" : undefined}
       data-testid={`layout-${layout.id}`}
     >
-      <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
+      <div className="flex min-h-[22px] flex-wrap content-start items-center justify-between gap-2">
         <h3 className="m-0 text-sm font-semibold">{name}</h3>
         {current ? (
           <InfoBadge
@@ -171,8 +221,8 @@ function LayoutCard({
           )
         )}
       </div>
-      <LayoutSketch layout={layout} />
-      <p className="m-0 flex-1 text-xs leading-relaxed text-muted">{t(`hints.${layout.id}`)}</p>
+      <LayoutSketch layout={layout} phone={phone} />
+      <p className="m-0 text-xs leading-relaxed text-muted">{hint}</p>
       <Button
         size="xs"
         variant={current ? "default" : "filled"}
