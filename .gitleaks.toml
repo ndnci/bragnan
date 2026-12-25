@@ -31,4 +31,4 @@ description = "The SHA-256 of the files of the engine that listens for the phras
 condition = "AND"
 regexTarget = "match"
 paths = ['''^packages/wake/engine\.json$''']
-regexes = ['''"tokens\.txt": "[0-9a-f]{64}"''']
+regexes = ['''tokens\.txt": "[0-9a-f]{64}''']
