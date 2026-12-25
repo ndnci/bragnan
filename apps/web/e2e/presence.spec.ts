@@ -508,6 +508,151 @@ test("home: the sphere projects what it is doing, which opens the real place, an
   await page.goto("/");
 });
 
+/** A topic of `count` questions whose last one is the request `id`: the server gives 200 of them at a time. */
+async function longTopic(id: string, count: number) {
+  const run = (n: number) => `10000000-0000-7000-8000-${String(n).padStart(12, "0")}`;
+  const all = Array.from({ length: count }, (_, i) => ({
+    run_id: i === count - 1 ? id : run(i + 1),
+    conversation_id: run(0),
+    question: `Question number ${i + 1}`,
+    status: "succeeded",
+    created_at: new Date(Date.UTC(2026, 0, 1, 0, i)).toISOString(),
+  }));
+  await page.route("**/api/v1/runs/*/topic**", (route) => {
+    const before = new URL(route.request().url()).searchParams.get("before");
+    const end = before ? all.findIndex((r) => r.run_id === before) : all.length;
+    const requests = all.slice(Math.max(0, end - 200), end);
+    return route.fulfill({
+      json: { context_id: run(0), title: "A long topic", requests, more: end > 200 },
+    });
+  });
+  const event = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
+  await page.route("**/api/v1/runs/10000000-*/events/stream**", (route) => {
+    const n = Number(/8000-0*(\d+)\//.exec(route.request().url())![1]);
+    // Of different heights, which nobody knows before they are read.
+    const content = Array.from({ length: 1 + (n % 7) }, (_, i) => `Answer ${n}, paragraph ${i + 1}.`).join(
+      "\n\n",
+    );
+    return route.fulfill({
+      contentType: "text/event-stream",
+      body:
+        event("message.created", { role: "assistant", content }) +
+        event("run.status", { status: "succeeded" }),
+    });
+  });
+  await page.route(/\/api\/v1\/runs\/10000000-[^/]+$/, (route) =>
+    route.fulfill({
+      json: { id: route.request().url().split("/").pop(), files: [], conversation_id: run(0) },
+    }),
+  );
+}
+
+test("home as a thread: the whole topic, read as one scrolls, and nothing moves", async () => {
+  const arrange = async (name: string) => {
+    await page.goto("/account/general");
+    const kept = page.waitForResponse(
+      (r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH" && r.ok(),
+    );
+    await page.getByRole("combobox", { name: "Arrangement of the home screen" }).click();
+    await page.getByRole("option", { name: new RegExp(`^${name}`) }).click();
+    await kept;
+  };
+  await arrange("Presence, as a thread");
+  await page.goto("/");
+  await send("Which boats leave in the morning?");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await send("Which boats leave in the evening?");
+  // The question before it stays, with its answer.
+  const thread = page.getByTestId("thread");
+  const replies = thread.getByTestId("agent-reply");
+  await expect(thread.getByText("Which boats leave in the morning?", { exact: true })).toBeVisible();
+  await expect(replies).toHaveCount(2, { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("topic-nav")).toHaveCount(0);
+
+  // An earlier answer takes the whole window from its own card, and is still in its place after.
+  const morning = thread.locator("li").first();
+  const at = (await morning.boundingBox())!.y;
+  await morning.getByRole("button", { name: "Full screen" }).click();
+  await expect(page.getByTestId("answer-full")).toContainText("Which boats leave in the morning?");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("answer-full")).toHaveCount(0);
+  await expect(morning).toHaveAttribute("data-current", "true");
+  await expect(replies).toHaveCount(2);
+  expect(Math.abs((await morning.boundingBox())!.y - at)).toBeLessThanOrEqual(2);
+
+  // One being written keeps its last words in sight, down to its end.
+  await send("Tell me a long story about boats [[words:800]]");
+  await expect(replies.last()).toContainText("word80 ", { timeout: 30_000 });
+  const left = () => thread.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
+  await expect.poll(left).toBeLessThanOrEqual(24);
+  await expect(replies.last()).toContainText("word800", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect.poll(left).toBeLessThanOrEqual(24);
+
+  // Those near the screen are read when the page is loaded again: the last answer is a short one.
+  await send("Which boats leave at night?");
+  await expect(replies.last()).toContainText("at night", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const id = new URL(page.url()).pathname.split("/").pop()!;
+  await longTopic(id, 300);
+  await page.reload();
+  await expect(thread.getByText("Question number 299", { exact: true })).toBeAttached();
+  await expect(thread.getByText("Answer 299, paragraph 1.")).toBeAttached();
+  // Those far from the screen are not read.
+  await expect(thread.locator("li")).toHaveCount(200);
+  expect(await replies.count()).toBeLessThan(20);
+
+  // Up by one screen after the other: what was on screen only moves by what was scrolled.
+  const box = (await thread.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  const onScreen = () =>
+    thread.evaluate((el) => {
+      const top = el.getBoundingClientRect().top;
+      const li = [...el.querySelectorAll("li")].find((l) => l.getBoundingClientRect().top >= top)!;
+      return { run: li.dataset.run!, top: Math.round(li.getBoundingClientRect().top - top) };
+    });
+  const topOf = (run: string) =>
+    thread.evaluate((el, run) => {
+      const li = el.querySelector(`[data-run="${run}"]`)!;
+      return Math.round(li.getBoundingClientRect().top - el.getBoundingClientRect().top);
+    }, run);
+  for (let i = 0; i < 6; i++) {
+    const before = await onScreen();
+    await page.mouse.wheel(0, -200);
+    const moved = async () => Math.abs((await topOf(before.run)) - before.top - 200);
+    await expect.poll(moved).toBeLessThanOrEqual(2);
+    // Still there once those above it were read.
+    await page.waitForTimeout(300);
+    expect(await moved()).toBeLessThanOrEqual(2);
+  }
+  expect(await replies.count()).toBeLessThan(20);
+
+  // Loaded again, it is where it was.
+  const place = await onScreen();
+  await page.waitForTimeout(400);
+  await page.reload();
+  await expect(replies.first()).toBeAttached();
+  await expect.poll(async () => Math.abs((await topOf(place.run)) - place.top)).toBeLessThanOrEqual(2);
+  await page.screenshot({ path: "e2e/.results/thread.png" });
+
+  // At its start, the older ones come before what is on screen.
+  await thread.evaluate((el) => (el.scrollTop = 0));
+  await expect(thread.locator("li")).toHaveCount(300);
+  await expect(thread.getByText("Question number 101", { exact: true })).toBeInViewport();
+  await thread.evaluate((el) => (el.scrollTop = 0));
+  await expect(thread.getByText("A long topic", { exact: true })).toBeInViewport();
+  await expect(thread.getByText("Answer 1, paragraph 1.")).toBeInViewport();
+
+  // Back to the end at once; an earlier answer takes the whole window from its own card.
+  await page.getByRole("button", { name: "Go to the end" }).click();
+  await expect.poll(left).toBeLessThanOrEqual(24);
+  await expect(replies.last()).toContainText("at night");
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await arrange("Presence The sphere in the middle");
+  await page.goto("/");
+});
+
 test("helpers: around the sphere, in a window as a network or a table, and one stopped alone", async () => {
   await send("Compare three hotels");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });

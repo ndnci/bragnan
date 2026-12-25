@@ -1086,6 +1086,18 @@
       "label": "Holograma acima da esfera",
       "help": "Enquanto Bragnan trabalha, a esfera projeta o que está a fazer: a pesquisar, a escrever, a enviar… O seu dispositivo desenha isso, não o servidor."
     },
+    "layout": {
+      "label": "Disposição do ecrã inicial",
+      "about": "Apenas o ecrã inicial muda, em todos os navegadores onde está ligado. A aplicação do telefone mantém a sua própria.",
+      "names": {
+        "presence": "Presença",
+        "presence-thread": "Presença, como uma conversa"
+      },
+      "hints": {
+        "presence": "A esfera no meio e uma resposta de cada vez. As setas vão para as outras perguntas do tópico.",
+        "presence-thread": "A esfera no topo. Abaixo dela, cada pergunta do tópico e a sua resposta, uma após a outra: role para cima para ler as anteriores."
+      }
+    },
     "currentDeviceInfo": "O dispositivo que o senhor está a usar agora.",
     "localModels": {
       "title": "Modelos neste servidor",
@@ -2122,6 +2134,15 @@
       "saved": "A imagem está nas suas transferências.",
       "failed": "Não foi possível copiar. Selecione o texto e copie-o manualmente."
     }
+  },
+  "thread": {
+    "label": "Conversa: {title}",
+    "untitled": "Conversa",
+    "reading": "A ler as perguntas anteriores…",
+    "notRead": "Não foi possível ler as perguntas anteriores.",
+    "again": "Tentar novamente",
+    "failed": "Este pedido não pôde ser concluído. Os seus detalhes informam o motivo.",
+    "stopped": "Interrompeu este pedido."
   },
   "views": {
     "drawing": "A desenhar…",

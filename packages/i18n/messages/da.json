@@ -1086,6 +1086,18 @@
       "label": "Hologram over kuglen",
       "help": "Mens Bragnan arbejder, projicerer kuglen, hvad den laver: søger, skriver, sender… Din enhed tegner det, ikke serveren."
     },
+    "layout": {
+      "label": "Arrangement af startskærmen",
+      "about": "Kun startskærmen ændres, i alle browsere hvor du er logget ind. Telefonappen beholder sin egen.",
+      "names": {
+        "presence": "Tilstedeværelse",
+        "presence-thread": "Tilstedeværelse, som en tråd"
+      },
+      "hints": {
+        "presence": "Sfæren i midten, og ét svar ad gangen. Pile fører til de andre spørgsmål i emnet.",
+        "presence-thread": "Sfæren øverst. Under den, hvert spørgsmål i emnet og dets svar, ét efter ét: rul op for at læse de tidligere."
+      }
+    },
     "currentDeviceInfo": "Den enhed, du bruger lige nu.",
     "localModels": {
       "title": "Modeller på denne server",
@@ -2122,6 +2134,15 @@
       "saved": "Billedet er i dine downloads.",
       "failed": "Kunne ikke kopiere. Markér teksten, og kopiér den selv."
     }
+  },
+  "thread": {
+    "label": "Samtale: {title}",
+    "untitled": "Samtale",
+    "reading": "Læser de tidligere spørgsmål…",
+    "notRead": "De tidligere spørgsmål kunne ikke læses.",
+    "again": "Prøv igen",
+    "failed": "Denne anmodning kunne ikke fuldføres. Dens detaljer forklarer hvorfor.",
+    "stopped": "Du stoppede denne anmodning."
   },
   "views": {
     "drawing": "Tegning…",

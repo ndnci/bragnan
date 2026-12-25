@@ -1086,6 +1086,18 @@
       "label": "Hologram boven de bol",
       "help": "Terwijl Bragnan werkt, projecteert de bol wat het doet: zoeken, schrijven, verzenden… Jouw apparaat tekent het, niet de server."
     },
+    "layout": {
+      "label": "Indeling van het startscherm",
+      "about": "Alleen het startscherm verandert, in elke browser waar je bent ingelogd. De telefoon-app behoudt zijn eigen indeling.",
+      "names": {
+        "presence": "Aanwezigheid",
+        "presence-thread": "Aanwezigheid, als een gesprek"
+      },
+      "hints": {
+        "presence": "De bol in het midden, en één antwoord tegelijk. Pijlen gaan naar de andere vragen van het onderwerp.",
+        "presence-thread": "De bol bovenaan. Daaronder elke vraag van het onderwerp en het antwoord, de een na de ander: scroll omhoog om de eerdere te lezen."
+      }
+    },
     "currentDeviceInfo": "Het apparaat dat je nu gebruikt.",
     "localModels": {
       "title": "Modellen op deze server",
@@ -2122,6 +2134,15 @@
       "saved": "De afbeelding staat in je downloads.",
       "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf."
     }
+  },
+  "thread": {
+    "label": "Gesprek: {title}",
+    "untitled": "Gesprek",
+    "reading": "Eerdere vragen worden gelezen…",
+    "notRead": "De eerdere vragen konden niet worden gelezen.",
+    "again": "Opnieuw proberen",
+    "failed": "Dit verzoek kon niet worden voltooid. De details geven aan waarom.",
+    "stopped": "Je hebt dit verzoek gestopt."
   },
   "views": {
     "drawing": "Tekening…",

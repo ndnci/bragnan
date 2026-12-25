@@ -15903,6 +15903,11 @@ export interface components {
             /** @description The sphere projects what the assistant is doing, above it. */
             hologram: boolean;
             /**
+             * @description How the home screen of the web app is arranged: `presence` (one answer at a time) or
+             *     `presence-thread` (the whole topic, one under the other).
+             */
+            layout: string;
+            /**
              * @description What the assistant does with what it learns from their requests: `instance` (as the instance
              *     does), `propose` or `off`.
              */
@@ -18564,7 +18569,9 @@ export interface components {
              * @description Null for a request in no topic: its conversation's are listed.
              */
             context_id?: string | null;
-            /** @description The last 200, oldest first. */
+            /** @description There are older ones: ask again, `before` the first of these. */
+            more: boolean;
+            /** @description 200 at most, oldest first: the latest ones, or those before the one that was named. */
             requests: components["schemas"]["TopicRequest"][];
             title: string;
         };
@@ -18851,6 +18858,8 @@ export interface components {
             /** @description The whole list, empty for none. */
             header?: string[] | null;
             hologram?: boolean | null;
+            /** @description `presence` or `presence-thread`. */
+            layout?: string | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
             steps_open?: boolean | null;
@@ -38121,7 +38130,10 @@ export interface operations {
     };
     getRunTopic: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Only what was asked before this request of the topic. */
+                before?: string;
+            };
             header?: never;
             path: {
                 id: string;

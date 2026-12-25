@@ -1086,6 +1086,18 @@
       "label": "Hologram ovanför sfären",
       "help": "Medan Bragnan arbetar, projicerar sfären vad den gör: söker, skriver, skickar… Din enhet ritar det, inte servern."
     },
+    "layout": {
+      "label": "Arrangemang av hemskärmen",
+      "about": "Endast hemskärmen ändras, i varje webbläsare där du är inloggad. Telefonappen behåller sin egen.",
+      "names": {
+        "presence": "Närvaro",
+        "presence-thread": "Närvaro, som en tråd"
+      },
+      "hints": {
+        "presence": "Sfären i mitten, och ett svar i taget. Pilar går till ämnets andra frågor.",
+        "presence-thread": "Sfären högst upp. Under den, varje fråga i ämnet och dess svar, en efter en: scrolla upp för att läsa de tidigare."
+      }
+    },
     "currentDeviceInfo": "Enheten du använder just nu.",
     "localModels": {
       "title": "Modeller på denna server",
@@ -2122,6 +2134,15 @@
       "saved": "Bilden finns i dina nedladdningar.",
       "failed": "Det gick inte att kopiera. Markera texten och kopiera den själv."
     }
+  },
+  "thread": {
+    "label": "Konversation: {title}",
+    "untitled": "Konversation",
+    "reading": "Läser de tidigare frågorna…",
+    "notRead": "De tidigare frågorna kunde inte läsas.",
+    "again": "Försök igen",
+    "failed": "Denna förfrågan kunde inte slutföras. Dess detaljer förklarar varför.",
+    "stopped": "Du stoppade denna förfrågan."
   },
   "views": {
     "drawing": "Ritar…",

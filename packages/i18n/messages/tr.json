@@ -1086,6 +1086,18 @@
       "label": "Kürenin üzerindeki hologram",
       "help": "Bragnan çalışırken, küre ne yaptığını yansıtır: arama, yazma, gönderme… Bunu cihazınız çizer, sunucu değil."
     },
+    "layout": {
+      "label": "Ana ekranın düzeni",
+      "about": "Yalnızca ana ekran değişir, oturum açtığınız her tarayıcıda. Telefon uygulaması kendi düzenini korur.",
+      "names": {
+        "presence": "Varlık",
+        "presence-thread": "Bir konuşma olarak Varlık"
+      },
+      "hints": {
+        "presence": "Ortadaki küre ve her seferinde bir cevap. Oklar, konunun diğer sorularına gider.",
+        "presence-thread": "En üstteki küre. Altında, konunun her sorusu ve cevabı, birbiri ardına: öncekileri okumak için yukarı kaydırın."
+      }
+    },
     "currentDeviceInfo": "Şu anda kullandığınız cihaz.",
     "localModels": {
       "title": "Bu sunucudaki modeller",
@@ -2122,6 +2134,15 @@
       "saved": "Resim indirilenlerinizde.",
       "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın."
     }
+  },
+  "thread": {
+    "label": "Konuşma: {title}",
+    "untitled": "Konuşma",
+    "reading": "Önceki sorular okunuyor…",
+    "notRead": "Önceki sorular okunamadı.",
+    "again": "Tekrar deneyin",
+    "failed": "Bu istek tamamlanamadı. Ayrıntılar nedenini belirtir.",
+    "stopped": "Bu isteği durdurdunuz."
   },
   "views": {
     "drawing": "Çizim…",

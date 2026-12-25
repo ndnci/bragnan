@@ -1,42 +1,35 @@
 "use client";
 
 import { canBeApp } from "@bragnan/client/answerApp";
-import { Button } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Schemas } from "@bragnan/sdk";
 import { createPortal } from "react-dom";
 import { useVoiceSettings, useWholeQuestion } from "@/lib/api";
 import { useSeen } from "@/lib/board";
 import { useGuide } from "@/lib/guide";
 import { stagesOf } from "@/lib/runSteps";
-import { isTerminal, useRunStream, withoutChoices, type RunStopped } from "@/lib/runStream";
+import { isTerminal, useRunStream } from "@/lib/runStream";
 import { speaker } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { speechText } from "@/lib/voice";
 import { useNotify } from "./panels/ui";
-import { ApiReview } from "./panels/ApisSettings";
-import { ScriptReview } from "./panels/automations/Script";
 import { Attached } from "./run/Attached";
-import { Created } from "./run/Created";
-import { PicturesNote } from "./run/ModelTrouble";
-import { ProposalReview } from "./run/Proposal";
 import { AtLimit, Reports } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
-import { SiteRefused } from "./run/SiteRefused";
 import { TopicNote } from "./run/TopicNote";
+import { AnswerBody, isAnswered } from "./answer/AnswerBody";
+import { Asked } from "./thread/Asked";
 import { AnswerCard } from "./answer/AnswerCard";
 import { TopicNav } from "./requests/TopicNav";
-import { AnswerValues } from "./answer/context";
 import { MakeApp } from "./answer/MakeApp";
 import { HelperCorona, HelperCount } from "./helpers/HelperCorona";
 import { Hologram } from "./hologram/Hologram";
 import type { Projection } from "@bragnan/presence/projection";
-import { Markdown } from "./Markdown";
 
 const SeenScreen = dynamic(() => import("./SeenScreen").then((m) => m.SeenScreen));
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
@@ -65,6 +58,7 @@ export function RunResult({
   asking,
   topic,
   onTopicRequest,
+  thread,
 }: {
   runId: string;
   question: string;
@@ -93,10 +87,13 @@ export function RunResult({
   /** Its topic, and the way to the others. */
   topic?: Schemas["TopicRequests"];
   onTopicRequest: (request: Schemas["TopicRequests"]["requests"][number], full: boolean) => void;
+  /** It is one of the exchanges of a thread (thread/Thread.tsx), which scrolls around all of them; `under` is
+   *  where the sphere speaks when there is no room beside it. */
+  thread?: { under: HTMLElement | null };
 }) {
   const t = useTranslations("run");
   const notify = useNotify();
-  const view = useRunStream(runId);
+  const view = useRunStream(runId, { kept: !!thread });
   const qc = useQueryClient();
   const done = isTerminal(view.phase);
   const { phase, steps, plan, approvals, text } = view;
@@ -165,43 +162,6 @@ export function RunResult({
     if (done) void qc.invalidateQueries();
   }, [done, qc]);
 
-  // Automations whose program the assistant wrote in this request, once per automation.
-  const scripts = [
-    ...new Set(
-      steps
-        .filter(
-          (s) =>
-            s.status === "succeeded" &&
-            s.subject?.kind === "automation" &&
-            (s.tool === "create_automation_script" || s.tool === "update_automation_script"),
-        )
-        .map((s) => s.subject?.id ?? ""),
-    ),
-  ].filter(Boolean);
-  // The APIs it proposed to connect, or to change (ADR-0089).
-  const apis = new Map<string, boolean>();
-  for (const s of steps) {
-    if (s.status !== "succeeded" || s.subject?.kind !== "api" || !s.subject.id) continue;
-    if (s.tool === "api_connect") apis.set(s.subject.id, true);
-    else if (s.tool === "api_update" && !apis.has(s.subject.id)) apis.set(s.subject.id, false);
-  }
-  // The settings it proposed to change (ADR-0140).
-  const proposals = [
-    ...new Set(
-      steps
-        .filter((s) => s.status === "succeeded" && s.subject?.kind === "proposal")
-        .map((s) => s.subject?.id ?? ""),
-    ),
-  ].filter(Boolean);
-
-  // Sites that refused the server's address, one card each, three at most (ADR-0137).
-  const refusedSites = [
-    ...new Set(
-      steps.flatMap((s) =>
-        s.status === "failed" && s.subject?.kind === "refused_site" ? [s.subject.id] : [],
-      ),
-    ),
-  ].slice(0, 3);
   // The live view of the run's browser, when it used one (BR-002).
   const [live, setLive] = useState<{ reason?: string } | null>(null);
   // What it saw of the person's own screen (ADR-0147).
@@ -231,21 +191,20 @@ export function RunResult({
       asking={asking}
     />
   );
-  const stopped = phase === "succeeded" ? view.stopped : null;
   const canMakeApp = useMemo(() => done && canBeApp(text), [done, text]);
   const [making, setMaking] = useState(false);
-  const answered =
-    text !== "" || scripts.length > 0 || apis.size > 0 || proposals.length > 0 || view.created.length > 0;
+  const answered = isAnswered(view);
   useLayoutEffect(() => {
     onReading(answered);
     return () => onReading(false);
   }, [answered, onReading]);
-  const whole = useWholeQuestion(runId, question, full);
-  const shownText = withoutChoices(text, stopped?.choices ?? []);
+  const whole = useWholeQuestion(runId, question, full || !!thread);
 
   return (
     <>
-      {narrow ? speech : beside && speech && createPortal(speech, beside)}
+      {narrow && !thread
+        ? speech
+        : speech && createPortalIn(narrow ? (thread?.under ?? null) : beside, speech)}
       {helped &&
         !quiet &&
         !aside &&
@@ -266,17 +225,27 @@ export function RunResult({
         )}
       <section
         aria-label={t("request")}
-        className="run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"
+        className={
+          thread
+            ? "thread-exchange"
+            : "run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"
+        }
       >
-        {topic && <TopicNav topic={topic} runId={runId} onOpen={(r) => onTopicRequest(r, false)} />}
+        {topic && !thread && (
+          <TopicNav topic={topic} runId={runId} onOpen={(r) => onTopicRequest(r, false)} />
+        )}
         {aside && helped && <HelperCount runId={runId} busy={!done} />}
-        <p className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
-          <span className="sr-only">{t("you")}: </span>
-          {/* Its own first letter says its direction, not the word before it. */}
-          <span className="line-clamp-2" dir="auto">
-            {question}
-          </span>
-        </p>
+        {thread ? (
+          <Asked question={whole} />
+        ) : (
+          <p className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
+            <span className="sr-only">{t("you")}: </span>
+            {/* Its own first letter says its direction, not the word before it. */}
+            <span className="line-clamp-2" dir="auto">
+              {question}
+            </span>
+          </p>
+        )}
         <Attached runId={runId} names={files} />
         {aside && view.context && (
           <div className="speech-low">
@@ -307,33 +276,14 @@ export function RunResult({
             onTopicRequest={onTopicRequest}
             sent={<Attached runId={runId} names={files} />}
           >
-            {text && (
-              <div data-testid="agent-reply">
-                <AnswerValues id={runId} ask={onAsk} asking={asking} written={done}>
-                  <Markdown views writing={!done} source={shownText} className="answer-text" />
-                </AnswerValues>
-              </div>
-            )}
-            <Created media={view.created} />
-            {/* A program the assistant wrote waits for the person's approval, under the reply that
-                presents it (ADR-0066). */}
-            {scripts.map((id) => (
-              <ScriptReview key={id} automationId={id} inChat />
-            ))}
-            {[...apis].map(([id, proposed]) => (
-              <ApiReview key={id} id={id} proposed={proposed} />
-            ))}
-            {proposals.map((id) => (
-              <ProposalReview key={id} id={id} onAsk={onAsk} asking={asking} />
-            ))}
-
-            {view.unseen && (
-              <PicturesNote unseen={view.unseen} onRetry={done ? onRetry : undefined} asking={asking} />
-            )}
-            {refusedSites.map((site) => (
-              <SiteRefused key={site} site={site} onRetry={done ? onRetry : undefined} />
-            ))}
-            {stopped && <GoOn stopped={stopped} onAsk={onAsk} asking={asking} />}
+            <AnswerBody
+              runId={runId}
+              view={view}
+              done={done}
+              onAsk={onAsk}
+              onRetry={onRetry}
+              asking={asking}
+            />
           </AnswerCard>
         )}
       </section>
@@ -357,41 +307,6 @@ export function RunResult({
   );
 }
 
-/** It stopped before its end: the answers it offers, or asking it to go on from there. */
-function GoOn({
-  stopped,
-  onAsk,
-  asking,
-}: {
-  stopped: RunStopped;
-  onAsk: (text: string) => void;
-  asking: boolean;
-}) {
-  const t = useTranslations("run");
-  const [picked, setPicked] = useState<string | null>(null);
-  const answers = stopped.choices.length > 0 ? stopped.choices : [t("goOn")];
-  return (
-    <div role="group" aria-label={t("goOnLabel")} className="flex flex-wrap gap-2" data-testid="run-go-on">
-      {answers.map((a) => (
-        <Button
-          key={a}
-          size="sm"
-          radius="xl"
-          variant="light"
-          loading={asking && picked === a}
-          className="h-auto max-w-full py-1.5"
-          styles={{
-            label: { whiteSpace: "normal", overflow: "visible", lineHeight: 1.35, textAlign: "start" },
-          }}
-          onClick={() => {
-            if (asking) return;
-            setPicked(a);
-            onAsk(a);
-          }}
-        >
-          <span dir="auto">{a}</span>
-        </Button>
-      ))}
-    </div>
-  );
+function createPortalIn(place: HTMLElement | null, what: ReactNode) {
+  return place && createPortal(what, place);
 }

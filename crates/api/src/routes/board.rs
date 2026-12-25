@@ -309,24 +309,35 @@ pub struct TopicRequests {
     /// Null for a request in no topic: its conversation's are listed.
     pub context_id: Option<Uuid>,
     pub title: String,
-    /// The last 200, oldest first.
+    /// 200 at most, oldest first: the latest ones, or those before the one that was named.
     pub requests: Vec<TopicRequest>,
+    /// There are older ones: ask again, `before` the first of these.
+    pub more: bool,
+}
+
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct TopicQuery {
+    /// Only what was asked before this request of the topic.
+    pub before: Option<Uuid>,
 }
 
 /// The topic of a request and what was asked in it, to go from one request to the next.
 #[utoipa::path(get, operation_id = "getRunTopic", path = "/api/v1/runs/{id}/topic", tag = "runs",
-    params(("id" = Uuid, Path)),
+    params(("id" = Uuid, Path), TopicQuery),
     responses((status = 200, body = TopicRequests), (status = 404, body = Problem)))]
 pub async fn topic(
     State(state): State<AppState>,
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
+    Query(q): Query<TopicQuery>,
 ) -> ApiResult<Json<TopicRequests>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let t = board::topic(&mut tx, id).await?;
+    let t = board::topic(&mut tx, id, q.before).await?;
     Ok(Json(TopicRequests {
         context_id: t.context_id,
         title: t.title,
+        more: t.more,
         requests: t
             .requests
             .into_iter()
