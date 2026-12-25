@@ -41,6 +41,7 @@ type Said = {
   demo: DemoTexts & { unknownReply: string };
   errors: { demo: string };
   common: { close: string };
+  settings: { layout: { hints: Record<string, string>; phone: { hints: Record<string, string> } } };
 };
 
 /** What the fictional account holds, in one language (packages/i18n/messages/demo). */
@@ -128,6 +129,10 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
         const { api, account } = install(data, {
           contract: document,
           unknownReply: () => said.current.demo.unknownReply,
+          arrangements: (screen) => {
+            const { hints, phone } = said.current.settings.layout;
+            return Object.entries(screen === "phone" ? phone.hints : hints).map(([id, text]) => ({ id, text }));
+          },
           recordedRequest: (text) => inLanguage(text, said.current.demo, source.demo),
           shown: (text) => shown.current(text),
           roles: {

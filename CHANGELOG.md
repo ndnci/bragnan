@@ -23,6 +23,8 @@ its Conventional Commits.
   - **Workbench**, with or without lines: your requests, the conversation in short bubbles, and on the right what Bragnan is doing now
     with the whole answer under it.
   - **Reading**: one large answer and nothing else.
+- **Bragnan helps you choose.** In the same window, write what you like in your own words, then **Ask Bragnan**: it shows the ones that suit
+  you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
 - **On a phone, an arrangement of its own**, in its browser and in the phone app (**Settings → Display**). It follows the wide screen
   until you choose: Presence, Messages with or without the sphere, or one answer per screen, where a finger goes from one answer to the next.
 - **With or without the sphere, the live view and the steps.** Three switches in the same window, for every arrangement.

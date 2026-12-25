@@ -1152,6 +1152,12 @@
       },
       "change": "Change",
       "search": "Search an arrangement",
+      "ask": {
+        "about": "You can also describe what you like, then ask Bragnan: it picks among these and says why. It uses your model, like any other request.",
+        "working": "Bragnan is looking at which one suits you…",
+        "suggested": "{count, plural, one {Bragnan suggests this one.} other {Bragnan suggests these, the best first.}}",
+        "all": "Show them all"
+      },
       "filters": "Show only",
       "traits": {
         "one": "One answer at a time",

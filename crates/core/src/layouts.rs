@@ -37,6 +37,35 @@ pub fn find(text: &str) -> Option<&'static str> {
     LAYOUTS.iter().copied().find(|id| *id == text.trim())
 }
 
+/// Each arrangement in words and drawn in characters: `contracts/layouts.txt`, which `scripts/layout-art.mjs`
+/// writes from the English texts of the web app and the zones it draws.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Drawn {
+    pub phone: bool,
+    pub id: &'static str,
+    pub name: &'static str,
+    pub about: &'static str,
+    pub lines: Vec<&'static str>,
+}
+
+/// `# wide classic`, its name, its sentence, then the drawing.
+pub fn drawn() -> Vec<Drawn> {
+    include_str!("../../../contracts/layouts.txt")
+        .split("# ")
+        .filter_map(|one| {
+            let mut lines = one.lines();
+            let (screen, id) = lines.next()?.split_once(' ')?;
+            Some(Drawn {
+                phone: screen == "phone",
+                id,
+                name: lines.next()?,
+                about: lines.next()?,
+                lines: lines.collect(),
+            })
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used)]
@@ -63,6 +92,11 @@ mod tests {
         assert!(phones.iter().all(|id| LAYOUTS.contains(id)));
         assert_eq!((CHOICES[0], PHONES[0]), (INSTANCE, SAME));
         assert_eq!(find(" presence "), Some("presence"));
+        let drawn = |phone| -> Vec<&str> {
+            let all = drawn().into_iter().filter(|d| d.phone == phone);
+            all.map(|d| d.id).collect()
+        };
+        assert_eq!((drawn(false), drawn(true)), (LAYOUTS.to_vec(), phones));
         assert_eq!(find(INSTANCE), None, "an instance has an arrangement of its own");
     }
 }

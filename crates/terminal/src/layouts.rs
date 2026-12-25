@@ -2,41 +2,13 @@
 //! `scripts/layout-art.mjs` writes from the zones the web app draws.
 
 use anyhow::{Result, bail};
-use bragnan_core::layouts::{INSTANCE, SAME};
+use bragnan_core::layouts::{Drawn, INSTANCE, SAME, drawn};
 use bragnan_paired::http::Client;
+use reqwest::Method;
 use serde_json::{Value, json};
 
 use crate::show::{Ink, clean};
 use crate::things::{Out, text};
-
-const DRAWINGS: &str = include_str!("../../../contracts/layouts.txt");
-
-#[derive(Debug, PartialEq)]
-struct Drawn {
-    phone: bool,
-    id: &'static str,
-    name: &'static str,
-    about: &'static str,
-    lines: Vec<&'static str>,
-}
-
-/// `# wide classic`, its name, its sentence, then the drawing.
-fn all() -> Vec<Drawn> {
-    DRAWINGS
-        .split("# ")
-        .filter_map(|one| {
-            let mut lines = one.lines();
-            let (screen, id) = lines.next()?.split_once(' ')?;
-            Some(Drawn {
-                phone: screen == "phone",
-                id,
-                name: lines.next()?,
-                about: lines.next()?,
-                lines: lines.collect(),
-            })
-        })
-        .collect()
-}
 
 /// Each kind of zone is drawn with characters of its own: its colour comes from them.
 fn painted(line: &str, ink: Ink) -> String {
@@ -84,7 +56,7 @@ fn current(me: &Value, phone: bool) -> String {
 pub async fn show(client: &mut Client, name: Option<&str>, phone: bool, out: Out) -> Result<()> {
     let me = client.get("/api/v1/me").await?;
     let now = current(&me, phone);
-    let drawn: Vec<Drawn> = all().into_iter().filter(|d| d.phone == phone).collect();
+    let drawn: Vec<Drawn> = drawn().into_iter().filter(|d| d.phone == phone).collect();
     let asked: Vec<&Drawn> = drawn
         .iter()
         .filter(|d| name.is_none_or(|n| d.id == n || d.name.eq_ignore_ascii_case(n)))
@@ -131,6 +103,19 @@ pub async fn show(client: &mut Client, name: Option<&str>, phone: bool, out: Out
     Ok(())
 }
 
+/// Asks the assistant which ones suit what is described; its own answer is the list.
+pub async fn suggest(client: &mut Client, words: &str, phone: bool) -> Result<String> {
+    let screen = if phone { "phone" } else { "wide" };
+    let made = client
+        .call(
+            Method::POST,
+            "/api/v1/me/layouts/suggest",
+            Some(&json!({ "question": words, "screen": screen })),
+        )
+        .await?;
+    Ok(text(&made["run"], "id").to_owned())
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
@@ -139,10 +124,10 @@ mod tests {
 
     #[test]
     fn every_arrangement_is_drawn() {
-        let ids = |phone| -> Vec<&str> { all().iter().filter(|d| d.phone == phone).map(|d| d.id).collect() };
+        let ids = |phone| -> Vec<&str> { drawn().iter().filter(|d| d.phone == phone).map(|d| d.id).collect() };
         assert_eq!(ids(false), LAYOUTS);
         assert_eq!(ids(true), PHONES[1..]);
-        for d in all() {
+        for d in drawn() {
             assert!(!d.name.is_empty() && d.about.ends_with('.'), "{d:?}");
             let width = d.lines[0].chars().count();
             assert_eq!(
@@ -154,14 +139,14 @@ mod tests {
             assert!(d.lines.iter().all(|l| l.chars().count() == width), "{}", d.id);
         }
         // Drawings that look the same would not help to choose.
-        for (i, a) in all().iter().enumerate() {
-            assert!(all().iter().skip(i + 1).all(|b| a.lines != b.lines), "{}", a.id);
+        for (i, a) in drawn().iter().enumerate() {
+            assert!(drawn().iter().skip(i + 1).all(|b| a.lines != b.lines), "{}", a.id);
         }
     }
 
     #[test]
     fn colours_change_nothing_of_a_drawing() {
-        for line in all().iter().flat_map(|d| d.lines.clone()) {
+        for line in drawn().iter().flat_map(|d| d.lines.clone()) {
             assert_eq!(painted(line, Ink(false)), line);
             let bare = painted(line, Ink(true))
                 .replace("\x1b[35m", "")

@@ -17,6 +17,7 @@ pub mod app_build;
 pub mod app_review;
 pub mod approvals;
 pub mod arbiter;
+pub mod arranging;
 pub mod attachments;
 pub mod autonomy;
 pub mod board;

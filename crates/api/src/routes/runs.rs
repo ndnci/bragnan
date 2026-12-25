@@ -350,6 +350,7 @@ pub async fn create(
             time_limit_min: req.time_limit_min,
             private: req.private,
             finding: false,
+            arranging: None,
             introduction: req.introduction,
         },
     )

@@ -677,6 +677,7 @@ use crate::{error, routes};
         routes::requests::topics,
         routes::requests::search,
         routes::requests::find,
+        routes::requests::suggest_layouts,
         routes::runs::private_requests,
         routes::runs::delete_private_requests,
         routes::runs::delete_private_request,

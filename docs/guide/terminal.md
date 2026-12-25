@@ -90,7 +90,7 @@ see [your computer](computers.md#without-a-window).
 | `bragnan topics` | your topics |
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen` |
-| `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone |
+| `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |
 | `bragnan open` | opens the app, or one of its screens: `bragnan open local models` |
 | `bragnan places` | every screen of the app, with what does the same here |

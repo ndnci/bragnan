@@ -306,6 +306,9 @@ enum SettingsCmd {
         /// Those of a phone
         #[arg(long)]
         phone: bool,
+        /// Describes what you like: Bragnan says which ones suit you
+        #[arg(long, conflicts_with = "name")]
+        ask: Option<String>,
     },
 }
 
@@ -529,7 +532,15 @@ async fn run(cli: Cli) -> Result<u8> {
         Cmd::Settings { action } => match action {
             None => settings::mine(c, out).await?,
             Some(SettingsCmd::Set { name, value }) => settings::set_mine(c, &name, &value, out).await?,
-            Some(SettingsCmd::Layouts { name, phone }) => {
+            Some(SettingsCmd::Layouts {
+                phone,
+                ask: Some(words),
+                ..
+            }) => {
+                let id = layouts::suggest(c, &words, phone).await?;
+                return talk::watch(c, &id, false, out).await;
+            }
+            Some(SettingsCmd::Layouts { name, phone, .. }) => {
                 layouts::show(c, name.as_deref(), phone, out).await?;
             }
         },

@@ -206,6 +206,8 @@ pub struct StartRun {
     pub private: Option<Private>,
     /// It only looks for the person's past requests, with [`crate::requests::FINDING_TOOLS`] (ADR-0119).
     pub finding: bool,
+    /// It only says which arrangements of the home screen suit what is described, for this screen (ADR-0156).
+    pub arranging: Option<crate::arranging::Screen>,
     /// The first conversation: the person lets the assistant get to know them (`crate::introduction`). What
     /// follows in its conversation is part of it.
     pub introduction: bool,
@@ -346,6 +348,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     let private = existing.map_or(input.private, |(_, private)| private);
     let purpose = if input.finding {
         Some(crate::requests::FIND)
+    } else if let Some(screen) = input.arranging {
+        Some(screen.purpose())
     } else if private.is_some() || input.automation.is_some() || input.research {
         // Nothing is kept of a private request, and the others have a work of their own
         None

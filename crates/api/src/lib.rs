@@ -524,6 +524,7 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/topics", get(routes::requests::topics))
         .route("/runs/search", get(routes::requests::search))
         .route("/runs/find", post(routes::requests::find))
+        .route("/me/layouts/suggest", post(routes::requests::suggest_layouts))
         .route("/runs/board", get(routes::board::cards))
         .route("/runs/board/stream", get(routes::board::stream))
         .route("/runs/board/{card}", delete(routes::board::put_away))

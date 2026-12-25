@@ -1,9 +1,12 @@
 "use client";
 
 import { Button, Chip, SegmentedControl, Switch, TextInput, useComputedColorScheme } from "@mantine/core";
-import { IconCheck, IconSearch } from "@tabler/icons-react";
+import { IconCheck, IconSearch, IconSparkles } from "@tabler/icons-react";
+import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
+import { unwrap } from "@bragnan/sdk";
 import { useState } from "react";
+import { api, useAgentReady } from "@/lib/api";
 import { setLook, useLook } from "@/lib/layoutLook";
 import {
   findLayouts,
@@ -12,15 +15,18 @@ import {
   PHONES,
   pictureOf,
   SAME,
+  suggestedLayouts,
   traitsOf,
   type Layout,
   type Trait,
 } from "@/lib/layouts";
 import { useHologram, usePhoneLayout, useSphere, useStepsOpen, useWideLayout } from "@/lib/preferences";
-import { InfoBadge } from "../Explain";
+import { isTerminal, useRunStream } from "@/lib/runStream";
+import { AskProgress } from "../AskProgress";
+import { InfoBadge, SubmitButton } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
 import { LargeWindow } from "../LargeWindow";
-import { Empty } from "../panels/ui";
+import { Empty, useNotify } from "../panels/ui";
 import { Viewer } from "../pictures/Viewer";
 import { LayoutPicture } from "./LayoutPicture";
 
@@ -91,72 +97,76 @@ export default function LayoutsWindow({
 
 function Choice({ screen }: { screen: Screen }) {
   const t = useTranslations("settings.layout");
+  const ta = useTranslations("allRequests");
   const { layouts, filters, follows } = SCREENS[screen];
   const phone = screen === "phone";
-  const of = { wide: useWideLayout(), phone: usePhoneLayout() };
-  const { layout: shown, chosen, instance, choose } = of[screen];
   const at = phone ? "phone." : "";
+  const of = { wide: useWideLayout(), phone: usePhoneLayout() };
+  const { chosen, instance, choose } = of[screen];
   const [words, setWords] = useState("");
   const [traits, setTraits] = useState<string[]>([]);
-  const found = findLayouts(
-    layouts,
-    words,
-    traits as Trait[],
-    ({ id }) => `${t(`${at}names.${id}`)} ${t(`${at}hints.${id}`)}`,
-  );
-  const theme = useComputedColorScheme("dark");
-  const [large, setLarge] = useState<number | null>(null);
-  // Over this window: Escape closes the picture alone.
-  useHoldsEscape(large !== null, () => setLarge(null));
-  const pictures = found.map(({ id }) => ({
-    src: pictureOf(id, phone, theme),
-    caption: t(`${at}names.${id}`),
-  }));
+  const ask = useAsk(screen);
   return (
     <>
       {phone && <p className="m-0 text-xs text-muted">{t("phone.about")}</p>}
-      <div className="flex flex-wrap items-center gap-3">
+      <form
+        className="flex flex-wrap items-center gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          ask.start(words);
+        }}
+      >
         <TextInput
           type="search"
           className="min-w-[220px] flex-1"
+          maxLength={2000}
           aria-label={t("search")}
           placeholder={t("search")}
           leftSection={<IconSearch size={16} aria-hidden="true" />}
           value={words}
-          onChange={(e) => setWords(e.currentTarget.value)}
+          onChange={(e) => {
+            setWords(e.currentTarget.value);
+            ask.clear();
+          }}
         />
-        {filters.length > 0 && (
-          <Chip.Group multiple value={traits} onChange={setTraits}>
-            <div role="group" aria-label={t("filters")} className="flex flex-wrap gap-1.5">
-              {filters.map((trait) => (
-                <Chip key={trait} value={trait} size="xs" variant="light" color="accent">
-                  {t(`traits.${trait}`)}
-                </Chip>
-              ))}
-            </div>
-          </Chip.Group>
-        )}
-      </div>
-      {found.length === 0 ? (
-        <Empty>{t("none")}</Empty>
+        <SubmitButton
+          size="sm"
+          variant="light"
+          leftSection={<IconSparkles size={15} aria-hidden="true" />}
+          loading={ask.starting}
+          disabled={!words.trim() || ask.missing}
+          reason={ask.missing ? ta("findOff") : t("ask.about")}
+        >
+          {ta("ways.find")}
+        </SubmitButton>
+      </form>
+      {ask.id ? (
+        <Suggested key={ask.id} id={ask.id} screen={screen} onAll={ask.clear} />
       ) : (
-        <ul className="layout-cards" aria-label={t(`screens.${screen}`)} data-screen={screen}>
-          {found.map((layout, i) => (
-            <LayoutCard
-              key={layout.id}
-              layout={layout}
-              phone={phone}
-              name={t(`${at}names.${layout.id}`)}
-              hint={t(`${at}hints.${layout.id}`)}
-              current={layout.id === shown.id}
-              ofInstance={!phone && layout.id === instance.id}
-              onChoose={() => choose(layout.id)}
-              onLarge={() => setLarge(i)}
-            />
-          ))}
-        </ul>
+        <>
+          <p className="m-0 text-xs text-muted">{t("ask.about")}</p>
+          {filters.length > 0 && (
+            <Chip.Group multiple value={traits} onChange={setTraits}>
+              <div role="group" aria-label={t("filters")} className="flex flex-wrap gap-1.5">
+                {filters.map((trait) => (
+                  <Chip key={trait} value={trait} size="xs" variant="light" color="accent">
+                    {t(`traits.${trait}`)}
+                  </Chip>
+                ))}
+              </div>
+            </Chip.Group>
+          )}
+          <Cards
+            screen={screen}
+            found={findLayouts(
+              layouts,
+              words,
+              traits as Trait[],
+              ({ id }) => `${t(`${at}names.${id}`)} ${t(`${at}hints.${id}`)}`,
+            )}
+          />
+        </>
       )}
-      <Viewer pictures={pictures} at={large} onAt={setLarge} />
       <Options />
       {chosen !== follows && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-3 py-2">
@@ -169,6 +179,108 @@ function Choice({ screen }: { screen: Screen }) {
         </div>
       )}
     </>
+  );
+}
+
+/** Those found, and one of their pictures large. `why`: what the assistant says of each. */
+function Cards({
+  screen,
+  found,
+  why,
+}: {
+  screen: Screen;
+  found: readonly Layout[];
+  why?: ReadonlyMap<string, string>;
+}) {
+  const t = useTranslations("settings.layout");
+  const phone = screen === "phone";
+  const at = phone ? "phone." : "";
+  const of = { wide: useWideLayout(), phone: usePhoneLayout() };
+  const { layout: shown, instance, choose } = of[screen];
+  const theme = useComputedColorScheme("dark");
+  const [large, setLarge] = useState<number | null>(null);
+  // Over this window: Escape closes the picture alone.
+  useHoldsEscape(large !== null, () => setLarge(null));
+  if (found.length === 0) return <Empty>{t("none")}</Empty>;
+  const pictures = found.map(({ id }) => ({
+    src: pictureOf(id, phone, theme),
+    caption: t(`${at}names.${id}`),
+  }));
+  return (
+    <>
+      <ul className="layout-cards" aria-label={t(`screens.${screen}`)} data-screen={screen}>
+        {found.map((layout, i) => (
+          <LayoutCard
+            key={layout.id}
+            layout={layout}
+            phone={phone}
+            name={t(`${at}names.${layout.id}`)}
+            hint={t(`${at}hints.${layout.id}`)}
+            why={why?.get(layout.id)}
+            current={layout.id === shown.id}
+            ofInstance={!phone && layout.id === instance.id}
+            onChoose={() => choose(layout.id)}
+            onLarge={() => setLarge(i)}
+          />
+        ))}
+      </ul>
+      <Viewer pictures={pictures} at={large} onAt={setLarge} />
+    </>
+  );
+}
+
+/** Asks the assistant which arrangements suit what was written (`POST /me/layouts/suggest`). */
+function useAsk(screen: Screen) {
+  const notify = useNotify();
+  const agent = useAgentReady();
+  const [id, setId] = useState<string | null>(null);
+  const missing = !agent.loading && !agent.ready;
+  const { mutate, isPending: starting } = useMutation({
+    mutationFn: (question: string) =>
+      unwrap(api.POST("/api/v1/me/layouts/suggest", { body: { question, screen } })),
+    onSuccess: ({ run }) => setId(run.id),
+    onError: notify.error,
+  });
+  const start = (words: string) => {
+    if (words.trim() && !missing && !starting) mutate(words.trim());
+  };
+  return { id, missing, starting, start, clear: () => setId(null) };
+}
+
+/** What it answers, as it comes: those it suggests, each with its reason. */
+function Suggested({ id, screen, onAll }: { id: string; screen: Screen; onAll: () => void }) {
+  const t = useTranslations("settings.layout");
+  const run = useRunStream(id, { quiet: true });
+  const { suggested, rest } = suggestedLayouts(run.text, SCREENS[screen].layouts);
+  const over = isTerminal(run.phase);
+  return (
+    <section
+      className="flex flex-col gap-3"
+      aria-label={t("ask.suggested", { count: suggested.length })}
+      aria-busy={!over}
+      data-testid="layouts-suggested"
+    >
+      <AskProgress id={id} run={run} working={t("ask.working")} />
+      {over && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p role="status" className="m-0 min-w-0 flex-[1_1_260px] text-sm">
+            {suggested.length > 0
+              ? t("ask.suggested", { count: suggested.length })
+              : run.phase === "succeeded" && (rest || t("none"))}
+          </p>
+          <Button size="xs" variant="default" onClick={onAll}>
+            {t("ask.all")}
+          </Button>
+        </div>
+      )}
+      {suggested.length > 0 && (
+        <Cards
+          screen={screen}
+          found={suggested.map((s) => s.layout)}
+          why={new Map(suggested.map((s) => [s.layout.id, s.why]))}
+        />
+      )}
+    </section>
   );
 }
 
@@ -209,6 +321,7 @@ function LayoutCard({
   phone,
   name,
   hint,
+  why,
   current,
   ofInstance,
   onChoose,
@@ -218,6 +331,8 @@ function LayoutCard({
   phone: boolean;
   name: string;
   hint: string;
+  /** Why the assistant suggests it. */
+  why?: string;
   current: boolean;
   ofInstance: boolean;
   onChoose: () => void;
@@ -251,6 +366,12 @@ function LayoutCard({
         )}
       </div>
       <LayoutPicture layout={layout} phone={phone} name={name} onOpen={onLarge} />
+      {why && (
+        <p className="layout-why m-0 text-[13px] leading-relaxed">
+          <IconSparkles size={14} aria-hidden="true" />
+          <span>{why}</span>
+        </p>
+      )}
       <p className="m-0 text-xs leading-relaxed text-muted">{hint}</p>
       <Button
         size="xs"
