@@ -432,3 +432,16 @@ jobs:
           rm -f "$RUNNER_TEMP/release.key"
           gh release upload "$TAG" "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/releases.json.sig" --clobber
           latest
+
+  # The very last: nothing waits for it, and it cannot fail the version.
+  announce:
+    name: announce
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.release-list.result == 'success' }}
+    needs: [release-list]
+    uses: ./.github/workflows/announce.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets:
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      DISCORD_RELEASES_CHANNEL_ID: ${{ secrets.DISCORD_RELEASES_CHANNEL_ID }}
+      DISCORD_RELEASES_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASES_WEBHOOK_URL }}
