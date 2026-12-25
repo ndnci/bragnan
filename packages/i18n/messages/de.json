@@ -969,7 +969,7 @@
         "failed": "Das Image des Browsers konnte nicht heruntergeladen werden: {error}. Schalte die Option aus und wieder ein, um es erneut zu versuchen."
       },
       "browsers": {
-        "intro": "Nur der von dir ausgewählte bleibt auf dem Server. Der neue wird zuerst geholt, dann wird der alte entfernt.",
+        "intro": "Nur der von dir ausgewählte bleibt auf dem Server, zusammen mit dem der Helfer. Der neue wird zuerst gebracht, dann wird der alte entfernt.",
         "autoNow": "Hier: {name}.",
         "about": {
           "full": "Der von den meisten Seiten akzeptierte. Du kannst live zusehen und übernehmen, um dich z. B. anzumelden.",
@@ -982,6 +982,10 @@
         "recommendedInfo": "Der, der zum Arbeitsspeicher dieses Servers passt.",
         "used": "In Verwendung",
         "usedInfo": "Der, mit dem der Assistent Seiten öffnet.",
+        "helpers": "Helfer",
+        "helpersInfo": "Der Browser, den die Helfer einer großen Anfrage zum Öffnen von Seiten verwenden. Eine Seite, die sie damit nicht nutzen können, geht zurück an den Assistenten.",
+        "helpersSame": "Jeder Helfer benötigt dann genauso viel Speicher wie der Assistent.",
+        "helpersOwn": "Mit deinem eigenen Browser nutzen ihn auch die Helfer: Keine Seite wird stattdessen von diesem Server ausgeliefert.",
         "memory": "bis zu {memory} Arbeitsspeicher",
         "disk": "{disk} Festplattenspeicher",
         "downloading": "Lade sein Image herunter…",
@@ -7515,7 +7519,8 @@
     "open": "Einrichtungsassistent starten",
     "why": {
       "search": "Um Dinge nachzuschlagen, benötigt dein Assistent einen Suchdienst. SearXNG läuft auf diesem Server, ohne Konto oder Schlüssel; die anderen verlangen danach.",
-      "memory": "Dein Assistent findet, woran er sich erinnert, anhand seiner Worte. Mit einem kleinen Modell, das auf diesem Server läuft, findet er es auch nach Bedeutung: „mein Vermieter“ findet „der Eigentümer der Wohnung“."
+      "memory": "Dein Assistent findet, woran er sich erinnert, anhand seiner Worte. Mit einem kleinen Modell, das auf diesem Server läuft, findet er es auch nach Bedeutung: „mein Vermieter“ findet „der Eigentümer der Wohnung“.",
+      "browser": "Mit einem Browser öffnet dein Assistent Seiten, füllt Formulare aus und meldet sich für dich an, während du zusehen kannst, wenn du möchtest. Bei großen Anfragen haben seine Helfer einen leichteren Browser."
     },
     "recommend": {
       "comfortable": {
@@ -10242,6 +10247,8 @@
     "listHint": "Einer pro Zeile.",
     "noLimit": "0 bedeutet: keine Grenze.",
     "range": "Zwischen {min} und {max}.",
+    "suits": "Empfohlen für diesen Server: {value}.",
+    "overSuits": "Dieser Server könnte langsamer werden: Aufgrund seines Speichers und seiner Prozessoren wird {value} empfohlen.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Fülle das aus.",
@@ -11000,11 +11007,19 @@
         "about": "Der Browser, mit dem der Assistent Webseiten öffnet. Die anderen werden nicht auf dem Server behalten.",
         "engine": "Browser",
         "engine_auto": "Automatisch: der für diesen Server empfohlene",
-        "engine_full": "Vollständiger Browser",
-        "engine_light": "Leichter Browser",
+        "engine_full": "Vollständiger Browser (Chromium)",
+        "engine_light": "Leichter Browser (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Nur Text",
+        "engine_text": "Nur Text (Lightpanda)",
         "engine_own": "Eigener Browser"
+      },
+      "helpers_browser": {
+        "name": "Browser der Helfer",
+        "about": "Bei großen Anfragen übergibt der Assistent Teile der Arbeit an Helfer, die gleichzeitig suchen und lesen. Ein leichter Browser pro Helfer hält den Server entlastet.",
+        "engine": "Browser",
+        "engine_text": "Nur Text (Lightpanda)",
+        "engine_light": "Leichter Browser (Chromium)",
+        "engine_same": "Derselbe wie der Assistent"
       },
       "own_browser": {
         "name": "Eigener Browser",

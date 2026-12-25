@@ -285,7 +285,7 @@ pub async fn controller_with_browsers(
             .into_iter()
             .map(|(id, i)| (id.to_owned(), there(i)))
             .collect(),
-        recommended: String::new(),
+        recommended: crate::runner::GIVEN.to_owned(),
         memory_bytes: 1536 << 20,
     });
     let gvisor = docker.has_runtime("runsc").await.unwrap();

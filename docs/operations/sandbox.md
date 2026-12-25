@@ -155,6 +155,7 @@ The worker and the API:
 | `BRAGNAN_SANDBOX_INTERNET` | `false` | Initially offer **Run code with internet access** (see below). |
 | `BRAGNAN_SANDBOX_BROWSER` | `false` | Initially offer the browser tools (see [The browser](#the-browser)); needs internet access. |
 | `BRAGNAN_SANDBOX_BROWSER_ENGINE` | chosen in the app, `auto` | Which browser: `auto`, `full`, `light`, `chrome`, `text` or `own` (see [Which browser](#which-browser)). Set here, the app cannot change it. |
+| `BRAGNAN_SANDBOX_HELPERS_BROWSER` | chosen in the app, `text` | The browser of [helpers](#the-browser-of-helpers): `text`, `light` or `same`. Set here, the app cannot change it. |
 | `BRAGNAN_SANDBOX_OWN_BROWSER` / `_FILE` | set in the app | With `own`, the address of [your own browser](#your-own-browser). |
 | `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Initially let the assistant build apps in Rust (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
 | `BRAGNAN_SANDBOX_WORKSHOP` | `false` | Initially give each person a workshop (see [Workshops](#workshops)); needs gVisor and the controller's `BRAGNAN_SANDBOX_WORKSHOP_IMAGE`. |
@@ -286,8 +287,9 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
 - The image is large (about 1.7 GB), and is downloaded only once the browser, or apps in Rust (for
   their screenshots), are on. Build it yourself with `docker build -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser .`.
 - A browser lasts while a request uses it: it closes when the request ends (unless you are driving
-  it), after five idle minutes, or at thirty minutes. Each person has at most two at once, and each takes one of the
-  controller's run slots (`BRAGNAN_SANDBOX_MAX_RUNS`).
+  it), after five idle minutes, or at thirty minutes. Each person has at most two at once, and two more for their
+  [helpers](#the-browser-of-helpers); each takes one of the controller's run slots (`BRAGNAN_SANDBOX_MAX_RUNS`). When they are
+  all taken, a request waits 45 seconds for one, then goes on without.
 - Opening a page and clicking or typing ask for your approval, like other tools that send data
   out, unless you allowed them in My Bragnan → Permissions. Reading the page, screenshots and
   downloads do not.
@@ -344,7 +346,7 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
   heavy page can take more: the limit of each browser is in [Limits](#limits).
 - **Automatic** is the complete browser from 6 GB of memory, the light one under it. It follows the server if its memory
   changes.
-- Only the chosen one stays on the disk. The new one is downloaded first, then the old one is removed.
+- Only the chosen one stays on the disk, with the one of helpers. The new one is downloaded first, then the old one is removed.
 - **Google Chrome** is not in Bragnan's images: its terms do not allow it. The sandbox downloads Google's package on
   your server, and makes the image there; it makes it again after two weeks, for the security fixes. That needs access to
   `dl.google.com`.
@@ -352,6 +354,21 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
   assistant says so when it matters, and proposes another browser.
 - **Try it** starts the browser in use and shows what a site sees of it: its name, its language, its time zone, and
   whether it says that a program drives it. It opens no site.
+
+### The browser of helpers
+
+For a big request, the assistant hands parts of the work to helpers, which search and read side by side. A complete browser for each
+would take 1 GB of memory every time. They have one of their own (design: ADR-0161), chosen under the list of browsers, by
+the installer (`--helpers-browser`) or on the first visit:
+
+- **Text only (Lightpanda)**, unless you choose otherwise: about 300 MB each. Its image takes 0.35 GB of disk, and is downloaded
+  with the browser. Until it is there, helpers use the browser of the assistant.
+- **Light browser (Chromium)**: about 800 MB each, for sites Lightpanda does not read well.
+- **The same as the assistant**: nothing more to download, and the most memory.
+
+A helper that meets a page its browser cannot use (one to look at, to sign in to, or that asks for a person) gives it back: the
+assistant opens it in its own browser. With [your own browser](#your-own-browser), helpers use it too, so that no page goes out by
+this server instead.
 
 ### Hiding that a program drives it
 

@@ -969,7 +969,7 @@
         "failed": "A imagem do navegador não pôde ser transferida: {error}. Desligue e ligue a opção para tentar novamente."
       },
       "browsers": {
-        "intro": "Apenas o que escolhe permanece no servidor. O novo é trazido primeiro, depois o antigo é removido.",
+        "intro": "Apenas o que escolhe permanece no servidor, com o dos ajudantes. O novo é trazido primeiro, depois o antigo é removido.",
         "autoNow": "Aqui: {name}.",
         "about": {
           "full": "O mais aceite pelos sites. Pode vê-lo ao vivo e assumir o controlo, para iniciar sessão, por exemplo.",
@@ -982,6 +982,10 @@
         "recommendedInfo": "O que se adequa à memória deste servidor.",
         "used": "Em uso",
         "usedInfo": "Aquele que o assistente usa para abrir páginas.",
+        "helpers": "Ajudantes",
+        "helpersInfo": "Aquele com o qual os ajudantes de um grande pedido abrem páginas. Uma página que eles não conseguem usar com ele retorna ao assistente.",
+        "helpersSame": "Cada ajudante então consome tanta memória quanto o assistente.",
+        "helpersOwn": "Com o seu próprio navegador, os ajudantes também o usam: nenhuma página sai por este servidor em vez disso.",
         "memory": "até {memory} de memória",
         "disk": "{disk} de disco",
         "downloading": "A transferir a sua imagem…",
@@ -7515,7 +7519,8 @@
     "open": "Executar o assistente de configuração",
     "why": {
       "search": "Para pesquisar, o seu assistente precisa de um serviço de busca. O SearXNG é executado neste servidor, sem conta ou chave; os outros pedem uma.",
-      "memory": "O seu assistente encontra o que lembra pelas palavras. Com um modelo pequeno que é executado neste servidor, também encontra pelo significado: “meu senhorio” encontra “o dono do apartamento”."
+      "memory": "O seu assistente encontra o que lembra pelas palavras. Com um modelo pequeno que é executado neste servidor, também encontra pelo significado: “meu senhorio” encontra “o dono do apartamento”.",
+      "browser": "Com um navegador, o seu assistente abre páginas, preenche formulários e inicia sessão para si, enquanto assiste se quiser. Para pedidos grandes, os seus ajudantes têm um mais leve."
     },
     "recommend": {
       "comfortable": {
@@ -10242,6 +10247,8 @@
     "listHint": "Um por linha.",
     "noLimit": "0 significa sem limite.",
     "range": "Entre {min} e {max}.",
+    "suits": "Recomendado para este servidor: {value}.",
+    "overSuits": "Este servidor pode ficar lento: para a sua memória e os seus processadores, {value} é recomendado.",
     "default": "Predefinição: {value}.",
     "errors": {
       "required": "Preencha este campo.",
@@ -11000,11 +11007,19 @@
         "about": "O navegador com o qual o assistente abre páginas da web. Os outros não são mantidos no servidor.",
         "engine": "Navegador",
         "engine_auto": "Automático: o recomendado para este servidor",
-        "engine_full": "Navegador completo",
-        "engine_light": "Navegador leve",
+        "engine_full": "Navegador completo (Chromium)",
+        "engine_light": "Navegador leve (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Apenas texto",
+        "engine_text": "Apenas texto (Lightpanda)",
         "engine_own": "O seu próprio navegador"
+      },
+      "helpers_browser": {
+        "name": "Navegador dos ajudantes",
+        "about": "Para pedidos grandes, o assistente distribui partes do trabalho para ajudantes que pesquisam e leem lado a lado. Um navegador leve para cada um mantém o servidor tranquilo.",
+        "engine": "Navegador",
+        "engine_text": "Apenas texto (Lightpanda)",
+        "engine_light": "Navegador leve (Chromium)",
+        "engine_same": "O mesmo que o assistente"
       },
       "own_browser": {
         "name": "O seu próprio navegador",

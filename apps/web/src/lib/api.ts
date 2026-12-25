@@ -1276,8 +1276,9 @@ export const sandboxKeys = { settings: ["admin", "sandbox"] as const };
 export type SandboxFeatures = Schemas["SandboxFeatures"];
 export type SandboxLimits = Schemas["SandboxLimits"];
 
-export function useSandboxSettings() {
+export function useSandboxSettings(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: sandboxKeys.settings,
     queryFn: () => unwrap(api.GET("/api/v1/admin/sandbox")),
     // While the image of a feature comes or goes (ADR-0045), its state is asked again.
@@ -1287,6 +1288,8 @@ export function useSandboxSettings() {
         image === "downloading" || image === (on ? "absent" : "ready");
       const busy =
         moving(d?.controller?.browser_image?.state, d?.features.browser || d?.features.app_builds) ||
+        (d?.features.browser &&
+          d.controller?.browsers.some((b) => b.helpers && moving(b.image.state, true))) ||
         moving(d?.controller?.build_image?.state, d?.features.app_builds) ||
         moving(d?.controller?.workshop_image?.state, d?.features.workshop);
       return busy ? 3000 : false;

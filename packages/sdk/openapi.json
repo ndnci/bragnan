@@ -43670,6 +43670,14 @@
           "name": {
             "type": "string"
           },
+          "recommended": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The number that suits this server, where its size matters: more is accepted."
+          },
           "required": {
             "type": "boolean"
           },
@@ -53353,6 +53361,7 @@
           "camouflage",
           "recommended",
           "used",
+          "helpers",
           "image"
         ],
         "properties": {
@@ -53372,6 +53381,10 @@
           "draws": {
             "type": "boolean",
             "description": "Pages can be watched, photographed and taken over."
+          },
+          "helpers": {
+            "type": "boolean",
+            "description": "The one the helpers of a request have, when it is not that of their request (ADR-0161)."
           },
           "id": {
             "type": "string",

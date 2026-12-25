@@ -131,6 +131,37 @@ export function SandboxSettings() {
   );
 }
 
+/** Whether the assistant has a browser, which one, and that of its helpers: a step of the setup assistant. */
+export function BrowserQuestion() {
+  const t = useTranslations("settings.sandbox");
+  const s = useSandboxSettings().data;
+  const save = useSetSandboxFeatures();
+  const notify = useNotify();
+  if (!s) return <PanelSkeleton />;
+  const on = s.features.browser;
+  return (
+    <div className="flex flex-col gap-3">
+      <Switch
+        label={t("browser.label")}
+        description={t("browser.hint")}
+        checked={on}
+        disabled={save.isPending}
+        onChange={(e) => {
+          const browser = e.currentTarget.checked;
+          // It reaches pages through the sandbox's internet access.
+          save.mutate(
+            { ...s.features, browser, internet: browser || s.features.internet },
+            { onError: notify.error, onSuccess: () => notify.saved() },
+          );
+        }}
+      />
+      {on && s.controller && s.controller.browsers.length > 0 && (
+        <SandboxBrowsers browsers={s.controller.browsers} />
+      )}
+    </div>
+  );
+}
+
 /** What open workshops may take of this server, at most. */
 function Capacity({ workshops, memory, disk }: { workshops: number; memory: number; disk: number }) {
   const t = useTranslations("settings.sandbox");

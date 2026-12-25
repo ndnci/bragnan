@@ -969,7 +969,7 @@
         "failed": "Selaimen kuvaa ei voitu ladata: {error}. Kytke asetus pois päältä ja takaisin päälle yrittääksesi uudelleen."
       },
       "browsers": {
-        "intro": "Vain valitsemasi jää palvelimelle. Uusi tuodaan ensin, sitten vanha poistetaan.",
+        "intro": "Vain valitsemasi pysyy palvelimella, yhdessä avustajien oman kanssa. Uusi tuodaan ensin, sitten vanha poistetaan.",
         "autoNow": "Tässä: {name}.",
         "about": {
           "full": "Sivustojen eniten hyväksymä. Voit seurata sitä livenä ja ottaa haltuun, esimerkiksi kirjautuaksesi sisään.",
@@ -982,6 +982,10 @@
         "recommendedInfo": "Se, joka sopii tämän palvelimen muistiin.",
         "used": "Käytössä",
         "usedInfo": "Se, jolla avustaja avaa sivuja.",
+        "helpers": "Apuohjelmat",
+        "helpersInfo": "Se, jolla suuren pyynnön apuohjelmat avaavat sivuja. Sivua, jota ne eivät voi käyttää, palautetaan avustajalle.",
+        "helpersSame": "Jokainen apuohjelma vie sitten yhtä paljon muistia kuin avustaja.",
+        "helpersOwn": "Omalla selaimellasi apuohjelmat käyttävät sitä myös: mikään sivu ei mene ulos tämän palvelimen kautta.",
         "memory": "enintään {memory} muistia",
         "disk": "{disk} levyä",
         "downloading": "Ladataan sen levykuvaa…",
@@ -7515,7 +7519,8 @@
     "open": "Suorita asetusavustaja",
     "why": {
       "search": "Avustimesi tarvitsee hakupalvelun asioiden etsimiseen. SearXNG toimii tällä palvelimella ilman tiliä tai avainta; muut vaativat sellaisen.",
-      "memory": "Avustimesi löytää muistamansa asiat sanojensa perusteella. Pienellä tällä palvelimella toimivalla mallilla se löytää ne myös merkityksen perusteella: ”vuokranantajani” löytää ”asunnon omistajan”."
+      "memory": "Avustimesi löytää muistamansa asiat sanojensa perusteella. Pienellä tällä palvelimella toimivalla mallilla se löytää ne myös merkityksen perusteella: ”vuokranantajani” löytää ”asunnon omistajan”.",
+      "browser": "Selaimella avustajasi avaa sivuja, täyttää lomakkeita ja kirjautuu sisään puolestasi, samalla kun voit katsella, jos haluat. Suurissa pyynnöissä sen apuohjelmilla on kevyempi selain."
     },
     "recommend": {
       "comfortable": {
@@ -10242,6 +10247,8 @@
     "listHint": "Yksi per rivi.",
     "noLimit": "0 tarkoittaa ei rajaa.",
     "range": "Välillä {min} ja {max}.",
+    "suits": "Suositeltu tälle palvelimelle: {value}.",
+    "overSuits": "Tämä palvelin saattaa hidastua: sen muistin ja prosessorien vuoksi suositellaan {value}.",
     "default": "Oletus: {value}.",
     "errors": {
       "required": "Täytä tämä.",
@@ -11000,11 +11007,19 @@
         "about": "Selain, jolla avustaja avaa verkkosivuja. Muita ei säilytetä palvelimella.",
         "engine": "Selain",
         "engine_auto": "Automaattinen: tälle palvelimelle suositeltu",
-        "engine_full": "Täysi selain",
-        "engine_light": "Kevyt selain",
+        "engine_full": "Täysi selain (Chromium)",
+        "engine_light": "Kevyt selain (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Vain teksti",
+        "engine_text": "Vain teksti (Lightpanda)",
         "engine_own": "Oma selain"
+      },
+      "helpers_browser": {
+        "name": "Apuohjelmien selain",
+        "about": "Suurissa pyynnöissä avustaja jakaa työn apuohjelmille, jotka etsivät ja lukevat rinnakkain. Kevyt selain kullekin pitää palvelimen rauhallisena.",
+        "engine": "Selain",
+        "engine_text": "Vain teksti (Lightpanda)",
+        "engine_light": "Kevyt selain (Chromium)",
+        "engine_same": "Sama kuin avustajalla"
       },
       "own_browser": {
         "name": "Oma selain",

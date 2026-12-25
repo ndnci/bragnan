@@ -19,8 +19,13 @@ use uuid::Uuid;
 
 /// How long the person keeps control after their last input.
 pub const CONTROL_LOCK: Duration = Duration::from_secs(10 * 60);
-/// Browsers one person may have at once.
+/// Browsers one person may have at once; as many again of the light ones their helpers have (ADR-0161).
 pub const PER_PERSON: i64 = 2;
+/// How long a request waits for one of these places, and between two looks.
+const PATIENCE: Duration = Duration::from_secs(45);
+const LOOK: Duration = Duration::from_secs(2);
+/// The session of a place that is taken while its browser starts: no controller gives this one.
+const STARTING: &str = "0";
 /// A browser unused this long is closed by the controller (it is not counted any more).
 pub const IDLE: Duration = Duration::from_secs(5 * 60);
 /// A browser is closed by the controller at this age, however busy.
@@ -56,6 +61,8 @@ pub struct BrowserSession {
     pub current_host: Option<String>,
     /// The way out everything it opens goes by (ADR-0137).
     pub way_out: Option<String>,
+    /// The one helpers have, which draws nothing or takes less (ADR-0161).
+    pub light: bool,
 }
 
 impl BrowserSession {
@@ -74,11 +81,12 @@ impl BrowserSession {
 }
 
 const COLUMNS: &str = "run_id, session_id, control, control_until, created_at, used_at, opened_hosts, current_host, \
-     way_out";
+     way_out, light";
 
+/// The run's browser, once it has started.
 pub async fn get(tx: &mut Tx, run_id: Uuid) -> Result<Option<BrowserSession>, Error> {
     sqlx::query_as::<_, BrowserSession>(sqlx::AssertSqlSafe(format!(
-        "SELECT {COLUMNS} FROM browser_sessions WHERE run_id = $1"
+        "SELECT {COLUMNS} FROM browser_sessions WHERE run_id = $1 AND session_id <> '{STARTING}'"
     )))
     .bind(run_id)
     .fetch_optional(&mut **tx)
@@ -86,20 +94,72 @@ pub async fn get(tx: &mut Tx, run_id: Uuid) -> Result<Option<BrowserSession>, Er
     .map_err(db_err)
 }
 
-/// The caller's browsers that may still run (used recently and younger than the longest life),
+/// The caller's browsers of this kind that may still run (used recently and younger than the longest life),
 /// other than this run's.
-pub async fn others_open(tx: &mut Tx, run_id: Uuid) -> Result<i64, Error> {
+async fn others_open(tx: &mut Tx, run_id: Uuid, light: bool) -> Result<i64, Error> {
     sqlx::query_scalar(
         "SELECT count(*) FROM browser_sessions
-          WHERE user_id = app_user() AND run_id <> $1
+          WHERE user_id = app_user() AND run_id <> $1 AND light = $4
             AND used_at > now() - make_interval(secs => $2) AND created_at > now() - make_interval(secs => $3)",
     )
     .bind(run_id)
     .bind(IDLE.as_secs_f64())
     .bind(MAX_LIFE.as_secs_f64())
+    .bind(light)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
+}
+
+/// Takes one of the person's places for the browser this run is about to start; `false` when they are all taken.
+/// Helpers ask side by side: one at a time is answered.
+pub async fn take_place(db: &Db, scope: Scope, run_id: Uuid, light: bool) -> Result<bool, Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended('browsers:' || app_user()::text, 0))")
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    if others_open(&mut tx, run_id, light).await? >= PER_PERSON {
+        return Ok(false);
+    }
+    insert(&mut tx, scope, run_id, STARTING, None, light).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(true)
+}
+
+/// The same, waiting for a place that another request or helper gives back: [`PATIENCE`] at most.
+pub async fn wait_for_place(
+    db: &Db,
+    env: &Envelope,
+    scope: Scope,
+    client: &SandboxClient,
+    run_id: Uuid,
+    light: bool,
+) -> Result<bool, Error> {
+    let until = tokio::time::Instant::now() + PATIENCE;
+    loop {
+        // Those of requests that ended without a worker (stopped while they waited) first.
+        close_ended(db, env, scope, client).await;
+        if take_place(db, scope, run_id, light).await? {
+            return Ok(true);
+        }
+        if tokio::time::Instant::now() + LOOK > until {
+            return Ok(false);
+        }
+        tokio::time::sleep(LOOK).await;
+    }
+}
+
+/// Gives back a place whose browser did not start.
+pub async fn give_back(db: &Db, scope: Scope, run_id: Uuid) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("DELETE FROM browser_sessions WHERE run_id = $1 AND session_id = $2")
+        .bind(run_id)
+        .bind(STARTING)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)
 }
 
 /// Records the run's new browser (replacing a gone one), and the way out it takes.
@@ -109,18 +169,21 @@ pub async fn insert(
     run_id: Uuid,
     session_id: &str,
     way_out: Option<&str>,
+    light: bool,
 ) -> Result<(), Error> {
     sqlx::query(
-        "INSERT INTO browser_sessions (run_id, tenant_id, user_id, session_id, way_out)
-         VALUES ($1, $2, $3, $4, $5)
+        "INSERT INTO browser_sessions (run_id, tenant_id, user_id, session_id, way_out, light)
+         VALUES ($1, $2, $3, $4, $5, $6)
          ON CONFLICT (run_id) DO UPDATE SET session_id = EXCLUDED.session_id, control = 'agent',
-             control_until = NULL, created_at = now(), used_at = now(), kept_at = NULL, way_out = EXCLUDED.way_out",
+             control_until = NULL, created_at = now(), used_at = now(), kept_at = NULL, way_out = EXCLUDED.way_out,
+             light = EXCLUDED.light",
     )
     .bind(run_id)
     .bind(scope.tenant_id)
     .bind(scope.user_id)
     .bind(session_id)
     .bind(way_out)
+    .bind(light)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -313,6 +376,7 @@ mod tests {
             opened_hosts: Vec::new(),
             current_host: None,
             way_out: None,
+            light: false,
         };
         assert_eq!(s.control(now), Control::Person);
         s.control_until = Some(now - time::Duration::seconds(1));

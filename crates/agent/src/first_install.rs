@@ -79,6 +79,15 @@ pub async fn settings(cfg: &Config, db: &Db, envelope: &Envelope, owner: Scope) 
     {
         missed.push(Missed::Browser(e));
     }
+    let helpers = cfg
+        .install_helpers_browser
+        .as_deref()
+        .filter(|b| *b != bragnan_core::browser_engines::HELPERS);
+    if let Some(engine) = helpers
+        && let Err(e) = start_from(db, envelope, owner, "helpers_browser", "engine", engine).await
+    {
+        missed.push(Missed::Browser(e));
+    }
     let layout = cfg.install_layout.filter(|l| *l != bragnan_core::layouts::FIRST);
     if let Some(id) = layout
         && let Err(e) = start_from(db, envelope, owner, "home_layout", "value", id).await
@@ -107,7 +116,7 @@ async fn start_from(
 
 #[cfg(test)]
 mod tests {
-    use bragnan_core::browser_engines::{AUTO, CHOICES, OWN, all};
+    use bragnan_core::browser_engines::{AUTO, CHOICES, FOR_HELPERS, HELPERS, OWN, all};
 
     #[test]
     fn the_installer_offers_every_browser_in_order() {
@@ -131,5 +140,8 @@ mod tests {
             .max()
             .unwrap_or_default();
         assert!(script.contains(&format!("BROWSER_FULL_FROM_MB={from}\n")));
+        // Those of helpers, the recommended one first.
+        assert!(script.contains(&format!("HELPERS_BROWSERS=\"{}\"\n", FOR_HELPERS.join(" "))));
+        assert_eq!(FOR_HELPERS[0], HELPERS);
     }
 }

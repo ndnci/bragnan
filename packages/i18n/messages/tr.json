@@ -969,7 +969,7 @@
         "failed": "Tarayıcının imajı indirilemedi: {error}. Tekrar denemek için seçeneği kapatıp açın."
       },
       "browsers": {
-        "intro": "Sunucuda sadece seçtiğiniz kalır. İlk önce yenisi getirilir, sonra eskisi kaldırılır.",
+        "intro": "Yalnızca seçtiğiniz sunucuda kalır, yardımcılarınkiyle birlikte. Önce yenisi getirilir, ardından eskisi kaldırılır.",
         "autoNow": "Burada: {name}.",
         "about": {
           "full": "Siteler tarafından en çok kabul edilen. Canlı izleyebilir ve devralabilirsiniz, örneğin giriş yapmak için.",
@@ -982,6 +982,10 @@
         "recommendedInfo": "Bu sunucunun belleğine uyan.",
         "used": "Kullanımda",
         "usedInfo": "Asistanın sayfaları açtığı tarayıcı.",
+        "helpers": "Yardımcılar",
+        "helpersInfo": "Büyük bir isteğin yardımcılarının sayfa açmak için kullandığı tarayıcı. Kullanamadıkları bir sayfa asistana geri döner.",
+        "helpersSame": "Her yardımcı, asistanla aynı miktarda bellek kullanır.",
+        "helpersOwn": "Kendi tarayıcınızla, yardımcılar da onu kullanır: hiçbir sayfa bu sunucu tarafından dışarı çıkmaz.",
         "memory": "{memory} belleğe kadar",
         "disk": "{disk} disk",
         "downloading": "Görüntüsü indiriliyor…",
@@ -7515,7 +7519,8 @@
     "open": "Kurulum asistanını çalıştır",
     "why": {
       "search": "Bir şey aramak için asistanınızın bir arama hizmetine ihtiyacı vardır. SearXNG bu sunucuda hesap veya anahtar gerektirmeden çalışır; diğerleri bir anahtar ister.",
-      "memory": "Asistanınız hatırladıklarını kelimeleriyle bulur. Bu sunucuda çalışan küçük bir modelle anlam yoluyla da bulur: 'ev sahibim' ifadesi 'evin sahibi'ni bulur."
+      "memory": "Asistanınız hatırladıklarını kelimeleriyle bulur. Bu sunucuda çalışan küçük bir modelle anlam yoluyla da bulur: 'ev sahibim' ifadesi 'evin sahibi'ni bulur.",
+      "browser": "Bir tarayıcı ile asistanınız sizin için sayfalar açar, formları doldurur ve oturum açar, siz isterseniz izlersiniz. Büyük istekler için yardımcıları daha hafif bir tarayıcı kullanır."
     },
     "recommend": {
       "comfortable": {
@@ -10242,6 +10247,8 @@
     "listHint": "Satır başına bir tane.",
     "noLimit": "0 sınırsız anlamına gelir.",
     "range": "{min} ile {max} arasında.",
+    "suits": "Bu sunucu için önerilen: {value}.",
+    "overSuits": "Bu sunucu yavaşlayabilir: belleği ve işlemcileri için {value} önerilir.",
     "default": "Varsayılan: {value}.",
     "errors": {
       "required": "Bunu doldurun.",
@@ -11000,11 +11007,19 @@
         "about": "Asistanın web sayfalarını açtığı tarayıcı. Diğerleri sunucuda tutulmaz.",
         "engine": "Tarayıcı",
         "engine_auto": "Otomatik: bu sunucu için önerilen",
-        "engine_full": "Tam tarayıcı",
-        "engine_light": "Hafif tarayıcı",
+        "engine_full": "Tam tarayıcı (Chromium)",
+        "engine_light": "Hafif tarayıcı (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Sadece metin",
+        "engine_text": "Yalnızca metin (Lightpanda)",
         "engine_own": "Kendi tarayıcınız"
+      },
+      "helpers_browser": {
+        "name": "Yardımcıların tarayıcısı",
+        "about": "Büyük isteklerde asistan, işin bir kısmını yan yana arayıp okuyan yardımcılara devreder. Her birinin hafif bir tarayıcısı sunucuyu rahatlatır.",
+        "engine": "Tarayıcı",
+        "engine_text": "Yalnızca metin (Lightpanda)",
+        "engine_light": "Hafif tarayıcı (Chromium)",
+        "engine_same": "Asistanla aynı"
       },
       "own_browser": {
         "name": "Kendi tarayıcınız",

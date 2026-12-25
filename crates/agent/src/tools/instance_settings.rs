@@ -34,7 +34,10 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::Limits if unit.id == "backups" => "server",
         Group::Limits
             if unit.id.starts_with("sandbox_")
-                || matches!(unit.id, "browser_engine" | "own_browser" | "browser_camouflage") =>
+                || matches!(
+                    unit.id,
+                    "browser_engine" | "helpers_browser" | "own_browser" | "browser_camouflage"
+                ) =>
         {
             "instance"
         }

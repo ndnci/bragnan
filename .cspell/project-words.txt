@@ -976,3 +976,4 @@ dmenu
 FSETID
 krunner
 Lightpanda
+selfh
