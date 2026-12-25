@@ -157,6 +157,7 @@
     "text_only": "Mən burada mətn mesajlarını oxuyuram. Şəkilləri, səs qeydlərini və faylları Bragnan tətbiqindən göndərin.",
     "bad_button": "Bu düymə etibarsızdır.",
     "approvals_off": "Bu söhbətdən təsdiqlər söndürülmüşdür. Bragnan tətbiqində cavab verin.",
+    "approvals_hands": "Köməkçiniz bu söhbətin açıq ola biləcəyi kompüterinizin siçan və klaviaturasından istifadə edir. Bragnan tətbiqində cavab verin.",
     "asks": "Köməkçiniz soruşur: {summary}",
     "waits": "Köməkçiniz Bragnan tətbiqində təsdiqinizi gözləyir: {summary}",
     "allow": "İcazə verin",

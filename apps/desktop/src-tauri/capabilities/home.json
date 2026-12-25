@@ -26,6 +26,7 @@
     "allow-work-change",
     "allow-work-remove",
     "allow-work-pause",
-    "allow-work-screen"
+    "allow-work-screen",
+    "allow-work-hands"
   ]
 }

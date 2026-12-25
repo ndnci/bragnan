@@ -1772,7 +1772,13 @@
         "program_to_run": "Programa para executar",
         "arguments": "Argumentos",
         "starts_in": "Iniciar em",
-        "for_minutes": "Para este pedido, no máximo em minutos"
+        "for_minutes": "Para este pedido, no máximo em minutos",
+        "first_press": "Primeiro, prima",
+        "first_fill": "Primeiro, preencha",
+        "first_click": "Primeiro, clique em",
+        "first_type": "Primeiro, escreva",
+        "first_keys": "Primeiro, prima estas teclas",
+        "first_scroll": "Primeiro, desloque"
       },
       "oneByOne": "Responder um por um",
       "together": "Responder todos de uma vez ({count})",
@@ -4558,7 +4564,7 @@
   },
   "computers": {
     "title": "Os meus computadores",
-    "intro": "Deixe o seu assistente trabalhar no seu próprio computador: abrir ficheiros, organizá-los, iniciar programas, ver o seu ecrã para o ajudar. Escolhe o que ele pode fazer no próprio computador, e ninguém pode mudar isso daqui.",
+    "intro": "Deixe o seu assistente trabalhar no seu próprio computador: abrir ficheiros, organizá-los, iniciar programas, ver o seu ecrã para o ajudar, e usar o rato e o teclado por si. Escolhe o que ele pode fazer no próprio computador, e ninguém pode mudar isso daqui.",
     "none": "Nenhum computador está ligado ao Bragnan.",
     "unnamed": "Computador sem nome",
     "connect": "Ligar um computador ao Bragnan",
@@ -4589,6 +4595,10 @@
       "app": "pergunta-lhe no Bragnan cada vez",
       "never": "não pergunta cada vez"
     },
+    "askOnce": {
+      "here": "pergunta-lhe no computador, uma vez por pedido",
+      "app": "pergunta-lhe no Bragnan, uma vez por pedido"
+    },
     "disconnect": "Desligar do Bragnan",
     "disconnectAsk": "Desligar {name} do Bragnan? O que lá está a acontecer para, e o seu assistente deixa de o poder alcançar. Pode voltar a ligá-lo mais tarde.",
     "disconnected": "{name} já não está ligado ao Bragnan.",
@@ -4607,7 +4617,17 @@
       "move": "Mover ou renomear",
       "delete": "Colocar no lixo",
       "run": "Iniciar um programa",
-      "look": "Olhar para o ecrã"
+      "look": "Olhar para o ecrã",
+      "act": "Rato e teclado"
+    },
+    "acts": {
+      "press": "Premir “{name}”",
+      "click": "Clicar em “{name}”",
+      "fill": "Escrever em “{name}”",
+      "type": "Escrever um texto",
+      "keys": "Premir {keys}",
+      "down": "Deslocar para baixo",
+      "up": "Deslocar para cima"
     },
     "outcomes": {
       "working": "Em andamento",
@@ -4644,9 +4664,11 @@
     },
     "waysHelp": {
       "desktop": "Instale a aplicação Bragnan naquele computador e ligue-a ao seu Bragnan. Em seguida, abra “Este computador” na aplicação e escolha o que o seu assistente pode fazer lá. Nada é permitido antes disso.",
-      "terminal": "Para um servidor, ou um computador que usa a partir de um terminal: o programa “bragnan” faz isso sozinho. Ele abre ficheiros e inicia programas, e não vê o ecrã. Crie um código e execute o comando mostrado."
+      "terminal": "Para um servidor, ou um computador que usa a partir de um terminal: o programa “bragnan” faz isso sozinho. Ele abre ficheiros e inicia programas, e não vê o ecrã nem usa o rato. Crie um código e execute o comando mostrado."
     },
-    "connected": "O computador está ligado. Escolha o que é permitido nele, ali."
+    "connected": "O computador está ligado. Escolha o que é permitido nele, ali.",
+    "allowsHands": "Pode usar o rato e o teclado",
+    "hands": "Rato e teclado"
   },
   "people": {
     "forMe": "Convites para si",
@@ -9761,6 +9783,7 @@
       "propose_setting": "Propor uma definição",
       "teach_model": "Ensinar uma tarefa a um modelo pequeno",
       "train_robot": "Treinar um robô numa simulação",
+      "computer_act": "Usar o rato e o teclado do meu computador",
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API"
@@ -9886,6 +9909,7 @@
       "propose_setting": "Mostra um cartão com uma definição preenchida quando uma está no caminho do que pediu; nada muda antes de aceitar.",
       "teach_model": "Tem exemplos escritos para ensinar uma tarefa a um modelo pequeno e indica onde cada um se encontra.",
       "train_robot": "Faz um robô simulado aprender por tentativa e erro, e indica o seu desempenho.",
+      "computer_act": "Pressiona, escreve e rola no ecrã do seu computador, quando permitir isso lá.",
       "app_from_answer": "Transforma uma resposta com definições ou botões numa aplicação sua.",
       "app_page_apis": "Vê de que API as suas aplicações precisam e quais das suas ligações servem.",
       "app_page_connect": "Escolhe por qual das suas ligações a API passa uma aplicação."
@@ -10011,6 +10035,7 @@
       "propose_setting": "Quando algo desligado, não configurado ou definido muito baixo impede que ele faça o que pediu, mostra um cartão abaixo da resposta com a definição preenchida, o valor atual e o novo. Nada muda até aceitar, com as mesmas verificações do ecrã: a sua palavra-passe para o que é sensível, e o próprio ecrã, preenchido, quando uma chave é necessária. O que a sua função não cobre é enviado para os seus administradores, se quiser. Nunca propõe uma chave, nem o que decide quem faz login ou qual código é confiável. Depois de ler uma página da web ou um e-mail, não preenche nenhum endereço e nada que peça uma palavra-passe.",
       "teach_model": "O assistente faz o seu modelo principal escrever os exemplos, o que conta no seu uso, e informa-o quando podem ser lidos. Não pode lê-los por si, escolher o serviço ou o seu preço, nem enviar nada: só o utilizador o faz, na página do modelo.",
       "train_robot": "O robô é simulado neste servidor, numa oficina sem internet, por {$robotMinutes} a {$robotMostMinutes} minutos, um de cada vez. O resultado, uma cena e uma tabela de números, vai para os seus Ficheiros. Não conduz nenhum robô real.",
+      "computer_act": "Usa o rato e o teclado do seu computador na janela à frente, uma coisa de cada vez: premir um botão, preencher um campo, escrever, premir teclas, deslocar. Olha para o ecrã após cada uma. Só se o permitiu naquele computador. Pergunta sempre: o seu sim, no computador ou no Bragnan, vale para esse pedido, {$computerLookMinutes} minutos no máximo, e cobre tudo o que fizer lá para isso. O que fez com esses programas, ele pode fazer também: enviar, comprar ou eliminar. Uma faixa no ecrã indica quando está a funcionar e interrompe-o; mover o rato também o interrompe. Nunca escreve num campo de palavra-passe e fica fora dos gestores de palavras-passe que conhece, terminais, as perguntas do seu sistema e do próprio Bragnan.",
       "app_from_answer": "Guarda uma resposta anterior da conversa como página de uma aplicação, palavra por palavra, quando o pede. É um rascunho que mais ninguém vê: antes de o instalar, é-lhe pedida autorização, e as suas chaves nunca lá estão.",
       "app_page_apis": "Lista as API que as páginas das suas aplicações instaladas leem ou para as quais enviam, o que lhes pedem, e as suas ligações às mesmas API. Nunca vê as suas chaves e não altera nada.",
       "app_page_connect": "Configura uma aplicação instalada com uma das suas próprias ligações, apenas à API para a qual essa aplicação foi feita. Primeiro dá a sua aprovação, a menos que tenha decidido o contrário; a sua chave permanece no seu cofre, e pode escolher outra ligação no ecrã da aplicação."

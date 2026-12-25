@@ -4,6 +4,8 @@
 
 use std::future::Future;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 use ashpd::desktop::screenshot::Screenshot;
@@ -19,7 +21,8 @@ use x11rb::protocol::xproto::{
 };
 use x11rb::rust_connection::RustConnection;
 
-use super::{Area, Seen, Shown, THINGS, Thing, WORDS, keeps_passwords};
+use super::hands::{Hands, Target, typed_in, writes};
+use super::{Area, Last, Seen, Shown, THINGS, Thing, WORDS, keeps_passwords};
 
 /// A window with thousands of things does not hold the look longer than this.
 const LONG: Duration = Duration::from_secs(3);
@@ -43,9 +46,7 @@ pub async fn look() -> Result<Seen, Failed> {
     if locked().await {
         return Err(Failed::Locked);
     }
-    let front = seen
-        .windows
-        .first()
+    let front = super::front(&seen.windows)
         .filter(|w| !w.secret())
         .map(|w| w.title.clone());
     if let Some(title) = front {
@@ -188,6 +189,7 @@ impl Display {
             })
             .filter_map(|w| {
                 let mut shown = self.shown(w)?;
+                shown.loose = true;
                 let over = self.numbers(w, "WM_TRANSIENT_FOR").first().copied();
                 if shown.app.is_empty()
                     && let Some(over) = over.and_then(|o| self.shown(o))
@@ -245,6 +247,7 @@ impl Display {
             .and_then(|a| self.text(window, a))
             .or_else(|| self.text(window, AtomEnum::WM_NAME.into()));
         Some(Shown {
+            id: window.into(),
             app: class.trim_matches('\0').replace('\0', " "),
             file: self
                 .numbers(window, "_NET_WM_PID")
@@ -258,23 +261,36 @@ impl Display {
                 width: u32::from(size.width) + edge(0) + edge(1),
                 height: u32::from(size.height) + edge(2) + edge(3),
             },
+            ..Shown::default()
         })
     }
 
-    /// Those that show, the front one first.
+    /// Those that show, from the highest to the lowest.
     fn windows(&self) -> Vec<Shown> {
-        let mut all: Vec<(Window, Shown)> = self
-            .stack()
-            .into_iter()
-            .rev()
-            .filter_map(|w| Some((w, self.shown(w)?)))
-            .collect();
         let active = self.numbers(self.root, "_NET_ACTIVE_WINDOW").first().copied();
-        if let Some(at) = all.iter().position(|(w, _)| Some(*w) == active) {
-            let front = all.remove(at);
-            all.insert(0, front);
-        }
-        all.into_iter().map(|(_, s)| s).collect()
+        let active = active.map(u64::from);
+        let all = self.stack().into_iter().rev();
+        all.filter_map(|w| {
+            let shown = self.shown(w)?;
+            Some(Shown {
+                active: Some(shown.id) == active,
+                ..shown
+            })
+        })
+        .collect()
+    }
+
+    /// With the menus and panels that are above them. One that is over a whole screen is the picture of the desktop
+    /// itself, or what locks it, which is looked for apart.
+    fn everything(&self) -> Vec<Shown> {
+        let monitors = self.monitors();
+        let whole = |w: &Shown| {
+            let over = |m: &Area| w.area.width >= m.width && w.area.height >= m.height;
+            monitors.iter().any(over)
+        };
+        let mut all: Vec<Shown> = self.loose().into_iter().rev().filter(|w| !whole(w)).collect();
+        all.extend(self.windows());
+        all
     }
 
     fn monitors(&self) -> Vec<Area> {
@@ -320,6 +336,11 @@ impl Display {
             .collect();
         let under = front.and_then(|f| areas.iter().find(|a| a.holds(f.area.middle())));
         Ok(under.or(areas.first()).copied().unwrap_or(whole))
+    }
+
+    fn pointer(&self) -> Option<(i32, i32)> {
+        let at = self.x.query_pointer(self.root).ok()?.reply().ok()?;
+        Some((at.root_x.into(), at.root_y.into()))
     }
 
     fn picture(&self, area: Area) -> Result<RgbImage, Failed> {
@@ -370,7 +391,7 @@ fn on_x11() -> Result<Seen, Failed> {
     let display = Display::open()?;
     let windows = display.windows();
     let mut also = display.loose();
-    let area = display.screen(windows.first())?;
+    let area = display.screen(super::front(&windows))?;
     let picture = display.picture(area)?;
     also.extend(display.windows());
     also.extend(display.loose());
@@ -381,6 +402,7 @@ fn on_x11() -> Result<Seen, Failed> {
         also,
         things: Vec::new(),
         more: false,
+        pointer: display.pointer(),
     })
 }
 
@@ -449,6 +471,8 @@ async fn on_wayland() -> Result<Seen, Failed> {
             .map(|t| Thing { middle: None, ..t })
             .collect(),
         more: told.more,
+        // No program is told where it is.
+        pointer: None,
     })
 }
 
@@ -484,20 +508,24 @@ fn program(folder: &Path) -> String {
 #[derive(Default)]
 struct Told {
     windows: Vec<Shown>,
+    front: Option<At>,
     things: Vec<Thing>,
     more: bool,
 }
 
 /// Something on the bus: the program, and what it calls it.
-type At = (String, OwnedObjectPath);
+pub type At = (String, OwnedObjectPath);
 
 const ACCESSIBLE: &str = "org.a11y.atspi.Accessible";
 const COMPONENT: &str = "org.a11y.atspi.Component";
 const TEXT: &str = "org.a11y.atspi.Text";
+const EDITS: &str = "org.a11y.atspi.EditableText";
+const ACTION: &str = "org.a11y.atspi.Action";
 
 /// Places in the set of states of AT-SPI.
 const ACTIVE: u32 = 1;
 const EDITABLE: u32 = 7;
+const FOCUSED: u32 = 12;
 const SHOWING: u32 = 25;
 
 struct Bus(Connection);
@@ -603,7 +631,81 @@ impl Bus {
             name,
             holds,
             middle: area.map(Area::middle),
+            secret,
+            reach: Some(at.clone()),
         })
+    }
+
+    /// What has the focus in a window: what is typed goes there. Nothing when its program does not say, or has too many
+    /// things to be asked in time.
+    async fn focused(&self, window: &At) -> Option<At> {
+        let began = Instant::now();
+        let mut found = None;
+        let mut next = vec![(window.clone(), 0)];
+        while let Some((at, deep)) = next.pop() {
+            if began.elapsed() > LONG {
+                return None;
+            }
+            let states = self.is(&at).await;
+            if !states.has(SHOWING) {
+                continue;
+            }
+            if deep < DEEP {
+                next.extend(self.children(&at).await.into_iter().map(|c| (c, deep + 1)));
+            }
+            // A page has it with the field inside it: the deepest one gets what is typed.
+            if deep > 0 && states.has(FOCUSED) && found.as_ref().is_none_or(|(_, d)| deep > *d) {
+                found = Some((at, deep));
+            }
+        }
+        found.map(|(at, _)| at)
+    }
+
+    /// What it is, for something that may say no name.
+    async fn kind(&self, at: &At) -> Option<Thing> {
+        let kind: String = self.ask(at, ACCESSIBLE, "GetRoleName", &()).await?;
+        Some(Thing {
+            secret: kind.contains("password"),
+            kind,
+            ..Thing::default()
+        })
+    }
+
+    /// Whether it is still there, and still what it was.
+    async fn still(&self, at: &At, thing: &Thing) -> Result<(States, Thing), Failed> {
+        let states = self.is(at).await;
+        let now = self.thing(at, &states).await.ok_or(Failed::Changed)?;
+        if now.secret {
+            return Err(Failed::Password);
+        }
+        if !states.has(SHOWING) || now.name != thing.name || now.kind != thing.kind {
+            return Err(Failed::Changed);
+        }
+        Ok((states, now))
+    }
+
+    async fn press(&self, at: &At, states: &States) -> bool {
+        // The action of a field sends what it holds: only the focus is given to it.
+        if states.has(EDITABLE) {
+            return self.focus(at).await;
+        }
+        let name: Option<String> = self.ask(at, ACTION, "GetName", &0_i32).await;
+        let presses = name.is_some_and(|n| {
+            [
+                "click", "press", "activate", "jump", "toggle", "open", "select", "push",
+            ]
+            .iter()
+            .any(|a| n.to_lowercase().contains(a))
+        });
+        presses && self.ask(at, ACTION, "DoAction", &0_i32).await == Some(true)
+    }
+
+    async fn focus(&self, at: &At) -> bool {
+        self.ask(at, COMPONENT, "GrabFocus", &()).await == Some(true)
+    }
+
+    async fn fill(&self, at: &At, text: &str) -> bool {
+        self.ask(at, EDITS, "SetTextContents", &text).await == Some(true)
     }
 }
 
@@ -621,15 +723,20 @@ impl States {
 /// What the front window says of itself: the one that is active, or the one of this title. Without a bus, or with
 /// programs that say nothing, there is nothing to give, and the picture goes alone.
 async fn words(title: Option<&str>) -> Told {
+    match tokio::time::timeout(LONG, Bus::open()).await {
+        Ok(Ok(bus)) => told(&bus, title, true).await,
+        _ => Told::default(),
+    }
+}
+
+/// Without `reads`, only the windows.
+async fn told(bus: &Bus, title: Option<&str>, reads: bool) -> Told {
     let mut told = Told::default();
-    let Ok(Ok(bus)) = tokio::time::timeout(LONG, Bus::open()).await else {
-        return told;
-    };
     let began = Instant::now();
     let Ok(root) = OwnedObjectPath::try_from("/org/a11y/atspi/accessible/root") else {
         return told;
     };
-    let mut front = None;
+    let mut all: Vec<(At, Shown)> = Vec::new();
     for program in bus.children(&("org.a11y.atspi.Registry".to_owned(), root)).await {
         if began.elapsed() > LONG {
             break;
@@ -642,27 +749,32 @@ async fn words(title: Option<&str>) -> Told {
             }
             let shown = Shown {
                 app: app.clone(),
-                file: String::new(),
                 title: bus.name(&window).await,
-                area: Area {
-                    x: 0,
-                    y: 0,
-                    width: 0,
-                    height: 0,
-                },
+                active: states.has(ACTIVE),
+                ..Shown::default()
             };
-            let same = title.is_some_and(|t| t == shown.title);
-            if (states.has(ACTIVE) && title.is_none()) || same {
-                front = Some(window);
-                told.windows.insert(0, shown);
-            } else {
-                told.windows.push(shown);
-            }
+            all.push((window, shown));
         }
     }
+    // Several windows of the same name: the one that says it is active, or none of them.
+    let named = |s: &Shown| title.is_none_or(|t| t == s.title);
+    let of_that_name = all.iter().filter(|(_, s)| named(s)).count();
+    let at = all
+        .iter()
+        .position(|(_, s)| named(s) && (s.active || (title.is_some() && of_that_name == 1)));
+    let front = at.map(|at| {
+        let (window, shown) = all.remove(at);
+        all.insert(0, (window.clone(), shown));
+        window
+    });
+    told.windows = all.into_iter().map(|(_, s)| s).collect();
     let Some(front) = front.filter(|_| !told.windows[0].secret()) else {
         return told;
     };
+    told.front = Some(front.clone());
+    if !reads {
+        return told;
+    }
     // In the order a person reads them: what is inside before what comes after.
     let mut next = vec![(front, 0)];
     while let Some((at, deep)) = next.pop() {
@@ -683,4 +795,171 @@ async fn words(title: Option<&str>) -> Told {
         }
     }
     told
+}
+
+// ── The mouse and the keyboard ──────────────────────────────────────────────
+
+/// What is there now, for what is done to compare it each time.
+pub struct Eyes(Display);
+
+impl Eyes {
+    /// With the menus and panels, when `all`.
+    pub fn windows(&self, all: bool) -> Result<Vec<Shown>, Failed> {
+        Ok(if all {
+            self.0.everything()
+        } else {
+            self.0.windows()
+        })
+    }
+
+    pub fn pointer(&self) -> Option<(i32, i32)> {
+        self.0.pointer()
+    }
+}
+
+/// On Wayland, only what a program does when it is asked by the bus of screen readers: no program may move the pointer
+/// or press keys for others there.
+pub async fn act(last: Last, target: Target, stopped: Arc<AtomicBool>) -> Result<(), Failed> {
+    if locked().await {
+        return Err(Failed::Locked);
+    }
+    if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+        return on_items(&last, &target, &stopped).await;
+    }
+    let work = Work {
+        title: last.front.as_ref().map(|w| w.title.clone()),
+        hands: blocking(move || Hands::new(last, Eyes(Display::open()?), stopped)).await?,
+    };
+    work.does(target).await
+}
+
+async fn blocking<T: Send + 'static>(
+    does: impl FnOnce() -> Result<T, Failed> + Send + 'static,
+) -> Result<T, Failed> {
+    tokio::task::spawn_blocking(does).await.map_err(system)?
+}
+
+async fn bus() -> Result<Bus, Failed> {
+    let opens = tokio::time::timeout(LONG, Bus::open());
+    opens.await.map_err(system)?.map_err(system)
+}
+
+async fn on_items(last: &Last, target: &Target, stopped: &AtomicBool) -> Result<(), Failed> {
+    let Target::Thing(thing, text) = target else {
+        return Err(Failed::OnlyItems);
+    };
+    let bus = bus().await?;
+    last.same(&told(&bus, None, false).await.windows, None, None)?;
+    let at = thing.reach.as_ref().ok_or(Failed::Changed)?;
+    let (states, _) = bus.still(at, thing).await?;
+    if stopped.load(Ordering::SeqCst) {
+        return Err(Failed::Stopped);
+    }
+    let done = match text {
+        None => bus.press(at, &states).await,
+        Some(text) if states.has(EDITABLE) => bus.fill(at, text).await,
+        Some(_) => return Err(Failed::Content),
+    };
+    if done { Ok(()) } else { Err(Failed::OnlyItems) }
+}
+
+/// One act on X11. The hands wait for the display, on a thread of their own, and come back between two steps.
+struct Work {
+    title: Option<String>,
+    hands: Hands,
+}
+
+impl Work {
+    async fn step(
+        self,
+        does: impl FnOnce(&mut Hands) -> Result<(), Failed> + Send + 'static,
+    ) -> Result<Self, Failed> {
+        let Self { title, mut hands } = self;
+        let hands = blocking(move || {
+            does(&mut hands)?;
+            Ok(hands)
+        })
+        .await?;
+        Ok(Self { title, hands })
+    }
+
+    async fn does(self, target: Target) -> Result<(), Failed> {
+        let done = match target {
+            Target::Thing(thing, None) => self.press(thing).await?,
+            Target::Thing(thing, Some(text)) => self.fill(thing, text).await?,
+            Target::Point { at, double, right } => self.step(move |h| h.click(at, double, right)).await?,
+            Target::Wheel { at, turns } => self.step(move |h| h.wheel(at, turns)).await?,
+            Target::Text(text) => self.write(text).await?,
+            Target::Keys(keys) => {
+                let bus = bus().await?;
+                self.focus(&bus, writes(&keys)).await?;
+                self.step(move |h| h.keys(&keys)).await?
+            }
+        };
+        done.hands.ends()
+    }
+
+    async fn press(self, thing: Thing) -> Result<Self, Failed> {
+        let bus = bus().await?;
+        let at = thing.reach.as_ref().ok_or(Failed::Changed)?;
+        let (states, now) = bus.still(at, &thing).await?;
+        let there = now.middle;
+        let this = self.step(move |h| h.go(there)).await?;
+        if bus.press(at, &states).await {
+            return Ok(this);
+        }
+        let there = there.ok_or(Failed::Changed)?;
+        this.step(move |h| h.click(there, false, false)).await
+    }
+
+    async fn fill(self, thing: Thing, text: String) -> Result<Self, Failed> {
+        let bus = bus().await?;
+        let at = thing.reach.as_ref().ok_or(Failed::Changed)?;
+        let (states, now) = bus.still(at, &thing).await?;
+        if !states.has(EDITABLE) {
+            return Err(Failed::Content);
+        }
+        let there = now.middle;
+        let this = self.step(move |h| h.go(there)).await?;
+        if bus.fill(at, &text).await {
+            return Ok(this);
+        }
+        if !bus.focus(at).await {
+            return Err(Failed::OnlyItems);
+        }
+        this.focus(&bus, true).await?;
+        this.step(Hands::empty).await?.write(text).await
+    }
+
+    /// What has the focus may be written in, or gets no more than an order.
+    async fn focus(&self, bus: &Bus, writes: bool) -> Result<Option<At>, Failed> {
+        let front = told(bus, self.title.as_deref(), false).await.front;
+        let focused = match &front {
+            Some(front) => bus.focused(front).await,
+            None => None,
+        };
+        let thing = match &focused {
+            Some(at) => bus.kind(at).await,
+            None => None,
+        };
+        typed_in(thing.as_ref(), writes)?;
+        Ok(focused)
+    }
+
+    /// Line after line: an Enter may lead to another field, or another page, where a password is asked.
+    async fn write(self, text: String) -> Result<Self, Failed> {
+        let bus = bus().await?;
+        let into = self.focus(&bus, true).await?.ok_or(Failed::Unsure)?;
+        let mut this = self;
+        for (n, line) in text.split('\n').map(str::to_owned).enumerate() {
+            if n > 0 {
+                this = this.step(Hands::enter).await?;
+                if !bus.is(&into).await.has(FOCUSED) {
+                    return Err(Failed::Changed);
+                }
+            }
+            this = this.step(move |h| h.write(&line)).await?;
+        }
+        Ok(this)
+    }
 }

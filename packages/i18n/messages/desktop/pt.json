@@ -94,7 +94,7 @@
     "open": "Este computador",
     "title": "O que Bragnan pode fazer neste computador",
     "back": "Voltar",
-    "intro": "O seu assistente em {host} pode abrir ficheiros, iniciar programas e ver o seu ecrã aqui, apenas o que escolher abaixo. Ninguém pode alterar esta escolha a partir do seu Bragnan.",
+    "intro": "O seu assistente em {host} pode abrir ficheiros, iniciar programas, ver o seu ecrã e usar o seu rato e teclado aqui, apenas o que escolher abaixo. Ninguém pode alterar esta escolha do seu Bragnan.",
     "careful": "Quem assumir o controlo desse Bragnan pode fazer aqui o que permitir sem ser perguntado. Permita apenas o que precisa.",
     "on": "Deixar funcionar neste computador",
     "off": "Desligar",
@@ -148,9 +148,20 @@
       "run": "Iniciar um programa",
       "look": "Olhe para o ecrã",
       "rights": "Dizer o que é permitido",
+      "put_back": "Outro programa alterou o que é permitido aqui: a sua escolha foi reposta",
       "stop": "Parou tudo",
       "start": "Deixou o Bragnan trabalhar novamente",
-      "other": "Um comando"
+      "other": "Um comando",
+      "act": "Rato e teclado"
+    },
+    "acts": {
+      "press": "Premir “{name}”",
+      "click": "Clicar em “{name}”",
+      "fill": "Escrever em “{name}”",
+      "type": "Escrever um texto",
+      "keys": "Premir {keys}",
+      "down": "Deslocar para baixo",
+      "up": "Deslocar para cima"
     },
     "outcomes": {
       "done": "concluído",
@@ -158,7 +169,13 @@
       "failed": "não funcionou",
       "refused": "recusado",
       "stopped": "parado"
-    }
+    },
+    "hands": "Rato e teclado",
+    "handsHelp": "Ele pressiona botões, preenche campos e rola na janela à sua frente, para o que pedir. Perguntam-lhe sempre: o seu sim vale para um pedido, no máximo {minutes} minutos. Ele para quando move o rato. Nunca escreve num campo de palavra-passe e fica fora de gestores de palavras-passe, terminais, das perguntas do seu sistema e do próprio Bragnan.",
+    "handsFirst": "Permita o ecrã primeiro: ele só usa o que vê.",
+    "handsHere": "Para o ecrã, a pergunta é feita neste computador. Para isto também: cada passo mostra o ecrã.",
+    "handsMac": "Ainda não no macOS: o macOS esquece essa permissão a cada atualização de uma aplicação que não é assinada.",
+    "handsWayland": "Em teste neste sistema: ele apenas pressiona e preenche o que os programas oferecem aos leitores de ecrã. Não pode mover o rato nem digitar livremente. Outras janelas podem estar sobre a faixa que diz que o Bragnan está a usar o seu computador: o ícone ao lado do relógio sempre o interrompe."
   },
   "ask": {
     "title": "{host} pede para fazer algo neste computador",
@@ -184,6 +201,21 @@
     "outside": "Este pedido leu algo de fora, como uma página da web ou um e-mail. Certifique-se de que pediu isso por si próprio.",
     "no": "Recusar",
     "yes": "Permitir",
-    "ends": "Sem resposta, é recusado após {minutes} minutos."
+    "ends": "Sem resposta, é recusado após {minutes} minutos.",
+    "act": "Usar o seu rato e o seu teclado",
+    "actHelp": "Ele pressiona, escreve e rola na janela à sua frente, como faria. Fique no seu computador: uma faixa no topo do ecrã indica quando ele está a agir e o interrompe a qualquer momento.",
+    "first": {
+      "press": "Primeiro, ele pressiona",
+      "fill": "Primeiro, ele escreve em",
+      "click": "Primeiro, ele clica em",
+      "type": "Primeiro, ele escreve isto",
+      "keys": "Primeiro, ele pressiona estas teclas",
+      "scroll": "Primeiro, ele rola"
+    }
+  },
+  "hands": {
+    "using": "Bragnan está a usar o seu rato e o seu teclado",
+    "keys": "{host} · {keys} também o interrompe",
+    "stop": "Parar"
   }
 }

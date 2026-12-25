@@ -383,6 +383,13 @@ async fn answer_approval(
     if !link.approvals {
         return Ok(w.approvals_off.into());
     }
+    // The chat may be open on the computer whose mouse the assistant uses: it would answer itself.
+    let mut tx = db.scoped(link.scope()).await?;
+    let hands_out = crate::computers::hands_out(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    if approve && hands_out {
+        return Ok(w.approvals_hands.into());
+    }
     // Scoped to the chat's owner: an approval of anyone else is not found. The message listed those asked
     // at the same time: the answer is for all of them.
     let answer = Answer {

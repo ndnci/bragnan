@@ -157,6 +157,7 @@
     "text_only": "Hier lese ich Textnachrichten. Sende Fotos, Sprachnotizen und Dateien aus der Bragnan-App.",
     "bad_button": "Diese Schaltfläche ist ungültig.",
     "approvals_off": "Freigaben aus diesem Chat sind deaktiviert. Antworte in der Bragnan-App.",
+    "approvals_hands": "Dein Assistent verwendet die Maus und Tastatur deines Computers, auf dem dieser Chat möglicherweise geöffnet ist. Antworte in der Bragnan-App.",
     "asks": "Dein Assistent fragt: {summary}",
     "waits": "Dein Assistent wartet in der Bragnan-App auf deine Freigabe: {summary}",
     "allow": "Freigeben",

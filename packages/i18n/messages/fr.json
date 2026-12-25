@@ -1772,7 +1772,13 @@
         "program_to_run": "Programme à exécuter",
         "arguments": "Arguments",
         "starts_in": "Démarrer dans",
-        "for_minutes": "Pour cette demande, en minutes au maximum"
+        "for_minutes": "Pour cette demande, en minutes au maximum",
+        "first_press": "D’abord, appuyer sur",
+        "first_fill": "D’abord, écrire dans",
+        "first_click": "D’abord, cliquer sur",
+        "first_type": "D’abord, écrire",
+        "first_keys": "D’abord, appuyer sur ces touches",
+        "first_scroll": "D’abord, faire défiler"
       },
       "oneByOne": "Répondre un par un",
       "together": "Répondre à tous en une fois ({count})",
@@ -4558,7 +4564,7 @@
   },
   "computers": {
     "title": "Mes ordinateurs",
-    "intro": "Laissez votre assistant travailler sur votre propre ordinateur : ouvrir des fichiers, les trier, lancer des programmes, voir votre écran pour vous aider. Vous choisissez ce qu’il peut faire sur l’ordinateur lui-même, et personne ne peut modifier cela depuis ici.",
+    "intro": "Laissez votre assistant travailler sur votre propre ordinateur : ouvrir des fichiers, les trier, lancer des programmes, voir votre écran pour vous aider, et utiliser la souris et le clavier pour vous. Vous choisissez ce qu’il peut faire sur l’ordinateur lui-même, et personne ne peut le modifier depuis ici.",
     "none": "Aucun ordinateur n’est connecté.",
     "unnamed": "Ordinateur sans nom",
     "connect": "Connecter un ordinateur",
@@ -4589,6 +4595,10 @@
       "app": "vous demande dans Bragnan à chaque fois",
       "never": "ne demande pas à chaque fois"
     },
+    "askOnce": {
+      "here": "vous demande sur l’ordinateur, une fois par demande",
+      "app": "vous demande dans Bragnan, une fois par demande"
+    },
     "disconnect": "Déconnecter",
     "disconnectAsk": "Déconnecter {name} ? Ce qui s’y passe s’arrête, et votre assistant ne peut plus l’atteindre. Vous pouvez le reconnecter plus tard.",
     "disconnected": "{name} est déconnecté.",
@@ -4607,7 +4617,17 @@
       "move": "Déplacer ou renommer",
       "delete": "Mettre à la corbeille",
       "run": "Lancer un programme",
-      "look": "Regarder l’écran"
+      "look": "Regarder l’écran",
+      "act": "Souris et clavier"
+    },
+    "acts": {
+      "press": "Appuyer sur « {name} »",
+      "click": "Cliquer sur « {name} »",
+      "fill": "Écrire dans « {name} »",
+      "type": "Écrire un texte",
+      "keys": "Appuyer sur {keys}",
+      "down": "Faire défiler vers le bas",
+      "up": "Faire défiler vers le haut"
     },
     "outcomes": {
       "working": "En cours",
@@ -4644,9 +4664,11 @@
     },
     "waysHelp": {
       "desktop": "Installez l’application Bragnan sur cet ordinateur et connectez-la à votre Bragnan. Ouvrez ensuite « Cet ordinateur » dans l’application et choisissez ce que votre assistant peut y faire. Rien n’est autorisé avant cela.",
-      "terminal": "Pour un serveur ou un ordinateur que vous utilisez depuis un terminal : le programme « bragnan » le fait seul. Il ouvre des fichiers et lance des programmes, et ne voit pas l’écran. Créez un code, puis exécutez la commande affichée."
+      "terminal": "Pour un serveur, ou un ordinateur que vous utilisez depuis un terminal : le programme « bragnan » le fait seul. Il ouvre des fichiers et lance des programmes, et ne voit ni l’écran ni n’utilise la souris. Créez un code, puis exécutez la commande indiquée."
     },
-    "connected": "L’ordinateur est connecté. Choisissez ce qui y est autorisé, là."
+    "connected": "L’ordinateur est connecté. Choisissez ce qui y est autorisé, là.",
+    "allowsHands": "Il peut utiliser la souris et le clavier",
+    "hands": "Souris et clavier"
   },
   "people": {
     "forMe": "Invitations pour vous",
@@ -9761,6 +9783,7 @@
       "propose_setting": "Proposer un réglage",
       "teach_model": "Enseigner une tâche à un petit modèle",
       "train_robot": "Entraîner un robot dans une simulation",
+      "computer_act": "Utiliser la souris et le clavier de mon ordinateur",
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
       "app_page_connect": "Connecter une app à une API"
@@ -9886,6 +9909,7 @@
       "propose_setting": "Affiche une carte avec un réglage prérempli lorsque celui-ci bloque votre demande ; rien ne change avant que vous n’acceptiez.",
       "teach_model": "Contient des exemples rédigés pour enseigner une tâche à un petit modèle, et indique où en est chacun.",
       "train_robot": "Fait apprendre un robot simulé par essais, et indique ses performances.",
+      "computer_act": "Appuie, écrit et fait défiler sur l’écran de votre ordinateur, lorsque vous l’y avez autorisé.",
       "app_from_answer": "Transforme une réponse qui a des réglages ou des boutons en une de vos apps.",
       "app_page_apis": "Regarde de quelles API vos apps ont besoin, et lesquelles de vos connexions conviennent.",
       "app_page_connect": "Choisit par laquelle de vos connexions API passe une app."
@@ -10011,6 +10035,7 @@
       "propose_setting": "Lorsque quelque chose est désactivé, non configuré ou réglé trop bas et empêche l’exécution de votre demande, une carte s’affiche sous sa réponse avec le réglage prérempli, la valeur actuelle et la nouvelle. Rien ne change tant que vous n’acceptez pas, avec les mêmes vérifications que l’écran : votre mot de passe pour ce qui est sensible, et l’écran lui-même, prérempli, lorsqu’une clé est nécessaire. Ce qui dépasse votre rôle est envoyé à vos administrateurs, si vous le souhaitez. Il ne propose jamais de clé, ni ce qui décide qui se connecte ou dont le code est approuvé. Après avoir lu une page web ou un e-mail, il ne remplit aucune adresse et rien qui demande un mot de passe.",
       "teach_model": "L’assistant fait rédiger les exemples par votre modèle principal, ce qui compte dans votre utilisation, et vous prévient quand ils peuvent être lus. Il ne peut pas les lire pour vous, choisir le service ou son prix, ni envoyer quoi que ce soit : vous seul le faites, sur la page du modèle.",
       "train_robot": "Le robot est simulé sur ce serveur, dans un atelier sans accès Internet, pendant {$robotMinutes} à {$robotMostMinutes} minutes, un à la fois. Le résultat, une scène et un tableau de nombres, va dans vos Fichiers. Il ne conduit aucun robot réel.",
+      "computer_act": "Utilise la souris et le clavier de votre ordinateur dans la fenêtre active, une chose à la fois : appuyer sur un bouton, remplir un champ, écrire, appuyer sur des touches, faire défiler. Il regarde l’écran après chaque action. Seulement si vous l’avez autorisé sur cet ordinateur. Il demande toujours votre autorisation, sur l’ordinateur ou dans Bragnan, valable pour cette demande, {$computerLookMinutes} minutes au maximum, et couvre tout ce qu’il y fait pour cela. Ce que vous avez fait vous-même avec ces programmes, il peut le faire aussi : envoyer, acheter ou supprimer. Une bande à l’écran indique quand il fonctionne, et l’arrête ; déplacer la souris l’arrête aussi. Il n’écrit jamais dans un champ de mot de passe, et reste en dehors des gestionnaires de mots de passe qu’il connaît, des terminaux, des questions de votre système et de Bragnan lui-même.",
       "app_from_answer": "Garde une réponse de la conversation comme page d’une app, mot pour mot, quand vous le demandez. C’est un brouillon que vous seul voyez : l’installer vous demande d’abord votre accord, et vos clés n’y sont jamais.",
       "app_page_apis": "Liste les API que les pages de vos apps installées lisent ou auxquelles elles envoient, ce qu’elles leur demandent, et vos connexions aux mêmes API. Il ne voit jamais vos clés et ne change rien.",
       "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app."

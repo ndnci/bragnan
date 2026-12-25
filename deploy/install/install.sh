@@ -2704,6 +2704,35 @@ go_back() { # from-version schema-before
   [ -z "$aside" ] || info "the database as the new version left it is kept as $aside"
 }
 
+# The images of earlier versions, which nothing starts any more: several GB for each update, with those the sandbox
+# downloaded. Only published ones, which come back if somebody ever asks for that version again; never one a
+# container uses, nor a version another Bragnan of this server runs.
+old_images() { # says each one that can go
+  local prefix="${SERVER_CHOSEN%bragnan-server}" used others ref tag
+  # Built here: nothing could download them again.
+  case "$prefix" in "$SERVER_CHOSEN" | "") return 0 ;; esac
+  used="$(docker ps -a --format '{{.Image}}' 2>/dev/null || true)"
+  others="$(docker ps -a --format '{{.Label "com.docker.compose.project"}} {{.Image}}' 2>/dev/null |
+    awk -v mine="$(project)" 'NF == 2 && $1 != mine { print $2 }' || true)"
+  while IFS= read -r ref; do
+    tag="${ref##*:}"
+    case "$ref" in "$prefix"bragnan-*) ;; *) continue ;; esac
+    grep -qE '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$' <<<"$tag" || continue
+    [ "$tag" != "$VERSION_CHOSEN" ] || continue
+    [ "$(printf '%s\n' "$tag" "$VERSION_CHOSEN" | sort -V | head -n 1)" = "$tag" ] || continue
+    ! grep -qxF "$ref" <<<"$used" || continue
+    ! grep -qE "bragnan-[a-z-]+:${tag//./\\.}\$" <<<"$others" || continue
+    printf '%s\n' "$ref"
+  done < <(docker image ls --format '{{.Repository}}:{{.Tag}}' 2>/dev/null)
+}
+tidy_images() {
+  local ref gone=0
+  while IFS= read -r ref; do
+    if docker image rm "$ref" >/dev/null 2>&1; then gone=$((gone + 1)); fi
+  done < <(old_images)
+  [ "$gone" = 0 ] || info "$gone image(s) of earlier versions removed from the disk"
+}
+
 cmd_update() {
   need_installed
   STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
@@ -2765,6 +2794,7 @@ cmd_update() {
     die "$VERSION_CHOSEN did not start here, so $from runs again with your data as it was before the update"
   fi
   rm -f "$KEEP_DUMP" "$ENV_FILE.before-$STAMP"
+  tidy_images
   ok "$(project) now runs $VERSION_CHOSEN"
 }
 

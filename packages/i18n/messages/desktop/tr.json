@@ -94,7 +94,7 @@
     "open": "Bu bilgisayar",
     "title": "Bragnan'ın bu bilgisayarda yapabilecekleri",
     "back": "Geri",
-    "intro": "{host} adresindeki asistanınız, dosyaları açabilir, programları başlatabilir ve ekranınızı burada görebilir, yalnızca aşağıda seçtiklerinizi. Hiç kimse bu seçimi Bragnan'ınızdan değiştiremez.",
+    "intro": "{host} adresindeki asistanınız, yalnızca aşağıda seçtiklerinizi yapmak üzere dosyaları açabilir, programları başlatabilir, ekranınızı görebilir ve farenizle klavyenizi kullanabilir. Bu seçimi Bragnan'ınızdan hiç kimse değiştiremez.",
     "careful": "O Bragnan'ın kontrolünü ele geçiren, izin verdiğiniz şeyleri sorulmadan burada yapabilir. Yalnızca ihtiyacınız olana izin verin.",
     "on": "Bu bilgisayarda çalışmasına izin verin",
     "off": "Kapatın",
@@ -148,9 +148,20 @@
       "run": "Bir programı başlatın",
       "look": "Ekrana bakın",
       "rights": "Neye izin verildiğini söyleyin",
+      "put_back": "Başka bir program burada izin verilenleri değiştirdi: seçiminiz geri getirildi",
       "stop": "Her şeyi durdurdunuz",
       "start": "Bragnan'ın tekrar çalışmasına izin verdiniz",
-      "other": "Bir emir"
+      "other": "Bir emir",
+      "act": "Fare ve klavye"
+    },
+    "acts": {
+      "press": "“{name}” öğesine basma",
+      "click": "“{name}” öğesine tıklama",
+      "fill": "“{name}” alanına yazma",
+      "type": "Bir metin yazma",
+      "keys": "{keys} tuşlarına basma",
+      "down": "Aşağı kaydırma",
+      "up": "Yukarı kaydırma"
     },
     "outcomes": {
       "done": "tamamlandı",
@@ -158,7 +169,13 @@
       "failed": "çalışmadı",
       "refused": "reddedildi",
       "stopped": "durduruldu"
-    }
+    },
+    "hands": "Fare ve klavye",
+    "handsHelp": "Önünüzdeki pencerede düğmelere basar, alanları doldurur ve kaydırma yapar, sizin istediğiniz için. Her zaman sorulur: evetiniz bir istek için geçerlidir, en fazla {minutes} dakika. Fareyi hareket ettirdiğinizde durur. Asla bir parola alanına yazmaz ve parola yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur.",
+    "handsFirst": "Önce ekrana izin verin: yalnızca gördüklerini kullanır.",
+    "handsHere": "Ekran için soru bu bilgisayarda sorulur. Bunun için de öyle: her adım ekranı gösterir.",
+    "handsMac": "Henüz macOS'ta değil: macOS, imzalanmamış bir uygulamanın her güncellemesinde bu izni unutur.",
+    "handsWayland": "Bu sistemde deneme aşamasında: yalnızca programların ekran okuyuculara sunduğu şeylere basar ve doldurur. Fareyi hareket ettiremez veya serbestçe yazamaz. Diğer pencereler, Bragnan'ın bilgisayarınızı kullandığını söyleyen bandın üzerinde olabilir: saatin yanındaki simge onu her zaman durdurur."
   },
   "ask": {
     "title": "{host} bu bilgisayarda bir şey yapmak istiyor",
@@ -184,6 +201,21 @@
     "outside": "Bu istek, bir web sayfası veya e-posta gibi dışarıdan bir şey okudu. Bunu kendinizin istediğinden emin olun.",
     "no": "Reddet",
     "yes": "İzin ver",
-    "ends": "Cevap verilmezse, {minutes} dakika sonra reddedilir."
+    "ends": "Cevap verilmezse, {minutes} dakika sonra reddedilir.",
+    "act": "Farenizi ve klavyenizi kullanın",
+    "actHelp": "Sizin yapacağınız gibi önünüzdeki pencerede basar, yazar ve kaydırma yapar. Bilgisayarınızın başında kalın: ekranın üst kısmındaki bir bant, ne zaman yaptığını söyler ve istediğiniz zaman durdurur.",
+    "first": {
+      "press": "Önce, basar",
+      "fill": "Önce, yazar",
+      "click": "Önce, tıklar",
+      "type": "Önce, bunu yazar",
+      "keys": "Önce, bu tuşlara basar",
+      "scroll": "Önce, kaydırma yapar"
+    }
+  },
+  "hands": {
+    "using": "Bragnan farenizi ve klavyenizi kullanıyor",
+    "keys": "{host} · {keys} ayrıca durdurur",
+    "stop": "Durdur"
   }
 }

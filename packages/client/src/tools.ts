@@ -119,7 +119,14 @@ export const TOOL_GROUPS = {
     "github_pull_request",
     "github_comment",
   ],
-  computers: ["computer_list", "computer_files", "computer_change", "computer_run", "computer_look"],
+  computers: [
+    "computer_list",
+    "computer_files",
+    "computer_change",
+    "computer_run",
+    "computer_look",
+    "computer_act",
+  ],
   apps: [
     "app_authoring_guide",
     "app_draft_write",
