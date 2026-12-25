@@ -49,8 +49,8 @@ most servers, much for one with 4 GB. Nobody could tell which browser it was, no
   that has its license and says where its source is.
 - **Recommending Google Chrome.** On twelve sites, one more opened (3 times of 3 against none) and another one half of
   the time; the rest did the same with both. That is not worth asking everybody to accept its terms.
-- **The address of a browser of one's own.** It comes after this, on its own: such a browser goes round the filter of
-  the sandbox, and needs its own answer.
+- **The address of a browser of one's own.** Such a browser goes round the filter of the sandbox, and needed its own
+  answer: ADR-0154.
 
 ## Consequences
 

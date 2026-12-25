@@ -81,7 +81,7 @@ pub struct Capabilities {
 #[derive(Serialize, ToSchema)]
 #[schema(as = SandboxBrowserEngine)]
 pub struct BrowserEngine {
-    /// `full`, `light`, `chrome` or `text`.
+    /// `full`, `light`, `chrome`, `text` or `own`.
     pub id: String,
     /// The program, by its own name.
     pub browser: String,
@@ -93,6 +93,12 @@ pub struct BrowserEngine {
     pub disk_mb: i64,
     /// Its image is made on this server, with what it downloads from its makers.
     pub made_here: bool,
+    /// It runs elsewhere, at an address an administrator gives (ADR-0154).
+    pub remote: bool,
+    /// For that one, the host and the port of its address, once it has one: the rest may be a key.
+    pub place: Option<String>,
+    /// It can leave out the marks of a program that drives it (ADR-0155).
+    pub camouflage: bool,
     /// The one for this server.
     pub recommended: bool,
     /// The one in use while the browser is on.
@@ -100,8 +106,11 @@ pub struct BrowserEngine {
     pub image: BuildImage,
 }
 
-fn browsers(health: &bragnan_sandbox::client::Health, choice: &str) -> Vec<BrowserEngine> {
-    let used = health.engine(choice).map(|e| e.id.as_str());
+fn browsers(
+    health: &bragnan_sandbox::client::Health,
+    sandbox: &bragnan_sandbox::client::SandboxClient,
+) -> Vec<BrowserEngine> {
+    let used = health.engine(sandbox.engine()).map(|e| e.id.as_str());
     bragnan_core::browser_engines::all()
         .iter()
         .filter_map(|e| {
@@ -112,6 +121,13 @@ fn browsers(health: &bragnan_sandbox::client::Health, choice: &str) -> Vec<Brows
                 memory_mb: e.memory_mb,
                 disk_mb: e.disk_mb,
                 made_here: e.made_here,
+                remote: e.remote,
+                camouflage: e.camouflage,
+                place: e
+                    .remote
+                    .then(|| sandbox.own_browser())
+                    .flatten()
+                    .map(|a| a.place()),
                 recommended: health.recommended_browser.as_deref() == Some(e.id.as_str()),
                 used: used == Some(e.id.as_str()),
                 image: health.browsers.get(&e.id)?.clone().into(),
@@ -151,11 +167,12 @@ pub async fn try_browser(State(state): State<AppState>, Authed(ctx): Authed) -> 
         .open_session(&bragnan_sandbox::session::SessionRequest {
             command: Vec::new(),
             env: Default::default(),
-            network: false,
+            network: sandbox.browses_elsewhere(),
             allow: None,
             out: None,
             browser: true,
             engine: None,
+            own: None,
         })
         .await?;
     let wait = std::time::Duration::from_secs(60);
@@ -336,9 +353,12 @@ async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
         }
         None => (None, None),
     };
-    let choice = state.sandbox.as_ref().map_or("", |s| s.engine());
     let controller = health.map(|h| Capabilities {
-        browsers: browsers(&h, choice),
+        browsers: state
+            .sandbox
+            .as_ref()
+            .map(|s| browsers(&h, s))
+            .unwrap_or_default(),
         isolation: h.isolation,
         network: h.network,
         browser: h.browser,

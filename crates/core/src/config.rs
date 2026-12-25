@@ -732,6 +732,11 @@ pub struct SandboxConfig {
     pub browser: bool,
     /// Which browser (`BRAGNAN_SANDBOX_BROWSER_ENGINE`, ADR-0153): one of [`crate::browser_engines::CHOICES`].
     pub browser_engine: String,
+    /// Where somebody's own browser is, for the choice `own` (`BRAGNAN_SANDBOX_OWN_BROWSER` or `_FILE`, ADR-0154).
+    pub own_browser: Option<Secret<String>>,
+    /// Leave out the marks of a program that drives a browser, for those that can
+    /// (`BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE`, default off, ADR-0155).
+    pub browser_camouflage: bool,
     /// Offer the app writing tools (`BRAGNAN_SANDBOX_APP_BUILDS`, default off, ADR-0032): the
     /// controller needs `BRAGNAN_SANDBOX_BUILD_IMAGE` to compile and test apps.
     pub app_builds: bool,
@@ -2496,6 +2501,23 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
             reason: format!("must be one of {}", crate::browser_engines::CHOICES.join(", ")),
         });
     }
+    let own_browser = secret_from(
+        get,
+        "BRAGNAN_SANDBOX_OWN_BROWSER",
+        "BRAGNAN_SANDBOX_OWN_BROWSER_FILE",
+    )?
+    .map(|v| v.trim().to_owned())
+    .filter(|v| !v.is_empty());
+    if own_browser
+        .as_deref()
+        .is_some_and(|a| crate::browser_engines::Address::parse(a).is_none())
+    {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_SANDBOX_OWN_BROWSER",
+            reason: "must be the address of a browser that lets itself be driven, such as wss://…".into(),
+        });
+    }
+    let browser_camouflage = parse_or(get, "BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE", false)?;
     let app_builds = parse_or(get, "BRAGNAN_SANDBOX_APP_BUILDS", false)?;
     let workshop = parse_or(get, "BRAGNAN_SANDBOX_WORKSHOP", false)?;
     let limits = crate::sandbox_limits::read(get).map_err(|key| ConfigError::Invalid {
@@ -2508,6 +2530,8 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
         internet,
         browser,
         browser_engine,
+        own_browser: own_browser.map(Secret::new),
+        browser_camouflage,
         app_builds,
         workshop,
         limits,

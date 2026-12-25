@@ -28,8 +28,10 @@
   "silent": {
     "api_rate": "protects the instance from a program that asks without end: a person who uses the app does not reach it",
     "backups": "how many backups of the server are kept, and for how long",
+    "browser_camouflage": "how the browser is driven, not a limit",
     "browser_engine": "which browser the assistant has, not a limit",
     "device": "how long a phone stays connected, after which it asks to sign in",
+    "own_browser": "where a browser of one's own is, not a limit",
     "push_contact": "an address, not a limit",
     "sandbox_builds": "what compiling an app may take: a program that takes more says so itself",
     "session": "how long a sign-in lasts, after which it is asked again",

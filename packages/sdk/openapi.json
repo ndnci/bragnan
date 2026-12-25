@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.10.0"
+    "version": "0.11.0"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -53257,6 +53257,8 @@
           "memory_mb",
           "disk_mb",
           "made_here",
+          "remote",
+          "camouflage",
           "recommended",
           "used",
           "image"
@@ -53265,6 +53267,10 @@
           "browser": {
             "type": "string",
             "description": "The program, by its own name."
+          },
+          "camouflage": {
+            "type": "boolean",
+            "description": "It can leave out the marks of a program that drives it (ADR-0155)."
           },
           "disk_mb": {
             "type": "integer",
@@ -53277,7 +53283,7 @@
           },
           "id": {
             "type": "string",
-            "description": "`full`, `light`, `chrome` or `text`."
+            "description": "`full`, `light`, `chrome`, `text` or `own`."
           },
           "image": {
             "$ref": "#/components/schemas/SandboxBuildImage"
@@ -53291,9 +53297,20 @@
             "format": "int64",
             "description": "The memory it took at most on the pages it was measured with."
           },
+          "place": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For that one, the host and the port of its address, once it has one: the rest may be a key."
+          },
           "recommended": {
             "type": "boolean",
             "description": "The one for this server."
+          },
+          "remote": {
+            "type": "boolean",
+            "description": "It runs elsewhere, at an address an administrator gives (ADR-0154)."
           },
           "used": {
             "type": "boolean",

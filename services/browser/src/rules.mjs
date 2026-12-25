@@ -3,6 +3,7 @@
 // What the driver accepts and what it gives back, without a browser: addresses, element targets,
 // keys, redaction and size limits (ADR-0028).
 import { createHash } from "node:crypto";
+import { BlockList, isIP } from "node:net";
 
 /** Longest page text or accessibility tree given back, in characters. */
 export const MAX_READ = 40_000;
@@ -42,6 +43,61 @@ export function checkUrl(raw) {
     throw refusal("Addresses with a user name or password are refused.", "invalid_url");
   }
   return url.href;
+}
+
+/** Everything that is not an address of the internet, for a browser that no filter of ours stands before (ADR-0154). */
+const INSIDE = new BlockList();
+for (const [net, bits] of /** @type {[string, number][]} */ ([
+  ["0.0.0.0", 8],
+  ["10.0.0.0", 8],
+  ["100.64.0.0", 10],
+  ["127.0.0.0", 8],
+  ["169.254.0.0", 16],
+  ["172.16.0.0", 12],
+  ["192.0.0.0", 24],
+  ["192.168.0.0", 16],
+  ["198.18.0.0", 15],
+  ["224.0.0.0", 3],
+]))
+  INSIDE.addSubnet(net, bits, "ipv4");
+const INTERNET6 = new BlockList();
+INTERNET6.addSubnet("2000::", 3, "ipv6");
+
+/**
+ * Whether Chrome itself kept a page that is not encrypted: it does in its private windows, where one's own browser
+ * opens everything (ADR-0154). @param {string} url @param {string} said
+ */
+export function refusedInClear(url, said) {
+  return url.startsWith("http:") && said.includes("ERR_BLOCKED_BY_CLIENT");
+}
+
+/** Whether an address belongs to a home, an office or the computer itself. @param {string} ip */
+export function isInside(ip) {
+  const bare = ip.replace(/^\[|\]$/g, "");
+  const kind = isIP(bare);
+  if (kind === 4) return INSIDE.check(bare, "ipv4");
+  // An IPv4 address written as an IPv6 one is not of the internet either: nobody has to write it so.
+  return kind !== 6 || !INTERNET6.check(bare, "ipv6");
+}
+
+/** The lists of sites the server gives, each of which has to allow one. @param {string | undefined} raw */
+export function siteLists(raw) {
+  return (raw ?? "").split("|").map((list) => list.split(",").filter(Boolean));
+}
+
+/**
+ * Why somebody's own browser may not go there: `null` when it may.
+ * @param {string} raw @param {string[][]} lists @returns {"private_network" | "site_not_allowed" | null}
+ */
+export function keptFrom(raw, lists) {
+  const host = new URL(raw).hostname.toLowerCase().replace(/\.$/, "");
+  const bare = host.replace(/^\[|\]$/g, "");
+  // A name without a dot is one of the network it is on, as are those kept for that.
+  const local = !host.includes(".") || /\.(localhost|local|lan|internal|home|corp|arpa)$/.test(host);
+  if (isIP(bare) ? isInside(bare) : local) return "private_network";
+  const named = (/** @type {string} */ s) =>
+    s === "*" || s === host || (s.startsWith("*.") && host.endsWith(s.slice(1)));
+  return lists.every((list) => list.some(named)) ? null : "site_not_allowed";
 }
 
 /** ARIA roles Playwright can look up (lower-case words). */

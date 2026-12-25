@@ -82,17 +82,19 @@ function usePasswordCheck(setting: InstanceSetting) {
 export function OptionForm({
   setting,
   proposed,
+  onSaved,
   onClose,
 }: {
   setting: InstanceSetting | null;
   /** Values the assistant proposes, by field (ADR-0140): filled in, for the person to check. */
   proposed?: Record<string, string>;
+  onSaved?: () => void;
   onClose: () => void;
 }) {
   const t = useTranslations("options");
   return (
     <FormModal opened={!!setting} onClose={onClose} title={setting ? t(`units.${setting.id}.name`) : ""}>
-      {setting && <Fields setting={setting} proposed={proposed} onClose={onClose} />}
+      {setting && <Fields setting={setting} proposed={proposed} onSaved={onSaved} onClose={onClose} />}
     </FormModal>
   );
 }
@@ -100,10 +102,12 @@ export function OptionForm({
 function Fields({
   setting,
   proposed,
+  onSaved,
   onClose,
 }: {
   setting: InstanceSetting;
   proposed?: Record<string, string>;
+  onSaved?: () => void;
   onClose: () => void;
 }) {
   const t = useTranslations("options");
@@ -123,6 +127,7 @@ function Fields({
       {
         onSuccess: () => {
           notify.saved();
+          onSaved?.();
           onClose();
         },
       },

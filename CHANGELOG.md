@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### The home screen
+- **Read a whole conversation by scrolling.** In **My Bragnan → Profile → Arrangement of the home screen**, choose **Presence, as a
+  thread**: every question of the topic and its answer, one after the other, under the sphere. Earlier ones are read as you
+  scroll up, what you are reading does not move, and you find your place again when you load the page again. Nothing changes until you choose
+  it. You can also ask Bragnan for it, or write `bragnan settings set layout presence-thread`.
+
+## 0.11.0 — 2026-12-25
+
 ### The browser of the assistant
 - **A real browser.** Your assistant now browses with a complete Chromium, with a window, in your language and at your time, instead
   of a reduced one that many sites refuse at once. Its download is a third smaller.
@@ -18,6 +26,12 @@ its Conventional Commits.
 - **Choose the browser.** Administration → Instance → Code sandbox has four: the complete one, a light one for small servers, Google
   Chrome, and one that only reads, for very small servers. Each says how much memory and disk it takes and what it lacks, the one
   that suits your server is marked, and **Try it** shows what a site sees. The installer asks too (`--browser`).
+- **Or bring your own.** Give the address of a browser that runs elsewhere, such as Chrome on a computer at home, whose address sites
+  welcome, or a service that rents browsers. Your assistant opens a private window there, only on the sites you allow. Bragnan says
+  before you choose it that whoever runs that browser can see its pages.
+- **Look less like a program, if you decide so.** Some sites refuse any browser that a program drives. An administrator can have
+  the complete browser or Google Chrome leave those marks out. It is off at first, and Bragnan says before you turn it on what the
+  terms of those sites put at stake. Checks that ask for a person are still handed to you.
 - Pictures of a page no longer cover ordinary sentences taken for two-step keys.
 - A page with a very long run of letters, such as a font written in it, no longer freezes the assistant's browser. Two-step keys in the
   middle of a sentence are now hidden from the model too.

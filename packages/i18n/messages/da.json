@@ -974,7 +974,8 @@
           "full": "Den mest accepterede af websteder. Du kan se den live og overtage den for f.eks. at logge ind.",
           "light": "Bruger mindre af en lille server. Du kan se den live og overtage den, men flere websteder afviser den eller tegner deres sider anderledes.",
           "chrome": "Googles egen browser. Et par websteder, der afviser de andre, accepterer den; for de fleste ændrer der sig intet.",
-          "text": "Den hurtigste, og den bruger mindst. Den læser sider og udfylder formularer, men tegner intet: ingen live-visning, ingen skærmbilleder, og ingen kan overtage den for at logge ind eller svare på et websted, der spørger efter en person."
+          "text": "Den hurtigste, og den bruger mindst. Den læser sider og udfylder formularer, men tegner intet: ingen live-visning, ingen skærmbilleder, og ingen kan overtage den for at logge ind eller svare på et websted, der spørger efter en person.",
+          "own": "En, der allerede kører et andet sted: Chrome på en af dine computere, eller en service, der udlejer browsere. Sider ser dens adresse, ikke denne servers. Filer, den downloader, bliver, hvor de er."
         },
         "recommended": "Anbefalet",
         "recommendedInfo": "Den, der passer til denne servers hukommelse.",
@@ -987,6 +988,19 @@
         "chromeTitle": "Brug Google Chrome?",
         "chromeAsk": "Denne server downloader det fra Google, og Googles servicevilkår gælder for det. Bragnan må ikke udlevere det selv.",
         "chromeConfirm": "Download og brug",
+        "ownTitle": "Brug din egen browser?",
+        "ownAsk": "Dens sider går ud via det netværk, den er på, ikke gennem denne servers filter. Den, der kører browseren, kan se de sider, som assistenterne for alle her åbner, og de loginoplysninger, de bruger. Den åbner et privat vindue: hvad du har åbent der, bliver ikke læst eller ændret, og sider på dit private netværk nægtes adgang.",
+        "ownConfirm": "Fortsæt",
+        "ownAddress": "Skift dens adresse",
+        "ownForget": "Glem dens adresse",
+        "ownForgetTitle": "Glem adressen på din egen browser?",
+        "ownForgetAsk": "Den slettes fra denne server, med den nøgle den måtte have. Selve browseren forbliver som den er. For at bruge den igen, skriver du dens adresse igen.",
+        "camouflageHint": "Udelader de spor, hvorved et websted ser, at et program styrer browseren. Flere websteder åbner, herunder søgemaskiner; andre nægter stadig.",
+        "camouflageUnable": "Kun den komplette browser og Google Chrome kan gøre dette.",
+        "camouflageTitle": "Skjul, at et program styrer browseren?",
+        "camouflageAsk": "Nogle websteder forbyder programmer i deres brugsbetingelser: de kan blokere denne servers adresse eller lukke den konto, din assistent logger ind med. Det er op til dig at kontrollere, at de websteder, du bruger, tillader det. Din assistent svarer stadig aldrig på en kontrol, der spørger efter en person, kommer ikke forbi en login eller betaling, og insisterer ikke, når den bliver afvist.",
+        "camouflageConfirm": "Slå til",
+        "camouflageOn": "Websteder, der forbyder programmer, kan blokere denne servers adresse eller lukke den konto, din assistent logger ind med.",
         "ownImage": "Denne server navngiver selv billedet af sin browser (BRAGNAN_SANDBOX_BROWSER_IMAGE), så der er ikke noget andet at vælge her.",
         "try": "Prøv det",
         "tryLater": "Dets billede er ikke på serveren endnu.",
@@ -1503,6 +1517,7 @@
       "invalid_country": "Vælg et land på listen.",
       "auth_failed": "Serveren afviste dette brugernavn og denne adgangskode.",
       "unreachable": "Serveren svarede ikke på denne adresse.",
+      "needs_tls": "Denne adresse er på internettet, hvor andre kunne læse, hvad der går forbi: den skal starte med wss:// eller https://.",
       "tls": "En sikker forbindelse kunne ikke oprettes.",
       "tls_required": "Denne server skal nås med TLS eller STARTTLS.",
       "protocol": "Serveren svarede på en uventet måde.",
@@ -10838,7 +10853,24 @@
         "engine_full": "Fuld browser",
         "engine_light": "Let browser",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Kun tekst"
+        "engine_text": "Kun tekst",
+        "engine_own": "Din egen browser"
+      },
+      "own_browser": {
+        "name": "Din egen browser",
+        "about": "Hvor din egen browser er, når den er den valgte under Hvilken browser.",
+        "steps": [
+          "På den computer starter du Chrome, så det kan betjenes, med en profil, der er gemt til dette. Vejledningen har kommandoen for hvert system.",
+          "Lad kun denne server få adgang til det via et privat netværk som Tailscale eller WireGuard, eller en SSH-tunnel. Åbn aldrig den port til internettet: den, der får adgang til den, kontrollerer browseren.",
+          "Skriv dens adresse her. En service, der udlejer browsere, giver en, der starter med wss://, med din nøgle i den."
+        ],
+        "address": "Adresse",
+        "addressHint": "For eksempel http://192.168.1.20:9222. Den opbevares krypteret, og kun dens host vises efterfølgende."
+      },
+      "browser_camouflage": {
+        "name": "Se mindre ud som et program",
+        "about": "Udelader de spor, hvorved et websted ser, at et program styrer browseren. Fungerer med den komplette browser og Google Chrome. Websteder, der forbyder programmer i deres brugsbetingelser, kan blokere denne servers adresse eller lukke den konto, assistenten logger ind med.",
+        "enabled": "Skjul, at et program styrer den"
       },
       "sandbox_programs": {
         "name": "Programmer og browser",
