@@ -2,6 +2,7 @@
 import { type ReactNode, useState } from "react";
 import { I18nManager, StyleSheet, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
+import { useLayout } from "@/layout";
 import { mix, useTheme } from "../theme";
 import { Text } from "@/ui/Text";
 
@@ -37,9 +38,10 @@ export function Asked({ children }: { children: string | undefined }) {
   );
 }
 
-/** Beside the small sphere: two lines at most, and all of it once touched. `children`: what can be done about it. */
+/** Beside the small sphere, or in its place where there is none: two lines at most, and all of it once touched. `children`: what can be done about it. */
 export function Said({ text, tone, children }: { text: string; tone: string; children?: ReactNode }) {
   const theme = useTheme();
+  const { sphere } = useLayout();
   /** The words that are shown whole: others that follow are short again. */
   const [whole, setWhole] = useState<string>();
   const color = mix(tone, theme.surface, 0.08);
@@ -55,7 +57,7 @@ export function Said({ text, tone, children }: { text: string; tone: string; chi
         {text}
       </Text>
       {children}
-      <Tail color={color} side="start" />
+      {sphere && <Tail color={color} side="start" />}
     </View>
   );
 }
