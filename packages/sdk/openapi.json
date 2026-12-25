@@ -19214,7 +19214,7 @@
         "tags": [
           "memory"
         ],
-        "summary": "Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB).",
+        "summary": "Upload a document as the raw request body (text, Markdown, HTML, email, PDF, Word, Excel,\nPowerPoint, or a photo in PNG, JPEG or WebP; at most 25 MB).",
         "operationId": "uploadSource",
         "parameters": [
           {
@@ -19383,6 +19383,55 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/sources/{id}/again": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Read again a document that could not be read: a model that reads pictures was added meanwhile, a limit\nwas raised, a service is back.",
+        "operationId": "readSourceAgain",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27410,6 +27459,128 @@
         ],
         "responses": {
           "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/{id}/work": {
+      "post": {
+        "tags": [
+          "tasks"
+        ],
+        "operationId": "startTaskWork",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskWorkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskRow"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tasks"
+        ],
+        "operationId": "stopTaskWork",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskRow"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "404": {
             "content": {
               "application/json": {
@@ -50824,6 +50995,7 @@
           "corrections_approvals",
           "corrections_notifications",
           "corrections_drafts",
+          "tasks_alone",
           "header"
         ],
         "properties": {
@@ -50898,6 +51070,10 @@
           "steps_open": {
             "type": "boolean",
             "description": "The steps of a finished request are shown at the top of its answer."
+          },
+          "tasks_alone": {
+            "type": "boolean",
+            "description": "The tasks left to the assistant are begun by it (ADR-0163)."
           },
           "topics": {
             "type": "string",
@@ -57567,6 +57743,17 @@
               "reminders"
             ],
             "properties": {
+              "alone": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TaskWork",
+                    "description": "The assistant does it by itself, or did."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "blocking": {
                 "type": "array",
                 "items": {
@@ -57849,6 +58036,17 @@
               }
             ]
           },
+          "start": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TaskStart",
+                "description": "With `assignee_agent`: when the assistant begins it by itself. Left out, a task that is left to it begins as\nsoon as it can, or on its day when it repeats."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "status": {
             "oneOf": [
               {
@@ -58040,11 +58238,116 @@
             "type": "string",
             "format": "date-time"
           },
+          "work": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TaskWorkState",
+                "description": "Where the assistant stands with it, when it does it by itself."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "workspace_id": {
             "type": "string",
             "format": "uuid"
           }
         }
+      },
+      "TaskStart": {
+        "type": "string",
+        "description": "When it starts.",
+        "enum": [
+          "soon",
+          "due"
+        ]
+      },
+      "TaskWork": {
+        "type": "object",
+        "description": "Where the work of the assistant on a task stands.",
+        "required": [
+          "user_id",
+          "start_on",
+          "state"
+        ],
+        "properties": {
+          "conversation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it still waits (`day_limit`, `budget`, `busy`), was stopped (`changed`), or the code of its error."
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Its request, and the conversation that has it: only for the person it works for."
+          },
+          "run_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How the request stands, when it is theirs: it may wait for an answer."
+          },
+          "start_on": {
+            "$ref": "#/components/schemas/TaskStart"
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "state": {
+            "$ref": "#/components/schemas/TaskWorkState"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Who left it to their assistant."
+          }
+        }
+      },
+      "TaskWorkRequest": {
+        "type": "object",
+        "required": [
+          "start"
+        ],
+        "properties": {
+          "start": {
+            "$ref": "#/components/schemas/TaskStart"
+          }
+        }
+      },
+      "TaskWorkState": {
+        "type": "string",
+        "enum": [
+          "waiting",
+          "working",
+          "review",
+          "failed",
+          "stopped"
+        ]
       },
       "Teaching": {
         "type": "object",
@@ -59625,6 +59928,12 @@
             "description": "`layout`, `on` or `off`."
           },
           "steps_open": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "tasks_alone": {
             "type": [
               "boolean",
               "null"
