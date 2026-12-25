@@ -342,6 +342,8 @@ pub struct Config {
     /// Whether private conversations have a card among the others (`BRAGNAN_PRIVATE_LISTED`, `on` or `off`):
     /// each person can still hide theirs.
     pub private_listed: bool,
+    /// Whether people may have their devices listen for a phrase (`BRAGNAN_WAKE_PHRASE`, `on` or `off`).
+    pub wake_phrase: bool,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -1480,6 +1482,16 @@ impl Config {
                 });
             }
         };
+        let wake_phrase = match get("BRAGNAN_WAKE_PHRASE").as_deref().map(str::trim) {
+            None | Some("" | "on") => true,
+            Some("off") => false,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_WAKE_PHRASE",
+                    reason: "must be on or off".into(),
+                });
+            }
+        };
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -1786,6 +1798,7 @@ impl Config {
             topics,
             private_hours,
             private_listed,
+            wake_phrase,
             requests: RequestLimits::from_env(&get)?,
             updates,
             auto_updates,

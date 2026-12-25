@@ -8,6 +8,12 @@ describe("shownPresence", () => {
     expect(shownPresence("thinking", true)).toBe("thinking");
     expect(shownPresence("offline", true)).toBe("offline");
   });
+
+  it("says that it listens for its phrase, only at rest and when it can answer", () => {
+    expect(shownPresence("idle", false, true)).toBe("watching");
+    expect(shownPresence("idle", true, true)).toBe("unconfigured");
+    expect(shownPresence("working", false, true)).toBe("working");
+  });
 });
 
 describe("speechTopics", () => {

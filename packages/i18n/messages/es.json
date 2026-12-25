@@ -57,6 +57,7 @@
     "fromAnother": "Vengo de otro asistente",
     "state": {
       "idle": "Listo",
+      "watching": "Escuchando su frase",
       "listening": "Escuchando",
       "transcribing": "Transcribiendo",
       "thinking": "Pensando",
@@ -7603,6 +7604,78 @@
     "manageModels": "Modelos de voz de este servidor",
     "voicesNone": "Este proveedor no proporciona una lista de sus voces: escribe el nombre de la que quieras."
   },
+  "wake": {
+    "title": "Despertar a Bragnan por voz",
+    "intro": "Di «{phrase}» mientras Bragnan esté abierto en este dispositivo: escucha, hace lo que pides y te lee su respuesta, sin tocar nada.",
+    "quoted": "«{phrase}»",
+    "choose": "Elegir mi frase",
+    "another": "Elegir otra frase",
+    "forget": "Olvidar mi frase",
+    "forgetConfirm": "¿Olvidar tu frase? Ninguno de tus dispositivos la escuchará más.",
+    "here": "Escuchar en este dispositivo",
+    "hereHint": "El micrófono permanece abierto mientras Bragnan esté abierto aquí. Cada dispositivo tiene su propio interruptor.",
+    "hereHintApp": "El micrófono permanece abierto, incluso cuando esta ventana está cerrada, mientras Bragnan permanezca junto al reloj. El icono allí lo pausa. Cada dispositivo tiene su propio interruptor.",
+    "onDevice": "El micrófono solo se escucha en este dispositivo: nada de lo que digas se envía o guarda hasta que se oye la frase.",
+    "privacy": "Bragnan guarda tu frase y los sonidos que la componen, para tus otros dispositivos; nunca una grabación. Conoce mejor los sonidos del inglés: en otro idioma, una frase de varias sílabas claras funciona mejor.",
+    "notAllowed": "No disponible: un administrador desactivó la escucha de una frase en esta instancia.",
+    "settings": "Ajustes",
+    "pause": "Dejar de escuchar por ahora",
+    "resume": "Escuchar de nuevo",
+    "tryAgain": "Intentar de nuevo",
+    "sensitivity": {
+      "label": "Con qué facilidad se despierta",
+      "low": "Rara vez por error",
+      "normal": "Equilibrado",
+      "high": "Al más mínimo llamado",
+      "lowHint": "Casi nada más lo despierta. Puede que tengas que decir la frase dos veces, o hablar más cerca.",
+      "normalHint": "Adecuado para la mayoría de las habitaciones.",
+      "highHint": "Se oye desde más lejos y con ruido. Algo más puede despertarlo de vez en cuando."
+    },
+    "state": {
+      "starting": "Preparándose para escuchar",
+      "watching": "Escuchando «{phrase}»",
+      "resting": "Escuchando «{phrase}» de nuevo en un momento",
+      "paused": "No se escucha «{phrase}»",
+      "elsewhere": "Otra pestaña de este navegador escucha «{phrase}»",
+      "trouble": "No se puede escuchar «{phrase}»"
+    },
+    "trouble": {
+      "denied": "El micrófono está bloqueado para este sitio. Permítelo en la configuración del sitio de tu navegador y vuelve a intentarlo.",
+      "unavailable": "Ningún micrófono responde. Conecta uno, o cierra el programa que lo usa, y vuelve a intentarlo.",
+      "unsupported": "Este navegador no puede escuchar una frase. Usa una versión reciente de Chrome, Edge, Firefox o Safari.",
+      "failed": "El sistema que escucha la frase no se inició. Recarga la página y vuelve a intentarlo."
+    },
+    "setup": {
+      "title": "Tu frase",
+      "phrase": "La frase que despierta a Bragnan",
+      "phraseHint": "Dos o tres palabras que no digas de otra forma, con sílabas claras.",
+      "problem": {
+        "short": "Demasiado corta: palabras cotidianas la despertarían. Añade una palabra.",
+        "long": "Demasiado larga para decirla de una vez.",
+        "characters": "Usa solo letras, números y puntuación simple."
+      },
+      "plan": "La dices unas cuantas veces para que Bragnan aprenda cómo la dices, luego demuestra que la oye, y nada más.",
+      "start": "Comenzar",
+      "steps": {
+        "learn": "Di tu frase con tu voz habitual, luego espera la siguiente marca.",
+        "try": "Dila de nuevo. Tiene que ser reconocida cada vez, sin fallo.",
+        "other": "Ahora di cualquier otra cosa, o lee esto en voz alta. Nada de ello debe despertar a Bragnan."
+      },
+      "other": "Esta mañana hice café, luego miré el tiempo. La tienda abre a las nueve, así que todavía hay tiempo para atravesar el jardín, llamar a un amigo y tomar el camino largo junto al río.",
+      "count": "{count} de {times}",
+      "waiting": "Esperando tu voz",
+      "hearing": "Alguien está hablando",
+      "change": "Cambiar la frase",
+      "note": {
+        "unclear": "Eso fue demasiado corto o demasiado débil. Habla un poco más alto, cerca del micrófono.",
+        "missed": "No reconocido. Esa forma de decirlo también se aprende: dilo de nuevo.",
+        "hard": "Esta frase es difícil de reconocer. Otra, más larga o con sílabas más claras, funcionará mejor.",
+        "confused": "Se tomó otra cosa por tu frase, así que lo que sonó como ella se dejó de lado. Di tu frase de nuevo. Si esto vuelve a suceder, elige una más larga.",
+        "silent": "No se escuchó nada. Lee el texto en voz alta, o habla de cualquier cosa."
+      },
+      "done": "Listo: este dispositivo ahora escucha «{phrase}». Dilo, espera las dos notas, luego habla."
+    }
+  },
   "drafts": {
     "untitled": "App sin título",
     "detailLine": "{id} {version} · revisión {revision}",
@@ -10702,6 +10775,12 @@
         "about": "Si una conversación privada está en la lista de solicitudes junto a la esfera hasta que se elimine, con el tiempo que le queda. Cada persona puede ocultar la suya.",
         "value_on": "Mostrada, a menos que la persona la oculte",
         "value_off": "Oculta para todos; permanecen en la Memoria hasta que se eliminen"
+      },
+      "wake_phrase": {
+        "name": "Despertar a Bragnan por voz",
+        "about": "Si las personas pueden hacer que sus dispositivos escuchen una frase, como «Ok Bragnan», mientras la aplicación está abierta. Cada persona lo elige para cada dispositivo. Lo que se escucha antes de la frase nunca sale del dispositivo.",
+        "value_on": "Permitido, para aquellos que lo activan",
+        "value_off": "Apagado: ningún dispositivo escucha"
       },
       "learning": {
         "name": "Aprendizaje a partir de solicitudes",

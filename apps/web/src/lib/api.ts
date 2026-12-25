@@ -5541,6 +5541,7 @@ export function useForgetBrowserSites() {
 export const voiceKeys = {
   settings: ["voice", "settings"] as const,
   local: ["voice", "local"] as const,
+  wake: ["voice", "wake"] as const,
 };
 
 export type VoiceSettings = Schemas["VoiceSettingsDto"];
@@ -5560,6 +5561,31 @@ export function useSetVoiceSettings() {
   return useMutation({
     mutationFn: (body: Schemas["VoiceSettings"]) => unwrap(api.PUT("/api/v1/voice/settings", { body })),
     onSuccess: (s) => qc.setQueryData(voiceKeys.settings, s),
+  });
+}
+
+/** The phrase that wakes Bragnan (ADR-0146). */
+export function useWakePhrase() {
+  return useQuery({
+    queryKey: voiceKeys.wake,
+    queryFn: () => unwrap(api.GET("/api/v1/voice/wake")),
+    staleTime: 60_000,
+  });
+}
+
+export function useSetWakePhrase() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["WakePhrase"]) => unwrap(api.PUT("/api/v1/voice/wake", { body })),
+    onSuccess: (w) => qc.setQueryData(voiceKeys.wake, w),
+  });
+}
+
+export function useForgetWakePhrase() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/voice/wake")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: voiceKeys.wake }),
   });
 }
 

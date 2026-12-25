@@ -8951,6 +8951,25 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/voice/wake": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The phrase that wakes Bragnan. Whether a device listens for it is chosen on that device. */
+        get: operations["getWakePhrase"];
+        /** Keeps the phrase and its sounds, heard on one of the person's devices, for all of them. */
+        put: operations["setWakePhrase"];
+        post?: never;
+        /** Forgets the phrase: no device listens any more. */
+        delete: operations["forgetWakePhrase"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/ways-out": {
         parameters: {
             query?: never;
@@ -17389,6 +17408,8 @@ export interface components {
             limit_usd?: number | null;
             service: components["schemas"]["TeachingServiceName"];
         };
+        /** @enum {string} */
+        Sensitivity: "low" | "normal" | "high";
         /** @description A file sent with a request. */
         SentFileDto: {
             /** Format: uuid */
@@ -19310,6 +19331,19 @@ export interface components {
              *     vendor (the `system` mode). It is said once, the first time they dictate.
              */
             system_told: boolean;
+        };
+        WakeDto: {
+            /** @description Whether this instance lets devices listen for a phrase. */
+            allowed: boolean;
+            phrase?: components["schemas"]["WakePhrase"] | null;
+        };
+        WakePhrase: {
+            /** @description The model that heard them. */
+            model: string;
+            phrase: string;
+            sensitivity: components["schemas"]["Sensitivity"];
+            /** @description One line per way of saying it: the sounds the engine heard, separated by spaces. */
+            sounds: string[];
         };
         /** @description A way out as the screens show it: never its secret. */
         WayOut: {
@@ -41983,6 +42017,81 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Problem"];
                 };
+            };
+        };
+    };
+    getWakePhrase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WakeDto"];
+                };
+            };
+        };
+    };
+    setWakePhrase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WakePhrase"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WakeDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetWakePhrase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

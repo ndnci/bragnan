@@ -61,7 +61,12 @@ interface UiState {
   openVaultPayments: () => void;
   /** Bumped to open the microphone again (continuous voice conversation, VO-001). */
   listenRequest: number;
-  requestListen: () => void;
+  /** It was asked by the phrase that wakes Bragnan: what is said is sent, and its answer read aloud. */
+  byPhrase: boolean;
+  requestListen: (how?: { byPhrase: boolean }) => void;
+  /** The answer of the next request is read aloud, whatever the settings say. */
+  readNext: boolean;
+  setReadNext: (readNext: boolean) => void;
   setPresence: (s: PresenceState) => void;
   setMenuOpen: (open: boolean) => void;
   openPanel: (id: PanelId) => void;
@@ -186,7 +191,11 @@ export const useUi = create<UiState>((set, get) => ({
   onboardingOpen: false,
   addProviderOpen: false,
   listenRequest: 0,
-  requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),
+  byPhrase: false,
+  requestListen: (how) =>
+    set((s) => ({ listenRequest: s.listenRequest + 1, byPhrase: how?.byPhrase ?? false })),
+  readNext: false,
+  setReadNext: (readNext) => set({ readNext }),
   setPresence: (presence) => set({ presence }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   openPanel: (panel) => get().go(routeOfPanel(panel)),

@@ -13,6 +13,7 @@ use axum::{
     http::HeaderMap,
     routing::{delete, get, post},
 };
+use bragnan_agent::wake;
 use bragnan_api::{AppState, router};
 use bragnan_core::config::Config;
 use bragnan_db::{sqlx, testing::fresh_db};
@@ -166,6 +167,10 @@ impl Instance {
 }
 
 async fn instance(voice: Option<String>) -> Instance {
+    instance_with(voice, "on").await
+}
+
+async fn instance_with(voice: Option<String>, wake: &'static str) -> Instance {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-voice-{}", Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
@@ -173,6 +178,7 @@ async fn instance(voice: Option<String>) -> Instance {
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
+        "BRAGNAN_WAKE_PHRASE" => Some(wake.to_owned()),
         "BRAGNAN_VOICE_URL" => voice.clone(),
         "BRAGNAN_VOICE_TOKEN" => voice.as_ref().map(|_| TOKEN.to_owned()),
         _ => None,
@@ -474,4 +480,67 @@ async fn without_a_voice_service_the_local_mode_is_refused() {
     )
     .await;
     assert_eq!(s, StatusCode::SERVICE_UNAVAILABLE);
+}
+
+#[tokio::test]
+async fn the_phrase_that_wakes_bragnan_is_kept_for_the_devices_of_its_person() {
+    let i = instance(None).await;
+    let uri = "/api/v1/voice/wake";
+    let (s, v) = json_call(&i.app, i.web("GET", uri, Value::Null)).await;
+    assert_eq!(
+        (s, v),
+        (StatusCode::OK, json!({ "allowed": true, "phrase": null }))
+    );
+
+    let phrase = |phrase: &str, sounds: Value| json!({ "phrase": phrase, "sounds": sounds, "model": wake::MODEL, "sensitivity": "normal" });
+    let heard = "OW1 K EY1 B R AE1 G N AH0 N";
+    for (bad, field) in [
+        (phrase("Hé", json!([heard])), "phrase"),
+        (phrase("Ok Bragnan", json!([])), "sounds"),
+        // Orders to the engine of the devices, not sounds.
+        (phrase("Ok Bragnan", json!(["OW1 K EY1 B :9 #0"])), "sounds"),
+        (
+            json!({ "phrase": "Ok Bragnan", "sounds": [heard], "model": "another", "sensitivity": "normal" }),
+            "model",
+        ),
+    ] {
+        let (s, v) = json_call(&i.app, i.web("PUT", uri, bad)).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+        assert!(v.to_string().contains(field), "{v}");
+    }
+
+    let kept = json!({ "allowed": true, "phrase": { "phrase": "Ok Bragnan", "sounds": [heard],
+                       "model": wake::MODEL, "sensitivity": "normal" } });
+    let (s, v) = json_call(&i.app, i.web("PUT", uri, phrase(" Ok Bragnan ", json!([heard])))).await;
+    assert_eq!((s, &v), (StatusCode::OK, &kept));
+    let (_, v) = json_call(&i.app, i.web("GET", uri, Value::Null)).await;
+    assert_eq!(v, kept);
+
+    // Another model writes other sounds: a phrase learned with it is asked for again.
+    let system = i.db.system();
+    sqlx::query("UPDATE wake_phrases SET model = 'older'")
+        .execute(system)
+        .await
+        .unwrap();
+    let (_, v) = json_call(&i.app, i.web("GET", uri, Value::Null)).await;
+    assert_eq!(v["phrase"], Value::Null);
+
+    let (s, _) = json_call(&i.app, i.web("DELETE", uri, Value::Null)).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let left: i64 = sqlx::query_scalar("SELECT count(*) FROM wake_phrases")
+        .fetch_one(system)
+        .await
+        .unwrap();
+    assert_eq!(left, 0);
+}
+
+#[tokio::test]
+async fn no_device_listens_where_an_administrator_said_no() {
+    let i = instance_with(None, "off").await;
+    let uri = "/api/v1/voice/wake";
+    let (_, v) = json_call(&i.app, i.web("GET", uri, Value::Null)).await;
+    assert_eq!(v, json!({ "allowed": false, "phrase": null }));
+    let asked = json!({ "phrase": "Ok Bragnan", "sounds": ["OW1 K EY1 B R AE1 G N AH0 N"], "model": wake::MODEL, "sensitivity": "normal" });
+    let (s, _) = json_call(&i.app, i.web("PUT", uri, asked)).await;
+    assert_eq!(s, StatusCode::CONFLICT);
 }

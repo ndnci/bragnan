@@ -40,6 +40,7 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::Limits => "retention",
         Group::Network if matches!(unit.id, "update_channel" | "auto_updates" | "install_count") => "updates",
         Group::Network => "network",
+        Group::Models if unit.id == "wake_phrase" => "voices",
         Group::Models => "providers",
     }
 }

@@ -51,7 +51,9 @@
     "now": "Tällä tietokoneella nyt: {what}",
     "paused": "Bragnan on pysäytetty tällä tietokoneella",
     "stop": "Pysäytä kaikki",
-    "start": "Anna Bragnanin toimia uudelleen"
+    "start": "Anna Bragnanin toimia uudelleen",
+    "pauseListening": "Lopeta lauseeni kuunteleminen",
+    "listenAgain": "Kuuntele lausettani uudelleen"
   },
   "notes": {
     "stays": "Bragnan on edelleen täällä",

@@ -1,11 +1,16 @@
 import type { PresenceState } from "./store";
 
 /**
- * What the sphere shows: its state, except at rest without a model, when it says it cannot answer
- * (never over what it is doing).
+ * What the sphere shows: its state, except at rest: without a model it says it cannot answer, and while
+ * this device listens for its phrase it says so (never over what it is doing).
  */
-export function shownPresence(presence: PresenceState, unconfigured: boolean): PresenceState {
-  return presence === "idle" && unconfigured ? "unconfigured" : presence;
+export function shownPresence(
+  presence: PresenceState,
+  unconfigured: boolean,
+  watching = false,
+): PresenceState {
+  if (presence !== "idle") return presence;
+  return unconfigured ? "unconfigured" : watching ? "watching" : "idle";
 }
 
 /** Something the sphere has to say, before its words: see components/sphere/SphereSpeech.tsx. */

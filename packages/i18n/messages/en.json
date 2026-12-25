@@ -57,6 +57,7 @@
     "fromAnother": "I come from another assistant",
     "state": {
       "idle": "Ready",
+      "watching": "Listening for its phrase",
       "listening": "Listening",
       "transcribing": "Transcribing",
       "thinking": "Thinking",
@@ -7603,6 +7604,78 @@
     "manageModels": "Voice models of this server",
     "voicesNone": "This provider gives no list of its voices: type the name of the one you want."
   },
+  "wake": {
+    "title": "Wake Bragnan by voice",
+    "intro": "Say “{phrase}” while Bragnan is open on this device: it listens, does what you ask and reads its answer to you, without touching anything.",
+    "quoted": "“{phrase}”",
+    "choose": "Choose my phrase",
+    "another": "Choose another phrase",
+    "forget": "Forget my phrase",
+    "forgetConfirm": "Forget your phrase? None of your devices listens for it any more.",
+    "here": "Listen on this device",
+    "hereHint": "The microphone stays open while Bragnan is open here. Each device has its own switch.",
+    "hereHintApp": "The microphone stays open, also when this window is closed, as long as Bragnan stays by the clock. The icon there pauses it. Each device has its own switch.",
+    "onDevice": "The microphone is listened to on this device only: nothing you say is sent or kept until the phrase is heard.",
+    "privacy": "Bragnan keeps your phrase and the sounds it is made of, for your other devices; never a recording. It knows the sounds of English best: in another language, a phrase of several clear syllables works better.",
+    "notAllowed": "Not available: an administrator turned off listening for a phrase on this instance.",
+    "settings": "Settings",
+    "pause": "Stop listening for now",
+    "resume": "Listen again",
+    "tryAgain": "Try again",
+    "sensitivity": {
+      "label": "How easily it wakes",
+      "low": "Rarely by mistake",
+      "normal": "Balanced",
+      "high": "At the slightest call",
+      "lowHint": "Almost nothing else wakes it. You may have to say the phrase twice, or speak closer.",
+      "normalHint": "Right for most rooms.",
+      "highHint": "Heard from further away and in noise. Something else may wake it from time to time."
+    },
+    "state": {
+      "starting": "Getting ready to listen",
+      "watching": "Listening for “{phrase}”",
+      "resting": "Listening for “{phrase}” again in a moment",
+      "paused": "Not listening for “{phrase}”",
+      "elsewhere": "Another tab of this browser listens for “{phrase}”",
+      "trouble": "Cannot listen for “{phrase}”"
+    },
+    "trouble": {
+      "denied": "The microphone is blocked for this site. Allow it in the site settings of your browser, then try again.",
+      "unavailable": "No microphone answers. Connect one, or close the program that uses it, then try again.",
+      "unsupported": "This browser cannot listen for a phrase. Use a recent version of Chrome, Edge, Firefox or Safari.",
+      "failed": "What listens for the phrase did not start. Reload the page, then try again."
+    },
+    "setup": {
+      "title": "Your phrase",
+      "phrase": "The phrase that wakes Bragnan",
+      "phraseHint": "Two or three words that you do not say otherwise, with clear syllables.",
+      "problem": {
+        "short": "Too short: everyday words would wake it. Add a word.",
+        "long": "Too long to be said in one go.",
+        "characters": "Use only letters, numbers and simple punctuation."
+      },
+      "plan": "You say it a few times so that Bragnan learns how you say it, then it proves that it hears it, and nothing else.",
+      "start": "Start",
+      "steps": {
+        "learn": "Say your phrase in your usual voice, then wait for the next mark.",
+        "try": "Say it again. It has to be recognized every time, without a miss.",
+        "other": "Now say anything else, or read this aloud. Nothing of it may wake Bragnan."
+      },
+      "other": "This morning I made coffee, then I looked at the weather. The shop opens at nine, so there is still time to go through the garden, call a friend and take the long way round by the river.",
+      "count": "{count} of {times}",
+      "waiting": "Waiting for your voice",
+      "hearing": "Somebody is speaking",
+      "change": "Change the phrase",
+      "note": {
+        "unclear": "That was too short or too faint. Speak a little louder, close to the microphone.",
+        "missed": "Not recognized. That way of saying it is learned too: say it again.",
+        "hard": "This phrase is hard to recognize. Another one, longer or with clearer syllables, will work better.",
+        "confused": "Something else was taken for your phrase, so what sounded like it was set aside. Say your phrase again. If this comes back, choose a longer one.",
+        "silent": "Nothing was heard. Read the text aloud, or talk about anything."
+      },
+      "done": "Done: this device now listens for “{phrase}”. Say it, wait for the two notes, then speak."
+    }
+  },
   "drafts": {
     "untitled": "Untitled app",
     "detailLine": "{id} {version} · revision {revision}",
@@ -10702,6 +10775,12 @@
         "about": "Whether a private conversation is in the list of requests beside the sphere until it is deleted, with the time it has left. Each person can hide theirs.",
         "value_on": "Shown, unless the person hides them",
         "value_off": "Hidden for everyone; they stay in Memory until they are deleted"
+      },
+      "wake_phrase": {
+        "name": "Waking Bragnan by voice",
+        "about": "Whether people may have their devices listen for a phrase, such as “Ok Bragnan”, while the app is open. Each person chooses it for each device. What is heard before the phrase never leaves the device.",
+        "value_on": "Allowed, for those who turn it on",
+        "value_off": "Off: no device listens"
       },
       "learning": {
         "name": "Learning from requests",

@@ -49,6 +49,8 @@ test-results/
 apps/web/e2e/.results/
 apps/web/screenshots/.results/
 apps/web/demo-e2e/.results/
+# The engine that listens for the phrase, made by packages/wake/scripts/build.mjs (ADR-0146)
+apps/web/public/wake/
 # The static demo's recording, copied in to build the demo (ADR-0047)
 apps/web/public/demo-data.json
 apps/mobile/assets/demo-data.json

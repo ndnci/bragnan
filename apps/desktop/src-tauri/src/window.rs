@@ -15,8 +15,8 @@ use tauri::{
 use tauri_plugin_opener::OpenerExt as _;
 
 use crate::desk::{Desk, held, host};
-use crate::notes;
 use crate::texts::text;
+use crate::{notes, phrase};
 
 pub const HOME: &str = "home";
 /// The app's own page, shown until the window has its session.
@@ -33,11 +33,56 @@ pub fn of_instance(app: &AppHandle, id: &str) -> Option<WebviewWindow> {
 }
 
 fn show(window: &WebviewWindow) -> Result<()> {
+    aside(window, false);
     window.unminimize().ok();
     window.show()?;
     window.set_focus()?;
     Ok(())
 }
+
+/// WebKit opens the microphone only for a page that is on a screen. That of a hidden window is put on one that nobody
+/// sees for that moment, then back in its place: open, the microphone stays open.
+#[cfg(target_os = "linux")]
+pub fn aside(window: &WebviewWindow, yes: bool) {
+    use std::cell::RefCell;
+    use std::collections::HashMap;
+
+    use gtk::prelude::*;
+
+    thread_local! {
+        /// For each window, the screen that nobody sees and the place of its page.
+        static ASIDE: RefCell<HashMap<String, (gtk::OffscreenWindow, gtk::Box)>> = RefCell::default();
+    }
+    let (label, seen) = (window.label().to_owned(), window.is_visible().unwrap_or(true));
+    let moved = move |view: tauri::webview::PlatformWebview| {
+        let page = view.inner();
+        ASIDE.with_borrow_mut(|all| match (yes && !seen, all.remove(&label)) {
+            (true, None) => {
+                let Some(place) = page.parent().and_then(|p| p.downcast::<gtk::Box>().ok()) else {
+                    return;
+                };
+                let screen = gtk::OffscreenWindow::new();
+                screen.set_default_size(page.allocated_width().max(360), page.allocated_height().max(480));
+                place.remove(&page);
+                screen.add(&page);
+                screen.show_all();
+                all.insert(label, (screen, place));
+            }
+            (false, Some((screen, place))) => {
+                screen.remove(&page);
+                screen.close();
+                place.pack_start(&page, true, true, 0);
+                page.show();
+            }
+            (_, kept) => drop(kept.map(|k| all.insert(label, k))),
+        });
+    };
+    window.with_webview(moved).ok();
+}
+
+/// Windows opens it for a hidden page too. On macOS, it opens when the window is shown.
+#[cfg(not(target_os = "linux"))]
+pub fn aside(_: &WebviewWindow, _: bool) {}
 
 /// The app's own window: connections and options.
 pub fn home(app: &AppHandle) -> Result<()> {
@@ -169,7 +214,7 @@ pub async fn open(app: &AppHandle, id: &str, path: Option<&str>) -> Result<()> {
         }
         return show(&window);
     }
-    let window = build(app, id, &base)?;
+    let window = build(app, id, &base, true)?;
     if let Err(e) = enter(app, id, &window, &base, path).await {
         window.destroy().ok();
         return Err(e);
@@ -180,12 +225,36 @@ pub async fn open(app: &AppHandle, id: &str, path: Option<&str>) -> Result<()> {
     Ok(())
 }
 
-fn build(app: &AppHandle, id: &str, base: &Url) -> Result<WebviewWindow> {
+/// Opens it without showing it: its page listens for the person's phrase.
+pub async fn hidden(app: &AppHandle, id: &str) -> Result<()> {
+    let base = Url::parse(&app.state::<Desk>().store(id)?.load()?.url).context("not an address")?;
+    let window = build(app, id, &base, false)?;
+    if let Err(e) = enter(app, id, &window, &base, None).await {
+        // The person may have asked for it meanwhile: then they see what is wrong.
+        if !window.is_visible().unwrap_or(false) {
+            window.destroy().ok();
+        }
+        return Err(e);
+    }
+    Ok(())
+}
+
+pub fn front(app: &AppHandle, id: &str) {
+    if let Some(window) = of_instance(app, id) {
+        show(&window).ok();
+    }
+}
+
+fn build(app: &AppHandle, id: &str, base: &Url, shown: bool) -> Result<WebviewWindow> {
+    let (secret, _) = bragnan_paired::pair::secret()?;
+    let (word, whose) = (secret.clone(), id.to_owned());
     let (here, links, windows) = (base.clone(), app.clone(), app.clone());
     let builder = WebviewWindowBuilder::new(app, label(id), WebviewUrl::App(WAITING.into()))
         .title(format!("Bragnan, {}", host(base.as_str())))
         .inner_size(1200.0, 820.0)
         .min_inner_size(360.0, 480.0)
+        .visible(shown)
+        .initialization_script(phrase::script(&secret))
         .data_directory(app.state::<Desk>().window_data(id)?)
         .on_navigation(move |to| {
             // The app's own page comes first, before the window has a session.
@@ -193,6 +262,10 @@ fn build(app: &AppHandle, id: &str, base: &Url) -> Result<WebviewWindow> {
                 && to.path().trim_start_matches('/') == WAITING;
             if first || stays(&here, to) {
                 return true;
+            }
+            if let Some(said) = phrase::read(to, &word) {
+                phrase::said(&links, &whose, said);
+                return false;
             }
             elsewhere(&links, to);
             false
@@ -243,7 +316,10 @@ fn build(app: &AppHandle, id: &str, base: &Url) -> Result<WebviewWindow> {
         });
     // macOS keeps what a window stores under a name, not in a folder.
     #[cfg(target_os = "macos")]
-    let builder = builder.profile_identifier(name_of_store(id));
+    let builder = builder
+        .profile_identifier(name_of_store(id))
+        // Hidden, it may be listening.
+        .background_throttling(tauri::utils::config::BackgroundThrottlingPolicy::Disabled);
     let window = builder.build()?;
     let (app, seen) = (app.clone(), window.clone());
     window.on_window_event(move |event| {

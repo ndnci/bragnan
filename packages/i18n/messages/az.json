@@ -57,6 +57,7 @@
     "fromAnother": "Başqa köməkçidən keçirəm",
     "state": {
       "idle": "Hazır",
+      "watching": "Sözünü dinləyir",
       "listening": "Dinləyir",
       "transcribing": "Transkripsiya edir",
       "thinking": "Düşünür",
@@ -7603,6 +7604,78 @@
     "manageModels": "Bu serverin səs modelləri",
     "voicesNone": "Bu provayder səslərinin siyahısını vermir: istədiyinizin adını yazın."
   },
+  "wake": {
+    "title": "Bragnan-ı səslə oyat",
+    "intro": "Bu cihazda Bragnan açıq ikən “{phrase}” deyin: o dinləyir, istədiyinizi edir və cavabını sizə oxuyur, heç bir şeyə toxunmadan.",
+    "quoted": "“{phrase}”",
+    "choose": "Sözümü seç",
+    "another": "Başqa söz seç",
+    "forget": "Sözümü unut",
+    "forgetConfirm": "Sözünüzü unudum? Artıq heç bir cihazınız onu dinləmir.",
+    "here": "Bu cihazda dinlə",
+    "hereHint": "Bragnan burada açıq olduğu müddətcə mikrofon açıq qalır. Hər cihazın öz açarı var.",
+    "hereHintApp": "Mikrofon açıq qalır, həmçinin bu pəncərə bağlandıqda da, Bragnan saatın yanında qaldığı müddətcə. Oradakı işarə onu dayandırır. Hər cihazın öz açarı var.",
+    "onDevice": "Mikrofon yalnız bu cihazda dinlənilir: söz eşidilənə qədər dediklərinizin heç biri göndərilmir və saxlanılmır.",
+    "privacy": "Bragnan sözünüzü və onun səslərini digər cihazlarınız üçün saxlayır; heç vaxt səs yazısı deyil. O, ingilis dilinin səslərini ən yaxşı bilir: başqa dildə bir neçə aydın hecadan ibarət söz daha yaxşı işləyir.",
+    "notAllowed": "Mövcud deyil: administrator bu nümunədə söz dinləməyi söndürüb.",
+    "settings": "Parametrlər",
+    "pause": "Hələlik dinləməyi dayandır",
+    "resume": "Yenidən dinlə",
+    "tryAgain": "Yenidən cəhd edin",
+    "sensitivity": {
+      "label": "Nə qədər asan oyanır",
+      "low": "Nadir hallarda səhvən",
+      "normal": "Balanslı",
+      "high": "Ən kiçik çağırışda",
+      "lowHint": "Demək olar ki, başqa heç nə onu oyatmır. Sözü iki dəfə deməli və ya yaxından danışmalı ola bilərsiniz.",
+      "normalHint": "Əksər otaqlar üçün uyğundur.",
+      "highHint": "Uzaqdan və səs-küydə eşidilir. Zaman-zaman başqa bir şey onu oyada bilər."
+    },
+    "state": {
+      "starting": "Dinləməyə hazırlaşır",
+      "watching": "“{phrase}” üçün dinləyir",
+      "resting": "Bir an sonra “{phrase}” üçün yenidən dinləyir",
+      "paused": "“{phrase}” üçün dinləmir",
+      "elsewhere": "Bu brauzerin başqa bir nişanı “{phrase}” üçün dinləyir",
+      "trouble": "“{phrase}” üçün dinləyə bilmir"
+    },
+    "trouble": {
+      "denied": "Bu sayt üçün mikrofon bloklanıb. Brauzerinizin sayt parametrlərində icazə verin, sonra yenidən cəhd edin.",
+      "unavailable": "Heç bir mikrofon cavab vermir. Birini qoşun və ya ondan istifadə edən proqramı bağlayın, sonra yenidən cəhd edin.",
+      "unsupported": "Bu brauzer söz dinləyə bilmir. Chrome, Edge, Firefox və ya Safari-nin son versiyasından istifadə edin.",
+      "failed": "Sözü dinləyən şey başlamadı. Səhifəni yenidən yükləyin, sonra yenidən cəhd edin."
+    },
+    "setup": {
+      "title": "Sözünüz",
+      "phrase": "Bragnan-ı oyadan söz",
+      "phraseHint": "Başqa vaxt demədiyiniz, aydın hecaları olan iki və ya üç söz.",
+      "problem": {
+        "short": "Çox qısa: gündəlik sözlər onu oyadar. Bir söz əlavə edin.",
+        "long": "Bir dəfəyə demək üçün çox uzun.",
+        "characters": "Yalnız hərflər, rəqəmlər və sadə durğu işarələrindən istifadə edin."
+      },
+      "plan": "Bragnan sözü necə dediyinizi öyrənsin deyə bir neçə dəfə deyirsiniz, sonra o, sözü eşitdiyini və başqa heç nəyi eşitmədiyini sübut edir.",
+      "start": "Başla",
+      "steps": {
+        "learn": "Sözünüzü adi səsinizlə deyin, sonra növbəti işarəni gözləyin.",
+        "try": "Yenidən deyin. Hər dəfə qaçırmadan tanınmalıdır.",
+        "other": "İndi başqa bir şey deyin və ya bunu ucadan oxuyun. Heç biri Bragnan-ı oyatmasın."
+      },
+      "other": "Bu səhər qəhvə hazırladım, sonra havaya baxdım. Mağaza doqquzda açılır, ona görə də bağçadan keçməyə, bir dostu zəng etməyə və çayın kənarı ilə uzun yolu getməyə hələ vaxt var.",
+      "count": "{count} / {times}",
+      "waiting": "Səsinizi gözləyir",
+      "hearing": "Kimsə danışır",
+      "change": "Sözü dəyiş",
+      "note": {
+        "unclear": "Bu çox qısa və ya çox zəif idi. Bir az daha yüksək səslə, mikrofona yaxın danışın.",
+        "missed": "Tanınmadı. Bu söyləmə tərzi də öyrənilir: yenidən deyin.",
+        "hard": "Bu ifadəni tanımaq çətindir. Daha uzun və ya daha aydın hecalı başqa bir ifadə daha yaxşı işləyəcək.",
+        "confused": "Sizin ifadəniz üçün başqa bir şey götürüldü, buna görə də ona bənzəyən kənara qoyuldu. İfadənizi yenidən deyin. Bu təkrarlanarsa, daha uzun birini seçin.",
+        "silent": "Heç nə eşidilmədi. Mətni ucadan oxuyun və ya hər hansı bir şey haqqında danışın."
+      },
+      "done": "Hazırdır: bu cihaz indi “{phrase}” üçün dinləyir. Bunu deyin, iki notu gözləyin, sonra danışın."
+    }
+  },
   "drafts": {
     "untitled": "Adsız tətbiq",
     "detailLine": "{id} {version} · reviziya {revision}",
@@ -10702,6 +10775,12 @@
         "about": "Şəxsi söhbətin silinənə qədər sferanın yanındakı sorğu siyahısında olub-olmaması, qalan vaxtı ilə birlikdə. Hər kəs özününkünü gizlədə bilər.",
         "value_on": "Göstərilir, şəxs onları gizlətməyibsə",
         "value_off": "Hər kəs üçün gizlidir; silinənə qədər Yaddaşda qalırlar"
+      },
+      "wake_phrase": {
+        "name": "Bragnan'ı səslə oyatma",
+        "about": "İnsanların proqram açıq olduqda cihazlarının “Ok Bragnan” kimi bir ifadəni dinləməsinə icazə verib-verməməsi. Hər bir şəxs bunu hər bir cihaz üçün seçir. İfadədən əvvəl eşidilən heç vaxt cihazı tərk etmir.",
+        "value_on": "İcazə verilir, onu yandıranlar üçün",
+        "value_off": "Söndürülüb: heç bir cihaz dinləmir"
       },
       "learning": {
         "name": "Sorğulardan öyrənmə",

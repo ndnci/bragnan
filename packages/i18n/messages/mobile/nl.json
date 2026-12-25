@@ -496,5 +496,13 @@
   "imports": {
     "server": "Van een server (SSH), in de webapp",
     "notRead": "Dit bestand kon niet worden gelezen als een archief van een assistent."
+  },
+  "wake": {
+    "here": "Luister op deze telefoon",
+    "hereHint": "De microfoon blijft open terwijl Bragnan op het scherm staat. Hij sluit wanneer je de app verlaat of de telefoon wordt vergrendeld. Elk apparaat heeft zijn eigen schakelaar.",
+    "denied": "De microfoon is geblokkeerd voor Bragnan in de instellingen van deze telefoon.",
+    "openSettings": "Open de instellingen van deze telefoon",
+    "old": "Wat webpagina's op deze telefoon weergeeft, is te oud om naar een zin te luisteren. Werk op Android 'Android System WebView' bij in de Play Store; werk op een iPhone iOS bij. Probeer het daarna opnieuw.",
+    "failed": "Wat naar de zin luistert is niet gestart. Controleer of deze telefoon je instantie bereikt en probeer het opnieuw."
   }
 }

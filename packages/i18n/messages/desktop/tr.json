@@ -51,7 +51,9 @@
     "now": "Bu bilgisayarda şimdi: {what}",
     "paused": "Bragnan bu bilgisayarda durduruldu",
     "stop": "Her şeyi durdur",
-    "start": "Bragnan'ın tekrar çalışmasına izin verin"
+    "start": "Bragnan'ın tekrar çalışmasına izin verin",
+    "pauseListening": "Sözümü dinlemeyi durdur",
+    "listenAgain": "Sözümü yeniden dinle"
   },
   "notes": {
     "stays": "Bragnan hâlâ burada",

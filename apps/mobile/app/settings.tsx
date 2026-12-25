@@ -16,6 +16,7 @@ import { useLeaveDemo } from "@/ui/Demo";
 import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
+import { WakeSettings } from "@/ui/wake/WakeSettings";
 import { Text } from "@/ui/Text";
 
 export default function Settings() {
@@ -131,6 +132,7 @@ export default function Settings() {
       )}
 
       <VoiceSettings />
+      <WakeSettings />
 
       {!demo && <Computers />}
 
