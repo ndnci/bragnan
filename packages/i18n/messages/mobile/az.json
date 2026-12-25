@@ -429,6 +429,11 @@
       "about": "Discord-da sual verin və ya GitHub-da bir səhv və ya ideya bildirin. Hər ikisi ictimai yerdir: orada heç vaxt şifrə və ya şəxsi söhbət yerləşdirməyin.",
       "discord": "Discord-a qoşul",
       "issues": "GitHub-ı aç"
+    },
+    "layout": {
+      "about": "Yalnız ana ekran dəyişir. Telefonun brauzeri eyni şəkildə düzülür.",
+      "sphereHelp": "O, ya var, ya da yoxdur, düzülüşə görə. Siz onu götürə bilərsiniz və ya olmayan yerdə kiçik birinə sahib ola bilərsiniz.",
+      "previewHelp": "Bragnan işləyərkən, onun nə etdiyini görürsünüz: axtarır, yazır, göndərir… Telefonunuz bunu çəkir, server yox."
     }
   },
   "filed": {

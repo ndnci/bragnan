@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Ana ekranın düzeni",
-      "about": "Yalnızca ana ekran değişir, oturum açtığınız her tarayıcıda. Telefon uygulaması kendi düzenini korur.",
+      "about": "Yalnızca ana ekran değişir, oturum açtığınız her yerde: tarayıcılarda ve telefon uygulamasında.",
       "phoneLabel": "Telefonda ana ekran düzeni",
       "screens": {
         "label": "Ekran",
@@ -1111,7 +1111,7 @@
         "phone": "Telefon"
       },
       "phone": {
-        "about": "Bir telefon tarayıcısında ve bir telefon kadar dar bir pencerede.",
+        "about": "Telefon uygulamasında, bir telefonun tarayıcısında ve bir pencere kadar dar bir alanda.",
         "names": {
           "presence": "Varlık",
           "presence-thread": "Küre ile mesajlar",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Ana ekran düzeni",
-        "about": "Hiçbir şey seçmeyenler için ana ekranın tarayıcıda nasıl düzenlendiği. Telefon uygulaması kendi düzenini korur.",
+        "about": "Hiçbir şey seçmeyenler için ana ekranın nasıl düzenlendiği.",
         "value_presence": "Varlık: küre ortada ve her seferinde bir cevap",
         "value_presence-thread": "Varlık, bir konu başlığı olarak: küre üstte ve konunun her sorusu cevabıyla birlikte",
         "value_presence-wide": "Varlık, geniş: geniş ekranda küre, adımları ve yaptıkları solda kalır. Yanıt sağda tüm alanı kaplar.",

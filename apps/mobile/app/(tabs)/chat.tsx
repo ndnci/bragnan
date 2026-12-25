@@ -3,7 +3,8 @@
  * Type or talk, with files and what the request is given, follow the answer as it streams, see the
  * actions it takes and answer its approvals; answers are read aloud when the person chose so, and
  * always in a conversation by voice. Several requests go on at once: their cards (ADR-0094) bring each
- * one back here.
+ * one back here. The person chooses how it is arranged (ADR-0156): with the sphere, as in a messaging app, or one
+ * answer per screen.
  */
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import {
@@ -13,6 +14,7 @@ import {
   Keyboard,
   ScrollView,
   StyleSheet,
+  useColorScheme,
   useWindowDimensions,
   View,
 } from "react-native";
@@ -20,7 +22,7 @@ import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
-import { ApiError, unwrap } from "@bragnan/sdk";
+import { ApiError, unwrap, type Schemas } from "@bragnan/sdk";
 import {
   applyEvent,
   approvalBatches,
@@ -43,7 +45,10 @@ import type { PresenceState } from "@bragnan/presence/states";
 import { signalUniverse } from "@bragnan/presence/universe";
 import { forget } from "@/attach";
 import { useCards, useInboxCount, useInFront, type Opened, useSeen } from "@/board";
+import { useLayout } from "@/layout";
 import { useChoices } from "@/phone";
+import { LivePreview } from "@/presence/LivePreview";
+import { Morning } from "@/presence/Morning";
 import { Orb } from "@/presence/Orb";
 import { ASIDE, isTight, placesOf } from "@/presence/place";
 import { Sky } from "@/presence/Sky";
@@ -68,7 +73,9 @@ import { goGuide, places as guided } from "@/ui/guideSteps";
 import { Helpers } from "@/ui/Helpers";
 import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
-import { AboveKeyboard, Button, Note } from "@/ui/kit";
+import { AboveKeyboard, Button, Note, Notice } from "@/ui/kit";
+import { PageArrows } from "@/ui/PageArrows";
+import { usePages } from "@/ui/usePages";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
 import { RunDone, RunHeld, RunNow } from "@/ui/run/RunNow";
 import { Sent } from "@/ui/pictures";
@@ -119,8 +126,11 @@ interface Kept {
 }
 const NOTHING_KEPT: Kept = { ids: [], names: [] };
 
-/** Requests of a topic shown when its card is opened; the others are in the web app. */
+/** Requests of a topic shown when its card is opened. Where they are read one after the other, going up reads as many
+ *  more; the others are in the web app. */
 const SHOWN = 10;
+/** Closer than this to the first one, the earlier ones are read (points). */
+const SOON = 240;
 /** A request in the conversation: what was asked, the head of its answer, the answer, and its end. */
 const PARTS = 4;
 /** What stays free under the last answer. */
@@ -134,10 +144,19 @@ export default function Chat() {
   const toolName = useToolName();
   const router = useRouter();
   const theme = useTheme();
+  const light = useColorScheme() !== "dark";
   const locale = useLocale();
   const api = useApi();
   const { session, instance, streaming, demo } = useApp();
+  const { layout, sphere, preview } = useLayout();
+  const threaded = layout.flow === "thread";
+  /** One answer per screen: the others are a swipe away. */
+  const paged = layout.id === "focus";
   const [turns, setTurns] = useState<Turn[]>([]);
+  /** The one on screen where there is one per screen; null: the last. */
+  const [page, setPage] = useState<string | null>(null);
+  /** There are requests before the first of these. */
+  const [earlier, setEarlier] = useState<"none" | "more" | "reading" | "failed">("none");
   const [message, setMessage] = useState<Message>(emptyMessage);
   const [pane, setPane] = useState<Pane | null>(null);
   const [uploading, setUploading] = useState<number | null>(null);
@@ -299,7 +318,21 @@ export default function Chat() {
     setHeld(null);
     setSecret(null);
     setTurns([]);
+    setPage(null);
+    setEarlier("none");
     setError(null);
+  };
+
+  /** A request of a topic, to be read as it ended or followed as it goes on. */
+  const turnOf = (r: Schemas["TopicRequest"]): Turn => {
+    const phase = r.status as RunView["phase"];
+    const loading = isTerminal(phase);
+    return {
+      runId: r.run_id,
+      text: r.question,
+      view: loading ? { ...emptyRun, phase } : emptyRun,
+      loading,
+    };
   };
 
   const openCard = async (card: Opened) => {
@@ -316,16 +349,8 @@ export default function Chat() {
       if (opened.current !== mine) return;
       const shown = topic.requests.slice(-SHOWN);
       question.current = { y: 0, held: true };
-      const past = shown.map((r) => {
-        const phase = r.status as RunView["phase"];
-        const loading = isTerminal(phase);
-        return {
-          runId: r.run_id,
-          text: r.question,
-          view: loading ? { ...emptyRun, phase } : emptyRun,
-          loading,
-        };
-      });
+      const past = shown.map(turnOf);
+      setEarlier(topic.more || shown.length < topic.requests.length ? "more" : "none");
       setTurns(past);
       for (const turn of past) followRun(turn.runId, turn.loading);
     } catch (e) {
@@ -333,7 +358,42 @@ export default function Chat() {
     }
   };
 
+  /** Reads the requests before the first one here; one page further back, that is the one shown. */
+  const readEarlier = async (show = false) => {
+    const first = turns[0];
+    if (!first || earlier === "none" || earlier === "reading") return;
+    const mine = opened.current;
+    setEarlier("reading");
+    try {
+      const before = await unwrap(
+        api.GET("/api/v1/runs/{id}/topic", {
+          params: { path: { id: first.runId }, query: { before: first.runId } },
+        }),
+      );
+      if (opened.current !== mine) return;
+      const past = before.requests.slice(-SHOWN).map(turnOf);
+      setTurns((ts) => [...past, ...ts]);
+      setEarlier(before.more || past.length < before.requests.length ? "more" : "none");
+      if (show) setPage(past.at(-1)?.runId ?? null);
+      for (const turn of past) followRun(turn.runId, turn.loading);
+    } catch {
+      // Said where they would be, with a button: it does not ask again by itself.
+      if (opened.current === mine) setEarlier("failed");
+    }
+  };
+
   const last = turns[turns.length - 1];
+  /** What is read: the last one, unless they went back to another. */
+  const front = (paged && turns.find((x) => x.runId === page)) || last;
+  const at = front ? turns.indexOf(front) : 0;
+  const goTo = (way: "previous" | "next") => {
+    const to = turns[at + (way === "next" ? 1 : -1)];
+    if (to) {
+      question.current = { y: 0, held: true };
+      setPage(to.runId);
+    } else if (way === "previous") void readEarlier(true);
+  };
+  const pages = usePages(paged && turns.length > 0, goTo);
   const busy = !!last && !isTerminal(last.view.phase);
 
   /** Adds an instruction to the request on screen, which goes on. */
@@ -388,7 +448,8 @@ export default function Chat() {
       forget(items.map((i) => i.file));
       const files = [...kept.names, ...items.map((i) => i.label)];
       const turn = { runId: created.run.id, text, files, view: emptyRun };
-      setTurns((ts) => [...ts, turn].slice(-30));
+      setPage(null);
+      setTurns((ts) => (threaded || paged ? [...ts, turn] : [...ts, turn].slice(-30)));
       followRun(created.run.id);
       question.current.held = true;
     } catch (e) {
@@ -472,7 +533,7 @@ export default function Chat() {
 
   const current = cards.find((c) => turns.some((x) => x.runId === c.run_id))?.id ?? null;
 
-  useSeen("run", last?.runId);
+  useSeen("run", front?.runId);
 
   // What the sphere says: the voice first, then the request, then whether the instance answers.
   const doing = last ? presenceOf(last.view) : "idle";
@@ -491,7 +552,6 @@ export default function Chat() {
             : wake.state === "watching"
               ? "watching"
               : "idle";
-  const wished = me.data?.user.preferences?.hologram ?? true;
   /** The room over the composer: what the sphere and the words share. */
   const [room, setRoom] = useState(0);
   const window = useWindowDimensions();
@@ -499,17 +559,24 @@ export default function Chat() {
   const under = insets.top + (demo ? LEAVE_HEIGHT : 0);
   const screen = { width: window.width, height: room || window.height * 0.8, top: under, composer: 0 };
   // From its first words the answer needs the screen: the sphere is a small one, on the line of what it says.
-  const reading = !!last?.view.text;
-  const action = useProjected(last?.view, wished && !reading && !isTight(screen), projection);
+  // Where the conversation is read as such, it is so from the first question.
+  const small = threaded || paged || !sphere;
+  const reading = !!last?.view.text || (small && turns.length > 0);
+  const action = useProjected(last?.view, preview && sphere && !reading && !isTight(screen), projection);
   /** The way out of the demo: the sphere is beside it once they talk, under it at rest and with a hologram. */
   const [leaveWidth, setLeaveWidth] = useState(0);
   const beside =
     reading || (turns.length > 0 && !action && window.width / 2 + 60 < window.width - 12 - leaveWidth);
   const top = beside ? insets.top : under;
-  const aside = { top: top + (ASIDE.line - 40) / 2, end: demo ? leaveWidth + 24 : ASIDE.edge };
+  const aside = {
+    top: top + (ASIDE.line - 40) / 2,
+    start: sphere ? ASIDE.edge + ASIDE.size + 14 : ASIDE.edge,
+    end: demo ? leaveWidth + 24 : ASIDE.edge,
+  };
   const places = placesOf({ ...screen, top }, turns.length > 0, action !== undefined, {
     offering: !!demo,
     reading,
+    bare: !sphere,
     rtl: I18nManager.isRTL,
   });
   const words = useGlide(places.words);
@@ -547,19 +614,24 @@ export default function Chat() {
       />
     );
 
+  const shown = paged ? (front ? [front] : []) : turns;
   const name = me.data?.user.first_name || me.data?.user.display_name;
   return (
     <View style={[styles.fill, { backgroundColor: theme.bg }]}>
-      <Sky
-        spin={spin}
-        projection={projection}
-        ink={ink}
-        state={state}
-        mark={secret}
-        places={places}
-        composer={window.height - room}
-        paused={!inFront}
-      />
+      {sphere ? (
+        <Sky
+          spin={spin}
+          projection={projection}
+          ink={ink}
+          state={state}
+          mark={secret}
+          places={places}
+          composer={window.height - room}
+          paused={!inFront}
+        />
+      ) : (
+        light && <Morning />
+      )}
       <AboveKeyboard>
         <View style={styles.fill} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
           <Animated.View style={{ height: words }} />
@@ -567,12 +639,21 @@ export default function Chat() {
           {last && busy && (
             <View style={reading ? [styles.line, aside] : styles.now}>{now(last, reading)}</View>
           )}
-          {reading && last?.view.phase === "succeeded" && (
+          {reading && !busy && front?.view.phase === "succeeded" && !front.loading && (
             <View style={[styles.line, aside]}>
-              <RunDone view={last.view} />
+              <RunDone view={front.view} />
             </View>
           )}
-          <View style={[styles.page, reading && styles.read]}>
+          {paged && (turns.length > 1 || earlier !== "none") && (
+            <PageArrows
+              at={at}
+              count={turns.length}
+              earlier={earlier !== "none"}
+              reading={earlier === "reading"}
+              onGo={goTo}
+            />
+          )}
+          <View style={[styles.page, reading && styles.read]} {...pages}>
             <ScrollView
               ref={scroll}
               contentContainerStyle={styles.list}
@@ -583,9 +664,22 @@ export default function Chat() {
               }}
               onContentSizeChange={land}
               onScrollBeginDrag={() => (question.current.held = false)}
+              // What is read stays where it is while the earlier ones come above it.
+              maintainVisibleContentPosition={threaded ? { minIndexForVisible: 1 } : undefined}
+              scrollEventThrottle={100}
+              onScroll={(e) => {
+                const above = e.nativeEvent.contentOffset.y;
+                if (threaded && earlier === "more" && !question.current.held && above < SOON) void readEarlier();
+              }}
               // The head of each answer, and its end, which takes the head away with it.
-              stickyHeaderIndices={turns.flatMap((_, i) => [i * PARTS + 1, i * PARTS + 3])}
+              stickyHeaderIndices={shown.flatMap((_, i) => [i * PARTS + 2, i * PARTS + 4])}
             >
+              {/* Always there, whatever is in it: the scroll view counts what it holds. */}
+              <View>
+                {threaded && earlier !== "none" && earlier !== "more" && (
+                  <Earlier failed={earlier === "failed"} onAgain={() => void readEarlier()} />
+                )}
+              </View>
               {turns.length === 0 && (
                 <View style={styles.rest}>
                   {me.data ? (
@@ -649,12 +743,12 @@ export default function Chat() {
                   )}
                 </View>
               )}
-              {turns.flatMap((turn) => [
+              {shown.flatMap((turn) => [
                 <View
                   key={`${turn.runId}-asked`}
                   style={styles.asked}
                   onLayout={(e) => {
-                    if (turn !== last) return;
+                    if (turn !== front) return;
                     question.current.y = e.nativeEvent.layout.y;
                     setAskedIn(e.nativeEvent.layout.height);
                     land();
@@ -665,6 +759,9 @@ export default function Chat() {
                   {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
                     <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />
                   )}
+                  {small && turn === last && busy && !turn.view.text && (
+                    <LivePreview view={turn.view} wished={preview} />
+                  )}
                 </View>,
                 // One view, whatever is in it: the scroll view counts them.
                 <View key={`${turn.runId}-head`}>
@@ -672,7 +769,7 @@ export default function Chat() {
                 </View>,
                 <View
                   key={`${turn.runId}-answer`}
-                  style={[styles.turn, turn === last && { minHeight: seenIn - BELOW - askedIn }]}
+                  style={[styles.turn, turn === front && { minHeight: seenIn - BELOW - askedIn }]}
                 >
                   {turn.loading ? (
                     <Waiting>
@@ -792,19 +889,21 @@ export default function Chat() {
           />
         </View>
       </AboveKeyboard>
-      <Orb
-        ref={guided.sphere}
-        box={places.orb}
-        spin={spin}
-        label={
-          state === "working" && action
-            ? ts("hologram", { action: toolName(action.tool, action.title) })
-            : `Bragnan. ${tp(`state.${state}`)}`
-        }
-        hint={t("touch")}
-        busy={busy}
-        onTouch={touched}
-      />
+      {sphere && (
+        <Orb
+          ref={guided.sphere}
+          box={places.orb}
+          spin={spin}
+          label={
+            state === "working" && action
+              ? ts("hologram", { action: toolName(action.tool, action.title) })
+              : `Bragnan. ${tp(`state.${state}`)}`
+          }
+          hint={t("touch")}
+          busy={busy}
+          onTouch={touched}
+        />
+      )}
       <Sheet
         open={voice.toRead !== null}
         title={t("voiceFirst.title")}
@@ -826,6 +925,23 @@ export default function Chat() {
         >
           <LeaveDemo />
         </View>
+      )}
+    </View>
+  );
+}
+
+/** Above the first request of a conversation: the earlier ones are on their way, or could not be read. */
+function Earlier({ failed, onAgain }: { failed: boolean; onAgain: () => void }) {
+  const t = useTranslations("shared.thread");
+  return (
+    <View style={styles.earlier}>
+      {failed ? (
+        <>
+          <Notice>{t("notRead")}</Notice>
+          <Button small kind="plain" label={t("again")} onPress={onAgain} />
+        </>
+      ) : (
+        <Note>{t("reading")}</Note>
       )}
     </View>
   );
@@ -873,6 +989,7 @@ const styles = StyleSheet.create({
   told: { fontSize: 15.5, lineHeight: 22 },
   away: { fontSize: 17, lineHeight: 25, textAlign: "center" },
   hello: { fontSize: 27, lineHeight: 34, fontWeight: "600", letterSpacing: -0.6, textAlign: "center" },
+  earlier: { alignItems: "center", gap: 8, paddingBottom: 14 },
   asked: { gap: 8, paddingBottom: 8 },
   turn: { gap: 8, paddingBottom: 16 },
   coming: { gap: 9, paddingVertical: 8 },
@@ -883,7 +1000,6 @@ const styles = StyleSheet.create({
     position: "absolute",
     // Over the answer once all of a long sentence is shown.
     zIndex: 1,
-    start: ASIDE.edge + ASIDE.size + 14,
   },
   status: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   foot: { paddingHorizontal: 12, paddingBottom: 10, paddingTop: 4, gap: 8 },

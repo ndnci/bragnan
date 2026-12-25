@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Anordnung des Startbildschirms",
-      "about": "Nur der Startbildschirm ändert sich, in jedem Browser, in dem du angemeldet bist. Die Telefon-App behält ihre eigene.",
+      "about": "Nur der Startbildschirm ändert sich, überall wo du angemeldet bist: in Browsern und in der Telefon-App.",
       "phoneLabel": "Anordnung des Startbildschirms auf einem Telefon",
       "screens": {
         "label": "Bildschirm",
@@ -1111,7 +1111,7 @@
         "phone": "Telefon"
       },
       "phone": {
-        "about": "Im Browser eines Telefons und in einem ebenso schmalen Fenster.",
+        "about": "In der Telefon-App, im Browser eines Telefons und in einem Fenster, das so schmal wie ein Telefon ist.",
         "names": {
           "presence": "Präsenz",
           "presence-thread": "Nachrichten mit der Kugel",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Anordnung des Startbildschirms",
-        "about": "Wie der Startbildschirm in einem Browser angeordnet ist, für diejenigen, die nichts ausgewählt haben. Die Telefon-App behält ihre eigene.",
+        "about": "Wie der Startbildschirm für diejenigen angeordnet ist, die nichts ausgewählt haben.",
         "value_presence": "Präsenz: die Sphäre in der Mitte und eine Antwort nach der anderen",
         "value_presence-thread": "Präsenz, als Thread: die Sphäre oben und jede Frage des Themas mit ihrer Antwort",
         "value_presence-wide": "Präsenz, breit: Auf einem breiten Bildschirm bleiben die Sphäre, ihre Schritte und was sie tut auf der linken Seite. Die Antwort hat den gesamten Platz auf der rechten Seite.",

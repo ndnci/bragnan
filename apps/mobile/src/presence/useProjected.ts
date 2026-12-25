@@ -7,8 +7,8 @@ import type { Scene } from "@bragnan/presence/scenes";
 
 const NOTHING = { picture: null, ratio: 1.6 };
 
-/** Shows it, and gives the action in front: the one to name. */
-export function useProjected(view: RunView | undefined, wished: boolean, projection: Projection) {
+/** The actions to show now, the one in front first. */
+export function useActs(view: RunView | undefined, wished: boolean): readonly Act<RunStep>[] {
   const [director] = useState(() => new Director<RunStep>());
   const [on, setOn] = useState<readonly Act<RunStep>[]>([]);
   const steps = view?.steps;
@@ -24,6 +24,12 @@ export function useProjected(view: RunView | undefined, wished: boolean, project
     ask();
     return () => clearTimeout(timer);
   }, [director, steps, over, wished]);
+  return on;
+}
+
+/** Shows it, and gives the action in front: the one to name. */
+export function useProjected(view: RunView | undefined, wished: boolean, projection: Projection) {
+  const on = useActs(view, wished);
   const waits = view?.approvals.some((a) => a.status === "pending") ?? false;
   // The same scenes in the same order are the same picture, whatever the actions.
   const scenes = on.map((a) => a.scene).join(" ");

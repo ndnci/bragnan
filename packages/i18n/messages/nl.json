@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Indeling van het startscherm",
-      "about": "Alleen het startscherm verandert, in elke browser waar je bent ingelogd. De telefoon-app behoudt zijn eigen indeling.",
+      "about": "Alleen het startscherm verandert, overal waar je bent ingelogd: in browsers en in de telefoon-app.",
       "phoneLabel": "Indeling van het startscherm op een telefoon",
       "screens": {
         "label": "Scherm",
@@ -1111,7 +1111,7 @@
         "phone": "Telefoon"
       },
       "phone": {
-        "about": "In de browser van een telefoon, en in een venster dat zo smal is als een telefoon.",
+        "about": "In de telefoon-app, in de browser van een telefoon en in een venster dat zo smal is als een telefoon.",
         "names": {
           "presence": "Aanwezigheid",
           "presence-thread": "Berichten, met de bol",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Indeling van het startscherm",
-        "about": "Hoe het startscherm is ingedeeld in een browser, voor wie niets heeft gekozen. De telefoon-app behoudt zijn eigen indeling.",
+        "about": "Hoe het startscherm is ingedeeld, voor wie niets heeft gekozen.",
         "value_presence": "Aanwezigheid: de bol in het midden, en één antwoord tegelijk",
         "value_presence-thread": "Aanwezigheid, als een draad: de bol bovenaan, en elke vraag van het onderwerp met het antwoord",
         "value_presence-wide": "Presence, breed: op een breed scherm blijven de bol, de stappen en wat hij doet aan de linkerkant. Het antwoord heeft alle ruimte aan de rechterkant.",

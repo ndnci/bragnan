@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Arrangement af startskærmen",
-      "about": "Kun startskærmen ændres, i alle browsere hvor du er logget ind. Telefonappen beholder sin egen.",
+      "about": "Kun startskærmen ændrer sig, overalt hvor du er logget ind: i browsere og i telefonappen.",
       "phoneLabel": "Arrangement af startskærmen på en telefon",
       "screens": {
         "label": "Skærm",
@@ -1111,7 +1111,7 @@
         "phone": "Telefon"
       },
       "phone": {
-        "about": "I browseren på en telefon, og i et vindue så smalt som en telefon.",
+        "about": "I telefonappen, i browseren på en telefon og i et vindue så smalt som et.",
         "names": {
           "presence": "Tilstedeværelse",
           "presence-thread": "Beskeder, med kuglen",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Arrangement af startskærmen",
-        "about": "Hvordan startskærmen er arrangeret i en browser, for dem der ikke har valgt noget. Telefonappen beholder sin egen.",
+        "about": "Hvordan startskærmen er arrangeret, for dem der ikke har valgt noget.",
         "value_presence": "Tilstedeværelse: sfæren i midten, og et svar ad gangen",
         "value_presence-thread": "Tilstedeværelse, som en tråd: sfæren øverst, og hvert spørgsmål i emnet med dets svar",
         "value_presence-wide": "Tilstedeværelse, bred: på en bred skærm forbliver sfæren, dens trin og hvad den laver til venstre. Svaret har al pladsen til højre.",

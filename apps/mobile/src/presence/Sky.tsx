@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { PixelRatio, StyleSheet, useColorScheme, useWindowDimensions, View } from "react-native";
 import { GLView, type ExpoWebGLRenderingContext } from "expo-gl";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { PerspectiveCamera, Scene, WebGLRenderer } from "three";
+import { PerspectiveCamera, Scene } from "three";
 import { GlInk } from "@bragnan/presence/glInk";
 import type { OrbSpin } from "@bragnan/presence/orbSpin";
 import { Projection, type Box } from "@bragnan/presence/projection";
@@ -19,6 +19,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Morning } from "./Morning";
 import type { Places } from "./place";
+import { rendererOn } from "./renderer";
 import { StillOrb } from "./StillOrb";
 import { useStill } from "./still";
 
@@ -163,29 +164,7 @@ interface Run {
 function run(gl: ExpoWebGLRenderingContext, r: Run): () => void {
   const { stage, latest, left, spin, size, projection } = r;
   const { drawingBufferWidth: w, drawingBufferHeight: h } = gl;
-  // three.js sets options of the page's images that this context does not have, and says nothing of ours.
-  const store = gl.pixelStorei.bind(gl);
-  gl.pixelStorei = (name, value) => {
-    if (name === gl.UNPACK_FLIP_Y_WEBGL) store(name, value);
-  };
-  const canvas = {
-    width: w,
-    height: h,
-    clientWidth: w,
-    clientHeight: h,
-    style: {},
-    addEventListener() {},
-    removeEventListener() {},
-    getContext: () => gl,
-  };
-  const renderer = new WebGLRenderer({
-    canvas: canvas as unknown as HTMLCanvasElement,
-    context: gl,
-    alpha: true,
-    antialias: true,
-  });
-  renderer.setSize(w, h, false);
-  renderer.setClearColor(0, 0);
+  const renderer = rendererOn(gl);
   r.paintInk.current = () => r.ink.render(renderer);
   const scene = new Scene();
   scene.add(stage.root);

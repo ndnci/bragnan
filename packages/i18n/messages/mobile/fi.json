@@ -429,6 +429,11 @@
       "about": "Kysy kysymys Discordissa tai ilmoita bugista tai ideasta GitHubissa. Molemmat ovat julkisia: älä koskaan lähetä salasanaa tai yksityistä keskustelua sinne.",
       "discord": "Liity Discordiin",
       "issues": "Avaa GitHub"
+    },
+    "layout": {
+      "about": "Vain kotinäyttö muuttuu. Puhelimen selain on järjestetty samalla tavalla.",
+      "sphereHelp": "Se on joko siellä tai ei, riippuen järjestelystä. Voit ottaa sen pois tai pitää pienen siellä, missä sitä ei ole.",
+      "previewHelp": "Bragnanin toimiessa näet, mitä se tekee: etsii, kirjoittaa, lähettää… Puhelimesi piirtää sen, ei palvelin."
     }
   },
   "filed": {

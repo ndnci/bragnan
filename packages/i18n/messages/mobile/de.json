@@ -429,6 +429,11 @@
       "about": "Stelle eine Frage auf Discord oder melde einen Fehler oder eine Idee auf GitHub. Beide sind öffentlich: poste dort niemals ein Passwort oder eine private Unterhaltung.",
       "discord": "Dem Discord beitreten",
       "issues": "GitHub öffnen"
+    },
+    "layout": {
+      "about": "Nur der Startbildschirm ändert sich. Der Browser eines Telefons ist genauso angeordnet.",
+      "sphereHelp": "Es ist da oder nicht, wie die Anordnung es vorsieht. Du kannst es entfernen oder ein kleines haben, wo keines ist.",
+      "previewHelp": "Während Bragnan arbeitet, siehst du, was es tut: suchen, schreiben, senden… Dein Telefon zeichnet es, nicht der Server."
     }
   },
   "filed": {

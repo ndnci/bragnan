@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Disposición de la pantalla de inicio",
-      "about": "Solo cambia la pantalla de inicio, en todos los navegadores donde hayas iniciado sesión. La app del teléfono mantiene la suya propia.",
+      "about": "Solo la pantalla de inicio cambia, en todos los lugares donde has iniciado sesión: en navegadores y en la app del teléfono.",
       "phoneLabel": "Disposición de la pantalla de inicio en un teléfono",
       "screens": {
         "label": "Pantalla",
@@ -1111,7 +1111,7 @@
         "phone": "Teléfono"
       },
       "phone": {
-        "about": "En el navegador de un teléfono y en una ventana tan estrecha como la de uno.",
+        "about": "En la app del teléfono, en el navegador de un teléfono, y en una ventana tan estrecha como la de un teléfono.",
         "names": {
           "presence": "Presencia",
           "presence-thread": "Mensajes, con la esfera",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Disposición de la pantalla de inicio",
-        "about": "Cómo se organiza la pantalla de inicio en un navegador, para quienes no eligieron nada. La app del teléfono mantiene la suya propia.",
+        "about": "Cómo está organizada la pantalla de inicio, para quienes no eligieron nada.",
         "value_presence": "Presencia: la esfera en el medio y una respuesta a la vez",
         "value_presence-thread": "Presencia, como hilo: la esfera en la parte superior y cada pregunta del tema con su respuesta",
         "value_presence-wide": "Presencia, amplia: en una pantalla ancha, la esfera, sus pasos y lo que está haciendo se quedan a la izquierda. La respuesta tiene todo el espacio a la derecha.",

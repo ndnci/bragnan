@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Disposizione della schermata iniziale",
-      "about": "Solo la schermata iniziale cambia, in ogni browser in cui hai effettuato l'accesso. L'app del telefono mantiene la propria.",
+      "about": "Solo la schermata principale cambia, ovunque tu abbia effettuato l'accesso: nei browser e nell'app del telefono.",
       "phoneLabel": "Disposizione della schermata principale su un telefono",
       "screens": {
         "label": "Schermo",
@@ -1111,7 +1111,7 @@
         "phone": "Telefono"
       },
       "phone": {
-        "about": "Nel browser di un telefono e in una finestra stretta come quella di un telefono.",
+        "about": "Nell'app del telefono, nel browser di un telefono e in una finestra stretta come quella di un telefono.",
         "names": {
           "presence": "Presenza",
           "presence-thread": "Messaggi, con la sfera",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Disposizione della schermata iniziale",
-        "about": "Come è disposta la schermata iniziale in un browser, per chi non sceglie nulla. L'app del telefono mantiene la propria.",
+        "about": "Come è organizzata la schermata principale, per chi non ha scelto nulla.",
         "value_presence": "Presenza: la sfera al centro e una risposta alla volta",
         "value_presence-thread": "Presenza, come thread: la sfera in alto e ogni domanda dell'argomento con la sua risposta",
         "value_presence-wide": "Presenza, ampia: su uno schermo ampio, la sfera, i suoi passaggi e ciò che sta facendo rimangono a sinistra. La risposta ha tutto lo spazio a destra.",

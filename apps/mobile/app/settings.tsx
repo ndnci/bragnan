@@ -8,12 +8,14 @@ import { useTranslations } from "use-intl";
 import { SUPPORT } from "@bragnan/client/support";
 import { unwrap } from "@bragnan/sdk";
 import { disablePush, enablePush, type PushState } from "@/native";
+import { useLayout } from "@/layout";
 import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
 import { goGuide } from "@/ui/guideSteps";
 import { Computers } from "@/ui/Computers";
 import { useLeaveDemo } from "@/ui/Demo";
 import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
+import { LayoutSketch } from "@/ui/LayoutSketch";
 import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
 import { WakeSettings } from "@/ui/wake/WakeSettings";
@@ -28,6 +30,8 @@ export default function Settings() {
   const api = useApi();
   const app = useApp();
   const choices = useChoices();
+  const home = useLayout();
+  const tl = useTranslations("shared.layout");
   const { instance, instances, session, demo } = app;
   const leaveDemo = useLeaveDemo();
   const [push, setPush] = useState<PushState>();
@@ -90,6 +94,16 @@ export default function Settings() {
       <Button kind="plain" label={t("add")} onPress={() => router.push("/connect")} />
 
       <Title>{t("display")}</Title>
+      {home.can && (
+        <Row>
+          <LayoutSketch layout={home.layout} width={42} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={{ color: theme.text, fontSize: 16 }}>{tl("label")}</Text>
+            <Note>{tl(`names.${home.layout.id}`)}</Note>
+          </View>
+          <Button small kind="plain" label={tl("change")} onPress={() => router.push("/layouts")} />
+        </Row>
+      )}
       <Row>
         <View style={{ flex: 1 }}>
           <Text style={{ color: theme.text, fontSize: 16 }}>{t("tabNames")}</Text>

@@ -429,6 +429,11 @@
       "about": "Stel een vraag op Discord, of meld een bug of een idee op GitHub. Beide zijn openbaar: plaats daar nooit een wachtwoord of een privégesprek.",
       "discord": "Naar de Discord",
       "issues": "GitHub openen"
+    },
+    "layout": {
+      "about": "Alleen het startscherm verandert. De browser van een telefoon is op dezelfde manier ingedeeld.",
+      "sphereHelp": "Het is er wel of niet, zoals de indeling het heeft. Je kunt het weghalen, of een kleine hebben waar er geen is.",
+      "previewHelp": "Terwijl Bragnan werkt, zie je wat het doet: zoeken, schrijven, verzenden… Je telefoon tekent het, niet de server."
     }
   },
   "filed": {

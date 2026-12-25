@@ -429,6 +429,11 @@
       "about": "Fai una domanda su Discord, oppure segnala un bug o un'idea su GitHub. Entrambi sono pubblici: non pubblicare mai una password o una conversazione privata.",
       "discord": "Unisciti a Discord",
       "issues": "Apri GitHub"
+    },
+    "layout": {
+      "about": "Solo la schermata principale cambia. Il browser di un telefono è disposto allo stesso modo.",
+      "sphereHelp": "C'è o non c'è, come previsto dalla disposizione. Puoi rimuoverla o averne una piccola dove non ce n'è.",
+      "previewHelp": "Mentre Bragnan lavora, vedi cosa sta facendo: cercare, scrivere, inviare… Il tuo telefono lo disegna, non il server."
     }
   },
   "filed": {

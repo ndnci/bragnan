@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Arrangemang av hemskärmen",
-      "about": "Endast hemskärmen ändras, i varje webbläsare där du är inloggad. Telefonappen behåller sin egen.",
+      "about": "Endast hemskärmen ändras, överallt där du är inloggad: i webbläsare och i telefonappen.",
       "phoneLabel": "Layout för hemskärmen på en telefon",
       "screens": {
         "label": "Skärm",
@@ -1111,7 +1111,7 @@
         "phone": "Telefon"
       },
       "phone": {
-        "about": "I en telefons webbläsare, och i ett fönster som är lika smalt som en sådan.",
+        "about": "I telefonappen, i webbläsaren på en telefon och i ett fönster som är så smalt som en.",
         "names": {
           "presence": "Närvaro",
           "presence-thread": "Meddelanden, med sfären",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Layout för startsidan",
-        "about": "Hur startsidan är arrangerad i en webbläsare, för den som inte väljer något. Telefonappen har sin egen.",
+        "about": "Hur hemskärmen är ordnad, för den som inte valde något.",
         "value_presence": "Närvaro: sfären i mitten, och ett svar i taget",
         "value_presence-thread": "Närvaro, som en tråd: sfären överst, och varje fråga i ämnet med sitt svar",
         "value_presence-wide": "Närvaro, bred: på en bred skärm står sfären, dess steg och vad den gör kvar till vänster. Svaret har allt utrymme till höger.",

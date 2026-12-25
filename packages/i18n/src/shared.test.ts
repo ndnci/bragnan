@@ -38,7 +38,11 @@ interface Web {
   waysOut: Texts;
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
-  settings: { tabs: { permissions: string; notifications: string; import: string } };
+  settings: {
+    tabs: { permissions: string; notifications: string; import: string };
+    layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
+  };
+  thread: Texts;
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
@@ -85,6 +89,13 @@ function shared() {
               ...only(web.answer.copy, "text picture copied failed"),
               none: web.answer.none,
               full: web.answer.fullScreen,
+            },
+            thread: only(web.thread, "reading notRead again"),
+            layout: {
+              ...only(web.settings.layout, "label current choose change"),
+              ...only(web.settings.layout.phone, "names hints sameAs follow"),
+              sphere: web.settings.layout.sphere.label,
+              preview: web.settings.layout.preview.label,
             },
             steered: web.run.steered,
             makeApp: {

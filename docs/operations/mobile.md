@@ -9,6 +9,8 @@ your instance: no account elsewhere, no relay for content. It has these screens:
   camera, files and long pastes, a deep research, a model and limits for the request, a dictation or a whole
   conversation by voice, and opens the recent requests again. Its buttons are where the web has them.
   Several requests go on at once: a pill above the message box opens their cards, one per topic.
+  **Settings → Display** arranges this screen another way: as in a messaging app, with or without the sphere, or one answer
+  per screen, where a finger goes from one to the next. The choice is the same as in the browser of a phone.
 - **Inbox.** Approvals waiting for an answer, and notifications.
 - **Tasks.** Add, tick off and reopen tasks.
 - **Files.** Browse folders, open a file in another app, upload from the phone.

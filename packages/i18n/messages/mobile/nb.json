@@ -429,6 +429,11 @@
       "about": "Still et spørsmål på Discord, eller rapporter en feil eller en idé på GitHub. Begge er offentlige: legg aldri ut et passord eller en privat samtale der.",
       "discord": "Bli med på Discord",
       "issues": "Åpne GitHub"
+    },
+    "layout": {
+      "about": "Bare startskjermen endres. Nettleseren på en telefon er ordnet på samme måte.",
+      "sphereHelp": "Den er der eller ikke, slik oppsettet har det. Du kan fjerne den, eller ha en liten der det ikke er noen.",
+      "previewHelp": "Mens Bragnan jobber, ser du hva den gjør: søker, skriver, sender… Telefonen din tegner det, ikke serveren."
     }
   },
   "filed": {

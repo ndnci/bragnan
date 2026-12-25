@@ -429,6 +429,11 @@
       "about": "Posez une question sur Discord, ou signalez un bug ou une idée sur GitHub. Les deux sont publics : n’y publiez jamais un mot de passe ou une conversation privée.",
       "discord": "Rejoindre le Discord",
       "issues": "Ouvrir GitHub"
+    },
+    "layout": {
+      "about": "Seul l’écran d’accueil change. Le navigateur d’un téléphone est disposé de la même manière.",
+      "sphereHelp": "Elle est présente ou non selon la disposition. Vous pouvez la retirer, ou en avoir une petite là où il n’y en a pas.",
+      "previewHelp": "Pendant que Bragnan travaille, vous voyez ce qu’il fait : chercher, écrire, envoyer… C’est votre téléphone qui le dessine, pas le serveur."
     }
   },
   "filed": {

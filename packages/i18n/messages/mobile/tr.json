@@ -429,6 +429,11 @@
       "about": "Discord'da bir soru sorun veya GitHub'da bir hata ya da fikir bildirin. Her ikisi de herkese açıktır: asla bir parola veya özel bir konuşmayı oraya göndermeyin.",
       "discord": "Discord'a katıl",
       "issues": "GitHub'ı aç"
+    },
+    "layout": {
+      "about": "Yalnızca ana ekran değişir. Bir telefonun tarayıcısı aynı şekilde düzenlenir.",
+      "sphereHelp": "Düzenlemede olduğu gibi orada veya değil. Onu kaldırabilir veya olmayan yerde küçük bir tane bulundurabilirsiniz.",
+      "previewHelp": "Bragnan çalışırken, ne yaptığını görürsünüz: arama, yazma, gönderme… Telefonunuz bunu çizer, sunucu değil."
     }
   },
   "filed": {

@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Kotisivun asettelu",
-      "about": "Vain kotisivu muuttuu jokaisessa selaimessa, johon olet kirjautunut. Puhelinsovellus pitää oman asettelunsa.",
+      "about": "Vain aloitusnäyttö muuttuu, kaikkialla missä olet kirjautuneena: selaimissa ja puhelinsovelluksessa.",
       "phoneLabel": "Puhelimen aloitusnäytön asettelu",
       "screens": {
         "label": "Näyttö",
@@ -1111,7 +1111,7 @@
         "phone": "Puhelin"
       },
       "phone": {
-        "about": "Puhelimen selaimessa ja ikkunassa, joka on yhtä kapea kuin puhelimen selain.",
+        "about": "Puhelinsovelluksessa, puhelimen selaimessa ja ikkunassa, joka on yhtä kapea kuin puhelimen ikkuna.",
         "names": {
           "presence": "Läsnäolo",
           "presence-thread": "Viestit, pallon kanssa",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Kotisivun asettelu",
-        "about": "Miten kotisivu on järjestetty selaimessa niille, jotka eivät valitse mitään. Puhelinsovellus pitää oman asettelunsa.",
+        "about": "Miten aloitusnäyttö on järjestetty, niille jotka eivät valinneet mitään.",
         "value_presence": "Läsnäolo: pallo keskellä ja yksi vastaus kerrallaan",
         "value_presence-thread": "Läsnäolo, ketjuna: pallo ylhäällä ja jokainen aiheen kysymys vastauksineen",
         "value_presence-wide": "Läsnäolo, leveä: leveällä näytöllä pallo, sen vaiheet ja mitä se tekee pysyvät vasemmalla. Vastaus saa kaiken tilan oikealla.",

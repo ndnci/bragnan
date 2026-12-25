@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Disposition de l’écran d’accueil",
-      "about": "Seul l’écran d’accueil change, dans chaque navigateur où vous êtes connecté. L’app du téléphone garde le sien.",
+      "about": "Seul l’écran d’accueil change, partout où vous êtes connecté : dans les navigateurs et dans l’app téléphone.",
       "phoneLabel": "Disposition de l’écran d’accueil sur un téléphone",
       "screens": {
         "label": "Écran",
@@ -1111,7 +1111,7 @@
         "phone": "Téléphone"
       },
       "phone": {
-        "about": "Dans le navigateur d’un téléphone, et dans une fenêtre aussi étroite que celle d’un téléphone.",
+        "about": "Dans l’app téléphone, dans le navigateur d’un téléphone et dans une fenêtre aussi étroite que celle d’un téléphone.",
         "names": {
           "presence": "Présence",
           "presence-thread": "Messages, avec la sphère",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Disposition de l’écran d’accueil",
-        "about": "Comment l’écran d’accueil est disposé dans un navigateur, pour qui n’a rien choisi. L’app du téléphone garde le sien.",
+        "about": "Comment l’écran d’accueil est organisé, pour ceux qui n’ont rien choisi.",
         "value_presence": "Présence : la sphère au milieu, et une réponse à la fois",
         "value_presence-thread": "Présence en fil : la sphère en haut, et chaque question du sujet avec sa réponse",
         "value_presence-wide": "Présence grand écran : sur un écran large, la sphère, ses étapes et ce qu’elle fait restent à gauche. La réponse a tout l’espace à droite.",

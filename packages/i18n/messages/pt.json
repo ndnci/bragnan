@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Disposição do ecrã inicial",
-      "about": "Apenas o ecrã inicial muda, em todos os navegadores onde está ligado. A aplicação do telefone mantém a sua própria.",
+      "about": "Apenas o ecrã inicial muda, em todos os locais onde está ligado: em navegadores e na aplicação do telefone.",
       "phoneLabel": "Disposição do ecrã inicial num telefone",
       "screens": {
         "label": "Ecrã",
@@ -1111,7 +1111,7 @@
         "phone": "Telefone"
       },
       "phone": {
-        "about": "No navegador de um telefone e numa janela tão estreita quanto um.",
+        "about": "Na aplicação do telefone, no navegador de um telefone e numa janela tão estreita quanto a de um telefone.",
         "names": {
           "presence": "Presença",
           "presence-thread": "Mensagens, com a esfera",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Disposição do ecrã inicial",
-        "about": "Como o ecrã inicial é organizado num navegador, para quem não escolheu nada. A aplicação do telefone mantém a sua própria.",
+        "about": "Como o ecrã inicial está organizado, para quem não escolheu nada.",
         "value_presence": "Presença: a esfera no meio, e uma resposta de cada vez",
         "value_presence-thread": "Presença, como um tópico: a esfera no topo, e cada pergunta do tópico com a sua resposta",
         "value_presence-wide": "Presença, ampla: num ecrã amplo, a esfera, as suas etapas e o que ela está a fazer ficam à esquerda. A resposta tem todo o espaço à direita.",

@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Ana ekranın düzülüşü",
-      "about": "Yalnız ana ekran dəyişir, daxil olduğunuz hər brauzerdə. Telefon tətbiqi özününkünü saxlayır.",
+      "about": "Yalnız ana ekran dəyişir, daxil olduğunuz hər yerdə: brauzerlərdə və telefon tətbiqində.",
       "phoneLabel": "Telefonda ana ekranın təşkili",
       "screens": {
         "label": "Ekran",
@@ -1111,7 +1111,7 @@
         "phone": "Telefon"
       },
       "phone": {
-        "about": "Telefonun brauzerində və onun qədər dar bir pəncərədə.",
+        "about": "Telefon tətbiqində, telefonun brauzerində və bir telefon qədər dar pəncərədə.",
         "names": {
           "presence": "Varlıq",
           "presence-thread": "Mesajlar, sfera ilə",
@@ -11059,7 +11059,7 @@
       },
       "home_layout": {
         "name": "Ana ekranın tənzimlənməsi",
-        "about": "Heç nə seçməyənlər üçün ana ekranın brauzerdə necə tənzimləndiyi. Telefon tətbiqi özünü saxlayır.",
+        "about": "Ana ekranın necə təşkil edildiyi, heç nə seçməyənlər üçün.",
         "value_presence": "Presence: sfera ortada, bir dəfəyə bir cavab",
         "value_presence-thread": "Presence, bir mövzu olaraq: sfera yuxarıda, mövzunun hər sualı və cavabı ilə",
         "value_presence-wide": "Varlıq, geniş: geniş ekranda kürə, onun addımları və etdikləri solda qalır. Cavab üçün sağda bütün yer var.",

@@ -429,6 +429,11 @@
       "about": "Ställ en fråga på Discord, eller rapportera en bugg eller en idé på GitHub. Båda är offentliga: lägg aldrig upp ett lösenord eller en privat konversation där.",
       "discord": "Gå med i Discord",
       "issues": "Öppna GitHub"
+    },
+    "layout": {
+      "about": "Endast hemskärmen ändras. Telefonens webbläsare är ordnad på samma sätt.",
+      "sphereHelp": "Den finns där eller inte som arrangemanget har det. Du kan ta bort den, eller ha en liten där det inte finns någon.",
+      "previewHelp": "Medan Bragnan arbetar ser du vad den gör: söker, skriver, skickar… Din telefon ritar det, inte servern."
     }
   },
   "filed": {
