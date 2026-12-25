@@ -745,7 +745,8 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
       [from, to],
     );
   await slide(80, 300);
-  await expect(page.getByTestId("agent-reply")).toContainText("word800");
+  // The long story has a topic of its own.
+  await expect(page.getByTestId("agent-reply")).toContainText("in the evening");
   await slide(300, 80);
   await expect(page.getByTestId("agent-reply")).toContainText("at night");
   await page.setViewportSize(wide);
