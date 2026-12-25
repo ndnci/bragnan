@@ -203,14 +203,18 @@ test("pages carry a nonce-based Content-Security-Policy", async () => {
 test("setup assistant: simple steps, a model recommendation, advanced mode, then the guide", async () => {
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard).toBeVisible();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 6 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 7 · Profile" })).toBeVisible();
   await expect(wizard.getByText("nothing subscribes you to a paid service")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   // The mode chosen on the page before is in place, and can be changed here.
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 6 · Autonomy" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 7 · Autonomy" })).toBeVisible();
   await expect(wizard.getByText("Now: Careful")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 6 · Models" })).toBeVisible();
+  // What everyone has here, one switch each.
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 7 · Features" })).toBeVisible();
+  await expect(wizard.getByRole("switch", { name: "Waking Bragnan by voice" })).toBeChecked();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 7 · Models" })).toBeVisible();
   // The recommendation comes from this server's memory, shown to administrators.
   await expect(
     wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
@@ -221,21 +225,21 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 19 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 20 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 19 · Search on the web" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 20 · Search on the web" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 5 of 19 · Memory search" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 20 · Memory search" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 6 of 19 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 7 of 20 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByText("Simple", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 6 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 7 · Profile" })).toBeVisible();
   // Nobody chose a search service on this server yet: the simple mode asks too.
-  for (let i = 0; i < 3; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 6 · Search on the web" })).toBeVisible();
+  for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 7 · Search on the web" })).toBeVisible();
   for (let i = 0; i < 2; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 6 of 6 · Security" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 7 of 7 · Security" })).toBeVisible();
   await wizard.getByRole("button", { name: "Finish" }).click();
   await expect(wizard).toHaveCount(0);
 });
@@ -966,6 +970,34 @@ test("models: add a provider, test it and pick its model", async () => {
   await page.screenshot({ path: "e2e/.results/settings-models.png" });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("features: one list, and other programs talk to Bragnan once it is turned on", async () => {
+  const models = async () => (await page.request.get("/api/v1/openai/models")).status();
+  expect(await models()).toBe(404);
+  await page.goto("/admin/features");
+  const panel = page.getByRole("dialog", { name: "Administration" });
+  const feature = (name: string) => panel.getByRole("listitem", { name });
+  // What needs more than a switch says where it is.
+  const search = feature("Search on the web");
+  await expect(search.getByRole("switch")).toBeDisabled();
+  await expect(search).toContainText("It is set up on its own screen.");
+  await panel.getByRole("searchbox", { name: "Search a feature" }).fill("like to a model");
+  await expect(panel.getByRole("listitem")).toHaveCount(1);
+  const address = feature("Other programs talk to Bragnan like to a model");
+  await expect(address.getByText("Sensitive")).toBeVisible();
+  await address.getByRole("switch").click({ force: true });
+  await expect(address.getByRole("switch")).toBeChecked();
+  await expect(address).toContainText("/api/v1/openai");
+  expect(await models()).toBe(200);
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await address.getByRole("switch").click({ force: true });
+  await expect(address.getByRole("switch")).not.toBeChecked();
+  expect(await models()).toBe(404);
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
 });
 
 test("tools: a sensitive action waits for approval, then runs; rules live in Permissions", async () => {
@@ -6536,6 +6568,7 @@ test("settings: sections, theme and language", async () => {
     "Members",
     "Roles",
     "Autonomy",
+    "Features",
     "Instance",
     "Single sign-on",
     "Audit log",

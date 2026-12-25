@@ -40,6 +40,7 @@ import {
   IconShieldLock,
   IconSparkles,
   IconTargetArrow,
+  IconToggleRight,
   IconTool,
   IconTopologyStar3,
   IconUser,
@@ -259,6 +260,14 @@ export const settingsTabs: SettingsTab[] = [
     group: "accounts",
     icon: IconRobot,
     search: ["autonomy"],
+  },
+  {
+    id: "features",
+    panel: "admin",
+    needs: "features",
+    group: "accounts",
+    icon: IconToggleRight,
+    search: ["features", "options.units.feature_openai_api"],
   },
   {
     id: "instance",

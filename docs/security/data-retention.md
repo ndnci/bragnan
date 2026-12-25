@@ -62,6 +62,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 |---|---|
 | Conversations, messages, runs and their events | Forgetting a topic with its messages removes them. Deleting a whole conversation from the history view is planned (W-*); until then, deleting the user removes everything. |
 | What was asked of a service that creates (`media_jobs`) | With its run. | The kind, the model, the service's reference for the task and the ids of the files; neither the description nor a key. The files themselves follow the rules of Files. The service keeps what was sent to it by its own rules. |
+| What finds the conversation of a program that uses the [address for other programs](../operations/openai-address.md) (`conversations.program_history`) | With its conversation. | A SHA-256 of what the person wrote in it so far, never its words. The conversation itself is an ordinary one. |
 | Memories, with their versions and provenance | **Memory → Memories → Forget** on one item, the agent's `forget_memory` tool (it needs your approval), or **Forget everything**, which requires a typed confirmation. |
 | Topics (contexts) | **Memory → Topics → Forget** keeps the messages; the API (`with_messages`) can delete them too. |
 | Documents and notes (original file, text, passages, vectors) | **Memory → Documents → Forget**. |

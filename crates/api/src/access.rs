@@ -70,6 +70,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/admin/currency", One(C::Limits)),
     (All, "/admin/agents/halt", One(C::Features)),
     (All, "/admin/sandbox", One(C::Features)),
+    (All, "/admin/features", One(C::Features)),
     (All, "/admin/kits", One(C::Features)),
     (All, "/admin/autonomy", One(C::Features)),
     (All, "/admin/apps", One(C::Apps)),
@@ -83,7 +84,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (
         All,
         "/admin/settings",
-        Any(&[C::Server, C::Connections, C::Models]),
+        Any(&[C::Server, C::Connections, C::Models, C::Features]),
     ),
     (All, "/admin/platform", One(C::Server)),
     (All, "/admin/server", One(C::Server)),
@@ -171,6 +172,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/github", One(C::Connect)),
     // Other apps act through the tools of the assistant.
     (All, "/mcp", One(C::Ask)),
+    (All, "/openai", One(C::Ask)),
     (Write, "/providers", Any(&[C::OwnModels, C::Models])),
     (Write, "/models/prices", Any(&[C::OwnModels, C::Models])),
     (Write, "/automations", One(C::Automations)),

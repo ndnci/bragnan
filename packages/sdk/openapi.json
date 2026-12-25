@@ -1775,6 +1775,107 @@
         }
       }
     },
+    "/api/v1/admin/features": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "operationId": "listInstanceFeatures",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstanceFeature"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/features/{id}": {
+      "put": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Turns a feature on or off for everyone, wherever its switch is. 409 when it has none, or when it is not the\nadministrator's to move (`fixed` says why).",
+        "operationId": "setInstanceFeature",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstanceFeatureInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstanceFeature"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/github": {
       "get": {
         "tags": [
@@ -20444,6 +20545,53 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/openai/chat/completions": {
+      "post": {
+        "tags": [
+          "openai"
+        ],
+        "summary": "The answer of the assistant to the last message, whole or as it is written (`stream`), as OpenAI writes it. The\nonly model is `bragnan`. Functions and pictures are refused; the other options of a model change nothing.",
+        "operationId": "openaiChatCompletions",
+        "requestBody": {
+          "description": "`model`, `messages` and `stream`, as OpenAI writes them",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The answer, or its pieces as server-sent events"
+          },
+          "400": {
+            "description": "Something of the request is not possible here"
+          },
+          "404": {
+            "description": "An administrator has not turned it on, or another model was asked for"
+          }
+        }
+      }
+    },
+    "/api/v1/openai/models": {
+      "get": {
+        "tags": [
+          "openai"
+        ],
+        "operationId": "openaiModels",
+        "responses": {
+          "200": {
+            "description": "The list of models, as OpenAI writes it: `bragnan`"
+          },
+          "404": {
+            "description": "An administrator has not turned it on"
           }
         }
       }
@@ -41015,6 +41163,17 @@
           }
         }
       },
+      "FeatureFixed": {
+        "type": "string",
+        "description": "Why a feature is not turned on or off from the list.",
+        "enum": [
+          "elsewhere",
+          "no_sandbox",
+          "not_offered",
+          "server",
+          "role"
+        ]
+      },
       "FeatureRequest": {
         "type": "object",
         "description": "A request to the administrators.",
@@ -43615,6 +43774,64 @@
               "type": "string"
             },
             "description": "The paths of the sign-in addresses registered at Google, Microsoft, Dropbox or a single\nsign-on provider: they move with the main domain."
+          }
+        }
+      },
+      "InstanceFeature": {
+        "type": "object",
+        "required": [
+          "id",
+          "group",
+          "on",
+          "sensitive",
+          "experimental",
+          "section"
+        ],
+        "properties": {
+          "experimental": {
+            "type": "boolean",
+            "description": "It could not be tried for real by those who made it."
+          },
+          "fixed": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FeatureFixed",
+                "description": "Why it cannot be changed here; nothing when it can."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "group": {
+            "type": "string",
+            "description": "The part of the list it is in: `web`, `work`, `voice` or `access`."
+          },
+          "id": {
+            "type": "string",
+            "description": "One of `contracts/features.json`."
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "section": {
+            "type": "string",
+            "description": "The section of Administration that has its details."
+          },
+          "sensitive": {
+            "type": "boolean",
+            "description": "It opens a way in, or lets something out."
+          }
+        }
+      },
+      "InstanceFeatureInput": {
+        "type": "object",
+        "required": [
+          "on"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean"
           }
         }
       },
@@ -60805,6 +61022,10 @@
     {
       "name": "mcp",
       "description": "MCP: servers the assistant uses, and Bragnan's own MCP endpoint for other programs"
+    },
+    {
+      "name": "openai",
+      "description": "Bragnan behind an address that speaks like OpenAI's, for programs made for a model (off until an administrator turns it on)"
     },
     {
       "name": "github",

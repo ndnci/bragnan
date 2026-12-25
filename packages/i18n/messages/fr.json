@@ -336,6 +336,7 @@
       "addressDomain": "Domaine des adresses",
       "apps": "Apps",
       "kits": "Kits scientifiques",
+      "features": "Fonctionnalités",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Services connectés",
@@ -11068,6 +11069,12 @@
         "build_work_mb": "Espace disque d’une compilation",
         "build_work_mbHint": "Vidé à la fin de la compilation."
       },
+      "feature_openai_api": {
+        "name": "D’autres programmes parlent à Bragnan comme à un modèle",
+        "about": "Une adresse qui parle comme celle d’OpenAI : un éditeur, une app de chat ou un script conçu pour un modèle envoie ses messages à Bragnan, qui répond avec ce qu’il sait et peut faire. Chaque programme a besoin d’un jeton API de la personne pour laquelle il agit.",
+        "value_on": "Activé : chaque personne peut donner un jeton API à un programme",
+        "value_off": "Désactivé : l’adresse ne répond pas"
+      },
       "home_layout": {
         "name": "Disposition de l’écran d’accueil",
         "about": "Comment l’écran d’accueil est organisé, pour ceux qui n’ont rien choisi.",
@@ -11457,6 +11464,45 @@
       "both": "Jusqu’à {amount}, pendant {time}",
       "budgetAbout": "Ce que cette demande peut dépenser, et combien de temps elle peut travailler. Appuyez pour le changer.",
       "budgetRemove": "Sans budget propre"
+    }
+  },
+  "features": {
+    "title": "Ce que ce Bragnan peut faire",
+    "intro": "Tout ce qui peut être activé ou désactivé pour tout le monde ici. Ce que vous désactivez disparaît pour tout le monde, et ses données restent. Bragnan sait ce qui est désactivé et le propose lorsqu’une demande en a besoin.",
+    "search": "Rechercher une fonctionnalité",
+    "none": "Aucune fonctionnalité ne correspond.",
+    "filter": "Afficher",
+    "all": "Toutes",
+    "on": "Activée",
+    "off": "Désactivée",
+    "details": "Réglages",
+    "setUp": "Configurer",
+    "experimental": "Expérimentale",
+    "experimentalInfo": "Les personnes qui font Bragnan n’ont pas encore pu l’essayer en conditions réelles. Elle est désactivée tant que vous n’en voulez pas. Dites-leur ce que vous constatez.",
+    "sensitive": "Sensible",
+    "sensitiveInfo": "Elle ouvre une porte d’entrée, ou laisse sortir quelque chose. Bragnan ne l’active jamais depuis une conversation : c’est à vous de le faire, ici.",
+    "turnedOn": "{name} : activée",
+    "turnedOff": "{name} : désactivée",
+    "groups": {
+      "web": "Sur le web",
+      "work": "Pour travailler et créer",
+      "voice": "Voix",
+      "access": "Depuis d’autres programmes"
+    },
+    "fixed": {
+      "elsewhere": "Elle se configure sur son propre écran.",
+      "no_sandbox": "Elle a besoin du bac à sable de code, que ce serveur n’a pas encore.",
+      "not_offered": "Le bac à sable de code de ce serveur ne la propose pas encore.",
+      "server": "La personne qui gère ce serveur en décide.",
+      "role": "Votre rôle ne vous permet pas de la modifier."
+    },
+    "voice": {
+      "name": "Voix sur ce serveur",
+      "about": "Ce que les gens disent et ce qui est lu à voix haute restent sur ce serveur, au lieu de passer par leur navigateur. La voix fonctionne sans cela."
+    },
+    "openai_api": {
+      "how": "Dans le programme, choisissez un service « compatible OpenAI », puis donnez cette adresse, le modèle {model} et un jeton API.",
+      "token": "Créer un jeton API"
     }
   },
   "kits": {

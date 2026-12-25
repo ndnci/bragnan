@@ -37,6 +37,7 @@ type Step = {
 const STEPS: Step[] = [
   { id: "general" },
   { id: "autonomy" },
+  { id: "features" },
   { id: "models" },
   { id: "services", advanced: true, open: "search" },
   { id: "memory", advanced: true, open: "memory" },

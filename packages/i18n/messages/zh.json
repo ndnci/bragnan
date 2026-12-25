@@ -336,6 +336,7 @@
       "addressDomain": "电子邮件域名",
       "apps": "应用",
       "kits": "科学套件",
+      "features": "功能",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "已连接的服务",
@@ -11068,6 +11069,12 @@
         "build_work_mb": "构建的磁盘空间",
         "build_work_mbHint": "构建结束时清空。"
       },
+      "feature_openai_api": {
+        "name": "其他程序像与模型一样与Bragnan对话",
+        "about": "一个与OpenAI API兼容的地址：编辑器、聊天应用或为模型编写的脚本将消息发送给Bragnan，Bragnan根据其知识和能力进行回答。每个程序需要其所代表用户的API令牌。",
+        "value_on": "开启：每个人都可以给程序一个API令牌",
+        "value_off": "关闭：地址不响应"
+      },
       "home_layout": {
         "name": "主屏幕布局",
         "about": "主屏幕的排列方式，适用于未选择任何选项的用户。",
@@ -11457,6 +11464,45 @@
       "both": "最多{amount}，时长{time}",
       "budgetAbout": "此请求可以花费的金额和工作时长。点击更改。",
       "budgetRemove": "无自有预算"
+    }
+  },
+  "features": {
+    "title": "这个Bragnan能做什么",
+    "intro": "所有可以在此为每个人开启或关闭的功能。您关闭的功能对所有人不可见，但数据保留。Bragnan知道哪些功能已关闭，并在需要时建议启用。",
+    "search": "搜索功能",
+    "none": "没有匹配的功能。",
+    "filter": "显示",
+    "all": "全部",
+    "on": "开启",
+    "off": "关闭",
+    "details": "设置",
+    "setUp": "设置",
+    "experimental": "实验性",
+    "experimentalInfo": "Bragnan的开发者尚未对其进行实际测试。该功能默认关闭，直到您启用。请向他们反馈您的使用体验。",
+    "sensitive": "敏感",
+    "sensitiveInfo": "它会打开一个入口，或让某些内容传出。Bragnan绝不会在对话中开启它：由您在此处开启。",
+    "turnedOn": "{name}: 已开启",
+    "turnedOff": "{name}: 已关闭",
+    "groups": {
+      "web": "网络",
+      "work": "工作与创作",
+      "voice": "语音",
+      "access": "其他程序"
+    },
+    "fixed": {
+      "elsewhere": "它在单独的页面上设置。",
+      "no_sandbox": "它需要代码沙箱，而此服务器尚未具备。",
+      "not_offered": "此服务器的代码沙箱尚未提供此功能。",
+      "server": "由服务器管理员决定。",
+      "role": "您的角色不允许更改此设置。"
+    },
+    "voice": {
+      "name": "服务器语音",
+      "about": "人们说的话和朗读的内容保留在此服务器上，而不是通过浏览器传输。即使不启用此功能，语音也能正常工作。"
+    },
+    "openai_api": {
+      "how": "在程序中，选择“OpenAI兼容”服务，然后提供此地址、模型{model}和API令牌。",
+      "token": "创建API令牌"
     }
   },
   "kits": {

@@ -58,6 +58,8 @@ export const OPTION_CARDS = {
   backups: ["backups"],
   home: ["home_layout"],
   wake: ["wake_phrase"],
+  // Shown by FeaturesSettings, with every other feature that is on or off.
+  features: ["feature_openai_api"],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [
     "browser_engine",

@@ -336,6 +336,7 @@
       "addressDomain": "E-maildomein",
       "apps": "Apps",
       "kits": "Wetenschapskits",
+      "features": "Functies",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Verbonden diensten",
@@ -11068,6 +11069,12 @@
         "build_work_mb": "Schijfruimte van een build",
         "build_work_mbHint": "Leeggemaakt wanneer de build eindigt."
       },
+      "feature_openai_api": {
+        "name": "Andere programma's praten met Bragnan als met een model",
+        "about": "Een adres dat spreekt zoals OpenAI dat doet: een editor, een chat-app of een script gemaakt voor een model stuurt zijn berichten naar Bragnan, die antwoordt met wat het weet en kan. Elk programma heeft een API-token nodig van de persoon voor wie het handelt.",
+        "value_on": "Aan: elke persoon kan een programma een API-token geven",
+        "value_off": "Uit: het adres antwoordt niet"
+      },
       "home_layout": {
         "name": "Indeling van het startscherm",
         "about": "Hoe het startscherm is ingedeeld, voor wie niets heeft gekozen.",
@@ -11457,6 +11464,45 @@
       "both": "Tot {amount}, voor {time}",
       "budgetAbout": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Druk om te wijzigen.",
       "budgetRemove": "Zonder eigen budget"
+    }
+  },
+  "features": {
+    "title": "Wat deze Bragnan kan doen",
+    "intro": "Alles wat voor iedereen hier aan- of uitgezet kan worden. Wat je uitzet verdwijnt voor iedereen, en de gegevens blijven bewaard. Bragnan weet wat uit staat en stelt het voor wanneer een verzoek het nodig heeft.",
+    "search": "Zoek een functie",
+    "none": "Geen functie komt overeen.",
+    "filter": "Toon",
+    "all": "Alle",
+    "on": "Aan",
+    "off": "Uit",
+    "details": "Instellingen",
+    "setUp": "Instellen",
+    "experimental": "Experimenteel",
+    "experimentalInfo": "De mensen die Bragnan maken hebben het nog niet echt kunnen proberen. Het staat uit totdat jij het wilt. Vertel hen wat je ziet.",
+    "sensitive": "Gevoelig",
+    "sensitiveInfo": "Het opent een weg naar binnen, of laat iets naar buiten. Bragnan zet het nooit aan vanuit een gesprek: jij doet dat, hier.",
+    "turnedOn": "{name}: aan",
+    "turnedOff": "{name}: uit",
+    "groups": {
+      "web": "Op het web",
+      "work": "Om te werken en dingen te maken",
+      "voice": "Stem",
+      "access": "Vanuit andere programma's"
+    },
+    "fixed": {
+      "elsewhere": "Het wordt op een eigen scherm ingesteld.",
+      "no_sandbox": "Het heeft de code sandbox nodig, die deze server nog niet heeft.",
+      "not_offered": "De code sandbox van deze server biedt het nog niet aan.",
+      "server": "Wie deze server beheert, beslist erover.",
+      "role": "Je rol staat niet toe dat je het wijzigt."
+    },
+    "voice": {
+      "name": "Spraak op deze server",
+      "about": "Wat mensen zeggen en wat wordt voorgelezen blijft op deze server, in plaats van via hun browser te gaan. Spraak werkt zonder dit."
+    },
+    "openai_api": {
+      "how": "Kies in het programma een “OpenAI-compatibele” dienst, geef dan dit adres, het model {model} en een API-token.",
+      "token": "Maak een API-token"
     }
   },
   "kits": {

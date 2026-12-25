@@ -336,6 +336,7 @@
       "addressDomain": "E-Mail-Domain",
       "apps": "Apps",
       "kits": "Wissenschaftskits",
+      "features": "Funktionen",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Verbundene Dienste",
@@ -11068,6 +11069,12 @@
         "build_work_mb": "Festplattenspeicher eines Builds",
         "build_work_mbHint": "Wird geleert, wenn der Build endet."
       },
+      "feature_openai_api": {
+        "name": "Andere Programme sprechen mit Bragnan wie mit einem Modell",
+        "about": "Eine Adresse, die so spricht wie die von OpenAI: Ein Editor, eine Chat-App oder ein Skript, das für ein Modell gemacht ist, sendet seine Nachrichten an Bragnan, der mit dem antwortet, was er weiß und kann. Jedes Programm benötigt einen API-Token der Person, für die es handelt.",
+        "value_on": "Ein: Jede Person kann einem Programm einen API-Token geben",
+        "value_off": "Aus: Die Adresse antwortet nicht"
+      },
       "home_layout": {
         "name": "Anordnung des Startbildschirms",
         "about": "Wie der Startbildschirm für diejenigen angeordnet ist, die nichts ausgewählt haben.",
@@ -11457,6 +11464,45 @@
       "both": "Bis zu {amount}, für {time}",
       "budgetAbout": "Was diese Anfrage ausgeben darf und wie lange sie arbeiten darf. Drücke, um es zu ändern.",
       "budgetRemove": "Ohne ein eigenes Budget"
+    }
+  },
+  "features": {
+    "title": "Was dieser Bragnan kann",
+    "intro": "Alles, was hier für alle ein- oder ausgeschaltet werden kann. Was du ausschaltest, verschwindet für alle, aber seine Daten bleiben. Bragnan weiß, was aus ist, und schlägt es vor, wenn eine Anfrage es benötigt.",
+    "search": "Funktion suchen",
+    "none": "Keine Funktion passt.",
+    "filter": "Anzeigen",
+    "all": "Alle",
+    "on": "Ein",
+    "off": "Aus",
+    "details": "Einstellungen",
+    "setUp": "Einrichten",
+    "experimental": "Experimentell",
+    "experimentalInfo": "Die Leute, die Bragnan machen, konnten es noch nicht wirklich testen. Es ist aus, bis du es willst. Sag ihnen, was du siehst.",
+    "sensitive": "Sensitiv",
+    "sensitiveInfo": "Es öffnet einen Zugang oder lässt etwas heraus. Bragnan schaltet es nie aus einem Gespräch ein: Du tust das hier.",
+    "turnedOn": "{name}: ein",
+    "turnedOff": "{name}: aus",
+    "groups": {
+      "web": "Im Web",
+      "work": "Arbeiten und Erstellen",
+      "voice": "Sprache",
+      "access": "Von anderen Programmen"
+    },
+    "fixed": {
+      "elsewhere": "Es wird auf einem eigenen Bildschirm eingerichtet.",
+      "no_sandbox": "Es benötigt die Code-Sandbox, die dieser Server noch nicht hat.",
+      "not_offered": "Die Code-Sandbox dieses Servers bietet es noch nicht an.",
+      "server": "Derjenige, der diesen Server betreibt, entscheidet darüber.",
+      "role": "Deine Rolle erlaubt es dir nicht, es zu ändern."
+    },
+    "voice": {
+      "name": "Sprache auf diesem Server",
+      "about": "Was Leute sagen und was vorgelesen wird, bleibt auf diesem Server, anstatt durch ihren Browser zu gehen. Sprache funktioniert auch ohne."
+    },
+    "openai_api": {
+      "how": "Wähle im Programm einen „OpenAI-kompatiblen“ Dienst, gib dann diese Adresse, das Modell {model} und einen API-Token an.",
+      "token": "API-Token erstellen"
     }
   },
   "kits": {

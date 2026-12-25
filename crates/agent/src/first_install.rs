@@ -1,17 +1,18 @@
 //! What the installer was told to add to a new instance, asked for once when the first account is made,
 //! from the terminal or from the browser: the science kits (ADR-0100), the model of memory search
-//! (ADR-0062), which browser the assistant has (ADR-0153) and how the home screen is arranged (ADR-0156). The
-//! worker downloads what has to be, in the background.
+//! (ADR-0062), which browser the assistant has (ADR-0153), how the home screen is arranged (ADR-0156) and which
+//! features are on or off (ADR-0157). The worker downloads what has to be, in the background.
 
 use bragnan_core::config::Config;
 use bragnan_core::error::Error;
+use bragnan_core::features::{self, Switch};
 use bragnan_db::{Db, Scope, db_err};
 use bragnan_memory::local_models::{DEFAULT_MODEL, Store};
 use bragnan_vault::Envelope;
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
-use crate::{embedding_models, kits};
+use crate::{embedding_models, kits, sandbox_features};
 
 /// Something that could not be asked for. The account exists all the same, and both can be added in
 /// Administration.
@@ -21,6 +22,7 @@ pub enum Missed {
     MemorySearch(Error),
     Browser(Error),
     Layout(Error),
+    Feature(String, Error),
 }
 
 impl std::fmt::Display for Missed {
@@ -39,6 +41,11 @@ impl std::fmt::Display for Missed {
             Self::Browser(e) => write!(
                 f,
                 "The browser you chose was not saved ({}): choose it in Administration, Instance.",
+                e.message
+            ),
+            Self::Feature(id, e) => write!(
+                f,
+                "The feature {id} stays as an instance starts ({}): change it in Administration, Features.",
                 e.message
             ),
             Self::Layout(e) => write!(
@@ -85,7 +92,47 @@ pub async fn settings(cfg: &Config, db: &Db, envelope: &Envelope, owner: Scope) 
     {
         missed.push(Missed::Layout(e));
     }
+    let mut sandbox = Vec::new();
+    for (id, on) in &cfg.install_features {
+        let Some(f) = features::get(id) else { continue };
+        if f.switch == Switch::Sandbox {
+            sandbox.push((id.as_str(), *on));
+            continue;
+        }
+        if let Some(setting) = f.setting()
+            && let Err(e) = start_from(
+                db,
+                envelope,
+                owner,
+                &setting,
+                "value",
+                if *on { "on" } else { "off" },
+            )
+            .await
+        {
+            missed.push(Missed::Feature(id.clone(), e));
+        }
+    }
+    if cfg.sandbox.is_some()
+        && !sandbox.is_empty()
+        && let Err(e) = in_sandbox(cfg, db, owner, &sandbox).await
+    {
+        missed.push(Missed::Feature(
+            sandbox.iter().map(|(id, _)| *id).collect::<Vec<_>>().join(", "),
+            e,
+        ));
+    }
     missed
+}
+
+/// The switches of the code sandbox are moved together: what they download is asked for by the worker, which looks
+/// at them when it starts and every hour.
+async fn in_sandbox(cfg: &Config, db: &Db, owner: Scope, told: &[(&str, bool)]) -> Result<(), Error> {
+    let start = sandbox_features::read(db, owner, sandbox_features::Features::from_config(cfg)).await?;
+    let wanted = told.iter().fold(start, |now, (id, on)| now.turned(id, *on));
+    let mut tx = db.scoped(owner).await?;
+    sandbox_features::set(&mut tx, owner, wanted).await?;
+    tx.commit().await.map_err(db_err)
 }
 
 async fn start_from(
@@ -108,6 +155,36 @@ async fn start_from(
 #[cfg(test)]
 mod tests {
     use bragnan_core::browser_engines::{AUTO, CHOICES, OWN, all};
+    use bragnan_core::features::{self, Switch};
+
+    #[test]
+    fn the_installer_offers_every_feature_that_has_a_switch() {
+        let script = include_str!("../../../deploy/install/install.sh");
+        let expected: Vec<String> = features::all()
+            .iter()
+            .filter(|f| f.switch != Switch::Elsewhere)
+            .map(|f| {
+                let on = match f.switch {
+                    // As the catalog of settings starts them.
+                    Switch::Setting => f.id == "wake_phrase",
+                    _ => f.default,
+                };
+                let marks: Vec<&str> = [(f.sensitive, "sensitive"), (f.experimental, "experimental")]
+                    .into_iter()
+                    .filter_map(|(has, mark)| has.then_some(mark))
+                    .collect();
+                let needs = if f.switch == Switch::Sandbox {
+                    "sandbox"
+                } else {
+                    ""
+                };
+                let on = if on { "on" } else { "off" };
+                [&f.id, on, needs, &marks.join(", "), &f.name, &f.about].join("|")
+            })
+            .collect();
+        let list = format!("FEATURES=\"{}\"\n", expected.join("\n"));
+        assert!(script.contains(&list), "the installer should have:\n{list}");
+    }
 
     #[test]
     fn the_installer_offers_every_browser_in_order() {

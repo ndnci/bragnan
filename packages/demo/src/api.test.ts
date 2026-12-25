@@ -286,6 +286,40 @@ describe("writes stay in memory", () => {
     expect(await put("", careful)).toMatchObject({ mode: "careful" });
   });
 
+  it("a feature turned on in the list is on where its switch is", async () => {
+    const feature = (id: string, fixed: string | null = null) => ({
+      ...blank("InstanceFeature"),
+      id,
+      on: false,
+      fixed,
+    });
+    const features = { internet: false, browser: false, app_builds: false, workshop: false };
+    const api = make({
+      responses: {
+        "GET /api/v1/admin/features": recorded([
+          feature("internet"),
+          feature("browser"),
+          feature("openai_api"),
+          feature("web_search", "elsewhere"),
+        ]),
+        "GET /api/v1/admin/sandbox": recorded({ features, chosen: false }),
+      },
+    });
+    const put = (id: string, on: boolean) =>
+      api.handle("PUT", at(`/api/v1/admin/features/${id}`), JSON.stringify({ on }));
+    const on = async (answer: ReturnType<typeof put>) =>
+      ((await body(answer)) as { id: string; on: boolean }[]).filter((f) => f.on).map((f) => f.id);
+    expect(await on(put("openai_api", true))).toEqual(["openai_api"]);
+    // The browser goes with the internet access of programs.
+    expect(await on(put("browser", true))).toEqual(["internet", "browser", "openai_api"]);
+    expect(await body(api.handle("GET", at("/api/v1/admin/sandbox"), null))).toMatchObject({
+      features: { internet: true, browser: true },
+      chosen: true,
+    });
+    expect(await on(put("internet", false))).toEqual(["openai_api"]);
+    expect((await put("web_search", true)).status).toBeGreaterThanOrEqual(400);
+  });
+
   it("the models that create are kept, for their use only", async () => {
     const api = make();
     const chosen = { provider_id: "p1", model: "gpt-image-2" };

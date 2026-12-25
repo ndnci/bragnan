@@ -92,6 +92,7 @@ see [your computer](computers.md#without-a-window).
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen` |
 | `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |
+| `bragnan features` | what the instance can do and whether it is on, for its administrators; `features on browser`, `features off browser` |
 | `bragnan open` | opens the app, or one of its screens: `bragnan open local models` |
 | `bragnan places` | every screen of the app, with what does the same here |
 

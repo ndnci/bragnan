@@ -133,6 +133,11 @@ check "without the sandbox no browser is chosen" bash -c "! grep -q BRAGNAN_INST
 "$installer" install "${common[@]}" --url "$url" --dry-run --layout classic >"$log" 2>&1
 check "with --layout it says how the home screen is arranged" grep -q "would set: BRAGNAN_INSTALL_LAYOUT=classic" "$log"
 check "an unknown arrangement is refused" bash -c "! '$installer' install --dir '$dir' --layout upside-down --dry-run --yes >/dev/null 2>&1"
+"$installer" install "${common[@]}" --url "$url" --dry-run --features openai_api --no-features wake_phrase >"$log" 2>&1
+check "with --features and --no-features it says what is on and off" grep -q "would set: BRAGNAN_INSTALL_FEATURES=-wake_phrase,openai_api" "$log"
+"$installer" install "${common[@]}" --url "$url" --dry-run --no-sandbox --features browser >"$log" 2>&1
+check "without the sandbox, what runs in it stays off" bash -c "! grep -q BRAGNAN_INSTALL_FEATURES '$log'"
+check "an unknown feature is refused" bash -c "! '$installer' install --dir '$dir' --features teleport --dry-run --yes >/dev/null 2>&1"
 
 step "install"
 # Not counted: this one lives for a few minutes.

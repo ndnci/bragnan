@@ -34,6 +34,16 @@ its Conventional Commits.
   with a drawing of each (`--layout`). You can also ask Bragnan for another arrangement.
 - **In the terminal**, `bragnan settings layouts` draws them all and marks yours; `bragnan settings set layout classic` changes it.
 
+### Features, in one list
+- **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What
+  needs more than a switch has the way to its screen, and what cannot be changed says why. In the terminal: `bragnan features`,
+  `bragnan features on browser`.
+- **The installer asks what you want on from the start**: keep the choices of Bragnan, or tick a list with the arrows and the space bar
+  (`--features browser,workshop`, `--no-features wake_phrase`).
+- **Your assistant in other programs.** An editor, a chat app or a script made for OpenAI can talk to your Bragnan instead, with an
+  API token: it answers with what it knows of you and what it can do. It is off until an administrator turns it on
+  ([Bragnan in other programs](https://github.com/ndnci/bragnan/blob/main/docs/operations/openai-address.md)).
+
 ### The assistant knows Bragnan better
 - Ask it to change a limit: it finds the setting at once, tells you when what you want is already allowed, and says so when Bragnan
   has no such setting, instead of searching until its request is stopped.

@@ -336,6 +336,7 @@
       "addressDomain": "E-mail-domæne",
       "apps": "Apps",
       "kits": "Videnskabssæt",
+      "features": "Funktioner",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Tilsluttede tjenester",
@@ -11068,6 +11069,12 @@
         "build_work_mb": "Diskplads for en build",
         "build_work_mbHint": "Tømmes, når buildet er færdigt."
       },
+      "feature_openai_api": {
+        "name": "Andre programmer taler til Bragnan som til en model",
+        "about": "En adresse, der taler på samme måde som OpenAIs: en editor, en chat-app eller et script lavet til en model sender sine beskeder til Bragnan, som svarer med, hvad den ved og kan. Hvert program har brug for et API-token fra den person, det handler for.",
+        "value_on": "Til: hver person kan give et program et API-token",
+        "value_off": "Fra: adressen svarer ikke"
+      },
       "home_layout": {
         "name": "Arrangement af startskærmen",
         "about": "Hvordan startskærmen er arrangeret, for dem der ikke har valgt noget.",
@@ -11457,6 +11464,45 @@
       "both": "Op til {amount}, i {time}",
       "budgetAbout": "Hvad denne anmodning må bruge, og hvor længe den må arbejde. Tryk for at ændre det.",
       "budgetRemove": "Uden eget budget"
+    }
+  },
+  "features": {
+    "title": "Hvad denne Bragnan kan gøre",
+    "intro": "Alt, der kan slås til eller fra for alle her. Det, du slår fra, forsvinder for alle, og dets data forbliver. Bragnan ved, hvad der er slået fra, og foreslår det, når en anmodning har brug for det.",
+    "search": "Søg efter en funktion",
+    "none": "Ingen funktion matcher.",
+    "filter": "Vis",
+    "all": "Alle",
+    "on": "Til",
+    "off": "Fra",
+    "details": "Indstillinger",
+    "setUp": "Opsæt",
+    "experimental": "Eksperimentel",
+    "experimentalInfo": "De, der laver Bragnan, har ikke kunnet prøve det i virkeligheden endnu. Det er slået fra, indtil du vil have det. Fortæl dem, hvad du ser.",
+    "sensitive": "Følsom",
+    "sensitiveInfo": "Det åbner en vej ind eller lader noget ud. Bragnan slår det aldrig til fra en samtale: det gør du her.",
+    "turnedOn": "{name}: til",
+    "turnedOff": "{name}: fra",
+    "groups": {
+      "web": "På nettet",
+      "work": "Til at arbejde og skabe ting",
+      "voice": "Stemme",
+      "access": "Fra andre programmer"
+    },
+    "fixed": {
+      "elsewhere": "Det er opsat på sin egen skærm.",
+      "no_sandbox": "Det har brug for kodesandkassen, som denne server endnu ikke har.",
+      "not_offered": "Kodesandkassen på denne server tilbyder det endnu ikke.",
+      "server": "Den, der kører denne server, bestemmer det.",
+      "role": "Din rolle tillader dig ikke at ændre det."
+    },
+    "voice": {
+      "name": "Tale på denne server",
+      "about": "Hvad folk siger, og hvad der læses højt, forbliver på denne server i stedet for at gå gennem deres browser. Stemme fungerer uden det."
+    },
+    "openai_api": {
+      "how": "I programmet skal du vælge en “OpenAI-kompatibel” tjeneste, og derefter angive denne adresse, modellen {model} og et API-token.",
+      "token": "Opret et API-token"
     }
   },
   "kits": {

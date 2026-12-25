@@ -506,6 +506,23 @@ export const EFFECTS: Record<string, Effect> = {
     b.features = input;
     b.chosen = true;
   }),
+  // One list, but each feature keeps the switch it has (ADR-0157).
+  "PUT /api/v1/admin/features/{id}": (s, { input, params }) => {
+    const all = items(s.entries.get(`GET ${V1}/admin/features`)?.body);
+    const one = all.find((f) => f.id === params.id);
+    if (!one || one.fixed) return REFUSED;
+    one.on = input.on === true;
+    const sandbox = s.object(`${V1}/admin/sandbox`);
+    if (sandbox && isItem(sandbox.features) && text(one.id) in sandbox.features) {
+      const features: Item = { ...sandbox.features, [text(one.id)]: one.on };
+      // The browser reaches pages through the internet access of programs.
+      if (one.id === "browser" && one.on) features.internet = true;
+      if (one.id === "internet" && !one.on) features.browser = false;
+      Object.assign(sandbox, { features, chosen: true });
+      for (const f of all) if (text(f.id) in features) f.on = features[text(f.id)];
+    }
+    return all;
+  },
   "PUT /api/v1/admin/server/backups": settings("/admin/server", (b, { input }) => {
     b.backups = { ...(isItem(b.backups) ? b.backups : {}), ...input };
   }),

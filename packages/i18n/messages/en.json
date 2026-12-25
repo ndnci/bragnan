@@ -336,6 +336,7 @@
       "addressDomain": "Email domain",
       "apps": "Apps",
       "kits": "Science kits",
+      "features": "Features",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Connected services",
@@ -11068,6 +11069,12 @@
         "build_work_mb": "Disk space of a build",
         "build_work_mbHint": "Emptied when the build ends."
       },
+      "feature_openai_api": {
+        "name": "Other programs talk to Bragnan like to a model",
+        "about": "An address that speaks the way OpenAI’s does: an editor, a chat app or a script made for a model sends its messages to Bragnan, which answers with what it knows and can do. Each program needs an API token of the person it acts for.",
+        "value_on": "On: each person can give a program an API token",
+        "value_off": "Off: the address does not answer"
+      },
       "home_layout": {
         "name": "Arrangement of the home screen",
         "about": "How the home screen is arranged, for who chose nothing.",
@@ -11457,6 +11464,45 @@
       "both": "Up to {amount}, for {time}",
       "budgetAbout": "What this request may spend and how long it may work. Press to change it.",
       "budgetRemove": "Without a budget of its own"
+    }
+  },
+  "features": {
+    "title": "What this Bragnan can do",
+    "intro": "Everything that can be turned on or off for everyone here. What you turn off disappears for everyone, and its data stays. Bragnan knows what is off, and proposes it when a request needs it.",
+    "search": "Search a feature",
+    "none": "No feature matches.",
+    "filter": "Show",
+    "all": "All",
+    "on": "On",
+    "off": "Off",
+    "details": "Settings",
+    "setUp": "Set up",
+    "experimental": "Experimental",
+    "experimentalInfo": "The people who make Bragnan could not try it for real yet. It is off until you want it. Tell them what you see.",
+    "sensitive": "Sensitive",
+    "sensitiveInfo": "It opens a way in, or lets something out. Bragnan never turns it on from a conversation: you do, here.",
+    "turnedOn": "{name}: on",
+    "turnedOff": "{name}: off",
+    "groups": {
+      "web": "On the web",
+      "work": "To work and make things",
+      "voice": "Voice",
+      "access": "From other programs"
+    },
+    "fixed": {
+      "elsewhere": "It is set up on its own screen.",
+      "no_sandbox": "It needs the code sandbox, which this server does not have yet.",
+      "not_offered": "The code sandbox of this server does not offer it yet.",
+      "server": "Whoever runs this server decides it.",
+      "role": "Your role does not let you change it."
+    },
+    "voice": {
+      "name": "Speech on this server",
+      "about": "What people say and what is read aloud stay on this server, instead of going through their browser. Voice works without it."
+    },
+    "openai_api": {
+      "how": "In the program, choose an “OpenAI compatible” service, then give this address, the model {model} and an API token.",
+      "token": "Make an API token"
     }
   },
   "kits": {

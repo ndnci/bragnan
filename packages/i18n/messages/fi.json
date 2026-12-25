@@ -336,6 +336,7 @@
       "addressDomain": "Sähköpostiverkkotunnus",
       "apps": "Sovellukset",
       "kits": "Tiedesetit",
+      "features": "Ominaisuudet",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Yhdistetyt palvelut",
@@ -11068,6 +11069,12 @@
         "build_work_mb": "Koonnin levytila",
         "build_work_mbHint": "Tyhjennetään, kun koonti päättyy."
       },
+      "feature_openai_api": {
+        "name": "Muut ohjelmat puhuvat Bragnanille kuten mallille",
+        "about": "Osoite, joka puhuu samalla tavalla kuin OpenAI:n: editori, chattisovellus tai mallille tehty skripti lähettää viestinsä Bragnanille, joka vastaa sillä, mitä se tietää ja osaa. Jokainen ohjelma tarvitsee sen henkilön API-tunnuksen, jonka puolesta se toimii.",
+        "value_on": "Päällä: jokainen henkilö voi antaa ohjelmalle API-tunnuksen",
+        "value_off": "Pois päältä: osoite ei vastaa"
+      },
       "home_layout": {
         "name": "Kotisivun asettelu",
         "about": "Miten aloitusnäyttö on järjestetty, niille jotka eivät valinneet mitään.",
@@ -11457,6 +11464,45 @@
       "both": "Enintään {amount}, {time} ajaksi",
       "budgetAbout": "Mitä tämä pyyntö saa kuluttaa ja kuinka kauan se saa työskennellä. Paina vaihtaaksesi sitä.",
       "budgetRemove": "Ilman omaa budjettia"
+    }
+  },
+  "features": {
+    "title": "Mitä tämä Bragnan osaa",
+    "intro": "Kaikki, mikä voidaan kytkeä päälle tai poistaa käytöstä kaikille täällä. Se, minkä poistat käytöstä, katoaa kaikilta, ja sen tiedot säilyvät. Bragnan tietää, mikä on pois päältä, ja ehdottaa sitä, kun pyyntö tarvitsee sitä.",
+    "search": "Etsi ominaisuutta",
+    "none": "Yksikään ominaisuus ei täsmää.",
+    "filter": "Näytä",
+    "all": "Kaikki",
+    "on": "Päällä",
+    "off": "Pois",
+    "details": "Asetukset",
+    "setUp": "Määritä",
+    "experimental": "Kokeellinen",
+    "experimentalInfo": "Bragnanin tekijät eivät ole vielä voineet kokeilla sitä oikeasti. Se on pois päältä, kunnes haluat sen. Kerro heille, mitä näet.",
+    "sensitive": "Arkaluontoinen",
+    "sensitiveInfo": "Se avaa tien sisään tai päästää jotain ulos. Bragnan ei koskaan kytke sitä päälle keskustelusta: sinä teet sen täällä.",
+    "turnedOn": "{name}: päällä",
+    "turnedOff": "{name}: pois",
+    "groups": {
+      "web": "Verkossa",
+      "work": "Työskentelyyn ja tekemiseen",
+      "voice": "Ääni",
+      "access": "Muista ohjelmista"
+    },
+    "fixed": {
+      "elsewhere": "Se on määritetty omalla näytöllään.",
+      "no_sandbox": "Se tarvitsee koodihiekkalaatikon, jota tällä palvelimella ei vielä ole.",
+      "not_offered": "Tämän palvelimen koodihiekkalaatikko ei vielä tarjoa sitä.",
+      "server": "Kuka tahansa tätä palvelinta ylläpitää päättää siitä.",
+      "role": "Roolisi ei salli sinun muuttaa sitä."
+    },
+    "voice": {
+      "name": "Puhe tällä palvelimella",
+      "about": "Se, mitä ihmiset sanovat ja mitä luetaan ääneen, pysyy tällä palvelimella sen sijaan, että se kulkisi heidän selaimensa kautta. Ääni toimii ilman sitä."
+    },
+    "openai_api": {
+      "how": "Valitse ohjelmassa ”OpenAI-yhteensopiva” palvelu ja anna sitten tämä osoite, malli {model} ja API-tunnus.",
+      "token": "Luo API-tunnus"
     }
   },
   "kits": {

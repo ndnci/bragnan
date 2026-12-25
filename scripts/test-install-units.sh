@@ -267,6 +267,32 @@ docker run --rm --network none --add-host web:127.0.0.1 -e BRAGNAN_DOMAIN=http:/
 check "Caddy adds the address it saw after what the visitor wrote" grep -qx "seen=198.51.100.66, 127.0.0.1" "$log"
 check "and gives it alone when the visitor wrote none" grep -qxE "seen=,? ?127.0.0.1" "$log"
 
+echo "What is on from the start"
+# The questions alone, in a terminal of their own: the keys arrive as if somebody pressed them.
+{
+  sed -n '/^FEATURES="/,/"$/p;/^can_ask()/p;/^ask() /,/^}/p;/^F_ID=/,/^number_features()/p' deploy/install/install.sh | sed '$d'
+  sed -n '/^number_features() /,/^}/p' deploy/install/install.sh
+  cat <<'EOF'
+B="" D="" N="" YES=0 SANDBOX_ON=1 INSTALL_FEATURES="" INSTALL_NO_FEATURES=""
+say() { printf '%s\n' "$*"; }
+step() { say "$*"; }
+env_put() { say "set: $1=$2"; }
+before="$(stty -g </dev/tty)"
+features 1
+[ "$(stty -g </dev/tty)" = "$before" ] && say "the terminal is as it was"
+EOF
+} >"$tmp/features.sh"
+answers() { # terminal, keys
+  printf "$2" | TERM="$1" script -qec "stty rows 24 cols 80; bash -eu '$tmp/features.sh'" /dev/null >"$log" 2>&1
+}
+answers xterm '1\n'
+check "keeping the choices of Bragnan writes nothing" quiet_about "set:"
+answers xterm '2\n\033[B \033[B\033[B\033[B \n'
+check "a list is ticked with the arrows and the space bar" says "set: BRAGNAN_INSTALL_FEATURES=browser,-wake_phrase"
+check "and leaves the terminal as it was" says "the terminal is as it was"
+answers dumb '2\n2 5\n\n'
+check "a terminal that cannot draw it has numbers instead" says "set: BRAGNAN_INSTALL_FEATURES=browser,-wake_phrase"
+
 echo "The images of earlier versions"
 # The function alone, with a docker that has these images and these containers. The job of an update is a container
 # without a project.

@@ -336,6 +336,7 @@
       "addressDomain": "E-posta alan adı",
       "apps": "Uygulamalar",
       "kits": "Bilim setleri",
+      "features": "Özellikler",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Bağlı hizmetler",
@@ -11068,6 +11069,12 @@
         "build_work_mb": "Bir derlemenin disk alanı",
         "build_work_mbHint": "Derleme bittiğinde boşaltılır."
       },
+      "feature_openai_api": {
+        "name": "Diğer programlar Bragnan ile bir model gibi konuşur",
+        "about": "OpenAI'nin konuştuğu gibi konuşan bir adres: bir düzenleyici, bir sohbet uygulaması veya bir model için yapılmış bir betik, mesajlarını Bragnan'a gönderir, Bragnan da bildikleri ve yapabildikleriyle yanıt verir. Her program, adına hareket ettiği kişinin bir API belirtecine ihtiyaç duyar.",
+        "value_on": "Açık: her kişi bir programa bir API belirteci verebilir",
+        "value_off": "Kapalı: adres yanıt vermez"
+      },
       "home_layout": {
         "name": "Ana ekran düzeni",
         "about": "Hiçbir şey seçmeyenler için ana ekranın nasıl düzenlendiği.",
@@ -11457,6 +11464,45 @@
       "both": "{amount}'a kadar, {time} boyunca",
       "budgetAbout": "Bu isteğin ne harcayabileceği ve ne kadar süre çalışabileceği. Değiştirmek için basın.",
       "budgetRemove": "Kendi bütçesi olmadan"
+    }
+  },
+  "features": {
+    "title": "Bu Bragnan'ın yapabildikleri",
+    "intro": "Buradaki herkes için açılıp kapatılabilen her şey. Kapattığınız şey herkes için kaybolur ve verileri kalır. Bragnan neyin kapalı olduğunu bilir ve bir istek gerektirdiğinde bunu önerir.",
+    "search": "Bir özellik ara",
+    "none": "Eşleşen özellik yok.",
+    "filter": "Göster",
+    "all": "Tümü",
+    "on": "Açık",
+    "off": "Kapalı",
+    "details": "Ayarlar",
+    "setUp": "Kur",
+    "experimental": "Deneysel",
+    "experimentalInfo": "Bragnan'ı yapanlar henüz gerçekten deneyemedi. Siz isteyene kadar kapalıdır. Gördüklerinizi onlara anlatın.",
+    "sensitive": "Hassas",
+    "sensitiveInfo": "Bir giriş yolu açar veya bir şeyin dışarı çıkmasına izin verir. Bragnan onu asla bir konuşmadan açmaz: siz açarsınız, burada.",
+    "turnedOn": "{name}: açık",
+    "turnedOff": "{name}: kapalı",
+    "groups": {
+      "web": "Web'de",
+      "work": "Çalışmak ve bir şeyler yapmak için",
+      "voice": "Ses",
+      "access": "Diğer programlardan"
+    },
+    "fixed": {
+      "elsewhere": "Kendi ekranında ayarlanmıştır.",
+      "no_sandbox": "Bu sunucuda henüz bulunmayan kod kum havuzuna ihtiyaç duyar.",
+      "not_offered": "Bu sunucunun kod kum havuzu henüz bunu sunmuyor.",
+      "server": "Bu sunucuyu kim yönetiyorsa o karar verir.",
+      "role": "Rolünüz bunu değiştirmenize izin vermiyor."
+    },
+    "voice": {
+      "name": "Bu sunucuda konuşma",
+      "about": "İnsanların söyledikleri ve yüksek sesle okunanlar, tarayıcıları üzerinden gitmek yerine bu sunucuda kalır. Ses onsuz da çalışır."
+    },
+    "openai_api": {
+      "how": "Programda, “OpenAI uyumlu” bir hizmet seçin, ardından bu adresi, {model} modelini ve bir API belirtecini verin.",
+      "token": "API belirteci oluştur"
     }
   },
   "kits": {

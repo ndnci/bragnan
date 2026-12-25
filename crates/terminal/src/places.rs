@@ -154,6 +154,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/admin/memory", Api("GET /admin/embeddings")),
     ("/admin/apps", Api("GET /admin/apps/policy")),
     ("/admin/kits", Api("GET /admin/kits")),
+    ("/admin/features", Command("features")),
     ("/admin/services", Command("admin settings services")),
     ("/admin/chat-apps", Command("admin settings messaging")),
     ("/admin/github-app", Api("GET /admin/github")),
