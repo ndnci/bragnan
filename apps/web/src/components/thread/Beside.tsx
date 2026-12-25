@@ -10,7 +10,7 @@ export function Beside({ runId, question, busy }: { runId: string; question: str
   const t = useTranslations("thread");
   return (
     <div className="thread-exchange">
-      <Asked runId={runId} question={question} />
+      <Asked runId={runId} question={question} busy={busy} />
       <p className="thread-beside">
         {t("beside")}
         {busy ? (

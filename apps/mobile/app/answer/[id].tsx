@@ -45,11 +45,21 @@ export default function AnswerScreen() {
   const requests = topic.data?.requests ?? [];
   const at = requests.findIndex((r) => r.run_id === id);
   const ways = topicWays(requests, id);
+  /** What is read in its place if it is deleted. */
+  const beside = ways?.next ?? ways?.previous;
   return (
     <SafeAreaView edges={["bottom"]} style={[styles.whole, { backgroundColor: theme.bg }]}>
       <Stack.Screen options={{ title: topic.data?.title ?? "" }} />
       <ScrollView key={id} contentContainerStyle={styles.page}>
-        {request.data?.question && <Asked id={id}>{request.data.question}</Asked>}
+        {request.data?.question && (
+          <Asked
+            id={id}
+            busy={!view || !isTerminal(view.phase)}
+            onDeleted={() => (beside ? router.setParams({ id: beside.run_id }) : router.back())}
+          >
+            {request.data.question}
+          </Asked>
+        )}
         <Sent runId={id} />
         {!view || !isTerminal(view.phase) ? (
           <SkeletonRows />

@@ -19,7 +19,9 @@ import {
   useUsage,
 } from "@/lib/api";
 import type { Schemas } from "@bragnan/sdk";
+import { useCan } from "@/lib/access";
 import { fieldErrors } from "@/lib/errors";
+import { openRequestLimits } from "@/lib/showCard";
 import { formatMoney, formatPrice, toMicros } from "@bragnan/client/money";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
@@ -96,9 +98,30 @@ export function InstanceLimitsSettings() {
   return (
     <div className="flex flex-col gap-4">
       <Budgets everyone />
+      <OneRequest />
       <Prices everyone />
       <CurrencySettings />
     </div>
+  );
+}
+
+/** What one request may use is not an amount of money: it is set beside the models. */
+function OneRequest() {
+  const t = useTranslations("settings.budgets.oneRequest");
+  const to = useTranslations("options.requests");
+  const tt = useTranslations("settings.tabs");
+  if (!useCan("models")) return null;
+  return (
+    <Card
+      id="one-request"
+      title={to("title")}
+      intro={t("about", { tab: tt("providers") })}
+      actions={
+        <Button size="xs" variant="light" onClick={openRequestLimits}>
+          {t("open")}
+        </Button>
+      }
+    />
   );
 }
 

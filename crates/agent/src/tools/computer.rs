@@ -96,7 +96,8 @@ fn invalid(message: impl Into<String>) -> ToolError {
     ToolError::Invalid(message.into())
 }
 
-const COMPUTER_PROP: &str = "The computer's id, from computer_list; not needed when there is only one";
+const COMPUTER_PROP: &str =
+    "The computer's id or name, from computer_list; leave it out when there is only one";
 
 // ── computer_list ───────────────────────────────────────────────────────────
 
@@ -213,7 +214,7 @@ static FILES: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     parameters: json!({
         "type": "object",
         "properties": {
-            "computer": { "type": "string", "maxLength": 40, "description": COMPUTER_PROP },
+            "computer": { "type": "string", "maxLength": 80, "description": COMPUTER_PROP },
             "action": { "type": "string", "enum": ["list", "find", "read", "bring"] },
             "path": { "type": "string", "minLength": 1, "maxLength": 1024, "description": "The whole path of the folder or the file" },
             "words": { "type": "string", "minLength": 1, "maxLength": 200, "description": "For find: words the name contains" },
@@ -241,7 +242,7 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     parameters: json!({
         "type": "object",
         "properties": {
-            "computer": { "type": "string", "maxLength": 40, "description": COMPUTER_PROP },
+            "computer": { "type": "string", "maxLength": 80, "description": COMPUTER_PROP },
             "action": { "type": "string", "enum": ["write", "send", "make_folder", "move", "delete"] },
             "path": { "type": "string", "minLength": 1, "maxLength": 1024, "description": "For write, send and make_folder: the whole path of what is made" },
             "text": { "type": "string", "maxLength": LONGEST_TEXT, "description": "For write: the whole content" },
@@ -284,7 +285,7 @@ static RUN: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     parameters: json!({
         "type": "object",
         "properties": {
-            "computer": { "type": "string", "maxLength": 40, "description": COMPUTER_PROP },
+            "computer": { "type": "string", "maxLength": 80, "description": COMPUTER_PROP },
             "program": { "type": "string", "minLength": 1, "maxLength": 1024, "description": "The whole path of an allowed program" },
             "args": { "type": "array", "maxItems": 200, "items": { "type": "string", "maxLength": 4000 } },
             "folder": { "type": "string", "minLength": 1, "maxLength": 1024, "description": "The whole path of the folder it starts in" }
@@ -310,7 +311,7 @@ static LOOK: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     parameters: json!({
         "type": "object",
         "properties": {
-            "computer": { "type": "string", "maxLength": 40, "description": COMPUTER_PROP }
+            "computer": { "type": "string", "maxLength": 80, "description": COMPUTER_PROP }
         },
         "additionalProperties": false
     }),
@@ -339,7 +340,7 @@ static ACT: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     parameters: json!({
         "type": "object",
         "properties": {
-            "computer": { "type": "string", "maxLength": 40, "description": COMPUTER_PROP },
+            "computer": { "type": "string", "maxLength": 80, "description": COMPUTER_PROP },
             "action": { "type": "string", "enum": ["press", "fill", "click", "type", "keys", "scroll"] },
             "item": { "type": "integer", "minimum": 1, "maximum": 10_000, "description": "For press and fill: the number of the thing" },
             "name": { "type": "string", "maxLength": 300, "description": "For press and fill: its name, exactly as it was told, empty when it has none. For click: what is there" },
@@ -530,6 +531,21 @@ fn file_id(args: &Value) -> Result<Uuid, ToolError> {
         .ok_or_else(|| invalid("file_id is the id of a file of Files: use find_files."))
 }
 
+/// Which computer has this id, or this name when it is the only one to have it.
+fn named(mine: &[Computer], said: &str) -> Option<usize> {
+    let said = said.trim();
+    if let Ok(id) = Uuid::parse_str(said) {
+        return mine.iter().position(|c| c.id == id);
+    }
+    let same = |c: &Computer| {
+        c.name
+            .as_deref()
+            .is_some_and(|n| n.trim().to_lowercase() == said.to_lowercase())
+    };
+    let first = mine.iter().position(same)?;
+    (mine.iter().filter(|c| same(c)).count() == 1).then_some(first)
+}
+
 /// The computer the arguments name, or the only one there is.
 async fn computer(ctx: &ToolCtx, args: &Value) -> Result<Computer, ToolError> {
     let mut tx = ctx.db.scoped(ctx.scope).await?;
@@ -539,12 +555,15 @@ async fn computer(ctx: &ToolCtx, args: &Value) -> Result<Computer, ToolError> {
         return Err(none_connected());
     }
     match text(args, "computer") {
-        Some(id) => {
-            let id = Uuid::parse_str(id.trim()).ok();
-            mine.into_iter()
-                .find(|c| Some(c.id) == id)
-                .ok_or_else(|| invalid("No computer has this id: use computer_list."))
-        }
+        Some(said) => match named(&mine, said) {
+            Some(at) => Ok(mine.remove(at)),
+            None if mine.len() == 1 => Err(invalid(
+                "No computer is called that. There is only one: leave `computer` out.",
+            )),
+            None => Err(invalid(
+                "No single computer has this id or name: use computer_list.",
+            )),
+        },
         None if mine.len() == 1 => Ok(mine.remove(0)),
         None => Err(invalid(
             "The person has several computers: give the id of one, from computer_list.",

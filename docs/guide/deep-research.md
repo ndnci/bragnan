@@ -68,7 +68,8 @@ nobody can raise them from the request.
 
 ## The limits of the instance
 
-In **Administration → Options → Models**:
+In **Administration → Shared models → What one request may use** (a request that pauses at a limit has a button that
+opens it, for those who may change it):
 
 | Setting | Ordinary request | Deep research |
 |---|---|---|

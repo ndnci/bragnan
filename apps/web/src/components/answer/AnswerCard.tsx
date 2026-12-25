@@ -195,7 +195,7 @@ export function AnswerCard({
         <div ref={sheet} className="answer-sheet">
           {full && (
             <>
-              <Asked runId={runId} question={question} />
+              <Asked runId={runId} question={question} busy={!done} />
               {sent}
             </>
           )}

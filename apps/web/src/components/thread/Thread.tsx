@@ -21,6 +21,8 @@ const SOON = 800;
 /** What stays free above the request a thread opens at. */
 const ABOVE = 8;
 
+const OVER = new Set(["succeeded", "failed", "cancelled"]);
+
 const NONE_NEAR: {
   near: ReadonlySet<string>;
   /** How high those that left were. */
@@ -250,7 +252,7 @@ export function Thread({
                 />
               ) : (
                 <div className="thread-exchange" style={{ minHeight: heights.get(r.run_id) ?? 160 }}>
-                  <Asked runId={r.run_id} question={r.question} />
+                  <Asked runId={r.run_id} question={r.question} busy={!OVER.has(r.status)} />
                   <Waiting />
                 </div>
               )}

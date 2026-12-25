@@ -413,6 +413,16 @@ export function useResumeRun() {
   });
 }
 
+/** Takes up again a request that failed, with what it had already found: its conversation has it once. */
+export function useRetryRun() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & Schemas["RetryRequest"]) =>
+      unwrap(api.POST("/api/v1/runs/{id}/retry", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
+  });
+}
+
 /** A request as the server has it now: what it spent, and what it was given (ADR-0098). */
 export function useRunLimits(id: string, live: boolean, enabled = true) {
   return useQuery({
