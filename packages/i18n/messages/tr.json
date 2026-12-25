@@ -387,6 +387,10 @@
       "test": "Bağlantıyı test et",
       "testOk": "{count, plural, one {# model mevcut} other {# model mevcut}}",
       "default": "Varsayılan",
+      "ending": "{model}, varsayılan model, {date} tarihinde sona eriyor. Bu tarihten önce başka bir model seçin.",
+      "endingTitle": "Bu model yakında sona eriyor",
+      "over": "{model} varsayılan modeli {date} tarihinde sona erdi. Lütfen başka bir tane seçin.",
+      "overTitle": "Bu model sona erdi",
       "makeDefault": "Varsayılan olarak kullan",
       "enabled": "Etkin",
       "sharedBadge": "Paylaşılan",
@@ -3043,6 +3047,9 @@
       "task": {
         "reminder": "Hatırlatıcı",
         "assigned": "Size atandı"
+      },
+      "models": {
+        "ending": "Sona erecek bir model"
       },
       "person": {
         "birthday": "Doğum Günü",
@@ -9846,7 +9853,9 @@
       }
     },
     "readsPictures": "Resimleri okur.",
-    "textOnly": "Yalnızca metin okur, resimleri okumaz."
+    "textOnly": "Yalnızca metin okur, resimleri okumaz.",
+    "ends": "Hizmeti {date} tarihinde durduruluyor.",
+    "ended": "Hizmeti {date} tarihinde durduruldu."
   },
   "modelTrouble": {
     "title": "Özgün hata",
@@ -11995,6 +12004,7 @@
       "memory_ingest": "Bellek için bir dosyayı okuma",
       "memory_install_model": "Bellek arama modelini yükleme",
       "memory_sweep": "Belleği düzenleme",
+      "models_refresh": "Hizmetlerinizin hangi modelleri sunduğunu tekrar okuma",
       "notify_deliver": "Bildirim gönderme",
       "people_birthdays": "Doğum günlerini arama",
       "robot_step": "Bir robotu eğitme",

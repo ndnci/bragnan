@@ -387,6 +387,10 @@
       "test": "Testa anslutning",
       "testOk": "{count, plural, one {# modell tillgänglig} other {# modeller tillgängliga}}",
       "default": "Standard",
+      "ending": "{model}, standardmodellen, upphör {date}. Välj en annan innan dess.",
+      "endingTitle": "Denna modell upphör snart",
+      "over": "{model}, standardmodellen, avslutades den {date}. Välj en annan.",
+      "overTitle": "Denna modell har avslutats",
       "makeDefault": "Använd som standard",
       "enabled": "Aktiverad",
       "sharedBadge": "Delad",
@@ -3043,6 +3047,9 @@
       "task": {
         "reminder": "Påminnelse",
         "assigned": "Tilldelad dig"
+      },
+      "models": {
+        "ending": "En modell som upphör"
       },
       "person": {
         "birthday": "Födelsedag",
@@ -9846,7 +9853,9 @@
       }
     },
     "readsPictures": "Läser bilder.",
-    "textOnly": "Läser bara text, inte bilder."
+    "textOnly": "Läser bara text, inte bilder.",
+    "ends": "Dess tjänst stoppar den {date}.",
+    "ended": "Dess tjänst stoppade den {date}."
   },
   "modelTrouble": {
     "title": "Det ursprungliga felet",
@@ -11995,6 +12004,7 @@
       "memory_ingest": "Läser en fil för minnet",
       "memory_install_model": "Installerar minnessökningsmodellen",
       "memory_sweep": "Städar minnet",
+      "models_refresh": "Läser igen vilka modeller dina tjänster erbjuder",
       "notify_deliver": "Skickar aviseringar",
       "people_birthdays": "Letar efter födelsedagar",
       "robot_step": "Tränar en robot",

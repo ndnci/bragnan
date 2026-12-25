@@ -387,6 +387,10 @@
       "test": "연결 테스트",
       "testOk": "{count, plural, one {#개 모델 사용 가능} other {#개 모델 사용 가능}}",
       "default": "기본값",
+      "ending": "{model}, 기본 모델이 {date}에 종료됩니다. 그 날짜 이전에 다른 모델을 선택하세요.",
+      "endingTitle": "이 모델이 곧 종료됩니다",
+      "over": "{model} 기본 모델이 {date}에 종료되었습니다. 다른 모델을 선택하세요.",
+      "overTitle": "이 모델이 종료되었습니다",
       "makeDefault": "기본으로 사용",
       "enabled": "활성화됨",
       "sharedBadge": "공유됨",
@@ -3043,6 +3047,9 @@
       "task": {
         "reminder": "미리 알림",
         "assigned": "할당됨"
+      },
+      "models": {
+        "ending": "종료 예정인 모델"
       },
       "person": {
         "birthday": "생일",
@@ -9846,7 +9853,9 @@
       }
     },
     "readsPictures": "이미지를 읽습니다.",
-    "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다."
+    "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다.",
+    "ends": "서비스가 {date}에 중단됩니다.",
+    "ended": "서비스가 {date}에 중단되었습니다."
   },
   "modelTrouble": {
     "title": "원래 오류",
@@ -11995,6 +12004,7 @@
       "memory_ingest": "메모리용 파일 읽는 중",
       "memory_install_model": "메모리 검색 모델 설치",
       "memory_sweep": "메모리 정리",
+      "models_refresh": "서비스가 제공하는 모델을 다시 읽는 중",
       "notify_deliver": "알림을 전송합니다",
       "people_birthdays": "생일을 확인합니다",
       "robot_step": "로봇 훈련",

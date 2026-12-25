@@ -387,6 +387,10 @@
       "test": "Test forbindelse",
       "testOk": "{count, plural, one {# model tilgængelig} other {# modeller tilgængelige}}",
       "default": "Standard",
+      "ending": "{model}, standardmodellen, slutter den {date}. Vælg en anden før den dag.",
+      "endingTitle": "Denne model slutter snart",
+      "over": "{model}, standardmodellen, sluttede den {date}. Vælg en anden.",
+      "overTitle": "Denne model er slut",
       "makeDefault": "Brug som standard",
       "enabled": "Aktiveret",
       "sharedBadge": "Delt",
@@ -3043,6 +3047,9 @@
       "task": {
         "reminder": "Påmindelse",
         "assigned": "Tildelt til dig"
+      },
+      "models": {
+        "ending": "En model, der slutter"
       },
       "person": {
         "birthday": "Fødselsdag",
@@ -9846,7 +9853,9 @@
       }
     },
     "readsPictures": "Læser billeder.",
-    "textOnly": "Læser kun tekst, ikke billeder."
+    "textOnly": "Læser kun tekst, ikke billeder.",
+    "ends": "Dens service stopper den {date}.",
+    "ended": "Dens service stoppede den {date}."
   },
   "modelTrouble": {
     "title": "Den oprindelige fejl",
@@ -11995,6 +12004,7 @@
       "memory_ingest": "Læsning af en fil til hukommelsen",
       "memory_install_model": "Installation af hukommelsessøgningsmodellen",
       "memory_sweep": "Oprydning i hukommelsen",
+      "models_refresh": "Læser igen, hvilke modeller dine tjenester tilbyder",
       "notify_deliver": "Afsendelse af notifikationer",
       "people_birthdays": "Søgning efter fødselsdage",
       "robot_step": "Træning af en robot",
