@@ -1,4 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
+// What a person asks for in French. cspell:ignore météo
 //! The morning brief against a real database: one for each person, asked at its time in their language with
 //! what they ticked, changed only on its own screen, and quiet when the instance turned it off.
 

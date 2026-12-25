@@ -5062,6 +5062,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMorningBrief"];
+        /** Sets the brief up or changes it; it is on afterwards. */
+        put: operations["setMorningBrief"];
+        post?: never;
+        /** Removes the brief and its history. */
+        delete: operations["removeMorningBrief"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/identities": {
         parameters: {
             query?: never;
@@ -11047,7 +11065,8 @@ export interface components {
             next_run_at?: string | null;
             /**
              * @description `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
-             *     something), each with its messages in a subject of its own (ADR-0068).
+             *     something), each with its messages in a subject of its own (ADR-0068); `brief`: what matters
+             *     today (ADR-0159), set with `/me/brief`.
              */
             purpose: string;
             /** Format: date-time */
@@ -11408,6 +11427,13 @@ export interface components {
             /** Format: int64 */
             unpriced_calls: number;
         };
+        /** @enum {string} */
+        BriefDay: "MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU";
+        /**
+         * @description What the brief looks at.
+         * @enum {string}
+         */
+        BriefSource: "calendar" | "tasks" | "reminders" | "mail" | "inbox";
         /**
          * @description What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of
          *     the picture (CSS pixels of the page's viewport).
@@ -15256,6 +15282,27 @@ export interface components {
              */
             examples: number;
         };
+        MorningBrief: {
+            /**
+             * Format: uuid
+             * @description The automation it is: its history, its pause and "run now" are there.
+             */
+            automation_id: string;
+            days: components["schemas"]["BriefDay"][];
+            /** Format: date-time */
+            last_at?: string | null;
+            /** Format: date-time */
+            next_at?: string | null;
+            /** @description Not paused. */
+            on: boolean;
+            reads: components["schemas"]["BriefSource"][];
+            time: string;
+            timezone: string;
+            words?: string | null;
+        };
+        MyMorningBrief: {
+            brief?: components["schemas"]["MorningBrief"] | null;
+        };
         /** @description The role of the person of the transaction. */
         MyRole: components["schemas"]["RoleLimits"] & {
             capabilities: string[];
@@ -15395,6 +15442,15 @@ export interface components {
             invitation: components["schemas"]["Invitation"];
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
+        };
+        /** @description What a person chooses. */
+        NewMorningBrief: {
+            days: components["schemas"]["BriefDay"][];
+            reads: components["schemas"]["BriefSource"][];
+            /** @description `HH:MM`, in the time zone of the profile. */
+            time: string;
+            /** @description Something more to ask, in their own words. */
+            words?: string | null;
         };
         /** @description What a person asks for. */
         NewOwnAddress: {
@@ -32881,6 +32937,81 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Problem"];
                 };
+            };
+        };
+    };
+    getMorningBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyMorningBrief"];
+                };
+            };
+        };
+    };
+    setMorningBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewMorningBrief"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MorningBrief"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeMorningBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

@@ -2462,8 +2462,8 @@ test("morning brief: set up, sent by hand, found among the automations, then rem
   });
   await expect(list.getByRole("textbox", { name: "Something more" })).toHaveValue("The tide in Brest");
   await list.getByRole("button", { name: "Remove" }).click();
-  await page.getByRole("dialog").last().getByRole("button", { name: "Remove" }).click();
-  await expect(list.getByRole("list", { name: "Your automations" })).not.toContainText("Morning brief");
+  await page.getByRole("dialog", { name: "Are you sure?" }).getByRole("button", { name: "Remove" }).click();
+  await expect(list.getByRole("region", { name: "Your automations" })).not.toContainText("Morning brief");
   await page.keyboard.press("Escape");
 });
 

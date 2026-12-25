@@ -101,6 +101,7 @@ const LINES: &[(On, &str, Needs)] = &[
     // ── One's own account, and what stops something: always ──
     (Post, "/me/tokens", One(C::Api)),
     (Post, "/me/addresses", One(C::Connect)),
+    (Write, "/me/brief", One(C::Automations)),
     (All, "/me", Nothing),
     (All, "/auth", Nothing),
     (All, "/invitations/accept", Nothing),
@@ -178,7 +179,6 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/providers", Any(&[C::OwnModels, C::Models])),
     (Write, "/models/prices", Any(&[C::OwnModels, C::Models])),
     (Write, "/automations", One(C::Automations)),
-    (Write, "/me/brief", One(C::Automations)),
     (Write, "/workshop", One(C::Workshop)),
     (Post, "/apps/drafts/{id}/publish", One(C::Publish)),
     (Post, "/apps/drafts/{id}/submit", One(C::Publish)),

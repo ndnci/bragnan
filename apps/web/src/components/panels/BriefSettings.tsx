@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Checkbox, Chip, Switch, Textarea } from "@mantine/core";
+import { Button, Checkbox, Chip, Input, Switch, Textarea } from "@mantine/core";
 import { IconSend, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -18,6 +18,7 @@ import { fieldErrors } from "@/lib/errors";
 import { WEEKDAYS, type Weekday } from "@/lib/schedule";
 import { useUi } from "@/lib/store";
 import { TimeField } from "../DateField";
+import { DisabledReason, InfoBadge } from "../Explain";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 const SOURCES = ["calendar", "tasks", "reminders", "mail", "inbox"] as const;
@@ -77,6 +78,17 @@ function BriefForm({
   const [words, setWords] = useState(brief?.words ?? FIRST.words);
   const errors = fieldErrors(save.error, tc);
   const state = brief ? (brief.on ? "on" : "paused") : "off";
+  const next =
+    brief?.on && brief.next_at
+      ? t("next", {
+          when: format.dateTime(new Date(brief.next_at), {
+            dateStyle: "full",
+            timeStyle: "short",
+            timeZone: brief.timezone,
+          }),
+        })
+      : null;
+  const now = next ?? (brief ? t("pausedHint") : t("intro"));
 
   const submit = () =>
     save.mutate(
@@ -90,26 +102,20 @@ function BriefForm({
       title={t("title")}
       intro={t("intro")}
       actions={
-        <Badge variant="light" color={state === "on" ? "green" : state === "paused" ? "yellow" : "gray"}>
+        <InfoBadge
+          info={now}
+          variant="light"
+          color={state === "on" ? "green" : state === "paused" ? "yellow" : "gray"}
+        >
           {t(`state.${state}`)}
-        </Badge>
+        </InfoBadge>
       }
     >
       {brief && (
         <Switch
           color="accent"
           label={t("send")}
-          description={
-            brief.on && brief.next_at
-              ? t("next", {
-                  when: format.dateTime(new Date(brief.next_at), {
-                    dateStyle: "full",
-                    timeStyle: "short",
-                    timeZone: brief.timezone,
-                  }),
-                })
-              : t("pausedHint")
-          }
+          description={now}
           checked={brief.on}
           disabled={paused.isPending}
           onChange={() =>
@@ -125,12 +131,9 @@ function BriefForm({
         error={errors.time}
         className="max-w-[220px]"
       />
-      <div className="flex flex-col gap-2">
-        <span id="brief-days" className="text-sm font-medium">
-          {t("days")}
-        </span>
+      <Input.Wrapper label={t("days")} labelElement="div" error={errors.days}>
         <Chip.Group multiple value={days} onChange={(v) => setDays(v as Weekday[])}>
-          <div className="flex flex-wrap gap-2" role="group" aria-labelledby="brief-days">
+          <div className="my-1 flex flex-wrap gap-2" role="group" aria-label={t("days")}>
             {WEEKDAYS.map((d) => (
               <Chip key={d} value={d} size="xs" color="accent">
                 {tc(`automations.weekdays.${d}`)}
@@ -138,8 +141,7 @@ function BriefForm({
             ))}
           </div>
         </Chip.Group>
-        {errors.days && <p className="m-0 text-xs text-danger">{errors.days}</p>}
-      </div>
+      </Input.Wrapper>
       <Checkbox.Group
         label={t("reads")}
         description={t("readsHint")}
@@ -179,20 +181,22 @@ function BriefForm({
         </Button>
         {brief && (
           <>
-            <Button
-              variant="default"
-              leftSection={<IconSend size={14} aria-hidden="true" />}
-              loading={run.isPending}
-              disabled={!brief.on}
-              onClick={() =>
-                run.mutate(brief.automation_id, {
-                  onSuccess: () => notify.saved(t("sentNow")),
-                  onError: notify.error,
-                })
-              }
-            >
-              {t("sendNow")}
-            </Button>
+            <DisabledReason reason={brief.on ? null : t("pausedHint")}>
+              <Button
+                variant="default"
+                leftSection={<IconSend size={14} aria-hidden="true" />}
+                loading={run.isPending}
+                disabled={!brief.on}
+                onClick={() =>
+                  run.mutate(brief.automation_id, {
+                    onSuccess: () => notify.saved(t("sentNow")),
+                    onError: notify.error,
+                  })
+                }
+              >
+                {t("sendNow")}
+              </Button>
+            </DisabledReason>
             <Button
               variant="default"
               onClick={onClose ?? (() => go({ panel: "automations", automation: brief.automation_id }))}
@@ -205,7 +209,8 @@ function BriefForm({
               leftSection={<IconTrash size={14} aria-hidden="true" />}
               loading={remove.isPending}
               onClick={async () => {
-                if (!(await confirmAction({ message: t("removeConfirm"), confirmLabel: t("remove") }))) return;
+                if (!(await confirmAction({ message: t("removeConfirm"), confirmLabel: t("remove") })))
+                  return;
                 remove.mutate(undefined, { onError: notify.error });
               }}
             >
