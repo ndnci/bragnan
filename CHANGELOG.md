@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.12.1 — 2026-12-25
+
 ### Requests that fail
 - **Try again takes up the same request.** It goes on with what it had already found, in its place in the conversation, and your words
   are there once. Before, each press sent your request once more, and the next answers had to read every copy. Copies left by an
