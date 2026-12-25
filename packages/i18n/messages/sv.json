@@ -387,6 +387,8 @@
       "default": "Standard",
       "ending": "{model}, standardmodellen, upphör {date}. Välj en annan innan dess.",
       "endingTitle": "Denna modell upphör snart",
+      "over": "{model}, standardmodellen, avslutades den {date}. Välj en annan.",
+      "overTitle": "Denna modell har avslutats",
       "makeDefault": "Använd som standard",
       "enabled": "Aktiverad",
       "sharedBadge": "Delad",

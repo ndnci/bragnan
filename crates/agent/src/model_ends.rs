@@ -32,7 +32,11 @@ const PATIENCE: Duration = Duration::from_secs(20);
 
 /// The days left before `model` ends, when its service said when: none or less once it is over.
 fn days_left(model: &ModelInfo, today: Date) -> Option<i64> {
-    let ends = Date::parse(model.ends.as_deref()?, format_description!("[year]-[month]-[day]")).ok()?;
+    let ends = Date::parse(
+        model.ends.as_deref()?,
+        format_description!("[year]-[month]-[day]"),
+    )
+    .ok()?;
     Some((ends - today).whole_days())
 }
 
@@ -193,7 +197,9 @@ pub async fn tell(db: &Db, gone: &HashMap<Uuid, HashSet<String>>, today: Date) -
     let services: HashMap<Uuid, (String, String, HashMap<String, ModelInfo>)> = rows
         .into_iter()
         .map(|(id, kind, label, models)| {
-            let models: Vec<ModelInfo> = models.and_then(|m| serde_json::from_value(m).ok()).unwrap_or_default();
+            let models: Vec<ModelInfo> = models
+                .and_then(|m| serde_json::from_value(m).ok())
+                .unwrap_or_default();
             let models = models.into_iter().map(|m| (m.id.clone(), m)).collect();
             (id, (kind, label, models))
         })
@@ -229,7 +235,10 @@ pub async fn tell(db: &Db, gone: &HashMap<Uuid, HashSet<String>>, today: Date) -
             None => continue,
         };
         if let Some(instead) = listed.and_then(|m| m.instead.as_deref()) {
-            body = format!("{body} {}", fill(t.model_instead, &[("provider", label), ("model", instead)]));
+            body = format!(
+                "{body} {}",
+                fill(t.model_instead, &[("provider", label), ("model", instead)])
+            );
         }
         bragnan_notify::notify_system(
             db.system(),

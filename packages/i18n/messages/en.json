@@ -387,6 +387,8 @@
       "default": "Default",
       "ending": "{model}, the default model, ends on {date}. Choose another one before that day.",
       "endingTitle": "This model ends soon",
+      "over": "{model}, the default model, ended on {date}. Choose another one.",
+      "overTitle": "This model has ended",
       "makeDefault": "Use by default",
       "enabled": "Enabled",
       "sharedBadge": "Shared",

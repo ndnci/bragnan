@@ -122,7 +122,11 @@ pub async fn topics(client: &mut Client, out: Out) -> Result<()> {
 /// A model in a list, with the day its service stops it.
 fn named(m: &Value) -> String {
     let (name, ends) = (clean(text(m, "model")), clean(text(m, "ends")));
-    if ends.is_empty() { name } else { format!("{name} (ends {ends})") }
+    if ends.is_empty() {
+        name
+    } else {
+        format!("{name} (ends {ends})")
+    }
 }
 
 /// The model a person names, as the API wants it.
@@ -536,7 +540,10 @@ mod tests {
 
     #[test]
     fn a_model_that_ends_says_when() {
-        assert_eq!(named(&json!({ "model": "a", "ends": "2027-02-10" })), "a (ends 2027-02-10)");
+        assert_eq!(
+            named(&json!({ "model": "a", "ends": "2027-02-10" })),
+            "a (ends 2027-02-10)"
+        );
         assert_eq!(named(&json!({ "model": "a", "ends": null })), "a");
     }
 

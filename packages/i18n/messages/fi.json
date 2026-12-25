@@ -387,6 +387,8 @@
       "default": "Oletus",
       "ending": "{model}, oletusmalli, päättyy {date}. Valitse toinen ennen sitä päivää.",
       "endingTitle": "Tämä malli päättyy pian",
+      "over": "{model}, oletusmalli, päättyi {date}. Valitse toinen.",
+      "overTitle": "Tämä malli on päättynyt",
       "makeDefault": "Käytä oletuksena",
       "enabled": "Käytössä",
       "sharedBadge": "Jaettu",

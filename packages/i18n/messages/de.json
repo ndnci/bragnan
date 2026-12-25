@@ -387,6 +387,8 @@
       "default": "Standard",
       "ending": "{model}, das Standardmodell, endet am {date}. Wähle vor diesem Tag ein anderes aus.",
       "endingTitle": "Dieses Modell endet bald",
+      "over": "{model}, das Standardmodell, endete am {date}. Wähle ein anderes.",
+      "overTitle": "Dieses Modell ist beendet",
       "makeDefault": "Als Standard verwenden",
       "enabled": "Aktiv",
       "sharedBadge": "Geteilt",

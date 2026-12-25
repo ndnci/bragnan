@@ -387,6 +387,8 @@
       "default": "Par défaut",
       "ending": "{model}, le modèle par défaut, s’arrête le {date}. Choisissez-en un autre avant cette date.",
       "endingTitle": "Ce modèle s’arrête bientôt",
+      "over": "{model}, le modèle par défaut, est arrêté depuis le {date}. Choisissez-en un autre.",
+      "overTitle": "Ce modèle est arrêté",
       "makeDefault": "Utiliser par défaut",
       "enabled": "Activé",
       "sharedBadge": "Partagé",

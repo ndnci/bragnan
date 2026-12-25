@@ -441,9 +441,16 @@ function ProviderCard({
         )
       ) : (
         <div className="mt-3 flex flex-col gap-3">
-          {ending && (
-            <Alert color="yellow" icon={<IconAlertTriangle size={18} />} title={t("endingTitle")}>
-              {t("ending", { model: p.default_model ?? "", date: ending.date })}
+          {ending && ending.when !== "later" && (
+            <Alert
+              color="yellow"
+              icon={<IconAlertTriangle size={18} />}
+              title={t(ending.when === "over" ? "overTitle" : "endingTitle")}
+            >
+              {t(ending.when === "over" ? "over" : "ending", {
+                model: p.default_model ?? "",
+                date: ending.date,
+              })}
             </Alert>
           )}
           <div className="flex flex-wrap items-end gap-2">

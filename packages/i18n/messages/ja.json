@@ -387,6 +387,8 @@
       "default": "デフォルト",
       "ending": "{model}（デフォルトモデル）は{date}に終了します。それまでに別のモデルを選択してください。",
       "endingTitle": "このモデルは間もなく終了します",
+      "over": "{model}（デフォルトモデル）は{date}に終了しました。別のモデルを選択してください。",
+      "overTitle": "このモデルは終了しました",
       "makeDefault": "デフォルトで使用",
       "enabled": "有効",
       "sharedBadge": "共有中",

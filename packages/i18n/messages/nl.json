@@ -387,6 +387,8 @@
       "default": "Standaard",
       "ending": "{model}, het standaardmodel, eindigt op {date}. Kies voor die dag een ander model.",
       "endingTitle": "Dit model eindigt binnenkort",
+      "over": "{model}, het standaardmodel, is beëindigd op {date}. Kies een andere.",
+      "overTitle": "Dit model is beëindigd",
       "makeDefault": "Standaard gebruiken",
       "enabled": "Ingeschakeld",
       "sharedBadge": "Gedeeld",

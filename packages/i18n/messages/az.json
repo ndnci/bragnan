@@ -387,6 +387,8 @@
       "default": "Varsayılan",
       "ending": "{model}, standart model, {date} tarixində bitir. O gündən əvvəl başqa birini seçin.",
       "endingTitle": "Bu model tezliklə bitir",
+      "over": "{model}, standart model, {date} tarixində sona çatdı. Başqa birini seçin.",
+      "overTitle": "Bu model sona çatdı",
       "makeDefault": "Varsayılan olaraq istifadə et",
       "enabled": "Aktiv",
       "sharedBadge": "Paylaşılan",

@@ -264,7 +264,10 @@ mod tests {
             (json!({"shutdown_date": null}), None),
             (json!({"expiration_date": "2027-01-28"}), Some("2027-01-28")),
             (json!({"deprecation": "2027-03-31T12:00:00Z"}), Some("2027-03-31")),
-            (json!({"retires_at": "2027-05-01T00:00:00Z", "deprecated_at": "2026-12-01T00:00:00Z"}), Some("2027-05-01")),
+            (
+                json!({"retires_at": "2027-05-01T00:00:00Z", "deprecated_at": "2026-12-01T00:00:00Z"}),
+                Some("2027-05-01"),
+            ),
             (json!({"expiration_date": "next year"}), None),
             (json!({"id": "a"}), None),
         ] {

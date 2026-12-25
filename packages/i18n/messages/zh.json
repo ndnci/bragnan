@@ -387,6 +387,8 @@
       "default": "默认",
       "ending": "{model}（默认模型）将于 {date} 结束。请在当天之前选择另一个模型。",
       "endingTitle": "此模型即将结束",
+      "over": "{model}（默认模型）已于 {date} 结束。请选择其他模型。",
+      "overTitle": "此模型已结束",
       "makeDefault": "默认使用",
       "enabled": "已启用",
       "sharedBadge": "共享",

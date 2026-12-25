@@ -387,6 +387,8 @@
       "default": "Predefinido",
       "ending": "{model}, o modelo padrão, termina em {date}. Escolha outro antes desse dia.",
       "endingTitle": "Este modelo termina em breve",
+      "over": "{model}, o modelo padrão, terminou em {date}. Escolha outro.",
+      "overTitle": "Este modelo terminou",
       "makeDefault": "Usar por predefinição",
       "enabled": "Ativado",
       "sharedBadge": "Partilhado",

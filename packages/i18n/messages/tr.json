@@ -387,6 +387,8 @@
       "default": "Varsayılan",
       "ending": "{model}, varsayılan model, {date} tarihinde sona eriyor. Bu tarihten önce başka bir model seçin.",
       "endingTitle": "Bu model yakında sona eriyor",
+      "over": "{model} varsayılan modeli {date} tarihinde sona erdi. Lütfen başka bir tane seçin.",
+      "overTitle": "Bu model sona erdi",
       "makeDefault": "Varsayılan olarak kullan",
       "enabled": "Etkin",
       "sharedBadge": "Paylaşılan",

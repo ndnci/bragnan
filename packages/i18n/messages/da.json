@@ -387,6 +387,8 @@
       "default": "Standard",
       "ending": "{model}, standardmodellen, slutter den {date}. Vælg en anden før den dag.",
       "endingTitle": "Denne model slutter snart",
+      "over": "{model}, standardmodellen, sluttede den {date}. Vælg en anden.",
+      "overTitle": "Denne model er slut",
       "makeDefault": "Brug som standard",
       "enabled": "Aktiveret",
       "sharedBadge": "Delt",
