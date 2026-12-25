@@ -44,6 +44,7 @@ import { Projection } from "@bragnan/presence/projection";
 import type { PresenceState } from "@bragnan/presence/states";
 import { signalUniverse } from "@bragnan/presence/universe";
 import { forget } from "@/attach";
+import { useDeleted } from "@/deleted";
 import { useCards, useInboxCount, useInFront, type Opened, useSeen } from "@/board";
 import { useLayout } from "@/layout";
 import { useChoices } from "@/phone";
@@ -339,16 +340,18 @@ export default function Chat() {
     };
   };
 
-  /** A request was deleted: the others stay, and what is asked next goes on from the last of them. */
-  const deleted = (runId: string) => {
+  /** A request was deleted, here or on the screen of its answer: the others stay, and what is asked next goes on from
+   *  the last of them. */
+  useDeleted((runId) => {
     const left = turns.filter((x) => x.runId !== runId);
+    if (left.length === turns.length) return;
     const end = left.at(-1);
     if (!end) return leave();
     follows.current.get(runId)?.abort();
     setTurns((ts) => ts.filter((x) => x.runId !== runId));
     setPage((p) => (p === runId ? null : p));
     setConversation(end.conversation);
-  };
+  });
 
   const openCard = async (card: Opened) => {
     leave();
@@ -802,11 +805,7 @@ export default function Chat() {
                   }}
                 >
                   {!!turn.text && (
-                    <Asked
-                      id={turn.runId}
-                      busy={!isTerminal(turn.view.phase)}
-                      onDeleted={() => deleted(turn.runId)}
-                    >
+                    <Asked id={turn.runId} busy={!isTerminal(turn.view.phase)}>
                       {turn.text}
                     </Asked>
                   )}
