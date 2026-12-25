@@ -16,10 +16,6 @@ its Conventional Commits.
   API token: it answers with what it knows of you and what it can do. It is off until an administrator turns it on
   ([Bragnan in other programs](https://github.com/ndnci/bragnan/blob/main/docs/operations/openai-address.md)).
 
-### The home screen
-- **Bragnan helps you choose.** In the window of the arrangements, write what you like in your own words, then **Ask Bragnan**: it shows the
-  ones that suit you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
-
 ### Your requests
 - Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
 
