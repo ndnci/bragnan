@@ -193,6 +193,10 @@ pub fn of_listed(m: &Value) -> Vec<ModelUse> {
         }
     } else if let Some(tags) = words("/metadata/tags") {
         tags.iter().filter_map(|w| word(w)).collect()
+    } else if id.starts_with("gpt-audio") {
+        // OpenAI's own list gives names alone. Bragnan has it read aloud, which another service that
+        // passes it on may not allow.
+        vec![ModelUse::Speech]
     } else {
         by_name(id)
     };
@@ -257,6 +261,7 @@ mod tests {
             ("black-forest-labs/FLUX.2-pro", ModelUse::Image),
             ("lyria-4", ModelUse::Music),
             ("gpt-4o-mini-tts", ModelUse::Speech),
+            ("gpt-transcribe", ModelUse::Transcription),
             ("whisper-large-v3", ModelUse::Transcription),
             ("text-embedding-3-large", ModelUse::Embedding),
         ] {
@@ -309,6 +314,7 @@ mod tests {
         );
         assert_eq!(of(json!({"id": "a", "metadata": {"tags": []}})), [ModelUse::Chat]);
         assert_eq!(of(json!({"id": "plain"})), [ModelUse::Chat]);
+        assert_eq!(of(json!({"id": "gpt-audio-1.5"})), [ModelUse::Speech]);
         let made = |id: &str, m: &[&str]| of(json!({"id": id, "architecture": {"output_modalities": m}}));
         assert_eq!(
             made("google/lyria-4", &["text", "audio"]),

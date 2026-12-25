@@ -110,6 +110,25 @@ async fn server() -> String {
             }),
         )
         .route(
+            "/openai-voice/v1/audio/transcriptions",
+            post(|body: axum::body::Bytes| async move {
+                let text = String::from_utf8_lossy(&body);
+                assert!(text.contains("gpt-transcribe") && text.contains("name=\"languages[]\""));
+                assert!(!text.contains("name=\"language\"") && !text.contains("whisper"));
+                r#"{"text":"Bonjour","languages":[{"code":"fr"}]}"#
+            }),
+        )
+        .route(
+            "/openai-voice/v1/chat/completions",
+            post(|body: String| async move {
+                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+                assert_eq!(v["audio"], serde_json::json!({ "voice": "marin", "format": "mp3" }));
+                assert_eq!(v["modalities"], serde_json::json!(["text", "audio"]));
+                assert_eq!((&v["store"], &v["messages"][1]["content"]), (&false.into(), &"Salut".into()));
+                r#"{"choices":[{"message":{"role":"assistant","audio":{"data":"SUQz","transcript":"Salut"}}}]}"#
+            }),
+        )
+        .route(
             "/anthropic-tools/v1/messages",
             post(|| async {
                 sse(concat!(
@@ -532,6 +551,32 @@ async fn embeddings_transcription_and_speech() {
         .await
         .unwrap();
     assert_eq!((s.mime.as_str(), s.audio.len()), ("audio/mpeg", 4));
+
+    // OpenAI's own service stops these models: the ones that replace them are asked, in their own ways.
+    let openai = build(
+        cfg(ProviderKind::Openai, format!("{base}/openai-voice/v1"), Some(KEY)),
+        Mode::Production,
+    )
+    .unwrap();
+    let s = openai
+        .speak(SpeechRequest {
+            model: "gpt-4o-mini-tts".into(),
+            text: "Salut".into(),
+            voice: "marin".into(),
+        })
+        .await
+        .unwrap();
+    assert_eq!((s.mime.as_str(), s.audio.as_slice()), ("audio/mpeg", &b"ID3"[..]));
+    let t = openai
+        .transcribe(TranscribeRequest {
+            model: "whisper-1".into(),
+            audio: b"RIFFAUDIO".to_vec(),
+            mime: "audio/webm".into(),
+            language: Some("fr".into()),
+        })
+        .await
+        .unwrap();
+    assert_eq!(t.text, "Bonjour");
 
     let g = build(
         cfg(ProviderKind::Gemini, format!("{base}/gemini/v1beta"), Some(KEY)),
