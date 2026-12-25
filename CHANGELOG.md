@@ -75,6 +75,11 @@ its Conventional Commits.
   spent… They answer at once and cost nothing. In the other apps, `help` writes the list.
 - **`/stop` now stops the answer being prepared. `/unlink` unlinks the chat**, which `/stop` did until now.
 - `/new` starts a new conversation without leaving the chat.
+- **Send voice messages, pictures and files from your chat app**: a voice message is written down and answered, pictures and documents
+  are read and kept in Files → From chats, and several pictures sent together are one request. In every app but Teams, Nextcloud Talk,
+  IRC and XMPP. On Slack and Feishu, your administrator adds one permission first
+  ([how](https://github.com/ndnci/bragnan/blob/main/docs/operations/chat-apps.md)).
+- A long voice recording from an iPhone is no longer heard as silence by the voice service of the instance.
 
 ### Your requests
 - **A past request opens at once, with its answer.** It no longer goes through its steps again as if it were being done, and going back to

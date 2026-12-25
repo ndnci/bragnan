@@ -353,6 +353,20 @@ impl Process {
             usage_detail_days: cfg.usage_detail_days,
         })
         .register(bragnan_worker::task_jobs::Reminders)
+        .register(bragnan_worker::chat_jobs::Receive(
+            bragnan_agent::chat_files::Receiver {
+                db: self.queue.db().clone(),
+                clients: chats.clone(),
+                stores: stores.clone(),
+                limits: bragnan_files::Limits {
+                    default_quota: cfg.files.default_quota_bytes,
+                    scanning: cfg.files.clamav_addr.is_some(),
+                },
+                envelope: envelope.clone(),
+                mode: cfg.mode,
+                voice: bragnan_agent::voice_local::LocalVoice::from_config(cfg),
+            },
+        ))
         .register(bragnan_worker::sandbox_jobs::BuildImage {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),

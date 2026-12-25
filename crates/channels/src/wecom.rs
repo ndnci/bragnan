@@ -13,6 +13,10 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Duration;
 
+use aws_lc_rs::cipher::{AES_256, DecryptingKey, DecryptionContext, UnboundCipherKey};
+use aws_lc_rs::iv::FixedLength;
+use base64::engine::general_purpose::{GeneralPurpose, NO_PAD};
+use base64::{Engine, alphabet};
 use bragnan_core::config::{Config, WecomConfig};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_net::Policy;
@@ -23,7 +27,7 @@ use tokio::time::Instant;
 
 use crate::channel::{About, Channel, ChatChannel, Fut};
 use crate::socket::{self, Read};
-use crate::{Inbound, Kind, Outgoing, unavailable};
+use crate::{Attached, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "wecom",
@@ -35,6 +39,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: Some(24),
     batches: false,
     buttons: false,
@@ -118,6 +123,14 @@ pub fn parse(frame: &Value) -> Option<Inbound> {
             },
             None => Kind::Other,
         },
+        (Some(t @ ("image" | "file")), _) => {
+            // The file is encrypted with a key of its own, given beside its address.
+            let (url, key) = (b[t]["url"].as_str(), b[t]["aeskey"].as_str());
+            let file = url
+                .zip(key)
+                .and_then(|(u, k)| Attached::new(Some(&format!("{k} {u}"))));
+            Kind::said("", "", file.into_iter().collect())
+        }
         _ => Kind::Other,
     };
     Some(Inbound {
@@ -126,6 +139,24 @@ pub fn parse(frame: &Value) -> Option<Inbound> {
         lang: None,
         kind,
     })
+}
+
+/// A file as it was before WeCom encrypted it: AES-256 in CBC mode, the start of the key as the first
+/// block, filled up to a multiple of 32 bytes.
+fn opened(key: &str, mut sealed: Vec<u8>) -> Option<Vec<u8>> {
+    // 43 characters without their padding, whose last bits mean nothing.
+    let lenient = GeneralPurpose::new(&alphabet::STANDARD, NO_PAD.with_decode_allow_trailing_bits(true));
+    let key = lenient.decode(key.trim_end_matches('=')).ok()?;
+    let iv: [u8; 16] = key.get(..16)?.try_into().ok()?;
+    let cipher = DecryptingKey::cbc(UnboundCipherKey::new(&AES_256, &key).ok()?).ok()?;
+    let context = DecryptionContext::Iv128(FixedLength::from(iv));
+    let len = cipher.decrypt(&mut sealed, context).ok()?.len();
+    let fill = usize::from(*sealed.get(len.checked_sub(1)?)?);
+    if !(1..=32).contains(&fill) || fill > len {
+        return None;
+    }
+    sealed.truncate(len - fill);
+    Some(sealed)
 }
 
 async fn exchange(
@@ -268,6 +299,22 @@ impl ChatChannel for Wecom {
 
     /// Subscribing would take the connection from the worker that holds it: only the setup is
     /// checked here, and WeCom checks the BotID and Secret when the worker connects.
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let (key, url) = file
+                .id
+                .split_once(' ')
+                .ok_or_else(|| Error::field("file", "invalid"))?;
+            let sealed = crate::media::at_address(url, Policy::PublicOnly, "WeCom", max + 32).await?;
+            opened(key, sealed).ok_or_else(|| unavailable("WeCom"))
+        })
+    }
+
     fn check(&self) -> Fut<'_, Result<(), Error>> {
         Box::pin(async { Ok(()) })
     }
@@ -301,6 +348,27 @@ mod tests {
                 "body": { "msgid": "MSGID", "aibotid": "aib1", "chattype": chattype,
                           "from": { "userid": "zhangsan" }, "msgtype": "text",
                           "text": { "content": " link 123456 " } } })
+    }
+
+    #[test]
+    fn a_file_is_opened_with_the_key_beside_it() {
+        use aws_lc_rs::cipher::{EncryptingKey, EncryptionContext};
+        let raw = [7u8; 32];
+        let key = base64::engine::general_purpose::STANDARD_NO_PAD.encode(raw);
+        let mut data = b"%PDF-1.7 a small file".to_vec();
+        let fill = 32 - data.len() % 32;
+        data.extend(std::iter::repeat_n(u8::try_from(fill).unwrap_or(0), fill));
+        let iv: [u8; 16] = [7; 16];
+        let cipher = UnboundCipherKey::new(&AES_256, &raw).and_then(EncryptingKey::cbc);
+        let cipher = cipher.unwrap_or_else(|_| panic!("key"));
+        let sealed = cipher.less_safe_encrypt(&mut data, EncryptionContext::Iv128(FixedLength::from(iv)));
+        assert!(sealed.is_ok());
+        assert_eq!(
+            opened(&key, data.clone()).as_deref(),
+            Some(&b"%PDF-1.7 a small file"[..])
+        );
+        assert_eq!(opened("short", data.clone()), None);
+        assert_eq!(opened(&key, vec![1; 7]), None);
     }
 
     #[test]

@@ -4,15 +4,47 @@
 //!   one that is polled (Telegram without a webhook secret) is polled by one worker at a time
 //!   (a PostgreSQL advisory lock per chat app).
 //! - Menu: the commands are given to the chat apps that show them beside their message box.
+//! - Receive: voice messages, pictures and files are fetched, then their request starts (ADR-0184).
 //! - Relay, every two seconds: answers of finished runs and approval requests go back to chats.
 
 use std::sync::Arc;
 use std::time::Duration;
 
+use bragnan_agent::chat_files::{RECEIVE_KIND, Receiver};
 use bragnan_agent::{chat, chat_commands};
 use bragnan_channels::{ChatChannel, Clients};
 use bragnan_db::{Db, sqlx};
+use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
+use serde::Deserialize;
 use tokio_util::sync::CancellationToken;
+use uuid::Uuid;
+
+#[derive(Deserialize)]
+struct Received {
+    id: Uuid,
+    link_id: Uuid,
+}
+
+/// The files of a chat message.
+pub struct Receive(pub Receiver);
+
+impl Handler for Receive {
+    fn kind(&self) -> &'static str {
+        RECEIVE_KIND
+    }
+
+    fn handle(&self, job: ClaimedJob, _ctx: JobContext) -> HandlerFuture {
+        let receiver = self.0.clone();
+        Box::pin(async move {
+            let r: Received =
+                serde_json::from_value(job.payload).map_err(|e| JobError::Permanent(e.to_string()))?;
+            receiver
+                .receive(r.id, r.link_id)
+                .await
+                .map_err(|e| JobError::Retryable(e.message))
+        })
+    }
+}
 
 /// The advisory lock held by the worker that polls a chat app: "brag" then a hash of its name.
 fn poll_lock(channel: &str) -> i64 {

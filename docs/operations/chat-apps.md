@@ -45,6 +45,12 @@ Bragnan gives Telegram, Discord, Messenger and WhatsApp the list of [its command
 itself each time it starts: there is nothing to enter in BotFather or in a developer portal. A list written there by
 hand is replaced. WhatsApp has only one language for everyone: the one most people of the instance use.
 
+Voice messages, pictures and files are read in every app but Microsoft Teams, Nextcloud Talk, IRC and XMPP
+([what people see](../guide/chat-apps.md#voice-messages-pictures-and-files), ADR-0184). The worker fetches them, 20 MB each at
+most. Two apps need a permission more than before: `files:read` on Slack and `im:message:readonly` on Feishu / Lark (below).
+Voice messages need something that listens: the instance's own voice service with a model
+([Voice](voice.md)), or the provider each person chose.
+
 An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
 below: what is entered is checked with the service, sealed, and used at once. For the apps that call
 this instance, the card shows the webhook address to give the service. The same settings can be
@@ -130,12 +136,15 @@ never identifies more than once a minute. Mentions in answers never ping anyone.
 
 1. Create an app at [api.slack.com/apps](https://api.slack.com/apps) and turn on **Socket Mode**; it
    makes an app-level token (`xapp-…`) with `connections:write`.
-2. In **OAuth & Permissions**, add the bot scopes `chat:write`, `im:history`, `files:write` and
+2. In **OAuth & Permissions**, add the bot scopes `chat:write`, `im:history`, `files:read`, `files:write` and
    `users:read`, then install the app to the workspace: copy the bot token (`xoxb-…`).
 3. In **App Home**, turn on the Messages tab. In **Event Subscriptions**, subscribe the bot to
    `message.im`. Turn on **Interactivity** (with Socket Mode, no request address is needed).
 4. Enter both tokens under Slack, or set `BRAGNAN_SLACK_BOT_TOKEN_FILE` and
    `BRAGNAN_SLACK_APP_TOKEN_FILE`.
+
+An app made before `files:read` was asked: add that scope, then press **Reinstall to Workspace**. Until then text
+works, and a file sent there is answered with “I could not receive this file”.
 
 The worker opens the Socket Mode connection and acknowledges each event at once; buttons work there
 too. Nothing needs to reach this instance from the internet.
@@ -311,7 +320,8 @@ Signal has no API for bots: the assistant speaks as a Signal account through
 
 People are known by their Signal account, which stays when they change their number. Only
 one-to-one messages are read: groups, and what the phone itself sends, are left alone. Answers keep
-their bold, italics and code; questions are numbered. **Keep signal-cli recent**: Signal stops
+their bold, italics and code; questions are numbered. signal-cli keeps the files people send in the volume
+`signal_data`, beside what Bragnan put in Files, and does not delete them by itself. **Keep signal-cli recent**: Signal stops
 accepting releases a few months old, and each Bragnan release brings the current one.
 
 ## IRC
@@ -399,8 +409,9 @@ A bot of an app of your organization, on [Feishu](https://open.feishu.cn/app) or
 China, on [Lark](https://open.larksuite.com/app).
 
 1. In the developer console, create an app of your organization (a custom app), add the **bot**
-   feature, and give it the permissions `im:message.p2p_msg:readonly` (read direct messages) and
-   `im:message:send_as_bot` (send messages as the bot).
+   feature, and give it the permissions `im:message.p2p_msg:readonly` (read direct messages),
+   `im:message:readonly` (get the pictures and files of these messages) and `im:message:send_as_bot`
+   (send messages as the bot).
 2. Under **Events and callbacks → Encryption strategy**, set an **Encrypt Key**: Bragnan refuses calls
    that are not encrypted and signed with it.
 3. Under **Events and callbacks**, choose to send events to your server, at

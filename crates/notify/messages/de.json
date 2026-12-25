@@ -178,6 +178,13 @@
     "failed_because": "Ich konnte dies nicht abschließen: {error}",
     "reply_number": "Antworte mit der Nummer deiner Antwort.",
     "encrypted": "Ich kann verschlüsselte Nachrichten nicht lesen. Starte eine neue Unterhaltung mit mir, bei der die Verschlüsselung deaktiviert ist.",
+    "not_read": "Ich lese hier Textnachrichten, Sprachnachrichten, Bilder und Dateien, aber nicht diese.",
+    "too_many_files": "Ich nehme {max} Dateien auf einmal. Ausgelassen: {count}. Sende sie nach meiner Antwort erneut.",
+    "file_too_big": "Eine hier gesendete Datei darf maximal {max} MB groß sein. Füge eine größere in Bragnan hinzu: {url}",
+    "file_failed": "Ich konnte diese Datei nicht empfangen: {name}. Sende sie erneut oder füge sie in Bragnan hinzu: {url}",
+    "no_voice": "Ich kann noch keine Sprachnachrichten anhören. Wähle hier aus, wer sie anhört: {url}",
+    "voice_failed": "Ich konnte deine Sprachnachricht nicht anhören. {error}",
+    "heard_nothing": "Ich habe in deiner Sprachnachricht nichts gehört.",
     "commands": {
       "new": "Eine neue Unterhaltung beginnen",
       "stop": "Anhalten, was hier gerade getan wird",

@@ -553,6 +553,13 @@ chat webhooks directly.
 - Mattermost would call this instance for its buttons without signing the call: buttons are not
   used there; a question is numbered and answered by a number, read only from the linked chat that
   got the question, within a day.
+- Voice messages, pictures and files (ADR-0184) are fetched only for a linked chat, by the worker, after the
+  update was checked: 20 MB each and 10 a request at most, whatever size the app announced. An address given
+  by the app is reached through the egress guard, and the key of the bot is sent only to the app's own hosts,
+  never to an address a message names (a Slack file kept elsewhere is left out). These addresses often open
+  the file by themselves: they are never logged, and leave the database when the request starts. What is
+  received is a file like any other: scanned when a scanner is set, counted in the quota, and read as data,
+  never as instructions.
 - A message from a linked chat has the person's permissions only. An approval button is decided in
   the chat owner's scope, once; approvals from a chat can be turned off per chat. What an answer
   holds is escaped for each app (Markdown, Slack's marks, HTML for Matrix), so that a page the
@@ -564,7 +571,8 @@ act as the person within their permissions, and approve from the chat unless tur
 **Tested** (`crates/agent/tests/chat.rs`, `crates/api/tests/chats.rs`): unknown chats, wrong and
 used codes, a forged button from another person's chat, a missing or wrong secret token, a
 missing or wrong signature, a retried update, and a number answering a question of another chat;
-`crates/channels` tests that each app reads only direct messages of one person and escapes answers.
+`crates/agent/tests/chat_files.rs`: a chat that is not linked, a file too large, a full storage, what waits
+seen by nobody else; `crates/channels` tests that each app reads only direct messages of one person and escapes answers.
 
 ### Malicious MCP servers and callers
 

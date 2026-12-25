@@ -16,7 +16,7 @@ use uuid::Uuid;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
 use crate::format::Rich;
-use crate::{Api, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "matrix",
@@ -28,6 +28,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     batches: false,
     buttons: false,
@@ -224,6 +225,19 @@ fn parse_room(room: &str, data: &Value, me: &str) -> Vec<Inbound> {
                         name: sender.chars().take(120).collect(),
                         text: body.to_owned(),
                     },
+                    (Some("m.image" | "m.audio" | "m.video" | "m.file"), body) => {
+                        let c = &e["content"];
+                        // The words beside a file are in its body, once its name has a place of its own.
+                        let file_name = c["filename"].as_str();
+                        let words = body.filter(|b| file_name.is_some_and(|n| n != *b));
+                        let file = Attached::new(c["url"].as_str()).map(|f| {
+                            f.named(file_name.or(body))
+                                .typed(c["info"]["mimetype"].as_str())
+                                .sized(c["info"]["size"].as_u64())
+                                .spoken(c.get("org.matrix.msc3245.voice").is_some())
+                        });
+                        Kind::said(sender, words.unwrap_or_default(), file.into_iter().collect())
+                    }
                     _ => Kind::Other,
                 }
             }
@@ -253,6 +267,34 @@ impl ChatChannel for Matrix {
 
     fn webhook(&self, _hook: &Hook<'_>) -> Result<HookReply, Error> {
         Err(Error::not_found())
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move {
+            let (server, id) = file
+                .id
+                .strip_prefix("mxc://")
+                .and_then(|r| r.split_once('/'))
+                .ok_or_else(|| Error::field("file", "invalid"))?;
+            let path = format!(
+                "/_matrix/client/v1/media/download/{}/{}",
+                crate::segment(server),
+                crate::segment(id)
+            );
+            let client = self.api.client().await?;
+            let res = client
+                .get(self.api.url(&path))
+                .bearer_auth(&self.token)
+                .send()
+                .await
+                .map_err(|_| unavailable("Matrix"))?;
+            crate::media::read(res, "Matrix", max).await
+        })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {
