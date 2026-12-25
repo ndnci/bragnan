@@ -245,6 +245,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("audit_log", INSTANCE),
     ("backup_runs", INSTANCE),
     ("blocks_met", INSTANCE),
+    ("server_disk_readings", INSTANCE),
     ("host_strain", INSTANCE),
     ("install_count", INSTANCE),
     ("instance_domains", INSTANCE),

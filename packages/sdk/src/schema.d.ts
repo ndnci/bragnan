@@ -1104,6 +1104,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/server/disk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getServerDisk"];
+        put?: never;
+        /** Reads it again now; the answer says that it is being read. */
+        post: operations["readServerDisk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/server/jobs": {
         parameters: {
             query?: never;
@@ -17360,6 +17377,38 @@ export interface components {
             /** @description Its container runs (and is healthy, when it says so). */
             running: boolean;
         };
+        ServerDisk: {
+            /** @description The last thirty days, the oldest first; a day nobody read is absent. */
+            days: components["schemas"]["ServerDiskDay"][];
+            /**
+             * Format: int32
+             * @description In how many days it is full, going on like this; absent when it does not fill, or not within a year.
+             */
+            full_in_days?: number | null;
+            /** @description What takes room, the largest first and the rest last. */
+            parts: components["schemas"]["ServerDiskPart"][];
+            /**
+             * Format: date-time
+             * @description When it was last read; absent before the first time.
+             */
+            read_at?: string | null;
+            /** @description It is being read now. */
+            reading: boolean;
+        };
+        ServerDiskDay: {
+            /** Format: date */
+            day: string;
+            /** Format: int64 */
+            total_bytes: number;
+            /** Format: int64 */
+            used_bytes: number;
+        };
+        ServerDiskPart: {
+            /** Format: int64 */
+            bytes: number;
+            /** @description `files`, `trash`, `database`, `backups`, `models`, `images`, and `rest`: all that is of no kind. */
+            kind: string;
+        };
         ServerGpuUse: {
             /** Format: int64 */
             memory_bytes: number;
@@ -22342,6 +22391,60 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getServerDisk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerDisk"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readServerDisk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerDisk"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

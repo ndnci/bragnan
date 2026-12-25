@@ -29,12 +29,14 @@ pub struct Manager {
     /// One start at a time; the job's container is the real lock.
     pub starting: Mutex<()>,
     pub usage: Usage,
+    pub reading_disk: Mutex<()>,
 }
 
 pub fn router(m: Arc<Manager>) -> Router {
     Router::new()
         .route("/v1/status", get(status))
         .route("/v1/use", get(used))
+        .route("/v1/disk", get(held))
         .route("/v1/jobs", post(start))
         .route("/v1/jobs/log", get(log))
         .layer(axum::middleware::from_fn_with_state(m.clone(), with_token))
@@ -95,6 +97,20 @@ async fn used(State(m): State<Arc<Manager>>) -> Json<Use> {
         )
     });
     Json(read.await)
+}
+
+async fn held(State(m): State<Arc<Manager>>) -> Response {
+    // One reading at a time: a second one would only slow the first down.
+    let Ok(_one) = m.reading_disk.try_lock() else {
+        return problem(StatusCode::CONFLICT, "already being read");
+    };
+    match crate::disk::held(&m.install).await {
+        Ok(held) => Json(held).into_response(),
+        Err(e) => {
+            tracing::warn!(error = %e, "what Docker holds could not be read");
+            problem(StatusCode::SERVICE_UNAVAILABLE, &e)
+        }
+    }
 }
 
 async fn start(State(m): State<Arc<Manager>>, body: axum::body::Bytes) -> Response {

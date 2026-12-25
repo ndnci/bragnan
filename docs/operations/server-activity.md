@@ -6,10 +6,21 @@ It is for people whose role has the **Server** right.
 ## What uses the machine
 
 Processor, memory, disk and, when there are some, graphics cards, read again every two seconds while the screen is open.
-**What uses the most** lists the containers, the greediest first. Nothing is kept: for graphs over time, use
+**What uses the most** lists the containers, the greediest first. The processor and the memory are not kept: for graphs over time, use
 [the metrics](health.md#metrics).
 
 The containers are read by the [manager](manager.md). Without it, only the machine itself is shown.
+
+## What fills the disk
+
+What each kind of thing takes: files, trash, database, backups, models of this server, programs (the images Docker keeps, those
+of other programs of the server included) and everything else. It is measured four times a day, and when you press **Measure now**.
+
+One reading a day is kept for ninety days. The chart shows the last thirty, and from seven readings on, Bragnan says in how many
+days the disk is full at this pace. Under thirty days, it is a warning.
+
+Without the [manager](manager.md), only the files, the trash and the database are told apart. Files kept in a bucket are not on
+this disk, so they are not counted.
 
 ## Work in progress
 
@@ -46,7 +57,7 @@ that request, with their name and nothing of what they asked.
 ## In the terminal
 
 ```bash
-bragnan admin work               # what the server works on
+bragnan admin work               # what the server works on, what it uses and what fills the disk
 bragnan admin work --late        # only what takes longer than expected
 bragnan admin work --stop <ID>   # stop one
 ```

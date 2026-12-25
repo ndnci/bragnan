@@ -11499,6 +11499,33 @@
         "otherInfo": "Another program of this server. Bragnan does not run it and cannot stop it."
       }
     },
+    "disk": {
+      "title": "What fills the disk",
+      "readAt": "Measured {ago}",
+      "reading": "Measuring…",
+      "never": "Not measured yet",
+      "again": "Measure now",
+      "parts": {
+        "files": "Files",
+        "trash": "Trash",
+        "database": "Database",
+        "backups": "Backups",
+        "models": "Models on this server",
+        "images": "Programs",
+        "rest": "Everything else"
+      },
+      "about": {
+        "images": "The images Docker keeps to run programs: those of Bragnan and of anything else on this server.",
+        "rest": "The system, what other programs keep, and what Bragnan cannot tell apart."
+      },
+      "noManager": "Backups, models and programs are only counted when the manager is installed, in Administration, Server.",
+      "month": "The last 30 days",
+      "used": "Used",
+      "chart": "Used over the last 30 days: from {from} to {to}",
+      "tomorrow": "The disk is measured every day: from tomorrow, a chart shows here where it is going.",
+      "full": "{count, plural, one {At this pace, full in about # day} other {At this pace, full in about # days}}",
+      "soon": "{count, plural, =0 {At this pace, the disk is full today.} one {At this pace, the disk is full in about # day.} other {At this pace, the disk is full in about # days.}} Empty the trash, keep fewer backups, or give the server a larger disk."
+    },
     "kinds": {
       "agent_approval_expire": "Closing a question nobody answered",
       "agent_research": "Deep research",
@@ -11545,6 +11572,7 @@
       "robot_step": "Training a robot",
       "sandbox_build_image": "Preparing a kit",
       "server_backup_nightly": "Starting the backup of the night",
+      "server_disk": "Measuring what fills the disk",
       "tasks_reminders": "Task reminders",
       "teaching_follow": "Following a small model that learns",
       "teaching_write": "Writing examples for a small model",

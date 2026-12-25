@@ -20,6 +20,7 @@ pub mod card_issuers;
 pub mod chats;
 pub mod clips;
 pub mod computers;
+pub mod disk;
 pub mod domains;
 pub mod drives;
 pub mod files;
