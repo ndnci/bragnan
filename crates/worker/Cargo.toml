@@ -35,6 +35,7 @@ bragnan-oauth.workspace = true
 bragnan-sandbox.workspace = true
 bragnan-channels.workspace = true
 bragnan-agent.workspace = true
+bragnan-mcp.workspace = true
 bragnan-memory.workspace = true
 bragnan-tasks.workspace = true
 bragnan-notify.workspace = true

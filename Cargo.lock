@@ -1594,6 +1594,7 @@ dependencies = [
  "bragnan-identity",
  "bragnan-mail",
  "bragnan-manager",
+ "bragnan-mcp",
  "bragnan-memory",
  "bragnan-net",
  "bragnan-notify",

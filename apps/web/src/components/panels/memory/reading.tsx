@@ -12,7 +12,15 @@ import { useNotify } from "../ui";
 type Source = Schemas["Source"];
 
 /** Reasons the texts know; any other is said in the words of the server. */
-const WHY = ["too_large", "empty", "unreadable", "no_model_sees", "budget", "model_failed", "internal"] as const;
+const WHY = [
+  "too_large",
+  "empty",
+  "unreadable",
+  "no_model_sees",
+  "budget",
+  "model_failed",
+  "internal",
+] as const;
 /** Those that another try cannot change. */
 const FOR_GOOD: readonly string[] = ["too_large"];
 const UNREAD = ["too_many", "no_model_sees", "budget"] as const;
