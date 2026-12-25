@@ -3,7 +3,6 @@
 //! orders are given, asked, waited for and told by [`super::computer`]; what is particular to pages is here.
 
 use std::sync::LazyLock;
-use std::time::Duration;
 
 use bragnan_computer::answer::{Failed, Outcome, Page, Tab};
 use bragnan_computer::order::What;
