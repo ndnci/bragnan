@@ -1940,6 +1940,19 @@
         "invalid": "Bu değer geçerli değil."
       }
     },
+    "phone": {
+      "title": "Asistanınız telefonunuzdan istiyor",
+      "hint": "Telefonunuzda Bragnan uygulamasını açın: size orada sorar, ne gönderileceğini gösterir ve siz izin vermeden hiçbir şey göndermez.",
+      "decline": "Yanıtlama",
+      "want": {
+        "where": "Telefonunuzun yaklaşık bir kilometre içinde olduğu yer",
+        "wherePrecise": "Telefonunuzun tam olarak bulunduğu yer",
+        "contact": "Seçtiğiniz bir kişi",
+        "contactNamed": "Seçtiğiniz bir kişi: {name}",
+        "events": "Telefonunuzun takvimlerinde {from} ile {to} arasındaki etkinlikler",
+        "add_event": "Telefonunuzun takvimine eklenecek bir etkinlik"
+      }
+    },
     "screen": {
       "title": "{server} ekranı",
       "sites": "{sites} kullanabilir",
@@ -10218,7 +10231,8 @@
       "app_page_connect": "Bir uygulamayı bir API'ye bağla",
       "delete_requests": "İstekleri sil",
       "my_browser_read": "Tarayıcımda sayfaları oku",
-      "my_browser_act": "Tarayıcımda işlem yap"
+      "my_browser_act": "Tarayıcımda işlem yap",
+      "my_phone": "Telefonuma sor"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -10351,7 +10365,8 @@
       "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer.",
       "delete_requests": "Seçtiğiniz geçmiş istekleri, yanıtlarıyla birlikte siler.",
       "my_browser_read": "Kendi tarayıcınızda, izin verdiğiniz sitelerde sayfaları açar ve okur.",
-      "my_browser_act": "Kendi tarayıcınızda, izin verdiğiniz sitelerde sayfalara basar, yazar ve seçim yapar."
+      "my_browser_act": "Kendi tarayıcınızda, izin verdiğiniz sitelerde sayfalara basar, yazar ve seçim yapar.",
+      "my_phone": "Telefonunuzdan bir yer, bir kişi veya etkinlik ister ve siz gönderip göndermemeye karar verirsiniz."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -10484,7 +10499,8 @@
       "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz.",
       "delete_requests": "Silmek istediğiniz istekleri siler; örneğin, birkaç kez gönderdiğiniz bir isteğin kopyalarını, her birini yanıtı ve adımlarıyla birlikte. Bu kalıcıdır ve önce listeyi size gösterir. Oluşturdukları dosyalar veya görevler gibi şeyler ve anılarınız kalır. Yanıtlamakta olduğu isteği veya hâlâ çalışmakta olan bir isteği silemez.",
       "my_browser_read": "İzin verdiğiniz bir siteyi gösteren sekmeleri listeler, böyle bir sitenin sayfasını yeni bir sekmede açar ve metnini okur. Bu sizin kendi tarayıcınızdır: site sizi ziyaret ettiğinizdeki gibi tanır. Yalnızca Bragnan uzantısında seçtiğiniz siteler; diğer sekmelerinizi, geçmişinizi veya çerezlerinizi görmez. Her site için seçtiğiniz şekilde, orada veya Bragnan'da size sorar ve onayınız o istek için geçerlidir, en fazla {$computerLookMinutes} dakika. Parola, kod veya banka kartı alanındaki hiçbir şeyi asla okumaz.",
-      "my_browser_act": "Kendi tarayıcınızda bir sayfada bir düğmeye basar, bir alanı doldurur, bir listeden seçim yapar, kaydırır veya geri gider, her seferinde bir işlem yapar ve her işlemden sonra sayfayı okur. Yalnızca Bragnan uzantısında izin verdiğiniz sitelerde. Her zaman sorar: tarayıcıda veya Bragnan'da verdiğiniz onay, o istek ve o site için geçerlidir, en fazla {$computerLookMinutes} dakika ve bu süre içinde yaptığı her şeyi kapsar. O sitede yapabildiğiniz her şeyi o da yapabilir: gönderme, satın alma veya silme. Sayfanın etrafındaki bir çerçeve, çalıştığında bunu belirtir ve durdurma düğmesi bulunur. Parola, kod veya banka kartı alanını asla doldurmaz ve bunları içeren bir formu asla göndermez: o kısmı siz yaparsınız."
+      "my_browser_act": "Kendi tarayıcınızda bir sayfada bir düğmeye basar, bir alanı doldurur, bir listeden seçim yapar, kaydırır veya geri gider, her seferinde bir işlem yapar ve her işlemden sonra sayfayı okur. Yalnızca Bragnan uzantısında izin verdiğiniz sitelerde. Her zaman sorar: tarayıcıda veya Bragnan'da verdiğiniz onay, o istek ve o site için geçerlidir, en fazla {$computerLookMinutes} dakika ve bu süre içinde yaptığı her şeyi kapsar. O sitede yapabildiğiniz her şeyi o da yapabilir: gönderme, satın alma veya silme. Sayfanın etrafındaki bir çerçeve, çalıştığında bunu belirtir ve durdurma düğmesi bulunur. Parola, kod veya banka kartı alanını asla doldurmaz ve bunları içeren bir formu asla göndermez: o kısmı siz yaparsınız.",
+      "my_phone": "Telefonunuzdaki Bragnan uygulamasından bir şey ister: nerede olduğu, seçtiğiniz bir kişi, takvimlerinde en fazla {$phoneDays} günlük dönemdeki etkinlikler veya eklenecek bir etkinlik. Uygulama nedenini söyler, ne gönderileceğini gösterir ve yalnızca siz düğmeye bastığınızda gönderir: hiçbir şey kendiliğinden verilmez ve yalnızca uygulamayı kullanırken çalışır. Tam konumunuz istenmezse, yaklaşık bir kilometreye yuvarlanır. Soru bir gün bekler, ardından istek onsuz devam eder."
     }
   },
   "notFound": {
@@ -11411,6 +11427,12 @@
         "about": "Bragnan uzantısı ile asistan, her kişinin kendi tarayıcısında izin verdiği siteleri okur ve kullanır, bu sitelerde oturum açıktır. Her kişi siteleri tek tek seçer ve işlem yapmak her zaman önce onlara sorar. Bu sitelerde yapabildikleri her şeyi asistan da yapabilir: yalnızca iyi seçim yapacaklarına güvendiğiniz kişiler için bunu açın.",
         "value_on": "Açık: her kişi tarayıcısını bağlayabilir",
         "value_off": "Kapalı: hiç kimsenin tarayıcısına erişilemez"
+      },
+      "feature_your_phone": {
+        "name": "Kişilerin telefonlarına sorma",
+        "about": "Asistan, yalnızca telefonda bulunan şeyleri telefon uygulamasına sorabilir: nerede olduğu, bir kişi, takvimlerindeki etkinlikler veya eklenecek bir etkinlik. Uygulama ne istendiğini ve nedenini gösterir ve her kişi gönderip göndermemeye karar verir. Hiçbir şey kendiliğinden verilmez ve kimsenin telefonu izlenmez.",
+        "value_on": "Açık: asistan sorabilir, her kişi karar verir",
+        "value_off": "Kapalı: telefonlara asla sorulmaz"
       }
     },
     "amounts": {

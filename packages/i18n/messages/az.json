@@ -1940,6 +1940,19 @@
         "invalid": "Bu dəyər etibarlı deyil."
       }
     },
+    "phone": {
+      "title": "Köməkçiniz telefonunuzdan soruşur",
+      "hint": "Telefonunuzda Bragnan tətbiqini açın: o sizdən orada soruşur, nəyin göndəriləcəyini göstərir və siz icazə verməyincə heç nə göndərmir.",
+      "decline": "Cavab vermə",
+      "want": {
+        "where": "Telefonunuzun təxminən bir kilometr daxilində olduğu yer",
+        "wherePrecise": "Telefonunuzun dəqiq olduğu yer",
+        "contact": "Seçdiyiniz bir əlaqə",
+        "contactNamed": "Seçdiyiniz bir əlaqə: {name}",
+        "events": "Telefonunuzun təqvimlərində {from} - {to} arasındakı hadisələr",
+        "add_event": "Telefonunuzun təqviminə əlavə ediləcək bir hadisə"
+      }
+    },
     "screen": {
       "title": "{server} ekranı",
       "sites": "{sites} saytlarından istifadə edə bilər",
@@ -10218,7 +10231,8 @@
       "app_page_connect": "Tətbiqi API-yə qoş",
       "delete_requests": "Sorğuları sil",
       "my_browser_read": "Brauzerimdə səhifələri oxu",
-      "my_browser_act": "Brauzerimdə hərəkət et"
+      "my_browser_act": "Brauzerimdə hərəkət et",
+      "my_phone": "Telefonumdan soruş"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -10351,7 +10365,8 @@
       "app_page_connect": "Tətbiqin hansı API əlaqənizdən keçdiyini seçir.",
       "delete_requests": "Seçdiyiniz keçmiş sorğuları cavabları ilə birlikdə silir.",
       "my_browser_read": "Öz brauzerinizdə, icazə verdiyiniz saytlarda səhifələri açır və oxuyur.",
-      "my_browser_act": "Öz brauzerinizin səhifələrində, icazə verdiyiniz saytlarda basır, yazır və seçir."
+      "my_browser_act": "Öz brauzerinizin səhifələrində, icazə verdiyiniz saytlarda basır, yazır və seçir.",
+      "my_phone": "Telefonunuzdan bir yer, əlaqə və ya hadisələr soruşur və siz onu göndərirsiniz və ya yox."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -10484,7 +10499,8 @@
       "app_page_connect": "Quraşdırılmış tətbiqi öz əlaqələrinizdən biri ilə, yalnız həmin tətbiqin yaradıldığı API üçün qurur. Başqa cür qərar verməmisinizsə, əvvəlcə siz təsdiq edirsiniz; açarınız anbarınızda qalır və tətbiqin ekranında başqa əlaqə seçə bilərsiniz.",
       "delete_requests": "Sizin silməsini istədiyiniz sorğuları silir, məsələn, bir neçə dəfə göndərdiyiniz bir sorğunun surətlərini, hər biri cavabı və addımları ilə birlikdə. Bu, tamamilə silinir və o, sizə əvvəlcə siyahını göstərir. Onların yaratdıqları, məsələn fayllar və ya tapşırıqlar, və yaddaşlarınız qalır. O, cavab verdiyi sorğunu və ya hələ işləyən sorğunu silə bilməz.",
       "my_browser_read": "İcazə verdiyiniz saytı göstərən nişanları siyahıya alır, belə bir saytın səhifəsini yeni nişanda açır və mətnini oxuyur. Bu sizin öz brauzerinizdir: sayt sizi ziyarət etdiyiniz kimi tanıyır. Yalnız Bragnan genişləndirməsində seçdiyiniz saytlar; digər nişanlarınızı, tarixçənizi və ya kukilərinizi görmür. Hər sayt üçün seçdiyiniz kimi sizdən orada və ya Bragnanda soruşur və bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu üçün keçərlidir. Şifrə, kod və ya bank kartı üçün sahədə olanı heç vaxt oxumur.",
-      "my_browser_act": "Öz brauzerinizin səhifəsində bir düyməni basır, bir sahəni doldurur, siyahıdan seçir, sürüşdürür və ya geri qayıdır, hər dəfə bir şey edir və hər birindən sonra səhifəni oxuyur. Yalnız Bragnan genişləndirməsində icazə verdiyiniz saytlarda. Həmişə soruşur: brauzerdə və ya Bragnanda bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu və həmin sayt üçün keçərlidir və orada etdiyi hər şeyi əhatə edir. Həmin saytda nə edə bilirsinizsə, o da edə bilər: göndərmək, almaq və ya silmək. Səhifənin ətrafında bir çərçivə işlədiyi zamanı göstərir, onu dayandırmaq üçün bir düymə ilə. Şifrə, kod və ya bank kartını heç vaxt doldurmur və belə bir şeyi saxlayan formanı heç vaxt göndərmir: o hissəni siz edirsiniz."
+      "my_browser_act": "Öz brauzerinizin səhifəsində bir düyməni basır, bir sahəni doldurur, siyahıdan seçir, sürüşdürür və ya geri qayıdır, hər dəfə bir şey edir və hər birindən sonra səhifəni oxuyur. Yalnız Bragnan genişləndirməsində icazə verdiyiniz saytlarda. Həmişə soruşur: brauzerdə və ya Bragnanda bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu və həmin sayt üçün keçərlidir və orada etdiyi hər şeyi əhatə edir. Həmin saytda nə edə bilirsinizsə, o da edə bilər: göndərmək, almaq və ya silmək. Səhifənin ətrafında bir çərçivə işlədiyi zamanı göstərir, onu dayandırmaq üçün bir düymə ilə. Şifrə, kod və ya bank kartını heç vaxt doldurmur və belə bir şeyi saxlayan formanı heç vaxt göndərmir: o hissəni siz edirsiniz.",
+      "my_phone": "Telefonunuzdakı Bragnan tətbiqindən bir şey soruşur: harada olduğu, seçdiyiniz bir əlaqə, təqvimlərində {$phoneDays} günə qədər olan hadisələr və ya əlavə ediləcək bir hadisə. Tətbiq səbəbi izah edir, nəyin göndəriləcəyini göstərir və yalnız düyməni basdığınız zaman göndərir: heç nə öz-özünə verilmir və yalnız tətbiqdən istifadə etdiyiniz müddətdə işləyir. Dəqiq yeriniz soruşulmazsa, təxminən bir kilometrə yuvarlaqlaşdırılır. Sual bir gün gözləyir, sonra sorğu onsuz davam edir."
     }
   },
   "notFound": {
@@ -11411,6 +11427,12 @@
         "about": "Bragnan genişləndirməsi ilə köməkçi hər bir şəxsin öz brauzerində icazə verdiyi saytları oxuyur və istifadə edir, burada daxil olublar. Hər bir şəxs saytları orada bir-bir seçir və hərəkət etmək həmişə əvvəlcə onlardan soruşur. Bu saytlarda nə edə bilirlərsə, o da edə bilər: bunu yalnız yaxşı seçim edəcəyinə güvəndiyiniz insanlar üçün yandırın.",
         "value_on": "Açıq: hər bir şəxs öz brauzerini birləşdirə bilər",
         "value_off": "Bağlı: heç kimin brauzerinə çatmaq mümkün deyil"
+      },
+      "feature_your_phone": {
+        "name": "İnsanların telefonlarından soruşmaq",
+        "about": "Köməkçi yalnız telefonda olan məlumatları soruşa bilər: harada olduğu, bir əlaqə, təqvimlərindəki hadisələr və ya əlavə ediləcək bir hadisə. Tətbiq nəyin soruşulduğunu və səbəbini göstərir və hər kəs onu göndərir və ya yox. Heç nə öz-özünə verilmir və heç kimin telefonu izlənmir.",
+        "value_on": "Aktiv: köməkçi soruşa bilər, hər kəs qərar verir",
+        "value_off": "Deaktiv: telefonlardan heç vaxt soruşulmur"
       }
     },
     "amounts": {

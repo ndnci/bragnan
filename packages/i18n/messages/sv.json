@@ -1940,6 +1940,19 @@
         "invalid": "Detta värde är inte giltigt."
       }
     },
+    "phone": {
+      "title": "Din assistent frågar din telefon",
+      "hint": "Öppna Bragnan-appen på din telefon: den frågar dig där, visar vad som skulle skickas och skickar inget förrän du säger till.",
+      "decline": "Svara inte",
+      "want": {
+        "where": "Var din telefon är, inom ungefär en kilometer",
+        "wherePrecise": "Exakt var din telefon är",
+        "contact": "En kontakt som du väljer",
+        "contactNamed": "En kontakt som du väljer: {name}",
+        "events": "Vad din telefons kalendrar innehåller, från {from} till {to}",
+        "add_event": "En händelse att lägga till i din telefons kalender"
+      }
+    },
     "screen": {
       "title": "Skärm från {server}",
       "sites": "den kan använda {sites}",
@@ -10218,7 +10231,8 @@
       "app_page_connect": "Anslut en app till ett API",
       "delete_requests": "Radera förfrågningar",
       "my_browser_read": "Läs sidor i min webbläsare",
-      "my_browser_act": "Agera i min webbläsare"
+      "my_browser_act": "Agera i min webbläsare",
+      "my_phone": "Fråga min telefon"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -10351,7 +10365,8 @@
       "app_page_connect": "Väljer vilken av dina API-anslutningar en app går via.",
       "delete_requests": "Raderar tidigare förfrågningar du väljer, med deras svar.",
       "my_browser_read": "Öppnar och läser sidor i din egen webbläsare, på de webbplatser du tillåtit där.",
-      "my_browser_act": "Trycker, skriver och väljer i sidorna i din egen webbläsare, på de webbplatser där du tillåtit det."
+      "my_browser_act": "Trycker, skriver och väljer i sidorna i din egen webbläsare, på de webbplatser där du tillåtit det.",
+      "my_phone": "Frågar din telefon efter en plats, en kontakt eller händelser, och du skickar det eller inte."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -10484,7 +10499,8 @@
       "app_page_connect": "Sätter upp en installerad app med en av dina egna anslutningar, endast till det API som appen skapades för. Du godkänner det först om du inte bestämt annat; din nyckel finns kvar i ditt valv, och du kan välja en annan anslutning på appens skärm.",
       "delete_requests": "Raderar de förfrågningar du ber den radera, till exempel kopior av en du skickat flera gånger, var och en med sitt svar och sina steg. Detta är permanent, och den visar dig listan först. Vad de skapade, såsom filer eller uppgifter, och dina minnen finns kvar. Den kan inte radera den förfrågan den svarar på, inte heller en som fortfarande är under arbete.",
       "my_browser_read": "Listar flikarna som visar en webbplats du tillåtit, öppnar en sida på en sådan webbplats i en ny flik och läser dess text. Det är din egen webbläsare: webbplatsen känner igen dig som när du besöker den. Endast de webbplatser du valt i Bragnan-tillägget; den ser inte dina andra flikar, din historik eller dina cookies. Den frågar dig som du valt för varje webbplats, där eller i Bragnan, och ditt ja gäller för den förfrågan, högst {$computerLookMinutes} minuter. Den läser aldrig vad som finns i ett fält för lösenord, kod eller bankkort.",
-      "my_browser_act": "Trycker på en knapp, fyller i ett fält, väljer i en lista, scrollar eller går tillbaka på en sida i din egen webbläsare, en sak i taget, och läser sidan efter varje. Endast på de webbplatser där du tillåtit det, i Bragnan-tillägget. Den frågar alltid: ditt ja, i webbläsaren eller i Bragnan, gäller för den förfrågan och den webbplatsen, högst {$computerLookMinutes} minuter, och täcker allt den gör där för den. Vad du kan göra på den webbplatsen kan den också göra: skicka, köpa eller ta bort. En ram runt sidan visar när den arbetar, med en knapp för att stoppa den. Den fyller aldrig i ett lösenord, en kod eller ett bankkort, och skickar aldrig ett formulär som innehåller ett sådant: den delen gör du."
+      "my_browser_act": "Trycker på en knapp, fyller i ett fält, väljer i en lista, scrollar eller går tillbaka på en sida i din egen webbläsare, en sak i taget, och läser sidan efter varje. Endast på de webbplatser där du tillåtit det, i Bragnan-tillägget. Den frågar alltid: ditt ja, i webbläsaren eller i Bragnan, gäller för den förfrågan och den webbplatsen, högst {$computerLookMinutes} minuter, och täcker allt den gör där för den. Vad du kan göra på den webbplatsen kan den också göra: skicka, köpa eller ta bort. En ram runt sidan visar när den arbetar, med en knapp för att stoppa den. Den fyller aldrig i ett lösenord, en kod eller ett bankkort, och skickar aldrig ett formulär som innehåller ett sådant: den delen gör du.",
+      "my_phone": "Frågar Bragnan-appen på din telefon efter en sak: var den är, en kontakt som du väljer, vad dess kalendrar innehåller för högst {$phoneDays} dagar, eller en händelse att lägga till. Appen förklarar varför, visar vad som skulle skickas och skickar det först när du trycker på knappen: inget ges av sig självt, och det fungerar bara medan du använder appen. Utan att din exakta position efterfrågas avrundas den till ungefär en kilometer. Frågan väntar en dag, sedan fortsätter förfrågan utan den."
     }
   },
   "notFound": {
@@ -11411,6 +11427,12 @@
         "about": "Med Bragnan-tillägget läser och använder assistenten de webbplatser som varje person tillåter i sin egen webbläsare, där de är inloggade. Varje person väljer webbplatserna där, en efter en, och agerande frågar alltid dem först. Vad de kan göra på dessa webbplatser kan den också göra: slå på endast detta för personer du litar på att de väljer väl.",
         "value_on": "På: varje person kan ansluta sin webbläsare",
         "value_off": "Av: ingens webbläsare kan nås"
+      },
+      "feature_your_phone": {
+        "name": "Fråga folks telefoner",
+        "about": "Assistenten kan fråga telefonappen efter vad bara telefonen har: var den är, en kontakt, vad dess kalendrar innehåller, eller en händelse att lägga till. Appen visar vad som frågas och varför, och varje person skickar det eller inte. Inget ges av sig självt, och ingens telefon följs.",
+        "value_on": "På: assistenten får fråga, varje person bestämmer",
+        "value_off": "Av: telefoner frågas aldrig"
       }
     },
     "amounts": {

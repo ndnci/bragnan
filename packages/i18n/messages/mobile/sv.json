@@ -66,6 +66,7 @@
     "scanAnother": "En sida till",
     "scanDone": "Klar",
     "scanName": "Skanna {date}",
+    "sharedFailed": "Det du delade kunde inte öppnas.",
     "voiceMode": "Prata med Bragnan",
     "mic": "Diktera",
     "voicePrivacy": "Telefonens taligenkänning kan skicka det du säger till Apple eller Google. Vill du att din röst stannar hemma, välj din instans röst i inställningarna.",
@@ -515,5 +516,27 @@
     "openSettings": "Öppna den här telefonens inställningar",
     "old": "Det som visar webbsidor på den här telefonen är för gammalt för att kunna lyssna efter en fras. På Android, uppdatera ”Android System WebView” i Play Store; på en iPhone, uppdatera iOS. Försök sedan igen.",
     "failed": "Det som lyssnar efter frasen startade inte. Kontrollera att den här telefonen når din instans och försök sedan igen."
+  },
+  "phoneAsks": {
+    "title": "Din assistent frågar denna telefon",
+    "get": {
+      "where": "Hitta var jag är",
+      "contact": "Välj en kontakt",
+      "events": "Titta på mina händelser",
+      "add_event": "Öppna kalendern"
+    },
+    "willSend": "Detta är allt som skickas, en gång:",
+    "place": "Positionen för denna telefon, inom {meters} m",
+    "noEvents": "Inget under dessa dagar.",
+    "events": "{count, plural, one {# händelse} other {# händelser}}",
+    "allDay": "Hela dagen",
+    "send": "Skicka",
+    "decline": "Svara inte",
+    "sent": "Skickat till din assistent.",
+    "declined": "Inte skickat.",
+    "notAllowed": "Denna telefon låter inte Bragnan se detta. Du kan ändra det i dess inställningar.",
+    "openSettings": "Öppna inställningarna",
+    "failed": "Denna telefon kunde inte ge det. Försök igen, eller svara inte.",
+    "unavailable": "Denna version av appen kan inte göra detta."
   }
 }

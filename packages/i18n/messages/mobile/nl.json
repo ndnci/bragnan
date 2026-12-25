@@ -66,6 +66,7 @@
     "scanAnother": "Nog een pagina",
     "scanDone": "Klaar",
     "scanName": "Scan {date}",
+    "sharedFailed": "Wat je hebt gedeeld kon niet worden geopend.",
     "voiceMode": "Met Bragnan praten",
     "mic": "Dicteren",
     "voicePrivacy": "De spraakherkenning van deze telefoon kan wat je zegt naar Apple of Google sturen. Wil je je stem thuis houden, kies dan de stem van je instantie in de instellingen.",
@@ -515,5 +516,27 @@
     "openSettings": "Open de instellingen van deze telefoon",
     "old": "Wat webpagina's op deze telefoon weergeeft, is te oud om naar een zin te luisteren. Werk op Android 'Android System WebView' bij in de Play Store; werk op een iPhone iOS bij. Probeer het daarna opnieuw.",
     "failed": "Wat naar de zin luistert is niet gestart. Controleer of deze telefoon je instantie bereikt en probeer het opnieuw."
+  },
+  "phoneAsks": {
+    "title": "Je assistent vraagt deze telefoon",
+    "get": {
+      "where": "Vind waar ik ben",
+      "contact": "Kies een contact",
+      "events": "Bekijk mijn agenda",
+      "add_event": "Open de kalender"
+    },
+    "willSend": "Dit is alles wat wordt verzonden, eenmalig:",
+    "place": "De positie van deze telefoon, binnen {meters} m",
+    "noEvents": "Niets in deze dagen.",
+    "events": "{count, plural, one {# evenement} other {# evenementen}}",
+    "allDay": "Hele dag",
+    "send": "Verzenden",
+    "decline": "Niet beantwoorden",
+    "sent": "Verzonden naar je assistent.",
+    "declined": "Niet verzonden.",
+    "notAllowed": "Deze telefoon laat Bragnan dit niet zien. Je kunt dit wijzigen in de instellingen.",
+    "openSettings": "Open de instellingen",
+    "failed": "Deze telefoon kon het niet geven. Probeer opnieuw, of beantwoord niet.",
+    "unavailable": "Deze versie van de app kan dit niet doen."
   }
 }

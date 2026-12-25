@@ -1940,6 +1940,19 @@
         "invalid": "Dieser Wert ist ungültig."
       }
     },
+    "phone": {
+      "title": "Dein Assistent fragt dein Telefon",
+      "hint": "Öffne die Bragnan-App auf deinem Telefon: Sie fragt dich dort, zeigt an, was gesendet würde, und sendet erst, wenn du es erlaubst.",
+      "decline": "Nicht antworten",
+      "want": {
+        "where": "Wo sich dein Telefon befindet, auf etwa einen Kilometer genau",
+        "wherePrecise": "Genau, wo sich dein Telefon befindet",
+        "contact": "Einen Kontakt, den du auswählst",
+        "contactNamed": "Einen Kontakt, den du auswählst: {name}",
+        "events": "Was die Kalender deines Telefons enthalten, von {from} bis {to}",
+        "add_event": "Ein Ereignis, das du dem Kalender deines Telefons hinzufügen möchtest"
+      }
+    },
     "screen": {
       "title": "Bildschirm von {server}",
       "sites": "es kann {sites} verwenden",
@@ -10218,7 +10231,8 @@
       "app_page_connect": "App mit einer API verbinden",
       "delete_requests": "Anfragen löschen",
       "my_browser_read": "Seiten in meinem Browser lesen",
-      "my_browser_act": "In meinem Browser handeln"
+      "my_browser_act": "In meinem Browser handeln",
+      "my_phone": "Mein Telefon fragen"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -10351,7 +10365,8 @@
       "app_page_connect": "Wählt, über welche deiner API-Verbindungen eine App läuft.",
       "delete_requests": "Löscht von dir ausgewählte vergangene Anfragen zusammen mit ihren Antworten.",
       "my_browser_read": "Öffnet und liest Seiten in deinem eigenen Browser auf den von dir erlaubten Seiten.",
-      "my_browser_act": "Drückt, schreibt und wählt in den Seiten deines eigenen Browsers auf den Seiten, auf denen du es erlaubt hast."
+      "my_browser_act": "Drückt, schreibt und wählt in den Seiten deines eigenen Browsers auf den Seiten, auf denen du es erlaubt hast.",
+      "my_phone": "Fragt dein Telefon nach einem Ort, einem Kontakt oder Ereignissen, und du sendest es oder nicht."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -10484,7 +10499,8 @@
       "app_page_connect": "Richtet eine installierte App mit einer deiner eigenen Verbindungen ein, nur zu der API, für die diese App erstellt wurde. Du gibst es zuerst frei, es sei denn, du hast anders entschieden; dein Schlüssel bleibt in deinem Tresor, und du kannst auf dem Bildschirm der App eine andere Verbindung wählen.",
       "delete_requests": "Löscht die Anfragen, die du zum Löschen aufforderst, zum Beispiel die Kopien einer Anfrage, die du mehrfach gesendet hast, jeweils mit Antwort und Schritten. Dies ist endgültig, und es zeigt dir zuerst die Liste. Was sie erstellt haben, wie Dateien oder Aufgaben, und deine Erinnerungen bleiben erhalten. Es kann nicht die Anfrage löschen, die es gerade beantwortet, noch eine, die noch in Arbeit ist.",
       "my_browser_read": "Listet die Tabs auf, die eine von dir erlaubte Seite zeigen, öffnet eine Seite einer solchen Seite in einem neuen Tab und liest deren Text. Es ist dein eigener Browser: Die Seite kennt dich wie bei deinem Besuch. Nur die von dir in der Bragnan-Erweiterung ausgewählten Seiten; es sieht deine anderen Tabs, deinen Verlauf oder deine Cookies nicht. Es fragt dich, wie du es für jede Seite gewählt hast, dort oder in Bragnan, und dein Ja gilt für diese Anfrage, höchstens {$computerLookMinutes} Minuten. Es liest nie, was in einem Feld für ein Passwort, einen Code oder eine Bankkarte steht.",
-      "my_browser_act": "Drückt einen Knopf, füllt ein Feld aus, wählt in einer Liste, scrollt oder geht in einer Seite deines eigenen Browsers zurück, eine Sache nach der anderen, und liest die Seite nach jeder. Nur auf den Seiten, auf denen du es in der Bragnan-Erweiterung erlaubt hast. Es fragt immer: dein Ja, im Browser oder in Bragnan, gilt für diese Anfrage und diese Seite, höchstens {$computerLookMinutes} Minuten, und deckt alles ab, was es dort dafür tut. Was du auf dieser Seite tun kannst, kann es auch tun: senden, kaufen oder löschen. Ein Rahmen um die Seite zeigt an, wann es arbeitet, mit einem Knopf zum Stoppen. Es füllt nie ein Passwort, einen Code oder eine Bankkarte aus und sendet nie ein Formular, das eines enthält: diesen Teil machst du."
+      "my_browser_act": "Drückt einen Knopf, füllt ein Feld aus, wählt in einer Liste, scrollt oder geht in einer Seite deines eigenen Browsers zurück, eine Sache nach der anderen, und liest die Seite nach jeder. Nur auf den Seiten, auf denen du es in der Bragnan-Erweiterung erlaubt hast. Es fragt immer: dein Ja, im Browser oder in Bragnan, gilt für diese Anfrage und diese Seite, höchstens {$computerLookMinutes} Minuten, und deckt alles ab, was es dort dafür tut. Was du auf dieser Seite tun kannst, kann es auch tun: senden, kaufen oder löschen. Ein Rahmen um die Seite zeigt an, wann es arbeitet, mit einem Knopf zum Stoppen. Es füllt nie ein Passwort, einen Code oder eine Bankkarte aus und sendet nie ein Formular, das eines enthält: diesen Teil machst du.",
+      "my_phone": "Fragt die Bragnan-App auf deinem Telefon nach einer Sache: wo es ist, einem Kontakt, den du auswählst, was seine Kalender für höchstens {$phoneDays} Tage enthalten, oder einem Ereignis, das hinzugefügt werden soll. Die App erklärt den Grund, zeigt an, was gesendet würde, und sendet es erst, wenn du die Taste drückst: Nichts wird von selbst gegeben, und es funktioniert nur, während du die App nutzt. Ohne dass nach deinem genauen Standort gefragt wird, wird er auf etwa einen Kilometer gerundet. Die Frage wartet einen Tag, dann wird die Anfrage ohne sie fortgesetzt."
     }
   },
   "notFound": {
@@ -11411,6 +11427,12 @@
         "about": "Mit der Bragnan-Erweiterung liest und nutzt der Assistent die Seiten, die jede Person in ihrem eigenen Browser erlaubt, wo sie angemeldet ist. Jede Person wählt die Seiten dort einzeln aus, und Handeln fragt immer zuerst. Was sie auf diesen Seiten tun können, kann es auch tun: Schalte dies nur für Personen ein, denen du zutraust, gut zu wählen.",
         "value_on": "Ein: Jede Person kann ihren Browser verbinden",
         "value_off": "Aus: Kein Browser kann erreicht werden"
+      },
+      "feature_your_phone": {
+        "name": "Telefone von Personen abfragen",
+        "about": "Der Assistent kann die Telefon-App nach dem fragen, was nur das Telefon hat: wo es ist, einen Kontakt, was seine Kalender enthalten, oder ein Ereignis, das hinzugefügt werden soll. Die App zeigt an, was gefragt wird und warum, und jede Person sendet es oder nicht. Nichts wird von selbst gegeben, und niemandes Telefon wird verfolgt.",
+        "value_on": "Ein: Der Assistent darf fragen, jede Person entscheidet",
+        "value_off": "Aus: Telefone werden nie gefragt"
       }
     },
     "amounts": {

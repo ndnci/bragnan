@@ -1940,6 +1940,19 @@
         "invalid": "Este valor no es válido."
       }
     },
+    "phone": {
+      "title": "Tu asistente pregunta a tu teléfono",
+      "hint": "Abre la app Bragnan en tu teléfono: te pregunta allí, muestra lo que se enviaría y no envía nada hasta que tú lo autorices.",
+      "decline": "No responder",
+      "want": {
+        "where": "Dónde está tu teléfono, aproximadamente a un kilómetro",
+        "wherePrecise": "Exactamente dónde está tu teléfono",
+        "contact": "Un contacto que elijas",
+        "contactNamed": "Un contacto que elijas: {name}",
+        "events": "Lo que contienen los calendarios de tu teléfono, desde {from} hasta {to}",
+        "add_event": "Un evento para añadir al calendario de tu teléfono"
+      }
+    },
     "screen": {
       "title": "Pantalla de {server}",
       "sites": "puede usar {sites}",
@@ -10218,7 +10231,8 @@
       "app_page_connect": "Conectar una app a una API",
       "delete_requests": "Eliminar solicitudes",
       "my_browser_read": "Leer páginas en mi navegador",
-      "my_browser_act": "Actuar en mi navegador"
+      "my_browser_act": "Actuar en mi navegador",
+      "my_phone": "Preguntar a mi teléfono"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -10351,7 +10365,8 @@
       "app_page_connect": "Elige por cuál de tus conexiones de API pasa una app.",
       "delete_requests": "Elimina las solicitudes pasadas que elijas, junto con sus respuestas.",
       "my_browser_read": "Abre y lee páginas en tu propio navegador, en los sitios que permitiste allí.",
-      "my_browser_act": "Presiona, escribe y elige en las páginas de tu propio navegador, en los sitios donde lo permitiste."
+      "my_browser_act": "Presiona, escribe y elige en las páginas de tu propio navegador, en los sitios donde lo permitiste.",
+      "my_phone": "Pide a tu teléfono un lugar, un contacto o eventos, y tú decides si enviarlo o no."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -10484,7 +10499,8 @@
       "app_page_connect": "Configura una app instalada con una de tus propias conexiones, solo con la API para la que se hizo esa app. Primero lo apruebas, a menos que hayas decidido lo contrario; tu clave permanece en tu bóveda, y puedes elegir otra conexión en la pantalla de la app.",
       "delete_requests": "Elimina las solicitudes que le pidas eliminar, por ejemplo, las copias de una que enviaste varias veces, cada una con su respuesta y sus pasos. Esto es para siempre, y primero te muestra la lista. Lo que hicieron, como archivos o tareas, y tus recuerdos permanecen. No puede eliminar la solicitud que está respondiendo, ni una que aún esté en proceso.",
       "my_browser_read": "Enumera las pestañas que muestran un sitio que permitiste, abre una página de dicho sitio en una nueva pestaña y lee su texto. Es tu propio navegador: el sitio te conoce como cuando lo visitas. Solo los sitios que elegiste en la extensión Bragnan; no ve tus otras pestañas, tu historial ni tus cookies. Te pregunta según elegiste para cada sitio, allí o en Bragnan, y tu sí vale para esa solicitud, {$computerLookMinutes} minutos como máximo. Nunca lee lo que hay en un campo de contraseña, código o tarjeta bancaria.",
-      "my_browser_act": "Presiona un botón, rellena un campo, elige en una lista, se desplaza o retrocede en una página de tu propio navegador, una cosa a la vez, y lee la página después de cada una. Solo en los sitios donde lo permitiste, en la extensión Bragnan. Siempre pregunta: tu sí, en el navegador o en Bragnan, vale para esa solicitud y ese sitio, {$computerLookMinutes} minutos como máximo, y cubre todo lo que haga allí para ello. Lo que puedas hacer en ese sitio, también puede hacerlo: enviar, comprar o eliminar. Un marco alrededor de la página indica cuando está funcionando, con un botón para detenerlo. Nunca rellena una contraseña, un código o una tarjeta bancaria, y nunca envía un formulario que contenga uno: tú haces esa parte."
+      "my_browser_act": "Presiona un botón, rellena un campo, elige en una lista, se desplaza o retrocede en una página de tu propio navegador, una cosa a la vez, y lee la página después de cada una. Solo en los sitios donde lo permitiste, en la extensión Bragnan. Siempre pregunta: tu sí, en el navegador o en Bragnan, vale para esa solicitud y ese sitio, {$computerLookMinutes} minutos como máximo, y cubre todo lo que haga allí para ello. Lo que puedas hacer en ese sitio, también puede hacerlo: enviar, comprar o eliminar. Un marco alrededor de la página indica cuando está funcionando, con un botón para detenerlo. Nunca rellena una contraseña, un código o una tarjeta bancaria, y nunca envía un formulario que contenga uno: tú haces esa parte.",
+      "my_phone": "Pide a la app Bragnan en tu teléfono una cosa: dónde está, un contacto que elijas, lo que contienen sus calendarios durante un máximo de {$phoneDays} días, o un evento para añadir. La app explica el motivo, muestra lo que se enviaría y lo envía solo cuando presionas el botón: nada se entrega por sí solo, y funciona solo mientras usas la app. Si no se solicita tu ubicación exacta, se redondea aproximadamente a un kilómetro. La pregunta espera un día, luego la solicitud continúa sin ella."
     }
   },
   "notFound": {
@@ -11411,6 +11427,12 @@
         "about": "Con la extensión Bragnan, el asistente lee y usa los sitios que cada persona permite en su propio navegador, donde ha iniciado sesión. Cada persona elige los sitios allí, uno por uno, y actuar siempre les pregunta primero. Lo que puedan hacer en esos sitios, también puede hacerlo: solo activa esto para personas en las que confíes para elegir bien.",
         "value_on": "Activado: cada persona puede conectar su navegador",
         "value_off": "Desactivado: no se puede acceder al navegador de nadie"
+      },
+      "feature_your_phone": {
+        "name": "Preguntar a los teléfonos de las personas",
+        "about": "El asistente puede pedir a la app del teléfono lo que solo el teléfono tiene: dónde está, un contacto, lo que contienen sus calendarios, o un evento para añadir. La app muestra lo que se pide y por qué, y cada persona decide si enviarlo o no. Nada se entrega por sí solo, y no se rastrea el teléfono de nadie.",
+        "value_on": "Activado: el asistente puede preguntar, cada persona decide",
+        "value_off": "Desactivado: nunca se pregunta a los teléfonos"
       }
     },
     "amounts": {

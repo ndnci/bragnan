@@ -66,6 +66,7 @@
     "scanAnother": "Toinen sivu",
     "scanDone": "Valmis",
     "scanName": "Skannaus {date}",
+    "sharedFailed": "Jakamaasi ei voitu avata.",
     "voiceMode": "Puhu Bragnanin kanssa",
     "mic": "Sanele",
     "voicePrivacy": "Tämän puhelimen puheentunnistus voi lähettää puheesi Applelle tai Googlelle. Jos haluat pitää äänesi kotona, valitse asetuksista oman instanssisi ääni.",
@@ -515,5 +516,27 @@
     "openSettings": "Avaa tämän puhelimen asetukset",
     "old": "Puhelimen web-sivuja näyttävä osa on liian vanha kuuntelemaan lausetta. Androidilla päivitä ”Android System WebView” Play-kaupasta; iPhonessa päivitä iOS. Yritä sitten uudelleen.",
     "failed": "Lausetta kuunteleva toiminto ei käynnistynyt. Tarkista, että tämä puhelin tavoittaa instanssisi, ja yritä uudelleen."
+  },
+  "phoneAsks": {
+    "title": "Avustajasi kysyy tältä puhelimelta",
+    "get": {
+      "where": "Etsi missä olen",
+      "contact": "Valitse yhteystieto",
+      "events": "Katso tapahtumiani",
+      "add_event": "Avaa kalenteri"
+    },
+    "willSend": "Tämä on kaikki, mikä lähetetään, kerran:",
+    "place": "Tämän puhelimen sijainti, {meters} m tarkkuudella",
+    "noEvents": "Ei mitään näinä päivinä.",
+    "events": "{count, plural, one {# tapahtuma} other {# tapahtumaa}}",
+    "allDay": "Koko päivä",
+    "send": "Lähetä",
+    "decline": "Älä vastaa",
+    "sent": "Lähetetty avustajallesi.",
+    "declined": "Ei lähetetty.",
+    "notAllowed": "Tämä puhelin ei anna Bragnanin nähdä tätä. Voit muuttaa sitä sen asetuksissa.",
+    "openSettings": "Avaa asetukset",
+    "failed": "Tämä puhelin ei voinut antaa sitä. Yritä uudelleen tai älä vastaa.",
+    "unavailable": "Tämä sovellusversio ei voi tehdä tätä."
   }
 }

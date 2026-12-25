@@ -1940,6 +1940,19 @@
         "invalid": "Deze waarde is niet geldig."
       }
     },
+    "phone": {
+      "title": "Je assistent vraagt je telefoon",
+      "hint": "Open de Bragnan-app op je telefoon: deze stelt je daar de vraag, laat zien wat er zou worden verzonden, en verzendt niets voordat je dat aangeeft.",
+      "decline": "Niet beantwoorden",
+      "want": {
+        "where": "Waar je telefoon is, binnen ongeveer een kilometer",
+        "wherePrecise": "Precies waar je telefoon is",
+        "contact": "Een contact dat je kiest",
+        "contactNamed": "Een contact dat je kiest: {name}",
+        "events": "Wat je telefoonagenda's bevatten, van {from} tot {to}",
+        "add_event": "Een evenement om toe te voegen aan de agenda van je telefoon"
+      }
+    },
     "screen": {
       "title": "Scherm van {server}",
       "sites": "het kan {sites} gebruiken",
@@ -10218,7 +10231,8 @@
       "app_page_connect": "Een app met een API verbinden",
       "delete_requests": "Verwijder verzoeken",
       "my_browser_read": "Lees pagina's in mijn browser",
-      "my_browser_act": "Handel in mijn browser"
+      "my_browser_act": "Handel in mijn browser",
+      "my_phone": "Vraag mijn telefoon"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -10351,7 +10365,8 @@
       "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt.",
       "delete_requests": "Verwijdert eerdere verzoeken die je kiest, samen met hun antwoorden.",
       "my_browser_read": "Opent en leest pagina's in je eigen browser, op de sites die je daar hebt toegestaan.",
-      "my_browser_act": "Drukt, schrijft en kiest in de pagina's van je eigen browser, op de sites waar je het hebt toegestaan."
+      "my_browser_act": "Drukt, schrijft en kiest in de pagina's van je eigen browser, op de sites waar je het hebt toegestaan.",
+      "my_phone": "Vraagt je telefoon om een locatie, een contact of evenementen, en je stuurt het wel of niet."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -10484,7 +10499,8 @@
       "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen.",
       "delete_requests": "Verwijdert de verzoeken die je vraagt te verwijderen, bijvoorbeeld de kopieën van een verzoek dat je meerdere keren hebt verzonden, elk met het antwoord en de stappen. Dit is definitief en het toont je eerst de lijst. Wat ze hebben gemaakt, zoals bestanden of taken, en jouw herinneringen blijven behouden. Het kan het verzoek waarmee het bezig is niet verwijderen, noch een verzoek dat nog in behandeling is.",
       "my_browser_read": "Toont de tabbladen die een door jou toegestane site weergeven, opent een pagina van zo'n site in een nieuw tabblad en leest de tekst ervan. Het is je eigen browser: de site kent jou zoals wanneer je deze bezoekt. Alleen de sites die je in de Bragnan-extensie hebt gekozen; het ziet je andere tabbladen, je geschiedenis of je cookies niet. Het vraagt je zoals je voor elke site hebt gekozen, daar of in Bragnan, en je ja geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten. Het leest nooit wat er in een veld voor een wachtwoord, een code of een bankkaart staat.",
-      "my_browser_act": "Drukt op een knop, vult een veld in, kiest in een lijst, scrollt of gaat terug in een pagina van je eigen browser, één ding tegelijk, en leest de pagina na elke handeling. Alleen op de sites waar je het hebt toegestaan, in de Bragnan-extensie. Het vraagt altijd: je ja, in de browser of in Bragnan, geldt voor dat verzoek en die site, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor doet. Wat jij op die site kunt doen, kan het ook: verzenden, kopen of verwijderen. Een kader rond de pagina geeft aan wanneer het werkt, met een knop om het te stoppen. Het vult nooit een wachtwoord, een code of een bankkaart in, en verzendt nooit een formulier dat er een bevat: dat doe jij zelf."
+      "my_browser_act": "Drukt op een knop, vult een veld in, kiest in een lijst, scrollt of gaat terug in een pagina van je eigen browser, één ding tegelijk, en leest de pagina na elke handeling. Alleen op de sites waar je het hebt toegestaan, in de Bragnan-extensie. Het vraagt altijd: je ja, in de browser of in Bragnan, geldt voor dat verzoek en die site, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor doet. Wat jij op die site kunt doen, kan het ook: verzenden, kopen of verwijderen. Een kader rond de pagina geeft aan wanneer het werkt, met een knop om het te stoppen. Het vult nooit een wachtwoord, een code of een bankkaart in, en verzendt nooit een formulier dat er een bevat: dat doe jij zelf.",
+      "my_phone": "Vraagt de Bragnan-app op je telefoon om één ding: waar het is, een contact dat je kiest, wat de agenda's bevatten voor maximaal {$phoneDays} dagen, of een evenement om toe te voegen. De app geeft de reden aan, laat zien wat er verzonden zou worden, en verzendt het pas wanneer je op de knop drukt: niets wordt vanzelf gegeven, en het werkt alleen terwijl je de app gebruikt. Zonder dat je exacte locatie wordt gevraagd, wordt deze afgerond op ongeveer een kilometer. De vraag wacht een dag, waarna het verzoek zonder antwoord verdergaat."
     }
   },
   "notFound": {
@@ -11411,6 +11427,12 @@
         "about": "Met de Bragnan-extensie leest en gebruikt de assistent de sites die elke persoon in hun eigen browser toestaat, waar ze zijn ingelogd. Elke persoon kiest de sites daar, één voor één, en handelen vraagt altijd eerst toestemming. Wat zij op deze sites kunnen doen, kan het ook: schakel dit alleen in voor mensen die je vertrouwt om goed te kiezen.",
         "value_on": "Aan: elke persoon mag hun browser verbinden",
         "value_off": "Uit: niemands browser kan worden bereikt"
+      },
+      "feature_your_phone": {
+        "name": "Vragen aan telefoons van mensen",
+        "about": "De assistent kan de telefoon-app vragen naar wat alleen de telefoon heeft: waar deze is, een contact, wat de agenda's bevatten, of een evenement om toe te voegen. De app laat zien wat er wordt gevraagd en waarom, en elke persoon stuurt het wel of niet. Niets wordt vanzelf gegeven, en niemands telefoon wordt gevolgd.",
+        "value_on": "Aan: de assistent mag vragen, elke persoon beslist",
+        "value_off": "Uit: telefoons worden nooit gevraagd"
       }
     },
     "amounts": {
