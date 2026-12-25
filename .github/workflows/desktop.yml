@@ -98,6 +98,19 @@ jobs:
           fi
           [ "$(find "$out" -type f | wc -l)" -eq ${{ matrix.files }} ] || { ls -l "$out"; exit 1; }
           ls -l "$out"
+      - name: What the packages say of the app
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -yq --no-install-recommends appstream desktop-file-utils rpm
+          dpkg-deb -f out/bragnan-desktop-linux.deb
+          for field in 'Maintainer: Bragnan' 'Section: utils' 'Homepage: https://github.com/ndnci/bragnan'; do
+            dpkg-deb -f out/bragnan-desktop-linux.deb | grep -Fqx "$field" || { echo "Missing: $field"; exit 1; }
+          done
+          dpkg-deb -x out/bragnan-desktop-linux.deb "$RUNNER_TEMP/deb"
+          desktop-file-validate "$RUNNER_TEMP/deb/usr/share/applications/Bragnan.desktop"
+          appstreamcli validate --no-net "$RUNNER_TEMP/deb/usr/share/metainfo/com.bragnan.desktop.metainfo.xml"
+          rpm -qlp out/bragnan-desktop-linux.rpm | grep -qx /usr/share/metainfo/com.bragnan.desktop.metainfo.xml
+        working-directory: ${{ github.workspace }}
       - name: The AppImage starts, and stays
         if: runner.os == 'Linux'
         run: |

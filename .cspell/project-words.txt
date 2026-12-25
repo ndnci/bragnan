@@ -980,3 +980,10 @@ Lightpanda
 chatcmpl
 logprobs
 icanon
+metainfo
+appstream
+appstreamcli
+mediatype
+oars
+launchable
+bugtracker

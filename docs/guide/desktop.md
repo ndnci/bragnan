@@ -18,13 +18,16 @@ in the version of your server
 The files for Linux are for x86-64 processors. To check that a file comes from the project's releases:
 `gh attestation verify <file> --repo OWNER/REPO`.
 
-### What Windows and macOS say the first time
+### What your system says the first time
 
-These files do not have the paid signature of Microsoft or Apple yet, so both systems warn you:
+These files do not have the paid signature of Microsoft or Apple yet, and are not in the store of a Linux
+system, so you may be warned:
 
 - **Windows** shows “Windows protected your PC”. Choose **More info**, then **Run anyway**.
 - **macOS** says that the app cannot be checked. Close the message, open **System Settings → Privacy &
   Security**, go down to **Security**, and choose **Open Anyway**. It asks once.
+- **Ubuntu**'s App Center says “Potentially unsafe” and “unknown publisher” of any `.deb` that does not come from
+  its store, whoever made it. Press **Install** if you took the file from the links above.
 
 ## Connect it
 
