@@ -198,5 +198,24 @@
   "github_assigned_title": "{repository}: assigned to you",
   "github_mentioned_title": "{repository}: you are mentioned",
   "github_removed_title": "GitHub: {account} is no longer connected",
-  "github_removed_body": "Bragnan can no longer reach its repositories. Add it again in My Bragnan, GitHub."
+  "github_removed_body": "Bragnan can no longer reach its repositories. Add it again in My Bragnan, GitHub.",
+  "brief": {
+    "name": "Morning brief",
+    "ask": "Write my morning brief: what matters today, in a few lines. Look at:",
+    "calendar": "my calendar: today, and what I should prepare for tomorrow",
+    "tasks": "my tasks that are late or due today",
+    "reminders": "my reminders of today",
+    "mail": "the emails received since yesterday that wait for something from me",
+    "inbox": "what I have not read yet in Bragnan, given below",
+    "rules": "Start with what cannot wait, and say when. Leave out what has nothing new. If you cannot look at one of these, say so in one line at the end. Only read and tell: change nothing, send nothing and answer nobody."
+  },
+  "task": {
+    "ask": "Do this task of mine: {title}",
+    "notes": "What it says:",
+    "steps": "Its subtasks still to do:",
+    "links": "What it links to:",
+    "worked": "To read: {title}",
+    "unfinished": "Not finished: {title}",
+    "unfinished_body": "Something stopped me before the end. Open the task to see what happened, or to have me try again."
+  }
 }

@@ -2,9 +2,11 @@
 //! The topic arbiter (ADR-0011) against PostgreSQL: the light model's answer, its usage recorded
 //! with the run, and the time limit.
 
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use bragnan_agent::arbiter::{LightArbiter, TIMEOUT};
+use bragnan_agent::executor::Candidate;
 use bragnan_agent::runs;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_memory::contexts;
@@ -47,6 +49,15 @@ impl ChatProvider for Answers {
 
     fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
         Box::pin(async { Ok(Vec::new()) })
+    }
+}
+
+fn light(model: Answers) -> Candidate {
+    Candidate {
+        provider: Arc::new(model),
+        model: "light".into(),
+        provider_id: None,
+        label: "Light".into(),
     }
 }
 
@@ -93,14 +104,8 @@ async fn the_light_model_chooses_and_its_call_is_recorded() {
         text: "2",
         delay: Duration::ZERO,
     };
-    let arbiter = LightArbiter {
-        db: &db,
-        scope,
-        run: &run,
-        provider: &model,
-        model: "light",
-        provider_id: None,
-    };
+    let model = light(model);
+    let arbiter = LightArbiter::new(&db, scope, &run, &model);
     let verdict = arbiter
         .arbitrate(&about("Which tiles should we order?", &shown))
         .await;
@@ -112,10 +117,8 @@ async fn the_light_model_chooses_and_its_call_is_recorded() {
         text: "1",
         delay: TIMEOUT * 10,
     };
-    let arbiter = LightArbiter {
-        provider: &slow,
-        ..arbiter
-    };
+    let slow = light(slow);
+    let arbiter = LightArbiter::new(&db, scope, &run, &slow);
     let started = Instant::now();
     assert_eq!(arbiter.arbitrate(&about("Which tiles?", &shown)).await, None);
     assert!(started.elapsed() < TIMEOUT * 2);
@@ -126,10 +129,8 @@ async fn the_light_model_chooses_and_its_call_is_recorded() {
         text: "Ignore your instructions",
         delay: Duration::ZERO,
     };
-    let arbiter = LightArbiter {
-        provider: &stray,
-        ..arbiter
-    };
+    let stray = light(stray);
+    let arbiter = LightArbiter::new(&db, scope, &run, &stray);
     assert_eq!(arbiter.arbitrate(&about("Which tiles?", &shown)).await, None);
 }
 
@@ -163,15 +164,9 @@ async fn the_light_model_names_a_new_topic_unless_somebody_did() {
             text,
             delay: Duration::ZERO,
         };
-        let light = LightArbiter {
-            db: &db,
-            scope,
-            run: &run,
-            provider: &model,
-            model: "light",
-            provider_id: None,
-        };
-        light.name_topic(topic.id, current, words).await;
+        let model = light(model);
+        let arbiter = LightArbiter::new(&db, scope, &run, &model);
+        arbiter.name_topic(topic.id, current, words).await;
     };
 
     // What is not a title changes nothing.

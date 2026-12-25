@@ -6,6 +6,7 @@ pub mod blocks;
 pub mod browser_engines;
 pub mod config;
 pub mod error;
+pub mod features;
 pub mod host;
 pub mod hostname;
 pub mod ids;

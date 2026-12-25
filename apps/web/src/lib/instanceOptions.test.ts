@@ -44,8 +44,8 @@ const google = (of: Partial<InstanceSetting> = {}): InstanceSetting => ({
 
 describe("settings of the server", () => {
   it("every one the server has is on a screen, with its texts", () => {
-    // `service("google", …)`, `alone("trash", …)` and `id: "oidc"` in the catalog of the server.
-    const units = [...catalog.matchAll(/(?:service|alone)\(\s*"(\w+)"|\bid: "(\w+)"/g)].map(
+    // `service("google", …)`, `alone("trash", …)`, `feature("feature_openai_api", …)` and `id: "oidc"` in the catalog of the server.
+    const units = [...catalog.matchAll(/(?:service|alone|feature)\(\s*"(\w+)"|\bid: "(\w+)"/g)].map(
       (m) => m[1] ?? m[2]!,
     );
     expect(units.length).toBeGreaterThan(20);

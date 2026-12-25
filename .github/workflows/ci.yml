@@ -115,7 +115,7 @@ jobs:
         part: [1, 2]
     services:
       postgres:
-        image: pgvector/pgvector:0.8.1-pg17
+        image: pgvector/pgvector:0.8.7-pg17
         env:
           POSTGRES_PASSWORD: ci-superuser
         ports: ["5432:5432"]
@@ -199,7 +199,7 @@ jobs:
     timeout-minutes: 40
     services:
       postgres:
-        image: pgvector/pgvector:0.8.1-pg17
+        image: pgvector/pgvector:0.8.7-pg17
         env:
           POSTGRES_PASSWORD: ci-superuser
         ports: ["5432:5432"]

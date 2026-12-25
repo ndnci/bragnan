@@ -188,5 +188,24 @@
   "github_assigned_title": "{repository}：已分配给您",
   "github_mentioned_title": "{repository}：你被提及了",
   "github_removed_title": "GitHub：{account} 已断开连接",
-  "github_removed_body": "Bragnan 无法再访问该账户的仓库。请在“我的 Bragnan”的“GitHub”中重新添加。"
+  "github_removed_body": "Bragnan 无法再访问该账户的仓库。请在“我的 Bragnan”的“GitHub”中重新添加。",
+  "brief": {
+    "name": "晨间简报",
+    "ask": "撰写我的晨间简报：用几句话说明今天的重要事项。请查看：",
+    "calendar": "我的日历：今天的事项，以及明天需要准备的内容",
+    "tasks": "我逾期或今天到期的任务",
+    "reminders": "我今天的提醒事项",
+    "mail": "自昨天以来收到的、需要我处理的邮件",
+    "inbox": "我在Bragnan中尚未阅读的内容（如下所示）",
+    "rules": "从紧急事项开始，并说明时间。忽略没有新内容的部分。如果无法查看其中某项，请在末尾用一句话说明。只阅读和告知：不更改任何内容，不发送任何内容，不回复任何人。"
+  },
+  "task": {
+    "ask": "执行我的这个任务：{title}",
+    "notes": "内容：",
+    "steps": "尚未完成的子任务：",
+    "links": "它链接到：",
+    "worked": "阅读：{title}",
+    "unfinished": "未完成：{title}",
+    "unfinished_body": "我在完成之前被某些事情打断了。打开任务查看发生了什么，或让我再试一次。"
+  }
 }

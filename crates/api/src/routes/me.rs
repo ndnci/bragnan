@@ -27,6 +27,8 @@ pub struct MeDto {
     pub instance_halted: bool,
     /// The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`.
     pub home_layout: String,
+    /// What this instance offers, among the features with a switch of their own (ADR-0157).
+    pub features: Vec<String>,
     /// Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
     /// else is told, and an instance people host themselves has none.
     pub hosting_account_url: Option<String>,
@@ -99,6 +101,8 @@ pub struct PreferencesDto {
     pub corrections_notifications: bool,
     /// The email drafts they rewrite before sending them.
     pub corrections_drafts: bool,
+    /// The tasks left to the assistant are begun by it (ADR-0163).
+    pub tasks_alone: bool,
     /// The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
     /// (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
     pub header: Vec<String>,
@@ -192,6 +196,7 @@ impl From<Me> for MeDto {
                     corrections_approvals: m.user.preferences.corrections_approvals,
                     corrections_notifications: m.user.preferences.corrections_notifications,
                     corrections_drafts: m.user.preferences.corrections_drafts,
+                    tasks_alone: m.user.preferences.tasks_alone,
                     header: m.user.preferences.header,
                 },
                 avatar,
@@ -221,14 +226,15 @@ impl From<Me> for MeDto {
                 .collect(),
             instance_halted: false,
             home_layout: bragnan_core::layouts::FIRST.into(),
+            features: Vec::new(),
             hosting_account_url: None,
             hosting_subscription: false,
         }
     }
 }
 
-/// Adds what is not in the profile: the kill-switch state, which lives with the agent runtime, and the
-/// hosting account, which only the owner pays for.
+/// Adds what is not in the profile: the kill-switch state, which lives with the agent runtime, what the
+/// instance offers, and the hosting account, which only the owner pays for.
 pub(crate) async fn with_halt_state(
     state: &AppState,
     scope: bragnan_db::Scope,
@@ -237,6 +243,7 @@ pub(crate) async fn with_halt_state(
     let mut tx = state.db.scoped(scope).await?;
     dto.instance_halted = policy::instance_halted(&mut tx).await?;
     dto.home_layout = state.cfg.home_layout.into();
+    dto.features = state.cfg.features.ids().map(str::to_owned).collect();
     if dto.role.key.as_deref() == Some("owner") {
         dto.hosting_account_url = state.cfg.cloud_account_url.clone();
         dto.hosting_subscription = state.cfg.cloud_subscription.is_some();
@@ -294,6 +301,7 @@ pub struct UpdatePreferencesRequest {
     pub corrections_approvals: Option<bool>,
     pub corrections_notifications: Option<bool>,
     pub corrections_drafts: Option<bool>,
+    pub tasks_alone: Option<bool>,
     /// The whole list, empty for none.
     pub header: Option<Vec<String>>,
 }
@@ -334,6 +342,7 @@ pub async fn update_me(
                 corrections_approvals: p.corrections_approvals,
                 corrections_notifications: p.corrections_notifications,
                 corrections_drafts: p.corrections_drafts,
+                tasks_alone: p.tasks_alone,
                 header: p.header,
             }),
         },

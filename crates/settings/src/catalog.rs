@@ -8,7 +8,7 @@
 
 use bragnan_core::access::Capability;
 use bragnan_core::config::AutoMode;
-use bragnan_core::layouts;
+use bragnan_core::{features, layouts};
 use serde::Serialize;
 
 /// The screen a setting is on.
@@ -144,6 +144,13 @@ impl Unit {
     /// What accepting a proposal to change it does (ADR-0140). A setting that is not named here opens its
     /// screen: applying one at once is a choice, made here.
     pub fn accept(&self) -> Accept {
+        if let Some(f) = self.feature() {
+            return if f.sensitive {
+                Accept::Screen
+            } else {
+                Accept::Apply
+            };
+        }
         match self.id {
             // Who signs in, whose code is trusted, who is believed about where a visitor comes from, and
             // whether anyone may have the server call an address: a page the assistant read must not even
@@ -159,6 +166,11 @@ impl Unit {
             | "browser_engine" | "helpers_browser" | "home_layout" => Accept::Apply,
             _ => Accept::Screen,
         }
+    }
+
+    /// The feature it turns on, when it is the switch of one (ADR-0157).
+    pub fn feature(&self) -> Option<&'static features::Feature> {
+        self.id.strip_prefix(features::SETTING).and_then(features::get)
     }
 
     pub fn field(&self, name: &str) -> Option<&'static Field> {
@@ -245,6 +257,16 @@ const fn number_or_none(min: u64, max: u64) -> Kind {
 /// Bounds in tenths.
 const fn tenths(min: u64, max: u64) -> Kind {
     Kind::Decimal { min, max }
+}
+
+/// A feature with a switch of its own (ADR-0157): `contracts/features.json` has the rest.
+const fn feature(id: &'static str, fields: &'static [Field]) -> Unit {
+    alone(id, Group::Features, fields)
+}
+
+/// Its only field: the variable, and what applies until somebody chooses.
+const fn switch(variable: &'static str, default: &'static str) -> Field {
+    field("value", variable, Kind::Choice(&["on", "off"])).or(default)
 }
 
 const fn alone(id: &'static str, group: Group, fields: &'static [Field]) -> Unit {
@@ -809,6 +831,31 @@ pub const UNITS: &[Unit] = &[
         Group::Features,
         &[field("value", "BRAGNAN_HOME_LAYOUT", Kind::Choice(layouts::LAYOUTS)).or(layouts::FIRST)],
     ),
+    // The features with a switch of their own, in the order of the contract.
+    feature(
+        "feature_openai_api",
+        &[switch("BRAGNAN_FEATURE_OPENAI_API", "off")],
+    ),
+    feature(
+        "feature_answer_links",
+        &[switch("BRAGNAN_FEATURE_ANSWER_LINKS", "on")],
+    ),
+    feature(
+        "feature_morning_brief",
+        &[switch("BRAGNAN_FEATURE_MORNING_BRIEF", "on")],
+    ),
+    feature(
+        "feature_read_scans",
+        &[switch("BRAGNAN_FEATURE_READ_SCANS", "on")],
+    ),
+    feature(
+        "feature_office_files",
+        &[switch("BRAGNAN_FEATURE_OFFICE_FILES", "on")],
+    ),
+    feature(
+        "feature_tasks_alone",
+        &[switch("BRAGNAN_FEATURE_TASKS_ALONE", "on")],
+    ),
     // How long a private conversation stays after its last message (ADR-0118).
     alone(
         "private_hours",
@@ -1192,6 +1239,38 @@ mod tests {
         }
     }
 
+    /// The list people read and the settings are the same features, in the same order, with the same start.
+    #[test]
+    fn every_feature_with_a_switch_of_its_own_is_a_setting() {
+        let switches: Vec<_> = UNITS
+            .iter()
+            .filter(|u| u.id.starts_with(features::SETTING))
+            .collect();
+        let own: Vec<_> = features::own().collect();
+        assert_eq!(switches.len(), own.len());
+        for (u, f) in switches.iter().zip(own) {
+            assert_eq!(Some(u.id), f.setting().as_deref());
+            assert_eq!(u.group, Group::Features, "{}", u.id);
+            let [field] = u.fields else {
+                panic!("{}: one field", u.id)
+            };
+            let variable = format!("{}{}", features::VARIABLE, f.id.to_ascii_uppercase());
+            assert_eq!(field.variable, variable);
+            assert_eq!(
+                field.default,
+                Some(if f.default { "on" } else { "off" }),
+                "{}",
+                u.id
+            );
+        }
+        for f in features::all()
+            .iter()
+            .filter(|f| f.switch == features::Switch::Setting)
+        {
+            assert!(unit(&f.id).is_some(), "no setting is called {}", f.id);
+        }
+    }
+
     #[test]
     fn every_limit_of_the_sandbox_is_a_setting_that_accepts_the_same() {
         for l in bragnan_core::sandbox_limits::LIMITS {
@@ -1251,9 +1330,11 @@ mod tests {
                 // Without a key: Signal, whose phone is linked there with a code to scan; Gotify, whose
                 // address is where people's notifications go; whether this installation is counted, and
                 // whether the browser hides that a program drives it, which are answered where they
-                // are explained.
+                // are explained. A feature that opens a way in, or lets something out, is read about first.
                 Accept::Screen => assert!(
-                    secret || ["signal", "gotify", "install_count", "browser_camouflage"].contains(&u.id),
+                    secret
+                        || u.feature().is_some_and(|f| f.sensitive)
+                        || ["signal", "gotify", "install_count", "browser_camouflage"].contains(&u.id),
                     "{} could be applied: say so in accept()",
                     u.id
                 ),

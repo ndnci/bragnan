@@ -105,6 +105,12 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |
 | Private conversations in the list beside the sphere until they are deleted (`on` or `off`; `on` by default) | `BRAGNAN_PRIVATE_LISTED` |
 | Whether people may have their devices listen for a phrase that wakes Bragnan (`on` or `off`; `on` by default) | `BRAGNAN_WAKE_PHRASE` |
+| Programs made for a model talk to Bragnan ([Bragnan in other programs](openai-address.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OPENAI_API` |
+| Links that show a copy of an answer ([Answers](../guide/answers.md#share-an-answer)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ANSWER_LINKS` |
+| The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
+| Scans and photos of text read by a model that sees pictures ([Models](../guide/models.md#scans-and-photos-of-text)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_READ_SCANS` |
+| Word, Excel and PowerPoint files written by Bragnan ([Files](../guide/features.md#files)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OFFICE_FILES` |
+| The assistant begins by itself the tasks people leave to it ([Tasks](../guide/tasks.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_TASKS_ALONE` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |
@@ -142,6 +148,16 @@ The assistant decides how many helpers a request needs, within the limits of **A
 helpers of one request in all, and those that work at the same time (4 unless changed, 50 at most). The form says how many suit
 this server: one for each 2 GB of memory, two for each processor at most, between 2 and 16. It is an estimate; above it, the form
 warns and still accepts.
+
+## Features
+
+**Administration → Features** has everything that is on or off for everyone, wherever its switch is: a setting of this page, the
+[code sandbox](sandbox.md), or a screen of its own. In the terminal, `bragnan features` shows the list, and
+`bragnan features on browser` or `off` changes it.
+
+The variable of a feature, such as `BRAGNAN_FEATURE_OPENAI_API=on`, decides for good. `BRAGNAN_INSTALL_FEATURES`, which the
+installer writes (`--features browser,workshop`, `--no-features wake_phrase`), is only read when the first account is made: the
+names of those that are on, or off with a dash, such as `browser,-wake_phrase`.
 
 ## The home screen
 

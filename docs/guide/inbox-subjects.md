@@ -56,4 +56,21 @@ Linking a chat app, and what each one can do: [Chat apps](chat-apps.md).
   ([automations that run a program](../architecture/adr/0066-automation-programs.md)). Its
   findings arrive under their own subject, marked as an alert.
 
-Why it works this way: [ADR-0068](../architecture/adr/0068-subjects-reminders-and-alerts.md).
+## The morning brief
+
+In **My Bragnan → Morning brief**, choose a time, the days and what Bragnan looks at: your calendar, your tasks,
+your reminders, your email, and what you have not read in Bragnan. Add one thing more in your own words if you
+like, such as the weather in your city. At that time it reads all of it and tells you, in a few lines, what
+matters today.
+
+- It is off until you turn it on. The first visit shows it; you can also ask Bragnan ("send me a brief every
+  weekday at 7:30"), or use `bragnan brief` in a terminal.
+- It only reads: it changes nothing, sends nothing and answers nobody.
+- It arrives like the result of any automation: in your inbox, and on your phone and in your chats when they
+  are connected. During your quiet hours it waits in the inbox without a sound.
+- Each brief is a request to your model, and counts in your budget.
+- **Send one now** shows what it looks like. Its past ones and its pause are in **Automations** too.
+
+An administrator can turn it off for everyone in **Administration → Features**.
+
+Why it works this way: [ADR-0159](../architecture/adr/0159-a-morning-brief.md) and [ADR-0068](../architecture/adr/0068-subjects-reminders-and-alerts.md).

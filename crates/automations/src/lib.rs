@@ -13,6 +13,7 @@
 //! apply), inside one of the owner's workspaces. Management runs in the caller's scope (row-level
 //! security); execution runs in the worker (see [`engine`]).
 
+pub mod brief;
 pub mod engine;
 pub mod reminders;
 pub mod schedule;
@@ -196,7 +197,8 @@ pub struct Automation {
     /// A version of the program waits for the person's approval.
     pub script_pending: bool,
     /// `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
-    /// something), each with its messages in a subject of its own (ADR-0068).
+    /// something), each with its messages in a subject of its own (ADR-0068); `brief`: what matters
+    /// today (ADR-0159), set with `/me/brief`.
     pub purpose: String,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
@@ -720,6 +722,8 @@ pub enum Purpose {
     Reminder,
     /// A program that watches something and tells the person.
     Alert,
+    /// What matters today, at the time the person chose (see [`brief`]).
+    Brief,
 }
 
 impl Purpose {
@@ -728,6 +732,7 @@ impl Purpose {
             Purpose::Automation => "automation",
             Purpose::Reminder => "reminder",
             Purpose::Alert => "alert",
+            Purpose::Brief => "brief",
         }
     }
 }
@@ -804,6 +809,20 @@ pub async fn create_for(
 /// Replaces the definition. The next run is computed again from now.
 pub async fn update(tx: &mut Tx, id: Uuid, d: &Definition, now: OffsetDateTime) -> Result<Automation, Error> {
     let current = get(tx, id).await?;
+    // A brief is changed by what the person ticks, never by its sentence.
+    if current.purpose == Purpose::Brief.as_str() {
+        return Err(Error::field("action", "invalid"));
+    }
+    replace(tx, current, d, now).await
+}
+
+async fn replace(
+    tx: &mut Tx,
+    current: Automation,
+    d: &Definition,
+    now: OffsetDateTime,
+) -> Result<Automation, Error> {
+    let id = current.id;
     seen(tx, id).await?;
     // A script automation stays one (its program is approved apart), and nothing becomes one here.
     if (current.action == Action::Script) != (d.action == Action::Script) {

@@ -48,9 +48,12 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         "browser_act" if arg("action") == Some("pay") => Some(Stake::Pay),
         "find_credentials" if arg("for") == Some("payment") => Some(Stake::Pay),
         "find_credentials" => Some(Stake::Reveal),
-        "delete_task" | "forget_memory" | "drive_delete" | "calendar_delete_event" | "api_remove" => {
-            Some(Stake::Erase)
-        }
+        "delete_task"
+        | "forget_memory"
+        | "drive_delete"
+        | "calendar_delete_event"
+        | "api_remove"
+        | crate::erase::DELETE_REQUESTS => Some(Stake::Erase),
         "api_write" if arg("method") == Some("DELETE") => Some(Stake::Erase),
         "call_api" if arg("method") == Some("DELETE") => Some(Stake::Erase),
         crate::tools::training::MANAGE if arg("action") == Some("delete") => Some(Stake::Erase),

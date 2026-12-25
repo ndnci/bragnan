@@ -111,6 +111,7 @@ pub const PLACES: &[(&str, Way)] = &[
         ),
     ),
     ("/account/agent", Api("GET /skills/learning")),
+    ("/account/brief", Command("brief")),
     ("/account/models", Api("GET /models/choice")),
     ("/account/voice", Api("GET /voice/settings")),
     ("/account/permissions", Api("GET /tools")),
@@ -154,6 +155,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/admin/memory", Api("GET /admin/embeddings")),
     ("/admin/apps", Api("GET /admin/apps/policy")),
     ("/admin/kits", Api("GET /admin/kits")),
+    ("/admin/features", Command("features")),
     ("/admin/services", Command("admin settings services")),
     ("/admin/chat-apps", Command("admin settings messaging")),
     ("/admin/github-app", Api("GET /admin/github")),
@@ -175,6 +177,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/invite", Screen("an invitation opens in a browser")),
     ("/import", Screen("it shows the text another app shares")),
     ("/connect", Command("pair")),
+    ("/shared", Screen("a shared answer opens in a browser")),
 ];
 
 /// Said for a screen, on one line.

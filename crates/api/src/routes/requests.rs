@@ -6,6 +6,7 @@ use axum::{
     extract::{Query, State},
     http::StatusCode,
 };
+use bragnan_agent::arranging::Screen;
 use bragnan_agent::board::CardState;
 use bragnan_agent::private::Private;
 use bragnan_agent::requests::{self, Found, Search, Sort, Topic, TopicsQuery};
@@ -232,6 +233,51 @@ pub async fn find(
             text: req.question,
             private: Some(Private::WithMemory),
             finding: true,
+            ..Default::default()
+        },
+    )
+    .await?;
+    Ok((
+        StatusCode::CREATED,
+        Json(CreatedRun {
+            run: run.into(),
+            message: message.into(),
+        }),
+    ))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct SuggestLayoutsRequest {
+    /// How the person would like their home screen, in their own words.
+    #[schema(max_length = 2000)]
+    pub question: String,
+    /// The screen it is for.
+    #[serde(default)]
+    pub screen: Screen,
+}
+
+/// Asks the assistant which arrangements of the home screen suit what the person describes: a request of its
+/// own, private, without a tool, that knows nothing of the person and changes nothing. Its answer is a list, one
+/// line per arrangement: `- identifier: why it suits`, of `contracts/layouts.json`. Follow it, stop it and pay
+/// for it as for any other; it is in no list, and deleted like private requests are.
+#[utoipa::path(post, operation_id = "suggestLayouts", path = "/api/v1/me/layouts/suggest", tag = "profile", request_body = SuggestLayoutsRequest,
+    responses((status = 201, body = CreatedRun), (status = 403, body = Problem), (status = 422, body = Problem),
+               (status = 429, body = Problem)))]
+pub async fn suggest_layouts(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<SuggestLayoutsRequest>,
+) -> ApiResult<(StatusCode, Json<CreatedRun>)> {
+    if req.question.chars().count() > 2000 {
+        return Err(Error::field("question", "too_long").into());
+    }
+    let (run, message) = runs::start(
+        &state.db,
+        ctx.scope(),
+        StartRun {
+            text: req.question,
+            private: Some(Private::Blank),
+            arranging: Some(req.screen),
             ..Default::default()
         },
     )

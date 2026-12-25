@@ -329,7 +329,7 @@ pub async fn install_mode(cfg: &Config, db: &Db, session: &str) {
     }
 }
 
-/// Saves the settings the installer was told, as the owner who was just created (ADR-0153, ADR-0156).
+/// Saves the settings the installer was told, as the owner who was just created (ADR-0153, ADR-0156, ADR-0157).
 pub async fn install_settings(cfg: &Config, db: &Db, owner: bragnan_db::Scope) {
     match bragnan_vault::Keyring::load(&cfg.master_key_file) {
         Ok(ring) => {
@@ -339,7 +339,7 @@ pub async fn install_settings(cfg: &Config, db: &Db, owner: bragnan_db::Scope) {
             }
         }
         Err(e) => eprintln!(
-            "The browser and the home screen you chose were not saved ({}): choose them in Administration, Instance.",
+            "The browser, the home screen and the features you chose were not saved ({}): choose them in Administration.",
             e.message
         ),
     }

@@ -341,6 +341,7 @@ pub async fn create(
             new_topic: req.new_topic,
             context_id: req.context_id,
             automation: None,
+            task: None,
             attachments: req.attachments,
             shows_guides: req.shows_guides,
             model: req.model.map(|m| (m.provider_id, m.model)),
@@ -350,6 +351,7 @@ pub async fn create(
             time_limit_min: req.time_limit_min,
             private: req.private,
             finding: false,
+            arranging: None,
             introduction: req.introduction,
         },
     )
@@ -481,6 +483,45 @@ pub async fn resume(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<RunDto>> {
     Ok(Json(runs::resume(&state.db, ctx.scope(), id).await?.into()))
+}
+
+/// How a request that failed is tried again.
+#[derive(Deserialize, ToSchema, Default)]
+pub struct RetryRequest {
+    /// The model for this try; without it, the person's kept choice or the settings.
+    pub model: Option<ChosenModelRequest>,
+    /// The space the person is working in, whose setting says whether a model may be chosen.
+    pub workspace_id: Option<Uuid>,
+}
+
+/// Takes up again a request that failed: the same one, with what it had already found. Nothing is added to
+/// its conversation.
+#[utoipa::path(post, operation_id = "retryRun", path = "/api/v1/runs/{id}/retry", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = RetryRequest,
+    responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem),
+              (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn retry(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<RetryRequest>,
+) -> ApiResult<Json<RunDto>> {
+    let model = req.model.map(|m| (m.provider_id, m.model));
+    let run = runs::retry(&state.db, ctx.scope(), id, model, req.workspace_id).await?;
+    Ok(Json(run.into()))
+}
+
+/// Deletes a request that is over, for good, with its answer and its steps. What it made, what was remembered from
+/// it and what it cost stay.
+#[utoipa::path(delete, operation_id = "deleteRun", path = "/api/v1/runs/{id}", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn delete(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    bragnan_agent::erase::erase(&state.db, ctx.scope(), &[id]).await?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 /// What changes in what a request may use; what is left out stays.

@@ -229,6 +229,8 @@ pub struct Setup {
     pub antivirus: bool,
     /// The service that runs models on this server.
     pub local_models: bool,
+    /// The features with a switch of their own that are on (ADR-0157).
+    pub switches: bragnan_core::features::On,
 }
 
 impl Setup {
@@ -245,6 +247,7 @@ impl Setup {
             outgoing: cfg.smtp.is_some(),
             antivirus: cfg.files.clamav_addr.is_some(),
             local_models: cfg.local_models.is_some(),
+            switches: cfg.features.clone(),
         }
     }
 }

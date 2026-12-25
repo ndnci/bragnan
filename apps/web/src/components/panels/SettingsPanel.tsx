@@ -40,6 +40,7 @@ import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { AccountsSettings } from "./AccountsSettings";
 import { MyRole, RolesSettings } from "./RolesSettings";
+import { AnswerLinks } from "./AnswerLinks";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
 import { AuditLog } from "./AuditLog";
@@ -58,8 +59,10 @@ import { ComputersSettings } from "./ComputersSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
+import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
+import { TasksAloneSettings } from "./TasksAloneSettings";
 import { TopicsFiling } from "./TopicsFiling";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
@@ -83,6 +86,7 @@ import { ServerWorkSettings } from "./ServerWorkSettings";
 import { SubscriptionSettings } from "./SubscriptionSettings";
 import { SupportSettings } from "./SupportSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
+import { FeaturesSettings } from "./FeaturesSettings";
 import { GithubAppSettings, GithubSettings } from "./GithubSettings";
 import { PanelSkeleton } from "./ui";
 import { Select } from "../Select";
@@ -114,6 +118,7 @@ export const sections: Record<string, React.ComponentType> = {
   people: PeopleSettings,
   support: SupportSettings,
   agent: Agent,
+  brief: BriefSettings,
   models: ModelsSettings,
   voice: VoiceSettings,
   budgets: BudgetsSettings,
@@ -132,6 +137,7 @@ export const sections: Record<string, React.ComponentType> = {
   memory: EmbeddingsSettings,
   apps: AppsSettings,
   kits: KitsSettings,
+  features: FeaturesSettings,
   services: ServicesSettings,
   chatApps: ChatAppsSettings,
   githubApp: GithubAppSettings,
@@ -415,6 +421,7 @@ function Agent() {
     <div className="flex flex-col gap-4">
       <GuideAndSetup />
       <TopicsFiling />
+      <TasksAloneSettings />
       <CorrectionsSettings />
       <LearningSettings />
       <BrowserSites />
@@ -512,6 +519,7 @@ function Sessions() {
         {t("settings.logout")}
       </Button>
       <ApiTokens />
+      <AnswerLinks />
     </div>
   );
 }

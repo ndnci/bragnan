@@ -6,6 +6,7 @@ import { CodeBlock } from "./answer/CodeBlock";
 import { Filled } from "./answer/context";
 import { FilePicture } from "./answer/FilePicture";
 import { Formula } from "./answer/Formula";
+import { Outside } from "./answer/outside";
 import { Viewer } from "./pictures/Viewer";
 import { routeOf } from "@/lib/routes";
 import { useUi } from "@/lib/store";
@@ -226,6 +227,8 @@ function Enlargeable({ file, alt }: { file: string; alt: string }) {
 /** A screen of the app named in an answer: it opens here, or in a tab of its own as any link does. */
 function AppLink({ href, children }: { href: string; children: ReactNode }) {
   const go = useUi((s) => s.go);
+  // The screens of the account are not those of who reads a shared answer.
+  if (useContext(Outside)) return children;
   return (
     <a
       href={href}

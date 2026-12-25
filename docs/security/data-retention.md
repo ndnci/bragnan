@@ -19,6 +19,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | What fills the disk of the server (`server_disk_readings`) | 90 days, one reading a day; deleted by the reading itself | Sizes only: no name of a file nor of a person. |
 | Finished background jobs (`succeeded`, `cancelled`) | 14 days | Failed and dead jobs stay until an administrator retries or removes them, so errors stay visible. |
 | Budget holds left by interrupted runs | Until they expire | A hold never blocks spending for longer than its expiry. |
+| Requests, with their messages, steps, events, approvals and notifications | Until the person deletes them (ADR-0119): at once, for good | From the menu of a message, the terminal or the assistant, which shows the list and asks. Files and tasks made, memories and what it cost stay. A backup made before holds them until it is removed. |
 | **Private conversations** (ADR-0118), with their messages, requests, steps, events, approvals and notifications | 24 hours after the last message; 1 hour, 7 or 30 days when administrators choose so; or until the person deletes them | Only in the cards beside the sphere (each person, or administrators for everyone, can hide them there); never routed, learned from or embedded. What they cost stays, without the request. Files attached or made stay in Files, and a backup made meanwhile holds them until it is removed. |
 | Messages written in **private mode**, with the requests they started, their steps and events | 1 day | Never routed to a topic, never learned from and never embedded. They are kept for a day only so the conversation stays readable. |
 | Vectors of a previous embedding model | Until the new model covers everything | Deleted when the switch completes (see ADR-0011). |
@@ -54,6 +55,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | The phrase that wakes Bragnan (`wake_phrases`) | Until the person forgets it or is deleted | The phrase, its sounds as the engine writes them, how easily it wakes; no audio. Whether a device listens is kept in its browser. |
 | Voice models on the voice service | Until an administrator removes them | Catalog files only (speech-to-text models and voices), checked against their SHA-256; installing and removing are audited. |
 | Share links | Until their file is deleted | Expired and revoked links stop working at once; only a hash of the token is stored. |
+| Links to answers, each with its copy of what it shows (`answer_links`) | Until they are stopped or expire (90 days at most), the request is deleted, or the account is deactivated | A request that is deleted leaves the copy of its whole conversation too. One that expired opens nothing at once and is deleted by the daily purge. Only a hash of the token is stored, and how many times it was opened, never by whom. |
 | Instance keys (URL signing) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 
 ## Kept until you delete them
@@ -62,6 +64,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 |---|---|
 | Conversations, messages, runs and their events | Forgetting a topic with its messages removes them. Deleting a whole conversation from the history view is planned (W-*); until then, deleting the user removes everything. |
 | What was asked of a service that creates (`media_jobs`) | With its run. | The kind, the model, the service's reference for the task and the ids of the files; neither the description nor a key. The files themselves follow the rules of Files. The service keeps what was sent to it by its own rules. |
+| What finds the conversation of a program that uses the [address for other programs](../operations/openai-address.md) (`conversations.program_history`) | With its conversation. | A SHA-256 of what the person wrote in it so far, never its words. The conversation itself is an ordinary one. |
 | Memories, with their versions and provenance | **Memory → Memories → Forget** on one item, the agent's `forget_memory` tool (it needs your approval), or **Forget everything**, which requires a typed confirmation. |
 | Topics (contexts) | **Memory → Topics → Forget** keeps the messages; the API (`with_messages`) can delete them too. |
 | Documents and notes (original file, text, passages, vectors) | **Memory → Documents → Forget**. |

@@ -345,3 +345,44 @@ async fn what_the_installer_was_told_becomes_the_settings() {
     assert!(missed.is_empty(), "{missed:?}");
     assert_eq!(saved().await, (Some("light".into()), Some("classic".into())));
 }
+
+/// So are the features ticked in the installer, wherever their switch is (ADR-0157).
+#[tokio::test]
+async fn the_features_ticked_in_the_installer_are_on() {
+    use bragnan_agent::first_install::settings;
+    use bragnan_core::config::Config;
+
+    let db = fresh_db().await;
+    let owner = seed(&db, Uuid::now_v7(), "admin@example.test", true).await;
+    let told = |sandbox: bool| {
+        Config::from_lookup(move |key| match key {
+            "BRAGNAN_MODE" => Some("test".into()),
+            "DATABASE_URL" => Some("postgres://localhost/x".into()),
+            "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+            "BRAGNAN_SANDBOX_URL" if sandbox => Some("http://sandbox:8095".into()),
+            "BRAGNAN_SANDBOX_TOKEN" if sandbox => Some(bragnan_sandbox::testing::TOKEN.into()),
+            "BRAGNAN_INSTALL_FEATURES" => Some("browser,openai_api,-wake_phrase,teleport".into()),
+            _ => None,
+        })
+        .unwrap()
+    };
+    let now = async || {
+        let all = bragnan_settings::load(db.system(), &env()).await.unwrap();
+        let value = |setting| all.value(setting, "value").map(str::to_owned);
+        let sandbox = features::read(&db, owner, Features::default()).await.unwrap();
+        (value("feature_openai_api"), value("wake_phrase"), sandbox)
+    };
+    // Without a sandbox, what runs in it stays off.
+    let missed = settings(&told(false), &db, &env(), owner).await;
+    assert!(missed.is_empty(), "{missed:?}");
+    let (openai, wake, sandbox) = now().await;
+    assert_eq!((openai.as_deref(), wake.as_deref()), (Some("on"), Some("off")));
+    assert_eq!(sandbox, Features::default());
+    let missed = settings(&told(true), &db, &env(), owner).await;
+    assert!(missed.is_empty(), "{missed:?}");
+    let sandbox = now().await.2;
+    assert!(
+        sandbox.browser && sandbox.internet && !sandbox.workshop,
+        "{sandbox:?}"
+    );
+}

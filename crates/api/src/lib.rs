@@ -252,6 +252,8 @@ pub fn router(state: AppState) -> Router {
                 .get(routes::mcp::not_allowed)
                 .delete(routes::mcp::not_allowed),
         )
+        .route("/openai/models", get(routes::openai::models))
+        .route("/openai/chat/completions", post(routes::openai::chat))
         .route(
             "/apps/{app_id}/secrets/{name}",
             axum::routing::put(routes::apps::set_secret).delete(routes::apps::clear_secret),
@@ -512,8 +514,12 @@ pub fn router(state: AppState) -> Router {
         .route("/activity/runs/{id}", get(routes::activity::graph))
         .route("/runs/{id}/helpers", get(routes::activity::helpers))
         .route("/runs/recent", get(routes::runs::recent))
-        .route("/runs/{id}", get(routes::runs::get))
+        .route("/runs/{id}", get(routes::runs::get).delete(routes::runs::delete))
         .route("/runs/{id}/answer", get(routes::runs::copy_answer))
+        .route("/runs/{id}/links", post(routes::answer_links::create))
+        .route("/me/answer-links", get(routes::answer_links::list))
+        .route("/me/answer-links/{id}", delete(routes::answer_links::stop))
+        .route("/shared/answer", post(routes::answer_links::open))
         .route("/runs/{id}/picture", get(routes::runs::answer_picture))
         .route(
             "/runs/{id}/live",
@@ -524,6 +530,7 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/topics", get(routes::requests::topics))
         .route("/runs/search", get(routes::requests::search))
         .route("/runs/find", post(routes::requests::find))
+        .route("/me/layouts/suggest", post(routes::requests::suggest_layouts))
         .route("/runs/board", get(routes::board::cards))
         .route("/runs/board/stream", get(routes::board::stream))
         .route("/runs/board/{card}", delete(routes::board::put_away))
@@ -536,6 +543,7 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/slow", post(routes::work::report_slow))
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))
+        .route("/runs/{id}/retry", post(routes::runs::retry))
         .route("/runs/{id}/conclude", post(routes::runs::conclude))
         .route(
             "/runs/{id}/limits",
@@ -560,6 +568,8 @@ pub fn router(state: AppState) -> Router {
             "/admin/sandbox",
             get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
         )
+        .route("/admin/features", get(routes::features::get_all))
+        .route("/admin/features/{id}", put(routes::features::put_one))
         .route(
             "/admin/autonomy",
             get(routes::autonomy::get_settings).put(routes::autonomy::set_settings),
@@ -774,6 +784,10 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::tasks::delete_task),
         )
         .route("/tasks/{id}/events", get(routes::tasks::task_events))
+        .route(
+            "/tasks/{id}/work",
+            post(routes::tasks::start_work).delete(routes::tasks::stop_work),
+        )
         .route("/tasks/{id}/dependencies", post(routes::tasks::add_dependency))
         .route(
             "/tasks/{id}/dependencies/{depends_on}",
@@ -870,6 +884,12 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/automations",
             get(routes::automations::list).post(routes::automations::create),
+        )
+        .route(
+            "/me/brief",
+            get(routes::brief::get)
+                .put(routes::brief::set)
+                .delete(routes::brief::remove),
         )
         .route("/automations/preview", post(routes::automations::preview))
         .route("/automations/calendar", get(routes::automations::calendar))
@@ -1090,6 +1110,10 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/memory/sources/{id}",
             get(routes::memory::get_source).delete(routes::memory::forget_source),
+        )
+        .route(
+            "/memory/sources/{id}/again",
+            post(routes::memory::read_source_again),
         )
         .route("/memory/sources/{id}/chunks", get(routes::memory::source_chunks))
         .route(

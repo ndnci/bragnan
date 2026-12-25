@@ -58,6 +58,15 @@ export const OPTION_CARDS = {
   backups: ["backups"],
   home: ["home_layout"],
   wake: ["wake_phrase"],
+  // Shown by FeaturesSettings, with every other feature that is on or off.
+  features: [
+    "feature_openai_api",
+    "feature_answer_links",
+    "feature_morning_brief",
+    "feature_read_scans",
+    "feature_office_files",
+    "feature_tasks_alone",
+  ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [
     "browser_engine",
@@ -68,16 +77,8 @@ export const OPTION_CARDS = {
     "sandbox_workshops",
     "sandbox_builds",
   ],
-  models: [
-    "model_retries",
-    "model_failover",
-    "topics",
-    "private_hours",
-    "private_listed",
-    "learning",
-    "request_limits",
-    "research",
-  ],
+  models: ["model_retries", "model_failover", "topics", "private_hours", "private_listed", "learning"],
+  requests: ["request_limits", "research"],
 } as const;
 
 export type OptionCardId = keyof typeof OPTION_CARDS;

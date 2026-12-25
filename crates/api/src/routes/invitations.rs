@@ -321,7 +321,11 @@ pub struct PreviewDto {
     pub expires_at: String,
 }
 
-fn check_limit(state: &AppState, meta: &bragnan_identity::SessionMeta, what: &str) -> Result<(), Error> {
+pub(crate) fn check_limit(
+    state: &AppState,
+    meta: &bragnan_identity::SessionMeta,
+    what: &str,
+) -> Result<(), Error> {
     if state.auth_limiter.check(&limit_key(meta, what)) {
         Ok(())
     } else {

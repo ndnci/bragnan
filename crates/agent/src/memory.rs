@@ -723,6 +723,16 @@ pub struct IngestJob {
 
 /// Queues the extraction and indexing of a stored source (in the caller's transaction).
 pub async fn request_ingest(tx: &mut Tx, scope: Scope, source_id: Uuid) -> Result<(), Error> {
+    enqueue_ingest(tx, scope, source_id, format!("memory.ingest:{source_id}")).await
+}
+
+/// The same for a source that could not be read, when the person asks for another try.
+pub async fn request_ingest_again(tx: &mut Tx, scope: Scope, source_id: Uuid) -> Result<(), Error> {
+    let key = format!("memory.ingest:{source_id}:{}", bragnan_core::ids::new_id());
+    enqueue_ingest(tx, scope, source_id, key).await
+}
+
+async fn enqueue_ingest(tx: &mut Tx, scope: Scope, source_id: Uuid, key: String) -> Result<(), Error> {
     let job = bragnan_queue::NewJob::new(
         MEMORY_QUEUE,
         INGEST_KIND,
@@ -734,7 +744,7 @@ pub async fn request_ingest(tx: &mut Tx, scope: Scope, source_id: Uuid) -> Resul
     )
     .tenant(scope.tenant_id)
     .max_attempts(3)
-    .idempotency_key(format!("memory.ingest:{source_id}"));
+    .idempotency_key(key);
     bragnan_queue::Queue::enqueue_in(tx, job).await?;
     Ok(())
 }

@@ -4,9 +4,9 @@
 
 import type { Schemas } from "@bragnan/sdk";
 import { unwrap } from "@bragnan/sdk";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { api } from "./api";
-import type { ShownRequest } from "./store";
+import { useUi, type ShownRequest } from "./store";
 
 export type ThreadRequest = Schemas["TopicRequest"];
 type Topic = Schemas["TopicRequests"];
@@ -79,10 +79,19 @@ export function threadOf(
   return { id: run.conversationId, title: "", requests: [own], more: false, asOf: 0 };
 }
 
+/** `list` without the requests deleted since it was read; itself when it has none of them. */
+export function without<T extends { requests: ThreadRequest[] }>(list: T, deleted: ReadonlySet<string>): T {
+  return list.requests.some((r) => deleted.has(r.run_id))
+    ? { ...list, requests: list.requests.filter((r) => !deleted.has(r.run_id)) }
+    : list;
+}
+
 /** The thread around the request on screen, and the way further back. */
 export function useThread(run: ShownRequest, topic: Topic | undefined, readAt: number) {
   const [list, setList] = useState<ThreadList>(() => threadOf(null, run, topic, readAt));
-  const now = threadOf(list, run, topic, readAt);
+  const deleted = useUi((s) => s.deleted);
+  const given = useMemo(() => topic && without(topic, deleted), [topic, deleted]);
+  const now = threadOf(without(list, deleted), run, given, readAt);
   if (now !== list) setList(now);
   const [reading, setReading] = useState(false);
   const [failed, setFailed] = useState(false);

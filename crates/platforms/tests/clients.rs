@@ -183,7 +183,7 @@ async fn openship_changes_the_tag_of_bragnan_images_only() {
     assert_eq!(
         images,
         [
-            "pgvector/pgvector:0.8.1-pg17",
+            "pgvector/pgvector:0.8.7-pg17",
             "ghcr.io/owner/bragnan-server:0.3.0",
             "ghcr.io/owner/bragnan-server:0.3.0",
             "ghcr.io/owner/bragnan-web:0.3.0",

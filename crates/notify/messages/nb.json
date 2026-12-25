@@ -198,5 +198,24 @@
   "github_assigned_title": "{repository}: tildelt deg",
   "github_mentioned_title": "{repository}: du er nevnt",
   "github_removed_title": "GitHub: {account} er ikke lenger tilkoblet",
-  "github_removed_body": "Bragnan kan ikke lenger nå sine repositories. Legg det til igjen i Min Bragnan, GitHub."
+  "github_removed_body": "Bragnan kan ikke lenger nå sine repositories. Legg det til igjen i Min Bragnan, GitHub.",
+  "brief": {
+    "name": "Morgenbriefing",
+    "ask": "Skriv morgenbriefingen min: hva som er viktig i dag, i noen få linjer. Se på:",
+    "calendar": "kalenderen min: i dag, og hva jeg bør forberede til i morgen",
+    "tasks": "oppgavene mine som er forsinkede eller forfaller i dag",
+    "reminders": "påminnelsene mine for i dag",
+    "mail": "e-postene mottatte siden i går som venter på noe fra meg",
+    "inbox": "det jeg ikke har lest ennå i Bragnan, som er vist nedenfor",
+    "rules": "Start med det som ikke kan vente, og si når. Utelat det som ikke har noe nytt. Hvis du ikke kan se på en av disse, si det i én linje på slutten. Bare les og fortell: ikke endre noe, ikke send noe og ikke svar noen."
+  },
+  "task": {
+    "ask": "Gjør denne oppgaven for meg: {title}",
+    "notes": "Hva den sier:",
+    "steps": "Dens underoppgaver som gjenstår:",
+    "links": "Hva den lenker til:",
+    "worked": "Å lese: {title}",
+    "unfinished": "Ikke fullført: {title}",
+    "unfinished_body": "Noe stoppet meg før slutten. Åpne oppgaven for å se hva som skjedde, eller for at jeg skal prøve igjen."
+  }
 }

@@ -6,17 +6,20 @@ import {
   IconChevronDown,
   IconCopy,
   IconDownload,
+  IconLink,
   IconPhoto,
   IconTextSize,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import type { RefObject } from "react";
+import { useState, type RefObject } from "react";
+import { useCan, useOffered } from "@/lib/access";
 import { api } from "@/lib/api";
 import { unwrap } from "@bragnan/sdk";
 import { asWritten, copyPicture, copyText, pictureOf, savePicture } from "@/lib/copyAnswer";
+import { ShareAnswer } from "./ShareAnswer";
 import { useCopying } from "./useCopying";
 
-/** Copies the answer: its text with its form at once, or a picture of it, to choose beside. */
+/** Copies the answer: its text with its form at once, or a picture of it or a link to it, to choose beside. */
 export function CopyAnswer({
   runId,
   text: written,
@@ -34,6 +37,9 @@ export function CopyAnswer({
   const t = useTranslations("answer.copy");
   const tc = useTranslations("common");
   const { state, run } = useCopying();
+  const offered = useOffered("answer_links");
+  const allowed = useCan("share_links");
+  const [sharing, setSharing] = useState(false);
   const text = () =>
     run(async () => {
       await copyText(
@@ -110,8 +116,20 @@ export function CopyAnswer({
           >
             {t("save")}
           </Menu.Item>
+          {offered && allowed && (
+            <>
+              <Menu.Divider />
+              <Menu.Item
+                leftSection={<IconLink size={16} aria-hidden="true" />}
+                onClick={() => setSharing(true)}
+              >
+                {t("share")}
+              </Menu.Item>
+            </>
+          )}
         </Menu.Dropdown>
       </Menu>
+      {sharing && <ShareAnswer runId={runId} onClose={() => setSharing(false)} />}
     </div>
   );
 }

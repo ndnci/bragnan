@@ -36,6 +36,7 @@ pub mod mcp;
 pub mod media;
 pub mod memory;
 pub mod needs;
+pub mod office;
 pub mod papers;
 pub mod propose;
 pub mod reminders;
@@ -513,11 +514,10 @@ impl Registry {
         r
     }
 
-    /// The only tools of a request that looks for the person's past ones (ADR-0119).
-    pub fn for_finding(&self) -> Self {
+    /// These tools alone: those of a request made for one thing, such as finding a past one (ADR-0119).
+    pub fn only(&self, names: &[&str]) -> Self {
         let mut r = self.clone();
-        r.tools
-            .retain(|name, _| crate::requests::FINDING_TOOLS.contains(name));
+        r.tools.retain(|name, _| names.contains(name));
         r
     }
 
@@ -557,9 +557,11 @@ impl Registry {
     }
 
     /// A request's tools while the features `on` are on: those of the others are taken away
-    /// (ADR-0045), and asking for one is offered at once only when something is off.
+    /// (ADR-0045), like those of a feature whose own switch is off (ADR-0157), and asking for one is offered at once only when something is off.
     pub fn for_features(&self, on: crate::sandbox_features::Features) -> Self {
-        let mut r = self.without(&on.off_tools());
+        let mut off = on.off_tools();
+        off.extend(self.setup.switches.off_tools());
+        let mut r = self.without(&off);
         if self.asks_for_features() && crate::feature_requests::off(&self.here(on)).is_empty() {
             r.tools.insert(features::REQUEST, r.asking(false));
         }
@@ -822,14 +824,21 @@ impl Registry {
         self
     }
 
-    /// Adds the tool that writes text files in Files (ADR-0110).
+    /// Adds the tools that write in Files: text files (ADR-0110), and those of Office (ADR-0162).
     pub fn with_file_writing(
         mut self,
         stores: Arc<bragnan_files::Stores>,
         limits: bragnan_files::Limits,
     ) -> Self {
-        if let Err(e) = self.register(Arc::new(write_file::WriteFile { stores, limits })) {
-            tracing::error!(error = %e, "file tool rejected");
+        let text = write_file::WriteFile {
+            stores: stores.clone(),
+            limits,
+        };
+        let office = office::WriteOffice { stores, limits };
+        for t in [Arc::new(text) as Arc<dyn Tool>, Arc::new(office)] {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "file tool rejected");
+            }
         }
         self
     }
@@ -910,6 +919,7 @@ impl Registry {
         for t in builtin::all()
             .into_iter()
             .chain(crate::requests::all())
+            .chain(crate::erase::all())
             .chain(memory::all())
             .chain(tasks::all())
             .chain(automations::all())
@@ -990,6 +1000,7 @@ mod tests {
             r.defs().count(),
             builtin::all().len()
                 + crate::requests::all().len()
+                + crate::erase::all().len()
                 + memory::all().len()
                 + tasks::all().len()
                 + automations::all().len()

@@ -51,6 +51,21 @@ pub async fn list(tx: &mut Tx) -> Result<Vec<Budget>, Error> {
     .map_err(db_err)
 }
 
+/// Whether a budget that stops the caller's assistant is spent, among those they can see.
+pub async fn spent(tx: &mut Tx) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (
+             SELECT 1 FROM budgets b JOIN budget_overview() o ON o.id = b.id
+             WHERE b.hard_stop AND (o.spent_micros >= b.limit_micros OR o.spent_tokens >= b.limit_tokens)
+               AND (b.scope = 'instance' OR b.user_id = app_user()
+                    OR EXISTS (SELECT 1 FROM agents a WHERE a.owner_user_id = app_user()
+                               AND (b.agent_id = a.id OR b.workspace_id = a.workspace_id))))",
+    )
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 async fn get(tx: &mut Tx, id: Uuid) -> Result<Budget, Error> {
     sqlx::query_as::<_, Budget>(sqlx::AssertSqlSafe(format!("{SELECT} WHERE b.id = $1")))
         .bind(id)

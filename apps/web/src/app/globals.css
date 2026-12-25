@@ -855,14 +855,26 @@ body:has(.speech-line) .bar-shortcuts {
 [dir="rtl"] .speech-line:has([data-whole])::after {
   transform: scaleY(-1);
 }
-/* What was asked, off the sky behind it, with the button that copies it on its side. */
+/* What was asked, off the sky behind it, with its menu on its side. */
 .run-question {
   position: relative;
   padding: 5px 14px;
   border-radius: 18px;
   background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
-.run-question > .copy-asked {
+.asked-tools {
+  display: flex;
+  flex-shrink: 0;
+}
+/* A long press opens the menu of the message, which copies it: it selects nothing. */
+@media (pointer: coarse) {
+  [data-held] {
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+.run-question > .asked-tools {
   position: absolute;
   top: 50%;
   inset-inline-start: calc(100% + 4px);
@@ -870,12 +882,12 @@ body:has(.speech-line) .bar-shortcuts {
 }
 /* On a phone, what was asked is a message the person sent, its tail on their side. */
 @media (max-width: 639px), (max-height: 480px) {
-  .run-question > .copy-asked {
+  .run-question > .asked-tools {
     inset-inline: auto calc(100% + 4px);
   }
   .run-question {
     align-self: flex-end;
-    max-width: 85%;
+    max-width: calc(100% - 47px);
     margin-inline-end: 7px;
     padding: 8px 14px;
     border-radius: 20px;
@@ -1119,9 +1131,6 @@ body:has(.speech-line) .bar-shortcuts {
   gap: 4px;
   max-width: min(676px, 96%);
   margin-block: 4px 14px;
-}
-.asked > .copy-asked {
-  flex-shrink: 0;
 }
 .answer-asked {
   min-width: 0;

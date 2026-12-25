@@ -466,8 +466,9 @@ export function Choices({ question, many = false, options, other = false }: Choi
               aria-pressed={on}
               data-on={on || undefined}
               data-off={(sent && !on) || !ask || undefined}
+              aria-disabled={sent || !ask || undefined}
               onClick={() =>
-                many && !sent
+                many && !sent && ask
                   ? setPicked(on ? picked.filter((p) => p !== label) : [...picked, label])
                   : send([label])
               }
@@ -492,6 +493,7 @@ export function Choices({ question, many = false, options, other = false }: Choi
             aria-pressed={own !== null}
             data-on={own !== null || undefined}
             data-off={(sent && own === null) || !ask || undefined}
+            aria-disabled={sent || !ask || undefined}
             onClick={() => ask && !sent && setOwn(own === null ? "" : null)}
           >
             {many && <span className="markdown-box" data-on={own !== null || undefined} aria-hidden="true" />}

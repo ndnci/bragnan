@@ -158,8 +158,8 @@ export const NetworkSettings = () => (
   </div>
 );
 
-/** Those of the code sandbox have their own form (`SandboxLimits`). */
-type CardId = Exclude<OptionCardId, "sandbox">;
+/** Those of the code sandbox have their own form (`SandboxLimits`), and the features their own list. */
+type CardId = Exclude<OptionCardId, "sandbox" | "features">;
 
 interface OptionsOf {
   id: CardId;
@@ -170,6 +170,7 @@ interface OptionsOf {
 /** A card of settings of the instance, each with what it is now and who decided it. */
 export function OptionCard({ id, only }: OptionsOf) {
   const t = useTranslations("options");
+  const tt = useTranslations("settings.tabs");
   const titles: Record<CardId, { title: string; intro?: string }> = {
     services: { title: t("services.title"), intro: t("services.intro") },
     signOn: { title: t("signOn.title"), intro: t("signOn.intro") },
@@ -184,6 +185,7 @@ export function OptionCard({ id, only }: OptionsOf) {
     home: { title: t("home.title"), intro: t("home.intro") },
     wake: { title: t("units.wake_phrase.name") },
     models: { title: t("models.title"), intro: t("models.intro") },
+    requests: { title: t("requests.title"), intro: t("requests.intro", { tab: tt("limits") }) },
   };
   const said = only ? { title: t(`units.${only}.name`) } : titles[id];
   const rows = useOptionRows({ id, only }, said.title);
@@ -285,7 +287,7 @@ function OptionRow({
   const [linking, setLinking] = useState(false);
   return (
     <li
-      className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+      className="flex flex-wrap items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2"
       data-testid={`option-${s.id}`}
     >
       <UnitIcon size={20} className="shrink-0 text-accent" aria-hidden="true" />

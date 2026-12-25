@@ -5,7 +5,7 @@
 services:
   # PostgreSQL with pgvector.
   postgres:
-    image: "pgvector/pgvector:0.8.1-pg17"
+    image: "pgvector/pgvector:0.8.7-pg17"
     init: true
     shm_size: 256m
     environment:

@@ -115,6 +115,11 @@ pub const TABLES: &[Table] = &[
     t("task_links", Row("task_id", "tasks")),
     t("task_reminders", Row("task_id", "tasks")),
     told("task_events", Row("task_id", "tasks")),
+    // Going back starts nothing: a task the assistant was to do, or was doing, is only marked as left to it.
+    Table {
+        only: Some("state IN ('review', 'failed', 'stopped')"),
+        ..told("task_works", Row("task_id", "tasks"))
+    },
     // What was learned from what they corrected by hand, in their files, their tasks and their emails.
     t("habits", Member),
     t("skills", Member),
@@ -190,6 +195,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("tool_policies", RIGHT),
     ("approval_grants", RIGHT),
     ("file_links", RIGHT),
+    ("answer_links", RIGHT),
     ("drive_shares", RIGHT),
     ("oauth_connections", LIVE),
     ("oauth_attempts", LIVE),

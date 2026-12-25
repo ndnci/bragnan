@@ -87,7 +87,7 @@ pub const CATALOG: &[Setting] = &[
     setting("hologram", "general", "settings.hologram.label", "The sphere projects a small animation of what Bragnan is doing above it, while it works.", TOGGLE),
     setting("layout", "general", "settings.layout.label", "How the home screen is arranged in a browser. instance: as the administrators chose for who chooses nothing. presence: the sphere, and one answer at a time. presence-thread: the sphere, and under it every exchange of the topic, one after the other, as in a messaging app. presence-wide: on a wide screen, the sphere and what it is doing on the left, a large answer on the right. classic: the requests in a column on the left, the conversation as a thread, no sphere. workbench: the requests, the conversation, and on the right the live view with the answer under it. workbench-flow: the same without the line between them. focus: one large answer and nothing else, the requests behind a button.", Kind::Choice { values: layouts::CHOICES }),
     setting("layout_phone", "general", "settings.layout.phoneLabel", "How the home screen is arranged on a phone: in the phone app, and in the browser of a phone. same: as on a wide screen, in the room there is. presence: the sphere, and one answer at a time. presence-thread: a conversation as in a messaging app, with a small sphere at the top. classic: the same without the sphere. focus: one answer at a time, over the whole screen; a swipe goes to the other questions of the topic.", Kind::Choice { values: layouts::PHONES }),
-    setting("sphere", "general", "settings.layout.sphere.label", "Whether the sphere is on the home screen of a browser. layout: as the arrangement has it. on: also in those without it, a small one. off: never; the menu it opens is in the menu of the avatar.", Kind::Choice { values: layouts::SPHERE }),
+    setting("sphere", "general", "settings.layout.sphere.label", "Whether the sphere is on the home screen. layout: as the arrangement has it. on: also in those without it, a small one. off: never; the menu it opens is in the menu of the avatar.", Kind::Choice { values: layouts::SPHERE }),
     setting("corrections", "agent", "corrections.all.label", "What the person corrects by hand (such as moving a request to another topic) teaches Bragnan to do it right the next time. Off: nothing is learned from it, and nothing learned from it is used.", TOGGLE),
     setting("corrections_topics", "agent", "corrections.topics.label", "The topics the person chooses for their requests teach Bragnan where the next ones go (needs corrections). The list of what was learned, where each line can be removed, is on the same screen.", TOGGLE),
     setting("corrections_files", "agent", "corrections.files.label", "Where the person puts the files Bragnan made teaches it where the next ones like them go (needs corrections).", TOGGLE),
@@ -95,6 +95,7 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_approvals", "agent", "corrections.approvals.label", "When the person approves the same tool each time, Bragnan proposes once to stop asking for it; it never stops by itself (needs corrections).", SCREEN),
     setting("corrections_notifications", "agent", "corrections.notifications.label", "When the person removes the messages of a kind without opening them, Bragnan proposes once to stop sending them by push, email and chat; it never stops by itself (needs corrections).", TOGGLE),
     setting("corrections_drafts", "agent", "corrections.drafts.label", "How the person rewrites an email draft before sending it teaches Bragnan how to write the next ones: it compares the draft with the sent email (needs corrections).", TOGGLE),
+    setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
@@ -161,6 +162,7 @@ pub const CATALOG: &[Setting] = &[
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
     setting("accounts", "members", "settings.tabs.members", "Administrators: the accounts of this instance: invite someone, deactivate or reactivate one. There is no open registration, and no setting for it: nobody signs up or creates an account without an invitation, except the people of an identity provider when single sign-on creates theirs.", SCREEN),
     setting("autonomy", "autonomy", "settings.tabs.autonomy", "Administrators: how much Bragnan does without asking, for whom, and what always asks.", SCREEN),
+    setting("features", "features", "settings.tabs.features", "Administrators: everything that is on or off for everyone, in one list (the browser, the workshop, internet access for programs, voice, other programs that talk to Bragnan like to a model…): what each one does, whether it is on, and why it cannot be changed.", SCREEN),
     setting("science_kits", "kits", "settings.tabs.kits", "Administrators: science kits for everyone's workshop (data, R, CAD, OpenFOAM, chemistry, biology, maps, LaTeX…): install, update, uninstall, and how well each fits on this server.", SCREEN),
     setting("audit_log", "audit", "settings.tabs.audit", "Administrators: the audit log, who did what and when.", SCREEN),
 ];
@@ -179,7 +181,7 @@ pub fn needs(section: &str) -> Option<Capability> {
         "audit" => Capability::Audit,
         "providers" | "localModels" | "voices" | "memory" => Capability::Models,
         "limits" => Capability::Limits,
-        "instance" | "autonomy" | "kits" => Capability::Features,
+        "instance" | "autonomy" | "kits" | "features" => Capability::Features,
         "apps" => Capability::Apps,
         "services" | "chatApps" | "githubApp" | "domains" | "addressDomain" | "outgoing" => {
             Capability::Connections
@@ -261,6 +263,7 @@ impl Snapshot {
             "corrections_approvals" => json!(u.preferences.corrections_approvals),
             "corrections_notifications" => json!(u.preferences.corrections_notifications),
             "corrections_drafts" => json!(u.preferences.corrections_drafts),
+            "tasks_alone" => json!(u.preferences.tasks_alone),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
             "shortcuts" => json!(u.preferences.header.join(", ")),
             "timezone" => json!(u.timezone),
@@ -439,6 +442,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_tasks"
         | "corrections_notifications"
         | "corrections_drafts"
+        | "tasks_alone"
         | "shortcuts"
         | "timezone" => {
             let mut u = ProfileUpdate::default();
@@ -504,6 +508,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "corrections_drafts" => {
                     u.preferences = Some(PreferencesUpdate {
                         corrections_drafts: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "tasks_alone" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        tasks_alone: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

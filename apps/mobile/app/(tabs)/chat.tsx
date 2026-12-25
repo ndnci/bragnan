@@ -44,6 +44,7 @@ import { Projection } from "@bragnan/presence/projection";
 import type { PresenceState } from "@bragnan/presence/states";
 import { signalUniverse } from "@bragnan/presence/universe";
 import { forget } from "@/attach";
+import { useDeleted } from "@/deleted";
 import { useCards, useInboxCount, useInFront, type Opened, useSeen } from "@/board";
 import { useLayout } from "@/layout";
 import { useChoices } from "@/phone";
@@ -96,6 +97,8 @@ interface Turn {
   /** The names of what went with it; unknown for a request opened later. */
   files?: string[];
   view: RunView;
+  /** Those of a topic may come from several conversations. */
+  conversation: string;
   /** It was over before it was opened, and what it did is still on its way. */
   loading?: boolean;
 }
@@ -332,9 +335,23 @@ export default function Chat() {
       runId: r.run_id,
       text: r.question,
       view: loading ? { ...emptyRun, phase } : emptyRun,
+      conversation: r.conversation_id,
       loading,
     };
   };
+
+  /** A request was deleted, here or on the screen of its answer: the others stay, and what is asked next goes on from
+   *  the last of them. */
+  useDeleted((runId) => {
+    const left = turns.filter((x) => x.runId !== runId);
+    if (left.length === turns.length) return;
+    const end = left.at(-1);
+    if (!end) return leave();
+    follows.current.get(runId)?.abort();
+    setTurns((ts) => ts.filter((x) => x.runId !== runId));
+    setPage((p) => (p === runId ? null : p));
+    setConversation(end.conversation);
+  });
 
   const openCard = async (card: Opened) => {
     leave();
@@ -448,7 +465,13 @@ export default function Chat() {
       if (!apart) setMessage(emptyMessage);
       forget(items.map((i) => i.file));
       const files = [...kept.names, ...items.map((i) => i.label)];
-      const turn = { runId: created.run.id, text, files, view: emptyRun };
+      const turn = {
+        runId: created.run.id,
+        text,
+        files,
+        view: emptyRun,
+        conversation: created.run.conversation_id,
+      };
       setPage(null);
       setTurns((ts) => (threaded || paged ? [...ts, turn] : [...ts, turn].slice(-30)));
       followRun(created.run.id);
@@ -469,6 +492,31 @@ export default function Chat() {
       await send({ ...asking(whole.question ?? text), model }, true, false, kept);
     } catch (e) {
       setError(said(e));
+    }
+  };
+
+  /** Takes up a request that failed where it stopped: the same one, nothing is said twice. */
+  const retry = async (turn: Turn, model: NextModel | null) => {
+    const { runId } = turn;
+    setError(null);
+    setSending(true);
+    try {
+      await unwrap(
+        api.POST("/api/v1/runs/{id}/retry", {
+          params: { path: { id: runId } },
+          body: { model: model ? { provider_id: model.provider_id, model: model.model } : undefined },
+        }),
+      );
+      follows.current.get(runId)?.abort();
+      seen.current.delete(runId);
+      setTurns((ts) => ts.map((x) => (x.runId === runId ? { ...x, view: emptyRun, loading: false } : x)));
+      followRun(runId);
+    } catch (e) {
+      // An instance older than this app only knows how to be asked again.
+      if (e instanceof ApiError && [404, 405].includes(e.status)) void askAgain(turn, model);
+      else setError(said(e));
+    } finally {
+      setSending(false);
     }
   };
 
@@ -756,7 +804,11 @@ export default function Chat() {
                     land();
                   }}
                 >
-                  {!!turn.text && <Asked id={turn.runId}>{turn.text}</Asked>}
+                  {!!turn.text && (
+                    <Asked id={turn.runId} busy={!isTerminal(turn.view.phase)}>
+                      {turn.text}
+                    </Asked>
+                  )}
                   <Sent runId={turn.runId} names={turn.files} />
                   {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
                     <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />
@@ -817,7 +869,10 @@ export default function Chat() {
                       unseen={turn.view.unseen}
                       busy={sending || busy}
                       onAgain={
-                        isTerminal(turn.view.phase) ? (model) => void askAgain(turn, model) : undefined
+                        isTerminal(turn.view.phase)
+                          ? (model) =>
+                              void (turn.view.phase === "failed" ? retry(turn, model) : askAgain(turn, model))
+                          : undefined
                       }
                     />
                   )}
@@ -836,7 +891,7 @@ export default function Chat() {
                     <RunFailed
                       view={turn.view}
                       busy={sending}
-                      onAgain={turn === last ? () => void askAgain(turn, message.model) : undefined}
+                      onAgain={turn === last ? () => void retry(turn, message.model) : undefined}
                       onChoose={() => setPane("model")}
                     />
                   )}

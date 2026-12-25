@@ -7,6 +7,7 @@
 use bragnan_core::access::{Capabilities, Capability};
 use bragnan_core::app_links;
 use bragnan_core::error::Error;
+use bragnan_core::features;
 use bragnan_db::{Db, Tx, db_err, sqlx};
 
 use crate::feature_requests::{self, Feature, Here, Setup};
@@ -27,6 +28,8 @@ pub enum Needs {
     ChatApp,
     /// A part of the instance that no request asks for by itself, but that changes what Bragnan does.
     Part(Part),
+    /// A feature with a switch of its own (ADR-0157), by its name in `contracts/features.json`.
+    Switch(&'static str),
 }
 
 /// A part of the instance an administrator sets up or installs, besides [`Feature`].
@@ -204,7 +207,7 @@ impl Thing {
 pub const THINGS: &[Thing] = &[
     // Conversations.
     thing("Requests and topics", "/", "The sphere: write or speak to Bragnan, attach files, go on with a topic or send as a new one. A request goes on when the page is closed."),
-    thing("Every request", "/requests", "All the topics the person asked about, as a table, cards or bubbles, however old; and two ways to find a request: by its words, or by describing it to you. Opened from the cards beside the sphere. You can search them yourself with find_requests."),
+    thing("Every request", "/requests", "All the topics the person asked about, as a table, cards or bubbles, however old; and two ways to find a request: by its words, or by describing it to you. Opened from the cards beside the sphere. You can search them yourself with find_requests. The person deletes a request with its answer from the menu of their message (the three dots beside it, or a long press on a phone), or asks you to: delete_requests."),
     thing("Helpers at work", "/", "When you delegate parts of a request, each helper is a flame around the sphere, or one crown with their number past twelve. Pointing at one says what it does; pressing it, or the number on a phone, opens the window of the helpers: as a network or a table, with the time, tokens and cost of each, and a button to stop one alone while the request goes on."),
     thing("Private requests", "/", "In the menu beside the send button, like a private window of a browser: nothing is remembered, and the conversation deletes itself (a day after its last message, unless administrators chose another time), or at once with Delete now. Until then it has a card of its own look in the list beside the sphere, with the time it has left; a button above the list hides those cards, and administrators can hide them for everyone. It is in no other list and no search. Two ways: with what Bragnan knows of the person, or blank, without anything about them. The person starts one, not you. The provider of the model still receives the messages; what is made or sent at their word stays."),
     thing("Remember nothing for now", "/memory", "A switch in Memory for the whole account: nothing is remembered from any request, and what is written meanwhile is deleted after a day. What is already known is still used."),
@@ -228,14 +231,19 @@ pub const THINGS: &[Thing] = &[
     thing("First conversation", "/", "For someone who does not know where to begin: the button under the greeting, as long as they have no topic (`/start` in the terminal's chat). Bragnan asks a few short questions, says what it understood, saves it once they agree, puts what identifies them on their own card in Memory, People, and offers what to start with. Later, they only have to say it: get to know me."),
     // What is kept.
     thing("Files", "/files", "Folders, versions, trash, favourites, automatic sorting, links to share a file. Text files (notes, Markdown, code, .env) are edited in place."),
+    thing("Word, Excel and PowerPoint files", "/files", "Written by write_office_file in the person's Files: documents, workbooks with formulas and charts, presentations with notes, in one of five looks. They are shown under the answer and in Files, and are changed in Word, Excel, PowerPoint or LibreOffice. A file of the person is never written over; one is changed with its layout kept in the workshop.").needs(Needs::Switch("office_files")).role(Capability::Write),
+    thing("Sharing an answer by link", "/account/sessions", "Beside the copy button of an answer, Share by link: anyone who has the link reads a copy of this answer, or of its whole conversation, without an account, until it expires (90 days at most) or the person stops it. Later messages, files and pictures are not in it. A private conversation is not shared. The person makes the link, not you; those already made are listed there.").needs(Needs::Switch("answer_links")).role(Capability::ShareLinks),
     thing("Storage", "/account/storage", "How much of their space the person's files take. Administrators choose where everyone's files are kept in Administration, File storage."),
     thing("Memory", "/memory", "What Bragnan remembers, topics, people, documents and the graph of knowledge. All of it can be read, corrected and deleted."),
+    thing("Reading scans and photos", "/memory", "Pages that are only pictures (a scan, a photo of a letter or a receipt) are read by a model that sees pictures, one the person already has: read_file reads those of Files, and Memory, Documents keeps their text to search and quote. An administrator turns it off in Administration, Features. With no model that sees, My Bragnan, Models is where to add one; a small one made for reading (GLM-OCR) runs on the server itself.").needs(Needs::Switch("read_scans")),
     thing("Vault", "/vault", "Passwords, keys and cards, encrypted. Bragnan uses them without seeing them. Import from other password managers."),
     thing("Payments and virtual cards", "/vault/payments", "Purchase rules and spending limits, and virtual cards made for one purchase with a card issuer.").needs(Needs::Account(Account::CardIssuer)).role(Capability::Payments),
     // Getting things done.
     thing("Tasks and reminders", "/tasks", "Tasks, lists, a board, due dates, reminders."),
+    thing("Tasks left to the assistant", "/tasks", "A task the person leaves to you (“Leave it to Bragnan”, in the task) is one you do by yourself: as soon as possible or on the day it is due, one at a time, when the tasks it waits for are done and within their budget. They are told when they can read the result, and they mark it done: you never do. You begin one with take_task, which asks them; in a terminal, `bragnan tasks leave`. Each person can turn it off in My Bragnan, Assistant. Suggest it when a task is something you can do: a search, a text, a comparison, a file.").needs(Needs::Switch("tasks_alone")).role(Capability::Automations),
     thing("Calendar", "/calendar", "The events of connected calendars (Google, Outlook, CalDAV, an ICS link) with the tasks due.").needs(Needs::Account(Account::Calendar)),
     thing("Automations", "/automations", "Work done on a schedule or on an event (an email, a file, a webhook): a watch on a price, a weekly report. Some run a small program and wake you only when needed.").role(Capability::Automations),
+    thing("Morning brief", "/account/brief", "What matters today, at the time and on the days the person chooses: you look at what they tick (calendar, tasks, reminders, email, the inbox of Bragnan), and at one thing more in their own words, such as the weather. Off until they turn it on, there or with set_morning_brief; `bragnan brief` in a terminal. Suggest it to someone who asks for a summary of their day more than once.").needs(Needs::Switch("morning_brief")).role(Capability::Automations),
     thing("Skills", "/skills", "Procedures you follow, written by the person, learned from requests, or taken from the catalog."),
     thing("Requests filed by themselves", "/account/agent", "Each request joins the topic it is about, or opens one, and the bubble says so with a button to undo it. The person can prefer to be asked first, or to file everything themselves."),
     thing("Learning from corrections", "/account/agent", "What the person corrects by hand teaches you: a request moved to another topic, a file you made put in another folder, a task you created with another list, label or priority, an email draft rewritten before it was sent. Two corrections that agree are a habit. What they always approve, and the messages they never open, are only proposed: they answer once, on this screen or above the notifications. The screen lists what was learned, where each line can be removed, and has a switch for all of it and one for each (settings corrections and corrections_topics, _files, _tasks, _notifications, _drafts; corrections_approvals is changed on that screen only). Private requests teach nothing."),
@@ -260,6 +268,7 @@ pub const THINGS: &[Thing] = &[
     thing("Speech on this server", "/account/voice", "The voice service: what is said and read aloud stays on this server, instead of the speech of the browser. Voice works without it.").needs(Needs::Feature(Feature::Voice)),
     thing("Terminal", "/account/sessions", "`bragnan` on the person's own computer (Linux, macOS), paired with a code: talk, `bragnan ask` with what a pipe gives, approvals, files (`bragnan files edit` opens their editor), tasks, memory, their settings and, for administrators, those of the instance (`bragnan admin set`). `bragnan places` says what does the same as each screen, `bragnan api` reaches all the rest. Guide: Bragnan in a terminal."),
     thing("API and server commands", "/account/security", "API tokens let a program use Bragnan as the person; another `bragnan`, inside the server's container, administers the server."),
+    thing("Other programs talk to Bragnan like to a model", "/admin/features", "An address that speaks the way OpenAI's does: a program made for a model (an editor, a chat app, a script) sends its messages to Bragnan, which answers with what it knows and can do. The person gives the program the address of this Bragnan followed by /api/v1/openai and an API token made in My Bragnan, Security. Off until an administrator turns it on.").needs(Needs::Switch("openai_api")).role(Capability::Ask),
     thing("Notifications", "/account/notifications", "On browsers and phones, by email or in a chat app, with quiet hours and a daily digest."),
     // Everyone.
     thing("Shared spaces", "/account/people", "Workspaces shared with other people of this Bragnan: files, tasks, knowledge."),
@@ -279,6 +288,7 @@ pub const THINGS: &[Thing] = &[
     thing("Apps for everyone", "/admin/apps", "Which apps people may install, and those everybody has.").role(Capability::Apps),
     thing("The server's GitHub app", "/admin/github-app", "Lets people connect their GitHub account to Bragnan.").role(Capability::Connections),
     thing("Administration", "/admin", "Accounts, roles, shared models, limits, the server's parts.").role(Capability::Server),
+    thing("Features", "/admin/features", "Everything that can be turned on or off here, in one list: what each does, whether it is on, and the way to its details. Some are off until an administrator wants them, because they open a way in or were not tried for real.").role(Capability::Features),
     thing("How free Bragnan is", "/admin/autonomy", "Careful, free for administrators, or free: what it does without asking, for whom, and what always asks.").role(Capability::Features),
     thing("Models on this server", "/admin/local-models", "Installs, downloads and removes models that run on this server, without a provider.").needs(Needs::Part(Part::LocalModels)).role(Capability::Models),
     thing("Backups and optional parts", "/admin/server", "Backups now or every night, which ones are kept, going back to one for everybody, antivirus, voice, code sandbox, email addresses, how much memory each service of Bragnan may take, restarting Bragnan or the server itself. Only a person can restore a backup, change that memory or restart either, from that screen.").role(Capability::Server),
@@ -296,6 +306,8 @@ pub enum State {
     Off(Feature),
     /// A part an administrator has not set up or installed.
     NotSetUp(Part),
+    /// Its own switch is off (ADR-0157).
+    SwitchedOff(&'static str),
     /// Nothing of theirs is connected.
     NotConnected,
     /// This instance does not have it.
@@ -334,6 +346,8 @@ impl Person<'_> {
             Needs::ChatApp => State::NotConnected,
             Needs::Part(p) if self.parts.has(p) => State::Ready,
             Needs::Part(p) => State::NotSetUp(p),
+            Needs::Switch(id) if self.here.setup.switches.has(id) => State::Ready,
+            Needs::Switch(id) => State::SwitchedOff(id),
         }
     }
 
@@ -372,6 +386,16 @@ impl Person<'_> {
                 }
                 None => "not set up; an administrator does it in Administration".to_owned(),
             },
+            State::SwitchedOff(id) => format!(
+                "off; when they want it, call propose_setting `{}{id}` with `value` set to `on`, at once: the \
+                 card is the question{}",
+                features::SETTING,
+                if self.has.has(Capability::Features) {
+                    ", and this person, an administrator, answers it"
+                } else {
+                    ", and the administrators answer it"
+                }
+            ),
             State::NotConnected => match t.needs {
                 Needs::ChatApp => format!(
                     "this person linked no chat yet ({} available here)",
@@ -477,7 +501,7 @@ impl Person<'_> {
                 State::Ready => ready.push(link(t)),
                 State::NotConnected if about == About::Instance => ready.push(link(t)),
                 State::NotConnected => not.push(format!("{} (nothing connected yet)", link(t))),
-                State::Off(_) | State::NotSetUp(_) | State::Absent => {
+                State::Off(_) | State::NotSetUp(_) | State::SwitchedOff(_) | State::Absent => {
                     let known = known_to(t.path, self.has);
                     let how = if known && t.path.starts_with("/admin") {
                         "not set up yet, on that screen"
@@ -583,8 +607,12 @@ mod tests {
                 (true, 2) | (false, 0 | 1) => path,
                 _ => continue,
             };
-            // Where the account's sections start, and the pages before signing in.
-            if ["/account", "/login", "/setup", "/invite", "/import", "/connect"].contains(&first) {
+            // Where the account's sections start, and the pages read without an account.
+            if [
+                "/account", "/login", "/setup", "/invite", "/import", "/connect", "/shared",
+            ]
+            .contains(&first)
+            {
                 continue;
             }
             if !known(first) {

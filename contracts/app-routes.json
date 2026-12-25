@@ -80,6 +80,7 @@
     "/account/people",
     "/account/support",
     "/account/agent",
+    "/account/brief",
     "/account/models",
     "/account/voice",
     "/account/permissions",
@@ -107,6 +108,7 @@
     "/admin/subscription",
     "/admin/roles",
     "/admin/autonomy",
+    "/admin/features",
     "/admin/instance",
     "/admin/sign-on",
     "/admin/audit",
@@ -134,7 +136,8 @@
     "/setup",
     "/invite",
     "/import",
-    "/connect"
+    "/connect",
+    "/shared"
   ],
   "sections": {
     "general": "/account/general",
@@ -143,6 +146,7 @@
     "people": "/account/people",
     "support": "/account/support",
     "agent": "/account/agent",
+    "brief": "/account/brief",
     "models": "/account/models",
     "voice": "/account/voice",
     "permissions": "/account/permissions",
@@ -168,6 +172,7 @@
     "subscription": "/admin/subscription",
     "roles": "/admin/roles",
     "autonomy": "/admin/autonomy",
+    "features": "/admin/features",
     "instance": "/admin/instance",
     "signOn": "/admin/sign-on",
     "audit": "/admin/audit",
