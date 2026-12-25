@@ -21,6 +21,7 @@ use bragnan_providers::{ChatMessage, Part};
 
 use crate::tools::browser;
 use crate::tools::builtin::FIND_TOOLS;
+use crate::tools::computer::COMPUTER_LOOK;
 use crate::tools::features::REQUEST;
 use crate::tools::skills::{IMPROVE_SKILL, USE_SKILL};
 use crate::tools::{Registry, ToolDef};
@@ -36,6 +37,8 @@ pub const MAX_OFFERED: usize = 16;
 pub const FOUND_PER_SEARCH: usize = 4;
 /// What an open page is used with ([`discovered`]).
 const PAGE_TOOLS: &str = "browser_read, browser_act";
+/// What a screen that was looked at is used with: without it, a model takes the browser's own.
+const SCREEN_TOOLS: &str = "computer_act";
 pub(crate) const FOUND_PREFIX: &str = "Tools now available: ";
 
 /// Tool description vectors per embedding model, computed once per process.
@@ -164,7 +167,8 @@ fn names(text: &str, name: &str) -> bool {
 }
 
 /// Tools that `find_tools` made available earlier in the run, a feature turned on for it
-/// (`request_feature`, ADR-0091), or the use of another one: a page that was opened is there to be read.
+/// (`request_feature`, ADR-0091), or the use of another one: a page that was opened is there to be read, a screen that was
+/// looked at to be used.
 pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
     transcript
         .iter()
@@ -187,6 +191,11 @@ pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
                 is_error: false,
                 ..
             } if name == browser::OPEN => Some(PAGE_TOOLS),
+            Part::ToolResult {
+                name,
+                is_error: false,
+                ..
+            } if name == COMPUTER_LOOK => Some(SCREEN_TOOLS),
             _ => None,
         })
         .flat_map(|line| line.trim_end_matches('.').split(", "))
@@ -242,6 +251,7 @@ mod tests {
     use serde_json::{Value, json};
 
     use super::*;
+    use crate::tools::computer::COMPUTER_ACT;
     use crate::tools::{Effect, Risk, Tool, ToolCtx, ToolError, ToolOutput};
 
     struct T(ToolDef);
@@ -307,20 +317,23 @@ mod tests {
     }
 
     #[test]
-    fn a_page_that_was_opened_can_be_read() {
-        let opened = |is_error| {
+    fn a_page_that_was_opened_can_be_read_and_a_screen_that_was_seen_used() {
+        let after = |name: &str, is_error| {
             discovered(&[ChatMessage {
                 role: Role::User,
                 parts: vec![Part::ToolResult {
                     call_id: "c".into(),
-                    name: browser::OPEN.into(),
-                    content: "Opened https://example.com/.".into(),
+                    name: name.into(),
+                    content: "Done.".into(),
                     is_error,
                 }],
             }])
         };
-        assert!(opened(false).contains(browser::READ) && opened(false).contains(browser::ACT));
-        assert!(opened(true).is_empty());
+        let opened = after(browser::OPEN, false);
+        assert!(opened.contains(browser::READ) && opened.contains(browser::ACT));
+        assert!(after(browser::OPEN, true).is_empty());
+        assert!(after(COMPUTER_LOOK, false).contains(COMPUTER_ACT));
+        assert!(after(COMPUTER_LOOK, true).is_empty());
     }
 
     #[tokio::test]

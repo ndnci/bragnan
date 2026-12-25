@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.12.0 — 2026-12-25
+
 ### Voice
 - **“Ok Bragnan”.** Say a phrase and Bragnan listens, with your hands busy or away from the screen. Choose yours in **My Bragnan →
   Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
@@ -13,6 +17,12 @@ its Conventional Commits.
   before the phrase. One press at the top of the screen pauses it. The app for computers listens with its
   window closed too, and comes to the front when you call it. The phone app listens while it is on the screen: turn it on in its
   **Settings**.
+
+### Your computer
+- Once your assistant has looked at your screen, it uses the mouse and the keyboard of your computer, and no longer its own browser by
+  mistake. It also finds a computer by its name.
+- The app for computers takes a link to pair pasted in the place of the address, and no longer shows an old error under the next question.
+- On Linux without an icon by the clock, right-click Bragnan among your programs to open **Connections and options**.
 
 ### The home screen
 - **Seven arrangements of the home screen, for you to choose.** **My Bragnan → Profile → Arrangement of the home screen** opens a window with
@@ -48,6 +58,7 @@ its Conventional Commits.
 - **Copy what you asked** with the button beside your message; in the phone app, press your message for a moment too. The button that copies
   an answer now says so.
 - The bar at the top of a window is lighter in light mode.
+- The menu around the sphere always opens with its motion, also when you press it as soon as the page is there.
 
 ## 0.11.0 — 2026-12-25
 

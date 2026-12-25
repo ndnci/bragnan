@@ -109,7 +109,7 @@ export function Presence({ opening }: { opening?: string }) {
   const offered = useRef(false);
   const inboxCount = useInboxCount();
   const waiting = (inboxCount.data?.pending_approvals ?? 0) + (inboxCount.data?.pending_proposals ?? 0);
-  const { setColorScheme } = useMantineColorScheme();
+  const { colorScheme, setColorScheme } = useMantineColorScheme();
   const scheme = useComputedColorScheme("dark");
   // The size of the sphere's area with the menu open, measured on a stand-in that always has it:
   // the menu chooses between its circle and its list from that size, not from a sphere still growing.
@@ -368,10 +368,12 @@ export function Presence({ opening }: { opening?: string }) {
   useEffect(() => {
     const user = me.data?.user;
     if (!user) return;
-    // Once per change: applying a theme, even the same one, stops every transition on the page.
+    // Once per change, and only a change: applying a theme, even the one that is there, stops every
+    // transition on the page.
     if (appliedTheme.current !== user.theme) {
       appliedTheme.current = user.theme;
-      setColorScheme(user.theme === "system" ? "auto" : (user.theme as "light" | "dark"));
+      const scheme = user.theme === "system" ? "auto" : (user.theme as "light" | "dark");
+      if (scheme !== colorScheme) setColorScheme(scheme);
     }
     if (user.locale !== locale) {
       setLocaleCookie(user.locale);
@@ -382,7 +384,7 @@ export function Presence({ opening }: { opening?: string }) {
       offered.current = true;
       setOnboardingOpen(true);
     }
-  }, [me.data, locale, router, setColorScheme, setOnboardingOpen]);
+  }, [me.data, locale, router, colorScheme, setColorScheme, setOnboardingOpen]);
 
   // Back from single sign-on, which only knows the home page: to the address asked for before it.
   const signedIn = !!me.data;

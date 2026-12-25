@@ -342,6 +342,15 @@ test("the menu opens like the hand of a clock, and closes backwards", async ({ b
       reducedMotion: "no-preference",
     })
   ).newPage();
+  // Applying a theme stops every transition for a moment (Mantine): a menu opened then does not turn.
+  await moving.addInitScript(() => {
+    new MutationObserver((changes) => {
+      for (const { addedNodes } of changes)
+        for (const n of addedNodes)
+          if (n instanceof HTMLStyleElement && n.dataset.mantineDisableTransition)
+            document.documentElement.dataset.stopped = "true";
+    }).observe(document, { childList: true, subtree: true });
+  });
   await moving.goto("/");
   const orb = moving.locator('[data-guide="sphere"]');
   await expect(orb).toBeVisible();
@@ -382,6 +391,9 @@ test("the menu opens like the hand of a clock, and closes backwards", async ({ b
   const closing = await film();
   expect(closing.at(-1)).toEqual(opening[0]!.map(() => 0));
   expect(closing.every((f, i) => i === 0 || f[10]! <= closing[i - 1]![10]!)).toBe(true);
+  // The theme of the person was there already: opening the app does not apply it again.
+  await expect(moving.getByRole("button", { name: /^Account menu for / })).toBeVisible();
+  await expect(moving.locator("html")).not.toHaveAttribute("data-stopped");
   await moving.context().close();
 });
 
