@@ -6,7 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### The home screen
+- **Read a whole conversation by scrolling.** In **My Bragnan → Profile → Arrangement of the home screen**, choose **Presence, as a
+  thread**: every question of the topic and its answer, one after the other, under the sphere. Earlier ones are read as you
+  scroll up, what you are reading does not move, and you find your place again when you load the page again. Nothing changes until you choose
+  it. You can also ask Bragnan for it, or write `bragnan settings set layout presence-thread`.
 
 ## 0.11.0 — 2026-12-25
 

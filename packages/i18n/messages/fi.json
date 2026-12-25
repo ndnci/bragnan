@@ -1100,6 +1100,18 @@
       "label": "Hologrammi pallon yläpuolella",
       "help": "Kun Bragnan työskentelee, pallo heijastaa, mitä se tekee: etsii, kirjoittaa, lähettää… Laitteesi piirtää sen, ei palvelin."
     },
+    "layout": {
+      "label": "Kotisivun asettelu",
+      "about": "Vain kotisivu muuttuu jokaisessa selaimessa, johon olet kirjautunut. Puhelinsovellus pitää oman asettelunsa.",
+      "names": {
+        "presence": "Läsnäolo",
+        "presence-thread": "Läsnäolo, keskusteluna"
+      },
+      "hints": {
+        "presence": "Pallo keskellä ja yksi vastaus kerrallaan. Nuolet vievät aiheen muihin kysymyksiin.",
+        "presence-thread": "Pallo ylhäällä. Sen alla jokainen aiheen kysymys ja sen vastaus peräkkäin: selaa ylös lukeaksesi aiemmat."
+      }
+    },
     "currentDeviceInfo": "Laite, jota käytät juuri nyt.",
     "localModels": {
       "title": "Mallit tällä palvelimella",
@@ -2137,6 +2149,15 @@
       "saved": "Kuva on latauksissasi.",
       "failed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse."
     }
+  },
+  "thread": {
+    "label": "Keskustelu: {title}",
+    "untitled": "Keskustelu",
+    "reading": "Luetaan aiempia kysymyksiä…",
+    "notRead": "Aiempia kysymyksiä ei voitu lukea.",
+    "again": "Yritä uudelleen",
+    "failed": "Tämä pyyntö ei onnistunut. Sen tiedot kertovat miksi.",
+    "stopped": "Pysäytit tämän pyynnön."
   },
   "views": {
     "drawing": "Piirretään…",

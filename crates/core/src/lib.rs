@@ -11,6 +11,7 @@ pub mod hostname;
 pub mod ids;
 pub mod install_proof;
 pub mod isolation;
+pub mod layouts;
 pub mod locale;
 pub mod platform;
 pub mod proxies;

@@ -8,9 +8,10 @@ import { picturesUnseen, type PicturesUnseen } from "@bragnan/client/modelTroubl
 import type { PlanStep } from "@bragnan/client/stages";
 import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
+import { keepOver, overAs } from "./runsOver";
 import { inboxKeys } from "./queryKeys";
 import { useUi } from "./store";
-import { signalUniverse } from "@bragnan/presence/universe";
+import { signalUniverse as signal } from "@bragnan/presence/universe";
 
 export type { PlanStep } from "@bragnan/client/stages";
 
@@ -237,47 +238,61 @@ export interface RunView {
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
 
+const NOTHING_YET: RunView = {
+  phase: "queued",
+  pauseRequested: false,
+  cancelRequested: false,
+  steps: [],
+  plan: [],
+  approvals: [],
+  text: "",
+  writing: false,
+  error: null,
+  model: null,
+  tokens: 0,
+  costMicros: 0,
+  costUnknown: false,
+  currency: null,
+  estimated: false,
+  fallbacks: [],
+  trouble: null,
+  stopped: null,
+  limits: null,
+  reports: [],
+  concluding: false,
+  budgets: [],
+  context: null,
+  memory: [],
+  created: [],
+  routing: null,
+  unseen: null,
+  guide: null,
+};
+
+const silent = () => undefined;
+
 /**
  * Follows a run over Server-Sent Events. The browser resumes automatically with `Last-Event-ID`
  * after network hiccups, and a page opened in the middle of a request gets all of it: persisted events
  * are replayed by the server, with the answer as far as it is written, until the final
  * `message.created` event takes its place. Mount it keyed by run id.
+ *
+ * `kept`: once over, it is not read again when it comes back on screen. `quiet`: another request is the one on
+ * screen, the sphere says nothing of this one.
  */
-export function useRunStream(runId: string): RunView {
-  const [view, setView] = useState<RunView>({
-    phase: "queued",
-    pauseRequested: false,
-    cancelRequested: false,
-    steps: [],
-    plan: [],
-    approvals: [],
-    text: "",
-    writing: false,
-    error: null,
-    model: null,
-    tokens: 0,
-    costMicros: 0,
-    costUnknown: false,
-    currency: null,
-    estimated: false,
-    fallbacks: [],
-    trouble: null,
-    stopped: null,
-    limits: null,
-    reports: [],
-    concluding: false,
-    budgets: [],
-    context: null,
-    memory: [],
-    created: [],
-    routing: null,
-    unseen: null,
-    guide: null,
-  });
-  const setPresence = useUi((s) => s.setPresence);
+export function useRunStream(runId: string, { kept = false, quiet = false } = {}): RunView {
+  const [view, setView] = useState<RunView>(() => (kept ? overAs(runId) : undefined) ?? NOTHING_YET);
+  const tellPresence = useUi((s) => s.setPresence);
+  const setPresence = quiet ? silent : tellPresence;
   const qc = useQueryClient();
 
   useEffect(() => {
+    if (kept && terminal.has(view.phase)) keepOver(runId, view);
+  }, [kept, runId, view]);
+
+  useEffect(() => {
+    if (kept && overAs(runId)) return;
+    const signalUniverse = quiet ? silent : signal;
     const source = new LiveSource(`/api/v1/runs/${runId}/events/stream`, true);
     let streamed = false;
     /** It waits for an answer: the words before the question, sent again to a page that comes, change nothing. */
@@ -360,7 +375,7 @@ export function useRunStream(runId: string): RunView {
       if (!p.step_id) return;
       const subject = p.subject?.kind && p.subject.id ? { kind: p.subject.kind, id: p.subject.id } : null;
       // A setting changed from the chat (ADR-0040): reload what the app shows.
-      if (subject?.kind === "settings" && p.status === "succeeded") void qc.invalidateQueries();
+      if (!quiet && subject?.kind === "settings" && p.status === "succeeded") void qc.invalidateQueries();
       setView((v) => ({
         ...v,
         steps: v.steps.map((s) =>
@@ -415,12 +430,12 @@ export function useRunStream(runId: string): RunView {
       waits = true;
       setPresence("waitingConfirmation");
       // The sphere's badge and the inbox count pending approvals.
-      void qc.invalidateQueries({ queryKey: inboxKeys.count });
+      if (!quiet) void qc.invalidateQueries({ queryKey: inboxKeys.count });
       setView((v) => (v.approvals.some((x) => x.id === a.id) ? v : { ...v, approvals: [...v.approvals, a] }));
     });
     source.addEventListener("approval.resolved", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as { approval_id?: string; status?: string };
-      void qc.invalidateQueries({ queryKey: inboxKeys.count });
+      if (!quiet) void qc.invalidateQueries({ queryKey: inboxKeys.count });
       setView((v) => ({
         ...v,
         approvals: v.approvals.map((a) =>
@@ -673,7 +688,7 @@ export function useRunStream(runId: string): RunView {
       // No longer on screen: the sphere does not go on with a request that does.
       if (useUi.getState().presence !== "offline") setPresence("idle");
     };
-  }, [runId, setPresence, qc]);
+  }, [runId, setPresence, qc, kept, quiet]);
 
   return view;
 }

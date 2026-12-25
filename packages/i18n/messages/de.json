@@ -1100,6 +1100,18 @@
       "label": "Hologramm über der Kugel",
       "help": "Während Bragnan arbeitet, projiziert die Kugel, was es gerade tut: suchen, schreiben, senden… Dein Gerät zeichnet es, nicht der Server."
     },
+    "layout": {
+      "label": "Anordnung des Startbildschirms",
+      "about": "Nur der Startbildschirm ändert sich, in jedem Browser, in dem du angemeldet bist. Die Telefon-App behält ihre eigene.",
+      "names": {
+        "presence": "Präsenz",
+        "presence-thread": "Präsenz, als Thread"
+      },
+      "hints": {
+        "presence": "Die Kugel in der Mitte und jeweils eine Antwort. Pfeile führen zu den anderen Fragen des Themas.",
+        "presence-thread": "Die Kugel oben. Darunter jede Frage des Themas und ihre Antwort, eine nach der anderen: nach oben scrollen, um die früheren zu lesen."
+      }
+    },
     "currentDeviceInfo": "Das Gerät, das du gerade benutzt.",
     "localModels": {
       "title": "Modelle auf diesem Server",
@@ -2137,6 +2149,15 @@
       "saved": "Das Bild ist in deinen Downloads.",
       "failed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand."
     }
+  },
+  "thread": {
+    "label": "Unterhaltung: {title}",
+    "untitled": "Unterhaltung",
+    "reading": "Die früheren Fragen werden gelesen…",
+    "notRead": "Die früheren Fragen konnten nicht gelesen werden.",
+    "again": "Erneut versuchen",
+    "failed": "Diese Anfrage konnte nicht abgeschlossen werden. Die Details erklären warum.",
+    "stopped": "Du hast diese Anfrage abgebrochen."
   },
   "views": {
     "drawing": "Zeichnen…",

@@ -120,15 +120,24 @@ async fn one_card_per_topic_showing_the_request_that_matters() {
 
     // Going from one request of the topic to the next, oldest first.
     let mut tx = db.scoped(alice).await.unwrap();
-    let t = board::topic(&mut tx, second.id).await.unwrap();
+    let t = board::topic(&mut tx, second.id, None).await.unwrap();
     assert_eq!(t.title, "Trip to Lisbon");
     assert_eq!(
         t.requests.iter().map(|r| r.run_id).collect::<Vec<_>>(),
         [first.id, second.id]
     );
+    assert!(!t.more);
+    // Going back up: what was asked before one of them.
+    let t = board::topic(&mut tx, second.id, Some(second.id)).await.unwrap();
+    assert_eq!(
+        t.requests.iter().map(|r| r.run_id).collect::<Vec<_>>(),
+        [first.id]
+    );
+    let t = board::topic(&mut tx, second.id, Some(first.id)).await.unwrap();
+    assert!(t.requests.is_empty() && !t.more);
     // Nobody else's.
     let mut tx = db.scoped(bob).await.unwrap();
-    let e = board::topic(&mut tx, second.id).await.unwrap_err();
+    let e = board::topic(&mut tx, second.id, None).await.unwrap_err();
     assert_eq!(e.kind, ErrorKind::NotFound);
     let e = board::put_away(&mut tx, trip).await.unwrap_err();
     assert_eq!(e.kind, ErrorKind::NotFound);
@@ -150,7 +159,7 @@ async fn a_request_in_no_topic_has_a_card_named_after_its_words() {
     assert_eq!(card.context_id, None);
     assert_eq!(card.title, "What is the weather like in Porto");
     let mut tx = db.scoped(scope).await.unwrap();
-    let t = board::topic(&mut tx, run.id).await.unwrap();
+    let t = board::topic(&mut tx, run.id, None).await.unwrap();
     assert_eq!((t.title, t.requests.len()), (card.title, 1));
 }
 

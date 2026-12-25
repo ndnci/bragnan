@@ -1100,6 +1100,18 @@
       "label": "Ologramma sopra la sfera",
       "help": "Mentre Bragnan lavora, la sfera proietta ciò che sta facendo: cercare, scrivere, inviare… Il tuo dispositivo lo disegna, non il server."
     },
+    "layout": {
+      "label": "Disposizione della schermata iniziale",
+      "about": "Solo la schermata iniziale cambia, in ogni browser in cui hai effettuato l'accesso. L'app del telefono mantiene la propria.",
+      "names": {
+        "presence": "Presenza",
+        "presence-thread": "Presenza, come thread"
+      },
+      "hints": {
+        "presence": "La sfera al centro e una risposta alla volta. Le frecce portano alle altre domande dell'argomento.",
+        "presence-thread": "La sfera in alto. Sotto di essa, ogni domanda dell'argomento e la sua risposta, una dopo l'altra: scorri verso l'alto per leggere le precedenti."
+      }
+    },
     "currentDeviceInfo": "Il dispositivo che stai usando adesso.",
     "localModels": {
       "title": "Modelli su questo server",
@@ -2137,6 +2149,15 @@
       "saved": "L'immagine è nei tuoi download.",
       "failed": "Impossibile copiare. Seleziona il testo e copialo a mano."
     }
+  },
+  "thread": {
+    "label": "Conversazione: {title}",
+    "untitled": "Conversazione",
+    "reading": "Lettura delle domande precedenti…",
+    "notRead": "Impossibile leggere le domande precedenti.",
+    "again": "Riprova",
+    "failed": "Questa richiesta non è stata completata. I dettagli spiegano il motivo.",
+    "stopped": "Hai interrotto questa richiesta."
   },
   "views": {
     "drawing": "Disegno…",

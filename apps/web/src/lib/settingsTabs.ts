@@ -90,6 +90,8 @@ export const settingsTabs: SettingsTab[] = [
       "settings.theme",
       "settings.themes",
       "settings.language",
+      "settings.layout",
+      "settings.hologram",
       "settings.timezone",
       "settings.firstName",
       "settings.lastName",

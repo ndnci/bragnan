@@ -324,10 +324,13 @@ pub struct Topic {
     pub context_id: Option<Uuid>,
     pub title: String,
     pub requests: Vec<TopicRequest>,
+    /// There are older ones than these.
+    pub more: bool,
 }
 
-/// The topic of a request and what was asked in it, oldest first.
-pub async fn topic(tx: &mut Tx, run_id: Uuid) -> Result<Topic, Error> {
+/// The topic of a request and what was asked in it, oldest first: the latest ones, or those asked before the
+/// request `before`.
+pub async fn topic(tx: &mut Tx, run_id: Uuid, before: Option<Uuid>) -> Result<Topic, Error> {
     let run = crate::runs::get(tx, run_id).await?;
     let mut requests = sqlx::query_as::<_, TopicRequest>(sqlx::AssertSqlSafe(format!(
         "SELECT r.id AS run_id, r.conversation_id, left(m.content, 300) AS question, r.status::text AS status,
@@ -336,14 +339,19 @@ pub async fn topic(tx: &mut Tx, run_id: Uuid) -> Result<Topic, Error> {
          WHERE CASE WHEN $1::uuid IS NULL THEN r.conversation_id = $2 AND r.context_id IS NULL
                     ELSE r.context_id = $1 END
            AND r.user_id = app_user() AND {ASKED}
-         ORDER BY r.created_at DESC LIMIT $3"
+           AND ($4::uuid IS NULL OR (r.created_at, r.id) < (SELECT b.created_at, b.id FROM runs b WHERE b.id = $4))
+         ORDER BY r.created_at DESC, r.id DESC LIMIT $3"
     )))
     .bind(run.context_id)
     .bind(run.conversation_id)
-    .bind(MAX_REQUESTS)
+    .bind(MAX_REQUESTS + 1)
+    .bind(before)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
+    let most = MAX_REQUESTS as usize;
+    let more = requests.len() > most;
+    requests.truncate(most);
     requests.reverse();
     let title: Option<String> = sqlx::query_scalar("SELECT title FROM contexts WHERE id = $1")
         .bind(run.context_id)
@@ -358,6 +366,7 @@ pub async fn topic(tx: &mut Tx, run_id: Uuid) -> Result<Topic, Error> {
         context_id: run.context_id,
         title,
         requests,
+        more,
     })
 }
 

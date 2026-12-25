@@ -24353,6 +24353,16 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "Only what was asked before this request of the topic.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "responses": {
@@ -49829,6 +49839,7 @@
           "cards_hours",
           "cards_private",
           "hologram",
+          "layout",
           "learning",
           "topics",
           "corrections",
@@ -49892,6 +49903,10 @@
           "hologram": {
             "type": "boolean",
             "description": "The sphere projects what the assistant is doing, above it."
+          },
+          "layout": {
+            "type": "string",
+            "description": "How the home screen of the web app is arranged: `presence` (one answer at a time) or\n`presence-thread` (the whole topic, one under the other)."
           },
           "learning": {
             "type": "string",
@@ -57484,7 +57499,8 @@
         "type": "object",
         "required": [
           "title",
-          "requests"
+          "requests",
+          "more"
         ],
         "properties": {
           "context_id": {
@@ -57495,12 +57511,16 @@
             "format": "uuid",
             "description": "Null for a request in no topic: its conversation's are listed."
           },
+          "more": {
+            "type": "boolean",
+            "description": "There are older ones: ask again, `before` the first of these."
+          },
           "requests": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TopicRequest"
             },
-            "description": "The last 200, oldest first."
+            "description": "200 at most, oldest first: the latest ones, or those before the one that was named."
           },
           "title": {
             "type": "string"
@@ -58476,6 +58496,13 @@
               "boolean",
               "null"
             ]
+          },
+          "layout": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`presence` or `presence-thread`."
           },
           "learning": {
             "type": [

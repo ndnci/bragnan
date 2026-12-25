@@ -2,6 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { unwrap, type Schemas } from "@bragnan/sdk";
+import layouts from "../../../../contracts/layouts.json";
 import { useNotify } from "@/components/panels/ui";
 import { api, keys, useMe } from "./api";
 
@@ -60,6 +61,15 @@ export function useCardsPrivate(): [boolean, (shown: boolean) => void] {
 
 /** Whether the sphere projects what the assistant is doing (ADR-0126). */
 export const useHologram = () => usePreference("hologram", true);
+
+/** How the home screen is arranged (ADR-0156): what `contracts/layouts.json` lists. */
+export const LAYOUTS = layouts.layouts;
+export const useLayout = () => usePreference("layout", LAYOUTS[0]!.id);
+/** Whether the home screen shows the whole topic as a thread. */
+export function useThreaded(): boolean {
+  const [id] = useLayout();
+  return LAYOUTS.find((l) => l.id === id)?.flow === "thread";
+}
 
 /** The rows of the avatar's menu that also have a button in the bar at the top (`lib/shortcuts.ts`). */
 export const useShortcuts = () => usePreference("header", NONE);
