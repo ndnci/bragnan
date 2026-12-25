@@ -48,6 +48,18 @@ jobs:
       - name: The Android project, from the app's configuration
         working-directory: apps/mobile
         run: pnpm exec expo prebuild --platform android --no-install
+      - name: Gradle and its plugins
+        # The first thing Gradle asks for comes from its plugin repository, which sometimes says that it does
+        # not have it: three tries, before the long build.
+        working-directory: apps/mobile/android
+        run: |
+          ./gradlew help --no-daemon --quiet && exit 0
+          for wait in 20 60; do
+            sleep "$wait"
+            # What it was told is missing is asked for again.
+            ./gradlew help --no-daemon --quiet --refresh-dependencies && exit 0
+          done
+          exit 1
       - name: Build
         # The processors of today's phones and of the emulator: the stores' builds have them all.
         working-directory: apps/mobile/android
