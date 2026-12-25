@@ -34,6 +34,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { ReleaseNotes } from "@/lib/releaseNotes";
+import { RunningJob, useServerBusy } from "./server/RunningJob";
 import { ServerJobModal } from "./server/ServerJob";
 import { InstallCountCard } from "./InstallCount";
 import { OptionCard } from "./OptionsSettings";
@@ -158,6 +159,7 @@ export function UpdatesSettings() {
       </Card>
       {s.enabled && <OptionCard id="updates" />}
       {on && <ByItself auto={s.auto} onPlatform={p !== null} />}
+      {s.manager && <RunningJob only="update" />}
       {p && <PlatformCard platform={p} />}
       {s.releases.map((r) => (
         <VersionCard
@@ -329,15 +331,9 @@ function ManagerUpdate({ release, heading, changelog, about }: VersionProps) {
   const t = useTranslations("updates");
   const server = useServer();
   const [action, setAction] = useState<ServerAction | null>(null);
-  const busy = server.data?.status?.job?.state === "running";
+  const busy = useServerBusy();
   const silent = server.data && !server.data.status;
-  const reason = !release.bundle
-    ? t("noBundle")
-    : silent
-      ? t("managerSilent")
-      : busy
-        ? t("managerBusy")
-        : null;
+  const reason = !release.bundle ? t("noBundle") : silent ? t("managerSilent") : busy;
   return (
     <Card
       {...heading}

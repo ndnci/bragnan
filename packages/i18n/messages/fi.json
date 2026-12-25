@@ -5323,7 +5323,6 @@
     "availableMany": "Bragnan {version} on saatavilla, {count} versiota sinun versionsi jälkeen. Jokaisen muutosloki kertoo, mitä se muuttaa.",
     "noBundle": "Tämä versio ei listaa käyttöönotto tiedostojaan: päivitä se käsin.",
     "managerSilent": "Hallinta ei vastaa. Tarkista, että sen kontti on käynnissä.",
-    "managerBusy": "Toinen tehtävä on käynnissä. Odota, kunnes se on valmis.",
     "updateTitle": "Päivitä versioon {version}",
     "managerIntro": "Hallinta varmuuskopioi, päivittää, tarkistaa, että uusi versio vastaa, ja palaa takaisin, jos se ei vastaa.",
     "updateNow": "Päivitä",
@@ -8582,7 +8581,6 @@
       "limit": "Enintään {most}.",
       "unlimited": "Ilman rajoitusta.",
       "chosen": "Valittu täällä.",
-      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
       "change": "Muuta",
       "changeOf": "Muuta muistia: {name}",
       "most": "Muisti enintään",
@@ -8611,7 +8609,6 @@
       "title": "Varmuuskopiot",
       "intro": "Tietokanta, tiedostot ja, kun varmuuskopiot on salattu, holvin avain.",
       "now": "Varmuuskopioi nyt",
-      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
       "last": "Viimeisin varmuuskopio: {time}, {size}.",
       "encrypted": "Salattu, holvin avaimella.",
       "plain": "Ei salattu: pidä itse kopio holvin avaimesta (secrets/master.key).",
@@ -8691,7 +8688,12 @@
       "restoring": {
         "verifying": "Tarkistetaan, että varmuuskopio on ehjä",
         "going_back": "Bragnan ei käynnistynyt sillä: aiempi sisältö palautuu"
-      }
+      },
+      "busy": "”{job}” on käynnissä. Odota, kunnes se on valmis.",
+      "see": "Katso edistymistä",
+      "happened": "Katso, mitä tapahtui",
+      "last": "Viimeinen työ: ”{job}”, valmistui {when}.",
+      "lastFailed": "Viimeinen työ: ”{job}” ei toiminut, {when}."
     },
     "restart": {
       "title": "Uudelleenkäynnistys",
@@ -8709,7 +8711,6 @@
         "what": "Koko kone käynnistyy uudelleen kaikkine siinä toimivine ohjelmineen. Bragnan käynnistyy sen mukana, yleensä muutamassa minuutissa. Jos ei, vain palvelimen tai sen isännän konsoli voi auttaa."
       },
       "nothingLost": "Mikään ei katoa: meneillään olevalla on kaksi minuuttia aikaa loppua, ja se mikä jää kesken jatkuu, kun Bragnan on palannut.",
-      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
       "needsManager": "Tarvitsee hallinnan, jota tällä asennuksella ei ole.",
       "silent": "Hallinta ei vastaa. Tarkista, että sen kontti toimii.",
       "rootless": "Docker toimii täällä ilman pääkäyttäjää: hallinta ei ehkä käynnistä konetta uudelleen. Tee se palvelimen konsolista.",

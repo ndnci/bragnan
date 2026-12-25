@@ -5323,7 +5323,6 @@
     "availableMany": "Bragnan {version} mövcuddur, sizinkindən {count} versiya sonra. Hər birinin Dəyişiklik jurnalı nəyi dəyişdiyini deyir.",
     "noBundle": "Bu versiya yerləşdirmə fayllarını siyahıya almır: onu əl ilə yeniləyin.",
     "managerSilent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın.",
-    "managerBusy": "Başqa bir iş işləyir. Bitənə qədər gözləyin.",
     "updateTitle": "{version} versiyasına yenilə",
     "managerIntro": "Menecer ehtiyat nüsxə yaradır, yeniləyir, yeni versiyanın cavab verdiyini yoxlayır və cavab vermirsə geri qayıdır.",
     "updateNow": "Yenilə",
@@ -8582,7 +8581,6 @@
       "limit": "Ən çox {most}.",
       "unlimited": "Limitsiz.",
       "chosen": "Burada seçilmiş.",
-      "busy": "Başqa bir iş işləyir. Tamamlanmasını gözləyin.",
       "change": "Dəyişdir",
       "changeOf": "Yaddaşı dəyişdir: {name}",
       "most": "Maksimum yaddaş",
@@ -8611,7 +8609,6 @@
       "title": "Ehtiyat nüsxələr",
       "intro": "Verilənlər bazası, fayllar və ehtiyat nüsxələr şifrələndikdə, anbar açarı.",
       "now": "İndi ehtiyat nüsxə yarat",
-      "busy": "Başqa bir iş işləyir. Onun bitməsini gözləyin.",
       "last": "Son ehtiyat nüsxə: {time}, {size}.",
       "encrypted": "Anbar açarı ilə şifrələnmişdir.",
       "plain": "Şifrələnməmişdir: anbar açarının (secrets/master.key) bir nüsxəsini özünüz saxlayın.",
@@ -8691,7 +8688,12 @@
       "restoring": {
         "verifying": "Ehtiyat nüsxənin tam olduğu yoxlanılır",
         "going_back": "Bragnan bu nüsxə ilə işə düşmədi: əvvəlki vəziyyət geri qayıdır"
-      }
+      },
+      "busy": "“{job}” işləyir. Bitənə qədər gözləyin.",
+      "see": "Tərəqqini görün",
+      "happened": "Nə olduğunu görün",
+      "last": "Son iş: “{job}”, {when} tamamlandı.",
+      "lastFailed": "Son iş: “{job}” işləmədi, {when}."
     },
     "restart": {
       "title": "Yenidən başlatma",
@@ -8709,7 +8711,6 @@
         "what": "Bütün maşın, üzərində işləyən hər şeylə birlikdə yenidən başlayır. Bragnan da onunla birlikdə, adətən bir neçə dəqiqə ərzində yenidən başlayır. Əgər başlamazsa, yalnız serverin və ya onun hostunun konsolu kömək edə bilər."
       },
       "nothingLost": "Heç nə itirilmir: davam edən işlərin bitməsi üçün iki dəqiqə var, qalan işlər isə Bragnan qayıtdıqdan sonra davam edir.",
-      "busy": "Başqa bir iş işləyir. Bitənə qədər gözləyin.",
       "needsManager": "Menecer tələb olunur, bu quraşdırmada isə menecer yoxdur.",
       "silent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın.",
       "rootless": "Docker burada root olmadan işləyir: menecer maşını yenidən başlada bilməz. Bunu serverin konsolundan edin.",

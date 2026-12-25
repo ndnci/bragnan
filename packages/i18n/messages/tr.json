@@ -5323,7 +5323,6 @@
     "availableMany": "Bragnan {version} mevcut, sizinkinden {count} sürüm sonra. Her birinin Değişiklik Günlüğü, neyi değiştirdiğini söyler.",
     "noBundle": "Bu sürüm, dağıtım dosyalarını listelemiyor: elle güncelleyin.",
     "managerSilent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
-    "managerBusy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
     "updateTitle": "{version} sürümüne güncelle",
     "managerIntro": "Yönetici yedek alır, günceller, yeni sürümün yanıt verdiğini kontrol eder ve yanıt vermezse geri döner.",
     "updateNow": "Güncelle",
@@ -8582,7 +8581,6 @@
       "limit": "En fazla {most}.",
       "unlimited": "Sınırsız.",
       "chosen": "Burada seçildi.",
-      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
       "change": "Değiştir",
       "changeOf": "Belleğini değiştir: {name}",
       "most": "En fazla bellek",
@@ -8611,7 +8609,6 @@
       "title": "Yedekler",
       "intro": "Veritabanı, dosyalar ve yedekler şifrelendiğinde kasa anahtarı.",
       "now": "Şimdi yedekle",
-      "busy": "Başka bir işlem çalışıyor. Bitene kadar bekleyin.",
       "last": "Son yedek: {time}, {size}.",
       "encrypted": "Kasa anahtarıyla şifrelenmiş.",
       "plain": "Şifrelenmemiş: kasa anahtarının (secrets/master.key) bir kopyasını kendiniz saklayın.",
@@ -8691,7 +8688,12 @@
       "restoring": {
         "verifying": "Yedeğin eksiksiz olduğu kontrol ediliyor",
         "going_back": "Bragnan bu yedekle açılmadı: daha önceki durum geri geliyor"
-      }
+      },
+      "busy": "“{job}” çalışıyor. Bitene kadar bekleyin.",
+      "see": "İlerlemeyi görün",
+      "happened": "Ne olduğunu görün",
+      "last": "Son iş: “{job}”, {when} tamamlandı.",
+      "lastFailed": "Son iş: “{job}” çalışmadı, {when}."
     },
     "restart": {
       "title": "Yeniden Başlat",
@@ -8709,7 +8711,6 @@
         "what": "Tüm makine, üzerinde çalışan diğer her şeyle birlikte yeniden başlar. Bragnan da onunla birlikte, genellikle birkaç dakika içinde yeniden başlar. Başlamazsa, yalnızca sunucunun veya ana bilgisayarının konsolu yardımcı olabilir."
       },
       "nothingLost": "Hiçbir şey kaybolmaz: devam eden işlerin bitmesi için iki dakikası vardır ve kalanlar Bragnan geri geldiğinde devam eder.",
-      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
       "needsManager": "Yönetici gerektirir, bu kurulumda yok.",
       "silent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
       "rootless": "Docker burada root olmadan çalışıyor: yönetici makineyi yeniden başlatamayabilir. Bunu sunucunun konsolundan yapın.",

@@ -27,6 +27,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { Command } from "../Copy";
 import { OptionRows } from "./OptionsSettings";
 import { InstanceBackups } from "./server/InstanceBackups";
+import { RunningJob, useServerBusy } from "./server/RunningJob";
 import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
 import { ServicesMemory } from "./server/ServicesMemory";
 import { Card, PanelSkeleton, useNotify } from "./ui";
@@ -45,15 +46,17 @@ export function ServerSettings() {
   const tc = useTranslations();
   const server = useServer();
   const platform = usePlatform();
+  const busy = useServerBusy();
   const [action, setAction] = useState<ServerAction | null>(null);
 
   if (server.isPending) return <PanelSkeleton />;
-  if (server.isError) return <Alert color="red">{errorMessage(server.error, tc)}</Alert>;
+  // A server that restarts does not answer for a moment: what was read last stays on screen.
+  if (!server.data) return <Alert color="red">{errorMessage(server.error, tc)}</Alert>;
   const s = server.data;
-  const busy = s.status?.job?.state === "running";
 
   return (
     <div className="flex flex-col gap-4">
+      <RunningJob last />
       <Parts server={s} onAction={setAction} busy={busy} platform={platform.data} />
       <ServicesMemory server={s} busy={busy} onPlatform={Boolean(platform.data?.platform)} />
       <Backups server={s} onAction={setAction} busy={busy} />
@@ -72,7 +75,8 @@ function Parts({
 }: {
   server: ServerInfo;
   onAction: (a: ServerAction) => void;
-  busy: boolean;
+  /** The job that runs, and why nothing else can start. */
+  busy: string | null;
   platform: ReturnType<typeof usePlatform>["data"];
 }) {
   const t = useTranslations("server");
@@ -203,16 +207,14 @@ function Parts({
                   </div>
                 )}
               </div>
-              <DisabledReason
-                reason={busy ? t("manager.busy") : noGvisor ? t("parts.sandbox.byCommand") : null}
-              >
+              <DisabledReason reason={busy ?? (noGvisor ? t("parts.sandbox.byCommand") : null)}>
                 {c.installed ? (
                   <Button
                     size="xs"
                     variant="default"
                     color="red"
                     leftSection={<IconTrash size={14} />}
-                    disabled={busy}
+                    disabled={Boolean(busy)}
                     onClick={() => onAction({ kind: "uninstall", component: c.component })}
                   >
                     {t("parts.remove")}
@@ -221,7 +223,7 @@ function Parts({
                   <Button
                     size="xs"
                     leftSection={<IconDownload size={14} />}
-                    disabled={busy || noGvisor}
+                    disabled={Boolean(busy) || noGvisor}
                     onClick={() => onAction({ kind: "install", component: c.component })}
                   >
                     {t("parts.install")}
@@ -243,7 +245,8 @@ function Backups({
 }: {
   server: ServerInfo;
   onAction: (a: ServerAction) => void;
-  busy: boolean;
+  /** The job that runs, and why nothing else can start. */
+  busy: string | null;
 }) {
   const t = useTranslations("server.backups");
   const format = useFormatter();
@@ -267,11 +270,11 @@ function Backups({
       intro={t("intro")}
       actions={
         manager && (
-          <DisabledReason reason={busy ? t("busy") : null}>
+          <DisabledReason reason={busy}>
             <Button
               size="xs"
               leftSection={<IconDatabaseExport size={14} />}
-              disabled={busy}
+              disabled={Boolean(busy)}
               onClick={() => onAction({ kind: "backup" })}
             >
               {t("now")}
@@ -352,20 +355,13 @@ function Restart({
 }: {
   server: ServerInfo;
   onAction: (a: ServerAction) => void;
-  busy: boolean;
+  /** The job that runs, and why nothing else can start. */
+  busy: string | null;
   onPlatform: boolean;
 }) {
   const t = useTranslations("server.restart");
   const st = server.status;
-  const none = onPlatform
-    ? t("onPlatform")
-    : !server.manager
-      ? t("needsManager")
-      : !st
-        ? t("silent")
-        : busy
-          ? t("busy")
-          : null;
+  const none = onPlatform ? t("onPlatform") : !server.manager ? t("needsManager") : !st ? t("silent") : busy;
   return (
     <Card id="server-restart" title={t("title")} intro={t("intro")}>
       <ul className="m-0 flex list-none flex-col gap-3 p-0">

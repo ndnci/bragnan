@@ -5323,7 +5323,6 @@
     "availableMany": "Bragnan {version} ist verfügbar, {count} Versionen nach deiner. Das Änderungsprotokoll jeder Version gibt an, was sich ändert.",
     "noBundle": "Diese Version nennt ihre Bereitstellungsdateien nicht: Aktualisiere von Hand.",
     "managerSilent": "Der Manager antwortet nicht. Prüfe, ob sein Container läuft.",
-    "managerBusy": "Ein anderer Auftrag läuft. Warte, bis er fertig ist.",
     "updateTitle": "Auf {version} aktualisieren",
     "managerIntro": "Der Manager sichert, aktualisiert, prüft, ob die neue Version antwortet, und geht sonst zurück.",
     "updateNow": "Aktualisieren",
@@ -8582,7 +8581,6 @@
       "limit": "Höchstens {most}.",
       "unlimited": "Ohne Begrenzung.",
       "chosen": "Hier gewählt.",
-      "busy": "Ein anderer Auftrag läuft. Warte, bis er abgeschlossen ist.",
       "change": "Ändern",
       "changeOf": "Arbeitsspeicher ändern: {name}",
       "most": "Höchstens",
@@ -8611,7 +8609,6 @@
       "title": "Sicherungen",
       "intro": "Die Datenbank, die Dateien und, wenn Sicherungen verschlüsselt sind, der Tresorschlüssel.",
       "now": "Jetzt sichern",
-      "busy": "Ein anderer Auftrag läuft. Warte, bis er fertig ist.",
       "last": "Letzte Sicherung: {time}, {size}.",
       "encrypted": "Verschlüsselt, mit dem Tresorschlüssel.",
       "plain": "Nicht verschlüsselt: Bewahre selbst eine Kopie des Tresorschlüssels auf (secrets/master.key).",
@@ -8691,7 +8688,12 @@
       "restoring": {
         "verifying": "Überprüfen, ob das Backup vollständig ist",
         "going_back": "Bragnan ist damit nicht gestartet: Was vorher da war, kommt zurück"
-      }
+      },
+      "busy": "„{job}“ wird ausgeführt. Bitte warte, bis er abgeschlossen ist.",
+      "see": "Fortschritt anzeigen",
+      "happened": "Anzeigen, was passiert ist",
+      "last": "Letzter Job: „{job}“, beendet {when}.",
+      "lastFailed": "Letzter Job: „{job}“ war nicht erfolgreich, {when}."
     },
     "restart": {
       "title": "Neustart",
@@ -8709,7 +8711,6 @@
         "what": "Die gesamte Maschine wird neu gestartet, mit allem anderen, was darauf läuft. Bragnan startet damit normalerweise innerhalb weniger Minuten neu. Falls nicht, kann nur die Konsole des Servers oder seines Hosts helfen."
       },
       "nothingLost": "Es geht nichts verloren: Laufende Vorgänge haben zwei Minuten Zeit, um abgeschlossen zu werden, und was übrig bleibt, wird fortgesetzt, sobald Bragnan zurück ist.",
-      "busy": "Ein anderer Auftrag wird ausgeführt. Warte, bis er abgeschlossen ist.",
       "needsManager": "Benötigt den Manager, den diese Installation nicht hat.",
       "silent": "Der Manager antwortet nicht. Überprüfe, ob sein Container läuft.",
       "rootless": "Docker läuft hier ohne Root-Rechte: Der Manager kann die Maschine möglicherweise nicht neu starten. Führe den Neustart über die Serverkonsole durch.",

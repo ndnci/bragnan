@@ -4705,8 +4705,18 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   const backup = page.getByRole("dialog", { name: "Back up now" });
   await expect(backup.getByLabel("Your password")).toHaveCount(0);
   await backup.getByRole("button", { name: "Start" }).click();
+  // Its window is hidden: the screen says what runs, why nothing else can start, and leads back to it.
+  await backup.getByRole("button", { name: "Hide (it goes on)" }).click();
+  await expect(backup).toHaveCount(0);
+  const running = dialog.getByTestId("running-job");
+  await expect(running).toContainText("Back up now");
+  await expect(antivirus.getByRole("button", { name: "Uninstall" })).toBeDisabled();
+  await page.screenshot({ path: "e2e/.results/server-running-job.png" });
+  await running.getByRole("button", { name: "See the progress" }).click();
   await expect(backup.getByText("Done.")).toBeVisible({ timeout: 20_000 });
   await backup.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
+  await expect(running).toHaveCount(0);
+  await expect(dialog.getByTestId("last-job")).toContainText("Last job: “Back up now”");
 
   // An address where no ClamAV answers is refused, with the reason.
   await dialog.getByRole("button", { name: "Use a ClamAV server" }).click();

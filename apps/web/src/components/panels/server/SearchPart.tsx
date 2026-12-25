@@ -4,9 +4,10 @@ import { Button } from "@mantine/core";
 import { IconDownload, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { DisabledReason, InfoBadge } from "@/components/Explain";
+import { InfoBadge } from "@/components/Explain";
 import { usePlatform, useServer, type ServerAction } from "@/lib/api";
 import { Command } from "../../Copy";
+import { SeeJob } from "./RunningJob";
 import { ServerActionModal } from "./ServerActionModal";
 
 /**
@@ -45,7 +46,8 @@ export function SearchPart() {
       >
         {part.installed ? t(part.running ? "parts.running" : "parts.stopped") : t("parts.absent")}
       </InfoBadge>
-      <DisabledReason reason={busy ? t("manager.busy") : null}>
+      <SeeJob size="compact-xs" />
+      {!busy && (
         <Button
           size="compact-xs"
           variant={part.installed ? "subtle" : "light"}
@@ -58,12 +60,11 @@ export function SearchPart() {
             )
           }
           aria-label={`${t(part.installed ? "parts.remove" : "parts.install")}: ${t("parts.search.name")}`}
-          disabled={busy}
           onClick={() => setAction({ kind: part.installed ? "uninstall" : "install", component: "search" })}
         >
           {t(part.installed ? "parts.remove" : "parts.install")}
         </Button>
-      </DisabledReason>
+      )}
       <ServerActionModal action={action} onChange={setAction} onClose={() => setAction(null)} />
     </div>
   );

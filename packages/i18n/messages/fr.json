@@ -5323,7 +5323,6 @@
     "availableMany": "Bragnan {version} est disponible, {count} versions après la vôtre. Le journal des modifications de chacune indique ce qu’elle change.",
     "noBundle": "Cette version ne liste pas ses fichiers de déploiement : mettez-la à jour à la main.",
     "managerSilent": "Le manager ne répond pas. Vérifiez que son conteneur tourne.",
-    "managerBusy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
     "updateTitle": "Mettre à jour vers {version}",
     "managerIntro": "Le manager sauvegarde, met à jour, vérifie que la nouvelle version répond, et revient en arrière sinon.",
     "updateNow": "Mettre à jour",
@@ -8582,7 +8581,6 @@
       "limit": "{most} au maximum.",
       "unlimited": "Sans limite.",
       "chosen": "Choisi ici.",
-      "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
       "change": "Modifier",
       "changeOf": "Modifier la mémoire de : {name}",
       "most": "Mémoire maximale",
@@ -8611,7 +8609,6 @@
       "title": "Sauvegardes",
       "intro": "La base de données, les fichiers et, quand les sauvegardes sont chiffrées, la clé du coffre.",
       "now": "Sauvegarder maintenant",
-      "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
       "last": "Dernière sauvegarde : {time}, {size}.",
       "encrypted": "Chiffrée, avec la clé du coffre.",
       "plain": "Non chiffrée : gardez vous-même une copie de la clé du coffre (secrets/master.key).",
@@ -8691,7 +8688,12 @@
       "restoring": {
         "verifying": "Vérification de l’intégrité de la sauvegarde",
         "going_back": "Bragnan n’a pas démarré avec cette sauvegarde : ce qui était avant revient"
-      }
+      },
+      "busy": "« {job} » est en cours. Attendez que ce soit terminé.",
+      "see": "Voir la progression",
+      "happened": "Voir ce qui s’est passé",
+      "last": "Dernière tâche : « {job} », terminée {when}.",
+      "lastFailed": "Dernière tâche : « {job} » n’a pas fonctionné, {when}."
     },
     "restart": {
       "title": "Redémarrage",
@@ -8709,7 +8711,6 @@
         "what": "Toute la machine redémarre, avec tout ce qui tourne dessus. Bragnan redémarre avec elle, généralement en quelques minutes. Si ce n’est pas le cas, seule la console du serveur ou de son hôte peut aider."
       },
       "nothingLost": "Rien n’est perdu : ce qui est en cours a deux minutes pour se terminer, et ce qui reste continue une fois Bragnan de retour.",
-      "busy": "Un autre travail est en cours. Attendez qu’il soit terminé.",
       "needsManager": "Nécessite le gestionnaire, que cette installation n’a pas.",
       "silent": "Le gestionnaire ne répond pas. Vérifiez que son conteneur tourne.",
       "rootless": "Docker fonctionne sans root ici : le gestionnaire ne peut pas redémarrer la machine. Faites-le depuis la console du serveur.",

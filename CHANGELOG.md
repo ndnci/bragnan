@@ -36,6 +36,11 @@ its Conventional Commits.
   API token: it answers with what it knows of you and what it can do. It is off until an administrator turns it on
   ([Bragnan in other programs](https://github.com/ndnci/bragnan/blob/main/docs/operations/openai-address.md)).
 
+### The server
+- **An update or an installation that was hidden can be seen again.** Administration → Updates, Server and Local models say what is
+  running and at which step, with **See the progress**, also after the page was reloaded. The other buttons name what they wait for
+  instead of “Another job is running”, and Administration → Server keeps how the last one ended.
+
 ### Your requests
 - On a phone, the “…” menu of a message is under it, and the message has the whole width.
 - Sentences dictated with Safari are no longer stuck together (“two adultsAnd for lunch”).

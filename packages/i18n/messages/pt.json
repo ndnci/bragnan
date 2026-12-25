@@ -5323,7 +5323,6 @@
     "availableMany": "Bragnan {version} está disponível, {count} versões após a sua. O changelog de cada uma diz o que muda.",
     "noBundle": "Esta versão não lista os seus ficheiros de implantação: atualize-a manualmente.",
     "managerSilent": "O gestor não responde. Verifique se o contentor dele está em execução.",
-    "managerBusy": "Outro trabalho está em execução. Aguarde até que termine.",
     "updateTitle": "Atualizar para {version}",
     "managerIntro": "O gestor faz cópia de segurança, atualiza, verifica se a nova versão responde e reverte se não responder.",
     "updateNow": "Atualizar",
@@ -8582,7 +8581,6 @@
       "limit": "No máximo {most}.",
       "unlimited": "Sem limite.",
       "chosen": "Escolhido aqui.",
-      "busy": "Outra tarefa está em execução. Aguarde até que termine.",
       "change": "Alterar",
       "changeOf": "Alterar a memória de: {name}",
       "most": "Memória máxima",
@@ -8611,7 +8609,6 @@
       "title": "Cópias de segurança",
       "intro": "A base de dados, os ficheiros e, quando as cópias de segurança são encriptadas, a chave do cofre.",
       "now": "Fazer cópia de segurança agora",
-      "busy": "Outra tarefa está em execução. Aguarde até que termine.",
       "last": "Última cópia de segurança: {time}, {size}.",
       "encrypted": "Encriptado, com a chave do cofre.",
       "plain": "Não encriptado: mantenha uma cópia da chave do cofre (secrets/master.key).",
@@ -8691,7 +8688,12 @@
       "restoring": {
         "verifying": "A verificar se a cópia de segurança está completa",
         "going_back": "O Bragnan não arrancou com ela: o que existia antes está a voltar"
-      }
+      },
+      "busy": "“{job}” está em execução. Aguarde até que termine.",
+      "see": "Ver o progresso",
+      "happened": "Ver o que aconteceu",
+      "last": "Último trabalho: “{job}”, concluído {when}.",
+      "lastFailed": "Último trabalho: “{job}” não funcionou, {when}."
     },
     "restart": {
       "title": "Reiniciar",
@@ -8709,7 +8711,6 @@
         "what": "A máquina inteira reinicia, com tudo o mais que roda nela. O Bragnan reinicia junto, geralmente em alguns minutos. Se não reiniciar, apenas a consola do servidor ou do seu host pode ajudar."
       },
       "nothingLost": "Nada se perde: o que está em curso tem dois minutos para terminar, e o que sobra continua assim que o Bragnan voltar.",
-      "busy": "Outra tarefa está em execução. Aguarde até que termine.",
       "needsManager": "Precisa do gestor, que esta instalação não possui.",
       "silent": "O gestor não responde. Verifique se o contentor dele está em execução.",
       "rootless": "O Docker roda sem root aqui: o gestor pode não reiniciar a máquina. Faça isso pela consola do servidor.",
