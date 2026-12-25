@@ -9964,7 +9964,8 @@
       "computer_act": "Usar o rato e o teclado do meu computador",
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
-      "app_page_connect": "Ligar uma aplicação a uma API"
+      "app_page_connect": "Ligar uma aplicação a uma API",
+      "delete_requests": "Eliminar pedidos"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -10090,7 +10091,8 @@
       "computer_act": "Pressiona, escreve e rola no ecrã do seu computador, quando permitir isso lá.",
       "app_from_answer": "Transforma uma resposta com definições ou botões numa aplicação sua.",
       "app_page_apis": "Vê de que API as suas aplicações precisam e quais das suas ligações servem.",
-      "app_page_connect": "Escolhe por qual das suas ligações a API passa uma aplicação."
+      "app_page_connect": "Escolhe por qual das suas ligações a API passa uma aplicação.",
+      "delete_requests": "Elimina pedidos passados que escolher, juntamente com as suas respostas."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -10216,7 +10218,8 @@
       "computer_act": "Usa o rato e o teclado do seu computador na janela à frente, uma coisa de cada vez: premir um botão, preencher um campo, escrever, premir teclas, deslocar. Olha para o ecrã após cada uma. Só se o permitiu naquele computador. Pergunta sempre: o seu sim, no computador ou no Bragnan, vale para esse pedido, {$computerLookMinutes} minutos no máximo, e cobre tudo o que fizer lá para isso. O que fez com esses programas, ele pode fazer também: enviar, comprar ou eliminar. Uma faixa no ecrã indica quando está a funcionar e interrompe-o; mover o rato também o interrompe. Nunca escreve num campo de palavra-passe e fica fora dos gestores de palavras-passe que conhece, terminais, as perguntas do seu sistema e do próprio Bragnan.",
       "app_from_answer": "Guarda uma resposta anterior da conversa como página de uma aplicação, palavra por palavra, quando o pede. É um rascunho que mais ninguém vê: antes de o instalar, é-lhe pedida autorização, e as suas chaves nunca lá estão.",
       "app_page_apis": "Lista as API que as páginas das suas aplicações instaladas leem ou para as quais enviam, o que lhes pedem, e as suas ligações às mesmas API. Nunca vê as suas chaves e não altera nada.",
-      "app_page_connect": "Configura uma aplicação instalada com uma das suas próprias ligações, apenas à API para a qual essa aplicação foi feita. Primeiro dá a sua aprovação, a menos que tenha decidido o contrário; a sua chave permanece no seu cofre, e pode escolher outra ligação no ecrã da aplicação."
+      "app_page_connect": "Configura uma aplicação instalada com uma das suas próprias ligações, apenas à API para a qual essa aplicação foi feita. Primeiro dá a sua aprovação, a menos que tenha decidido o contrário; a sua chave permanece no seu cofre, e pode escolher outra ligação no ecrã da aplicação.",
+      "delete_requests": "Elimina os pedidos que pedir para eliminar, por exemplo, as cópias de um que enviou várias vezes, cada um com a sua resposta e as suas etapas. Isto é definitivo, e primeiro mostra a lista. O que criaram, como ficheiros ou tarefas, e as suas memórias permanecem. Não é possível eliminar o pedido que está a ser respondido, nem um que ainda está em andamento."
     }
   },
   "notFound": {
@@ -12158,5 +12161,13 @@
       "intro": "O Bragnan é gratuito e de código aberto. Se lhe for útil, pode doar uma vez ou todos os meses no GitHub Sponsors, à NDNCI, a organização que o desenvolve.",
       "open": "Apoiar no GitHub"
     }
+  },
+  "message": {
+    "options": "Opções para esta mensagem",
+    "delete": "Eliminar",
+    "sure": "Eliminar este pedido?",
+    "about": "A sua mensagem, a resposta e as etapas são eliminadas permanentemente. O que o pedido criou, como ficheiros ou tarefas, e o que me lembro dele permanecem.",
+    "working": "Pare-o antes de o eliminar.",
+    "deleted": "O pedido foi eliminado."
   }
 }

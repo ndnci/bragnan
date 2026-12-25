@@ -21,6 +21,13 @@ Nothing yet.
   the others read who can. The setting has a card of its own, **What one request may use**, in Administration → Shared models, and
   Administration → Limits & prices leads to it.
 
+### Your requests
+- **Delete a message.** The menu beside what you asked deletes it for good with its answer; what comes before and after stays. On a
+  phone, keep your finger on your message to copy or delete it. You can also ask Bragnan to do it, for example “delete the copies of my
+  shopping list request”: it shows you the list first. In the terminal: `bragnan requests delete`. The files and tasks it made, and what
+  Bragnan remembers from it, stay.
+- In the settings, the icon of a tall line is at its top, beside its title, instead of in the middle.
+
 ### Memory
 - Some long texts with accents could not be read by the database, and the search in your memory missed them. PostgreSQL goes from 17.8
   to 17.12, which repairs it, and what was missed is indexed by itself after the update. If you run Bragnan with Coolify, Dokploy or Openship, take the

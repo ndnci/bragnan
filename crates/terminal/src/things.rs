@@ -340,6 +340,19 @@ pub async fn retry(client: &mut Client, id: &str) -> Result<()> {
     Ok(())
 }
 
+/// Deletes a request with its answer, once the person has read which one it is.
+pub async fn delete_request(client: &mut Client, said: &str, yes: bool, out: Out) -> Result<()> {
+    let id = request(client, Some(said)).await?;
+    let path = format!("/api/v1/runs/{}", part(&id));
+    let what = short(text(&client.get(&path).await?, "question"), 100);
+    if !yes && !ask::sure(&format!("Delete “{what}” and its answer for good?"))? {
+        return Ok(());
+    }
+    let gone = client.call(Method::DELETE, &path, None).await?;
+    out.done(&gone, "Deleted.");
+    Ok(())
+}
+
 // ── The server ──────────────────────────────────────────────────────────────
 
 /// `1.5 GB`, as people say a memory.

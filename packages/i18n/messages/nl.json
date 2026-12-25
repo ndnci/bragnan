@@ -9964,7 +9964,8 @@
       "computer_act": "Gebruik de muis en het toetsenbord van mijn computer",
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
-      "app_page_connect": "Een app met een API verbinden"
+      "app_page_connect": "Een app met een API verbinden",
+      "delete_requests": "Verwijder verzoeken"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -10090,7 +10091,8 @@
       "computer_act": "Drukt, schrijft en scrollt op het scherm van je computer, wanneer je het daar hebt toegestaan.",
       "app_from_answer": "Zet een antwoord met instellingen of knoppen om in een app van jou.",
       "app_page_apis": "Kijkt welke API's jouw apps nodig hebben en welke van jouw verbindingen passen.",
-      "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt."
+      "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt.",
+      "delete_requests": "Verwijdert eerdere verzoeken die je kiest, samen met hun antwoorden."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -10216,7 +10218,8 @@
       "computer_act": "Gebruikt de muis en het toetsenbord van je computer in het voorste venster, één ding tegelijk: drukt op een knop, vult een veld in, typt, drukt op toetsen, scrollt. Het kijkt na elke handeling naar het scherm. Alleen als je het op die computer hebt toegestaan. Het vraagt altijd: je ja, op de computer of in Bragnan, geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor dat verzoek doet. Wat je zelf met deze programma's deed, kan het ook: verzenden, kopen of verwijderen. Een balk op het scherm geeft aan wanneer het werkt, en stopt het; het verplaatsen van de muis stopt het ook. Het schrijft nooit in een wachtwoordveld, en blijft weg van de wachtwoordbeheerders die het kent, terminals, de vragen van je systeem en Bragnan zelf.",
       "app_from_answer": "Bewaart een eerder antwoord van het gesprek woord voor woord als pagina van een app, wanneer je erom vraagt. Het is een concept dat alleen jij ziet: voor het installeren wordt eerst je toestemming gevraagd, en je sleutels staan er nooit in.",
       "app_page_apis": "Geeft een lijst van de API's die de pagina's van je geïnstalleerde apps lezen of waarnaar ze versturen, wat ze daar vragen, en je verbindingen met dezelfde API's. Het ziet je sleutels nooit en verandert niets.",
-      "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen."
+      "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen.",
+      "delete_requests": "Verwijdert de verzoeken die je vraagt te verwijderen, bijvoorbeeld de kopieën van een verzoek dat je meerdere keren hebt verzonden, elk met het antwoord en de stappen. Dit is definitief en het toont je eerst de lijst. Wat ze hebben gemaakt, zoals bestanden of taken, en jouw herinneringen blijven behouden. Het kan het verzoek waarmee het bezig is niet verwijderen, noch een verzoek dat nog in behandeling is."
     }
   },
   "notFound": {
@@ -12158,5 +12161,13 @@
       "intro": "Bragnan is gratis en open source. Als je er iets aan hebt, kun je eenmalig of elke maand doneren via GitHub Sponsors, aan NDNCI, de organisatie die het maakt.",
       "open": "Steunen op GitHub"
     }
+  },
+  "message": {
+    "options": "Opties voor dit bericht",
+    "delete": "Verwijderen",
+    "sure": "Dit verzoek verwijderen?",
+    "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",
+    "working": "Stop het voordat je het verwijdert.",
+    "deleted": "Het verzoek is verwijderd."
   }
 }

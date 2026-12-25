@@ -509,6 +509,19 @@ pub async fn retry(
     Ok(Json(run.into()))
 }
 
+/// Deletes a request that is over, for good, with its answer and its steps. What it made, what was remembered from
+/// it and what it cost stay.
+#[utoipa::path(delete, operation_id = "deleteRun", path = "/api/v1/runs/{id}", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn delete(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    bragnan_agent::erase::erase(&state.db, ctx.scope(), &[id]).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
 /// What changes in what a request may use; what is left out stays.
 #[derive(Deserialize, ToSchema)]
 pub struct LimitsRequest {

@@ -1929,6 +1929,34 @@ test("topics: a note that was closed does not come back with an approval, the me
   await expect(note).toHaveCount(0);
 });
 
+test("a message deleted: gone with its answer, its neighbour stays, and the last one leaves an empty screen", async () => {
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  const asked = page.getByRole("region", { name: "Your request" });
+  await page.getByRole("button", { name: "New conversation" }).click();
+  await send("Water the ficus on Mondays");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await send("Water the ficus on Mondays, please");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await expect(asked).toContainText("Mondays, please");
+  const remove = async () => {
+    await asked.getByRole("button", { name: "Options for this message" }).click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    const sure = page.getByRole("dialog", { name: "Delete this request?" });
+    await expect(sure).toContainText("for good");
+    await sure.getByRole("button", { name: "Delete", exact: true }).click();
+    await expect(sure).toHaveCount(0);
+  };
+  await remove();
+  // What was asked before takes its place, and no reload brings the other back.
+  await expect(asked).toContainText("Water the ficus on Mondays");
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await page.reload();
+  await expect(asked).toContainText("Water the ficus on Mondays", { timeout: 30_000 });
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await remove();
+  await expect(asked).toHaveCount(0);
+});
+
 test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {
   const card = page.getByTestId("proposal");
   await page.getByRole("button", { name: "New conversation" }).click();

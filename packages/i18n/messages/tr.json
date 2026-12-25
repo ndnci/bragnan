@@ -9964,7 +9964,8 @@
       "computer_act": "Bilgisayarımın faresini ve klavyesini kullanın",
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
-      "app_page_connect": "Bir uygulamayı bir API'ye bağla"
+      "app_page_connect": "Bir uygulamayı bir API'ye bağla",
+      "delete_requests": "İstekleri sil"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -10090,7 +10091,8 @@
       "computer_act": "İzin verdiğinizde, bilgisayarınızın ekranında tuşlara basar, yazar ve kaydırır.",
       "app_from_answer": "Ayarları veya düğmeleri olan bir yanıtı uygulamanıza dönüştürür.",
       "app_page_apis": "Uygulamalarınızın hangi API'lere ihtiyaç duyduğunu ve hangi bağlantılarınızın uygun olduğunu inceler.",
-      "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer."
+      "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer.",
+      "delete_requests": "Seçtiğiniz geçmiş istekleri, yanıtlarıyla birlikte siler."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -10216,7 +10218,8 @@
       "computer_act": "Önünüzdeki pencerede bilgisayarınızın faresini ve klavyesini kullanır, bir seferde bir iş: bir düğmeye basmak, bir alanı doldurmak, yazmak, tuşlara basmak, kaydırmak. Her birinin ardından ekrana bakar. Yalnızca o bilgisayarda izin verdiyseniz. Her zaman sorar: sizin onayınız, bilgisayarda veya Bragnan'da, bu istek için geçerlidir, en fazla {$computerLookMinutes} dakika sürer ve o istek için yaptığı her şeyi kapsar. Bu programlarla kendinizin yaptıklarını, o da yapabilir: gönderme, satın alma veya silme. Ekranda bir şerit, çalıştığında bunu belirtir ve durdurur; fareyi hareket ettirmek de durdurur. Parola alanına hiçbir zaman yazmaz ve bildiği parola yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur.",
       "app_from_answer": "İstediğinizde, konuşmanın önceki bir yanıtını kelimesi kelimesine bir uygulamanın sayfası olarak saklar. Yalnızca sizin görebildiğiniz bir taslaktır: yüklemeden önce sizden izin istenir ve anahtarlarınız asla içinde yer almaz.",
       "app_page_apis": "Yüklü uygulamalarınızın sayfalarının okuduğu veya gönderim yaptığı API'leri, onlardan ne istediklerini ve aynı API'lere olan bağlantılarınızı listeler. Anahtarlarınızı asla görmez ve hiçbir şeyi değiştirmez.",
-      "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz."
+      "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz.",
+      "delete_requests": "Silmek istediğiniz istekleri siler; örneğin, birkaç kez gönderdiğiniz bir isteğin kopyalarını, her birini yanıtı ve adımlarıyla birlikte. Bu kalıcıdır ve önce listeyi size gösterir. Oluşturdukları dosyalar veya görevler gibi şeyler ve anılarınız kalır. Yanıtlamakta olduğu isteği veya hâlâ çalışmakta olan bir isteği silemez."
     }
   },
   "notFound": {
@@ -12158,5 +12161,13 @@
       "intro": "Bragnan ücretsiz ve açık kaynaklıdır. İşinize yarıyorsa, GitHub Sponsors üzerinden onu geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapabilirsiniz.",
       "open": "GitHub'da destekle"
     }
+  },
+  "message": {
+    "options": "Bu mesaj için seçenekler",
+    "delete": "Sil",
+    "sure": "Bu istek silinsin mi?",
+    "about": "Mesajınız, yanıtı ve adımları kalıcı olarak silinir. Oluşturduğu dosyalar veya görevler gibi şeyler ve bundan hatırladıklarım kalır.",
+    "working": "Silmeden önce durdurun.",
+    "deleted": "İstek silindi."
   }
 }

@@ -1,0 +1,137 @@
+"use client";
+
+import { ActionIcon, Menu, Tooltip } from "@mantine/core";
+import { IconCopy, IconDots, IconTrash, type Icon } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { wholeQuestion } from "@/lib/api";
+import { asWritten, copyText } from "@/lib/copyAnswer";
+import { useDeleteRequest } from "@/lib/deleteRequest";
+import { CopyAsked } from "../answer/CopyAsked";
+import { useCopying } from "../answer/useCopying";
+
+/** A finger that stays this long on a message asks what can be done with it. */
+const LONG_MS = 450;
+/** Further than this, it scrolls. */
+const MOVED = 10;
+
+/** Something to do with a message. */
+interface Action {
+  id: string;
+  label: string;
+  icon: Icon;
+  danger?: boolean;
+  /** Why it cannot be done now. */
+  off?: string;
+  run: () => void;
+}
+
+/** The menu of a message, and what its bubble needs so that a long press opens it on a touch screen. */
+export function useMessageMenu() {
+  const [opened, setOpened] = useState(false);
+  const wait = useRef(0);
+  const from = useRef<{ x: number; y: number } | null>(null);
+  /** Lifting the finger that opened it does not close it. */
+  const since = useRef(0);
+  useEffect(() => () => window.clearTimeout(wait.current), []);
+  const press = useMemo(() => {
+    const stop = () => {
+      window.clearTimeout(wait.current);
+      from.current = null;
+    };
+    return {
+      onPointerDown: (e: PointerEvent<HTMLElement>) => {
+        stop();
+        if (e.pointerType !== "touch" || (e.target as Element).closest("button, a")) return;
+        from.current = { x: e.clientX, y: e.clientY };
+        wait.current = window.setTimeout(() => {
+          since.current = performance.now();
+          setOpened(true);
+        }, LONG_MS);
+      },
+      onPointerMove: (e: PointerEvent<HTMLElement>) => {
+        const at = from.current;
+        if (at && Math.hypot(e.clientX - at.x, e.clientY - at.y) > MOVED) stop();
+      },
+      onPointerUp: stop,
+      onPointerCancel: stop,
+      // The menu of the browser would come over this one; a mouse keeps its own.
+      onContextMenu: (e: MouseEvent<HTMLElement>) => {
+        if ((e.nativeEvent as globalThis.PointerEvent).pointerType === "touch" || from.current)
+          e.preventDefault();
+      },
+    };
+  }, []);
+  const change = (open: boolean) => {
+    if (open || performance.now() - since.current > LONG_MS * 2) setOpened(open);
+  };
+  return { opened, change, press };
+}
+
+/** Beside what the person asked: a button to copy it, and the menu of what else can be done with it. */
+export function MessageTools({
+  runId,
+  question,
+  busy,
+  menu,
+}: {
+  runId: string;
+  question: string;
+  /** It is not over. */
+  busy: boolean;
+  menu: Pick<ReturnType<typeof useMessageMenu>, "opened" | "change">;
+}) {
+  const t = useTranslations("message");
+  const tc = useTranslations("common");
+  const copying = useCopying();
+  const remove = useDeleteRequest(runId);
+  const actions: Action[] = [
+    {
+      id: "copy",
+      label: tc("copy"),
+      icon: IconCopy,
+      run: () =>
+        void copying.run(async () => {
+          await copyText(wholeQuestion(runId, question).then(asWritten));
+          return "copied";
+        }),
+    },
+    {
+      id: "delete",
+      label: t("delete"),
+      icon: IconTrash,
+      danger: true,
+      off: busy ? t("working") : undefined,
+      run: () => void remove(),
+    },
+  ];
+  return (
+    <span className="asked-tools" data-no-picture>
+      <CopyAsked runId={runId} question={question} />
+      <Menu opened={menu.opened} onChange={menu.change} position="bottom-start" withinPortal>
+        <Tooltip label={t("options")}>
+          <Menu.Target>
+            <ActionIcon variant="subtle" color="gray" size={32} radius="xl" aria-label={t("options")}>
+              <IconDots size={17} stroke={1.7} aria-hidden="true" />
+            </ActionIcon>
+          </Menu.Target>
+        </Tooltip>
+        <Menu.Dropdown>
+          {actions.map(({ id, label, icon: Mark, danger, off, run }) => (
+            <Menu.Item
+              key={id}
+              color={danger ? "red" : undefined}
+              disabled={!!off}
+              data-reason-shown
+              leftSection={<Mark size={16} aria-hidden="true" />}
+              onClick={run}
+            >
+              {label}
+              {off && <small className="block text-[11px]">{off}</small>}
+            </Menu.Item>
+          ))}
+        </Menu.Dropdown>
+      </Menu>
+    </span>
+  );
+}

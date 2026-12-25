@@ -9964,7 +9964,8 @@
       "computer_act": "Kompüterimin siçan və klaviaturasından istifadə edin",
       "app_from_answer": "Cavabdan tətbiq yarat",
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
-      "app_page_connect": "Tətbiqi API-yə qoş"
+      "app_page_connect": "Tətbiqi API-yə qoş",
+      "delete_requests": "Sorğuları sil"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -10090,7 +10091,8 @@
       "computer_act": "Kompüterinizin ekranında basır, yazır və sürüşdürür, siz ona icazə verdikdə.",
       "app_from_answer": "Parametrləri və ya düymələri olan cavabı sizin tətbiqinizə çevirir.",
       "app_page_apis": "Tətbiqlərinizin hansı API-lərə ehtiyacı olduğuna və hansı əlaqələrinizin uyğun olduğuna baxır.",
-      "app_page_connect": "Tətbiqin hansı API əlaqənizdən keçdiyini seçir."
+      "app_page_connect": "Tətbiqin hansı API əlaqənizdən keçdiyini seçir.",
+      "delete_requests": "Seçdiyiniz keçmiş sorğuları cavabları ilə birlikdə silir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -10216,7 +10218,8 @@
       "computer_act": "Kompüterinizin siçan və klaviaturasından qarşınızdakı pəncərədə istifadə edir, bir anda bir şey: düymə basmaq, sahə doldurmaq, yazmaq, düymələrə basmaq, sürüşdürmək. Hər birindən sonra ekrana baxır. Yalnız siz ona həmin kompüterdə icazə verdikdə. Həmişə soruşur: sizin təsdiqiniz, kompüterdə və ya Bragnanda, bu sorğu üçün ən çox {$computerLookMinutes} dəqiqə etibarlıdır və bunun üçün orada etdiyi hər şeyi əhatə edir. Bu tətbiqlərlə özünüzün etdiklərinizi, o da edə bilər: göndərmək, almaq və ya silmək. Ekrandakı bir zolaq işlədiyini göstərir və onu dayandırır; siçanı hərəkət etdirmək də onu dayandırır. Heç vaxt şifrə sahəsinə yazmır və tanıdığı şifrə menecerlərindən, terminallardan, sisteminizin suallarından və Bragnanın özündən kənarda qalır.",
       "app_from_answer": "İstədiyiniz zaman söhbətin əvvəlki cavabını söz-söz tətbiqin səhifəsi kimi saxlayır. Bu, yalnız sizin görə biləcəyiniz qaralamadır: quraşdırmazdan əvvəl sizdən icazə istənilir və açarlarınız heç vaxt orada olmur.",
       "app_page_apis": "Quraşdırılmış tətbiqlərinizin səhifələrinin oxuduğu və ya göndərdiyi API-ləri, onlardan nə tələb etdiklərini və eyni API-lərə olan əlaqələrinizi sadalayır. Açarlarınızı heç vaxt görmür və heç nəyi dəyişmir.",
-      "app_page_connect": "Quraşdırılmış tətbiqi öz əlaqələrinizdən biri ilə, yalnız həmin tətbiqin yaradıldığı API üçün qurur. Başqa cür qərar verməmisinizsə, əvvəlcə siz təsdiq edirsiniz; açarınız anbarınızda qalır və tətbiqin ekranında başqa əlaqə seçə bilərsiniz."
+      "app_page_connect": "Quraşdırılmış tətbiqi öz əlaqələrinizdən biri ilə, yalnız həmin tətbiqin yaradıldığı API üçün qurur. Başqa cür qərar verməmisinizsə, əvvəlcə siz təsdiq edirsiniz; açarınız anbarınızda qalır və tətbiqin ekranında başqa əlaqə seçə bilərsiniz.",
+      "delete_requests": "Sizin silməsini istədiyiniz sorğuları silir, məsələn, bir neçə dəfə göndərdiyiniz bir sorğunun surətlərini, hər biri cavabı və addımları ilə birlikdə. Bu, tamamilə silinir və o, sizə əvvəlcə siyahını göstərir. Onların yaratdıqları, məsələn fayllar və ya tapşırıqlar, və yaddaşlarınız qalır. O, cavab verdiyi sorğunu və ya hələ işləyən sorğunu silə bilməz."
     }
   },
   "notFound": {
@@ -12158,5 +12161,13 @@
       "intro": "Bragnan pulsuz və açıq mənbəlidir. Sizə faydalıdırsa, GitHub Sponsors-da onu hazırlayan NDNCI təşkilatına bir dəfə və ya hər ay ianə edə bilərsiniz.",
       "open": "GitHub-da dəstəklə"
     }
+  },
+  "message": {
+    "options": "Bu mesaj üçün seçimlər",
+    "delete": "Sil",
+    "sure": "Bu sorğunu silmək istəyirsiniz?",
+    "about": "Mesajınız, onun cavabı və addımları tamamilə silinir. Onun yaratdıqları, məsələn fayllar və ya tapşırıqlar, və mənim ondan xatırladıqlarım qalır.",
+    "working": "Silməzdən əvvəl onu dayandırın.",
+    "deleted": "Sorğu silindi."
   }
 }

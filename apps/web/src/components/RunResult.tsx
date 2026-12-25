@@ -24,8 +24,8 @@ import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
+import { MessageTools, useMessageMenu } from "./thread/MessageMenu";
 import { AnswerCard } from "./answer/AnswerCard";
-import { CopyAsked } from "./answer/CopyAsked";
 import { TopicNav } from "./requests/TopicNav";
 import { MakeApp } from "./answer/MakeApp";
 import { HelperCorona, HelperCount } from "./helpers/HelperCorona";
@@ -111,6 +111,7 @@ export function RunResult({
   const view = useRunStream(runId, { kept: thread });
   const qc = useQueryClient();
   const done = isTerminal(view.phase);
+  const { press, ...menu } = useMessageMenu();
   const { phase, steps, plan, approvals, text } = view;
   const stages = useMemo(
     () => stagesOf({ phase, steps, plan, approvals, text }),
@@ -262,15 +263,19 @@ export function RunResult({
         )}
         {(aside || low) && helped && <HelperCount runId={runId} busy={!done} />}
         {thread ? (
-          <Asked runId={runId} question={whole} />
+          <Asked runId={runId} question={whole} busy={!done} />
         ) : (
-          <p className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
+          <p
+            className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
+            data-held
+            {...press}
+          >
             <span className="sr-only">{t("you")}: </span>
             {/* Its own first letter says its direction, not the word before it. */}
             <span className="line-clamp-2" dir="auto">
               {question}
             </span>
-            <CopyAsked runId={runId} question={question} />
+            <MessageTools runId={runId} question={question} busy={!done} menu={menu} />
           </p>
         )}
         <Attached runId={runId} names={files} />

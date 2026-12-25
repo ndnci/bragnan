@@ -9964,7 +9964,8 @@
       "computer_act": "Usa il mouse e la tastiera del mio computer",
       "app_from_answer": "Creare un'app da una risposta",
       "app_page_apis": "Vedere le API di cui un'app ha bisogno",
-      "app_page_connect": "Collegare un'app a un'API"
+      "app_page_connect": "Collegare un'app a un'API",
+      "delete_requests": "Elimina richieste"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -10090,7 +10091,8 @@
       "computer_act": "Preme, scrive e scorre sullo schermo del tuo computer, quando glielo hai permesso.",
       "app_from_answer": "Trasforma una risposta con impostazioni o pulsanti in una tua app.",
       "app_page_apis": "Esamina di quali API hanno bisogno le tue app e quali delle tue connessioni sono adatte.",
-      "app_page_connect": "Sceglie per quale delle tue connessioni API passa un'app."
+      "app_page_connect": "Sceglie per quale delle tue connessioni API passa un'app.",
+      "delete_requests": "Elimina le richieste passate che scegli, con le loro risposte."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a {$addressDays} giorni. Approvi ogni indirizzo prima che esista.",
@@ -10216,7 +10218,8 @@
       "computer_act": "Usa il mouse e la tastiera del tuo computer nella finestra davanti, una cosa alla volta: premere un pulsante, compilare un campo, scrivere, premere tasti, scorrere. Guarda lo schermo dopo ciascuna azione. Solo se glielo hai permesso su quel computer. Chiede sempre: il tuo sì, sul computer o in Bragnan, vale per quella richiesta, al massimo {$computerLookMinutes} minuti, e copre tutto ciò che fa lì per essa. Quello che hai fatto tu stesso con questi programmi, può farlo anche lui: inviare, acquistare o eliminare. Una banda sullo schermo dice quando funziona e lo ferma; muovere il mouse lo ferma anche. Non scrive mai in un campo password e si tiene fuori dai gestori di password che conosce, dai terminali, dalle domande del tuo sistema e da Bragnan stesso.",
       "app_from_answer": "Mantiene una risposta precedente della conversazione come pagina di un'app, parola per parola, quando la richiedi. È una bozza visibile solo a te: per installarla ti chiede prima il permesso e le tue chiavi non sono mai incluse.",
       "app_page_apis": "Elenca le API che le pagine delle tue app installate leggono o a cui inviano dati, con ciò che richiedono loro, e le tue connessioni alle stesse API. Non vede mai le tue chiavi e non modifica nulla.",
-      "app_page_connect": "Configura un'app installata con una delle tue connessioni, solo all'API per cui quell'app è stata creata. Devi approvarlo prima, a meno che tu non abbia deciso diversamente; la tua chiave rimane nella tua cassaforte e puoi scegliere un'altra connessione nella schermata dell'app."
+      "app_page_connect": "Configura un'app installata con una delle tue connessioni, solo all'API per cui quell'app è stata creata. Devi approvarlo prima, a meno che tu non abbia deciso diversamente; la tua chiave rimane nella tua cassaforte e puoi scegliere un'altra connessione nella schermata dell'app.",
+      "delete_requests": "Elimina le richieste che gli chiedi di eliminare, ad esempio le copie di una che hai inviato più volte, ciascuna con la sua risposta e i suoi passaggi. Questo è definitivo, e ti mostra prima l'elenco. Ciò che hanno creato, come file o attività, e i tuoi ricordi rimangono. Non può eliminare la richiesta a cui sta rispondendo, né una che è ancora in lavorazione."
     }
   },
   "notFound": {
@@ -12158,5 +12161,13 @@
       "intro": "Bragnan è gratuito e open source. Se ti è utile, puoi donare una volta o ogni mese su GitHub Sponsors, a NDNCI, l’organizzazione che lo sviluppa.",
       "open": "Sostieni su GitHub"
     }
+  },
+  "message": {
+    "options": "Opzioni per questo messaggio",
+    "delete": "Elimina",
+    "sure": "Eliminare questa richiesta?",
+    "about": "Il tuo messaggio, la sua risposta e i suoi passaggi vengono eliminati definitivamente. Ciò che ha creato, come file o attività, e ciò che ricordo da esso rimangono.",
+    "working": "Fermala prima di eliminarla.",
+    "deleted": "La richiesta è stata eliminata."
   }
 }

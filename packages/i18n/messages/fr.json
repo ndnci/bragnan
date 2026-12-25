@@ -9964,7 +9964,8 @@
       "computer_act": "Utiliser la souris et le clavier de mon ordinateur",
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
-      "app_page_connect": "Connecter une app à une API"
+      "app_page_connect": "Connecter une app à une API",
+      "delete_requests": "Supprimer des demandes"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -10090,7 +10091,8 @@
       "computer_act": "Appuie, écrit et fait défiler sur l’écran de votre ordinateur, lorsque vous l’y avez autorisé.",
       "app_from_answer": "Transforme une réponse qui a des réglages ou des boutons en une de vos apps.",
       "app_page_apis": "Regarde de quelles API vos apps ont besoin, et lesquelles de vos connexions conviennent.",
-      "app_page_connect": "Choisit par laquelle de vos connexions API passe une app."
+      "app_page_connect": "Choisit par laquelle de vos connexions API passe une app.",
+      "delete_requests": "Supprime les anciennes demandes que vous choisissez, avec leurs réponses."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -10216,7 +10218,8 @@
       "computer_act": "Utilise la souris et le clavier de votre ordinateur dans la fenêtre active, une chose à la fois : appuyer sur un bouton, remplir un champ, écrire, appuyer sur des touches, faire défiler. Il regarde l’écran après chaque action. Seulement si vous l’avez autorisé sur cet ordinateur. Il demande toujours votre autorisation, sur l’ordinateur ou dans Bragnan, valable pour cette demande, {$computerLookMinutes} minutes au maximum, et couvre tout ce qu’il y fait pour cela. Ce que vous avez fait vous-même avec ces programmes, il peut le faire aussi : envoyer, acheter ou supprimer. Une bande à l’écran indique quand il fonctionne, et l’arrête ; déplacer la souris l’arrête aussi. Il n’écrit jamais dans un champ de mot de passe, et reste en dehors des gestionnaires de mots de passe qu’il connaît, des terminaux, des questions de votre système et de Bragnan lui-même.",
       "app_from_answer": "Garde une réponse de la conversation comme page d’une app, mot pour mot, quand vous le demandez. C’est un brouillon que vous seul voyez : l’installer vous demande d’abord votre accord, et vos clés n’y sont jamais.",
       "app_page_apis": "Liste les API que les pages de vos apps installées lisent ou auxquelles elles envoient, ce qu’elles leur demandent, et vos connexions aux mêmes API. Il ne voit jamais vos clés et ne change rien.",
-      "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app."
+      "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app.",
+      "delete_requests": "Supprime les demandes que vous lui demandez de supprimer, par exemple les copies d’une demande envoyée plusieurs fois, chacune avec sa réponse et ses étapes. C’est définitif, et la liste vous est montrée avant. Ce qu’elles ont créé, comme des fichiers ou des tâches, et vos souvenirs restent. L’outil ne peut supprimer ni la demande à laquelle il répond, ni une demande encore en cours."
     }
   },
   "notFound": {
@@ -12158,5 +12161,13 @@
       "intro": "Bragnan est un logiciel libre et gratuit. S’il vous est utile, vous pouvez donner une fois ou chaque mois sur GitHub Sponsors, à NDNCI, l’organisation qui le développe.",
       "open": "Soutenir sur GitHub"
     }
+  },
+  "message": {
+    "options": "Options de ce message",
+    "delete": "Supprimer",
+    "sure": "Supprimer cette demande ?",
+    "about": "Votre message, sa réponse et ses étapes sont supprimés définitivement. Ce qu’elle a créé, comme des fichiers ou des tâches, et ce que j’en ai retenu restent.",
+    "working": "Arrêtez-la avant de la supprimer.",
+    "deleted": "La demande est supprimée."
   }
 }
