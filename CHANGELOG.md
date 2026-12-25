@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.12.0 — 2026-12-25
+
 ### Voice
 - **“Ok Bragnan”.** Say a phrase and Bragnan listens, with your hands busy or away from the screen. Choose yours in **My Bragnan →
   Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
@@ -54,6 +58,7 @@ its Conventional Commits.
 - **Copy what you asked** with the button beside your message; in the phone app, press your message for a moment too. The button that copies
   an answer now says so.
 - The bar at the top of a window is lighter in light mode.
+- The menu around the sphere always opens with its motion, also when you press it as soon as the page is there.
 
 ## 0.11.0 — 2026-12-25
 
