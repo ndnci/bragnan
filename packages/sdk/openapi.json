@@ -15944,7 +15944,7 @@
         "tags": [
           "mcp"
         ],
-        "summary": "Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions).",
+        "summary": "Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions). A client of the\nrevision 2026-07-28 says its version with each request; an older one starts with `initialize`.",
         "operationId": "mcpEndpoint",
         "requestBody": {
           "description": "A JSON-RPC 2.0 message (MCP)",
@@ -15969,6 +15969,168 @@
           },
           "403": {
             "description": "Origin refused"
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/screens/{id}": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "operationId": "getMcpScreen",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpScreen"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/screens/{id}/call": {
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Calls a tool of the same server for a screen. The person's rules apply: what would ask them first answers\n`confirm` until it is called again with `confirmed`.",
+        "operationId": "callFromMcpScreen",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpScreenCall"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpScreenCallResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/screens/{id}/page": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "The page itself, for a frame: it has no origin of its own, no cookie, and reaches only the sites its server\ndeclared.",
+        "operationId": "getMcpScreenPage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The page",
+            "content": {
+              "text/html": {}
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       }
@@ -16266,6 +16428,55 @@
             }
           },
           "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/servers/{id}/events": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "What can happen in a connected service, for an automation to start from (ADR-0166). The service is asked now.",
+        "operationId": "listMcpEvents",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpEvents"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20583,11 +20794,43 @@
                 "null"
               ]
             }
+          },
+          {
+            "name": "iss",
+            "in": "query",
+            "description": "Who the service says it is (RFC 9207).",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         ],
         "responses": {
           "303": {
             "description": "Back into the web app"
+          }
+        }
+      }
+    },
+    "/api/v1/oauth/client.json": {
+      "get": {
+        "tags": [
+          "oauth"
+        ],
+        "summary": "Who Bragnan is, for the authorization server of an MCP server that takes no registration: it reads it at\nthis address, which is the identifier Bragnan gives (ADR-0164). Nothing in it is secret or personal.",
+        "operationId": "oauthClientDocument",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         }
       }
@@ -35934,6 +36177,17 @@
             "type": "string",
             "format": "uuid"
           },
+          "question": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ServerAsks",
+                "description": "A connected service asks the person something, instead of an approval: answered with `reply`, or\ndeclined with `approve: false`."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "reason": {
             "type": [
               "string",
@@ -36297,6 +36551,17 @@
               "null"
             ]
           },
+          "follows": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AutomationFollows",
+                "description": "The service whose events start it (`mcp.event`); absent once the service is removed."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "goal": {
             "type": [
               "string",
@@ -36560,6 +36825,44 @@
             ],
             "format": "uuid",
             "description": "Defaults to the owner's personal workspace."
+          }
+        }
+      },
+      "AutomationFollows": {
+        "type": "object",
+        "description": "The connected service an automation follows, and how that goes.",
+        "required": [
+          "service",
+          "enabled"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "The person turned the service on."
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it did not, the last time: `no_events` (it does not say what happens in it), `no_event` (not this one),\n`arguments` (it wants other details), or the code of a service that does not answer."
+          },
+          "said": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the service itself said then."
+          },
+          "seen_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last time it answered (RFC 3339)."
+          },
+          "service": {
+            "type": "string"
           }
         }
       },
@@ -40560,6 +40863,13 @@
               "null"
             ],
             "description": "How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any\naddress): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.\n`site`, for an approval with a site: that site, until this request ends. Only `once` is accepted\nfor critical tools."
+          },
+          "reply": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The answers to a `question`: for each one, by its `key`, an object with the value of each field, by its\n`name`. A question with a `url` needs none."
           }
         }
       },
@@ -47071,6 +47381,161 @@
           }
         }
       },
+      "McpEvent": {
+        "type": "object",
+        "description": "Something that can happen at a server.",
+        "required": [
+          "name",
+          "description",
+          "fields"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerQuestionField"
+            },
+            "description": "What it wants to know, such as which project."
+          },
+          "name": {
+            "type": "string",
+            "description": "As the server names it, such as `incident.created`."
+          },
+          "obstacle": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/McpEventObstacle",
+                "description": "Why it cannot start an automation, when it cannot."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "McpEventObstacle": {
+        "type": "string",
+        "description": "Why an event cannot be followed from Bragnan.",
+        "enum": [
+          "only_sent",
+          "arguments"
+        ]
+      },
+      "McpEvents": {
+        "type": "object",
+        "required": [
+          "tells",
+          "events"
+        ],
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/McpEvent"
+            }
+          },
+          "tells": {
+            "type": "boolean",
+            "description": "Whether the service says what happens in it. A program never does: it only runs while it is used."
+          }
+        }
+      },
+      "McpScreen": {
+        "type": "object",
+        "required": [
+          "id",
+          "server",
+          "tool",
+          "arguments",
+          "result",
+          "sites"
+        ],
+        "properties": {
+          "arguments": {
+            "type": "object",
+            "description": "What the tool was given."
+          },
+          "border": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the page wants a frame around it, when it says so."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "result": {
+            "type": "object",
+            "description": "What it gave: `content`, `structuredContent` and `_meta`."
+          },
+          "server": {
+            "type": "string",
+            "description": "The name the person gave to the server."
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The other sites the page may use, as its server declared them."
+          },
+          "tool": {
+            "type": "string",
+            "description": "The tool whose result it shows, as the server names it."
+          }
+        }
+      },
+      "McpScreenCall": {
+        "type": "object",
+        "required": [
+          "tool"
+        ],
+        "properties": {
+          "args": {
+            "type": "object"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "The person confirmed this call in Bragnan (needed when the answer asked for it)."
+          },
+          "tool": {
+            "type": "string",
+            "description": "The tool, as the server names it."
+          }
+        }
+      },
+      "McpScreenCallResult": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "result": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "What the tool gave, when done."
+          },
+          "status": {
+            "type": "string",
+            "description": "`done`, or `confirm` when the person must confirm before the tool runs."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What to show in the confirmation, when asked."
+          }
+        }
+      },
       "McpServer": {
         "type": "object",
         "required": [
@@ -47362,6 +47827,15 @@
           }
         }
       },
+      "McpToolAudience": {
+        "type": "string",
+        "description": "Who may call a tool of a server that has screens.",
+        "enum": [
+          "both",
+          "assistant",
+          "screens"
+        ]
+      },
       "McpToolEntry": {
         "type": "object",
         "required": [
@@ -47370,12 +47844,17 @@
           "read_only",
           "destructive",
           "agent_name",
-          "enabled"
+          "enabled",
+          "has_screen",
+          "audience"
         ],
         "properties": {
           "agent_name": {
             "type": "string",
             "description": "The agent's name for it."
+          },
+          "audience": {
+            "$ref": "#/components/schemas/McpToolAudience"
           },
           "description": {
             "type": "string"
@@ -47385,6 +47864,10 @@
           },
           "enabled": {
             "type": "boolean"
+          },
+          "has_screen": {
+            "type": "boolean",
+            "description": "Its result is shown in a page of the server, in the answer."
           },
           "name": {
             "type": "string"
@@ -55354,6 +55837,25 @@
         ],
         "description": "Everything the manager can do."
       },
+      "ServerAsks": {
+        "type": "object",
+        "description": "Questions, and the server that asks them: what the person is shown.",
+        "required": [
+          "server",
+          "questions"
+        ],
+        "properties": {
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerQuestion"
+            }
+          },
+          "server": {
+            "type": "string"
+          }
+        }
+      },
       "ServerComponent": {
         "type": "string",
         "description": "Optional parts of an install, turned on and off with a click.",
@@ -55661,6 +56163,125 @@
             "description": "`bragnan`, `sandbox` (a program or a browser of the assistant) or `other` (not Bragnan's)."
           }
         }
+      },
+      "ServerQuestion": {
+        "type": "object",
+        "description": "What a server asks the person before it goes on.",
+        "required": [
+          "key",
+          "message",
+          "fields"
+        ],
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerQuestionField"
+            }
+          },
+          "key": {
+            "type": "string",
+            "description": "The name the server gave it: its answer goes back under it."
+          },
+          "message": {
+            "type": "string",
+            "description": "In the words of the server."
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A page to open, for what must not go through here (a sign-in, a payment). No field then."
+          }
+        }
+      },
+      "ServerQuestionChoice": {
+        "type": "object",
+        "required": [
+          "value",
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "ServerQuestionField": {
+        "type": "object",
+        "required": [
+          "name",
+          "title",
+          "kind",
+          "required",
+          "choices"
+        ],
+        "properties": {
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerQuestionChoice"
+            },
+            "description": "What can be picked, for `choice` and `choices`."
+          },
+          "default": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ServerQuestionFieldKind"
+          },
+          "max": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "min": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "name": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "ServerQuestionFieldKind": {
+        "type": "string",
+        "enum": [
+          "text",
+          "email",
+          "url",
+          "date",
+          "date_time",
+          "number",
+          "integer",
+          "switch",
+          "choice",
+          "choices"
+        ]
       },
       "ServerService": {
         "type": "string",
