@@ -287,7 +287,7 @@ function OptionRow({
   const [linking, setLinking] = useState(false);
   return (
     <li
-      className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+      className="flex flex-wrap items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2"
       data-testid={`option-${s.id}`}
     >
       <UnitIcon size={20} className="shrink-0 text-accent" aria-hidden="true" />
