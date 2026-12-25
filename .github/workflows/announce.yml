@@ -1,0 +1,56 @@
+# Tells the Discord channel what is new in a version (.github/scripts/announce-discord.mjs). images.yml calls
+# it last, once the images, the files and the signed release list are all published. Without a secret it does
+# nothing, and whatever goes wrong with it is a warning: a release never waits for it nor fails because of it.
+#
+# By hand: "Run workflow", which only prints the messages unless "dry_run" is unticked.
+name: Announce
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: The tag of the version
+        type: string
+        required: true
+    secrets:
+      DISCORD_BOT_TOKEN:
+        required: false
+      DISCORD_RELEASES_CHANNEL_ID:
+        required: false
+      DISCORD_RELEASES_WEBHOOK_URL:
+        required: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The version to announce, v0.14.0 (empty for the newest of the changelog)
+        type: string
+        default: ""
+      dry_run:
+        description: Only print the messages, send nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  discord:
+    name: Discord
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - name: Post what is new
+        continue-on-error: true
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_RELEASES_CHANNEL_ID: ${{ secrets.DISCORD_RELEASES_CHANNEL_ID }}
+          DISCORD_RELEASES_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASES_WEBHOOK_URL }}
+          TAG: ${{ inputs.tag }}
+          # A call has no such input: it posts.
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node .github/scripts/announce-discord.mjs ${TAG:+"$TAG"} ${DRY_RUN:+"$DRY_RUN"}
