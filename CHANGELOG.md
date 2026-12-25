@@ -12,6 +12,9 @@ its Conventional Commits.
 - **If you chose a model that ends, you are told in time**, with the one its service recommends when it names one, and the notification
   opens the screen where you change it. You are also told when a service takes a model out of its list without a word.
 
+### Your requests
+- Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
+
 ## 0.13.0 — 2026-12-25
 
 ### The home screen
