@@ -1,3 +1,4 @@
+// Sample text in another language, on purpose. cspell:ignore Présence
 import { describe, expect, it } from "vitest";
 import en from "../../../../packages/i18n/messages/en.json";
 import {

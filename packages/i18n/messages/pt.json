@@ -1133,6 +1133,7 @@
         "sideBySide": "Lado a lado"
       },
       "current": "Atual",
+      "currentInfo": "O seu ecrã inicial está organizado desta forma agora.",
       "ofInstance": "Padrão aqui",
       "choose": "Escolher",
       "none": "Nenhuma disposição corresponde.",
@@ -10987,7 +10988,7 @@
     "recommended": "Recomendado",
     "home": {
       "title": "Ecrã inicial",
-      "intro": "Com o que todos aqui começam. Cada pessoa pode escolher de outra forma em Meu Bragnan, Perfil."
+      "intro": "Com o que todos aqui começam. Cada pessoa pode escolher de outra forma em O meu Bragnan, Perfil."
     }
   },
   "licenses": {

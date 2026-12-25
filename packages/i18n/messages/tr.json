@@ -1133,6 +1133,7 @@
         "sideBySide": "Yan yana"
       },
       "current": "Mevcut",
+      "currentInfo": "Ana ekranınız şu anda bu şekilde düzenlenmiştir.",
       "ofInstance": "Burada varsayılan",
       "choose": "Seçin",
       "none": "Eşleşen düzen yok.",
@@ -10987,7 +10988,7 @@
     "recommended": "Önerilen",
     "home": {
       "title": "Ana ekran",
-      "intro": "Buradaki herkesin başladığı şey. Herkes My Bragnan, Profil'de farklı bir seçim yapabilir."
+      "intro": "Buradaki herkesin başladığı şey. Herkes “Bragnan'ım, Profil” bölümünde farklı bir seçim yapabilir."
     }
   },
   "licenses": {

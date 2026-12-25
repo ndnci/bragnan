@@ -1133,6 +1133,7 @@
         "sideBySide": "Yan-yana"
       },
       "current": "Cari",
+      "currentInfo": "Ana ekranınız hazırda bu şəkildə təşkil olunub.",
       "ofInstance": "Burada standart",
       "choose": "Seç",
       "none": "Uyğun tənzimləmə yoxdur.",
@@ -10987,7 +10988,7 @@
     "recommended": "Tövsiyə olunur",
     "home": {
       "title": "Ana ekran",
-      "intro": "Burada hər kəsin başladığı şey. Hər kəs My Bragnan, Profil bölməsində başqa cür seçə bilər."
+      "intro": "Burada hər kəsin başladığı şey. Hər kəs “Mənim Bragnan, Profil” bölməsində başqa cür seçə bilər."
     }
   },
   "licenses": {

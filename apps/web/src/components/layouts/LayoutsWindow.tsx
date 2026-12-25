@@ -1,11 +1,12 @@
 "use client";
 
-import { Badge, Button, Chip, Switch, TextInput } from "@mantine/core";
+import { Button, Chip, Switch, TextInput } from "@mantine/core";
 import { IconCheck, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { findLayouts, LAYOUTS, OF_THE_INSTANCE, traitsOf, type Layout, type Trait } from "@/lib/layouts";
 import { useHologram, useShownLayout, useSphere, useStepsOpen } from "@/lib/preferences";
+import { InfoBadge } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
 import { LargeWindow } from "../LargeWindow";
 import { Empty } from "../panels/ui";
@@ -154,14 +155,19 @@ function LayoutCard({
       <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
         <h3 className="m-0 text-sm font-semibold">{name}</h3>
         {current ? (
-          <Badge size="sm" variant="light" leftSection={<IconCheck size={11} aria-hidden="true" />}>
+          <InfoBadge
+            info={t("currentInfo")}
+            size="sm"
+            variant="light"
+            leftSection={<IconCheck size={11} aria-hidden="true" />}
+          >
             {t("current")}
-          </Badge>
+          </InfoBadge>
         ) : (
           ofInstance && (
-            <Badge size="sm" variant="light" color="gray">
+            <InfoBadge info={t("instanceHas", { name })} size="sm" variant="light" color="gray">
               {t("ofInstance")}
-            </Badge>
+            </InfoBadge>
           )
         )}
       </div>
@@ -171,6 +177,8 @@ function LayoutCard({
         size="xs"
         variant={current ? "default" : "filled"}
         disabled={current}
+        // Its badge says so.
+        data-reason-shown
         onClick={onChoose}
         aria-label={`${t("choose")}: ${name}`}
       >

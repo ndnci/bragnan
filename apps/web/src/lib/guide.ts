@@ -48,7 +48,8 @@ export function findPlace(id: string): Place | null {
 }
 
 /** Whether the sphere is on the home screen. */
-export const hasSphere = () => document.querySelector("[data-guide=sphere]") !== null;
+export const hasSphere = () =>
+  typeof document === "undefined" || document.querySelector("[data-guide=sphere]") !== null;
 
 /** Brings a place on screen: the right panel, section or menu, or the home screen. */
 export function openPlace(id: string) {

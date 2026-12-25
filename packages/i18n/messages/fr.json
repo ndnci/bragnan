@@ -1133,6 +1133,7 @@
         "sideBySide": "Côte à côte"
       },
       "current": "Actuelle",
+      "currentInfo": "Votre écran d’accueil est organisé ainsi en ce moment.",
       "ofInstance": "Par défaut ici",
       "choose": "Choisir",
       "none": "Aucune disposition ne correspond.",

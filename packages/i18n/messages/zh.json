@@ -1133,6 +1133,7 @@
         "sideBySide": "并排"
       },
       "current": "当前",
+      "currentInfo": "您的主屏幕当前已按此方式排列。",
       "ofInstance": "此处默认",
       "choose": "选择",
       "none": "没有匹配的布局。",

@@ -1133,6 +1133,7 @@
         "sideBySide": "Nebeneinander"
       },
       "current": "Aktuell",
+      "currentInfo": "Dein Startbildschirm ist jetzt so angeordnet.",
       "ofInstance": "Standard hier",
       "choose": "Auswählen",
       "none": "Keine Anordnung passt.",

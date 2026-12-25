@@ -1133,6 +1133,7 @@
         "sideBySide": "Rinnakkain"
       },
       "current": "Nykyinen",
+      "currentInfo": "Kotinäyttösi on nyt järjestetty tällä tavalla.",
       "ofInstance": "Oletus täällä",
       "choose": "Valitse",
       "none": "Yksikään asettelu ei täsmää.",

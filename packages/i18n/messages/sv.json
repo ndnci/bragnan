@@ -1133,6 +1133,7 @@
         "sideBySide": "Sida vid sida"
       },
       "current": "Aktuell",
+      "currentInfo": "Din hemskärm är ordnad så här nu.",
       "ofInstance": "Standard här",
       "choose": "Välj",
       "none": "Ingen layout matchar.",
@@ -10987,7 +10988,7 @@
     "recommended": "Rekommenderas",
     "home": {
       "title": "Startsida",
-      "intro": "Vad alla här börjar med. Varje person kan välja annorlunda i Mitt Bragnan, Profil."
+      "intro": "Vad alla här börjar med. Varje person kan välja annorlunda i Min Bragnan, Profil."
     }
   },
   "licenses": {
