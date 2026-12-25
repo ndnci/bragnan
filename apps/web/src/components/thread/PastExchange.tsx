@@ -72,7 +72,7 @@ export function PastExchange({
       {ready && brief && (answered || phase === "succeeded") && (
         <UnstyledButton
           className="thread-brief"
-          aria-label={t("show")}
+          title={t("show")}
           onClick={() => onOpen(request, "show")}
           data-testid="thread-brief"
         >

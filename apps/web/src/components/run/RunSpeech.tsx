@@ -54,6 +54,7 @@ export function RunSpeech({
   runId,
   inline,
   aside,
+  bare = false,
   onLive,
   onScreen,
   onRetry,
@@ -66,6 +67,8 @@ export function RunSpeech({
   aside: boolean;
   /** In the page, under the sphere: on a narrow screen, where beside it there is no room. */
   inline: boolean;
+  /** No sphere is near to say it: a line of the page, or a card without an arrow when it needs the person. */
+  bare?: boolean;
   onLive: (reason?: string) => void;
   /** Shows what it saw of the person's own screen. */
   onScreen: () => void;
@@ -123,7 +126,8 @@ export function RunSpeech({
         aria-live="polite"
         aria-label={label}
         className="speech"
-        data-apart={aside || undefined}
+        data-apart={aside || bare || undefined}
+        data-plain={(bare && tone === "accent") || undefined}
         data-tone={tone}
         data-tall={approval ? "" : undefined}
         data-wide={!approval && view.phase === "failed" ? "" : undefined}

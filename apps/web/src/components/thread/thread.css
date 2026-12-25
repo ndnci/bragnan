@@ -110,6 +110,7 @@
   border-radius: 18px 18px 5px 18px;
 }
 .thread-brief > span {
+  white-space: pre-line;
   display: -webkit-box;
   overflow: hidden;
   overflow-wrap: anywhere;

@@ -63,6 +63,7 @@ export function RunResult({
   low = false,
   stepsAt,
   flat = false,
+  bare = false,
 }: {
   runId: string;
   question: string;
@@ -101,6 +102,8 @@ export function RunResult({
   stepsAt?: HTMLElement | null;
   /** What it is doing is shown as a still picture in the page: no sphere projects it. */
   flat?: boolean;
+  /** There is no sphere beside what is said of it. */
+  bare?: boolean;
 }) {
   const t = useTranslations("run");
   const notify = useNotify();
@@ -196,6 +199,7 @@ export function RunResult({
       runId={runId}
       inline={narrow}
       aside={aside}
+      bare={bare}
       onLive={(reason) => setLive({ reason })}
       onScreen={() => setSeen(true)}
       onRetry={onRetry}

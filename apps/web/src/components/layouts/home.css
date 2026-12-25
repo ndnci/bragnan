@@ -14,66 +14,85 @@
 .home[data-layout="focus"] {
   --column: 940px;
 }
-
-/* The requests in a column of their own, from the top to the bottom. */
-.home[data-list="column"]:has(> .request-rail) {
-  --from: 280px;
-}
-.home[data-list="column"]:has(> .request-rail[data-folded]) {
-  --from: 60px;
-}
-.home[data-list="column"] > .request-rail {
-  top: 0;
-  bottom: 0;
-  inset-inline-start: 0;
-  width: 280px;
-  max-height: none;
-  padding: 20px 14px calc(14px + var(--note-height, 0px));
-  border-inline-end: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-}
-.home[data-list="column"] > .request-rail[data-folded] {
-  width: 60px;
-  padding-inline: 9px;
+/* The steps are never as wide as the largest column. */
+.home .run-steps {
+  margin-inline: auto;
 }
 
-/* The sphere, what it says and its steps on the left; the answer on the right, over the whole height. */
-.home[data-split="sphere"] {
-  --from: 280px;
-  --column: 1000px;
-  --beside: clamp(270px, 24vw, 340px);
-}
-.home[data-split="sphere"]:has(> .request-rail[data-folded]) {
-  --from: 60px;
-}
-.home[data-split="sphere"] > main {
-  display: grid;
-  grid-template: 1fr auto auto auto auto 1fr / var(--beside) minmax(0, 1fr);
-  column-gap: 26px;
-  justify-items: center;
-}
-.home[data-split="sphere"] > main > .hologram,
-.home[data-split="sphere"] > main > .contents > .hologram {
-  grid-area: 2 / 1;
-}
-.home[data-split="sphere"] > main > .home-sphere {
-  grid-area: 3 / 1;
-}
-.home[data-split="sphere"] > main > .home-under {
-  grid-area: 4 / 1;
-}
-.home[data-split="sphere"] > main > .home-steps {
-  grid-area: 5 / 1;
-  width: 100%;
-}
-.home[data-split="sphere"] > main > .run-page {
-  grid-area: 1 / 2 / -1 / 2;
-  align-self: end;
-  max-height: 100%;
-  margin-top: 0;
-}
-.home[data-split="sphere"] > .composer-bar {
-  --aside: calc(var(--beside) + 26px);
+/*
+ * Side by side, on a screen wide enough (`wide` of Presence.tsx). Here and not in the attributes: the server
+ * writes the page without knowing the width, and what it wrote stays until it changes.
+ */
+@media (min-width: 1240px) {
+  /* The requests in a column of their own, from the top to the bottom. */
+  .home[data-list="column"] {
+    --from: 280px;
+  }
+  .home[data-list="column"][data-folded] {
+    --from: 60px;
+  }
+  .home[data-list="column"][data-none]:not(:has(> .request-rail)) {
+    --from: 0px;
+  }
+  .home[data-list="column"] > .request-rail {
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 280px;
+    max-height: none;
+    padding: 20px 14px calc(14px + var(--note-height, 0px));
+    border-inline-end: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+  }
+  .home[data-list="column"] > .request-rail[data-folded] {
+    width: 60px;
+    padding-inline: 9px;
+  }
+
+  /* The sphere, what it says and its steps on the left; the answer on the right, over the whole height. */
+  .home[data-split="sphere"] {
+    --from: 280px;
+    --column: 1000px;
+    --beside: clamp(270px, 24vw, 340px);
+  }
+  .home[data-split="sphere"][data-folded] {
+    --from: 60px;
+  }
+  .home[data-split="sphere"] > main {
+    display: grid;
+    grid-template: 1fr auto auto auto auto 1fr / var(--beside) minmax(0, 1fr);
+    column-gap: 26px;
+    justify-items: center;
+  }
+  .home[data-split="sphere"] > main > .hologram,
+  .home[data-split="sphere"] > main > .contents > .hologram {
+    grid-area: 2 / 1;
+  }
+  .home[data-split="sphere"] > main > .home-sphere {
+    grid-area: 3 / 1;
+  }
+  .home[data-split="sphere"] > main > .home-under {
+    grid-area: 4 / 1;
+  }
+  .home[data-split="sphere"] > main > .home-steps {
+    grid-area: 5 / 1;
+    width: 100%;
+  }
+  .home[data-split="sphere"] > main > .run-page {
+    grid-area: 1 / 2 / -1 / 2;
+    align-self: end;
+    max-height: 100%;
+    margin-top: 0;
+  }
+  .home[data-split="sphere"] > .composer-bar {
+    --aside: calc(var(--beside) + 26px);
+  }
+
+  /* The conversation in the middle, what is being done and the whole answer on the right. */
+  .home:is([data-split="answer"], [data-split="joined"]) {
+    --to: clamp(480px, 44vw, 1000px);
+    --column: 620px;
+  }
 }
 .home-under:empty,
 .home-steps:empty {
@@ -86,11 +105,6 @@
   max-width: 100%;
 }
 
-/* The conversation in the middle, what is being done and the whole answer on the right. */
-.home:is([data-split="answer"], [data-split="joined"]) {
-  --to: clamp(480px, 44vw, 1000px);
-  --column: 620px;
-}
 .home-answer {
   position: fixed;
   z-index: 2;
@@ -145,4 +159,22 @@
 }
 .hologram[data-flat][data-out] {
   border-color: transparent;
+}
+
+/* What is said of the request where no sphere says it: a line of the page. */
+:root .home .speech[data-plain] {
+  margin-block: 0 10px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--muted);
+}
+:root .home .speech[data-plain]::before,
+:root .home .speech[data-plain]::after {
+  content: none;
+}
+:root .home-under > .speech[data-plain] {
+  margin-block: 10px 0;
 }

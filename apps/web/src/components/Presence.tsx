@@ -24,7 +24,7 @@ import {
   useSteerRun,
   modelChoiceKeys,
 } from "@/lib/api";
-import { useLiveCards, useTopic } from "@/lib/board";
+import { useCards, useLiveCards, useTopic } from "@/lib/board";
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useAddress } from "@/lib/address";
@@ -37,7 +37,7 @@ import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { PHONE } from "@/lib/screen";
 import { arrangement } from "@/lib/layouts";
-import { useShownLayout, useSphere } from "@/lib/preferences";
+import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
@@ -191,6 +191,13 @@ export function Presence({ opening }: { opening?: string }) {
     request: run !== null,
     menu: menuOpen,
   });
+  // The room of each part, known before its content is: nothing jumps when that comes.
+  const sideBySide =
+    layout.split === "none" || !(run || waitingForRun) || (menuOpen && layout.split === "sphere")
+      ? undefined
+      : layout.split;
+  const [cardsOpen] = useCardsOpen();
+  const noCards = useCards().data?.length === 0;
   // The sphere where the arrangement has none: a small one.
   const small = !layout.sphere;
   // Where the sphere speaks when that is not beside it, and where its steps go beside the answer.
@@ -514,6 +521,7 @@ export function Presence({ opening }: { opening?: string }) {
       stepsAt={split ? stepsAt : undefined}
       overhead={sphere && !small && !apart ? overhead : null}
       flat={!sphere || small || apart}
+      bare={!sphere || apart}
       projection={projection}
       discreet={!!run.private}
       onAsk={(text) => void send(text, [], false)}
@@ -528,8 +536,10 @@ export function Presence({ opening }: { opening?: string }) {
     <div
       className="home"
       data-layout={layout.id}
-      data-list={wide ? layout.list : "button"}
-      data-split={apart ? layout.split : split ? "sphere" : undefined}
+      data-list={layout.list}
+      data-folded={!cardsOpen || undefined}
+      data-none={noCards || undefined}
+      data-split={sideBySide}
     >
       <Header />
       <SubscriptionReturn />

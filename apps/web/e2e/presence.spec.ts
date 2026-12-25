@@ -568,7 +568,10 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   const choice = page.getByTestId("layouts-window");
   const cards = choice.locator(".layout-card");
   await expect(cards).toHaveCount(LAYOUTS);
-  await expect(choice.locator(".layout-card[data-current]")).toHaveAttribute("data-testid", "layout-presence");
+  await expect(choice.locator(".layout-card[data-current]")).toHaveAttribute(
+    "data-testid",
+    "layout-presence",
+  );
   await choice.getByText("The whole topic", { exact: true }).click();
   await expect(choice.getByTestId("layout-presence")).toHaveCount(0);
   await choice.getByRole("searchbox").fill("nothing like this");
@@ -671,6 +674,23 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect.poll(left).toBeLessThanOrEqual(24);
   await expect(replies.last()).toContainText("at night");
   await page.unrouteAll({ behavior: "ignoreErrors" });
+  // Side by side, each part has its place as soon as the page is loaded: the requests in a column of the whole
+  // height, the conversation beside it, and the whole answer beside the conversation.
+  await arrange("Workbench");
+  await page.goto(`/requests/${id}`);
+  const rail = page.getByTestId("request-rail");
+  const answer = page.getByTestId("home-answer");
+  await expect(answer.getByTestId("agent-reply")).toContainText("at night");
+  const [column, middle, right] = await Promise.all(
+    [rail, thread, answer].map(async (part) => (await part.boundingBox())!),
+  );
+  expect(column!.height).toBe(page.viewportSize()!.height);
+  expect(middle!.x).toBeGreaterThanOrEqual(column!.x + column!.width);
+  expect(right!.x).toBeGreaterThanOrEqual(middle!.x + middle!.width);
+  // An earlier answer, from its first lines in the conversation.
+  await thread.getByTestId("thread-brief").first().click();
+  await expect(answer.getByTestId("agent-reply")).toContainText("morning");
+
   // Back to what the instance starts with.
   await page.goto("/account/general/layouts");
   await page.getByRole("button", { name: "Do as the instance does" }).click();
