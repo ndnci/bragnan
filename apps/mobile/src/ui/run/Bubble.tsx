@@ -37,7 +37,7 @@ function Tail({ color, side }: { color: string; side: "start" | "end" }) {
 /** The lists of requests cut the longest questions there. */
 const CUT = 300;
 
-/** What was asked, with a button to copy it; pressing the message for a moment says what else can be done with it. */
+/** What was asked, with the menu of what can be done with it, which pressing the message for a moment opens too. */
 export function Asked({
   id,
   busy,
@@ -57,6 +57,7 @@ export function Asked({
   const [menu, setMenu] = useState(false);
   const theme = useTheme();
   const api = useApi();
+  /** The mark of the menu says for a moment that it is copied. */
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -80,16 +81,12 @@ export function Asked({
     <View style={styles.sent}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t("asked")}
-        // A screen reader has no long press on the message: it finds the menu here.
-        accessibilityActions={[{ name: "options", label: tm("options") }]}
-        onAccessibilityAction={() => setMenu(true)}
+        accessibilityLabel={tm("options")}
         hitSlop={4}
-        onPress={() => void copy()}
-        onLongPress={() => setMenu(true)}
-        style={({ pressed }) => [styles.copy, { opacity: pressed ? 0.5 : 1 }]}
+        onPress={() => setMenu(true)}
+        style={({ pressed }) => [styles.options, { opacity: pressed ? 0.5 : 1 }]}
       >
-        <Icon name={copied ? "check" : "copy"} color={copied ? theme.accent : theme.muted} size={18} />
+        <Icon name={copied ? "check" : "more"} color={copied ? theme.accent : theme.muted} size={18} />
       </Pressable>
       <Pressable
         accessible={false}
@@ -138,7 +135,7 @@ export function Said({ text, tone, children }: { text: string; tone: string; chi
 const styles = StyleSheet.create({
   bubble: { borderRadius: 20, paddingHorizontal: 14 },
   sent: { flexDirection: "row", alignItems: "center", alignSelf: "flex-end", maxWidth: "96%", gap: 2 },
-  copy: { width: 36, height: 36, alignItems: "center", justifyContent: "center" },
+  options: { width: 36, height: 36, alignItems: "center", justifyContent: "center" },
   asked: { flexShrink: 1, marginEnd: OUT, paddingVertical: 9 },
   question: { fontSize: 16, lineHeight: 22 },
   said: {
