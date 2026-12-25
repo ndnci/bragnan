@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useClearModelChoice, useKeepModelChoice, useModelChoice, useProviderName } from "@/lib/api";
 import { currentKey, groupModels, modelKey, type ChoosableModel } from "@bragnan/client/modelChoice";
+import { useModelEnds } from "@/lib/modelEnds";
 import { useUi } from "@/lib/store";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason } from "../Explain";
@@ -37,6 +38,7 @@ function PickerBody({ place, onDone }: { place: string | null; onDone: () => voi
   const t = useTranslations("modelChoice");
   const notify = useNotify();
   const name = useProviderName();
+  const ends = useModelEnds();
   const choice = useModelChoice(place);
   const keep = useKeepModelChoice();
   const clear = useClearModelChoice();
@@ -122,6 +124,7 @@ function PickerBody({ place, onDone }: { place: string | null; onDone: () => voi
                 [
                   modelKey(m) === current && t("currentInfo"),
                   m.sees != null && t(m.sees ? "readsPictures" : "textOnly"),
+                  ends(m.ends)?.text,
                 ]
                   .filter(Boolean)
                   .join(" ") || undefined,

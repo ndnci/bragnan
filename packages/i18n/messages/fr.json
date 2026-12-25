@@ -387,6 +387,10 @@
       "test": "Tester la connexion",
       "testOk": "{count, plural, one {# modèle disponible} other {# modèles disponibles}}",
       "default": "Par défaut",
+      "ending": "{model}, le modèle par défaut, s’arrête le {date}. Choisissez-en un autre avant cette date.",
+      "endingTitle": "Ce modèle s’arrête bientôt",
+      "over": "{model}, le modèle par défaut, est arrêté depuis le {date}. Choisissez-en un autre.",
+      "overTitle": "Ce modèle est arrêté",
       "makeDefault": "Utiliser par défaut",
       "enabled": "Activé",
       "sharedBadge": "Partagé",
@@ -3022,6 +3026,9 @@
       "task": {
         "reminder": "Rappel",
         "assigned": "Assignée à vous"
+      },
+      "models": {
+        "ending": "Un modèle qui s’arrête"
       },
       "person": {
         "birthday": "Anniversaire",
@@ -9825,7 +9832,9 @@
       }
     },
     "readsPictures": "Lit les images.",
-    "textOnly": "Lit seulement le texte, pas les images."
+    "textOnly": "Lit seulement le texte, pas les images.",
+    "ends": "Son service l’arrête le {date}.",
+    "ended": "Son service l’a arrêté le {date}."
   },
   "modelTrouble": {
     "title": "L’erreur d’origine",
@@ -11968,6 +11977,7 @@
       "memory_ingest": "Lecture d’un fichier pour la mémoire",
       "memory_install_model": "Installation du modèle de recherche dans la mémoire",
       "memory_sweep": "Rangement de la mémoire",
+      "models_refresh": "Relecture des modèles que vos services offrent",
       "notify_deliver": "Envoi des notifications",
       "people_birthdays": "Recherche des anniversaires",
       "robot_step": "Entraînement d’un robot",

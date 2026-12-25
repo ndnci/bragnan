@@ -240,10 +240,40 @@ pub fn sees_listed(m: &Value) -> Option<bool> {
     reads.or_else(able).or_else(labelled)
 }
 
+/// The day a listed model ends (`2027-02-10`), when the list says it: OpenAI, OpenRouter, Mistral, Anthropic.
+pub fn ends_listed(m: &Value) -> Option<String> {
+    let said = ["shutdown_date", "expiration_date", "deprecation", "retires_at"]
+        .iter()
+        .find_map(|k| m.get(k)?.as_str())?;
+    // Some write the hour after the day.
+    let day = said.get(..10)?;
+    let digits = |r: std::ops::Range<usize>| day.as_bytes()[r].iter().all(u8::is_ascii_digit);
+    (digits(0..4) && digits(5..7) && digits(8..10) && &day[4..5] == "-" && &day[7..8] == "-")
+        .then(|| day.to_owned())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn a_list_says_when_a_model_ends() {
+        for (m, want) in [
+            (json!({"shutdown_date": "2027-02-10"}), Some("2027-02-10")),
+            (json!({"shutdown_date": null}), None),
+            (json!({"expiration_date": "2027-01-28"}), Some("2027-01-28")),
+            (json!({"deprecation": "2027-03-31T12:00:00Z"}), Some("2027-03-31")),
+            (
+                json!({"retires_at": "2027-05-01T00:00:00Z", "deprecated_at": "2026-12-01T00:00:00Z"}),
+                Some("2027-05-01"),
+            ),
+            (json!({"expiration_date": "next year"}), None),
+            (json!({"id": "a"}), None),
+        ] {
+            assert_eq!(ends_listed(&m).as_deref(), want, "{m}");
+        }
+    }
 
     #[test]
     fn a_name_says_what_a_model_is_for() {

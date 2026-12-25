@@ -39,6 +39,9 @@ pub struct ChoosableModelDto {
     pub model: String,
     /// Whether it reads pictures; null when its provider does not say.
     pub sees: Option<bool>,
+    /// The day its service stops it, when it says it.
+    #[schema(format = Date)]
+    pub ends: Option<String>,
 }
 
 impl From<Choosable> for ChoosableModelDto {
@@ -50,6 +53,7 @@ impl From<Choosable> for ChoosableModelDto {
             shared: c.shared,
             model: c.model,
             sees: c.sees,
+            ends: c.ends,
         }
     }
 }

@@ -38927,6 +38927,14 @@
           "model"
         ],
         "properties": {
+          "ends": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The day its service stops it, when it says it."
+          },
           "model": {
             "type": "string"
           },
@@ -47973,6 +47981,14 @@
               "string",
               "null"
             ]
+          },
+          "ends": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The day its service stops it, when it says it."
           },
           "id": {
             "type": "string"

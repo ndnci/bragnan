@@ -119,6 +119,16 @@ pub async fn topics(client: &mut Client, out: Out) -> Result<()> {
     Ok(())
 }
 
+/// A model in a list, with the day its service stops it.
+fn named(m: &Value) -> String {
+    let (name, ends) = (clean(text(m, "model")), clean(text(m, "ends")));
+    if ends.is_empty() {
+        name
+    } else {
+        format!("{name} (ends {ends})")
+    }
+}
+
 /// The model a person names, as the API wants it.
 async fn model(client: &mut Client, said: &str) -> Result<Value> {
     let choice = client.get("/api/v1/models/choice").await?;
@@ -129,7 +139,7 @@ async fn model(client: &mut Client, said: &str) -> Result<Value> {
     let models = rows(&choice["models"]);
     ensure!(!models.is_empty(), "no model can be chosen here");
     let one = pick(models, said, "model", "model").with_context(|| {
-        let all: Vec<String> = models.iter().map(|m| clean(text(m, "model"))).collect();
+        let all: Vec<String> = models.iter().map(named).collect();
         format!("models: {}", all.join(", "))
     })?;
     Ok(json!({ "provider_id": one["provider_id"], "model": one["model"] }))
@@ -527,6 +537,15 @@ pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> R
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_model_that_ends_says_when() {
+        assert_eq!(
+            named(&json!({ "model": "a", "ends": "2027-02-10" })),
+            "a (ends 2027-02-10)"
+        );
+        assert_eq!(named(&json!({ "model": "a", "ends": null })), "a");
+    }
 
     #[test]
     fn what_a_pipe_gives_stays_apart() {
