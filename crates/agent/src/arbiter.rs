@@ -204,6 +204,7 @@ impl LightArbiter<'_> {
             context: None,
             reuse_history: false,
             brief: true,
+            thinking: None,
             session: Some(self.run.conversation_id.to_string()),
             messages: vec![ChatMessage::text(Role::User, aside.prompt.clone())],
             max_tokens: aside.max_tokens,

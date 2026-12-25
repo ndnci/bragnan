@@ -1714,6 +1714,7 @@
       "in_cloud": "Your hosting account manages the domains.",
       "not_automatic": "Bragnan cannot do this by itself here: follow the steps shown.",
       "model_choice_off": "Choosing a model is turned off here.",
+      "thinking_off": "Choosing how much Bragnan thinks is turned off here.",
       "model_not_allowed": "This model cannot be chosen here.",
       "model_unavailable": "This model's provider can no longer be used.",
       "model_unknown": "This provider does not offer this model.",
@@ -2088,6 +2089,11 @@
         "never": "Deep research turned off by you: Bragnan does not turn it on again",
         "none": "An ordinary request"
       },
+      "thinking": {
+        "quick": "A quick answer, which you asked for.",
+        "deep": "Deep thinking, which you asked for."
+      },
+      "thinkingUnheard": "{model} does not allow it: it thought as it usually does.",
       "rounds": "{count, plural, one {Given more once} other {Given more # times}}",
       "change": "Change the budget or the time",
       "researchOn": "Turn deep research on",
@@ -10914,6 +10920,12 @@
         "at_once": "Helpers at once",
         "at_onceHint": "How many helpers work side by side. More is faster, and uses more of the server and of the provider’s limits."
       },
+      "thinking": {
+        "name": "Choosing how much Bragnan thinks",
+        "about": "Whether people may ask for a quick answer or for deeper thinking, message by message, in the + menu of the composer. Deeper thinking is slower and costs more. Without a choice, each model thinks as it usually does.",
+        "value_on": "People choose, message by message",
+        "value_off": "Off: every model thinks as it usually does"
+      },
       "web_search": {
         "name": "Search on the web",
         "about": "How Bragnan searches the web. Without a search service, it can still read a page at an address it is given.",
@@ -11487,6 +11499,33 @@
       "both": "Up to {amount}, for {time}",
       "budgetAbout": "What this request may spend and how long it may work. Press to change it.",
       "budgetRemove": "Without a budget of its own"
+    }
+  },
+  "thinking": {
+    "title": "Thinking",
+    "intro": "How long Bragnan thinks before it answers this message.",
+    "auto": {
+      "name": "Automatic",
+      "about": "The model decides, as it usually does."
+    },
+    "quick": {
+      "name": "Quick",
+      "chip": "Quick answer",
+      "about": "It answers with little thinking, or none. Faster and cheaper; less sure on a hard question."
+    },
+    "deep": {
+      "name": "Deep",
+      "chip": "Deep thinking",
+      "about": "It thinks longer before it answers. Better on a hard question; slower, and it costs more."
+    },
+    "remove": "Think as usual",
+    "off": {
+      "loading": "Loading what the model in use allows…",
+      "instance": "An administrator turned off choosing how much Bragnan thinks.",
+      "unknown": "For the model in use, this cannot be chosen: it thinks as it usually does.",
+      "fixed": "The model in use always thinks the same way, or never does.",
+      "least": "The model in use already thinks as little as it can.",
+      "most": "The model in use already thinks as much as it can."
     }
   },
   "features": {

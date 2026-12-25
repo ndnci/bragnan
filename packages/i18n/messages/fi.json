@@ -1714,6 +1714,7 @@
       "in_cloud": "Isännöintitilisi hallinnoi verkkotunnuksia.",
       "not_automatic": "Bragnan ei voi tehdä tätä itsekseen täällä: seuraa näytettyjä ohjeita.",
       "model_choice_off": "Mallin valinta on poistettu käytöstä täällä.",
+      "thinking_off": "Valinta siitä, kuinka paljon Bragnan ajattelee, on poistettu käytöstä täällä.",
       "model_not_allowed": "Tätä mallia ei voi valita täällä.",
       "model_unavailable": "Tämän mallin tarjoajaa ei voi enää käyttää.",
       "model_unknown": "Tämä tarjoaja ei tarjoa tätä mallia.",
@@ -2088,6 +2089,11 @@
         "never": "Syvätutkimus pois päältä sinun toimestasi: Bragnan ei käynnistä sitä uudelleen",
         "none": "Tavallinen pyyntö"
       },
+      "thinking": {
+        "quick": "Nopea vastaus, jota pyysit.",
+        "deep": "Syvällinen ajattelu, jota pyysit."
+      },
+      "thinkingUnheard": "{model} ei salli sitä: se ajatteli kuten yleensä.",
       "rounds": "{count, plural, one {Annettu lisää kerran} other {Annettu lisää # kertaa}}",
       "change": "Muuta budjettia tai aikaa",
       "researchOn": "Ota syvätutkimus käyttöön",
@@ -10914,6 +10920,12 @@
         "at_once": "Apuoliot kerralla",
         "at_onceHint": "Kuinka monta apuoliota työskentelee rinnakkain. Enemmän on nopeampaa, mutta käyttää enemmän palvelimen ja palveluntarjoajan rajoja."
       },
+      "thinking": {
+        "name": "Valinta, kuinka paljon Bragnan ajattelee",
+        "about": "Voivatko ihmiset pyytää nopeaa vastausta tai syvällisempää ajattelua viesti kerrallaan kirjoittajan +-valikossa. Syvällisempi ajattelu on hitaampaa ja maksaa enemmän. Ilman valintaa jokainen malli ajattelee kuten tavallisesti.",
+        "value_on": "Ihmiset valitsevat, viesti kerrallaan",
+        "value_off": "Pois: jokainen malli ajattelee kuten tavallisesti"
+      },
       "web_search": {
         "name": "Verkkohaku",
         "about": "Kuinka Bragnan hakee tietoa verkosta. Ilman hakupalvelua se voi silti lukea sivun, kun sille annetaan osoite.",
@@ -11487,6 +11499,33 @@
       "both": "Enintään {amount}, {time} ajaksi",
       "budgetAbout": "Mitä tämä pyyntö saa kuluttaa ja kuinka kauan se saa työskennellä. Paina vaihtaaksesi sitä.",
       "budgetRemove": "Ilman omaa budjettia"
+    }
+  },
+  "thinking": {
+    "title": "Ajattelu",
+    "intro": "Kuinka kauan Bragnan ajattelee ennen kuin se vastaa tähän viestiin.",
+    "auto": {
+      "name": "Automaattinen",
+      "about": "Malli päättää, kuten tavallisesti."
+    },
+    "quick": {
+      "name": "Nopea",
+      "chip": "Nopea vastaus",
+      "about": "Se vastaa vähällä tai ilman ajattelua. Nopeampi ja halvempi; vähemmän varma vaikeassa kysymyksessä."
+    },
+    "deep": {
+      "name": "Syvä",
+      "chip": "Syvällinen ajattelu",
+      "about": "Se ajattelee pidempään ennen vastaamista. Parempi vaikeassa kysymyksessä; hitaampi ja maksaa enemmän."
+    },
+    "remove": "Ajattele kuten tavallisesti",
+    "off": {
+      "loading": "Ladataan, mitä käytössä oleva malli sallii…",
+      "instance": "Ylläpitäjä on poistanut käytöstä valinnan, kuinka paljon Bragnan ajattelee.",
+      "unknown": "Käytössä olevalle mallille tätä ei voi valita: se ajattelee kuten tavallisesti.",
+      "fixed": "Käytössä oleva malli ajattelee aina samalla tavalla tai ei koskaan.",
+      "least": "Käytössä oleva malli ajattelee jo niin vähän kuin mahdollista.",
+      "most": "Käytössä oleva malli ajattelee jo niin paljon kuin mahdollista."
     }
   },
   "features": {

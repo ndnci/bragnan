@@ -202,7 +202,7 @@ Science kits for the workshop (docs/operations/kits.md), none by default
 What Bragnan can do for everyone (docs/operations/settings.md)
   --features LIST       on from the start, such as browser,workshop
   --no-features LIST    off from the start, such as wake_phrase
-                        Names: internet, browser, workshop, app_builds, wake_phrase, openai_api
+                        Names: internet, browser, workshop, app_builds, thinking, wake_phrase, openai_api
                         With a terminal a first install shows them to tick. Changed in
                         Administration, Features
 
@@ -267,6 +267,7 @@ FEATURES="internet|off|sandbox||Internet access for programs|Programs in the san
 browser|off|sandbox||Browser|Bragnan opens, reads and uses web pages
 workshop|off|sandbox||Workshop|A space of each person where Bragnan installs software and keeps it
 app_builds|off|sandbox||Apps in Rust|Bragnan also builds apps in Rust, which takes a large image
+thinking|on|||Choosing how much Bragnan thinks|People may ask for a quick answer or for deeper thinking, message by message
 wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if their owner turns it on
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts"
 # How the home screen can be arranged (contracts/layouts.json).

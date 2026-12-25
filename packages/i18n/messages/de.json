@@ -1714,6 +1714,7 @@
       "in_cloud": "Dein Hosting-Konto verwaltet die Domains.",
       "not_automatic": "Bragnan kann das hier nicht selbst tun: Folge den angezeigten Schritten.",
       "model_choice_off": "Die Modellwahl ist hier ausgeschaltet.",
+      "thinking_off": "Die Auswahl, wie viel Bragnan denkt, ist hier deaktiviert.",
       "model_not_allowed": "Dieses Modell kann hier nicht gewählt werden.",
       "model_unavailable": "Der Anbieter dieses Modells kann nicht mehr verwendet werden.",
       "model_unknown": "Dieser Anbieter bietet dieses Modell nicht an.",
@@ -2088,6 +2089,11 @@
         "never": "Deep Research von dir ausgeschaltet: Bragnan schaltet es nicht wieder ein",
         "none": "Eine gewöhnliche Anfrage"
       },
+      "thinking": {
+        "quick": "Eine schnelle Antwort, die du dir gewünscht hast.",
+        "deep": "Tiefes Nachdenken, das du dir gewünscht hast."
+      },
+      "thinkingUnheard": "{model} erlaubt es nicht: es dachte wie gewohnt.",
       "rounds": "{count, plural, one {Einmal mehr gegeben} other {{count} Mal mehr gegeben}}",
       "change": "Ändere das Budget oder die Zeit",
       "researchOn": "Deep Research einschalten",
@@ -10914,6 +10920,12 @@
         "at_once": "Helfer gleichzeitig",
         "at_onceHint": "Wie viele Helfer nebeneinander arbeiten. Mehr ist schneller und verbraucht mehr vom Server und von den Grenzen des Anbieters."
       },
+      "thinking": {
+        "name": "Auswählen, wie viel Bragnan denkt",
+        "about": "Ob Personen im +-Menü des Composers von Nachricht zu Nachricht eine schnelle Antwort oder tieferes Nachdenken anfordern können. Tieferes Nachdenken ist langsamer und kostet mehr. Ohne Auswahl denkt jedes Modell wie gewohnt.",
+        "value_on": "Personen wählen von Nachricht zu Nachricht",
+        "value_off": "Aus: Jedes Modell denkt wie gewohnt"
+      },
       "web_search": {
         "name": "Im Web suchen",
         "about": "Wie Bragnan das Internet durchsucht. Ohne einen Suchdienst kann es dennoch eine Seite unter einer ihm gegebenen Adresse lesen.",
@@ -11487,6 +11499,33 @@
       "both": "Bis zu {amount}, für {time}",
       "budgetAbout": "Was diese Anfrage ausgeben darf und wie lange sie arbeiten darf. Drücke, um es zu ändern.",
       "budgetRemove": "Ohne ein eigenes Budget"
+    }
+  },
+  "thinking": {
+    "title": "Denken",
+    "intro": "Wie lange Bragnan nachdenkt, bevor es diese Nachricht beantwortet.",
+    "auto": {
+      "name": "Automatisch",
+      "about": "Das Modell entscheidet, wie gewohnt."
+    },
+    "quick": {
+      "name": "Schnell",
+      "chip": "Schnelle Antwort",
+      "about": "Es antwortet mit wenig oder gar keinem Nachdenken. Schneller und günstiger; bei schwierigen Fragen weniger sicher."
+    },
+    "deep": {
+      "name": "Tief",
+      "chip": "Tiefes Nachdenken",
+      "about": "Es denkt länger nach, bevor es antwortet. Besser bei schwierigen Fragen; langsamer und teurer."
+    },
+    "remove": "Wie gewohnt denken",
+    "off": {
+      "loading": "Lade, was das verwendete Modell erlaubt…",
+      "instance": "Ein Administrator hat die Auswahl, wie viel Bragnan denkt, deaktiviert.",
+      "unknown": "Für das verwendete Modell kann dies nicht gewählt werden: es denkt wie gewohnt.",
+      "fixed": "Das verwendete Modell denkt immer auf die gleiche Weise oder gar nicht.",
+      "least": "Das verwendete Modell denkt bereits so wenig wie möglich.",
+      "most": "Das verwendete Modell denkt bereits so viel wie möglich."
     }
   },
   "features": {

@@ -1714,6 +1714,7 @@
       "in_cloud": "Hostinq hesabınız domenləri idarə edir.",
       "not_automatic": "Bragnan bunu burada təkbaşına edə bilməz: göstərilən addımları izləyin.",
       "model_choice_off": "Burada model seçimi söndürülüb.",
+      "thinking_off": "Bragnanın nə qədər düşünəcəyini seçmək burada söndürülüb.",
       "model_not_allowed": "Bu model burada seçilə bilməz.",
       "model_unavailable": "Bu modelin təminatçısı artıq istifadə edilə bilməz.",
       "model_unknown": "Bu təminatçı bu modeli təklif etmir.",
@@ -2088,6 +2089,11 @@
         "never": "Sizin tərəfinizdən söndürülən dərin araşdırma: Bragnan onu bir daha açmır",
         "none": "Adi bir sorğu"
       },
+      "thinking": {
+        "quick": "Sürətli cavab, sizin istədiyiniz kimi.",
+        "deep": "Dərin düşüncə, sizin istədiyiniz kimi."
+      },
+      "thinkingUnheard": "{model} buna icazə vermir: o, həmişəki kimi düşündü.",
       "rounds": "{count, plural, one {Bir dəfə daha verildi} other {# dəfə daha verildi}}",
       "change": "Büdcəni və ya vaxtı dəyiş",
       "researchOn": "Dərin araşdırmanı aç",
@@ -10914,6 +10920,12 @@
         "at_once": "Eyni anda köməkçilər",
         "at_onceHint": "Neçə köməkçinin eyni anda işlədiyi. Daha çox olması daha sürətli olur, lakin server və provayder limitlərindən daha çox istifadə edir."
       },
+      "thinking": {
+        "name": "Bragnan'ın nə qədər düşünəcəyini seçmək",
+        "about": "İstifadəçilərin kompozitorun + menyusunda, mesajdan mesaja, sürətli cavab və ya daha dərin düşüncə tələb edə bilməsi. Dərin düşüncə daha yavaş və daha bahalıdır. Seçim olmadan, hər model adətən etdiyi kimi düşünür.",
+        "value_on": "İstifadəçilər seçir, mesajdan mesaja",
+        "value_off": "Söndürülmüş: hər model adətən etdiyi kimi düşünür"
+      },
       "web_search": {
         "name": "Vebdə axtarış",
         "about": "Bragnan-ın interneti necə axtardığı. Axtarış xidməti olmadan, ona verilən ünvandakı səhifəni yenə də oxuya bilər.",
@@ -11487,6 +11499,33 @@
       "both": "{amount}-ə qədər, {time} müddətinə",
       "budgetAbout": "Bu sorğunun nə qədər xərcləyə biləcəyi və nə qədər işləyə biləcəyi. Dəyişdirmək üçün basın.",
       "budgetRemove": "Öz büdcəsi olmadan"
+    }
+  },
+  "thinking": {
+    "title": "Düşüncə",
+    "intro": "Bragnan'ın bu mesaja cavab verməzdən əvvəl nə qədər düşünəcəyi.",
+    "auto": {
+      "name": "Avtomatik",
+      "about": "Model adətən etdiyi kimi qərar verir."
+    },
+    "quick": {
+      "name": "Sürətli",
+      "chip": "Sürətli cavab",
+      "about": "Az düşünərək və ya heç düşünmədən cavab verir. Daha sürətli və daha ucuz; çətin sualda daha az əmin."
+    },
+    "deep": {
+      "name": "Dərin",
+      "chip": "Dərin düşüncə",
+      "about": "Cavab verməzdən əvvəl daha uzun düşünür. Çətin sualda daha yaxşı; daha yavaş və daha bahalıdır."
+    },
+    "remove": "Adi kimi düşün",
+    "off": {
+      "loading": "İstifadə olunan modelin icazə verdiyi yüklənir...",
+      "instance": "Administrator Bragnan'ın nə qədər düşünəcəyini seçməyi söndürdü.",
+      "unknown": "İstifadə olunan model üçün bu seçilə bilməz: adətən etdiyi kimi düşünür.",
+      "fixed": "İstifadə olunan model həmişə eyni şəkildə düşünür və ya heç vaxt düşünmür.",
+      "least": "İstifadə olunan model artıq mümkün olduğu qədər az düşünür.",
+      "most": "İstifadə olunan model artıq mümkün olduğu qədər çox düşünür."
     }
   },
   "features": {

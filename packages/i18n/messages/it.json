@@ -1714,6 +1714,7 @@
       "in_cloud": "Il tuo account di hosting gestisce i domini.",
       "not_automatic": "Bragnan non può farlo da sé qui: segui i passaggi indicati.",
       "model_choice_off": "La scelta del modello è disattivata qui.",
+      "thinking_off": "La scelta di quanto Bragnan pensa è disattivata qui.",
       "model_not_allowed": "Questo modello non può essere scelto qui.",
       "model_unavailable": "Il fornitore di questo modello non può più essere usato.",
       "model_unknown": "Questo fornitore non offre questo modello.",
@@ -2088,6 +2089,11 @@
         "never": "Ricerca approfondita disattivata da te: Bragnan non la riattiva",
         "none": "Una richiesta ordinaria"
       },
+      "thinking": {
+        "quick": "Una risposta rapida, come hai richiesto.",
+        "deep": "Un pensiero profondo, come hai richiesto."
+      },
+      "thinkingUnheard": "{model} non lo consente: ha pensato come fa di solito.",
       "rounds": "{count, plural, one {Dato più una volta} other {Dato più # volte}}",
       "change": "Modifica il budget o il tempo",
       "researchOn": "Attiva la ricerca approfondita",
@@ -10914,6 +10920,12 @@
         "at_once": "Aiutanti contemporaneamente",
         "at_onceHint": "Quanti aiutanti lavorano fianco a fianco. Più sono, più è veloce, ma si utilizzano più risorse del server e dei limiti del fornitore."
       },
+      "thinking": {
+        "name": "Scegliere quanto Bragnan pensa",
+        "about": "Se le persone possono chiedere una risposta rapida o un pensiero più profondo, messaggio per messaggio, nel menu + del compositore. Il pensiero profondo è più lento e costa di più. Senza scelta, ogni modello pensa come fa di solito.",
+        "value_on": "Le persone scelgono, messaggio per messaggio",
+        "value_off": "Spento: ogni modello pensa come fa di solito"
+      },
       "web_search": {
         "name": "Cerca sul web",
         "about": "Come Bragnan cerca sul web. Senza un servizio di ricerca, può comunque leggere una pagina a un indirizzo che gli viene fornito.",
@@ -11487,6 +11499,33 @@
       "both": "Fino a {amount}, per {time}",
       "budgetAbout": "Quanto questa richiesta può spendere e per quanto tempo può lavorare. Premi per modificarlo.",
       "budgetRemove": "Senza un budget proprio"
+    }
+  },
+  "thinking": {
+    "title": "Pensiero",
+    "intro": "Quanto tempo Bragnan pensa prima di rispondere a questo messaggio.",
+    "auto": {
+      "name": "Automatico",
+      "about": "Il modello decide, come fa di solito."
+    },
+    "quick": {
+      "name": "Rapido",
+      "chip": "Risposta rapida",
+      "about": "Risponde con poco o nessun pensiero. Più veloce ed economico; meno sicuro su una domanda difficile."
+    },
+    "deep": {
+      "name": "Profondo",
+      "chip": "Pensiero profondo",
+      "about": "Pensa più a lungo prima di rispondere. Meglio su una domanda difficile; più lento e costa di più."
+    },
+    "remove": "Pensa come al solito",
+    "off": {
+      "loading": "Caricamento di ciò che il modello in uso consente…",
+      "instance": "Un amministratore ha disattivato la scelta di quanto Bragnan pensa.",
+      "unknown": "Per il modello in uso, questa scelta non è possibile: pensa come fa di solito.",
+      "fixed": "Il modello in uso pensa sempre allo stesso modo, o mai.",
+      "least": "Il modello in uso pensa già il meno possibile.",
+      "most": "Il modello in uso pensa già il più possibile."
     }
   },
   "features": {

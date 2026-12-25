@@ -26,6 +26,10 @@ its Conventional Commits.
 - On a phone, the “…” menu of a message is under it, and the message has the whole width.
 - Sentences dictated with Safari are no longer stuck together (“two adultsAnd for lunch”).
 - In an answer, the name of a fact is no longer cut into pieces of a few letters on a narrow screen.
+- **Choose how much Bragnan thinks.** In the “+” of the message box, beside Deep research: **Quick** answers at once, **Deep** thinks longer
+  on a hard question, and costs more. Without a choice nothing changes: the model thinks as it usually does. What the model in
+  use does not allow is greyed out, with the reason. It works with OpenRouter, Anthropic, Gemini and a ChatGPT plan, not yet with an OpenAI
+  key. In the terminal: `--think quick`, `--think deep`. An administrator can turn the choice off in Administration → Features.
 - Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
 
 ## 0.13.0 — 2026-12-25

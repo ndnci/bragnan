@@ -23,6 +23,7 @@ import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { appPlace } from "@bragnan/client/answerApp";
 import { underWay } from "@bragnan/client/backups";
 import { providerName } from "@bragnan/client/providers";
+import type { Thinking } from "@bragnan/client/thinking";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
 import { pollLocalModels, type LocalModelUse } from "./localModels";
@@ -299,6 +300,8 @@ export function useStartRun() {
       workspace_id?: string;
       /** Deep research from the start (ADR-0098). */
       research?: boolean;
+      /** How much it thinks before it answers (ADR-0170). */
+      thinking?: Thinking;
       /** What this request may spend, in micro-units of the instance's currency. */
       budget_micros?: number;
       /** The minutes it may work. */

@@ -3,6 +3,7 @@
 import { Alert, Button, SegmentedControl, Switch, TextInput } from "@mantine/core";
 import {
   IconApi,
+  IconBulb,
   IconEar,
   IconHammer,
   IconMicrophone,
@@ -31,6 +32,7 @@ const ICONS: Record<string, Icon> = {
   workshop: IconTool,
   app_builds: IconHammer,
   voice: IconMicrophone,
+  thinking: IconBulb,
   wake_phrase: IconEar,
   openai_api: IconApi,
 };

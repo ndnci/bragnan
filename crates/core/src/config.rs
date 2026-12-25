@@ -355,6 +355,8 @@ pub struct Config {
     pub wake_phrase: bool,
     /// The features with a switch of their own that are on (`BRAGNAN_FEATURE_*`, `on` or `off`, ADR-0157).
     pub features: crate::features::On,
+    /// Whether people may choose how much a request thinks (`BRAGNAN_THINKING_CHOICE`, `on` or `off`).
+    pub thinking_choice: bool,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -1541,6 +1543,16 @@ impl Config {
             key: "BRAGNAN_FEATURE_*",
             reason: format!("{variable} must be on or off"),
         })?;
+        let thinking_choice = match get("BRAGNAN_THINKING_CHOICE").as_deref().map(str::trim) {
+            None | Some("" | "on") => true,
+            Some("off") => false,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_THINKING_CHOICE",
+                    reason: "must be on or off".into(),
+                });
+            }
+        };
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -1852,6 +1864,7 @@ impl Config {
             private_listed,
             wake_phrase,
             features,
+            thinking_choice,
             requests: RequestLimits::from_env(&get)?,
             updates,
             auto_updates,

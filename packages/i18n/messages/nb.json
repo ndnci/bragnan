@@ -1714,6 +1714,7 @@
       "in_cloud": "Vertskontoen din administrerer domenene.",
       "not_automatic": "Bragnan kan ikke gjøre dette av seg selv her: følg trinnene som vises.",
       "model_choice_off": "Valg av modell er slått av her.",
+      "thinking_off": "Valget av hvor mye Bragnan tenker er slått av her.",
       "model_not_allowed": "Denne modellen kan ikke velges her.",
       "model_unavailable": "Denne modellens leverandør kan ikke lenger brukes.",
       "model_unknown": "Denne leverandøren tilbyr ikke denne modellen.",
@@ -2088,6 +2089,11 @@
         "never": "Dyp forskning slått av av deg: Bragnan slår den ikke på igjen",
         "none": "En vanlig forespørsel"
       },
+      "thinking": {
+        "quick": "Et raskt svar, som du ba om.",
+        "deep": "Dyp tenkning, som du ba om."
+      },
+      "thinkingUnheard": "{model} tillater det ikke: den tenkte som den pleier.",
       "rounds": "{count, plural, one {Gitt mer én gang} other {Gitt mer # ganger}}",
       "change": "Endre budsjettet eller tiden",
       "researchOn": "Slå på dyp forskning",
@@ -10914,6 +10920,12 @@
         "at_once": "Hjelpere samtidig",
         "at_onceHint": "Hvor mange hjelpere som jobber side om side. Flere går raskere, og bruker mer av serveren og av leverandørens grenser."
       },
+      "thinking": {
+        "name": "Velge hvor mye Bragnan tenker",
+        "about": "Om personer kan be om et raskt svar eller dypere tenkning, melding for melding, i +-menyen i komponisten. Dypere tenkning er tregere og koster mer. Uten et valg tenker hver modell som den vanligvis gjør.",
+        "value_on": "Personer velger, melding for melding",
+        "value_off": "Av: hver modell tenker som den vanligvis gjør"
+      },
       "web_search": {
         "name": "Søk på nettet",
         "about": "Hvordan Bragnan søker på nettet. Uten en søketjeneste kan den fortsatt lese en side på en adresse den får oppgitt.",
@@ -11487,6 +11499,33 @@
       "both": "Opptil {amount}, i {time}",
       "budgetAbout": "Hva denne forespørselen kan bruke og hvor lenge den kan jobbe. Trykk for å endre.",
       "budgetRemove": "Uten eget budsjett"
+    }
+  },
+  "thinking": {
+    "title": "Tenkning",
+    "intro": "Hvor lenge Bragnan tenker før den svarer på denne meldingen.",
+    "auto": {
+      "name": "Automatisk",
+      "about": "Modellen bestemmer, som den vanligvis gjør."
+    },
+    "quick": {
+      "name": "Rask",
+      "chip": "Raskt svar",
+      "about": "Den svarer med lite tenkning, eller ingen. Raskere og billigere; mindre sikker på et vanskelig spørsmål."
+    },
+    "deep": {
+      "name": "Dyp",
+      "chip": "Dyp tenkning",
+      "about": "Den tenker lenger før den svarer. Bedre på et vanskelig spørsmål; tregere, og det koster mer."
+    },
+    "remove": "Tenk som vanlig",
+    "off": {
+      "loading": "Laster inn hva modellen i bruk tillater…",
+      "instance": "En administrator slo av valget av hvor mye Bragnan tenker.",
+      "unknown": "For modellen i bruk kan dette ikke velges: den tenker som den vanligvis gjør.",
+      "fixed": "Modellen i bruk tenker alltid på samme måte, eller aldri.",
+      "least": "Modellen i bruk tenker allerede så lite som mulig.",
+      "most": "Modellen i bruk tenker allerede så mye som mulig."
     }
   },
   "features": {

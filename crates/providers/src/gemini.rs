@@ -139,6 +139,10 @@ pub(crate) fn body(req: &ChatRequest) -> Value {
     if let Some(t) = req.temperature {
         gen_cfg["temperature"] = json!(t);
     }
+    // ai.google.dev/gemini-api/docs/thinking
+    if let Some(level) = req.thinking.filter(|_| !req.brief) {
+        gen_cfg["thinkingConfig"] = json!({ "thinkingLevel": level.word() });
+    }
     let mut b = json!({ "contents": contents, "generationConfig": gen_cfg });
     // Only stable text here: Gemini caches the prefixes that repeat by itself.
     if let Some(s) = &layout.system {
@@ -456,6 +460,7 @@ mod tests {
             context: None,
             reuse_history: false,
             brief: false,
+            thinking: None,
             session: None,
             messages: vec![
                 ChatMessage {

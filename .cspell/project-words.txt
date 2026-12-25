@@ -979,3 +979,4 @@ Lightpanda
 chatcmpl
 logprobs
 icanon
+xhigh

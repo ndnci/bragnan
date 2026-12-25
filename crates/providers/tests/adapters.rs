@@ -12,8 +12,8 @@ use axum::{
 };
 use bragnan_core::config::Mode;
 use bragnan_providers::{
-    ChatEvent, ChatMessage, ChatRequest, EmbedRequest, ErrorKind, ModelUse, ProviderConfig, ProviderKind,
-    Role, SpeechRequest, ToolSpec, TranscribeRequest, Usage, build,
+    ChatEvent, ChatMessage, ChatRequest, EmbedRequest, ErrorKind, Level, ModelUse, ProviderConfig,
+    ProviderKind, Role, SpeechRequest, ToolSpec, TranscribeRequest, Usage, build,
 };
 use futures_util::StreamExt;
 use zeroize::Zeroizing;
@@ -252,6 +252,7 @@ fn req(model: &str) -> ChatRequest {
         context: None,
         reuse_history: false,
         brief: false,
+        thinking: None,
         session: None,
         messages: vec![ChatMessage::text(Role::User, "Hi")],
         max_tokens: 256,
@@ -766,4 +767,23 @@ async fn a_brief_answer_is_asked_for_without_thinking() {
         "as it likes"
     );
     assert_eq!(asked(ProviderKind::Groq, "lab/some", true).await, "as it likes");
+}
+
+#[tokio::test]
+async fn how_much_to_think_is_said_and_a_refusal_is_left_to_the_caller() {
+    let base = format!("{}/thinks/v1", server().await);
+    let p = build(cfg(ProviderKind::Openrouter, base.clone(), Some(KEY)), Mode::Test).unwrap();
+    let with = |model: &str, level: Level| ChatRequest {
+        thinking: Some(level),
+        ..req(model)
+    };
+    let (text, _, _) = collect(p.as_ref(), with("lab/some", Level::Max)).await;
+    assert_eq!(text, "max");
+    // The person asked for it: who called says that it was not followed, instead of asking again unseen.
+    let refused = p.chat(with("lab/always", Level::None)).await.err().unwrap();
+    assert_eq!(refused.kind, ErrorKind::BadRequest);
+    // A service without such a setting is not told.
+    let other = build(cfg(ProviderKind::Groq, base, Some(KEY)), Mode::Test).unwrap();
+    let (text, _, _) = collect(other.as_ref(), with("lab/some", Level::High)).await;
+    assert_eq!(text, "as it likes");
 }

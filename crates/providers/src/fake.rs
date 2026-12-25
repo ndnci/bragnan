@@ -21,6 +21,7 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 use crate::media::{Created, Creation, Source, Wish, nothing};
+use crate::thinking::Level;
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
     ErrorKind, ModelInfo, ModelUse, Part, Progress, ProviderError, ProviderKind, Role, Speech, SpeechRequest,
@@ -365,6 +366,10 @@ impl ChatProvider for Fake {
                 .map(|m| m.text_content().split_whitespace().count() as u64)
                 .sum::<u64>();
             let plan = plan(&req);
+            let reasoning_tokens = match req.thinking {
+                None | Some(Level::None) => 0,
+                Some(_) => 64,
+            };
             Ok(Box::pin(async_stream::stream! {
                 match plan {
                     Plan::Text(text) => {
@@ -374,7 +379,7 @@ impl ChatProvider for Fake {
                             tokio::time::sleep(std::time::Duration::from_millis(15)).await;
                             yield Ok(ChatEvent::Delta(w));
                         }
-                        yield Ok(ChatEvent::Usage(Usage { input_tokens: input, output_tokens: output, cached_input_tokens: 0, cache_write_input_tokens: 0, reasoning_tokens: 0 }));
+                        yield Ok(ChatEvent::Usage(Usage { input_tokens: input, output_tokens: output + reasoning_tokens, cached_input_tokens: 0, cache_write_input_tokens: 0, reasoning_tokens }));
                         yield Ok(ChatEvent::Done { finish_reason: Some("stop".into()) });
                     }
                     Plan::Calls { calls, index } => {
@@ -531,6 +536,7 @@ mod tests {
             context: None,
             reuse_history: false,
             brief: false,
+            thinking: None,
             session: None,
             messages: vec![ChatMessage::text(
                 Role::User,
@@ -585,6 +591,7 @@ mod tests {
             context: None,
             reuse_history: false,
             brief: false,
+            thinking: None,
             session: None,
             messages: vec![ChatMessage::text(
                 Role::User,
