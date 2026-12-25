@@ -187,6 +187,8 @@ struct Http {
     token: Option<Zeroizing<String>>,
     session_id: Option<String>,
     protocol: Option<String>,
+    /// The last answer was an error of the server, sent with the status of a request it could not read.
+    unsure: bool,
 }
 
 /// An error only a server of the newer revisions gives.
@@ -221,6 +223,7 @@ impl Http {
         for (name, value) in headers {
             req = req.header(name, value);
         }
+        self.unsure = false;
         let mut res = req.send().await.map_err(|e| send_failure(&e))?;
         match res.status().as_u16() {
             401 | 403 => return Err(Failure::Unauthorized),
@@ -234,10 +237,16 @@ impl Http {
                     }
                     said.extend_from_slice(&chunk);
                 }
-                return match serde_json::from_slice::<Value>(&said) {
-                    Ok(v) if is_modern_error(&v) => Ok(Some(v)),
-                    _ => Err(Failure::NotMcp),
-                };
+                let v: Value = serde_json::from_slice(&said).map_err(|_| Failure::NotMcp)?;
+                if is_modern_error(&v) {
+                    return Ok(Some(v));
+                }
+                self.unsure = true;
+                return expect
+                    .and_then(|id| answer_to(&v.to_string(), id))
+                    .filter(|v| v.get("error").is_some())
+                    .map(Some)
+                    .ok_or(Failure::NotMcp);
             }
             _ => return Err(Failure::NotMcp),
         }
@@ -321,6 +330,7 @@ impl Session {
                 token: t.token.map(|t| Zeroizing::new(t.to_owned())),
                 session_id: None,
                 protocol: None,
+                unsure: false,
             }),
             timeout,
         );
@@ -521,12 +531,12 @@ impl Session {
             .await
             .and_then(result_of);
         let assumed = std::mem::take(&mut self.assumed);
-        let Err(f @ (Failure::NotMcp | Failure::UnsupportedVersion)) = first else {
-            return first;
+        let unsure = matches!(&self.wire, Wire::Http(h) if h.unsure);
+        let f = match first {
+            Err(f @ (Failure::NotMcp | Failure::UnsupportedVersion)) if assumed => f,
+            Err(f @ Failure::Rpc(_)) if assumed && unsure => f,
+            done => return done,
         };
-        if !assumed {
-            return Err(f);
-        }
         // It did not understand the request: it may have changed since it was checked. Asked once, and the
         // request is sent again only if it speaks something else now.
         let before = self.info.protocol_version.clone();
