@@ -26,7 +26,6 @@
   </provides>
   <url type="homepage">https://github.com/ndnci/bragnan</url>
   <url type="bugtracker">https://github.com/ndnci/bragnan/issues</url>
-  <url type="vcs-browser">https://github.com/ndnci/bragnan</url>
   <screenshots>
     <screenshot type="default">
       <caption>The home screen</caption>
