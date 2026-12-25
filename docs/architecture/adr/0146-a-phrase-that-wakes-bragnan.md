@@ -58,7 +58,10 @@ Bragnan". A microphone that stays open is a matter of trust before it is one of 
   of the app cannot run WebAssembly. The app opens the microphone itself and gives the sound to that page, so it also works
   with an instance without HTTPS. A native engine would add about 20 MB to the app for each kind of processor, and a second
   copy of the model. The instance that serves the page is the one the phone was paired with: it hears what the web app of the
-  same instance would.
+  same instance would. The engine needs the vector instructions of WebAssembly (Chrome 91, Safari 16.4): the small files around it
+  are written for older pages, so that a phone too old says what to update instead of failing without a reason.
+- **What a browser keeps**: the engine and its model for a year, under a folder that has their version in its name; the
+  small files around them are asked for again each time, because they change with Bragnan and not with the engine.
 - It uses about 4 % of one core of a laptop while it listens.
 - Someone else who says the phrase wakes it too: it knows a phrase, not a voice. What is sensitive still asks.
 - In languages far from English, some phrases are never recognized: the trial says so before anything is kept.

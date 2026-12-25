@@ -86,7 +86,7 @@ export function WakeWatcher() {
           if (news.kind === "ready") {
             setReady(true);
           } else if (news.kind === "failed") {
-            lost("failed");
+            lost(news.old ? "unsupported" : "failed");
           } else if (news.kind === "spotted") {
             mine?.order({ kind: "rest" });
             mine?.chime();

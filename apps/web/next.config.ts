@@ -62,13 +62,16 @@ const config: NextConfig = {
     // The API sets its own headers (framing of file previews and app interfaces included).
     return [
       { source: "/((?!api/).*)", headers: securityHeaders },
-      // The files that listen for the phrase: their folder has the version in its name (packages/wake).
+      // What listens for the phrase (packages/wake): the engine and its model, whose version names their folder…
       {
         source: "/wake/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
-      // This one is not: it names the version.
-      { source: "/wake/phone.html", headers: [{ key: "Cache-Control", value: "no-cache" }] },
+      // …and the small files around them, which also change with a version of Bragnan.
+      ...["/wake/phone.html", "/wake/:version/:file(worker.js|phone.js|tap.js)"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "no-cache" }],
+      })),
     ];
   },
 };

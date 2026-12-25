@@ -502,6 +502,7 @@
     "hereHint": "Mikrofonen är öppen medan Bragnan är på skärmen. Den stängs när du lämnar appen eller telefonen låses. Varje enhet har sin egen knapp.",
     "denied": "Mikrofonen är blockerad för Bragnan i den här telefonens inställningar.",
     "openSettings": "Öppna den här telefonens inställningar",
+    "old": "Det som visar webbsidor på den här telefonen är för gammalt för att kunna lyssna efter en fras. På Android, uppdatera ”Android System WebView” i Play Store; på en iPhone, uppdatera iOS. Försök sedan igen.",
     "failed": "Det som lyssnar efter frasen startade inte. Kontrollera att den här telefonen når din instans och försök sedan igen."
   }
 }

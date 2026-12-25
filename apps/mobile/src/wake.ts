@@ -9,7 +9,7 @@ import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "./state";
 
 export type WakeState = "off" | "starting" | "watching" | "resting" | "paused" | "trouble";
-export type WakeTrouble = "denied" | "failed";
+export type WakeTrouble = "denied" | "old" | "failed";
 
 const START = {
   state: "off" as WakeState,

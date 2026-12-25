@@ -756,7 +756,7 @@ export default function Chat() {
           <View style={styles.ways}>
             <RequestPill cards={cards} current={current} onOpen={(c) => void openCard(c)} onNew={leave} />
             {turns.length > 0 && <Button small kind="plain" label={t("newTopic")} onPress={leave} />}
-            <WakeChip />
+            <WakeChip short={turns.length > 0} />
             {!secret && (
               <PrivateStart
                 onStart={(how) => {

@@ -44,7 +44,7 @@ export function WakeWatcher() {
   const [waiting, setWaiting] = useState(false);
   const lost = (why: WakeTrouble) => {
     setReady(false);
-    if (why === "denied" || nextTry(failures + 1) === null) return setWake({ trouble: why });
+    if (why !== "failed" || nextTry(failures + 1) === null) return setWake({ trouble: why });
     setWaiting(true);
     setFailures((n) => n + 1);
   };
@@ -109,7 +109,7 @@ export function WakeWatcher() {
         if (news.kind === "ready") {
           setReady(true);
           setFailures(0);
-        } else if (news.kind === "failed") lost("failed");
+        } else if (news.kind === "failed") lost(news.old ? "old" : "failed");
         else if (news.kind === "spotted" && !heard) {
           setHeard(true);
           router.dismissTo("/chat");

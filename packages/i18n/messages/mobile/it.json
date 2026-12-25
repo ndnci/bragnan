@@ -502,6 +502,7 @@
     "hereHint": "Il microfono rimane aperto mentre Bragnan è sullo schermo. Si chiude quando esci dall'app o il telefono si blocca. Ogni dispositivo ha il proprio interruttore.",
     "denied": "Il microfono è bloccato per Bragnan nelle impostazioni di questo telefono.",
     "openSettings": "Apri le impostazioni di questo telefono",
+    "old": "Ciò che mostra le pagine web su questo telefono è troppo vecchio per ascoltare una frase. Su Android, aggiorna «Android System WebView» nel Play Store; su un iPhone, aggiorna iOS. Poi riprova.",
     "failed": "Il rilevatore della frase non si è avviato. Verifica che questo telefono raggiunga la tua istanza, poi riprova."
   }
 }

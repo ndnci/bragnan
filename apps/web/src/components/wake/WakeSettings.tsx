@@ -1,6 +1,7 @@
 "use client";
 
 import { Alert, Button, SegmentedControl, Switch } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import { SENSITIVITIES, USUAL_PHRASE, type Sensitivity } from "@bragnan/wake";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -25,6 +26,7 @@ export function WakeSettings() {
   const [open, setOpen] = useState(false);
   const [can] = useState(canWake);
   const [app] = useState(inDesktopApp);
+  const narrow = useMediaQuery("(max-width: 640px)") ?? false;
   if (!data) return <ListSkeleton rows={1} />;
   const kept = data.phrase ?? null;
 
@@ -73,7 +75,8 @@ export function WakeSettings() {
             </p>
             <SegmentedControl
               aria-labelledby="wake-sensitivity"
-              className="self-start"
+              className="self-start max-sm:w-full"
+              orientation={narrow ? "vertical" : "horizontal"}
               data={SENSITIVITIES.map((value) => ({ value, label: t(`sensitivity.${value}`) }))}
               value={kept.sensitivity}
               disabled={save.isPending}

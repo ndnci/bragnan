@@ -5874,6 +5874,16 @@ test("voice: a phrase chosen by saying it wakes Bragnan, on the device that list
     await phone.addInitScript("window.ReactNativeWebView = { postMessage: (said) => window.told(said) }");
     const served = await phone.goto("/wake/phone.html");
     expect(served?.headers()["cache-control"]).toBe("no-cache");
+    // What changes with a version of Bragnan is asked for again; the engine, never.
+    const files = await phone.evaluate(
+      () => new URL(".", document.querySelector<HTMLScriptElement>("script[src]")!.src).pathname,
+    );
+    for (const [file, kept] of [
+      ["worker.js", "no-cache"],
+      ["phone.js", "no-cache"],
+      ["engine.wasm", "public, max-age=31536000, immutable"],
+    ])
+      expect((await phone.request.head(`${files}${file}`)).headers()["cache-control"]).toBe(kept);
     expect(served?.headers()["content-security-policy"]).toContain("default-src 'none'; script-src 'self'");
     await expect.poll(() => news).toContain("page");
     await phone.evaluate("window.bragnan.open(16000)");

@@ -181,4 +181,5 @@ Recordings are deleted from the phone after sending. The instance does not store
 | "The address must start with https://" | Put the instance behind TLS, or use a development build on a test network. |
 | Settings says the instance does not send notifications to phones | `BRAGNAN_MOBILE_PUSH=expo` is not set on the API. |
 | "This build of the app cannot receive notifications" | The app was built without `BRAGNAN_EAS_PROJECT_ID`. |
+| Your phrase: "What shows web pages on this phone is too old" | The app listens with the phone's own web engine: Android System WebView 91 or later (updated in the Play Store, apart from Android), or iOS 16.4 or later. |
 | Notifications stop after a while | The phone's session expired (`BRAGNAN_DEVICE_TTL_DAYS`) or was signed out. Pair it again. |

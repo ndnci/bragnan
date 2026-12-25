@@ -71,6 +71,7 @@ export function WakeSettings() {
               <Button kind="plain" label={t("tryAgain")} onPress={() => void listen(true)} />
             </>
           )}
+          <Label>{t("sensitivity.label")}</Label>
           <Pick
             label={t("sensitivity.label")}
             options={SENSITIVITIES.map((value) => ({ value, label: t(`sensitivity.${value}`) }))}

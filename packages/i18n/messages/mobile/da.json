@@ -502,6 +502,7 @@
     "hereHint": "Mikrofonen forbliver åben, mens Bragnan er på skærmen. Den lukker, når du forlader appen, eller telefonen låses. Hver enhed har sin egen kontakt.",
     "denied": "Mikrofonen er blokeret for Bragnan i denne telefons indstillinger.",
     "openSettings": "Åbn denne telefons indstillinger",
+    "old": "Det, der viser websider på denne telefon, er for gammelt til at lytte efter en sætning. På Android skal du opdatere “Android System WebView” i Play Butik; på en iPhone skal du opdatere iOS. Prøv derefter igen.",
     "failed": "Det, der lytter efter sætningen, startede ikke. Kontrollér, at denne telefon når din instans, og prøv igen."
   }
 }

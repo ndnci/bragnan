@@ -6,7 +6,7 @@
 // The package is made for Node: the JavaScript in front of its WebAssembly refuses to start elsewhere,
 // because it reads files from the disk. Four lines of it are changed here, so that it keeps its files in
 // memory. A new version of the package that moves them stops the build.
-import { build } from "esbuild";
+import { build, transform } from "esbuild";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
@@ -74,6 +74,8 @@ glue = once(
 const wrapped = (name, file) =>
   `const ${name}=(()=>{const process={versions:{node:""}},module={exports:{}};${source(file)}\nreturn module.exports})();`;
 
+/** Older than what runs the engine: a phone too old for it can still say so. */
+const target = "chrome80";
 const names = Object.keys(engine.model.files);
 const done = join(out, "worker.js");
 const bundle = await build({
@@ -82,11 +84,11 @@ const bundle = await build({
   write: false,
   minify: true,
   format: "iife",
-  target: "es2022",
-  banner: {
-    js: [glue, wrapped("kws", "sherpa-onnx-kws.js"), wrapped("asr", "sherpa-onnx-asr.js")].join("\n"),
-  },
+  target,
 });
+// esbuild leaves what is put in front of a bundle as it is: the engine's own files are rewritten apart.
+const before = [glue, wrapped("kws", "sherpa-onnx-kws.js"), wrapped("asr", "sherpa-onnx-asr.js")].join("\n");
+const front = await transform(before, { target, minifyWhitespace: true, minifySyntax: true });
 
 const page = await build({
   entryPoints: [join(here, "src/phone.ts")],
@@ -94,7 +96,7 @@ const page = await build({
   write: false,
   minify: true,
   format: "iife",
-  target: "es2022",
+  target,
 });
 /** Its address does not change with the version: an app installed long ago finds it. */
 const html = `<!doctype html>
@@ -109,7 +111,7 @@ mkdirSync(out, { recursive: true });
 for (const old of readdirSync(root)) if (old !== engine.version) rmSync(join(root, old), { recursive: true });
 writeFileSync(join(root, "phone.html"), html);
 writeFileSync(join(out, "phone.js"), page.outputFiles[0].text);
-writeFileSync(done, bundle.outputFiles[0].text);
+writeFileSync(done, `${front.code}\n${bundle.outputFiles[0].text}`);
 copyFileSync(join(here, "src/tap.js"), join(out, "tap.js"));
 const wasm = "sherpa-onnx-wasm-nodejs.wasm";
 const copies = [

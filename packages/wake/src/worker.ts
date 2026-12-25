@@ -65,6 +65,19 @@ function model() {
   };
 }
 
+/** A few instructions of those the engine is made of: Chrome has them since 91 and Safari since 16.4. */
+// prettier-ignore
+const PROBE = [
+  0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11,
+];
+function canRun() {
+  try {
+    return !!new WebAssembly.Module(Uint8Array.from(PROBE));
+  } catch {
+    return false;
+  }
+}
+
 async function load() {
   const file = async (name: string) => {
     const r = await fetch(name);
@@ -164,6 +177,7 @@ function hear(samples: Float32Array) {
 
 function obey(order: Order) {
   if (order.kind === "open") {
+    if (!canRun()) return tell({ kind: "failed", why: "WebAssembly", old: true });
     rate = order.rate;
     order.port.onmessage = (e: MessageEvent<Float32Array>) => guarded(() => hear(e.data));
     load().then(() => tell({ kind: "ready", model: engine.model.id }), failed);

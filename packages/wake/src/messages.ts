@@ -16,7 +16,8 @@ export type Order =
 export type News =
   /** The engine is there; `model`: whose sounds it knows. */
   | { kind: "ready"; model: string }
-  | { kind: "failed"; why: string }
+  /** `old`: this browser cannot run the engine, and trying again changes nothing. */
+  | { kind: "failed"; why: string; old?: boolean }
   | { kind: "talking"; now: boolean }
   | { kind: "said"; sounds: string; spotted: boolean }
   | { kind: "spotted"; line: number };

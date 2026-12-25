@@ -502,6 +502,7 @@
     "hereHint": "Mikrofoni pysyy auki, kun Bragnan on näytöllä. Se sulkeutuu, kun poistut sovelluksesta tai puhelin lukittuu. Jokaisella laitteella on oma kytkin.",
     "denied": "Mikrofoni on estetty Bragnanilta tämän puhelimen asetuksissa.",
     "openSettings": "Avaa tämän puhelimen asetukset",
+    "old": "Puhelimen web-sivuja näyttävä osa on liian vanha kuuntelemaan lausetta. Androidilla päivitä ”Android System WebView” Play-kaupasta; iPhonessa päivitä iOS. Yritä sitten uudelleen.",
     "failed": "Lausetta kuunteleva toiminto ei käynnistynyt. Tarkista, että tämä puhelin tavoittaa instanssisi, ja yritä uudelleen."
   }
 }

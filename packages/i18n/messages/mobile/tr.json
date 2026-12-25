@@ -502,6 +502,7 @@
     "hereHint": "Bragnan ekrandayken mikrofon açık kalır. Uygulamadan çıktığınızda veya telefon kilitlendiğinde kapanır. Her cihazın kendi anahtarı vardır.",
     "denied": "Bu telefonun ayarlarında Bragnan için mikrofon engellenmiş.",
     "openSettings": "Bu telefonun ayarlarını açın",
+    "old": "Bu telefonda web sayfalarını gösteren şey, bir ifadeyi dinleyemeyecek kadar eski. Android'de, Play Store'dan “Android System WebView”i güncelleyin; iPhone'da ise iOS'u güncelleyin. Ardından tekrar deneyin.",
     "failed": "İfadeyi dinleyen şey başlatılamadı. Bu telefonun örneğinize ulaştığını kontrol edin, ardından tekrar deneyin."
   }
 }

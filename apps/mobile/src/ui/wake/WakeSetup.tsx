@@ -88,7 +88,7 @@ export function WakeSetup({
       setModel(news.model);
       setSetup(START);
     } else if (news.kind === "talking") setTalking(news.now);
-    else if (news.kind === "failed") failed("failed");
+    else if (news.kind === "failed") failed(news.old ? "old" : "failed");
     else heard(news);
   };
 

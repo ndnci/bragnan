@@ -7,7 +7,11 @@ import { Icon } from "../icons";
 import { useTheme } from "../theme";
 import { Text } from "@/ui/Text";
 
-export function WakeChip() {
+export function WakeChip({
+  short,
+}: {
+  /** Without the phrase, where other buttons need the room. */ short: boolean;
+}) {
   const t = useTranslations("shared.wake");
   const theme = useTheme();
   const router = useRouter();
@@ -34,9 +38,11 @@ export function WakeChip() {
       ]}
     >
       <Icon name={trouble ? "alert" : "mic"} size={15} color={color} />
-      <Text numberOfLines={1} style={[styles.phrase, { color }]}>
-        {t("quoted", { phrase })}
-      </Text>
+      {!short && (
+        <Text numberOfLines={1} style={[styles.phrase, { color }]}>
+          {t("quoted", { phrase })}
+        </Text>
+      )}
       {!trouble && <Icon name={stopped ? "resume" : "pause"} size={14} color={theme.muted} />}
     </Pressable>
   );
