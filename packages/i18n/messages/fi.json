@@ -387,6 +387,10 @@
       "test": "Testaa yhteys",
       "testOk": "{count, plural, one {# malli saatavilla} other {# mallia saatavilla}}",
       "default": "Oletus",
+      "ending": "{model}, oletusmalli, päättyy {date}. Valitse toinen ennen sitä päivää.",
+      "endingTitle": "Tämä malli päättyy pian",
+      "over": "{model}, oletusmalli, päättyi {date}. Valitse toinen.",
+      "overTitle": "Tämä malli on päättynyt",
       "makeDefault": "Käytä oletuksena",
       "enabled": "Käytössä",
       "sharedBadge": "Jaettu",
@@ -1784,7 +1788,9 @@
       "backup_no_room": "Levytilaa on liian vähän tämän varmuuskopion turvalliseen palauttamiseen.",
       "private": "Yksityistä keskustelua ei jaeta: siitä ei ole tarkoitus jäädä mitään.",
       "no_answer": "Jaettavaa vastausta ei ole vielä.",
-      "too_many_links": "Sinulla on jo paljon linkkejä. Lopeta ensin yksi, jota et enää tarvitse."
+      "too_many_links": "Sinulla on jo paljon linkkejä. Lopeta ensin yksi, jota et enää tarvitse.",
+      "feature_off": "Tämä on poistettu käytöstä täällä. Ylläpitäjä voi ottaa sen käyttöön hallinnassa, ominaisuuksissa.",
+      "someone_else": "Tämä tehtävä kuuluu jollekin toiselle."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -3113,6 +3119,9 @@
         "assigned": "Sinulle määritetty",
         "worked": "Tehtävän tulos",
         "unfinished": "Tehtävä ei valmis"
+      },
+      "models": {
+        "ending": "Malli, joka päättyy"
       },
       "person": {
         "birthday": "Syntymäpäivä",
@@ -9927,7 +9936,9 @@
       }
     },
     "readsPictures": "Lukee kuvia.",
-    "textOnly": "Lukee vain tekstiä, ei kuvia."
+    "textOnly": "Lukee vain tekstiä, ei kuvia.",
+    "ends": "Sen palvelu lopettaa sen {date}.",
+    "ended": "Sen palvelu lopetti sen {date}."
   },
   "modelTrouble": {
     "title": "Alkuperäinen virhe",
@@ -12104,6 +12115,7 @@
       "memory_ingest": "Luetaan tiedostoa muistia varten",
       "memory_install_model": "Asennetaan muistihakumalli",
       "memory_sweep": "Siivotaan muistia",
+      "models_refresh": "Luet uudelleen, mitä malleja palvelusi tarjoavat",
       "notify_deliver": "Lähetetään ilmoituksia",
       "people_birthdays": "Etsitään syntymäpäiviä",
       "robot_step": "Koulutetaan robottia",

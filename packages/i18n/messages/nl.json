@@ -387,6 +387,10 @@
       "test": "Verbinding testen",
       "testOk": "{count, plural, one {# model beschikbaar} other {# modellen beschikbaar}}",
       "default": "Standaard",
+      "ending": "{model}, het standaardmodel, eindigt op {date}. Kies voor die dag een ander model.",
+      "endingTitle": "Dit model eindigt binnenkort",
+      "over": "{model}, het standaardmodel, is beëindigd op {date}. Kies een andere.",
+      "overTitle": "Dit model is beëindigd",
       "makeDefault": "Standaard gebruiken",
       "enabled": "Ingeschakeld",
       "sharedBadge": "Gedeeld",
@@ -1784,7 +1788,9 @@
       "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen.",
       "private": "Een privégesprek wordt niet gedeeld: niets ervan is bedoeld om te blijven.",
       "no_answer": "Er is nog geen antwoord om te delen.",
-      "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt."
+      "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt.",
+      "feature_off": "Dit is hier uitgeschakeld. Een beheerder kan het inschakelen in Beheer, Functies.",
+      "someone_else": "Deze taak is van iemand anders."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -3113,6 +3119,9 @@
         "assigned": "Aan jou toegewezen",
         "worked": "Resultaat van een taak",
         "unfinished": "Taak niet voltooid"
+      },
+      "models": {
+        "ending": "Een model dat eindigt"
       },
       "person": {
         "birthday": "Verjaardag",
@@ -9927,7 +9936,9 @@
       }
     },
     "readsPictures": "Leest afbeeldingen.",
-    "textOnly": "Leest alleen tekst, geen afbeeldingen."
+    "textOnly": "Leest alleen tekst, geen afbeeldingen.",
+    "ends": "Zijn service stopt het op {date}.",
+    "ended": "Zijn service stopte het op {date}."
   },
   "modelTrouble": {
     "title": "De oorspronkelijke fout",
@@ -12104,6 +12115,7 @@
       "memory_ingest": "Een bestand lezen voor het geheugen",
       "memory_install_model": "Het geheugenzoekmodel installeren",
       "memory_sweep": "Het geheugen opruimen",
+      "models_refresh": "Opnieuw lezen welke modellen uw diensten aanbieden",
       "notify_deliver": "Meldingen verzenden",
       "people_birthdays": "Verjaardagen zoeken",
       "robot_step": "Een robot trainen",

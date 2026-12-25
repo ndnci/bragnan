@@ -40,6 +40,7 @@ pub const OPTIONAL_KINDS: &[&str] = &[
     "learning.review_one",
     "memory.embed",
     "memory.sweep",
+    "models.refresh",
     "sandbox.build_image",
     "tasks.alone",
     "training.step",

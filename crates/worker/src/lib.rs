@@ -13,6 +13,7 @@ pub mod install_count;
 pub mod mail_jobs;
 pub mod maintenance;
 pub mod memory_jobs;
+pub mod model_jobs;
 pub mod notify_jobs;
 pub mod sandbox_jobs;
 pub mod server_jobs;
@@ -298,6 +299,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             if let Err(e) = queue.enqueue(domains).await {
                 tracing::warn!(error = %e, "could not schedule the domain check");
             }
+        }
+        // The models of the services, read again once a day: some end (ADR-0168).
+        let models = NewJob::new(
+            DEFAULT_QUEUE,
+            bragnan_agent::model_ends::REFRESH_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("models.refresh:{}", now.unix_timestamp() / 86_400))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(models).await {
+            tracing::warn!(error = %e, "could not schedule the reading of the lists of models");
         }
         // Birthday reminders, every quarter of an hour (idempotent per person and year).
         let birthdays = NewJob::new(DEFAULT_QUEUE, notify_jobs::BIRTHDAYS_KIND, serde_json::json!({}))

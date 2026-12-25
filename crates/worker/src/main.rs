@@ -384,6 +384,10 @@ impl Process {
         .register(bragnan_worker::task_jobs::Alone {
             on: cfg.features.has(bragnan_tasks::alone::FEATURE),
         })
+        .register(bragnan_worker::model_jobs::Refresh {
+            envelope: envelope.clone(),
+            mode: cfg.mode,
+        })
         .register(bragnan_worker::automation_jobs::Tick {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
