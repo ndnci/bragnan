@@ -98,6 +98,7 @@
     "docs/fr/**",
     "README.*.md",
     "apps/extension/public/_locales/!(en)/**",
+    "apps/desktop/src-tauri/linux.desktop",
     "crates/evals/src/corpus.rs",
     "crates/agent/src/toolset/*.rs",
     "crates/providers/src/media/models.json",

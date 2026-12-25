@@ -93,6 +93,10 @@ const MORE_OUTPUT_TOKENS: u32 = 16_384;
 const MAX_CONTINUATIONS: usize = 6;
 const CONTINUE: &str = "[System notice] Your answer was cut by the length limit of one reply. Go on exactly \
 where it stopped, in the middle of a word if need be: repeat nothing, announce nothing.";
+/// Said once to a model whose reply had not one word for the person: all of it went into thinking, or it
+/// stopped at once. Not every provider can turn thinking off, so it is asked in words as well.
+const ANSWER_NOW: &str = "[System notice] Your last reply was empty: nobody saw a word of it. Do not think at \
+length again: call the next tool now, or write your answer with what you already have.";
 const MAX_REPLY_CHARS: usize = 100_000;
 const DELTA_FLUSH: Duration = Duration::from_millis(80);
 const CONTROL_CHECK: Duration = Duration::from_secs(1);
@@ -1725,6 +1729,17 @@ struct ModelTurn {
     cancelled: bool,
 }
 
+/// The same messages, the last of them saying to answer at once.
+fn told_to_answer(mut messages: Vec<ChatMessage>) -> Vec<ChatMessage> {
+    match messages.last_mut() {
+        Some(last) if last.role == Role::User => last.parts.push(Part::Text {
+            text: format!("\n\n{ANSWER_NOW}"),
+        }),
+        _ => messages.push(ChatMessage::text(Role::User, ANSWER_NOW)),
+    }
+    messages
+}
+
 /// The provider stopped because the reply reached its longest, in the words of each one.
 fn is_cut(finish_reason: Option<&str>) -> bool {
     matches!(
@@ -2979,7 +2994,8 @@ impl AgentLoop<'_> {
 
     /// One streamed model call. `Ok(Err(end))` ends the loop (provider failure, spending limit).
     /// A reply cut by its longest length is gone on with, or asked again with more room when it had
-    /// said nothing yet: nobody gets half an answer without knowing.
+    /// said nothing yet: nobody gets half an answer without knowing. Still nothing: once more without
+    /// thinking, then the next model, if there is one.
     async fn call_model(
         &self,
         run: &Run,
@@ -2994,6 +3010,8 @@ impl AgentLoop<'_> {
         let mut apart = spoke_already(&messages);
         let mut continued = 0;
         let mut kept: Option<ModelTurn> = None;
+        // It said nothing at all: it is asked to answer at once.
+        let mut answer_now = false;
         loop {
             // A model that just kept failing is left alone while another one can answer.
             if again.step.is_none()
@@ -3031,6 +3049,7 @@ impl AgentLoop<'_> {
                 // A screen alone: its words say what is on it, and nobody has to be told of a picture.
                 sight::without_pictures(&seen, crate::sights::WORDS_ONLY)
             };
+            let sent = if answer_now { told_to_answer(sent) } else { sent };
             let (micros, tokens) = self.worst_case(cand, &sent, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
@@ -3063,7 +3082,7 @@ impl AgentLoop<'_> {
                 system: Some(self.system.clone()),
                 context: Some(self.context.clone()).filter(|c| !c.is_empty()),
                 reuse_history: self.reuse_history,
-                brief: false,
+                brief: answer_now,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
                 messages: sent,
                 max_tokens: room,
@@ -3270,10 +3289,27 @@ impl AgentLoop<'_> {
                 cost_micros: recorded.cost_micros.unwrap_or(0),
             };
 
+            let nothing = !cancelled
+                && provider_error.is_none()
+                && calls.is_empty()
+                && text.trim().is_empty()
+                && before.is_empty();
             let (status, summary) = if cancelled {
                 (StepStatus::Cancelled, "Stopped at your request.".to_string())
             } else if let Some(e) = &provider_error {
                 (StepStatus::Failed, e.message.clone())
+            } else if nothing {
+                (
+                    StepStatus::Failed,
+                    if cut {
+                        format!(
+                            "{} spent its whole reply thinking and answered nothing.",
+                            cand.model
+                        )
+                    } else {
+                        format!("{} answered nothing.", cand.model)
+                    },
+                )
             } else if cut {
                 (
                     StepStatus::Succeeded,
@@ -3318,6 +3354,20 @@ impl AgentLoop<'_> {
                         calls,
                         cancelled: false,
                     });
+                    continue;
+                }
+            }
+            if nothing {
+                if !answer_now {
+                    answer_now = true;
+                    continue;
+                }
+                if self
+                    .move_on(run, Some(step), "it answered nothing", !tools.is_empty())
+                    .await?
+                {
+                    answer_now = false;
+                    room = MAX_OUTPUT_TOKENS;
                     continue;
                 }
             }

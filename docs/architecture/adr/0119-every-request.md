@@ -33,6 +33,20 @@ small function of our own: they are read by a screen reader and reached with the
 `find_requests` is also a tool of ordinary requests: "find where we talked about the boiler" works in the
 conversation, in the terminal and in a chat app.
 
+### Deleting a request (amended on 2026-12-25)
+
+A person deletes a request of theirs for good, with its answer, its steps and its helpers (`DELETE /runs/{id}`), from the menu
+of the message, the terminal, or by asking the assistant (`delete_requests`, which lists what goes and asks every time,
+unless the person decided otherwise).
+
+- **One request, not the rest of the conversation.** Those before and after it stay. A conversation or a topic left empty goes with
+  the last one; a topic that was pinned stays.
+- **The model no longer reads it.** The words of the topic used to file requests are counted again, and a summary of the conversation
+  that covered it is written again when it is next needed.
+- **What it made stays**: files, tasks, and what was remembered. Each has its own way to be deleted, and somebody who removes a message
+  does not expect to lose a file. What it cost stays too, without the request, or a budget could be emptied by deleting.
+- **Not while it is at work**: it is stopped first. Several are deleted together or not at all.
+
 ## Consequences
 
 - An instance that is updated shows more cards than before: those that left by age come back, not those

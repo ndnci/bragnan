@@ -318,6 +318,9 @@ export const settingsTabs: SettingsTab[] = [
     search: [
       "settings.models",
       "options.models",
+      "options.requests",
+      "options.units.request_limits",
+      "options.units.research",
       "options.units.model_retries",
       "options.units.model_failover",
       "options.units.learning",

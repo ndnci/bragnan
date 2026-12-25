@@ -730,7 +730,11 @@
       "currencyNeeds": "Valitse ensin toinen valuutta.",
       "needsAmount": "Anna määrä, tokenien lukumäärä tai molemmat.",
       "everyoneIntro": "Rajoitukset koko instanssille tai työtilalle, ja ihmisten itselleen asettamat. Kova raja pysäyttää Bragnanin; pehmeä vain varoittaa.",
-      "someone": "Joku muu"
+      "someone": "Joku muu",
+      "oneRequest": {
+        "about": "Mallin vuorot, toiminnot, tokenit ja aputyökalut: pyyntö, joka saavuttaa yhden näistä rajoista, keskeytyy ja kysyy, miten edetä. Ne asetetaan {tab}-välilehdellä, erillään tässä olevista rahasummista.",
+        "open": "Avaa nämä rajat"
+      }
     },
     "usage": {
       "title": "Käyttö, viimeiset {$usageDays} päivää",
@@ -2064,7 +2068,9 @@
       "conclude": "Anna minulle, mitä sinulla on",
       "hint": "Anna sille lisää: yhtä paljon uudelleen kuin instanssi sallii yhdelle pyynnölle. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
       "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta, Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
-      "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta."
+      "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
+      "setting": "Muuta tätä rajaa jokaiselle pyynnölle",
+      "hintAdmin": "Ylläpitäjä voi nostaa sitä jokaiselle pyynnölle {tab}-välilehdellä."
     },
     "reports": {
       "title": "Mitä se jakoi matkan varrella"
@@ -9837,7 +9843,8 @@
       "protocol_error": "Mallin tarjoaja lähetti vastauksen, jota ei voitu ymmärtää. Yritä uudelleen tai valitse toinen malli.",
       "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
       "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
-      "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee."
+      "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee.",
+      "empty_response": "Tämä malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
     },
     "pictures": {
       "blind": "{model} ei lue kuvia",
@@ -9994,7 +10001,8 @@
       "computer_act": "Käytä tietokoneeni hiirtä ja näppäimistöä",
       "app_from_answer": "Tee sovellus vastauksesta",
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
-      "app_page_connect": "Yhdistä sovellus API:iin"
+      "app_page_connect": "Yhdistä sovellus API:iin",
+      "delete_requests": "Poista pyynnöt"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -10121,7 +10129,8 @@
       "computer_act": "Painaa, kirjoittaa ja vierittää tietokoneesi näytöllä, kun olet sallinut sen siellä.",
       "app_from_answer": "Muuttaa vastauksen, jossa on asetuksia tai painikkeita, omaksi sovellukseksesi.",
       "app_page_apis": "Tarkastelee, mitä API:ja sovelluksesi tarvitsevat ja mitkä yhteyksistäsi sopivat.",
-      "app_page_connect": "Valitsee, minkä API-yhteytesi kautta sovellus toimii."
+      "app_page_connect": "Valitsee, minkä API-yhteytesi kautta sovellus toimii.",
+      "delete_requests": "Poistaa valitsemasi menneet pyynnöt vastauksineen."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -10248,7 +10257,8 @@
       "computer_act": "Käyttää tietokoneesi hiirtä ja näppäimistöä edessä olevassa ikkunassa, yksi asia kerrallaan: painaa painiketta, täyttää kentän, kirjoittaa, painaa näppäimiä, vierittää. Se katsoo näyttöä jokaisen jälkeen. Vain jos olet sallinut sen kyseisellä tietokoneella. Se kysyy aina: sinun kyllä, tietokoneella tai Bragnanissa, pätee tähän pyyntöön, enintään {$computerLookMinutes} minuuttia, ja kattaa kaiken, mitä se siellä tekee sen puolesta. Mitä teit itse näillä ohjelmilla, se voi tehdä myös: lähettää, ostaa tai poistaa. Näytöllä oleva nauha kertoo, kun se toimii, ja pysäyttää sen; hiiren liikuttaminen pysäyttää sen myös. Se ei koskaan kirjoita salasanakenttään, ja pysyy poissa tuntemiensa salasananhallintaohjelmien, päätteiden, järjestelmäsi kysymysten ja itse Bragnanin ulkopuolella.",
       "app_from_answer": "Säilyttää keskustelun aiemman vastauksen sovelluksen sivuna sanasta sanaan, kun pyydät sitä. Se on luonnos, jonka vain sinä näet: ennen asennusta sinulta kysytään lupa, eivätkä avaimesi ole koskaan siinä.",
       "app_page_apis": "Listaa API:t, joita asennettujen sovellustesi sivut lukevat tai joihin ne lähettävät tietoja, mitä ne niiltä pyytävät, ja sinun yhteytesi samoihin API:hin. Se ei koskaan näe avaimiasi eikä muuta mitään.",
-      "app_page_connect": "Määrittää asennetun sovelluksen käyttämään omaa yhteyttäsi, vain siihen API:iin, jota varten sovellus on tehty. Hyväksyt sen ensin, ellet ole päättänyt toisin; avaimesi pysyy holvissasi, ja voit valita toisen yhteyden sovelluksen näytöllä."
+      "app_page_connect": "Määrittää asennetun sovelluksen käyttämään omaa yhteyttäsi, vain siihen API:iin, jota varten sovellus on tehty. Hyväksyt sen ensin, ellet ole päättänyt toisin; avaimesi pysyy holvissasi, ja voit valita toisen yhteyden sovelluksen näytöllä.",
+      "delete_requests": "Poistaa pyynnöt, jotka pyydät sitä poistamaan, esimerkiksi kopiot pyynnöstä, jonka lähetit useita kertoja, jokainen vastauksineen ja vaiheineen. Tämä on lopullista, ja se näyttää sinulle listan ensin. Mitä ne loivat, kuten tiedostot tai tehtävät, ja muistosi säilyvät. Se ei voi poistaa pyyntöä, johon se vastaa, eikä sellaista, joka on vielä työn alla."
     }
   },
   "notFound": {
@@ -11145,6 +11155,10 @@
     "models": {
       "title": "Kun malli ei vastaa",
       "intro": "Palveluntarjoaja voi olla ylikuormitettu tai tavoittamattomissa hetken ajan. Bragnan yrittää sitten uudelleen odottaen hieman pidempään joka kerta, ja antaa toisen mallin ottaa ohjat, jos mitään ei tule. Henkilö näkee sen joka kerta."
+    },
+    "requests": {
+      "title": "Mitä yksi pyyntö voi käyttää",
+      "intro": "Pyyntö, joka saavuttaa yhden näistä rajoista, pysähtyy löytämällään ja kysyy, miten edetä. Ne eivät ole rahasummia: ne ovat {tab}-välilehdellä."
     },
     "updates": {
       "title": "Miten päivitykset saapuvat"
@@ -12244,6 +12258,14 @@
       "intro": "Bragnan on ilmainen ja avointa lähdekoodia. Jos siitä on sinulle hyötyä, voit lahjoittaa kerran tai joka kuukausi GitHub Sponsorsissa NDNCI:lle, organisaatiolle, joka tekee sitä.",
       "open": "Tue GitHubissa"
     }
+  },
+  "message": {
+    "options": "Tämän viestin asetukset",
+    "delete": "Poista",
+    "sure": "Poistetaanko tämä pyyntö?",
+    "about": "Viestisi, sen vastaus ja sen vaiheet poistetaan lopullisesti. Mitä se loi, kuten tiedostot tai tehtävät, ja mitä muistan siitä, säilyvät.",
+    "working": "Pysäytä se ennen poistamista.",
+    "deleted": "Pyyntö on poistettu."
   },
   "brief": {
     "title": "Aamukatsaus",

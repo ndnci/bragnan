@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ShownRequest } from "./store";
-import { joined, threadOf, type ThreadRequest } from "./thread";
+import { joined, threadOf, without, type ThreadRequest } from "./thread";
 import { stillOne } from "./threadPlace";
 
 const asked = (n: number, conversation = "c1"): ThreadRequest => ({
@@ -29,6 +29,12 @@ describe("the requests of a thread", () => {
     const known = [asked(1), asked(2), asked(3), asked(4)];
     expect(ids(joined(known, [asked(3), asked(5)]))).toEqual(["r1", "r2", "r3", "r5"]);
     expect(joined(known, [])).toEqual([]);
+  });
+
+  it("leaves out what was deleted since it was read", () => {
+    const list = topic([asked(1), asked(2), asked(3)]);
+    expect(ids(without(list, new Set(["r2"])).requests)).toEqual(["r1", "r3"]);
+    expect(without(list, new Set(["r9"]))).toBe(list);
   });
 
   it("goes on with the one just sent before the server has filed it", () => {

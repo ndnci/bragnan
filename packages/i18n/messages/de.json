@@ -730,7 +730,11 @@
       "currencyNeeds": "Wähle zuerst eine andere Währung.",
       "needsAmount": "Gib einen Betrag, eine Anzahl Tokens oder beides ein.",
       "everyoneIntro": "Limits für die ganze Instanz oder einen Arbeitsbereich und die, die sich Personen selbst gesetzt haben. Ein hartes Limit stoppt Bragnan, ein weiches warnt nur.",
-      "someone": "Eine andere Person"
+      "someone": "Eine andere Person",
+      "oneRequest": {
+        "about": "Modell-Durchläufe, Aktionen, Token und Helfer: Eine Anfrage, die eine dieser Grenzen erreicht, pausiert und fragt, wie es weitergehen soll. Sie werden in {tab} festgelegt, abgesehen von den Geldbeträgen hier.",
+        "open": "Diese Grenzen öffnen"
+      }
     },
     "usage": {
       "title": "Nutzung, letzte {$usageDays} Tage",
@@ -2064,7 +2068,9 @@
       "conclude": "Gib mir, was du hast",
       "hint": "Mehr geben: noch einmal so viel, wie die Instanz einer Anfrage erlaubt. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
       "hintCost": "Es wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Verwaltung, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
-      "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen."
+      "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
+      "setting": "Diese Grenze für jede Anfrage ändern",
+      "hintAdmin": "Ein Administrator kann sie für jede Anfrage erhöhen, in {tab}."
     },
     "reports": {
       "title": "Was es unterwegs geteilt hat"
@@ -9837,7 +9843,8 @@
       "protocol_error": "Der Anbieter dieses Modells hat eine unverständliche Antwort geschickt. Versuche es erneut oder wähle ein anderes Modell.",
       "capability_unsupported": "Dieses Modell kann nicht, was die Anfrage braucht. Wähle ein anderes Modell.",
       "model_without_tools": "Dieses Modell kann keine Werkzeuge benutzen, und die Anfrage braucht welche. Wähle ein anderes Modell.",
-      "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest."
+      "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest.",
+      "empty_response": "Dieses Modell hat keine Antwort geschrieben. Versuche es erneut oder wähle ein anderes Modell."
     },
     "pictures": {
       "blind": "{model} liest keine Bilder",
@@ -9994,7 +10001,8 @@
       "computer_act": "Maus und Tastatur meines Computers verwenden",
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
-      "app_page_connect": "App mit einer API verbinden"
+      "app_page_connect": "App mit einer API verbinden",
+      "delete_requests": "Anfragen löschen"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -10121,7 +10129,8 @@
       "computer_act": "Drückt, schreibt und scrollt auf dem Bildschirm Ihres Computers, wenn Sie es dort erlaubt haben.",
       "app_from_answer": "Verwandelt eine Antwort mit Einstellungen oder Schaltflächen in eine eigene App.",
       "app_page_apis": "Prüft, welche APIs deine Apps benötigen und welche deiner Verbindungen passen.",
-      "app_page_connect": "Wählt, über welche deiner API-Verbindungen eine App läuft."
+      "app_page_connect": "Wählt, über welche deiner API-Verbindungen eine App läuft.",
+      "delete_requests": "Löscht von dir ausgewählte vergangene Anfragen zusammen mit ihren Antworten."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -10248,7 +10257,8 @@
       "computer_act": "Verwendet die Maus und die Tastatur Ihres Computers im vorderen Fenster, eine Sache nach der anderen: einen Knopf drücken, ein Feld ausfüllen, schreiben, Tasten drücken, scrollen. Es schaut nach jedem Schritt auf den Bildschirm. Nur wenn Sie es auf diesem Computer erlaubt haben. Es fragt immer: Ihre Zustimmung, auf dem Computer oder in Bragnan, gilt für diese Anfrage, höchstens {$computerLookMinutes} Minuten, und deckt alles ab, was es dort dafür tut. Was Sie selbst mit diesen Programmen gemacht haben, kann es auch tun: senden, kaufen oder löschen. Ein Band auf dem Bildschirm zeigt an, wann es arbeitet, und stoppt es; das Bewegen der Maus stoppt es ebenfalls. Es schreibt nie in ein Passwortfeld und hält sich von den ihm bekannten Passwortmanagern, Terminals, den Fragen Ihres Systems und Bragnan selbst fern.",
       "app_from_answer": "Behält eine frühere Antwort des Gesprächs Wort für Wort als Seite einer App, wenn du darum bittest. Es ist ein Entwurf, den nur du siehst: Vor der Installation wirst du gefragt, und deine Schlüssel sind nie darin.",
       "app_page_apis": "Listet die APIs auf, die die Seiten deiner installierten Apps lesen oder an die sie senden, was sie dort abfragen, und deine Verbindungen zu denselben APIs. Es sieht deine Schlüssel nie und ändert nichts.",
-      "app_page_connect": "Richtet eine installierte App mit einer deiner eigenen Verbindungen ein, nur zu der API, für die diese App erstellt wurde. Du gibst es zuerst frei, es sei denn, du hast anders entschieden; dein Schlüssel bleibt in deinem Tresor, und du kannst auf dem Bildschirm der App eine andere Verbindung wählen."
+      "app_page_connect": "Richtet eine installierte App mit einer deiner eigenen Verbindungen ein, nur zu der API, für die diese App erstellt wurde. Du gibst es zuerst frei, es sei denn, du hast anders entschieden; dein Schlüssel bleibt in deinem Tresor, und du kannst auf dem Bildschirm der App eine andere Verbindung wählen.",
+      "delete_requests": "Löscht die Anfragen, die du zum Löschen aufforderst, zum Beispiel die Kopien einer Anfrage, die du mehrfach gesendet hast, jeweils mit Antwort und Schritten. Dies ist endgültig, und es zeigt dir zuerst die Liste. Was sie erstellt haben, wie Dateien oder Aufgaben, und deine Erinnerungen bleiben erhalten. Es kann nicht die Anfrage löschen, die es gerade beantwortet, noch eine, die noch in Arbeit ist."
     }
   },
   "notFound": {
@@ -11145,6 +11155,10 @@
     "models": {
       "title": "Wenn ein Modell nicht antwortet",
       "intro": "Ein Anbieter kann kurzzeitig überlastet oder nicht erreichbar sein. Bragnan versucht es dann erneut, wartet jedes Mal etwas länger und lässt ein anderes Modell übernehmen, wenn nichts kommt. Die Person sieht es jedes Mal."
+    },
+    "requests": {
+      "title": "Was eine Anfrage verwenden darf",
+      "intro": "Eine Anfrage, die eine dieser Grenzen erreicht, pausiert mit dem, was sie gefunden hat, und fragt, wie es weitergehen soll. Es handelt sich nicht um Geldbeträge: Diese befinden sich in {tab}."
     },
     "updates": {
       "title": "Wie Updates eintreffen"
@@ -12244,6 +12258,14 @@
       "intro": "Bragnan ist kostenlos und Open Source. Wenn es dir nützt, kannst du einmalig oder jeden Monat über GitHub Sponsors spenden, an NDNCI, die Organisation, die es entwickelt.",
       "open": "Auf GitHub unterstützen"
     }
+  },
+  "message": {
+    "options": "Optionen für diese Nachricht",
+    "delete": "Löschen",
+    "sure": "Diese Anfrage löschen?",
+    "about": "Deine Nachricht, ihre Antwort und ihre Schritte werden endgültig gelöscht. Was sie erstellt hat, wie Dateien oder Aufgaben, und das, woran ich mich von ihr erinnere, bleibt erhalten.",
+    "working": "Stoppe sie, bevor du sie löschst.",
+    "deleted": "Die Anfrage wurde gelöscht."
   },
   "brief": {
     "title": "Morgenbriefing",

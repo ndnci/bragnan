@@ -17,7 +17,7 @@ import { LiveSource } from "./liveSource";
 import { stagesOf, type Stage } from "./runSteps";
 
 const CARDS = ["runs", "board"];
-const TOPIC = ["runs", "topic"];
+export const TOPIC = ["runs", "topic"];
 
 /** The cards of the requests (ADR-0094), the topic asked about last first. */
 export function useCards() {

@@ -730,7 +730,11 @@
       "currencyNeeds": "Velg en annen valuta først.",
       "needsAmount": "Angi et beløp, et antall tokens, eller begge deler.",
       "everyoneIntro": "Grenser for hele instansen eller for et arbeidsområde, og de som folk setter for seg selv. En hard grense stopper Bragnan; en myk grense varsler bare.",
-      "someone": "Noen andre"
+      "someone": "Noen andre",
+      "oneRequest": {
+        "about": "Modellturer, handlinger, tokens og hjelpere: en forespørsel som når en av disse grensene, stopper opp og spør hvordan du skal fortsette. De settes i {tab}, bortsett fra pengebeløpene her.",
+        "open": "Åpne disse grensene"
+      }
     },
     "usage": {
       "title": "Bruk, siste {$usageDays} dager",
@@ -2064,7 +2068,9 @@
       "conclude": "Gi meg det du har",
       "hint": "Gi den mer: like mye til som instansen tillater én forespørsel. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
       "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon, Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
-      "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt."
+      "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
+      "setting": "Endre denne grensen for hver forespørsel",
+      "hintAdmin": "En administrator kan øke den for hver forespørsel, i {tab}."
     },
     "reports": {
       "title": "Hva den delte underveis"
@@ -9837,7 +9843,8 @@
       "protocol_error": "Leverandøren av denne modellen sendte et svar som ikke kunne forstås. Prøv igjen, eller velg en annen modell.",
       "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
       "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
-      "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det."
+      "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det.",
+      "empty_response": "Denne modellen skrev ikke noe svar. Prøv igjen, eller velg en annen modell."
     },
     "pictures": {
       "blind": "{model} leser ikke bilder",
@@ -9994,7 +10001,8 @@
       "computer_act": "Bruk musen og tastaturet på datamaskinen min",
       "app_from_answer": "Lag en app fra et svar",
       "app_page_apis": "Se API-ene en app trenger",
-      "app_page_connect": "Koble en app til en API"
+      "app_page_connect": "Koble en app til en API",
+      "delete_requests": "Slett forespørsler"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -10121,7 +10129,8 @@
       "computer_act": "Trykker, skriver og ruller på skjermen til datamaskinen din, når du har tillatt det der.",
       "app_from_answer": "Gjør et svar med innstillinger eller knapper om til en av appene dine.",
       "app_page_apis": "Ser på hvilke API-er appene dine trenger, og hvilke av tilkoblingene dine som passer.",
-      "app_page_connect": "Velger hvilken av API-tilkoblingene dine en app går gjennom."
+      "app_page_connect": "Velger hvilken av API-tilkoblingene dine en app går gjennom.",
+      "delete_requests": "Sletter tidligere forespørsler du velger, med svarene deres."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -10248,7 +10257,8 @@
       "computer_act": "Bruker musen og tastaturet til datamaskinen din i vinduet foran, én ting om gangen: trykk på en knapp, fyll inn et felt, skriv, trykk på taster, rull. Den ser på skjermen etter hver handling. Bare hvis du har tillatt det på den datamaskinen. Den spør alltid: ditt ja, på datamaskinen eller i Bragnan, gjelder for den forespørselen, {$computerLookMinutes} minutter maks, og dekker alt den gjør der for den. Hva du selv gjorde med disse programmene, kan den også gjøre: sende, kjøpe eller slette. Et bånd på skjermen sier når den jobber, og stopper den; å flytte musen stopper den også. Den skriver aldri i et passordfelt, og holder seg unna passordbehandlerne den kjenner, terminaler, spørsmålene fra systemet ditt og Bragnan selv.",
       "app_from_answer": "Bevarer et tidligere svar i samtalen som siden til en app, ord for ord, når du ber om det. Det er et utkast bare du kan se: du blir spurt før det installeres, og nøklene dine er aldri i det.",
       "app_page_apis": "Lister opp API-ene som sidene til de installerte appene dine leser eller sender til, med hva de ber om, og tilkoblingene dine til de samme API-ene. Det ser aldri nøklene dine, og endrer ingenting.",
-      "app_page_connect": "Setter opp en installert app med en av dine egne tilkoblinger, bare til API-en den appen ble laget for. Du godkjenner det først, med mindre du har bestemt noe annet; nøkkelen din forblir i hvelvet ditt, og du kan velge en annen tilkobling på skjermen til appen."
+      "app_page_connect": "Setter opp en installert app med en av dine egne tilkoblinger, bare til API-en den appen ble laget for. Du godkjenner det først, med mindre du har bestemt noe annet; nøkkelen din forblir i hvelvet ditt, og du kan velge en annen tilkobling på skjermen til appen.",
+      "delete_requests": "Sletter forespørslene du ber den om å slette, for eksempel kopier av en du har sendt flere ganger, hver med sitt svar og sine trinn. Dette er permanent, og den viser deg listen først. Hva de har laget, som filer eller oppgaver, og minnene dine forblir. Den kan ikke slette forespørselen den svarer på, eller en som fortsatt er i arbeid."
     }
   },
   "notFound": {
@@ -11145,6 +11155,10 @@
     "models": {
       "title": "Når en modell ikke svarer",
       "intro": "En leverandør kan være overbelastet eller utilgjengelig et øyeblikk. Bragnan prøver da igjen, venter litt lenger hver gang, og lar en annen modell ta over hvis ingenting kommer. Personen ser det hver gang."
+    },
+    "requests": {
+      "title": "Hva én forespørsel kan bruke",
+      "intro": "En forespørsel som når en av disse grensene, stopper opp med det den fant, og spør hvordan du skal fortsette. De er ikke pengebeløp: de er i {tab}."
     },
     "updates": {
       "title": "Hvordan oppdateringer kommer"
@@ -12244,6 +12258,14 @@
       "intro": "Bragnan er gratis og åpen kildekode. Hvis du har nytte av det, kan du gi én gang eller hver måned på GitHub Sponsors, til NDNCI, organisasjonen som lager det.",
       "open": "Støtt på GitHub"
     }
+  },
+  "message": {
+    "options": "Alternativer for denne meldingen",
+    "delete": "Slett",
+    "sure": "Slette denne forespørselen?",
+    "about": "Meldingen din, svaret og trinnene slettes permanent. Hva den har laget, som filer eller oppgaver, og hva jeg husker fra den, blir værende.",
+    "working": "Stopp den før du sletter den.",
+    "deleted": "Forespørselen er slettet."
   },
   "brief": {
     "title": "Morgenbriefing",
