@@ -603,8 +603,8 @@ mod tests {
                 (true, 2) | (false, 0 | 1) => path,
                 _ => continue,
             };
-            // Where the account's sections start, and the pages before signing in.
-            if ["/account", "/login", "/setup", "/invite", "/import", "/connect"].contains(&first) {
+            // Where the account's sections start, and the pages read without an account.
+            if ["/account", "/login", "/setup", "/invite", "/import", "/connect", "/shared"].contains(&first) {
                 continue;
             }
             if !known(first) {
