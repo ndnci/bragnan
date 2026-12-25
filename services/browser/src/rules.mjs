@@ -114,7 +114,9 @@ export function redact(text, secrets) {
 // Two-step keys shown during a sign-up (ADR-0042): an `otpauth://` address, or a base32 key
 // written out for typing by hand, often in groups ("JBSW Y3DP EHPK 3PXP").
 const OTPAUTH = /otpauth:\/\/[^\s"'<>]+/gi;
-const KEY_RUN = /(?<![A-Za-z0-9])[A-Za-z2-7]{2,8}(?:[ -]?[A-Za-z2-7]{2,8}){1,31}(?![A-Za-z0-9])/g;
+// Read once from end to end: a separator is never a letter of a group, so there is one way only to cut a text. A page
+// chooses what is searched here, and one with a long run of letters must not keep the driver busy for ever.
+const KEY_RUN = /(?<![A-Za-z0-9])[A-Za-z2-7]+(?:[ -][A-Za-z2-7]+)*(?![A-Za-z0-9])/g;
 
 /**
  * Whether a run of base32 characters looks like a two-step key rather than words: 16 to 128
@@ -134,6 +136,42 @@ function looksLikeKey(run) {
   return true;
 }
 
+/** Longest key there is, in groups of three. */
+const MAX_GROUPS = 43;
+
+/**
+ * The keys of a run, which may be a whole sentence with one in it: the run itself, one of its words, or
+ * groups of one size and one case, of which every third one at least has a digit (words rarely do).
+ * @param {string} run @returns {string[]}
+ */
+function keysOf(run) {
+  if (run.length < 16) return [];
+  if (looksLikeKey(run)) return [run];
+  const words = run.split(/[ -]/);
+  /** Where each word starts. @type {number[]} */
+  const at = [];
+  for (let i = 0, from = 0; i < words.length; from += /** @type {string} */ (words[i]).length + 1, i += 1)
+    at.push(from);
+  const word = (/** @type {number} */ i) => words[i] ?? "";
+  const cut = (/** @type {number} */ i, /** @type {number} */ end) =>
+    run.slice(at[i], /** @type {number} */ (at[end - 1]) + word(end - 1).length);
+  const found = [];
+  for (let i = 0; i < words.length;) {
+    const sameCase = word(i) === word(i).toUpperCase() ? /^[A-Z2-7]+$/ : /^[a-z2-7]+$/;
+    let end = i + 1;
+    while (end - i < MAX_GROUPS && word(end).length === word(i).length && sameCase.test(word(end))) end += 1;
+    const digits = words.slice(i, end).filter((w) => /[2-7]/.test(w)).length;
+    if (digits * 3 >= end - i) {
+      // The last group of a key may be shorter; the word after a key is not always one of its groups.
+      const short = word(end).length < word(i).length && sameCase.test(word(end)) && end - i > 1;
+      const key = [...(short ? [cut(i, end + 1)] : []), cut(i, end)].find(looksLikeKey);
+      if (key) found.push(key);
+    }
+    i = end;
+  }
+  return found;
+}
+
 /**
  * The two-step keys in `text`: `otpauth://` addresses and written-out base32 keys.
  * @param {string} text
@@ -141,9 +179,7 @@ function looksLikeKey(run) {
  */
 export function twoFactorKeys(text) {
   const found = [...text.matchAll(OTPAUTH)].map((m) => m[0]);
-  for (const m of text.replace(OTPAUTH, " ").matchAll(KEY_RUN)) {
-    if (looksLikeKey(m[0])) found.push(m[0]);
-  }
+  for (const m of text.replace(OTPAUTH, " ").matchAll(KEY_RUN)) found.push(...keysOf(m[0]));
   return found;
 }
 
@@ -154,7 +190,7 @@ export function twoFactorKeys(text) {
 export function maskKeys(text) {
   return text
     .replace(OTPAUTH, "[two-step key]")
-    .replace(KEY_RUN, (run) => (looksLikeKey(run) ? "[two-step key]" : run));
+    .replace(KEY_RUN, (run) => keysOf(run).reduce((r, key) => r.replace(key, "[two-step key]"), run));
 }
 
 /** For screenshots: elements whose text may hold a key. Sentences do too ("that this will take"). */

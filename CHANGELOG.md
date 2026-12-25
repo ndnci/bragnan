@@ -16,6 +16,8 @@ its Conventional Commits.
   sites leave is encrypted, given back to that site only and never shown to the model; private requests stay out of it.
   **My Bragnan → Assistant → Sites that remember you** has the list, **Forget** and a switch.
 - Pictures of a page no longer cover ordinary sentences taken for two-step keys.
+- A page with a very long run of letters, such as a font written in it, no longer freezes the assistant's browser. Two-step keys in the
+  middle of a sentence are now hidden from the model too.
 
 ### Windows and QR codes
 - **Large windows open on the whole screen.** Administration, My Bragnan, Files, the details of an answer and the other large
