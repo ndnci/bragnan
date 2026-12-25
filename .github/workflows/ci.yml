@@ -492,6 +492,8 @@ jobs:
         run: scripts/vm.sh validate
       - name: Which jobs a run has, what follows a full run, and when a version may be published
         run: sh .github/scripts/test-ci-scripts.sh
+      - name: What Discord is told of a version
+        run: node --test .github/scripts/announce-discord.test.mjs
 
   install:
     needs: changes

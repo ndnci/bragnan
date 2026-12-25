@@ -110,6 +110,27 @@ apps that people installed cannot update themselves any more. `release.yml` sign
 `scripts/desktop-updates.mjs`, which refuses a key that is not the one of the app. Without the secret, the release goes on, with
 a warning and no list.
 
+### Telling a Discord channel
+
+Once everything of a version is published, the last job of `images.yml` posts its section of `CHANGELOG.md` to a Discord
+channel (`announce.yml`). It is optional: without a secret it does nothing, and whatever goes wrong is a warning that never
+fails the release. Set one of these in the secrets of the repository:
+
+| Secrets | Who writes |
+| --- | --- |
+| `DISCORD_BOT_TOKEN` and `DISCORD_RELEASES_CHANNEL_ID` | Your bot. It needs **View Channel**, **Send Messages** and **Embed Links** in that channel, and **Read Message History** so that a job run twice does not post twice. In an announcement channel, the message is also passed on to the servers that follow it. |
+| `DISCORD_RELEASES_WEBHOOK_URL` | The webhook of the channel (its settings, **Integrations**). Used when the bot is not set. |
+
+```sh
+gh secret set DISCORD_BOT_TOKEN
+gh secret set DISCORD_RELEASES_CHANNEL_ID
+```
+
+To see the messages without sending them, run the **Announce** workflow by hand, or
+`node .github/scripts/announce-discord.mjs v0.14.0 --dry-run`. Untick **dry_run** in the workflow to announce a version again.
+
+### Signing by hand
+
 By hand, `bragnan release sign releases.json --key release.key` writes `releases.json.sig`. It
 refuses a list that instances would reject: another schema, a version that is not semantic, a link
 without HTTPS, an unknown channel or rollback value.
