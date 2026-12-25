@@ -1780,7 +1780,9 @@
       "backup_no_room": "Disken har for lite plass igjen til å gjenopprette denne sikkerhetskopien trygt.",
       "private": "En privat samtale deles ikke: ingenting av den er ment å bli værende.",
       "no_answer": "Det er ikke noe svar å dele ennå.",
-      "too_many_links": "Du har allerede mange lenker. Stopp en du ikke lenger trenger først."
+      "too_many_links": "Du har allerede mange lenker. Stopp en du ikke lenger trenger først.",
+      "feature_off": "Dette er slått av her. En administrator kan slå det på i Administrasjon, Funksjoner.",
+      "someone_else": "Denne oppgaven tilhører noen andre."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."

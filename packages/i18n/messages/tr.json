@@ -1780,7 +1780,9 @@
       "backup_no_room": "Bu yedeği güvenli bir şekilde geri yüklemek için diskte çok az yer kaldı.",
       "private": "Özel bir konuşma paylaşılmaz: hiçbir şeyin kalması amaçlanmamıştır.",
       "no_answer": "Henüz paylaşılacak bir cevap yok.",
-      "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun."
+      "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun.",
+      "feature_off": "Bu özellik burada kapalı. Bir yönetici, Yönetim, Özellikler bölümünden açabilir.",
+      "someone_else": "Bu görev başka birine ait."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."

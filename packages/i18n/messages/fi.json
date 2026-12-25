@@ -1780,7 +1780,9 @@
       "backup_no_room": "Levytilaa on liian vähän tämän varmuuskopion turvalliseen palauttamiseen.",
       "private": "Yksityistä keskustelua ei jaeta: siitä ei ole tarkoitus jäädä mitään.",
       "no_answer": "Jaettavaa vastausta ei ole vielä.",
-      "too_many_links": "Sinulla on jo paljon linkkejä. Lopeta ensin yksi, jota et enää tarvitse."
+      "too_many_links": "Sinulla on jo paljon linkkejä. Lopeta ensin yksi, jota et enää tarvitse.",
+      "feature_off": "Tämä on poistettu käytöstä täällä. Ylläpitäjä voi ottaa sen käyttöön hallinnassa, ominaisuuksissa.",
+      "someone_else": "Tämä tehtävä kuuluu jollekin toiselle."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."

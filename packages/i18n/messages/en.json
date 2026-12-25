@@ -1780,7 +1780,9 @@
       "backup_no_room": "The disk has too little room left to restore this backup safely.",
       "private": "A private conversation is not shared: nothing of it is meant to stay.",
       "no_answer": "There is no answer to share yet.",
-      "too_many_links": "You have many links already. Stop one you no longer need first."
+      "too_many_links": "You have many links already. Stop one you no longer need first.",
+      "feature_off": "This is turned off here. An administrator can turn it on in Administration, Features.",
+      "someone_else": "This task belongs to someone else."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."

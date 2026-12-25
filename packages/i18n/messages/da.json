@@ -1780,7 +1780,9 @@
       "backup_no_room": "Disken har for lidt plads tilbage til at gendanne denne sikkerhedskopi sikkert.",
       "private": "En privat samtale deles ikke: intet af den er ment til at blive.",
       "no_answer": "Der er endnu intet svar at dele.",
-      "too_many_links": "Du har allerede mange links. Stop et, du ikke længere har brug for, først."
+      "too_many_links": "Du har allerede mange links. Stop et, du ikke længere har brug for, først.",
+      "feature_off": "Dette er slået fra her. En administrator kan slå det til under Administration, Funktioner.",
+      "someone_else": "Denne opgave tilhører en anden."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
