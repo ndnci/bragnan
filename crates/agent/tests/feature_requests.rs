@@ -32,6 +32,15 @@ fn registry(client: Option<&SandboxClient>) -> Registry {
         .with_feature_requests()
 }
 
+/// What the cards under the answer propose.
+async fn cards(db: &Db, job: &RunJob) -> Vec<String> {
+    sqlx::query_scalar("SELECT kind || ' ' || target FROM proposals WHERE run_id = $1")
+        .bind(job.run_id)
+        .fetch_all(db.system())
+        .await
+        .unwrap()
+}
+
 async fn people(db: &Db) -> (Scope, Scope) {
     let tenant = Uuid::now_v7();
     (
@@ -228,16 +237,19 @@ async fn nothing_is_asked_when_refused_already_on_or_impossible() {
     run(&db, &tools, &job).await;
     assert!(pending(&db, ada).await.is_none());
 
-    // Without a sandbox, an administrator installs it in Administration: nothing to approve here.
+    // Without a sandbox, an administrator installs it in Administration: nothing to approve here, a card
+    // under the answer proposes it.
     let tools = registry(None);
     let ask = r#"[[tool:request_feature {"feature":"code","reason":"To compute"}]]"#;
     let job = run_job(&db, admin, ask).await;
     run(&db, &tools, &job).await;
     assert!(pending(&db, admin).await.is_none());
+    assert_eq!(cards(&db, &job).await, ["part sandbox"]);
     // Anyone else can ask them to.
     let job = run_job(&db, ada, ask).await;
     run(&db, &tools, &job).await;
     assert_eq!(pending(&db, ada).await.unwrap().tool, REQUEST);
+    assert!(cards(&db, &job).await.is_empty());
 }
 
 #[tokio::test]

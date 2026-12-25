@@ -119,11 +119,19 @@ impl Feature {
         app_links::section(section).map(|path| (section, path))
     }
 
+    /// The part of the server that brings it whole: an administrator gets its card at once.
+    pub const fn part(self) -> Option<&'static str> {
+        match self {
+            Self::Code => Some("part.sandbox"),
+            Self::Voice => Some("part.voice"),
+            _ => None,
+        }
+    }
+
     /// What `propose_setting` calls it, for what an administrator sets up (ADR-0140).
     pub fn proposed_as(self) -> Option<&'static str> {
         Some(match self {
-            Self::Code => "part.sandbox",
-            Self::Voice => "part.voice",
+            Self::Code | Self::Voice => return self.part(),
             Self::Search => "web_search, or part.search for one on this server",
             Self::ChatApp => "telegram, slack… : find_settings has them all",
             _ => return None,
