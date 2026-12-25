@@ -883,11 +883,14 @@ body:has(.speech-line) .bar-shortcuts {
 /* On a phone, what was asked is a message the person sent, its tail on their side. */
 @media (max-width: 639px), (max-height: 480px) {
   .run-question > .asked-tools {
-    inset-inline: auto calc(100% + 4px);
+    top: 100%;
+    inset-inline: auto 0;
+    translate: none;
   }
   .run-question {
     align-self: flex-end;
-    max-width: calc(100% - 47px);
+    max-width: calc(100% - 23px);
+    margin-block-end: 24px;
     margin-inline-end: 7px;
     padding: 8px 14px;
     border-radius: 20px;
@@ -1144,6 +1147,15 @@ body:has(.speech-line) .bar-shortcuts {
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+/* On a phone its menu is under it: beside it, it would take the width of the words. */
+@media (max-width: 639px), (max-height: 480px) {
+  .asked {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 0;
+    margin-block-end: 4px;
+  }
 }
 .asked ~ .sent-files {
   align-self: flex-end;
