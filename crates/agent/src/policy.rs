@@ -15,6 +15,8 @@
 //! Rules are written only by the user, through the API (My Bragnan → Permissions) or by answering an
 //! approval with "remember". No tool can write them (see `tools::Registry::register`).
 
+use bragnan_computer::order::ACTS;
+use bragnan_computer::rights::HOLDS;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{Scope, Tx, db_err, sqlx};
@@ -125,10 +127,17 @@ pub async fn read_outside_content(tx: &mut Tx, root: Uuid, tools: &[String]) -> 
                      WHERE r.id = $1)
              OR EXISTS (
                     SELECT 1 FROM runs r JOIN automation_runs ar ON ar.id = r.automation_run_id
-                     WHERE r.id = $1 AND ar.outside_content)",
+                     WHERE r.id = $1 AND ar.outside_content)
+             -- Written in a chat while Bragnan used the person's mouse and keyboard: it may have written it there itself.
+             OR EXISTS (
+                    SELECT 1 FROM runs r JOIN chat_runs c ON c.run_id = r.id
+                      JOIN computer_orders o ON o.user_id = r.user_id AND starts_with(o.line, $3)
+                     WHERE r.id = $1 AND o.taken_at BETWEEN r.created_at - make_interval(secs => $4) AND r.created_at)",
     )
     .bind(root)
     .bind(tools)
+    .bind(ACTS)
+    .bind(HOLDS.as_secs_f64())
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)

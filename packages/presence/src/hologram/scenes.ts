@@ -158,6 +158,7 @@ export const SCENE_OF_TOOL = {
   computer_change: "write",
   computer_run: "code",
   computer_look: "browser",
+  computer_act: "act",
 
   github_repos: "github",
   github_read: "github",

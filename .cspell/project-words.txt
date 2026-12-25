@@ -915,6 +915,9 @@ randr
 atspi
 uiautomation
 xcap
+enigo
+polkit
+pinentry
 bravesoftware
 cscript
 doas
@@ -954,3 +957,8 @@ xsessionrc
 keccak
 minisign
 pkexec
+tilda
+rofi
+wofi
+dmenu
+krunner

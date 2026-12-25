@@ -2998,6 +2998,7 @@ test("my computers: connect one, see what it allows there, and disconnect it", a
         folders: [{ path: "/home/ada/Documents", write: true, ask: "here" }],
         programs: [{ path: "/usr/bin/git", ask: "app" }],
         screen: "here",
+        hands: "app",
       },
     },
   });
@@ -3006,7 +3007,10 @@ test("my computers: connect one, see what it allows there, and disconnect it", a
   await dialog.getByRole("button", { name: "Done", exact: true }).click();
 
   const computers = settings.getByRole("list", { name: "My computers" });
-  await expect(computers).toContainText("1 folder, 1 program · It may see the screen", { timeout: 20_000 });
+  await expect(computers).toContainText(
+    "1 folder, 1 program · It may see the screen · It may use the mouse and the keyboard",
+    { timeout: 20_000 },
+  );
   await computers.getByRole("button", { name: /Ada's server/ }).click();
   await expect(page).toHaveURL(/\/account\/computers\/[0-9a-f-]+/);
   const allowed = settings.getByRole("list", { name: "What you allow there" });
@@ -3014,7 +3018,10 @@ test("my computers: connect one, see what it allows there, and disconnect it", a
   await expect(allowed).toContainText("Read and change · asks you on the computer each time");
   await expect(allowed).toContainText("Start this program · asks you in Bragnan each time");
   await expect(allowed.getByRole("listitem").filter({ hasText: "See the screen" })).toContainText(
-    "asks you on the computer each time",
+    "asks you on the computer, once for each request",
+  );
+  await expect(allowed.getByRole("listitem").filter({ hasText: "Mouse and keyboard" })).toContainText(
+    "asks you on the computer, once for each request",
   );
   await expect(settings.getByText("Nothing yet.", { exact: true })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/computer.png" });

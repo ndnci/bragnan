@@ -57,6 +57,10 @@ pub struct Rights {
     /// See the screen.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub screen: Option<Ask>,
+    /// Use the mouse and the keyboard, on what the screen shows: nothing without [`Rights::screen`], and never
+    /// without a question ([`Ask::Never`] counts as the app).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hands: Option<Ask>,
 }
 
 /// What becomes of an order.
@@ -83,6 +87,15 @@ impl Rights {
             .max_by_key(|f| f.path.components().count())
     }
 
+    /// Who is asked before the mouse and the keyboard are used. A picture of the screen comes back with each act:
+    /// when that is asked on the computer, so is this.
+    pub fn asks_for_hands(&self) -> Option<Ask> {
+        Some(match (self.screen?, self.hands?) {
+            (Ask::Here, _) | (_, Ask::Here) => Ask::Here,
+            _ => Ask::App,
+        })
+    }
+
     /// What the rights say of an order, before anything is touched.
     pub fn decide(&self, order: &Order) -> Decision {
         let mut asks = Vec::new();
@@ -101,6 +114,8 @@ impl Rights {
         match order.what {
             What::Rights {} => return Decision::Go,
             What::Look {} => asks.extend(self.screen),
+            // What it does is seen: without the screen, there is no hand.
+            What::Act { .. } => asks.extend(self.asks_for_hands()),
             _ => {}
         }
         if asks.is_empty() {
@@ -144,6 +159,7 @@ mod tests {
                 ask,
             }],
             screen: Some(ask),
+            hands: Some(ask),
         }
     }
 
@@ -167,6 +183,33 @@ mod tests {
         }
     }
 
+    fn press() -> What {
+        What::Act {
+            act: crate::order::Act::Press {
+                item: 1,
+                name: "Send".into(),
+            },
+        }
+    }
+
+    #[test]
+    fn the_hands_need_the_screen_and_always_a_question() {
+        let mut r = rights(Ask::Never);
+        let mut asked = order(press());
+        assert_eq!(r.decide(&asked), Decision::Unapproved);
+        asked.approved = true;
+        assert_eq!(r.decide(&asked), Decision::Go);
+        r.hands = Some(Ask::Here);
+        assert_eq!(r.decide(&asked), Decision::AskHere);
+        (r.screen, r.hands) = (Some(Ask::Here), Some(Ask::App));
+        assert_eq!(r.decide(&asked), Decision::AskHere, "each act shows the screen");
+        assert_eq!(r.asks_for_hands(), Some(Ask::Here), "and it is said");
+        r.screen = None;
+        assert_eq!(r.decide(&asked), Decision::Refused);
+        (r.screen, r.hands) = (Some(Ask::Never), None);
+        assert_eq!(r.decide(&asked), Decision::Refused);
+    }
+
     #[test]
     fn nothing_is_allowed_at_first() {
         for what in [
@@ -174,6 +217,7 @@ mod tests {
             write("/home/ada/a"),
             run("/usr/bin/git", "/home/ada"),
             What::Look {},
+            press(),
         ] {
             assert_eq!(Rights::default().decide(&order(what)), Decision::Refused);
         }

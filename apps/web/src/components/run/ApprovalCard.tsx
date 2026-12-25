@@ -128,7 +128,10 @@ export function ApprovalCard({
           <p className="m-0 text-[11px] text-muted">{t("handover.hint")}</p>
         </div>
       )}
-      {first.risk === "critical" && <p className="m-0 text-[11px] text-muted">{t("everyTime")}</p>}
+      {/* Not beside a yes that holds for the whole request, which says how long. */}
+      {first.risk === "critical" && !first.shown.some((s) => s.name === "for_minutes") && (
+        <p className="m-0 text-[11px] text-muted">{t("everyTime")}</p>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         {asked.length > 1 && (
           <Anchor component="button" type="button" size="11px" onClick={() => setOneByOne((v) => !v)}>

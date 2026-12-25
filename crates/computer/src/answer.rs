@@ -117,6 +117,20 @@ pub enum Failed {
     Locked,
     #[error("a password manager is open and its window cannot be hidden on this system: close it first")]
     Secret,
+    #[error("what is on the screen is not what was looked at any more: look again")]
+    Changed,
+    #[error("the person used the mouse since: look again")]
+    Moved,
+    #[error("it is a field for a password")]
+    Password,
+    #[error(
+        "this window stays out of reach: a password manager, a terminal, the system's own questions, or Bragnan"
+    )]
+    Closed,
+    #[error("its program does not say where the cursor is: what is typed could go in a field for a password")]
+    Unsure,
+    #[error("this system lets Bragnan reach only what has a number and a name")]
+    OnlyItems,
     #[error("{said}")]
     System { said: String },
 }

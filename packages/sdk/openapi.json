@@ -38639,6 +38639,17 @@
               "$ref": "#/components/schemas/ComputerFolder"
             }
           },
+          "hands": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ComputerAsk",
+                "description": "Using the mouse and the keyboard; absent when it is not allowed."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "programs": {
             "type": "array",
             "items": {
@@ -38713,6 +38724,10 @@
           },
           "rights": {
             "$ref": "#/components/schemas/ComputerRights"
+          },
+          "starts": {
+            "type": "boolean",
+            "description": "Its program has just started: it will never answer the orders that were taken before."
           },
           "system": {
             "type": "string",

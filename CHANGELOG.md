@@ -34,6 +34,10 @@ its Conventional Commits.
   first, chosen in the app under **This computer → Screen**, on Linux and Windows. One yes holds for one request, 15 minutes at
   most. The windows of password managers are covered before the picture leaves your computer, you can open the very picture it
   got, and it is deleted when the request ends.
+- **Bragnan can use the mouse and the keyboard for you**, on what your screen shows: press, fill in, write, scroll. Off at first,
+  chosen under **This computer → Mouse and keyboard**, on Linux and Windows. You are always asked, once for a request. A band at
+  the top of the screen says when it does; its **Stop** button, Ctrl+Alt+B or simply moving the mouse stops it. It never writes a
+  password, and stays out of password managers, terminals and Bragnan itself. On Wayland, it is on trial: buttons and fields only.
 - **My Bragnan → My computers**, also on the phone: which ones are connected, what each one allows, what was done there, and
   **Disconnect**.
 

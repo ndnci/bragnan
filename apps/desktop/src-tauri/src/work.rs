@@ -14,7 +14,7 @@ use bragnan_computer::choose::runs_anything;
 use bragnan_computer::follow::{self, Computer, Person, QUESTION};
 use bragnan_computer::journal;
 use bragnan_computer::link::{self, Ended};
-use bragnan_computer::order::{Order, What, kind};
+use bragnan_computer::order::{Act, Order, What, kind};
 use bragnan_computer::rights::{Ask, HOLDS, Rights};
 use bragnan_computer::said::{Said, on_a_line, path};
 use bragnan_paired::Program;
@@ -22,15 +22,16 @@ use bragnan_paired::http::Client;
 use bragnan_paired::store::Store;
 use serde::Serialize;
 use tauri::async_runtime::JoinHandle;
-use tauri::{AppHandle, Manager as _, WebviewUrl, WebviewWindowBuilder, WindowEvent};
+use tauri::{AppHandle, LogicalSize, Manager as _, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 use tauri_plugin_dialog::DialogExt as _;
 use time::format_description::well_known::Rfc3339;
 use tokio::sync::oneshot;
+use uuid::Uuid;
 
 use crate::desk::{Desk, held, host};
 use crate::home::{Trouble, computer_name};
 use crate::texts::{filled, text};
-use crate::{notes, screen, tray, window};
+use crate::{band, notes, screen, tray, window};
 
 pub static COMPUTER: Program = Program {
     agent: concat!("bragnan-desktop-computer/", env!("CARGO_PKG_VERSION")),
@@ -48,6 +49,8 @@ const QUIET: Duration = Duration::from_secs(600);
 const LINES: usize = 50;
 /// The window that asked takes this long to leave the screen.
 const LEAVES: Duration = Duration::from_millis(400);
+/// A window shows what became of it after this.
+const SETTLES: Duration = Duration::from_millis(600);
 
 /// Bragnan working for one instance.
 struct Served {
@@ -73,6 +76,8 @@ pub struct Works {
     /// A program that runs whatever it is given: the person is told before it is allowed.
     doubt: Mutex<Option<(String, PathBuf)>>,
     waiting: Mutex<Vec<Waiting>>,
+    /// There is one mouse and one keyboard, for every instance.
+    hands: tokio::sync::Mutex<()>,
     asked: AtomicU64,
     /// What is being done now, by instance.
     now: Mutex<HashMap<String, String>>,
@@ -95,6 +100,17 @@ pub struct Here {
     app: AppHandle,
     id: String,
     host: String,
+    /// What a request saw last, for what it does next.
+    last: Mutex<Option<(Uuid, screen::Last)>>,
+}
+
+impl Here {
+    async fn seen(&self, request: Uuid) -> Result<Screen, Failed> {
+        held(&self.last).take();
+        let (seen, last) = screen::look().await?;
+        *held(&self.last) = Some((request, last));
+        Ok(seen)
+    }
 }
 
 /// What an instance asks, as the window shows it.
@@ -178,30 +194,76 @@ impl Person for Here {
         window::changed(&self.app);
     }
 
-    async fn look(&self) -> Result<Screen, Failed> {
+    async fn look(&self, request: Uuid) -> Result<Screen, Failed> {
         tokio::time::sleep(LEAVES).await;
-        screen::look().await
+        self.seen(request).await
     }
+
+    async fn act(&self, request: Uuid, act: &Act) -> Result<Screen, Failed> {
+        let works = works(&self.app);
+        let _one = works.hands.lock().await;
+        // A question is there for the person: nothing moves or types while they read it.
+        if !held(&works.waiting).is_empty() {
+            return Err(Failed::Changed);
+        }
+        let last = held(&self.last)
+            .clone()
+            .filter(|(of, _)| *of == request)
+            .ok_or(Failed::Changed)?
+            .1;
+        band::shows(&self.app, &self.id, &self.host, last.place())
+            .map_err(|e| Failed::System { said: e.to_string() })?;
+        tokio::time::sleep(LEAVES).await;
+        band::there(&self.app).await?;
+        screen::act(last, act).await?;
+        tokio::time::sleep(SETTLES).await;
+        // It was done, whatever can be seen of it.
+        Ok(self.seen(request).await.unwrap_or_default())
+    }
+
+    fn lends(&self, until: Option<Instant>) {
+        match until {
+            Some(_) => {
+                // They answered here, or in their browser: the pointer moved for that.
+                if let Some((_, last)) = held(&self.last).as_mut() {
+                    last.answered();
+                }
+            }
+            None => band::leaves_for(&self.app, &self.id),
+        }
+    }
+}
+
+/// As high as the question needs: a yes is given on what was seen whole.
+fn room(question: &Question) -> LogicalSize<f64> {
+    let height = match (&question.said.act, &question.said.text) {
+        (_, Some(_)) => 660.0,
+        (Some(_), None) => 580.0,
+        (None, None) => 480.0,
+    };
+    LogicalSize::new(520.0, height)
 }
 
 /// Shows the first question, or closes the window when there is none.
 fn questions(app: &AppHandle) {
-    let any = !held(&works(app).waiting).is_empty();
+    let first = held(&works(app).waiting).first().map(|w| room(&w.question));
     let shown = app.get_webview_window(QUESTIONS);
-    match (any, shown) {
-        (false, Some(window)) => {
+    match (first, shown) {
+        (None, Some(window)) => {
             window.destroy().ok();
         }
-        (true, Some(window)) => {
+        (Some(size), Some(window)) => {
+            window.set_size(size).ok();
             window::tell_page(app, QUESTIONS);
             window.show().ok();
         }
-        (true, None) => {
+        (Some(size), None) => {
             let Ok(window) =
                 WebviewWindowBuilder::new(app, QUESTIONS, WebviewUrl::App("question.html".into()))
                     .title("Bragnan")
-                    .inner_size(520.0, 460.0)
-                    .min_inner_size(360.0, 320.0)
+                    .inner_size(size.width, size.height)
+                    .min_inner_size(360.0, 400.0)
+                    .prevent_overflow()
                     .always_on_top(true)
                     .center()
                     .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
@@ -219,7 +281,7 @@ fn questions(app: &AppHandle) {
                 }
             });
         }
-        (false, None) => {}
+        (None, None) => {}
     }
 }
 
@@ -289,6 +351,7 @@ async fn serve(app: AppHandle, id: String, store: Store, folder: PathBuf) {
                     app: app.clone(),
                     id: id.clone(),
                     host: host(&session.url),
+                    last: Mutex::default(),
                 };
                 let computer = match Computer::open(&folder, known, here) {
                     Ok(computer) => Arc::new(computer),
@@ -378,6 +441,18 @@ pub fn start_again(app: &AppHandle) {
     each(app, Computer::start_again, follow::unpause);
 }
 
+/// Takes the mouse and the keyboard back: more is asked again, and all the rest goes on.
+pub fn take_back(app: &AppHandle) {
+    let all: Vec<_> = held(&works(app).served)
+        .values()
+        .filter_map(|s| s.computer.clone())
+        .collect();
+    for computer in all {
+        computer.take_back();
+    }
+    band::leaves(app);
+}
+
 fn each(app: &AppHandle, there: impl Fn(&Computer<Here>) -> Result<()>, away: impl Fn(&Path) -> Result<()>) {
     let all: Vec<_> = held(&works(app).served)
         .values()
@@ -417,6 +492,8 @@ pub struct Look {
     /// What is particular to this system, as a text of the page.
     screen_note: Option<&'static str>,
     screen_minutes: u64,
+    hands: Option<Ask>,
+    hands_note: Option<&'static str>,
     /// The rights cannot be read: nothing is allowed.
     broken: bool,
     lines: Vec<Line>,
@@ -472,13 +549,26 @@ fn screen_note() -> Option<&'static str> {
     }
 }
 
+fn hands_note(rights: &Rights) -> Option<&'static str> {
+    if !screen::POSSIBLE {
+        Some("handsMac")
+    } else if rights.screen.is_none() {
+        Some("handsFirst")
+    } else if cfg!(target_os = "linux") && std::env::var_os("WAYLAND_DISPLAY").is_some() {
+        Some("handsWayland")
+    } else {
+        None
+    }
+}
+
 #[tauri::command]
 pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
     let desk = app.state::<Desk>();
     let session = desk.store(&id).and_then(|s| s.load()).map_err(|_| "unknown")?;
     let (store, folder) = own(&desk, &id).map_err(|_| "unknown")?;
     let works = works(&app);
-    let rights = Rights::load(&folder);
+    let computer = held(&works.served).get(&id).and_then(|s| s.computer.clone());
+    let rights = computer.map_or_else(|| Rights::load(&folder), |c| c.rights());
     let broken = rights.is_err();
     let rights = rights.unwrap_or_default();
     let journal = journal::read(&folder).ok();
@@ -516,6 +606,8 @@ pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
         screen: rights.screen,
         screen_note: screen_note(),
         screen_minutes: HOLDS.as_secs() / 60,
+        hands: rights.asks_for_hands(),
+        hands_note: hands_note(&rights),
         broken,
         lines: journal
             .into_iter()
@@ -570,9 +662,14 @@ fn change(app: &AppHandle, id: &str, change: impl FnOnce(&mut Rights) -> Result<
     let works = works(app);
     let _one = held(&works.choosing);
     let (_, folder) = own(&app.state::<Desk>(), id).map_err(|_| "unknown")?;
-    let mut rights = Rights::load(&folder).map_err(|_| "rights")?;
+    let computer = held(&works.served).get(id).and_then(|s| s.computer.clone());
+    let now = computer
+        .as_ref()
+        .map_or_else(|| Rights::load(&folder), |c| c.rights());
+    let mut rights = now.map_err(|_| "rights")?;
     change(&mut rights).map_err(|_| "not_allowed")?;
-    rights.save(&folder).map_err(|_| "unknown")?;
+    let kept = computer.map_or_else(|| rights.save(&folder), |c| c.choose(&rights));
+    kept.map_err(|_| "unknown")?;
     window::changed(app);
     Ok(())
 }
@@ -651,6 +748,22 @@ pub fn work_screen(app: AppHandle, id: String, ask: Option<Ask>) -> Result<(), T
     }
     change(&app, &id, |rights| {
         rights.screen = ask;
+        if ask.is_none() {
+            // Allowed again, the eyes would bring the hands back with them.
+            rights.hands = None;
+        }
+        Ok(())
+    })
+}
+
+/// Whether the mouse and the keyboard may be used on what the screen shows, and who is asked: somebody always is.
+#[tauri::command]
+pub fn work_hands(app: AppHandle, id: String, ask: Option<Ask>) -> Result<(), Trouble> {
+    if ask == Some(Ask::Never) || (ask.is_some() && !screen::POSSIBLE) {
+        return Err("not_allowed");
+    }
+    change(&app, &id, |rights| {
+        rights.hands = ask.filter(|_| rights.screen.is_some());
         Ok(())
     })
 }
@@ -716,9 +829,14 @@ mod tests {
             "delete",
             "run",
             "look",
+            "act",
         ] {
+            assert!(texts["work"]["did"]["put_back"].is_string());
             assert!(texts["ask"][kind].is_string(), "{kind}");
             assert!(texts["work"]["did"][kind].is_string(), "{kind}");
+        }
+        for act in ["press", "fill", "click", "type", "keys", "scroll"] {
+            assert!(texts["ask"]["first"][act].is_string(), "{act}");
         }
         for word in [
             "done",

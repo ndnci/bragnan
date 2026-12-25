@@ -157,6 +157,7 @@
     "text_only": "Ici, je lis les messages écrits. Envoyez photos, notes vocales et fichiers depuis l’app Bragnan.",
     "bad_button": "Ce bouton n’est pas valide.",
     "approvals_off": "Les validations depuis cette conversation sont désactivées. Répondez dans l’app Bragnan.",
+    "approvals_hands": "Votre assistant utilise la souris et le clavier de votre ordinateur, où cette discussion peut être ouverte. Répondez dans l’app Bragnan.",
     "asks": "Votre assistant demande : {summary}",
     "waits": "Votre assistant attend votre accord dans l’app Bragnan : {summary}",
     "allow": "Autoriser",

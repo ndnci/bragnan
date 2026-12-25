@@ -677,6 +677,14 @@ takes the instance and gives orders to the computers connected to it.
   that Bragnan does not know, or the panel that an extension opens in a browser, shows. The instance keeps the last picture
   only, outside the logs of the database and its backups, until the request ends (`crates/agent/src/sights.rs`); only its
   person can open it, and not with an API token.
+- Using the mouse and the keyboard is another right, always asked (ADR-0147), which a page on the screen could try to
+  profit from. An act is done only on what the last look of the same request showed, compared on the computer
+  (`apps/desktop/src-tauri/src/screen/hands.rs`) before each step; never in a password field, a password manager, a terminal,
+  what starts programs, a question of the system or Bragnan itself, and never with the keys of the system (`Keys::read` in `crates/computer/src/order.rs`). A
+  band shows it and stops it, and so does moving the mouse, except on Wayland, where no program knows of it. The rights are
+  kept in memory once they were lent: writing their file from another program changes nothing. An act is never approved in a
+  chat app. What stays: inside an open program, during an accepted request, the assistant can do what its person can, such as
+  writing a file that a program starts later.
 - What comes from a computer is outside content, with a limit of size.
 - Paths are resolved with their links, as the disk writes them, and opened inside the allowed folder; `..`, a link, or
   a link changed between the check and the opening do not leave it (`crates/computer/src/files.rs`). Deleting uses the

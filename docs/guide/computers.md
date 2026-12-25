@@ -1,7 +1,8 @@
 # Bragnan working on your computer
 
 Your assistant can work on your own computer: find a file, sort a folder of pictures, bring a document into your
-Files, start a program and read what it answers, look at your screen to help you with what you have open. It does so only
+Files, start a program and read what it answers, look at your screen to help you with what you have open, and use the mouse
+and the keyboard there. It does so only
 on a computer you connected, in the folders you chose, with the programs you chose
 ([ADR-0144](../architecture/adr/0144-bragnan-on-your-own-computer.md)).
 
@@ -21,7 +22,8 @@ There are two ways. Both can be used on the same computer.
 
 1. [Install the app and connect it](desktop.md#install-it) to your Bragnan.
 2. Open **This computer** in the menu of the icon by the clock, and turn it on.
-3. Add the folders and programs that your assistant may use, and choose whether it may see your screen.
+3. Add the folders and programs that your assistant may use, and choose whether it may see your screen, and use the mouse and
+   the keyboard.
 
 ### Without a window
 
@@ -51,7 +53,9 @@ With “not each time”, a change is still asked in Bragnan once the request ha
 page, an email, a file. This is known for one request at a time: when you go on from an answer that was made with a
 page, look at what is asked. Several files that go together are asked in one question.
 
-For the screen, one yes holds for the request you gave it for, 15 minutes at most: helping you often takes several looks.
+For the screen, one yes holds for the request you gave it for, 15 minutes at most: helping you often takes several looks. It is
+the same for the mouse and the keyboard, where “not each time” does not exist: you are always asked. When the
+screen is asked for on the computer, so are they: each step shows the screen.
 
 ## What it can do
 
@@ -59,8 +63,9 @@ For the screen, one yes holds for the request you gave it for, 15 minutes at mos
   file, copy one of your Files there, make a folder, move, rename. What it deletes goes to the bin of the computer.
 - **Programs**: start one you allowed, with its arguments, and read what it answers. There is no command line. When it
   ends, what it left running ends too.
-
-- **Screen**: see what it shows, when you ask for help with it. The next section says how.
+- **Screen**: see what it shows, when you ask for help with it. [Your screen](#your-screen) says how.
+- **Mouse and keyboard**: press, fill in, write and scroll on what the screen shows.
+  [The mouse and the keyboard](#the-mouse-and-the-keyboard) says how.
 
 **A program is not held inside your folders.** It opens whatever you can open, as when you start it yourself. Many
 also run other commands when they are asked to: `bash` and `python`, but also `git`, `make` or `npm`. The computer
@@ -104,6 +109,45 @@ allowed it under **This computer → Screen**. It is off at first.
 | macOS | Not yet: macOS forgets this permission at each update of an app that is not signed |
 
 It needs [the app](desktop.md): `bragnan computer` has no screen to show.
+
+## The mouse and the keyboard
+
+Ask “fill in this form with my address” or “export this as a PDF”: your assistant does it in the window you have in front, if
+you allowed it under **This computer → Mouse and keyboard**. It is off at first, and needs the screen to be allowed.
+
+1. It looks at the screen, then asks you. The question says what it does first.
+2. Your yes holds for that request, 15 minutes at most, and covers all it does there for it.
+3. It does one thing at a time, and looks at the screen after each one.
+
+**Stay at your computer while it works.** In an open program it can do what you can: send, buy, delete. A page may also try to
+mislead it. A band at the top of the screen says that it works, and you stop it with:
+
+- the **Stop** button of the band;
+- **Ctrl+Alt+B**, from any program (not on Wayland);
+- the mouse: as soon as you move it, Bragnan stops, and asks you again before it goes on (not on Wayland, where no program
+  knows that you move it).
+
+What it never does:
+
+- write in a password field: it asks you to do it;
+- touch a password manager, a terminal, the menu or the search that start programs, a question of your system (such as the one
+  for your administrator password), or
+  Bragnan itself, where you approve things. To use the mouse in a browser, put another page than Bragnan in front;
+- press the keys of your system: its menu, Alt+Tab, Ctrl+Alt with another key;
+- write in a program that does not say where its cursor is: it could be a password field;
+- take your yes from a chat app: it may be open on that very screen. Answer in Bragnan, or on the computer.
+
+An editor or a file manager can change files that your computer starts later. Lend the mouse for what you ask, in the programs
+you have open for it, and watch what it does.
+
+Ctrl+V pastes what you copied last: copy nothing secret before you let it work.
+
+| Your computer | |
+|---|---|
+| Linux, X11 | Works |
+| Linux, Wayland | On trial: it presses and fills in what programs offer to screen readers. It cannot move the mouse or type freely, and the band may be under other windows: stop it from the icon by the clock |
+| Windows | Works |
+| macOS | Not yet, like the screen |
 
 ## Stop it
 

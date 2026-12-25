@@ -80,6 +80,9 @@ pub struct RightsDto {
     /// Seeing the screen; absent when it is not allowed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub screen: Option<AskDto>,
+    /// Using the mouse and the keyboard; absent when it is not allowed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hands: Option<AskDto>,
 }
 
 impl From<rights::Ask> for AskDto {
@@ -104,6 +107,7 @@ impl From<AskDto> for rights::Ask {
 
 impl From<rights::Rights> for RightsDto {
     fn from(r: rights::Rights) -> Self {
+        let hands = r.asks_for_hands().map(Into::into);
         Self {
             folders: r
                 .folders
@@ -123,6 +127,7 @@ impl From<rights::Rights> for RightsDto {
                 })
                 .collect(),
             screen: r.screen.map(Into::into),
+            hands,
         }
     }
 }
@@ -148,6 +153,7 @@ impl From<RightsDto> for rights::Rights {
                 })
                 .collect(),
             screen: r.screen.map(Into::into),
+            hands: r.hands.map(Into::into),
         }
     }
 }
@@ -390,6 +396,9 @@ pub struct TellRequest {
     pub version: String,
     pub rights: RightsDto,
     pub paused: bool,
+    /// Its program has just started: it will never answer the orders that were taken before.
+    #[serde(default)]
+    pub starts: bool,
 }
 
 /// The computer says what its person allows there: first, then at each change.
@@ -408,6 +417,9 @@ pub async fn tell(
     };
     let mut tx = state.db.scoped(ctx.scope()).await?;
     computers::tell(&mut tx, ctx.scope(), ctx.session_id, &told).await?;
+    if req.starts {
+        computers::starts_again(&mut tx, ctx.session_id).await?;
+    }
     tx.commit().await.map_err(db_err)?;
     Ok(StatusCode::NO_CONTENT)
 }

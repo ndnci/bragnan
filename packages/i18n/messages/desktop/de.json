@@ -94,7 +94,7 @@
     "open": "Dieser Computer",
     "title": "Was Bragnan auf diesem Computer tun darf",
     "back": "Zurück",
-    "intro": "Dein Assistent auf {host} kann Dateien öffnen, Programme starten und deinen Bildschirm sehen, aber nur das, was du unten auswählst. Niemand kann diese Auswahl von deinem Bragnan aus ändern.",
+    "intro": "Dein Assistent auf {host} kann Dateien öffnen, Programme starten, deinen Bildschirm sehen und deine Maus und Tastatur hier verwenden, aber nur das, was du unten auswählst. Niemand kann diese Auswahl von deinem Bragnan aus ändern.",
     "careful": "Wer die Kontrolle über diesen Bragnan übernimmt, könnte hier das tun, was du erlaubst, ohne gefragt zu werden. Erlaube nur, was du brauchst.",
     "on": "Lass es auf diesem Computer arbeiten",
     "off": "Ausschalten",
@@ -148,9 +148,20 @@
       "run": "Ein Programm starten",
       "look": "Sieh dir den Bildschirm an",
       "rights": "Sagen, was erlaubt ist",
+      "put_back": "Ein anderes Programm hat geändert, was hier erlaubt ist: Deine Auswahl wurde wiederhergestellt",
       "stop": "Du hast alles gestoppt",
       "start": "Du hast Bragnan wieder arbeiten lassen",
-      "other": "Ein Befehl"
+      "other": "Ein Befehl",
+      "act": "Maus und Tastatur"
+    },
+    "acts": {
+      "press": "„{name}“ drücken",
+      "click": "Auf „{name}“ klicken",
+      "fill": "In „{name}“ schreiben",
+      "type": "Einen Text schreiben",
+      "keys": "{keys} drücken",
+      "down": "Nach unten scrollen",
+      "up": "Nach oben scrollen"
     },
     "outcomes": {
       "done": "erledigt",
@@ -158,7 +169,13 @@
       "failed": "hat nicht funktioniert",
       "refused": "verweigert",
       "stopped": "gestoppt"
-    }
+    },
+    "hands": "Maus und Tastatur",
+    "handsHelp": "Es drückt Tasten, füllt Felder aus und scrollt im Fenster vor dir, für das, worum du bittest. Du wirst stets gefragt: deine Zustimmung gilt für eine Anfrage, höchstens {minutes} Minuten. Es stoppt, wenn du die Maus bewegst. Es schreibt nie in ein Passwortfeld und hält sich von Passwort-Managern, Terminals, den Fragen deines Systems und Bragnan selbst fern.",
+    "handsFirst": "Erlaube zuerst den Bildschirm: Es nutzt nur, was es sieht.",
+    "handsHere": "Für den Bildschirm wirst du auf diesem Computer gefragt. Dafür auch: Jeder Schritt zeigt den Bildschirm.",
+    "handsMac": "Noch nicht auf macOS: macOS vergisst diese Berechtigung bei jedem Update einer nicht signierten App.",
+    "handsWayland": "Im Test auf diesem System: Es drückt und füllt nur das aus, was Programme Bildschirmleseprogrammen anbieten. Es kann weder die Maus bewegen noch frei tippen. Andere Fenster können über der Leiste liegen, die sagt, dass Bragnan deinen Computer verwendet: Das Symbol neben der Uhr stoppt es immer."
   },
   "ask": {
     "title": "{host} möchte etwas auf diesem Computer tun",
@@ -184,6 +201,21 @@
     "outside": "Diese Anfrage hat etwas von außen gelesen, z. B. eine Webseite oder eine E-Mail. Stelle sicher, dass du dies selbst angefordert hast.",
     "no": "Verweigern",
     "yes": "Erlauben",
-    "ends": "Ohne Antwort wird es nach {minutes} Minuten verweigert."
+    "ends": "Ohne Antwort wird es nach {minutes} Minuten verweigert.",
+    "act": "Deine Maus und Tastatur verwenden",
+    "actHelp": "Es drückt, schreibt und scrollt im Fenster vor dir, genau wie du es tun würdest. Bleib an deinem Computer: Ein Band oben auf dem Bildschirm zeigt an, wann es aktiv ist, und stoppt es jederzeit.",
+    "first": {
+      "press": "Zuerst drückt es",
+      "fill": "Zuerst schreibt es in",
+      "click": "Zuerst klickt es auf",
+      "type": "Zuerst schreibt es dies",
+      "keys": "Zuerst drückt es diese Tasten",
+      "scroll": "Zuerst scrollt es"
+    }
+  },
+  "hands": {
+    "using": "Bragnan verwendet deine Maus und Tastatur",
+    "keys": "{host} · {keys} stoppt es ebenfalls",
+    "stop": "Stopp"
   }
 }

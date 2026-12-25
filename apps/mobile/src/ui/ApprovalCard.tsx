@@ -123,7 +123,9 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
         <What key={one.id} asked={one} />
       ))}
       {a.reason && <Note>{ts(a.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}</Note>}
-      {a.risk === "critical" && <Note tone="warn">{t("critical")}</Note>}
+      {a.risk === "critical" && !a.shown.some((s) => s.name === "for_minutes") && (
+        <Note tone="warn">{t("critical")}</Note>
+      )}
       {error && <Note tone="danger">{tc("error")}</Note>}
       {now === "pending" ? (
         <>

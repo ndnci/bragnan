@@ -1728,7 +1728,13 @@
         "program_to_run": "Suoritettava ohjelma",
         "arguments": "Argumentit",
         "starts_in": "Aloitussijainti",
-        "for_minutes": "Tätä pyyntöä varten, enintään minuutteina"
+        "for_minutes": "Tätä pyyntöä varten, enintään minuutteina",
+        "first_press": "Paina ensin",
+        "first_fill": "Kirjoita ensin",
+        "first_click": "Klikkaa ensin",
+        "first_type": "Kirjoita ensin",
+        "first_keys": "Paina ensin näitä näppäimiä",
+        "first_scroll": "Vieritä ensin"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -4514,7 +4520,7 @@
   },
   "computers": {
     "title": "Omat tietokoneet",
-    "intro": "Anna avustajasi työskennellä omalla tietokoneellasi: avata tiedostoja, järjestellä niitä, käynnistää ohjelmia, nähdä ruutusi auttaakseen sinua. Sinä valitset, mitä se saa tehdä tietokoneella, eikä kukaan voi muuttaa sitä täältä.",
+    "intro": "Anna avustajasi työskennellä omalla tietokoneellasi: avata tiedostoja, lajitella niitä, käynnistää ohjelmia, nähdä näyttösi auttaakseen sinua ja käyttää hiirtä ja näppäimistöä puolestasi. Sinä päätät, mitä se saa tehdä tietokoneella, eikä kukaan voi muuttaa sitä täältä.",
     "none": "Yhtään tietokonetta ei ole yhdistetty.",
     "unnamed": "Nimetön tietokone",
     "connect": "Yhdistä tietokone",
@@ -4545,6 +4551,10 @@
       "app": "kysyy sinulta Bragnanissa joka kerta",
       "never": "ei kysy joka kerta"
     },
+    "askOnce": {
+      "here": "kysyy sinulta tietokoneella, kerran jokaista pyyntöä kohden",
+      "app": "kysyy sinulta Bragnanissa, kerran jokaista pyyntöä kohden"
+    },
     "disconnect": "Katkaise yhteys",
     "disconnectAsk": "Katkaistaanko yhteys {name}? Siellä käynnissä oleva toiminta pysähtyy, eikä avustajasi voi enää tavoittaa sitä. Voit yhdistää sen uudelleen myöhemmin.",
     "disconnected": "{name} on irrotettu.",
@@ -4563,7 +4573,17 @@
       "move": "Siirrä tai nimeä uudelleen",
       "delete": "Laita roskakoriin",
       "run": "Käynnistä ohjelma",
-      "look": "Katso ruutua"
+      "look": "Katso ruutua",
+      "act": "Hiiri ja näppäimistö"
+    },
+    "acts": {
+      "press": "Paina ”{name}”",
+      "click": "Klikkaa ”{name}”",
+      "fill": "Kirjoita kohtaan ”{name}”",
+      "type": "Kirjoita teksti",
+      "keys": "Paina {keys}",
+      "down": "Vieritä alas",
+      "up": "Vieritä ylös"
     },
     "outcomes": {
       "working": "Käynnissä",
@@ -4600,9 +4620,11 @@
     },
     "waysHelp": {
       "desktop": "Asenna Bragnan-sovellus kyseiselle tietokoneelle ja yhdistä se Bragnaniisi. Avaa sitten sovelluksesta ”Tämä tietokone” ja valitse, mitä avustajasi saa siellä tehdä. Mitään ei ole sallittu ennen sitä.",
-      "terminal": "Palvelimelle tai tietokoneelle, jota käytät päätteeltä: ”bragnan”-ohjelma tekee sen yksin. Se avaa tiedostoja ja käynnistää ohjelmia, eikä näe näyttöä. Luo koodi ja suorita sitten näytetty komento."
+      "terminal": "Palvelimelle tai tietokoneelle, jota käytät päätteen kautta: ”bragnan”-ohjelma tekee sen yksin. Se avaa tiedostoja ja käynnistää ohjelmia, eikä näe näyttöä tai käytä hiirtä. Luo koodi ja suorita näytetty komento."
     },
-    "connected": "Tietokone on yhdistetty. Valitse, mitä sillä on sallittu, tuolla."
+    "connected": "Tietokone on yhdistetty. Valitse, mitä sillä on sallittu, tuolla.",
+    "allowsHands": "Se voi käyttää hiirtä ja näppäimistöä",
+    "hands": "Hiiri ja näppäimistö"
   },
   "people": {
     "forMe": "Kutsut sinulle",
@@ -9715,6 +9737,7 @@
       "propose_setting": "Ehdota asetusta",
       "teach_model": "Opeta pienelle mallille tehtävä",
       "train_robot": "Kouluta robottia simulaatiossa",
+      "computer_act": "Käytä tietokoneeni hiirtä ja näppäimistöä",
       "app_from_answer": "Tee sovellus vastauksesta",
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
       "app_page_connect": "Yhdistä sovellus API:iin"
@@ -9840,6 +9863,7 @@
       "propose_setting": "Näyttää kortin, jossa on täytetty asetus, kun jokin on tiellä pyyntösi toteutumiselle; mikään ei muutu ennen kuin hyväksyt.",
       "teach_model": "Sisältää esimerkkejä, jotka on kirjoitettu opettamaan pienelle mallille yksi tehtävä, ja kertoo missä kukin on.",
       "train_robot": "Sisältää simuloidun robotin, joka oppii yrittämällä, ja kertoo kuinka hyvin se pärjää.",
+      "computer_act": "Painaa, kirjoittaa ja vierittää tietokoneesi näytöllä, kun olet sallinut sen siellä.",
       "app_from_answer": "Muuttaa vastauksen, jossa on asetuksia tai painikkeita, omaksi sovellukseksesi.",
       "app_page_apis": "Tarkastelee, mitä API:ja sovelluksesi tarvitsevat ja mitkä yhteyksistäsi sopivat.",
       "app_page_connect": "Valitsee, minkä API-yhteytesi kautta sovellus toimii."
@@ -9965,6 +9989,7 @@
       "propose_setting": "Kun jokin on pois päältä, ei asetettu tai liian alhainen estää sitä tekemästä mitä pyysit, se näyttää kortin vastauksensa alla, jossa asetus on täytetty, nykyinen arvo ja uusi arvo. Mikään ei muutu ennen kuin hyväksyt, samoilla tarkistuksilla kuin näyttö: salasanasi arkaluonteisille asioille, ja itse näyttö täytettynä, kun avainta tarvitaan. Mitä roolisi ei kata, lähetetään ylläpitäjillesi, jos haluat. Se ei koskaan ehdota avainta, eikä sitä, mikä päättää kuka kirjautuu sisään tai kenen koodiin luotetaan. Luettuaan verkkosivun tai sähköpostin, se ei täytä mitään osoitetta eikä mitään, mikä kysyy salasanaa.",
       "teach_model": "Avustaja antaa päämallisi kirjoittaa esimerkit, mikä lasketaan käyttöösi, ja kertoo kun ne ovat luettavissa. Se ei voi lukea niitä puolestasi, valita palvelua tai sen hintaa, tai lähettää mitään: vain sinä teet sen mallin sivulla.",
       "train_robot": "Robottia simuloidaan tällä palvelimella, internetittömässä verstaassa, {$robotMinutes} – {$robotMostMinutes} minuuttia, yksi kerrallaan. Tulos, kohtaus ja numerotaulukko, menee Tiedostoihisi. Se ei ohjaa oikeaa robottia.",
+      "computer_act": "Käyttää tietokoneesi hiirtä ja näppäimistöä edessä olevassa ikkunassa, yksi asia kerrallaan: painaa painiketta, täyttää kentän, kirjoittaa, painaa näppäimiä, vierittää. Se katsoo näyttöä jokaisen jälkeen. Vain jos olet sallinut sen kyseisellä tietokoneella. Se kysyy aina: sinun kyllä, tietokoneella tai Bragnanissa, pätee tähän pyyntöön, enintään {$computerLookMinutes} minuuttia, ja kattaa kaiken, mitä se siellä tekee sen puolesta. Mitä teit itse näillä ohjelmilla, se voi tehdä myös: lähettää, ostaa tai poistaa. Näytöllä oleva nauha kertoo, kun se toimii, ja pysäyttää sen; hiiren liikuttaminen pysäyttää sen myös. Se ei koskaan kirjoita salasanakenttään, ja pysyy poissa tuntemiensa salasananhallintaohjelmien, päätteiden, järjestelmäsi kysymysten ja itse Bragnanin ulkopuolella.",
       "app_from_answer": "Säilyttää keskustelun aiemman vastauksen sovelluksen sivuna sanasta sanaan, kun pyydät sitä. Se on luonnos, jonka vain sinä näet: ennen asennusta sinulta kysytään lupa, eivätkä avaimesi ole koskaan siinä.",
       "app_page_apis": "Listaa API:t, joita asennettujen sovellustesi sivut lukevat tai joihin ne lähettävät tietoja, mitä ne niiltä pyytävät, ja sinun yhteytesi samoihin API:hin. Se ei koskaan näe avaimiasi eikä muuta mitään.",
       "app_page_connect": "Määrittää asennetun sovelluksen käyttämään omaa yhteyttäsi, vain siihen API:iin, jota varten sovellus on tehty. Hyväksyt sen ensin, ellet ole päättänyt toisin; avaimesi pysyy holvissasi, ja voit valita toisen yhteyden sovelluksen näytöllä."

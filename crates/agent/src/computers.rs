@@ -7,8 +7,8 @@ use std::time::Duration;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use bragnan_computer::answer::{Answer, Done, Outcome, Screen};
-use bragnan_computer::order::{LASTS, Move, Order, PROTOCOL, Signed, What};
+use bragnan_computer::answer::{Answer, Done, Failed, Outcome, Screen};
+use bragnan_computer::order::{ACTS, LASTS, Move, Order, PROTOCOL, Signed, What};
 use bragnan_computer::rights::{Decision, HOLDS, Rights};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -94,7 +94,7 @@ impl Computer {
     fn compared(&self, what: &What) -> What {
         let mut what = what.clone();
         match &mut what {
-            What::Rights {} | What::Look {} => {}
+            What::Rights {} | What::Look {} | What::Act { .. } => {}
             What::List { path }
             | What::Find { path, .. }
             | What::Read { path }
@@ -274,6 +274,20 @@ pub async fn sweep(db: &Db) -> Result<u64, Error> {
     Ok(forgotten.rows_affected() + old.rows_affected())
 }
 
+/// Whether the mouse and the keyboard of a computer of this person were used a moment ago: what answers in their name
+/// from a program of that computer may not be them.
+pub async fn hands_out(tx: &mut Tx) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM computer_orders
+                         WHERE starts_with(line, $1) AND taken_at > now() - make_interval(secs => $2))",
+    )
+    .bind(ACTS)
+    .bind(HOLDS.as_secs_f64())
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 /// Where an order comes from.
 #[derive(Debug, Clone, Copy)]
 pub struct Origin {
@@ -320,16 +334,20 @@ pub async fn holds(tx: &mut Tx, computer: Uuid, run: Uuid, what: &What) -> Resul
     }
     sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM computer_orders
-                         WHERE computer_id = $1 AND run_id = $2 AND line = $3 AND approved
-                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $4)
-                           -- Paused since, or started again: the computer forgot it, and said so.
-                           AND created_at > coalesce((SELECT max(created_at) FROM computer_orders
-                                 WHERE computer_id = $1 AND run_id = $2 AND line = $3 AND outcome = 'unapproved'),
-                               '-infinity'))",
+                         WHERE computer_id = $1 AND run_id = $2 AND approved
+                           AND (starts_with(line, $3) OR ($4 AND line = $5))
+                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $6)
+                           -- Its person took it back there.
+                           AND NOT EXISTS (SELECT 1 FROM computer_orders later
+                                            WHERE later.computer_id = $1 AND later.run_id = $2
+                                              AND later.outcome = 'unapproved'
+                                              AND later.created_at > computer_orders.created_at))",
     )
     .bind(computer)
     .bind(run)
-    .bind(what.line())
+    .bind(ACTS)
+    .bind(matches!(what, What::Look {}))
+    .bind(What::Look {}.line())
     .bind(HOLDS.as_secs_f64() - 60.0)
     .fetch_one(&mut **tx)
     .await
@@ -482,6 +500,8 @@ pub enum At {
     Waits,
     There,
     Answered(Outcome),
+    /// It was closed without an answer: the program that took it is not there any more.
+    Lost,
 }
 
 /// Asked by whoever waits for the order, which keeps it wanted.
@@ -495,18 +515,35 @@ pub async fn at(tx: &mut Tx, order: Uuid) -> Result<At, Error> {
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
-    let row: Option<(bool, Option<Json<Answer>>)> =
-        sqlx::query_as("SELECT taken_at IS NOT NULL, answer FROM computer_orders WHERE id = $1")
-            .bind(order)
-            .fetch_optional(&mut **tx)
-            .await
-            .map_err(db_err)?;
+    let row: Option<(bool, bool, Option<Json<Answer>>)> = sqlx::query_as(
+        "SELECT taken_at IS NOT NULL, closed_at IS NOT NULL, answer FROM computer_orders WHERE id = $1",
+    )
+    .bind(order)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
     match row {
         None => Err(Error::not_found()),
-        Some((_, Some(Json(answer)))) => Ok(At::Answered(answer.outcome)),
-        Some((true, None)) => Ok(At::There),
-        Some((false, None)) => Ok(At::Waits),
+        Some((_, _, Some(Json(answer)))) => Ok(At::Answered(answer.outcome)),
+        Some((_, true, None)) => Ok(At::Lost),
+        Some((true, false, None)) => Ok(At::There),
+        Some((false, false, None)) => Ok(At::Waits),
     }
+}
+
+/// The program of this computer starts: what the one before it took and did not answer never will be, and would hold
+/// back what comes next.
+pub async fn starts_again(tx: &mut Tx, computer: Uuid) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE computer_orders SET what = NULL, outcome = $2, closed_at = now()
+          WHERE computer_id = $1 AND closed_at IS NULL AND taken_at IS NOT NULL AND answer IS NULL",
+    )
+    .bind(computer)
+    .bind(NO_ANSWER)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(())
 }
 
 /// Nobody waits for this order any more: what it held is forgotten, and its computer lets it go if it is
@@ -597,6 +634,10 @@ pub async fn told(tx: &mut Tx, computer: Uuid, limit: i64) -> Result<Vec<Line>, 
 pub fn word(outcome: &Outcome) -> &'static str {
     match outcome {
         Outcome::Done { .. } => "done",
+        // The person stopped it, or used their mouse while it did.
+        Outcome::Failed {
+            why: Failed::Stopped | Failed::Moved,
+        } => STOPPED,
         Outcome::Failed { .. } => "failed",
         Outcome::Invalid { .. } => "invalid",
         Outcome::NotAllowed => "not_allowed",
@@ -615,6 +656,14 @@ mod tests {
 
     use super::*;
 
+    #[test]
+    fn what_the_person_stopped_did_not_fail() {
+        let failed = |why| word(&Outcome::Failed { why });
+        assert_eq!(failed(Failed::Stopped), STOPPED);
+        assert_eq!(failed(Failed::Moved), STOPPED);
+        assert_eq!(failed(Failed::Missing), "failed");
+    }
+
     fn computer(system: &str, folder: &str, program: &str, ask: Ask) -> Computer {
         Computer {
             id: Uuid::nil(),
@@ -632,6 +681,7 @@ mod tests {
                     ask,
                 }],
                 screen: None,
+                hands: None,
             },
             paused: false,
             there: true,

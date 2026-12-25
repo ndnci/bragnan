@@ -24,7 +24,7 @@ Everything is off at first.
 | Files | a list of folders, each to read, or to read and change |
 | Programs | a list of programs, by their whole path |
 | Screen | off, or on (ADR-0147) |
-| Mouse and keyboard | off, or on (stage 3) |
+| Mouse and keyboard | off, or on; always asked (ADR-0147) |
 
 For each one, who asks: **the computer** (the first choice), **the app** (an approval in Bragnan, on the phone too), or
 **nobody each time**, for exactly the folder or program that the person names.
@@ -76,6 +76,8 @@ instruction, and its size is limited.
 - A request stopped in the app lets go of its order, and the computer stops it. Whoever waits for an order says so
   every few seconds: without that, it is not given, and one that was given is let go. A worker that dies leaves nothing
   to be done later on somebody's computer.
+- A program that starts says so. What the one before it had taken and not answered is closed: it is not known whether it was
+  done, and it holds back nothing. A connection that opens again is not a start: what was taken goes on.
 - The app says what each computer allows, whether it answers, and what was asked of it for 90 days, without the content
   of files. It disconnects it, from the phone too: ending the session closes the stream at once.
 - The computer keeps a journal of its own. Each line holds the hash of the one before and the end is kept apart: a line
@@ -119,7 +121,7 @@ allowed program, though, can do much more than its name says. The threat model a
 2. Seeing the screen, as a picture and as the text of the accessibility tree; the windows of password managers and the
    locked screen are left out (ADR-0147).
 3. Mouse and keyboard, never in a password field and never with a value of the vault; off on macOS until the app is
-   signed, because macOS forgets its permission at each update of an unsigned app.
+   signed, because macOS forgets its permission at each update of an unsigned app (ADR-0147).
 
 ## Considered
 

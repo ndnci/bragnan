@@ -94,7 +94,7 @@
     "open": "Bu kompüter",
     "title": "Bragnanın bu kompüterdə nə edə biləcəyi",
     "back": "Geri",
-    "intro": "Sizin köməkçiniz {host} ünvanında faylları aça, proqramları işə sala və ekranınızı görə bilər, yalnız aşağıda seçdiyiniz qədər. Heç kim bu seçimi sizin Bragnanınızdan dəyişə bilməz.",
+    "intro": "Sizin {host} ünvanındakı köməkçiniz faylları aça, proqramları işə sala, ekranınızı görə və siçan və klaviaturanızdan burada istifadə edə bilər, yalnız aşağıda seçdiyiniz şeylər. Heç kim bu seçimi sizin Bragnanınızdan dəyişə bilməz.",
     "careful": "Həmin Bragnanı idarə edən hər kəs soruşulmadan burada icazə verdiklərinizi edə bilər. Yalnız ehtiyacınız olana icazə verin.",
     "on": "Bu kompüterdə işləməsinə icazə verin",
     "off": "Söndürün",
@@ -148,9 +148,20 @@
       "run": "Proqramı başlat",
       "look": "Ekrana baxın",
       "rights": "İcazə verilənləri söylə",
+      "put_back": "Başqa bir proqram burada icazə veriləni dəyişdi: seçiminiz bərpa olundu",
       "stop": "Hər şeyi dayandırdınız",
       "start": "Bragnanın yenidən işləməsinə icazə verdiniz",
-      "other": "Bir əmr"
+      "other": "Bir əmr",
+      "act": "Siçan və klaviatura"
+    },
+    "acts": {
+      "press": "“{name}” düyməsini bas",
+      "click": "“{name}” üzərinə kliklə",
+      "fill": "“{name}” sahəsinə yaz",
+      "type": "Mətn yaz",
+      "keys": "{keys} düymələrini bas",
+      "down": "Aşağı sürüşdür",
+      "up": "Yuxarı sürüşdür"
     },
     "outcomes": {
       "done": "tamamlandı",
@@ -158,7 +169,13 @@
       "failed": "işləmədi",
       "refused": "rədd edildi",
       "stopped": "dayandırıldı"
-    }
+    },
+    "hands": "Siçan və klaviatura",
+    "handsHelp": "Sizin istəyinizlə qarşınızdakı pəncərədə düymələri basır, sahələri doldurur və sürüşdürür. Həmişə soruşulursunuz: bəli cavabınız bir sorğu üçün, ən çoxu {minutes} dəqiqə etibarlıdır. Siçanı hərəkət etdirdikdə dayanır. Heç vaxt parol sahəsinə yazmır, parol menecerlərindən, terminallardan, sisteminizin suallarından və Bragnanın özündən kənarda qalır.",
+    "handsFirst": "Əvvəlcə ekrana icazə verin: o, yalnız gördüklərindən istifadə edir.",
+    "handsHere": "Ekran üçün sual bu kompüterdə verilir. Bunun üçün də belədir: hər addım ekranı göstərir.",
+    "handsMac": "Hələ macOS-da deyil: macOS imzalanmamış tətbiqin hər yeniləməsində bu icazəni unudur.",
+    "handsWayland": "Bu sistemdə sınaqdadır: o, yalnız proqramların ekran oxuyuculara təklif etdiklərini basır və doldurur. Siçanı hərəkət etdirə bilməz, sərbəst yaza da bilməz. Digər pəncərələr Bragnanın kompüterinizdən istifadə etdiyini deyən lentin üstündə ola bilər: saatın yanındakı işarə onu həmişə dayandırır."
   },
   "ask": {
     "title": "{host} bu kompüterdə bir şey etməyi soruşur",
@@ -184,6 +201,21 @@
     "outside": "Bu sorğu kənardan bir şey oxudu, məsələn veb səhifə və ya e-poçt. Bunu özünüzün istədiyinizə əmin olun.",
     "no": "Rədd edin",
     "yes": "İcazə verin",
-    "ends": "Cavab olmadan, {minutes} dəqiqədən sonra rədd edilir."
+    "ends": "Cavab olmadan, {minutes} dəqiqədən sonra rədd edilir.",
+    "act": "Siçan və klaviaturadan istifadə edin",
+    "actHelp": "Sizin kimi qarşınızdakı pəncərədə basır, yazır və sürüşdürür. Kompüterinizin başında qalın: ekranın yuxarısındakı zolaq bunu nə vaxt etdiyini göstərir və istənilən vaxt dayandırır.",
+    "first": {
+      "press": "Əvvəlcə, basır",
+      "fill": "Əvvəlcə, yazır",
+      "click": "Əvvəlcə, tıklayır",
+      "type": "Əvvəlcə, bunu yazır",
+      "keys": "Əvvəlcə, bu düymələri basır",
+      "scroll": "Əvvəlcə, sürüşdürür"
+    }
+  },
+  "hands": {
+    "using": "Bragnan siçan və klaviaturanızdan istifadə edir",
+    "keys": "{host} · {keys} də onu dayandırır",
+    "stop": "Dayandır"
   }
 }
