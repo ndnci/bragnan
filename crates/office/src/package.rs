@@ -1,3 +1,4 @@
+// Not a character. cspell:ignore fffe
 //! The archive of an Office file: its parts, their types and the relationships between them.
 
 use std::fmt::Write as _;
