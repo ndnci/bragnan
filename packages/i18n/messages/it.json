@@ -1772,7 +1772,10 @@
       "damaged_backup": "Questo backup è danneggiato: non può essere ripristinato.",
       "backup_encrypted": "Questo backup è crittografato e ciò che lo apre non si trova su questo server. Ripristinalo dal server.",
       "backup_no_checksum": "Questo backup non ha un checksum, quindi nulla garantisce che sia integro. Ripristinalo dal server.",
-      "backup_no_room": "Il disco ha troppo poco spazio libero per ripristinare questo backup in sicurezza."
+      "backup_no_room": "Il disco ha troppo poco spazio libero per ripristinare questo backup in sicurezza.",
+      "private": "Una conversazione privata non è condivisa: nulla di essa è destinato a rimanere.",
+      "no_answer": "Non c'è ancora una risposta da condividere.",
+      "too_many_links": "Hai già molti link. Fermane prima uno di cui non hai più bisogno."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -2224,7 +2227,23 @@
       "copied": "Copiato.",
       "saved": "L'immagine è nei tuoi download.",
       "failed": "Impossibile copiare. Seleziona il testo e copialo a mano.",
-      "asked": "Copia la tua richiesta"
+      "asked": "Copia la tua richiesta",
+      "share": "Condividi tramite link…"
+    },
+    "share": {
+      "title": "Condividi tramite link",
+      "intro": "Chiunque abbia il link legge la risposta, senza un account.",
+      "copy": "Il link mostra una copia creata ora. Quello che chiedi dopo non è incluso, e nessuno può scrivere a Bragnan o vedere il tuo account.",
+      "files": "Immagini, file e ciò che mostrano i tuoi servizi collegati non sono inclusi: al loro posto vengono mostrati il nome o la descrizione.",
+      "stop": "Puoi interrompere il link in qualsiasi momento, qui o in Il mio Bragnan, Dispositivi. La copia viene quindi eliminata.",
+      "what": "Cosa condividere",
+      "answer": "Questa risposta",
+      "whole": "L'intera conversazione",
+      "wholeHint": "Le ultime {$sharedExchanges} domande di questo argomento, con le relative risposte. Rileggile prima di condividere.",
+      "already": "Link a questa risposta ancora funzionanti",
+      "mine": "Link alle mie risposte",
+      "mineIntro": "Ciascuno di questi link mostra una copia di una risposta a chiunque lo possieda. Interrompi quelli di cui non hai più bisogno.",
+      "summary": "{count, plural, one {# risposta} other {# risposte}} · creato {created} · scade il {expires} · aperto {opened, plural, one {# volta} other {# volte}}"
     }
   },
   "thread": {
@@ -4866,6 +4885,12 @@
     "signIn": "{email} ha già un account qui. Accedi, poi accetta l’invito in Il mio Bragnan, Persone.",
     "otherAccount": "Questo invito è per {email}. Esci e accedi con quell’account per accettarlo.",
     "create": "Crea il mio account"
+  },
+  "shared": {
+    "title": "Una risposta condivisa",
+    "gone": "Questo link non funziona più: è scaduto o la persona che lo ha creato lo ha interrotto.",
+    "when": "Condiviso il {created}. Il link funziona fino al {expires}.",
+    "note": "Questa è una copia di una risposta scritta da un assistente AI. Verifica ciò che è importante prima di fare affidamento su di essa."
   },
   "sso": {
     "title": "Accedi con {name}",
@@ -9179,6 +9204,8 @@
       "file_delete": "Ha eliminato un file",
       "file_link_create": "Ha creato un link di condivisione per un file",
       "file_link_revoke": "Ha revocato un link di condivisione",
+      "answer_link_create": "Creato un link a una risposta",
+      "answer_link_stop": "Interrotto un link a una risposta",
       "file_trash_empty": "Ha svuotato il cestino",
       "instance_identity": "Ha cambiato l’identità dell’istanza",
       "invitation_accepted": "Ha accettato un invito",
@@ -11075,6 +11102,12 @@
         "value_on": "Attivo: ogni persona può dare a un programma un token API",
         "value_off": "Disattivo: l'indirizzo non risponde"
       },
+      "feature_answer_links": {
+        "name": "Condivisione di una risposta tramite link",
+        "about": "Un pulsante accanto a ogni risposta crea un link che mostra una copia di essa, o dell'intera conversazione, a chiunque abbia il link, senza un account. Richiede un ruolo che possa condividere tramite link.",
+        "value_on": "Attivo: le persone il cui ruolo lo consente possono creare link",
+        "value_off": "Disattivo: nessun link viene creato e quelli già creati non aprono nulla"
+      },
       "home_layout": {
         "name": "Disposizione della schermata iniziale",
         "about": "Come è organizzata la schermata principale, per chi non ha scelto nulla.",
@@ -11487,6 +11520,7 @@
       "web": "Sul web",
       "work": "Per lavorare e creare",
       "voice": "Voce",
+      "share": "Da condividere",
       "access": "Da altri programmi"
     },
     "fixed": {

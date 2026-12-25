@@ -1772,7 +1772,10 @@
       "damaged_backup": "Cette sauvegarde est endommagée : elle ne peut pas être restaurée.",
       "backup_encrypted": "Cette sauvegarde est chiffrée, et ce qui l’ouvre n’est pas sur ce serveur. Restaurez-la depuis le serveur.",
       "backup_no_checksum": "Cette sauvegarde n’a pas de somme de contrôle, donc rien ne dit qu’elle est intacte. Restaurez-la depuis le serveur.",
-      "backup_no_room": "Le disque a trop peu d’espace libre pour restaurer cette sauvegarde en toute sécurité."
+      "backup_no_room": "Le disque a trop peu d’espace libre pour restaurer cette sauvegarde en toute sécurité.",
+      "private": "Une conversation privée n’est pas partagée : rien de ce qu’elle contient n’est destiné à rester.",
+      "no_answer": "Il n’y a pas encore de réponse à partager.",
+      "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -2224,7 +2227,23 @@
       "copied": "Copié.",
       "saved": "L’image est dans vos téléchargements.",
       "failed": "Impossible de copier. Sélectionnez le texte et copiez-le vous-même.",
-      "asked": "Copier votre demande"
+      "asked": "Copier votre demande",
+      "share": "Partager par lien…"
+    },
+    "share": {
+      "title": "Partager par lien",
+      "intro": "Toute personne disposant du lien peut lire la réponse, sans compte.",
+      "copy": "Le lien affiche une copie réalisée maintenant. Ce que vous demanderez plus tard n’y figure pas, et personne ne peut écrire à Bragnan ni voir votre compte.",
+      "files": "Les images, fichiers et ce que montrent vos services connectés ne sont pas inclus : leur nom ou leur description est affiché à la place.",
+      "stop": "Vous pouvez arrêter le lien à tout moment, ici ou dans Mon Bragnan, Appareils. La copie est alors supprimée.",
+      "what": "Que partager",
+      "answer": "Cette réponse",
+      "whole": "Toute la conversation",
+      "wholeHint": "Les {$sharedExchanges} dernières questions de ce sujet, avec leurs réponses. Relisez-les avant de partager.",
+      "already": "Liens vers cette réponse qui fonctionnent encore",
+      "mine": "Liens vers mes réponses",
+      "mineIntro": "Chacun de ces liens affiche une copie d’une réponse à toute personne qui le possède. Arrêtez ceux dont vous n’avez plus besoin.",
+      "summary": "{count, plural, one {# réponse} other {# réponses}} · créé le {created} · expire le {expires} · ouvert {opened, plural, one {# fois} other {# fois}}"
     }
   },
   "thread": {
@@ -4866,6 +4885,12 @@
     "signIn": "{email} a déjà un compte ici. Connectez-vous, puis acceptez l’invitation dans Mon Bragnan, Personnes.",
     "otherAccount": "Cette invitation est pour {email}. Déconnectez-vous et connectez-vous avec ce compte pour l’accepter.",
     "create": "Créer mon compte"
+  },
+  "shared": {
+    "title": "Une réponse partagée",
+    "gone": "Ce lien ne fonctionne plus : il a expiré, ou la personne qui l’a créé l’a arrêté.",
+    "when": "Partagé le {created}. Le lien fonctionne jusqu’au {expires}.",
+    "note": "Ceci est une copie d’une réponse rédigée par un assistant IA. Vérifiez ce qui est important avant de vous y fier."
   },
   "sso": {
     "title": "Connexion avec {name}",
@@ -9179,6 +9204,8 @@
       "file_delete": "A supprimé un fichier",
       "file_link_create": "A créé un lien de partage pour un fichier",
       "file_link_revoke": "A révoqué un lien de partage",
+      "answer_link_create": "Lien créé vers une réponse",
+      "answer_link_stop": "Lien arrêté vers une réponse",
       "file_trash_empty": "A vidé la corbeille",
       "instance_identity": "A modifié l’identité de l’instance",
       "invitation_accepted": "A accepté une invitation",
@@ -11075,6 +11102,12 @@
         "value_on": "Activé : chaque personne peut donner un jeton API à un programme",
         "value_off": "Désactivé : l’adresse ne répond pas"
       },
+      "feature_answer_links": {
+        "name": "Partager une réponse par lien",
+        "about": "Un bouton à côté de chaque réponse crée un lien qui affiche une copie de celle-ci, ou de toute sa conversation, à toute personne possédant le lien, sans compte. Cela nécessite un rôle autorisant le partage par lien.",
+        "value_on": "Activé : les personnes dont le rôle le permet peuvent créer des liens",
+        "value_off": "Désactivé : aucun lien n’est créé, et ceux déjà créés n’ouvrent rien"
+      },
       "home_layout": {
         "name": "Disposition de l’écran d’accueil",
         "about": "Comment l’écran d’accueil est organisé, pour ceux qui n’ont rien choisi.",
@@ -11487,6 +11520,7 @@
       "web": "Sur le web",
       "work": "Pour travailler et créer",
       "voice": "Voix",
+      "share": "Partager",
       "access": "Depuis d’autres programmes"
     },
     "fixed": {

@@ -36,6 +36,11 @@ export function useCan(capability: Capability): boolean {
   return can(useMe().data?.role, capability);
 }
 
+/** Whether this instance offers a feature with a switch of its own (ADR-0157). */
+export function useOffered(feature: string): boolean {
+  return useMe().data?.features?.includes(feature) ?? false;
+}
+
 /** The names of the roles Bragnan provides, in the catalogs; those of an instance are its own words. */
 export const PROVIDED = ["owner", "administrator", "manager", "member", "restricted", "guest"] as const;
 

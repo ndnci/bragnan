@@ -980,6 +980,63 @@ test("answers: quantities of cards change the total and the page, and nothing mo
   await expect(page.getByTestId("agent-reply").last()).toContainText("10 × Milk");
 });
 
+test("answers: one is shared by a link that anyone opens, until it is stopped", async ({ browser }) => {
+  const chart = {
+    title: "Boats per day",
+    type: "bar",
+    labels: ["Monday", "Tuesday"],
+    series: [{ name: "Boats", values: [4, 7] }],
+  };
+  const choice = { question: "Which one?", options: [{ label: "The early one" }, { label: "The late one" }] };
+  const block = (name: string, data: object) => "```view:" + name + "\n" + JSON.stringify(data) + "\n```";
+  await page.goto("/");
+  await send(
+    `[[say]] Two boats, see [the list](/files).\n\n${block("chart", chart)}\n\n${block("choices", choice)}\n`,
+  );
+  const reply = page.getByTestId("agent-reply").last();
+  await expect(reply).toContainText("The late one", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Other ways to copy" }).last().click();
+  await page.getByRole("menuitem", { name: "Share by link…" }).click();
+  const share = page.getByRole("dialog", { name: "Share by link" });
+  await expect(share).toContainText("a copy made now");
+  await page.screenshot({ path: "e2e/.results/share-answer.png" });
+  const serious = async (of: Page) => {
+    const found = await new AxeBuilder({ page: of }).analyze();
+    return found.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  };
+  await still();
+  expect(await serious(page)).toEqual([]);
+  await share.getByRole("button", { name: "Create a link" }).click();
+  const url = await share.getByLabel("Share link", { exact: true }).innerText();
+  expect(new URL(url).pathname).toBe("/shared");
+  await share.getByRole("button", { name: "Done" }).click();
+
+  // Someone without an account reads it: the chart is there, and nothing leads to the account.
+  const other = await browser.newContext();
+  const visitor = await other.newPage();
+  const asked: string[] = [];
+  visitor.on("request", (r) => asked.push(new URL(r.url()).pathname));
+  await visitor.goto(url);
+  await expect(visitor.getByText("Boats per day")).toBeVisible();
+  await expect(visitor.getByText("Two boats, see the list.", { exact: true })).toBeVisible();
+  await expect(visitor.locator('a[href="/files"]')).toHaveCount(0);
+  await expect(visitor.getByRole("button", { name: "The late one" })).toBeDisabled();
+  expect(asked.filter((path) => path.startsWith("/api/"))).toEqual(["/api/v1/shared/answer"]);
+  expect(await serious(visitor)).toEqual([]);
+  await visitor.screenshot({ path: "e2e/.results/shared-answer.png" });
+
+  // Stopped, it shows nothing any more.
+  await page.goto("/account/sessions");
+  const links = page.getByRole("list", { name: "Links to my answers" });
+  await expect(links).toContainText("opened 1 time");
+  await links.getByRole("button", { name: /^Revoke this link/ }).click();
+  await expect(links).toHaveCount(0);
+  await visitor.reload();
+  await expect(visitor.getByText("This link no longer works", { exact: false })).toBeVisible();
+  await other.close();
+});
+
 test("models: add a provider, test it and pick its model", async () => {
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();

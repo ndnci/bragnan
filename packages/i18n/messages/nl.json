@@ -1772,7 +1772,10 @@
       "damaged_backup": "Deze back-up is beschadigd: hij kan niet worden teruggezet.",
       "backup_encrypted": "Deze back-up is versleuteld en wat hem opent staat niet op deze server. Herstel hem vanaf de server.",
       "backup_no_checksum": "Deze back-up heeft geen checksum, dus het is niet zeker dat hij compleet is. Herstel hem vanaf de server.",
-      "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen."
+      "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen.",
+      "private": "Een privégesprek wordt niet gedeeld: niets ervan is bedoeld om te blijven.",
+      "no_answer": "Er is nog geen antwoord om te delen.",
+      "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -2224,7 +2227,23 @@
       "copied": "Gekopieerd.",
       "saved": "De afbeelding staat in je downloads.",
       "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf.",
-      "asked": "Je verzoek kopiëren"
+      "asked": "Je verzoek kopiëren",
+      "share": "Delen via link…"
+    },
+    "share": {
+      "title": "Delen via link",
+      "intro": "Iedereen die de link heeft, leest het antwoord zonder account.",
+      "copy": "De link toont een kopie die nu is gemaakt. Wat je later vraagt, staat er niet in en niemand kan naar Bragnan schrijven of jouw account zien.",
+      "files": "Afbeeldingen, bestanden en wat je verbonden services tonen, worden niet meegenomen: in plaats daarvan wordt hun naam of beschrijving getoond.",
+      "stop": "Je kunt de link op elk moment stoppen, hier of in Mijn Bragnan, Apparaten. De kopie wordt dan verwijderd.",
+      "what": "Wat te delen",
+      "answer": "Dit antwoord",
+      "whole": "Het hele gesprek",
+      "wholeHint": "De laatste {$sharedExchanges} vragen van dit onderwerp, met hun antwoorden. Lees ze opnieuw voordat je deelt.",
+      "already": "Links naar dit antwoord die nog werken",
+      "mine": "Links naar mijn antwoorden",
+      "mineIntro": "Elk van deze links toont een kopie van een antwoord aan iedereen die de link heeft. Stop de links die je niet meer nodig hebt.",
+      "summary": "{count, plural, one {# antwoord} other {# antwoorden}} · gemaakt {created} · stopt op {expires} · geopend {opened, plural, one {# keer} other {# keer}}"
     }
   },
   "thread": {
@@ -4866,6 +4885,12 @@
     "signIn": "{email} heeft al een account hier. Meld je aan en accepteer de uitnodiging in Mijn Bragnan, Personen.",
     "otherAccount": "Deze uitnodiging is voor {email}. Meld je af en meld je aan met dat account om deze te accepteren.",
     "create": "Mijn account aanmaken"
+  },
+  "shared": {
+    "title": "Een gedeeld antwoord",
+    "gone": "Deze link werkt niet meer: hij is verlopen of de persoon die hem maakte, heeft hem gestopt.",
+    "when": "Gedeeld op {created}. De link werkt tot {expires}.",
+    "note": "Dit is een kopie van een antwoord geschreven door een AI-assistent. Controleer wat belangrijk is voordat je erop vertrouwt."
   },
   "sso": {
     "title": "Aanmelden met {name}",
@@ -9179,6 +9204,8 @@
       "file_delete": "Bestand verwijderd",
       "file_link_create": "Deellink voor bestand aangemaakt",
       "file_link_revoke": "Deellink ingetrokken",
+      "answer_link_create": "Een link naar een antwoord gemaakt",
+      "answer_link_stop": "Een link naar een antwoord gestopt",
       "file_trash_empty": "Prullenbak geleegd",
       "instance_identity": "Identiteit van de instantie gewijzigd",
       "invitation_accepted": "Uitnodiging geaccepteerd",
@@ -11075,6 +11102,12 @@
         "value_on": "Aan: elke persoon kan een programma een API-token geven",
         "value_off": "Uit: het adres antwoordt niet"
       },
+      "feature_answer_links": {
+        "name": "Een antwoord delen via link",
+        "about": "Een knop naast elk antwoord maakt een link die een kopie toont van het antwoord of van het hele gesprek, voor iedereen die de link heeft, zonder account. Hiervoor is een rol nodig die delen via link toestaat.",
+        "value_on": "Aan: mensen wier rol het toestaat, kunnen links maken",
+        "value_off": "Uit: er wordt geen link gemaakt en bestaande links openen niets"
+      },
       "home_layout": {
         "name": "Indeling van het startscherm",
         "about": "Hoe het startscherm is ingedeeld, voor wie niets heeft gekozen.",
@@ -11487,6 +11520,7 @@
       "web": "Op het web",
       "work": "Om te werken en dingen te maken",
       "voice": "Stem",
+      "share": "Om te delen",
       "access": "Vanuit andere programma's"
     },
     "fixed": {

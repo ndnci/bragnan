@@ -242,8 +242,9 @@ const ENTRIES: Entry[] = [
   ]),
 ];
 
-/** The pages outside the presence screen: signing in, a new instance, an invitation, importing, a desktop app. */
-export const PAGES = ["/login", "/setup", "/invite", "/import", "/connect"] as const;
+/** The pages outside the presence screen: signing in, a new instance, an invitation, importing, a desktop app, an
+ *  answer somebody shared. */
+export const PAGES = ["/login", "/setup", "/invite", "/import", "/connect", "/shared"] as const;
 
 /** Every path of the app, as `contracts/app-routes.json` lists them. */
 export const PATHS: readonly string[] = ENTRIES.map((e) => e.path);

@@ -55,7 +55,7 @@ Those whose role allows it see every account in **Administration → Members**, 
 [give each one a role](roles.md). When someone leaves, **Deactivate** their account:
 
 - signing in is refused, with a password, a passkey or single sign-on;
-- they are signed out of every device, and their API tokens and file share links are revoked;
+- they are signed out of every device, their API tokens and file share links are revoked, and their links to answers are deleted;
 - their automations, chat links and email commands stop;
 - their data is kept, untouched.
 

@@ -321,3 +321,31 @@ fn a_call_is_told_without_its_values() {
         }
     }
 }
+
+#[test]
+fn a_copy_for_others_reads_no_api() {
+    let live = block(
+        "table",
+        r#"{"title":"Orders","source":{"api":"shop","path":"/orders"},"columns":[{"key":"n","label":"N"}],"rows":{"each":"/orders","give":{"n":"{{/n}}"}}}"#,
+    );
+    let chart = block(
+        "chart",
+        r#"{"type":"bar","labels":["A","B"],"series":[{"name":"S","values":[1,2]}]}"#,
+    );
+    let inside = serde_json::json!({ "items": [{ "title": "Now", "text": live }] }).to_string();
+    let answer = format!(
+        "Before\n\n{chart}\n\n{live}\n\n{}\n\nAfter",
+        block("accordion", &inside)
+    );
+    let shown = still(&answer, &words(), "en");
+    assert!(shown.contains(&chart), "{shown}");
+    assert!(
+        shown.contains("**Orders**") && shown.contains("Open it in the app."),
+        "{shown}"
+    );
+    assert!(!shown.contains("shop") && !shown.contains("/orders"), "{shown}");
+    assert!(shown.starts_with("Before") && shown.ends_with("After"), "{shown}");
+    // One whose JSON is broken says no more.
+    let broken = "```view:table\n{\"source\": {\"api\": \"shop\"\n```";
+    assert_eq!(still(broken, &words(), "en"), "Open it in the app.");
+}

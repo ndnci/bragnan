@@ -40,6 +40,7 @@ import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { AccountsSettings } from "./AccountsSettings";
 import { MyRole, RolesSettings } from "./RolesSettings";
+import { AnswerLinks } from "./AnswerLinks";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
 import { AuditLog } from "./AuditLog";
@@ -514,6 +515,7 @@ function Sessions() {
         {t("settings.logout")}
       </Button>
       <ApiTokens />
+      <AnswerLinks />
     </div>
   );
 }

@@ -244,6 +244,22 @@ enum RequestCmd {
         #[arg(long, value_name = "NUMBER")]
         stop: Option<u32>,
     },
+    /// Make a link that shows a copy of its answer to anyone who has it; the last request without an id
+    Share {
+        request: Option<String>,
+        /// Its whole conversation, not this answer alone
+        #[arg(long)]
+        whole: bool,
+        /// How long the link works
+        #[arg(long, default_value_t = 7, value_parser = clap::value_parser!(u32).range(1..=90))]
+        days: u32,
+    },
+    /// Your links to answers that still work
+    Links {
+        /// Stop this one, by its id or its words
+        #[arg(long, value_name = "LINK")]
+        stop: Option<String>,
+    },
     /// Stop it for good
     Cancel { request: String },
     /// Make it wait
@@ -512,6 +528,10 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Helpers { request, stop }) => {
                 things::helpers(c, request.as_deref(), stop, out).await?;
             }
+            Some(RequestCmd::Share { request, whole, days }) => {
+                things::share(c, request.as_deref(), whole, days, out).await?;
+            }
+            Some(RequestCmd::Links { stop }) => things::shared(c, stop.as_deref(), out).await?,
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,

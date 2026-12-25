@@ -1772,7 +1772,10 @@
       "damaged_backup": "Tämä varmuuskopio on vaurioitunut: sitä ei voida palauttaa.",
       "backup_encrypted": "Tämä varmuuskopio on salattu, eikä sitä avaavaa avainta ole tällä palvelimella. Palauta se palvelimelta.",
       "backup_no_checksum": "Tällä varmuuskopiolla ei ole tarkistussummaa, joten mikään ei takaa, että se on ehjä. Palauta se palvelimelta.",
-      "backup_no_room": "Levytilaa on liian vähän tämän varmuuskopion turvalliseen palauttamiseen."
+      "backup_no_room": "Levytilaa on liian vähän tämän varmuuskopion turvalliseen palauttamiseen.",
+      "private": "Yksityistä keskustelua ei jaeta: siitä ei ole tarkoitus jäädä mitään.",
+      "no_answer": "Jaettavaa vastausta ei ole vielä.",
+      "too_many_links": "Sinulla on jo paljon linkkejä. Lopeta ensin yksi, jota et enää tarvitse."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -2224,7 +2227,23 @@
       "copied": "Kopioitu.",
       "saved": "Kuva on latauksissasi.",
       "failed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse.",
-      "asked": "Kopioi pyyntösi"
+      "asked": "Kopioi pyyntösi",
+      "share": "Jaa linkillä…"
+    },
+    "share": {
+      "title": "Jaa linkillä",
+      "intro": "Jokainen, jolla on linkki, lukee vastauksen ilman tiliä.",
+      "copy": "Linkki näyttää nyt tehdyn kopion. Se, mitä kysyt myöhemmin, ei ole siinä, eikä kukaan voi kirjoittaa Bragnanille tai nähdä tiliäsi.",
+      "files": "Kuvat, tiedostot ja yhdistettyjen palvelujesi näyttämät asiat eivät sisälly: niiden nimi tai kuvaus näytetään sen sijaan.",
+      "stop": "Voit lopettaa linkin milloin tahansa täällä tai kohdassa Oma Bragnan, Laitteet. Kopio poistetaan sitten.",
+      "what": "Mitä jaetaan",
+      "answer": "Tämä vastaus",
+      "whole": "Koko keskustelu",
+      "wholeHint": "Tämän aiheen viimeiset {$sharedExchanges} kysymystä vastauksineen. Lue ne uudelleen ennen jakamista.",
+      "already": "Linkit tähän vastaukseen, jotka vielä toimivat",
+      "mine": "Linkit vastauksiini",
+      "mineIntro": "Jokainen näistä linkeistä näyttää kopion vastauksesta kenelle tahansa, jolla se on. Lopeta ne, joita et enää tarvitse.",
+      "summary": "{count, plural, one {# vastaus} other {# vastausta}} · luotu {created} · päättyy {expires} · avattu {opened, plural, one {# kerta} other {# kertaa}}"
     }
   },
   "thread": {
@@ -4866,6 +4885,12 @@
     "signIn": "Käyttäjällä {email} on jo tili täällä. Kirjaudu sisään ja hyväksy kutsu Oma Bragnan, Ihmiset -kohdassa.",
     "otherAccount": "Tämä kutsu on osoitteelle {email}. Kirjaudu ulos ja kirjaudu sisään sillä tilillä hyväksyäksesi sen.",
     "create": "Luo tilini"
+  },
+  "shared": {
+    "title": "Jaettu vastaus",
+    "gone": "Tämä linkki ei enää toimi: se on vanhentunut tai sen tekijä on lopettanut sen.",
+    "when": "Jaettu {created}. Linkki toimii {expires} asti.",
+    "note": "Tämä on kopio tekoälyassistentin kirjoittamasta vastauksesta. Tarkista tärkeät asiat ennen kuin luotat siihen."
   },
   "sso": {
     "title": "Kirjaudu sisään {name}:llä",
@@ -9179,6 +9204,8 @@
       "file_delete": "Poisti tiedoston",
       "file_link_create": "Loi jakolinkin tiedostolle",
       "file_link_revoke": "Peruutti jakolinkin",
+      "answer_link_create": "Loi linkin vastaukseen",
+      "answer_link_stop": "Lopetti linkin vastaukseen",
       "file_trash_empty": "Tyhjensi roskakorin",
       "instance_identity": "Muutti instanssin identiteettiä",
       "invitation_accepted": "Hyväksyi kutsun",
@@ -11075,6 +11102,12 @@
         "value_on": "Päällä: jokainen henkilö voi antaa ohjelmalle API-tunnuksen",
         "value_off": "Pois päältä: osoite ei vastaa"
       },
+      "feature_answer_links": {
+        "name": "Vastauksen jakaminen linkillä",
+        "about": "Painike jokaisen vastauksen vieressä tekee linkin, joka näyttää kopion siitä tai koko keskustelusta kenelle tahansa, jolla on linkki, ilman tiliä. Se vaatii roolin, joka saa jakaa linkillä.",
+        "value_on": "Päällä: henkilöt, joiden rooli sen sallii, voivat tehdä linkkejä",
+        "value_off": "Pois: linkkejä ei tehdä, ja jo tehdyt eivät avaa mitään"
+      },
       "home_layout": {
         "name": "Kotisivun asettelu",
         "about": "Miten aloitusnäyttö on järjestetty, niille jotka eivät valinneet mitään.",
@@ -11487,6 +11520,7 @@
       "web": "Verkossa",
       "work": "Työskentelyyn ja tekemiseen",
       "voice": "Ääni",
+      "share": "Jaettavaksi",
       "access": "Muista ohjelmista"
     },
     "fixed": {

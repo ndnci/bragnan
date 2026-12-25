@@ -1772,7 +1772,10 @@
       "damaged_backup": "Esta copia de seguridad está dañada: no se puede restaurar.",
       "backup_encrypted": "Esta copia de seguridad está cifrada, y lo que la abre no está en este servidor. Restáurala desde el servidor.",
       "backup_no_checksum": "Esta copia de seguridad no tiene suma de verificación, por lo que nada garantiza que esté completa. Restáurala desde el servidor.",
-      "backup_no_room": "El disco tiene muy poco espacio libre para restaurar esta copia de seguridad de forma segura."
+      "backup_no_room": "El disco tiene muy poco espacio libre para restaurar esta copia de seguridad de forma segura.",
+      "private": "Una conversación privada no se comparte: nada de ella debe permanecer.",
+      "no_answer": "Aún no hay respuesta para compartir.",
+      "too_many_links": "Ya tienes muchos enlaces. Detén primero uno que ya no necesites."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -2224,7 +2227,23 @@
       "copied": "Copiado.",
       "saved": "La imagen está en tus descargas.",
       "failed": "No se ha podido copiar. Selecciona el texto y cópialo a mano.",
-      "asked": "Copiar tu solicitud"
+      "asked": "Copiar tu solicitud",
+      "share": "Compartir por enlace…"
+    },
+    "share": {
+      "title": "Compartir por enlace",
+      "intro": "Cualquier persona que tenga el enlace puede leer la respuesta, sin necesidad de una cuenta.",
+      "copy": "El enlace muestra una copia realizada ahora. Lo que preguntes después no está incluido, y nadie puede escribirle a Bragnan ni ver tu cuenta.",
+      "files": "Las imágenes, archivos y lo que muestran tus servicios conectados no se incluyen: en su lugar se muestra su nombre o descripción.",
+      "stop": "Puedes detener el enlace en cualquier momento, aquí o en Mi Bragnan, Dispositivos. La copia se elimina entonces.",
+      "what": "Qué compartir",
+      "answer": "Esta respuesta",
+      "whole": "Toda la conversación",
+      "wholeHint": "Las últimas {$sharedExchanges} preguntas de este tema, con sus respuestas. Vuelve a leerlas antes de compartir.",
+      "already": "Enlaces a esta respuesta que aún funcionan",
+      "mine": "Enlaces a mis respuestas",
+      "mineIntro": "Cada uno de estos enlaces muestra una copia de una respuesta a cualquiera que lo tenga. Detén los que ya no necesites.",
+      "summary": "{count, plural, one {# respuesta} other {# respuestas}} · creado {created} · caduca el {expires} · abierto {opened, plural, one {# vez} other {# veces}}"
     }
   },
   "thread": {
@@ -4866,6 +4885,12 @@
     "signIn": "{email} ya tiene una cuenta aquí. Inicia sesión y acepta la invitación en Mi Bragnan, Personas.",
     "otherAccount": "Esta invitación es para {email}. Cierra sesión e inicia sesión con esa cuenta para aceptarla.",
     "create": "Crear mi cuenta"
+  },
+  "shared": {
+    "title": "Una respuesta compartida",
+    "gone": "Este enlace ya no funciona: caducó o la persona que lo creó lo detuvo.",
+    "when": "Compartido el {created}. El enlace funciona hasta el {expires}.",
+    "note": "Esta es una copia de una respuesta escrita por un asistente de IA. Verifica lo que sea importante antes de confiar en ella."
   },
   "sso": {
     "title": "Iniciar sesión con {name}",
@@ -9179,6 +9204,8 @@
       "file_delete": "Eliminó un archivo",
       "file_link_create": "Creó un enlace para compartir un archivo",
       "file_link_revoke": "Revocó un enlace para compartir",
+      "answer_link_create": "Se creó un enlace a una respuesta",
+      "answer_link_stop": "Se detuvo un enlace a una respuesta",
       "file_trash_empty": "Vació la papelera",
       "instance_identity": "Cambió la identidad de la instancia",
       "invitation_accepted": "Aceptó una invitación",
@@ -11075,6 +11102,12 @@
         "value_on": "Activado: cada persona puede darle a un programa un token API",
         "value_off": "Desactivado: la dirección no responde"
       },
+      "feature_answer_links": {
+        "name": "Compartir una respuesta por enlace",
+        "about": "Un botón junto a cada respuesta crea un enlace que muestra una copia de la misma, o de toda su conversación, a cualquiera que tenga el enlace, sin necesidad de cuenta. Requiere un rol que permita compartir por enlace.",
+        "value_on": "Activado: las personas cuyo rol lo permita pueden crear enlaces",
+        "value_off": "Desactivado: no se crea ningún enlace, y los ya creados no abren nada"
+      },
       "home_layout": {
         "name": "Disposición de la pantalla de inicio",
         "about": "Cómo está organizada la pantalla de inicio, para quienes no eligieron nada.",
@@ -11487,6 +11520,7 @@
       "web": "En la web",
       "work": "Para trabajar y crear cosas",
       "voice": "Voz",
+      "share": "Para compartir",
       "access": "Desde otros programas"
     },
     "fixed": {
