@@ -2118,7 +2118,7 @@
     "count": "{count, plural, one {# 个问题} other {# 个问题}}",
     "open": "打开此请求",
     "openLabel": "打开“{title}”：{state}",
-    "new": "新请求",
+    "new": "新对话",
     "fold": "折叠请求",
     "unfold": "显示请求",
     "putAway": "收起“{title}”",
@@ -2202,7 +2202,6 @@
       "nameHint": "留空则使用回答的标题。",
       "make": "制作应用"
     },
-    "asked": "您问的是：",
     "none": "此请求没有答案。",
     "copy": {
       "label": "复制答案",
@@ -2212,7 +2211,8 @@
       "save": "保存为图片",
       "copied": "已复制。",
       "saved": "图片已在您的下载中。",
-      "failed": "无法复制。请选中文字并手动复制。"
+      "failed": "无法复制。请选中文字并手动复制。",
+      "asked": "复制您的请求"
     }
   },
   "thread": {

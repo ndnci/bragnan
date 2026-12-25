@@ -1,7 +1,12 @@
 /** Messages, as in a messenger: what was asked with its tail on the person's side, what the sphere says on its own. */
-import { type ReactNode, useState } from "react";
-import { I18nManager, StyleSheet, View } from "react-native";
+import { type ReactNode, useEffect, useState } from "react";
+import { AccessibilityInfo, Alert, I18nManager, Pressable, StyleSheet, View } from "react-native";
+import * as Clipboard from "expo-clipboard";
 import Svg, { Path } from "react-native-svg";
+import { useTranslations } from "use-intl";
+import { unwrap } from "@bragnan/sdk";
+import { useApi } from "@/state";
+import { Icon } from "../icons";
 import { mix, useTheme } from "../theme";
 import { Text } from "@/ui/Text";
 
@@ -27,12 +32,52 @@ function Tail({ color, side }: { color: string; side: "start" | "end" }) {
   );
 }
 
-export function Asked({ children }: { children: string | undefined }) {
+/** The lists of requests cut the longest questions there. */
+const CUT = 300;
+
+/** What was asked, with a button to copy it; pressing the message for a moment does it too. */
+export function Asked({ id, children }: { /** The request. */ id: string; children: string }) {
+  const t = useTranslations("shared.reading");
   const theme = useTheme();
+  const api = useApi();
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const over = setTimeout(() => setCopied(false), 2500);
+    return () => clearTimeout(over);
+  }, [copied]);
+  const copy = async () => {
+    try {
+      const whole =
+        [...children].length < CUT
+          ? children
+          : (await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } }))).question;
+      await Clipboard.setStringAsync(whole ?? children);
+      setCopied(true);
+      AccessibilityInfo.announceForAccessibility(t("copied"));
+    } catch {
+      Alert.alert(t("asked"), t("failed"));
+    }
+  };
   return (
-    <View style={[styles.bubble, styles.asked, { backgroundColor: theme.accent }]}>
-      <Text style={[styles.question, { color: theme.accentText }]}>{children}</Text>
-      <Tail color={theme.accent} side="end" />
+    <View style={styles.sent}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("asked")}
+        hitSlop={4}
+        onPress={() => void copy()}
+        style={({ pressed }) => [styles.copy, { opacity: pressed ? 0.5 : 1 }]}
+      >
+        <Icon name={copied ? "check" : "copy"} color={copied ? theme.accent : theme.muted} size={18} />
+      </Pressable>
+      <Pressable
+        accessible={false}
+        onLongPress={() => void copy()}
+        style={[styles.bubble, styles.asked, { backgroundColor: theme.accent }]}
+      >
+        <Text style={[styles.question, { color: theme.accentText }]}>{children}</Text>
+        <Tail color={theme.accent} side="end" />
+      </Pressable>
     </View>
   );
 }
@@ -62,7 +107,9 @@ export function Said({ text, tone, children }: { text: string; tone: string; chi
 
 const styles = StyleSheet.create({
   bubble: { borderRadius: 20, paddingHorizontal: 14 },
-  asked: { alignSelf: "flex-end", maxWidth: "85%", marginEnd: OUT, paddingVertical: 9 },
+  sent: { flexDirection: "row", alignItems: "center", alignSelf: "flex-end", maxWidth: "96%", gap: 2 },
+  copy: { width: 36, height: 36, alignItems: "center", justifyContent: "center" },
+  asked: { flexShrink: 1, marginEnd: OUT, paddingVertical: 9 },
   question: { fontSize: 16, lineHeight: 22 },
   said: {
     alignSelf: "flex-start",

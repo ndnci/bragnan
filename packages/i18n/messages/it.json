@@ -2118,7 +2118,7 @@
     "count": "{count, plural, one {# domanda} other {# domande}}",
     "open": "Apri questa richiesta",
     "openLabel": "Apri «{title}»: {state}",
-    "new": "Nuova richiesta",
+    "new": "Nuova conversazione",
     "fold": "Ripiega le richieste",
     "unfold": "Mostra le richieste",
     "putAway": "Metti via «{title}»",
@@ -2202,7 +2202,6 @@
       "nameHint": "Lascia vuoto per usare il titolo della risposta.",
       "make": "Creare l'app"
     },
-    "asked": "Hai chiesto:",
     "none": "Questa richiesta non ha risposta.",
     "copy": {
       "label": "Copia la risposta",
@@ -2212,7 +2211,8 @@
       "save": "Salva come immagine",
       "copied": "Copiato.",
       "saved": "L'immagine è nei tuoi download.",
-      "failed": "Impossibile copiare. Seleziona il testo e copialo a mano."
+      "failed": "Impossibile copiare. Seleziona il testo e copialo a mano.",
+      "asked": "Copia la tua richiesta"
     }
   },
   "thread": {

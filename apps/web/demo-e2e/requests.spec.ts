@@ -586,6 +586,19 @@ test("an answer is copied as text, or kept as a picture", async ({ page, context
   expect(file.suggestedFilename()).toMatch(/\.png$/);
 });
 
+test("what was asked is copied, over its answer and in the whole window", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await ask(page, [...started, answer(FORMATTED), succeeded]);
+  const copied = () => page.evaluate(() => navigator.clipboard.readText());
+  for (const place of [page.locator("main"), page.getByTestId("answer-full")]) {
+    await page.evaluate(() => navigator.clipboard.writeText("before"));
+    await place.getByRole("button", { name: "Copy your request" }).click();
+    await expect.poll(copied).toBe(REQUEST);
+    if (!(await page.getByTestId("answer-full").isVisible()))
+      await page.getByTestId("answer-card").getByRole("button", { name: "Full screen" }).click();
+  }
+});
+
 test("an answer takes the whole window, at its own address", async ({ page }) => {
   await ask(page, [...started, plan(["Find trains"], 1), answer(FORMATTED), succeeded]);
   await page.getByTestId("answer-card").getByRole("button", { name: "Full screen" }).click();

@@ -374,6 +374,13 @@ export function useWholeQuestion(id: string, question: string, needed: boolean):
   return useRequest(needed && cut ? id : undefined).data?.question ?? question;
 }
 
+/** The same, to copy it: read at once, and only when it is cut. */
+export async function wholeQuestion(id: string, question: string): Promise<string> {
+  if ([...question].length < QUESTION_CUT) return question;
+  const whole = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } }));
+  return whole.question ?? question;
+}
+
 /** Moves an exchange to another topic, or to a new one (corrects an automatic attachment). */
 export function useMoveRunToTopic() {
   const qc = useQueryClient();

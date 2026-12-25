@@ -47,6 +47,13 @@ its Conventional Commits.
   of the server is for speech that stays on it.
 - It can say what Bragnan costs, and no longer says that a page it wrote is in your Files: you save it as a PDF with its button.
 
+### Every day
+- **New conversation** has its button, with its name: above the message box on a phone and in the phone app, where it was hidden among
+  the requests, and at the top of your requests on a computer.
+- **Copy what you asked** with the button beside your message; in the phone app, press your message for a moment too. The button that copies
+  an answer now says so.
+- The bar at the top of a window is lighter in light mode.
+
 ## 0.11.0 — 2026-12-25
 
 ### The browser of the assistant

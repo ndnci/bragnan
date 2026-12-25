@@ -20,10 +20,38 @@ import { useUi } from "@/lib/store";
 import { CardStack, useOpenCard } from "./RequestCards";
 
 /** Starts on something else: the sphere alone, its next message filed by the agent. */
-export function NewRequest({ onDone }: { onDone?: () => void }) {
-  const t = useTranslations("cards");
+function useNew(): () => void {
   const go = useUi((s) => s.go);
   const holdTopic = useUi((s) => s.holdTopic);
+  return () => {
+    holdTopic(null);
+    go(HOME);
+    document.querySelector<HTMLTextAreaElement>("[data-guide=composer] textarea")?.focus();
+  };
+}
+
+/** The same with its name: at the top of the requests beside the sphere, or above the message box without them. */
+export function NewConversation() {
+  const t = useTranslations("cards");
+  const start = useNew();
+  return (
+    <button
+      type="button"
+      className="request-pill"
+      data-kind="new"
+      data-testid="new-conversation"
+      onClick={start}
+    >
+      <IconMessagePlus size={16} stroke={1.8} aria-hidden="true" />
+      {t("new")}
+    </button>
+  );
+}
+
+/** The same, where there is no room for its name. */
+export function NewRequest({ onDone }: { onDone?: () => void }) {
+  const t = useTranslations("cards");
+  const start = useNew();
   return (
     <Tooltip label={t("new")}>
       <ActionIcon
@@ -32,10 +60,8 @@ export function NewRequest({ onDone }: { onDone?: () => void }) {
         size={28}
         aria-label={t("new")}
         onClick={() => {
-          holdTopic(null);
-          go(HOME);
           onDone?.();
-          document.querySelector<HTMLTextAreaElement>("[data-guide=composer] textarea")?.focus();
+          start();
         }}
       >
         <IconMessagePlus size={17} stroke={1.6} aria-hidden="true" />
@@ -101,6 +127,13 @@ export function PrivateAmongCards() {
   );
 }
 
+/** Whether there are requests to list. With only private ones, all hidden, the way to see them again stays. */
+export function useRequestsThere(): boolean {
+  const { cards } = useCardsDown();
+  const kept = usePrivateRequests().data;
+  return cards.length > 0 || (!!kept?.listed && kept.conversations.length > 0);
+}
+
 /**
  * The requests beside the sphere, one card per topic (ADR-0094): everything at work, what waits
  * for the person and what just ended, one click away. Folded, only their points stay.
@@ -111,9 +144,7 @@ export function RequestRail({ current }: { current: string | null }) {
   const [open, setOpen] = useCardsOpen();
   const menuOpen = useUi((s) => s.menuOpen);
   const show = useOpenCard();
-  const kept = usePrivateRequests().data;
-  // With only private ones, all hidden, the way to see them again stays.
-  if (cards.length === 0 && !(kept?.listed && kept.conversations.length > 0)) return null;
+  if (!useRequestsThere()) return null;
   const Fold = open ? IconLayoutSidebarLeftCollapse : IconLayoutSidebarLeftExpand;
   const fold = t(open ? "fold" : "unfold");
   return (
@@ -130,7 +161,7 @@ export function RequestRail({ current }: { current: string | null }) {
         {open && <h2 className="m-0 flex-1 text-xs font-medium text-muted">{t("title")}</h2>}
         <PrivateAmongCards />
         <AllRequests />
-        <NewRequest />
+        {!open && <NewRequest />}
         <Tooltip label={fold}>
           <ActionIcon
             variant="subtle"
@@ -144,6 +175,7 @@ export function RequestRail({ current }: { current: string | null }) {
           </ActionIcon>
         </Tooltip>
       </div>
+      {open && <NewConversation />}
       {open ? (
         <CardStack cards={cards} current={current} onOpen={show} onEnd={more ? next : undefined} />
       ) : (

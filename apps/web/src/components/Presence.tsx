@@ -63,7 +63,7 @@ import { PointerLight } from "./PointerLight";
 import { RadialMenu } from "./RadialMenu";
 import { CardNews } from "./requests/RequestCards";
 import { RequestPill } from "./requests/RequestPill";
-import { RequestRail } from "./requests/RequestRail";
+import { NewConversation, RequestRail, useRequestsThere } from "./requests/RequestRail";
 import { RunResult } from "./RunResult";
 import { Beside } from "./thread/Beside";
 import { Thread } from "./thread/Thread";
@@ -185,6 +185,7 @@ export function Presence({ opening }: { opening?: string }) {
   // side by side on a wide screen.
   const layout = useShownLayout();
   const [sphere] = useSphere();
+  const requestsThere = useRequestsThere();
   const {
     threaded,
     apart,
@@ -643,7 +644,7 @@ export function Presence({ opening }: { opening?: string }) {
             onAsk={(text) => void send(text, [], false)}
             asking={startRun.isPending}
           >
-            {apart ? <Beside question={run.question} busy={running} /> : result}
+            {apart ? <Beside runId={run.id} question={run.question} busy={running} /> : result}
           </InThread>
         ) : waitingForRun ? null : (
           <>
@@ -673,7 +674,12 @@ export function Presence({ opening }: { opening?: string }) {
       {listed && <RequestRail current={card} />}
       <CardNews cards={news} />
       <Composer
-        above={!listed && <RequestPill current={card} />}
+        above={
+          <div className="request-ways">
+            {!listed && <RequestPill current={card} />}
+            {run && !(listed && requestsThere) && <NewConversation />}
+          </div>
+        }
         onTopic={run !== null}
         secret={
           run?.private

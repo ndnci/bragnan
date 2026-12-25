@@ -2118,7 +2118,7 @@
     "count": "{count, plural, one {# soru} other {# soru}}",
     "open": "Bu isteği açın",
     "openLabel": "“{title}” açın: {state}",
-    "new": "Yeni istek",
+    "new": "Yeni sohbet",
     "fold": "İstekleri katlayın",
     "unfold": "İstekleri gösterin",
     "putAway": "“{title}” kaldırın",
@@ -2202,7 +2202,6 @@
       "nameHint": "Yanıtın başlığını almak için boş bırakın.",
       "make": "Uygulamayı oluştur"
     },
-    "asked": "Sorduğunuz:",
     "none": "Bu isteğin cevabı yok.",
     "copy": {
       "label": "Cevabı kopyala",
@@ -2212,7 +2211,8 @@
       "save": "Resim olarak kaydet",
       "copied": "Kopyalandı.",
       "saved": "Resim indirilenlerinizde.",
-      "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın."
+      "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
+      "asked": "İsteğini kopyala"
     }
   },
   "thread": {

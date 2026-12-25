@@ -2118,7 +2118,7 @@
     "count": "{count, plural, one {# spørsmål} other {# spørsmål}}",
     "open": "Åpne denne forespørselen",
     "openLabel": "Åpne «{title}»: {state}",
-    "new": "Ny forespørsel",
+    "new": "Ny samtale",
     "fold": "Slå sammen forespørslene",
     "unfold": "Vis forespørslene",
     "putAway": "Legg bort «{title}»",
@@ -2202,7 +2202,6 @@
       "nameHint": "La det stå tomt for å bruke tittelen på svaret.",
       "make": "Lag appen"
     },
-    "asked": "Du spurte:",
     "none": "Denne forespørselen har ikke noe svar.",
     "copy": {
       "label": "Kopier svaret",
@@ -2212,7 +2211,8 @@
       "save": "Lagre som bilde",
       "copied": "Kopiert.",
       "saved": "Bildet er i nedlastingene dine.",
-      "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv."
+      "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv.",
+      "asked": "Kopier forespørselen din"
     }
   },
   "thread": {
