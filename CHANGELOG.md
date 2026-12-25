@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.13.0 — 2026-12-25
+
 ### The home screen
 - **Bragnan helps you choose.** In the window of the arrangements, write what you like in your own words, then **Ask Bragnan**: it shows the
   ones that suit you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
