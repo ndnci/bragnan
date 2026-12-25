@@ -20,11 +20,14 @@ mod http;
 pub mod media;
 pub mod openai;
 mod prompt;
+mod retired;
 mod sse;
 mod studio;
 #[cfg(feature = "testing")]
 pub mod testing;
 pub mod uses;
+
+pub use retired::in_service;
 
 use std::pin::Pin;
 use std::time::Duration;
