@@ -472,6 +472,31 @@ export default function Chat() {
     }
   };
 
+  /** Takes up a request that failed where it stopped: the same one, nothing is said twice. */
+  const retry = async (turn: Turn, model: NextModel | null) => {
+    const { runId } = turn;
+    setError(null);
+    setSending(true);
+    try {
+      await unwrap(
+        api.POST("/api/v1/runs/{id}/retry", {
+          params: { path: { id: runId } },
+          body: { model: model ? { provider_id: model.provider_id, model: model.model } : undefined },
+        }),
+      );
+      follows.current.get(runId)?.abort();
+      seen.current.delete(runId);
+      setTurns((ts) => ts.map((x) => (x.runId === runId ? { ...x, view: emptyRun, loading: false } : x)));
+      followRun(runId);
+    } catch (e) {
+      // An instance older than this app only knows how to be asked again.
+      if (e instanceof ApiError && [404, 405].includes(e.status)) void askAgain(turn, model);
+      else setError(said(e));
+    } finally {
+      setSending(false);
+    }
+  };
+
   const stop = (runId: string) => {
     setStopping(runId);
     handsFree.current = false;
@@ -817,7 +842,10 @@ export default function Chat() {
                       unseen={turn.view.unseen}
                       busy={sending || busy}
                       onAgain={
-                        isTerminal(turn.view.phase) ? (model) => void askAgain(turn, model) : undefined
+                        isTerminal(turn.view.phase)
+                          ? (model) =>
+                              void (turn.view.phase === "failed" ? retry(turn, model) : askAgain(turn, model))
+                          : undefined
                       }
                     />
                   )}
@@ -836,7 +864,7 @@ export default function Chat() {
                     <RunFailed
                       view={turn.view}
                       busy={sending}
-                      onAgain={turn === last ? () => void askAgain(turn, message.model) : undefined}
+                      onAgain={turn === last ? () => void retry(turn, message.model) : undefined}
                       onChoose={() => setPane("model")}
                     />
                   )}

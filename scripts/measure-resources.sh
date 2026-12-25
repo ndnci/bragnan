@@ -122,7 +122,7 @@ sampler=""
 volume_mb() {
   local v
   v="$(docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter "label=com.docker.compose.volume=$1")"
-  docker run --rm --network none -v "$v:/v:ro" pgvector/pgvector:0.8.1-pg17 du -sm /v | cut -f1
+  docker run --rm --network none -v "$v:/v:ro" pgvector/pgvector:0.8.7-pg17 du -sm /v | cut -f1
 }
 image_mb() { docker image inspect -f '{{.Size}}' "$1" | awk '{ printf "%d", $1 / 1000000 }'; }
 
@@ -171,7 +171,7 @@ print("| Disk | Size |")
 print("|---|---|")
 print(f"| Image $SERVER_IMAGE:$TAG (API, worker) | $(image_mb "$SERVER_IMAGE:$TAG") MB |")
 print(f"| Image $WEB_IMAGE:$TAG (web) | $(image_mb "$WEB_IMAGE:$TAG") MB |")
-print(f"| Image pgvector/pgvector:0.8.1-pg17 | $(image_mb pgvector/pgvector:0.8.1-pg17) MB |")
+print(f"| Image pgvector/pgvector:0.8.7-pg17 | $(image_mb pgvector/pgvector:0.8.7-pg17) MB |")
 print(f"| Database volume after the run ($SEED_TASKS tasks, $SEED_MEMORIES memories, the load's writes) | $(volume_mb pgdata) MB |")
 print()
 print(f"Start time, all services stopped to ready: **$start_seconds s**.")

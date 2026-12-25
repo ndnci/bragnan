@@ -71,7 +71,7 @@ common=(--dir "$dir" --project "$project" --http-port "$port" --server-image "$S
   --web-image "$WEB_IMAGE" --version "$TAG" --yes)
 psql() { (cd "$dir" && docker compose exec -T postgres psql -U postgres -d bragnan -tAq -c "$1"); }
 objects() { docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=objects; }
-in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.1-pg17 sh -c "$1"; }
+in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.7-pg17 sh -c "$1"; }
 manager_up() { (cd "$dir" && docker compose exec -T manager bragnan-manager check); }
 manager_api() { (cd "$dir" && docker compose exec -T manager curl -fsS -H "Authorization: Bearer $(cat "$dir/manager/token")" "$@"); }
 # How the manager's job ended. It does not answer while a restore replaces it.
@@ -87,7 +87,7 @@ job_state() {
 }
 export -f manager_api
 export dir
-key_sum() { docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.1-pg17 sha256sum /s/master.key | cut -d' ' -f1; }
+key_sum() { docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.7-pg17 sha256sum /s/master.key | cut -d' ' -f1; }
 
 step "piped into a shell"
 check "a copy that is not from a release is refused when piped" bash -c \

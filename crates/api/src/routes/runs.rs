@@ -483,6 +483,32 @@ pub async fn resume(
     Ok(Json(runs::resume(&state.db, ctx.scope(), id).await?.into()))
 }
 
+/// How a request that failed is tried again.
+#[derive(Deserialize, ToSchema, Default)]
+pub struct RetryRequest {
+    /// The model for this try; without it, the person's kept choice or the settings.
+    pub model: Option<ChosenModelRequest>,
+    /// The space the person is working in, whose setting says whether a model may be chosen.
+    pub workspace_id: Option<Uuid>,
+}
+
+/// Takes up again a request that failed: the same one, with what it had already found. Nothing is added to
+/// its conversation.
+#[utoipa::path(post, operation_id = "retryRun", path = "/api/v1/runs/{id}/retry", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = RetryRequest,
+    responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem),
+              (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn retry(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<RetryRequest>,
+) -> ApiResult<Json<RunDto>> {
+    let model = req.model.map(|m| (m.provider_id, m.model));
+    let run = runs::retry(&state.db, ctx.scope(), id, model, req.workspace_id).await?;
+    Ok(Json(run.into()))
+}
+
 /// What changes in what a request may use; what is left out stays.
 #[derive(Deserialize, ToSchema)]
 pub struct LimitsRequest {

@@ -7,6 +7,7 @@
 //!   writes; a `[[tool:NAME {json}]]` directive in that message makes
 //!   it call tool NAME (when offered) with the given arguments, several directives one after the
 //!   other, those that follow `[[together]]` in one turn; after the last tool results it reports them;
+//!   `[[nothing:SECONDS]]` makes it answer nothing until that moment (seconds since 1970);
 //! - embeddings: hashed bag-of-words vectors ([`EMBEDDING_DIM`] dimensions, L2-normalized), so
 //!   texts sharing words are closer;
 //! - transcription: a fixed sentence describing the audio received;
@@ -190,7 +191,22 @@ fn long_reply(text: &str) -> Option<String> {
     Some(words.join(" "))
 }
 
+/// `[[nothing:SECONDS]]`: whether the moment it names is still to come.
+fn stays_silent(text: &str) -> bool {
+    let until = text
+        .split_once("[[nothing:")
+        .and_then(|(_, rest)| rest.split_once("]]"))
+        .and_then(|(until, _)| until.parse::<u64>().ok());
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs());
+    until.is_some_and(|until| now < until)
+}
+
 fn reply_text(last: &str) -> String {
+    if stays_silent(last) {
+        return String::new();
+    }
     if let Some(long) = long_reply(last) {
         return long;
     }
@@ -204,7 +220,8 @@ fn reply_text(last: &str) -> String {
     )
 }
 
-/// The reply is a pure function of the request, so tests are reproducible.
+/// The reply is a pure function of the request (and of the time, for `[[nothing:…]]`), so tests are
+/// reproducible.
 pub fn reply_for(req: &ChatRequest) -> String {
     match plan(req) {
         Plan::Text(t) => t,
@@ -609,6 +626,8 @@ mod tests {
         assert_eq!(reply_text("please [[words:3]]"), "word1 word2 word3");
         assert_eq!(reply_text("please [[say]] this\nand that"), "this\nand that");
         assert!(reply_text("[[words:many]]").contains("I received your message"));
+        assert_eq!(reply_text("[[nothing:99999999999]] [[say]] later"), "");
+        assert_eq!(reply_text("[[nothing:1]] [[say]] now"), "now");
     }
 
     #[test]

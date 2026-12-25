@@ -728,7 +728,11 @@
       "currencyNeeds": "Choisissez d’abord une autre devise.",
       "needsAmount": "Saisissez un montant, un nombre de tokens, ou les deux.",
       "everyoneIntro": "Les limites de toute l’instance ou d’un espace, et celles que chacun s’est fixées. Une limite stricte arrête Bragnan ; une limite souple prévient seulement.",
-      "someone": "Une autre personne"
+      "someone": "Une autre personne",
+      "oneRequest": {
+        "about": "Tours du modèle, actions, jetons et assistants : une demande qui atteint une de ces limites se met en pause et demande comment continuer. Elles se règlent dans {tab}, à part des montants d’ici.",
+        "open": "Ouvrir ces limites"
+      }
     },
     "usage": {
       "title": "Consommation, {$usageDays} derniers jours",
@@ -2053,7 +2057,9 @@
       "conclude": "Voir ce qui a été trouvé",
       "hint": "Lui donner plus : encore autant que l’instance permet à une demande. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
       "hintCost": "Cela continue une fois que vous enlevez son budget ; un temps le limite encore. Un administrateur peut entrer le prix de ce modèle dans Administration, Modèles, pour que les budgets le prennent en compte. Donnez-moi ce que vous avez : il écrit sa conclusion à partir de ce qu’il a trouvé, sans rien démarrer de nouveau.",
-      "hintOwn": "Elle reprend dès que vous augmentez ce que vous lui avez donné. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau."
+      "hintOwn": "Elle reprend dès que vous augmentez ce que vous lui avez donné. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
+      "setting": "Changer cette limite pour toutes les demandes",
+      "hintAdmin": "Un administrateur peut l’augmenter pour toutes les demandes, dans {tab}."
     },
     "reports": {
       "title": "Ce qu’elle a partagé en chemin"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Quand un modèle ne répond pas",
       "intro": "Un fournisseur peut être surchargé ou injoignable un moment. Bragnan réessaie alors, en attendant un peu plus à chaque fois, puis laisse un autre modèle prendre le relais si rien ne vient. La personne le voit à chaque fois."
+    },
+    "requests": {
+      "title": "Ce qu’une demande peut utiliser",
+      "intro": "Une demande qui atteint une de ces limites se met en pause avec ce qu’elle a trouvé, et demande comment continuer. Ce ne sont pas des montants : ceux-ci sont dans {tab}."
     },
     "updates": {
       "title": "Comment arrivent les mises à jour"

@@ -80,7 +80,7 @@ see [your computer](computers.md#without-a-window).
 
 | Command | What it does |
 |---|---|
-| `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `cancel` |
+| `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `retry` (one that failed), `cancel` |
 | `bragnan requests topics` | every topic you asked about; `--sort title`, `requests`…; words to look for |
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
 | `bragnan requests helpers` | the helpers of a request and what each does; `--stop 3` stops the third alone |

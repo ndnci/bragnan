@@ -1,7 +1,14 @@
 "use client";
 
 import { Button, TextInput } from "@mantine/core";
-import { IconCoins, IconFlag, IconMessageCircle, IconPlayerPlay, IconTelescope } from "@tabler/icons-react";
+import {
+  IconCoins,
+  IconFlag,
+  IconMessageCircle,
+  IconPlayerPlay,
+  IconSettings,
+  IconTelescope,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useBudgets, useConcludeRun, useRunLimits, useSetRunLimits, type LimitsChange } from "@/lib/api";
@@ -10,6 +17,7 @@ import { formatMoney, MICROS, toMicros } from "@bragnan/client/money";
 import { DURATIONS, formatMinutes } from "@bragnan/client/requestLimits";
 import { ownLimit } from "@/lib/requestLimits";
 import { isTerminal, LIMIT_REASONS, type RunView } from "@/lib/runStream";
+import { openRequestLimits } from "@/lib/showCard";
 import { DisabledReason } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNotify } from "../panels/ui";
@@ -105,6 +113,9 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
   const notify = useNotify();
   const change = useSetRunLimits();
   const conclude = useConcludeRun();
+  const tt = useTranslations("settings.tabs");
+  /** Whether they set the limits of every request. */
+  const sets = useCan("models");
   const [editing, setEditing] = useState(false);
   const { stopped, limits } = view;
   const reason = LIMIT_REASONS.find((r) => r === stopped?.reason);
@@ -158,9 +169,21 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
         >
           {t("conclude")}
         </Button>
+        {!own && sets && (
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="subtle"
+            leftSection={<IconSettings size={14} aria-hidden="true" />}
+            onClick={openRequestLimits}
+          >
+            {t("setting")}
+          </Button>
+        )}
       </div>
       <p className="m-0 text-[11px] text-muted">
         {t(reason === "cost_unknown" ? "hintCost" : own ? "hintOwn" : "hint")}
+        {!own && !sets && ` ${t("hintAdmin", { tab: tt("providers") })}`}
       </p>
       <FormModal opened={editing} onClose={() => setEditing(false)} title={t("change")} size="md">
         <RequestLimitsForm

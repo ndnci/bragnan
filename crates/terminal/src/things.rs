@@ -328,6 +328,18 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
     Ok(())
 }
 
+/// Takes a request that failed up again: the same one, with what it had found.
+pub async fn retry(client: &mut Client, id: &str) -> Result<()> {
+    client
+        .call(
+            Method::POST,
+            &format!("/api/v1/runs/{}/retry", part(id)),
+            Some(&json!({})),
+        )
+        .await?;
+    Ok(())
+}
+
 // ── The server ──────────────────────────────────────────────────────────────
 
 /// `1.5 GB`, as people say a memory.

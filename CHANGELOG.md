@@ -6,7 +6,24 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Requests that fail
+- **Try again takes up the same request.** It goes on with what it had already found, in its place in the conversation, and your words
+  are there once. Before, each press sent your request once more, and the next answers had to read every copy. Copies left by an
+  earlier version are no longer read by the model. In the terminal: `bragnan requests retry`.
+- **A model that thinks until it has no room left to answer no longer ends your request.** It is asked again, once, to answer without
+  thinking at length, then another of your models takes over if there is one.
+- **The limits of one request are easier to find.** When a request pauses at one, a button opens the setting for those who may change it;
+  the others read who can. The setting has a card of its own, **What one request may use**, in Administration → Shared models, and
+  Administration → Limits & prices leads to it.
+
+### Memory
+- Some long texts with accents could not be read by the database, and the search in your memory missed them. PostgreSQL goes from 17.8
+  to 17.12, which repairs it, and what was missed is indexed by itself after the update. If you run Bragnan with Coolify, Dokploy or Openship, take the
+  image `pgvector/pgvector:0.8.7-pg17` of the new template.
+
+### The home screen
+- The phone app has the arrangements too, in **Settings → Display**, with a picture of each.
+- Opening an earlier answer no longer makes the later ones leave the thread for a moment.
 
 ## 0.12.0 — 2026-12-25
 
@@ -33,7 +50,7 @@ Nothing yet.
   - **Workbench**, with or without lines: your requests, the conversation in short bubbles, and on the right what Bragnan is doing now
     with the whole answer under it.
   - **Reading**: one large answer and nothing else.
-- **On a phone, an arrangement of its own**, in its browser and in the phone app (**Settings → Display**). It follows the wide screen
+- **On a phone, an arrangement of its own.** The same window has a second page for the browser of a phone, which follows the wide screen
   until you choose: Presence, Messages with or without the sphere, or one answer per screen, where a finger goes from one answer to the next.
 - **With or without the sphere, the live view and the steps.** Three switches in the same window, for every arrangement.
 - **Long conversations stay light.** A thread reads earlier answers as you scroll up, what you are reading does not move, and you find

@@ -86,8 +86,8 @@ export function RunResult({
   discreet: boolean;
   /** Sends the next message of this conversation. */
   onAsk: (text: string) => void;
-  /** Asks the same thing again, with the same files. */
-  onRetry: () => void;
+  /** Tries again: the same request taken up again if it failed, else the same thing asked again. */
+  onRetry: (failed: boolean) => void;
   /** A message is being sent. */
   asking: boolean;
   /** Its topic, and the way to the others. */
@@ -198,6 +198,7 @@ export function RunResult({
     s.route.panel === null && s.route.request === runId ? s.route.helpers : undefined,
   );
   const helped = steps.some((s) => s.tool === "delegate");
+  const again = () => onRetry(phase === "failed");
   const speech = !quiet && (
     <RunSpeech
       view={view}
@@ -208,7 +209,7 @@ export function RunResult({
       bare={bare}
       onLive={(reason) => setLive({ reason })}
       onScreen={() => setSeen(true)}
-      onRetry={onRetry}
+      onRetry={again}
       asking={asking}
     />
   );
@@ -299,14 +300,7 @@ export function RunResult({
             onTopicRequest={onTopicRequest}
             sent={<Attached runId={runId} names={files} />}
           >
-            <AnswerBody
-              runId={runId}
-              view={view}
-              done={done}
-              onAsk={onAsk}
-              onRetry={onRetry}
-              asking={asking}
-            />
+            <AnswerBody runId={runId} view={view} done={done} onAsk={onAsk} onRetry={again} asking={asking} />
           </AnswerCard>
         )}
       </section>

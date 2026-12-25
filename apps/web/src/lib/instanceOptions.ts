@@ -67,16 +67,8 @@ export const OPTION_CARDS = {
     "sandbox_workshops",
     "sandbox_builds",
   ],
-  models: [
-    "model_retries",
-    "model_failover",
-    "topics",
-    "private_hours",
-    "private_listed",
-    "learning",
-    "request_limits",
-    "research",
-  ],
+  models: ["model_retries", "model_failover", "topics", "private_hours", "private_listed", "learning"],
+  requests: ["request_limits", "research"],
 } as const;
 
 export type OptionCardId = keyof typeof OPTION_CARDS;

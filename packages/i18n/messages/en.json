@@ -728,7 +728,11 @@
       "currencyNeeds": "Choose another currency first.",
       "needsAmount": "Enter an amount, a number of tokens, or both.",
       "everyoneIntro": "Limits on the whole instance or on a workspace, and those people set for themselves. A hard limit stops Bragnan; a soft one only warns.",
-      "someone": "Someone else"
+      "someone": "Someone else",
+      "oneRequest": {
+        "about": "Model turns, actions, tokens and helpers: a request that reaches one of these limits pauses and asks how to go on. They are set in {tab}, apart from the amounts of money here.",
+        "open": "Open these limits"
+      }
     },
     "usage": {
       "title": "Usage, last {$usageDays} days",
@@ -2053,7 +2057,9 @@
       "conclude": "Give me what you have",
       "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
-      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
+      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "setting": "Change this limit for every request",
+      "hintAdmin": "An administrator can raise it for every request, in {tab}."
     },
     "reports": {
       "title": "What it shared on the way"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "When a model does not answer",
       "intro": "A provider can be overloaded or unreachable for a moment. Bragnan then tries again, waiting a little longer each time, and lets another model take over if nothing comes. The person sees it each time."
+    },
+    "requests": {
+      "title": "What one request may use",
+      "intro": "A request that reaches one of these limits pauses with what it found, and asks how to go on. They are not amounts of money: those are in {tab}."
     },
     "updates": {
       "title": "How updates arrive"
