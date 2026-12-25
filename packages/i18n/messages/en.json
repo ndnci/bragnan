@@ -387,6 +387,10 @@
       "test": "Test connection",
       "testOk": "{count, plural, one {# model available} other {# models available}}",
       "default": "Default",
+      "ending": "{model}, the default model, ends on {date}. Choose another one before that day.",
+      "endingTitle": "This model ends soon",
+      "over": "{model}, the default model, ended on {date}. Choose another one.",
+      "overTitle": "This model has ended",
       "makeDefault": "Use by default",
       "enabled": "Enabled",
       "sharedBadge": "Shared",
@@ -3111,6 +3115,9 @@
         "assigned": "Assigned to you",
         "worked": "Result of a task",
         "unfinished": "Task not finished"
+      },
+      "models": {
+        "ending": "A model that ends"
       },
       "person": {
         "birthday": "Birthday",
@@ -9924,7 +9931,9 @@
       }
     },
     "readsPictures": "Reads pictures.",
-    "textOnly": "Reads text only, no pictures."
+    "textOnly": "Reads text only, no pictures.",
+    "ends": "Its service stops it on {date}.",
+    "ended": "Its service stopped it on {date}."
   },
   "modelTrouble": {
     "title": "The original error",
@@ -12091,6 +12100,7 @@
       "memory_ingest": "Reading a file for the memory",
       "memory_install_model": "Installing the memory search model",
       "memory_sweep": "Tidying the memory",
+      "models_refresh": "Reading again which models your services offer",
       "notify_deliver": "Sending notifications",
       "people_birthdays": "Looking for birthdays",
       "robot_step": "Training a robot",

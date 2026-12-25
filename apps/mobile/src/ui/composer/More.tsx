@@ -5,7 +5,7 @@
  */
 import { useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { useTranslations } from "use-intl";
+import { useFormatter, useTranslations } from "use-intl";
 import { currentKey, groupModels, modelKey } from "@bragnan/client/modelChoice";
 import { fold } from "@bragnan/client/table";
 import { Icon, type IconName } from "../icons";
@@ -195,6 +195,13 @@ function Models({ message, onChange, onDone }: { message: Message; onChange: Cha
   const found = models.filter((m) => words.every((w) => fold(`${m.provider_label} ${m.model}`).includes(w)));
   const selected = models.find((m) => modelKey(m) === picked);
   const next = (model: Message["model"]) => onChange((m) => ({ ...m, model }));
+  const format = useFormatter();
+  /** The day its service stops a model, or stopped it. */
+  const ends = (day: string) => {
+    const at = new Date(`${day}T00:00:00Z`);
+    const date = format.dateTime(at, { dateStyle: "long", timeZone: "UTC" });
+    return t(at.getTime() > Date.now() ? "ends" : "ended", { date });
+  };
   return (
     <>
       <Note>{t(models.length === 0 ? "none" : choice?.failover ? "introFailover" : "intro")}</Note>
@@ -217,6 +224,7 @@ function Models({ message, onChange, onDone }: { message: Message; onChange: Cha
                     <Text style={[styles.name, { color: on ? theme.accent : theme.text }]}>{m.model}</Text>
                     {modelKey(m) === current && <Note>{t("currentInfo")}</Note>}
                     {m.sees != null && <Note>{t(m.sees ? "readsPictures" : "textOnly")}</Note>}
+                    {m.ends && <Note>{ends(m.ends)}</Note>}
                   </View>
                   {on && <Icon name="check" size={20} color={theme.accent} />}
                 </Pressable>

@@ -387,6 +387,10 @@
       "test": "Test tilkobling",
       "testOk": "{count, plural, one {# modell tilgjengelig} other {# modeller tilgjengelige}}",
       "default": "Standard",
+      "ending": "{model}, standardmodellen, avsluttes {date}. Velg en annen før den dagen.",
+      "endingTitle": "Denne modellen avsluttes snart",
+      "over": "{model}, standardmodellen, ble avsluttet {date}. Velg en annen.",
+      "overTitle": "Denne modellen er avsluttet",
       "makeDefault": "Bruk som standard",
       "enabled": "Aktivert",
       "sharedBadge": "Delt",
@@ -3111,6 +3115,9 @@
         "assigned": "Tildelt deg",
         "worked": "Resultat av en oppgave",
         "unfinished": "Oppgave ikke fullført"
+      },
+      "models": {
+        "ending": "En modell som avsluttes"
       },
       "person": {
         "birthday": "Bursdag",
@@ -9924,7 +9931,9 @@
       }
     },
     "readsPictures": "Leser bilder.",
-    "textOnly": "Leser bare tekst, ikke bilder."
+    "textOnly": "Leser bare tekst, ikke bilder.",
+    "ends": "Tjenesten stopper den {date}.",
+    "ended": "Tjenesten stoppet den {date}."
   },
   "modelTrouble": {
     "title": "Den opprinnelige feilen",
@@ -12091,6 +12100,7 @@
       "memory_ingest": "Leser en fil for minnet",
       "memory_install_model": "Installerer minnesøkmodellen",
       "memory_sweep": "Rydder i minnet",
+      "models_refresh": "Leser på nytt hvilke modeller tjenestene dine tilbyr",
       "notify_deliver": "Sender varsler",
       "people_birthdays": "Ser etter bursdager",
       "robot_step": "Trener en robot",

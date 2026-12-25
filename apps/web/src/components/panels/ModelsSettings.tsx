@@ -1,8 +1,9 @@
 "use client";
 
-import { Anchor, Button, Checkbox, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Alert, Anchor, Button, Checkbox, PasswordInput, Switch, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
+  IconAlertTriangle,
   IconExternalLink,
   IconFeather,
   IconKey,
@@ -27,6 +28,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { LOCAL_USES } from "@/lib/localModels";
+import { useModelEnds } from "@/lib/modelEnds";
 import { modelsFor, thinks } from "@/lib/modelUses";
 import { providerKind } from "@bragnan/client/providers";
 import { useUi } from "@/lib/store";
@@ -327,6 +329,7 @@ function ProviderCard({
 }) {
   const t = useTranslations("settings.models");
   const tAll = useTranslations();
+  const ends = useModelEnds();
   const update = useUpdateProvider();
   const refresh = useRefreshModels();
   const remove = useDeleteProvider();
@@ -339,9 +342,11 @@ function ProviderCard({
   // A service that only creates images, videos or sounds answers no message: it has no default.
   const answers = thinks(entry);
   const modelOptions = modelsFor(p, "chat").map((id) => {
-    const named = p.models.find((m) => m.id === id)?.display_name;
-    return { value: id, label: named ? `${named} (${id})` : id };
+    const listed = p.models.find((m) => m.id === id);
+    const named = listed?.display_name;
+    return { value: id, label: named ? `${named} (${id})` : id, hint: ends(listed?.ends)?.text };
   });
+  const ending = ends(p.models.find((m) => m.id === p.default_model)?.ends);
 
   const patch = (body: Parameters<typeof update.mutate>[0]["body"]) =>
     update.mutate({ id: p.id, body }, { onError: (e) => notifyError(e, tAll) });
@@ -436,6 +441,18 @@ function ProviderCard({
         )
       ) : (
         <div className="mt-3 flex flex-col gap-3">
+          {ending && ending.when !== "later" && (
+            <Alert
+              color="yellow"
+              icon={<IconAlertTriangle size={18} />}
+              title={t(ending.when === "over" ? "overTitle" : "endingTitle")}
+            >
+              {t(ending.when === "over" ? "over" : "ending", {
+                model: p.default_model ?? "",
+                date: ending.date,
+              })}
+            </Alert>
+          )}
           <div className="flex flex-wrap items-end gap-2">
             {answers ? (
               <DisabledReason
