@@ -1,3 +1,4 @@
+// Pieces of a PDF. cspell:ignore nendobj nstartxref
 /**
  * Photos of the pages of a paper document, put together as one PDF. A photo is already a JPEG, which a PDF
  * holds as it is: nothing is drawn again, and nothing leaves the device to make it.
