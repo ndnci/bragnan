@@ -87,9 +87,10 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/account", Command("settings")),
     ("/admin", Command("admin settings")),
     ("/account/general", Command("settings")),
+    ("/account/general/layouts", Command("settings layouts")),
     (
-        "/account/general/layouts",
-        Command("settings set layout <arrangement>"),
+        "/account/general/layouts-phone",
+        Command("settings layouts --phone"),
     ),
     (
         "/account/general/layouts-phone",

@@ -329,17 +329,19 @@ pub async fn install_mode(cfg: &Config, db: &Db, session: &str) {
     }
 }
 
-/// Saves the browser the installer was told, as the owner who was just created (ADR-0153).
-pub async fn install_browser(cfg: &Config, db: &Db, owner: bragnan_db::Scope) {
-    let outcome = match bragnan_vault::Keyring::load(&cfg.master_key_file) {
+/// Saves the settings the installer was told, as the owner who was just created (ADR-0153, ADR-0156).
+pub async fn install_settings(cfg: &Config, db: &Db, owner: bragnan_db::Scope) {
+    match bragnan_vault::Keyring::load(&cfg.master_key_file) {
         Ok(ring) => {
             let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(ring));
-            bragnan_agent::first_install::browser(cfg, db, &envelope, owner).await
+            for missed in bragnan_agent::first_install::settings(cfg, db, &envelope, owner).await {
+                eprintln!("{missed}");
+            }
         }
-        Err(e) => Err(bragnan_agent::first_install::Missed::Browser(e)),
-    };
-    if let Err(missed) = outcome {
-        eprintln!("{missed}");
+        Err(e) => eprintln!(
+            "The browser and the home screen you chose were not saved ({}): choose them in Administration, Instance.",
+            e.message
+        ),
     }
 }
 

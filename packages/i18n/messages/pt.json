@@ -1110,6 +1110,11 @@
         "wide": "Ecrã amplo",
         "phone": "Telefone"
       },
+      "looks": {
+        "label": "Como são mostradas",
+        "pictures": "Capturas de ecrã",
+        "drawings": "Desenhos"
+      },
       "phone": {
         "about": "No navegador de um telefone e numa janela tão estreita quanto um.",
         "names": {

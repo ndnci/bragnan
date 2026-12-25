@@ -3,6 +3,7 @@
 mod api;
 mod ask;
 mod computer;
+mod layouts;
 mod places;
 mod proposals;
 mod run;
@@ -298,6 +299,14 @@ enum TaskCmd {
 enum SettingsCmd {
     /// Change one
     Set { name: String, value: String },
+    /// How the home screen can be arranged, each drawn
+    Layouts {
+        /// Only this one
+        name: Option<String>,
+        /// Those of a phone
+        #[arg(long)]
+        phone: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -520,6 +529,9 @@ async fn run(cli: Cli) -> Result<u8> {
         Cmd::Settings { action } => match action {
             None => settings::mine(c, out).await?,
             Some(SettingsCmd::Set { name, value }) => settings::set_mine(c, &name, &value, out).await?,
+            Some(SettingsCmd::Layouts { name, phone }) => {
+                layouts::show(c, name.as_deref(), phone, out).await?;
+            }
         },
         Cmd::Admin { action } => match action {
             AdminCmd::Settings { words } => settings::instance(c, Some(&words.join(" ")), out).await?,

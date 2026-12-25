@@ -308,6 +308,8 @@ jobs:
         run: scripts/check-requirements-matrix.sh
       - name: No dead links to the app's screens or to the documentation
         run: node scripts/check-app-links.mjs
+      - name: The arrangements of the home screen are drawn as they are
+        run: node scripts/layout-art.mjs --check
       - name: Translations of the README that are behind (a warning, never a failure)
         run: node scripts/translate-readme.mjs --check
       - run: pnpm -r typecheck

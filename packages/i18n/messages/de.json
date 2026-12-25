@@ -1110,6 +1110,11 @@
         "wide": "Breitbildschirm",
         "phone": "Telefon"
       },
+      "looks": {
+        "label": "So werden sie gezeigt",
+        "pictures": "Screenshots",
+        "drawings": "Zeichnungen"
+      },
       "phone": {
         "about": "Im Browser eines Telefons und in einem ebenso schmalen Fenster.",
         "names": {

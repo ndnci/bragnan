@@ -130,6 +130,9 @@ check "with --browser it says which browser the assistant has" grep -q "would se
 check "an unknown browser is refused" bash -c "! '$installer' install --dir '$dir' --browser netscape --dry-run --yes >/dev/null 2>&1"
 "$installer" install "${common[@]}" --url "$url" --dry-run --no-sandbox --browser light >"$log" 2>&1
 check "without the sandbox no browser is chosen" bash -c "! grep -q BRAGNAN_INSTALL_BROWSER '$log'"
+"$installer" install "${common[@]}" --url "$url" --dry-run --layout classic >"$log" 2>&1
+check "with --layout it says how the home screen is arranged" grep -q "would set: BRAGNAN_INSTALL_LAYOUT=classic" "$log"
+check "an unknown arrangement is refused" bash -c "! '$installer' install --dir '$dir' --layout upside-down --dry-run --yes >/dev/null 2>&1"
 
 step "install"
 # Not counted: this one lives for a few minutes.

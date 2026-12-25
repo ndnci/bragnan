@@ -1105,7 +1105,16 @@
       "label": "Arrangement of the home screen",
       "about": "Only the home screen changes, in every browser where you are signed in. The phone app keeps its own.",
       "phoneLabel": "Arrangement of the home screen on a phone",
-      "screens": { "label": "Screen", "wide": "Wide screen", "phone": "Phone" },
+      "screens": {
+        "label": "Screen",
+        "wide": "Wide screen",
+        "phone": "Phone"
+      },
+      "looks": {
+        "label": "How they are shown",
+        "pictures": "Screenshots",
+        "drawings": "Drawings"
+      },
       "phone": {
         "about": "In the browser of a phone, and in a window as narrow as one.",
         "names": {

@@ -1110,6 +1110,11 @@
         "wide": "宽屏",
         "phone": "手机"
       },
+      "looks": {
+        "label": "显示方式",
+        "pictures": "屏幕截图",
+        "drawings": "示意图"
+      },
       "phone": {
         "about": "在手机浏览器中，以及宽度与手机相同的窗口中。",
         "names": {

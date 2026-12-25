@@ -31,6 +31,19 @@ export const PHONES: readonly Layout[] = contract.phones.map(({ id, zones }) => 
 }));
 export const PHONE_FRAME = { width: 24, height: 40 } as const;
 
+/** Those this version of the app has a picture of: `classic`, `phone-classic`. */
+export const PICTURED: ReadonlySet<string> = new Set(
+  (process.env.NEXT_PUBLIC_LAYOUT_PICTURES ?? "").split(",").filter(Boolean),
+);
+
+/** The picture of an arrangement, taken from this version of the app; without one it is drawn. */
+export function pictureOf(id: string, phone: boolean, theme: "light" | "dark", pictured = PICTURED) {
+  const name = phone ? `phone-${id}` : id;
+  return pictured.has(name)
+    ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/layouts/${name}-${theme}.webp`
+    : undefined;
+}
+
 /** Follows the instance, whatever its administrators choose. */
 export const OF_THE_INSTANCE = "instance";
 /** On a phone, follows the arrangement of the wide screen. */

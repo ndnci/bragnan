@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import type { Schemas } from "@bragnan/sdk";
+import layouts from "../../../contracts/layouts.json";
 import { documentText, replyTo, type DemoTexts } from "../../../packages/demo/src/words";
 import type { DemoAccount, RecordedRun } from "../../../packages/demo/src/types";
 import { ABOUT_ME, CARD, LEARNED, PEOPLE, TASKS, TOPICS } from "./history";
@@ -16,6 +17,7 @@ import {
   type ViewPath,
 } from "./record";
 import { BROWSER_NOW, fixedDates, showFixed } from "./time";
+import { tellTrip, TRIP } from "./trip";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
 // data. Run through scripts/screenshots.sh (the Screenshots workflow); the pictures go to docs/public/screenshots/.
@@ -675,4 +677,27 @@ test("a robot that learned to walk", async () => {
     await page.goto(`/account/training/robots/${id}`);
     await moveTo(0.4, page.getByRole("dialog"));
   });
+});
+
+// What the window that chooses one shows (ADR-0156): `layout-<id>` on a wide screen, `layout-phone-<id>` on a phone.
+// They go into the image of the web app (scripts/screenshots/layouts.sh).
+test("the arrangements of the home screen", async () => {
+  test.setTimeout(10 * 60_000);
+  await tellTrip(page);
+  const wide = page.viewportSize()!;
+  const open = async () => {
+    await page.goto(TRIP);
+    await expect(page.getByTestId("agent-reply").last()).toBeVisible();
+  };
+  for (const { id } of layouts.layouts) {
+    await api("PATCH", "/me", { preferences: { layout: id } });
+    await shoot(`layout-${id}`, open);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const { id } of layouts.phones) {
+    await api("PATCH", "/me", { preferences: { layout_phone: id } });
+    await shoot(`layout-phone-${id}`, open);
+  }
+  await api("PATCH", "/me", { preferences: { layout: "instance", layout_phone: "same" } });
+  await page.setViewportSize(wide);
 });

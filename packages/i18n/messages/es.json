@@ -1110,6 +1110,11 @@
         "wide": "Pantalla ancha",
         "phone": "Teléfono"
       },
+      "looks": {
+        "label": "Cómo se muestran",
+        "pictures": "Capturas",
+        "drawings": "Dibujos"
+      },
       "phone": {
         "about": "En el navegador de un teléfono y en una ventana tan estrecha como la de uno.",
         "names": {

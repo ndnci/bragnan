@@ -64,6 +64,8 @@ jobs:
             echo "No recording yet: the demo is published after the next capture on main."
             exit 0
           fi
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-pil
+          scripts/screenshots/layouts.sh
           (cd apps/web && BRAGNAN_DEMO_BUILD=1 pnpm exec next build)
           rm apps/web/public/demo-data.json
           cp -R apps/web/out docs/.vitepress/dist/demo

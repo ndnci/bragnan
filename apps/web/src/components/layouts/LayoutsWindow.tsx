@@ -1,14 +1,16 @@
 "use client";
 
-import { Button, Chip, SegmentedControl, Switch, TextInput } from "@mantine/core";
+import { Button, Chip, SegmentedControl, Switch, TextInput, useComputedColorScheme } from "@mantine/core";
 import { IconCheck, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { setLook, useLook } from "@/lib/layoutLook";
 import {
   findLayouts,
   LAYOUTS,
   OF_THE_INSTANCE,
   PHONES,
+  pictureOf,
   SAME,
   traitsOf,
   type Layout,
@@ -19,7 +21,8 @@ import { InfoBadge } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
 import { LargeWindow } from "../LargeWindow";
 import { Empty } from "../panels/ui";
-import { LayoutSketch } from "./LayoutSketch";
+import { Viewer } from "../pictures/Viewer";
+import { LayoutPicture } from "./LayoutPicture";
 
 /** The two screens there are arrangements for: which ones, and which of them follows something else. */
 const SCREENS = {
@@ -41,6 +44,7 @@ export default function LayoutsWindow({
   onClose: () => void;
 }) {
   const t = useTranslations("settings.layout");
+  const { look, choice } = useLook();
   useHoldsEscape(opened, onClose);
   return (
     <LargeWindow
@@ -55,17 +59,30 @@ export default function LayoutsWindow({
       }
     >
       <div className="flex flex-col gap-4" data-testid="layouts-window">
-        <SegmentedControl
-          data-views
-          className="self-start"
-          aria-label={t("screens.label")}
-          value={screen}
-          onChange={(v) => onScreen(v === "phone" ? "phone" : "wide")}
-          data={[
-            { value: "wide", label: t("screens.wide") },
-            { value: "phone", label: t("screens.phone") },
-          ]}
-        />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SegmentedControl
+            data-views
+            aria-label={t("screens.label")}
+            value={screen}
+            onChange={(v) => onScreen(v === "phone" ? "phone" : "wide")}
+            data={[
+              { value: "wide", label: t("screens.wide") },
+              { value: "phone", label: t("screens.phone") },
+            ]}
+          />
+          {choice && (
+            <SegmentedControl
+              data-views
+              aria-label={t("looks.label")}
+              value={look}
+              onChange={(v) => setLook(v === "drawings" ? "drawings" : "pictures")}
+              data={[
+                { value: "pictures", label: t("looks.pictures") },
+                { value: "drawings", label: t("looks.drawings") },
+              ]}
+            />
+          )}
+        </div>
         <Choice key={screen} screen={screen} />
       </div>
     </LargeWindow>
@@ -87,6 +104,14 @@ function Choice({ screen }: { screen: Screen }) {
     traits as Trait[],
     ({ id }) => `${t(`${at}names.${id}`)} ${t(`${at}hints.${id}`)}`,
   );
+  const theme = useComputedColorScheme("dark");
+  const [large, setLarge] = useState<number | null>(null);
+  // Over this window: Escape closes the picture alone.
+  useHoldsEscape(large !== null, () => setLarge(null));
+  const pictures = found.map(({ id }) => ({
+    src: pictureOf(id, phone, theme),
+    caption: t(`${at}names.${id}`),
+  }));
   return (
     <>
       {phone && <p className="m-0 text-xs text-muted">{t("phone.about")}</p>}
@@ -116,7 +141,7 @@ function Choice({ screen }: { screen: Screen }) {
         <Empty>{t("none")}</Empty>
       ) : (
         <ul className="layout-cards" aria-label={t(`screens.${screen}`)} data-screen={screen}>
-          {found.map((layout) => (
+          {found.map((layout, i) => (
             <LayoutCard
               key={layout.id}
               layout={layout}
@@ -126,10 +151,12 @@ function Choice({ screen }: { screen: Screen }) {
               current={layout.id === shown.id}
               ofInstance={!phone && layout.id === instance.id}
               onChoose={() => choose(layout.id)}
+              onLarge={() => setLarge(i)}
             />
           ))}
         </ul>
       )}
+      <Viewer pictures={pictures} at={large} onAt={setLarge} />
       <Options />
       {chosen !== follows && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-3 py-2">
@@ -185,6 +212,7 @@ function LayoutCard({
   current,
   ofInstance,
   onChoose,
+  onLarge,
 }: {
   layout: Layout;
   phone: boolean;
@@ -193,6 +221,7 @@ function LayoutCard({
   current: boolean;
   ofInstance: boolean;
   onChoose: () => void;
+  onLarge: () => void;
 }) {
   const t = useTranslations("settings.layout");
   return (
@@ -221,7 +250,7 @@ function LayoutCard({
           )
         )}
       </div>
-      <LayoutSketch layout={layout} phone={phone} />
+      <LayoutPicture layout={layout} phone={phone} name={name} onOpen={onLarge} />
       <p className="m-0 text-xs leading-relaxed text-muted">{hint}</p>
       <Button
         size="xs"

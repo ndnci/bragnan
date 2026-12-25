@@ -29,7 +29,17 @@ to read the whole conversation as it went, by scrolling. Nobody should lose what
   person says otherwise. Without it the 3D scene is not loaded, what it would project is a picture in the page, what it
   would say is there too, and the guide shows the menu of the avatar, which has the same places.
 - **The choice shows what it offers**: a window with an address of its own (`/account/general/layouts`), a card for each,
-  a search, and only the filters that tell some of them apart. A card draws the arrangement from the `zones` of the contract.
+  a search, and only the filters that tell some of them apart. A card shows a picture of the app itself, which opens as large as the screen. Who prefers the
+  drawings has them instead, in that browser.
+- **The pictures are never out of date, nor in the repository.** The capture of the screens takes each arrangement in
+  both themes with a conversation that is the same each time (`layout-*` on the `screenshots` branch), and the image of the web
+  app is built with the latest (`scripts/screenshots/layouts.sh`). A server without internet access has them too. An arrangement
+  without a picture, as in development, is drawn from the `zones` of the contract.
+- **In a terminal they are drawn in characters**, from the same zones (`scripts/layout-art.mjs`, checked by CI), by the
+  installer and by `bragnan settings layouts`. A picture turned into blocks of colour was tried: at the size of a
+  terminal nothing in it can be told apart.
+- **The installer's answer is where the setting starts** (`--layout`, `BRAGNAN_INSTALL_LAYOUT`), read once with the first
+  account, as for the browser (ADR-0153).
 - **The thread is the home screen with every exchange** (`presence-thread`): the sphere at the top, and under it every exchange of the
   topic, one after the other. The request of the address stays the one the sphere speaks of, at its place among them.
 - **Only what is near the screen is read.** Each exchange keeps its question and its room; its answer is asked for

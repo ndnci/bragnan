@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -21,6 +22,14 @@ const securityHeaders = [
 const demo = process.env.BRAGNAN_DEMO_BUILD === "1";
 const basePath = demo ? (process.env.BRAGNAN_DEMO_BASE_PATH ?? "/demo").replace(/\/$/, "") : "";
 
+// The pictures of the arrangements of the home screen that this build has (scripts/screenshots/layouts.sh): none in
+// development, where the app draws them instead.
+const LAYOUTS = "./public/layouts";
+const pictures = existsSync(LAYOUTS)
+  ? readdirSync(LAYOUTS).flatMap((file) => /^(.+)-light\.webp$/.exec(file)?.[1] ?? [])
+  : [];
+const env = { NEXT_PUBLIC_LAYOUT_PICTURES: pictures.join(",") };
+
 const demoConfig: NextConfig = {
   reactStrictMode: true,
   output: "export",
@@ -34,12 +43,13 @@ const demoConfig: NextConfig = {
     "@bragnan/sdk",
     "@bragnan/wake",
   ],
-  env: { NEXT_PUBLIC_BRAGNAN_DEMO: "1", NEXT_PUBLIC_BASE_PATH: basePath },
+  env: { ...env, NEXT_PUBLIC_BRAGNAN_DEMO: "1", NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  env,
   output: "standalone",
   transpilePackages: [
     "@bragnan/client",

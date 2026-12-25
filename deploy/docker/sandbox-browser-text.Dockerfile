@@ -18,7 +18,8 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates tini tzdata \
     && rm -rf /var/lib/apt/lists/*
 # Lightpanda, as its makers publish it (AGPL-3.0, its source is at the address in its label): a program of its own,
-# that the driver starts. Each file is checked against what was published for this version.
+# that the driver starts. Each file is checked against what was published for this version,
+# and asked for four times at most: a download that fails once does not fail the image.
 ARG LIGHTPANDA=1.0.10
 ARG TARGETARCH
 ENV BROWSER_VERSION=${LIGHTPANDA}
@@ -29,13 +30,15 @@ RUN set -eu; \
       arm64) arch=aarch64; sum=3e48324f29e8894e37794f32d6169b8f5a69bbbeda4744389f8511f0ce6c1260 ;; \
       *) echo "Lightpanda is not published for this processor" >&2; exit 1 ;; \
     esac; \
-    node -e 'fetch(process.argv[1]).then(async (r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); require("node:fs").writeFileSync("/usr/local/bin/lightpanda", Buffer.from(await r.arrayBuffer())); }).catch((e) => { console.error(e); process.exit(1); })' \
-      "https://github.com/lightpanda-io/browser/releases/download/${LIGHTPANDA}/lightpanda-${arch}-linux"; \
+    get() { \
+      node -e 'const [, from, to] = process.argv; fetch(from).then(async (r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); require("node:fs").writeFileSync(to, Buffer.from(await r.arrayBuffer())); }).catch((e) => { console.error(from, e); process.exit(1); })' "$1" "$2"; \
+    }; \
+    fetched() { for wait in 2 5 15; do if get "$1" "$2"; then return 0; fi; sleep "$wait"; done; get "$1" "$2"; }; \
+    fetched "https://github.com/lightpanda-io/browser/releases/download/${LIGHTPANDA}/lightpanda-${arch}-linux" /usr/local/bin/lightpanda; \
     echo "$sum  /usr/local/bin/lightpanda" | sha256sum -c -; \
     chmod 0755 /usr/local/bin/lightpanda; \
     mkdir -p /usr/share/doc/bragnan-browser-text; \
-    node -e 'fetch(process.argv[1]).then(async (r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); require("node:fs").writeFileSync("/usr/share/doc/bragnan-browser-text/lightpanda-LICENSE", await r.text()); }).catch((e) => { console.error(e); process.exit(1); })' \
-      "https://raw.githubusercontent.com/lightpanda-io/browser/${LIGHTPANDA}/LICENSE"; \
+    fetched "https://raw.githubusercontent.com/lightpanda-io/browser/${LIGHTPANDA}/LICENSE" /usr/share/doc/bragnan-browser-text/lightpanda-LICENSE; \
     echo "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef  /usr/share/doc/bragnan-browser-text/lightpanda-LICENSE" | sha256sum -c -
 COPY services/browser/src/ ./src/
 COPY deploy/docker/sandbox-node-proxy.cjs /usr/local/lib/bragnan/node-proxy.cjs

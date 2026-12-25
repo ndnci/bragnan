@@ -264,33 +264,37 @@ async fn the_browser_that_works_stays_until_the_new_one_is_there() {
     assert_eq!(sandbox.wanted(), ["browser-chrome", "browser-light"]);
 }
 
-/// The installer's answer is where the setting starts, saved by the owner (ADR-0153).
+/// The installer's answer is where the setting starts, saved by the owner (ADR-0153, ADR-0156).
 #[tokio::test]
-async fn the_browser_told_to_the_installer_becomes_the_setting() {
+async fn what_the_installer_was_told_becomes_the_settings() {
+    use bragnan_agent::first_install::settings;
     use bragnan_core::config::Config;
 
     let db = fresh_db().await;
     let owner = seed(&db, Uuid::now_v7(), "admin@example.test", true).await;
-    let told = |browser: &'static str| {
+    let told = |browser: &'static str, layout: &'static str| {
         Config::from_lookup(move |key| match key {
             "BRAGNAN_MODE" => Some("test".into()),
             "DATABASE_URL" => Some("postgres://localhost/x".into()),
             "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
             "BRAGNAN_INSTALL_BROWSER" => Some(browser.into()),
+            "BRAGNAN_INSTALL_LAYOUT" => Some(layout.into()),
             _ => None,
         })
         .unwrap()
     };
     let saved = async || {
         let all = bragnan_settings::load(db.system(), &env()).await.unwrap();
-        all.value("browser_engine", "engine").map(str::to_owned)
+        let value = |setting, field| all.value(setting, field).map(str::to_owned);
+        (value("browser_engine", "engine"), value("home_layout", "value"))
     };
-    for nothing in ["", "auto"] {
-        let r = bragnan_agent::first_install::browser(&told(nothing), &db, &env(), owner).await;
-        r.unwrap_or_else(|e| panic!("{e}"));
-        assert_eq!(saved().await, None);
+    // What an instance starts with is not written: it follows a later version.
+    for nothing in [("", ""), ("auto", "presence")] {
+        let missed = settings(&told(nothing.0, nothing.1), &db, &env(), owner).await;
+        assert!(missed.is_empty(), "{missed:?}");
+        assert_eq!(saved().await, (None, None));
     }
-    let r = bragnan_agent::first_install::browser(&told("light"), &db, &env(), owner).await;
-    r.unwrap_or_else(|e| panic!("{e}"));
-    assert_eq!(saved().await.as_deref(), Some("light"));
+    let missed = settings(&told("light", "classic"), &db, &env(), owner).await;
+    assert!(missed.is_empty(), "{missed:?}");
+    assert_eq!(saved().await, (Some("light".into()), Some("classic".into())));
 }
