@@ -58,6 +58,7 @@ Nothing yet.
 - **Copy what you asked** with the button beside your message; in the phone app, press your message for a moment too. The button that copies
   an answer now says so.
 - The bar at the top of a window is lighter in light mode.
+- The menu around the sphere always opens with its motion, also when you press it as soon as the page is there.
 
 ## 0.11.0 — 2026-12-25
 
