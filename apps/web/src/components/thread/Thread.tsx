@@ -37,6 +37,7 @@ const atEnd = (box: HTMLElement) => box.scrollHeight - box.clientHeight - box.sc
 export function Thread({
   run,
   topic,
+  topicReadAt,
   onOpen,
   onAsk,
   asking,
@@ -45,6 +46,8 @@ export function Thread({
 }: {
   run: ShownRequest;
   topic: Schemas["TopicRequests"] | undefined;
+  /** When the server gave it. */
+  topicReadAt: number;
   onOpen: (request: ThreadRequest, how: "show" | "answer" | "details") => void;
   /** Sends the next message. */
   onAsk: (text: string) => void;
@@ -55,7 +58,7 @@ export function Thread({
 }) {
   const t = useTranslations("thread");
   const toEnd = useTranslations("answer")("toEnd");
-  const { list, reading, failed, readOlder } = useThread(run, topic);
+  const { list, reading, failed, readOlder } = useThread(run, topic, topicReadAt);
   const box = useRef<HTMLElement>(null);
   const items = useRef<HTMLOListElement>(null);
   const [{ near, heights }, setNear] = useState(NONE_NEAR);

@@ -149,7 +149,7 @@ export function Presence({ opening }: { opening?: string }) {
   // The cards of the requests (ADR-0094), and the topic of the one on screen.
   const wide = useMediaQuery("(min-width: 1240px)", true, { getInitialValueInEffect: false });
   const news = useLiveCards(!!me.data);
-  const topic = useTopic(run?.id).data;
+  const { data: topic, dataUpdatedAt: topicReadAt } = useTopic(run?.id);
   const card = run ? (topic?.context_id ?? topic?.requests[0]?.conversation_id ?? null) : null;
   // Opened by its card: what is written next goes on with its topic, until the person leaves it.
   const heldTopic = useUi((s) => s.heldTopic);
@@ -636,6 +636,7 @@ export function Presence({ opening }: { opening?: string }) {
             on={threaded}
             run={run}
             topic={topic}
+            topicReadAt={topicReadAt}
             brief={apart}
             onOpen={(r, how) => {
               openInTopic(r, how === "answer");
