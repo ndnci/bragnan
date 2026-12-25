@@ -153,6 +153,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(reminders).await {
             tracing::warn!(error = %e, "could not schedule reminders");
         }
+        // Tasks left to the assistant, every minute (ADR-0163; a no-op when nobody left one).
+        let alone = NewJob::new(DEFAULT_QUEUE, task_jobs::ALONE_KIND, serde_json::json!({}))
+            .idempotency_key(format!("tasks.alone:{}", now.unix_timestamp() / 60))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(alone).await {
+            tracing::warn!(error = %e, "could not schedule the tasks left to the assistant");
+        }
         // Email and Web Push deliveries, every minute.
         let deliver = NewJob::new(DEFAULT_QUEUE, notify_jobs::DELIVER_KIND, serde_json::json!({}))
             .idempotency_key(format!("notify.deliver:{}", now.unix_timestamp() / 60))

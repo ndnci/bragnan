@@ -34,7 +34,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "app_from_answer" => &[Write],
         "app_page_connect" => &[Connect],
         "app_draft_publish" | "skill_publish" => &[Publish],
-        "create_automation" | "set_morning_brief" => &[Automations],
+        "create_automation" | "set_morning_brief" | "take_task" => &[Automations],
         "research_mode" => &[DeepResearch],
         "create_automation_script" | "update_automation_script" | "test_automation_script" => {
             &[Automations, Code]

@@ -208,5 +208,14 @@
     "mail": "eilisestä lähtien saapuneita sähköposteja, jotka odottavat minulta jotain",
     "inbox": "mitä en ole vielä lukenut Bragnanissa, alla annettuna",
     "rules": "Aloita siitä, mikä ei voi odottaa, ja kerro milloin. Jätä pois se, missä ei ole mitään uutta. Jos et voi tarkastella jotakin näistä, sano se yhdellä rivillä lopussa. Lue ja kerro vain: älä muuta mitään, älä lähetä mitään äläkä vastaa kenellekään."
+  },
+  "task": {
+    "ask": "Tee tämä tehtäväni: {title}",
+    "notes": "Mitä se sanoo:",
+    "steps": "Sen alitehtävät vielä tekemättä:",
+    "links": "Mihin se linkittää:",
+    "worked": "Luettavaksi: {title}",
+    "unfinished": "Keskeneräinen: {title}",
+    "unfinished_body": "Jokin pysäytti minut ennen loppua. Avaa tehtävä nähdäksesi mitä tapahtui, tai anna minun yrittää uudelleen."
   }
 }

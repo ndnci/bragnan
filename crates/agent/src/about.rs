@@ -238,6 +238,7 @@ pub const THINGS: &[Thing] = &[
     thing("Payments and virtual cards", "/vault/payments", "Purchase rules and spending limits, and virtual cards made for one purchase with a card issuer.").needs(Needs::Account(Account::CardIssuer)).role(Capability::Payments),
     // Getting things done.
     thing("Tasks and reminders", "/tasks", "Tasks, lists, a board, due dates, reminders."),
+    thing("Tasks left to the assistant", "/tasks", "A task the person leaves to you (“Leave it to Bragnan”, in the task) is one you do by yourself: as soon as possible or on the day it is due, one at a time, when the tasks it waits for are done and within their budget. They are told when they can read the result, and they mark it done: you never do. You begin one with take_task, which asks them; in a terminal, `bragnan tasks leave`. Each person can turn it off in My Bragnan, Assistant. Suggest it when a task is something you can do: a search, a text, a comparison, a file.").needs(Needs::Switch("tasks_alone")).role(Capability::Automations),
     thing("Calendar", "/calendar", "The events of connected calendars (Google, Outlook, CalDAV, an ICS link) with the tasks due.").needs(Needs::Account(Account::Calendar)),
     thing("Automations", "/automations", "Work done on a schedule or on an event (an email, a file, a webhook): a watch on a price, a weekly report. Some run a small program and wake you only when needed.").role(Capability::Automations),
     thing("Morning brief", "/account/brief", "What matters today, at the time and on the days the person chooses: you look at what they tick (calendar, tasks, reminders, email, the inbox of Bragnan), and at one thing more in their own words, such as the weather. Off until they turn it on, there or with set_morning_brief; `bragnan brief` in a terminal. Suggest it to someone who asks for a summary of their day more than once.").needs(Needs::Switch("morning_brief")).role(Capability::Automations),
@@ -605,7 +606,11 @@ mod tests {
                 _ => continue,
             };
             // Where the account's sections start, and the pages read without an account.
-            if ["/account", "/login", "/setup", "/invite", "/import", "/connect", "/shared"].contains(&first) {
+            if [
+                "/account", "/login", "/setup", "/invite", "/import", "/connect", "/shared",
+            ]
+            .contains(&first)
+            {
                 continue;
             }
             if !known(first) {

@@ -125,6 +125,7 @@ export const settingsTabs: SettingsTab[] = [
       "skills.learning.setting",
       "memory.filing",
       "corrections",
+      "tasksAlone",
     ],
   },
   {
@@ -284,6 +285,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_openai_api",
       "options.units.feature_answer_links",
       "options.units.feature_morning_brief",
+      "options.units.feature_tasks_alone",
     ],
   },
   {

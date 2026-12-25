@@ -3,6 +3,7 @@
 import { Alert, Button, SegmentedControl, Switch, TextInput } from "@mantine/core";
 import {
   IconApi,
+  IconChecklist,
   IconEar,
   IconHammer,
   IconLink,
@@ -37,6 +38,7 @@ const ICONS: Record<string, Icon> = {
   openai_api: IconApi,
   answer_links: IconLink,
   morning_brief: IconSunrise,
+  tasks_alone: IconChecklist,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

@@ -2794,6 +2794,13 @@
       "more": "Alles tonen ({count})"
     }
   },
+  "tasksAlone": {
+    "title": "Taken overgelaten aan Bragnan",
+    "about": "Wanneer je een taak aan Bragnan overlaat, doet hij het zelf, zo snel mogelijk of op de vervaldag, en vertelt hij je wanneer je het resultaat kunt lezen. Je markeert de taak zelf als voltooid.",
+    "label": "Taken die ik aan Bragnan overlaat, uitvoeren",
+    "help": "Eén voor één, en maximaal {$tasksAloneADay} in 24 uur. Elk is een verzoek aan je model en telt mee in je budget; wat je goedkeuring nodig heeft, vraagt het nog aan jou. Uitgeschakeld worden ze alleen gemarkeerd als “Voor Bragnan”.",
+    "open": "Mijn taken bekijken"
+  },
   "tasks": {
     "place": "Weergeven",
     "search": "Zoeken",
@@ -2837,6 +2844,47 @@
     "hasReminder": "Je hebt een herinnering",
     "byAgent": "Toegevoegd door Bragnan",
     "assignedToAgent": "Voor Bragnan",
+    "alone": {
+      "label": "Wat Bragnan met deze taak doet",
+      "states": {
+        "marked": "Voor Bragnan",
+        "waiting": "Bragnan zal het doen",
+        "working": "Bragnan is ermee bezig",
+        "asking": "Wacht op jouw antwoord",
+        "review": "Te lezen",
+        "failed": "Niet voltooid",
+        "stopped": "Gestopt"
+      },
+      "about": {
+        "marked": "Deze taak is alleen gemarkeerd: Bragnan begint er niet zelf aan.",
+        "soon": "Bragnan begint zo snel mogelijk.",
+        "due": "Bragnan begint op de vervaldag.",
+        "blocked": "Bragnan begint wanneer de taken waarop het wacht, zijn voltooid.",
+        "proposed": "Bragnan begint wanneer je deze taak accepteert.",
+        "working": "Bragnan is deze taak aan het doen. Je krijgt te horen wanneer je het resultaat kunt lezen.",
+        "asking": "Bragnan heeft een vraag of heeft je goedkeuring nodig voordat het verder gaat.",
+        "review": "Bragnan is klaar. Lees het resultaat en markeer de taak als voltooid.",
+        "failed": "Iets heeft Bragnan gestopt voordat het klaar was.",
+        "stopped": "Bragnan doet deze taak niet meer.",
+        "other": "Bragnan doet deze taak voor {name}."
+      },
+      "why": {
+        "day_limit": "Het wacht: er zijn al {$tasksAloneADay} taken voor jou gestart in de afgelopen 24 uur.",
+        "budget": "Het wacht: je budget is op. Het begint wanneer er weer budget is.",
+        "busy": "Het wacht: het maximaal toegestane aantal van jouw verzoeken is in behandeling.",
+        "changed": "Iemand anders heeft deze taak gewijzigd nadat je hem aan Bragnan had overgelaten. Lees hem opnieuw voordat Bragnan begint.",
+        "role": "Je rol staat Bragnan niet meer toe om zelfstandig te werken."
+      },
+      "read": "Resultaat lezen",
+      "open": "Verzoek openen",
+      "answer": "Antwoorden",
+      "stop": "Stoppen",
+      "notNow": "Niet doen",
+      "begin": "Laat Bragnan het doen",
+      "again": "Opnieuw doen",
+      "retry": "Opnieuw proberen",
+      "done": "Markeren als voltooid"
+    },
     "proposals": {
       "title": "Voorgesteld door Bragnan",
       "intro": "Bragnan heeft deze opgemerkt zonder dat erom gevraagd werd. Ze blijven hier totdat je ze accepteert.",
@@ -2927,6 +2975,20 @@
       "addNamed": "“{name}” toevoegen",
       "percent": "Voortgang in procenten",
       "agentHelp": "Markeert de taak als “Voor Bragnan”, zodat hij deze vindt wanneer je vraagt wat er nog voor hem is. Niets start vanzelf: vraag het wanneer je het gedaan wilt hebben.",
+      "agentAloneHelp": "Bragnan doet deze taak zelfstandig en vertelt je wanneer je het resultaat kunt lezen. Je markeert hem zelf als voltooid.",
+      "agentStart": "Wanneer het begint",
+      "agentStartInfo": "Eén taak tegelijk, zodra de taken waarop het wacht, zijn voltooid.",
+      "agentStarts": {
+        "soon": {
+          "name": "Zo snel mogelijk",
+          "about": "Binnen enkele minuten, wanneer er niets anders voor je wordt gedaan"
+        },
+        "due": {
+          "name": "Op de vervaldag",
+          "about": "Op de geplande tijd, of om {$taskMorning}:00 als het geen tijd heeft"
+        }
+      },
+      "agentNeedsDate": "Geef de taak een vervaldatum om de dag te kiezen.",
       "agentAsk": "Vraag het nu",
       "agentAskHelp": "Bereidt de vraag voor in de chat. Je leest het en verzendt het.",
       "agentRequest": "Werk aan mijn taak “{title}”.",
@@ -2956,7 +3018,9 @@
         "link_added": "heeft een link toegevoegd",
         "link_removed": "heeft een link verwijderd",
         "reminder_added": "heeft een herinnering ingesteld",
-        "repeated": "heeft de volgende toegevoegd"
+        "repeated": "heeft de volgende toegevoegd",
+        "left": "overgelaten aan Bragnan",
+        "stopped": "Bragnan gestopt"
       },
       "fields": {
         "title": "titel",
@@ -3015,7 +3079,9 @@
     "kinds": {
       "task": {
         "reminder": "Herinnering",
-        "assigned": "Aan jou toegewezen"
+        "assigned": "Aan jou toegewezen",
+        "worked": "Resultaat van een taak",
+        "unfinished": "Taak niet voltooid"
       },
       "person": {
         "birthday": "Verjaardag",
@@ -4002,7 +4068,8 @@
       "mcp": "Andere app (MCP)",
       "import": "Importeren",
       "learning": "Leren van een verzoek",
-      "teaching": "Voorbeelden schrijven"
+      "teaching": "Voorbeelden schrijven",
+      "task": "Taak overgelaten aan Bragnan"
     },
     "steps": "{count, plural, one {# stap} other {# stappen}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -9912,6 +9979,7 @@
       "create_task": "Maak een taak",
       "delegate": "Delegeer een subtaak",
       "delete_task": "Verwijder een taak",
+      "take_task": "Een taak overnemen om deze alleen uit te voeren",
       "drive_delete": "Verwijder van een schijf",
       "drive_list": "Lijst een schijf",
       "drive_read": "Lees een bestand op een schijf",
@@ -10039,6 +10107,7 @@
       "create_task": "Voegt een taak toe, met een datum, prioriteit, lijst of herinnering.",
       "delegate": "Geeft een deel van het werk aan een helper, met dezelfde machtigingen.",
       "delete_task": "Verwijdert een taak en zijn subtaken definitief.",
+      "take_task": "Start automatisch een van je taken, nadat je deze goedkeurt.",
       "drive_delete": "Verwijdert een bestand of map van een drive; vraagt elke keer om bevestiging.",
       "drive_list": "Toont je verbonden drives en wat hun mappen bevatten.",
       "drive_read": "Leest de tekst van een bestand dat in een drive is opgeslagen.",
@@ -10166,6 +10235,7 @@
       "create_task": "Voegt een taak voor je toe, met notities, een datum, een prioriteit, een lijst, labels, een herinnering of een bovenliggende taak. Een taak waar je niet om hebt gevraagd, wordt alleen voorgesteld: deze wacht in jouw inbox totdat je deze accepteert.",
       "delegate": "Geeft een onafhankelijk deel van een grotere taak aan een helper om er apart aan te werken. De helper heeft dezelfde machtigingen, nooit meer, en kan je niet vragen om iets goed te keuren.",
       "delete_task": "Verwijdert een taak en de bijbehorende subtaken definitief: ze kunnen niet worden teruggehaald. Een taak als geannuleerd markeren, behoudt deze in plaats daarvan.",
+      "take_task": "Neemt een van je taken over om deze zelfstandig uit te voeren, zo snel mogelijk of op de vervaldag. Je keurt elke taak goed voordat deze wordt overgenomen. Elke taak is een verzoek aan je model en telt mee in je budget; wat onderweg je goedkeuring nodig heeft, wordt nog aan je gevraagd. Het markeert de taak nooit als voltooid: je leest eerst het resultaat. Een automatisering of een taak die alleen wordt uitgevoerd, kan geen andere taak overnemen.",
       "drive_delete": "Verwijdert een bestand of map van een aangesloten schijf. Google Drive, OneDrive en Dropbox bewaren het in hun prullenbak; WebDAV, Nextcloud en S3 verwijderen het definitief. Het vraagt je elke keer.",
       "drive_list": "Toont de schijven die je hebt aangesloten (Google Drive, OneDrive, Dropbox, WebDAV of Nextcloud, S3) en wat de mappen bevatten: namen en groottes, niet de inhoud van de bestanden.",
       "drive_read": "Leest de tekst van een bestand dat is opgeslagen op een aangesloten schijf, in meerdere delen wanneer het lang is. Alleen tekstbestanden (platte tekst, Markdown, CSV, JSON, code), geen afbeeldingen, PDF's of kantoordocumenten.",
@@ -11129,6 +11199,12 @@
         "about": "Elke persoon kan een samenvatting van hun dag vragen, op het tijdstip dat zij kiezen. Er wordt niets verzonden naar iemand die het niet heeft ingeschakeld.",
         "value_on": "Aan: elke persoon kan zijn eigen inschakelen in Mijn Bragnan, Ochtendbriefing",
         "value_off": "Uit: niemand ontvangt er een, en degenen die zijn ingesteld wachten"
+      },
+      "feature_tasks_alone": {
+        "name": "Taken alleen uitvoeren",
+        "about": "De assistent start zelfstandig de taken die mensen aan hem overlaten, één voor één per persoon, en vertelt hen wanneer ze het resultaat kunnen lezen.",
+        "value_on": "Aan: een taak overgelaten aan Bragnan wordt uitgevoerd zonder opnieuw te vragen",
+        "value_off": "Uit: een taak kan alleen worden gemarkeerd voor Bragnan, en er start niets vanzelf"
       }
     },
     "amounts": {

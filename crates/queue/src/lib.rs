@@ -41,6 +41,7 @@ pub const OPTIONAL_KINDS: &[&str] = &[
     "memory.embed",
     "memory.sweep",
     "sandbox.build_image",
+    "tasks.alone",
     "training.step",
     "updates.check",
     "vault.rewrap",

@@ -2794,6 +2794,13 @@
       "more": "显示全部（{count}）"
     }
   },
+  "tasksAlone": {
+    "title": "留给Bragnan的任务",
+    "about": "当您把任务留给Bragnan时，它会自行处理，尽快或在到期日完成，并告知您何时可以查看结果。您自行标记任务完成。",
+    "label": "执行我留给Bragnan的任务",
+    "help": "一次一个，且最多每24小时{$tasksAloneADay}个。每个都是对您的模型的请求，并计入您的预算；需要您同意的事项仍会询问您。关闭后，它们仅被标记为“给Bragnan”。",
+    "open": "查看我的任务"
+  },
   "tasks": {
     "place": "显示",
     "search": "搜索",
@@ -2837,6 +2844,47 @@
     "hasReminder": "您有一个提醒",
     "byAgent": "由 Bragnan 添加",
     "assignedToAgent": "分配给 Bragnan",
+    "alone": {
+      "label": "Bragnan正在对此任务做什么",
+      "states": {
+        "marked": "给Bragnan",
+        "waiting": "Bragnan将执行",
+        "working": "Bragnan正在处理",
+        "asking": "需要您的回答",
+        "review": "待阅读",
+        "failed": "未完成",
+        "stopped": "已停止"
+      },
+      "about": {
+        "marked": "此任务仅被标记：Bragnan不会自行开始。",
+        "soon": "Bragnan会尽快开始。",
+        "due": "Bragnan在到期日当天开始。",
+        "blocked": "Bragnan在等待的任务完成后开始。",
+        "proposed": "Bragnan在您接受此任务后开始。",
+        "working": "Bragnan正在执行此任务。当您可以查看结果时会通知您。",
+        "asking": "Bragnan在继续之前有问题或需要您的同意。",
+        "review": "Bragnan已完成。查看结果，然后标记任务完成。",
+        "failed": "有事情在结束前阻止了Bragnan。",
+        "stopped": "Bragnan不再执行此任务。",
+        "other": "Bragnan为{name}执行此任务。"
+      },
+      "why": {
+        "day_limit": "等待中：过去24小时内已为您开始了{$tasksAloneADay}个任务。",
+        "budget": "等待中：您的预算已用完。当预算恢复时开始。",
+        "busy": "等待中：允许的请求数量已达上限，正在处理中。",
+        "changed": "在您将任务留给Bragnan后，其他人修改了此任务。在Bragnan开始前请重新阅读。",
+        "role": "您的角色不再允许Bragnan自行工作。"
+      },
+      "read": "查看结果",
+      "open": "打开请求",
+      "answer": "回答",
+      "stop": "停止",
+      "notNow": "不要执行",
+      "begin": "让Bragnan执行",
+      "again": "再次执行",
+      "retry": "重试",
+      "done": "标记为完成"
+    },
     "proposals": {
       "title": "Bragnan 提议",
       "intro": "Bragnan 在未被要求的情况下注意到了这些。它们会留在这里，直到您接受。",
@@ -2927,6 +2975,20 @@
       "addNamed": "添加“{name}”",
       "percent": "进度百分比",
       "agentHelp": "将任务标记为“交给 Bragnan”，以便当您询问剩余任务时它能找到。不会自动开始：当您需要时请主动要求。",
+      "agentAloneHelp": "Bragnan自行执行此任务，并告知您何时可以查看结果。您自行标记完成。",
+      "agentStart": "开始时间",
+      "agentStartInfo": "一次一个任务，等待的任务完成后开始。",
+      "agentStarts": {
+        "soon": {
+          "name": "尽快",
+          "about": "几分钟内，当没有其他任务为您执行时"
+        },
+        "due": {
+          "name": "在到期日",
+          "about": "在其设定时间，或如果没有设定时间则在{$taskMorning}:00"
+        }
+      },
+      "agentNeedsDate": "为任务设置到期日以选择其执行日期。",
       "agentAsk": "立即让它处理",
       "agentAskHelp": "在聊天中准备请求。您阅读后发送。",
       "agentRequest": "处理我的任务“{title}”。",
@@ -2956,7 +3018,9 @@
         "link_added": "添加了链接",
         "link_removed": "移除了链接",
         "reminder_added": "设置了提醒",
-        "repeated": "已添加下一个"
+        "repeated": "已添加下一个",
+        "left": "留给Bragnan",
+        "stopped": "停止了Bragnan"
       },
       "fields": {
         "title": "标题",
@@ -3015,7 +3079,9 @@
     "kinds": {
       "task": {
         "reminder": "提醒",
-        "assigned": "已分配给您"
+        "assigned": "已分配给您",
+        "worked": "任务结果",
+        "unfinished": "未完成的任务"
       },
       "person": {
         "birthday": "生日",
@@ -4002,7 +4068,8 @@
       "mcp": "其他应用 (MCP)",
       "import": "导入",
       "learning": "从请求中学习",
-      "teaching": "编写示例"
+      "teaching": "编写示例",
+      "task": "留给Bragnan的任务"
     },
     "steps": "{count, plural, one {# 步骤} other {# 步骤}}",
     "helpers": "{count, plural, one {# 个助手} other {# 个助手}}",
@@ -9912,6 +9979,7 @@
       "create_task": "创建任务",
       "delegate": "委派子任务",
       "delete_task": "删除任务",
+      "take_task": "独自领取任务",
       "drive_delete": "从云端删除",
       "drive_list": "列出云端内容",
       "drive_read": "读取云端文件",
@@ -10039,6 +10107,7 @@
       "create_task": "添加任务，包含日期、优先级、列表或提醒。",
       "delegate": "将部分工作委托给助手，权限相同。",
       "delete_task": "永久删除任务及其子任务。",
+      "take_task": "在您批准后，自动开始执行您的某项任务。",
       "drive_delete": "删除云盘中的文件或文件夹；每次都会询问您。",
       "drive_list": "显示已连接的云盘及其文件夹内容。",
       "drive_read": "读取云盘中存储的文件文本。",
@@ -10166,6 +10235,7 @@
       "create_task": "为您添加一个任务，包含备注、日期、优先级、列表、标签、提醒或父任务。您未要求的任务仅作为建议：它会停留在您的收件箱中，直到您接受。",
       "delegate": "将较大任务的独立部分分配给助手，让其单独处理。助手拥有相同的权限，不会更多，并且不能要求您批准任何事项。",
       "delete_task": "永久删除任务及其子任务：无法恢复。将任务标记为已取消则会保留它。",
+      "take_task": "自动领取您的某项任务并独立执行，尽可能早或在截止日期当天执行。每次领取前需经您批准。每次执行都会向您的模型发送请求并计入预算；过程中需要您同意的事项仍会询问您。它不会标记任务完成：您需要先查看结果。自动化流程或正在独立执行的任务不能领取其他任务。",
       "drive_delete": "删除已连接驱动器中的文件或文件夹。Google Drive、OneDrive 和 Dropbox 会将其保留在回收站中；WebDAV、Nextcloud 和 S3 会永久删除。每次操作都会询问您。",
       "drive_list": "列出您已连接的驱动器（Google Drive、OneDrive、Dropbox、WebDAV 或 Nextcloud、S3）及其文件夹中的内容：名称和大小，不包括文件内容。",
       "drive_read": "读取已连接驱动器中文件的文本，如果文件较长则分部分读取。仅限文本文件（纯文本、Markdown、CSV、JSON、代码），不包括图像、PDF 或办公文档。",
@@ -11129,6 +11199,12 @@
         "about": "每个人都可以在他们选择的时间请求当天的摘要。不会向未开启的人发送任何内容。",
         "value_on": "开启：每个人都可以在“我的 Bragnan”中的“晨间简报”自行开启",
         "value_off": "关闭：无人接收，已设置的内容将等待"
+      },
+      "feature_tasks_alone": {
+        "name": "独立完成任务",
+        "about": "助手会自动开始执行人们留给它的任务，每人每次一项，并在结果可查看时通知他们。",
+        "value_on": "开启：留给Bragnan的任务无需再次询问即可执行",
+        "value_off": "关闭：任务只能标记给Bragnan，不会自动开始任何操作"
       }
     },
     "amounts": {

@@ -208,5 +208,14 @@
     "mail": "de e-mails die sinds gisteren zijn binnengekomen en waarop ik moet reageren",
     "inbox": "wat ik nog niet heb gelezen in Bragnan, hieronder weergegeven",
     "rules": "Begin met wat niet kan wachten, en vermeld wanneer. Laat weg wat niets nieuws bevat. Als je een van deze niet kunt bekijken, zeg dat dan in één regel aan het einde. Lees en vertel alleen: verander niets, stuur niets en antwoord niemand."
+  },
+  "task": {
+    "ask": "Doe deze taak van mij: {title}",
+    "notes": "Wat er staat:",
+    "steps": "De subtaken die nog gedaan moeten worden:",
+    "links": "Waar het naar linkt:",
+    "worked": "Te lezen: {title}",
+    "unfinished": "Niet afgerond: {title}",
+    "unfinished_body": "Iets heeft me gestopt voor het einde. Open de taak om te zien wat er gebeurde, of om mij het opnieuw te laten proberen."
   }
 }

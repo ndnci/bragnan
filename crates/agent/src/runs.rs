@@ -59,7 +59,7 @@ pub struct Run {
     pub choice_workspace_id: Option<Uuid>,
     /// Why it moved to the performance models: `writes_code` or `code_helper`.
     pub performance_reason: Option<String>,
-    /// `user`, `automation`, `channel`, `system` (helpers), `mcp`, `import` or `learning`.
+    /// `user`, `automation`, `channel`, `system` (helpers), `mcp`, `import`, `learning` or `task`.
     pub trigger: String,
     /// The most the request may cost, its helpers included, as the person set it (ADR-0098).
     pub budget_micros: Option<i64>,
@@ -187,6 +187,8 @@ pub struct StartRun {
     /// Started by an automation: (automation, automation run). At most one agent run per
     /// automation run: a second start returns `Conflict`.
     pub automation: Option<(Uuid, Uuid)>,
+    /// A task left to the assistant, which it does by itself (ADR-0163).
+    pub task: Option<Uuid>,
     /// Files (from Files) attached to the message, in order. At most [`MAX_ATTACHMENTS`].
     pub attachments: Vec<Uuid>,
     /// The screen it was written on can show a guide (`show_in_app`).
@@ -269,7 +271,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
 
     let role = bragnan_db::capabilities(&mut tx).await?;
     role.require(Capability::Ask)?;
-    if input.automation.is_some() {
+    if input.automation.is_some() || input.task.is_some() {
         role.require(Capability::Automations)?;
     }
     if input.research {
@@ -350,7 +352,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         Some(crate::requests::FIND)
     } else if let Some(screen) = input.arranging {
         Some(screen.purpose())
-    } else if private.is_some() || input.automation.is_some() || input.research {
+    } else if private.is_some() || input.automation.is_some() || input.task.is_some() || input.research {
         // Nothing is kept of a private request, and the others have a work of their own
         None
     } else {
@@ -440,7 +442,11 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(conversation_id)
     .bind(message_id)
     .bind(topic)
-    .bind(if input.automation.is_some() { "automation" } else { "user" })
+    .bind(match (&input.automation, &input.task) {
+        (Some(_), _) => "automation",
+        (None, Some(_)) => crate::alone::TRIGGER,
+        (None, None) => "user",
+    })
     .bind(input.automation.map(|a| a.0))
     .bind(input.automation.map(|a| a.1))
     .bind(input.shows_guides)
@@ -479,6 +485,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    }
+    if let Some(task) = input.task {
+        crate::alone::begun(&mut tx, scope, task, run_id).await?;
     }
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "UPDATE messages SET run_id = $2 WHERE id = $1 RETURNING {MESSAGE_COLUMNS}"
@@ -536,7 +545,7 @@ enum Chosen {
 /// refused; a kept choice refused by the space only does not apply there; a kept choice that can
 /// no longer be used at all is cleared, and the message is refused saying so.
 async fn choose(tx: &mut Tx, input: &StartRun, own_workspace: Uuid) -> Result<Chosen, Error> {
-    let kept = if input.model.is_none() && input.automation.is_none() {
+    let kept = if input.model.is_none() && input.automation.is_none() && input.task.is_none() {
         model_choice::kept(tx).await?
     } else {
         None
@@ -1589,7 +1598,7 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
 }
 
 /// The requests that `agent.run` jobs work on; the others end with the job or the call that made them.
-const RUN_BY_JOB: [&str; 3] = ["user", "channel", "automation"];
+const RUN_BY_JOB: [&str; 4] = ["user", "channel", "automation", crate::alone::TRIGGER];
 
 /// Whether a worker is working on the run at this moment.
 async fn worked_on(db: &Db, id: Uuid) -> Result<bool, Error> {

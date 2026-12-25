@@ -2794,6 +2794,13 @@
       "more": "Tout afficher ({count})"
     }
   },
+  "tasksAlone": {
+    "title": "Tâches laissées à Bragnan",
+    "about": "Lorsque vous laissez une tâche à Bragnan, il la fait tout seul, dès que possible ou le jour de son échéance, et vous prévient quand vous pouvez lire le résultat. Vous marquez la tâche comme terminée vous-même.",
+    "label": "Faire les tâches que je laisse à Bragnan",
+    "help": "Une à la fois, et {$tasksAloneADay} en 24 heures au maximum. Chacune est une requête à votre modèle et compte dans votre budget ; ce qui nécessite votre accord vous est encore demandé. Désactivées, elles sont seulement marquées « Pour Bragnan ».",
+    "open": "Voir mes tâches"
+  },
   "tasks": {
     "place": "Afficher",
     "search": "Rechercher",
@@ -2837,6 +2844,47 @@
     "hasReminder": "Vous avez un rappel",
     "byAgent": "Ajoutée par Bragnan",
     "assignedToAgent": "Pour Bragnan",
+    "alone": {
+      "label": "Ce que Bragnan fait avec cette tâche",
+      "states": {
+        "marked": "Pour Bragnan",
+        "waiting": "Bragnan va le faire",
+        "working": "Bragnan s’en occupe",
+        "asking": "Nécessite votre réponse",
+        "review": "À lire",
+        "failed": "Non terminé",
+        "stopped": "Arrêté"
+      },
+      "about": {
+        "marked": "Cette tâche est seulement marquée : Bragnan ne la commence pas tout seul.",
+        "soon": "Bragnan commence dès qu’il le peut.",
+        "due": "Bragnan commence le jour de son échéance.",
+        "blocked": "Bragnan commence lorsque les tâches qu’il attend sont terminées.",
+        "proposed": "Bragnan commence une fois que vous acceptez cette tâche.",
+        "working": "Bragnan effectue cette tâche. Vous êtes prévenu quand vous pouvez lire le résultat.",
+        "asking": "Bragnan a une question, ou a besoin de votre accord, avant de continuer.",
+        "review": "Bragnan a terminé. Lisez le résultat, puis marquez la tâche comme terminée.",
+        "failed": "Quelque chose a arrêté Bragnan avant la fin.",
+        "stopped": "Bragnan ne fait plus cette tâche.",
+        "other": "Bragnan fait cette tâche pour {name}."
+      },
+      "why": {
+        "day_limit": "Il attend : {$tasksAloneADay} tâches ont déjà été commencées pour vous au cours des dernières 24 heures.",
+        "budget": "Il attend : votre budget est épuisé. Il commence quand il y en a à nouveau.",
+        "busy": "Il attend : autant de vos requêtes que permis sont en cours.",
+        "changed": "Quelqu’un d’autre a modifié cette tâche après que vous l’avez laissée à Bragnan. Relisez-la avant que Bragnan ne commence.",
+        "role": "Votre rôle ne permet plus à Bragnan de travailler tout seul."
+      },
+      "read": "Lire le résultat",
+      "open": "Ouvrir la requête",
+      "answer": "Répondre",
+      "stop": "Arrêter",
+      "notNow": "Ne pas le faire",
+      "begin": "Laisser Bragnan le faire",
+      "again": "Refaire",
+      "retry": "Réessayer",
+      "done": "Marquer comme terminé"
+    },
     "proposals": {
       "title": "Proposées par Bragnan",
       "intro": "Bragnan les a repérées sans que vous le demandiez. Elles restent ici tant que vous ne les acceptez pas.",
@@ -2927,6 +2975,20 @@
       "addNamed": "Ajouter « {name} »",
       "percent": "Progression en pourcentage",
       "agentHelp": "Marque la tâche « Pour Bragnan », afin qu’il la trouve lorsque vous lui demandez ce qu’il lui reste. Rien ne se lance tout seul : demandez-lui quand vous voulez qu’il le fasse.",
+      "agentAloneHelp": "Bragnan fait cette tâche tout seul et vous prévient quand vous pouvez lire le résultat. Vous la marquez comme terminée vous-même.",
+      "agentStart": "Quand il commence",
+      "agentStartInfo": "Une tâche à la fois, une fois que celles qu’il attend sont terminées.",
+      "agentStarts": {
+        "soon": {
+          "name": "Dès que possible",
+          "about": "En quelques minutes, quand rien d’autre n’est fait pour vous"
+        },
+        "due": {
+          "name": "Le jour de son échéance",
+          "about": "À son heure, ou à {$taskMorning}:00 quand elle n’en a pas"
+        }
+      },
+      "agentNeedsDate": "Donnez une date d’échéance à la tâche pour choisir son jour.",
       "agentAsk": "Demander maintenant",
       "agentAskHelp": "Prépare la demande dans le chat. Vous la lisez et l’envoyez.",
       "agentRequest": "Travaille sur ma tâche « {title} ».",
@@ -2956,7 +3018,9 @@
         "link_added": "a ajouté un lien",
         "link_removed": "a retiré un lien",
         "reminder_added": "a programmé un rappel",
-        "repeated": "a ajouté la suivante"
+        "repeated": "a ajouté la suivante",
+        "left": "a laissé à Bragnan",
+        "stopped": "a arrêté Bragnan"
       },
       "fields": {
         "title": "titre",
@@ -3015,7 +3079,9 @@
     "kinds": {
       "task": {
         "reminder": "Rappel",
-        "assigned": "Assignée à vous"
+        "assigned": "Assignée à vous",
+        "worked": "Résultat d’une tâche",
+        "unfinished": "Tâche non terminée"
       },
       "person": {
         "birthday": "Anniversaire",
@@ -4002,7 +4068,8 @@
       "mcp": "Autre app (MCP)",
       "import": "Importer",
       "learning": "Apprendre d’une demande",
-      "teaching": "Rédaction d’exemples"
+      "teaching": "Rédaction d’exemples",
+      "task": "Tâche laissée à Bragnan"
     },
     "steps": "{count, plural, one {# étape} other {# étapes}}",
     "helpers": "{count, plural, one {# assistant} other {# assistants}}",
@@ -9912,6 +9979,7 @@
       "create_task": "Créer une tâche",
       "delegate": "Déléguer une sous-tâche",
       "delete_task": "Supprimer une tâche",
+      "take_task": "Prendre une tâche pour la réaliser seul",
       "drive_delete": "Supprimer d’un stockage en ligne",
       "drive_list": "Lister un stockage en ligne",
       "drive_read": "Lire un fichier d’un stockage en ligne",
@@ -10039,6 +10107,7 @@
       "create_task": "Ajoute une tâche, avec une date, une priorité, une liste ou un rappel.",
       "delegate": "Confie une partie du travail à un assistant, avec les mêmes permissions.",
       "delete_task": "Supprime définitivement une tâche et ses sous-tâches.",
+      "take_task": "Commence automatiquement l’une de vos tâches, après votre approbation.",
       "drive_delete": "Supprime un fichier ou un dossier d’un stockage en ligne ; vous demande à chaque fois.",
       "drive_list": "Montre vos stockages en ligne et le contenu de leurs dossiers.",
       "drive_read": "Lit le texte d’un fichier rangé sur un stockage en ligne.",
@@ -10166,6 +10235,7 @@
       "create_task": "Ajoute une tâche pour vous, avec des notes, une date, une priorité, une liste, des étiquettes, un rappel ou une tâche parente. Une tâche que vous n’avez pas demandée est seulement proposée : elle attend votre accord dans la boîte de réception.",
       "delegate": "Confie une partie indépendante d’un travail plus long à un assistant, qui la traite à part. Il a les mêmes permissions, jamais plus, et ne peut pas vous demander d’approuver quoi que ce soit.",
       "delete_task": "Supprime pour de bon une tâche et ses sous-tâches : impossible de les retrouver ensuite. Marquer une tâche comme annulée permet au contraire de la garder.",
+      "take_task": "Prend l’une de vos tâches pour la réaliser seul, dès que possible ou le jour de son échéance. Vous approuvez chaque tâche avant qu’elle ne soit prise. Chacune est une requête adressée à votre modèle et compte dans votre budget ; ce qui nécessite votre accord en cours de route vous est toujours demandé. Il ne marque jamais la tâche comme terminée : vous lisez d’abord le résultat. Une automatisation, ou une tâche en cours de réalisation seule, ne peut pas en prendre une autre.",
       "drive_delete": "Supprime un fichier ou un dossier d’un stockage en ligne. Google Drive, OneDrive et Dropbox le gardent dans leur corbeille ; WebDAV, Nextcloud et S3 le suppriment pour de bon. Votre accord est demandé à chaque fois.",
       "drive_list": "Liste les stockages en ligne que vous avez connectés (Google Drive, OneDrive, Dropbox, WebDAV ou Nextcloud, S3) et le contenu de leurs dossiers : noms et tailles, pas le contenu des fichiers.",
       "drive_read": "Lit le texte d’un fichier gardé sur un stockage en ligne, en plusieurs parties s’il est long. Fichiers texte seulement (texte simple, Markdown, CSV, JSON, code), pas les images, les PDF ni les documents bureautiques.",
@@ -11129,6 +11199,12 @@
         "about": "Chaque personne peut demander un résumé de sa journée, à l’heure de son choix. Rien n’est envoyé à quelqu’un qui ne l’a pas activé.",
         "value_on": "Activé : chaque personne peut activer le sien dans Mon Bragnan, Résumé matinal",
         "value_off": "Désactivé : personne n’en reçoit, et ceux configurés attendent"
+      },
+      "feature_tasks_alone": {
+        "name": "Tâches réalisées seules",
+        "about": "L’assistant commence automatiquement les tâches que les gens lui laissent, une à la fois pour chaque personne, et les informe quand ils peuvent lire le résultat.",
+        "value_on": "Activé : une tâche laissée à Bragnan est effectuée sans redemander",
+        "value_off": "Désactivé : une tâche peut seulement être marquée pour Bragnan, et rien ne commence automatiquement"
       }
     },
     "amounts": {

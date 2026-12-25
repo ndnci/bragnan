@@ -208,5 +208,14 @@
     "mail": "die E-Mails, die seit gestern eingegangen sind und auf etwas von mir warten",
     "inbox": "was ich in Bragnan noch nicht gelesen habe, siehe unten",
     "rules": "Beginne mit dem, was nicht warten kann, und nenne den Zeitpunkt. Lasse weg, was nichts Neues enthält. Wenn du eine dieser Quellen nicht einsehen kannst, sage dies in einem Satz am Ende. Nur lesen und berichten: nichts ändern, nichts senden und niemandem antworten."
+  },
+  "task": {
+    "ask": "Erledige diese Aufgabe von mir: {title}",
+    "notes": "Was es sagt:",
+    "steps": "Seine noch zu erledigenden Unteraufgaben:",
+    "links": "Worauf es verweist:",
+    "worked": "Zu lesen: {title}",
+    "unfinished": "Nicht abgeschlossen: {title}",
+    "unfinished_body": "Etwas hat mich vor dem Ende gestoppt. Öffne die Aufgabe, um zu sehen, was passiert ist, oder um mich erneut versuchen zu lassen."
   }
 }

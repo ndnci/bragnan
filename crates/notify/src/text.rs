@@ -215,6 +215,27 @@ pub struct Texts {
     pub github_removed_title: &'static str,
     pub github_removed_body: &'static str,
     pub brief: BriefTexts,
+    pub task: TaskTexts,
+}
+
+/// What the assistant is asked when it does a task by itself (ADR-0163): the request of the person, in their
+/// language.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TaskTexts {
+    /// `{title}`
+    pub ask: &'static str,
+    /// Before what the task says.
+    pub notes: &'static str,
+    /// Before its subtasks that are not done.
+    pub steps: &'static str,
+    /// Before its links.
+    pub links: &'static str,
+    /// The title of what is told when it can be read: `{title}`
+    pub worked: &'static str,
+    /// The same when it did not end: `{title}`
+    pub unfinished: &'static str,
+    pub unfinished_body: &'static str,
 }
 
 /// What the morning brief asks (ADR-0159): the request of the person, in their language.
@@ -358,6 +379,7 @@ mod tests {
                     v["views"].clone(),
                     v["chat"].clone(),
                     v["brief"].clone(),
+                    v["task"].clone(),
                 ]
             };
             for (en, here) in parts(&english).iter().zip(parts(&texts)) {

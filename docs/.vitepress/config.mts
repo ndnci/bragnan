@@ -48,6 +48,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Deep research and budgets", link: "/guide/deep-research" },
         { text: "Private requests", link: "/guide/private-requests" },
         { text: "Virtual cards", link: "/guide/virtual-cards" },
+        { text: "Tasks left to Bragnan", link: "/guide/tasks" },
         { text: "Messages that never mix", link: "/guide/inbox-subjects" },
         { text: "Chat apps", link: "/guide/chat-apps" },
         { text: "Calendars", link: "/guide/calendars" },

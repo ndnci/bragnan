@@ -171,17 +171,23 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: false,
 });
 
-/// An automation never sets another one up.
-async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), ToolError> {
-    let from_automation: Option<Uuid> = sqlx::query_scalar("SELECT automation_id FROM runs WHERE id = $1")
-        .bind(run)
-        .fetch_optional(&mut **tx)
-        .await
-        .map_err(db_err)?
-        .flatten();
-    if from_automation.is_some() {
+/// What runs without the person never sets up more work of the kind, nor takes a task for itself.
+pub(super) async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), ToolError> {
+    let by_itself: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM runs r LEFT JOIN runs p ON p.id = r.parent_run_id
+                        WHERE r.id = $1 AND (coalesce(p.automation_id, r.automation_id) IS NOT NULL
+                                             OR coalesce(p.trigger, r.trigger) = $2))",
+    )
+    .bind(run)
+    .bind(crate::alone::TRIGGER)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if by_itself {
         return Err(ToolError::Failed(
-            "an automation's run cannot create automations; suggest it to the user instead".into(),
+            "what runs without the user cannot give itself more to do without them: suggest it to the user \
+             instead"
+                .into(),
         ));
     }
     Ok(())

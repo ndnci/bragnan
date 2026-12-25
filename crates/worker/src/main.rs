@@ -373,6 +373,9 @@ impl Process {
         .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(cfg))
         .register(bragnan_worker::notify_jobs::Deliver { channels })
         .register(bragnan_worker::notify_jobs::Birthdays)
+        .register(bragnan_worker::task_jobs::Alone {
+            on: cfg.features.has(bragnan_tasks::alone::FEATURE),
+        })
         .register(bragnan_worker::automation_jobs::Tick {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),

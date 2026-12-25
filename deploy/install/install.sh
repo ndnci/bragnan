@@ -270,7 +270,8 @@ app_builds|off|sandbox||Apps in Rust|Bragnan also builds apps in Rust, which tak
 wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if their owner turns it on
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts
 answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it
-morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on"
+morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
+tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result"
 # How the home screen can be arranged (contracts/layouts.json).
 # <layouts> written by scripts/layout-art.mjs
 LAYOUTS="presence presence-thread presence-wide classic workbench workbench-flow focus"

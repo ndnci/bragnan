@@ -2794,6 +2794,13 @@
       "more": "Mostra tutto ({count})"
     }
   },
+  "tasksAlone": {
+    "title": "Attività lasciate a Bragnan",
+    "about": "Quando lasci un'attività a Bragnan, la esegue da solo, il prima possibile o nel giorno di scadenza, e ti avvisa quando puoi leggere il risultato. Sei tu a segnare l'attività come completata.",
+    "label": "Esegui le attività che lascio a Bragnan",
+    "help": "Una alla volta e al massimo {$tasksAloneADay} in 24 ore. Ognuna è una richiesta al tuo modello e conta nel tuo budget; ciò che richiede il tuo consenso ti viene comunque chiesto. Se disattivata, vengono solo contrassegnate come «Per Bragnan».",
+    "open": "Vedi le mie attività"
+  },
   "tasks": {
     "place": "Mostra",
     "search": "Cerca",
@@ -2837,6 +2844,47 @@
     "hasReminder": "Hai un promemoria",
     "byAgent": "Aggiunta da Bragnan",
     "assignedToAgent": "Per Bragnan",
+    "alone": {
+      "label": "Cosa sta facendo Bragnan con questa attività",
+      "states": {
+        "marked": "Per Bragnan",
+        "waiting": "Bragnan la farà",
+        "working": "Bragnan ci sta lavorando",
+        "asking": "Richiede la tua risposta",
+        "review": "Da leggere",
+        "failed": "Non completata",
+        "stopped": "Fermata"
+      },
+      "about": {
+        "marked": "Questa attività è solo contrassegnata: Bragnan non la inizia da solo.",
+        "soon": "Bragnan inizia appena possibile.",
+        "due": "Bragnan inizia il giorno di scadenza.",
+        "blocked": "Bragnan inizia quando le attività che sta aspettando sono completate.",
+        "proposed": "Bragnan inizia una volta che accetti questa attività.",
+        "working": "Bragnan sta svolgendo questa attività. Verrai avvisato quando potrai leggere il risultato.",
+        "asking": "Bragnan ha una domanda o ha bisogno del tuo consenso prima di proseguire.",
+        "review": "Bragnan ha finito. Leggi il risultato, poi segna l'attività come completata.",
+        "failed": "Qualcosa ha fermato Bragnan prima della fine.",
+        "stopped": "Bragnan non svolge più questa attività.",
+        "other": "Bragnan svolge questa attività per {name}."
+      },
+      "why": {
+        "day_limit": "Aspetta: {$tasksAloneADay} attività sono già state avviate per te nelle ultime 24 ore.",
+        "budget": "Aspetta: il tuo budget è esaurito. Inizierà quando ce ne sarà di nuovo.",
+        "busy": "Aspetta: il numero massimo consentito di tue richieste è in corso.",
+        "changed": "Qualcun altro ha modificato questa attività dopo che l'hai lasciata a Bragnan. Leggila di nuovo prima che Bragnan inizi.",
+        "role": "Il tuo ruolo non consente più a Bragnan di lavorare da solo."
+      },
+      "read": "Leggi il risultato",
+      "open": "Apri la richiesta",
+      "answer": "Rispondi",
+      "stop": "Ferma",
+      "notNow": "Non farla",
+      "begin": "Lascia fare a Bragnan",
+      "again": "Rifallo",
+      "retry": "Riprova",
+      "done": "Segna come completata"
+    },
     "proposals": {
       "title": "Proposte da Bragnan",
       "intro": "Bragnan le ha notate senza che glielo chiedessi. Restano qui finché non le accetti.",
@@ -2927,6 +2975,20 @@
       "addNamed": "Aggiungi «{name}»",
       "percent": "Progresso in percentuale",
       "agentHelp": "Contrassegna l'attività «Per Bragnan», in modo che la trovi quando chiedi cosa le resta. Niente si avvia da solo: chiedi quando vuoi che sia fatta.",
+      "agentAloneHelp": "Bragnan esegue questa attività da solo e ti avvisa quando puoi leggere il risultato. Sei tu a segnarla come completata.",
+      "agentStart": "Quando inizia",
+      "agentStartInfo": "Un'attività alla volta, una volta completate quelle che sta aspettando.",
+      "agentStarts": {
+        "soon": {
+          "name": "Il prima possibile",
+          "about": "Entro pochi minuti, quando non c'è nient'altro in esecuzione per te"
+        },
+        "due": {
+          "name": "Il giorno di scadenza",
+          "about": "Alla sua ora, o alle {$taskMorning}:00 se non ne ha una"
+        }
+      },
+      "agentNeedsDate": "Assegna una data di scadenza all'attività per scegliere il giorno.",
       "agentAsk": "Chiediglielo ora",
       "agentAskHelp": "Prepara la richiesta nella chat. La leggi e la invii.",
       "agentRequest": "Lavora sulla mia attività «{title}».",
@@ -2956,7 +3018,9 @@
         "link_added": "ha aggiunto un link",
         "link_removed": "ha rimosso un link",
         "reminder_added": "ha impostato un promemoria",
-        "repeated": "aggiunta la successiva"
+        "repeated": "aggiunta la successiva",
+        "left": "lasciata a Bragnan",
+        "stopped": "fermato Bragnan"
       },
       "fields": {
         "title": "titolo",
@@ -3015,7 +3079,9 @@
     "kinds": {
       "task": {
         "reminder": "Promemoria",
-        "assigned": "Assegnata a te"
+        "assigned": "Assegnata a te",
+        "worked": "Risultato di un'attività",
+        "unfinished": "Attività non completata"
       },
       "person": {
         "birthday": "Compleanno",
@@ -4002,7 +4068,8 @@
       "mcp": "Altra app (MCP)",
       "import": "Importa",
       "learning": "Apprendimento da una richiesta",
-      "teaching": "Scrittura di esempi"
+      "teaching": "Scrittura di esempi",
+      "task": "Attività lasciata a Bragnan"
     },
     "steps": "{count, plural, one {# passo} other {# passi}}",
     "helpers": "{count, plural, one {# assistente} other {# assistenti}}",
@@ -9912,6 +9979,7 @@
       "create_task": "Creare un’attività",
       "delegate": "Delegare una sottoattività",
       "delete_task": "Eliminare un’attività",
+      "take_task": "Prendi un'attività per farla da solo",
       "drive_delete": "Eliminare da un archivio cloud",
       "drive_list": "Elencare un archivio cloud",
       "drive_read": "Leggere un file in un archivio cloud",
@@ -10039,6 +10107,7 @@
       "create_task": "Aggiunge un’attività, con data, priorità, elenco o promemoria.",
       "delegate": "Affida una parte del lavoro a un aiutante, con gli stessi permessi.",
       "delete_task": "Elimina definitivamente un’attività e le sue sottoattività.",
+      "take_task": "Avvia automaticamente una delle tue attività, dopo la tua approvazione.",
       "drive_delete": "Elimina un file o una cartella di un archivio cloud; chiede ogni volta.",
       "drive_list": "Mostra i tuoi archivi cloud e il contenuto delle cartelle.",
       "drive_read": "Legge il testo di un file conservato in un archivio cloud.",
@@ -10166,6 +10235,7 @@
       "create_task": "Aggiunge un’attività per te, con note, data, priorità, elenco, etichette, promemoria o attività principale. Un’attività che non hai chiesto viene solo proposta: aspetta il tuo consenso nella posta in arrivo.",
       "delegate": "Affida una parte indipendente di un lavoro più grande a un aiutante, che se ne occupa a parte. Ha gli stessi permessi, mai di più, e non può chiederti di approvare nulla.",
       "delete_task": "Elimina per sempre un’attività e le sue sottoattività: non si possono recuperare. Segnare un’attività come annullata, invece, la conserva.",
+      "take_task": "Prende una delle tue attività per eseguirla da solo, il prima possibile o nel giorno di scadenza. Approvi ciascuna prima che venga presa. Ogni attività è una richiesta al tuo modello e conta nel tuo budget; ciò che necessita del tuo consenso lungo il percorso ti viene comunque chiesto. Non segna mai l'attività come completata: leggi prima il risultato. Un'automazione o un'attività in esecuzione da sola non può prenderne un'altra.",
       "drive_delete": "Elimina un file o una cartella di un archivio cloud collegato. Google Drive, OneDrive e Dropbox lo tengono nel cestino; WebDAV, Nextcloud e S3 lo eliminano per sempre. Ti chiede ogni volta.",
       "drive_list": "Elenca gli archivi cloud che hai collegato (Google Drive, OneDrive, Dropbox, WebDAV o Nextcloud, S3) e che cosa contengono le cartelle: nomi e dimensioni, non il contenuto dei file.",
       "drive_read": "Legge il testo di un file in un archivio cloud collegato, in più parti se è lungo. Solo file di testo (testo semplice, Markdown, CSV, JSON, codice), non immagini, PDF o documenti da ufficio.",
@@ -11129,6 +11199,12 @@
         "about": "Ogni persona può richiedere un riepilogo della propria giornata, all'ora che sceglie. Niente viene inviato a chi non lo ha attivato.",
         "value_on": "Attivo: ogni persona può attivare il proprio in Il mio Bragnan, Riepilogo mattutino",
         "value_off": "Disattivo: nessuno ne riceve uno, e quelli configurati aspettano"
+      },
+      "feature_tasks_alone": {
+        "name": "Attività eseguite da sole",
+        "about": "L'assistente avvia automaticamente le attività che le persone gli lasciano, una alla volta per ogni persona, e le avvisa quando possono leggere il risultato.",
+        "value_on": "Attivo: un'attività lasciata a Bragnan viene eseguita senza ulteriori richieste",
+        "value_off": "Disattivo: un'attività può solo essere contrassegnata per Bragnan, e nulla viene avviato automaticamente"
       }
     },
     "amounts": {

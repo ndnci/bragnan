@@ -437,6 +437,8 @@ use crate::{error, routes};
         routes::tasks::update_task,
         routes::tasks::delete_task,
         routes::tasks::task_events,
+        routes::tasks::start_work,
+        routes::tasks::stop_work,
         routes::tasks::add_dependency,
         routes::tasks::remove_dependency,
         routes::tasks::add_link,

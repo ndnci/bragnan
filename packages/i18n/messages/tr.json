@@ -2794,6 +2794,13 @@
       "more": "Tümünü göster ({count})"
     }
   },
+  "tasksAlone": {
+    "title": "Bragnan'a bırakılan görevler",
+    "about": "Bir görevi Bragnan'a bıraktığınızda, mümkün olan en kısa sürede veya son teslim tarihinde kendi başına yapar ve sonucu ne zaman okuyabileceğinizi size bildirir. Görevi kendiniz tamamlanmış olarak işaretlersiniz.",
+    "label": "Bragnan'a bıraktığım görevleri yapın",
+    "help": "Bir seferde bir tane ve en fazla 24 saatte {$tasksAloneADay} tane. Her biri modelinize bir istektir ve bütçenizden sayılır; onayınızı gerektirenler size sorar. Kapalıyken, yalnızca “Bragnan İçin” olarak işaretlenirler.",
+    "open": "Görevlerimi görün"
+  },
   "tasks": {
     "place": "Göster",
     "search": "Ara",
@@ -2837,6 +2844,47 @@
     "hasReminder": "Bir hatırlatıcınız var",
     "byAgent": "Bragnan tarafından eklendi",
     "assignedToAgent": "Bragnan için",
+    "alone": {
+      "label": "Bragnan'ın bu görevle ne yaptığı",
+      "states": {
+        "marked": "Bragnan İçin",
+        "waiting": "Bragnan yapacak",
+        "working": "Bragnan üzerinde çalışıyor",
+        "asking": "Cevabınızı bekliyor",
+        "review": "Okunacak",
+        "failed": "Tamamlanmadı",
+        "stopped": "Durduruldu"
+      },
+      "about": {
+        "marked": "Bu görev yalnızca işaretlenmiştir: Bragnan kendi başına başlatmaz.",
+        "soon": "Bragnan mümkün olan en kısa sürede başlar.",
+        "due": "Bragnan son teslim tarihinde başlar.",
+        "blocked": "Bragnan beklediği görevler tamamlandığında başlar.",
+        "proposed": "Bragnan bu görevi kabul ettiğinizde başlar.",
+        "working": "Bragnan bu görevi yapıyor. Sonucu ne zaman okuyabileceğiniz size bildirilir.",
+        "asking": "Bragnan'ın bir sorusu var veya devam etmeden önce onayınız gerekiyor.",
+        "review": "Bragnan tamamladı. Sonucu okuyun, ardından görevi tamamlanmış olarak işaretleyin.",
+        "failed": "Bir şey Bragnan'ı bitmeden durdurdu.",
+        "stopped": "Bragnan artık bu görevi yapmıyor.",
+        "other": "Bragnan bu görevi {name} için yapıyor."
+      },
+      "why": {
+        "day_limit": "Bekliyor: Son 24 saatte sizin için {$tasksAloneADay} görev zaten başlatıldı.",
+        "budget": "Bekliyor: bütçeniz tükendi. Tekrar olduğunda başlar.",
+        "busy": "Bekliyor: izin verilen sayıda isteğiniz devam ediyor.",
+        "changed": "Bir başkası bu görevi Bragnan'a bıraktıktan sonra değiştirdi. Bragnan başlamadan önce tekrar okuyun.",
+        "role": "Rolünüz artık Bragnan'ın kendi başına çalışmasına izin vermiyor."
+      },
+      "read": "Sonucu okuyun",
+      "open": "İsteği açın",
+      "answer": "Yanıtlayın",
+      "stop": "Durdurun",
+      "notNow": "Yapmayın",
+      "begin": "Bragnan yapsın",
+      "again": "Tekrar yapın",
+      "retry": "Tekrar deneyin",
+      "done": "Tamamlandı olarak işaretleyin"
+    },
     "proposals": {
       "title": "Bragnan tarafından önerildi",
       "intro": "Bragnan bunları sorulmadan fark etti. Siz kabul edene kadar burada kalırlar.",
@@ -2927,6 +2975,20 @@
       "addNamed": "“{name}” ekleyin",
       "percent": "Yüzde olarak ilerleme",
       "agentHelp": "Görevi “Bragnan için” olarak işaretler, böylece ona ne kaldığını sorduğunuzda bulur. Hiçbir şey kendiliğinden başlamaz: bitmesini istediğinizde ona sorun.",
+      "agentAloneHelp": "Bragnan bu görevi kendi başına yapar ve sonucu ne zaman okuyabileceğinizi size bildirir. Siz kendiniz tamamlanmış olarak işaretlersiniz.",
+      "agentStart": "Başlama zamanı",
+      "agentStartInfo": "Bir seferde bir görev, bekledikleri tamamlandığında.",
+      "agentStarts": {
+        "soon": {
+          "name": "Mümkün olan en kısa sürede",
+          "about": "Birkaç dakika içinde, sizin için başka bir şey yapılmıyorken"
+        },
+        "due": {
+          "name": "Son teslim tarihinde",
+          "about": "Zamanında veya zamanı yoksa {$taskMorning}:00'da"
+        }
+      },
+      "agentNeedsDate": "Gününü seçmek için göreve bir son teslim tarihi verin.",
       "agentAsk": "Şimdi yapmasını iste",
       "agentAskHelp": "Sohbette isteği hazırlar. Siz okur ve gönderirsiniz.",
       "agentRequest": "“{title}” görevim üzerinde çalışın",
@@ -2956,7 +3018,9 @@
         "link_added": "bağlantı ekledi",
         "link_removed": "bağlantı kaldırdı",
         "reminder_added": "hatırlatıcı ayarladı",
-        "repeated": "bir sonrakini ekledi"
+        "repeated": "bir sonrakini ekledi",
+        "left": "Bragnan'a bıraktı",
+        "stopped": "Bragnan'ı durdurdu"
       },
       "fields": {
         "title": "başlık",
@@ -3015,7 +3079,9 @@
     "kinds": {
       "task": {
         "reminder": "Hatırlatıcı",
-        "assigned": "Size atandı"
+        "assigned": "Size atandı",
+        "worked": "Bir görevin sonucu",
+        "unfinished": "Tamamlanmamış görev"
       },
       "person": {
         "birthday": "Doğum Günü",
@@ -4002,7 +4068,8 @@
       "mcp": "Başka bir uygulama (MCP)",
       "import": "İçe Aktar",
       "learning": "Bir istekten öğrenme",
-      "teaching": "Örnek yazma"
+      "teaching": "Örnek yazma",
+      "task": "Bragnan'a bırakılan görev"
     },
     "steps": "{count, plural, one {# adım} other {# adım}}",
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",
@@ -9912,6 +9979,7 @@
       "create_task": "Bir görev oluştur",
       "delegate": "Bir alt görevi devret",
       "delete_task": "Bir görevi sil",
+      "take_task": "Bir görevi tek başına yapmak için alın",
       "drive_delete": "Bir sürücüden sil",
       "drive_list": "Bir sürücüyü listele",
       "drive_read": "Bir sürücüdeki dosyayı oku",
@@ -10039,6 +10107,7 @@
       "create_task": "Tarih, öncelik, liste veya hatırlatıcı ile bir görev ekler.",
       "delegate": "İşin bir kısmını aynı izinlerle bir yardımcıya verir.",
       "delete_task": "Bir görevi ve alt görevlerini kalıcı olarak siler.",
+      "take_task": "Onayınızdan sonra, görevlerinizden birini kendi kendine başlatır.",
       "drive_delete": "Bir çevrimiçi depolamadaki dosyayı veya klasörü siler; her seferinde size sorar.",
       "drive_list": "Bağlı çevrimiçi depolamalarınızı ve klasörlerinin içerdiklerini gösterir.",
       "drive_read": "Bir çevrimiçi depolamadaki dosyanın metnini okur.",
@@ -10166,6 +10235,7 @@
       "create_task": "Sizin için notlar, bir tarih, bir öncelik, bir liste, etiketler, bir hatırlatıcı veya bir üst görev ile bir görev ekler. İstemediğiniz bir görev yalnızca önerilir: kabul edene kadar gelen kutunuzda bekler.",
       "delegate": "Daha büyük bir görevin bağımsız bir bölümünü, ayrı olarak çalışması için bir yardımcıya verir. Yardımcı aynı izinlere sahiptir, asla daha fazlasına değil ve sizden herhangi bir şeyi onaylamanızı isteyemez.",
       "delete_task": "Bir görevi ve alt görevlerini kalıcı olarak siler: geri getirilemezler. Bir görevi iptal edilmiş olarak işaretlemek onu korur.",
+      "take_task": "Görevlerinizden birini, mümkün olan en kısa sürede veya son teslim tarihinde, kendi kendine yapmak üzere alır. Her birini almadan önce siz onaylarsınız. Her biri modelinize bir istektir ve bütçenizden sayılır; yol boyunca onayınızı gerektiren şeyler yine size sorar. Görevi asla tamamlanmış olarak işaretlemez: önce sonucu siz okursunuz. Bir otomasyon veya tek başına yapılan bir görev, başka bir görevi alamaz.",
       "drive_delete": "Bağlı bir sürücüdeki bir dosyayı veya klasörü siler. Google Drive, OneDrive ve Dropbox onu çöp kutusunda tutar; WebDAV, Nextcloud ve S3 kalıcı olarak siler. Her seferinde size sorar.",
       "drive_list": "Bağladığınız sürücüleri (Google Drive, OneDrive, Dropbox, WebDAV veya Nextcloud, S3) ve klasörlerinin içerdiklerini listeler: adlar ve boyutlar, dosyaların içeriğini değil.",
       "drive_read": "Bağlı bir sürücüdeki bir dosyanın metnini, uzun olduğunda birkaç parça halinde okur. Yalnızca metin dosyaları (düz metin, Markdown, CSV, JSON, kod), resim, PDF veya ofis belgeleri değil.",
@@ -11129,6 +11199,12 @@
         "about": "Her kişi, seçtiği zamanda gününün bir özetini isteyebilir. Açmayan birine hiçbir şey gönderilmez.",
         "value_on": "Açık: her kişi kendi özetini Bragnan'ım, Sabah özeti bölümünde açabilir",
         "value_off": "Kapalı: kimse bir tane almaz ve ayarlanmış olanlar bekler"
+      },
+      "feature_tasks_alone": {
+        "name": "Tek başına yapılan görevler",
+        "about": "Asistan, insanların kendisine bıraktığı görevleri, her kişi için birer birer kendi kendine başlatır ve sonucu ne zaman okuyabileceklerini onlara söyler.",
+        "value_on": "Açık: Bragnan'a bırakılan bir görev, tekrar sormadan yapılır",
+        "value_off": "Kapalı: bir görev yalnızca Bragnan için işaretlenebilir ve hiçbir şey kendi kendine başlamaz"
       }
     },
     "amounts": {

@@ -208,5 +208,14 @@
     "mail": "dünden beri gelen ve benden bir şey bekleyen e-postalar",
     "inbox": "Bragnan'da henüz okumadıklarım, aşağıda verilmiştir",
     "rules": "Acele edilmesi gerekenlerle başlayın ve ne zaman olduğunu söyleyin. Yeni bir şey olmayanları atlayın. Bunlardan birine bakamazsanız, sonunda tek satırda belirtin. Sadece okuyun ve söyleyin: hiçbir şeyi değiştirmeyin, hiçbir şey göndermeyin ve kimseye cevap vermeyin."
+  },
+  "task": {
+    "ask": "Bu görevimi yapın: {title}",
+    "notes": "Ne diyor:",
+    "steps": "Hâlâ yapılacak alt görevleri:",
+    "links": "Nelere bağlanıyor:",
+    "worked": "Okunacak: {title}",
+    "unfinished": "Tamamlanmadı: {title}",
+    "unfinished_body": "Bir şey beni sona ulaşmadan durdurdu. Ne olduğunu görmek veya tekrar denememi sağlamak için görevi açın."
   }
 }

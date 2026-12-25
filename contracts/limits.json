@@ -86,6 +86,8 @@
     "file": "crates/automations/src/script.rs",
     "find": "MAX_STATE: usize = "
   },
+  "taskMorning": { "value": 8, "file": "crates/agent/src/alone.rs", "find": "MORNING: i32 = " },
+  "tasksAloneADay": { "value": 20, "file": "crates/agent/src/alone.rs", "find": "PER_DAY: i64 = " },
   "runsInParallel": {
     "value": 3,
     "file": "crates/automations/src/engine.rs",

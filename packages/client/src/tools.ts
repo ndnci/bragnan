@@ -41,6 +41,7 @@ export const TOOL_GROUPS = {
     "create_task",
     "update_task",
     "delete_task",
+    "take_task",
     "list_reminders",
     "create_reminder",
     "cancel_reminder",

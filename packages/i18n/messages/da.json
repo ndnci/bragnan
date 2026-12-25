@@ -2794,6 +2794,13 @@
       "more": "Vis alle {count}"
     }
   },
+  "tasksAlone": {
+    "title": "Opgaver overladt til Bragnan",
+    "about": "Når du overlader en opgave til Bragnan, udfører den den selv, så hurtigt som muligt eller på den dag, den forfalder, og fortæller dig, hvornår du kan læse resultatet. Du markerer selv opgaven som udført.",
+    "label": "Udfør de opgaver, jeg overlader til Bragnan",
+    "help": "Én ad gangen, og højst {$tasksAloneADay} i løbet af 24 timer. Hver er en anmodning til din model og tæller i dit budget; hvad der kræver din godkendelse, spørger dig stadig. Slået fra er de kun markeret som “For Bragnan”.",
+    "open": "Se mine opgaver"
+  },
   "tasks": {
     "place": "Vis",
     "search": "Søg",
@@ -2837,6 +2844,47 @@
     "hasReminder": "Du har en påmindelse",
     "byAgent": "Tilføjet af Bragnan",
     "assignedToAgent": "Til Bragnan",
+    "alone": {
+      "label": "Hvad Bragnan gør med denne opgave",
+      "states": {
+        "marked": "Til Bragnan",
+        "waiting": "Bragnan vil gøre det",
+        "working": "Bragnan er i gang",
+        "asking": "Har brug for dit svar",
+        "review": "Til læsning",
+        "failed": "Ikke færdig",
+        "stopped": "Stoppet"
+      },
+      "about": {
+        "marked": "Denne opgave er kun markeret: Bragnan starter den ikke af sig selv.",
+        "soon": "Bragnan starter så snart den kan.",
+        "due": "Bragnan starter på den dag, den forfalder.",
+        "blocked": "Bragnan starter, når de opgaver, den venter på, er udført.",
+        "proposed": "Bragnan starter, når du accepterer denne opgave.",
+        "working": "Bragnan udfører denne opgave. Du får besked, når du kan læse resultatet.",
+        "asking": "Bragnan har et spørgsmål eller har brug for din godkendelse, før den fortsætter.",
+        "review": "Bragnan er færdig. Læs resultatet, og marker derefter opgaven som udført.",
+        "failed": "Noget stoppede Bragnan før slutningen.",
+        "stopped": "Bragnan udfører ikke længere denne opgave.",
+        "other": "Bragnan udfører denne opgave for {name}."
+      },
+      "why": {
+        "day_limit": "Den venter: {$tasksAloneADay} opgaver er allerede påbegyndt for dig inden for de sidste 24 timer.",
+        "budget": "Den venter: dit budget er brugt. Den starter, når der er noget igen.",
+        "busy": "Den venter: så mange af dine anmodninger som tilladt er i gang.",
+        "changed": "En anden har ændret denne opgave, efter du overlod den til Bragnan. Læs den igen, før Bragnan starter.",
+        "role": "Din rolle tillader ikke længere Bragnan at arbejde selvstændigt."
+      },
+      "read": "Læs resultatet",
+      "open": "Åbn anmodningen",
+      "answer": "Svar",
+      "stop": "Stop",
+      "notNow": "Gør det ikke",
+      "begin": "Lad Bragnan gøre det",
+      "again": "Gør det igen",
+      "retry": "Prøv igen",
+      "done": "Marker som udført"
+    },
     "proposals": {
       "title": "Foreslået af Bragnan",
       "intro": "Bragnan bemærkede disse uden at blive spurgt. De bliver her, indtil du accepterer dem.",
@@ -2927,6 +2975,20 @@
       "addNamed": "Tilføj “{name}”",
       "percent": "Fremskridt i procent",
       "agentHelp": "Marker opgaven “Til Bragnan”, så den finder den, når du spørger, hvad der er tilbage. Intet starter af sig selv: spørg den, når du vil have det gjort.",
+      "agentAloneHelp": "Bragnan udfører denne opgave selv og fortæller dig, hvornår du kan læse resultatet. Du markerer den selv som udført.",
+      "agentStart": "Hvornår den starter",
+      "agentStartInfo": "Én opgave ad gangen, når de, den venter på, er udført.",
+      "agentStarts": {
+        "soon": {
+          "name": "Så hurtigt som muligt",
+          "about": "Inden for et par minutter, når intet andet bliver gjort for dig"
+        },
+        "due": {
+          "name": "På den dag, den forfalder",
+          "about": "På dens tidspunkt, eller kl. {$taskMorning}:00 når den ikke har noget."
+        }
+      },
+      "agentNeedsDate": "Giv opgaven en forfaldsdato for at vælge dens dag.",
       "agentAsk": "Bed den om det nu",
       "agentAskHelp": "Forbereder anmodningen i chatten. Du læser den og sender den.",
       "agentRequest": "Arbejd på min opgave “{title}”.",
@@ -2956,7 +3018,9 @@
         "link_added": "tilføjede et link",
         "link_removed": "fjernede et link",
         "reminder_added": "satte en påmindelse",
-        "repeated": "tilføjede den næste"
+        "repeated": "tilføjede den næste",
+        "left": "overlod den til Bragnan",
+        "stopped": "stoppede Bragnan"
       },
       "fields": {
         "title": "titel",
@@ -3015,7 +3079,9 @@
     "kinds": {
       "task": {
         "reminder": "Påmindelse",
-        "assigned": "Tildelt til dig"
+        "assigned": "Tildelt til dig",
+        "worked": "Resultat af en opgave",
+        "unfinished": "Opgave ikke færdig"
       },
       "person": {
         "birthday": "Fødselsdag",
@@ -4002,7 +4068,8 @@
       "mcp": "En anden app (MCP)",
       "import": "Import",
       "learning": "Læring fra en anmodning",
-      "teaching": "Skrivning af eksempler"
+      "teaching": "Skrivning af eksempler",
+      "task": "Opgave overladt til Bragnan"
     },
     "steps": "{count, plural, one {# trin} other {# trin}}",
     "helpers": "{count, plural, one {# hjælper} other {# hjælpere}}",
@@ -9912,6 +9979,7 @@
       "create_task": "Opret en opgave",
       "delegate": "Deleger en delopgave",
       "delete_task": "Slet en opgave",
+      "take_task": "Tag en opgave for at udføre den alene",
       "drive_delete": "Slet fra et drev",
       "drive_list": "Vis indholdet af et drev",
       "drive_read": "Læs en fil på et drev",
@@ -10039,6 +10107,7 @@
       "create_task": "Tilføjer en opgave med en dato, prioritet, liste eller påmindelse.",
       "delegate": "Giver en del af arbejdet til en hjælper med de samme tilladelser.",
       "delete_task": "Sletter en opgave og dens underopgaver permanent.",
+      "take_task": "Begynder en af dine opgaver af sig selv, efter du har godkendt den.",
       "drive_delete": "Sletter en fil eller mappe på et drev; spørger dig hver gang.",
       "drive_list": "Viser dine tilsluttede drev og hvad deres mapper indeholder.",
       "drive_read": "Læser teksten i en fil, der er gemt på et drev.",
@@ -10166,6 +10235,7 @@
       "create_task": "Tilføjer en opgave for dig med noter, en dato, en prioritet, en liste, etiketter, en påmindelse eller en overordnet opgave. En opgave, du ikke bad om, bliver kun foreslået: den venter i din indbakke, indtil du accepterer den.",
       "delegate": "Giver en uafhængig del af en større opgave til en hjælper for at arbejde på den separat. Hjælperen har de samme tilladelser, aldrig flere, og kan ikke bede dig om at godkende noget.",
       "delete_task": "Sletter en opgave og dens underopgaver permanent: de kan ikke bringes tilbage. At markere en opgave som annulleret bevarer den i stedet.",
+      "take_task": "Tager en af dine opgaver for at udføre den af sig selv, så hurtigt som muligt eller på den dag, den forfalder. Du godkender hver enkelt, før den tages. Hver er en anmodning til din model og tæller i dit budget; hvad der kræver din godkendelse undervejs, spørger dig stadig. Den markerer aldrig opgaven som færdig: du læser resultatet først. En automatisering eller en opgave, der udføres alene, kan ikke tage en anden.",
       "drive_delete": "Sletter en fil eller en mappe på et tilsluttet drev. Google Drive, OneDrive og Dropbox beholder den i deres papirkurv; WebDAV, Nextcloud og S3 sletter den permanent. Den spørger dig hver gang.",
       "drive_list": "Viser de drev, du har tilsluttet (Google Drive, OneDrive, Dropbox, WebDAV eller Nextcloud, S3), og hvad deres mapper indeholder: navne og størrelser, ikke indholdet af filerne.",
       "drive_read": "Læser teksten i en fil, der er gemt på et tilsluttet drev, i flere dele, når den er lang. Kun tekstfiler (ren tekst, Markdown, CSV, JSON, kode), ikke billeder, PDF eller kontordokumenter.",
@@ -11129,6 +11199,12 @@
         "about": "Hver person kan bede om en opsummering af deres dag på det tidspunkt, de vælger. Der sendes ikke noget til nogen, der ikke har slået det til.",
         "value_on": "Til: hver person kan slå deres egen til i Min Bragnan, Morgenbriefing",
         "value_off": "Fra: ingen modtager én, og dem, der er opsat, venter"
+      },
+      "feature_tasks_alone": {
+        "name": "Opgaver udført alene",
+        "about": "Assistenten begynder af sig selv de opgaver, folk overlader til den, én ad gangen for hver person, og fortæller dem, hvornår de kan læse resultatet.",
+        "value_on": "Til: en opgave overladt til Bragnan udføres uden at spørge igen",
+        "value_off": "Fra: en opgave kan kun markeres for Bragnan, og intet begynder af sig selv"
       }
     },
     "amounts": {

@@ -46,7 +46,14 @@ import { TimeField } from "../DateField";
 import { Select } from "../Select";
 
 /** The kinds people can tune per channel, in the order shown. */
-const KINDS = ["task.assigned", "task.reminder", "person.birthday", "person.birthday_soon"] as const;
+const KINDS = [
+  "task.assigned",
+  "task.reminder",
+  "task.worked",
+  "task.unfinished",
+  "person.birthday",
+  "person.birthday_soon",
+] as const;
 
 const toTime = (m: number | null | undefined) =>
   m == null ? "" : `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
