@@ -364,6 +364,12 @@ async fn load_context(
                  stopped.]",
                 m.content
             ),
+            Some(Unanswered::Paused) => format!(
+                "[Asked in another request, which is paused and does nothing until the user continues it: do \
+                 not take it up unless they ask for the same again now. Then do it here, and never say that \
+                 its result will come by itself.]\n{}\n[End of what the paused request was asked.]",
+                m.content
+            ),
             None => m.content.clone(),
         };
         let mut msg = ChatMessage::text(role, said);
@@ -4006,6 +4012,10 @@ impl AgentLoop<'_> {
             tx.commit().await.map_err(retry_db)?;
             // A purchase rule of the person (ADR-0054).
             if d == Decision::Ask && tool.standing_approval(ctx, args).await {
+                d = Decision::Allow;
+            }
+            // Its card asks (ADR-0140).
+            if d == Decision::Ask && tool.only_shows_a_card(ctx, args).await {
                 d = Decision::Allow;
             }
             (d, autonomy, allowed)

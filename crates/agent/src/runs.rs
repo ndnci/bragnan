@@ -776,6 +776,8 @@ pub enum Unanswered {
     Working,
     /// The person stopped it.
     Stopped,
+    /// It waits at a limit, or where the person paused it: nothing goes on until they say so.
+    Paused,
 }
 
 /// The other requests of a run's conversation that have no answer: neither is this one's to do.
@@ -784,8 +786,8 @@ pub async fn unanswered(
     run: &Run,
     topic: Option<Uuid>,
 ) -> Result<HashMap<Uuid, Unanswered>, Error> {
-    let rows: Vec<(Uuid, bool)> = sqlx::query_as(
-        "SELECT id, status = 'cancelled' FROM runs
+    let rows: Vec<(Uuid, String)> = sqlx::query_as(
+        "SELECT id, status::text FROM runs
          WHERE (conversation_id = $1 OR context_id = $3) AND id <> $2 AND status NOT IN ('succeeded', 'failed')",
     )
     .bind(run.conversation_id)
@@ -796,11 +798,11 @@ pub async fn unanswered(
     .map_err(db_err)?;
     Ok(rows
         .into_iter()
-        .map(|(id, stopped)| {
-            let why = if stopped {
-                Unanswered::Stopped
-            } else {
-                Unanswered::Working
+        .map(|(id, status)| {
+            let why = match status.as_str() {
+                "cancelled" => Unanswered::Stopped,
+                "paused" => Unanswered::Paused,
+                _ => Unanswered::Working,
             };
             (id, why)
         })

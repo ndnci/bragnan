@@ -19,6 +19,7 @@ use serde_json::{Value, json};
 
 use super::propose::PROPOSE;
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::lookup;
 
 pub const CHANGE: &str = "change_instance_setting";
 /// Settings described in one answer.
@@ -65,30 +66,21 @@ pub(crate) fn accepts(field: &Field) -> String {
 }
 
 /// The settings of the instance that `query` names, for the model, and how each is changed: with their
-/// values when the role covers them, and only what they accept otherwise. Empty when none.
+/// values when the role covers them, and only what they accept otherwise. Each with how well it fits.
 pub async fn describe(
     environment: &Environment,
     ctx: &ToolCtx,
     has: Capabilities,
     query: &str,
-) -> Result<String, Error> {
-    let all: Vec<&'static Unit> = UNITS.iter().collect();
-    let found = find(&all, query);
+) -> Result<Vec<(usize, String)>, Error> {
+    let found = find(query);
     if found.is_empty() {
-        let mine: Vec<&&Unit> = all.iter().filter(|u| has.has(u.capability())).collect();
-        if mine.is_empty() {
-            return Ok(String::new());
-        }
-        let names: Vec<&str> = mine.iter().map(|u| u.id).collect();
-        return Ok(format!(
-            "Settings of the whole instance, which this person may change (search for one to see it): {}.",
-            names.join(", ")
-        ));
+        return Ok(Vec::new());
     }
     let stored = bragnan_settings::load(ctx.db.system(), &ctx.envelope).await?;
-    let lines: Vec<String> = found
+    Ok(found
         .into_iter()
-        .map(|unit| {
+        .map(|(fits, unit)| {
             let covered = has.has(unit.capability());
             let fields: Vec<String> = unit
                 .fields
@@ -120,46 +112,39 @@ pub async fn describe(
             } else {
                 String::new()
             };
-            format!(
-                "- {}: {}. {} {}{}. It is {how}.{screen}",
+            let line = format!(
+                "- {}: {}, for everyone here. {} {}{}. It is {how}.{screen}",
                 unit.id,
                 texts::name("en", unit),
                 texts::about(unit),
                 fields.join("; "),
                 texts::example(unit).map_or_else(String::new, |e| format!(", for example `{e}`")),
-            )
+            );
+            (fits, line)
         })
-        .collect();
-    Ok(format!("Settings of the whole instance:\n{}", lines.join("\n")))
+        .collect())
 }
 
-fn find(units: &[&'static Unit], query: &str) -> Vec<&'static Unit> {
-    let words: Vec<String> = query
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|w| w.chars().count() > 2)
-        .map(str::to_lowercase)
-        .collect();
-    let mut found: Vec<(usize, &'static Unit)> = units
-        .iter()
-        .map(|u| {
-            let name = format!("{} {}", u.id.replace('_', " "), texts::name("en", u)).to_lowercase();
-            let fields = u.fields.iter().filter_map(|f| texts::field("en", u, f));
-            let about = std::iter::once(texts::about(u))
+fn find(query: &str) -> Vec<(usize, &'static Unit)> {
+    lookup::best(UNITS, query, MOST, |u| {
+        let fields = u.fields.iter().filter_map(|f| texts::field("en", u, f));
+        (
+            format!("{} {}", u.id.replace('_', " "), texts::name("en", u)),
+            std::iter::once(texts::about(u))
                 .chain(fields)
                 .collect::<Vec<_>>()
-                .join(" ")
-                .to_lowercase();
-            let score = words
-                .iter()
-                .map(|w| w.strip_suffix('s').unwrap_or(w))
-                .map(|w| 3 * usize::from(name.contains(w)) + usize::from(about.contains(w)))
-                .sum();
-            (score, *u)
-        })
-        .filter(|(n, _)| *n > 0)
-        .collect();
-    found.sort_by_key(|(n, _)| std::cmp::Reverse(*n));
-    found.into_iter().map(|(_, u)| u).take(MOST).collect()
+                .join(" "),
+        )
+    })
+}
+
+/// The ids of the settings a role covers.
+pub fn names(has: Capabilities) -> Vec<&'static str> {
+    UNITS
+        .iter()
+        .filter(|u| has.has(u.capability()))
+        .map(|u| u.id)
+        .collect()
 }
 
 pub fn tool(environment: Environment) -> Arc<dyn Tool> {
@@ -430,11 +415,16 @@ mod tests {
 
     #[test]
     fn a_setting_is_found_by_the_words_people_use() {
-        let all: Vec<&'static Unit> = UNITS.iter().collect();
-        assert_eq!(find(&all, "largest file size").first().unwrap().id, "max_upload");
-        assert_eq!(find(&all, "trash").first().unwrap().id, "trash");
-        assert!(find(&all, "cloudflare").iter().any(|u| u.id == "trusted_proxies"));
-        assert!(find(&all, "").is_empty());
+        let ids = |query: &str| find(query).into_iter().map(|(_, u)| u.id).collect::<Vec<_>>();
+        for (query, id) in [
+            ("largest file size", "max_upload"),
+            ("maximum upload size limit", "max_upload"),
+            ("trash", "trash"),
+        ] {
+            assert_eq!(ids(query).first(), Some(&id), "{query}");
+        }
+        assert!(ids("cloudflare").contains(&"trusted_proxies"));
+        assert!(ids("").is_empty());
     }
 
     #[test]

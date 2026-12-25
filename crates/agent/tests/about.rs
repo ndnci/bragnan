@@ -97,6 +97,36 @@ fn change(id: &str, values: Value) -> String {
     format!("[[tool:{CHANGE} {}]]", json!({ "id": id, "values": values }))
 }
 
+/// A list of everything, with what was looked for at its end, made a model search again and again until its
+/// request was stopped.
+#[tokio::test]
+async fn a_search_for_a_setting_gives_the_best_first_and_says_when_there_is_none() {
+    let db = fresh_db().await;
+    let (admin, _) = people(&db).await;
+
+    // The best first, and nothing that barely fits beside it.
+    let found = said(
+        &db,
+        admin,
+        FIND_SETTINGS,
+        json!({ "query": "maximum upload size" }),
+    )
+    .await;
+    let largest = found.find("- max_upload").unwrap();
+    assert_eq!(found.find("\n- ").map(|at| at + 1), Some(largest), "{found}");
+    // What Bragnan has no setting for is said once and for all, instead of a list of everything.
+    let found = said(&db, admin, FIND_SETTINGS, json!({ "query": "open registration" })).await;
+    assert!(found.contains("There is no open registration"), "{found}");
+    let found = said(&db, admin, FIND_SETTINGS, json!({ "query": "giraffe" })).await;
+    assert!(
+        found.contains("No setting fits")
+            && found.contains("do not search again")
+            && found.contains("max_upload"),
+        "{found}"
+    );
+    assert!(found.len() < 3_000, "{}", found.len());
+}
+
 #[tokio::test]
 async fn it_says_where_each_feature_stands_for_the_person() {
     let db = fresh_db().await;

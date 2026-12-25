@@ -38,7 +38,8 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   one click, or send to their administrators when it is not theirs to change. Use it when a \
                   setting that is off, missing or too low keeps you from doing what they asked, instead of \
                   explaining where to click: a limit, a service to set up, a preference, a part of the \
-                  server to install. Nothing changes until they accept. Take the id and the fields from \
+                  server to install. Call it at once, without asking whether you should: the card is the \
+                  question. Nothing changes until they accept. Take the id and the fields from \
                   find_settings, or `part.` with the name of a part. Never propose a key or a password: the \
                   person types it. One card for one need, never a change nobody needs.",
     parameters: json!({
@@ -173,50 +174,50 @@ impl Tool for ProposeSetting {
             if let Some(why) = self.pointless(&ctx, thing, &wanted).await? {
                 return Err(ToolError::Failed(why));
             }
-            let covered = match thing.capability() {
-                None => true,
-                Some(capability) => {
-                    let mut tx = ctx.db.scoped(ctx.scope).await?;
-                    let covered = bragnan_db::can(&mut tx, capability).await?;
-                    tx.commit().await.map_err(db_err)?;
-                    covered
-                }
-            };
-            let reason = args["reason"].as_str().unwrap_or_default();
-            let kept = proposals::propose(
-                &ctx.db,
-                ctx.scope,
-                ctx.run_id,
-                thing,
-                &wanted,
-                reason,
-                ctx.outside,
-            )
-            .await?;
-            let Some(kept) = kept else {
-                return Err(ToolError::Failed(
-                    "The person already sent this to their administrators, who have not answered yet. Tell \
-                     them so and do what you can without it."
-                        .into(),
-                ));
-            };
-            let next = if covered {
-                "They accept it there, or open its screen."
-            } else {
-                "It is not theirs to change: the card sends it to their administrators, and they are told of \
-                 the answer."
-            };
-            Ok(ToolOutput {
-                content: format!(
-                    "A card under your answer shows “{}” filled in. {next} Nothing has changed yet: say in a \
-                     sentence what it would bring, never that it is done, and do what you can without it.",
-                    thing.name("en")
-                ),
-                summary: "Proposed a setting.".into(),
-                subject: Subject::new("proposal", kept),
-            })
+            keep(&ctx, thing, &wanted, args["reason"].as_str().unwrap_or_default()).await
         })
     }
+}
+
+/// Keeps a proposal that was checked, and says to the model what the person sees.
+pub(super) async fn keep(
+    ctx: &ToolCtx,
+    thing: Thing,
+    wanted: &Wanted,
+    reason: &str,
+) -> Result<ToolOutput, ToolError> {
+    let covered = match thing.capability() {
+        None => true,
+        Some(capability) => {
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let covered = bragnan_db::can(&mut tx, capability).await?;
+            tx.commit().await.map_err(db_err)?;
+            covered
+        }
+    };
+    let kept = proposals::propose(&ctx.db, ctx.scope, ctx.run_id, thing, wanted, reason, ctx.outside).await?;
+    let Some(kept) = kept else {
+        return Err(ToolError::Failed(
+            "The person already sent this to their administrators, who have not answered yet. Tell them so \
+             and do what you can without it."
+                .into(),
+        ));
+    };
+    let next = if covered {
+        "It is theirs to decide, nobody else is asked: they accept it there, or open its screen."
+    } else {
+        "It is not theirs to change: the card sends it to their administrators, and they are told of the \
+         answer."
+    };
+    Ok(ToolOutput {
+        content: format!(
+            "A card under your answer shows “{}” filled in. {next} Nothing has changed yet: say in a sentence \
+             what it would bring, never that it is done, and do what you can without it.",
+            thing.name("en")
+        ),
+        summary: "Proposed a setting.".into(),
+        subject: Subject::new("proposal", kept),
+    })
 }
 
 #[cfg(test)]

@@ -75,14 +75,17 @@ fn parameters() -> Value {
 static RUN_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: RUN,
     title: "Run code",
-    description: "Runs a short Python 3, Node.js or Bash program in an isolated sandbox and returns what it \
-                  printed. Use it to calculate, convert or analyse data, or to check that code works. The \
-                  sandbox has no network and no access to the person's files: pass the data the program \
-                  needs in `files` (they are in `in/`). Files the program writes in `out/` are returned. \
-                  Nothing is kept between runs. Python and Node.js have their standard libraries; when the \
-                  administrator chose the data image, Python also has numpy, pandas, scipy, openpyxl, xlrd, \
-                  matplotlib (save charts to out/), pypdf, python-docx (docx), Pillow, lxml, BeautifulSoup \
-                  (bs4), PyYAML, dateutil and tabulate. If an import fails, use the standard library.",
+    description: "Runs a short Python 3, Node.js or Bash program in an isolated sandbox and returns what \
+                  it printed. Use it to calculate, convert or analyse data, or to check that code works. \
+                  The sandbox has no network and no access to the person's files: pass the data the \
+                  program needs in `files` (they are in `in/`). Files the program writes in `out/` are \
+                  returned to you when they are text. Nothing is kept between runs, and a file that is not \
+                  text (a PDF, an image, an office document) reaches nobody from here: make it in the \
+                  workshop, whose workshop_files puts it in the person's Files, or show the page or the \
+                  chart as a view. Python and Node.js have their standard libraries; when the \
+                  administrator chose the data image, Python also has numpy, pandas, scipy, openpyxl, \
+                  xlrd, matplotlib, pypdf, python-docx (docx), Pillow, lxml, BeautifulSoup (bs4), PyYAML, \
+                  dateutil and tabulate. If an import fails, use the standard library.",
     parameters: parameters(),
     effect: Effect::Read,
     risk: Risk::Low,

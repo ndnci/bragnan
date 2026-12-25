@@ -1,8 +1,9 @@
 //! `request_feature` (ADR-0091): what the assistant does when a request needs a feature that is off.
 //! It is asked every time, and approving is the decision: an administrator's turns a feature of the code
 //! sandbox on and the request goes on with its tools, anyone else's sends their request to the
-//! administrators. What is set up on a screen (ADR-0111) is never put to an administrator: they are
-//! given the way. The tool never turns anything on by itself: the database accepts that from an
+//! administrators. What is set up on a screen (ADR-0111) is not approved here by an administrator: a part of
+//! the server to install is put on a card under the answer (ADR-0140), for the rest they are given the way.
+//! The tool never turns anything on by itself: the database accepts that from an
 //! administrator only. While nothing a request may need is off, it is found by search like any other.
 
 use std::sync::{Arc, LazyLock};
@@ -16,9 +17,10 @@ use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::images::ImageState;
 use serde_json::{Value, json};
 
-use super::propose::PROPOSE;
+use super::propose::{self, PROPOSE};
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::feature_requests::{self as requests, Feature, Here, Setup};
+use crate::proposals::{Thing, Wanted};
 use crate::sandbox_features::{self as features, Features};
 use crate::toolset::FOUND_PREFIX;
 
@@ -57,7 +59,8 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     description: "Asks for a feature of this instance that is off or not set up, when the request needs \
                   it: `code` (run programs), `internet` (programs that reach the internet), `browser` \
                   (read and use web pages), `app_builds` (apps in Rust), `workshop` (install software and \
-                  keep it), `search` (a web search service), `voice` (speech on this server), `chat_app` \
+                  keep it), `search` (a web search service), `voice` (speech kept on this server: voice \
+                  already works with the browser's own), `chat_app` \
                   (talking to you from Telegram, WhatsApp…: name it), `kit` (a science kit for the \
                   workshop: name it). The person sees the request and approves it; an administrator turns \
                   it on at once, anyone else asks their administrators. Say in `reason`, in the person's \
@@ -119,8 +122,17 @@ impl RequestFeature {
         })
     }
 
+    /// The part of the server that a card proposes to this administrator, instead of asking. Never once the
+    /// request has read outside content: a page may be behind it, and installing asks for a password.
+    fn card(asked: &Asked, outside: bool) -> Option<Thing> {
+        let part = asked.feature.part().filter(|_| asked.admin && !outside)?;
+        (!asked.feature.is_on(&asked.here))
+            .then(|| Thing::named(part))
+            .flatten()
+    }
+
     /// Why there is nothing to ask, if so.
-    async fn pointless(&self, asked: &Asked) -> Option<Refusal> {
+    async fn pointless(&self, asked: &Asked, outside: bool) -> Option<Refusal> {
         let refused = |summary: &'static str, told: String| Some(Refusal { summary, told });
         let feature = asked.feature;
         if feature.is_on(&asked.here) {
@@ -136,6 +148,9 @@ impl RequestFeature {
                  and do what you can without it."
                     .into(),
             );
+        }
+        if Self::card(asked, outside).is_some() {
+            return None;
         }
         // Set up in Administration, where the service is chosen and the server may ask for a recent
         // sign-in: an administrator gets a card with it filled in or goes there, anyone else asks them to.
@@ -199,7 +214,15 @@ impl Tool for RequestFeature {
     fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
         Box::pin(async move {
             let asked = self.look(ctx, args).await.ok()?;
-            self.pointless(&asked).await
+            self.pointless(&asked, ctx.outside).await
+        })
+    }
+
+    fn only_shows_a_card<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(async move {
+            self.look(ctx, args)
+                .await
+                .is_ok_and(|asked| Self::card(&asked, ctx.outside).is_some())
         })
     }
 
@@ -250,8 +273,12 @@ impl Tool for RequestFeature {
         Box::pin(async move {
             // The approval may have waited: what was true then may not be any more.
             let asked = self.look(&ctx, &args).await?;
-            if let Some(no) = self.pointless(&asked).await {
+            if let Some(no) = self.pointless(&asked, ctx.outside).await {
                 return Err(ToolError::Failed(no.told));
+            }
+            if let Some(part) = Self::card(&asked, ctx.outside) {
+                let reason = args["reason"].as_str().unwrap_or_default();
+                return propose::keep(&ctx, part, &Wanted::new(), reason).await;
             }
             let feature = asked.feature;
             let sandbox = match &self.sandbox {

@@ -43,6 +43,7 @@ pub mod kits;
 pub mod learning;
 pub mod live;
 pub mod local_models;
+pub mod lookup;
 pub mod mcp_server;
 pub mod media_jobs;
 pub mod media_routes;

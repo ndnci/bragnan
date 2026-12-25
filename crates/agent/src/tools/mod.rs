@@ -391,6 +391,13 @@ pub trait Tool: Send + Sync {
     fn standing_approval<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, bool> {
         Box::pin(async { false })
     }
+
+    /// Whether this very call changes and sends nothing, for a tool that otherwise always asks: all it does
+    /// is put a card under the answer, and the person's click there is the decision. Asking first would ask
+    /// twice. It is read only when the answer would be "ask". Default: no.
+    fn only_shows_a_card<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(async { false })
+    }
 }
 
 /// The definition the policy decides on for one call: the tool's, with the risk the arguments
