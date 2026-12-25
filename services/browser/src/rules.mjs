@@ -720,3 +720,11 @@ export function keepable(v) {
     .map((o) => ({ origin: o.origin, localStorage: o.localStorage }));
   return cookies.length + origins.length > 0 ? { site: k.site, cookies, origins } : null;
 }
+
+/**
+ * The version of the browser a user agent names: its own, not those it lists to be served the same pages.
+ * @param {string} agent @returns {string}
+ */
+export function versionOf(agent) {
+  return (/(?:Lightpanda|HeadlessChrome|Chrome)\/([\d.]+)/.exec(agent)?.[1] ?? "").replace(/(\.0)+$/, "");
+}

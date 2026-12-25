@@ -967,6 +967,41 @@
         "ready": "L’image du navigateur est sur le serveur.",
         "failed": "L’image du navigateur n’a pas pu être téléchargée : {error}. Désactivez puis réactivez l’option pour réessayer."
       },
+      "browsers": {
+        "intro": "Seul celui que vous choisissez reste sur le serveur. Le nouveau est d’abord téléchargé, puis l’ancien est supprimé.",
+        "autoNow": "Ici : {name}.",
+        "about": {
+          "full": "Le mieux accepté par les sites. Vous pouvez le regarder en direct et prendre la main, pour vous connecter par exemple.",
+          "light": "Prend moins de mémoire, pour un petit serveur. Vous pouvez le regarder en direct et prendre la main, mais plus de sites le refusent ou affichent leurs pages différemment.",
+          "chrome": "Le navigateur de Google. Quelques sites qui refusent les autres l’acceptent ; pour la plupart, rien ne change.",
+          "text": "Le plus rapide et le moins gourmand. Il lit les pages et remplit les formulaires, mais n’affiche rien : pas de vue en direct, pas de captures d’écran, et personne ne peut prendre la main pour se connecter ou répondre à un site qui demande une personne."
+        },
+        "recommended": "Recommandé",
+        "recommendedInfo": "Celui qui correspond à la mémoire vive de ce serveur.",
+        "used": "En cours d’utilisation",
+        "usedInfo": "Celui avec lequel l’assistant ouvre les pages.",
+        "memory": "jusqu’à {memory} de mémoire vive",
+        "disk": "{disk} de disque",
+        "downloading": "Téléchargement de son image…",
+        "making": "Téléchargement de Google Chrome et création de son image. Cela prend quelques minutes…",
+        "chromeTitle": "Utiliser Google Chrome ?",
+        "chromeAsk": "Ce serveur le télécharge depuis Google, et les conditions d’utilisation de Google s’appliquent. Bragnan n’est pas autorisé à le distribuer lui-même.",
+        "chromeConfirm": "Télécharger et utiliser",
+        "ownImage": "Ce serveur nomme lui-même l’image de son navigateur (BRAGNAN_SANDBOX_BROWSER_IMAGE), donc il n’y en a pas d’autre à choisir ici.",
+        "try": "Essayer",
+        "tryLater": "Son image n’est pas encore sur le serveur.",
+        "seen": {
+          "title": "Ce qu’un site voit",
+          "browser": "Navigateur",
+          "userAgent": "Comment il se présente",
+          "language": "Langue",
+          "timeZone": "Fuseau horaire",
+          "automated": "Indique qu’un programme le pilote",
+          "yes": "Oui",
+          "no": "Non",
+          "started": "Temps de démarrage"
+        }
+      },
       "app_builds": {
         "label": "Apps en Rust",
         "hint": "L’assistant écrit ses apps en JavaScript, sans compilation. Activé, il peut aussi compiler des apps en Rust quand on le lui demande : le bac à sable télécharge son image de compilation (environ {$buildImageGb} Go), et chaque compilation prend quelques minutes et jusqu’à {$buildMemoryGb} Go de mémoire. Désactivé, l’image est supprimée.",
@@ -7398,9 +7433,11 @@
     "take": "Prendre la main",
     "giveBack": "Rendre la main",
     "agent": "Votre assistant pilote. Prenez la main pour cliquer ou taper vous-même ; il attend que vous la lui rendiez.",
+    "agentAlone": "Votre assistant conduit.",
     "yours": "Vous avez la main ; votre assistant attend. Elle lui revient à {time} si vous ne faites rien.",
     "ended": "Le navigateur est fermé.",
     "waiting": "En attente de la première image de la page…",
+    "blank": "Le navigateur de ce serveur lit les pages sans les afficher : il n’y a rien à regarder, et personne ne peut prendre le relais. Un administrateur peut choisir un autre navigateur dans Administration, Instance.",
     "surface": "Page web : cliquez sur l’image, tapez au clavier",
     "picture": "Image de la page « {title} »",
     "type": "Taper dans la page",
@@ -10771,6 +10808,16 @@
         "count": "Combien",
         "days": "Pas plus vieilles que, en jours",
         "gb": "Pas plus de, en Go, au total"
+      },
+      "browser_engine": {
+        "name": "Quel navigateur",
+        "about": "Le navigateur avec lequel l’assistant ouvre les pages web. Les autres ne sont pas conservés sur le serveur.",
+        "engine": "Navigateur",
+        "engine_auto": "Automatique : celui recommandé pour ce serveur",
+        "engine_full": "Navigateur complet",
+        "engine_light": "Navigateur léger",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Texte uniquement"
       },
       "sandbox_programs": {
         "name": "Programmes et navigateur",

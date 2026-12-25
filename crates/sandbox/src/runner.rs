@@ -59,14 +59,46 @@ pub struct Builds {
 const BUILD_PIDS: i64 = 512;
 const BUILD_FILES: i64 = 4096;
 
-/// The browser image and what Chromium needs beyond a run.
+/// The browsers and what they need beyond a run.
 #[derive(Debug, Clone)]
 pub struct Browser {
-    pub image: String,
-    /// Whether the image is on this host: it is pulled when the browser is turned on.
-    pub on_demand: std::sync::Arc<crate::images::OnDemandImage>,
+    /// The image the sandbox was given: the complete browser, or somebody's own. Pulled when the browser is
+    /// turned on.
+    pub on_demand: Arc<crate::images::OnDemandImage>,
+    /// Bragnan's other browsers, by their ID (ADR-0153). None beside somebody's own image.
+    pub others: Vec<(String, Arc<crate::images::OnDemandImage>)>,
+    /// The one for this server, when nobody chose.
+    pub recommended: String,
     pub memory_bytes: i64,
 }
+
+impl Browser {
+    /// The one that is asked for: what the sandbox was given when nothing is said, or when it is the only one.
+    pub fn of(&self, engine: Option<&str>) -> Option<&Arc<crate::images::OnDemandImage>> {
+        let id = match engine {
+            Some(bragnan_core::browser_engines::AUTO) => self.recommended.as_str(),
+            Some(id) => id,
+            None => GIVEN,
+        };
+        if self.others.is_empty() || id == GIVEN {
+            return Some(&self.on_demand);
+        }
+        self.others.iter().find(|(i, _)| i == id).map(|(_, image)| image)
+    }
+
+    /// Where each of Bragnan's own stands; nothing beside somebody's own image.
+    pub fn states(&self) -> std::collections::BTreeMap<String, crate::images::ImageStatus> {
+        let given = (!self.others.is_empty()).then(|| (GIVEN.to_owned(), self.on_demand.status()));
+        self.others
+            .iter()
+            .map(|(id, i)| (id.clone(), i.status()))
+            .chain(given)
+            .collect()
+    }
+}
+
+/// The browser whose image the sandbox is given.
+const GIVEN: &str = "full";
 
 /// Processes and threads Chromium starts, open files it keeps, and its shared memory.
 const BROWSER_PIDS: i64 = 512;
@@ -206,12 +238,12 @@ impl Settings {
 
     /// A browser session: the browser image and its driver, hardened like a run, with room for
     /// Chromium (memory, processes, open files, shared memory, a larger `/tmp` for its profile).
-    pub(crate) fn browser_spec(&self, net: Option<&RunNet>, env: &[(String, String)]) -> Value {
+    pub(crate) fn browser_spec(&self, image: &str, net: Option<&RunNet>, env: &[(String, String)]) -> Value {
         let mut spec = self.spec_for(net);
         let Some(b) = &self.browser else {
             return spec;
         };
-        spec["Image"] = json!(b.image);
+        spec["Image"] = json!(image);
         spec["Entrypoint"] = Value::Null;
         spec["Cmd"] = Value::Null;
         spec["WorkingDir"] = json!("/tmp");
@@ -363,6 +395,7 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
 impl Settings {
     /// The images pulled on demand.
     pub fn images(&self) -> impl Iterator<Item = &Arc<crate::images::OnDemandImage>> {
+        let browsers = self.browser.iter().flat_map(|b| b.others.iter().map(|(_, i)| i));
         [
             self.browser.as_ref().map(|b| &b.on_demand),
             self.builds.as_ref().map(|b| &b.on_demand),
@@ -370,6 +403,7 @@ impl Settings {
         ]
         .into_iter()
         .flatten()
+        .chain(browsers)
     }
 }
 
@@ -762,16 +796,17 @@ mod tests {
         // A browser session: its image and room for Chromium, locked down the same way.
         let with_browser = Settings {
             browser: Some(Browser {
-                image: "browser:test".into(),
                 on_demand: std::sync::Arc::new(crate::images::OnDemandImage::with_state(
                     "browser:test".into(),
                     crate::images::ImageState::Ready,
                 )),
+                others: Vec::new(),
+                recommended: String::new(),
                 memory_bytes: 1536 << 20,
             }),
             ..plain
         };
-        let spec = with_browser.browser_spec(None, &[]);
+        let spec = with_browser.browser_spec("browser:test", None, &[]);
         let h = &spec["HostConfig"];
         assert_eq!(spec["Image"], "browser:test");
         assert_eq!(spec["Entrypoint"], Value::Null);

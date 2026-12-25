@@ -125,6 +125,11 @@ fn asks_person(seen: &Value) -> Option<String> {
         "recaptcha" => "reCAPTCHA",
         _ => "its protection",
     };
+    if seen["draws"].as_bool() == Some(false) {
+        return Some(format!(
+            "This page asks whether a person is there ({by}), which you never answer yourself. {NO_PICTURE}"
+        ));
+    }
     Some(if seen["asks"]["whole"].as_bool() == Some(true) {
         format!(
             "This site shows nothing before it knows that a person is there ({by}). Opening it again changes nothing, \
@@ -147,6 +152,11 @@ fn rest(opened: &Value) -> Option<String> {
          else, or say so; another address or a way out is not for that."
     ))
 }
+
+/// What the assistant says instead of handing over a browser that draws nothing (ADR-0153).
+const NO_PICTURE: &str = "This instance uses a browser that reads pages and draws none (text only): nobody can watch it \
+     or take it over. Look for the same thing elsewhere, or tell the person: an administrator can choose another \
+     browser (the setting browser_engine, in Administration, Code sandbox); propose that change if they are one.";
 
 const PERSON_HAS_CONTROL: &str = "The person has taken over the browser in the live view: wait for them \
      to hand it back (or ask them what to do) before acting on the page.";
@@ -208,6 +218,7 @@ impl Shared {
             allow,
             out: by.map(|t| Written::from(&t.out)),
             browser: true,
+            engine: None,
         };
         let opened = tokio::select! {
             r = self.access.client.open_session(&req) => r,
@@ -651,6 +662,13 @@ impl Shared {
     /// closed it).
     async fn call(&self, ctx: &ToolCtx, method: &str, params: Value) -> Result<Value, ToolError> {
         self.call_by(ctx, method, params, None).await
+    }
+
+    /// Why the person cannot take over this browser: it draws nothing (ADR-0153). `None` when they can, or when it is
+    /// not known.
+    async fn nothing_to_see(&self, ctx: &ToolCtx) -> Option<String> {
+        let r = self.call(ctx, "ping", json!({})).await.ok()?;
+        (r["draws"].as_bool() == Some(false)).then(|| NO_PICTURE.to_owned())
     }
 
     /// Opens a page. When the site refuses the address of the server, and the person keeps a way out for
@@ -1458,6 +1476,12 @@ impl Tool for BrowserTool {
     /// over a limit of its card too (ADR-0054).
     fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
         Box::pin(async move {
+            if matches!(self.kind, Kind::Handover) {
+                return self.shared.nothing_to_see(ctx).await.map(|told| Refusal {
+                    summary: "This browser cannot be handed over.",
+                    told,
+                });
+            }
             if !matches!(self.kind, Kind::Act) {
                 return None;
             }

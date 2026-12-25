@@ -125,6 +125,12 @@ check "with --no-count nothing is sent" grep -q "would set: BRAGNAN_INSTALL_COUN
 "$installer" install "${common[@]}" --url "$url" --dry-run --no-sandbox --kits data >"$log" 2>&1
 check "without the sandbox no kit is asked for" bash -c "! grep -q BRAGNAN_INSTALL_KITS '$log'"
 
+"$installer" install "${common[@]}" --url "$url" --dry-run --browser light >"$log" 2>&1
+check "with --browser it says which browser the assistant has" grep -q "would set: BRAGNAN_INSTALL_BROWSER=light" "$log"
+check "an unknown browser is refused" bash -c "! '$installer' install --dir '$dir' --browser netscape --dry-run --yes >/dev/null 2>&1"
+"$installer" install "${common[@]}" --url "$url" --dry-run --no-sandbox --browser light >"$log" 2>&1
+check "without the sandbox no browser is chosen" bash -c "! grep -q BRAGNAN_INSTALL_BROWSER '$log'"
+
 step "install"
 # Not counted: this one lives for a few minutes.
 "$installer" install "${common[@]}" --url "$url" --age-recipient "$recipient" --mode free-for-admins --no-search --no-count >"$log" 2>&1

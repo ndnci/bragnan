@@ -1,0 +1,204 @@
+"use client";
+
+import { Alert, Button, Loader, Radio } from "@mantine/core";
+import { IconInfoCircle } from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { useId } from "react";
+import {
+  type SandboxBrowser,
+  useInstanceSettings,
+  useSaveInstanceSetting,
+  useTrySandboxBrowser,
+} from "@/lib/api";
+import { confirmAction } from "@/lib/confirm";
+import { DisabledReason, InfoBadge } from "../Explain";
+import { useSizes } from "./localModels/Rating";
+import { useNotify } from "./ui";
+
+const AUTO = "auto";
+/** Those this version has words for. */
+const KNOWN = ["full", "light", "chrome", "text"] as const;
+type Known = (typeof KNOWN)[number];
+const known = (id: string): id is Known => (KNOWN as readonly string[]).includes(id);
+
+/** Which browser the assistant has (ADR-0153): what each one can do, takes and lacks. */
+export function SandboxBrowsers({ browsers }: { browsers: SandboxBrowser[] }) {
+  const t = useTranslations("settings.sandbox.browsers");
+  const names = useTranslations("options.units.browser_engine");
+  const notify = useNotify();
+  const save = useSaveInstanceSetting();
+  const title = useId();
+  const unit = (useInstanceSettings().data?.groups ?? [])
+    .flatMap((g) => (g.by_host ? [] : g.settings))
+    .find((u) => u.id === "browser_engine");
+  const shown = browsers.filter((b) => known(b.id));
+  // A role that does not set the server, or a host that keeps this to itself.
+  if (!unit || shown.length === 0) return null;
+  const chosen = unit.fields[0]?.value || AUTO;
+  const fits = shown.find((b) => b.recommended);
+
+  const choose = async (id: string) => {
+    if (id === chosen) return;
+    if (
+      id === "chrome" &&
+      !(await confirmAction({
+        title: t("chromeTitle"),
+        message: t("chromeAsk"),
+        confirmLabel: t("chromeConfirm"),
+      }))
+    )
+      return;
+    save.mutate(
+      { unit: unit.id, values: { engine: id === AUTO ? null : id } },
+      { onSuccess: () => notify.saved(), onError: notify.error },
+    );
+  };
+
+  return (
+    <section className="flex flex-col gap-3 ps-0 sm:ps-12" aria-labelledby={title}>
+      <div>
+        <h4 id={title} className="m-0 text-sm font-semibold">
+          {names("name")}
+        </h4>
+        <p className="m-0 mt-0.5 text-xs text-muted">{t("intro")}</p>
+      </div>
+      <Radio.Group value={chosen} onChange={(id) => void choose(id)} aria-labelledby={title}>
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-line px-3 py-2">
+            <Radio
+              value={AUTO}
+              disabled={save.isPending}
+              label={names("engine_auto")}
+              description={fits ? t("autoNow", { name: names(`engine_${fits.id as Known}`) }) : undefined}
+            />
+          </div>
+          {KNOWN.map((id) => {
+            const b = shown.find((x) => x.id === id);
+            return b && <Choice key={id} browser={b} busy={save.isPending} />;
+          })}
+        </div>
+      </Radio.Group>
+      <Try ready={shown.some((b) => b.used && b.image.state === "ready")} />
+    </section>
+  );
+}
+
+function Choice({ browser: b, busy }: { browser: SandboxBrowser; busy: boolean }) {
+  const t = useTranslations("settings.sandbox.browsers");
+  const names = useTranslations("options.units.browser_engine");
+  const { bytes } = useSizes();
+  const id = b.id as Known;
+  return (
+    <div
+      className={`flex flex-col gap-2 rounded-xl border px-3 py-2 ${b.used ? "border-accent" : "border-line"}`}
+      data-testid={`browser-${b.id}`}
+    >
+      {/* Reversed, the end of the line is its top. */}
+      <div className="flex flex-wrap-reverse items-end justify-between gap-x-3 gap-y-1">
+        <Radio
+          className="min-w-0 flex-[1_1_260px]"
+          value={b.id}
+          disabled={busy}
+          label={names(`engine_${id}`)}
+          description={t(`about.${id}`)}
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          {b.recommended && (
+            <InfoBadge info={t("recommendedInfo")} size="sm" color="accent">
+              {t("recommended")}
+            </InfoBadge>
+          )}
+          {b.used && (
+            <InfoBadge info={t("usedInfo")} size="sm" color="accent" variant="outline">
+              {t("used")}
+            </InfoBadge>
+          )}
+        </div>
+      </div>
+      <p className="m-0 ps-8 text-xs text-muted">
+        {[
+          b.browser,
+          t("memory", { memory: bytes(b.memory_mb * 2 ** 20) }),
+          t("disk", { disk: bytes(b.disk_mb * 2 ** 20) }),
+        ].join(" · ")}
+      </p>
+      {b.used && b.image.state === "downloading" && (
+        <p className="m-0 flex items-center gap-2 ps-8 text-xs text-muted" role="status">
+          <Loader size="xs" />
+          {t(b.made_here ? "making" : "downloading")}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Starts the browser in use, and shows what a site sees of it. */
+function Try({ ready }: { ready: boolean }) {
+  const t = useTranslations("settings.sandbox.browsers");
+  const format = useFormatter();
+  const notify = useNotify();
+  const attempt = useTrySandboxBrowser();
+  const seen = attempt.data;
+  const facts = seen
+    ? [
+        [t("seen.browser"), `${seen.name} ${seen.version}`],
+        [t("seen.userAgent"), seen.user_agent],
+        [t("seen.language"), seen.language],
+        [t("seen.timeZone"), seen.time_zone],
+        [t("seen.automated"), t(seen.automated ? "seen.yes" : "seen.no")],
+        [
+          t("seen.started"),
+          format.number((seen.started_ms ?? 0) / 1000, {
+            style: "unit",
+            unit: "second",
+            maximumFractionDigits: 1,
+          }),
+        ],
+      ]
+    : [];
+  return (
+    <div className="flex flex-col gap-2">
+      <DisabledReason className="self-start" reason={ready ? null : t("tryLater")}>
+        <Button
+          size="compact-sm"
+          variant="default"
+          loading={attempt.isPending}
+          disabled={!ready}
+          onClick={() => attempt.mutate(undefined, { onError: notify.error })}
+        >
+          {t("try")}
+        </Button>
+      </DisabledReason>
+      {seen && (
+        <dl
+          className="m-0 grid grid-cols-1 gap-x-4 gap-y-1 rounded-xl border border-line px-3 py-2 text-xs sm:grid-cols-[max-content_1fr]"
+          aria-label={t("seen.title")}
+        >
+          {facts.map(([what, value]) => (
+            <div key={what} className="contents">
+              <dt className="text-muted">{what}</dt>
+              <dd className="m-0 min-w-0 break-words">
+                <bdi>{value}</bdi>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  );
+}
+
+/** The image was named on the server: it is the only browser there is. */
+export function OwnBrowserImage() {
+  const t = useTranslations("settings.sandbox.browsers");
+  return (
+    <Alert
+      className="sm:ms-12"
+      variant="light"
+      color="gray"
+      icon={<IconInfoCircle size={16} aria-hidden="true" />}
+    >
+      {t("ownImage")}
+    </Alert>
+  );
+}

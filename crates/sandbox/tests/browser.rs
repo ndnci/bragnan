@@ -13,7 +13,7 @@ use bragnan_core::error::ErrorKind;
 use bragnan_sandbox::client::SandboxSession;
 use bragnan_sandbox::runner::{Egress, LABEL};
 use bragnan_sandbox::session::SessionRequest;
-use bragnan_sandbox::testing::controller_with;
+use bragnan_sandbox::testing::{browser_text_image, controller_with, controller_with_image};
 use serde_json::{Value, json};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
@@ -104,6 +104,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
         allow: None,
         out: None,
         browser: true,
+        engine: None,
     };
     assert_eq!(
         c.open_session(&bad).await.err().unwrap().kind,
@@ -120,6 +121,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
             allow: None,
             out: None,
             browser: true,
+            engine: None,
         })
         .await
         .unwrap();
@@ -133,7 +135,13 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
     assert!(content.contains("heading \"Your orders\""), "{content}");
     assert!(content.contains("button \"Sign in\""), "{content}");
     // An ordinary browser, of the person: their language, their time, a screen of the usual size.
-    assert!(content.contains("Seen: fr Asia/Tokyo 1920 false"), "{content}");
+    let about = call(&s, 60, "about", json!({})).await;
+    if about["result"]["engine"] == "light" {
+        // The one without a window says so, and has the screen of the page.
+        assert!(content.contains("Seen: fr Asia/Tokyo 1280 true"), "{content}");
+    } else {
+        assert!(content.contains("Seen: fr Asia/Tokyo 1920 false"), "{content}");
+    }
     assert_eq!(opened["result"]["asks"], Value::Null);
 
     // Typing and clicking; what a password field holds never comes back.
@@ -206,6 +214,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
             allow: None,
             out: None,
             browser: true,
+            engine: None,
         })
         .await
         .unwrap();
@@ -267,6 +276,7 @@ async fn a_site_that_refuses_is_not_hurried() {
             allow: None,
             out: None,
             browser: true,
+            engine: None,
         })
         .await
         .unwrap();
@@ -292,4 +302,56 @@ async fn a_site_that_refuses_is_not_hurried() {
     let r = call(&s, 7, "open", at("/")).await;
     assert_eq!(r["error"]["data"]["reason"], "too_many_requests", "{r}");
     s.close().await;
+}
+
+/// The browser that only reads (ADR-0153): the same driver, the same way out, and it says that it draws nothing.
+#[tokio::test]
+async fn the_browser_that_only_reads_fills_in_pages_and_has_no_picture() {
+    let _one = ONE_AT_A_TIME.lock().await;
+    let port = origin().await;
+    let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
+    let egress = Egress {
+        rules: Arc::new(rules),
+        container: None,
+        subnets: Default::default(),
+    };
+    let (c, _, docker) = controller_with_image(128, Some(egress), Some(browser_text_image().await)).await;
+    let s = c
+        .open_session(&SessionRequest {
+            command: Vec::new(),
+            env: [("BROWSER_LOCALE", "fr-FR"), ("BROWSER_TIMEZONE", "Asia/Tokyo")]
+                .map(|(k, v)| (k.to_owned(), v.to_owned()))
+                .into(),
+            network: true,
+            allow: None,
+            out: None,
+            browser: true,
+            engine: None,
+        })
+        .await
+        .unwrap();
+    let about = call(&s, 1, "about", json!({})).await;
+    assert_eq!(about["result"]["name"], "Lightpanda", "{about}");
+    assert_eq!(about["result"]["time_zone"], "Asia/Tokyo", "{about}");
+    assert_ne!(about["result"]["version"], "", "{about}");
+
+    let base = format!("http://localhost:{port}");
+    let opened = call(&s, 2, "open", json!({ "url": format!("{base}/") })).await;
+    assert_eq!(opened["result"]["title"], "Orders", "{opened}");
+    assert_eq!(opened["result"]["draws"], false, "{opened}");
+    let email = json!({ "role": "textbox", "name": "Email", "value": "ada@example.test" });
+    call(&s, 3, "fill", email).await;
+    let clicked = call(&s, 4, "click", json!({ "role": "button", "name": "Sign in" })).await;
+    assert_eq!(clicked["error"], Value::Null, "{clicked}");
+    let read = call(&s, 5, "read", json!({ "mode": "aria" })).await;
+    let content = read["result"]["content"].as_str().unwrap_or_default();
+    assert!(content.contains("Signed in as ada@example.test"), "{read}");
+
+    let picture = call(&s, 6, "screenshot", json!({})).await;
+    assert_eq!(picture["error"]["data"]["reason"], "no_picture", "{picture}");
+    // Anything but the site that is allowed stays out of reach.
+    let out = call(&s, 7, "open", json!({ "url": "http://127.0.0.1:1/" })).await;
+    assert_ne!(out["result"]["status"], 200, "{out}");
+    s.close().await;
+    assert!(docker.labeled(LABEL).await.unwrap().is_empty());
 }

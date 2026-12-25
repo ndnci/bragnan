@@ -17,6 +17,7 @@ import {
 import { useUi } from "@/lib/store";
 import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
 import { useSizes } from "./localModels/Rating";
+import { OwnBrowserImage, SandboxBrowsers } from "./SandboxBrowsers";
 import { SandboxLimits } from "./SandboxLimits";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -93,6 +94,15 @@ export function SandboxSettings() {
               />
               {f.id !== "internet" && s.features[f.id] && image && (
                 <FeatureImage feature={f.id} state={image.state} error={image.error} />
+              )}
+              {f.id === "browser" && s.features.browser && controller?.browser_image && (
+                <div className="mt-2">
+                  {controller.browsers.length > 0 ? (
+                    <SandboxBrowsers browsers={controller.browsers} />
+                  ) : (
+                    <OwnBrowserImage />
+                  )}
+                </div>
               )}
             </div>
           );

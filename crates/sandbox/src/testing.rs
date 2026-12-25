@@ -230,6 +230,28 @@ pub async fn controller_with(
     egress: Option<Egress>,
     browser: bool,
 ) -> (SandboxClient, String, Docker) {
+    let image = browser_image();
+    if browser {
+        ensure_browser_image(&Docker::new("/var/run/docker.sock"), &image).await;
+    }
+    controller_with_image(memory_mb, egress, browser.then_some(image)).await
+}
+
+/// The browser that only reads (`BRAGNAN_TEST_SANDBOX_BROWSER_TEXT_IMAGE`, else a local build), made when missing.
+pub async fn browser_text_image() -> String {
+    let image = std::env::var("BRAGNAN_TEST_SANDBOX_BROWSER_TEXT_IMAGE")
+        .unwrap_or_else(|_| "bragnan-sandbox-browser-text:dev".into());
+    let docker = Docker::new("/var/run/docker.sock");
+    build_when_missing(&docker, &image, "deploy/docker/sandbox-browser-text.Dockerfile").await;
+    image
+}
+
+/// The same, with the browser of this image, which is there.
+pub async fn controller_with_image(
+    memory_mb: i64,
+    egress: Option<Egress>,
+    browser: Option<String>,
+) -> (SandboxClient, String, Docker) {
     // The controller logs why a run failed; print those warnings so a failed test shows its cause.
     let _ = tracing_subscriber::fmt()
         .with_max_level(tracing::Level::WARN)
@@ -238,20 +260,15 @@ pub async fn controller_with(
     let docker = Docker::new("/var/run/docker.sock");
     let image = image();
     ensure_image(&docker, &image).await;
-    let browser = if browser {
-        let image = browser_image();
-        ensure_browser_image(&docker, &image).await;
-        Some(Browser {
-            on_demand: Arc::new(crate::images::OnDemandImage::with_state(
-                image.clone(),
-                crate::images::ImageState::Ready,
-            )),
+    let browser = browser.map(|image| Browser {
+        on_demand: Arc::new(crate::images::OnDemandImage::with_state(
             image,
-            memory_bytes: 1536 << 20,
-        })
-    } else {
-        None
-    };
+            crate::images::ImageState::Ready,
+        )),
+        others: Vec::new(),
+        recommended: String::new(),
+        memory_bytes: 1536 << 20,
+    });
     let gvisor = docker.has_runtime("runsc").await.unwrap();
     let settings = Settings {
         image,
@@ -323,10 +340,23 @@ pub async fn stand_in(state: crate::images::ImageState) -> StandIn {
             "browser": ready("browser"), "browser_image": image("browser"),
             "builds": ready("build"), "build_image": image("build"),
             "workshop": ready("workshop"), "workshop_image": image("workshop"),
+            "browsers": bragnan_core::browser_engines::all()
+                .iter()
+                .map(|e| {
+                    let which = format!("browser-{}", e.id);
+                    (e.id.clone(), image(if e.id == "full" { "browser" } else { &which }))
+                })
+                .collect::<serde_json::Map<_, _>>(),
+            "recommended_browser": "full",
         }))
     };
     let want = move |Path(which): Path<String>, Json(body): Json<Value>| async move {
         let on = body["on"] == json!(true);
+        // The one recommended here.
+        let which = match which.as_str() {
+            "browser-auto" | "browser-full" => "browser".to_owned(),
+            _ => which,
+        };
         asked.lock().unwrap().insert(which, on);
         Json(json!({ "state": if on { state } else { ImageState::Absent } }))
     };

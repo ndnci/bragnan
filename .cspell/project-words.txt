@@ -957,8 +957,10 @@ xsessionrc
 keccak
 minisign
 pkexec
-tilda
-rofi
-wofi
 dmenu
+FSETID
 krunner
+Lightpanda
+rofi
+tilda
+wofi

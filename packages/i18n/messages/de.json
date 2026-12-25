@@ -967,6 +967,41 @@
         "ready": "Das Image des Browsers befindet sich auf dem Server.",
         "failed": "Das Image des Browsers konnte nicht heruntergeladen werden: {error}. Schalte die Option aus und wieder ein, um es erneut zu versuchen."
       },
+      "browsers": {
+        "intro": "Nur der von dir ausgewählte bleibt auf dem Server. Der neue wird zuerst geholt, dann wird der alte entfernt.",
+        "autoNow": "Hier: {name}.",
+        "about": {
+          "full": "Der von den meisten Seiten akzeptierte. Du kannst live zusehen und übernehmen, um dich z. B. anzumelden.",
+          "light": "Benötigt weniger von einem kleinen Server. Du kannst live zusehen und übernehmen, aber mehr Seiten lehnen ihn ab oder stellen ihre Seiten anders dar.",
+          "chrome": "Googles eigener Browser. Einige Seiten, die die anderen ablehnen, akzeptieren ihn; für die meisten ändert sich nichts.",
+          "text": "Der schnellste und benötigt am wenigsten. Er liest Seiten und füllt Formulare aus, zeichnet aber nichts: keine Live-Ansicht, keine Screenshots, und niemand kann übernehmen, um sich anzumelden oder eine Seite zu beantworten, die nach einer Person fragt."
+        },
+        "recommended": "Empfohlen",
+        "recommendedInfo": "Der, der zum Arbeitsspeicher dieses Servers passt.",
+        "used": "In Verwendung",
+        "usedInfo": "Der, mit dem der Assistent Seiten öffnet.",
+        "memory": "bis zu {memory} Arbeitsspeicher",
+        "disk": "{disk} Festplattenspeicher",
+        "downloading": "Lade sein Image herunter…",
+        "making": "Lade Google Chrome herunter und erstelle sein Image. Das dauert ein paar Minuten…",
+        "chromeTitle": "Google Chrome verwenden?",
+        "chromeAsk": "Dieser Server lädt es von Google herunter, und Googles Nutzungsbedingungen gelten dafür. Bragnan darf es nicht selbst weitergeben.",
+        "chromeConfirm": "Herunterladen und verwenden",
+        "ownImage": "Dieser Server benennt das Image seines Browsers selbst (BRAGNAN_SANDBOX_BROWSER_IMAGE), daher gibt es hier keine andere Auswahl.",
+        "try": "Ausprobieren",
+        "tryLater": "Sein Image ist noch nicht auf dem Server.",
+        "seen": {
+          "title": "Was eine Seite sieht",
+          "browser": "Browser",
+          "userAgent": "Wie er sich vorstellt",
+          "language": "Sprache",
+          "timeZone": "Zeitzone",
+          "automated": "Sagt, dass ein Programm ihn steuert",
+          "yes": "Ja",
+          "no": "Nein",
+          "started": "Startzeit"
+        }
+      },
       "app_builds": {
         "label": "Apps in Rust",
         "hint": "Der Assistent schreibt seine Apps in JavaScript, ohne Build. Eingeschaltet kann er auf Wunsch auch Apps in Rust bauen: Die Sandbox lädt ihr Build-Image herunter (etwa {$buildImageGb} GB), und jeder Build dauert Minuten und braucht bis zu {$buildMemoryGb} GB Speicher. Ausgeschaltet wird das Image entfernt.",
@@ -7398,9 +7433,11 @@
     "take": "Steuerung übernehmen",
     "giveBack": "Steuerung zurückgeben",
     "agent": "Dein Assistent steuert. Übernimm die Steuerung, um selbst zu klicken oder zu tippen; er wartet, bis du sie zurückgibst.",
+    "agentAlone": "Dein Assistent fährt.",
     "yours": "Du steuerst; dein Assistent wartet. Um {time} geht die Steuerung an ihn zurück, wenn du nichts tust.",
     "ended": "Der Browser ist geschlossen.",
     "waiting": "Warte auf das erste Bild der Seite…",
+    "blank": "Der Browser dieses Servers liest Seiten, ohne sie darzustellen: Es gibt nichts zu sehen, und niemand kann übernehmen. Ein Administrator kann in Administration, Instanz einen anderen Browser auswählen.",
     "surface": "Webseite: auf das Bild klicken, mit der Tastatur tippen",
     "picture": "Bild der Seite „{title}“",
     "type": "In die Seite tippen",
@@ -10771,6 +10808,16 @@
         "count": "Wie viele",
         "days": "Nicht älter als, in Tagen",
         "gb": "Nicht mehr als, in GB, insgesamt"
+      },
+      "browser_engine": {
+        "name": "Welcher Browser",
+        "about": "Der Browser, mit dem der Assistent Webseiten öffnet. Die anderen werden nicht auf dem Server behalten.",
+        "engine": "Browser",
+        "engine_auto": "Automatisch: der für diesen Server empfohlene",
+        "engine_full": "Vollständiger Browser",
+        "engine_light": "Leichter Browser",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Nur Text"
       },
       "sandbox_programs": {
         "name": "Programme und Browser",

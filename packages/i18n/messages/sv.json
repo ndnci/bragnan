@@ -967,6 +967,41 @@
         "ready": "Webbläsarens avbildning finns på servern.",
         "failed": "Webbläsarens avbildning kunde inte laddas ner: {error}. Stäng av och sätt på alternativet för att försöka igen."
       },
+      "browsers": {
+        "intro": "Endast den du väljer finns kvar på servern. Den nya hämtas först, sedan tas den gamla bort.",
+        "autoNow": "Här: {name}.",
+        "about": {
+          "full": "Mest accepterad av webbplatser. Du kan se den live och ta över, till exempel för att logga in.",
+          "light": "Tar mindre plats på en liten server. Du kan se den live och ta över, men fler webbplatser avvisar den eller visar sidorna annorlunda.",
+          "chrome": "Googles egen webbläsare. Några få webbplatser som avvisar de andra accepterar den; för de flesta ändras inget.",
+          "text": "Den snabbaste och tar minst plats. Den läser sidor och fyller i formulär, men visar inget: ingen livevy, inga skärmbilder, och ingen kan ta över för att logga in eller svara på en webbplats som frågar efter en person."
+        },
+        "recommended": "Rekommenderad",
+        "recommendedInfo": "Den som passar minnet på denna server.",
+        "used": "Används",
+        "usedInfo": "Den som assistenten öppnar sidor med.",
+        "memory": "upp till {memory} minne",
+        "disk": "{disk} diskutrymme",
+        "downloading": "Laddar ner dess avbildning…",
+        "making": "Laddar ner Google Chrome och skapar dess avbildning. Det tar några minuter…",
+        "chromeTitle": "Använda Google Chrome?",
+        "chromeAsk": "Denna server laddar ner det från Google, och Googles användarvillkor gäller. Bragnan får inte distribuera det själv.",
+        "chromeConfirm": "Ladda ner och använd",
+        "ownImage": "Denna server anger själv namnet på sin webbläsaravbildning (BRAGNAN_SANDBOX_BROWSER_IMAGE), så det finns inget annat att välja här.",
+        "try": "Prova",
+        "tryLater": "Dess avbildning finns inte på servern än.",
+        "seen": {
+          "title": "Vad en webbplats ser",
+          "browser": "Webbläsare",
+          "userAgent": "Hur den presenterar sig",
+          "language": "Språk",
+          "timeZone": "Tidszon",
+          "automated": "Anger att ett program styr den",
+          "yes": "Ja",
+          "no": "Nej",
+          "started": "Starttid"
+        }
+      },
       "app_builds": {
         "label": "Appar i Rust",
         "hint": "Assistenten skriver appar i JavaScript, utan bygge. Om på, kan den också bygga appar i Rust när någon ber om det: sandlådan laddar ner sin byggavbildning (cirka {$buildImageGb} GB), och varje bygge tar minuter och upp till {$buildMemoryGb} GB minne. Om av, tas avbildningen bort.",
@@ -7398,9 +7433,11 @@
     "take": "Ta kontroll",
     "giveBack": "Ge tillbaka kontrollen",
     "agent": "Din assistent kör. Ta kontroll för att klicka eller skriva själv; den väntar tills du ger tillbaka kontrollen.",
+    "agentAlone": "Din assistent kör.",
     "yours": "Du har kontrollen; din assistent väntar. Kontrollen återgår till den vid {time} om du inte gör något.",
     "ended": "Webbläsaren är stängd.",
     "waiting": "Väntar på den första bilden av sidan…",
+    "blank": "Denna servers webbläsare läser sidor utan att rita dem: det finns inget att titta på, och ingen kan ta över. En administratör kan välja en annan webbläsare under Administration, Instans.",
     "surface": "Webbsida: klicka på bilden, skriv med tangentbordet",
     "picture": "Bild av sidan ”{title}”",
     "type": "Skriv på sidan",
@@ -10771,6 +10808,16 @@
         "count": "Hur många",
         "days": "Inte äldre än, i dagar",
         "gb": "Inte mer än, i GB, totalt"
+      },
+      "browser_engine": {
+        "name": "Vilken webbläsare",
+        "about": "Webbläsaren som assistenten öppnar webbsidor med. De andra sparas inte på servern.",
+        "engine": "Webbläsare",
+        "engine_auto": "Automatisk: den som rekommenderas för denna server",
+        "engine_full": "Fullständig webbläsare",
+        "engine_light": "Lätt webbläsare",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Endast text"
       },
       "sandbox_programs": {
         "name": "Program och webbläsare",

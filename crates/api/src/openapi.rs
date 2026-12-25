@@ -585,6 +585,7 @@ use crate::{error, routes};
         routes::sandbox::get_settings,
         routes::sandbox::set_features,
         routes::sandbox::set_sites,
+        routes::sandbox::try_browser,
         routes::sandbox::list_requests,
         routes::sandbox::ask,
         routes::sandbox::answer,

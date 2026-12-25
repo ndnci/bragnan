@@ -967,6 +967,41 @@
         "ready": "De image van de browser staat op de server.",
         "failed": "De image van de browser kon niet worden gedownload: {error}. Schakel de optie uit en weer in om het opnieuw te proberen."
       },
+      "browsers": {
+        "intro": "Alleen degene die je kiest blijft op de server. De nieuwe wordt eerst geplaatst, daarna wordt de oude verwijderd.",
+        "autoNow": "Hier: {name}.",
+        "about": {
+          "full": "De meest geaccepteerde door websites. Je kunt hem live bekijken en overnemen, om bijvoorbeeld in te loggen.",
+          "light": "Neemt minder ruimte in op een kleine server. Je kunt hem live bekijken en overnemen, maar meer websites weigeren hem of geven pagina's anders weer.",
+          "chrome": "Google's eigen browser. Een paar sites die de anderen weigeren, accepteren deze; voor de meeste verandert er niets.",
+          "text": "De snelste en neemt het minste in beslag. Hij leest pagina's en vult formulieren in, maar tekent niets: geen live weergave, geen screenshots, en niemand kan overnemen om in te loggen of te antwoorden op een website die om een persoon vraagt."
+        },
+        "recommended": "Aanbevolen",
+        "recommendedInfo": "Degene die past bij het geheugen van deze server.",
+        "used": "In gebruik",
+        "usedInfo": "De browser die de assistent gebruikt om pagina's te openen.",
+        "memory": "tot {memory} aan geheugen",
+        "disk": "{disk} aan schijfruimte",
+        "downloading": "Bezig met downloaden van de image…",
+        "making": "Google Chrome downloaden en de image maken. Dit duurt een paar minuten…",
+        "chromeTitle": "Google Chrome gebruiken?",
+        "chromeAsk": "Deze server downloadt hem van Google, en Google's gebruiksvoorwaarden zijn erop van toepassing. Bragnan mag hem niet zelf uitdelen.",
+        "chromeConfirm": "Downloaden en gebruiken",
+        "ownImage": "Deze server geeft zelf de naam van de image van zijn browser (BRAGNAN_SANDBOX_BROWSER_IMAGE), dus er is hier geen andere te kiezen.",
+        "try": "Proberen",
+        "tryLater": "De image is nog niet op de server.",
+        "seen": {
+          "title": "Wat een site ziet",
+          "browser": "Browser",
+          "userAgent": "Hoe hij zich voorstelt",
+          "language": "Taal",
+          "timeZone": "Tijdzone",
+          "automated": "Zegt dat een programma hem bestuurt",
+          "yes": "Ja",
+          "no": "Nee",
+          "started": "Starttijd"
+        }
+      },
       "app_builds": {
         "label": "Apps in Rust",
         "hint": "De assistent schrijft apps in JavaScript, zonder bouw. Indien ingeschakeld, kan hij ook apps in Rust bouwen wanneer iemand erom vraagt: de sandbox downloadt zijn build-image (ongeveer {$buildImageGb} GB) en elke bouw duurt minuten en gebruikt tot {$buildMemoryGb} GB geheugen. Uitgeschakeld: de image wordt verwijderd.",
@@ -7398,9 +7433,11 @@
     "take": "Neem de controle over",
     "giveBack": "Geef de controle terug",
     "agent": "Je assistent heeft de leiding. Neem de controle over om zelf te klikken of typen; het wacht tot je de controle teruggeeft.",
+    "agentAlone": "Jouw assistent is aan het rijden.",
     "yours": "Je hebt de controle; je assistent wacht. De controle keert terug naar het om {time} als je niets doet.",
     "ended": "De browser is gesloten.",
     "waiting": "Wachten op de eerste afbeelding van de pagina…",
+    "blank": "De browser van deze server leest pagina's zonder ze te tekenen: er is niets te zien en niemand kan het overnemen. Een beheerder kan in Beheer, Instantie een andere browser kiezen.",
     "surface": "Webpagina: klik op de afbeelding, typ met het toetsenbord",
     "picture": "Afbeelding van de pagina “{title}”",
     "type": "Typ op de pagina",
@@ -10771,6 +10808,16 @@
         "count": "Hoeveel",
         "days": "Niet ouder dan, in dagen",
         "gb": "Niet meer dan, in GB, alles bij elkaar"
+      },
+      "browser_engine": {
+        "name": "Welke browser",
+        "about": "De browser waarmee de assistent webpagina's opent. De anderen worden niet op de server bewaard.",
+        "engine": "Browser",
+        "engine_auto": "Automatisch: de aanbevolen voor deze server",
+        "engine_full": "Volledige browser",
+        "engine_light": "Lichte browser",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Alleen tekst"
       },
       "sandbox_programs": {
         "name": "Programma's en browser",

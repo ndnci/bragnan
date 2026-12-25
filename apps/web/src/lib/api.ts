@@ -1386,6 +1386,15 @@ export function useSetSandboxSites() {
   });
 }
 
+export type SandboxBrowser = Schemas["SandboxBrowserEngine"];
+
+/** Starts the assistant's browser and says what a site sees of it (ADR-0153). It opens no site. */
+export function useTrySandboxBrowser() {
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/sandbox/browser/try")),
+  });
+}
+
 // ── Python apps (administrators, ADR-0049) ──────────────────────────────────
 
 export const pythonAppsKeys = { status: ["admin", "apps", "python"] as const };

@@ -68,6 +68,7 @@ x-server-env: &server-env
   BRAGNAN_INSTALL_MODE: ${BRAGNAN_INSTALL_MODE:-}
   BRAGNAN_INSTALL_KITS: ${BRAGNAN_INSTALL_KITS:-}
   BRAGNAN_INSTALL_MEMORY_SEARCH: ${BRAGNAN_INSTALL_MEMORY_SEARCH:-}
+  BRAGNAN_INSTALL_BROWSER: ${BRAGNAN_INSTALL_BROWSER:-}
   # Update checks read the signed release list of whoever built these images. Another list needs
   # both values; `off` as the address turns the checks off for good.
   BRAGNAN_UPDATE_MANIFEST_URL: ${BRAGNAN_UPDATE_MANIFEST_URL:-}
@@ -228,6 +229,8 @@ x-server-env: &server-env
   # Also offer the browser tools (ADR-0028); needs BRAGNAN_SANDBOX_INTERNET and the sandbox
   # service's BRAGNAN_SANDBOX_BROWSER_IMAGE.
   BRAGNAN_SANDBOX_BROWSER: ${BRAGNAN_SANDBOX_BROWSER:-false}
+  # Which browser (ADR-0153): auto, full, light, chrome or text. Set here, the app cannot change it.
+  BRAGNAN_SANDBOX_BROWSER_ENGINE: ${BRAGNAN_SANDBOX_BROWSER_ENGINE:-}
   # Let the assistant build apps in Rust (ADR-0032) until an administrator chooses; needs the
   # sandbox service's BRAGNAN_SANDBOX_BUILD_IMAGE, downloaded once this is on.
   BRAGNAN_SANDBOX_APP_BUILDS: ${BRAGNAN_SANDBOX_APP_BUILDS:-false}
