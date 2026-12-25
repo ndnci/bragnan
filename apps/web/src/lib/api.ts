@@ -13,7 +13,9 @@ import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
 import { HOME } from "./routes";
 import { forgetDrafts } from "./fileDrafts";
+import { forgetOver } from "./runsOver";
 import { forgetPositions } from "./scrollMemory";
+import { forgetPlaces } from "./threadPlace";
 import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -111,6 +113,8 @@ export function useLogout() {
       qc.clear();
       notifications.clean();
       forgetPositions();
+      forgetOver();
+      forgetPlaces();
       forgetDrafts();
       // The next person to sign in starts from a closed screen, not the previous one's panel: its
       // address goes too, or it would be where signing in leads.

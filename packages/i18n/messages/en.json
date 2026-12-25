@@ -1101,6 +1101,18 @@
       "label": "Hologram above the sphere",
       "help": "While Bragnan works, the sphere projects what it is doing: searching, writing, sending… Your device draws it, not the server."
     },
+    "layout": {
+      "label": "Arrangement of the home screen",
+      "about": "Only the home screen changes, in every browser where you are signed in. The phone app keeps its own.",
+      "names": {
+        "presence": "Presence",
+        "presence-thread": "Presence, as a thread"
+      },
+      "hints": {
+        "presence": "The sphere in the middle, and one answer at a time. Arrows go to the other questions of the topic.",
+        "presence-thread": "The sphere at the top. Under it, every question of the topic and its answer, one after the other: scroll up to read the earlier ones."
+      }
+    },
     "currentDeviceInfo": "The device you are using right now.",
     "localModels": {
       "title": "Models on this server",
@@ -2138,6 +2150,15 @@
       "saved": "The picture is in your downloads.",
       "failed": "Could not copy. Select the text and copy it by hand."
     }
+  },
+  "thread": {
+    "label": "Conversation: {title}",
+    "untitled": "Conversation",
+    "reading": "Reading the earlier questions…",
+    "notRead": "The earlier questions could not be read.",
+    "again": "Try again",
+    "failed": "This request could not finish. Its details say why.",
+    "stopped": "You stopped this request."
   },
   "views": {
     "drawing": "Drawing…",

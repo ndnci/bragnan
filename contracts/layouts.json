@@ -1,0 +1,7 @@
+{
+  "about": "How the home screen of the web app can be arranged (ADR-0156). Read by crates/core/src/layouts.rs and the web app. `flow`: one answer at a time, or the whole topic as a thread. The first one is what a person has until they choose.",
+  "layouts": [
+    { "id": "presence", "flow": "one", "sphere": true },
+    { "id": "presence-thread", "flow": "thread", "sphere": true }
+  ]
+}

@@ -1,0 +1,96 @@
+/* The exchanges of a topic, one under the other (Thread.tsx). */
+.thread-frame {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  /* Its answers are as wide as the message box. */
+  width: min(688px, 100%);
+  min-height: 0;
+  margin-top: 12px;
+}
+.thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  /* Kept in place by hand: every browser does it the same way. */
+  overflow-anchor: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 4px 18px;
+  text-align: start;
+  mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 18px), transparent);
+}
+.thread:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 18px;
+}
+/* A short thread sits on the message box. */
+.thread-start {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+}
+/* Saying that the earlier ones are being read moves nothing. */
+.thread-start[data-more] {
+  min-height: 32px;
+}
+.thread-list {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.thread-start:not(:empty) + .thread-list {
+  margin-top: 18px;
+}
+.thread-exchange {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.thread-exchange > .answer-asked {
+  margin: 0;
+}
+.thread-exchange > .sent-files {
+  align-self: flex-end;
+  margin: 0;
+}
+/* The thread scrolls, not its answers; the name and the buttons of a long one stay at the top while it is read. */
+.thread .answer-card {
+  flex-shrink: 0;
+  overflow: clip;
+}
+.thread .answer-card > .answer-head {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--surface);
+}
+.thread .run-answer {
+  --under: 18px;
+  flex-shrink: 0;
+  overflow: visible;
+  mask-image: none;
+}
+.thread .run-answer .view-cards-foot {
+  bottom: 12px;
+}
+.thread .answer-ends {
+  display: none;
+}
+.thread-end {
+  position: absolute;
+  z-index: 3;
+  bottom: 14px;
+  align-self: center;
+  box-shadow: 0 4px 14px #0000002e;
+}

@@ -1101,6 +1101,18 @@
       "label": "Sferanın üstündəki holoqram",
       "help": "Bragnan işləyərkən, sfera nə etdiyini proyeksiya edir: axtarır, yazır, göndərir… Bunu cihazınız çəkir, server yox."
     },
+    "layout": {
+      "label": "Ana ekranın düzülüşü",
+      "about": "Yalnız ana ekran dəyişir, daxil olduğunuz hər brauzerdə. Telefon tətbiqi özününkünü saxlayır.",
+      "names": {
+        "presence": "İştirak",
+        "presence-thread": "İştirak, söhbət lenti kimi"
+      },
+      "hints": {
+        "presence": "Ortada kürə və bir dəfəyə bir cavab. Oxlar mövzunun digər suallarına gedir.",
+        "presence-thread": "Yuxarıda kürə. Onun altında mövzunun hər sualı və cavabı, bir-birinin ardınca: əvvəlkiləri oxumaq üçün yuxarı sürüşdürün."
+      }
+    },
     "currentDeviceInfo": "Hazırda istifadə etdiyiniz cihaz.",
     "localModels": {
       "title": "Bu serverdəki modellər",
@@ -2138,6 +2150,15 @@
       "saved": "Şəkil yükləmələrinizdədir.",
       "failed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın."
     }
+  },
+  "thread": {
+    "label": "Söhbət: {title}",
+    "untitled": "Söhbət",
+    "reading": "Əvvəlki suallar oxunur…",
+    "notRead": "Əvvəlki suallar oxuna bilmədi.",
+    "again": "Yenidən cəhd edin",
+    "failed": "Bu sorğu tamamlana bilmədi. Təfərrüatları səbəbini göstərir.",
+    "stopped": "Siz bu sorğunu dayandırdınız."
   },
   "views": {
     "drawing": "Çəkilir…",

@@ -1,0 +1,99 @@
+"use client";
+
+import { Alert, Skeleton } from "@mantine/core";
+import { useTranslations } from "next-intl";
+import { useMemo } from "react";
+import type { Schemas } from "@bragnan/sdk";
+import { useWholeQuestion } from "@/lib/api";
+import { stagesOf } from "@/lib/runSteps";
+import { isTerminal, useRunStream } from "@/lib/runStream";
+import { AnswerBody, isAnswered } from "../answer/AnswerBody";
+import { AnswerCard } from "../answer/AnswerCard";
+import { Attached } from "../run/Attached";
+import { RunSteps } from "../run/RunSteps";
+import { Asked } from "./Asked";
+
+type Request = Schemas["TopicRequest"];
+
+const PAST = { kept: true, quiet: true };
+
+/**
+ * An exchange of a thread that is not the one the sphere speaks of: what was asked and its answer, read once
+ * it is near the screen. Its details and its whole window open as the request on screen.
+ */
+export function PastExchange({
+  request,
+  height,
+  onOpen,
+  onAsk,
+  asking,
+}: {
+  request: Request;
+  /** How high it was when it was last on screen: it takes that room until it is read again. */
+  height?: number;
+  onOpen: (request: Request, how: "answer" | "details") => void;
+  onAsk: (text: string) => void;
+  asking: boolean;
+}) {
+  const t = useTranslations("thread");
+  const runId = request.run_id;
+  const view = useRunStream(runId, PAST);
+  const question = useWholeQuestion(runId, request.question, true);
+  const { phase, steps, plan, approvals, text } = view;
+  const stages = useMemo(
+    () => stagesOf({ phase, steps, plan, approvals, text }),
+    [phase, steps, plan, approvals, text],
+  );
+  const done = isTerminal(phase);
+  const answered = isAnswered(view);
+  // One that was over is shown whole at once, not as it is read again.
+  const wasOver = ["succeeded", "failed", "cancelled"].includes(request.status);
+  const ready = done || !wasOver;
+  const details = () => onOpen(request, "details");
+  return (
+    <div className="thread-exchange" style={ready ? undefined : { minHeight: height ?? 160 }}>
+      <Asked question={question} />
+      <Attached runId={runId} />
+      {!ready && <Waiting />}
+      {ready && !done && (
+        <div className="w-full shrink-0">
+          <RunSteps stages={stages} onOpen={details} />
+        </div>
+      )}
+      {done && phase !== "succeeded" && (
+        <Alert color={phase === "failed" ? "red" : "gray"} className="w-full">
+          {t(phase === "failed" ? "failed" : "stopped")}
+        </Alert>
+      )}
+      {ready && (answered || phase === "succeeded") && (
+        <AnswerCard
+          runId={runId}
+          stages={stages}
+          done={done}
+          writing={false}
+          full={false}
+          onFull={() => onOpen(request, "answer")}
+          onDetails={details}
+          question={question}
+          answered={answered}
+          text={text}
+          onTopicRequest={() => undefined}
+          sent={null}
+        >
+          <AnswerBody runId={runId} view={view} done={done} onAsk={onAsk} asking={asking} over />
+        </AnswerCard>
+      )}
+    </div>
+  );
+}
+
+/** Lines where the answer comes. */
+export function Waiting() {
+  return (
+    <div className="w-full" aria-hidden="true">
+      <Skeleton height={12} radius="xl" />
+      <Skeleton height={12} mt={10} radius="xl" />
+      <Skeleton height={12} mt={10} width="62%" radius="xl" />
+    </div>
+  );
+}

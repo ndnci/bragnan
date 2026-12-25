@@ -77,6 +77,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "the sphere shows what it is doing, above it: true or false",
     ),
     (
+        "layout",
+        "preferences.layout",
+        "the home screen in a browser: presence or presence-thread",
+    ),
+    (
         "cards-open",
         "preferences.cards_open",
         "cards unfolded: true or false",

@@ -8,7 +8,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from "react";
 import { can } from "@/lib/access";
 import {
   uploadFile,
@@ -36,6 +36,7 @@ import { HOME, routeOf, signInPath } from "@/lib/routes";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { PHONE } from "@/lib/screen";
+import { useThreaded } from "@/lib/preferences";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
@@ -61,6 +62,7 @@ import { CardNews } from "./requests/RequestCards";
 import { RequestPill } from "./requests/RequestPill";
 import { RequestRail } from "./requests/RequestRail";
 import { RunResult } from "./RunResult";
+import { Thread } from "./thread/Thread";
 import { makeProjection } from "./hologram/paper";
 import { Orb } from "./sphere/Orb";
 import { SphereSpeech, type Speech } from "./sphere/SphereSpeech";
@@ -77,6 +79,11 @@ const REST_SIZE =
   "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-var(--first-ways,0px)-170px),min(510px,92vw))]";
 
 const noopSubscribe = () => () => {};
+
+/** The exchange on screen, alone or among those of its topic. */
+function InThread({ on, children, ...thread }: { on: boolean } & ComponentProps<typeof Thread>) {
+  return on ? <Thread {...thread}>{children}</Thread> : children;
+}
 
 /** `opening`: the request the address asked the server for, until the app has read the address. */
 export function Presence({ opening }: { opening?: string }) {
@@ -169,7 +176,10 @@ export function Presence({ opening }: { opening?: string }) {
   // buttons of the header, and what it says is on the same line.
   const phone = useMediaQuery(PHONE, false, { getInitialValueInEffect: false });
   const [reading, setReading] = useState(false);
-  const aside = phone && reading && !menuOpen;
+  // The answers of the topic one under the other, instead of one at a time (ADR-0156).
+  const threaded = useThreaded();
+  const [under, setUnder] = useState<HTMLDivElement | null>(null);
+  const aside = phone && (reading || (threaded && run !== null)) && !menuOpen;
   // The sphere shows when an answer is being read aloud.
   const speaking = useSpeaking();
   useEffect(() => {
@@ -508,9 +518,11 @@ export function Presence({ opening }: { opening?: string }) {
             // The open menu needs the full circle: the reply makes room for it.
             aside
               ? ""
-              : run && !menuOpen
-                ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
-                : REST_SIZE
+              : run && threaded && !menuOpen
+                ? "w-[min(150px,18dvh)]"
+                : run && !menuOpen
+                  ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
+                  : REST_SIZE
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
@@ -534,28 +546,45 @@ export function Presence({ opening }: { opening?: string }) {
           />
           <span>{t(`presence.state.${shown}`)}</span>
         </div>
+        {run && threaded && <div ref={setUnder} className="contents" />}
         {run ? (
-          <RunResult
-            key={run.id}
-            runId={run.id}
-            question={run.question}
-            files={run.files ?? (run.fresh ? [] : undefined)}
-            onPhase={onPhase}
-            onReading={setReading}
-            aside={aside}
-            speak={run.fresh}
-            beside={beside}
-            overhead={overhead}
-            projection={projection}
-            discreet={!!run.private}
-            onAsk={(text) => void send(text, [], false)}
-            onRetry={() => void askAgain()}
-            asking={startRun.isPending}
+          <InThread
+            on={threaded}
+            run={run}
             topic={topic}
-            onTopicRequest={(r, full) =>
-              setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full)
-            }
-          />
+            onOpen={(r, how) => {
+              setRun(
+                { id: r.run_id, question: r.question, conversationId: r.conversation_id },
+                how === "answer",
+              );
+              if (how === "details") useUi.getState().showDetails(true);
+            }}
+            onAsk={(text) => void send(text, [], false)}
+            asking={startRun.isPending}
+          >
+            <RunResult
+              key={run.id}
+              thread={threaded ? { under } : undefined}
+              runId={run.id}
+              question={run.question}
+              files={run.files ?? (run.fresh ? [] : undefined)}
+              onPhase={onPhase}
+              onReading={setReading}
+              aside={aside}
+              speak={run.fresh}
+              beside={beside}
+              overhead={overhead}
+              projection={projection}
+              discreet={!!run.private}
+              onAsk={(text) => void send(text, [], false)}
+              onRetry={() => void askAgain()}
+              asking={startRun.isPending}
+              topic={topic}
+              onTopicRequest={(r, full) =>
+                setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full)
+              }
+            />
+          </InThread>
         ) : waitingForRun ? null : (
           <>
             <h1
