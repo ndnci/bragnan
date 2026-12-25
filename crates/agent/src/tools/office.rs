@@ -557,7 +557,7 @@ mod tests {
 
     #[test]
     fn a_chart_of_a_text_becomes_a_picture() {
-        let chart = json!({ "type": "bar", "title": "Sales", "labels": ["a", "b"], "series": [{ "name": "x", "data": [1, 2] }] });
+        let chart = json!({ "type": "bar", "title": "Sales", "labels": ["a", "b"], "series": [{ "name": "x", "values": [1, 2] }] });
         let text = format!("# T\n\nBefore\n\n```view:chart\n{chart}\n```\n\nAfter\n");
         let mut pictures = Pictures::new();
         let out = without_views(&text, "en", &mut pictures);
