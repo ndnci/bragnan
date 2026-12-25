@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { heard as asHeard } from "@bragnan/client/speech";
 import { transcribeAudio, useSetVoiceSettings, useTellSystemVoice, useVoiceSettings } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import {
@@ -30,7 +31,7 @@ interface SpeechRecognitionLike {
   abort(): void;
 }
 
-const joined = (before: string, said: string) => [before.trim(), said.trim()].filter(Boolean).join(" ");
+const joined = (before: string, said: string) => asHeard([before, said]);
 
 function speechRecognitionCtor(): (new () => SpeechRecognitionLike) | null {
   if (typeof window === "undefined") return null;
@@ -174,9 +175,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
       };
       rec.onresult = (e) => {
         if (!current()) return;
-        said = Array.from(e.results)
-          .map((r) => r[0]?.transcript ?? "")
-          .join("");
+        said = asHeard(Array.from(e.results, (r) => r[0]?.transcript ?? ""));
         setInterim(joined(before, said));
       };
       rec.onerror = (e) => {
