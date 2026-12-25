@@ -41,4 +41,5 @@ GRANT SELECT, INSERT, UPDATE ON task_works TO bragnan_app;
 
 ALTER TABLE runs DROP CONSTRAINT runs_trigger_check;
 ALTER TABLE runs ADD CONSTRAINT runs_trigger_check
-    CHECK (trigger IN ('user', 'automation', 'channel', 'system', 'mcp', 'import', 'learning', 'teaching', 'task'));
+    CHECK (trigger IN ('user', 'automation', 'channel', 'system', 'mcp', 'import', 'learning', 'teaching',
+                       'reading', 'task'));
