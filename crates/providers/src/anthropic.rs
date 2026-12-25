@@ -312,6 +312,8 @@ impl ChatProvider for Anthropic {
                                     .map(str::to_string),
                                 context_window: None,
                                 sees: crate::uses::sees_listed(m),
+                                ends: crate::uses::ends_listed(m),
+                                instead: None,
                             })
                         })
                         .collect()

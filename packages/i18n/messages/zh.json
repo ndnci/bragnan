@@ -386,6 +386,10 @@
       "test": "测试连接",
       "testOk": "{count, plural, one {# 个模型可用} other {# 个模型可用}}",
       "default": "默认",
+      "ending": "{model}（默认模型）将于 {date} 结束。请在当天之前选择另一个模型。",
+      "endingTitle": "此模型即将结束",
+      "over": "{model}（默认模型）已于 {date} 结束。请选择其他模型。",
+      "overTitle": "此模型已结束",
       "makeDefault": "默认使用",
       "enabled": "已启用",
       "sharedBadge": "共享",
@@ -3021,6 +3025,9 @@
       "task": {
         "reminder": "提醒",
         "assigned": "已分配给您"
+      },
+      "models": {
+        "ending": "一个即将结束的模型"
       },
       "person": {
         "birthday": "生日",
@@ -9823,7 +9830,9 @@
       }
     },
     "readsPictures": "能读取图片。",
-    "textOnly": "仅读取文本，不读取图片。"
+    "textOnly": "仅读取文本，不读取图片。",
+    "ends": "其服务将于 {date} 停止该模型。",
+    "ended": "其服务已于 {date} 停止该模型。"
   },
   "modelTrouble": {
     "title": "原始错误",
@@ -11957,6 +11966,7 @@
       "memory_ingest": "为记忆读取文件",
       "memory_install_model": "安装记忆搜索模型",
       "memory_sweep": "整理记忆",
+      "models_refresh": "正在重新读取您的服务提供的模型",
       "notify_deliver": "发送通知",
       "people_birthdays": "查找生日",
       "robot_step": "训练机器人",

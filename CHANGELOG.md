@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Models that end
+- **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
+  you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.
+- **If you chose a model that ends, you are told in time**, with the one its service recommends when it names one, and the notification
+  opens the screen where you change it. You are also told when a service takes a model out of its list without a word.
+
 ### Sharing an answer
 - **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is
   beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your
