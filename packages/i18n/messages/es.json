@@ -7394,6 +7394,21 @@
     "gone": "Ya no hay imagen: la solicitud terminó, o pasó demasiado tiempo.",
     "privacy": "Solo la última imagen, tal como la recibió tu asistente. Se elimina cuando la solicitud termina."
   },
+  "browserSites": {
+    "title": "Sitios que te recuerdan",
+    "intro": "Cuando inicias sesión en un sitio en el navegador de tu asistente, la sesión sigue abierta para sus próximas solicitudes, como en tu propio navegador.",
+    "keep": "Mantener la sesión iniciada de una solicitud a la siguiente",
+    "keepHelp": "Lo que cada sitio deja (sus cookies) se cifra en este servidor, se devuelve solo a ese sitio y nunca se muestra al modelo. Una solicitud privada no lo usa ni añade nada. Un sitio sin usar durante {$browserSiteDays} días se olvida.",
+    "off": "Desactivar y olvidar",
+    "offConfirm": "Se olvidarán todos los sitios de la lista y tendrás que volver a iniciar sesión la próxima vez. ¿Desactivar?",
+    "list": "Donde puedes haber iniciado sesión",
+    "none": "Aún no hay ningún sitio. El primero aparecerá después de que tu asistente abra una página para ti.",
+    "used": "Abierto {ago}",
+    "forget": "Olvidar {site}",
+    "forgetAll": "Olvidar todo",
+    "forgetAllConfirm": "¿Olvidar todos los sitios de la lista? Tendrás que volver a iniciar sesión la próxima vez.",
+    "more": "Mostrar todos ({count})"
+  },
   "browserSettings": {
     "title": "Navegador",
     "intro": "Lo que tu asistente guarda de las páginas que abre por ti.",

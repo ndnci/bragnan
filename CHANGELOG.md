@@ -12,6 +12,9 @@ its Conventional Commits.
 - **A site that asks whether a person is there gets one.** Bragnan recognizes these checks (Cloudflare, reCAPTCHA, hCaptcha and
   others), says so, and hands you the page. It never answers for you, does not insist, and leaves a site alone when it says that it
   is asked too much.
+- **Sites remember you.** Sign in once in your assistant's browser, and you are still signed in for the next requests. What
+  sites leave is encrypted, given back to that site only and never shown to the model; private requests stay out of it.
+  **My Bragnan → Assistant → Sites that remember you** has the list, **Forget** and a switch.
 - Pictures of a page no longer cover ordinary sentences taken for two-step keys.
 
 ### Windows and QR codes

@@ -7394,6 +7394,21 @@
     "gone": "Il n’y a plus d’image : la demande est terminée, ou elle date de trop longtemps.",
     "privacy": "Seule la dernière image, telle que votre assistant l’a reçue. Elle est supprimée lorsque la demande se termine."
   },
+  "browserSites": {
+    "title": "Sites qui se souviennent de vous",
+    "intro": "Lorsque vous vous connectez à un site dans le navigateur de votre assistant, vous restez connecté pour ses prochaines demandes, comme dans votre propre navigateur.",
+    "keep": "Rester connecté d’une demande à l’autre",
+    "keepHelp": "Ce que chaque site laisse (ses cookies) est chiffré sur ce serveur, rendu uniquement à ce site, et jamais montré au modèle. Une demande privée ne s’en sert pas et n’y ajoute rien. Un site inutilisé pendant {$browserSiteDays} jours est oublié.",
+    "off": "Désactiver et oublier",
+    "offConfirm": "Tous les sites de la liste seront oubliés, et vous vous reconnecterez la prochaine fois. Désactiver ?",
+    "list": "Où vous pourriez être connecté",
+    "none": "Aucun site pour l’instant. Le premier apparaît après que votre assistant a ouvert une page pour vous.",
+    "used": "Ouvert {ago}",
+    "forget": "Oublier {site}",
+    "forgetAll": "Tout oublier",
+    "forgetAllConfirm": "Oublier tous les sites de la liste ? Vous vous reconnecterez la prochaine fois.",
+    "more": "Tout afficher ({count})"
+  },
   "browserSettings": {
     "title": "Navigateur",
     "intro": "Ce que votre assistant garde des pages qu’il ouvre pour vous.",

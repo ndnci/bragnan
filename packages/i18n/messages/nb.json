@@ -7394,6 +7394,21 @@
     "gone": "Det er ikke noe bilde lenger: forespørselen ble avsluttet, eller det var for lenge siden.",
     "privacy": "Kun det siste bildet, slik assistenten din mottok det. Det slettes når forespørselen avsluttes."
   },
+  "browserSites": {
+    "title": "Nettsteder som husker deg",
+    "intro": "Når du logger inn på et nettsted i assistentens nettleser, forblir du innlogget for dens neste forespørsler, akkurat som i din egen nettleser.",
+    "keep": "Forbli innlogget fra én forespørsel til den neste",
+    "keepHelp": "Det hvert nettsted etterlater seg (informasjonskapslene) er kryptert på denne serveren, gis kun tilbake til det nettstedet, og vises aldri til modellen. En privat forespørsel bruker det ikke og legger heller ikke til noe. Et nettsted som ikke har vært i bruk på {$browserSiteDays} dager, blir glemt.",
+    "off": "Slå av og glem",
+    "offConfirm": "Alle nettstedene i listen blir glemt, og du logger inn igjen neste gang. Slå av?",
+    "list": "Hvor du kan være innlogget",
+    "none": "Ingen nettsteder ennå. Det første dukker opp etter at assistenten din åpner en side for deg.",
+    "used": "Åpnet {ago}",
+    "forget": "Glem {site}",
+    "forgetAll": "Glem alle",
+    "forgetAllConfirm": "Glemme alle nettstedene i listen? Du logger inn igjen neste gang.",
+    "more": "Vis alle ({count})"
+  },
   "browserSettings": {
     "title": "Nettleser",
     "intro": "Hva assistenten din beholder av sidene den åpner for deg.",

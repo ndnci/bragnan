@@ -22,6 +22,7 @@ pub mod autonomy;
 pub mod board;
 pub mod browser_recording;
 pub mod browser_sessions;
+pub mod browser_sites;
 pub mod budgets;
 pub mod card_limits;
 pub mod chat;

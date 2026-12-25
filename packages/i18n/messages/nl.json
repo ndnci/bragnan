@@ -7394,6 +7394,21 @@
     "gone": "Er is geen afbeelding meer: het verzoek is beëindigd, of het was te lang geleden.",
     "privacy": "Alleen de laatste afbeelding, zoals je assistent deze ontving. Deze wordt verwijderd wanneer het verzoek eindigt."
   },
+  "browserSites": {
+    "title": "Sites die je onthouden",
+    "intro": "Wanneer je inlogt op een site in de browser van je assistent, blijf je ingelogd voor de volgende verzoeken, net als in je eigen browser.",
+    "keep": "Blijf ingelogd van het ene verzoek naar het volgende",
+    "keepHelp": "Wat elke site achterlaat (zijn cookies) wordt versleuteld op deze server, alleen aan die site teruggegeven, en nooit aan het model getoond. Een privéverzoek gebruikt het niet en voegt er niets aan toe. Een site die {$browserSiteDays} dagen niet is gebruikt, wordt vergeten.",
+    "off": "Uitschakelen en vergeten",
+    "offConfirm": "Alle sites in de lijst worden vergeten en je logt de volgende keer opnieuw in. Uitschakelen?",
+    "list": "Waar je mogelijk bent ingelogd",
+    "none": "Nog geen site. De eerste verschijnt nadat je assistent een pagina voor je opent.",
+    "used": "Geopend {ago}",
+    "forget": "{site} vergeten",
+    "forgetAll": "Alles vergeten",
+    "forgetAllConfirm": "Alle sites in de lijst vergeten? Je logt de volgende keer opnieuw in.",
+    "more": "Alles tonen ({count})"
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "Wat je assistent bewaart van de pagina's die hij voor je opent.",

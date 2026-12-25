@@ -46,6 +46,7 @@ bragnan-computer.workspace = true
 bragnan-storage.workspace = true
 bragnan-settings.workspace = true
 url.workspace = true
+psl.workspace = true
 base64.workspace = true
 csv.workspace = true
 utoipa.workspace = true

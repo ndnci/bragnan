@@ -2776,6 +2776,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/browser/sites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The sites that remember the caller in the assistant's browser. What they left is never shown. */
+        get: operations["listBrowserSites"];
+        put: operations["setBrowserSites"];
+        post?: never;
+        /** Forgets every site: the assistant is signed in nowhere any more. */
+        delete: operations["forgetBrowserSites"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/browser/sites/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["forgetBrowserSite"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/budgets": {
         parameters: {
             query?: never;
@@ -11202,6 +11236,27 @@ export interface components {
             /** Format: int32 */
             retention_days: number;
         };
+        BrowserSiteDto: {
+            /** Format: uuid */
+            id: string;
+            /** @description Its name, such as `example.com`. */
+            site: string;
+            /**
+             * Format: date-time
+             * @description When the assistant last opened it (RFC 3339).
+             */
+            used_at: string;
+        };
+        BrowserSitesDto: {
+            /** @description Whether sites remember the person from one request to the next. */
+            keep: boolean;
+            /** @description The last used first. */
+            sites: components["schemas"]["BrowserSiteDto"][];
+        };
+        BrowserSitesUpdate: {
+            /** @description `false` also forgets every site. */
+            keep: boolean;
+        };
         BrowserStateDto: {
             /** @description `agent` or `person` (who drives the page); absent without a browser. */
             control?: string | null;
@@ -12952,6 +13007,10 @@ export interface components {
             messages: number;
             /** Format: int64 */
             sources: number;
+        };
+        ForgottenSites: {
+            /** Format: int64 */
+            forgotten: number;
         };
         FoundRequest: {
             /** Format: uuid */
@@ -26445,6 +26504,94 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listBrowserSites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserSitesDto"];
+                };
+            };
+        };
+    };
+    setBrowserSites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrowserSitesUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserSitesDto"];
+                };
+            };
+        };
+    };
+    forgetBrowserSites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ForgottenSites"];
+                };
+            };
+        };
+    };
+    forgetBrowserSite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

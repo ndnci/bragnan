@@ -1030,7 +1030,7 @@ pub async fn execute_with_files(
     // However it ended, its browser (and its helpers') gives its place back. A request that waits
     // for the person, or is tried again, keeps its own.
     if let Some(client) = tools.browsers() {
-        crate::browser_sessions::close_ended(db, asked, client).await;
+        crate::browser_sessions::close_ended(db, env, asked, client).await;
     }
     done
 }

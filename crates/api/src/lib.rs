@@ -686,6 +686,13 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/browser/recordings", delete(routes::browser::delete_recordings))
         .route(
+            "/browser/sites",
+            get(routes::browser::list_sites)
+                .put(routes::browser::set_sites)
+                .delete(routes::browser::forget_sites),
+        )
+        .route("/browser/sites/{id}", delete(routes::browser::forget_site))
+        .route(
             "/voice/settings",
             get(routes::voice::get_settings).put(routes::voice::set_settings),
         )

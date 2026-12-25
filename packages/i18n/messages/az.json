@@ -7394,6 +7394,21 @@
     "gone": "Artıq şəkil yoxdur: sorğu bitdi və ya çox keçmişdir.",
     "privacy": "Yalnız son şəkil, köməkçinizin aldığı kimi. Sorğu bitdikdə silinir."
   },
+  "browserSites": {
+    "title": "Sizi xatırlayan saytlar",
+    "intro": "Köməkçinizin brauzerində bir sayta daxil olduğunuzda, öz brauzerinizdə olduğu kimi, növbəti sorğuları üçün də daxil qalırsınız.",
+    "keep": "Bir sorğudan digərinə daxil qalın",
+    "keepHelp": "Hər saytın buraxdığı (çərəzlər) bu serverdə şifrələnir, yalnız həmin sayta qaytarılır və modelə heç vaxt göstərilmir. Şəxsi sorğu nə ondan istifadə edir, nə də ona əlavə edir. {$browserSiteDays} gün ərzində istifadə olunmayan sayt unudulur.",
+    "off": "Söndür və unut",
+    "offConfirm": "Siyahıdakı bütün saytlar unudulur və növbəti dəfə yenidən daxil olursunuz. Söndürülsün?",
+    "list": "Daxil olmuş ola biləcəyiniz yerlər",
+    "none": "Hələ heç bir sayt yoxdur. Köməkçiniz sizin üçün bir səhifə açdıqdan sonra ilk sayt görünəcək.",
+    "used": "{ago} açıldı",
+    "forget": "{site} saytını unut",
+    "forgetAll": "Hamısını unut",
+    "forgetAllConfirm": "Siyahıdakı bütün saytlar unudulsun? Növbəti dəfə yenidən daxil olursunuz.",
+    "more": "Hamısını göstər ({count})"
+  },
   "browserSettings": {
     "title": "Brauzer",
     "intro": "Köməkçinizin sizin üçün açdığı səhifələrdən nəyi saxlaması.",

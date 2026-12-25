@@ -5492,6 +5492,37 @@ export function useDeleteBrowserRecordings() {
   });
 }
 
+const browserSitesKey = ["browser", "sites"] as const;
+export type BrowserSite = Schemas["BrowserSiteDto"];
+
+/** The sites that remember the person in the assistant's browser, and whether they may (ADR-0152). */
+export function useBrowserSites() {
+  return useQuery({
+    queryKey: browserSitesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/browser/sites")),
+  });
+}
+
+export function useSetBrowserSites() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (keep: boolean) => unwrap(api.PUT("/api/v1/browser/sites", { body: { keep } })),
+    onSuccess: (s) => qc.setQueryData(browserSitesKey, s),
+  });
+}
+
+/** Forgets one site, or all of them (`null`). */
+export function useForgetBrowserSites() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string | null) => {
+      if (id === null) await unwrap(api.DELETE("/api/v1/browser/sites"));
+      else await unwrap(api.DELETE("/api/v1/browser/sites/{id}", { params: { path: { id } } }));
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: browserSitesKey }),
+  });
+}
+
 // --- Voice (VO-001) ---
 
 export const voiceKeys = {

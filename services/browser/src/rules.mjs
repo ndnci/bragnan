@@ -669,3 +669,18 @@ export function restOf(header, now) {
   const seconds = /^\d+$/.test(said) ? Number(said) : Math.ceil((Date.parse(said) - now) / 1000);
   return Number.isFinite(seconds) && seconds > 0 ? Math.min(seconds, LONGEST_REST) : REST;
 }
+
+/**
+ * What a site left the last time (ADR-0152), as the server gives it back; null when it is not that.
+ * @param {unknown} v
+ * @returns {{ site: string, cookies: any[], origins: { origin: string, localStorage: { name: string, value: string }[] }[] } | null}
+ */
+export function keepable(v) {
+  const k = /** @type {{ site?: unknown, cookies?: unknown, origins?: unknown } | null} */ (v);
+  if (!k || typeof k !== "object" || typeof k.site !== "string" || k.site === "") return null;
+  const cookies = Array.isArray(k.cookies) ? k.cookies : [];
+  const origins = (Array.isArray(k.origins) ? k.origins : [])
+    .filter((o) => /^https?:\/\//.test(o?.origin) && Array.isArray(o.localStorage))
+    .map((o) => ({ origin: o.origin, localStorage: o.localStorage }));
+  return cookies.length + origins.length > 0 ? { site: k.site, cookies, origins } : null;
+}
