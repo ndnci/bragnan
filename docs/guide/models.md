@@ -101,8 +101,11 @@ A provider can be overloaded, or out of reach for a moment. Bragnan then:
 3. then with your **other providers**, the shared ones included.
 
 In the local and private profile, only models of your own infrastructure take over, always. If
-nothing answers, the sphere says why and offers **Try again**, which sends the same message and files
-again, and **Choose another model**.
+nothing answers, the sphere says why and offers **Try again**, which takes up the same request with what
+it had already found, and **Choose another model**.
+
+Some models think before they answer, and one may use all its room that way. It is asked once more with
+more room, then once to answer without thinking at length, and then the next model takes over.
 
 What went wrong is said in a sentence, with what you can do: the key was refused, there is no credit
 left, the provider has a problem… **See the original error** shows what the provider answered, word for

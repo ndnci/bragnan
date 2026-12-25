@@ -59,6 +59,7 @@ import { ComputersSettings } from "./ComputersSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
+import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
 import { TopicsFiling } from "./TopicsFiling";
@@ -116,6 +117,7 @@ export const sections: Record<string, React.ComponentType> = {
   people: PeopleSettings,
   support: SupportSettings,
   agent: Agent,
+  brief: BriefSettings,
   models: ModelsSettings,
   voice: VoiceSettings,
   budgets: BudgetsSettings,

@@ -44,6 +44,7 @@ interface Web {
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
   };
   thread: Texts;
+  message: Texts;
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
@@ -93,6 +94,7 @@ function shared() {
               full: web.answer.fullScreen,
             },
             thread: only(web.thread, "reading notRead again"),
+            message: web.message,
             layout: {
               ...only(web.settings.layout, "label current choose change looks"),
               ...only(web.settings.layout.phone, "names hints sameAs follow"),

@@ -34,6 +34,7 @@ export const TOOL_GROUPS = {
     "save_person",
     "search_conversations",
     "find_requests",
+    "delete_requests",
     "rename_topic",
   ],
   tasks: [
@@ -92,6 +93,7 @@ export const TOOL_GROUPS = {
   automations: [
     "list_automations",
     "create_automation",
+    "set_morning_brief",
     "create_automation_script",
     "update_automation_script",
     "test_automation_script",

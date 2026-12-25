@@ -4,7 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { make } from "./dom";
 import "./style.css";
-import { keysOf, say, shortcutNote, type Look } from "./view";
+import { about, keysOf, say, shortcutNote, type Look } from "./view";
 import { work } from "./work";
 
 // Nothing changes what every object has. Here and not with `freezePrototype` of Tauri: that one also reaches the
@@ -15,7 +15,17 @@ const page = document.querySelector("main")!;
 const mac = navigator.userAgent.includes("Mac");
 
 /** What the person is doing here, kept while the page is drawn again. */
-const mine = { address: "", code: "", another: false, leaving: "", working: "", busy: "", trouble: "" };
+const mine = {
+  address: "",
+  code: "",
+  another: false,
+  leaving: "",
+  working: "",
+  busy: "",
+  trouble: "",
+  /** What `trouble` is about; null until the page is drawn with it. */
+  about: null as string | null,
+};
 
 async function run(name: string, args?: Record<string, unknown>, busy = name) {
   mine.busy = busy;
@@ -25,6 +35,7 @@ async function run(name: string, args?: Record<string, unknown>, busy = name) {
     await invoke(name, args);
   } catch (e) {
     mine.trouble = typeof e === "string" ? e : "unknown";
+    mine.about = null;
   }
   mine.busy = "";
   await draw();
@@ -32,6 +43,10 @@ async function run(name: string, args?: Record<string, unknown>, busy = name) {
 
 async function draw() {
   const look = await invoke<Look>("look");
+  if (mine.about !== null && mine.about !== about(look)) mine.trouble = "";
+  mine.about = about(look);
+  // A link that was pasted there has done its work.
+  if (look.offered && mine.address.trim().startsWith("bragnan:")) mine.address = "";
   mine.address ||= look.closed ?? "";
   const t = (path: string, values?: Record<string, string>) => say(look.texts, path, values);
   document.documentElement.lang = look.locale;

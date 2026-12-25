@@ -16,7 +16,7 @@ use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
     Endpoint, ErrorKind, MAX_TOOL_ARGUMENT_BYTES, ModelInfo, ModelUse, Part, Progress, ProviderConfig,
     ProviderError, ProviderKind, Role, Speech, SpeechRequest, Started, Task, TranscribeRequest, Transcript,
-    Usage, Voice, endpoint, parse_arguments, uses,
+    Usage, Voice, endpoint, in_service, parse_arguments, retired, uses,
 };
 
 /// The voices of OpenAI's speech models (platform.openai.com/docs/guides/text-to-speech); the API
@@ -543,12 +543,19 @@ impl ChatProvider for OpenAiCompatible {
                 .file_name(format!("audio.{}", http::audio_extension(&req.mime)))
                 .mime_str(&req.mime)
                 .map_err(|_| ProviderError::new(ErrorKind::BadRequest, "invalid audio type"))?;
+            let model = in_service(self.kind, &req.model).to_owned();
+            // The newer model takes a list, and refuses the older field.
+            let language = if model == "gpt-transcribe" {
+                "languages[]"
+            } else {
+                "language"
+            };
             let mut form = multipart::Form::new()
-                .text("model", req.model)
+                .text("model", model)
                 .text("response_format", "json")
                 .part("file", file);
             if let Some(lang) = req.language.filter(|l| l.len() <= 16) {
-                form = form.text("language", lang);
+                form = form.text(language, lang);
             }
             let v = http::send_json(
                 client.post(url).headers(self.headers()?).multipart(form),
@@ -586,7 +593,24 @@ impl ChatProvider for OpenAiCompatible {
 
     fn speak(&self, req: SpeechRequest) -> BoxFuture<'_, Result<Speech, ProviderError>> {
         Box::pin(async move {
-            let body = json!({ "model": req.model, "input": req.text, "voice": req.voice, "response_format": "mp3" });
+            let model = in_service(self.kind, &req.model);
+            if retired::reads_in_chat(model) {
+                let v = http::post_json(
+                    &self.endpoint,
+                    "chat/completions",
+                    self.headers()?,
+                    &retired::request(model, &req.text, &req.voice),
+                    &self.key,
+                    self.endpoint.patience,
+                )
+                .await?;
+                return Ok(Speech {
+                    mime: "audio/mpeg".into(),
+                    audio: retired::spoken(&v)?,
+                });
+            }
+            let body =
+                json!({ "model": model, "input": req.text, "voice": req.voice, "response_format": "mp3" });
             let (mime, audio) = http::post_for_bytes(
                 &self.endpoint,
                 "audio/speech",
@@ -664,11 +688,13 @@ fn parse_models(kind: ProviderKind, v: &Value) -> Vec<ModelInfo> {
         .flatten()
         .filter_map(|m| {
             let uses = kind.usable(uses::of_listed(m));
-            if uses.is_empty() {
+            let id = m.get("id")?.as_str()?;
+            // Nobody is offered a model that is about to end.
+            if uses.is_empty() || in_service(kind, id) != id {
                 return None;
             }
             Some(ModelInfo {
-                id: m.get("id")?.as_str()?.to_string(),
+                id: id.to_string(),
                 display_name: ["name", "display_name"]
                     .iter()
                     .find_map(|k| m.get(k).and_then(Value::as_str))

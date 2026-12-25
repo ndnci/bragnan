@@ -514,7 +514,7 @@ pub fn router(state: AppState) -> Router {
         .route("/activity/runs/{id}", get(routes::activity::graph))
         .route("/runs/{id}/helpers", get(routes::activity::helpers))
         .route("/runs/recent", get(routes::runs::recent))
-        .route("/runs/{id}", get(routes::runs::get))
+        .route("/runs/{id}", get(routes::runs::get).delete(routes::runs::delete))
         .route("/runs/{id}/answer", get(routes::runs::copy_answer))
         .route("/runs/{id}/links", post(routes::answer_links::create))
         .route("/me/answer-links", get(routes::answer_links::list))
@@ -543,6 +543,7 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/slow", post(routes::work::report_slow))
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))
+        .route("/runs/{id}/retry", post(routes::runs::retry))
         .route("/runs/{id}/conclude", post(routes::runs::conclude))
         .route(
             "/runs/{id}/limits",
@@ -879,6 +880,12 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/automations",
             get(routes::automations::list).post(routes::automations::create),
+        )
+        .route(
+            "/me/brief",
+            get(routes::brief::get)
+                .put(routes::brief::set)
+                .delete(routes::brief::remove),
         )
         .route("/automations/preview", post(routes::automations::preview))
         .route("/automations/calendar", get(routes::automations::calendar))

@@ -56,7 +56,7 @@ export function PastExchange({
   const details = () => onOpen(request, "details");
   return (
     <div className="thread-exchange" style={ready ? undefined : { minHeight: height ?? 160 }}>
-      <Asked runId={runId} question={question} />
+      <Asked runId={runId} question={question} busy={!done && !wasOver} />
       <Attached runId={runId} />
       {!ready && <Waiting />}
       {ready && !done && (

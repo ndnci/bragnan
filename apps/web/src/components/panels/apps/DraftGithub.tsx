@@ -165,7 +165,7 @@ function Linked({ draft: d }: { draft: AppDraftDetail }) {
       }
     >
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-        <IconBrandGithub size={20} className="text-accent" aria-hidden="true" />
+        <IconBrandGithub size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         <div className="min-w-[12rem] flex-1">
           <b className="block truncate text-[13px] font-medium">
             {l.repository} · {l.branch}

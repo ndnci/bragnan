@@ -347,7 +347,8 @@
       "localModels": "Yerli modellər",
       "waysOut": "İnternet çıxışları",
       "sharedWaysOut": "İnternet çıxışları",
-      "support": "Dəstək"
+      "support": "Dəstək",
+      "brief": "Səhər brifinqi"
     },
     "appearance": "Görünüş",
     "theme": "Mövzu",
@@ -729,7 +730,11 @@
       "currencyNeeds": "Əvvəlcə başqa bir valyuta seçin.",
       "needsAmount": "Məbləğ, token sayı və ya hər ikisini daxil edin.",
       "everyoneIntro": "Bütün nüsxə və ya iş sahəsi üçün limitlər və insanların özləri üçün təyin etdikləri. Sərt limit Bragnanı dayandırır; yumşaq limit yalnız xəbərdarlıq edir.",
-      "someone": "Başqa biri"
+      "someone": "Başqa biri",
+      "oneRequest": {
+        "about": "Model dönüşləri, hərəkətlər, tokenlər və köməkçilər: bu limitlərdən birinə çatan sorğu dayanır və necə davam edəcəyini soruşur. Onlar {tab} bölməsində təyin edilir, buradakı pul məbləğlərindən ayrı olaraq.",
+        "open": "Bu limitləri aç"
+      }
     },
     "usage": {
       "title": "Son {$usageDays} günün istifadəsi",
@@ -2063,7 +2068,9 @@
       "conclude": "Nəyin varsa ver",
       "hint": "Daha çox ver: instansiyanın bir sorğuya icazə verdiyi qədər. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
       "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini İdarəetmə, Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
-      "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan."
+      "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
+      "setting": "Hər sorğu üçün bu limiti dəyişdir",
+      "hintAdmin": "Administrator hər sorğu üçün onu {tab} bölməsində artıra bilər."
     },
     "reports": {
       "title": "Yolda paylaşdıqları"
@@ -2233,9 +2240,9 @@
     "share": {
       "title": "Bağlantı ilə paylaş",
       "intro": "Bağlantıya sahib olan hər kəs cavabı oxuyur, hesab olmadan.",
-      "copy": "Bağlantı indi hazırlanmış bir nüsxəni göstərir. Sonra soruşduqlarınız onda yoxdur və heç kim Braqnana yaza və ya hesabınızı görə bilməz.",
+      "copy": "Bağlantı indi hazırlanmış bir nüsxəni göstərir. Sonra soruşduqlarınız onda yoxdur və heç kim Bragnana yaza və ya hesabınızı görə bilməz.",
       "files": "Şəkillər, fayllar və qoşulmuş xidmətlərinizin göstərdikləri daxil edilmir: əvəzində onların adı və ya təsviri göstərilir.",
-      "stop": "Bağlantını istənilən vaxt dayandıra bilərsiniz, burada və ya Mənim Braqnanım, Cihazlar bölməsində. Nüsxə sonra silinir.",
+      "stop": "Bağlantını istənilən vaxt dayandıra bilərsiniz, burada və ya Mənim Bragnan, Cihazlar bölməsində. Nüsxə sonra silinir.",
       "what": "Nə paylaşmaq",
       "answer": "Bu cavab",
       "whole": "Bütün söhbət",
@@ -3452,6 +3459,7 @@
       "errors": {
         "missed": "oflaynda ikən qaçırıldı",
         "budget": "aylıq büdcəyə çatıldı",
+        "feature_off": "bu instansiyada səhər brifinqi söndürülüb",
         "busy": "əvvəlki işləmə hələ davam edir",
         "rate_limited": "bu saatda çox sayda işləmə",
         "paused": "avtomatlaşdırma dayandırıldı",
@@ -9856,7 +9864,8 @@
       "protocol_error": "Bu modelin təminatçısı anlaşılmayan cavab göndərdi. Yenidən cəhd edin və ya başqa model seçin.",
       "capability_unsupported": "Bu model sorğunun tələb etdiyini edə bilmir. Başqa model seçin.",
       "model_without_tools": "Bu model alətlərdən istifadə edə bilmir, sorğuya isə onlar lazımdır. Başqa model seçin.",
-      "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin."
+      "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin.",
+      "empty_response": "Bu model cavab yazmadı. Yenidən cəhd edin və ya başqa model seçin."
     },
     "pictures": {
       "blind": "{model} şəkilləri oxumur",
@@ -9924,6 +9933,7 @@
       "change_setting": "Tənzimləməni dəyiş",
       "confirm_credential": "Yeni girişi təsdiqlə",
       "create_automation": "Avtomatlaşdırma yarat",
+      "set_morning_brief": "Səhər brifinqini qurun",
       "create_automation_script": "Avtomatlaşdırma proqramı yaz",
       "create_credential": "Yeni girişi yadda saxla",
       "create_reminder": "Xatırlatma təyin et",
@@ -10012,7 +10022,8 @@
       "computer_act": "Kompüterimin siçan və klaviaturasından istifadə edin",
       "app_from_answer": "Cavabdan tətbiq yarat",
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
-      "app_page_connect": "Tətbiqi API-yə qoş"
+      "app_page_connect": "Tətbiqi API-yə qoş",
+      "delete_requests": "Sorğuları sil"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -10050,6 +10061,7 @@
       "change_setting": "Mövzu, dil və ya sakit saatlar kimi seçimi dəyişir; heç vaxt təhlükəsizlik və ya icazələri deyil.",
       "confirm_credential": "Qeydiyyat uğurlu olarsa yeni girişi saxlayır, əks halda silir.",
       "create_automation": "Siz təsdiq etdikdən sonra cədvəl və ya hadisə əsasında iş qurur.",
+      "set_morning_brief": "Səhər brifinqinizi təsdiq etdikdən sonra qurur, dəyişir və ya dayandırır.",
       "create_automation_script": "Avtomatlaşdırma üçün kiçik proqram yazır; işə düşməzdən əvvəl siz təsdiq edirsiniz.",
       "create_credential": "Yeni hesab üçün güclü şifrə yaradır və onu seyfinizdə saxlayır.",
       "create_reminder": "Müəyyən vaxtda, bir dəfə və ya müntəzəm olaraq bir şeyi xatırladır.",
@@ -10138,7 +10150,8 @@
       "computer_act": "Kompüterinizin ekranında basır, yazır və sürüşdürür, siz ona icazə verdikdə.",
       "app_from_answer": "Parametrləri və ya düymələri olan cavabı sizin tətbiqinizə çevirir.",
       "app_page_apis": "Tətbiqlərinizin hansı API-lərə ehtiyacı olduğuna və hansı əlaqələrinizin uyğun olduğuna baxır.",
-      "app_page_connect": "Tətbiqin hansı API əlaqənizdən keçdiyini seçir."
+      "app_page_connect": "Tətbiqin hansı API əlaqənizdən keçdiyini seçir.",
+      "delete_requests": "Seçdiyiniz keçmiş sorğuları cavabları ilə birlikdə silir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -10176,6 +10189,7 @@
       "change_setting": "İstədiyiniz zaman parametrlərinizdən birini dəyişir: mövzu, dil, saat qurşağı, ad, səs, bildirişlər, sakit saatlar, brauzerin şəkilləri. Hesabınızı, şifrənizi və bu icazələri qoruyan şeylər heç vaxt bu yolla dəyişdirilə bilməz.",
       "confirm_credential": "Qeydiyyatın necə keçdiyini bildirir: işlədisə yeni giriş anbarınızda qalır, sayt rədd etdisə silinir.",
       "create_automation": "Siz olmadan baş verən bir şey qurur: cədvəl əsasında, bir tarixdə bir dəfə və ya tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə. Sonra Bragnandan bir şey soruşa, tapşırıq əlavə edə və ya sizə xəbər verə bilər. Hər avtomatlaşdırmanı başlamazdan əvvəl təsdiq edirsiniz.",
+      "set_morning_brief": "Səhər brifinqinin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələn qutusu) və daha nə istəsəniz, ya da onu dayandırır. Hər şəxs üçün bir var. Hər dəyişikliyi tətbiq etməzdən əvvəl təsdiq edirsiniz və hər brifinq modelinizə edilən sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında edirsiniz.",
       "create_automation_script": "Sizin üçün bir şeyi izləyən kiçik proqram yazır, məsələn qiymət, stok və ya yeni iş təklifləri və cədvəl üzrə öz-özünə işləyir. Təcrid olunmuş şəkildə işləyir və yalnız siyahıdakı saytlara çatır. Proqramı oxuyursunuz və işə düşməzdən əvvəl təsdiq edirsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
       "create_reminder": "Verdiyiniz vaxtda sizə bir şeyi xatırladır, bir dəfə və ya hər gün, iş günü, həftə və ya ay. Xatırlatmalar altında gəlir və telefonunuza və söhbətlərinizə bağlı olduqda gəlir.",
@@ -10264,7 +10278,8 @@
       "computer_act": "Kompüterinizin siçan və klaviaturasından qarşınızdakı pəncərədə istifadə edir, bir anda bir şey: düymə basmaq, sahə doldurmaq, yazmaq, düymələrə basmaq, sürüşdürmək. Hər birindən sonra ekrana baxır. Yalnız siz ona həmin kompüterdə icazə verdikdə. Həmişə soruşur: sizin təsdiqiniz, kompüterdə və ya Bragnanda, bu sorğu üçün ən çox {$computerLookMinutes} dəqiqə etibarlıdır və bunun üçün orada etdiyi hər şeyi əhatə edir. Bu tətbiqlərlə özünüzün etdiklərinizi, o da edə bilər: göndərmək, almaq və ya silmək. Ekrandakı bir zolaq işlədiyini göstərir və onu dayandırır; siçanı hərəkət etdirmək də onu dayandırır. Heç vaxt şifrə sahəsinə yazmır və tanıdığı şifrə menecerlərindən, terminallardan, sisteminizin suallarından və Bragnanın özündən kənarda qalır.",
       "app_from_answer": "İstədiyiniz zaman söhbətin əvvəlki cavabını söz-söz tətbiqin səhifəsi kimi saxlayır. Bu, yalnız sizin görə biləcəyiniz qaralamadır: quraşdırmazdan əvvəl sizdən icazə istənilir və açarlarınız heç vaxt orada olmur.",
       "app_page_apis": "Quraşdırılmış tətbiqlərinizin səhifələrinin oxuduğu və ya göndərdiyi API-ləri, onlardan nə tələb etdiklərini və eyni API-lərə olan əlaqələrinizi sadalayır. Açarlarınızı heç vaxt görmür və heç nəyi dəyişmir.",
-      "app_page_connect": "Quraşdırılmış tətbiqi öz əlaqələrinizdən biri ilə, yalnız həmin tətbiqin yaradıldığı API üçün qurur. Başqa cür qərar verməmisinizsə, əvvəlcə siz təsdiq edirsiniz; açarınız anbarınızda qalır və tətbiqin ekranında başqa əlaqə seçə bilərsiniz."
+      "app_page_connect": "Quraşdırılmış tətbiqi öz əlaqələrinizdən biri ilə, yalnız həmin tətbiqin yaradıldığı API üçün qurur. Başqa cür qərar verməmisinizsə, əvvəlcə siz təsdiq edirsiniz; açarınız anbarınızda qalır və tətbiqin ekranında başqa əlaqə seçə bilərsiniz.",
+      "delete_requests": "Sizin silməsini istədiyiniz sorğuları silir, məsələn, bir neçə dəfə göndərdiyiniz bir sorğunun surətlərini, hər biri cavabı və addımları ilə birlikdə. Bu, tamamilə silinir və o, sizə əvvəlcə siyahını göstərir. Onların yaratdıqları, məsələn fayllar və ya tapşırıqlar, və yaddaşlarınız qalır. O, cavab verdiyi sorğunu və ya hələ işləyən sorğunu silə bilməz."
     }
   },
   "notFound": {
@@ -11145,6 +11160,12 @@
         "value_workbench": "İş masası: sorğularınız, sonra söhbət qısa baloncuklarda. Sağda Bragnanın hazırda nə etdiyi və bir xəttin altında bütün cavab.",
         "value_workbench-flow": "İş masası, bir parça: iş masası ilə eyni, xətlər olmadan: söhbət və cavab bir səhifədir.",
         "value_focus": "Oxu: bir böyük cavab və başqa heç nə. Sorğularınız mesaj qutusunun üstündəki düymənin arxasındadır."
+      },
+      "feature_morning_brief": {
+        "name": "Səhər brifinqi",
+        "about": "Hər kəs öz gününün xülasəsini, seçdiyi vaxtda istəyə bilər. Onu yandırmayan birinə heç nə göndərilmir.",
+        "value_on": "Açıq: hər kəs öz brifinqini Mənim Bragnan, Səhər brifinqi bölməsində yandıra bilər",
+        "value_off": "Bağlı: heç kim birini almır, qurulmuş olanlar gözləyir"
       }
     },
     "amounts": {
@@ -11161,6 +11182,10 @@
     "models": {
       "title": "Model cavab vermədikdə",
       "intro": "Provayder bir müddət həddindən artıq yüklənmiş və ya əlçatmaz ola bilər. Onda Bragnan hər dəfə bir az daha çox gözləyərək yenidən cəhd edir və heç nə gəlməzsə, yerini başqa modelə verir. Şəxs bunu hər dəfə görür."
+    },
+    "requests": {
+      "title": "Bir sorğunun istifadə edə biləcəyi şeylər",
+      "intro": "Bu limitlərdən birinə çatan sorğu tapdığı ilə dayanır və necə davam edəcəyini soruşur. Bunlar pul məbləğləri deyil: onlar {tab} bölməsindədir."
     },
     "updates": {
       "title": "Yeniləmələr necə gəlir"
@@ -12260,5 +12285,64 @@
       "intro": "Bragnan pulsuz və açıq mənbəlidir. Sizə faydalıdırsa, GitHub Sponsors-da onu hazırlayan NDNCI təşkilatına bir dəfə və ya hər ay ianə edə bilərsiniz.",
       "open": "GitHub-da dəstəklə"
     }
+  },
+  "message": {
+    "options": "Bu mesaj üçün seçimlər",
+    "delete": "Sil",
+    "sure": "Bu sorğunu silmək istəyirsiniz?",
+    "about": "Mesajınız, onun cavabı və addımları tamamilə silinir. Onun yaratdıqları, məsələn fayllar və ya tapşırıqlar, və mənim ondan xatırladıqlarım qalır.",
+    "working": "Silməzdən əvvəl onu dayandırın.",
+    "deleted": "Sorğu silindi."
+  },
+  "brief": {
+    "title": "Səhər brifinqi",
+    "intro": "Seçdiyiniz vaxtda Bragnan nəyi işarələdiyinizə baxır və bu gün nəyin vacib olduğunu söyləyir. O, gələnlər qutunuza, qoşulduqda isə telefonunuza və söhbətlərə gəlir.",
+    "state": {
+      "on": "Açıq",
+      "paused": "Dayandırılıb",
+      "off": "Bağlı"
+    },
+    "send": "Brifinqi mənə göndər",
+    "next": "Növbəti: {when}",
+    "pausedHint": "Yenidən yandırmayınca heç nə göndərilmir.",
+    "time": "Vaxt",
+    "timeHint": "Profilinizin saat qurşağında.",
+    "days": "Günlər",
+    "reads": "Nəyə baxır",
+    "readsHint": "Yalnız oxuyur: heç nəyi dəyişmir, heç nə göndərmir, heç kimə cavab vermir.",
+    "sources": {
+      "calendar": {
+        "name": "Təqvim",
+        "about": "Bu gün və sabaha nə hazırlamaq"
+      },
+      "tasks": {
+        "name": "Tapşırıqlar",
+        "about": "Vaxtı keçmiş və ya bu gün vaxtı çatanlar"
+      },
+      "reminders": {
+        "name": "Xatırlatmalar",
+        "about": "Bu günün xatırlatmaları"
+      },
+      "mail": {
+        "name": "E-poçt",
+        "about": "Dünəndən bəri gələn və sizdən bir şey gözləyənlər"
+      },
+      "inbox": {
+        "name": "Bragnanın gələn qutusu",
+        "about": "Hələ oxumadıqlarınız"
+      }
+    },
+    "noMail": "Əvvəlcə e-poçt hesabınızı qoşun, Mənim Bragnan, E-poçt bölməsində",
+    "words": "Daha nəsə",
+    "wordsHint": "Öz sözlərinizlə. Hər dəfə soruşulur.",
+    "wordsExample": "Lionda hava durumu və elektrik velosipedlər haqqında xəbərlər",
+    "cost": "Hər brifinq modelinizə edilən sorğudur və büdcənizdə hesablanır.",
+    "turnOn": "Yandır",
+    "turnedOn": "Səhər brifinqiniz açıqdır",
+    "sendNow": "İndi birini göndər",
+    "sentNow": "Brifinqiniz yazılır. Gələnlər qutunuza gəlir.",
+    "history": "Keçmiş olanlara baxın",
+    "remove": "Sil",
+    "removeConfirm": "Səhər brifinqinizi və onun tarixçəsini silmək istəyirsiniz? İstənilən vaxt başqa birini qura bilərsiniz."
   }
 }

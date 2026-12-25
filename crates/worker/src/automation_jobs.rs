@@ -28,6 +28,8 @@ pub struct AgentStarter {
     pub envelope: Envelope,
     /// The service that keeps the tunnels of the ways out open, when there is one.
     pub tunnels: Option<Tunnels>,
+    /// The instance has the morning brief.
+    pub briefs: bool,
 }
 
 impl AgentStarter {
@@ -73,6 +75,10 @@ impl RunStarter for AgentStarter {
         })
     }
 
+    fn briefs(&self) -> bool {
+        self.briefs
+    }
+
     /// The program reaches only its approved sites that the instance allows as well, and none
     /// when the instance gives the sandbox no internet access.
     fn run_script<'a>(&'a self, scope: Scope, mut req: RunRequest) -> ScriptFuture<'a> {
@@ -107,6 +113,7 @@ pub struct Tick {
     pub initial: Features,
     pub envelope: Envelope,
     pub tunnels: Option<Tunnels>,
+    pub briefs: bool,
 }
 
 impl Handler for Tick {
@@ -116,7 +123,7 @@ impl Handler for Tick {
 
     fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
         let (sandbox, initial) = (self.sandbox.clone(), self.initial);
-        let (envelope, tunnels) = (self.envelope.clone(), self.tunnels.clone());
+        let (envelope, tunnels, briefs) = (self.envelope.clone(), self.tunnels.clone(), self.briefs);
         Box::pin(async move {
             let db = ctx.db().clone();
             let starter = AgentStarter {
@@ -125,6 +132,7 @@ impl Handler for Tick {
                 initial,
                 envelope,
                 tunnels,
+                briefs,
             };
             let s = engine::tick(&db, &starter)
                 .await

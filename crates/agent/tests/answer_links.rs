@@ -4,6 +4,7 @@
 mod common;
 
 use bragnan_agent::answer_links::{self, Link, NewLink, Shown};
+use bragnan_agent::erase::erase;
 use bragnan_agent::private::Private;
 use bragnan_agent::runs::{self, Outcome, Run, StartRun};
 use bragnan_core::Error;
@@ -183,4 +184,27 @@ async fn only_what_is_mine_and_kept_is_shared() {
         .await
         .unwrap();
     assert!(open(&db, &token, now).await.is_none());
+}
+
+#[tokio::test]
+async fn a_deleted_request_leaves_the_copies_of_its_conversation() {
+    let db = fresh_db().await;
+    let alice = seed(&db, Uuid::now_v7(), "alice@example.test", true).await;
+    let first = answered(&db, alice, asks("What should I pack?", None), "A coat.").await;
+    let second = answered(&db, alice, asks("My code is 1234", Some(&first)), "Noted.").await;
+    let third = answered(&db, alice, asks("And for the beach?", Some(&second)), "A towel.").await;
+    let (_, whole) = share(&db, alice, third.id, true, DAY).await.unwrap();
+    let (_, alone) = share(&db, alice, second.id, false, DAY).await.unwrap();
+    let now = OffsetDateTime::now_utc();
+
+    erase(&db, alice, &[second.id]).await.unwrap();
+    let shown = open(&db, &whole, now).await.unwrap();
+    assert_eq!(questions(&shown), ["What should I pack?", "And for the beach?"]);
+    assert_eq!(shown.exchanges.0[1].answer, "A towel.");
+    assert!(open(&db, &alone, now).await.is_none());
+
+    // The one the link was made from takes it away.
+    erase(&db, alice, &[third.id]).await.unwrap();
+    assert!(open(&db, &whole, now).await.is_none());
+    assert!(mine(&db, alice).await.is_empty());
 }

@@ -347,7 +347,8 @@
       "localModels": "Lokale modeller",
       "waysOut": "Internetudgange",
       "sharedWaysOut": "Internetudgange",
-      "support": "Support"
+      "support": "Support",
+      "brief": "Morgenbriefing"
     },
     "appearance": "Udseende",
     "theme": "Tema",
@@ -729,7 +730,11 @@
       "currencyNeeds": "Vælg først en anden valuta.",
       "needsAmount": "Indtast et beløb, et antal tokens, eller begge dele.",
       "everyoneIntro": "Grænser for hele instansen eller for et arbejdsområde, og dem folk sætter for sig selv. En hård grænse stopper Bragnan; en blød advarer kun.",
-      "someone": "En anden"
+      "someone": "En anden",
+      "oneRequest": {
+        "about": "Modeltrin, handlinger, tokens og hjælpere: en anmodning, der når en af disse grænser, sættes på pause og spørger, hvordan man skal fortsætte. De indstilles i {tab}, bortset fra pengebeløbene her.",
+        "open": "Åbn disse grænser"
+      }
     },
     "usage": {
       "title": "Forbrug, sidste {$usageDays} dage",
@@ -2063,7 +2068,9 @@
       "conclude": "Giv mig hvad du har",
       "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
       "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller den. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
-      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt."
+      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
+      "setting": "Ændr denne grænse for hver anmodning",
+      "hintAdmin": "En administrator kan hæve den for hver anmodning i {tab}."
     },
     "reports": {
       "title": "Hvad den delte undervejs"
@@ -3452,6 +3459,7 @@
       "errors": {
         "missed": "misset, mens offline",
         "budget": "månedligt budget nået",
+        "feature_off": "morgenbriefingen er slået fra på denne instans",
         "busy": "forrige kørsel kører stadig",
         "rate_limited": "for mange kørsler denne time",
         "paused": "automatisering sat på pause",
@@ -6063,7 +6071,7 @@
         "description": "Læser molekyler fra SMILES eller filer og beregner deres egenskaber, lighed og billeder med RDKit."
       },
       "morning-brief": {
-        "title": "Min morgenbrief",
+        "title": "Min morgenbriefing",
         "description": "Fortæller dig, hvordan din dag ser ud: aftaler, opgaver der skal udføres, og vigtig post."
       },
       "moving-home": {
@@ -9856,7 +9864,8 @@
       "protocol_error": "Udbyderen af denne model sendte et svar, der ikke kunne forstås. Prøv igen, eller vælg en anden model.",
       "capability_unsupported": "Denne model kan ikke det, anmodningen kræver. Vælg en anden model.",
       "model_without_tools": "Denne model kan ikke bruge værktøjer, og anmodningen har brug for dem. Vælg en anden model.",
-      "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør."
+      "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør.",
+      "empty_response": "Denne model skrev ikke noget svar. Prøv igen, eller vælg en anden model."
     },
     "pictures": {
       "blind": "{model} læser ikke billeder",
@@ -9924,6 +9933,7 @@
       "change_setting": "Ændr en indstilling",
       "confirm_credential": "Bekræft et nyt login",
       "create_automation": "Opret en automatisering",
+      "set_morning_brief": "Indstil morgenbriefing",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Gem et nyt login",
       "create_reminder": "Indstil en påmindelse",
@@ -10012,7 +10022,8 @@
       "computer_act": "Brug min computers mus og tastatur",
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
-      "app_page_connect": "Forbind en app til et API"
+      "app_page_connect": "Forbind en app til et API",
+      "delete_requests": "Slet anmodninger"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -10050,6 +10061,7 @@
       "change_setting": "Ændrer en præference som tema, sprog eller stille tid; aldrig sikkerhed eller tilladelser.",
       "confirm_credential": "Bevarer den nye login, hvis tilmeldingen lykkedes, fjerner den ellers.",
       "create_automation": "Opsætter arbejde, der udføres efter en tidsplan eller ved en begivenhed, efter du godkender det.",
+      "set_morning_brief": "Opsætter, ændrer eller sætter din morgenbriefing på pause, efter du godkender den.",
       "create_automation_script": "Skriver et lille program til en automatisering; du godkender det, før det kører.",
       "create_credential": "Opretter en stærk adgangskode til en ny konto og gemmer den i din boks.",
       "create_reminder": "Minder dig om noget på et bestemt tidspunkt, en gang eller regelmæssigt.",
@@ -10138,7 +10150,8 @@
       "computer_act": "Trykker, skriver og ruller på skærmen på din computer, når du har tilladt det der.",
       "app_from_answer": "Omdanner et svar med indstillinger eller knapper til en af dine apps.",
       "app_page_apis": "Ser på, hvilke API'er dine apps har brug for, og hvilke af dine forbindelser der passer.",
-      "app_page_connect": "Vælger, hvilken af dine API-forbindelser en app går igennem."
+      "app_page_connect": "Vælger, hvilken af dine API-forbindelser en app går igennem.",
+      "delete_requests": "Sletter tidligere anmodninger, du vælger, sammen med deres svar."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til {$addressDays} dage. Du godkender hver adresse, før den oprettes.",
@@ -10176,6 +10189,7 @@
       "change_setting": "Ændrer en af dine præferencer, når du beder om det: tema, sprog, tidszone, navn, stemme, notifikationer, stille timer, billeder i browseren. Hvad der beskytter din konto, din adgangskode og disse tilladelser, kan aldrig ændres på denne måde.",
       "confirm_credential": "Fortæller, hvordan en tilmelding gik: det nye login forbliver i din boks, hvis det virkede, og fjernes, hvis webstedet afviste det.",
       "create_automation": "Opsætter noget, der sker uden dig: efter en tidsplan, én gang på en dato, eller når en opgave oprettes, fuldføres eller tildeles. Det kan derefter spørge Bragnan om noget, tilføje en opgave eller underrette dig. Du godkender hver automatisering, før den starter.",
+      "set_morning_brief": "Indstiller tidspunktet og dagene for din morgenbriefing, hvad den ser på (kalender, opgaver, påmindelser, e-mail, Bragnans indbakke) og hvad du ønsker mere, eller sætter den på pause. Der er én for hver person. Du godkender hver ændring, før den træder i kraft, og hver brief er en anmodning til din model. Den fjerner aldrig din brief eller dens historik: du gør det på dens skærm.",
       "create_automation_script": "Skriver et lille program, der overvåger noget for dig, såsom en pris, en aktie eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de angivne websteder. Du læser programmet og godkender det, før det nogensinde kører.",
       "create_credential": "Forbereder en ny konto på et websted: laver en stærk adgangskode på serveren og gemmer login i din boks. Modellen ser aldrig adgangskoden; den kan kun få den udfyldt på det pågældende websted.",
       "create_reminder": "Minder dig om noget på det tidspunkt, du angiver, én gang eller hver dag, hverdag, uge eller måned. Det ankommer under Påmindelser og på din telefon og chats, når de er tilsluttet.",
@@ -10264,7 +10278,8 @@
       "computer_act": "Bruger musen og tastaturet på din computer i vinduet foran, én ting ad gangen: tryk på en knap, udfyld et felt, skriv, tryk på taster, rul. Den kigger på skærmen efter hver handling. Kun hvis du har tilladt det på den pågældende computer. Den spørger altid: dit ja, på computeren eller i Bragnan, gælder for den anmodning, højst {$computerLookMinutes} minutter, og dækker alt, hvad den gør der for det. Hvad du selv gjorde med disse programmer, kan den også gøre: sende, købe eller slette. Et bånd på skærmen siger, når den arbejder, og stopper det; at flytte musen stopper det også. Den skriver aldrig i et adgangskodefelt, og holder sig væk fra de adgangskodeadministratorer, den kender, terminaler, spørgsmålene fra dit system og Bragnan selv.",
       "app_from_answer": "Bevarer et tidligere svar fra samtalen som siden i en app, ord for ord, når du beder om det. Det er et udkast, som kun du kan se: du bliver spurgt, før det installeres, og dine nøgler er aldrig i det.",
       "app_page_apis": "Lister de API'er, som siderne i dine installerede apps læser fra eller sender til, med hvad de beder om, og dine forbindelser til de samme API'er. Det ser aldrig dine nøgler og ændrer intet.",
-      "app_page_connect": "Opsætter en installeret app med en af dine egne forbindelser, kun til det API, som appen blev lavet til. Du godkender det først, medmindre du har besluttet andet; din nøgle forbliver i din boks, og du kan vælge en anden forbindelse på appens skærm."
+      "app_page_connect": "Opsætter en installeret app med en af dine egne forbindelser, kun til det API, som appen blev lavet til. Du godkender det først, medmindre du har besluttet andet; din nøgle forbliver i din boks, og du kan vælge en anden forbindelse på appens skærm.",
+      "delete_requests": "Sletter de anmodninger, du beder den om at slette, for eksempel kopier af en, du har sendt flere gange, hver med sit svar og sine trin. Dette er permanent, og den viser dig først listen. Det, de har oprettet, såsom filer eller opgaver, og dine erindringer forbliver. Den kan ikke slette den anmodning, den svarer på, eller en, der stadig er i gang."
     }
   },
   "notFound": {
@@ -11145,6 +11160,12 @@
         "value_workbench": "Arbejdsbænk: dine forespørgsler, derefter samtalen i korte bobler. Til højre, hvad Bragnan laver nu, og under en linje hele svaret.",
         "value_workbench-flow": "Arbejdsbænk, i ét stykke: det samme som Arbejdsbænk, uden linjerne: samtalen og svaret er én side.",
         "value_focus": "Læsning: et stort svar og intet andet. Dine forespørgsler er bag en knap over meddelelsesboksen."
+      },
+      "feature_morning_brief": {
+        "name": "Morgenbriefing",
+        "about": "Hver person kan bede om en opsummering af deres dag på det tidspunkt, de vælger. Der sendes ikke noget til nogen, der ikke har slået det til.",
+        "value_on": "Til: hver person kan slå deres egen til i Min Bragnan, Morgenbriefing",
+        "value_off": "Fra: ingen modtager én, og dem, der er opsat, venter"
       }
     },
     "amounts": {
@@ -11161,6 +11182,10 @@
     "models": {
       "title": "Når en model ikke svarer",
       "intro": "En udbyder kan være overbelastet eller utilgængelig et øjeblik. Bragnan prøver så igen, venter lidt længere hver gang, og lader en anden model overtage, hvis der ikke kommer noget. Personen ser det hver gang."
+    },
+    "requests": {
+      "title": "Hvad én anmodning må bruge",
+      "intro": "En anmodning, der når en af disse grænser, sættes på pause med det, den har fundet, og spørger, hvordan man skal fortsætte. De er ikke pengebeløb: dem finder du i {tab}."
     },
     "updates": {
       "title": "Hvordan opdateringer ankommer"
@@ -12260,5 +12285,64 @@
       "intro": "Bragnan er gratis og open source. Hvis du har glæde af det, kan du give et beløb én gang eller hver måned på GitHub Sponsors, til NDNCI, organisationen bag Bragnan.",
       "open": "Støt på GitHub"
     }
+  },
+  "message": {
+    "options": "Indstillinger for denne besked",
+    "delete": "Slet",
+    "sure": "Slet denne anmodning?",
+    "about": "Din besked, dens svar og dens trin slettes permanent. Det, den oprettede, såsom filer eller opgaver, og hvad jeg husker fra den, forbliver.",
+    "working": "Stop den, før du sletter den.",
+    "deleted": "Anmodningen er slettet."
+  },
+  "brief": {
+    "title": "Morgenbriefing",
+    "intro": "På det tidspunkt, du vælger, ser Bragnan på, hvad du har markeret, og fortæller dig, hvad der er vigtigt i dag. Den ankommer i din indbakke og på din telefon og chats, når de er forbundet.",
+    "state": {
+      "on": "Til",
+      "paused": "På pause",
+      "off": "Fra"
+    },
+    "send": "Send mig briefen",
+    "next": "Næste: {when}",
+    "pausedHint": "Der sendes ikke noget, før du slår det til igen.",
+    "time": "Tidspunkt",
+    "timeHint": "I din profils tidszone.",
+    "days": "Dage",
+    "reads": "Hvad den ser på",
+    "readsHint": "Den læser kun: den ændrer intet, sender intet og svarer ingen.",
+    "sources": {
+      "calendar": {
+        "name": "Kalender",
+        "about": "I dag, og hvad du skal forberede til i morgen"
+      },
+      "tasks": {
+        "name": "Opgaver",
+        "about": "Dem, der er forsinkede eller skal gøres i dag"
+      },
+      "reminders": {
+        "name": "Påmindelser",
+        "about": "Dem fra i dag"
+      },
+      "mail": {
+        "name": "E-mail",
+        "about": "Hvad der kom siden i går og venter på noget fra dig"
+      },
+      "inbox": {
+        "name": "Bragnans indbakke",
+        "about": "Hvad du endnu ikke har læst"
+      }
+    },
+    "noMail": "Forbind først en e-mail-konto i Min Bragnan, E-mail",
+    "words": "Noget mere",
+    "wordsHint": "Med dine egne ord. Det bliver spurgt hver gang.",
+    "wordsExample": "Vejret i Lyon og nyhederne om elcykler",
+    "cost": "Hver brief er en anmodning til din model og tæller i dit budget.",
+    "turnOn": "Slå til",
+    "turnedOn": "Din morgenbriefing er slået til",
+    "sendNow": "Send én nu",
+    "sentNow": "Din brief bliver skrevet. Den ankommer i din indbakke.",
+    "history": "Se de tidligere",
+    "remove": "Fjern",
+    "removeConfirm": "Fjern din morgenbriefing og dens historik? Du kan opsætte en ny når som helst."
   }
 }

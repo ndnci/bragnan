@@ -77,6 +77,16 @@
       "section": "features"
     },
     {
+      "id": "morning_brief",
+      "name": "Morning brief",
+      "about": "A summary of the day, at the time each person chooses, for those who turn it on",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["set_morning_brief"]
+    },
+    {
       "id": "read_scans",
       "name": "Reading scans and photos",
       "about": "Scanned pages and photos of text are read by a model that sees pictures",

@@ -347,7 +347,8 @@
       "localModels": "Lokale modeller",
       "waysOut": "Internettutganger",
       "sharedWaysOut": "Internettutganger",
-      "support": "Brukerstøtte"
+      "support": "Brukerstøtte",
+      "brief": "Morgenbriefing"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -729,7 +730,11 @@
       "currencyNeeds": "Velg en annen valuta først.",
       "needsAmount": "Angi et beløp, et antall tokens, eller begge deler.",
       "everyoneIntro": "Grenser for hele instansen eller for et arbeidsområde, og de som folk setter for seg selv. En hard grense stopper Bragnan; en myk grense varsler bare.",
-      "someone": "Noen andre"
+      "someone": "Noen andre",
+      "oneRequest": {
+        "about": "Modellturer, handlinger, tokens og hjelpere: en forespørsel som når en av disse grensene, stopper opp og spør hvordan du skal fortsette. De settes i {tab}, bortsett fra pengebeløpene her.",
+        "open": "Åpne disse grensene"
+      }
     },
     "usage": {
       "title": "Bruk, siste {$usageDays} dager",
@@ -2063,7 +2068,9 @@
       "conclude": "Gi meg det du har",
       "hint": "Gi den mer: like mye til som instansen tillater én forespørsel. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
       "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon, Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
-      "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt."
+      "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
+      "setting": "Endre denne grensen for hver forespørsel",
+      "hintAdmin": "En administrator kan øke den for hver forespørsel, i {tab}."
     },
     "reports": {
       "title": "Hva den delte underveis"
@@ -3452,6 +3459,7 @@
       "errors": {
         "missed": "gikk glipp av mens den var offline",
         "budget": "månedlig budsjett nådd",
+        "feature_off": "morgenbriefingen er slått av på denne instansen",
         "busy": "forrige kjøring pågår fortsatt",
         "rate_limited": "for mange kjøringer denne timen",
         "paused": "automatisering satt på pause",
@@ -6063,7 +6071,7 @@
         "description": "Leser molekyler fra SMILES eller filer og beregner deres egenskaper, likhet og bilder med RDKit."
       },
       "morning-brief": {
-        "title": "Min morgenbrief",
+        "title": "Min morgenbriefing",
         "description": "Forteller deg hvordan dagen din ser ut: avtaler, oppgaver som forfaller, og viktige e-poster."
       },
       "moving-home": {
@@ -9856,7 +9864,8 @@
       "protocol_error": "Leverandøren av denne modellen sendte et svar som ikke kunne forstås. Prøv igjen, eller velg en annen modell.",
       "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
       "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
-      "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det."
+      "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det.",
+      "empty_response": "Denne modellen skrev ikke noe svar. Prøv igjen, eller velg en annen modell."
     },
     "pictures": {
       "blind": "{model} leser ikke bilder",
@@ -9924,6 +9933,7 @@
       "change_setting": "Endre en innstilling",
       "confirm_credential": "Bekreft en ny pålogging",
       "create_automation": "Opprett en automatisering",
+      "set_morning_brief": "Sett morgenbriefingen",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Lagre en ny pålogging",
       "create_reminder": "Sett en påminnelse",
@@ -10012,7 +10022,8 @@
       "computer_act": "Bruk musen og tastaturet på datamaskinen min",
       "app_from_answer": "Lag en app fra et svar",
       "app_page_apis": "Se API-ene en app trenger",
-      "app_page_connect": "Koble en app til en API"
+      "app_page_connect": "Koble en app til en API",
+      "delete_requests": "Slett forespørsler"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -10050,6 +10061,7 @@
       "change_setting": "Endrer en innstilling som tema, språk eller stille timer; aldri sikkerhet eller tillatelser.",
       "confirm_credential": "Beholder den nye innloggingen hvis registreringen fungerte, fjerner den ellers.",
       "create_automation": "Setter opp arbeid som gjøres etter en tidsplan eller ved en hendelse, etter at du har godkjent det.",
+      "set_morning_brief": "Setter opp, endrer eller setter morgenbriefingen på pause, etter at du godkjenner den.",
       "create_automation_script": "Skriver et lite program for en automasjon; du godkjenner det før det kjører.",
       "create_credential": "Lager et sterkt passord for en ny konto og lagrer det i hvelvet ditt.",
       "create_reminder": "Minner deg på noe på et gitt tidspunkt, én gang eller regelmessig.",
@@ -10138,7 +10150,8 @@
       "computer_act": "Trykker, skriver og ruller på skjermen til datamaskinen din, når du har tillatt det der.",
       "app_from_answer": "Gjør et svar med innstillinger eller knapper om til en av appene dine.",
       "app_page_apis": "Ser på hvilke API-er appene dine trenger, og hvilke av tilkoblingene dine som passer.",
-      "app_page_connect": "Velger hvilken av API-tilkoblingene dine en app går gjennom."
+      "app_page_connect": "Velger hvilken av API-tilkoblingene dine en app går gjennom.",
+      "delete_requests": "Sletter tidligere forespørsler du velger, med svarene deres."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -10176,6 +10189,7 @@
       "change_setting": "Endrer en av innstillingene dine når du ber om det: tema, språk, tidssone, navn, stemme, varsler, stille timer, bilder i nettleseren. Det som beskytter kontoen din, passordet ditt og disse tillatelsene kan aldri endres på denne måten.",
       "confirm_credential": "Sier hvordan en registrering gikk: den nye påloggingen blir i hvelvet ditt hvis det fungerte, og fjernes hvis nettstedet avviste den.",
       "create_automation": "Setter opp noe som skjer uten deg: på en tidsplan, én gang på en dato, eller når en oppgave opprettes, fullføres eller tildeles. Den kan deretter spørre Bragnan om noe, legge til en oppgave eller varsle deg. Du godkjenner hver automatisering før den starter.",
+      "set_morning_brief": "Setter tid og dager for morgenbriefingen, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan) og hva du ønsker mer, eller setter den på pause. Det er én per person. Du godkjenner hver endring før den trer i kraft, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen eller historikken: du gjør det på skjermen.",
       "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en aksje eller nye jobbtilbud, og kjører av seg selv på en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Du leser programmet og godkjenner det før det noen gang kjører.",
       "create_credential": "Forbereder en ny konto på et nettsted: lager et sterkt passord på serveren og holder påloggingen i hvelvet ditt. Modellen ser aldri passordet; den kan bare få det fylt inn på det nettstedet.",
       "create_reminder": "Minner deg på noe på det tidspunktet du gir, én gang eller hver dag, ukedag, uke eller måned. Det kommer under Påminnelser, og på telefonen og chatter når de er tilkoblet.",
@@ -10264,7 +10278,8 @@
       "computer_act": "Bruker musen og tastaturet til datamaskinen din i vinduet foran, én ting om gangen: trykk på en knapp, fyll inn et felt, skriv, trykk på taster, rull. Den ser på skjermen etter hver handling. Bare hvis du har tillatt det på den datamaskinen. Den spør alltid: ditt ja, på datamaskinen eller i Bragnan, gjelder for den forespørselen, {$computerLookMinutes} minutter maks, og dekker alt den gjør der for den. Hva du selv gjorde med disse programmene, kan den også gjøre: sende, kjøpe eller slette. Et bånd på skjermen sier når den jobber, og stopper den; å flytte musen stopper den også. Den skriver aldri i et passordfelt, og holder seg unna passordbehandlerne den kjenner, terminaler, spørsmålene fra systemet ditt og Bragnan selv.",
       "app_from_answer": "Bevarer et tidligere svar i samtalen som siden til en app, ord for ord, når du ber om det. Det er et utkast bare du kan se: du blir spurt før det installeres, og nøklene dine er aldri i det.",
       "app_page_apis": "Lister opp API-ene som sidene til de installerte appene dine leser eller sender til, med hva de ber om, og tilkoblingene dine til de samme API-ene. Det ser aldri nøklene dine, og endrer ingenting.",
-      "app_page_connect": "Setter opp en installert app med en av dine egne tilkoblinger, bare til API-en den appen ble laget for. Du godkjenner det først, med mindre du har bestemt noe annet; nøkkelen din forblir i hvelvet ditt, og du kan velge en annen tilkobling på skjermen til appen."
+      "app_page_connect": "Setter opp en installert app med en av dine egne tilkoblinger, bare til API-en den appen ble laget for. Du godkjenner det først, med mindre du har bestemt noe annet; nøkkelen din forblir i hvelvet ditt, og du kan velge en annen tilkobling på skjermen til appen.",
+      "delete_requests": "Sletter forespørslene du ber den om å slette, for eksempel kopier av en du har sendt flere ganger, hver med sitt svar og sine trinn. Dette er permanent, og den viser deg listen først. Hva de har laget, som filer eller oppgaver, og minnene dine forblir. Den kan ikke slette forespørselen den svarer på, eller en som fortsatt er i arbeid."
     }
   },
   "notFound": {
@@ -11145,6 +11160,12 @@
         "value_workbench": "Arbeidsbenk: dine forespørsler, deretter samtalen i korte bobler. Til høyre, hva Bragnan gjør nå, og under en linje hele svaret.",
         "value_workbench-flow": "Arbeidsbenk, i ett stykke: samme som Arbeidsbenk, uten linjene: samtalen og svaret er én side.",
         "value_focus": "Lesing: ett stort svar og ingenting annet. Dine forespørsler er bak en knapp over meldingsboksen."
+      },
+      "feature_morning_brief": {
+        "name": "Morgenbriefing",
+        "about": "Hver person kan be om et sammendrag av dagen sin, på det tidspunktet de velger. Ingenting sendes til noen som ikke har slått den på.",
+        "value_on": "På: hver person kan slå på sin egen i Min Bragnan, Morgenbriefing",
+        "value_off": "Av: ingen mottar en, og de som er satt opp venter"
       }
     },
     "amounts": {
@@ -11161,6 +11182,10 @@
     "models": {
       "title": "Når en modell ikke svarer",
       "intro": "En leverandør kan være overbelastet eller utilgjengelig et øyeblikk. Bragnan prøver da igjen, venter litt lenger hver gang, og lar en annen modell ta over hvis ingenting kommer. Personen ser det hver gang."
+    },
+    "requests": {
+      "title": "Hva én forespørsel kan bruke",
+      "intro": "En forespørsel som når en av disse grensene, stopper opp med det den fant, og spør hvordan du skal fortsette. De er ikke pengebeløp: de er i {tab}."
     },
     "updates": {
       "title": "Hvordan oppdateringer kommer"
@@ -12260,5 +12285,64 @@
       "intro": "Bragnan er gratis og åpen kildekode. Hvis du har nytte av det, kan du gi én gang eller hver måned på GitHub Sponsors, til NDNCI, organisasjonen som lager det.",
       "open": "Støtt på GitHub"
     }
+  },
+  "message": {
+    "options": "Alternativer for denne meldingen",
+    "delete": "Slett",
+    "sure": "Slette denne forespørselen?",
+    "about": "Meldingen din, svaret og trinnene slettes permanent. Hva den har laget, som filer eller oppgaver, og hva jeg husker fra den, blir værende.",
+    "working": "Stopp den før du sletter den.",
+    "deleted": "Forespørselen er slettet."
+  },
+  "brief": {
+    "title": "Morgenbriefing",
+    "intro": "På det tidspunktet du velger, ser Bragnan på hva du har krysset av og forteller deg hva som er viktig i dag. Den kommer i innboksen din, og på telefonen og chatter når de er tilkoblet.",
+    "state": {
+      "on": "På",
+      "paused": "Pauset",
+      "off": "Av"
+    },
+    "send": "Send meg briefen",
+    "next": "Neste: {when}",
+    "pausedHint": "Ingenting sendes før du slår den på igjen.",
+    "time": "Tid",
+    "timeHint": "I tidssonen til profilen din.",
+    "days": "Dager",
+    "reads": "Hva den ser på",
+    "readsHint": "Den leser bare: den endrer ingenting, sender ingenting og svarer ingen.",
+    "sources": {
+      "calendar": {
+        "name": "Kalender",
+        "about": "I dag, og hva du skal forberede til i morgen"
+      },
+      "tasks": {
+        "name": "Oppgaver",
+        "about": "De som er forsinket eller forfaller i dag"
+      },
+      "reminders": {
+        "name": "Påminnelser",
+        "about": "Dagens påminnelser"
+      },
+      "mail": {
+        "name": "E-post",
+        "about": "Det som har kommet siden i går og venter på noe fra deg"
+      },
+      "inbox": {
+        "name": "Innboks til Bragnan",
+        "about": "Det du ikke har lest ennå"
+      }
+    },
+    "noMail": "Koble til en e-postkonto først, i Min Bragnan, E-post",
+    "words": "Noe mer",
+    "wordsHint": "Med dine egne ord. Det blir spurt hver gang.",
+    "wordsExample": "Været i Lyon, og nyheter om elsykler",
+    "cost": "Hver brief er en forespørsel til modellen din, og teller i budsjettet ditt.",
+    "turnOn": "Slå på",
+    "turnedOn": "Morgenbriefingen din er på",
+    "sendNow": "Send en nå",
+    "sentNow": "Briefen din blir skrevet. Den kommer i innboksen din.",
+    "history": "Se de tidligere",
+    "remove": "Fjern",
+    "removeConfirm": "Fjerne morgenbriefingen og historikken? Du kan sette opp en ny når som helst."
   }
 }
