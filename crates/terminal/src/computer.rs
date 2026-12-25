@@ -241,13 +241,15 @@ fn told(folder: &Path, limit: u32, out: Out) -> Result<()> {
     let rows = lines
         .iter()
         .map(|l| {
-            let at = l.at.replace_nanosecond(0).unwrap_or(l.at);
-            vec![at.to_string(), on_a_line(&l.outcome), on_a_line(&l.what)]
+            let at = l.at.to_offset(time::UtcOffset::UTC);
+            let (hour, minute, second) = at.to_hms();
+            let at = format!("{} {hour:02}:{minute:02}:{second:02}", at.date());
+            vec![at, on_a_line(&l.outcome), on_a_line(&l.what)]
         })
         .collect();
     out.list(
         &json!({ "lines": lines, "broken": read.broken }),
-        &["When", "", "What"],
+        &["When (UTC)", "", "What"],
         rows,
         "Nothing was done here.",
     );

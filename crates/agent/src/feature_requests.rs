@@ -87,7 +87,9 @@ impl Feature {
             Self::AppBuilds => "building apps in Rust",
             Self::Workshop => "the workshop, where software is installed and kept",
             Self::Search => "searching the web",
-            Self::Voice => "speech on this server",
+            Self::Voice => {
+                "speech kept on this server; speaking and answers read aloud already work with the browser's"
+            }
             Self::ChatApp => "talking to you from a chat app",
             Self::Kit => "a science kit in the workshop",
         }
@@ -119,11 +121,19 @@ impl Feature {
         app_links::section(section).map(|path| (section, path))
     }
 
+    /// The part of the server that brings it whole: an administrator gets its card at once.
+    pub const fn part(self) -> Option<&'static str> {
+        match self {
+            Self::Code => Some("part.sandbox"),
+            Self::Voice => Some("part.voice"),
+            _ => None,
+        }
+    }
+
     /// What `propose_setting` calls it, for what an administrator sets up (ADR-0140).
     pub fn proposed_as(self) -> Option<&'static str> {
         Some(match self {
-            Self::Code => "part.sandbox",
-            Self::Voice => "part.voice",
+            Self::Code | Self::Voice => return self.part(),
             Self::Search => "web_search, or part.search for one on this server",
             Self::ChatApp => "telegram, slack… : find_settings has them all",
             _ => return None,

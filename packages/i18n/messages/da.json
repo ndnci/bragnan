@@ -1110,6 +1110,11 @@
         "wide": "Bred skærm",
         "phone": "Telefon"
       },
+      "looks": {
+        "label": "Sådan vises de",
+        "pictures": "Skærmbilleder",
+        "drawings": "Tegninger"
+      },
       "phone": {
         "about": "I telefonappen, i browseren på en telefon og i et vindue så smalt som et.",
         "names": {

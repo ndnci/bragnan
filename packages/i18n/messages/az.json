@@ -1110,6 +1110,11 @@
         "wide": "Geniş ekran",
         "phone": "Telefon"
       },
+      "looks": {
+        "label": "Necə göstərilir",
+        "pictures": "Ekran görüntüləri",
+        "drawings": "Çizgilər"
+      },
       "phone": {
         "about": "Telefon tətbiqində, telefonun brauzerində və bir telefon qədər dar pəncərədə.",
         "names": {

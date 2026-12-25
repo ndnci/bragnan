@@ -1110,6 +1110,11 @@
         "wide": "Wide screen",
         "phone": "Phone"
       },
+      "looks": {
+        "label": "How they are shown",
+        "pictures": "Screenshots",
+        "drawings": "Drawings"
+      },
       "phone": {
         "about": "In the phone app, in the browser of a phone, and in a window as narrow as one.",
         "names": {

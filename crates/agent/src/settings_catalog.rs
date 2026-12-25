@@ -21,6 +21,7 @@ use serde_json::{Value, json};
 
 use crate::browser_recording::{self, Recording};
 use crate::browser_sites;
+use crate::lookup;
 use crate::voice;
 
 /// What a setting holds, and how the chat may change it.
@@ -158,7 +159,7 @@ pub const CATALOG: &[Setting] = &[
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan, and whether beta versions are offered.", SCREEN),
     setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox, email addresses), backups and the antivirus address.", SCREEN),
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
-    setting("accounts", "members", "settings.tabs.members", "Administrators: the accounts of this instance; deactivate or reactivate one.", SCREEN),
+    setting("accounts", "members", "settings.tabs.members", "Administrators: the accounts of this instance: invite someone, deactivate or reactivate one. There is no open registration, and no setting for it: nobody signs up or creates an account without an invitation, except the people of an identity provider when single sign-on creates theirs.", SCREEN),
     setting("autonomy", "autonomy", "settings.tabs.autonomy", "Administrators: how much Bragnan does without asking, for whom, and what always asks.", SCREEN),
     setting("science_kits", "kits", "settings.tabs.kits", "Administrators: science kits for everyone's workshop (data, R, CAD, OpenFOAM, chemistry, biology, maps, LaTeX…): install, update, uninstall, and how well each fits on this server.", SCREEN),
     setting("audit_log", "audit", "settings.tabs.audit", "Administrators: the audit log, who did what and when.", SCREEN),
@@ -198,34 +199,15 @@ pub fn space(section: &str) -> &'static str {
     }
 }
 
-/// Settings matching `query` (words of the id or description), best first; all of them when
-/// nothing matches, the catalog being short.
-pub fn find(query: &str) -> Vec<&'static Setting> {
-    let words: Vec<String> = query
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|w| w.len() > 2)
-        .map(str::to_lowercase)
-        .collect();
-    // A word of the setting's id counts more than a word of its description.
-    let score = |s: &Setting| {
-        let id = s.id.replace(['.', '_'], " ");
-        let about = s.about.to_lowercase();
-        let mut n = 0;
-        for w in &words {
-            n += 2 * usize::from(id.contains(w.as_str())) + usize::from(about.contains(w.as_str()));
-        }
-        n
-    };
-    let mut found: Vec<(usize, &'static Setting)> = CATALOG
-        .iter()
-        .map(|s| (score(s), s))
-        .filter(|(n, _)| *n > 0)
-        .collect();
-    if found.is_empty() {
-        return CATALOG.iter().collect();
-    }
-    found.sort_by_key(|a| std::cmp::Reverse(a.0));
-    found.into_iter().map(|(_, s)| s).collect()
+/// Settings described in one answer.
+const MOST: usize = 8;
+
+/// The settings that `query` names by a word of their id or of what they do, best first, each with how well
+/// it fits.
+pub fn find(query: &str) -> Vec<(usize, &'static Setting)> {
+    lookup::best(CATALOG, query, MOST, |s| {
+        (s.id.replace(['.', '_'], " "), s.about.into())
+    })
 }
 
 /// The person's current values of the comfort settings.
@@ -666,10 +648,18 @@ mod tests {
     }
 
     #[test]
-    fn finding_matches_words_or_lists_everything() {
-        assert_eq!(find("quiet hours")[0].id, "notifications.quiet_hours");
-        assert_eq!(find("dark theme")[0].id, "theme");
-        assert_eq!(find("giraffe").len(), CATALOG.len());
+    fn finding_matches_words() {
+        let first = |query: &str| find(query)[0].1.id;
+        assert_eq!(first("quiet hours"), "notifications.quiet_hours");
+        assert_eq!(first("dark theme"), "theme");
+        // What does not exist is found where that is said.
+        for query in [
+            "open registration sign up",
+            "let everybody create an account without invitation",
+        ] {
+            assert!(find(query).iter().any(|(_, s)| s.id == "accounts"), "{query}");
+        }
+        assert!(find("giraffe").is_empty());
     }
 
     /// The catalog and the web app agree: every section exists there and every label is a message.

@@ -1110,6 +1110,11 @@
         "wide": "Écran large",
         "phone": "Téléphone"
       },
+      "looks": {
+        "label": "Façon de les montrer",
+        "pictures": "Captures d’écran",
+        "drawings": "Illustrations"
+      },
       "phone": {
         "about": "Dans l’app téléphone, dans le navigateur d’un téléphone et dans une fenêtre aussi étroite que celle d’un téléphone.",
         "names": {

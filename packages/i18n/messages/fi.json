@@ -1110,6 +1110,11 @@
         "wide": "Laajakuva",
         "phone": "Puhelin"
       },
+      "looks": {
+        "label": "Miten ne näytetään",
+        "pictures": "Kuvakaappaukset",
+        "drawings": "Piirrokset"
+      },
       "phone": {
         "about": "Puhelinsovelluksessa, puhelimen selaimessa ja ikkunassa, joka on yhtä kapea kuin puhelimen ikkuna.",
         "names": {

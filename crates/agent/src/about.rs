@@ -10,6 +10,7 @@ use bragnan_core::error::Error;
 use bragnan_db::{Db, Tx, db_err, sqlx};
 
 use crate::feature_requests::{self, Feature, Here, Setup};
+use crate::lookup;
 
 /// What a feature needs before it works.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -255,7 +256,8 @@ pub const THINGS: &[Thing] = &[
     // Other ways in.
     thing("Phone app and browser extension", "/account/sessions", "Paired with a code: the phone for messages, files and approvals, the extension for the page being read."),
     thing("Desktop app", "/account/sessions", "Bragnan in a window of its own on Linux, Windows and macOS: an icon by the clock, the notifications of the computer, a shortcut from any program. It is installed from the guide (Bragnan on your computer), then given the address of this Bragnan. Its window gives no access to the computer; what the person allows there, folder by folder, is another thing: My computers."),
-    thing("Voice", "/account/voice", "Speak instead of typing, answers read aloud, a hands-free conversation, a phrase of the person's own that wakes Bragnan (\"Ok Bragnan\"), device by device. The voice service runs on this server.").needs(Needs::Feature(Feature::Voice)),
+    thing("Voice", "/account/voice", "Speak instead of typing, answers read aloud (the setting voice.read_aloud), a hands-free conversation, a phrase of the person's own that wakes Bragnan (\"Ok Bragnan\"), device by device. It works at once with the speech of the person's browser or phone, whose maker may receive what they say."),
+    thing("Speech on this server", "/account/voice", "The voice service: what is said and read aloud stays on this server, instead of the speech of the browser. Voice works without it.").needs(Needs::Feature(Feature::Voice)),
     thing("Terminal", "/account/sessions", "`bragnan` on the person's own computer (Linux, macOS), paired with a code: talk, `bragnan ask` with what a pipe gives, approvals, files (`bragnan files edit` opens their editor), tasks, memory, their settings and, for administrators, those of the instance (`bragnan admin set`). `bragnan places` says what does the same as each screen, `bragnan api` reaches all the rest. Guide: Bragnan in a terminal."),
     thing("API and server commands", "/account/security", "API tokens let a program use Bragnan as the person; another `bragnan`, inside the server's container, administers the server."),
     thing("Notifications", "/account/notifications", "On browsers and phones, by email or in a chat app, with quiet hours and a daily digest."),
@@ -265,6 +267,7 @@ pub const THINGS: &[Thing] = &[
     thing("What Bragnan may do alone", "/account/permissions", "What it does, asks first or never does, action by action, and the stop button."),
     thing("Spending limits", "/account/budgets", "Limits by day or month, with the use so far."),
     thing("Statistics", "/stats", "Tokens, costs and requests over time, by model."),
+    thing("What Bragnan costs", "/stats", "Its price: Bragnan is free and open source, with no subscription to pay or to cancel for someone who runs it on their own server. What costs money is the server and the providers of models, each paid directly: Statistics says what the requests cost. When a hosting service runs this Bragnan, the plan, its price, the invoices and how to stop are in Administration, Subscription, for its owner."),
     thing("Import from another assistant", "/account/import", "Brings memories, conversations, automations (paused), tasks, skills, files and keys of another assistant, shows them before, counts them after, and keeps the original archive. What an import brought can be taken away again, whole, from the same screen. Until the first request, a button under the greeting opens it: I come from another assistant."),
     thing("Backups of one's own data", "/account/backups", "Everything the person has at one moment, encrypted on the server: one more on request, others by themselves before an import, before it is undone and before going back. Going back to one asks for the password on the screen and backs up the present first."),
     thing("Health", "/health", "The state of the server and of each part, and what to do when one is wrong. What Bragnan tried several times and gave up is there, with a button to try it again."),
@@ -280,7 +283,7 @@ pub const THINGS: &[Thing] = &[
     thing("Models on this server", "/admin/local-models", "Installs, downloads and removes models that run on this server, without a provider.").needs(Needs::Part(Part::LocalModels)).role(Capability::Models),
     thing("Backups and optional parts", "/admin/server", "Backups now or every night, which ones are kept, going back to one for everybody, antivirus, voice, code sandbox, email addresses, how much memory each service of Bragnan may take, restarting Bragnan or the server itself. Only a person can restore a backup, change that memory or restart either, from that screen.").role(Capability::Server),
     thing("Server activity", "/admin/work", "What the server uses (processor, memory, disk, graphics cards, each part), what fills its disk and when it would be full, and everything it works on, for everybody, with what takes longer than it should; only a person can stop something, from that screen.").role(Capability::Server),
-    thing("Updates", "/admin/updates", "New versions, what they change, installing one; which ones install themselves, and at what time.").role(Capability::Server),
+    thing("Updates", "/admin/updates", "New versions, what they change, installing one; which ones install themselves, and at what time: the settings auto_updates and update_channel, which propose_setting fills in on a card. Only the screen says whether there is a new version and installs one.").role(Capability::Server),
     thing("Ways out for everyone", "/admin/shared-ways-out", "A VPN or a proxy that serves all members, for sites that refuse the address of this server. Tailscale and WireGuard need the “Tunnels” part, installed in Administration, Server.").role(Capability::Server),
     thing("Domains and proxies", "/admin/network", "Which proxies are trusted for the visitors' addresses (Cloudflare is recognised), and what private servers may be reached.").role(Capability::Server),
 ];
@@ -340,9 +343,14 @@ impl Person<'_> {
         let state = match self.state(t) {
             State::Ready => "ready".to_owned(),
             State::Off(f) => match f.set_up_in() {
-                Some((_, path)) if admin(f) => {
-                    format!("not set up; the person can do it, on [its screen]({path})")
-                }
+                Some((_, path)) if admin(f) => match f.part() {
+                    Some(_) => format!(
+                        "not installed; when they want it, call request_feature `{}` at once: the person is an \
+                         administrator and accepts it on a card, or on [its screen]({path})",
+                        f.as_str()
+                    ),
+                    None => format!("not set up; the person can do it, on [its screen]({path})"),
+                },
                 Some(_) => format!(
                     "not set up; ask the administrators for it with request_feature `{}`",
                     f.as_str()
@@ -350,7 +358,15 @@ impl Person<'_> {
                 None => format!("off; ask for it with request_feature `{}`", f.as_str()),
             },
             State::NotSetUp(p) => match p.proposed_as() {
-                Some(id) => format!("not installed; propose it with propose_setting `{id}`"),
+                Some(id) => format!(
+                    "not installed; when they want it, call propose_setting `{id}` at once, without asking \
+                     first: the card is the question{}",
+                    if self.has.has(Capability::Server) {
+                        ", and this person, an administrator, answers it"
+                    } else {
+                        ""
+                    }
+                ),
                 None if known_to(t.path, self.has) => {
                     format!("not set up; the person can do it, on [its screen]({})", t.path)
                 }
@@ -519,27 +535,10 @@ fn known_to(path: &str, has: Capabilities) -> bool {
 
 /// The features that `query` names, best first; none when no word of it is known.
 pub fn find(query: &str) -> Vec<&'static Thing> {
-    let words: Vec<String> = query
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|w| w.chars().count() > 2)
-        .map(str::to_lowercase)
-        .collect();
-    let mut found: Vec<(usize, &Thing)> = THINGS
-        .iter()
-        .map(|t| {
-            let (name, about) = (t.name.to_lowercase(), t.about.to_lowercase());
-            let score = words
-                .iter()
-                // "calendars" finds "calendar".
-                .map(|w| w.strip_suffix('s').unwrap_or(w))
-                .map(|w| 3 * usize::from(name.contains(w)) + usize::from(about.contains(w)))
-                .sum();
-            (score, t)
-        })
-        .filter(|(n, _)| *n > 0)
-        .collect();
-    found.sort_by_key(|(n, _)| std::cmp::Reverse(*n));
-    found.into_iter().map(|(_, t)| t).take(MOST).collect()
+    lookup::best(THINGS, query, MOST, |t| (t.name.into(), t.about.into()))
+        .into_iter()
+        .map(|(_, t)| t)
+        .collect()
 }
 
 /// Features described in one answer.
