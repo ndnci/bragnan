@@ -95,6 +95,7 @@ export const SCENE_OF_TOOL = {
   find_files: "find",
   read_file: "read",
   write_file: "write",
+  write_office_file: "write",
   drive_list: "find",
   drive_search: "find",
   drive_read: "read",

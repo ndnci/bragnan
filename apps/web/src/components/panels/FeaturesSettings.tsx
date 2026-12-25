@@ -4,6 +4,7 @@ import { Alert, Button, SegmentedControl, Switch, TextInput } from "@mantine/cor
 import {
   IconApi,
   IconEar,
+  IconFileTypePpt,
   IconHammer,
   IconLink,
   IconMicrophone,
@@ -35,6 +36,7 @@ const ICONS: Record<string, Icon> = {
   wake_phrase: IconEar,
   openai_api: IconApi,
   answer_links: IconLink,
+  office_files: IconFileTypePpt,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

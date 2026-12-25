@@ -3839,6 +3839,15 @@
     "scanInfo": {
       "infected": "Een malwarescan heeft dit bestand gemarkeerd: het kan niet worden geopend, gedownload of gedeeld.",
       "pending": "Het bestand wordt gecontroleerd op malware."
+    },
+    "office": {
+      "sheets": "Bladen",
+      "page": "Voorbeeld van {name}",
+      "rows": "De eerste {shown} van de {total} regels worden getoond. Download het bestand om ze allemaal te zien.",
+      "failed": "Dit bestand kan hier niet worden weergegeven. Download het om het te openen.",
+      "approximate": "Dit voorbeeld is dicht bij het bestand, maar niet exact: lettertypen en pagina-einden kunnen afwijken in Word, Excel of PowerPoint.",
+      "loading": "Bestand wordt gelezen…",
+      "empty": "Dit blad is leeg."
     }
   },
   "storage": {
@@ -9940,6 +9949,7 @@
       "mail_send": "Verstuur een e-mail",
       "read_file": "Lees een bestand in Bestanden",
       "write_file": "Een tekstbestand schrijven in Bestanden",
+      "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
       "remember": "Iets onthouden",
       "run_code": "Code uitvoeren",
@@ -10066,6 +10076,7 @@
       "mail_send": "Verzendt een e-mail vanaf je account, nadat je deze goedkeurt.",
       "read_file": "Leest de tekst van een van je bestanden.",
       "write_file": "Schrijft een tekstbestand in je Bestanden, of wijzigt er een.",
+      "write_office_file": "Schrijft een Word-, Excel- of PowerPoint-bestand in je Bestanden.",
       "recall": "Doorzoekt wat het onthoudt en je documenten.",
       "remember": "Bewaart een feit, een voorkeur of een beslissing over jou of mensen die je kent.",
       "run_code": "Voert een kort programma uit om te berekenen of te converteren, geïsoleerd en offline.",
@@ -10192,6 +10203,7 @@
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van jouw e-mailaccounts. Je ziet elk bericht en keurt het goed voordat het wordt verzonden.",
       "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden is opgeslagen, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Geen afbeeldingen, noch de plaatjes van gescande pagina's.",
       "write_file": "Schrijft een tekstbestand in je Bestanden (notities, Markdown, code, CSV, instellingen), of wijzigt een bestaand bestand, geheel of enkele passages. Elke wijziging is een nieuwe versie: de vorige wordt bewaard en je kunt er in Bestanden naar terugkeren. Het wijzigt nooit een bestand dat je via een link hebt gedeeld, een bestand in de prullenbak, of een bestand dat is gewijzigd sinds het werd gelezen. Niet voor PDF, office-documenten of afbeeldingen.",
+      "write_office_file": "Schrijft een Word-document, een Excel-werkmap of een PowerPoint-presentatie in je Bestanden, op deze server: er wordt niets naar elders gestuurd. De grafieken en formules kunnen later worden gewijzigd. Het gebruikt alleen afbeeldingen uit je Bestanden en weigert formules die een website, een ander bestand of een programma zouden bereiken. Het overschrijft alleen een bestand dat het zelf heeft geschreven, als een nieuwe versie: een van jouw bestanden wordt nooit overschreven.",
       "recall": "Doorzoekt wat het over jou onthoudt en de documenten die je het hebt gegeven, om te antwoorden met wat je het al hebt verteld. Elk resultaat komt met zijn bron.",
       "remember": "Bewaart een blijvend feit, voorkeur, beslissing of manier van doen, over jou of mensen die je kent. Een nieuwe waarde vervangt de oude, zoals een nieuwe stad. Wachtwoorden, kaartnummers en andere geheimen worden hier nooit bewaard, en je kunt alles in Herinnering corrigeren of wissen.",
       "run_code": "Voert een kort programma uit (Python, Node.js of Bash) om gegevens te berekenen, converteren of analyseren. Het is geïsoleerd: geen internet, geen toegang tot jouw bestanden behalve die eraan worden gegeven, en er wordt niets bewaard.",
@@ -11107,6 +11119,12 @@
         "about": "Een knop naast elk antwoord maakt een link die een kopie toont van het antwoord of van het hele gesprek, voor iedereen die de link heeft, zonder account. Hiervoor is een rol nodig die delen via link toestaat.",
         "value_on": "Aan: mensen wier rol het toestaat, kunnen links maken",
         "value_off": "Uit: er wordt geen link gemaakt en bestaande links openen niets"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- en PowerPoint-bestanden",
+        "about": "Bragnan schrijft Word-documenten, Excel-werkmappen en PowerPoint-presentaties in de Bestanden van de persoon die erom vraagt, op deze server en zonder de sandbox. Uitgeschakeld blijven reeds geschreven bestanden behouden en worden nog steeds getoond in Bestanden.",
+        "value_on": "Aan: mensen kunnen erom vragen",
+        "value_off": "Uit: Bragnan schrijft alleen tekstbestanden"
       },
       "home_layout": {
         "name": "Indeling van het startscherm",

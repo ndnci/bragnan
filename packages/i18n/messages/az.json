@@ -3839,6 +3839,15 @@
     "scanInfo": {
       "infected": "Zərərli proqram skanı bu faylı işarələdi: onu açmaq, yükləmək və ya paylaşmaq mümkün deyil.",
       "pending": "Fayl zərərli proqram üçün yoxlanılır."
+    },
+    "office": {
+      "sheets": "Vərəqlər",
+      "page": "{name} faylının ön izləməsi",
+      "rows": "Cəmi {total} sətirdən ilk {shown} sətir göstərilir. Hamısını görmək üçün faylı yükləyin.",
+      "failed": "Bu fayl burada göstərilə bilmədi. Açmaq üçün onu yükləyin.",
+      "approximate": "Bu ön izləmə fayla yaxındır, dəqiq deyil: şriftlər və səhifə sonları Word, Excel və ya PowerPoint-də fərqlənə bilər.",
+      "loading": "Fayl oxunur…",
+      "empty": "Bu vərəq boşdur."
     }
   },
   "storage": {
@@ -9940,6 +9949,7 @@
       "mail_send": "E-poçt göndər",
       "read_file": "Fayllarda faylı oxu",
       "write_file": "Fayllarda mətn faylı yaz",
+      "write_office_file": "Word, Excel və ya PowerPoint faylı yazın",
       "recall": "Yaddaşda axtar",
       "remember": "Bir şeyi xatırla",
       "run_code": "Kodu işə sal",
@@ -10066,6 +10076,7 @@
       "mail_send": "Hesabınızdan e-poçt göndərir, siz təsdiq etdikdən sonra.",
       "read_file": "Fayllarınızdan birinin mətnini oxuyur.",
       "write_file": "Fayllarınızda mətn faylı yazır və ya birini dəyişir.",
+      "write_office_file": "Fayllarınızda Word, Excel və ya PowerPoint faylı yazır.",
       "recall": "Xatırladıqlarını və sənədlərinizi axtarır.",
       "remember": "Sizin və ya tanıdığınız insanlar haqqında bir fakt, üstünlük və ya qərarı saxlayır.",
       "run_code": "Hesablama və ya çevirmə üçün qısa proqram işlədir, təcrid olunmuş və oflayn.",
@@ -10192,6 +10203,7 @@
       "mail_send": "E-poçt hesablarınızdan birindən yeni e-poçt göndərir və ya cavab verir. Hər mesajı görür və göndərilməzdən əvvəl təsdiq edirsiniz.",
       "read_file": "Mesajınıza əlavə edilmiş və ya Fayllarınızda saxlanılan faylın mətnini oxuyur, uzun olduqda bir neçə hissədə: mətn faylları, PDF, Word, Excel və PowerPoint fayllarının və e-poçtların mətni, bu serverdə öz prosesində çıxarılır. Şəkillər və ya skan edilmiş səhifələrin şəkilləri deyil.",
       "write_file": "Fayllarınızda mətn faylı yazır (qeydlər, Markdown, kod, CSV, parametrlər) və ya mövcud olan birini tamamilə və ya bir neçə hissəni dəyişir. Hər dəyişiklik yeni bir versiyadır: əvvəlki saxlanılır və siz Fayllarda ona qayıda bilərsiniz. Heç vaxt link ilə paylaşdığınız, zibil qutusundakı və ya oxunduqdan sonra dəyişən faylı dəyişmir. PDF, ofis sənədləri və ya şəkillər üçün deyil.",
+      "write_office_file": "Fayllarınızda, bu serverdə Word sənədi, Excel iş kitabı və ya PowerPoint təqdimatı yazır: heç bir yerə heç nə göndərilmir. Onun diaqramları və düsturları sonradan dəyişdirilə bilər. Yalnız Fayllarınızdakı şəkillərdən istifadə edir və vebsayta, başqa fayla və ya proqrama çatan düsturları rədd edir. O, yalnız özünün yazdığı faylı yeni versiya kimi yenidən yazır: sizin fayllarınızdan heç biri üzərinə yazılmır.",
       "recall": "Sizin haqqınızda və ona verdiyiniz sənədlər haqqında xatırladıqlarını axtarır, artıq söylədiklərinizlə cavab vermək üçün. Hər nəticə mənbəyi ilə gəlir.",
       "remember": "Sizin və ya tanıdığınız insanlar haqqında davamlı bir fakt, üstünlük, qərar və ya iş üsulunu saxlayır. Yeni dəyər köhnəsini əvəz edir, məsələn, yeni şəhər. Parollar, kart nömrələri və digər sirlər heç vaxt burada saxlanmır və Yaddaşda hər şeyi düzəldə və ya silə bilərsiniz.",
       "run_code": "Məlumatları hesablamaq, çevirmək və ya təhlil etmək üçün qısa bir proqram (Python, Node.js və ya Bash) işlədir. Təcrid olunub: internet yoxdur, ona verilənlər istisna olmaqla fayllarınıza giriş yoxdur və sonra heç nə saxlanmır.",
@@ -11107,6 +11119,12 @@
         "about": "Hər cavabın yanındakı düymə, hesabı olmayan hər kəsə onun və ya bütün söhbətinin nüsxəsini göstərən bir bağlantı yaradır. Bu, bağlantı ilə paylaşma rolunu tələb edir.",
         "value_on": "Açıq: rolu buna icazə verən insanlar bağlantı yarada bilər",
         "value_off": "Bağlı: heç bir bağlantı yaradılmır və artıq yaradılanlar heç nə açmır"
+      },
+      "feature_office_files": {
+        "name": "Word, Excel və PowerPoint faylları",
+        "about": "Bragnan soruşan şəxsin Fayllarında, bu serverdə və qum qutusu olmadan Word sənədləri, Excel iş kitabları və PowerPoint təqdimatları yazır. Söndürüldükdə, artıq yazılmış olanlar qalır və hələ də Fayllarda göstərilir.",
+        "value_on": "Aktiv: insanlar onları istəyə bilər",
+        "value_off": "Deaktiv: Bragnan yalnız mətn faylları yazır"
       },
       "home_layout": {
         "name": "Ana ekranın tənzimlənməsi",

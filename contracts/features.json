@@ -75,6 +75,16 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "office_files",
+      "name": "Word, Excel and PowerPoint files",
+      "about": "Bragnan writes them in Files, without the sandbox",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["write_office_file"]
     }
   ]
 }

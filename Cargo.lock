@@ -513,6 +513,7 @@ dependencies = [
  "bragnan-net",
  "bragnan-notify",
  "bragnan-oauth",
+ "bragnan-office",
  "bragnan-providers",
  "bragnan-queue",
  "bragnan-sandbox",
@@ -527,9 +528,11 @@ dependencies = [
  "flate2",
  "futures-util",
  "getrandom 0.4.4",
+ "image",
  "jiff",
  "jsonschema",
  "psl",
+ "pulldown-cmark",
  "quick-xml",
  "reqwest",
  "rusqlite",
@@ -1246,6 +1249,21 @@ dependencies = [
  "utoipa",
  "uuid",
  "zeroize",
+]
+
+[[package]]
+name = "bragnan-office"
+version = "0.11.0"
+dependencies = [
+ "bragnan-memory",
+ "pulldown-cmark",
+ "quick-xml",
+ "rust_xlsxwriter",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "time",
+ "zip",
 ]
 
 [[package]]
@@ -5447,6 +5465,15 @@ dependencies = [
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-time",
+]
+
+[[package]]
+name = "rust_xlsxwriter"
+version = "0.107.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aa9eb129d2e27b0ae98885cabe9e6389acfd98c31181294552828b0c6907a248"
+dependencies = [
+ "zip",
 ]
 
 [[package]]

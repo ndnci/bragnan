@@ -231,6 +231,7 @@ pub const THINGS: &[Thing] = &[
     thing("First conversation", "/", "For someone who does not know where to begin: the button under the greeting, as long as they have no topic (`/start` in the terminal's chat). Bragnan asks a few short questions, says what it understood, saves it once they agree, puts what identifies them on their own card in Memory, People, and offers what to start with. Later, they only have to say it: get to know me."),
     // What is kept.
     thing("Files", "/files", "Folders, versions, trash, favourites, automatic sorting, links to share a file. Text files (notes, Markdown, code, .env) are edited in place."),
+    thing("Word, Excel and PowerPoint files", "/files", "Written by write_office_file in the person's Files: documents, workbooks with formulas and charts, presentations with notes, in one of five looks. They are shown under the answer and in Files, and are changed in Word, Excel, PowerPoint or LibreOffice. A file of the person is never written over; one is changed with its layout kept in the workshop.").needs(Needs::Switch("office_files")).role(Capability::Write),
     thing("Sharing an answer by link", "/account/sessions", "Beside the copy button of an answer, Share by link: anyone who has the link reads a copy of this answer, or of its whole conversation, without an account, until it expires (90 days at most) or the person stops it. Later messages, files and pictures are not in it. A private conversation is not shared. The person makes the link, not you; those already made are listed there.").needs(Needs::Switch("answer_links")).role(Capability::ShareLinks),
     thing("Storage", "/account/storage", "How much of their space the person's files take. Administrators choose where everyone's files are kept in Administration, File storage."),
     thing("Memory", "/memory", "What Bragnan remembers, topics, people, documents and the graph of knowledge. All of it can be read, corrected and deleted."),
@@ -603,8 +604,12 @@ mod tests {
                 (true, 2) | (false, 0 | 1) => path,
                 _ => continue,
             };
-            // Where the account's sections start, and the pages before signing in.
-            if ["/account", "/login", "/setup", "/invite", "/import", "/connect"].contains(&first) {
+            // Where the account's sections start, and the pages read without an account.
+            if [
+                "/account", "/login", "/setup", "/invite", "/import", "/connect", "/shared",
+            ]
+            .contains(&first)
+            {
                 continue;
             }
             if !known(first) {

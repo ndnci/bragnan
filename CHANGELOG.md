@@ -39,6 +39,13 @@ its Conventional Commits.
   beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your
   connected services show. In the terminal: `bragnan requests share`.
 
+### Word, Excel and PowerPoint
+- **Ask Bragnan for a presentation, a budget or a letter, and get the file**: a Word document with its headings, tables and table of
+  contents, an Excel workbook with formulas, totals and charts, or a PowerPoint presentation with charts you can change and notes
+  for the one who speaks. Five looks to choose from. It works on every server, without the sandbox.
+- **They are shown** under the answer and in Files, without downloading them, and so are those you upload.
+- It never writes over a file of yours, and refuses formulas that would reach a website or another file.
+
 ### Features, in one list
 - **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What
   needs more than a switch has the way to its screen, and what cannot be changed says why. In the terminal: `bragnan features`,

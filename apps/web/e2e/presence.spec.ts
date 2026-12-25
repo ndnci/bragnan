@@ -2715,6 +2715,55 @@ async function fakeBucket(): Promise<{ endpoint: string; objects: Map<string, Bu
   return { endpoint: `http://127.0.0.1:${port}`, objects, close: () => server.close() };
 }
 
+test("files: Word, Excel and PowerPoint files are written, shown under the answer and in Files", async () => {
+  await page.goto("/");
+  const made = page.getByRole("list", { name: "What was created" });
+  const sheets = {
+    name: "Trip budget",
+    sheets: [
+      {
+        name: "Costs",
+        columns: [{ title: "What" }, { title: "Price", format: "money", currency: "€" }],
+        rows: [
+          ["Train", 88.5],
+          ["Hotel", 240],
+        ],
+        total: "Total",
+      },
+      { name: "Notes", columns: [{ title: "Note" }], rows: [["Book early"]] },
+    ],
+  };
+  await send(`A budget [[tool:write_office_file ${JSON.stringify(sheets)}]]`);
+  // The total is worked out in the file, and shown as money.
+  await expect(made.getByRole("cell", { name: /328\.50/ })).toBeVisible({ timeout: 30_000 });
+  await made.getByText("Notes", { exact: true }).click();
+  await expect(made.getByRole("cell", { name: "Book early" })).toBeVisible();
+
+  const slides = {
+    name: "Trip",
+    slides: [
+      { kind: "cover", title: "Four days in Lyon" },
+      { title: "What we see", points: ["The old town", "The two rivers"] },
+    ],
+  };
+  await send(`Slides [[tool:write_office_file ${JSON.stringify(slides)}]]`);
+  const deck = page.frameLocator('iframe[title="Preview of Trip.pptx"]');
+  await expect(deck.getByText("Four days in Lyon")).toBeVisible({ timeout: 30_000 });
+  await expect(deck.getByText("The two rivers")).toBeAttached();
+
+  const letter = { name: "Letter", document: { text: "# To the hotel\n\nWe arrive **late**." } };
+  await send(`A letter [[tool:write_office_file ${JSON.stringify(letter)}]]`);
+  const page1 = page.frameLocator('iframe[title="Preview of Letter.docx"]');
+  await expect(page1.getByText("To the hotel")).toBeVisible({ timeout: 30_000 });
+
+  await made.getByRole("button", { name: "Open the file: Letter.docx" }).click();
+  await expect(page.getByRole("heading", { name: "Letter.docx" })).toBeVisible();
+  await expect(
+    page.getByRole("dialog").frameLocator('iframe[title="Preview of Letter.docx"]').getByText("late"),
+  ).toBeVisible({ timeout: 30_000 });
+  await page.keyboard.press("Escape");
+});
+
 test("composer: attached files go to Files and the agent receives them", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.locator('form input[type="file"]').setInputFiles({

@@ -3839,6 +3839,15 @@
     "scanInfo": {
       "infected": "En skadlig programvara-skanning flaggade denna fil: den kan inte öppnas, laddas ner eller delas.",
       "pending": "Filen kontrolleras för skadlig programvara."
+    },
+    "office": {
+      "sheets": "Blad",
+      "page": "Förhandsvisning av {name}",
+      "rows": "De första {shown} raderna av {total} visas. Ladda ner filen för att se alla.",
+      "failed": "Den här filen kunde inte visas här. Ladda ner den för att öppna den.",
+      "approximate": "Den här förhandsvisningen är nära filen, men inte exakt: teckensnitt och sidbrytningar kan skilja sig i Word, Excel eller PowerPoint.",
+      "loading": "Läser filen…",
+      "empty": "Det här bladet är tomt."
     }
   },
   "storage": {
@@ -9940,6 +9949,7 @@
       "mail_send": "Skicka ett e-postmeddelande",
       "read_file": "Läs en fil i Filer",
       "write_file": "Skriv en textfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Sök i minnet",
       "remember": "Kom ihåg något",
       "run_code": "Kör kod",
@@ -10066,6 +10076,7 @@
       "mail_send": "Skickar ett e-postmeddelande från ditt konto, efter att du godkänt det.",
       "read_file": "Läser texten i en av dina filer.",
       "write_file": "Skriver en textfil i dina Filer, eller ändrar en.",
+      "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i dina Filer.",
       "recall": "Söker i det den kommer ihåg och dina dokument.",
       "remember": "Behåller ett faktum, en preferens eller ett beslut om dig eller personer du känner.",
       "run_code": "Kör ett kort program för att beräkna eller konvertera, isolerat och offline.",
@@ -10192,6 +10203,7 @@
       "mail_send": "Skickar ett nytt e-postmeddelande eller ett svar från ett av dina e-postkonton. Du ser varje meddelande och godkänner det innan det skickas.",
       "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller sparad i dina Filer, i flera delar när den är lång: textfiler, och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherad på denna server i en egen process. Inte bilder, inte heller bilder från skannade sidor.",
       "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som finns där, helt eller några avsnitt. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen eller en som ändrats sedan den lästes. Inte för PDF, kontorsdokument eller bilder.",
+      "write_office_file": "Skriver ett Word-dokument, en Excel-arbetsbok eller en PowerPoint-presentation i dina Filer, på den här servern: ingenting skickas någonstans. Dess diagram och formler kan ändras i efterhand. Den använder endast bilder från dina Filer, och vägrar formler som skulle nå en webbplats, en annan fil eller ett program. Den skriver bara om en fil som den själv har skrivit, som en ny version: en av dina skrivs aldrig över.",
       "recall": "Söker i det den kommer ihåg om dig och de dokument du har gett den, för att svara med vad du redan har berättat. Varje resultat kommer med sin källa.",
       "remember": "Behåller en bestående uppgift, preferens, beslut eller arbetssätt, om dig eller personer du känner. Ett nytt värde ersätter det gamla, till exempel en ny stad. Lösenord, kortnummer och andra hemligheter sparas aldrig här, och du kan rätta eller radera allt i Minne.",
       "run_code": "Kör ett kort program (Python, Node.js eller Bash) för att beräkna, konvertera eller analysera data. Det är isolerat: inget internet, ingen åtkomst till dina filer förutom de som ges till det, och inget sparas efteråt.",
@@ -11107,6 +11119,12 @@
         "about": "En knapp bredvid varje svar skapar en länk som visar en kopia av svaret, eller av hela konversationen, för alla som har länken, utan att de behöver ett konto. Det kräver en roll som får dela via länk.",
         "value_on": "På: personer vars roll tillåter det kan skapa länkar",
         "value_off": "Av: ingen länk skapas, och redan skapade länkar öppnar inget"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- och PowerPoint-filer",
+        "about": "Bragnan skriver Word-dokument, Excel-arbetsböcker och PowerPoint-presentationer i Filer för den som frågar, på den här servern och utan sandlådan. När den är avstängd, förblir de redan skrivna kvar och visas fortfarande i Filer.",
+        "value_on": "På: personer kan be om dem",
+        "value_off": "Av: Bragnan skriver endast textfiler"
       },
       "home_layout": {
         "name": "Layout för startsidan",
