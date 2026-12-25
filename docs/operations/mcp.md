@@ -33,7 +33,8 @@ take the whole window. Its tools are marked **With a screen** in the list, and t
 screens**. The page is the server's own code, so it is kept apart from Bragnan: it gets the result it was made for, not
 your conversation, and has no cookie, camera, microphone or position. What it wants to change asks you first, a message it writes
 waits in the message box until you send it, and a link is shown before it opens. The phone app and the terminal give the link to
-the answer. Design: ADR-0165.
+the answer. An administrator can turn screens off for everyone in **Administration → Features**: results are then text only, and
+those kept earlier are no longer shown. Design: ADR-0165.
 
 **Servers that say what happens.** Some servers announce events: a new incident, a new order, a table that is booked
 (the extension MCP Events). An automation can start from one: in Automations, choose **On an event**, then **When something

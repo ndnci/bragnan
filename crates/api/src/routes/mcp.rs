@@ -477,7 +477,7 @@ pub async fn events(
     let access = McpAccess {
         private_origins: std::sync::Arc::new(state.cfg.mcp_private.clone()),
         oauth: state.oauth.clone(),
-        sandbox: None,
+        ..Default::default()
     };
     let all = service_events::list(&state.db, &state.envelope, &access, ctx.scope(), id).await?;
     Ok(Json(EventsDto {

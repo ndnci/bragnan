@@ -275,7 +275,8 @@ answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
 read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
-tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result"
+tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
+mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest"
 # Those the helpers of a big request can have, the recommended one first (ADR-0161).
 HELPERS_BROWSERS="text light same"
 # How the home screen can be arranged (contracts/layouts.json).

@@ -5,6 +5,7 @@ import { ApiError } from "@bragnan/sdk";
 import { IconAppWindow, IconArrowsMaximize, IconArrowsMinimize } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { useOffered } from "@/lib/access";
 import { callFromMcpScreen, mcpScreenPage, useMcpScreen, type McpScreen } from "@/lib/api";
 import {
   MAX_IN_FLIGHT,
@@ -34,6 +35,11 @@ type Pending = { resolve: (yes: boolean) => void } & (
  * through the person's rules, what it writes waits in the message box, and what it opens is shown first.
  */
 export function ServerScreen({ id }: { id: string }) {
+  // Turned off by the administrator: the answer has its text.
+  return useOffered("mcp_screens") ? <Shown id={id} /> : null;
+}
+
+function Shown({ id }: { id: string }) {
   const t = useTranslations("run.screen");
   const { data, error } = useMcpScreen(id);
   if (error)

@@ -288,6 +288,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_read_scans",
       "options.units.feature_office_files",
       "options.units.feature_tasks_alone",
+      "options.units.feature_mcp_screens",
     ],
   },
   {

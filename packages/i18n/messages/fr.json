@@ -11344,6 +11344,12 @@
         "about": "L’assistant commence automatiquement les tâches que les gens lui laissent, une à la fois pour chaque personne, et les informe quand ils peuvent lire le résultat.",
         "value_on": "Activé : une tâche laissée à Bragnan est effectuée sans redemander",
         "value_off": "Désactivé : une tâche peut seulement être marquée pour Bragnan, et rien ne commence automatiquement"
+      },
+      "feature_mcp_screens": {
+        "name": "Écrans des services connectés",
+        "about": "Un service connecté (MCP) peut afficher son résultat dans une page dédiée sous la réponse : une carte, un plan, un tableau. Cette page ne contient que ce résultat, et toute modification demande d’abord votre accord.",
+        "value_on": "Activé : la page s’affiche sous la réponse",
+        "value_off": "Désactivé : les résultats sont affichés sous forme de texte, et les écrans précédents sont masqués"
       }
     },
     "amounts": {

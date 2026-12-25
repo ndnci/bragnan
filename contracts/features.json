@@ -114,6 +114,15 @@
       "default": true,
       "section": "features",
       "tools": ["take_task"]
+    },
+    {
+      "id": "mcp_screens",
+      "name": "Screens of connected services",
+      "about": "A connected service may show its result in a page of its own under the answer, kept apart from the rest",
+      "group": "access",
+      "switch": "own",
+      "default": true,
+      "section": "features"
     }
   ]
 }

@@ -11344,6 +11344,12 @@
         "about": "Köməkçi insanların ona buraxdığı tapşırıqları özü başlayır, hər bir şəxs üçün bir-bir, və onlara nəticəni nə vaxt oxuya biləcəklərini deyir.",
         "value_on": "Aktiv: Bragnana buraxılmış tapşırıq təkrar soruşmadan yerinə yetirilir",
         "value_off": "Deaktiv: tapşırıq yalnız Bragnan üçün qeyd edilə bilər və heç bir şey özü başlamır"
+      },
+      "feature_mcp_screens": {
+        "name": "Qoşulmuş xidmətlərin ekranları",
+        "about": "Qoşulmuş xidmət (MCP) öz nəticəsini cavabın altında ayrıca səhifədə göstərə bilər: xəritə, plan, lövhə. Bu səhifə yalnız bu nəticəni alır və dəyişdirmək istədiyi şey üçün əvvəlcə şəxsdən soruşur.",
+        "value_on": "Aktiv: səhifə cavabın altında göstərilir",
+        "value_off": "Deaktiv: nəticələr mətn kimi göstərilir və əvvəlki ekranlar gizlədilir"
       }
     },
     "amounts": {

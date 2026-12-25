@@ -339,7 +339,8 @@ async fn an_answer_is_shared_by_link_unless_it_is_off() {
             "morning_brief",
             "read_scans",
             "office_files",
-            "tasks_alone"
+            "tasks_alone",
+            "mcp_screens"
         ]),
         "{me}"
     );

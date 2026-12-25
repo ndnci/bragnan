@@ -56,6 +56,15 @@ fn names(sites: &Sites) -> Vec<String> {
     out
 }
 
+/// Those kept before the administrator turned screens off are no longer shown: the answer has its text.
+fn offered(state: &AppState) -> Result<(), Error> {
+    if state.cfg.features.has(screens::FEATURE) {
+        Ok(())
+    } else {
+        Err(Error::not_found())
+    }
+}
+
 #[utoipa::path(get, operation_id = "getMcpScreen", path = "/api/v1/mcp/screens/{id}", tag = "mcp",
     params(("id" = Uuid, Path)),
     responses((status = 200, body = ScreenDto), (status = 404, body = Problem)))]
@@ -64,6 +73,7 @@ pub async fn get(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<ScreenDto>> {
+    offered(&state)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let s = screens::get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
@@ -89,6 +99,7 @@ pub async fn page(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<impl IntoResponse> {
+    offered(&state)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let (html, policy) = screens::page(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
@@ -156,6 +167,7 @@ pub async fn call(
     Path(id): Path<Uuid>,
     Json(body): Json<CallBody>,
 ) -> ApiResult<Json<CallDto>> {
+    offered(&state)?;
     let scope = ctx.scope();
     // A page can ask without end: it is stopped here, whatever the number of screens.
     if !state
@@ -176,6 +188,7 @@ pub async fn call(
         private_origins: std::sync::Arc::new(state.cfg.mcp_private.clone()),
         oauth: state.oauth.clone(),
         sandbox: super::mcp::programs_sandbox(&state, scope).await?,
+        ..Default::default()
     };
     let called = call_from_screen(
         &state.db,

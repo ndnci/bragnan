@@ -648,6 +648,23 @@ async fn a_server_shows_its_result_in_a_screen_that_calls_its_tools() {
         assert!(call(scope, tool, args, true).await.is_err(), "{tool}");
     }
 
+    // The administrator turned screens off: the same call answers with its text alone.
+    let off = mcp::McpAccess {
+        no_screens: true,
+        ..access.clone()
+    };
+    let text_only = mcp::registry_for(&db, ada, &Registry::builtin(), &off).await;
+    let plain = run_job(
+        &db,
+        ada,
+        "Which tables are free now? [[tool:mcp_notes_show_plan {}]]",
+    )
+    .await;
+    run(&db, &text_only, &plain).await;
+    let (step, content) = last_tool_result(&db, ada, plain.run_id).await;
+    assert_eq!(step, "succeeded");
+    assert!(content.starts_with("Result from the MCP server"), "{content}");
+
     // The server is removed: its screens go with it, the request stays.
     let mut tx = db.scoped(ada).await.unwrap();
     let server = servers::list(&mut tx).await.unwrap().remove(0);

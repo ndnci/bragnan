@@ -11344,6 +11344,12 @@
         "about": "The assistant begins by itself the tasks people leave to it, one at a time for each person, and tells them when they can read the result.",
         "value_on": "On: a task left to Bragnan is done without asking again",
         "value_off": "Off: a task can only be marked for Bragnan, and nothing begins by itself"
+      },
+      "feature_mcp_screens": {
+        "name": "Screens of connected services",
+        "about": "A connected service (MCP) may show its result in a page of its own under the answer: a map, a plan, a board. That page only gets this result, and what it wants to change asks the person first.",
+        "value_on": "On: the page is shown under the answer",
+        "value_off": "Off: results are shown as text, and earlier screens are hidden"
       }
     },
     "amounts": {
@@ -12169,6 +12175,7 @@
       "manager_restart": "Restarting Bragnan",
       "manager_uninstall": "Removing a part of the server",
       "manager_update": "Update of Bragnan",
+      "mcp_events": "Asking connected services what is new",
       "memory_embed": "Preparing the memory search",
       "memory_ingest": "Reading a file for the memory",
       "memory_install_model": "Installing the memory search model",

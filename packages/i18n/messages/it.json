@@ -11344,6 +11344,12 @@
         "about": "L'assistente avvia automaticamente le attività che le persone gli lasciano, una alla volta per ogni persona, e le avvisa quando possono leggere il risultato.",
         "value_on": "Attivo: un'attività lasciata a Bragnan viene eseguita senza ulteriori richieste",
         "value_off": "Disattivo: un'attività può solo essere contrassegnata per Bragnan, e nulla viene avviato automaticamente"
+      },
+      "feature_mcp_screens": {
+        "name": "Schermate dei servizi connessi",
+        "about": "Un servizio connesso (MCP) può mostrare il suo risultato in una pagina propria sotto la risposta: una mappa, una pianta, una bacheca. Quella pagina riceve solo questo risultato, e per ciò che vuole modificare chiede prima il consenso alla persona.",
+        "value_on": "Attivo: la pagina viene mostrata sotto la risposta",
+        "value_off": "Disattivo: i risultati vengono mostrati come testo e le schermate precedenti sono nascoste"
       }
     },
     "amounts": {

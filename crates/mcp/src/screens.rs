@@ -12,6 +12,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use uuid::Uuid;
 
+/// The switch of the instance (`contracts/features.json`).
+pub const FEATURE: &str = "mcp_screens";
+
 /// The name of the extension, in what a client says it can do.
 pub const EXTENSION: &str = "io.modelcontextprotocol/ui";
 /// The only kind of page there is.

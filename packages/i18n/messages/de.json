@@ -11344,6 +11344,12 @@
         "about": "Der Assistent beginnt von selbst mit den Aufgaben, die ihm überlassen werden, eine nach der anderen für jede Person, und teilt ihnen mit, wann sie das Ergebnis lesen können.",
         "value_on": "Ein: Eine Bragnan überlassene Aufgabe wird ohne erneute Nachfrage erledigt",
         "value_off": "Aus: Eine Aufgabe kann nur für Bragnan markiert werden, und es beginnt nichts von selbst."
+      },
+      "feature_mcp_screens": {
+        "name": "Bildschirme verbundener Dienste",
+        "about": "Ein verbundener Dienst (MCP) kann sein Ergebnis auf einer eigenen Seite unter der Antwort anzeigen: eine Karte, ein Plan, eine Tafel. Diese Seite erhält nur dieses Ergebnis, und was sie ändern möchte, fragt zuerst die Person.",
+        "value_on": "Ein: Die Seite wird unter der Antwort angezeigt",
+        "value_off": "Aus: Ergebnisse werden als Text angezeigt, und frühere Bildschirme werden ausgeblendet"
       }
     },
     "amounts": {

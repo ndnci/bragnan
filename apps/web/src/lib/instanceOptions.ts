@@ -66,6 +66,7 @@ export const OPTION_CARDS = {
     "feature_read_scans",
     "feature_office_files",
     "feature_tasks_alone",
+    "feature_mcp_screens",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [

@@ -11344,6 +11344,12 @@
         "about": "Assistenten påbörjar på egen hand de uppgifter som människor lämnar till den, en i taget för varje person, och meddelar dem när de kan läsa resultatet.",
         "value_on": "På: en uppgift som lämnats till Bragnan utförs utan att fråga igen",
         "value_off": "Av: en uppgift kan endast markeras för Bragnan, och ingenting påbörjas på egen hand"
+      },
+      "feature_mcp_screens": {
+        "name": "Skärmar för anslutna tjänster",
+        "about": "En ansluten tjänst (MCP) kan visa sitt resultat på en egen sida under svaret: en karta, en plan, en tavla. Den sidan visar endast detta resultat, och om den vill ändra något frågar den personen först.",
+        "value_on": "På: sidan visas under svaret",
+        "value_off": "Av: resultat visas som text, och tidigare skärmar är dolda"
       }
     },
     "amounts": {

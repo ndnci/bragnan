@@ -537,7 +537,7 @@ impl Process {
                 .with_service_events(bragnan_agent::tools::mcp::McpAccess {
                     private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                     oauth: oauth.clone(),
-                    sandbox: None,
+                    ..Default::default()
                 })
                 .with_github(bragnan_github::Settings::from_config(cfg))
                 .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
@@ -566,6 +566,7 @@ impl Process {
                 private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
                 oauth: oauth.clone(),
                 sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+                no_screens: !cfg.features.has(bragnan_mcp::screens::FEATURE),
             }),
         })
         .register(bragnan_agent::approvals::ExpireApprovals)

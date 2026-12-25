@@ -11344,6 +11344,12 @@
         "about": "Asistan, insanların kendisine bıraktığı görevleri, her kişi için birer birer kendi kendine başlatır ve sonucu ne zaman okuyabileceklerini onlara söyler.",
         "value_on": "Açık: Bragnan'a bırakılan bir görev, tekrar sormadan yapılır",
         "value_off": "Kapalı: bir görev yalnızca Bragnan için işaretlenebilir ve hiçbir şey kendi kendine başlamaz"
+      },
+      "feature_mcp_screens": {
+        "name": "Bağlı hizmetlerin ekranları",
+        "about": "Bağlı bir hizmet (MCP), sonucunu yanıtın altında kendi sayfasında gösterebilir: bir harita, bir plan, bir pano. Bu sayfa yalnızca bu sonucu alır ve değiştirmek istediği şey için önce kişiye sorar.",
+        "value_on": "Açık: sayfa yanıtın altında gösterilir",
+        "value_off": "Kapalı: sonuçlar metin olarak gösterilir ve önceki ekranlar gizlenir"
       }
     },
     "amounts": {

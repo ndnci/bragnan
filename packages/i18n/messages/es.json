@@ -11344,6 +11344,12 @@
         "about": "El asistente inicia por sí mismo las tareas que las personas le dejan, una a la vez por persona, y les avisa cuando pueden leer el resultado.",
         "value_on": "Activado: una tarea dejada a Bragnan se realiza sin preguntar de nuevo",
         "value_off": "Desactivado: una tarea solo puede marcarse para Bragnan, y nada comienza por sí mismo"
+      },
+      "feature_mcp_screens": {
+        "name": "Pantallas de servicios conectados",
+        "about": "Un servicio conectado (MCP) puede mostrar su resultado en una página propia debajo de la respuesta: un mapa, un plano, un tablero. Esa página solo obtiene este resultado, y lo que quiere cambiar le pregunta primero a la persona.",
+        "value_on": "Activado: la página se muestra debajo de la respuesta",
+        "value_off": "Desactivado: los resultados se muestran como texto y las pantallas anteriores están ocultas"
       }
     },
     "amounts": {

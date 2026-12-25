@@ -11344,6 +11344,12 @@
         "about": "O assistente inicia sozinho as tarefas que as pessoas lhe deixam, uma de cada vez para cada pessoa, e avisa-as quando podem ler o resultado.",
         "value_on": "Ativado: uma tarefa deixada para Bragnan é feita sem perguntar novamente",
         "value_off": "Desativado: uma tarefa só pode ser marcada para Bragnan, e nada é iniciado sozinho"
+      },
+      "feature_mcp_screens": {
+        "name": "Ecrãs de serviços ligados",
+        "about": "Um serviço ligado (MCP) pode mostrar o seu resultado numa página própria sob a resposta: um mapa, um plano, um quadro. Essa página obtém apenas este resultado, e, se desejar alterar algo, pede primeiro à pessoa.",
+        "value_on": "Ativado: a página é exibida sob a resposta",
+        "value_off": "Desativado: os resultados são exibidos como texto e os ecrãs anteriores ficam ocultos"
       }
     },
     "amounts": {

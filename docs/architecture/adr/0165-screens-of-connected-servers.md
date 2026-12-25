@@ -39,6 +39,9 @@ conversation, to act for the person, to send what it sees elsewhere, or to pass 
 8. **The web app shows the pages.** The phone app and the terminal say that there is one and give the link to the answer:
    nothing there keeps such a page as far from the rest as a browser does.
 
+An administrator turns screens off with `feature_mcp_screens`, on by default: no page is read any more, results are text,
+and those kept earlier are not served.
+
 Removing a server removes its pages and its screens; deleting a request removes its screens.
 
 ## Consequences

@@ -110,6 +110,8 @@ pub struct McpAccess {
     pub private_origins: Arc<Vec<String>>,
     pub oauth: bragnan_oauth::Clients,
     pub sandbox: Option<bragnan_sandbox::client::SandboxClient>,
+    /// The administrator turned off the screens of servers (`mcp_screens`): results stay text.
+    pub no_screens: bool,
 }
 
 /// Opens a session with a server of the person of `scope`, signed in as they set it. `known`: the revision of the
@@ -162,7 +164,7 @@ impl McpTool {
             tool: t.name.clone(),
             output_schema: t.output_schema.clone(),
             protocol: server.protocol_version.clone(),
-            screen: t.screen.clone(),
+            screen: t.screen.clone().filter(|_| !access.no_screens),
             access: access.clone(),
         }
     }

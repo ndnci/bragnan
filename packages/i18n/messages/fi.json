@@ -11344,6 +11344,12 @@
         "about": "Avustaja aloittaa itsestään tehtävät, jotka ihmiset jättävät sille, yksi kerrallaan jokaiselle henkilölle, ja kertoo heille, milloin he voivat lukea tuloksen.",
         "value_on": "Päällä: Bragnanille jätetty tehtävä tehdään kysymättä uudelleen",
         "value_off": "Pois: tehtävä voidaan vain merkitä Bragnanille, eikä mikään ala itsestään"
+      },
+      "feature_mcp_screens": {
+        "name": "Yhdistettyjen palveluiden näytöt",
+        "about": "Yhdistetty palvelu (MCP) voi näyttää tuloksensa omalla sivullaan vastauksen alla: kartta, suunnitelma, taulu. Tämä sivu saa vain tämän tuloksen, ja se, mitä se haluaa muuttaa, kysyy ensin sinulta.",
+        "value_on": "Päällä: sivu näytetään vastauksen alla",
+        "value_off": "Pois: tulokset näytetään tekstinä, ja aiemmat näytöt piilotetaan"
       }
     },
     "amounts": {

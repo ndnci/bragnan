@@ -11344,6 +11344,12 @@
         "about": "De assistent start zelfstandig de taken die mensen aan hem overlaten, één voor één per persoon, en vertelt hen wanneer ze het resultaat kunnen lezen.",
         "value_on": "Aan: een taak overgelaten aan Bragnan wordt uitgevoerd zonder opnieuw te vragen",
         "value_off": "Uit: een taak kan alleen worden gemarkeerd voor Bragnan, en er start niets vanzelf"
+      },
+      "feature_mcp_screens": {
+        "name": "Schermen van gekoppelde diensten",
+        "about": "Een gekoppelde dienst (MCP) kan het resultaat tonen op een eigen pagina onder het antwoord: een kaart, een plan, een bord. Die pagina krijgt alleen dit resultaat, en wat het wil wijzigen vraagt het eerst aan de persoon.",
+        "value_on": "Aan: de pagina wordt onder het antwoord getoond",
+        "value_off": "Uit: resultaten worden als tekst getoond en eerdere schermen worden verborgen"
       }
     },
     "amounts": {

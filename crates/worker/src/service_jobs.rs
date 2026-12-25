@@ -24,6 +24,7 @@ impl Events {
                 oauth: oauth.clone(),
                 // Only services with an address are followed.
                 sandbox: None,
+                no_screens: true,
             },
         }
     }

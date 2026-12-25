@@ -3,6 +3,7 @@
 import { Alert, Button, SegmentedControl, Switch, TextInput } from "@mantine/core";
 import {
   IconApi,
+  IconAppWindow,
   IconChecklist,
   IconEar,
   IconFileTypePpt,
@@ -43,6 +44,7 @@ const ICONS: Record<string, Icon> = {
   read_scans: IconScan,
   office_files: IconFileTypePpt,
   tasks_alone: IconChecklist,
+  mcp_screens: IconAppWindow,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */
