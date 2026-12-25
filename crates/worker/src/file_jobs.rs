@@ -95,6 +95,12 @@ impl Handler for Purge {
             if recordings > 0 {
                 tracing::info!(recordings, "browser recordings past their retention deleted");
             }
+            let sites = bragnan_agent::browser_sites::expire(ctx.db().system())
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
+            if sites > 0 {
+                tracing::info!(sites, "sites unused for long forgotten by the browser");
+            }
             let p = bragnan_files::purge(ctx.db().system(), &stores, OffsetDateTime::now_utc(), days)
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?;

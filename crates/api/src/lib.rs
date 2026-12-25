@@ -336,6 +336,10 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/server", get(routes::server::get_server))
         .route("/admin/server/use", get(routes::work::get_use))
         .route(
+            "/admin/server/disk",
+            get(routes::disk::get_disk).post(routes::disk::read_disk),
+        )
+        .route(
             "/admin/install-count",
             get(routes::install_count::get_install_count),
         )
@@ -681,6 +685,13 @@ pub fn router(state: AppState) -> Router {
             get(routes::browser::get_settings).put(routes::browser::set_settings),
         )
         .route("/browser/recordings", delete(routes::browser::delete_recordings))
+        .route(
+            "/browser/sites",
+            get(routes::browser::list_sites)
+                .put(routes::browser::set_sites)
+                .delete(routes::browser::forget_sites),
+        )
+        .route("/browser/sites/{id}", delete(routes::browser::forget_site))
         .route(
             "/voice/settings",
             get(routes::voice::get_settings).put(routes::voice::set_settings),

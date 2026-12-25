@@ -7416,6 +7416,21 @@
     "gone": "There is no picture any more: the request ended, or it was too long ago.",
     "privacy": "The last picture only, as your assistant received it. It is deleted when the request ends."
   },
+  "browserSites": {
+    "title": "Sites that remember you",
+    "intro": "When you sign in to a site in your assistant's browser, you stay signed in for its next requests, as in your own browser.",
+    "keep": "Stay signed in from one request to the next",
+    "keepHelp": "What each site leaves (its cookies) is encrypted on this server, given back to that site only, and never shown to the model. A private request neither uses it nor adds to it. A site unused for {$browserSiteDays} days is forgotten.",
+    "off": "Turn off and forget",
+    "offConfirm": "Every site in the list is forgotten, and you sign in again the next time. Turn this off?",
+    "list": "Where you may be signed in",
+    "none": "No site yet. The first one appears after your assistant opens a page for you.",
+    "used": "Opened {ago}",
+    "forget": "Forget {site}",
+    "forgetAll": "Forget all",
+    "forgetAllConfirm": "Forget every site in the list? You sign in again the next time.",
+    "more": "Show all ({count})"
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "What your assistant keeps of the pages it opens for you.",
@@ -11509,6 +11524,33 @@
         "otherInfo": "Another program of this server. Bragnan does not run it and cannot stop it."
       }
     },
+    "disk": {
+      "title": "What fills the disk",
+      "readAt": "Measured {ago}",
+      "reading": "Measuring…",
+      "never": "Not measured yet",
+      "again": "Measure now",
+      "parts": {
+        "files": "Files",
+        "trash": "Trash",
+        "database": "Database",
+        "backups": "Backups",
+        "models": "Models on this server",
+        "images": "Programs",
+        "rest": "Everything else"
+      },
+      "about": {
+        "images": "The images Docker keeps to run programs: those of Bragnan and of anything else on this server.",
+        "rest": "The system, what other programs keep, and what Bragnan cannot tell apart."
+      },
+      "noManager": "Backups, models and programs are only counted when the manager is installed, in Administration, Server.",
+      "month": "The last 30 days",
+      "used": "Used",
+      "chart": "Used over the last 30 days: from {from} to {to}",
+      "tomorrow": "The disk is measured every day: from tomorrow, a chart shows here where it is going.",
+      "full": "{count, plural, one {At this pace, full in about # day} other {At this pace, full in about # days}}",
+      "soon": "{count, plural, =0 {At this pace, the disk is full today.} one {At this pace, the disk is full in about # day.} other {At this pace, the disk is full in about # days.}} Empty the trash, keep fewer backups, or give the server a larger disk."
+    },
     "kinds": {
       "agent_approval_expire": "Closing a question nobody answered",
       "agent_research": "Deep research",
@@ -11555,6 +11597,7 @@
       "robot_step": "Training a robot",
       "sandbox_build_image": "Preparing a kit",
       "server_backup_nightly": "Starting the backup of the night",
+      "server_disk": "Measuring what fills the disk",
       "tasks_reminders": "Task reminders",
       "teaching_follow": "Following a small model that learns",
       "teaching_write": "Writing examples for a small model",

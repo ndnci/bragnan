@@ -10,6 +10,8 @@
 pub mod backups;
 pub mod client;
 pub use client::ManagerClient;
+pub mod disk;
+pub use disk::Held;
 pub mod install;
 pub mod job;
 pub mod memory;

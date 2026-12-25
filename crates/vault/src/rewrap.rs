@@ -38,6 +38,7 @@ pub const ENCRYPTED_TABLES: &[(&str, &str)] = &[
     ("github_attempts", "github.attempt"),
     ("github_accounts", "github.tokens"),
     ("chat_links", "chat.destination"),
+    ("browser_sites", "browser.site"),
 ];
 
 /// Number of secrets per key version, for `bragnan vault status` and the health center.

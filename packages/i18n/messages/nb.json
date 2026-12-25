@@ -7416,6 +7416,21 @@
     "gone": "Det er ikke noe bilde lenger: forespørselen ble avsluttet, eller det var for lenge siden.",
     "privacy": "Kun det siste bildet, slik assistenten din mottok det. Det slettes når forespørselen avsluttes."
   },
+  "browserSites": {
+    "title": "Nettsteder som husker deg",
+    "intro": "Når du logger inn på et nettsted i assistentens nettleser, forblir du innlogget for dens neste forespørsler, akkurat som i din egen nettleser.",
+    "keep": "Forbli innlogget fra én forespørsel til den neste",
+    "keepHelp": "Det hvert nettsted etterlater seg (informasjonskapslene) er kryptert på denne serveren, gis kun tilbake til det nettstedet, og vises aldri til modellen. En privat forespørsel bruker det ikke og legger heller ikke til noe. Et nettsted som ikke har vært i bruk på {$browserSiteDays} dager, blir glemt.",
+    "off": "Slå av og glem",
+    "offConfirm": "Alle nettstedene i listen blir glemt, og du logger inn igjen neste gang. Slå av?",
+    "list": "Hvor du kan være innlogget",
+    "none": "Ingen nettsteder ennå. Det første dukker opp etter at assistenten din åpner en side for deg.",
+    "used": "Åpnet {ago}",
+    "forget": "Glem {site}",
+    "forgetAll": "Glem alle",
+    "forgetAllConfirm": "Glemme alle nettstedene i listen? Du logger inn igjen neste gang.",
+    "more": "Vis alle ({count})"
+  },
   "browserSettings": {
     "title": "Nettleser",
     "intro": "Hva assistenten din beholder av sidene den åpner for deg.",
@@ -11509,6 +11524,33 @@
         "otherInfo": "Et annet program på denne serveren. Bragnan kjører det ikke og kan ikke stoppe det."
       }
     },
+    "disk": {
+      "title": "Hva fyller disken",
+      "readAt": "Målt {ago}",
+      "reading": "Måler…",
+      "never": "Ikke målt ennå",
+      "again": "Mål nå",
+      "parts": {
+        "files": "Filer",
+        "trash": "Papirkurv",
+        "database": "Database",
+        "backups": "Sikkerhetskopier",
+        "models": "Modeller på denne serveren",
+        "images": "Programmer",
+        "rest": "Alt annet"
+      },
+      "about": {
+        "images": "Bildene Docker holder for å kjøre programmer: de til Bragnan og alt annet på denne serveren.",
+        "rest": "Systemet, hva andre programmer holder, og hva Bragnan ikke kan skille."
+      },
+      "noManager": "Sikkerhetskopier, modeller og programmer telles bare når manageren er installert, i Administrasjon, Server.",
+      "month": "De siste 30 dagene",
+      "used": "Brukt",
+      "chart": "Brukt de siste 30 dagene: fra {from} til {to}",
+      "tomorrow": "Disken måles hver dag: fra i morgen vises et diagram her som viser hvor det går.",
+      "full": "{count, plural, one {I dette tempoet, full om omtrent # dag} other {I dette tempoet, full om omtrent # dager}}",
+      "soon": "{count, plural, =0 {I dette tempoet er disken full i dag.} one {I dette tempoet er disken full om omtrent # dag.} other {I dette tempoet er disken full om omtrent # dager.}} Tøm søpla, behold færre sikkerhetskopier, eller gi serveren en større disk."
+    },
     "kinds": {
       "agent_approval_expire": "Lukker et spørsmål ingen svarte på",
       "agent_research": "Dyp forskning",
@@ -11555,6 +11597,7 @@
       "robot_step": "Trener en robot",
       "sandbox_build_image": "Forbereder et sett",
       "server_backup_nightly": "Starter nattens sikkerhetskopi",
+      "server_disk": "Måler hva som fyller disken",
       "tasks_reminders": "Oppgavepåminnelser",
       "teaching_follow": "Følger en liten modell som lærer",
       "teaching_write": "Skriver eksempler for en liten modell",

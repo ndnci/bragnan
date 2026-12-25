@@ -7416,6 +7416,21 @@
     "gone": "Der er ikke noget billede mere: anmodningen sluttede, eller det var for længe siden.",
     "privacy": "Kun det sidste billede, som din assistent modtog det. Det slettes, når anmodningen slutter."
   },
+  "browserSites": {
+    "title": "Sites, der husker dig",
+    "intro": "Når du logger ind på et site i din assistents browser, forbliver du logget ind til dens næste anmodninger, ligesom i din egen browser.",
+    "keep": "Forbliv logget ind fra én anmodning til den næste",
+    "keepHelp": "Det, hvert site efterlader (dets cookies), krypteres på denne server, gives kun tilbage til det pågældende site og vises aldrig til modellen. En privat anmodning bruger det ikke og føjer ikke noget til det. Et site, der ikke er brugt i {$browserSiteDays} dage, glemmes.",
+    "off": "Slå fra og glem",
+    "offConfirm": "Alle sites på listen glemmes, og du logger ind igen næste gang. Slå fra?",
+    "list": "Hvor du muligvis er logget ind",
+    "none": "Intet site endnu. Det første vises, efter din assistent åbner en side for dig.",
+    "used": "Åbnet {ago}",
+    "forget": "Glem {site}",
+    "forgetAll": "Glem alle",
+    "forgetAllConfirm": "Glem alle sites på listen? Du logger ind igen næste gang.",
+    "more": "Vis alle ({count})"
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "Hvad din assistent gemmer fra de sider, den åbner for dig.",
@@ -11509,6 +11524,33 @@
         "otherInfo": "Et andet program på denne server. Bragnan kører det ikke og kan ikke stoppe det."
       }
     },
+    "disk": {
+      "title": "Hvad fylder disken",
+      "readAt": "Målt {ago}",
+      "reading": "Måler…",
+      "never": "Ikke målt endnu",
+      "again": "Mål nu",
+      "parts": {
+        "files": "Filer",
+        "trash": "Papirkurv",
+        "database": "Database",
+        "backups": "Sikkerhedskopier",
+        "models": "Modeller på denne server",
+        "images": "Programmer",
+        "rest": "Alt andet"
+      },
+      "about": {
+        "images": "Billederne som Docker gemmer for at køre programmer: dem fra Bragnan og fra alt andet på denne server.",
+        "rest": "Systemet, hvad andre programmer gemmer, og hvad Bragnan ikke kan skelne."
+      },
+      "noManager": "Sikkerhedskopier, modeller og programmer tælles kun, når manageren er installeret, under Administration, Server.",
+      "month": "De sidste 30 dage",
+      "used": "Brugt",
+      "chart": "Brugt over de sidste 30 dage: fra {from} til {to}",
+      "tomorrow": "Disken måles hver dag: fra i morgen viser et diagram her, hvor den er på vej hen.",
+      "full": "{count, plural, one {Med denne hastighed, fuld om cirka # dag} other {Med denne hastighed, fuld om cirka # dage}}",
+      "soon": "{count, plural, =0 {Med denne hastighed er disken fuld i dag.} one {Med denne hastighed er disken fuld om cirka # dag.} other {Med denne hastighed er disken fuld om cirka # dage.}} Tøm affaldet, behold færre sikkerhedskopier, eller giv serveren en større disk."
+    },
     "kinds": {
       "agent_approval_expire": "Lukning af et spørgsmål, som ingen besvarede",
       "agent_research": "Dybdegående research",
@@ -11555,6 +11597,7 @@
       "robot_step": "Træning af en robot",
       "sandbox_build_image": "Forberedelse af et kit",
       "server_backup_nightly": "Start af nattens backup",
+      "server_disk": "Måler hvad der fylder disken",
       "tasks_reminders": "Opgavereminders",
       "teaching_follow": "Overvågning af en lille model, der lærer",
       "teaching_write": "Skrivning af eksempler til en lille model",

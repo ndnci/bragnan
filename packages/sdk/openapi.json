@@ -3637,6 +3637,61 @@
         }
       }
     },
+    "/api/v1/admin/server/disk": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getServerDisk",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerDisk"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Reads it again now; the answer says that it is being read.",
+        "operationId": "readServerDisk",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerDisk"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/server/jobs": {
       "post": {
         "tags": [
@@ -8779,6 +8834,102 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/browser/sites": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "The sites that remember the caller in the assistant's browser. What they left is never shown.",
+        "operationId": "listBrowserSites",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserSitesDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "setBrowserSites",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrowserSitesUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserSitesDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Forgets every site: the assistant is signed in nowhere any more.",
+        "operationId": "forgetBrowserSites",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForgottenSites"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/browser/sites/{id}": {
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "forgetBrowserSite",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -36376,6 +36527,61 @@
           }
         }
       },
+      "BrowserSiteDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "site",
+          "used_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "site": {
+            "type": "string",
+            "description": "Its name, such as `example.com`."
+          },
+          "used_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the assistant last opened it (RFC 3339)."
+          }
+        }
+      },
+      "BrowserSitesDto": {
+        "type": "object",
+        "required": [
+          "keep",
+          "sites"
+        ],
+        "properties": {
+          "keep": {
+            "type": "boolean",
+            "description": "Whether sites remember the person from one request to the next."
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrowserSiteDto"
+            },
+            "description": "The last used first."
+          }
+        }
+      },
+      "BrowserSitesUpdate": {
+        "type": "object",
+        "required": [
+          "keep"
+        ],
+        "properties": {
+          "keep": {
+            "type": "boolean",
+            "description": "`false` also forgets every site."
+          }
+        }
+      },
       "BrowserStateDto": {
         "type": "object",
         "required": [
@@ -41404,6 +41610,19 @@
             "minimum": 0
           },
           "sources": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "ForgottenSites": {
+        "type": "object",
+        "required": [
+          "forgotten"
+        ],
+        "properties": {
+          "forgotten": {
             "type": "integer",
             "format": "int64",
             "minimum": 0
@@ -53781,6 +54000,89 @@
           "running": {
             "type": "boolean",
             "description": "Its container runs (and is healthy, when it says so)."
+          }
+        }
+      },
+      "ServerDisk": {
+        "type": "object",
+        "required": [
+          "parts",
+          "days",
+          "reading"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerDiskDay"
+            },
+            "description": "The last thirty days, the oldest first; a day nobody read is absent."
+          },
+          "full_in_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "In how many days it is full, going on like this; absent when it does not fill, or not within a year."
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerDiskPart"
+            },
+            "description": "What takes room, the largest first and the rest last."
+          },
+          "read_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When it was last read; absent before the first time."
+          },
+          "reading": {
+            "type": "boolean",
+            "description": "It is being read now."
+          }
+        }
+      },
+      "ServerDiskDay": {
+        "type": "object",
+        "required": [
+          "day",
+          "used_bytes",
+          "total_bytes"
+        ],
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "total_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "used_bytes": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ServerDiskPart": {
+        "type": "object",
+        "required": [
+          "kind",
+          "bytes"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`files`, `trash`, `database`, `backups`, `models`, `images`, and `rest`: all that is of no kind."
           }
         }
       },

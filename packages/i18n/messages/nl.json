@@ -7416,6 +7416,21 @@
     "gone": "Er is geen afbeelding meer: het verzoek is beëindigd, of het was te lang geleden.",
     "privacy": "Alleen de laatste afbeelding, zoals je assistent deze ontving. Deze wordt verwijderd wanneer het verzoek eindigt."
   },
+  "browserSites": {
+    "title": "Sites die je onthouden",
+    "intro": "Wanneer je inlogt op een site in de browser van je assistent, blijf je ingelogd voor de volgende verzoeken, net als in je eigen browser.",
+    "keep": "Blijf ingelogd van het ene verzoek naar het volgende",
+    "keepHelp": "Wat elke site achterlaat (zijn cookies) wordt versleuteld op deze server, alleen aan die site teruggegeven, en nooit aan het model getoond. Een privéverzoek gebruikt het niet en voegt er niets aan toe. Een site die {$browserSiteDays} dagen niet is gebruikt, wordt vergeten.",
+    "off": "Uitschakelen en vergeten",
+    "offConfirm": "Alle sites in de lijst worden vergeten en je logt de volgende keer opnieuw in. Uitschakelen?",
+    "list": "Waar je mogelijk bent ingelogd",
+    "none": "Nog geen site. De eerste verschijnt nadat je assistent een pagina voor je opent.",
+    "used": "Geopend {ago}",
+    "forget": "{site} vergeten",
+    "forgetAll": "Alles vergeten",
+    "forgetAllConfirm": "Alle sites in de lijst vergeten? Je logt de volgende keer opnieuw in.",
+    "more": "Alles tonen ({count})"
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "Wat je assistent bewaart van de pagina's die hij voor je opent.",
@@ -11509,6 +11524,33 @@
         "otherInfo": "Een ander programma van deze server. Bragnan voert het niet uit en kan het niet stoppen."
       }
     },
+    "disk": {
+      "title": "Wat de schijf vult",
+      "readAt": "Gemeten {ago}",
+      "reading": "Meten…",
+      "never": "Nog niet gemeten",
+      "again": "Nu meten",
+      "parts": {
+        "files": "Bestanden",
+        "trash": "Prullenbak",
+        "database": "Database",
+        "backups": "Back-ups",
+        "models": "Modellen op deze server",
+        "images": "Programma's",
+        "rest": "Al het andere"
+      },
+      "about": {
+        "images": "De afbeeldingen die Docker bewaart om programma's uit te voeren: die van Bragnan en van al het andere op deze server.",
+        "rest": "Het systeem, wat andere programma's bewaren, en wat Bragnan niet kan onderscheiden."
+      },
+      "noManager": "Back-ups, modellen en programma's worden alleen geteld als de manager is geïnstalleerd, in Beheer, Server.",
+      "month": "De laatste 30 dagen",
+      "used": "Gebruikt",
+      "chart": "Gebruik in de laatste 30 dagen: van {from} tot {to}",
+      "tomorrow": "De schijf wordt elke dag gemeten: vanaf morgen laat een grafiek hier zien hoe hij volloopt.",
+      "full": "{count, plural, one {In dit tempo over ongeveer # dag vol} other {In dit tempo over ongeveer # dagen vol}}",
+      "soon": "{count, plural, =0 {In dit tempo is de schijf vandaag vol.} one {In dit tempo is de schijf over ongeveer # dag vol.} other {In dit tempo is de schijf over ongeveer # dagen vol.}} Maak de prullenbak leeg, bewaar minder back-ups, of geef de server een grotere schijf."
+    },
     "kinds": {
       "agent_approval_expire": "Een vraag sluiten die niemand beantwoordde",
       "agent_research": "Diepgaand onderzoek",
@@ -11555,6 +11597,7 @@
       "robot_step": "Een robot trainen",
       "sandbox_build_image": "Een kit voorbereiden",
       "server_backup_nightly": "De nachtback-up starten",
+      "server_disk": "Meten wat de schijf vult",
       "tasks_reminders": "Taakherinneringen",
       "teaching_follow": "Een klein model volgen dat leert",
       "teaching_write": "Voorbeelden schrijven voor een klein model",

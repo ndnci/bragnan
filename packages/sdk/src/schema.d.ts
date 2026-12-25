@@ -1104,6 +1104,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/server/disk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getServerDisk"];
+        put?: never;
+        /** Reads it again now; the answer says that it is being read. */
+        post: operations["readServerDisk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/server/jobs": {
         parameters: {
             query?: never;
@@ -2754,6 +2771,40 @@ export interface paths {
         put: operations["setBrowserSettings"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/browser/sites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The sites that remember the caller in the assistant's browser. What they left is never shown. */
+        get: operations["listBrowserSites"];
+        put: operations["setBrowserSites"];
+        post?: never;
+        /** Forgets every site: the assistant is signed in nowhere any more. */
+        delete: operations["forgetBrowserSites"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/browser/sites/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["forgetBrowserSite"];
         options?: never;
         head?: never;
         patch?: never;
@@ -11185,6 +11236,27 @@ export interface components {
             /** Format: int32 */
             retention_days: number;
         };
+        BrowserSiteDto: {
+            /** Format: uuid */
+            id: string;
+            /** @description Its name, such as `example.com`. */
+            site: string;
+            /**
+             * Format: date-time
+             * @description When the assistant last opened it (RFC 3339).
+             */
+            used_at: string;
+        };
+        BrowserSitesDto: {
+            /** @description Whether sites remember the person from one request to the next. */
+            keep: boolean;
+            /** @description The last used first. */
+            sites: components["schemas"]["BrowserSiteDto"][];
+        };
+        BrowserSitesUpdate: {
+            /** @description `false` also forgets every site. */
+            keep: boolean;
+        };
         BrowserStateDto: {
             /** @description `agent` or `person` (who drives the page); absent without a browser. */
             control?: string | null;
@@ -12938,6 +13010,10 @@ export interface components {
             messages: number;
             /** Format: int64 */
             sources: number;
+        };
+        ForgottenSites: {
+            /** Format: int64 */
+            forgotten: number;
         };
         FoundRequest: {
             /** Format: uuid */
@@ -17303,6 +17379,38 @@ export interface components {
             installed: boolean;
             /** @description Its container runs (and is healthy, when it says so). */
             running: boolean;
+        };
+        ServerDisk: {
+            /** @description The last thirty days, the oldest first; a day nobody read is absent. */
+            days: components["schemas"]["ServerDiskDay"][];
+            /**
+             * Format: int32
+             * @description In how many days it is full, going on like this; absent when it does not fill, or not within a year.
+             */
+            full_in_days?: number | null;
+            /** @description What takes room, the largest first and the rest last. */
+            parts: components["schemas"]["ServerDiskPart"][];
+            /**
+             * Format: date-time
+             * @description When it was last read; absent before the first time.
+             */
+            read_at?: string | null;
+            /** @description It is being read now. */
+            reading: boolean;
+        };
+        ServerDiskDay: {
+            /** Format: date */
+            day: string;
+            /** Format: int64 */
+            total_bytes: number;
+            /** Format: int64 */
+            used_bytes: number;
+        };
+        ServerDiskPart: {
+            /** Format: int64 */
+            bytes: number;
+            /** @description `files`, `trash`, `database`, `backups`, `models`, `images`, and `rest`: all that is of no kind. */
+            kind: string;
         };
         ServerGpuUse: {
             /** Format: int64 */
@@ -22295,6 +22403,60 @@ export interface operations {
             };
         };
     };
+    getServerDisk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerDisk"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readServerDisk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerDisk"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     startServerJob: {
         parameters: {
             query?: never;
@@ -26345,6 +26507,94 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listBrowserSites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserSitesDto"];
+                };
+            };
+        };
+    };
+    setBrowserSites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrowserSitesUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserSitesDto"];
+                };
+            };
+        };
+    };
+    forgetBrowserSites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ForgottenSites"];
+                };
+            };
+        };
+    };
+    forgetBrowserSite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
