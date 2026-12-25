@@ -16774,6 +16774,63 @@
         }
       }
     },
+    "/api/v1/me/layouts/suggest": {
+      "post": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Asks the assistant which arrangements of the home screen suit what the person describes: a request of its\nown, private, without a tool, that knows nothing of the person and changes nothing. Its answer is a list, one\nline per arrangement: `- identifier: why it suits`, of `contracts/layouts.json`. Follow it, stop it and pay\nfor it as for any other; it is in no list, and deleted like private requests are.",
+        "operationId": "suggestLayouts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggestLayoutsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/pairings": {
       "get": {
         "tags": [
@@ -44530,6 +44587,14 @@
           }
         }
       },
+      "LayoutScreen": {
+        "type": "string",
+        "description": "The screen an arrangement is looked for.",
+        "enum": [
+          "wide",
+          "phone"
+        ]
+      },
       "LimitsRequest": {
         "type": "object",
         "description": "What changes in what a request may use; what is left out stays.",
@@ -56643,6 +56708,23 @@
           },
           "openrouter": {
             "$ref": "#/components/schemas/OpenRouterConnectInfo"
+          }
+        }
+      },
+      "SuggestLayoutsRequest": {
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "How the person would like their home screen, in their own words.",
+            "maxLength": 2000
+          },
+          "screen": {
+            "$ref": "#/components/schemas/LayoutScreen",
+            "description": "The screen it is for."
           }
         }
       },

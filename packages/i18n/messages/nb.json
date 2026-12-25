@@ -1156,6 +1156,12 @@
       },
       "change": "Endre",
       "search": "Søk etter en oppstilling",
+      "ask": {
+        "about": "Du kan også beskrive hva du liker, og deretter spørre Bragnan: den velger blant disse og sier hvorfor. Den bruker modellen din, som alle andre forespørsler.",
+        "working": "Bragnan ser på hvilken som passer deg…",
+        "suggested": "{count, plural, one {Bragnan foreslår denne.} other {Bragnan foreslår disse, den beste først.}}",
+        "all": "Vis dem alle"
+      },
       "filters": "Vis bare",
       "traits": {
         "one": "Ett svar om gangen",

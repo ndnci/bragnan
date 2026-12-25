@@ -114,3 +114,20 @@ export function findLayouts(
     );
   });
 }
+
+/**
+ * Those the assistant suggests (`POST /me/layouts/suggest`), line by line: `- classic: why it suits`. Lines still
+ * being written wait for their end; `rest` is what it said besides.
+ */
+export function suggestedLayouts(text: string, layouts: readonly Layout[]) {
+  const suggested: { layout: Layout; why: string }[] = [];
+  const rest: string[] = [];
+  for (const line of text.split("\n")) {
+    const m = /^\s*(?:[-*]|\d+[.)])?\s*[`*"]*([a-z]+(?:-[a-z]+)*)[`*"]*\s*[:：–]\s*(.+)$/.exec(line);
+    const layout = m && layouts.find((l) => l.id === m[1]);
+    if (layout) {
+      if (!suggested.some((s) => s.layout === layout)) suggested.push({ layout, why: m[2]!.trim() });
+    } else if (line.trim() && !/^\s*[-*]?\s*[`*"]*[a-z-]*$/.test(line)) rest.push(line.trim());
+  }
+  return { suggested, rest: rest.join("\n") };
+}

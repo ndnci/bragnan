@@ -34,6 +34,10 @@ to read the whole conversation as it went, by scrolling. Nobody should lose what
 - **The choice shows what it offers**: a window with an address of its own (`/account/general/layouts`), a card for each,
   a search, and only the filters that tell some of them apart. A card shows a picture of the app itself, which opens as large as the screen. Who prefers the
   drawings has them instead, in that browser.
+- **Bragnan helps to choose** (`POST /me/layouts/suggest`): the person writes what they like, and it says which
+  arrangements suit them and why. It is a private request made for that alone, as for finding a past one (ADR-0119): it is
+  told the arrangements, knows nothing of the person, has no tool, and costs, stops and is limited like any other. It
+  changes nothing: its answer is shown as the cards of what it suggests, and the person chooses.
 - **The pictures are never out of date, nor in the repository.** The capture of the screens takes each arrangement in
   both themes with a conversation that is the same each time (`layout-*` on the `screenshots` branch), and the image of the web
   app is built with the latest (`scripts/screenshots/layouts.sh`). A server without internet access has them too. An arrangement
@@ -52,7 +56,8 @@ to read the whole conversation as it went, by scrolling. Nobody should lose what
   are read or grow. The browsers do this by themselves in different ways, and one not at all: it is done by hand in all of
   them (`lib/threadPlace.ts`), without a library. The place is found again when the page is loaded again.
 - **An older question that cannot be read is said there, with a button.** It never asks again by itself (ADR-0127).
-- **Everywhere** (ADR-0111): on the screen, in the terminal (`bragnan settings set layout presence-thread`) and by asking.
+- **Everywhere** (ADR-0111): on the screen, in the terminal (`bragnan settings set layout presence-thread`,
+  `bragnan settings layouts --ask "like a messenger"`) and by asking.
 
 ## Consequences
 

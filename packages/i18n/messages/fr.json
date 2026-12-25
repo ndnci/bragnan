@@ -1156,6 +1156,12 @@
       },
       "change": "Modifier",
       "search": "Rechercher une disposition",
+      "ask": {
+        "about": "Vous pouvez aussi décrire ce que vous aimez, puis demander à Bragnan : il choisit parmi celles-ci et explique pourquoi. Il utilise votre modèle, comme toute autre demande.",
+        "working": "Bragnan cherche celle qui vous convient…",
+        "suggested": "{count, plural, one {Bragnan suggère celle-ci.} other {Bragnan suggère celles-ci, la meilleure en premier.}}",
+        "all": "Toutes les afficher"
+      },
       "filters": "Afficher uniquement",
       "traits": {
         "one": "Une réponse à la fois",

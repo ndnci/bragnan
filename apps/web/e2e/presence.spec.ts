@@ -479,9 +479,11 @@ test("agent run: Stop ends the answer being written, and keeps what was written"
   await expect(reply).not.toContainText("word2000");
 });
 
+/** An event of a request, as its stream tells it. */
+const event = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
+
 /** The request on screen, as its stream would tell it while these tools are under way. */
 async function underWay(id: string, tools: string[]) {
-  const event = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
   await page.route(`**/api/v1/runs/${id}/events/stream**`, (route) =>
     route.fulfill({
       contentType: "text/event-stream",
@@ -573,7 +575,6 @@ async function longTopic(id: string, count: number) {
       json: { context_id: run(0), title: "A long topic", requests, more: end > 200 },
     });
   });
-  const event = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
   await page.route("**/api/v1/runs/10000000-*/events/stream**", (route) => {
     const n = Number(/8000-0*(\d+)\//.exec(route.request().url())![1]);
     // Of different heights, which nobody knows before they are read.
@@ -619,6 +620,24 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect(choice.getByTestId("layout-presence")).toHaveCount(0);
   await choice.getByRole("searchbox").fill("nothing like this");
   await expect(cards).toHaveCount(0);
+  // In one's own words, Bragnan says which one suits and why; the person still chooses.
+  const suggestions = "**/api/v1/runs/*/events/stream**";
+  await page.route(suggestions, (route) =>
+    route.fulfill({
+      contentType: "text/event-stream",
+      body:
+        event("message.created", { role: "assistant", content: "- classic: It reads like a messenger." }) +
+        event("run.status", { status: "succeeded" }),
+    }),
+  );
+  await choice.getByRole("button", { name: "Ask Bragnan" }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(choice.getByTestId("layout-classic")).toContainText("It reads like a messenger.");
+  await page.unroute(suggestions);
+  await choice.getByRole("button", { name: "Show them all" }).click();
+  await choice.getByRole("searchbox").fill("");
+  await choice.getByText("The whole topic", { exact: true }).click();
+  await expect(cards).toHaveCount(LAYOUTS);
   // Escape closes this window, not the panel under it.
   await page.keyboard.press("Escape");
   await expect(choice).toHaveCount(0);

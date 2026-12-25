@@ -1156,6 +1156,12 @@
       },
       "change": "Ändra",
       "search": "Sök efter en layout",
+      "ask": {
+        "about": "Du kan också beskriva vad du gillar, och sedan fråga Bragnan: den väljer bland dessa och förklarar varför. Den använder din modell, precis som alla andra förfrågningar.",
+        "working": "Bragnan tittar på vilken som passar dig…",
+        "suggested": "{count, plural, one {Bragnan föreslår denna.} other {Bragnan föreslår dessa, den bästa först.}}",
+        "all": "Visa alla"
+      },
       "filters": "Visa endast",
       "traits": {
         "one": "Ett svar i taget",
