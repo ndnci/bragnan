@@ -12,10 +12,22 @@ to read the whole conversation as it went, by scrolling. Nobody should lose what
 ## Decision
 
 - **An arrangement is a structure of the home screen, chosen by each person** (`preferences.layout`), among those of
-  `contracts/layouts.json`, read by the server and the web app. Nobody's screen changes by itself: the first one of the
-  list, today's, is what a person has until they choose. The rest of the app is the same in all of them, and so are the
+  `contracts/layouts.json`, read by the server and the web app. The first one of the list is the screen everyone knew before
+  there was a choice, and what an instance starts with, so that an update changes nobody's screen. The rest of the app is the same in all of them, and so are the
   parts of the home screen: the message box, the cards of the requests, the answer and its steps are never copied.
-- **The first other one is a thread** (`presence-thread`): the sphere at the top, and under it every exchange of the
+- **An arrangement is a few traits, not a screen of its own**: `flow` (one answer, or a thread), `sphere`, `list` (the
+  requests beside the sphere, in a column, or behind a button) and `split` (what a wide screen puts side by side).
+  `lib/layouts.ts` says what they give for the width of the screen; `components/layouts/home.css` gives each part its room.
+  A correction of the answer or of the message box is then made once, for all of them. On a narrow screen nothing is side
+  by side, and each arrangement keeps its flow.
+- **The instance has one for who chose nothing** (`home_layout`, `BRAGNAN_HOME_LAYOUT`), set by those who set what the app
+  offers. A person's own choice is `instance` until they choose, so that a change of the administrators reaches them.
+- **The sphere, the live view and the steps are switches, whatever the arrangement.** `sphere` is `layout` until the
+  person says otherwise. Without it the 3D scene is not loaded, what it would project is a picture in the page, what it
+  would say is there too, and the guide shows the menu of the avatar, which has the same places.
+- **The choice shows what it offers**: a window with an address of its own (`/account/general/layouts`), a card for each,
+  a search, and only the filters that tell some of them apart. A card draws the arrangement from the `zones` of the contract.
+- **The thread is the home screen with every exchange** (`presence-thread`): the sphere at the top, and under it every exchange of the
   topic, one after the other. The request of the address stays the one the sphere speaks of, at its place among them.
 - **Only what is near the screen is read.** Each exchange keeps its question and its room; its answer is asked for
   within a screen or so of what is seen, and leaves the page further away. Once read, it is not asked for again until the
@@ -28,6 +40,6 @@ to read the whole conversation as it went, by scrolling. Nobody should lose what
 
 ## Consequences
 
-- Another arrangement is a line of the contract, its texts, and what draws it.
+- Another arrangement made of the same traits is a line of the contract, its texts and its room in `home.css`.
 - The phone app has a home screen of its own, which this choice does not change yet.
 - An exchange of the thread that is still at work shows its steps; its questions are answered by opening it.

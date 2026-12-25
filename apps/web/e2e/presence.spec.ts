@@ -1,4 +1,5 @@
 // Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
+import layouts from "../../../contracts/layouts.json";
 import AxeBuilder from "@axe-core/playwright";
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -539,6 +540,9 @@ test("home: the sphere projects what it is doing, which opens the real place, an
   await page.goto("/");
 });
 
+/** The arrangements of the home screen there are. */
+const LAYOUTS = layouts.layouts.length;
+
 /** A topic of `count` questions whose last one is the request `id`: the server gives 200 of them at a time. */
 async function longTopic(id: string, count: number) {
   const run = (n: number) => `10000000-0000-7000-8000-${String(n).padStart(12, "0")}`;
@@ -584,10 +588,31 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
     const kept = page.waitForResponse(
       (r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH" && r.ok(),
     );
-    await page.getByRole("combobox", { name: "Arrangement of the home screen" }).click();
-    await page.getByRole("option", { name: new RegExp(`^${name}`) }).click();
+    await page.getByTestId("home-layout").getByRole("button", { name: "Change" }).click();
+    await expect(page).toHaveURL(/\/account\/general\/layouts$/);
+    await page.getByRole("button", { name: `Choose: ${name}`, exact: true }).click();
     await kept;
+    await expect(page.locator(".layout-card[data-current]")).toContainText(name);
   };
+  // Found by its words or by what it does; the one on screen is marked.
+  await page.goto("/account/general/layouts");
+  const choice = page.getByTestId("layouts-window");
+  const cards = choice.locator(".layout-card");
+  await expect(cards).toHaveCount(LAYOUTS);
+  await expect(choice.locator(".layout-card[data-current]")).toHaveAttribute(
+    "data-testid",
+    "layout-presence",
+  );
+  await choice.getByText("The whole topic", { exact: true }).click();
+  await expect(choice.getByTestId("layout-presence")).toHaveCount(0);
+  await choice.getByRole("searchbox").fill("nothing like this");
+  await expect(cards).toHaveCount(0);
+  // Escape closes this window, not the panel under it.
+  await page.keyboard.press("Escape");
+  await expect(choice).toHaveCount(0);
+  await expect(page).toHaveURL(/\/account\/general$/);
+  await expect(page.getByTestId("home-layout")).toBeVisible();
+
   await arrange("Presence, as a thread");
   await page.goto("/");
   await send("Which boats leave in the morning?");
@@ -680,7 +705,28 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect.poll(left).toBeLessThanOrEqual(24);
   await expect(replies.last()).toContainText("at night");
   await page.unrouteAll({ behavior: "ignoreErrors" });
-  await arrange("Presence The sphere in the middle");
+  // Side by side, each part has its place as soon as the page is loaded: the requests in a column of the whole
+  // height, the conversation beside it, and the whole answer beside the conversation.
+  await arrange("Workbench");
+  await page.goto(`/requests/${id}`);
+  const rail = page.getByTestId("request-rail");
+  const answer = page.getByTestId("home-answer");
+  await expect(answer.getByTestId("agent-reply")).toContainText("at night");
+  const [column, middle, right] = await Promise.all(
+    [rail, thread, answer].map(async (part) => (await part.boundingBox())!),
+  );
+  expect(column!.height).toBe(page.viewportSize()!.height);
+  expect(middle!.x).toBeGreaterThanOrEqual(column!.x + column!.width);
+  expect(right!.x).toBeGreaterThanOrEqual(middle!.x + middle!.width);
+  // An earlier answer, from its first lines in the conversation.
+  await thread.getByTestId("thread-brief").first().click();
+  await expect(answer.getByTestId("agent-reply")).toContainText("morning");
+
+  // Back to what the instance starts with.
+  await page.goto("/account/general/layouts");
+  await page.getByRole("button", { name: "Do as the instance does" }).click();
+  await expect(page.getByTestId("layout-presence")).toHaveAttribute("data-current", "");
+  await expect(page.getByRole("button", { name: "Do as the instance does" })).toHaveCount(0);
   await page.goto("/");
 });
 

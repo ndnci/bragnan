@@ -15,10 +15,19 @@ its Conventional Commits.
   **Settings**.
 
 ### The home screen
-- **Read a whole conversation by scrolling.** In **My Bragnan → Profile → Arrangement of the home screen**, choose **Presence, as a
-  thread**: every question of the topic and its answer, one after the other, under the sphere. Earlier ones are read as you
-  scroll up, what you are reading does not move, and you find your place again when you load the page again. Nothing changes until you choose
-  it. You can also ask Bragnan for it, or write `bragnan settings set layout presence-thread`.
+- **Seven arrangements of the home screen, for you to choose.** **My Bragnan → Profile → Arrangement of the home screen** opens a window with
+  a drawing and a sentence for each, a search and filters. Nothing changes until you choose: yours stays the one you know.
+  - **Presence, as a thread**: every question of the topic and its answer under the sphere, read by scrolling.
+  - **Presence, wide**: the sphere, its steps and what it is doing on the left, a large answer on the right.
+  - **Classic**: your requests in a column that folds, the conversation as a thread.
+  - **Workbench**, with or without lines: your requests, the conversation in short bubbles, and on the right what Bragnan is doing now
+    with the whole answer under it.
+  - **Reading**: one large answer and nothing else.
+- **With or without the sphere, the live view and the steps.** Three switches in the same window, for every arrangement.
+- **Long conversations stay light.** A thread reads earlier answers as you scroll up, what you are reading does not move, and you find
+  your place again when you load the page again.
+- **What new members start with** is in Administration → Instance → Home screen (`BRAGNAN_HOME_LAYOUT`). You can also ask Bragnan for another
+  arrangement, or write `bragnan settings set layout classic`.
 
 ## 0.11.0 — 2026-12-25
 

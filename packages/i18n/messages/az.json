@@ -1106,11 +1106,48 @@
       "about": "Yalnız ana ekran dəyişir, daxil olduğunuz hər brauzerdə. Telefon tətbiqi özününkünü saxlayır.",
       "names": {
         "presence": "İştirak",
-        "presence-thread": "İştirak, söhbət lenti kimi"
+        "presence-thread": "İştirak, söhbət lenti kimi",
+        "presence-wide": "Varlıq, geniş",
+        "classic": "Klassik",
+        "workbench": "İş masası",
+        "workbench-flow": "İş masası, bir parça",
+        "focus": "Oxu"
       },
       "hints": {
         "presence": "Ortada kürə və bir dəfəyə bir cavab. Oxlar mövzunun digər suallarına gedir.",
-        "presence-thread": "Yuxarıda kürə. Onun altında mövzunun hər sualı və cavabı, bir-birinin ardınca: əvvəlkiləri oxumaq üçün yuxarı sürüşdürün."
+        "presence-thread": "Yuxarıda kürə. Onun altında mövzunun hər sualı və cavabı, bir-birinin ardınca: əvvəlkiləri oxumaq üçün yuxarı sürüşdürün.",
+        "presence-wide": "Geniş ekranda kürə, onun addımları və etdikləri solda qalır. Cavab üçün sağda bütün yer var.",
+        "classic": "Sorğularınız qatlanan sütunda, söhbət ortada bir ip kimi, mesaj qutusu onun altında. Kürə yoxdur.",
+        "workbench": "Sorğularınız, sonra söhbət qısa baloncuklarda. Sağda Bragnanın hazırda nə etdiyi və bir xəttin altında bütün cavab.",
+        "workbench-flow": "İş masası ilə eyni, xətlər olmadan: söhbət və cavab bir səhifədir.",
+        "focus": "Bir böyük cavab və başqa heç nə. Sorğularınız mesaj qutusunun üstündəki düymənin arxasındadır."
+      },
+      "change": "Dəyiş",
+      "search": "Bir tənzimləmə axtar",
+      "filters": "Yalnız göstər",
+      "traits": {
+        "one": "Bir dəfəyə bir cavab",
+        "thread": "Bütün mövzu",
+        "sphere": "Sfera ilə",
+        "noSphere": "Sfera olmadan",
+        "oneColumn": "Bir sütunda",
+        "sideBySide": "Yan-yana"
+      },
+      "current": "Cari",
+      "currentInfo": "Ana ekranınız hazırda bu şəkildə təşkil olunub.",
+      "ofInstance": "Burada standart",
+      "choose": "Seç",
+      "none": "Uyğun tənzimləmə yoxdur.",
+      "instanceHas": "Burada heç nə seçməyənlərin “{name}” var.",
+      "follow": "instansiyanın etdiyi kimi et",
+      "sphere": {
+        "label": "Kürə",
+        "help": "Düzülüşə görə ya var, ya yox. Onu apara bilərsiniz və ya olmayan yerdə kiçik birinə sahib ola bilərsiniz. Onun menyusunun açdıqları sizin şəklinizin menyusunda da var."
+      },
+      "options": "Hər düzülüşdə",
+      "preview": {
+        "label": "Etdiklərinin canlı görünüşü",
+        "help": "Bragnan işləyərkən nə etdiyini görürsünüz: axtarır, yazır, göndərir… Kürə onu yuxarıya proyeksiya edir. Kürə olmadan, səhifədə bir şəkildir. Cihazınız çəkir, server deyil."
       }
     },
     "currentDeviceInfo": "Hazırda istifadə etdiyiniz cihaz.",
@@ -1332,6 +1369,10 @@
       "pick": "Model seçin",
       "providerFirst": "Əvvəlcə bir provayder seçin",
       "none": "Bu provayder modellərinin siyahısını vermir: istədiyinizin adını yazın."
+    },
+    "stepsOpen": {
+      "label": "Cavabların üstündə addımlar",
+      "help": "Bragnanın bir sorğu üçün etdikləri, iş bitdikdən sonra cavabın yuxarısında açıq qalır."
     }
   },
   "subscription": {
@@ -2158,7 +2199,9 @@
     "notRead": "Əvvəlki suallar oxuna bilmədi.",
     "again": "Yenidən cəhd edin",
     "failed": "Bu sorğu tamamlana bilmədi. Təfərrüatları səbəbini göstərir.",
-    "stopped": "Siz bu sorğunu dayandırdınız."
+    "stopped": "Siz bu sorğunu dayandırdınız.",
+    "beside": "Cavab yanındadır",
+    "show": "Bu cavabı göstər"
   },
   "views": {
     "drawing": "Çəkilir…",
@@ -10990,6 +11033,17 @@
         "build_cpusHint": "Tətbiqin nə qədər sürətli qurulduğu.",
         "build_work_mb": "Bir qurmanın disk sahəsi",
         "build_work_mbHint": "Qurma bitdikdə təmizlənir."
+      },
+      "home_layout": {
+        "name": "Ana ekranın tənzimlənməsi",
+        "about": "Heç nə seçməyənlər üçün ana ekranın brauzerdə necə tənzimləndiyi. Telefon tətbiqi özünü saxlayır.",
+        "value_presence": "Presence: sfera ortada, bir dəfəyə bir cavab",
+        "value_presence-thread": "Presence, bir mövzu olaraq: sfera yuxarıda, mövzunun hər sualı və cavabı ilə",
+        "value_presence-wide": "Varlıq, geniş: geniş ekranda kürə, onun addımları və etdikləri solda qalır. Cavab üçün sağda bütün yer var.",
+        "value_classic": "Klassik: sorğularınız qatlanan sütunda, söhbət ortada bir ip kimi, mesaj qutusu onun altında. Kürə yoxdur.",
+        "value_workbench": "İş masası: sorğularınız, sonra söhbət qısa baloncuklarda. Sağda Bragnanın hazırda nə etdiyi və bir xəttin altında bütün cavab.",
+        "value_workbench-flow": "İş masası, bir parça: iş masası ilə eyni, xətlər olmadan: söhbət və cavab bir səhifədir.",
+        "value_focus": "Oxu: bir böyük cavab və başqa heç nə. Sorğularınız mesaj qutusunun üstündəki düymənin arxasındadır."
       }
     },
     "amounts": {
@@ -11010,7 +11064,11 @@
     "updates": {
       "title": "Yeniləmələr necə gəlir"
     },
-    "recommended": "Tövsiyə olunur"
+    "recommended": "Tövsiyə olunur",
+    "home": {
+      "title": "Ana ekran",
+      "intro": "Burada hər kəsin başladığı şey. Hər kəs “Mənim Bragnan, Profil” bölməsində başqa cür seçə bilər."
+    }
   },
   "licenses": {
     "common": "Ən çox istifadə olunan",

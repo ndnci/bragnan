@@ -41,6 +41,7 @@ import {
   IconFolders,
   IconGauge,
   IconId,
+  IconLayoutDashboard,
   IconLogin2,
   IconMail,
   IconMessages,
@@ -135,6 +136,7 @@ const ICONS: Record<string, Icon> = {
   model_failover: IconArrowsExchange,
   learning: IconSchool,
   topics: IconFolders,
+  home_layout: IconLayoutDashboard,
   request_limits: IconGauge,
   research: IconTelescope,
   web_search: IconWorldSearch,
@@ -179,6 +181,7 @@ export function OptionCard({ id, only }: OptionsOf) {
     updates: { title: t("updates.title") },
     installCount: { title: t("units.install_count.name") },
     backups: { title: t("units.backups.name") },
+    home: { title: t("home.title"), intro: t("home.intro") },
     wake: { title: t("units.wake_phrase.name") },
     models: { title: t("models.title"), intro: t("models.intro") },
   };

@@ -230,6 +230,51 @@ async fn a_limit_applies_at_once_and_goes_back_to_its_default() {
     assert_eq!(log, ["instance.settings.set", "instance.settings.cleared"]);
 }
 
+/// ADR-0156: an instance starts everyone with an arrangement; each person can have another.
+#[tokio::test]
+async fn who_chose_no_arrangement_has_the_one_of_the_instance() {
+    let db = fresh_db().await;
+    let live = server(&db, environment(&[])).await;
+    let app = live.service();
+    let ada = administrator(&app, &db, "ada@example.org").await;
+    let me = async || {
+        let (status, me) = ask(&app, &ada, "GET", "/api/v1/me", Value::Null).await;
+        assert_eq!(status, StatusCode::OK, "{me}");
+        let own = &me["user"]["preferences"]["layout"];
+        (
+            me["home_layout"].as_str().unwrap().to_owned(),
+            own.as_str().unwrap().to_owned(),
+        )
+    };
+    assert_eq!(me().await, pair("presence", "instance"));
+
+    let uri = format!("{ALL}/home_layout");
+    let (status, all) = ask(
+        &app,
+        &ada,
+        "PUT",
+        &uri,
+        set(json!({ "value": "presence-thread" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{all}");
+    assert_eq!(me().await, pair("presence-thread", "instance"));
+    let (status, _) = ask(&app, &ada, "PUT", &uri, set(json!({ "value": "instance" }))).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+
+    let own = json!({ "preferences": { "layout": "presence" } });
+    let (status, _) = ask(&app, &ada, "PATCH", "/api/v1/me", own).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(me().await, pair("presence-thread", "presence"));
+
+    // Those who set what the app offers set it: the table and the database say the same.
+    let needed: String = sqlx::query_scalar("SELECT instance_option_capability('home_layout')")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(needed, "features");
+}
+
 #[tokio::test]
 async fn a_service_is_asked_before_it_is_saved_and_its_secret_never_comes_back() {
     let db = fresh_db().await;

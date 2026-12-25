@@ -47,6 +47,10 @@ export function findPlace(id: string): Place | null {
     : { on: "home", label: control.label };
 }
 
+/** Whether the sphere is on the home screen. */
+export const hasSphere = () =>
+  typeof document === "undefined" || document.querySelector("[data-guide=sphere]") !== null;
+
 /** Brings a place on screen: the right panel, section or menu, or the home screen. */
 export function openPlace(id: string) {
   const place = findPlace(id);
@@ -59,7 +63,9 @@ export function openPlace(id: string) {
     if (ui.panel !== place.panel) ui.openPanel(place.panel);
   } else {
     ui.closePanel();
-    ui.setMenuOpen(place.on === "menu");
+    // Without the sphere (ADR-0156), the same places are in the menu of the avatar.
+    if (hasSphere()) ui.setMenuOpen(place.on === "menu");
+    else ui.setAvatarOpen(place.on === "menu");
   }
 }
 
@@ -105,7 +111,7 @@ export const useGuide = create<GuideState>((set, get) => ({
   steps: [],
   at: 0,
   start: (steps) => {
-    const known = steps.filter((s) => findPlace(s.place));
+    const known = steps.filter((s) => findPlace(s.place) && (s.words !== "sphere" || hasSphere()));
     if (known[0]) openPlace(known[0].place);
     set({ steps: known, at: 0 });
   },

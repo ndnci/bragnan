@@ -1,0 +1,67 @@
+/* The arrangements of the home screen: their drawings and their cards. */
+.layout-sketch {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--sky);
+  background-color: var(--bg);
+}
+/* Drawn as it is read: the list is on the side a text starts from. */
+[dir="rtl"] .layout-sketch {
+  transform: scaleX(-1);
+}
+.layout-sketch [data-zone="sphere"] {
+  fill: var(--accent);
+}
+.layout-sketch [data-zone="list"] {
+  fill: color-mix(in srgb, var(--muted) 26%, transparent);
+}
+.layout-sketch [data-zone="question"] {
+  fill: color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.layout-sketch [data-zone="answer"] {
+  fill: color-mix(in srgb, var(--muted) 14%, transparent);
+}
+.layout-sketch [data-zone="line"] {
+  fill: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.layout-sketch [data-zone="panel"] {
+  fill: var(--surface);
+}
+.layout-sketch [data-zone="preview"] {
+  fill: color-mix(in srgb, var(--ok) 34%, transparent);
+}
+.layout-sketch :is([data-zone="steps"], [data-zone="pill"]) {
+  fill: color-mix(in srgb, var(--muted) 38%, transparent);
+}
+.layout-sketch rect[data-zone="line"][width="27"],
+.layout-sketch rect[data-zone="line"][height="40"] {
+  fill: var(--line);
+}
+.layout-sketch [data-zone="box"] {
+  fill: var(--surface);
+  stroke: color-mix(in srgb, var(--muted) 50%, transparent);
+  stroke-width: 0.3;
+}
+
+.layout-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.layout-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.layout-card[data-current] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}

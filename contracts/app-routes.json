@@ -73,6 +73,7 @@
     "/account/computers/{id}",
     "/account/import/conversations/{id}",
     "/account/general",
+    "/account/general/layouts",
     "/account/security",
     "/account/sessions",
     "/account/people",

@@ -12,7 +12,8 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
-import { CARD_HOURS, LAYOUTS, useCardHours, useHologram, useLayout } from "@/lib/preferences";
+import { HomeLayout } from "@/components/layouts/HomeLayout";
+import { CARD_HOURS, useCardHours, useHologram } from "@/lib/preferences";
 import { sectionsFor } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
 import type { SectionsPanelId } from "@/lib/settingsTabs";
@@ -342,24 +343,6 @@ function General() {
       />
       <MyRole />
     </div>
-  );
-}
-
-/** How the home screen is arranged on this account's browsers. */
-function HomeLayout() {
-  const t = useTranslations("settings.layout");
-  const [layout, setLayout] = useLayout();
-  return (
-    <Select
-      label={t("label")}
-      description={t("about")}
-      value={layout}
-      data={LAYOUTS.map(({ id }) => ({ value: id, label: t(`names.${id}`), hint: t(`hints.${id}`) }))}
-      onChange={(v) => v && setLayout(v)}
-      allowDeselect={false}
-      mb="sm"
-      data-testid="home-layout"
-    />
   );
 }
 

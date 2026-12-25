@@ -1106,11 +1106,48 @@
       "about": "Yalnızca ana ekran değişir, oturum açtığınız her tarayıcıda. Telefon uygulaması kendi düzenini korur.",
       "names": {
         "presence": "Varlık",
-        "presence-thread": "Bir konuşma olarak Varlık"
+        "presence-thread": "Bir konuşma olarak Varlık",
+        "presence-wide": "Varlık, geniş",
+        "classic": "Klasik",
+        "workbench": "Çalışma Tezgahı",
+        "workbench-flow": "Çalışma Tezgahı, tek parça",
+        "focus": "Okuma"
       },
       "hints": {
         "presence": "Ortadaki küre ve her seferinde bir cevap. Oklar, konunun diğer sorularına gider.",
-        "presence-thread": "En üstteki küre. Altında, konunun her sorusu ve cevabı, birbiri ardına: öncekileri okumak için yukarı kaydırın."
+        "presence-thread": "En üstteki küre. Altında, konunun her sorusu ve cevabı, birbiri ardına: öncekileri okumak için yukarı kaydırın.",
+        "presence-wide": "Geniş ekranda küre, adımları ve yaptıkları solda kalır. Yanıt ise sağda tüm alanı kaplar.",
+        "classic": "İstekleriniz katlanan bir sütunda, sohbet ortada bir iplik gibi, mesaj kutusu altında. Küre yok.",
+        "workbench": "İstekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
+        "workbench-flow": "Çalışma Tezgahı ile aynı, çizgiler olmadan: sohbet ve yanıt tek sayfa.",
+        "focus": "Tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."
+      },
+      "change": "Değiştirin",
+      "search": "Bir düzen arayın",
+      "filters": "Sadece gösterin",
+      "traits": {
+        "one": "Her seferinde bir cevap",
+        "thread": "Tüm konu",
+        "sphere": "Küre ile",
+        "noSphere": "Küre olmadan",
+        "oneColumn": "Tek sütunda",
+        "sideBySide": "Yan yana"
+      },
+      "current": "Mevcut",
+      "currentInfo": "Ana ekranınız şu anda bu şekilde düzenlenmiştir.",
+      "ofInstance": "Burada varsayılan",
+      "choose": "Seçin",
+      "none": "Eşleşen düzen yok.",
+      "instanceHas": "Burada hiçbir şey seçmeyenler “{name}” düzenine sahiptir.",
+      "follow": "Sunucunun yaptığı gibi yapın",
+      "sphere": {
+        "label": "Küre",
+        "help": "Düzene göre ya vardır ya yoktur. Kaldırabilir veya olmayan yerde küçük bir tane ekleyebilirsiniz. Menüsünün açtığı şeyler, profil resminizin menüsünde de bulunur."
+      },
+      "options": "Her düzende",
+      "preview": {
+        "label": "Yaptıklarının canlı görünümü",
+        "help": "Bragnan çalışırken ne yaptığını görürsünüz: arama, yazma, gönderme… Küre bunu üzerinde yansıtır. Küre yoksa sayfada bir resim olarak görünür. Bunu cihazınız çizer, sunucu değil."
       }
     },
     "currentDeviceInfo": "Şu anda kullandığınız cihaz.",
@@ -1332,6 +1369,10 @@
       "pick": "Bir model seçin",
       "providerFirst": "Önce bir sağlayıcı seçin",
       "none": "Bu sağlayıcı modellerinin listesini vermiyor: istediğiniz modelin adını yazın."
+    },
+    "stepsOpen": {
+      "label": "Yanıtların üstünde adımlar",
+      "help": "Bragnan'ın bir istek için yaptıkları, iş bittiğinde yanıtın üst kısmında açık kalır."
     }
   },
   "subscription": {
@@ -2158,7 +2199,9 @@
     "notRead": "Önceki sorular okunamadı.",
     "again": "Tekrar deneyin",
     "failed": "Bu istek tamamlanamadı. Ayrıntılar nedenini belirtir.",
-    "stopped": "Bu isteği durdurdunuz."
+    "stopped": "Bu isteği durdurdunuz.",
+    "beside": "Yanıt yan tarafta",
+    "show": "Bu yanıtı göster"
   },
   "views": {
     "drawing": "Çizim…",
@@ -10990,6 +11033,17 @@
         "build_cpusHint": "Bir uygulamanın ne kadar hızlı oluşturulduğu.",
         "build_work_mb": "Bir derlemenin disk alanı",
         "build_work_mbHint": "Derleme bittiğinde boşaltılır."
+      },
+      "home_layout": {
+        "name": "Ana ekran düzeni",
+        "about": "Hiçbir şey seçmeyenler için ana ekranın tarayıcıda nasıl düzenlendiği. Telefon uygulaması kendi düzenini korur.",
+        "value_presence": "Varlık: küre ortada ve her seferinde bir cevap",
+        "value_presence-thread": "Varlık, bir konu başlığı olarak: küre üstte ve konunun her sorusu cevabıyla birlikte",
+        "value_presence-wide": "Varlık, geniş: geniş ekranda küre, adımları ve yaptıkları solda kalır. Yanıt sağda tüm alanı kaplar.",
+        "value_classic": "Klasik: istekleriniz katlanan bir sütunda, sohbet ortada bir iplik gibi, mesaj kutusu altında. Küre yok.",
+        "value_workbench": "Çalışma Tezgahı: istekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
+        "value_workbench-flow": "Çalışma Tezgahı, tek parça: Çalışma Tezgahı ile aynı, çizgiler olmadan: sohbet ve yanıt tek sayfa.",
+        "value_focus": "Okuma: tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."
       }
     },
     "amounts": {
@@ -11010,7 +11064,11 @@
     "updates": {
       "title": "Güncellemeler nasıl gelir"
     },
-    "recommended": "Önerilen"
+    "recommended": "Önerilen",
+    "home": {
+      "title": "Ana ekran",
+      "intro": "Buradaki herkesin başladığı şey. Herkes “Bragnan'ım, Profil” bölümünde farklı bir seçim yapabilir."
+    }
   },
   "licenses": {
     "common": "En çok kullanılan",

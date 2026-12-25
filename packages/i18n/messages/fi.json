@@ -1106,11 +1106,48 @@
       "about": "Vain kotisivu muuttuu jokaisessa selaimessa, johon olet kirjautunut. Puhelinsovellus pitää oman asettelunsa.",
       "names": {
         "presence": "Läsnäolo",
-        "presence-thread": "Läsnäolo, keskusteluna"
+        "presence-thread": "Läsnäolo, keskusteluna",
+        "presence-wide": "Läsnäolo, leveä",
+        "classic": "Klassinen",
+        "workbench": "Työpöytä",
+        "workbench-flow": "Työpöytä, yhtenä kappaleena",
+        "focus": "Lukeminen"
       },
       "hints": {
         "presence": "Pallo keskellä ja yksi vastaus kerrallaan. Nuolet vievät aiheen muihin kysymyksiin.",
-        "presence-thread": "Pallo ylhäällä. Sen alla jokainen aiheen kysymys ja sen vastaus peräkkäin: selaa ylös lukeaksesi aiemmat."
+        "presence-thread": "Pallo ylhäällä. Sen alla jokainen aiheen kysymys ja sen vastaus peräkkäin: selaa ylös lukeaksesi aiemmat.",
+        "presence-wide": "Leveällä näytöllä pallo, sen vaiheet ja mitä se tekee pysyvät vasemmalla. Vastaus saa kaiken tilan oikealla.",
+        "classic": "Pyyntösi taitettavassa sarakkeessa, keskustelu keskellä lankana, viestilaatikko sen alla. Ei palloa.",
+        "workbench": "Pyyntösi, sitten keskustelu lyhyinä kuplina. Oikealla, mitä Bragnan tekee nyt, ja viivan alla koko vastaus.",
+        "workbench-flow": "Sama kuin Työpöytä, ilman viivoja: keskustelu ja vastaus ovat yksi sivu.",
+        "focus": "Yksi suuri vastaus eikä mitään muuta. Pyyntösi ovat viestilaatikon yläpuolella olevan painikkeen takana."
+      },
+      "change": "Vaihda",
+      "search": "Etsi asettelua",
+      "filters": "Näytä vain",
+      "traits": {
+        "one": "Yksi vastaus kerrallaan",
+        "thread": "Koko aihe",
+        "sphere": "Pallon kanssa",
+        "noSphere": "Ilman palloa",
+        "oneColumn": "Yhdessä sarakkeessa",
+        "sideBySide": "Rinnakkain"
+      },
+      "current": "Nykyinen",
+      "currentInfo": "Kotinäyttösi on nyt järjestetty tällä tavalla.",
+      "ofInstance": "Oletus täällä",
+      "choose": "Valitse",
+      "none": "Yksikään asettelu ei täsmää.",
+      "instanceHas": "Ihmisillä täällä, jotka eivät valitse mitään, on ”{name}”.",
+      "follow": "Tee kuten instanssi tekee",
+      "sphere": {
+        "label": "Pallo",
+        "help": "Se on siellä tai ei, kuten järjestely määrää. Voit ottaa sen pois tai pitää pientä siellä, missä sitä ei ole. Sen valikon avaama on myös kuvasi valikossa."
+      },
+      "options": "Jokaisessa järjestelyssä",
+      "preview": {
+        "label": "Live-näkymä siitä, mitä se tekee",
+        "help": "Kun Bragnan työskentelee, näet mitä se tekee: etsii, kirjoittaa, lähettää… Pallo heijastaa sen yläpuolelleen. Ilman palloa se on kuva sivulla. Laitteesi piirtää sen, ei palvelin."
       }
     },
     "currentDeviceInfo": "Laite, jota käytät juuri nyt.",
@@ -1332,6 +1369,10 @@
       "pick": "Valitse malli",
       "providerFirst": "Valitse ensin tarjoaja",
       "none": "Tämä tarjoaja ei anna listaa malleistaan: kirjoita haluamasi mallin nimi."
+    },
+    "stepsOpen": {
+      "label": "Vaiheet vastausten yläpuolella",
+      "help": "Mitä Bragnan teki pyynnön eteen, pysyy auki vastauksen yläosassa, kun se on valmis."
     }
   },
   "subscription": {
@@ -2158,7 +2199,9 @@
     "notRead": "Aiempia kysymyksiä ei voitu lukea.",
     "again": "Yritä uudelleen",
     "failed": "Tämä pyyntö ei onnistunut. Sen tiedot kertovat miksi.",
-    "stopped": "Pysäytit tämän pyynnön."
+    "stopped": "Pysäytit tämän pyynnön.",
+    "beside": "Vastaus on vieressä",
+    "show": "Näytä tämä vastaus"
   },
   "views": {
     "drawing": "Piirretään…",
@@ -10990,6 +11033,17 @@
         "build_cpusHint": "Kuinka nopeasti sovellus rakennetaan.",
         "build_work_mb": "Koonnin levytila",
         "build_work_mbHint": "Tyhjennetään, kun koonti päättyy."
+      },
+      "home_layout": {
+        "name": "Kotisivun asettelu",
+        "about": "Miten kotisivu on järjestetty selaimessa niille, jotka eivät valitse mitään. Puhelinsovellus pitää oman asettelunsa.",
+        "value_presence": "Läsnäolo: pallo keskellä ja yksi vastaus kerrallaan",
+        "value_presence-thread": "Läsnäolo, ketjuna: pallo ylhäällä ja jokainen aiheen kysymys vastauksineen",
+        "value_presence-wide": "Läsnäolo, leveä: leveällä näytöllä pallo, sen vaiheet ja mitä se tekee pysyvät vasemmalla. Vastaus saa kaiken tilan oikealla.",
+        "value_classic": "Klassinen: pyyntösi taitettavassa sarakkeessa, keskustelu keskellä lankana, viestilaatikko sen alla. Ei palloa.",
+        "value_workbench": "Työpöytä: pyyntösi, sitten keskustelu lyhyinä kuplina. Oikealla, mitä Bragnan tekee nyt, ja viivan alla koko vastaus.",
+        "value_workbench-flow": "Työpöytä, yhtenä kappaleena: sama kuin Työpöytä, ilman viivoja: keskustelu ja vastaus ovat yksi sivu.",
+        "value_focus": "Lukeminen: yksi suuri vastaus eikä mitään muuta. Pyyntösi ovat viestilaatikon yläpuolella olevan painikkeen takana."
       }
     },
     "amounts": {
@@ -11010,7 +11064,11 @@
     "updates": {
       "title": "Miten päivitykset saapuvat"
     },
-    "recommended": "Suositeltu"
+    "recommended": "Suositeltu",
+    "home": {
+      "title": "Kotisivu",
+      "intro": "Mistä kaikki täällä aloittavat. Jokainen voi valita toisin kohdassa Oma Bragnan, Profiili."
+    }
   },
   "licenses": {
     "common": "Eniten käytetyt",

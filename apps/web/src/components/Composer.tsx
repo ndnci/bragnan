@@ -426,7 +426,7 @@ export function Composer({
   return (
     <div
       ref={bar}
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-[var(--sky-foot)] to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3 low:px-[max(20px,var(--safe-side))] low:pb-[max(8px,env(safe-area-inset-bottom))] low:pt-2"
+      className="composer-bar pointer-events-none fixed end-[var(--to,0px)] start-[calc(var(--from,0px)+var(--aside,0px))] bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-[var(--sky-foot)] to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3 low:px-[max(20px,var(--safe-side))] low:pb-[max(8px,env(safe-area-inset-bottom))] low:pt-2"
     >
       {dragging && (
         <div className="pointer-events-none fixed inset-0 z-30 grid place-items-center bg-bg/70 backdrop-blur-sm">
@@ -441,7 +441,7 @@ export function Composer({
           t(`voice.${voice.phase === "listening" ? "hint" : (voice.phase as "starting" | "transcribing")}`)}
       </span>
       {talking && (
-        <div className="pointer-events-auto flex w-full max-w-[680px] flex-col items-center gap-2.5">
+        <div className="pointer-events-auto flex w-full max-w-[var(--column,680px)] flex-col items-center gap-2.5">
           {(text.trim() || voice.interim) && <LiveWords written={text.trim()} interim={voice.interim} />}
           <div className="flex w-full items-center justify-center gap-2.5">
             <VoicePill
@@ -468,7 +468,7 @@ export function Composer({
         onPaste={onPaste}
         // Kept while the pill takes its place: the text, the files and the cursor stay.
         hidden={talking}
-        className="pointer-events-auto w-full max-w-[680px] rounded-[22px] border border-line bg-surface px-3 pb-2.5 pt-3.5 shadow-[var(--shadow)]"
+        className="pointer-events-auto w-full max-w-[var(--column,680px)] rounded-[22px] border border-line bg-surface px-3 pb-2.5 pt-3.5 shadow-[var(--shadow)]"
       >
         {templates && (
           <AutomationTemplates

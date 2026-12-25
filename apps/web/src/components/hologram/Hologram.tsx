@@ -47,11 +47,14 @@ export function Hologram({
   runId,
   projection,
   discreet,
+  flat,
   onLive,
 }: {
   view: RunView;
   runId: string;
   projection: Projection;
+  /** In the page, as a picture: no sphere projects it. */
+  flat: boolean;
   /** A private request: the pages it reads are not projected. */
   discreet: boolean;
   /** Opens the live view of its browser. */
@@ -92,6 +95,7 @@ export function Hologram({
       view={view}
       runId={runId}
       projection={projection}
+      flat={flat}
       onLive={onLive}
     />
   );
@@ -104,6 +108,7 @@ function Stage({
   view,
   runId,
   projection,
+  flat,
   onLive,
 }: {
   acts: readonly Act<RunStep>[];
@@ -112,6 +117,7 @@ function Stage({
   view: RunView;
   runId: string;
   projection: Projection;
+  flat: boolean;
   onLive: () => void;
 }) {
   const t = useTranslations("hologram");
@@ -157,17 +163,18 @@ function Stage({
       }
     >
       <UnstyledButton
-        ref={(el: HTMLButtonElement | null) => projection.place(el)}
+        ref={(el: HTMLButtonElement | null) => projection.place(flat ? null : el)}
         className="hologram"
         data-out={out || undefined}
+        data-flat={flat || undefined}
         data-scene={scene}
         data-testid="hologram"
         aria-label={`${t("label", { action })}. ${opens}`}
         onClick={() => void open()}
       >
-        {(webgl === false || still) && (
+        {(flat || webgl === false || still) && (
           <>
-            <span className="hologram-beam" aria-hidden="true" />
+            {!flat && <span className="hologram-beam" aria-hidden="true" />}
             <Still acts={acts} seen={seen} />
           </>
         )}

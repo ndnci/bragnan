@@ -1,7 +1,268 @@
 {
-  "about": "How the home screen of the web app can be arranged (ADR-0156). Read by crates/core/src/layouts.rs and the web app. `flow`: one answer at a time, or the whole topic as a thread. The first one is what a person has until they choose.",
+  "about": "How the home screen of the web app can be arranged (ADR-0156). Read by crates/core/src/layouts.rs and the web app. The first one is what an instance starts with, until its administrators choose another. `flow`: one answer at a time, or the whole topic as a thread. `sphere`: it is there unless the person says otherwise. `list`, the requests: `beside` the sphere, in a `column` of their own, or behind a `button`. `split`, on a wide screen: the `sphere` beside the answer, or the `answer` beside the thread, with a line under the live view, or without (`joined`). `zones` draws it in a frame 64 wide and 40 high, [left, top, width, height].",
   "layouts": [
-    { "id": "presence", "flow": "one", "sphere": true },
-    { "id": "presence-thread", "flow": "thread", "sphere": true }
+    {
+      "id": "presence",
+      "flow": "one",
+      "sphere": true,
+      "list": "beside",
+      "split": "none",
+      "zones": [
+        {
+          "kind": "list",
+          "at": [2, 8, 11, 24]
+        },
+        {
+          "kind": "sphere",
+          "at": [28, 5, 8, 8]
+        },
+        {
+          "kind": "question",
+          "at": [24, 15, 16, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [18, 18, 28, 13]
+        },
+        {
+          "kind": "box",
+          "at": [18, 33, 28, 5]
+        }
+      ]
+    },
+    {
+      "id": "presence-thread",
+      "flow": "thread",
+      "sphere": true,
+      "list": "beside",
+      "split": "none",
+      "zones": [
+        {
+          "kind": "list",
+          "at": [2, 8, 11, 24]
+        },
+        {
+          "kind": "sphere",
+          "at": [29, 2, 6, 6]
+        },
+        {
+          "kind": "question",
+          "at": [31, 10, 15, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [18, 13, 28, 6]
+        },
+        {
+          "kind": "question",
+          "at": [34, 21, 12, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [18, 24, 28, 7]
+        },
+        {
+          "kind": "box",
+          "at": [18, 33, 28, 5]
+        }
+      ]
+    },
+    {
+      "id": "presence-wide",
+      "flow": "one",
+      "sphere": true,
+      "list": "beside",
+      "split": "sphere",
+      "zones": [
+        {
+          "kind": "list",
+          "at": [2, 8, 11, 24]
+        },
+        {
+          "kind": "preview",
+          "at": [15.5, 6, 12, 8]
+        },
+        {
+          "kind": "sphere",
+          "at": [17.5, 17, 8, 8]
+        },
+        {
+          "kind": "steps",
+          "at": [15.5, 28, 12, 2]
+        },
+        {
+          "kind": "question",
+          "at": [38, 4, 16, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [30, 8, 32, 23]
+        },
+        {
+          "kind": "box",
+          "at": [30, 33, 32, 5]
+        }
+      ]
+    },
+    {
+      "id": "classic",
+      "flow": "thread",
+      "sphere": false,
+      "list": "column",
+      "split": "none",
+      "zones": [
+        {
+          "kind": "panel",
+          "at": [0, 0, 14, 40]
+        },
+        {
+          "kind": "list",
+          "at": [1.5, 6, 11, 31]
+        },
+        {
+          "kind": "question",
+          "at": [41, 4, 15, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [22, 8, 34, 7]
+        },
+        {
+          "kind": "question",
+          "at": [45, 17, 11, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [22, 21, 34, 10]
+        },
+        {
+          "kind": "box",
+          "at": [22, 33, 34, 5]
+        }
+      ]
+    },
+    {
+      "id": "workbench",
+      "flow": "thread",
+      "sphere": false,
+      "list": "column",
+      "split": "answer",
+      "zones": [
+        {
+          "kind": "panel",
+          "at": [0, 0, 14, 40]
+        },
+        {
+          "kind": "list",
+          "at": [1.5, 6, 11, 31]
+        },
+        {
+          "kind": "question",
+          "at": [24, 5, 11, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [16, 9, 15, 5]
+        },
+        {
+          "kind": "question",
+          "at": [26, 17, 9, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [16, 21, 15, 5]
+        },
+        {
+          "kind": "box",
+          "at": [16, 33, 19, 5]
+        },
+        {
+          "kind": "line",
+          "at": [37, 0, 0.4, 40]
+        },
+        {
+          "kind": "preview",
+          "at": [41, 4, 19, 12]
+        },
+        {
+          "kind": "line",
+          "at": [37, 19, 27, 0.4]
+        },
+        {
+          "kind": "answer",
+          "at": [39.5, 22, 22, 16]
+        }
+      ]
+    },
+    {
+      "id": "workbench-flow",
+      "flow": "thread",
+      "sphere": false,
+      "list": "column",
+      "split": "joined",
+      "zones": [
+        {
+          "kind": "panel",
+          "at": [0, 0, 14, 40]
+        },
+        {
+          "kind": "list",
+          "at": [1.5, 6, 11, 31]
+        },
+        {
+          "kind": "question",
+          "at": [24, 5, 11, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [16, 9, 15, 5]
+        },
+        {
+          "kind": "question",
+          "at": [26, 17, 9, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [16, 21, 15, 5]
+        },
+        {
+          "kind": "box",
+          "at": [16, 33, 19, 5]
+        },
+        {
+          "kind": "preview",
+          "at": [41, 4, 19, 12]
+        },
+        {
+          "kind": "answer",
+          "at": [39.5, 18, 22, 20]
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "flow": "one",
+      "sphere": false,
+      "list": "button",
+      "split": "none",
+      "zones": [
+        {
+          "kind": "question",
+          "at": [24, 4, 16, 2]
+        },
+        {
+          "kind": "answer",
+          "at": [9, 8, 46, 20]
+        },
+        {
+          "kind": "pill",
+          "at": [27, 29.5, 10, 2]
+        },
+        {
+          "kind": "box",
+          "at": [9, 33, 46, 5]
+        }
+      ]
+    }
   ]
 }

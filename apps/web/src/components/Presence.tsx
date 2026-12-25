@@ -2,7 +2,7 @@
 
 import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
 import { useElementSize, useMediaQuery } from "@mantine/hooks";
-import { ApiError } from "@bragnan/sdk";
+import { ApiError, type Schemas } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
@@ -24,7 +24,7 @@ import {
   useSteerRun,
   modelChoiceKeys,
 } from "@/lib/api";
-import { useLiveCards, useTopic } from "@/lib/board";
+import { useCards, useLiveCards, useTopic } from "@/lib/board";
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useAddress } from "@/lib/address";
@@ -36,7 +36,8 @@ import { HOME, routeOf, signInPath } from "@/lib/routes";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { PHONE } from "@/lib/screen";
-import { useThreaded } from "@/lib/preferences";
+import { arrangement } from "@/lib/layouts";
+import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
@@ -62,12 +63,14 @@ import { CardNews } from "./requests/RequestCards";
 import { RequestPill } from "./requests/RequestPill";
 import { RequestRail } from "./requests/RequestRail";
 import { RunResult } from "./RunResult";
+import { Beside } from "./thread/Beside";
 import { Thread } from "./thread/Thread";
 import { makeProjection } from "./hologram/paper";
 import { Orb } from "./sphere/Orb";
 import { SphereSpeech, type Speech } from "./sphere/SphereSpeech";
 import { sphereTargets, stateColors } from "@bragnan/presence/states";
 import { Universe } from "./universe/Universe";
+import "./layouts/home.css";
 
 // Loaded on a first visit, or when reopened from Settings.
 const Onboarding = dynamic(() => import("./Onboarding"));
@@ -176,10 +179,33 @@ export function Presence({ opening }: { opening?: string }) {
   // buttons of the header, and what it says is on the same line.
   const phone = useMediaQuery(PHONE, false, { getInitialValueInEffect: false });
   const [reading, setReading] = useState(false);
-  // The answers of the topic one under the other, instead of one at a time (ADR-0156).
-  const threaded = useThreaded();
+  // How the home screen is arranged (ADR-0156): one answer at a time or the topic as a thread, and what is
+  // side by side on a wide screen.
+  const { layout } = useShownLayout();
+  const [sphere] = useSphere();
+  const {
+    threaded,
+    apart,
+    aside: split,
+    listed,
+  } = arrangement(layout, {
+    wide,
+    request: run !== null,
+    menu: menuOpen,
+  });
+  // The room of each part, known before its content is: nothing jumps when that comes.
+  const sideBySide =
+    layout.split === "none" || !(run || waitingForRun) || (menuOpen && layout.split === "sphere")
+      ? undefined
+      : layout.split;
+  const [cardsOpen] = useCardsOpen();
+  const noCards = useCards().data?.length === 0;
+  // The sphere where the arrangement has none: a small one.
+  const small = !layout.sphere;
+  // Where the sphere speaks when that is not beside it, and where its steps go beside the answer.
   const [under, setUnder] = useState<HTMLDivElement | null>(null);
-  const aside = phone && (reading || (threaded && run !== null)) && !menuOpen;
+  const [stepsAt, setStepsAt] = useState<HTMLDivElement | null>(null);
+  const aside = sphere && phone && (reading || (threaded && run !== null)) && !menuOpen;
   // The sphere shows when an answer is being read aloud.
   const speaking = useSpeaking();
   useEffect(() => {
@@ -480,18 +506,59 @@ export function Presence({ opening }: { opening?: string }) {
         },
   );
 
+  const openInTopic = (r: Schemas["TopicRequest"], full = false) =>
+    setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full);
+  const result = run && (
+    <RunResult
+      key={run.id}
+      thread={threaded && !apart}
+      runId={run.id}
+      question={run.question}
+      files={run.files ?? (run.fresh ? [] : undefined)}
+      onPhase={onPhase}
+      onReading={setReading}
+      aside={aside}
+      speak={run.fresh}
+      beside={sphere ? beside : null}
+      under={apart ? undefined : split || threaded ? under : undefined}
+      low={!sphere || split || apart || small}
+      stepsAt={split ? stepsAt : undefined}
+      overhead={sphere && !small && !apart ? overhead : null}
+      flat={!sphere || small || apart}
+      bare={!sphere || apart}
+      projection={projection}
+      discreet={!!run.private}
+      onAsk={(text) => void send(text, [], false)}
+      onRetry={() => void askAgain()}
+      asking={startRun.isPending}
+      topic={apart ? undefined : topic}
+      onTopicRequest={openInTopic}
+    />
+  );
+
   return (
-    <>
+    <div
+      className="home"
+      data-layout={layout.id}
+      data-list={layout.list}
+      data-folded={!cardsOpen || undefined}
+      data-none={noCards || undefined}
+      data-split={sideBySide}
+    >
       <Header />
       <SubscriptionReturn />
-      <Universe
-        state={shown}
-        theme={theme}
-        mark={run?.private ?? null}
-        orb={orbButton}
-        spin={spin}
-        projection={projection}
-      />
+      {sphere ? (
+        <Universe
+          state={shown}
+          theme={theme}
+          mark={run?.private ?? null}
+          orb={orbButton}
+          spin={spin}
+          projection={projection}
+        />
+      ) : (
+        <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0" />
+      )}
       <main
         data-sky
         className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 low:px-[max(20px,var(--safe-side))] ${
@@ -506,32 +573,38 @@ export function Presence({ opening }: { opening?: string }) {
         <div
           ref={openArea}
           aria-hidden="true"
-          className={`pointer-events-none invisible absolute ${OPEN_SIZE}`}
+          className={`home-open pointer-events-none invisible absolute ${OPEN_SIZE}`}
         />
         <div ref={setOverhead} className="contents" />
-        <div
-          ref={area}
-          data-sky
-          className={`grid aspect-square shrink-0 place-items-center [container-type:inline-size] ${
-            aside ? "sphere-aside" : "relative"
-          } ${
-            // The open menu needs the full circle: the reply makes room for it.
-            aside
-              ? ""
-              : run && threaded && !menuOpen
-                ? "w-[min(150px,18dvh)]"
-                : run && !menuOpen
-                  ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
-                  : REST_SIZE
-          }`}
-        >
-          <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
-            <Orb ref={orbButton} spin={spin} state={shown} theme={theme} mark={run?.private ?? null} />
+        {sphere && (
+          <div
+            ref={area}
+            data-sky
+            className={`home-sphere grid aspect-square shrink-0 place-items-center [container-type:inline-size] ${
+              aside ? "sphere-aside" : "relative"
+            } ${
+              // The open menu needs the full circle: the reply makes room for it.
+              aside
+                ? ""
+                : small && !menuOpen
+                  ? "w-[min(110px,14dvh)]"
+                  : split
+                    ? "w-[min(260px,30dvh)]"
+                    : run && threaded && !menuOpen
+                      ? "w-[min(150px,18dvh)]"
+                      : run && !menuOpen
+                        ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
+                        : REST_SIZE
+            }`}
+          >
+            <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
+              <Orb ref={orbButton} spin={spin} state={shown} theme={theme} mark={run?.private ?? null} />
+            </div>
+            <SphereSpeech messages={speech} hidden={menuOpen || onboardingOpen || run !== null} />
+            <div ref={setBeside} className="contents" />
+            <RadialMenu areaSize={openSize} orbButton={orbButton} />
           </div>
-          <SphereSpeech messages={speech} hidden={menuOpen || onboardingOpen || run !== null} />
-          <div ref={setBeside} className="contents" />
-          <RadialMenu areaSize={openSize} orbButton={orbButton} />
-        </div>
+        )}
         {/* At rest there is nothing to say; otherwise what it is doing, in the colour of the sphere.
             With a request on screen the sphere says it in its own words. It takes no room of its own: what is below
             stays where it is, and the page never scrolls for it. */}
@@ -546,44 +619,22 @@ export function Presence({ opening }: { opening?: string }) {
           />
           <span>{t(`presence.state.${shown}`)}</span>
         </div>
-        {run && threaded && <div ref={setUnder} className="contents" />}
+        {run && (split || (threaded && !apart && sphere)) && <div ref={setUnder} className="home-under" />}
+        {split && <div ref={setStepsAt} className="home-steps" />}
         {run ? (
           <InThread
             on={threaded}
             run={run}
             topic={topic}
+            brief={apart}
             onOpen={(r, how) => {
-              setRun(
-                { id: r.run_id, question: r.question, conversationId: r.conversation_id },
-                how === "answer",
-              );
+              openInTopic(r, how === "answer");
               if (how === "details") useUi.getState().showDetails(true);
             }}
             onAsk={(text) => void send(text, [], false)}
             asking={startRun.isPending}
           >
-            <RunResult
-              key={run.id}
-              thread={threaded ? { under } : undefined}
-              runId={run.id}
-              question={run.question}
-              files={run.files ?? (run.fresh ? [] : undefined)}
-              onPhase={onPhase}
-              onReading={setReading}
-              aside={aside}
-              speak={run.fresh}
-              beside={beside}
-              overhead={overhead}
-              projection={projection}
-              discreet={!!run.private}
-              onAsk={(text) => void send(text, [], false)}
-              onRetry={() => void askAgain()}
-              asking={startRun.isPending}
-              topic={topic}
-              onTopicRequest={(r, full) =>
-                setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full)
-              }
-            />
+            {apart ? <Beside question={run.question} busy={running} /> : result}
           </InThread>
         ) : waitingForRun ? null : (
           <>
@@ -593,6 +644,7 @@ export function Presence({ opening }: { opening?: string }) {
             >
               {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
             </h1>
+            {!sphere && <SphereSpeech inline messages={speech} hidden={onboardingOpen} />}
             {!requestId && (
               <FirstWays
                 ready={agent.ready}
@@ -602,11 +654,17 @@ export function Presence({ opening }: { opening?: string }) {
             )}
           </>
         )}
+        {run && threaded && !apart && !sphere && <div ref={setUnder} className="home-under" />}
       </main>
-      {wide && <RequestRail current={card} />}
+      {apart && (
+        <aside className="home-answer" aria-label={t("answer.title")} data-testid="home-answer">
+          {result}
+        </aside>
+      )}
+      {listed && <RequestRail current={card} />}
       <CardNews cards={news} />
       <Composer
-        above={!wide && <RequestPill current={card} />}
+        above={!listed && <RequestPill current={card} />}
         onTopic={run !== null}
         secret={
           run?.private
@@ -667,6 +725,6 @@ export function Presence({ opening }: { opening?: string }) {
       <LateWork />
       {onboardingOpen && <Onboarding />}
       <Guide />
-    </>
+    </div>
   );
 }

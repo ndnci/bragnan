@@ -1,7 +1,7 @@
 //! How a person likes the app to show things: small choices made on the screen itself, kept with
 //! the account so that every device shows them alike (ADR-0092).
 
-use bragnan_core::{error::Error, layouts::LAYOUTS};
+use bragnan_core::{error::Error, layouts};
 use serde::{Deserialize, Serialize};
 
 /// What was chosen; a choice never made has its default, one from a later version is ignored.
@@ -19,8 +19,10 @@ pub struct Preferences {
     pub cards_private: bool,
     /// The sphere projects what the assistant is doing, above it (ADR-0126).
     pub hologram: bool,
-    /// How the home screen of the web app is arranged: one of [`LAYOUTS`] (ADR-0156).
+    /// How the home screen of the web app is arranged: one of [`layouts::CHOICES`] (ADR-0156).
     pub layout: String,
+    /// Whether the sphere is on that home screen: one of [`layouts::SPHERE`].
+    pub sphere: String,
     /// What the assistant does with what it learns from this person's requests: one of [`LEARNING`].
     pub learning: String,
     /// Whether this person's requests are filed under topics by themselves: one of [`TOPICS`].
@@ -97,7 +99,8 @@ impl Default for Preferences {
             cards_hours: 0,
             cards_private: true,
             hologram: true,
-            layout: LAYOUTS[0].into(),
+            layout: layouts::INSTANCE.into(),
+            sphere: layouts::SPHERE[0].into(),
             learning: LEARNING[0].into(),
             topics: TOPICS[0].into(),
             corrections: true,
@@ -128,6 +131,8 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layout: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub sphere: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub learning: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub topics: Option<String>,
@@ -154,8 +159,19 @@ impl PreferencesUpdate {
         if self.cards_hours.is_some_and(|hours| !CARD_HOURS.contains(&hours)) {
             return Err(Error::field("cards_hours", "invalid"));
         }
-        if self.layout.as_deref().is_some_and(|id| !LAYOUTS.contains(&id)) {
+        if self
+            .layout
+            .as_deref()
+            .is_some_and(|id| !layouts::CHOICES.contains(&id))
+        {
             return Err(Error::field("layout", "invalid"));
+        }
+        if self
+            .sphere
+            .as_deref()
+            .is_some_and(|how| !layouts::SPHERE.contains(&how))
+        {
+            return Err(Error::field("sphere", "invalid"));
         }
         if self
             .learning
@@ -206,7 +222,7 @@ mod tests {
             .check()
             .is_ok()
         };
-        assert!(LAYOUTS.iter().all(|id| check(id)));
+        assert!(layouts::CHOICES.iter().all(|id| check(id)));
         assert!(!check("") && !check("another"));
     }
 

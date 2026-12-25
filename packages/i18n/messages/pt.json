@@ -1106,11 +1106,48 @@
       "about": "Apenas o ecrã inicial muda, em todos os navegadores onde está ligado. A aplicação do telefone mantém a sua própria.",
       "names": {
         "presence": "Presença",
-        "presence-thread": "Presença, como uma conversa"
+        "presence-thread": "Presença, como uma conversa",
+        "presence-wide": "Presença, ampla",
+        "classic": "Clássico",
+        "workbench": "Bancada",
+        "workbench-flow": "Bancada, numa só peça",
+        "focus": "Leitura"
       },
       "hints": {
         "presence": "A esfera no meio e uma resposta de cada vez. As setas vão para as outras perguntas do tópico.",
-        "presence-thread": "A esfera no topo. Abaixo dela, cada pergunta do tópico e a sua resposta, uma após a outra: role para cima para ler as anteriores."
+        "presence-thread": "A esfera no topo. Abaixo dela, cada pergunta do tópico e a sua resposta, uma após a outra: role para cima para ler as anteriores.",
+        "presence-wide": "Num ecrã amplo, a esfera, as suas etapas e o que ela está a fazer ficam à esquerda. A resposta tem todo o espaço à direita.",
+        "classic": "Os seus pedidos numa coluna que se recolhe, a conversa como um fio no meio, a caixa de mensagem abaixo. Sem esfera.",
+        "workbench": "Os seus pedidos, depois a conversa em balões curtos. À direita, o que Bragnan está a fazer agora, e abaixo de uma linha a resposta completa.",
+        "workbench-flow": "O mesmo que Bancada, sem as linhas: a conversa e a resposta são uma página.",
+        "focus": "Uma grande resposta e nada mais. Os seus pedidos estão atrás de um botão acima da caixa de mensagem."
+      },
+      "change": "Alterar",
+      "search": "Pesquisar uma disposição",
+      "filters": "Mostrar apenas",
+      "traits": {
+        "one": "Uma resposta de cada vez",
+        "thread": "O tópico inteiro",
+        "sphere": "Com a esfera",
+        "noSphere": "Sem a esfera",
+        "oneColumn": "Numa coluna",
+        "sideBySide": "Lado a lado"
+      },
+      "current": "Atual",
+      "currentInfo": "O seu ecrã inicial está organizado desta forma agora.",
+      "ofInstance": "Padrão aqui",
+      "choose": "Escolher",
+      "none": "Nenhuma disposição corresponde.",
+      "instanceHas": "As pessoas aqui que não escolhem nada têm “{name}”.",
+      "follow": "Faça como a instância faz",
+      "sphere": {
+        "label": "Esfera",
+        "help": "Ela está lá ou não conforme o arranjo. Pode removê-la, ou ter uma pequena onde não há. O que o seu menu abre também está no menu da sua foto."
+      },
+      "options": "Em cada arranjo",
+      "preview": {
+        "label": "Visualização ao vivo do que ele faz",
+        "help": "Enquanto Bragnan trabalha, pode ver o que ele está a fazer: a pesquisar, a escrever, a enviar… A esfera projeta isso acima dela. Sem a esfera, é uma imagem na página. O seu dispositivo desenha, não o servidor."
       }
     },
     "currentDeviceInfo": "O dispositivo que o senhor está a usar agora.",
@@ -1332,6 +1369,10 @@
       "pick": "Escolha um modelo",
       "providerFirst": "Escolha um fornecedor primeiro",
       "none": "Este fornecedor não fornece uma lista dos seus modelos: digite o nome do que deseja."
+    },
+    "stepsOpen": {
+      "label": "Etapas acima das respostas",
+      "help": "O que Bragnan fez para um pedido permanece expandido no topo da sua resposta quando termina."
     }
   },
   "subscription": {
@@ -2158,7 +2199,9 @@
     "notRead": "Não foi possível ler as perguntas anteriores.",
     "again": "Tentar novamente",
     "failed": "Este pedido não pôde ser concluído. Os seus detalhes informam o motivo.",
-    "stopped": "Interrompeu este pedido."
+    "stopped": "Interrompeu este pedido.",
+    "beside": "A resposta está ao lado",
+    "show": "Mostrar esta resposta"
   },
   "views": {
     "drawing": "A desenhar…",
@@ -10990,6 +11033,17 @@
         "build_cpusHint": "A que velocidade uma aplicação é compilada.",
         "build_work_mb": "Espaço em disco de uma compilação",
         "build_work_mbHint": "Esvaziado quando a compilação termina."
+      },
+      "home_layout": {
+        "name": "Disposição do ecrã inicial",
+        "about": "Como o ecrã inicial é organizado num navegador, para quem não escolheu nada. A aplicação do telefone mantém a sua própria.",
+        "value_presence": "Presença: a esfera no meio, e uma resposta de cada vez",
+        "value_presence-thread": "Presença, como um tópico: a esfera no topo, e cada pergunta do tópico com a sua resposta",
+        "value_presence-wide": "Presença, ampla: num ecrã amplo, a esfera, as suas etapas e o que ela está a fazer ficam à esquerda. A resposta tem todo o espaço à direita.",
+        "value_classic": "Clássico: os seus pedidos numa coluna que se recolhe, a conversa como um fio no meio, a caixa de mensagem abaixo. Sem esfera.",
+        "value_workbench": "Bancada: os seus pedidos, depois a conversa em balões curtos. À direita, o que Bragnan está a fazer agora, e abaixo de uma linha a resposta completa.",
+        "value_workbench-flow": "Bancada, numa só peça: o mesmo que Bancada, sem as linhas: a conversa e a resposta são uma página.",
+        "value_focus": "Leitura: uma grande resposta e nada mais. Os seus pedidos estão atrás de um botão acima da caixa de mensagem."
       }
     },
     "amounts": {
@@ -11010,7 +11064,11 @@
     "updates": {
       "title": "Como as atualizações chegam"
     },
-    "recommended": "Recomendado"
+    "recommended": "Recomendado",
+    "home": {
+      "title": "Ecrã inicial",
+      "intro": "Com o que todos aqui começam. Cada pessoa pode escolher de outra forma em O meu Bragnan, Perfil."
+    }
   },
   "licenses": {
     "common": "Mais usadas",

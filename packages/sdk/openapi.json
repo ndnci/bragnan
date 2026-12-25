@@ -43842,7 +43842,8 @@
           "messaging",
           "limits",
           "network",
-          "models"
+          "models",
+          "features"
         ]
       },
       "InstanceState": {
@@ -46479,6 +46480,7 @@
           "role",
           "workspaces",
           "instance_halted",
+          "home_layout",
           "hosting_subscription"
         ],
         "properties": {
@@ -46491,6 +46493,10 @@
                 "type": "null"
               }
             ]
+          },
+          "home_layout": {
+            "type": "string",
+            "description": "The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`."
           },
           "hosting_account_url": {
             "type": [
@@ -49916,6 +49922,7 @@
           "cards_private",
           "hologram",
           "layout",
+          "sphere",
           "learning",
           "topics",
           "corrections",
@@ -49987,6 +49994,10 @@
           "learning": {
             "type": "string",
             "description": "What the assistant does with what it learns from their requests: `instance` (as the instance\ndoes), `propose` or `off`."
+          },
+          "sphere": {
+            "type": "string",
+            "description": "Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`."
           },
           "steps_open": {
             "type": "boolean",
@@ -58586,7 +58597,7 @@
               "string",
               "null"
             ],
-            "description": "`presence` or `presence-thread`."
+            "description": "`instance`, or one of `contracts/layouts.json`."
           },
           "learning": {
             "type": [
@@ -58594,6 +58605,13 @@
               "null"
             ],
             "description": "`instance`, `propose` or `off`."
+          },
+          "sphere": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`layout`, `on` or `off`."
           },
           "steps_open": {
             "type": [
