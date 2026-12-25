@@ -347,7 +347,8 @@
       "localModels": "Yerel modeller",
       "waysOut": "İnternet çıkışları",
       "sharedWaysOut": "İnternet çıkışları",
-      "support": "Destek"
+      "support": "Destek",
+      "brief": "Sabah özeti"
     },
     "appearance": "Görünüm",
     "theme": "Tema",
@@ -729,7 +730,11 @@
       "currencyNeeds": "Önce başka bir para birimi seçin.",
       "needsAmount": "Bir tutar, bir token sayısı veya her ikisini girin.",
       "everyoneIntro": "Tüm örnek veya bir çalışma alanı üzerindeki limitler ve kişilerin kendileri için belirledikleri limitler. Sert limit Bragnan'ı durdurur; yumuşak limit yalnızca uyarır.",
-      "someone": "Başka biri"
+      "someone": "Başka biri",
+      "oneRequest": {
+        "about": "Model dönüşleri, eylemler, token'lar ve yardımcılar: bu sınırlardan birine ulaşan bir istek duraklar ve nasıl devam edileceğini sorar. Bunlar {tab} içinde ayarlanır, buradaki para miktarlarından ayrı olarak.",
+        "open": "Bu sınırları aç"
+      }
     },
     "usage": {
       "title": "Kullanım, son {$usageDays} gün",
@@ -970,7 +975,7 @@
         "failed": "Tarayıcının imajı indirilemedi: {error}. Tekrar denemek için seçeneği kapatıp açın."
       },
       "browsers": {
-        "intro": "Sunucuda sadece seçtiğiniz kalır. İlk önce yenisi getirilir, sonra eskisi kaldırılır.",
+        "intro": "Yalnızca seçtiğiniz sunucuda kalır, yardımcılarınkiyle birlikte. Önce yenisi getirilir, ardından eskisi kaldırılır.",
         "autoNow": "Burada: {name}.",
         "about": {
           "full": "Siteler tarafından en çok kabul edilen. Canlı izleyebilir ve devralabilirsiniz, örneğin giriş yapmak için.",
@@ -983,6 +988,10 @@
         "recommendedInfo": "Bu sunucunun belleğine uyan.",
         "used": "Kullanımda",
         "usedInfo": "Asistanın sayfaları açtığı tarayıcı.",
+        "helpers": "Yardımcılar",
+        "helpersInfo": "Büyük bir isteğin yardımcılarının sayfa açmak için kullandığı tarayıcı. Kullanamadıkları bir sayfa asistana geri döner.",
+        "helpersSame": "Her yardımcı, asistanla aynı miktarda bellek kullanır.",
+        "helpersOwn": "Kendi tarayıcınızla, yardımcılar da onu kullanır: hiçbir sayfa bu sunucu tarafından dışarı çıkmaz.",
         "memory": "{memory} belleğe kadar",
         "disk": "{disk} disk",
         "downloading": "Görüntüsü indiriliyor…",
@@ -1898,6 +1907,38 @@
         "choose": "Bir arama hizmeti seçin"
       }
     },
+    "question": {
+      "title": "{server} size bir şey soruyor",
+      "what": "Ne sorduğu",
+      "who": "Bu soru, bağlandığınız bir hizmet olan {server}'dan geliyor ve cevabınız oraya gönderiliyor. İçine asla bir parola veya anahtar yazmayın.",
+      "open": "Açın {site}",
+      "pageHint": "Sayfanın istediğini yapın, ardından buraya dönün ve devam edin.",
+      "choose": "Seçin…",
+      "time": "Saat",
+      "send": "Gönderin",
+      "continue": "Devam edin",
+      "decline": "Cevap vermeyin",
+      "answered": "Cevap gönderildi.",
+      "declined": "Cevap vermediniz.",
+      "problem": {
+        "required": "Bu alan zorunludur.",
+        "out_of_range": "Bu çok kısa, çok uzun veya aralık dışı.",
+        "invalid": "Bu değer geçerli değil."
+      }
+    },
+    "screen": {
+      "title": "{server} ekranı",
+      "sites": "{sites} kullanabilir",
+      "gone": "Burada bir ekran vardı. Geldiği sunucuyla birlikte gitti.",
+      "failed": "Bu ekran gösterilemedi.",
+      "wants": "{server} ekranı “{tool}” kullanmak istiyor.",
+      "linkTitle": "Bu sayfayı açar mısınız?",
+      "opens": "{server} ekranı bu sayfayı yeni bir sekmede açmak istiyor:",
+      "open": "Açın",
+      "linkDeclined": "Bu sayfayı açmadınız.",
+      "elsewhere": "{server} bu sonucu kendi ekranında gösterir, bu ekran web uygulamasında açılır.",
+      "openElsewhere": "Ekranı açın"
+    },
     "fallback": "{from} cevap vermedi; {to} ({provider}) geçildi.",
     "light": "Basit istek: hafif model {model} tarafından cevaplandı.",
     "escalated": "{model} devraldı ve harekete geçti.",
@@ -2063,7 +2104,9 @@
       "conclude": "Sahip olduklarını ver",
       "hint": "Daha fazla ver: sistemin bir isteğe izin verdiği kadar bir kez daha. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
       "hintCost": "Bütçesini kaldırdığınızda devam eder; bir süre sınırı hala geçerlidir. Bir yönetici, bu modelin fiyatını Yönetim, Modeller bölümüne girerek bütçelerin bunu hesaba katmasını sağlayabilir. Elinizde olanı bana verin: yeni bir şey başlatmadan, bulduklarından sonucunu yazar.",
-      "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan."
+      "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
+      "setting": "Bu sınırı her istek için değiştir",
+      "hintAdmin": "Bir yönetici, {tab} içinde, her istek için bunu yükseltebilir."
     },
     "reports": {
       "title": "Yolda paylaştıkları"
@@ -2814,6 +2857,13 @@
       "more": "Tümünü göster ({count})"
     }
   },
+  "tasksAlone": {
+    "title": "Bragnan'a bırakılan görevler",
+    "about": "Bir görevi Bragnan'a bıraktığınızda, mümkün olan en kısa sürede veya son teslim tarihinde kendi başına yapar ve sonucu ne zaman okuyabileceğinizi size bildirir. Görevi kendiniz tamamlanmış olarak işaretlersiniz.",
+    "label": "Bragnan'a bıraktığım görevleri yapın",
+    "help": "Bir seferde bir tane ve en fazla 24 saatte {$tasksAloneADay} tane. Her biri modelinize bir istektir ve bütçenizden sayılır; onayınızı gerektirenler size sorar. Kapalıyken, yalnızca “Bragnan İçin” olarak işaretlenirler.",
+    "open": "Görevlerimi görün"
+  },
   "tasks": {
     "place": "Göster",
     "search": "Ara",
@@ -2857,6 +2907,47 @@
     "hasReminder": "Bir hatırlatıcınız var",
     "byAgent": "Bragnan tarafından eklendi",
     "assignedToAgent": "Bragnan için",
+    "alone": {
+      "label": "Bragnan'ın bu görevle ne yaptığı",
+      "states": {
+        "marked": "Bragnan İçin",
+        "waiting": "Bragnan yapacak",
+        "working": "Bragnan üzerinde çalışıyor",
+        "asking": "Cevabınızı bekliyor",
+        "review": "Okunacak",
+        "failed": "Tamamlanmadı",
+        "stopped": "Durduruldu"
+      },
+      "about": {
+        "marked": "Bu görev yalnızca işaretlenmiştir: Bragnan kendi başına başlatmaz.",
+        "soon": "Bragnan mümkün olan en kısa sürede başlar.",
+        "due": "Bragnan son teslim tarihinde başlar.",
+        "blocked": "Bragnan beklediği görevler tamamlandığında başlar.",
+        "proposed": "Bragnan bu görevi kabul ettiğinizde başlar.",
+        "working": "Bragnan bu görevi yapıyor. Sonucu ne zaman okuyabileceğiniz size bildirilir.",
+        "asking": "Bragnan'ın bir sorusu var veya devam etmeden önce onayınız gerekiyor.",
+        "review": "Bragnan tamamladı. Sonucu okuyun, ardından görevi tamamlanmış olarak işaretleyin.",
+        "failed": "Bir şey Bragnan'ı bitmeden durdurdu.",
+        "stopped": "Bragnan artık bu görevi yapmıyor.",
+        "other": "Bragnan bu görevi {name} için yapıyor."
+      },
+      "why": {
+        "day_limit": "Bekliyor: Son 24 saatte sizin için {$tasksAloneADay} görev zaten başlatıldı.",
+        "budget": "Bekliyor: bütçeniz tükendi. Tekrar olduğunda başlar.",
+        "busy": "Bekliyor: izin verilen sayıda isteğiniz devam ediyor.",
+        "changed": "Bir başkası bu görevi Bragnan'a bıraktıktan sonra değiştirdi. Bragnan başlamadan önce tekrar okuyun.",
+        "role": "Rolünüz artık Bragnan'ın kendi başına çalışmasına izin vermiyor."
+      },
+      "read": "Sonucu okuyun",
+      "open": "İsteği açın",
+      "answer": "Yanıtlayın",
+      "stop": "Durdurun",
+      "notNow": "Yapmayın",
+      "begin": "Bragnan yapsın",
+      "again": "Tekrar yapın",
+      "retry": "Tekrar deneyin",
+      "done": "Tamamlandı olarak işaretleyin"
+    },
     "proposals": {
       "title": "Bragnan tarafından önerildi",
       "intro": "Bragnan bunları sorulmadan fark etti. Siz kabul edene kadar burada kalırlar.",
@@ -2947,6 +3038,20 @@
       "addNamed": "“{name}” ekleyin",
       "percent": "Yüzde olarak ilerleme",
       "agentHelp": "Görevi “Bragnan için” olarak işaretler, böylece ona ne kaldığını sorduğunuzda bulur. Hiçbir şey kendiliğinden başlamaz: bitmesini istediğinizde ona sorun.",
+      "agentAloneHelp": "Bragnan bu görevi kendi başına yapar ve sonucu ne zaman okuyabileceğinizi size bildirir. Siz kendiniz tamamlanmış olarak işaretlersiniz.",
+      "agentStart": "Başlama zamanı",
+      "agentStartInfo": "Bir seferde bir görev, bekledikleri tamamlandığında.",
+      "agentStarts": {
+        "soon": {
+          "name": "Mümkün olan en kısa sürede",
+          "about": "Birkaç dakika içinde, sizin için başka bir şey yapılmıyorken"
+        },
+        "due": {
+          "name": "Son teslim tarihinde",
+          "about": "Zamanında veya zamanı yoksa {$taskMorning}:00'da"
+        }
+      },
+      "agentNeedsDate": "Gününü seçmek için göreve bir son teslim tarihi verin.",
       "agentAsk": "Şimdi yapmasını iste",
       "agentAskHelp": "Sohbette isteği hazırlar. Siz okur ve gönderirsiniz.",
       "agentRequest": "“{title}” görevim üzerinde çalışın",
@@ -2976,7 +3081,9 @@
         "link_added": "bağlantı ekledi",
         "link_removed": "bağlantı kaldırdı",
         "reminder_added": "hatırlatıcı ayarladı",
-        "repeated": "bir sonrakini ekledi"
+        "repeated": "bir sonrakini ekledi",
+        "left": "Bragnan'a bıraktı",
+        "stopped": "Bragnan'ı durdurdu"
       },
       "fields": {
         "title": "başlık",
@@ -3035,7 +3142,9 @@
     "kinds": {
       "task": {
         "reminder": "Hatırlatıcı",
-        "assigned": "Size atandı"
+        "assigned": "Size atandı",
+        "worked": "Bir görevin sonucu",
+        "unfinished": "Tamamlanmamış görev"
       },
       "person": {
         "birthday": "Doğum Günü",
@@ -3318,7 +3427,8 @@
       "github_push": "GitHub'a kod gönderildiğinde",
       "github_pull_request": "Bir GitHub çekme isteği değiştiğinde",
       "github_issue": "Bir GitHub sorunu değiştiğinde",
-      "github_comment": "Birisi GitHub'da yorum yaptığında"
+      "github_comment": "Birisi GitHub'da yorum yaptığında",
+      "mcp_event": "Bağlı bir hizmette bir şey olduğunda"
     },
     "when": {
       "hourly": "{interval, plural, one {Her saat} other {Her # saat}} {minute}. dakikada",
@@ -3329,7 +3439,9 @@
       "once": "Bir kez",
       "webhook": "İmzalı bir web kancasında",
       "manual": "Elle",
-      "minutes": "{count, plural, one {Her dakika} other {Her # dakika}}"
+      "minutes": "{count, plural, one {Her dakika} other {Her # dakika}}",
+      "service": "{service} hizmetinde “{event}” olduğunda",
+      "serviceGone": "Artık bağlı olmayan bir hizmette “{event}” olduğunda"
     },
     "concurrency": {
       "skip": "Hala çalışıyorsa atla",
@@ -3452,6 +3564,7 @@
       "errors": {
         "missed": "çevrimdışıyken kaçırıldı",
         "budget": "aylık bütçeye ulaşıldı",
+        "feature_off": "bu örnekte sabah özeti kapalı",
         "busy": "önceki çalışma hala devam ediyor",
         "rate_limited": "bu saatte çok fazla çalışma",
         "paused": "otomasyon duraklatıldı",
@@ -3583,6 +3696,33 @@
       "labeled": "Etiketlendi",
       "created": "Yayınlandı",
       "edited": "Düzenlendi"
+    },
+    "service": {
+      "service": "Hizmet",
+      "chooseService": "Bir hizmet seçin",
+      "connect": "Bir hizmet bağlayın",
+      "event": "Orada ne oluyor",
+      "chooseEvent": "Ne olacağını seçin",
+      "asking": "{service} sorgulanıyor…",
+      "required": "Birini seçin.",
+      "hint": "Bragnan, hizmete düzenli olarak neyin yeni olduğunu sorar ve bundan sonra her olay için bir kez başlatır. Hizmetin söylediği şey, üzerinde çalışılacak veridir: asla sizin bir isteğiniz olarak sayılmaz.",
+      "silent": "{service} içinde ne olduğunu söylemez, bu nedenle bir otomasyon başlatamaz. Bunu söyleyebilen hizmetler, belgelerinde “MCP Events” altında belirtir.",
+      "notAnswering": "{service} içinde ne olduğunu söylemedi",
+      "obstacles": {
+        "only_sent": "Otomasyon başlatılamıyor: hizmet, onu internetteki bir adrese gönderiyor ve sorgulanamıyor.",
+        "arguments": "Otomasyon başlatılamıyor: buradaki hiçbir alanın tutamayacağı ayrıntılar istiyor."
+      },
+      "errors": {
+        "no_events": "Bu hizmet artık içinde ne olduğunu söylemiyor.",
+        "no_event": "Bu hizmet bu olayı bildirmiyor.",
+        "arguments": "Verilen ayrıntılar, hizmetin istediği ayrıntılar değil."
+      },
+      "gone": "Hizmet kaldırıldı",
+      "goneInfo": "Bu otomasyonun takip ettiği hizmet artık bağlı değil, bu yüzden hiçbir şey onu başlatmaz. Başka bir tane seçmek için otomasyonu açın.",
+      "off": "Hizmet kapatıldı",
+      "offInfo": "{service}, Bragnan'ım, Diğer uygulamalar bölümünde kapatıldı: tekrar açılana kadar bu otomasyonu hiçbir şey başlatmaz.",
+      "noAnswer": "Hizmetten yanıt yok",
+      "againInfo": "Bragnan tekrar sorar, giderek daha az sıklıkta, ardından otomasyonu duraklatır ve size bildirir."
     }
   },
   "files": {
@@ -3860,6 +4000,15 @@
     "scanInfo": {
       "infected": "Kötü amaçlı yazılım taraması bu dosyayı işaretledi: açılamaz, indirilemez veya paylaşılamaz.",
       "pending": "Dosya kötü amaçlı yazılım açısından kontrol ediliyor."
+    },
+    "office": {
+      "sheets": "Sayfalar",
+      "page": "{name} önizlemesi",
+      "rows": "{total} satırdan ilk {shown} satır gösteriliyor. Tümünü görmek için dosyayı indirin.",
+      "failed": "Bu dosya burada gösterilemiyor. Açmak için indirin.",
+      "approximate": "Bu önizleme dosyaya yakındır ancak birebir aynısı değildir: Word, Excel veya PowerPoint'te yazı tipleri ve sayfa sonları farklılık gösterebilir.",
+      "loading": "Dosya okunuyor…",
+      "empty": "Bu sayfa boş."
     }
   },
   "storage": {
@@ -4021,7 +4170,8 @@
       "mcp": "Başka bir uygulama (MCP)",
       "import": "İçe Aktar",
       "learning": "Bir istekten öğrenme",
-      "teaching": "Örnek yazma"
+      "teaching": "Örnek yazma",
+      "task": "Bragnan'a bırakılan görev"
     },
     "steps": "{count, plural, one {# adım} other {# adım}}",
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",
@@ -7484,6 +7634,10 @@
     "readOnlyInfo": "Yalnızca bilgi arar, bu nedenle size sormadan çalışır.",
     "changesInfo": "Diğer uygulamada değişiklik yapabilir, bu nedenle önce size sorar.",
     "destructiveInfo": "Şeyleri silebilir veya üzerine yazabilir, bu nedenle her seferinde size sorar.",
+    "screen": "Ekranlı",
+    "screenInfo": "Sonucu, bu sunucunun bir sayfasında, yanıtın altında gösterilir. Bu sayfa Bragnan'dan ayrı tutulur: yalnızca bu sonucu alır.",
+    "screenOnly": "Yalnızca ekranları için",
+    "screenOnlyInfo": "Yalnızca bu sunucunun ekranları kullanır. Asistanınız bunu görmez.",
     "statusInfo": {
       "ok": "Sunucu yanıt veriyor ve asistanınız araçlarını kullanabilir.",
       "review": "Sunucu araçlarını değiştirdi. Aşağıdaki değişikliklere bakın ve kabul edin veya etmeyin.",
@@ -7568,7 +7722,8 @@
     "open": "Kurulum asistanını çalıştır",
     "why": {
       "search": "Bir şey aramak için asistanınızın bir arama hizmetine ihtiyacı vardır. SearXNG bu sunucuda hesap veya anahtar gerektirmeden çalışır; diğerleri bir anahtar ister.",
-      "memory": "Asistanınız hatırladıklarını kelimeleriyle bulur. Bu sunucuda çalışan küçük bir modelle anlam yoluyla da bulur: 'ev sahibim' ifadesi 'evin sahibi'ni bulur."
+      "memory": "Asistanınız hatırladıklarını kelimeleriyle bulur. Bu sunucuda çalışan küçük bir modelle anlam yoluyla da bulur: 'ev sahibim' ifadesi 'evin sahibi'ni bulur.",
+      "browser": "Bir tarayıcı ile asistanınız sizin için sayfalar açar, formları doldurur ve oturum açar, siz isterseniz izlersiniz. Büyük istekler için yardımcıları daha hafif bir tarayıcı kullanır."
     },
     "recommend": {
       "comfortable": {
@@ -9856,7 +10011,8 @@
       "protocol_error": "Bu modelin sağlayıcısı anlaşılamayan bir yanıt gönderdi. Tekrar deneyin veya başka bir model seçin.",
       "capability_unsupported": "Bu model, isteğin gerektirdiğini yapamıyor. Başka bir model seçin.",
       "model_without_tools": "Bu model araç kullanamıyor, istek ise araç gerektiriyor. Başka bir model seçin.",
-      "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin."
+      "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin.",
+      "empty_response": "Bu model bir yanıt yazmadı. Tekrar deneyin veya başka bir model seçin."
     },
     "pictures": {
       "blind": "{model} resimleri okumuyor",
@@ -9924,12 +10080,14 @@
       "change_setting": "Bir ayarı değiştir",
       "confirm_credential": "Yeni bir girişi onayla",
       "create_automation": "Bir otomasyon oluştur",
+      "set_morning_brief": "Sabah özetini ayarlayın",
       "create_automation_script": "Bir otomasyon programı yaz",
       "create_credential": "Yeni bir giriş kaydet",
       "create_reminder": "Bir hatırlatıcı ayarla",
       "create_task": "Bir görev oluştur",
       "delegate": "Bir alt görevi devret",
       "delete_task": "Bir görevi sil",
+      "take_task": "Bir görevi tek başına yapmak için alın",
       "drive_delete": "Bir sürücüden sil",
       "drive_list": "Bir sürücüyü listele",
       "drive_read": "Bir sürücüdeki dosyayı oku",
@@ -9953,6 +10111,7 @@
       "github_repos": "GitHub depolarını listele",
       "github_search": "GitHub'da kod ara",
       "list_automations": "Otomasyonları listele",
+      "list_service_events": "Hizmetlerin olaylarını listeleyin",
       "list_reminders": "Hatırlatıcıları listele",
       "list_tasks": "Görevleri listele",
       "mail_draft": "Bir e-posta taslağı yaz",
@@ -9961,6 +10120,7 @@
       "mail_send": "Bir e-posta gönder",
       "read_file": "Dosyalar'da bir dosya oku",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
+      "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
       "run_code": "Kodu çalıştır",
@@ -10012,7 +10172,8 @@
       "computer_act": "Bilgisayarımın faresini ve klavyesini kullanın",
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
-      "app_page_connect": "Bir uygulamayı bir API'ye bağla"
+      "app_page_connect": "Bir uygulamayı bir API'ye bağla",
+      "delete_requests": "İstekleri sil"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -10050,12 +10211,14 @@
       "change_setting": "Tema, dil veya sessiz saatler gibi bir tercihi değiştirir; asla güvenlik veya izinleri değiştirmez.",
       "confirm_credential": "Kayıt başarılı olursa yeni giriş bilgilerini saklar, aksi halde kaldırır.",
       "create_automation": "Bir zamanlamaya veya olaya göre yapılan işi ayarlar, siz onayladıktan sonra.",
+      "set_morning_brief": "Onayınızdan sonra sabah özetinizi kurar, değiştirir veya duraklatır.",
       "create_automation_script": "Bir otomasyon için küçük bir program yazar; çalıştırmadan önce siz onaylarsınız.",
       "create_credential": "Yeni bir hesap için güçlü bir parola oluşturur ve kasanızda saklar.",
       "create_reminder": "Belirli bir zamanda, bir kez veya düzenli olarak bir şeyi hatırlatır.",
       "create_task": "Tarih, öncelik, liste veya hatırlatıcı ile bir görev ekler.",
       "delegate": "İşin bir kısmını aynı izinlerle bir yardımcıya verir.",
       "delete_task": "Bir görevi ve alt görevlerini kalıcı olarak siler.",
+      "take_task": "Onayınızdan sonra, görevlerinizden birini kendi kendine başlatır.",
       "drive_delete": "Bir çevrimiçi depolamadaki dosyayı veya klasörü siler; her seferinde size sorar.",
       "drive_list": "Bağlı çevrimiçi depolamalarınızı ve klasörlerinin içerdiklerini gösterir.",
       "drive_read": "Bir çevrimiçi depolamadaki dosyanın metnini okur.",
@@ -10079,6 +10242,7 @@
       "github_repos": "Bragnan'a açtığınız depoları listeler.",
       "github_search": "Bir deponun kodunda arama yapar.",
       "list_automations": "Otomasyonlarınızı okur: onları neyin başlattığını ve bir sonraki çalışma zamanlarını.",
+      "list_service_events": "Bağlı hizmetlerinize, bir otomasyonun başlaması için içlerinde neler olabileceğini sorar.",
       "list_reminders": "Gelecek hatırlatıcılarınızı ve ne sıklıkta tekrarlandıklarını okur.",
       "list_tasks": "Görevlerinizi ve paylaşılanları listeye, tarihe veya duruma göre okur.",
       "mail_draft": "Bir e-posta yazar ve taslaklarınızda bırakır; hiçbir şey gönderilmez.",
@@ -10087,6 +10251,7 @@
       "mail_send": "Hesabınızdan, onayınızdan sonra bir e-posta gönderir.",
       "read_file": "Dosyalarınızdan birinin metnini okur.",
       "write_file": "Dosyalarınıza bir metin dosyası yazar veya birini değiştirir.",
+      "write_office_file": "Dosyalarınıza bir Word, Excel veya PowerPoint dosyası yazar.",
       "recall": "Hatırladıklarında ve belgelerinizde arama yapar.",
       "remember": "Sizin veya tanıdığınız kişiler hakkında bir bilgiyi, tercihi veya kararı saklar.",
       "run_code": "Hesaplama veya dönüştürme için kısa bir program çalıştırır, izole ve çevrimdışı.",
@@ -10138,7 +10303,8 @@
       "computer_act": "İzin verdiğinizde, bilgisayarınızın ekranında tuşlara basar, yazar ve kaydırır.",
       "app_from_answer": "Ayarları veya düğmeleri olan bir yanıtı uygulamanıza dönüştürür.",
       "app_page_apis": "Uygulamalarınızın hangi API'lere ihtiyaç duyduğunu ve hangi bağlantılarınızın uygun olduğunu inceler.",
-      "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer."
+      "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer.",
+      "delete_requests": "Seçtiğiniz geçmiş istekleri, yanıtlarıyla birlikte siler."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -10175,13 +10341,15 @@
       "card_issue": "Bağladığınız kart çıkarıcıda, tek bir sitede tek bir satın alma için, tutarıyla sınırlı sanal bir kart oluşturur. Model numarayı asla görmez ve kart satın almadan sonra kendi kendine kapanır. Satın alma kurallarınızdan biri siteyi ve tutarı kapsamadığı sürece onaylarsınız.",
       "change_setting": "İstediğinizde tercihlerinizden birini değiştirir: tema, dil, saat dilimi, ad, ses, bildirimler, sessiz saatler, tarayıcı resimleri. Hesabınızı, parolanızı ve bu izinleri koruyan şeyler asla bu şekilde değiştirilemez.",
       "confirm_credential": "Bir kaydın nasıl gittiğini söyler: yeni giriş başarılıysa kasanızda kalır, site reddettiyse kaldırılır.",
-      "create_automation": "Siz olmadan gerçekleşen bir şey ayarlar: bir programa göre, bir tarihte bir kez veya bir görev oluşturulduğunda, tamamlandığında veya atandığında. Daha sonra Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
+      "create_automation": "Siz olmadan gerçekleşen bir şey ayarlar: bir zamanlamayla, bir tarihte bir kez, bir görev oluşturulduğunda, tamamlandığında veya atandığında ya da bağladığınız bir hizmette bir şey olduğunda. Ardından Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
+      "set_morning_brief": "Sabah özetinizin zamanını ve günlerini, nelere baktığını (takvim, görevler, hatırlatıcılar, e-posta, Bragnan gelen kutusu) ve daha fazla ne istediğinizi ayarlar veya duraklatır. Her kişi için bir tane vardır. Her değişikliği uygulamadan önce onaylarsınız ve her özet, modelinize bir istektir. Özetinizi veya geçmişini asla kaldırmaz: bunu kendi ekranında siz yaparsınız.",
       "create_automation_script": "Sizin için bir fiyat, bir hisse senedi veya yeni iş ilanları gibi bir şeyi izleyen ve bir programa göre kendi kendine çalışan küçük bir program yazar. Yalıtılmış olarak çalışır ve yalnızca listelenen sitelere erişir. Programı okur ve hiç çalıştırmadan önce onaylarsınız.",
       "create_credential": "Bir sitede yeni bir hesap hazırlar: sunucuda güçlü bir parola oluşturur ve giriş bilgilerini kasanızda tutar. Model parolayı asla görmez; yalnızca o sitede doldurulmasını sağlayabilir.",
       "create_reminder": "Belirttiğiniz zamanda, bir kez veya her gün, hafta içi, hafta veya ay sizi bir şey hakkında hatırlatır. Hatırlatıcılar altında ve bağlı olduklarında telefonunuzda ve sohbetlerinizde görünür.",
       "create_task": "Sizin için notlar, bir tarih, bir öncelik, bir liste, etiketler, bir hatırlatıcı veya bir üst görev ile bir görev ekler. İstemediğiniz bir görev yalnızca önerilir: kabul edene kadar gelen kutunuzda bekler.",
       "delegate": "Daha büyük bir görevin bağımsız bir bölümünü, ayrı olarak çalışması için bir yardımcıya verir. Yardımcı aynı izinlere sahiptir, asla daha fazlasına değil ve sizden herhangi bir şeyi onaylamanızı isteyemez.",
       "delete_task": "Bir görevi ve alt görevlerini kalıcı olarak siler: geri getirilemezler. Bir görevi iptal edilmiş olarak işaretlemek onu korur.",
+      "take_task": "Görevlerinizden birini, mümkün olan en kısa sürede veya son teslim tarihinde, kendi kendine yapmak üzere alır. Her birini almadan önce siz onaylarsınız. Her biri modelinize bir istektir ve bütçenizden sayılır; yol boyunca onayınızı gerektiren şeyler yine size sorar. Görevi asla tamamlanmış olarak işaretlemez: önce sonucu siz okursunuz. Bir otomasyon veya tek başına yapılan bir görev, başka bir görevi alamaz.",
       "drive_delete": "Bağlı bir sürücüdeki bir dosyayı veya klasörü siler. Google Drive, OneDrive ve Dropbox onu çöp kutusunda tutar; WebDAV, Nextcloud ve S3 kalıcı olarak siler. Her seferinde size sorar.",
       "drive_list": "Bağladığınız sürücüleri (Google Drive, OneDrive, Dropbox, WebDAV veya Nextcloud, S3) ve klasörlerinin içerdiklerini listeler: adlar ve boyutlar, dosyaların içeriğini değil.",
       "drive_read": "Bağlı bir sürücüdeki bir dosyanın metnini, uzun olduğunda birkaç parça halinde okur. Yalnızca metin dosyaları (düz metin, Markdown, CSV, JSON, kod), resim, PDF veya ofis belgeleri değil.",
@@ -10205,6 +10373,7 @@
       "github_repos": "Bragnan'a açtığınız GitHub depolarını listeler: ad, ana dal, özel veya herkese açık ve değişikliklerin mümkün olup olmadığı. Başka hiçbir depo okunamaz veya değiştirilemez.",
       "github_search": "Depolarınızdan birinin kodunu, ana dalında arar. Çok büyük dosyalar hariç tutulur ve GitHub bunu dakikada yaklaşık on aramayla sınırlar.",
       "list_automations": "Otomasyonlarınızı okur: her birini neyin başlattığı, ne yaptığı, duraklatılıp duraklatılmadığı ve bir sonraki ne zaman çalışacağı.",
+      "list_service_events": "Bağladığınız hizmetlere (MCP) içlerinde neler olabileceğini (yeni bir olay veya yeni bir sipariş gibi) ve her olayın ne bilmek istediğini sorar, böylece bir otomasyon bundan başlayabilir. Hiçbir şey okumaz veya değiştirmez ve o hizmete verdiğiniz erişim dışında hiçbir şeyinizi göndermez.",
       "list_reminders": "Gelecek hatırlatıcılarınızı, önce bir sonrakini, her birinin ne sıklıkta tekrarlandığıyla birlikte okur.",
       "list_tasks": "Görevlerinizi ve alanlarınızda paylaşılanları okur: aksini istemediğiniz sürece açık olanlar, kelimelere, listeye, tarihe veya duruma göre.",
       "mail_draft": "Yeni bir e-posta veya yanıt yazar ve posta kutunuzun taslaklarında bırakır, sizin incelemeniz ve kendiniz göndermeniz için. Hiçbir şey gönderilmez.",
@@ -10213,6 +10382,7 @@
       "mail_send": "E-posta hesaplarınızdan birinden yeni bir e-posta veya yanıt gönderir. Her mesajı görür ve çıkmadan önce onaylarsınız.",
       "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda bulunan bir dosyanın metnini, uzun olduğunda birkaç parça halinde okur: metin dosyaları ve PDF, Word, Excel ve PowerPoint dosyaları ile e-postaların metni, bu sunucuda kendine ait bir süreçte çıkarılır. Taranan sayfalar ve metin fotoğrafları (PNG, JPEG, WebP) çıkarılacak metin içermez: resimleri gören bir model (sizinkilerden biri) ne söylediklerini yazar, yönetici kapatmadıysa en fazla {$scanPages} sayfa.",
       "write_file": "Dosyalarınıza bir metin dosyası (notlar, Markdown, kod, CSV, ayarlar) yazar veya orada olanı tamamen veya birkaç pasaj halinde değiştirir. Her değişiklik yeni bir sürümdür: önceki korunur ve Dosyalar'da ona geri dönebilirsiniz. Bir bağlantıyla paylaştığınız, çöp kutusundaki veya okunduğundan beri değişen bir dosyayı asla değiştirmez. PDF, ofis belgeleri veya resimler için değildir.",
+      "write_office_file": "Bu sunucuda, Dosyalarınıza bir Word belgesi, Excel çalışma kitabı veya PowerPoint sunumu yazar: hiçbir şey başka bir yere gönderilmez. Grafikleri ve formülleri daha sonra değiştirilebilir. Yalnızca Dosyalarınızdaki resimleri kullanır ve bir web sitesine, başka bir dosyaya veya bir programa erişecek formülleri reddeder. Yalnızca kendi yazdığı bir dosyayı yeni bir sürüm olarak yeniden yazar: sizin dosyalarınızdan biri asla üzerine yazılmaz.",
       "recall": "Sizinle ilgili hatırladıklarını ve ona verdiğiniz belgeleri arayarak, daha önce söylediklerinizle yanıt verir. Her sonuç kaynağıyla birlikte gelir.",
       "remember": "Sizin veya tanıdığınız kişilerin kalıcı bir gerçeğini, tercihini, kararını veya yapma şeklini saklar. Yeni bir değer eskisinin yerini alır, örneğin yeni bir şehir. Parolalar, kart numaraları ve diğer sırlar asla burada saklanmaz ve Bellek'teki her şeyi düzeltebilir veya silebilirsiniz.",
       "run_code": "Verileri hesaplamak, dönüştürmek veya analiz etmek için kısa bir program (Python, Node.js veya Bash) çalıştırır. İzole edilmiştir: internet yok, kendisine verilenler dışında dosyalarınıza erişimi yok ve sonrasında hiçbir şey saklanmaz.",
@@ -10264,7 +10434,8 @@
       "computer_act": "Önünüzdeki pencerede bilgisayarınızın faresini ve klavyesini kullanır, bir seferde bir iş: bir düğmeye basmak, bir alanı doldurmak, yazmak, tuşlara basmak, kaydırmak. Her birinin ardından ekrana bakar. Yalnızca o bilgisayarda izin verdiyseniz. Her zaman sorar: sizin onayınız, bilgisayarda veya Bragnan'da, bu istek için geçerlidir, en fazla {$computerLookMinutes} dakika sürer ve o istek için yaptığı her şeyi kapsar. Bu programlarla kendinizin yaptıklarını, o da yapabilir: gönderme, satın alma veya silme. Ekranda bir şerit, çalıştığında bunu belirtir ve durdurur; fareyi hareket ettirmek de durdurur. Parola alanına hiçbir zaman yazmaz ve bildiği parola yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur.",
       "app_from_answer": "İstediğinizde, konuşmanın önceki bir yanıtını kelimesi kelimesine bir uygulamanın sayfası olarak saklar. Yalnızca sizin görebildiğiniz bir taslaktır: yüklemeden önce sizden izin istenir ve anahtarlarınız asla içinde yer almaz.",
       "app_page_apis": "Yüklü uygulamalarınızın sayfalarının okuduğu veya gönderim yaptığı API'leri, onlardan ne istediklerini ve aynı API'lere olan bağlantılarınızı listeler. Anahtarlarınızı asla görmez ve hiçbir şeyi değiştirmez.",
-      "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz."
+      "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz.",
+      "delete_requests": "Silmek istediğiniz istekleri siler; örneğin, birkaç kez gönderdiğiniz bir isteğin kopyalarını, her birini yanıtı ve adımlarıyla birlikte. Bu kalıcıdır ve önce listeyi size gösterir. Oluşturdukları dosyalar veya görevler gibi şeyler ve anılarınız kalır. Yanıtlamakta olduğu isteği veya hâlâ çalışmakta olan bir isteği silemez."
     }
   },
   "notFound": {
@@ -10297,6 +10468,8 @@
     "listHint": "Satır başına bir tane.",
     "noLimit": "0 sınırsız anlamına gelir.",
     "range": "{min} ile {max} arasında.",
+    "suits": "Bu sunucu için önerilen: {value}.",
+    "overSuits": "Bu sunucu yavaşlayabilir: belleği ve işlemcileri için {value} önerilir.",
     "default": "Varsayılan: {value}.",
     "errors": {
       "required": "Bunu doldurun.",
@@ -11055,11 +11228,19 @@
         "about": "Asistanın web sayfalarını açtığı tarayıcı. Diğerleri sunucuda tutulmaz.",
         "engine": "Tarayıcı",
         "engine_auto": "Otomatik: bu sunucu için önerilen",
-        "engine_full": "Tam tarayıcı",
-        "engine_light": "Hafif tarayıcı",
+        "engine_full": "Tam tarayıcı (Chromium)",
+        "engine_light": "Hafif tarayıcı (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Sadece metin",
+        "engine_text": "Yalnızca metin (Lightpanda)",
         "engine_own": "Kendi tarayıcınız"
+      },
+      "helpers_browser": {
+        "name": "Yardımcıların tarayıcısı",
+        "about": "Büyük isteklerde asistan, işin bir kısmını yan yana arayıp okuyan yardımcılara devreder. Her birinin hafif bir tarayıcısı sunucuyu rahatlatır.",
+        "engine": "Tarayıcı",
+        "engine_text": "Yalnızca metin (Lightpanda)",
+        "engine_light": "Hafif tarayıcı (Chromium)",
+        "engine_same": "Asistanla aynı"
       },
       "own_browser": {
         "name": "Kendi tarayıcınız",
@@ -11135,6 +11316,12 @@
         "value_on": "Açık: taramalar ve fotoğraflar okunur",
         "value_off": "Kapalı: yalnızca metin içeren belgeler okunur"
       },
+      "feature_office_files": {
+        "name": "Word, Excel ve PowerPoint dosyaları",
+        "about": "Bragnan, soran kişinin Dosyalarına, bu sunucuda ve korumalı alan olmadan Word belgeleri, Excel çalışma kitapları ve PowerPoint sunumları yazar. Kapalıyken, daha önce yazılmış olanlar kalır ve Dosyalar'da gösterilmeye devam eder.",
+        "value_on": "Açık: kişiler bunları isteyebilir",
+        "value_off": "Kapalı: Bragnan yalnızca metin dosyaları yazar"
+      },
       "home_layout": {
         "name": "Ana ekran düzeni",
         "about": "Hiçbir şey seçmeyenler için ana ekranın nasıl düzenlendiği.",
@@ -11145,6 +11332,24 @@
         "value_workbench": "Çalışma Tezgahı: istekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
         "value_workbench-flow": "Çalışma Tezgahı, tek parça: Çalışma Tezgahı ile aynı, çizgiler olmadan: sohbet ve yanıt tek sayfa.",
         "value_focus": "Okuma: tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."
+      },
+      "feature_morning_brief": {
+        "name": "Sabah özeti",
+        "about": "Her kişi, seçtiği zamanda gününün bir özetini isteyebilir. Açmayan birine hiçbir şey gönderilmez.",
+        "value_on": "Açık: her kişi kendi özetini Bragnan'ım, Sabah özeti bölümünde açabilir",
+        "value_off": "Kapalı: kimse bir tane almaz ve ayarlanmış olanlar bekler"
+      },
+      "feature_tasks_alone": {
+        "name": "Tek başına yapılan görevler",
+        "about": "Asistan, insanların kendisine bıraktığı görevleri, her kişi için birer birer kendi kendine başlatır ve sonucu ne zaman okuyabileceklerini onlara söyler.",
+        "value_on": "Açık: Bragnan'a bırakılan bir görev, tekrar sormadan yapılır",
+        "value_off": "Kapalı: bir görev yalnızca Bragnan için işaretlenebilir ve hiçbir şey kendi kendine başlamaz"
+      },
+      "feature_mcp_screens": {
+        "name": "Bağlı hizmetlerin ekranları",
+        "about": "Bağlı bir hizmet (MCP), sonucunu yanıtın altında kendi sayfasında gösterebilir: bir harita, bir plan, bir pano. Bu sayfa yalnızca bu sonucu alır ve değiştirmek istediği şey için önce kişiye sorar.",
+        "value_on": "Açık: sayfa yanıtın altında gösterilir",
+        "value_off": "Kapalı: sonuçlar metin olarak gösterilir ve önceki ekranlar gizlenir"
       }
     },
     "amounts": {
@@ -11161,6 +11366,10 @@
     "models": {
       "title": "Bir model cevap vermediğinde",
       "intro": "Bir sağlayıcı bir süreliğine aşırı yüklenmiş veya ulaşılamaz olabilir. Bragnan bu durumda her seferinde biraz daha bekleyerek yeniden dener ve hiçbir şey gelmezse yerini başka bir modele bırakır. Kişi bunu her seferinde görür."
+    },
+    "requests": {
+      "title": "Bir isteğin kullanabileceği sınırlar",
+      "intro": "Bu sınırlardan birine ulaşan bir istek, bulduğu şeyle duraklar ve nasıl devam edileceğini sorar. Bunlar para miktarları değildir: onlar {tab} içindedir."
     },
     "updates": {
       "title": "Güncellemeler nasıl gelir"
@@ -11966,6 +12175,7 @@
       "manager_restart": "Bragnan'ı yeniden başlatma",
       "manager_uninstall": "Sunucunun bir bölümünü kaldırma",
       "manager_update": "Bragnan güncellemesi",
+      "mcp_events": "Bağlı hizmetlere neyin yeni olduğunu sorma",
       "memory_embed": "Bellek aramasını hazırlama",
       "memory_ingest": "Bellek için bir dosyayı okuma",
       "memory_install_model": "Bellek arama modelini yükleme",
@@ -11976,6 +12186,7 @@
       "sandbox_build_image": "Bir kit hazırlama",
       "server_backup_nightly": "Gece yedeklemesini başlatma",
       "server_disk": "Diski dolduran şeyleri ölçme",
+      "tasks_alone": "Bragnan'a bırakılan görevlere başlanıyor",
       "tasks_reminders": "Görev hatırlatıcıları",
       "teaching_follow": "Öğrenen küçük bir modeli takip etme",
       "teaching_write": "Küçük bir model için örnekler yazma",
@@ -12260,5 +12471,64 @@
       "intro": "Bragnan ücretsiz ve açık kaynaklıdır. İşinize yarıyorsa, GitHub Sponsors üzerinden onu geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapabilirsiniz.",
       "open": "GitHub'da destekle"
     }
+  },
+  "message": {
+    "options": "Bu mesaj için seçenekler",
+    "delete": "Sil",
+    "sure": "Bu istek silinsin mi?",
+    "about": "Mesajınız, yanıtı ve adımları kalıcı olarak silinir. Oluşturduğu dosyalar veya görevler gibi şeyler ve bundan hatırladıklarım kalır.",
+    "working": "Silmeden önce durdurun.",
+    "deleted": "İstek silindi."
+  },
+  "brief": {
+    "title": "Sabah özeti",
+    "intro": "Seçtiğiniz zamanda, Bragnan işaretlediklerinize bakar ve bugün neyin önemli olduğunu söyler. Gelen kutunuza, telefonunuza ve bağlı olduklarında sohbetlerinize gelir.",
+    "state": {
+      "on": "Açık",
+      "paused": "Duraklatıldı",
+      "off": "Kapalı"
+    },
+    "send": "Bana özeti gönderin",
+    "next": "Bir sonraki: {when}",
+    "pausedHint": "Tekrar açana kadar hiçbir şey gönderilmez.",
+    "time": "Zaman",
+    "timeHint": "Profilinizin saat diliminde.",
+    "days": "Günler",
+    "reads": "Nelere baktığı",
+    "readsHint": "Sadece okur: hiçbir şeyi değiştirmez, hiçbir şey göndermez ve kimseye cevap vermez.",
+    "sources": {
+      "calendar": {
+        "name": "Takvim",
+        "about": "Bugün ve yarına hazırlanılacaklar"
+      },
+      "tasks": {
+        "name": "Görevler",
+        "about": "Gecikmiş veya bugün teslim edilmesi gerekenler"
+      },
+      "reminders": {
+        "name": "Hatırlatıcılar",
+        "about": "Bugünküler"
+      },
+      "mail": {
+        "name": "E-posta",
+        "about": "Dünden beri gelen ve sizden bir şey bekleyenler"
+      },
+      "inbox": {
+        "name": "Bragnan Gelen Kutusu",
+        "about": "Henüz okumadıklarınız"
+      }
+    },
+    "noMail": "Önce bir e-posta hesabı bağlayın, Bragnan'ım, E-posta bölümünde",
+    "words": "Ek bir şey",
+    "wordsHint": "Kendi kelimelerinizle. Her seferinde sorulur.",
+    "wordsExample": "Lyon'da hava durumu ve elektrikli bisikletlerle ilgili haberler",
+    "cost": "Her özet, modelinize bir istektir ve bütçenizden sayılır.",
+    "turnOn": "Açın",
+    "turnedOn": "Sabah özetiniz açık",
+    "sendNow": "Şimdi bir tane gönderin",
+    "sentNow": "Özetiniz yazılıyor. Gelen kutunuza düşer.",
+    "history": "Geçmiş olanları görün",
+    "remove": "Kaldır",
+    "removeConfirm": "Sabah özetinizi ve geçmişini kaldırmak istiyor musunuz? İstediğiniz zaman yeni bir tane ayarlayabilirsiniz."
   }
 }

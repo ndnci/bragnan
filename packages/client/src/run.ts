@@ -5,6 +5,7 @@
 import type { Shown } from "./asked";
 import { blockedOf, type Blocked } from "./blocks";
 import { modelFailure, picturesUnseen, type ModelFailure, type PicturesUnseen } from "./modelTrouble";
+import { readAsks, type ServerAsks } from "./question";
 import type { PlanStep } from "./stages";
 
 export type RunPhase =
@@ -37,6 +38,8 @@ export interface Approval {
   /** What to show, one thing after the other; empty when `summary` says everything. */
   shown: Shown[];
   canRemember: boolean;
+  /** What a connected service asks, instead of an approval (ADR-0164). */
+  question: ServerAsks | null;
   /** Why it asks although it may be allowed for good: what the request read could be steering it
    *  (`outside_content`), or it is about an address nobody gave (`unknown_address`). */
   reason: string | null;
@@ -264,6 +267,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
             summary: str(p.summary) ?? "",
             shown: Array.isArray(p.shown) ? (p.shown as Shown[]) : [],
             canRemember: p.can_remember === true,
+            question: readAsks(p.question),
             reason: str(p.reason) ?? null,
             batchId: str(p.batch_id) ?? id,
             status: "pending",
@@ -292,8 +296,9 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       return {
         ...v,
         phase,
-        error: error?.message ?? v.error,
-        failure: error ? modelFailure(error.code) : v.failure,
+        // Taken up again: why it had failed is over too.
+        error: error?.message ?? (works ? null : v.error),
+        failure: error ? modelFailure(error.code) : works ? null : v.failure,
         limit: phase === "paused" ? v.limit : null,
         pausing: phase === "running" && told(p.pause_requested, v.pausing),
         stopping: !isTerminal(phase) && told(p.cancel_requested, v.stopping),

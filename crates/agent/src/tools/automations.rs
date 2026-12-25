@@ -12,9 +12,10 @@
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
+use bragnan_automations::brief::{self, Brief, Day, NewBrief, Source};
 use bragnan_automations::{self as automations, Action, Definition, Status, Trigger};
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::db_err;
+use bragnan_db::{Tx, db_err, sqlx};
 use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 use time::OffsetDateTime;
@@ -24,9 +25,14 @@ use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput
 
 pub const LIST_AUTOMATIONS: &str = "list_automations";
 pub const CREATE_AUTOMATION: &str = "create_automation";
+pub const SET_BRIEF: &str = "set_morning_brief";
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
-    vec![Arc::new(ListAutomations), Arc::new(CreateAutomation)]
+    vec![
+        Arc::new(ListAutomations),
+        Arc::new(CreateAutomation),
+        Arc::new(SetBrief),
+    ]
 }
 
 fn tool_error(e: Error) -> ToolError {
@@ -51,6 +57,16 @@ fn describe(a: &automations::Automation) -> String {
             a.timezone
         ),
         Trigger::Once => format!("once at {}", a.run_at.map(|t| t.to_string()).unwrap_or_default()),
+        Trigger::Event if a.event_kind.as_deref() == Some(automations::SERVICE_EVENT) => {
+            let event = a.event_filter["event"].as_str().unwrap_or_default();
+            match &a.follows {
+                Some(f) if f.error.is_some() => {
+                    format!("on “{event}” in {}, which did not answer last time", f.service)
+                }
+                Some(f) => format!("on “{event}” in {}", f.service),
+                None => format!("on “{event}” in a service that is no longer connected"),
+            }
+        }
         Trigger::Event => format!("on {}", a.event_kind.as_deref().unwrap_or_default()),
         Trigger::Webhook => "on a signed webhook".into(),
         Trigger::Manual => "by hand".into(),
@@ -131,7 +147,9 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Create an automation",
     description: "Sets up a routine for the user, after their approval: on a schedule (5-field cron, or an \
                   RRULE such as FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0), once at a date and time, or when \
-                  a task is created, completed or assigned. It then asks you something (action agent_run, \
+                  a task is created, completed or assigned, or when something happens in a service the user \
+                  connected (event_kind mcp.event, event_filter {server_id, event, arguments}: read them with \
+                  list_service_events first). It then asks you something (action agent_run, \
                   config {prompt}), creates a task (create_task, config {title, notes?, priority?, \
                   due_in_days?}; {date} in the title becomes the run's date) or sends a notification \
                   (notify, config {title, body?}). Times are in the user's time zone unless timezone is set.",
@@ -148,7 +166,12 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "event_kind": { "type": "string", "enum": automations::EVENT_KINDS },
             "event_filter": {
                 "type": "object",
-                "properties": { "priority": { "type": "integer", "minimum": 0, "maximum": 4 } },
+                "properties": {
+                    "priority": { "type": "integer", "minimum": 0, "maximum": 4 },
+                    "server_id": { "type": "string", "format": "uuid", "description": "mcp.event only" },
+                    "event": { "type": "string", "maxLength": 200, "description": "mcp.event only" },
+                    "arguments": { "type": "object", "description": "mcp.event only" }
+                },
                 "additionalProperties": false
             },
             "action": { "type": "string", "enum": ["agent_run", "create_task", "notify"] },
@@ -164,6 +187,28 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     internal: false,
     core: false,
 });
+
+/// What runs without the person never sets up more work of the kind, nor takes a task for itself.
+pub(super) async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), ToolError> {
+    let by_itself: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM runs r LEFT JOIN runs p ON p.id = r.parent_run_id
+                        WHERE r.id = $1 AND (coalesce(p.automation_id, r.automation_id) IS NOT NULL
+                                             OR coalesce(p.trigger, r.trigger) = $2))",
+    )
+    .bind(run)
+    .bind(crate::alone::TRIGGER)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if by_itself {
+        return Err(ToolError::Failed(
+            "what runs without the user cannot give itself more to do without them: suggest it to the user \
+             instead"
+                .into(),
+        ));
+    }
+    Ok(())
+}
 
 fn definition(args: &Value) -> Result<Definition, ToolError> {
     let mut d: Definition = serde_json::from_value(args.clone())
@@ -192,18 +237,7 @@ impl Tool for CreateAutomation {
                 return Err(ToolError::Invalid("automations must not contain secrets".into()));
             }
             let mut tx = ctx.db.scoped(ctx.scope).await?;
-            let from_automation: Option<Uuid> =
-                sqlx::query_scalar("SELECT automation_id FROM runs WHERE id = $1")
-                    .bind(ctx.run_id)
-                    .fetch_optional(&mut *tx)
-                    .await
-                    .map_err(db_err)?
-                    .flatten();
-            if from_automation.is_some() {
-                return Err(ToolError::Failed(
-                    "an automation's run cannot create automations; suggest it to the user instead".into(),
-                ));
-            }
+            asked_by_the_person(&mut tx, ctx.run_id).await?;
             let now = OffsetDateTime::now_utc();
             let preview = automations::preview(&mut tx, &d, now).await.map_err(tool_error)?;
             let a = automations::create(&mut tx, &d, true, now)
@@ -229,6 +263,137 @@ impl Tool for CreateAutomation {
                 content: format!("Created automation [{}] “{}”.{next}", a.id, a.name),
                 summary: format!("Created the automation “{}”.", a.name),
                 subject: Subject::new("automation", a.id),
+            })
+        })
+    }
+}
+
+// ── set_morning_brief ───────────────────────────────────────────────────────
+
+struct SetBrief;
+
+static BRIEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: SET_BRIEF,
+    title: "Set the morning brief",
+    description: "Sets up or changes the user's morning brief (one each, prefer it to create_automation for a \
+                  summary of the day): at its time, on its days, you read what they chose and tell them what \
+                  matters today. What is not given stays as it is; at first: 07:30, Monday to Friday, \
+                  calendar, tasks, reminders and inbox. `on: false` pauses it.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "on": { "type": "boolean" },
+            "time": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$", "description": "HH:MM, the user's time" },
+            "days": {
+                "type": "array", "minItems": 1, "maxItems": 7,
+                "items": { "type": "string", "enum": ["MO", "TU", "WE", "TH", "FR", "SA", "SU"] }
+            },
+            "reads": {
+                "type": "array", "maxItems": 5,
+                "items": { "type": "string", "enum": ["calendar", "tasks", "reminders", "mail", "inbox"] },
+                "description": "mail needs a connected email account; inbox is what is unread in Bragnan"
+            },
+            "words": {
+                "type": "string", "maxLength": brief::MAX_WORDS,
+                "description": "Something more to ask each time, in the user's words: the weather in a city, some news. Empty removes it."
+            }
+        },
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Sensitive,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    core: false,
+});
+
+#[derive(serde::Deserialize)]
+struct Wanted {
+    on: Option<bool>,
+    time: Option<String>,
+    days: Option<Vec<Day>>,
+    reads: Option<Vec<Source>>,
+    words: Option<String>,
+}
+
+impl Wanted {
+    /// What it asks for, over what is there or the first choices.
+    fn over(self, there: Option<&Brief>) -> NewBrief {
+        NewBrief {
+            time: self
+                .time
+                .or_else(|| there.map(|b| b.time.clone()))
+                .unwrap_or_else(|| "07:30".into()),
+            days: self
+                .days
+                .or_else(|| there.map(|b| b.days.clone()))
+                .unwrap_or_else(|| Day::ALL[..5].to_vec()),
+            reads: self
+                .reads
+                .or_else(|| there.map(|b| b.reads.clone()))
+                .unwrap_or_else(|| vec![Source::Calendar, Source::Tasks, Source::Reminders, Source::Inbox]),
+            words: self.words.or_else(|| there.and_then(|b| b.words.clone())),
+        }
+    }
+}
+
+impl Tool for SetBrief {
+    fn def(&self) -> &ToolDef {
+        &BRIEF
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let wanted: Wanted = serde_json::from_value(args)
+                .map_err(|e| ToolError::Invalid(format!("invalid brief: {e}")))?;
+            if wanted
+                .words
+                .as_deref()
+                .is_some_and(bragnan_core::redact::looks_like_secret)
+            {
+                return Err(ToolError::Invalid("a brief must not contain secrets".into()));
+            }
+            let now = OffsetDateTime::now_utc();
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            asked_by_the_person(&mut tx, ctx.run_id).await?;
+            let there = brief::get(&mut tx).await?;
+            let off = wanted.on == Some(false);
+            if off && there.is_none() {
+                return Ok(ToolOutput {
+                    content: "The user has no morning brief: nothing to turn off.".into(),
+                    summary: "No morning brief to turn off.".into(),
+                    subject: None,
+                });
+            }
+            let b = brief::set(&mut tx, &wanted.over(there.as_ref()), true, now)
+                .await
+                .map_err(tool_error)?;
+            if off {
+                automations::set_paused(&mut tx, b.automation_id, true, now)
+                    .await
+                    .map_err(tool_error)?;
+            }
+            tx.commit().await.map_err(db_err)?;
+            let (content, summary) = if off {
+                (
+                    "The morning brief is paused.".to_owned(),
+                    "Paused the morning brief.",
+                )
+            } else {
+                (
+                    format!(
+                        "The morning brief is on: {}. Next one: {}. The user changes it in \
+                         [My Bragnan, Morning brief](/account/brief).",
+                        json!({ "time": b.time, "days": b.days, "reads": b.reads, "words": b.words, "timezone": b.timezone }),
+                        b.next_at.map(|t| t.to_string()).unwrap_or_default()
+                    ),
+                    "Set the morning brief.",
+                )
+            };
+            Ok(ToolOutput {
+                content,
+                summary: summary.into(),
+                subject: Subject::new("automation", b.automation_id),
             })
         })
     }

@@ -175,6 +175,8 @@ pub struct Texts {
     pub approval_title: &'static str,
     /// `{action}`: the tool's title.
     pub approval_body: &'static str,
+    /// `{name}`: a connected service that asks the person something in the middle of an action.
+    pub question_title: &'static str,
     /// `{name}`: a web API the assistant proposes to connect waits for the person's decision (ADR-0089).
     pub api_title: &'static str,
     pub api_body: &'static str,
@@ -214,6 +216,45 @@ pub struct Texts {
     /// `{account}`: an installation was removed or suspended on GitHub.
     pub github_removed_title: &'static str,
     pub github_removed_body: &'static str,
+    pub brief: BriefTexts,
+    pub task: TaskTexts,
+}
+
+/// What the assistant is asked when it does a task by itself (ADR-0163): the request of the person, in their
+/// language.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TaskTexts {
+    /// `{title}`
+    pub ask: &'static str,
+    /// Before what the task says.
+    pub notes: &'static str,
+    /// Before its subtasks that are not done.
+    pub steps: &'static str,
+    /// Before its links.
+    pub links: &'static str,
+    /// The title of what is told when it can be read: `{title}`
+    pub worked: &'static str,
+    /// The same when it did not end: `{title}`
+    pub unfinished: &'static str,
+    pub unfinished_body: &'static str,
+}
+
+/// What the morning brief asks (ADR-0159): the request of the person, in their language.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BriefTexts {
+    /// The name of the automation, and the title of the message that brings it.
+    pub name: &'static str,
+    /// Before the list of what it looks at.
+    pub ask: &'static str,
+    pub calendar: &'static str,
+    pub tasks: &'static str,
+    pub reminders: &'static str,
+    pub mail: &'static str,
+    pub inbox: &'static str,
+    /// After the list.
+    pub rules: &'static str,
 }
 
 /// What the assistant writes in a chat app by itself, besides its answers.
@@ -232,6 +273,8 @@ pub struct ChatTexts {
     pub approvals_off: &'static str,
     /// It uses the mouse and the keyboard of the person's computer: it could press the button itself.
     pub approvals_hands: &'static str,
+    /// Before what a connected service asks. Answered in the app only.
+    pub question: &'static str,
     /// `{summary}`: what the assistant wants to do.
     pub asks: &'static str,
     /// `{summary}`
@@ -334,7 +377,15 @@ mod tests {
         let english = source("en");
         for locale in known {
             let texts = source(locale);
-            let parts = |v: &'_ Value| [v.clone(), v["views"].clone(), v["chat"].clone()];
+            let parts = |v: &'_ Value| {
+                [
+                    v.clone(),
+                    v["views"].clone(),
+                    v["chat"].clone(),
+                    v["brief"].clone(),
+                    v["task"].clone(),
+                ]
+            };
             for (en, here) in parts(&english).iter().zip(parts(&texts)) {
                 for (key, en) in en.as_object().unwrap() {
                     let Some(en) = en.as_str() else {

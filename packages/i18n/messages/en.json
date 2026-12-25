@@ -347,7 +347,8 @@
       "localModels": "Local models",
       "waysOut": "Ways out",
       "sharedWaysOut": "Ways out",
-      "support": "Support"
+      "support": "Support",
+      "brief": "Morning brief"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -729,7 +730,11 @@
       "currencyNeeds": "Choose another currency first.",
       "needsAmount": "Enter an amount, a number of tokens, or both.",
       "everyoneIntro": "Limits on the whole instance or on a workspace, and those people set for themselves. A hard limit stops Bragnan; a soft one only warns.",
-      "someone": "Someone else"
+      "someone": "Someone else",
+      "oneRequest": {
+        "about": "Model turns, actions, tokens and helpers: a request that reaches one of these limits pauses and asks how to go on. They are set in {tab}, apart from the amounts of money here.",
+        "open": "Open these limits"
+      }
     },
     "usage": {
       "title": "Usage, last {$usageDays} days",
@@ -970,7 +975,7 @@
         "failed": "The browser's image could not be downloaded: {error}. Turn the option off and on to try again."
       },
       "browsers": {
-        "intro": "Only the one you choose stays on the server. The new one is brought first, then the old one is removed.",
+        "intro": "Only the one you choose stays on the server, with the one of the helpers. The new one is brought first, then the old one is removed.",
         "autoNow": "Here: {name}.",
         "about": {
           "full": "The most accepted by sites. You can watch it live and take over, to sign in for example.",
@@ -983,6 +988,10 @@
         "recommendedInfo": "The one that fits the memory of this server.",
         "used": "In use",
         "usedInfo": "The one the assistant opens pages with.",
+        "helpers": "Helpers",
+        "helpersInfo": "The one the helpers of a big request open pages with. A page they cannot use with it goes back to the assistant.",
+        "helpersSame": "Each helper then takes as much memory as the assistant.",
+        "helpersOwn": "With your own browser, helpers use it too: no page goes out by this server instead.",
         "memory": "up to {memory} of memory",
         "disk": "{disk} of disk",
         "downloading": "Downloading its image…",
@@ -1898,6 +1907,38 @@
         "choose": "Choose a search service"
       }
     },
+    "question": {
+      "title": "{server} asks you something",
+      "what": "What it asks",
+      "who": "This question comes from {server}, a service you connected, and your answer is sent there. Never write a password or a key in it.",
+      "open": "Open {site}",
+      "pageHint": "Do what the page asks, then come back here and continue.",
+      "choose": "Choose…",
+      "time": "Time",
+      "send": "Send",
+      "continue": "Continue",
+      "decline": "Do not answer",
+      "answered": "Answer sent.",
+      "declined": "You did not answer.",
+      "problem": {
+        "required": "This field is required.",
+        "out_of_range": "This is too short, too long, or out of range.",
+        "invalid": "This value is not valid."
+      }
+    },
+    "screen": {
+      "title": "Screen of {server}",
+      "sites": "it may use {sites}",
+      "gone": "A screen was here. It is gone with the server it came from.",
+      "failed": "This screen could not be shown.",
+      "wants": "The screen of {server} wants to use “{tool}”.",
+      "linkTitle": "Open this page?",
+      "opens": "The screen of {server} wants to open this page in a new tab:",
+      "open": "Open",
+      "linkDeclined": "You did not open this page.",
+      "elsewhere": "{server} shows this result in a screen of its own, which opens in the web app.",
+      "openElsewhere": "Open the screen"
+    },
     "fallback": "{from} did not answer; switched to {to} ({provider}).",
     "light": "Simple request: answered by the light model {model}.",
     "escalated": "{model} took over to act.",
@@ -2063,7 +2104,9 @@
       "conclude": "Give me what you have",
       "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
-      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
+      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "setting": "Change this limit for every request",
+      "hintAdmin": "An administrator can raise it for every request, in {tab}."
     },
     "reports": {
       "title": "What it shared on the way"
@@ -2814,6 +2857,13 @@
       "more": "Show all {count}"
     }
   },
+  "tasksAlone": {
+    "title": "Tasks left to Bragnan",
+    "about": "When you leave a task to Bragnan, it does it by itself, as soon as possible or on the day it is due, and tells you when you can read the result. You mark the task done yourself.",
+    "label": "Do the tasks I leave to Bragnan",
+    "help": "One at a time, and {$tasksAloneADay} in 24 hours at most. Each is a request to your model and counts in your budget; what needs your agreement still asks you. Turned off, they are only marked “For Bragnan”.",
+    "open": "See my tasks"
+  },
   "tasks": {
     "place": "Show",
     "search": "Search",
@@ -2857,6 +2907,47 @@
     "hasReminder": "You have a reminder",
     "byAgent": "Added by Bragnan",
     "assignedToAgent": "For Bragnan",
+    "alone": {
+      "label": "What Bragnan is doing with this task",
+      "states": {
+        "marked": "For Bragnan",
+        "waiting": "Bragnan will do it",
+        "working": "Bragnan is on it",
+        "asking": "Needs your answer",
+        "review": "To read",
+        "failed": "Not finished",
+        "stopped": "Stopped"
+      },
+      "about": {
+        "marked": "This task is only marked: Bragnan does not begin it by itself.",
+        "soon": "Bragnan begins as soon as it can.",
+        "due": "Bragnan begins on the day it is due.",
+        "blocked": "Bragnan begins when the tasks it waits for are done.",
+        "proposed": "Bragnan begins once you accept this task.",
+        "working": "Bragnan is doing this task. You are told when you can read the result.",
+        "asking": "Bragnan has a question, or needs your agreement, before it goes on.",
+        "review": "Bragnan has finished. Read the result, then mark the task done.",
+        "failed": "Something stopped Bragnan before the end.",
+        "stopped": "Bragnan no longer does this task.",
+        "other": "Bragnan does this task for {name}."
+      },
+      "why": {
+        "day_limit": "It waits: {$tasksAloneADay} tasks were already begun for you in the last 24 hours.",
+        "budget": "It waits: your budget is spent. It begins when there is some again.",
+        "busy": "It waits: as many of your requests as allowed are in progress.",
+        "changed": "Someone else changed this task after you left it to Bragnan. Read it again before Bragnan begins.",
+        "role": "Your role no longer lets Bragnan work by itself."
+      },
+      "read": "Read the result",
+      "open": "Open the request",
+      "answer": "Answer",
+      "stop": "Stop",
+      "notNow": "Do not do it",
+      "begin": "Let Bragnan do it",
+      "again": "Do it again",
+      "retry": "Try again",
+      "done": "Mark as done"
+    },
     "proposals": {
       "title": "Proposed by Bragnan",
       "intro": "Bragnan noticed these without being asked. They stay here until you accept them.",
@@ -2947,6 +3038,20 @@
       "addNamed": "Add “{name}”",
       "percent": "Progress in percent",
       "agentHelp": "Marks the task “For Bragnan”, so that it finds it when you ask what is left to it. Nothing starts by itself: ask it when you want it done.",
+      "agentAloneHelp": "Bragnan does this task by itself and tells you when you can read the result. You mark it done yourself.",
+      "agentStart": "When it begins",
+      "agentStartInfo": "One task at a time, once those it waits for are done.",
+      "agentStarts": {
+        "soon": {
+          "name": "As soon as possible",
+          "about": "Within a few minutes, when nothing else is being done for you"
+        },
+        "due": {
+          "name": "On the day it is due",
+          "about": "At its time, or at {$taskMorning}:00 when it has none"
+        }
+      },
+      "agentNeedsDate": "Give the task a due date to choose its day.",
       "agentAsk": "Ask it now",
       "agentAskHelp": "Prepares the request in the chat. You read it and send it.",
       "agentRequest": "Work on my task “{title}”.",
@@ -2976,7 +3081,9 @@
         "link_added": "added a link",
         "link_removed": "removed a link",
         "reminder_added": "set a reminder",
-        "repeated": "added the next one"
+        "repeated": "added the next one",
+        "left": "left it to Bragnan",
+        "stopped": "stopped Bragnan"
       },
       "fields": {
         "title": "title",
@@ -3035,7 +3142,9 @@
     "kinds": {
       "task": {
         "reminder": "Reminder",
-        "assigned": "Assigned to you"
+        "assigned": "Assigned to you",
+        "worked": "Result of a task",
+        "unfinished": "Task not finished"
       },
       "person": {
         "birthday": "Birthday",
@@ -3318,7 +3427,8 @@
       "github_push": "When code is pushed to GitHub",
       "github_pull_request": "When a GitHub pull request changes",
       "github_issue": "When a GitHub issue changes",
-      "github_comment": "When someone comments on GitHub"
+      "github_comment": "When someone comments on GitHub",
+      "mcp_event": "When something happens in a connected service"
     },
     "when": {
       "hourly": "{interval, plural, one {Every hour} other {Every # hours}} at minute {minute}",
@@ -3329,7 +3439,9 @@
       "once": "Once",
       "webhook": "On a signed webhook",
       "manual": "By hand",
-      "minutes": "{count, plural, one {Every minute} other {Every # minutes}}"
+      "minutes": "{count, plural, one {Every minute} other {Every # minutes}}",
+      "service": "When “{event}” happens in {service}",
+      "serviceGone": "When “{event}” happens in a service that is no longer connected"
     },
     "concurrency": {
       "skip": "Skip if still running",
@@ -3452,6 +3564,7 @@
       "errors": {
         "missed": "missed while offline",
         "budget": "monthly budget reached",
+        "feature_off": "the morning brief is turned off on this instance",
         "busy": "previous run still going",
         "rate_limited": "too many runs this hour",
         "paused": "automation paused",
@@ -3583,6 +3696,33 @@
       "labeled": "Labeled",
       "created": "Posted",
       "edited": "Edited"
+    },
+    "service": {
+      "service": "Service",
+      "chooseService": "Choose a service",
+      "connect": "Connect a service",
+      "event": "What happens there",
+      "chooseEvent": "Choose what happens",
+      "asking": "Asking {service}…",
+      "required": "Choose one.",
+      "hint": "Bragnan asks the service regularly what is new, and starts once for each event, from now on. What the service says is data to work on: it never counts as a request from you.",
+      "silent": "{service} does not say what happens in it, so it cannot start an automation. Services that can say so in their documentation, under “MCP Events”.",
+      "notAnswering": "{service} did not say what happens in it",
+      "obstacles": {
+        "only_sent": "Cannot start an automation: the service sends it to an address on the internet, and cannot be asked.",
+        "arguments": "Cannot start an automation: it wants details that no field here can hold."
+      },
+      "errors": {
+        "no_events": "This service no longer says what happens in it.",
+        "no_event": "This service does not announce this event.",
+        "arguments": "The details given are not those the service wants."
+      },
+      "gone": "Service removed",
+      "goneInfo": "The service this automation follows is no longer connected, so nothing starts it. Open the automation to choose another one.",
+      "off": "Service turned off",
+      "offInfo": "{service} is turned off in My Bragnan, Other apps: nothing starts this automation until it is on again.",
+      "noAnswer": "No answer from the service",
+      "againInfo": "Bragnan asks again, less and less often, then pauses the automation and tells you."
     }
   },
   "files": {
@@ -3864,6 +4004,15 @@
     "scanInfo": {
       "infected": "A malware scan flagged this file: it cannot be opened, downloaded or shared.",
       "pending": "The file is being checked for malware."
+    },
+    "office": {
+      "sheets": "Sheets",
+      "page": "Preview of {name}",
+      "rows": "The first {shown} lines of {total} are shown. Download the file to see them all.",
+      "failed": "This file could not be shown here. Download it to open it.",
+      "approximate": "This preview is close to the file, not exact: fonts and page breaks may differ in Word, Excel or PowerPoint.",
+      "loading": "Reading the file…",
+      "empty": "This sheet is empty."
     }
   },
   "storage": {
@@ -4025,7 +4174,8 @@
       "mcp": "Another app (MCP)",
       "import": "Import",
       "learning": "Learning from a request",
-      "teaching": "Writing examples"
+      "teaching": "Writing examples",
+      "task": "Task left to Bragnan"
     },
     "steps": "{count, plural, one {# step} other {# steps}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -7488,6 +7638,10 @@
     "readOnlyInfo": "It only looks things up, so it runs without asking you.",
     "changesInfo": "It may change things in the other app, so it asks you first.",
     "destructiveInfo": "It may delete or overwrite things, so it asks you every time.",
+    "screen": "With a screen",
+    "screenInfo": "Its result is shown in a page of this server, under the answer. That page is kept apart from Bragnan: it only gets this result.",
+    "screenOnly": "For its screens",
+    "screenOnlyInfo": "Only the screens of this server use it. Your assistant does not see it.",
     "statusInfo": {
       "ok": "The server answers and your assistant can use its tools.",
       "review": "The server changed its tools. Look at the changes below and accept them, or not.",
@@ -7572,7 +7726,8 @@
     "open": "Run the setup assistant",
     "why": {
       "search": "To look things up, your assistant needs a search service. SearXNG runs on this server, without an account or a key; the others ask for one.",
-      "memory": "Your assistant finds what it remembers by its words. With a small model that runs on this server, it also finds it by meaning: “my landlord” finds “the owner of the flat”."
+      "memory": "Your assistant finds what it remembers by its words. With a small model that runs on this server, it also finds it by meaning: “my landlord” finds “the owner of the flat”.",
+      "browser": "With a browser, your assistant opens pages, fills in forms and signs in for you, while you watch if you like. For big requests, its helpers have a lighter one."
     },
     "recommend": {
       "comfortable": {
@@ -9860,7 +10015,8 @@
       "protocol_error": "The provider of this model sent an answer that could not be understood. Try again, or choose another model.",
       "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
       "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
-      "model_without_pictures": "This model does not read pictures. Choose one that does."
+      "model_without_pictures": "This model does not read pictures. Choose one that does.",
+      "empty_response": "This model did not write an answer. Try again, or choose another model."
     },
     "pictures": {
       "blind": "{model} does not read pictures",
@@ -9928,12 +10084,14 @@
       "change_setting": "Change a setting",
       "confirm_credential": "Confirm a new login",
       "create_automation": "Create an automation",
+      "set_morning_brief": "Set the morning brief",
       "create_automation_script": "Write an automation program",
       "create_credential": "Save a new login",
       "create_reminder": "Set a reminder",
       "create_task": "Create a task",
       "delegate": "Delegate a sub-task",
       "delete_task": "Delete a task",
+      "take_task": "Take a task to do it alone",
       "drive_delete": "Delete from a drive",
       "drive_list": "List a drive",
       "drive_read": "Read a file in a drive",
@@ -9957,6 +10115,7 @@
       "github_repos": "List GitHub repositories",
       "github_search": "Search code on GitHub",
       "list_automations": "List automations",
+      "list_service_events": "List the events of services",
       "list_reminders": "List reminders",
       "list_tasks": "List tasks",
       "mail_draft": "Write an email draft",
@@ -9965,6 +10124,7 @@
       "mail_send": "Send an email",
       "read_file": "Read a file in Files",
       "write_file": "Write a text file in Files",
+      "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
       "remember": "Remember something",
       "run_code": "Run code",
@@ -10016,7 +10176,8 @@
       "computer_act": "Use my computer's mouse and keyboard",
       "app_from_answer": "Make an app from an answer",
       "app_page_apis": "See the APIs an app needs",
-      "app_page_connect": "Connect an app to an API"
+      "app_page_connect": "Connect an app to an API",
+      "delete_requests": "Delete requests"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -10054,12 +10215,14 @@
       "change_setting": "Changes a preference such as the theme, language or quiet hours; never security or permissions.",
       "confirm_credential": "Keeps the new login if the sign-up worked, removes it otherwise.",
       "create_automation": "Sets up work done on a schedule or on an event, after you approve it.",
+      "set_morning_brief": "Sets up, changes or pauses your morning brief, after you approve it.",
       "create_automation_script": "Writes a small program for an automation; you approve it before it runs.",
       "create_credential": "Makes a strong password for a new account and keeps it in your vault.",
       "create_reminder": "Reminds you of something at a given time, once or regularly.",
       "create_task": "Adds a task, with a date, a priority, a list or a reminder.",
       "delegate": "Gives one part of the work to a helper, with the same permissions.",
       "delete_task": "Deletes a task and its subtasks for good.",
+      "take_task": "Begins one of your tasks by itself, after you approve it.",
       "drive_delete": "Deletes a file or folder of a drive; asks you every time.",
       "drive_list": "Shows your connected drives and what their folders hold.",
       "drive_read": "Reads the text of a file kept in a drive.",
@@ -10083,6 +10246,7 @@
       "github_repos": "Lists the repositories you opened to Bragnan.",
       "github_search": "Searches the code of a repository.",
       "list_automations": "Reads your automations: what starts them and when they run next.",
+      "list_service_events": "Asks your connected services what can happen in them, for an automation to start from.",
       "list_reminders": "Reads your coming reminders and how often they repeat.",
       "list_tasks": "Reads your tasks and the shared ones, by list, date or status.",
       "mail_draft": "Writes an email and leaves it in your drafts; nothing is sent.",
@@ -10091,6 +10255,7 @@
       "mail_send": "Sends an email from your account, after you approve it.",
       "read_file": "Reads the text of one of your files.",
       "write_file": "Writes a text file in your Files, or changes one.",
+      "write_office_file": "Writes a Word, Excel or PowerPoint file in your Files.",
       "recall": "Searches what it remembers and your documents.",
       "remember": "Keeps a fact, a preference or a decision about you or people you know.",
       "run_code": "Runs a short program to calculate or convert, isolated and offline.",
@@ -10142,7 +10307,8 @@
       "computer_act": "Presses, writes and scrolls on the screen of your computer, when you allowed it there.",
       "app_from_answer": "Turns an answer with settings or buttons into an app of yours.",
       "app_page_apis": "Looks at which APIs your apps need, and which of your connections fit.",
-      "app_page_connect": "Chooses which of your API connections an app goes through."
+      "app_page_connect": "Chooses which of your API connections an app goes through.",
+      "delete_requests": "Deletes past requests you choose, with their answers."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -10179,13 +10345,15 @@
       "card_issue": "Makes a virtual card at the card issuer you connected, for a single purchase on a single site, limited to its amount. The model never sees the number, and the card closes by itself after the purchase. You approve it unless one of your purchase rules covers the site and the amount.",
       "change_setting": "Changes one of your preferences when you ask: theme, language, time zone, name, voice, notifications, quiet hours, pictures of the browser. What protects your account, your password and these permissions can never be changed this way.",
       "confirm_credential": "Says how a sign-up went: the new login stays in your vault if it worked, and is removed if the site refused it.",
-      "create_automation": "Sets up something that happens without you: on a schedule, once at a date, or when a task is created, completed or assigned. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
+      "create_automation": "Sets up something that happens without you: on a schedule, once at a date, when a task is created, completed or assigned, or when something happens in a service you connected. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
+      "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan) and what you want more, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
       "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. You read the program and approve it before it ever runs.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
       "create_reminder": "Reminds you of something at the time you give, once or every day, weekday, week or month. It arrives under Reminders, and on your phone and chats when they are connected.",
       "create_task": "Adds a task for you, with notes, a date, a priority, a list, labels, a reminder or a parent task. A task you did not ask for is only proposed: it waits in your inbox until you accept it.",
       "delegate": "Gives an independent part of a larger task to a helper, to work on it apart. The helper has the same permissions, never more, and cannot ask you to approve anything.",
       "delete_task": "Deletes a task and its subtasks for good: they cannot be brought back. Marking a task cancelled keeps it instead.",
+      "take_task": "Takes one of your tasks to do it by itself, as soon as possible or on the day it is due. You approve each one before it is taken. Each is a request to your model and counts in your budget; what needs your agreement along the way still asks you. It never marks the task done: you read the result first. An automation, or a task being done alone, cannot take another one.",
       "drive_delete": "Deletes a file or a folder of a connected drive. Google Drive, OneDrive and Dropbox keep it in their trash; WebDAV, Nextcloud and S3 delete it for good. It asks you every time.",
       "drive_list": "Lists the drives you connected (Google Drive, OneDrive, Dropbox, WebDAV or Nextcloud, S3) and what their folders hold: names and sizes, not the content of the files.",
       "drive_read": "Reads the text of a file kept in a connected drive, in several parts when it is long. Text files only (plain text, Markdown, CSV, JSON, code), not images, PDF or office documents.",
@@ -10209,6 +10377,7 @@
       "github_repos": "Lists the GitHub repositories you opened to Bragnan: name, main branch, private or public, and whether changes are possible. No other repository can be read or changed.",
       "github_search": "Searches the code of one of your repositories, on its main branch. Very large files are left out, and GitHub limits it to about ten searches a minute.",
       "list_automations": "Reads your automations: what starts each one, what it does, whether it is paused and when it runs next.",
+      "list_service_events": "Asks the services you connected (MCP) what can happen in them, such as a new incident or a new order, and what each event wants to know, so that an automation can start from it. It reads and changes nothing, and sends nothing of yours besides the access you gave to that service.",
       "list_reminders": "Reads your coming reminders, the next one first, with how often each repeats.",
       "list_tasks": "Reads your tasks and those shared in your spaces: the open ones unless you ask for others, by words, list, date or status.",
       "mail_draft": "Writes a new email or a reply and leaves it in the drafts of your mailbox, for you to review and send yourself. Nothing is sent.",
@@ -10217,6 +10386,7 @@
       "mail_send": "Sends a new email or a reply from one of your email accounts. You see every message and approve it before it leaves.",
       "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Scanned pages and photos of text (PNG, JPEG, WebP) have no text to extract: a model that sees pictures, one of yours, writes down what they say, {$scanPages} pages at most, unless the administrator turned it off. What is said in a recording or a video, {$recordingHours} hours at most, is written down by what you use for your voice; the text is kept as long as the file, so that nothing is done twice.",
       "write_file": "Writes a text file in your Files (notes, Markdown, code, CSV, settings), or changes one that is there, whole or a few passages. Each change is a new version: the one before is kept, and you can go back to it in Files. It never changes a file you shared by a link, one in the trash, or one that changed since it was read. Not for PDF, office documents or pictures.",
+      "write_office_file": "Writes a Word document, an Excel workbook or a PowerPoint presentation in your Files, on this server: nothing is sent anywhere. Its charts and formulas can be changed afterwards. It uses pictures of your Files only, and refuses formulas that would reach a website, another file or a program. It writes again only a file it wrote itself, as a new version: one of yours is never written over.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
       "remember": "Keeps a lasting fact, preference, decision or way of doing things, about you or people you know. A new value replaces the old one, such as a new city. Passwords, card numbers and other secrets are never kept here, and you can correct or erase everything in Memory.",
       "run_code": "Runs a short program (Python, Node.js or Bash) to calculate, convert or analyse data. It is isolated: no internet, no access to your files except those handed to it, and nothing kept afterwards.",
@@ -10268,7 +10438,8 @@
       "computer_act": "Uses the mouse and the keyboard of your computer in the window in front, one thing at a time: press a button, fill in a field, write, press keys, scroll. It looks at the screen after each one. Only if you allowed it on that computer. It always asks: your yes, on the computer or in Bragnan, holds for that request, {$computerLookMinutes} minutes at most, and covers all that it does there for it. What you did with these programs yourself, it can do too: send, buy or delete. A band on the screen says when it works, and stops it; moving the mouse stops it too. It never writes in a password field, and stays out of the password managers it knows, terminals, the questions of your system and Bragnan itself.",
       "app_from_answer": "Keeps an earlier answer of the conversation as the page of an app, word for word, when you ask for it. It is a draft only you can see: installing it asks you first, and your keys are never in it.",
       "app_page_apis": "Lists the APIs that the pages of your installed apps read or send to, with what they ask of them, and your connections to the same APIs. It never sees your keys, and changes nothing.",
-      "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app."
+      "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app.",
+      "delete_requests": "Deletes the requests you ask it to delete, for example the copies of one you sent several times, each with its answer and its steps. This is for good, and it shows you the list first. What they made, such as files or tasks, and your memories stay. It cannot delete the request it is answering, nor one that is still at work."
     }
   },
   "notFound": {
@@ -10301,6 +10472,8 @@
     "listHint": "One per line.",
     "noLimit": "0 means no limit.",
     "range": "Between {min} and {max}.",
+    "suits": "Recommended for this server: {value}.",
+    "overSuits": "This server may slow down: for its memory and its processors, {value} is recommended.",
     "default": "Default: {value}.",
     "errors": {
       "required": "Fill this in.",
@@ -11059,11 +11232,19 @@
         "about": "The browser the assistant opens web pages with. The others are not kept on the server.",
         "engine": "Browser",
         "engine_auto": "Automatic: the one recommended for this server",
-        "engine_full": "Complete browser",
-        "engine_light": "Light browser",
+        "engine_full": "Complete browser (Chromium)",
+        "engine_light": "Light browser (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Text only",
+        "engine_text": "Text only (Lightpanda)",
         "engine_own": "Your own browser"
+      },
+      "helpers_browser": {
+        "name": "Browser of the helpers",
+        "about": "For big requests, the assistant hands parts of the work to helpers that search and read side by side. A light browser each keeps the server at ease.",
+        "engine": "Browser",
+        "engine_text": "Text only (Lightpanda)",
+        "engine_light": "Light browser (Chromium)",
+        "engine_same": "The same as the assistant"
       },
       "own_browser": {
         "name": "Your own browser",
@@ -11139,6 +11320,12 @@
         "value_on": "On: scans and photos are read",
         "value_off": "Off: only documents that contain text are read"
       },
+      "feature_office_files": {
+        "name": "Word, Excel and PowerPoint files",
+        "about": "Bragnan writes Word documents, Excel workbooks and PowerPoint presentations in the Files of the person who asks, on this server and without the sandbox. Turned off, those already written stay, and are still shown in Files.",
+        "value_on": "On: people can ask for them",
+        "value_off": "Off: Bragnan writes text files only"
+      },
       "feature_recordings": {
         "name": "Notes of recordings",
         "about": "What is said in a meeting, a lecture, a voice memo or a video is written down, with the minute, then Bragnan can sum it up, list what was decided and make tasks of it. The sound goes to what each person uses for their voice: this server or a provider, where it counts in their spending limits.",
@@ -11155,6 +11342,24 @@
         "value_workbench": "Workbench: your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.",
         "value_workbench-flow": "Workbench, in one piece: the same as Workbench, without the lines: the conversation and the answer are one page.",
         "value_focus": "Reading: one large answer and nothing else. Your requests are behind a button above the message box."
+      },
+      "feature_morning_brief": {
+        "name": "Morning brief",
+        "about": "Each person may ask for a summary of their day, at the time they choose. Nothing is sent to someone who did not turn it on.",
+        "value_on": "On: each person can turn on their own in My Bragnan, Morning brief",
+        "value_off": "Off: nobody receives one, and those set up wait"
+      },
+      "feature_tasks_alone": {
+        "name": "Tasks done alone",
+        "about": "The assistant begins by itself the tasks people leave to it, one at a time for each person, and tells them when they can read the result.",
+        "value_on": "On: a task left to Bragnan is done without asking again",
+        "value_off": "Off: a task can only be marked for Bragnan, and nothing begins by itself"
+      },
+      "feature_mcp_screens": {
+        "name": "Screens of connected services",
+        "about": "A connected service (MCP) may show its result in a page of its own under the answer: a map, a plan, a board. That page only gets this result, and what it wants to change asks the person first.",
+        "value_on": "On: the page is shown under the answer",
+        "value_off": "Off: results are shown as text, and earlier screens are hidden"
       }
     },
     "amounts": {
@@ -11171,6 +11376,10 @@
     "models": {
       "title": "When a model does not answer",
       "intro": "A provider can be overloaded or unreachable for a moment. Bragnan then tries again, waiting a little longer each time, and lets another model take over if nothing comes. The person sees it each time."
+    },
+    "requests": {
+      "title": "What one request may use",
+      "intro": "A request that reaches one of these limits pauses with what it found, and asks how to go on. They are not amounts of money: those are in {tab}."
     },
     "updates": {
       "title": "How updates arrive"
@@ -11976,6 +12185,7 @@
       "manager_restart": "Restarting Bragnan",
       "manager_uninstall": "Removing a part of the server",
       "manager_update": "Update of Bragnan",
+      "mcp_events": "Asking connected services what is new",
       "memory_embed": "Preparing the memory search",
       "memory_ingest": "Reading a file for the memory",
       "memory_install_model": "Installing the memory search model",
@@ -11986,6 +12196,7 @@
       "sandbox_build_image": "Preparing a kit",
       "server_backup_nightly": "Starting the backup of the night",
       "server_disk": "Measuring what fills the disk",
+      "tasks_alone": "Starting the tasks left to Bragnan",
       "tasks_reminders": "Task reminders",
       "teaching_follow": "Following a small model that learns",
       "teaching_write": "Writing examples for a small model",
@@ -12270,5 +12481,64 @@
       "intro": "Bragnan is free and open source. If it is useful to you, you can give once or every month on GitHub Sponsors, to NDNCI, the organization that makes it.",
       "open": "Sponsor on GitHub"
     }
+  },
+  "message": {
+    "options": "Options for this message",
+    "delete": "Delete",
+    "sure": "Delete this request?",
+    "about": "Your message, its answer and its steps are deleted for good. What it made, such as files or tasks, and what I remember from it stay.",
+    "working": "Stop it before deleting it.",
+    "deleted": "The request is deleted."
+  },
+  "brief": {
+    "title": "Morning brief",
+    "intro": "At the time you choose, Bragnan looks at what you tick and tells you what matters today. It arrives in your inbox, and on your phone and chats when they are connected.",
+    "state": {
+      "on": "On",
+      "paused": "Paused",
+      "off": "Off"
+    },
+    "send": "Send me the brief",
+    "next": "Next one: {when}",
+    "pausedHint": "Nothing is sent until you turn it on again.",
+    "time": "Time",
+    "timeHint": "In the time zone of your profile.",
+    "days": "Days",
+    "reads": "What it looks at",
+    "readsHint": "It only reads: it changes nothing, sends nothing and answers nobody.",
+    "sources": {
+      "calendar": {
+        "name": "Calendar",
+        "about": "Today, and what to prepare for tomorrow"
+      },
+      "tasks": {
+        "name": "Tasks",
+        "about": "Those that are late or due today"
+      },
+      "reminders": {
+        "name": "Reminders",
+        "about": "Those of today"
+      },
+      "mail": {
+        "name": "Email",
+        "about": "What came since yesterday and waits for something from you"
+      },
+      "inbox": {
+        "name": "Inbox of Bragnan",
+        "about": "What you have not read yet"
+      }
+    },
+    "noMail": "Connect an email account first, in My Bragnan, Email",
+    "words": "Something more",
+    "wordsHint": "In your own words. It is asked every time.",
+    "wordsExample": "The weather in Lyon, and the news about electric bikes",
+    "cost": "Each brief is a request to your model, and counts in your budget.",
+    "turnOn": "Turn on",
+    "turnedOn": "Your morning brief is on",
+    "sendNow": "Send one now",
+    "sentNow": "Your brief is being written. It arrives in your inbox.",
+    "history": "See the past ones",
+    "remove": "Remove",
+    "removeConfirm": "Remove your morning brief and its history? You can set up another one at any time."
   }
 }

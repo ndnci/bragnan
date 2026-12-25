@@ -35,6 +35,7 @@ const TOPIC = /^\/api\/v1\/runs\/([^/]+)\/topic$/;
 const SEEN = /^\/api\/v1\/runs\/([^/]+)\/seen$/;
 const CANCEL = /^\/api\/v1\/runs\/([^/]+)\/cancel$/;
 const CARD = /^\/api\/v1\/runs\/board\/([^/]+)$/;
+const REQUEST = /^\/api\/v1\/runs\/([^/]+)$/;
 /** Milliseconds between two events of a request followed from its card alone. */
 const PACE = 450;
 const HOUR_MS = 3_600_000;
@@ -241,6 +242,13 @@ export class DemoApi {
     const away = m === "DELETE" && CARD.exec(path)?.[1];
     if (away) {
       this.board.putAway(away);
+      return json(204, undefined);
+    }
+    const erased = m === "DELETE" && REQUEST.exec(path)?.[1];
+    if (erased && this.board.has(erased)) {
+      if (!this.board.erase(erased)) return problem(409, "It is still at work.", "conflict");
+      this.state.drop(erased, "id");
+      this.entries.delete(`GET ${path}`);
       return json(204, undefined);
     }
     const stopped = m === "POST" && CANCEL.exec(path)?.[1];

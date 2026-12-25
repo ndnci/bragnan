@@ -80,17 +80,19 @@ see [your computer](computers.md#without-a-window).
 
 | Command | What it does |
 |---|---|
-| `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `cancel` |
+| `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `retry` (one that failed), `cancel` |
 | `bragnan requests topics` | every topic you asked about; `--sort title`, `requests`…; words to look for |
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
+| `bragnan requests delete <id>` | deletes one for good, with its answer; asks first, unless `--yes` |
 | `bragnan requests helpers` | the helpers of a request and what each does; `--stop 3` stops the third alone |
 | `bragnan requests share` | a link that shows a copy of an answer to anyone who has it; `--whole`, `--days 30`; `requests links --stop` ends one |
 | `bragnan private` | your private conversations that are still there; `--delete <id>`, `--delete-all` |
+| `bragnan brief` | your morning brief; `brief set --time 07:30 --days mo,fr --reads calendar,tasks --words "the weather in Lyon"`, `off`, `on`, `now`, `remove` |
 | `bragnan inbox` | what waits for your answer, settings people asked for, and what you did not read; `--answer` answers them |
 | `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |
 | `bragnan topics` | your topics |
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |
-| `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen` |
+| `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen`; `tasks leave <task>` leaves one to Bragnan (`--on-its-day`: on the day it is due), `tasks stop <task>` stops it |
 | `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |
 | `bragnan features` | what the instance can do and whether it is on, for its administrators; `features on browser`, `features off browser` |

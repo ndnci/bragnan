@@ -12,12 +12,15 @@ CREATE TABLE answer_links (
     locale      text NOT NULL,
     -- [{ "question": "…", "answer": "…" }], oldest first.
     exchanges   jsonb NOT NULL CHECK (jsonb_typeof(exchanges) = 'array'),
+    -- The request of each, in the same order.
+    run_ids     uuid[] NOT NULL CHECK (cardinality(run_ids) = jsonb_array_length(exchanges)),
     opened      integer NOT NULL DEFAULT 0,
     expires_at  timestamptz NOT NULL,
     created_at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX answer_links_mine ON answer_links (created_by, created_at DESC);
 CREATE INDEX answer_links_run ON answer_links (run_id);
+CREATE INDEX answer_links_shown ON answer_links USING gin (run_ids);
 CREATE INDEX answer_links_expires ON answer_links (expires_at);
 
 ALTER TABLE answer_links ENABLE ROW LEVEL SECURITY;
@@ -26,6 +29,22 @@ CREATE POLICY answer_links_own ON answer_links FOR ALL TO bragnan_app
     WITH CHECK (tenant_id = app_tenant() AND created_by = app_user()
                 AND EXISTS (SELECT 1 FROM runs r WHERE r.id = run_id AND r.user_id = app_user()));
 GRANT SELECT, INSERT, DELETE ON answer_links TO bragnan_app;
+
+-- A request that is deleted, in whatever way, leaves the copies of its conversation too.
+CREATE FUNCTION answer_links_forget_run() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+    DELETE FROM answer_links WHERE run_ids @> ARRAY[OLD.id] AND (run_id = OLD.id OR cardinality(run_ids) = 1);
+    UPDATE answer_links l
+       SET run_ids = array_remove(l.run_ids, OLD.id),
+           exchanges = (SELECT jsonb_agg(e.shown ORDER BY e.n)
+                          FROM jsonb_array_elements(l.exchanges) WITH ORDINALITY AS e(shown, n)
+                         WHERE l.run_ids[e.n] <> OLD.id)
+     WHERE l.run_ids @> ARRAY[OLD.id];
+    RETURN NULL;
+END $$;
+CREATE TRIGGER runs_leave_answer_links AFTER DELETE ON runs
+    FOR EACH ROW EXECUTE FUNCTION answer_links_forget_run();
 
 -- As before (20270302000001), and the links to answers of whoever is deactivated go too.
 CREATE OR REPLACE FUNCTION admin_set_user_active(p_user uuid, p_active boolean) RETURNS integer

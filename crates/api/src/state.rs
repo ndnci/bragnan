@@ -223,6 +223,11 @@ impl Configured {
                 })
                 .with_calendar(calendar.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))
+                .with_service_events(bragnan_agent::tools::mcp::McpAccess {
+                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                    oauth: oauth.clone(),
+                    ..Default::default()
+                })
                 .with_github(bragnan_github::Settings::from_config(cfg))
                 .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
                 .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(cfg))

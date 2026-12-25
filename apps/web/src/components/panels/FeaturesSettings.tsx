@@ -3,7 +3,10 @@
 import { Alert, Button, SegmentedControl, Switch, TextInput } from "@mantine/core";
 import {
   IconApi,
+  IconAppWindow,
+  IconChecklist,
   IconEar,
+  IconFileTypePpt,
   IconHammer,
   IconLink,
   IconMicrophone,
@@ -11,6 +14,7 @@ import {
   IconScan,
   IconSearch,
   IconToggleRight,
+  IconSunrise,
   IconTool,
   IconWorld,
   IconWorldSearch,
@@ -37,7 +41,11 @@ const ICONS: Record<string, Icon> = {
   wake_phrase: IconEar,
   openai_api: IconApi,
   answer_links: IconLink,
+  morning_brief: IconSunrise,
   read_scans: IconScan,
+  office_files: IconFileTypePpt,
+  tasks_alone: IconChecklist,
+  mcp_screens: IconAppWindow,
   recordings: IconNotes,
 };
 

@@ -204,6 +204,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/oauth/connections/{id}/check", post(routes::oauth::check))
         .route("/oauth/callback", get(routes::oauth::callback))
+        .route("/oauth/client.json", get(routes::oauth::client_document))
         // GitHub (ADR-0078).
         .route(
             "/admin/github",
@@ -246,6 +247,10 @@ pub fn router(state: AppState) -> Router {
         .route("/mcp/servers/{id}/sign-in", post(routes::mcp::sign_in_again))
         .route("/mcp/servers/{id}/check", post(routes::mcp::check))
         .route("/mcp/servers/{id}/accept", post(routes::mcp::accept))
+        .route("/mcp/servers/{id}/events", get(routes::mcp::events))
+        .route("/mcp/screens/{id}", get(routes::mcp_screens::get))
+        .route("/mcp/screens/{id}/page", get(routes::mcp_screens::page))
+        .route("/mcp/screens/{id}/call", post(routes::mcp_screens::call))
         .route(
             "/mcp",
             post(routes::mcp::endpoint)
@@ -514,7 +519,7 @@ pub fn router(state: AppState) -> Router {
         .route("/activity/runs/{id}", get(routes::activity::graph))
         .route("/runs/{id}/helpers", get(routes::activity::helpers))
         .route("/runs/recent", get(routes::runs::recent))
-        .route("/runs/{id}", get(routes::runs::get))
+        .route("/runs/{id}", get(routes::runs::get).delete(routes::runs::delete))
         .route("/runs/{id}/answer", get(routes::runs::copy_answer))
         .route("/runs/{id}/links", post(routes::answer_links::create))
         .route("/me/answer-links", get(routes::answer_links::list))
@@ -543,6 +548,7 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/slow", post(routes::work::report_slow))
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))
+        .route("/runs/{id}/retry", post(routes::runs::retry))
         .route("/runs/{id}/conclude", post(routes::runs::conclude))
         .route(
             "/runs/{id}/limits",
@@ -783,6 +789,10 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::tasks::delete_task),
         )
         .route("/tasks/{id}/events", get(routes::tasks::task_events))
+        .route(
+            "/tasks/{id}/work",
+            post(routes::tasks::start_work).delete(routes::tasks::stop_work),
+        )
         .route("/tasks/{id}/dependencies", post(routes::tasks::add_dependency))
         .route(
             "/tasks/{id}/dependencies/{depends_on}",
@@ -879,6 +889,12 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/automations",
             get(routes::automations::list).post(routes::automations::create),
+        )
+        .route(
+            "/me/brief",
+            get(routes::brief::get)
+                .put(routes::brief::set)
+                .delete(routes::brief::remove),
         )
         .route("/automations/preview", post(routes::automations::preview))
         .route("/automations/calendar", get(routes::automations::calendar))

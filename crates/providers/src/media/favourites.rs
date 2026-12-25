@@ -9,8 +9,8 @@ pub fn favourites(kind: ProviderKind, wanted: ModelUse) -> &'static [&'static st
     use ModelUse::{Image, Music, Sound, Speech, Video};
     use ProviderKind as P;
     match (kind, wanted) {
-        (P::Openai, Image) => &["gpt-image-2.6-flare", "gpt-image-2.5-flare", "gpt-image-2"],
-        (P::Openai, Speech) => &["gpt-4o-mini-tts", "tts-1"],
+        (P::Openai, Image) => &["gpt-image-2.6-flare", "gpt-image-2.5-flare"],
+        (P::Openai, Speech) => &["gpt-audio-1.5"],
         (P::Gemini, Image) => &["gemini-nano-banana-3", "gemini-3.1-flash-image"],
         (P::Gemini, Video) => &["gemini-omni-1.2-flash", "veo-3.1-fast-generate-001"],
         (P::Gemini, Music) => &["lyria-4", "lyria-3.5"],

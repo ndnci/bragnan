@@ -84,6 +84,9 @@ interface UiState {
   openRequest: (r: ShownRequest, full?: boolean) => void;
   /** Shows the request of a card; the next messages go on with its topic. */
   openCard: (card: Pick<RequestCard, "run_id" | "question" | "conversation_id" | "context_id">) => void;
+  /** Requests deleted here: what was read before still names them. */
+  deleted: ReadonlySet<string>;
+  forgetRequest: (id: string) => void;
   /** The topic of the card that was opened, until the person leaves it. */
   heldTopic: string | null;
   holdTopic: (topic: string | null) => void;
@@ -223,6 +226,8 @@ export const useUi = create<UiState>((set, get) => ({
     set({ heldTopic: card.context_id ?? null });
     get().openRequest({ id: card.run_id, question: card.question, conversationId: card.conversation_id });
   },
+  deleted: new Set(),
+  forgetRequest: (id) => set((s) => ({ deleted: new Set(s.deleted).add(id) })),
   holdTopic: (heldTopic) => set({ heldTopic }),
   showDetails: (open) => {
     const { home, go } = get();

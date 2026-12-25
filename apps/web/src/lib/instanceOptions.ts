@@ -59,26 +59,28 @@ export const OPTION_CARDS = {
   home: ["home_layout"],
   wake: ["wake_phrase"],
   // Shown by FeaturesSettings, with every other feature that is on or off.
-  features: ["feature_openai_api", "feature_answer_links", "feature_read_scans", "feature_recordings"],
+  features: [
+    "feature_openai_api",
+    "feature_answer_links",
+    "feature_morning_brief",
+    "feature_read_scans",
+    "feature_office_files",
+    "feature_tasks_alone",
+    "feature_mcp_screens",
+    "feature_recordings",
+  ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [
     "browser_engine",
+    "helpers_browser",
     "own_browser",
     "browser_camouflage",
     "sandbox_programs",
     "sandbox_workshops",
     "sandbox_builds",
   ],
-  models: [
-    "model_retries",
-    "model_failover",
-    "topics",
-    "private_hours",
-    "private_listed",
-    "learning",
-    "request_limits",
-    "research",
-  ],
+  models: ["model_retries", "model_failover", "topics", "private_hours", "private_listed", "learning"],
+  requests: ["request_limits", "research"],
 } as const;
 
 export type OptionCardId = keyof typeof OPTION_CARDS;

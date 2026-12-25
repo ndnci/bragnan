@@ -16,6 +16,7 @@ pub mod memory_jobs;
 pub mod notify_jobs;
 pub mod sandbox_jobs;
 pub mod server_jobs;
+pub mod service_jobs;
 pub mod sound;
 pub mod task_jobs;
 pub mod training_jobs;
@@ -154,6 +155,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(reminders).await {
             tracing::warn!(error = %e, "could not schedule reminders");
         }
+        // Tasks left to the assistant, every minute (ADR-0163; a no-op when nobody left one).
+        let alone = NewJob::new(DEFAULT_QUEUE, task_jobs::ALONE_KIND, serde_json::json!({}))
+            .idempotency_key(format!("tasks.alone:{}", now.unix_timestamp() / 60))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(alone).await {
+            tracing::warn!(error = %e, "could not schedule the tasks left to the assistant");
+        }
         // Email and Web Push deliveries, every minute.
         let deliver = NewJob::new(DEFAULT_QUEUE, notify_jobs::DELIVER_KIND, serde_json::json!({}))
             .idempotency_key(format!("notify.deliver:{}", now.unix_timestamp() / 60))
@@ -169,6 +177,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(2);
         if let Err(e) = queue.enqueue(automations).await {
             tracing::warn!(error = %e, "could not schedule automations");
+        }
+        // What happened in the connected services, every minute (only those whose time has come).
+        let events = NewJob::new(DEFAULT_QUEUE, service_jobs::EVENTS_KIND, serde_json::json!({}))
+            .idempotency_key(format!("mcp.events:{}", now.unix_timestamp() / 60))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(events).await {
+            tracing::warn!(error = %e, "could not schedule the events of connected services");
         }
         // Commands by email, every two minutes (a no-op without accounts that accept them).
         let mail = NewJob::new(DEFAULT_QUEUE, mail_jobs::COMMANDS_KIND, serde_json::json!({}))

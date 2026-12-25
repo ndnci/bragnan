@@ -59,7 +59,7 @@ pub struct Run {
     pub choice_workspace_id: Option<Uuid>,
     /// Why it moved to the performance models: `writes_code` or `code_helper`.
     pub performance_reason: Option<String>,
-    /// `user`, `automation`, `channel`, `system` (helpers), `mcp`, `import` or `learning`.
+    /// `user`, `automation`, `channel`, `system` (helpers), `mcp`, `import`, `learning` or `task`.
     pub trigger: String,
     /// The most the request may cost, its helpers included, as the person set it (ADR-0098).
     pub budget_micros: Option<i64>,
@@ -187,6 +187,8 @@ pub struct StartRun {
     /// Started by an automation: (automation, automation run). At most one agent run per
     /// automation run: a second start returns `Conflict`.
     pub automation: Option<(Uuid, Uuid)>,
+    /// A task left to the assistant, which it does by itself (ADR-0163).
+    pub task: Option<Uuid>,
     /// Files (from Files) attached to the message, in order. At most [`MAX_ATTACHMENTS`].
     pub attachments: Vec<Uuid>,
     /// The screen it was written on can show a guide (`show_in_app`).
@@ -244,6 +246,38 @@ fn title_from(text: &str) -> String {
     t
 }
 
+/// Refuses one more request while the person has as many in progress as they may.
+async fn room_for_another(tx: &mut Tx, scope: Scope) -> Result<(), Error> {
+    let at_once: Option<i16> = sqlx::query_scalar("SELECT runs_at_once FROM roles WHERE id = app_role()")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+
+    let (active,): (i64,) =
+        // Helpers work for a request: they are not requests of their own.
+        sqlx::query_as(
+            "SELECT count(*) FROM runs WHERE user_id = $1 AND parent_run_id IS NULL AND status IN ('queued', 'running')",
+        )
+            .bind(scope.user_id)
+            .fetch_one(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    if active >= at_once.map_or(MAX_ACTIVE_RUNS, i64::from) {
+        let mut e = Error::new(
+            ErrorKind::RateLimited,
+            "Too many requests are in progress. Wait for one to finish or stop it.",
+        );
+        e.fields = vec![bragnan_core::error::FieldError {
+            field: "runs".into(),
+            code: "at_once".into(),
+        }];
+        let count = |n: i64| u32::try_from(n).unwrap_or(u32::MAX);
+        let limit = at_once.map_or(MAX_ACTIVE_RUNS, i64::from);
+        return Err(e.blocked(Blocked::new(Kind::RequestsAtOnce).at(count(active), count(limit))));
+    }
+    Ok(())
+}
+
 /// Records the user's message and queues a run for it. Everything commits atomically, including
 /// the job, so a run is never created without being scheduled (and vice versa).
 pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Message), Error> {
@@ -269,39 +303,13 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
 
     let role = bragnan_db::capabilities(&mut tx).await?;
     role.require(Capability::Ask)?;
-    if input.automation.is_some() {
+    if input.automation.is_some() || input.task.is_some() {
         role.require(Capability::Automations)?;
     }
     if input.research {
         role.require(Capability::DeepResearch)?;
     }
-    let at_once: Option<i16> = sqlx::query_scalar("SELECT runs_at_once FROM roles WHERE id = app_role()")
-        .fetch_one(&mut *tx)
-        .await
-        .map_err(db_err)?;
-
-    let (active,): (i64,) =
-        // Helpers work for a request: they are not requests of their own.
-        sqlx::query_as(
-            "SELECT count(*) FROM runs WHERE user_id = $1 AND parent_run_id IS NULL AND status IN ('queued', 'running')",
-        )
-            .bind(scope.user_id)
-            .fetch_one(&mut *tx)
-            .await
-            .map_err(db_err)?;
-    if active >= at_once.map_or(MAX_ACTIVE_RUNS, i64::from) {
-        let mut e = Error::new(
-            ErrorKind::RateLimited,
-            "Too many requests are in progress. Wait for one to finish or stop it.",
-        );
-        e.fields = vec![bragnan_core::error::FieldError {
-            field: "runs".into(),
-            code: "at_once".into(),
-        }];
-        let count = |n: i64| u32::try_from(n).unwrap_or(u32::MAX);
-        let limit = at_once.map_or(MAX_ACTIVE_RUNS, i64::from);
-        return Err(e.blocked(Blocked::new(Kind::RequestsAtOnce).at(count(active), count(limit))));
-    }
+    room_for_another(&mut tx, scope).await?;
 
     let (agent_id, workspace_id): (Uuid, Uuid) =
         sqlx::query_as("SELECT id, workspace_id FROM agents WHERE owner_user_id = $1")
@@ -350,7 +358,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         Some(crate::requests::FIND)
     } else if let Some(screen) = input.arranging {
         Some(screen.purpose())
-    } else if private.is_some() || input.automation.is_some() || input.research {
+    } else if private.is_some() || input.automation.is_some() || input.task.is_some() || input.research {
         // Nothing is kept of a private request, and the others have a work of their own
         None
     } else {
@@ -440,7 +448,11 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(conversation_id)
     .bind(message_id)
     .bind(topic)
-    .bind(if input.automation.is_some() { "automation" } else { "user" })
+    .bind(match (&input.automation, &input.task) {
+        (Some(_), _) => "automation",
+        (None, Some(_)) => crate::alone::TRIGGER,
+        (None, None) => "user",
+    })
     .bind(input.automation.map(|a| a.0))
     .bind(input.automation.map(|a| a.1))
     .bind(input.shows_guides)
@@ -479,6 +491,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    }
+    if let Some(task) = input.task {
+        crate::alone::begun(&mut tx, scope, task, run_id).await?;
     }
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "UPDATE messages SET run_id = $2 WHERE id = $1 RETURNING {MESSAGE_COLUMNS}"
@@ -536,7 +551,7 @@ enum Chosen {
 /// refused; a kept choice refused by the space only does not apply there; a kept choice that can
 /// no longer be used at all is cleared, and the message is refused saying so.
 async fn choose(tx: &mut Tx, input: &StartRun, own_workspace: Uuid) -> Result<Chosen, Error> {
-    let kept = if input.model.is_none() && input.automation.is_none() {
+    let kept = if input.model.is_none() && input.automation.is_none() && input.task.is_none() {
         model_choice::kept(tx).await?
     } else {
         None
@@ -751,7 +766,8 @@ pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<
 
 /// What was said in a run's conversation up to its own request, oldest first. Later messages are other
 /// requests', even when this run starts or goes on after them; instructions given while it works reach
-/// the model through its transcript.
+/// the model through its transcript. A request that failed and was then sent again word for word is
+/// there once.
 pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) -> Result<Vec<Message>, Error> {
     let mut rows = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "SELECT {MESSAGE_COLUMNS} FROM messages
@@ -759,6 +775,12 @@ pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) ->
                   SELECT 1 FROM conversations v WHERE v.id = messages.conversation_id AND v.imported_from IS NOT NULL)))
            AND (run_id IS DISTINCT FROM $2 OR id = $3)
            AND created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')
+           AND NOT (role = 'user' AND EXISTS (
+                  SELECT 1 FROM runs f JOIN messages n ON n.conversation_id = f.conversation_id
+                  WHERE f.id = messages.run_id AND f.status = 'failed' AND f.input_message_id = messages.id
+                    AND n.role = 'user' AND n.id <> messages.id AND n.content = messages.content
+                    AND n.created_at > messages.created_at
+                    AND n.created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')))
          ORDER BY created_at DESC, id DESC LIMIT $4"
     )))
     .bind(run.conversation_id)
@@ -932,6 +954,80 @@ pub async fn resume(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
             .await
             .map_err(db_err)?;
     }
+    go_on(&mut tx, scope, id).await?;
+    let run = get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(run)
+}
+
+/// Takes a request that failed up again: the same one, with what it had already found, and nothing said
+/// twice in its conversation. `model` is the one the person chose for this try; without it, their kept
+/// choice or the settings apply, as they are now.
+pub async fn retry(
+    db: &Db,
+    scope: Scope,
+    id: Uuid,
+    model: Option<(Uuid, String)>,
+    workspace_id: Option<Uuid>,
+) -> Result<Run, Error> {
+    let mut tx = db.scoped(scope).await?;
+    bragnan_backups::not_going_back(&mut tx, scope).await?;
+    bragnan_db::capabilities(&mut tx)
+        .await?
+        .require(Capability::Ask)?;
+    let status = status_for_update(&mut tx, id).await?;
+    let run = get(&mut tx, id).await?;
+    if status != RunStatus::Failed
+        || run.parent_run_id.is_some()
+        || !RUN_BY_JOB.contains(&run.trigger.as_str())
+    {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "Only a request that failed can be tried again.",
+        ));
+    }
+    let going: bool = sqlx::query_scalar("SELECT forget_at IS NOT NULL FROM conversations WHERE id = $1")
+        .bind(run.conversation_id)
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(db_err)?
+        .unwrap_or(true);
+    if going {
+        return Err(Error::not_found());
+    }
+    room_for_another(&mut tx, scope).await?;
+    let input = StartRun {
+        model,
+        workspace_id: workspace_id.or(run.choice_workspace_id),
+        // One of an automation follows the settings, not the choice the person keeps for their messages.
+        automation: (run.trigger == "automation").then_some((id, id)),
+        ..StartRun::default()
+    };
+    let chosen = match choose(&mut tx, &input, run.workspace_id).await? {
+        Chosen::Model(c) => c,
+        Chosen::KeptCleared(refusal) => {
+            tx.commit().await.map_err(db_err)?;
+            return Err(kept_cleared(refusal));
+        }
+    };
+    sqlx::query(
+        "UPDATE runs SET error_code = NULL, error_message = NULL, finished_at = NULL, cancel_requested = false,
+                         chosen_provider_id = $2, chosen_model = $3, model_chosen_by = $4, choice_workspace_id = $5
+         WHERE id = $1",
+    )
+    .bind(id)
+    .bind(chosen.as_ref().map(|c| c.provider_id))
+    .bind(chosen.as_ref().map(|c| c.model.clone()))
+    .bind(chosen.as_ref().map(|c| c.by.as_str()))
+    .bind(chosen.as_ref().map(|c| c.workspace_id))
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query("UPDATE conversations SET updated_at = now() WHERE id = $1")
+        .bind(run.conversation_id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
     go_on(&mut tx, scope, id).await?;
     let run = get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
@@ -1589,7 +1685,7 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
 }
 
 /// The requests that `agent.run` jobs work on; the others end with the job or the call that made them.
-const RUN_BY_JOB: [&str; 3] = ["user", "channel", "automation"];
+const RUN_BY_JOB: [&str; 4] = ["user", "channel", "automation", crate::alone::TRIGGER];
 
 /// Whether a worker is working on the run at this moment.
 async fn worked_on(db: &Db, id: Uuid) -> Result<bool, Error> {

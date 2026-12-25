@@ -104,13 +104,17 @@ A topic gets a short title by itself; ask for another one ("give this
 conversation a better title") and Bragnan renames it.
 
 A finished card stays until you put it away, or for the time you choose in **My Bragnan → Profile**, from one
-hour to three months. The request itself is never deleted: it stays in the window of every request and in Activity. The column folds down to its points. On a phone and in a narrow window, a pill above the
+hour to three months. The request itself stays, in the window of every request and in Activity, until you delete it. The column folds down to its points. On a phone and in a narrow window, a pill above the
 message box opens the cards. ([ADR-0094](../architecture/adr/0094-request-cards.md))
 
 **See every request**, above the cards, opens a window with all your topics, however old: a table you can sort, cards,
 or bubbles that grow with the number of requests. To find one again, search its words, in what you asked and in the
 answers, or **ask Bragnan**: describe what you remember ("the time I compared trains to the seaside") and it says
 which requests fit and why. ([ADR-0119](../architecture/adr/0119-every-request.md))
+
+**Delete a request** from the menu beside what you asked (on a phone, keep your finger on your message), or by asking
+Bragnan, which shows you the list first. Your message, its answer and its steps are deleted for good; the requests before and after
+it stay, and so do the files and tasks it made and what Bragnan remembers from it.
 
 Everything that is yours is in **My Bragnan**; what applies to everyone on the instance is in
 **Administration**, where each section is for the [roles](roles.md) that open it.
@@ -185,6 +189,12 @@ deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))
 
+**Ask for a Word, Excel or PowerPoint file**: “make me a presentation of this”, “a budget for the trip, in Excel”, “write that letter in
+Word”. Bragnan writes it in your Files and shows it under its answer, where you open and download it. The headings, tables and charts are
+real ones: you go on in Word, Excel, PowerPoint or LibreOffice, and in a workbook the totals are formulas. Say which look you prefer: blue, green, warm,
+classic or, for slides, dark. Ask for a correction and the file gets a new version. A file you made is never written over. Those you
+upload are shown in Files too; a preview is close to the file, not exact.
+
 **Edit a text file where it is**, with **Edit**, or start one with **New text file**. The editor suits the
 file: a plain page for a note, Markdown with its result on the side, code (`.env`, `.json`, `.py`,
 `.yml`…) with its colours and numbered lines. Each save is a new version, so you can always go back.
@@ -210,8 +220,10 @@ The agent writes tasks with due dates and reminders, and you can too. A task can
 often under **Repeats** (every day, Monday to Friday, every week, every two weeks, every month, every
 year), or say it ("remind me to water the plants every Monday, as a task"). Once it is done, the next one is
 added with the same subtasks, labels, links and reminders, on the first date after today; reopen it by
-mistake and the next one goes away, as long as you did not touch it. **Leave it to Bragnan** marks a task
-for your assistant: it does not start by itself, **Ask it now** prepares the request.
+mistake and the next one goes away, as long as you did not touch it. **Leave it to Bragnan** and your assistant
+does the task by itself, as soon as possible or on the day it is due, then tells you when you can read the result: you
+mark it done yourself. Turned off, it is only marked, and **Ask it now** prepares the request.
+([Tasks left to Bragnan](tasks.md))
 
 Ask for something that repeats or needs watching ("tell me as soon as a PS5 can be bought", "apply to new Rust job
 offers in Lyon, 10 a day at most"), or press **New automation** for ideas to fill in: Bragnan

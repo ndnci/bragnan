@@ -4,13 +4,19 @@
 //!   to MCP servers; the tools they reviewed become agent tools (`bragnan_agent::tools::mcp`).
 //! - [`servers`]: the servers a person added (row-level security), with the sealed token and the
 //!   accepted tool definitions. A server that changes its tools needs a new review.
+//! - [`modern`]: what the revision 2026-07-28 changed (ADR-0164). Both kinds of servers, and of clients, are
+//!   served.
+//! - [`screens`]: the pages a server shows its results in (MCP Apps, ADR-0165).
 //! - [`protocol`]: the JSON-RPC messages both sides use. Bragnan's own MCP endpoint is served by
 //!   the API (`/api/v1/mcp`).
 //!
 //! Every request goes through the egress guard; tokens only travel in the `Authorization` header.
 
 pub mod client;
+pub mod events;
+pub mod modern;
 pub mod protocol;
+pub mod screens;
 pub mod servers;
 #[cfg(feature = "testing")]
 pub mod testing;
@@ -18,7 +24,8 @@ pub mod testing;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-/// Protocol revisions this implementation speaks, newest first.
+/// Protocol revisions with a handshake this implementation speaks, newest first. Those without one are
+/// [`modern::MODERN`].
 pub const PROTOCOL_VERSIONS: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26"];
 /// Tools taken from one server.
 pub const MAX_TOOLS: usize = 200;
@@ -42,6 +49,31 @@ pub struct ToolInfo {
     pub read_only: bool,
     /// The server says the tool may destroy data.
     pub destructive: bool,
+    /// The page the server shows its result in (`ui://…`, ADR-0165).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub screen: Option<String>,
+    /// Who the server made it for, when it is not for both.
+    #[serde(default, skip_serializing_if = "Audience::is_both")]
+    pub audience: Audience,
+}
+
+/// Who may call a tool of a server that has screens.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = McpToolAudience)]
+pub enum Audience {
+    #[default]
+    Both,
+    /// The assistant alone.
+    Assistant,
+    /// The screens of its server alone: the assistant never sees it.
+    Screens,
+}
+
+impl Audience {
+    pub fn is_both(&self) -> bool {
+        *self == Self::Both
+    }
 }
 
 /// Stable fingerprint of a list of tools, to notice when a server changes them.
@@ -110,10 +142,15 @@ mod tests {
             output_schema: None,
             read_only: true,
             destructive: false,
+            screen: None,
+            audience: Audience::Both,
         };
         let a = vec![t("a", "x"), t("b", "y")];
         let b = vec![t("b", "y"), t("a", "x")];
         assert_eq!(tools_hash(&a), tools_hash(&b));
         assert_ne!(tools_hash(&a), tools_hash(&[t("a", "x"), t("b", "changed")]));
+        // A tool without a screen is written as before there were any: nobody has to review it again.
+        let written = serde_json::to_value(&a[0]).unwrap();
+        assert!(written.get("screen").is_none() && written.get("audience").is_none());
     }
 }

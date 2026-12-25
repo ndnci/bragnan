@@ -62,6 +62,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "how you rewrite its email drafts teaches it: true or false",
     ),
     (
+        "tasks-alone",
+        "preferences.tasks_alone",
+        "it begins by itself the tasks you leave to it: true or false",
+    ),
+    (
         "cards-hours",
         "preferences.cards_hours",
         "hours the card of a finished request stays; 0: for good",
@@ -234,7 +239,11 @@ fn accepts(field: &Value) -> String {
             } else {
                 ""
             };
-            format!("{} to {}{zero}", bound("min"), bound("max"))
+            let suits = match field["recommended"].as_f64() {
+                Some(n) => format!(", {n} recommended for this server"),
+                None => String::new(),
+            };
+            format!("{} to {}{zero}{suits}", bound("min"), bound("max"))
         }
         kind => clean(kind),
     }

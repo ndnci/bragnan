@@ -413,6 +413,16 @@ export function useResumeRun() {
   });
 }
 
+/** Takes up again a request that failed, with what it had already found: its conversation has it once. */
+export function useRetryRun() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & Schemas["RetryRequest"]) =>
+      unwrap(api.POST("/api/v1/runs/{id}/retry", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
+  });
+}
+
 /** A request as the server has it now: what it spent, and what it was given (ADR-0098). */
 export function useRunLimits(id: string, live: boolean, enabled = true) {
   return useQuery({
@@ -1307,8 +1317,9 @@ export const sandboxKeys = { settings: ["admin", "sandbox"] as const };
 export type SandboxFeatures = Schemas["SandboxFeatures"];
 export type SandboxLimits = Schemas["SandboxLimits"];
 
-export function useSandboxSettings() {
+export function useSandboxSettings(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: sandboxKeys.settings,
     queryFn: () => unwrap(api.GET("/api/v1/admin/sandbox")),
     // While the image of a feature comes or goes (ADR-0045), its state is asked again.
@@ -1318,6 +1329,8 @@ export function useSandboxSettings() {
         image === "downloading" || image === (on ? "absent" : "ready");
       const busy =
         moving(d?.controller?.browser_image?.state, d?.features.browser || d?.features.app_builds) ||
+        (d?.features.browser &&
+          d.controller?.browsers.some((b) => b.helpers && moving(b.image.state, true))) ||
         moving(d?.controller?.build_image?.state, d?.features.app_builds) ||
         moving(d?.controller?.workshop_image?.state, d?.features.workshop);
       return busy ? 3000 : false;
@@ -1474,17 +1487,20 @@ export function useDecideApproval() {
       approve,
       remember,
       all,
+      reply,
     }: {
       id: string;
       approve: boolean;
       remember?: Remember;
       /** The same answer for those asked at the same time. */
       all?: boolean;
+      /** What was answered to a service that asked something. */
+      reply?: Record<string, Record<string, unknown>>;
     }) =>
       unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id } },
-          body: { approve, remember, all: all ?? false },
+          body: { approve, remember, all: all ?? false, reply },
         }),
       ),
     onSuccess: () => {
@@ -2333,10 +2349,16 @@ export function useTasks(q: TaskQuery) {
   });
 }
 
+/** Between two looks at a task Bragnan is doing by itself. */
+const TASK_WORK_MS = 5_000;
+
 export function useTask(id: string | null) {
   return useQuery({
     queryKey: taskKeys.detail(id ?? ""),
     enabled: !!id,
+    // While Bragnan does it by itself, or is about to, where it stands is followed.
+    refetchInterval: (q) =>
+      ["waiting", "working"].includes(q.state.data?.alone?.state ?? "") ? TASK_WORK_MS : false,
     queryFn: () => unwrap(api.GET("/api/v1/tasks/{id}", { params: { path: { id: id ?? "" } } })),
   });
 }
@@ -2393,6 +2415,8 @@ export type TaskInput = {
   parent_id?: string | null;
   assignee_user_id?: string | null;
   assignee_agent?: boolean;
+  /** When Bragnan begins it by itself, once left to it. */
+  start?: Schemas["TaskStart"];
   position?: number;
   label_ids?: string[];
   needs_review?: boolean;
@@ -2411,6 +2435,19 @@ export function useUpdateTask() {
 export function useDeleteTask() {
   return useTaskMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/tasks/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Bragnan does the task by itself, or does it again (ADR-0163). */
+export function useStartTaskWork() {
+  return useTaskMutation(({ id, start }: { id: string; start: Schemas["TaskStart"] }) =>
+    unwrap(api.POST("/api/v1/tasks/{id}/work", { params: { path: { id } }, body: { start } })),
+  );
+}
+
+export function useStopTaskWork() {
+  return useTaskMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/tasks/{id}/work", { params: { path: { id } } })),
   );
 }
 
@@ -2843,6 +2880,31 @@ export function useAutomations() {
     queryKey: automationKeys.all,
     queryFn: () => unwrap(api.GET("/api/v1/automations")),
     refetchInterval: 30_000,
+  });
+}
+
+export type MorningBrief = Schemas["MorningBrief"];
+
+const briefKey = [...automationKeys.all, "brief"] as const;
+
+/** The morning brief of the person signed in (ADR-0159): an automation of its own kind. */
+export function useBrief() {
+  return useQuery({ queryKey: briefKey, queryFn: () => unwrap(api.GET("/api/v1/me/brief")) });
+}
+
+export function useSetBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewMorningBrief"]) => unwrap(api.PUT("/api/v1/me/brief", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useRemoveBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/me/brief")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
 
@@ -5282,6 +5344,18 @@ export function useUpdateMcpServer() {
   );
 }
 
+/** What can happen in a connected service, asked now. */
+export function useMcpEvents(id: string | null) {
+  return useQuery({
+    queryKey: [...mcpKey, id, "events"],
+    enabled: id !== null,
+    retry: false,
+    // The service is asked each time: not again for a field that takes the focus back.
+    staleTime: 60_000,
+    queryFn: () => unwrap(api.GET("/api/v1/mcp/servers/{id}/events", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
 export function useCheckMcpServer() {
   return useMcpMutation((id: string) =>
     unwrap(api.POST("/api/v1/mcp/servers/{id}/check", { params: { path: { id } } })),
@@ -5310,6 +5384,38 @@ export function useMcpSignIn() {
 export function useMcpSignInAgain() {
   return useMcpMutation((id: string) =>
     unwrap(api.POST("/api/v1/mcp/servers/{id}/sign-in", { params: { path: { id } } })),
+  );
+}
+
+// The screens of connected servers in answers (ADR-0165).
+
+export type McpScreen = Schemas["McpScreen"];
+
+export function useMcpScreen(id: string) {
+  return useQuery({
+    queryKey: ["mcp", "screens", id],
+    queryFn: () => unwrap(api.GET("/api/v1/mcp/screens/{id}", { params: { path: { id } } })),
+    // What a call gave does not change.
+    staleTime: Infinity,
+    retry: (n, e) => n < 2 && !(e instanceof ApiError && e.status === 404),
+  });
+}
+
+/** The page of a screen, for a frame of its own. */
+export const mcpScreenPage = (id: string) => `/api/v1/mcp/screens/${id}/page`;
+
+/** Calls a tool of the same server for a screen. */
+export function callFromMcpScreen(
+  id: string,
+  tool: string,
+  args: Record<string, unknown>,
+  confirmed: boolean,
+) {
+  return unwrap(
+    api.POST("/api/v1/mcp/screens/{id}/call", {
+      params: { path: { id } },
+      body: { tool, args, confirmed },
+    }),
   );
 }
 

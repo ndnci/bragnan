@@ -236,7 +236,10 @@ pub async fn sweep_mode(db: &Db, days: i32) -> Result<u64, Error> {
 }
 
 /// Requests with all that hangs on them. What they cost stays, without them: budgets count it.
-async fn delete_runs(tx: &mut sqlx::Transaction<'_, sqlx::Postgres>, runs: &[Uuid]) -> Result<(), Error> {
+pub(crate) async fn delete_runs(
+    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    runs: &[Uuid],
+) -> Result<(), Error> {
     if runs.is_empty() {
         return Ok(());
     }

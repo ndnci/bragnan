@@ -347,7 +347,8 @@
       "localModels": "Lokale modeller",
       "waysOut": "Internetudgange",
       "sharedWaysOut": "Internetudgange",
-      "support": "Support"
+      "support": "Support",
+      "brief": "Morgenbriefing"
     },
     "appearance": "Udseende",
     "theme": "Tema",
@@ -729,7 +730,11 @@
       "currencyNeeds": "Vælg først en anden valuta.",
       "needsAmount": "Indtast et beløb, et antal tokens, eller begge dele.",
       "everyoneIntro": "Grænser for hele instansen eller for et arbejdsområde, og dem folk sætter for sig selv. En hård grænse stopper Bragnan; en blød advarer kun.",
-      "someone": "En anden"
+      "someone": "En anden",
+      "oneRequest": {
+        "about": "Modeltrin, handlinger, tokens og hjælpere: en anmodning, der når en af disse grænser, sættes på pause og spørger, hvordan man skal fortsætte. De indstilles i {tab}, bortset fra pengebeløbene her.",
+        "open": "Åbn disse grænser"
+      }
     },
     "usage": {
       "title": "Forbrug, sidste {$usageDays} dage",
@@ -970,7 +975,7 @@
         "failed": "Browserens image kunne ikke downloades: {error}. Slå indstillingen fra og til for at prøve igen."
       },
       "browsers": {
-        "intro": "Kun den, du vælger, bliver på serveren. Den nye hentes først, derefter fjernes den gamle.",
+        "intro": "Kun den, du vælger, forbliver på serveren sammen med hjælpernes. Den nye bringes først, derefter fjernes den gamle.",
         "autoNow": "Her: {name}.",
         "about": {
           "full": "Den mest accepterede af websteder. Du kan se den live og overtage den for f.eks. at logge ind.",
@@ -983,6 +988,10 @@
         "recommendedInfo": "Den, der passer til denne servers hukommelse.",
         "used": "I brug",
         "usedInfo": "Den, som assistenten åbner sider med.",
+        "helpers": "Hjælpere",
+        "helpersInfo": "Den browser, som hjælperne for en stor anmodning åbner sider med. En side, de ikke kan bruge med den, går tilbage til assistenten.",
+        "helpersSame": "Hver hjælper tager derefter lige så meget hukommelse som assistenten.",
+        "helpersOwn": "Med din egen browser bruger hjælperne også den: ingen side går ud via denne server i stedet.",
         "memory": "op til {memory} hukommelse",
         "disk": "{disk} diskplads",
         "downloading": "Downloader dets billede…",
@@ -1898,6 +1907,38 @@
         "choose": "Vælg en søgetjeneste"
       }
     },
+    "question": {
+      "title": "{server} spørger dig om noget",
+      "what": "Hvad det spørger om",
+      "who": "Dette spørgsmål kommer fra {server}, en tjeneste du har tilknyttet, og dit svar sendes dertil. Skriv aldrig en adgangskode eller en nøgle i det.",
+      "open": "Åbn {site}",
+      "pageHint": "Gør hvad siden beder om, kom så tilbage her og fortsæt.",
+      "choose": "Vælg…",
+      "time": "Tidspunkt",
+      "send": "Send",
+      "continue": "Fortsæt",
+      "decline": "Svar ikke",
+      "answered": "Svar sendt.",
+      "declined": "Du svarede ikke.",
+      "problem": {
+        "required": "Dette felt er påkrævet.",
+        "out_of_range": "Dette er for kort, for langt eller uden for intervallet.",
+        "invalid": "Denne værdi er ikke gyldig."
+      }
+    },
+    "screen": {
+      "title": "{server}s skærm",
+      "sites": "den kan bruge {sites}",
+      "gone": "En skærm var her. Den er væk med serveren den kom fra.",
+      "failed": "Denne skærm kunne ikke vises.",
+      "wants": "{server}s skærm vil bruge “{tool}”.",
+      "linkTitle": "Åbn denne side?",
+      "opens": "{server}s skærm vil åbne denne side i en ny fane:",
+      "open": "Åbn",
+      "linkDeclined": "Du åbnede ikke denne side.",
+      "elsewhere": "{server} viser dette resultat på sin egen skærm, som åbnes i webappen.",
+      "openElsewhere": "Åbn skærmen"
+    },
     "fallback": "{from} svarede ikke; skiftede til {to} ({provider}).",
     "light": "Simpel anmodning: besvaret af letvægtsmodellen {model}.",
     "escalated": "{model} overtog for at handle.",
@@ -2063,7 +2104,9 @@
       "conclude": "Giv mig hvad du har",
       "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
       "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller den. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
-      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt."
+      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
+      "setting": "Ændr denne grænse for hver anmodning",
+      "hintAdmin": "En administrator kan hæve den for hver anmodning i {tab}."
     },
     "reports": {
       "title": "Hvad den delte undervejs"
@@ -2814,6 +2857,13 @@
       "more": "Vis alle {count}"
     }
   },
+  "tasksAlone": {
+    "title": "Opgaver overladt til Bragnan",
+    "about": "Når du overlader en opgave til Bragnan, udfører den den selv, så hurtigt som muligt eller på den dag, den forfalder, og fortæller dig, hvornår du kan læse resultatet. Du markerer selv opgaven som udført.",
+    "label": "Udfør de opgaver, jeg overlader til Bragnan",
+    "help": "Én ad gangen, og højst {$tasksAloneADay} i løbet af 24 timer. Hver er en anmodning til din model og tæller i dit budget; hvad der kræver din godkendelse, spørger dig stadig. Slået fra er de kun markeret som “For Bragnan”.",
+    "open": "Se mine opgaver"
+  },
   "tasks": {
     "place": "Vis",
     "search": "Søg",
@@ -2857,6 +2907,47 @@
     "hasReminder": "Du har en påmindelse",
     "byAgent": "Tilføjet af Bragnan",
     "assignedToAgent": "Til Bragnan",
+    "alone": {
+      "label": "Hvad Bragnan gør med denne opgave",
+      "states": {
+        "marked": "Til Bragnan",
+        "waiting": "Bragnan vil gøre det",
+        "working": "Bragnan er i gang",
+        "asking": "Har brug for dit svar",
+        "review": "Til læsning",
+        "failed": "Ikke færdig",
+        "stopped": "Stoppet"
+      },
+      "about": {
+        "marked": "Denne opgave er kun markeret: Bragnan starter den ikke af sig selv.",
+        "soon": "Bragnan starter så snart den kan.",
+        "due": "Bragnan starter på den dag, den forfalder.",
+        "blocked": "Bragnan starter, når de opgaver, den venter på, er udført.",
+        "proposed": "Bragnan starter, når du accepterer denne opgave.",
+        "working": "Bragnan udfører denne opgave. Du får besked, når du kan læse resultatet.",
+        "asking": "Bragnan har et spørgsmål eller har brug for din godkendelse, før den fortsætter.",
+        "review": "Bragnan er færdig. Læs resultatet, og marker derefter opgaven som udført.",
+        "failed": "Noget stoppede Bragnan før slutningen.",
+        "stopped": "Bragnan udfører ikke længere denne opgave.",
+        "other": "Bragnan udfører denne opgave for {name}."
+      },
+      "why": {
+        "day_limit": "Den venter: {$tasksAloneADay} opgaver er allerede påbegyndt for dig inden for de sidste 24 timer.",
+        "budget": "Den venter: dit budget er brugt. Den starter, når der er noget igen.",
+        "busy": "Den venter: så mange af dine anmodninger som tilladt er i gang.",
+        "changed": "En anden har ændret denne opgave, efter du overlod den til Bragnan. Læs den igen, før Bragnan starter.",
+        "role": "Din rolle tillader ikke længere Bragnan at arbejde selvstændigt."
+      },
+      "read": "Læs resultatet",
+      "open": "Åbn anmodningen",
+      "answer": "Svar",
+      "stop": "Stop",
+      "notNow": "Gør det ikke",
+      "begin": "Lad Bragnan gøre det",
+      "again": "Gør det igen",
+      "retry": "Prøv igen",
+      "done": "Marker som udført"
+    },
     "proposals": {
       "title": "Foreslået af Bragnan",
       "intro": "Bragnan bemærkede disse uden at blive spurgt. De bliver her, indtil du accepterer dem.",
@@ -2947,6 +3038,20 @@
       "addNamed": "Tilføj “{name}”",
       "percent": "Fremskridt i procent",
       "agentHelp": "Marker opgaven “Til Bragnan”, så den finder den, når du spørger, hvad der er tilbage. Intet starter af sig selv: spørg den, når du vil have det gjort.",
+      "agentAloneHelp": "Bragnan udfører denne opgave selv og fortæller dig, hvornår du kan læse resultatet. Du markerer den selv som udført.",
+      "agentStart": "Hvornår den starter",
+      "agentStartInfo": "Én opgave ad gangen, når de, den venter på, er udført.",
+      "agentStarts": {
+        "soon": {
+          "name": "Så hurtigt som muligt",
+          "about": "Inden for et par minutter, når intet andet bliver gjort for dig"
+        },
+        "due": {
+          "name": "På den dag, den forfalder",
+          "about": "På dens tidspunkt, eller kl. {$taskMorning}:00 når den ikke har noget."
+        }
+      },
+      "agentNeedsDate": "Giv opgaven en forfaldsdato for at vælge dens dag.",
       "agentAsk": "Bed den om det nu",
       "agentAskHelp": "Forbereder anmodningen i chatten. Du læser den og sender den.",
       "agentRequest": "Arbejd på min opgave “{title}”.",
@@ -2976,7 +3081,9 @@
         "link_added": "tilføjede et link",
         "link_removed": "fjernede et link",
         "reminder_added": "satte en påmindelse",
-        "repeated": "tilføjede den næste"
+        "repeated": "tilføjede den næste",
+        "left": "overlod den til Bragnan",
+        "stopped": "stoppede Bragnan"
       },
       "fields": {
         "title": "titel",
@@ -3035,7 +3142,9 @@
     "kinds": {
       "task": {
         "reminder": "Påmindelse",
-        "assigned": "Tildelt til dig"
+        "assigned": "Tildelt til dig",
+        "worked": "Resultat af en opgave",
+        "unfinished": "Opgave ikke færdig"
       },
       "person": {
         "birthday": "Fødselsdag",
@@ -3318,7 +3427,8 @@
       "github_push": "Når kode skubbes til GitHub",
       "github_pull_request": "Når en GitHub pull request ændres",
       "github_issue": "Når en GitHub issue ændres",
-      "github_comment": "Når nogen kommenterer på GitHub"
+      "github_comment": "Når nogen kommenterer på GitHub",
+      "mcp_event": "Når noget sker i en tilknyttet tjeneste"
     },
     "when": {
       "hourly": "{interval, plural, one {Hver time} other {Hver # timer}} på minut {minute}",
@@ -3329,7 +3439,9 @@
       "once": "Én gang",
       "webhook": "Ved en signeret webhook",
       "manual": "Manuelt",
-      "minutes": "{count, plural, one {Hvert minut} other {Hvert # minut}}"
+      "minutes": "{count, plural, one {Hvert minut} other {Hvert # minut}}",
+      "service": "Når “{event}” sker i {service}",
+      "serviceGone": "Når “{event}” sker i en tjeneste, der ikke længere er tilknyttet"
     },
     "concurrency": {
       "skip": "Spring over, hvis den stadig kører",
@@ -3452,6 +3564,7 @@
       "errors": {
         "missed": "misset, mens offline",
         "budget": "månedligt budget nået",
+        "feature_off": "morgenbriefingen er slået fra på denne instans",
         "busy": "forrige kørsel kører stadig",
         "rate_limited": "for mange kørsler denne time",
         "paused": "automatisering sat på pause",
@@ -3583,6 +3696,33 @@
       "labeled": "Mærket",
       "created": "Postet",
       "edited": "Redigeret"
+    },
+    "service": {
+      "service": "Tjeneste",
+      "chooseService": "Vælg en tjeneste",
+      "connect": "Forbind en tjeneste",
+      "event": "Hvad sker der der",
+      "chooseEvent": "Vælg hvad der sker",
+      "asking": "Spørger {service}…",
+      "required": "Vælg en.",
+      "hint": "Bragnan spørger jævnligt tjenesten, hvad der er nyt, og starter én gang for hver begivenhed, fra nu af. Hvad tjenesten siger, er data at arbejde på: det tæller aldrig som en anmodning fra dig.",
+      "silent": "{service} fortæller ikke, hvad der sker i den, så den kan ikke starte en automatisering. Tjenester, der kan, siger det i deres dokumentation under “MCP Events”.",
+      "notAnswering": "{service} fortalte ikke, hvad der sker i den",
+      "obstacles": {
+        "only_sent": "Kan ikke starte en automatisering: tjenesten sender det til en adresse på internettet og kan ikke spørges.",
+        "arguments": "Kan ikke starte en automatisering: den ønsker detaljer, som intet felt her kan indeholde."
+      },
+      "errors": {
+        "no_events": "Denne tjeneste fortæller ikke længere, hvad der sker i den.",
+        "no_event": "Denne tjeneste annoncerer ikke denne begivenhed.",
+        "arguments": "De givne detaljer er ikke dem, tjenesten ønsker."
+      },
+      "gone": "Tjeneste fjernet",
+      "goneInfo": "Tjenesten, som denne automatisering følger, er ikke længere tilknyttet, så intet starter den. Åbn automatiseringen for at vælge en anden.",
+      "off": "Tjeneste slukket",
+      "offInfo": "{service} er slukket i Min Bragnan, Andre apps: intet starter denne automatisering, før den er tændt igen.",
+      "noAnswer": "Intet svar fra tjenesten",
+      "againInfo": "Bragnan spørger igen, mindre og mindre ofte, pauser derefter automatiseringen og fortæller dig det."
     }
   },
   "files": {
@@ -3860,6 +4000,15 @@
     "scanInfo": {
       "infected": "En malware-scanning markerede denne fil: den kan ikke åbnes, downloades eller deles.",
       "pending": "Filen bliver tjekket for malware."
+    },
+    "office": {
+      "sheets": "Ark",
+      "page": "Forhåndsvisning af {name}",
+      "rows": "De første {shown} linjer af {total} vises. Download filen for at se dem alle.",
+      "failed": "Denne fil kunne ikke vises her. Download den for at åbne den.",
+      "approximate": "Denne forhåndsvisning er tæt på filen, men ikke nøjagtig: skrifttyper og sideskift kan afvige i Word, Excel eller PowerPoint.",
+      "loading": "Læser filen…",
+      "empty": "Dette ark er tomt."
     }
   },
   "storage": {
@@ -4021,7 +4170,8 @@
       "mcp": "En anden app (MCP)",
       "import": "Import",
       "learning": "Læring fra en anmodning",
-      "teaching": "Skrivning af eksempler"
+      "teaching": "Skrivning af eksempler",
+      "task": "Opgave overladt til Bragnan"
     },
     "steps": "{count, plural, one {# trin} other {# trin}}",
     "helpers": "{count, plural, one {# hjælper} other {# hjælpere}}",
@@ -6063,7 +6213,7 @@
         "description": "Læser molekyler fra SMILES eller filer og beregner deres egenskaber, lighed og billeder med RDKit."
       },
       "morning-brief": {
-        "title": "Min morgenbrief",
+        "title": "Min morgenbriefing",
         "description": "Fortæller dig, hvordan din dag ser ud: aftaler, opgaver der skal udføres, og vigtig post."
       },
       "moving-home": {
@@ -7484,6 +7634,10 @@
     "readOnlyInfo": "Den slår kun ting op, så den kører uden at spørge dig.",
     "changesInfo": "Den kan ændre ting i den anden app, så den spørger dig først.",
     "destructiveInfo": "Den kan slette eller overskrive ting, så den spørger dig hver gang.",
+    "screen": "Med en skærm",
+    "screenInfo": "Dets resultat vises på en side på denne server, under svaret. Den side holdes adskilt fra Bragnan: den får kun dette resultat.",
+    "screenOnly": "Til dets skærme",
+    "screenOnlyInfo": "Kun denne servers skærme bruger det. Din assistent ser det ikke.",
     "statusInfo": {
       "ok": "Serveren svarer, og din assistent kan bruge dens værktøjer.",
       "review": "Serveren ændrede dens værktøjer. Se ændringerne nedenfor og accepter dem, eller ej.",
@@ -7568,7 +7722,8 @@
     "open": "Kør opsætningsassistenten",
     "why": {
       "search": "For at slå ting op, har din assistent brug for en søgetjeneste. SearXNG kører på denne server uden konto eller nøgle; de andre kræver en.",
-      "memory": "Din assistent finder, hvad den husker, via ord. Med en lille model, der kører på denne server, finder den det også via betydning: 'min udlejer' finder 'ejeren af lejligheden'."
+      "memory": "Din assistent finder, hvad den husker, via ord. Med en lille model, der kører på denne server, finder den det også via betydning: 'min udlejer' finder 'ejeren af lejligheden'.",
+      "browser": "Med en browser åbner din assistent sider, udfylder formularer og logger ind for dig, mens du kan se med, hvis du vil. For store anmodninger har dens hjælpere en lettere en."
     },
     "recommend": {
       "comfortable": {
@@ -9856,7 +10011,8 @@
       "protocol_error": "Udbyderen af denne model sendte et svar, der ikke kunne forstås. Prøv igen, eller vælg en anden model.",
       "capability_unsupported": "Denne model kan ikke det, anmodningen kræver. Vælg en anden model.",
       "model_without_tools": "Denne model kan ikke bruge værktøjer, og anmodningen har brug for dem. Vælg en anden model.",
-      "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør."
+      "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør.",
+      "empty_response": "Denne model skrev ikke noget svar. Prøv igen, eller vælg en anden model."
     },
     "pictures": {
       "blind": "{model} læser ikke billeder",
@@ -9924,12 +10080,14 @@
       "change_setting": "Ændr en indstilling",
       "confirm_credential": "Bekræft et nyt login",
       "create_automation": "Opret en automatisering",
+      "set_morning_brief": "Indstil morgenbriefing",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Gem et nyt login",
       "create_reminder": "Indstil en påmindelse",
       "create_task": "Opret en opgave",
       "delegate": "Deleger en delopgave",
       "delete_task": "Slet en opgave",
+      "take_task": "Tag en opgave for at udføre den alene",
       "drive_delete": "Slet fra et drev",
       "drive_list": "Vis indholdet af et drev",
       "drive_read": "Læs en fil på et drev",
@@ -9953,6 +10111,7 @@
       "github_repos": "Vis GitHub-repositorier",
       "github_search": "Søg i kode på GitHub",
       "list_automations": "Vis automatiseringer",
+      "list_service_events": "Oplist begivenhederne for tjenester",
       "list_reminders": "Vis påmindelser",
       "list_tasks": "Vis opgaver",
       "mail_draft": "Skriv en e-mail-kladde",
@@ -9961,6 +10120,7 @@
       "mail_send": "Send en e-mail",
       "read_file": "Læs en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søg i hukommelsen",
       "remember": "Husk noget",
       "run_code": "Kør kode",
@@ -10012,7 +10172,8 @@
       "computer_act": "Brug min computers mus og tastatur",
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
-      "app_page_connect": "Forbind en app til et API"
+      "app_page_connect": "Forbind en app til et API",
+      "delete_requests": "Slet anmodninger"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -10050,12 +10211,14 @@
       "change_setting": "Ændrer en præference som tema, sprog eller stille tid; aldrig sikkerhed eller tilladelser.",
       "confirm_credential": "Bevarer den nye login, hvis tilmeldingen lykkedes, fjerner den ellers.",
       "create_automation": "Opsætter arbejde, der udføres efter en tidsplan eller ved en begivenhed, efter du godkender det.",
+      "set_morning_brief": "Opsætter, ændrer eller sætter din morgenbriefing på pause, efter du godkender den.",
       "create_automation_script": "Skriver et lille program til en automatisering; du godkender det, før det kører.",
       "create_credential": "Opretter en stærk adgangskode til en ny konto og gemmer den i din boks.",
       "create_reminder": "Minder dig om noget på et bestemt tidspunkt, en gang eller regelmæssigt.",
       "create_task": "Tilføjer en opgave med en dato, prioritet, liste eller påmindelse.",
       "delegate": "Giver en del af arbejdet til en hjælper med de samme tilladelser.",
       "delete_task": "Sletter en opgave og dens underopgaver permanent.",
+      "take_task": "Begynder en af dine opgaver af sig selv, efter du har godkendt den.",
       "drive_delete": "Sletter en fil eller mappe på et drev; spørger dig hver gang.",
       "drive_list": "Viser dine tilsluttede drev og hvad deres mapper indeholder.",
       "drive_read": "Læser teksten i en fil, der er gemt på et drev.",
@@ -10079,6 +10242,7 @@
       "github_repos": "Viser de lagre, du har åbnet for Bragnan.",
       "github_search": "Søger i koden for et lager.",
       "list_automations": "Læser dine automatiseringer: hvad der starter dem, og hvornår de kører næste gang.",
+      "list_service_events": "Spørger dine tilknyttede tjenester, hvad der kan ske i dem, for at en automatisering kan starte fra.",
       "list_reminders": "Læser dine kommende påmindelser og hvor ofte de gentages.",
       "list_tasks": "Læser dine opgaver og de delte, efter liste, dato eller status.",
       "mail_draft": "Skriver en e-mail og efterlader den i dine kladder; intet sendes.",
@@ -10087,6 +10251,7 @@
       "mail_send": "Sender en e-mail fra din konto, efter du har godkendt den.",
       "read_file": "Læser teksten i en af dine filer.",
       "write_file": "Skriver en tekstfil i dine Filer eller ændrer en.",
+      "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i dine Filer.",
       "recall": "Søger i hvad den husker og dine dokumenter.",
       "remember": "Gemmer en kendsgerning, en præference eller en beslutning om dig eller personer, du kender.",
       "run_code": "Kører et kort program for at beregne eller konvertere, isoleret og offline.",
@@ -10138,7 +10303,8 @@
       "computer_act": "Trykker, skriver og ruller på skærmen på din computer, når du har tilladt det der.",
       "app_from_answer": "Omdanner et svar med indstillinger eller knapper til en af dine apps.",
       "app_page_apis": "Ser på, hvilke API'er dine apps har brug for, og hvilke af dine forbindelser der passer.",
-      "app_page_connect": "Vælger, hvilken af dine API-forbindelser en app går igennem."
+      "app_page_connect": "Vælger, hvilken af dine API-forbindelser en app går igennem.",
+      "delete_requests": "Sletter tidligere anmodninger, du vælger, sammen med deres svar."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til {$addressDays} dage. Du godkender hver adresse, før den oprettes.",
@@ -10175,13 +10341,15 @@
       "card_issue": "Opretter et virtuelt kort hos den kortudsteder, du har tilsluttet, til et enkelt køb på et enkelt websted, begrænset til dets beløb. Modellen ser aldrig nummeret, og kortet lukker af sig selv efter købet. Du godkender det, medmindre en af dine købsregler dækker webstedet og beløbet.",
       "change_setting": "Ændrer en af dine præferencer, når du beder om det: tema, sprog, tidszone, navn, stemme, notifikationer, stille timer, billeder i browseren. Hvad der beskytter din konto, din adgangskode og disse tilladelser, kan aldrig ændres på denne måde.",
       "confirm_credential": "Fortæller, hvordan en tilmelding gik: det nye login forbliver i din boks, hvis det virkede, og fjernes, hvis webstedet afviste det.",
-      "create_automation": "Opsætter noget, der sker uden dig: efter en tidsplan, én gang på en dato, eller når en opgave oprettes, fuldføres eller tildeles. Det kan derefter spørge Bragnan om noget, tilføje en opgave eller underrette dig. Du godkender hver automatisering, før den starter.",
+      "create_automation": "Opsætter noget, der sker uden dig: efter en tidsplan, én gang på en dato, når en opgave oprettes, fuldføres eller tildeles, eller når noget sker i en tjeneste, du har tilknyttet. Det kan derefter spørge Bragnan om noget, tilføje en opgave eller underrette dig. Du godkender hver automatisering, før den starter.",
+      "set_morning_brief": "Indstiller tidspunktet og dagene for din morgenbriefing, hvad den ser på (kalender, opgaver, påmindelser, e-mail, Bragnans indbakke) og hvad du ønsker mere, eller sætter den på pause. Der er én for hver person. Du godkender hver ændring, før den træder i kraft, og hver brief er en anmodning til din model. Den fjerner aldrig din brief eller dens historik: du gør det på dens skærm.",
       "create_automation_script": "Skriver et lille program, der overvåger noget for dig, såsom en pris, en aktie eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de angivne websteder. Du læser programmet og godkender det, før det nogensinde kører.",
       "create_credential": "Forbereder en ny konto på et websted: laver en stærk adgangskode på serveren og gemmer login i din boks. Modellen ser aldrig adgangskoden; den kan kun få den udfyldt på det pågældende websted.",
       "create_reminder": "Minder dig om noget på det tidspunkt, du angiver, én gang eller hver dag, hverdag, uge eller måned. Det ankommer under Påmindelser og på din telefon og chats, når de er tilsluttet.",
       "create_task": "Tilføjer en opgave for dig med noter, en dato, en prioritet, en liste, etiketter, en påmindelse eller en overordnet opgave. En opgave, du ikke bad om, bliver kun foreslået: den venter i din indbakke, indtil du accepterer den.",
       "delegate": "Giver en uafhængig del af en større opgave til en hjælper for at arbejde på den separat. Hjælperen har de samme tilladelser, aldrig flere, og kan ikke bede dig om at godkende noget.",
       "delete_task": "Sletter en opgave og dens underopgaver permanent: de kan ikke bringes tilbage. At markere en opgave som annulleret bevarer den i stedet.",
+      "take_task": "Tager en af dine opgaver for at udføre den af sig selv, så hurtigt som muligt eller på den dag, den forfalder. Du godkender hver enkelt, før den tages. Hver er en anmodning til din model og tæller i dit budget; hvad der kræver din godkendelse undervejs, spørger dig stadig. Den markerer aldrig opgaven som færdig: du læser resultatet først. En automatisering eller en opgave, der udføres alene, kan ikke tage en anden.",
       "drive_delete": "Sletter en fil eller en mappe på et tilsluttet drev. Google Drive, OneDrive og Dropbox beholder den i deres papirkurv; WebDAV, Nextcloud og S3 sletter den permanent. Den spørger dig hver gang.",
       "drive_list": "Viser de drev, du har tilsluttet (Google Drive, OneDrive, Dropbox, WebDAV eller Nextcloud, S3), og hvad deres mapper indeholder: navne og størrelser, ikke indholdet af filerne.",
       "drive_read": "Læser teksten i en fil, der er gemt på et tilsluttet drev, i flere dele, når den er lang. Kun tekstfiler (ren tekst, Markdown, CSV, JSON, kode), ikke billeder, PDF eller kontordokumenter.",
@@ -10205,6 +10373,7 @@
       "github_repos": "Viser de GitHub-repositories, du har åbnet for Bragnan: navn, hovedgren, privat eller offentlig, og om ændringer er mulige. Intet andet repository kan læses eller ændres.",
       "github_search": "Søger i koden i et af dine repositories på dets hovedgren. Meget store filer udelades, og GitHub begrænser det til omkring ti søgninger i minuttet.",
       "list_automations": "Læser dine automatiseringer: hvad der starter hver, hvad den gør, om den er sat på pause, og hvornår den kører næste gang.",
+      "list_service_events": "Spørger de tjenester, du har tilknyttet (MCP), hvad der kan ske i dem, såsom en ny hændelse eller en ny ordre, og hvad hver begivenhed ønsker at vide, så en automatisering kan starte fra den. Den læser og ændrer intet og sender intet af dit ud over den adgang, du gav til den tjeneste.",
       "list_reminders": "Læser dine kommende påmindelser, den næste først, med hvor ofte hver gentages.",
       "list_tasks": "Læser dine opgaver og dem, der deles i dine rum: de åbne, medmindre du beder om andre, efter ord, liste, dato eller status.",
       "mail_draft": "Skriver en ny e-mail eller et svar og efterlader den i kladdeområdet i din postkasse, så du kan gennemgå og sende den selv. Intet sendes.",
@@ -10213,6 +10382,7 @@
       "mail_send": "Sender en ny e-mail eller et svar fra en af dine e-mail-konti. Du ser hver besked og godkender den, før den sendes.",
       "read_file": "Læser teksten i en fil, der er vedhæftet din besked eller gemt i dine Filer, i flere dele når den er lang: tekstfiler og teksten i PDF-, Word-, Excel- og PowerPoint-filer samt e-mails, udtrukket på denne server i en separat proces. Scanninger og fotos af tekst (PNG, JPEG, WebP) har ingen tekst at udtrække: en model, der ser billeder, en af dine, skriver ned, hvad de siger, {$scanPages} sider højst, medmindre administratoren har slået det fra.",
       "write_file": "Skriver en tekstfil i dine Filer (noter, Markdown, kode, CSV, indstillinger) eller ændrer en, der er der, helt eller i nogle passager. Hver ændring er en ny version: den forrige bevares, og du kan gå tilbage til den i Filer. Den ændrer aldrig en fil, du har delt via et link, en i papirkurven eller en, der er ændret, siden den blev læst. Ikke til PDF, kontordokumenter eller billeder.",
+      "write_office_file": "Skriver et Word-dokument, en Excel-projektmappe eller en PowerPoint-præsentation i dine Filer på denne server: intet sendes nogen steder. Dets diagrammer og formler kan ændres bagefter. Det bruger kun billeder fra dine Filer og afviser formler, der ville nå en hjemmeside, en anden fil eller et program. Det skriver kun igen en fil, det selv har skrevet, som en ny version: en af dine bliver aldrig overskrevet.",
       "recall": "Søger i det, den husker om dig og de dokumenter, du har givet den, for at svare med det, du allerede har fortalt den. Hvert resultat kommer med sin kilde.",
       "remember": "Gemmer en varig kendsgerning, præference, beslutning eller måde at gøre ting på, om dig eller personer du kender. En ny værdi erstatter den gamle, f.eks. en ny by. Adgangskoder, kortnumre og andre hemmeligheder gemmes aldrig her, og du kan rette eller slette alt i Hukommelse.",
       "run_code": "Kører et kort program (Python, Node.js eller Bash) for at beregne, konvertere eller analysere data. Det er isoleret: intet internet, ingen adgang til dine filer undtagen dem, der gives til det, og intet gemmes bagefter.",
@@ -10264,7 +10434,8 @@
       "computer_act": "Bruger musen og tastaturet på din computer i vinduet foran, én ting ad gangen: tryk på en knap, udfyld et felt, skriv, tryk på taster, rul. Den kigger på skærmen efter hver handling. Kun hvis du har tilladt det på den pågældende computer. Den spørger altid: dit ja, på computeren eller i Bragnan, gælder for den anmodning, højst {$computerLookMinutes} minutter, og dækker alt, hvad den gør der for det. Hvad du selv gjorde med disse programmer, kan den også gøre: sende, købe eller slette. Et bånd på skærmen siger, når den arbejder, og stopper det; at flytte musen stopper det også. Den skriver aldrig i et adgangskodefelt, og holder sig væk fra de adgangskodeadministratorer, den kender, terminaler, spørgsmålene fra dit system og Bragnan selv.",
       "app_from_answer": "Bevarer et tidligere svar fra samtalen som siden i en app, ord for ord, når du beder om det. Det er et udkast, som kun du kan se: du bliver spurgt, før det installeres, og dine nøgler er aldrig i det.",
       "app_page_apis": "Lister de API'er, som siderne i dine installerede apps læser fra eller sender til, med hvad de beder om, og dine forbindelser til de samme API'er. Det ser aldrig dine nøgler og ændrer intet.",
-      "app_page_connect": "Opsætter en installeret app med en af dine egne forbindelser, kun til det API, som appen blev lavet til. Du godkender det først, medmindre du har besluttet andet; din nøgle forbliver i din boks, og du kan vælge en anden forbindelse på appens skærm."
+      "app_page_connect": "Opsætter en installeret app med en af dine egne forbindelser, kun til det API, som appen blev lavet til. Du godkender det først, medmindre du har besluttet andet; din nøgle forbliver i din boks, og du kan vælge en anden forbindelse på appens skærm.",
+      "delete_requests": "Sletter de anmodninger, du beder den om at slette, for eksempel kopier af en, du har sendt flere gange, hver med sit svar og sine trin. Dette er permanent, og den viser dig først listen. Det, de har oprettet, såsom filer eller opgaver, og dine erindringer forbliver. Den kan ikke slette den anmodning, den svarer på, eller en, der stadig er i gang."
     }
   },
   "notFound": {
@@ -10297,6 +10468,8 @@
     "listHint": "En pr. linje.",
     "noLimit": "0 betyder ingen grænse.",
     "range": "Mellem {min} og {max}.",
+    "suits": "Anbefalet til denne server: {value}.",
+    "overSuits": "Denne server kan blive langsommere: for dens hukommelse og processorer anbefales {value}.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Udfyld dette.",
@@ -11055,11 +11228,19 @@
         "about": "Browseren, som assistenten åbner websider med. De andre opbevares ikke på serveren.",
         "engine": "Browser",
         "engine_auto": "Automatisk: den anbefalede til denne server",
-        "engine_full": "Fuld browser",
-        "engine_light": "Let browser",
+        "engine_full": "Fuld browser (Chromium)",
+        "engine_light": "Let browser (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Kun tekst",
+        "engine_text": "Kun tekst (Lightpanda)",
         "engine_own": "Din egen browser"
+      },
+      "helpers_browser": {
+        "name": "Hjælpernes browser",
+        "about": "For store anmodninger overdrager assistenten dele af arbejdet til hjælpere, der søger og læser side om side. En let browser til hver holder serveren i ro.",
+        "engine": "Browser",
+        "engine_text": "Kun tekst (Lightpanda)",
+        "engine_light": "Let browser (Chromium)",
+        "engine_same": "Samme som assistenten"
       },
       "own_browser": {
         "name": "Din egen browser",
@@ -11135,6 +11316,12 @@
         "value_on": "Til: scanninger og fotos læses",
         "value_off": "Fra: kun dokumenter, der indeholder tekst, læses"
       },
+      "feature_office_files": {
+        "name": "Word-, Excel- og PowerPoint-filer",
+        "about": "Bragnan skriver Word-dokumenter, Excel-projektmapper og PowerPoint-præsentationer i Filerne hos den person, der spørger, på denne server og uden sandkassen. Slået fra forbliver de allerede skrevne, og de vises stadig i Filer.",
+        "value_on": "Til: folk kan bede om dem",
+        "value_off": "Fra: Bragnan skriver kun tekstfiler"
+      },
       "home_layout": {
         "name": "Arrangement af startskærmen",
         "about": "Hvordan startskærmen er arrangeret, for dem der ikke har valgt noget.",
@@ -11145,6 +11332,24 @@
         "value_workbench": "Arbejdsbænk: dine forespørgsler, derefter samtalen i korte bobler. Til højre, hvad Bragnan laver nu, og under en linje hele svaret.",
         "value_workbench-flow": "Arbejdsbænk, i ét stykke: det samme som Arbejdsbænk, uden linjerne: samtalen og svaret er én side.",
         "value_focus": "Læsning: et stort svar og intet andet. Dine forespørgsler er bag en knap over meddelelsesboksen."
+      },
+      "feature_morning_brief": {
+        "name": "Morgenbriefing",
+        "about": "Hver person kan bede om en opsummering af deres dag på det tidspunkt, de vælger. Der sendes ikke noget til nogen, der ikke har slået det til.",
+        "value_on": "Til: hver person kan slå deres egen til i Min Bragnan, Morgenbriefing",
+        "value_off": "Fra: ingen modtager én, og dem, der er opsat, venter"
+      },
+      "feature_tasks_alone": {
+        "name": "Opgaver udført alene",
+        "about": "Assistenten begynder af sig selv de opgaver, folk overlader til den, én ad gangen for hver person, og fortæller dem, hvornår de kan læse resultatet.",
+        "value_on": "Til: en opgave overladt til Bragnan udføres uden at spørge igen",
+        "value_off": "Fra: en opgave kan kun markeres for Bragnan, og intet begynder af sig selv"
+      },
+      "feature_mcp_screens": {
+        "name": "Skærme fra tilknyttede tjenester",
+        "about": "En tilknyttet tjeneste (MCP) kan vise sit resultat på en side under svaret: et kort, en plan, en tavle. Den side får kun dette resultat, og hvad den vil ændre, spørger den personen først.",
+        "value_on": "Til: siden vises under svaret",
+        "value_off": "Fra: resultater vises som tekst, og tidligere skærme er skjult"
       }
     },
     "amounts": {
@@ -11161,6 +11366,10 @@
     "models": {
       "title": "Når en model ikke svarer",
       "intro": "En udbyder kan være overbelastet eller utilgængelig et øjeblik. Bragnan prøver så igen, venter lidt længere hver gang, og lader en anden model overtage, hvis der ikke kommer noget. Personen ser det hver gang."
+    },
+    "requests": {
+      "title": "Hvad én anmodning må bruge",
+      "intro": "En anmodning, der når en af disse grænser, sættes på pause med det, den har fundet, og spørger, hvordan man skal fortsætte. De er ikke pengebeløb: dem finder du i {tab}."
     },
     "updates": {
       "title": "Hvordan opdateringer ankommer"
@@ -11966,6 +12175,7 @@
       "manager_restart": "Genstart af Bragnan",
       "manager_uninstall": "Fjernelse af en del af serveren",
       "manager_update": "Opdatering af Bragnan",
+      "mcp_events": "Spørger tilknyttede tjenester om, hvad der er nyt",
       "memory_embed": "Forberedelse af hukommelsessøgning",
       "memory_ingest": "Læsning af en fil til hukommelsen",
       "memory_install_model": "Installation af hukommelsessøgningsmodellen",
@@ -11976,6 +12186,7 @@
       "sandbox_build_image": "Forberedelse af et kit",
       "server_backup_nightly": "Start af nattens backup",
       "server_disk": "Måler hvad der fylder disken",
+      "tasks_alone": "Starter opgaverne, der er overladt til Bragnan",
       "tasks_reminders": "Opgavereminders",
       "teaching_follow": "Overvågning af en lille model, der lærer",
       "teaching_write": "Skrivning af eksempler til en lille model",
@@ -12260,5 +12471,64 @@
       "intro": "Bragnan er gratis og open source. Hvis du har glæde af det, kan du give et beløb én gang eller hver måned på GitHub Sponsors, til NDNCI, organisationen bag Bragnan.",
       "open": "Støt på GitHub"
     }
+  },
+  "message": {
+    "options": "Indstillinger for denne besked",
+    "delete": "Slet",
+    "sure": "Slet denne anmodning?",
+    "about": "Din besked, dens svar og dens trin slettes permanent. Det, den oprettede, såsom filer eller opgaver, og hvad jeg husker fra den, forbliver.",
+    "working": "Stop den, før du sletter den.",
+    "deleted": "Anmodningen er slettet."
+  },
+  "brief": {
+    "title": "Morgenbriefing",
+    "intro": "På det tidspunkt, du vælger, ser Bragnan på, hvad du har markeret, og fortæller dig, hvad der er vigtigt i dag. Den ankommer i din indbakke og på din telefon og chats, når de er forbundet.",
+    "state": {
+      "on": "Til",
+      "paused": "På pause",
+      "off": "Fra"
+    },
+    "send": "Send mig briefen",
+    "next": "Næste: {when}",
+    "pausedHint": "Der sendes ikke noget, før du slår det til igen.",
+    "time": "Tidspunkt",
+    "timeHint": "I din profils tidszone.",
+    "days": "Dage",
+    "reads": "Hvad den ser på",
+    "readsHint": "Den læser kun: den ændrer intet, sender intet og svarer ingen.",
+    "sources": {
+      "calendar": {
+        "name": "Kalender",
+        "about": "I dag, og hvad du skal forberede til i morgen"
+      },
+      "tasks": {
+        "name": "Opgaver",
+        "about": "Dem, der er forsinkede eller skal gøres i dag"
+      },
+      "reminders": {
+        "name": "Påmindelser",
+        "about": "Dem fra i dag"
+      },
+      "mail": {
+        "name": "E-mail",
+        "about": "Hvad der kom siden i går og venter på noget fra dig"
+      },
+      "inbox": {
+        "name": "Bragnans indbakke",
+        "about": "Hvad du endnu ikke har læst"
+      }
+    },
+    "noMail": "Forbind først en e-mail-konto i Min Bragnan, E-mail",
+    "words": "Noget mere",
+    "wordsHint": "Med dine egne ord. Det bliver spurgt hver gang.",
+    "wordsExample": "Vejret i Lyon og nyhederne om elcykler",
+    "cost": "Hver brief er en anmodning til din model og tæller i dit budget.",
+    "turnOn": "Slå til",
+    "turnedOn": "Din morgenbriefing er slået til",
+    "sendNow": "Send én nu",
+    "sentNow": "Din brief bliver skrevet. Den ankommer i din indbakke.",
+    "history": "Se de tidligere",
+    "remove": "Fjern",
+    "removeConfirm": "Fjern din morgenbriefing og dens historik? Du kan opsætte en ny når som helst."
   }
 }

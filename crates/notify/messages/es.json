@@ -117,6 +117,7 @@
   "teaching_failed_body": "Terminó sin un modelo. Ábrelo para ver por qué y qué cambiar.",
   "approval_title": "Se necesita tu aprobación",
   "approval_body": "{action}: Bragnan espera tu respuesta.",
+  "question_title": "{name} te pregunta algo",
   "limit_title": "Una solicitud alcanzó su límite",
   "limit_body": "«{request}» está pausada con todo lo que encontró. Dale más, o pide lo que tiene hasta ahora.",
   "api_title": "{name}: una conexión espera tu aprobación",
@@ -158,6 +159,7 @@
     "bad_button": "Este botón no es válido.",
     "approvals_off": "Las aprobaciones de este chat están desactivadas. Responde en la app de Bragnan.",
     "approvals_hands": "Tu asistente está usando el ratón y el teclado de tu ordenador, donde este chat puede estar abierto. Responde en la app de Bragnan.",
+    "question": "Un servicio que utiliza tu asistente te hace una pregunta. Responde en la app Bragnan.",
     "asks": "Tu asistente pregunta: {summary}",
     "waits": "Tu asistente espera tu aprobación en la app de Bragnan: {summary}",
     "allow": "Permitir",
@@ -198,5 +200,24 @@
   "github_assigned_title": "{repository}: asignado a ti",
   "github_mentioned_title": "{repository}: te mencionan",
   "github_removed_title": "GitHub: {account} ya no está conectado",
-  "github_removed_body": "Bragnan ya no puede acceder a sus repositorios. Vuelve a añadirlo en Mi Bragnan, GitHub."
+  "github_removed_body": "Bragnan ya no puede acceder a sus repositorios. Vuelve a añadirlo en Mi Bragnan, GitHub.",
+  "brief": {
+    "name": "Resumen matutino",
+    "ask": "Escribe mi resumen matutino: lo que importa hoy, en pocas líneas. Mira:",
+    "calendar": "mi calendario: hoy, y lo que debo preparar para mañana",
+    "tasks": "mis tareas que están atrasadas o vencen hoy",
+    "reminders": "mis recordatorios de hoy",
+    "mail": "los correos recibidos desde ayer que esperan algo de mí",
+    "inbox": "lo que aún no he leído en Bragnan, que se indica a continuación",
+    "rules": "Empieza con lo que no puede esperar, y di cuándo. Omite lo que no tiene nada nuevo. Si no puedes revisar alguno de estos, dilo en una línea al final. Solo lee y cuenta: no cambies nada, no envíes nada y no respondas a nadie."
+  },
+  "task": {
+    "ask": "Haz esta tarea mía: {title}",
+    "notes": "Lo que dice:",
+    "steps": "Sus subtareas aún por hacer:",
+    "links": "A lo que enlaza:",
+    "worked": "Para leer: {title}",
+    "unfinished": "Sin terminar: {title}",
+    "unfinished_body": "Algo me detuvo antes del final. Abre la tarea para ver qué pasó, o para que lo intente de nuevo."
+  }
 }

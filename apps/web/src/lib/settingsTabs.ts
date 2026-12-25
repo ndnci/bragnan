@@ -34,6 +34,7 @@ import {
   IconRobot,
   IconRouteAltLeft,
   IconServer2,
+  IconSunrise,
   IconActivityHeartbeat,
   IconServerCog,
   IconShieldCheck,
@@ -74,6 +75,8 @@ export interface SettingsTab {
   group: SectionGroup;
   /** Only on an instance that a hosting service runs, when that service tells the subscription (ADR-0148). */
   hosted?: true;
+  /** Only while the instance offers this feature (ADR-0157). */
+  offered?: string;
   icon: Icon;
   /** Catalog paths whose words make it findable. */
   search: readonly string[];
@@ -122,7 +125,17 @@ export const settingsTabs: SettingsTab[] = [
       "skills.learning.setting",
       "memory.filing",
       "corrections",
+      "tasksAlone",
     ],
+  },
+  {
+    id: "brief",
+    panel: "account",
+    uses: "automations",
+    offered: "morning_brief",
+    group: "assistant",
+    icon: IconSunrise,
+    search: ["brief"],
   },
   {
     id: "models",
@@ -271,7 +284,11 @@ export const settingsTabs: SettingsTab[] = [
       "features",
       "options.units.feature_openai_api",
       "options.units.feature_answer_links",
+      "options.units.feature_morning_brief",
       "options.units.feature_read_scans",
+      "options.units.feature_office_files",
+      "options.units.feature_tasks_alone",
+      "options.units.feature_mcp_screens",
       "options.units.feature_recordings",
     ],
   },
@@ -307,6 +324,9 @@ export const settingsTabs: SettingsTab[] = [
     search: [
       "settings.models",
       "options.models",
+      "options.requests",
+      "options.units.request_limits",
+      "options.units.research",
       "options.units.model_retries",
       "options.units.model_failover",
       "options.units.learning",

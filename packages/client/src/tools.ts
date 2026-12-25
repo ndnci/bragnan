@@ -34,6 +34,7 @@ export const TOOL_GROUPS = {
     "save_person",
     "search_conversations",
     "find_requests",
+    "delete_requests",
     "rename_topic",
   ],
   tasks: [
@@ -41,6 +42,7 @@ export const TOOL_GROUPS = {
     "create_task",
     "update_task",
     "delete_task",
+    "take_task",
     "list_reminders",
     "create_reminder",
     "cancel_reminder",
@@ -67,6 +69,7 @@ export const TOOL_GROUPS = {
     "find_files",
     "read_file",
     "write_file",
+    "write_office_file",
     "drive_list",
     "drive_search",
     "drive_read",
@@ -91,7 +94,9 @@ export const TOOL_GROUPS = {
   creation: ["create_image", "create_video", "create_audio"],
   automations: [
     "list_automations",
+    "list_service_events",
     "create_automation",
+    "set_morning_brief",
     "create_automation_script",
     "update_automation_script",
     "test_automation_script",

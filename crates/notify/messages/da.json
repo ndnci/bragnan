@@ -117,6 +117,7 @@
   "teaching_failed_body": "Det endte uden en model. Åbn den for at se hvorfor, og hvad der skal ændres.",
   "approval_title": "Din godkendelse er nødvendig",
   "approval_body": "{action}: Bragnan venter på dit svar.",
+  "question_title": "{name} spørger dig om noget",
   "limit_title": "En anmodning nåede sin grænse",
   "limit_body": "“{request}” er sat på pause med alt, hvad den fandt. Giv den mere, eller spørg efter, hvad den har indtil videre.",
   "api_title": "{name}: en forbindelse venter på din godkendelse",
@@ -158,6 +159,7 @@
     "bad_button": "Denne knap er ikke gyldig.",
     "approvals_off": "Godkendelser fra denne chat er slået fra. Svar i Bragnan-appen.",
     "approvals_hands": "Din assistent bruger musen og tastaturet på din computer, hvor denne chat muligvis er åben. Svar i Bragnan-appen.",
+    "question": "En tjeneste, som din assistent bruger, spørger dig om noget. Svar i Bragnan-appen.",
     "asks": "Din assistent spørger: {summary}",
     "waits": "Din assistent venter på din godkendelse i Bragnan-appen: {summary}",
     "allow": "Tillad",
@@ -198,5 +200,24 @@
   "github_assigned_title": "{repository}: tildelt til dig",
   "github_mentioned_title": "{repository}: du er nævnt",
   "github_removed_title": "GitHub: {account} er ikke længere forbundet",
-  "github_removed_body": "Bragnan kan ikke længere få adgang til sine repositories. Tilføj det igen i Min Bragnan, GitHub."
+  "github_removed_body": "Bragnan kan ikke længere få adgang til sine repositories. Tilføj det igen i Min Bragnan, GitHub.",
+  "brief": {
+    "name": "Morgenbriefing",
+    "ask": "Skriv min morgenbriefing: hvad der er vigtigt i dag, i et par linjer. Se på:",
+    "calendar": "min kalender: i dag, og hvad jeg bør forberede til i morgen",
+    "tasks": "mine opgaver, der er forsinkede eller forfalder i dag",
+    "reminders": "mine påmindelser for i dag",
+    "mail": "de e-mails, der er modtaget siden i går, og som venter på noget fra mig",
+    "inbox": "hvad jeg endnu ikke har læst i Bragnan, angivet nedenfor",
+    "rules": "Start med det, der ikke kan vente, og sig hvornår. Udlad det, der ikke indeholder noget nyt. Hvis du ikke kan se på en af disse, så sig det i én linje til sidst. Læs og fortæl kun: ændr intet, send intet og svar ingen."
+  },
+  "task": {
+    "ask": "Udfør min opgave: {title}",
+    "notes": "Hvad den siger:",
+    "steps": "Dens underopgaver, der stadig skal udføres:",
+    "links": "Hvad den linker til:",
+    "worked": "At læse: {title}",
+    "unfinished": "Ikke færdig: {title}",
+    "unfinished_body": "Noget stoppede mig før slutningen. Åbn opgaven for at se, hvad der skete, eller for at få mig til at prøve igen."
+  }
 }

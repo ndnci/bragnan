@@ -15,6 +15,8 @@ interface Web {
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
     approval: { outsideContent: string; unknownAddress: string; named: string; fields: Texts };
+    question: Texts & { problem: Texts };
+    screen: Texts;
     atLimit: Texts;
     stage: Texts;
     say: Texts;
@@ -44,6 +46,7 @@ interface Web {
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
   };
   thread: Texts;
+  message: Texts;
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
@@ -74,6 +77,8 @@ function shared() {
             tools: web.tools.names,
             subjects: web.tools.groups,
             approval: { outsideContent, unknownAddress, named, fields },
+            question: web.run.question,
+            screen: only(web.run.screen, "elsewhere openElsewhere"),
             presence: {
               ...only(web.presence, "greeting start startAsk fromAnother"),
               state: web.presence.state,
@@ -93,6 +98,7 @@ function shared() {
               full: web.answer.fullScreen,
             },
             thread: only(web.thread, "reading notRead again"),
+            message: web.message,
             layout: {
               ...only(web.settings.layout, "label current choose change looks"),
               ...only(web.settings.layout.phone, "names hints sameAs follow"),

@@ -117,6 +117,7 @@
   "teaching_failed_body": "Het eindigde zonder model. Open het om te zien waarom en wat je moet wijzigen.",
   "approval_title": "Je goedkeuring is vereist",
   "approval_body": "{action}: Bragnan wacht op je antwoord.",
+  "question_title": "{name} vraagt je iets",
   "limit_title": "Een verzoek heeft zijn limiet bereikt",
   "limit_body": "“{request}” is gepauzeerd met alles wat het heeft gevonden. Geef het meer, of vraag om wat het tot nu toe heeft.",
   "api_title": "{name}: een verbinding wacht op jouw goedkeuring",
@@ -158,6 +159,7 @@
     "bad_button": "Deze knop is niet geldig.",
     "approvals_off": "Goedkeuringen vanuit deze chat zijn uitgeschakeld. Antwoord in de Bragnan-app.",
     "approvals_hands": "Je assistent gebruikt de muis en het toetsenbord van je computer, waar deze chat mogelijk geopend is. Antwoord in de Bragnan-app.",
+    "question": "Een dienst die je assistent gebruikt, vraagt je iets. Antwoord in de Bragnan-app.",
     "asks": "Je assistent vraagt: {summary}",
     "waits": "Je assistent wacht op je goedkeuring in de Bragnan-app: {summary}",
     "allow": "Toestaan",
@@ -198,5 +200,24 @@
   "github_assigned_title": "{repository}: aan jou toegewezen",
   "github_mentioned_title": "{repository}: je wordt genoemd",
   "github_removed_title": "GitHub: {account} is niet langer verbonden",
-  "github_removed_body": "Bragnan heeft geen toegang meer tot de repositories. Voeg het opnieuw toe in Mijn Bragnan, GitHub."
+  "github_removed_body": "Bragnan heeft geen toegang meer tot de repositories. Voeg het opnieuw toe in Mijn Bragnan, GitHub.",
+  "brief": {
+    "name": "Ochtendbriefing",
+    "ask": "Schrijf mijn ochtendbriefing: wat er vandaag toe doet, in een paar regels. Kijk naar:",
+    "calendar": "mijn agenda: vandaag, en wat ik moet voorbereiden voor morgen",
+    "tasks": "mijn taken die te laat zijn of vandaag moeten worden afgerond",
+    "reminders": "mijn herinneringen van vandaag",
+    "mail": "de e-mails die sinds gisteren zijn binnengekomen en waarop ik moet reageren",
+    "inbox": "wat ik nog niet heb gelezen in Bragnan, hieronder weergegeven",
+    "rules": "Begin met wat niet kan wachten, en vermeld wanneer. Laat weg wat niets nieuws bevat. Als je een van deze niet kunt bekijken, zeg dat dan in één regel aan het einde. Lees en vertel alleen: verander niets, stuur niets en antwoord niemand."
+  },
+  "task": {
+    "ask": "Doe deze taak van mij: {title}",
+    "notes": "Wat er staat:",
+    "steps": "De subtaken die nog gedaan moeten worden:",
+    "links": "Waar het naar linkt:",
+    "worked": "Te lezen: {title}",
+    "unfinished": "Niet afgerond: {title}",
+    "unfinished_body": "Iets heeft me gestopt voor het einde. Open de taak om te zien wat er gebeurde, of om mij het opnieuw te laten proberen."
+  }
 }

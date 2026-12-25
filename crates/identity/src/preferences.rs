@@ -44,6 +44,8 @@ pub struct Preferences {
     pub corrections_notifications: bool,
     /// The email drafts they rewrite before sending them.
     pub corrections_drafts: bool,
+    /// The tasks left to the assistant are begun by it, without waiting for this person (ADR-0163).
+    pub tasks_alone: bool,
     /// The rows of the avatar's menu that also have a button in the bar at the top, between the search
     /// and the notifications: what [`header_item`] knows. The app shows them in the menu's order.
     pub header: Vec<String>,
@@ -113,6 +115,7 @@ impl Default for Preferences {
             corrections_approvals: true,
             corrections_notifications: true,
             corrections_drafts: true,
+            tasks_alone: true,
             header: Vec::new(),
         }
     }
@@ -155,6 +158,8 @@ pub struct PreferencesUpdate {
     pub corrections_notifications: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections_drafts: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tasks_alone: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub header: Option<Vec<String>>,
 }

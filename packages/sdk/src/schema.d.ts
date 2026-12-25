@@ -5062,6 +5062,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMorningBrief"];
+        /** Sets the brief up or changes it; it is on afterwards. */
+        put: operations["setMorningBrief"];
+        post?: never;
+        /** Removes the brief and its history. */
+        delete: operations["removeMorningBrief"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/identities": {
         parameters: {
             query?: never;
@@ -7249,7 +7267,11 @@ export interface paths {
         get: operations["getRun"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Deletes a request that is over, for good, with its answer and its steps. What it made, what was remembered from
+         *     it and what it cost stay.
+         */
+        delete: operations["deleteRun"];
         options?: never;
         head?: never;
         patch?: never;
@@ -7605,6 +7627,26 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["resumeRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Takes up again a request that failed: the same one, with what it had already found. Nothing is added to
+         *     its conversation.
+         */
+        post: operations["retryRun"];
         delete?: never;
         options?: never;
         head?: never;
@@ -11047,7 +11089,8 @@ export interface components {
             next_run_at?: string | null;
             /**
              * @description `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
-             *     something), each with its messages in a subject of its own (ADR-0068).
+             *     something), each with its messages in a subject of its own (ADR-0068); `brief`: what matters
+             *     today (ADR-0159), set with `/me/brief`.
              */
             purpose: string;
             /** Format: date-time */
@@ -11408,6 +11451,13 @@ export interface components {
             /** Format: int64 */
             unpriced_calls: number;
         };
+        /** @enum {string} */
+        BriefDay: "MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU";
+        /**
+         * @description What the brief looks at.
+         * @enum {string}
+         */
+        BriefSource: "calendar" | "tasks" | "reminders" | "mail" | "inbox";
         /**
          * @description What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of
          *     the picture (CSS pixels of the page's viewport).
@@ -13916,6 +13966,11 @@ export interface components {
              */
             min?: number | null;
             name: string;
+            /**
+             * Format: double
+             * @description The number that suits this server, where its size matters: more is accepted.
+             */
+            recommended?: number | null;
             required: boolean;
             /** @description For a secret: one is set. */
             set: boolean;
@@ -15256,6 +15311,27 @@ export interface components {
              */
             examples: number;
         };
+        MorningBrief: {
+            /**
+             * Format: uuid
+             * @description The automation it is: its history, its pause and "run now" are there.
+             */
+            automation_id: string;
+            days: components["schemas"]["BriefDay"][];
+            /** Format: date-time */
+            last_at?: string | null;
+            /** Format: date-time */
+            next_at?: string | null;
+            /** @description Not paused. */
+            on: boolean;
+            reads: components["schemas"]["BriefSource"][];
+            time: string;
+            timezone: string;
+            words?: string | null;
+        };
+        MyMorningBrief: {
+            brief?: components["schemas"]["MorningBrief"] | null;
+        };
         /** @description The role of the person of the transaction. */
         MyRole: components["schemas"]["RoleLimits"] & {
             capabilities: string[];
@@ -15395,6 +15471,15 @@ export interface components {
             invitation: components["schemas"]["Invitation"];
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
+        };
+        /** @description What a person chooses. */
+        NewMorningBrief: {
+            days: components["schemas"]["BriefDay"][];
+            reads: components["schemas"]["BriefSource"][];
+            /** @description `HH:MM`, in the time zone of the profile. */
+            time: string;
+            /** @description Something more to ask, in their own words. */
+            words?: string | null;
         };
         /** @description What a person asks for. */
         NewOwnAddress: {
@@ -17017,6 +17102,15 @@ export interface components {
             /** @description Your password, when the sign-in is not recent (`needs_password`). */
             password?: string | null;
         };
+        /** @description How a request that failed is tried again. */
+        RetryRequest: {
+            model?: components["schemas"]["ChosenModelRequest"] | null;
+            /**
+             * Format: uuid
+             * @description The space the person is working in, whose setting says whether a model may be chosen.
+             */
+            workspace_id?: string | null;
+        };
         Robot: {
             /** Format: date-time */
             created_at: string;
@@ -17391,6 +17485,8 @@ export interface components {
             disk_mb: number;
             /** @description Pages can be watched, photographed and taken over. */
             draws: boolean;
+            /** @description The one the helpers of a request have, when it is not that of their request (ADR-0161). */
+            helpers: boolean;
             /** @description `full`, `light`, `chrome`, `text` or `own`. */
             id: string;
             image: components["schemas"]["SandboxBuildImage"];
@@ -32884,6 +32980,81 @@ export interface operations {
             };
         };
     };
+    getMorningBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyMorningBrief"];
+                };
+            };
+        };
+    };
+    setMorningBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewMorningBrief"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MorningBrief"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeMorningBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     listIdentities: {
         parameters: {
             query?: never;
@@ -37832,6 +38003,41 @@ export interface operations {
             };
         };
     };
+    deleteRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     copyAnswer: {
         parameters: {
             query?: never;
@@ -38606,6 +38812,63 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    retryRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

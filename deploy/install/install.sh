@@ -212,6 +212,8 @@ The assistant's browser (docs/operations/sandbox.md, The browser)
                         chrome: Google Chrome        text: Lightpanda, which only reads
                         with a terminal a first install asks. It is downloaded once an administrator
                         turns the browser on, and changed in Administration, Instance
+  --helpers-browser NAME  the one of the helpers that work side by side on a big request:
+                        text (the default), light, or same as the assistant
 
 The home screen (docs/guide/what-is-bragnan.md)
   --layout NAME         how it is arranged for who has not chosen: presence (the default),
@@ -256,7 +258,7 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION=""
-LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-" INSTALL_BROWSER="" INSTALL_LAYOUT="" INSTALL_FEATURES="" INSTALL_NO_FEATURES=""
+LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-" INSTALL_BROWSER="" INSTALL_HELPERS="" INSTALL_LAYOUT="" INSTALL_FEATURES="" INSTALL_NO_FEATURES=""
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
 # The browsers of contracts/browser-engines.json, and the memory from which the complete one suits a server.
@@ -270,8 +272,14 @@ app_builds|off|sandbox||Apps in Rust|Bragnan also builds apps in Rust, which tak
 wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if their owner turns it on
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts
 answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it
+morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
 read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures
+office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
+tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
+mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
 recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up"
+# Those the helpers of a big request can have, the recommended one first (ADR-0161).
+HELPERS_BROWSERS="text light same"
 # How the home screen can be arranged (contracts/layouts.json).
 # <layouts> written by scripts/layout-art.mjs
 LAYOUTS="presence presence-thread presence-wide classic workbench workbench-flow focus"
@@ -552,6 +560,7 @@ while [ $# -gt 0 ]; do
     --features) need_value "$@"; INSTALL_FEATURES="${2//,/ }"; shift ;;
     --no-features) need_value "$@"; INSTALL_NO_FEATURES="${2//,/ }"; shift ;;
     --browser) need_value "$@"; INSTALL_BROWSER="$2"; shift ;;
+    --helpers-browser) need_value "$@"; INSTALL_HELPERS="$2"; shift ;;
     --layout) need_value "$@"; INSTALL_LAYOUT="$2"; shift ;;
     --manager) MANAGER=1 ;;
     --no-manager) MANAGER=-1 ;;
@@ -587,6 +596,8 @@ for feature in $INSTALL_FEATURES $INSTALL_NO_FEATURES; do
 done
 [ -z "$INSTALL_BROWSER" ] || [[ " $BROWSERS " == *" $INSTALL_BROWSER "* ]] ||
   die "--browser takes one of: ${BROWSERS// /, }"
+[ -z "$INSTALL_HELPERS" ] || [[ " $HELPERS_BROWSERS " == *" $INSTALL_HELPERS "* ]] ||
+  die "--helpers-browser takes one of: ${HELPERS_BROWSERS// /, }"
 [ -z "$INSTALL_LAYOUT" ] || [[ " $LAYOUTS " == *" $INSTALL_LAYOUT "* ]] ||
   die "--layout takes one of: ${LAYOUTS// /, }"
 case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;; esac
@@ -2828,6 +2839,30 @@ browser() { # fresh: 1 on a first install, which may ask
   env_put BRAGNAN_INSTALL_BROWSER "$INSTALL_BROWSER"
 }
 
+# The browser of the helpers of a big request (ADR-0161), asked and read the same way.
+helpers_browser() { # fresh: 1 on a first install, which may ask
+  if [ -z "$INSTALL_HELPERS" ]; then
+    [ "$1" = 1 ] && [ "$SANDBOX_ON" = 1 ] && can_ask || return 0
+    step "The browser of its helpers"
+    say "  For a big request, the assistant hands parts of the work to helpers that read side by side."
+    say "  1. Text only (Lightpanda), recommended: about 300 MB of memory each, against 1 GB"
+    say "  2. Light browser (Chromium without a window): about 800 MB each"
+    say "  3. The same as the assistant: nothing more to download, the most memory"
+    while :; do
+      ask "  Your choice (1 to 3)" 1
+      [[ "$REPLY" =~ ^[1-3]$ ]] && break
+    done
+    INSTALL_HELPERS="$(echo "$HELPERS_BROWSERS" | cut -d' ' -f"$REPLY")"
+  elif [ "$1" = 0 ]; then
+    warn "--helpers-browser is for a first install: choose it in Administration, Instance"
+    return 0
+  elif [ "$SANDBOX_ON" = 0 ]; then
+    warn "browsers run in the code sandbox, which is off: --helpers-browser is left out"
+    return 0
+  fi
+  env_put BRAGNAN_INSTALL_HELPERS_BROWSER "$INSTALL_HELPERS"
+}
+
 # How the home screen is arranged (ADR-0156). Only the first account reads the answer; afterwards it is in
 # Administration, Instance, and everyone chooses their own in My Bragnan.
 layout() { # fresh: 1 on a first install, which may ask
@@ -3033,6 +3068,7 @@ cmd_install() {
   autonomy "$fresh"
   features "$fresh"
   browser "$fresh"
+  helpers_browser "$fresh"
   layout "$fresh"
   kits "$fresh"
   if [ "$DRY" = 1 ]; then

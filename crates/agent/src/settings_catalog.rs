@@ -95,6 +95,7 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_approvals", "agent", "corrections.approvals.label", "When the person approves the same tool each time, Bragnan proposes once to stop asking for it; it never stops by itself (needs corrections).", SCREEN),
     setting("corrections_notifications", "agent", "corrections.notifications.label", "When the person removes the messages of a kind without opening them, Bragnan proposes once to stop sending them by push, email and chat; it never stops by itself (needs corrections).", TOGGLE),
     setting("corrections_drafts", "agent", "corrections.drafts.label", "How the person rewrites an email draft before sending it teaches Bragnan how to write the next ones: it compares the draft with the sent email (needs corrections).", TOGGLE),
+    setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
@@ -262,6 +263,7 @@ impl Snapshot {
             "corrections_approvals" => json!(u.preferences.corrections_approvals),
             "corrections_notifications" => json!(u.preferences.corrections_notifications),
             "corrections_drafts" => json!(u.preferences.corrections_drafts),
+            "tasks_alone" => json!(u.preferences.tasks_alone),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
             "shortcuts" => json!(u.preferences.header.join(", ")),
             "timezone" => json!(u.timezone),
@@ -440,6 +442,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_tasks"
         | "corrections_notifications"
         | "corrections_drafts"
+        | "tasks_alone"
         | "shortcuts"
         | "timezone" => {
             let mut u = ProfileUpdate::default();
@@ -505,6 +508,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "corrections_drafts" => {
                     u.preferences = Some(PreferencesUpdate {
                         corrections_drafts: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "tasks_alone" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        tasks_alone: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

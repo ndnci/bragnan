@@ -203,18 +203,22 @@ test("pages carry a nonce-based Content-Security-Policy", async () => {
 test("setup assistant: simple steps, a model recommendation, advanced mode, then the guide", async () => {
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard).toBeVisible();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 7 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 8 · Profile" })).toBeVisible();
   await expect(wizard.getByText("nothing subscribes you to a paid service")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   // The mode chosen on the page before is in place, and can be changed here.
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 7 · Autonomy" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 8 · Autonomy" })).toBeVisible();
   await expect(wizard.getByText("Now: Careful")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   // What everyone has here, one switch each.
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 7 · Features" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 8 · Features" })).toBeVisible();
   await expect(wizard.getByRole("switch", { name: "Waking Bragnan by voice" })).toBeChecked();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 7 · Models" })).toBeVisible();
+  // Proposed, and off: nobody receives one without asking for it.
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 8 · Morning brief" })).toBeVisible();
+  await expect(wizard.getByRole("button", { name: "Turn on" })).toBeVisible();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 8 · Models" })).toBeVisible();
   // The recommendation comes from this server's memory, shown to administrators.
   await expect(
     wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
@@ -225,21 +229,21 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 20 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 21 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 5 of 20 · Search on the web" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 21 · Search on the web" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 6 of 20 · Memory search" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 7 of 21 · Memory search" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 7 of 20 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 8 of 21 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByText("Simple", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 7 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 8 · Profile" })).toBeVisible();
   // Nobody chose a search service on this server yet: the simple mode asks too.
-  for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 5 of 7 · Search on the web" })).toBeVisible();
+  for (let i = 0; i < 5; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 8 · Search on the web" })).toBeVisible();
   for (let i = 0; i < 2; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 7 of 7 · Security" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 8 of 8 · Security" })).toBeVisible();
   await wizard.getByRole("button", { name: "Finish" }).click();
   await expect(wizard).toHaveCount(0);
 });
@@ -346,6 +350,15 @@ test("the menu opens like the hand of a clock, and closes backwards", async ({ b
       reducedMotion: "no-preference",
     })
   ).newPage();
+  // Applying a theme stops every transition for a moment (Mantine): a menu opened then does not turn.
+  await moving.addInitScript(() => {
+    new MutationObserver((changes) => {
+      for (const { addedNodes } of changes)
+        for (const n of addedNodes)
+          if (n instanceof HTMLStyleElement && n.dataset.mantineDisableTransition)
+            document.documentElement.dataset.stopped = "true";
+    }).observe(document, { childList: true, subtree: true });
+  });
   await moving.goto("/");
   const orb = moving.locator('[data-guide="sphere"]');
   await expect(orb).toBeVisible();
@@ -386,6 +399,9 @@ test("the menu opens like the hand of a clock, and closes backwards", async ({ b
   const closing = await film();
   expect(closing.at(-1)).toEqual(opening[0]!.map(() => 0));
   expect(closing.every((f, i) => i === 0 || f[10]! <= closing[i - 1]![10]!)).toBe(true);
+  // The theme of the person was there already: opening the app does not apply it again.
+  await expect(moving.getByRole("button", { name: /^Account menu for / })).toBeVisible();
+  await expect(moving.locator("html")).not.toHaveAttribute("data-stopped");
   await moving.context().close();
 });
 
@@ -698,6 +714,28 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect(replies.last()).toContainText("word800", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await expect.poll(left).toBeLessThanOrEqual(24);
+
+  // One that fails and is tried again is the same one: asked once, in its place, then with its answer.
+  const count = await thread.locator("li").count();
+  const comes = Math.ceil(Date.now() / 1000) + 8;
+  await send(`Are there boats on Sunday? [[nothing:${comes}]] [[say]] Two, at ten.`);
+  const tryAgain = page.getByRole("button", { name: "Try again", exact: true });
+  await expect(tryAgain).toBeVisible({ timeout: 30_000 });
+  const { pathname } = new URL(page.url());
+  await expect.poll(() => Date.now() / 1000, { timeout: 15_000 }).toBeGreaterThan(comes + 1);
+  await tryAgain.click();
+  await expect(replies.last()).toHaveText("Two, at ten.", { timeout: 30_000 });
+  await expect(tryAgain).toHaveCount(0);
+  const once = async () => {
+    expect(new URL(page.url()).pathname).toBe(pathname);
+    await expect(thread.locator("li")).toHaveCount(count + 1);
+    await expect(thread.getByText("Are there boats on Sunday?")).toHaveCount(1);
+  };
+  await once();
+  // Read again from its start, it does not stop where it had failed.
+  await page.reload();
+  await expect(replies.last()).toHaveText("Two, at ten.", { timeout: 30_000 });
+  await once();
 
   // Those near the screen are read when the page is loaded again: the last answer is a short one.
   await send("Which boats leave at night?");
@@ -2025,6 +2063,34 @@ test("topics: a note that was closed does not come back with an approval, the me
   await expect(note).toHaveCount(0);
 });
 
+test("a message deleted: gone with its answer, its neighbour stays, and the last one leaves an empty screen", async () => {
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  const asked = page.getByRole("region", { name: "Your request" });
+  await page.getByRole("button", { name: "New conversation" }).click();
+  await send("Water the ficus on Mondays");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await send("Water the ficus on Mondays, please");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await expect(asked).toContainText("Mondays, please");
+  const remove = async () => {
+    await asked.getByRole("button", { name: "Options for this message" }).click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    const sure = page.getByRole("dialog", { name: "Delete this request?" });
+    await expect(sure).toContainText("for good");
+    await sure.getByRole("button", { name: "Delete", exact: true }).click();
+    await expect(sure).toHaveCount(0);
+  };
+  await remove();
+  // What was asked before takes its place, and no reload brings the other back.
+  await expect(asked).toContainText("Water the ficus on Mondays");
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await page.reload();
+  await expect(asked).toContainText("Water the ficus on Mondays", { timeout: 30_000 });
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await remove();
+  await expect(asked).toHaveCount(0);
+});
+
 test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {
   const card = page.getByTestId("proposal");
   await page.getByRole("button", { name: "New conversation" }).click();
@@ -2204,6 +2270,58 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await page.screenshot({ path: "e2e/.results/inbox.png" });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("heading", { name: "Inbox" })).toHaveCount(0);
+});
+
+test("tasks left to Bragnan: done by itself, read, then marked done by the person", async () => {
+  // It begins at the worker's next minute tick, and its end is seen at the one after.
+  test.setTimeout(300_000);
+  await page.goto("/tasks");
+  const dialog = page.getByRole("dialog", { name: "Tasks" });
+  await dialog.getByRole("textbox", { name: "New task" }).fill("Compare two bikes");
+  await dialog.getByRole("button", { name: "Add", exact: true }).click();
+  await dialog.getByRole("button", { name: /^Compare two bikes/ }).click();
+  const editor = dialog.getByRole("region", { name: "Compare two bikes" });
+  await editor.getByRole("switch", { name: "Leave it to Bragnan" }).click();
+  const when = editor.getByLabel("When it begins");
+  await when.click();
+  await expect(page.getByRole("option", { name: /^On the day it is due/ })).toHaveAttribute(
+    "data-combobox-disabled",
+    "true",
+  );
+  await page.getByRole("option", { name: /^As soon as possible/ }).click();
+  await editor.getByRole("button", { name: "Save", exact: true }).click();
+  const work = editor.getByTestId("task-work");
+  await expect(work).toContainText("Bragnan will do it");
+  await expect(when).toBeVisible();
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/task-left.png" });
+
+  await expect(work).toContainText("To read", { timeout: 200_000 });
+  // It is not done before the person says so.
+  await expect(dialog.getByRole("checkbox", { name: "Mark “Compare two bikes” as done" })).not.toBeChecked();
+  await page.screenshot({ path: "e2e/.results/task-to-read.png" });
+  await work.getByRole("button", { name: "Read the result" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByText("Compare two bikes").first()).toBeVisible();
+
+  await page.goBack();
+  await work.getByRole("button", { name: "Mark as done" }).click();
+  await expect(work).toHaveCount(0);
+  await editor.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("dialog").last().getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(editor).toHaveCount(0);
+  await page.keyboard.press("Escape");
+
+  // Each person can keep it a mark.
+  await page.goto("/account/agent");
+  const card = page.getByRole("region", { name: "Tasks left to Bragnan" });
+  await expect(card.getByRole("switch")).toBeChecked();
+  await card.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/tasks-alone.png" });
+  await page.keyboard.press("Escape");
 });
 
 test("notifications: channels, outgoing email, a test that tells the truth and where it leads", async () => {
@@ -2449,6 +2567,40 @@ test("automations: a scheduled request by hand, with its preview, a manual run a
   await expect(page.getByRole("dialog").getByRole("region", { name: "Run history" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("morning brief: set up, sent by hand, found among the automations, then removed", async () => {
+  // The brief waits for the worker's next minute tick.
+  test.setTimeout(180_000);
+  await page.goto("/account/brief");
+  const dialog = page.getByRole("dialog", { name: "My Bragnan" });
+  const card = dialog.getByRole("region", { name: "Morning brief" });
+  await expect(card.getByText("Off", { exact: true })).toBeVisible();
+  await expect(card.getByRole("checkbox", { name: "Calendar" })).toBeChecked();
+  await expect(card.getByRole("checkbox", { name: "Email" })).not.toBeChecked();
+  await card.getByRole("checkbox", { name: "Reminders" }).click();
+  await card.getByRole("textbox", { name: "Something more" }).fill("The tide in Brest");
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/morning-brief.png" });
+  await card.getByRole("button", { name: "Turn on" }).click();
+  await expect(card.getByText("On", { exact: true })).toBeVisible();
+  await expect(card.getByText(/^Next one: /)).toBeVisible();
+
+  // Written now: it asks for what is ticked, and arrives in the inbox.
+  await card.getByRole("button", { name: "Send one now" }).click();
+  await card.getByRole("button", { name: "See the past ones" }).click();
+  const list = page.getByRole("dialog", { name: "Automations" });
+  await expect(list.getByRole("region", { name: "Run history" })).toContainText("Done", {
+    timeout: 150_000,
+  });
+  await expect(list.getByRole("textbox", { name: "Something more" })).toHaveValue("The tide in Brest");
+  await list.getByRole("button", { name: "Remove" }).click();
+  await page.getByRole("dialog", { name: "Are you sure?" }).getByRole("button", { name: "Remove" }).click();
+  await expect(list.getByRole("region", { name: "Your automations" })).not.toContainText("Morning brief");
+  await page.keyboard.press("Escape");
 });
 
 test("automations: New automation opens the chat with ideas to fill in", async () => {
@@ -2736,6 +2888,55 @@ async function fakeBucket(): Promise<{ endpoint: string; objects: Map<string, Bu
   const { port } = server.address() as AddressInfo;
   return { endpoint: `http://127.0.0.1:${port}`, objects, close: () => server.close() };
 }
+
+test("files: Word, Excel and PowerPoint files are written, shown under the answer and in Files", async () => {
+  await page.goto("/");
+  const made = page.getByRole("list", { name: "What was created" });
+  const sheets = {
+    name: "Trip budget",
+    sheets: [
+      {
+        name: "Costs",
+        columns: [{ title: "What" }, { title: "Price", format: "money", currency: "€" }],
+        rows: [
+          ["Train", 88.5],
+          ["Hotel", 240],
+        ],
+        total: "Total",
+      },
+      { name: "Notes", columns: [{ title: "Note" }], rows: [["Book early"]] },
+    ],
+  };
+  await send(`A budget [[tool:write_office_file ${JSON.stringify(sheets)}]]`);
+  // The total is worked out in the file, and shown as money.
+  await expect(made.getByRole("cell", { name: /328\.50/ })).toBeVisible({ timeout: 30_000 });
+  await made.getByText("Notes", { exact: true }).click();
+  await expect(made.getByRole("cell", { name: "Book early" })).toBeVisible();
+
+  const slides = {
+    name: "Trip",
+    slides: [
+      { kind: "cover", title: "Four days in Lyon" },
+      { title: "What we see", points: ["The old town", "The two rivers"] },
+    ],
+  };
+  await send(`Slides [[tool:write_office_file ${JSON.stringify(slides)}]]`);
+  const deck = page.frameLocator('iframe[title="Preview of Trip.pptx"]');
+  await expect(deck.getByText("Four days in Lyon")).toBeVisible({ timeout: 30_000 });
+  await expect(deck.getByText("The two rivers")).toBeAttached();
+
+  const letter = { name: "Letter", document: { text: "# To the hotel\n\nWe arrive **late**." } };
+  await send(`A letter [[tool:write_office_file ${JSON.stringify(letter)}]]`);
+  const page1 = page.frameLocator('iframe[title="Preview of Letter.docx"]');
+  await expect(page1.getByText("To the hotel")).toBeVisible({ timeout: 30_000 });
+
+  await made.getByRole("button", { name: "Open the file: Letter.docx" }).click();
+  await expect(page.getByRole("heading", { name: "Letter.docx" })).toBeVisible();
+  await expect(
+    page.getByRole("dialog").frameLocator('iframe[title="Preview of Letter.docx"]').getByText("late"),
+  ).toBeVisible({ timeout: 30_000 });
+  await page.keyboard.press("Escape");
+});
 
 test("composer: attached files go to Files and the agent receives them", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -3847,9 +4048,9 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await other.getByRole("button", { name: "Create my account" }).click();
   // A member gets the setup assistant too, without the instance's sections; it can wait.
   const wizard = other.getByRole("dialog", { name: "Set up your assistant" });
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 4 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 12 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 13 · Profile" })).toBeVisible();
   await wizard.getByRole("button", { name: "Later" }).click();
   await expect(wizard).toHaveCount(0);
   await expect(other.getByRole("heading", { name: "What’s on your mind, Lord?" })).toBeVisible();
@@ -5981,6 +6182,158 @@ test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then
 
 /** A one-line MCP server over stdio (one argument per line in the form), run by Node in the sandbox. */
 const GREETER = String.raw`const rl=require('readline').createInterface({input:process.stdin});const send=(m)=>process.stdout.write(JSON.stringify(m)+'\n');rl.on('line',(l)=>{const m=JSON.parse(l);if(m.method==='initialize')send({jsonrpc:'2.0',id:m.id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Greeter',version:'1'}}});else if(m.method==='tools/list')send({jsonrpc:'2.0',id:m.id,result:{tools:[{name:'greet',title:'Greet',description:'Greets someone by name.',inputSchema:{type:'object',properties:{name:{type:'string'}}},annotations:{readOnlyHint:true}}]}});else if(m.method==='tools/call')send({jsonrpc:'2.0',id:m.id,result:{content:[{type:'text',text:process.env.GREETING+', '+m.params.arguments.name+'!'}]}});else if(m.id!==undefined&&m.method)send({jsonrpc:'2.0',id:m.id,error:{code:-32601,message:'Method not found'}});});`;
+
+test("mcp question: a server asks something, the person answers in a form, then declines", async () => {
+  const address = `http://127.0.0.1:${process.env.MCP_OAUTH_PORT ?? "18092"}/tables`;
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  const servers = page.getByRole("dialog").getByRole("region", { name: "MCP servers" });
+  await servers.getByRole("button", { name: "Add a server" }).click();
+  const add = page.getByRole("dialog", { name: "Add a server" });
+  await add.getByRole("textbox", { name: "Name" }).fill("Tables");
+  await add.getByRole("textbox", { name: "Server address" }).fill(address);
+  await add.getByRole("button", { name: "Check and add" }).click();
+  await expect(servers.getByRole("listitem").filter({ hasText: "Tables" }).first()).toContainText("Working");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  const ask = 'Find me a table [[tool:mcp_tables_find_table {"place":"the Old Mill"}]]';
+  await send(ask);
+  const card = page.getByTestId("server-question");
+  await expect(card).toContainText("Tables asks you something", { timeout: 30_000 });
+  await expect(card).toContainText("When do you want to go to the Old Mill?");
+  await expect(card.getByLabel("Seats")).toHaveValue("2");
+  // What is required is asked for before anything leaves.
+  await card.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(card).toContainText("This field is required.");
+  await card.getByLabel("Day").click();
+  await page.getByRole("button", { name: "Tomorrow" }).click();
+  await card.getByLabel("Where").click();
+  await page.getByRole("option", { name: "On the terrace" }).click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "e2e/.results/mcp-question.png" });
+  const results = await (await still()).include('[data-testid="server-question"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await card.getByRole("button", { name: "Send", exact: true }).click();
+  await did("Tables: Find a table answered.");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // Not answering stops the action, and the request goes on without it.
+  await send(ask);
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  await card.getByRole("button", { name: "Do not answer" }).click();
+  await did("You declined to answer.");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+});
+
+test("mcp screen: a server shows its result in a page of its own, kept apart, that acts with a yes", async () => {
+  await send('Show me the room [[tool:mcp_tables_show_room {"place":"the Old Mill"}]]');
+  await did("Tables: Show the room answered.");
+  const screen = page.getByTestId("server-screen").last();
+  await expect(screen).toContainText("Screen of Tables", { timeout: 30_000 });
+  const inside = screen.frameLocator("iframe");
+  await expect(inside.getByRole("heading", { name: "The room of the Old Mill" })).toBeVisible();
+  // Neither the page around it, nor a cookie, nor the API.
+  await expect(inside.getByText("Kept apart")).toBeVisible();
+  await expect(inside.getByRole("button", { name: "Table 1" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await screen.scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "e2e/.results/mcp-screen.png" });
+  const results = await (await still()).include('[data-testid="server-screen"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // What it changes asks first: no, then yes.
+  const ask = page.getByRole("dialog", { name: "Allow this action?" });
+  await inside.getByRole("button", { name: "Table 2" }).click();
+  await expect(ask).toContainText("The screen of Tables wants to use “Tables: Hold a table”.");
+  await page.screenshot({ path: "e2e/.results/mcp-screen-asks.png" });
+  await ask.getByRole("button", { name: "Don't allow" }).click();
+  await expect(inside.getByRole("status")).toHaveText("You did not allow this action.");
+  await expect(inside.getByRole("button", { name: "Table 2" })).toBeEnabled();
+  await inside.getByRole("button", { name: "Table 2" }).click();
+  await ask.getByRole("button", { name: "Allow", exact: true }).click();
+  await expect(inside.getByRole("status")).toHaveText("Table 2 is held for you.");
+  await expect(inside.getByRole("button", { name: "Table 2" })).toBeDisabled();
+
+  // A link is shown whole before it opens.
+  await inside.getByRole("button", { name: "See the menu" }).click();
+  const link = page.getByRole("dialog", { name: "Open this page?" });
+  await expect(link).toContainText("https://example.org/menu");
+  await link.getByRole("button", { name: "Cancel" }).click();
+  await expect(inside.getByRole("status")).toHaveText("You did not open this page.");
+
+  // The whole window, and back, without starting the page again.
+  await screen.getByRole("button", { name: "Full screen: Tables" }).click();
+  await expect(inside.getByRole("status")).toHaveText("You did not open this page.");
+  const size = page.viewportSize()!;
+  expect((await screen.boundingBox())!.width).toBe(size.width);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: "e2e/.results/mcp-screen-full.png" });
+  await screen.getByRole("button", { name: "Leave full screen: Tables" }).click();
+  await expect(inside.getByRole("button", { name: "Table 2" })).toBeDisabled();
+
+  // What it writes waits for the person.
+  await inside.getByRole("button", { name: "Ask for the quiet one" }).click();
+  const box = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(box).toHaveValue("Book the quiet table by the window");
+  await box.fill("");
+});
+
+test("mcp events: an automation starts from what happens in a connected service", async () => {
+  await openMenuItem("Automations");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
+  await dialog.getByLabel("Name").fill("Welcome the guests");
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^On an event$/ })
+    .click();
+  await dialog.getByRole("combobox", { name: "Event", exact: true }).click();
+  await page.getByRole("option", { name: "When something happens in a connected service" }).click();
+  const chosen = dialog.getByTestId("service-event");
+
+  // Nothing is saved before the service, what happens there and what it wants to know are chosen.
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(chosen).toContainText("Choose one.");
+  await chosen.getByRole("combobox", { name: "Service" }).click();
+  await page.getByRole("option", { name: "Tables" }).click();
+  await chosen.getByRole("combobox", { name: "What happens there" }).click();
+  const closed = page.getByRole("option", { name: /kitchen\.closed/ });
+  await expect(closed).toContainText("Cannot start an automation");
+  await expect(closed).toHaveAttribute("data-combobox-disabled", "true");
+  await page.getByRole("option", { name: /table\.booked/ }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Notify me$/ })
+    .click();
+  await dialog.getByLabel("Title").fill("Somebody booked a table");
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(chosen).toContainText("This field is required.");
+  await chosen.getByLabel("Restaurant").fill("the Old Mill");
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: "e2e/.results/mcp-events.png", fullPage: true });
+  const results = await (await still()).include('[data-testid="service-event"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await dialog.getByRole("button", { name: "Back to the list" }).click();
+  const list = dialog.getByRole("list", { name: "Your automations" });
+  await expect(list).toContainText("When “table.booked” happens in Tables");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/mcp-events-list.png" });
+
+  // Opened again, what was chosen is there.
+  await list.getByRole("button", { name: /^Welcome the guests/ }).click();
+  await expect(chosen.getByLabel("Restaurant")).toHaveValue("the Old Mill");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
 
 test("mcp program: a server started in the code sandbox, with a sealed variable", async () => {
   test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");

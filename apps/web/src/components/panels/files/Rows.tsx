@@ -4,8 +4,11 @@ import { ActionIcon, Button, TextInput, Tooltip } from "@mantine/core";
 import {
   IconDownload,
   IconFile,
+  IconFileSpreadsheet,
   IconFileText,
+  IconFileTypeDocx,
   IconFileTypePdf,
+  IconFileTypePpt,
   IconFileZip,
   IconFolder,
   IconMovie,
@@ -35,7 +38,7 @@ import {
 } from "@/lib/api";
 import { InfoBadge, WordBadge } from "../../Explain";
 import { useNotify } from "../ui";
-import { formatBytes } from "./format";
+import { formatBytes, officeKind } from "./format";
 
 export function FileIcon({ mime, size = 18 }: { mime: string; size?: number }) {
   const props = { size, stroke: 1.6, "aria-hidden": true } as const;
@@ -43,6 +46,10 @@ export function FileIcon({ mime, size = 18 }: { mime: string; size?: number }) {
   if (mime.startsWith("video/")) return <IconMovie {...props} />;
   if (mime.startsWith("audio/")) return <IconMusic {...props} />;
   if (mime === "application/pdf") return <IconFileTypePdf {...props} />;
+  const office = officeKind(mime);
+  if (office === "word") return <IconFileTypeDocx {...props} />;
+  if (office === "sheets") return <IconFileSpreadsheet {...props} />;
+  if (office === "slides") return <IconFileTypePpt {...props} />;
   if (mime.startsWith("text/")) return <IconFileText {...props} />;
   if (mime.includes("zip") || mime.includes("compressed") || mime.includes("tar"))
     return <IconFileZip {...props} />;

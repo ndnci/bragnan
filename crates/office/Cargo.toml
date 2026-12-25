@@ -1,0 +1,24 @@
+[package]
+name = "bragnan-office"
+description = "Word, Excel and PowerPoint files written from what the assistant says is in them (ADR-0162)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pulldown-cmark.workspace = true
+rust_xlsxwriter.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+bragnan-memory.workspace = true
+quick-xml = "0.42"

@@ -117,6 +117,7 @@
   "teaching_failed_body": "It ended without a model. Open it to see why, and what to change.",
   "approval_title": "Your approval is needed",
   "approval_body": "{action}: Bragnan waits for your answer.",
+  "question_title": "{name} asks you something",
   "limit_title": "A request reached its limit",
   "limit_body": "“{request}” is paused with everything it found. Give it more, or ask for what it has so far.",
   "api_title": "{name}: a connection waits for your approval",
@@ -158,6 +159,7 @@
     "bad_button": "This button is not valid.",
     "approvals_off": "Approvals from this chat are turned off. Answer in the Bragnan app.",
     "approvals_hands": "Your assistant is using the mouse and keyboard of your computer, where this chat may be open. Answer in the Bragnan app.",
+    "question": "A service your assistant uses asks you something. Answer in the Bragnan app.",
     "asks": "Your assistant asks: {summary}",
     "waits": "Your assistant waits for your approval in the Bragnan app: {summary}",
     "allow": "Allow",
@@ -198,5 +200,24 @@
   "github_assigned_title": "{repository}: assigned to you",
   "github_mentioned_title": "{repository}: you are mentioned",
   "github_removed_title": "GitHub: {account} is no longer connected",
-  "github_removed_body": "Bragnan can no longer reach its repositories. Add it again in My Bragnan, GitHub."
+  "github_removed_body": "Bragnan can no longer reach its repositories. Add it again in My Bragnan, GitHub.",
+  "brief": {
+    "name": "Morning brief",
+    "ask": "Write my morning brief: what matters today, in a few lines. Look at:",
+    "calendar": "my calendar: today, and what I should prepare for tomorrow",
+    "tasks": "my tasks that are late or due today",
+    "reminders": "my reminders of today",
+    "mail": "the emails received since yesterday that wait for something from me",
+    "inbox": "what I have not read yet in Bragnan, given below",
+    "rules": "Start with what cannot wait, and say when. Leave out what has nothing new. If you cannot look at one of these, say so in one line at the end. Only read and tell: change nothing, send nothing and answer nobody."
+  },
+  "task": {
+    "ask": "Do this task of mine: {title}",
+    "notes": "What it says:",
+    "steps": "Its subtasks still to do:",
+    "links": "What it links to:",
+    "worked": "To read: {title}",
+    "unfinished": "Not finished: {title}",
+    "unfinished_body": "Something stopped me before the end. Open the task to see what happened, or to have me try again."
+  }
 }

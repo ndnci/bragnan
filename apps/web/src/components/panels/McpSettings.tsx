@@ -219,6 +219,17 @@ function ToolLine({ tool, children }: { tool: McpToolEntry; children?: React.Rea
               {t("changes")}
             </InfoBadge>
           )}
+          {tool.audience === "screens" ? (
+            <InfoBadge info={t("screenOnlyInfo")} size="xs" variant="dot" color="gray">
+              {t("screenOnly")}
+            </InfoBadge>
+          ) : (
+            tool.has_screen && (
+              <InfoBadge info={t("screenInfo")} size="xs" variant="dot" color="accent">
+                {t("screen")}
+              </InfoBadge>
+            )
+          )}
         </div>
         {tool.description && <p className="m-0 mt-1 text-xs text-muted">{tool.description}</p>}
       </div>
@@ -271,9 +282,9 @@ function ServerRow({ server: s }: { server: McpServer }) {
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
       <div className="flex flex-wrap items-center gap-3">
         {program ? (
-          <IconTerminal2 size={20} className="text-accent" aria-hidden="true" />
+          <IconTerminal2 size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         ) : (
-          <IconPlugConnected size={20} className="text-accent" aria-hidden="true" />
+          <IconPlugConnected size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         )}
         <div className="words">
           <div className="flex flex-wrap items-center gap-2">

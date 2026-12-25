@@ -76,6 +76,7 @@ fn every_tool() -> Registry {
         .with_mail(Default::default())
         .with_calendar(Default::default())
         .with_apis(Arc::default())
+        .with_service_events(Default::default())
         .with_github(bragnan_github::Settings {
             web_url: String::new(),
             api_url: String::new(),

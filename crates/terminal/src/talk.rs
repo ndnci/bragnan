@@ -235,6 +235,9 @@ pub async fn watch(client: &mut Client, id: &str, steps: bool, out: Out) -> Resu
         ),
         End::Waits if run.status == "paused" => eprintln!("It is paused: bragnan requests resume {short}"),
         End::Waits => eprintln!("It waits for your answer: bragnan inbox --answer"),
+        End::Failed if run.status == "failed" => {
+            eprintln!("To try it again: bragnan requests retry {short}");
+        }
         End::Done | End::Failed => {}
     }
     Ok(code(end))

@@ -117,6 +117,7 @@
   "teaching_failed_body": "它已结束，未生成模型。打开它查看原因以及需要更改的内容。",
   "approval_title": "需要您的批准",
   "approval_body": "{action}：Bragnan 等待您的答复。",
+  "question_title": "{name} 向您提出了一个问题",
   "limit_title": "请求已达到其限制",
   "limit_body": "“{request}”已暂停，并保留了其找到的所有内容。请您提供更多信息，或询问其目前已有的内容。",
   "api_title": "{name}：一个连接正在等待您的批准",
@@ -158,6 +159,7 @@
     "bad_button": "此按钮无效。",
     "approvals_off": "此聊天的审批已关闭。请在Bragnan应用中回复。",
     "approvals_hands": "您的助手正在使用您电脑的鼠标和键盘，而此聊天可能处于打开状态。请在 Bragnan 应用中回答。",
+    "question": "你的助手使用的某项服务向您提出了一个问题。请在 Bragnan 应用中回答。",
     "asks": "您的助手询问：{summary}",
     "waits": "您的助手正在Bragnan应用中等待您的审批：{summary}",
     "allow": "允许",
@@ -176,17 +178,7 @@
   },
   "mobile_title": "Bragnan",
   "mobile_body": "您有一条新通知。",
-  "themes": [
-    "等待您",
-    "提醒",
-    "任务",
-    "人员",
-    "文件",
-    "应用",
-    "GitHub",
-    "管理",
-    "其他"
-  ],
+  "themes": ["等待您", "提醒", "任务", "人员", "文件", "应用", "GitHub", "管理", "其他"],
   "one_new": "1 条新消息",
   "many_new": "{n} 条新消息",
   "subject_digest_intro": "{subject} 中的新内容：",
@@ -198,5 +190,24 @@
   "github_assigned_title": "{repository}：已分配给您",
   "github_mentioned_title": "{repository}：你被提及了",
   "github_removed_title": "GitHub：{account} 已断开连接",
-  "github_removed_body": "Bragnan 无法再访问该账户的仓库。请在“我的 Bragnan”的“GitHub”中重新添加。"
+  "github_removed_body": "Bragnan 无法再访问该账户的仓库。请在“我的 Bragnan”的“GitHub”中重新添加。",
+  "brief": {
+    "name": "晨间简报",
+    "ask": "撰写我的晨间简报：用几句话说明今天的重要事项。请查看：",
+    "calendar": "我的日历：今天的事项，以及明天需要准备的内容",
+    "tasks": "我逾期或今天到期的任务",
+    "reminders": "我今天的提醒事项",
+    "mail": "自昨天以来收到的、需要我处理的邮件",
+    "inbox": "我在Bragnan中尚未阅读的内容（如下所示）",
+    "rules": "从紧急事项开始，并说明时间。忽略没有新内容的部分。如果无法查看其中某项，请在末尾用一句话说明。只阅读和告知：不更改任何内容，不发送任何内容，不回复任何人。"
+  },
+  "task": {
+    "ask": "执行我的这个任务：{title}",
+    "notes": "内容：",
+    "steps": "尚未完成的子任务：",
+    "links": "它链接到：",
+    "worked": "阅读：{title}",
+    "unfinished": "未完成：{title}",
+    "unfinished_body": "我在完成之前被某些事情打断了。打开任务查看发生了什么，或让我再试一次。"
+  }
 }

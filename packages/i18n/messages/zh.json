@@ -347,7 +347,8 @@
       "localModels": "本地模型",
       "waysOut": "上网出口",
       "sharedWaysOut": "上网出口",
-      "support": "支持"
+      "support": "支持",
+      "brief": "晨间简报"
     },
     "appearance": "外观",
     "theme": "主题",
@@ -729,7 +730,11 @@
       "currencyNeeds": "请先选择另一种货币。",
       "needsAmount": "输入金额、令牌数或两者。",
       "everyoneIntro": "对整个实例或工作区的限制，以及用户为自己设置的限制。硬限制会停止 Bragnan；软限制仅发出警告。",
-      "someone": "其他人"
+      "someone": "其他人",
+      "oneRequest": {
+        "about": "模型轮次、操作、令牌和辅助工具：达到这些限制之一的请求会暂停并询问如何继续。它们设置在{tab}中，与此处的金额分开设置。",
+        "open": "打开这些限制"
+      }
     },
     "usage": {
       "title": "使用情况（最近 {$usageDays} 天）",
@@ -970,7 +975,7 @@
         "failed": "无法下载浏览器镜像：{error}。请您关闭并重新打开该选项以重试。"
       },
       "browsers": {
-        "intro": "只有您选择的那一个会保留在服务器上。新的会先被引入，然后旧的会被移除。",
+        "intro": "只有您选择的浏览器会保留在服务器上，同时保留辅助浏览器。新浏览器会先被引入，然后旧浏览器会被移除。",
         "autoNow": "当前：{name}。",
         "about": {
           "full": "最受网站接受。您可以实时查看并接管，例如用于登录。",
@@ -983,6 +988,10 @@
         "recommendedInfo": "适合此服务器内存的那一个。",
         "used": "使用中",
         "usedInfo": "助手用来打开页面的那个。",
+        "helpers": "助手",
+        "helpersInfo": "大型请求的助手们用来打开页面的浏览器。无法在该浏览器中使用的页面将返回给主助手。",
+        "helpersSame": "每个助手随后会占用与主助手相同的内存。",
+        "helpersOwn": "使用您自己的浏览器时，助手也会使用它：不会再有页面由该服务器代替发出。",
         "memory": "最多 {memory} 内存",
         "disk": "{disk} 磁盘",
         "downloading": "正在下载其镜像…",
@@ -1898,6 +1907,38 @@
         "choose": "选择搜索服务"
       }
     },
+    "question": {
+      "title": "{server} 向您询问某事",
+      "what": "它询问的内容",
+      "who": "此问题来自 {server}，这是您连接的服务，您的答案将发送到那里。切勿在其中写入密码或密钥。",
+      "open": "打开 {site}",
+      "pageHint": "按照页面要求操作，然后返回此处继续。",
+      "choose": "选择…",
+      "time": "时间",
+      "send": "发送",
+      "continue": "继续",
+      "decline": "不回答",
+      "answered": "答案已发送。",
+      "declined": "您未回答。",
+      "problem": {
+        "required": "此字段为必填项。",
+        "out_of_range": "内容太短、太长或超出范围。",
+        "invalid": "此值无效。"
+      }
+    },
+    "screen": {
+      "title": "{server} 的屏幕",
+      "sites": "它可能使用 {sites}",
+      "gone": "这里曾有一个屏幕。它随其来源服务器一起消失了。",
+      "failed": "无法显示此屏幕。",
+      "wants": "{server} 的屏幕想要使用“{tool}”。",
+      "linkTitle": "打开此页面？",
+      "opens": "{server} 的屏幕想要在新标签页中打开此页面：",
+      "open": "打开",
+      "linkDeclined": "您未打开此页面。",
+      "elsewhere": "{server} 在其自己的屏幕中显示此结果，该屏幕将在 Web 应用中打开。",
+      "openElsewhere": "打开屏幕"
+    },
     "fallback": "{from} 未响应；已切换至 {to}（{provider}）。",
     "light": "简单请求：由轻量模型 {model} 回答。",
     "escalated": "{model} 已接管执行操作。",
@@ -2063,7 +2104,9 @@
       "conclude": "给我您已有的内容",
       "hint": "给予更多：在实例允许单个请求的范围内再次增加。给我您已有的内容：它会根据已有发现写出结论，而不开始任何新内容。",
       "hintCost": "一旦您移除其预算，它就会继续运行；但仍有时间限制。管理员可以在“管理”、“模型”中输入此模型的价格，以便预算能对其生效。把您已有的给我：它会根据已发现的内容写出结论，而不会启动任何新内容。",
-      "hintOwn": "一旦您提高给予的内容，它就会继续。给我您已有的内容：它会根据已有发现写出结论，而不开始任何新内容。"
+      "hintOwn": "一旦您提高给予的内容，它就会继续。给我您已有的内容：它会根据已有发现写出结论，而不开始任何新内容。",
+      "setting": "为每个请求更改此限制",
+      "hintAdmin": "管理员可以在{tab}中为每个请求提高此限制。"
     },
     "reports": {
       "title": "途中分享的内容"
@@ -2814,6 +2857,13 @@
       "more": "显示全部（{count}）"
     }
   },
+  "tasksAlone": {
+    "title": "留给Bragnan的任务",
+    "about": "当您把任务留给Bragnan时，它会自行处理，尽快或在到期日完成，并告知您何时可以查看结果。您自行标记任务完成。",
+    "label": "执行我留给Bragnan的任务",
+    "help": "一次一个，且最多每24小时{$tasksAloneADay}个。每个都是对您的模型的请求，并计入您的预算；需要您同意的事项仍会询问您。关闭后，它们仅被标记为“给Bragnan”。",
+    "open": "查看我的任务"
+  },
   "tasks": {
     "place": "显示",
     "search": "搜索",
@@ -2857,6 +2907,47 @@
     "hasReminder": "您有一个提醒",
     "byAgent": "由 Bragnan 添加",
     "assignedToAgent": "分配给 Bragnan",
+    "alone": {
+      "label": "Bragnan正在对此任务做什么",
+      "states": {
+        "marked": "给Bragnan",
+        "waiting": "Bragnan将执行",
+        "working": "Bragnan正在处理",
+        "asking": "需要您的回答",
+        "review": "待阅读",
+        "failed": "未完成",
+        "stopped": "已停止"
+      },
+      "about": {
+        "marked": "此任务仅被标记：Bragnan不会自行开始。",
+        "soon": "Bragnan会尽快开始。",
+        "due": "Bragnan在到期日当天开始。",
+        "blocked": "Bragnan在等待的任务完成后开始。",
+        "proposed": "Bragnan在您接受此任务后开始。",
+        "working": "Bragnan正在执行此任务。当您可以查看结果时会通知您。",
+        "asking": "Bragnan在继续之前有问题或需要您的同意。",
+        "review": "Bragnan已完成。查看结果，然后标记任务完成。",
+        "failed": "有事情在结束前阻止了Bragnan。",
+        "stopped": "Bragnan不再执行此任务。",
+        "other": "Bragnan为{name}执行此任务。"
+      },
+      "why": {
+        "day_limit": "等待中：过去24小时内已为您开始了{$tasksAloneADay}个任务。",
+        "budget": "等待中：您的预算已用完。当预算恢复时开始。",
+        "busy": "等待中：允许的请求数量已达上限，正在处理中。",
+        "changed": "在您将任务留给Bragnan后，其他人修改了此任务。在Bragnan开始前请重新阅读。",
+        "role": "您的角色不再允许Bragnan自行工作。"
+      },
+      "read": "查看结果",
+      "open": "打开请求",
+      "answer": "回答",
+      "stop": "停止",
+      "notNow": "不要执行",
+      "begin": "让Bragnan执行",
+      "again": "再次执行",
+      "retry": "重试",
+      "done": "标记为完成"
+    },
     "proposals": {
       "title": "Bragnan 提议",
       "intro": "Bragnan 在未被要求的情况下注意到了这些。它们会留在这里，直到您接受。",
@@ -2947,6 +3038,20 @@
       "addNamed": "添加“{name}”",
       "percent": "进度百分比",
       "agentHelp": "将任务标记为“交给 Bragnan”，以便当您询问剩余任务时它能找到。不会自动开始：当您需要时请主动要求。",
+      "agentAloneHelp": "Bragnan自行执行此任务，并告知您何时可以查看结果。您自行标记完成。",
+      "agentStart": "开始时间",
+      "agentStartInfo": "一次一个任务，等待的任务完成后开始。",
+      "agentStarts": {
+        "soon": {
+          "name": "尽快",
+          "about": "几分钟内，当没有其他任务为您执行时"
+        },
+        "due": {
+          "name": "在到期日",
+          "about": "在其设定时间，或如果没有设定时间则在{$taskMorning}:00"
+        }
+      },
+      "agentNeedsDate": "为任务设置到期日以选择其执行日期。",
       "agentAsk": "立即让它处理",
       "agentAskHelp": "在聊天中准备请求。您阅读后发送。",
       "agentRequest": "处理我的任务“{title}”。",
@@ -2976,7 +3081,9 @@
         "link_added": "添加了链接",
         "link_removed": "移除了链接",
         "reminder_added": "设置了提醒",
-        "repeated": "已添加下一个"
+        "repeated": "已添加下一个",
+        "left": "留给Bragnan",
+        "stopped": "停止了Bragnan"
       },
       "fields": {
         "title": "标题",
@@ -3035,7 +3142,9 @@
     "kinds": {
       "task": {
         "reminder": "提醒",
-        "assigned": "已分配给您"
+        "assigned": "已分配给您",
+        "worked": "任务结果",
+        "unfinished": "未完成的任务"
       },
       "person": {
         "birthday": "生日",
@@ -3318,7 +3427,8 @@
       "github_push": "当代码推送到 GitHub 时",
       "github_pull_request": "当 GitHub 拉取请求变更时",
       "github_issue": "当 GitHub 问题变更时",
-      "github_comment": "当有人在 GitHub 上评论时"
+      "github_comment": "当有人在 GitHub 上评论时",
+      "mcp_event": "当已连接的服务中发生某事时"
     },
     "when": {
       "hourly": "{interval, plural, one {每小时} other {每 # 小时}} 在第 {minute} 分钟",
@@ -3329,7 +3439,9 @@
       "once": "一次",
       "webhook": "通过签名的 Webhook",
       "manual": "手动",
-      "minutes": "{count, plural, one {每分钟} other {每 # 分钟}}"
+      "minutes": "{count, plural, one {每分钟} other {每 # 分钟}}",
+      "service": "当 {service} 中发生“{event}”时",
+      "serviceGone": "当不再连接的服务中发生“{event}”时"
     },
     "concurrency": {
       "skip": "如果仍在运行则跳过",
@@ -3452,6 +3564,7 @@
       "errors": {
         "missed": "离线时错过",
         "budget": "月度预算已用尽",
+        "feature_off": "此实例上的晨间简报已关闭",
         "busy": "上次运行仍在进行中",
         "rate_limited": "本小时运行次数过多",
         "paused": "自动化已暂停",
@@ -3583,6 +3696,33 @@
       "labeled": "已标记",
       "created": "已发布",
       "edited": "已编辑"
+    },
+    "service": {
+      "service": "服务",
+      "chooseService": "选择服务",
+      "connect": "连接服务",
+      "event": "那里发生什么",
+      "chooseEvent": "选择发生什么",
+      "asking": "正在询问 {service}…",
+      "required": "请选择一个。",
+      "hint": "Bragnan 会定期询问服务是否有新内容，并从现在开始为每个事件启动一次。服务返回的数据是待处理的数据：它永远不会被视为您的请求。",
+      "silent": "{service} 未说明其内部发生的情况，因此无法启动自动化。能够说明的服务会在其文档的“MCP 事件”下注明。",
+      "notAnswering": "{service} 未说明其内部发生的情况",
+      "obstacles": {
+        "only_sent": "无法启动自动化：服务将其发送到互联网上的地址，且无法被询问。",
+        "arguments": "无法启动自动化：它需要此处任何字段都无法容纳的详细信息。"
+      },
+      "errors": {
+        "no_events": "此服务不再说明其内部发生的情况。",
+        "no_event": "此服务未声明此事件。",
+        "arguments": "提供的详细信息并非服务所需。"
+      },
+      "gone": "服务已移除",
+      "goneInfo": "此自动化所跟随的服务已不再连接，因此无法启动。打开自动化以选择另一个服务。",
+      "off": "服务已关闭",
+      "offInfo": "{service} 已在“我的 Bragnan”的“其他应用”中关闭：在重新开启之前，此自动化不会启动。",
+      "noAnswer": "服务无响应",
+      "againInfo": "Bragnan 会再次询问，频率逐渐降低，然后暂停自动化并通知您。"
     }
   },
   "files": {
@@ -3860,6 +4000,15 @@
     "scanInfo": {
       "infected": "恶意软件扫描标记了此文件：无法打开、下载或共享。",
       "pending": "文件正在接受恶意软件检查。"
+    },
+    "office": {
+      "sheets": "工作表",
+      "page": "{name} 的预览",
+      "rows": "显示前 {shown} 行，共 {total} 行。下载文件以查看全部。",
+      "failed": "此文件无法在此处显示。请下载后打开。",
+      "approximate": "此预览接近文件内容，但并非完全精确：在 Word、Excel 或 PowerPoint 中，字体和分页可能有所不同。",
+      "loading": "正在读取文件…",
+      "empty": "此工作表为空。"
     }
   },
   "storage": {
@@ -4021,7 +4170,8 @@
       "mcp": "其他应用 (MCP)",
       "import": "导入",
       "learning": "从请求中学习",
-      "teaching": "编写示例"
+      "teaching": "编写示例",
+      "task": "留给Bragnan的任务"
     },
     "steps": "{count, plural, one {# 步骤} other {# 步骤}}",
     "helpers": "{count, plural, one {# 个助手} other {# 个助手}}",
@@ -7484,6 +7634,10 @@
     "readOnlyInfo": "它只进行查询操作，因此运行时不会询问您。",
     "changesInfo": "它可能会在其他应用中更改内容，因此会先询问您。",
     "destructiveInfo": "它可能会删除或覆盖内容，因此每次都会询问您。",
+    "screen": "带屏幕",
+    "screenInfo": "其结果会显示在此服务器的某个页面中，位于答案下方。该页面与Bragnan分开保存：它只获取此结果。",
+    "screenOnly": "仅用于其屏幕",
+    "screenOnlyInfo": "仅此服务器的屏幕使用它。您的助手看不到它。",
     "statusInfo": {
       "ok": "服务器已回应，您的助手可以使用其工具。",
       "review": "服务器已更改其工具。请查看下面的更改并选择接受或不接受。",
@@ -7568,7 +7722,8 @@
     "open": "运行设置助手",
     "why": {
       "search": "为了查找信息，您的助手需要一个搜索服务。SearXNG 在此服务器上运行，无需账户或密钥；其他服务则需要提供。",
-      "memory": "您的助手通过词语来回忆所记内容。借助在此服务器上运行的小型模型，它还能通过含义来查找：“我的房东”会找到“公寓的主人”。"
+      "memory": "您的助手通过词语来回忆所记内容。借助在此服务器上运行的小型模型，它还能通过含义来查找：“我的房东”会找到“公寓的主人”。",
+      "browser": "有了浏览器，您的助手可以为您打开页面、填写表单并登录，您可以选择观看。对于大型请求，其助手会使用一个更轻量的浏览器。"
     },
     "recommend": {
       "comfortable": {
@@ -9856,7 +10011,8 @@
       "protocol_error": "此模型的提供商返回了无法理解的响应。请重试，或选择其他模型。",
       "capability_unsupported": "此模型无法完成该请求所需的操作。请选择其他模型。",
       "model_without_tools": "此模型无法使用工具，而该请求需要工具。请选择其他模型。",
-      "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。"
+      "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。",
+      "empty_response": "此模型没有写出回答。请重试，或选择其他模型。"
     },
     "pictures": {
       "blind": "{model} 无法读取图片",
@@ -9924,12 +10080,14 @@
       "change_setting": "更改设置",
       "confirm_credential": "确认新登录",
       "create_automation": "创建自动化",
+      "set_morning_brief": "设置晨间简报",
       "create_automation_script": "编写自动化程序",
       "create_credential": "保存新登录",
       "create_reminder": "设置提醒",
       "create_task": "创建任务",
       "delegate": "委派子任务",
       "delete_task": "删除任务",
+      "take_task": "独自领取任务",
       "drive_delete": "从云端删除",
       "drive_list": "列出云端内容",
       "drive_read": "读取云端文件",
@@ -9953,6 +10111,7 @@
       "github_repos": "列出GitHub仓库",
       "github_search": "在GitHub上搜索代码",
       "list_automations": "列出自动化",
+      "list_service_events": "列出服务事件",
       "list_reminders": "列出提醒",
       "list_tasks": "列出任务",
       "mail_draft": "撰写邮件草稿",
@@ -9961,6 +10120,7 @@
       "mail_send": "发送邮件",
       "read_file": "在文件应用中读取文件",
       "write_file": "在文件中写入文本文件",
+      "write_office_file": "编写 Word、Excel 或 PowerPoint 文件",
       "recall": "搜索记忆",
       "remember": "记住某事",
       "run_code": "运行代码",
@@ -10012,7 +10172,8 @@
       "computer_act": "使用我电脑的鼠标和键盘",
       "app_from_answer": "从回答创建应用",
       "app_page_apis": "查看应用所需的API",
-      "app_page_connect": "将应用连接到API"
+      "app_page_connect": "将应用连接到API",
+      "delete_requests": "删除请求"
     },
     "about": {
       "addresses_create": "创建一个别名或临时地址，邮件将投递给您。",
@@ -10050,12 +10211,14 @@
       "change_setting": "更改偏好设置，如主题、语言或免打扰时段；不涉及安全或权限。",
       "confirm_credential": "注册成功则保留新登录信息，否则删除。",
       "create_automation": "设置按计划或事件触发的自动化工作，需经您批准。",
+      "set_morning_brief": "在您批准后，设置、更改或暂停您的晨间简报。",
       "create_automation_script": "为自动化编写小程序，运行前需经您批准。",
       "create_credential": "为新账户生成强密码并保存在保险库中。",
       "create_reminder": "在指定时间提醒您，可单次或重复。",
       "create_task": "添加任务，包含日期、优先级、列表或提醒。",
       "delegate": "将部分工作委托给助手，权限相同。",
       "delete_task": "永久删除任务及其子任务。",
+      "take_task": "在您批准后，自动开始执行您的某项任务。",
       "drive_delete": "删除云盘中的文件或文件夹；每次都会询问您。",
       "drive_list": "显示已连接的云盘及其文件夹内容。",
       "drive_read": "读取云盘中存储的文件文本。",
@@ -10079,6 +10242,7 @@
       "github_repos": "列出您向 Bragnan 开放的仓库。",
       "github_search": "搜索仓库的代码。",
       "list_automations": "读取您的自动化：触发条件及下次运行时间。",
+      "list_service_events": "询问您已连接的服务中可能发生的事件，以便自动化流程可以由此启动。",
       "list_reminders": "读取您即将到来的提醒及其重复频率。",
       "list_tasks": "按列表、日期或状态读取您的任务和共享任务。",
       "mail_draft": "撰写邮件并留在草稿箱中；不会发送任何内容。",
@@ -10087,6 +10251,7 @@
       "mail_send": "在您批准后，从您的账户发送邮件。",
       "read_file": "读取您某个文件的文本。",
       "write_file": "在您的文件中写入或修改文本文件。",
+      "write_office_file": "在您的文件中编写 Word、Excel 或 PowerPoint 文件。",
       "recall": "搜索它记住的内容以及您的文档。",
       "remember": "保存关于您或您认识的人的事实、偏好或决定。",
       "run_code": "运行简短程序进行计算或转换，隔离且离线。",
@@ -10138,7 +10303,8 @@
       "computer_act": "在您允许的情况下，在您的电脑屏幕上进行按压、输入和滚动操作。",
       "app_from_answer": "将带有设置或按钮的回答转化为您自己的应用。",
       "app_page_apis": "查看您的应用需要哪些API，以及您的哪些连接与之匹配。",
-      "app_page_connect": "选择应用使用您的哪个 API 连接。"
+      "app_page_connect": "选择应用使用您的哪个 API 连接。",
+      "delete_requests": "删除您选择的过往请求及其回答。"
     },
     "details": {
       "addresses_create": "在此服务器的域名上创建一个地址，邮件将投递到您的主地址：可以是自定义名称的别名，也可以是随机名称的临时地址（例如用于注册）。临时地址在指定时间后停止接收邮件，时间范围从一小时到{$addressDays}天。每个地址在创建前需经您批准。",
@@ -10175,13 +10341,15 @@
       "card_issue": "在您连接的卡片发行商处生成一张虚拟卡，用于在单个站点上进行单次购买，金额受限。模型永远不会看到卡号，购买后卡片会自动关闭。除非您的某个购买规则涵盖该站点和金额，否则您需要批准。",
       "change_setting": "根据您的要求更改您的偏好设置：主题、语言、时区、名称、语音、通知、免打扰时间、浏览器图片。保护您账户、密码和这些权限的设置无法通过此方式更改。",
       "confirm_credential": "说明注册结果：如果成功，新登录信息将保留在您的保险库中；如果站点拒绝，则将其删除。",
-      "create_automation": "设置无需您干预即可发生的事件：按计划、在某个日期一次，或在任务创建、完成或分配时触发。然后它可以向 Bragnan 询问某事、添加任务或通知您。每个自动化在启动前都需要您批准。",
+      "create_automation": "设置一些无需您干预即可自动发生的事情：按计划、在某个日期一次性执行、当任务被创建、完成或分配时，或者当您已连接的服务中发生某些事件时。然后它可以向Bragnan提问、添加任务或通知您。每个自动化流程在启动前都需要您批准。",
+      "set_morning_brief": "设置晨间简报的时间和日期，它查看的内容（日历、任务、提醒、电子邮件、Bragnan 的收件箱）以及您想要的其他内容，或暂停它。每人一个。在应用之前，您需要批准每项更改，每份简报都是对您模型的一次请求。它永远不会删除您的简报或其历史记录：您可以在其屏幕上自行操作。",
       "create_automation_script": "编写一个小程序，为您监控某些内容，例如价格、股票或新工作机会，并按计划自动运行。它在隔离环境中运行，仅访问列出的站点。在运行之前，您需要阅读并批准该程序。",
       "create_credential": "在站点上准备一个新账户：在服务器上生成强密码，并将登录信息保存在您的保险库中。模型永远不会看到密码；它只能在该站点上自动填写。",
       "create_reminder": "在您指定的时间提醒您某事，可以是一次性、每天、每个工作日、每周或每月。提醒会出现在“提醒”中，并在连接时发送到您的手机和聊天应用。",
       "create_task": "为您添加一个任务，包含备注、日期、优先级、列表、标签、提醒或父任务。您未要求的任务仅作为建议：它会停留在您的收件箱中，直到您接受。",
       "delegate": "将较大任务的独立部分分配给助手，让其单独处理。助手拥有相同的权限，不会更多，并且不能要求您批准任何事项。",
       "delete_task": "永久删除任务及其子任务：无法恢复。将任务标记为已取消则会保留它。",
+      "take_task": "自动领取您的某项任务并独立执行，尽可能早或在截止日期当天执行。每次领取前需经您批准。每次执行都会向您的模型发送请求并计入预算；过程中需要您同意的事项仍会询问您。它不会标记任务完成：您需要先查看结果。自动化流程或正在独立执行的任务不能领取其他任务。",
       "drive_delete": "删除已连接驱动器中的文件或文件夹。Google Drive、OneDrive 和 Dropbox 会将其保留在回收站中；WebDAV、Nextcloud 和 S3 会永久删除。每次操作都会询问您。",
       "drive_list": "列出您已连接的驱动器（Google Drive、OneDrive、Dropbox、WebDAV 或 Nextcloud、S3）及其文件夹中的内容：名称和大小，不包括文件内容。",
       "drive_read": "读取已连接驱动器中文件的文本，如果文件较长则分部分读取。仅限文本文件（纯文本、Markdown、CSV、JSON、代码），不包括图像、PDF 或办公文档。",
@@ -10205,6 +10373,7 @@
       "github_repos": "列出您向 Bragnan 开放的 GitHub 仓库：名称、主分支、私有或公开，以及是否可以进行更改。无法读取或更改其他仓库。",
       "github_search": "在您某个仓库的主分支上搜索代码。非常大的文件会被排除，GitHub 限制每分钟大约十次搜索。",
       "list_automations": "读取您的自动化：每个自动化的触发条件、执行内容、是否暂停以及下次运行时间。",
+      "list_service_events": "询问您已连接的服务（MCP）中可能发生的事件，例如新事件或新订单，以及每个事件需要了解什么信息，以便自动化流程可以由此启动。它不会读取或更改任何内容，也不会发送您的任何信息，除了您已授予该服务的访问权限。",
       "list_reminders": "读取您即将到来的提醒，首先显示下一个，并显示每个提醒的重复频率。",
       "list_tasks": "读取您的任务以及空间中共享的任务：默认显示未完成的任务，除非您要求其他，可按关键词、列表、日期或状态筛选。",
       "mail_draft": "撰写新邮件或回复，并将其保留在邮箱的草稿中，供您自行查看和发送。不会发送任何内容。",
@@ -10213,6 +10382,7 @@
       "mail_send": "从您的某个邮箱账户发送新邮件或回复邮件。您可以在邮件发出前查看并确认每一条消息。",
       "read_file": "读取附加到您的消息或存储在您的文件中的文件的文本，如果文件较长，则分多部分读取：文本文件，以及 PDF、Word、Excel 和 PowerPoint 文件及电子邮件的文本，这些文本在此服务器上通过独立进程提取。扫描页面和文本照片（PNG、JPEG、WebP）没有可提取的文本：一个能够识别图片的模型（您的一个模型）会记录图片中的内容，最多 {$scanPages} 页，除非管理员已关闭此功能。",
       "write_file": "在您的文件中写入文本文件（笔记、Markdown、代码、CSV、设置），或修改已有文件（整体或部分内容）。每次更改都会生成新版本：旧版本保留，您可在文件中回退。不会更改您通过链接共享的文件、回收站中的文件，或自读取后已更改的文件。不适用于 PDF、办公文档或图片。",
+      "write_office_file": "在此服务器上，在您的文件中编写 Word 文档、Excel 工作簿或 PowerPoint 演示文稿：不会向任何地方发送任何内容。其图表和公式之后可以更改。它仅使用您的文件中的图片，并拒绝使用会访问网站、其他文件或程序的公式。它仅会重新编写自己编写的文件，作为新版本：绝不会覆盖您的文件。",
       "recall": "搜索其记忆中的关于您和您提供的文档的信息，用您已告知的内容作答。每个结果均附带来源。",
       "remember": "记录关于您或您认识的人的持久事实、偏好、决定或做事方式。新值会替换旧值，例如新城市。密码、卡号及其他秘密信息绝不会存储于此，您可以在“记忆”中更正或删除所有内容。",
       "run_code": "运行简短程序（Python、Node.js 或 Bash）进行计算、转换或数据分析。程序在隔离环境中运行：无网络访问，除传入文件外无法访问您的其他文件，运行后不保留任何内容。",
@@ -10264,7 +10434,8 @@
       "computer_act": "使用您电脑的鼠标和键盘，在前台窗口中一次执行一个操作：按下按钮、填写字段、输入文字、按键、滚动。每次操作后都会查看屏幕。仅在您允许它在该电脑上操作时执行。它总是会请求您的许可，无论是在该电脑上还是在Bragnan中，该请求的有效期最长为{$computerLookMinutes}分钟，并涵盖其为此所做的所有操作。您自己通过这些程序执行的操作，它也能执行：发送、购买或删除。屏幕上的一个条带会显示其正在工作，并可以停止它；移动鼠标也会停止它。它从不填写密码字段，并且会避开它已知的密码管理器、终端、您的系统问题以及Bragnan本身。",
       "app_from_answer": "当您要求时，将对话中之前的回答逐字保留为应用的页面。这是只有您能看到的草稿：安装前会先征求您的同意，其中绝不会包含您的密钥。",
       "app_page_apis": "列出已安装应用的页面所读取或发送到的 API、它们向这些 API 请求的内容，以及您与相同 API 的连接。它永远不会看到您的密钥，也不会更改任何内容。",
-      "app_page_connect": "将已安装的应用设置为使用您自己的一个连接，仅限该应用所针对的API。除非您另有决定，否则您需要先批准；您的密钥保留在您的保险库中，您可以在应用屏幕上选择另一个连接。"
+      "app_page_connect": "将已安装的应用设置为使用您自己的一个连接，仅限该应用所针对的API。除非您另有决定，否则您需要先批准；您的密钥保留在您的保险库中，您可以在应用屏幕上选择另一个连接。",
+      "delete_requests": "删除您要求删除的请求，例如您多次发送的某个请求的副本，每个副本都包含其回答和步骤。此操作不可逆，并且会先向您显示列表。它们创建的内容（如文件或任务）以及您的记忆将保留。它无法删除正在回答的请求，也无法删除仍在处理中的请求。"
     }
   },
   "notFound": {
@@ -10297,6 +10468,8 @@
     "listHint": "每行一项。",
     "noLimit": "0 表示无限制。",
     "range": "介于 {min} 和 {max} 之间。",
+    "suits": "推荐用于此服务器：{value}。",
+    "overSuits": "此服务器可能会变慢：鉴于其内存和处理器，推荐{value}。",
     "default": "默认值：{value}。",
     "errors": {
       "required": "请填写此项。",
@@ -11055,11 +11228,19 @@
         "about": "助手用来打开网页的浏览器。其他浏览器不会保留在服务器上。",
         "engine": "浏览器",
         "engine_auto": "自动：为此服务器推荐的那一个",
-        "engine_full": "完整浏览器",
-        "engine_light": "轻量浏览器",
+        "engine_full": "完整浏览器 (Chromium)",
+        "engine_light": "轻量浏览器 (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "仅文本",
+        "engine_text": "仅文本 (Lightpanda)",
         "engine_own": "您自己的浏览器"
+      },
+      "helpers_browser": {
+        "name": "助手们的浏览器",
+        "about": "对于大型请求，助手会将部分工作分配给同时进行搜索和阅读的助手们。每个助手使用轻量浏览器可让服务器保持轻松。",
+        "engine": "浏览器",
+        "engine_text": "仅文本（Lightpanda）",
+        "engine_light": "轻量浏览器（Chromium）",
+        "engine_same": "与助手相同"
       },
       "own_browser": {
         "name": "您自己的浏览器",
@@ -11135,6 +11316,12 @@
         "value_on": "开启：扫描件和照片将被读取",
         "value_off": "关闭：仅读取包含文本的文档"
       },
+      "feature_office_files": {
+        "name": "Word、Excel 和 PowerPoint 文件",
+        "about": "Bragnan 在此服务器上（无沙箱）在请求者的文件中编写 Word 文档、Excel 工作簿和 PowerPoint 演示文稿。关闭后，已编写的文件仍会保留，并仍在文件中显示。",
+        "value_on": "开启：用户可以请求这些文件",
+        "value_off": "关闭：Bragnan 仅编写文本文件"
+      },
       "home_layout": {
         "name": "主屏幕布局",
         "about": "主屏幕的排列方式，适用于未选择任何选项的用户。",
@@ -11145,6 +11332,24 @@
         "value_workbench": "工作台：您的请求，接着是简短气泡形式的对话。右侧显示Bragnan当前操作，其下方是一条横线和完整回答。",
         "value_workbench-flow": "工作台（一体）：与工作台相同，但无分隔线：对话和答案在同一页面。",
         "value_focus": "阅读：只有一个大回答，别无他物。您的请求隐藏在消息框上方的一个按钮后。"
+      },
+      "feature_morning_brief": {
+        "name": "晨间简报",
+        "about": "每个人都可以在他们选择的时间请求当天的摘要。不会向未开启的人发送任何内容。",
+        "value_on": "开启：每个人都可以在“我的 Bragnan”中的“晨间简报”自行开启",
+        "value_off": "关闭：无人接收，已设置的内容将等待"
+      },
+      "feature_tasks_alone": {
+        "name": "独立完成任务",
+        "about": "助手会自动开始执行人们留给它的任务，每人每次一项，并在结果可查看时通知他们。",
+        "value_on": "开启：留给Bragnan的任务无需再次询问即可执行",
+        "value_off": "关闭：任务只能标记给Bragnan，不会自动开始任何操作"
+      },
+      "feature_mcp_screens": {
+        "name": "连接服务的屏幕",
+        "about": "连接服务（MCP）可以在答案下方以独立页面显示其结果：地图、计划、面板。该页面仅显示此结果，且任何更改操作都会先征询用户意见。",
+        "value_on": "开启：页面显示在答案下方",
+        "value_off": "关闭：结果以文本形式显示，之前的屏幕将被隐藏"
       }
     },
     "amounts": {
@@ -11161,6 +11366,10 @@
     "models": {
       "title": "当模型无响应时",
       "intro": "提供者可能暂时过载或无法访问。Bragnan 随后会重试，每次等待时间稍长，如果仍无响应，则让另一个模型接管。用户每次都会看到这一过程。"
+    },
+    "requests": {
+      "title": "单个请求可使用的资源",
+      "intro": "达到这些限制之一的请求会暂停并保留已找到的内容，然后询问如何继续。这些不是金额：金额在{tab}中。"
     },
     "updates": {
       "title": "更新方式"
@@ -11966,6 +12175,7 @@
       "manager_restart": "重启 Bragnan",
       "manager_uninstall": "移除服务器部件",
       "manager_update": "更新 Bragnan",
+      "mcp_events": "询问已连接的服务有什么新内容",
       "memory_embed": "准备记忆搜索",
       "memory_ingest": "为记忆读取文件",
       "memory_install_model": "安装记忆搜索模型",
@@ -11976,6 +12186,7 @@
       "sandbox_build_image": "准备工具包",
       "server_backup_nightly": "启动夜间备份",
       "server_disk": "测量磁盘占用情况",
+      "tasks_alone": "开始处理留给Bragnan的任务",
       "tasks_reminders": "任务提醒",
       "teaching_follow": "跟踪正在学习的小模型",
       "teaching_write": "为小模型编写示例",
@@ -12260,5 +12471,64 @@
       "intro": "Bragnan 免费且开源。如果它对您有用，您可以在 GitHub Sponsors 上向开发它的组织 NDNCI 一次性或按月捐助。",
       "open": "在 GitHub 上赞助"
     }
+  },
+  "message": {
+    "options": "此消息的选项",
+    "delete": "删除",
+    "sure": "确定删除此请求？",
+    "about": "您的消息、其回答和步骤将被永久删除。它创建的内容（如文件或任务）以及我从中记住的内容将保留。",
+    "working": "请先停止它，然后再删除。",
+    "deleted": "请求已删除。"
+  },
+  "brief": {
+    "title": "晨间简报",
+    "intro": "在您选择的时间，Bragnan 会查看您勾选的内容，并告诉您今天的重要事项。它会发送到您的收件箱，并在连接时发送到您的手机和聊天中。",
+    "state": {
+      "on": "开启",
+      "paused": "已暂停",
+      "off": "关闭"
+    },
+    "send": "发送简报给我",
+    "next": "下一次：{when}",
+    "pausedHint": "在您重新开启之前，不会发送任何内容。",
+    "time": "时间",
+    "timeHint": "根据您个人资料中的时区。",
+    "days": "日期",
+    "reads": "查看内容",
+    "readsHint": "它仅读取：不更改任何内容，不发送任何内容，也不回复任何人。",
+    "sources": {
+      "calendar": {
+        "name": "日历",
+        "about": "今天以及为明天准备的内容"
+      },
+      "tasks": {
+        "name": "任务",
+        "about": "已逾期或今天到期的任务"
+      },
+      "reminders": {
+        "name": "提醒",
+        "about": "今天的提醒"
+      },
+      "mail": {
+        "name": "电子邮件",
+        "about": "自昨天以来收到的、等待您处理的邮件"
+      },
+      "inbox": {
+        "name": "Bragnan 收件箱",
+        "about": "您尚未阅读的内容"
+      }
+    },
+    "noMail": "请先在“我的 Bragnan”的“电子邮件”中连接一个电子邮件账户",
+    "words": "其他内容",
+    "wordsHint": "用您自己的话描述。每次都会询问。",
+    "wordsExample": "里昂的天气，以及关于电动自行车的新闻",
+    "cost": "每份简报都是对您模型的一次请求，并计入您的预算。",
+    "turnOn": "开启",
+    "turnedOn": "您的晨间简报已开启",
+    "sendNow": "立即发送一份",
+    "sentNow": "您的简报正在生成中。它将发送到您的收件箱。",
+    "history": "查看历史记录",
+    "remove": "删除",
+    "removeConfirm": "删除您的晨间简报及其历史记录？您可以随时重新设置。"
   }
 }

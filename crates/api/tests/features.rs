@@ -332,7 +332,19 @@ async fn an_answer_is_shared_by_link_unless_it_is_off() {
     let app = live.service();
     let ada = administrator(&app, &db).await;
     let (_, me) = read(&app, &ada, "GET", "/api/v1/me", Value::Null).await;
-    assert_eq!(me["features"], json!(["answer_links", "read_scans", "recordings"]), "{me}");
+    assert_eq!(
+        me["features"],
+        json!([
+            "answer_links",
+            "morning_brief",
+            "read_scans",
+            "office_files",
+            "tasks_alone",
+            "mcp_screens",
+            "recordings"
+        ]),
+        "{me}"
+    );
 
     let (s, made) = read(&app, &ada, "POST", "/api/v1/runs", json!({ "text": "Say hello" })).await;
     assert!(s.is_success(), "{made}");
@@ -389,4 +401,78 @@ async fn an_answer_is_shared_by_link_unless_it_is_off() {
     let (s, _) = read(&app, &ada, "DELETE", &one, Value::Null).await;
     assert_eq!(s, StatusCode::NO_CONTENT);
     assert_eq!(open().await.0, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn a_morning_brief_is_set_up_by_its_person_unless_it_is_off() {
+    let db = fresh_db().await;
+    let live = server(&db, &[]).await;
+    let app = live.service();
+    let ada = administrator(&app, &db).await;
+    let path = "/api/v1/me/brief";
+    let (_, none) = read(&app, &ada, "GET", path, Value::Null).await;
+    assert_eq!(none["brief"], Value::Null);
+    let wanted = json!({ "time": "07:30", "days": ["MO", "SU"], "reads": ["tasks"], "words": null });
+    let (s, made) = read(&app, &ada, "PUT", path, wanted.clone()).await;
+    assert_eq!(s, StatusCode::OK, "{made}");
+    assert_eq!((&made["on"], &made["days"]), (&json!(true), &json!(["MO", "SU"])));
+    let (s, said) = read(
+        &app,
+        &ada,
+        "PUT",
+        path,
+        json!({ "time": "soon", "days": [], "reads": [] }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{said}");
+
+    // Off, it can be read and removed, not set.
+    turn(&app, &ada, "morning_brief", false).await;
+    let (s, _) = read(&app, &ada, "PUT", path, wanted).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (_, still) = read(&app, &ada, "GET", path, Value::Null).await;
+    assert_eq!(still["brief"]["time"], "07:30");
+    let (s, _) = read(&app, &ada, "DELETE", path, Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+}
+
+#[tokio::test]
+async fn a_task_left_to_the_assistant_waits_for_it_unless_it_is_off() {
+    let db = fresh_db().await;
+    let live = server(&db, &[]).await;
+    let app = live.service();
+    let ada = administrator(&app, &db).await;
+    let new = |title: &str| json!({ "title": title, "assignee_agent": true });
+    let (s, task) = read(&app, &ada, "POST", "/api/v1/tasks", new("Compare the offers")).await;
+    assert_eq!(
+        (s, &task["work"]),
+        (StatusCode::CREATED, &json!("waiting")),
+        "{task}"
+    );
+    let work = format!("/api/v1/tasks/{}/work", task["id"].as_str().unwrap());
+    let (_, detail) = read(&app, &ada, "GET", work.trim_end_matches("/work"), Value::Null).await;
+    assert_eq!(detail["alone"]["start_on"], "soon");
+    let (s, stopped) = read(&app, &ada, "DELETE", &work, Value::Null).await;
+    assert_eq!((s, &stopped["work"]), (StatusCode::OK, &json!("stopped")));
+    // Without a day, there is none to wait for.
+    let (s, _) = read(&app, &ada, "POST", &work, json!({ "start": "due" })).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, again) = read(&app, &ada, "POST", &work, json!({ "start": "soon" })).await;
+    assert_eq!((s, &again["work"]), (StatusCode::OK, &json!("waiting")));
+
+    // The person wants none by themselves: it is a mark.
+    let mine = json!({ "preferences": { "tasks_alone": false } });
+    read(&app, &ada, "PATCH", "/api/v1/me", mine).await;
+    let (_, marked) = read(&app, &ada, "POST", "/api/v1/tasks", new("Sort the photos")).await;
+    assert_eq!(
+        (&marked["assignee_agent"], &marked["work"]),
+        (&json!(true), &Value::Null)
+    );
+
+    turn(&app, &ada, "tasks_alone", false).await;
+    let (s, _) = read(&app, &ada, "POST", &work, json!({ "start": "soon" })).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    // What was left can still be taken back.
+    let (s, _) = read(&app, &ada, "DELETE", &work, Value::Null).await;
+    assert_eq!(s, StatusCode::OK);
 }

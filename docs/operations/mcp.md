@@ -1,7 +1,9 @@
 # MCP: other apps' tools, and Bragnan for other apps
 
 Bragnan speaks the Model Context Protocol (MCP) both ways, over Streamable HTTP, and starts MCP
-servers distributed as a program (stdio) in the code sandbox. Design: ADR-0023, ADR-0027.
+servers distributed as a program (stdio) in the code sandbox. It speaks the revision 2026-07-28 and the
+older ones (2025-11-25, 2025-06-18, 2025-03-26), and finds out by itself which one a server or an app speaks. Design: ADR-0023,
+ADR-0027, ADR-0164, ADR-0165, ADR-0166.
 
 ## Connecting an MCP server
 
@@ -17,6 +19,31 @@ lists its tools.
   the server shows **Needs review**. The assistant keeps the tools it had until the person
   accepts the new definitions.
 - A server or any of its tools can be turned off. Every call appears in Activity.
+
+**Servers that ask you something.** In the middle of an action, a server can ask for what it lacks: a
+date, a choice, or a page to open, such as a payment. The question appears where approvals do, with the
+name of the server, and in your inbox; a chat tells you to answer in the app, and the terminal asks where you write. Your answer
+is sent to that server, so never write a password or a key in it. Not answering stops the action, and
+a question nobody answers ends after 24 hours. The assistant does not see the question and cannot
+answer it for you.
+
+**Servers that show a screen.** Some servers have a page for a result: a map, a plan, a board (the extension MCP
+Apps). It appears under the answer, in the web app, with the name of the server and the other sites it may use; it can
+take the whole window. Its tools are marked **With a screen** in the list, and those that only its screens use **For its
+screens**. The page is the server's own code, so it is kept apart from Bragnan: it gets the result it was made for, not
+your conversation, and has no cookie, camera, microphone or position. What it wants to change asks you first, a message it writes
+waits in the message box until you send it, and a link is shown before it opens. The phone app and the terminal give the link to
+the answer. An administrator can turn screens off for everyone in **Administration → Features**: results are then text only, and
+those kept earlier are no longer shown. Design: ADR-0165.
+
+**Servers that say what happens.** Some servers announce events: a new incident, a new order, a table that is booked
+(the extension MCP Events). An automation can start from one: in Automations, choose **On an event**, then **When something
+happens in a connected service**, the service, and what happens there. You can also ask the assistant in the chat. Bragnan asks
+the server what is new, every minute at most and at least once a day, as the server wishes: your instance needs no address on the
+internet for it. It starts from now on, once for each event; what happened while the automation was paused is not caught up. What
+the server says is data for the automation, never a request from you. A server that does not answer is asked less and less often,
+then the automation is paused and you are told. Programs (stdio) have no events, as they only run while they are used, and
+events a server only sends to an address are shown but cannot be chosen. Design: ADR-0166.
 
 **Private servers.** Addresses must be public `https` by default. To let people add a server on
 your network, list its origin (`scheme://host:port`) in **Administration → Network and trust**, one per
@@ -34,8 +61,10 @@ Cloud metadata addresses stay blocked whatever this says.
 back to Bragnan, which finds the server's authorization server, registers itself there and keeps
 the tokens encrypted, renewing them by itself (docs/operations/oauth.md, ADR-0024). The
 authorization server's addresses follow the same rule as the server: public `https`, or an origin
-listed in `BRAGNAN_MCP_PRIVATE`. A server that offers no sign-in Bragnan can use (no PKCE, no
-dynamic registration) takes an access token instead.
+listed in `BRAGNAN_MCP_PRIVATE`. A server that takes no registration but reads who a client is at an
+address (Client ID Metadata Document) reads it at `BRAGNAN_PUBLIC_URL/api/v1/oauth/client.json`: this needs an
+instance that the internet can reach over `https`. A server that offers no sign-in Bragnan can use (no
+PKCE, or neither of these two ways) takes an access token instead.
 
 ## Servers that run as a program (stdio)
 

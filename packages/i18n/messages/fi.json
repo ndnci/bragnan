@@ -347,7 +347,8 @@
       "localModels": "Paikalliset mallit",
       "waysOut": "Internet-reitit",
       "sharedWaysOut": "Internet-reitit",
-      "support": "Tuki"
+      "support": "Tuki",
+      "brief": "Aamukatsaus"
     },
     "appearance": "Ulkoasu",
     "theme": "Teema",
@@ -729,7 +730,11 @@
       "currencyNeeds": "Valitse ensin toinen valuutta.",
       "needsAmount": "Anna määrä, tokenien lukumäärä tai molemmat.",
       "everyoneIntro": "Rajoitukset koko instanssille tai työtilalle, ja ihmisten itselleen asettamat. Kova raja pysäyttää Bragnanin; pehmeä vain varoittaa.",
-      "someone": "Joku muu"
+      "someone": "Joku muu",
+      "oneRequest": {
+        "about": "Mallin vuorot, toiminnot, tokenit ja aputyökalut: pyyntö, joka saavuttaa yhden näistä rajoista, keskeytyy ja kysyy, miten edetä. Ne asetetaan {tab}-välilehdellä, erillään tässä olevista rahasummista.",
+        "open": "Avaa nämä rajat"
+      }
     },
     "usage": {
       "title": "Käyttö, viimeiset {$usageDays} päivää",
@@ -970,7 +975,7 @@
         "failed": "Selaimen kuvaa ei voitu ladata: {error}. Kytke asetus pois päältä ja takaisin päälle yrittääksesi uudelleen."
       },
       "browsers": {
-        "intro": "Vain valitsemasi jää palvelimelle. Uusi tuodaan ensin, sitten vanha poistetaan.",
+        "intro": "Vain valitsemasi pysyy palvelimella, yhdessä avustajien oman kanssa. Uusi tuodaan ensin, sitten vanha poistetaan.",
         "autoNow": "Tässä: {name}.",
         "about": {
           "full": "Sivustojen eniten hyväksymä. Voit seurata sitä livenä ja ottaa haltuun, esimerkiksi kirjautuaksesi sisään.",
@@ -983,6 +988,10 @@
         "recommendedInfo": "Se, joka sopii tämän palvelimen muistiin.",
         "used": "Käytössä",
         "usedInfo": "Se, jolla avustaja avaa sivuja.",
+        "helpers": "Apuohjelmat",
+        "helpersInfo": "Se, jolla suuren pyynnön apuohjelmat avaavat sivuja. Sivua, jota ne eivät voi käyttää, palautetaan avustajalle.",
+        "helpersSame": "Jokainen apuohjelma vie sitten yhtä paljon muistia kuin avustaja.",
+        "helpersOwn": "Omalla selaimellasi apuohjelmat käyttävät sitä myös: mikään sivu ei mene ulos tämän palvelimen kautta.",
         "memory": "enintään {memory} muistia",
         "disk": "{disk} levyä",
         "downloading": "Ladataan sen levykuvaa…",
@@ -1898,6 +1907,38 @@
         "choose": "Valitse hakupalvelu"
       }
     },
+    "question": {
+      "title": "{server} kysyy sinulta jotain",
+      "what": "Mitä se kysyy",
+      "who": "Tämä kysymys tulee palvelusta {server}, jonka olet yhdistänyt, ja vastauksesi lähetetään sinne. Älä koskaan kirjoita siihen salasanaa tai avainta.",
+      "open": "Avaa {site}",
+      "pageHint": "Tee mitä sivu pyytää, palaa sitten tänne ja jatka.",
+      "choose": "Valitse…",
+      "time": "Kellonaika",
+      "send": "Lähetä",
+      "continue": "Jatka",
+      "decline": "Älä vastaa",
+      "answered": "Vastaus lähetetty.",
+      "declined": "Et vastannut.",
+      "problem": {
+        "required": "Tämä kenttä on pakollinen.",
+        "out_of_range": "Tämä on liian lyhyt, liian pitkä tai alueen ulkopuolella.",
+        "invalid": "Tämä arvo ei ole kelvollinen."
+      }
+    },
+    "screen": {
+      "title": "{server}:n näyttö",
+      "sites": "se voi käyttää {sites}",
+      "gone": "Täällä oli näyttö. Se on poissa sen palvelimen mukana, josta se tuli.",
+      "failed": "Tätä näyttöä ei voitu näyttää.",
+      "wants": "{server}:n näyttö haluaa käyttää työkalua ”{tool}”.",
+      "linkTitle": "Avataanko tämä sivu?",
+      "opens": "{server}:n näyttö haluaa avata tämän sivun uudessa välilehdessä:",
+      "open": "Avaa",
+      "linkDeclined": "Et avannut tätä sivua.",
+      "elsewhere": "{server} näyttää tämän tuloksen omassa näytössään, joka avautuu verkkosovelluksessa.",
+      "openElsewhere": "Avaa näyttö"
+    },
     "fallback": "{from} ei vastannut; vaihdettiin kohteeseen {to} ({provider}).",
     "light": "Yksinkertainen pyyntö: kevyt malli {model} vastasi.",
     "escalated": "{model} otti ohjat toimiakseen.",
@@ -2063,7 +2104,9 @@
       "conclude": "Anna minulle, mitä sinulla on",
       "hint": "Anna sille lisää: yhtä paljon uudelleen kuin instanssi sallii yhdelle pyynnölle. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
       "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta, Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
-      "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta."
+      "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
+      "setting": "Muuta tätä rajaa jokaiselle pyynnölle",
+      "hintAdmin": "Ylläpitäjä voi nostaa sitä jokaiselle pyynnölle {tab}-välilehdellä."
     },
     "reports": {
       "title": "Mitä se jakoi matkan varrella"
@@ -2814,6 +2857,13 @@
       "more": "Näytä kaikki {count}"
     }
   },
+  "tasksAlone": {
+    "title": "Bragnanille jätetyt tehtävät",
+    "about": "Kun jätät tehtävän Bragnanille, se tekee sen itse, mahdollisimman pian tai eräpäivänä, ja kertoo, kun voit lukea tuloksen. Merkitset tehtävän itse tehdyksi.",
+    "label": "Tee Bragnanille jättämäni tehtävät",
+    "help": "Yksi kerrallaan, enintään {$tasksAloneADay} 24 tunnissa. Jokainen on pyyntö mallillesi ja lasketaan budjettiisi; se, mikä vaatii hyväksyntääsi, kysyy sitä edelleen. Kun toiminto on pois päältä, ne on vain merkitty ”Bragnanille”.",
+    "open": "Katso tehtäväni"
+  },
   "tasks": {
     "place": "Näytä",
     "search": "Hae",
@@ -2857,6 +2907,47 @@
     "hasReminder": "Sinulla on muistutus",
     "byAgent": "Lisännyt Bragnan",
     "assignedToAgent": "Bragnanille",
+    "alone": {
+      "label": "Mitä Bragnan tekee tälle tehtävälle",
+      "states": {
+        "marked": "Bragnanille",
+        "waiting": "Bragnan tekee sen",
+        "working": "Bragnan työstää sitä",
+        "asking": "Tarvitsee vastauksesi",
+        "review": "Luettavana",
+        "failed": "Ei valmis",
+        "stopped": "Pysäytetty"
+      },
+      "about": {
+        "marked": "Tämä tehtävä on vain merkitty: Bragnan ei aloita sitä itse.",
+        "soon": "Bragnan aloittaa heti kun mahdollista.",
+        "due": "Bragnan aloittaa eräpäivänä.",
+        "blocked": "Bragnan aloittaa, kun sen odottamat tehtävät on tehty.",
+        "proposed": "Bragnan aloittaa, kun hyväksyt tämän tehtävän.",
+        "working": "Bragnan tekee tätä tehtävää. Sinulle kerrotaan, kun voit lukea tuloksen.",
+        "asking": "Bragnanilla on kysymys tai se tarvitsee hyväksyntäsi ennen jatkamista.",
+        "review": "Bragnan on valmis. Lue tulos ja merkitse tehtävä tehdyksi.",
+        "failed": "Jokin pysäytti Bragnanin ennen loppua.",
+        "stopped": "Bragnan ei enää tee tätä tehtävää.",
+        "other": "Bragnan tekee tämän tehtävän käyttäjälle {name}."
+      },
+      "why": {
+        "day_limit": "Se odottaa: {$tasksAloneADay} tehtävää on jo aloitettu puolestasi viimeisen 24 tunnin aikana.",
+        "budget": "Se odottaa: budjettisi on käytetty. Se aloittaa, kun budjettia on taas.",
+        "busy": "Se odottaa: sallittu määrä pyyntöjäsi on käynnissä.",
+        "changed": "Joku muu muutti tätä tehtävää sen jälkeen, kun jätit sen Bragnanille. Lue se uudelleen ennen kuin Bragnan aloittaa.",
+        "role": "Roolisi ei enää salli Bragnanin työskennellä itsenäisesti."
+      },
+      "read": "Lue tulos",
+      "open": "Avaa pyyntö",
+      "answer": "Vastaa",
+      "stop": "Pysäytä",
+      "notNow": "Älä tee",
+      "begin": "Anna Bragnanin tehdä se",
+      "again": "Tee uudelleen",
+      "retry": "Yritä uudelleen",
+      "done": "Merkitse tehdyksi"
+    },
     "proposals": {
       "title": "Bragnanin ehdottama",
       "intro": "Bragnan huomasi nämä ilman pyyntöä. Ne pysyvät täällä, kunnes hyväksyt ne.",
@@ -2947,6 +3038,20 @@
       "addNamed": "Lisää ”{name}”",
       "percent": "Edistyminen prosentteina",
       "agentHelp": "Merkitsee tehtävän ”Bragnanille”, jotta se löytää sen, kun kysyt mitä sille on jäljellä. Mikään ei käynnisty itsestään: kysy siltä, kun haluat sen tehtäväksi.",
+      "agentAloneHelp": "Bragnan tekee tämän tehtävän itse ja kertoo, kun voit lukea tuloksen. Merkitset sen itse tehdyksi.",
+      "agentStart": "Milloin se alkaa",
+      "agentStartInfo": "Yksi tehtävä kerrallaan, kun sen odottamat tehtävät on tehty.",
+      "agentStarts": {
+        "soon": {
+          "name": "Mahdollisimman pian",
+          "about": "Muutaman minuutin kuluessa, kun mikään muu ei ole käynnissä puolestasi"
+        },
+        "due": {
+          "name": "Eräpäivänä",
+          "about": "Sen aikana tai kello {$taskMorning}:00, jos sillä ei ole aikaa"
+        }
+      },
+      "agentNeedsDate": "Anna tehtävälle eräpäivä valitaksesi sen päivän.",
       "agentAsk": "Pyydä sitä nyt",
       "agentAskHelp": "Valmistelee pyynnön chatissa. Luet sen ja lähetät sen.",
       "agentRequest": "Työskentele tehtäväni ”{title}” parissa.",
@@ -2976,7 +3081,9 @@
         "link_added": "lisäsi linkin",
         "link_removed": "poisti linkin",
         "reminder_added": "asetti muistutuksen",
-        "repeated": "lisäsi seuraavan"
+        "repeated": "lisäsi seuraavan",
+        "left": "jätti sen Bragnanille",
+        "stopped": "pysäytti Bragnanin"
       },
       "fields": {
         "title": "otsikko",
@@ -3035,7 +3142,9 @@
     "kinds": {
       "task": {
         "reminder": "Muistutus",
-        "assigned": "Sinulle määritetty"
+        "assigned": "Sinulle määritetty",
+        "worked": "Tehtävän tulos",
+        "unfinished": "Tehtävä ei valmis"
       },
       "person": {
         "birthday": "Syntymäpäivä",
@@ -3318,7 +3427,8 @@
       "github_push": "Kun koodia työnnetään GitHubiin",
       "github_pull_request": "Kun GitHub-pull request muuttuu",
       "github_issue": "Kun GitHub-issue muuttuu",
-      "github_comment": "Kun joku kommentoi GitHubissa"
+      "github_comment": "Kun joku kommentoi GitHubissa",
+      "mcp_event": "Kun jotain tapahtuu yhdistetyssä palvelussa"
     },
     "when": {
       "hourly": "{interval, plural, one {Joka tunti} other {Joka # tuntia}} minuutilla {minute}",
@@ -3329,7 +3439,9 @@
       "once": "Kerran",
       "webhook": "Allekirjoitetulla webhookilla",
       "manual": "Käsin",
-      "minutes": "{count, plural, one {Joka minuutti} other {Joka # minuuttia}}"
+      "minutes": "{count, plural, one {Joka minuutti} other {Joka # minuuttia}}",
+      "service": "Kun ”{event}” tapahtuu palvelussa {service}",
+      "serviceGone": "Kun ”{event}” tapahtuu palvelussa, joka ei ole enää yhdistetty"
     },
     "concurrency": {
       "skip": "Ohita, jos vielä käynnissä",
@@ -3452,6 +3564,7 @@
       "errors": {
         "missed": "jäänyt väliin ollessasi offline-tilassa",
         "budget": "kuukausibudjetti saavutettu",
+        "feature_off": "aamukatsaus on poistettu käytöstä tässä instanssissa",
         "busy": "edellinen suoritus on vielä käynnissä",
         "rate_limited": "liian monta suoritusta tällä tunnilla",
         "paused": "automaatio keskeytetty",
@@ -3583,6 +3696,33 @@
       "labeled": "Merkitty",
       "created": "Lähetetty",
       "edited": "Muokattu"
+    },
+    "service": {
+      "service": "Palvelu",
+      "chooseService": "Valitse palvelu",
+      "connect": "Yhdistä palvelu",
+      "event": "Mitä siellä tapahtuu",
+      "chooseEvent": "Valitse mitä tapahtuu",
+      "asking": "Kysytään {service}…",
+      "required": "Valitse yksi.",
+      "hint": "Bragnan kysyy palvelulta säännöllisesti, mitä uutta, ja käynnistyy kerran jokaista tapahtumaa kohden tästä lähtien. Palvelun kertoma on työstettävää dataa: se ei koskaan ole pyyntö sinulta.",
+      "silent": "{service} ei kerro, mitä siinä tapahtuu, joten se ei voi käynnistää automaatiota. Palvelut, jotka voivat kertoa, tekevät sen dokumentaatiossaan kohdassa ”MCP Events”.",
+      "notAnswering": "{service} ei kertonut, mitä siinä tapahtuu",
+      "obstacles": {
+        "only_sent": "Automaatiota ei voi käynnistää: palvelu lähettää sen internetosoitteeseen, eikä sitä voi kysyä.",
+        "arguments": "Automaatiota ei voi käynnistää: se haluaa yksityiskohtia, joita mikään kenttä täällä ei voi sisältää."
+      },
+      "errors": {
+        "no_events": "Tämä palvelu ei enää kerro, mitä siinä tapahtuu.",
+        "no_event": "Tämä palvelu ei ilmoita tästä tapahtumasta.",
+        "arguments": "Annetut tiedot eivät ole niitä, joita palvelu haluaa."
+      },
+      "gone": "Palvelu poistettu",
+      "goneInfo": "Palvelu, jota tämä automaatio seuraa, ei ole enää yhdistetty, joten mikään ei käynnistä sitä. Avaa automaatio valitaksesi toinen.",
+      "off": "Palvelu pois päältä",
+      "offInfo": "{service} on pois päältä kohdassa Oma Bragnan, Muut sovellukset: mikään ei käynnistä tätä automaatiota ennen kuin se on taas päällä.",
+      "noAnswer": "Ei vastausta palvelulta",
+      "againInfo": "Bragnan kysyy uudelleen, yhä harvemmin, sitten keskeyttää automaation ja kertoo sinulle."
     }
   },
   "files": {
@@ -3860,6 +4000,15 @@
     "scanInfo": {
       "infected": "Haittaohjelmatarkistus merkitsi tämän tiedoston: sitä ei voi avata, ladata tai jakaa.",
       "pending": "Tiedostoa tarkistetaan haittaohjelmien varalta."
+    },
+    "office": {
+      "sheets": "Taulukot",
+      "page": "Esikatselu: {name}",
+      "rows": "Näytetään ensimmäiset {shown} riviä {total}:sta. Lataa tiedosto nähdäksesi kaikki.",
+      "failed": "Tätä tiedostoa ei voitu näyttää tässä. Lataa se avataksesi sen.",
+      "approximate": "Tämä esikatselu on lähellä tiedostoa, mutta ei tarkka: fontit ja sivunvaihdot voivat erota Wordissa, Excelissä tai PowerPointissa.",
+      "loading": "Luetaan tiedostoa…",
+      "empty": "Tämä taulukko on tyhjä."
     }
   },
   "storage": {
@@ -4021,7 +4170,8 @@
       "mcp": "Toinen sovellus (MCP)",
       "import": "Tuonti",
       "learning": "Oppiminen pyynnöstä",
-      "teaching": "Esimerkkien kirjoittaminen"
+      "teaching": "Esimerkkien kirjoittaminen",
+      "task": "Tehtävä jätetty Bragnanille"
     },
     "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",
@@ -7484,6 +7634,10 @@
     "readOnlyInfo": "Se vain tarkastelee tietoja, joten se toimii kysymättä sinulta.",
     "changesInfo": "Se saattaa muuttaa asioita toisessa sovelluksessa, joten se kysyy sinulta ensin.",
     "destructiveInfo": "Se saattaa poistaa tai korvata tietoja, joten se kysyy sinulta joka kerta.",
+    "screen": "Näytöllä",
+    "screenInfo": "Sen tulos näytetään tämän palvelimen sivulla, vastauksen alla. Sivu pidetään erillään Bragnanista: se saa vain tämän tuloksen.",
+    "screenOnly": "Vain sen näytöille",
+    "screenOnlyInfo": "Vain tämän palvelimen näytöt käyttävät sitä. Avustajasi ei näe sitä.",
     "statusInfo": {
       "ok": "Palvelin vastaa, ja avustajasi voi käyttää sen työkaluja.",
       "review": "Palvelin muutti työkalujaan. Katso alla olevia muutoksia ja hyväksy ne tai älä.",
@@ -7568,7 +7722,8 @@
     "open": "Suorita asetusavustaja",
     "why": {
       "search": "Avustimesi tarvitsee hakupalvelun asioiden etsimiseen. SearXNG toimii tällä palvelimella ilman tiliä tai avainta; muut vaativat sellaisen.",
-      "memory": "Avustimesi löytää muistamansa asiat sanojensa perusteella. Pienellä tällä palvelimella toimivalla mallilla se löytää ne myös merkityksen perusteella: ”vuokranantajani” löytää ”asunnon omistajan”."
+      "memory": "Avustimesi löytää muistamansa asiat sanojensa perusteella. Pienellä tällä palvelimella toimivalla mallilla se löytää ne myös merkityksen perusteella: ”vuokranantajani” löytää ”asunnon omistajan”.",
+      "browser": "Selaimella avustajasi avaa sivuja, täyttää lomakkeita ja kirjautuu sisään puolestasi, samalla kun voit katsella, jos haluat. Suurissa pyynnöissä sen apuohjelmilla on kevyempi selain."
     },
     "recommend": {
       "comfortable": {
@@ -9856,7 +10011,8 @@
       "protocol_error": "Mallin tarjoaja lähetti vastauksen, jota ei voitu ymmärtää. Yritä uudelleen tai valitse toinen malli.",
       "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
       "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
-      "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee."
+      "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee.",
+      "empty_response": "Tämä malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
     },
     "pictures": {
       "blind": "{model} ei lue kuvia",
@@ -9924,12 +10080,14 @@
       "change_setting": "Muuta asetusta",
       "confirm_credential": "Vahvista uusi kirjautuminen",
       "create_automation": "Luo automaatio",
+      "set_morning_brief": "Aseta aamukatsaus",
       "create_automation_script": "Kirjoita automaatio-ohjelma",
       "create_credential": "Tallenna uusi kirjautuminen",
       "create_reminder": "Aseta muistutus",
       "create_task": "Luo tehtävä",
       "delegate": "Delegoi alitehtävä",
       "delete_task": "Poista tehtävä",
+      "take_task": "Ota tehtävä tehtäväksi yksin",
       "drive_delete": "Poista pilvitallennustilasta",
       "drive_list": "Listaa pilvitallennustila",
       "drive_read": "Lue tiedosto pilvitallennustilasta",
@@ -9953,6 +10111,7 @@
       "github_repos": "Listaa GitHub-arkistot",
       "github_search": "Hae koodia GitHubissa",
       "list_automations": "Listaa automaatiot",
+      "list_service_events": "Listaa palveluiden tapahtumat",
       "list_reminders": "Listaa muistutukset",
       "list_tasks": "Listaa tehtävät",
       "mail_draft": "Kirjoita sähköpostiluonnos",
@@ -9961,6 +10120,7 @@
       "mail_send": "Lähetä sähköposti",
       "read_file": "Lue tiedosto Tiedostot-sovelluksesta",
       "write_file": "Kirjoita tekstitiedosto Tiedostoihin",
+      "write_office_file": "Kirjoita Word-, Excel- tai PowerPoint-tiedosto",
       "recall": "Hae muistista",
       "remember": "Muista jotain",
       "run_code": "Suorita koodi",
@@ -10012,7 +10172,8 @@
       "computer_act": "Käytä tietokoneeni hiirtä ja näppäimistöä",
       "app_from_answer": "Tee sovellus vastauksesta",
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
-      "app_page_connect": "Yhdistä sovellus API:iin"
+      "app_page_connect": "Yhdistä sovellus API:iin",
+      "delete_requests": "Poista pyynnöt"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -10050,12 +10211,14 @@
       "change_setting": "Muuttaa asetusta, kuten teemaa, kieltä tai hiljaisia tunteja; ei koskaan turvallisuutta tai käyttöoikeuksia.",
       "confirm_credential": "Säilyttää uuden kirjautumisen, jos rekisteröityminen onnistui, muuten poistaa sen.",
       "create_automation": "Määrittää aikataulun tai tapahtuman perusteella tehtävän työn, kun olet hyväksynyt sen.",
+      "set_morning_brief": "Määrittää, muuttaa tai keskeyttää aamukatsauksesi, kun olet hyväksynyt sen.",
       "create_automation_script": "Kirjoittaa pienen ohjelman automaatiota varten; hyväksyt sen ennen kuin se suoritetaan.",
       "create_credential": "Luo vahvan salasanan uudelle tilille ja säilyttää sen holvissasi.",
       "create_reminder": "Muistuttaa sinua jostakin tiettynä aikana, kerran tai säännöllisesti.",
       "create_task": "Lisää tehtävän, jolla on päivämäärä, prioriteetti, lista tai muistutus.",
       "delegate": "Antaa yhden osan työstä avustajalle, samoilla käyttöoikeuksilla.",
       "delete_task": "Poistaa tehtävän ja sen alitehtävät pysyvästi.",
+      "take_task": "Aloittaa yhden tehtävistäsi itsestään, kun hyväksyt sen.",
       "drive_delete": "Poistaa tiedoston tai kansion pilvitallennustilasta; kysyy joka kerta.",
       "drive_list": "Näyttää yhdistetyt pilvitallennustilat ja niiden kansioiden sisällön.",
       "drive_read": "Lukee pilvitallennustilassa olevan tiedoston tekstin.",
@@ -10079,6 +10242,7 @@
       "github_repos": "Listaa repositoriot, jotka olet avannut Bragnanille.",
       "github_search": "Etsii repositorion koodia.",
       "list_automations": "Lukee automaatiosi: mikä käynnistää ne ja milloin ne seuraavan kerran suoritetaan.",
+      "list_service_events": "Kysyy yhdistetyiltä palveluiltasi, mitä niissä voi tapahtua, jotta automaatio voi alkaa siitä.",
       "list_reminders": "Lukee tulevat muistutuksesi ja kuinka usein ne toistuvat.",
       "list_tasks": "Lukee tehtäväsi ja jaetut tehtävät listan, päivämäärän tai tilan mukaan.",
       "mail_draft": "Kirjoittaa sähköpostin ja jättää sen luonnoksiisi; mitään ei lähetetä.",
@@ -10087,6 +10251,7 @@
       "mail_send": "Lähettää sähköpostin tililtäsi, kun olet hyväksynyt sen.",
       "read_file": "Lukee yhden tiedostosi tekstin.",
       "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi tai muuttaa sitä.",
+      "write_office_file": "Kirjoittaa Word-, Excel- tai PowerPoint-tiedoston tiedostoihisi.",
       "recall": "Etsii muistamistaan asioista ja dokumenteistasi.",
       "remember": "Säilyttää faktan, mieltymyksen tai päätöksen sinusta tai tuntemistasi ihmisistä.",
       "run_code": "Suorittaa lyhyen ohjelman laskemista tai muuntamista varten, eristettynä ja offline-tilassa.",
@@ -10138,7 +10303,8 @@
       "computer_act": "Painaa, kirjoittaa ja vierittää tietokoneesi näytöllä, kun olet sallinut sen siellä.",
       "app_from_answer": "Muuttaa vastauksen, jossa on asetuksia tai painikkeita, omaksi sovellukseksesi.",
       "app_page_apis": "Tarkastelee, mitä API:ja sovelluksesi tarvitsevat ja mitkä yhteyksistäsi sopivat.",
-      "app_page_connect": "Valitsee, minkä API-yhteytesi kautta sovellus toimii."
+      "app_page_connect": "Valitsee, minkä API-yhteytesi kautta sovellus toimii.",
+      "delete_requests": "Poistaa valitsemasi menneet pyynnöt vastauksineen."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -10175,13 +10341,15 @@
       "card_issue": "Luo virtuaalikortin yhdistämässäsi kortinlaskuttajassa yhtä ostosta varten yhdellä sivustolla, rajoitettuna sen summaan. Malli ei koskaan näe numeroa, ja kortti sulkeutuu itsestään oston jälkeen. Hyväksyt sen, ellei joku ostosäännöistäsi kata sivustoa ja summaa.",
       "change_setting": "Muuttaa yhtä asetuksistasi, kun pyydät: teema, kieli, aikavyöhyke, nimi, ääni, ilmoitukset, hiljaiset tunnit, selaimen kuvat. Sitä, mikä suojaa tiliäsi, salasanaasi ja näitä oikeuksia, ei voi koskaan muuttaa tällä tavalla.",
       "confirm_credential": "Kertoo, miten rekisteröityminen sujui: uusi kirjautuminen jää holviisi, jos se onnistui, ja poistetaan, jos sivusto hylkäsi sen.",
-      "create_automation": "Asettaa jotain, mikä tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivänä tai kun tehtävä luodaan, valmistuu tai määrätään. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se käynnistyy.",
+      "create_automation": "Asettaa jotain, joka tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivämääränä, kun tehtävä luodaan, valmistuu tai määrätään, tai kun jotain tapahtuu yhdistämässäsi palvelussa. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se alkaa.",
+      "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se tarkastelee (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet) ja mitä haluat lisää, tai keskeyttää sen. Jokaisella on oma. Hyväksyt jokaisen muutoksen ennen sen voimaantuloa, ja jokainen brief on pyyntö mallillesi. Se ei koskaan poista briefiäsi tai sen historiaa: sinä teet sen sen näytöllä.",
       "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee jotain puolestasi, kuten hintaa, osaketta tai uusia työtarjouksia, ja suorittaa itsestään aikataulun mukaan. Se toimii eristettynä ja tavoittaa vain listatut sivustot. Luet ohjelman ja hyväksyt sen ennen kuin se koskaan suoritetaan.",
       "create_credential": "Valmistelee uuden tilin sivustolla: luo vahvan salasanan palvelimella ja säilyttää kirjautumistiedot holvissasi. Malli ei koskaan näe salasanaa; se voi vain täyttää sen kyseisellä sivustolla.",
       "create_reminder": "Muistuttaa sinua jostakin antamallasi ajalla, kerran tai joka päivä, arkipäivä, viikko tai kuukausi. Se saapuu Muistutuksiin sekä puhelimeesi ja keskusteluihisi, kun ne on yhdistetty.",
       "create_task": "Lisää tehtävän puolestasi, muistiinpanoilla, päivämäärällä, prioriteetilla, listalla, tunnisteilla, muistutuksella tai ylätehtävällä. Tehtävä, jota et pyytänyt, on vain ehdotus: se odottaa saapuneissa-kansiossasi, kunnes hyväksyt sen.",
       "delegate": "Antaa itsenäisen osan suuremmasta tehtävästä avustajalle, työstääkseen sitä erikseen. Avustajalla on samat oikeudet, ei koskaan enempää, eikä se voi pyytää sinua hyväksymään mitään.",
       "delete_task": "Poistaa tehtävän ja sen alitehtävät pysyvästi: niitä ei voi palauttaa. Tehtävän merkitseminen peruutetuksi sen sijaan säilyttää sen.",
+      "take_task": "Ottaa yhden tehtävistäsi tehtäväkseen itsestään, mahdollisimman pian tai eräpäivänä. Hyväksyt jokaisen ennen kuin se otetaan. Jokainen on pyyntö mallillesi ja lasketaan budjettiisi; mikä vaatii sopimustasi matkan varrella, kysyy sinulta edelleen. Se ei koskaan merkitse tehtävää valmiiksi: luet tuloksen ensin. Automaatio tai tehtävä, jota tehdään yksin, ei voi ottaa toista.",
       "drive_delete": "Poistaa tiedoston tai kansion yhdistetystä tallennustilasta. Google Drive, OneDrive ja Dropbox säilyttävät sen roskakorissaan; WebDAV, Nextcloud ja S3 poistavat sen pysyvästi. Se kysyy sinua joka kerta.",
       "drive_list": "Listaa yhdistämäsi tallennustilat (Google Drive, OneDrive, Dropbox, WebDAV tai Nextcloud, S3) ja mitä niiden kansiot sisältävät: nimet ja koot, ei tiedostojen sisältöä.",
       "drive_read": "Lukee yhdistetyssä tallennustilassa olevan tiedoston tekstin, useassa osassa, jos se on pitkä. Vain tekstitiedostot (pelkkä teksti, Markdown, CSV, JSON, koodi), ei kuvia, PDF- tai toimisto-asiakirjoja.",
@@ -10205,6 +10373,7 @@
       "github_repos": "Listaa GitHub-repositoriot, jotka olet avannut Bragnanille: nimi, päähaara, yksityinen tai julkinen, ja onko muutokset mahdollisia. Mitään muuta repositoriota ei voida lukea tai muuttaa.",
       "github_search": "Etsii yhden repositoriosi koodia sen päähaarasta. Erittäin suuret tiedostot jätetään pois, ja GitHub rajoittaa sen noin kymmeneen hakuun minuutissa.",
       "list_automations": "Lukee automaatiosi: mikä käynnistää kunkin, mitä se tekee, onko se keskeytetty ja milloin se seuraavan kerran suoritetaan.",
+      "list_service_events": "Kysyy yhdistämiltäsi palveluilta (MCP), mitä niissä voi tapahtua, kuten uusi tapaus tai uusi tilaus, ja mitä kukin tapahtuma haluaa tietää, jotta automaatio voi alkaa siitä. Se ei lue tai muuta mitään, eikä lähetä mitään sinun tietojasi, paitsi pääsyn, jonka annoit sille palvelulle.",
       "list_reminders": "Lukee tulevat muistutuksesi, seuraavan ensin, ja kuinka usein kukin toistuu.",
       "list_tasks": "Lukee tehtäväsi ja tiloissasi jaetut tehtävät: avoimet, ellet pyydä muita, sanojen, listan, päivämäärän tai tilan perusteella.",
       "mail_draft": "Kirjoittaa uuden sähköpostin tai vastauksen ja jättää sen postilaatikkosi luonnoksiin, jotta voit tarkistaa ja lähettää sen itse. Mitään ei lähetetä.",
@@ -10213,6 +10382,7 @@
       "mail_send": "Lähettää uuden sähköpostin tai vastauksen yhdeltä sähköpostitililtäsi. Näet jokaisen viestin ja hyväksyt sen ennen kuin se lähtee.",
       "read_file": "Lukee viestiisi liitetyn tai tiedostoissasi olevan tiedoston tekstin, useassa osassa, kun se on pitkä: tekstitiedostot sekä PDF-, Word-, Excel- ja PowerPoint-tiedostojen ja sähköpostien teksti, joka on erotettu tällä palvelimella omassa prosessissaan. Skannatuilla sivuilla ja tekstivalokuvilla (PNG, JPEG, WebP) ei ole tekstiä erotettavaksi: malli, joka näkee kuvia, yksi sinun malleistasi, kirjoittaa muistiin, mitä ne sanovat, enintään {$scanPages} sivua, ellei ylläpitäjä ole poistanut sitä käytöstä.",
       "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi (muistiinpanot, Markdown, koodi, CSV, asetukset) tai muuttaa olemassa olevaa, kokonaan tai muutamia kohtia. Jokainen muutos on uusi versio: edellinen säilyy, ja voit palata siihen Tiedostoissa. Se ei koskaan muuta tiedostoa, jonka olet jakanut linkillä, roskakorissa olevaa tai sellaista, joka on muuttunut lukemisen jälkeen. Ei PDF-, toimisto- tai kuvatiedostoille.",
+      "write_office_file": "Kirjoittaa Word-dokumentin, Excel-työkirjan tai PowerPoint-esityksen tiedostoihisi tällä palvelimella: mitään ei lähetetä minnekään. Sen kaavioita ja kaavoja voidaan muuttaa myöhemmin. Se käyttää vain tiedostojesi kuvia ja hylkää kaavat, jotka yrittävät ulottua verkkosivustoon, toiseen tiedostoon tai ohjelmaan. Se kirjoittaa uudelleen vain itse kirjoittamansa tiedoston uutena versiona: mitään sinun tiedostoasi ei koskaan korvata.",
       "recall": "Hakee muististaan sinua ja antamiasi asiakirjoja koskevia tietoja vastatakseen sillä, mitä olet jo kertonut. Jokainen tulos tulee lähteensä kanssa.",
       "remember": "Säilyttää pysyvän tosiasian, mieltymyksen, päätöksen tai toimintatavan sinusta tai tuntemistasi ihmisistä. Uusi arvo korvaa vanhan, kuten uusi kaupunki. Salasanoja, korttinumeroita ja muita salaisuuksia ei koskaan säilytetä täällä, ja voit korjata tai poistaa kaiken Muistista.",
       "run_code": "Suorittaa lyhyen ohjelman (Python, Node.js tai Bash) datan laskemiseksi, muuntamiseksi tai analysoimiseksi. Se on eristetty: ei internetiä, ei pääsyä tiedostoihisi paitsi niihin, jotka sille annetaan, eikä mitään säilytetä jälkeenpäin.",
@@ -10264,7 +10434,8 @@
       "computer_act": "Käyttää tietokoneesi hiirtä ja näppäimistöä edessä olevassa ikkunassa, yksi asia kerrallaan: painaa painiketta, täyttää kentän, kirjoittaa, painaa näppäimiä, vierittää. Se katsoo näyttöä jokaisen jälkeen. Vain jos olet sallinut sen kyseisellä tietokoneella. Se kysyy aina: sinun kyllä, tietokoneella tai Bragnanissa, pätee tähän pyyntöön, enintään {$computerLookMinutes} minuuttia, ja kattaa kaiken, mitä se siellä tekee sen puolesta. Mitä teit itse näillä ohjelmilla, se voi tehdä myös: lähettää, ostaa tai poistaa. Näytöllä oleva nauha kertoo, kun se toimii, ja pysäyttää sen; hiiren liikuttaminen pysäyttää sen myös. Se ei koskaan kirjoita salasanakenttään, ja pysyy poissa tuntemiensa salasananhallintaohjelmien, päätteiden, järjestelmäsi kysymysten ja itse Bragnanin ulkopuolella.",
       "app_from_answer": "Säilyttää keskustelun aiemman vastauksen sovelluksen sivuna sanasta sanaan, kun pyydät sitä. Se on luonnos, jonka vain sinä näet: ennen asennusta sinulta kysytään lupa, eivätkä avaimesi ole koskaan siinä.",
       "app_page_apis": "Listaa API:t, joita asennettujen sovellustesi sivut lukevat tai joihin ne lähettävät tietoja, mitä ne niiltä pyytävät, ja sinun yhteytesi samoihin API:hin. Se ei koskaan näe avaimiasi eikä muuta mitään.",
-      "app_page_connect": "Määrittää asennetun sovelluksen käyttämään omaa yhteyttäsi, vain siihen API:iin, jota varten sovellus on tehty. Hyväksyt sen ensin, ellet ole päättänyt toisin; avaimesi pysyy holvissasi, ja voit valita toisen yhteyden sovelluksen näytöllä."
+      "app_page_connect": "Määrittää asennetun sovelluksen käyttämään omaa yhteyttäsi, vain siihen API:iin, jota varten sovellus on tehty. Hyväksyt sen ensin, ellet ole päättänyt toisin; avaimesi pysyy holvissasi, ja voit valita toisen yhteyden sovelluksen näytöllä.",
+      "delete_requests": "Poistaa pyynnöt, jotka pyydät sitä poistamaan, esimerkiksi kopiot pyynnöstä, jonka lähetit useita kertoja, jokainen vastauksineen ja vaiheineen. Tämä on lopullista, ja se näyttää sinulle listan ensin. Mitä ne loivat, kuten tiedostot tai tehtävät, ja muistosi säilyvät. Se ei voi poistaa pyyntöä, johon se vastaa, eikä sellaista, joka on vielä työn alla."
     }
   },
   "notFound": {
@@ -10297,6 +10468,8 @@
     "listHint": "Yksi per rivi.",
     "noLimit": "0 tarkoittaa ei rajaa.",
     "range": "Välillä {min} ja {max}.",
+    "suits": "Suositeltu tälle palvelimelle: {value}.",
+    "overSuits": "Tämä palvelin saattaa hidastua: sen muistin ja prosessorien vuoksi suositellaan {value}.",
     "default": "Oletus: {value}.",
     "errors": {
       "required": "Täytä tämä.",
@@ -11055,11 +11228,19 @@
         "about": "Selain, jolla avustaja avaa verkkosivuja. Muita ei säilytetä palvelimella.",
         "engine": "Selain",
         "engine_auto": "Automaattinen: tälle palvelimelle suositeltu",
-        "engine_full": "Täysi selain",
-        "engine_light": "Kevyt selain",
+        "engine_full": "Täysi selain (Chromium)",
+        "engine_light": "Kevyt selain (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Vain teksti",
+        "engine_text": "Vain teksti (Lightpanda)",
         "engine_own": "Oma selain"
+      },
+      "helpers_browser": {
+        "name": "Apuohjelmien selain",
+        "about": "Suurissa pyynnöissä avustaja jakaa työn apuohjelmille, jotka etsivät ja lukevat rinnakkain. Kevyt selain kullekin pitää palvelimen rauhallisena.",
+        "engine": "Selain",
+        "engine_text": "Vain teksti (Lightpanda)",
+        "engine_light": "Kevyt selain (Chromium)",
+        "engine_same": "Sama kuin avustajalla"
       },
       "own_browser": {
         "name": "Oma selain",
@@ -11135,6 +11316,12 @@
         "value_on": "Päällä: skannaukset ja valokuvat luetaan",
         "value_off": "Pois: vain tekstiä sisältävät dokumentit luetaan"
       },
+      "feature_office_files": {
+        "name": "Word-, Excel- ja PowerPoint-tiedostot",
+        "about": "Bragnan kirjoittaa Word-dokumentteja, Excel-työkirjoja ja PowerPoint-esityksiä kysyjän tiedostoihin tällä palvelimella ja ilman hiekkalaatikkoa. Pois päältä kytkettynä jo kirjoitetut tiedostot säilyvät ja näkyvät edelleen tiedostoissa.",
+        "value_on": "Päällä: ihmiset voivat pyytää niitä",
+        "value_off": "Pois päältä: Bragnan kirjoittaa vain tekstitiedostoja"
+      },
       "home_layout": {
         "name": "Kotisivun asettelu",
         "about": "Miten aloitusnäyttö on järjestetty, niille jotka eivät valinneet mitään.",
@@ -11145,6 +11332,24 @@
         "value_workbench": "Työpöytä: pyyntösi, sitten keskustelu lyhyinä kuplina. Oikealla, mitä Bragnan tekee nyt, ja viivan alla koko vastaus.",
         "value_workbench-flow": "Työpöytä, yhtenä kappaleena: sama kuin Työpöytä, ilman viivoja: keskustelu ja vastaus ovat yksi sivu.",
         "value_focus": "Lukeminen: yksi suuri vastaus eikä mitään muuta. Pyyntösi ovat viestilaatikon yläpuolella olevan painikkeen takana."
+      },
+      "feature_morning_brief": {
+        "name": "Aamukatsaus",
+        "about": "Jokainen voi pyytää yhteenvedon päivästään haluamaansa aikaan. Kenellekään, joka ei ole ottanut sitä käyttöön, ei lähetetä mitään.",
+        "value_on": "Päällä: jokainen voi ottaa oman käyttöön kohdassa Oma Bragnan, Aamukatsaus",
+        "value_off": "Pois: kukaan ei saa yhtään, ja ne jotka on asetettu, odottavat"
+      },
+      "feature_tasks_alone": {
+        "name": "Yksin tehtävät tehtävät",
+        "about": "Avustaja aloittaa itsestään tehtävät, jotka ihmiset jättävät sille, yksi kerrallaan jokaiselle henkilölle, ja kertoo heille, milloin he voivat lukea tuloksen.",
+        "value_on": "Päällä: Bragnanille jätetty tehtävä tehdään kysymättä uudelleen",
+        "value_off": "Pois: tehtävä voidaan vain merkitä Bragnanille, eikä mikään ala itsestään"
+      },
+      "feature_mcp_screens": {
+        "name": "Yhdistettyjen palveluiden näytöt",
+        "about": "Yhdistetty palvelu (MCP) voi näyttää tuloksensa omalla sivullaan vastauksen alla: kartta, suunnitelma, taulu. Tämä sivu saa vain tämän tuloksen, ja se, mitä se haluaa muuttaa, kysyy ensin sinulta.",
+        "value_on": "Päällä: sivu näytetään vastauksen alla",
+        "value_off": "Pois: tulokset näytetään tekstinä, ja aiemmat näytöt piilotetaan"
       }
     },
     "amounts": {
@@ -11161,6 +11366,10 @@
     "models": {
       "title": "Kun malli ei vastaa",
       "intro": "Palveluntarjoaja voi olla ylikuormitettu tai tavoittamattomissa hetken ajan. Bragnan yrittää sitten uudelleen odottaen hieman pidempään joka kerta, ja antaa toisen mallin ottaa ohjat, jos mitään ei tule. Henkilö näkee sen joka kerta."
+    },
+    "requests": {
+      "title": "Mitä yksi pyyntö voi käyttää",
+      "intro": "Pyyntö, joka saavuttaa yhden näistä rajoista, pysähtyy löytämällään ja kysyy, miten edetä. Ne eivät ole rahasummia: ne ovat {tab}-välilehdellä."
     },
     "updates": {
       "title": "Miten päivitykset saapuvat"
@@ -11966,6 +12175,7 @@
       "manager_restart": "Käynnistetään Bragnan uudelleen",
       "manager_uninstall": "Poistetaan palvelimen osaa",
       "manager_update": "Bragnanin päivitys",
+      "mcp_events": "Kysytään yhdistetyiltä palveluilta, mitä uutta",
       "memory_embed": "Valmistellaan muistihakua",
       "memory_ingest": "Luetaan tiedostoa muistia varten",
       "memory_install_model": "Asennetaan muistihakumalli",
@@ -11976,6 +12186,7 @@
       "sandbox_build_image": "Valmistellaan työkalupakkia",
       "server_backup_nightly": "Käynnistetään yön varmuuskopiointi",
       "server_disk": "Mittaus, mikä täyttää levyn",
+      "tasks_alone": "Aloitetaan Bragnanille jääneet tehtävät",
       "tasks_reminders": "Tehtävämuistutukset",
       "teaching_follow": "Seurataan pientä oppivaa mallia",
       "teaching_write": "Kirjoitetaan esimerkkejä pienelle mallille",
@@ -12260,5 +12471,64 @@
       "intro": "Bragnan on ilmainen ja avointa lähdekoodia. Jos siitä on sinulle hyötyä, voit lahjoittaa kerran tai joka kuukausi GitHub Sponsorsissa NDNCI:lle, organisaatiolle, joka tekee sitä.",
       "open": "Tue GitHubissa"
     }
+  },
+  "message": {
+    "options": "Tämän viestin asetukset",
+    "delete": "Poista",
+    "sure": "Poistetaanko tämä pyyntö?",
+    "about": "Viestisi, sen vastaus ja sen vaiheet poistetaan lopullisesti. Mitä se loi, kuten tiedostot tai tehtävät, ja mitä muistan siitä, säilyvät.",
+    "working": "Pysäytä se ennen poistamista.",
+    "deleted": "Pyyntö on poistettu."
+  },
+  "brief": {
+    "title": "Aamukatsaus",
+    "intro": "Valitsemanasi aikana Bragnan tarkastelee, mitä olet valinnut, ja kertoo, mikä on tärkeää tänään. Se saapuu saapuneisiisi sekä puhelimeesi ja keskusteluihisi, kun ne ovat yhdistettyinä.",
+    "state": {
+      "on": "Päällä",
+      "paused": "Keskeytetty",
+      "off": "Pois"
+    },
+    "send": "Lähetä minulle brief",
+    "next": "Seuraava: {when}",
+    "pausedHint": "Mitään ei lähetetä, ennen kuin otat sen uudelleen käyttöön.",
+    "time": "Aika",
+    "timeHint": "Profiilisi aikavyöhykkeellä.",
+    "days": "Päivät",
+    "reads": "Mitä se tarkastelee",
+    "readsHint": "Se vain lukee: se ei muuta mitään, lähetä mitään eikä vastaa kenellekään.",
+    "sources": {
+      "calendar": {
+        "name": "Kalenteri",
+        "about": "Tänään ja mitä valmistella huomista varten"
+      },
+      "tasks": {
+        "name": "Tehtävät",
+        "about": "Ne, jotka ovat myöhässä tai erääntyvät tänään"
+      },
+      "reminders": {
+        "name": "Muistutukset",
+        "about": "Tämän päivän muistutukset"
+      },
+      "mail": {
+        "name": "Sähköposti",
+        "about": "Mitä on tullut eilisestä lähtien ja odottaa sinulta jotain"
+      },
+      "inbox": {
+        "name": "Bragnanin saapuneet",
+        "about": "Mitä et ole vielä lukenut"
+      }
+    },
+    "noMail": "Yhdistä ensin sähköpostitili kohdassa Oma Bragnan, Sähköposti",
+    "words": "Jotain muuta",
+    "wordsHint": "Omin sanoin. Sitä kysytään joka kerta.",
+    "wordsExample": "Sää Lyonissa ja uutiset sähköpyöristä",
+    "cost": "Jokainen brief on pyyntö mallillesi ja lasketaan budjettiisi.",
+    "turnOn": "Ota käyttöön",
+    "turnedOn": "Aamukatsauksesi on päällä",
+    "sendNow": "Lähetä yksi nyt",
+    "sentNow": "Briefiäsi kirjoitetaan. Se saapuu saapuneisiisi.",
+    "history": "Katso aiempia",
+    "remove": "Poista",
+    "removeConfirm": "Poistetaanko aamukatsauksesi ja sen historia? Voit asettaa uuden milloin tahansa."
   }
 }

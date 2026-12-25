@@ -1,6 +1,6 @@
 "use client";
 
-import { modelFailure } from "@bragnan/client/modelTrouble";
+import { modelFailure, providerSaid } from "@bragnan/client/modelTrouble";
 import { Alert, Button, SegmentedControl } from "@mantine/core";
 import {
   IconAlertTriangle,
@@ -258,7 +258,7 @@ function RunHeader({
             {failure ? (
               <>
                 {tm(`failed.${failure}`)}
-                <OriginalError text={run.error_message} />
+                {providerSaid(failure) && <OriginalError text={run.error_message} />}
               </>
             ) : (
               run.error_message

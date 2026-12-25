@@ -59,8 +59,10 @@ import { ComputersSettings } from "./ComputersSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
+import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
+import { TasksAloneSettings } from "./TasksAloneSettings";
 import { TopicsFiling } from "./TopicsFiling";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
@@ -116,6 +118,7 @@ export const sections: Record<string, React.ComponentType> = {
   people: PeopleSettings,
   support: SupportSettings,
   agent: Agent,
+  brief: BriefSettings,
   models: ModelsSettings,
   voice: VoiceSettings,
   budgets: BudgetsSettings,
@@ -418,6 +421,7 @@ function Agent() {
     <div className="flex flex-col gap-4">
       <GuideAndSetup />
       <TopicsFiling />
+      <TasksAloneSettings />
       <CorrectionsSettings />
       <LearningSettings />
       <BrowserSites />

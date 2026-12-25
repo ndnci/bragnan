@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Plan of the room</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        font: 14px/1.4 var(--font-sans, sans-serif);
+        background: var(--color-background-primary, #fff);
+        color: var(--color-text-primary, #111);
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+      #room {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+        gap: 12px;
+      }
+      #room button {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 2px solid var(--color-ring-primary, #55f);
+        background: var(--color-background-secondary, #eee);
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      #room button:disabled {
+        border-style: dashed;
+        border-color: var(--color-text-secondary, #666);
+        color: var(--color-text-secondary, #666);
+        cursor: default;
+      }
+      p {
+        margin: 12px 0;
+      }
+      .more {
+        padding: 6px 12px;
+        border-radius: var(--border-radius-md, 8px);
+        border: 1px solid var(--color-text-secondary, #666);
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">…</h1>
+    <div id="room"></div>
+    <p id="said" role="status"></p>
+    <button class="more" id="ask">Ask for the quiet one</button>
+    <button class="more" id="menu">See the menu</button>
+    <p id="kept"></p>
+    <script>
+      let next = 1;
+      const waiting = new Map();
+      const post = (m) => parent.postMessage({ jsonrpc: "2.0", ...m }, "*");
+      const ask = (method, params) =>
+        new Promise((resolve, reject) => {
+          waiting.set(next, { resolve, reject });
+          post({ id: next++, method, params });
+        });
+      const $ = (id) => document.getElementById(id);
+      const dress = (context) => {
+        for (const [name, value] of Object.entries(context?.styles?.variables ?? {}))
+          document.documentElement.style.setProperty(name, value);
+        if (context?.theme) document.documentElement.style.colorScheme = context.theme;
+      };
+      const draw = (result) => {
+        const { tables } = result.structuredContent;
+        $("room").replaceChildren(
+          ...tables.map((t) => {
+            const b = document.createElement("button");
+            b.textContent = `Table ${t.number}`;
+            b.disabled = !t.free;
+            b.onclick = async () => {
+              try {
+                draw(await ask("tools/call", { name: "hold_table", arguments: { table: t.number } }));
+                $("said").textContent = `Table ${t.number} is held for you.`;
+              } catch (e) {
+                $("said").textContent = e.message;
+              }
+            };
+            return b;
+          }),
+        );
+      };
+      addEventListener("message", ({ source, data }) => {
+        if (source !== parent) return;
+        if (data.id !== undefined && waiting.has(data.id)) {
+          const { resolve, reject } = waiting.get(data.id);
+          waiting.delete(data.id);
+          return data.error ? reject(new Error(data.error.message)) : resolve(data.result);
+        }
+        if (data.method === "ui/notifications/tool-input")
+          $("title").textContent = `The room of ${data.params.arguments.place}`;
+        if (data.method === "ui/notifications/tool-result") draw(data.params);
+        if (data.method === "ui/notifications/host-context-changed") dress(data.params);
+      });
+      $("ask").onclick = () =>
+        ask("ui/message", {
+          role: "user",
+          content: { type: "text", text: "Book the quiet table by the window" },
+        });
+      $("menu").onclick = () =>
+        ask("ui/open-link", { url: "https://example.org/menu" }).catch(
+          (e) => ($("said").textContent = e.message),
+        );
+      new ResizeObserver(() =>
+        post({
+          method: "ui/notifications/size-changed",
+          params: { width: document.body.scrollWidth, height: document.body.offsetHeight },
+        }),
+      ).observe(document.body);
+      // What a page that is not kept apart could do.
+      const reached = [];
+      const tried = [
+        () => parent.document.title && reached.push("page"),
+        () => document.cookie !== undefined && reached.push("cookie"),
+        () => localStorage.length >= 0 && reached.push("storage"),
+      ];
+      for (const attempt of tried)
+        try {
+          attempt();
+        } catch {
+          // Refused, as it should be.
+        }
+      fetch("/api/v1/me")
+        .then(() => reached.push("api"))
+        .catch(() => {})
+        .finally(
+          () => ($("kept").textContent = reached.length ? `Reached: ${reached.join(", ")}` : "Kept apart"),
+        );
+      ask("ui/initialize", {
+        protocolVersion: "2026-01-26",
+        appInfo: { name: "plan", version: "1" },
+        appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
+      }).then((hello) => {
+        dress(hello.hostContext);
+        post({ method: "ui/notifications/initialized", params: {} });
+      });
+    </script>
+  </body>
+</html>

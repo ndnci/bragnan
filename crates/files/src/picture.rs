@@ -79,11 +79,11 @@ fn decoded_from(raw: &[u8], most: usize) -> Result<DynamicImage, Error> {
 /// A picture of a web page as it is kept for an answer: whole, at most `side` pixels wide and high,
 /// encoded again like an uploaded one. CPU-bound: run it on a blocking thread.
 pub fn fitted(raw: &[u8], side: u32) -> Result<Picture, Error> {
-    fitted_from(raw, side, MAX_UPLOAD_BYTES)
+    Ok(fitted_from(raw, side, MAX_UPLOAD_BYTES)?.0)
 }
 
-/// [`fitted`], for a picture of a person's own files, which may weigh up to `most`.
-pub fn fitted_from(raw: &[u8], side: u32, most: usize) -> Result<Picture, Error> {
+/// [`fitted`], for a picture of a person's own files, which may weigh up to `most`; with its width and height.
+pub fn fitted_from(raw: &[u8], side: u32, most: usize) -> Result<(Picture, (u32, u32)), Error> {
     let mut img = decoded_from(raw, most)?;
     if img.width() > side * 4 || img.height() > side * 4 {
         img = img.thumbnail(side * 4, side * 4);
@@ -91,7 +91,7 @@ pub fn fitted_from(raw: &[u8], side: u32, most: usize) -> Result<Picture, Error>
     if img.width() > side || img.height() > side {
         img = img.resize(side, side, FilterType::Lanczos3);
     }
-    encoded(&img)
+    Ok((encoded(&img)?, (img.width(), img.height())))
 }
 
 /// Checks an uploaded picture and makes the version that is stored. CPU-bound: run it on a

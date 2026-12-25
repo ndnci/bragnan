@@ -5,6 +5,7 @@ import type { Shown } from "@bragnan/client/asked";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { picturesUnseen, type PicturesUnseen } from "@bragnan/client/modelTrouble";
+import { readAsks, type ServerAsks } from "@bragnan/client/question";
 import type { PlanStep } from "@bragnan/client/stages";
 import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
@@ -40,6 +41,8 @@ export interface PendingApproval {
   risk: "low" | "sensitive" | "critical";
   summary: string;
   canRemember: boolean;
+  /** What a connected service asks, instead of an approval (ADR-0164). */
+  question: ServerAsks | null;
   /** `outside_content` or `unknown_address` when asked because of what the request read (ADR-0039). */
   reason: string | null;
   /** The site it wants to open, for `unknown_address`. */
@@ -176,7 +179,10 @@ export interface ModelRouting {
   chosenBy: string | null;
 }
 
-/** Images, videos or sounds a model created in this request, kept in Files (ADR-0086). */
+/**
+ * Images, videos or sounds a model created in this request, kept in Files (ADR-0086); Office files the
+ * assistant wrote (ADR-0162), which name no model.
+ */
 export interface CreatedMedia {
   model: string;
   service: string;
@@ -404,6 +410,7 @@ export function useRunStream(runId: string, { kept = false, quiet = false } = {}
         risk?: PendingApproval["risk"];
         summary?: string;
         can_remember?: boolean;
+        question?: unknown;
         reason?: string | null;
         site?: string | null;
         batch_id?: string;
@@ -420,6 +427,7 @@ export function useRunStream(runId: string, { kept = false, quiet = false } = {}
         summary: p.summary ?? "",
         shown: p.shown ?? [],
         canRemember: p.can_remember ?? false,
+        question: readAsks(p.question),
         reason: p.reason ?? null,
         site: p.site ?? null,
         batchId: p.batch_id ?? p.approval_id,
@@ -661,7 +669,8 @@ export function useRunStream(runId: string, { kept = false, quiet = false } = {}
         stopped: phase === "queued" || phase === "running" ? null : v.stopped,
         concluding: p.conclude ?? (phase === "queued" || phase === "running" ? v.concluding : false),
         trouble: phase === "running" ? v.trouble : null,
-        error: p.error ?? v.error,
+        // Taken up again: why it had failed is over too.
+        error: phase === "queued" || phase === "running" ? null : (p.error ?? v.error),
         pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,
         cancelRequested: p.cancel_requested ?? v.cancelRequested,
       }));

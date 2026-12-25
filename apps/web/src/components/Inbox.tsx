@@ -586,6 +586,7 @@ function Approvals({ enabled }: { enabled: boolean }) {
       summary: a.summary,
       shown: a.shown,
       canRemember: a.can_remember,
+      question: a.question ?? null,
       reason: a.reason ?? null,
       searchMissing: a.search_missing,
     };

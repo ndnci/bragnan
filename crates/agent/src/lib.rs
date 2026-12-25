@@ -11,6 +11,7 @@
 
 pub mod about;
 pub mod activity;
+pub mod alone;
 pub mod answer_apps;
 pub mod answer_links;
 pub mod answer_pictures;
@@ -31,6 +32,7 @@ pub mod card_limits;
 pub mod chat;
 pub mod computers;
 pub mod embedding_models;
+pub mod erase;
 pub mod events;
 pub mod executor;
 pub mod feature_requests;
@@ -69,6 +71,7 @@ pub mod runs;
 pub mod sandbox_features;
 pub mod scans;
 pub mod script_grants;
+pub mod service_events;
 pub mod settings_catalog;
 pub mod shipped_skills;
 pub mod sight;

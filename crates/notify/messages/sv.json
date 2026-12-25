@@ -117,6 +117,7 @@
   "teaching_failed_body": "Det avslutades utan en modell. Öppna den för att se varför och vad som ska ändras.",
   "approval_title": "Ditt godkännande behövs",
   "approval_body": "{action}: Bragnan väntar på ditt svar.",
+  "question_title": "{name} frågar dig något",
   "limit_title": "En förfrågan har nått sin gräns",
   "limit_body": "”{request}” är pausad med allt den hittade. Ge den mer, eller fråga efter vad den har hittills.",
   "api_title": "{name}: en anslutning väntar på ditt godkännande",
@@ -158,6 +159,7 @@
     "bad_button": "Denna knapp är inte giltig.",
     "approvals_off": "Godkännanden från denna chatt är avstängda. Svara i Bragnan-appen.",
     "approvals_hands": "Din assistent använder musen och tangentbordet på din dator, där denna chatt kan vara öppen. Svara i Bragnan-appen.",
+    "question": "En tjänst som din assistent använder frågar dig något. Svara i Bragnan-appen.",
     "asks": "Din assistent frågar: {summary}",
     "waits": "Din assistent väntar på ditt godkännande i Bragnan-appen: {summary}",
     "allow": "Tillåt",
@@ -198,5 +200,24 @@
   "github_assigned_title": "{repository}: tilldelad dig",
   "github_mentioned_title": "{repository}: du är omnämnd",
   "github_removed_title": "GitHub: {account} är inte längre ansluten",
-  "github_removed_body": "Bragnan kan inte längre nå sina arkiv. Lägg till det igen i Min Bragnan, GitHub."
+  "github_removed_body": "Bragnan kan inte längre nå sina arkiv. Lägg till det igen i Min Bragnan, GitHub.",
+  "brief": {
+    "name": "Morgonbriefing",
+    "ask": "Skriv min morgonbriefing: vad som är viktigt idag, i några rader. Titta på:",
+    "calendar": "min kalender: idag, och vad jag bör förbereda inför imorgon",
+    "tasks": "mina uppgifter som är försenade eller ska göras idag",
+    "reminders": "mina påminnelser för idag",
+    "mail": "e-postmeddelanden som kommit sedan igår och väntar på något från mig",
+    "inbox": "vad jag inte har läst än i Bragnan, angivet nedan",
+    "rules": "Börja med det som inte kan vänta, och säg när. Utelämna det som inte har något nytt. Om du inte kan titta på något av detta, säg det i en rad i slutet. Läs och berätta bara: ändra inget, skicka inget och svara ingen."
+  },
+  "task": {
+    "ask": "Utför denna uppgift åt mig: {title}",
+    "notes": "Vad den säger:",
+    "steps": "Dess underuppgifter som återstår att göra:",
+    "links": "Vad den länkar till:",
+    "worked": "Att läsa: {title}",
+    "unfinished": "Inte färdig: {title}",
+    "unfinished_body": "Något stoppade mig innan slutet. Öppna uppgiften för att se vad som hände, eller för att låta mig försöka igen."
+  }
 }

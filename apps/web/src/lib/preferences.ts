@@ -110,3 +110,6 @@ export const useCorrectionsOn = () => usePreference("corrections", true);
 export const CORRECTION_KINDS = ["topics", "files", "tasks", "drafts", "approvals", "notifications"] as const;
 export type CorrectionKind = (typeof CORRECTION_KINDS)[number];
 export const useLearnsFrom = (kind: CorrectionKind) => usePreference(`corrections_${kind}`, true);
+
+/** Whether Bragnan begins by itself the tasks the person leaves to it (ADR-0163). */
+export const useTasksAlone = () => usePreference("tasks_alone", true);

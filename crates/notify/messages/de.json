@@ -117,6 +117,7 @@
   "teaching_failed_body": "Es endete ohne ein Modell. Öffne es, um zu sehen, warum und was geändert werden muss.",
   "approval_title": "Deine Zustimmung ist nötig",
   "approval_body": "{action}: Bragnan wartet auf deine Antwort.",
+  "question_title": "{name} fragt dich etwas",
   "limit_title": "Eine Anfrage hat ihr Limit erreicht",
   "limit_body": "„{request}“ ist pausiert mit allem, was es gefunden hat. Gib ihm mehr oder frage nach dem, was es bisher hat.",
   "api_title": "{name}: eine Verbindung wartet auf deine Freigabe",
@@ -158,6 +159,7 @@
     "bad_button": "Diese Schaltfläche ist ungültig.",
     "approvals_off": "Freigaben aus diesem Chat sind deaktiviert. Antworte in der Bragnan-App.",
     "approvals_hands": "Dein Assistent verwendet die Maus und Tastatur deines Computers, auf dem dieser Chat möglicherweise geöffnet ist. Antworte in der Bragnan-App.",
+    "question": "Ein Dienst, den dein Assistent verwendet, fragt dich etwas. Antworte in der Bragnan-App.",
     "asks": "Dein Assistent fragt: {summary}",
     "waits": "Dein Assistent wartet in der Bragnan-App auf deine Freigabe: {summary}",
     "allow": "Freigeben",
@@ -198,5 +200,24 @@
   "github_assigned_title": "{repository}: dir zugewiesen",
   "github_mentioned_title": "{repository}: du wirst erwähnt",
   "github_removed_title": "GitHub: {account} ist nicht mehr verbunden",
-  "github_removed_body": "Bragnan erreicht seine Repositories nicht mehr. Füge es in Mein Bragnan, GitHub wieder hinzu."
+  "github_removed_body": "Bragnan erreicht seine Repositories nicht mehr. Füge es in Mein Bragnan, GitHub wieder hinzu.",
+  "brief": {
+    "name": "Morgenbriefing",
+    "ask": "Schreibe mein Morgenbriefing: Was heute wichtig ist, in wenigen Zeilen. Sieh dir an:",
+    "calendar": "meinen Kalender: heute und was ich für morgen vorbereiten sollte",
+    "tasks": "meine Aufgaben, die überfällig oder heute fällig sind",
+    "reminders": "meine Erinnerungen für heute",
+    "mail": "die E-Mails, die seit gestern eingegangen sind und auf etwas von mir warten",
+    "inbox": "was ich in Bragnan noch nicht gelesen habe, siehe unten",
+    "rules": "Beginne mit dem, was nicht warten kann, und nenne den Zeitpunkt. Lasse weg, was nichts Neues enthält. Wenn du eine dieser Quellen nicht einsehen kannst, sage dies in einem Satz am Ende. Nur lesen und berichten: nichts ändern, nichts senden und niemandem antworten."
+  },
+  "task": {
+    "ask": "Erledige diese Aufgabe von mir: {title}",
+    "notes": "Was es sagt:",
+    "steps": "Seine noch zu erledigenden Unteraufgaben:",
+    "links": "Worauf es verweist:",
+    "worked": "Zu lesen: {title}",
+    "unfinished": "Nicht abgeschlossen: {title}",
+    "unfinished_body": "Etwas hat mich vor dem Ende gestoppt. Öffne die Aufgabe, um zu sehen, was passiert ist, oder um mich erneut versuchen zu lassen."
+  }
 }

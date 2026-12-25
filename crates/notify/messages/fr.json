@@ -117,6 +117,7 @@
   "teaching_failed_body": "Cela s’est terminé sans modèle. Ouvrez-le pour voir pourquoi et quoi changer.",
   "approval_title": "Votre accord est nécessaire",
   "approval_body": "{action} : Bragnan attend votre réponse.",
+  "question_title": "{name} vous demande quelque chose",
   "limit_title": "Une demande a atteint sa limite",
   "limit_body": "« {request} » est en pause avec tout ce qu’elle a trouvé. Donnez-lui plus, ou demandez ce qu’elle a trouvé jusqu’ici.",
   "api_title": "{name} : une connexion attend votre approbation",
@@ -158,6 +159,7 @@
     "bad_button": "Ce bouton n’est pas valide.",
     "approvals_off": "Les validations depuis cette conversation sont désactivées. Répondez dans l’app Bragnan.",
     "approvals_hands": "Votre assistant utilise la souris et le clavier de votre ordinateur, où cette discussion peut être ouverte. Répondez dans l’app Bragnan.",
+    "question": "Un service utilisé par votre assistant vous demande quelque chose. Répondez dans l’app Bragnan.",
     "asks": "Votre assistant demande : {summary}",
     "waits": "Votre assistant attend votre accord dans l’app Bragnan : {summary}",
     "allow": "Autoriser",
@@ -198,5 +200,24 @@
   "github_assigned_title": "{repository} : qui vous est assigné",
   "github_mentioned_title": "{repository} : vous êtes mentionné",
   "github_removed_title": "GitHub : {account} n’est plus connecté",
-  "github_removed_body": "Bragnan ne peut plus atteindre ses dépôts. Ajoutez-le à nouveau dans Mon Bragnan, GitHub."
+  "github_removed_body": "Bragnan ne peut plus atteindre ses dépôts. Ajoutez-le à nouveau dans Mon Bragnan, GitHub.",
+  "brief": {
+    "name": "Résumé matinal",
+    "ask": "Rédigez mon résumé matinal : ce qui compte aujourd’hui, en quelques lignes. Regardez :",
+    "calendar": "mon calendrier : aujourd’hui, et ce que je dois préparer pour demain",
+    "tasks": "mes tâches en retard ou à faire aujourd’hui",
+    "reminders": "mes rappels du jour",
+    "mail": "les e-mails reçus depuis hier qui attendent quelque chose de ma part",
+    "inbox": "ce que je n’ai pas encore lu dans Bragnan, donné ci-dessous",
+    "rules": "Commencez par ce qui ne peut pas attendre, et dites quand. Laissez de côté ce qui n’a rien de nouveau. Si vous ne pouvez pas consulter l’un de ces éléments, dites-le en une ligne à la fin. Lisez et dites seulement : ne changez rien, n’envoyez rien et ne répondez à personne."
+  },
+  "task": {
+    "ask": "Faites cette tâche : {title}",
+    "notes": "Ce qu’elle dit :",
+    "steps": "Ses sous-tâches encore à faire :",
+    "links": "Ce à quoi elle renvoie :",
+    "worked": "À lire : {title}",
+    "unfinished": "Non terminé : {title}",
+    "unfinished_body": "Quelque chose m’a arrêté avant la fin. Ouvrez la tâche pour voir ce qui s’est passé, ou pour que j’essaie à nouveau."
+  }
 }
