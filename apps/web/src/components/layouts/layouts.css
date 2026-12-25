@@ -63,10 +63,12 @@
   padding: 0;
   list-style: none;
 }
+/* The name, the drawing, the sentence and the button of the cards side by side stay on the same lines. */
 .layout-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 10px;
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 16px;

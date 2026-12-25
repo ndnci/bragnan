@@ -49,8 +49,10 @@ export function HomeLayout() {
       <dl className="m-0 flex flex-wrap items-end gap-x-4 gap-y-3">
         {shown.map(({ screen, layout, name }) => (
           <div key={screen} className="flex min-w-0 items-end gap-2.5" data-screen={screen}>
-            <div className={screen === "phone" ? "w-9 shrink-0" : "w-24 shrink-0"}>
-              <LayoutSketch layout={layout} phone={screen === "phone"} />
+            <div className="flex w-24 shrink-0 justify-center">
+              <div className={screen === "phone" ? "w-9" : "w-full"}>
+                <LayoutSketch layout={layout} phone={screen === "phone"} />
+              </div>
             </div>
             <div className="min-w-0">
               <dt className="text-xs text-muted">{t(`screens.${screen}`)}</dt>

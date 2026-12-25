@@ -202,7 +202,7 @@ function LayoutCard({
       aria-current={current ? "true" : undefined}
       data-testid={`layout-${layout.id}`}
     >
-      <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
+      <div className="flex min-h-[22px] flex-wrap content-start items-center justify-between gap-2">
         <h3 className="m-0 text-sm font-semibold">{name}</h3>
         {current ? (
           <InfoBadge
@@ -222,7 +222,7 @@ function LayoutCard({
         )}
       </div>
       <LayoutSketch layout={layout} phone={phone} />
-      <p className="m-0 flex-1 text-xs leading-relaxed text-muted">{hint}</p>
+      <p className="m-0 text-xs leading-relaxed text-muted">{hint}</p>
       <Button
         size="xs"
         variant={current ? "default" : "filled"}
