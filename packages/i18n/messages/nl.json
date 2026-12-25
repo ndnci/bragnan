@@ -385,6 +385,10 @@
       "test": "Verbinding testen",
       "testOk": "{count, plural, one {# model beschikbaar} other {# modellen beschikbaar}}",
       "default": "Standaard",
+      "ending": "{model}, het standaardmodel, eindigt op {date}. Kies voor die dag een ander model.",
+      "endingTitle": "Dit model eindigt binnenkort",
+      "over": "{model}, het standaardmodel, is beëindigd op {date}. Kies een andere.",
+      "overTitle": "Dit model is beëindigd",
       "makeDefault": "Standaard gebruiken",
       "enabled": "Ingeschakeld",
       "sharedBadge": "Gedeeld",
@@ -3001,6 +3005,9 @@
       "task": {
         "reminder": "Herinnering",
         "assigned": "Aan jou toegewezen"
+      },
+      "models": {
+        "ending": "Een model dat eindigt"
       },
       "person": {
         "birthday": "Verjaardag",
@@ -9795,7 +9802,9 @@
       }
     },
     "readsPictures": "Leest afbeeldingen.",
-    "textOnly": "Leest alleen tekst, geen afbeeldingen."
+    "textOnly": "Leest alleen tekst, geen afbeeldingen.",
+    "ends": "Zijn service stopt het op {date}.",
+    "ended": "Zijn service stopte het op {date}."
   },
   "modelTrouble": {
     "title": "De oorspronkelijke fout",
@@ -11877,6 +11886,7 @@
       "memory_ingest": "Een bestand lezen voor het geheugen",
       "memory_install_model": "Het geheugenzoekmodel installeren",
       "memory_sweep": "Het geheugen opruimen",
+      "models_refresh": "Opnieuw lezen welke modellen uw diensten aanbieden",
       "notify_deliver": "Meldingen verzenden",
       "people_birthdays": "Verjaardagen zoeken",
       "robot_step": "Een robot trainen",

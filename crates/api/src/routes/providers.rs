@@ -126,6 +126,9 @@ pub struct ModelDto {
     /// `sound`.
     #[serde(default)]
     pub uses: Vec<String>,
+    /// The day its service stops it, when it says it.
+    #[schema(format = Date)]
+    pub ends: Option<String>,
 }
 
 impl From<ModelInfo> for ModelDto {
@@ -135,6 +138,7 @@ impl From<ModelInfo> for ModelDto {
             id: m.id,
             display_name: m.display_name,
             context_window: m.context_window,
+            ends: m.ends,
         }
     }
 }

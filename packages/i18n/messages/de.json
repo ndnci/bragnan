@@ -385,6 +385,10 @@
       "test": "Verbindung testen",
       "testOk": "{count, plural, one {# Modell verfügbar} other {# Modelle verfügbar}}",
       "default": "Standard",
+      "ending": "{model}, das Standardmodell, endet am {date}. Wähle vor diesem Tag ein anderes aus.",
+      "endingTitle": "Dieses Modell endet bald",
+      "over": "{model}, das Standardmodell, endete am {date}. Wähle ein anderes.",
+      "overTitle": "Dieses Modell ist beendet",
       "makeDefault": "Als Standard verwenden",
       "enabled": "Aktiv",
       "sharedBadge": "Geteilt",
@@ -3001,6 +3005,9 @@
       "task": {
         "reminder": "Erinnerung",
         "assigned": "Dir zugewiesen"
+      },
+      "models": {
+        "ending": "Ein Modell, das endet"
       },
       "person": {
         "birthday": "Geburtstag",
@@ -9795,7 +9802,9 @@
       }
     },
     "readsPictures": "Liest Bilder.",
-    "textOnly": "Liest nur Text, keine Bilder."
+    "textOnly": "Liest nur Text, keine Bilder.",
+    "ends": "Sein Dienst stellt es am {date} ein.",
+    "ended": "Sein Dienst hat es am {date} eingestellt."
   },
   "modelTrouble": {
     "title": "Der ursprüngliche Fehler",
@@ -11877,6 +11886,7 @@
       "memory_ingest": "Lesen einer Datei für den Speicher",
       "memory_install_model": "Installieren des Speichersuchmodells",
       "memory_sweep": "Aufräumen des Speichers",
+      "models_refresh": "Erneutes Einlesen, welche Modelle deine Dienste anbieten",
       "notify_deliver": "Senden von Benachrichtigungen",
       "people_birthdays": "Suchen nach Geburtstagen",
       "robot_step": "Trainieren eines Roboters",

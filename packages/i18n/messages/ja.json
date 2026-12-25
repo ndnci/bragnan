@@ -385,6 +385,10 @@
       "test": "接続テスト",
       "testOk": "{count, plural, one {# モデル利用可能} other {# モデル利用可能}}",
       "default": "デフォルト",
+      "ending": "{model}（デフォルトモデル）は{date}に終了します。それまでに別のモデルを選択してください。",
+      "endingTitle": "このモデルは間もなく終了します",
+      "over": "{model}（デフォルトモデル）は{date}に終了しました。別のモデルを選択してください。",
+      "overTitle": "このモデルは終了しました",
       "makeDefault": "デフォルトで使用",
       "enabled": "有効",
       "sharedBadge": "共有中",
@@ -3001,6 +3005,9 @@
       "task": {
         "reminder": "リマインダー",
         "assigned": "あなたに割り当て"
+      },
+      "models": {
+        "ending": "終了するモデル"
       },
       "person": {
         "birthday": "誕生日",
@@ -9795,7 +9802,9 @@
       }
     },
     "readsPictures": "画像を読み取れます。",
-    "textOnly": "テキストのみ対応。画像は読み取れません。"
+    "textOnly": "テキストのみ対応。画像は読み取れません。",
+    "ends": "そのサービスは{date}にモデルを停止します。",
+    "ended": "そのサービスは{date}にモデルを停止しました。"
   },
   "modelTrouble": {
     "title": "元のエラー",
@@ -11877,6 +11886,7 @@
       "memory_ingest": "記憶用にファイルを読み取り中",
       "memory_install_model": "記憶検索モデルをインストール中",
       "memory_sweep": "記憶を整理中",
+      "models_refresh": "サービスの提供するモデルを再読込中",
       "notify_deliver": "通知を送信中",
       "people_birthdays": "誕生日を確認中",
       "robot_step": "ロボットをトレーニング中",

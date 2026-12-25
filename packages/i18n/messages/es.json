@@ -385,6 +385,10 @@
       "test": "Probar conexión",
       "testOk": "{count, plural, one {# modelo disponible} other {# modelos disponibles}}",
       "default": "Predeterminado",
+      "ending": "{model}, el modelo predeterminado, finaliza el {date}. Elige otro antes de ese día.",
+      "endingTitle": "Este modelo finaliza pronto",
+      "over": "{model}, el modelo predeterminado, finalizó el {date}. Elige otro.",
+      "overTitle": "Este modelo ha finalizado",
       "makeDefault": "Usar por defecto",
       "enabled": "Activado",
       "sharedBadge": "Compartido",
@@ -3001,6 +3005,9 @@
       "task": {
         "reminder": "Recordatorio",
         "assigned": "Asignada a ti"
+      },
+      "models": {
+        "ending": "Un modelo que finaliza"
       },
       "person": {
         "birthday": "Cumpleaños",
@@ -9795,7 +9802,9 @@
       }
     },
     "readsPictures": "Lee imágenes.",
-    "textOnly": "Solo lee texto, no imágenes."
+    "textOnly": "Solo lee texto, no imágenes.",
+    "ends": "Su servicio lo detiene el {date}.",
+    "ended": "Su servicio lo detuvo el {date}."
   },
   "modelTrouble": {
     "title": "El error original",
@@ -11877,6 +11886,7 @@
       "memory_ingest": "Leer un archivo para la memoria",
       "memory_install_model": "Instalar el modelo de búsqueda en la memoria",
       "memory_sweep": "Ordenar la memoria",
+      "models_refresh": "Leyendo de nuevo qué modelos ofrecen tus servicios",
       "notify_deliver": "Enviar notificaciones",
       "people_birthdays": "Buscar cumpleaños",
       "robot_step": "Entrenar un robot",

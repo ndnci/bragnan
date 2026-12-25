@@ -230,6 +230,9 @@
           "reminder": "Reminder",
           "assigned": "Assigned to you"
         },
+        "models": {
+          "ending": "A model that ends"
+        },
         "person": {
           "birthday": "Birthday",
           "birthday_soon": "Birthday soon"
@@ -582,7 +585,9 @@
         "label": "Chosen model: {model} ({about}). Change it"
       },
       "readsPictures": "Reads pictures.",
-      "textOnly": "Reads text only, no pictures."
+      "textOnly": "Reads text only, no pictures.",
+      "ends": "Its service stops it on {date}.",
+      "ended": "Its service stopped it on {date}."
     },
     "modelTrouble": {
       "title": "The original error",
@@ -1376,6 +1381,9 @@
           "reminder": "Rappel",
           "assigned": "Assignée à vous"
         },
+        "models": {
+          "ending": "Un modèle qui s’arrête"
+        },
         "person": {
           "birthday": "Anniversaire",
           "birthday_soon": "Anniversaire bientôt"
@@ -1728,7 +1736,9 @@
         "label": "Modèle choisi : {model} ({about}). Le changer"
       },
       "readsPictures": "Lit les images.",
-      "textOnly": "Lit seulement le texte, pas les images."
+      "textOnly": "Lit seulement le texte, pas les images.",
+      "ends": "Son service l’arrête le {date}.",
+      "ended": "Son service l’a arrêté le {date}."
     },
     "modelTrouble": {
       "title": "L’erreur d’origine",
@@ -2522,6 +2532,9 @@
           "reminder": "Recordatorio",
           "assigned": "Asignada a ti"
         },
+        "models": {
+          "ending": "Un modelo que finaliza"
+        },
         "person": {
           "birthday": "Cumpleaños",
           "birthday_soon": "Cumpleaños pronto"
@@ -2874,7 +2887,9 @@
         "label": "Modelo elegido: {model} ({about}). Cambiarlo"
       },
       "readsPictures": "Lee imágenes.",
-      "textOnly": "Solo lee texto, no imágenes."
+      "textOnly": "Solo lee texto, no imágenes.",
+      "ends": "Su servicio lo detiene el {date}.",
+      "ended": "Su servicio lo detuvo el {date}."
     },
     "modelTrouble": {
       "title": "El error original",
@@ -3668,6 +3683,9 @@
           "reminder": "Promemoria",
           "assigned": "Assegnata a te"
         },
+        "models": {
+          "ending": "Un modello che termina"
+        },
         "person": {
           "birthday": "Compleanno",
           "birthday_soon": "Compleanno in arrivo"
@@ -4020,7 +4038,9 @@
         "label": "Modello scelto: {model} ({about}). Cambialo"
       },
       "readsPictures": "Legge le immagini.",
-      "textOnly": "Legge solo il testo, non le immagini."
+      "textOnly": "Legge solo il testo, non le immagini.",
+      "ends": "Il suo servizio termina il {date}.",
+      "ended": "Il suo servizio è terminato il {date}."
     },
     "modelTrouble": {
       "title": "L’errore originale",
@@ -4814,6 +4834,9 @@
           "reminder": "Erinnerung",
           "assigned": "Dir zugewiesen"
         },
+        "models": {
+          "ending": "Ein Modell, das endet"
+        },
         "person": {
           "birthday": "Geburtstag",
           "birthday_soon": "Geburtstag bald"
@@ -5166,7 +5189,9 @@
         "label": "Gewähltes Modell: {model} ({about}). Ändern"
       },
       "readsPictures": "Liest Bilder.",
-      "textOnly": "Liest nur Text, keine Bilder."
+      "textOnly": "Liest nur Text, keine Bilder.",
+      "ends": "Sein Dienst stellt es am {date} ein.",
+      "ended": "Sein Dienst hat es am {date} eingestellt."
     },
     "modelTrouble": {
       "title": "Der ursprüngliche Fehler",
@@ -5960,6 +5985,9 @@
           "reminder": "Herinnering",
           "assigned": "Aan jou toegewezen"
         },
+        "models": {
+          "ending": "Een model dat eindigt"
+        },
         "person": {
           "birthday": "Verjaardag",
           "birthday_soon": "Binnenkort jarig"
@@ -6312,7 +6340,9 @@
         "label": "Gekozen model: {model} ({about}). Wijzig het"
       },
       "readsPictures": "Leest afbeeldingen.",
-      "textOnly": "Leest alleen tekst, geen afbeeldingen."
+      "textOnly": "Leest alleen tekst, geen afbeeldingen.",
+      "ends": "Zijn service stopt het op {date}.",
+      "ended": "Zijn service stopte het op {date}."
     },
     "modelTrouble": {
       "title": "De oorspronkelijke fout",
@@ -7106,6 +7136,9 @@
           "reminder": "Lembrete",
           "assigned": "Atribuída a si"
         },
+        "models": {
+          "ending": "Um modelo que termina"
+        },
         "person": {
           "birthday": "Aniversário",
           "birthday_soon": "Aniversário em breve"
@@ -7458,7 +7491,9 @@
         "label": "Modelo escolhido: {model} ({about}). Alterar"
       },
       "readsPictures": "Lê imagens.",
-      "textOnly": "Lê apenas texto, não imagens."
+      "textOnly": "Lê apenas texto, não imagens.",
+      "ends": "O serviço dele interrompe-o em {date}.",
+      "ended": "O serviço dele interrompeu-o em {date}."
     },
     "modelTrouble": {
       "title": "O erro original",
@@ -8252,6 +8287,9 @@
           "reminder": "Påminnelse",
           "assigned": "Tilldelad dig"
         },
+        "models": {
+          "ending": "En modell som upphör"
+        },
         "person": {
           "birthday": "Födelsedag",
           "birthday_soon": "Födelsedag snart"
@@ -8604,7 +8642,9 @@
         "label": "Vald modell: {model} ({about}). Ändra"
       },
       "readsPictures": "Läser bilder.",
-      "textOnly": "Läser bara text, inte bilder."
+      "textOnly": "Läser bara text, inte bilder.",
+      "ends": "Dess tjänst stoppar den {date}.",
+      "ended": "Dess tjänst stoppade den {date}."
     },
     "modelTrouble": {
       "title": "Det ursprungliga felet",
@@ -9398,6 +9438,9 @@
           "reminder": "Påmindelse",
           "assigned": "Tildelt til dig"
         },
+        "models": {
+          "ending": "En model, der slutter"
+        },
         "person": {
           "birthday": "Fødselsdag",
           "birthday_soon": "Fødselsdag snart"
@@ -9750,7 +9793,9 @@
         "label": "Valgt model: {model} ({about}). Skift den"
       },
       "readsPictures": "Læser billeder.",
-      "textOnly": "Læser kun tekst, ikke billeder."
+      "textOnly": "Læser kun tekst, ikke billeder.",
+      "ends": "Dens service stopper den {date}.",
+      "ended": "Dens service stoppede den {date}."
     },
     "modelTrouble": {
       "title": "Den oprindelige fejl",
@@ -10544,6 +10589,9 @@
           "reminder": "Påminnelse",
           "assigned": "Tildelt deg"
         },
+        "models": {
+          "ending": "En modell som avsluttes"
+        },
         "person": {
           "birthday": "Bursdag",
           "birthday_soon": "Bursdag snart"
@@ -10896,7 +10944,9 @@
         "label": "Valgt modell: {model} ({about}). Endre den"
       },
       "readsPictures": "Leser bilder.",
-      "textOnly": "Leser bare tekst, ikke bilder."
+      "textOnly": "Leser bare tekst, ikke bilder.",
+      "ends": "Tjenesten stopper den {date}.",
+      "ended": "Tjenesten stoppet den {date}."
     },
     "modelTrouble": {
       "title": "Den opprinnelige feilen",
@@ -11690,6 +11740,9 @@
           "reminder": "Muistutus",
           "assigned": "Sinulle määritetty"
         },
+        "models": {
+          "ending": "Malli, joka päättyy"
+        },
         "person": {
           "birthday": "Syntymäpäivä",
           "birthday_soon": "Syntymäpäivä pian"
@@ -12042,7 +12095,9 @@
         "label": "Valittu malli: {model} ({about}). Vaihda"
       },
       "readsPictures": "Lukee kuvia.",
-      "textOnly": "Lukee vain tekstiä, ei kuvia."
+      "textOnly": "Lukee vain tekstiä, ei kuvia.",
+      "ends": "Sen palvelu lopettaa sen {date}.",
+      "ended": "Sen palvelu lopetti sen {date}."
     },
     "modelTrouble": {
       "title": "Alkuperäinen virhe",
@@ -12836,6 +12891,9 @@
           "reminder": "提醒",
           "assigned": "已分配给您"
         },
+        "models": {
+          "ending": "一个即将结束的模型"
+        },
         "person": {
           "birthday": "生日",
           "birthday_soon": "即将到来的生日"
@@ -13188,7 +13246,9 @@
         "label": "已选模型：{model}（{about}）。更改"
       },
       "readsPictures": "能读取图片。",
-      "textOnly": "仅读取文本，不读取图片。"
+      "textOnly": "仅读取文本，不读取图片。",
+      "ends": "其服务将于 {date} 停止该模型。",
+      "ended": "其服务已于 {date} 停止该模型。"
     },
     "modelTrouble": {
       "title": "原始错误",
@@ -13982,6 +14042,9 @@
           "reminder": "リマインダー",
           "assigned": "あなたに割り当て"
         },
+        "models": {
+          "ending": "終了するモデル"
+        },
         "person": {
           "birthday": "誕生日",
           "birthday_soon": "もうすぐ誕生日"
@@ -14334,7 +14397,9 @@
         "label": "選択中のモデル: {model} ({about})。変更する"
       },
       "readsPictures": "画像を読み取れます。",
-      "textOnly": "テキストのみ対応。画像は読み取れません。"
+      "textOnly": "テキストのみ対応。画像は読み取れません。",
+      "ends": "そのサービスは{date}にモデルを停止します。",
+      "ended": "そのサービスは{date}にモデルを停止しました。"
     },
     "modelTrouble": {
       "title": "元のエラー",
@@ -15128,6 +15193,9 @@
           "reminder": "미리 알림",
           "assigned": "할당됨"
         },
+        "models": {
+          "ending": "종료 예정인 모델"
+        },
         "person": {
           "birthday": "생일",
           "birthday_soon": "곧 생일"
@@ -15480,7 +15548,9 @@
         "label": "선택한 모델: {model} ({about}). 변경하기"
       },
       "readsPictures": "이미지를 읽습니다.",
-      "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다."
+      "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다.",
+      "ends": "서비스가 {date}에 중단됩니다.",
+      "ended": "서비스가 {date}에 중단되었습니다."
     },
     "modelTrouble": {
       "title": "원래 오류",
@@ -16274,6 +16344,9 @@
           "reminder": "تذكير",
           "assigned": "مُسند إليك"
         },
+        "models": {
+          "ending": "نموذج ينتهي"
+        },
         "person": {
           "birthday": "عيد ميلاد",
           "birthday_soon": "عيد ميلاد قريب"
@@ -16626,7 +16699,9 @@
         "label": "النموذج المختار: {model} ({about}). تغييره"
       },
       "readsPictures": "يقرأ الصور.",
-      "textOnly": "يقرأ النص فقط، لا الصور."
+      "textOnly": "يقرأ النص فقط، لا الصور.",
+      "ends": "تتوقف خدمته في {date}.",
+      "ended": "توقفت خدمته في {date}."
     },
     "modelTrouble": {
       "title": "الخطأ الأصلي",
@@ -17420,6 +17495,9 @@
           "reminder": "अनुस्मारक",
           "assigned": "आपको सौंपा गया"
         },
+        "models": {
+          "ending": "एक मॉडल जो समाप्त होता है"
+        },
         "person": {
           "birthday": "जन्मदिन",
           "birthday_soon": "जल्द ही जन्मदिन"
@@ -17772,7 +17850,9 @@
         "label": "चुना गया मॉडल: {model} ({about})। इसे बदलें"
       },
       "readsPictures": "चित्र पढ़ता है।",
-      "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।"
+      "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।",
+      "ends": "इसकी सेवा इसे {date} को बंद करती है।",
+      "ended": "इसकी सेवा ने इसे {date} को बंद कर दिया।"
     },
     "modelTrouble": {
       "title": "मूल त्रुटि",
@@ -18566,6 +18646,9 @@
           "reminder": "Xatırlatma",
           "assigned": "Sizə təyin edildi"
         },
+        "models": {
+          "ending": "Bitən bir model"
+        },
         "person": {
           "birthday": "Ad günü",
           "birthday_soon": "Tezliklə ad günü"
@@ -18918,7 +19001,9 @@
         "label": "Seçilmiş model: {model} ({about}). Dəyişdir"
       },
       "readsPictures": "Şəkilləri oxuyur.",
-      "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
+      "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur.",
+      "ends": "Onun xidməti onu {date} tarixində dayandırır.",
+      "ended": "Onun xidməti onu {date} tarixində dayandırdı."
     },
     "modelTrouble": {
       "title": "İlkin xəta",
@@ -19712,6 +19797,9 @@
           "reminder": "Հիշեցում",
           "assigned": "Ձեզ հանձնարարված"
         },
+        "models": {
+          "ending": "Մոդել, որը ավարտվում է"
+        },
         "person": {
           "birthday": "Ծննդյան օր",
           "birthday_soon": "Շուտով ծննդյան օր"
@@ -20064,7 +20152,9 @@
         "label": "Ընտրված մոդել՝ {model} ({about})։ Փոխել այն"
       },
       "readsPictures": "Կարդում է նկարներ։",
-      "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։"
+      "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։",
+      "ends": "Դրա ծառայությունը դադարեցվում է {date}-ին։",
+      "ended": "Դրա ծառայությունը դադարեցվել է {date}-ին։"
     },
     "modelTrouble": {
       "title": "Սկզբնական սխալը",
@@ -20858,6 +20948,9 @@
           "reminder": "შეხსენება",
           "assigned": "თქვენთვის მინიჭებული"
         },
+        "models": {
+          "ending": "მოდელი, რომელიც მთავრდება"
+        },
         "person": {
           "birthday": "დაბადების დღე",
           "birthday_soon": "მალე დაბადების დღე"
@@ -21210,7 +21303,9 @@
         "label": "არჩეული მოდელი: {model} ({about}). შეცვლა"
       },
       "readsPictures": "კითხულობს სურათებს.",
-      "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა."
+      "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა.",
+      "ends": "მისი მომსახურება წყდება {date}-ში.",
+      "ended": "მისი მომსახურება შეწყდა {date}-ში."
     },
     "modelTrouble": {
       "title": "საწყისი შეცდომა",
@@ -22004,6 +22099,9 @@
           "reminder": "Hatırlatıcı",
           "assigned": "Size atandı"
         },
+        "models": {
+          "ending": "Sona erecek bir model"
+        },
         "person": {
           "birthday": "Doğum Günü",
           "birthday_soon": "Yakında doğum günü"
@@ -22356,7 +22454,9 @@
         "label": "Seçilen model: {model} ({about}). Değiştir"
       },
       "readsPictures": "Resimleri okur.",
-      "textOnly": "Yalnızca metin okur, resimleri okumaz."
+      "textOnly": "Yalnızca metin okur, resimleri okumaz.",
+      "ends": "Hizmeti {date} tarihinde durduruluyor.",
+      "ended": "Hizmeti {date} tarihinde durduruldu."
     },
     "modelTrouble": {
       "title": "Özgün hata",
@@ -23150,6 +23250,9 @@
           "reminder": "Напоминание",
           "assigned": "Назначено вам"
         },
+        "models": {
+          "ending": "Модель, которая завершается"
+        },
         "person": {
           "birthday": "День рождения",
           "birthday_soon": "Скоро день рождения"
@@ -23502,7 +23605,9 @@
         "label": "Выбранная модель: {model} ({about}). Изменить"
       },
       "readsPictures": "Читает изображения.",
-      "textOnly": "Читает только текст, без изображений."
+      "textOnly": "Читает только текст, без изображений.",
+      "ends": "Её обслуживание прекращается {date}.",
+      "ended": "Её обслуживание было прекращено {date}."
     },
     "modelTrouble": {
       "title": "Исходная ошибка",
@@ -24296,6 +24401,9 @@
           "reminder": "Нагадування",
           "assigned": "Призначено вам"
         },
+        "models": {
+          "ending": "Модель, яка закінчується"
+        },
         "person": {
           "birthday": "День народження",
           "birthday_soon": "Скоро день народження"
@@ -24648,7 +24756,9 @@
         "label": "Вибрана модель: {model} ({about}). Змінити"
       },
       "readsPictures": "Читає зображення.",
-      "textOnly": "Читає лише текст, без зображень."
+      "textOnly": "Читає лише текст, без зображень.",
+      "ends": "Її обслуговування припиняється {date}.",
+      "ended": "Її обслуговування припинилося {date}."
     },
     "modelTrouble": {
       "title": "Початкова помилка",

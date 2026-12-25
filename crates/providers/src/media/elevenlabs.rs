@@ -35,6 +35,7 @@ pub(super) async fn models(w: &Wire<'_>) -> Result<Vec<ModelInfo>, ProviderError
                 context_window: None,
                 uses: vec![ModelUse::Speech],
                 sees: None,
+                ..ModelInfo::default()
             });
         }
     }

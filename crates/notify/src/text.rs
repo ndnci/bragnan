@@ -67,6 +67,14 @@ pub struct Texts {
     /// `{domain}`: a verified domain no longer reaches the server (ADR-0075).
     pub domain_failing_title: &'static str,
     pub domain_failing_body: &'static str,
+    /// `{model}`, `{date}`: a model someone chose is about to end (ADR-0168), then `{provider}`.
+    pub model_ending_title: &'static str,
+    pub model_ending_body: &'static str,
+    /// `{model}`: its service took it out of its list, then `{provider}`.
+    pub model_gone_title: &'static str,
+    pub model_gone_body: &'static str,
+    /// `{provider}`, `{model}`: what the service recommends.
+    pub model_instead: &'static str,
     /// `{app}`, `{version}`: to reviewers, a submission waits.
     pub submission_title: &'static str,
     pub submission_body: &'static str,

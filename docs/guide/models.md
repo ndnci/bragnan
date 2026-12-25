@@ -32,6 +32,20 @@ not answer, **Save anyway** keeps it, to test later.
 Until a model is connected, the sphere breathes a soft red and says so beside it, with a button
 that opens this dialog. A message sent meanwhile stays in the composer, and the same dialog opens.
 
+### Models that end
+
+Services stop their models. Bragnan reads the list of each service again every day, and with OpenAI, Anthropic, Mistral and
+OpenRouter that list says which day a model ends:
+
+- the lists where you choose a model show that day, and put those models last;
+- Bragnan no longer picks such a model by itself during its last 60 days;
+- if you chose it, a notification tells you when 45 days are left, then once more in the last week, and opens the screen where you
+  choose another one. The administrators are told for the models of everyone.
+
+The other services take a model out of their list without a word: you are told the day Bragnan no longer finds it there.
+Bragnan never changes your choice by itself, since models differ in price. OpenAI's older models for the voice and for pictures are the
+exception: their replacement is used at once.
+
 ### Plans with rules of their own
 
 - **Vercel AI Gateway.** Your gateway key works with your credits and with a
