@@ -43,6 +43,7 @@ interface Web {
     tabs: { permissions: string; notifications: string; import: string };
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
   };
+  thinking: Texts;
   thread: Texts;
   message: Texts;
   agentImports: Texts &
