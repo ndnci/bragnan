@@ -54,6 +54,7 @@ pub mod media_routes;
 pub mod memory;
 pub mod missing;
 pub mod model_choice;
+pub mod model_ends;
 pub mod policy;
 pub mod private;
 pub mod proposals;

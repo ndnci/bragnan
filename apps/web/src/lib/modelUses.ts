@@ -23,7 +23,7 @@ export const modelUse = (name: string | null | undefined): ModelUse | undefined 
   MODEL_USES.find((u) => u === name);
 
 type Listed = {
-  models?: readonly { id: string; uses?: readonly string[] }[] | null;
+  models?: readonly { id: string; uses?: readonly string[]; ends?: string | null }[] | null;
   default_model?: string | null;
 };
 type Entry = { capabilities: { chat: boolean } & Partial<Record<ModelUse, boolean>> } | undefined;
@@ -53,9 +53,11 @@ export function modelGroups(
   return { fit: all.filter((m) => fits.has(m)), others: all.filter((m) => !fits.has(m)) };
 }
 
-/** The models of a provider that answer (`chat`) or that create something, as it listed them. */
+/** The models of a provider that answer (`chat`) or that create something, those that end after the others. */
 export function modelsFor(provider: Listed | undefined, use: ModelUse | "chat"): string[] {
-  const listed = (provider?.models ?? []).filter((m) => !m.uses?.length || m.uses.includes(use));
+  const listed = (provider?.models ?? [])
+    .filter((m) => !m.uses?.length || m.uses.includes(use))
+    .sort((a, b) => Number(!!a.ends) - Number(!!b.ends));
   // The default model answers: it stays in the list even when the provider no longer names it.
   const kept = use === "chat" && provider?.default_model ? [provider.default_model] : [];
   return [...new Set([...listed.map((m) => m.id), ...kept])];
