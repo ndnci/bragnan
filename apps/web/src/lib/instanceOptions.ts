@@ -58,7 +58,14 @@ export const OPTION_CARDS = {
   backups: ["backups"],
   wake: ["wake_phrase"],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
-  sandbox: ["browser_engine", "sandbox_programs", "sandbox_workshops", "sandbox_builds"],
+  sandbox: [
+    "browser_engine",
+    "own_browser",
+    "browser_camouflage",
+    "sandbox_programs",
+    "sandbox_workshops",
+    "sandbox_builds",
+  ],
   models: [
     "model_retries",
     "model_failover",
@@ -108,6 +115,7 @@ export const SERVICES: Record<
   },
   dropbox: { console: "https://www.dropbox.com/developers/apps", guide: "docs/operations/drives#dropbox" },
   oidc: { guide: "docs/operations/single-sign-on" },
+  own_browser: { guide: "docs/operations/sandbox#your-own-browser" },
   telegram: {
     console: "https://t.me/BotFather",
     guide: "docs/operations/chat-apps#telegram",

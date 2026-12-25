@@ -31,5 +31,8 @@ it, under the GNU Affero General Public License v3.0: a program of its own, that
 license is in the image, in /usr/share/doc/bragnan-browser-text, and its source at
 https://github.com/lightpanda-io/browser.
 
+The images of the browser contain Playwright (Copyright Microsoft Corporation) and Patchright, which is Playwright changed
+by its authors (https://github.com/Kaliiiiiiiiii-Vinyzu/patchright), both under the Apache License, Version 2.0.
+
 Google Chrome is in none of Bragnan's images: a server whose administrator chooses it downloads it from Google, under
 Google's terms.

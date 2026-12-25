@@ -278,6 +278,7 @@ impl Session {
             out: None,
             browser: false,
             engine: None,
+            own: None,
         };
         let session = sandbox
             .open_session(&req)

@@ -517,6 +517,9 @@ importers:
       jsqr:
         specifier: 1.4.0
         version: 1.4.0
+      patchright-core:
+        specifier: 1.66.0
+        version: 1.66.0
       playwright-core:
         specifier: 1.66.0
         version: 1.66.0
@@ -6055,6 +6058,11 @@ packages:
   parseurl@1.3.3:
     resolution: {integrity: sha512-CiyeOxFT/JZyN5m0z9PfXw4SCBJ6Sygz1Dpl0wqjlhDEGGBP1GnsUVEL0p63hoG1fcj3fHynXi9NYO4nWOL+qQ==}
     engines: {node: '>= 0.8'}
+
+  patchright-core@1.66.0:
+    resolution: {integrity: sha512-S5JdQ9Z/zsYtmR46cbW0LbDcr5xj/Tw5T/opek4vDofhjPZ3mswRInej4vdqbwUr7nHGUpRpHlhquTKn7m1B8w==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   path-exists@4.0.0:
     resolution: {integrity: sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==}
@@ -13879,6 +13887,8 @@ snapshots:
       pngjs: 3.4.0
 
   parseurl@1.3.3: {}
+
+  patchright-core@1.66.0: {}
 
   path-exists@4.0.0: {}
 

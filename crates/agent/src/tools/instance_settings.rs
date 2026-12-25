@@ -31,7 +31,12 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::SignIn => "signOn",
         Group::Messaging => "chatApps",
         Group::Limits if unit.id == "backups" => "server",
-        Group::Limits if unit.id.starts_with("sandbox_") => "instance",
+        Group::Limits
+            if unit.id.starts_with("sandbox_")
+                || matches!(unit.id, "browser_engine" | "own_browser" | "browser_camouflage") =>
+        {
+            "instance"
+        }
         Group::Limits => "retention",
         Group::Network if matches!(unit.id, "update_channel" | "auto_updates" | "install_count") => "updates",
         Group::Network => "network",

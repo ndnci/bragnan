@@ -975,7 +975,8 @@
           "full": "El más aceptado por los sitios. Puedes verlo en vivo y tomar el control, para iniciar sesión por ejemplo.",
           "light": "Ocupa menos en un servidor pequeño. Puedes verlo en vivo y tomar el control, pero más sitios lo rechazan o dibujan sus páginas de manera diferente.",
           "chrome": "El navegador propio de Google. Algunos sitios que rechazan a los demás lo aceptan; para la mayoría, nada cambia.",
-          "text": "El más rápido y el que menos ocupa. Lee páginas y rellena formularios, pero no dibuja nada: sin vista en vivo, sin capturas de pantalla, y nadie puede tomar el control para iniciar sesión o responder a un sitio que pide una persona."
+          "text": "El más rápido y el que menos ocupa. Lee páginas y rellena formularios, pero no dibuja nada: sin vista en vivo, sin capturas de pantalla, y nadie puede tomar el control para iniciar sesión o responder a un sitio que pide una persona.",
+          "own": "Uno que ya se ejecuta en otro lugar: Chrome en un ordenador tuyo, o un servicio que alquila navegadores. Los sitios ven su dirección, no la de este servidor. Los archivos que descarga se quedan donde están."
         },
         "recommended": "Recomendado",
         "recommendedInfo": "El que se ajusta a la memoria de este servidor.",
@@ -988,6 +989,19 @@
         "chromeTitle": "¿Usar Google Chrome?",
         "chromeAsk": "Este servidor lo descarga de Google, y se le aplican los términos de servicio de Google. Bragnan no tiene permitido distribuirlo por sí mismo.",
         "chromeConfirm": "Descargar y usar",
+        "ownTitle": "¿Usar tu propio navegador?",
+        "ownAsk": "Sus páginas salen por la red en la que está, no a través del filtro de este servidor. Quien ejecute ese navegador puede ver las páginas que abren los asistentes de todos aquí, y las cuentas que usan. Abre una ventana privada propia: lo que tengas abierto allí no se lee ni se modifica, y se rechazan las páginas de tu red privada.",
+        "ownConfirm": "Continuar",
+        "ownAddress": "Cambiar su dirección",
+        "ownForget": "Olvidar su dirección",
+        "ownForgetTitle": "¿Olvidar la dirección de tu propio navegador?",
+        "ownForgetAsk": "Se borra de este servidor, con la clave que pueda contener. El navegador en sí se deja como está. Para usarlo de nuevo, escribes su dirección otra vez.",
+        "camouflageHint": "Omite las marcas mediante las cuales un sitio ve que un programa controla el navegador. Más sitios se abren, entre ellos los motores de búsqueda; otros aún se niegan.",
+        "camouflageUnable": "Solo el navegador completo y Google Chrome pueden hacer esto.",
+        "camouflageTitle": "¿Ocultar que un programa controla el navegador?",
+        "camouflageAsk": "Algunos sitios prohíben los programas en sus términos de uso: pueden bloquear la dirección de este servidor o cerrar la cuenta con la que tu asistente inicia sesión. Depende de ti verificar que los sitios que utilizas lo permitan. Tu asistente nunca responde a una verificación que solicite una persona, no supera un inicio de sesión o un pago, y no insiste cuando se le niega.",
+        "camouflageConfirm": "Activar",
+        "camouflageOn": "Los sitios que prohíben los programas pueden bloquear la dirección de este servidor o cerrar la cuenta con la que tu asistente inicia sesión.",
         "ownImage": "Este servidor nombra la imagen de su navegador por sí mismo (BRAGNAN_SANDBOX_BROWSER_IMAGE), por lo que no hay otro que elegir aquí.",
         "try": "Pruébalo",
         "tryLater": "Su imagen aún no está en el servidor.",
@@ -1492,6 +1506,7 @@
       "invalid_country": "Elige un país de la lista.",
       "auth_failed": "El servidor rechazó este usuario y esta contraseña.",
       "unreachable": "El servidor no respondió en esta dirección.",
+      "needs_tls": "Esta dirección está en Internet, donde otros podrían leer lo que pasa: debe comenzar con wss:// o https://.",
       "tls": "No se pudo establecer una conexión segura.",
       "tls_required": "A este servidor hay que conectarse con TLS o STARTTLS.",
       "protocol": "El servidor respondió de forma inesperada.",
@@ -10896,7 +10911,24 @@
         "engine_full": "Navegador completo",
         "engine_light": "Navegador ligero",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Solo texto"
+        "engine_text": "Solo texto",
+        "engine_own": "Tu propio navegador"
+      },
+      "own_browser": {
+        "name": "Tu propio navegador",
+        "about": "Dónde está tu propio navegador, cuando es el elegido en ¿Qué navegador?",
+        "steps": [
+          "En ese ordenador, inicia Chrome para que pueda ser controlado, con un perfil guardado para esto. La guía tiene el comando para cada sistema.",
+          "Permite que solo este servidor lo alcance, a través de una red privada como Tailscale o WireGuard, o un túnel SSH. Nunca abras ese puerto a Internet: quien lo alcance controla el navegador.",
+          "Escribe su dirección aquí. Un servicio que alquila navegadores da una que comienza con wss://, con tu clave incluida."
+        ],
+        "address": "Dirección",
+        "addressHint": "Por ejemplo http://192.168.1.20:9222. Se mantiene cifrada, y solo se muestra su host después."
+      },
+      "browser_camouflage": {
+        "name": "Parecer menos un programa",
+        "about": "Omite las marcas mediante las cuales un sitio ve que un programa controla el navegador. Funciona con el navegador completo y Google Chrome. Los sitios que prohíben los programas en sus términos de uso pueden bloquear la dirección de este servidor o cerrar la cuenta con la que el asistente inicia sesión.",
+        "enabled": "Ocultar que un programa lo controla"
       },
       "sandbox_programs": {
         "name": "Programas y navegador",

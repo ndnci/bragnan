@@ -213,7 +213,7 @@ async fn an_administrator_chooses_the_browser() {
         let (s, v) = i.ask("GET", "/admin/sandbox", Value::Null).await;
         assert_eq!(s, StatusCode::OK);
         let all = v["controller"]["browsers"].as_array().unwrap().clone();
-        assert_eq!(all.len(), 4);
+        assert_eq!(all.len(), 5);
         let marked = all.iter().filter(|b| b[mark] == true);
         marked
             .map(|b| b["id"].as_str().unwrap().to_owned())

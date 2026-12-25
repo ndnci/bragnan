@@ -203,11 +203,23 @@ impl Shared {
         let allow = crate::sandbox_features::read_sites(&ctx.db, ctx.scope)
             .await
             .map_err(failed)?;
+        let elsewhere = self.access.client.browses_elsewhere();
         let chosen = match by {
             Some(_) => None,
             None => match ways::of(ctx, Use::Browser).await? {
-                Some(p) if !p.only_when_refused => Some(ways::open(&p, self.tunnels.as_ref()).await?),
-                _ => None,
+                Some(p) if p.only_when_refused => None,
+                // Its pages go out by the network it is on: nothing goes that way in place of the one that was
+                // asked for (ADR-0137).
+                Some(p) if elsewhere => {
+                    return Err(ToolError::Failed(format!(
+                        "This instance uses a browser of its own, which goes out by its own network and not by the \
+                         way out “{}”. The person can turn that way out off for the browser: [Ways out]({}).",
+                        p.label,
+                        ways::PLACE
+                    )));
+                }
+                Some(p) => Some(ways::open(&p, self.tunnels.as_ref()).await?),
+                None => None,
             },
         };
         let by = by.or(chosen.as_ref());
@@ -219,6 +231,7 @@ impl Shared {
             out: by.map(|t| Written::from(&t.out)),
             browser: true,
             engine: None,
+            own: None,
         };
         let opened = tokio::select! {
             r = self.access.client.open_session(&req) => r,
@@ -699,6 +712,7 @@ impl Shared {
         };
         let spare = match &taken {
             Some(_) => None,
+            None if self.access.client.browses_elsewhere() => None,
             None => ways::of(ctx, Use::Browser).await?.filter(|p| p.only_when_refused),
         };
         let Some(spare) = spare else {
@@ -1743,6 +1757,9 @@ impl Tool for BrowserTool {
                             (None, Some("too_large")) => {
                                 lines.push(format!("“{name}” is too large to keep (about 2.9 MB at most)"))
                             }
+                            (None, Some("own_browser")) => lines.push(format!(
+                                "“{name}” stayed on the computer of this instance's own browser: files do not come back from it"
+                            )),
                             _ => lines.push(format!("“{name}” failed to download")),
                         }
                     }

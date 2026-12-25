@@ -258,6 +258,14 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - Which browser that is (ADR-0153) is chosen by an administrator in a closed list, never by the model or a name of an
   image. Google Chrome is installed on the server by a fixed script, in a container that runs nothing of the assistant,
   from the package it downloads from `dl.google.com` over HTTPS; its image is made again every two weeks.
+- An administrator can have the browser leave out the marks of a program (ADR-0155): off at first, never turned on from a
+  conversation, with what the terms of sites put at stake said on the screen. It changes how the browser is driven, by
+  Patchright instead of Playwright, and nothing of its isolation, of the egress filter or of what is refused above.
+- Somebody's own browser (ADR-0154) runs outside the sandbox, at an address an administrator gives. The driver's network
+  reaches that address and nothing else, whatever the sites allowed. The pages do not pass the egress filter: the driver
+  refuses the sites that are not allowed and everything on the private network of that browser (by address, by name, and
+  by where a public name led), which relies on that browser's own word. Its owner sees what everyone's assistant opens;
+  the app says so before it is chosen. The address is a sealed secret; in clear only on a private network.
 - The live view (BR-002, ADR-0029) shows the run's browser to its owner only (row-level security
   on `browser_sessions`; API tokens refused). The person's input reaches the driver only while
   they hold the control lock (audited, ten minutes from their last input); it is checked again by

@@ -252,6 +252,16 @@ pub async fn controller_with_image(
     egress: Option<Egress>,
     browser: Option<String>,
 ) -> (SandboxClient, String, Docker) {
+    let browser = browser.map(|image| (image, Vec::new()));
+    controller_with_browsers(memory_mb, egress, browser).await
+}
+
+/// The same with Bragnan's other browsers beside it: their ID and their image, all there.
+pub async fn controller_with_browsers(
+    memory_mb: i64,
+    egress: Option<Egress>,
+    browser: Option<(String, Vec<(&str, String)>)>,
+) -> (SandboxClient, String, Docker) {
     // The controller logs why a run failed; print those warnings so a failed test shows its cause.
     let _ = tracing_subscriber::fmt()
         .with_max_level(tracing::Level::WARN)
@@ -260,12 +270,18 @@ pub async fn controller_with_image(
     let docker = Docker::new("/var/run/docker.sock");
     let image = image();
     ensure_image(&docker, &image).await;
-    let browser = browser.map(|image| Browser {
-        on_demand: Arc::new(crate::images::OnDemandImage::with_state(
+    let there = |image| {
+        Arc::new(crate::images::OnDemandImage::with_state(
             image,
             crate::images::ImageState::Ready,
-        )),
-        others: Vec::new(),
+        ))
+    };
+    let browser = browser.map(|(image, others)| Browser {
+        on_demand: there(image),
+        others: others
+            .into_iter()
+            .map(|(id, i)| (id.to_owned(), there(i)))
+            .collect(),
         recommended: String::new(),
         memory_bytes: 1536 << 20,
     });

@@ -16,6 +16,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex as StdMutex, PoisonError};
 use std::time::{Duration, Instant};
 
+use bragnan_core::browser_engines::{self, Address};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -45,8 +46,10 @@ pub const BROWSER_MAX_LIFE: Duration = Duration::from_secs(30 * 60);
 /// The same for a workshop (ADR-0090): its home stays, so nothing is lost when it closes.
 pub const IDLE_WORKSHOP: Duration = Duration::from_secs(10 * 60);
 pub const MAX_LIFE_WORKSHOP: Duration = Duration::from_secs(60 * 60);
-/// What a browser may be told: the language and the time zone it shows sites (ADR-0151).
-pub const BROWSER_ENV: [&str; 2] = ["BROWSER_LOCALE", "BROWSER_TIMEZONE"];
+/// Whether a browser that can leaves out the marks of a program (ADR-0155).
+pub const CAMOUFLAGE: &str = "BROWSER_CAMOUFLAGE";
+/// What a browser may be told: the language and the time zone it shows sites (ADR-0151), and that.
+pub const BROWSER_ENV: [&str; 3] = ["BROWSER_LOCALE", "BROWSER_TIMEZONE", CAMOUFLAGE];
 /// Longest wait for one answer, in seconds.
 pub const MAX_WAIT: u32 = 300;
 const DEFAULT_WAIT: u32 = 60;
@@ -77,6 +80,9 @@ pub struct SessionRequest {
     /// Which browser (ADR-0153). Nothing: the one whose image the sandbox was given.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub engine: Option<String>,
+    /// With the engine `own`, the address of that browser (ADR-0154): all the session can reach.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub own: Option<String>,
 }
 
 /// One message to the program.
@@ -141,7 +147,7 @@ pub fn validate(req: &SessionRequest) -> Result<Vec<(String, String)>, RunError>
             Ok(req.env.clone().into_iter().collect())
         } else {
             Err(invalid(
-                "A browser session takes no command, and only a language and a time zone.",
+                "A browser session takes no command, and only a language, a time zone and whether it hides that it is driven.",
             ))
         };
     }
@@ -176,6 +182,50 @@ pub fn validate(req: &SessionRequest) -> Result<Vec<(String, String)>, RunError>
         return Err(invalid("The environment is too large."));
     }
     Ok(env)
+}
+
+/// The address of somebody's own browser, when that is what is asked for (ADR-0154).
+fn own_browser(settings: &Settings, req: &SessionRequest) -> Result<Option<Address>, RunError> {
+    // Beside an image of the server's own choice, there is no other browser.
+    let chosen = settings.browser.as_ref().is_some_and(|b| !b.others.is_empty());
+    if !(req.browser && chosen && req.engine.as_deref() == Some(browser_engines::OWN)) {
+        return Ok(None);
+    }
+    let none = || RunError::Invalid("This instance's own browser has no address.".into());
+    let address = req.own.as_deref().and_then(Address::parse).ok_or_else(none)?;
+    if !req.network {
+        return Err(RunError::Invalid(
+            "This browser is reached through the network.".into(),
+        ));
+    }
+    Ok(Some(address))
+}
+
+/// What its driver can reach: that browser, wherever it is, and nothing else.
+fn only(a: &Address) -> Result<bragnan_net::proxy::Rules, RunError> {
+    bragnan_net::proxy::Rules::parse("", &format!("{}:{}", a.host, a.port))
+        .map_err(|_| RunError::Invalid("The address of this browser cannot be used.".into()))
+}
+
+/// What its driver is told besides: where it is, and the sites its pages may come from (every list has to
+/// allow one). Services of the server's private network are no sites of a browser that is elsewhere.
+fn own_env(a: &Address, sandbox: &[String], instance: Option<&[String]>) -> Vec<(String, String)> {
+    let sites = |list: &[String]| {
+        list.iter()
+            .map(|s| s.trim())
+            .filter(|s| !s.contains(':'))
+            .collect::<Vec<_>>()
+            .join(",")
+    };
+    let mut lists = vec![sites(sandbox)];
+    lists.extend(instance.map(sites));
+    [
+        ("BROWSER_ENGINE", browser_engines::OWN.to_owned()),
+        ("BROWSER_ADDRESS", a.written.clone()),
+        ("BROWSER_SITES", lists.join("|")),
+    ]
+    .map(|(k, v)| (k.to_owned(), v))
+    .into()
 }
 
 /// A session in progress.
@@ -258,7 +308,7 @@ impl Sessions {
         req: &SessionRequest,
         wait: Duration,
     ) -> Result<String, RunError> {
-        let env = validate(req)?;
+        let mut env = validate(req)?;
         let mut browser = String::new();
         if req.browser {
             let Some(image) = settings
@@ -273,6 +323,7 @@ impl Sessions {
             }
             browser.clone_from(&image.image);
         }
+        let own = own_browser(settings, req)?;
         let permit = tokio::time::timeout(wait, slots.clone().acquire_owned())
             .await
             .map_err(|_| RunError::Busy)?
@@ -284,7 +335,15 @@ impl Sessions {
             (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
             (true, Some(egress)) => {
                 let rules = egress.rules_for(req.allow.as_deref())?;
-                Some(runner::open_network(docker, egress, rules, req.out.clone(), &name).await?)
+                let (rules, out) = match &own {
+                    None => (rules, req.out.clone()),
+                    // Its pages do not come through here: the driver is told what the filter would have allowed.
+                    Some(a) => {
+                        env.extend(own_env(a, &egress.rules.sites(), req.allow.as_deref()));
+                        (Arc::new(only(a)?), None)
+                    }
+                };
+                Some(runner::open_network(docker, egress, rules, out, &name).await?)
             }
         };
         let spec = if req.browser {
@@ -576,6 +635,7 @@ mod tests {
             out: None,
             browser: false,
             engine: None,
+            own: None,
         }
     }
 
@@ -609,8 +669,9 @@ mod tests {
         let told = [
             ("BROWSER_LOCALE", "fr"),
             ("BROWSER_TIMEZONE", "America/Port-au-Prince"),
+            (CAMOUFLAGE, "1"),
         ];
-        assert_eq!(validate(&browser(&told)).map(|e| e.len()).ok(), Some(2));
+        assert_eq!(validate(&browser(&told)).map(|e| e.len()).ok(), Some(3));
         for bad in [
             ("BROWSER_LOCALE", "fr --no-proxy"),
             ("BROWSER_LOCALE", ""),

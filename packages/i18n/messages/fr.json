@@ -975,7 +975,8 @@
           "full": "Le mieux accepté par les sites. Vous pouvez le regarder en direct et prendre la main, pour vous connecter par exemple.",
           "light": "Prend moins de mémoire, pour un petit serveur. Vous pouvez le regarder en direct et prendre la main, mais plus de sites le refusent ou affichent leurs pages différemment.",
           "chrome": "Le navigateur de Google. Quelques sites qui refusent les autres l’acceptent ; pour la plupart, rien ne change.",
-          "text": "Le plus rapide et le moins gourmand. Il lit les pages et remplit les formulaires, mais n’affiche rien : pas de vue en direct, pas de captures d’écran, et personne ne peut prendre la main pour se connecter ou répondre à un site qui demande une personne."
+          "text": "Le plus rapide et le moins gourmand. Il lit les pages et remplit les formulaires, mais n’affiche rien : pas de vue en direct, pas de captures d’écran, et personne ne peut prendre la main pour se connecter ou répondre à un site qui demande une personne.",
+          "own": "Un navigateur qui tourne déjà ailleurs : Chrome sur l’un de vos ordinateurs, ou un service qui loue des navigateurs. Les sites voient son adresse, pas celle de ce serveur. Les fichiers qu’il télécharge restent là où il se trouve."
         },
         "recommended": "Recommandé",
         "recommendedInfo": "Celui qui correspond à la mémoire vive de ce serveur.",
@@ -988,6 +989,19 @@
         "chromeTitle": "Utiliser Google Chrome ?",
         "chromeAsk": "Ce serveur le télécharge depuis Google, et les conditions d’utilisation de Google s’appliquent. Bragnan n’est pas autorisé à le distribuer lui-même.",
         "chromeConfirm": "Télécharger et utiliser",
+        "ownTitle": "Utiliser votre propre navigateur ?",
+        "ownAsk": "Ses pages sortent par le réseau sur lequel il se trouve, sans passer par le filtre de ce serveur. Quiconque gère ce navigateur peut voir les pages que les assistants de tout le monde ici ouvrent, et les connexions qu’ils utilisent. Il ouvre une fenêtre privée qui lui est propre : ce que vous y avez ouvert n’est ni lu ni modifié, et les pages de votre réseau privé sont refusées.",
+        "ownConfirm": "Continuer",
+        "ownAddress": "Modifier son adresse",
+        "ownForget": "Oublier son adresse",
+        "ownForgetTitle": "Oublier l’adresse de votre propre navigateur ?",
+        "ownForgetAsk": "Elle est effacée de ce serveur, avec la clé qu’elle peut contenir. Le navigateur lui-même reste tel quel. Pour l’utiliser à nouveau, vous réécrivez son adresse.",
+        "camouflageHint": "Omet les marques par lesquelles un site détecte qu’un programme pilote le navigateur. Davantage de sites s’ouvrent, dont les moteurs de recherche ; d’autres refusent encore.",
+        "camouflageUnable": "Seuls le navigateur complet et Google Chrome peuvent le faire.",
+        "camouflageTitle": "Cacher qu’un programme pilote le navigateur ?",
+        "camouflageAsk": "Certains sites interdisent les programmes dans leurs conditions d’utilisation : ils peuvent bloquer l’adresse de ce serveur, ou fermer le compte avec lequel votre assistant se connecte. À vous de vérifier que les sites que vous utilisez l’autorisent. Votre assistant ne répond toujours pas à un test qui demande une personne, ne franchit pas une connexion ou un paiement, et n’insiste pas lorsqu’il est refusé.",
+        "camouflageConfirm": "Activer",
+        "camouflageOn": "Les sites qui interdisent les programmes peuvent bloquer l’adresse de ce serveur, ou fermer le compte avec lequel votre assistant se connecte.",
         "ownImage": "Ce serveur nomme lui-même l’image de son navigateur (BRAGNAN_SANDBOX_BROWSER_IMAGE), donc il n’y en a pas d’autre à choisir ici.",
         "try": "Essayer",
         "tryLater": "Son image n’est pas encore sur le serveur.",
@@ -1492,6 +1506,7 @@
       "invalid_country": "Choisissez un pays dans la liste.",
       "auth_failed": "Le serveur a refusé ce nom d’utilisateur et ce mot de passe.",
       "unreachable": "Le serveur n’a pas répondu à cette adresse.",
+      "needs_tls": "Cette adresse est sur Internet, où d’autres pourraient lire ce qui transite : elle doit commencer par wss:// ou https://.",
       "tls": "Impossible d’établir une connexion sécurisée.",
       "tls_required": "Ce serveur doit être joint avec TLS ou STARTTLS.",
       "protocol": "Le serveur a répondu de façon inattendue.",
@@ -10896,7 +10911,24 @@
         "engine_full": "Navigateur complet",
         "engine_light": "Navigateur léger",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Texte uniquement"
+        "engine_text": "Texte uniquement",
+        "engine_own": "Votre propre navigateur"
+      },
+      "own_browser": {
+        "name": "Votre propre navigateur",
+        "about": "Où se trouve votre propre navigateur, lorsqu’il est celui choisi dans Quel navigateur.",
+        "steps": [
+          "Sur cet ordinateur, démarrez Chrome de manière à pouvoir le piloter, avec un profil dédié. Le guide donne la commande pour chaque système.",
+          "Laissez ce serveur seul y accéder, via un réseau privé comme Tailscale ou WireGuard, ou un tunnel SSH. N’ouvrez jamais ce port sur Internet : quiconque y accède contrôle le navigateur.",
+          "Écrivez son adresse ici. Un service qui loue des navigateurs en donne une qui commence par wss://, avec votre clé dedans."
+        ],
+        "address": "Adresse",
+        "addressHint": "Par exemple http://192.168.1.20:9222. Elle est conservée chiffrée, et seul son hôte est affiché par la suite."
+      },
+      "browser_camouflage": {
+        "name": "Ressembler moins à un programme",
+        "about": "Omet les marques par lesquelles un site détecte qu’un programme pilote le navigateur. Fonctionne avec le navigateur complet et Google Chrome. Les sites qui interdisent les programmes dans leurs conditions d’utilisation peuvent bloquer l’adresse de ce serveur, ou fermer le compte avec lequel l’assistant se connecte.",
+        "enabled": "Cacher qu’un programme le pilote"
       },
       "sandbox_programs": {
         "name": "Programmes et navigateur",

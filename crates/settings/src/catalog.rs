@@ -131,6 +131,7 @@ impl Unit {
     /// without the password, a key or a check with another service. It gives the way to the others.
     pub fn from_chat(&self) -> bool {
         !self.sensitive
+            && self.accept() == Accept::Apply
             && matches!(self.group, Group::Limits | Group::Models)
             && self.fields.iter().all(|f| f.kind != Kind::Secret)
     }
@@ -1065,6 +1066,24 @@ pub const UNITS: &[Unit] = &[
         )
         .or(bragnan_core::browser_engines::AUTO)],
     ),
+    // Where somebody's own one is (ADR-0154). Often with a key in it: it is sealed whole.
+    alone(
+        "own_browser",
+        Group::Limits,
+        &[secret(
+            "address",
+            "BRAGNAN_SANDBOX_OWN_BROWSER",
+            "BRAGNAN_SANDBOX_OWN_BROWSER_FILE",
+        )
+        .required()],
+    ),
+    // Whether it hides that a program drives it (ADR-0155): the terms of some sites are at stake, so that is
+    // answered on its screen, where they are told.
+    alone(
+        "browser_camouflage",
+        Group::Limits,
+        &[field("enabled", "BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE", Kind::Toggle).or("false")],
+    ),
     alone(
         "sandbox_workshops",
         Group::Limits,
@@ -1178,6 +1197,7 @@ mod tests {
         }
         let chat = |id: &str| unit(id).is_some_and(Unit::from_chat);
         assert!(chat("max_upload") && chat("request_limits") && chat("learning"));
+        assert!(!chat("browser_camouflage"));
         assert!(!chat("trusted_proxies") && !chat("app_publishers") && !chat("oidc") && !chat("web_search"));
     }
 
@@ -1207,10 +1227,11 @@ mod tests {
                 Accept::Password => assert!(u.sensitive && !secret, "{}", u.id),
                 // Its screen asks for the password by itself when it must.
                 // Without a key: Signal, whose phone is linked there with a code to scan; Gotify, whose
-                // address is where people's notifications go; and whether this installation is counted,
-                // which is answered where it is explained.
+                // address is where people's notifications go; whether this installation is counted, and
+                // whether the browser hides that a program drives it, which are answered where they
+                // are explained.
                 Accept::Screen => assert!(
-                    secret || ["signal", "gotify", "install_count"].contains(&u.id),
+                    secret || ["signal", "gotify", "install_count", "browser_camouflage"].contains(&u.id),
                     "{} could be applied: say so in accept()",
                     u.id
                 ),
@@ -1235,7 +1256,8 @@ mod tests {
             let secrets = u.fields.iter().filter(|f| f.kind == Kind::Secret).count();
             // A Telegram, Discord, Viber or Zalo token names its bot, Slack's tokens their app, LINE's
             // their channel, a Google service account key its account, Expo's only goes to Expo,
-            // a key of a scientific source only to that source, and Together's only to Together.
+            // a key of a scientific source only to that source, Together's only to Together, and one's own
+            // browser is an address.
             let named = [
                 "telegram",
                 "discord",
@@ -1248,6 +1270,7 @@ mod tests {
                 "mobile_push",
                 "papers",
                 "together",
+                "own_browser",
             ];
             if secrets > 0 && !named.contains(&u.id) {
                 assert!(u.anchor.is_some(), "{}", u.id);

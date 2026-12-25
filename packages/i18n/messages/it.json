@@ -975,7 +975,8 @@
           "full": "Il più accettato dai siti. Puoi guardarlo in diretta e prenderne il controllo, ad esempio per accedere.",
           "light": "Occupa meno spazio su un server piccolo. Puoi guardarlo in diretta e prenderne il controllo, ma più siti lo rifiutano o visualizzano le pagine in modo diverso.",
           "chrome": "Il browser di Google. Alcuni siti che rifiutano gli altri lo accettano; per la maggior parte, nulla cambia.",
-          "text": "Il più veloce e quello che occupa meno spazio. Legge le pagine e compila i moduli, ma non visualizza nulla: niente vista in diretta, niente screenshot, e nessuno può prenderne il controllo per accedere o rispondere a un sito che richiede una persona."
+          "text": "Il più veloce e quello che occupa meno spazio. Legge le pagine e compila i moduli, ma non visualizza nulla: niente vista in diretta, niente screenshot, e nessuno può prenderne il controllo per accedere o rispondere a un sito che richiede una persona.",
+          "own": "Un browser che già gira altrove: Chrome su un tuo computer, o un servizio che noleggia browser. I siti vedono il suo indirizzo, non quello di questo server. I file che scarica restano dove si trova."
         },
         "recommended": "Consigliato",
         "recommendedInfo": "Quello adatto alla memoria di questo server.",
@@ -988,6 +989,19 @@
         "chromeTitle": "Usare Google Chrome?",
         "chromeAsk": "Questo server lo scarica da Google, e si applicano i termini di servizio di Google. Bragnan non è autorizzato a distribuirlo direttamente.",
         "chromeConfirm": "Scarica e usa",
+        "ownTitle": "Usare il tuo browser?",
+        "ownAsk": "Le sue pagine escono attraverso la rete in cui si trova, non attraverso il filtro di questo server. Chi gestisce quel browser può vedere le pagine che gli assistenti di tutti qui aprono e gli accessi che usano. Apre una finestra privata propria: ciò che hai aperto lì non viene né letto né modificato, e le pagine della tua rete privata vengono rifiutate.",
+        "ownConfirm": "Continua",
+        "ownAddress": "Cambia il suo indirizzo",
+        "ownForget": "Dimentica il suo indirizzo",
+        "ownForgetTitle": "Dimenticare l'indirizzo del tuo browser?",
+        "ownForgetAsk": "Viene cancellato da questo server, insieme alla chiave che potrebbe contenere. Il browser stesso rimane invariato. Per riutilizzarlo, riscrivi il suo indirizzo.",
+        "camouflageHint": "Omette i segni con cui un sito vede che un programma guida il browser. Più siti si aprono, tra cui i motori di ricerca; altri continuano a rifiutare.",
+        "camouflageUnable": "Solo il browser completo e Google Chrome possono farlo.",
+        "camouflageTitle": "Nascondere che un programma guida il browser?",
+        "camouflageAsk": "Alcuni siti vietano i programmi nei loro termini di utilizzo: potrebbero bloccare l'indirizzo di questo server o chiudere l'account con cui il tuo assistente accede. Sta a te verificare che i siti che utilizzi lo permettano. Il tuo assistente continua a non rispondere a un controllo che richiede una persona, non supera un accesso o un pagamento e non insiste quando viene rifiutato.",
+        "camouflageConfirm": "Attiva",
+        "camouflageOn": "I siti che vietano i programmi potrebbero bloccare l'indirizzo di questo server o chiudere l'account con cui il tuo assistente accede.",
         "ownImage": "Questo server assegna il nome all'immagine del proprio browser (BRAGNAN_SANDBOX_BROWSER_IMAGE), quindi non c'è altro da scegliere qui.",
         "try": "Provalo",
         "tryLater": "La sua immagine non è ancora sul server.",
@@ -1492,6 +1506,7 @@
       "invalid_country": "Scegli un paese dall'elenco.",
       "auth_failed": "Il server ha rifiutato questo nome utente e questa password.",
       "unreachable": "Il server non ha risposto a questo indirizzo.",
+      "needs_tls": "Questo indirizzo è su Internet, dove altri potrebbero leggere ciò che passa: deve iniziare con wss:// o https://.",
       "tls": "Non è stato possibile stabilire una connessione sicura.",
       "tls_required": "Questo server va raggiunto con TLS o STARTTLS.",
       "protocol": "Il server ha risposto in modo inatteso.",
@@ -10896,7 +10911,24 @@
         "engine_full": "Browser completo",
         "engine_light": "Browser leggero",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Solo testo"
+        "engine_text": "Solo testo",
+        "engine_own": "Il tuo browser"
+      },
+      "own_browser": {
+        "name": "Il tuo browser",
+        "about": "Dove si trova il tuo browser, quando è quello scelto in Quale browser.",
+        "steps": [
+          "Su quel computer, avvia Chrome in modo che possa essere guidato, con un profilo tenuto per questo scopo. La guida ha il comando per ogni sistema.",
+          "Lascia che solo questo server lo raggiunga, attraverso una rete privata come Tailscale o WireGuard, o un tunnel SSH. Non aprire mai quella porta a Internet: chiunque la raggiunga controlla il browser.",
+          "Scrivi qui il suo indirizzo. Un servizio che noleggia browser ne fornisce uno che inizia con wss://, con la tua chiave inclusa."
+        ],
+        "address": "Indirizzo",
+        "addressHint": "Ad esempio http://192.168.1.20:9222. Viene conservato crittografato e successivamente viene mostrato solo il suo host."
+      },
+      "browser_camouflage": {
+        "name": "Sembrare meno un programma",
+        "about": "Omette i segni con cui un sito vede che un programma guida il browser. Funziona con il browser completo e Google Chrome. I siti che vietano i programmi nei loro termini di utilizzo potrebbero bloccare l'indirizzo di questo server o chiudere l'account con cui l'assistente accede.",
+        "enabled": "Nascondere che un programma lo guida"
       },
       "sandbox_programs": {
         "name": "Programmi e browser",
