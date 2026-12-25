@@ -71,6 +71,23 @@ mod tests {
     }
 
     #[test]
+    fn the_launcher_of_linux_opens_the_options_in_every_language() {
+        let entry = include_str!("../linux.desktop");
+        let (app, action) = entry.split_once("[Desktop Action options]").unwrap();
+        assert!(app.contains("\nActions=options;\n"));
+        assert!(action.contains(&format!("\nExec={{{{exec}}}} {}\n", crate::OPTIONS)));
+        for (code, _) in CATALOGS {
+            let texts = catalog(code);
+            let name = texts.all["tray"]["settings"].as_str().unwrap();
+            let line = match *code {
+                "en" => format!("\nName={name}\n"),
+                code => format!("\nName[{code}]={name}\n"),
+            };
+            assert!(action.contains(&line), "{line}");
+        }
+    }
+
+    #[test]
     fn the_language_of_the_system_is_found() {
         for (system, code) in [
             ("fr-CA", "fr"),
