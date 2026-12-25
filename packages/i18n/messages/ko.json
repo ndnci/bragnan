@@ -11886,6 +11886,7 @@
       "memory_ingest": "메모리용 파일 읽는 중",
       "memory_install_model": "메모리 검색 모델 설치",
       "memory_sweep": "메모리 정리",
+      "models_refresh": "서비스가 제공하는 모델을 다시 읽는 중",
       "notify_deliver": "알림을 전송합니다",
       "people_birthdays": "생일을 확인합니다",
       "robot_step": "로봇 훈련",

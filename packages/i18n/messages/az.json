@@ -11886,6 +11886,7 @@
       "memory_ingest": "Yaddaş üçün faylın oxunması",
       "memory_install_model": "Yaddaş axtarış modelinin quraşdırılması",
       "memory_sweep": "Yaddaşın təmizlənməsi",
+      "models_refresh": "Xidmətlərinizin hansı modelləri təklif etdiyinin yenidən oxunması",
       "notify_deliver": "Bildirişlərin göndərilməsi",
       "people_birthdays": "Ad günlərinin axtarılması",
       "robot_step": "Robotun təlimi",

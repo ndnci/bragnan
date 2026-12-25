@@ -11886,6 +11886,7 @@
       "memory_ingest": "Lettura di un file per la memoria",
       "memory_install_model": "Installazione del modello di ricerca in memoria",
       "memory_sweep": "Pulizia della memoria",
+      "models_refresh": "Rileggere quali modelli offrono i tuoi servizi",
       "notify_deliver": "Invio notifiche",
       "people_birthdays": "Ricerca compleanni",
       "robot_step": "Addestramento di un robot",

@@ -11886,6 +11886,7 @@
       "memory_ingest": "Luetaan tiedostoa muistia varten",
       "memory_install_model": "Asennetaan muistihakumalli",
       "memory_sweep": "Siivotaan muistia",
+      "models_refresh": "Luet uudelleen, mitä malleja palvelusi tarjoavat",
       "notify_deliver": "Lähetetään ilmoituksia",
       "people_birthdays": "Etsitään syntymäpäiviä",
       "robot_step": "Koulutetaan robottia",

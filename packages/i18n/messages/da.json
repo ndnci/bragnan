@@ -11886,6 +11886,7 @@
       "memory_ingest": "Læsning af en fil til hukommelsen",
       "memory_install_model": "Installation af hukommelsessøgningsmodellen",
       "memory_sweep": "Oprydning i hukommelsen",
+      "models_refresh": "Læser igen, hvilke modeller dine tjenester tilbyder",
       "notify_deliver": "Afsendelse af notifikationer",
       "people_birthdays": "Søgning efter fødselsdage",
       "robot_step": "Træning af en robot",

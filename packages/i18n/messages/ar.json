@@ -11886,6 +11886,7 @@
       "memory_ingest": "قراءة ملف للذاكرة",
       "memory_install_model": "تثبيت نموذج بحث الذاكرة",
       "memory_sweep": "ترتيب الذاكرة",
+      "models_refresh": "إعادة قراءة النماذج التي تقدمها خدماتك",
       "notify_deliver": "إرسال الإشعارات",
       "people_birthdays": "البحث عن أعياد الميلاد",
       "robot_step": "تدريب روبوت",

@@ -11886,6 +11886,7 @@
       "memory_ingest": "为记忆读取文件",
       "memory_install_model": "安装记忆搜索模型",
       "memory_sweep": "整理记忆",
+      "models_refresh": "正在重新读取您的服务提供的模型",
       "notify_deliver": "发送通知",
       "people_birthdays": "查找生日",
       "robot_step": "训练机器人",

@@ -11886,6 +11886,7 @@
       "memory_ingest": "Läser en fil för minnet",
       "memory_install_model": "Installerar minnessökningsmodellen",
       "memory_sweep": "Städar minnet",
+      "models_refresh": "Läser igen vilka modeller dina tjänster erbjuder",
       "notify_deliver": "Skickar aviseringar",
       "people_birthdays": "Letar efter födelsedagar",
       "robot_step": "Tränar en robot",

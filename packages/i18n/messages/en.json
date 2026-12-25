@@ -11886,6 +11886,7 @@
       "memory_ingest": "Reading a file for the memory",
       "memory_install_model": "Installing the memory search model",
       "memory_sweep": "Tidying the memory",
+      "models_refresh": "Reading again which models your services offer",
       "notify_deliver": "Sending notifications",
       "people_birthdays": "Looking for birthdays",
       "robot_step": "Training a robot",

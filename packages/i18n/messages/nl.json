@@ -11886,6 +11886,7 @@
       "memory_ingest": "Een bestand lezen voor het geheugen",
       "memory_install_model": "Het geheugenzoekmodel installeren",
       "memory_sweep": "Het geheugen opruimen",
+      "models_refresh": "Opnieuw lezen welke modellen uw diensten aanbieden",
       "notify_deliver": "Meldingen verzenden",
       "people_birthdays": "Verjaardagen zoeken",
       "robot_step": "Een robot trainen",

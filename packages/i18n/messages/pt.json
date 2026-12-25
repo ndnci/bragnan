@@ -11886,6 +11886,7 @@
       "memory_ingest": "A ler um ficheiro para a memória",
       "memory_install_model": "A instalar o modelo de busca na memória",
       "memory_sweep": "A organizar a memória",
+      "models_refresh": "A ler novamente quais modelos os seus serviços oferecem",
       "notify_deliver": "A enviar notificações",
       "people_birthdays": "A procurar aniversários",
       "robot_step": "A treinar um robô",

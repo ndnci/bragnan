@@ -11886,6 +11886,7 @@
       "memory_ingest": "Bellek için bir dosyayı okuma",
       "memory_install_model": "Bellek arama modelini yükleme",
       "memory_sweep": "Belleği düzenleme",
+      "models_refresh": "Hizmetlerinizin hangi modelleri sunduğunu tekrar okuma",
       "notify_deliver": "Bildirim gönderme",
       "people_birthdays": "Doğum günlerini arama",
       "robot_step": "Bir robotu eğitme",

@@ -11886,6 +11886,7 @@
       "memory_ingest": "Leser en fil for minnet",
       "memory_install_model": "Installerer minnesøkmodellen",
       "memory_sweep": "Rydder i minnet",
+      "models_refresh": "Leser på nytt hvilke modeller tjenestene dine tilbyr",
       "notify_deliver": "Sender varsler",
       "people_birthdays": "Ser etter bursdager",
       "robot_step": "Trener en robot",
