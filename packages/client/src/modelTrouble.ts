@@ -19,10 +19,13 @@ export const MODEL_FAILURES = [
   "model_without_tools",
   "model_without_pictures",
 ] as const;
-export type ModelFailure = (typeof MODEL_FAILURES)[number];
+/** A model that wrote nothing at all, even asked again: Bragnan's own word, no provider said anything. */
+const NOTHING_SAID = "empty_response";
+export type ModelFailure = (typeof MODEL_FAILURES)[number] | typeof NOTHING_SAID;
 
 /** What a model failed at, or null for anything else that went wrong. */
 export function modelFailure(code: string | null | undefined): ModelFailure | null {
+  if (code === NOTHING_SAID) return NOTHING_SAID;
   return MODEL_FAILURES.find((f) => code === `provider_${f}`) ?? null;
 }
 
@@ -55,6 +58,11 @@ export function picturesUnseen(p: Record<string, unknown>): PicturesUnseen {
       }))
       .filter((o) => o.provider_id && o.model),
   };
+}
+
+/** Whether the provider said something of its own about this failure, worth reading as it came. */
+export function providerSaid(failure: ModelFailure | null): boolean {
+  return failure !== null && failure !== NOTHING_SAID;
 }
 
 /** A model as people call it: `deepseek/deepseek-v4.1-flash` is said without its maker, which it says itself. */

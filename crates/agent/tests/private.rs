@@ -3,6 +3,7 @@
 
 use bragnan_agent::activity;
 use bragnan_agent::board;
+use bragnan_agent::erase::erase;
 use bragnan_agent::executor::execute;
 use bragnan_agent::memory::Embedders;
 use bragnan_agent::private::{self, Private};
@@ -350,4 +351,83 @@ async fn private_mode_leaves_no_words_in_the_log_either() {
         .unwrap();
     private::sweep_mode(&db, 1).await.unwrap();
     assert_eq!(tables_with(&db, MARK).await, Vec::<String>::new());
+}
+
+#[tokio::test]
+async fn a_request_deleted_leaves_no_words_and_its_neighbours_stay() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+    let first = ask(&db, ada, "Three menus for the week", StartRun::default()).await;
+    let after = || StartRun {
+        conversation_id: Some(first.conversation_id),
+        ..Default::default()
+    };
+    let copy = ask(&db, ada, MARK, after()).await;
+    let last = ask(&db, ada, "And a list", after()).await;
+    sqlx::query(
+        "INSERT INTO notifications (id, tenant_id, user_id, kind, title, body, subject)
+         VALUES ($1, $2, $3, 'run.limit', 'Paused', $4, jsonb_build_object('kind', 'run', 'id', $5::uuid))",
+    )
+    .bind(Uuid::now_v7())
+    .bind(ada.tenant_id)
+    .bind(ada.user_id)
+    .bind(MARK)
+    .bind(copy.id)
+    .execute(db.system())
+    .await
+    .unwrap();
+
+    // Not somebody else's, and all of them or none.
+    let refused = erase(&db, bob, &[copy.id]).await.unwrap_err();
+    assert_eq!(refused.kind, ErrorKind::NotFound);
+    let refused = erase(&db, ada, &[copy.id, Uuid::now_v7()]).await.unwrap_err();
+    assert_eq!(refused.kind, ErrorKind::NotFound);
+    assert!(!tables_with(&db, MARK).await.is_empty());
+
+    // Said twice is once.
+    assert_eq!(erase(&db, ada, &[copy.id, copy.id]).await.unwrap(), 1);
+    assert_eq!(tables_with(&db, MARK).await, Vec::<String>::new());
+    let mut tx = db.scoped(ada).await.unwrap();
+    let kept: Vec<Uuid> = board::topic(&mut tx, last.id, None)
+        .await
+        .unwrap()
+        .requests
+        .iter()
+        .map(|r| r.run_id)
+        .collect();
+    assert_eq!(kept, [first.id, last.id]);
+    drop(tx);
+
+    // With nothing left, their conversation and their topic go too.
+    assert_eq!(erase(&db, ada, &[first.id, last.id]).await.unwrap(), 2);
+    let left: (i64, i64, i64) = sqlx::query_as(
+        "SELECT (SELECT count(*) FROM conversations), (SELECT count(*) FROM messages),
+                (SELECT count(*) FROM contexts)",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert_eq!(left, (0, 0, 0));
+}
+
+#[tokio::test]
+async fn a_request_at_work_is_not_deleted() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let over = ask(&db, ada, "Over", StartRun::default()).await;
+    let (busy, _) = runs::start(
+        &db,
+        ada,
+        StartRun {
+            text: "At work".into(),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    let refused = erase(&db, ada, &[over.id, busy.id]).await.unwrap_err();
+    assert_eq!(refused.kind, ErrorKind::Conflict);
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(runs::get(&mut tx, over.id).await.is_ok(), "all of them, or none");
 }

@@ -14,6 +14,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "remember"
         | "write_file"
         | "forget_memory"
+        | crate::erase::DELETE_REQUESTS
         | "rename_topic"
         | "save_person"
         | "create_task"

@@ -92,7 +92,11 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
                 onClick={() => onOpen(c.id)}
                 className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-line bg-transparent px-3 py-2 text-start text-inherit"
               >
-                <IconDeviceDesktop size={20} className="shrink-0 text-accent" aria-hidden="true" />
+                <IconDeviceDesktop
+                  size={20}
+                  className="mt-0.5 self-start shrink-0 text-accent"
+                  aria-hidden="true"
+                />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-medium [overflow-wrap:anywhere]">
                     {c.name ?? t("unnamed")}
