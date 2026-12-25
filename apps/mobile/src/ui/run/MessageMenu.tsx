@@ -4,6 +4,7 @@ import { Alert, Pressable, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { ApiError, unwrap } from "@bragnan/sdk";
+import { sayDeleted } from "@/deleted";
 import { useApi, useApp } from "@/state";
 import { Text } from "@/ui/Text";
 import { useFailure } from "../failure";
@@ -23,7 +24,7 @@ interface Action {
 }
 
 /** Deletes a request with its answer once the person has confirmed it. */
-function useDeleteRequest(run: string, onDeleted: () => void) {
+function useDeleteRequest(run: string, onDeleted?: () => void) {
   const t = useTranslations("shared.message");
   const tc = useTranslations("common");
   const api = useApi();
@@ -40,7 +41,8 @@ function useDeleteRequest(run: string, onDeleted: () => void) {
     for (const key of ["board", "topics", "topic"])
       void qc.invalidateQueries({ queryKey: [key], refetchType: key === "topic" ? "none" : "active" });
     qc.removeQueries({ queryKey: ["request", instance?.id, run] });
-    onDeleted();
+    sayDeleted(run);
+    onDeleted?.();
   };
   return () =>
     Alert.alert(t("sure"), t("about"), [
@@ -62,7 +64,7 @@ export function MessageMenu({
   /** It is not over. */
   busy: boolean;
   onCopy: () => void;
-  onDeleted: () => void;
+  onDeleted?: () => void;
   onClose: () => void;
 }) {
   const t = useTranslations("shared.message");

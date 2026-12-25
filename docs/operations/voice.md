@@ -9,7 +9,8 @@ ADR-0031.
 - **This server**: the voice service described here. Audio stays on your machine.
 - **A model provider**: one of the person's providers that can transcribe or speak (OpenAI, an
   OpenAI-compatible server, Gemini, Mistral). The provider bills it, and voice use is not
-  counted in budgets.
+  counted in budgets. A voice or a transcription model that OpenAI stops is replaced by
+  the one it recommends, without anything to change.
 
 The microphone of the message field works in two ways. **Click it** and it listens until you click **Finish**, however
 long you pause (five minutes at most with this server or a provider). **Hold it** and it listens while you hold. In
