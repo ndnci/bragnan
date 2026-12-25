@@ -6976,6 +6976,7 @@ test("settings: sections, theme and language", async () => {
     "People",
     "Support",
     "Assistant",
+    "Morning brief",
     "Models",
     "Voice",
     "Permissions",
