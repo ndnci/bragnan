@@ -124,7 +124,13 @@ mod tests {
 
     #[test]
     fn every_arrangement_is_drawn() {
-        let ids = |phone| -> Vec<&str> { drawn().iter().filter(|d| d.phone == phone).map(|d| d.id).collect() };
+        let ids = |phone| -> Vec<&str> {
+            drawn()
+                .iter()
+                .filter(|d| d.phone == phone)
+                .map(|d| d.id)
+                .collect()
+        };
         assert_eq!(ids(false), LAYOUTS);
         assert_eq!(ids(true), PHONES[1..]);
         for d in drawn() {

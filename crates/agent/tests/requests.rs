@@ -395,10 +395,11 @@ async fn the_assistant_suggests_arrangements_without_a_tool_and_leaves_nothing()
     assert_eq!(list(&db, ada, TopicsQuery::default()).await, (0, Vec::new()));
     let mut tx = db.scoped(ada).await.unwrap();
     assert!(private::kept(&mut tx).await.unwrap().is_empty());
-    let (layout,): (Option<String>,) = sqlx::query_as("SELECT preferences->>'layout' FROM users WHERE id = $1")
-        .bind(ada.user_id)
-        .fetch_one(&mut *tx)
-        .await
-        .unwrap();
+    let (layout,): (Option<String>,) =
+        sqlx::query_as("SELECT preferences->>'layout' FROM users WHERE id = $1")
+            .bind(ada.user_id)
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap();
     assert_eq!(layout, None, "the person chooses, not the model");
 }

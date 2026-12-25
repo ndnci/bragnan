@@ -5073,6 +5073,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/layouts/suggest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Asks the assistant which arrangements of the home screen suit what the person describes: a request of its
+         *     own, private, without a tool, that knows nothing of the person and changes nothing. Its answer is a list, one
+         *     line per arrangement: `- identifier: why it suits`, of `contracts/layouts.json`. Follow it, stop it and pay
+         *     for it as for any other; it is in no list, and deleted like private requests are.
+         */
+        post: operations["suggestLayouts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/pairings": {
         parameters: {
             query?: never;
@@ -13965,6 +13987,11 @@ export interface components {
             /** Format: uuid */
             workspace_id?: string | null;
         };
+        /**
+         * @description The screen an arrangement is looked for.
+         * @enum {string}
+         */
+        LayoutScreen: "wide" | "phone";
         /** @description What changes in what a request may use; what is left out stays. */
         LimitsRequest: {
             /**
@@ -18253,6 +18280,12 @@ export interface components {
         Subscriptions: {
             chatgpt: components["schemas"]["ChatgptPlanInfo"];
             openrouter: components["schemas"]["OpenRouterConnectInfo"];
+        };
+        SuggestLayoutsRequest: {
+            /** @description How the person would like their home screen, in their own words. */
+            question: string;
+            /** @description The screen it is for. */
+            screen?: components["schemas"]["LayoutScreen"];
         };
         /** @description A column of a table, from its first rows. */
         TableColumn: {
@@ -32634,6 +32667,53 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    suggestLayouts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuggestLayoutsRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
