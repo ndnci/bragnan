@@ -139,6 +139,35 @@ describe("previews", () => {
     expect(masked).toContain("enter this key: [two-step key]");
   });
 
+  it("finds a key in the middle of a sentence", () => {
+    for (const [text, key] of [
+      ["Your key is JBSW Y3DP EHPK 3PXP then press Next", "JBSW Y3DP EHPK 3PXP"],
+      ["type a JBSWY3DPEHPK3PXP on your phone", "JBSWY3DPEHPK3PXP"],
+      ["or jbsw-y3dp-ehpk-3pxp-jb Copy", "jbsw-y3dp-ehpk-3pxp-jb"],
+    ]) {
+      expect(twoFactorKeys(text), text).toEqual([key]);
+      expect(maskKeys(text)).toBe(text.replace(key, "[two-step key]"));
+    }
+  });
+
+  it("is never kept busy by what a page holds", () => {
+    // As in a font written in a page, then the worst that could be written on purpose.
+    for (const text of [
+      "ABCDEFGH".repeat(20_000) + "9",
+      "abcdefg2".repeat(20_000) + "_9",
+      "abcd ".repeat(40_000) + "9",
+      "a ".repeat(100_000) + "9",
+      "JBSW Y3DP ".repeat(20_000) + "!",
+      "jbsw-".repeat(40_000) + "9",
+    ]) {
+      const from = performance.now();
+      twoFactorKeys(text);
+      maskKeys(text);
+      showsKey(text);
+      expect(performance.now() - from, text.slice(0, 20)).toBeLessThan(2000);
+    }
+  });
+
   it("leaves ordinary words and numbers alone", () => {
     for (const text of [
       "internationalization and localization",
@@ -146,6 +175,8 @@ describe("previews", () => {
       "Order 2026-1234-5678",
       "Read the TERMS and CONDITIONS carefully",
       "abcdefghijklmnopqrstuvwxyz",
+      "I need 2345 more from them this week and that is all",
+      "We have 24 chairs with 3 more from last year",
     ]) {
       expect(twoFactorKeys(text), text).toEqual([]);
       expect(maskKeys(text)).toBe(text);

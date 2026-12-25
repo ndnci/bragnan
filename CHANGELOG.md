@@ -25,6 +25,8 @@ its Conventional Commits.
   the complete browser or Google Chrome leave those marks out. It is off at first, and Bragnan says before you turn it on what the
   terms of those sites put at stake. Checks that ask for a person are still handed to you.
 - Pictures of a page no longer cover ordinary sentences taken for two-step keys.
+- A page with a very long run of letters, such as a font written in it, no longer freezes the assistant's browser. Two-step keys in the
+  middle of a sentence are now hidden from the model too.
 
 ### Windows and QR codes
 - **Large windows open on the whole screen.** Administration, My Bragnan, Files, the details of an answer and the other large
