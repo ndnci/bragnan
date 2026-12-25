@@ -1790,7 +1790,8 @@
       "no_answer": "尚无要分享的回答。",
       "too_many_links": "您已有太多链接。请先停止一个不再需要的链接。",
       "feature_off": "此功能已在此处关闭。管理员可以在“管理”的“功能”中开启。",
-      "someone_else": "此任务属于其他人。"
+      "someone_else": "此任务属于其他人。",
+      "asks_too_much": "此服务请求Bragnan不提供的内容。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"

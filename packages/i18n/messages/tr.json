@@ -1790,7 +1790,8 @@
       "no_answer": "Henüz paylaşılacak bir cevap yok.",
       "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun.",
       "feature_off": "Bu özellik burada kapalı. Bir yönetici, Yönetim, Özellikler bölümünden açabilir.",
-      "someone_else": "Bu görev başka birine ait."
+      "someone_else": "Bu görev başka birine ait.",
+      "asks_too_much": "Bu hizmet, Bragnan'ın vermediği bir şey istiyor."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."

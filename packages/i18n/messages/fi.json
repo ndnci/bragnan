@@ -1790,7 +1790,8 @@
       "no_answer": "Jaettavaa vastausta ei ole vielä.",
       "too_many_links": "Sinulla on jo paljon linkkejä. Lopeta ensin yksi, jota et enää tarvitse.",
       "feature_off": "Tämä on poistettu käytöstä täällä. Ylläpitäjä voi ottaa sen käyttöön hallinnassa, ominaisuuksissa.",
-      "someone_else": "Tämä tehtävä kuuluu jollekin toiselle."
+      "someone_else": "Tämä tehtävä kuuluu jollekin toiselle.",
+      "asks_too_much": "Tämä palvelu pyytää jotain, mitä Bragnan ei anna."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."

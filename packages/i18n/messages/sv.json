@@ -1790,7 +1790,8 @@
       "no_answer": "Det finns inget svar att dela än.",
       "too_many_links": "Du har redan många länkar. Stoppa en du inte längre behöver först.",
       "feature_off": "Detta är avstängt här. En administratör kan slå på det under Administration, Funktioner.",
-      "someone_else": "Denna uppgift tillhör någon annan."
+      "someone_else": "Denna uppgift tillhör någon annan.",
+      "asks_too_much": "Denna tjänst ber om något som Bragnan inte ger."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."

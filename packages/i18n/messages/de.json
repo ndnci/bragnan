@@ -1790,7 +1790,8 @@
       "no_answer": "Es gibt noch keine Antwort zum Teilen.",
       "too_many_links": "Du hast bereits viele Links. Beende zuerst einen, den du nicht mehr benötigst.",
       "feature_off": "Dies ist hier ausgeschaltet. Ein Administrator kann es in Administration, Funktionen einschalten.",
-      "someone_else": "Diese Aufgabe gehört jemand anderem."
+      "someone_else": "Diese Aufgabe gehört jemand anderem.",
+      "asks_too_much": "Dieser Dienst verlangt etwas, das Bragnan nicht gibt."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."

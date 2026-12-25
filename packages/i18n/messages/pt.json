@@ -1790,7 +1790,8 @@
       "no_answer": "Ainda não há resposta para partilhar.",
       "too_many_links": "Já tem muitos links. Pare primeiro um de que já não precisa.",
       "feature_off": "Isso está desativado aqui. Um administrador pode ativá-lo em Administração, Recursos.",
-      "someone_else": "Esta tarefa pertence a outra pessoa."
+      "someone_else": "Esta tarefa pertence a outra pessoa.",
+      "asks_too_much": "Este serviço pede algo que o Bragnan não fornece."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
