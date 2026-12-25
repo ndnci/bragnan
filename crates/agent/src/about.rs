@@ -605,7 +605,11 @@ mod tests {
                 _ => continue,
             };
             // Where the account's sections start, and the pages read without an account.
-            if ["/account", "/login", "/setup", "/invite", "/import", "/connect", "/shared"].contains(&first) {
+            if [
+                "/account", "/login", "/setup", "/invite", "/import", "/connect", "/shared",
+            ]
+            .contains(&first)
+            {
                 continue;
             }
             if !known(first) {
