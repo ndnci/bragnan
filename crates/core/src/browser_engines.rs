@@ -31,6 +31,9 @@ pub struct Engine {
     pub recommended_from_mb: Option<i64>,
     /// Its image is made on the server from the complete one: its license does not let Bragnan give it away.
     pub made_here: bool,
+    /// It can be driven without the marks a program leaves (ADR-0155).
+    #[serde(default)]
+    pub camouflage: bool,
     /// It runs elsewhere: what is here only drives it.
     #[serde(default)]
     pub remote: bool,

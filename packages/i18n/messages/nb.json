@@ -995,6 +995,12 @@
         "ownForget": "Glem adressen",
         "ownForgetTitle": "Glem adressen til din egen nettleser?",
         "ownForgetAsk": "Den slettes fra denne serveren, sammen med nøkkelen den måtte ha. Selve nettleseren forblir uendret. For å bruke den igjen, skriver du inn adressen på nytt.",
+        "camouflageHint": "Utelater merkene som et nettsted ser at et program styrer nettleseren. Flere nettsteder åpner seg, inkludert søkemotorer; andre nekter fortsatt.",
+        "camouflageUnable": "Bare den komplette nettleseren og Google Chrome kan gjøre dette.",
+        "camouflageTitle": "Skjule at et program styrer nettleseren?",
+        "camouflageAsk": "Noen nettsteder forbyr programmer i sine bruksvilkår: de kan blokkere denne serverens adresse, eller stenge kontoen assistenten din logger inn med. Det er opp til deg å sjekke at nettstedene du bruker tillater det. Assistenten din svarer fortsatt aldri på en sjekk som ber om en person, kommer ikke forbi en innlogging eller betaling, og insisterer ikke når den blir avvist.",
+        "camouflageConfirm": "Slå på",
+        "camouflageOn": "Nettsteder som forbyr programmer kan blokkere denne serverens adresse, eller stenge kontoen assistenten din logger inn med.",
         "ownImage": "Denne serveren navngir bildet av nettleseren sin selv (BRAGNAN_SANDBOX_BROWSER_IMAGE), så det er ingen andre å velge her.",
         "try": "Prøv den",
         "tryLater": "Bildet er ikke på serveren ennå.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Adresse",
         "addressHint": "For eksempel http://192.168.1.20:9222. Den lagres kryptert, og bare verten vises etterpå."
+      },
+      "browser_camouflage": {
+        "name": "Se mindre ut som et program",
+        "about": "Utelater merkene som et nettsted ser at et program styrer nettleseren. Fungerer med den komplette nettleseren og Google Chrome. Nettsteder som forbyr programmer i sine bruksvilkår kan blokkere denne serverens adresse, eller stenge kontoen assistenten logger inn med.",
+        "enabled": "Skjule at et program styrer den"
       },
       "sandbox_programs": {
         "name": "Programmer og nettleser",

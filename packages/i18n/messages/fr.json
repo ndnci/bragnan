@@ -995,6 +995,12 @@
         "ownForget": "Oublier son adresse",
         "ownForgetTitle": "Oublier l’adresse de votre propre navigateur ?",
         "ownForgetAsk": "Elle est effacée de ce serveur, avec la clé qu’elle peut contenir. Le navigateur lui-même reste tel quel. Pour l’utiliser à nouveau, vous réécrivez son adresse.",
+        "camouflageHint": "Omet les marques par lesquelles un site détecte qu’un programme pilote le navigateur. Davantage de sites s’ouvrent, dont les moteurs de recherche ; d’autres refusent encore.",
+        "camouflageUnable": "Seuls le navigateur complet et Google Chrome peuvent le faire.",
+        "camouflageTitle": "Cacher qu’un programme pilote le navigateur ?",
+        "camouflageAsk": "Certains sites interdisent les programmes dans leurs conditions d’utilisation : ils peuvent bloquer l’adresse de ce serveur, ou fermer le compte avec lequel votre assistant se connecte. À vous de vérifier que les sites que vous utilisez l’autorisent. Votre assistant ne répond toujours pas à un test qui demande une personne, ne franchit pas une connexion ou un paiement, et n’insiste pas lorsqu’il est refusé.",
+        "camouflageConfirm": "Activer",
+        "camouflageOn": "Les sites qui interdisent les programmes peuvent bloquer l’adresse de ce serveur, ou fermer le compte avec lequel votre assistant se connecte.",
         "ownImage": "Ce serveur nomme lui-même l’image de son navigateur (BRAGNAN_SANDBOX_BROWSER_IMAGE), donc il n’y en a pas d’autre à choisir ici.",
         "try": "Essayer",
         "tryLater": "Son image n’est pas encore sur le serveur.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Adresse",
         "addressHint": "Par exemple http://192.168.1.20:9222. Elle est conservée chiffrée, et seul son hôte est affiché par la suite."
+      },
+      "browser_camouflage": {
+        "name": "Ressembler moins à un programme",
+        "about": "Omet les marques par lesquelles un site détecte qu’un programme pilote le navigateur. Fonctionne avec le navigateur complet et Google Chrome. Les sites qui interdisent les programmes dans leurs conditions d’utilisation peuvent bloquer l’adresse de ce serveur, ou fermer le compte avec lequel l’assistant se connecte.",
+        "enabled": "Cacher qu’un programme le pilote"
       },
       "sandbox_programs": {
         "name": "Programmes et navigateur",

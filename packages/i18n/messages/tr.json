@@ -995,6 +995,12 @@
         "ownForget": "Adresini unut",
         "ownForgetTitle": "Kendi tarayıcınızın adresini unutmak mı istiyorsunuz?",
         "ownForgetAsk": "Bu sunucudan, sahip olabileceği anahtarla birlikte silinir. Tarayıcının kendisi olduğu gibi bırakılır. Tekrar kullanmak için adresini yeniden yazarsınız.",
+        "camouflageHint": "Bir sitenin tarayıcıyı bir programın yönettiğini görmesini sağlayan işaretleri kaldırır. Daha fazla site açılır, arama motorları da dahil; diğerleri hala reddeder.",
+        "camouflageUnable": "Bunu yalnızca tam tarayıcı ve Google Chrome yapabilir.",
+        "camouflageTitle": "Tarayıcıyı bir programın yönettiği gizlensin mi?",
+        "camouflageAsk": "Bazı siteler, kullanım koşullarında programları yasaklar: bu sunucunun adresini engelleyebilir veya asistanınızın oturum açtığı hesabı kapatabilirler. Kullandığınız sitelerin buna izin verip vermediğini kontrol etmek size kalmıştır. Asistanınız yine de bir kişi isteyen bir kontrolü yanıtlamaz, bir oturum açma veya ödemenin ötesine geçmez ve reddedildiğinde ısrar etmez.",
+        "camouflageConfirm": "Aç",
+        "camouflageOn": "Programları yasaklayan siteler, bu sunucunun adresini engelleyebilir veya asistanınızın oturum açtığı hesabı kapatabilir.",
         "ownImage": "Bu sunucu tarayıcısının görüntüsünü kendisi adlandırır (BRAGNAN_SANDBOX_BROWSER_IMAGE), bu nedenle burada seçilebilecek başka bir şey yok.",
         "try": "Dene",
         "tryLater": "Görüntüsü henüz sunucuda değil.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Adres",
         "addressHint": "Örneğin http://192.168.1.20:9222. Şifreli olarak saklanır ve sonrasında yalnızca ana bilgisayarı gösterilir."
+      },
+      "browser_camouflage": {
+        "name": "Daha az program gibi görün",
+        "about": "Bir sitenin tarayıcıyı bir programın yönettiğini görmesini sağlayan işaretleri kaldırır. Tam tarayıcı ve Google Chrome ile çalışır. Kullanım koşullarında programları yasaklayan siteler, bu sunucunun adresini engelleyebilir veya asistanın oturum açtığı hesabı kapatabilir.",
+        "enabled": "Bir programın yönettiğini gizle"
       },
       "sandbox_programs": {
         "name": "Programlar ve tarayıcı",

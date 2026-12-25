@@ -353,6 +353,18 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
 - **Try it** starts the browser in use and shows what a site sees of it: its name, its language, its time zone, and
   whether it says that a program drives it. It opens no site.
 
+### Hiding that a program drives it
+
+A page can see that a program drives the browser, and some sites refuse on that alone. **Look less like a program**, under
+the list of browsers, leaves these marks out (design: ADR-0155). It is off unless an administrator turns it on.
+
+- It works with the **complete browser** and **Google Chrome**. Nothing more is downloaded.
+- The browser still says what it is. Nothing is made up about it, or about the computer.
+- **Weigh this first**: the terms of many sites forbid programs. They may block the address of your server, or close the
+  account the assistant signs in with.
+- It changes nothing for sites that refuse the address of your server: [your own browser](#your-own-browser) does.
+- The assistant still hands you a check that asks for a person, does not get past a sign-in or a payment, and does not insist.
+
 ### Your own browser
 
 One that already runs elsewhere (design: ADR-0154): Chrome on a computer at home, whose address sites know, or a service
@@ -392,6 +404,8 @@ What to know before:
   and dashboards do.
 - **Whoever runs that browser can see** the pages everybody's assistant opens on this instance, and their sign-ins.
 - Each request has a private window of its own. What you have open there is neither read nor changed.
+- **Sites without encryption** (`http://`) do not open: Chrome refuses them in private windows. If you need one, start it with
+  `--disable-features=HttpsFirstModeIncognito` too.
 - Files it downloads stay where it is: the assistant says so. Sending it a file works.
 - A person's [way out](../guide/ways-out.md) does not apply to it: their assistant says so, rather than going out by another way.
 - An address on the Internet has to start with `wss://` or `https://`. The whole address is encrypted, as it often holds

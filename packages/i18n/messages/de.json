@@ -995,6 +995,12 @@
         "ownForget": "Adresse vergessen",
         "ownForgetTitle": "Die Adresse deines eigenen Browsers vergessen?",
         "ownForgetAsk": "Die Adresse wird von diesem Server gelöscht, zusammen mit dem Schlüssel, den sie möglicherweise enthält. Der Browser selbst bleibt unverändert. Um ihn wieder zu verwenden, gib seine Adresse erneut ein.",
+        "camouflageHint": "Lässt die Merkmale weg, an denen eine Seite erkennt, dass ein Programm den Browser steuert. Mehr Seiten öffnen sich, darunter Suchmaschinen; andere verweigern weiterhin.",
+        "camouflageUnable": "Nur der vollständige Browser und Google Chrome können dies tun.",
+        "camouflageTitle": "Verbergen, dass ein Programm den Browser steuert?",
+        "camouflageAsk": "Manche Seiten verbieten Programme in ihren Nutzungsbedingungen: Sie können die Adresse dieses Servers blockieren oder das Konto schließen, mit dem sich dein Assistent anmeldet. Es liegt an dir zu prüfen, ob die von dir genutzten Seiten dies erlauben. Dein Assistent beantwortet weiterhin keine Überprüfung, die nach einer Person fragt, kommt nicht über eine Anmeldung oder Zahlung hinaus und besteht nicht darauf, wenn er abgewiesen wird.",
+        "camouflageConfirm": "Einschalten",
+        "camouflageOn": "Seiten, die Programme verbieten, können die Adresse dieses Servers blockieren oder das Konto schließen, mit dem sich dein Assistent anmeldet.",
         "ownImage": "Dieser Server benennt das Image seines Browsers selbst (BRAGNAN_SANDBOX_BROWSER_IMAGE), daher gibt es hier keine andere Auswahl.",
         "try": "Ausprobieren",
         "tryLater": "Sein Image ist noch nicht auf dem Server.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Adresse",
         "addressHint": "Zum Beispiel http://192.168.1.20:9222. Sie wird verschlüsselt gespeichert, und danach wird nur der Host angezeigt."
+      },
+      "browser_camouflage": {
+        "name": "Weniger wie ein Programm aussehen",
+        "about": "Lässt die Merkmale weg, an denen eine Seite erkennt, dass ein Programm den Browser steuert. Funktioniert mit dem vollständigen Browser und Google Chrome. Seiten, die Programme in ihren Nutzungsbedingungen verbieten, können die Adresse dieses Servers blockieren oder das Konto schließen, mit dem sich der Assistent anmeldet.",
+        "enabled": "Verbergen, dass ein Programm es steuert"
       },
       "sandbox_programs": {
         "name": "Programme und Browser",

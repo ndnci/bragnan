@@ -63,6 +63,14 @@ for (const [net, bits] of /** @type {[string, number][]} */ ([
 const INTERNET6 = new BlockList();
 INTERNET6.addSubnet("2000::", 3, "ipv6");
 
+/**
+ * Whether Chrome itself kept a page that is not encrypted: it does in its private windows, where one's own browser
+ * opens everything (ADR-0154). @param {string} url @param {string} said
+ */
+export function refusedInClear(url, said) {
+  return url.startsWith("http:") && said.includes("ERR_BLOCKED_BY_CLIENT");
+}
+
 /** Whether an address belongs to a home, an office or the computer itself. @param {string} ip */
 export function isInside(ip) {
   const bare = ip.replace(/^\[|\]$/g, "");

@@ -32,6 +32,7 @@ import {
   contentType,
   fileName,
   isInside,
+  refusedInClear,
   keptFrom,
   KEY_TEXT,
   maskKeys,
@@ -62,6 +63,7 @@ const browser = await startBrowser(engine, {
   proxy,
   locale,
   timezone: process.env.BROWSER_TIMEZONE || "UTC",
+  camouflage: process.env.BROWSER_CAMOUFLAGE === "1",
 }).catch(async (e) => {
   if (!engine.remote) throw e;
   // Somebody's own browser is off, or its address changed: said to whoever asks, rather than a driver that
@@ -571,6 +573,12 @@ const methods = {
     const p = params.new_tab === true ? await context.newPage() : await page();
     const response = await p.goto(url, { waitUntil: "domcontentloaded" }).catch((e) => {
       if (kept) sayKept();
+      if (engine.remote && refusedInClear(url, String(e)))
+        throw refusal(
+          "This instance's own browser does not open sites without encryption (http) in a private window. " +
+            "The guide of the code sandbox says how to start it so that it does.",
+          "not_encrypted",
+        );
       throw e;
     });
     await looked;

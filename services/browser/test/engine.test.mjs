@@ -1,11 +1,11 @@
 // @ts-check
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { contextOf, engineOf, lightpandaArguments } from "../src/engine.mjs";
+import { contextOf, engineOf, launcherOf, lightpandaArguments } from "../src/engine.mjs";
 import { addressOf, headFor, hostOf } from "../src/own.mjs";
-import { isInside, keptFrom, siteLists, versionOf } from "../src/rules.mjs";
+import { isInside, keptFrom, refusedInClear, siteLists, versionOf } from "../src/rules.mjs";
 
-/** @type {{ engines: { id: string, browser: string, draws: boolean }[] }} */
+/** @type {{ engines: { id: string, browser: string, draws: boolean, camouflage?: boolean }[] }} */
 const list = JSON.parse(
   readFileSync(new URL("../../../contracts/browser-engines.json", import.meta.url), "utf8"),
 );
@@ -25,6 +25,26 @@ describe("the browser of the image", () => {
     expect(contextOf(engineOf("full"), "fr-FR").screen).toBeDefined();
     expect(contextOf(engineOf("light"), "fr-FR").screen).toBeUndefined();
     expect(contextOf(engineOf("light"), "fr-FR").locale).toBe("fr-FR");
+  });
+
+  it("hides that it is driven only when that was asked for, and only where it can", () => {
+    const p = { proxy: undefined, locale: "fr-FR", timezone: "Europe/Paris" };
+    for (const e of list.engines) {
+      const usual = launcherOf(engineOf(e.id), p);
+      expect(launcherOf(engineOf(e.id), { ...p, camouflage: false }), e.id).toBe(usual);
+      expect(launcherOf(engineOf(e.id), { ...p, camouflage: true }) !== usual, e.id).toBe(!!e.camouflage);
+    }
+  });
+
+  it("is the same Chromium whatever drives it", () => {
+    const of = (/** @type {string} */ name) => {
+      const at = new URL(`../node_modules/${name}/browsers.json`, import.meta.url);
+      /** @type {{ browsers: { name: string, revision: string }[] }} */
+      const all = JSON.parse(readFileSync(at, "utf8"));
+      return all.browsers.find((b) => b.name === "chromium")?.revision;
+    };
+    expect(of("patchright-core")).toBeDefined();
+    expect(of("patchright-core")).toBe(of("playwright-core"));
   });
 
   it("starts Lightpanda for itself only, through the filter of the sandbox", () => {
@@ -84,6 +104,13 @@ describe("somebody's own browser", () => {
       "http://0x7f.1/",
     ])
       expect(keptFrom(url, all), url).toBe("private_network");
+  });
+
+  it("says when Chrome itself refuses a page without encryption", () => {
+    const said = "page.goto: net::ERR_BLOCKED_BY_CLIENT at http://example.org/";
+    expect(refusedInClear("http://example.org/", said)).toBe(true);
+    expect(refusedInClear("https://example.org/", said)).toBe(false);
+    expect(refusedInClear("http://example.org/", "net::ERR_NAME_NOT_RESOLVED")).toBe(false);
   });
 
   it("keeps to the sites that every list allows", () => {

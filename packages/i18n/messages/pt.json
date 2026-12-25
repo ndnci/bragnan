@@ -995,6 +995,12 @@
         "ownForget": "Esquecer o seu endereço",
         "ownForgetTitle": "Esquecer o endereço do seu próprio navegador?",
         "ownForgetAsk": "É apagado deste servidor, com a chave que pode conter. O navegador em si permanece como está. Para o voltar a utilizar, escreva o seu endereço novamente.",
+        "camouflageHint": "Omite as marcas pelas quais um site vê que um programa controla o navegador. Mais sites abrem, incluindo motores de busca; outros ainda recusam.",
+        "camouflageUnable": "Apenas o navegador completo e o Google Chrome podem fazer isso.",
+        "camouflageTitle": "Ocultar que um programa controla o navegador?",
+        "camouflageAsk": "Alguns sites proíbem programas nos seus termos de uso: eles podem bloquear o endereço deste servidor ou fechar a conta com a qual o seu assistente inicia sessão. Cabe-lhe verificar se os sites que utiliza permitem isso. O seu assistente continua a não responder a uma verificação que pede uma pessoa, não ultrapassa um início de sessão ou pagamento e não insiste quando é recusado.",
+        "camouflageConfirm": "Ativar",
+        "camouflageOn": "Sites que proíbem programas podem bloquear o endereço deste servidor ou fechar a conta com a qual o seu assistente inicia sessão.",
         "ownImage": "Este servidor nomeia a imagem do seu próprio navegador (BRAGNAN_SANDBOX_BROWSER_IMAGE), então não há outro para escolher aqui.",
         "try": "Experimentar",
         "tryLater": "A sua imagem ainda não está no servidor.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Endereço",
         "addressHint": "Por exemplo http://192.168.1.20:9222. É mantido encriptado, e apenas o seu anfitrião é mostrado depois."
+      },
+      "browser_camouflage": {
+        "name": "Parecer menos um programa",
+        "about": "Omite as marcas pelas quais um site vê que um programa controla o navegador. Funciona com o navegador completo e o Google Chrome. Sites que proíbem programas nos seus termos de uso podem bloquear o endereço deste servidor ou fechar a conta com a qual o assistente inicia sessão.",
+        "enabled": "Ocultar que um programa o controla"
       },
       "sandbox_programs": {
         "name": "Programas e navegador",

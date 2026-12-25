@@ -1,10 +1,11 @@
 "use client";
 
-import { Alert, Button, Loader, Radio } from "@mantine/core";
-import { IconInfoCircle } from "@tabler/icons-react";
+import { Alert, Button, Loader, Radio, Switch } from "@mantine/core";
+import { IconAlertTriangle, IconInfoCircle } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import {
+  type InstanceSetting,
   type SandboxBrowser,
   useInstanceSettings,
   useRemoveInstanceSetting,
@@ -34,6 +35,7 @@ export function SandboxBrowsers({ browsers }: { browsers: SandboxBrowser[] }) {
   const settings = (useInstanceSettings().data?.groups ?? []).flatMap((g) => (g.by_host ? [] : g.settings));
   const unit = settings.find((u) => u.id === "browser_engine");
   const own = settings.find((u) => u.id === "own_browser");
+  const camouflage = settings.find((u) => u.id === "browser_camouflage");
   /** The address of one's own browser is being written: to use it once it is there, or only to change it. */
   const [writing, setWriting] = useState<"use" | "change" | null>(null);
   const shown = browsers.filter((b) => known(b.id));
@@ -126,6 +128,7 @@ export function SandboxBrowsers({ browsers }: { browsers: SandboxBrowser[] }) {
         onSaved={() => writing === "use" && take("own")}
         onClose={() => setWriting(null)}
       />
+      {camouflage && <Camouflage setting={camouflage} used={shown.find((b) => b.used)} />}
       <Try ready={shown.some((b) => b.used && b.image.state === "ready")} />
     </section>
   );
@@ -196,6 +199,60 @@ function Choice({
           <Loader size="xs" />
           {t(b.made_here ? "making" : "downloading")}
         </p>
+      )}
+    </div>
+  );
+}
+
+/** Whether the browser hides from sites that a program drives it (ADR-0155), and what that puts at stake. */
+function Camouflage({ setting, used }: { setting: InstanceSetting; used?: SandboxBrowser }) {
+  const t = useTranslations("settings.sandbox.browsers");
+  const names = useTranslations("options.units.browser_camouflage");
+  const notify = useNotify();
+  const save = useSaveInstanceSetting();
+  const on = setting.fields[0]?.value === "true";
+  const able = used?.camouflage ?? false;
+  const change = async (to: boolean) => {
+    if (
+      to &&
+      !(await confirmAction({
+        title: t("camouflageTitle"),
+        message: t("camouflageAsk"),
+        confirmLabel: t("camouflageConfirm"),
+        danger: false,
+      }))
+    )
+      return;
+    save.mutate(
+      { unit: setting.id, values: { enabled: String(to) } },
+      { onSuccess: () => notify.saved(), onError: notify.error },
+    );
+  };
+  return (
+    <div className="flex flex-col gap-2">
+      <DisabledReason className="self-start" reason={able || on ? null : t("camouflageUnable")}>
+        <Switch
+          checked={on}
+          disabled={save.isPending || !(able || on)}
+          label={names("name")}
+          description={t("camouflageHint")}
+          onChange={(e) => void change(e.currentTarget.checked)}
+        />
+      </DisabledReason>
+      {on && (
+        <Alert
+          variant="light"
+          color={able ? "yellow" : "gray"}
+          icon={
+            able ? (
+              <IconAlertTriangle size={16} aria-hidden="true" />
+            ) : (
+              <IconInfoCircle size={16} aria-hidden="true" />
+            )
+          }
+        >
+          {t(able ? "camouflageOn" : "camouflageUnable")}
+        </Alert>
       )}
     </div>
   );

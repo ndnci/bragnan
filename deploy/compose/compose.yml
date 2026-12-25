@@ -234,6 +234,8 @@ x-server-env: &server-env
   # With own, where that browser is (ADR-0154).
   BRAGNAN_SANDBOX_OWN_BROWSER: ${BRAGNAN_SANDBOX_OWN_BROWSER:-}
   BRAGNAN_SANDBOX_OWN_BROWSER_FILE: ${BRAGNAN_SANDBOX_OWN_BROWSER_FILE:-}
+  # Hide from sites that a program drives the browser (ADR-0155). Set here, the app cannot change it.
+  BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE: ${BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE:-}
   # Let the assistant build apps in Rust (ADR-0032) until an administrator chooses; needs the
   # sandbox service's BRAGNAN_SANDBOX_BUILD_IMAGE, downloaded once this is on.
   BRAGNAN_SANDBOX_APP_BUILDS: ${BRAGNAN_SANDBOX_APP_BUILDS:-false}

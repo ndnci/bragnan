@@ -995,6 +995,12 @@
         "ownForget": "Glöm dess adress",
         "ownForgetTitle": "Glöm adressen till din egen webbläsare?",
         "ownForgetAsk": "Den raderas från denna server, med den nyckel den kan innehålla. Webbläsaren i sig förblir som den är. För att använda den igen skriver du in dess adress igen.",
+        "camouflageHint": "Utelämnar de märken som en webbplats ser för att upptäcka att ett program styr webbläsaren. Fler webbplatser öppnas, bland dem sökmotorer; andra vägrar fortfarande.",
+        "camouflageUnable": "Endast den fullständiga webbläsaren och Google Chrome kan göra detta.",
+        "camouflageTitle": "Dölj att ett program styr webbläsaren?",
+        "camouflageAsk": "Vissa webbplatser förbjuder program i sina användarvillkor: de kan blockera denna servers adress eller stänga kontot som din assistent loggar in med. Det är upp till dig att kontrollera att de webbplatser du använder tillåter det. Din assistent svarar fortfarande aldrig på en kontroll som frågar efter en person, kommer inte förbi en inloggning eller betalning och insisterar inte när den nekas.",
+        "camouflageConfirm": "Slå på",
+        "camouflageOn": "Webbplatser som förbjuder program kan blockera denna servers adress eller stänga kontot som din assistent loggar in med.",
         "ownImage": "Denna server anger själv namnet på sin webbläsaravbildning (BRAGNAN_SANDBOX_BROWSER_IMAGE), så det finns inget annat att välja här.",
         "try": "Prova",
         "tryLater": "Dess avbildning finns inte på servern än.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Adress",
         "addressHint": "Till exempel http://192.168.1.20:9222. Den sparas krypterad, och endast dess värd visas därefter."
+      },
+      "browser_camouflage": {
+        "name": "Se mindre ut som ett program",
+        "about": "Utelämnar de märken som en webbplats ser för att upptäcka att ett program styr webbläsaren. Fungerar med den fullständiga webbläsaren och Google Chrome. Webbplatser som förbjuder program i sina användarvillkor kan blockera denna servers adress eller stänga kontot som assistenten loggar in med.",
+        "enabled": "Dölj att ett program styr den"
       },
       "sandbox_programs": {
         "name": "Program och webbläsare",

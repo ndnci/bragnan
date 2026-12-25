@@ -85,6 +85,16 @@ async fn call(s: &SandboxSession, id: u64, method: &str, params: Value) -> Value
 
 #[tokio::test]
 async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
+    reads_acts_and_downloads(false).await;
+}
+
+/// Driven without the marks of a program (ADR-0155), it does all the same things.
+#[tokio::test]
+async fn a_browser_that_hides_that_it_is_driven_does_all_the_same() {
+    reads_acts_and_downloads(true).await;
+}
+
+async fn reads_acts_and_downloads(camouflage: bool) {
     let _one = ONE_AT_A_TIME.lock().await;
     let port = origin().await;
     let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
@@ -98,6 +108,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
         true,
     )
     .await;
+    let c = c.with_camouflage(camouflage);
     assert!(c.health().await.unwrap().browser);
 
     // A browser session takes no command of its own.
@@ -147,6 +158,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
         assert!(content.contains("Seen: fr Asia/Tokyo 1280 true"), "{content}");
     } else {
         assert!(content.contains("Seen: fr Asia/Tokyo 1920 false"), "{content}");
+        assert_eq!(about["result"]["automated"], !camouflage, "{about}");
     }
     assert_eq!(opened["result"]["asks"], Value::Null);
 
@@ -367,9 +379,10 @@ async fn the_browser_that_only_reads_fills_in_pages_and_has_no_picture() {
 
 /// A computer elsewhere: a browser that lets itself be driven, a site beside it, and what stands for the tunnel to
 /// that browser, which only listens to its own computer. Its network has addresses of the internet's kind.
+/// The site has no HTTPS, which a complete Chrome refuses in a private window unless it is told not to.
 const ELSEWHERE: &str = r#"
 B=$(find /opt/browsers -type f \( -name chrome -o -name chrome-headless-shell -o -name headless_shell \) | head -1)
-"$B" --headless=new --no-sandbox --remote-debugging-port=9333 --user-data-dir=/tmp/p \
+"$B" --headless=new --no-sandbox --remote-debugging-port=9333 --user-data-dir=/tmp/p --disable-features=HttpsFirstModeIncognito \
   "--host-resolver-rules=MAP shop.example.org 203.0.113.10, MAP trap.example.org 127.0.0.1" about:blank &
 exec node -e '
 const net = require("net"), http = require("http");

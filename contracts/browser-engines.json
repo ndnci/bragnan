@@ -1,5 +1,5 @@
 {
-  "about": "The browsers the assistant can have (ADR-0153). Read by crates/core/src/browser_engines.rs, the web app and, compared by a test, the installer. `remote`: it runs elsewhere, and what is here only drives it (ADR-0154). `memory_mb` and `disk_mb` were measured, not read: docs/operations/sandbox.md says how.",
+  "about": "The browsers the assistant can have (ADR-0153). Read by crates/core/src/browser_engines.rs, the web app and, compared by a test, the installer. `camouflage`: it can be driven in a way that leaves out the marks of a program (ADR-0155). `remote`: it runs elsewhere, and what is here only drives it (ADR-0154). `memory_mb` and `disk_mb` were measured, not read: docs/operations/sandbox.md says how.",
   "engines": [
     {
       "id": "full",
@@ -9,7 +9,8 @@
       "memory_mb": 1050,
       "disk_mb": 1690,
       "recommended_from_mb": 6000,
-      "made_here": false
+      "made_here": false,
+      "camouflage": true
     },
     {
       "id": "light",
@@ -29,7 +30,8 @@
       "memory_mb": 1100,
       "disk_mb": 2255,
       "recommended_from_mb": null,
-      "made_here": true
+      "made_here": true,
+      "camouflage": true
     },
     {
       "id": "text",

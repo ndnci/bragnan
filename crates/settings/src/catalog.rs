@@ -131,6 +131,7 @@ impl Unit {
     /// without the password, a key or a check with another service. It gives the way to the others.
     pub fn from_chat(&self) -> bool {
         !self.sensitive
+            && self.accept() == Accept::Apply
             && matches!(self.group, Group::Limits | Group::Models)
             && self.fields.iter().all(|f| f.kind != Kind::Secret)
     }
@@ -1070,6 +1071,13 @@ pub const UNITS: &[Unit] = &[
         )
         .required()],
     ),
+    // Whether it hides that a program drives it (ADR-0155): the terms of some sites are at stake, so that is
+    // answered on its screen, where they are told.
+    alone(
+        "browser_camouflage",
+        Group::Limits,
+        &[field("enabled", "BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE", Kind::Toggle).or("false")],
+    ),
     alone(
         "sandbox_workshops",
         Group::Limits,
@@ -1183,6 +1191,7 @@ mod tests {
         }
         let chat = |id: &str| unit(id).is_some_and(Unit::from_chat);
         assert!(chat("max_upload") && chat("request_limits") && chat("learning"));
+        assert!(!chat("browser_camouflage"));
         assert!(!chat("trusted_proxies") && !chat("app_publishers") && !chat("oidc") && !chat("web_search"));
     }
 
@@ -1212,10 +1221,11 @@ mod tests {
                 Accept::Password => assert!(u.sensitive && !secret, "{}", u.id),
                 // Its screen asks for the password by itself when it must.
                 // Without a key: Signal, whose phone is linked there with a code to scan; Gotify, whose
-                // address is where people's notifications go; and whether this installation is counted,
-                // which is answered where it is explained.
+                // address is where people's notifications go; whether this installation is counted, and
+                // whether the browser hides that a program drives it, which are answered where they
+                // are explained.
                 Accept::Screen => assert!(
-                    secret || ["signal", "gotify", "install_count"].contains(&u.id),
+                    secret || ["signal", "gotify", "install_count", "browser_camouflage"].contains(&u.id),
                     "{} could be applied: say so in accept()",
                     u.id
                 ),

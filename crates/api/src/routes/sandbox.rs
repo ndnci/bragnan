@@ -97,6 +97,8 @@ pub struct BrowserEngine {
     pub remote: bool,
     /// For that one, the host and the port of its address, once it has one: the rest may be a key.
     pub place: Option<String>,
+    /// It can leave out the marks of a program that drives it (ADR-0155).
+    pub camouflage: bool,
     /// The one for this server.
     pub recommended: bool,
     /// The one in use while the browser is on.
@@ -120,6 +122,7 @@ fn browsers(
                 disk_mb: e.disk_mb,
                 made_here: e.made_here,
                 remote: e.remote,
+                camouflage: e.camouflage,
                 place: e
                     .remote
                     .then(|| sandbox.own_browser())

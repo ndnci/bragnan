@@ -21,6 +21,9 @@ its Conventional Commits.
 - **Or bring your own.** Give the address of a browser that runs elsewhere, such as Chrome on a computer at home, whose address sites
   welcome, or a service that rents browsers. Your assistant opens a private window there, only on the sites you allow. Bragnan says
   before you choose it that whoever runs that browser can see its pages.
+- **Look less like a program, if you decide so.** Some sites refuse any browser that a program drives. An administrator can have
+  the complete browser or Google Chrome leave those marks out. It is off at first, and Bragnan says before you turn it on what the
+  terms of those sites put at stake. Checks that ask for a person are still handed to you.
 - Pictures of a page no longer cover ordinary sentences taken for two-step keys.
 
 ### Windows and QR codes

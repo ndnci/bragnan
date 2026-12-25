@@ -46,8 +46,10 @@ pub const BROWSER_MAX_LIFE: Duration = Duration::from_secs(30 * 60);
 /// The same for a workshop (ADR-0090): its home stays, so nothing is lost when it closes.
 pub const IDLE_WORKSHOP: Duration = Duration::from_secs(10 * 60);
 pub const MAX_LIFE_WORKSHOP: Duration = Duration::from_secs(60 * 60);
-/// What a browser may be told: the language and the time zone it shows sites (ADR-0151).
-pub const BROWSER_ENV: [&str; 2] = ["BROWSER_LOCALE", "BROWSER_TIMEZONE"];
+/// Whether a browser that can leaves out the marks of a program (ADR-0155).
+pub const CAMOUFLAGE: &str = "BROWSER_CAMOUFLAGE";
+/// What a browser may be told: the language and the time zone it shows sites (ADR-0151), and that.
+pub const BROWSER_ENV: [&str; 3] = ["BROWSER_LOCALE", "BROWSER_TIMEZONE", CAMOUFLAGE];
 /// Longest wait for one answer, in seconds.
 pub const MAX_WAIT: u32 = 300;
 const DEFAULT_WAIT: u32 = 60;
@@ -145,7 +147,7 @@ pub fn validate(req: &SessionRequest) -> Result<Vec<(String, String)>, RunError>
             Ok(req.env.clone().into_iter().collect())
         } else {
             Err(invalid(
-                "A browser session takes no command, and only a language and a time zone.",
+                "A browser session takes no command, and only a language, a time zone and whether it hides that it is driven.",
             ))
         };
     }
@@ -667,8 +669,9 @@ mod tests {
         let told = [
             ("BROWSER_LOCALE", "fr"),
             ("BROWSER_TIMEZONE", "America/Port-au-Prince"),
+            (CAMOUFLAGE, "1"),
         ];
-        assert_eq!(validate(&browser(&told)).map(|e| e.len()).ok(), Some(2));
+        assert_eq!(validate(&browser(&told)).map(|e| e.len()).ok(), Some(3));
         for bad in [
             ("BROWSER_LOCALE", "fr --no-proxy"),
             ("BROWSER_LOCALE", ""),

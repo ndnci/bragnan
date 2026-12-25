@@ -995,6 +995,12 @@
         "ownForget": "Glem dens adresse",
         "ownForgetTitle": "Glem adressen på din egen browser?",
         "ownForgetAsk": "Den slettes fra denne server, med den nøgle den måtte have. Selve browseren forbliver som den er. For at bruge den igen, skriver du dens adresse igen.",
+        "camouflageHint": "Udelader de spor, hvorved et websted ser, at et program styrer browseren. Flere websteder åbner, herunder søgemaskiner; andre nægter stadig.",
+        "camouflageUnable": "Kun den komplette browser og Google Chrome kan gøre dette.",
+        "camouflageTitle": "Skjul, at et program styrer browseren?",
+        "camouflageAsk": "Nogle websteder forbyder programmer i deres brugsbetingelser: de kan blokere denne servers adresse eller lukke den konto, din assistent logger ind med. Det er op til dig at kontrollere, at de websteder, du bruger, tillader det. Din assistent svarer stadig aldrig på en kontrol, der spørger efter en person, kommer ikke forbi en login eller betaling, og insisterer ikke, når den bliver afvist.",
+        "camouflageConfirm": "Slå til",
+        "camouflageOn": "Websteder, der forbyder programmer, kan blokere denne servers adresse eller lukke den konto, din assistent logger ind med.",
         "ownImage": "Denne server navngiver selv billedet af sin browser (BRAGNAN_SANDBOX_BROWSER_IMAGE), så der er ikke noget andet at vælge her.",
         "try": "Prøv det",
         "tryLater": "Dets billede er ikke på serveren endnu.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Adresse",
         "addressHint": "For eksempel http://192.168.1.20:9222. Den opbevares krypteret, og kun dens host vises efterfølgende."
+      },
+      "browser_camouflage": {
+        "name": "Se mindre ud som et program",
+        "about": "Udelader de spor, hvorved et websted ser, at et program styrer browseren. Fungerer med den komplette browser og Google Chrome. Websteder, der forbyder programmer i deres brugsbetingelser, kan blokere denne servers adresse eller lukke den konto, assistenten logger ind med.",
+        "enabled": "Skjul, at et program styrer den"
       },
       "sandbox_programs": {
         "name": "Programmer og browser",

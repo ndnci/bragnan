@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "jsqr": "1.4.0",
+    "patchright-core": "1.66.0",
     "playwright-core": "1.66.0",
     "pngjs": "7.0.0"
   },

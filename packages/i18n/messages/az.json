@@ -995,6 +995,12 @@
         "ownForget": "Ünvanını unut",
         "ownForgetTitle": "Öz brauzerinizin ünvanını unutmaq istəyirsiniz?",
         "ownForgetAsk": "Bu serverdən silinir, ola bilər ki, açarı da saxlayır. Brauzerin özü olduğu kimi qalır. Yenidən istifadə etmək üçün ünvanını yenidən yazın.",
+        "camouflageHint": "Bir proqramın brauzeri idarə etdiyini göstərən işarələri buraxır. Daha çox sayt açılır, o cümlədən axtarış motorları; digərləri hələ də imtina edir.",
+        "camouflageUnable": "Bunu yalnız tam brauzer və Google Chrome edə bilər.",
+        "camouflageTitle": "Bir proqramın brauzeri idarə etdiyi gizlədilsin?",
+        "camouflageAsk": "Bəzi saytlar istifadə şərtlərində proqramları qadağan edir: onlar bu serverin ünvanını bloklaya və ya köməkçinizin daxil olduğu hesabı bağlaya bilər. İstifadə etdiyiniz saytların buna icazə verdiyini yoxlamaq sizin öhdənizdədir. Köməkçiniz hələ də bir insan tələb edən yoxlamaya cavab vermir, giriş və ya ödənişdən keçmir və rədd edildikdə israr etmir.",
+        "camouflageConfirm": "Yandır",
+        "camouflageOn": "Proqramları qadağan edən saytlar bu serverin ünvanını bloklaya və ya köməkçinizin daxil olduğu hesabı bağlaya bilər.",
         "ownImage": "Bu server öz brauzerinin şəklini özü adlandırır (BRAGNAN_SANDBOX_BROWSER_IMAGE), ona görə də burada seçmək üçün başqa yoxdur.",
         "try": "Sınayın",
         "tryLater": "Onun şəkli hələ serverdə deyil.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Ünvan",
         "addressHint": "Məsələn http://192.168.1.20:9222. Şifrələnmiş şəkildə saxlanılır və yalnız hostu sonra göstərilir."
+      },
+      "browser_camouflage": {
+        "name": "Proqram kimi daha az görün",
+        "about": "Bir proqramın brauzeri idarə etdiyini göstərən işarələri buraxır. Tam brauzer və Google Chrome ilə işləyir. İstifadə şərtlərində proqramları qadağan edən saytlar bu serverin ünvanını bloklaya və ya köməkçinin daxil olduğu hesabı bağlaya bilər.",
+        "enabled": "Bir proqramın onu idarə etdiyini gizlət"
       },
       "sandbox_programs": {
         "name": "Proqramlar və brauzer",

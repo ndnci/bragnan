@@ -8,6 +8,7 @@
 // Everything after `connect` is the same for all of them; `draws` says whether a page can be looked at.
 import { spawn } from "node:child_process";
 import { connect as reach } from "node:net";
+import { chromium as patched } from "patchright-core";
 import { chromium } from "playwright-core";
 import { ownBrowser } from "./own.mjs";
 import { SCREEN, startScreen } from "./screen.mjs";
@@ -15,15 +16,15 @@ import { SCREEN, startScreen } from "./screen.mjs";
 export const VIEWPORT = { width: 1280, height: 800 };
 
 /**
- * @typedef {{ id: string, name: string, draws: boolean, window: boolean, remote?: boolean }} Engine
- * @typedef {{ proxy: string | undefined, locale: string, timezone: string }} Person
+ * @typedef {{ id: string, name: string, draws: boolean, window: boolean, remote?: boolean, camouflage?: boolean }} Engine
+ * @typedef {{ proxy: string | undefined, locale: string, timezone: string, camouflage?: boolean }} Person
  */
 
 /** @type {Record<string, Omit<Engine, "id">>} */
 const ENGINES = {
-  full: { name: "Chromium", draws: true, window: true },
+  full: { name: "Chromium", draws: true, window: true, camouflage: true },
   light: { name: "Chromium", draws: true, window: false },
-  chrome: { name: "Google Chrome", draws: true, window: true },
+  chrome: { name: "Google Chrome", draws: true, window: true, camouflage: true },
   text: { name: "Lightpanda", draws: false, window: false },
   own: { name: "Chrome", draws: true, window: false, remote: true },
 };
@@ -96,13 +97,23 @@ async function lightpanda(p) {
   return chromium.connectOverCDP(`ws://127.0.0.1:${PORT}/`);
 }
 
+/**
+ * What starts the browser and drives it. Patchright is Playwright without the marks it leaves for a page to find
+ * (ADR-0155): nothing is made up about the browser or the computer. Only when an administrator asked for it.
+ * @param {Engine} engine @param {Person} p
+ */
+export function launcherOf(engine, p) {
+  // The same program, whose types are its own.
+  return engine.camouflage && p.camouflage ? /** @type {typeof chromium} */ (/** @type {unknown} */ (patched)) : chromium;
+}
+
 /** Starts the browser of this image. @param {Engine} engine @param {Person} p */
 export async function startBrowser(engine, p) {
   if (engine.id === "text") return lightpanda(p);
   if (engine.remote) return ownBrowser(process.env.BROWSER_ADDRESS, p.proxy);
   // The time zone is the one of the whole browser, rather than one put on each page.
   const env = { ...process.env, TZ: p.timezone };
-  return chromium.launch({
+  return launcherOf(engine, p).launch({
     // A window, as people have: many sites refuse a browser without one, and draw their pages differently.
     headless: !engine.window,
     ...(engine.id === "chrome" ? { channel: "chrome" } : {}),

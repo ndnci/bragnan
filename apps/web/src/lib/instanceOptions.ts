@@ -57,7 +57,14 @@ export const OPTION_CARDS = {
   installCount: ["install_count"],
   backups: ["backups"],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
-  sandbox: ["browser_engine", "own_browser", "sandbox_programs", "sandbox_workshops", "sandbox_builds"],
+  sandbox: [
+    "browser_engine",
+    "own_browser",
+    "browser_camouflage",
+    "sandbox_programs",
+    "sandbox_workshops",
+    "sandbox_builds",
+  ],
   models: [
     "model_retries",
     "model_failover",

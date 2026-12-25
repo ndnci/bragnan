@@ -995,6 +995,12 @@
         "ownForget": "Unohda sen osoite",
         "ownForgetTitle": "Unohdatko oman selaimen osoitteen?",
         "ownForgetAsk": "Se poistetaan tältä palvelimelta, avaimen kanssa, jota se saattaa pitää. Itse selain jätetään ennalleen. Käyttääksesi sitä uudelleen, kirjoita sen osoite uudelleen.",
+        "camouflageHint": "Jättää pois merkit, joiden perusteella sivusto näkee, että ohjelma ohjaa selainta. Enemmän sivustoja avautuu, hakukoneet mukaan lukien; toiset kieltäytyvät edelleen.",
+        "camouflageUnable": "Vain täydellinen selain ja Google Chrome voivat tehdä tämän.",
+        "camouflageTitle": "Piilotetaanko, että ohjelma ohjaa selainta?",
+        "camouflageAsk": "Jotkut sivustot kieltävät ohjelmat käyttöehdoissaan: ne voivat estää tämän palvelimen osoitteen tai sulkea tilin, jolla avustajasi kirjautuu sisään. Sinun tehtäväsi on tarkistaa, että käyttämäsi sivustot sallivat sen. Avustajasi ei silti koskaan vastaa ihmistä pyytävään tarkistukseen, ei pääse kirjautumisen tai maksun ohi, eikä vaadi, kun sitä kieltäydytään.",
+        "camouflageConfirm": "Ota käyttöön",
+        "camouflageOn": "Sivustot, jotka kieltävät ohjelmat, voivat estää tämän palvelimen osoitteen tai sulkea tilin, jolla avustajasi kirjautuu sisään.",
         "ownImage": "Tämä palvelin nimeää selaimensa levykuvan itse (BRAGNAN_SANDBOX_BROWSER_IMAGE), joten täällä ei ole muuta valittavaa.",
         "try": "Kokeile",
         "tryLater": "Sen levykuva ei ole vielä palvelimella.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Osoite",
         "addressHint": "Esimerkiksi http://192.168.1.20:9222. Se säilytetään salattuna, ja vain sen isäntä näytetään myöhemmin."
+      },
+      "browser_camouflage": {
+        "name": "Näytä vähemmän ohjelmalta",
+        "about": "Jättää pois merkit, joiden perusteella sivusto näkee, että ohjelma ohjaa selainta. Toimii täydellisen selaimen ja Google Chromen kanssa. Sivustot, jotka kieltävät ohjelmat käyttöehdoissaan, voivat estää tämän palvelimen osoitteen tai sulkea tilin, jolla avustaja kirjautuu sisään.",
+        "enabled": "Piilota, että ohjelma ohjaa sitä"
       },
       "sandbox_programs": {
         "name": "Ohjelmat ja selain",

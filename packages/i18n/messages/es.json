@@ -995,6 +995,12 @@
         "ownForget": "Olvidar su dirección",
         "ownForgetTitle": "¿Olvidar la dirección de tu propio navegador?",
         "ownForgetAsk": "Se borra de este servidor, con la clave que pueda contener. El navegador en sí se deja como está. Para usarlo de nuevo, escribes su dirección otra vez.",
+        "camouflageHint": "Omite las marcas mediante las cuales un sitio ve que un programa controla el navegador. Más sitios se abren, entre ellos los motores de búsqueda; otros aún se niegan.",
+        "camouflageUnable": "Solo el navegador completo y Google Chrome pueden hacer esto.",
+        "camouflageTitle": "¿Ocultar que un programa controla el navegador?",
+        "camouflageAsk": "Algunos sitios prohíben los programas en sus términos de uso: pueden bloquear la dirección de este servidor o cerrar la cuenta con la que tu asistente inicia sesión. Depende de ti verificar que los sitios que utilizas lo permitan. Tu asistente nunca responde a una verificación que solicite una persona, no supera un inicio de sesión o un pago, y no insiste cuando se le niega.",
+        "camouflageConfirm": "Activar",
+        "camouflageOn": "Los sitios que prohíben los programas pueden bloquear la dirección de este servidor o cerrar la cuenta con la que tu asistente inicia sesión.",
         "ownImage": "Este servidor nombra la imagen de su navegador por sí mismo (BRAGNAN_SANDBOX_BROWSER_IMAGE), por lo que no hay otro que elegir aquí.",
         "try": "Pruébalo",
         "tryLater": "Su imagen aún no está en el servidor.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Dirección",
         "addressHint": "Por ejemplo http://192.168.1.20:9222. Se mantiene cifrada, y solo se muestra su host después."
+      },
+      "browser_camouflage": {
+        "name": "Parecer menos un programa",
+        "about": "Omite las marcas mediante las cuales un sitio ve que un programa controla el navegador. Funciona con el navegador completo y Google Chrome. Los sitios que prohíben los programas en sus términos de uso pueden bloquear la dirección de este servidor o cerrar la cuenta con la que el asistente inicia sesión.",
+        "enabled": "Ocultar que un programa lo controla"
       },
       "sandbox_programs": {
         "name": "Programas y navegador",

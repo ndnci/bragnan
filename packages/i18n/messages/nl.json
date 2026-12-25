@@ -995,6 +995,12 @@
         "ownForget": "Adres vergeten",
         "ownForgetTitle": "Het adres van jouw eigen browser vergeten?",
         "ownForgetAsk": "Het wordt van deze server gewist, samen met de sleutel die het mogelijk bevat. Die browser zelf blijft zoals hij is. Om het opnieuw te gebruiken, typ je het adres opnieuw in.",
+        "camouflageHint": "Laat de kenmerken weg waarmee een site ziet dat een programma de browser bestuurt. Meer sites openen, waaronder zoekmachines; andere weigeren nog steeds.",
+        "camouflageUnable": "Alleen de volledige browser en Google Chrome kunnen dit.",
+        "camouflageTitle": "Verbergen dat een programma de browser bestuurt?",
+        "camouflageAsk": "Sommige sites verbieden programma's in hun gebruiksvoorwaarden: ze kunnen het adres van deze server blokkeren of het account sluiten waarmee je assistent inlogt. Controleer zelf of de sites die je gebruikt dit toestaan. Je assistent beantwoordt nog steeds nooit een controle die om een persoon vraagt, komt niet langs een inlog- of betalingsscherm en dringt niet aan wanneer het wordt geweigerd.",
+        "camouflageConfirm": "Inschakelen",
+        "camouflageOn": "Sites die programma's verbieden, kunnen het adres van deze server blokkeren of het account sluiten waarmee je assistent inlogt.",
         "ownImage": "Deze server geeft zelf de naam van de image van zijn browser (BRAGNAN_SANDBOX_BROWSER_IMAGE), dus er is hier geen andere te kiezen.",
         "try": "Proberen",
         "tryLater": "De image is nog niet op de server.",
@@ -10839,6 +10845,11 @@
         ],
         "address": "Adres",
         "addressHint": "Bijvoorbeeld http://192.168.1.20:9222. Het wordt versleuteld bewaard, en alleen de host wordt daarna getoond."
+      },
+      "browser_camouflage": {
+        "name": "Minder op een programma lijken",
+        "about": "Laat de kenmerken weg waarmee een site ziet dat een programma de browser bestuurt. Werkt met de volledige browser en Google Chrome. Sites die programma's verbieden in hun gebruiksvoorwaarden kunnen het adres van deze server blokkeren of het account sluiten waarmee de assistent inlogt.",
+        "enabled": "Verbergen dat een programma het bestuurt"
       },
       "sandbox_programs": {
         "name": "Programma's en browser",
