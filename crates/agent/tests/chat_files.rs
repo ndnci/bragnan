@@ -28,7 +28,6 @@ struct World {
     db: Db,
     calls: FakeChats,
     receiver: Receiver,
-    ada: Scope,
     next: AtomicUsize,
 }
 
@@ -75,7 +74,6 @@ async fn world(voice: Option<LocalVoice>, quota: Option<u64>) -> World {
         db,
         calls,
         receiver,
-        ada,
         next: AtomicUsize::new(1),
     };
     let mut tx = w.db.scoped(ada).await.unwrap();
