@@ -12110,6 +12110,7 @@
       "sandbox_build_image": "キットを準備中",
       "server_backup_nightly": "夜間バックアップを開始",
       "server_disk": "ディスクを占有しているものを測定",
+      "tasks_alone": "ブラグナンに残されたタスクを開始する",
       "tasks_reminders": "タスクのリマインダー",
       "teaching_follow": "学習中の小さなモデルをフォロー中",
       "teaching_write": "小さなモデルのサンプルを書き込み中",

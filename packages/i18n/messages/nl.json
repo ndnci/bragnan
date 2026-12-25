@@ -12110,6 +12110,7 @@
       "sandbox_build_image": "Een kit voorbereiden",
       "server_backup_nightly": "De nachtback-up starten",
       "server_disk": "Meten wat de schijf vult",
+      "tasks_alone": "Het starten van de taken die aan Bragnan zijn overgelaten",
       "tasks_reminders": "Taakherinneringen",
       "teaching_follow": "Een klein model volgen dat leert",
       "teaching_write": "Voorbeelden schrijven voor een klein model",
