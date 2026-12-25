@@ -199,3 +199,38 @@ async fn only_an_administrator_answers() {
             .unwrap();
     assert_eq!(on, 0);
 }
+
+/// Which browser the assistant has (ADR-0153): the list with the one recommended, chosen as a setting, brought at once.
+#[tokio::test]
+async fn an_administrator_chooses_the_browser() {
+    let sandbox = stand_in(ImageState::Ready).await;
+    let i = instance(&sandbox.url).await;
+    let which = async |mark: &str| {
+        let (s, v) = i.ask("GET", "/admin/sandbox", Value::Null).await;
+        assert_eq!(s, StatusCode::OK);
+        let all = v["controller"]["browsers"].as_array().unwrap().clone();
+        assert_eq!(all.len(), 4);
+        let marked = all.iter().filter(|b| b[mark] == true);
+        marked
+            .map(|b| b["id"].as_str().unwrap().to_owned())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(which("recommended").await, ["full"]);
+    assert_eq!(which("used").await, ["full"]);
+
+    let choose = async |engine: Value| {
+        let body = json!({ "values": { "engine": engine } });
+        i.ask("PUT", "/admin/settings/browser_engine", body).await.0
+    };
+    assert_eq!(choose(json!("netscape")).await, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(choose(json!("light")).await, StatusCode::OK);
+    let jobs: i64 = sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = 'sandbox.build_image'")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(jobs, 1);
+
+    // Off, there is nothing to try.
+    let (s, _) = i.ask("POST", "/admin/sandbox/browser/try", Value::Null).await;
+    assert_eq!(s, StatusCode::CONFLICT);
+}

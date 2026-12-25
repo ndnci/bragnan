@@ -1,0 +1,45 @@
+{
+  "about": "The browsers the assistant can have (ADR-0153). Read by crates/core/src/browser_engines.rs, the web app and, compared by a test, the installer. `memory_mb` and `disk_mb` were measured, not read: docs/operations/sandbox.md says how.",
+  "engines": [
+    {
+      "id": "full",
+      "browser": "Chromium",
+      "image": "",
+      "draws": true,
+      "memory_mb": 1050,
+      "disk_mb": 1690,
+      "recommended_from_mb": 6000,
+      "made_here": false
+    },
+    {
+      "id": "light",
+      "browser": "Chromium Headless Shell",
+      "image": "-light",
+      "draws": true,
+      "memory_mb": 800,
+      "disk_mb": 1400,
+      "recommended_from_mb": 0,
+      "made_here": false
+    },
+    {
+      "id": "chrome",
+      "browser": "Google Chrome",
+      "image": "-chrome",
+      "draws": true,
+      "memory_mb": 1100,
+      "disk_mb": 2365,
+      "recommended_from_mb": null,
+      "made_here": true
+    },
+    {
+      "id": "text",
+      "browser": "Lightpanda",
+      "image": "-text",
+      "draws": false,
+      "memory_mb": 200,
+      "disk_mb": 350,
+      "recommended_from_mb": null,
+      "made_here": false
+    }
+  ]
+}

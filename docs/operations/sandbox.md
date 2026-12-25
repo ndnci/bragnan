@@ -154,6 +154,7 @@ The worker and the API:
 | `BRAGNAN_SANDBOX_TOKEN` / `_FILE` | — | The shared token, at least 32 characters. |
 | `BRAGNAN_SANDBOX_INTERNET` | `false` | Initially offer **Run code with internet access** (see below). |
 | `BRAGNAN_SANDBOX_BROWSER` | `false` | Initially offer the browser tools (see [The browser](#the-browser)); needs internet access. |
+| `BRAGNAN_SANDBOX_BROWSER_ENGINE` | chosen in the app, `auto` | Which browser: `auto`, `full`, `light`, `chrome` or `text` (see [Which browser](#which-browser)). Set here, the app cannot change it. |
 | `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Initially let the assistant build apps in Rust (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
 | `BRAGNAN_SANDBOX_WORKSHOP` | `false` | Initially give each person a workshop (see [Workshops](#workshops)); needs gVisor and the controller's `BRAGNAN_SANDBOX_WORKSHOP_IMAGE`. |
 
@@ -174,7 +175,7 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_EGRESS_ALLOW` | — | Hosts runs with internet access may reach (see below). Empty: none. The installer writes `*`, so that administrators decide in the app. |
 | `BRAGNAN_SANDBOX_EGRESS_PRIVATE` | — | Private `host:port` destinations they may reach as well. |
 | `BRAGNAN_SANDBOX_PROXY_ON_HOST` | `false` | Allow internet access with the controller outside a container (see below). |
-| `BRAGNAN_SANDBOX_BROWSER_IMAGE` | — | The browser image (see [The browser](#the-browser)), downloaded when the browser is turned on and removed when it is turned off. Empty: no browser. |
+| `BRAGNAN_SANDBOX_BROWSER_IMAGE` | — | The browser image (see [The browser](#the-browser)), downloaded when the browser is turned on and removed when it is turned off. Empty: no browser. The other browsers have its name and a suffix; an image with another name is the only one there is. |
 | `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` | set in the app, follows the server | Memory of each browser, no swap. |
 | `BRAGNAN_SANDBOX_BUILD_IMAGE` | — | The app build image (see [App builds](#app-builds)), downloaded when apps in Rust are turned on and removed when they are turned off. Empty: no app builds. |
 | `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` | set in the app, follows the server | Memory of each app build, no swap. |
@@ -324,6 +325,37 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
   the browser or while a password field holds something. There is no video recording.
 - With `*` in the allowlist a page can reach any public host. List sites instead to keep the
   assistant to them.
+
+### Which browser
+
+**Administration → Instance → Code sandbox → Which browser** has the list, with the one recommended for this server
+(design: ADR-0153). The installer asks too (`--browser light`); its answer is only where the setting starts.
+
+| Browser | For | Memory, at most | Disk | Live view, screenshots, taking over |
+|---|---|---|---|---|
+| Complete browser (Chromium with a window) | servers with 6 GB of memory or more | 1,050 MB | 1.7 GB | yes |
+| Light browser (Chromium without a window) | smaller servers | 800 MB | 1.4 GB | yes |
+| Google Chrome | the few sites that refuse the others | 1,100 MB | 2.3 GB | yes |
+| Text only (Lightpanda) | reading, on a very small server | 200 MB | 0.35 GB | **no** |
+
+- The memory is the highest seen while opening the same public pages one after the other, on amd64, on 2026-12-25. A
+  heavy page can take more: the limit of each browser is in [Limits](#limits).
+- **Automatic** is the complete browser from 6 GB of memory, the light one under it. It follows the server if its memory
+  changes.
+- Only the chosen one stays on the disk. The new one is downloaded first, then the old one is removed.
+- **Google Chrome** is not in Bragnan's images: its terms do not allow it. The sandbox downloads Google's package on
+  your server, and makes the image there; it makes it again after two weeks, for the security fixes. That needs access to
+  `dl.google.com`.
+- **Text only** draws nothing: nobody can watch it, take over to sign in, or answer a site that asks for a person. The
+  assistant says so when it matters, and proposes another browser.
+- **Try it** starts the browser in use and shows what a site sees of it: its name, its language, its time zone, and
+  whether it says that a program drives it. It opens no site.
+
+**An image of your own.** Give `BRAGNAN_SANDBOX_BROWSER_IMAGE` another name than `bragnan-sandbox-browser`, or name it by its
+content (`…@sha256:…`): it is then the only browser, and the app offers no other. Start from
+`deploy/docker/sandbox-browser.Dockerfile`: the controller talks to `services/browser/src/driver.mjs` over standard input
+and output, as `nobody`, on a read-only disk with `/tmp` in memory. `BROWSER_ENGINE` in the image says which browser the
+driver starts.
 
 
 ## App builds

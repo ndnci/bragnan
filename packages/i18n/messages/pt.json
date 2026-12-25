@@ -967,6 +967,41 @@
         "ready": "A imagem do navegador está no servidor.",
         "failed": "A imagem do navegador não pôde ser transferida: {error}. Desligue e ligue a opção para tentar novamente."
       },
+      "browsers": {
+        "intro": "Apenas o que escolhe permanece no servidor. O novo é trazido primeiro, depois o antigo é removido.",
+        "autoNow": "Aqui: {name}.",
+        "about": {
+          "full": "O mais aceite pelos sites. Pode vê-lo ao vivo e assumir o controlo, para iniciar sessão, por exemplo.",
+          "light": "Consome menos recursos de um servidor pequeno. Pode vê-lo ao vivo e assumir o controlo, mas mais sites o recusam ou exibem as suas páginas de forma diferente.",
+          "chrome": "O navegador do Google. Alguns sites que recusam os outros o aceitam; para a maioria, nada muda.",
+          "text": "O mais rápido e que consome menos. Lê páginas e preenche formulários, mas não desenha nada: sem visualização ao vivo, sem capturas de ecrã, e ninguém pode assumir o controlo para iniciar sessão ou responder a um site que pede uma pessoa."
+        },
+        "recommended": "Recomendado",
+        "recommendedInfo": "O que se adequa à memória deste servidor.",
+        "used": "Em uso",
+        "usedInfo": "Aquele que o assistente usa para abrir páginas.",
+        "memory": "até {memory} de memória",
+        "disk": "{disk} de disco",
+        "downloading": "A transferir a sua imagem…",
+        "making": "A transferir o Google Chrome e a criar a sua imagem. Leva alguns minutos…",
+        "chromeTitle": "Usar Google Chrome?",
+        "chromeAsk": "Este servidor transfere-o do Google, e os termos de serviço do Google aplicam-se a ele. A Bragnan não tem permissão para distribuí-lo por conta própria.",
+        "chromeConfirm": "Transferir e usar",
+        "ownImage": "Este servidor nomeia a imagem do seu próprio navegador (BRAGNAN_SANDBOX_BROWSER_IMAGE), então não há outro para escolher aqui.",
+        "try": "Experimentar",
+        "tryLater": "A sua imagem ainda não está no servidor.",
+        "seen": {
+          "title": "O que um site vê",
+          "browser": "Navegador",
+          "userAgent": "Como se apresenta",
+          "language": "Idioma",
+          "timeZone": "Fuso horário",
+          "automated": "Diz que um programa o controla",
+          "yes": "Sim",
+          "no": "Não",
+          "started": "Tempo para iniciar"
+        }
+      },
       "app_builds": {
         "label": "Aplicações em Rust",
         "hint": "O assistente escreve aplicações em JavaScript, sem compilação. Quando ativado, também pode compilar aplicações em Rust quando alguém pede: o sandbox transfere a sua imagem de compilação (cerca de {$buildImageGb} GB), e cada compilação leva minutos e até {$buildMemoryGb} GB de memória. Quando desativado, a imagem é removida.",
@@ -7376,9 +7411,11 @@
     "take": "Assumir o controlo",
     "giveBack": "Devolver o controlo",
     "agent": "O seu assistente está a conduzir. Assuma o controlo para clicar ou digitar por si; ele espera até que devolva o controlo.",
+    "agentAlone": "O seu assistente está a dirigir.",
     "yours": "Está no controlo; o seu assistente espera. O controlo retorna a ele às {time} se não fizer nada.",
     "ended": "O navegador está fechado.",
     "waiting": "A aguardar a primeira imagem da página…",
+    "blank": "O navegador deste servidor lê páginas sem desenhá-las: não há nada para ver e ninguém pode assumir o controlo. Um administrador pode escolher outro navegador em Administração, Instância.",
     "surface": "Página web: clique na imagem, digite com o teclado",
     "picture": "Imagem da página “{title}”",
     "type": "Digitar na página",
@@ -10746,6 +10783,16 @@
         "count": "Quantos",
         "days": "Não mais antigos que, em dias",
         "gb": "Não mais que, em GB, todos juntos"
+      },
+      "browser_engine": {
+        "name": "Qual navegador",
+        "about": "O navegador com o qual o assistente abre páginas da web. Os outros não são mantidos no servidor.",
+        "engine": "Navegador",
+        "engine_auto": "Automático: o recomendado para este servidor",
+        "engine_full": "Navegador completo",
+        "engine_light": "Navegador leve",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Apenas texto"
       },
       "sandbox_programs": {
         "name": "Programas e navegador",

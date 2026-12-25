@@ -566,6 +566,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/admin/autonomy/mode", put(routes::autonomy::set_mode))
         .route("/admin/sandbox/sites", put(routes::sandbox::set_sites))
+        .route("/admin/sandbox/browser/try", post(routes::sandbox::try_browser))
         .route("/admin/kits", get(routes::kits::get_kits))
         .route(
             "/admin/kits/{id}",

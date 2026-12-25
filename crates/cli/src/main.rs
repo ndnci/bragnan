@@ -715,11 +715,14 @@ async fn main() -> anyhow::Result<()> {
             {
                 eprintln!("{missed}");
             }
-            // The session issued with the account is not needed here: sign in from the browser.
             let scope = bragnan_db::Scope {
                 tenant_id: out.tenant_id,
                 user_id: out.user_id,
             };
+            if cfg.install_browser.is_some() {
+                admin::install_browser(&cfg, &db, scope).await;
+            }
+            // The session issued with the account is not needed here: sign in from the browser.
             bragnan_identity::session::revoke(&db, scope, out.session.id).await?;
             // The provider the host supplies, if any, is ready before the first sign-in (ADR-0050).
             if cfg.managed_provider.is_some() {

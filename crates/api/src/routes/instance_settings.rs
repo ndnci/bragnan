@@ -307,6 +307,9 @@ async fn change(
     if unit.id == "update_channel" {
         super::updates::check_soon(&now).await?;
     }
+    if unit.id == "browser_engine" {
+        super::sandbox::follow_browser(&now, ctx.scope()).await?;
+    }
     // At once for the screen; the worker brings them again every minute.
     if unit.id.starts_with("sandbox_")
         && let Some(sandbox) = &now.sandbox

@@ -1,12 +1,14 @@
 //! What the installer was told to add to a new instance, asked for once when the first account is made,
-//! from the terminal or from the browser: the science kits (ADR-0100) and the model of memory search
-//! (ADR-0062). The worker downloads them in the background.
+//! from the terminal or from the browser: the science kits (ADR-0100), the model of memory search
+//! (ADR-0062) and which browser the assistant has (ADR-0153). The worker downloads them in the background.
 
 use bragnan_core::config::Config;
 use bragnan_core::error::Error;
-use bragnan_db::Db;
+use bragnan_db::{Db, Scope, db_err};
 use bragnan_memory::local_models::{DEFAULT_MODEL, Store};
+use bragnan_vault::Envelope;
 use uuid::Uuid;
+use zeroize::Zeroizing;
 
 use crate::{embedding_models, kits};
 
@@ -16,6 +18,7 @@ use crate::{embedding_models, kits};
 pub enum Missed {
     Kit(String, Error),
     MemorySearch(Error),
+    Browser(Error),
 }
 
 impl std::fmt::Display for Missed {
@@ -29,6 +32,11 @@ impl std::fmt::Display for Missed {
             Self::MemorySearch(e) => write!(
                 f,
                 "The model of memory search is not installed ({}): install it in Administration, Memory search.",
+                e.message
+            ),
+            Self::Browser(e) => write!(
+                f,
+                "The browser you chose was not saved ({}): choose it in Administration, Instance.",
                 e.message
             ),
         }
@@ -49,4 +57,55 @@ pub async fn ask(cfg: &Config, db: &Db, store: &Store, owner: Uuid) -> Vec<Misse
         missed.push(Missed::MemorySearch(e));
     }
     missed
+}
+
+/// The setting that says which browser the assistant has.
+const BROWSER: &str = "browser_engine";
+
+/// Saves the browser the installer was told, as the owner who was just created. Its image is only downloaded once
+/// an administrator turns the browser on.
+pub async fn browser(cfg: &Config, db: &Db, envelope: &Envelope, owner: Scope) -> Result<(), Missed> {
+    let Some(engine) = cfg
+        .install_browser
+        .as_ref()
+        .filter(|b| *b != bragnan_core::browser_engines::AUTO)
+    else {
+        return Ok(());
+    };
+    let Some(unit) = bragnan_settings::catalog::unit(BROWSER) else {
+        return Ok(());
+    };
+    let values = bragnan_settings::Values::from([("engine", Zeroizing::new(engine.clone()))]);
+    let mut tx = db.scoped(owner).await.map_err(Missed::Browser)?;
+    bragnan_settings::save(&mut tx, envelope, owner, unit, &values)
+        .await
+        .map_err(Missed::Browser)?;
+    tx.commit().await.map_err(|e| Missed::Browser(db_err(e)))
+}
+
+#[cfg(test)]
+mod tests {
+    use bragnan_core::browser_engines::{AUTO, CHOICES, all};
+
+    #[test]
+    fn the_installer_offers_every_browser_in_order() {
+        let script = include_str!("../../../deploy/install/install.sh");
+        let line = script
+            .lines()
+            .find_map(|l| l.strip_prefix("BROWSERS=\""))
+            .and_then(|l| l.strip_suffix('"'))
+            .unwrap_or_else(|| panic!("no BROWSERS= line in the installer"));
+        assert_eq!(line.split(' ').collect::<Vec<_>>(), CHOICES);
+        assert_eq!(CHOICES[0], AUTO);
+        // What it says of each, and the memory from which it recommends the complete one.
+        for e in all() {
+            assert!(script.contains(&format!("    {})", e.id)), "{}", e.id);
+        }
+        let from = all()
+            .iter()
+            .filter_map(|e| e.recommended_from_mb)
+            .max()
+            .unwrap_or_default();
+        assert!(script.contains(&format!("BROWSER_FULL_FROM_MB={from}\n")));
+    }
 }

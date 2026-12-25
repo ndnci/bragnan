@@ -234,9 +234,13 @@ async fn run(
     } else if let Some(sandbox) = b
         .sandbox
         .as_ref()
-        .filter(|_| health.as_ref().is_some_and(|h| h.browser))
+        .filter(|s| health.as_ref().is_some_and(|h| h.draws(s.engine())))
     {
-        match capture(sandbox, d, &m, &screens, cancel).await {
+        let engine = health
+            .as_ref()
+            .and_then(|h| h.engine_that_draws(sandbox.engine()))
+            .map(|e| e.id.clone());
+        match capture(sandbox, engine, d, &m, &screens, cancel).await {
             Ok(s) => shots = s,
             Err(e) => notes.push(format!("No screenshots: {e}")),
         }
@@ -429,6 +433,7 @@ fn page_picture(m: &Manifest, page: &str, theme: &str, locale: &str) -> String {
 /// Takes the screenshots in one browser session without network.
 async fn capture(
     sandbox: &SandboxClient,
+    engine: Option<String>,
     d: &Draft,
     m: &Manifest,
     screens: &[Screen],
@@ -445,6 +450,7 @@ async fn capture(
         allow: None,
         out: None,
         browser: true,
+        engine,
     };
     let session = sandbox.open_session(&req).await.map_err(|e| e.message)?;
     let mut out = Vec::new();

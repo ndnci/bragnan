@@ -15,6 +15,9 @@ its Conventional Commits.
 - **Sites remember you.** Sign in once in your assistant's browser, and you are still signed in for the next requests. What
   sites leave is encrypted, given back to that site only and never shown to the model; private requests stay out of it.
   **My Bragnan → Assistant → Sites that remember you** has the list, **Forget** and a switch.
+- **Choose the browser.** Administration → Instance → Code sandbox has four: the complete one, a light one for small servers, Google
+  Chrome, and one that only reads, for very small servers. Each says how much memory and disk it takes and what it lacks, the one
+  that suits your server is marked, and **Try it** shows what a site sees. The installer asks too (`--browser`).
 - Pictures of a page no longer cover ordinary sentences taken for two-step keys.
 
 ### Windows and QR codes

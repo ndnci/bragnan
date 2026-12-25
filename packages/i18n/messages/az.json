@@ -967,6 +967,41 @@
         "ready": "Brauzerin görüntüsü serverdədir.",
         "failed": "Brauzerin görüntüsü endirilə bilmədi: {error}. Təkrar cəhd etmək üçün seçimi söndürüb yandırın."
       },
+      "browsers": {
+        "intro": "Yalnız seçdiyiniz serverdə qalır. Yeni əvvəlcə gətirilir, sonra köhnə silinir.",
+        "autoNow": "Burada: {name}.",
+        "about": {
+          "full": "Saytlar tərəfindən ən çox qəbul edilən. Onu canlı izləyə və idarə edə bilərsiniz, məsələn, daxil olmaq üçün.",
+          "light": "Kiçik serverdən daha az yer tutur. Onu canlı izləyə və idarə edə bilərsiniz, lakin daha çox sayt onu rədd edir və ya səhifələrini fərqli göstərir.",
+          "chrome": "Google-ın öz brauzeri. Digərlərini rədd edən bir neçə sayt onu qəbul edir; əksəriyyət üçün heç nə dəyişmir.",
+          "text": "Ən sürətli və ən az yer tutur. Səhifələri oxuyur və formaları doldurur, lakin heç nə çəkmir: canlı görüntü yox, ekran görüntüləri yox və heç kim daxil olmaq və ya bir şəxs tələb edən sayta cavab vermək üçün idarə edə bilməz."
+        },
+        "recommended": "Tövsiyə olunan",
+        "recommendedInfo": "Bu serverin yaddaşına uyğun olan.",
+        "used": "İstifadədə",
+        "usedInfo": "Köməkçinin səhifələri açdığı brauzer.",
+        "memory": "{memory} qədər yaddaş",
+        "disk": "{disk} disk",
+        "downloading": "Onun şəkli yüklənir…",
+        "making": "Google Chrome yüklənir və onun şəkli hazırlanır. Bu bir neçə dəqiqə çəkir…",
+        "chromeTitle": "Google Chrome istifadə edilsin?",
+        "chromeAsk": "Bu server onu Google-dan yükləyir və Google-un xidmət şərtləri ona tətbiq olunur. Bragnan onu özü paylaya bilməz.",
+        "chromeConfirm": "Yüklə və istifadə et",
+        "ownImage": "Bu server öz brauzerinin şəklini özü adlandırır (BRAGNAN_SANDBOX_BROWSER_IMAGE), ona görə də burada seçmək üçün başqa yoxdur.",
+        "try": "Sınayın",
+        "tryLater": "Onun şəkli hələ serverdə deyil.",
+        "seen": {
+          "title": "Saytın gördüyü",
+          "browser": "Brauzer",
+          "userAgent": "Özünü necə təqdim edir",
+          "language": "Dil",
+          "timeZone": "Saat qurşağı",
+          "automated": "Proqram tərəfindən idarə olunduğunu deyir",
+          "yes": "Bəli",
+          "no": "Xeyr",
+          "started": "Başlama vaxtı"
+        }
+      },
       "app_builds": {
         "label": "Rust ilə tətbiqlər",
         "hint": "Köməkçi tətbiqləri JavaScript-də yazır, qurma tələb olunmur. Aktiv olduqda, kimsə istədikdə Rust ilə də tətbiqlər qura bilər: qum qutusu qurma təsvirini (təxminən {$buildImageGb} GB) endirir və hər qurma dəqiqələr və {$buildMemoryGb} GB-a qədər yaddaş tələb edir. Söndürüldükdə təsvir silinir.",
@@ -7376,9 +7411,11 @@
     "take": "Nəzarəti ələ al",
     "giveBack": "Nəzarəti geri ver",
     "agent": "Köməkçiniz idarə edir. Özünüz klikləmək və ya yazmaq üçün nəzarəti ələ alın; nəzarəti geri verənə qədər gözləyir.",
+    "agentAlone": "Köməkçiniz sürücülük edir.",
     "yours": "Siz nəzarətdəsiniz; köməkçiniz gözləyir. Heç bir şey etməsəniz, nəzarət {time} vaxtında ona qayıdır.",
     "ended": "Brauzer bağlandı.",
     "waiting": "Səhifənin ilk şəkli gözlənilir…",
+    "blank": "Bu serverin brauzeri səhifələri göstərmədən oxuyur: izləmək üçün heç nə yoxdur və heç kim nəzarəti ələ ala bilməz. Administrator İdarəetmə, İnstance bölməsində başqa bir brauzer seçə bilər.",
     "surface": "Veb səhifə: şəkilə klikləyin, klaviatura ilə yazın",
     "picture": "“{title}” səhifəsinin şəkli",
     "type": "Səhifəyə yazın",
@@ -10746,6 +10783,16 @@
         "count": "Neçə ədəd",
         "days": "Gün olaraq, köhnə deyil",
         "gb": "GB olaraq, hamısı birlikdə, çox deyil"
+      },
+      "browser_engine": {
+        "name": "Hansı brauzer",
+        "about": "Köməkçinin veb səhifələri açdığı brauzer. Digərləri serverdə saxlanılmır.",
+        "engine": "Brauzer",
+        "engine_auto": "Avtomatik: bu server üçün tövsiyə olunan",
+        "engine_full": "Tam brauzer",
+        "engine_light": "Yüngül brauzer",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Yalnız mətn"
       },
       "sandbox_programs": {
         "name": "Proqramlar və brauzer",

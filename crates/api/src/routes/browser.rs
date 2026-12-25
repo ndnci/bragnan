@@ -141,7 +141,7 @@ struct FrameDto {
     /// `image/jpeg`.
     #[serde(rename = "type")]
     kind: String,
-    /// Base64.
+    /// Base64. Empty from a browser that draws no page (ADR-0153): only where it is, then.
     data: String,
     width: u64,
     height: u64,

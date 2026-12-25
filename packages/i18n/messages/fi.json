@@ -967,6 +967,41 @@
         "ready": "Selaimen kuva on palvelimella.",
         "failed": "Selaimen kuvaa ei voitu ladata: {error}. Kytke asetus pois päältä ja takaisin päälle yrittääksesi uudelleen."
       },
+      "browsers": {
+        "intro": "Vain valitsemasi jää palvelimelle. Uusi tuodaan ensin, sitten vanha poistetaan.",
+        "autoNow": "Tässä: {name}.",
+        "about": {
+          "full": "Sivustojen eniten hyväksymä. Voit seurata sitä livenä ja ottaa haltuun, esimerkiksi kirjautuaksesi sisään.",
+          "light": "Vie vähemmän pieneltä palvelimelta. Voit seurata sitä livenä ja ottaa haltuun, mutta useammat sivustot hylkäävät sen tai piirtävät sivunsa eri tavalla.",
+          "chrome": "Googlen oma selain. Muutamat sivustot, jotka hylkäävät muut, hyväksyvät sen; useimmille mikään ei muutu.",
+          "text": "Nopein ja vie vähiten. Se lukee sivuja ja täyttää lomakkeita, mutta ei piirrä mitään: ei live-näkymää, ei kuvakaappauksia, eikä kukaan voi ottaa haltuun kirjautuakseen sisään tai vastatakseen sivustolle, joka kysyy ihmistä."
+        },
+        "recommended": "Suositeltu",
+        "recommendedInfo": "Se, joka sopii tämän palvelimen muistiin.",
+        "used": "Käytössä",
+        "usedInfo": "Se, jolla avustaja avaa sivuja.",
+        "memory": "enintään {memory} muistia",
+        "disk": "{disk} levyä",
+        "downloading": "Ladataan sen levykuvaa…",
+        "making": "Ladataan Google Chromea ja tehdään sen levykuvaa. Se kestää muutaman minuutin…",
+        "chromeTitle": "Käytetäänkö Google Chromea?",
+        "chromeAsk": "Tämä palvelin lataa sen Googlelta, ja Googlen käyttöehdot koskevat sitä. Bragnan ei saa jakaa sitä itse.",
+        "chromeConfirm": "Lataa ja käytä",
+        "ownImage": "Tämä palvelin nimeää selaimensa levykuvan itse (BRAGNAN_SANDBOX_BROWSER_IMAGE), joten täällä ei ole muuta valittavaa.",
+        "try": "Kokeile",
+        "tryLater": "Sen levykuva ei ole vielä palvelimella.",
+        "seen": {
+          "title": "Mitä sivusto näkee",
+          "browser": "Selain",
+          "userAgent": "Miten se esittelee itsensä",
+          "language": "Kieli",
+          "timeZone": "Aikavyöhyke",
+          "automated": "Kertoo, että ohjelma ohjaa sitä",
+          "yes": "Kyllä",
+          "no": "Ei",
+          "started": "Käynnistysaika"
+        }
+      },
       "app_builds": {
         "label": "Sovellukset Rustissa",
         "hint": "Avustaja kirjoittaa sovelluksia JavaScriptillä ilman kokoamista. Päällä ollessaan se voi myös koota sovelluksia Rustissa, kun joku pyytää: hiekkalaatikko lataa sen kokoamiskuvan (noin {$buildImageGb} Gt), ja jokainen kokoaminen kestää minuutteja ja jopa {$buildMemoryGb} Gt muistia. Pois päältä ollessaan kuva poistetaan.",
@@ -7376,9 +7411,11 @@
     "take": "Ota hallinta",
     "giveBack": "Palauta hallinta",
     "agent": "Avustajasi ohjaa. Ota hallinta napsauttaaksesi tai kirjoittaaksesi itse; se odottaa, kunnes palautat hallinnan.",
+    "agentAlone": "Avustajasi ajaa.",
     "yours": "Sinulla on hallinta; avustajasi odottaa. Hallinta palautuu sille kello {time}, jos et tee mitään.",
     "ended": "Selain on suljettu.",
     "waiting": "Odotetaan ensimmäistä kuvaa sivusta…",
+    "blank": "Tämän palvelimen selain lukee sivuja piirtämättä niitä: ei ole mitään katsottavaa, eikä kukaan voi ottaa hallintaa. Ylläpitäjä voi valita toisen selaimen kohdasta Hallinta, Instanssi.",
     "surface": "Verkkosivu: napsauta kuvaa, kirjoita näppäimistöllä",
     "picture": "Kuva sivusta ”{title}”",
     "type": "Kirjoita sivulle",
@@ -10746,6 +10783,16 @@
         "count": "Kuinka monta",
         "days": "Enintään, päivissä",
         "gb": "Enintään, yhteensä GB"
+      },
+      "browser_engine": {
+        "name": "Mikä selain",
+        "about": "Selain, jolla avustaja avaa verkkosivuja. Muita ei säilytetä palvelimella.",
+        "engine": "Selain",
+        "engine_auto": "Automaattinen: tälle palvelimelle suositeltu",
+        "engine_full": "Täysi selain",
+        "engine_light": "Kevyt selain",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Vain teksti"
       },
       "sandbox_programs": {
         "name": "Ohjelmat ja selain",

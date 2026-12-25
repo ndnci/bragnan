@@ -74,7 +74,7 @@ describe("the numbers the texts give", () => {
   it("are written as each language writes numbers", () => {
     expect(limit("skillCharacters", "en")).toBe("20,000");
     expect(limit("skillCharacters", "de")).toBe("20.000");
-    expect(limit("browserImageGb", "fr")).toBe("2,6");
+    expect(limit("browserImageGb", "fr")).toBe("1,7");
     expect(limit("skillCharacters", "ar")).toMatch(/^20\D000$/);
     expect(withLimits({ a: { b: "Up to {$documentMb} MB, {name}" } }, "en")).toEqual({
       a: { b: "Up to 25 MB, {name}" },

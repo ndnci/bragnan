@@ -954,3 +954,5 @@ xsessionrc
 keccak
 minisign
 pkexec
+Lightpanda
+FSETID

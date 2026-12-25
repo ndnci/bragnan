@@ -9,7 +9,7 @@ use bytes::Bytes;
 use http_body_util::{BodyExt, Full, Limited};
 use hyper::{Method, Request, StatusCode, header};
 use hyper_util::rt::TokioIo;
-use serde_json::Value;
+use serde_json::{Value, json};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::UnixStream;
 
@@ -302,6 +302,52 @@ impl Docker {
         self.call(Method::DELETE, &format!("/images/{}", image_ref(image)?), None)
             .await
             .map(|_| ())
+    }
+
+    /// What an image was made of, and when.
+    pub async fn inspect_image(&self, image: &str) -> Result<Value, DockerError> {
+        self.call(Method::GET, &format!("/images/{}/json", image_ref(image)?), None)
+            .await
+    }
+
+    /// Keeps what a stopped container holds as the image `image`, with these instructions applied.
+    pub async fn commit(&self, container: &str, image: &str, changes: &[String]) -> Result<(), DockerError> {
+        let (repo, tag) = match image.rsplit_once(':') {
+            Some((repo, tag)) if !tag.contains('/') => (repo, tag),
+            _ => (image, "latest"),
+        };
+        let mut path = format!(
+            "/commit?container={}&repo={}&tag={}",
+            encode(container),
+            encode(repo),
+            encode(tag)
+        );
+        for c in changes {
+            path.push_str("&changes=");
+            path.push_str(&encode(c));
+        }
+        self.call_within(Method::POST, &path, Some(&json!({})), Duration::from_secs(600))
+            .await
+            .map(|_| ())
+    }
+
+    /// The images with this label that no longer have the name `kept`: their IDs.
+    pub async fn replaced_images(&self, label: &str, kept: &str) -> Result<Vec<String>, DockerError> {
+        let filters = encode(&json!({ "label": [label] }).to_string());
+        let all = self
+            .call(Method::GET, &format!("/images/json?filters={filters}"), None)
+            .await?;
+        Ok(all
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|i| {
+                !i["RepoTags"]
+                    .as_array()
+                    .is_some_and(|tags| tags.iter().any(|t| t == kept))
+            })
+            .filter_map(|i| i["Id"].as_str().map(str::to_owned))
+            .collect())
     }
 
     /// Creates a container; returns its ID. Refused at once when the sandbox is off.

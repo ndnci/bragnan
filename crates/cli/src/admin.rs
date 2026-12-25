@@ -329,6 +329,20 @@ pub async fn install_mode(cfg: &Config, db: &Db, session: &str) {
     }
 }
 
+/// Saves the browser the installer was told, as the owner who was just created (ADR-0153).
+pub async fn install_browser(cfg: &Config, db: &Db, owner: bragnan_db::Scope) {
+    let outcome = match bragnan_vault::Keyring::load(&cfg.master_key_file) {
+        Ok(ring) => {
+            let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(ring));
+            bragnan_agent::first_install::browser(cfg, db, &envelope, owner).await
+        }
+        Err(e) => Err(bragnan_agent::first_install::Missed::Browser(e)),
+    };
+    if let Err(missed) = outcome {
+        eprintln!("{missed}");
+    }
+}
+
 /// Runs the health center's instance checks. False when one of them is critical.
 pub async fn doctor(cfg: Config, db: Db) -> anyhow::Result<bool> {
     let ring = match bragnan_vault::Keyring::load(&cfg.master_key_file) {

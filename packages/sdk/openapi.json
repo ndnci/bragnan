@@ -3411,6 +3411,62 @@
         }
       }
     },
+    "/api/v1/admin/sandbox/browser/try": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Starts the browser in use, asks it what a site would see, and closes it. It opens no site.",
+        "operationId": "trySandboxBrowser",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxBrowserSeen"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/sandbox/requests/{feature}": {
       "post": {
         "tags": [
@@ -53161,6 +53217,99 @@
           }
         }
       },
+      "SandboxBrowserEngine": {
+        "type": "object",
+        "description": "One of the browsers the assistant can have (ADR-0153). Chosen with the setting `browser_engine`.",
+        "required": [
+          "id",
+          "browser",
+          "draws",
+          "memory_mb",
+          "disk_mb",
+          "made_here",
+          "recommended",
+          "used",
+          "image"
+        ],
+        "properties": {
+          "browser": {
+            "type": "string",
+            "description": "The program, by its own name."
+          },
+          "disk_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What its image takes on the disk."
+          },
+          "draws": {
+            "type": "boolean",
+            "description": "Pages can be watched, photographed and taken over."
+          },
+          "id": {
+            "type": "string",
+            "description": "`full`, `light`, `chrome` or `text`."
+          },
+          "image": {
+            "$ref": "#/components/schemas/SandboxBuildImage"
+          },
+          "made_here": {
+            "type": "boolean",
+            "description": "Its image is made on this server, with what it downloads from its makers."
+          },
+          "memory_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The memory it took at most on the pages it was measured with."
+          },
+          "recommended": {
+            "type": "boolean",
+            "description": "The one for this server."
+          },
+          "used": {
+            "type": "boolean",
+            "description": "The one in use while the browser is on."
+          }
+        }
+      },
+      "SandboxBrowserSeen": {
+        "type": "object",
+        "description": "What the assistant's browser is, and what a site sees of it.",
+        "required": [
+          "name",
+          "version",
+          "user_agent",
+          "language",
+          "time_zone",
+          "automated"
+        ],
+        "properties": {
+          "automated": {
+            "type": "boolean",
+            "description": "It says that a program drives it, as the standard asks."
+          },
+          "language": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "started_ms": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How long it took to start, in milliseconds.",
+            "minimum": 0
+          },
+          "time_zone": {
+            "type": "string"
+          },
+          "user_agent": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
       "SandboxBuildImage": {
         "type": "object",
         "description": "Where an image of the sandbox pulled on demand stands.",
@@ -53188,6 +53337,7 @@
           "isolation",
           "network",
           "browser",
+          "browsers",
           "builds",
           "registries",
           "sites"
@@ -53207,6 +53357,13 @@
                 "type": "null"
               }
             ]
+          },
+          "browsers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SandboxBrowserEngine"
+            },
+            "description": "The browsers there are to choose from (ADR-0153); none when the sandbox has an image of the\nadministrator's own."
           },
           "build_image": {
             "oneOf": [

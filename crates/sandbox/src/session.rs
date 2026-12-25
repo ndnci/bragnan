@@ -74,6 +74,9 @@ pub struct SessionRequest {
     /// nothing but [`BROWSER_ENV`].
     #[serde(default)]
     pub browser: bool,
+    /// Which browser (ADR-0153). Nothing: the one whose image the sandbox was given.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
 }
 
 /// One message to the program.
@@ -256,13 +259,19 @@ impl Sessions {
         wait: Duration,
     ) -> Result<String, RunError> {
         let env = validate(req)?;
+        let mut browser = String::new();
         if req.browser {
-            let Some(b) = &settings.browser else {
-                return Err(RunError::Invalid("This sandbox has no browser.".into()));
+            let Some(image) = settings
+                .browser
+                .as_ref()
+                .and_then(|b| b.of(req.engine.as_deref()))
+            else {
+                return Err(RunError::Invalid("This sandbox has no such browser.".into()));
             };
-            if let Some(why) = b.on_demand.missing("The browser's image", "the browser") {
+            if let Some(why) = image.missing("The browser's image", "the browser") {
                 return Err(RunError::Invalid(why));
             }
+            browser.clone_from(&image.image);
         }
         let permit = tokio::time::timeout(wait, slots.clone().acquire_owned())
             .await
@@ -279,7 +288,7 @@ impl Sessions {
             }
         };
         let spec = if req.browser {
-            settings.browser_spec(net.as_ref(), &env)
+            settings.browser_spec(&browser, net.as_ref(), &env)
         } else {
             settings.session_spec(net.as_ref(), &req.command, &env)
         };
@@ -566,6 +575,7 @@ mod tests {
             allow: None,
             out: None,
             browser: false,
+            engine: None,
         }
     }
 

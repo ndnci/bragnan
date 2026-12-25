@@ -12,7 +12,8 @@ import { useUi } from "@/lib/store";
 import { useHoldsEscape } from "./FormModal";
 
 interface Frame {
-  src: string;
+  /** `null` from a browser that draws no page (ADR-0153). */
+  src: string | null;
   width: number;
   height: number;
   url: string;
@@ -50,6 +51,7 @@ export function LiveBrowser({
   const surface = useRef<HTMLDivElement>(null);
   const wheel = useRef(0);
   const mine = state.data?.control === "person";
+  const blank = frame !== null && frame.src === null;
   // While the person drives, Escape goes to the page.
   useHoldsEscape(opened, mine ? undefined : onClose);
   // The sphere says who drives; given back, Bragnan goes on working.
@@ -75,7 +77,7 @@ export function LiveBrowser({
         title: string;
       };
       setFrame({
-        src: `data:${f.type};base64,${f.data}`,
+        src: f.data ? `data:${f.type};base64,${f.data}` : null,
         width: f.width,
         height: f.height,
         url: f.url,
@@ -178,7 +180,7 @@ export function LiveBrowser({
             <span className="font-medium text-ink">{frame?.title || t("untitled")}</span>
             {frame?.url && <span className="ms-2 break-all">{frame.url}</span>}
           </p>
-          {open && (
+          {open && !blank && (
             <Button
               size="compact-sm"
               variant={mine ? "default" : "filled"}
@@ -195,7 +197,7 @@ export function LiveBrowser({
             ? t("ended")
             : mine
               ? t("yours", { time: until ? format.dateTime(until, { timeStyle: "short" }) : "" })
-              : t("agent")}
+              : t(blank ? "agentAlone" : "agent")}
         </p>
         <div
           ref={surface}
@@ -206,7 +208,7 @@ export function LiveBrowser({
             mine ? "border-accent focus-visible:ring-2 focus-visible:ring-accent" : "border-line"
           }`}
         >
-          {frame ? (
+          {frame?.src ? (
             // eslint-disable-next-line @next/next/no-img-element -- a stream of data: URLs
             <img
               src={frame.src}
@@ -219,8 +221,8 @@ export function LiveBrowser({
               className={`block h-auto w-full select-none ${mine ? "cursor-pointer" : "cursor-[inherit]"}`}
             />
           ) : (
-            <p className="m-0 grid aspect-[16/10] place-items-center text-sm text-muted">
-              {open === false ? t("ended") : t("waiting")}
+            <p className="m-0 grid aspect-[16/10] place-items-center p-4 text-center text-sm text-muted">
+              {open === false ? t("ended") : t(blank ? "blank" : "waiting")}
             </p>
           )}
         </div>

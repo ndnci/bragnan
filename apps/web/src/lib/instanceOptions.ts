@@ -56,8 +56,8 @@ export const OPTION_CARDS = {
   updates: ["update_channel", "auto_updates"],
   installCount: ["install_count"],
   backups: ["backups"],
-  // Shown by SandboxLimits, with what the server recommends.
-  sandbox: ["sandbox_programs", "sandbox_workshops", "sandbox_builds"],
+  // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
+  sandbox: ["browser_engine", "sandbox_programs", "sandbox_workshops", "sandbox_builds"],
   models: [
     "model_retries",
     "model_failover",

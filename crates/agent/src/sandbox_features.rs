@@ -7,6 +7,7 @@
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_sandbox::client::Image;
+use bragnan_sandbox::images::ImageState;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
@@ -129,17 +130,59 @@ pub async fn reconcile_images(
         return Ok(());
     };
     let on = for_instance(pool, initial).await?;
+    let health = sandbox.health().await?;
+    let one_browser = health.browsers.is_empty();
+    if !one_browser {
+        reconcile_browsers(sandbox, &health, on, again).await?;
+    }
     for (image, on) in [
         // Apps are photographed with it too, for the catalog.
         (Image::Browser, on.browser || on.app_builds),
         (Image::Build, on.app_builds),
         (Image::Workshop, on.workshop),
     ] {
+        if image == Image::Browser && !one_browser {
+            continue;
+        }
         match sandbox.want_image(image, on, again).await {
             Ok(s) => tracing::info!(?image, on, state = ?s.state, "sandbox image"),
             // The controller has no such image configured: the feature cannot be used there.
             Err(e) if e.kind == ErrorKind::NotFound => {}
             Err(e) => return Err(e),
+        }
+    }
+    Ok(())
+}
+
+/// The browser that was chosen (ADR-0153), and one that draws to photograph apps when that one does not. The others
+/// go once those are there: a download that fails does not leave the instance without a browser.
+async fn reconcile_browsers(
+    sandbox: &bragnan_sandbox::client::SandboxClient,
+    health: &bragnan_sandbox::client::Health,
+    on: Features,
+    again: bool,
+) -> Result<(), Error> {
+    let used = on.browser.then(|| health.engine(sandbox.engine())).flatten();
+    let draws = on
+        .app_builds
+        .then(|| health.engine_that_draws(sandbox.engine()))
+        .flatten();
+    let kept: Vec<&str> = [used, draws]
+        .into_iter()
+        .flatten()
+        .map(|e| e.id.as_str())
+        .collect();
+    let mut all_there = true;
+    for id in &kept {
+        let s = sandbox.want_browser(id, true, again).await?;
+        tracing::info!(browser = id, state = ?s.state, "sandbox image");
+        all_there &= s.state == ImageState::Ready;
+    }
+    for (id, image) in &health.browsers {
+        let there = !matches!(image.state, ImageState::Absent | ImageState::Downloading);
+        if all_there && there && !kept.contains(&id.as_str()) {
+            let s = sandbox.want_browser(id, false, again).await?;
+            tracing::info!(browser = id, state = ?s.state, "sandbox image removed");
         }
     }
     Ok(())

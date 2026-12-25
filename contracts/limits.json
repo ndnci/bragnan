@@ -28,7 +28,7 @@
     "file": "crates/sandbox/src/fit.rs",
     "find": "ROOM_FOR_IMAGE: u64 = "
   },
-  "browserImageGb": { "value": 2.6, "measured": "the browser's image on disk" },
+  "browserImageGb": { "value": 1.7, "measured": "the browser's image on disk" },
   "buildImageGb": { "value": 1.2, "measured": "the image that builds apps, on disk" },
   "buildMemoryGb": { "value": 2, "measured": "the most a build takes (BRAGNAN_SANDBOX_BUILD_MEMORY_MB)" },
   "workshopImageMb": { "value": 300, "measured": "the workshop's image on disk" },

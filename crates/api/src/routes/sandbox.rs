@@ -7,6 +7,7 @@ use axum::{
     extract::{Path, State},
     http::StatusCode,
 };
+use bragnan_agent::browser_sessions as sessions;
 use bragnan_agent::feature_requests::{self as requests, Feature, Here, Request, Setup};
 use bragnan_agent::sandbox_features::{self as features, Features};
 use bragnan_core::Error;
@@ -56,6 +57,9 @@ pub struct Capabilities {
     /// The browser's image, when the controller has one configured: downloaded when the browser is
     /// turned on, removed when it is turned off.
     pub browser_image: Option<BuildImage>,
+    /// The browsers there are to choose from (ADR-0153); none when the sandbox has an image of the
+    /// administrator's own.
+    pub browsers: Vec<BrowserEngine>,
     /// App builds work now: the controller has the build image on its host.
     pub builds: bool,
     /// The app build image, when the controller has one configured: downloaded when apps in Rust
@@ -71,6 +75,104 @@ pub struct Capabilities {
     pub sites: Vec<String>,
     /// What the sandbox may take of the server (ADR-0091).
     pub capacity: Option<Capacity>,
+}
+
+/// One of the browsers the assistant can have (ADR-0153). Chosen with the setting `browser_engine`.
+#[derive(Serialize, ToSchema)]
+#[schema(as = SandboxBrowserEngine)]
+pub struct BrowserEngine {
+    /// `full`, `light`, `chrome` or `text`.
+    pub id: String,
+    /// The program, by its own name.
+    pub browser: String,
+    /// Pages can be watched, photographed and taken over.
+    pub draws: bool,
+    /// The memory it took at most on the pages it was measured with.
+    pub memory_mb: i64,
+    /// What its image takes on the disk.
+    pub disk_mb: i64,
+    /// Its image is made on this server, with what it downloads from its makers.
+    pub made_here: bool,
+    /// The one for this server.
+    pub recommended: bool,
+    /// The one in use while the browser is on.
+    pub used: bool,
+    pub image: BuildImage,
+}
+
+fn browsers(health: &bragnan_sandbox::client::Health, choice: &str) -> Vec<BrowserEngine> {
+    let used = health.engine(choice).map(|e| e.id.as_str());
+    bragnan_core::browser_engines::all()
+        .iter()
+        .filter_map(|e| {
+            Some(BrowserEngine {
+                id: e.id.clone(),
+                browser: e.browser.clone(),
+                draws: e.draws,
+                memory_mb: e.memory_mb,
+                disk_mb: e.disk_mb,
+                made_here: e.made_here,
+                recommended: health.recommended_browser.as_deref() == Some(e.id.as_str()),
+                used: used == Some(e.id.as_str()),
+                image: health.browsers.get(&e.id)?.clone().into(),
+            })
+        })
+        .collect()
+}
+
+/// What the assistant's browser is, and what a site sees of it.
+#[derive(Serialize, Deserialize, ToSchema)]
+#[schema(as = SandboxBrowserSeen)]
+pub struct BrowserSeen {
+    pub name: String,
+    pub version: String,
+    pub user_agent: String,
+    pub language: String,
+    pub time_zone: String,
+    /// It says that a program drives it, as the standard asks.
+    pub automated: bool,
+    /// How long it took to start, in milliseconds.
+    #[serde(default)]
+    pub started_ms: u64,
+}
+
+/// Starts the browser in use, asks it what a site would see, and closes it. It opens no site.
+#[utoipa::path(post, operation_id = "trySandboxBrowser", path = "/api/v1/admin/sandbox/browser/try", tag = "agent",
+    responses((status = 200, body = BrowserSeen), (status = 403, body = Problem), (status = 409, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn try_browser(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<BrowserSeen>> {
+    ctx.require(bragnan_core::access::Capability::Server)?;
+    let sandbox = match &state.sandbox {
+        Some(s) if features_on(&state, ctx.scope()).await?.browser => s,
+        _ => return Err(Error::new(ErrorKind::Conflict, "The browser is off.").into()),
+    };
+    let from = std::time::Instant::now();
+    let session = sandbox
+        .open_session(&bragnan_sandbox::session::SessionRequest {
+            command: Vec::new(),
+            env: Default::default(),
+            network: false,
+            allow: None,
+            out: None,
+            browser: true,
+            engine: None,
+        })
+        .await?;
+    let wait = std::time::Duration::from_secs(60);
+    let answer = sessions::command(&session, "about", serde_json::json!({}), wait).await;
+    let started_ms = u64::try_from(from.elapsed().as_millis()).unwrap_or(u64::MAX);
+    session.close().await;
+    let seen: Option<BrowserSeen> = answer.ok().and_then(|v| serde_json::from_value(v).ok());
+    let failed = || {
+        Error::new(
+            ErrorKind::Unavailable,
+            "The browser started and did not say what it is.",
+        )
+    };
+    Ok(Json(BrowserSeen {
+        started_ms,
+        ..seen.ok_or_else(failed)?
+    }))
 }
 
 /// What the sandbox may take of the server: limits that follow its memory and processors until they
@@ -234,7 +336,9 @@ async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
         }
         None => (None, None),
     };
+    let choice = state.sandbox.as_ref().map_or("", |s| s.engine());
     let controller = health.map(|h| Capabilities {
+        browsers: browsers(&h, choice),
         isolation: h.isolation,
         network: h.network,
         browser: h.browser,
@@ -308,6 +412,11 @@ async fn follow_images(state: &AppState, on: Features) -> Result<(), Error> {
     .max_attempts(1);
     state.queue.enqueue(job).await?;
     Ok(())
+}
+
+/// The same once another browser was chosen (ADR-0153).
+pub(super) async fn follow_browser(state: &AppState, scope: Scope) -> Result<(), Error> {
+    follow_images(state, features_on(state, scope).await?).await
 }
 
 /// The requests for a feature that nobody answered yet: one's own, everyone's for an administrator.
