@@ -12,6 +12,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
+import { HomeLayout } from "@/components/layouts/HomeLayout";
 import { CARD_HOURS, useCardHours, useHologram } from "@/lib/preferences";
 import { sectionsFor } from "@/lib/access";
 import { firstSection } from "@/lib/routes";

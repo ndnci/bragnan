@@ -1,7 +1,7 @@
 "use client";
 
 import { Alert, Skeleton, UnstyledButton } from "@mantine/core";
-import { plainText } from "@bragnan/client/markdown";
+import { spokenText } from "@bragnan/client";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import type { Schemas } from "@bragnan/sdk";
@@ -76,7 +76,7 @@ export function PastExchange({
           onClick={() => onOpen(request, "show")}
           data-testid="thread-brief"
         >
-          <span dir="auto">{plainText(text)}</span>
+          <span dir="auto">{spokenText(text, "…")}</span>
         </UnstyledButton>
       )}
       {ready && !brief && (answered || phase === "succeeded") && (

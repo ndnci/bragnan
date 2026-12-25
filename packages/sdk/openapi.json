@@ -46403,7 +46403,8 @@
           "role",
           "workspaces",
           "instance_halted",
-          "hosting_subscription"
+          "hosting_subscription",
+          "home_layout"
         ],
         "properties": {
           "agent": {
@@ -46443,6 +46444,9 @@
             "items": {
               "$ref": "#/components/schemas/WorkspaceDto"
             }
+          },
+          "home_layout": {
+            "type": "string"
           }
         }
       },
@@ -49849,7 +49853,8 @@
           "corrections_approvals",
           "corrections_notifications",
           "corrections_drafts",
-          "header"
+          "header",
+          "sphere"
         ],
         "properties": {
           "cards_hours": {
@@ -49919,6 +49924,10 @@
           "topics": {
             "type": "string",
             "description": "Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,\n`propose` or `off`."
+          },
+          "sphere": {
+            "type": "string",
+            "description": "How the home screen of the web app is arranged: `presence` (one answer at a time) or\n`presence-thread` (the whole topic, one under the other)."
           }
         }
       },
@@ -58522,6 +58531,13 @@
               "string",
               "null"
             ]
+          },
+          "sphere": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`presence` or `presence-thread`."
           }
         }
       },

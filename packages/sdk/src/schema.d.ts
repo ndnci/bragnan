@@ -14653,6 +14653,7 @@ export interface components {
             role: components["schemas"]["MyRole"];
             user: components["schemas"]["UserDto"];
             workspaces: components["schemas"]["WorkspaceDto"][];
+            home_layout: string;
         };
         MemberBackup: {
             /**
@@ -15919,6 +15920,11 @@ export interface components {
              *     `propose` or `off`.
              */
             topics: string;
+            /**
+             * @description How the home screen of the web app is arranged: `presence` (one answer at a time) or
+             *     `presence-thread` (the whole topic, one under the other).
+             */
+            sphere: string;
         };
         PressAnswerButton: components["schemas"]["AnswerView"] & {
             action: number;
@@ -18870,6 +18876,8 @@ export interface components {
             learning?: string | null;
             steps_open?: boolean | null;
             topics?: string | null;
+            /** @description `presence` or `presence-thread`. */
+            sphere?: string | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */
