@@ -1,6 +1,7 @@
 "use client";
 
-import { Alert, Skeleton } from "@mantine/core";
+import { Alert, Skeleton, UnstyledButton } from "@mantine/core";
+import { plainText } from "@bragnan/client/markdown";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import type { Schemas } from "@bragnan/sdk";
@@ -27,13 +28,16 @@ export function PastExchange({
   onOpen,
   onAsk,
   asking,
+  brief,
 }: {
   request: Request;
   /** How high it was when it was last on screen: it takes that room until it is read again. */
   height?: number;
-  onOpen: (request: Request, how: "answer" | "details") => void;
+  onOpen: (request: Request, how: "show" | "answer" | "details") => void;
   onAsk: (text: string) => void;
   asking: boolean;
+  /** Its first lines, and the way to the rest. */
+  brief: boolean;
 }) {
   const t = useTranslations("thread");
   const runId = request.run_id;
@@ -65,7 +69,17 @@ export function PastExchange({
           {t(phase === "failed" ? "failed" : "stopped")}
         </Alert>
       )}
-      {ready && (answered || phase === "succeeded") && (
+      {ready && brief && (answered || phase === "succeeded") && (
+        <UnstyledButton
+          className="thread-brief"
+          aria-label={t("show")}
+          onClick={() => onOpen(request, "show")}
+          data-testid="thread-brief"
+        >
+          <span dir="auto">{plainText(text)}</span>
+        </UnstyledButton>
+      )}
+      {ready && !brief && (answered || phase === "succeeded") && (
         <AnswerCard
           runId={runId}
           stages={stages}

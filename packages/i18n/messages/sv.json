@@ -1105,11 +1105,21 @@
       "about": "Endast hemskärmen ändras, i varje webbläsare där du är inloggad. Telefonappen behåller sin egen.",
       "names": {
         "presence": "Närvaro",
-        "presence-thread": "Närvaro, som en tråd"
+        "presence-thread": "Närvaro, som en tråd",
+        "presence-wide": "Närvaro, bred",
+        "classic": "Klassisk",
+        "workbench": "Arbetsbänk",
+        "workbench-flow": "Arbetsbänk, i ett stycke",
+        "focus": "Läsning"
       },
       "hints": {
         "presence": "Sfären i mitten, och ett svar i taget. Pilar går till ämnets andra frågor.",
-        "presence-thread": "Sfären högst upp. Under den, varje fråga i ämnet och dess svar, en efter en: scrolla upp för att läsa de tidigare."
+        "presence-thread": "Sfären högst upp. Under den, varje fråga i ämnet och dess svar, en efter en: scrolla upp för att läsa de tidigare.",
+        "presence-wide": "På en bred skärm står sfären, dess steg och vad den gör kvar till vänster. Svaret har allt utrymme till höger.",
+        "classic": "Dina förfrågningar i en kolumn som fälls ihop, konversationen som en tråd i mitten, meddelanderutan under den. Ingen sfär.",
+        "workbench": "Dina förfrågningar, sedan konversationen i korta bubblor. Till höger, vad Bragnan gör nu, och under en linje hela svaret.",
+        "workbench-flow": "Samma som Arbetsbänk, utan linjerna: konversationen och svaret är en sida.",
+        "focus": "Ett stort svar och inget annat. Dina förfrågningar finns bakom en knapp ovanför meddelanderutan."
       },
       "change": "Ändra",
       "search": "Sök efter en layout",
@@ -1118,14 +1128,25 @@
         "one": "Ett svar i taget",
         "thread": "Hela ämnet",
         "sphere": "Med sfären",
-        "noSphere": "Utan sfären"
+        "noSphere": "Utan sfären",
+        "oneColumn": "I en kolumn",
+        "sideBySide": "Sida vid sida"
       },
       "current": "Aktuell",
       "ofInstance": "Standard här",
       "choose": "Välj",
       "none": "Ingen layout matchar.",
       "instanceHas": "Personer här som inte väljer något har ”{name}”.",
-      "follow": "Gör som instansen gör"
+      "follow": "Gör som instansen gör",
+      "sphere": {
+        "label": "Sfär",
+        "help": "Den finns där eller inte beroende på arrangemanget. Du kan ta bort den, eller ha en liten där det inte finns någon. Vad dess meny öppnar finns också i menyn för din bild."
+      },
+      "options": "I varje arrangemang",
+      "preview": {
+        "label": "Livevy av vad den gör",
+        "help": "Medan Bragnan arbetar ser du vad den gör: söker, skriver, skickar… Sfären projicerar det ovanför sig. Utan sfären är det en bild på sidan. Din enhet ritar det, inte servern."
+      }
     },
     "currentDeviceInfo": "Enheten du använder just nu.",
     "localModels": {
@@ -1346,6 +1367,10 @@
       "pick": "Välj en modell",
       "providerFirst": "Välj en leverantör först",
       "none": "Denna leverantör tillhandahåller ingen lista över sina modeller: skriv namnet på den du vill ha."
+    },
+    "stepsOpen": {
+      "label": "Steg ovanför svaren",
+      "help": "Vad Bragnan gjorde för en förfrågan förblir utfälld överst i sitt svar när det är klart."
     }
   },
   "subscription": {
@@ -2172,7 +2197,9 @@
     "notRead": "De tidigare frågorna kunde inte läsas.",
     "again": "Försök igen",
     "failed": "Denna förfrågan kunde inte slutföras. Dess detaljer förklarar varför.",
-    "stopped": "Du stoppade denna förfrågan."
+    "stopped": "Du stoppade denna förfrågan.",
+    "beside": "Svaret är bredvid",
+    "show": "Visa detta svar"
   },
   "views": {
     "drawing": "Ritar…",
@@ -10931,7 +10958,12 @@
         "name": "Layout för startsidan",
         "about": "Hur startsidan är arrangerad i en webbläsare, för den som inte väljer något. Telefonappen har sin egen.",
         "value_presence": "Närvaro: sfären i mitten, och ett svar i taget",
-        "value_presence-thread": "Närvaro, som en tråd: sfären överst, och varje fråga i ämnet med sitt svar"
+        "value_presence-thread": "Närvaro, som en tråd: sfären överst, och varje fråga i ämnet med sitt svar",
+        "value_presence-wide": "Närvaro, bred: på en bred skärm står sfären, dess steg och vad den gör kvar till vänster. Svaret har allt utrymme till höger.",
+        "value_classic": "Klassisk: dina förfrågningar i en kolumn som fälls ihop, konversationen som en tråd i mitten, meddelanderutan under den. Ingen sfär.",
+        "value_workbench": "Arbetsbänk: dina förfrågningar, sedan konversationen i korta bubblor. Till höger, vad Bragnan gör nu, och under en linje hela svaret.",
+        "value_workbench-flow": "Arbetsbänk, i ett stycke: samma som Arbetsbänk, utan linjerna: konversationen och svaret är en sida.",
+        "value_focus": "Läsning: ett stort svar och inget annat. Dina förfrågningar finns bakom en knapp ovanför meddelanderutan."
       }
     },
     "amounts": {

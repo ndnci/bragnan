@@ -1105,11 +1105,21 @@
       "about": "Nur der Startbildschirm ändert sich, in jedem Browser, in dem du angemeldet bist. Die Telefon-App behält ihre eigene.",
       "names": {
         "presence": "Präsenz",
-        "presence-thread": "Präsenz, als Thread"
+        "presence-thread": "Präsenz, als Thread",
+        "presence-wide": "Präsenz, breit",
+        "classic": "Klassisch",
+        "workbench": "Werkbank",
+        "workbench-flow": "Werkbank, in einem Stück",
+        "focus": "Lesen"
       },
       "hints": {
         "presence": "Die Kugel in der Mitte und jeweils eine Antwort. Pfeile führen zu den anderen Fragen des Themas.",
-        "presence-thread": "Die Kugel oben. Darunter jede Frage des Themas und ihre Antwort, eine nach der anderen: nach oben scrollen, um die früheren zu lesen."
+        "presence-thread": "Die Kugel oben. Darunter jede Frage des Themas und ihre Antwort, eine nach der anderen: nach oben scrollen, um die früheren zu lesen.",
+        "presence-wide": "Auf einem breiten Bildschirm bleiben die Sphäre, ihre Schritte und was sie tut auf der linken Seite. Die Antwort hat den gesamten Platz auf der rechten Seite.",
+        "classic": "Deine Anfragen in einer einklappbaren Spalte, die Unterhaltung als Thread in der Mitte, das Nachrichtenfeld darunter. Keine Sphäre.",
+        "workbench": "Deine Anfragen, dann die Unterhaltung in kurzen Blasen. Rechts, was Bragnan gerade tut, und unter einer Linie die gesamte Antwort.",
+        "workbench-flow": "Dasselbe wie Workbench, ohne die Linien: Die Unterhaltung und die Antwort sind eine Seite.",
+        "focus": "Eine große Antwort und sonst nichts. Deine Anfragen befinden sich hinter einer Schaltfläche über dem Nachrichtenfeld."
       },
       "change": "Ändern",
       "search": "Nach einer Anordnung suchen",
@@ -1118,14 +1128,25 @@
         "one": "Eine Antwort nach der anderen",
         "thread": "Das gesamte Thema",
         "sphere": "Mit der Sphäre",
-        "noSphere": "Ohne die Sphäre"
+        "noSphere": "Ohne die Sphäre",
+        "oneColumn": "In einer Spalte",
+        "sideBySide": "Nebeneinander"
       },
       "current": "Aktuell",
       "ofInstance": "Standard hier",
       "choose": "Auswählen",
       "none": "Keine Anordnung passt.",
       "instanceHas": "Personen hier, die nichts auswählen, haben „{name}“.",
-      "follow": "Mach es wie die Instanz"
+      "follow": "Mach es wie die Instanz",
+      "sphere": {
+        "label": "Sphäre",
+        "help": "Sie ist vorhanden oder nicht, je nach Anordnung. Du kannst sie entfernen oder eine kleine haben, wo keine ist. Was ihr Menü öffnet, befindet sich auch im Menü deines Bildes."
+      },
+      "options": "In jeder Anordnung",
+      "preview": {
+        "label": "Live-Ansicht dessen, was es tut",
+        "help": "Während Bragnan arbeitet, siehst du, was es tut: suchen, schreiben, senden… Die Sphäre projiziert es über sich. Ohne die Sphäre ist es ein Bild auf der Seite. Dein Gerät zeichnet es, nicht der Server."
+      }
     },
     "currentDeviceInfo": "Das Gerät, das du gerade benutzt.",
     "localModels": {
@@ -1346,6 +1367,10 @@
       "pick": "Wähle ein Modell",
       "providerFirst": "Wähle zuerst einen Anbieter",
       "none": "Dieser Anbieter gibt keine Liste seiner Modelle an: Gib den Namen des gewünschten Modells ein."
+    },
+    "stepsOpen": {
+      "label": "Schritte über den Antworten",
+      "help": "Was Bragnan für eine Anfrage getan hat, bleibt oben in seiner Antwort aufgeklappt, sobald sie beendet ist."
     }
   },
   "subscription": {
@@ -2172,7 +2197,9 @@
     "notRead": "Die früheren Fragen konnten nicht gelesen werden.",
     "again": "Erneut versuchen",
     "failed": "Diese Anfrage konnte nicht abgeschlossen werden. Die Details erklären warum.",
-    "stopped": "Du hast diese Anfrage abgebrochen."
+    "stopped": "Du hast diese Anfrage abgebrochen.",
+    "beside": "Die Antwort ist daneben",
+    "show": "Diese Antwort anzeigen"
   },
   "views": {
     "drawing": "Zeichnen…",
@@ -10931,7 +10958,12 @@
         "name": "Anordnung des Startbildschirms",
         "about": "Wie der Startbildschirm in einem Browser angeordnet ist, für diejenigen, die nichts ausgewählt haben. Die Telefon-App behält ihre eigene.",
         "value_presence": "Präsenz: die Sphäre in der Mitte und eine Antwort nach der anderen",
-        "value_presence-thread": "Präsenz, als Thread: die Sphäre oben und jede Frage des Themas mit ihrer Antwort"
+        "value_presence-thread": "Präsenz, als Thread: die Sphäre oben und jede Frage des Themas mit ihrer Antwort",
+        "value_presence-wide": "Präsenz, breit: Auf einem breiten Bildschirm bleiben die Sphäre, ihre Schritte und was sie tut auf der linken Seite. Die Antwort hat den gesamten Platz auf der rechten Seite.",
+        "value_classic": "Klassisch: Deine Anfragen in einer einklappbaren Spalte, die Unterhaltung als Thread in der Mitte, das Nachrichtenfeld darunter. Keine Sphäre.",
+        "value_workbench": "Werkbank: Deine Anfragen, dann die Unterhaltung in kurzen Blasen. Rechts, was Bragnan gerade tut, und unter einer Linie die gesamte Antwort.",
+        "value_workbench-flow": "Werkbank, in einem Stück: Dasselbe wie Workbench, ohne die Linien: Die Unterhaltung und die Antwort sind eine Seite.",
+        "value_focus": "Lesen: Eine große Antwort und sonst nichts. Deine Anfragen befinden sich hinter einer Schaltfläche über dem Nachrichtenfeld."
       }
     },
     "amounts": {

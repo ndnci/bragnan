@@ -21,7 +21,16 @@ export interface Speech {
  * those given (they come in order). Beside the sphere on wide screens, under it on narrow ones;
  * hidden while the menu is open, still when motion is reduced.
  */
-export function SphereSpeech({ messages, hidden = false }: { messages: Speech[]; hidden?: boolean }) {
+export function SphereSpeech({
+  messages,
+  hidden = false,
+  inline = false,
+}: {
+  messages: Speech[];
+  hidden?: boolean;
+  /** In the page: there is no sphere. */
+  inline?: boolean;
+}) {
   const t = useTranslations("presence.speech");
   const [dismissed, setDismissed] = useState<string[]>([]);
   const speech = hidden ? undefined : messages.find((m) => !dismissed.includes(m.id));
@@ -29,7 +38,14 @@ export function SphereSpeech({ messages, hidden = false }: { messages: Speech[];
     // Present even when silent, so that a new message is announced.
     <div role="status" aria-live="polite" aria-label={t("label")} className="contents">
       {speech && (
-        <div key={speech.id} className="speech" data-tone={speech.tone} data-testid="sphere-speech">
+        <div
+          key={speech.id}
+          className="speech"
+          data-tone={speech.tone}
+          data-inline={inline || undefined}
+          data-apart={inline || undefined}
+          data-testid="sphere-speech"
+        >
           <p className="m-0 text-[13.5px] leading-snug">{speech.text}</p>
           {(speech.action || speech.dismissible) && (
             <div className="mt-2.5 flex items-center gap-2">

@@ -1105,11 +1105,21 @@
       "about": "Kun startskærmen ændres, i alle browsere hvor du er logget ind. Telefonappen beholder sin egen.",
       "names": {
         "presence": "Tilstedeværelse",
-        "presence-thread": "Tilstedeværelse, som en tråd"
+        "presence-thread": "Tilstedeværelse, som en tråd",
+        "presence-wide": "Tilstedeværelse, bred",
+        "classic": "Klassisk",
+        "workbench": "Arbejdsbænk",
+        "workbench-flow": "Arbejdsbænk, i ét stykke",
+        "focus": "Læsning"
       },
       "hints": {
         "presence": "Sfæren i midten, og ét svar ad gangen. Pile fører til de andre spørgsmål i emnet.",
-        "presence-thread": "Sfæren øverst. Under den, hvert spørgsmål i emnet og dets svar, ét efter ét: rul op for at læse de tidligere."
+        "presence-thread": "Sfæren øverst. Under den, hvert spørgsmål i emnet og dets svar, ét efter ét: rul op for at læse de tidligere.",
+        "presence-wide": "På en bred skærm forbliver sfæren, dens trin og hvad den laver til venstre. Svaret har al pladsen til højre.",
+        "classic": "Dine forespørgsler i en kolonne der foldes, samtalen som en tråd i midten, meddelelsesboksen under den. Ingen sfære.",
+        "workbench": "Dine forespørgsler, derefter samtalen i korte bobler. Til højre, hvad Bragnan laver nu, og under en linje hele svaret.",
+        "workbench-flow": "Det samme som Arbejdsbænk, uden linjerne: samtalen og svaret er én side.",
+        "focus": "Et stort svar og intet andet. Dine forespørgsler er bag en knap over meddelelsesboksen."
       },
       "change": "Skift",
       "search": "Søg efter et arrangement",
@@ -1118,14 +1128,25 @@
         "one": "Et svar ad gangen",
         "thread": "Hele emnet",
         "sphere": "Med sfæren",
-        "noSphere": "Uden sfæren"
+        "noSphere": "Uden sfæren",
+        "oneColumn": "I én kolonne",
+        "sideBySide": "Side om side"
       },
       "current": "Nuværende",
       "ofInstance": "Standard her",
       "choose": "Vælg",
       "none": "Intet arrangement matcher.",
       "instanceHas": "Folk her, der ikke vælger noget, har “{name}”.",
-      "follow": "Gør som instansen gør"
+      "follow": "Gør som instansen gør",
+      "sphere": {
+        "label": "Sfære",
+        "help": "Den er der eller ej, alt efter arrangementet. Du kan fjerne den, eller have en lille, hvor der ikke er nogen. Hvad dens menu åbner, er også i menuen på dit billede."
+      },
+      "options": "I ethvert arrangement",
+      "preview": {
+        "label": "Live-visning af hvad den gør",
+        "help": "Mens Bragnan arbejder, ser du hvad den laver: søger, skriver, sender… Sfæren projicerer det over sig. Uden sfæren er det et billede på siden. Din enhed tegner det, ikke serveren."
+      }
     },
     "currentDeviceInfo": "Den enhed, du bruger lige nu.",
     "localModels": {
@@ -1346,6 +1367,10 @@
       "pick": "Vælg en model",
       "providerFirst": "Vælg først en udbyder",
       "none": "Denne udbyder giver ingen liste over sine modeller: skriv navnet på den, du ønsker."
+    },
+    "stepsOpen": {
+      "label": "Trin over svarene",
+      "help": "Hvad Bragnan gjorde for en forespørgsel forbliver udfoldet øverst i svaret, når det er færdigt."
     }
   },
   "subscription": {
@@ -2172,7 +2197,9 @@
     "notRead": "De tidligere spørgsmål kunne ikke læses.",
     "again": "Prøv igen",
     "failed": "Denne anmodning kunne ikke fuldføres. Dens detaljer forklarer hvorfor.",
-    "stopped": "Du stoppede denne anmodning."
+    "stopped": "Du stoppede denne anmodning.",
+    "beside": "Svaret er ved siden af",
+    "show": "Vis dette svar"
   },
   "views": {
     "drawing": "Tegning…",
@@ -10931,7 +10958,12 @@
         "name": "Arrangement af startskærmen",
         "about": "Hvordan startskærmen er arrangeret i en browser, for dem der ikke har valgt noget. Telefonappen beholder sin egen.",
         "value_presence": "Tilstedeværelse: sfæren i midten, og et svar ad gangen",
-        "value_presence-thread": "Tilstedeværelse, som en tråd: sfæren øverst, og hvert spørgsmål i emnet med dets svar"
+        "value_presence-thread": "Tilstedeværelse, som en tråd: sfæren øverst, og hvert spørgsmål i emnet med dets svar",
+        "value_presence-wide": "Tilstedeværelse, bred: på en bred skærm forbliver sfæren, dens trin og hvad den laver til venstre. Svaret har al pladsen til højre.",
+        "value_classic": "Klassisk: dine forespørgsler i en kolonne der foldes, samtalen som en tråd i midten, meddelelsesboksen under den. Ingen sfære.",
+        "value_workbench": "Arbejdsbænk: dine forespørgsler, derefter samtalen i korte bobler. Til højre, hvad Bragnan laver nu, og under en linje hele svaret.",
+        "value_workbench-flow": "Arbejdsbænk, i ét stykke: det samme som Arbejdsbænk, uden linjerne: samtalen og svaret er én side.",
+        "value_focus": "Læsning: et stort svar og intet andet. Dine forespørgsler er bag en knap over meddelelsesboksen."
       }
     },
     "amounts": {

@@ -1,11 +1,11 @@
 "use client";
 
-import { Badge, Button, Chip, TextInput } from "@mantine/core";
+import { Badge, Button, Chip, Switch, TextInput } from "@mantine/core";
 import { IconCheck, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { findLayouts, LAYOUTS, OF_THE_INSTANCE, traitsOf, type Layout, type Trait } from "@/lib/layouts";
-import { useShownLayout } from "@/lib/preferences";
+import { useHologram, useShownLayout, useSphere, useStepsOpen } from "@/lib/preferences";
 import { useHoldsEscape } from "../FormModal";
 import { LargeWindow } from "../LargeWindow";
 import { Empty } from "../panels/ui";
@@ -84,6 +84,7 @@ function Choice() {
           ))}
         </ul>
       )}
+      <Options />
       {chosen !== OF_THE_INSTANCE && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-3 py-2">
           <p className="m-0 min-w-0 flex-[1_1_260px] text-xs text-muted">
@@ -95,6 +96,38 @@ function Choice() {
         </div>
       )}
     </div>
+  );
+}
+
+/** What every arrangement has or not, as the person likes. */
+function Options() {
+  const t = useTranslations("settings.layout");
+  const steps = useTranslations("settings.stepsOpen");
+  const [sphere, setSphere] = useSphere();
+  const [preview, setPreview] = useHologram();
+  const [open, setOpen] = useStepsOpen();
+  return (
+    <fieldset className="m-0 flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+      <legend className="px-1.5 text-[13px] font-semibold">{t("options")}</legend>
+      <Switch
+        label={t("sphere.label")}
+        description={t("sphere.help")}
+        checked={sphere}
+        onChange={(e) => setSphere(e.currentTarget.checked)}
+      />
+      <Switch
+        label={t("preview.label")}
+        description={t("preview.help")}
+        checked={preview}
+        onChange={(e) => setPreview(e.currentTarget.checked)}
+      />
+      <Switch
+        label={steps("label")}
+        description={steps("help")}
+        checked={open}
+        onChange={(e) => setOpen(e.currentTarget.checked)}
+      />
+    </fieldset>
   );
 }
 

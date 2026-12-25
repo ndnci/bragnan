@@ -19,7 +19,7 @@ import { initials, showsInitials } from "@/lib/avatars";
 import { useCssSize } from "@/lib/cssSize";
 import { menuFor } from "@/lib/menu";
 import { useFades } from "@/lib/fades";
-import { useShortcuts } from "@/lib/preferences";
+import { useShortcuts, useSphere } from "@/lib/preferences";
 import { inBar, toggled, workspaceRow } from "@/lib/shortcuts";
 import { useUi } from "@/lib/store";
 import { chooseWorkspace } from "@/lib/workspaces";
@@ -42,6 +42,7 @@ export function Header() {
   const avatarOpen = useUi((s) => s.avatarOpen);
   const setAvatarOpen = useUi((s) => s.setAvatarOpen);
   const current = useCurrentWorkspace();
+  const [sphere] = useSphere();
   const label = useWorkspaceLabel();
   // On a phone, what the sphere says stops before them while an answer is read (run/RunSpeech.tsx).
   const actions = useCssSize("--header-actions", "offsetWidth");
@@ -167,6 +168,7 @@ export function Header() {
                 <Row id={id} name={t(`menu.items.${id}.label`)}>
                   <Menu.Item
                     pe={40}
+                    data-guide={sphere ? undefined : `menu.${id}`}
                     leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}
                     onClick={() => openPanel(id)}
                   >

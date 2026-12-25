@@ -1105,11 +1105,21 @@
       "about": "Seul l’écran d’accueil change, dans chaque navigateur où vous êtes connecté. L’app téléphonique conserve le sien.",
       "names": {
         "presence": "Présence",
-        "presence-thread": "Présence, sous forme de fil"
+        "presence-thread": "Présence, sous forme de fil",
+        "presence-wide": "Présence, large",
+        "classic": "Classique",
+        "workbench": "Établi",
+        "workbench-flow": "Établi, d’un seul tenant",
+        "focus": "Lecture"
       },
       "hints": {
         "presence": "La sphère au milieu, et une réponse à la fois. Les flèches mènent aux autres questions du sujet.",
-        "presence-thread": "La sphère en haut. En dessous, chaque question du sujet et sa réponse, l’une après l’autre : faites défiler vers le haut pour lire les précédentes."
+        "presence-thread": "La sphère en haut. En dessous, chaque question du sujet et sa réponse, l’une après l’autre : faites défiler vers le haut pour lire les précédentes.",
+        "presence-wide": "Sur un écran large, la sphère, ses étapes et ce qu’elle fait restent à gauche. La réponse a tout l’espace à droite.",
+        "classic": "Vos requêtes dans une colonne pliable, la conversation en fil au milieu, la zone de message en dessous. Pas de sphère.",
+        "workbench": "Vos requêtes, puis la conversation en bulles courtes. À droite, ce que Bragnan fait maintenant, et sous une ligne la réponse complète.",
+        "workbench-flow": "Identique à Établi, sans les lignes : la conversation et la réponse ne forment qu’une page.",
+        "focus": "Une grande réponse et rien d’autre. Vos requêtes sont derrière un bouton au-dessus de la zone de message."
       },
       "change": "Modifier",
       "search": "Rechercher un agencement",
@@ -1118,14 +1128,25 @@
         "one": "Une réponse à la fois",
         "thread": "Tout le sujet",
         "sphere": "Avec la sphère",
-        "noSphere": "Sans la sphère"
+        "noSphere": "Sans la sphère",
+        "oneColumn": "En une colonne",
+        "sideBySide": "Côte à côte"
       },
       "current": "Actuel",
       "ofInstance": "Par défaut ici",
       "choose": "Choisir",
       "none": "Aucun agencement ne correspond.",
       "instanceHas": "Les personnes ici qui ne choisissent rien ont « {name} ».",
-      "follow": "Faire comme l’instance"
+      "follow": "Faire comme l’instance",
+      "sphere": {
+        "label": "Sphère",
+        "help": "Elle est présente ou non selon l’agencement. Vous pouvez la retirer, ou en avoir une petite là où il n’y en a pas. Ce que son menu ouvre se trouve aussi dans le menu de votre image."
+      },
+      "options": "Dans chaque agencement",
+      "preview": {
+        "label": "Aperçu en direct de ce qu’elle fait",
+        "help": "Pendant que Bragnan travaille, vous voyez ce qu’il fait : chercher, écrire, envoyer… La sphère le projette au-dessus d’elle. Sans la sphère, c’est une image dans la page. C’est votre appareil qui le dessine, pas le serveur."
+      }
     },
     "currentDeviceInfo": "L’appareil que vous utilisez en ce moment.",
     "localModels": {
@@ -1346,6 +1367,10 @@
       "pick": "Choisissez un modèle",
       "providerFirst": "Choisissez d’abord un fournisseur",
       "none": "Ce fournisseur ne donne pas de liste de ses modèles : tapez le nom de celui que vous voulez."
+    },
+    "stepsOpen": {
+      "label": "Étapes au-dessus des réponses",
+      "help": "Ce que Bragnan a fait pour une requête reste déplié en haut de sa réponse une fois terminé."
     }
   },
   "subscription": {
@@ -2172,7 +2197,9 @@
     "notRead": "Les questions précédentes n’ont pas pu être lues.",
     "again": "Réessayer",
     "failed": "Cette demande n’a pas pu aboutir. Ses détails en indiquent la raison.",
-    "stopped": "Vous avez arrêté cette demande."
+    "stopped": "Vous avez arrêté cette demande.",
+    "beside": "La réponse est à côté",
+    "show": "Afficher cette réponse"
   },
   "views": {
     "drawing": "Dessin…",
@@ -10931,7 +10958,12 @@
         "name": "Agencement de l’écran d’accueil",
         "about": "Comment l’écran d’accueil est agencé dans un navigateur, pour ceux qui n’ont rien choisi. L’app téléphone garde le sien.",
         "value_presence": "Présence : la sphère au milieu, et une réponse à la fois",
-        "value_presence-thread": "Présence, en fil : la sphère en haut, et chaque question du sujet avec sa réponse"
+        "value_presence-thread": "Présence, en fil : la sphère en haut, et chaque question du sujet avec sa réponse",
+        "value_presence-wide": "Présence, large : sur un écran large, la sphère, ses étapes et ce qu’elle fait restent à gauche. La réponse a tout l’espace à droite.",
+        "value_classic": "Classique : vos requêtes dans une colonne pliable, la conversation en fil au milieu, la zone de message en dessous. Pas de sphère.",
+        "value_workbench": "Établi : vos requêtes, puis la conversation en bulles courtes. À droite, ce que Bragnan fait maintenant, et sous une ligne la réponse complète.",
+        "value_workbench-flow": "Établi, d’un seul tenant : identique à Établi, sans les lignes : la conversation et la réponse ne forment qu’une page.",
+        "value_focus": "Lecture : une grande réponse et rien d’autre. Vos requêtes sont derrière un bouton au-dessus de la zone de message."
       }
     },
     "amounts": {

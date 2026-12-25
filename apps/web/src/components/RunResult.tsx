@@ -58,7 +58,11 @@ export function RunResult({
   asking,
   topic,
   onTopicRequest,
-  thread,
+  thread = false,
+  under,
+  low = false,
+  stepsAt,
+  flat = false,
 }: {
   runId: string;
   question: string;
@@ -87,13 +91,20 @@ export function RunResult({
   /** Its topic, and the way to the others. */
   topic?: Schemas["TopicRequests"];
   onTopicRequest: (request: Schemas["TopicRequests"]["requests"][number], full: boolean) => void;
-  /** It is one of the exchanges of a thread (thread/Thread.tsx), which scrolls around all of them; `under` is
-   *  where the sphere speaks when there is no room beside it. */
-  thread?: { under: HTMLElement | null };
+  /** It is one of the exchanges of a thread (thread/Thread.tsx), which scrolls around all of them. */
+  thread?: boolean;
+  /** Where what is said of it goes when that is not beside the sphere; without it, in the page. */
+  under?: HTMLElement | null;
+  /** Not beside the sphere, whatever the width of the screen: there is none, or not the room. */
+  low?: boolean;
+  /** Where its steps go, when that is not above the answer. */
+  stepsAt?: HTMLElement | null;
+  /** What it is doing is shown as a still picture in the page: no sphere projects it. */
+  flat?: boolean;
 }) {
   const t = useTranslations("run");
   const notify = useNotify();
-  const view = useRunStream(runId, { kept: !!thread });
+  const view = useRunStream(runId, { kept: thread });
   const qc = useQueryClient();
   const done = isTerminal(view.phase);
   const { phase, steps, plan, approvals, text } = view;
@@ -171,7 +182,7 @@ export function RunResult({
   const full = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.answer);
   const showAnswer = useUi((s) => s.showAnswer);
   // Beside the sphere there is room on a wide screen; on a narrow one it is in the page, under it.
-  const narrow = useMediaQuery("(max-width: 899px)", false, { getInitialValueInEffect: false });
+  const narrow = useMediaQuery("(max-width: 899px)", false, { getInitialValueInEffect: false }) || low;
   const quiet = useUi((s) => s.menuOpen || s.onboardingOpen);
   // Its helpers, around the sphere and in their window (ADR-0123).
   const helpers = useUi((s) =>
@@ -198,43 +209,47 @@ export function RunResult({
     onReading(answered);
     return () => onReading(false);
   }, [answered, onReading]);
-  const whole = useWholeQuestion(runId, question, full || !!thread);
+  const projected = !quiet && (
+    <Hologram
+      view={view}
+      runId={runId}
+      projection={projection}
+      discreet={discreet}
+      flat={flat}
+      onLive={() => setLive({})}
+    />
+  );
+  const ongoing = (
+    <div className="w-full shrink-0">
+      <RunSteps stages={stages} onOpen={() => showDetails(true)} />
+    </div>
+  );
+  const whole = useWholeQuestion(runId, question, full || thread);
 
   return (
     <>
-      {narrow && !thread
+      {narrow && under === undefined
         ? speech
-        : speech && createPortalIn(narrow ? (thread?.under ?? null) : beside, speech)}
+        : speech && createPortalIn(narrow ? (under ?? null) : beside, speech)}
       {helped &&
         !quiet &&
         !aside &&
+        !low &&
         beside &&
         createPortal(<HelperCorona runId={runId} busy={!done} />, beside)}
-      {overhead &&
-        !quiet &&
-        !aside &&
-        createPortal(
-          <Hologram
-            view={view}
-            runId={runId}
-            projection={projection}
-            discreet={discreet}
-            onLive={() => setLive({})}
-          />,
-          overhead,
-        )}
+      {overhead && !flat && !aside && projected && createPortal(projected, overhead)}
       <section
         aria-label={t("request")}
         className={
           thread
             ? "thread-exchange"
-            : "run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"
+            : "run-page mt-4 flex min-h-0 w-[min(var(--column,680px),100%)] flex-col items-center gap-3 text-start"
         }
       >
         {topic && !thread && (
           <TopicNav topic={topic} runId={runId} onOpen={(r) => onTopicRequest(r, false)} />
         )}
-        {aside && helped && <HelperCount runId={runId} busy={!done} />}
+        {(aside || low) && helped && <HelperCount runId={runId} busy={!done} />}
         {thread ? (
           <Asked question={whole} />
         ) : (
@@ -252,11 +267,8 @@ export function RunResult({
             <TopicNote key={`${runId}-${view.context.id}`} filed={view.context} runId={runId} />
           </div>
         )}
-        {!(done && answered) && (
-          <div className="w-full shrink-0">
-            <RunSteps stages={stages} onOpen={() => showDetails(true)} />
-          </div>
-        )}
+        {flat && projected}
+        {!(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
         <AtLimit runId={runId} view={view} />
         <Reports view={view} />
         {(answered || full) && (

@@ -40,14 +40,17 @@ export function Thread({
   onOpen,
   onAsk,
   asking,
+  brief = false,
   children,
 }: {
   run: ShownRequest;
   topic: Schemas["TopicRequests"] | undefined;
-  onOpen: (request: ThreadRequest, how: "answer" | "details") => void;
+  onOpen: (request: ThreadRequest, how: "show" | "answer" | "details") => void;
   /** Sends the next message. */
   onAsk: (text: string) => void;
   asking: boolean;
+  /** The other answers are cut short: the whole of the one on screen is beside. */
+  brief?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("thread");
@@ -207,6 +210,7 @@ export function Thread({
       <section
         ref={box}
         className="thread"
+        data-brief={brief || undefined}
         aria-label={list.title ? t("label", { title: list.title }) : t("untitled")}
         // Scrolls with the keyboard too.
         tabIndex={0}
@@ -239,6 +243,7 @@ export function Thread({
                   onOpen={onOpen}
                   onAsk={onAsk}
                   asking={asking}
+                  brief={brief}
                 />
               ) : (
                 <div className="thread-exchange" style={{ minHeight: heights.get(r.run_id) ?? 160 }}>

@@ -1105,11 +1105,21 @@
       "about": "Only the home screen changes, in every browser where you are signed in. The phone app keeps its own.",
       "names": {
         "presence": "Presence",
-        "presence-thread": "Presence, as a thread"
+        "presence-thread": "Presence, as a thread",
+        "presence-wide": "Presence, wide",
+        "classic": "Classic",
+        "workbench": "Workbench",
+        "workbench-flow": "Workbench, in one piece",
+        "focus": "Reading"
       },
       "hints": {
         "presence": "The sphere in the middle, and one answer at a time. Arrows go to the other questions of the topic.",
-        "presence-thread": "The sphere at the top. Under it, every question of the topic and its answer, one after the other: scroll up to read the earlier ones."
+        "presence-thread": "The sphere at the top. Under it, every question of the topic and its answer, one after the other: scroll up to read the earlier ones.",
+        "presence-wide": "On a wide screen, the sphere, its steps and what it is doing stay on the left. The answer has all the room on the right.",
+        "classic": "Your requests in a column that folds, the conversation as a thread in the middle, the message box under it. No sphere.",
+        "workbench": "Your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.",
+        "workbench-flow": "The same as Workbench, without the lines: the conversation and the answer are one page.",
+        "focus": "One large answer and nothing else. Your requests are behind a button above the message box."
       },
       "change": "Change",
       "search": "Search an arrangement",
@@ -1118,14 +1128,25 @@
         "one": "One answer at a time",
         "thread": "The whole topic",
         "sphere": "With the sphere",
-        "noSphere": "Without the sphere"
+        "noSphere": "Without the sphere",
+        "oneColumn": "In one column",
+        "sideBySide": "Side by side"
       },
       "current": "Current",
       "ofInstance": "Default here",
       "choose": "Choose",
       "none": "No arrangement matches.",
       "instanceHas": "People here who choose nothing have “{name}”.",
-      "follow": "Do as the instance does"
+      "follow": "Do as the instance does",
+      "sphere": {
+        "label": "Sphere",
+        "help": "It is there or not as the arrangement has it. You can take it away, or have a small one where there is none. What its menu opens is also in the menu of your picture."
+      },
+      "options": "In every arrangement",
+      "preview": {
+        "label": "Live view of what it does",
+        "help": "While Bragnan works, you see what it is doing: searching, writing, sending… The sphere projects it above it. Without the sphere, it is a picture in the page. Your device draws it, not the server."
+      }
     },
     "currentDeviceInfo": "The device you are using right now.",
     "localModels": {
@@ -1346,6 +1367,10 @@
       "pick": "Choose a model",
       "providerFirst": "Choose a provider first",
       "none": "This provider gives no list of its models: type the name of the one you want."
+    },
+    "stepsOpen": {
+      "label": "Steps above the answers",
+      "help": "What Bragnan did for a request stays unfolded at the top of its answer once it is over."
     }
   },
   "subscription": {
@@ -2172,7 +2197,9 @@
     "notRead": "The earlier questions could not be read.",
     "again": "Try again",
     "failed": "This request could not finish. Its details say why.",
-    "stopped": "You stopped this request."
+    "stopped": "You stopped this request.",
+    "beside": "The answer is beside",
+    "show": "Show this answer"
   },
   "views": {
     "drawing": "Drawing…",
@@ -10931,7 +10958,12 @@
         "name": "Arrangement of the home screen",
         "about": "How the home screen is arranged in a browser, for who chose nothing. The phone app keeps its own.",
         "value_presence": "Presence: the sphere in the middle, and one answer at a time",
-        "value_presence-thread": "Presence, as a thread: the sphere at the top, and every question of the topic with its answer"
+        "value_presence-thread": "Presence, as a thread: the sphere at the top, and every question of the topic with its answer",
+        "value_presence-wide": "Presence, wide: on a wide screen, the sphere, its steps and what it is doing stay on the left. The answer has all the room on the right.",
+        "value_classic": "Classic: your requests in a column that folds, the conversation as a thread in the middle, the message box under it. No sphere.",
+        "value_workbench": "Workbench: your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.",
+        "value_workbench-flow": "Workbench, in one piece: the same as Workbench, without the lines: the conversation and the answer are one page.",
+        "value_focus": "Reading: one large answer and nothing else. Your requests are behind a button above the message box."
       }
     },
     "amounts": {

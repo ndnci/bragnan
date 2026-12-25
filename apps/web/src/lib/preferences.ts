@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useNotify } from "@/components/panels/ui";
 import { api, keys, useMe } from "./api";
-import { layoutOf, OF_THE_INSTANCE } from "./layouts";
+import { layoutOf, OF_THE_INSTANCE, withSphere } from "./layouts";
 
 type Me = Schemas["MeDto"];
 type Preferences = Me["user"]["preferences"];
@@ -68,8 +68,12 @@ export function useShownLayout() {
   const [chosen, choose] = usePreference("layout", OF_THE_INSTANCE);
   return { layout: layoutOf(chosen, of), chosen, instance: layoutOf(of, of), choose };
 }
-/** Whether the home screen shows the whole topic as a thread. */
-export const useThreaded = () => useShownLayout().layout.flow === "thread";
+/** Whether the sphere is on it: as it is arranged, until the person says otherwise. */
+export function useSphere(): [boolean, (on: boolean) => void] {
+  const { layout } = useShownLayout();
+  const [said, say] = usePreference("sphere", "layout");
+  return [withSphere(layout, said), (on) => say(on === layout.sphere ? "layout" : on ? "on" : "off")];
+}
 
 /** The rows of the avatar's menu that also have a button in the bar at the top (`lib/shortcuts.ts`). */
 export const useShortcuts = () => usePreference("header", NONE);

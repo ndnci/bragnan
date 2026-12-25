@@ -3,13 +3,25 @@
 
 /// What a person chooses among: the arrangement of the instance, which they have until they choose, or one
 /// of [`LAYOUTS`].
-pub const CHOICES: &[&str] = &[INSTANCE, "presence", "presence-thread"];
+pub const CHOICES: &[&str] = &[
+    INSTANCE,
+    "presence",
+    "presence-thread",
+    "presence-wide",
+    "classic",
+    "workbench",
+    "workbench-flow",
+    "focus",
+];
 
 /// The one of the instance (`home_layout`), whatever it becomes.
 pub const INSTANCE: &str = "instance";
 
 /// The arrangements there are.
 pub const LAYOUTS: &[&str] = CHOICES.split_at(1).1;
+
+/// Whether the sphere is there: as the arrangement has it, or always, or never.
+pub const SPHERE: &[&str] = &["layout", "on", "off"];
 
 /// What an instance starts with, until its administrators choose another.
 pub const FIRST: &str = LAYOUTS[0];

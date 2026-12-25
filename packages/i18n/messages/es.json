@@ -1105,11 +1105,21 @@
       "about": "Solo cambia la pantalla de inicio, en todos los navegadores donde hayas iniciado sesión. La app del teléfono mantiene la suya propia.",
       "names": {
         "presence": "Presencia",
-        "presence-thread": "Presencia, como un hilo"
+        "presence-thread": "Presencia, como un hilo",
+        "presence-wide": "Presencia, amplia",
+        "classic": "Clásico",
+        "workbench": "El taller",
+        "workbench-flow": "El taller, en una sola pieza",
+        "focus": "Lectura"
       },
       "hints": {
         "presence": "La esfera en el medio, y una respuesta a la vez. Las flechas llevan a las otras preguntas del tema.",
-        "presence-thread": "La esfera en la parte superior. Debajo de ella, cada pregunta del tema y su respuesta, una tras otra: desplázate hacia arriba para leer las anteriores."
+        "presence-thread": "La esfera en la parte superior. Debajo de ella, cada pregunta del tema y su respuesta, una tras otra: desplázate hacia arriba para leer las anteriores.",
+        "presence-wide": "En una pantalla ancha, la esfera, sus pasos y lo que está haciendo se quedan a la izquierda. La respuesta tiene todo el espacio a la derecha.",
+        "classic": "Tus solicitudes en una columna que se pliega, la conversación como un hilo en el medio, el cuadro de mensajes debajo. Sin esfera.",
+        "workbench": "Tus solicitudes, luego la conversación en burbujas cortas. A la derecha, lo que Bragnan está haciendo ahora, y debajo de una línea la respuesta completa.",
+        "workbench-flow": "Lo mismo que El taller, sin las líneas: la conversación y la respuesta son una sola página.",
+        "focus": "Una respuesta grande y nada más. Tus solicitudes están detrás de un botón encima del cuadro de mensajes."
       },
       "change": "Cambiar",
       "search": "Buscar una disposición",
@@ -1118,14 +1128,25 @@
         "one": "Una respuesta a la vez",
         "thread": "Todo el tema",
         "sphere": "Con la esfera",
-        "noSphere": "Sin la esfera"
+        "noSphere": "Sin la esfera",
+        "oneColumn": "En una columna",
+        "sideBySide": "En paralelo"
       },
       "current": "Actual",
       "ofInstance": "Predeterminado aquí",
       "choose": "Elegir",
       "none": "Ninguna disposición coincide.",
       "instanceHas": "Las personas aquí que no eligen nada tienen «{name}».",
-      "follow": "Hacer lo que hace la instancia"
+      "follow": "Hacer lo que hace la instancia",
+      "sphere": {
+        "label": "Esfera",
+        "help": "Está allí o no según la disposición. Puedes quitarla, o tener una pequeña donde no la hay. Lo que abre su menú también está en el menú de tu imagen."
+      },
+      "options": "En cada disposición",
+      "preview": {
+        "label": "Vista en vivo de lo que hace",
+        "help": "Mientras Bragnan trabaja, ves lo que está haciendo: buscando, escribiendo, enviando… La esfera lo proyecta sobre ella. Sin la esfera, es una imagen en la página. Tu dispositivo lo dibuja, no el servidor."
+      }
     },
     "currentDeviceInfo": "El dispositivo que estás usando ahora.",
     "localModels": {
@@ -1346,6 +1367,10 @@
       "pick": "Elige un modelo",
       "providerFirst": "Elige primero un proveedor",
       "none": "Este proveedor no proporciona una lista de sus modelos: escribe el nombre del que quieras."
+    },
+    "stepsOpen": {
+      "label": "Pasos sobre las respuestas",
+      "help": "Lo que Bragnan hizo para una solicitud permanece desplegado al inicio de su respuesta una vez que termina."
     }
   },
   "subscription": {
@@ -2172,7 +2197,9 @@
     "notRead": "No se pudieron leer las preguntas anteriores.",
     "again": "Intentar de nuevo",
     "failed": "Esta solicitud no pudo completarse. Sus detalles indican por qué.",
-    "stopped": "Detuviste esta solicitud."
+    "stopped": "Detuviste esta solicitud.",
+    "beside": "La respuesta está al lado",
+    "show": "Mostrar esta respuesta"
   },
   "views": {
     "drawing": "Dibujando…",
@@ -10931,7 +10958,12 @@
         "name": "Disposición de la pantalla de inicio",
         "about": "Cómo se organiza la pantalla de inicio en un navegador, para quienes no eligieron nada. La app del teléfono mantiene la suya propia.",
         "value_presence": "Presencia: la esfera en el medio y una respuesta a la vez",
-        "value_presence-thread": "Presencia, como hilo: la esfera en la parte superior y cada pregunta del tema con su respuesta"
+        "value_presence-thread": "Presencia, como hilo: la esfera en la parte superior y cada pregunta del tema con su respuesta",
+        "value_presence-wide": "Presencia, amplia: en una pantalla ancha, la esfera, sus pasos y lo que está haciendo se quedan a la izquierda. La respuesta tiene todo el espacio a la derecha.",
+        "value_classic": "Clásico: tus solicitudes en una columna que se pliega, la conversación como un hilo en el medio, el cuadro de mensajes debajo. Sin esfera.",
+        "value_workbench": "El taller: tus solicitudes, luego la conversación en burbujas cortas. A la derecha, lo que Bragnan está haciendo ahora, y debajo de una línea la respuesta completa.",
+        "value_workbench-flow": "El taller, en una sola pieza: lo mismo que El taller, sin las líneas: la conversación y la respuesta son una sola página.",
+        "value_focus": "Lectura: una respuesta grande y nada más. Tus solicitudes están detrás de un botón encima del cuadro de mensajes."
       }
     },
     "amounts": {

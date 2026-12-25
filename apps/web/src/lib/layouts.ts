@@ -12,6 +12,10 @@ export interface Layout {
   id: string;
   flow: string;
   sphere: boolean;
+  /** The requests: beside the sphere, in a column of their own, or behind a button. */
+  list: string;
+  /** What a wide screen puts side by side: `none`, the `sphere` and the answer, or the thread and its `answer` (`joined`: with no line). */
+  split: string;
   zones: readonly Zone[];
 }
 
@@ -28,12 +32,35 @@ export function layoutOf(chosen: string | undefined, instance: string | undefine
   return LAYOUTS.find((l) => l.id === id) ?? LAYOUTS[0]!;
 }
 
+/** Whether the sphere is there, from what the person said of it. */
+export const withSphere = (layout: Layout, said: string | undefined) =>
+  said === "on" || (said !== "off" && layout.sphere);
+
+/** What the home screen shows, on a screen of this width; `request`: there is one on it. */
+export function arrangement(
+  layout: Layout,
+  { wide, request, menu }: { wide: boolean; request: boolean; menu: boolean },
+) {
+  const split = wide && request ? layout.split : "none";
+  return {
+    threaded: layout.flow === "thread",
+    /** The thread, and the answer of the request on screen beside it. */
+    apart: split === "answer" || split === "joined",
+    /** The sphere on the left of the answer. The menu around it needs the whole width. */
+    aside: split === "sphere" && !menu,
+    /** The requests are always in sight. */
+    listed: wide && layout.list !== "button",
+  };
+}
+
 /** What tells them apart, by subject: two traits of one subject widen what is found, two subjects narrow it. */
 const TRAITS = {
   one: ["flow", (l: Layout) => l.flow === "one"],
   thread: ["flow", (l: Layout) => l.flow === "thread"],
   sphere: ["sphere", (l: Layout) => l.sphere],
   noSphere: ["sphere", (l: Layout) => !l.sphere],
+  oneColumn: ["columns", (l: Layout) => l.split === "none"],
+  sideBySide: ["columns", (l: Layout) => l.split !== "none"],
 } as const;
 export type Trait = keyof typeof TRAITS;
 

@@ -3,7 +3,8 @@
   display: block;
   width: 100%;
   border-radius: 10px;
-  background: var(--sky, var(--bg));
+  background: var(--sky);
+  background-color: var(--bg);
 }
 /* Drawn as it is read: the list is on the side a text starts from. */
 [dir="rtl"] .layout-sketch {
@@ -23,6 +24,19 @@
 }
 .layout-sketch [data-zone="line"] {
   fill: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.layout-sketch [data-zone="panel"] {
+  fill: var(--surface);
+}
+.layout-sketch [data-zone="preview"] {
+  fill: color-mix(in srgb, var(--ok) 34%, transparent);
+}
+.layout-sketch :is([data-zone="steps"], [data-zone="pill"]) {
+  fill: color-mix(in srgb, var(--muted) 38%, transparent);
+}
+.layout-sketch rect[data-zone="line"][width="27"],
+.layout-sketch rect[data-zone="line"][height="40"] {
+  fill: var(--line);
 }
 .layout-sketch [data-zone="box"] {
   fill: var(--surface);
