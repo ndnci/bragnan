@@ -24,6 +24,7 @@ its Conventional Commits.
   Features**. ([Your own browser](https://github.com/ndnci/bragnan/blob/main/docs/guide/browser.md))
 
 ### On your phone
+- **Share with Bragnan from any app**: a link, a text, pictures or files wait in the message, where you say what you want done with them.
 - **Your assistant can ask your phone for what only it has**: where you are, a contact that you pick, what its calendars hold, or an event to
   add. The app says why, shows what would be sent, and sends it only when you press the button. Your place is rounded to about a
   kilometer unless the exact one is needed, and nothing is read in the background. An administrator turns it off in **Administration →

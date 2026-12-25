@@ -108,6 +108,23 @@ const config: ExpoConfig = {
         speechRecognitionPermission: "Turn what you say into text when you talk to your assistant.",
       },
     ],
+    [
+      "expo-sharing",
+      {
+        // Other apps can share with this one (src/incoming.ts).
+        android: { enabled: true, singleShareMimeTypes: ["*/*"], multipleShareMimeTypes: ["*/*"] },
+        ios: {
+          enabled: true,
+          activationRule: {
+            supportsText: true,
+            supportsWebUrlWithMaxCount: 1,
+            supportsImageWithMaxCount: 10,
+            supportsMovieWithMaxCount: 10,
+            supportsFileWithMaxCount: 10,
+          },
+        },
+      },
+    ],
     ["expo-notifications", { icon: "./assets/notification-icon.png", color: "#5b3dff" }],
   ],
   experiments: { typedRoutes: false },

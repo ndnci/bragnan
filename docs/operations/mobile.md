@@ -79,6 +79,14 @@ From a computer, the question is shown too, and says to open the app. A phone ha
 To let the app see less, change its permissions in the phone's settings. An administrator turns it off for everyone in
 **Administration → Features → Asking people's phones**, or with `BRAGNAN_FEATURE_YOUR_PHONE=off`.
 
+## Sharing with Bragnan from another app
+
+In any app of your phone, choose **Share**, then **Bragnan**: a link, a text, pictures or files, up to ten at once on an iPhone. They wait in the
+message, where you write what you want done with them. Nothing is sent before you send the message.
+
+On an iPhone, the app that you build needs an [app group](https://developer.apple.com/documentation/xcode/configuring-app-groups) of its own:
+`expo-sharing` names it after the identifier of the app.
+
 ## Notifications on phones
 
 Phones get notifications through Expo's push service, which hands them to Apple or Google. This is
