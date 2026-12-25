@@ -87,7 +87,9 @@ impl Feature {
             Self::AppBuilds => "building apps in Rust",
             Self::Workshop => "the workshop, where software is installed and kept",
             Self::Search => "searching the web",
-            Self::Voice => "speech on this server",
+            Self::Voice => {
+                "speech kept on this server; speaking and answers read aloud already work with the browser's"
+            }
             Self::ChatApp => "talking to you from a chat app",
             Self::Kit => "a science kit in the workshop",
         }

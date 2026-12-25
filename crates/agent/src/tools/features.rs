@@ -59,7 +59,8 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     description: "Asks for a feature of this instance that is off or not set up, when the request needs \
                   it: `code` (run programs), `internet` (programs that reach the internet), `browser` \
                   (read and use web pages), `app_builds` (apps in Rust), `workshop` (install software and \
-                  keep it), `search` (a web search service), `voice` (speech on this server), `chat_app` \
+                  keep it), `search` (a web search service), `voice` (speech kept on this server: voice \
+                  already works with the browser's own), `chat_app` \
                   (talking to you from Telegram, WhatsApp…: name it), `kit` (a science kit for the \
                   workshop: name it). The person sees the request and approves it; an administrator turns \
                   it on at once, anyone else asks their administrators. Say in `reason`, in the person's \
