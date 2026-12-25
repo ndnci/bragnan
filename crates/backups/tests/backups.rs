@@ -281,6 +281,7 @@ async fn no_table_is_forgotten() {
         "app_secrets",
         "automation_scripts",
         "automation_sign_ins",
+        "automations",
         "calendar_accounts",
         "calendar_calendars",
         "calendar_events",
