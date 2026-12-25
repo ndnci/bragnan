@@ -244,6 +244,7 @@ gsub
 gvisor
 hashtext
 hashtextextended
+hayro
 hcaptcha
 Headscale
 healthz
@@ -354,6 +355,7 @@ metalness
 Meteo
 micromamba
 MILTERD
+minicpm
 miniflux
 minilm
 mistralai
@@ -576,6 +578,7 @@ sqlx
 sslmode
 standin
 standups
+startxref
 statedir
 statfs
 statvfs
@@ -643,6 +646,7 @@ vaultimport
 vcalendar
 vcard
 vdoc
+vello
 vertadr
 vertnum
 vevent
