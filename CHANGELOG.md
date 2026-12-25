@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.11.0 — 2026-12-25
+
 ### The browser of the assistant
 - **A real browser.** Your assistant now browses with a complete Chromium, with a window, in your language and at your time, instead
   of a reduced one that many sites refuse at once. Its download is a third smaller.
