@@ -38,6 +38,13 @@ features of the sandbox on, not the ones who may set up that feature.
   covers a request read and answer it, and refuses that anyone accepts what their role does not cover.
 - **Everywhere** (ADR-0111): the web app, the phone app, and the terminal, after an answer and in
   `bragnan inbox --answer`.
+- **A part to install, asked for with `request_feature` by an administrator, is that card too.** The tool used to refuse and
+  name the other one: a small model stopped at the refusal and gave a link. The call changes nothing, so it is not put to
+  the person first (`Tool::only_shows_a_card`); after outside content it still gives the way to the screen only.
+- **A search says when there is nothing** (tried with a real model, 2026-12-25). `find_settings` gave the whole catalog when no
+  word fitted, with what was looked for at its end, and the model searched again until its request was stopped. It now
+  gives the best few first, says that nothing else fits, and what Bragnan has no setting for, such as open registration,
+  is said where it is looked for.
 
 ## Considered
 

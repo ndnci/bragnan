@@ -1334,6 +1334,27 @@ async fn a_request_leaves_to_the_others_what_they_were_asked() {
     );
 }
 
+/// Asked again while the first waits at a limit, it was answered that the result would come: it never did.
+#[tokio::test]
+async fn a_paused_request_is_not_said_to_be_working() {
+    let w = world(vec![("main", Box::new(|_, _| Say("Done.")))]).await;
+    w.provider("main").await;
+    let pizza = run_job(&w.db, w.me, "Order a pizza with bacon").await;
+    sqlx::query("UPDATE runs SET status = 'paused' WHERE id = $1")
+        .bind(pizza.run_id)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    let conversation = w.get(pizza.run_id).await.conversation_id;
+    let next = w.follow(conversation, "Order a pizza with bacon").await;
+    w.execute(&next, FIVE, &CancellationToken::new()).await;
+    let asked = w.models.request("main", 0);
+    assert!(
+        asked.contains("which is paused") && !asked.contains("which is working on it"),
+        "{asked}"
+    );
+}
+
 #[tokio::test]
 async fn a_request_the_person_stopped_is_not_taken_up_by_the_next() {
     let w = world(vec![("main", Box::new(|_, _| Say("Done.")))]).await;

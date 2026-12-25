@@ -891,7 +891,7 @@
       }
     },
     "document": {
-      "about": "a page to keep (invoice, quote, list, letter) in Markdown, whose formulas follow quantities and controls; saved as PDF",
+      "about": "a page to keep (invoice, quote, list, letter) in Markdown, whose formulas follow quantities and controls; the person saves it as a PDF with its button, it is not put in their Files",
       "schema": {
         "type": "object",
         "required": ["title", "text"],

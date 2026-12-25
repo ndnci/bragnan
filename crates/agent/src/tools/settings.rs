@@ -18,6 +18,7 @@ use serde_json::{Value, json};
 use super::{
     Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput, instance_settings, propose,
 };
+use crate::lookup;
 use crate::settings_catalog::{self as catalog, Kind, Setting};
 
 pub const FIND_SETTINGS: &str = "find_settings";
@@ -98,38 +99,55 @@ impl Tool for FindSettings {
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let query = args["query"].as_str().unwrap_or_default();
-            let found = catalog::find(query);
+            let mine = catalog::find(query);
             let now = catalog::snapshot(&ctx.db, ctx.scope).await?;
-            let lines: Vec<String> = found
+            let mut found: Vec<(usize, String)> = mine
                 .iter()
-                .map(|s| describe(s, now.value(s.id).as_ref()))
+                .map(|(fits, s)| (*fits, describe(s, now.value(s.id).as_ref())))
                 .collect();
-            let subject = match found.as_slice() {
-                [only] => Subject::new("settings", only.section),
-                _ => None,
-            };
-            let list = lines.join("\n");
-            let mut content = format!(
-                "Settings (change_setting changes those that accept a value; link to a screen in your answer \
-                 as written here):\n{list}"
-            );
+            let mut names: Vec<&str> = catalog::CATALOG.iter().map(|s| s.id).collect();
             if let Some(environment) = &self.instance {
                 let mut tx = ctx.db.scoped(ctx.scope).await?;
                 let has = bragnan_db::capabilities(&mut tx).await?;
                 tx.commit().await.map_err(db_err)?;
-                let more = instance_settings::describe(environment, &ctx, has, query).await?;
-                if !more.is_empty() {
-                    content = format!("{content}\n{more}");
-                }
+                found.extend(instance_settings::describe(environment, &ctx, has, query).await?);
+                names.extend(instance_settings::names(has));
             }
+            // The best first, whosever setting it is.
+            found.sort_by_key(|(fits, _)| std::cmp::Reverse(*fits));
+            let subject = match (mine.as_slice(), found.len()) {
+                ([(_, only)], 1) => Subject::new("settings", only.section),
+                _ => None,
+            };
+            let lines: Vec<&str> = found.iter().map(|(_, line)| line.as_str()).collect();
+            let content = if lines.is_empty() {
+                let names = names.join(", ");
+                if lookup::names_something(query) {
+                    format!("No setting fits these words. {ENOUGH} All there are: {names}.")
+                } else {
+                    format!("Search for one of these to see it: {names}.")
+                }
+            } else {
+                format!(
+                    "Settings that fit, the best first (change_setting changes those of the person that accept \
+                     a value; link to a screen in your answer as written here):\n{}\nNothing else fits these \
+                     words. {ENOUGH}",
+                    lines.join("\n")
+                )
+            };
             Ok(ToolOutput {
                 content,
-                summary: format!("Looked up {} settings.", found.len()),
+                summary: format!("Looked up {} settings.", lines.len()),
                 subject,
             })
         })
     }
 }
+
+/// Said with every answer: a model that is not told so tries other words until its request is stopped.
+const ENOUGH: &str = "Compare what they ask with the value now: it may already allow it. When none is what \
+                      they want, Bragnan has no such setting: do not search again with words that mean the \
+                      same, say so and give the closest screen.";
 
 struct ChangeSetting;
 
