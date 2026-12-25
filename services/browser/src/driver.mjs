@@ -2,8 +2,9 @@
 // The browser driver (ADR-0028, ADR-0151), started by the sandbox controller as a session: one Chromium
 // with its window on a virtual screen, driven with JSON-RPC 2.0, one message per line on standard input
 // and output. It runs as `nobody` in a read-only container without capabilities; its only way out is
-// the session's egress proxy, when the session has network at all. Nothing is kept: the profile
-// lives in /tmp and goes with the container.
+// the session's egress proxy, when the session has network at all. Nothing stays here: the profile
+// lives in /tmp and goes with the container. What the sites left is asked for by the server before that, and
+// given back one site at a time, when that site is opened (ADR-0152).
 //
 // It is what it says it is: a real Chromium on Linux, in the language and at the time of the person, that
 // does not hide that it is driven. It does not solve CAPTCHAs: a page that asks for a person is reported,
@@ -15,6 +16,7 @@ import {
   bankCheck,
   checkPay,
   hideCardValues,
+  keepable,
   showsAmount,
   showsCurrency,
   MAX_BYTES,
@@ -108,11 +110,17 @@ const answers = /** @type {WeakMap<Page, { status: number, headers: Record<strin
 const resting = new Map();
 /** How many times each site asked for a person, whoever was asked to answer. @type {Map<string, number>} */
 const asked = new Map();
+/** The sites whose pages were shown here, by their host: only what those left is kept. @type {Set<string>} */
+const visited = new Set();
+const MAX_VISITED = 200;
+/** While true, a new page is the driver's own: never a tab. */
+let ownPage = false;
 /** A site that asks for a person this many times is not opened again in this browser. */
 const MAX_ASKED = 3;
 
 /** @param {Page} page */
 function track(page) {
+  if (ownPage) return;
   if (tabs.length >= MAX_TABS) {
     void page.close();
     return;
@@ -123,6 +131,10 @@ function track(page) {
     const q = r.request();
     if (q.isNavigationRequest() && r.frame() === page.mainFrame() && (r.status() < 300 || r.status() >= 400))
       answers.set(page, { status: r.status(), headers: r.headers() });
+  });
+  page.on("framenavigated", (f) => {
+    const host = f === page.mainFrame() ? hostOf(f.url()) : "";
+    if (host && visited.size < MAX_VISITED) visited.add(host);
   });
   page.on("close", () => {
     const i = tabs.indexOf(page);
@@ -186,6 +198,38 @@ async function settle(p) {
   } catch {
     // Still loading: the next read shows what is there.
   }
+}
+
+/**
+ * Puts back what a site left the last time, before its first page: later, what it has here is newer.
+ * @param {unknown} kept @returns {Promise<boolean>} whether there was something
+ */
+async function giveBack(kept) {
+  const k = keepable(kept);
+  if (!k || [...visited].some((h) => h === k.site || h.endsWith(`.${k.site}`))) return false;
+  try {
+    await context.addCookies(k.cookies);
+    for (const o of k.origins) {
+      ownPage = true;
+      const p = await context.newPage().finally(() => {
+        ownPage = false;
+      });
+      try {
+        // An empty page of ours at that address: the site is not asked for anything.
+        await p.route("**/*", (r) => r.fulfill({ contentType: "text/html", body: "" }));
+        await p.goto(o.origin);
+        await p.evaluate((items) => {
+          for (const { name, value } of items) localStorage.setItem(name, value);
+        }, o.localStorage);
+      } finally {
+        await p.close();
+      }
+    }
+  } catch {
+    // Signed in again, at worst.
+    return false;
+  }
+  return true;
 }
 
 /** Whether the page asks for a person (rules.mjs). @param {Page} p */
@@ -470,6 +514,7 @@ const methods = {
         "asks_person",
       );
     }
+    const remembers = await giveBack(params.kept);
     const p = params.new_tab === true ? await context.newPage() : await page();
     const response = await p.goto(url, { waitUntil: "domcontentloaded" });
     const status = response?.status() ?? null;
@@ -494,6 +539,7 @@ const methods = {
     return {
       ...(await where(p)),
       status: now,
+      remembers,
       refused,
       asks,
       rest: now === 429 && !asks ? Math.ceil(((resting.get(site) ?? 0) - Date.now()) / 1000) : undefined,
@@ -796,6 +842,13 @@ const methods = {
       return { ...(await where(p)), skipped: "secret" };
     const data = await p.screenshot({ type: "jpeg", quality: 60 });
     return { ...(await where(p)), type: "image/jpeg", data: data.toString("base64") };
+  },
+  // What the visited sites left (ADR-0152), for the server alone: the assistant has no tool for it.
+  async keep() {
+    const { cookies, origins } = await context.storageState();
+    const state = { visited: [...visited], cookies, origins };
+    // One line of the session holds four megabytes at most.
+    return JSON.stringify(state).length < 3_000_000 ? state : { ...state, origins: [] };
   },
   async downloads() {
     return { downloads: downloads.splice(0) };

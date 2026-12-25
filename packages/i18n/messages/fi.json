@@ -7394,6 +7394,21 @@
     "gone": "Kuvaa ei ole enää: pyyntö päättyi tai se on liian vanha.",
     "privacy": "Vain viimeisin kuva, sellaisena kuin avustajasi sen sai. Se poistetaan, kun pyyntö päättyy."
   },
+  "browserSites": {
+    "title": "Sivustot, jotka muistavat sinut",
+    "intro": "Kun kirjaudut sivustolle avustajasi selaimessa, pysyt kirjautuneena sen seuraavia pyyntöjä varten, kuten omassa selaimessasi.",
+    "keep": "Pysy kirjautuneena pyynnöstä toiseen",
+    "keepHelp": "Se, mitä kukin sivusto jättää (sen evästeet), salataan tällä palvelimella, annetaan takaisin vain kyseiselle sivustolle, eikä sitä koskaan näytetä mallille. Yksityinen pyyntö ei käytä sitä eikä lisää siihen mitään. Sivusto, jota ei ole käytetty {$browserSiteDays} päivään, unohdetaan.",
+    "off": "Poista käytöstä ja unohda",
+    "offConfirm": "Kaikki luettelon sivustot unohdetaan, ja kirjaudut sisään uudelleen seuraavalla kerralla. Poistetaanko käytöstä?",
+    "list": "Missä saatat olla kirjautuneena",
+    "none": "Ei vielä yhtään sivustoa. Ensimmäinen ilmestyy, kun avustajasi avaa sinulle sivun.",
+    "used": "Avattu {ago}",
+    "forget": "Unohda {site}",
+    "forgetAll": "Unohda kaikki",
+    "forgetAllConfirm": "Unohdetaanko kaikki luettelon sivustot? Kirjaudut sisään uudelleen seuraavalla kerralla.",
+    "more": "Näytä kaikki ({count})"
+  },
   "browserSettings": {
     "title": "Selain",
     "intro": "Mitä avustajasi säilyttää sivuista, jotka se avaa puolestasi.",

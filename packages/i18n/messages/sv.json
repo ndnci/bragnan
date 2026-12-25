@@ -7394,6 +7394,21 @@
     "gone": "Det finns ingen bild längre: förfrågan avslutades, eller så var det för länge sedan.",
     "privacy": "Endast den senaste bilden, så som din assistent fick den. Den raderas när förfrågan avslutas."
   },
+  "browserSites": {
+    "title": "Webbplatser som kommer ihåg dig",
+    "intro": "När du loggar in på en webbplats i din assistents webbläsare förblir du inloggad för dess nästa förfrågningar, precis som i din egen webbläsare.",
+    "keep": "Förbli inloggad från en förfrågan till nästa",
+    "keepHelp": "Det varje webbplats lämnar (dess cookies) krypteras på denna server, ges endast tillbaka till den webbplatsen och visas aldrig för modellen. En privat förfrågan använder det inte och lägger inte till något. En webbplats som inte använts på {$browserSiteDays} dagar glöms bort.",
+    "off": "Stäng av och glöm",
+    "offConfirm": "Alla webbplatser i listan glöms bort, och du loggar in igen nästa gång. Stänga av?",
+    "list": "Där du kan vara inloggad",
+    "none": "Ingen webbplats än. Den första visas efter att din assistent öppnar en sida för dig.",
+    "used": "Öppnades {ago}",
+    "forget": "Glöm {site}",
+    "forgetAll": "Glöm alla",
+    "forgetAllConfirm": "Glömma alla webbplatser i listan? Du loggar in igen nästa gång.",
+    "more": "Visa alla ({count})"
+  },
   "browserSettings": {
     "title": "Webbläsare",
     "intro": "Vad din assistent sparar från sidorna den öppnar åt dig.",

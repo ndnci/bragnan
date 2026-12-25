@@ -7394,6 +7394,21 @@
     "gone": "Es gibt kein Bild mehr: Die Anfrage ist beendet oder es ist zu lange her.",
     "privacy": "Nur das letzte Bild, wie dein Assistent es erhalten hat. Es wird gelöscht, wenn die Anfrage endet."
   },
+  "browserSites": {
+    "title": "Seiten, die sich an dich erinnern",
+    "intro": "Wenn du dich auf einer Seite im Browser deines Assistenten anmeldest, bleibst du für dessen nächste Anfragen angemeldet, wie in deinem eigenen Browser.",
+    "keep": "Von einer Anfrage zur nächsten angemeldet bleiben",
+    "keepHelp": "Was jede Seite hinterlässt (ihre Cookies), wird auf diesem Server verschlüsselt, nur an diese Seite zurückgegeben und niemals dem Modell gezeigt. Eine private Anfrage verwendet nichts davon und fügt nichts hinzu. Eine Seite, die {$browserSiteDays} Tage lang nicht genutzt wird, wird vergessen.",
+    "off": "Ausschalten und vergessen",
+    "offConfirm": "Alle Seiten der Liste werden vergessen, und du meldest dich beim nächsten Mal erneut an. Ausschalten?",
+    "list": "Wo du möglicherweise angemeldet bist",
+    "none": "Noch keine Seite. Die erste erscheint, nachdem dein Assistent eine Seite für dich geöffnet hat.",
+    "used": "Geöffnet {ago}",
+    "forget": "{site} vergessen",
+    "forgetAll": "Alle vergessen",
+    "forgetAllConfirm": "Alle Seiten der Liste vergessen? Du meldest dich beim nächsten Mal erneut an.",
+    "more": "Alle anzeigen ({count})"
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "Was dein Assistent von den Seiten behält, die er für dich öffnet.",

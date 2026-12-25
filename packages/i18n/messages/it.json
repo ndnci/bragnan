@@ -7394,6 +7394,21 @@
     "gone": "Non c'è più alcuna immagine: la richiesta è terminata o è passato troppo tempo.",
     "privacy": "Solo l'ultima immagine, così come l'ha ricevuta il tuo assistente. Viene eliminata quando la richiesta termina."
   },
+  "browserSites": {
+    "title": "Siti che ti ricordano",
+    "intro": "Quando accedi a un sito nel browser del tuo assistente, rimani connesso per le sue richieste successive, come nel tuo browser.",
+    "keep": "Rimani connesso da una richiesta all'altra",
+    "keepHelp": "Ciò che ogni sito lascia (i suoi cookie) è crittografato su questo server, restituito solo a quel sito e mai mostrato al modello. Una richiesta privata non lo utilizza e non vi aggiunge nulla. Un sito non utilizzato per {$browserSiteDays} giorni viene dimenticato.",
+    "off": "Disattiva e dimentica",
+    "offConfirm": "Tutti i siti dell'elenco verranno dimenticati e la prossima volta dovrai accedere di nuovo. Disattivare?",
+    "list": "Dove potresti essere connesso",
+    "none": "Nessun sito ancora. Il primo appare dopo che il tuo assistente apre una pagina per te.",
+    "used": "Aperto {ago}",
+    "forget": "Dimentica {site}",
+    "forgetAll": "Dimentica tutti",
+    "forgetAllConfirm": "Dimenticare tutti i siti dell'elenco? La prossima volta dovrai accedere di nuovo.",
+    "more": "Mostra tutti ({count})"
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "Cosa conserva il tuo assistente delle pagine che apre per te.",

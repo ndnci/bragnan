@@ -7394,6 +7394,21 @@
     "gone": "Artık görüntü yok: istek sona erdi veya çok uzun zaman önceydi.",
     "privacy": "Yalnızca asistanınızın aldığı son görüntü. İstek sona erdiğinde silinir."
   },
+  "browserSites": {
+    "title": "Sizi hatırlayan siteler",
+    "intro": "Asistanınızın tarayıcısında bir siteye giriş yaptığınızda, kendi tarayıcınızda olduğu gibi sonraki isteklerinde de giriş yapmış olarak kalırsınız.",
+    "keep": "Bir istekten diğerine giriş yapmış olarak kalın",
+    "keepHelp": "Her sitenin bıraktığı (çerezleri) bu sunucuda şifrelenir, yalnızca o siteye geri verilir ve asla modele gösterilmez. Özel bir istek bunu kullanmaz ve buna bir şey eklemez. {$browserSiteDays} gün boyunca kullanılmayan bir site unutulur.",
+    "off": "Kapat ve unut",
+    "offConfirm": "Listedeki tüm siteler unutulur ve bir dahaki sefere yeniden giriş yaparsınız. Kapatılsın mı?",
+    "list": "Giriş yapmış olabileceğiniz yerler",
+    "none": "Henüz site yok. İlki, asistanınız sizin için bir sayfa açtıktan sonra görünür.",
+    "used": "{ago} açıldı",
+    "forget": "{site} sitesini unut",
+    "forgetAll": "Tümünü unut",
+    "forgetAllConfirm": "Listedeki tüm siteler unutulsun mu? Bir dahaki sefere yeniden giriş yaparsınız.",
+    "more": "Tümünü göster ({count})"
+  },
   "browserSettings": {
     "title": "Tarayıcı",
     "intro": "Asistanınızın sizin için açtığı sayfalardan neleri sakladığı.",

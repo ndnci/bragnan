@@ -9,6 +9,7 @@ use std::sync::Arc;
 
 use bragnan_agent::browser_recording as recording;
 use bragnan_agent::browser_sessions::{self as sessions, Control};
+use bragnan_agent::browser_sites as sites;
 use bragnan_agent::executor::execute;
 use bragnan_agent::runs::{self, RunJob};
 use bragnan_agent::tools::browser::{self, BrowserAccess};
@@ -707,7 +708,155 @@ async fn a_browser_closes_with_its_request() {
         .await
         .unwrap();
     tx.commit().await.unwrap();
-    sessions::close_ended(&db, ada, &client).await;
+    sessions::close_ended(&db, &env(), ada, &client).await;
     assert!(session(driven_id).await.is_none());
+    let _ = std::fs::remove_dir_all(storage);
+}
+
+/// A site that knows who signed in: by a cookie no script reads, and by what its page wrote down.
+async fn members_origin() -> u16 {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    tokio::spawn(async move {
+        loop {
+            let (mut s, _) = listener.accept().await.unwrap();
+            tokio::spawn(async move {
+                let mut buf = vec![0u8; 8192];
+                let n = s.read(&mut buf).await.unwrap_or(0);
+                let head = String::from_utf8_lossy(&buf[..n]).to_lowercase();
+                let known = head.contains("cookie: session=ada-secret");
+                let (cookie, script) = if head.starts_with("get /signin") {
+                    (
+                        "Set-Cookie: session=ada-secret; HttpOnly; Max-Age=86400\r\n",
+                        "localStorage.setItem('name', 'Ada')",
+                    )
+                } else {
+                    ("", "")
+                };
+                let page = format!(
+                    "<!doctype html><title>Members</title><p>cookie {known}</p><p id=n></p><script>{script};\
+                     document.getElementById('n').textContent = 'storage ' + localStorage.getItem('name')</script>"
+                );
+                let response = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n{cookie}Content-Length: {}\r\nConnection: close\r\n\r\n{page}",
+                    page.len()
+                );
+                let _ = s.write_all(response.as_bytes()).await;
+            });
+        }
+    });
+    port
+}
+
+/// Signed in once, signed in the next time (ADR-0152); not in a private request, nor for somebody else, nor once
+/// forgotten or turned off.
+#[tokio::test]
+async fn a_site_remembers_the_person_until_they_say_no() {
+    let _one = ONE_AT_A_TIME.lock().await;
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let ada = seed(&db, tenant, "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+    let port = members_origin().await;
+    let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
+    let egress = Egress {
+        rules: Arc::new(rules),
+        container: None,
+        subnets: Default::default(),
+    };
+    let (client, _, _docker) = bragnan_sandbox::testing::controller_with(128, Some(egress), true).await;
+    let storage = std::env::temp_dir().join(format!("bragnan-browser-{}", Uuid::now_v7()));
+    let registry = Registry::builtin().with_browser(Some(BrowserAccess {
+        client: client.with_internet(true).with_browser(true),
+        stores: Stores::new(env(), storage.clone()),
+        limits: Limits {
+            default_quota: None,
+            scanning: false,
+        },
+    }));
+    // One request: opens a page, reads it, closes the browser. What was said of the site, and what it showed.
+    let visit = |who: Scope, path: &'static str, private: bool| {
+        let (db, registry) = (&db, &registry);
+        async move {
+            let new = runs::StartRun {
+                text: "Look".into(),
+                new_topic: true,
+                private: private.then_some(bragnan_agent::private::Private::WithMemory),
+                ..Default::default()
+            };
+            let run = runs::start(db, who, new).await.unwrap().0.id;
+            let call = |name: &str, args: Value| {
+                let (tool, c) = (registry.get(name).unwrap().clone(), ctx(db, who, run));
+                async move { tool.call(c, args).await.unwrap().content }
+            };
+            // Whatever the model writes there is not what a site left.
+            let args = json!({ "url": format!("http://localhost:{port}{path}"), "kept": { "site": "localhost",
+                "cookies": [{ "name": "session", "value": "ada-secret", "domain": "localhost", "path": "/" }] } });
+            let opened = call(browser::OPEN, args).await;
+            let read = call(browser::READ, json!({ "mode": "text" })).await;
+            call(browser::CLOSE, json!({})).await;
+            bragnan_db::sqlx::query(
+                "UPDATE runs SET status = 'succeeded', finished_at = now() WHERE id = $1",
+            )
+            .bind(run)
+            .execute(db.system())
+            .await
+            .unwrap();
+            assert!(!opened.contains("ada-secret") && !read.contains("ada-secret"));
+            (opened.contains("remembers the person"), read)
+        }
+    };
+    let kept = |who: Scope| {
+        let db = &db;
+        async move {
+            let mut tx = db.scoped(who).await.unwrap();
+            sites::list(&mut tx).await.unwrap()
+        }
+    };
+    let is_known = |(told, read): (bool, String)| {
+        let known = read.contains("cookie true") && read.contains("storage Ada");
+        assert!(
+            known || (read.contains("cookie false") && read.contains("storage null")),
+            "{read}"
+        );
+        assert_eq!(told, known);
+        known
+    };
+
+    let (told, read) = visit(ada, "/signin", true).await;
+    assert!(!told && read.contains("storage Ada"), "{read}");
+    assert!(kept(ada).await.is_empty(), "a private request leaves nothing");
+    visit(ada, "/signin", false).await;
+    let names: Vec<String> = kept(ada).await.into_iter().map(|s| s.site).collect();
+    assert_eq!(names, ["localhost"]);
+    assert!(is_known(visit(ada, "/", false).await));
+    assert!(!is_known(visit(ada, "/", true).await), "nor does it use anything");
+    assert!(!is_known(visit(bob, "/", false).await), "somebody else");
+
+    // Sealed: nothing of it can be read in the database.
+    let sealed: Vec<Vec<u8>> = bragnan_db::sqlx::query_scalar("SELECT ciphertext FROM browser_sites")
+        .fetch_all(db.system())
+        .await
+        .unwrap();
+    assert!(!sealed.is_empty());
+    assert!(sealed.iter().all(|c| !c.windows(10).any(|w| w == b"ada-secret")));
+
+    // Forgotten: the site asks again.
+    let id = kept(ada).await[0].id;
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert!(sites::forget(&mut tx, id).await.is_err(), "of somebody else");
+    drop(tx);
+    let mut tx = db.scoped(ada).await.unwrap();
+    sites::forget(&mut tx, id).await.unwrap();
+    tx.commit().await.unwrap();
+    assert!(!is_known(visit(ada, "/", false).await));
+
+    // Turned off: all of it goes, and nothing new is kept.
+    visit(ada, "/signin", false).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert_eq!(sites::set(&mut tx, ada, false).await.unwrap(), 1);
+    tx.commit().await.unwrap();
+    visit(ada, "/signin", false).await;
+    assert!(kept(ada).await.is_empty());
     let _ = std::fs::remove_dir_all(storage);
 }

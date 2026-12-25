@@ -8790,6 +8790,102 @@
         }
       }
     },
+    "/api/v1/browser/sites": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "The sites that remember the caller in the assistant's browser. What they left is never shown.",
+        "operationId": "listBrowserSites",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserSitesDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "setBrowserSites",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrowserSitesUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserSitesDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Forgets every site: the assistant is signed in nowhere any more.",
+        "operationId": "forgetBrowserSites",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForgottenSites"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/browser/sites/{id}": {
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "forgetBrowserSite",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/budgets": {
       "get": {
         "tags": [
@@ -36376,6 +36472,61 @@
           }
         }
       },
+      "BrowserSiteDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "site",
+          "used_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "site": {
+            "type": "string",
+            "description": "Its name, such as `example.com`."
+          },
+          "used_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the assistant last opened it (RFC 3339)."
+          }
+        }
+      },
+      "BrowserSitesDto": {
+        "type": "object",
+        "required": [
+          "keep",
+          "sites"
+        ],
+        "properties": {
+          "keep": {
+            "type": "boolean",
+            "description": "Whether sites remember the person from one request to the next."
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrowserSiteDto"
+            },
+            "description": "The last used first."
+          }
+        }
+      },
+      "BrowserSitesUpdate": {
+        "type": "object",
+        "required": [
+          "keep"
+        ],
+        "properties": {
+          "keep": {
+            "type": "boolean",
+            "description": "`false` also forgets every site."
+          }
+        }
+      },
       "BrowserStateDto": {
         "type": "object",
         "required": [
@@ -41389,6 +41540,19 @@
             "minimum": 0
           },
           "sources": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "ForgottenSites": {
+        "type": "object",
+        "required": [
+          "forgotten"
+        ],
+        "properties": {
+          "forgotten": {
             "type": "integer",
             "format": "int64",
             "minimum": 0

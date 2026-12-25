@@ -7394,6 +7394,21 @@
     "gone": "There is no picture any more: the request ended, or it was too long ago.",
     "privacy": "The last picture only, as your assistant received it. It is deleted when the request ends."
   },
+  "browserSites": {
+    "title": "Sites that remember you",
+    "intro": "When you sign in to a site in your assistant's browser, you stay signed in for its next requests, as in your own browser.",
+    "keep": "Stay signed in from one request to the next",
+    "keepHelp": "What each site leaves (its cookies) is encrypted on this server, given back to that site only, and never shown to the model. A private request neither uses it nor adds to it. A site unused for {$browserSiteDays} days is forgotten.",
+    "off": "Turn off and forget",
+    "offConfirm": "Every site in the list is forgotten, and you sign in again the next time. Turn this off?",
+    "list": "Where you may be signed in",
+    "none": "No site yet. The first one appears after your assistant opens a page for you.",
+    "used": "Opened {ago}",
+    "forget": "Forget {site}",
+    "forgetAll": "Forget all",
+    "forgetAllConfirm": "Forget every site in the list? You sign in again the next time.",
+    "more": "Show all ({count})"
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "What your assistant keeps of the pages it opens for you.",

@@ -7394,6 +7394,21 @@
     "gone": "Der er ikke noget billede mere: anmodningen sluttede, eller det var for længe siden.",
     "privacy": "Kun det sidste billede, som din assistent modtog det. Det slettes, når anmodningen slutter."
   },
+  "browserSites": {
+    "title": "Sites, der husker dig",
+    "intro": "Når du logger ind på et site i din assistents browser, forbliver du logget ind til dens næste anmodninger, ligesom i din egen browser.",
+    "keep": "Forbliv logget ind fra én anmodning til den næste",
+    "keepHelp": "Det, hvert site efterlader (dets cookies), krypteres på denne server, gives kun tilbage til det pågældende site og vises aldrig til modellen. En privat anmodning bruger det ikke og føjer ikke noget til det. Et site, der ikke er brugt i {$browserSiteDays} dage, glemmes.",
+    "off": "Slå fra og glem",
+    "offConfirm": "Alle sites på listen glemmes, og du logger ind igen næste gang. Slå fra?",
+    "list": "Hvor du muligvis er logget ind",
+    "none": "Intet site endnu. Det første vises, efter din assistent åbner en side for dig.",
+    "used": "Åbnet {ago}",
+    "forget": "Glem {site}",
+    "forgetAll": "Glem alle",
+    "forgetAllConfirm": "Glem alle sites på listen? Du logger ind igen næste gang.",
+    "more": "Vis alle ({count})"
+  },
   "browserSettings": {
     "title": "Browser",
     "intro": "Hvad din assistent gemmer fra de sider, den åbner for dig.",

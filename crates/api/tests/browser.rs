@@ -396,3 +396,32 @@ async fn recordings_are_off_until_chosen_and_can_be_deleted() {
         ["browser.recording.updated", "browser.recordings.deleted"]
     );
 }
+
+#[tokio::test]
+async fn sites_remember_until_the_person_says_no() {
+    let i = instance("http://127.0.0.1:9".into()).await;
+    let path = "/api/v1/browser/sites";
+    let (s, v) = call(&i.app, i.web("GET", path, Value::Null)).await;
+    assert_eq!((s, v), (StatusCode::OK, json!({ "keep": true, "sites": [] })));
+    sqlx::query(
+        "INSERT INTO browser_sites (id, tenant_id, user_id, site, key_version, wrapped_dek, ciphertext)
+         SELECT gen_random_uuid(), tenant_id, user_id, s, 1, 'sealed', 'sealed'
+           FROM memberships, unnest(ARRAY['example.com', 'example.org', 'example.net']) s LIMIT 3",
+    )
+    .execute(i.db.system())
+    .await
+    .unwrap();
+    let (_, v) = call(&i.app, i.web("GET", path, Value::Null)).await;
+    let sites = v["sites"].as_array().unwrap();
+    assert_eq!(sites.len(), 3);
+    assert!(!v.to_string().contains("sealed"), "{v}");
+    let one = format!("{path}/{}", sites[0]["id"].as_str().unwrap());
+    let (s, _) = call(&i.app, i.web("DELETE", &one, Value::Null)).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _) = call(&i.app, i.web("DELETE", &one, Value::Null)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, v) = call(&i.app, i.web("DELETE", path, Value::Null)).await;
+    assert_eq!((s, v["forgotten"].as_u64()), (StatusCode::OK, Some(2)));
+    let (s, v) = call(&i.app, i.web("PUT", path, json!({ "keep": false }))).await;
+    assert_eq!((s, v), (StatusCode::OK, json!({ "keep": false, "sites": [] })));
+}

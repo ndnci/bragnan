@@ -10,6 +10,7 @@ import {
   checkUrl,
   contentType,
   fileName,
+  keepable,
   maskKeys,
   previewHost,
   redact,
@@ -166,4 +167,16 @@ it("a picture covers keys, not sentences whose words have four letters", () => {
     "INTERNATIONAL",
   ])
     expect(showsKey(text), text).toBe(false);
+});
+
+it("gives a site back what it left, and nothing that is not that", () => {
+  const cookies = [{ name: "a", value: "b", domain: ".example.com", path: "/" }];
+  const own = { origin: "https://example.com", localStorage: [{ name: "x", value: "y" }] };
+  expect(keepable({ site: "example.com", cookies, origins: [own, { origin: "file:///etc" }] })).toEqual({
+    site: "example.com",
+    cookies,
+    origins: [own],
+  });
+  for (const nothing of [null, undefined, "x", {}, { site: "example.com" }, { site: "", cookies }])
+    expect(keepable(nothing)).toBe(null);
 });

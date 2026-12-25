@@ -930,8 +930,11 @@ signature test vector.
   run, quotas, every request through the egress proxy, downloads through the malware scan. A
   compromised Chromium is inside a locked-down container with no credentials and no way out but
   the proxy.
-- A page the person signs in to in the live view stays signed in for the rest of the run: the
-  agent can act on that account afterwards, with the same approvals as any page (ADR-0029).
+- A page the person signs in to in the live view stays signed in for the rest of the run, and for their
+  next ones (ADR-0152): the agent can act on that account afterwards, with the same approvals as any page (ADR-0029).
+  What a site left is sealed by the vault, given back when that very site is opened and never before, so a page of
+  another site has no session to use; the model never sees it, private requests neither use nor keep it, and the
+  person forgets one site or all of them.
 - Recordings (BR-003, ADR-0030) are off by default. When a person turns them on, a picture of
   the page after each of the assistant's steps goes to their own Files, never while they drive the
   browser or while a password field holds something, at most 100 per request, deleted for good

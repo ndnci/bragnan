@@ -7394,6 +7394,21 @@
     "gone": "Já não há imagem: o pedido terminou ou já passou muito tempo.",
     "privacy": "Apenas a última imagem, conforme o seu assistente a recebeu. É eliminada quando o pedido termina."
   },
+  "browserSites": {
+    "title": "Sites que se lembram de si",
+    "intro": "Quando inicia sessão num site no navegador do seu assistente, permanece com a sessão iniciada para os próximos pedidos, como no seu próprio navegador.",
+    "keep": "Permanecer com a sessão iniciada de um pedido para o próximo",
+    "keepHelp": "O que cada site deixa (os seus cookies) é encriptado neste servidor, devolvido apenas a esse site e nunca mostrado ao modelo. Um pedido privado não o usa nem lhe acrescenta nada. Um site não utilizado durante {$browserSiteDays} dias é esquecido.",
+    "off": "Desativar e esquecer",
+    "offConfirm": "Todos os sites da lista serão esquecidos e terá de iniciar sessão novamente na próxima vez. Desativar?",
+    "list": "Onde pode estar com a sessão iniciada",
+    "none": "Nenhum site ainda. O primeiro aparece depois de o seu assistente abrir uma página para si.",
+    "used": "Aberto {ago}",
+    "forget": "Esquecer {site}",
+    "forgetAll": "Esquecer todos",
+    "forgetAllConfirm": "Esquecer todos os sites da lista? Terá de iniciar sessão novamente na próxima vez.",
+    "more": "Mostrar todos ({count})"
+  },
   "browserSettings": {
     "title": "Navegador",
     "intro": "O que o seu assistente mantém das páginas que abre para si.",

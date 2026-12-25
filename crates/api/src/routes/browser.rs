@@ -8,6 +8,9 @@
 //!
 //! Recordings (BR-003): whether pictures of the assistant's browser steps are kept, for how long,
 //! and their deletion.
+//!
+//! Sites that remember the person (ADR-0152): whether they may, their names, and forgetting them. What they
+//! left never leaves the server.
 
 use std::convert::Infallible;
 use std::time::Duration;
@@ -15,7 +18,7 @@ use std::time::Duration;
 use axum::{
     Json,
     extract::{Path, Query, State},
-    http::{HeaderName, header},
+    http::{HeaderName, StatusCode, header},
     response::{
         IntoResponse,
         sse::{Event, KeepAlive, Sse},
@@ -23,6 +26,7 @@ use axum::{
 };
 use bragnan_agent::browser_recording as recording;
 use bragnan_agent::browser_sessions::{self as sessions, BrowserSession, Control, DriverError};
+use bragnan_agent::browser_sites as sites;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Scope, audit, db_err};
 use bragnan_identity::session::AuthContext;
@@ -290,6 +294,12 @@ pub async fn control(
         tx.commit().await.map_err(db_err)?;
         r.ok_or_else(no_browser)?
     };
+    // They signed in, most of the time (ADR-0152).
+    if !req.take
+        && let Ok(session) = session_of(&state, &updated)
+    {
+        sites::keep(&state.db, &state.envelope, ctx.scope(), id, &session).await;
+    }
     record(
         &state,
         &ctx,
@@ -481,4 +491,122 @@ pub async fn delete_recordings(
     .await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(DeletedRecordings { deleted }))
+}
+
+// ── Sites that remember the person (ADR-0152) ───────────────────────────────
+
+#[derive(Serialize, ToSchema)]
+pub struct BrowserSiteDto {
+    pub id: Uuid,
+    /// Its name, such as `example.com`.
+    pub site: String,
+    /// When the assistant last opened it (RFC 3339).
+    #[schema(format = DateTime)]
+    pub used_at: String,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct BrowserSitesDto {
+    /// Whether sites remember the person from one request to the next.
+    pub keep: bool,
+    /// The last used first.
+    pub sites: Vec<BrowserSiteDto>,
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct BrowserSitesUpdate {
+    /// `false` also forgets every site.
+    pub keep: bool,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct ForgottenSites {
+    pub forgotten: u64,
+}
+
+async fn sites_dto(state: &AppState, scope: Scope) -> Result<BrowserSitesDto, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    Ok(BrowserSitesDto {
+        keep: sites::on(&mut tx).await?,
+        sites: sites::list(&mut tx)
+            .await?
+            .into_iter()
+            .map(|s| BrowserSiteDto {
+                id: s.id,
+                site: s.site,
+                used_at: s.used_at.format(&Rfc3339).unwrap_or_default(),
+            })
+            .collect(),
+    })
+}
+
+fn said(ctx: &AuthContext, action: &'static str, metadata: serde_json::Value) -> AuditEntry<'static> {
+    AuditEntry {
+        tenant_id: Some(ctx.tenant_id),
+        actor_type: "user",
+        actor_id: Some(ctx.user_id),
+        metadata,
+        ..AuditEntry::new(action, "success")
+    }
+}
+
+/// The sites that remember the caller in the assistant's browser. What they left is never shown.
+#[utoipa::path(get, operation_id = "listBrowserSites", path = "/api/v1/browser/sites", tag = "agent",
+    responses((status = 200, body = BrowserSitesDto)))]
+pub async fn list_sites(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<BrowserSitesDto>> {
+    Ok(Json(sites_dto(&state, ctx.scope()).await?))
+}
+
+#[utoipa::path(put, operation_id = "setBrowserSites", path = "/api/v1/browser/sites", tag = "agent",
+    request_body = BrowserSitesUpdate, responses((status = 200, body = BrowserSitesDto)))]
+pub async fn set_sites(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<BrowserSitesUpdate>,
+) -> ApiResult<Json<BrowserSitesDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let forgotten = sites::set(&mut tx, ctx.scope(), req.keep).await?;
+    let entry = json!({ "keep": req.keep, "forgotten": forgotten });
+    audit(&mut tx, said(&ctx, "browser.sites.updated", entry)).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(sites_dto(&state, ctx.scope()).await?))
+}
+
+/// Forgets every site: the assistant is signed in nowhere any more.
+#[utoipa::path(delete, operation_id = "forgetBrowserSites", path = "/api/v1/browser/sites", tag = "agent",
+    responses((status = 200, body = ForgottenSites)))]
+pub async fn forget_sites(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<ForgottenSites>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let forgotten = sites::forget_all(&mut tx).await?;
+    audit(
+        &mut tx,
+        said(&ctx, "browser.sites.forgotten", json!({ "forgotten": forgotten })),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(ForgottenSites { forgotten }))
+}
+
+#[utoipa::path(delete, operation_id = "forgetBrowserSite", path = "/api/v1/browser/sites/{id}", tag = "agent", params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 404, body = Problem)))]
+pub async fn forget_site(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    sites::forget(&mut tx, id).await?;
+    audit(
+        &mut tx,
+        said(&ctx, "browser.sites.forgotten", json!({ "forgotten": 1 })),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
 }

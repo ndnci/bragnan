@@ -301,8 +301,11 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
   **Vault → Purchases** covers the payment. While card details are in the page, reads hide them,
   pictures are refused and only that payment step may click. When your bank asks you to confirm,
   the assistant hands the browser to you. Use a virtual card with a spending limit.
-- Nothing persists between requests: no cookies, no signed-in sessions. The assistant does not
-  type passwords.
+- **Sites remember you** (ADR-0152): once signed in to a site in this browser, you are still signed in for your next
+  requests. What each site leaves (cookies, local storage) is sealed by the vault, given back only when the assistant
+  opens that site for you, and never shown to the model. My Bragnan → Assistant → **Sites that remember you** has the
+  list, **Forget** and a switch; a site unused for 90 days is forgotten. A private request neither uses it nor adds to
+  it. The rest of the browser goes with the request.
 - **It is a real browser** (ADR-0151): a complete Chromium with a window, in your language and at your time. When a
   site asks whether a person is there (a CAPTCHA), the assistant says so and hands you the page; it never answers in
   your place, and does not insist. A site that says it is asked too much is left alone for the time it says.
