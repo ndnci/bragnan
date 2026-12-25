@@ -123,7 +123,7 @@ pub const CATALOG: &[Setting] = &[
     setting("passkeys", "security", "passkeys.title", "Sign in with a fingerprint, face or device PIN.", SCREEN),
     setting("api_tokens", "security", "apiTokens.title", "Tokens that let a program use Bragnan as the person.", SCREEN),
     setting("sessions", "sessions", "settings.tabs.sessions", "Signed-in devices and phones.", SCREEN),
-    setting("models", "models", "settings.tabs.models", "Model providers, their keys, and which model answers.", SCREEN),
+    setting("models", "models", "settings.tabs.models", "Model providers, their keys, and which model answers. The lists say which day a service stops a model, and whoever chose it is told.", SCREEN),
     setting("model_choice", "models", "modelChoice.title", "The model the person chose in the composer (+ → Model) for the next message only or for every message; the chip under the message box resets it to their settings.", SCREEN),
     setting("budgets", "budgets", "settings.budgets.title", "Spending limits and usage.", SCREEN),
     setting("email_accounts", "email", "settings.tabs.email", "Email accounts Bragnan reads and writes.", SCREEN),

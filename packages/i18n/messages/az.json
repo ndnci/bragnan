@@ -386,6 +386,10 @@
       "test": "Test bağlantısı",
       "testOk": "{count, plural, one {# model mövcuddur} other {# modellər mövcuddur}}",
       "default": "Varsayılan",
+      "ending": "{model}, standart model, {date} tarixində bitir. O gündən əvvəl başqa birini seçin.",
+      "endingTitle": "Bu model tezliklə bitir",
+      "over": "{model}, standart model, {date} tarixində sona çatdı. Başqa birini seçin.",
+      "overTitle": "Bu model sona çatdı",
       "makeDefault": "Varsayılan olaraq istifadə et",
       "enabled": "Aktiv",
       "sharedBadge": "Paylaşılan",
@@ -3002,6 +3006,9 @@
       "task": {
         "reminder": "Xatırlatma",
         "assigned": "Sizə təyin edildi"
+      },
+      "models": {
+        "ending": "Bitən bir model"
       },
       "person": {
         "birthday": "Ad günü",
@@ -9796,7 +9803,9 @@
       }
     },
     "readsPictures": "Şəkilləri oxuyur.",
-    "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
+    "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur.",
+    "ends": "Onun xidməti onu {date} tarixində dayandırır.",
+    "ended": "Onun xidməti onu {date} tarixində dayandırdı."
   },
   "modelTrouble": {
     "title": "İlkin xəta",
@@ -11923,6 +11932,7 @@
       "memory_ingest": "Yaddaş üçün faylın oxunması",
       "memory_install_model": "Yaddaş axtarış modelinin quraşdırılması",
       "memory_sweep": "Yaddaşın təmizlənməsi",
+      "models_refresh": "Xidmətlərinizin hansı modelləri təklif etdiyinin yenidən oxunması",
       "notify_deliver": "Bildirişlərin göndərilməsi",
       "people_birthdays": "Ad günlərinin axtarılması",
       "robot_step": "Robotun təlimi",

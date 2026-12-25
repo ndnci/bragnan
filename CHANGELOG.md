@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Models that end
+- **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
+  you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.
+- **If you chose a model that ends, you are told in time**, with the one its service recommends when it names one, and the notification
+  opens the screen where you change it. You are also told when a service takes a model out of its list without a word.
+
 ### Features, in one list
 - **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What
   needs more than a switch has the way to its screen, and what cannot be changed says why. In the terminal: `bragnan features`,

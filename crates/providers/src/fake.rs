@@ -398,6 +398,7 @@ impl ChatProvider for Fake {
                     context_window: Some(8192),
                     uses: vec![ModelUse::Chat],
                     sees: None,
+                    ..ModelInfo::default()
                 },
                 ModelInfo {
                     id: EMBEDDING_MODEL.into(),
@@ -405,6 +406,7 @@ impl ChatProvider for Fake {
                     context_window: Some(512),
                     uses: vec![ModelUse::Embedding],
                     sees: None,
+                    ..ModelInfo::default()
                 },
             ];
             models.extend(CREATING.map(|(id, name, makes)| ModelInfo {
@@ -413,6 +415,7 @@ impl ChatProvider for Fake {
                 context_window: None,
                 uses: vec![makes],
                 sees: None,
+                ..ModelInfo::default()
             }));
             Ok(models)
         })
