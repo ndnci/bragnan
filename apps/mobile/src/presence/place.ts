@@ -51,7 +51,7 @@ export function placesOf(
   const middle = s.width / 2;
   const room = roomOf(s);
   if (bare) {
-    const words = s.top + (talking ? ASIDE.line : Math.max(16, room * (offering ? 0.05 : 0.32)));
+    const words = s.top + (talking ? ASIDE.line : Math.max(16, room * (offering ? 0.18 : 0.32)));
     return { orb: square(middle, s.top, 0), hologram: null, words };
   }
   if (talking && (reading || small)) {

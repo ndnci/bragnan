@@ -496,6 +496,7 @@
     "skip": "Hopp over",
     "sphere": "Fargen og bevegelsen viser hva den gjør. Trykk på kulen for å snakke, eller snu den med fingeren.",
     "composer": "Be om hva som helst her. Bindersen legger til bilder og filer, mikrofonen skriver det du sier, og med + velger du dybdeforskning, modell eller budsjett. Mens den arbeider, vises det den gjør over kulen.",
+    "composerPlain": "Be om hva som helst her. Bindersen legger til bilder og filer, mikrofonen skriver det du sier, og med + velger du dybdeforskning, modell eller budsjett. Mens den arbeider, vises det den gjør i samtalen.",
     "tabsTitle": "Og alt det andre",
     "tabs": "Innboksen, oppgavene og filene dine. Det siste ikonet åpner minnet og innstillingene, der du kan vise navnene på ikonene."
   },

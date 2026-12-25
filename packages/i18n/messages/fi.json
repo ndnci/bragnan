@@ -1145,7 +1145,7 @@
         "presence": "Pallo keskellä ja yksi vastaus kerrallaan. Nuolet vievät aiheen muihin kysymyksiin.",
         "presence-thread": "Pallo ylhäällä. Sen alla jokainen aiheen kysymys ja sen vastaus peräkkäin: selaa ylös lukeaksesi aiemmat.",
         "presence-wide": "Leveällä näytöllä pallo, sen vaiheet ja mitä se tekee pysyvät vasemmalla. Vastaus saa kaiken tilan oikealla.",
-        "classic": "Pyyntösi taitettavassa sarakkeessa, keskustelu keskellä lankana, viestilaatikko sen alla. Ei palloa.",
+        "classic": "Pyyntösi taitettavassa sarakkeessa, keskustelu keskellä yhtenä ketjuna, viestilaatikko sen alla. Ei palloa.",
         "workbench": "Pyyntösi, sitten keskustelu lyhyinä kuplina. Oikealla, mitä Bragnan tekee nyt, ja viivan alla koko vastaus.",
         "workbench-flow": "Sama kuin Työpöytä, ilman viivoja: keskustelu ja vastaus ovat yksi sivu.",
         "focus": "Yksi suuri vastaus eikä mitään muuta. Pyyntösi ovat viestilaatikon yläpuolella olevan painikkeen takana."
@@ -11068,7 +11068,7 @@
         "value_presence": "Läsnäolo: pallo keskellä ja yksi vastaus kerrallaan",
         "value_presence-thread": "Läsnäolo, ketjuna: pallo ylhäällä ja jokainen aiheen kysymys vastauksineen",
         "value_presence-wide": "Läsnäolo, leveä: leveällä näytöllä pallo, sen vaiheet ja mitä se tekee pysyvät vasemmalla. Vastaus saa kaiken tilan oikealla.",
-        "value_classic": "Klassinen: pyyntösi taitettavassa sarakkeessa, keskustelu keskellä lankana, viestilaatikko sen alla. Ei palloa.",
+        "value_classic": "Klassinen: pyyntösi taitettavassa sarakkeessa, keskustelu keskellä yhtenä ketjuna, viestilaatikko sen alla. Ei palloa.",
         "value_workbench": "Työpöytä: pyyntösi, sitten keskustelu lyhyinä kuplina. Oikealla, mitä Bragnan tekee nyt, ja viivan alla koko vastaus.",
         "value_workbench-flow": "Työpöytä, yhtenä kappaleena: sama kuin Työpöytä, ilman viivoja: keskustelu ja vastaus ovat yksi sivu.",
         "value_focus": "Lukeminen: yksi suuri vastaus eikä mitään muuta. Pyyntösi ovat viestilaatikon yläpuolella olevan painikkeen takana."

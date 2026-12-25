@@ -15,6 +15,7 @@ import {
 import Svg, { Path, Rect as Ring } from "react-native-svg";
 import { useTranslations } from "use-intl";
 import { cardPosition, holePath, spotlight, type Rect } from "@bragnan/presence/spotlight";
+import { useLayout } from "@/layout";
 import { useStill } from "@/presence/still";
 import { goGuide, places, stepsHere, useGuide } from "./guideSteps";
 import { Button, Note } from "./kit";
@@ -35,6 +36,9 @@ function Spotlight({ at }: { at: number }) {
   const shared = useTranslations("shared.guide");
   const theme = useTheme();
   const still = useStill();
+  // The sphere projects what is done only where it is the middle of the screen; elsewhere it is in the conversation.
+  const { layout, sphere } = useLayout();
+  const projected = sphere && layout.flow !== "thread" && layout.id !== "focus";
   const [steps] = useState(stepsHere);
   const step = steps[at]!;
   const root = useRef<HostInstance>(null);
@@ -164,7 +168,7 @@ function Spotlight({ at }: { at: number }) {
           {step === "tabs" ? t("tabsTitle") : shared(`${step}Title`)}
         </Text>
         <Text style={[styles.body, { color: theme.muted }]}>
-          {step === "inbox" ? shared("inbox") : t(step)}
+          {step === "inbox" ? shared("inbox") : t(step === "composer" && !projected ? "composerPlain" : step)}
         </Text>
         <View style={styles.row}>
           <Note>{shared("progress", { at: at + 1, count: steps.length })}</Note>

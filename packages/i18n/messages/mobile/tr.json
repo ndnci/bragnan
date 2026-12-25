@@ -496,6 +496,7 @@
     "skip": "Atla",
     "sphere": "Rengi ve hareketi ne yaptığını gösterir. Konuşmak için küreye dokunun veya parmağınızla döndürün.",
     "composer": "Burada istediğinizi sorun. Ataşla fotoğraf ve dosya ekleyin, mikrofon söylediklerinizi yazar; + ile de derin araştırmayı, modeli veya bütçeyi seçin. Çalışırken yaptığı şey kürenin üzerinde görünür.",
+    "composerPlain": "Burada istediğinizi sorun. Ataşla fotoğraf ve dosya ekleyin, mikrofon söylediklerinizi yazar; + ile de derin araştırmayı, modeli veya bütçeyi seçin. Çalışırken yaptığı şey sohbette görünür.",
     "tabsTitle": "Ve geri kalan her şey",
     "tabs": "Gelen kutunuz, görevleriniz ve dosyalarınız. Son simge belleği ve ayarları açar; ayarlarda bu simgelerin adlarını gösterebilirsiniz."
   },

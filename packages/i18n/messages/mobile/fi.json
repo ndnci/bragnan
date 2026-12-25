@@ -496,6 +496,7 @@
     "skip": "Ohita",
     "sphere": "Sen väri ja liike kertovat, mitä se tekee. Kosketa palloa puhuaksesi tai käännä sitä sormella.",
     "composer": "Pyydä tässä mitä tahansa. Klemmarilla lisäät kuvia ja tiedostoja, mikrofoni kirjoittaa sen, mitä sanot, ja plussalla valitset syvätutkimuksen, mallin tai budjetin. Kun se työskentelee, sen tekemiset näkyvät pallon yläpuolella.",
+    "composerPlain": "Pyydä tässä mitä tahansa. Klemmarilla lisäät kuvia ja tiedostoja, mikrofoni kirjoittaa sen, mitä sanot, ja plussalla valitset syvätutkimuksen, mallin tai budjetin. Kun se työskentelee, sen tekemiset näkyvät keskustelussa.",
     "tabsTitle": "Ja kaikki muu",
     "tabs": "Saapuneet, tehtävät ja tiedostot. Viimeinen kuvake avaa muistin ja asetukset, joissa voit näyttää näiden kuvakkeiden nimet."
   },

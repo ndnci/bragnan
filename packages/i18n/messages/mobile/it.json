@@ -496,6 +496,7 @@
     "skip": "Salta",
     "sphere": "Il colore e i movimenti mostrano che cosa sta facendo. Toccala per parlare, o girala con il dito.",
     "composer": "Chiedi quello che vuoi qui. La graffetta aggiunge foto e file, il microfono scrive quello che dici, e con il + scegli la ricerca approfondita, il modello o il budget. Mentre lavora, quello che fa appare sopra la sfera.",
+    "composerPlain": "Chiedi quello che vuoi qui. La graffetta aggiunge foto e file, il microfono scrive quello che dici, e con il + scegli la ricerca approfondita, il modello o il budget. Mentre lavora, quello che fa appare nella conversazione.",
     "tabsTitle": "E tutto il resto",
     "tabs": "La posta in arrivo, le attività e i file. L’ultima icona apre la memoria e le impostazioni, dove puoi mostrare i nomi di queste icone."
   },

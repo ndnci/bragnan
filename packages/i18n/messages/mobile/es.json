@@ -496,6 +496,7 @@
     "skip": "Omitir",
     "sphere": "Su color y sus movimientos muestran lo que está haciendo. Tócala para hablar o gírala con el dedo.",
     "composer": "Pide lo que quieras aquí. El clip añade fotos y archivos, el micrófono escribe lo que dices, y con el + eliges la investigación profunda, el modelo o el presupuesto. Mientras trabaja, lo que hace aparece encima de la esfera.",
+    "composerPlain": "Pide lo que quieras aquí. El clip añade fotos y archivos, el micrófono escribe lo que dices, y con el + eliges la investigación profunda, el modelo o el presupuesto. Mientras trabaja, lo que hace aparece en la conversación.",
     "tabsTitle": "Y todo lo demás",
     "tabs": "Tu bandeja, tus tareas y tus archivos. El último icono abre la memoria y los ajustes, donde puedes mostrar los nombres de estos iconos."
   },

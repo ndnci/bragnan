@@ -496,6 +496,7 @@
     "skip": "Skip",
     "sphere": "Its colour and its movement show what it is doing. Touch it to talk, or turn it with your finger.",
     "composer": "Ask for anything here. The paperclip adds photos and files, the microphone writes what you say, and the + chooses deep research, the model or the budget. While it works, what it is doing appears above the sphere.",
+    "composerPlain": "Ask for anything here. The paperclip adds photos and files, the microphone writes what you say, and the + chooses deep research, the model or the budget. While it works, what it is doing appears in the conversation.",
     "tabsTitle": "And everything else",
     "tabs": "Your inbox, your tasks and your files. The last icon opens the memory and the settings, where you can show the names of these icons."
   },
