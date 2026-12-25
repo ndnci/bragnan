@@ -6,7 +6,8 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Your requests
+- Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
 
 ## 0.13.0 — 2026-12-25
 

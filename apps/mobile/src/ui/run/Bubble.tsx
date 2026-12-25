@@ -48,8 +48,8 @@ export function Asked({
   id: string;
   /** It is not over. */
   busy: boolean;
-  /** The request is no more: something else takes its place. */
-  onDeleted: () => void;
+  /** The request is no more: something else takes its place. The conversation hears of it by itself (`useDeleted`). */
+  onDeleted?: () => void;
   children: string;
 }) {
   const t = useTranslations("shared.reading");
