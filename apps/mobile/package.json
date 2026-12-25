@@ -1,6 +1,6 @@
 {
   "name": "@bragnan/mobile",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "private": true,
   "license": "Apache-2.0",
   "description": "Bragnan for iOS and Android: paired directly with your own instance.",
