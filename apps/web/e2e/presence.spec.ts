@@ -1660,7 +1660,29 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(dialog.getByText("Ready", { exact: true })).toBeVisible({ timeout: 30_000 });
   await dialog.getByRole("button", { name: "Show passages" }).click();
   await expect(dialog.getByText("The hotel is in Alfama, near the castle.")).toBeVisible();
+
+  // A photo of text has none in its file: a model that sees pictures reads it, and the page says so.
+  const letter = await page.context().newPage();
+  await letter.setViewportSize({ width: 620, height: 400 });
+  await letter.setContent("<h1>Rent for May</h1><p>820 EUR, due on the fifth.</p>");
+  const photo = await letter.screenshot();
+  await letter.close();
+  const add = dialog.locator('input[type="file"]');
+  await add.setInputFiles({ name: "rent.png", mimeType: "image/png", buffer: photo });
+  await expect(dialog.getByText("1 page read from its picture")).toBeVisible({ timeout: 30_000 });
+  // What cannot be read says why, and can be read again.
+  await add.setInputFiles({
+    name: "damaged.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.4 cut short"),
+  });
+  const damaged = dialog.getByRole("alert").filter({ hasText: "This file is damaged" });
+  await expect(damaged).toBeVisible({ timeout: 30_000 });
+  await damaged.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/memory-documents.png" });
+  await damaged.getByRole("button", { name: "Read it again" }).click();
+  await expect(damaged).toBeHidden();
+  await expect(damaged).toBeVisible({ timeout: 30_000 });
 
   await dialog.getByRole("tab", { name: "Memories" }).click();
   await dialog.getByRole("textbox", { name: "Search memory and documents" }).fill("Alfama hotel");

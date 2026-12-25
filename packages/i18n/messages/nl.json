@@ -2585,7 +2585,7 @@
       "statusesInfo": {
         "pending": "Bragnan leest dit document nog. De passages verschijnen zodra het klaar is.",
         "indexed": "Bragnan heeft het gelezen: het kan het vinden en citeren.",
-        "failed": "Bragnan heeft geen leesbare tekst in dit document gevonden."
+        "failed": "Bragnan kon dit document niet lezen. De reden staat onder de naam."
       },
       "noSpace": "Je bevindt je in geen gedeelde ruimte waar je aan kunt toevoegen. Maak er een aan of word lid van een in Mijn Bragnan, onder Mensen.",
       "sharedIn": "Gedeeld in {space}",
@@ -2595,7 +2595,28 @@
       "shareIntro": "De leden van de door jou gekozen ruimte kunnen “{title}” lezen en hun Bragnan kan het citeren. Wat Bragnan ervan heeft geleerd, blijft van jou.",
       "shareWith": "Delen met",
       "shareButton": "Delen",
-      "sharedDone": "Gedeeld in {space}."
+      "sharedDone": "Gedeeld in {space}.",
+      "introScans": "Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) worden ook gelezen door een model dat afbeeldingen ziet: maximaal {$scanPages} pagina's van een document.",
+      "again": "Opnieuw lezen",
+      "addModel": "Model kiezen",
+      "seen": "{count, plural, one {# pagina gelezen van zijn afbeelding} other {# pagina's gelezen van hun afbeeldingen}}",
+      "seenInfo": "Deze pagina's waren afbeeldingen, zonder tekst in het bestand. {model} heeft opgeschreven wat er staat: een woord of cijfer kan fout zijn.",
+      "unread": "{count, plural, one {# pagina niet gelezen} other {# pagina's niet gelezen}}",
+      "unreadInfo": {
+        "too_many": "Deze pagina's zijn afbeeldingen. Bragnan leest er maximaal {$scanPages} van in één document.",
+        "no_model_sees": "Deze pagina's zijn afbeeldingen en geen van je modellen leest afbeeldingen.",
+        "budget": "Deze pagina's zijn afbeeldingen en een uitgavenlimiet heeft het lezen gestopt.",
+        "other": "Deze pagina's zijn afbeeldingen en het model is gestopt met antwoorden vóór het einde."
+      },
+      "why": {
+        "too_large": "Dit document is te groot om te worden gelezen.",
+        "empty": "Bragnan heeft geen tekst gevonden in dit document. Als de pagina's afbeeldingen zijn, is het lezen van scans mogelijk uitgeschakeld op deze instantie.",
+        "unreadable": "Dit bestand is beschadigd, beveiligd met een wachtwoord of in een vorm die Bragnan niet leest.",
+        "no_model_sees": "De pagina's van dit document zijn afbeeldingen en geen van je modellen leest afbeeldingen. Kies er een die dat wel doet en lees het opnieuw.",
+        "budget": "De pagina's van dit document zijn afbeeldingen en het lezen ervan overschrijdt een uitgavenlimiet. Verhoog deze of wacht en lees het opnieuw.",
+        "model_failed": "De pagina's van dit document zijn afbeeldingen en het model kon ze niet lezen. Probeer het over een moment opnieuw.",
+        "internal": "Er is iets misgegaan tijdens het lezen van dit document. Probeer het opnieuw."
+      }
     },
     "notes": {
       "title": "Een notitie schrijven",
@@ -10190,7 +10211,7 @@
       "mail_read": "Leest één e-mail uit jouw mailbox: afzender, ontvangers, datum, onderwerp, tekst en de namen van de bijlagen. Het blijft ongelezen voor jou.",
       "mail_search": "Doorzoekt jouw inbox of een andere map van jouw mailbox, op afzender, woorden of data, nieuwste eerst. Geeft de datum, afzender en onderwerp van elke e-mail; niets wordt als gelezen gemarkeerd.",
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van jouw e-mailaccounts. Je ziet elk bericht en keurt het goed voordat het wordt verzonden.",
-      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden is opgeslagen, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Geen afbeeldingen, noch de plaatjes van gescande pagina's.",
+      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden staat, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat ze zeggen, maximaal {$scanPages} pagina's, tenzij de beheerder het heeft uitgeschakeld.",
       "write_file": "Schrijft een tekstbestand in je Bestanden (notities, Markdown, code, CSV, instellingen), of wijzigt een bestaand bestand, geheel of enkele passages. Elke wijziging is een nieuwe versie: de vorige wordt bewaard en je kunt er in Bestanden naar terugkeren. Het wijzigt nooit een bestand dat je via een link hebt gedeeld, een bestand in de prullenbak, of een bestand dat is gewijzigd sinds het werd gelezen. Niet voor PDF, office-documenten of afbeeldingen.",
       "recall": "Doorzoekt wat het over jou onthoudt en de documenten die je het hebt gegeven, om te antwoorden met wat je het al hebt verteld. Elk resultaat komt met zijn bron.",
       "remember": "Bewaart een blijvend feit, voorkeur, beslissing of manier van doen, over jou of mensen die je kent. Een nieuwe waarde vervangt de oude, zoals een nieuwe stad. Wachtwoorden, kaartnummers en andere geheimen worden hier nooit bewaard, en je kunt alles in Herinnering corrigeren of wissen.",
@@ -11107,6 +11128,12 @@
         "about": "Een knop naast elk antwoord maakt een link die een kopie toont van het antwoord of van het hele gesprek, voor iedereen die de link heeft, zonder account. Hiervoor is een rol nodig die delen via link toestaat.",
         "value_on": "Aan: mensen wier rol het toestaat, kunnen links maken",
         "value_off": "Uit: er wordt geen link gemaakt en bestaande links openen niets"
+      },
+      "feature_read_scans": {
+        "name": "Scans en foto's lezen",
+        "about": "Gescande pagina's en foto's van tekst bevatten geen tekst in het bestand: een model dat afbeeldingen ziet, schrijft op wat er staat, pagina voor pagina. Het is een model dat elke persoon al heeft, op deze server of bij een provider, en het telt mee in hun uitgavenlimieten.",
+        "value_on": "Aan: scans en foto's worden gelezen",
+        "value_off": "Uit: alleen documenten die tekst bevatten worden gelezen"
       },
       "home_layout": {
         "name": "Indeling van het startscherm",

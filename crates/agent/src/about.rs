@@ -234,6 +234,7 @@ pub const THINGS: &[Thing] = &[
     thing("Sharing an answer by link", "/account/sessions", "Beside the copy button of an answer, Share by link: anyone who has the link reads a copy of this answer, or of its whole conversation, without an account, until it expires (90 days at most) or the person stops it. Later messages, files and pictures are not in it. A private conversation is not shared. The person makes the link, not you; those already made are listed there.").needs(Needs::Switch("answer_links")).role(Capability::ShareLinks),
     thing("Storage", "/account/storage", "How much of their space the person's files take. Administrators choose where everyone's files are kept in Administration, File storage."),
     thing("Memory", "/memory", "What Bragnan remembers, topics, people, documents and the graph of knowledge. All of it can be read, corrected and deleted."),
+    thing("Reading scans and photos", "/memory", "Pages that are only pictures (a scan, a photo of a letter or a receipt) are read by a model that sees pictures, one the person already has: read_file reads those of Files, and Memory, Documents keeps their text to search and quote. An administrator turns it off in Administration, Features. With no model that sees, My Bragnan, Models is where to add one; a small one made for reading (GLM-OCR) runs on the server itself.").needs(Needs::Switch("read_scans")),
     thing("Vault", "/vault", "Passwords, keys and cards, encrypted. Bragnan uses them without seeing them. Import from other password managers."),
     thing("Payments and virtual cards", "/vault/payments", "Purchase rules and spending limits, and virtual cards made for one purchase with a card issuer.").needs(Needs::Account(Account::CardIssuer)).role(Capability::Payments),
     // Getting things done.
@@ -603,8 +604,12 @@ mod tests {
                 (true, 2) | (false, 0 | 1) => path,
                 _ => continue,
             };
-            // Where the account's sections start, and the pages before signing in.
-            if ["/account", "/login", "/setup", "/invite", "/import", "/connect"].contains(&first) {
+            // Where the account's sections start, and the pages read without an account.
+            if [
+                "/account", "/login", "/setup", "/invite", "/import", "/connect", "/shared",
+            ]
+            .contains(&first)
+            {
                 continue;
             }
             if !known(first) {

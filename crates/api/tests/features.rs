@@ -332,7 +332,7 @@ async fn an_answer_is_shared_by_link_unless_it_is_off() {
     let app = live.service();
     let ada = administrator(&app, &db).await;
     let (_, me) = read(&app, &ada, "GET", "/api/v1/me", Value::Null).await;
-    assert_eq!(me["features"], json!(["answer_links"]), "{me}");
+    assert_eq!(me["features"], json!(["answer_links", "read_scans"]), "{me}");
 
     let (s, made) = read(&app, &ada, "POST", "/api/v1/runs", json!({ "text": "Say hello" })).await;
     assert!(s.is_success(), "{made}");

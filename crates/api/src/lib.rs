@@ -1100,6 +1100,10 @@ pub fn router(state: AppState) -> Router {
             "/memory/sources/{id}",
             get(routes::memory::get_source).delete(routes::memory::forget_source),
         )
+        .route(
+            "/memory/sources/{id}/again",
+            post(routes::memory::read_source_again),
+        )
         .route("/memory/sources/{id}/chunks", get(routes::memory::source_chunks))
         .route(
             "/memory/sources/{id}/original",

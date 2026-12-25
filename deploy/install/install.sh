@@ -269,7 +269,8 @@ workshop|off|sandbox||Workshop|A space of each person where Bragnan installs sof
 app_builds|off|sandbox||Apps in Rust|Bragnan also builds apps in Rust, which takes a large image
 wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if their owner turns it on
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts
-answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it"
+answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it
+read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures"
 # How the home screen can be arranged (contracts/layouts.json).
 # <layouts> written by scripts/layout-art.mjs
 LAYOUTS="presence presence-thread presence-wide classic workbench workbench-flow focus"

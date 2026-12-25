@@ -2585,7 +2585,7 @@
       "statusesInfo": {
         "pending": "Bragnan sta ancora leggendo questo documento. I passaggi arriveranno alla fine.",
         "indexed": "Bragnan l’ha letto: può ritrovarlo e citarlo.",
-        "failed": "Bragnan non ha trovato testo leggibile in questo documento."
+        "failed": "Bragnan non ha potuto leggere questo documento. Il motivo è scritto sotto il suo nome."
       },
       "noSpace": "Non sei in nessuno spazio condiviso in cui puoi aggiungere qualcosa. Creane uno o unisciti a uno in Il mio Bragnan, sotto Persone.",
       "sharedIn": "Condiviso in {space}",
@@ -2595,7 +2595,28 @@
       "shareIntro": "I membri dello spazio che scegli potranno leggere «{title}» e il loro Bragnan potrà citarlo. Ciò che Bragnan ne ha imparato resta tuo.",
       "shareWith": "Condividi con",
       "shareButton": "Condividi",
-      "sharedDone": "Condiviso in {space}."
+      "sharedDone": "Condiviso in {space}.",
+      "introScans": "Anche le pagine scansionate e le foto di testo (PNG, JPEG, WebP) vengono lette, da un modello che vede le immagini: al massimo {$scanPages} pagine di un documento.",
+      "again": "Leggi di nuovo",
+      "addModel": "Scegli un modello",
+      "seen": "{count, plural, one {# pagina letta dalla sua immagine} other {# pagine lette dalla loro immagine}}",
+      "seenInfo": "Queste pagine erano immagini, senza testo nel file. {model} ha trascritto ciò che dicono: una parola o una cifra potrebbe essere errata.",
+      "unread": "{count, plural, one {# pagina non letta} other {# pagine non lette}}",
+      "unreadInfo": {
+        "too_many": "Queste pagine sono immagini. Bragnan ne legge al massimo {$scanPages} in un documento.",
+        "no_model_sees": "Queste pagine sono immagini e nessuno dei tuoi modelli legge immagini.",
+        "budget": "Queste pagine sono immagini e un limite di spesa ne ha interrotto la lettura.",
+        "other": "Queste pagine sono immagini e il modello ha smesso di rispondere prima della fine."
+      },
+      "why": {
+        "too_large": "Questo documento è troppo grande per essere letto.",
+        "empty": "Bragnan non ha trovato testo in questo documento. Se le sue pagine sono immagini, la lettura delle scansioni potrebbe essere disattivata su questa istanza.",
+        "unreadable": "Questo file è danneggiato, protetto da password o in un formato che Bragnan non legge.",
+        "no_model_sees": "Le pagine di questo documento sono immagini e nessuno dei tuoi modelli legge immagini. Scegline uno che lo faccia, poi leggilo di nuovo.",
+        "budget": "Le pagine di questo documento sono immagini e leggerle supererebbe un limite di spesa. Aumentalo o attendi, poi leggilo di nuovo.",
+        "model_failed": "Le pagine di questo documento sono immagini e il modello non è riuscito a leggerle. Riprova tra un momento.",
+        "internal": "Si è verificato un errore durante la lettura di questo documento. Riprova."
+      }
     },
     "notes": {
       "title": "Scrivi una nota",
@@ -10190,7 +10211,7 @@
       "mail_read": "Legge un’email della tua casella: mittente, destinatari, data, oggetto, testo e nomi degli allegati. Per te resta non letta.",
       "mail_search": "Cerca nella posta in arrivo o in un’altra cartella della tua casella, per mittente, parole o date, dal più recente. Dà data, mittente e oggetto di ogni email; nulla viene segnato come letto.",
       "mail_send": "Invia una nuova email o una risposta da uno dei tuoi account di posta. Vedi ogni messaggio e lo approvi prima che parta.",
-      "read_file": "Legge il testo di un file allegato al tuo messaggio o conservato nei tuoi File, in più parti se è lungo: file di testo e il testo di file PDF, Word, Excel e PowerPoint ed email, estratti su questo server in un processo separato. Non immagini, né le foto di pagine scansionate.",
+      "read_file": "Legge il testo di un file allegato al tuo messaggio o conservato nei tuoi File, in più parti quando è lungo: file di testo, e il testo di file PDF, Word, Excel e PowerPoint e email, estratti su questo server in un processo separato. Le pagine scansionate e le foto di testo (PNG, JPEG, WebP) non hanno testo da estrarre: un modello che vede le immagini, uno dei tuoi, trascrive ciò che dicono, al massimo {$scanPages} pagine, a meno che l'amministratore non lo abbia disattivato.",
       "write_file": "Scrive un file di testo nei tuoi Files (note, Markdown, codice, CSV, impostazioni), o ne modifica uno esistente, interamente o in alcuni passaggi. Ogni modifica è una nuova versione: quella precedente viene conservata e puoi tornarci in Files. Non modifica mai un file condiviso tramite link, uno nel cestino o uno che è cambiato da quando è stato letto. Non per PDF, documenti Office o immagini.",
       "recall": "Cerca in ciò che ricorda di te e nei documenti che gli hai dato, per rispondere con quello che hai già detto. Ogni risultato arriva con la sua fonte.",
       "remember": "Conserva un fatto duraturo, una preferenza, una decisione o un modo di fare, su di te o su persone che conosci. Un nuovo valore sostituisce il vecchio, come una nuova città. Password, numeri di carta e altri segreti non vengono mai conservati qui, e puoi correggere o cancellare tutto in Memoria.",
@@ -11107,6 +11128,12 @@
         "about": "Un pulsante accanto a ogni risposta crea un link che mostra una copia di essa, o dell'intera conversazione, a chiunque abbia il link, senza un account. Richiede un ruolo che possa condividere tramite link.",
         "value_on": "Attivo: le persone il cui ruolo lo consente possono creare link",
         "value_off": "Disattivo: nessun link viene creato e quelli già creati non aprono nulla"
+      },
+      "feature_read_scans": {
+        "name": "Lettura di scansioni e foto",
+        "about": "Le pagine scansionate e le foto di testo non hanno testo nel file: un modello che vede le immagini trascrive ciò che dicono, pagina per pagina. È un modello che ogni persona ha già, su questo server o presso un fornitore, e conta nei loro limiti di spesa.",
+        "value_on": "Attivo: scansioni e foto vengono lette",
+        "value_off": "Disattivo: vengono letti solo i documenti che contengono testo"
       },
       "home_layout": {
         "name": "Disposizione della schermata iniziale",

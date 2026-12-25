@@ -2585,7 +2585,7 @@
       "statusesInfo": {
         "pending": "Bragnan hələ də bu sənədi oxuyur. Parçaları oxuma bitdikdə gəlir.",
         "indexed": "Bragnan oxudu: onu tapa və sitat gətirə bilər.",
-        "failed": "Bragnan bu sənəddə oxuna bilən mətn tapmadı."
+        "failed": "Bragnan bu sənədi oxuya bilmədi. Səbəb onun adının altında yazılıb."
       },
       "noSpace": "Siz əlavə edə biləcəyiniz heç bir paylaşılan məkanda deyilsiniz. Mənim Bragnan-da, İnsanlar bölməsində birini yaradın və ya qoşulun.",
       "sharedIn": "{space} məkanında paylaşıldı",
@@ -2595,7 +2595,28 @@
       "shareIntro": "Seçdiyiniz məkanın üzvləri “{title}” oxuya bilər və onların Bragnanı sitat gətirə bilər. Bragnanın ondan öyrəndikləri sizin olaraq qalır.",
       "shareWith": "Paylaşılacaq",
       "shareButton": "Paylaş",
-      "sharedDone": "{space} məkanında paylaşıldı."
+      "sharedDone": "{space} məkanında paylaşıldı.",
+      "introScans": "Skan edilmiş səhifələr və mətn fotoşəkilləri (PNG, JPEG, WebP) də oxunur, şəkilləri görən bir model tərəfindən: ən çox {$scanPages} səhifə.",
+      "again": "Yenidən oxu",
+      "addModel": "Model seç",
+      "seen": "{count, plural, one {# səhifə şəkildən oxundu} other {# səhifə şəkildən oxundu}}",
+      "seenInfo": "Bu səhifələr şəkil idi, faylda mətn yox idi. {model} onların dediklərini yazdı: bir söz və ya rəqəm səhv ola bilər.",
+      "unread": "{count, plural, one {# səhifə oxunmadı} other {# səhifə oxunmadı}}",
+      "unreadInfo": {
+        "too_many": "Bu səhifələr şəkildir. Bragnan bir sənəddə ən çox {$scanPages} səhifə oxuyur.",
+        "no_model_sees": "Bu səhifələr şəkildir və modellərinizdən heç biri şəkilləri oxumur.",
+        "budget": "Bu səhifələr şəkildir və xərc limiti onların oxunmasını dayandırdı.",
+        "other": "Bu səhifələr şəkildir və model sona çatmadan cavab verməyi dayandırdı."
+      },
+      "why": {
+        "too_large": "Bu sənəd oxunmaq üçün çox böyükdür.",
+        "empty": "Bragnan bu sənəddə heç bir mətn tapmadı. Əgər səhifələri şəkildirsə, bu nümunədə skan oxuma söndürülmüş ola bilər.",
+        "unreadable": "Bu fayl zədələnib, şifrə ilə qorunur və ya Bragnanın oxumadığı formadadır.",
+        "no_model_sees": "Bu sənədin səhifələri şəkildir və modellərinizdən heç biri şəkilləri oxumur. Oxuyan birini seçin, sonra yenidən oxuyun.",
+        "budget": "Bu sənədin səhifələri şəkildir və onları oxumaq xərc limitini aşacaq. Limit artırın və ya gözləyin, sonra yenidən oxuyun.",
+        "model_failed": "Bu sənədin səhifələri şəkildir və model onları oxuya bilmədi. Bir az sonra yenidən cəhd edin.",
+        "internal": "Bu sənədi oxuyarkən nə isə səhv oldu. Yenidən cəhd edin."
+      }
     },
     "notes": {
       "title": "Qeyd yaz",
@@ -10190,7 +10211,7 @@
       "mail_read": "Poçt qutunuzdakı bir e-poçtu oxuyur: göndərən, alıcılar, tarix, mövzu, mətn və əlavələrinin adları. Sizin üçün oxunmamış olaraq qalır.",
       "mail_search": "Gələn qutusunda və ya poçt qutusunun başqa bir qovluğunda göndərən, söz və ya tarixlərə görə, ən yenisi ilk olmaqla axtarış aparır. Hər e-poçtun tarixini, göndərənini və mövzusunu göstərir; heç nə oxunmuş kimi qeyd olunmur.",
       "mail_send": "E-poçt hesablarınızdan birindən yeni e-poçt göndərir və ya cavab verir. Hər mesajı görür və göndərilməzdən əvvəl təsdiq edirsiniz.",
-      "read_file": "Mesajınıza əlavə edilmiş və ya Fayllarınızda saxlanılan faylın mətnini oxuyur, uzun olduqda bir neçə hissədə: mətn faylları, PDF, Word, Excel və PowerPoint fayllarının və e-poçtların mətni, bu serverdə öz prosesində çıxarılır. Şəkillər və ya skan edilmiş səhifələrin şəkilləri deyil.",
+      "read_file": "Mesajınıza əlavə edilmiş və ya Fayllarınızda saxlanılan faylın mətnini, uzun olduqda bir neçə hissədə oxuyur: mətn faylları, PDF, Word, Excel və PowerPoint faylları və e-poçtların mətni, bu serverdə öz prosesində çıxarılır. Skan edilmiş səhifələr və mətn fotoşəkilləri (PNG, JPEG, WebP) çıxarılacaq mətnə malik deyil: şəkilləri görən bir model, sizin modellərinizdən biri, onların dediklərini yazır, ən çox {$scanPages} səhifə, administrator onu söndürməyibsə.",
       "write_file": "Fayllarınızda mətn faylı yazır (qeydlər, Markdown, kod, CSV, parametrlər) və ya mövcud olan birini tamamilə və ya bir neçə hissəni dəyişir. Hər dəyişiklik yeni bir versiyadır: əvvəlki saxlanılır və siz Fayllarda ona qayıda bilərsiniz. Heç vaxt link ilə paylaşdığınız, zibil qutusundakı və ya oxunduqdan sonra dəyişən faylı dəyişmir. PDF, ofis sənədləri və ya şəkillər üçün deyil.",
       "recall": "Sizin haqqınızda və ona verdiyiniz sənədlər haqqında xatırladıqlarını axtarır, artıq söylədiklərinizlə cavab vermək üçün. Hər nəticə mənbəyi ilə gəlir.",
       "remember": "Sizin və ya tanıdığınız insanlar haqqında davamlı bir fakt, üstünlük, qərar və ya iş üsulunu saxlayır. Yeni dəyər köhnəsini əvəz edir, məsələn, yeni şəhər. Parollar, kart nömrələri və digər sirlər heç vaxt burada saxlanmır və Yaddaşda hər şeyi düzəldə və ya silə bilərsiniz.",
@@ -11107,6 +11128,12 @@
         "about": "Hər cavabın yanındakı düymə, hesabı olmayan hər kəsə onun və ya bütün söhbətinin nüsxəsini göstərən bir bağlantı yaradır. Bu, bağlantı ilə paylaşma rolunu tələb edir.",
         "value_on": "Açıq: rolu buna icazə verən insanlar bağlantı yarada bilər",
         "value_off": "Bağlı: heç bir bağlantı yaradılmır və artıq yaradılanlar heç nə açmır"
+      },
+      "feature_read_scans": {
+        "name": "Skan və fotoşəkillərin oxunması",
+        "about": "Skan edilmiş səhifələr və mətn fotoşəkilləri faylda mətn yoxdur: şəkilləri görən bir model onların dediklərini səhifə-səhifə yazır. Bu, hər bir şəxsin artıq sahib olduğu, bu serverdə və ya provayderdə olan bir modeldir və onların xərc limitlərinə daxildir.",
+        "value_on": "Aktiv: skanlar və fotoşəkillər oxunur",
+        "value_off": "Deaktiv: yalnız mətn ehtiva edən sənədlər oxunur"
       },
       "home_layout": {
         "name": "Ana ekranın tənzimlənməsi",

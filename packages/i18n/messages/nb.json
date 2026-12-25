@@ -2585,7 +2585,7 @@
       "statusesInfo": {
         "pending": "Bragnan leser fortsatt dette dokumentet. Avsnittene kommer når det er ferdig.",
         "indexed": "Bragnan leste det: det kan finne og sitere det.",
-        "failed": "Bragnan fant ingen lesbar tekst i dette dokumentet."
+        "failed": "Bragnan kunne ikke lese dette dokumentet. Årsaken står skrevet under navnet."
       },
       "noSpace": "Du er i ingen delt plass du kan legge til. Opprett en, eller bli med i en, i Min Bragnan, under Personer.",
       "sharedIn": "Delt i {space}",
@@ -2595,7 +2595,28 @@
       "shareIntro": "Medlemmene av plassen du velger kan lese «{title}» og deres Bragnan kan sitere det. Det Bragnan lærte fra det forblir ditt.",
       "shareWith": "Del med",
       "shareButton": "Del",
-      "sharedDone": "Delt i {space}."
+      "sharedDone": "Delt i {space}.",
+      "introScans": "Skannede sider og bilder av tekst (PNG, JPEG, WebP) leses også, av en modell som ser bilder: maks {$scanPages} sider av et dokument.",
+      "again": "Les det på nytt",
+      "addModel": "Velg en modell",
+      "seen": "{count, plural, one {# side lest fra bildet} other {# sider lest fra bildene}}",
+      "seenInfo": "Disse sidene var bilder, uten tekst i filen. {model} skrev ned hva de sier: et ord eller en figur kan være feil.",
+      "unread": "{count, plural, one {# side ikke lest} other {# sider ikke lest}}",
+      "unreadInfo": {
+        "too_many": "Disse sidene er bilder. Bragnan leser {$scanPages} av dem i ett dokument maksimalt.",
+        "no_model_sees": "Disse sidene er bilder, og ingen av modellene dine leser bilder.",
+        "budget": "Disse sidene er bilder, og en utgiftsgrense stoppet lesingen.",
+        "other": "Disse sidene er bilder, og modellen sluttet å svare før slutten."
+      },
+      "why": {
+        "too_large": "Dette dokumentet er for stort til å bli lest.",
+        "empty": "Bragnan fant ingen tekst i dette dokumentet. Hvis sidene er bilder, kan lesing av skanninger være avslått på denne instansen.",
+        "unreadable": "Denne filen er skadet, beskyttet med passord eller i et format Bragnan ikke leser.",
+        "no_model_sees": "Sidene i dette dokumentet er bilder, og ingen av modellene dine leser bilder. Velg en som gjør det, og les det på nytt.",
+        "budget": "Sidene i dette dokumentet er bilder, og lesing av dem ville overskride en utgiftsgrense. Øk den eller vent, og les det på nytt.",
+        "model_failed": "Sidene i dette dokumentet er bilder, og modellen kunne ikke lese dem. Prøv igjen om et øyeblikk.",
+        "internal": "Noe gikk galt her under lesing av dette dokumentet. Prøv igjen."
+      }
     },
     "notes": {
       "title": "Skriv et notat",
@@ -10190,7 +10211,7 @@
       "mail_read": "Leser én e-post i postkassen din: avsender, mottakere, dato, emne, tekst og navnene på vedleggene. Den forblir ulest for deg.",
       "mail_search": "Søker i innboksen eller en annen mappe i postkassen din, etter avsender, ord eller datoer, nyeste først. Gir dato, avsender og emne for hver e-post; ingenting markeres som lest.",
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
-      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, utpakket på denne serveren i en egen prosess. Ikke bilder, eller bilder fra skannede sider.",
+      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider på det meste, med mindre administratoren har slått det av.",
       "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
       "remember": "Lagrer et varig faktum, en preferanse, en beslutning eller en måte å gjøre ting på, om deg eller folk du kjenner. En ny verdi erstatter den gamle, for eksempel en ny by. Passord, kortnumre og andre hemmeligheter lagres aldri her, og du kan rette eller slette alt i Minne.",
@@ -11107,6 +11128,12 @@
         "about": "En knapp ved siden av hvert svar lager en lenke som viser en kopi av det, eller av hele samtalen, til alle som har lenken, uten konto. Det krever en rolle som kan dele via lenke.",
         "value_on": "På: personer hvis rolle tillater det kan lage lenker",
         "value_off": "Av: ingen lenke lages, og de som allerede er laget åpner ingenting"
+      },
+      "feature_read_scans": {
+        "name": "Lesing av skanninger og bilder",
+        "about": "Skannede sider og bilder av tekst har ingen tekst i filen: en modell som ser bilder skriver ned hva de sier, side for side. Det er en modell hver person allerede har, på denne serveren eller hos en leverandør, og den teller i deres utgiftsgrenser.",
+        "value_on": "På: skanninger og bilder leses",
+        "value_off": "Av: bare dokumenter som inneholder tekst leses"
       },
       "home_layout": {
         "name": "Oppstilling av startskjermen",

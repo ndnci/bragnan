@@ -39,6 +39,14 @@ its Conventional Commits.
   beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your
   connected services show. In the terminal: `bragnan requests share`.
 
+### Scans and photos
+- **Bragnan reads scans and photos of text.** A scanned contract, a photographed receipt or letter: a model that reads pictures, one you
+  already have, writes down what each page says. Attach it, or add it to **Memory → Documents** to search and quote it. Only the pages without
+  text are read this way, and your spending limits count.
+- **On your own server if you prefer**: a small model made for reading, among the local models, is used first.
+- **Scan paper with your phone.** Behind the paperclip of the phone app, **Scan a document** photographs page after page and makes one PDF.
+- **A document that could not be read says why**, and is read again with one press.
+
 ### Features, in one list
 - **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What
   needs more than a switch has the way to its screen, and what cannot be changed says why. In the terminal: `bragnan features`,

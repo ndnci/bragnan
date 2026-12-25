@@ -2585,7 +2585,7 @@
       "statusesInfo": {
         "pending": "Bragnan lit encore ce document. Ses passages arriveront à la fin.",
         "indexed": "Bragnan l’a lu : il peut le retrouver et le citer.",
-        "failed": "Bragnan n’a trouvé aucun texte lisible dans ce document."
+        "failed": "Bragnan n’a pas pu lire ce document. La raison est indiquée sous son nom."
       },
       "noSpace": "Vous n’êtes dans aucun espace partagé où vous pouvez ajouter quelque chose. Créez-en un ou rejoignez-en un dans Mon Bragnan, sous Personnes.",
       "sharedIn": "Partagé dans {space}",
@@ -2595,7 +2595,28 @@
       "shareIntro": "Les membres de l’espace choisi pourront lire « {title} » et leur Bragnan pourra le citer. Ce que Bragnan en a appris reste à vous.",
       "shareWith": "Partager avec",
       "shareButton": "Partager",
-      "sharedDone": "Partagé dans {space}."
+      "sharedDone": "Partagé dans {space}.",
+      "introScans": "Les pages scannées et les photos de texte (PNG, JPEG, WebP) sont également lues, par un modèle qui voit des images : {$scanPages} pages d’un document au maximum.",
+      "again": "Relire",
+      "addModel": "Choisir un modèle",
+      "seen": "{count, plural, one {# page lue à partir de son image} other {# pages lues à partir de leur image}}",
+      "seenInfo": "Ces pages étaient des images, sans texte dans le fichier. {model} a retranscrit ce qu’elles disent : un mot ou un chiffre peut être erroné.",
+      "unread": "{count, plural, one {# page non lue} other {# pages non lues}}",
+      "unreadInfo": {
+        "too_many": "Ces pages sont des images. Bragnan lit au maximum {$scanPages} d’entre elles dans un seul document.",
+        "no_model_sees": "Ces pages sont des images, et aucun de vos modèles ne lit les images.",
+        "budget": "Ces pages sont des images, et une limite de dépenses a empêché leur lecture.",
+        "other": "Ces pages sont des images, et le modèle a cessé de répondre avant la fin."
+      },
+      "why": {
+        "too_large": "Ce document est trop volumineux pour être lu.",
+        "empty": "Bragnan n’a trouvé aucun texte dans ce document. Si ses pages sont des images, la lecture des scans peut être désactivée sur cette instance.",
+        "unreadable": "Ce fichier est endommagé, protégé par un mot de passe ou dans un format que Bragnan ne lit pas.",
+        "no_model_sees": "Les pages de ce document sont des images, et aucun de vos modèles ne lit les images. Choisissez-en un qui le fait, puis relisez-le.",
+        "budget": "Les pages de ce document sont des images, et leur lecture dépasserait une limite de dépenses. Augmentez-la ou attendez, puis relisez-le.",
+        "model_failed": "Les pages de ce document sont des images, et le modèle n’a pas pu les lire. Réessayez dans un instant.",
+        "internal": "Une erreur s’est produite lors de la lecture de ce document. Réessayez."
+      }
     },
     "notes": {
       "title": "Écrire une note",
@@ -10190,7 +10211,7 @@
       "mail_read": "Lit un email de votre messagerie : expéditeur, destinataires, date, objet, texte et noms des pièces jointes. Il reste non lu pour vous.",
       "mail_search": "Cherche dans votre boîte de réception ou un autre dossier de votre messagerie, par expéditeur, mots ou dates, du plus récent au plus ancien. Donne la date, l’expéditeur et l’objet de chaque email ; rien n’est marqué comme lu.",
       "mail_send": "Envoie un nouvel email ou une réponse depuis un de vos comptes de messagerie. Vous voyez chaque message et l’approuvez avant son envoi.",
-      "read_file": "Lit le texte d’un fichier joint à votre message ou conservé dans vos Fichiers, en plusieurs parties lorsqu’il est long : fichiers texte, et le texte des fichiers PDF, Word, Excel et PowerPoint et e-mails, extrait sur ce serveur dans un processus dédié. Pas d’images, ni les images de pages scannées.",
+      "read_file": "Lit le texte d’un fichier joint à votre message ou conservé dans vos Fichiers, en plusieurs parties lorsqu’il est long : fichiers texte, et texte des fichiers PDF, Word, Excel et PowerPoint ainsi que des e-mails, extrait sur ce serveur dans un processus qui lui est propre. Les pages scannées et les photos de texte (PNG, JPEG, WebP) n’ont pas de texte à extraire : un modèle qui voit des images, l’un des vôtres, écrit ce qu’elles disent, {$scanPages} pages au maximum, sauf si l’administrateur l’a désactivé.",
       "write_file": "Écrit un fichier texte dans vos Fichiers (notes, Markdown, code, CSV, réglages), ou en modifie un qui s’y trouve, en entier ou par passages. Chaque modification est une nouvelle version : la précédente est conservée et vous pouvez y revenir dans Fichiers. Il ne modifie jamais un fichier que vous avez partagé par un lien, un fichier dans la corbeille, ou un fichier qui a changé depuis sa lecture. Pas pour les PDF, documents bureautiques ou images.",
       "recall": "Cherche dans ce que Bragnan a retenu de vous et dans les documents que vous lui avez confiés, pour répondre avec ce que vous avez déjà dit. Chaque résultat vient avec sa source.",
       "remember": "Retient un fait durable, une préférence, une décision ou une façon de faire, à propos de vous ou de personnes que vous connaissez. Une nouvelle valeur remplace l’ancienne, comme une nouvelle ville. Les mots de passe, numéros de carte et autres secrets n’y sont jamais gardés, et vous pouvez tout corriger ou effacer dans Mémoire.",
@@ -11107,6 +11128,12 @@
         "about": "Un bouton à côté de chaque réponse crée un lien qui affiche une copie de celle-ci, ou de toute sa conversation, à toute personne possédant le lien, sans compte. Cela nécessite un rôle autorisant le partage par lien.",
         "value_on": "Activé : les personnes dont le rôle le permet peuvent créer des liens",
         "value_off": "Désactivé : aucun lien n’est créé, et ceux déjà créés n’ouvrent rien"
+      },
+      "feature_read_scans": {
+        "name": "Lecture des scans et photos",
+        "about": "Les pages scannées et les photos de texte n’ont pas de texte dans le fichier : un modèle qui voit des images retranscrit ce qu’elles disent, page par page. C’est un modèle que chaque personne possède déjà, sur ce serveur ou chez un fournisseur, et il compte dans leurs limites de dépenses.",
+        "value_on": "Activé : les scans et photos sont lus",
+        "value_off": "Désactivé : seuls les documents contenant du texte sont lus"
       },
       "home_layout": {
         "name": "Disposition de l’écran d’accueil",

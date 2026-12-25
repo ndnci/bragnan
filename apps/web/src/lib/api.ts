@@ -1999,6 +1999,13 @@ export function useForgetSource() {
   );
 }
 
+/** Asks for a document that could not be read to be read again. */
+export function useReadSourceAgain() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/memory/sources/{id}/again", { params: { path: { id } } })),
+  );
+}
+
 /** Shares a document with a space (read only for its other members), or makes it private again. */
 export function useShareSource() {
   return useMemoryMutation(

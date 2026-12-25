@@ -17,6 +17,7 @@ use uuid::Uuid;
 
 use super::documents::{self, Documents};
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::scans;
 use bragnan_memory::extract::{Kind, MAX_INPUT_BYTES};
 
 pub const FIND_FILES: &str = "find_files";
@@ -150,8 +151,9 @@ static READ: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   file id. Long files come in numbered parts: the answer says how many there are. To read \
                   all of a long file, call it once per part; several parts can be read at once. Reads \
                   text files (plain text, Markdown, CSV, JSON, code...) and the text of PDF, Word, \
-                  Excel and PowerPoint files, web pages and emails; not pictures, nor the pictures \
-                  of scanned pages.",
+                  Excel and PowerPoint files, web pages and emails. Scanned pages and photos of \
+                  text (PNG, JPEG, WebP) are read from their picture by a model, which takes \
+                  longer, unless the instance turned it off.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -163,7 +165,8 @@ static READ: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     }),
     effect: Effect::Read,
     risk: Risk::Low,
-    timeout: Duration::from_secs(60),
+    // A scan is read page by page by a model.
+    timeout: Duration::from_secs(900),
     internal: false,
     core: false,
 });
@@ -224,7 +227,7 @@ impl ReadFile {
                         return Err(unreadable());
                     }
                 }
-                docs.text(&key, kind, bytes).await?
+                docs.text(ctx, &key, kind, bytes).await?
             }
         };
         let parts = documents::part_count(&text.text);
@@ -239,6 +242,10 @@ impl ReadFile {
             format!("This is not the whole text: part {} follows.", part + 1)
         } else {
             "This is the end of the text.".to_owned()
+        };
+        let next = match scans::note(&text.metadata) {
+            Some(note) => format!("{next}\n{note}"),
+            None => next,
         };
         Ok(ToolOutput {
             content: format!(
@@ -303,8 +310,9 @@ impl Tool for ReadFile {
                 .ok_or_else(|| ToolError::Invalid("file_id is the id of a file: use find_files.".into()))?;
             let part = args["part"].as_i64().unwrap_or(1);
             let d = self.file(&ctx, id).await?;
-            let kind = Kind::detect(&d.mime, Some(&d.name)).filter(|k| documents::readable(*k));
-            if let (Some(kind), Some(docs)) = (kind, &self.documents) {
+            if let Some(docs) = &self.documents
+                && let Some(kind) = docs.kind(&d.mime, &d.name)
+            {
                 return self.document(&ctx, &d, kind, docs, part).await;
             }
             if !is_text(&d.mime) {

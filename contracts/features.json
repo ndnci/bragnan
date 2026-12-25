@@ -75,6 +75,15 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "read_scans",
+      "name": "Reading scans and photos",
+      "about": "Scanned pages and photos of text are read by a model that sees pictures",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
     }
   ]
 }

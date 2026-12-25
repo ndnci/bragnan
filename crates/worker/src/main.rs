@@ -15,6 +15,12 @@ fn main() -> anyhow::Result<std::process::ExitCode> {
             args.get(2).map(String::as_str).unwrap_or(""),
         ));
     }
+    if args.get(1).map(String::as_str) == Some("pages") {
+        return Ok(bragnan_worker::memory_jobs::pages_main(
+            args.get(2).map(String::as_str).unwrap_or(""),
+            args.get(3).map(String::as_str).unwrap_or(""),
+        ));
+    }
     tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?
@@ -285,10 +291,12 @@ impl Process {
         );
         let drives = bragnan_drives::Service::from_config(cfg, envelope.clone());
         // Documents and web pages are read by the extractor in a process of its own (ADR-0099).
-        let documents =
-            bragnan_agent::tools::documents::Documents::new(std::sync::Arc::new(|kind, bytes| {
+        let documents = bragnan_agent::tools::documents::Documents::new(
+            std::sync::Arc::new(|kind, bytes| {
                 Box::pin(async move { memory_jobs::extract_isolated(kind, &bytes).await })
-            }));
+            }),
+            memory_jobs::eyes(cfg),
+        );
         let oauth = bragnan_oauth::Clients::from_config(cfg);
         // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
         bragnan_agent::providers::set_sign_in_clients(oauth.clone());
@@ -411,7 +419,10 @@ impl Process {
         .register(bragnan_vault::rewrap::Rewrap {
             envelope: envelope.clone(),
         })
-        .register(memory_jobs::Ingest)
+        .register(memory_jobs::Ingest {
+            envelope: envelope.clone(),
+            eyes: memory_jobs::eyes(cfg),
+        })
         .register(memory_jobs::Embed {
             embedders: embedders.clone(),
         })

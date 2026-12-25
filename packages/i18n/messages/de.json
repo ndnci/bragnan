@@ -2585,7 +2585,7 @@
       "statusesInfo": {
         "pending": "Bragnan liest dieses Dokument noch. Die Passagen folgen, sobald es fertig ist.",
         "indexed": "Bragnan hat es gelesen und kann es finden und zitieren.",
-        "failed": "Bragnan hat in diesem Dokument keinen lesbaren Text gefunden."
+        "failed": "Bragnan konnte dieses Dokument nicht lesen. Der Grund steht unter seinem Namen."
       },
       "noSpace": "Du bist in keinem geteilten Bereich, in dem du etwas hinzufügen kannst. Erstelle einen oder tritt einem bei unter Mein Bragnan, unter Personen.",
       "sharedIn": "Geteilt in {space}",
@@ -2595,7 +2595,28 @@
       "shareIntro": "Die Mitglieder des gewählten Bereichs können „{title}“ lesen und ihr Bragnan kann es zitieren. Was Bragnan daraus gelernt hat, bleibt deins.",
       "shareWith": "Teilen mit",
       "shareButton": "Teilen",
-      "sharedDone": "In {space} geteilt."
+      "sharedDone": "In {space} geteilt.",
+      "introScans": "Auch eingescannte Seiten und Fotos von Text (PNG, JPEG, WebP) werden gelesen, und zwar von einem Modell, das Bilder sieht: höchstens {$scanPages} Seiten eines Dokuments.",
+      "again": "Erneut lesen",
+      "addModel": "Modell auswählen",
+      "seen": "{count, plural, one {# Seite aus ihrem Bild gelesen} other {# Seiten aus ihren Bildern gelesen}}",
+      "seenInfo": "Diese Seiten waren Bilder, die Datei enthielt keinen Text. {model} hat notiert, was darauf steht: Ein Wort oder eine Zahl könnte falsch sein.",
+      "unread": "{count, plural, one {# Seite nicht gelesen} other {# Seiten nicht gelesen}}",
+      "unreadInfo": {
+        "too_many": "Diese Seiten sind Bilder. Bragnan liest höchstens {$scanPages} davon in einem Dokument.",
+        "no_model_sees": "Diese Seiten sind Bilder, und keines deiner Modelle liest Bilder.",
+        "budget": "Diese Seiten sind Bilder, und ein Ausgabenlimit hat das Lesen gestoppt.",
+        "other": "Diese Seiten sind Bilder, und das Modell hat vor dem Ende aufgehört zu antworten."
+      },
+      "why": {
+        "too_large": "Dieses Dokument ist zu groß, um gelesen zu werden.",
+        "empty": "Bragnan hat in diesem Dokument keinen Text gefunden. Wenn die Seiten Bilder sind, ist das Lesen von Scans auf dieser Instanz möglicherweise deaktiviert.",
+        "unreadable": "Diese Datei ist beschädigt, passwortgeschützt oder in einem Format, das Bragnan nicht lesen kann.",
+        "no_model_sees": "Die Seiten dieses Dokuments sind Bilder, und keines deiner Modelle liest Bilder. Wähle ein Modell, das dies tut, und lies es erneut.",
+        "budget": "Die Seiten dieses Dokuments sind Bilder, und das Lesen würde ein Ausgabenlimit überschreiten. Erhöhe es oder warte, und lies es dann erneut.",
+        "model_failed": "Die Seiten dieses Dokuments sind Bilder, und das Modell konnte sie nicht lesen. Versuche es in einem Moment erneut.",
+        "internal": "Beim Lesen dieses Dokuments ist ein Fehler aufgetreten. Versuche es erneut."
+      }
     },
     "notes": {
       "title": "Notiz schreiben",
@@ -10190,7 +10211,7 @@
       "mail_read": "Liest eine E-Mail aus deinem Postfach: Absender, Empfänger, Datum, Betreff, Text und die Namen der Anhänge. Für dich bleibt sie ungelesen.",
       "mail_search": "Durchsucht deinen Posteingang oder einen anderen Ordner deines Postfachs nach Absender, Wörtern oder Daten, die neuesten zuerst. Nennt Datum, Absender und Betreff jeder E-Mail; nichts wird als gelesen markiert.",
       "mail_send": "Sendet eine neue E-Mail oder eine Antwort von einem deiner E-Mail-Konten. Du siehst jede Nachricht und genehmigst sie, bevor sie hinausgeht.",
-      "read_file": "Liest den Text einer an deine Nachricht angehängten oder in deinen Dateien gespeicherten Datei, bei langen Dateien in mehreren Teilen: Textdateien sowie den Text von PDF-, Word-, Excel- und PowerPoint-Dateien und E-Mails, extrahiert auf diesem Server in einem eigenen Prozess. Keine Bilder, auch nicht die Bilder von gescannten Seiten.",
+      "read_file": "Liest den Text einer Datei, die an deine Nachricht angehängt oder in deinen Dateien gespeichert ist, bei langen Dateien in mehreren Teilen: Textdateien sowie den Text von PDF-, Word-, Excel- und PowerPoint-Dateien und E-Mails, die auf diesem Server in einem eigenen Prozess extrahiert werden. Gescannte Seiten und Textfotos (PNG, JPEG, WebP) enthalten keinen zu extrahierenden Text: Ein Modell, das Bilder sieht – eines deiner Modelle – schreibt auf, was sie zeigen, höchstens {$scanPages} Seiten, sofern der Administrator es nicht ausgeschaltet hat.",
       "write_file": "Schreibt eine Textdatei in deinen Dateien (Notizen, Markdown, Code, CSV, Einstellungen) oder ändert eine vorhandene, ganz oder in wenigen Passagen. Jede Änderung ist eine neue Version: Die vorherige bleibt erhalten und du kannst in Dateien darauf zurückgehen. Es ändert niemals eine Datei, die du über einen Link geteilt hast, eine im Papierkorb oder eine, die sich seit dem Lesen geändert hat. Nicht für PDF, Office-Dokumente oder Bilder.",
       "recall": "Durchsucht, was Bragnan über dich weiß, und die Dokumente, die du ihm gegeben hast, um mit dem zu antworten, was du schon gesagt hast. Jedes Ergebnis nennt seine Quelle.",
       "remember": "Merkt sich eine bleibende Tatsache, Vorliebe, Entscheidung oder Vorgehensweise, zu dir oder zu Menschen, die du kennst. Ein neuer Wert ersetzt den alten, etwa eine neue Stadt. Passwörter, Kartennummern und andere Geheimnisse werden hier nie behalten, und unter Gedächtnis kannst du alles berichtigen oder löschen.",
@@ -11107,6 +11128,12 @@
         "about": "Ein Button neben jeder Antwort erstellt einen Link, der eine Kopie davon oder der gesamten Unterhaltung für jeden anzeigt, der den Link hat, ohne Konto. Er erfordert eine Rolle, die das Teilen per Link erlaubt.",
         "value_on": "Ein: Personen, deren Rolle es erlaubt, können Links erstellen",
         "value_off": "Aus: Es wird kein Link erstellt, und bereits erstellte öffnen nichts"
+      },
+      "feature_read_scans": {
+        "name": "Scans und Fotos lesen",
+        "about": "Eingescannte Seiten und Fotos von Text enthalten keinen Text in der Datei: Ein Modell, das Bilder sieht, notiert Seite für Seite, was darauf steht. Es ist ein Modell, das jede Person bereits hat, auf diesem Server oder bei einem Anbieter, und es zählt zu ihren Ausgabenlimits.",
+        "value_on": "Ein: Scans und Fotos werden gelesen",
+        "value_off": "Aus: Nur Dokumente mit Text werden gelesen"
       },
       "home_layout": {
         "name": "Anordnung des Startbildschirms",
