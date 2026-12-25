@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "A esfera no meio e uma resposta de cada vez. As setas vão para as outras perguntas do tópico.",
         "presence-thread": "A esfera no topo. Abaixo dela, cada pergunta do tópico e a sua resposta, uma após a outra: role para cima para ler as anteriores."
-      }
+      },
+      "change": "Alterar",
+      "search": "Pesquisar uma disposição",
+      "filters": "Mostrar apenas",
+      "traits": {
+        "one": "Uma resposta de cada vez",
+        "thread": "O tópico inteiro",
+        "sphere": "Com a esfera",
+        "noSphere": "Sem a esfera"
+      },
+      "current": "Atual",
+      "ofInstance": "Padrão aqui",
+      "choose": "Escolher",
+      "none": "Nenhuma disposição corresponde.",
+      "instanceHas": "As pessoas aqui que não escolhem nada têm “{name}”.",
+      "follow": "Faça como a instância faz"
     },
     "currentDeviceInfo": "O dispositivo que o senhor está a usar agora.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "A que velocidade uma aplicação é compilada.",
         "build_work_mb": "Espaço em disco de uma compilação",
         "build_work_mbHint": "Esvaziado quando a compilação termina."
+      },
+      "home_layout": {
+        "name": "Disposição do ecrã inicial",
+        "about": "Como o ecrã inicial é organizado num navegador, para quem não escolheu nada. A aplicação do telefone mantém a sua própria.",
+        "value_presence": "Presença: a esfera no meio, e uma resposta de cada vez",
+        "value_presence-thread": "Presença, como um tópico: a esfera no topo, e cada pergunta do tópico com a sua resposta"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Como as atualizações chegam"
     },
-    "recommended": "Recomendado"
+    "recommended": "Recomendado",
+    "home": {
+      "title": "Ecrã inicial",
+      "intro": "Com o que todos aqui começam. Cada pessoa pode escolher de outra forma em Meu Bragnan, Perfil."
+    }
   },
   "licenses": {
     "common": "Mais usadas",

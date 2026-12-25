@@ -25,6 +25,8 @@ pub struct MeDto {
     pub workspaces: Vec<WorkspaceDto>,
     /// An administrator paused every agent on this instance.
     pub instance_halted: bool,
+    /// The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`.
+    pub home_layout: String,
     /// Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
     /// else is told, and an instance people host themselves has none.
     pub hosting_account_url: Option<String>,
@@ -212,6 +214,7 @@ impl From<Me> for MeDto {
                 })
                 .collect(),
             instance_halted: false,
+            home_layout: bragnan_core::layouts::FIRST.into(),
             hosting_account_url: None,
             hosting_subscription: false,
         }
@@ -227,6 +230,7 @@ pub(crate) async fn with_halt_state(
 ) -> Result<MeDto, bragnan_core::Error> {
     let mut tx = state.db.scoped(scope).await?;
     dto.instance_halted = policy::instance_halted(&mut tx).await?;
+    dto.home_layout = state.cfg.home_layout.into();
     if dto.role.key.as_deref() == Some("owner") {
         dto.hosting_account_url = state.cfg.cloud_account_url.clone();
         dto.hosting_subscription = state.cfg.cloud_subscription.is_some();
@@ -268,7 +272,7 @@ pub struct UpdatePreferencesRequest {
     pub cards_hours: Option<i32>,
     pub cards_private: Option<bool>,
     pub hologram: Option<bool>,
-    /// `presence` or `presence-thread`.
+    /// `instance`, or one of `contracts/layouts.json`.
     pub layout: Option<String>,
     /// `instance`, `propose` or `off`.
     pub learning: Option<String>,

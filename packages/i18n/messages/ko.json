@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "중앙에 있는 구체와 한 번에 하나의 답변. 화살표는 주제의 다른 질문으로 이동합니다.",
         "presence-thread": "상단에 있는 구체. 그 아래에 주제의 모든 질문과 답변이 차례로 표시됩니다. 위로 스크롤하여 이전 질문을 읽을 수 있습니다."
-      }
+      },
+      "change": "변경",
+      "search": "배치 검색",
+      "filters": "보기 제한",
+      "traits": {
+        "one": "한 번에 하나의 답변",
+        "thread": "전체 주제",
+        "sphere": "구체 포함",
+        "noSphere": "구체 제외"
+      },
+      "current": "현재",
+      "ofInstance": "여기서 기본값",
+      "choose": "선택",
+      "none": "일치하는 배치가 없습니다.",
+      "instanceHas": "여기서 아무것도 선택하지 않은 사람들은 “{name}”을(를) 사용합니다.",
+      "follow": "인스턴스 설정 따르기"
     },
     "currentDeviceInfo": "현재 사용 중인 기기입니다.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "앱이 빌드되는 속도입니다.",
         "build_work_mb": "빌드 디스크 공간",
         "build_work_mbHint": "빌드가 종료되면 비워집니다."
+      },
+      "home_layout": {
+        "name": "홈 화면 배치",
+        "about": "아무것도 선택하지 않은 사람들을 위해 브라우저에서 홈 화면이 어떻게 배치되는지 설정합니다. 휴대폰 앱은 자체 배치를 유지합니다.",
+        "value_presence": "프레즌스: 중앙에 구체, 한 번에 하나의 답변",
+        "value_presence-thread": "스레드 형태의 프레즌스: 상단에 구체, 주제의 모든 질문과 그 답변"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "업데이트 도착 방식"
     },
-    "recommended": "권장"
+    "recommended": "권장",
+    "home": {
+      "title": "홈 화면",
+      "intro": "여기 모든 사람이 시작하는 화면입니다. 각 사용자는 내 브라그난, 프로필에서 다르게 선택할 수 있습니다."
+    }
   },
   "licenses": {
     "common": "가장 많이 사용됨",

@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "Ortadaki küre ve her seferinde bir cevap. Oklar, konunun diğer sorularına gider.",
         "presence-thread": "En üstteki küre. Altında, konunun her sorusu ve cevabı, birbiri ardına: öncekileri okumak için yukarı kaydırın."
-      }
+      },
+      "change": "Değiştirin",
+      "search": "Bir düzen arayın",
+      "filters": "Sadece gösterin",
+      "traits": {
+        "one": "Her seferinde bir cevap",
+        "thread": "Tüm konu",
+        "sphere": "Küre ile",
+        "noSphere": "Küre olmadan"
+      },
+      "current": "Mevcut",
+      "ofInstance": "Burada varsayılan",
+      "choose": "Seçin",
+      "none": "Eşleşen düzen yok.",
+      "instanceHas": "Burada hiçbir şey seçmeyenler “{name}” düzenine sahiptir.",
+      "follow": "Sunucunun yaptığı gibi yapın"
     },
     "currentDeviceInfo": "Şu anda kullandığınız cihaz.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "Bir uygulamanın ne kadar hızlı oluşturulduğu.",
         "build_work_mb": "Bir derlemenin disk alanı",
         "build_work_mbHint": "Derleme bittiğinde boşaltılır."
+      },
+      "home_layout": {
+        "name": "Ana ekran düzeni",
+        "about": "Hiçbir şey seçmeyenler için ana ekranın tarayıcıda nasıl düzenlendiği. Telefon uygulaması kendi düzenini korur.",
+        "value_presence": "Varlık: küre ortada ve her seferinde bir cevap",
+        "value_presence-thread": "Varlık, bir konu başlığı olarak: küre üstte ve konunun her sorusu cevabıyla birlikte"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Güncellemeler nasıl gelir"
     },
-    "recommended": "Önerilen"
+    "recommended": "Önerilen",
+    "home": {
+      "title": "Ana ekran",
+      "intro": "Buradaki herkesin başladığı şey. Herkes My Bragnan, Profil'de farklı bir seçim yapabilir."
+    }
   },
   "licenses": {
     "common": "En çok kullanılan",

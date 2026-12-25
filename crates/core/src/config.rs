@@ -337,6 +337,8 @@ pub struct Config {
     pub learning: LearningRule,
     /// Whether requests are filed under topics by themselves, for who chose nothing.
     pub topics: Filing,
+    /// The arrangement of the home screen (`BRAGNAN_HOME_LAYOUT`), for who chose nothing (ADR-0156).
+    pub home_layout: &'static str,
     /// Hours a private conversation stays after its last message (ADR-0118).
     pub private_hours: u32,
     /// Whether private conversations have a card among the others (`BRAGNAN_PRIVATE_LISTED`, `on` or `off`):
@@ -1463,6 +1465,13 @@ impl Config {
                 reason: "must be auto, propose or off".into(),
             })?,
         };
+        let home_layout = match get("BRAGNAN_HOME_LAYOUT").as_deref().map(str::trim) {
+            None | Some("") => crate::layouts::FIRST,
+            Some(value) => crate::layouts::find(value).ok_or_else(|| ConfigError::Invalid {
+                key: "BRAGNAN_HOME_LAYOUT",
+                reason: format!("must be one of {}", crate::layouts::LAYOUTS.join(", ")),
+            })?,
+        };
         let private_hours: u32 = parse_or(&get, "BRAGNAN_PRIVATE_HOURS", 24)?;
         if !PRIVATE_HOURS.contains(&private_hours) {
             return Err(ConfigError::Invalid {
@@ -1784,6 +1793,7 @@ impl Config {
             install_browser,
             learning,
             topics,
+            home_layout,
             private_hours,
             private_listed,
             requests: RequestLimits::from_env(&get)?,

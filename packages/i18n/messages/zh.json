@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "中间的球体，一次一个答案。箭头指向主题的其他问题。",
         "presence-thread": "顶部的球体。其下方是主题的每个问题及其答案，依次排列：向上滚动可阅读较早的内容。"
-      }
+      },
+      "change": "更改",
+      "search": "搜索布局",
+      "filters": "仅显示",
+      "traits": {
+        "one": "一次一个答案",
+        "thread": "整个主题",
+        "sphere": "带球体",
+        "noSphere": "不带球体"
+      },
+      "current": "当前",
+      "ofInstance": "此处默认",
+      "choose": "选择",
+      "none": "没有匹配的布局。",
+      "instanceHas": "此处未选择的人使用“{name}”。",
+      "follow": "跟随实例设置"
     },
     "currentDeviceInfo": "您当前正在使用的设备。",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "应用构建的速度。",
         "build_work_mb": "构建的磁盘空间",
         "build_work_mbHint": "构建结束时清空。"
+      },
+      "home_layout": {
+        "name": "主屏幕布局",
+        "about": "浏览器中主屏幕的布局方式，适用于未做选择的人。手机应用保持其自身布局。",
+        "value_presence": "存在：球体居中，一次一个答案",
+        "value_presence-thread": "存在（线程模式）：球体在顶部，主题的每个问题及其答案"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "更新方式"
     },
-    "recommended": "推荐"
+    "recommended": "推荐",
+    "home": {
+      "title": "主屏幕",
+      "intro": "此处每个人的起始设置。每个人可以在“我的Bragnan”的“个人资料”中选择其他设置。"
+    }
   },
   "licenses": {
     "common": "最常用",

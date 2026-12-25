@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "La sphère au milieu, et une réponse à la fois. Les flèches mènent aux autres questions du sujet.",
         "presence-thread": "La sphère en haut. En dessous, chaque question du sujet et sa réponse, l’une après l’autre : faites défiler vers le haut pour lire les précédentes."
-      }
+      },
+      "change": "Modifier",
+      "search": "Rechercher un agencement",
+      "filters": "Afficher uniquement",
+      "traits": {
+        "one": "Une réponse à la fois",
+        "thread": "Tout le sujet",
+        "sphere": "Avec la sphère",
+        "noSphere": "Sans la sphère"
+      },
+      "current": "Actuel",
+      "ofInstance": "Par défaut ici",
+      "choose": "Choisir",
+      "none": "Aucun agencement ne correspond.",
+      "instanceHas": "Les personnes ici qui ne choisissent rien ont « {name} ».",
+      "follow": "Faire comme l’instance"
     },
     "currentDeviceInfo": "L’appareil que vous utilisez en ce moment.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "À quelle vitesse une app est compilée.",
         "build_work_mb": "Espace disque d’une compilation",
         "build_work_mbHint": "Vidé à la fin de la compilation."
+      },
+      "home_layout": {
+        "name": "Agencement de l’écran d’accueil",
+        "about": "Comment l’écran d’accueil est agencé dans un navigateur, pour ceux qui n’ont rien choisi. L’app téléphone garde le sien.",
+        "value_presence": "Présence : la sphère au milieu, et une réponse à la fois",
+        "value_presence-thread": "Présence, en fil : la sphère en haut, et chaque question du sujet avec sa réponse"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Comment arrivent les mises à jour"
     },
-    "recommended": "Recommandé"
+    "recommended": "Recommandé",
+    "home": {
+      "title": "Écran d’accueil",
+      "intro": "Ce par quoi tout le monde commence ici. Chaque personne peut choisir autrement dans Mon Bragnan, Profil."
+    }
   },
   "licenses": {
     "common": "Les plus utilisées",

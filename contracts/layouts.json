@@ -1,7 +1,31 @@
 {
-  "about": "How the home screen of the web app can be arranged (ADR-0156). Read by crates/core/src/layouts.rs and the web app. `flow`: one answer at a time, or the whole topic as a thread. The first one is what a person has until they choose.",
+  "about": "How the home screen of the web app can be arranged (ADR-0156). Read by crates/core/src/layouts.rs and the web app. `flow`: one answer at a time, or the whole topic as a thread. The first one is what an instance starts with, until its administrators choose another. `zones` draws it in a frame 64 wide and 40 high, [left, top, width, height]: where the pictures of the choice and of the terminal come from.",
   "layouts": [
-    { "id": "presence", "flow": "one", "sphere": true },
-    { "id": "presence-thread", "flow": "thread", "sphere": true }
+    {
+      "id": "presence",
+      "flow": "one",
+      "sphere": true,
+      "zones": [
+        { "kind": "list", "at": [2, 8, 11, 24] },
+        { "kind": "sphere", "at": [28, 5, 8, 8] },
+        { "kind": "question", "at": [24, 15, 16, 2] },
+        { "kind": "answer", "at": [18, 18, 28, 13] },
+        { "kind": "box", "at": [18, 33, 28, 5] }
+      ]
+    },
+    {
+      "id": "presence-thread",
+      "flow": "thread",
+      "sphere": true,
+      "zones": [
+        { "kind": "list", "at": [2, 8, 11, 24] },
+        { "kind": "sphere", "at": [29, 2, 6, 6] },
+        { "kind": "question", "at": [31, 10, 15, 2] },
+        { "kind": "answer", "at": [18, 13, 28, 6] },
+        { "kind": "question", "at": [34, 21, 12, 2] },
+        { "kind": "answer", "at": [18, 24, 28, 7] },
+        { "kind": "box", "at": [18, 33, 28, 5] }
+      ]
+    }
   ]
 }

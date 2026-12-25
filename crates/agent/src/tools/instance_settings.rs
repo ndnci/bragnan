@@ -41,6 +41,7 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::Network if matches!(unit.id, "update_channel" | "auto_updates" | "install_count") => "updates",
         Group::Network => "network",
         Group::Models => "providers",
+        Group::Features => "instance",
     }
 }
 

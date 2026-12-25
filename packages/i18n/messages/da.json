@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "Sfæren i midten, og ét svar ad gangen. Pile fører til de andre spørgsmål i emnet.",
         "presence-thread": "Sfæren øverst. Under den, hvert spørgsmål i emnet og dets svar, ét efter ét: rul op for at læse de tidligere."
-      }
+      },
+      "change": "Skift",
+      "search": "Søg efter et arrangement",
+      "filters": "Vis kun",
+      "traits": {
+        "one": "Et svar ad gangen",
+        "thread": "Hele emnet",
+        "sphere": "Med sfæren",
+        "noSphere": "Uden sfæren"
+      },
+      "current": "Nuværende",
+      "ofInstance": "Standard her",
+      "choose": "Vælg",
+      "none": "Intet arrangement matcher.",
+      "instanceHas": "Folk her, der ikke vælger noget, har “{name}”.",
+      "follow": "Gør som instansen gør"
     },
     "currentDeviceInfo": "Den enhed, du bruger lige nu.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "Hvor hurtigt en app bygges.",
         "build_work_mb": "Diskplads for en build",
         "build_work_mbHint": "Tømmes, når buildet er færdigt."
+      },
+      "home_layout": {
+        "name": "Arrangement af startskærmen",
+        "about": "Hvordan startskærmen er arrangeret i en browser, for dem der ikke har valgt noget. Telefonappen beholder sin egen.",
+        "value_presence": "Tilstedeværelse: sfæren i midten, og et svar ad gangen",
+        "value_presence-thread": "Tilstedeværelse, som en tråd: sfæren øverst, og hvert spørgsmål i emnet med dets svar"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Hvordan opdateringer ankommer"
     },
-    "recommended": "Anbefalet"
+    "recommended": "Anbefalet",
+    "home": {
+      "title": "Startskærm",
+      "intro": "Det, som alle her starter med. Hver person kan vælge anderledes i Min Bragnan, Profil."
+    }
   },
   "licenses": {
     "common": "Mest brugte",

@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "La sfera al centro e una risposta alla volta. Le frecce portano alle altre domande dell'argomento.",
         "presence-thread": "La sfera in alto. Sotto di essa, ogni domanda dell'argomento e la sua risposta, una dopo l'altra: scorri verso l'alto per leggere le precedenti."
-      }
+      },
+      "change": "Cambia",
+      "search": "Cerca una disposizione",
+      "filters": "Mostra solo",
+      "traits": {
+        "one": "Una risposta alla volta",
+        "thread": "L'intero argomento",
+        "sphere": "Con la sfera",
+        "noSphere": "Senza la sfera"
+      },
+      "current": "Corrente",
+      "ofInstance": "Predefinito qui",
+      "choose": "Scegli",
+      "none": "Nessuna disposizione corrisponde.",
+      "instanceHas": "Le persone qui che non scelgono nulla hanno «{name}».",
+      "follow": "Segui l'istanza"
     },
     "currentDeviceInfo": "Il dispositivo che stai usando adesso.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "Quanto velocemente viene creata un'app.",
         "build_work_mb": "Spazio su disco di una build",
         "build_work_mbHint": "Viene svuotato quando la build termina."
+      },
+      "home_layout": {
+        "name": "Disposizione della schermata iniziale",
+        "about": "Come è disposta la schermata iniziale in un browser, per chi non sceglie nulla. L'app del telefono mantiene la propria.",
+        "value_presence": "Presenza: la sfera al centro e una risposta alla volta",
+        "value_presence-thread": "Presenza, come thread: la sfera in alto e ogni domanda dell'argomento con la sua risposta"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Come arrivano gli aggiornamenti"
     },
-    "recommended": "Consigliato"
+    "recommended": "Consigliato",
+    "home": {
+      "title": "Schermata iniziale",
+      "intro": "Ciò con cui tutti qui iniziano. Ogni persona può scegliere diversamente in Il mio Bragnan, Profilo."
+    }
   },
   "licenses": {
     "common": "Più usate",

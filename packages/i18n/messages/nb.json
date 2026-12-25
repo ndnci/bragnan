@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "Kulen i midten, og ett svar om gangen. Piler går til de andre spørsmålene i emnet.",
         "presence-thread": "Kulen øverst. Under den, hvert spørsmål i emnet og dets svar, ett etter ett: rull opp for å lese de tidligere."
-      }
+      },
+      "change": "Endre",
+      "search": "Søk etter en oppstilling",
+      "filters": "Vis bare",
+      "traits": {
+        "one": "Ett svar om gangen",
+        "thread": "Hele emnet",
+        "sphere": "Med sfæren",
+        "noSphere": "Uten sfæren"
+      },
+      "current": "Gjeldende",
+      "ofInstance": "Standard her",
+      "choose": "Velg",
+      "none": "Ingen oppstilling passer.",
+      "instanceHas": "Folk her som ikke velger noe, har «{name}».",
+      "follow": "Gjør som instansen gjør"
     },
     "currentDeviceInfo": "Enheten du bruker akkurat nå.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "Hvor raskt en app bygges.",
         "build_work_mb": "Diskplass for en bygging",
         "build_work_mbHint": "Tømmes når byggingen er ferdig."
+      },
+      "home_layout": {
+        "name": "Oppstilling av startskjermen",
+        "about": "Hvordan startskjermen er oppstilt i en nettleser, for de som ikke velger noe. Telefonappen har sin egen.",
+        "value_presence": "Presence: sfæren i midten, og ett svar om gangen",
+        "value_presence-thread": "Presence, som en tråd: sfæren øverst, og hvert spørsmål i emnet med sitt svar"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Hvordan oppdateringer kommer"
     },
-    "recommended": "Anbefalt"
+    "recommended": "Anbefalt",
+    "home": {
+      "title": "Startskjerm",
+      "intro": "Det alle her starter med. Hver enkelt kan velge noe annet i Min Bragnan, Profil."
+    }
   },
   "licenses": {
     "common": "Mest brukt",

@@ -8,6 +8,7 @@
 
 use bragnan_core::access::Capability;
 use bragnan_core::config::AutoMode;
+use bragnan_core::layouts;
 use serde::Serialize;
 
 /// The screen a setting is on.
@@ -27,16 +28,19 @@ pub enum Group {
     Network,
     /// What a request does when a model fails.
     Models,
+    /// What the app offers everyone, and how it starts for who chose nothing.
+    Features,
 }
 
 impl Group {
-    pub const ALL: [Group; 6] = [
+    pub const ALL: [Group; 7] = [
         Group::Services,
         Group::SignIn,
         Group::Messaging,
         Group::Limits,
         Group::Network,
         Group::Models,
+        Group::Features,
     ];
 
     /// On an instance run by a hosting service, these belong to the host: they cost it space and
@@ -123,6 +127,7 @@ impl Unit {
         match self.group {
             Group::Services | Group::Messaging => Capability::Connections,
             Group::Models => Capability::Models,
+            Group::Features => Capability::Features,
             Group::SignIn | Group::Limits | Group::Network => Capability::Server,
         }
     }
@@ -132,7 +137,7 @@ impl Unit {
     pub fn from_chat(&self) -> bool {
         !self.sensitive
             && self.accept() == Accept::Apply
-            && matches!(self.group, Group::Limits | Group::Models)
+            && matches!(self.group, Group::Limits | Group::Models | Group::Features)
             && self.fields.iter().all(|f| f.kind != Kind::Secret)
     }
 
@@ -151,7 +156,7 @@ impl Unit {
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "request_limits" | "research" | "papers"
             | "mobile_push" | "sandbox_programs" | "sandbox_workshops" | "sandbox_builds"
-            | "browser_engine" => Accept::Apply,
+            | "browser_engine" | "home_layout" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -797,6 +802,12 @@ pub const UNITS: &[Unit] = &[
             Kind::Choice(&["auto", "propose", "off"]),
         )
         .or("auto")],
+    ),
+    // How the home screen is arranged for who chose nothing (ADR-0156).
+    alone(
+        "home_layout",
+        Group::Features,
+        &[field("value", "BRAGNAN_HOME_LAYOUT", Kind::Choice(layouts::LAYOUTS)).or(layouts::FIRST)],
     ),
     // How long a private conversation stays after its last message (ADR-0118).
     alone(

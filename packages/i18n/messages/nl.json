@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "De bol in het midden, en één antwoord tegelijk. Pijlen gaan naar de andere vragen van het onderwerp.",
         "presence-thread": "De bol bovenaan. Daaronder elke vraag van het onderwerp en het antwoord, de een na de ander: scroll omhoog om de eerdere te lezen."
-      }
+      },
+      "change": "Wijzigen",
+      "search": "Zoek een indeling",
+      "filters": "Toon alleen",
+      "traits": {
+        "one": "Eén antwoord tegelijk",
+        "thread": "Het hele onderwerp",
+        "sphere": "Met de bol",
+        "noSphere": "Zonder de bol"
+      },
+      "current": "Huidig",
+      "ofInstance": "Standaard hier",
+      "choose": "Kiezen",
+      "none": "Geen indeling komt overeen.",
+      "instanceHas": "Mensen hier die niets kiezen, hebben “{name}”.",
+      "follow": "Doe zoals de instantie doet"
     },
     "currentDeviceInfo": "Het apparaat dat je nu gebruikt.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "Hoe snel een app wordt gebouwd.",
         "build_work_mb": "Schijfruimte van een build",
         "build_work_mbHint": "Leeggemaakt wanneer de build eindigt."
+      },
+      "home_layout": {
+        "name": "Indeling van het startscherm",
+        "about": "Hoe het startscherm is ingedeeld in een browser, voor wie niets heeft gekozen. De telefoon-app behoudt zijn eigen indeling.",
+        "value_presence": "Aanwezigheid: de bol in het midden, en één antwoord tegelijk",
+        "value_presence-thread": "Aanwezigheid, als een draad: de bol bovenaan, en elke vraag van het onderwerp met het antwoord"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Hoe updates binnenkomen"
     },
-    "recommended": "Aanbevolen"
+    "recommended": "Aanbevolen",
+    "home": {
+      "title": "Startscherm",
+      "intro": "Waar iedereen hier mee begint. Elke persoon kan anders kiezen in Mijn Bragnan, Profiel."
+    }
   },
   "licenses": {
     "common": "Meest gebruikt",

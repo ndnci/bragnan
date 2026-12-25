@@ -79,7 +79,7 @@ const MINE: &[(&str, &str, &str)] = &[
     (
         "layout",
         "preferences.layout",
-        "the home screen in a browser: presence or presence-thread",
+        "the home screen in a browser: instance, presence or presence-thread",
     ),
     (
         "cards-open",

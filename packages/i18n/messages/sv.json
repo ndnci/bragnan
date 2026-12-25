@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "Sfären i mitten, och ett svar i taget. Pilar går till ämnets andra frågor.",
         "presence-thread": "Sfären högst upp. Under den, varje fråga i ämnet och dess svar, en efter en: scrolla upp för att läsa de tidigare."
-      }
+      },
+      "change": "Ändra",
+      "search": "Sök efter en layout",
+      "filters": "Visa endast",
+      "traits": {
+        "one": "Ett svar i taget",
+        "thread": "Hela ämnet",
+        "sphere": "Med sfären",
+        "noSphere": "Utan sfären"
+      },
+      "current": "Aktuell",
+      "ofInstance": "Standard här",
+      "choose": "Välj",
+      "none": "Ingen layout matchar.",
+      "instanceHas": "Personer här som inte väljer något har ”{name}”.",
+      "follow": "Gör som instansen gör"
     },
     "currentDeviceInfo": "Enheten du använder just nu.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "Hur snabbt en app byggs.",
         "build_work_mb": "Diskutrymme för ett bygge",
         "build_work_mbHint": "Töms när bygget är klart."
+      },
+      "home_layout": {
+        "name": "Layout för startsidan",
+        "about": "Hur startsidan är arrangerad i en webbläsare, för den som inte väljer något. Telefonappen har sin egen.",
+        "value_presence": "Närvaro: sfären i mitten, och ett svar i taget",
+        "value_presence-thread": "Närvaro, som en tråd: sfären överst, och varje fråga i ämnet med sitt svar"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Hur uppdateringar kommer"
     },
-    "recommended": "Rekommenderas"
+    "recommended": "Rekommenderas",
+    "home": {
+      "title": "Startsida",
+      "intro": "Vad alla här börjar med. Varje person kan välja annorlunda i Mitt Bragnan, Profil."
+    }
   },
   "licenses": {
     "common": "Mest använda",

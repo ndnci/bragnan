@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "The sphere in the middle, and one answer at a time. Arrows go to the other questions of the topic.",
         "presence-thread": "The sphere at the top. Under it, every question of the topic and its answer, one after the other: scroll up to read the earlier ones."
-      }
+      },
+      "change": "Change",
+      "search": "Search an arrangement",
+      "filters": "Show only",
+      "traits": {
+        "one": "One answer at a time",
+        "thread": "The whole topic",
+        "sphere": "With the sphere",
+        "noSphere": "Without the sphere"
+      },
+      "current": "Current",
+      "ofInstance": "Default here",
+      "choose": "Choose",
+      "none": "No arrangement matches.",
+      "instanceHas": "People here who choose nothing have “{name}”.",
+      "follow": "Do as the instance does"
     },
     "currentDeviceInfo": "The device you are using right now.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "How fast an app is built.",
         "build_work_mb": "Disk space of a build",
         "build_work_mbHint": "Emptied when the build ends."
+      },
+      "home_layout": {
+        "name": "Arrangement of the home screen",
+        "about": "How the home screen is arranged in a browser, for who chose nothing. The phone app keeps its own.",
+        "value_presence": "Presence: the sphere in the middle, and one answer at a time",
+        "value_presence-thread": "Presence, as a thread: the sphere at the top, and every question of the topic with its answer"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "How updates arrive"
     },
-    "recommended": "Recommended"
+    "recommended": "Recommended",
+    "home": {
+      "title": "Home screen",
+      "intro": "What everyone here starts with. Each person can choose otherwise in My Bragnan, Profile."
+    }
   },
   "licenses": {
     "common": "Most used",

@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "中央の球体と、一度に一つの回答。矢印でトピックの他の質問に移動します。",
         "presence-thread": "上部の球体。その下に、トピックのすべての質問とその回答が順に表示されます。上にスクロールして以前のものを読めます。"
-      }
+      },
+      "change": "変更",
+      "search": "配置を検索",
+      "filters": "表示のみ",
+      "traits": {
+        "one": "一度に一つの回答",
+        "thread": "トピック全体",
+        "sphere": "スフィアあり",
+        "noSphere": "スフィアなし"
+      },
+      "current": "現在",
+      "ofInstance": "ここでのデフォルト",
+      "choose": "選択",
+      "none": "一致する配置はありません。",
+      "instanceHas": "ここで何も選択しない人は「{name}」になります。",
+      "follow": "インスタンスに従う"
     },
     "currentDeviceInfo": "現在使用しているデバイスです。",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "アプリのビルド速度です。",
         "build_work_mb": "ビルドのディスク容量",
         "build_work_mbHint": "ビルド終了時に空になります。"
+      },
+      "home_layout": {
+        "name": "ホーム画面の配置",
+        "about": "ブラウザでのホーム画面の配置方法（何も選択しない人向け）。スマホアプリは独自の配置を保持します。",
+        "value_presence": "プレゼンス：中央にスフィア、一度に一つの回答",
+        "value_presence-thread": "プレゼンス（スレッド形式）：上部にスフィア、トピックのすべての質問とその回答"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "更新の受け取り方法"
     },
-    "recommended": "推奨"
+    "recommended": "推奨",
+    "home": {
+      "title": "ホーム画面",
+      "intro": "ここにいる全員が最初に表示する画面。各人は「My Bragnan」→「プロフィール」で変更できます。"
+    }
   },
   "licenses": {
     "common": "最もよく使われる",

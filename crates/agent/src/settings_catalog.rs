@@ -11,7 +11,7 @@
 
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_core::layouts::LAYOUTS;
+use bragnan_core::layouts;
 use bragnan_db::{Db, Scope, db_err};
 use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, header_item};
 use bragnan_identity::profile::{self, ProfileUpdate};
@@ -84,7 +84,7 @@ pub const CATALOG: &[Setting] = &[
     setting("language", "general", "settings.language", "Language of the app and of Bragnan's answers.", Kind::Choice { values: validate::LOCALES }),
     setting("theme", "general", "settings.theme", "Light or dark appearance, or the system's.", Kind::Choice { values: validate::THEMES }),
     setting("hologram", "general", "settings.hologram.label", "The sphere projects a small animation of what Bragnan is doing above it, while it works.", TOGGLE),
-    setting("layout", "general", "settings.layout.label", "How the home screen is arranged in a browser. presence: the sphere, and one answer at a time. presence-thread: the sphere, and under it every exchange of the topic, one after the other, as in a messaging app.", Kind::Choice { values: LAYOUTS }),
+    setting("layout", "general", "settings.layout.label", "How the home screen is arranged in a browser. instance: as the administrators chose for who chooses nothing. presence: the sphere, and one answer at a time. presence-thread: the sphere, and under it every exchange of the topic, one after the other, as in a messaging app.", Kind::Choice { values: layouts::CHOICES }),
     setting("corrections", "agent", "corrections.all.label", "What the person corrects by hand (such as moving a request to another topic) teaches Bragnan to do it right the next time. Off: nothing is learned from it, and nothing learned from it is used.", TOGGLE),
     setting("corrections_topics", "agent", "corrections.topics.label", "The topics the person chooses for their requests teach Bragnan where the next ones go (needs corrections). The list of what was learned, where each line can be removed, is on the same screen.", TOGGLE),
     setting("corrections_files", "agent", "corrections.files.label", "Where the person puts the files Bragnan made teaches it where the next ones like them go (needs corrections).", TOGGLE),

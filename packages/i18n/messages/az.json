@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "Ortada kürə və bir dəfəyə bir cavab. Oxlar mövzunun digər suallarına gedir.",
         "presence-thread": "Yuxarıda kürə. Onun altında mövzunun hər sualı və cavabı, bir-birinin ardınca: əvvəlkiləri oxumaq üçün yuxarı sürüşdürün."
-      }
+      },
+      "change": "Dəyiş",
+      "search": "Bir tənzimləmə axtar",
+      "filters": "Yalnız göstər",
+      "traits": {
+        "one": "Bir dəfəyə bir cavab",
+        "thread": "Bütün mövzu",
+        "sphere": "Sfera ilə",
+        "noSphere": "Sfera olmadan"
+      },
+      "current": "Cari",
+      "ofInstance": "Burada standart",
+      "choose": "Seç",
+      "none": "Uyğun tənzimləmə yoxdur.",
+      "instanceHas": "Burada heç nə seçməyənlərin “{name}” var.",
+      "follow": "instansiyanın etdiyi kimi et"
     },
     "currentDeviceInfo": "Hazırda istifadə etdiyiniz cihaz.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "Tətbiqin nə qədər sürətli qurulduğu.",
         "build_work_mb": "Bir qurmanın disk sahəsi",
         "build_work_mbHint": "Qurma bitdikdə təmizlənir."
+      },
+      "home_layout": {
+        "name": "Ana ekranın tənzimlənməsi",
+        "about": "Heç nə seçməyənlər üçün ana ekranın brauzerdə necə tənzimləndiyi. Telefon tətbiqi özünü saxlayır.",
+        "value_presence": "Presence: sfera ortada, bir dəfəyə bir cavab",
+        "value_presence-thread": "Presence, bir mövzu olaraq: sfera yuxarıda, mövzunun hər sualı və cavabı ilə"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Yeniləmələr necə gəlir"
     },
-    "recommended": "Tövsiyə olunur"
+    "recommended": "Tövsiyə olunur",
+    "home": {
+      "title": "Ana ekran",
+      "intro": "Burada hər kəsin başladığı şey. Hər kəs My Bragnan, Profil bölməsində başqa cür seçə bilər."
+    }
   },
   "licenses": {
     "common": "Ən çox istifadə olunan",

@@ -1110,7 +1110,22 @@
       "hints": {
         "presence": "Die Kugel in der Mitte und jeweils eine Antwort. Pfeile führen zu den anderen Fragen des Themas.",
         "presence-thread": "Die Kugel oben. Darunter jede Frage des Themas und ihre Antwort, eine nach der anderen: nach oben scrollen, um die früheren zu lesen."
-      }
+      },
+      "change": "Ändern",
+      "search": "Nach einer Anordnung suchen",
+      "filters": "Nur anzeigen",
+      "traits": {
+        "one": "Eine Antwort nach der anderen",
+        "thread": "Das gesamte Thema",
+        "sphere": "Mit der Sphäre",
+        "noSphere": "Ohne die Sphäre"
+      },
+      "current": "Aktuell",
+      "ofInstance": "Standard hier",
+      "choose": "Auswählen",
+      "none": "Keine Anordnung passt.",
+      "instanceHas": "Personen hier, die nichts auswählen, haben „{name}“.",
+      "follow": "Mach es wie die Instanz"
     },
     "currentDeviceInfo": "Das Gerät, das du gerade benutzt.",
     "localModels": {
@@ -10911,6 +10926,12 @@
         "build_cpusHint": "Wie schnell eine App erstellt wird.",
         "build_work_mb": "Festplattenspeicher eines Builds",
         "build_work_mbHint": "Wird geleert, wenn der Build endet."
+      },
+      "home_layout": {
+        "name": "Anordnung des Startbildschirms",
+        "about": "Wie der Startbildschirm in einem Browser angeordnet ist, für diejenigen, die nichts ausgewählt haben. Die Telefon-App behält ihre eigene.",
+        "value_presence": "Präsenz: die Sphäre in der Mitte und eine Antwort nach der anderen",
+        "value_presence-thread": "Präsenz, als Thread: die Sphäre oben und jede Frage des Themas mit ihrer Antwort"
       }
     },
     "amounts": {
@@ -10931,7 +10952,11 @@
     "updates": {
       "title": "Wie Updates eintreffen"
     },
-    "recommended": "Empfohlen"
+    "recommended": "Empfohlen",
+    "home": {
+      "title": "Startbildschirm",
+      "intro": "Womit jeder hier beginnt. Jede Person kann in Mein Bragnan, Profil, etwas anderes wählen."
+    }
   },
   "licenses": {
     "common": "Meistgenutzte",

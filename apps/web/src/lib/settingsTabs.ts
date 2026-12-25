@@ -266,7 +266,12 @@ export const settingsTabs: SettingsTab[] = [
     needs: "features",
     group: "accounts",
     icon: IconServer2,
-    search: ["settings.permissions.instanceTitle", "settings.sandbox"],
+    search: [
+      "settings.permissions.instanceTitle",
+      "options.home",
+      "options.units.home_layout",
+      "settings.sandbox",
+    ],
   },
   {
     id: "signOn",

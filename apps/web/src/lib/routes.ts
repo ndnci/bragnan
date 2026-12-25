@@ -114,7 +114,10 @@ export function firstSection(panel: SectionsPanelId): string {
 }
 
 /** Views inside a section that have an address of their own. */
-const SECTION_VIEWS: Record<string, readonly string[]> = { import: ["ssh", "conversations"] };
+const SECTION_VIEWS: Record<string, readonly string[]> = {
+  general: ["layouts"],
+  import: ["ssh", "conversations"],
+};
 
 function tasksList(query: URLSearchParams): { list?: string } {
   const list = query.get("list");
