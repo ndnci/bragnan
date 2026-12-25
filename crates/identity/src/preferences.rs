@@ -166,7 +166,11 @@ impl PreferencesUpdate {
         {
             return Err(Error::field("layout", "invalid"));
         }
-        if self.sphere.as_deref().is_some_and(|how| !layouts::SPHERE.contains(&how)) {
+        if self
+            .sphere
+            .as_deref()
+            .is_some_and(|how| !layouts::SPHERE.contains(&how))
+        {
             return Err(Error::field("sphere", "invalid"));
         }
         if self
