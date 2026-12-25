@@ -144,6 +144,7 @@ Cranelift
 createapp
 creds
 CRET
+crosspost
 ctap
 datadome
 dataid
