@@ -288,6 +288,19 @@ export class DemoBoard {
     r.startedAt = this.now() - r.events.length * r.pace;
   }
 
+  has(run: string): boolean {
+    return this.requests.some((r) => r.run.id === run);
+  }
+
+  /** Deletes a request, the others of its topic stay. False while it is at work. */
+  erase(run: string): boolean {
+    const r = this.requests.find((x) => x.run.id === run);
+    if (r && !this.told(r).over) return false;
+    this.gone.add(run);
+    this.requests = this.requests.filter((x) => x !== r);
+    return true;
+  }
+
   putAway(card: string) {
     for (const r of this.requests) if (r.card === card) this.gone.add(String(r.run.id));
     this.requests = this.requests.filter((r) => r.card !== card);

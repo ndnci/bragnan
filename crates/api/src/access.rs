@@ -141,6 +141,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/browser", One(C::Browser)),
     (Write, "/runs/{id}/topic", One(C::Write)),
     (Post, "/runs/{id}/links", One(C::ShareLinks)),
+    (Delete, "/runs/{id}", Nothing),
     (Write, "/runs", One(C::Ask)),
     (Write, "/approvals", One(C::Ask)),
     (Write, "/voice/speak", One(C::Ask)),

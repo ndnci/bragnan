@@ -6,34 +6,6 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Voice
-- **“Ok Bragnan”.** Say a phrase and Bragnan listens, with your hands busy or away from the screen. Choose yours in **My Bragnan →
-  Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
-  off until you turn it on, on each device, while Bragnan is open there. Your device listens by itself: nothing you say leaves it
-  before the phrase. One press at the top of the screen pauses it. The app for computers listens with its
-  window closed too, and comes to the front when you call it. The phone app listens while it is on the screen: turn it on in its
-  **Settings**.
-
-### The home screen
-- **Seven arrangements of the home screen, for you to choose.** **My Bragnan → Profile → Arrangement of the home screen** opens a window with
-  a picture of each, taken from the version you run, which opens as large as the screen, or a drawing if you prefer, a sentence, a search and filters. Nothing changes until you choose: yours stays the one you know.
-  - **Presence, as a thread**: every question of the topic and its answer under the sphere, read by scrolling.
-  - **Presence, wide**: the sphere, its steps and what it is doing on the left, a large answer on the right.
-  - **Classic**: your requests in a column that folds, the conversation as a thread.
-  - **Workbench**, with or without lines: your requests, the conversation in short bubbles, and on the right what Bragnan is doing now
-    with the whole answer under it.
-  - **Reading**: one large answer and nothing else.
-- **Bragnan helps you choose.** In the same window, write what you like in your own words, then **Ask Bragnan**: it shows the ones that suit
-  you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
-- **On a phone, an arrangement of its own**, in its browser and in the phone app (**Settings → Display**). It follows the wide screen
-  until you choose: Presence, Messages with or without the sphere, or one answer per screen, where a finger goes from one answer to the next.
-- **With or without the sphere, the live view and the steps.** Three switches in the same window, for every arrangement.
-- **Long conversations stay light.** A thread reads earlier answers as you scroll up, what you are reading does not move, and you find
-  your place again when you load the page again.
-- **What new members start with** is in Administration → Instance → Home screen (`BRAGNAN_HOME_LAYOUT`), and the installer asks for it,
-  with a drawing of each (`--layout`). You can also ask Bragnan for another arrangement.
-- **In the terminal**, `bragnan settings layouts` draws them all and marks yours; `bragnan settings set layout classic` changes it.
-
 ### Sharing an answer
 - **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is
   beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your
@@ -48,6 +20,77 @@ its Conventional Commits.
 - **Your assistant in other programs.** An editor, a chat app or a script made for OpenAI can talk to your Bragnan instead, with an
   API token: it answers with what it knows of you and what it can do. It is off until an administrator turns it on
   ([Bragnan in other programs](https://github.com/ndnci/bragnan/blob/main/docs/operations/openai-address.md)).
+
+### The home screen
+- **Bragnan helps you choose.** In the window of the arrangements, write what you like in your own words, then **Ask Bragnan**: it shows the
+  ones that suit you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
+
+### Your requests
+- Your message has one way to copy it instead of two: in its “…” menu, beside “Delete”. In the phone app, the same menu opens with that
+  button or by keeping your finger on the message. The button that copies an answer does not change.
+
+## 0.12.1 — 2026-12-25
+
+### Requests that fail
+- **Try again takes up the same request.** It goes on with what it had already found, in its place in the conversation, and your words
+  are there once. Before, each press sent your request once more, and the next answers had to read every copy. Copies left by an
+  earlier version are no longer read by the model. In the terminal: `bragnan requests retry`.
+- **A model that thinks until it has no room left to answer no longer ends your request.** It is asked again, once, to answer without
+  thinking at length, then another of your models takes over if there is one.
+- When it still writes nothing, the message says so in your language, and offers to choose another model.
+- **The limits of one request are easier to find.** When a request pauses at one, a button opens the setting for those who may change it;
+  the others read who can. The setting has a card of its own, **What one request may use**, in Administration → Shared models, and
+  Administration → Limits & prices leads to it.
+
+### Your requests
+- **Delete a message.** The menu beside what you asked deletes it for good with its answer; what comes before and after stays. On a
+  phone, keep your finger on your message to copy or delete it. You can also ask Bragnan to do it, for example “delete the copies of my
+  shopping list request”: it shows you the list first. In the terminal: `bragnan requests delete`. The files and tasks it made, and what
+  Bragnan remembers from it, stay.
+- In the settings, the icon of a tall line is at its top, beside its title, instead of in the middle.
+
+### Memory
+- Some long texts with accents could not be read by the database, and the search in your memory missed them. PostgreSQL goes from 17.8
+  to 17.12, which repairs it, and what was missed is indexed by itself after the update. If you run Bragnan with Coolify, Dokploy or Openship, take the
+  image `pgvector/pgvector:0.8.7-pg17` of the new template.
+
+### The home screen
+- The phone app has the arrangements too, in **Settings → Display**, with a picture of each.
+- Opening an earlier answer no longer makes the later ones leave the thread for a moment.
+
+## 0.12.0 — 2026-12-25
+
+### Voice
+- **“Ok Bragnan”.** Say a phrase and Bragnan listens, with your hands busy or away from the screen. Choose yours in **My Bragnan →
+  Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
+  off until you turn it on, on each device, while Bragnan is open there. Your device listens by itself: nothing you say leaves it
+  before the phrase. One press at the top of the screen pauses it. The app for computers listens with its
+  window closed too, and comes to the front when you call it. The phone app listens while it is on the screen: turn it on in its
+  **Settings**.
+
+### Your computer
+- Once your assistant has looked at your screen, it uses the mouse and the keyboard of your computer, and no longer its own browser by
+  mistake. It also finds a computer by its name.
+- The app for computers takes a link to pair pasted in the place of the address, and no longer shows an old error under the next question.
+- On Linux without an icon by the clock, right-click Bragnan among your programs to open **Connections and options**.
+
+### The home screen
+- **Seven arrangements of the home screen, for you to choose.** **My Bragnan → Profile → Arrangement of the home screen** opens a window with
+  a picture of each, taken from the version you run, which opens as large as the screen, or a drawing if you prefer, a sentence, a search and filters. Nothing changes until you choose: yours stays the one you know.
+  - **Presence, as a thread**: every question of the topic and its answer under the sphere, read by scrolling.
+  - **Presence, wide**: the sphere, its steps and what it is doing on the left, a large answer on the right.
+  - **Classic**: your requests in a column that folds, the conversation as a thread.
+  - **Workbench**, with or without lines: your requests, the conversation in short bubbles, and on the right what Bragnan is doing now
+    with the whole answer under it.
+  - **Reading**: one large answer and nothing else.
+- **On a phone, an arrangement of its own.** The same window has a second page for the browser of a phone, which follows the wide screen
+  until you choose: Presence, Messages with or without the sphere, or one answer per screen, where a finger goes from one answer to the next.
+- **With or without the sphere, the live view and the steps.** Three switches in the same window, for every arrangement.
+- **Long conversations stay light.** A thread reads earlier answers as you scroll up, what you are reading does not move, and you find
+  your place again when you load the page again.
+- **What new members start with** is in Administration → Instance → Home screen (`BRAGNAN_HOME_LAYOUT`), and the installer asks for it,
+  with a drawing of each (`--layout`). You can also ask Bragnan for another arrangement.
+- **In the terminal**, `bragnan settings layouts` draws them all and marks yours; `bragnan settings set layout classic` changes it.
 
 ### The assistant knows Bragnan better
 - Ask it to change a limit: it finds the setting at once, tells you when what you want is already allowed, and says so when Bragnan
@@ -65,6 +108,7 @@ its Conventional Commits.
 - **Copy what you asked** with the button beside your message; in the phone app, press your message for a moment too. The button that copies
   an answer now says so.
 - The bar at the top of a window is lighter in light mode.
+- The menu around the sphere always opens with its motion, also when you press it as soon as the page is there.
 
 ## 0.11.0 — 2026-12-25
 

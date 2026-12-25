@@ -118,9 +118,14 @@ fn page(url: &str, challenge: &str) -> anyhow::Result<Url> {
     )?)
 }
 
-/// Checks the instance, then opens the person's browser on it.
+/// Checks the instance, then opens the person's browser on it. A link to pair, pasted in the place of the address,
+/// does what it does when it is opened: it asks.
 #[tauri::command]
 pub async fn connect(app: AppHandle, address: String) -> Result<(), Trouble> {
+    if let Some(link) = pair::read_link(&address) {
+        linked(&app, link).await;
+        return Ok(());
+    }
     let desk = app.state::<Desk>();
     *held(&desk.trouble) = None;
     *held(&desk.closed) = None;
