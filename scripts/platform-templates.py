@@ -70,7 +70,7 @@ SERVICES = [
         "name": "postgres",
         "about": "PostgreSQL with pgvector.",
         "spec": {
-            "image": "pgvector/pgvector:0.8.1-pg17",
+            "image": "pgvector/pgvector:0.8.7-pg17",
             # Docker's own init process: without one, PostgreSQL is process 1 and takes a health
             # probe that timed out for one of its own that crashed (seen under load).
             "init": True,

@@ -13,6 +13,35 @@ its Conventional Commits.
   ones that suit you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
 - Opening an earlier answer no longer makes the later ones leave the thread for a moment.
 
+## 0.12.1 — 2026-12-25
+
+### Requests that fail
+- **Try again takes up the same request.** It goes on with what it had already found, in its place in the conversation, and your words
+  are there once. Before, each press sent your request once more, and the next answers had to read every copy. Copies left by an
+  earlier version are no longer read by the model. In the terminal: `bragnan requests retry`.
+- **A model that thinks until it has no room left to answer no longer ends your request.** It is asked again, once, to answer without
+  thinking at length, then another of your models takes over if there is one.
+- When it still writes nothing, the message says so in your language, and offers to choose another model.
+- **The limits of one request are easier to find.** When a request pauses at one, a button opens the setting for those who may change it;
+  the others read who can. The setting has a card of its own, **What one request may use**, in Administration → Shared models, and
+  Administration → Limits & prices leads to it.
+
+### Your requests
+- **Delete a message.** The menu beside what you asked deletes it for good with its answer; what comes before and after stays. On a
+  phone, keep your finger on your message to copy or delete it. You can also ask Bragnan to do it, for example “delete the copies of my
+  shopping list request”: it shows you the list first. In the terminal: `bragnan requests delete`. The files and tasks it made, and what
+  Bragnan remembers from it, stay.
+- In the settings, the icon of a tall line is at its top, beside its title, instead of in the middle.
+
+### Memory
+- Some long texts with accents could not be read by the database, and the search in your memory missed them. PostgreSQL goes from 17.8
+  to 17.12, which repairs it, and what was missed is indexed by itself after the update. If you run Bragnan with Coolify, Dokploy or Openship, take the
+  image `pgvector/pgvector:0.8.7-pg17` of the new template.
+
+### The home screen
+- The phone app has the arrangements too, in **Settings → Display**, with a picture of each.
+- Opening an earlier answer no longer makes the later ones leave the thread for a moment.
+
 ## 0.12.0 — 2026-12-25
 
 ### Voice

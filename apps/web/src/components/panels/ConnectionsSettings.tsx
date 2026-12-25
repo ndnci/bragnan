@@ -73,7 +73,7 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
   );
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <Icon size={20} className="text-accent" aria-hidden="true" />
+      <Icon size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
       <div className="words">
         <div className="flex flex-wrap items-center gap-2">
           <b className="truncate text-[13px] font-medium">{c.account}</b>

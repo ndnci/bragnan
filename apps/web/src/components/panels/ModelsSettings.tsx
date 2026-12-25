@@ -115,6 +115,7 @@ export function SharedModelsSettings() {
         <ProviderList providers={lent} manage />
       )}
       <ModelChoiceAdmin />
+      <OptionCard id="requests" />
       <OptionCard id="models" />
     </div>
   );

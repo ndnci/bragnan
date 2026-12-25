@@ -71,7 +71,7 @@ impl Fake {
                 received: Vec::new(),
                 env: ENVIRONMENT.into(),
                 images: vec![
-                    ("svc_db".into(), "pgvector/pgvector:0.8.1-pg17".into()),
+                    ("svc_db".into(), "pgvector/pgvector:0.8.7-pg17".into()),
                     ("svc_api".into(), "ghcr.io/owner/bragnan-server:0.2.0".into()),
                     ("svc_worker".into(), "ghcr.io/owner/bragnan-server:0.2.0".into()),
                     ("svc_web".into(), "ghcr.io/owner/bragnan-web:0.2.0".into()),

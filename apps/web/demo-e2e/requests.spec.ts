@@ -289,9 +289,11 @@ test("a model that does not answer: the wait, another one, then what can be done
   await says(page).getByRole("button", { name: "Choose another model" }).click();
   await expect(page.getByRole("dialog", { name: "Choose a model" })).toBeVisible();
   await page.keyboard.press("Escape");
+  // The same request is taken up: nothing is sent a second time.
+  const again = page.waitForFunction(() => (window as unknown as { retried: number }).retried === 1);
   await says(page).getByRole("button", { name: "Try again" }).click();
-  const same = { text: REQUEST, attachments: [] };
-  await expect.poll(sent).toMatchObject([same, same]);
+  await again;
+  expect(await sent()).toMatchObject([{ text: REQUEST, attachments: [] }]);
 });
 
 test("stopped before its end: the answers it offers, or going on from there", async ({ page }) => {

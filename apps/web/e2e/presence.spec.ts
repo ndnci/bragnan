@@ -707,6 +707,28 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await expect.poll(left).toBeLessThanOrEqual(24);
 
+  // One that fails and is tried again is the same one: asked once, in its place, then with its answer.
+  const count = await thread.locator("li").count();
+  const comes = Math.ceil(Date.now() / 1000) + 8;
+  await send(`Are there boats on Sunday? [[nothing:${comes}]] [[say]] Two, at ten.`);
+  const tryAgain = page.getByRole("button", { name: "Try again", exact: true });
+  await expect(tryAgain).toBeVisible({ timeout: 30_000 });
+  const { pathname } = new URL(page.url());
+  await expect.poll(() => Date.now() / 1000, { timeout: 15_000 }).toBeGreaterThan(comes + 1);
+  await tryAgain.click();
+  await expect(replies.last()).toHaveText("Two, at ten.", { timeout: 30_000 });
+  await expect(tryAgain).toHaveCount(0);
+  const once = async () => {
+    expect(new URL(page.url()).pathname).toBe(pathname);
+    await expect(thread.locator("li")).toHaveCount(count + 1);
+    await expect(thread.getByText("Are there boats on Sunday?")).toHaveCount(1);
+  };
+  await once();
+  // Read again from its start, it does not stop where it had failed.
+  await page.reload();
+  await expect(replies.last()).toHaveText("Two, at ten.", { timeout: 30_000 });
+  await once();
+
   // Those near the screen are read when the page is loaded again: the last answer is a short one.
   await send("Which boats leave at night?");
   await expect(replies.last()).toContainText("at night", { timeout: 30_000 });
@@ -1924,6 +1946,34 @@ test("topics: a note that was closed does not come back with an approval, the me
   await page.reload();
   await expect(page.getByTestId("run-speech")).toBeVisible({ timeout: 30_000 });
   await expect(note).toHaveCount(0);
+});
+
+test("a message deleted: gone with its answer, its neighbour stays, and the last one leaves an empty screen", async () => {
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  const asked = page.getByRole("region", { name: "Your request" });
+  await page.getByRole("button", { name: "New conversation" }).click();
+  await send("Water the ficus on Mondays");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await send("Water the ficus on Mondays, please");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await expect(asked).toContainText("Mondays, please");
+  const remove = async () => {
+    await asked.getByRole("button", { name: "Options for this message" }).click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    const sure = page.getByRole("dialog", { name: "Delete this request?" });
+    await expect(sure).toContainText("for good");
+    await sure.getByRole("button", { name: "Delete", exact: true }).click();
+    await expect(sure).toHaveCount(0);
+  };
+  await remove();
+  // What was asked before takes its place, and no reload brings the other back.
+  await expect(asked).toContainText("Water the ficus on Mondays");
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await page.reload();
+  await expect(asked).toContainText("Water the ficus on Mondays", { timeout: 30_000 });
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await remove();
+  await expect(asked).toHaveCount(0);
 });
 
 test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {

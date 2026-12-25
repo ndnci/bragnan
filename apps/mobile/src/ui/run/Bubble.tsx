@@ -9,6 +9,7 @@ import { useLayout } from "@/layout";
 import { useApi } from "@/state";
 import { Icon } from "../icons";
 import { mix, useTheme } from "../theme";
+import { MessageMenu } from "./MessageMenu";
 import { Text } from "@/ui/Text";
 
 /** How far the tail goes out of the bubble. */
@@ -36,9 +37,24 @@ function Tail({ color, side }: { color: string; side: "start" | "end" }) {
 /** The lists of requests cut the longest questions there. */
 const CUT = 300;
 
-/** What was asked, with a button to copy it; pressing the message for a moment does it too. */
-export function Asked({ id, children }: { /** The request. */ id: string; children: string }) {
+/** What was asked, with a button to copy it; pressing the message for a moment says what else can be done with it. */
+export function Asked({
+  id,
+  busy,
+  onDeleted,
+  children,
+}: {
+  /** The request. */
+  id: string;
+  /** It is not over. */
+  busy: boolean;
+  /** The request is no more: something else takes its place. */
+  onDeleted: () => void;
+  children: string;
+}) {
   const t = useTranslations("shared.reading");
+  const tm = useTranslations("shared.message");
+  const [menu, setMenu] = useState(false);
   const theme = useTheme();
   const api = useApi();
   const [copied, setCopied] = useState(false);
@@ -65,20 +81,32 @@ export function Asked({ id, children }: { /** The request. */ id: string; childr
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t("asked")}
+        // A screen reader has no long press on the message: it finds the menu here.
+        accessibilityActions={[{ name: "options", label: tm("options") }]}
+        onAccessibilityAction={() => setMenu(true)}
         hitSlop={4}
         onPress={() => void copy()}
+        onLongPress={() => setMenu(true)}
         style={({ pressed }) => [styles.copy, { opacity: pressed ? 0.5 : 1 }]}
       >
         <Icon name={copied ? "check" : "copy"} color={copied ? theme.accent : theme.muted} size={18} />
       </Pressable>
       <Pressable
         accessible={false}
-        onLongPress={() => void copy()}
+        onLongPress={() => setMenu(true)}
         style={[styles.bubble, styles.asked, { backgroundColor: theme.accent }]}
       >
         <Text style={[styles.question, { color: theme.accentText }]}>{children}</Text>
         <Tail color={theme.accent} side="end" />
       </Pressable>
+      <MessageMenu
+        runId={id}
+        open={menu}
+        busy={busy}
+        onCopy={() => void copy()}
+        onDeleted={onDeleted}
+        onClose={() => setMenu(false)}
+      />
     </View>
   );
 }

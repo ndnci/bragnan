@@ -728,7 +728,11 @@
       "currencyNeeds": "Choose another currency first.",
       "needsAmount": "Enter an amount, a number of tokens, or both.",
       "everyoneIntro": "Limits on the whole instance or on a workspace, and those people set for themselves. A hard limit stops Bragnan; a soft one only warns.",
-      "someone": "Someone else"
+      "someone": "Someone else",
+      "oneRequest": {
+        "about": "Model turns, actions, tokens and helpers: a request that reaches one of these limits pauses and asks how to go on. They are set in {tab}, apart from the amounts of money here.",
+        "open": "Open these limits"
+      }
     },
     "usage": {
       "title": "Usage, last {$usageDays} days",
@@ -2059,7 +2063,9 @@
       "conclude": "Give me what you have",
       "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
-      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
+      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "setting": "Change this limit for every request",
+      "hintAdmin": "An administrator can raise it for every request, in {tab}."
     },
     "reports": {
       "title": "What it shared on the way"
@@ -9807,7 +9813,8 @@
       "protocol_error": "The provider of this model sent an answer that could not be understood. Try again, or choose another model.",
       "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
       "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
-      "model_without_pictures": "This model does not read pictures. Choose one that does."
+      "model_without_pictures": "This model does not read pictures. Choose one that does.",
+      "empty_response": "This model did not write an answer. Try again, or choose another model."
     },
     "pictures": {
       "blind": "{model} does not read pictures",
@@ -9963,7 +9970,8 @@
       "computer_act": "Use my computer's mouse and keyboard",
       "app_from_answer": "Make an app from an answer",
       "app_page_apis": "See the APIs an app needs",
-      "app_page_connect": "Connect an app to an API"
+      "app_page_connect": "Connect an app to an API",
+      "delete_requests": "Delete requests"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -10089,7 +10097,8 @@
       "computer_act": "Presses, writes and scrolls on the screen of your computer, when you allowed it there.",
       "app_from_answer": "Turns an answer with settings or buttons into an app of yours.",
       "app_page_apis": "Looks at which APIs your apps need, and which of your connections fit.",
-      "app_page_connect": "Chooses which of your API connections an app goes through."
+      "app_page_connect": "Chooses which of your API connections an app goes through.",
+      "delete_requests": "Deletes past requests you choose, with their answers."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -10215,7 +10224,8 @@
       "computer_act": "Uses the mouse and the keyboard of your computer in the window in front, one thing at a time: press a button, fill in a field, write, press keys, scroll. It looks at the screen after each one. Only if you allowed it on that computer. It always asks: your yes, on the computer or in Bragnan, holds for that request, {$computerLookMinutes} minutes at most, and covers all that it does there for it. What you did with these programs yourself, it can do too: send, buy or delete. A band on the screen says when it works, and stops it; moving the mouse stops it too. It never writes in a password field, and stays out of the password managers it knows, terminals, the questions of your system and Bragnan itself.",
       "app_from_answer": "Keeps an earlier answer of the conversation as the page of an app, word for word, when you ask for it. It is a draft only you can see: installing it asks you first, and your keys are never in it.",
       "app_page_apis": "Lists the APIs that the pages of your installed apps read or send to, with what they ask of them, and your connections to the same APIs. It never sees your keys, and changes nothing.",
-      "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app."
+      "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app.",
+      "delete_requests": "Deletes the requests you ask it to delete, for example the copies of one you sent several times, each with its answer and its steps. This is for good, and it shows you the list first. What they made, such as files or tasks, and your memories stay. It cannot delete the request it is answering, nor one that is still at work."
     }
   },
   "notFound": {
@@ -11094,6 +11104,10 @@
     "models": {
       "title": "When a model does not answer",
       "intro": "A provider can be overloaded or unreachable for a moment. Bragnan then tries again, waiting a little longer each time, and lets another model take over if nothing comes. The person sees it each time."
+    },
+    "requests": {
+      "title": "What one request may use",
+      "intro": "A request that reaches one of these limits pauses with what it found, and asks how to go on. They are not amounts of money: those are in {tab}."
     },
     "updates": {
       "title": "How updates arrive"
@@ -12153,5 +12167,13 @@
       "intro": "Bragnan is free and open source. If it is useful to you, you can give once or every month on GitHub Sponsors, to NDNCI, the organization that makes it.",
       "open": "Sponsor on GitHub"
     }
+  },
+  "message": {
+    "options": "Options for this message",
+    "delete": "Delete",
+    "sure": "Delete this request?",
+    "about": "Your message, its answer and its steps are deleted for good. What it made, such as files or tasks, and what I remember from it stay.",
+    "working": "Stop it before deleting it.",
+    "deleted": "The request is deleted."
   }
 }

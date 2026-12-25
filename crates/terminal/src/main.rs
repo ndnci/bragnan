@@ -224,6 +224,15 @@ enum RequestCmd {
     Pause { request: String },
     /// Let it go on
     Resume { request: String },
+    /// Take up one that failed where it stopped, and see it work; the last one without an id
+    Retry { request: Option<String> },
+    /// Delete one for good, with its answer and its steps
+    Delete {
+        request: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -489,6 +498,14 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
+            Some(RequestCmd::Delete { request, yes }) => {
+                things::delete_request(c, &request, yes, out).await?
+            }
+            Some(RequestCmd::Retry { request }) => {
+                let id = things::request(c, request.as_deref()).await?;
+                things::retry(c, &id).await?;
+                return talk::watch(c, &id, true, out).await;
+            }
         },
         Cmd::Private { delete, delete_all } => {
             talk::private_talks(c, delete.as_deref(), delete_all, out).await?

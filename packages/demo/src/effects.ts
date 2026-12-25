@@ -853,6 +853,12 @@ export const EFFECTS: Record<string, Effect> = {
   "POST /api/v1/runs/{id}/cancel": run({ cancel_requested: true }),
   "POST /api/v1/runs/{id}/pause": run({ pause_requested: true }),
   "POST /api/v1/runs/{id}/resume": run({ pause_requested: false }),
+  "POST /api/v1/runs/{id}/retry": run({
+    status: "queued",
+    error_code: null,
+    error_message: null,
+    finished_at: null,
+  }),
   // What a request was given (ADR-0098): only what is sent changes.
   "PATCH /api/v1/runs/{id}/limits": (s, w) => {
     const change: Item = {};

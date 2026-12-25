@@ -728,7 +728,11 @@
       "currencyNeeds": "Elige primero otra moneda.",
       "needsAmount": "Introduce un importe, un número de tokens o ambos.",
       "everyoneIntro": "Los límites de toda la instancia o de un espacio, y los que cada persona se ha puesto. Un límite estricto detiene a Bragnan; uno flexible solo avisa.",
-      "someone": "Otra persona"
+      "someone": "Otra persona",
+      "oneRequest": {
+        "about": "Turnos de modelo, acciones, tokens y ayudantes: una solicitud que alcanza uno de estos límites se pausa y pregunta cómo continuar. Se configuran en {tab}, aparte de las cantidades de dinero aquí.",
+        "open": "Abrir estos límites"
+      }
     },
     "usage": {
       "title": "Consumo, últimos {$usageDays} días",
@@ -2059,7 +2063,9 @@
       "conclude": "Dame lo que tienes",
       "hint": "Dale más: tanto de nuevo como la instancia permita a una solicitud. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
       "hintCost": "Continúa una vez que le quitas el presupuesto; un tiempo aún lo limita. Un administrador puede ingresar el precio de este modelo en Administración, Modelos, para que los presupuestos lo tengan en cuenta. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin empezar nada nuevo.",
-      "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo."
+      "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
+      "setting": "Cambiar este límite para cada solicitud",
+      "hintAdmin": "Un administrador puede aumentarlo para cada solicitud, en {tab}."
     },
     "reports": {
       "title": "Lo que compartió en el camino"
@@ -9807,7 +9813,8 @@
       "protocol_error": "El proveedor de este modelo envió una respuesta que no se pudo entender. Vuelve a intentarlo o elige otro modelo.",
       "capability_unsupported": "Este modelo no puede hacer lo que necesita la solicitud. Elige otro modelo.",
       "model_without_tools": "Este modelo no puede usar herramientas, y la solicitud las necesita. Elige otro modelo.",
-      "model_without_pictures": "Este modelo no lee imágenes. Elige uno que las lea."
+      "model_without_pictures": "Este modelo no lee imágenes. Elige uno que las lea.",
+      "empty_response": "Este modelo no escribió ninguna respuesta. Vuelve a intentarlo o elige otro modelo."
     },
     "pictures": {
       "blind": "{model} no lee imágenes",
@@ -9963,7 +9970,8 @@
       "computer_act": "Usa el ratón y el teclado de mi ordenador",
       "app_from_answer": "Crear una app a partir de una respuesta",
       "app_page_apis": "Ver las API que necesita una app",
-      "app_page_connect": "Conectar una app a una API"
+      "app_page_connect": "Conectar una app a una API",
+      "delete_requests": "Eliminar solicitudes"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -10089,7 +10097,8 @@
       "computer_act": "Presiona, escribe y se desplaza en la pantalla de tu ordenador, cuando lo hayas permitido allí.",
       "app_from_answer": "Convierte una respuesta con ajustes o botones en una app tuya.",
       "app_page_apis": "Examina qué API necesitan tus apps y cuáles de tus conexiones encajan.",
-      "app_page_connect": "Elige por cuál de tus conexiones de API pasa una app."
+      "app_page_connect": "Elige por cuál de tus conexiones de API pasa una app.",
+      "delete_requests": "Elimina las solicitudes pasadas que elijas, junto con sus respuestas."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -10215,7 +10224,8 @@
       "computer_act": "Usa el ratón y el teclado de tu ordenador en la ventana que está al frente, una cosa a la vez: presionar un botón, llenar un campo, escribir, presionar teclas, desplazarse. Mira la pantalla después de cada acción. Solo si lo has permitido en ese ordenador. Siempre pregunta: tu sí, en el ordenador o en Bragnan, es válido para esa solicitud, {$computerLookMinutes} minutos como máximo, y cubre todo lo que hace allí para ello. Lo que tú mismo hiciste con estos programas, también puede hacerlo: enviar, comprar o eliminar. Una banda en la pantalla indica cuando funciona, y la detiene; mover el ratón también la detiene. Nunca escribe en un campo de contraseña, y se mantiene fuera de los gestores de contraseñas que conoce, terminales, las preguntas de tu sistema y de Bragnan mismo.",
       "app_from_answer": "Guarda una respuesta anterior de la conversación como página de una app, palabra por palabra, cuando lo pides. Es un borrador que solo tú puedes ver: antes de instalarlo te pide permiso, y tus claves nunca están en él.",
       "app_page_apis": "Enumera las API que las páginas de tus apps instaladas leen o a las que envían, lo que les piden, y tus conexiones con las mismas API. Nunca ve tus claves y no cambia nada.",
-      "app_page_connect": "Configura una app instalada con una de tus propias conexiones, solo con la API para la que se hizo esa app. Primero lo apruebas, a menos que hayas decidido lo contrario; tu clave permanece en tu bóveda, y puedes elegir otra conexión en la pantalla de la app."
+      "app_page_connect": "Configura una app instalada con una de tus propias conexiones, solo con la API para la que se hizo esa app. Primero lo apruebas, a menos que hayas decidido lo contrario; tu clave permanece en tu bóveda, y puedes elegir otra conexión en la pantalla de la app.",
+      "delete_requests": "Elimina las solicitudes que le pidas eliminar, por ejemplo, las copias de una que enviaste varias veces, cada una con su respuesta y sus pasos. Esto es para siempre, y primero te muestra la lista. Lo que hicieron, como archivos o tareas, y tus recuerdos permanecen. No puede eliminar la solicitud que está respondiendo, ni una que aún esté en proceso."
     }
   },
   "notFound": {
@@ -11094,6 +11104,10 @@
     "models": {
       "title": "Cuando un modelo no responde",
       "intro": "Un proveedor puede estar saturado o inaccesible por un momento. Bragnan lo intenta de nuevo, esperando un poco más cada vez, y deja que otro modelo lo releve si no llega nada. La persona lo ve cada vez."
+    },
+    "requests": {
+      "title": "Lo que una solicitud puede usar",
+      "intro": "Una solicitud que alcanza uno de estos límites se pausa con lo que encontró y pregunta cómo continuar. No son cantidades de dinero: esas están en {tab}."
     },
     "updates": {
       "title": "Cómo llegan las actualizaciones"
@@ -12153,5 +12167,13 @@
       "intro": "Bragnan es gratuito y de código abierto. Si te resulta útil, puedes donar una vez o cada mes en GitHub Sponsors, a NDNCI, la organización que lo desarrolla.",
       "open": "Apoyar en GitHub"
     }
+  },
+  "message": {
+    "options": "Opciones para este mensaje",
+    "delete": "Eliminar",
+    "sure": "¿Eliminar esta solicitud?",
+    "about": "Tu mensaje, su respuesta y sus pasos se eliminan para siempre. Lo que hizo, como archivos o tareas, y lo que recuerdo de ello permanece.",
+    "working": "Detenla antes de eliminarla.",
+    "deleted": "La solicitud ha sido eliminada."
   }
 }
