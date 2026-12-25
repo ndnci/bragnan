@@ -2915,42 +2915,42 @@
     "byAgent": "Bragnan tərəfindən əlavə edildi",
     "assignedToAgent": "Bragnan üçün",
     "alone": {
-      "label": "Braqnanın bu tapşırıqla nə etdiyi",
+      "label": "Bragnanın bu tapşırıqla nə etdiyi",
       "states": {
-        "marked": "Braqnan üçün",
-        "waiting": "Braqnan edəcək",
-        "working": "Braqnan üzərində işləyir",
+        "marked": "Bragnan üçün",
+        "waiting": "Bragnan edəcək",
+        "working": "Bragnan üzərində işləyir",
         "asking": "Cavabınızı gözləyir",
         "review": "Oxumaq üçün",
         "failed": "Bitmədi",
         "stopped": "Dayandırıldı"
       },
       "about": {
-        "marked": "Bu tapşırıq yalnız qeyd olunub: Braqnan özü başlamır.",
-        "soon": "Braqnan mümkün qədər tez başlayır.",
-        "due": "Braqnan son tarixdə başlayır.",
-        "blocked": "Braqnan gözlədiyi tapşırıqlar tamamlandıqda başlayır.",
-        "proposed": "Braqnan bu tapşırığı qəbul etdikdən sonra başlayır.",
-        "working": "Braqnan bu tapşırığı yerinə yetirir. Nəticəni nə vaxt oxuya biləcəyiniz sizə bildirilir.",
-        "asking": "Braqnanın davam etməzdən əvvəl bir sualı var və ya razılığınıza ehtiyacı var.",
-        "review": "Braqnan bitirdi. Nəticəni oxuyun, sonra tapşırığı tamamlanmış kimi qeyd edin.",
-        "failed": "Bir şey Braqnanı sona çatmazdan əvvəl dayandırdı.",
-        "stopped": "Braqnan artıq bu tapşırığı yerinə yetirmir.",
-        "other": "Braqnan bu tapşırığı {name} üçün yerinə yetirir."
+        "marked": "Bu tapşırıq yalnız qeyd olunub: Bragnan özü başlamır.",
+        "soon": "Bragnan mümkün qədər tez başlayır.",
+        "due": "Bragnan son tarixdə başlayır.",
+        "blocked": "Bragnan gözlədiyi tapşırıqlar tamamlandıqda başlayır.",
+        "proposed": "Bragnan bu tapşırığı qəbul etdikdən sonra başlayır.",
+        "working": "Bragnan bu tapşırığı yerinə yetirir. Nəticəni nə vaxt oxuya biləcəyiniz sizə bildirilir.",
+        "asking": "Bragnanın davam etməzdən əvvəl bir sualı var və ya razılığınıza ehtiyacı var.",
+        "review": "Bragnan bitirdi. Nəticəni oxuyun, sonra tapşırığı tamamlanmış kimi qeyd edin.",
+        "failed": "Bir şey Bragnanı sona çatmazdan əvvəl dayandırdı.",
+        "stopped": "Bragnan artıq bu tapşırığı yerinə yetirmir.",
+        "other": "Bragnan bu tapşırığı {name} üçün yerinə yetirir."
       },
       "why": {
         "day_limit": "Gözləyir: son 24 saatda sizin üçün artıq {$tasksAloneADay} tapşırıq başlanıb.",
         "budget": "Gözləyir: büdcəniz tükənib. Yenidən olduqda başlayacaq.",
         "busy": "Gözləyir: icazə verilən qədər sorğunuz artıq davam edir.",
-        "changed": "Siz Braqnana buraxdıqdan sonra başqası bu tapşırığı dəyişdi. Braqnan başlamazdan əvvəl yenidən oxuyun.",
-        "role": "Rolunuz artıq Braqnanın öz işini görməsinə icazə vermir."
+        "changed": "Siz Bragnana buraxdıqdan sonra başqası bu tapşırığı dəyişdi. Bragnan başlamazdan əvvəl yenidən oxuyun.",
+        "role": "Rolunuz artıq Bragnanın öz işini görməsinə icazə vermir."
       },
       "read": "Nəticəni oxu",
       "open": "Sorğunu aç",
       "answer": "Cavab ver",
       "stop": "Dayandır",
       "notNow": "İndi etmə",
-      "begin": "Braqnan etsin",
+      "begin": "Bragnan etsin",
       "again": "Yenidən et",
       "retry": "Təkrar cəhd et",
       "done": "Tamamlanmış kimi qeyd et"
@@ -3045,7 +3045,7 @@
       "addNamed": "“{name}” əlavə edin",
       "percent": "Faizlə irəliləyiş",
       "agentHelp": "Tapşırığı “Bragnan üçün” olaraq qeyd edir ki, siz ondan nə qaldığını soruşduqda tapa bilsin. Heç bir şey öz-özünə başlamır: istədiyiniz zaman soruşun.",
-      "agentAloneHelp": "Braqnan bu tapşırığı özü yerinə yetirir və nəticəni nə vaxt oxuya biləcəyinizi sizə bildirir. Siz onu özünüz tamamlanmış kimi qeyd edirsiniz.",
+      "agentAloneHelp": "Bragnan bu tapşırığı özü yerinə yetirir və nəticəni nə vaxt oxuya biləcəyinizi sizə bildirir. Siz onu özünüz tamamlanmış kimi qeyd edirsiniz.",
       "agentStart": "Başlama vaxtı",
       "agentStartInfo": "Bir-bir, gözlədiyi tapşırıqlar tamamlandıqdan sonra.",
       "agentStarts": {
@@ -3089,8 +3089,8 @@
         "link_removed": "keçidi sildi",
         "reminder_added": "xatırlatma təyin etdi",
         "repeated": "növbətini əlavə etdi",
-        "left": "Braqnana buraxdı",
-        "stopped": "Braqnanı dayandırdı"
+        "left": "Bragnana buraxdı",
+        "stopped": "Bragnanı dayandırdı"
       },
       "fields": {
         "title": "başlıq",
@@ -12209,7 +12209,7 @@
       "sandbox_build_image": "Dəstin hazırlanması",
       "server_backup_nightly": "Gecə ehtiyat nüsxəsinin başladılması",
       "server_disk": "Diski nə doldurduğunu ölçmək",
-      "tasks_alone": "Braqnana qalan tapşırıqlara başlanılır",
+      "tasks_alone": "Bragnana qalan tapşırıqlara başlanılır",
       "tasks_reminders": "Tapşırıq xatırlatmaları",
       "teaching_follow": "Öyrənən kiçik modelin izlənilməsi",
       "teaching_write": "Kiçik model üçün nümunələrin yazılması",

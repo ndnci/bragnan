@@ -2,6 +2,7 @@
  * The phone's own speech recognition, for the `system` voice. It is in the apps that are built, not in
  * Expo Go, where the person dictates with their keyboard.
  */
+import { heard } from "@bragnan/client/speech";
 import { requireOptionalNativeModule } from "expo";
 
 type Module = typeof import("expo-speech-recognition").ExpoSpeechRecognitionModule;
@@ -18,7 +19,7 @@ export const canRecognize = (): boolean => native?.isRecognitionAvailable() ?? f
 const TOO_SOON_MS = 400;
 const TOO_SOON_TIMES = 5;
 
-const joined = (before: string, said: string) => [before.trim(), said.trim()].filter(Boolean).join(" ");
+const joined = (before: string, said: string) => heard([before, said]);
 
 export interface Recognition {
   /** Stops listening, and gives what was said. */

@@ -107,8 +107,9 @@ function look(clock: number): string[] {
 
 /** By their first word, and those of the settings by eight: a test has a few screens to open. */
 const groups = new Map<string, string[]>();
-/** Pages of someone who is not signed in, or who comes from the app for computers: the demo has none. */
-const OUTSIDE = /^\/(login|setup|invite|connect)/;
+/** Pages of someone who is not signed in (an answer somebody shared too), or who comes from the app for computers:
+ *  the demo has none. */
+const OUTSIDE = /^\/(login|setup|invite|connect|shared)/;
 for (const path of table.paths) {
   if (OUTSIDE.test(path)) continue;
   if (path.includes("{") && !path.endsWith("{date}") && !FIRST[path]) continue;
