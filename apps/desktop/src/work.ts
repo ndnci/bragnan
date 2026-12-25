@@ -1,4 +1,5 @@
 // What Bragnan may do on this computer (ADR-0144). It is chosen here and nowhere else.
+import { actOf } from "@bragnan/client/acts";
 import { invoke } from "@tauri-apps/api/core";
 import { make, type Child } from "./dom";
 
@@ -34,6 +35,14 @@ export interface Tools {
   button: (label: string, onclick: () => void, kind?: string, busy?: string) => HTMLButtonElement;
   run: (name: string, args?: Record<string, unknown>, busy?: string) => Promise<void>;
   back: () => void;
+}
+
+/** What a line of the journal is about: a path, or what was done with the mouse or the keyboard. */
+function about({ kind, about }: Work["lines"][number], t: Tools["t"]) {
+  const act = kind === "act" ? actOf(about) : null;
+  return act
+    ? make("small", {}, t(`work.acts.${act.kind}`, { ...act }))
+    : make("bdi", { class: "path" }, about);
 }
 
 /** What is chosen in a list. */
@@ -166,14 +175,18 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
             {},
             make("h2", {}, t("work.hands")),
             make("small", {}, t("work.handsHelp", { minutes: String(look.screen_minutes) })),
+            look.screen === "here" && make("small", {}, t("work.handsHere")),
             look.hands_note !== null && make("p", { class: "careful" }, t(`work.${look.hands_note}`)),
             look.hands_note !== "handsMac" &&
               look.hands_note !== "handsFirst" &&
               choice(
                 t("work.hands"),
                 look.hands ?? "off",
-                // Somebody is always asked.
-                [["off", t("work.asks.off")], ...asks.filter(([ask]) => ask !== "never")],
+                // Somebody is always asked, and where the screen is asked for: each step shows it.
+                [
+                  ["off", t("work.asks.off")],
+                  ...asks.filter(([ask]) => ask === "here" || (ask === "app" && look.screen !== "here")),
+                ],
                 (ask) => void run("work_hands", { id, ask: ask === "off" ? null : ask }),
               ),
           ),
@@ -196,7 +209,7 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
                 {},
                 make("span", {}, `${t(`work.did.${l.kind}`)} · ${t(`work.outcomes.${l.outcome}`)}`),
                 make("time", { dateTime: l.at }, when.format(new Date(l.at))),
-                l.about !== "" && make("bdi", { class: "path" }, l.about),
+                l.about !== "" && about(l, t),
               ),
             ),
           )

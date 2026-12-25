@@ -4,6 +4,7 @@
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
+use bragnan_computer::answer::Failed;
 use serde::Serialize;
 use tauri::{AppHandle, LogicalPosition, Manager as _, WebviewUrl, WebviewWindowBuilder};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt as _, Shortcut};
@@ -17,7 +18,9 @@ pub const BAND: &str = "hands";
 const STOPS: &str = "Control+Alt+B";
 /// It leaves this long after the last thing that was done.
 const STAYS: Duration = Duration::from_secs(60);
-const SIZE: (f64, f64) = (460.0, 60.0);
+const SIZE: (f64, f64) = (580.0, 60.0);
+/// Its page takes less than this to show its button.
+const DRAWS: Duration = Duration::from_secs(8);
 
 #[derive(Default)]
 pub struct Band(Mutex<Option<Uses>>);
@@ -30,6 +33,8 @@ struct Uses {
     last: Instant,
     /// Whether [`STOPS`] works: another program may have these keys, and on Wayland none may listen to them.
     keys: bool,
+    /// Whether its page showed what it says and its button.
+    drawn: bool,
 }
 
 fn uses(app: &AppHandle) -> &Mutex<Option<Uses>> {
@@ -62,7 +67,12 @@ pub fn shows(app: &AppHandle, id: &str, host: &str, at: (i32, i32)) -> tauri::Re
                 window.show()?;
                 window::tell_page(app, BAND);
             }
-            None => build(app, at)?,
+            None => {
+                if let Some(uses) = held(uses(app)).as_mut() {
+                    uses.drawn = false;
+                }
+                build(app, at)?;
+            }
         }
         return Ok(());
     }
@@ -73,6 +83,7 @@ pub fn shows(app: &AppHandle, id: &str, host: &str, at: (i32, i32)) -> tauri::Re
         host: host.to_owned(),
         last: Instant::now(),
         keys,
+        drawn: false,
     });
     if let Err(e) = build(app, at) {
         leaves(app);
@@ -107,10 +118,25 @@ fn place(app: &AppHandle, (x, y): (i32, i32)) -> tauri::Result<Option<LogicalPos
     }))
 }
 
-/// Whether the person can see it: nothing is done with their mouse otherwise.
-pub fn there(app: &AppHandle) -> bool {
-    app.get_webview_window(BAND)
-        .is_some_and(|w| w.is_visible().unwrap_or(false) && !w.is_minimized().unwrap_or(true))
+/// Waits until the person can see it and its button: nothing is done with their mouse otherwise.
+pub async fn there(app: &AppHandle) -> Result<(), Failed> {
+    let since = Instant::now();
+    loop {
+        // They took the mouse back meanwhile.
+        let drawn = held(uses(app)).as_ref().ok_or(Failed::Stopped)?.drawn;
+        let seen = app
+            .get_webview_window(BAND)
+            .is_some_and(|w| w.is_visible().unwrap_or(false) && !w.is_minimized().unwrap_or(true));
+        if drawn && seen {
+            return Ok(());
+        }
+        if since.elapsed() > DRAWS {
+            return Err(Failed::System {
+                said: "the band that says it could not be shown".into(),
+            });
+        }
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
 }
 
 fn build(app: &AppHandle, at: (i32, i32)) -> tauri::Result<()> {
@@ -118,7 +144,6 @@ fn build(app: &AppHandle, at: (i32, i32)) -> tauri::Result<()> {
     let mut builder = WebviewWindowBuilder::new(app, BAND, WebviewUrl::App("hands.html".into()))
         .title(TITLE)
         .inner_size(width, height)
-        .resizable(false)
         .decorations(false)
         .always_on_top(true)
         .visible_on_all_workspaces(true)
@@ -127,6 +152,14 @@ fn build(app: &AppHandle, at: (i32, i32)) -> tauri::Result<()> {
         .focused(false)
         .focusable(false)
         .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny);
+    // GTK gives a window that cannot be resized the height it likes, which is not this one.
+    builder = if cfg!(target_os = "linux") {
+        builder
+            .min_inner_size(width, height)
+            .max_inner_size(width, height)
+    } else {
+        builder.resizable(false)
+    };
     if let Some(at) = place(app, at)? {
         builder = builder.position(at.x, at.y);
     }
@@ -185,6 +218,14 @@ pub fn hands(app: AppHandle) -> Option<Says> {
         host: uses.host,
         keys: uses.keys.then_some("Ctrl+Alt+B"),
     })
+}
+
+/// The page shows it.
+#[tauri::command]
+pub fn hands_shown(app: AppHandle) {
+    if let Some(uses) = held(uses(&app)).as_mut() {
+        uses.drawn = true;
+    }
 }
 
 #[tauri::command]

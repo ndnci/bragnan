@@ -154,6 +154,15 @@
       "other": "Bir əmr",
       "act": "Siçan və klaviatura"
     },
+    "acts": {
+      "press": "“{name}” düyməsini bas",
+      "click": "“{name}” üzərinə kliklə",
+      "fill": "“{name}” sahəsinə yaz",
+      "type": "Mətn yaz",
+      "keys": "{keys} düymələrini bas",
+      "down": "Aşağı sürüşdür",
+      "up": "Yuxarı sürüşdür"
+    },
     "outcomes": {
       "done": "tamamlandı",
       "begins": "başladı",
@@ -164,6 +173,7 @@
     "hands": "Siçan və klaviatura",
     "handsHelp": "Sizin istəyinizlə qarşınızdakı pəncərədə düymələri basır, sahələri doldurur və sürüşdürür. Həmişə soruşulursunuz: bəli cavabınız bir sorğu üçün, ən çoxu {minutes} dəqiqə etibarlıdır. Siçanı hərəkət etdirdikdə dayanır. Heç vaxt parol sahəsinə yazmır, parol menecerlərindən, terminallardan, sisteminizin suallarından və Bragnanın özündən kənarda qalır.",
     "handsFirst": "Əvvəlcə ekrana icazə verin: o, yalnız gördüklərindən istifadə edir.",
+    "handsHere": "Ekran üçün sual bu kompüterdə verilir. Bunun üçün də belədir: hər addım ekranı göstərir.",
     "handsMac": "Hələ macOS-da deyil: macOS imzalanmamış tətbiqin hər yeniləməsində bu icazəni unudur.",
     "handsWayland": "Bu sistemdə sınaqdadır: o, yalnız proqramların ekran oxuyuculara təklif etdiklərini basır və doldurur. Siçanı hərəkət etdirə bilməz, sərbəst yaza da bilməz. Digər pəncərələr Bragnanın kompüterinizdən istifadə etdiyini deyən lentin üstündə ola bilər: saatın yanındakı işarə onu həmişə dayandırır."
   },

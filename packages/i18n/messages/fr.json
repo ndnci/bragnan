@@ -4551,6 +4551,10 @@
       "app": "vous demande dans Bragnan à chaque fois",
       "never": "ne demande pas à chaque fois"
     },
+    "askOnce": {
+      "here": "vous demande sur l’ordinateur, une fois par demande",
+      "app": "vous demande dans Bragnan, une fois par demande"
+    },
     "disconnect": "Déconnecter",
     "disconnectAsk": "Déconnecter {name} ? Ce qui s’y passe s’arrête, et votre assistant ne peut plus l’atteindre. Vous pouvez le reconnecter plus tard.",
     "disconnected": "{name} est déconnecté.",
@@ -4571,6 +4575,15 @@
       "run": "Lancer un programme",
       "look": "Regarder l’écran",
       "act": "Souris et clavier"
+    },
+    "acts": {
+      "press": "Appuyer sur « {name} »",
+      "click": "Cliquer sur « {name} »",
+      "fill": "Écrire dans « {name} »",
+      "type": "Écrire un texte",
+      "keys": "Appuyer sur {keys}",
+      "down": "Faire défiler vers le bas",
+      "up": "Faire défiler vers le haut"
     },
     "outcomes": {
       "working": "En cours",

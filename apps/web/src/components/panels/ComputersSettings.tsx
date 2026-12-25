@@ -1,5 +1,6 @@
 "use client";
 
+import { actOf } from "@bragnan/client/acts";
 import { Alert, Button, SegmentedControl, TextInput } from "@mantine/core";
 import {
   IconArrowLeft,
@@ -231,8 +232,20 @@ function Rights({ computer: c }: { computer: Computer }) {
               ask={t(`ask.${p.ask}`)}
             />
           ))}
-          {screen && <Right icon={IconEye} what={t("screen")} ask={t(`ask.${screen}`)} />}
-          {hands && <Right icon={IconMouse} what={t("hands")} ask={t(`ask.${hands}`)} />}
+          {screen && (
+            <Right
+              icon={IconEye}
+              what={t("screen")}
+              ask={t(screen === "never" ? "ask.never" : `askOnce.${screen}`)}
+            />
+          )}
+          {hands && (
+            <Right
+              icon={IconMouse}
+              what={t("hands")}
+              ask={t(hands === "never" ? "ask.never" : `askOnce.${hands}`)}
+            />
+          )}
         </ul>
       )}
       <p className="m-0 text-xs text-muted">{t("chosenThere")}</p>
@@ -301,11 +314,16 @@ function Order({ order: o }: { order: ComputerOrder }) {
   const when = useRelativeTime();
   const go = useUi((s) => s.go);
   const outcome = o.outcome ?? "working";
+  const act = o.kind === "act" ? actOf(o.about) : null;
   return (
     <li className="flex flex-wrap items-start justify-between gap-2 py-2">
       <span className="min-w-0 flex-[1_1_260px]">
         <span className="block text-[13px]">{t.has(`did.${o.kind}`) ? t(`did.${o.kind}`) : o.kind}</span>
-        <Path>{o.about}</Path>
+        {act ? (
+          <span className="block text-xs [overflow-wrap:anywhere]">{t(`acts.${act.kind}`, { ...act })}</span>
+        ) : (
+          <Path>{o.about}</Path>
+        )}
         <span className="block text-xs text-muted">
           {when(o.created_at)}
           {o.approved && ` · ${t("approved")}`}

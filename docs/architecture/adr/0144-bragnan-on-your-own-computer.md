@@ -76,6 +76,8 @@ instruction, and its size is limited.
 - A request stopped in the app lets go of its order, and the computer stops it. Whoever waits for an order says so
   every few seconds: without that, it is not given, and one that was given is let go. A worker that dies leaves nothing
   to be done later on somebody's computer.
+- A program that starts says so. What the one before it had taken and not answered is closed: it is not known whether it was
+  done, and it holds back nothing. A connection that opens again is not a start: what was taken goes on.
 - The app says what each computer allows, whether it answers, and what was asked of it for 90 days, without the content
   of files. It disconnects it, from the phone too: ending the session closes the stream at once.
 - The computer keeps a journal of its own. Each line holds the hash of the one before and the end is kept apart: a line

@@ -38519,6 +38519,10 @@
           "rights": {
             "$ref": "#/components/schemas/ComputerRights"
           },
+          "starts": {
+            "type": "boolean",
+            "description": "Its program has just started: it will never answer the orders that were taken before."
+          },
           "system": {
             "type": "string",
             "description": "`linux`, `macos` or `windows`."

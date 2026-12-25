@@ -4551,6 +4551,10 @@
       "app": "her seferinde Bragnan'da size sorar",
       "never": "her seferinde sormaz"
     },
+    "askOnce": {
+      "here": "bilgisayarda size sorar, her istek için bir kez",
+      "app": "Bragnan’da size sorar, her istek için bir kez"
+    },
     "disconnect": "Bağlantıyı kesin",
     "disconnectAsk": "{name} bağlantısı kesilsin mi? Orada olanlar durur ve asistanınız ona artık ulaşamaz. Daha sonra tekrar bağlayabilirsiniz.",
     "disconnected": "{name} bağlantısı kesildi.",
@@ -4571,6 +4575,15 @@
       "run": "Bir program başlat",
       "look": "Ekrana bakın",
       "act": "Fare ve klavye"
+    },
+    "acts": {
+      "press": "“{name}” öğesine basma",
+      "click": "“{name}” öğesine tıklama",
+      "fill": "“{name}” alanına yazma",
+      "type": "Bir metin yazma",
+      "keys": "{keys} tuşlarına basma",
+      "down": "Aşağı kaydırma",
+      "up": "Yukarı kaydırma"
     },
     "outcomes": {
       "working": "Devam ediyor",

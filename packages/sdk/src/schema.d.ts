@@ -11941,6 +11941,8 @@ export interface components {
         ComputerTold: {
             paused: boolean;
             rights: components["schemas"]["ComputerRights"];
+            /** @description Its program has just started: it will never answer the orders that were taken before. */
+            starts?: boolean;
             /** @description `linux`, `macos` or `windows`. */
             system: string;
             version: string;

@@ -93,7 +93,10 @@ fn main() {
                         return;
                     }
                     if band::stops(keys) {
-                        work::take_back(app);
+                        // Not here: it gives the keys back, and what listens to the keyboard on Linux is what
+                        // waits for this to end. Both would wait for ever.
+                        let app = app.clone();
+                        tauri::async_runtime::spawn_blocking(move || work::take_back(&app));
                     } else {
                         shortcut::talk(app);
                     }
@@ -126,6 +129,7 @@ fn main() {
             work::answer,
             band::hands,
             band::hands_off,
+            band::hands_shown,
         ])
         .setup(|app| Ok(start(app.handle())?))
         .build(tauri::generate_context!());

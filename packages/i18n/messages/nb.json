@@ -4551,6 +4551,10 @@
       "app": "spør deg i Bragnan hver gang",
       "never": "spør ikke hver gang"
     },
+    "askOnce": {
+      "here": "spør deg på datamaskinen, én gang per forespørsel",
+      "app": "spør deg i Bragnan, én gang per forespørsel"
+    },
     "disconnect": "Koble fra",
     "disconnectAsk": "Koble fra {name}? Det som foregår der stopper, og assistenten din kan ikke lenger nå den. Du kan koble den til igjen senere.",
     "disconnected": "{name} er frakoblet.",
@@ -4571,6 +4575,15 @@
       "run": "Start et program",
       "look": "Se på skjermen",
       "act": "Mus og tastatur"
+    },
+    "acts": {
+      "press": "Trykk på «{name}»",
+      "click": "Klikk på «{name}»",
+      "fill": "Skriv i «{name}»",
+      "type": "Skriv en tekst",
+      "keys": "Trykk på {keys}",
+      "down": "Rull ned",
+      "up": "Rull opp"
     },
     "outcomes": {
       "working": "Pågår",

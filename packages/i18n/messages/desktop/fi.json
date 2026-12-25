@@ -154,6 +154,15 @@
       "other": "Käsky",
       "act": "Hiiri ja näppäimistö"
     },
+    "acts": {
+      "press": "Paina ”{name}”",
+      "click": "Klikkaa ”{name}”",
+      "fill": "Kirjoita kohtaan ”{name}”",
+      "type": "Kirjoita teksti",
+      "keys": "Paina {keys}",
+      "down": "Vieritä alas",
+      "up": "Vieritä ylös"
+    },
     "outcomes": {
       "done": "valmis",
       "begins": "aloitettu",
@@ -164,6 +173,7 @@
     "hands": "Hiiri ja näppäimistö",
     "handsHelp": "Se painaa painikkeita, täyttää kenttiä ja vierittää edessä olevassa ikkunassa, mitä pyydät. Sinulta kysytään aina: kyllä-vastauksesi on voimassa yhden pyynnön ajan, enintään {minutes} minuuttia. Se pysähtyy, kun liikutat hiirtä. Se ei koskaan kirjoita salasanakenttään, ja pysyy poissa salasanojen hallinnoista, päätteistä, järjestelmäsi kysymyksistä ja Bragnanista itsestään.",
     "handsFirst": "Salli ensin näyttö: se käyttää vain sitä, mitä se näkee.",
+    "handsHere": "Näytöstä kysytään tällä tietokoneella. Niin myös tästä: jokainen vaihe näyttää näytön.",
     "handsMac": "Ei vielä macOS:llä: macOS unohtaa tämän luvan aina, kun allekirjoittamaton sovellus päivitetään.",
     "handsWayland": "Kokeilussa tässä järjestelmässä: se painaa ja täyttää vain ne, joita ohjelmat tarjoavat ruudunlukijoille. Se ei voi liikuttaa hiirtä eikä kirjoittaa vapaasti. Muut ikkunat saattavat olla palkin päällä, jossa lukee 'Bragnan käyttää tietokonettasi': kellon vieressä oleva kuvake pysäyttää sen aina."
   },

@@ -113,11 +113,12 @@ is typed in it: it could be a password field.
 
 ### Seen, and stopped at once
 
-A band stays above the windows while it happens and for a minute after: who does it, and **Stop**. Ctrl+Alt+B does the same
-from any program. It is on the screen that is worked on, and nothing is done when it does not show. There is one mouse for all
-the instances of a computer: one act at a time, and none while a question waits for its person. Stopping ends the text being written, forgets the acceptance, and the
-assistant is told not to go on. The journals say "press “Send”" or "write 40 characters", never the text itself; the text is in
-the steps of the request, like all that the assistant writes.
+A band stays above the windows while it happens and for a minute after: who does it, and **Stop**. Nothing is pressed or
+written before its page has said that the button is on the screen. Ctrl+Alt+B does the same from any program. It is on
+the screen that is worked on, and nothing is done when it does not show. There is one mouse for all the instances of a
+computer: one act at a time, and none while a question waits for its person. Stopping ends the text being written,
+forgets the acceptance, and the assistant is told not to go on. The journals say "press “Send”" or "write 40
+characters", never the text itself; the text is in the steps of the request, like all that the assistant writes.
 
 ### Where it works
 

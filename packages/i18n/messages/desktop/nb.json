@@ -154,6 +154,15 @@
       "other": "En ordre",
       "act": "Mus og tastatur"
     },
+    "acts": {
+      "press": "Trykk på «{name}»",
+      "click": "Klikk på «{name}»",
+      "fill": "Skriv i «{name}»",
+      "type": "Skriv en tekst",
+      "keys": "Trykk på {keys}",
+      "down": "Rull ned",
+      "up": "Rull opp"
+    },
     "outcomes": {
       "done": "ferdig",
       "begins": "startet",
@@ -164,6 +173,7 @@
     "hands": "Mus og tastatur",
     "handsHelp": "Den trykker på knapper, fyller ut felt og ruller i vinduet foran, for det du ber om. Du blir alltid spurt: ditt ja gjelder for én forespørsel, {minutes} minutter maks. Den stopper når du beveger musen. Den skriver aldri i et passordfelt, og holder seg unna passordbehandlere, terminaler, spørsmålene fra systemet og Bragnan selv.",
     "handsFirst": "Tillat skjermen først: den bruker bare det den ser.",
+    "handsHere": "For skjermen stilles spørsmålet på denne datamaskinen. Det gjelder også dette: hvert trinn viser skjermen.",
     "handsMac": "Ikke på macOS ennå: macOS glemmer denne tillatelsen ved hver oppdatering av en app som ikke er signert.",
     "handsWayland": "På prøve på dette systemet: det trykker og fyller kun inn det programmer tilbyr til skjermlesere. Det kan verken flytte musen eller skrive fritt. Andre vinduer kan være over båndet som sier at Bragnan bruker datamaskinen din: ikonet ved klokken stopper det alltid."
   },

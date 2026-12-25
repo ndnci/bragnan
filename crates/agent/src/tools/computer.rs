@@ -148,8 +148,10 @@ fn allowed(c: &Computer) -> String {
         .rights
         .screen
         .map(|ask| format!("- see the screen: {}", ask_words(ask)));
-    let hands = c.rights.hands.filter(|_| c.rights.screen.is_some());
-    let hands = hands.map(|ask| format!("- use the mouse and the keyboard: {}", ask_words(ask)));
+    let hands = c
+        .rights
+        .asks_for_hands()
+        .map(|ask| format!("- use the mouse and the keyboard: {}", ask_words(ask)));
     let lines: Vec<String> = folders.chain(programs).chain(screen).chain(hands).collect();
     if lines.is_empty() {
         "- nothing yet: the person chooses it on the computer itself".to_owned()
@@ -1022,6 +1024,7 @@ async fn wait(ctx: &ToolCtx, computer: Uuid, order: Uuid) -> Result<Outcome, Too
                     "The computer is busy with another request: nothing was done there.".into(),
                 ));
             }
+            At::Lost => break,
             At::There if last_there.elapsed() > COMES_BACK => break,
             _ => {}
         }

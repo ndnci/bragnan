@@ -4551,6 +4551,10 @@
       "app": "kysyy sinulta Bragnanissa joka kerta",
       "never": "ei kysy joka kerta"
     },
+    "askOnce": {
+      "here": "kysyy sinulta tietokoneella, kerran jokaista pyyntöä kohden",
+      "app": "kysyy sinulta Bragnanissa, kerran jokaista pyyntöä kohden"
+    },
     "disconnect": "Katkaise yhteys",
     "disconnectAsk": "Katkaistaanko yhteys {name}? Siellä käynnissä oleva toiminta pysähtyy, eikä avustajasi voi enää tavoittaa sitä. Voit yhdistää sen uudelleen myöhemmin.",
     "disconnected": "{name} on irrotettu.",
@@ -4571,6 +4575,15 @@
       "run": "Käynnistä ohjelma",
       "look": "Katso ruutua",
       "act": "Hiiri ja näppäimistö"
+    },
+    "acts": {
+      "press": "Paina ”{name}”",
+      "click": "Klikkaa ”{name}”",
+      "fill": "Kirjoita kohtaan ”{name}”",
+      "type": "Kirjoita teksti",
+      "keys": "Paina {keys}",
+      "down": "Vieritä alas",
+      "up": "Vieritä ylös"
     },
     "outcomes": {
       "working": "Käynnissä",

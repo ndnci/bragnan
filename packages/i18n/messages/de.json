@@ -4551,6 +4551,10 @@
       "app": "fragt dich jedes Mal in Bragnan",
       "never": "fragt nicht jedes Mal"
     },
+    "askOnce": {
+      "here": "fragt dich auf dem Computer, einmal pro Anfrage",
+      "app": "fragt dich in Bragnan, einmal pro Anfrage"
+    },
     "disconnect": "Trennen",
     "disconnectAsk": "{name} trennen? Was dort läuft, wird gestoppt, und dein Assistent kann nicht mehr darauf zugreifen. Du kannst es später wieder verbinden.",
     "disconnected": "{name} ist getrennt.",
@@ -4571,6 +4575,15 @@
       "run": "Programm starten",
       "look": "Auf den Bildschirm geschaut",
       "act": "Maus und Tastatur"
+    },
+    "acts": {
+      "press": "„{name}“ drücken",
+      "click": "Auf „{name}“ klicken",
+      "fill": "In „{name}“ schreiben",
+      "type": "Einen Text schreiben",
+      "keys": "{keys} drücken",
+      "down": "Nach unten scrollen",
+      "up": "Nach oben scrollen"
     },
     "outcomes": {
       "working": "In Bearbeitung",

@@ -4551,6 +4551,10 @@
       "app": "asks you in Bragnan each time",
       "never": "does not ask each time"
     },
+    "askOnce": {
+      "here": "asks you on the computer, once for each request",
+      "app": "asks you in Bragnan, once for each request"
+    },
     "disconnect": "Disconnect",
     "disconnectAsk": "Disconnect {name}? What is going on there stops, and your assistant can no longer reach it. You can connect it again later.",
     "disconnected": "{name} is disconnected.",
@@ -4571,6 +4575,15 @@
       "run": "Start a program",
       "look": "Look at the screen",
       "act": "Mouse and keyboard"
+    },
+    "acts": {
+      "press": "Press “{name}”",
+      "click": "Click on “{name}”",
+      "fill": "Write in “{name}”",
+      "type": "Write a text",
+      "keys": "Press {keys}",
+      "down": "Scroll down",
+      "up": "Scroll up"
     },
     "outcomes": {
       "working": "In progress",

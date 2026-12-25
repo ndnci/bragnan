@@ -4551,6 +4551,10 @@
       "app": "hər dəfə Bragnanda sizdən soruşur",
       "never": "hər dəfə soruşmur"
     },
+    "askOnce": {
+      "here": "sizdən kompüterdə, hər sorğu üçün bir dəfə soruşur",
+      "app": "sizdən Bragnanda, hər sorğu üçün bir dəfə soruşur"
+    },
     "disconnect": "Əlaqəni kəs",
     "disconnectAsk": "{name} ilə əlaqəni kəssin? Orada davam edən işlər dayanacaq və köməkçiniz artıq ona çata bilməyəcək. Daha sonra yenidən qoşa bilərsiniz.",
     "disconnected": "{name} ilə əlaqə kəsildi.",
@@ -4571,6 +4575,15 @@
       "run": "Proqramı işə sal",
       "look": "Ekrana baxın",
       "act": "Siçan və klaviatura"
+    },
+    "acts": {
+      "press": "“{name}” düyməsini bas",
+      "click": "“{name}” üzərinə kliklə",
+      "fill": "“{name}” sahəsinə yaz",
+      "type": "Mətn yaz",
+      "keys": "{keys} düymələrini bas",
+      "down": "Aşağı sürüşdür",
+      "up": "Yuxarı sürüşdür"
     },
     "outcomes": {
       "working": "Davam edir",

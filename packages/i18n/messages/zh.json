@@ -4551,6 +4551,10 @@
       "app": "每次在 Bragnan 中询问您",
       "never": "不每次都询问"
     },
+    "askOnce": {
+      "here": "在计算机上询问您，每个请求一次",
+      "app": "在 Bragnan 中询问您，每个请求一次"
+    },
     "disconnect": "断开连接",
     "disconnectAsk": "断开 {name} 的连接？正在进行的操作将停止，您的助手将无法再访问它。您可以稍后重新连接。",
     "disconnected": "{name} 已断开连接。",
@@ -4571,6 +4575,15 @@
       "run": "启动程序",
       "look": "查看屏幕",
       "act": "鼠标和键盘"
+    },
+    "acts": {
+      "press": "按下“{name}”",
+      "click": "点击“{name}”",
+      "fill": "在“{name}”中填写",
+      "type": "输入文本",
+      "keys": "按下 {keys}",
+      "down": "向下滚动",
+      "up": "向上滚动"
     },
     "outcomes": {
       "working": "进行中",

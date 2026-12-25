@@ -154,6 +154,15 @@
       "other": "Ein Befehl",
       "act": "Maus und Tastatur"
     },
+    "acts": {
+      "press": "„{name}“ drücken",
+      "click": "Auf „{name}“ klicken",
+      "fill": "In „{name}“ schreiben",
+      "type": "Einen Text schreiben",
+      "keys": "{keys} drücken",
+      "down": "Nach unten scrollen",
+      "up": "Nach oben scrollen"
+    },
     "outcomes": {
       "done": "erledigt",
       "begins": "gestartet",
@@ -163,7 +172,8 @@
     },
     "hands": "Maus und Tastatur",
     "handsHelp": "Es drückt Tasten, füllt Felder aus und scrollt im Fenster vor dir, für das, worum du bittest. Du wirst stets gefragt: deine Zustimmung gilt für eine Anfrage, höchstens {minutes} Minuten. Es stoppt, wenn du die Maus bewegst. Es schreibt nie in ein Passwortfeld und hält sich von Passwort-Managern, Terminals, den Fragen deines Systems und Bragnan selbst fern.",
-    "handsFirst": "Erlaube zuerst dem Bildschirm: Es nutzt nur, was es sieht.",
+    "handsFirst": "Erlaube zuerst den Bildschirm: Es nutzt nur, was es sieht.",
+    "handsHere": "Für den Bildschirm wirst du auf diesem Computer gefragt. Dafür auch: Jeder Schritt zeigt den Bildschirm.",
     "handsMac": "Noch nicht auf macOS: macOS vergisst diese Berechtigung bei jedem Update einer nicht signierten App.",
     "handsWayland": "Im Test auf diesem System: Es drückt und füllt nur das aus, was Programme Bildschirmleseprogrammen anbieten. Es kann weder die Maus bewegen noch frei tippen. Andere Fenster können über der Leiste liegen, die sagt, dass Bragnan deinen Computer verwendet: Das Symbol neben der Uhr stoppt es immer."
   },

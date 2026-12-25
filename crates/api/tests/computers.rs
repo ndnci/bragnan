@@ -970,6 +970,51 @@ async fn a_call_that_is_dropped_ends_what_it_runs_there() {
 }
 
 /// A worker that is cut off closes nothing: its order is not done later, and what it held is forgotten.
+/// The app was closed, or updated, while it asked: its question left with it, and the next request does not wait for
+/// an answer that never comes.
+#[tokio::test]
+async fn what_was_left_by_a_program_that_starts_again_holds_nothing_back() {
+    let lab = lab().await;
+    let desk = lab.known().await;
+    let mut tx = lab.db.scoped(lab.me).await.unwrap();
+    computers::connect(&mut tx, desk, Uuid::now_v7()).await.unwrap();
+    tx.commit().await.unwrap();
+    let mut asks = tokio::spawn({
+        let (tool, ctx) = (
+            lab.tools.get(COMPUTER_LOOK).unwrap().clone(),
+            lab.ctx("left", false),
+        );
+        async move { tool.call(ctx, json!({})).await.map(|_| ()).map_err(|e| e.told()) }
+    });
+    lab.until("the order is given", async || !lab.told(desk).await.is_empty())
+        .await;
+    let taken = computers::take(&lab.db, &lab.envelope, lab.me, desk, None).await;
+    assert!(taken.unwrap().is_some());
+    // It is waited for as long as its program may answer.
+    assert!(
+        tokio::time::timeout(Duration::from_secs(2), &mut asks)
+            .await
+            .is_err()
+    );
+
+    let store = Store::new(lab.root.join("bragnan").join("Desk"), &COMPUTER);
+    let there = lab.serve(store, &lab.rights(Ask::Never), true).await;
+    assert_eq!(there.id, desk);
+    let why = tokio::time::timeout(Duration::from_secs(5), asks)
+        .await
+        .expect("it does not wait any more")
+        .unwrap();
+    assert!(why.unwrap_err().contains("not known whether it was done"));
+    lab.ask(COMPUTER_LOOK, json!({})).await.unwrap();
+    let ends: Vec<_> = lab
+        .told(desk)
+        .await
+        .iter()
+        .map(|l| l["outcome"].clone())
+        .collect();
+    assert_eq!(ends, ["done", "no_answer"]);
+}
+
 #[tokio::test]
 async fn an_order_that_nobody_waits_for_is_not_followed() {
     let lab = lab().await;

@@ -22,7 +22,7 @@ use bragnan_paired::http::Client;
 use bragnan_paired::store::Store;
 use serde::Serialize;
 use tauri::async_runtime::JoinHandle;
-use tauri::{AppHandle, Manager as _, WebviewUrl, WebviewWindowBuilder, WindowEvent};
+use tauri::{AppHandle, LogicalSize, Manager as _, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 use tauri_plugin_dialog::DialogExt as _;
 use time::format_description::well_known::Rfc3339;
 use tokio::sync::oneshot;
@@ -214,11 +214,7 @@ impl Person for Here {
         band::shows(&self.app, &self.id, &self.host, last.place())
             .map_err(|e| Failed::System { said: e.to_string() })?;
         tokio::time::sleep(LEAVES).await;
-        if !band::there(&self.app) {
-            return Err(Failed::System {
-                said: "the band that says it could not be shown".into(),
-            });
-        }
+        band::there(&self.app).await?;
         screen::act(last, act).await?;
         tokio::time::sleep(SETTLES).await;
         // It was done, whatever can be seen of it.
@@ -238,24 +234,36 @@ impl Person for Here {
     }
 }
 
+/// As high as the question needs: a yes is given on what was seen whole.
+fn room(question: &Question) -> LogicalSize<f64> {
+    let height = match (&question.said.act, &question.said.text) {
+        (_, Some(_)) => 660.0,
+        (Some(_), None) => 580.0,
+        (None, None) => 480.0,
+    };
+    LogicalSize::new(520.0, height)
+}
+
 /// Shows the first question, or closes the window when there is none.
 fn questions(app: &AppHandle) {
-    let any = !held(&works(app).waiting).is_empty();
+    let first = held(&works(app).waiting).first().map(|w| room(&w.question));
     let shown = app.get_webview_window(QUESTIONS);
-    match (any, shown) {
-        (false, Some(window)) => {
+    match (first, shown) {
+        (None, Some(window)) => {
             window.destroy().ok();
         }
-        (true, Some(window)) => {
+        (Some(size), Some(window)) => {
+            window.set_size(size).ok();
             window::tell_page(app, QUESTIONS);
             window.show().ok();
         }
-        (true, None) => {
+        (Some(size), None) => {
             let Ok(window) =
                 WebviewWindowBuilder::new(app, QUESTIONS, WebviewUrl::App("question.html".into()))
                     .title("Bragnan")
-                    .inner_size(520.0, 460.0)
-                    .min_inner_size(360.0, 320.0)
+                    .inner_size(size.width, size.height)
+                    .min_inner_size(360.0, 400.0)
+                    .prevent_overflow()
                     .always_on_top(true)
                     .center()
                     .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
@@ -273,7 +281,7 @@ fn questions(app: &AppHandle) {
                 }
             });
         }
-        (false, None) => {}
+        (None, None) => {}
     }
 }
 
@@ -598,7 +606,7 @@ pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
         screen: rights.screen,
         screen_note: screen_note(),
         screen_minutes: HOLDS.as_secs() / 60,
-        hands: rights.hands,
+        hands: rights.asks_for_hands(),
         hands_note: hands_note(&rights),
         broken,
         lines: journal

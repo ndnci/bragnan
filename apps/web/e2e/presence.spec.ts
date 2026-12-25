@@ -3018,10 +3018,10 @@ test("my computers: connect one, see what it allows there, and disconnect it", a
   await expect(allowed).toContainText("Read and change · asks you on the computer each time");
   await expect(allowed).toContainText("Start this program · asks you in Bragnan each time");
   await expect(allowed.getByRole("listitem").filter({ hasText: "See the screen" })).toContainText(
-    "asks you on the computer each time",
+    "asks you on the computer, once for each request",
   );
   await expect(allowed.getByRole("listitem").filter({ hasText: "Mouse and keyboard" })).toContainText(
-    "asks you in Bragnan each time",
+    "asks you on the computer, once for each request",
   );
   await expect(settings.getByText("Nothing yet.", { exact: true })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/computer.png" });

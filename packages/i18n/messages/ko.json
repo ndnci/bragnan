@@ -4551,6 +4551,10 @@
       "app": "매번 Bragnan에서 물어봄",
       "never": "매번 묻지 않음"
     },
+    "askOnce": {
+      "here": "컴퓨터에서 각 요청마다 한 번씩 묻습니다",
+      "app": "Bragnan에서 각 요청마다 한 번씩 묻습니다"
+    },
     "disconnect": "연결 해제",
     "disconnectAsk": "{name} 연결을 해제할까요? 진행 중인 작업이 중단되고 어시스턴트가 더 이상 접근할 수 없습니다. 나중에 다시 연결할 수 있습니다.",
     "disconnected": "{name} 연결이 해제되었습니다.",
@@ -4571,6 +4575,15 @@
       "run": "프로그램 시작",
       "look": "화면 보기",
       "act": "마우스 및 키보드"
+    },
+    "acts": {
+      "press": "“{name}” 누르기",
+      "click": "“{name}” 클릭",
+      "fill": "“{name}”에 쓰기",
+      "type": "텍스트 쓰기",
+      "keys": "{keys} 누르기",
+      "down": "아래로 스크롤",
+      "up": "위로 스크롤"
     },
     "outcomes": {
       "working": "진행 중",

@@ -34,6 +34,8 @@ async function draw() {
       onclick: () => void invoke("hands_off"),
     }),
   );
+  // Nothing is done with the mouse before the button that stops it is on the screen.
+  requestAnimationFrame(() => requestAnimationFrame(() => void invoke("hands_shown")));
 }
 
 void listen("changed", () => void draw());

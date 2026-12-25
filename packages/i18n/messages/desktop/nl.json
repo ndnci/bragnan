@@ -154,6 +154,15 @@
       "other": "Een opdracht",
       "act": "Muis en toetsenbord"
     },
+    "acts": {
+      "press": "Op “{name}” drukken",
+      "click": "Op “{name}” klikken",
+      "fill": "In “{name}” schrijven",
+      "type": "Een tekst schrijven",
+      "keys": "{keys} indrukken",
+      "down": "Naar beneden scrollen",
+      "up": "Naar boven scrollen"
+    },
     "outcomes": {
       "done": "gedaan",
       "begins": "gestart",
@@ -164,6 +173,7 @@
     "hands": "Muis en toetsenbord",
     "handsHelp": "Het drukt op knoppen, vult velden in en scrollt in het venster ervoor, voor wat je vraagt. Er wordt altijd gevraagd: jouw ja geldt voor één verzoek, maximaal {minutes} minuten. Het stopt wanneer je de muis beweegt. Het schrijft nooit in een wachtwoordveld en blijft uit wachtwoordbeheerders, terminals, de vragen van je systeem en Bragnan zelf.",
     "handsFirst": "Sta eerst het scherm toe: het gebruikt alleen wat het ziet.",
+    "handsHere": "Voor het scherm wordt de vraag op deze computer gesteld. Hiervoor ook: elke stap toont het scherm.",
     "handsMac": "Nog niet op macOS: macOS vergeet deze toestemming bij elke update van een app die niet is ondertekend.",
     "handsWayland": "Op proef op dit systeem: het drukt alleen in en vult in wat programma's aan schermlezers aanbieden. Het kan de muis niet verplaatsen noch vrij typen. Andere vensters kunnen over de balk liggen die zegt dat Bragnan jouw computer gebruikt: het pictogram bij de klok stopt het altijd."
   },

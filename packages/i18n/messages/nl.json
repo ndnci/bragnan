@@ -4551,6 +4551,10 @@
       "app": "vraagt je elke keer in Bragnan",
       "never": "vraagt niet elke keer"
     },
+    "askOnce": {
+      "here": "vraagt je op de computer, eenmaal per verzoek",
+      "app": "vraagt je in Bragnan, eenmaal per verzoek"
+    },
     "disconnect": "Verbinding verbreken",
     "disconnectAsk": "{name} verbreken? Wat daar gebeurt stopt en je assistent kan er niet meer bij. Je kunt later opnieuw verbinding maken.",
     "disconnected": "{name} is verbroken.",
@@ -4571,6 +4575,15 @@
       "run": "Programma starten",
       "look": "Naar het scherm kijken",
       "act": "Muis en toetsenbord"
+    },
+    "acts": {
+      "press": "Op “{name}” drukken",
+      "click": "Op “{name}” klikken",
+      "fill": "In “{name}” schrijven",
+      "type": "Een tekst schrijven",
+      "keys": "{keys} indrukken",
+      "down": "Naar beneden scrollen",
+      "up": "Naar boven scrollen"
     },
     "outcomes": {
       "working": "Bezig",

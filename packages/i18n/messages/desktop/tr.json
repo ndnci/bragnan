@@ -154,6 +154,15 @@
       "other": "Bir emir",
       "act": "Fare ve klavye"
     },
+    "acts": {
+      "press": "“{name}” öğesine basma",
+      "click": "“{name}” öğesine tıklama",
+      "fill": "“{name}” alanına yazma",
+      "type": "Bir metin yazma",
+      "keys": "{keys} tuşlarına basma",
+      "down": "Aşağı kaydırma",
+      "up": "Yukarı kaydırma"
+    },
     "outcomes": {
       "done": "tamamlandı",
       "begins": "başlatıldı",
@@ -164,6 +173,7 @@
     "hands": "Fare ve klavye",
     "handsHelp": "Önünüzdeki pencerede düğmelere basar, alanları doldurur ve kaydırma yapar, sizin istediğiniz için. Her zaman sorulur: evetiniz bir istek için geçerlidir, en fazla {minutes} dakika. Fareyi hareket ettirdiğinizde durur. Asla bir parola alanına yazmaz ve parola yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur.",
     "handsFirst": "Önce ekrana izin verin: yalnızca gördüklerini kullanır.",
+    "handsHere": "Ekran için soru bu bilgisayarda sorulur. Bunun için de öyle: her adım ekranı gösterir.",
     "handsMac": "Henüz macOS'ta değil: macOS, imzalanmamış bir uygulamanın her güncellemesinde bu izni unutur.",
     "handsWayland": "Bu sistemde deneme aşamasında: yalnızca programların ekran okuyuculara sunduğu şeylere basar ve doldurur. Fareyi hareket ettiremez veya serbestçe yazamaz. Diğer pencereler, Bragnan'ın bilgisayarınızı kullandığını söyleyen bandın üzerinde olabilir: saatin yanındaki simge onu her zaman durdurur."
   },

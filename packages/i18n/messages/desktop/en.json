@@ -154,6 +154,15 @@
       "other": "An order",
       "act": "Mouse and keyboard"
     },
+    "acts": {
+      "press": "Press “{name}”",
+      "click": "Click on “{name}”",
+      "fill": "Write in “{name}”",
+      "type": "Write a text",
+      "keys": "Press {keys}",
+      "down": "Scroll down",
+      "up": "Scroll up"
+    },
     "outcomes": {
       "done": "done",
       "begins": "started",
@@ -164,6 +173,7 @@
     "hands": "Mouse and keyboard",
     "handsHelp": "It presses buttons, fills in fields and scrolls in the window in front, for what you ask. You are always asked: your yes holds for one request, {minutes} minutes at most. It stops when you move the mouse. It never writes in a password field, and stays out of password managers, terminals, the questions of your system and Bragnan itself.",
     "handsFirst": "Allow the screen first: it only uses what it sees.",
+    "handsHere": "For the screen, you are asked on this computer. So you are for this: each step shows the screen.",
     "handsMac": "Not on macOS yet: macOS forgets this permission at each update of an app that is not signed.",
     "handsWayland": "On trial on this system: it only presses and fills in what programs offer to screen readers. It can neither move the mouse nor type freely. Other windows may be over the band that says Bragnan is using your computer: the icon by the clock always stops it."
   },

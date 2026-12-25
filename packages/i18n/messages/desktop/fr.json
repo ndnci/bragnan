@@ -154,6 +154,15 @@
       "other": "Une commande",
       "act": "Souris et clavier"
     },
+    "acts": {
+      "press": "Appuyer sur « {name} »",
+      "click": "Cliquer sur « {name} »",
+      "fill": "Écrire dans « {name} »",
+      "type": "Écrire un texte",
+      "keys": "Appuyer sur {keys}",
+      "down": "Faire défiler vers le bas",
+      "up": "Faire défiler vers le haut"
+    },
     "outcomes": {
       "done": "fait",
       "begins": "commencé",
@@ -164,6 +173,7 @@
     "hands": "Souris et clavier",
     "handsHelp": "Il appuie sur les boutons, remplit les champs et fait défiler la fenêtre devant vous, pour ce que vous demandez. On vous demande toujours : votre oui vaut pour une requête, {minutes} minutes au maximum. Il s’arrête lorsque vous bougez la souris. Il n’écrit jamais dans un champ de mot de passe et reste à l’écart des gestionnaires de mots de passe, des terminaux, des questions de votre système et de Bragnan lui-même.",
     "handsFirst": "Autorisez d’abord l’écran : il n’utilise que ce qu’il voit.",
+    "handsHere": "Pour l’écran, la question est posée sur cet ordinateur. Pour ceci aussi : chaque étape montre l’écran.",
     "handsMac": "Pas encore sur macOS : macOS oublie cette autorisation à chaque mise à jour d’une app non signée.",
     "handsWayland": "En essai sur ce système : il ne fait qu’appuyer et remplir ce que les programmes proposent aux lecteurs d’écran. Il ne peut ni déplacer la souris ni taper librement. D’autres fenêtres peuvent se trouver au-dessus de la bande indiquant que Bragnan utilise votre ordinateur : l’icône près de l’horloge l’arrête toujours."
   },

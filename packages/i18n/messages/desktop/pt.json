@@ -154,6 +154,15 @@
       "other": "Um comando",
       "act": "Rato e teclado"
     },
+    "acts": {
+      "press": "Premir “{name}”",
+      "click": "Clicar em “{name}”",
+      "fill": "Escrever em “{name}”",
+      "type": "Escrever um texto",
+      "keys": "Premir {keys}",
+      "down": "Deslocar para baixo",
+      "up": "Deslocar para cima"
+    },
     "outcomes": {
       "done": "concluído",
       "begins": "iniciado",
@@ -164,6 +173,7 @@
     "hands": "Rato e teclado",
     "handsHelp": "Ele pressiona botões, preenche campos e rola na janela à sua frente, para o que pedir. Perguntam-lhe sempre: o seu sim vale para um pedido, no máximo {minutes} minutos. Ele para quando move o rato. Nunca escreve num campo de palavra-passe e fica fora de gestores de palavras-passe, terminais, das perguntas do seu sistema e do próprio Bragnan.",
     "handsFirst": "Permita o ecrã primeiro: ele só usa o que vê.",
+    "handsHere": "Para o ecrã, a pergunta é feita neste computador. Para isto também: cada passo mostra o ecrã.",
     "handsMac": "Ainda não no macOS: o macOS esquece essa permissão a cada atualização de uma aplicação que não é assinada.",
     "handsWayland": "Em teste neste sistema: ele apenas pressiona e preenche o que os programas oferecem aos leitores de ecrã. Não pode mover o rato nem digitar livremente. Outras janelas podem estar sobre a faixa que diz que o Bragnan está a usar o seu computador: o ícone ao lado do relógio sempre o interrompe."
   },

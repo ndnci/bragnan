@@ -54,7 +54,8 @@ page, an email, a file. This is known for one request at a time: when you go on 
 page, look at what is asked. Several files that go together are asked in one question.
 
 For the screen, one yes holds for the request you gave it for, 15 minutes at most: helping you often takes several looks. It is
-the same for the mouse and the keyboard, where “not each time” does not exist: you are always asked.
+the same for the mouse and the keyboard, where “not each time” does not exist: you are always asked. When the
+screen is asked for on the computer, so are they: each step shows the screen.
 
 ## What it can do
 
