@@ -30,7 +30,13 @@
  * must have it (WCAG 1.4.4).
  */
 @media (pointer: coarse) {
-  :is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]) {
+  :is(input, textarea, select):not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="color"],
+    [type="file"]
+  ) {
     font-size: 16px !important;
   }
 }
@@ -289,6 +295,24 @@ html:root[data-mantine-color-scheme="dark"] {
 }
 .panel-sections::-webkit-scrollbar {
   display: none;
+}
+/* A section in the list of a phone (SectionsList). */
+.section-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.section-row:active {
+  background: var(--surface-2);
+}
+.section-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 /* What scrolls fades on the side where it goes on (`useFades`). */
 .fades {

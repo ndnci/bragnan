@@ -945,6 +945,11 @@
       "account": "As minhas secções do Bragnan",
       "admin": "Secções de administração"
     },
+    "sections": {
+      "all": "Todas as secções",
+      "search": "Pesquisar uma definição",
+      "none": "Nenhuma definição corresponde."
+    },
     "sandbox": {
       "title": "Sandbox de código",
       "intro": "Onde o assistente executa os programas que escreve, para todos nesta instância. Cada recurso abaixo pode ser desativado a qualquer momento.",
