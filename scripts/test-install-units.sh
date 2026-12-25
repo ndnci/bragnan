@@ -267,6 +267,36 @@ docker run --rm --network none --add-host web:127.0.0.1 -e BRAGNAN_DOMAIN=http:/
 check "Caddy adds the address it saw after what the visitor wrote" grep -qx "seen=198.51.100.66, 127.0.0.1" "$log"
 check "and gives it alone when the visitor wrote none" grep -qxE "seen=,? ?127.0.0.1" "$log"
 
+echo "The images of earlier versions"
+# The function alone, with a docker that has these images and these containers. The job of an update is a container
+# without a project.
+{
+  sed -n '/^old_images() /,/^}/p' deploy/install/install.sh
+  cat <<'EOF'
+project() { echo bragnan; }
+docker() {
+  case "$1" in
+    ps)
+      if [ "$4" = '{{.Image}}' ]; then
+        printf '%s\n' ghcr.io/o/bragnan-server:0.10.0 ghcr.io/o/bragnan-server:0.9.0 ghcr.io/o/bragnan-web:0.8.1
+      else
+        printf '%s\n' "bragnan ghcr.io/o/bragnan-server:0.10.0" " ghcr.io/o/bragnan-server:0.9.0" "second ghcr.io/o/bragnan-web:0.8.1"
+      fi ;;
+    image) printf '%s\n' ghcr.io/o/bragnan-server:0.10.0 ghcr.io/o/bragnan-server:0.9.0 ghcr.io/o/bragnan-sandbox-browser:0.9.0 \
+      ghcr.io/o/bragnan-sandbox-browser:0.8.1 ghcr.io/o/bragnan-web:0.7.0 ghcr.io/o/bragnan-web:0.11.0 ghcr.io/o/bragnan-web:latest \
+      ghcr.io/o/bragnan-web:0.10.0-beta.1 ghcr.io/other/bragnan-web:0.9.0 ghcr.io/o/else:0.9.0 bragnan-server:0.9.0 'postgres:18' '<none>:<none>' ;;
+  esac
+}
+SERVER_CHOSEN="$1" VERSION_CHOSEN=0.10.0
+old_images
+EOF
+} >"$tmp/old-images.sh"
+bash -eu "$tmp/old-images.sh" ghcr.io/o/bragnan-server >"$log" 2>&1
+check "an update lets go of the earlier versions, not of what a container uses or another Bragnan runs" test "$(tr '\n' ' ' <"$log")" = \
+  "ghcr.io/o/bragnan-sandbox-browser:0.9.0 ghcr.io/o/bragnan-web:0.7.0 "
+bash -eu "$tmp/old-images.sh" bragnan-server >"$log" 2>&1
+check "images built on the server stay: nothing could bring them back" test ! -s "$log"
+
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"
 (cd "$tmp/www" && sha256sum install.sh >SHA256SUMS)
