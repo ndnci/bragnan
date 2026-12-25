@@ -12095,6 +12095,7 @@
       "sandbox_build_image": "Forberedelse af et kit",
       "server_backup_nightly": "Start af nattens backup",
       "server_disk": "Måler hvad der fylder disken",
+      "tasks_alone": "Starter opgaverne, der er overladt til Bragnan",
       "tasks_reminders": "Opgavereminders",
       "teaching_follow": "Overvågning af en lille model, der lærer",
       "teaching_write": "Skrivning af eksempler til en lille model",

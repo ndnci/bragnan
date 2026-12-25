@@ -12095,6 +12095,7 @@
       "sandbox_build_image": "Valmistellaan työkalupakkia",
       "server_backup_nightly": "Käynnistetään yön varmuuskopiointi",
       "server_disk": "Mittaus, mikä täyttää levyn",
+      "tasks_alone": "Aloitetaan Bragnanille jääneet tehtävät",
       "tasks_reminders": "Tehtävämuistutukset",
       "teaching_follow": "Seurataan pientä oppivaa mallia",
       "teaching_write": "Kirjoitetaan esimerkkejä pienelle mallille",

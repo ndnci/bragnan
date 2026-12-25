@@ -12095,6 +12095,7 @@
       "sandbox_build_image": "키트 준비 중",
       "server_backup_nightly": "야간 백업을 시작합니다",
       "server_disk": "디스크를 채우는 것을 측정합니다",
+      "tasks_alone": "Bragnan에게 맡겨진 작업을 시작합니다",
       "tasks_reminders": "작업 알림",
       "teaching_follow": "학습 중인 소형 모델을 추적합니다",
       "teaching_write": "소형 모델용 예제를 작성합니다",

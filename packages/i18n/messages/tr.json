@@ -12095,6 +12095,7 @@
       "sandbox_build_image": "Bir kit hazırlama",
       "server_backup_nightly": "Gece yedeklemesini başlatma",
       "server_disk": "Diski dolduran şeyleri ölçme",
+      "tasks_alone": "Bragnan'a bırakılan görevlere başlanıyor",
       "tasks_reminders": "Görev hatırlatıcıları",
       "teaching_follow": "Öğrenen küçük bir modeli takip etme",
       "teaching_write": "Küçük bir model için örnekler yazma",
