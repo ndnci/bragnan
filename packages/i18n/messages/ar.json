@@ -2243,7 +2243,7 @@
       "already": "روابط لهذه الإجابة لا تزال تعمل",
       "mine": "روابط لإجاباتي",
       "mineIntro": "كل رابط من هذه الروابط يُظهر نسخة من إجابة لأي شخص لديه. أوقف الروابط التي لم تعد بحاجة إليها.",
-      "summary": "{count, plural, one {# إجابة} other {# إجابات}} · تم الإنشاء {created} · يتوقف في {expires} · تم الفتح {opened, plural, one {# مرة} other {# مرات}}"
+      "summary": "{count, plural, zero {# إجابة} one {إجابة واحدة} two {إجابتان} few {# إجابات} many {# إجابة} other {# إجابة}} · تم الإنشاء {created} · يتوقف في {expires} · تم الفتح {opened, plural, zero {# مرة} one {مرة واحدة} two {مرتين} few {# مرات} many {# مرة} other {# مرة}}"
     }
   },
   "thread": {
