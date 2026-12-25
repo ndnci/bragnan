@@ -12175,6 +12175,7 @@
       "manager_restart": "Bragnan को पुनरारंभ करना",
       "manager_uninstall": "सर्वर का एक भाग हटाना",
       "manager_update": "Bragnan का अपडेट",
+      "mcp_events": "कनेक्टेड सेवाओं से पूछ रहे हैं कि क्या नया है",
       "memory_embed": "मेमोरी खोज तैयार करना",
       "memory_ingest": "मेमोरी के लिए फ़ाइल पढ़ना",
       "memory_install_model": "मेमोरी खोज मॉडल स्थापित करना",

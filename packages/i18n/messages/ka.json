@@ -12175,6 +12175,7 @@
       "manager_restart": "Bragnan-ის გადატვირთვა",
       "manager_uninstall": "სერვერის ნაწილის წაშლა",
       "manager_update": "Bragnan-ის განახლება",
+      "mcp_events": "დაკავშირებული სერვისების კითხვა, თუ რა არის ახალი",
       "memory_embed": "მეხსიერების ძიების მომზადება",
       "memory_ingest": "ფაილის წაკითხვა მეხსიერებისთვის",
       "memory_install_model": "მეხსიერების ძიების მოდელის დაყენება",

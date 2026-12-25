@@ -12175,6 +12175,7 @@
       "manager_restart": "重启 Bragnan",
       "manager_uninstall": "移除服务器部件",
       "manager_update": "更新 Bragnan",
+      "mcp_events": "询问已连接的服务有什么新内容",
       "memory_embed": "准备记忆搜索",
       "memory_ingest": "为记忆读取文件",
       "memory_install_model": "安装记忆搜索模型",

@@ -12175,6 +12175,7 @@
       "manager_restart": "Bragnan'ı yeniden başlatma",
       "manager_uninstall": "Sunucunun bir bölümünü kaldırma",
       "manager_update": "Bragnan güncellemesi",
+      "mcp_events": "Bağlı hizmetlere neyin yeni olduğunu sorma",
       "memory_embed": "Bellek aramasını hazırlama",
       "memory_ingest": "Bellek için bir dosyayı okuma",
       "memory_install_model": "Bellek arama modelini yükleme",

@@ -12175,6 +12175,7 @@
       "manager_restart": "Bragnan herstarten",
       "manager_uninstall": "Een onderdeel van de server verwijderen",
       "manager_update": "Update van Bragnan",
+      "mcp_events": "Verbonden services vragen wat er nieuw is",
       "memory_embed": "Het geheugenzoeken voorbereiden",
       "memory_ingest": "Een bestand lezen voor het geheugen",
       "memory_install_model": "Het geheugenzoekmodel installeren",

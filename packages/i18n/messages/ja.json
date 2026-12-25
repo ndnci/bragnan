@@ -12175,6 +12175,7 @@
       "manager_restart": "Bragnanを再起動中",
       "manager_uninstall": "サーバーのパーツを削除中",
       "manager_update": "Bragnanのアップデート",
+      "mcp_events": "接続されたサービスに新着情報を問い合わせています",
       "memory_embed": "記憶検索を準備中",
       "memory_ingest": "記憶用にファイルを読み取り中",
       "memory_install_model": "記憶検索モデルをインストール中",

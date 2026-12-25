@@ -12175,6 +12175,7 @@
       "manager_restart": "Käynnistetään Bragnan uudelleen",
       "manager_uninstall": "Poistetaan palvelimen osaa",
       "manager_update": "Bragnanin päivitys",
+      "mcp_events": "Kysytään yhdistetyiltä palveluilta, mitä uutta",
       "memory_embed": "Valmistellaan muistihakua",
       "memory_ingest": "Luetaan tiedostoa muistia varten",
       "memory_install_model": "Asennetaan muistihakumalli",

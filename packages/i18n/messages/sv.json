@@ -12175,6 +12175,7 @@
       "manager_restart": "Startar om Bragnan",
       "manager_uninstall": "Tar bort en del av servern",
       "manager_update": "Uppdatering av Bragnan",
+      "mcp_events": "Frågar anslutna tjänster vad som är nytt",
       "memory_embed": "Förbereder minnessökning",
       "memory_ingest": "Läser en fil för minnet",
       "memory_install_model": "Installerar minnessökningsmodellen",

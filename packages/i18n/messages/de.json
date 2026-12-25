@@ -12175,6 +12175,7 @@
       "manager_restart": "Neustarten von Bragnan",
       "manager_uninstall": "Entfernen eines Serverteils",
       "manager_update": "Update von Bragnan",
+      "mcp_events": "Frage verbundene Dienste, was es Neues gibt",
       "memory_embed": "Vorbereiten der Speichersuche",
       "memory_ingest": "Lesen einer Datei für den Speicher",
       "memory_install_model": "Installieren des Speichersuchmodells",
