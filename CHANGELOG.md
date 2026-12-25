@@ -10,6 +10,10 @@ its Conventional Commits.
 - **Bragnan helps you choose.** In the window of the arrangements, write what you like in your own words, then **Ask Bragnan**: it shows the
   ones that suit you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
 
+### Your requests
+- Your message has one way to copy it instead of two: in its “…” menu, beside “Delete”. In the phone app, the same menu opens with that
+  button or by keeping your finger on the message. The button that copies an answer does not change.
+
 ## 0.12.1 — 2026-12-25
 
 ### Requests that fail
