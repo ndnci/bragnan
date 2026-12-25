@@ -3,21 +3,23 @@
 import { Alert, Button, Loader, Radio } from "@mantine/core";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useId } from "react";
+import { useId, useState } from "react";
 import {
   type SandboxBrowser,
   useInstanceSettings,
+  useRemoveInstanceSetting,
   useSaveInstanceSetting,
   useTrySandboxBrowser,
 } from "@/lib/api";
 import { confirmAction } from "@/lib/confirm";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { useSizes } from "./localModels/Rating";
+import { OptionForm } from "./options/OptionForm";
 import { useNotify } from "./ui";
 
 const AUTO = "auto";
 /** Those this version has words for. */
-const KNOWN = ["full", "light", "chrome", "text"] as const;
+const KNOWN = ["full", "light", "chrome", "text", "own"] as const;
 type Known = (typeof KNOWN)[number];
 const known = (id: string): id is Known => (KNOWN as readonly string[]).includes(id);
 
@@ -27,16 +29,24 @@ export function SandboxBrowsers({ browsers }: { browsers: SandboxBrowser[] }) {
   const names = useTranslations("options.units.browser_engine");
   const notify = useNotify();
   const save = useSaveInstanceSetting();
+  const remove = useRemoveInstanceSetting();
   const title = useId();
-  const unit = (useInstanceSettings().data?.groups ?? [])
-    .flatMap((g) => (g.by_host ? [] : g.settings))
-    .find((u) => u.id === "browser_engine");
+  const settings = (useInstanceSettings().data?.groups ?? []).flatMap((g) => (g.by_host ? [] : g.settings));
+  const unit = settings.find((u) => u.id === "browser_engine");
+  const own = settings.find((u) => u.id === "own_browser");
+  /** The address of one's own browser is being written: to use it once it is there, or only to change it. */
+  const [writing, setWriting] = useState<"use" | "change" | null>(null);
   const shown = browsers.filter((b) => known(b.id));
   // A role that does not set the server, or a host that keeps this to itself.
   if (!unit || shown.length === 0) return null;
   const chosen = unit.fields[0]?.value || AUTO;
   const fits = shown.find((b) => b.recommended);
 
+  const take = (id: string) =>
+    save.mutate(
+      { unit: unit.id, values: { engine: id === AUTO ? null : id } },
+      { onSuccess: () => notify.saved(), onError: notify.error },
+    );
   const choose = async (id: string) => {
     if (id === chosen) return;
     if (
@@ -45,13 +55,33 @@ export function SandboxBrowsers({ browsers }: { browsers: SandboxBrowser[] }) {
         title: t("chromeTitle"),
         message: t("chromeAsk"),
         confirmLabel: t("chromeConfirm"),
+        danger: false,
       }))
     )
       return;
-    save.mutate(
-      { unit: unit.id, values: { engine: id === AUTO ? null : id } },
-      { onSuccess: () => notify.saved(), onError: notify.error },
-    );
+    if (id === "own") {
+      const yes = await confirmAction({
+        title: t("ownTitle"),
+        message: t("ownAsk"),
+        confirmLabel: t("ownConfirm"),
+        danger: false,
+      });
+      if (!yes) return;
+      if (!shown.find((b) => b.id === id)?.place) return setWriting("use");
+    }
+    take(id);
+  };
+  const forget = async () => {
+    const yes = await confirmAction({
+      title: t("ownForgetTitle"),
+      message: t("ownForgetAsk"),
+      confirmLabel: t("ownForget"),
+    });
+    if (yes)
+      remove.mutate(
+        { unit: "own_browser", password: null },
+        { onSuccess: () => notify.saved(), onError: notify.error },
+      );
   };
 
   return (
@@ -74,16 +104,43 @@ export function SandboxBrowsers({ browsers }: { browsers: SandboxBrowser[] }) {
           </div>
           {KNOWN.map((id) => {
             const b = shown.find((x) => x.id === id);
-            return b && <Choice key={id} browser={b} busy={save.isPending} />;
+            return (
+              b && (
+                <Choice
+                  key={id}
+                  browser={b}
+                  busy={save.isPending}
+                  onAddress={
+                    b.place && own?.source === "app"
+                      ? (to) => (to === "change" ? setWriting(to) : void forget())
+                      : undefined
+                  }
+                />
+              )
+            );
           })}
         </div>
       </Radio.Group>
+      <OptionForm
+        setting={writing ? (own ?? null) : null}
+        onSaved={() => writing === "use" && take("own")}
+        onClose={() => setWriting(null)}
+      />
       <Try ready={shown.some((b) => b.used && b.image.state === "ready")} />
     </section>
   );
 }
 
-function Choice({ browser: b, busy }: { browser: SandboxBrowser; busy: boolean }) {
+function Choice({
+  browser: b,
+  busy,
+  onAddress,
+}: {
+  browser: SandboxBrowser;
+  busy: boolean;
+  /** Somebody's own browser has an address, which can be changed here, and forgotten when it is not used. */
+  onAddress?: (to: "change" | "forget") => void;
+}) {
   const t = useTranslations("settings.sandbox.browsers");
   const names = useTranslations("options.units.browser_engine");
   const { bytes } = useSizes();
@@ -117,11 +174,23 @@ function Choice({ browser: b, busy }: { browser: SandboxBrowser; busy: boolean }
       </div>
       <p className="m-0 ps-8 text-xs text-muted">
         {[
-          b.browser,
+          b.place ?? b.browser,
           t("memory", { memory: bytes(b.memory_mb * 2 ** 20) }),
           t("disk", { disk: bytes(b.disk_mb * 2 ** 20) }),
         ].join(" · ")}
       </p>
+      {onAddress && (
+        <div className="flex flex-wrap gap-2 ps-8">
+          <Button size="compact-sm" variant="default" onClick={() => onAddress("change")}>
+            {t("ownAddress")}
+          </Button>
+          {!b.used && (
+            <Button size="compact-sm" variant="subtle" color="red" onClick={() => onAddress("forget")}>
+              {t("ownForget")}
+            </Button>
+          )}
+        </div>
+      )}
       {b.used && b.image.state === "downloading" && (
         <p className="m-0 flex items-center gap-2 ps-8 text-xs text-muted" role="status">
           <Loader size="xs" />

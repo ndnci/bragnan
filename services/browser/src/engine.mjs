@@ -4,16 +4,18 @@
 //   light   Chromium without a window, made for servers
 //   chrome  Google Chrome with a window; its image is made on the server that uses it
 //   text    Lightpanda: it reads and fills in pages, and draws none
+//   own     somebody's own browser, which runs elsewhere (ADR-0154): any image can drive it
 // Everything after `connect` is the same for all of them; `draws` says whether a page can be looked at.
 import { spawn } from "node:child_process";
 import { connect as reach } from "node:net";
 import { chromium } from "playwright-core";
+import { ownBrowser } from "./own.mjs";
 import { SCREEN, startScreen } from "./screen.mjs";
 
 export const VIEWPORT = { width: 1280, height: 800 };
 
 /**
- * @typedef {{ id: string, name: string, draws: boolean, window: boolean }} Engine
+ * @typedef {{ id: string, name: string, draws: boolean, window: boolean, remote?: boolean }} Engine
  * @typedef {{ proxy: string | undefined, locale: string, timezone: string }} Person
  */
 
@@ -23,6 +25,7 @@ const ENGINES = {
   light: { name: "Chromium", draws: true, window: false },
   chrome: { name: "Google Chrome", draws: true, window: true },
   text: { name: "Lightpanda", draws: false, window: false },
+  own: { name: "Chrome", draws: true, window: false, remote: true },
 };
 
 /** The one of this image. @param {string | undefined} id @returns {Engine} */
@@ -96,6 +99,7 @@ async function lightpanda(p) {
 /** Starts the browser of this image. @param {Engine} engine @param {Person} p */
 export async function startBrowser(engine, p) {
   if (engine.id === "text") return lightpanda(p);
+  if (engine.remote) return ownBrowser(process.env.BROWSER_ADDRESS, p.proxy);
   // The time zone is the one of the whole browser, rather than one put on each page.
   const env = { ...process.env, TZ: p.timezone };
   return chromium.launch({
@@ -127,7 +131,7 @@ export function contextOf(engine, locale) {
     acceptDownloads: true,
     viewport: VIEWPORT,
     // The one there is: else a page is told that the screen is as small as the page.
-    ...(engine.window ? { screen: SCREEN } : {}),
+    ...(engine.window || engine.remote ? { screen: SCREEN } : {}),
     serviceWorkers: "block",
     locale,
   });

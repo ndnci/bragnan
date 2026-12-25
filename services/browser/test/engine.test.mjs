@@ -2,7 +2,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { contextOf, engineOf, lightpandaArguments } from "../src/engine.mjs";
-import { versionOf } from "../src/rules.mjs";
+import { addressOf, headFor, hostOf } from "../src/own.mjs";
+import { isInside, keptFrom, siteLists, versionOf } from "../src/rules.mjs";
 
 /** @type {{ engines: { id: string, browser: string, draws: boolean }[] }} */
 const list = JSON.parse(
@@ -35,5 +36,64 @@ describe("the browser of the image", () => {
     expect(after("--timezone")).toBe("Europe/Paris");
     expect(all).toContain("--disable-metrics");
     expect(lightpandaArguments(9222, { ...p, proxy: undefined })).not.toContain("--http-proxy");
+  });
+});
+
+describe("somebody's own browser", () => {
+  it("is where its address says, by the name it answers to", () => {
+    const host = (/** @type {string} */ a) => hostOf(addressOf(a));
+    expect(addressOf("wss://b.example.org/x?token=1")).toEqual({
+      host: "b.example.org",
+      port: 443,
+      tls: true,
+      http: false,
+      path: "/x?token=1",
+    });
+    expect(host("wss://b.example.org/x")).toBe("b.example.org:443");
+    expect(host("http://192.168.1.20:9222")).toBe("192.168.1.20:9222");
+    expect(host("ws://[fd00::2]:9222")).toBe("[fd00::2]:9222");
+    // Chrome refuses every other name.
+    expect(host("http://my-computer:9222")).toBe("localhost:9222");
+    expect(() => addressOf("ftp://b.example.org")).toThrow();
+    expect(() => addressOf(undefined)).toThrow();
+    const head = "GET /x HTTP/1.1\r\nHost: 127.0.0.1:4000\r\nUpgrade: websocket\r\n\r\n";
+    expect(headFor(head, addressOf("wss://b.example.org/x"))).toBe(
+      head.replace("127.0.0.1:4000", "b.example.org:443"),
+    );
+  });
+
+  it("does not visit the network it stands in", () => {
+    for (const ip of [
+      "127.0.0.1",
+      "10.1.2.3",
+      "172.20.0.1",
+      "192.168.1.1",
+      "169.254.169.254",
+      "100.64.0.1",
+      "0.0.0.0",
+    ])
+      expect(isInside(ip), ip).toBe(true);
+    for (const ip of ["::1", "fd00::1", "fe80::1", "::ffff:192.168.1.1"]) expect(isInside(ip), ip).toBe(true);
+    for (const ip of ["93.184.215.14", "172.66.0.1", "2606:4700::1"]) expect(isInside(ip), ip).toBe(false);
+    const all = siteLists("*");
+    for (const url of [
+      "http://localhost:3000/",
+      "http://nas/",
+      "http://box.lan/",
+      "http://[::1]/",
+      "http://0x7f.1/",
+    ])
+      expect(keptFrom(url, all), url).toBe("private_network");
+  });
+
+  it("keeps to the sites that every list allows", () => {
+    expect(keptFrom("https://example.org/", siteLists("*"))).toBeNull();
+    const lists = siteLists("*|example.org,*.shop.example");
+    expect(keptFrom("https://example.org./", lists)).toBeNull();
+    expect(keptFrom("https://a.shop.example/", lists)).toBeNull();
+    expect(keptFrom("https://shop.example/", lists)).toBe("site_not_allowed");
+    expect(keptFrom("https://notexample.org/", lists)).toBe("site_not_allowed");
+    // Nothing said is nothing allowed.
+    expect(keptFrom("https://example.org/", siteLists(undefined))).toBe("site_not_allowed");
   });
 });

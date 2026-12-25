@@ -1059,6 +1059,17 @@ pub const UNITS: &[Unit] = &[
         )
         .or(bragnan_core::browser_engines::AUTO)],
     ),
+    // Where somebody's own one is (ADR-0154). Often with a key in it: it is sealed whole.
+    alone(
+        "own_browser",
+        Group::Limits,
+        &[secret(
+            "address",
+            "BRAGNAN_SANDBOX_OWN_BROWSER",
+            "BRAGNAN_SANDBOX_OWN_BROWSER_FILE",
+        )
+        .required()],
+    ),
     alone(
         "sandbox_workshops",
         Group::Limits,
@@ -1229,7 +1240,8 @@ mod tests {
             let secrets = u.fields.iter().filter(|f| f.kind == Kind::Secret).count();
             // A Telegram, Discord, Viber or Zalo token names its bot, Slack's tokens their app, LINE's
             // their channel, a Google service account key its account, Expo's only goes to Expo,
-            // a key of a scientific source only to that source, and Together's only to Together.
+            // a key of a scientific source only to that source, Together's only to Together, and one's own
+            // browser is an address.
             let named = [
                 "telegram",
                 "discord",
@@ -1242,6 +1254,7 @@ mod tests {
                 "mobile_push",
                 "papers",
                 "together",
+                "own_browser",
             ];
             if secrets > 0 && !named.contains(&u.id) {
                 assert!(u.anchor.is_some(), "{}", u.id);

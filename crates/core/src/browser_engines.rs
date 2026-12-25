@@ -9,8 +9,10 @@ use serde::Deserialize;
 pub const IMAGE: &str = "bragnan-sandbox-browser";
 /// The choice of whoever chose nothing: it follows the server.
 pub const AUTO: &str = "auto";
+/// Somebody's own browser, which runs elsewhere (ADR-0154): it needs an [`Address`].
+pub const OWN: &str = "own";
 /// What a choice is worth: [`AUTO`], then every browser of the list.
-pub const CHOICES: &[&str] = &[AUTO, "full", "light", "chrome", "text"];
+pub const CHOICES: &[&str] = &[AUTO, "full", "light", "chrome", "text", OWN];
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct Engine {
@@ -29,6 +31,56 @@ pub struct Engine {
     pub recommended_from_mb: Option<i64>,
     /// Its image is made on the server from the complete one: its license does not let Bragnan give it away.
     pub made_here: bool,
+    /// It runs elsewhere: what is here only drives it.
+    #[serde(default)]
+    pub remote: bool,
+}
+
+/// Where somebody's own browser lets itself be driven (CDP): `wss://…`, `https://…`, or `ws://…` and `http://…` on a
+/// private network. What follows the host is often a key: it is sent to that browser and never shown.
+#[derive(Clone, PartialEq, Eq)]
+pub struct Address {
+    pub host: String,
+    pub port: u16,
+    pub tls: bool,
+    pub written: String,
+}
+
+impl std::fmt::Debug for Address {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "Address({})", self.place())
+    }
+}
+
+impl Address {
+    pub fn parse(written: &str) -> Option<Self> {
+        let written = written.trim();
+        let url = url::Url::parse(written).ok()?;
+        let tls = match url.scheme() {
+            "wss" | "https" => true,
+            "ws" | "http" => false,
+            _ => return None,
+        };
+        // The driver sends no such thing: they would look taken up, and be lost.
+        if !url.username().is_empty() || url.password().is_some() || url.fragment().is_some() {
+            return None;
+        }
+        Some(Self {
+            host: url.host_str()?.trim_matches(['[', ']']).to_owned(),
+            port: url.port_or_known_default()?,
+            tls,
+            written: written.to_owned(),
+        })
+    }
+
+    /// The part of it that can be shown.
+    pub fn place(&self) -> String {
+        if self.host.contains(':') {
+            format!("[{}]:{}", self.host, self.port)
+        } else {
+            format!("{}:{}", self.host, self.port)
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -106,6 +158,30 @@ mod tests {
         assert_eq!(chosen("text", 64_000).map(|e| e.id.as_str()), Some("text"));
         // Nobody loses the live view without having chosen it.
         assert!(all().iter().all(|e| e.draws || e.recommended_from_mb.is_none()));
+    }
+
+    #[test]
+    fn the_address_of_ones_own_browser_is_read_and_its_key_never_shown() {
+        let of = |a| Address::parse(a).unwrap_or_else(|| panic!("{a}"));
+        let a = of(" wss://browsers.example.org/chrome?token=s3cret ");
+        assert_eq!(
+            (a.host.as_str(), a.port, a.tls),
+            ("browsers.example.org", 443, true)
+        );
+        assert_eq!(a.place(), "browsers.example.org:443");
+        assert!(!format!("{a:?}").contains("s3cret"));
+        assert_eq!(of("http://192.168.1.20:9222").place(), "192.168.1.20:9222");
+        assert_eq!(of("ws://[fd00::2]:9222/devtools").place(), "[fd00::2]:9222");
+        for bad in [
+            "",
+            "192.168.1.20:9222",
+            "ftp://a.example",
+            "http://me:pw@a.example",
+            "wss://",
+        ] {
+            assert_eq!(Address::parse(bad), None, "{bad}");
+        }
+        assert!(all().iter().all(|e| e.remote == (e.id == OWN)));
     }
 
     #[test]

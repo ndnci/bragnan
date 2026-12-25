@@ -167,20 +167,20 @@ async fn reconcile_browsers(
         .app_builds
         .then(|| health.engine_that_draws(sandbox.engine()))
         .flatten();
-    let kept: Vec<&str> = [used, draws]
-        .into_iter()
-        .flatten()
-        .map(|e| e.id.as_str())
-        .collect();
+    let kept: Vec<_> = [used, draws].into_iter().flatten().collect();
+    // One's own browser is driven from the image of another one: that image stays for both.
+    let stays = |id: &str| {
+        bragnan_core::browser_engines::get(id).is_some_and(|e| kept.iter().any(|k| k.image == e.image))
+    };
     let mut all_there = true;
-    for id in &kept {
+    for id in kept.iter().map(|e| e.id.as_str()) {
         let s = sandbox.want_browser(id, true, again).await?;
         tracing::info!(browser = id, state = ?s.state, "sandbox image");
         all_there &= s.state == ImageState::Ready;
     }
     for (id, image) in &health.browsers {
         let there = !matches!(image.state, ImageState::Absent | ImageState::Downloading);
-        if all_there && there && !kept.contains(&id.as_str()) {
+        if all_there && there && !stays(id) {
             let s = sandbox.want_browser(id, false, again).await?;
             tracing::info!(browser = id, state = ?s.state, "sandbox image removed");
         }

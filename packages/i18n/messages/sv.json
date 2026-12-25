@@ -974,7 +974,8 @@
           "full": "Mest accepterad av webbplatser. Du kan se den live och ta över, till exempel för att logga in.",
           "light": "Tar mindre plats på en liten server. Du kan se den live och ta över, men fler webbplatser avvisar den eller visar sidorna annorlunda.",
           "chrome": "Googles egen webbläsare. Några få webbplatser som avvisar de andra accepterar den; för de flesta ändras inget.",
-          "text": "Den snabbaste och tar minst plats. Den läser sidor och fyller i formulär, men visar inget: ingen livevy, inga skärmbilder, och ingen kan ta över för att logga in eller svara på en webbplats som frågar efter en person."
+          "text": "Den snabbaste och tar minst plats. Den läser sidor och fyller i formulär, men visar inget: ingen livevy, inga skärmbilder, och ingen kan ta över för att logga in eller svara på en webbplats som frågar efter en person.",
+          "own": "En som redan körs någon annanstans: Chrome på en av dina datorer, eller en tjänst som hyr ut webbläsare. Webbplatser ser dess adress, inte denna servers. Filer den laddar ner stannar där den är."
         },
         "recommended": "Rekommenderad",
         "recommendedInfo": "Den som passar minnet på denna server.",
@@ -987,6 +988,13 @@
         "chromeTitle": "Använda Google Chrome?",
         "chromeAsk": "Denna server laddar ner det från Google, och Googles användarvillkor gäller. Bragnan får inte distribuera det själv.",
         "chromeConfirm": "Ladda ner och använd",
+        "ownTitle": "Använd din egen webbläsare?",
+        "ownAsk": "Dess sidor går ut via nätverket den är på, inte genom denna servers filter. Den som kör den webbläsaren kan se sidorna som assistenterna för alla här öppnar, och inloggningarna de använder. Den öppnar ett eget privat fönster: vad du har öppet där varken läses eller ändras, och sidor från ditt privata nätverk nekas.",
+        "ownConfirm": "Fortsätt",
+        "ownAddress": "Ändra dess adress",
+        "ownForget": "Glöm dess adress",
+        "ownForgetTitle": "Glöm adressen till din egen webbläsare?",
+        "ownForgetAsk": "Den raderas från denna server, med den nyckel den kan innehålla. Webbläsaren i sig förblir som den är. För att använda den igen skriver du in dess adress igen.",
         "ownImage": "Denna server anger själv namnet på sin webbläsaravbildning (BRAGNAN_SANDBOX_BROWSER_IMAGE), så det finns inget annat att välja här.",
         "try": "Prova",
         "tryLater": "Dess avbildning finns inte på servern än.",
@@ -1491,6 +1499,7 @@
       "invalid_country": "Välj ett land i listan.",
       "auth_failed": "Servern avvisade detta användarnamn och lösenord.",
       "unreachable": "Servern svarade inte på denna adress.",
+      "needs_tls": "Denna adress finns på internet, där andra kan läsa vad som skickas: den måste börja med wss:// eller https://.",
       "tls": "En säker anslutning kunde inte upprättas.",
       "tls_required": "Denna server måste nås med TLS eller STARTTLS.",
       "protocol": "Servern svarade på ett oväntat sätt.",
@@ -10792,7 +10801,19 @@
         "engine_full": "Fullständig webbläsare",
         "engine_light": "Lätt webbläsare",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Endast text"
+        "engine_text": "Endast text",
+        "engine_own": "Din egen webbläsare"
+      },
+      "own_browser": {
+        "name": "Din egen webbläsare",
+        "about": "Var din egen webbläsare finns, när den är den som valts under Vilken webbläsare.",
+        "steps": [
+          "Starta Chrome på den datorn så att den kan styras, med en profil som sparas för detta. Guiden har kommandot för varje system.",
+          "Låt endast denna server nå den, via ett privat nätverk som Tailscale eller WireGuard, eller en SSH-tunnel. Öppna aldrig den porten mot internet: den som når den styr webbläsaren.",
+          "Skriv dess adress här. En tjänst som hyr ut webbläsare ger en som börjar med wss://, med din nyckel i den."
+        ],
+        "address": "Adress",
+        "addressHint": "Till exempel http://192.168.1.20:9222. Den sparas krypterad, och endast dess värd visas därefter."
       },
       "sandbox_programs": {
         "name": "Program och webbläsare",

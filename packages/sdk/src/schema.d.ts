@@ -17124,7 +17124,7 @@ export interface components {
             disk_mb: number;
             /** @description Pages can be watched, photographed and taken over. */
             draws: boolean;
-            /** @description `full`, `light`, `chrome` or `text`. */
+            /** @description `full`, `light`, `chrome`, `text` or `own`. */
             id: string;
             image: components["schemas"]["SandboxBuildImage"];
             /** @description Its image is made on this server, with what it downloads from its makers. */
@@ -17134,8 +17134,12 @@ export interface components {
              * @description The memory it took at most on the pages it was measured with.
              */
             memory_mb: number;
+            /** @description For that one, the host and the port of its address, once it has one: the rest may be a key. */
+            place?: string | null;
             /** @description The one for this server. */
             recommended: boolean;
+            /** @description It runs elsewhere, at an address an administrator gives (ADR-0154). */
+            remote: boolean;
             /** @description The one in use while the browser is on. */
             used: boolean;
         };

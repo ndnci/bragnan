@@ -974,7 +974,8 @@
           "full": "Saytlar tərəfindən ən çox qəbul edilən. Onu canlı izləyə və idarə edə bilərsiniz, məsələn, daxil olmaq üçün.",
           "light": "Kiçik serverdən daha az yer tutur. Onu canlı izləyə və idarə edə bilərsiniz, lakin daha çox sayt onu rədd edir və ya səhifələrini fərqli göstərir.",
           "chrome": "Google-ın öz brauzeri. Digərlərini rədd edən bir neçə sayt onu qəbul edir; əksəriyyət üçün heç nə dəyişmir.",
-          "text": "Ən sürətli və ən az yer tutur. Səhifələri oxuyur və formaları doldurur, lakin heç nə çəkmir: canlı görüntü yox, ekran görüntüləri yox və heç kim daxil olmaq və ya bir şəxs tələb edən sayta cavab vermək üçün idarə edə bilməz."
+          "text": "Ən sürətli və ən az yer tutur. Səhifələri oxuyur və formaları doldurur, lakin heç nə çəkmir: canlı görüntü yox, ekran görüntüləri yox və heç kim daxil olmaq və ya bir şəxs tələb edən sayta cavab vermək üçün idarə edə bilməz.",
+          "own": "Başqa yerdə artıq işləyən bir brauzer: sizin kompüterinizdə Chrome və ya brauzer icarəyə verən xidmət. Saytlar onun ünvanını görür, bu serverin deyil. Onun endirdiyi fayllar olduğu yerdə qalır."
         },
         "recommended": "Tövsiyə olunan",
         "recommendedInfo": "Bu serverin yaddaşına uyğun olan.",
@@ -987,6 +988,13 @@
         "chromeTitle": "Google Chrome istifadə edilsin?",
         "chromeAsk": "Bu server onu Google-dan yükləyir və Google-un xidmət şərtləri ona tətbiq olunur. Bragnan onu özü paylaya bilməz.",
         "chromeConfirm": "Yüklə və istifadə et",
+        "ownTitle": "Öz brauzerinizi istifadə edirsiniz?",
+        "ownAsk": "Onun səhifələri bu serverin filtrindən keçmədən, olduğu şəbəkə vasitəsilə çıxır. Həmin brauzeri idarə edən şəxs buradakı hər kəsin köməkçilərinin açdığı səhifələri və istifadə etdikləri giriş məlumatlarını görə bilər. O, özünün xüsusi pəncərəsini açır: orada açıq olanlar nə oxunur, nə də dəyişdirilir və şəxsi şəbəkənizin səhifələri rədd edilir.",
+        "ownConfirm": "Davam et",
+        "ownAddress": "Ünvanını dəyiş",
+        "ownForget": "Ünvanını unut",
+        "ownForgetTitle": "Öz brauzerinizin ünvanını unutmaq istəyirsiniz?",
+        "ownForgetAsk": "Bu serverdən silinir, ola bilər ki, açarı da saxlayır. Brauzerin özü olduğu kimi qalır. Yenidən istifadə etmək üçün ünvanını yenidən yazın.",
         "ownImage": "Bu server öz brauzerinin şəklini özü adlandırır (BRAGNAN_SANDBOX_BROWSER_IMAGE), ona görə də burada seçmək üçün başqa yoxdur.",
         "try": "Sınayın",
         "tryLater": "Onun şəkli hələ serverdə deyil.",
@@ -1491,6 +1499,7 @@
       "invalid_country": "Siyahıdan bir ölkə seçin.",
       "auth_failed": "Server bu istifadəçi adı və şifrəni rədd etdi.",
       "unreachable": "Server bu ünvana cavab vermədi.",
+      "needs_tls": "Bu ünvan İnternetdədir, burada başqaları ötürülənləri oxuya bilər: wss:// və ya https:// ilə başlamalıdır.",
       "tls": "Təhlükəsiz əlaqə qurula bilmədi.",
       "tls_required": "Bu serverə TLS və ya STARTTLS ilə çatmaq lazımdır.",
       "protocol": "Server gözlənilməz şəkildə cavab verdi.",
@@ -10792,7 +10801,19 @@
         "engine_full": "Tam brauzer",
         "engine_light": "Yüngül brauzer",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Yalnız mətn"
+        "engine_text": "Yalnız mətn",
+        "engine_own": "Öz brauzeriniz"
+      },
+      "own_browser": {
+        "name": "Öz brauzeriniz",
+        "about": "Hansı brauzer altında seçildikdə öz brauzerinizin olduğu yer.",
+        "steps": [
+          "Həmin kompüterdə Chrome-u idarə oluna biləcək şəkildə başlayın, bunun üçün saxlanılan profillə. Təlimat hər sistem üçün əmri ehtiva edir.",
+          "Bu serverə yalnız Tailscale və ya WireGuard kimi xüsusi şəbəkə və ya SSH tuneli vasitəsilə çatmağa icazə verin. Həmin portu heç vaxt İnternetə açmayın: ona çatan hər kəs brauzeri idarə edir.",
+          "Ünvanını buraya yazın. Brauzer icarəyə verən xidmət sizə wss:// ilə başlayan və açarınızı ehtiva edən bir ünvan verir."
+        ],
+        "address": "Ünvan",
+        "addressHint": "Məsələn http://192.168.1.20:9222. Şifrələnmiş şəkildə saxlanılır və yalnız hostu sonra göstərilir."
       },
       "sandbox_programs": {
         "name": "Proqramlar və brauzer",

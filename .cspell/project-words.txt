@@ -103,6 +103,7 @@ clamav
 clamd
 clamdcheck
 clientsecret
+clientspecified
 cmark
 codegen
 codesign
@@ -591,6 +592,7 @@ swould
 Syft
 syncer
 tabler
+tailnet
 tailscaled
 targz
 taskboard

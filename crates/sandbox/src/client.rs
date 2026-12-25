@@ -29,6 +29,7 @@ pub struct SandboxClient {
     internet: bool,
     browser: bool,
     engine: String,
+    own: Option<Secret<String>>,
     builds: bool,
     workshop: bool,
     limits: crate::limits::Values,
@@ -133,6 +134,10 @@ impl Image {
     }
 }
 
+/// The choice `own` without its address (ADR-0154).
+const NO_ADDRESS: &str = "This instance uses a browser of its own, and its address is missing: an administrator gives it in \
+     Administration, Instance, Code sandbox.";
+
 impl Health {
     /// The browser a choice stands for here; `None`: this controller has one, and no choice.
     pub fn engine(&self, choice: &str) -> Option<&'static browser_engines::Engine> {
@@ -145,7 +150,8 @@ impl Health {
     /// The browser that photographs apps: the one chosen, or the light one when that one draws nothing.
     pub fn engine_that_draws(&self, choice: &str) -> Option<&'static browser_engines::Engine> {
         self.engine(choice)
-            .filter(|e| e.draws)
+            // What people write is not sent to a browser that runs elsewhere.
+            .filter(|e| e.draws && !e.remote)
             .or_else(|| self.engine(DRAWS))
     }
 
@@ -177,6 +183,7 @@ impl SandboxClient {
                 c.with_internet(sb.internet)
                     .with_browser(sb.browser)
                     .with_engine(&sb.browser_engine)
+                    .with_own_browser(sb.own_browser.clone())
                     .with_builds(sb.app_builds)
                     .with_workshop(sb.workshop)
                     .with_limits(sb.limits.clone()),
@@ -197,6 +204,7 @@ impl SandboxClient {
             internet: false,
             browser: false,
             engine: browser_engines::AUTO.to_owned(),
+            own: None,
             builds: false,
             workshop: false,
             limits: crate::limits::Values::new(),
@@ -242,6 +250,23 @@ impl SandboxClient {
 
     pub fn engine(&self) -> &str {
         &self.engine
+    }
+
+    /// Where somebody's own browser is, for the choice [`browser_engines::OWN`] (ADR-0154).
+    #[must_use]
+    pub fn with_own_browser(mut self, address: Option<Secret<String>>) -> Self {
+        self.own = address;
+        self
+    }
+
+    /// The address of that browser, set or not.
+    pub fn own_browser(&self) -> Option<browser_engines::Address> {
+        browser_engines::Address::parse(self.own.as_ref()?.expose())
+    }
+
+    /// Whether sessions open a browser that runs elsewhere: its pages go out by its own network.
+    pub fn browses_elsewhere(&self) -> bool {
+        self.engine == browser_engines::OWN
     }
 
     /// Whether runs with internet access are offered (the controller decides where they go).
@@ -578,8 +603,13 @@ impl SandboxClient {
         self.knows(req.out.as_ref()).await?;
         let chosen;
         let req = if req.browser && req.engine.is_none() {
+            let own = self.browses_elsewhere().then(|| self.own_browser()).flatten();
+            if self.browses_elsewhere() && own.is_none() {
+                return Err(Error::new(ErrorKind::Validation, NO_ADDRESS));
+            }
             chosen = SessionRequest {
                 engine: Some(self.engine.clone()),
+                own: own.map(|a| a.written),
                 ..req.clone()
             };
             &chosen

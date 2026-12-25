@@ -974,7 +974,8 @@
           "full": "De meest geaccepteerde door websites. Je kunt hem live bekijken en overnemen, om bijvoorbeeld in te loggen.",
           "light": "Neemt minder ruimte in op een kleine server. Je kunt hem live bekijken en overnemen, maar meer websites weigeren hem of geven pagina's anders weer.",
           "chrome": "Google's eigen browser. Een paar sites die de anderen weigeren, accepteren deze; voor de meeste verandert er niets.",
-          "text": "De snelste en neemt het minste in beslag. Hij leest pagina's en vult formulieren in, maar tekent niets: geen live weergave, geen screenshots, en niemand kan overnemen om in te loggen of te antwoorden op een website die om een persoon vraagt."
+          "text": "De snelste en neemt het minste in beslag. Hij leest pagina's en vult formulieren in, maar tekent niets: geen live weergave, geen screenshots, en niemand kan overnemen om in te loggen of te antwoorden op een website die om een persoon vraagt.",
+          "own": "Een browser die al elders draait: Chrome op een van jouw computers, of een dienst die browsers verhuurt. Websites zien het adres van die browser, niet van deze server. Bestanden die hij downloadt, blijven waar hij is."
         },
         "recommended": "Aanbevolen",
         "recommendedInfo": "Degene die past bij het geheugen van deze server.",
@@ -987,6 +988,13 @@
         "chromeTitle": "Google Chrome gebruiken?",
         "chromeAsk": "Deze server downloadt hem van Google, en Google's gebruiksvoorwaarden zijn erop van toepassing. Bragnan mag hem niet zelf uitdelen.",
         "chromeConfirm": "Downloaden en gebruiken",
+        "ownTitle": "Jouw eigen browser gebruiken?",
+        "ownAsk": "De pagina's gaan via het netwerk waar die browser op zit, niet door de filter van deze server. Wie die browser beheert, kan de pagina's zien die de assistenten van iedereen hier openen, en de inloggegevens die ze gebruiken. Hij opent een eigen privévenster: wat jij daar open hebt, wordt niet gelezen of gewijzigd, en pagina's van jouw privénetwerk worden geweigerd.",
+        "ownConfirm": "Doorgaan",
+        "ownAddress": "Adres wijzigen",
+        "ownForget": "Adres vergeten",
+        "ownForgetTitle": "Het adres van jouw eigen browser vergeten?",
+        "ownForgetAsk": "Het wordt van deze server gewist, samen met de sleutel die het mogelijk bevat. Die browser zelf blijft zoals hij is. Om het opnieuw te gebruiken, typ je het adres opnieuw in.",
         "ownImage": "Deze server geeft zelf de naam van de image van zijn browser (BRAGNAN_SANDBOX_BROWSER_IMAGE), dus er is hier geen andere te kiezen.",
         "try": "Proberen",
         "tryLater": "De image is nog niet op de server.",
@@ -1491,6 +1499,7 @@
       "invalid_country": "Kies een land uit de lijst.",
       "auth_failed": "De server heeft deze gebruikersnaam en dit wachtwoord geweigerd.",
       "unreachable": "De server reageerde niet op dit adres.",
+      "needs_tls": "Dit adres staat op internet, waar anderen kunnen lezen wat er voorbij komt: het moet beginnen met wss:// of https://.",
       "tls": "Er kon geen beveiligde verbinding worden opgezet.",
       "tls_required": "Deze server moet worden bereikt met TLS of STARTTLS.",
       "protocol": "De server antwoordde op een onverwachte manier.",
@@ -10792,7 +10801,19 @@
         "engine_full": "Volledige browser",
         "engine_light": "Lichte browser",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Alleen tekst"
+        "engine_text": "Alleen tekst",
+        "engine_own": "Jouw eigen browser"
+      },
+      "own_browser": {
+        "name": "Jouw eigen browser",
+        "about": "Waar jouw eigen browser zich bevindt, wanneer deze is geselecteerd onder Welke browser.",
+        "steps": [
+          "Start op die computer Chrome zodat het bestuurd kan worden, met een profiel dat hiervoor wordt bewaard. De handleiding heeft het commando voor elk systeem.",
+          "Laat alleen deze server erbij komen, via een privénetwerk zoals Tailscale of WireGuard, of een SSH-tunnel. Open die poort nooit naar internet: wie erbij komt, beheert de browser.",
+          "Vul hier het adres in. Een dienst die browsers verhuurt, geeft er een die begint met wss://, met jouw sleutel erin."
+        ],
+        "address": "Adres",
+        "addressHint": "Bijvoorbeeld http://192.168.1.20:9222. Het wordt versleuteld bewaard, en alleen de host wordt daarna getoond."
       },
       "sandbox_programs": {
         "name": "Programma's en browser",

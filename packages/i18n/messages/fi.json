@@ -974,7 +974,8 @@
           "full": "Sivustojen eniten hyväksymä. Voit seurata sitä livenä ja ottaa haltuun, esimerkiksi kirjautuaksesi sisään.",
           "light": "Vie vähemmän pieneltä palvelimelta. Voit seurata sitä livenä ja ottaa haltuun, mutta useammat sivustot hylkäävät sen tai piirtävät sivunsa eri tavalla.",
           "chrome": "Googlen oma selain. Muutamat sivustot, jotka hylkäävät muut, hyväksyvät sen; useimmille mikään ei muutu.",
-          "text": "Nopein ja vie vähiten. Se lukee sivuja ja täyttää lomakkeita, mutta ei piirrä mitään: ei live-näkymää, ei kuvakaappauksia, eikä kukaan voi ottaa haltuun kirjautuakseen sisään tai vastatakseen sivustolle, joka kysyy ihmistä."
+          "text": "Nopein ja vie vähiten. Se lukee sivuja ja täyttää lomakkeita, mutta ei piirrä mitään: ei live-näkymää, ei kuvakaappauksia, eikä kukaan voi ottaa haltuun kirjautuakseen sisään tai vastatakseen sivustolle, joka kysyy ihmistä.",
+          "own": "Sellainen, joka toimii jo muualla: Chrome omalla tietokoneellasi tai palvelu, joka vuokraa selaimia. Sivustot näkevät sen osoitteen, eivät tämän palvelimen. Sen lataamat tiedostot jäävät sinne, missä se on."
         },
         "recommended": "Suositeltu",
         "recommendedInfo": "Se, joka sopii tämän palvelimen muistiin.",
@@ -987,6 +988,13 @@
         "chromeTitle": "Käytetäänkö Google Chromea?",
         "chromeAsk": "Tämä palvelin lataa sen Googlelta, ja Googlen käyttöehdot koskevat sitä. Bragnan ei saa jakaa sitä itse.",
         "chromeConfirm": "Lataa ja käytä",
+        "ownTitle": "Käytätkö omaa selainta?",
+        "ownAsk": "Sen sivut lähtevät sen verkon kautta, jossa se on, eivät tämän palvelimen suodattimen kautta. Kuka tahansa, joka käyttää sitä selainta, voi nähdä sivut, joita kaikkien täällä olevien avustajat avaavat, ja kirjautumiset, joita he käyttävät. Se avaa oman yksityisen ikkunansa: mitä sinulla on siellä auki, ei lueta eikä muuteta, ja yksityisen verkkosi sivut evätään.",
+        "ownConfirm": "Jatka",
+        "ownAddress": "Vaihda sen osoite",
+        "ownForget": "Unohda sen osoite",
+        "ownForgetTitle": "Unohdatko oman selaimen osoitteen?",
+        "ownForgetAsk": "Se poistetaan tältä palvelimelta, avaimen kanssa, jota se saattaa pitää. Itse selain jätetään ennalleen. Käyttääksesi sitä uudelleen, kirjoita sen osoite uudelleen.",
         "ownImage": "Tämä palvelin nimeää selaimensa levykuvan itse (BRAGNAN_SANDBOX_BROWSER_IMAGE), joten täällä ei ole muuta valittavaa.",
         "try": "Kokeile",
         "tryLater": "Sen levykuva ei ole vielä palvelimella.",
@@ -1491,6 +1499,7 @@
       "invalid_country": "Valitse maa listasta.",
       "auth_failed": "Palvelin hylkäsi tämän käyttäjätunnuksen ja salasanan.",
       "unreachable": "Palvelin ei vastannut tässä osoitteessa.",
+      "needs_tls": "Tämä osoite on Internetissä, jossa muut voisivat lukea, mitä kulkee: sen on alettava wss:// tai https://.",
       "tls": "Suojattua yhteyttä ei voitu muodostaa.",
       "tls_required": "Tähän palvelimeen on otettava yhteys TLS:llä tai STARTTLS:llä.",
       "protocol": "Palvelin vastasi odottamattomalla tavalla.",
@@ -10792,7 +10801,19 @@
         "engine_full": "Täysi selain",
         "engine_light": "Kevyt selain",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Vain teksti"
+        "engine_text": "Vain teksti",
+        "engine_own": "Oma selain"
+      },
+      "own_browser": {
+        "name": "Oma selain",
+        "about": "Missä oma selain on, kun se on valittu kohdassa Mikä selain.",
+        "steps": [
+          "Käynnistä Chrome sillä tietokoneella niin, että sitä voidaan ohjata, ja pidä sille profiilia. Oppaassa on komento kullekin järjestelmälle.",
+          "Anna vain tämän palvelimen päästä siihen yksityisen verkon kautta, kuten Tailscale tai WireGuard, tai SSH-tunnelin kautta. Älä koskaan avaa sitä porttia Internetiin: kuka tahansa, joka pääsee siihen, hallitsee selainta.",
+          "Kirjoita sen osoite tähän. Palvelu, joka vuokraa selaimia, antaa osoitteen, joka alkaa wss:// ja sisältää avaimesi."
+        ],
+        "address": "Osoite",
+        "addressHint": "Esimerkiksi http://192.168.1.20:9222. Se säilytetään salattuna, ja vain sen isäntä näytetään myöhemmin."
       },
       "sandbox_programs": {
         "name": "Ohjelmat ja selain",

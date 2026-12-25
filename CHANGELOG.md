@@ -18,6 +18,9 @@ its Conventional Commits.
 - **Choose the browser.** Administration → Instance → Code sandbox has four: the complete one, a light one for small servers, Google
   Chrome, and one that only reads, for very small servers. Each says how much memory and disk it takes and what it lacks, the one
   that suits your server is marked, and **Try it** shows what a site sees. The installer asks too (`--browser`).
+- **Or bring your own.** Give the address of a browser that runs elsewhere, such as Chrome on a computer at home, whose address sites
+  welcome, or a service that rents browsers. Your assistant opens a private window there, only on the sites you allow. Bragnan says
+  before you choose it that whoever runs that browser can see its pages.
 - Pictures of a page no longer cover ordinary sentences taken for two-step keys.
 
 ### Windows and QR codes

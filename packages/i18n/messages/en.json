@@ -974,7 +974,8 @@
           "full": "The most accepted by sites. You can watch it live and take over, to sign in for example.",
           "light": "Takes less of a small server. You can watch it live and take over, but more sites refuse it or draw their pages differently.",
           "chrome": "Google's own browser. A few sites that refuse the others accept it; for most, nothing changes.",
-          "text": "The fastest, and it takes the least. It reads pages and fills in forms, but draws nothing: no live view, no screenshots, and nobody can take over to sign in or answer a site that asks for a person."
+          "text": "The fastest, and it takes the least. It reads pages and fills in forms, but draws nothing: no live view, no screenshots, and nobody can take over to sign in or answer a site that asks for a person.",
+          "own": "One that already runs elsewhere: Chrome on a computer of yours, or a service that rents browsers. Sites see its address, not this server's. Files it downloads stay where it is."
         },
         "recommended": "Recommended",
         "recommendedInfo": "The one that fits the memory of this server.",
@@ -987,6 +988,13 @@
         "chromeTitle": "Use Google Chrome?",
         "chromeAsk": "This server downloads it from Google, and Google's terms of service apply to it. Bragnan is not allowed to hand it out itself.",
         "chromeConfirm": "Download and use",
+        "ownTitle": "Use your own browser?",
+        "ownAsk": "Its pages go out by the network it is on, not through this server's filter. Whoever runs that browser can see the pages the assistants of everyone here open, and the sign-ins they use. It opens a private window of its own: what you have open there is neither read nor changed, and pages of your private network are refused.",
+        "ownConfirm": "Continue",
+        "ownAddress": "Change its address",
+        "ownForget": "Forget its address",
+        "ownForgetTitle": "Forget the address of your own browser?",
+        "ownForgetAsk": "It is erased from this server, with the key it may hold. That browser itself is left as it is. To use it again, you write its address again.",
         "ownImage": "This server names the image of its browser itself (BRAGNAN_SANDBOX_BROWSER_IMAGE), so there is no other to choose here.",
         "try": "Try it",
         "tryLater": "Its image is not on the server yet.",
@@ -1491,6 +1499,7 @@
       "invalid_country": "Choose a country in the list.",
       "auth_failed": "The server refused this user name and password.",
       "unreachable": "The server did not answer at this address.",
+      "needs_tls": "This address is on the Internet, where others could read what goes by: it has to start with wss:// or https://.",
       "tls": "A secure connection could not be set up.",
       "tls_required": "This server must be reached with TLS or STARTTLS.",
       "protocol": "The server answered in an unexpected way.",
@@ -10792,7 +10801,19 @@
         "engine_full": "Complete browser",
         "engine_light": "Light browser",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Text only"
+        "engine_text": "Text only",
+        "engine_own": "Your own browser"
+      },
+      "own_browser": {
+        "name": "Your own browser",
+        "about": "Where the browser of your own is, when it is the one chosen under Which browser.",
+        "steps": [
+          "On that computer, start Chrome so that it can be driven, with a profile kept for this. The guide has the command for each system.",
+          "Let this server alone reach it, through a private network such as Tailscale or WireGuard, or an SSH tunnel. Never open that port to the Internet: whoever reaches it controls the browser.",
+          "Write its address here. A service that rents browsers gives one that starts with wss://, with your key in it."
+        ],
+        "address": "Address",
+        "addressHint": "For example http://192.168.1.20:9222. It is kept encrypted, and only its host is shown afterwards."
       },
       "sandbox_programs": {
         "name": "Programs and browser",
