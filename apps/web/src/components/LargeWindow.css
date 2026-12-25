@@ -9,9 +9,9 @@
     var(--shadow);
 }
 
-/* The bar of the window: above what it shows, across its whole width, and darker. */
+/* The bar of the window: above what it shows, across its whole width: a shade of the window, not a grey. */
 .window-bar {
-  --bar: color-mix(in srgb, var(--surface-2) 88%, #2b2454);
+  --bar: color-mix(in srgb, var(--surface-2) 70%, var(--surface));
   display: flex;
   flex-shrink: 0;
   align-items: center;

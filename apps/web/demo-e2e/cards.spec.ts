@@ -21,7 +21,7 @@ test("several requests go on at once, each one a click away", async ({ page }) =
 
   // One on its way, then another: the first does not hold the second back.
   await ask(page, "Compare two bicycles");
-  await page.getByRole("button", { name: "New request" }).click();
+  await page.getByRole("button", { name: "New conversation" }).click();
   await expect(page.getByTestId("run-stages")).toHaveCount(0);
   await ask(page, "Find a name for the boat");
   await expect(card(page, "Find a name for the boat")).toHaveAttribute("aria-current", "true");
@@ -105,4 +105,12 @@ test("on a phone, the cards come from the bottom of the screen", async ({ page }
   await card(page, "Trip to Lisbon").getByRole("button", { name: /^Open/ }).click();
   await expect(sheet).toHaveCount(0);
   await expect(page).toHaveURL(/\/requests\//);
+
+  // Out of it without opening the cards: a button with its name, above the message box.
+  const start = page.getByTestId("new-conversation");
+  await expect(start).toHaveText("New conversation");
+  await start.click();
+  await expect(page).not.toHaveURL(/\/requests\//);
+  await expect(start).toHaveCount(0);
+  await expect(page.getByRole("textbox").first()).toBeFocused();
 });

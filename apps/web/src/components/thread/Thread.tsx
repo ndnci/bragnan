@@ -247,7 +247,7 @@ export function Thread({
                 />
               ) : (
                 <div className="thread-exchange" style={{ minHeight: heights.get(r.run_id) ?? 160 }}>
-                  <Asked question={r.question} />
+                  <Asked runId={r.run_id} question={r.question} />
                   <Waiting />
                 </div>
               )}

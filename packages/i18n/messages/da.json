@@ -2118,7 +2118,7 @@
     "count": "{count, plural, one {# spørgsmål} other {# spørgsmål}}",
     "open": "Åbn denne anmodning",
     "openLabel": "Åbn “{title}”: {state}",
-    "new": "Ny anmodning",
+    "new": "Ny samtale",
     "fold": "Fold anmodningerne sammen",
     "unfold": "Vis anmodningerne",
     "putAway": "Læg “{title}” væk",
@@ -2202,17 +2202,17 @@
       "nameHint": "Lad feltet være tomt for at bruge svarets titel.",
       "make": "Lav appen"
     },
-    "asked": "Du spurgte:",
     "none": "Denne anmodning har intet svar.",
     "copy": {
-      "label": "Kopier svaret",
-      "text": "Kopier svaret",
+      "label": "Kopiér svaret",
+      "text": "Kopiér svaret",
       "more": "Andre måder at kopiere på",
       "picture": "Kopier som billede",
       "save": "Gem som billede",
       "copied": "Kopieret.",
       "saved": "Billedet er i dine downloads.",
-      "failed": "Kunne ikke kopiere. Markér teksten, og kopiér den selv."
+      "failed": "Kunne ikke kopiere. Markér teksten, og kopiér den selv.",
+      "asked": "Kopiér din anmodning"
     }
   },
   "thread": {

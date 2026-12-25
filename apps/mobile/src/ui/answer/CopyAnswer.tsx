@@ -8,6 +8,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { Icon } from "../icons";
 import { useTheme } from "../theme";
+import { Text } from "@/ui/Text";
 
 /** `text`: the answer as it was written; `sheet`: what its picture shows, once pressed. */
 export function CopyAnswer({
@@ -69,13 +70,22 @@ export function CopyAnswer({
       disabled={busy}
       hitSlop={4}
       onPress={onPress}
-      style={({ pressed }) => [styles.round, { opacity: busy || pressed ? 0.5 : 1 }]}
+      style={({ pressed }) => [
+        styles.round,
+        what === "text" && styles.named,
+        { opacity: busy || pressed ? 0.5 : 1 },
+      ]}
     >
       <Icon
         name={copied === what ? "check" : what === "text" ? "copy" : "picture"}
         color={copied === what ? theme.accent : theme.muted}
         size={20}
       />
+      {what === "text" && (
+        <Text numberOfLines={1} style={[styles.name, { color: theme.muted }]}>
+          {t("copy")}
+        </Text>
+      )}
     </Pressable>
   );
   return (
@@ -89,4 +99,6 @@ export function CopyAnswer({
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", flexShrink: 1 },
   round: { width: 38, height: 38, alignItems: "center", justifyContent: "center" },
+  named: { width: "auto", flexDirection: "row", gap: 5, paddingHorizontal: 6, flexShrink: 1 },
+  name: { fontSize: 14, fontWeight: "500", flexShrink: 1 },
 });

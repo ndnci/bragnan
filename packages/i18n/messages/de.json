@@ -2118,7 +2118,7 @@
     "count": "{count, plural, one {# Frage} other {# Fragen}}",
     "open": "Diese Anfrage öffnen",
     "openLabel": "„{title}“ öffnen: {state}",
-    "new": "Neue Anfrage",
+    "new": "Neue Unterhaltung",
     "fold": "Anfragen einklappen",
     "unfold": "Anfragen anzeigen",
     "putAway": "„{title}“ weglegen",
@@ -2202,7 +2202,6 @@
       "nameHint": "Leer lassen, um den Titel der Antwort zu übernehmen.",
       "make": "App erstellen"
     },
-    "asked": "Du hast gefragt:",
     "none": "Diese Anfrage hat keine Antwort.",
     "copy": {
       "label": "Antwort kopieren",
@@ -2212,7 +2211,8 @@
       "save": "Als Bild speichern",
       "copied": "Kopiert.",
       "saved": "Das Bild ist in deinen Downloads.",
-      "failed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand."
+      "failed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand.",
+      "asked": "Deine Anfrage kopieren"
     }
   },
   "thread": {

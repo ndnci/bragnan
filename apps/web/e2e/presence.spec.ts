@@ -1650,7 +1650,7 @@ test("private requests: with or without what is known, among the cards, and dele
 });
 
 test("every request: all topics in three views, and a request found again by its words or by asking", async () => {
-  await page.getByRole("button", { name: "New request" }).first().click();
+  await page.getByRole("button", { name: "New conversation" }).click();
   await send("Which hedgehog food should I buy?");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
@@ -1791,10 +1791,10 @@ test("history: reopen a past request from the composer and move it to another to
 test("topics: a request about something else leaves what is on screen, and goes back in one click", async () => {
   const idle = page.getByRole("button", { name: "Send", exact: true });
   // Without a model to tell them apart, a message goes on with the topic on screen: a new one here.
-  await page.getByRole("button", { name: "New request" }).click();
+  await page.getByRole("button", { name: "New conversation" }).click();
   await send("Balcony herbs in summer");
   await expect(idle).toBeVisible({ timeout: 30_000 });
-  await page.getByRole("button", { name: "New request" }).click();
+  await page.getByRole("button", { name: "New conversation" }).click();
   await send("Repair the old bicycle");
   await expect(idle).toBeVisible({ timeout: 30_000 });
   // The bicycle is on screen; the message names the other topic.
@@ -1843,7 +1843,7 @@ test("topics: a request about something else leaves what is on screen, and goes 
 test("topics: a note that was closed does not come back with an approval, the menu or a new visit", async () => {
   const idle = page.getByRole("button", { name: "Send", exact: true });
   const draft = await newTask("Old herbs");
-  await page.getByRole("button", { name: "New request" }).click();
+  await page.getByRole("button", { name: "New conversation" }).click();
   await send("Paint the garden fence");
   await expect(idle).toBeVisible({ timeout: 30_000 });
   await send(`Which balcony herbs in summer are old? [[tool:delete_task {"id":"${draft}"}]]`);
@@ -1867,7 +1867,7 @@ test("topics: a note that was closed does not come back with an approval, the me
 
 test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {
   const card = page.getByTestId("proposal");
-  await page.getByRole("button", { name: "New request" }).click();
+  await page.getByRole("button", { name: "New conversation" }).click();
   await send(
     'My film is too large. [[tool:propose_setting {"id":"max_upload","values":{"value":2048},"reason":"To send your film"}]]',
   );
@@ -1885,7 +1885,7 @@ test("settings proposed: accepted under the answer, filled in for a key, or left
   await expect(card.getByRole("button", { name: "Go on with my request" })).toBeVisible();
 
   // A service with a key: its form opens with what was proposed.
-  await page.getByRole("button", { name: "New request" }).click();
+  await page.getByRole("button", { name: "New conversation" }).click();
   await send(
     'What is new today? [[tool:propose_setting {"id":"web_search","values":{"service":"tavily"},"reason":"To search the web"}]]',
   );
