@@ -7,11 +7,8 @@ its Conventional Commits.
 ## Unreleased
 
 ### The home screen
-- **The phone app has the arrangements too**, in **Settings → Display**, with a picture of each: Presence, Messages with or without the sphere,
-  or one answer per screen. It follows the wide screen until you choose.
 - **Bragnan helps you choose.** In the window of the arrangements, write what you like in your own words, then **Ask Bragnan**: it shows the
   ones that suit you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
-- Opening an earlier answer no longer makes the later ones leave the thread for a moment.
 
 ## 0.12.1 — 2026-12-25
 
