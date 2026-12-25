@@ -6,7 +6,7 @@ use bragnan_net::reqwest::multipart;
 use serde_json::{Map, Value, json};
 
 use super::{Created, Creation, Picture, Shape, Started, Wire, Wish, files};
-use crate::{CreateRequest, ErrorKind, ProviderError, ProviderKind, Usage};
+use crate::{CreateRequest, ErrorKind, ProviderError, ProviderKind, Usage, retired};
 
 /// A voice every OpenAI speech model has.
 const VOICE: &str = "alloy";
@@ -88,6 +88,7 @@ async fn edit_as_form(
 }
 
 pub(super) async fn create(w: &Wire<'_>, req: &CreateRequest) -> Result<Started, ProviderError> {
+    let model = retired::in_service(w.kind, &req.model);
     match &req.wish {
         Wish::Image {
             prompt,
@@ -97,7 +98,7 @@ pub(super) async fn create(w: &Wire<'_>, req: &CreateRequest) -> Result<Started,
             transparent,
         } => {
             let mut body = Map::new();
-            body.insert("model".into(), json!(req.model));
+            body.insert("model".into(), json!(model));
             body.insert("prompt".into(), json!(prompt));
             body.insert("n".into(), json!(count));
             // Only the model and the words are documented by the gateway.
@@ -128,10 +129,19 @@ pub(super) async fn create(w: &Wire<'_>, req: &CreateRequest) -> Result<Started,
             Ok(Started::Done(made))
         }
         Wish::Speech { text, voice } => {
+            let voice = voice.as_deref().unwrap_or(VOICE);
+            if retired::reads_in_chat(model) {
+                let v = w
+                    .post("chat/completions", &retired::request(model, text, voice))
+                    .await?;
+                let mut made = Created::of(vec![Creation::sent("audio/mpeg".into(), retired::spoken(&v)?)]);
+                made.usage = usage(&v);
+                return Ok(Started::Done(made));
+            }
             let body = json!({
-                "model": req.model,
+                "model": model,
                 "input": text,
-                "voice": voice.as_deref().unwrap_or(VOICE),
+                "voice": voice,
                 "response_format": "mp3",
             });
             let file = w.post_for_file("audio/speech", &body).await?;
