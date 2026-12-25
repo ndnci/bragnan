@@ -27,14 +27,16 @@ export function HomeLayout() {
     if (inPanel) go({ panel: "account", section: "general" }, { replace: true });
   };
   return (
-    <div className="mb-4 flex items-start gap-3" data-testid="home-layout">
-      <div className="w-[116px] shrink-0">
-        <LayoutSketch layout={layout} />
-      </div>
-      <div className="min-w-0 flex-1">
+    <div className="mb-4 flex flex-col gap-2.5" data-testid="home-layout">
+      <div>
         <h4 className="m-0 text-sm font-medium">{t("label")}</h4>
         <p className="m-0 text-xs text-muted">{t("about")}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      </div>
+      <div className="flex items-center gap-3">
+        <div className="w-[116px] shrink-0">
+          <LayoutSketch layout={layout} />
+        </div>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
           <b className="text-[13px] font-medium">{t(`names.${layout.id}`)}</b>
           <Button size="xs" variant="default" onClick={() => (inPanel ? go(WINDOW) : setHere(true))}>
             {t("change")}
