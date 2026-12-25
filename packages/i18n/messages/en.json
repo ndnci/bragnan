@@ -3708,6 +3708,10 @@
       "connect": "Connect a drive",
       "manage": "Drives"
     },
+    "notes": {
+      "make": "Make notes",
+      "request": "Make the notes of the recording “{name}” in my Files: what was said in short, what was decided, and who does what."
+    },
     "versions": {
       "title": "Versions",
       "intro": "Uploading a file again keeps the previous versions. Restore one at any time.",

@@ -5,6 +5,8 @@ what you ask with it. Attach the file to your message, or name one that is in **
 
 > Make the notes of this meeting: what was decided, and who does what. Add my part to my tasks.
 
+On the page of a recording in **Files**, **Make notes** writes this request for you: change what you like, then send it.
+
 - **It reads** MP3, M4A, WAV, FLAC, OGG, Opus, WebM, AMR and WMA sounds, and the sound of MP4, MOV, MKV and WebM videos, 4 hours at
   most.
 - **Each paragraph has its minute**, so that you can go back to the recording. The text does not say who speaks.
