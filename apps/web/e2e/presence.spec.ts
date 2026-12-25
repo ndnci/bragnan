@@ -1,7 +1,7 @@
 // Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
 import AxeBuilder from "@axe-core/playwright";
 import { createHash, createHmac, randomBytes } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -55,22 +55,35 @@ test.afterAll(() => {
 // Any uncaught client error fails the story, even when the UI happens to recover.
 const pageErrors: string[] = [];
 
-/** The phrase six times, then the same sounds backwards: speech that is not the phrase. */
-function phraseThenTalk(path: string): string {
-  const said = readFileSync(join(__dirname, "sounds/ok-bragnan.wav")).subarray(44);
-  const samples = new Int16Array(said.buffer.slice(said.byteOffset, said.byteOffset + said.byteLength));
-  const other = Buffer.from(samples.toReversed().buffer);
-  const silence = (seconds: number) => Buffer.alloc(Math.round(seconds * 16_000) * 2);
-  const sound = Buffer.concat([
-    silence(4),
-    ...Array.from({ length: 6 }, () => [said, silence(1.9)]).flat(),
-    ...Array.from({ length: 12 }, () => [other, silence(0.9)]).flat(),
-  ]);
-  const head = readFileSync(join(__dirname, "sounds/ok-bragnan.wav")).subarray(0, 44);
-  head.writeUInt32LE(36 + sound.length, 4);
-  head.writeUInt32LE(sound.length, 40);
-  writeFileSync(path, Buffer.concat([head, sound]));
-  return path;
+/**
+ * Somebody in front of the microphone of `device` who does what the screen asks: says the phrase, or something
+ * else (the same sounds backwards) while it asks for something else. A recording of a fixed length said the phrase
+ * at the wrong step on a slow computer.
+ */
+async function somebodySpeaks(device: Page) {
+  const said = readFileSync(join(__dirname, "sounds/ok-bragnan.wav")).subarray(44).toString("base64");
+  await device.addInitScript((pcm) => {
+    const bytes = Uint8Array.from(atob(pcm), (c) => c.charCodeAt(0));
+    const phrase = Float32Array.from(new Int16Array(bytes.buffer), (n) => n / 32_768);
+    const other = phrase.toReversed();
+    navigator.mediaDevices.getUserMedia = async () => {
+      const audio = new AudioContext();
+      const out = audio.createMediaStreamDestination();
+      const speak = () => {
+        if (!out.stream.active) return void audio.close();
+        const talks = document.body.innerText.includes("Now say anything else");
+        const sound = audio.createBuffer(1, phrase.length, 16_000);
+        sound.copyToChannel(talks ? other : phrase, 0);
+        const voice = audio.createBufferSource();
+        voice.buffer = sound;
+        voice.connect(out);
+        voice.onended = () => setTimeout(speak, talks ? 900 : 1_900);
+        voice.start();
+      };
+      setTimeout(speak, 1_500);
+      return out.stream;
+    };
+  }, said);
 }
 
 /** Searches a long list and takes the first option that has `text`. */
@@ -5964,14 +5977,8 @@ test("voice: a phrase chosen by saying it wakes Bragnan, on the device that list
   const settings = { ...before, mode: "provider", provider_id: offline.id, stt_model: null, tts_model: null };
   const set = (data: object) => page.request.put("/api/v1/voice/settings", { headers, data });
   expect((await set(settings)).ok()).toBe(true);
-  // A browser of its own: its microphone says the phrase six times, then something else, and again.
-  const own = await chromium.launch({
-    args: [
-      "--use-fake-device-for-media-stream",
-      "--use-fake-ui-for-media-stream",
-      `--use-file-for-fake-audio-capture=${phraseThenTalk(test.info().outputPath("microphone.wav"))}`,
-    ],
-  });
+  // A browser of its own, which lets a page play sound: its microphone is somebody who speaks.
+  const own = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
   try {
     const context = await own.newContext({
       baseURL: test.info().project.use.baseURL,
@@ -5979,6 +5986,7 @@ test("voice: a phrase chosen by saying it wakes Bragnan, on the device that list
       permissions: ["microphone"],
     });
     const device = await context.newPage();
+    await somebodySpeaks(device);
     device.on("pageerror", (e) => pageErrors.push(e.stack ?? e.message));
     device.on("console", (m) => {
       if (m.type() === "error" && /Content Security Policy/i.test(m.text())) pageErrors.push(m.text());
