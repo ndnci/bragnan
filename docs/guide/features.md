@@ -380,6 +380,10 @@ the page you are on, a selection or a screenshot with Bragnan. Both pair directl
 instance with a one-time code and check its signed key; no third-party account is involved.
 ([Phone app](../operations/mobile.md), [Browser extension](../operations/extension.md))
 
+Once an administrator turns it on, the assistant can also read and use pages in **your own browser**, on the sites
+you allow one by one in the extension, where you are signed in. Acting always asks you first.
+([Your own browser](browser.md))
+
 ## For administrators
 
 - [Health center](../operations/health.md) and diagnostics

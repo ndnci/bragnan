@@ -113,6 +113,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | The assistant begins by itself the tasks people leave to it ([Tasks](../guide/tasks.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_TASKS_ALONE` |
 | Results of connected services shown in a page of their own ([MCP](mcp.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MCP_SCREENS` |
 | What is said in recordings and videos written down ([Recordings](../guide/recordings.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_RECORDINGS` |
+| Reading and using the sites that each person allows in their own browser ([Your own browser](../guide/browser.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_YOUR_BROWSER` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |

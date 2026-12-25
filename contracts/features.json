@@ -132,6 +132,17 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "your_browser",
+      "name": "Acting in people's own browsers",
+      "about": "With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in",
+      "group": "web",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features",
+      "tools": ["my_browser_read", "my_browser_act"]
     }
   ]
 }

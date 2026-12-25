@@ -1,0 +1,80 @@
+{
+  "about": "Cases that crates/computer (the instance) and apps/extension (the browser) must decide alike (ADR-0169). `sites`: what the site of an address is, null for one that cannot be allowed. `decisions`: what the sites that a person allowed say of an order.",
+  "sites": [
+    { "address": "https://example.com/a?b=c#d", "site": "example.com" },
+    { "address": "https://WWW.Example.com", "site": "example.com" },
+    { "address": "https://mail.example.com:443/", "site": "mail.example.com" },
+    { "address": "http://example.com:80/", "site": "example.com" },
+    { "address": "http://127.0.0.1:4173/x", "site": "127.0.0.1:4173" },
+    { "address": "https://example.com?next=https://evil.test/", "site": "example.com" },
+    { "address": "https://evil.test\\@example.com/", "site": "evil.test" },
+    { "address": "https://example.com@evil.test/", "site": null },
+    { "address": "https://ex\u00e4mple.com/", "site": null },
+    { "address": "https://example.com:0/", "site": null },
+    { "address": "https://example.com:99999/", "site": null },
+    { "address": "https://example..com/", "site": null },
+    { "address": "https:///example.com", "site": null },
+    { "address": "https://example.com/a b", "site": null },
+    { "address": "javascript:alert(1)", "site": null },
+    { "address": "file:///etc/passwd", "site": null }
+  ],
+  "allowed": [
+    { "name": "read.test", "write": false, "ask": "never" },
+    { "name": "use.test", "write": true, "ask": "never" },
+    { "name": "app.test", "write": true, "ask": "app" },
+    { "name": "here.test", "write": true, "ask": "here" }
+  ],
+  "decisions": [
+    { "what": { "do": "tabs" }, "decision": "go" },
+    { "what": { "do": "open", "address": "https://www.read.test/a" }, "decision": "go" },
+    {
+      "what": { "do": "open", "address": "https://read.test/?q=x" },
+      "outside": true,
+      "decision": "unapproved"
+    },
+    {
+      "what": { "do": "open", "address": "https://read.test/?q=x" },
+      "outside": true,
+      "approved": true,
+      "decision": "go"
+    },
+    { "what": { "do": "open", "address": "https://mail.read.test/" }, "decision": "refused" },
+    { "what": { "do": "open", "address": "https://here.test/" }, "approved": true, "decision": "ask_here" },
+    { "what": { "do": "page", "site": "read.test", "tab": 3, "part": 1 }, "outside": true, "decision": "go" },
+    { "what": { "do": "page", "site": "app.test", "tab": 3, "part": 1 }, "decision": "unapproved" },
+    { "what": { "do": "page", "site": "app.test", "tab": 3, "part": 1 }, "approved": true, "decision": "go" },
+    {
+      "what": { "do": "page", "site": "other.test", "tab": 3, "part": 1 },
+      "approved": true,
+      "decision": "refused"
+    },
+    {
+      "what": { "do": "use", "site": "read.test", "tab": 3, "act": { "act": "back" } },
+      "approved": true,
+      "decision": "refused"
+    },
+    {
+      "what": {
+        "do": "use",
+        "site": "use.test",
+        "tab": 3,
+        "act": { "act": "press", "item": 1, "name": "Buy" }
+      },
+      "decision": "unapproved"
+    },
+    {
+      "what": {
+        "do": "use",
+        "site": "use.test",
+        "tab": 3,
+        "act": { "act": "press", "item": 1, "name": "Buy" }
+      },
+      "approved": true,
+      "decision": "go"
+    },
+    {
+      "what": { "do": "use", "site": "here.test", "tab": 3, "act": { "act": "scroll", "up": true } },
+      "decision": "ask_here"
+    }
+  ]
+}

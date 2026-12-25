@@ -23,6 +23,7 @@ use crate::tools::browser;
 use crate::tools::builtin::FIND_TOOLS;
 use crate::tools::computer::COMPUTER_LOOK;
 use crate::tools::features::REQUEST;
+use crate::tools::my_browser;
 use crate::tools::skills::{IMPROVE_SKILL, USE_SKILL};
 use crate::tools::{Registry, ToolDef};
 
@@ -39,6 +40,8 @@ pub const FOUND_PER_SEARCH: usize = 4;
 const PAGE_TOOLS: &str = "browser_read, browser_act";
 /// What a screen that was looked at is used with: without it, a model takes the browser's own.
 const SCREEN_TOOLS: &str = "computer_act";
+/// The same for a page of the person's own browser.
+const MY_PAGE_TOOLS: &str = "my_browser_act";
 pub(crate) const FOUND_PREFIX: &str = "Tools now available: ";
 
 /// Tool description vectors per embedding model, computed once per process.
@@ -196,6 +199,11 @@ pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
                 is_error: false,
                 ..
             } if name == COMPUTER_LOOK => Some(SCREEN_TOOLS),
+            Part::ToolResult {
+                name,
+                is_error: false,
+                ..
+            } if name == my_browser::READ => Some(MY_PAGE_TOOLS),
             _ => None,
         })
         .flat_map(|line| line.trim_end_matches('.').split(", "))
@@ -334,6 +342,7 @@ mod tests {
         assert!(after(browser::OPEN, true).is_empty());
         assert!(after(COMPUTER_LOOK, false).contains(COMPUTER_ACT));
         assert!(after(COMPUTER_LOOK, true).is_empty());
+        assert!(after(my_browser::READ, false).contains(my_browser::ACT));
     }
 
     #[tokio::test]

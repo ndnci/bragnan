@@ -323,10 +323,15 @@ impl ReadFile {
                 };
                 ears.write(writer, &d.sha256, &copy.0, until)
                     .await
-                    .map_err(|why| ToolError::Failed(format!("“{}” could not be written down: {why}.", d.name)))?
+                    .map_err(|why| {
+                        ToolError::Failed(format!("“{}” could not be written down: {why}.", d.name))
+                    })?
             }
         };
-        let (written, whole) = (recordings::clock(transcript.written()), recordings::clock(transcript.seconds));
+        let (written, whole) = (
+            recordings::clock(transcript.written()),
+            recordings::clock(transcript.seconds),
+        );
         let subject = Subject::new("file", d.file_id);
         if !transcript.whole() && stopped.is_none() {
             return Ok(ToolOutput {
@@ -353,7 +358,9 @@ impl ReadFile {
         } else {
             "This is the end of the text.".to_owned()
         };
-        next.push_str(" A program wrote it down: a name or a figure may be wrong, and it does not say who speaks.");
+        next.push_str(
+            " A program wrote it down: a name or a figure may be wrong, and it does not say who speaks.",
+        );
         if let Some(why) = stopped {
             next.push_str(&format!(
                 "\nOnly {written} of {whole} are written down: {why}. Say so. Calling again goes on from there."

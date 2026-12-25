@@ -68,6 +68,7 @@ export const OPTION_CARDS = {
     "feature_tasks_alone",
     "feature_mcp_screens",
     "feature_recordings",
+    "feature_your_browser",
   ],
   // Shown by SandboxLimits and SandboxBrowsers, with what the server recommends.
   sandbox: [

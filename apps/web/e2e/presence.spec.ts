@@ -3740,6 +3740,163 @@ test("browser extension: pair with a one-time code, then share a selection with 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+/** The extension, in a browser profile of its own, paired with a code made in Devices. */
+async function pairedExtension(dir: string) {
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Devices" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Pair a device" }).click();
+  const form = dialog.getByRole("form", { name: "Pair a device" });
+  await form
+    .locator("label")
+    .filter({ hasText: /^Browser extension$/ })
+    .click();
+  await form.getByRole("button", { name: "Create a pairing code" }).click();
+  const code = (await dialog.getByTestId("pairing-code").textContent()) ?? "";
+  const ctx = await chromium.launchPersistentContext("", {
+    channel: "chromium",
+    args: [`--disable-extensions-except=${dir}`, `--load-extension=${dir}`],
+  });
+  const worker = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent("serviceworker"));
+  const id = new URL(worker.url()).host;
+  const pair = await ctx.newPage();
+  await pair.goto(`chrome-extension://${id}/popup.html?pair=1`);
+  await pair.getByLabel("Instance address").fill(process.env.BASE_URL ?? "http://localhost:13000");
+  await pair.getByLabel("Pairing code").fill(code);
+  await pair.getByRole("button", { name: "Check the instance" }).click();
+  await pair.getByRole("button", { name: "It matches, pair" }).click();
+  await expect(pair.getByRole("status")).toContainText("Paired.");
+  await pair.close();
+  await expect(dialog.getByText("The device is paired.", { exact: false })).toBeVisible({ timeout: 10_000 });
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  return { ctx, worker, id };
+}
+
+test("my browser: a site allowed in the extension is read and used after an approval, and stopped from the page", async () => {
+  const dir = process.env.EXTENSION_DIR;
+  test.skip(!dir, "EXTENSION_DIR not provided");
+  test.setTimeout(180_000);
+  const turn = async (on: boolean) => {
+    await page.goto("/admin/features");
+    const panel = page.getByRole("dialog", { name: "Administration" });
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("people's own browsers");
+    const feature = panel.getByRole("listitem").first();
+    await feature.getByRole("switch").click({ force: true });
+    await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  };
+  await turn(true);
+
+  const shop = createServer((_, res) => {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(`<!doctype html><title>Tea shop</title><h1>Tea shop</h1>
+      <form onsubmit="event.preventDefault(); said.textContent = 'Searched ' + this.q.value">
+        <label>Search <input name="q"></label>
+        <label>Password <input name="p" type="password"></label>
+        <button>Find</button>
+      </form><p id="said"></p>`);
+  });
+  await new Promise<void>((r) => shop.listen(0, "127.0.0.1", r));
+  const site = `127.0.0.1:${(shop.address() as AddressInfo).port}`;
+
+  const { ctx, worker, id } = await pairedExtension(dir!);
+  try {
+    // Nothing is allowed until the person chooses a site, in the extension.
+    const popup = await ctx.newPage();
+    await popup.setViewportSize({ width: 420, height: 760 });
+    await popup.goto(`chrome-extension://${id}/popup.html`);
+    await popup.getByRole("button", { name: "Act in this browser" }).click();
+    await popup.screenshot({ path: "e2e/.results/hands-begin.png" });
+    await popup.getByRole("button", { name: "Turn on in this browser" }).click();
+    await expect(popup.getByRole("status")).toContainText("Connected. Allow a first site below.");
+    await popup.getByLabel("Allow a site").fill(`http://${site}/`);
+    await popup.getByRole("button", { name: "Allow this site" }).click();
+    const row = popup.getByRole("listitem").filter({ hasText: site });
+    await row.getByLabel("Your assistant may").selectOption({ label: "Read the pages and act in them" });
+    await row.getByLabel("It asks you").selectOption({
+      label: "In Bragnan, on your phone too, for each request",
+    });
+    await popup.screenshot({ path: "e2e/.results/hands-sites.png", fullPage: true });
+
+    // Bragnan shows what was chosen there.
+    await openAccount("My Bragnan");
+    await page.getByRole("tab", { name: "My computers" }).click();
+    const settings = page.getByRole("dialog").first();
+    const computers = settings.getByRole("list", { name: "My computers" });
+    await expect(computers).toContainText("1 site", { timeout: 20_000 });
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    // Opening a page of a site that asks in Bragnan waits for the person.
+    const idle = page.getByRole("button", { name: "Send", exact: true });
+    const opened = ctx.waitForEvent("page", { timeout: 60_000 });
+    await send(`Open the shop [[tool:my_browser_read {"action":"open","address":"http://${site}/"}]]`);
+    const card = page.getByTestId("approval-card");
+    await expect(card).toContainText(site, { timeout: 30_000 });
+    await page.mouse.move(0, 0);
+    await page.screenshot({ path: "e2e/.results/hands-approval.png" });
+    await card.getByRole("button", { name: "Allow", exact: true }).click();
+    const tab = await opened;
+    await did("Read in the person's browser.");
+    await expect(idle).toBeVisible({ timeout: 30_000 });
+    type Tabs = { query: (q: object) => Promise<{ id?: number; url?: string }[]> };
+    const number = await worker.evaluate(async (at) => {
+      const { tabs } = (globalThis as unknown as { chrome: { tabs: Tabs } }).chrome;
+      return (await tabs.query({})).find((t) => t.url?.includes(at))?.id;
+    }, site);
+
+    // One approval for the request: the search is made, and the field of the password stays empty.
+    const fill = (item: number, name: string, text: string, sends: boolean) =>
+      `[[tool:my_browser_act ${JSON.stringify({ action: "fill", tab: number, site, item, name, text, send: sends })}]]`;
+    await send(
+      `Find green tea ${fill(1, "Search", "green tea", true)} ${fill(2, "Password", "secret", false)}`,
+    );
+    await expect(card).toContainText("green tea", { timeout: 30_000 });
+    await card.getByRole("button", { name: "Allow", exact: true }).click();
+    await expect(tab.locator("#said")).toHaveText("Searched green tea", { timeout: 30_000 });
+    await expect(idle).toBeVisible({ timeout: 60_000 });
+    await expect(tab.getByLabel("Password")).toHaveValue("");
+
+    // The page says who uses it, and its button stops everything.
+    await expect(tab.locator("[data-bragnan-mark]")).toHaveCount(1);
+    await tab.bringToFront();
+    await tab.screenshot({ path: "e2e/.results/hands-mark.png" });
+    const right = await tab.evaluate(() => {
+      const mark = document.querySelector("[data-bragnan-mark]");
+      let x = innerWidth - 1;
+      while (x > 0 && document.elementFromPoint(x, 26) !== mark) x--;
+      return x;
+    });
+    await tab.mouse.click(right - 24, 26);
+    await expect(popup.getByRole("status")).toContainText("Paused. Bragnan can do nothing in this browser.");
+    await popup.getByText("What was done here").click();
+    await popup.screenshot({ path: "e2e/.results/hands-paused.png", fullPage: true });
+
+    // My computers keeps what was asked, then the extension disconnects itself.
+    await openAccount("My Bragnan");
+    await page.getByRole("tab", { name: "My computers" }).click();
+    await expect(computers).toContainText("Paused", { timeout: 20_000 });
+    await computers.getByRole("button").first().click();
+    await expect(settings.getByRole("list", { name: "What you allow there" })).toContainText(site);
+    await page.mouse.move(0, 0);
+    await page.screenshot({ path: "e2e/.results/hands-computer.png" });
+    const results = await (await still()).include('[role="dialog"]').analyze();
+    const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+    await popup.getByRole("button", { name: "Disconnect", exact: true }).click();
+    await expect(popup.getByRole("button", { name: "Turn on in this browser" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  } finally {
+    await ctx.close();
+    shop.close();
+  }
+  await turn(false);
+});
+
 test("API tokens: a read-only token for a script, used from outside, then revoked", async () => {
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Devices" }).click();

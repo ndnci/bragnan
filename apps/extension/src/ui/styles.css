@@ -266,3 +266,39 @@ blockquote {
   flex-direction: column;
   overflow-wrap: anywhere;
 }
+
+.notice.good {
+  border-color: var(--ok);
+}
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 18px;
+}
+.list li > .site {
+  flex-direction: row;
+  align-items: center;
+}
+.link.start {
+  align-self: flex-start;
+}
+.journal {
+  margin-top: 8px;
+}
+.what {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.address {
+  display: block;
+}
+.notice blockquote {
+  margin: 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+}

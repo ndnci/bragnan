@@ -64,6 +64,10 @@ pub enum Done {
     },
     Output(Output),
     Screen(Screen),
+    Tabs {
+        tabs: Vec<Tab>,
+    },
+    Page(Page),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -131,6 +135,14 @@ pub enum Failed {
     Unsure,
     #[error("this system lets Bragnan reach only what has a number and a name")]
     OnlyItems,
+    #[error("this tab is closed")]
+    Gone,
+    #[error("this tab shows another site now")]
+    Away,
+    #[error("it is a field for a password, a code or a bank card: only the person fills it")]
+    Private,
+    #[error("the browser does not let this page be read")]
+    Unreadable,
     #[error("{said}")]
     System { said: String },
 }
@@ -200,6 +212,48 @@ pub struct Item {
     /// Its middle, in the picture.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub at: Option<(i32, i32)>,
+}
+
+/// A tab of a browser that shows an allowed site.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Tab {
+    pub tab: i64,
+    pub site: String,
+    /// Not told of a site that asks each time.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub address: Option<String>,
+    /// The one the person looks at.
+    #[serde(default)]
+    pub front: bool,
+}
+
+/// A page of a browser, in words.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Page {
+    pub tab: i64,
+    pub site: String,
+    #[serde(default)]
+    pub address: String,
+    #[serde(default)]
+    pub title: String,
+    /// The part that was asked of what it says.
+    #[serde(default)]
+    pub text: String,
+    #[serde(default)]
+    pub part: u32,
+    #[serde(default)]
+    pub parts: u32,
+    /// What can be pressed, filled or chosen.
+    #[serde(default)]
+    pub items: Vec<Item>,
+    /// There are more of them than those given.
+    #[serde(default)]
+    pub more: bool,
+    /// What was done led to a site that is not allowed: nothing of it is told.
+    #[serde(default)]
+    pub left: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

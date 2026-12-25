@@ -35,6 +35,7 @@ pub mod mail;
 pub mod mcp;
 pub mod media;
 pub mod memory;
+pub mod my_browser;
 pub mod needs;
 pub mod office;
 pub mod papers;

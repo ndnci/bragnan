@@ -439,6 +439,13 @@ style attributes. A style injection could change how a page looks, but it cannot
 - The browser extension holds `activeTab` and, after pairing, the instance's origin only. It reads
   a page when the person opens it on that page, and sends nothing until they choose what to send.
   Its tokens sit in the browser profile; Devices revokes them.
+- **Bragnan in the person's own browser** ([ADR-0169](../architecture/adr/0169-your-own-browser.md)) acts with their open
+  sessions. It is off until an administrator turns it on, and each site is allowed in the extension, never from the
+  instance. The browser checks every order itself: signed by the key pinned at pairing, for this browser, once, for two
+  minutes at most. Acting asks the person each request, whatever the mode of autonomy. Whoever takes control of an
+  instance could read, without a question, the sites set to **Never to read**, and nothing more. What stays: a page can
+  still mislead the assistant within the request and the site that the person accepted, and a private field that a page
+  names in an unusual way is not recognized.
 
 - The health center shows instance details (disk, memory, workers, settings) to administrators
   only. The diagnostics export is administrator-only and redacted: settings say only whether they

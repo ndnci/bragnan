@@ -11,6 +11,12 @@ its Conventional Commits.
   and what you have not read in Bragnan, and one thing more in your own words, such as the weather. Turn it on in **My Bragnan → Morning
   brief**, at the first visit, or by asking for it. It only reads, and nothing is sent before you turn it on. In the terminal: `bragnan brief`.
 
+### In your own browser
+- **Bragnan can read and use pages in your browser, where you are signed in**, on the sites you allow one by one in its extension: follow
+  an order, answer a message, fill in a form. Acting asks you first, once for each request; passwords, codes and bank cards are never read
+  nor filled. A frame says when it works in a page, with a button to stop it. Off until an administrator turns it on in **Administration →
+  Features**. ([Your own browser](https://github.com/ndnci/bragnan/blob/main/docs/guide/browser.md))
+
 ### Recordings
 - **Notes of a meeting, from its recording.** Attach a sound or a video to a message, or name one that is in Files, and ask for its notes:
   Bragnan writes down what is said, with the time of each passage, up to 4 hours, then sums it up, lists what was decided or makes your tasks. The sound goes to

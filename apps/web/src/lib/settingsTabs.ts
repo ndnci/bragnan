@@ -290,6 +290,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_tasks_alone",
       "options.units.feature_mcp_screens",
       "options.units.feature_recordings",
+      "options.units.feature_your_browser",
     ],
   },
   {

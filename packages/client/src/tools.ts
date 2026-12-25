@@ -131,6 +131,8 @@ export const TOOL_GROUPS = {
     "computer_run",
     "computer_look",
     "computer_act",
+    "my_browser_read",
+    "my_browser_act",
   ],
   apps: [
     "app_authoring_guide",

@@ -277,7 +277,8 @@ read_scans|on|||Reading scans and photos|Scanned pages and photos of text are re
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
 mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
-recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up"
+recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up
+your_browser|off||sensitive|Acting in people's own browsers|With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in"
 # Those the helpers of a big request can have, the recommended one first (ADR-0161).
 HELPERS_BROWSERS="text light same"
 # How the home screen can be arranged (contracts/layouts.json).

@@ -116,6 +116,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Publishing the phone app", link: "/operations/mobile-publishing" },
         { text: "Computer", link: "/guide/desktop" },
         { text: "Bragnan working on your computer", link: "/guide/computers" },
+        { text: "Your assistant in your own browser", link: "/guide/browser" },
         { text: "Terminal", link: "/guide/terminal" },
         { text: "Browser extension", link: "/operations/extension" },
       ],
