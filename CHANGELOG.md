@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### The browser of the assistant
+- **A real browser.** Your assistant now browses with a complete Chromium, with a window, in your language and at your time, instead
+  of a reduced one that many sites refuse at once. Its download is a third smaller.
+- **A site that asks whether a person is there gets one.** Bragnan recognizes these checks (Cloudflare, reCAPTCHA, hCaptcha and
+  others), says so, and hands you the page. It never answers for you, does not insist, and leaves a site alone when it says that it
+  is asked too much.
+- Pictures of a page no longer cover ordinary sentences taken for two-step keys.
+
 ### Windows and QR codes
 - **Large windows open on the whole screen.** Administration, My Bragnan, Files, the details of an answer and the other large
   windows have a bar of their own at the top, with two dots at its right: green for the whole screen and back, red to close. A

@@ -157,9 +157,19 @@ export function maskKeys(text) {
     .replace(KEY_RUN, (run) => (looksLikeKey(run) ? "[two-step key]" : run));
 }
 
-/** For screenshots: elements whose text holds a key. */
+/** For screenshots: elements whose text may hold a key. Sentences do too ("that this will take"). */
 export const KEY_TEXT =
   /otpauth:\/\/|(?<![A-Za-z0-9])(?:[A-Z2-7]{4}[ -]?){4,}|(?<![A-Za-z0-9])(?:[a-z2-7]{4}[ -]?){4,}/;
+const CAPITALS = /(?<![A-Za-z0-9])(?:[A-Z2-7]{4}[ -]?){4,}(?![A-Za-z0-9])/;
+
+/**
+ * Whether one of these is really a key, to cover it: as in what is read, and one in capitals without any
+ * digit too, since a picture is seen by more than the model.
+ * @param {string} text
+ */
+export function showsKey(text) {
+  return CAPITALS.test(text) || twoFactorKeys(text).length > 0;
+}
 
 /**
  * Cuts long text, saying so.
@@ -597,4 +607,65 @@ export function checkPay(p) {
     currency: p.currency,
     target: checkTarget(p),
   };
+}
+
+/** Who asks for a person, by what only their pages hold. The first that matches is the one. */
+const WHOLE = [
+  { by: "cloudflare", header: /^cf-mitigated: challenge/im },
+  { by: "aws", header: /^x-amzn-waf-action: (challenge|captcha)/im },
+  { by: "google", url: /^https?:\/\/([a-z0-9-]+\.)*google\.[a-z.]+\/sorry\// },
+  { by: "datadome", page: /captcha-delivery\.com/i },
+  { by: "human", page: /px-captcha/i },
+  { by: "imperva", page: /_Incapsula_Resource|Incapsula incident ID/i },
+];
+
+/** A box to tick or pictures to choose, inside a page that shows the rest. */
+const WIDGETS = [
+  { by: "cloudflare", url: /^https:\/\/challenges\.cloudflare\.com\// },
+  { by: "hcaptcha", url: /^https:\/\/([a-z0-9-]+\.)*hcaptcha\.com\// },
+  // Without its size, it is the kind nobody sees, which most sites have on every page.
+  {
+    by: "recaptcha",
+    url: /^https:\/\/www\.(google|recaptcha)\.[a-z.]+\/recaptcha\/(api2|enterprise)\/anchor\?.*size=(normal|compact)/,
+  },
+  {
+    by: "recaptcha",
+    url: /^https:\/\/www\.(google|recaptcha)\.[a-z.]+\/recaptcha\/(api2|enterprise)\/bframe/,
+  },
+];
+
+/**
+ * Whether a page asks that a person is there (ADR-0151), and who asks: `whole` when it shows nothing else.
+ * Nothing answers in the place of the person.
+ * @param {{ status: number | null, headers: Record<string, string>, url: string, page: string,
+ *   frames: string[], answered: boolean }} seen `page`: its start, read only when the site refused;
+ *   `frames`: the addresses of those one can see; `answered`: a box of the page is ticked already.
+ * @returns {{ by: string, whole: boolean } | null}
+ */
+export function personCheck({ status, headers, url, page, frames, answered }) {
+  const head = Object.entries(headers)
+    .map(([k, v]) => `${k.toLowerCase()}: ${v}`)
+    .join("\n");
+  const refused = status !== null && status >= 400;
+  for (const w of WHOLE) {
+    if (w.header?.test(head) || w.url?.test(url) || (refused && w.page?.test(page)))
+      return { by: w.by, whole: true };
+  }
+  if (answered) return null;
+  const widget = WIDGETS.find((w) => frames.some((f) => w.url.test(f)));
+  return widget ? { by: widget.by, whole: false } : null;
+}
+
+/** Longest a site is left alone when it says how long; without a word, `REST` seconds. */
+const LONGEST_REST = 30 * 60;
+const REST = 60;
+
+/**
+ * How many seconds to leave a site alone after "too many requests", from its `Retry-After`: seconds or a date.
+ * @param {string | undefined} header @param {number} now in milliseconds
+ */
+export function restOf(header, now) {
+  const said = header?.trim() ?? "";
+  const seconds = /^\d+$/.test(said) ? Number(said) : Math.ceil((Date.parse(said) - now) / 1000);
+  return Number.isFinite(seconds) && seconds > 0 ? Math.min(seconds, LONGEST_REST) : REST;
 }
