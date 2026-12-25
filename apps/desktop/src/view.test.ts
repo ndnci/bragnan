@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { keysOf, say, shortcutNote } from "./view";
+import { about, keysOf, say, shortcutNote } from "./view";
 
 it("says a text with its values, and never something else than text", () => {
   const texts = { home: { waiting: "Open on {host}. {host}!", other: "{unknown}" } };
@@ -17,4 +17,16 @@ it("writes keys as they are on the keyboard", () => {
 it("explains a shortcut that does not work", () => {
   expect(shortcutNote("taken")).toBe("options.shortcutTaken");
   expect(shortcutNote("works")).toBe("options.shortcutHelp");
+});
+
+it("tells one question from the next", () => {
+  const offered = { host: "a.example", fingerprint: "SHA256:x" };
+  const waiting = { host: "a.example", page: "https://a.example/connect" };
+  const all = [
+    { offered: null, waiting: null },
+    { offered: null, waiting },
+    { offered, waiting: null },
+    { offered: { ...offered, fingerprint: "SHA256:y" }, waiting: null },
+  ];
+  expect(new Set(all.map(about)).size).toBe(all.length);
 });

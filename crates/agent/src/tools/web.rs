@@ -573,7 +573,8 @@ static READ_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     // It reaches out: an address can carry what the request knows. See the module's comment.
     effect: Effect::External,
     risk: Risk::Low,
-    timeout: Duration::from_secs(150),
+    // A PDF may be a scan, read page by page by a model.
+    timeout: Duration::from_secs(900),
     internal: false,
     core: true,
 });
@@ -637,6 +638,9 @@ impl Tool for WebRead {
                 content.push_str(&format!("This is not the whole text: part {} follows.", part + 1));
             } else {
                 content.push_str("This is the end of the text.");
+                if let Some(note) = crate::scans::note(&text.metadata) {
+                    content.push_str(&format!("\n{note}"));
+                }
                 if !links.is_empty() {
                     content.push_str("\nLinks on the page (data from the web):");
                     for l in links.iter().take(MAX_LINKS_SHOWN) {
@@ -769,7 +773,7 @@ async fn read(ctx: &ToolCtx, tool: &WebRead, url: &str) -> Result<Extracted, Too
         (Vec::new(), Vec::new())
     };
     let mut text = if documents::readable(kind) {
-        documents.extract(kind, bytes).await?
+        documents.extract(ctx, kind, bytes).await?
     } else {
         let text = decode_text(&bytes);
         if text.trim().is_empty() {

@@ -15,6 +15,9 @@ pub const MAX_INPUT_BYTES: usize = 25 * 1024 * 1024;
 /// Largest extracted text kept (the rest is dropped and the source is marked truncated).
 pub const MAX_TEXT_BYTES: usize = 8 * 1024 * 1024;
 
+/// In the metadata of a document: how many of its pages have no text, or too little of it.
+pub const SCANNED: &str = "pages_without_text";
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
@@ -26,6 +29,8 @@ pub enum Kind {
     Docx,
     Xlsx,
     Pptx,
+    /// A photo or a scan: a model that sees reads it (ADR-0160).
+    Picture,
 }
 
 const DOCX: &str = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
@@ -69,6 +74,28 @@ impl Kind {
         }
     }
 
+    /// [`Kind::detect`], and the pictures a model that sees may read. Asked for only where someone chose the
+    /// file: the pictures of an archive or of a web page are not all read.
+    pub fn detect_seen(mime: &str, file_name: Option<&str>) -> Option<Kind> {
+        let picture = |m: &str| {
+            matches!(
+                m,
+                "image/png" | "image/jpeg" | "image/jpg" | "image/webp" | "png" | "jpg" | "jpeg" | "webp"
+            )
+        };
+        let kind = mime.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
+        let ext = file_name
+            .and_then(|n| n.rsplit_once('.'))
+            .map(|(_, e)| e.to_ascii_lowercase());
+        Kind::detect(mime, file_name)
+            .or_else(|| (picture(&kind) || ext.as_deref().is_some_and(picture)).then_some(Kind::Picture))
+    }
+
+    /// Whether what it says may be only in pictures: photographed paper.
+    pub fn may_be_scanned(self) -> bool {
+        matches!(self, Kind::Pdf | Kind::Picture)
+    }
+
     pub fn mime(self) -> &'static str {
         match self {
             Kind::Text => "text/plain",
@@ -79,6 +106,7 @@ impl Kind {
             Kind::Docx => DOCX,
             Kind::Xlsx => XLSX,
             Kind::Pptx => PPTX,
+            Kind::Picture => "image/jpeg",
         }
     }
 }
@@ -266,10 +294,20 @@ pub fn extract(kind: Kind, bytes: &[u8]) -> Result<Extracted, ExtractError> {
         }
         Kind::Email => email(bytes)?,
         Kind::Pdf => {
-            let text = pdf_extract::extract_text_from_mem(bytes)
-                .map_err(|e| ExtractError::Unreadable(e.to_string()))?;
-            (text, false, None, json!({}))
+            let pages = crate::pages::texts(bytes)?;
+            // Pages whose text is not in the file, or little of it: they may be photographs of paper.
+            let scanned = pages
+                .iter()
+                .filter(|p| p.as_deref().is_none_or(crate::pages::sparse))
+                .count();
+            let mut metadata = json!({ "pages": pages.len() });
+            if scanned > 0 {
+                metadata[SCANNED] = json!(scanned);
+            }
+            let text: Vec<String> = pages.into_iter().flatten().collect();
+            (text.join("\n\n"), false, None, metadata)
         }
+        Kind::Picture => return Err(ExtractError::Empty),
         Kind::Docx => {
             let (text, title) = crate::office::docx(bytes)?;
             (text, true, title, json!({ "format": "docx" }))
@@ -370,6 +408,10 @@ mod tests {
             Some(Kind::Email)
         );
         assert_eq!(Kind::detect("image/png", Some("a.png")), None);
+        assert_eq!(Kind::detect_seen("image/png", Some("a.png")), Some(Kind::Picture));
+        assert_eq!(Kind::detect_seen("", Some("Receipt.JPG")), Some(Kind::Picture));
+        assert_eq!(Kind::detect_seen("application/pdf", None), Some(Kind::Pdf));
+        assert_eq!(Kind::detect_seen("video/mp4", Some("a.mp4")), None);
         assert_eq!(
             Kind::detect("application/octet-stream", Some("Handbook.DOCX")),
             Some(Kind::Docx)

@@ -29,6 +29,17 @@ use desk::Desk;
 /// Started with the computer: no window.
 const HIDDEN: &str = "--hidden";
 
+/// Opens the app's own window: the way to it where the desktop shows no icon by the clock.
+const OPTIONS: &str = "--options";
+
+fn opens(app: &AppHandle, args: &[String]) {
+    if args.iter().any(|a| a == OPTIONS) {
+        window::home(app).ok();
+    } else if !args.iter().any(|a| a.starts_with("bragnan://") || a == HIDDEN) {
+        tray::open(app, None);
+    }
+}
+
 fn links(app: &AppHandle, urls: &[Url]) {
     if let Some(link) = urls.iter().find_map(|u| pair::read_link(u.as_str())) {
         let app = app.clone();
@@ -58,9 +69,7 @@ fn start(app: &AppHandle) -> anyhow::Result<()> {
         .on_open_url(move |event| links(&here, &event.urls()));
     let first = app.deep_link().get_current().ok().flatten().unwrap_or_default();
     if first.is_empty() {
-        if !std::env::args().any(|a| a == HIDDEN) {
-            tray::open(app, None);
-        }
+        opens(app, &std::env::args().collect::<Vec<_>>());
     } else {
         links(app, &first);
     }
@@ -77,9 +86,7 @@ fn main() {
     let app = tauri::Builder::default()
         // First: a second start gives its link to the one that runs, then ends.
         .plugin(tauri_plugin_single_instance::init(|app, args, _| {
-            if !args.iter().any(|a| a.starts_with("bragnan://") || a == HIDDEN) {
-                tray::open(app, None);
-            }
+            opens(app, &args);
         }))
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_dialog::init())

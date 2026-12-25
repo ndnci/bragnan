@@ -1,7 +1,7 @@
 //! Links that show an answer, or the whole conversation it is in, to someone without an account (ADR-0158).
 //!
 //! - What a link shows is a copy, made when the link is: the questions and the answers, in their words. Neither the
-//!   steps, nor the files, nor what is asked later.
+//!   steps, nor the files, nor what is asked later. A request that is deleted leaves every copy (a trigger on `runs`).
 //! - Only the SHA-256 of its token is stored: the token is shown once. Stopping a link deletes it with its copy.
 //! - It opens as long as the person who made it is here and may share this way.
 
@@ -108,8 +108,8 @@ pub async fn create(
     if open >= MAX_LINKS {
         return Err(refused("too_many_links", "Stop a link you no longer need first."));
     }
-    let mut exchanges: Vec<(String, String)> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT q.content, a.content
+    let mut exchanges: Vec<(Uuid, String, String)> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT r.id, q.content, a.content
          FROM runs r
          JOIN messages q ON q.id = r.input_message_id
          JOIN conversations c ON c.id = r.conversation_id
@@ -142,20 +142,20 @@ pub async fn create(
     } else {
         None
     };
-    let title = title.unwrap_or_else(|| bragnan_memory::contexts::title_from(&exchanges[0].0));
-    let shown: Vec<Exchange> = exchanges
+    let title = title.unwrap_or_else(|| bragnan_memory::contexts::title_from(&exchanges[0].1));
+    let (of, shown): (Vec<Uuid>, Vec<Exchange>) = exchanges
         .into_iter()
-        .map(|(question, answer)| Exchange {
-            question,
-            answer: bragnan_views::still(&answer, words, &locale),
+        .map(|(id, question, answer)| {
+            let answer = bragnan_views::still(&answer, words, &locale);
+            (id, Exchange { question, answer })
         })
-        .collect();
+        .unzip();
     let mut secret = [0u8; 32];
     getrandom::fill(&mut secret).map_err(|_| Error::new(ErrorKind::Internal, "random generation failed"))?;
     let token = format!("{TOKEN_PREFIX}{}", B64.encode(secret));
     let link: Link = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO answer_links (id, tenant_id, created_by, run_id, token_hash, title, locale, exchanges, expires_at)
-         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7) RETURNING {COLUMNS}"
+        "INSERT INTO answer_links (id, tenant_id, created_by, run_id, token_hash, title, locale, exchanges, run_ids, expires_at)
+         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8) RETURNING {COLUMNS}"
     )))
     .bind(Uuid::now_v7())
     .bind(run.id)
@@ -163,6 +163,7 @@ pub async fn create(
     .bind(&title)
     .bind(&locale)
     .bind(Json(&shown))
+    .bind(&of)
     .bind(now + Duration::hours(new.expires_in_hours))
     .fetch_one(&mut **tx)
     .await

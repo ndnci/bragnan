@@ -318,7 +318,7 @@ function Account() {
       }
     >
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-        <IconBrandGithub size={20} className="text-accent" aria-hidden="true" />
+        <IconBrandGithub size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         <div className="min-w-[12rem] flex-1">
           <b className="block truncate text-[13px] font-medium">{account.login}</b>
           {account.synced_at && (
@@ -383,7 +383,7 @@ function InstallationRow({ installation: i }: { installation: GithubInstallation
   const t = useTranslations("github.installations");
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <IconBrandGithub size={18} className="text-muted" aria-hidden="true" />
+      <IconBrandGithub size={18} className="mt-0.5 self-start text-muted" aria-hidden="true" />
       <div className="min-w-[12rem] flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <b className="truncate text-[13px] font-medium">{i.account_login}</b>

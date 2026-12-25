@@ -12,6 +12,8 @@ workspace = true
 
 [features]
 default = []
+# PDF files for the tests of other crates.
+testing = []
 # Local multilingual embeddings on the CPU (ONNX Runtime loaded at run time, model files on disk).
 local-embeddings = ["dep:fastembed", "dep:ort", "dep:tokenizers"]
 
@@ -34,6 +36,10 @@ thiserror.workspace = true
 html2text = "0.17"
 mail-parser = "1.0"
 pdf-extract = "0.12"
+# Draws the pages of scans (ADR-0160): pure Rust, no unsafe code.
+hayro = "0.10"
+image.workspace = true
+base64.workspace = true
 # Word, Excel and PowerPoint: zip archives of XML parts, read with limits (see `office`).
 zip.workspace = true
 quick-xml = "0.42"

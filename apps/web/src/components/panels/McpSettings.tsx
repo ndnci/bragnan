@@ -271,9 +271,9 @@ function ServerRow({ server: s }: { server: McpServer }) {
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
       <div className="flex flex-wrap items-center gap-3">
         {program ? (
-          <IconTerminal2 size={20} className="text-accent" aria-hidden="true" />
+          <IconTerminal2 size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         ) : (
-          <IconPlugConnected size={20} className="text-accent" aria-hidden="true" />
+          <IconPlugConnected size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         )}
         <div className="words">
           <div className="flex flex-wrap items-center gap-2">

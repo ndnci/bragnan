@@ -149,7 +149,7 @@ pub async fn add(tx: &mut Tx, scope: Scope, s: NewSource) -> Result<Added, Error
         ));
     }
     let file_name = s.origin.as_deref();
-    if Kind::detect(&s.mime, file_name).is_none() {
+    if Kind::detect_seen(&s.mime, file_name).is_none() {
         return Err(Error::field("file", "unsupported"));
     }
     if let Some(o) = &s.origin
@@ -255,8 +255,51 @@ pub async fn raw(tx: &mut Tx, id: Uuid) -> Result<(Kind, Vec<u8>), Error> {
             .await
             .map_err(db_err)?
             .ok_or_else(Error::not_found)?;
-    let kind = Kind::detect(&mime, origin.as_deref()).ok_or_else(|| Error::field("file", "unsupported"))?;
+    let kind =
+        Kind::detect_seen(&mime, origin.as_deref()).ok_or_else(|| Error::field("file", "unsupported"))?;
     Ok((kind, raw.unwrap_or_default()))
+}
+
+/// Why a document is not in the memory: `code` for the apps, which have the sentence in every language.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NotIndexed {
+    pub code: &'static str,
+    pub error: String,
+}
+
+impl From<ExtractError> for NotIndexed {
+    fn from(e: ExtractError) -> Self {
+        let code = match &e {
+            ExtractError::TooLarge => "too_large",
+            ExtractError::Empty => "empty",
+            ExtractError::Unreadable(_) => "unreadable",
+        };
+        Self {
+            code,
+            error: e.to_string(),
+        }
+    }
+}
+
+/// Puts a document that could not be read back to be read. Its original is still there.
+pub async fn again(tx: &mut Tx, id: Uuid) -> Result<Source, Error> {
+    let changed = sqlx::query(
+        "UPDATE sources SET status = 'pending', error = NULL, metadata = metadata - 'why'
+         WHERE id = $1 AND user_id = app_user() AND status = 'failed' AND raw IS NOT NULL",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    let source = get(tx, id).await?;
+    if changed == 0 {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This document is not one that could not be read.",
+        ));
+    }
+    Ok(source)
 }
 
 /// Stores an extraction result: text and chunks, or the error. A previous version of the same
@@ -265,18 +308,24 @@ pub async fn index(
     tx: &mut Tx,
     scope: Scope,
     id: Uuid,
-    result: Result<Extracted, ExtractError>,
+    result: Result<Extracted, impl Into<NotIndexed>>,
 ) -> Result<Source, Error> {
     let src = get(tx, id).await?;
     let extracted = match result {
         Ok(e) => e,
         Err(e) => {
-            sqlx::query("UPDATE sources SET status = 'failed', error = $2 WHERE id = $1")
-                .bind(id)
-                .bind(e.to_string().chars().take(500).collect::<String>())
-                .execute(&mut **tx)
-                .await
-                .map_err(db_err)?;
+            let e: NotIndexed = e.into();
+            sqlx::query(
+                "UPDATE sources SET status = 'failed', error = $2,
+                        metadata = metadata || jsonb_build_object('why', $3::text)
+                 WHERE id = $1",
+            )
+            .bind(id)
+            .bind(e.error.chars().take(500).collect::<String>())
+            .bind(e.code)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
             return get(tx, id).await;
         }
     };

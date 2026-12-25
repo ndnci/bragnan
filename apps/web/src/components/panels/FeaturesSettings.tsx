@@ -5,9 +5,11 @@ import {
   IconApi,
   IconChecklist,
   IconEar,
+  IconFileTypePpt,
   IconHammer,
   IconLink,
   IconMicrophone,
+  IconScan,
   IconSearch,
   IconToggleRight,
   IconSunrise,
@@ -38,6 +40,8 @@ const ICONS: Record<string, Icon> = {
   openai_api: IconApi,
   answer_links: IconLink,
   morning_brief: IconSunrise,
+  read_scans: IconScan,
+  office_files: IconFileTypePpt,
   tasks_alone: IconChecklist,
 };
 

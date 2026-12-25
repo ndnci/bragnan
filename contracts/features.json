@@ -87,6 +87,25 @@
       "tools": ["set_morning_brief"]
     },
     {
+      "id": "read_scans",
+      "name": "Reading scans and photos",
+      "about": "Scanned pages and photos of text are read by a model that sees pictures",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "office_files",
+      "name": "Word, Excel and PowerPoint files",
+      "about": "Bragnan writes them in Files, without the sandbox",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["write_office_file"]
+    },
+    {
       "id": "tasks_alone",
       "name": "Tasks done alone",
       "about": "The assistant begins by itself the tasks people leave to it, and tells them when they can read the result",

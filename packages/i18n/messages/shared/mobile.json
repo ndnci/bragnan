@@ -125,7 +125,8 @@
       "computer_act": "Use my computer's mouse and keyboard",
       "app_from_answer": "Make an app from an answer",
       "app_page_apis": "See the APIs an app needs",
-      "app_page_connect": "Connect an app to an API"
+      "app_page_connect": "Connect an app to an API",
+      "delete_requests": "Delete requests"
     },
     "subjects": {
       "memory": "Memory",
@@ -328,6 +329,14 @@
       "reading": "Reading the earlier questions…",
       "notRead": "The earlier questions could not be read.",
       "again": "Try again"
+    },
+    "message": {
+      "options": "Options for this message",
+      "delete": "Delete",
+      "sure": "Delete this request?",
+      "about": "Your message, its answer and its steps are deleted for good. What it made, such as files or tasks, and what I remember from it stay.",
+      "working": "Stop it before deleting it.",
+      "deleted": "The request is deleted."
     },
     "layout": {
       "label": "Arrangement of the home screen",
@@ -592,7 +601,8 @@
         "protocol_error": "The provider of this model sent an answer that could not be understood. Try again, or choose another model.",
         "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
         "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
-        "model_without_pictures": "This model does not read pictures. Choose one that does."
+        "model_without_pictures": "This model does not read pictures. Choose one that does.",
+        "empty_response": "This model did not write an answer. Try again, or choose another model."
       },
       "pictures": {
         "blind": "{model} does not read pictures",
@@ -1262,7 +1272,8 @@
       "computer_act": "Utiliser la souris et le clavier de mon ordinateur",
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
-      "app_page_connect": "Connecter une app à une API"
+      "app_page_connect": "Connecter une app à une API",
+      "delete_requests": "Supprimer des demandes"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -1465,6 +1476,14 @@
       "reading": "Lecture des questions précédentes…",
       "notRead": "Les questions précédentes n’ont pas pu être lues.",
       "again": "Réessayer"
+    },
+    "message": {
+      "options": "Options de ce message",
+      "delete": "Supprimer",
+      "sure": "Supprimer cette demande ?",
+      "about": "Votre message, sa réponse et ses étapes sont supprimés définitivement. Ce qu’elle a créé, comme des fichiers ou des tâches, et ce que j’en ai retenu restent.",
+      "working": "Arrêtez-la avant de la supprimer.",
+      "deleted": "La demande est supprimée."
     },
     "layout": {
       "label": "Disposition de l’écran d’accueil",
@@ -1729,7 +1748,8 @@
         "protocol_error": "Le fournisseur de ce modèle a envoyé une réponse incompréhensible. Réessayez, ou choisissez un autre modèle.",
         "capability_unsupported": "Ce modèle ne sait pas faire ce que la demande exige. Choisissez un autre modèle.",
         "model_without_tools": "Ce modèle ne sait pas utiliser d’outils, et la demande en a besoin. Choisissez un autre modèle.",
-        "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit."
+        "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit.",
+        "empty_response": "Ce modèle n’a pas écrit de réponse. Réessayez, ou choisissez un autre modèle."
       },
       "pictures": {
         "blind": "{model} ne lit pas les images",
@@ -2399,7 +2419,8 @@
       "computer_act": "Usa el ratón y el teclado de mi ordenador",
       "app_from_answer": "Crear una app a partir de una respuesta",
       "app_page_apis": "Ver las API que necesita una app",
-      "app_page_connect": "Conectar una app a una API"
+      "app_page_connect": "Conectar una app a una API",
+      "delete_requests": "Eliminar solicitudes"
     },
     "subjects": {
       "memory": "Memoria",
@@ -2602,6 +2623,14 @@
       "reading": "Leyendo las preguntas anteriores…",
       "notRead": "No se pudieron leer las preguntas anteriores.",
       "again": "Intentar de nuevo"
+    },
+    "message": {
+      "options": "Opciones para este mensaje",
+      "delete": "Eliminar",
+      "sure": "¿Eliminar esta solicitud?",
+      "about": "Tu mensaje, su respuesta y sus pasos se eliminan para siempre. Lo que hizo, como archivos o tareas, y lo que recuerdo de ello permanece.",
+      "working": "Detenla antes de eliminarla.",
+      "deleted": "La solicitud ha sido eliminada."
     },
     "layout": {
       "label": "Disposición de la pantalla de inicio",
@@ -2866,7 +2895,8 @@
         "protocol_error": "El proveedor de este modelo envió una respuesta que no se pudo entender. Vuelve a intentarlo o elige otro modelo.",
         "capability_unsupported": "Este modelo no puede hacer lo que necesita la solicitud. Elige otro modelo.",
         "model_without_tools": "Este modelo no puede usar herramientas, y la solicitud las necesita. Elige otro modelo.",
-        "model_without_pictures": "Este modelo no lee imágenes. Elige uno que las lea."
+        "model_without_pictures": "Este modelo no lee imágenes. Elige uno que las lea.",
+        "empty_response": "Este modelo no escribió ninguna respuesta. Vuelve a intentarlo o elige otro modelo."
       },
       "pictures": {
         "blind": "{model} no lee imágenes",
@@ -3536,7 +3566,8 @@
       "computer_act": "Usa il mouse e la tastiera del mio computer",
       "app_from_answer": "Creare un'app da una risposta",
       "app_page_apis": "Vedere le API di cui un'app ha bisogno",
-      "app_page_connect": "Collegare un'app a un'API"
+      "app_page_connect": "Collegare un'app a un'API",
+      "delete_requests": "Elimina richieste"
     },
     "subjects": {
       "memory": "Memoria",
@@ -3739,6 +3770,14 @@
       "reading": "Lettura delle domande precedenti…",
       "notRead": "Impossibile leggere le domande precedenti.",
       "again": "Riprova"
+    },
+    "message": {
+      "options": "Opzioni per questo messaggio",
+      "delete": "Elimina",
+      "sure": "Eliminare questa richiesta?",
+      "about": "Il tuo messaggio, la sua risposta e i suoi passaggi vengono eliminati definitivamente. Ciò che ha creato, come file o attività, e ciò che ricordo da esso rimangono.",
+      "working": "Fermala prima di eliminarla.",
+      "deleted": "La richiesta è stata eliminata."
     },
     "layout": {
       "label": "Disposizione della schermata iniziale",
@@ -4003,7 +4042,8 @@
         "protocol_error": "Il fornitore di questo modello ha inviato una risposta incomprensibile. Riprova o scegli un altro modello.",
         "capability_unsupported": "Questo modello non sa fare ciò che serve alla richiesta. Scegli un altro modello.",
         "model_without_tools": "Questo modello non sa usare gli strumenti, e la richiesta ne ha bisogno. Scegli un altro modello.",
-        "model_without_pictures": "Questo modello non legge le immagini. Scegline uno che le legge."
+        "model_without_pictures": "Questo modello non legge le immagini. Scegline uno che le legge.",
+        "empty_response": "Questo modello non ha scritto alcuna risposta. Riprova o scegli un altro modello."
       },
       "pictures": {
         "blind": "{model} non legge le immagini",
@@ -4673,7 +4713,8 @@
       "computer_act": "Maus und Tastatur meines Computers verwenden",
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
-      "app_page_connect": "App mit einer API verbinden"
+      "app_page_connect": "App mit einer API verbinden",
+      "delete_requests": "Anfragen löschen"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -4876,6 +4917,14 @@
       "reading": "Die früheren Fragen werden gelesen…",
       "notRead": "Die früheren Fragen konnten nicht gelesen werden.",
       "again": "Erneut versuchen"
+    },
+    "message": {
+      "options": "Optionen für diese Nachricht",
+      "delete": "Löschen",
+      "sure": "Diese Anfrage löschen?",
+      "about": "Deine Nachricht, ihre Antwort und ihre Schritte werden endgültig gelöscht. Was sie erstellt hat, wie Dateien oder Aufgaben, und das, woran ich mich von ihr erinnere, bleibt erhalten.",
+      "working": "Stoppe sie, bevor du sie löschst.",
+      "deleted": "Die Anfrage wurde gelöscht."
     },
     "layout": {
       "label": "Anordnung des Startbildschirms",
@@ -5140,7 +5189,8 @@
         "protocol_error": "Der Anbieter dieses Modells hat eine unverständliche Antwort geschickt. Versuche es erneut oder wähle ein anderes Modell.",
         "capability_unsupported": "Dieses Modell kann nicht, was die Anfrage braucht. Wähle ein anderes Modell.",
         "model_without_tools": "Dieses Modell kann keine Werkzeuge benutzen, und die Anfrage braucht welche. Wähle ein anderes Modell.",
-        "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest."
+        "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest.",
+        "empty_response": "Dieses Modell hat keine Antwort geschrieben. Versuche es erneut oder wähle ein anderes Modell."
       },
       "pictures": {
         "blind": "{model} liest keine Bilder",
@@ -5810,7 +5860,8 @@
       "computer_act": "Gebruik de muis en het toetsenbord van mijn computer",
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
-      "app_page_connect": "Een app met een API verbinden"
+      "app_page_connect": "Een app met een API verbinden",
+      "delete_requests": "Verwijder verzoeken"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -6013,6 +6064,14 @@
       "reading": "Eerdere vragen worden gelezen…",
       "notRead": "De eerdere vragen konden niet worden gelezen.",
       "again": "Opnieuw proberen"
+    },
+    "message": {
+      "options": "Opties voor dit bericht",
+      "delete": "Verwijderen",
+      "sure": "Dit verzoek verwijderen?",
+      "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",
+      "working": "Stop het voordat je het verwijdert.",
+      "deleted": "Het verzoek is verwijderd."
     },
     "layout": {
       "label": "Indeling van het startscherm",
@@ -6277,7 +6336,8 @@
         "protocol_error": "De provider van dit model stuurde een antwoord dat niet te begrijpen was. Probeer het opnieuw of kies een ander model.",
         "capability_unsupported": "Dit model kan niet wat het verzoek nodig heeft. Kies een ander model.",
         "model_without_tools": "Dit model kan geen hulpmiddelen gebruiken, en het verzoek heeft die nodig. Kies een ander model.",
-        "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet."
+        "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet.",
+        "empty_response": "Dit model schreef geen antwoord. Probeer het opnieuw of kies een ander model."
       },
       "pictures": {
         "blind": "{model} leest geen afbeeldingen",
@@ -6947,7 +7007,8 @@
       "computer_act": "Usar o rato e o teclado do meu computador",
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
-      "app_page_connect": "Ligar uma aplicação a uma API"
+      "app_page_connect": "Ligar uma aplicação a uma API",
+      "delete_requests": "Eliminar pedidos"
     },
     "subjects": {
       "memory": "Memória",
@@ -7150,6 +7211,14 @@
       "reading": "A ler as perguntas anteriores…",
       "notRead": "Não foi possível ler as perguntas anteriores.",
       "again": "Tentar novamente"
+    },
+    "message": {
+      "options": "Opções para esta mensagem",
+      "delete": "Eliminar",
+      "sure": "Eliminar este pedido?",
+      "about": "A sua mensagem, a resposta e as etapas são eliminadas permanentemente. O que o pedido criou, como ficheiros ou tarefas, e o que me lembro dele permanecem.",
+      "working": "Pare-o antes de o eliminar.",
+      "deleted": "O pedido foi eliminado."
     },
     "layout": {
       "label": "Disposição do ecrã inicial",
@@ -7414,7 +7483,8 @@
         "protocol_error": "O fornecedor deste modelo enviou uma resposta que não foi possível compreender. Tente novamente ou escolha outro modelo.",
         "capability_unsupported": "Este modelo não consegue fazer o que o pedido exige. Escolha outro modelo.",
         "model_without_tools": "Este modelo não consegue usar ferramentas, e o pedido precisa delas. Escolha outro modelo.",
-        "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia."
+        "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia.",
+        "empty_response": "Este modelo não escreveu nenhuma resposta. Tente novamente ou escolha outro modelo."
       },
       "pictures": {
         "blind": "{model} não lê imagens",
@@ -8084,7 +8154,8 @@
       "computer_act": "Använd min dators mus och tangentbord",
       "app_from_answer": "Skapa en app från ett svar",
       "app_page_apis": "Se API:erna som en app behöver",
-      "app_page_connect": "Anslut en app till ett API"
+      "app_page_connect": "Anslut en app till ett API",
+      "delete_requests": "Radera förfrågningar"
     },
     "subjects": {
       "memory": "Minne",
@@ -8287,6 +8358,14 @@
       "reading": "Läser de tidigare frågorna…",
       "notRead": "De tidigare frågorna kunde inte läsas.",
       "again": "Försök igen"
+    },
+    "message": {
+      "options": "Alternativ för detta meddelande",
+      "delete": "Radera",
+      "sure": "Radera denna förfrågan?",
+      "about": "Ditt meddelande, dess svar och dess steg raderas permanent. Vad det skapade, såsom filer eller uppgifter, och vad jag minns från det finns kvar.",
+      "working": "Stoppa den innan du raderar den.",
+      "deleted": "Förfrågan är raderad."
     },
     "layout": {
       "label": "Arrangemang av hemskärmen",
@@ -8551,7 +8630,8 @@
         "protocol_error": "Modellens leverantör skickade ett svar som inte gick att förstå. Försök igen eller välj en annan modell.",
         "capability_unsupported": "Den här modellen kan inte göra det som förfrågan kräver. Välj en annan modell.",
         "model_without_tools": "Den här modellen kan inte använda verktyg, och förfrågan behöver dem. Välj en annan modell.",
-        "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det."
+        "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det.",
+        "empty_response": "Den här modellen skrev inget svar. Försök igen eller välj en annan modell."
       },
       "pictures": {
         "blind": "{model} läser inte bilder",
@@ -9221,7 +9301,8 @@
       "computer_act": "Brug min computers mus og tastatur",
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
-      "app_page_connect": "Forbind en app til et API"
+      "app_page_connect": "Forbind en app til et API",
+      "delete_requests": "Slet anmodninger"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -9424,6 +9505,14 @@
       "reading": "Læser de tidligere spørgsmål…",
       "notRead": "De tidligere spørgsmål kunne ikke læses.",
       "again": "Prøv igen"
+    },
+    "message": {
+      "options": "Indstillinger for denne besked",
+      "delete": "Slet",
+      "sure": "Slet denne anmodning?",
+      "about": "Din besked, dens svar og dens trin slettes permanent. Det, den oprettede, såsom filer eller opgaver, og hvad jeg husker fra den, forbliver.",
+      "working": "Stop den, før du sletter den.",
+      "deleted": "Anmodningen er slettet."
     },
     "layout": {
       "label": "Arrangement af startskærmen",
@@ -9688,7 +9777,8 @@
         "protocol_error": "Udbyderen af denne model sendte et svar, der ikke kunne forstås. Prøv igen, eller vælg en anden model.",
         "capability_unsupported": "Denne model kan ikke det, anmodningen kræver. Vælg en anden model.",
         "model_without_tools": "Denne model kan ikke bruge værktøjer, og anmodningen har brug for dem. Vælg en anden model.",
-        "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør."
+        "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør.",
+        "empty_response": "Denne model skrev ikke noget svar. Prøv igen, eller vælg en anden model."
       },
       "pictures": {
         "blind": "{model} læser ikke billeder",
@@ -10358,7 +10448,8 @@
       "computer_act": "Bruk musen og tastaturet på datamaskinen min",
       "app_from_answer": "Lag en app fra et svar",
       "app_page_apis": "Se API-ene en app trenger",
-      "app_page_connect": "Koble en app til en API"
+      "app_page_connect": "Koble en app til en API",
+      "delete_requests": "Slett forespørsler"
     },
     "subjects": {
       "memory": "Minne",
@@ -10561,6 +10652,14 @@
       "reading": "Leser de tidligere spørsmålene…",
       "notRead": "De tidligere spørsmålene kunne ikke leses.",
       "again": "Prøv igjen"
+    },
+    "message": {
+      "options": "Alternativer for denne meldingen",
+      "delete": "Slett",
+      "sure": "Slette denne forespørselen?",
+      "about": "Meldingen din, svaret og trinnene slettes permanent. Hva den har laget, som filer eller oppgaver, og hva jeg husker fra den, blir værende.",
+      "working": "Stopp den før du sletter den.",
+      "deleted": "Forespørselen er slettet."
     },
     "layout": {
       "label": "Oppsett av startskjermen",
@@ -10825,7 +10924,8 @@
         "protocol_error": "Leverandøren av denne modellen sendte et svar som ikke kunne forstås. Prøv igjen, eller velg en annen modell.",
         "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
         "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
-        "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det."
+        "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det.",
+        "empty_response": "Denne modellen skrev ikke noe svar. Prøv igjen, eller velg en annen modell."
       },
       "pictures": {
         "blind": "{model} leser ikke bilder",
@@ -11495,7 +11595,8 @@
       "computer_act": "Käytä tietokoneeni hiirtä ja näppäimistöä",
       "app_from_answer": "Tee sovellus vastauksesta",
       "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
-      "app_page_connect": "Yhdistä sovellus API:iin"
+      "app_page_connect": "Yhdistä sovellus API:iin",
+      "delete_requests": "Poista pyynnöt"
     },
     "subjects": {
       "memory": "Muisti",
@@ -11698,6 +11799,14 @@
       "reading": "Luetaan aiempia kysymyksiä…",
       "notRead": "Aiempia kysymyksiä ei voitu lukea.",
       "again": "Yritä uudelleen"
+    },
+    "message": {
+      "options": "Tämän viestin asetukset",
+      "delete": "Poista",
+      "sure": "Poistetaanko tämä pyyntö?",
+      "about": "Viestisi, sen vastaus ja sen vaiheet poistetaan lopullisesti. Mitä se loi, kuten tiedostot tai tehtävät, ja mitä muistan siitä, säilyvät.",
+      "working": "Pysäytä se ennen poistamista.",
+      "deleted": "Pyyntö on poistettu."
     },
     "layout": {
       "label": "Kotisivun asettelu",
@@ -11962,7 +12071,8 @@
         "protocol_error": "Mallin tarjoaja lähetti vastauksen, jota ei voitu ymmärtää. Yritä uudelleen tai valitse toinen malli.",
         "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
         "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
-        "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee."
+        "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee.",
+        "empty_response": "Tämä malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
       },
       "pictures": {
         "blind": "{model} ei lue kuvia",
@@ -12632,7 +12742,8 @@
       "computer_act": "使用我电脑的鼠标和键盘",
       "app_from_answer": "从回答创建应用",
       "app_page_apis": "查看应用所需的API",
-      "app_page_connect": "将应用连接到API"
+      "app_page_connect": "将应用连接到API",
+      "delete_requests": "删除请求"
     },
     "subjects": {
       "memory": "记忆",
@@ -12835,6 +12946,14 @@
       "reading": "正在阅读较早的问题...",
       "notRead": "无法阅读较早的问题。",
       "again": "重试"
+    },
+    "message": {
+      "options": "此消息的选项",
+      "delete": "删除",
+      "sure": "确定删除此请求？",
+      "about": "您的消息、其回答和步骤将被永久删除。它创建的内容（如文件或任务）以及我从中记住的内容将保留。",
+      "working": "请先停止它，然后再删除。",
+      "deleted": "请求已删除。"
     },
     "layout": {
       "label": "主屏幕的布局",
@@ -13099,7 +13218,8 @@
         "protocol_error": "此模型的提供商返回了无法理解的响应。请重试，或选择其他模型。",
         "capability_unsupported": "此模型无法完成该请求所需的操作。请选择其他模型。",
         "model_without_tools": "此模型无法使用工具，而该请求需要工具。请选择其他模型。",
-        "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。"
+        "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。",
+        "empty_response": "此模型没有写出回答。请重试，或选择其他模型。"
       },
       "pictures": {
         "blind": "{model} 无法读取图片",
@@ -13769,7 +13889,8 @@
       "computer_act": "自分のコンピュータのマウスとキーボードを使用します",
       "app_from_answer": "回答からアプリを作成",
       "app_page_apis": "アプリが必要とするAPIを確認",
-      "app_page_connect": "アプリをAPIに接続"
+      "app_page_connect": "アプリをAPIに接続",
+      "delete_requests": "リクエスト削除"
     },
     "subjects": {
       "memory": "記憶",
@@ -13972,6 +14093,14 @@
       "reading": "以前の質問を読み込んでいます…",
       "notRead": "以前の質問を読み込めませんでした。",
       "again": "再試行"
+    },
+    "message": {
+      "options": "このメッセージのオプション",
+      "delete": "削除",
+      "sure": "このリクエストを削除しますか？",
+      "about": "あなたのメッセージ、その回答、および手順は完全に削除されます。メッセージが作成したファイルやタスクなどの成果物、および私が覚えていることは残ります。",
+      "working": "削除する前に停止してください。",
+      "deleted": "リクエストは削除されました。"
     },
     "layout": {
       "label": "ホーム画面のレイアウト",
@@ -14236,7 +14365,8 @@
         "protocol_error": "このモデルのプロバイダーから、解釈できない応答が返されました。もう一度お試しいただくか、別のモデルを選択してください。",
         "capability_unsupported": "このモデルでは、依頼に必要な処理ができません。別のモデルを選択してください。",
         "model_without_tools": "このモデルはツールを使えませんが、依頼にはツールが必要です。別のモデルを選択してください。",
-        "model_without_pictures": "このモデルは画像を読み取れません。画像を読み取れるモデルを選択してください。"
+        "model_without_pictures": "このモデルは画像を読み取れません。画像を読み取れるモデルを選択してください。",
+        "empty_response": "このモデルは回答を書きませんでした。もう一度お試しいただくか、別のモデルを選択してください。"
       },
       "pictures": {
         "blind": "{model} は画像を読み取れません",
@@ -14906,7 +15036,8 @@
       "computer_act": "내 컴퓨터의 마우스와 키보드를 사용하세요",
       "app_from_answer": "답변에서 앱 만들기",
       "app_page_apis": "앱에 필요한 API 보기",
-      "app_page_connect": "앱을 API에 연결"
+      "app_page_connect": "앱을 API에 연결",
+      "delete_requests": "요청 삭제"
     },
     "subjects": {
       "memory": "메모리",
@@ -15109,6 +15240,14 @@
       "reading": "이전 질문 읽는 중…",
       "notRead": "이전 질문을 읽을 수 없습니다.",
       "again": "다시 시도"
+    },
+    "message": {
+      "options": "이 메시지의 옵션",
+      "delete": "삭제",
+      "sure": "이 요청을 삭제하시겠습니까?",
+      "about": "메시지, 답변 및 단계가 완전히 삭제됩니다. 생성된 파일이나 작업 등과 제가 기억하는 내용은 남아 있습니다.",
+      "working": "삭제하기 전에 중지하세요.",
+      "deleted": "요청이 삭제되었습니다."
     },
     "layout": {
       "label": "홈 화면 배열",
@@ -15373,7 +15512,8 @@
         "protocol_error": "이 모델의 제공자가 이해할 수 없는 응답을 보냈습니다. 다시 시도하거나 다른 모델을 선택하세요.",
         "capability_unsupported": "이 모델은 요청에 필요한 작업을 할 수 없습니다. 다른 모델을 선택하세요.",
         "model_without_tools": "이 모델은 도구를 사용할 수 없지만 요청에는 도구가 필요합니다. 다른 모델을 선택하세요.",
-        "model_without_pictures": "이 모델은 이미지를 읽지 못합니다. 이미지를 읽는 모델을 선택하세요."
+        "model_without_pictures": "이 모델은 이미지를 읽지 못합니다. 이미지를 읽는 모델을 선택하세요.",
+        "empty_response": "이 모델이 답변을 작성하지 않았습니다. 다시 시도하거나 다른 모델을 선택하세요."
       },
       "pictures": {
         "blind": "이미지를 읽지 못하는 모델: {model}",
@@ -16043,7 +16183,8 @@
       "computer_act": "استخدم الماوس ولوحة المفاتيح لجهاز الكمبيوتر الخاص بي",
       "app_from_answer": "إنشاء تطبيق من إجابة",
       "app_page_apis": "عرض واجهات برمجة التطبيقات التي يحتاجها التطبيق",
-      "app_page_connect": "ربط تطبيق بواجهة برمجة تطبيقات"
+      "app_page_connect": "ربط تطبيق بواجهة برمجة تطبيقات",
+      "delete_requests": "حذف الطلبات"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -16246,6 +16387,14 @@
       "reading": "جارٍ قراءة الأسئلة السابقة…",
       "notRead": "تعذرت قراءة الأسئلة السابقة.",
       "again": "حاول مرة أخرى"
+    },
+    "message": {
+      "options": "خيارات هذه الرسالة",
+      "delete": "حذف",
+      "sure": "حذف هذا الطلب؟",
+      "about": "رسالتك، إجابتها وخطواتها تُحذف للأبد. ما أنشأته، مثل الملفات أو المهام، وما أتذكره منها يبقى.",
+      "working": "أوقفه قبل حذفه.",
+      "deleted": "تم حذف الطلب."
     },
     "layout": {
       "label": "ترتيب الشاشة الرئيسية",
@@ -16510,7 +16659,8 @@
         "protocol_error": "أرسل مزود هذا النموذج إجابة تعذر فهمها. حاول مرة أخرى، أو اختر نموذجًا آخر.",
         "capability_unsupported": "لا يستطيع هذا النموذج القيام بما يتطلبه الطلب. اختر نموذجًا آخر.",
         "model_without_tools": "لا يستطيع هذا النموذج استخدام الأدوات، والطلب يحتاج إليها. اختر نموذجًا آخر.",
-        "model_without_pictures": "هذا النموذج لا يقرأ الصور. اختر نموذجًا يقرؤها."
+        "model_without_pictures": "هذا النموذج لا يقرأ الصور. اختر نموذجًا يقرؤها.",
+        "empty_response": "لم يكتب هذا النموذج أي إجابة. حاول مرة أخرى، أو اختر نموذجًا آخر."
       },
       "pictures": {
         "blind": "{model} لا يقرأ الصور",
@@ -17180,7 +17330,8 @@
       "computer_act": "मेरे कंप्यूटर के माउस और कीबोर्ड का उपयोग करें",
       "app_from_answer": "उत्तर से ऐप बनाएं",
       "app_page_apis": "ऐप को आवश्यक API देखें",
-      "app_page_connect": "ऐप को API से जोड़ें"
+      "app_page_connect": "ऐप को API से जोड़ें",
+      "delete_requests": "अनुरोध हटाएं"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -17383,6 +17534,14 @@
       "reading": "पिछले प्रश्न पढ़े जा रहे हैं…",
       "notRead": "पिछले प्रश्न नहीं पढ़े जा सके।",
       "again": "पुनः प्रयास करें"
+    },
+    "message": {
+      "options": "इस संदेश के विकल्प",
+      "delete": "हटाएं",
+      "sure": "क्या यह अनुरोध हटाएं?",
+      "about": "आपका संदेश, उसका उत्तर और उसके चरण स्थायी रूप से हटा दिए जाते हैं। इसके द्वारा बनाई गई चीज़ें, जैसे फ़ाइलें या कार्य, और मुझे इससे जो याद है, वह बना रहता है।",
+      "working": "इसे हटाने से पहले इसे रोकें।",
+      "deleted": "अनुरोध हटा दिया गया है।"
     },
     "layout": {
       "label": "होम स्क्रीन की व्यवस्था",
@@ -17647,7 +17806,8 @@
         "protocol_error": "इस मॉडल के प्रदाता ने ऐसा उत्तर भेजा जो समझा नहीं जा सका। पुनः प्रयास करें, या दूसरा मॉडल चुनें।",
         "capability_unsupported": "यह मॉडल वह नहीं कर सकता जो अनुरोध के लिए ज़रूरी है। दूसरा मॉडल चुनें।",
         "model_without_tools": "यह मॉडल टूल का उपयोग नहीं कर सकता, और अनुरोध को उनकी ज़रूरत है। दूसरा मॉडल चुनें।",
-        "model_without_pictures": "यह मॉडल चित्र नहीं पढ़ता। ऐसा मॉडल चुनें जो पढ़ता हो।"
+        "model_without_pictures": "यह मॉडल चित्र नहीं पढ़ता। ऐसा मॉडल चुनें जो पढ़ता हो।",
+        "empty_response": "इस मॉडल ने कोई उत्तर नहीं लिखा। पुनः प्रयास करें, या दूसरा मॉडल चुनें।"
       },
       "pictures": {
         "blind": "{model} चित्र नहीं पढ़ता",
@@ -18317,7 +18477,8 @@
       "computer_act": "Kompüterimin siçan və klaviaturasından istifadə edin",
       "app_from_answer": "Cavabdan tətbiq yarat",
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
-      "app_page_connect": "Tətbiqi API-yə qoş"
+      "app_page_connect": "Tətbiqi API-yə qoş",
+      "delete_requests": "Sorğuları sil"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -18520,6 +18681,14 @@
       "reading": "Əvvəlki suallar oxunur…",
       "notRead": "Əvvəlki suallar oxuna bilmədi.",
       "again": "Yenidən cəhd edin"
+    },
+    "message": {
+      "options": "Bu mesaj üçün seçimlər",
+      "delete": "Sil",
+      "sure": "Bu sorğunu silmək istəyirsiniz?",
+      "about": "Mesajınız, onun cavabı və addımları tamamilə silinir. Onun yaratdıqları, məsələn fayllar və ya tapşırıqlar, və mənim ondan xatırladıqlarım qalır.",
+      "working": "Silməzdən əvvəl onu dayandırın.",
+      "deleted": "Sorğu silindi."
     },
     "layout": {
       "label": "Ana ekranın düzülüşü",
@@ -18784,7 +18953,8 @@
         "protocol_error": "Bu modelin təminatçısı anlaşılmayan cavab göndərdi. Yenidən cəhd edin və ya başqa model seçin.",
         "capability_unsupported": "Bu model sorğunun tələb etdiyini edə bilmir. Başqa model seçin.",
         "model_without_tools": "Bu model alətlərdən istifadə edə bilmir, sorğuya isə onlar lazımdır. Başqa model seçin.",
-        "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin."
+        "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin.",
+        "empty_response": "Bu model cavab yazmadı. Yenidən cəhd edin və ya başqa model seçin."
       },
       "pictures": {
         "blind": "{model} şəkilləri oxumur",
@@ -19454,7 +19624,8 @@
       "computer_act": "Օգտագործել իմ համակարգչի մկնիկը և ստեղնաշարը",
       "app_from_answer": "Հավելված ստեղծել պատասխանից",
       "app_page_apis": "Տեսնել հավելվածին անհրաժեշտ API-ները",
-      "app_page_connect": "Հավելվածը միացնել API-ին"
+      "app_page_connect": "Հավելվածը միացնել API-ին",
+      "delete_requests": "Ջնջել հարցումները"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -19657,6 +19828,14 @@
       "reading": "Ընթերցվում են ավելի վաղ տրված հարցերը…",
       "notRead": "Ավելի վաղ տրված հարցերը հնարավոր չեղավ կարդալ։",
       "again": "Կրկին փորձել"
+    },
+    "message": {
+      "options": "Այս հաղորդագրության ընտրանքները",
+      "delete": "Ջնջել",
+      "sure": "Ջնջե՞լ այս հարցումը։",
+      "about": "Ձեր հաղորդագրությունը, դրա պատասխանը և քայլերը ջնջվում են ընդմիշտ։ Այն, ինչ այն ստեղծել է, օրինակ՝ ֆայլեր կամ առաջադրանքներ, և այն, ինչ ես հիշում եմ դրանից, մնում են։",
+      "working": "Դադարեցրեք այն նախքան ջնջելը։",
+      "deleted": "Հարցումը ջնջված է։"
     },
     "layout": {
       "label": "Գլխավոր էկրանի դասավորությունը",
@@ -19921,7 +20100,8 @@
         "protocol_error": "Այս մոդելի մատակարարն ուղարկել է պատասխան, որը հնարավոր չեղավ հասկանալ։ Փորձեք կրկին կամ ընտրեք մեկ այլ մոդել։",
         "capability_unsupported": "Այս մոդելը չի կարող անել այն, ինչ պահանջում է հարցումը։ Ընտրեք մեկ այլ մոդել։",
         "model_without_tools": "Այս մոդելը չի կարող գործիքներ օգտագործել, իսկ հարցմանը դրանք պետք են։ Ընտրեք մեկ այլ մոդել։",
-        "model_without_pictures": "Այս մոդելը նկարներ չի կարդում։ Ընտրեք մեկը, որը կարդում է։"
+        "model_without_pictures": "Այս մոդելը նկարներ չի կարդում։ Ընտրեք մեկը, որը կարդում է։",
+        "empty_response": "Այս մոդելը պատասխան չգրեց։ Փորձեք կրկին կամ ընտրեք մեկ այլ մոդել։"
       },
       "pictures": {
         "blind": "{model}. նկարներ չի կարդում",
@@ -20591,7 +20771,8 @@
       "computer_act": "გამოიყენეთ ჩემი კომპიუტერის მაუსი და კლავიატურა",
       "app_from_answer": "აპის შექმნა პასუხიდან",
       "app_page_apis": "აპისთვის საჭირო API-ების ნახვა",
-      "app_page_connect": "აპის API-სთან დაკავშირება"
+      "app_page_connect": "აპის API-სთან დაკავშირება",
+      "delete_requests": "მოთხოვნების წაშლა"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -20794,6 +20975,14 @@
       "reading": "წინა კითხვების წაკითხვა…",
       "notRead": "წინა კითხვების წაკითხვა ვერ მოხერხდა.",
       "again": "ხელახლა ცდა"
+    },
+    "message": {
+      "options": "ამ შეტყობინების ვარიანტები",
+      "delete": "წაშლა",
+      "sure": "წავშალოთ ეს მოთხოვნა?",
+      "about": "თქვენი შეტყობინება, მისი პასუხი და მისი ნაბიჯები სამუდამოდ წაიშლება. რაც მან შექმნა, როგორიცაა ფაილები ან დავალებები, და რაც მახსოვს მისგან, რჩება.",
+      "working": "შეაჩერეთ ის წაშლამდე.",
+      "deleted": "მოთხოვნა წაიშალა."
     },
     "layout": {
       "label": "მთავარი ეკრანის განლაგება",
@@ -21058,7 +21247,8 @@
         "protocol_error": "ამ მოდელის პროვაიდერმა გამოგზავნა პასუხი, რომლის გაგებაც ვერ მოხერხდა. სცადეთ ხელახლა ან აირჩიეთ სხვა მოდელი.",
         "capability_unsupported": "ამ მოდელს არ შეუძლია ის, რაც მოთხოვნას სჭირდება. აირჩიეთ სხვა მოდელი.",
         "model_without_tools": "ამ მოდელს არ შეუძლია ხელსაწყოების გამოყენება, მოთხოვნას კი ისინი სჭირდება. აირჩიეთ სხვა მოდელი.",
-        "model_without_pictures": "ეს მოდელი სურათებს არ კითხულობს. აირჩიეთ ისეთი, რომელიც კითხულობს."
+        "model_without_pictures": "ეს მოდელი სურათებს არ კითხულობს. აირჩიეთ ისეთი, რომელიც კითხულობს.",
+        "empty_response": "ამ მოდელმა პასუხი არ დაწერა. სცადეთ ხელახლა ან აირჩიეთ სხვა მოდელი."
       },
       "pictures": {
         "blind": "{model} სურათებს არ კითხულობს",
@@ -21728,7 +21918,8 @@
       "computer_act": "Bilgisayarımın faresini ve klavyesini kullanın",
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
-      "app_page_connect": "Bir uygulamayı bir API'ye bağla"
+      "app_page_connect": "Bir uygulamayı bir API'ye bağla",
+      "delete_requests": "İstekleri sil"
     },
     "subjects": {
       "memory": "Bellek",
@@ -21931,6 +22122,14 @@
       "reading": "Önceki sorular okunuyor…",
       "notRead": "Önceki sorular okunamadı.",
       "again": "Tekrar deneyin"
+    },
+    "message": {
+      "options": "Bu mesaj için seçenekler",
+      "delete": "Sil",
+      "sure": "Bu istek silinsin mi?",
+      "about": "Mesajınız, yanıtı ve adımları kalıcı olarak silinir. Oluşturduğu dosyalar veya görevler gibi şeyler ve bundan hatırladıklarım kalır.",
+      "working": "Silmeden önce durdurun.",
+      "deleted": "İstek silindi."
     },
     "layout": {
       "label": "Ana ekranın düzeni",
@@ -22195,7 +22394,8 @@
         "protocol_error": "Bu modelin sağlayıcısı anlaşılamayan bir yanıt gönderdi. Tekrar deneyin veya başka bir model seçin.",
         "capability_unsupported": "Bu model, isteğin gerektirdiğini yapamıyor. Başka bir model seçin.",
         "model_without_tools": "Bu model araç kullanamıyor, istek ise araç gerektiriyor. Başka bir model seçin.",
-        "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin."
+        "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin.",
+        "empty_response": "Bu model bir yanıt yazmadı. Tekrar deneyin veya başka bir model seçin."
       },
       "pictures": {
         "blind": "{model} resimleri okumuyor",
@@ -22865,7 +23065,8 @@
       "computer_act": "Использовать мышь и клавиатуру моего компьютера",
       "app_from_answer": "Создать приложение из ответа",
       "app_page_apis": "Посмотреть API, которые нужны приложению",
-      "app_page_connect": "Подключить приложение к API"
+      "app_page_connect": "Подключить приложение к API",
+      "delete_requests": "Удалить запросы"
     },
     "subjects": {
       "memory": "Память",
@@ -23068,6 +23269,14 @@
       "reading": "Чтение предыдущих вопросов…",
       "notRead": "Не удалось прочитать предыдущие вопросы.",
       "again": "Попробовать снова"
+    },
+    "message": {
+      "options": "Параметры этого сообщения",
+      "delete": "Удалить",
+      "sure": "Удалить этот запрос?",
+      "about": "Ваше сообщение, ответ на него и шаги удаляются навсегда. То, что было создано, например файлы или задачи, и то, что я помню, остаётся.",
+      "working": "Остановите его перед удалением.",
+      "deleted": "Запрос удален."
     },
     "layout": {
       "label": "Расположение главного экрана",
@@ -23332,7 +23541,8 @@
         "protocol_error": "Провайдер этой модели прислал ответ, который не удалось понять. Повторите попытку или выберите другую модель.",
         "capability_unsupported": "Эта модель не умеет делать то, что нужно для запроса. Выберите другую модель.",
         "model_without_tools": "Эта модель не умеет пользоваться инструментами, а для запроса они нужны. Выберите другую модель.",
-        "model_without_pictures": "Эта модель не читает изображения. Выберите ту, которая читает."
+        "model_without_pictures": "Эта модель не читает изображения. Выберите ту, которая читает.",
+        "empty_response": "Эта модель не написала ответ. Повторите попытку или выберите другую модель."
       },
       "pictures": {
         "blind": "{model} не читает изображения",
@@ -24002,7 +24212,8 @@
       "computer_act": "Використовувати мишу та клавіатуру мого комп’ютера",
       "app_from_answer": "Створити застосунок із відповіді",
       "app_page_apis": "Переглянути API, потрібні застосунку",
-      "app_page_connect": "Підключити застосунок до API"
+      "app_page_connect": "Підключити застосунок до API",
+      "delete_requests": "Видалити запити"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -24205,6 +24416,14 @@
       "reading": "Читання попередніх запитань…",
       "notRead": "Попередні запитання не вдалося прочитати.",
       "again": "Спробувати знову"
+    },
+    "message": {
+      "options": "Параметри цього повідомлення",
+      "delete": "Видалити",
+      "sure": "Видалити цей запит?",
+      "about": "Ваше повідомлення, його відповідь та кроки видаляються назавжди. Створені ним файли, завдання та те, що я про нього пам’ятаю, залишаються.",
+      "working": "Зупиніть його перед видаленням.",
+      "deleted": "Запит видалено."
     },
     "layout": {
       "label": "Розташування головного екрана",
@@ -24469,7 +24688,8 @@
         "protocol_error": "Постачальник цієї моделі надіслав відповідь, яку не вдалося зрозуміти. Спробуйте ще раз або оберіть іншу модель.",
         "capability_unsupported": "Ця модель не вміє робити те, що потрібно для запиту. Оберіть іншу модель.",
         "model_without_tools": "Ця модель не вміє користуватися інструментами, а для запиту вони потрібні. Оберіть іншу модель.",
-        "model_without_pictures": "Ця модель не читає зображення. Оберіть ту, яка читає."
+        "model_without_pictures": "Ця модель не читає зображення. Оберіть ту, яка читає.",
+        "empty_response": "Ця модель не написала відповіді. Спробуйте ще раз або оберіть іншу модель."
       },
       "pictures": {
         "blind": "{model} не читає зображення",

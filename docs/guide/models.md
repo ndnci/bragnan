@@ -101,8 +101,11 @@ A provider can be overloaded, or out of reach for a moment. Bragnan then:
 3. then with your **other providers**, the shared ones included.
 
 In the local and private profile, only models of your own infrastructure take over, always. If
-nothing answers, the sphere says why and offers **Try again**, which sends the same message and files
-again, and **Choose another model**.
+nothing answers, the sphere says why and offers **Try again**, which takes up the same request with what
+it had already found, and **Choose another model**.
+
+Some models think before they answer, and one may use all its room that way. It is asked once more with
+more room, then once to answer without thinking at length, and then the next model takes over.
 
 What went wrong is said in a sentence, with what you can do: the key was refused, there is no credit
 left, the provider has a problem… **See the original error** shows what the provider answered, word for
@@ -123,7 +126,24 @@ send a photo:
 
 The list of **Choose a model** says which models read pictures, when their provider tells it. A
 model you chose for a message is never replaced for this. PDF, Word, Excel, PowerPoint and text files
-work with every model: their text is read on your server. The pages of a scan are pictures.
+work with every model: their text is read on your server. The pages of a scan are pictures: see below.
+
+## Scans and photos of text
+
+A scanned PDF, or a photo of a letter or a receipt (PNG, JPEG, WebP), has no text in its file. A model that reads
+pictures writes down what each page says, and Bragnan then uses it like any document: attached to a message, in **Files**, or in
+**Memory → Documents**, where it can be searched and quoted. In the phone app, **Scan a document** behind the paperclip photographs a paper
+document page by page and makes one PDF of it.
+
+- Only the pages without text are read this way; the others cost nothing. 60 pages of one document are read at most.
+- The model is one of yours, in this order: a model of your server made for reading, the model that answers you if it reads
+  pictures, then the nearest one that does. To read on your own server, an administrator installs one in **Administration →
+  This server → Local models**: search for `ocr` (GLM-OCR takes 1.4 GB).
+- It counts in what you spend and stops at your limits. What was read before is kept.
+- A model may misread a word or a figure. Bragnan knows which pages were read this way, and **Memory → Documents** shows
+  how many. A document that could not be read says why, with **Read it again**.
+
+An administrator turns it off for everyone in **Administration → Features**.
 
 ## When a request goes round in circles
 

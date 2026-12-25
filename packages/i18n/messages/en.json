@@ -730,7 +730,11 @@
       "currencyNeeds": "Choose another currency first.",
       "needsAmount": "Enter an amount, a number of tokens, or both.",
       "everyoneIntro": "Limits on the whole instance or on a workspace, and those people set for themselves. A hard limit stops Bragnan; a soft one only warns.",
-      "someone": "Someone else"
+      "someone": "Someone else",
+      "oneRequest": {
+        "about": "Model turns, actions, tokens and helpers: a request that reaches one of these limits pauses and asks how to go on. They are set in {tab}, apart from the amounts of money here.",
+        "open": "Open these limits"
+      }
     },
     "usage": {
       "title": "Usage, last {$usageDays} days",
@@ -2064,7 +2068,9 @@
       "conclude": "Give me what you have",
       "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
-      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
+      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "setting": "Change this limit for every request",
+      "hintAdmin": "An administrator can raise it for every request, in {tab}."
     },
     "reports": {
       "title": "What it shared on the way"
@@ -2586,7 +2592,7 @@
       "statusesInfo": {
         "pending": "Bragnan is still reading this document. Its passages come when it is done.",
         "indexed": "Bragnan read it: it can find it and quote it.",
-        "failed": "Bragnan found no readable text in this document."
+        "failed": "Bragnan could not read this document. The reason is written under its name."
       },
       "noSpace": "You are in no shared space you can add to. Create one, or join one, in My Bragnan, under People.",
       "sharedIn": "Shared in {space}",
@@ -2596,7 +2602,28 @@
       "shareIntro": "The members of the space you choose can read “{title}” and their Bragnan can quote it. What Bragnan learned from it stays yours.",
       "shareWith": "Share with",
       "shareButton": "Share",
-      "sharedDone": "Shared in {space}."
+      "sharedDone": "Shared in {space}.",
+      "introScans": "Scanned pages and photos of text (PNG, JPEG, WebP) are read too, by a model that sees pictures: {$scanPages} pages of a document at most.",
+      "again": "Read it again",
+      "addModel": "Choose a model",
+      "seen": "{count, plural, one {# page read from its picture} other {# pages read from their picture}}",
+      "seenInfo": "These pages were pictures, with no text in the file. {model} wrote down what they say: a word or a figure may be wrong.",
+      "unread": "{count, plural, one {# page not read} other {# pages not read}}",
+      "unreadInfo": {
+        "too_many": "These pages are pictures. Bragnan reads {$scanPages} of them in one document at most.",
+        "no_model_sees": "These pages are pictures, and none of your models reads pictures.",
+        "budget": "These pages are pictures, and a spending limit stopped their reading.",
+        "other": "These pages are pictures, and the model stopped answering before the end."
+      },
+      "why": {
+        "too_large": "This document is too large to be read.",
+        "empty": "Bragnan found no text in this document. If its pages are pictures, reading scans may be off on this instance.",
+        "unreadable": "This file is damaged, protected by a password or in a form Bragnan does not read.",
+        "no_model_sees": "The pages of this document are pictures, and none of your models reads pictures. Choose one that does, then read it again.",
+        "budget": "The pages of this document are pictures, and reading them would go over a spending limit. Raise it or wait, then read it again.",
+        "model_failed": "The pages of this document are pictures, and the model could not read them. Try again in a moment.",
+        "internal": "Something went wrong here while reading this document. Try again."
+      }
     },
     "notes": {
       "title": "Write a note",
@@ -3907,6 +3934,15 @@
     "scanInfo": {
       "infected": "A malware scan flagged this file: it cannot be opened, downloaded or shared.",
       "pending": "The file is being checked for malware."
+    },
+    "office": {
+      "sheets": "Sheets",
+      "page": "Preview of {name}",
+      "rows": "The first {shown} lines of {total} are shown. Download the file to see them all.",
+      "failed": "This file could not be shown here. Download it to open it.",
+      "approximate": "This preview is close to the file, not exact: fonts and page breaks may differ in Word, Excel or PowerPoint.",
+      "loading": "Reading the file…",
+      "empty": "This sheet is empty."
     }
   },
   "storage": {
@@ -9904,7 +9940,8 @@
       "protocol_error": "The provider of this model sent an answer that could not be understood. Try again, or choose another model.",
       "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
       "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
-      "model_without_pictures": "This model does not read pictures. Choose one that does."
+      "model_without_pictures": "This model does not read pictures. Choose one that does.",
+      "empty_response": "This model did not write an answer. Try again, or choose another model."
     },
     "pictures": {
       "blind": "{model} does not read pictures",
@@ -10011,6 +10048,7 @@
       "mail_send": "Send an email",
       "read_file": "Read a file in Files",
       "write_file": "Write a text file in Files",
+      "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
       "remember": "Remember something",
       "run_code": "Run code",
@@ -10062,7 +10100,8 @@
       "computer_act": "Use my computer's mouse and keyboard",
       "app_from_answer": "Make an app from an answer",
       "app_page_apis": "See the APIs an app needs",
-      "app_page_connect": "Connect an app to an API"
+      "app_page_connect": "Connect an app to an API",
+      "delete_requests": "Delete requests"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -10139,6 +10178,7 @@
       "mail_send": "Sends an email from your account, after you approve it.",
       "read_file": "Reads the text of one of your files.",
       "write_file": "Writes a text file in your Files, or changes one.",
+      "write_office_file": "Writes a Word, Excel or PowerPoint file in your Files.",
       "recall": "Searches what it remembers and your documents.",
       "remember": "Keeps a fact, a preference or a decision about you or people you know.",
       "run_code": "Runs a short program to calculate or convert, isolated and offline.",
@@ -10190,7 +10230,8 @@
       "computer_act": "Presses, writes and scrolls on the screen of your computer, when you allowed it there.",
       "app_from_answer": "Turns an answer with settings or buttons into an app of yours.",
       "app_page_apis": "Looks at which APIs your apps need, and which of your connections fit.",
-      "app_page_connect": "Chooses which of your API connections an app goes through."
+      "app_page_connect": "Chooses which of your API connections an app goes through.",
+      "delete_requests": "Deletes past requests you choose, with their answers."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -10265,8 +10306,9 @@
       "mail_read": "Reads one email of your mailbox: sender, recipients, date, subject, text and the names of its attachments. It stays unread for you.",
       "mail_search": "Searches your inbox or another folder of your mailbox, by sender, words or dates, newest first. Gives the date, sender and subject of each email; nothing is marked as read.",
       "mail_send": "Sends a new email or a reply from one of your email accounts. You see every message and approve it before it leaves.",
-      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Not images, nor the pictures of scanned pages.",
+      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Scanned pages and photos of text (PNG, JPEG, WebP) have no text to extract: a model that sees pictures, one of yours, writes down what they say, {$scanPages} pages at most, unless the administrator turned it off.",
       "write_file": "Writes a text file in your Files (notes, Markdown, code, CSV, settings), or changes one that is there, whole or a few passages. Each change is a new version: the one before is kept, and you can go back to it in Files. It never changes a file you shared by a link, one in the trash, or one that changed since it was read. Not for PDF, office documents or pictures.",
+      "write_office_file": "Writes a Word document, an Excel workbook or a PowerPoint presentation in your Files, on this server: nothing is sent anywhere. Its charts and formulas can be changed afterwards. It uses pictures of your Files only, and refuses formulas that would reach a website, another file or a program. It writes again only a file it wrote itself, as a new version: one of yours is never written over.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
       "remember": "Keeps a lasting fact, preference, decision or way of doing things, about you or people you know. A new value replaces the old one, such as a new city. Passwords, card numbers and other secrets are never kept here, and you can correct or erase everything in Memory.",
       "run_code": "Runs a short program (Python, Node.js or Bash) to calculate, convert or analyse data. It is isolated: no internet, no access to your files except those handed to it, and nothing kept afterwards.",
@@ -10318,7 +10360,8 @@
       "computer_act": "Uses the mouse and the keyboard of your computer in the window in front, one thing at a time: press a button, fill in a field, write, press keys, scroll. It looks at the screen after each one. Only if you allowed it on that computer. It always asks: your yes, on the computer or in Bragnan, holds for that request, {$computerLookMinutes} minutes at most, and covers all that it does there for it. What you did with these programs yourself, it can do too: send, buy or delete. A band on the screen says when it works, and stops it; moving the mouse stops it too. It never writes in a password field, and stays out of the password managers it knows, terminals, the questions of your system and Bragnan itself.",
       "app_from_answer": "Keeps an earlier answer of the conversation as the page of an app, word for word, when you ask for it. It is a draft only you can see: installing it asks you first, and your keys are never in it.",
       "app_page_apis": "Lists the APIs that the pages of your installed apps read or send to, with what they ask of them, and your connections to the same APIs. It never sees your keys, and changes nothing.",
-      "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app."
+      "app_page_connect": "Sets an installed app up with one of your own connections, only to the API that app was made for. You approve it first unless you decided otherwise; your key stays in your vault, and you can choose another connection on the screen of the app.",
+      "delete_requests": "Deletes the requests you ask it to delete, for example the copies of one you sent several times, each with its answer and its steps. This is for good, and it shows you the list first. What they made, such as files or tasks, and your memories stay. It cannot delete the request it is answering, nor one that is still at work."
     }
   },
   "notFound": {
@@ -11183,6 +11226,18 @@
         "value_on": "On: people whose role allows it can make links",
         "value_off": "Off: no link is made, and those already made open nothing"
       },
+      "feature_read_scans": {
+        "name": "Reading scans and photos",
+        "about": "Scanned pages and photos of text have no text in the file: a model that sees pictures writes down what they say, page by page. It is a model each person already has, on this server or at a provider, and it counts in their spending limits.",
+        "value_on": "On: scans and photos are read",
+        "value_off": "Off: only documents that contain text are read"
+      },
+      "feature_office_files": {
+        "name": "Word, Excel and PowerPoint files",
+        "about": "Bragnan writes Word documents, Excel workbooks and PowerPoint presentations in the Files of the person who asks, on this server and without the sandbox. Turned off, those already written stay, and are still shown in Files.",
+        "value_on": "On: people can ask for them",
+        "value_off": "Off: Bragnan writes text files only"
+      },
       "home_layout": {
         "name": "Arrangement of the home screen",
         "about": "How the home screen is arranged, for who chose nothing.",
@@ -11221,6 +11276,10 @@
     "models": {
       "title": "When a model does not answer",
       "intro": "A provider can be overloaded or unreachable for a moment. Bragnan then tries again, waiting a little longer each time, and lets another model take over if nothing comes. The person sees it each time."
+    },
+    "requests": {
+      "title": "What one request may use",
+      "intro": "A request that reaches one of these limits pauses with what it found, and asks how to go on. They are not amounts of money: those are in {tab}."
     },
     "updates": {
       "title": "How updates arrive"
@@ -12320,6 +12379,14 @@
       "intro": "Bragnan is free and open source. If it is useful to you, you can give once or every month on GitHub Sponsors, to NDNCI, the organization that makes it.",
       "open": "Sponsor on GitHub"
     }
+  },
+  "message": {
+    "options": "Options for this message",
+    "delete": "Delete",
+    "sure": "Delete this request?",
+    "about": "Your message, its answer and its steps are deleted for good. What it made, such as files or tasks, and what I remember from it stay.",
+    "working": "Stop it before deleting it.",
+    "deleted": "The request is deleted."
   },
   "brief": {
     "title": "Morning brief",

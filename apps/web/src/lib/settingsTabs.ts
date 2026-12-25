@@ -285,6 +285,8 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_openai_api",
       "options.units.feature_answer_links",
       "options.units.feature_morning_brief",
+      "options.units.feature_read_scans",
+      "options.units.feature_office_files",
       "options.units.feature_tasks_alone",
     ],
   },
@@ -320,6 +322,9 @@ export const settingsTabs: SettingsTab[] = [
     search: [
       "settings.models",
       "options.models",
+      "options.requests",
+      "options.units.request_limits",
+      "options.units.research",
       "options.units.model_retries",
       "options.units.model_failover",
       "options.units.learning",

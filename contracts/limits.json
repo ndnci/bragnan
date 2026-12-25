@@ -15,6 +15,7 @@
     "file": "crates/memory/src/extract.rs",
     "find": "MAX_INPUT_BYTES: usize = "
   },
+  "scanPages": { "value": 60, "file": "crates/memory/src/pages.rs", "find": "MAX_PAGES: usize = " },
   "pictureMb": {
     "value": 10,
     "per": 1048576,

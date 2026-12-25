@@ -730,7 +730,11 @@
       "currencyNeeds": "Vælg først en anden valuta.",
       "needsAmount": "Indtast et beløb, et antal tokens, eller begge dele.",
       "everyoneIntro": "Grænser for hele instansen eller for et arbejdsområde, og dem folk sætter for sig selv. En hård grænse stopper Bragnan; en blød advarer kun.",
-      "someone": "En anden"
+      "someone": "En anden",
+      "oneRequest": {
+        "about": "Modeltrin, handlinger, tokens og hjælpere: en anmodning, der når en af disse grænser, sættes på pause og spørger, hvordan man skal fortsætte. De indstilles i {tab}, bortset fra pengebeløbene her.",
+        "open": "Åbn disse grænser"
+      }
     },
     "usage": {
       "title": "Forbrug, sidste {$usageDays} dage",
@@ -2064,7 +2068,9 @@
       "conclude": "Giv mig hvad du har",
       "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
       "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller den. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
-      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt."
+      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
+      "setting": "Ændr denne grænse for hver anmodning",
+      "hintAdmin": "En administrator kan hæve den for hver anmodning i {tab}."
     },
     "reports": {
       "title": "Hvad den delte undervejs"
@@ -2586,7 +2592,7 @@
       "statusesInfo": {
         "pending": "Bragnan læser stadig dette dokument. Dets passager kommer, når det er færdigt.",
         "indexed": "Bragnan læste det: det kan finde og citere det.",
-        "failed": "Bragnan fandt ingen læsbar tekst i dette dokument."
+        "failed": "Bragnan kunne ikke læse dette dokument. Årsagen står skrevet under dets navn."
       },
       "noSpace": "Du er i intet delt rum, du kan tilføje til. Opret et, eller deltag i et, i Min Bragnan under Personer.",
       "sharedIn": "Delt i {space}",
@@ -2596,7 +2602,28 @@
       "shareIntro": "Medlemmerne af det rum, du vælger, kan læse “{title}” og deres Bragnan kan citere det. Hvad Bragnan lærte af det, forbliver dit.",
       "shareWith": "Del med",
       "shareButton": "Del",
-      "sharedDone": "Delt i {space}."
+      "sharedDone": "Delt i {space}.",
+      "introScans": "Scanninger og fotos af tekst (PNG, JPEG, WebP) læses også af en model, der ser billeder: højst {$scanPages} sider af et dokument.",
+      "again": "Læs det igen",
+      "addModel": "Vælg en model",
+      "seen": "{count, plural, one {# side læst fra sit billede} other {# sider læst fra deres billede}}",
+      "seenInfo": "Disse sider var billeder uden tekst i filen. {model} skrev ned, hvad de siger: et ord eller et tal kan være forkert.",
+      "unread": "{count, plural, one {# side ikke læst} other {# sider ikke læst}}",
+      "unreadInfo": {
+        "too_many": "Disse sider er billeder. Bragnan læser højst {$scanPages} af dem i ét dokument.",
+        "no_model_sees": "Disse sider er billeder, og ingen af dine modeller læser billeder.",
+        "budget": "Disse sider er billeder, og en forbrugsgrænse stoppede deres læsning.",
+        "other": "Disse sider er billeder, og modellen stoppede med at svare før slutningen."
+      },
+      "why": {
+        "too_large": "Dette dokument er for stort til at blive læst.",
+        "empty": "Bragnan fandt ingen tekst i dette dokument. Hvis siderne er billeder, kan læsning af scanninger være slået fra på denne instans.",
+        "unreadable": "Denne fil er beskadiget, beskyttet af en adgangskode eller i et format, Bragnan ikke læser.",
+        "no_model_sees": "Siderne i dette dokument er billeder, og ingen af dine modeller læser billeder. Vælg en, der gør, og læs det derefter igen.",
+        "budget": "Siderne i dette dokument er billeder, og læsning af dem ville overskride en forbrugsgrænse. Hæv den eller vent, og læs det derefter igen.",
+        "model_failed": "Siderne i dette dokument er billeder, og modellen kunne ikke læse dem. Prøv igen om et øjeblik.",
+        "internal": "Noget gik galt her under læsning af dette dokument. Prøv igen."
+      }
     },
     "notes": {
       "title": "Skriv en note",
@@ -3907,6 +3934,15 @@
     "scanInfo": {
       "infected": "En malware-scanning markerede denne fil: den kan ikke åbnes, downloades eller deles.",
       "pending": "Filen bliver tjekket for malware."
+    },
+    "office": {
+      "sheets": "Ark",
+      "page": "Forhåndsvisning af {name}",
+      "rows": "De første {shown} linjer af {total} vises. Download filen for at se dem alle.",
+      "failed": "Denne fil kunne ikke vises her. Download den for at åbne den.",
+      "approximate": "Denne forhåndsvisning er tæt på filen, men ikke nøjagtig: skrifttyper og sideskift kan afvige i Word, Excel eller PowerPoint.",
+      "loading": "Læser filen…",
+      "empty": "Dette ark er tomt."
     }
   },
   "storage": {
@@ -9904,7 +9940,8 @@
       "protocol_error": "Udbyderen af denne model sendte et svar, der ikke kunne forstås. Prøv igen, eller vælg en anden model.",
       "capability_unsupported": "Denne model kan ikke det, anmodningen kræver. Vælg en anden model.",
       "model_without_tools": "Denne model kan ikke bruge værktøjer, og anmodningen har brug for dem. Vælg en anden model.",
-      "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør."
+      "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør.",
+      "empty_response": "Denne model skrev ikke noget svar. Prøv igen, eller vælg en anden model."
     },
     "pictures": {
       "blind": "{model} læser ikke billeder",
@@ -10011,6 +10048,7 @@
       "mail_send": "Send en e-mail",
       "read_file": "Læs en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søg i hukommelsen",
       "remember": "Husk noget",
       "run_code": "Kør kode",
@@ -10062,7 +10100,8 @@
       "computer_act": "Brug min computers mus og tastatur",
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
-      "app_page_connect": "Forbind en app til et API"
+      "app_page_connect": "Forbind en app til et API",
+      "delete_requests": "Slet anmodninger"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -10139,6 +10178,7 @@
       "mail_send": "Sender en e-mail fra din konto, efter du har godkendt den.",
       "read_file": "Læser teksten i en af dine filer.",
       "write_file": "Skriver en tekstfil i dine Filer eller ændrer en.",
+      "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i dine Filer.",
       "recall": "Søger i hvad den husker og dine dokumenter.",
       "remember": "Gemmer en kendsgerning, en præference eller en beslutning om dig eller personer, du kender.",
       "run_code": "Kører et kort program for at beregne eller konvertere, isoleret og offline.",
@@ -10190,7 +10230,8 @@
       "computer_act": "Trykker, skriver og ruller på skærmen på din computer, når du har tilladt det der.",
       "app_from_answer": "Omdanner et svar med indstillinger eller knapper til en af dine apps.",
       "app_page_apis": "Ser på, hvilke API'er dine apps har brug for, og hvilke af dine forbindelser der passer.",
-      "app_page_connect": "Vælger, hvilken af dine API-forbindelser en app går igennem."
+      "app_page_connect": "Vælger, hvilken af dine API-forbindelser en app går igennem.",
+      "delete_requests": "Sletter tidligere anmodninger, du vælger, sammen med deres svar."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til {$addressDays} dage. Du godkender hver adresse, før den oprettes.",
@@ -10265,8 +10306,9 @@
       "mail_read": "Læser en e-mail i din postkasse: afsender, modtagere, dato, emne, tekst og navnene på dens vedhæftninger. Den forbliver ulæst for dig.",
       "mail_search": "Søger i din indbakke eller en anden mappe i din postkasse, efter afsender, ord eller datoer, nyeste først. Giver dato, afsender og emne for hver e-mail; intet markeres som læst.",
       "mail_send": "Sender en ny e-mail eller et svar fra en af dine e-mail-konti. Du ser hver besked og godkender den, før den sendes.",
-      "read_file": "Læser teksten i en fil, der er vedhæftet din besked eller gemt i dine Filer, i flere dele, når den er lang: tekstfiler og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-mails, udtrukket på denne server i en separat proces. Ikke billeder eller billeder af scannede sider.",
+      "read_file": "Læser teksten i en fil, der er vedhæftet din besked eller gemt i dine Filer, i flere dele når den er lang: tekstfiler og teksten i PDF-, Word-, Excel- og PowerPoint-filer samt e-mails, udtrukket på denne server i en separat proces. Scanninger og fotos af tekst (PNG, JPEG, WebP) har ingen tekst at udtrække: en model, der ser billeder, en af dine, skriver ned, hvad de siger, {$scanPages} sider højst, medmindre administratoren har slået det fra.",
       "write_file": "Skriver en tekstfil i dine Filer (noter, Markdown, kode, CSV, indstillinger) eller ændrer en, der er der, helt eller i nogle passager. Hver ændring er en ny version: den forrige bevares, og du kan gå tilbage til den i Filer. Den ændrer aldrig en fil, du har delt via et link, en i papirkurven eller en, der er ændret, siden den blev læst. Ikke til PDF, kontordokumenter eller billeder.",
+      "write_office_file": "Skriver et Word-dokument, en Excel-projektmappe eller en PowerPoint-præsentation i dine Filer på denne server: intet sendes nogen steder. Dets diagrammer og formler kan ændres bagefter. Det bruger kun billeder fra dine Filer og afviser formler, der ville nå en hjemmeside, en anden fil eller et program. Det skriver kun igen en fil, det selv har skrevet, som en ny version: en af dine bliver aldrig overskrevet.",
       "recall": "Søger i det, den husker om dig og de dokumenter, du har givet den, for at svare med det, du allerede har fortalt den. Hvert resultat kommer med sin kilde.",
       "remember": "Gemmer en varig kendsgerning, præference, beslutning eller måde at gøre ting på, om dig eller personer du kender. En ny værdi erstatter den gamle, f.eks. en ny by. Adgangskoder, kortnumre og andre hemmeligheder gemmes aldrig her, og du kan rette eller slette alt i Hukommelse.",
       "run_code": "Kører et kort program (Python, Node.js eller Bash) for at beregne, konvertere eller analysere data. Det er isoleret: intet internet, ingen adgang til dine filer undtagen dem, der gives til det, og intet gemmes bagefter.",
@@ -10318,7 +10360,8 @@
       "computer_act": "Bruger musen og tastaturet på din computer i vinduet foran, én ting ad gangen: tryk på en knap, udfyld et felt, skriv, tryk på taster, rul. Den kigger på skærmen efter hver handling. Kun hvis du har tilladt det på den pågældende computer. Den spørger altid: dit ja, på computeren eller i Bragnan, gælder for den anmodning, højst {$computerLookMinutes} minutter, og dækker alt, hvad den gør der for det. Hvad du selv gjorde med disse programmer, kan den også gøre: sende, købe eller slette. Et bånd på skærmen siger, når den arbejder, og stopper det; at flytte musen stopper det også. Den skriver aldrig i et adgangskodefelt, og holder sig væk fra de adgangskodeadministratorer, den kender, terminaler, spørgsmålene fra dit system og Bragnan selv.",
       "app_from_answer": "Bevarer et tidligere svar fra samtalen som siden i en app, ord for ord, når du beder om det. Det er et udkast, som kun du kan se: du bliver spurgt, før det installeres, og dine nøgler er aldrig i det.",
       "app_page_apis": "Lister de API'er, som siderne i dine installerede apps læser fra eller sender til, med hvad de beder om, og dine forbindelser til de samme API'er. Det ser aldrig dine nøgler og ændrer intet.",
-      "app_page_connect": "Opsætter en installeret app med en af dine egne forbindelser, kun til det API, som appen blev lavet til. Du godkender det først, medmindre du har besluttet andet; din nøgle forbliver i din boks, og du kan vælge en anden forbindelse på appens skærm."
+      "app_page_connect": "Opsætter en installeret app med en af dine egne forbindelser, kun til det API, som appen blev lavet til. Du godkender det først, medmindre du har besluttet andet; din nøgle forbliver i din boks, og du kan vælge en anden forbindelse på appens skærm.",
+      "delete_requests": "Sletter de anmodninger, du beder den om at slette, for eksempel kopier af en, du har sendt flere gange, hver med sit svar og sine trin. Dette er permanent, og den viser dig først listen. Det, de har oprettet, såsom filer eller opgaver, og dine erindringer forbliver. Den kan ikke slette den anmodning, den svarer på, eller en, der stadig er i gang."
     }
   },
   "notFound": {
@@ -11183,6 +11226,18 @@
         "value_on": "Til: personer, hvis rolle tillader det, kan oprette links",
         "value_off": "Fra: der oprettes intet link, og allerede oprettede links åbner intet"
       },
+      "feature_read_scans": {
+        "name": "Læsning af scanninger og fotos",
+        "about": "Scanninger og fotos af tekst har ingen tekst i filen: en model, der ser billeder, skriver ned, hvad de siger, side for side. Det er en model, hver person allerede har, på denne server eller hos en udbyder, og den tæller med i deres forbrugsgrænser.",
+        "value_on": "Til: scanninger og fotos læses",
+        "value_off": "Fra: kun dokumenter, der indeholder tekst, læses"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- og PowerPoint-filer",
+        "about": "Bragnan skriver Word-dokumenter, Excel-projektmapper og PowerPoint-præsentationer i Filerne hos den person, der spørger, på denne server og uden sandkassen. Slået fra forbliver de allerede skrevne, og de vises stadig i Filer.",
+        "value_on": "Til: folk kan bede om dem",
+        "value_off": "Fra: Bragnan skriver kun tekstfiler"
+      },
       "home_layout": {
         "name": "Arrangement af startskærmen",
         "about": "Hvordan startskærmen er arrangeret, for dem der ikke har valgt noget.",
@@ -11221,6 +11276,10 @@
     "models": {
       "title": "Når en model ikke svarer",
       "intro": "En udbyder kan være overbelastet eller utilgængelig et øjeblik. Bragnan prøver så igen, venter lidt længere hver gang, og lader en anden model overtage, hvis der ikke kommer noget. Personen ser det hver gang."
+    },
+    "requests": {
+      "title": "Hvad én anmodning må bruge",
+      "intro": "En anmodning, der når en af disse grænser, sættes på pause med det, den har fundet, og spørger, hvordan man skal fortsætte. De er ikke pengebeløb: dem finder du i {tab}."
     },
     "updates": {
       "title": "Hvordan opdateringer ankommer"
@@ -12320,6 +12379,14 @@
       "intro": "Bragnan er gratis og open source. Hvis du har glæde af det, kan du give et beløb én gang eller hver måned på GitHub Sponsors, til NDNCI, organisationen bag Bragnan.",
       "open": "Støt på GitHub"
     }
+  },
+  "message": {
+    "options": "Indstillinger for denne besked",
+    "delete": "Slet",
+    "sure": "Slet denne anmodning?",
+    "about": "Din besked, dens svar og dens trin slettes permanent. Det, den oprettede, såsom filer eller opgaver, og hvad jeg husker fra den, forbliver.",
+    "working": "Stop den, før du sletter den.",
+    "deleted": "Anmodningen er slettet."
   },
   "brief": {
     "title": "Morgenbriefing",

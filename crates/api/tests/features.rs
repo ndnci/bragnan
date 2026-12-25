@@ -334,7 +334,13 @@ async fn an_answer_is_shared_by_link_unless_it_is_off() {
     let (_, me) = read(&app, &ada, "GET", "/api/v1/me", Value::Null).await;
     assert_eq!(
         me["features"],
-        json!(["answer_links", "morning_brief", "tasks_alone"]),
+        json!([
+            "answer_links",
+            "morning_brief",
+            "read_scans",
+            "office_files",
+            "tasks_alone"
+        ]),
         "{me}"
     );
 

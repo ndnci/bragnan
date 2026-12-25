@@ -730,7 +730,11 @@
       "currencyNeeds": "Kies eerst een andere valuta.",
       "needsAmount": "Voer een bedrag, een aantal tokens, of beide in.",
       "everyoneIntro": "Limieten op de hele instantie of op een werkruimte, en die mensen voor zichzelf instellen. Een harde limiet stopt Bragnan; een zachte waarschuwt alleen.",
-      "someone": "Iemand anders"
+      "someone": "Iemand anders",
+      "oneRequest": {
+        "about": "Modelbeurten, acties, tokens en helpers: een verzoek dat een van deze limieten bereikt, pauzeert en vraagt hoe verder te gaan. Ze worden ingesteld in {tab}, los van de geldbedragen hier.",
+        "open": "Deze limieten openen"
+      }
     },
     "usage": {
       "title": "Gebruik, afgelopen {$usageDays} dagen",
@@ -2064,7 +2068,9 @@
       "conclude": "Geef me wat je hebt",
       "hint": "Geef het meer: nogmaals zoveel als de instantie één verzoek toestaat. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
       "hintCost": "Het gaat verder zodra je het budget verwijdert; een tijdslimiet beperkt het nog steeds. Een beheerder kan de prijs van dit model invoeren in Beheer, Modellen, zodat budgetten het meetellen. Geef me wat je hebt: het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te starten.",
-      "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten."
+      "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
+      "setting": "Deze limiet voor elk verzoek wijzigen",
+      "hintAdmin": "Een beheerder kan deze voor elk verzoek verhogen, in {tab}."
     },
     "reports": {
       "title": "Wat het onderweg deelde"
@@ -2586,7 +2592,7 @@
       "statusesInfo": {
         "pending": "Bragnan leest dit document nog. De passages verschijnen zodra het klaar is.",
         "indexed": "Bragnan heeft het gelezen: het kan het vinden en citeren.",
-        "failed": "Bragnan heeft geen leesbare tekst in dit document gevonden."
+        "failed": "Bragnan kon dit document niet lezen. De reden staat onder de naam."
       },
       "noSpace": "Je bevindt je in geen gedeelde ruimte waar je aan kunt toevoegen. Maak er een aan of word lid van een in Mijn Bragnan, onder Mensen.",
       "sharedIn": "Gedeeld in {space}",
@@ -2596,7 +2602,28 @@
       "shareIntro": "De leden van de door jou gekozen ruimte kunnen “{title}” lezen en hun Bragnan kan het citeren. Wat Bragnan ervan heeft geleerd, blijft van jou.",
       "shareWith": "Delen met",
       "shareButton": "Delen",
-      "sharedDone": "Gedeeld in {space}."
+      "sharedDone": "Gedeeld in {space}.",
+      "introScans": "Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) worden ook gelezen door een model dat afbeeldingen ziet: maximaal {$scanPages} pagina's van een document.",
+      "again": "Opnieuw lezen",
+      "addModel": "Model kiezen",
+      "seen": "{count, plural, one {# pagina gelezen van zijn afbeelding} other {# pagina's gelezen van hun afbeeldingen}}",
+      "seenInfo": "Deze pagina's waren afbeeldingen, zonder tekst in het bestand. {model} heeft opgeschreven wat er staat: een woord of cijfer kan fout zijn.",
+      "unread": "{count, plural, one {# pagina niet gelezen} other {# pagina's niet gelezen}}",
+      "unreadInfo": {
+        "too_many": "Deze pagina's zijn afbeeldingen. Bragnan leest er maximaal {$scanPages} van in één document.",
+        "no_model_sees": "Deze pagina's zijn afbeeldingen en geen van je modellen leest afbeeldingen.",
+        "budget": "Deze pagina's zijn afbeeldingen en een uitgavenlimiet heeft het lezen gestopt.",
+        "other": "Deze pagina's zijn afbeeldingen en het model is gestopt met antwoorden vóór het einde."
+      },
+      "why": {
+        "too_large": "Dit document is te groot om te worden gelezen.",
+        "empty": "Bragnan heeft geen tekst gevonden in dit document. Als de pagina's afbeeldingen zijn, is het lezen van scans mogelijk uitgeschakeld op deze instantie.",
+        "unreadable": "Dit bestand is beschadigd, beveiligd met een wachtwoord of in een vorm die Bragnan niet leest.",
+        "no_model_sees": "De pagina's van dit document zijn afbeeldingen en geen van je modellen leest afbeeldingen. Kies er een die dat wel doet en lees het opnieuw.",
+        "budget": "De pagina's van dit document zijn afbeeldingen en het lezen ervan overschrijdt een uitgavenlimiet. Verhoog deze of wacht en lees het opnieuw.",
+        "model_failed": "De pagina's van dit document zijn afbeeldingen en het model kon ze niet lezen. Probeer het over een moment opnieuw.",
+        "internal": "Er is iets misgegaan tijdens het lezen van dit document. Probeer het opnieuw."
+      }
     },
     "notes": {
       "title": "Een notitie schrijven",
@@ -3907,6 +3934,15 @@
     "scanInfo": {
       "infected": "Een malwarescan heeft dit bestand gemarkeerd: het kan niet worden geopend, gedownload of gedeeld.",
       "pending": "Het bestand wordt gecontroleerd op malware."
+    },
+    "office": {
+      "sheets": "Bladen",
+      "page": "Voorbeeld van {name}",
+      "rows": "De eerste {shown} van de {total} regels worden getoond. Download het bestand om ze allemaal te zien.",
+      "failed": "Dit bestand kan hier niet worden weergegeven. Download het om het te openen.",
+      "approximate": "Dit voorbeeld is dicht bij het bestand, maar niet exact: lettertypen en pagina-einden kunnen afwijken in Word, Excel of PowerPoint.",
+      "loading": "Bestand wordt gelezen…",
+      "empty": "Dit blad is leeg."
     }
   },
   "storage": {
@@ -9904,7 +9940,8 @@
       "protocol_error": "De provider van dit model stuurde een antwoord dat niet te begrijpen was. Probeer het opnieuw of kies een ander model.",
       "capability_unsupported": "Dit model kan niet wat het verzoek nodig heeft. Kies een ander model.",
       "model_without_tools": "Dit model kan geen hulpmiddelen gebruiken, en het verzoek heeft die nodig. Kies een ander model.",
-      "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet."
+      "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet.",
+      "empty_response": "Dit model schreef geen antwoord. Probeer het opnieuw of kies een ander model."
     },
     "pictures": {
       "blind": "{model} leest geen afbeeldingen",
@@ -10011,6 +10048,7 @@
       "mail_send": "Verstuur een e-mail",
       "read_file": "Lees een bestand in Bestanden",
       "write_file": "Een tekstbestand schrijven in Bestanden",
+      "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
       "remember": "Iets onthouden",
       "run_code": "Code uitvoeren",
@@ -10062,7 +10100,8 @@
       "computer_act": "Gebruik de muis en het toetsenbord van mijn computer",
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
-      "app_page_connect": "Een app met een API verbinden"
+      "app_page_connect": "Een app met een API verbinden",
+      "delete_requests": "Verwijder verzoeken"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -10139,6 +10178,7 @@
       "mail_send": "Verzendt een e-mail vanaf je account, nadat je deze goedkeurt.",
       "read_file": "Leest de tekst van een van je bestanden.",
       "write_file": "Schrijft een tekstbestand in je Bestanden, of wijzigt er een.",
+      "write_office_file": "Schrijft een Word-, Excel- of PowerPoint-bestand in je Bestanden.",
       "recall": "Doorzoekt wat het onthoudt en je documenten.",
       "remember": "Bewaart een feit, een voorkeur of een beslissing over jou of mensen die je kent.",
       "run_code": "Voert een kort programma uit om te berekenen of te converteren, geïsoleerd en offline.",
@@ -10190,7 +10230,8 @@
       "computer_act": "Drukt, schrijft en scrollt op het scherm van je computer, wanneer je het daar hebt toegestaan.",
       "app_from_answer": "Zet een antwoord met instellingen of knoppen om in een app van jou.",
       "app_page_apis": "Kijkt welke API's jouw apps nodig hebben en welke van jouw verbindingen passen.",
-      "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt."
+      "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt.",
+      "delete_requests": "Verwijdert eerdere verzoeken die je kiest, samen met hun antwoorden."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -10265,8 +10306,9 @@
       "mail_read": "Leest één e-mail uit jouw mailbox: afzender, ontvangers, datum, onderwerp, tekst en de namen van de bijlagen. Het blijft ongelezen voor jou.",
       "mail_search": "Doorzoekt jouw inbox of een andere map van jouw mailbox, op afzender, woorden of data, nieuwste eerst. Geeft de datum, afzender en onderwerp van elke e-mail; niets wordt als gelezen gemarkeerd.",
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van jouw e-mailaccounts. Je ziet elk bericht en keurt het goed voordat het wordt verzonden.",
-      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden is opgeslagen, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Geen afbeeldingen, noch de plaatjes van gescande pagina's.",
+      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden staat, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat ze zeggen, maximaal {$scanPages} pagina's, tenzij de beheerder het heeft uitgeschakeld.",
       "write_file": "Schrijft een tekstbestand in je Bestanden (notities, Markdown, code, CSV, instellingen), of wijzigt een bestaand bestand, geheel of enkele passages. Elke wijziging is een nieuwe versie: de vorige wordt bewaard en je kunt er in Bestanden naar terugkeren. Het wijzigt nooit een bestand dat je via een link hebt gedeeld, een bestand in de prullenbak, of een bestand dat is gewijzigd sinds het werd gelezen. Niet voor PDF, office-documenten of afbeeldingen.",
+      "write_office_file": "Schrijft een Word-document, een Excel-werkmap of een PowerPoint-presentatie in je Bestanden, op deze server: er wordt niets naar elders gestuurd. De grafieken en formules kunnen later worden gewijzigd. Het gebruikt alleen afbeeldingen uit je Bestanden en weigert formules die een website, een ander bestand of een programma zouden bereiken. Het overschrijft alleen een bestand dat het zelf heeft geschreven, als een nieuwe versie: een van jouw bestanden wordt nooit overschreven.",
       "recall": "Doorzoekt wat het over jou onthoudt en de documenten die je het hebt gegeven, om te antwoorden met wat je het al hebt verteld. Elk resultaat komt met zijn bron.",
       "remember": "Bewaart een blijvend feit, voorkeur, beslissing of manier van doen, over jou of mensen die je kent. Een nieuwe waarde vervangt de oude, zoals een nieuwe stad. Wachtwoorden, kaartnummers en andere geheimen worden hier nooit bewaard, en je kunt alles in Herinnering corrigeren of wissen.",
       "run_code": "Voert een kort programma uit (Python, Node.js of Bash) om gegevens te berekenen, converteren of analyseren. Het is geïsoleerd: geen internet, geen toegang tot jouw bestanden behalve die eraan worden gegeven, en er wordt niets bewaard.",
@@ -10318,7 +10360,8 @@
       "computer_act": "Gebruikt de muis en het toetsenbord van je computer in het voorste venster, één ding tegelijk: drukt op een knop, vult een veld in, typt, drukt op toetsen, scrollt. Het kijkt na elke handeling naar het scherm. Alleen als je het op die computer hebt toegestaan. Het vraagt altijd: je ja, op de computer of in Bragnan, geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor dat verzoek doet. Wat je zelf met deze programma's deed, kan het ook: verzenden, kopen of verwijderen. Een balk op het scherm geeft aan wanneer het werkt, en stopt het; het verplaatsen van de muis stopt het ook. Het schrijft nooit in een wachtwoordveld, en blijft weg van de wachtwoordbeheerders die het kent, terminals, de vragen van je systeem en Bragnan zelf.",
       "app_from_answer": "Bewaart een eerder antwoord van het gesprek woord voor woord als pagina van een app, wanneer je erom vraagt. Het is een concept dat alleen jij ziet: voor het installeren wordt eerst je toestemming gevraagd, en je sleutels staan er nooit in.",
       "app_page_apis": "Geeft een lijst van de API's die de pagina's van je geïnstalleerde apps lezen of waarnaar ze versturen, wat ze daar vragen, en je verbindingen met dezelfde API's. Het ziet je sleutels nooit en verandert niets.",
-      "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen."
+      "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen.",
+      "delete_requests": "Verwijdert de verzoeken die je vraagt te verwijderen, bijvoorbeeld de kopieën van een verzoek dat je meerdere keren hebt verzonden, elk met het antwoord en de stappen. Dit is definitief en het toont je eerst de lijst. Wat ze hebben gemaakt, zoals bestanden of taken, en jouw herinneringen blijven behouden. Het kan het verzoek waarmee het bezig is niet verwijderen, noch een verzoek dat nog in behandeling is."
     }
   },
   "notFound": {
@@ -11183,6 +11226,18 @@
         "value_on": "Aan: mensen wier rol het toestaat, kunnen links maken",
         "value_off": "Uit: er wordt geen link gemaakt en bestaande links openen niets"
       },
+      "feature_read_scans": {
+        "name": "Scans en foto's lezen",
+        "about": "Gescande pagina's en foto's van tekst bevatten geen tekst in het bestand: een model dat afbeeldingen ziet, schrijft op wat er staat, pagina voor pagina. Het is een model dat elke persoon al heeft, op deze server of bij een provider, en het telt mee in hun uitgavenlimieten.",
+        "value_on": "Aan: scans en foto's worden gelezen",
+        "value_off": "Uit: alleen documenten die tekst bevatten worden gelezen"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- en PowerPoint-bestanden",
+        "about": "Bragnan schrijft Word-documenten, Excel-werkmappen en PowerPoint-presentaties in de Bestanden van de persoon die erom vraagt, op deze server en zonder de sandbox. Uitgeschakeld blijven reeds geschreven bestanden behouden en worden nog steeds getoond in Bestanden.",
+        "value_on": "Aan: mensen kunnen erom vragen",
+        "value_off": "Uit: Bragnan schrijft alleen tekstbestanden"
+      },
       "home_layout": {
         "name": "Indeling van het startscherm",
         "about": "Hoe het startscherm is ingedeeld, voor wie niets heeft gekozen.",
@@ -11221,6 +11276,10 @@
     "models": {
       "title": "Wanneer een model niet antwoordt",
       "intro": "Een provider kan tijdelijk overbelast of onbereikbaar zijn. Bragnan probeert het dan opnieuw, elke keer iets langer wachtend, en laat een ander model het overnemen als er niets komt. De persoon ziet het elke keer."
+    },
+    "requests": {
+      "title": "Wat één verzoek mag gebruiken",
+      "intro": "Een verzoek dat een van deze limieten bereikt, pauzeert met wat het heeft gevonden en vraagt hoe verder te gaan. Het zijn geen geldbedragen: die staan in {tab}."
     },
     "updates": {
       "title": "Hoe updates binnenkomen"
@@ -12320,6 +12379,14 @@
       "intro": "Bragnan is gratis en open source. Als je er iets aan hebt, kun je eenmalig of elke maand doneren via GitHub Sponsors, aan NDNCI, de organisatie die het maakt.",
       "open": "Steunen op GitHub"
     }
+  },
+  "message": {
+    "options": "Opties voor dit bericht",
+    "delete": "Verwijderen",
+    "sure": "Dit verzoek verwijderen?",
+    "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",
+    "working": "Stop het voordat je het verwijdert.",
+    "deleted": "Het verzoek is verwijderd."
   },
   "brief": {
     "title": "Ochtendbriefing",

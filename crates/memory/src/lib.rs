@@ -27,6 +27,7 @@ pub mod knowledge;
 pub mod lang;
 pub mod local_models;
 pub mod office;
+pub mod pages;
 pub mod people;
 pub mod router;
 pub mod search;

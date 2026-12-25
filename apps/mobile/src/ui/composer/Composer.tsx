@@ -6,7 +6,7 @@
  */
 import { useState, type ComponentRef, type Ref, type RefObject } from "react";
 import { Alert, Pressable, StyleSheet, View, type HostInstance } from "react-native";
-import { useTranslations } from "use-intl";
+import { useFormatter, useTranslations } from "use-intl";
 import {
   addFiles,
   addText,
@@ -20,7 +20,7 @@ import {
   type DraftItem,
 } from "@bragnan/client/draft";
 import type { Opened } from "@/board";
-import { forget, pickFiles, pickPhotos, takePicture, textFile, type PhoneFile } from "@/attach";
+import { forget, pickFiles, pickPhotos, scanPages, takePicture, textFile, type PhoneFile } from "@/attach";
 import { stopSpeaking, useSpeaking } from "@/speaker";
 import type { Voice } from "@/voice";
 import { Icon, type IconName } from "../icons";
@@ -80,6 +80,7 @@ export function Composer({
   const t = useTranslations("chat");
   const tc = useTranslations("common");
   const ts = useTranslations("shared.composer");
+  const format = useFormatter();
   const theme = useTheme();
   const speaking = useSpeaking();
   const [recent, setRecent] = useState(false);
@@ -87,6 +88,12 @@ export function Composer({
   /** Something to tell the person, until they write again. */
   const [note, setNote] = useState<string | null>(null);
   const { text, draft } = message;
+  const scanWords = {
+    taken: (pages: number) => t("scanTaken", { count: pages }),
+    another: t("scanAnother"),
+    done: t("scanDone"),
+    name: t("scanName", { date: format.dateTime(new Date(), { dateStyle: "medium" }) }),
+  };
   const see = (name: string) => ts("attachments.see", { name });
 
   const add = async (pick: () => Promise<PhoneFile[] | null>) => {
@@ -242,6 +249,7 @@ export function Composer({
         onChange={onChange}
         onPhotos={() => void add(pickPhotos)}
         onCamera={() => void add(takePicture)}
+        onScan={() => void add(() => scanPages(scanWords))}
         onFiles={() => void add(pickFiles)}
       />
       <Recent open={recent} onClose={() => setRecent(false)} onOpen={onOpen} />

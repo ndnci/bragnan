@@ -86,7 +86,6 @@ administrators included, like any other member.
 
 - **SAML and SCIM.** Single sign-on works with OpenID Connect; accounts are not provisioned or
   removed from a directory. Deactivate an account by hand when someone leaves.
-- **OCR.** Scanned PDFs and pictures of text are not read; only documents that contain text are.
 - **Older Office formats** (`.doc`, `.xls`, `.ppt`) are refused: save them as `.docx`, `.xlsx` or
   `.pptx`. Speaker notes, comments and embedded pictures of Office files are not read.
 - **Shared memories.** Only documents are shared with a space; memories stay personal.

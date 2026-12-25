@@ -350,6 +350,15 @@ test("the menu opens like the hand of a clock, and closes backwards", async ({ b
       reducedMotion: "no-preference",
     })
   ).newPage();
+  // Applying a theme stops every transition for a moment (Mantine): a menu opened then does not turn.
+  await moving.addInitScript(() => {
+    new MutationObserver((changes) => {
+      for (const { addedNodes } of changes)
+        for (const n of addedNodes)
+          if (n instanceof HTMLStyleElement && n.dataset.mantineDisableTransition)
+            document.documentElement.dataset.stopped = "true";
+    }).observe(document, { childList: true, subtree: true });
+  });
   await moving.goto("/");
   const orb = moving.locator('[data-guide="sphere"]');
   await expect(orb).toBeVisible();
@@ -390,6 +399,9 @@ test("the menu opens like the hand of a clock, and closes backwards", async ({ b
   const closing = await film();
   expect(closing.at(-1)).toEqual(opening[0]!.map(() => 0));
   expect(closing.every((f, i) => i === 0 || f[10]! <= closing[i - 1]![10]!)).toBe(true);
+  // The theme of the person was there already: opening the app does not apply it again.
+  await expect(moving.getByRole("button", { name: /^Account menu for / })).toBeVisible();
+  await expect(moving.locator("html")).not.toHaveAttribute("data-stopped");
   await moving.context().close();
 });
 
@@ -702,6 +714,28 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect(replies.last()).toContainText("word800", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await expect.poll(left).toBeLessThanOrEqual(24);
+
+  // One that fails and is tried again is the same one: asked once, in its place, then with its answer.
+  const count = await thread.locator("li").count();
+  const comes = Math.ceil(Date.now() / 1000) + 8;
+  await send(`Are there boats on Sunday? [[nothing:${comes}]] [[say]] Two, at ten.`);
+  const tryAgain = page.getByRole("button", { name: "Try again", exact: true });
+  await expect(tryAgain).toBeVisible({ timeout: 30_000 });
+  const { pathname } = new URL(page.url());
+  await expect.poll(() => Date.now() / 1000, { timeout: 15_000 }).toBeGreaterThan(comes + 1);
+  await tryAgain.click();
+  await expect(replies.last()).toHaveText("Two, at ten.", { timeout: 30_000 });
+  await expect(tryAgain).toHaveCount(0);
+  const once = async () => {
+    expect(new URL(page.url()).pathname).toBe(pathname);
+    await expect(thread.locator("li")).toHaveCount(count + 1);
+    await expect(thread.getByText("Are there boats on Sunday?")).toHaveCount(1);
+  };
+  await once();
+  // Read again from its start, it does not stop where it had failed.
+  await page.reload();
+  await expect(replies.last()).toHaveText("Two, at ten.", { timeout: 30_000 });
+  await once();
 
   // Those near the screen are read when the page is loaded again: the last answer is a short one.
   await send("Which boats leave at night?");
@@ -1664,7 +1698,29 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(dialog.getByText("Ready", { exact: true })).toBeVisible({ timeout: 30_000 });
   await dialog.getByRole("button", { name: "Show passages" }).click();
   await expect(dialog.getByText("The hotel is in Alfama, near the castle.")).toBeVisible();
+
+  // A photo of text has none in its file: a model that sees pictures reads it, and the page says so.
+  const letter = await page.context().newPage();
+  await letter.setViewportSize({ width: 620, height: 400 });
+  await letter.setContent("<h1>Rent for May</h1><p>820 EUR, due on the fifth.</p>");
+  const photo = await letter.screenshot();
+  await letter.close();
+  const add = dialog.locator('input[type="file"]');
+  await add.setInputFiles({ name: "rent.png", mimeType: "image/png", buffer: photo });
+  await expect(dialog.getByText("1 page read from its picture")).toBeVisible({ timeout: 30_000 });
+  // What cannot be read says why, and can be read again.
+  await add.setInputFiles({
+    name: "damaged.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.4 cut short"),
+  });
+  const damaged = dialog.getByRole("alert").filter({ hasText: "This file is damaged" });
+  await expect(damaged).toBeVisible({ timeout: 30_000 });
+  await damaged.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/memory-documents.png" });
+  await damaged.getByRole("button", { name: "Read it again" }).click();
+  await expect(damaged).toBeHidden();
+  await expect(damaged).toBeVisible({ timeout: 30_000 });
 
   await dialog.getByRole("tab", { name: "Memories" }).click();
   await dialog.getByRole("textbox", { name: "Search memory and documents" }).fill("Alfama hotel");
@@ -2005,6 +2061,34 @@ test("topics: a note that was closed does not come back with an approval, the me
   await page.reload();
   await expect(page.getByTestId("run-speech")).toBeVisible({ timeout: 30_000 });
   await expect(note).toHaveCount(0);
+});
+
+test("a message deleted: gone with its answer, its neighbour stays, and the last one leaves an empty screen", async () => {
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  const asked = page.getByRole("region", { name: "Your request" });
+  await page.getByRole("button", { name: "New conversation" }).click();
+  await send("Water the ficus on Mondays");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await send("Water the ficus on Mondays, please");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await expect(asked).toContainText("Mondays, please");
+  const remove = async () => {
+    await asked.getByRole("button", { name: "Options for this message" }).click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    const sure = page.getByRole("dialog", { name: "Delete this request?" });
+    await expect(sure).toContainText("for good");
+    await sure.getByRole("button", { name: "Delete", exact: true }).click();
+    await expect(sure).toHaveCount(0);
+  };
+  await remove();
+  // What was asked before takes its place, and no reload brings the other back.
+  await expect(asked).toContainText("Water the ficus on Mondays");
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await page.reload();
+  await expect(asked).toContainText("Water the ficus on Mondays", { timeout: 30_000 });
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await remove();
+  await expect(asked).toHaveCount(0);
 });
 
 test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {
@@ -2514,8 +2598,8 @@ test("morning brief: set up, sent by hand, found among the automations, then rem
   });
   await expect(list.getByRole("textbox", { name: "Something more" })).toHaveValue("The tide in Brest");
   await list.getByRole("button", { name: "Remove" }).click();
-  await page.getByRole("dialog").last().getByRole("button", { name: "Remove" }).click();
-  await expect(list.getByRole("list", { name: "Your automations" })).not.toContainText("Morning brief");
+  await page.getByRole("dialog", { name: "Are you sure?" }).getByRole("button", { name: "Remove" }).click();
+  await expect(list.getByRole("region", { name: "Your automations" })).not.toContainText("Morning brief");
   await page.keyboard.press("Escape");
 });
 
@@ -2804,6 +2888,55 @@ async function fakeBucket(): Promise<{ endpoint: string; objects: Map<string, Bu
   const { port } = server.address() as AddressInfo;
   return { endpoint: `http://127.0.0.1:${port}`, objects, close: () => server.close() };
 }
+
+test("files: Word, Excel and PowerPoint files are written, shown under the answer and in Files", async () => {
+  await page.goto("/");
+  const made = page.getByRole("list", { name: "What was created" });
+  const sheets = {
+    name: "Trip budget",
+    sheets: [
+      {
+        name: "Costs",
+        columns: [{ title: "What" }, { title: "Price", format: "money", currency: "€" }],
+        rows: [
+          ["Train", 88.5],
+          ["Hotel", 240],
+        ],
+        total: "Total",
+      },
+      { name: "Notes", columns: [{ title: "Note" }], rows: [["Book early"]] },
+    ],
+  };
+  await send(`A budget [[tool:write_office_file ${JSON.stringify(sheets)}]]`);
+  // The total is worked out in the file, and shown as money.
+  await expect(made.getByRole("cell", { name: /328\.50/ })).toBeVisible({ timeout: 30_000 });
+  await made.getByText("Notes", { exact: true }).click();
+  await expect(made.getByRole("cell", { name: "Book early" })).toBeVisible();
+
+  const slides = {
+    name: "Trip",
+    slides: [
+      { kind: "cover", title: "Four days in Lyon" },
+      { title: "What we see", points: ["The old town", "The two rivers"] },
+    ],
+  };
+  await send(`Slides [[tool:write_office_file ${JSON.stringify(slides)}]]`);
+  const deck = page.frameLocator('iframe[title="Preview of Trip.pptx"]');
+  await expect(deck.getByText("Four days in Lyon")).toBeVisible({ timeout: 30_000 });
+  await expect(deck.getByText("The two rivers")).toBeAttached();
+
+  const letter = { name: "Letter", document: { text: "# To the hotel\n\nWe arrive **late**." } };
+  await send(`A letter [[tool:write_office_file ${JSON.stringify(letter)}]]`);
+  const page1 = page.frameLocator('iframe[title="Preview of Letter.docx"]');
+  await expect(page1.getByText("To the hotel")).toBeVisible({ timeout: 30_000 });
+
+  await made.getByRole("button", { name: "Open the file: Letter.docx" }).click();
+  await expect(page.getByRole("heading", { name: "Letter.docx" })).toBeVisible();
+  await expect(
+    page.getByRole("dialog").frameLocator('iframe[title="Preview of Letter.docx"]').getByText("late"),
+  ).toBeVisible({ timeout: 30_000 });
+  await page.keyboard.press("Escape");
+});
 
 test("composer: attached files go to Files and the agent receives them", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);

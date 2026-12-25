@@ -18,7 +18,8 @@ import { excerpt, queryWords } from "@/lib/passage";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
-import { ACCEPT, MAX_BYTES } from "./Documents";
+import { MAX_BYTES, useAccept } from "./Documents";
+import { NotRead } from "./reading";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { usePanelRoute, useUi } from "@/lib/store";
 import { Select } from "../../Select";
@@ -68,6 +69,7 @@ function Base({ workspace, name }: { workspace: string; name: string }) {
   const base = useKnowledgeBase(workspace);
   const add = useAddKnowledge(workspace);
   const notify = useNotify();
+  const accept = useAccept();
   const manage = base.data?.access === "manage";
   return (
     <>
@@ -77,7 +79,7 @@ function Base({ workspace, name }: { workspace: string; name: string }) {
         intro={t("intro")}
         actions={
           <FileButton
-            accept={ACCEPT}
+            accept={accept}
             onChange={(file) => {
               if (!file) return;
               if (file.size > MAX_BYTES) {
@@ -204,7 +206,7 @@ function Row({ source: s, workspace, manage }: { source: Source; workspace: stri
               })}
             </span>
           </div>
-          {s.error && <p className="m-0 mt-1 text-[11px] text-red-500">{s.error}</p>}
+          <NotRead source={s} />
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <DisabledReason reason={s.status === "indexed" ? null : tm(`documents.statusesInfo.${s.status}`)}>

@@ -34,6 +34,7 @@ export const TOOL_GROUPS = {
     "save_person",
     "search_conversations",
     "find_requests",
+    "delete_requests",
     "rename_topic",
   ],
   tasks: [
@@ -68,6 +69,7 @@ export const TOOL_GROUPS = {
     "find_files",
     "read_file",
     "write_file",
+    "write_office_file",
     "drive_list",
     "drive_search",
     "drive_read",

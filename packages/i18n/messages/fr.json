@@ -730,7 +730,11 @@
       "currencyNeeds": "Choisissez d’abord une autre devise.",
       "needsAmount": "Saisissez un montant, un nombre de tokens, ou les deux.",
       "everyoneIntro": "Les limites de toute l’instance ou d’un espace, et celles que chacun s’est fixées. Une limite stricte arrête Bragnan ; une limite souple prévient seulement.",
-      "someone": "Une autre personne"
+      "someone": "Une autre personne",
+      "oneRequest": {
+        "about": "Tours du modèle, actions, jetons et assistants : une demande qui atteint une de ces limites se met en pause et demande comment continuer. Elles se règlent dans {tab}, à part des montants d’ici.",
+        "open": "Ouvrir ces limites"
+      }
     },
     "usage": {
       "title": "Consommation, {$usageDays} derniers jours",
@@ -2064,7 +2068,9 @@
       "conclude": "Voir ce qui a été trouvé",
       "hint": "Lui donner plus : encore autant que l’instance permet à une demande. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
       "hintCost": "Cela continue une fois que vous enlevez son budget ; un temps le limite encore. Un administrateur peut entrer le prix de ce modèle dans Administration, Modèles, pour que les budgets le prennent en compte. Donnez-moi ce que vous avez : il écrit sa conclusion à partir de ce qu’il a trouvé, sans rien démarrer de nouveau.",
-      "hintOwn": "Elle reprend dès que vous augmentez ce que vous lui avez donné. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau."
+      "hintOwn": "Elle reprend dès que vous augmentez ce que vous lui avez donné. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
+      "setting": "Changer cette limite pour toutes les demandes",
+      "hintAdmin": "Un administrateur peut l’augmenter pour toutes les demandes, dans {tab}."
     },
     "reports": {
       "title": "Ce qu’elle a partagé en chemin"
@@ -2586,7 +2592,7 @@
       "statusesInfo": {
         "pending": "Bragnan lit encore ce document. Ses passages arriveront à la fin.",
         "indexed": "Bragnan l’a lu : il peut le retrouver et le citer.",
-        "failed": "Bragnan n’a trouvé aucun texte lisible dans ce document."
+        "failed": "Bragnan n’a pas pu lire ce document. La raison est indiquée sous son nom."
       },
       "noSpace": "Vous n’êtes dans aucun espace partagé où vous pouvez ajouter quelque chose. Créez-en un ou rejoignez-en un dans Mon Bragnan, sous Personnes.",
       "sharedIn": "Partagé dans {space}",
@@ -2596,7 +2602,28 @@
       "shareIntro": "Les membres de l’espace choisi pourront lire « {title} » et leur Bragnan pourra le citer. Ce que Bragnan en a appris reste à vous.",
       "shareWith": "Partager avec",
       "shareButton": "Partager",
-      "sharedDone": "Partagé dans {space}."
+      "sharedDone": "Partagé dans {space}.",
+      "introScans": "Les pages scannées et les photos de texte (PNG, JPEG, WebP) sont également lues, par un modèle qui voit des images : {$scanPages} pages d’un document au maximum.",
+      "again": "Relire",
+      "addModel": "Choisir un modèle",
+      "seen": "{count, plural, one {# page lue à partir de son image} other {# pages lues à partir de leur image}}",
+      "seenInfo": "Ces pages étaient des images, sans texte dans le fichier. {model} a retranscrit ce qu’elles disent : un mot ou un chiffre peut être erroné.",
+      "unread": "{count, plural, one {# page non lue} other {# pages non lues}}",
+      "unreadInfo": {
+        "too_many": "Ces pages sont des images. Bragnan lit au maximum {$scanPages} d’entre elles dans un seul document.",
+        "no_model_sees": "Ces pages sont des images, et aucun de vos modèles ne lit les images.",
+        "budget": "Ces pages sont des images, et une limite de dépenses a empêché leur lecture.",
+        "other": "Ces pages sont des images, et le modèle a cessé de répondre avant la fin."
+      },
+      "why": {
+        "too_large": "Ce document est trop volumineux pour être lu.",
+        "empty": "Bragnan n’a trouvé aucun texte dans ce document. Si ses pages sont des images, la lecture des scans peut être désactivée sur cette instance.",
+        "unreadable": "Ce fichier est endommagé, protégé par un mot de passe ou dans un format que Bragnan ne lit pas.",
+        "no_model_sees": "Les pages de ce document sont des images, et aucun de vos modèles ne lit les images. Choisissez-en un qui le fait, puis relisez-le.",
+        "budget": "Les pages de ce document sont des images, et leur lecture dépasserait une limite de dépenses. Augmentez-la ou attendez, puis relisez-le.",
+        "model_failed": "Les pages de ce document sont des images, et le modèle n’a pas pu les lire. Réessayez dans un instant.",
+        "internal": "Une erreur s’est produite lors de la lecture de ce document. Réessayez."
+      }
     },
     "notes": {
       "title": "Écrire une note",
@@ -3907,6 +3934,15 @@
     "scanInfo": {
       "infected": "Une analyse antivirus a signalé ce fichier : impossible de l’ouvrir, de le télécharger ou de le partager.",
       "pending": "Le fichier passe une analyse antivirus."
+    },
+    "office": {
+      "sheets": "Feuilles",
+      "page": "Aperçu de {name}",
+      "rows": "Les {shown} premières lignes sur {total} sont affichées. Téléchargez le fichier pour toutes les voir.",
+      "failed": "Ce fichier ne peut pas être affiché ici. Téléchargez-le pour l’ouvrir.",
+      "approximate": "Cet aperçu est proche du fichier, mais pas exact : les polices et les sauts de page peuvent différer dans Word, Excel ou PowerPoint.",
+      "loading": "Lecture du fichier…",
+      "empty": "Cette feuille est vide."
     }
   },
   "storage": {
@@ -9904,7 +9940,8 @@
       "protocol_error": "Le fournisseur de ce modèle a envoyé une réponse incompréhensible. Réessayez, ou choisissez un autre modèle.",
       "capability_unsupported": "Ce modèle ne sait pas faire ce que la demande exige. Choisissez un autre modèle.",
       "model_without_tools": "Ce modèle ne sait pas utiliser d’outils, et la demande en a besoin. Choisissez un autre modèle.",
-      "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit."
+      "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit.",
+      "empty_response": "Ce modèle n’a pas écrit de réponse. Réessayez, ou choisissez un autre modèle."
     },
     "pictures": {
       "blind": "{model} ne lit pas les images",
@@ -10011,6 +10048,7 @@
       "mail_send": "Envoyer un e-mail",
       "read_file": "Lire un fichier dans Fichiers",
       "write_file": "Écrire un fichier texte dans Fichiers",
+      "write_office_file": "Écrire un fichier Word, Excel ou PowerPoint",
       "recall": "Chercher dans la mémoire",
       "remember": "Retenir quelque chose",
       "run_code": "Exécuter du code",
@@ -10062,7 +10100,8 @@
       "computer_act": "Utiliser la souris et le clavier de mon ordinateur",
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
-      "app_page_connect": "Connecter une app à une API"
+      "app_page_connect": "Connecter une app à une API",
+      "delete_requests": "Supprimer des demandes"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -10139,6 +10178,7 @@
       "mail_send": "Envoie un e-mail depuis votre compte, après votre accord.",
       "read_file": "Lit le texte d’un de vos fichiers.",
       "write_file": "Écrit un fichier texte dans vos Fichiers, ou en modifie un.",
+      "write_office_file": "Écrit un fichier Word, Excel ou PowerPoint dans vos Fichiers.",
       "recall": "Cherche dans ses souvenirs et dans vos documents.",
       "remember": "Retient un fait, une préférence ou une décision sur vous ou vos proches.",
       "run_code": "Exécute un petit programme pour calculer ou convertir, isolé et hors ligne.",
@@ -10190,7 +10230,8 @@
       "computer_act": "Appuie, écrit et fait défiler sur l’écran de votre ordinateur, lorsque vous l’y avez autorisé.",
       "app_from_answer": "Transforme une réponse qui a des réglages ou des boutons en une de vos apps.",
       "app_page_apis": "Regarde de quelles API vos apps ont besoin, et lesquelles de vos connexions conviennent.",
-      "app_page_connect": "Choisit par laquelle de vos connexions API passe une app."
+      "app_page_connect": "Choisit par laquelle de vos connexions API passe une app.",
+      "delete_requests": "Supprime les anciennes demandes que vous choisissez, avec leurs réponses."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -10265,8 +10306,9 @@
       "mail_read": "Lit un email de votre messagerie : expéditeur, destinataires, date, objet, texte et noms des pièces jointes. Il reste non lu pour vous.",
       "mail_search": "Cherche dans votre boîte de réception ou un autre dossier de votre messagerie, par expéditeur, mots ou dates, du plus récent au plus ancien. Donne la date, l’expéditeur et l’objet de chaque email ; rien n’est marqué comme lu.",
       "mail_send": "Envoie un nouvel email ou une réponse depuis un de vos comptes de messagerie. Vous voyez chaque message et l’approuvez avant son envoi.",
-      "read_file": "Lit le texte d’un fichier joint à votre message ou conservé dans vos Fichiers, en plusieurs parties lorsqu’il est long : fichiers texte, et le texte des fichiers PDF, Word, Excel et PowerPoint et e-mails, extrait sur ce serveur dans un processus dédié. Pas d’images, ni les images de pages scannées.",
+      "read_file": "Lit le texte d’un fichier joint à votre message ou conservé dans vos Fichiers, en plusieurs parties lorsqu’il est long : fichiers texte, et texte des fichiers PDF, Word, Excel et PowerPoint ainsi que des e-mails, extrait sur ce serveur dans un processus qui lui est propre. Les pages scannées et les photos de texte (PNG, JPEG, WebP) n’ont pas de texte à extraire : un modèle qui voit des images, l’un des vôtres, écrit ce qu’elles disent, {$scanPages} pages au maximum, sauf si l’administrateur l’a désactivé.",
       "write_file": "Écrit un fichier texte dans vos Fichiers (notes, Markdown, code, CSV, réglages), ou en modifie un qui s’y trouve, en entier ou par passages. Chaque modification est une nouvelle version : la précédente est conservée et vous pouvez y revenir dans Fichiers. Il ne modifie jamais un fichier que vous avez partagé par un lien, un fichier dans la corbeille, ou un fichier qui a changé depuis sa lecture. Pas pour les PDF, documents bureautiques ou images.",
+      "write_office_file": "Écrit un document Word, un classeur Excel ou une présentation PowerPoint dans vos Fichiers, sur ce serveur : rien n’est envoyé ailleurs. Ses graphiques et formules peuvent être modifiés ultérieurement. Il utilise uniquement les images de vos Fichiers et refuse les formules qui accéderaient à un site web, un autre fichier ou un programme. Il ne réécrit qu’un fichier qu’il a lui-même écrit, en tant que nouvelle version : aucun de vos fichiers n’est jamais écrasé.",
       "recall": "Cherche dans ce que Bragnan a retenu de vous et dans les documents que vous lui avez confiés, pour répondre avec ce que vous avez déjà dit. Chaque résultat vient avec sa source.",
       "remember": "Retient un fait durable, une préférence, une décision ou une façon de faire, à propos de vous ou de personnes que vous connaissez. Une nouvelle valeur remplace l’ancienne, comme une nouvelle ville. Les mots de passe, numéros de carte et autres secrets n’y sont jamais gardés, et vous pouvez tout corriger ou effacer dans Mémoire.",
       "run_code": "Exécute un petit programme (Python, Node.js ou Bash) pour calculer, convertir ou analyser des données. Il est isolé : pas d’internet, aucun accès à vos fichiers sauf ceux qui lui sont confiés, et rien n’est gardé ensuite.",
@@ -10318,7 +10360,8 @@
       "computer_act": "Utilise la souris et le clavier de votre ordinateur dans la fenêtre active, une chose à la fois : appuyer sur un bouton, remplir un champ, écrire, appuyer sur des touches, faire défiler. Il regarde l’écran après chaque action. Seulement si vous l’avez autorisé sur cet ordinateur. Il demande toujours votre autorisation, sur l’ordinateur ou dans Bragnan, valable pour cette demande, {$computerLookMinutes} minutes au maximum, et couvre tout ce qu’il y fait pour cela. Ce que vous avez fait vous-même avec ces programmes, il peut le faire aussi : envoyer, acheter ou supprimer. Une bande à l’écran indique quand il fonctionne, et l’arrête ; déplacer la souris l’arrête aussi. Il n’écrit jamais dans un champ de mot de passe, et reste en dehors des gestionnaires de mots de passe qu’il connaît, des terminaux, des questions de votre système et de Bragnan lui-même.",
       "app_from_answer": "Garde une réponse de la conversation comme page d’une app, mot pour mot, quand vous le demandez. C’est un brouillon que vous seul voyez : l’installer vous demande d’abord votre accord, et vos clés n’y sont jamais.",
       "app_page_apis": "Liste les API que les pages de vos apps installées lisent ou auxquelles elles envoient, ce qu’elles leur demandent, et vos connexions aux mêmes API. Il ne voit jamais vos clés et ne change rien.",
-      "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app."
+      "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app.",
+      "delete_requests": "Supprime les demandes que vous lui demandez de supprimer, par exemple les copies d’une demande envoyée plusieurs fois, chacune avec sa réponse et ses étapes. C’est définitif, et la liste vous est montrée avant. Ce qu’elles ont créé, comme des fichiers ou des tâches, et vos souvenirs restent. L’outil ne peut supprimer ni la demande à laquelle il répond, ni une demande encore en cours."
     }
   },
   "notFound": {
@@ -11183,6 +11226,18 @@
         "value_on": "Activé : les personnes dont le rôle le permet peuvent créer des liens",
         "value_off": "Désactivé : aucun lien n’est créé, et ceux déjà créés n’ouvrent rien"
       },
+      "feature_read_scans": {
+        "name": "Lecture des scans et photos",
+        "about": "Les pages scannées et les photos de texte n’ont pas de texte dans le fichier : un modèle qui voit des images retranscrit ce qu’elles disent, page par page. C’est un modèle que chaque personne possède déjà, sur ce serveur ou chez un fournisseur, et il compte dans leurs limites de dépenses.",
+        "value_on": "Activé : les scans et photos sont lus",
+        "value_off": "Désactivé : seuls les documents contenant du texte sont lus"
+      },
+      "feature_office_files": {
+        "name": "Fichiers Word, Excel et PowerPoint",
+        "about": "Bragnan écrit des documents Word, des classeurs Excel et des présentations PowerPoint dans les Fichiers de la personne qui le demande, sur ce serveur et sans bac à sable. Désactivée, les fichiers déjà écrits restent et sont toujours affichés dans les Fichiers.",
+        "value_on": "Activé : les utilisateurs peuvent en demander",
+        "value_off": "Désactivé : Bragnan écrit uniquement des fichiers texte"
+      },
       "home_layout": {
         "name": "Disposition de l’écran d’accueil",
         "about": "Comment l’écran d’accueil est organisé, pour ceux qui n’ont rien choisi.",
@@ -11221,6 +11276,10 @@
     "models": {
       "title": "Quand un modèle ne répond pas",
       "intro": "Un fournisseur peut être surchargé ou injoignable un moment. Bragnan réessaie alors, en attendant un peu plus à chaque fois, puis laisse un autre modèle prendre le relais si rien ne vient. La personne le voit à chaque fois."
+    },
+    "requests": {
+      "title": "Ce qu’une demande peut utiliser",
+      "intro": "Une demande qui atteint une de ces limites se met en pause avec ce qu’elle a trouvé, et demande comment continuer. Ce ne sont pas des montants : ceux-ci sont dans {tab}."
     },
     "updates": {
       "title": "Comment arrivent les mises à jour"
@@ -12320,6 +12379,14 @@
       "intro": "Bragnan est un logiciel libre et gratuit. S’il vous est utile, vous pouvez donner une fois ou chaque mois sur GitHub Sponsors, à NDNCI, l’organisation qui le développe.",
       "open": "Soutenir sur GitHub"
     }
+  },
+  "message": {
+    "options": "Options de ce message",
+    "delete": "Supprimer",
+    "sure": "Supprimer cette demande ?",
+    "about": "Votre message, sa réponse et ses étapes sont supprimés définitivement. Ce qu’elle a créé, comme des fichiers ou des tâches, et ce que j’en ai retenu restent.",
+    "working": "Arrêtez-la avant de la supprimer.",
+    "deleted": "La demande est supprimée."
   },
   "brief": {
     "title": "Résumé matinal",

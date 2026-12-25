@@ -121,6 +121,10 @@ pub fn address(raw: &str) -> Result<String> {
     if here && whole != raw {
         url.set_scheme("http").map_err(|()| not_one())?;
     }
+    // A link of a program, not the address of a site.
+    if !matches!(url.scheme(), "http" | "https") {
+        return Err(not_one());
+    }
     if url.scheme() != "https" && !(url.scheme() == "http" && here) {
         return Err(trouble(
             Kind::Insecure,
@@ -359,6 +363,11 @@ mod tests {
         assert_eq!(
             kind_of(&address("http://bragnan.example.org").unwrap_err()),
             Some(Kind::Insecure)
+        );
+        // Half of a link to pair is not told to start with https://.
+        assert_eq!(
+            kind_of(&address("bragnan://pair?url=https%3A%2F%2Fa.example").unwrap_err()),
+            Some(Kind::Address)
         );
         for no in [
             "http://bragnan.example.org",

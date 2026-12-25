@@ -37,8 +37,6 @@ const BEFORE: Record<string, number> = {
   "components/panels/files/FileDetails.tsx": 1,
   "components/panels/files/Sorting.tsx": 1,
   "components/panels/localModels/Download.tsx": 1,
-  "components/panels/memory/Documents.tsx": 1,
-  "components/panels/memory/Knowledge.tsx": 1,
   "components/panels/server/ServerActionModal.tsx": 1,
   "components/panels/server/ServerJob.tsx": 1,
 };

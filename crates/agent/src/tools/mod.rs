@@ -36,6 +36,7 @@ pub mod mcp;
 pub mod media;
 pub mod memory;
 pub mod needs;
+pub mod office;
 pub mod papers;
 pub mod propose;
 pub mod reminders;
@@ -823,14 +824,21 @@ impl Registry {
         self
     }
 
-    /// Adds the tool that writes text files in Files (ADR-0110).
+    /// Adds the tools that write in Files: text files (ADR-0110), and those of Office (ADR-0162).
     pub fn with_file_writing(
         mut self,
         stores: Arc<bragnan_files::Stores>,
         limits: bragnan_files::Limits,
     ) -> Self {
-        if let Err(e) = self.register(Arc::new(write_file::WriteFile { stores, limits })) {
-            tracing::error!(error = %e, "file tool rejected");
+        let text = write_file::WriteFile {
+            stores: stores.clone(),
+            limits,
+        };
+        let office = office::WriteOffice { stores, limits };
+        for t in [Arc::new(text) as Arc<dyn Tool>, Arc::new(office)] {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "file tool rejected");
+            }
         }
         self
     }
@@ -911,6 +919,7 @@ impl Registry {
         for t in builtin::all()
             .into_iter()
             .chain(crate::requests::all())
+            .chain(crate::erase::all())
             .chain(memory::all())
             .chain(tasks::all())
             .chain(automations::all())
@@ -991,6 +1000,7 @@ mod tests {
             r.defs().count(),
             builtin::all().len()
                 + crate::requests::all().len()
+                + crate::erase::all().len()
                 + memory::all().len()
                 + tasks::all().len()
                 + automations::all().len()

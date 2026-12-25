@@ -289,9 +289,11 @@ test("a model that does not answer: the wait, another one, then what can be done
   await says(page).getByRole("button", { name: "Choose another model" }).click();
   await expect(page.getByRole("dialog", { name: "Choose a model" })).toBeVisible();
   await page.keyboard.press("Escape");
+  // The same request is taken up: nothing is sent a second time.
+  const again = page.waitForFunction(() => (window as unknown as { retried: number }).retried === 1);
   await says(page).getByRole("button", { name: "Try again" }).click();
-  const same = { text: REQUEST, attachments: [] };
-  await expect.poll(sent).toMatchObject([same, same]);
+  await again;
+  expect(await sent()).toMatchObject([{ text: REQUEST, attachments: [] }]);
 });
 
 test("stopped before its end: the answers it offers, or going on from there", async ({ page }) => {
@@ -592,7 +594,10 @@ test("what was asked is copied, over its answer and in the whole window", async 
   const copied = () => page.evaluate(() => navigator.clipboard.readText());
   for (const place of [page.locator("main"), page.getByTestId("answer-full")]) {
     await page.evaluate(() => navigator.clipboard.writeText("before"));
-    await place.getByRole("button", { name: "Copy your request" }).click();
+    // One way to copy it, in the menu of the message.
+    await expect(place.getByRole("button", { name: "Copy your request" })).toHaveCount(0);
+    await place.getByRole("button", { name: "Options for this message" }).click();
+    await page.getByRole("menuitem", { name: "Copy your request" }).click();
     await expect.poll(copied).toBe(REQUEST);
     if (!(await page.getByTestId("answer-full").isVisible()))
       await page.getByTestId("answer-card").getByRole("button", { name: "Full screen" }).click();

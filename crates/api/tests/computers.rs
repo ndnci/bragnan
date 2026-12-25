@@ -456,6 +456,28 @@ async fn an_order_goes_to_the_computer_and_its_answer_comes_back() {
 }
 
 #[tokio::test]
+async fn a_computer_is_found_by_its_name_when_it_is_the_only_one_to_have_it() {
+    let lab = lab().await;
+    let desk = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), false)
+        .await;
+    let list = |said: &str| json!({ "computer": said, "action": "list", "path": lab.root.join("files") });
+    let id = desk.id.to_string();
+    for said in ["Desk", " desk ", id.as_str()] {
+        lab.ask(COMPUTER_FILES, list(said)).await.unwrap();
+    }
+    // Another one than what was said is never taken in its place.
+    let no = lab.ask(COMPUTER_FILES, list("Laptop")).await.unwrap_err();
+    assert!(no.contains("leave `computer` out"), "{no}");
+    let _other = lab
+        .serve(lab.paired("DESK").await, &lab.rights(Ask::Never), false)
+        .await;
+    let no = lab.ask(COMPUTER_FILES, list("Desk")).await.unwrap_err();
+    assert!(no.contains("use computer_list"), "{no}");
+    lab.ask(COMPUTER_FILES, list(&id)).await.unwrap();
+}
+
+#[tokio::test]
 async fn an_instance_that_widens_the_rights_gets_nothing_more() {
     let lab = lab().await;
     let there = lab

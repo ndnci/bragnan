@@ -43,6 +43,8 @@ x-server-env: &server-env
   BRAGNAN_FEATURE_OPENAI_API: ${BRAGNAN_FEATURE_OPENAI_API:-}
   BRAGNAN_FEATURE_ANSWER_LINKS: ${BRAGNAN_FEATURE_ANSWER_LINKS:-}
   BRAGNAN_FEATURE_MORNING_BRIEF: ${BRAGNAN_FEATURE_MORNING_BRIEF:-}
+  BRAGNAN_FEATURE_READ_SCANS: ${BRAGNAN_FEATURE_READ_SCANS:-}
+  BRAGNAN_FEATURE_OFFICE_FILES: ${BRAGNAN_FEATURE_OFFICE_FILES:-}
   BRAGNAN_FEATURE_TASKS_ALONE: ${BRAGNAN_FEATURE_TASKS_ALONE:-}
   BRAGNAN_PRIVATE_HOURS: ${BRAGNAN_PRIVATE_HOURS:-}
   BRAGNAN_PRIVATE_LISTED: ${BRAGNAN_PRIVATE_LISTED:-}
@@ -308,7 +310,7 @@ x-hardening: &hardening
 
 services:
   postgres:
-    image: pgvector/pgvector:0.8.1-pg17
+    image: pgvector/pgvector:0.8.7-pg17
     # Docker's own init process: without one, PostgreSQL is process 1 and takes a health probe that
     # timed out for one of its own that crashed, and restarts every connection (seen under load).
     init: true
