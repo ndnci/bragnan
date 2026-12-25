@@ -7,11 +7,11 @@ use std::sync::Arc;
 
 use axum::{Router, body::Body};
 use bragnan_api::{AppState, router};
-use bragnan_core::config::Config;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_identity::bootstrap::{self, BootstrapState};
 use bragnan_sandbox::images::ImageState;
 use bragnan_sandbox::testing::stand_in;
+use bragnan_settings::Environment;
 use http::{Request, StatusCode, header};
 use http_body_util::BodyExt;
 use serde_json::{Value, json};
@@ -55,7 +55,8 @@ async fn instance(sandbox: &str) -> Instance {
     let sandbox = sandbox.to_owned();
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-workshop-{}", Uuid::now_v7()));
-    let cfg = Config::from_lookup(move |k| match k {
+    // What it is set with, for what changes a setting too: never the variables of the computer it runs on.
+    let environment = Environment::new(move |k| match k {
         "BRAGNAN_MODE" => Some("test".into()),
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
@@ -63,10 +64,13 @@ async fn instance(sandbox: &str) -> Instance {
         "BRAGNAN_SANDBOX_URL" => Some(sandbox.clone()),
         "BRAGNAN_SANDBOX_TOKEN" => Some(bragnan_sandbox::testing::TOKEN.to_owned()),
         _ => None,
-    })
-    .expect("config");
+    });
     let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
-    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let cfg = environment.load(db.system(), &envelope).await.expect("config");
+    let app = router(AppState {
+        environment,
+        ..AppState::new(cfg, db.clone(), envelope)
+    });
     let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
         .await
         .unwrap()
