@@ -40,6 +40,8 @@ async fn instance() -> Instance {
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
+        // Every route is called for every role, from one address, in less than a minute.
+        "BRAGNAN_API_RATE_LIMIT" => Some("0".into()),
         _ => None,
     })
     .expect("config");
