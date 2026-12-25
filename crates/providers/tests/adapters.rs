@@ -124,7 +124,8 @@ async fn server() -> String {
                 let v: serde_json::Value = serde_json::from_str(&body).unwrap();
                 assert_eq!(v["audio"], serde_json::json!({ "voice": "marin", "format": "mp3" }));
                 assert_eq!(v["modalities"], serde_json::json!(["text", "audio"]));
-                assert_eq!((&v["store"], &v["messages"][1]["content"]), (&false.into(), &"Salut".into()));
+                assert_eq!(v["store"], false);
+                assert!(v["messages"][1]["content"].as_str().unwrap().contains("<text>\nSalut\n</text>"));
                 r#"{"choices":[{"message":{"role":"assistant","audio":{"data":"SUQz","transcript":"Salut"}}}]}"#
             }),
         )

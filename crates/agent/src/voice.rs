@@ -206,7 +206,7 @@ pub fn provider_defaults(
     match kind {
         ProviderKind::Openai => (Some("gpt-transcribe"), Some("gpt-audio-1.5"), Some("nova")),
         ProviderKind::OpenaiCompatible => (Some("whisper-1"), Some("tts-1"), Some("nova")),
-        ProviderKind::Gemini => (Some("gemini-2.5-flash"), None, None),
+        ProviderKind::Gemini => (Some("gemini-3.5-flash-lite"), None, None),
         ProviderKind::Mistral => (Some("voxtral-mini-latest"), None, None),
         ProviderKind::Fake => (
             Some(bragnan_providers::fake::MODEL),

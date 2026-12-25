@@ -18,11 +18,12 @@ Nothing yet.
 - Your message has one way to copy it instead of two: in its “…” menu, beside “Delete”. In the phone app, the same menu opens with that
   button or by keeping your finger on the message. The button that copies an answer does not change.
 
-### Models that OpenAI stops
+### Models that end
 - **OpenAI stops its voices on January 6, 2027** (`tts-1`, `gpt-4o-mini-tts`), `gpt-image-2` on February 10 and its transcription models on
   February 26. Bragnan no longer uses them: with OpenAI, it now reads aloud with `gpt-audio-1.5`, writes down what you say with
-  `gpt-transcribe` and draws with `gpt-image-2.6-flare`. If you had chosen one of the old ones, you have nothing to do. OpenAI asks more for
-  the new voice than for the old one; the voices of your own server and of your browser do not change.
+  `gpt-transcribe` and draws with `gpt-image-2.6-flare`. If you had chosen one of the old ones, you have nothing to do.
+- With Gemini, `gemini-3.5-flash-lite` writes down what you say, in the place of a model that Google stopped.
+- OpenAI asks more for the new voice than for the old one; the voices of your own server and of your browser do not change.
 
 ## 0.12.1 — 2026-12-25
 
