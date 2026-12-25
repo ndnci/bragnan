@@ -11484,6 +11484,33 @@
         "otherInfo": "该服务器的另一个程序。Bragnan 无法运行或停止它。"
       }
     },
+    "disk": {
+      "title": "磁盘被什么占用",
+      "readAt": "测量于{ago}",
+      "reading": "正在测量…",
+      "never": "尚未测量",
+      "again": "现在测量",
+      "parts": {
+        "files": "文件",
+        "trash": "回收站",
+        "database": "数据库",
+        "backups": "备份",
+        "models": "此服务器上的模型",
+        "images": "程序",
+        "rest": "其他所有"
+      },
+      "about": {
+        "images": "Docker用于运行程序的映像：Bragnan的映像以及此服务器上其他所有内容的映像。",
+        "rest": "系统、其他程序保存的内容，以及Bragnan无法区分的内容。"
+      },
+      "noManager": "只有在“管理”>“服务器”中安装了管理器时，才会统计备份、模型和程序。",
+      "month": "最近30天",
+      "used": "已使用",
+      "chart": "最近30天的使用情况：从{from}到{to}",
+      "tomorrow": "磁盘每天测量一次：从明天开始，这里将显示图表，展示其趋势。",
+      "full": "{count, plural, one {照此速度，大约 # 天将满} other {照此速度，大约 # 天将满}}",
+      "soon": "{count, plural, =0 {照此速度，磁盘今天就会满。} one {照此速度，磁盘大约 # 天后将满。} other {照此速度，磁盘大约 # 天后将满。}} 清空回收站、减少备份或给服务器更大的磁盘。"
+    },
     "kinds": {
       "agent_approval_expire": "关闭无人回答的问题",
       "agent_research": "深度研究",
@@ -11530,6 +11557,7 @@
       "robot_step": "训练机器人",
       "sandbox_build_image": "准备工具包",
       "server_backup_nightly": "启动夜间备份",
+      "server_disk": "测量磁盘占用情况",
       "tasks_reminders": "任务提醒",
       "teaching_follow": "跟踪正在学习的小模型",
       "teaching_write": "为小模型编写示例",

@@ -16,6 +16,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Sessions, once revoked or expired | 30 days after revocation or expiry | Kept so you can review recent sign-ins. |
 | API tokens, once revoked or expired | 30 days after revocation or expiry | Only a hash of the token is stored. |
 | Bootstrap tokens | Until used, or 1 day after expiry | Single use. |
+| What fills the disk of the server (`server_disk_readings`) | 90 days, one reading a day; deleted by the reading itself | Sizes only: no name of a file nor of a person. |
 | Finished background jobs (`succeeded`, `cancelled`) | 14 days | Failed and dead jobs stay until an administrator retries or removes them, so errors stay visible. |
 | Budget holds left by interrupted runs | Until they expire | A hold never blocks spending for longer than its expiry. |
 | **Private conversations** (ADR-0118), with their messages, requests, steps, events, approvals and notifications | 24 hours after the last message; 1 hour, 7 or 30 days when administrators choose so; or until the person deletes them | Only in the cards beside the sphere (each person, or administrators for everyone, can hide them there); never routed, learned from or embedded. What they cost stays, without the request. Files attached or made stay in Files, and a backup made meanwhile holds them until it is removed. |

@@ -6,7 +6,10 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::Secret;
 use bragnan_net::{Policy, Url, reqwest};
 
-use crate::{Action, Job, Keep, Order, Status, Use};
+use crate::{Action, Held, Job, Keep, Order, Status, Use};
+
+/// For what the manager answers at once.
+const SOON: Duration = Duration::from_secs(30);
 
 #[derive(Clone)]
 pub struct ManagerClient {
@@ -39,10 +42,11 @@ impl ManagerClient {
         method: reqwest::Method,
         path: &str,
         body: Option<&Order>,
+        patience: Duration,
     ) -> Result<reqwest::Response, Error> {
         let url = self.url.join(path).map_err(|_| Self::unavailable())?;
         // Set by the administrator and usually on the internal network, so it may be private.
-        let client = bragnan_net::client_for(&url, Policy::AllowPrivate, Duration::from_secs(30))
+        let client = bragnan_net::client_for(&url, Policy::AllowPrivate, patience)
             .await
             .map_err(|_| Self::unavailable())?;
         let mut req = client.request(method, url).bearer_auth(self.token.expose());
@@ -53,7 +57,7 @@ impl ManagerClient {
     }
 
     pub async fn status(&self) -> Result<Status, Error> {
-        let res = self.send(reqwest::Method::GET, "/v1/status", None).await?;
+        let res = self.send(reqwest::Method::GET, "/v1/status", None, SOON).await?;
         if !res.status().is_success() {
             return Err(Self::unavailable());
         }
@@ -62,7 +66,19 @@ impl ManagerClient {
 
     /// What the machine and its containers use now. A manager older than this has no answer.
     pub async fn usage(&self) -> Result<Use, Error> {
-        let res = self.send(reqwest::Method::GET, "/v1/use", None).await?;
+        let res = self.send(reqwest::Method::GET, "/v1/use", None, SOON).await?;
+        if !res.status().is_success() {
+            return Err(Self::unavailable());
+        }
+        res.json().await.map_err(|_| Self::unavailable())
+    }
+
+    /// What Docker and the backups take on the disk. A manager older than this has no answer.
+    pub async fn held(&self) -> Result<Held, Error> {
+        let patience = crate::disk::PATIENCE + SOON;
+        let res = self
+            .send(reqwest::Method::GET, "/v1/disk", None, patience)
+            .await?;
         if !res.status().is_success() {
             return Err(Self::unavailable());
         }
@@ -75,7 +91,9 @@ impl ManagerClient {
             action: action.clone(),
             keep,
         };
-        let res = self.send(reqwest::Method::POST, "/v1/jobs", Some(&order)).await?;
+        let res = self
+            .send(reqwest::Method::POST, "/v1/jobs", Some(&order), SOON)
+            .await?;
         match res.status().as_u16() {
             202 => res.json().await.map_err(|_| Self::unavailable()),
             409 => Err(Error::new(
@@ -91,7 +109,9 @@ impl ManagerClient {
 
     /// What the installer said during the last job.
     pub async fn log(&self) -> Result<String, Error> {
-        let res = self.send(reqwest::Method::GET, "/v1/jobs/log", None).await?;
+        let res = self
+            .send(reqwest::Method::GET, "/v1/jobs/log", None, SOON)
+            .await?;
         if !res.status().is_success() {
             return Err(Self::unavailable());
         }

@@ -11484,6 +11484,33 @@
         "otherInfo": "Ett annat program på denna server. Bragnan kör det inte och kan inte stoppa det."
       }
     },
+    "disk": {
+      "title": "Vad som fyller disken",
+      "readAt": "Mättes {ago}",
+      "reading": "Mäter…",
+      "never": "Inte mätt än",
+      "again": "Mät nu",
+      "parts": {
+        "files": "Filer",
+        "trash": "Papperskorg",
+        "database": "Databas",
+        "backups": "Säkerhetskopior",
+        "models": "Modeller på denna server",
+        "images": "Program",
+        "rest": "Allt annat"
+      },
+      "about": {
+        "images": "De Docker-avbildningar som Docker behåller för att köra program: de från Bragnan och allt annat på denna server.",
+        "rest": "Systemet, vad andra program behåller och vad Bragnan inte kan skilja åt."
+      },
+      "noManager": "Säkerhetskopior, modeller och program räknas endast när hanteraren är installerad, i Administration, Server.",
+      "month": "De senaste 30 dagarna",
+      "used": "Använt",
+      "chart": "Använt under de senaste 30 dagarna: från {from} till {to}",
+      "tomorrow": "Disken mäts varje dag: från och med imorgon visas ett diagram här som visar vart det är på väg.",
+      "full": "{count, plural, one {I denna takt, full om cirka # dag} other {I denna takt, full om cirka # dagar}}",
+      "soon": "{count, plural, =0 {I denna takt är disken full idag.} one {I denna takt är disken full om cirka # dag.} other {I denna takt är disken full om cirka # dagar.}} Töm papperskorgen, behåll färre säkerhetskopior eller ge servern en större disk."
+    },
     "kinds": {
       "agent_approval_expire": "Stänger en fråga som ingen svarade på",
       "agent_research": "Djup forskning",
@@ -11530,6 +11557,7 @@
       "robot_step": "Tränar en robot",
       "sandbox_build_image": "Förbereder ett kit",
       "server_backup_nightly": "Startar nattens säkerhetskopiering",
+      "server_disk": "Mäter vad som fyller disken",
       "tasks_reminders": "Uppgiftspåminnelser",
       "teaching_follow": "Följer en liten modell som lär sig",
       "teaching_write": "Skriver exempel för en liten modell",
