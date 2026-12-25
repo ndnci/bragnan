@@ -1152,6 +1152,12 @@
       },
       "change": "Cambiar",
       "search": "Buscar una disposición",
+      "ask": {
+        "about": "También puedes describir lo que te gusta y luego preguntarle a Bragnan: él elige entre estas opciones y explica por qué. Utiliza tu modelo, como cualquier otra solicitud.",
+        "working": "Bragnan está buscando cuál te conviene…",
+        "suggested": "{count, plural, one {Bragnan sugiere esta.} other {Bragnan sugiere estas, las mejores primero.}}",
+        "all": "Mostrar todas"
+      },
       "filters": "Mostrar solo",
       "traits": {
         "one": "Una respuesta a la vez",

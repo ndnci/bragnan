@@ -1152,6 +1152,12 @@
       },
       "change": "Dəyiş",
       "search": "Bir tənzimləmə axtar",
+      "ask": {
+        "about": "Siz həmçinin nəyi bəyəndiyinizi təsvir edə bilərsiniz, sonra Bragnandan soruşa bilərsiniz: o, bunlar arasından seçir və səbəbini izah edir. O, hər hansı digər sorğu kimi modelinizdən istifadə edir.",
+        "working": "Bragnan hansının sizə uyğun olduğuna baxır…",
+        "suggested": "{count, plural, one {Bragnan bunu təklif edir.} other {Bragnan bunları təklif edir, ən yaxşısı birinci.}}",
+        "all": "Hamısını göstər"
+      },
       "filters": "Yalnız göstər",
       "traits": {
         "one": "Bir dəfəyə bir cavab",

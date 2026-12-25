@@ -1152,6 +1152,12 @@
       },
       "change": "Vaihda",
       "search": "Etsi asettelua",
+      "ask": {
+        "about": "Voit myös kuvailla, mistä pidät, ja kysyä sitten Bragnanilta: se valitsee näistä ja kertoo miksi. Se käyttää malliasi, kuten mikä tahansa muu pyyntö.",
+        "working": "Bragnan etsii, mikä sopii sinulle…",
+        "suggested": "{count, plural, one {Bragnan ehdottaa tätä.} other {Bragnan ehdottaa näitä, paras ensin.}}",
+        "all": "Näytä kaikki"
+      },
       "filters": "Näytä vain",
       "traits": {
         "one": "Yksi vastaus kerrallaan",

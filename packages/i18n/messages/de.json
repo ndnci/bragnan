@@ -1152,6 +1152,12 @@
       },
       "change": "Ändern",
       "search": "Nach einer Anordnung suchen",
+      "ask": {
+        "about": "Du kannst auch beschreiben, was dir gefällt, und dann Bragnan fragen: Es wählt unter diesen aus und erklärt warum. Es verwendet dein Modell, wie jede andere Anfrage auch.",
+        "working": "Bragnan schaut, welche zu dir passt…",
+        "suggested": "{count, plural, one {Bragnan schlägt diese vor.} other {Bragnan schlägt diese vor, die beste zuerst.}}",
+        "all": "Alle anzeigen"
+      },
       "filters": "Nur anzeigen",
       "traits": {
         "one": "Eine Antwort nach der anderen",

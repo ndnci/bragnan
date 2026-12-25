@@ -1152,6 +1152,12 @@
       },
       "change": "変更",
       "search": "配置を検索",
+      "ask": {
+        "about": "あなたの好みを説明して、Bragnanに尋ねることもできます。Bragnanはこれらの中から選び、その理由を説明します。他のリクエストと同様に、あなたのモデルを使用します。",
+        "working": "Bragnanがあなたに合うものを探しています…",
+        "suggested": "{count, plural, one {Bragnanはこれを推奨します。} other {Bragnanはこれらを推奨します。最適なものが最初に表示されます。}}",
+        "all": "すべて表示"
+      },
       "filters": "表示のみ",
       "traits": {
         "one": "一度に一つの回答",

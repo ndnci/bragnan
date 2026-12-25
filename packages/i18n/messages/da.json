@@ -1152,6 +1152,12 @@
       },
       "change": "Skift",
       "search": "Søg efter et arrangement",
+      "ask": {
+        "about": "Du kan også beskrive, hvad du kan lide, og så spørge Bragnan: den vælger blandt disse og forklarer hvorfor. Den bruger din model, som enhver anden forespørgsel.",
+        "working": "Bragnan kigger på, hvilket der passer til dig…",
+        "suggested": "{count, plural, one {Bragnan foreslår dette.} other {Bragnan foreslår disse, det bedste først.}}",
+        "all": "Vis dem alle"
+      },
       "filters": "Vis kun",
       "traits": {
         "one": "Et svar ad gangen",

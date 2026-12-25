@@ -1152,6 +1152,12 @@
       },
       "change": "변경",
       "search": "배치 검색",
+      "ask": {
+        "about": "원하는 것을 설명한 다음 Bragnan에게 물어볼 수도 있습니다: Bragnan이 이 중에서 선택하고 이유를 설명합니다. 다른 요청과 마찬가지로 사용자의 모델을 사용합니다.",
+        "working": "Bragnan이 당신에게 맞는 것을 찾고 있습니다…",
+        "suggested": "{count, plural, one {Bragnan이 이것을 추천합니다.} other {Bragnan이 이것들을 추천하며, 가장 좋은 것을 먼저 보여줍니다.}}",
+        "all": "모두 보기"
+      },
       "filters": "보기 제한",
       "traits": {
         "one": "한 번에 하나의 답변",
