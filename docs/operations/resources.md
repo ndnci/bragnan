@@ -86,7 +86,7 @@ run. A real model's time comes on top.
 | --- | --- |
 | Image of the API and the worker | 246 MB |
 | Image of the web app | 283 MB |
-| Image of PostgreSQL with pgvector (`pgvector/pgvector:0.8.1-pg17`) | 442 MB |
+| Image of PostgreSQL with pgvector (`pgvector/pgvector:0.8.7-pg17`) | 442 MB |
 | Database volume after the measurement | 80 MB |
 
 **Machine:** measured on 2026-12-10 at commit `9697fd8`, Intel Core i7-10870H (16 threads),

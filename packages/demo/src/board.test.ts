@@ -122,6 +122,19 @@ describe("the cards of the demo", () => {
     expect(cards()).toHaveLength(2);
   });
 
+  it("deletes a request and leaves the others of its topic", async () => {
+    const { api, cards, wait } = make();
+    const send = (method: string, path: string) => api.handle(method, at(path), "{}").status;
+    api.handle("POST", at("/api/v1/runs"), JSON.stringify({ text: "And for the rain?", context_id: "trip" }));
+    expect(send("DELETE", "/api/v1/runs/new")).toBe(409);
+    wait(60_000);
+    expect(send("DELETE", "/api/v1/runs/new")).toBe(204);
+    expect(cards()[0]).toMatchObject({ title: "Trip to Lisbon", run_id: "r1", requests: 1 });
+    const topic = (await api.handle("GET", at("/api/v1/runs/r1/topic"), null).json()) as { requests: Item[] };
+    expect(topic.requests.map((r) => r.run_id)).toEqual(["r1"]);
+    expect(send("GET", "/api/v1/runs/new/topic")).toBe(404);
+  });
+
   it("adds a question to the topic it goes on with", async () => {
     const { api, cards, wait } = make();
     wait(1_000);

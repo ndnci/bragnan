@@ -1292,11 +1292,120 @@ async fn a_model_that_thought_too_long_to_answer_gets_more_room_once() {
         "only the whole call was kept"
     );
 
-    // Still nothing with more room: it is said, and not asked forever.
+    // Still nothing with more room, nor when it is told to answer at once: it is said, and not asked forever.
     let r = w.run("think again", FIVE).await;
     assert_eq!(r.status, "failed");
     assert_eq!(r.error_code.as_deref(), Some("empty_response"));
+    assert_eq!(w.models.hits("main"), 8);
+}
+
+#[tokio::test]
+async fn a_reply_that_was_all_thinking_is_asked_for_at_once() {
+    let w = world(vec![
+        (
+            "main",
+            Box::new(|n, _| match n {
+                0 | 1 => Cut(""),
+                2 => Say("Pasta on Monday."),
+                // Nothing at all, without having used its room.
+                3 => Say(""),
+                4 => Say("Rice on Tuesday."),
+                _ => Say(" "),
+            }),
+        ),
+        ("other", Box::new(|_, _| Say("Soup, says the other one."))),
+    ])
+    .await;
+    let main = w.provider("main").await;
+    let r = w.run("menus for the week", FIVE).await;
+    assert_eq!(w.answer(&r).await, "Pasta on Monday.");
+    let told = |n| w.models.request("main", n).contains("nobody saw a word of it");
+    assert!(!told(0) && !told(1) && told(2));
+    let r = w.run("and then?", FIVE).await;
+    assert_eq!(w.answer(&r).await, "Rice on Tuesday.");
+    assert!(!told(3) && told(4), "a reply asked again once is enough");
+
+    // One that never answers leaves the place to another, as when it fails.
+    w.provider("other").await;
+    w.routes(Profile::Balanced, &[main]).await;
+    let r = w.run("and on Wednesday?", FIVE).await;
+    assert_eq!(w.answer(&r).await, "Soup, says the other one.");
     assert_eq!(w.models.hits("main"), 7);
+    assert!(!w.models.request("other", 0).contains("nobody saw a word of it"));
+    assert_eq!(w.events(r.id, "model.fallback").await.len(), 1);
+}
+
+#[tokio::test]
+async fn a_request_that_failed_is_tried_again_as_it_was() {
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| match n {
+            0 => Call("get_current_time", json!({})),
+            1 => Fail(400, None),
+            2 => Say("It is late."),
+            _ => Say("Good night."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let r = w.run("what time is it?", Reliability::NONE).await;
+    assert_eq!(r.status, "failed");
+    let failed = r.last_seq;
+
+    let again = runs::retry(&w.db, w.me, r.id, None, None).await.unwrap();
+    assert_eq!((again.id, again.status.as_str()), (r.id, "queued"));
+    assert!(again.error_code.is_none() && again.error_message.is_none() && again.finished_at.is_none());
+    // Pressed twice, it is taken up once.
+    assert!(runs::retry(&w.db, w.me, r.id, None, None).await.is_err());
+    let jobs: i64 = bragnan_db::sqlx::query_scalar(
+        "SELECT count(*) FROM jobs WHERE kind = 'agent.run' AND payload->>'run_id' = $1",
+    )
+    .bind(r.id.to_string())
+    .fetch_one(w.db.system())
+    .await
+    .unwrap();
+    assert_eq!(jobs, 2, "its first job, and the one of this try");
+
+    let r = w.again(&r, Reliability::NONE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    // It goes on with what it had found, and the person's words are there once.
+    let sent = w.models.request("main", 2);
+    assert!(
+        sent.contains("\"tool\""),
+        "the result of its action is kept: {sent}"
+    );
+    assert_eq!(sent.matches("what time is it?").count(), 1, "{sent}");
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let said = runs::messages(&mut tx, r.conversation_id, 50).await.unwrap();
+    drop(tx);
+    let roles: Vec<&str> = said.iter().map(|m| m.role.as_str()).collect();
+    assert_eq!(roles, ["user", "agent"]);
+    // Read from the start, it does not end where it had failed.
+    let statuses = w.events(r.id, "run.status").await;
+    assert!(statuses.iter().all(|s| s["status"] != "failed"), "{statuses:?}");
+    assert_eq!(statuses.last().unwrap()["status"], "succeeded");
+    assert!(r.last_seq > failed);
+    // Only what failed is tried again.
+    assert!(runs::retry(&w.db, w.me, r.id, None, None).await.is_err());
+}
+
+/// How it was before: the same request, sent once more for each try.
+#[tokio::test]
+async fn a_request_sent_again_after_it_failed_is_told_once() {
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| if n < 2 { Fail(400, None) } else { Say("Done.") }),
+    )])
+    .await;
+    w.provider("main").await;
+    let first = w.run("the list of the week", Reliability::NONE).await;
+    for _ in 0..2 {
+        let job = w.follow(first.conversation_id, "the list of the week").await;
+        w.execute(&job, Reliability::NONE, &CancellationToken::new())
+            .await;
+    }
+    let sent = w.models.request("main", 2);
+    assert_eq!(sent.matches("the list of the week").count(), 1, "{sent}");
 }
 
 #[tokio::test]

@@ -104,13 +104,17 @@ A topic gets a short title by itself; ask for another one ("give this
 conversation a better title") and Bragnan renames it.
 
 A finished card stays until you put it away, or for the time you choose in **My Bragnan → Profile**, from one
-hour to three months. The request itself is never deleted: it stays in the window of every request and in Activity. The column folds down to its points. On a phone and in a narrow window, a pill above the
+hour to three months. The request itself stays, in the window of every request and in Activity, until you delete it. The column folds down to its points. On a phone and in a narrow window, a pill above the
 message box opens the cards. ([ADR-0094](../architecture/adr/0094-request-cards.md))
 
 **See every request**, above the cards, opens a window with all your topics, however old: a table you can sort, cards,
 or bubbles that grow with the number of requests. To find one again, search its words, in what you asked and in the
 answers, or **ask Bragnan**: describe what you remember ("the time I compared trains to the seaside") and it says
 which requests fit and why. ([ADR-0119](../architecture/adr/0119-every-request.md))
+
+**Delete a request** from the menu beside what you asked (on a phone, keep your finger on your message), or by asking
+Bragnan, which shows you the list first. Your message, its answer and its steps are deleted for good; the requests before and after
+it stay, and so do the files and tasks it made and what Bragnan remembers from it.
 
 Everything that is yours is in **My Bragnan**; what applies to everyone on the instance is in
 **Administration**, where each section is for the [roles](roles.md) that open it.

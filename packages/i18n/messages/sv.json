@@ -728,7 +728,11 @@
       "currencyNeeds": "Välj en annan valuta först.",
       "needsAmount": "Ange ett belopp, ett antal token, eller båda.",
       "everyoneIntro": "Gränser för hela instansen eller för en arbetsyta, och de som personer sätter för sig själva. En hård gräns stoppar Bragnan; en mjuk varnar bara.",
-      "someone": "Någon annan"
+      "someone": "Någon annan",
+      "oneRequest": {
+        "about": "Modellvarv, åtgärder, tokens och hjälpare: en förfrågan som når en av dessa gränser pausar och frågar hur man ska gå vidare. De ställs in i {tab}, förutom beloppen här.",
+        "open": "Öppna dessa gränser"
+      }
     },
     "usage": {
       "title": "Användning, senaste {$usageDays} dagarna",
@@ -2053,7 +2057,9 @@
       "conclude": "Ge mig vad du har",
       "hint": "Ge den mer: lika mycket igen som instansen tillåter en förfrågan. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
       "hintCost": "Det fortsätter när du tar bort dess budget; en tid begränsar det fortfarande. En administratör kan ange priset för denna modell i Administration, Modeller, så att budgetar räknar med det. Ge mig vad du har: det skriver sin slutsats från vad det hittade, utan att starta något nytt.",
-      "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt."
+      "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
+      "setting": "Ändra denna gräns för varje förfrågan",
+      "hintAdmin": "En administratör kan höja den för varje förfrågan, i {tab}."
     },
     "reports": {
       "title": "Vad den delade på vägen"
@@ -9801,7 +9807,8 @@
       "protocol_error": "Modellens leverantör skickade ett svar som inte gick att förstå. Försök igen eller välj en annan modell.",
       "capability_unsupported": "Den här modellen kan inte göra det som förfrågan kräver. Välj en annan modell.",
       "model_without_tools": "Den här modellen kan inte använda verktyg, och förfrågan behöver dem. Välj en annan modell.",
-      "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det."
+      "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det.",
+      "empty_response": "Den här modellen skrev inget svar. Försök igen eller välj en annan modell."
     },
     "pictures": {
       "blind": "{model} läser inte bilder",
@@ -9957,7 +9964,8 @@
       "computer_act": "Använd min dators mus och tangentbord",
       "app_from_answer": "Skapa en app från ett svar",
       "app_page_apis": "Se API:erna som en app behöver",
-      "app_page_connect": "Anslut en app till ett API"
+      "app_page_connect": "Anslut en app till ett API",
+      "delete_requests": "Radera förfrågningar"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -10083,7 +10091,8 @@
       "computer_act": "Trycker, skriver och scrollar på skärmen på din dator, när du har tillåtit det där.",
       "app_from_answer": "Gör om ett svar med inställningar eller knappar till en app som är din.",
       "app_page_apis": "Tittar på vilka API:er dina appar behöver, och vilka av dina anslutningar som passar.",
-      "app_page_connect": "Väljer vilken av dina API-anslutningar en app går via."
+      "app_page_connect": "Väljer vilken av dina API-anslutningar en app går via.",
+      "delete_requests": "Raderar tidigare förfrågningar du väljer, med deras svar."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -10209,7 +10218,8 @@
       "computer_act": "Använder musen och tangentbordet på din dator i fönstret framför, en sak i taget: tryck på en knapp, fyll i ett fält, skriv, tryck på tangenter, scrolla. Den tittar på skärmen efter varje. Endast om du har tillåtit det på den datorn. Den frågar alltid: ditt ja, på datorn eller i Bragnan, gäller för den förfrågan, {$computerLookMinutes} minuter som mest, och täcker allt den gör där för det. Vad du själv gjorde med dessa program, kan den också göra: skicka, köpa eller ta bort. Ett band på skärmen säger när den arbetar, och stoppar den; att flytta musen stoppar den också. Den skriver aldrig i ett lösenordsfält, och håller sig borta från de lösenordshanterare den känner till, terminaler, frågorna från ditt system och Bragnan själv.",
       "app_from_answer": "Behåller ett tidigare svar i konversationen som sidan i en app, ord för ord, när du ber om det. Det är ett utkast som bara du kan se: innan det installeras blir du tillfrågad, och dina nycklar finns aldrig i det.",
       "app_page_apis": "Listar API:erna som sidorna i dina installerade appar läser eller skickar till, vad de begär där, och dina anslutningar till samma API:er. Det ser aldrig dina nycklar och ändrar ingenting.",
-      "app_page_connect": "Sätter upp en installerad app med en av dina egna anslutningar, endast till det API som appen skapades för. Du godkänner det först om du inte bestämt annat; din nyckel finns kvar i ditt valv, och du kan välja en annan anslutning på appens skärm."
+      "app_page_connect": "Sätter upp en installerad app med en av dina egna anslutningar, endast till det API som appen skapades för. Du godkänner det först om du inte bestämt annat; din nyckel finns kvar i ditt valv, och du kan välja en annan anslutning på appens skärm.",
+      "delete_requests": "Raderar de förfrågningar du ber den radera, till exempel kopior av en du skickat flera gånger, var och en med sitt svar och sina steg. Detta är permanent, och den visar dig listan först. Vad de skapade, såsom filer eller uppgifter, och dina minnen finns kvar. Den kan inte radera den förfrågan den svarar på, inte heller en som fortfarande är under arbete."
     }
   },
   "notFound": {
@@ -11088,6 +11098,10 @@
     "models": {
       "title": "När en modell inte svarar",
       "intro": "En leverantör kan vara överbelastad eller oåtkomlig för tillfället. Bragnan försöker då igen, väntar lite längre varje gång, och låter en annan modell ta över om inget kommer. Personen ser det varje gång."
+    },
+    "requests": {
+      "title": "Vad en förfrågan får använda",
+      "intro": "En förfrågan som når en av dessa gränser pausar med vad den hittat, och frågar hur man ska gå vidare. De är inte belopp: dessa finns i {tab}."
     },
     "updates": {
       "title": "Hur uppdateringar kommer"
@@ -12147,5 +12161,13 @@
       "intro": "Bragnan är gratis och öppen källkod. Om du har nytta av det kan du ge en gång eller varje månad på GitHub Sponsors, till NDNCI, organisationen som gör det.",
       "open": "Stöd på GitHub"
     }
+  },
+  "message": {
+    "options": "Alternativ för detta meddelande",
+    "delete": "Radera",
+    "sure": "Radera denna förfrågan?",
+    "about": "Ditt meddelande, dess svar och dess steg raderas permanent. Vad det skapade, såsom filer eller uppgifter, och vad jag minns från det finns kvar.",
+    "working": "Stoppa den innan du raderar den.",
+    "deleted": "Förfrågan är raderad."
   }
 }

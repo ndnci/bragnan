@@ -28,6 +28,7 @@ pub mod card_limits;
 pub mod chat;
 pub mod computers;
 pub mod embedding_models;
+pub mod erase;
 pub mod events;
 pub mod executor;
 pub mod feature_requests;
