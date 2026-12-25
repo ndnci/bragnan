@@ -53,8 +53,9 @@ pub fn pages_main(kind: &str, look: &str) -> ExitCode {
         Kind::Picture => match look {
             Look::Texts => Ok(Looked::Texts(vec![String::new()])),
             Look::Pages(_) => {
-                let made = bragnan_files::picture::fitted_from(&bytes, pages::SIDE, extract::MAX_INPUT_BYTES)
-                    .map_err(|e| ExtractError::Unreadable(e.message))?;
+                let (made, _) =
+                    bragnan_files::picture::fitted_from(&bytes, pages::SIDE, extract::MAX_INPUT_BYTES)
+                        .map_err(|e| ExtractError::Unreadable(e.message))?;
                 Ok(Looked::Pages(vec![Some(Drawn::new(
                     made.content_type,
                     &made.bytes,
