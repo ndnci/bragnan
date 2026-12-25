@@ -37,6 +37,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Quickstart", link: "/guide/quickstart" },
         { text: "First steps", link: "/guide/first-steps" },
         { text: "Models and costs", link: "/guide/models" },
+        { text: "Notes of a recording", link: "/guide/recordings" },
         { text: "Use a subscription you already have", link: "/guide/subscriptions" },
         { text: "Your profile and your spaces", link: "/guide/profile-and-spaces" },
         { text: "Email accounts", link: "/guide/email" },

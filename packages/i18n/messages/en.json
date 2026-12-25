@@ -10211,7 +10211,7 @@
       "mail_read": "Reads one email of your mailbox: sender, recipients, date, subject, text and the names of its attachments. It stays unread for you.",
       "mail_search": "Searches your inbox or another folder of your mailbox, by sender, words or dates, newest first. Gives the date, sender and subject of each email; nothing is marked as read.",
       "mail_send": "Sends a new email or a reply from one of your email accounts. You see every message and approve it before it leaves.",
-      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Scanned pages and photos of text (PNG, JPEG, WebP) have no text to extract: a model that sees pictures, one of yours, writes down what they say, {$scanPages} pages at most, unless the administrator turned it off.",
+      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Scanned pages and photos of text (PNG, JPEG, WebP) have no text to extract: a model that sees pictures, one of yours, writes down what they say, {$scanPages} pages at most, unless the administrator turned it off. What is said in a recording or a video, {$recordingHours} hours at most, is written down by what you use for your voice; the text is kept as long as the file, so that nothing is done twice.",
       "write_file": "Writes a text file in your Files (notes, Markdown, code, CSV, settings), or changes one that is there, whole or a few passages. Each change is a new version: the one before is kept, and you can go back to it in Files. It never changes a file you shared by a link, one in the trash, or one that changed since it was read. Not for PDF, office documents or pictures.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
       "remember": "Keeps a lasting fact, preference, decision or way of doing things, about you or people you know. A new value replaces the old one, such as a new city. Passwords, card numbers and other secrets are never kept here, and you can correct or erase everything in Memory.",
@@ -11134,6 +11134,12 @@
         "about": "Scanned pages and photos of text have no text in the file: a model that sees pictures writes down what they say, page by page. It is a model each person already has, on this server or at a provider, and it counts in their spending limits.",
         "value_on": "On: scans and photos are read",
         "value_off": "Off: only documents that contain text are read"
+      },
+      "feature_recordings": {
+        "name": "Notes of recordings",
+        "about": "What is said in a meeting, a lecture, a voice memo or a video is written down, with the minute, then Bragnan can sum it up, list what was decided and make tasks of it. The sound goes to what each person uses for their voice: this server or a provider, where it counts in their spending limits.",
+        "value_on": "On: recordings are written down",
+        "value_off": "Off: recordings are only kept"
       },
       "home_layout": {
         "name": "Arrangement of the home screen",

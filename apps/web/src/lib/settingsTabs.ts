@@ -267,7 +267,13 @@ export const settingsTabs: SettingsTab[] = [
     needs: "features",
     group: "accounts",
     icon: IconToggleRight,
-    search: ["features", "options.units.feature_openai_api", "options.units.feature_answer_links", "options.units.feature_read_scans"],
+    search: [
+      "features",
+      "options.units.feature_openai_api",
+      "options.units.feature_answer_links",
+      "options.units.feature_read_scans",
+      "options.units.feature_recordings",
+    ],
   },
   {
     id: "instance",

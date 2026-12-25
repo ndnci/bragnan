@@ -84,6 +84,15 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "recordings",
+      "name": "Notes of recordings",
+      "about": "What is said in a meeting, a memo or a video is written down, then summed up",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
     }
   ]
 }

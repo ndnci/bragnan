@@ -12,6 +12,10 @@ The server contains Noto Sans fonts (Copyright The Noto Project Authors), under 
 License 1.1 (crates/views/fonts/OFL.txt). The shapes of countries come from Natural Earth, in the
 public domain.
 
+The image of the server contains a build of FFmpeg (https://ffmpeg.org) that reads sounds alone, under the GNU Lesser
+General Public License v2.1 or later: a program of its own, that Bragnan starts and does not change. Its license, how it was
+built (deploy/docker/ffmpeg-sound.sh) and the address of its source are in the image, in /usr/share/doc/ffmpeg.
+
 The web app contains the engine and the model that listen for the phrase that wakes Bragnan: sherpa-onnx
 (Copyright Xiaomi Corporation and its authors), which contains ONNX Runtime (Copyright Microsoft
 Corporation, MIT License), and the model sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20 (Copyright its
