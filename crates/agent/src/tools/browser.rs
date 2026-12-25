@@ -1093,7 +1093,8 @@ static CLOSE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         CLOSE,
         "Close the browser",
         "Closes this request's browser when you are done with it (it closes itself when the request \
-         ends, or after five idle minutes). Nothing of it is kept.",
+         ends, or after five idle minutes). Its pages are gone; a site may still remember the \
+         person the next time.",
         json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         Effect::Read,
         Risk::Low,
