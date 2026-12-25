@@ -1156,6 +1156,12 @@
       },
       "change": "Değiştirin",
       "search": "Bir düzen arayın",
+      "ask": {
+        "about": "Ayrıca neyi sevdiğinizi tarif edip Bragnan'a sorabilirsiniz: bunlar arasından seçer ve nedenini söyler. Diğer tüm istekler gibi modelinizi kullanır.",
+        "working": "Bragnan hangisinin size uygun olduğuna bakıyor…",
+        "suggested": "{count, plural, one {Bragnan bunu öneriyor.} other {Bragnan bunları öneriyor, en iyisi ilk sırada.}}",
+        "all": "Hepsini gösterin"
+      },
       "filters": "Sadece gösterin",
       "traits": {
         "one": "Her seferinde bir cevap",

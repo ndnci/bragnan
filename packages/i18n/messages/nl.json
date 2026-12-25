@@ -1156,6 +1156,12 @@
       },
       "change": "Wijzigen",
       "search": "Zoek een indeling",
+      "ask": {
+        "about": "Je kunt ook beschrijven wat je leuk vindt, en dan Bragnan vragen: het kiest uit deze en zegt waarom. Het gebruikt jouw model, net als elk ander verzoek.",
+        "working": "Bragnan kijkt welke het beste bij je past…",
+        "suggested": "{count, plural, one {Bragnan stelt deze voor.} other {Bragnan stelt deze voor, de beste eerst.}}",
+        "all": "Toon ze allemaal"
+      },
       "filters": "Toon alleen",
       "traits": {
         "one": "Eén antwoord tegelijk",

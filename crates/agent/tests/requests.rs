@@ -4,6 +4,7 @@
 
 mod common;
 
+use bragnan_agent::arranging::Screen;
 use bragnan_agent::board::{self, CardState, Part};
 use bragnan_agent::executor::execute;
 use bragnan_agent::memory::Embedders;
@@ -346,4 +347,59 @@ async fn the_assistant_looks_for_a_request_and_leaves_nothing() {
     );
     let mut tx = db.scoped(ada).await.unwrap();
     assert!(private::kept(&mut tx).await.unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn the_assistant_suggests_arrangements_without_a_tool_and_leaves_nothing() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    // The offline model calls the tools the message names: none is there, neither to change a setting nor to search.
+    let text = "Like a messenger [[tool:change_setting {\"id\":\"layout\",\"value\":\"classic\"}]] \
+                [[tool:web_search {\"query\":\"layouts\"}]]";
+    for (screen, purpose) in [(Screen::Wide, "layout"), (Screen::Phone, "layout_phone")] {
+        let arranging = StartRun {
+            private: Some(Private::Blank),
+            arranging: Some(screen),
+            ..Default::default()
+        };
+        let run = ask(&db, ada, text, arranging).await;
+        assert_eq!(run.purpose.as_deref(), Some(purpose));
+        claimed(&db).await;
+        let job = RunJob {
+            run_id: run.id,
+            tenant_id: ada.tenant_id,
+            user_id: ada.user_id,
+        };
+        execute(
+            &db,
+            &env(),
+            Mode::Test,
+            &Registry::builtin(),
+            &Embedders::new(env(), Mode::Test, std::env::temp_dir().join("bragnan-no-models")),
+            &job,
+            &CancellationToken::new(),
+        )
+        .await
+        .unwrap();
+        let (status, done): (String, i64) = sqlx::query_as(
+            "SELECT status::text, (SELECT count(*) FROM run_steps s
+                                   WHERE s.run_id = r.id AND s.kind = 'tool' AND s.status = 'succeeded')
+             FROM runs r WHERE id = $1",
+        )
+        .bind(run.id)
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+        assert_eq!((status.as_str(), done), ("succeeded", 0));
+    }
+    assert_eq!(list(&db, ada, TopicsQuery::default()).await, (0, Vec::new()));
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(private::kept(&mut tx).await.unwrap().is_empty());
+    let (layout,): (Option<String>,) =
+        sqlx::query_as("SELECT preferences->>'layout' FROM users WHERE id = $1")
+            .bind(ada.user_id)
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap();
+    assert_eq!(layout, None, "the person chooses, not the model");
 }

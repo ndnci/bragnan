@@ -1156,6 +1156,12 @@
       },
       "change": "更改",
       "search": "搜索布局",
+      "ask": {
+        "about": "您也可以描述您喜欢的内容，然后询问Bragnan：它会从这些中挑选并说明原因。它使用您的模型，就像其他请求一样。",
+        "working": "Bragnan正在查看哪个适合您……",
+        "suggested": "{count, plural, one {Bragnan推荐这个。} other {Bragnan推荐这些，最佳在前。}}",
+        "all": "全部显示"
+      },
       "filters": "仅显示",
       "traits": {
         "one": "一次一个答案",

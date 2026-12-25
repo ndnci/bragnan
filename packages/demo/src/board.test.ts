@@ -36,6 +36,10 @@ function make() {
   const options = {
     contract: document,
     unknownReply: () => "This is a demo.",
+    arrangements: () => [
+      { id: "presence", text: "The sphere in the middle, and one answer." },
+      { id: "classic", text: "The conversation as a thread, like a messenger. No sphere." },
+    ],
     uuid: () => "new",
     cards: true,
     now: Date.parse("2026-04-20T10:00:00Z"),
@@ -63,6 +67,17 @@ describe("every request of the demo", () => {
     ]);
     expect((await read("?q=garden")).topics.map((t) => t.run_id)).toEqual(["r2"]);
     expect((await read("?states=unread")).topics.map((t) => t.run_id)).toEqual(["r3"]);
+  });
+
+  it("suggests the arrangements that share words with what is described", async () => {
+    const { api } = make();
+    const ask = async (question: string) => {
+      const body = JSON.stringify({ question, screen: "wide" });
+      const made = (await api.handle("POST", at("/api/v1/me/layouts/suggest"), body).json()) as { run: Item };
+      return api.stream(at(`/api/v1/runs/${String(made.run.id)}/events/stream`));
+    };
+    expect(await ask("a conversation like in a messenger")).toContain("- classic: The conversation");
+    expect(await ask("purple")).toContain("This is a demo.");
   });
 
   it("lists the last requests, each of which opens with its topic", async () => {

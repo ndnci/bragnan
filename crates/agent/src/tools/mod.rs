@@ -513,11 +513,10 @@ impl Registry {
         r
     }
 
-    /// The only tools of a request that looks for the person's past ones (ADR-0119).
-    pub fn for_finding(&self) -> Self {
+    /// These tools alone: those of a request made for one thing, such as finding a past one (ADR-0119).
+    pub fn only(&self, names: &[&str]) -> Self {
         let mut r = self.clone();
-        r.tools
-            .retain(|name, _| crate::requests::FINDING_TOOLS.contains(name));
+        r.tools.retain(|name, _| names.contains(name));
         r
     }
 

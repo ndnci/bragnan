@@ -53,6 +53,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::about::{About, Accounts, Parts, Person};
 use crate::approvals;
+use crate::arranging::Screen;
 use crate::attachments;
 use crate::autonomy;
 use crate::feature_requests::Here;
@@ -256,8 +257,9 @@ struct PromptContext {
     skills: crate::skills::Index,
     /// How the request is private, if it is (ADR-0118).
     private: Option<Private>,
-    /// It only looks for past requests (ADR-0119).
-    finding: bool,
+    /// What it is for, when it is made for one thing alone: finding past requests (ADR-0119), or an arrangement of
+    /// the home screen (ADR-0156).
+    guide: Option<String>,
     /// The first conversation, where it gets to know the person: how many answers it already gave there.
     introducing: Option<i64>,
     /// The APIs they connected: the name calls and views give each, and the one people read.
@@ -407,7 +409,10 @@ async fn load_context(
         recall,
         skills,
         private,
-        finding: run.purpose.as_deref() == Some(crate::requests::FIND),
+        guide: match run.purpose.as_deref() {
+            Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
+            other => Screen::of(other).map(Screen::guide),
+        },
         introducing,
         apis,
     })
@@ -610,8 +615,8 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, bragnan: &str) -
              remember it.",
         );
     }
-    if c.finding {
-        context.push_str(crate::requests::FINDING);
+    if let Some(guide) = &c.guide {
+        context.push_str(guide);
     }
     if tools && !c.apis.is_empty() {
         let named: Vec<String> = c
@@ -1167,7 +1172,11 @@ async fn work(
         return Ok(Worked::Done);
     }
     let private = run.private.as_deref().and_then(Private::parse);
-    let finding = run.purpose.as_deref() == Some(crate::requests::FIND);
+    // The only tools of a request made for one thing.
+    let alone: Option<&[&str]> = match run.purpose.as_deref() {
+        Some(crate::requests::FIND) => Some(&crate::requests::FINDING_TOOLS),
+        other => Screen::of(other).map(|_| [].as_slice()),
+    };
     let introducing = run.purpose.as_deref() == Some(crate::introduction::INTRODUCTION);
     // Nothing about the person is saved before the assistant said a word to them.
     let answered = introducing && {
@@ -1184,7 +1193,7 @@ async fn work(
                 .map_err(retry)?;
             tx.commit().await.map_err(retry_db)?;
             let kept = tools.for_private(p, attached);
-            Some(if finding { kept.for_finding() } else { kept })
+            Some(alone.map_or(kept.clone(), |names| kept.only(names)))
         }
         None if introducing && !answered => Some(tools.without_saving()),
         None => None,
@@ -1337,7 +1346,7 @@ async fn work(
     };
     let active = AtomicUsize::new(if tier == Tier::Light { 0 } else { main_from });
     let said = if !main_tools {
-        (!finding).then(|| {
+        alone.is_none().then(|| {
             Said::Everything(if private == Some(Private::Blank) {
                 About::Instance
             } else {
@@ -4741,7 +4750,7 @@ mod tests {
                     recall: Recall::default(),
                     skills: crate::skills::Index::default(),
                     private,
-                    finding: false,
+                    guide: None,
                     introducing: None,
                     apis: Vec::new(),
                 },
