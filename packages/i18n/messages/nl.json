@@ -347,7 +347,8 @@
       "localModels": "Lokale modellen",
       "waysOut": "Internetuitgangen",
       "sharedWaysOut": "Internetuitgangen",
-      "support": "Ondersteuning"
+      "support": "Ondersteuning",
+      "brief": "Ochtendbriefing"
     },
     "appearance": "Weergave",
     "theme": "Thema",
@@ -3444,6 +3445,7 @@
       "errors": {
         "missed": "gemist terwijl offline",
         "budget": "maandelijks budget bereikt",
+        "feature_off": "de ochtendbriefing is uitgeschakeld op deze instantie",
         "busy": "vorige uitvoering loopt nog",
         "rate_limited": "te veel uitvoeringen dit uur",
         "paused": "automatisering gepauzeerd",
@@ -9919,6 +9921,7 @@
       "change_setting": "Wijzig een instelling",
       "confirm_credential": "Bevestig een nieuwe login",
       "create_automation": "Maak een automatisering",
+      "set_morning_brief": "Ochtendbriefing instellen",
       "create_automation_script": "Schrijf een automatiseringsprogramma",
       "create_credential": "Bewaar een nieuwe login",
       "create_reminder": "Stel een herinnering in",
@@ -10046,6 +10049,7 @@
       "change_setting": "Wijzigt een voorkeur zoals thema, taal of stille uren; nooit beveiliging of machtigingen.",
       "confirm_credential": "Bewaart de nieuwe inloggegevens als de registratie is gelukt, verwijdert ze anders.",
       "create_automation": "Stelt werk in dat op een schema of bij een gebeurtenis wordt uitgevoerd, nadat je het goedkeurt.",
+      "set_morning_brief": "Stelt uw ochtendbriefing in, wijzigt of pauzeert deze, nadat u deze goedkeurt.",
       "create_automation_script": "Schrijft een klein programma voor een automatisering; je keurt het goed voordat het wordt uitgevoerd.",
       "create_credential": "Maakt een sterk wachtwoord voor een nieuw account en bewaart het in je kluis.",
       "create_reminder": "Herinnert je aan iets op een bepaald tijdstip, eenmalig of regelmatig.",
@@ -10173,6 +10177,7 @@
       "change_setting": "Wijzigt een van jouw voorkeuren wanneer je erom vraagt: thema, taal, tijdzone, naam, stem, meldingen, stille uren, afbeeldingen van de browser. Wat jouw account beschermt, jouw wachtwoord en deze machtigingen kunnen nooit op deze manier worden gewijzigd.",
       "confirm_credential": "Geeft aan hoe een registratie is verlopen: de nieuwe inloggegevens blijven in jouw kluis als het is gelukt en worden verwijderd als de site het heeft geweigerd.",
       "create_automation": "Stelt iets in dat zonder jou gebeurt: volgens een schema, eenmalig op een datum, of wanneer een taak wordt aangemaakt, voltooid of toegewezen. Het kan vervolgens Bragnan iets vragen, een taak toevoegen of je een melding sturen. Jij keurt elke automatisering goed voordat deze start.",
+      "set_morning_brief": "Stelt de tijd en de dagen van uw ochtendbriefing in, waar hij naar kijkt (agenda, taken, herinneringen, e-mail, de inbox van Bragnan) en wat u nog meer wilt, of pauzeert hem. Er is er één per persoon. U keurt elke wijziging goed voordat deze van toepassing is, en elke brief is een verzoek aan uw model. Het verwijdert nooit uw brief of de geschiedenis ervan: u doet dat op het scherm ervan.",
       "create_automation_script": "Schrijft een klein programma dat iets voor je in de gaten houdt, zoals een prijs, een voorraad of nieuwe vacatures, en dat automatisch volgens een schema draait. Het draait geïsoleerd en bereikt alleen de vermelde sites. Jij leest het programma en keurt het goed voordat het ooit draait.",
       "create_credential": "Bereidt een nieuw account op een site voor: maakt een sterk wachtwoord op de server en bewaart de inloggegevens in jouw kluis. Het model ziet het wachtwoord nooit; het kan het alleen op die site laten invullen.",
       "create_reminder": "Herinnert je aan iets op het door jou opgegeven tijdstip, eenmalig of elke dag, weekdag, week of maand. Het verschijnt onder Herinneringen en op jouw telefoon en chats wanneer deze zijn verbonden.",
@@ -11137,6 +11142,12 @@
         "value_workbench": "Werkbank: je verzoeken, dan het gesprek in korte bubbels. Aan de rechterkant wat Bragnan nu doet, en onder een lijn het volledige antwoord.",
         "value_workbench-flow": "Werkbank, in één geheel: hetzelfde als Werkbank, zonder de lijnen: het gesprek en het antwoord zijn één pagina.",
         "value_focus": "Lezen: één groot antwoord en niets anders. Je verzoeken zitten achter een knop boven het berichtvenster."
+      },
+      "feature_morning_brief": {
+        "name": "Ochtendbriefing",
+        "about": "Elke persoon kan een samenvatting van hun dag vragen, op het tijdstip dat zij kiezen. Er wordt niets verzonden naar iemand die het niet heeft ingeschakeld.",
+        "value_on": "Aan: elke persoon kan zijn eigen inschakelen in Mijn Bragnan, Ochtendbriefing",
+        "value_off": "Uit: niemand ontvangt er een, en degenen die zijn ingesteld wachten"
       }
     },
     "amounts": {
@@ -12265,5 +12276,56 @@
     "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",
     "working": "Stop het voordat je het verwijdert.",
     "deleted": "Het verzoek is verwijderd."
+  },
+  "brief": {
+    "title": "Ochtendbriefing",
+    "intro": "Op het tijdstip dat u kiest, kijkt Bragnan naar wat u aanvinkt en vertelt u wat er vandaag toe doet. Het komt in uw inbox, en op uw telefoon en chats wanneer ze zijn verbonden.",
+    "state": {
+      "on": "Aan",
+      "paused": "Gepauzeerd",
+      "off": "Uit"
+    },
+    "send": "Stuur mij de brief",
+    "next": "Volgende: {when}",
+    "pausedHint": "Er wordt niets verzonden totdat u het weer inschakelt.",
+    "time": "Tijd",
+    "timeHint": "In de tijdzone van uw profiel.",
+    "days": "Dagen",
+    "reads": "Waar het naar kijkt",
+    "readsHint": "Het leest alleen: het verandert niets, verzendt niets en antwoordt niemand.",
+    "sources": {
+      "calendar": {
+        "name": "Agenda",
+        "about": "Vandaag, en wat u moet voorbereiden voor morgen"
+      },
+      "tasks": {
+        "name": "Taken",
+        "about": "Die te laat zijn of vandaag moeten worden afgerond"
+      },
+      "reminders": {
+        "name": "Herinneringen",
+        "about": "Die van vandaag"
+      },
+      "mail": {
+        "name": "E-mail",
+        "about": "Wat sinds gisteren is binnengekomen en wacht op iets van u"
+      },
+      "inbox": {
+        "name": "Inbox van Bragnan",
+        "about": "Wat u nog niet heeft gelezen"
+      }
+    },
+    "noMail": "Verbind eerst een e-mailaccount, in Mijn Bragnan, E-mail",
+    "words": "Iets meer",
+    "wordsHint": "In uw eigen woorden. Het wordt elke keer gevraagd.",
+    "wordsExample": "Het weer in Lyon, en het nieuws over elektrische fietsen",
+    "cost": "Elke brief is een verzoek aan uw model en telt mee in uw budget.",
+    "turnOn": "Inschakelen",
+    "turnedOn": "Uw ochtendbriefing is ingeschakeld",
+    "sendNow": "Stuur er nu een",
+    "sentNow": "Jouw brief wordt geschreven. Hij komt in jouw inbox.",
+    "history": "Bekijk de vorige",
+    "remove": "Verwijderen",
+    "removeConfirm": "Jouw ochtendbriefing en de geschiedenis ervan verwijderen? Je kunt op elk moment een nieuwe instellen."
   }
 }

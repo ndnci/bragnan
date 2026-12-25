@@ -75,6 +75,16 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "morning_brief",
+      "name": "Morning brief",
+      "about": "A summary of the day, at the time each person chooses, for those who turn it on",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["set_morning_brief"]
     }
   ]
 }

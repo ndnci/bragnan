@@ -203,5 +203,15 @@
   "github_assigned_title": "{repository}: tildelt til dig",
   "github_mentioned_title": "{repository}: du er nævnt",
   "github_removed_title": "GitHub: {account} er ikke længere forbundet",
-  "github_removed_body": "Bragnan kan ikke længere få adgang til sine repositories. Tilføj det igen i Min Bragnan, GitHub."
+  "github_removed_body": "Bragnan kan ikke længere få adgang til sine repositories. Tilføj det igen i Min Bragnan, GitHub.",
+  "brief": {
+    "name": "Morgenbriefing",
+    "ask": "Skriv min morgenbriefing: hvad der er vigtigt i dag, i et par linjer. Se på:",
+    "calendar": "min kalender: i dag, og hvad jeg bør forberede til i morgen",
+    "tasks": "mine opgaver, der er forsinkede eller forfalder i dag",
+    "reminders": "mine påmindelser for i dag",
+    "mail": "de e-mails, der er modtaget siden i går, og som venter på noget fra mig",
+    "inbox": "hvad jeg endnu ikke har læst i Bragnan, angivet nedenfor",
+    "rules": "Start med det, der ikke kan vente, og sig hvornår. Udlad det, der ikke indeholder noget nyt. Hvis du ikke kan se på en af disse, så sig det i én linje til sidst. Læs og fortæl kun: ændr intet, send intet og svar ingen."
+  }
 }

@@ -203,5 +203,15 @@
   "github_assigned_title": "{repository}: atribuído a si",
   "github_mentioned_title": "{repository}: foi mencionado",
   "github_removed_title": "GitHub: {account} já não está ligado",
-  "github_removed_body": "O Bragnan já não consegue aceder aos seus repositórios. Adicione-o novamente em O meu Bragnan, GitHub."
+  "github_removed_body": "O Bragnan já não consegue aceder aos seus repositórios. Adicione-o novamente em O meu Bragnan, GitHub.",
+  "brief": {
+    "name": "Resumo matinal",
+    "ask": "Escreva o meu resumo matinal: o que importa hoje, em poucas linhas. Veja:",
+    "calendar": "o meu calendário: hoje, e o que devo preparar para amanhã",
+    "tasks": "as minhas tarefas que estão atrasadas ou com vencimento hoje",
+    "reminders": "os meus lembretes de hoje",
+    "mail": "os e-mails recebidos desde ontem que aguardam algo de mim",
+    "inbox": "o que ainda não li no Bragnan, listado abaixo",
+    "rules": "Comece pelo que não pode esperar e diga quando. Deixe de fora o que não tem nada de novo. Se não puder verificar um destes, diga isso em uma linha no final. Apenas leia e informe: não mude nada, não envie nada e não responda a ninguém."
+  }
 }

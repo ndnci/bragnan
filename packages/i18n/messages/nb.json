@@ -347,7 +347,8 @@
       "localModels": "Lokale modeller",
       "waysOut": "Internettutganger",
       "sharedWaysOut": "Internettutganger",
-      "support": "Brukerstøtte"
+      "support": "Brukerstøtte",
+      "brief": "Morgenbriefing"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -3444,6 +3445,7 @@
       "errors": {
         "missed": "gikk glipp av mens den var offline",
         "budget": "månedlig budsjett nådd",
+        "feature_off": "morgenbriefingen er slått av på denne instansen",
         "busy": "forrige kjøring pågår fortsatt",
         "rate_limited": "for mange kjøringer denne timen",
         "paused": "automatisering satt på pause",
@@ -6055,7 +6057,7 @@
         "description": "Leser molekyler fra SMILES eller filer og beregner deres egenskaper, likhet og bilder med RDKit."
       },
       "morning-brief": {
-        "title": "Min morgenbrief",
+        "title": "Min morgenbriefing",
         "description": "Forteller deg hvordan dagen din ser ut: avtaler, oppgaver som forfaller, og viktige e-poster."
       },
       "moving-home": {
@@ -9919,6 +9921,7 @@
       "change_setting": "Endre en innstilling",
       "confirm_credential": "Bekreft en ny pålogging",
       "create_automation": "Opprett en automatisering",
+      "set_morning_brief": "Sett morgenbriefingen",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Lagre en ny pålogging",
       "create_reminder": "Sett en påminnelse",
@@ -10046,6 +10049,7 @@
       "change_setting": "Endrer en innstilling som tema, språk eller stille timer; aldri sikkerhet eller tillatelser.",
       "confirm_credential": "Beholder den nye innloggingen hvis registreringen fungerte, fjerner den ellers.",
       "create_automation": "Setter opp arbeid som gjøres etter en tidsplan eller ved en hendelse, etter at du har godkjent det.",
+      "set_morning_brief": "Setter opp, endrer eller setter morgenbriefingen på pause, etter at du godkjenner den.",
       "create_automation_script": "Skriver et lite program for en automasjon; du godkjenner det før det kjører.",
       "create_credential": "Lager et sterkt passord for en ny konto og lagrer det i hvelvet ditt.",
       "create_reminder": "Minner deg på noe på et gitt tidspunkt, én gang eller regelmessig.",
@@ -10173,6 +10177,7 @@
       "change_setting": "Endrer en av innstillingene dine når du ber om det: tema, språk, tidssone, navn, stemme, varsler, stille timer, bilder i nettleseren. Det som beskytter kontoen din, passordet ditt og disse tillatelsene kan aldri endres på denne måten.",
       "confirm_credential": "Sier hvordan en registrering gikk: den nye påloggingen blir i hvelvet ditt hvis det fungerte, og fjernes hvis nettstedet avviste den.",
       "create_automation": "Setter opp noe som skjer uten deg: på en tidsplan, én gang på en dato, eller når en oppgave opprettes, fullføres eller tildeles. Den kan deretter spørre Bragnan om noe, legge til en oppgave eller varsle deg. Du godkjenner hver automatisering før den starter.",
+      "set_morning_brief": "Setter tid og dager for morgenbriefingen, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan) og hva du ønsker mer, eller setter den på pause. Det er én per person. Du godkjenner hver endring før den trer i kraft, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen eller historikken: du gjør det på skjermen.",
       "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en aksje eller nye jobbtilbud, og kjører av seg selv på en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Du leser programmet og godkjenner det før det noen gang kjører.",
       "create_credential": "Forbereder en ny konto på et nettsted: lager et sterkt passord på serveren og holder påloggingen i hvelvet ditt. Modellen ser aldri passordet; den kan bare få det fylt inn på det nettstedet.",
       "create_reminder": "Minner deg på noe på det tidspunktet du gir, én gang eller hver dag, ukedag, uke eller måned. Det kommer under Påminnelser, og på telefonen og chatter når de er tilkoblet.",
@@ -11137,6 +11142,12 @@
         "value_workbench": "Arbeidsbenk: dine forespørsler, deretter samtalen i korte bobler. Til høyre, hva Bragnan gjør nå, og under en linje hele svaret.",
         "value_workbench-flow": "Arbeidsbenk, i ett stykke: samme som Arbeidsbenk, uten linjene: samtalen og svaret er én side.",
         "value_focus": "Lesing: ett stort svar og ingenting annet. Dine forespørsler er bak en knapp over meldingsboksen."
+      },
+      "feature_morning_brief": {
+        "name": "Morgenbriefing",
+        "about": "Hver person kan be om et sammendrag av dagen sin, på det tidspunktet de velger. Ingenting sendes til noen som ikke har slått den på.",
+        "value_on": "På: hver person kan slå på sin egen i Min Bragnan, Morgenbriefing",
+        "value_off": "Av: ingen mottar en, og de som er satt opp venter"
       }
     },
     "amounts": {
@@ -12265,5 +12276,56 @@
     "about": "Meldingen din, svaret og trinnene slettes permanent. Hva den har laget, som filer eller oppgaver, og hva jeg husker fra den, blir værende.",
     "working": "Stopp den før du sletter den.",
     "deleted": "Forespørselen er slettet."
+  },
+  "brief": {
+    "title": "Morgenbriefing",
+    "intro": "På det tidspunktet du velger, ser Bragnan på hva du har krysset av og forteller deg hva som er viktig i dag. Den kommer i innboksen din, og på telefonen og chatter når de er tilkoblet.",
+    "state": {
+      "on": "På",
+      "paused": "Pauset",
+      "off": "Av"
+    },
+    "send": "Send meg briefen",
+    "next": "Neste: {when}",
+    "pausedHint": "Ingenting sendes før du slår den på igjen.",
+    "time": "Tid",
+    "timeHint": "I tidssonen til profilen din.",
+    "days": "Dager",
+    "reads": "Hva den ser på",
+    "readsHint": "Den leser bare: den endrer ingenting, sender ingenting og svarer ingen.",
+    "sources": {
+      "calendar": {
+        "name": "Kalender",
+        "about": "I dag, og hva du skal forberede til i morgen"
+      },
+      "tasks": {
+        "name": "Oppgaver",
+        "about": "De som er forsinket eller forfaller i dag"
+      },
+      "reminders": {
+        "name": "Påminnelser",
+        "about": "Dagens påminnelser"
+      },
+      "mail": {
+        "name": "E-post",
+        "about": "Det som har kommet siden i går og venter på noe fra deg"
+      },
+      "inbox": {
+        "name": "Innboks til Bragnan",
+        "about": "Det du ikke har lest ennå"
+      }
+    },
+    "noMail": "Koble til en e-postkonto først, i Min Bragnan, E-post",
+    "words": "Noe mer",
+    "wordsHint": "Med dine egne ord. Det blir spurt hver gang.",
+    "wordsExample": "Været i Lyon, og nyheter om elsykler",
+    "cost": "Hver brief er en forespørsel til modellen din, og teller i budsjettet ditt.",
+    "turnOn": "Slå på",
+    "turnedOn": "Morgenbriefingen din er på",
+    "sendNow": "Send en nå",
+    "sentNow": "Briefen din blir skrevet. Den kommer i innboksen din.",
+    "history": "Se de tidligere",
+    "remove": "Fjern",
+    "removeConfirm": "Fjerne morgenbriefingen og historikken? Du kan sette opp en ny når som helst."
   }
 }

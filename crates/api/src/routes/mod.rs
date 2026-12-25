@@ -15,6 +15,7 @@ pub mod avatars;
 pub mod backups;
 pub mod billing;
 pub mod board;
+pub mod brief;
 pub mod browser;
 pub mod calendar;
 pub mod card_issuers;

@@ -203,18 +203,22 @@ test("pages carry a nonce-based Content-Security-Policy", async () => {
 test("setup assistant: simple steps, a model recommendation, advanced mode, then the guide", async () => {
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard).toBeVisible();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 7 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 8 · Profile" })).toBeVisible();
   await expect(wizard.getByText("nothing subscribes you to a paid service")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   // The mode chosen on the page before is in place, and can be changed here.
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 7 · Autonomy" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 8 · Autonomy" })).toBeVisible();
   await expect(wizard.getByText("Now: Careful")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   // What everyone has here, one switch each.
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 7 · Features" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 8 · Features" })).toBeVisible();
   await expect(wizard.getByRole("switch", { name: "Waking Bragnan by voice" })).toBeChecked();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 7 · Models" })).toBeVisible();
+  // Proposed, and off: nobody receives one without asking for it.
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 8 · Morning brief" })).toBeVisible();
+  await expect(wizard.getByRole("button", { name: "Turn on" })).toBeVisible();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 8 · Models" })).toBeVisible();
   // The recommendation comes from this server's memory, shown to administrators.
   await expect(
     wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
@@ -225,21 +229,21 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 20 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 21 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 5 of 20 · Search on the web" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 21 · Search on the web" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 6 of 20 · Memory search" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 7 of 21 · Memory search" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 7 of 20 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 8 of 21 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByText("Simple", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 7 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 8 · Profile" })).toBeVisible();
   // Nobody chose a search service on this server yet: the simple mode asks too.
-  for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 5 of 7 · Search on the web" })).toBeVisible();
+  for (let i = 0; i < 5; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 8 · Search on the web" })).toBeVisible();
   for (let i = 0; i < 2; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 7 of 7 · Security" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 8 of 8 · Security" })).toBeVisible();
   await wizard.getByRole("button", { name: "Finish" }).click();
   await expect(wizard).toHaveCount(0);
 });
@@ -2494,6 +2498,40 @@ test("automations: a scheduled request by hand, with its preview, a manual run a
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("morning brief: set up, sent by hand, found among the automations, then removed", async () => {
+  // The brief waits for the worker's next minute tick.
+  test.setTimeout(180_000);
+  await page.goto("/account/brief");
+  const dialog = page.getByRole("dialog", { name: "My Bragnan" });
+  const card = dialog.getByRole("region", { name: "Morning brief" });
+  await expect(card.getByText("Off", { exact: true })).toBeVisible();
+  await expect(card.getByRole("checkbox", { name: "Calendar" })).toBeChecked();
+  await expect(card.getByRole("checkbox", { name: "Email" })).not.toBeChecked();
+  await card.getByRole("checkbox", { name: "Reminders" }).click();
+  await card.getByRole("textbox", { name: "Something more" }).fill("The tide in Brest");
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/morning-brief.png" });
+  await card.getByRole("button", { name: "Turn on" }).click();
+  await expect(card.getByText("On", { exact: true })).toBeVisible();
+  await expect(card.getByText(/^Next one: /)).toBeVisible();
+
+  // Written now: it asks for what is ticked, and arrives in the inbox.
+  await card.getByRole("button", { name: "Send one now" }).click();
+  await card.getByRole("button", { name: "See the past ones" }).click();
+  const list = page.getByRole("dialog", { name: "Automations" });
+  await expect(list.getByRole("region", { name: "Run history" })).toContainText("Done", {
+    timeout: 150_000,
+  });
+  await expect(list.getByRole("textbox", { name: "Something more" })).toHaveValue("The tide in Brest");
+  await list.getByRole("button", { name: "Remove" }).click();
+  await page.getByRole("dialog", { name: "Are you sure?" }).getByRole("button", { name: "Remove" }).click();
+  await expect(list.getByRole("region", { name: "Your automations" })).not.toContainText("Morning brief");
+  await page.keyboard.press("Escape");
+});
+
 test("automations: New automation opens the chat with ideas to fill in", async () => {
   await openMenuItem("Automations");
   const dialog = page.getByRole("dialog");
@@ -3890,9 +3928,9 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await other.getByRole("button", { name: "Create my account" }).click();
   // A member gets the setup assistant too, without the instance's sections; it can wait.
   const wizard = other.getByRole("dialog", { name: "Set up your assistant" });
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 4 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 12 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 13 · Profile" })).toBeVisible();
   await wizard.getByRole("button", { name: "Later" }).click();
   await expect(wizard).toHaveCount(0);
   await expect(other.getByRole("heading", { name: "What’s on your mind, Lord?" })).toBeVisible();
@@ -6663,6 +6701,7 @@ test("settings: sections, theme and language", async () => {
     "People",
     "Support",
     "Assistant",
+    "Morning brief",
     "Models",
     "Voice",
     "Permissions",

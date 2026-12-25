@@ -347,7 +347,8 @@
       "localModels": "Paikalliset mallit",
       "waysOut": "Internet-reitit",
       "sharedWaysOut": "Internet-reitit",
-      "support": "Tuki"
+      "support": "Tuki",
+      "brief": "Aamukatsaus"
     },
     "appearance": "Ulkoasu",
     "theme": "Teema",
@@ -3444,6 +3445,7 @@
       "errors": {
         "missed": "jäänyt väliin ollessasi offline-tilassa",
         "budget": "kuukausibudjetti saavutettu",
+        "feature_off": "aamukatsaus on poistettu käytöstä tässä instanssissa",
         "busy": "edellinen suoritus on vielä käynnissä",
         "rate_limited": "liian monta suoritusta tällä tunnilla",
         "paused": "automaatio keskeytetty",
@@ -9919,6 +9921,7 @@
       "change_setting": "Muuta asetusta",
       "confirm_credential": "Vahvista uusi kirjautuminen",
       "create_automation": "Luo automaatio",
+      "set_morning_brief": "Aseta aamukatsaus",
       "create_automation_script": "Kirjoita automaatio-ohjelma",
       "create_credential": "Tallenna uusi kirjautuminen",
       "create_reminder": "Aseta muistutus",
@@ -10046,6 +10049,7 @@
       "change_setting": "Muuttaa asetusta, kuten teemaa, kieltä tai hiljaisia tunteja; ei koskaan turvallisuutta tai käyttöoikeuksia.",
       "confirm_credential": "Säilyttää uuden kirjautumisen, jos rekisteröityminen onnistui, muuten poistaa sen.",
       "create_automation": "Määrittää aikataulun tai tapahtuman perusteella tehtävän työn, kun olet hyväksynyt sen.",
+      "set_morning_brief": "Määrittää, muuttaa tai keskeyttää aamukatsauksesi, kun olet hyväksynyt sen.",
       "create_automation_script": "Kirjoittaa pienen ohjelman automaatiota varten; hyväksyt sen ennen kuin se suoritetaan.",
       "create_credential": "Luo vahvan salasanan uudelle tilille ja säilyttää sen holvissasi.",
       "create_reminder": "Muistuttaa sinua jostakin tiettynä aikana, kerran tai säännöllisesti.",
@@ -10173,6 +10177,7 @@
       "change_setting": "Muuttaa yhtä asetuksistasi, kun pyydät: teema, kieli, aikavyöhyke, nimi, ääni, ilmoitukset, hiljaiset tunnit, selaimen kuvat. Sitä, mikä suojaa tiliäsi, salasanaasi ja näitä oikeuksia, ei voi koskaan muuttaa tällä tavalla.",
       "confirm_credential": "Kertoo, miten rekisteröityminen sujui: uusi kirjautuminen jää holviisi, jos se onnistui, ja poistetaan, jos sivusto hylkäsi sen.",
       "create_automation": "Asettaa jotain, mikä tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivänä tai kun tehtävä luodaan, valmistuu tai määrätään. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se käynnistyy.",
+      "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se tarkastelee (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet) ja mitä haluat lisää, tai keskeyttää sen. Jokaisella on oma. Hyväksyt jokaisen muutoksen ennen sen voimaantuloa, ja jokainen brief on pyyntö mallillesi. Se ei koskaan poista briefiäsi tai sen historiaa: sinä teet sen sen näytöllä.",
       "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee jotain puolestasi, kuten hintaa, osaketta tai uusia työtarjouksia, ja suorittaa itsestään aikataulun mukaan. Se toimii eristettynä ja tavoittaa vain listatut sivustot. Luet ohjelman ja hyväksyt sen ennen kuin se koskaan suoritetaan.",
       "create_credential": "Valmistelee uuden tilin sivustolla: luo vahvan salasanan palvelimella ja säilyttää kirjautumistiedot holvissasi. Malli ei koskaan näe salasanaa; se voi vain täyttää sen kyseisellä sivustolla.",
       "create_reminder": "Muistuttaa sinua jostakin antamallasi ajalla, kerran tai joka päivä, arkipäivä, viikko tai kuukausi. Se saapuu Muistutuksiin sekä puhelimeesi ja keskusteluihisi, kun ne on yhdistetty.",
@@ -11137,6 +11142,12 @@
         "value_workbench": "Työpöytä: pyyntösi, sitten keskustelu lyhyinä kuplina. Oikealla, mitä Bragnan tekee nyt, ja viivan alla koko vastaus.",
         "value_workbench-flow": "Työpöytä, yhtenä kappaleena: sama kuin Työpöytä, ilman viivoja: keskustelu ja vastaus ovat yksi sivu.",
         "value_focus": "Lukeminen: yksi suuri vastaus eikä mitään muuta. Pyyntösi ovat viestilaatikon yläpuolella olevan painikkeen takana."
+      },
+      "feature_morning_brief": {
+        "name": "Aamukatsaus",
+        "about": "Jokainen voi pyytää yhteenvedon päivästään haluamaansa aikaan. Kenellekään, joka ei ole ottanut sitä käyttöön, ei lähetetä mitään.",
+        "value_on": "Päällä: jokainen voi ottaa oman käyttöön kohdassa Oma Bragnan, Aamukatsaus",
+        "value_off": "Pois: kukaan ei saa yhtään, ja ne jotka on asetettu, odottavat"
       }
     },
     "amounts": {
@@ -12265,5 +12276,56 @@
     "about": "Viestisi, sen vastaus ja sen vaiheet poistetaan lopullisesti. Mitä se loi, kuten tiedostot tai tehtävät, ja mitä muistan siitä, säilyvät.",
     "working": "Pysäytä se ennen poistamista.",
     "deleted": "Pyyntö on poistettu."
+  },
+  "brief": {
+    "title": "Aamukatsaus",
+    "intro": "Valitsemanasi aikana Bragnan tarkastelee, mitä olet valinnut, ja kertoo, mikä on tärkeää tänään. Se saapuu saapuneisiisi sekä puhelimeesi ja keskusteluihisi, kun ne ovat yhdistettyinä.",
+    "state": {
+      "on": "Päällä",
+      "paused": "Keskeytetty",
+      "off": "Pois"
+    },
+    "send": "Lähetä minulle brief",
+    "next": "Seuraava: {when}",
+    "pausedHint": "Mitään ei lähetetä, ennen kuin otat sen uudelleen käyttöön.",
+    "time": "Aika",
+    "timeHint": "Profiilisi aikavyöhykkeellä.",
+    "days": "Päivät",
+    "reads": "Mitä se tarkastelee",
+    "readsHint": "Se vain lukee: se ei muuta mitään, lähetä mitään eikä vastaa kenellekään.",
+    "sources": {
+      "calendar": {
+        "name": "Kalenteri",
+        "about": "Tänään ja mitä valmistella huomista varten"
+      },
+      "tasks": {
+        "name": "Tehtävät",
+        "about": "Ne, jotka ovat myöhässä tai erääntyvät tänään"
+      },
+      "reminders": {
+        "name": "Muistutukset",
+        "about": "Tämän päivän muistutukset"
+      },
+      "mail": {
+        "name": "Sähköposti",
+        "about": "Mitä on tullut eilisestä lähtien ja odottaa sinulta jotain"
+      },
+      "inbox": {
+        "name": "Bragnanin saapuneet",
+        "about": "Mitä et ole vielä lukenut"
+      }
+    },
+    "noMail": "Yhdistä ensin sähköpostitili kohdassa Oma Bragnan, Sähköposti",
+    "words": "Jotain muuta",
+    "wordsHint": "Omin sanoin. Sitä kysytään joka kerta.",
+    "wordsExample": "Sää Lyonissa ja uutiset sähköpyöristä",
+    "cost": "Jokainen brief on pyyntö mallillesi ja lasketaan budjettiisi.",
+    "turnOn": "Ota käyttöön",
+    "turnedOn": "Aamukatsauksesi on päällä",
+    "sendNow": "Lähetä yksi nyt",
+    "sentNow": "Briefiäsi kirjoitetaan. Se saapuu saapuneisiisi.",
+    "history": "Katso aiempia",
+    "remove": "Poista",
+    "removeConfirm": "Poistetaanko aamukatsauksesi ja sen historia? Voit asettaa uuden milloin tahansa."
   }
 }

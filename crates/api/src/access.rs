@@ -101,6 +101,7 @@ const LINES: &[(On, &str, Needs)] = &[
     // ── One's own account, and what stops something: always ──
     (Post, "/me/tokens", One(C::Api)),
     (Post, "/me/addresses", One(C::Connect)),
+    (Write, "/me/brief", One(C::Automations)),
     (All, "/me", Nothing),
     (All, "/auth", Nothing),
     (All, "/invitations/accept", Nothing),

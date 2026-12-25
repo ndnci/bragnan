@@ -111,6 +111,7 @@ pub const PLACES: &[(&str, Way)] = &[
         ),
     ),
     ("/account/agent", Api("GET /skills/learning")),
+    ("/account/brief", Command("brief")),
     ("/account/models", Api("GET /models/choice")),
     ("/account/voice", Api("GET /voice/settings")),
     ("/account/permissions", Api("GET /tools")),
