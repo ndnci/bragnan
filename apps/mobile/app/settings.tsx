@@ -15,7 +15,7 @@ import { goGuide } from "@/ui/guideSteps";
 import { Computers } from "@/ui/Computers";
 import { useLeaveDemo } from "@/ui/Demo";
 import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
-import { LayoutSketch } from "@/ui/LayoutSketch";
+import { LayoutPicture } from "@/ui/LayoutPicture";
 import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
 import { WakeSettings } from "@/ui/wake/WakeSettings";
@@ -96,7 +96,7 @@ export default function Settings() {
       <Title>{t("display")}</Title>
       {home.can && (
         <Row>
-          <LayoutSketch layout={home.layout} width={42} />
+          <LayoutPicture layout={home.layout} width={42} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={{ color: theme.text, fontSize: 16 }}>{tl("label")}</Text>
             <Note>{tl(`names.${home.layout.id}`)}</Note>

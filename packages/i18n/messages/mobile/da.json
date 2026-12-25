@@ -432,8 +432,9 @@
     },
     "layout": {
       "about": "Kun hjemmeskærmen ændres. Telefonens browser er arrangeret på samme måde.",
-      "sphereHelp": "Den er der eller ikke, som arrangementet har det. Du kan fjerne den, eller have en lille en, hvor der ikke er nogen.",
-      "previewHelp": "Mens Bragnan arbejder, ser du hvad den gør: søger, skriver, sender… Din telefon tegner det, ikke serveren."
+      "sphereHelp": "Sfæren er der eller ej, alt efter arrangementet. Du kan fjerne den eller få en lille, hvor der ikke er nogen.",
+      "previewHelp": "Mens Bragnan arbejder, ser du hvad den gør: søger, skriver, sender… Din telefon tegner det, ikke serveren.",
+      "enlarge": "Se det større"
     }
   },
   "filed": {

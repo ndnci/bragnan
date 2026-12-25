@@ -432,8 +432,9 @@
     },
     "layout": {
       "about": "Alleen het startscherm verandert. De browser van een telefoon is op dezelfde manier ingedeeld.",
-      "sphereHelp": "Het is er wel of niet, zoals de indeling het heeft. Je kunt het weghalen, of een kleine hebben waar er geen is.",
-      "previewHelp": "Terwijl Bragnan werkt, zie je wat het doet: zoeken, schrijven, verzenden… Je telefoon tekent het, niet de server."
+      "sphereHelp": "De bol is er wel of niet, afhankelijk van de indeling. Je kunt hem weghalen, of een kleine hebben waar er geen is.",
+      "previewHelp": "Terwijl Bragnan werkt, zie je wat het doet: zoeken, schrijven, verzenden… Je telefoon tekent het, niet de server.",
+      "enlarge": "Groter bekijken"
     }
   },
   "filed": {

@@ -432,8 +432,9 @@
     },
     "layout": {
       "about": "Nur der Startbildschirm ändert sich. Der Browser eines Telefons ist genauso angeordnet.",
-      "sphereHelp": "Es ist da oder nicht, wie die Anordnung es vorsieht. Du kannst es entfernen oder ein kleines haben, wo keines ist.",
-      "previewHelp": "Während Bragnan arbeitet, siehst du, was es tut: suchen, schreiben, senden… Dein Telefon zeichnet es, nicht der Server."
+      "sphereHelp": "Die Sphäre ist da oder nicht, je nach Anordnung. Du kannst sie entfernen oder eine kleine haben, wo keine ist.",
+      "previewHelp": "Während Bragnan arbeitet, siehst du, was es tut: suchen, schreiben, senden… Dein Telefon zeichnet es, nicht der Server.",
+      "enlarge": "Größer ansehen"
     }
   },
   "filed": {

@@ -432,8 +432,9 @@
     },
     "layout": {
       "about": "Only the home screen changes. The browser of a phone is arranged the same way.",
-      "sphereHelp": "It is there or not as the arrangement has it. You can take it away, or have a small one where there is none.",
-      "previewHelp": "While Bragnan works, you see what it is doing: searching, writing, sending… Your phone draws it, not the server."
+      "sphereHelp": "The sphere is there or not as the arrangement has it. You can take it away, or have a small one where there is none.",
+      "previewHelp": "While Bragnan works, you see what it is doing: searching, writing, sending… Your phone draws it, not the server.",
+      "enlarge": "See it larger"
     }
   },
   "filed": {

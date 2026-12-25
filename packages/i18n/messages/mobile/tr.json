@@ -432,8 +432,9 @@
     },
     "layout": {
       "about": "Yalnızca ana ekran değişir. Bir telefonun tarayıcısı aynı şekilde düzenlenir.",
-      "sphereHelp": "Düzenlemede olduğu gibi orada veya değil. Onu kaldırabilir veya olmayan yerde küçük bir tane bulundurabilirsiniz.",
-      "previewHelp": "Bragnan çalışırken, ne yaptığını görürsünüz: arama, yazma, gönderme… Telefonunuz bunu çizer, sunucu değil."
+      "sphereHelp": "Küre, düzene göre vardır ya da yoktur. Onu kaldırabilir ya da olmayan yerde küçük bir tane bulundurabilirsiniz.",
+      "previewHelp": "Bragnan çalışırken, ne yaptığını görürsünüz: arama, yazma, gönderme… Telefonunuz bunu çizer, sunucu değil.",
+      "enlarge": "Daha büyük görün"
     }
   },
   "filed": {

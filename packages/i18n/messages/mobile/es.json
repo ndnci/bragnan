@@ -432,8 +432,9 @@
     },
     "layout": {
       "about": "Solo la pantalla de inicio cambia. El navegador de un teléfono está dispuesto de la misma manera.",
-      "sphereHelp": "Está allí o no, según lo disponga la disposición. Puedes quitarlo, o tener uno pequeño donde no haya ninguno.",
-      "previewHelp": "Mientras Bragnan funciona, ves lo que está haciendo: buscando, escribiendo, enviando… Tu teléfono lo dibuja, no el servidor."
+      "sphereHelp": "La esfera está o no según la disposición. Puedes quitarla, o tener una pequeña donde no hay ninguna.",
+      "previewHelp": "Mientras Bragnan funciona, ves lo que está haciendo: buscando, escribiendo, enviando… Tu teléfono lo dibuja, no el servidor.",
+      "enlarge": "Ver más grande"
     }
   },
   "filed": {

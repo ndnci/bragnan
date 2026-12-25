@@ -92,7 +92,7 @@ function shared() {
             },
             thread: only(web.thread, "reading notRead again"),
             layout: {
-              ...only(web.settings.layout, "label current choose change"),
+              ...only(web.settings.layout, "label current choose change looks"),
               ...only(web.settings.layout.phone, "names hints sameAs follow"),
               sphere: web.settings.layout.sphere.label,
               preview: web.settings.layout.preview.label,

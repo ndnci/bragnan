@@ -1116,7 +1116,7 @@
         "drawings": "Drawings"
       },
       "phone": {
-        "about": "In the phone app, in the browser of a phone, and in a window as narrow as one.",
+        "about": "In the phone app, in the browser of a phone, and in a window as narrow as a phone.",
         "names": {
           "presence": "Presence",
           "presence-thread": "Messages, with the sphere",

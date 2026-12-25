@@ -669,7 +669,8 @@ export default function Chat() {
               scrollEventThrottle={100}
               onScroll={(e) => {
                 const above = e.nativeEvent.contentOffset.y;
-                if (threaded && earlier === "more" && !question.current.held && above < SOON) void readEarlier();
+                if (threaded && earlier === "more" && !question.current.held && above < SOON)
+                  void readEarlier();
               }}
               // The head of each answer, and its end, which takes the head away with it.
               stickyHeaderIndices={shown.flatMap((_, i) => [i * PARTS + 2, i * PARTS + 4])}

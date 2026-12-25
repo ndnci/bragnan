@@ -56,9 +56,7 @@ function painter(gl: ExpoWebGLRenderingContext) {
   const renderer: WebGLRenderer = rendererOn(gl);
   const ink = new GlInk();
   const page = new Scene();
-  page.add(
-    new Mesh(new PlaneGeometry(2, 2), new MeshBasicMaterial({ map: ink.texture, transparent: true })),
-  );
+  page.add(new Mesh(new PlaneGeometry(2, 2), new MeshBasicMaterial({ map: ink.texture, transparent: true })));
   const camera = new OrthographicCamera(-1, 1, 1, -1, -1, 1);
   return (scenes: string, colours: (typeof INKS)["dark"]) => {
     if (!scenes) return;

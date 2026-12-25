@@ -1116,7 +1116,7 @@
         "drawings": "Piirrokset"
       },
       "phone": {
-        "about": "Puhelinsovelluksessa, puhelimen selaimessa ja ikkunassa, joka on yhtä kapea kuin puhelimen ikkuna.",
+        "about": "Puhelinsovelluksessa, puhelimen selaimessa ja ikkunassa, joka on yhtä kapea kuin puhelin.",
         "names": {
           "presence": "Läsnäolo",
           "presence-thread": "Viestit, pallon kanssa",

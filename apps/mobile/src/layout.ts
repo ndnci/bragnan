@@ -15,8 +15,7 @@ export function useLayout() {
   const me = useQuery({ queryKey: key, queryFn: () => unwrap(api.GET("/api/v1/me")) });
   const said: Preferences | undefined = me.data?.user.preferences;
   const save = useMutation({
-    mutationFn: (preferences: Preferences) =>
-      unwrap(api.PATCH("/api/v1/me", { body: { preferences } })),
+    mutationFn: (preferences: Preferences) => unwrap(api.PATCH("/api/v1/me", { body: { preferences } })),
     // On screen at once; put back if the instance does not take it.
     onMutate: (change) => {
       const before = qc.getQueryData<Me>(key);
@@ -45,8 +44,7 @@ export function useLayout() {
     can: said?.layout_phone !== undefined,
     failed: save.isError ? save.error : null,
     choose: (id: string) => save.mutate({ layout_phone: id }),
-    showSphere: (on: boolean) =>
-      save.mutate({ sphere: on === layout.sphere ? "layout" : on ? "on" : "off" }),
+    showSphere: (on: boolean) => save.mutate({ sphere: on === layout.sphere ? "layout" : on ? "on" : "off" }),
     showPreview: (on: boolean) => save.mutate({ hologram: on }),
   };
 }

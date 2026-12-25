@@ -432,8 +432,9 @@
     },
     "layout": {
       "about": "Yalnız ana ekran dəyişir. Telefonun brauzeri eyni şəkildə düzülür.",
-      "sphereHelp": "O, ya var, ya da yoxdur, düzülüşə görə. Siz onu götürə bilərsiniz və ya olmayan yerdə kiçik birinə sahib ola bilərsiniz.",
-      "previewHelp": "Bragnan işləyərkən, onun nə etdiyini görürsünüz: axtarır, yazır, göndərir… Telefonunuz bunu çəkir, server yox."
+      "sphereHelp": "Kürə düzülüşə görə var və ya yoxdur. Onu götürə, olmayan yerdə isə kiçik bir kürə göstərə bilərsiniz.",
+      "previewHelp": "Bragnan işləyərkən, onun nə etdiyini görürsünüz: axtarır, yazır, göndərir… Telefonunuz bunu çəkir, server yox.",
+      "enlarge": "Daha böyük görün"
     }
   },
   "filed": {

@@ -29,7 +29,9 @@ function Drawn({ kind, at }: Zone) {
   const theme = useTheme();
   const [x = 0, y = 0, width = 0, height = 0] = at;
   if (kind === "sphere")
-    return <Circle cx={x + width / 2} cy={y + height / 2} r={Math.min(width, height) / 2} fill={theme.accent} />;
+    return (
+      <Circle cx={x + width / 2} cy={y + height / 2} r={Math.min(width, height) / 2} fill={theme.accent} />
+    );
   const fill =
     kind === "question"
       ? mix(theme.accent, theme.bg, 0.55)

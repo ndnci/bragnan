@@ -321,6 +321,38 @@
       "none": "This request has no answer.",
       "full": "Full screen"
     },
+    "thread": {
+      "reading": "Reading the earlier questions…",
+      "notRead": "The earlier questions could not be read.",
+      "again": "Try again"
+    },
+    "layout": {
+      "label": "Arrangement of the home screen",
+      "current": "Current",
+      "choose": "Choose",
+      "change": "Change",
+      "looks": {
+        "label": "How they are shown",
+        "pictures": "Screenshots",
+        "drawings": "Drawings"
+      },
+      "names": {
+        "presence": "Presence",
+        "presence-thread": "Messages, with the sphere",
+        "classic": "Messages",
+        "focus": "One answer per screen"
+      },
+      "hints": {
+        "presence": "The sphere, and one answer at a time. Once there is an answer, the sphere is a small one at the top.",
+        "presence-thread": "The conversation as in a messaging app, with a small sphere at the top that says what it is doing.",
+        "classic": "The conversation as in a messaging app, over the whole screen. No sphere.",
+        "focus": "One answer over the whole screen. Swipe to go to the next question of the topic, or to the one before."
+      },
+      "sameAs": "What you have on a wide screen gives “{name}” on a phone.",
+      "follow": "Same as on a wide screen",
+      "sphere": "Sphere",
+      "preview": "Live view of what it does"
+    },
     "steered": "Instruction added. Bragnan will take it into account.",
     "makeApp": {
       "title": "Make an app of this",
@@ -1422,6 +1454,38 @@
       "failed": "Impossible de copier. Sélectionnez le texte et copiez-le vous-même.",
       "none": "Cette demande n’a pas de réponse.",
       "full": "Plein écran"
+    },
+    "thread": {
+      "reading": "Lecture des questions précédentes…",
+      "notRead": "Les questions précédentes n’ont pas pu être lues.",
+      "again": "Réessayer"
+    },
+    "layout": {
+      "label": "Disposition de l’écran d’accueil",
+      "current": "Actuelle",
+      "choose": "Choisir",
+      "change": "Modifier",
+      "looks": {
+        "label": "Façon de les montrer",
+        "pictures": "Captures d’écran",
+        "drawings": "Illustrations"
+      },
+      "names": {
+        "presence": "Présence",
+        "presence-thread": "Messages, avec la sphère",
+        "classic": "Messages",
+        "focus": "Une réponse par écran"
+      },
+      "hints": {
+        "presence": "La sphère, et une réponse à la fois. Dès qu’il y a une réponse, la sphère devient petite en haut.",
+        "presence-thread": "La conversation comme dans une app de messagerie, avec une petite sphère en haut qui indique ce qu’elle fait.",
+        "classic": "La conversation comme dans une app de messagerie, sur tout l’écran. Pas de sphère.",
+        "focus": "Une réponse sur tout l’écran. Glissez pour passer à la question suivante du sujet, ou à la précédente."
+      },
+      "sameAs": "Ce que vous avez sur un écran large donne « {name} » sur un téléphone.",
+      "follow": "Comme sur un écran large",
+      "sphere": "Sphère",
+      "preview": "Aperçu en direct de ce que fait Bragnan"
     },
     "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
     "makeApp": {
@@ -2525,6 +2589,38 @@
       "none": "Esta solicitud no tiene respuesta.",
       "full": "Pantalla completa"
     },
+    "thread": {
+      "reading": "Leyendo las preguntas anteriores…",
+      "notRead": "No se pudieron leer las preguntas anteriores.",
+      "again": "Intentar de nuevo"
+    },
+    "layout": {
+      "label": "Disposición de la pantalla de inicio",
+      "current": "Actual",
+      "choose": "Elegir",
+      "change": "Cambiar",
+      "looks": {
+        "label": "Cómo se muestran",
+        "pictures": "Capturas",
+        "drawings": "Dibujos"
+      },
+      "names": {
+        "presence": "Presencia",
+        "presence-thread": "Mensajes, con la esfera",
+        "classic": "Mensajes",
+        "focus": "Una respuesta por pantalla"
+      },
+      "hints": {
+        "presence": "La esfera y una respuesta a la vez. Una vez que hay una respuesta, la esfera es pequeña y está en la parte superior.",
+        "presence-thread": "La conversación como en una app de mensajería, con una pequeña esfera en la parte superior que indica lo que está haciendo.",
+        "classic": "La conversación como en una app de mensajería, en toda la pantalla. Sin esfera.",
+        "focus": "Una respuesta en toda la pantalla. Desliza para ir a la siguiente pregunta del tema o a la anterior."
+      },
+      "sameAs": "Lo que tienes en una pantalla ancha da «{name}» en un teléfono.",
+      "follow": "Igual que en una pantalla ancha",
+      "sphere": "Esfera",
+      "preview": "Vista en vivo de lo que hace"
+    },
     "steered": "Instrucción añadida. Bragnan la tendrá en cuenta.",
     "makeApp": {
       "title": "Crear una app con esto",
@@ -3626,6 +3722,38 @@
       "failed": "Impossibile copiare. Seleziona il testo e copialo a mano.",
       "none": "Questa richiesta non ha risposta.",
       "full": "Schermo intero"
+    },
+    "thread": {
+      "reading": "Lettura delle domande precedenti…",
+      "notRead": "Impossibile leggere le domande precedenti.",
+      "again": "Riprova"
+    },
+    "layout": {
+      "label": "Disposizione della schermata iniziale",
+      "current": "Corrente",
+      "choose": "Scegli",
+      "change": "Cambia",
+      "looks": {
+        "label": "Come vengono mostrate",
+        "pictures": "Schermate",
+        "drawings": "Disegni"
+      },
+      "names": {
+        "presence": "Presenza",
+        "presence-thread": "Messaggi, con la sfera",
+        "classic": "Messaggi",
+        "focus": "Una risposta per schermo"
+      },
+      "hints": {
+        "presence": "La sfera e una risposta alla volta. Quando c'è una risposta, la sfera diventa piccola in alto.",
+        "presence-thread": "La conversazione come in un'app di messaggistica, con una piccola sfera in alto che indica cosa sta facendo.",
+        "classic": "La conversazione come in un'app di messaggistica, su tutto lo schermo. Nessuna sfera.",
+        "focus": "Una risposta su tutto lo schermo. Scorri per passare alla domanda successiva dell'argomento o a quella precedente."
+      },
+      "sameAs": "Quello che hai su uno schermo largo dà «{name}» su un telefono.",
+      "follow": "Come su uno schermo largo",
+      "sphere": "Sfera",
+      "preview": "Vista in diretta di ciò che fa"
     },
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
     "makeApp": {
@@ -4729,6 +4857,38 @@
       "none": "Diese Anfrage hat keine Antwort.",
       "full": "Vollbild"
     },
+    "thread": {
+      "reading": "Die früheren Fragen werden gelesen…",
+      "notRead": "Die früheren Fragen konnten nicht gelesen werden.",
+      "again": "Erneut versuchen"
+    },
+    "layout": {
+      "label": "Anordnung des Startbildschirms",
+      "current": "Aktuell",
+      "choose": "Auswählen",
+      "change": "Ändern",
+      "looks": {
+        "label": "So werden sie gezeigt",
+        "pictures": "Screenshots",
+        "drawings": "Zeichnungen"
+      },
+      "names": {
+        "presence": "Präsenz",
+        "presence-thread": "Nachrichten mit der Kugel",
+        "classic": "Nachrichten",
+        "focus": "Eine Antwort pro Bildschirm"
+      },
+      "hints": {
+        "presence": "Die Kugel und jeweils eine Antwort. Sobald eine Antwort vorhanden ist, wird die Kugel oben klein.",
+        "presence-thread": "Die Unterhaltung wie in einer Messaging-App, mit einer kleinen Kugel oben, die anzeigt, was sie tut.",
+        "classic": "Die Unterhaltung wie in einer Messaging-App über den gesamten Bildschirm. Keine Kugel.",
+        "focus": "Eine Antwort über den gesamten Bildschirm. Wischen, um zur nächsten Frage des Themas oder zur vorherigen zu gelangen."
+      },
+      "sameAs": "Was du auf einem Breitbildschirm hast, ergibt auf einem Telefon „{name}“.",
+      "follow": "Gleich wie auf einem Breitbildschirm",
+      "sphere": "Sphäre",
+      "preview": "Live-Ansicht dessen, was es tut"
+    },
     "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
     "makeApp": {
       "title": "Daraus eine App machen",
@@ -5830,6 +5990,38 @@
       "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf.",
       "none": "Dit verzoek heeft geen antwoord.",
       "full": "Volledig scherm"
+    },
+    "thread": {
+      "reading": "Eerdere vragen worden gelezen…",
+      "notRead": "De eerdere vragen konden niet worden gelezen.",
+      "again": "Opnieuw proberen"
+    },
+    "layout": {
+      "label": "Indeling van het startscherm",
+      "current": "Huidig",
+      "choose": "Kiezen",
+      "change": "Wijzigen",
+      "looks": {
+        "label": "Hoe ze worden getoond",
+        "pictures": "Schermafbeeldingen",
+        "drawings": "Tekeningen"
+      },
+      "names": {
+        "presence": "Aanwezigheid",
+        "presence-thread": "Berichten, met de bol",
+        "classic": "Berichten",
+        "focus": "Eén antwoord per scherm"
+      },
+      "hints": {
+        "presence": "De bol, en één antwoord tegelijk. Zodra er een antwoord is, is de bol een kleine bol bovenaan.",
+        "presence-thread": "Het gesprek zoals in een berichtenapp, met een kleine bol bovenaan die aangeeft wat het doet.",
+        "classic": "Het gesprek zoals in een berichtenapp, over het hele scherm. Geen bol.",
+        "focus": "Eén antwoord over het hele scherm. Veeg om naar de volgende vraag van het onderwerp te gaan, of naar de vorige."
+      },
+      "sameAs": "Wat je op een breed scherm hebt, geeft “{name}” op een telefoon.",
+      "follow": "Hetzelfde als op een breed scherm",
+      "sphere": "Bol",
+      "preview": "Live weergave van wat het doet"
     },
     "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
     "makeApp": {
@@ -6933,6 +7125,38 @@
       "none": "Este pedido não tem resposta.",
       "full": "Ecrã inteiro"
     },
+    "thread": {
+      "reading": "A ler as perguntas anteriores…",
+      "notRead": "Não foi possível ler as perguntas anteriores.",
+      "again": "Tentar novamente"
+    },
+    "layout": {
+      "label": "Disposição do ecrã inicial",
+      "current": "Atual",
+      "choose": "Escolher",
+      "change": "Alterar",
+      "looks": {
+        "label": "Como são mostradas",
+        "pictures": "Capturas de ecrã",
+        "drawings": "Desenhos"
+      },
+      "names": {
+        "presence": "Presença",
+        "presence-thread": "Mensagens, com a esfera",
+        "classic": "Mensagens",
+        "focus": "Uma resposta por ecrã"
+      },
+      "hints": {
+        "presence": "A esfera e uma resposta de cada vez. Quando há uma resposta, a esfera fica pequena no topo.",
+        "presence-thread": "A conversa como numa aplicação de mensagens, com uma pequena esfera no topo que indica o que está a fazer.",
+        "classic": "A conversa como numa aplicação de mensagens, ocupando todo o ecrã. Sem esfera.",
+        "focus": "Uma resposta em todo o ecrã. Deslize para ir para a próxima pergunta do tópico ou para a anterior."
+      },
+      "sameAs": "O que tem num ecrã amplo resulta em “{name}” num telefone.",
+      "follow": "Igual ao ecrã amplo",
+      "sphere": "Esfera",
+      "preview": "Visualização ao vivo do que ele faz"
+    },
     "steered": "Instrução adicionada. O Bragnan terá em conta.",
     "makeApp": {
       "title": "Criar uma aplicação a partir disto",
@@ -8034,6 +8258,38 @@
       "failed": "Det gick inte att kopiera. Markera texten och kopiera den själv.",
       "none": "Denna förfrågan har inget svar.",
       "full": "Fullskärm"
+    },
+    "thread": {
+      "reading": "Läser de tidigare frågorna…",
+      "notRead": "De tidigare frågorna kunde inte läsas.",
+      "again": "Försök igen"
+    },
+    "layout": {
+      "label": "Arrangemang av hemskärmen",
+      "current": "Aktuell",
+      "choose": "Välj",
+      "change": "Ändra",
+      "looks": {
+        "label": "Så visas de",
+        "pictures": "Skärmbilder",
+        "drawings": "Teckningar"
+      },
+      "names": {
+        "presence": "Närvaro",
+        "presence-thread": "Meddelanden, med sfären",
+        "classic": "Meddelanden",
+        "focus": "Ett svar per skärm"
+      },
+      "hints": {
+        "presence": "Sfären, och ett svar i taget. När det finns ett svar är sfären en liten sådan högst upp.",
+        "presence-thread": "Konversationen som i en meddelandeapp, med en liten sfär högst upp som visar vad den gör.",
+        "classic": "Konversationen som i en meddelandeapp, över hela skärmen. Ingen sfär.",
+        "focus": "Ett svar över hela skärmen. Svep för att gå till nästa fråga i ämnet, eller till den föregående."
+      },
+      "sameAs": "Vad du har på en bred skärm ger ”{name}” på en telefon.",
+      "follow": "Samma som på en bred skärm",
+      "sphere": "Sfär",
+      "preview": "Livevy av vad den gör"
     },
     "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
     "makeApp": {
@@ -9137,6 +9393,38 @@
       "none": "Denne anmodning har intet svar.",
       "full": "Fuld skærm"
     },
+    "thread": {
+      "reading": "Læser de tidligere spørgsmål…",
+      "notRead": "De tidligere spørgsmål kunne ikke læses.",
+      "again": "Prøv igen"
+    },
+    "layout": {
+      "label": "Arrangement af startskærmen",
+      "current": "Nuværende",
+      "choose": "Vælg",
+      "change": "Skift",
+      "looks": {
+        "label": "Sådan vises de",
+        "pictures": "Skærmbilleder",
+        "drawings": "Tegninger"
+      },
+      "names": {
+        "presence": "Tilstedeværelse",
+        "presence-thread": "Beskeder, med kuglen",
+        "classic": "Beskeder",
+        "focus": "Et svar pr. skærm"
+      },
+      "hints": {
+        "presence": "Kuglen, og et svar ad gangen. Når der er et svar, er kuglen en lille en øverst.",
+        "presence-thread": "Samtalen som i en beskedapp, med en lille kugle øverst der fortæller, hvad den laver.",
+        "classic": "Samtalen som i en beskedapp, over hele skærmen. Ingen kugle.",
+        "focus": "Et svar over hele skærmen. Stryg for at gå til næste spørgsmål i emnet, eller til det forrige."
+      },
+      "sameAs": "Det, du har på en bred skærm, giver “{name}” på en telefon.",
+      "follow": "Samme som på en bred skærm",
+      "sphere": "Sfære",
+      "preview": "Live-visning af hvad den gør"
+    },
     "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
     "makeApp": {
       "title": "Lav en app af dette",
@@ -10238,6 +10526,38 @@
       "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv.",
       "none": "Denne forespørselen har ikke noe svar.",
       "full": "Fullskjerm"
+    },
+    "thread": {
+      "reading": "Leser de tidligere spørsmålene…",
+      "notRead": "De tidligere spørsmålene kunne ikke leses.",
+      "again": "Prøv igjen"
+    },
+    "layout": {
+      "label": "Oppsett av startskjermen",
+      "current": "Gjeldende",
+      "choose": "Velg",
+      "change": "Endre",
+      "looks": {
+        "label": "Slik vises de",
+        "pictures": "Skjermbilder",
+        "drawings": "Tegninger"
+      },
+      "names": {
+        "presence": "Tilstedeværelse",
+        "presence-thread": "Meldinger, med sfæren",
+        "classic": "Meldinger",
+        "focus": "Ett svar per skjerm"
+      },
+      "hints": {
+        "presence": "Sfæren, og ett svar om gangen. Når det er et svar, er sfæren en liten en øverst.",
+        "presence-thread": "Samtalen som i en meldingsapp, med en liten sfære øverst som forteller hva den gjør.",
+        "classic": "Samtalen som i en meldingsapp, over hele skjermen. Ingen sfære.",
+        "focus": "Ett svar over hele skjermen. Sveip for å gå til neste spørsmål i emnet, eller til det forrige."
+      },
+      "sameAs": "Det du har på en bred skjerm gir «{name}» på en telefon.",
+      "follow": "Samme som på en bred skjerm",
+      "sphere": "Sfære",
+      "preview": "Live-visning av hva den gjør"
     },
     "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
     "makeApp": {
@@ -11341,6 +11661,38 @@
       "none": "Tähän pyyntöön ei ole vastausta.",
       "full": "Koko näyttö"
     },
+    "thread": {
+      "reading": "Luetaan aiempia kysymyksiä…",
+      "notRead": "Aiempia kysymyksiä ei voitu lukea.",
+      "again": "Yritä uudelleen"
+    },
+    "layout": {
+      "label": "Kotisivun asettelu",
+      "current": "Nykyinen",
+      "choose": "Valitse",
+      "change": "Vaihda",
+      "looks": {
+        "label": "Miten ne näytetään",
+        "pictures": "Kuvakaappaukset",
+        "drawings": "Piirrokset"
+      },
+      "names": {
+        "presence": "Läsnäolo",
+        "presence-thread": "Viestit, pallon kanssa",
+        "classic": "Viestit",
+        "focus": "Yksi vastaus per näyttö"
+      },
+      "hints": {
+        "presence": "Pallo ja yksi vastaus kerrallaan. Kun vastaus on annettu, pallo on pieni ylhäällä.",
+        "presence-thread": "Keskustelu kuten viestisovelluksessa, pieni pallo ylhäällä, joka kertoo mitä se tekee.",
+        "classic": "Keskustelu kuten viestisovelluksessa, koko näytön levyisenä. Ei palloa.",
+        "focus": "Yksi vastaus koko näytöllä. Pyyhkäise siirtyäksesi aiheen seuraavaan kysymykseen tai edelliseen."
+      },
+      "sameAs": "Se, mitä sinulla on laajakuvalla, antaa ”{name}” puhelimella.",
+      "follow": "Sama kuin laajakuvalla",
+      "sphere": "Pallo",
+      "preview": "Live-näkymä siitä, mitä se tekee"
+    },
     "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
     "makeApp": {
       "title": "Tee tästä sovellus",
@@ -12442,6 +12794,38 @@
       "failed": "无法复制。请选中文字并手动复制。",
       "none": "此请求没有答案。",
       "full": "全屏"
+    },
+    "thread": {
+      "reading": "正在阅读较早的问题...",
+      "notRead": "无法阅读较早的问题。",
+      "again": "重试"
+    },
+    "layout": {
+      "label": "主屏幕的布局",
+      "current": "当前",
+      "choose": "选择",
+      "change": "更改",
+      "looks": {
+        "label": "显示方式",
+        "pictures": "屏幕截图",
+        "drawings": "示意图"
+      },
+      "names": {
+        "presence": "存在",
+        "presence-thread": "消息，带球体",
+        "classic": "消息",
+        "focus": "每屏一个回答"
+      },
+      "hints": {
+        "presence": "球体，每次显示一个回答。一旦有回答，球体会缩小到顶部。",
+        "presence-thread": "像即时通讯应用中的对话，顶部有一个小球体显示其状态。",
+        "classic": "像即时通讯应用中的对话，占据整个屏幕。无球体。",
+        "focus": "整个屏幕显示一个回答。滑动可进入主题的下一个问题或上一个问题。"
+      },
+      "sameAs": "在宽屏上的设置，在手机上会显示为“{name}”。",
+      "follow": "与宽屏相同",
+      "sphere": "球体",
+      "preview": "实时操作预览"
     },
     "steered": "已添加指令。Bragnan 将予以考虑。",
     "makeApp": {
@@ -13545,6 +13929,38 @@
       "none": "このリクエストには回答がありません。",
       "full": "全画面"
     },
+    "thread": {
+      "reading": "以前の質問を読み込んでいます…",
+      "notRead": "以前の質問を読み込めませんでした。",
+      "again": "再試行"
+    },
+    "layout": {
+      "label": "ホーム画面のレイアウト",
+      "current": "現在",
+      "choose": "選択",
+      "change": "変更",
+      "looks": {
+        "label": "表示方法",
+        "pictures": "スクリーンショット",
+        "drawings": "イラスト"
+      },
+      "names": {
+        "presence": "プレゼンス",
+        "presence-thread": "メッセージ（球体付き）",
+        "classic": "メッセージ",
+        "focus": "1画面に1つの回答"
+      },
+      "hints": {
+        "presence": "球体と、一度に1つの回答が表示されます。回答があると、球体は上部に小さく表示されます。",
+        "presence-thread": "メッセージアプリのような会話表示で、上部に小さな球体が動作状況を示します。",
+        "classic": "メッセージアプリのような会話表示が画面全体に表示されます。球体はありません。",
+        "focus": "画面全体に1つの回答が表示されます。スワイプでトピックの次の質問や前の質問に移動します。"
+      },
+      "sameAs": "ワイド画面での設定は、スマートフォンでは「{name}」になります。",
+      "follow": "ワイド画面と同じ",
+      "sphere": "スフィア",
+      "preview": "動作のライブ表示"
+    },
     "steered": "指示が追加されました。Bragnan が考慮します。",
     "makeApp": {
       "title": "これをアプリにする",
@@ -14646,6 +15062,38 @@
       "failed": "복사하지 못했습니다. 텍스트를 선택해 직접 복사하세요.",
       "none": "이 요청에 대한 답변이 없습니다.",
       "full": "전체 화면"
+    },
+    "thread": {
+      "reading": "이전 질문 읽는 중…",
+      "notRead": "이전 질문을 읽을 수 없습니다.",
+      "again": "다시 시도"
+    },
+    "layout": {
+      "label": "홈 화면 배열",
+      "current": "현재",
+      "choose": "선택",
+      "change": "변경",
+      "looks": {
+        "label": "표시 방식",
+        "pictures": "스크린샷",
+        "drawings": "그림"
+      },
+      "names": {
+        "presence": "프레즌스",
+        "presence-thread": "메시지(구체 포함)",
+        "classic": "메시지",
+        "focus": "화면당 하나의 답변"
+      },
+      "hints": {
+        "presence": "구체와 한 번에 하나의 답변이 표시됩니다. 답변이 있으면 구체가 상단에 작게 나타납니다.",
+        "presence-thread": "메시징 앱처럼 대화가 표시되며, 상단에 작은 구체가 현재 상태를 알려줍니다.",
+        "classic": "메시징 앱처럼 전체 화면에 대화가 표시됩니다. 구체는 없습니다.",
+        "focus": "전체 화면에 하나의 답변이 표시됩니다. 스와이프하여 주제의 다음 질문이나 이전 질문으로 이동합니다."
+      },
+      "sameAs": "와이드 스크린에서 설정한 내용이 휴대폰에서는 “{name}”으로 표시됩니다.",
+      "follow": "와이드 스크린과 동일",
+      "sphere": "구체",
+      "preview": "수행 중인 작업의 실시간 보기"
     },
     "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
     "makeApp": {
@@ -15749,6 +16197,38 @@
       "none": "هذا الطلب ليس له إجابة.",
       "full": "ملء الشاشة"
     },
+    "thread": {
+      "reading": "جارٍ قراءة الأسئلة السابقة…",
+      "notRead": "تعذرت قراءة الأسئلة السابقة.",
+      "again": "حاول مرة أخرى"
+    },
+    "layout": {
+      "label": "ترتيب الشاشة الرئيسية",
+      "current": "الحالي",
+      "choose": "اختر",
+      "change": "تغيير",
+      "looks": {
+        "label": "طريقة العرض",
+        "pictures": "لقطات الشاشة",
+        "drawings": "رسوم"
+      },
+      "names": {
+        "presence": "الحضور",
+        "presence-thread": "الرسائل، مع الكرة",
+        "classic": "الرسائل",
+        "focus": "إجابة واحدة لكل شاشة"
+      },
+      "hints": {
+        "presence": "الكرة، وإجابة واحدة في كل مرة. بمجرد وجود إجابة، تصبح الكرة صغيرة في الأعلى.",
+        "presence-thread": "المحادثة كما في تطبيق مراسلة، مع كرة صغيرة في الأعلى توضح ما تفعله.",
+        "classic": "المحادثة كما في تطبيق مراسلة، على كامل الشاشة. لا توجد كرة.",
+        "focus": "إجابة واحدة على كامل الشاشة. اسحب للانتقال إلى السؤال التالي من الموضوع، أو إلى السؤال السابق."
+      },
+      "sameAs": "ما لديك على شاشة عريضة يعطي “{name}” على الهاتف.",
+      "follow": "نفس ما على الشاشة العريضة",
+      "sphere": "الكرة",
+      "preview": "عرض مباشر لما يفعله"
+    },
     "steered": "تمت إضافة التعليمات. سيراعيها Bragnan.",
     "makeApp": {
       "title": "إنشاء تطبيق من هذا",
@@ -16850,6 +17330,38 @@
       "failed": "कॉपी नहीं हो सका। टेक्स्ट चुनें और खुद कॉपी करें।",
       "none": "इस अनुरोध का कोई उत्तर नहीं है।",
       "full": "पूर्ण स्क्रीन"
+    },
+    "thread": {
+      "reading": "पिछले प्रश्न पढ़े जा रहे हैं…",
+      "notRead": "पिछले प्रश्न नहीं पढ़े जा सके।",
+      "again": "पुनः प्रयास करें"
+    },
+    "layout": {
+      "label": "होम स्क्रीन की व्यवस्था",
+      "current": "वर्तमान",
+      "choose": "चुनें",
+      "change": "बदलें",
+      "looks": {
+        "label": "कैसे दिखाएँ",
+        "pictures": "स्क्रीनशॉट",
+        "drawings": "चित्रांकन"
+      },
+      "names": {
+        "presence": "उपस्थिति",
+        "presence-thread": "गोले के साथ संदेश",
+        "classic": "संदेश",
+        "focus": "प्रति स्क्रीन एक उत्तर"
+      },
+      "hints": {
+        "presence": "गोला, और एक बार में एक उत्तर। जब कोई उत्तर होता है, तो गोला शीर्ष पर एक छोटा गोला बन जाता है।",
+        "presence-thread": "मैसेजिंग ऐप की तरह बातचीत, शीर्ष पर एक छोटे गोले के साथ जो बताता है कि वह क्या कर रहा है।",
+        "classic": "मैसेजिंग ऐप की तरह बातचीत, पूरी स्क्रीन पर। कोई गोला नहीं।",
+        "focus": "पूरी स्क्रीन पर एक उत्तर। विषय के अगले प्रश्न पर जाने के लिए स्वाइप करें, या पिछले पर।"
+      },
+      "sameAs": "चौड़ी स्क्रीन पर जो आपके पास है, वह फ़ोन पर “{name}” देता है।",
+      "follow": "चौड़ी स्क्रीन के समान",
+      "sphere": "गोला",
+      "preview": "यह क्या करता है इसका लाइव दृश्य"
     },
     "steered": "निर्देश जोड़ा गया। Bragnan इसे ध्यान में रखेगा।",
     "makeApp": {
@@ -17953,6 +18465,38 @@
       "none": "Bu sorğunun cavabı yoxdur.",
       "full": "Tam ekran"
     },
+    "thread": {
+      "reading": "Əvvəlki suallar oxunur…",
+      "notRead": "Əvvəlki suallar oxuna bilmədi.",
+      "again": "Yenidən cəhd edin"
+    },
+    "layout": {
+      "label": "Ana ekranın düzülüşü",
+      "current": "Cari",
+      "choose": "Seç",
+      "change": "Dəyiş",
+      "looks": {
+        "label": "Necə göstərilir",
+        "pictures": "Ekran görüntüləri",
+        "drawings": "Çizgilər"
+      },
+      "names": {
+        "presence": "Varlıq",
+        "presence-thread": "Mesajlar, sfera ilə",
+        "classic": "Mesajlar",
+        "focus": "Hər ekranda bir cavab"
+      },
+      "hints": {
+        "presence": "Sfera və bir dəfəyə bir cavab. Cavab olduqda, sfera yuxarıda kiçik olur.",
+        "presence-thread": "Mesajlaşma tətbiqindəki kimi söhbət, yuxarıda nə etdiyini deyən kiçik bir sfera ilə.",
+        "classic": "Mesajlaşma tətbiqindəki kimi söhbət, bütün ekran üzərində. Sfera yoxdur.",
+        "focus": "Bütün ekran üzərində bir cavab. Mövzunun növbəti sualına və ya əvvəlkinə keçmək üçün sürüşdürün."
+      },
+      "sameAs": "Geniş ekranda olan, telefonda “{name}” verir.",
+      "follow": "Geniş ekrandakı ilə eyni",
+      "sphere": "Kürə",
+      "preview": "Etdiklərinin canlı görünüşü"
+    },
     "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
     "makeApp": {
       "title": "Bundan tətbiq yarat",
@@ -19054,6 +19598,38 @@
       "failed": "Չհաջողվեց պատճենել։ Ընտրեք տեքստը և պատճենեք ինքներդ։",
       "none": "Այս հարցումը պատասխան չունի։",
       "full": "Լիաէկրան"
+    },
+    "thread": {
+      "reading": "Ընթերցվում են ավելի վաղ տրված հարցերը…",
+      "notRead": "Ավելի վաղ տրված հարցերը հնարավոր չեղավ կարդալ։",
+      "again": "Կրկին փորձել"
+    },
+    "layout": {
+      "label": "Գլխավոր էկրանի դասավորությունը",
+      "current": "Ընթացիկ",
+      "choose": "Ընտրել",
+      "change": "Փոխել",
+      "looks": {
+        "label": "Ինչպես են ցուցադրվում",
+        "pictures": "Էկրանի պատկերներ",
+        "drawings": "Գծանկարներ"
+      },
+      "names": {
+        "presence": "Ներկայություն",
+        "presence-thread": "Հաղորդագրություններ, գնդով",
+        "classic": "Հաղորդագրություններ",
+        "focus": "Մեկ պատասխան մեկ էկրանին"
+      },
+      "hints": {
+        "presence": "Գունդը, և մեկ պատասխան միաժամանակ։ Երբ պատասխան կա, գունդը փոքր է և գտնվում է վերևում։",
+        "presence-thread": "Զրույցը ինչպես հաղորդագրությունների հավելվածում, վերևում փոքր գնդով, որը ցույց է տալիս, թե ինչ է անում։",
+        "classic": "Զրույցը ինչպես հաղորդագրությունների հավելվածում, ամբողջ էկրանով։ Գունդ չկա։",
+        "focus": "Մեկ պատասխան ամբողջ էկրանով։ Սահեցրեք՝ թեմայի հաջորդ հարցին կամ նախորդին անցնելու համար։"
+      },
+      "sameAs": "Այն, ինչ ունեք լայն էկրանին, հեռախոսի վրա տալիս է «{name}»։",
+      "follow": "Նույնը, ինչ լայն էկրանին",
+      "sphere": "Գունդ",
+      "preview": "Կենդանի տեսք, թե ինչ է անում"
     },
     "steered": "Հրահանգն ավելացված է։ Bragnan-ը հաշվի կառնի այն։",
     "makeApp": {
@@ -20157,6 +20733,38 @@
       "none": "ამ მოთხოვნას პასუხი არ აქვს.",
       "full": "სრული ეკრანი"
     },
+    "thread": {
+      "reading": "წინა კითხვების წაკითხვა…",
+      "notRead": "წინა კითხვების წაკითხვა ვერ მოხერხდა.",
+      "again": "ხელახლა ცდა"
+    },
+    "layout": {
+      "label": "მთავარი ეკრანის განლაგება",
+      "current": "მიმდინარე",
+      "choose": "არჩევა",
+      "change": "შეცვლა",
+      "looks": {
+        "label": "როგორ ჩანს",
+        "pictures": "ეკრანის სურათები",
+        "drawings": "ნახატები"
+      },
+      "names": {
+        "presence": "ყოფნა",
+        "presence-thread": "შეტყობინებები, სფეროთი",
+        "classic": "შეტყობინებები",
+        "focus": "ერთი პასუხი თითო ეკრანზე"
+      },
+      "hints": {
+        "presence": "სფერო, და ერთი პასუხი ერთ ჯერზე. როგორც კი პასუხი გამოჩნდება, სფერო პატარა ხდება ზევით.",
+        "presence-thread": "საუბარი, როგორც მესინჯერში, ზევით პატარა სფეროთი, რომელიც აჩვენებს რას აკეთებს.",
+        "classic": "საუბარი, როგორც მესინჯერში, მთელ ეკრანზე. სფეროს გარეშე.",
+        "focus": "ერთი პასუხი მთელ ეკრანზე. გადაფურცლეთ თემის შემდეგ კითხვაზე გადასასვლელად ან წინაზე დასაბრუნებლად."
+      },
+      "sameAs": "რაც გაქვთ ფართო ეკრანზე, იძლევა „{name}“-ს ტელეფონზე.",
+      "follow": "იგივე, რაც ფართო ეკრანზე",
+      "sphere": "სფერო",
+      "preview": "ცოცხალი ხედი იმისა, რასაც აკეთებს"
+    },
     "steered": "ინსტრუქცია დამატებულია. Bragnan გაითვალისწინებს.",
     "makeApp": {
       "title": "ამისგან აპის შექმნა",
@@ -21258,6 +21866,38 @@
       "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
       "none": "Bu isteğin cevabı yok.",
       "full": "Tam ekran"
+    },
+    "thread": {
+      "reading": "Önceki sorular okunuyor…",
+      "notRead": "Önceki sorular okunamadı.",
+      "again": "Tekrar deneyin"
+    },
+    "layout": {
+      "label": "Ana ekranın düzeni",
+      "current": "Mevcut",
+      "choose": "Seçin",
+      "change": "Değiştirin",
+      "looks": {
+        "label": "Nasıl gösterilir",
+        "pictures": "Ekran görüntüleri",
+        "drawings": "Çizimler"
+      },
+      "names": {
+        "presence": "Varlık",
+        "presence-thread": "Küre ile mesajlar",
+        "classic": "Mesajlar",
+        "focus": "Ekran başına bir yanıt"
+      },
+      "hints": {
+        "presence": "Küre ve her seferinde bir yanıt. Bir yanıt olduğunda, küre üstte küçük bir küre haline gelir.",
+        "presence-thread": "Bir mesajlaşma uygulamasındaki gibi sohbet, üstte ne yaptığını söyleyen küçük bir küre ile.",
+        "classic": "Bir mesajlaşma uygulamasındaki gibi sohbet, tüm ekranı kaplar. Küre yok.",
+        "focus": "Tüm ekranı kaplayan bir yanıt. Konunun bir sonraki sorusuna veya bir öncekine geçmek için kaydırın."
+      },
+      "sameAs": "Geniş ekranda sahip olduğunuz şey, telefonda “{name}” olarak karşınıza çıkar.",
+      "follow": "Geniş ekrandakiyle aynı",
+      "sphere": "Küre",
+      "preview": "Yaptıklarının canlı görünümü"
     },
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
     "makeApp": {
@@ -22361,6 +23001,38 @@
       "none": "У этого запроса нет ответа.",
       "full": "Полный экран"
     },
+    "thread": {
+      "reading": "Чтение предыдущих вопросов…",
+      "notRead": "Не удалось прочитать предыдущие вопросы.",
+      "again": "Попробовать снова"
+    },
+    "layout": {
+      "label": "Расположение главного экрана",
+      "current": "Текущее",
+      "choose": "Выбрать",
+      "change": "Изменить",
+      "looks": {
+        "label": "Как показывать",
+        "pictures": "Снимки экрана",
+        "drawings": "Рисунки"
+      },
+      "names": {
+        "presence": "Присутствие",
+        "presence-thread": "Сообщения со сферой",
+        "classic": "Сообщения",
+        "focus": "Один ответ на экран"
+      },
+      "hints": {
+        "presence": "Сфера и один ответ за раз. Когда появляется ответ, сфера становится маленькой вверху.",
+        "presence-thread": "Беседа как в мессенджере, с маленькой сферой вверху, которая показывает, что она делает.",
+        "classic": "Беседа как в мессенджере, на весь экран. Без сферы.",
+        "focus": "Один ответ на весь экран. Свайпните, чтобы перейти к следующему вопросу темы или к предыдущему."
+      },
+      "sameAs": "То, что у вас на широком экране, даёт «{name}» на телефоне.",
+      "follow": "То же, что и на широком экране",
+      "sphere": "Сфера",
+      "preview": "Просмотр в реальном времени того, что она делает"
+    },
     "steered": "Инструкция добавлена. Bragnan учтет её.",
     "makeApp": {
       "title": "Сделать из этого приложение",
@@ -23462,6 +24134,38 @@
       "failed": "Не вдалося скопіювати. Виділіть текст і скопіюйте його вручну.",
       "none": "Цей запит не має відповіді.",
       "full": "Повний екран"
+    },
+    "thread": {
+      "reading": "Читання попередніх запитань…",
+      "notRead": "Попередні запитання не вдалося прочитати.",
+      "again": "Спробувати знову"
+    },
+    "layout": {
+      "label": "Розташування головного екрана",
+      "current": "Поточне",
+      "choose": "Вибрати",
+      "change": "Змінити",
+      "looks": {
+        "label": "Як показувати",
+        "pictures": "Знімки екрана",
+        "drawings": "Малюнки"
+      },
+      "names": {
+        "presence": "Присутність",
+        "presence-thread": "Повідомлення зі сферою",
+        "classic": "Повідомлення",
+        "focus": "Одна відповідь на екран"
+      },
+      "hints": {
+        "presence": "Сфера та одна відповідь за раз. Коли з’являється відповідь, сфера стає маленькою вгорі.",
+        "presence-thread": "Розмова, як у месенджері, з маленькою сферою вгорі, яка показує, що вона робить.",
+        "classic": "Розмова, як у месенджері, на весь екран. Без сфери.",
+        "focus": "Одна відповідь на весь екран. Проведіть пальцем, щоб перейти до наступного запитання теми або до попереднього."
+      },
+      "sameAs": "Те, що ви маєте на широкому екрані, дає «{name}» на телефоні.",
+      "follow": "Те саме, що на широкому екрані",
+      "sphere": "Сфера",
+      "preview": "Живий перегляд того, що вона робить"
     },
     "steered": "Інструкцію додано. Bragnan врахує її.",
     "makeApp": {

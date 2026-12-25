@@ -432,8 +432,9 @@
     },
     "layout": {
       "about": "Endast hemskärmen ändras. Telefonens webbläsare är ordnad på samma sätt.",
-      "sphereHelp": "Den finns där eller inte som arrangemanget har det. Du kan ta bort den, eller ha en liten där det inte finns någon.",
-      "previewHelp": "Medan Bragnan arbetar ser du vad den gör: söker, skriver, skickar… Din telefon ritar det, inte servern."
+      "sphereHelp": "Sfären finns där eller inte, beroende på arrangemanget. Du kan ta bort den, eller ha en liten där det inte finns någon.",
+      "previewHelp": "Medan Bragnan arbetar ser du vad den gör: söker, skriver, skickar… Din telefon ritar det, inte servern.",
+      "enlarge": "Se större"
     }
   },
   "filed": {

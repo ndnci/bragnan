@@ -432,8 +432,9 @@
     },
     "layout": {
       "about": "Bare startskjermen endres. Nettleseren på en telefon er ordnet på samme måte.",
-      "sphereHelp": "Den er der eller ikke, slik oppsettet har det. Du kan fjerne den, eller ha en liten der det ikke er noen.",
-      "previewHelp": "Mens Bragnan jobber, ser du hva den gjør: søker, skriver, sender… Telefonen din tegner det, ikke serveren."
+      "sphereHelp": "Sfæren er der eller ikke, alt etter oppsettet. Du kan fjerne den, eller ha en liten der det ikke er noen.",
+      "previewHelp": "Mens Bragnan jobber, ser du hva den gjør: søker, skriver, sender… Telefonen din tegner det, ikke serveren.",
+      "enlarge": "Se større"
     }
   },
   "filed": {

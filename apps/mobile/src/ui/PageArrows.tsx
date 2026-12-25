@@ -60,7 +60,14 @@ export function PageArrows({
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 14, paddingBottom: 10 },
-  arrow: { width: 34, height: 34, borderWidth: 1, borderRadius: 17, alignItems: "center", justifyContent: "center" },
+  arrow: {
+    width: 34,
+    height: 34,
+    borderWidth: 1,
+    borderRadius: 17,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   turned: { transform: [{ scaleX: -1 }] },
   at: { fontSize: 13.5, minWidth: 48, textAlign: "center" },
 });
