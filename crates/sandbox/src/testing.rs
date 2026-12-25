@@ -22,8 +22,11 @@ pub fn image() -> String {
     std::env::var("BRAGNAN_TEST_SANDBOX_IMAGE").unwrap_or_else(|_| "bragnan-sandbox-runtime:dev".into())
 }
 
-/// Builds an image of the repository when the engine does not have it.
+/// Builds an image of the repository when the engine does not have it. One at a time: tests that run side by side
+/// and need the same one wait for the first, instead of each downloading it.
 async fn build_when_missing(docker: &Docker, image: &str, dockerfile: &str) {
+    static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+    let _turn = ONE_AT_A_TIME.lock().await;
     docker
         .ping()
         .await
