@@ -29420,6 +29420,82 @@
         }
       }
     },
+    "/api/v1/voice/wake": {
+      "get": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "The phrase that wakes Bragnan. Whether a device listens for it is chosen on that device.",
+        "operationId": "getWakePhrase",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WakeDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Keeps the phrase and its sounds, heard on one of the person's devices, for all of them.",
+        "operationId": "setWakePhrase",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WakePhrase"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WakeDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Forgets the phrase: no device listens any more.",
+        "operationId": "forgetWakePhrase",
+        "responses": {
+          "204": {}
+        }
+      }
+    },
     "/api/v1/ways-out": {
       "get": {
         "tags": [
@@ -53765,6 +53841,14 @@
           }
         }
       },
+      "Sensitivity": {
+        "type": "string",
+        "enum": [
+          "low",
+          "normal",
+          "high"
+        ]
+      },
       "SentFileDto": {
         "type": "object",
         "description": "A file sent with a request.",
@@ -59529,6 +59613,57 @@
             }
           }
         ]
+      },
+      "WakeDto": {
+        "type": "object",
+        "required": [
+          "allowed"
+        ],
+        "properties": {
+          "allowed": {
+            "type": "boolean",
+            "description": "Whether this instance lets devices listen for a phrase."
+          },
+          "phrase": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WakePhrase",
+                "description": "The person's phrase; none until they said it on one of their devices."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "WakePhrase": {
+        "type": "object",
+        "required": [
+          "phrase",
+          "sounds",
+          "model",
+          "sensitivity"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "The model that heard them."
+          },
+          "phrase": {
+            "type": "string"
+          },
+          "sensitivity": {
+            "$ref": "#/components/schemas/Sensitivity"
+          },
+          "sounds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One line per way of saying it: the sounds the engine heard, separated by spaces."
+          }
+        }
       },
       "WayOut": {
         "type": "object",

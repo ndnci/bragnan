@@ -570,6 +570,68 @@
       },
       "choose": "Choose another model"
     },
+    "wake": {
+      "title": "Wake Bragnan by voice",
+      "intro": "Say “{phrase}” while Bragnan is open on this device: it listens, does what you ask and reads its answer to you, without touching anything.",
+      "quoted": "“{phrase}”",
+      "choose": "Choose my phrase",
+      "another": "Choose another phrase",
+      "forget": "Forget my phrase",
+      "forgetConfirm": "Forget your phrase? None of your devices listens for it any more.",
+      "onDevice": "The microphone is listened to on this device only: nothing you say is sent or kept until the phrase is heard.",
+      "privacy": "Bragnan keeps your phrase and the sounds it is made of, for your other devices; never a recording. It knows the sounds of English best: in another language, a phrase of several clear syllables works better.",
+      "notAllowed": "Not available: an administrator turned off listening for a phrase on this instance.",
+      "settings": "Settings",
+      "pause": "Stop listening for now",
+      "resume": "Listen again",
+      "tryAgain": "Try again",
+      "sensitivity": {
+        "label": "How easily it wakes",
+        "low": "Rarely by mistake",
+        "normal": "Balanced",
+        "high": "At the slightest call",
+        "lowHint": "Almost nothing else wakes it. You may have to say the phrase twice, or speak closer.",
+        "normalHint": "Right for most rooms.",
+        "highHint": "Heard from further away and in noise. Something else may wake it from time to time."
+      },
+      "setup": {
+        "title": "Your phrase",
+        "phrase": "The phrase that wakes Bragnan",
+        "phraseHint": "Two or three words that you do not say otherwise, with clear syllables.",
+        "problem": {
+          "short": "Too short: everyday words would wake it. Add a word.",
+          "long": "Too long to be said in one go.",
+          "characters": "Use only letters, numbers and simple punctuation."
+        },
+        "plan": "You say it a few times so that Bragnan learns how you say it, then it proves that it hears it, and nothing else.",
+        "start": "Start",
+        "steps": {
+          "learn": "Say your phrase in your usual voice, then wait for the next mark.",
+          "try": "Say it again. It has to be recognized every time, without a miss.",
+          "other": "Now say anything else, or read this aloud. Nothing of it may wake Bragnan."
+        },
+        "other": "This morning I made coffee, then I looked at the weather. The shop opens at nine, so there is still time to go through the garden, call a friend and take the long way round by the river.",
+        "count": "{count} of {times}",
+        "waiting": "Waiting for your voice",
+        "hearing": "Somebody is speaking",
+        "change": "Change the phrase",
+        "note": {
+          "unclear": "That was too short or too faint. Speak a little louder, close to the microphone.",
+          "missed": "Not recognized. That way of saying it is learned too: say it again.",
+          "hard": "This phrase is hard to recognize. Another one, longer or with clearer syllables, will work better.",
+          "confused": "Something else was taken for your phrase, so what sounded like it was set aside. Say your phrase again. If this comes back, choose a longer one.",
+          "silent": "Nothing was heard. Read the text aloud, or talk about anything."
+        },
+        "done": "Done: this device now listens for “{phrase}”. Say it, wait for the two notes, then speak."
+      },
+      "state": {
+        "starting": "Getting ready to listen",
+        "watching": "Listening for “{phrase}”",
+        "resting": "Listening for “{phrase}” again in a moment",
+        "paused": "Not listening for “{phrase}”",
+        "trouble": "Cannot listen for “{phrase}”"
+      }
+    },
     "voice": {
       "conversation": "Keep the conversation going",
       "conversationHint": "After an answer is read, the microphone opens again and what you say is sent. Say nothing to stop.",
@@ -1609,6 +1671,68 @@
         "with": "Demander à {model}"
       },
       "choose": "Choisir un autre modèle"
+    },
+    "wake": {
+      "title": "Réveiller Bragnan par la voix",
+      "intro": "Dites « {phrase} » pendant que Bragnan est ouvert sur cet appareil : il écoute, fait ce que vous demandez et vous lit sa réponse, sans rien toucher.",
+      "quoted": "« {phrase} »",
+      "choose": "Choisir ma phrase",
+      "another": "Choisir une autre phrase",
+      "forget": "Oublier ma phrase",
+      "forgetConfirm": "Oublier votre phrase ? Aucun de vos appareils ne l’écoute plus.",
+      "onDevice": "Le microphone n’est écouté que sur cet appareil : rien de ce que vous dites n’est envoyé ni conservé jusqu’à ce que la phrase soit entendue.",
+      "privacy": "Bragnan conserve votre phrase et les sons qui la composent, pour vos autres appareils ; jamais d’enregistrement. Il connaît le mieux les sons de l’anglais : dans une autre langue, une phrase de plusieurs syllabes claires fonctionne mieux.",
+      "notAllowed": "Non disponible : un administrateur a désactivé l’écoute d’une phrase sur cette instance.",
+      "settings": "Réglages",
+      "pause": "Arrêter d’écouter pour l’instant",
+      "resume": "Écouter à nouveau",
+      "tryAgain": "Réessayer",
+      "sensitivity": {
+        "label": "Sensibilité au réveil",
+        "low": "Rarement par erreur",
+        "normal": "Équilibré",
+        "high": "Au moindre appel",
+        "lowHint": "Presque rien d’autre ne le réveille. Vous devrez peut-être dire la phrase deux fois, ou parler plus près.",
+        "normalHint": "Idéal pour la plupart des pièces.",
+        "highHint": "Entendu de plus loin et dans le bruit. Quelque chose d’autre peut le réveiller de temps en temps."
+      },
+      "setup": {
+        "title": "Votre phrase",
+        "phrase": "La phrase qui réveille Bragnan",
+        "phraseHint": "Deux ou trois mots que vous ne dites pas autrement, avec des syllabes claires.",
+        "problem": {
+          "short": "Trop courte : des mots courants la réveilleraient. Ajoutez un mot.",
+          "long": "Trop longue pour être dite d’un seul coup.",
+          "characters": "Utilisez uniquement des lettres, des chiffres et une ponctuation simple."
+        },
+        "plan": "Vous la dites quelques fois pour que Bragnan apprenne comment vous la dites, puis il prouve qu’il l’entend, et rien d’autre.",
+        "start": "Commencer",
+        "steps": {
+          "learn": "Dites votre phrase avec votre voix habituelle, puis attendez le repère suivant.",
+          "try": "Dites-la à nouveau. Elle doit être reconnue à chaque fois, sans erreur.",
+          "other": "Maintenant, dites autre chose, ou lisez ceci à voix haute. Rien de cela ne doit réveiller Bragnan."
+        },
+        "other": "Ce matin, j’ai fait du café, puis j’ai regardé la météo. Le magasin ouvre à neuf heures, il y a donc encore le temps de traverser le jardin, d’appeler un ami et de prendre le chemin le plus long par la rivière.",
+        "count": "{count} sur {times}",
+        "waiting": "En attente de votre voix",
+        "hearing": "Quelqu’un parle",
+        "change": "Changer la phrase",
+        "note": {
+          "unclear": "C’était trop court ou trop faible. Parlez un peu plus fort, près du microphone.",
+          "missed": "Non reconnue. Cette façon de la dire est aussi apprise : dites-la à nouveau.",
+          "hard": "Cette phrase est difficile à reconnaître. Une autre, plus longue ou avec des syllabes plus claires, fonctionnera mieux.",
+          "confused": "Quelque chose d’autre a été pris pour votre phrase, donc ce qui y ressemblait a été mis de côté. Dites votre phrase à nouveau. Si cela se reproduit, choisissez-en une plus longue.",
+          "silent": "Rien n’a été entendu. Lisez le texte à voix haute, ou parlez de n’importe quoi."
+        },
+        "done": "Terminé : cet appareil écoute maintenant « {phrase} ». Dites-la, attendez les deux notes, puis parlez."
+      },
+      "state": {
+        "starting": "Préparation à l’écoute",
+        "watching": "À l’écoute de « {phrase} »",
+        "resting": "À l’écoute de « {phrase} » à nouveau dans un instant",
+        "paused": "Pas à l’écoute de « {phrase} »",
+        "trouble": "Impossible d’écouter « {phrase} »"
+      }
     },
     "voice": {
       "conversation": "Poursuivre la conversation",
@@ -2650,6 +2774,68 @@
       },
       "choose": "Elegir otro modelo"
     },
+    "wake": {
+      "title": "Despertar a Bragnan por voz",
+      "intro": "Di «{phrase}» mientras Bragnan esté abierto en este dispositivo: escucha, hace lo que pides y te lee su respuesta, sin tocar nada.",
+      "quoted": "«{phrase}»",
+      "choose": "Elegir mi frase",
+      "another": "Elegir otra frase",
+      "forget": "Olvidar mi frase",
+      "forgetConfirm": "¿Olvidar tu frase? Ninguno de tus dispositivos la escuchará más.",
+      "onDevice": "El micrófono solo se escucha en este dispositivo: nada de lo que digas se envía o guarda hasta que se oye la frase.",
+      "privacy": "Bragnan guarda tu frase y los sonidos que la componen, para tus otros dispositivos; nunca una grabación. Conoce mejor los sonidos del inglés: en otro idioma, una frase de varias sílabas claras funciona mejor.",
+      "notAllowed": "No disponible: un administrador desactivó la escucha de una frase en esta instancia.",
+      "settings": "Ajustes",
+      "pause": "Dejar de escuchar por ahora",
+      "resume": "Escuchar de nuevo",
+      "tryAgain": "Intentar de nuevo",
+      "sensitivity": {
+        "label": "Con qué facilidad se despierta",
+        "low": "Rara vez por error",
+        "normal": "Equilibrado",
+        "high": "Al más mínimo llamado",
+        "lowHint": "Casi nada más lo despierta. Puede que tengas que decir la frase dos veces, o hablar más cerca.",
+        "normalHint": "Adecuado para la mayoría de las habitaciones.",
+        "highHint": "Se oye desde más lejos y con ruido. Algo más puede despertarlo de vez en cuando."
+      },
+      "setup": {
+        "title": "Tu frase",
+        "phrase": "La frase que despierta a Bragnan",
+        "phraseHint": "Dos o tres palabras que no digas de otra forma, con sílabas claras.",
+        "problem": {
+          "short": "Demasiado corta: palabras cotidianas la despertarían. Añade una palabra.",
+          "long": "Demasiado larga para decirla de una vez.",
+          "characters": "Usa solo letras, números y puntuación simple."
+        },
+        "plan": "La dices unas cuantas veces para que Bragnan aprenda cómo la dices, luego demuestra que la oye, y nada más.",
+        "start": "Comenzar",
+        "steps": {
+          "learn": "Di tu frase con tu voz habitual, luego espera la siguiente marca.",
+          "try": "Dila de nuevo. Tiene que ser reconocida cada vez, sin fallo.",
+          "other": "Ahora di cualquier otra cosa, o lee esto en voz alta. Nada de ello debe despertar a Bragnan."
+        },
+        "other": "Esta mañana hice café, luego miré el tiempo. La tienda abre a las nueve, así que todavía hay tiempo para atravesar el jardín, llamar a un amigo y tomar el camino largo junto al río.",
+        "count": "{count} de {times}",
+        "waiting": "Esperando tu voz",
+        "hearing": "Alguien está hablando",
+        "change": "Cambiar la frase",
+        "note": {
+          "unclear": "Eso fue demasiado corto o demasiado débil. Habla un poco más alto, cerca del micrófono.",
+          "missed": "No reconocido. Esa forma de decirlo también se aprende: dilo de nuevo.",
+          "hard": "Esta frase es difícil de reconocer. Otra, más larga o con sílabas más claras, funcionará mejor.",
+          "confused": "Se tomó otra cosa por tu frase, así que lo que sonó como ella se dejó de lado. Di tu frase de nuevo. Si esto vuelve a suceder, elige una más larga.",
+          "silent": "No se escuchó nada. Lee el texto en voz alta, o habla de cualquier cosa."
+        },
+        "done": "Listo: este dispositivo ahora escucha «{phrase}». Dilo, espera las dos notas, luego habla."
+      },
+      "state": {
+        "starting": "Preparándose para escuchar",
+        "watching": "Escuchando «{phrase}»",
+        "resting": "Escuchando «{phrase}» de nuevo en un momento",
+        "paused": "No se escucha «{phrase}»",
+        "trouble": "No se puede escuchar «{phrase}»"
+      }
+    },
     "voice": {
       "conversation": "Seguir la conversación",
       "conversationHint": "Después de leer una respuesta, el micrófono se vuelve a abrir y lo que digas se envía. No digas nada para parar.",
@@ -3689,6 +3875,68 @@
         "with": "Chiedi a {model}"
       },
       "choose": "Scegli un altro modello"
+    },
+    "wake": {
+      "title": "Sveglia Bragnan con la voce",
+      "intro": "Pronuncia «{phrase}» mentre Bragnan è aperto su questo dispositivo: ascolta, esegue ciò che chiedi e legge la risposta, senza toccare nulla.",
+      "quoted": "«{phrase}»",
+      "choose": "Scegli la mia frase",
+      "another": "Scegli un'altra frase",
+      "forget": "Dimentica la mia frase",
+      "forgetConfirm": "Dimenticare la tua frase? Nessuno dei tuoi dispositivi la ascolta più.",
+      "onDevice": "Il microfono è ascoltato solo su questo dispositivo: nulla di ciò che dici viene inviato o conservato finché la frase non viene udita.",
+      "privacy": "Bragnan conserva la tua frase e i suoni di cui è composta, per i tuoi altri dispositivi; mai una registrazione. Conosce meglio i suoni dell'inglese: in un'altra lingua, una frase di diverse sillabe chiare funziona meglio.",
+      "notAllowed": "Non disponibile: un amministratore ha disattivato l'ascolto di una frase su questa istanza.",
+      "settings": "Impostazioni",
+      "pause": "Interrompi l'ascolto per ora",
+      "resume": "Ascolta di nuovo",
+      "tryAgain": "Riprova",
+      "sensitivity": {
+        "label": "Quanto facilmente si sveglia",
+        "low": "Raramente per errore",
+        "normal": "Equilibrato",
+        "high": "Al minimo richiamo",
+        "lowHint": "Quasi nient'altro lo sveglia. Potresti dover pronunciare la frase due volte o parlare più vicino.",
+        "normalHint": "Adatto per la maggior parte delle stanze.",
+        "highHint": "Sentito da più lontano e nel rumore. Qualcos'altro potrebbe svegliarlo di tanto in tanto."
+      },
+      "setup": {
+        "title": "La tua frase",
+        "phrase": "La frase che sveglia Bragnan",
+        "phraseHint": "Due o tre parole che non dici altrimenti, con sillabe chiare.",
+        "problem": {
+          "short": "Troppo corta: parole quotidiane la sveglierebbero. Aggiungi una parola.",
+          "long": "Troppo lunga per essere pronunciata in una volta sola.",
+          "characters": "Usa solo lettere, numeri e punteggiatura semplice."
+        },
+        "plan": "La pronunci alcune volte in modo che Bragnan impari come la dici, poi dimostra che la sente, e nient'altro.",
+        "start": "Inizia",
+        "steps": {
+          "learn": "Pronuncia la tua frase con la tua voce abituale, poi attendi il segno successivo.",
+          "try": "Ripetila. Deve essere riconosciuta ogni volta, senza errori.",
+          "other": "Ora pronuncia qualcos'altro, o leggi questo ad alta voce. Niente di ciò deve svegliare Bragnan."
+        },
+        "other": "Stamattina ho preparato il caffè, poi ho guardato il meteo. Il negozio apre alle nove, quindi c'è ancora tempo per attraversare il giardino, chiamare un amico e fare il giro lungo per il fiume.",
+        "count": "{count} di {times}",
+        "waiting": "In attesa della tua voce",
+        "hearing": "Qualcuno sta parlando",
+        "change": "Cambia la frase",
+        "note": {
+          "unclear": "Troppo breve o troppo debole. Parla un po' più forte, vicino al microfono.",
+          "missed": "Non riconosciuta. Anche quel modo di dirla viene appreso: dilla di nuovo.",
+          "hard": "Questa frase è difficile da riconoscere. Un'altra, più lunga o con sillabe più chiare, funzionerà meglio.",
+          "confused": "Qualcos'altro è stato scambiato per la tua frase, quindi ciò che sembrava simile è stato messo da parte. Ripeti la tua frase. Se questo si ripresenta, scegline una più lunga.",
+          "silent": "Non è stato udito nulla. Leggi il testo ad alta voce, o parla di qualsiasi cosa."
+        },
+        "done": "Fatto: questo dispositivo ora ascolta «{phrase}». Dilla, attendi i due toni, poi parla."
+      },
+      "state": {
+        "starting": "Preparazione all'ascolto",
+        "watching": "In ascolto di «{phrase}»",
+        "resting": "In ascolto di «{phrase}» tra un momento",
+        "paused": "Non in ascolto di «{phrase}»",
+        "trouble": "Impossibile ascoltare «{phrase}»"
+      }
     },
     "voice": {
       "conversation": "Continua la conversazione",
@@ -4730,6 +4978,68 @@
       },
       "choose": "Anderes Modell wählen"
     },
+    "wake": {
+      "title": "Bragnan per Sprache wecken",
+      "intro": "Sag „{phrase}“, während Bragnan auf diesem Gerät geöffnet ist: Es hört zu, tut, was du verlangst, und liest dir die Antwort vor – ganz ohne Berührung.",
+      "quoted": "„{phrase}“",
+      "choose": "Meinen Satz wählen",
+      "another": "Einen anderen Satz wählen",
+      "forget": "Meinen Satz vergessen",
+      "forgetConfirm": "Deinen Satz vergessen? Keines deiner Geräte horcht mehr darauf.",
+      "onDevice": "Das Mikrofon wird nur auf diesem Gerät abgehört: Nichts, was du sagst, wird gesendet oder gespeichert, bis der Satz gehört wird.",
+      "privacy": "Bragnan speichert deinen Satz und die darin enthaltenen Laute für deine anderen Geräte; niemals eine Aufnahme. Es versteht die Laute des Englischen am besten: In einer anderen Sprache funktioniert ein Satz mit mehreren deutlichen Silben besser.",
+      "notAllowed": "Nicht verfügbar: Ein Administrator hat das Horchen auf einen Satz in dieser Instanz deaktiviert.",
+      "settings": "Einstellungen",
+      "pause": "Horchen vorerst beenden",
+      "resume": "Wieder horchen",
+      "tryAgain": "Erneut versuchen",
+      "sensitivity": {
+        "label": "Wie leicht es aufwacht",
+        "low": "Selten versehentlich",
+        "normal": "Ausgewogen",
+        "high": "Beim leisesten Ruf",
+        "lowHint": "Fast nichts anderes weckt es. Möglicherweise musst du den Satz zweimal sagen oder näher sprechen.",
+        "normalHint": "Geeignet für die meisten Räume.",
+        "highHint": "Wird aus größerer Entfernung und bei Lärm gehört. Gelegentlich kann etwas anderes es wecken."
+      },
+      "setup": {
+        "title": "Dein Satz",
+        "phrase": "Der Satz, der Bragnan weckt",
+        "phraseHint": "Zwei oder drei Wörter, die du sonst nicht sagst, mit deutlichen Silben.",
+        "problem": {
+          "short": "Zu kurz: Alltagswörter würden es wecken. Füge ein Wort hinzu.",
+          "long": "Zu lang, um in einem Zug gesagt zu werden.",
+          "characters": "Verwende nur Buchstaben, Zahlen und einfache Satzzeichen."
+        },
+        "plan": "Du sagst es ein paar Mal, damit Bragnan lernt, wie du es sagst, dann beweist es, dass es es hört und sonst nichts.",
+        "start": "Starten",
+        "steps": {
+          "learn": "Sag deinen Satz mit deiner normalen Stimme und warte dann auf die nächste Markierung.",
+          "try": "Sag es erneut. Es muss jedes Mal erkannt werden, ohne Fehlversuch.",
+          "other": "Sag jetzt etwas anderes oder lies dies laut vor. Nichts davon darf Bragnan wecken."
+        },
+        "other": "Heute Morgen habe ich Kaffee gemacht, dann habe ich nach dem Wetter gesehen. Der Laden öffnet um neun, also bleibt noch Zeit, durch den Garten zu gehen, einen Freund anzurufen und den langen Weg am Fluss entlang zu nehmen.",
+        "count": "{count} von {times}",
+        "waiting": "Warte auf deine Stimme",
+        "hearing": "Jemand spricht",
+        "change": "Den Satz ändern",
+        "note": {
+          "unclear": "Das war zu kurz oder zu leise. Sprich etwas lauter und nah am Mikrofon.",
+          "missed": "Nicht erkannt. Auch diese Aussprache wird gelernt: sag es noch einmal.",
+          "hard": "Dieser Satz ist schwer zu erkennen. Ein anderer, längerer oder mit deutlicheren Silben, funktioniert besser.",
+          "confused": "Etwas anderes wurde für deinen Satz gehalten, daher wurde das, was ähnlich klang, beiseitegelegt. Sag deinen Satz erneut. Wenn dies wiederholt auftritt, wähle einen längeren.",
+          "silent": "Es wurde nichts gehört. Lies den Text laut vor oder sprich über irgendetwas."
+        },
+        "done": "Fertig: Dieses Gerät horcht jetzt auf „{phrase}“. Sag es, warte auf die zwei Töne und sprich dann."
+      },
+      "state": {
+        "starting": "Bereite das Horchen vor",
+        "watching": "Horche auf „{phrase}“",
+        "resting": "Horche gleich wieder auf „{phrase}“",
+        "paused": "Horche nicht auf „{phrase}“",
+        "trouble": "Kann nicht auf „{phrase}“ horchen"
+      }
+    },
     "voice": {
       "conversation": "Unterhaltung fortsetzen",
       "conversationHint": "Nach dem Vorlesen einer Antwort öffnet sich das Mikrofon wieder und das Gesagte wird gesendet. Sag nichts, um aufzuhören.",
@@ -5769,6 +6079,68 @@
         "with": "Vraag het aan {model}"
       },
       "choose": "Kies een ander model"
+    },
+    "wake": {
+      "title": "Bragnan wakker maken met je stem",
+      "intro": "Zeg “{phrase}” terwijl Bragnan op dit apparaat geopend is: het luistert, doet wat je vraagt en leest het antwoord aan je voor, zonder iets aan te raken.",
+      "quoted": "“{phrase}”",
+      "choose": "Kies mijn zin",
+      "another": "Kies een andere zin",
+      "forget": "Vergeet mijn zin",
+      "forgetConfirm": "Je zin vergeten? Geen van je apparaten luistert er meer naar.",
+      "onDevice": "De microfoon wordt alleen op dit apparaat beluisterd: er wordt niets van wat je zegt verzonden of bewaard totdat de zin wordt gehoord.",
+      "privacy": "Bragnan bewaart je zin en de klanken waaruit deze bestaat, voor je andere apparaten; nooit een opname. Het kent de klanken van het Engels het beste: in een andere taal werkt een zin van meerdere duidelijke lettergrepen beter.",
+      "notAllowed": "Niet beschikbaar: een beheerder heeft het luisteren naar een zin op deze instantie uitgeschakeld.",
+      "settings": "Instellingen",
+      "pause": "Stop nu met luisteren",
+      "resume": "Luister opnieuw",
+      "tryAgain": "Probeer opnieuw",
+      "sensitivity": {
+        "label": "Hoe gemakkelijk het wakker wordt",
+        "low": "Zelden per ongeluk",
+        "normal": "Gebalanceerd",
+        "high": "Bij de geringste oproep",
+        "lowHint": "Bijna niets anders maakt het wakker. Je moet de zin misschien twee keer zeggen, of dichterbij spreken.",
+        "normalHint": "Geschikt voor de meeste kamers.",
+        "highHint": "Gehoord van verder weg en in lawaai. Af en toe kan iets anders het wakker maken."
+      },
+      "setup": {
+        "title": "Jouw zin",
+        "phrase": "De zin die Bragnan wakker maakt",
+        "phraseHint": "Twee of drie woorden die je anders niet zegt, met duidelijke lettergrepen.",
+        "problem": {
+          "short": "Te kort: alledaagse woorden zouden het wakker maken. Voeg een woord toe.",
+          "long": "Te lang om in één keer te zeggen.",
+          "characters": "Gebruik alleen letters, cijfers en eenvoudige leestekens."
+        },
+        "plan": "Je zegt het een paar keer zodat Bragnan leert hoe je het zegt, en dan bewijst het dat het het hoort, en niets anders.",
+        "start": "Start",
+        "steps": {
+          "learn": "Zeg je zin in je gebruikelijke stem en wacht dan op het volgende teken.",
+          "try": "Zeg het opnieuw. Het moet elke keer worden herkend, zonder misser.",
+          "other": "Zeg nu iets anders, of lees dit hardop. Niets ervan mag Bragnan wakker maken."
+        },
+        "other": "Vanmorgen heb ik koffie gezet, daarna keek ik naar het weer. De winkel gaat om negen uur open, dus er is nog tijd om door de tuin te gaan, een vriend te bellen en de lange weg langs de rivier te nemen.",
+        "count": "{count} van {times}",
+        "waiting": "Wachten op je stem",
+        "hearing": "Iemand spreekt",
+        "change": "Verander de zin",
+        "note": {
+          "unclear": "Dat was te kort of te zacht. Spreek wat luider, dicht bij de microfoon.",
+          "missed": "Niet herkend. Die manier van zeggen wordt ook geleerd: zeg het opnieuw.",
+          "hard": "Deze zin is moeilijk te herkennen. Een andere, langer of met duidelijkere lettergrepen, werkt beter.",
+          "confused": "Er is iets anders voor je zin aangezien, dus wat erop leek werd opzij gezet. Zeg je zin opnieuw. Als dit terugkomt, kies dan een langere.",
+          "silent": "Er is niets gehoord. Lees de tekst hardop, of praat over wat dan ook."
+        },
+        "done": "Klaar: dit apparaat luistert nu naar “{phrase}”. Zeg het, wacht op de twee tonen, en spreek dan."
+      },
+      "state": {
+        "starting": "Wordt klaar om te luisteren",
+        "watching": "Luistert naar “{phrase}”",
+        "resting": "Luistert over een moment weer naar “{phrase}”",
+        "paused": "Luistert niet naar “{phrase}”",
+        "trouble": "Kan niet luisteren naar “{phrase}”"
+      }
     },
     "voice": {
       "conversation": "Het gesprek gaande houden",
@@ -6810,6 +7182,68 @@
       },
       "choose": "Escolher outro modelo"
     },
+    "wake": {
+      "title": "Acordar o Bragnan por voz",
+      "intro": "Diga “{phrase}” enquanto o Bragnan estiver aberto neste dispositivo: ele ouve, faz o que você pede e lê a resposta para si, sem tocar em nada.",
+      "quoted": "“{phrase}”",
+      "choose": "Escolher a minha frase",
+      "another": "Escolher outra frase",
+      "forget": "Esquecer a minha frase",
+      "forgetConfirm": "Esquecer a sua frase? Nenhum dos seus dispositivos a ouvirá mais.",
+      "onDevice": "O microfone é ouvido apenas neste dispositivo: nada do que diz é enviado ou guardado até que a frase seja ouvida.",
+      "privacy": "O Bragnan mantém a sua frase e os sons que a compõem, para os seus outros dispositivos; nunca uma gravação. Ele conhece melhor os sons do inglês: noutro idioma, uma frase de várias sílabas claras funciona melhor.",
+      "notAllowed": "Indisponível: um administrador desativou a escuta de frases nesta instância.",
+      "settings": "Definições",
+      "pause": "Parar de ouvir por enquanto",
+      "resume": "Ouvir novamente",
+      "tryAgain": "Tentar novamente",
+      "sensitivity": {
+        "label": "Facilidade de acordar",
+        "low": "Raramente por engano",
+        "normal": "Equilibrado",
+        "high": "Ao menor chamado",
+        "lowHint": "Quase nada mais o acorda. Talvez tenha de dizer a frase duas vezes ou falar mais perto.",
+        "normalHint": "Ideal para a maioria dos ambientes.",
+        "highHint": "Ouvido de mais longe e com ruído. Algo mais pode acordá-lo de vez em quando."
+      },
+      "setup": {
+        "title": "A sua frase",
+        "phrase": "A frase que acorda o Bragnan",
+        "phraseHint": "Duas ou três palavras que não diz normalmente, com sílabas claras.",
+        "problem": {
+          "short": "Muito curta: palavras do dia a dia a acordariam. Adicione uma palavra.",
+          "long": "Muito longa para ser dita de uma vez.",
+          "characters": "Use apenas letras, números e pontuação simples."
+        },
+        "plan": "Diga-a algumas vezes para que o Bragnan aprenda como a pronuncia, depois ele prova que a ouve, e nada mais.",
+        "start": "Iniciar",
+        "steps": {
+          "learn": "Diga a sua frase com a sua voz normal e aguarde a próxima marca.",
+          "try": "Diga novamente. Ela deve ser reconhecida todas as vezes, sem falhas.",
+          "other": "Agora diga qualquer outra coisa ou leia isto em voz alta. Nada disso pode acordar o Bragnan."
+        },
+        "other": "Esta manhã fiz café, depois olhei o tempo. A loja abre às nove, então ainda dá tempo de passar pelo jardim, ligar para um amigo e dar a volta longa pelo rio.",
+        "count": "{count} de {times}",
+        "waiting": "A aguardar a sua voz",
+        "hearing": "Alguém está a falar",
+        "change": "Alterar a frase",
+        "note": {
+          "unclear": "Muito curta ou muito fraca. Fale um pouco mais alto, perto do microfone.",
+          "missed": "Não reconhecida. Essa forma de dizer também é aprendida: diga novamente.",
+          "hard": "Esta frase é difícil de reconhecer. Outra, mais longa ou com sílabas mais claras, funcionará melhor.",
+          "confused": "Outra coisa foi confundida com a sua frase, então o que parecia ser foi descartado. Diga a sua frase novamente. Se isso se repetir, escolha uma mais longa.",
+          "silent": "Nada foi ouvido. Leia o texto em voz alta ou fale sobre qualquer coisa."
+        },
+        "done": "Pronto: este dispositivo agora escuta por “{phrase}”. Diga, aguarde as duas notas e então fale."
+      },
+      "state": {
+        "starting": "A preparar-se para ouvir",
+        "watching": "A ouvir “{phrase}”",
+        "resting": "A ouvir “{phrase}” novamente num instante",
+        "paused": "A não ouvir “{phrase}”",
+        "trouble": "Não é possível ouvir “{phrase}”"
+      }
+    },
     "voice": {
       "conversation": "Manter a conversa a decorrer",
       "conversationHint": "Após uma resposta ser lida, o microfone abre novamente e o que diz é enviado. Não diga nada para parar.",
@@ -7849,6 +8283,68 @@
         "with": "Fråga {model}"
       },
       "choose": "Välj en annan modell"
+    },
+    "wake": {
+      "title": "Väck Bragnan med rösten",
+      "intro": "Säg ”{phrase}” medan Bragnan är öppen på den här enheten: den lyssnar, gör vad du ber om och läser upp sitt svar för dig, utan att du rör något.",
+      "quoted": "”{phrase}”",
+      "choose": "Välj min fras",
+      "another": "Välj en annan fras",
+      "forget": "Glöm min fras",
+      "forgetConfirm": "Glöm din fras? Ingen av dina enheter lyssnar efter den längre.",
+      "onDevice": "Mikrofonen lyssnas på endast på den här enheten: inget du säger skickas eller sparas förrän frasen hörs.",
+      "privacy": "Bragnan sparar din fras och ljuden den består av, för dina andra enheter; aldrig en inspelning. Den kan engelska ljud bäst: på ett annat språk fungerar en fras med flera tydliga stavelser bättre.",
+      "notAllowed": "Inte tillgängligt: en administratör har stängt av lyssning efter en fras på denna instans.",
+      "settings": "Inställningar",
+      "pause": "Sluta lyssna för nu",
+      "resume": "Lyssna igen",
+      "tryAgain": "Försök igen",
+      "sensitivity": {
+        "label": "Hur lätt den vaknar",
+        "low": "Sällan av misstag",
+        "normal": "Balanserad",
+        "high": "Vid minsta anrop",
+        "lowHint": "Nästan inget annat väcker den. Du kan behöva säga frasen två gånger, eller tala närmare.",
+        "normalHint": "Passar de flesta rum.",
+        "highHint": "Hörs från längre håll och i buller. Något annat kan väcka den då och då."
+      },
+      "setup": {
+        "title": "Din fras",
+        "phrase": "Frasen som väcker Bragnan",
+        "phraseHint": "Två eller tre ord som du inte säger annars, med tydliga stavelser.",
+        "problem": {
+          "short": "För kort: vardagliga ord skulle väcka den. Lägg till ett ord.",
+          "long": "För lång för att sägas i ett svep.",
+          "characters": "Använd endast bokstäver, siffror och enkel interpunktion."
+        },
+        "plan": "Du säger den några gånger så att Bragnan lär sig hur du säger den, sedan bevisar den att den hör den, och inget annat.",
+        "start": "Starta",
+        "steps": {
+          "learn": "Säg din fras med din vanliga röst, vänta sedan på nästa markering.",
+          "try": "Säg den igen. Den måste kännas igen varje gång, utan miss.",
+          "other": "Säg nu något annat, eller läs detta högt. Inget av det får väcka Bragnan."
+        },
+        "other": "I morse gjorde jag kaffe, sedan tittade jag på vädret. Butiken öppnar klockan nio, så det finns fortfarande tid att gå genom trädgården, ringa en vän och ta den långa vägen runt floden.",
+        "count": "{count} av {times}",
+        "waiting": "Väntar på din röst",
+        "hearing": "Någon talar",
+        "change": "Ändra frasen",
+        "note": {
+          "unclear": "Det var för kort eller för svagt. Tala lite högre, nära mikrofonen.",
+          "missed": "Inte igenkänd. Det sättet att säga det lärs också in: säg det igen.",
+          "hard": "Den här frasen är svår att känna igen. En annan, längre eller med tydligare stavelser, fungerar bättre.",
+          "confused": "Något annat togs för din fras, så det som lät som den lades åt sidan. Säg din fras igen. Om detta kommer tillbaka, välj en längre.",
+          "silent": "Inget hördes. Läs texten högt, eller prata om vad som helst."
+        },
+        "done": "Klart: den här enheten lyssnar nu efter ”{phrase}”. Säg det, vänta på de två tonerna, tala sedan."
+      },
+      "state": {
+        "starting": "Förbereder att lyssna",
+        "watching": "Lyssnar efter ”{phrase}”",
+        "resting": "Lyssnar efter ”{phrase}” igen om en stund",
+        "paused": "Lyssnar inte efter ”{phrase}”",
+        "trouble": "Kan inte lyssna efter ”{phrase}”"
+      }
     },
     "voice": {
       "conversation": "Fortsätt konversationen",
@@ -8890,6 +9386,68 @@
       },
       "choose": "Vælg en anden model"
     },
+    "wake": {
+      "title": "Væk Bragnan med stemmen",
+      "intro": "Sig “{phrase}” mens Bragnan er åben på denne enhed: den lytter, gør hvad du beder om og læser sit svar højt for dig, uden at røre noget.",
+      "quoted": "“{phrase}”",
+      "choose": "Vælg min frase",
+      "another": "Vælg en anden frase",
+      "forget": "Glem min frase",
+      "forgetConfirm": "Glem din frase? Ingen af dine enheder lytter efter den længere.",
+      "onDevice": "Mikrofonen lyttes kun på denne enhed: intet du siger sendes eller gemmes, før frasen høres.",
+      "privacy": "Bragnan gemmer din frase og de lyde den består af, til dine andre enheder; aldrig en optagelse. Den kender engelske lyde bedst: på et andet sprog virker en frase med flere tydelige stavelser bedre.",
+      "notAllowed": "Ikke tilgængelig: en administrator har slået lytning efter en frase fra på denne instans.",
+      "settings": "Indstillinger",
+      "pause": "Stop lytning for nu",
+      "resume": "Lyt igen",
+      "tryAgain": "Prøv igen",
+      "sensitivity": {
+        "label": "Hvor let den vækkes",
+        "low": "Sjældent ved en fejl",
+        "normal": "Balanceret",
+        "high": "Ved det mindste kald",
+        "lowHint": "Næsten intet andet vækker den. Du skal måske sige frasen to gange, eller tale tættere på.",
+        "normalHint": "Passer til de fleste rum.",
+        "highHint": "Høres længere væk og i støj. Noget andet kan vække den fra tid til anden."
+      },
+      "setup": {
+        "title": "Din frase",
+        "phrase": "Frasen der vækker Bragnan",
+        "phraseHint": "To eller tre ord som du ellers ikke siger, med tydelige stavelser.",
+        "problem": {
+          "short": "For kort: hverdagsord ville vække den. Tilføj et ord.",
+          "long": "For lang til at blive sagt i én omgang.",
+          "characters": "Brug kun bogstaver, tal og simpel tegnsætning."
+        },
+        "plan": "Du siger den et par gange, så Bragnan lærer hvordan du siger den, derefter beviser den at den hører den, og intet andet.",
+        "start": "Start",
+        "steps": {
+          "learn": "Sig din frase med din sædvanlige stemme, og vent derefter på næste mærke.",
+          "try": "Sig den igen. Den skal genkendes hver gang, uden en fejl.",
+          "other": "Sig nu noget andet, eller læs dette højt. Intet af det må vække Bragnan."
+        },
+        "other": "I morges lavede jeg kaffe, så kiggede jeg på vejret. Butikken åbner klokken ni, så der er stadig tid til at gå gennem haven, ringe til en ven og tage den lange vej rundt langs floden.",
+        "count": "{count} af {times}",
+        "waiting": "Venter på din stemme",
+        "hearing": "Nogen taler",
+        "change": "Skift frasen",
+        "note": {
+          "unclear": "Det var for kort eller for svagt. Tal lidt højere, tæt på mikrofonen.",
+          "missed": "Ikke genkendt. Den måde at sige det på læres også: sig det igen.",
+          "hard": "Denne frase er svær at genkende. En anden, længere eller med tydeligere stavelser, vil fungere bedre.",
+          "confused": "Noget andet blev opfattet som din frase, så det der lød som den blev sat til side. Sig din frase igen. Hvis dette gentager sig, vælg en længere.",
+          "silent": "Intet blev hørt. Læs teksten højt, eller tal om hvad som helst."
+        },
+        "done": "Færdig: denne enhed lytter nu efter “{phrase}”. Sig det, vent på de to toner, og tal så."
+      },
+      "state": {
+        "starting": "Gør klar til at lytte",
+        "watching": "Lytter efter “{phrase}”",
+        "resting": "Lytter efter “{phrase}” igen om et øjeblik",
+        "paused": "Lytter ikke efter “{phrase}”",
+        "trouble": "Kan ikke lytte efter “{phrase}”"
+      }
+    },
     "voice": {
       "conversation": "Fortsæt samtalen",
       "conversationHint": "Efter et svar er læst, åbnes mikrofonen igen, og hvad du siger, sendes. Sig intet for at stoppe.",
@@ -9929,6 +10487,68 @@
         "with": "Spør {model}"
       },
       "choose": "Velg en annen modell"
+    },
+    "wake": {
+      "title": "Vekk Bragnan med stemmen",
+      "intro": "Si «{phrase}» mens Bragnan er åpen på denne enheten: den lytter, gjør det du ber om og leser svaret til deg, uten å berøre noe.",
+      "quoted": "«{phrase}»",
+      "choose": "Velg min frase",
+      "another": "Velg en annen frase",
+      "forget": "Glem min frase",
+      "forgetConfirm": "Glemme frasen din? Ingen av enhetene dine lytter etter den lenger.",
+      "onDevice": "Mikrofonen lyttes til kun på denne enheten: ingenting du sier sendes eller lagres før frasen høres.",
+      "privacy": "Bragnan beholder frasen din og lydene den består av, for dine andre enheter; aldri et opptak. Den kjenner lydene i engelsk best: på et annet språk fungerer en frase med flere tydelige stavelser bedre.",
+      "notAllowed": "Ikke tilgjengelig: en administrator har slått av lytting etter en frase på denne instansen.",
+      "settings": "Innstillinger",
+      "pause": "Stopp lytting for nå",
+      "resume": "Lytt igjen",
+      "tryAgain": "Prøv igjen",
+      "sensitivity": {
+        "label": "Hvor lett den våkner",
+        "low": "Sjelden ved en feil",
+        "normal": "Balansert",
+        "high": "Ved det minste kall",
+        "lowHint": "Nesten ingenting annet vekker den. Du må kanskje si frasen to ganger, eller snakke nærmere.",
+        "normalHint": "Passer for de fleste rom.",
+        "highHint": "Høres fra lengre avstand og i støy. Noe annet kan vekke den fra tid til annen."
+      },
+      "setup": {
+        "title": "Din frase",
+        "phrase": "Frasen som vekker Bragnan",
+        "phraseHint": "To eller tre ord som du ellers ikke sier, med tydelige stavelser.",
+        "problem": {
+          "short": "For kort: hverdagsord ville vekke den. Legg til et ord.",
+          "long": "For lang til å sies i ett strekk.",
+          "characters": "Bruk bare bokstaver, tall og enkel tegnsetting."
+        },
+        "plan": "Du sier den noen ganger slik at Bragnan lærer hvordan du sier den, så beviser den at den hører den, og ingenting annet.",
+        "start": "Start",
+        "steps": {
+          "learn": "Si frasen din med din vanlige stemme, og vent så på neste merke.",
+          "try": "Si den igjen. Den må bli gjenkjent hver gang, uten å bomme.",
+          "other": "Si nå noe annet, eller les dette høyt. Ingenting av det må vekke Bragnan."
+        },
+        "other": "I morges laget jeg kaffe, så så jeg på været. Butikken åpner klokken ni, så det er fortsatt tid til å gå gjennom hagen, ringe en venn og ta den lange veien rundt langs elven.",
+        "count": "{count} av {times}",
+        "waiting": "Venter på stemmen din",
+        "hearing": "Noen snakker",
+        "change": "Endre frasen",
+        "note": {
+          "unclear": "Det var for kort eller for svakt. Snakk litt høyere, nær mikrofonen.",
+          "missed": "Ikke gjenkjent. Den måten å si den på blir også lært: si den igjen.",
+          "hard": "Denne frasen er vanskelig å gjenkjenne. En annen, lengre eller med klarere stavelser, vil fungere bedre.",
+          "confused": "Noe annet ble tatt for frasen din, så det som hørtes ut som den ble lagt til side. Si frasen din på nytt. Hvis dette kommer tilbake, velg en lengre.",
+          "silent": "Ingenting ble hørt. Les teksten høyt, eller snakk om hva som helst."
+        },
+        "done": "Ferdig: denne enheten lytter nå etter «{phrase}». Si den, vent på de to tonene, så snakk."
+      },
+      "state": {
+        "starting": "Gjør seg klar til å lytte",
+        "watching": "Lytter etter «{phrase}»",
+        "resting": "Lytter etter «{phrase}» igjen om et øyeblikk",
+        "paused": "Lytter ikke etter «{phrase}»",
+        "trouble": "Kan ikke lytte etter «{phrase}»"
+      }
     },
     "voice": {
       "conversation": "Fortsett samtalen",
@@ -10970,6 +11590,68 @@
       },
       "choose": "Valitse toinen malli"
     },
+    "wake": {
+      "title": "Herätä Bragnan äänellä",
+      "intro": "Sano ”{phrase}”, kun Bragnan on auki tällä laitteella: se kuuntelee, tekee mitä pyydät ja lukee vastauksensa sinulle, ilman että kosket mihinkään.",
+      "quoted": "”{phrase}”",
+      "choose": "Valitse oma lauseeni",
+      "another": "Valitse toinen lause",
+      "forget": "Unohda lauseeni",
+      "forgetConfirm": "Unohda lauseesi? Mikään laitteistasi ei enää kuuntele sitä.",
+      "onDevice": "Mikrofonia kuunnellaan vain tällä laitteella: mitään sanomaasi ei lähetetä tai tallenneta ennen kuin lause kuullaan.",
+      "privacy": "Bragnan säilyttää lauseesi ja sen äänet muita laitteitasi varten; ei koskaan tallennetta. Se tuntee englannin äänet parhaiten: toisella kielellä usean selkeän tavun lause toimii paremmin.",
+      "notAllowed": "Ei käytettävissä: ylläpitäjä on poistanut lauseen kuuntelun käytöstä tässä instanssissa.",
+      "settings": "Asetukset",
+      "pause": "Lopeta kuuntelu toistaiseksi",
+      "resume": "Kuuntele uudelleen",
+      "tryAgain": "Yritä uudelleen",
+      "sensitivity": {
+        "label": "Kuinka helposti se herää",
+        "low": "Harvoin vahingossa",
+        "normal": "Tasapainoinen",
+        "high": "Pienimmästäkin kutsusta",
+        "lowHint": "Mikään muu ei juuri herätä sitä. Saatat joutua sanomaan lauseen kahdesti tai puhumaan lähempää.",
+        "normalHint": "Sopiva useimpiin huoneisiin.",
+        "highHint": "Kuuluu kauempaa ja melussa. Jokin muu saattaa herättää sen silloin tällöin."
+      },
+      "setup": {
+        "title": "Oma lauseesi",
+        "phrase": "Lause, joka herättää Bragnanin",
+        "phraseHint": "Kaksi tai kolme sanaa, joita et muuten sano, selkeillä tavuilla.",
+        "problem": {
+          "short": "Liian lyhyt: arkiset sanat herättäisivät sen. Lisää sana.",
+          "long": "Liian pitkä sanottavaksi yhdellä kertaa.",
+          "characters": "Käytä vain kirjaimia, numeroita ja yksinkertaisia välimerkkejä."
+        },
+        "plan": "Sanot sen muutaman kerran, jotta Bragnan oppii miten sanot sen, sitten se todistaa kuulevansa sen eikä mitään muuta.",
+        "start": "Aloita",
+        "steps": {
+          "learn": "Sano lauseesi tavallisella äänelläsi ja odota seuraavaa merkkiä.",
+          "try": "Sano se uudelleen. Se on tunnistettava joka kerta ilman virhettä.",
+          "other": "Sano nyt jotain muuta tai lue tämä ääneen. Mikään siitä ei saa herättää Bragnania."
+        },
+        "other": "Tänä aamuna tein kahvia, sitten katsoin säätä. Kauppa aukeaa yhdeksältä, joten on vielä aikaa käydä puutarhassa, soittaa ystävälle ja mennä pitkää reittiä joen kautta.",
+        "count": "{count} / {times}",
+        "waiting": "Odotetaan ääntäsi",
+        "hearing": "Joku puhuu",
+        "change": "Vaihda lausetta",
+        "note": {
+          "unclear": "Se oli liian lyhyt tai liian heikko. Puhu hieman kovempaa, lähellä mikrofonia.",
+          "missed": "Ei tunnistettu. Myös tuo tapa sanoa se opitaan: sano se uudelleen.",
+          "hard": "Tätä lausetta on vaikea tunnistaa. Toinen, pidempi tai selkeämpitavuinen, toimii paremmin.",
+          "confused": "Jokin muu otettiin lauseeksesi, joten se, mikä kuulosti siltä, jätettiin sivuun. Sano lauseesi uudelleen. Jos tämä toistuu, valitse pidempi.",
+          "silent": "Mitään ei kuultu. Lue teksti ääneen tai puhu mistä tahansa."
+        },
+        "done": "Valmis: tämä laite kuuntelee nyt ”{phrase}”. Sano se, odota kahta ääntä, sitten puhu."
+      },
+      "state": {
+        "starting": "Valmistautuu kuuntelemaan",
+        "watching": "Kuuntelee ”{phrase}”",
+        "resting": "Kuuntelee ”{phrase}” uudelleen hetken kuluttua",
+        "paused": "Ei kuuntele ”{phrase}”",
+        "trouble": "Ei voi kuunnella ”{phrase}”"
+      }
+    },
     "voice": {
       "conversation": "Jatka keskustelua",
       "conversationHint": "Kun vastaus on luettu, mikrofoni avautuu uudelleen ja sanomasi lähetetään. Älä sano mitään lopettaaksesi.",
@@ -12009,6 +12691,68 @@
         "with": "询问 {model}"
       },
       "choose": "选择其他模型"
+    },
+    "wake": {
+      "title": "通过语音唤醒Bragnan",
+      "intro": "在Bragnan打开时说出“{phrase}”：它会监听，执行您的指令，并将答案读给您听，无需任何触碰。",
+      "quoted": "“{phrase}”",
+      "choose": "选择我的唤醒词",
+      "another": "选择其他唤醒词",
+      "forget": "忘记我的唤醒词",
+      "forgetConfirm": "忘记您的唤醒词？您所有设备将不再监听它。",
+      "onDevice": "仅在此设备上监听麦克风：在听到唤醒词之前，您说的任何内容都不会被发送或保存。",
+      "privacy": "Bragnan会为您的其他设备保存您的唤醒词及其组成的声音，但绝不会保存录音。它最熟悉英语的发音：使用其他语言时，由几个清晰音节组成的唤醒词效果更好。",
+      "notAllowed": "不可用：管理员已在此实例中关闭了唤醒词监听。",
+      "settings": "设置",
+      "pause": "暂时停止监听",
+      "resume": "重新开始监听",
+      "tryAgain": "重试",
+      "sensitivity": {
+        "label": "唤醒灵敏度",
+        "low": "很少误唤醒",
+        "normal": "平衡",
+        "high": "一呼即应",
+        "lowHint": "几乎不会有其他声音误唤醒。您可能需要重复说唤醒词，或者靠近麦克风说话。",
+        "normalHint": "适合大多数房间。",
+        "highHint": "在更远的距离和嘈杂环境中也能听到。但偶尔会被其他声音误唤醒。"
+      },
+      "setup": {
+        "title": "您的唤醒词",
+        "phrase": "唤醒Bragnan的唤醒词",
+        "phraseHint": "两到三个您平时不会说的词语，音节清晰。",
+        "problem": {
+          "short": "过短：日常用词可能误唤醒。请增加一个词。",
+          "long": "过长：无法一次性说完。",
+          "characters": "请仅使用字母、数字和简单标点符号。"
+        },
+        "plan": "您需要说几次唤醒词，让Bragnan学习您的发音，然后它会验证是否只能听到唤醒词而不会误听其他内容。",
+        "start": "开始",
+        "steps": {
+          "learn": "用您平常的语调说出唤醒词，然后等待下一个标记。",
+          "try": "再次说出唤醒词。每次都必须被识别，不能有遗漏。",
+          "other": "现在说点别的，或者大声朗读以下内容。其中的任何词语都不应唤醒Bragnan。"
+        },
+        "other": "今天早上我煮了咖啡，然后看了看天气。商店九点开门，所以还有时间穿过花园，给朋友打电话，沿着河边绕远路走。",
+        "count": "{count} / {times}",
+        "waiting": "等待您的语音",
+        "hearing": "有人在说话",
+        "change": "更改唤醒词",
+        "note": {
+          "unclear": "声音太短或太轻。请靠近麦克风，大声一点说话。",
+          "missed": "未识别。这种说法也会被学习：请再说一遍。",
+          "hard": "这个短语难以识别。换一个更长或音节更清晰的短语会更好。",
+          "confused": "其他声音被误认为是您的短语，因此听起来像的内容已被搁置。请再说一遍您的短语。如果再次出现此提示，请选择一个更长的短语。",
+          "silent": "未听到任何声音。请大声朗读文本，或随便说点什么。"
+        },
+        "done": "完成：此设备现在监听“{phrase}”。说出它，等待两声提示音，然后说话。"
+      },
+      "state": {
+        "starting": "正在准备监听",
+        "watching": "正在监听“{phrase}”",
+        "resting": "稍后将再次监听“{phrase}”",
+        "paused": "未监听“{phrase}”",
+        "trouble": "无法监听“{phrase}”"
+      }
     },
     "voice": {
       "conversation": "保持对话进行",
@@ -13050,6 +13794,68 @@
       },
       "choose": "別のモデルを選択"
     },
+    "wake": {
+      "title": "音声でBragnanを起動します",
+      "intro": "このデバイスでBragnanを開いているときに「{phrase}」と言ってください。何も触らずに、聞き取り、指示を実行し、回答を読み上げます。",
+      "quoted": "「{phrase}」",
+      "choose": "フレーズを選択してください",
+      "another": "別のフレーズを選択してください",
+      "forget": "フレーズを忘れてください",
+      "forgetConfirm": "フレーズを忘れますか？どのデバイスもそれを待機しなくなります。",
+      "onDevice": "マイクはこのデバイスでのみ待機します。フレーズが聞こえるまで、発言内容は送信も保存もされません。",
+      "privacy": "Bragnanはあなたのフレーズとその音声パターンを、他のデバイスのために保持しますが、録音は決して行いません。英語の音に最も適しています。他の言語では、明確な音節が複数あるフレーズの方が効果的です。",
+      "notAllowed": "利用できません：管理者がこのインスタンスでのフレーズ待機を無効にしています。",
+      "settings": "設定",
+      "pause": "待機を一時停止してください",
+      "resume": "待機を再開してください",
+      "tryAgain": "再試行してください",
+      "sensitivity": {
+        "label": "起動のしやすさ",
+        "low": "誤起動が少ないです",
+        "normal": "バランス",
+        "high": "わずかな呼びかけでも",
+        "lowHint": "ほとんど他のもので起動しません。フレーズを2回言うか、近づいて話す必要があるかもしれません。",
+        "normalHint": "ほとんどの部屋に適しています。",
+        "highHint": "遠くからでも、騒音の中でも聞き取れます。時々他のもので起動することがあります。"
+      },
+      "setup": {
+        "title": "あなたのフレーズ",
+        "phrase": "Bragnanを起動するフレーズ",
+        "phraseHint": "普段は言わない、明確な音節の2～3語のフレーズ。",
+        "problem": {
+          "short": "短すぎます：日常的な単語で起動してしまいます。単語を追加してください。",
+          "long": "長すぎて一息で言えません。",
+          "characters": "文字、数字、簡単な句読点のみを使用してください。"
+        },
+        "plan": "数回言ってBragnanにあなたの発音を学習させ、それが聞き取れることを確認し、他のものでは起動しないことを確認します。",
+        "start": "開始",
+        "steps": {
+          "learn": "普段の声でフレーズを言い、次のマークを待ちます。",
+          "try": "もう一度言います。毎回、失敗なく認識される必要があります。",
+          "other": "次に、他のことを言うか、これを声に出して読んでください。Bragnanを起動してはいけません。"
+        },
+        "other": "今朝、コーヒーを入れてから天気を確認しました。店は9時に開くので、庭を通り、友人に電話し、川沿いの遠回りをする時間はまだあります。",
+        "count": "{count}/{times}",
+        "waiting": "あなたの声を待っています",
+        "hearing": "誰かが話しています",
+        "change": "フレーズを変更",
+        "note": {
+          "unclear": "短すぎるか、小さすぎるかのどちらかです。もう少し大きな声で、マイクに近づいて話してください。",
+          "missed": "認識できませんでした。その言い方も学習されます。もう一度言ってください。",
+          "hard": "このフレーズは認識が難しいです。別の、より長いか、はっきりした音節のフレーズの方がうまくいきます。",
+          "confused": "別のものがあなたのフレーズと認識されたため、似たようなものは除外されました。もう一度フレーズを言ってください。これが繰り返される場合は、より長いフレーズを選んでください。",
+          "silent": "何も聞こえませんでした。テキストを声に出して読むか、何か話してください。"
+        },
+        "done": "完了: このデバイスは「{phrase}」を待ち受けます。それを言って、2つの音を待ってから話してください。"
+      },
+      "state": {
+        "starting": "待機準備中です",
+        "watching": "「{phrase}」を待機中です",
+        "resting": "まもなく「{phrase}」の待機を再開します",
+        "paused": "「{phrase}」を待機していません",
+        "trouble": "「{phrase}」を待機できません"
+      }
+    },
     "voice": {
       "conversation": "会話を続ける",
       "conversationHint": "回答が読み上げられた後、マイクが再び開き、あなたの発言が送信されます。何も言わなければ停止します。",
@@ -14089,6 +14895,68 @@
         "with": "{model}에 질문"
       },
       "choose": "다른 모델 선택"
+    },
+    "wake": {
+      "title": "음성으로 Bragnan을 깨웁니다",
+      "intro": "이 기기에서 Bragnan이 열려 있는 동안 “{phrase}”라고 말하세요. 아무것도 건드리지 않고 듣고, 요청한 대로 수행하며, 답변을 읽어줍니다.",
+      "quoted": "“{phrase}”",
+      "choose": "내 구문을 선택하세요",
+      "another": "다른 구문을 선택하세요",
+      "forget": "내 구문을 잊으세요",
+      "forgetConfirm": "구문을 잊으시겠습니까? 더 이상 어떤 기기에서도 듣지 않습니다.",
+      "onDevice": "마이크는 이 기기에서만 듣습니다. 구문이 들릴 때까지 말한 내용이 전송되거나 저장되지 않습니다.",
+      "privacy": "Bragnan은 다른 기기를 위해 구문과 그 소리를 보관하며, 녹음은 절대 하지 않습니다. 영어 소리를 가장 잘 인식합니다. 다른 언어의 경우 여러 개의 명확한 음절로 된 구문이 더 잘 작동합니다.",
+      "notAllowed": "사용 불가: 관리자가 이 인스턴스에서 구문 듣기를 비활성화했습니다.",
+      "settings": "설정",
+      "pause": "듣기를 일시 중지하세요",
+      "resume": "다시 들으세요",
+      "tryAgain": "다시 시도하세요",
+      "sensitivity": {
+        "label": "깨어나는 민감도",
+        "low": "실수로 거의 깨어나지 않습니다",
+        "normal": "균형",
+        "high": "가장 작은 호출에도 깨어납니다",
+        "lowHint": "거의 다른 것으로 깨어나지 않습니다. 구문을 두 번 말하거나 더 가까이서 말해야 할 수 있습니다.",
+        "normalHint": "대부분의 방에 적합합니다.",
+        "highHint": "더 먼 거리와 소음 속에서도 들립니다. 가끔 다른 것이 깨어날 수 있습니다."
+      },
+      "setup": {
+        "title": "내 구문",
+        "phrase": "Bragnan을 깨우는 구문",
+        "phraseHint": "평소에 말하지 않는 두세 단어로, 명확한 음절로 구성하세요.",
+        "problem": {
+          "short": "너무 짧습니다. 일상적인 단어가 깨울 수 있습니다. 단어를 추가하세요.",
+          "long": "한 번에 말하기에는 너무 깁니다.",
+          "characters": "문자, 숫자 및 간단한 구두점만 사용하세요."
+        },
+        "plan": "Bragnan이 당신의 발음을 학습할 수 있도록 몇 번 말한 다음, 제대로 듣는지 확인하고 다른 것은 듣지 않음을 증명합니다.",
+        "start": "시작",
+        "steps": {
+          "learn": "평소 목소리로 구문을 말한 후 다음 표시를 기다리세요.",
+          "try": "다시 말하세요. 매번 놓치지 않고 인식되어야 합니다.",
+          "other": "이제 다른 말을 하거나 이 글을 소리 내어 읽으세요. 그 어떤 것도 Bragnan을 깨우면 안 됩니다."
+        },
+        "other": "오늘 아침에 커피를 만들고 날씨를 확인했습니다. 가게는 9시에 열리므로 정원을 지나 친구에게 전화하고 강가로 돌아가는 긴 길을 갈 시간이 아직 있습니다.",
+        "count": "{count}/{times}",
+        "waiting": "음성 대기 중",
+        "hearing": "누군가 말하는 중",
+        "change": "구문 변경",
+        "note": {
+          "unclear": "너무 짧거나 너무 작았습니다. 조금 더 크게, 마이크에 가까이 대고 말씀하세요.",
+          "missed": "인식되지 않았습니다. 그 발음 방식도 학습됩니다: 다시 말씀해 주세요.",
+          "hard": "이 문구는 인식하기 어렵습니다. 더 길거나 음절이 더 명확한 다른 문구가 더 잘 작동할 것입니다.",
+          "confused": "다른 소리가 문구로 인식되어, 비슷하게 들린 것이 제쳐졌습니다. 문구를 다시 말씀해 주세요. 이 메시지가 다시 나타나면 더 긴 문구를 선택하세요.",
+          "silent": "아무 소리도 들리지 않았습니다. 텍스트를 소리 내어 읽거나, 아무 말이나 해 보세요."
+        },
+        "done": "완료: 이제 이 기기가 “{phrase}”를 듣고 있습니다. 이 문구를 말하고, 두 번의 신호음을 기다린 후 말씀하세요."
+      },
+      "state": {
+        "starting": "듣기 준비 중입니다",
+        "watching": "“{phrase}”를 듣는 중입니다",
+        "resting": "잠시 후 “{phrase}”를 다시 듣는 중입니다",
+        "paused": "“{phrase}”를 듣지 않습니다",
+        "trouble": "“{phrase}”를 들을 수 없습니다"
+      }
     },
     "voice": {
       "conversation": "대화 유지",
@@ -15130,6 +15998,68 @@
       },
       "choose": "اختر نموذجًا آخر"
     },
+    "wake": {
+      "title": "إيقاظ Bragnan بالصوت",
+      "intro": "قل “{phrase}” بينما Bragnan مفتوح على هذا الجهاز: فهو يستمع، وينفذ ما تطلبه، ويقرأ لك الإجابة، دون لمس أي شيء.",
+      "quoted": "“{phrase}”",
+      "choose": "اختر عبارتي",
+      "another": "اختر عبارة أخرى",
+      "forget": "انسَ عبارتي",
+      "forgetConfirm": "هل تنسى عبارتك؟ لن يستمع أي من أجهزتك إليها بعد الآن.",
+      "onDevice": "يتم الاستماع إلى الميكروفون على هذا الجهاز فقط: لا يتم إرسال أو حفظ أي شيء تقوله حتى يتم سماع العبارة.",
+      "privacy": "يحتفظ Bragnan بعبارتك والأصوات التي تتكون منها، لأجهزتك الأخرى؛ لا يتم تسجيل أي شيء أبدًا. إنه يعرف أصوات اللغة الإنجليزية بشكل أفضل: في لغة أخرى، تعمل العبارة المكونة من عدة مقاطع واضحة بشكل أفضل.",
+      "notAllowed": "غير متاح: قام المسؤول بإيقاف الاستماع إلى عبارة على هذا المثيل.",
+      "settings": "الإعدادات",
+      "pause": "أوقف الاستماع الآن",
+      "resume": "استمع مرة أخرى",
+      "tryAgain": "حاول مرة أخرى",
+      "sensitivity": {
+        "label": "مدى سهولة استيقاظه",
+        "low": "نادرًا عن طريق الخطأ",
+        "normal": "متوازن",
+        "high": "عند أدنى نداء",
+        "lowHint": "لا شيء تقريبًا يوقظه. قد تضطر إلى قول العبارة مرتين، أو التحدث عن قرب.",
+        "normalHint": "مناسب لمعظم الغرف.",
+        "highHint": "يُسمع من مسافة أبعد وفي الضوضاء. قد يوقظه شيء آخر من وقت لآخر."
+      },
+      "setup": {
+        "title": "عبارتك",
+        "phrase": "العبارة التي توقظ Bragnan",
+        "phraseHint": "كلمتان أو ثلاث كلمات لا تقولها عادةً، مع مقاطع واضحة.",
+        "problem": {
+          "short": "قصيرة جدًا: الكلمات اليومية قد توقظها. أضف كلمة.",
+          "long": "طويلة جدًا بحيث لا يمكن قولها دفعة واحدة.",
+          "characters": "استخدم فقط الحروف والأرقام وعلامات الترقيم البسيطة."
+        },
+        "plan": "تقولها عدة مرات حتى يتعلم Bragnan كيف تقولها، ثم يثبت أنه يسمعها، ولا شيء غير ذلك.",
+        "start": "ابدأ",
+        "steps": {
+          "learn": "قل عبارتك بصوتك المعتاد، ثم انتظر العلامة التالية.",
+          "try": "قلها مرة أخرى. يجب التعرف عليها في كل مرة، دون خطأ.",
+          "other": "الآن قل أي شيء آخر، أو اقرأ هذا بصوت عالٍ. لا شيء منه قد يوقظ Bragnan."
+        },
+        "other": "هذا الصباح صنعت القهوة، ثم نظرت إلى الطقس. المتجر يفتح في التاسعة، لذلك لا يزال هناك وقت للمرور عبر الحديقة، والاتصال بصديق، واتخاذ الطريق الطويل حول النهر.",
+        "count": "{count} من {times}",
+        "waiting": "في انتظار صوتك",
+        "hearing": "شخص ما يتحدث",
+        "change": "تغيير العبارة",
+        "note": {
+          "unclear": "كان ذلك قصيرًا جدًا أو خافتًا جدًا. تحدث بصوت أعلى قليلاً، بالقرب من الميكروفون.",
+          "missed": "لم يتم التعرف عليه. طريقة قول ذلك تُتعلم أيضًا: قلها مرة أخرى.",
+          "hard": "من الصعب التعرف على هذه العبارة. عبارة أخرى، أطول أو ذات مقاطع أوضح، ستعمل بشكل أفضل.",
+          "confused": "تم الخلط بين شيء آخر وعبارتك، لذا تم تجاهل ما بدا مشابهًا لها. قل عبارتك مرة أخرى. إذا تكرر هذا، اختر عبارة أطول.",
+          "silent": "لم يُسمع شيء. اقرأ النص بصوت عالٍ، أو تحدث عن أي شيء."
+        },
+        "done": "تم: هذا الجهاز يستمع الآن إلى “{phrase}”. قلها، انتظر النغمتين، ثم تحدث."
+      },
+      "state": {
+        "starting": "الاستعداد للاستماع",
+        "watching": "الاستماع إلى “{phrase}”",
+        "resting": "الاستماع إلى “{phrase}” مرة أخرى بعد لحظة",
+        "paused": "لا يستمع إلى “{phrase}”",
+        "trouble": "لا يمكن الاستماع إلى “{phrase}”"
+      }
+    },
     "voice": {
       "conversation": "استمرار المحادثة",
       "conversationHint": "بعد قراءة الإجابة، يفتح الميكروفون مرة أخرى ويتم إرسال ما تقوله. لا تقل شيئًا للتوقف.",
@@ -16169,6 +17099,68 @@
         "with": "{model} से पूछें"
       },
       "choose": "दूसरा मॉडल चुनें"
+    },
+    "wake": {
+      "title": "Bragnan को आवाज़ से जगाएं",
+      "intro": "जब इस डिवाइस पर Bragnan खुला हो, तब “{phrase}” कहें: यह सुनता है, आपके कहे अनुसार करता है और बिना कुछ छुए आपको उत्तर पढ़कर सुनाता है।",
+      "quoted": "“{phrase}”",
+      "choose": "मेरा वाक्यांश चुनें",
+      "another": "दूसरा वाक्यांश चुनें",
+      "forget": "मेरा वाक्यांश भूल जाएं",
+      "forgetConfirm": "अपना वाक्यांश भूल जाएं? आपका कोई भी डिवाइस अब इसे नहीं सुनेगा।",
+      "onDevice": "माइक्रोफ़ोन केवल इस डिवाइस पर सुना जाता है: वाक्यांश सुनाई देने तक आपकी कोई बात न तो भेजी जाती है और न ही रखी जाती है।",
+      "privacy": "Bragnan आपका वाक्यांश और उसकी ध्वनियों को आपके अन्य डिवाइसों के लिए रखता है; कभी कोई रिकॉर्डिंग नहीं। यह अंग्रेज़ी की ध्वनियों को सबसे अच्छी तरह जानता है: किसी अन्य भाषा में, कई स्पष्ट अक्षरों वाला वाक्यांश बेहतर काम करता है।",
+      "notAllowed": "उपलब्ध नहीं: किसी प्रशासक ने इस इंस्टेंस पर वाक्यांश सुनना बंद कर दिया है।",
+      "settings": "सेटिंग्स",
+      "pause": "अभी सुनना बंद करें",
+      "resume": "फिर से सुनें",
+      "tryAgain": "पुनः प्रयास करें",
+      "sensitivity": {
+        "label": "यह कितनी आसानी से जागता है",
+        "low": "गलती से शायद ही कभी",
+        "normal": "संतुलित",
+        "high": "जरा सी पुकार पर",
+        "lowHint": "लगभग कुछ भी इसे नहीं जगाता। आपको वाक्यांश दो बार कहना पड़ सकता है, या करीब बोलना पड़ सकता है।",
+        "normalHint": "अधिकांश कमरों के लिए उपयुक्त।",
+        "highHint": "दूर से और शोर में भी सुनाई देता है। समय-समय पर कुछ और भी इसे जगा सकता है।"
+      },
+      "setup": {
+        "title": "आपका वाक्यांश",
+        "phrase": "वह वाक्यांश जो Bragnan को जगाता है",
+        "phraseHint": "दो या तीन शब्द जो आप अन्यथा नहीं कहते, स्पष्ट अक्षरों वाले।",
+        "problem": {
+          "short": "बहुत छोटा: रोज़मर्रा के शब्द इसे जगा देंगे। एक शब्द जोड़ें।",
+          "long": "एक बार में कहने के लिए बहुत लंबा।",
+          "characters": "केवल अक्षरों, संख्याओं और सरल विराम चिह्नों का उपयोग करें।"
+        },
+        "plan": "आप इसे कुछ बार कहते हैं ताकि Bragnan सीखे कि आप इसे कैसे कहते हैं, फिर यह साबित करता है कि यह इसे सुनता है, और कुछ नहीं।",
+        "start": "शुरू करें",
+        "steps": {
+          "learn": "अपने सामान्य स्वर में अपना वाक्यांश कहें, फिर अगले निशान की प्रतीक्षा करें।",
+          "try": "इसे फिर से कहें। इसे हर बार बिना चूके पहचाना जाना चाहिए।",
+          "other": "अब कुछ और कहें, या इसे जोर से पढ़ें। इसमें से कुछ भी Bragnan को नहीं जगाना चाहिए।"
+        },
+        "other": "आज सुबह मैंने कॉफ़ी बनाई, फिर मैंने मौसम देखा। दुकान नौ बजे खुलती है, इसलिए बगीचे से होकर जाने, एक दोस्त को फ़ोन करने और नदी के किनारे लंबा रास्ता लेने का अभी भी समय है।",
+        "count": "{count} में से {times}",
+        "waiting": "आपकी आवाज़ की प्रतीक्षा कर रहा है",
+        "hearing": "कोई बोल रहा है",
+        "change": "वाक्यांश बदलें",
+        "note": {
+          "unclear": "यह बहुत छोटा या बहुत धीमा था। माइक्रोफ़ोन के पास थोड़ा जोर से बोलें।",
+          "missed": "पहचाना नहीं गया। बोलने का वह तरीका भी सीखा जाता है: इसे फिर से कहें।",
+          "hard": "इस वाक्यांश को पहचानना मुश्किल है। कोई दूसरा, लंबा या स्पष्ट अक्षरों वाला, बेहतर काम करेगा।",
+          "confused": "आपके वाक्यांश के लिए कुछ और ले लिया गया, इसलिए जो इसके जैसा लग रहा था उसे अलग रख दिया गया। अपना वाक्यांश फिर से कहें। यदि यह वापस आता है, तो कोई लंबा चुनें।",
+          "silent": "कुछ नहीं सुना गया। पाठ को जोर से पढ़ें, या किसी भी चीज़ के बारे में बात करें।"
+        },
+        "done": "हो गया: यह उपकरण अब “{phrase}” के लिए सुनता है। इसे कहें, दो स्वरों की प्रतीक्षा करें, फिर बोलें।"
+      },
+      "state": {
+        "starting": "सुनने की तैयारी हो रही है",
+        "watching": "“{phrase}” के लिए सुन रहा है",
+        "resting": "एक पल में फिर से “{phrase}” के लिए सुन रहा है",
+        "paused": "“{phrase}” के लिए नहीं सुन रहा है",
+        "trouble": "“{phrase}” के लिए नहीं सुन सकता"
+      }
     },
     "voice": {
       "conversation": "बातचीत जारी रखें",
@@ -17210,6 +18202,68 @@
       },
       "choose": "Başqa model seç"
     },
+    "wake": {
+      "title": "Bragnan-ı səslə oyat",
+      "intro": "Bu cihazda Bragnan açıq ikən “{phrase}” deyin: o dinləyir, istədiyinizi edir və cavabını sizə oxuyur, heç bir şeyə toxunmadan.",
+      "quoted": "“{phrase}”",
+      "choose": "Sözümü seç",
+      "another": "Başqa söz seç",
+      "forget": "Sözümü unut",
+      "forgetConfirm": "Sözünüzü unudum? Artıq heç bir cihazınız onu dinləmir.",
+      "onDevice": "Mikrofon yalnız bu cihazda dinlənilir: söz eşidilənə qədər dediklərinizin heç biri göndərilmir və saxlanılmır.",
+      "privacy": "Bragnan sözünüzü və onun səslərini digər cihazlarınız üçün saxlayır; heç vaxt səs yazısı deyil. O, ingilis dilinin səslərini ən yaxşı bilir: başqa dildə bir neçə aydın hecadan ibarət söz daha yaxşı işləyir.",
+      "notAllowed": "Mövcud deyil: administrator bu nümunədə söz dinləməyi söndürüb.",
+      "settings": "Parametrlər",
+      "pause": "Hələlik dinləməyi dayandır",
+      "resume": "Yenidən dinlə",
+      "tryAgain": "Yenidən cəhd edin",
+      "sensitivity": {
+        "label": "Nə qədər asan oyanır",
+        "low": "Nadir hallarda səhvən",
+        "normal": "Balanslı",
+        "high": "Ən kiçik çağırışda",
+        "lowHint": "Demək olar ki, başqa heç nə onu oyatmır. Sözü iki dəfə deməli və ya yaxından danışmalı ola bilərsiniz.",
+        "normalHint": "Əksər otaqlar üçün uyğundur.",
+        "highHint": "Uzaqdan və səs-küydə eşidilir. Zaman-zaman başqa bir şey onu oyada bilər."
+      },
+      "setup": {
+        "title": "Sözünüz",
+        "phrase": "Bragnan-ı oyadan söz",
+        "phraseHint": "Başqa vaxt demədiyiniz, aydın hecaları olan iki və ya üç söz.",
+        "problem": {
+          "short": "Çox qısa: gündəlik sözlər onu oyadar. Bir söz əlavə edin.",
+          "long": "Bir dəfəyə demək üçün çox uzun.",
+          "characters": "Yalnız hərflər, rəqəmlər və sadə durğu işarələrindən istifadə edin."
+        },
+        "plan": "Bragnan sözü necə dediyinizi öyrənsin deyə bir neçə dəfə deyirsiniz, sonra o, sözü eşitdiyini və başqa heç nəyi eşitmədiyini sübut edir.",
+        "start": "Başla",
+        "steps": {
+          "learn": "Sözünüzü adi səsinizlə deyin, sonra növbəti işarəni gözləyin.",
+          "try": "Yenidən deyin. Hər dəfə qaçırmadan tanınmalıdır.",
+          "other": "İndi başqa bir şey deyin və ya bunu ucadan oxuyun. Heç biri Bragnan-ı oyatmasın."
+        },
+        "other": "Bu səhər qəhvə hazırladım, sonra havaya baxdım. Mağaza doqquzda açılır, ona görə də bağçadan keçməyə, bir dostu zəng etməyə və çayın kənarı ilə uzun yolu getməyə hələ vaxt var.",
+        "count": "{count} / {times}",
+        "waiting": "Səsinizi gözləyir",
+        "hearing": "Kimsə danışır",
+        "change": "Sözü dəyiş",
+        "note": {
+          "unclear": "Bu çox qısa və ya çox zəif idi. Bir az daha yüksək səslə, mikrofona yaxın danışın.",
+          "missed": "Tanınmadı. Bu söyləmə tərzi də öyrənilir: yenidən deyin.",
+          "hard": "Bu ifadəni tanımaq çətindir. Daha uzun və ya daha aydın hecalı başqa bir ifadə daha yaxşı işləyəcək.",
+          "confused": "Sizin ifadəniz üçün başqa bir şey götürüldü, buna görə də ona bənzəyən kənara qoyuldu. İfadənizi yenidən deyin. Bu təkrarlanarsa, daha uzun birini seçin.",
+          "silent": "Heç nə eşidilmədi. Mətni ucadan oxuyun və ya hər hansı bir şey haqqında danışın."
+        },
+        "done": "Hazırdır: bu cihaz indi “{phrase}” üçün dinləyir. Bunu deyin, iki notu gözləyin, sonra danışın."
+      },
+      "state": {
+        "starting": "Dinləməyə hazırlaşır",
+        "watching": "“{phrase}” üçün dinləyir",
+        "resting": "Bir an sonra “{phrase}” üçün yenidən dinləyir",
+        "paused": "“{phrase}” üçün dinləmir",
+        "trouble": "“{phrase}” üçün dinləyə bilmir"
+      }
+    },
     "voice": {
       "conversation": "Söhbəti davam etdir",
       "conversationHint": "Cavab oxunduqdan sonra mikrofon yenidən açılır və dedikləriniz göndərilir. Dayandırmaq üçün heç nə deməyin.",
@@ -18249,6 +19303,68 @@
         "with": "Հարցնել {model} մոդելին"
       },
       "choose": "Ընտրել մեկ այլ մոդել"
+    },
+    "wake": {
+      "title": "Արթնացրեք Bragnan-ը ձայնով",
+      "intro": "Ասեք «{phrase}» մինչ Bragnan-ը բաց է այս սարքում. այն լսում է, անում է այն, ինչ խնդրում եք և կարդում է իր պատասխանը ձեզ համար, առանց որևէ բանի դիպչելու։",
+      "quoted": "«{phrase}»",
+      "choose": "Ընտրել իմ արտահայտությունը",
+      "another": "Ընտրել մեկ այլ արտահայտություն",
+      "forget": "Մոռանալ իմ արտահայտությունը",
+      "forgetConfirm": "Մոռանալ ձեր արտահայտությունը։ Ձեր սարքերից ոչ մեկն այլևս չի լսում այն։",
+      "onDevice": "Խոսափողը լսվում է միայն այս սարքում. ոչինչ, ինչ ասում եք, չի ուղարկվում կամ պահվում, մինչև արտահայտությունը լսվի։",
+      "privacy": "Bragnan-ը պահում է ձեր արտահայտությունը և այն հնչյունները, որոնցից այն կազմված է, ձեր մյուս սարքերի համար. երբեք ձայնագրություն։ Այն ամենալավ գիտի անգլերենի հնչյունները. մեկ այլ լեզվով մի քանի հստակ վանկերից բաղկացած արտահայտությունն ավելի լավ է աշխատում։",
+      "notAllowed": "Հասանելի չէ. ադմինիստրատորն անջատել է արտահայտության լսումը այս օրինակում։",
+      "settings": "Կարգավորումներ",
+      "pause": "Դադարեցնել լսելը առայժմ",
+      "resume": "Լսել կրկին",
+      "tryAgain": "Փորձել կրկին",
+      "sensitivity": {
+        "label": "Որքան հեշտությամբ է արթնանում",
+        "low": "Հազվադեպ սխալմամբ",
+        "normal": "Հավասարակշռված",
+        "high": "Ամենաթեթև կանչի դեպքում",
+        "lowHint": "Գրեթե ոչինչ այլ բան չի արթնացնում այն։ Հնարավոր է, որ ստիպված լինեք երկու անգամ ասել արտահայտությունը կամ խոսել ավելի մոտիկից։",
+        "normalHint": "Հարմար է սենյակների մեծ մասի համար։",
+        "highHint": "Լսվում է ավելի հեռվից և աղմուկի մեջ։ Ժամանակ առ ժամանակ ինչ-որ այլ բան կարող է արթնացնել այն։"
+      },
+      "setup": {
+        "title": "Ձեր արտահայտությունը",
+        "phrase": "Արտահայտությունը, որն արթնացնում է Bragnan-ը",
+        "phraseHint": "Երկու կամ երեք բառ, որոնք այլ կերպ չեք ասում, հստակ վանկերով։",
+        "problem": {
+          "short": "Շատ կարճ. առօրյա բառերը կարթնացնեն այն։ Ավելացրեք մի բառ։",
+          "long": "Շատ երկար է մեկ անգամ ասելու համար։",
+          "characters": "Օգտագործեք միայն տառեր, թվեր և պարզ կետադրություն։"
+        },
+        "plan": "Դուք այն ասում եք մի քանի անգամ, որպեսզի Bragnan-ը սովորի, թե ինչպես եք այն ասում, ապա այն ապացուցում է, որ լսում է այն, և ոչինչ այլ բան։",
+        "start": "Սկսել",
+        "steps": {
+          "learn": "Ասեք ձեր արտահայտությունը ձեր սովորական ձայնով, ապա սպասեք հաջորդ նշագծին։",
+          "try": "Ասեք այն կրկին։ Այն պետք է ճանաչվի ամեն անգամ, առանց բացթողման։",
+          "other": "Հիմա ասեք որևէ այլ բան կամ բարձրաձայն կարդացեք սա։ Դրանից ոչինչ չպետք է արթնացնի Bragnan-ը։"
+        },
+        "other": "Այս առավոտ ես սուրճ պատրաստեցի, հետո նայեցի եղանակին։ Խանութը բացվում է իննին, այնպես որ դեռ ժամանակ կա այգով անցնելու, ընկերոջ զանգահարելու և գետի մոտով երկար ճանապարհով գնալու։",
+        "count": "{count}-ը {times}-ից",
+        "waiting": "Սպասում է ձեր ձայնին",
+        "hearing": "Ինչ-որ մեկը խոսում է",
+        "change": "Փոխել արտահայտությունը",
+        "note": {
+          "unclear": "Դա շատ կարճ կամ շատ թույլ էր։ Խոսեք մի փոքր ավելի բարձր, մոտիկ միկրոֆոնին։",
+          "missed": "Չի ճանաչվել։ Այդ արտասանությունը նույնպես սովորվում է։ Կրկին ասեք։",
+          "hard": "Այս արտահայտությունը դժվար է ճանաչել։ Մեկ այլ, ավելի երկար կամ ավելի պարզ վանկերով, ավելի լավ կաշխատի։",
+          "confused": "Ձեր արտահայտության փոխարեն այլ բան է ընդունվել, ուստի այն, ինչը նման էր դրան, մի կողմ է դրվել։ Կրկին ասեք ձեր արտահայտությունը։ Եթե սա կրկնվի, ընտրեք ավելի երկարը։",
+          "silent": "Ոչինչ չի լսվել։ Կարդացեք տեքստը բարձրաձայն, կամ խոսեք որևէ բանի մասին։"
+        },
+        "done": "Կատարված է. այս սարքն այժմ լսում է «{phrase}»։ Ասեք այն, սպասեք երկու նոտաներին, ապա խոսեք։"
+      },
+      "state": {
+        "starting": "Պատրաստվում է լսել",
+        "watching": "Լսում է «{phrase}»",
+        "resting": "Լսում է «{phrase}» կրկին մի պահ անց",
+        "paused": "Չի լսում «{phrase}»",
+        "trouble": "Չի կարող լսել «{phrase}»"
+      }
     },
     "voice": {
       "conversation": "Շարունակել զրույցը",
@@ -19290,6 +20406,68 @@
       },
       "choose": "აირჩიეთ სხვა მოდელი"
     },
+    "wake": {
+      "title": "Bragnan-ის ხმით გაღვიძება",
+      "intro": "თქვით „{phrase}“ სანამ Bragnan ღიაა ამ მოწყობილობაზე: ის უსმენს, აკეთებს რასაც ითხოვთ და კითხულობს პასუხს, არაფერზე შეხების გარეშე.",
+      "quoted": "„{phrase}“",
+      "choose": "აირჩიეთ ჩემი ფრაზა",
+      "another": "აირჩიეთ სხვა ფრაზა",
+      "forget": "დაივიწყეთ ჩემი ფრაზა",
+      "forgetConfirm": "დაივიწყეთ თქვენი ფრაზა? არცერთი თქვენი მოწყობილობა აღარ უსმენს მას.",
+      "onDevice": "მიკროფონი უსმენს მხოლოდ ამ მოწყობილობაზე: არაფერი, რასაც ამბობთ, არ იგზავნება ან ინახება, სანამ ფრაზა არ მოისმება.",
+      "privacy": "Bragnan ინახავს თქვენს ფრაზას და ბგერებს, რომლისგანაც იგი შედგება, თქვენი სხვა მოწყობილობებისთვის; არასდროს ჩანაწერს. მან ყველაზე კარგად იცის ინგლისურის ბგერები: სხვა ენაზე, რამდენიმე მკაფიო მარცვლისგან შემდგარი ფრაზა უკეთ მუშაობს.",
+      "notAllowed": "მიუწვდომელია: ადმინისტრატორმა გამორთო ფრაზის მოსმენა ამ ინსტანციაზე.",
+      "settings": "პარამეტრები",
+      "pause": "შეაჩერეთ მოსმენა ახლა",
+      "resume": "ისევ მოუსმინეთ",
+      "tryAgain": "სცადეთ ისევ",
+      "sensitivity": {
+        "label": "რამდენად ადვილად იღვიძებს",
+        "low": "იშვიათად შეცდომით",
+        "normal": "დაბალანსებული",
+        "high": "ოდნავი მოწოდებისას",
+        "lowHint": "თითქმის არაფერი სხვა არ აღვიძებს მას. შეიძლება მოგიწიოთ ფრაზის ორჯერ თქმა, ან უფრო ახლოს ლაპარაკი.",
+        "normalHint": "შესაფერისია უმეტეს ოთახებისთვის.",
+        "highHint": "ისმის უფრო შორიდან და ხმაურშიც. შეიძლება ხანდახან სხვა რამემ გააღვიძოს."
+      },
+      "setup": {
+        "title": "თქვენი ფრაზა",
+        "phrase": "ფრაზა, რომელიც აღვიძებს Bragnan-ს",
+        "phraseHint": "ორი ან სამი სიტყვა, რომელსაც სხვაგვარად არ ამბობთ, მკაფიო მარცვლებით.",
+        "problem": {
+          "short": "ძალიან მოკლე: ყოველდღიური სიტყვები გააღვიძებდნენ მას. დაამატეთ სიტყვა.",
+          "long": "ძალიან გრძელი, რომ ერთბაშად ითქვას.",
+          "characters": "გამოიყენეთ მხოლოდ ასოები, ციფრები და მარტივი პუნქტუაცია."
+        },
+        "plan": "თქვენ ამბობთ მას რამდენჯერმე, რათა Bragnan-მა ისწავლოს როგორ ამბობთ მას, შემდეგ ის ამტკიცებს, რომ ესმის მისი, და სხვა არაფერი.",
+        "start": "დაიწყეთ",
+        "steps": {
+          "learn": "თქვით თქვენი ფრაზა თქვენი ჩვეულებრივი ხმით, შემდეგ დაელოდეთ შემდეგ ნიშანს.",
+          "try": "თქვით ისევ. ის ყოველ ჯერზე უნდა იყოს ამოცნობილი, გამოტოვების გარეშე.",
+          "other": "ახლა თქვით სხვა რამე, ან წაიკითხეთ ეს ხმამაღლა. არაფერი ამისგან არ უნდა აღვიძებდეს Bragnan-ს."
+        },
+        "other": "დილით ყავა მოვამზადე, შემდეგ ამინდს გადავხედე. მაღაზია ცხრაზე იხსნება, ასე რომ ჯერ კიდევ არის დრო, რომ გავიარო ბაღში, დავურეკო მეგობარს და გავიარო გრძელი გზა მდინარის გასწვრივ.",
+        "count": "{count} {times}-დან",
+        "waiting": "ელოდება თქვენს ხმას",
+        "hearing": "ვიღაც ლაპარაკობს",
+        "change": "შეცვალეთ ფრაზა",
+        "note": {
+          "unclear": "ეს ძალიან მოკლე ან ძალიან სუსტი იყო. ილაპარაკეთ ცოტა უფრო ხმამაღლა, მიკროფონთან ახლოს.",
+          "missed": "არ არის ამოცნობილი. ეს წარმოთქმის ხერხიც ისწავლება: თქვით კიდევ ერთხელ.",
+          "hard": "ამ ფრაზის ამოცნობა რთულია. უფრო გრძელი ან უფრო მკაფიო მარცვლების მქონე სხვა ფრაზა უკეთესად იმუშავებს.",
+          "confused": "რაღაც სხვა მიიღეს თქვენს ფრაზად, ამიტომ ის, რაც მსგავსი იყო, განზე გადაიდო. თქვით თქვენი ფრაზა კიდევ ერთხელ. თუ ეს განმეორდება, აირჩიეთ უფრო გრძელი.",
+          "silent": "არაფერი ისმოდა. წაიკითხეთ ტექსტი ხმამაღლა, ან ილაპარაკეთ რამეზე."
+        },
+        "done": "დასრულებულია: ეს მოწყობილობა ახლა უსმენს „{phrase}“-ს. თქვით ის, დაელოდეთ ორ ნოტს, შემდეგ ილაპარაკეთ."
+      },
+      "state": {
+        "starting": "ემზადება მოსასმენად",
+        "watching": "უსმენს „{phrase}“",
+        "resting": "ცოტა ხანში ისევ უსმენს „{phrase}“",
+        "paused": "არ უსმენს „{phrase}“",
+        "trouble": "ვერ უსმენს „{phrase}“"
+      }
+    },
     "voice": {
       "conversation": "საუბრის გაგრძელება",
       "conversationHint": "პასუხის წაკითხვის შემდეგ, მიკროფონი ისევ იხსნება და ის, რასაც ამბობთ, იგზავნება. გაჩუმდით, რომ შეჩერდეთ.",
@@ -20329,6 +21507,68 @@
         "with": "Şuna sor: {model}"
       },
       "choose": "Başka bir model seç"
+    },
+    "wake": {
+      "title": "Bragnan'ı sesle uyandır",
+      "intro": "Bu cihazda Bragnan açıkken “{phrase}” deyin: dinler, istediğinizi yapar ve yanıtını size okur, hiçbir şeye dokunmadan.",
+      "quoted": "“{phrase}”",
+      "choose": "İfademi seç",
+      "another": "Başka bir ifade seç",
+      "forget": "İfademi unut",
+      "forgetConfirm": "İfadenizi unutayım mı? Artık hiçbir cihazınız onu dinlemiyor.",
+      "onDevice": "Mikrofon yalnızca bu cihazda dinlenir: ifade duyulana kadar söylediğiniz hiçbir şey gönderilmez veya saklanmaz.",
+      "privacy": "Bragnan, ifadenizi ve onu oluşturan sesleri diğer cihazlarınız için saklar; asla bir kayıt değildir. En iyi İngilizce seslerini bilir: başka bir dilde, birkaç net heceden oluşan bir ifade daha iyi çalışır.",
+      "notAllowed": "Kullanılamıyor: bir yönetici bu örnekte ifade dinlemeyi kapattı.",
+      "settings": "Ayarlar",
+      "pause": "Şimdilik dinlemeyi durdur",
+      "resume": "Tekrar dinle",
+      "tryAgain": "Tekrar dene",
+      "sensitivity": {
+        "label": "Ne kadar kolay uyandığı",
+        "low": "Nadiren yanlışlıkla",
+        "normal": "Dengeli",
+        "high": "En ufak çağrıda",
+        "lowHint": "Neredeyse başka hiçbir şey onu uyandırmaz. İfadeyi iki kez söylemeniz veya daha yakından konuşmanız gerekebilir.",
+        "normalHint": "Çoğu oda için uygun.",
+        "highHint": "Daha uzaktan ve gürültüde duyulur. Zaman zaman başka bir şey onu uyandırabilir."
+      },
+      "setup": {
+        "title": "İfadeniz",
+        "phrase": "Bragnan'ı uyandıran ifade",
+        "phraseHint": "Başka türlü söylemediğiniz, net heceleri olan iki veya üç kelime.",
+        "problem": {
+          "short": "Çok kısa: günlük kelimeler onu uyandırır. Bir kelime ekleyin.",
+          "long": "Tek seferde söylenemeyecek kadar uzun.",
+          "characters": "Yalnızca harf, rakam ve basit noktalama işaretleri kullanın."
+        },
+        "plan": "Bragnan'ın onu nasıl söylediğinizi öğrenmesi için birkaç kez söylersiniz, ardından onu duyduğunu ve başka hiçbir şeyi duymadığını kanıtlar.",
+        "start": "Başlat",
+        "steps": {
+          "learn": "İfadenizi her zamanki sesinizle söyleyin, ardından bir sonraki işareti bekleyin.",
+          "try": "Tekrar söyleyin. Her seferinde hatasız tanınması gerekir.",
+          "other": "Şimdi başka bir şey söyleyin veya bunu yüksek sesle okuyun. Hiçbiri Bragnan'ı uyandırmamalı."
+        },
+        "other": "Bu sabah kahve yaptım, sonra havaya baktım. Dükkan dokuzda açılıyor, bu yüzden bahçeden geçmek, bir arkadaşı aramak ve nehir kenarından uzun yoldan gitmek için hâlâ zaman var.",
+        "count": "{count} / {times}",
+        "waiting": "Sesinizi bekliyor",
+        "hearing": "Birisi konuşuyor",
+        "change": "İfadeyi değiştir",
+        "note": {
+          "unclear": "Bu çok kısa veya çok zayıftı. Biraz daha yüksek sesle, mikrofona yakın konuşun.",
+          "missed": "Tanınmadı. Bu söyleyiş şekli de öğrenilir: tekrar söyleyin.",
+          "hard": "Bu ifadeyi tanımak zor. Daha uzun veya daha net heceli başka bir ifade daha iyi çalışacaktır.",
+          "confused": "İfadeniz için başka bir şey alındı, bu yüzden ona benzeyen şey bir kenara bırakıldı. İfadenizi tekrar söyleyin. Bu tekrarlanırsa, daha uzun bir tane seçin.",
+          "silent": "Hiçbir şey duyulmadı. Metni yüksek sesle okuyun veya herhangi bir şey hakkında konuşun."
+        },
+        "done": "Tamamlandı: bu cihaz artık “{phrase}” için dinliyor. Söyleyin, iki notayı bekleyin, ardından konuşun."
+      },
+      "state": {
+        "starting": "Dinlemeye hazırlanıyor",
+        "watching": "“{phrase}” için dinliyor",
+        "resting": "Birazdan “{phrase}” için tekrar dinliyor",
+        "paused": "“{phrase}” için dinlemiyor",
+        "trouble": "“{phrase}” dinlenemiyor"
+      }
     },
     "voice": {
       "conversation": "Sohbete devam et",
@@ -21370,6 +22610,68 @@
       },
       "choose": "Выбрать другую модель"
     },
+    "wake": {
+      "title": "Пробуждение Bragnan голосом",
+      "intro": "Скажите «{phrase}», пока Bragnan открыт на этом устройстве: он слушает, выполняет вашу просьбу и зачитывает ответ, не требуя прикосновений.",
+      "quoted": "«{phrase}»",
+      "choose": "Выбрать мою фразу",
+      "another": "Выбрать другую фразу",
+      "forget": "Забыть мою фразу",
+      "forgetConfirm": "Забыть вашу фразу? Ни одно из ваших устройств больше не будет её слушать.",
+      "onDevice": "Микрофон прослушивается только на этом устройстве: ничего из сказанного не отправляется и не сохраняется, пока не будет услышана фраза.",
+      "privacy": "Bragnan хранит вашу фразу и звуки, из которых она состоит, для других ваших устройств; никогда не записывает. Он лучше всего понимает звуки английского: на другом языке лучше работает фраза из нескольких чётких слогов.",
+      "notAllowed": "Недоступно: администратор отключил прослушивание фразы на этом экземпляре.",
+      "settings": "Настройки",
+      "pause": "Приостановить прослушивание",
+      "resume": "Возобновить прослушивание",
+      "tryAgain": "Попробовать снова",
+      "sensitivity": {
+        "label": "Чувствительность пробуждения",
+        "low": "Редко по ошибке",
+        "normal": "Сбалансировано",
+        "high": "При малейшем зове",
+        "lowHint": "Почти ничто другое его не разбудит. Возможно, придётся произнести фразу дважды или говорить ближе.",
+        "normalHint": "Подходит для большинства помещений.",
+        "highHint": "Слышно издалека и в шуме. Иногда может срабатывать на другие звуки."
+      },
+      "setup": {
+        "title": "Ваша фраза",
+        "phrase": "Фраза для пробуждения Bragnan",
+        "phraseHint": "Два или три слова, которые вы не произносите в обычной речи, с чёткими слогами.",
+        "problem": {
+          "short": "Слишком коротко: повседневные слова могут разбудить его. Добавьте слово.",
+          "long": "Слишком длинно для произнесения за один раз.",
+          "characters": "Используйте только буквы, цифры и простые знаки препинания."
+        },
+        "plan": "Вы произносите её несколько раз, чтобы Bragnan научился распознавать ваше произношение, а затем он доказывает, что слышит именно её, а не что-то другое.",
+        "start": "Начать",
+        "steps": {
+          "learn": "Произнесите вашу фразу обычным голосом, затем дождитесь следующей отметки.",
+          "try": "Произнесите её снова. Она должна распознаваться каждый раз без ошибок.",
+          "other": "Теперь скажите что-нибудь другое или прочитайте это вслух. Ничто из этого не должно разбудить Bragnan."
+        },
+        "other": "Сегодня утром я сварил кофе, затем посмотрел погоду. Магазин открывается в девять, так что ещё есть время пройти через сад, позвонить другу и сделать крюк вдоль реки.",
+        "count": "{count} из {times}",
+        "waiting": "Ожидание вашего голоса",
+        "hearing": "Кто-то говорит",
+        "change": "Изменить фразу",
+        "note": {
+          "unclear": "Слишком тихо или неразборчиво. Говорите громче, ближе к микрофону.",
+          "missed": "Не распознано. Такой вариант произношения тоже запоминается: повторите ещё раз.",
+          "hard": "Эту фразу сложно распознать. Лучше подойдёт другая, более длинная или с более чёткими слогами.",
+          "confused": "Что-то другое было принято за вашу фразу, поэтому то, что прозвучало, было отложено. Произнесите фразу снова. Если это повторится, выберите более длинную.",
+          "silent": "Ничего не слышно. Прочитайте текст вслух или поговорите о чём-нибудь."
+        },
+        "done": "Готово: теперь это устройство слушает «{phrase}». Скажите её, дождитесь двух сигналов, затем говорите."
+      },
+      "state": {
+        "starting": "Подготовка к прослушиванию",
+        "watching": "Ожидание «{phrase}»",
+        "resting": "Снова ожидание «{phrase}» через мгновение",
+        "paused": "Не слушается «{phrase}»",
+        "trouble": "Невозможно слушать «{phrase}»"
+      }
+    },
     "voice": {
       "conversation": "Продолжать разговор",
       "conversationHint": "После озвучивания ответа микрофон снова открывается, и сказанное вами отправляется. Чтобы остановить, ничего не говорите.",
@@ -22409,6 +23711,68 @@
         "with": "Запитати {model}"
       },
       "choose": "Обрати іншу модель"
+    },
+    "wake": {
+      "title": "Пробудження Bragnan голосом",
+      "intro": "Скажіть «{phrase}», коли Bragnan відкрито на цьому пристрої: він слухає, виконує ваші запити та читає вам відповідь вголос, не торкаючись нічого.",
+      "quoted": "«{phrase}»",
+      "choose": "Виберіть мою фразу",
+      "another": "Виберіть іншу фразу",
+      "forget": "Забудьте мою фразу",
+      "forgetConfirm": "Забути вашу фразу? Жоден з ваших пристроїв більше не слухатиме її.",
+      "onDevice": "Мікрофон слухає лише на цьому пристрої: нічого з того, що ви кажете, не надсилається та не зберігається, доки не буде почуто фразу.",
+      "privacy": "Bragnan зберігає вашу фразу та звуки, з яких вона складається, для ваших інших пристроїв; ніколи не записує. Він найкраще знає звуки англійської мови: іншою мовою краще працює фраза з кількох чітких складів.",
+      "notAllowed": "Недоступно: адміністратор вимкнув прослуховування фрази на цьому екземплярі.",
+      "settings": "Налаштування",
+      "pause": "Припиніть прослуховування наразі",
+      "resume": "Слухайте знову",
+      "tryAgain": "Спробуйте знову",
+      "sensitivity": {
+        "label": "Як легко він пробуджується",
+        "low": "Рідко помилково",
+        "normal": "Збалансовано",
+        "high": "При найменшому зверненні",
+        "lowHint": "Майже ніщо інше його не пробуджує. Можливо, доведеться сказати фразу двічі або говорити ближче.",
+        "normalHint": "Підходить для більшості кімнат.",
+        "highHint": "Чути здалеку та в шумі. Час від часу щось інше може його пробудити."
+      },
+      "setup": {
+        "title": "Ваша фраза",
+        "phrase": "Фраза, яка пробуджує Bragnan",
+        "phraseHint": "Два або три слова, які ви інакше не вимовляєте, з чіткими складами.",
+        "problem": {
+          "short": "Занадто коротко: повсякденні слова пробуджуватимуть його. Додайте слово.",
+          "long": "Занадто довго, щоб вимовити за один раз.",
+          "characters": "Використовуйте лише літери, цифри та прості розділові знаки."
+        },
+        "plan": "Ви вимовляєте її кілька разів, щоб Bragnan навчився, як ви її вимовляєте, а потім він доводить, що чує саме її, і нічого іншого.",
+        "start": "Почати",
+        "steps": {
+          "learn": "Вимовте свою фразу звичайним голосом, а потім зачекайте на наступну позначку.",
+          "try": "Вимовте її знову. Вона має розпізнаватися щоразу без помилок.",
+          "other": "Тепер скажіть щось інше або прочитайте це вголос. Ніщо з цього не повинно пробудити Bragnan."
+        },
+        "other": "Сьогодні вранці я зробив каву, потім подивився на погоду. Магазин відкривається о дев’ятій, тому ще є час пройти через сад, подзвонити другу та піти довгим шляхом через річку.",
+        "count": "{count} з {times}",
+        "waiting": "Очікування вашого голосу",
+        "hearing": "Хтось говорить",
+        "change": "Змінити фразу",
+        "note": {
+          "unclear": "Це було надто коротко або надто тихо. Говоріть трохи голосніше, ближче до мікрофона.",
+          "missed": "Не розпізнано. Такий спосіб вимови також вивчається: скажіть це ще раз.",
+          "hard": "Цю фразу важко розпізнати. Інша, довша або з чіткішими складами, спрацює краще.",
+          "confused": "Щось інше було прийнято за вашу фразу, тому те, що звучало як вона, було відкладено. Скажіть вашу фразу знову. Якщо це повториться, оберіть довшу.",
+          "silent": "Нічого не було почуто. Прочитайте текст вголос або поговоріть про щось."
+        },
+        "done": "Готово: цей пристрій тепер слухає «{phrase}». Скажіть це, зачекайте два сигнали, потім говоріть."
+      },
+      "state": {
+        "starting": "Готується до прослуховування",
+        "watching": "Слухає «{phrase}»",
+        "resting": "Слухає «{phrase}» знову за мить",
+        "paused": "Не слухає «{phrase}»",
+        "trouble": "Не вдається слухати «{phrase}»"
+      }
     },
     "voice": {
       "conversation": "Продовжувати розмову",

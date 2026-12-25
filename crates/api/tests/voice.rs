@@ -492,8 +492,7 @@ async fn the_phrase_that_wakes_bragnan_is_kept_for_the_devices_of_its_person() {
         (StatusCode::OK, json!({ "allowed": true, "phrase": null }))
     );
 
-    let phrase =
-        |phrase: &str, sounds: Value| json!({ "phrase": phrase, "sounds": sounds, "model": wake::MODEL });
+    let phrase = |phrase: &str, sounds: Value| json!({ "phrase": phrase, "sounds": sounds, "model": wake::MODEL, "sensitivity": "normal" });
     let heard = "OW1 K EY1 B R AE1 G N AH0 N";
     for (bad, field) in [
         (phrase("Hé", json!([heard])), "phrase"),
@@ -501,7 +500,7 @@ async fn the_phrase_that_wakes_bragnan_is_kept_for_the_devices_of_its_person() {
         // Orders to the engine of the devices, not sounds.
         (phrase("Ok Bragnan", json!(["OW1 K EY1 B :9 #0"])), "sounds"),
         (
-            json!({ "phrase": "Ok Bragnan", "sounds": [heard], "model": "another" }),
+            json!({ "phrase": "Ok Bragnan", "sounds": [heard], "model": "another", "sensitivity": "normal" }),
             "model",
         ),
     ] {
@@ -541,8 +540,7 @@ async fn no_device_listens_where_an_administrator_said_no() {
     let uri = "/api/v1/voice/wake";
     let (_, v) = json_call(&i.app, i.web("GET", uri, Value::Null)).await;
     assert_eq!(v, json!({ "allowed": false, "phrase": null }));
-    let asked =
-        json!({ "phrase": "Ok Bragnan", "sounds": ["OW1 K EY1 B R AE1 G N AH0 N"], "model": wake::MODEL });
+    let asked = json!({ "phrase": "Ok Bragnan", "sounds": ["OW1 K EY1 B R AE1 G N AH0 N"], "model": wake::MODEL, "sensitivity": "normal" });
     let (s, _) = json_call(&i.app, i.web("PUT", uri, asked)).await;
     assert_eq!(s, StatusCode::CONFLICT);
 }

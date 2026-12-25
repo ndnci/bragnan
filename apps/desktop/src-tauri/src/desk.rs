@@ -257,7 +257,7 @@ impl Desk {
         held(&self.entered).remove(id);
         held(&self.listening).remove(id);
         if self.options().listens.contains(id) {
-            self.change(|o| drop(o.listens.remove(id))).ok();
+            self.change(|o| o.listens.retain(|other| other != id)).ok();
         }
         forgotten(&self.place(id)?);
         Ok(())

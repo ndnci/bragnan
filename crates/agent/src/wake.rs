@@ -46,7 +46,6 @@ pub struct Phrase {
     pub sounds: Vec<String>,
     /// The model that heard them.
     pub model: String,
-    #[serde(default)]
     pub sensitivity: Sensitivity,
 }
 
@@ -145,7 +144,9 @@ mod tests {
     fn a_phrase_is_long_enough_and_its_sounds_give_no_order_to_the_engine() {
         let heard = "OW1 K EY1 B R AE1 G N AH0 N";
         assert_eq!(
-            checked(phrase("  Ok Bragnan ", &[heard])).unwrap().phrase,
+            checked(phrase("  Ok Bragnan ", &[heard]))
+                .expect("a phrase that can be kept")
+                .phrase,
             "Ok Bragnan"
         );
         assert!(checked(phrase("Hé !", &[heard])).is_err());
@@ -173,7 +174,8 @@ mod tests {
     #[test]
     fn the_devices_have_the_same_model() {
         let engine: serde_json::Value =
-            serde_json::from_str(include_str!("../../../packages/wake/engine.json")).unwrap();
+            serde_json::from_str(include_str!("../../../packages/wake/engine.json"))
+                .expect("the engine of the devices");
         assert_eq!(engine["model"]["id"], MODEL);
     }
 }

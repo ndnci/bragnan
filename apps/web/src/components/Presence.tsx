@@ -431,6 +431,8 @@ export function Presence({ opening }: { opening?: string }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [setMenuOpen]);
 
+  const watching = useWake((s) => s.state === "watching");
+
   if (!me.data) {
     return (
       <main className="grid min-h-dvh place-items-center" aria-busy="true">
@@ -442,7 +444,6 @@ export function Presence({ opening }: { opening?: string }) {
   const name = me.data.user.first_name;
   // Without a model it cannot answer: said at rest, in red, never over what it is doing.
   const unconfigured = !agent.ready && !agent.loading;
-  const watching = useWake((s) => s.state === "watching");
   const shown = shownPresence(presence, unconfigured, watching);
   const stateColor = stateColors[theme][sphereTargets[shown].state];
   const role = me.data.role;

@@ -54,22 +54,24 @@ export function WakeSetup({
   const step = setup?.step;
   const lines = setup?.lines;
 
+  const close = useCallback(() => {
+    opening.current++;
+    ear.current?.close();
+    ear.current = null;
+  }, []);
   // This window has the microphone while it is open.
   useEffect(() => {
     hold({ choosing: true });
     return () => {
       hold({ choosing: false });
-      opening.current++;
-      ear.current?.close();
+      close();
     };
-  }, [hold]);
+  }, [hold, close]);
 
-  const stop = useCallback(() => {
-    opening.current++;
-    ear.current?.close();
-    ear.current = null;
+  const stop = () => {
+    close();
     setTalking(false);
-  }, []);
+  };
 
   const heard = useCallback((what: Heard) => setSetup((s) => s && advance(s, what)), []);
 
@@ -107,9 +109,9 @@ export function WakeSetup({
   // What the engine looks for follows what was learned.
   useEffect(() => {
     if (!step || !lines) return;
-    if (step === "done") return stop();
+    if (step === "done") return close();
     ear.current?.order(step === "learn" ? { kind: "learn" } : { kind: "try", lines, sensitivity });
-  }, [step, lines, sensitivity, stop]);
+  }, [step, lines, sensitivity, close]);
 
   // Something else is said for a while.
   const round = setup?.note === "silent";
