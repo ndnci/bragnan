@@ -136,8 +136,10 @@ its Conventional Commits.
 - In an answer, the name of a fact is no longer cut into pieces of a few letters on a narrow screen.
 - **Choose how much Bragnan thinks.** In the “+” of the message box, beside Deep research: **Quick** answers at once, **Deep** thinks longer
   on a hard question, and costs more. Without a choice nothing changes: the model thinks as it usually does. What the model in
-  use does not allow is greyed out, with the reason. It works with OpenRouter, Anthropic, Gemini and a ChatGPT plan, not yet with an OpenAI
-  key. In the terminal: `--think quick`, `--think deep`. An administrator can turn the choice off in Administration → Features.
+  use does not allow is greyed out, with the reason. It works with OpenRouter, Anthropic, Gemini, OpenAI
+  and a ChatGPT plan. In the terminal: `--think quick`, `--think deep`. An administrator can turn the choice off in Administration → Features.
+- **The newest models of OpenAI work with a key.** GPT-6 Astra, GPT-6.1 Sol and GPT-6.1 Terra call tools only through another address of OpenAI,
+  which Bragnan now uses. If you have an OpenAI key, you have nothing to do.
 - **Urgent requests.** Mark a request as **Urgent** in the “+” of the message box, or in the “…” menu of a message already sent: your other
   requests stop where they are, say which one goes first, and go on by themselves after it. In My Bragnan → Assistant you choose whether
   all of them stop, only as many as needed, or none. In the terminal: `--urgent`, `/urgent`, `bragnan requests urgent`.
