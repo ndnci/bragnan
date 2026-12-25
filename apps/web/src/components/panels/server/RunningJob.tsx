@@ -1,7 +1,13 @@
 "use client";
 
 import { Alert, Button, Loader, type ButtonProps } from "@mantine/core";
-import { IconAlertTriangle, IconCircleCheck, IconFileText, IconProgress } from "@tabler/icons-react";
+import {
+  IconAlertTriangle,
+  IconCircleCheck,
+  IconCircleX,
+  IconFileText,
+  IconProgress,
+} from "@tabler/icons-react";
 import { useNow, useTranslations } from "next-intl";
 import { useState } from "react";
 import { FormModal } from "@/components/FormModal";
@@ -78,7 +84,7 @@ export function RunningJob({ last = false, only }: { last?: boolean; only?: Serv
             {job.state === "done" ? (
               <IconCircleCheck size={16} className="shrink-0 text-ok" aria-hidden="true" />
             ) : (
-              <IconAlertTriangle size={16} className="shrink-0 text-warn" aria-hidden="true" />
+              <IconCircleX size={16} className="shrink-0" aria-hidden="true" />
             )}
             <span className="min-w-0 flex-[1_1_200px]">
               {t(job.state === "done" ? "last" : "lastFailed", {

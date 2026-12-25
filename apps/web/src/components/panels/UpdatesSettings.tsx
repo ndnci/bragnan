@@ -73,6 +73,7 @@ export function UpdatesSettings() {
 
   return (
     <div className="flex flex-col gap-4">
+      {s.manager && <RunningJob only="update" />}
       <Card
         id="updates-status"
         title={t("title")}
@@ -159,7 +160,6 @@ export function UpdatesSettings() {
       </Card>
       {s.enabled && <OptionCard id="updates" />}
       {on && <ByItself auto={s.auto} onPlatform={p !== null} />}
-      {s.manager && <RunningJob only="update" />}
       {p && <PlatformCard platform={p} />}
       {s.releases.map((r) => (
         <VersionCard
