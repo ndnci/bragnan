@@ -13,6 +13,9 @@ its Conventional Commits.
   opens the screen where you change it. You are also told when a service takes a model out of its list without a word.
 
 ### Your requests
+- On a phone, the “…” menu of a message is under it, and the message has the whole width.
+- Sentences dictated with Safari are no longer stuck together (“two adultsAnd for lunch”).
+- In an answer, the name of a fact is no longer cut into pieces of a few letters on a narrow screen.
 - Phone app: a message deleted from its full-screen answer is no longer shown in the conversation when you go back.
 
 ## 0.13.0 — 2026-12-25
