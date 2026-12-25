@@ -3637,6 +3637,61 @@
         }
       }
     },
+    "/api/v1/admin/server/disk": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getServerDisk",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerDisk"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Reads it again now; the answer says that it is being read.",
+        "operationId": "readServerDisk",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerDisk"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/server/jobs": {
       "post": {
         "tags": [
@@ -53766,6 +53821,89 @@
           "running": {
             "type": "boolean",
             "description": "Its container runs (and is healthy, when it says so)."
+          }
+        }
+      },
+      "ServerDisk": {
+        "type": "object",
+        "required": [
+          "parts",
+          "days",
+          "reading"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerDiskDay"
+            },
+            "description": "The last thirty days, the oldest first; a day nobody read is absent."
+          },
+          "full_in_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "In how many days it is full, going on like this; absent when it does not fill, or not within a year."
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerDiskPart"
+            },
+            "description": "What takes room, the largest first and the rest last."
+          },
+          "read_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When it was last read; absent before the first time."
+          },
+          "reading": {
+            "type": "boolean",
+            "description": "It is being read now."
+          }
+        }
+      },
+      "ServerDiskDay": {
+        "type": "object",
+        "required": [
+          "day",
+          "used_bytes",
+          "total_bytes"
+        ],
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "total_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "used_bytes": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ServerDiskPart": {
+        "type": "object",
+        "required": [
+          "kind",
+          "bytes"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`files`, `trash`, `database`, `backups`, `models`, `images`, and `rest`: all that is of no kind."
           }
         }
       },

@@ -376,3 +376,46 @@ async fn a_slow_request_is_told_to_the_administrators_once() {
     let (s, _) = json_of(&app, slow(&bob)).await;
     assert_eq!(s, StatusCode::CONFLICT, "it is over");
 }
+
+#[tokio::test]
+async fn what_fills_the_disk_is_shown_as_it_was_read_and_read_again_when_asked() {
+    let (db, app, ada, bob) = instance(None).await;
+    let (s, _) = json_of(&app, get("/api/v1/admin/server/disk", &bob)).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, v) = json_of(&app, get("/api/v1/admin/server/disk", &ada)).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(
+        v,
+        json!({ "read_at": null, "parts": [], "days": [], "full_in_days": null, "reading": false })
+    );
+
+    // Eight days, one more gigabyte each, and one too old to be shown.
+    sqlx::query(
+        r#"INSERT INTO server_disk_readings (day, used_bytes, total_bytes, parts)
+           SELECT current_date - d, (50 - d) * 1000, 60000, '{"files": 5000, "database": 9000}'
+             FROM unnest(ARRAY[0, 1, 2, 3, 4, 5, 6, 7, 40]) d"#,
+    )
+    .execute(db.system())
+    .await
+    .unwrap();
+    let (_, v) = json_of(&app, get("/api/v1/admin/server/disk", &ada)).await;
+    assert_eq!(v["days"].as_array().unwrap().len(), 8);
+    assert_eq!(v["days"][7]["used_bytes"], 50_000);
+    assert_eq!(v["full_in_days"], 10);
+    assert_eq!(
+        v["parts"],
+        json!([{ "kind": "database", "bytes": 9000 }, { "kind": "files", "bytes": 5000 },
+               { "kind": "rest", "bytes": 36000 }])
+    );
+
+    // Pressed three times, it is read once, or twice when the minute changes in between.
+    for _ in 0..3 {
+        let (s, v) = json_of(&app, req("POST", "/api/v1/admin/server/disk", &ada, json!({}))).await;
+        assert_eq!((s, &v["reading"]), (StatusCode::OK, &json!(true)), "{v}");
+    }
+    let asked: i64 = sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = 'server.disk'")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert!((1..=2).contains(&asked), "{asked}");
+}

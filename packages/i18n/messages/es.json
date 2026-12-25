@@ -11484,6 +11484,33 @@
         "otherInfo": "Otro programa de este servidor. Bragnan no lo ejecuta y no puede detenerlo."
       }
     },
+    "disk": {
+      "title": "Qué llena el disco",
+      "readAt": "Medido {ago}",
+      "reading": "Midiendo…",
+      "never": "Aún no medido",
+      "again": "Medir ahora",
+      "parts": {
+        "files": "Archivos",
+        "trash": "Papelera",
+        "database": "Base de datos",
+        "backups": "Copias de seguridad",
+        "models": "Modelos en este servidor",
+        "images": "Programas",
+        "rest": "Todo lo demás"
+      },
+      "about": {
+        "images": "Las imágenes que Docker mantiene para ejecutar programas: las de Bragnan y cualquier otra cosa en este servidor.",
+        "rest": "El sistema, lo que otros programas guardan y lo que Bragnan no puede distinguir."
+      },
+      "noManager": "Las copias de seguridad, los modelos y los programas solo se cuentan cuando el manager está instalado, en Administración, Servidor.",
+      "month": "Los últimos 30 días",
+      "used": "Usado",
+      "chart": "Uso en los últimos 30 días: desde {from} hasta {to}",
+      "tomorrow": "El disco se mide cada día: a partir de mañana, un gráfico muestra aquí cómo se va llenando.",
+      "full": "{count, plural, one {A este ritmo, lleno en aproximadamente # día} other {A este ritmo, lleno en aproximadamente # días}}",
+      "soon": "{count, plural, =0 {A este ritmo, el disco está lleno hoy.} one {A este ritmo, el disco se llenará en aproximadamente # día.} other {A este ritmo, el disco se llenará en aproximadamente # días.}} Vacía la papelera, mantén menos copias de seguridad o dale al servidor un disco más grande."
+    },
     "kinds": {
       "agent_approval_expire": "Cerrar una pregunta que nadie respondió",
       "agent_research": "Investigación profunda",
@@ -11530,6 +11557,7 @@
       "robot_step": "Entrenar un robot",
       "sandbox_build_image": "Preparar un kit",
       "server_backup_nightly": "Iniciar la copia de seguridad nocturna",
+      "server_disk": "Midiendo qué llena el disco",
       "tasks_reminders": "Recordatorios de tareas",
       "teaching_follow": "Seguir un modelo pequeño que aprende",
       "teaching_write": "Escribir ejemplos para un modelo pequeño",

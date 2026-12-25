@@ -361,6 +361,19 @@ pub async fn server_work(client: &mut Client, stop: Option<&str>, late: bool, ou
         gigabytes(&used["disk_bytes"]),
         gigabytes(&used["disk_total_bytes"]),
     );
+    // A server older than this terminal does not know it.
+    if let Ok(disk) = client.get("/api/v1/admin/server/disk").await {
+        let parts: Vec<String> = rows(&disk["parts"])
+            .iter()
+            .map(|p| format!("{} {}", clean(text(p, "kind")), gigabytes(&p["bytes"])))
+            .collect();
+        if !parts.is_empty() {
+            println!("On the disk: {}", parts.join(", "));
+        }
+        if let Some(days) = disk["full_in_days"].as_i64() {
+            println!("At this pace, the disk is full in about {days} days");
+        }
+    }
     let table = rows(&all["work"])
         .iter()
         .filter(|w| !late || w["late"] == true)
