@@ -728,7 +728,11 @@
       "currencyNeeds": "Kies eerst een andere valuta.",
       "needsAmount": "Voer een bedrag, een aantal tokens, of beide in.",
       "everyoneIntro": "Limieten op de hele instantie of op een werkruimte, en die mensen voor zichzelf instellen. Een harde limiet stopt Bragnan; een zachte waarschuwt alleen.",
-      "someone": "Iemand anders"
+      "someone": "Iemand anders",
+      "oneRequest": {
+        "about": "Modelbeurten, acties, tokens en helpers: een verzoek dat een van deze limieten bereikt, pauzeert en vraagt hoe verder te gaan. Ze worden ingesteld in {tab}, los van de geldbedragen hier.",
+        "open": "Deze limieten openen"
+      }
     },
     "usage": {
       "title": "Gebruik, afgelopen {$usageDays} dagen",
@@ -2053,7 +2057,9 @@
       "conclude": "Geef me wat je hebt",
       "hint": "Geef het meer: nogmaals zoveel als de instantie één verzoek toestaat. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
       "hintCost": "Het gaat verder zodra je het budget verwijdert; een tijdslimiet beperkt het nog steeds. Een beheerder kan de prijs van dit model invoeren in Beheer, Modellen, zodat budgetten het meetellen. Geef me wat je hebt: het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te starten.",
-      "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten."
+      "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
+      "setting": "Deze limiet voor elk verzoek wijzigen",
+      "hintAdmin": "Een beheerder kan deze voor elk verzoek verhogen, in {tab}."
     },
     "reports": {
       "title": "Wat het onderweg deelde"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Wanneer een model niet antwoordt",
       "intro": "Een provider kan tijdelijk overbelast of onbereikbaar zijn. Bragnan probeert het dan opnieuw, elke keer iets langer wachtend, en laat een ander model het overnemen als er niets komt. De persoon ziet het elke keer."
+    },
+    "requests": {
+      "title": "Wat één verzoek mag gebruiken",
+      "intro": "Een verzoek dat een van deze limieten bereikt, pauzeert met wat het heeft gevonden en vraagt hoe verder te gaan. Het zijn geen geldbedragen: die staan in {tab}."
     },
     "updates": {
       "title": "Hoe updates binnenkomen"

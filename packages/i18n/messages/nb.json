@@ -728,7 +728,11 @@
       "currencyNeeds": "Velg en annen valuta først.",
       "needsAmount": "Angi et beløp, et antall tokens, eller begge deler.",
       "everyoneIntro": "Grenser for hele instansen eller for et arbeidsområde, og de som folk setter for seg selv. En hard grense stopper Bragnan; en myk grense varsler bare.",
-      "someone": "Noen andre"
+      "someone": "Noen andre",
+      "oneRequest": {
+        "about": "Modellturer, handlinger, tokens og hjelpere: en forespørsel som når en av disse grensene, stopper opp og spør hvordan du skal fortsette. De settes i {tab}, bortsett fra pengebeløpene her.",
+        "open": "Åpne disse grensene"
+      }
     },
     "usage": {
       "title": "Bruk, siste {$usageDays} dager",
@@ -2053,7 +2057,9 @@
       "conclude": "Gi meg det du har",
       "hint": "Gi den mer: like mye til som instansen tillater én forespørsel. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
       "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon, Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
-      "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt."
+      "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
+      "setting": "Endre denne grensen for hver forespørsel",
+      "hintAdmin": "En administrator kan øke den for hver forespørsel, i {tab}."
     },
     "reports": {
       "title": "Hva den delte underveis"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Når en modell ikke svarer",
       "intro": "En leverandør kan være overbelastet eller utilgjengelig et øyeblikk. Bragnan prøver da igjen, venter litt lenger hver gang, og lar en annen modell ta over hvis ingenting kommer. Personen ser det hver gang."
+    },
+    "requests": {
+      "title": "Hva én forespørsel kan bruke",
+      "intro": "En forespørsel som når en av disse grensene, stopper opp med det den fant, og spør hvordan du skal fortsette. De er ikke pengebeløp: de er i {tab}."
     },
     "updates": {
       "title": "Hvordan oppdateringer kommer"

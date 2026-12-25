@@ -728,7 +728,11 @@
       "currencyNeeds": "Scegli prima un'altra valuta.",
       "needsAmount": "Inserisci un importo, un numero di token o entrambi.",
       "everyoneIntro": "I limiti di tutta l’istanza o di uno spazio, e quelli che ognuno si è dato. Un limite rigido ferma Bragnan; uno flessibile avvisa soltanto.",
-      "someone": "Un’altra persona"
+      "someone": "Un’altra persona",
+      "oneRequest": {
+        "about": "Turni del modello, azioni, token e helper: una richiesta che raggiunge uno di questi limiti si ferma e chiede come procedere. Sono impostati in {tab}, a parte gli importi di denaro qui.",
+        "open": "Apri questi limiti"
+      }
     },
     "usage": {
       "title": "Consumo, ultimi {$usageDays} giorni",
@@ -2053,7 +2057,9 @@
       "conclude": "Dammi ciò che hai",
       "hint": "Dagli di più: tanto quanto l'istanza consente a una richiesta. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
       "hintCost": "Continua una volta che rimuovi il suo budget; un tempo lo limita ancora. Un amministratore può inserire il prezzo di questo modello in Amministrazione, Modelli, così i budget lo considerano. Dammi quello che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
-      "hintOwn": "Continua una volta che aumenti ciò che gli hai dato. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo."
+      "hintOwn": "Continua una volta che aumenti ciò che gli hai dato. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
+      "setting": "Cambia questo limite per ogni richiesta",
+      "hintAdmin": "Un amministratore può aumentarlo per ogni richiesta, in {tab}."
     },
     "reports": {
       "title": "Cosa ha condiviso lungo il percorso"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Quando un modello non risponde",
       "intro": "Un fornitore può essere sovraccarico o irraggiungibile per un momento. Bragnan riprova, aspettando un po' di più ogni volta, e lascia che un altro modello subentri se non arriva nulla. La persona lo vede ogni volta."
+    },
+    "requests": {
+      "title": "Cosa può usare una richiesta",
+      "intro": "Una richiesta che raggiunge uno di questi limiti si ferma con ciò che ha trovato e chiede come procedere. Non sono importi di denaro: quelli sono in {tab}."
     },
     "updates": {
       "title": "Come arrivano gli aggiornamenti"

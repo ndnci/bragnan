@@ -728,7 +728,11 @@
       "currencyNeeds": "Wähle zuerst eine andere Währung.",
       "needsAmount": "Gib einen Betrag, eine Anzahl Tokens oder beides ein.",
       "everyoneIntro": "Limits für die ganze Instanz oder einen Arbeitsbereich und die, die sich Personen selbst gesetzt haben. Ein hartes Limit stoppt Bragnan, ein weiches warnt nur.",
-      "someone": "Eine andere Person"
+      "someone": "Eine andere Person",
+      "oneRequest": {
+        "about": "Modell-Durchläufe, Aktionen, Token und Helfer: Eine Anfrage, die eine dieser Grenzen erreicht, pausiert und fragt, wie es weitergehen soll. Sie werden in {tab} festgelegt, abgesehen von den Geldbeträgen hier.",
+        "open": "Diese Grenzen öffnen"
+      }
     },
     "usage": {
       "title": "Nutzung, letzte {$usageDays} Tage",
@@ -2053,7 +2057,9 @@
       "conclude": "Gib mir, was du hast",
       "hint": "Mehr geben: noch einmal so viel, wie die Instanz einer Anfrage erlaubt. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
       "hintCost": "Es wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Verwaltung, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
-      "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen."
+      "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
+      "setting": "Diese Grenze für jede Anfrage ändern",
+      "hintAdmin": "Ein Administrator kann sie für jede Anfrage erhöhen, in {tab}."
     },
     "reports": {
       "title": "Was es unterwegs geteilt hat"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Wenn ein Modell nicht antwortet",
       "intro": "Ein Anbieter kann kurzzeitig überlastet oder nicht erreichbar sein. Bragnan versucht es dann erneut, wartet jedes Mal etwas länger und lässt ein anderes Modell übernehmen, wenn nichts kommt. Die Person sieht es jedes Mal."
+    },
+    "requests": {
+      "title": "Was eine Anfrage verwenden darf",
+      "intro": "Eine Anfrage, die eine dieser Grenzen erreicht, pausiert mit dem, was sie gefunden hat, und fragt, wie es weitergehen soll. Es handelt sich nicht um Geldbeträge: Diese befinden sich in {tab}."
     },
     "updates": {
       "title": "Wie Updates eintreffen"

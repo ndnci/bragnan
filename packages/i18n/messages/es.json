@@ -728,7 +728,11 @@
       "currencyNeeds": "Elige primero otra moneda.",
       "needsAmount": "Introduce un importe, un número de tokens o ambos.",
       "everyoneIntro": "Los límites de toda la instancia o de un espacio, y los que cada persona se ha puesto. Un límite estricto detiene a Bragnan; uno flexible solo avisa.",
-      "someone": "Otra persona"
+      "someone": "Otra persona",
+      "oneRequest": {
+        "about": "Turnos de modelo, acciones, tokens y ayudantes: una solicitud que alcanza uno de estos límites se pausa y pregunta cómo continuar. Se configuran en {tab}, aparte de las cantidades de dinero aquí.",
+        "open": "Abrir estos límites"
+      }
     },
     "usage": {
       "title": "Consumo, últimos {$usageDays} días",
@@ -2053,7 +2057,9 @@
       "conclude": "Dame lo que tienes",
       "hint": "Dale más: tanto de nuevo como la instancia permita a una solicitud. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
       "hintCost": "Continúa una vez que le quitas el presupuesto; un tiempo aún lo limita. Un administrador puede ingresar el precio de este modelo en Administración, Modelos, para que los presupuestos lo tengan en cuenta. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin empezar nada nuevo.",
-      "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo."
+      "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
+      "setting": "Cambiar este límite para cada solicitud",
+      "hintAdmin": "Un administrador puede aumentarlo para cada solicitud, en {tab}."
     },
     "reports": {
       "title": "Lo que compartió en el camino"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Cuando un modelo no responde",
       "intro": "Un proveedor puede estar saturado o inaccesible por un momento. Bragnan lo intenta de nuevo, esperando un poco más cada vez, y deja que otro modelo lo releve si no llega nada. La persona lo ve cada vez."
+    },
+    "requests": {
+      "title": "Lo que una solicitud puede usar",
+      "intro": "Una solicitud que alcanza uno de estos límites se pausa con lo que encontró y pregunta cómo continuar. No son cantidades de dinero: esas están en {tab}."
     },
     "updates": {
       "title": "Cómo llegan las actualizaciones"

@@ -728,7 +728,11 @@
       "currencyNeeds": "Önce başka bir para birimi seçin.",
       "needsAmount": "Bir tutar, bir token sayısı veya her ikisini girin.",
       "everyoneIntro": "Tüm örnek veya bir çalışma alanı üzerindeki limitler ve kişilerin kendileri için belirledikleri limitler. Sert limit Bragnan'ı durdurur; yumuşak limit yalnızca uyarır.",
-      "someone": "Başka biri"
+      "someone": "Başka biri",
+      "oneRequest": {
+        "about": "Model dönüşleri, eylemler, token'lar ve yardımcılar: bu sınırlardan birine ulaşan bir istek duraklar ve nasıl devam edileceğini sorar. Bunlar {tab} içinde ayarlanır, buradaki para miktarlarından ayrı olarak.",
+        "open": "Bu sınırları aç"
+      }
     },
     "usage": {
       "title": "Kullanım, son {$usageDays} gün",
@@ -2053,7 +2057,9 @@
       "conclude": "Sahip olduklarını ver",
       "hint": "Daha fazla ver: sistemin bir isteğe izin verdiği kadar bir kez daha. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
       "hintCost": "Bütçesini kaldırdığınızda devam eder; bir süre sınırı hala geçerlidir. Bir yönetici, bu modelin fiyatını Yönetim, Modeller bölümüne girerek bütçelerin bunu hesaba katmasını sağlayabilir. Elinizde olanı bana verin: yeni bir şey başlatmadan, bulduklarından sonucunu yazar.",
-      "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan."
+      "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
+      "setting": "Bu sınırı her istek için değiştir",
+      "hintAdmin": "Bir yönetici, {tab} içinde, her istek için bunu yükseltebilir."
     },
     "reports": {
       "title": "Yolda paylaştıkları"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Bir model cevap vermediğinde",
       "intro": "Bir sağlayıcı bir süreliğine aşırı yüklenmiş veya ulaşılamaz olabilir. Bragnan bu durumda her seferinde biraz daha bekleyerek yeniden dener ve hiçbir şey gelmezse yerini başka bir modele bırakır. Kişi bunu her seferinde görür."
+    },
+    "requests": {
+      "title": "Bir isteğin kullanabileceği sınırlar",
+      "intro": "Bu sınırlardan birine ulaşan bir istek, bulduğu şeyle duraklar ve nasıl devam edileceğini sorar. Bunlar para miktarları değildir: onlar {tab} içindedir."
     },
     "updates": {
       "title": "Güncellemeler nasıl gelir"

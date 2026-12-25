@@ -728,7 +728,11 @@
       "currencyNeeds": "Vælg først en anden valuta.",
       "needsAmount": "Indtast et beløb, et antal tokens, eller begge dele.",
       "everyoneIntro": "Grænser for hele instansen eller for et arbejdsområde, og dem folk sætter for sig selv. En hård grænse stopper Bragnan; en blød advarer kun.",
-      "someone": "En anden"
+      "someone": "En anden",
+      "oneRequest": {
+        "about": "Modeltrin, handlinger, tokens og hjælpere: en anmodning, der når en af disse grænser, sættes på pause og spørger, hvordan man skal fortsætte. De indstilles i {tab}, bortset fra pengebeløbene her.",
+        "open": "Åbn disse grænser"
+      }
     },
     "usage": {
       "title": "Forbrug, sidste {$usageDays} dage",
@@ -2053,7 +2057,9 @@
       "conclude": "Giv mig hvad du har",
       "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
       "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller den. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
-      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt."
+      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
+      "setting": "Ændr denne grænse for hver anmodning",
+      "hintAdmin": "En administrator kan hæve den for hver anmodning i {tab}."
     },
     "reports": {
       "title": "Hvad den delte undervejs"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Når en model ikke svarer",
       "intro": "En udbyder kan være overbelastet eller utilgængelig et øjeblik. Bragnan prøver så igen, venter lidt længere hver gang, og lader en anden model overtage, hvis der ikke kommer noget. Personen ser det hver gang."
+    },
+    "requests": {
+      "title": "Hvad én anmodning må bruge",
+      "intro": "En anmodning, der når en af disse grænser, sættes på pause med det, den har fundet, og spørger, hvordan man skal fortsætte. De er ikke pengebeløb: dem finder du i {tab}."
     },
     "updates": {
       "title": "Hvordan opdateringer ankommer"

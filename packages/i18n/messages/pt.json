@@ -728,7 +728,11 @@
       "currencyNeeds": "Escolha outra moeda primeiro.",
       "needsAmount": "Insira um valor, um número de tokens, ou ambos.",
       "everyoneIntro": "Limites em toda a instância ou num espaço de trabalho, e aqueles que as pessoas definem para si mesmas. Um limite rígido interrompe o Bragnan; um flexível apenas avisa.",
-      "someone": "Outra pessoa"
+      "someone": "Outra pessoa",
+      "oneRequest": {
+        "about": "Turnos de modelo, ações, tokens e ajudantes: um pedido que atinge um desses limites pausa e pergunta como prosseguir. Eles são definidos em {tab}, além dos valores monetários aqui.",
+        "open": "Abrir esses limites"
+      }
     },
     "usage": {
       "title": "Utilização, últimos {$usageDays} dias",
@@ -2053,7 +2057,9 @@
       "conclude": "Dê-me o que tem",
       "hint": "Dar mais: tanto quanto a instância permite para um pedido. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
       "hintCost": "Continua assim que retirar o seu orçamento; um tempo ainda o limita. Um administrador pode inserir o preço deste modelo em Administração, Modelos, para que os orçamentos o contabilizem. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada de novo.",
-      "hintOwn": "Continua assim que aumentar o que lhe deu. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo."
+      "hintOwn": "Continua assim que aumentar o que lhe deu. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
+      "setting": "Alterar este limite para cada pedido",
+      "hintAdmin": "Um administrador pode aumentá-lo para cada pedido, em {tab}."
     },
     "reports": {
       "title": "O que partilhou pelo caminho"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Quando um modelo não responde",
       "intro": "Um fornecedor pode estar sobrecarregado ou inacessível por um momento. O Bragnan tenta então novamente, esperando um pouco mais de cada vez, e deixa outro modelo assumir se nada chegar. A pessoa vê isso de cada vez."
+    },
+    "requests": {
+      "title": "O que um pedido pode usar",
+      "intro": "Um pedido que atinge um desses limites pausa com o que encontrou e pergunta como prosseguir. Eles não são valores monetários: esses estão em {tab}."
     },
     "updates": {
       "title": "Como as atualizações chegam"

@@ -728,7 +728,11 @@
       "currencyNeeds": "Əvvəlcə başqa bir valyuta seçin.",
       "needsAmount": "Məbləğ, token sayı və ya hər ikisini daxil edin.",
       "everyoneIntro": "Bütün nüsxə və ya iş sahəsi üçün limitlər və insanların özləri üçün təyin etdikləri. Sərt limit Bragnanı dayandırır; yumşaq limit yalnız xəbərdarlıq edir.",
-      "someone": "Başqa biri"
+      "someone": "Başqa biri",
+      "oneRequest": {
+        "about": "Model dönüşləri, hərəkətlər, tokenlər və köməkçilər: bu limitlərdən birinə çatan sorğu dayanır və necə davam edəcəyini soruşur. Onlar {tab} bölməsində təyin edilir, buradakı pul məbləğlərindən ayrı olaraq.",
+        "open": "Bu limitləri aç"
+      }
     },
     "usage": {
       "title": "Son {$usageDays} günün istifadəsi",
@@ -2053,7 +2057,9 @@
       "conclude": "Nəyin varsa ver",
       "hint": "Daha çox ver: instansiyanın bir sorğuya icazə verdiyi qədər. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
       "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini İdarəetmə, Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
-      "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan."
+      "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
+      "setting": "Hər sorğu üçün bu limiti dəyişdir",
+      "hintAdmin": "Administrator hər sorğu üçün onu {tab} bölməsində artıra bilər."
     },
     "reports": {
       "title": "Yolda paylaşdıqları"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Model cavab vermədikdə",
       "intro": "Provayder bir müddət həddindən artıq yüklənmiş və ya əlçatmaz ola bilər. Onda Bragnan hər dəfə bir az daha çox gözləyərək yenidən cəhd edir və heç nə gəlməzsə, yerini başqa modelə verir. Şəxs bunu hər dəfə görür."
+    },
+    "requests": {
+      "title": "Bir sorğunun istifadə edə biləcəyi şeylər",
+      "intro": "Bu limitlərdən birinə çatan sorğu tapdığı ilə dayanır və necə davam edəcəyini soruşur. Bunlar pul məbləğləri deyil: onlar {tab} bölməsindədir."
     },
     "updates": {
       "title": "Yeniləmələr necə gəlir"

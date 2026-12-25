@@ -728,7 +728,11 @@
       "currencyNeeds": "Välj en annan valuta först.",
       "needsAmount": "Ange ett belopp, ett antal token, eller båda.",
       "everyoneIntro": "Gränser för hela instansen eller för en arbetsyta, och de som personer sätter för sig själva. En hård gräns stoppar Bragnan; en mjuk varnar bara.",
-      "someone": "Någon annan"
+      "someone": "Någon annan",
+      "oneRequest": {
+        "about": "Modellvarv, åtgärder, tokens och hjälpare: en förfrågan som når en av dessa gränser pausar och frågar hur man ska gå vidare. De ställs in i {tab}, förutom beloppen här.",
+        "open": "Öppna dessa gränser"
+      }
     },
     "usage": {
       "title": "Användning, senaste {$usageDays} dagarna",
@@ -2053,7 +2057,9 @@
       "conclude": "Ge mig vad du har",
       "hint": "Ge den mer: lika mycket igen som instansen tillåter en förfrågan. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
       "hintCost": "Det fortsätter när du tar bort dess budget; en tid begränsar det fortfarande. En administratör kan ange priset för denna modell i Administration, Modeller, så att budgetar räknar med det. Ge mig vad du har: det skriver sin slutsats från vad det hittade, utan att starta något nytt.",
-      "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt."
+      "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
+      "setting": "Ändra denna gräns för varje förfrågan",
+      "hintAdmin": "En administratör kan höja den för varje förfrågan, i {tab}."
     },
     "reports": {
       "title": "Vad den delade på vägen"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "När en modell inte svarar",
       "intro": "En leverantör kan vara överbelastad eller oåtkomlig för tillfället. Bragnan försöker då igen, väntar lite längre varje gång, och låter en annan modell ta över om inget kommer. Personen ser det varje gång."
+    },
+    "requests": {
+      "title": "Vad en förfrågan får använda",
+      "intro": "En förfrågan som når en av dessa gränser pausar med vad den hittat, och frågar hur man ska gå vidare. De är inte belopp: dessa finns i {tab}."
     },
     "updates": {
       "title": "Hur uppdateringar kommer"

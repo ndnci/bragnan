@@ -728,7 +728,11 @@
       "currencyNeeds": "Valitse ensin toinen valuutta.",
       "needsAmount": "Anna määrä, tokenien lukumäärä tai molemmat.",
       "everyoneIntro": "Rajoitukset koko instanssille tai työtilalle, ja ihmisten itselleen asettamat. Kova raja pysäyttää Bragnanin; pehmeä vain varoittaa.",
-      "someone": "Joku muu"
+      "someone": "Joku muu",
+      "oneRequest": {
+        "about": "Mallin vuorot, toiminnot, tokenit ja aputyökalut: pyyntö, joka saavuttaa yhden näistä rajoista, keskeytyy ja kysyy, miten edetä. Ne asetetaan {tab}-välilehdellä, erillään tässä olevista rahasummista.",
+        "open": "Avaa nämä rajat"
+      }
     },
     "usage": {
       "title": "Käyttö, viimeiset {$usageDays} päivää",
@@ -2053,7 +2057,9 @@
       "conclude": "Anna minulle, mitä sinulla on",
       "hint": "Anna sille lisää: yhtä paljon uudelleen kuin instanssi sallii yhdelle pyynnölle. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
       "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta, Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
-      "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta."
+      "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
+      "setting": "Muuta tätä rajaa jokaiselle pyynnölle",
+      "hintAdmin": "Ylläpitäjä voi nostaa sitä jokaiselle pyynnölle {tab}-välilehdellä."
     },
     "reports": {
       "title": "Mitä se jakoi matkan varrella"
@@ -11088,6 +11094,10 @@
     "models": {
       "title": "Kun malli ei vastaa",
       "intro": "Palveluntarjoaja voi olla ylikuormitettu tai tavoittamattomissa hetken ajan. Bragnan yrittää sitten uudelleen odottaen hieman pidempään joka kerta, ja antaa toisen mallin ottaa ohjat, jos mitään ei tule. Henkilö näkee sen joka kerta."
+    },
+    "requests": {
+      "title": "Mitä yksi pyyntö voi käyttää",
+      "intro": "Pyyntö, joka saavuttaa yhden näistä rajoista, pysähtyy löytämällään ja kysyy, miten edetä. Ne eivät ole rahasummia: ne ovat {tab}-välilehdellä."
     },
     "updates": {
       "title": "Miten päivitykset saapuvat"
