@@ -2,6 +2,7 @@
 
 mod api;
 mod ask;
+mod brief;
 mod computer;
 mod features;
 mod layouts;
@@ -118,6 +119,11 @@ enum Cmd {
         /// Delete them all now
         #[arg(long)]
         delete_all: bool,
+    },
+    /// Your morning brief: what matters today, at the time you choose
+    Brief {
+        #[command(subcommand)]
+        action: Option<BriefCmd>,
     },
     /// What waits for your answer, and what you did not read
     Inbox {
@@ -266,6 +272,33 @@ enum RequestCmd {
     Pause { request: String },
     /// Let it go on
     Resume { request: String },
+}
+
+#[derive(Subcommand)]
+enum BriefCmd {
+    /// Set it up or change it; what you leave out stays as it is
+    Set {
+        /// HH:MM, in the time zone of your profile
+        #[arg(long)]
+        time: Option<String>,
+        /// The days, such as mo,tu,we,th,fr
+        #[arg(long, value_delimiter = ',')]
+        days: Option<Vec<String>>,
+        /// What it looks at: calendar, tasks, reminders, mail, inbox
+        #[arg(long, value_delimiter = ',')]
+        reads: Option<Vec<String>>,
+        /// Something more to ask each time, in your own words
+        #[arg(long)]
+        words: Option<String>,
+    },
+    /// Pause it
+    Off,
+    /// Send it again after a pause
+    On,
+    /// Send one now
+    Now,
+    /// Remove it, with its history
+    Remove,
 }
 
 #[derive(Subcommand)]
@@ -539,6 +572,27 @@ async fn run(cli: Cli) -> Result<u8> {
         Cmd::Private { delete, delete_all } => {
             talk::private_talks(c, delete.as_deref(), delete_all, out).await?
         }
+        Cmd::Brief { action } => match action {
+            None => brief::show(c, out).await?,
+            Some(BriefCmd::Set {
+                time,
+                days,
+                reads,
+                words,
+            }) => {
+                let wanted = brief::Wanted {
+                    time,
+                    days,
+                    reads,
+                    words,
+                };
+                brief::set(c, wanted, out).await?
+            }
+            Some(BriefCmd::Off) => brief::pause(c, true, out).await?,
+            Some(BriefCmd::On) => brief::pause(c, false, out).await?,
+            Some(BriefCmd::Now) => brief::now(c, out).await?,
+            Some(BriefCmd::Remove) => brief::remove(c, out).await?,
+        },
         Cmd::Inbox { answer } => things::inbox(c, answer, out).await?,
         Cmd::Memory { action } => match action.unwrap_or(MemoryCmd::List { limit: 50 }) {
             MemoryCmd::Search { words } => things::memory_search(c, &some(&words)?, out).await?,

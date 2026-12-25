@@ -2839,6 +2839,31 @@ export function useAutomations() {
   });
 }
 
+export type MorningBrief = Schemas["MorningBrief"];
+
+const briefKey = [...automationKeys.all, "brief"] as const;
+
+/** The morning brief of the person signed in (ADR-0159): an automation of its own kind. */
+export function useBrief() {
+  return useQuery({ queryKey: briefKey, queryFn: () => unwrap(api.GET("/api/v1/me/brief")) });
+}
+
+export function useSetBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewMorningBrief"]) => unwrap(api.PUT("/api/v1/me/brief", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useRemoveBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/me/brief")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
 /** Planned runs of active automations between two instants (at most 62 days apart). */
 export function useAutomationCalendar(from: string, to: string) {
   return useQuery({

@@ -347,7 +347,8 @@
       "localModels": "Local models",
       "waysOut": "Ways out",
       "sharedWaysOut": "Ways out",
-      "support": "Support"
+      "support": "Support",
+      "brief": "Morning brief"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -3431,6 +3432,7 @@
       "errors": {
         "missed": "missed while offline",
         "budget": "monthly budget reached",
+        "feature_off": "the morning brief is turned off on this instance",
         "busy": "previous run still going",
         "rate_limited": "too many runs this hour",
         "paused": "automation paused",
@@ -9903,6 +9905,7 @@
       "change_setting": "Change a setting",
       "confirm_credential": "Confirm a new login",
       "create_automation": "Create an automation",
+      "set_morning_brief": "Set the morning brief",
       "create_automation_script": "Write an automation program",
       "create_credential": "Save a new login",
       "create_reminder": "Set a reminder",
@@ -10029,6 +10032,7 @@
       "change_setting": "Changes a preference such as the theme, language or quiet hours; never security or permissions.",
       "confirm_credential": "Keeps the new login if the sign-up worked, removes it otherwise.",
       "create_automation": "Sets up work done on a schedule or on an event, after you approve it.",
+      "set_morning_brief": "Sets up, changes or pauses your morning brief, after you approve it.",
       "create_automation_script": "Writes a small program for an automation; you approve it before it runs.",
       "create_credential": "Makes a strong password for a new account and keeps it in your vault.",
       "create_reminder": "Reminds you of something at a given time, once or regularly.",
@@ -10155,6 +10159,7 @@
       "change_setting": "Changes one of your preferences when you ask: theme, language, time zone, name, voice, notifications, quiet hours, pictures of the browser. What protects your account, your password and these permissions can never be changed this way.",
       "confirm_credential": "Says how a sign-up went: the new login stays in your vault if it worked, and is removed if the site refused it.",
       "create_automation": "Sets up something that happens without you: on a schedule, once at a date, or when a task is created, completed or assigned. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
+      "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan) and what you want more, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
       "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. You read the program and approve it before it ever runs.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
       "create_reminder": "Reminds you of something at the time you give, once or every day, weekday, week or month. It arrives under Reminders, and on your phone and chats when they are connected.",
@@ -11118,6 +11123,12 @@
         "value_workbench": "Workbench: your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.",
         "value_workbench-flow": "Workbench, in one piece: the same as Workbench, without the lines: the conversation and the answer are one page.",
         "value_focus": "Reading: one large answer and nothing else. Your requests are behind a button above the message box."
+      },
+      "feature_morning_brief": {
+        "name": "Morning brief",
+        "about": "Each person may ask for a summary of their day, at the time they choose. Nothing is sent to someone who did not turn it on.",
+        "value_on": "On: each person can turn on their own in My Bragnan, Morning brief",
+        "value_off": "Off: nobody receives one, and those set up wait"
       }
     },
     "amounts": {
@@ -12233,5 +12244,56 @@
       "intro": "Bragnan is free and open source. If it is useful to you, you can give once or every month on GitHub Sponsors, to NDNCI, the organization that makes it.",
       "open": "Sponsor on GitHub"
     }
+  },
+  "brief": {
+    "title": "Morning brief",
+    "intro": "At the time you choose, Bragnan looks at what you tick and tells you what matters today. It arrives in your inbox, and on your phone and chats when they are connected.",
+    "state": {
+      "on": "On",
+      "paused": "Paused",
+      "off": "Off"
+    },
+    "send": "Send me the brief",
+    "next": "Next one: {when}",
+    "pausedHint": "Nothing is sent until you turn it on again.",
+    "time": "Time",
+    "timeHint": "In the time zone of your profile.",
+    "days": "Days",
+    "reads": "What it looks at",
+    "readsHint": "It only reads: it changes nothing, sends nothing and answers nobody.",
+    "sources": {
+      "calendar": {
+        "name": "Calendar",
+        "about": "Today, and what to prepare for tomorrow"
+      },
+      "tasks": {
+        "name": "Tasks",
+        "about": "Those that are late or due today"
+      },
+      "reminders": {
+        "name": "Reminders",
+        "about": "Those of today"
+      },
+      "mail": {
+        "name": "Email",
+        "about": "What came since yesterday and waits for something from you"
+      },
+      "inbox": {
+        "name": "Inbox of Bragnan",
+        "about": "What you have not read yet"
+      }
+    },
+    "noMail": "Connect an email account first, in My Bragnan, Email",
+    "words": "Something more",
+    "wordsHint": "In your own words. It is asked every time.",
+    "wordsExample": "The weather in Lyon, and the news about electric bikes",
+    "cost": "Each brief is a request to your model, and counts in your budget.",
+    "turnOn": "Turn on",
+    "turnedOn": "Your morning brief is on",
+    "sendNow": "Send one now",
+    "sentNow": "Your brief is being written. It arrives in your inbox.",
+    "history": "See the past ones",
+    "remove": "Remove",
+    "removeConfirm": "Remove your morning brief and its history? You can set up another one at any time."
   }
 }

@@ -347,7 +347,8 @@
       "localModels": "Modelos locais",
       "waysOut": "Vias de saída",
       "sharedWaysOut": "Vias de saída",
-      "support": "Apoio"
+      "support": "Apoio",
+      "brief": "Resumo matinal"
     },
     "appearance": "Aparência",
     "theme": "Tema",
@@ -3431,6 +3432,7 @@
       "errors": {
         "missed": "perdido enquanto offline",
         "budget": "orçamento mensal atingido",
+        "feature_off": "o resumo matinal está desativado nesta instância",
         "busy": "execução anterior ainda em curso",
         "rate_limited": "muitas execuções nesta hora",
         "paused": "automação pausada",
@@ -9903,6 +9905,7 @@
       "change_setting": "Alterar uma definição",
       "confirm_credential": "Confirmar um novo início de sessão",
       "create_automation": "Criar uma automação",
+      "set_morning_brief": "Definir o resumo matinal",
       "create_automation_script": "Escrever um programa de automação",
       "create_credential": "Guardar um novo início de sessão",
       "create_reminder": "Definir um lembrete",
@@ -10029,6 +10032,7 @@
       "change_setting": "Altera uma preferência como tema, idioma ou horários de silêncio; nunca segurança ou permissões.",
       "confirm_credential": "Mantém o novo login se o registo funcionar, caso contrário o elimina.",
       "create_automation": "Configura um trabalho feito num cronograma ou num evento, após a sua aprovação.",
+      "set_morning_brief": "Configura, altera ou pausa o seu resumo matinal, após a sua aprovação.",
       "create_automation_script": "Escreve um pequeno programa para uma automação; aprova-o antes de executar.",
       "create_credential": "Cria uma palavra-passe forte para uma nova conta e mantém-na no seu cofre.",
       "create_reminder": "Lembra-o de algo num determinado horário, uma vez ou regularmente.",
@@ -10155,6 +10159,7 @@
       "change_setting": "Altera uma das suas preferências quando solicita: tema, idioma, fuso horário, nome, voz, notificações, horas de silêncio, imagens do navegador. O que protege a sua conta, a sua palavra-passe e estas permissões nunca pode ser alterado desta forma.",
       "confirm_credential": "Informa como foi um registo: o novo início de sessão permanece no seu cofre se funcionou e é removido se o site o recusou.",
       "create_automation": "Configura algo que acontece sem si: numa agenda, uma vez numa data, ou quando uma tarefa é criada, concluída ou atribuída. Pode então perguntar algo ao Bragnan, adicionar uma tarefa ou notificá-lo. Aprova cada automação antes de começar.",
+      "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele verifica (calendário, tarefas, lembretes, e-mail, a caixa de entrada do Bragnan) e o que desejar mais, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes de ser aplicada, e cada resumo é um pedido ao seu modelo. Ele nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
       "create_automation_script": "Escreve um pequeno programa que monitoriza algo para si, como um preço, um stock ou novas ofertas de emprego, e é executado automaticamente numa agenda. É executado em isolamento e acede apenas aos sites listados. Lê o programa e aprova-o antes de ser executado.",
       "create_credential": "Prepara uma nova conta num site: gera uma palavra-passe forte no servidor e guarda o início de sessão no seu cofre. O modelo nunca vê a palavra-passe; só pode tê-la preenchida nesse site.",
       "create_reminder": "Lembra-o de algo na hora que fornecer, uma vez ou todos os dias, dias úteis, semanas ou meses. Chega em Lembretes, e no seu telemóvel e chats quando estiverem ligados.",
@@ -11118,6 +11123,12 @@
         "value_workbench": "Bancada: os seus pedidos, depois a conversa em balões curtos. À direita, o que Bragnan está a fazer agora, e abaixo de uma linha a resposta completa.",
         "value_workbench-flow": "Bancada, numa só peça: o mesmo que Bancada, sem as linhas: a conversa e a resposta são uma página.",
         "value_focus": "Leitura: uma grande resposta e nada mais. Os seus pedidos estão atrás de um botão acima da caixa de mensagem."
+      },
+      "feature_morning_brief": {
+        "name": "Resumo matinal",
+        "about": "Cada pessoa pode solicitar um resumo do seu dia, no horário que escolher. Nada é enviado para quem não o ativou.",
+        "value_on": "Ativado: cada pessoa pode ativar o seu próprio em Meu Bragnan, Resumo matinal",
+        "value_off": "Desativado: ninguém recebe um, e os configurados aguardam"
       }
     },
     "amounts": {
@@ -12233,5 +12244,56 @@
       "intro": "O Bragnan é gratuito e de código aberto. Se lhe for útil, pode doar uma vez ou todos os meses no GitHub Sponsors, à NDNCI, a organização que o desenvolve.",
       "open": "Apoiar no GitHub"
     }
+  },
+  "brief": {
+    "title": "Resumo matinal",
+    "intro": "No horário que escolher, o Bragnan verifica o que marcou e informa o que é importante hoje. Ele chega na sua caixa de entrada, e no seu telefone e chats quando estiverem ligados.",
+    "state": {
+      "on": "Ativado",
+      "paused": "Pausado",
+      "off": "Desativado"
+    },
+    "send": "Enviar o resumo",
+    "next": "Próximo: {when}",
+    "pausedHint": "Nada é enviado até que o ative novamente.",
+    "time": "Horário",
+    "timeHint": "No fuso horário do seu perfil.",
+    "days": "Dias",
+    "reads": "O que ele verifica",
+    "readsHint": "Ele apenas lê: não altera nada, não envia nada e não responde a ninguém.",
+    "sources": {
+      "calendar": {
+        "name": "Calendário",
+        "about": "Hoje, e o que preparar para amanhã"
+      },
+      "tasks": {
+        "name": "Tarefas",
+        "about": "Aquelas que estão atrasadas ou com vencimento hoje"
+      },
+      "reminders": {
+        "name": "Lembretes",
+        "about": "Os de hoje"
+      },
+      "mail": {
+        "name": "E-mail",
+        "about": "O que chegou desde ontem e aguarda algo de si"
+      },
+      "inbox": {
+        "name": "Caixa de entrada do Bragnan",
+        "about": "O que ainda não leu"
+      }
+    },
+    "noMail": "Ligue uma conta de e-mail primeiro, em Meu Bragnan, E-mail.",
+    "words": "Algo mais",
+    "wordsHint": "Nas suas próprias palavras. É perguntado todas as vezes.",
+    "wordsExample": "O clima em Lyon, e as notícias sobre bicicletas elétricas",
+    "cost": "Cada resumo é um pedido ao seu modelo e conta no seu orçamento.",
+    "turnOn": "Ativar",
+    "turnedOn": "O seu resumo matinal está ativado",
+    "sendNow": "Enviar um agora",
+    "sentNow": "O seu resumo está a ser escrito. Ele chega à sua caixa de entrada.",
+    "history": "Ver os anteriores",
+    "remove": "Remover",
+    "removeConfirm": "Remover o seu resumo matinal e o seu histórico? Pode configurar outro a qualquer momento."
   }
 }

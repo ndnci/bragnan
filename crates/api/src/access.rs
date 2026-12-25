@@ -178,6 +178,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/providers", Any(&[C::OwnModels, C::Models])),
     (Write, "/models/prices", Any(&[C::OwnModels, C::Models])),
     (Write, "/automations", One(C::Automations)),
+    (Write, "/me/brief", One(C::Automations)),
     (Write, "/workshop", One(C::Workshop)),
     (Post, "/apps/drafts/{id}/publish", One(C::Publish)),
     (Post, "/apps/drafts/{id}/submit", One(C::Publish)),

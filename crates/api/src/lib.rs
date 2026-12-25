@@ -880,6 +880,12 @@ pub fn router(state: AppState) -> Router {
             "/automations",
             get(routes::automations::list).post(routes::automations::create),
         )
+        .route(
+            "/me/brief",
+            get(routes::brief::get)
+                .put(routes::brief::set)
+                .delete(routes::brief::remove),
+        )
         .route("/automations/preview", post(routes::automations::preview))
         .route("/automations/calendar", get(routes::automations::calendar))
         .route(

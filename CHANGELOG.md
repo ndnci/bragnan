@@ -34,6 +34,11 @@ its Conventional Commits.
   with a drawing of each (`--layout`). You can also ask Bragnan for another arrangement.
 - **In the terminal**, `bragnan settings layouts` draws them all and marks yours; `bragnan settings set layout classic` changes it.
 
+### Every morning
+- **A morning brief**, at the time and on the days you choose: what matters today, from your calendar, your tasks, your reminders, your email
+  and what you have not read in Bragnan, and one thing more in your own words, such as the weather. Turn it on in **My Bragnan → Morning
+  brief**, at the first visit, or by asking for it. It only reads, and nothing is sent before you turn it on. In the terminal: `bragnan brief`.
+
 ### Sharing an answer
 - **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is
   beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your

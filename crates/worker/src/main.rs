@@ -378,6 +378,7 @@ impl Process {
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
             envelope: envelope.clone(),
             tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
+            briefs: cfg.features.has(bragnan_automations::brief::FEATURE),
         })
         .register(bragnan_worker::mail_jobs::Commands {
             envelope: envelope.clone(),

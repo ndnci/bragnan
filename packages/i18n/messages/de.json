@@ -347,7 +347,8 @@
       "localModels": "Lokale Modelle",
       "waysOut": "Internet-Ausgänge",
       "sharedWaysOut": "Internet-Ausgänge",
-      "support": "Support"
+      "support": "Support",
+      "brief": "Morgenbriefing"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -3431,6 +3432,7 @@
       "errors": {
         "missed": "offline verpasst",
         "budget": "Monatsbudget erreicht",
+        "feature_off": "Das Morgenbriefing ist auf dieser Instanz deaktiviert",
         "busy": "vorherige Ausführung läuft noch",
         "rate_limited": "zu viele Ausführungen in dieser Stunde",
         "paused": "Automation pausiert",
@@ -9903,6 +9905,7 @@
       "change_setting": "Eine Einstellung ändern",
       "confirm_credential": "Neue Zugangsdaten bestätigen",
       "create_automation": "Eine Automation anlegen",
+      "set_morning_brief": "Morgenbriefing einrichten",
       "create_automation_script": "Ein Automationsprogramm schreiben",
       "create_credential": "Neue Zugangsdaten speichern",
       "create_reminder": "Eine Erinnerung einstellen",
@@ -10029,6 +10032,7 @@
       "change_setting": "Ändert eine Vorliebe wie Design, Sprache oder Ruhezeiten; nie Sicherheit oder Berechtigungen.",
       "confirm_credential": "Behält die neuen Zugangsdaten, wenn die Anmeldung klappte, und löscht sie sonst.",
       "create_automation": "Richtet Arbeit nach Zeitplan oder bei einem Ereignis ein, nach deiner Zustimmung.",
+      "set_morning_brief": "Richtet dein Morgenbriefing ein, ändert es oder pausiert es, nachdem du es freigegeben hast.",
       "create_automation_script": "Schreibt ein kleines Programm für eine Automatisierung; du gibst es vorher frei.",
       "create_credential": "Erstellt ein starkes Passwort für ein neues Konto und legt es in deinen Tresor.",
       "create_reminder": "Erinnert dich zu einer bestimmten Zeit an etwas, einmal oder regelmäßig.",
@@ -10155,6 +10159,7 @@
       "change_setting": "Ändert auf deine Bitte eine deiner Einstellungen: Design, Sprache, Zeitzone, Name, Stimme, Benachrichtigungen, Ruhezeiten, Bilder aus dem Browser. Was dein Konto schützt, dein Passwort und diese Rechte lassen sich so nie ändern.",
       "confirm_credential": "Hält fest, wie eine Registrierung ausging: Die neuen Zugangsdaten bleiben in deinem Tresor, wenn sie geklappt hat, und werden entfernt, wenn die Website sie abgelehnt hat.",
       "create_automation": "Richtet etwas ein, das ohne dich geschieht: nach Zeitplan, einmal an einem Datum oder wenn eine Aufgabe angelegt, erledigt oder zugewiesen wird. Es kann dann Bragnan etwas fragen, eine Aufgabe anlegen oder dir Bescheid geben. Du gibst jede Automatisierung frei, bevor sie beginnt.",
+      "set_morning_brief": "Legt die Uhrzeit und die Tage deines Morgenbriefings fest, was es durchsucht (Kalender, Aufgaben, Erinnerungen, E-Mail, den Posteingang von Bragnan) und was du zusätzlich wünschst, oder pausiert es. Es gibt eines pro Person. Du gibst jede Änderung frei, bevor sie wirksam wird, und jedes Briefing ist eine Anfrage an dein Modell. Es entfernt niemals dein Briefing oder dessen Verlauf: Du tust dies auf dem entsprechenden Bildschirm.",
       "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Bestand oder neue Stellenangebote, und nach Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Du liest das Programm und genehmigst es, bevor es zum ersten Mal läuft.",
       "create_credential": "Bereitet ein neues Konto auf einer Website vor: erzeugt auf dem Server ein starkes Passwort und legt die Zugangsdaten in deinem Tresor ab. Das Modell sieht das Passwort nie; es kann es nur auf dieser Website eintragen lassen.",
       "create_reminder": "Erinnert dich zur genannten Zeit an etwas, einmal oder jeden Tag, Werktag, jede Woche oder jeden Monat. Die Erinnerung kommt unter Erinnerungen an, und auf deinem Telefon und in deinen Chats, wenn sie verbunden sind.",
@@ -11118,6 +11123,12 @@
         "value_workbench": "Werkbank: Deine Anfragen, dann die Unterhaltung in kurzen Blasen. Rechts, was Bragnan gerade tut, und unter einer Linie die gesamte Antwort.",
         "value_workbench-flow": "Werkbank, in einem Stück: Dasselbe wie Workbench, ohne die Linien: Die Unterhaltung und die Antwort sind eine Seite.",
         "value_focus": "Lesen: Eine große Antwort und sonst nichts. Deine Anfragen befinden sich hinter einer Schaltfläche über dem Nachrichtenfeld."
+      },
+      "feature_morning_brief": {
+        "name": "Morgenbriefing",
+        "about": "Jede Person kann eine Zusammenfassung ihres Tages zu einer selbst gewählten Zeit anfordern. Es wird nichts an jemanden gesendet, der es nicht aktiviert hat.",
+        "value_on": "Ein: Jede Person kann ihr eigenes in Mein Bragnan, Morgenbriefing aktivieren",
+        "value_off": "Aus: Niemand erhält eines, und eingerichtete warten"
       }
     },
     "amounts": {
@@ -12233,5 +12244,56 @@
       "intro": "Bragnan ist kostenlos und Open Source. Wenn es dir nützt, kannst du einmalig oder jeden Monat über GitHub Sponsors spenden, an NDNCI, die Organisation, die es entwickelt.",
       "open": "Auf GitHub unterstützen"
     }
+  },
+  "brief": {
+    "title": "Morgenbriefing",
+    "intro": "Zur von dir gewählten Zeit durchsucht Bragnan das, was du angekreuzt hast, und teilt dir mit, was heute wichtig ist. Es landet in deinem Posteingang sowie auf deinem Telefon und in Chats, wenn diese verbunden sind.",
+    "state": {
+      "on": "Ein",
+      "paused": "Pausiert",
+      "off": "Aus"
+    },
+    "send": "Sende mir das Briefing",
+    "next": "Nächstes: {when}",
+    "pausedHint": "Es wird nichts gesendet, bis du es wieder einschaltest.",
+    "time": "Uhrzeit",
+    "timeHint": "In der Zeitzone deines Profils.",
+    "days": "Tage",
+    "reads": "Was es durchsucht",
+    "readsHint": "Es liest nur: Es ändert nichts, sendet nichts und antwortet niemandem.",
+    "sources": {
+      "calendar": {
+        "name": "Kalender",
+        "about": "Heute und was für morgen vorbereitet werden muss"
+      },
+      "tasks": {
+        "name": "Aufgaben",
+        "about": "Die überfälligen oder heute fälligen"
+      },
+      "reminders": {
+        "name": "Erinnerungen",
+        "about": "Die von heute"
+      },
+      "mail": {
+        "name": "E-Mail",
+        "about": "Was seit gestern eingegangen ist und auf eine Antwort von dir wartet"
+      },
+      "inbox": {
+        "name": "Posteingang von Bragnan",
+        "about": "Was du noch nicht gelesen hast"
+      }
+    },
+    "noMail": "Verbinde zuerst ein E-Mail-Konto in Mein Bragnan, E-Mail",
+    "words": "Noch etwas",
+    "wordsHint": "In deinen eigenen Worten. Es wird jedes Mal gefragt.",
+    "wordsExample": "Das Wetter in Lyon und die Nachrichten über E-Bikes",
+    "cost": "Jedes Briefing ist eine Anfrage an dein Modell und zählt zu deinem Budget.",
+    "turnOn": "Einschalten",
+    "turnedOn": "Dein Morgenbriefing ist eingeschaltet",
+    "sendNow": "Jetzt eines senden",
+    "sentNow": "Dein Briefing wird erstellt. Es trifft in deinem Posteingang ein.",
+    "history": "Vergangene ansehen",
+    "remove": "Entfernen",
+    "removeConfirm": "Dein Morgenbriefing und dessen Verlauf entfernen? Du kannst jederzeit ein neues einrichten."
   }
 }

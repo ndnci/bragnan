@@ -347,7 +347,8 @@
       "localModels": "Modelos locales",
       "waysOut": "Vías de salida",
       "sharedWaysOut": "Vías de salida",
-      "support": "Soporte"
+      "support": "Soporte",
+      "brief": "Resumen matutino"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -3431,6 +3432,7 @@
       "errors": {
         "missed": "perdida sin conexión",
         "budget": "presupuesto mensual alcanzado",
+        "feature_off": "el resumen matutino está desactivado en esta instancia",
         "busy": "la ejecución anterior sigue en curso",
         "rate_limited": "demasiadas ejecuciones esta hora",
         "paused": "automatización en pausa",
@@ -9903,6 +9905,7 @@
       "change_setting": "Cambiar un ajuste",
       "confirm_credential": "Confirmar un nuevo acceso",
       "create_automation": "Crear una automatización",
+      "set_morning_brief": "Configurar el resumen matutino",
       "create_automation_script": "Escribir un programa de automatización",
       "create_credential": "Guardar un nuevo acceso",
       "create_reminder": "Crear un recordatorio",
@@ -10029,6 +10032,7 @@
       "change_setting": "Cambia una preferencia como el tema, el idioma o las horas de silencio; nunca la seguridad ni los permisos.",
       "confirm_credential": "Conserva el nuevo acceso si el registro funcionó; si no, lo elimina.",
       "create_automation": "Prepara un trabajo a una hora fija o ante un evento, con tu aprobación.",
+      "set_morning_brief": "Configura, cambia o pausa tu resumen matutino, después de que lo apruebes.",
       "create_automation_script": "Escribe un pequeño programa para una automatización; lo apruebas antes.",
       "create_credential": "Crea una contraseña segura para una cuenta nueva y la guarda en tu bóveda.",
       "create_reminder": "Te recuerda algo a la hora indicada, una vez o con regularidad.",
@@ -10155,6 +10159,7 @@
       "change_setting": "Cambia una de tus preferencias cuando lo pides: tema, idioma, zona horaria, nombre, voz, notificaciones, horas de silencio, imágenes del navegador. Lo que protege tu cuenta, tu contraseña y estos permisos nunca se puede cambiar así.",
       "confirm_credential": "Indica cómo fue un registro: el nuevo acceso se queda en tu bóveda si funcionó, y se quita si el sitio lo rechazó.",
       "create_automation": "Prepara algo que ocurre sin ti: según un horario, una vez en una fecha, o cuando una tarea se crea, se completa o se asigna. Puede entonces preguntar algo a Bragnan, añadir una tarea o avisarte. Apruebas cada automatización antes de que empiece.",
+      "set_morning_brief": "Establece la hora y los días de tu resumen matutino, qué revisa (calendario, tareas, recordatorios, correo electrónico, la bandeja de entrada de Bragnan) y qué más quieres, o lo pausa. Hay uno para cada persona. Apruebas cada cambio antes de que se aplique, y cada resumen es una solicitud a tu modelo. Nunca elimina tu resumen ni su historial: lo haces tú en su pantalla.",
       "create_automation_script": "Escribe un pequeño programa que vigila algo por ti, como un precio, unas existencias o nuevas ofertas de empleo, y que se ejecuta solo según un horario. Está aislado y solo accede a los sitios indicados. Lees el programa y lo apruebas antes de que se ejecute por primera vez.",
       "create_credential": "Prepara una cuenta nueva en un sitio: crea una contraseña segura en el servidor y guarda el acceso en tu bóveda. El modelo nunca ve la contraseña; solo puede hacer que se rellene en ese sitio.",
       "create_reminder": "Te recuerda algo a la hora que indiques, una vez o cada día, día laborable, semana o mes. Llega a Recordatorios, y a tu teléfono y tus chats si están conectados.",
@@ -11118,6 +11123,12 @@
         "value_workbench": "El taller: tus solicitudes, luego la conversación en burbujas cortas. A la derecha, lo que Bragnan está haciendo ahora, y debajo de una línea la respuesta completa.",
         "value_workbench-flow": "El taller, en una sola pieza: lo mismo que El taller, sin las líneas: la conversación y la respuesta son una sola página.",
         "value_focus": "Lectura: una respuesta grande y nada más. Tus solicitudes están detrás de un botón encima del cuadro de mensajes."
+      },
+      "feature_morning_brief": {
+        "name": "Resumen matutino",
+        "about": "Cada persona puede solicitar un resumen de su día, a la hora que elija. No se envía nada a quien no lo haya activado.",
+        "value_on": "Activado: cada persona puede activar el suyo en Mi Bragnan, Resumen matutino",
+        "value_off": "Desactivado: nadie recibe uno, y los que están configurados esperan"
       }
     },
     "amounts": {
@@ -12233,5 +12244,56 @@
       "intro": "Bragnan es gratuito y de código abierto. Si te resulta útil, puedes donar una vez o cada mes en GitHub Sponsors, a NDNCI, la organización que lo desarrolla.",
       "open": "Apoyar en GitHub"
     }
+  },
+  "brief": {
+    "title": "Resumen matutino",
+    "intro": "A la hora que elijas, Bragnan revisa lo que has marcado y te dice lo que importa hoy. Llega a tu bandeja de entrada, y a tu teléfono y chats cuando están conectados.",
+    "state": {
+      "on": "Activado",
+      "paused": "Pausado",
+      "off": "Desactivado"
+    },
+    "send": "Envíame el resumen",
+    "next": "Próximo: {when}",
+    "pausedHint": "No se envía nada hasta que lo actives de nuevo.",
+    "time": "Hora",
+    "timeHint": "En la zona horaria de tu perfil.",
+    "days": "Días",
+    "reads": "Qué revisa",
+    "readsHint": "Solo lee: no cambia nada, no envía nada y no responde a nadie.",
+    "sources": {
+      "calendar": {
+        "name": "Calendario",
+        "about": "Hoy, y qué preparar para mañana"
+      },
+      "tasks": {
+        "name": "Tareas",
+        "about": "Las que están atrasadas o vencen hoy"
+      },
+      "reminders": {
+        "name": "Recordatorios",
+        "about": "Los de hoy"
+      },
+      "mail": {
+        "name": "Correo electrónico",
+        "about": "Lo que llegó desde ayer y espera algo de ti"
+      },
+      "inbox": {
+        "name": "Bandeja de entrada de Bragnan",
+        "about": "Lo que aún no has leído"
+      }
+    },
+    "noMail": "Conecta primero una cuenta de correo electrónico, en Mi Bragnan, Correo electrónico",
+    "words": "Algo más",
+    "wordsHint": "En tus propias palabras. Se pregunta cada vez.",
+    "wordsExample": "El clima en Lyon, y las noticias sobre bicicletas eléctricas",
+    "cost": "Cada resumen es una solicitud a tu modelo, y cuenta en tu presupuesto.",
+    "turnOn": "Activar",
+    "turnedOn": "Tu resumen matutino está activado",
+    "sendNow": "Enviar uno ahora",
+    "sentNow": "Tu resumen se está escribiendo. Llega a tu bandeja de entrada.",
+    "history": "Ver los anteriores",
+    "remove": "Eliminar",
+    "removeConfirm": "¿Eliminar tu resumen matutino y su historial? Puedes configurar otro en cualquier momento."
   }
 }

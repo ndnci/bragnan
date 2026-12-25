@@ -347,7 +347,8 @@
       "localModels": "Yerel modeller",
       "waysOut": "İnternet çıkışları",
       "sharedWaysOut": "İnternet çıkışları",
-      "support": "Destek"
+      "support": "Destek",
+      "brief": "Sabah özeti"
     },
     "appearance": "Görünüm",
     "theme": "Tema",
@@ -3431,6 +3432,7 @@
       "errors": {
         "missed": "çevrimdışıyken kaçırıldı",
         "budget": "aylık bütçeye ulaşıldı",
+        "feature_off": "bu örnekte sabah özeti kapalı",
         "busy": "önceki çalışma hala devam ediyor",
         "rate_limited": "bu saatte çok fazla çalışma",
         "paused": "otomasyon duraklatıldı",
@@ -9903,6 +9905,7 @@
       "change_setting": "Bir ayarı değiştir",
       "confirm_credential": "Yeni bir girişi onayla",
       "create_automation": "Bir otomasyon oluştur",
+      "set_morning_brief": "Sabah özetini ayarlayın",
       "create_automation_script": "Bir otomasyon programı yaz",
       "create_credential": "Yeni bir giriş kaydet",
       "create_reminder": "Bir hatırlatıcı ayarla",
@@ -10029,6 +10032,7 @@
       "change_setting": "Tema, dil veya sessiz saatler gibi bir tercihi değiştirir; asla güvenlik veya izinleri değiştirmez.",
       "confirm_credential": "Kayıt başarılı olursa yeni giriş bilgilerini saklar, aksi halde kaldırır.",
       "create_automation": "Bir zamanlamaya veya olaya göre yapılan işi ayarlar, siz onayladıktan sonra.",
+      "set_morning_brief": "Onayınızdan sonra sabah özetinizi kurar, değiştirir veya duraklatır.",
       "create_automation_script": "Bir otomasyon için küçük bir program yazar; çalıştırmadan önce siz onaylarsınız.",
       "create_credential": "Yeni bir hesap için güçlü bir parola oluşturur ve kasanızda saklar.",
       "create_reminder": "Belirli bir zamanda, bir kez veya düzenli olarak bir şeyi hatırlatır.",
@@ -10155,6 +10159,7 @@
       "change_setting": "İstediğinizde tercihlerinizden birini değiştirir: tema, dil, saat dilimi, ad, ses, bildirimler, sessiz saatler, tarayıcı resimleri. Hesabınızı, parolanızı ve bu izinleri koruyan şeyler asla bu şekilde değiştirilemez.",
       "confirm_credential": "Bir kaydın nasıl gittiğini söyler: yeni giriş başarılıysa kasanızda kalır, site reddettiyse kaldırılır.",
       "create_automation": "Siz olmadan gerçekleşen bir şey ayarlar: bir programa göre, bir tarihte bir kez veya bir görev oluşturulduğunda, tamamlandığında veya atandığında. Daha sonra Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
+      "set_morning_brief": "Sabah özetinizin zamanını ve günlerini, nelere baktığını (takvim, görevler, hatırlatıcılar, e-posta, Bragnan gelen kutusu) ve daha fazla ne istediğinizi ayarlar veya duraklatır. Her kişi için bir tane vardır. Her değişikliği uygulamadan önce onaylarsınız ve her özet, modelinize bir istektir. Özetinizi veya geçmişini asla kaldırmaz: bunu kendi ekranında siz yaparsınız.",
       "create_automation_script": "Sizin için bir fiyat, bir hisse senedi veya yeni iş ilanları gibi bir şeyi izleyen ve bir programa göre kendi kendine çalışan küçük bir program yazar. Yalıtılmış olarak çalışır ve yalnızca listelenen sitelere erişir. Programı okur ve hiç çalıştırmadan önce onaylarsınız.",
       "create_credential": "Bir sitede yeni bir hesap hazırlar: sunucuda güçlü bir parola oluşturur ve giriş bilgilerini kasanızda tutar. Model parolayı asla görmez; yalnızca o sitede doldurulmasını sağlayabilir.",
       "create_reminder": "Belirttiğiniz zamanda, bir kez veya her gün, hafta içi, hafta veya ay sizi bir şey hakkında hatırlatır. Hatırlatıcılar altında ve bağlı olduklarında telefonunuzda ve sohbetlerinizde görünür.",
@@ -11118,6 +11123,12 @@
         "value_workbench": "Çalışma Tezgahı: istekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
         "value_workbench-flow": "Çalışma Tezgahı, tek parça: Çalışma Tezgahı ile aynı, çizgiler olmadan: sohbet ve yanıt tek sayfa.",
         "value_focus": "Okuma: tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."
+      },
+      "feature_morning_brief": {
+        "name": "Sabah özeti",
+        "about": "Her kişi, seçtiği zamanda gününün bir özetini isteyebilir. Açmayan birine hiçbir şey gönderilmez.",
+        "value_on": "Açık: her kişi kendi özetini Bragnan'ım, Sabah özeti bölümünde açabilir",
+        "value_off": "Kapalı: kimse bir tane almaz ve ayarlanmış olanlar bekler"
       }
     },
     "amounts": {
@@ -12233,5 +12244,56 @@
       "intro": "Bragnan ücretsiz ve açık kaynaklıdır. İşinize yarıyorsa, GitHub Sponsors üzerinden onu geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapabilirsiniz.",
       "open": "GitHub'da destekle"
     }
+  },
+  "brief": {
+    "title": "Sabah özeti",
+    "intro": "Seçtiğiniz zamanda, Bragnan işaretlediklerinize bakar ve bugün neyin önemli olduğunu söyler. Gelen kutunuza, telefonunuza ve bağlı olduklarında sohbetlerinize gelir.",
+    "state": {
+      "on": "Açık",
+      "paused": "Duraklatıldı",
+      "off": "Kapalı"
+    },
+    "send": "Bana özeti gönderin",
+    "next": "Bir sonraki: {when}",
+    "pausedHint": "Tekrar açana kadar hiçbir şey gönderilmez.",
+    "time": "Zaman",
+    "timeHint": "Profilinizin saat diliminde.",
+    "days": "Günler",
+    "reads": "Nelere baktığı",
+    "readsHint": "Sadece okur: hiçbir şeyi değiştirmez, hiçbir şey göndermez ve kimseye cevap vermez.",
+    "sources": {
+      "calendar": {
+        "name": "Takvim",
+        "about": "Bugün ve yarına hazırlanılacaklar"
+      },
+      "tasks": {
+        "name": "Görevler",
+        "about": "Gecikmiş veya bugün teslim edilmesi gerekenler"
+      },
+      "reminders": {
+        "name": "Hatırlatıcılar",
+        "about": "Bugünküler"
+      },
+      "mail": {
+        "name": "E-posta",
+        "about": "Dünden beri gelen ve sizden bir şey bekleyenler"
+      },
+      "inbox": {
+        "name": "Bragnan Gelen Kutusu",
+        "about": "Henüz okumadıklarınız"
+      }
+    },
+    "noMail": "Önce bir e-posta hesabı bağlayın, Bragnan'ım, E-posta bölümünde",
+    "words": "Ek bir şey",
+    "wordsHint": "Kendi kelimelerinizle. Her seferinde sorulur.",
+    "wordsExample": "Lyon'da hava durumu ve elektrikli bisikletlerle ilgili haberler",
+    "cost": "Her özet, modelinize bir istektir ve bütçenizden sayılır.",
+    "turnOn": "Açın",
+    "turnedOn": "Sabah özetiniz açık",
+    "sendNow": "Şimdi bir tane gönderin",
+    "sentNow": "Özetiniz yazılıyor. Gelen kutunuza düşer.",
+    "history": "Geçmiş olanları görün",
+    "remove": "Kaldır",
+    "removeConfirm": "Sabah özetinizi ve geçmişini kaldırmak istiyor musunuz? İstediğiniz zaman yeni bir tane ayarlayabilirsiniz."
   }
 }

@@ -347,7 +347,8 @@
       "localModels": "Yerli modellər",
       "waysOut": "İnternet çıxışları",
       "sharedWaysOut": "İnternet çıxışları",
-      "support": "Dəstək"
+      "support": "Dəstək",
+      "brief": "Səhər brifinqi"
     },
     "appearance": "Görünüş",
     "theme": "Mövzu",
@@ -2233,9 +2234,9 @@
     "share": {
       "title": "Bağlantı ilə paylaş",
       "intro": "Bağlantıya sahib olan hər kəs cavabı oxuyur, hesab olmadan.",
-      "copy": "Bağlantı indi hazırlanmış bir nüsxəni göstərir. Sonra soruşduqlarınız onda yoxdur və heç kim Braqnana yaza və ya hesabınızı görə bilməz.",
+      "copy": "Bağlantı indi hazırlanmış bir nüsxəni göstərir. Sonra soruşduqlarınız onda yoxdur və heç kim Bragnana yaza və ya hesabınızı görə bilməz.",
       "files": "Şəkillər, fayllar və qoşulmuş xidmətlərinizin göstərdikləri daxil edilmir: əvəzində onların adı və ya təsviri göstərilir.",
-      "stop": "Bağlantını istənilən vaxt dayandıra bilərsiniz, burada və ya Mənim Braqnanım, Cihazlar bölməsində. Nüsxə sonra silinir.",
+      "stop": "Bağlantını istənilən vaxt dayandıra bilərsiniz, burada və ya Mənim Bragnan, Cihazlar bölməsində. Nüsxə sonra silinir.",
       "what": "Nə paylaşmaq",
       "answer": "Bu cavab",
       "whole": "Bütün söhbət",
@@ -3431,6 +3432,7 @@
       "errors": {
         "missed": "oflaynda ikən qaçırıldı",
         "budget": "aylıq büdcəyə çatıldı",
+        "feature_off": "bu instansiyada səhər brifinqi söndürülüb",
         "busy": "əvvəlki işləmə hələ davam edir",
         "rate_limited": "bu saatda çox sayda işləmə",
         "paused": "avtomatlaşdırma dayandırıldı",
@@ -9903,6 +9905,7 @@
       "change_setting": "Tənzimləməni dəyiş",
       "confirm_credential": "Yeni girişi təsdiqlə",
       "create_automation": "Avtomatlaşdırma yarat",
+      "set_morning_brief": "Səhər brifinqini qurun",
       "create_automation_script": "Avtomatlaşdırma proqramı yaz",
       "create_credential": "Yeni girişi yadda saxla",
       "create_reminder": "Xatırlatma təyin et",
@@ -10029,6 +10032,7 @@
       "change_setting": "Mövzu, dil və ya sakit saatlar kimi seçimi dəyişir; heç vaxt təhlükəsizlik və ya icazələri deyil.",
       "confirm_credential": "Qeydiyyat uğurlu olarsa yeni girişi saxlayır, əks halda silir.",
       "create_automation": "Siz təsdiq etdikdən sonra cədvəl və ya hadisə əsasında iş qurur.",
+      "set_morning_brief": "Səhər brifinqinizi təsdiq etdikdən sonra qurur, dəyişir və ya dayandırır.",
       "create_automation_script": "Avtomatlaşdırma üçün kiçik proqram yazır; işə düşməzdən əvvəl siz təsdiq edirsiniz.",
       "create_credential": "Yeni hesab üçün güclü şifrə yaradır və onu seyfinizdə saxlayır.",
       "create_reminder": "Müəyyən vaxtda, bir dəfə və ya müntəzəm olaraq bir şeyi xatırladır.",
@@ -10155,6 +10159,7 @@
       "change_setting": "İstədiyiniz zaman parametrlərinizdən birini dəyişir: mövzu, dil, saat qurşağı, ad, səs, bildirişlər, sakit saatlar, brauzerin şəkilləri. Hesabınızı, şifrənizi və bu icazələri qoruyan şeylər heç vaxt bu yolla dəyişdirilə bilməz.",
       "confirm_credential": "Qeydiyyatın necə keçdiyini bildirir: işlədisə yeni giriş anbarınızda qalır, sayt rədd etdisə silinir.",
       "create_automation": "Siz olmadan baş verən bir şey qurur: cədvəl əsasında, bir tarixdə bir dəfə və ya tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə. Sonra Bragnandan bir şey soruşa, tapşırıq əlavə edə və ya sizə xəbər verə bilər. Hər avtomatlaşdırmanı başlamazdan əvvəl təsdiq edirsiniz.",
+      "set_morning_brief": "Səhər brifinqinin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələn qutusu) və daha nə istəsəniz, ya da onu dayandırır. Hər şəxs üçün bir var. Hər dəyişikliyi tətbiq etməzdən əvvəl təsdiq edirsiniz və hər brifinq modelinizə edilən sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında edirsiniz.",
       "create_automation_script": "Sizin üçün bir şeyi izləyən kiçik proqram yazır, məsələn qiymət, stok və ya yeni iş təklifləri və cədvəl üzrə öz-özünə işləyir. Təcrid olunmuş şəkildə işləyir və yalnız siyahıdakı saytlara çatır. Proqramı oxuyursunuz və işə düşməzdən əvvəl təsdiq edirsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
       "create_reminder": "Verdiyiniz vaxtda sizə bir şeyi xatırladır, bir dəfə və ya hər gün, iş günü, həftə və ya ay. Xatırlatmalar altında gəlir və telefonunuza və söhbətlərinizə bağlı olduqda gəlir.",
@@ -11118,6 +11123,12 @@
         "value_workbench": "İş masası: sorğularınız, sonra söhbət qısa baloncuklarda. Sağda Bragnanın hazırda nə etdiyi və bir xəttin altında bütün cavab.",
         "value_workbench-flow": "İş masası, bir parça: iş masası ilə eyni, xətlər olmadan: söhbət və cavab bir səhifədir.",
         "value_focus": "Oxu: bir böyük cavab və başqa heç nə. Sorğularınız mesaj qutusunun üstündəki düymənin arxasındadır."
+      },
+      "feature_morning_brief": {
+        "name": "Səhər brifinqi",
+        "about": "Hər kəs öz gününün xülasəsini, seçdiyi vaxtda istəyə bilər. Onu yandırmayan birinə heç nə göndərilmir.",
+        "value_on": "Açıq: hər kəs öz brifinqini Mənim Bragnan, Səhər brifinqi bölməsində yandıra bilər",
+        "value_off": "Bağlı: heç kim birini almır, qurulmuş olanlar gözləyir"
       }
     },
     "amounts": {
@@ -12233,5 +12244,56 @@
       "intro": "Bragnan pulsuz və açıq mənbəlidir. Sizə faydalıdırsa, GitHub Sponsors-da onu hazırlayan NDNCI təşkilatına bir dəfə və ya hər ay ianə edə bilərsiniz.",
       "open": "GitHub-da dəstəklə"
     }
+  },
+  "brief": {
+    "title": "Səhər brifinqi",
+    "intro": "Seçdiyiniz vaxtda Bragnan nəyi işarələdiyinizə baxır və bu gün nəyin vacib olduğunu söyləyir. O, gələnlər qutunuza, qoşulduqda isə telefonunuza və söhbətlərə gəlir.",
+    "state": {
+      "on": "Açıq",
+      "paused": "Dayandırılıb",
+      "off": "Bağlı"
+    },
+    "send": "Brifinqi mənə göndər",
+    "next": "Növbəti: {when}",
+    "pausedHint": "Yenidən yandırmayınca heç nə göndərilmir.",
+    "time": "Vaxt",
+    "timeHint": "Profilinizin saat qurşağında.",
+    "days": "Günlər",
+    "reads": "Nəyə baxır",
+    "readsHint": "Yalnız oxuyur: heç nəyi dəyişmir, heç nə göndərmir, heç kimə cavab vermir.",
+    "sources": {
+      "calendar": {
+        "name": "Təqvim",
+        "about": "Bu gün və sabaha nə hazırlamaq"
+      },
+      "tasks": {
+        "name": "Tapşırıqlar",
+        "about": "Vaxtı keçmiş və ya bu gün vaxtı çatanlar"
+      },
+      "reminders": {
+        "name": "Xatırlatmalar",
+        "about": "Bu günün xatırlatmaları"
+      },
+      "mail": {
+        "name": "E-poçt",
+        "about": "Dünəndən bəri gələn və sizdən bir şey gözləyənlər"
+      },
+      "inbox": {
+        "name": "Bragnanın gələn qutusu",
+        "about": "Hələ oxumadıqlarınız"
+      }
+    },
+    "noMail": "Əvvəlcə e-poçt hesabınızı qoşun, Mənim Bragnan, E-poçt bölməsində",
+    "words": "Daha nəsə",
+    "wordsHint": "Öz sözlərinizlə. Hər dəfə soruşulur.",
+    "wordsExample": "Lionda hava durumu və elektrik velosipedlər haqqında xəbərlər",
+    "cost": "Hər brifinq modelinizə edilən sorğudur və büdcənizdə hesablanır.",
+    "turnOn": "Yandır",
+    "turnedOn": "Səhər brifinqiniz açıqdır",
+    "sendNow": "İndi birini göndər",
+    "sentNow": "Brifinqiniz yazılır. Gələnlər qutunuza gəlir.",
+    "history": "Keçmiş olanlara baxın",
+    "remove": "Sil",
+    "removeConfirm": "Səhər brifinqinizi və onun tarixçəsini silmək istəyirsiniz? İstənilən vaxt başqa birini qura bilərsiniz."
   }
 }
