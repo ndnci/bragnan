@@ -1069,6 +1069,9 @@ test("answers: one is shared by a link that anyone opens, until it is stopped", 
   await visitor.reload();
   await expect(visitor.getByText("This link no longer works", { exact: false })).toBeVisible();
   await other.close();
+  // The stories after this one find the home screen.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("models: add a provider, test it and pick its model", async () => {
