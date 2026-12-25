@@ -5855,7 +5855,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB). */
+        /**
+         * Upload a document as the raw request body (text, Markdown, HTML, email, PDF, Word, Excel,
+         *     PowerPoint, or a photo in PNG, JPEG or WebP; at most 25 MB).
+         */
         post: operations["uploadSource"];
         delete?: never;
         options?: never;
@@ -5874,6 +5877,26 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["forgetSource"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}/again": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read again a document that could not be read: a model that reads pictures was added meanwhile, a limit
+         *     was raised, a service is back.
+         */
+        post: operations["readSourceAgain"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -34923,6 +34946,43 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readSourceAgain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Source"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

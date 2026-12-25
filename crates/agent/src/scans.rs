@@ -6,7 +6,7 @@
 //! it sees pictures, else the nearest that does. A page is somebody else's words: the model that reads it
 //! has no tool, and what it writes is data like the text of any document.
 
-use std::collections::HashMap;
+use std::collections::hash_map::{Entry, HashMap};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -292,8 +292,8 @@ impl Eyes {
         let mut sees: HashMap<Uuid, HashMap<String, bool>> = HashMap::new();
         for c in &main {
             let id = c.provider.id;
-            if !sees.contains_key(&id) {
-                sees.insert(id, sight::known(r.db, r.envelope, self.mode, r.scope, id).await);
+            if let Entry::Vacant(e) = sees.entry(id) {
+                e.insert(sight::known(r.db, r.envelope, self.mode, r.scope, id).await);
             }
         }
         let local = |id: &Uuid| rows.get(id).copied().unwrap_or(false);

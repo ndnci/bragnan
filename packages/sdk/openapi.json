@@ -19214,7 +19214,7 @@
         "tags": [
           "memory"
         ],
-        "summary": "Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB).",
+        "summary": "Upload a document as the raw request body (text, Markdown, HTML, email, PDF, Word, Excel,\nPowerPoint, or a photo in PNG, JPEG or WebP; at most 25 MB).",
         "operationId": "uploadSource",
         "parameters": [
           {
@@ -19383,6 +19383,55 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/sources/{id}/again": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Read again a document that could not be read: a model that reads pictures was added meanwhile, a limit\nwas raised, a service is back.",
+        "operationId": "readSourceAgain",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
