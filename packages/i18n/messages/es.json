@@ -3848,6 +3848,10 @@
       "connect": "Conectar una unidad",
       "manage": "Unidades"
     },
+    "notes": {
+      "make": "Hacer notas",
+      "request": "Hacer las notas de la grabación «{name}» en mis Archivos: lo que se dijo en resumen, lo que se decidió, y quién hace qué."
+    },
     "versions": {
       "title": "Versiones",
       "intro": "Volver a subir un archivo conserva las versiones anteriores. Restaura una cuando quieras.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan escribe documentos de Word, libros de Excel y presentaciones de PowerPoint en los Archivos de la persona que lo solicita, en este servidor y sin el entorno aislado. Desactivado, los ya escritos permanecen y aún se muestran en Archivos.",
         "value_on": "Activado: las personas pueden solicitarlos",
         "value_off": "Desactivado: Bragnan solo escribe archivos de texto"
+      },
+      "feature_recordings": {
+        "name": "Notas de grabaciones",
+        "about": "Lo que se dice en una reunión, una conferencia, una nota de voz o un vídeo se escribe, con el acta, luego Bragnan puede resumirlo, listar lo que se decidió y crear tareas a partir de ello. El sonido va a lo que cada persona usa para su voz: este servidor o un proveedor, donde cuenta en sus límites de gasto.",
+        "value_on": "Activado: las grabaciones se transcriben",
+        "value_off": "Desactivado: las grabaciones solo se conservan"
       },
       "home_layout": {
         "name": "Disposición de la pantalla de inicio",

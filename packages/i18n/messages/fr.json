@@ -3848,6 +3848,10 @@
       "connect": "Connecter un stockage",
       "manage": "Stockages en ligne"
     },
+    "notes": {
+      "make": "Prendre des notes",
+      "request": "Rédiger les notes de l’enregistrement « {name} » dans mes Fichiers : ce qui a été dit en bref, ce qui a été décidé, et qui fait quoi."
+    },
     "versions": {
       "title": "Versions",
       "intro": "Importer à nouveau un fichier conserve les versions précédentes. Restaurez-en une à tout moment.",
@@ -11321,6 +11325,12 @@
         "about": "Bragnan écrit des documents Word, des classeurs Excel et des présentations PowerPoint dans les Fichiers de la personne qui le demande, sur ce serveur et sans bac à sable. Désactivée, les fichiers déjà écrits restent et sont toujours affichés dans les Fichiers.",
         "value_on": "Activé : les utilisateurs peuvent en demander",
         "value_off": "Désactivé : Bragnan écrit uniquement des fichiers texte"
+      },
+      "feature_recordings": {
+        "name": "Notes des enregistrements",
+        "about": "Ce qui est dit lors d’une réunion, d’un cours, d’un mémo vocal ou d’une vidéo est retranscrit par écrit, avec le compte rendu, puis Bragnan peut le résumer, lister ce qui a été décidé et en faire des tâches. Le son est envoyé à ce que chaque personne utilise pour sa voix : ce serveur ou un fournisseur, où il compte dans ses limites de dépenses.",
+        "value_on": "Activé : les enregistrements sont retranscrits",
+        "value_off": "Désactivé : les enregistrements sont seulement conservés"
       },
       "home_layout": {
         "name": "Disposition de l’écran d’accueil",
