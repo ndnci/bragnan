@@ -12186,6 +12186,7 @@
       "sandbox_build_image": "Forbereder et sett",
       "server_backup_nightly": "Starter nattens sikkerhetskopi",
       "server_disk": "Måler hva som fyller disken",
+      "tasks_alone": "Starter oppgavene som er overlatt til Bragnan",
       "tasks_reminders": "Oppgavepåminnelser",
       "teaching_follow": "Følger en liten modell som lærer",
       "teaching_write": "Skriver eksempler for en liten modell",

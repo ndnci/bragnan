@@ -283,7 +283,7 @@ features 1
 EOF
 } >"$tmp/features.sh"
 answers() { # terminal, keys
-  printf "$2" | TERM="$1" script -qec "stty rows 24 cols 80; bash -eu '$tmp/features.sh'" /dev/null >"$log" 2>&1
+  printf '%b' "$2" | TERM="$1" script -qec "stty rows 24 cols 80; bash -eu '$tmp/features.sh'" /dev/null >"$log" 2>&1
 }
 answers xterm '1\n'
 check "keeping the choices of Bragnan writes nothing" quiet_about "set:"

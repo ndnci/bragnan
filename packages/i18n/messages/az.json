@@ -12186,6 +12186,7 @@
       "sandbox_build_image": "Dəstin hazırlanması",
       "server_backup_nightly": "Gecə ehtiyat nüsxəsinin başladılması",
       "server_disk": "Diski nə doldurduğunu ölçmək",
+      "tasks_alone": "Braqnana qalan tapşırıqlara başlanılır",
       "tasks_reminders": "Tapşırıq xatırlatmaları",
       "teaching_follow": "Öyrənən kiçik modelin izlənilməsi",
       "teaching_write": "Kiçik model üçün nümunələrin yazılması",

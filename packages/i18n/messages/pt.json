@@ -12186,6 +12186,7 @@
       "sandbox_build_image": "A preparar um kit",
       "server_backup_nightly": "A iniciar a cópia de segurança da noite",
       "server_disk": "A medir o que ocupa o disco",
+      "tasks_alone": "Iniciando as tarefas deixadas para Bragnan",
       "tasks_reminders": "Lembretes de tarefas",
       "teaching_follow": "A seguir um modelo pequeno que aprende",
       "teaching_write": "A escrever exemplos para um modelo pequeno",
