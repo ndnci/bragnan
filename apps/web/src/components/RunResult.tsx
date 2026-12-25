@@ -25,6 +25,7 @@ import { TopicNote } from "./run/TopicNote";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
 import { AnswerCard } from "./answer/AnswerCard";
+import { CopyAsked } from "./answer/CopyAsked";
 import { TopicNav } from "./requests/TopicNav";
 import { MakeApp } from "./answer/MakeApp";
 import { HelperCorona, HelperCount } from "./helpers/HelperCorona";
@@ -260,7 +261,7 @@ export function RunResult({
         )}
         {(aside || low) && helped && <HelperCount runId={runId} busy={!done} />}
         {thread ? (
-          <Asked question={whole} />
+          <Asked runId={runId} question={whole} />
         ) : (
           <p className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
             <span className="sr-only">{t("you")}: </span>
@@ -268,6 +269,7 @@ export function RunResult({
             <span className="line-clamp-2" dir="auto">
               {question}
             </span>
+            <CopyAsked runId={runId} question={question} />
           </p>
         )}
         <Attached runId={runId} names={files} />

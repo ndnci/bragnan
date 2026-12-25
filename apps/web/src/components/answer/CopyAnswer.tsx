@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Menu, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Menu, Tooltip } from "@mantine/core";
 import {
   IconCheck,
   IconChevronDown,
@@ -10,11 +10,11 @@ import {
   IconTextSize,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import type { RefObject } from "react";
 import { api } from "@/lib/api";
 import { unwrap } from "@bragnan/sdk";
 import { asWritten, copyPicture, copyText, pictureOf, savePicture } from "@/lib/copyAnswer";
-import { useNotify } from "../panels/ui";
+import { useCopying } from "./useCopying";
 
 /** Copies the answer: its text with its form at once, or a picture of it, to choose beside. */
 export function CopyAnswer({
@@ -32,25 +32,8 @@ export function CopyAnswer({
   sheet: RefObject<HTMLElement | null>;
 }) {
   const t = useTranslations("answer.copy");
-  const notify = useNotify();
-  const [state, setState] = useState<"idle" | "working" | "done">("idle");
-  const timer = useRef(0);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const run = async (work: () => Promise<"copied" | "saved">) => {
-    setState("working");
-    try {
-      const how = await work();
-      setState("done");
-      notify.saved(t(how));
-    } catch {
-      setState("idle");
-      notify.warn(t("failed"));
-      return;
-    }
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setState("idle"), 2000);
-  };
+  const tc = useTranslations("common");
+  const { state, run } = useCopying();
   const text = () =>
     run(async () => {
       await copyText(
@@ -72,21 +55,28 @@ export function CopyAnswer({
   return (
     <div className="flex items-center" role="group" aria-label={t("label")}>
       <Tooltip label={t("text")}>
-        <ActionIcon
+        <Button
           variant="subtle"
           color="gray"
-          size={32}
+          size="compact-sm"
+          h={32}
+          px={8}
           radius="md"
+          fw={500}
+          className="copy-answer"
+          leftSection={
+            state === "done" ? (
+              <IconCheck size={18} stroke={1.7} aria-hidden="true" />
+            ) : (
+              <IconCopy size={18} stroke={1.7} aria-hidden="true" />
+            )
+          }
           aria-label={t("text")}
           loading={state === "working"}
           onClick={() => void text()}
         >
-          {state === "done" ? (
-            <IconCheck size={18} stroke={1.7} aria-hidden="true" />
-          ) : (
-            <IconCopy size={18} stroke={1.7} aria-hidden="true" />
-          )}
-        </ActionIcon>
+          {tc("copy")}
+        </Button>
       </Tooltip>
       <Menu position="bottom-end" withinPortal>
         <Tooltip label={t("more")}>

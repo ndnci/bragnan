@@ -2118,7 +2118,7 @@
     "count": "{count, plural, one {# sual} other {# sual}}",
     "open": "Bu sorğunu açın",
     "openLabel": "“{title}” aç: {state}",
-    "new": "Yeni sorğu",
+    "new": "Yeni söhbət",
     "fold": "Sorğuları qatlayın",
     "unfold": "Sorğuları göstərin",
     "putAway": "“{title}” kənara qoyun",
@@ -2202,7 +2202,6 @@
       "nameHint": "Cavabın başlığını götürmək üçün boş buraxın.",
       "make": "Tətbiqi yarat"
     },
-    "asked": "Siz soruşdunuz:",
     "none": "Bu sorğunun cavabı yoxdur.",
     "copy": {
       "label": "Cavabı kopyala",
@@ -2212,7 +2211,8 @@
       "save": "Şəkil kimi yadda saxla",
       "copied": "Kopyalandı.",
       "saved": "Şəkil yükləmələrinizdədir.",
-      "failed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın."
+      "failed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın.",
+      "asked": "Sorğunu kopyala"
     }
   },
   "thread": {

@@ -855,16 +855,25 @@ body:has(.speech-line) .bar-shortcuts {
 [dir="rtl"] .speech-line:has([data-whole])::after {
   transform: scaleY(-1);
 }
-/* What was asked, off the sky behind it. */
+/* What was asked, off the sky behind it, with the button that copies it on its side. */
 .run-question {
+  position: relative;
   padding: 5px 14px;
   border-radius: 18px;
   background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
+.run-question > .copy-asked {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(100% + 4px);
+  translate: 0 -50%;
+}
 /* On a phone, what was asked is a message the person sent, its tail on their side. */
 @media (max-width: 639px), (max-height: 480px) {
+  .run-question > .copy-asked {
+    inset-inline: auto calc(100% + 4px);
+  }
   .run-question {
-    position: relative;
     align-self: flex-end;
     max-width: 85%;
     margin-inline-end: 7px;
@@ -986,6 +995,41 @@ body:has(.speech-line) .bar-shortcuts {
 [dir="rtl"] .answer-head {
   padding: 8px 18px 4px 8px;
 }
+.copy-answer {
+  --button-fz: 13px;
+}
+.copy-answer .mantine-Button-section {
+  margin-inline-end: 5px;
+}
+/* On a narrow phone the button keeps its word, and the name of the card leaves it the room: the card itself has it for screen readers. */
+@media (max-width: 400px) {
+  .answer-card > .answer-head:has(.copy-answer) {
+    justify-content: flex-end;
+  }
+  .answer-card > .answer-head:has(.copy-answer) > .answer-name {
+    display: none;
+  }
+}
+/* In the whole window, the arrows of the topic are on that line too. */
+@media (max-width: 639px) {
+  .answer-page .copy-answer .mantine-Button-section {
+    margin: 0;
+  }
+  .answer-page .copy-answer .mantine-Button-label {
+    display: none;
+  }
+}
+/* On the narrowest ones they have a line each. */
+@media (max-width: 359px) {
+  .answer-page .answer-head {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+  .answer-page .answer-head > :first-child {
+    flex: 1 0 100%;
+  }
+}
 .answer-steps {
   flex-shrink: 0;
   margin: 0 12px 8px;
@@ -1068,11 +1112,20 @@ body:has(.speech-line) .bar-shortcuts {
   gap: inherit;
 }
 /* What was asked, as a message of the person, above its answer. */
-.answer-asked {
+.asked {
+  display: flex;
+  align-items: center;
   align-self: flex-end;
-  max-width: min(640px, 88%);
-  max-height: 40dvh;
+  gap: 4px;
+  max-width: min(676px, 96%);
   margin-block: 4px 14px;
+}
+.asked > .copy-asked {
+  flex-shrink: 0;
+}
+.answer-asked {
+  min-width: 0;
+  max-height: 40dvh;
   overflow-y: auto;
   padding: 10px 16px;
   border-radius: 20px;
@@ -1083,7 +1136,7 @@ body:has(.speech-line) .bar-shortcuts {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.answer-asked ~ .sent-files {
+.asked ~ .sent-files {
   align-self: flex-end;
   margin-block-end: 14px;
 }

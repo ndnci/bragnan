@@ -22,6 +22,7 @@ import { topicWays, type Way } from "@bragnan/client/topic";
 import { useFormOpen } from "../FormModal";
 import { TopicNav, TopicStep } from "../requests/TopicNav";
 import { RunSteps } from "../run/RunSteps";
+import { Asked } from "../thread/Asked";
 import { CopyAnswer } from "./CopyAnswer";
 
 type Topic = Schemas["TopicRequests"];
@@ -194,12 +195,7 @@ export function AnswerCard({
         <div ref={sheet} className="answer-sheet">
           {full && (
             <>
-              <div className="answer-asked">
-                <span className="sr-only">{t("asked")} </span>
-                <p className="m-0" dir="auto">
-                  {question}
-                </p>
-              </div>
+              <Asked runId={runId} question={question} />
               {sent}
             </>
           )}
@@ -293,7 +289,7 @@ export function AnswerCard({
   return (
     <section aria-label={t("title")} className="answer-card" data-testid="answer-card">
       <div className="answer-head">
-        <span className="min-w-0 flex-1 text-xs font-medium text-muted">{t("title")}</span>
+        <span className="answer-name min-w-0 flex-1 text-xs font-medium text-muted">{t("title")}</span>
         {actions}
       </div>
       {steps}
