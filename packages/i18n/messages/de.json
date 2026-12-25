@@ -1780,7 +1780,10 @@
       "damaged_backup": "Dieses Backup ist beschädigt: Es kann nicht wiederhergestellt werden.",
       "backup_encrypted": "Dieses Backup ist verschlüsselt, und was es öffnet, befindet sich nicht auf diesem Server. Stelle es vom Server aus wieder her.",
       "backup_no_checksum": "Dieses Backup hat keine Prüfsumme, daher ist nicht sicher, dass es vollständig ist. Stelle es vom Server aus wieder her.",
-      "backup_no_room": "Die Festplatte hat zu wenig freien Speicherplatz, um dieses Backup sicher wiederherzustellen."
+      "backup_no_room": "Die Festplatte hat zu wenig freien Speicherplatz, um dieses Backup sicher wiederherzustellen.",
+      "private": "Eine private Unterhaltung wird nicht geteilt: nichts davon soll erhalten bleiben.",
+      "no_answer": "Es gibt noch keine Antwort zum Teilen.",
+      "too_many_links": "Du hast bereits viele Links. Beende zuerst einen, den du nicht mehr benötigst."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -2234,7 +2237,23 @@
       "copied": "Kopiert.",
       "saved": "Das Bild ist in deinen Downloads.",
       "failed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand.",
-      "asked": "Deine Anfrage kopieren"
+      "asked": "Deine Anfrage kopieren",
+      "share": "Per Link teilen…"
+    },
+    "share": {
+      "title": "Per Link teilen",
+      "intro": "Jeder, der den Link hat, kann die Antwort lesen, ohne ein Konto.",
+      "copy": "Der Link zeigt eine jetzt erstellte Kopie. Was du später fragst, ist nicht darin enthalten, und niemand kann Bragnan schreiben oder dein Konto sehen.",
+      "files": "Bilder, Dateien und die Anzeigen deiner verbundenen Dienste sind nicht enthalten: Stattdessen werden deren Name oder Beschreibung angezeigt.",
+      "stop": "Du kannst den Link jederzeit deaktivieren, hier oder unter Mein Bragnan, Geräte. Die Kopie wird dann gelöscht.",
+      "what": "Was teilen",
+      "answer": "Diese Antwort",
+      "whole": "Die gesamte Unterhaltung",
+      "wholeHint": "Die letzten {$sharedExchanges} Fragen dieses Themas mit ihren Antworten. Lies sie erneut, bevor du teilst.",
+      "already": "Links zu dieser Antwort, die noch funktionieren",
+      "mine": "Links zu meinen Antworten",
+      "mineIntro": "Jeder dieser Links zeigt eine Kopie einer Antwort für jeden, der ihn hat. Deaktiviere diejenigen, die du nicht mehr benötigst.",
+      "summary": "{count, plural, one {# Antwort} other {# Antworten}} · erstellt {created} · endet am {expires} · geöffnet {opened, plural, one {# Mal} other {# Mal}}"
     }
   },
   "thread": {
@@ -4879,6 +4898,12 @@
     "signIn": "{email} hat hier bereits ein Konto. Melde dich an und nimm die Einladung unter Mein Bragnan, Personen an.",
     "otherAccount": "Diese Einladung ist für {email}. Melde dich ab und mit diesem Konto an, um sie anzunehmen.",
     "create": "Mein Konto erstellen"
+  },
+  "shared": {
+    "title": "Eine geteilte Antwort",
+    "gone": "Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder die Person, die ihn erstellt hat, hat ihn deaktiviert.",
+    "when": "Geteilt am {created}. Der Link funktioniert bis {expires}.",
+    "note": "Dies ist eine Kopie einer Antwort, die von einem KI-Assistenten geschrieben wurde. Überprüfe, was wichtig ist, bevor du dich darauf verlässt."
   },
   "sso": {
     "title": "Anmelden mit {name}",
@@ -9192,6 +9217,8 @@
       "file_delete": "Hat eine Datei gelöscht",
       "file_link_create": "Hat einen Freigabelink für eine Datei erstellt",
       "file_link_revoke": "Hat einen Freigabelink widerrufen",
+      "answer_link_create": "Link zu einer Antwort erstellt",
+      "answer_link_stop": "Link zu einer Antwort deaktiviert",
       "file_trash_empty": "Hat den Papierkorb geleert",
       "instance_identity": "Hat die Identität der Instanz geändert",
       "invitation_accepted": "Hat eine Einladung angenommen",
@@ -11094,6 +11121,12 @@
         "value_on": "Ein: Jede Person kann einem Programm einen API-Token geben",
         "value_off": "Aus: Die Adresse antwortet nicht"
       },
+      "feature_answer_links": {
+        "name": "Teilen einer Antwort per Link",
+        "about": "Ein Button neben jeder Antwort erstellt einen Link, der eine Kopie davon oder der gesamten Unterhaltung für jeden anzeigt, der den Link hat, ohne Konto. Er erfordert eine Rolle, die das Teilen per Link erlaubt.",
+        "value_on": "Ein: Personen, deren Rolle es erlaubt, können Links erstellen",
+        "value_off": "Aus: Es wird kein Link erstellt, und bereits erstellte öffnen nichts"
+      },
       "home_layout": {
         "name": "Anordnung des Startbildschirms",
         "about": "Wie der Startbildschirm für diejenigen angeordnet ist, die nichts ausgewählt haben.",
@@ -11510,6 +11543,7 @@
       "web": "Im Web",
       "work": "Arbeiten und Erstellen",
       "voice": "Sprache",
+      "share": "Zum Teilen",
       "access": "Von anderen Programmen"
     },
     "fixed": {

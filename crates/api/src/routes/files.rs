@@ -45,7 +45,7 @@ fn limits(state: &AppState) -> Limits {
     }
 }
 
-async fn audit(
+pub(crate) async fn audit(
     tx: &mut bragnan_db::Tx,
     scope: Scope,
     action: &str,

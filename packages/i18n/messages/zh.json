@@ -1780,7 +1780,10 @@
       "damaged_backup": "此备份已损坏，无法恢复。",
       "backup_encrypted": "此备份已加密，且解密密钥不在本服务器上。请直接在服务器上恢复它。",
       "backup_no_checksum": "此备份没有校验和，无法确认其完整性。请直接在服务器上恢复它。",
-      "backup_no_room": "磁盘剩余空间不足，无法安全恢复此备份。"
+      "backup_no_room": "磁盘剩余空间不足，无法安全恢复此备份。",
+      "private": "私人对话不共享：其中的内容不应保留。",
+      "no_answer": "尚无要分享的回答。",
+      "too_many_links": "您已有太多链接。请先停止一个不再需要的链接。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -2234,7 +2237,23 @@
       "copied": "已复制。",
       "saved": "图片已在您的下载中。",
       "failed": "无法复制。请选中文字并手动复制。",
-      "asked": "复制您的请求"
+      "asked": "复制您的请求",
+      "share": "通过链接分享…"
+    },
+    "share": {
+      "title": "通过链接分享",
+      "intro": "任何拥有链接的人都可以阅读这个回答，无需账户。",
+      "copy": "此链接显示当前制作的副本。之后您提出的问题不会包含在内，而且没有人可以给 Bragnan 写信或看到您的账户。",
+      "files": "图片、文件以及您已连接的服务所显示的内容不包括在内：而是显示其名称或描述。",
+      "stop": "您可以随时在此处或在“我的 Bragnan，设备”中停止该链接。然后副本将被删除。",
+      "what": "要分享的内容",
+      "answer": "这个回答",
+      "whole": "整个对话",
+      "wholeHint": "此主题的最后 {$sharedExchanges} 个问题及其答案。在分享前请重新阅读。",
+      "already": "仍有效的此回答的链接",
+      "mine": "我的回答的链接",
+      "mineIntro": "这些链接中的每一个都会向拥有它的人显示一个回答的副本。停止那些您不再需要的链接。",
+      "summary": "{count, plural, one {# 回答} other {# 回答}} · 创建于 {created} · 停止于 {expires} · 已打开 {opened, plural, one {# 次} other {# 次}}"
     }
   },
   "thread": {
@@ -4879,6 +4898,12 @@
     "signIn": "{email} 已有账户。请登录，然后在“我的 Bragnan，人员”中接受邀请。",
     "otherAccount": "此邀请面向 {email}。请注销并使用该账户登录以接受邀请。",
     "create": "创建我的账户"
+  },
+  "shared": {
+    "title": "一个分享的回答",
+    "gone": "此链接已失效：已过期或创建者已停止它。",
+    "when": "分享于 {created}。此链接有效期至 {expires}。",
+    "note": "这是 AI 助手撰写的回答的副本。在依赖它之前，请检查重要内容。"
   },
   "sso": {
     "title": "使用 {name} 登录",
@@ -9192,6 +9217,8 @@
       "file_delete": "已删除文件",
       "file_link_create": "已创建文件分享链接",
       "file_link_revoke": "已撤销分享链接",
+      "answer_link_create": "创建了一个回答的链接",
+      "answer_link_stop": "停止了一个回答的链接",
       "file_trash_empty": "已清空回收站",
       "instance_identity": "已更改实例身份",
       "invitation_accepted": "已接受邀请",
@@ -11094,6 +11121,12 @@
         "value_on": "开启：每个人都可以给程序一个API令牌",
         "value_off": "关闭：地址不响应"
       },
+      "feature_answer_links": {
+        "name": "通过链接分享回答",
+        "about": "每个回答旁边的按钮会生成一个链接，该链接向任何拥有它的人显示该回答或其整个对话的副本，无需账户。它需要一个允许通过链接分享的角色。",
+        "value_on": "开启：其角色允许的人可以创建链接",
+        "value_off": "关闭：不会创建链接，已创建的链接也不会打开任何内容"
+      },
       "home_layout": {
         "name": "主屏幕布局",
         "about": "主屏幕的排列方式，适用于未选择任何选项的用户。",
@@ -11510,6 +11543,7 @@
       "web": "网络",
       "work": "工作与创作",
       "voice": "语音",
+      "share": "分享",
       "access": "其他程序"
     },
     "fixed": {

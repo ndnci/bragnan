@@ -66,6 +66,15 @@
       "default": false,
       "sensitive": true,
       "section": "features"
+    },
+    {
+      "id": "answer_links",
+      "name": "Sharing an answer by link",
+      "about": "A link shows a copy of an answer, or of a conversation, to anyone who has it",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "features"
     }
   ]
 }

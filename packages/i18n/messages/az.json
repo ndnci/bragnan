@@ -1780,7 +1780,10 @@
       "damaged_backup": "Bu ehtiyat nüsxə zədələnmişdir: onu bərpa etmək mümkün deyil.",
       "backup_encrypted": "Bu ehtiyat nüsxə şifrələnmişdir və onu açan şey bu serverdə deyil. Onu serverdən bərpa edin.",
       "backup_no_checksum": "Bu ehtiyat nüsxənin yoxlama cəmi yoxdur, ona görə də onun tam olduğu bilinmir. Onu serverdən bərpa edin.",
-      "backup_no_room": "Diskdə bu ehtiyat nüsxəni təhlükəsiz şəkildə bərpa etmək üçün çox az yer qalıb."
+      "backup_no_room": "Diskdə bu ehtiyat nüsxəni təhlükəsiz şəkildə bərpa etmək üçün çox az yer qalıb.",
+      "private": "Şəxsi söhbət paylaşılmır: ondan heç nə qalmaq üçün nəzərdə tutulmur.",
+      "no_answer": "Hələ paylaşmaq üçün cavab yoxdur.",
+      "too_many_links": "Artıq çoxlu bağlantınız var. Əvvəlcə ehtiyacınız olmayan birini dayandırın."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -2234,7 +2237,23 @@
       "copied": "Kopyalandı.",
       "saved": "Şəkil yükləmələrinizdədir.",
       "failed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın.",
-      "asked": "Sorğunu kopyala"
+      "asked": "Sorğunu kopyala",
+      "share": "Bağlantı ilə paylaş…"
+    },
+    "share": {
+      "title": "Bağlantı ilə paylaş",
+      "intro": "Bağlantıya sahib olan hər kəs cavabı oxuyur, hesab olmadan.",
+      "copy": "Bağlantı indi hazırlanmış bir nüsxəni göstərir. Sonra soruşduqlarınız onda yoxdur və heç kim Bragnana yaza və ya hesabınızı görə bilməz.",
+      "files": "Şəkillər, fayllar və qoşulmuş xidmətlərinizin göstərdikləri daxil edilmir: əvəzində onların adı və ya təsviri göstərilir.",
+      "stop": "Bağlantını istənilən vaxt dayandıra bilərsiniz, burada və ya Mənim Bragnan, Cihazlar bölməsində. Nüsxə sonra silinir.",
+      "what": "Nə paylaşmaq",
+      "answer": "Bu cavab",
+      "whole": "Bütün söhbət",
+      "wholeHint": "Bu mövzunun son {$sharedExchanges} sualı, cavabları ilə. Paylaşmazdan əvvəl onları yenidən oxuyun.",
+      "already": "Bu cavaba hələ də işləyən bağlantılar",
+      "mine": "Cavablarıma bağlantılar",
+      "mineIntro": "Bu bağlantıların hər biri ona sahib olan hər kəsə bir cavabın nüsxəsini göstərir. Artıq ehtiyacınız olmayanları dayandırın.",
+      "summary": "{count, plural, one {# cavab} other {# cavab}} · yaradıldı {created} · sonlanır {expires} · açıldı {opened, plural, one {# dəfə} other {# dəfə}}"
     }
   },
   "thread": {
@@ -4879,6 +4898,12 @@
     "signIn": "{email} artıq burada hesabı var. Daxil olun, sonra dəvəti Mənim Bragnan, İnsanlar bölməsində qəbul edin.",
     "otherAccount": "Bu dəvət {email} üçündür. Çıxış edin və qəbul etmək üçün həmin hesabla daxil olun.",
     "create": "Hesabımı yaradın"
+  },
+  "shared": {
+    "title": "Paylaşılmış cavab",
+    "gone": "Bu bağlantı artıq işləmir: ya müddəti bitdi, ya da onu yaradan şəxs dayandırdı.",
+    "when": "Paylaşıldı {created}. Bağlantı {expires} tarixinə qədər işləyir.",
+    "note": "Bu, süni intellekt köməkçisi tərəfindən yazılmış cavabın nüsxəsidir. Ona etibar etməzdən əvvəl vacib olanları yoxlayın."
   },
   "sso": {
     "title": "{name} ilə daxil olun",
@@ -9192,6 +9217,8 @@
       "file_delete": "Faylı sildi",
       "file_link_create": "Fayl üçün paylaşma linki yaratdı",
       "file_link_revoke": "Paylaşma linkini ləğv etdi",
+      "answer_link_create": "Cavaba bağlantı yaradıldı",
+      "answer_link_stop": "Cavaba bağlantı dayandırıldı",
       "file_trash_empty": "Zibil qutusunu boşaltdı",
       "instance_identity": "Nüsxənin kimliyini dəyişdi",
       "invitation_accepted": "Dəvəti qəbul etdi",
@@ -11094,6 +11121,12 @@
         "value_on": "Açıq: hər bir şəxs proqrama API token verə bilər",
         "value_off": "Bağlı: ünvan cavab vermir"
       },
+      "feature_answer_links": {
+        "name": "Cavabı bağlantı ilə paylaşma",
+        "about": "Hər cavabın yanındakı düymə, hesabı olmayan hər kəsə onun və ya bütün söhbətinin nüsxəsini göstərən bir bağlantı yaradır. Bu, bağlantı ilə paylaşma rolunu tələb edir.",
+        "value_on": "Açıq: rolu buna icazə verən insanlar bağlantı yarada bilər",
+        "value_off": "Bağlı: heç bir bağlantı yaradılmır və artıq yaradılanlar heç nə açmır"
+      },
       "home_layout": {
         "name": "Ana ekranın tənzimlənməsi",
         "about": "Ana ekranın necə təşkil edildiyi, heç nə seçməyənlər üçün.",
@@ -11510,6 +11543,7 @@
       "web": "Vebdə",
       "work": "İşləmək və şeylər yaratmaq üçün",
       "voice": "Səs",
+      "share": "Paylaş",
       "access": "Digər proqramlardan"
     },
     "fixed": {

@@ -5,6 +5,7 @@ import {
   IconApi,
   IconEar,
   IconHammer,
+  IconLink,
   IconMicrophone,
   IconSearch,
   IconToggleRight,
@@ -33,6 +34,7 @@ const ICONS: Record<string, Icon> = {
   voice: IconMicrophone,
   wake_phrase: IconEar,
   openai_api: IconApi,
+  answer_links: IconLink,
 };
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */

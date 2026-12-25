@@ -304,6 +304,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 
 - Files are served with their own strict CSP and a sandbox. Share links store only a hash of the
   token and can expire, be revoked and be limited in downloads.
+- A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
+  the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
+  make one, and a private conversation has none.
 - Content goes to a remote model only when the user configured that provider. A remote embedding
   provider also needs `allow_remote`, because the text leaves the instance; local embeddings and
   lexical-only search need no outside service (ADR-0011). Private-mode messages are never embedded

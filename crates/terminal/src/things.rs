@@ -265,6 +265,64 @@ pub async fn request(client: &mut Client, said: Option<&str>) -> Result<String> 
     Ok(text(one, "run_id").to_owned())
 }
 
+/// Makes a link that shows a copy of an answer to anyone who has it.
+pub async fn share(client: &mut Client, said: Option<&str>, whole: bool, days: u32, out: Out) -> Result<()> {
+    let run = request(client, said).await?;
+    let made = client
+        .call(
+            Method::POST,
+            &format!("/api/v1/runs/{}/links", part(&run)),
+            Some(&json!({ "whole": whole, "expires_in_hours": days * 24 })),
+        )
+        .await?;
+    let what = if whole { "this conversation" } else { "this answer" };
+    out.done(
+        &made,
+        &format!(
+            "{}\nAnyone who has this link reads a copy of {what} for {days} days. It is not shown again.",
+            clean(text(&made, "url"))
+        ),
+    );
+    Ok(())
+}
+
+/// The links that show an answer, or a stop for one of them.
+pub async fn shared(client: &mut Client, stop: Option<&str>, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/me/answer-links").await?;
+    if let Some(said) = stop {
+        let one = pick(rows(&all), said, "id", "title")?;
+        client
+            .call(
+                Method::DELETE,
+                &format!("/api/v1/me/answer-links/{}", part(text(one, "id"))),
+                None,
+            )
+            .await?;
+        out.done(one, &format!("Stopped: {}", short(text(one, "title"), 60)));
+        return Ok(());
+    }
+    let table = rows(&all)
+        .iter()
+        .map(|l| {
+            vec![
+                tail(text(l, "id")),
+                when(l, "created_at"),
+                when(l, "expires_at"),
+                l["exchanges"].to_string(),
+                l["opened"].to_string(),
+                short(text(l, "title"), 50),
+            ]
+        })
+        .collect();
+    out.list(
+        &all,
+        &["ID", "MADE", "UNTIL", "ANSWERS", "OPENED", "WHAT"],
+        table,
+        "No link to an answer.",
+    );
+    Ok(())
+}
+
 /// Every helper of a request, those at work first, or a stop for one of them.
 pub async fn helpers(client: &mut Client, said: Option<&str>, stop: Option<u32>, out: Out) -> Result<()> {
     let run = request(client, said).await?;

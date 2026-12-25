@@ -1780,7 +1780,10 @@
       "damaged_backup": "Denne sikkerhedskopi er beskadiget: den kan ikke gendannes.",
       "backup_encrypted": "Denne sikkerhedskopi er krypteret, og det, der åbner den, er ikke på denne server. Gendan den fra serveren.",
       "backup_no_checksum": "Denne sikkerhedskopi har ingen kontrolsum, så det er ikke sikkert, at den er hel. Gendan den fra serveren.",
-      "backup_no_room": "Disken har for lidt plads tilbage til at gendanne denne sikkerhedskopi sikkert."
+      "backup_no_room": "Disken har for lidt plads tilbage til at gendanne denne sikkerhedskopi sikkert.",
+      "private": "En privat samtale deles ikke: intet af den er ment til at blive.",
+      "no_answer": "Der er endnu intet svar at dele.",
+      "too_many_links": "Du har allerede mange links. Stop et, du ikke længere har brug for, først."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -2234,7 +2237,23 @@
       "copied": "Kopieret.",
       "saved": "Billedet er i dine downloads.",
       "failed": "Kunne ikke kopiere. Markér teksten, og kopiér den selv.",
-      "asked": "Kopiér din anmodning"
+      "asked": "Kopiér din anmodning",
+      "share": "Del via link…"
+    },
+    "share": {
+      "title": "Del via link",
+      "intro": "Alle, der har linket, kan læse svaret uden en konto.",
+      "copy": "Linket viser en kopi, der er lavet nu. Det, du spørger om senere, er ikke inkluderet, og ingen kan skrive til Bragnan eller se din konto.",
+      "files": "Billeder, filer og det, dine tilknyttede tjenester viser, er ikke inkluderet: deres navn eller beskrivelse vises i stedet.",
+      "stop": "Du kan stoppe linket når som helst, her eller i Min Bragnan, Enheder. Kopien slettes derefter.",
+      "what": "Hvad skal deles",
+      "answer": "Dette svar",
+      "whole": "Hele samtalen",
+      "wholeHint": "De sidste {$sharedExchanges} spørgsmål i dette emne med deres svar. Læs dem igen, før du deler.",
+      "already": "Links til dette svar, der stadig virker",
+      "mine": "Links til mine svar",
+      "mineIntro": "Hvert af disse links viser en kopi af et svar til alle, der har det. Stop dem, du ikke længere har brug for.",
+      "summary": "{count, plural, one {# svar} other {# svar}} · oprettet {created} · stopper den {expires} · åbnet {opened, plural, one {# gang} other {# gange}}"
     }
   },
   "thread": {
@@ -4879,6 +4898,12 @@
     "signIn": "{email} har allerede en konto her. Log ind, og accepter derefter invitationen i Min Bragnan, Personer.",
     "otherAccount": "Denne invitation er til {email}. Log ud og log ind med den konto for at acceptere den.",
     "create": "Opret min konto"
+  },
+  "shared": {
+    "title": "Et delt svar",
+    "gone": "Dette link virker ikke længere: det er udløbet, eller den, der oprettede det, har stoppet det.",
+    "when": "Delt den {created}. Linket virker indtil {expires}.",
+    "note": "Dette er en kopi af et svar skrevet af en AI-assistent. Tjek, hvad der er vigtigt, før du stoler på det."
   },
   "sso": {
     "title": "Log ind med {name}",
@@ -9192,6 +9217,8 @@
       "file_delete": "Slettede en fil",
       "file_link_create": "Oprettede et delingslink til en fil",
       "file_link_revoke": "Tilbagekaldte et delingslink",
+      "answer_link_create": "Oprettede et link til et svar",
+      "answer_link_stop": "Stoppede et link til et svar",
       "file_trash_empty": "Tømte papirkurven",
       "instance_identity": "Ændrede instansens identitet",
       "invitation_accepted": "Accepterede en invitation",
@@ -11094,6 +11121,12 @@
         "value_on": "Til: hver person kan give et program et API-token",
         "value_off": "Fra: adressen svarer ikke"
       },
+      "feature_answer_links": {
+        "name": "Del et svar via link",
+        "about": "En knap ved siden af hvert svar laver et link, der viser en kopi af det, eller af hele samtalen, til alle, der har linket, uden en konto. Det kræver en rolle, der må dele via link.",
+        "value_on": "Til: personer, hvis rolle tillader det, kan oprette links",
+        "value_off": "Fra: der oprettes intet link, og allerede oprettede links åbner intet"
+      },
       "home_layout": {
         "name": "Arrangement af startskærmen",
         "about": "Hvordan startskærmen er arrangeret, for dem der ikke har valgt noget.",
@@ -11510,6 +11543,7 @@
       "web": "På nettet",
       "work": "Til at arbejde og skabe ting",
       "voice": "Stemme",
+      "share": "At dele",
       "access": "Fra andre programmer"
     },
     "fixed": {

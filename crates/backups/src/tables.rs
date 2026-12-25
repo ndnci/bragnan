@@ -190,6 +190,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("tool_policies", RIGHT),
     ("approval_grants", RIGHT),
     ("file_links", RIGHT),
+    ("answer_links", RIGHT),
     ("drive_shares", RIGHT),
     ("oauth_connections", LIVE),
     ("oauth_attempts", LIVE),

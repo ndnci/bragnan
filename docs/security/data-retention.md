@@ -55,6 +55,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | The phrase that wakes Bragnan (`wake_phrases`) | Until the person forgets it or is deleted | The phrase, its sounds as the engine writes them, how easily it wakes; no audio. Whether a device listens is kept in its browser. |
 | Voice models on the voice service | Until an administrator removes them | Catalog files only (speech-to-text models and voices), checked against their SHA-256; installing and removing are audited. |
 | Share links | Until their file is deleted | Expired and revoked links stop working at once; only a hash of the token is stored. |
+| Links to answers, each with its copy of what it shows (`answer_links`) | Until they are stopped or expire (90 days at most), the request is deleted, or the account is deactivated | A request that is deleted leaves the copy of its whole conversation too. One that expired opens nothing at once and is deleted by the daily purge. Only a hash of the token is stored, and how many times it was opened, never by whom. |
 | Instance keys (URL signing) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 
 ## Kept until you delete them

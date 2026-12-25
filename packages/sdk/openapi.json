@@ -16675,6 +16675,72 @@
         }
       }
     },
+    "/api/v1/me/answer-links": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "listAnswerLinks",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "query",
+            "description": "Only those of this request.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnswerLink"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/answer-links/{id}": {
+      "delete": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Stops a link: it opens nothing any more, and what it showed is deleted.",
+        "operationId": "stopAnswerLink",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/avatar": {
       "put": {
         "tags": [
@@ -24125,6 +24191,83 @@
         }
       }
     },
+    "/api/v1/runs/{id}/links": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Makes a link to the answer of a request, or to its whole conversation. It shows a copy made now, to anyone who has\nit, until it expires or is stopped.",
+        "operationId": "shareAnswer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAnswerLink"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedAnswerLink"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/live": {
       "put": {
         "tags": [
@@ -24919,6 +25062,54 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared/answer": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Public: what the link of this token shows.",
+        "operationId": "openSharedAnswer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SharedAnswerToken"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SharedAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32992,6 +33183,51 @@
           }
         }
       },
+      "AnswerLink": {
+        "type": "object",
+        "description": "A link to an answer, for the person who made it.",
+        "required": [
+          "id",
+          "run_id",
+          "title",
+          "exchanges",
+          "opened",
+          "expires_at",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exchanges": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many questions and answers it shows."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "opened": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many times it was opened."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The request whose answer it shows."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
       "AnswerProposal": {
         "type": "object",
         "required": [
@@ -39935,6 +40171,22 @@
           },
           "name": {
             "type": "string"
+          }
+        }
+      },
+      "CreatedAnswerLink": {
+        "type": "object",
+        "required": [
+          "link",
+          "url"
+        ],
+        "properties": {
+          "link": {
+            "$ref": "#/components/schemas/AnswerLink"
+          },
+          "url": {
+            "type": "string",
+            "description": "The address to give, shown once."
           }
         }
       },
@@ -46887,6 +47139,7 @@
           "workspaces",
           "instance_halted",
           "home_layout",
+          "features",
           "hosting_subscription"
         ],
         "properties": {
@@ -46899,6 +47152,13 @@
                 "type": "null"
               }
             ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What this instance offers, among the features with a switch of their own (ADR-0157)."
           },
           "home_layout": {
             "type": "string",
@@ -47859,6 +48119,23 @@
           "user": {
             "type": "string",
             "description": "The account on the old server."
+          }
+        }
+      },
+      "NewAnswerLink": {
+        "type": "object",
+        "required": [
+          "expires_in_hours"
+        ],
+        "properties": {
+          "expires_in_hours": {
+            "type": "integer",
+            "format": "int64",
+            "description": "1 to 2160 hours (90 days)."
+          },
+          "whole": {
+            "type": "boolean",
+            "description": "Every question and answer of its conversation (the last 100), rather than this answer alone."
           }
         }
       },
@@ -55548,6 +55825,67 @@
             ],
             "format": "uuid",
             "description": "The space to share with (one the person belongs to, not as a viewer); without it, their\nonly such space. Ignored when `shared` is false: the document returns to their own space."
+          }
+        }
+      },
+      "SharedAnswer": {
+        "type": "object",
+        "description": "What a link shows.",
+        "required": [
+          "title",
+          "locale",
+          "exchanges",
+          "created_at",
+          "expires_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exchanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SharedExchange"
+            }
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "locale": {
+            "type": "string",
+            "description": "The language of whoever made it."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "SharedAnswerToken": {
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "SharedExchange": {
+        "type": "object",
+        "required": [
+          "question",
+          "answer"
+        ],
+        "properties": {
+          "answer": {
+            "type": "string",
+            "description": "Markdown, with its views: charts, tables, cards."
+          },
+          "question": {
+            "type": "string"
           }
         }
       },

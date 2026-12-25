@@ -85,6 +85,7 @@ see [your computer](computers.md#without-a-window).
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
 | `bragnan requests delete <id>` | deletes one for good, with its answer; asks first, unless `--yes` |
 | `bragnan requests helpers` | the helpers of a request and what each does; `--stop 3` stops the third alone |
+| `bragnan requests share` | a link that shows a copy of an answer to anyone who has it; `--whole`, `--days 30`; `requests links --stop` ends one |
 | `bragnan private` | your private conversations that are still there; `--delete <id>`, `--delete-all` |
 | `bragnan inbox` | what waits for your answer, settings people asked for, and what you did not read; `--answer` answers them |
 | `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |

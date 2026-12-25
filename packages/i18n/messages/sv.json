@@ -1780,7 +1780,10 @@
       "damaged_backup": "Denna säkerhetskopia är skadad: den kan inte återställas.",
       "backup_encrypted": "Denna säkerhetskopia är krypterad, och vad som öppnar den finns inte på denna server. Återställ den från servern.",
       "backup_no_checksum": "Denna säkerhetskopia har ingen kontrollsumma, så det går inte att veta att den är hel. Återställ den från servern.",
-      "backup_no_room": "Disken har för lite ledigt utrymme för att återställa denna säkerhetskopia säkert."
+      "backup_no_room": "Disken har för lite ledigt utrymme för att återställa denna säkerhetskopia säkert.",
+      "private": "En privat konversation delas inte: inget av den är avsett att finnas kvar.",
+      "no_answer": "Det finns inget svar att dela än.",
+      "too_many_links": "Du har redan många länkar. Stoppa en du inte längre behöver först."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -2234,7 +2237,23 @@
       "copied": "Kopierat.",
       "saved": "Bilden finns i dina nedladdningar.",
       "failed": "Det gick inte att kopiera. Markera texten och kopiera den själv.",
-      "asked": "Kopiera din förfrågan"
+      "asked": "Kopiera din förfrågan",
+      "share": "Dela via länk…"
+    },
+    "share": {
+      "title": "Dela via länk",
+      "intro": "Alla som har länken kan läsa svaret utan att ha ett konto.",
+      "copy": "Länken visar en kopia som görs nu. Vad du frågar senare finns inte med, och ingen kan skriva till Bragnan eller se ditt konto.",
+      "files": "Bilder, filer och vad dina anslutna tjänster visar ingår inte: deras namn eller beskrivning visas istället.",
+      "stop": "Du kan stoppa länken när som helst, här eller i Min Bragnan, Enheter. Kopian raderas då.",
+      "what": "Vad som ska delas",
+      "answer": "Detta svar",
+      "whole": "Hela konversationen",
+      "wholeHint": "De senaste {$sharedExchanges} frågorna i detta ämne, med deras svar. Läs dem igen innan du delar.",
+      "already": "Länkar till detta svar som fortfarande fungerar",
+      "mine": "Länkar till mina svar",
+      "mineIntro": "Var och en av dessa länkar visar en kopia av ett svar för alla som har den. Stoppa dem du inte längre behöver.",
+      "summary": "{count, plural, one {# svar} other {# svar}} · skapat {created} · stoppas {expires} · öppnat {opened, plural, one {# gång} other {# gånger}}"
     }
   },
   "thread": {
@@ -4879,6 +4898,12 @@
     "signIn": "{email} har redan ett konto här. Logga in och acceptera sedan inbjudan i Min Bragnan, Personer.",
     "otherAccount": "Denna inbjudan är för {email}. Logga ut och logga in med det kontot för att acceptera den.",
     "create": "Skapa mitt konto"
+  },
+  "shared": {
+    "title": "Ett delat svar",
+    "gone": "Denna länk fungerar inte längre: den har upphört, eller personen som skapade den har stoppat den.",
+    "when": "Delat {created}. Länken fungerar tills {expires}.",
+    "note": "Detta är en kopia av ett svar skrivet av en AI-assistent. Kontrollera vad som är viktigt innan du litar på det."
   },
   "sso": {
     "title": "Logga in med {name}",
@@ -9192,6 +9217,8 @@
       "file_delete": "Tog bort en fil",
       "file_link_create": "Skapade en delningslänk för en fil",
       "file_link_revoke": "Återkallade en delningslänk",
+      "answer_link_create": "Skapade en länk till ett svar",
+      "answer_link_stop": "Stoppade en länk till ett svar",
       "file_trash_empty": "Tömde papperskorgen",
       "instance_identity": "Ändrade instansens identitet",
       "invitation_accepted": "Accepterade en inbjudan",
@@ -11094,6 +11121,12 @@
         "value_on": "På: varje person kan ge ett program en API-token",
         "value_off": "Av: adressen svarar inte"
       },
+      "feature_answer_links": {
+        "name": "Dela ett svar via länk",
+        "about": "En knapp bredvid varje svar skapar en länk som visar en kopia av svaret, eller av hela konversationen, för alla som har länken, utan att de behöver ett konto. Det kräver en roll som får dela via länk.",
+        "value_on": "På: personer vars roll tillåter det kan skapa länkar",
+        "value_off": "Av: ingen länk skapas, och redan skapade länkar öppnar inget"
+      },
       "home_layout": {
         "name": "Layout för startsidan",
         "about": "Hur hemskärmen är ordnad, för den som inte valde något.",
@@ -11510,6 +11543,7 @@
       "web": "På webben",
       "work": "För att arbeta och skapa saker",
       "voice": "Röst",
+      "share": "Att dela",
       "access": "Från andra program"
     },
     "fixed": {

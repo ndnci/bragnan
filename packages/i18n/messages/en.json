@@ -1780,7 +1780,10 @@
       "damaged_backup": "This backup is damaged: it cannot be put back.",
       "backup_encrypted": "This backup is encrypted, and what opens it is not on this server. Restore it from the server.",
       "backup_no_checksum": "This backup has no checksum, so nothing says that it is whole. Restore it from the server.",
-      "backup_no_room": "The disk has too little room left to restore this backup safely."
+      "backup_no_room": "The disk has too little room left to restore this backup safely.",
+      "private": "A private conversation is not shared: nothing of it is meant to stay.",
+      "no_answer": "There is no answer to share yet.",
+      "too_many_links": "You have many links already. Stop one you no longer need first."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -2234,7 +2237,23 @@
       "copied": "Copied.",
       "saved": "The picture is in your downloads.",
       "failed": "Could not copy. Select the text and copy it by hand.",
-      "asked": "Copy your request"
+      "asked": "Copy your request",
+      "share": "Share by link…"
+    },
+    "share": {
+      "title": "Share by link",
+      "intro": "Anyone who has the link reads the answer, without an account.",
+      "copy": "The link shows a copy made now. What you ask later is not in it, and nobody can write to Bragnan or see your account.",
+      "files": "Pictures, files and what your connected services show are not included: their name or description is shown instead.",
+      "stop": "You can stop the link at any time, here or in My Bragnan, Devices. The copy is then deleted.",
+      "what": "What to share",
+      "answer": "This answer",
+      "whole": "The whole conversation",
+      "wholeHint": "The last {$sharedExchanges} questions of this topic, with their answers. Read them again before you share.",
+      "already": "Links to this answer that still work",
+      "mine": "Links to my answers",
+      "mineIntro": "Each of these links shows a copy of an answer to anyone who has it. Stop the ones you no longer need.",
+      "summary": "{count, plural, one {# answer} other {# answers}} · created {created} · stops on {expires} · opened {opened, plural, one {# time} other {# times}}"
     }
   },
   "thread": {
@@ -4879,6 +4898,12 @@
     "signIn": "{email} already has an account here. Sign in, then accept the invitation in My Bragnan, People.",
     "otherAccount": "This invitation is for {email}. Sign out and sign in with that account to accept it.",
     "create": "Create my account"
+  },
+  "shared": {
+    "title": "A shared answer",
+    "gone": "This link no longer works: it expired, or the person who made it stopped it.",
+    "when": "Shared on {created}. The link works until {expires}.",
+    "note": "This is a copy of an answer written by an AI assistant. Check what matters before you rely on it."
   },
   "sso": {
     "title": "Sign in with {name}",
@@ -9192,6 +9217,8 @@
       "file_delete": "Deleted a file",
       "file_link_create": "Created a share link for a file",
       "file_link_revoke": "Revoked a share link",
+      "answer_link_create": "Created a link to an answer",
+      "answer_link_stop": "Stopped a link to an answer",
       "file_trash_empty": "Emptied the trash",
       "instance_identity": "Changed the instance’s identity",
       "invitation_accepted": "Accepted an invitation",
@@ -11094,6 +11121,12 @@
         "value_on": "On: each person can give a program an API token",
         "value_off": "Off: the address does not answer"
       },
+      "feature_answer_links": {
+        "name": "Sharing an answer by link",
+        "about": "A button beside each answer makes a link that shows a copy of it, or of its whole conversation, to anyone who has the link, without an account. It needs a role that may share by link.",
+        "value_on": "On: people whose role allows it can make links",
+        "value_off": "Off: no link is made, and those already made open nothing"
+      },
       "home_layout": {
         "name": "Arrangement of the home screen",
         "about": "How the home screen is arranged, for who chose nothing.",
@@ -11510,6 +11543,7 @@
       "web": "On the web",
       "work": "To work and make things",
       "voice": "Voice",
+      "share": "To share",
       "access": "From other programs"
     },
     "fixed": {

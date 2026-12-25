@@ -516,6 +516,10 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/recent", get(routes::runs::recent))
         .route("/runs/{id}", get(routes::runs::get).delete(routes::runs::delete))
         .route("/runs/{id}/answer", get(routes::runs::copy_answer))
+        .route("/runs/{id}/links", post(routes::answer_links::create))
+        .route("/me/answer-links", get(routes::answer_links::list))
+        .route("/me/answer-links/{id}", delete(routes::answer_links::stop))
+        .route("/shared/answer", post(routes::answer_links::open))
         .route("/runs/{id}/picture", get(routes::runs::answer_picture))
         .route(
             "/runs/{id}/live",

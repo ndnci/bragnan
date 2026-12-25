@@ -27,6 +27,8 @@ pub struct MeDto {
     pub instance_halted: bool,
     /// The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`.
     pub home_layout: String,
+    /// What this instance offers, among the features with a switch of their own (ADR-0157).
+    pub features: Vec<String>,
     /// Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
     /// else is told, and an instance people host themselves has none.
     pub hosting_account_url: Option<String>,
@@ -221,14 +223,15 @@ impl From<Me> for MeDto {
                 .collect(),
             instance_halted: false,
             home_layout: bragnan_core::layouts::FIRST.into(),
+            features: Vec::new(),
             hosting_account_url: None,
             hosting_subscription: false,
         }
     }
 }
 
-/// Adds what is not in the profile: the kill-switch state, which lives with the agent runtime, and the
-/// hosting account, which only the owner pays for.
+/// Adds what is not in the profile: the kill-switch state, which lives with the agent runtime, what the
+/// instance offers, and the hosting account, which only the owner pays for.
 pub(crate) async fn with_halt_state(
     state: &AppState,
     scope: bragnan_db::Scope,
@@ -237,6 +240,7 @@ pub(crate) async fn with_halt_state(
     let mut tx = state.db.scoped(scope).await?;
     dto.instance_halted = policy::instance_halted(&mut tx).await?;
     dto.home_layout = state.cfg.home_layout.into();
+    dto.features = state.cfg.features.ids().map(str::to_owned).collect();
     if dto.role.key.as_deref() == Some("owner") {
         dto.hosting_account_url = state.cfg.cloud_account_url.clone();
         dto.hosting_subscription = state.cfg.cloud_subscription.is_some();

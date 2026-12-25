@@ -1,6 +1,7 @@
 //! Maintenance: purge expired/revoked sessions, used/expired bootstrap tokens, finished jobs past
 //! their retention period, budget holds left behind by interrupted runs and messages written in
-//! private mode after a day, old notifications and finished or abandoned OAuth sign-ins. Rolls up old model usage into daily totals. Idempotent by construction (pure deletes by age).
+//! private mode after a day, old notifications finished or abandoned OAuth sign-ins
+//! and links to answers that are over. Rolls up old model usage into daily totals. Idempotent by construction (pure deletes by age).
 
 use bragnan_db::sqlx;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
@@ -133,6 +134,10 @@ impl Handler for Purge {
                     .await
                     .map_err(|e| JobError::Retryable(e.to_string()))?
                     .rows_affected();
+            // Links to answers that are over, with the copy each held (ADR-0158).
+            let answer_links = bragnan_agent::answer_links::sweep(pool)
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             // Keys of imports over SSH that were never used (ADR-0057).
             let ssh_import_keys = bragnan_agent::imports::remote::expire(pool)
                 .await
@@ -152,6 +157,7 @@ impl Handler for Purge {
                 computer_orders,
                 notifications,
                 oauth_attempts,
+                answer_links,
                 ssh_import_keys,
                 "maintenance purge done"
             );

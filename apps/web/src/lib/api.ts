@@ -1188,6 +1188,37 @@ export function useRevokeApiToken() {
   });
 }
 
+// ── Links that show an answer (ADR-0158) ─────────────────────────────────────
+
+export type AnswerLink = Schemas["AnswerLink"];
+const answerLinkKeys = { all: ["answer-links"] as const };
+
+/** The links of the person that open; those of one request with `run`. */
+export function useAnswerLinks(run?: string) {
+  return useQuery({
+    queryKey: [...answerLinkKeys.all, run ?? null],
+    queryFn: () => unwrap(api.GET("/api/v1/me/answer-links", { params: { query: { run } } })),
+  });
+}
+
+export function useShareAnswer(run: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewAnswerLink"]) =>
+      unwrap(api.POST("/api/v1/runs/{id}/links", { params: { path: { id: run } }, body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: answerLinkKeys.all }),
+  });
+}
+
+export function useStopAnswerLink() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/me/answer-links/{id}", { params: { path: { id } } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: answerLinkKeys.all }),
+  });
+}
+
 // ── Two-step sign-in (B-008) ─────────────────────────────────────────────────
 
 export const twoFactorKeys = { status: ["two-factor"] as const };

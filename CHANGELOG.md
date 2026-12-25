@@ -12,6 +12,11 @@ its Conventional Commits.
 - **If you chose a model that ends, you are told in time**, with the one its service recommends when it names one, and the notification
   opens the screen where you change it. You are also told when a service takes a model out of its list without a word.
 
+### Sharing an answer
+- **A link that shows an answer, or the whole conversation, to someone without an account**, with its charts and tables. **Share by link…** is
+  beside the copy button. It shows a copy made at that moment, for 1 to 90 days or until you stop it, without your files nor what your
+  connected services show. In the terminal: `bragnan requests share`.
+
 ### Features, in one list
 - **Administration → Features** shows everything that can be on or off for everyone, with what it does, a search, and a switch. What
   needs more than a switch has the way to its screen, and what cannot be changed says why. In the terminal: `bragnan features`,

@@ -324,3 +324,69 @@ async fn a_program_made_for_a_model_talks_to_the_assistant() {
     assert!(asked[0].1.contains("You are in an editor."), "told once");
     assert_eq!(asked[1].1, "And once more");
 }
+
+#[tokio::test]
+async fn an_answer_is_shared_by_link_unless_it_is_off() {
+    let db = fresh_db().await;
+    let live = server(&db, &[]).await;
+    let app = live.service();
+    let ada = administrator(&app, &db).await;
+    let (_, me) = read(&app, &ada, "GET", "/api/v1/me", Value::Null).await;
+    assert_eq!(me["features"], json!(["answer_links"]), "{me}");
+
+    let (s, made) = read(&app, &ada, "POST", "/api/v1/runs", json!({ "text": "Say hello" })).await;
+    assert!(s.is_success(), "{made}");
+    let run = made["run"]["id"].as_str().unwrap().to_owned();
+    let working = worker(&db);
+    let links = format!("/api/v1/runs/{run}/links");
+    let wanted = json!({ "whole": true, "expires_in_hours": 24 });
+    let shared = loop {
+        let (s, said) = read(&app, &ada, "POST", &links, wanted.clone()).await;
+        if s == StatusCode::CREATED {
+            break said;
+        }
+        assert_eq!(s, StatusCode::CONFLICT, "not answered yet: {said}");
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    };
+    working.abort();
+    let url = shared["url"].as_str().unwrap();
+    let token = url.strip_prefix("http://localhost:3000/shared#").unwrap();
+
+    // Anyone who has it, without an account.
+    let anyone = Who::Program(String::new());
+    let open = || {
+        read(
+            &app,
+            &anyone,
+            "POST",
+            "/api/v1/shared/answer",
+            json!({ "token": token }),
+        )
+    };
+    let (s, shown) = open().await;
+    assert_eq!(s, StatusCode::OK, "{shown}");
+    assert_eq!(shown["exchanges"][0]["question"], "Say hello");
+    assert!(shown.get("run_id").is_none(), "nothing leads to the account");
+    let (_, mine) = read(
+        &app,
+        &ada,
+        "GET",
+        &format!("/api/v1/me/answer-links?run={run}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(mine[0]["opened"], 1, "{mine}");
+    assert!(!mine.to_string().contains(token), "the token is given once");
+
+    // Off, no link opens, and none is made; on again, it still opens.
+    turn(&app, &ada, "answer_links", false).await;
+    assert_eq!(open().await.0, StatusCode::NOT_FOUND);
+    let (s, _) = read(&app, &ada, "POST", &links, wanted).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    turn(&app, &ada, "answer_links", true).await;
+    assert_eq!(open().await.0, StatusCode::OK);
+    let one = format!("/api/v1/me/answer-links/{}", mine[0]["id"].as_str().unwrap());
+    let (s, _) = read(&app, &ada, "DELETE", &one, Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert_eq!(open().await.0, StatusCode::NOT_FOUND);
+}

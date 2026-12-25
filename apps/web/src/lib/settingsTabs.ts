@@ -106,7 +106,7 @@ export const settingsTabs: SettingsTab[] = [
     panel: "account",
     group: "you",
     icon: IconDevices,
-    search: ["settings.sessionsIntro", "settings.logout", "settings.revoke", "pairing"],
+    search: ["settings.sessionsIntro", "settings.logout", "settings.revoke", "pairing", "answer.share"],
   },
   { id: "people", panel: "account", group: "you", icon: IconUsers, search: ["people", "workspaces"] },
   { id: "support", panel: "account", group: "you", icon: IconLifebuoy, search: ["support"] },
@@ -267,7 +267,7 @@ export const settingsTabs: SettingsTab[] = [
     needs: "features",
     group: "accounts",
     icon: IconToggleRight,
-    search: ["features", "options.units.feature_openai_api"],
+    search: ["features", "options.units.feature_openai_api", "options.units.feature_answer_links"],
   },
   {
     id: "instance",

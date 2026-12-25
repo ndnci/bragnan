@@ -1780,7 +1780,10 @@
       "damaged_backup": "Bu yedek hasarlı: geri yüklenemiyor.",
       "backup_encrypted": "Bu yedek şifreli ve onu açan anahtar bu sunucuda değil. Sunucu üzerinden geri yükleyin.",
       "backup_no_checksum": "Bu yedeğin sağlama toplamı yok, bu nedenle eksiksiz olduğu bilinmiyor. Sunucu üzerinden geri yükleyin.",
-      "backup_no_room": "Bu yedeği güvenli bir şekilde geri yüklemek için diskte çok az yer kaldı."
+      "backup_no_room": "Bu yedeği güvenli bir şekilde geri yüklemek için diskte çok az yer kaldı.",
+      "private": "Özel bir konuşma paylaşılmaz: hiçbir şeyin kalması amaçlanmamıştır.",
+      "no_answer": "Henüz paylaşılacak bir cevap yok.",
+      "too_many_links": "Zaten çok fazla bağlantınız var. Önce ihtiyacınız olmayan birini durdurun."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -2234,7 +2237,23 @@
       "copied": "Kopyalandı.",
       "saved": "Resim indirilenlerinizde.",
       "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
-      "asked": "İsteğini kopyala"
+      "asked": "İsteğini kopyala",
+      "share": "Bağlantı ile paylaş…"
+    },
+    "share": {
+      "title": "Bağlantı ile paylaş",
+      "intro": "Bağlantıya sahip olan herkes, hesap açmadan cevabı okur.",
+      "copy": "Bağlantı, şimdi oluşturulan bir kopyayı gösterir. Daha sonra sorduklarınız buna dahil değildir ve hiç kimse Bragnan'a yazamaz veya hesabınızı göremez.",
+      "files": "Resimler, dosyalar ve bağlı hizmetlerinizin gösterdikleri dahil değildir: bunun yerine adları veya açıklamaları gösterilir.",
+      "stop": "Bağlantıyı istediğiniz zaman buradan veya Bragnan'ım, Cihazlar bölümünden durdurabilirsiniz. Kopya daha sonra silinir.",
+      "what": "Ne paylaşılacak",
+      "answer": "Bu cevap",
+      "whole": "Tüm konuşma",
+      "wholeHint": "Bu konunun son {$sharedExchanges} sorusu ve cevapları. Paylaşmadan önce tekrar okuyun.",
+      "already": "Bu cevaba hâlâ çalışan bağlantılar",
+      "mine": "Cevaplarıma bağlantılar",
+      "mineIntro": "Bu bağlantıların her biri, bir cevabın kopyasını sahip olan herkese gösterir. İhtiyacınız olmayanları durdurun.",
+      "summary": "{count, plural, one {# cevap} other {# cevap}} · {created} tarihinde oluşturuldu · {expires} tarihinde sona eriyor · {opened, plural, one {# kez} other {# kez}} açıldı"
     }
   },
   "thread": {
@@ -4879,6 +4898,12 @@
     "signIn": "{email} zaten burada bir hesaba sahip. Giriş yapın, ardından Bragnan'ım, Kişiler bölümünden daveti kabul edin.",
     "otherAccount": "Bu davet {email} içindir. Oturumu kapatın ve kabul etmek için o hesapla giriş yapın.",
     "create": "Hesabımı oluştur"
+  },
+  "shared": {
+    "title": "Paylaşılan bir cevap",
+    "gone": "Bu bağlantı artık çalışmıyor: süresi doldu veya oluşturan kişi durdurdu.",
+    "when": "{created} tarihinde paylaşıldı. Bağlantı {expires} tarihine kadar çalışır.",
+    "note": "Bu, bir yapay zeka asistanı tarafından yazılan bir cevabın kopyasıdır. Güvenmeden önce önemli olanı kontrol edin."
   },
   "sso": {
     "title": "{name} ile giriş yap",
@@ -9192,6 +9217,8 @@
       "file_delete": "Bir dosya silindi",
       "file_link_create": "Bir dosya için paylaşım bağlantısı oluşturuldu",
       "file_link_revoke": "Bir paylaşım bağlantısı iptal edildi",
+      "answer_link_create": "Bir cevaba bağlantı oluşturuldu",
+      "answer_link_stop": "Bir cevaba bağlantı durduruldu",
       "file_trash_empty": "Çöp kutusu boşaltıldı",
       "instance_identity": "Örneğin kimliği değiştirildi",
       "invitation_accepted": "Bir davet kabul edildi",
@@ -11094,6 +11121,12 @@
         "value_on": "Açık: her kişi bir programa bir API belirteci verebilir",
         "value_off": "Kapalı: adres yanıt vermez"
       },
+      "feature_answer_links": {
+        "name": "Cevabı bağlantı ile paylaşma",
+        "about": "Her cevabın yanındaki bir düğme, bağlantıya sahip olan herkese, hesap açmadan, cevabın veya tüm konuşmasının bir kopyasını gösteren bir bağlantı oluşturur. Bağlantı ile paylaşma izni olan bir role ihtiyaç duyar.",
+        "value_on": "Açık: rolü izin veren kişiler bağlantı oluşturabilir",
+        "value_off": "Kapalı: hiçbir bağlantı oluşturulmaz ve daha önce oluşturulanlar hiçbir şey açmaz"
+      },
       "home_layout": {
         "name": "Ana ekran düzeni",
         "about": "Hiçbir şey seçmeyenler için ana ekranın nasıl düzenlendiği.",
@@ -11510,6 +11543,7 @@
       "web": "Web'de",
       "work": "Çalışmak ve bir şeyler yapmak için",
       "voice": "Ses",
+      "share": "Paylaşmak",
       "access": "Diğer programlardan"
     },
     "fixed": {

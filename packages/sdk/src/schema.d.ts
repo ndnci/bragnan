@@ -5012,6 +5012,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/answer-links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAnswerLinks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/answer-links/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stops a link: it opens nothing any more, and what it showed is deleted. */
+        delete: operations["stopAnswerLink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/avatar": {
         parameters: {
             query?: never;
@@ -7468,6 +7501,26 @@ export interface paths {
         patch: operations["setRunLimits"];
         trace?: never;
     };
+    "/api/v1/runs/{id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Makes a link to the answer of a request, or to its whole conversation. It shows a copy made now, to anyone who has
+         *     it, until it expires or is stopped.
+         */
+        post: operations["shareAnswer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/live": {
         parameters: {
             query?: never;
@@ -7708,6 +7761,23 @@ export interface paths {
         get: operations["downloadSharedFile"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: what the link of this token shows. */
+        post: operations["openSharedAnswer"];
         delete?: never;
         options?: never;
         head?: never;
@@ -10096,6 +10166,31 @@ export interface components {
             html: string;
             markdown: string;
         };
+        /** @description A link to an answer, for the person who made it. */
+        AnswerLink: {
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: int32
+             * @description How many questions and answers it shows.
+             */
+            exchanges: number;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int32
+             * @description How many times it was opened.
+             */
+            opened: number;
+            /**
+             * Format: uuid
+             * @description The request whose answer it shows.
+             */
+            run_id: string;
+            title: string;
+        };
         AnswerProposal: {
             /** @description `false`: it goes on as before, and is never proposed again. */
             accept: boolean;
@@ -12471,6 +12566,11 @@ export interface components {
             kind: string;
             name: string;
         };
+        CreatedAnswerLink: {
+            link: components["schemas"]["AnswerLink"];
+            /** @description The address to give, shown once. */
+            url: string;
+        };
         CreatedApiToken: components["schemas"]["ApiToken"] & {
             /** @description Shown this once; send it as `Authorization: Bearer <token>`. */
             token: string;
@@ -14806,6 +14906,8 @@ export interface components {
         };
         MeDto: {
             agent?: components["schemas"]["AgentDto"] | null;
+            /** @description What this instance offers, among the features with a switch of their own (ADR-0157). */
+            features: string[];
             /** @description The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`. */
             home_layout: string;
             /**
@@ -15217,6 +15319,15 @@ export interface components {
             port?: number;
             /** @description The account on the old server. */
             user: string;
+        };
+        NewAnswerLink: {
+            /**
+             * Format: int64
+             * @description 1 to 2160 hours (90 days).
+             */
+            expires_in_hours: number;
+            /** @description Every question and answer of its conversation (the last 100), rather than this answer alone. */
+            whole?: boolean;
         };
         /** @description A saved login the automation may use without asking, on one site (ADR-0043). */
         NewAutomationSignIn: {
@@ -17956,6 +18067,25 @@ export interface components {
              *     only such space. Ignored when `shared` is false: the document returns to their own space.
              */
             workspace_id?: string | null;
+        };
+        /** @description What a link shows. */
+        SharedAnswer: {
+            /** Format: date-time */
+            created_at: string;
+            exchanges: components["schemas"]["SharedExchange"][];
+            /** Format: date-time */
+            expires_at: string;
+            /** @description The language of whoever made it. */
+            locale: string;
+            title: string;
+        };
+        SharedAnswerToken: {
+            token: string;
+        };
+        SharedExchange: {
+            /** @description Markdown, with its views: charts, tables, cards. */
+            answer: string;
+            question: string;
         };
         ShippedSkill: {
             category: string;
@@ -32717,6 +32847,55 @@ export interface operations {
             };
         };
     };
+    listAnswerLinks: {
+        parameters: {
+            query?: {
+                /** @description Only those of this request. */
+                run?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnswerLink"][];
+                };
+            };
+        };
+    };
+    stopAnswerLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setAvatar: {
         parameters: {
             query?: never;
@@ -38230,6 +38409,63 @@ export interface operations {
             };
         };
     };
+    shareAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewAnswerLink"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedAnswerLink"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     settleLiveView: {
         parameters: {
             query?: never;
@@ -38827,6 +39063,45 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openSharedAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SharedAnswerToken"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedAnswer"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -135,7 +135,8 @@
     "/setup",
     "/invite",
     "/import",
-    "/connect"
+    "/connect",
+    "/shared"
   ],
   "sections": {
     "general": "/account/general",
