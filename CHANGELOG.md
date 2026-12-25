@@ -14,6 +14,12 @@ its Conventional Commits.
   window closed too, and comes to the front when you call it. The phone app listens while it is on the screen: turn it on in its
   **Settings**.
 
+### Your computer
+- Once your assistant has looked at your screen, it uses the mouse and the keyboard of your computer, and no longer its own browser by
+  mistake. It also finds a computer by its name.
+- The app for computers takes a link to pair pasted in the place of the address, and no longer shows an old error under the next question.
+- On Linux without an icon by the clock, right-click Bragnan among your programs to open **Connections and options**.
+
 ### The home screen
 - **Seven arrangements of the home screen, for you to choose.** **My Bragnan → Profile → Arrangement of the home screen** opens a window with
   a picture of each, taken from the version you run, which opens as large as the screen, or a drawing if you prefer, a sentence, a search and filters. Nothing changes until you choose: yours stays the one you know.
