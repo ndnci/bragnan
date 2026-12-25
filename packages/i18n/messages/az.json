@@ -336,6 +336,7 @@
       "addressDomain": "E-poçt domeni",
       "apps": "Tətbiqlər",
       "kits": "Elmi dəstlər",
+      "features": "Xüsusiyyətlər",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Qoşulmuş xidmətlər",
@@ -11087,6 +11088,12 @@
         "build_work_mb": "Bir qurmanın disk sahəsi",
         "build_work_mbHint": "Qurma bitdikdə təmizlənir."
       },
+      "feature_openai_api": {
+        "name": "Digər tətbiqlər Bragnan ilə modelə olduğu kimi danışır",
+        "about": "OpenAI-nin danışdığı kimi danışan bir ünvan: bir redaktor, söhbət tətbiqi və ya model üçün hazırlanmış skript öz mesajlarını Bragnan-a göndərir, Bragnan isə bildiyi və edə bildiyi şeylərlə cavab verir. Hər proqramın, onun adından hərəkət etdiyi şəxsin API tokeninə ehtiyacı var.",
+        "value_on": "Açıq: hər bir şəxs proqrama API token verə bilər",
+        "value_off": "Bağlı: ünvan cavab vermir"
+      },
       "home_layout": {
         "name": "Ana ekranın tənzimlənməsi",
         "about": "Ana ekranın necə təşkil edildiyi, heç nə seçməyənlər üçün.",
@@ -11480,6 +11487,45 @@
       "both": "{amount}-ə qədər, {time} müddətinə",
       "budgetAbout": "Bu sorğunun nə qədər xərcləyə biləcəyi və nə qədər işləyə biləcəyi. Dəyişdirmək üçün basın.",
       "budgetRemove": "Öz büdcəsi olmadan"
+    }
+  },
+  "features": {
+    "title": "Bu Bragnan nə edə bilər",
+    "intro": "Burada hər kəs üçün açılıb bağlana bilən hər şey. Bağladığınız şey hər kəs üçün yox olur, lakin onun məlumatları qalır. Bragnan nəyin bağlı olduğunu bilir və bir sorğu buna ehtiyac duyduqda onu təklif edir.",
+    "search": "Xüsusiyyət axtar",
+    "none": "Heç bir xüsusiyyət uyğun gəlmir.",
+    "filter": "Göstər",
+    "all": "Hamısı",
+    "on": "Açıq",
+    "off": "Bağlı",
+    "details": "Parametrlər",
+    "setUp": "Qur",
+    "experimental": "Eksperimental",
+    "experimentalInfo": "Bragnan-ı hazırlayan insanlar hələ onu real şəkildə sınaqdan keçirə bilməyiblər. Siz istəyənə qədər bağlıdır. Gördüklərinizi onlara deyin.",
+    "sensitive": "Həssas",
+    "sensitiveInfo": "O, içəri bir yol açır və ya bir şeyin çıxmasına imkan verir. Bragnan onu heç vaxt söhbətdən açmır: siz burada açırsınız.",
+    "turnedOn": "{name}: açıq",
+    "turnedOff": "{name}: bağlı",
+    "groups": {
+      "web": "Vebdə",
+      "work": "İşləmək və şeylər yaratmaq üçün",
+      "voice": "Səs",
+      "access": "Digər proqramlardan"
+    },
+    "fixed": {
+      "elsewhere": "Öz ekranında qurulub.",
+      "no_sandbox": "O, kod qum qutusuna ehtiyac duyur, bu serverdə hələ yoxdur.",
+      "not_offered": "Bu serverin kod qum qutusu hələ onu təklif etmir.",
+      "server": "Bu serveri kim idarə edirsə, o qərar verir.",
+      "role": "Rolunuz onu dəyişməyə icazə vermir."
+    },
+    "voice": {
+      "name": "Bu serverdə nitq",
+      "about": "İnsanların dedikləri və ucadan oxunanlar brauzerdən keçmək əvəzinə bu serverdə qalır. Səs onsuz da işləyir."
+    },
+    "openai_api": {
+      "how": "Proqramda “OpenAI uyğun” xidməti seçin, sonra bu ünvanı, {model} modelini və bir API tokenini verin.",
+      "token": "API tokeni yarat"
     }
   },
   "kits": {

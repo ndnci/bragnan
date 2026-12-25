@@ -83,6 +83,7 @@ import { ServerWorkSettings } from "./ServerWorkSettings";
 import { SubscriptionSettings } from "./SubscriptionSettings";
 import { SupportSettings } from "./SupportSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
+import { FeaturesSettings } from "./FeaturesSettings";
 import { GithubAppSettings, GithubSettings } from "./GithubSettings";
 import { PanelSkeleton } from "./ui";
 import { Select } from "../Select";
@@ -132,6 +133,7 @@ export const sections: Record<string, React.ComponentType> = {
   memory: EmbeddingsSettings,
   apps: AppsSettings,
   kits: KitsSettings,
+  features: FeaturesSettings,
   services: ServicesSettings,
   chatApps: ChatAppsSettings,
   githubApp: GithubAppSettings,

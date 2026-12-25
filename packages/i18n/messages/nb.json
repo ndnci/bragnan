@@ -336,6 +336,7 @@
       "addressDomain": "E-postdomene",
       "apps": "Apper",
       "kits": "Vitenskapskit",
+      "features": "Funksjoner",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Tilkoblede tjenester",
@@ -11087,6 +11088,12 @@
         "build_work_mb": "Diskplass for en bygging",
         "build_work_mbHint": "Tømmes når byggingen er ferdig."
       },
+      "feature_openai_api": {
+        "name": "Andre programmer snakker med Bragnan som til en modell",
+        "about": "En adresse som snakker slik OpenAI gjør: et redigeringsprogram, en chatteapp eller et skript laget for en modell sender meldingene sine til Bragnan, som svarer med det den vet og kan gjøre. Hvert program trenger et API-token til personen det handler for.",
+        "value_on": "På: hver person kan gi et program et API-token",
+        "value_off": "Av: adressen svarer ikke"
+      },
       "home_layout": {
         "name": "Oppstilling av startskjermen",
         "about": "Hvordan startskjermen er arrangert, for de som ikke valgte noe.",
@@ -11480,6 +11487,45 @@
       "both": "Opptil {amount}, i {time}",
       "budgetAbout": "Hva denne forespørselen kan bruke og hvor lenge den kan jobbe. Trykk for å endre.",
       "budgetRemove": "Uten eget budsjett"
+    }
+  },
+  "features": {
+    "title": "Hva denne Bragnan kan gjøre",
+    "intro": "Alt som kan slås på eller av for alle her. Det du slår av forsvinner for alle, og dataene blir værende. Bragnan vet hva som er av, og foreslår det når en forespørsel trenger det.",
+    "search": "Søk etter en funksjon",
+    "none": "Ingen funksjoner samsvarer.",
+    "filter": "Vis",
+    "all": "Alle",
+    "on": "På",
+    "off": "Av",
+    "details": "Innstillinger",
+    "setUp": "Sett opp",
+    "experimental": "Eksperimentell",
+    "experimentalInfo": "De som lager Bragnan har ikke kunnet prøve den på ordentlig ennå. Den er av inntil du vil ha den. Fortell dem hva du ser.",
+    "sensitive": "Sensitiv",
+    "sensitiveInfo": "Den åpner en vei inn, eller slipper noe ut. Bragnan slår den aldri på fra en samtale: det gjør du, her.",
+    "turnedOn": "{name}: på",
+    "turnedOff": "{name}: av",
+    "groups": {
+      "web": "På nettet",
+      "work": "For å jobbe og lage ting",
+      "voice": "Stemme",
+      "access": "Fra andre programmer"
+    },
+    "fixed": {
+      "elsewhere": "Den er satt opp på sin egen skjerm.",
+      "no_sandbox": "Den trenger kodesandkassen, som denne serveren ikke har ennå.",
+      "not_offered": "Kodesandkassen på denne serveren tilbyr den ikke ennå.",
+      "server": "Den som kjører denne serveren bestemmer det.",
+      "role": "Rollen din lar deg ikke endre det."
+    },
+    "voice": {
+      "name": "Tale på denne serveren",
+      "about": "Det folk sier og det som leses høyt blir værende på denne serveren, i stedet for å gå gjennom nettleseren deres. Tale fungerer uten det."
+    },
+    "openai_api": {
+      "how": "I programmet velger du en «OpenAI-kompatibel» tjeneste, og gir deretter denne adressen, modellen {model} og et API-token.",
+      "token": "Lag et API-token"
     }
   },
   "kits": {

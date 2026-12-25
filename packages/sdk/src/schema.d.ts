@@ -545,6 +545,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/features": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listInstanceFeatures"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/features/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Turns a feature on or off for everyone, wherever its switch is. 409 when it has none, or when it is not the
+         *     administrator's to move (`fixed` says why).
+         */
+        put: operations["setInstanceFeature"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/github": {
         parameters: {
             query?: never;
@@ -6294,6 +6330,42 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listOAuthProviders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/openai/chat/completions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The answer of the assistant to the last message, whole or as it is written (`stream`), as OpenAI writes it. The
+         *     only model is `bragnan`. Functions and pictures are refused; the other options of a model change nothing.
+         */
+        post: operations["openaiChatCompletions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/openai/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["openaiModels"];
         put?: never;
         post?: never;
         delete?: never;
@@ -12851,6 +12923,11 @@ export interface components {
              */
             accept: boolean;
         };
+        /**
+         * @description Why a feature is not turned on or off from the list.
+         * @enum {string}
+         */
+        FeatureFixed: "elsewhere" | "no_sandbox" | "not_offered" | "server" | "role";
         /** @description A request to the administrators. */
         FeatureRequest: {
             /** Format: date-time */
@@ -13717,6 +13794,23 @@ export interface components {
              *     sign-on provider: they move with the main domain.
              */
             sign_in_paths: string[];
+        };
+        InstanceFeature: {
+            /** @description It could not be tried for real by those who made it. */
+            experimental: boolean;
+            fixed?: components["schemas"]["FeatureFixed"] | null;
+            /** @description The part of the list it is in: `web`, `work`, `voice` or `access`. */
+            group: string;
+            /** @description One of `contracts/features.json`. */
+            id: string;
+            on: boolean;
+            /** @description The section of Administration that has its details. */
+            section: string;
+            /** @description It opens a way in, or lets something out. */
+            sensitive: boolean;
+        };
+        InstanceFeatureInput: {
+            on: boolean;
         };
         /** @description The server is about to stop: what is under way finishes, and nothing else starts. */
         InstanceMaintenance: {
@@ -21043,6 +21137,82 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listInstanceFeatures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceFeature"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setInstanceFeature: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstanceFeatureInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceFeature"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35478,6 +35648,68 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Problem"];
                 };
+            };
+        };
+    };
+    openaiChatCompletions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `model`, `messages` and `stream`, as OpenAI writes them */
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description The answer, or its pieces as server-sent events */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Something of the request is not possible here */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description An administrator has not turned it on, or another model was asked for */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    openaiModels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The list of models, as OpenAI writes it: `bragnan` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description An administrator has not turned it on */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

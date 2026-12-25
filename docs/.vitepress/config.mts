@@ -99,6 +99,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Science kits", link: "/operations/kits" },
         { text: "Training services", link: "/operations/training" },
         { text: "Voice", link: "/operations/voice" },
+        { text: "Bragnan in other programs", link: "/operations/openai-address" },
         { text: "Models on your server", link: "/operations/local-models" },
         { text: "Addresses on your domain", link: "/operations/own-addresses" },
         { text: "Local embeddings", link: "/operations/local-embeddings" },

@@ -7,6 +7,7 @@
 use bragnan_core::access::{Capabilities, Capability};
 use bragnan_core::app_links;
 use bragnan_core::error::Error;
+use bragnan_core::features;
 use bragnan_db::{Db, Tx, db_err, sqlx};
 
 use crate::feature_requests::{self, Feature, Here, Setup};
@@ -27,6 +28,8 @@ pub enum Needs {
     ChatApp,
     /// A part of the instance that no request asks for by itself, but that changes what Bragnan does.
     Part(Part),
+    /// A feature with a switch of its own (ADR-0157), by its name in `contracts/features.json`.
+    Switch(&'static str),
 }
 
 /// A part of the instance an administrator sets up or installs, besides [`Feature`].
@@ -260,6 +263,7 @@ pub const THINGS: &[Thing] = &[
     thing("Speech on this server", "/account/voice", "The voice service: what is said and read aloud stays on this server, instead of the speech of the browser. Voice works without it.").needs(Needs::Feature(Feature::Voice)),
     thing("Terminal", "/account/sessions", "`bragnan` on the person's own computer (Linux, macOS), paired with a code: talk, `bragnan ask` with what a pipe gives, approvals, files (`bragnan files edit` opens their editor), tasks, memory, their settings and, for administrators, those of the instance (`bragnan admin set`). `bragnan places` says what does the same as each screen, `bragnan api` reaches all the rest. Guide: Bragnan in a terminal."),
     thing("API and server commands", "/account/security", "API tokens let a program use Bragnan as the person; another `bragnan`, inside the server's container, administers the server."),
+    thing("Other programs talk to Bragnan like to a model", "/admin/features", "An address that speaks the way OpenAI's does: a program made for a model (an editor, a chat app, a script) sends its messages to Bragnan, which answers with what it knows and can do. The person gives the program the address of this Bragnan followed by /api/v1/openai and an API token made in My Bragnan, Security. Off until an administrator turns it on.").needs(Needs::Switch("openai_api")).role(Capability::Ask),
     thing("Notifications", "/account/notifications", "On browsers and phones, by email or in a chat app, with quiet hours and a daily digest."),
     // Everyone.
     thing("Shared spaces", "/account/people", "Workspaces shared with other people of this Bragnan: files, tasks, knowledge."),
@@ -279,6 +283,7 @@ pub const THINGS: &[Thing] = &[
     thing("Apps for everyone", "/admin/apps", "Which apps people may install, and those everybody has.").role(Capability::Apps),
     thing("The server's GitHub app", "/admin/github-app", "Lets people connect their GitHub account to Bragnan.").role(Capability::Connections),
     thing("Administration", "/admin", "Accounts, roles, shared models, limits, the server's parts.").role(Capability::Server),
+    thing("Features", "/admin/features", "Everything that can be turned on or off here, in one list: what each does, whether it is on, and the way to its details. Some are off until an administrator wants them, because they open a way in or were not tried for real.").role(Capability::Features),
     thing("How free Bragnan is", "/admin/autonomy", "Careful, free for administrators, or free: what it does without asking, for whom, and what always asks.").role(Capability::Features),
     thing("Models on this server", "/admin/local-models", "Installs, downloads and removes models that run on this server, without a provider.").needs(Needs::Part(Part::LocalModels)).role(Capability::Models),
     thing("Backups and optional parts", "/admin/server", "Backups now or every night, which ones are kept, going back to one for everybody, antivirus, voice, code sandbox, email addresses, how much memory each service of Bragnan may take, restarting Bragnan or the server itself. Only a person can restore a backup, change that memory or restart either, from that screen.").role(Capability::Server),
@@ -296,6 +301,8 @@ pub enum State {
     Off(Feature),
     /// A part an administrator has not set up or installed.
     NotSetUp(Part),
+    /// Its own switch is off (ADR-0157).
+    SwitchedOff(&'static str),
     /// Nothing of theirs is connected.
     NotConnected,
     /// This instance does not have it.
@@ -334,6 +341,8 @@ impl Person<'_> {
             Needs::ChatApp => State::NotConnected,
             Needs::Part(p) if self.parts.has(p) => State::Ready,
             Needs::Part(p) => State::NotSetUp(p),
+            Needs::Switch(id) if self.here.setup.switches.has(id) => State::Ready,
+            Needs::Switch(id) => State::SwitchedOff(id),
         }
     }
 
@@ -372,6 +381,16 @@ impl Person<'_> {
                 }
                 None => "not set up; an administrator does it in Administration".to_owned(),
             },
+            State::SwitchedOff(id) => format!(
+                "off; when they want it, call propose_setting `{}{id}` with `value` set to `on`, at once: the \
+                 card is the question{}",
+                features::SETTING,
+                if self.has.has(Capability::Features) {
+                    ", and this person, an administrator, answers it"
+                } else {
+                    ", and the administrators answer it"
+                }
+            ),
             State::NotConnected => match t.needs {
                 Needs::ChatApp => format!(
                     "this person linked no chat yet ({} available here)",
@@ -477,7 +496,7 @@ impl Person<'_> {
                 State::Ready => ready.push(link(t)),
                 State::NotConnected if about == About::Instance => ready.push(link(t)),
                 State::NotConnected => not.push(format!("{} (nothing connected yet)", link(t))),
-                State::Off(_) | State::NotSetUp(_) | State::Absent => {
+                State::Off(_) | State::NotSetUp(_) | State::SwitchedOff(_) | State::Absent => {
                     let known = known_to(t.path, self.has);
                     let how = if known && t.path.starts_with("/admin") {
                         "not set up yet, on that screen"

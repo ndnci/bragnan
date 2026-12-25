@@ -336,6 +336,10 @@ pub struct Config {
     /// How the installer was told to arrange the home screen (`BRAGNAN_INSTALL_LAYOUT`, ADR-0156): the setting
     /// `home_layout` starts from it when the first account is made, and is changed in Administration afterwards.
     pub install_layout: Option<&'static str>,
+    /// The features the installer was told to turn on, or off with a dash (`BRAGNAN_INSTALL_FEATURES`, such as
+    /// `browser,-wake_phrase`; ADR-0157): moved once, when the first account is made. One this version does not know
+    /// is left out: an instance starts all the same.
+    pub install_features: Vec<(String, bool)>,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `mode`, `off`, `propose`, `apply` or `all`).
     pub learning: LearningRule,
     /// Whether requests are filed under topics by themselves, for who chose nothing.
@@ -349,6 +353,8 @@ pub struct Config {
     pub private_listed: bool,
     /// Whether people may have their devices listen for a phrase (`BRAGNAN_WAKE_PHRASE`, `on` or `off`).
     pub wake_phrase: bool,
+    /// The features with a switch of their own that are on (`BRAGNAN_FEATURE_*`, `on` or `off`, ADR-0157).
+    pub features: crate::features::On,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -1463,6 +1469,26 @@ impl Config {
                 reason: format!("must be one of {}", crate::layouts::LAYOUTS.join(", ")),
             })?),
         };
+        let mut install_features = Vec::new();
+        for name in get("BRAGNAN_INSTALL_FEATURES")
+            .unwrap_or_default()
+            .split(',')
+            .map(str::trim)
+            .filter(|n| !n.is_empty())
+        {
+            let (id, on) = match name.strip_prefix('-') {
+                Some(id) => (id, false),
+                None => (name, true),
+            };
+            if id.is_empty() || id.len() > 40 || !id.bytes().all(|b| b.is_ascii_lowercase() || b == b'_') {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_INSTALL_FEATURES",
+                    reason: "must be names of features separated by commas, such as browser,-wake_phrase"
+                        .into(),
+                });
+            }
+            install_features.push((id.to_owned(), on));
+        }
         let learning = match get("BRAGNAN_LEARNING").as_deref().map(str::trim) {
             None | Some("") => LearningRule::ByMode,
             Some(value) => LearningRule::parse(value).ok_or_else(|| ConfigError::Invalid {
@@ -1511,6 +1537,10 @@ impl Config {
                 });
             }
         };
+        let features = crate::features::On::read(&get).map_err(|variable| ConfigError::Invalid {
+            key: "BRAGNAN_FEATURE_*",
+            reason: format!("{variable} must be on or off"),
+        })?;
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -1814,12 +1844,14 @@ impl Config {
             install_memory_search,
             install_browser,
             install_layout,
+            install_features,
             learning,
             topics,
             home_layout,
             private_hours,
             private_listed,
             wake_phrase,
+            features,
             requests: RequestLimits::from_env(&get)?,
             updates,
             auto_updates,
@@ -4061,6 +4093,27 @@ mod tests {
             Some("classic")
         );
         assert!(chosen("upside-down").is_err());
+    }
+
+    #[test]
+    fn the_installer_says_which_features_are_on_or_off() {
+        let chosen = |value: &str| {
+            cfg(&[
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_INSTALL_FEATURES", value),
+            ])
+            .map(|c| c.install_features)
+        };
+        assert!(chosen("").unwrap_or_else(|e| panic!("{e}")).is_empty());
+        assert_eq!(
+            chosen(" browser, -wake_phrase,").unwrap_or_else(|e| panic!("{e}")),
+            [("browser".to_owned(), true), ("wake_phrase".to_owned(), false)]
+        );
+        // One of another version does not keep the instance from starting.
+        assert!(chosen("teleport").is_ok());
+        assert!(chosen("browser;rm").is_err());
+        assert!(chosen("-").is_err());
     }
 
     #[test]

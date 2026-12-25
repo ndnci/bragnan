@@ -252,6 +252,8 @@ pub fn router(state: AppState) -> Router {
                 .get(routes::mcp::not_allowed)
                 .delete(routes::mcp::not_allowed),
         )
+        .route("/openai/models", get(routes::openai::models))
+        .route("/openai/chat/completions", post(routes::openai::chat))
         .route(
             "/apps/{app_id}/secrets/{name}",
             axum::routing::put(routes::apps::set_secret).delete(routes::apps::clear_secret),
@@ -562,6 +564,8 @@ pub fn router(state: AppState) -> Router {
             "/admin/sandbox",
             get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
         )
+        .route("/admin/features", get(routes::features::get_all))
+        .route("/admin/features/{id}", put(routes::features::put_one))
         .route(
             "/admin/autonomy",
             get(routes::autonomy::get_settings).put(routes::autonomy::set_settings),

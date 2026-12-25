@@ -199,6 +199,13 @@ Science kits for the workshop (docs/operations/kits.md), none by default
                         medicine, maps, finance, optimisation, astronomy, signal, writing
   --no-kits             do not ask
 
+What Bragnan can do for everyone (docs/operations/settings.md)
+  --features LIST       on from the start, such as browser,workshop
+  --no-features LIST    off from the start, such as wake_phrase
+                        Names: internet, browser, workshop, app_builds, wake_phrase, openai_api
+                        With a terminal a first install shows them to tick. Changed in
+                        Administration, Features
+
 The assistant's browser (docs/operations/sandbox.md, The browser)
   --browser NAME        auto: the one that suits this server's memory (the default)
                         full: a complete Chromium    light: Chromium without a window
@@ -249,11 +256,19 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION=""
-LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-" INSTALL_BROWSER="" INSTALL_LAYOUT=""
+LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-" INSTALL_BROWSER="" INSTALL_LAYOUT="" INSTALL_FEATURES="" INSTALL_NO_FEATURES=""
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
 # The browsers of contracts/browser-engines.json, and the memory from which the complete one suits a server.
 BROWSERS="auto full light chrome text"
+# What is on or off for everyone (contracts/features.json; a test of the agent checks the list): its id, how an
+# instance starts, what it needs, its marks, its name and what it does.
+FEATURES="internet|off|sandbox||Internet access for programs|Programs in the sandbox may reach the sites it allows
+browser|off|sandbox||Browser|Bragnan opens, reads and uses web pages
+workshop|off|sandbox||Workshop|A space of each person where Bragnan installs software and keeps it
+app_builds|off|sandbox||Apps in Rust|Bragnan also builds apps in Rust, which takes a large image
+wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if their owner turns it on
+openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts"
 # How the home screen can be arranged (contracts/layouts.json).
 # <layouts> written by scripts/layout-art.mjs
 LAYOUTS="presence presence-thread presence-wide classic workbench workbench-flow focus"
@@ -531,6 +546,8 @@ while [ $# -gt 0 ]; do
     --mode) need_value "$@"; INSTALL_MODE="${2//-/_}"; shift ;;
     --kits) need_value "$@"; INSTALL_KITS="${2//,/ }"; shift ;;
     --no-kits) INSTALL_KITS="" ;;
+    --features) need_value "$@"; INSTALL_FEATURES="${2//,/ }"; shift ;;
+    --no-features) need_value "$@"; INSTALL_NO_FEATURES="${2//,/ }"; shift ;;
     --browser) need_value "$@"; INSTALL_BROWSER="$2"; shift ;;
     --layout) need_value "$@"; INSTALL_LAYOUT="$2"; shift ;;
     --manager) MANAGER=1 ;;
@@ -561,6 +578,10 @@ if [ "$INSTALL_KITS" != - ]; then
     [[ " $KITS " == *" $kit "* ]] || die "--kits takes names among: ${KITS// /, }"
   done
 fi
+for feature in $INSTALL_FEATURES $INSTALL_NO_FEATURES; do
+  grep -q "^$feature|" <<<"$FEATURES" ||
+    die "--features and --no-features take names among: $(cut -d"|" -f1 <<<"$FEATURES" | paste -sd, | sed "s/,/, /g")"
+done
 [ -z "$INSTALL_BROWSER" ] || [[ " $BROWSERS " == *" $INSTALL_BROWSER "* ]] ||
   die "--browser takes one of: ${BROWSERS// /, }"
 [ -z "$INSTALL_LAYOUT" ] || [[ " $LAYOUTS " == *" $INSTALL_LAYOUT "* ]] ||
@@ -647,6 +668,7 @@ cleanup() {
     record_backup false 0 false
   fi
   quiet_over
+  tty_back
   [ -z "$TMP" ] || rm -rf "$TMP"
   # The copy that a piped run downloaded (see the top): it has been placed in the install by now.
   if [ -n "${BRAGNAN_INSTALLER_REEXEC:-}" ] && [ "$(dirname "$SCRIPT_DIR")" = "$(dirname "$(mktemp -u)")" ]; then
@@ -2648,6 +2670,120 @@ kits() { # fresh: 1 on a first install, which may ask
   info "kits installed in the background after the first account: ${INSTALL_KITS// /, }"
 }
 
+# What this Bragnan can do for everyone (ADR-0157): what is on from the start, or a list to tick. Only the first
+# account reads the answer; afterwards it is in Administration, Features.
+F_ID=() F_ON=() F_FIRST=() F_NAME=() F_ABOUT=()
+features() { # fresh: 1 on a first install, which may ask
+  local id on needs marks name about i out=""
+  if [ "$1" = 0 ]; then
+    [ -z "$INSTALL_FEATURES$INSTALL_NO_FEATURES" ] ||
+      warn "--features and --no-features are for a first install: change them in Administration, Features"
+    return 0
+  fi
+  while IFS='|' read -r id on needs marks name about; do
+    if [ "$needs" = sandbox ] && [ "$SANDBOX_ON" = 0 ]; then
+      [[ " $INSTALL_FEATURES " != *" $id "* ]] || warn "$id runs in the code sandbox, which is off: it is left out"
+      continue
+    fi
+    F_ID+=("$id") F_FIRST+=("$on") F_ABOUT+=("$about") F_NAME+=("$name${marks:+ ($marks)}")
+    if [[ " $INSTALL_FEATURES " == *" $id "* ]]; then
+      on=on
+    elif [[ " $INSTALL_NO_FEATURES " == *" $id "* ]]; then
+      on=off
+    fi
+    F_ON+=("$on")
+  done <<<"$FEATURES"
+  if [ -z "$INSTALL_FEATURES$INSTALL_NO_FEATURES" ] && can_ask; then
+    step "What Bragnan can do"
+    say "  What is safe and needs nothing is on from the start. What opens a way in, or takes room on this"
+    say "  server, waits for you. Everything can be changed later in Administration, Features."
+    say "  1. Keep the choices of Bragnan"
+    say "  2. Choose from the list"
+    while :; do
+      ask "  Your choice (1 or 2)" 1
+      case "$REPLY" in 1 | 2) break ;; esac
+    done
+    if [ "$REPLY" = 2 ]; then tick_features || number_features; fi
+  fi
+  for i in "${!F_ID[@]}"; do
+    [ "${F_ON[i]}" != "${F_FIRST[i]}" ] || continue
+    if [ "${F_ON[i]}" = on ]; then out="$out,${F_ID[i]}"; else out="$out,-${F_ID[i]}"; fi
+  done
+  [ -n "$out" ] || return 0
+  env_put BRAGNAN_INSTALL_FEATURES "${out#,}"
+}
+
+toggle_feature() { # index
+  if [ "${F_ON[$1]}" = on ]; then F_ON[$1]=off; else F_ON[$1]=on; fi
+}
+
+draw_features() { # first shown, how many, the one under the cursor, columns
+  local i mark here
+  for ((i = $1; i < $1 + $2; i++)); do
+    mark=" " here=" "
+    [ "${F_ON[i]}" = off ] || mark="x"
+    [ "$i" != "$3" ] || here=">"
+    # shellcheck disable=SC2059 # the colours are in the format
+    printf "\r  $([ "$here" = " " ] || printf '%s' "$B")%s\033[K$N\n" "$(cut -c "1-$(($4 - 4))" <<<"$here [$mark] ${F_NAME[i]}")"
+    printf '\r  %s%s%s\033[K\n' "$D" "$(cut -c "1-$(($4 - 4))" <<<"      ${F_ABOUT[i]}")" "$N"
+  done
+  printf '\r  %s\033[K\n' "$(cut -c "1-$(($4 - 4))" <<<"$((${3} + 1)) of ${#F_ID[@]}. Up and down to move, Space to tick, Enter to go on")"
+}
+
+tick_features() { # no when this terminal cannot draw it
+  local size rows cols shown first=0 at=0 k more
+  case "${TERM:-dumb}" in dumb | unknown) return 1 ;; esac
+  size="$(stty size </dev/tty 2>/dev/null)" || return 1
+  read -r rows cols <<<"$size"
+  [ "${rows:-0}" -ge 10 ] && [ "${cols:-0}" -ge 40 ] || return 1
+  shown=$(((rows - 3) / 2))
+  [ "$shown" -le "${#F_ID[@]}" ] || shown="${#F_ID[@]}"
+  TTY_WAS="$(stty -g </dev/tty)"
+  stty -echo -icanon min 1 time 0 </dev/tty
+  printf '\n\033[?25l' >/dev/tty
+  while :; do
+    [ "$at" -ge "$first" ] || first="$at"
+    [ "$at" -lt $((first + shown)) ] || first=$((at - shown + 1))
+    draw_features "$first" "$shown" "$at" "$cols" >/dev/tty
+    IFS= read -r -s -n 1 -d '' k </dev/tty || k=$'\n'
+    if [ "$k" = $'\033' ]; then
+      IFS= read -r -s -n 2 -t 1 -d '' more </dev/tty || more=""
+      k="$k$more"
+    fi
+    case "$k" in
+      $'\n' | $'\r') break ;;
+      ' ') toggle_feature "$at" ;;
+      $'\033[A' | $'\033OA' | k) at=$(((at - 1 + ${#F_ID[@]}) % ${#F_ID[@]})) ;;
+      $'\033[B' | $'\033OB' | j) at=$(((at + 1) % ${#F_ID[@]})) ;;
+    esac
+    printf '\033[%dA' $((shown * 2 + 1)) >/dev/tty
+  done
+  tty_back
+}
+
+TTY_WAS=""
+tty_back() { # the terminal as it was before the list
+  [ -n "$TTY_WAS" ] || return 0
+  stty "$TTY_WAS" </dev/tty 2>/dev/null || true
+  printf '\033[?25h' >/dev/tty 2>/dev/null || true
+  TTY_WAS=""
+}
+
+number_features() { # the same without drawing: numbers change what they name
+  local i n
+  while :; do
+    for i in "${!F_ID[@]}"; do
+      say "  $((i + 1)). [$([ "${F_ON[i]}" = on ] && printf x || printf ' ')] ${F_NAME[i]}"
+      say "         ${F_ABOUT[i]}"
+    done
+    ask "  Numbers to change, separated by spaces, or Enter to go on" ""
+    [ -n "$REPLY" ] || return 0
+    for n in $REPLY; do
+      if [[ "$n" =~ ^[0-9]{1,3}$ ]] && [ "$n" -ge 1 ] && [ "$n" -le "${#F_ID[@]}" ]; then toggle_feature "$((n - 1))"; fi
+    done
+  done
+}
+
 about_browser() { # what the question says of each
   case "$1" in
     auto) printf 'Automatic, recommended: the %s suits this server' "$2" ;;
@@ -2892,6 +3028,7 @@ cmd_install() {
   count_installs "$fresh"
   models "$fresh"
   autonomy "$fresh"
+  features "$fresh"
   browser "$fresh"
   layout "$fresh"
   kits "$fresh"

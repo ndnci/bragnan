@@ -556,9 +556,11 @@ impl Registry {
     }
 
     /// A request's tools while the features `on` are on: those of the others are taken away
-    /// (ADR-0045), and asking for one is offered at once only when something is off.
+    /// (ADR-0045), like those of a feature whose own switch is off (ADR-0157), and asking for one is offered at once only when something is off.
     pub fn for_features(&self, on: crate::sandbox_features::Features) -> Self {
-        let mut r = self.without(&on.off_tools());
+        let mut off = on.off_tools();
+        off.extend(self.setup.switches.off_tools());
+        let mut r = self.without(&off);
         if self.asks_for_features() && crate::feature_requests::off(&self.here(on)).is_empty() {
             r.tools.insert(features::REQUEST, r.asking(false));
         }

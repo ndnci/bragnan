@@ -161,6 +161,7 @@ pub const CATALOG: &[Setting] = &[
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
     setting("accounts", "members", "settings.tabs.members", "Administrators: the accounts of this instance: invite someone, deactivate or reactivate one. There is no open registration, and no setting for it: nobody signs up or creates an account without an invitation, except the people of an identity provider when single sign-on creates theirs.", SCREEN),
     setting("autonomy", "autonomy", "settings.tabs.autonomy", "Administrators: how much Bragnan does without asking, for whom, and what always asks.", SCREEN),
+    setting("features", "features", "settings.tabs.features", "Administrators: everything that is on or off for everyone, in one list (the browser, the workshop, internet access for programs, voice, other programs that talk to Bragnan like to a model…): what each one does, whether it is on, and why it cannot be changed.", SCREEN),
     setting("science_kits", "kits", "settings.tabs.kits", "Administrators: science kits for everyone's workshop (data, R, CAD, OpenFOAM, chemistry, biology, maps, LaTeX…): install, update, uninstall, and how well each fits on this server.", SCREEN),
     setting("audit_log", "audit", "settings.tabs.audit", "Administrators: the audit log, who did what and when.", SCREEN),
 ];
@@ -179,7 +180,7 @@ pub fn needs(section: &str) -> Option<Capability> {
         "audit" => Capability::Audit,
         "providers" | "localModels" | "voices" | "memory" => Capability::Models,
         "limits" => Capability::Limits,
-        "instance" | "autonomy" | "kits" => Capability::Features,
+        "instance" | "autonomy" | "kits" | "features" => Capability::Features,
         "apps" => Capability::Apps,
         "services" | "chatApps" | "githubApp" | "domains" | "addressDomain" | "outgoing" => {
             Capability::Connections

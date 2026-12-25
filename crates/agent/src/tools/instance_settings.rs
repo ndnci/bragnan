@@ -43,6 +43,7 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::Network => "network",
         Group::Models if unit.id == "wake_phrase" => "voices",
         Group::Models => "providers",
+        Group::Features if unit.feature().is_some() => "features",
         Group::Features => "instance",
     }
 }

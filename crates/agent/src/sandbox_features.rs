@@ -55,6 +55,30 @@ impl Features {
         }
     }
 
+    /// Once `id` is turned on or off, with what goes with it: the browser reaches pages through the internet
+    /// access of programs.
+    #[must_use]
+    pub fn turned(self, id: &str, on: bool) -> Self {
+        match id {
+            "internet" => Self {
+                internet: on,
+                browser: on && self.browser,
+                ..self
+            },
+            "browser" => Self {
+                internet: on || self.internet,
+                browser: on,
+                ..self
+            },
+            "app_builds" => Self {
+                app_builds: on,
+                ..self
+            },
+            "workshop" => Self { workshop: on, ..self },
+            _ => self,
+        }
+    }
+
     /// No internet, no browser: pages are reached through the sandbox's egress proxy.
     fn consistent(self) -> Self {
         Self {

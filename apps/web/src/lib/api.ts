@@ -5171,6 +5171,30 @@ export function useWorkOnWorkshop() {
 export type ScienceKits = Schemas["ScienceKits"];
 export type ScienceKit = Schemas["ScienceKit"];
 
+export type InstanceFeature = Schemas["InstanceFeature"];
+const instanceFeaturesKey = ["admin", "features"] as const;
+
+/** What can be turned on or off for everyone (ADR-0157), whichever switch it has. */
+export function useInstanceFeatures() {
+  return useQuery({
+    queryKey: instanceFeaturesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/features")),
+  });
+}
+
+/** A feature changes what other screens offer: they are asked again. */
+export function useSetInstanceFeature() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/features/{id}", { params: { path: { id } }, body: { on } })),
+    onSuccess: (now) => {
+      qc.setQueryData(instanceFeaturesKey, now);
+      void qc.invalidateQueries({ predicate: (q) => q.queryKey[1] !== instanceFeaturesKey[1] });
+    },
+  });
+}
+
 const kitsKey = ["admin", "kits"] as const;
 
 /** Read again while the worker installs or removes one. */

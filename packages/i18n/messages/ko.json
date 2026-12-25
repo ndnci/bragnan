@@ -336,6 +336,7 @@
       "addressDomain": "이메일 도메인",
       "apps": "앱",
       "kits": "과학 키트",
+      "features": "기능",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "연결된 서비스",
@@ -11087,6 +11088,12 @@
         "build_work_mb": "빌드 디스크 공간",
         "build_work_mbHint": "빌드가 종료되면 비워집니다."
       },
+      "feature_openai_api": {
+        "name": "다른 프로그램이 Bragnan과 모델처럼 대화합니다",
+        "about": "OpenAI의 방식으로 말하는 주소입니다: 모델용으로 만들어진 편집기, 채팅 앱 또는 스크립트가 Bragnan에 메시지를 보내면, Bragnan이 알고 있는 것과 할 수 있는 것으로 응답합니다. 각 프로그램은 대신하는 사람의 API 토큰이 필요합니다.",
+        "value_on": "켜짐: 각 사람이 프로그램에 API 토큰을 부여할 수 있습니다",
+        "value_off": "꺼짐: 주소가 응답하지 않습니다"
+      },
       "home_layout": {
         "name": "홈 화면 배치",
         "about": "아무것도 선택하지 않은 사용자를 위한 홈 화면 배열 방식입니다.",
@@ -11480,6 +11487,45 @@
       "both": "최대 {amount}, {time} 동안",
       "budgetAbout": "이 요청이 사용할 수 있는 금액과 작업 시간입니다. 누르면 변경할 수 있습니다.",
       "budgetRemove": "자체 예산 없이"
+    }
+  },
+  "features": {
+    "title": "이 Bragnan이 할 수 있는 것",
+    "intro": "여기 있는 모든 사람을 위해 켜거나 끌 수 있는 모든 것입니다. 끄면 모든 사람에게서 사라지지만 데이터는 유지됩니다. Bragnan은 꺼진 것을 알고 있으며, 요청이 필요할 때 제안합니다.",
+    "search": "기능 검색",
+    "none": "일치하는 기능이 없습니다.",
+    "filter": "표시",
+    "all": "모두",
+    "on": "켜짐",
+    "off": "꺼짐",
+    "details": "설정",
+    "setUp": "설정",
+    "experimental": "실험적",
+    "experimentalInfo": "Bragnan을 만드는 사람들이 아직 실제로 테스트하지 못했습니다. 원하실 때까지 꺼져 있습니다. 사용해 본 결과를 그들에게 알려 주세요.",
+    "sensitive": "민감",
+    "sensitiveInfo": "들어오는 길을 열거나 무언가를 내보냅니다. Bragnan은 대화에서 절대 켜지 않습니다. 여기서 사용자가 켭니다.",
+    "turnedOn": "{name}: 켜짐",
+    "turnedOff": "{name}: 꺼짐",
+    "groups": {
+      "web": "웹에서",
+      "work": "작업 및 제작",
+      "voice": "음성",
+      "access": "다른 프로그램에서"
+    },
+    "fixed": {
+      "elsewhere": "자체 화면에서 설정됩니다.",
+      "no_sandbox": "코드 샌드박스가 필요하지만 이 서버에는 아직 없습니다.",
+      "not_offered": "이 서버의 코드 샌드박스가 아직 제공하지 않습니다.",
+      "server": "이 서버를 운영하는 사람이 결정합니다.",
+      "role": "사용자의 역할로는 변경할 수 없습니다."
+    },
+    "voice": {
+      "name": "이 서버의 음성",
+      "about": "사람들이 말하는 내용과 소리내어 읽는 내용이 브라우저를 거치지 않고 이 서버에 유지됩니다. 음성은 이것 없이도 작동합니다."
+    },
+    "openai_api": {
+      "how": "프로그램에서 'OpenAI 호환' 서비스를 선택한 다음 이 주소, 모델 {model} 및 API 토큰을 입력하세요.",
+      "token": "API 토큰 만들기"
     }
   },
   "kits": {

@@ -3,6 +3,7 @@
 mod api;
 mod ask;
 mod computer;
+mod features;
 mod layouts;
 mod places;
 mod proposals;
@@ -159,6 +160,14 @@ enum Cmd {
         #[command(subcommand)]
         action: Option<SettingsCmd>,
     },
+    /// What this Bragnan can do for everyone: see it, turn it on or off
+    #[command(args_conflicts_with_subcommands = true)]
+    Features {
+        #[command(subcommand)]
+        action: Option<FeatureCmd>,
+        /// Only those with these words
+        search: Option<String>,
+    },
     /// The instance, for its administrators
     Admin {
         #[command(subcommand)]
@@ -185,6 +194,23 @@ enum Cmd {
     },
     /// Each screen of the app, and what does the same here
     Places,
+}
+
+#[derive(Subcommand)]
+enum FeatureCmd {
+    /// Turn one on for everyone
+    On {
+        /// As `bragnan features` names it, such as `browser`
+        feature: String,
+        /// Do not ask first, for one that opens a way in or lets something out
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Turn one off for everyone
+    Off {
+        /// As `bragnan features` names it, such as `browser`
+        feature: String,
+    },
 }
 
 #[derive(Subcommand)]
@@ -560,6 +586,11 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(SettingsCmd::Layouts { name, phone, .. }) => {
                 layouts::show(c, name.as_deref(), phone, out).await?;
             }
+        },
+        Cmd::Features { action, search } => match action {
+            None => features::list(c, search.as_deref(), out).await?,
+            Some(FeatureCmd::On { feature, yes }) => features::turn(c, &feature, true, yes, out).await?,
+            Some(FeatureCmd::Off { feature }) => features::turn(c, &feature, false, true, out).await?,
         },
         Cmd::Admin { action } => match action {
             AdminCmd::Settings { words } => settings::instance(c, Some(&words.join(" ")), out).await?,

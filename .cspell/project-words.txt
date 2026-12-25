@@ -976,3 +976,6 @@ dmenu
 FSETID
 krunner
 Lightpanda
+chatcmpl
+logprobs
+icanon

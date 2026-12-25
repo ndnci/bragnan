@@ -719,7 +719,10 @@ async fn main() -> anyhow::Result<()> {
                 tenant_id: out.tenant_id,
                 user_id: out.user_id,
             };
-            if cfg.install_browser.is_some() || cfg.install_layout.is_some() {
+            if cfg.install_browser.is_some()
+                || cfg.install_layout.is_some()
+                || !cfg.install_features.is_empty()
+            {
                 admin::install_settings(&cfg, &db, scope).await;
             }
             // The session issued with the account is not needed here: sign in from the browser.

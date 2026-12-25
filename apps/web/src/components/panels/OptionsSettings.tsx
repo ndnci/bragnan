@@ -158,8 +158,8 @@ export const NetworkSettings = () => (
   </div>
 );
 
-/** Those of the code sandbox have their own form (`SandboxLimits`). */
-type CardId = Exclude<OptionCardId, "sandbox">;
+/** Those of the code sandbox have their own form (`SandboxLimits`), and the features their own list. */
+type CardId = Exclude<OptionCardId, "sandbox" | "features">;
 
 interface OptionsOf {
   id: CardId;

@@ -336,6 +336,7 @@
       "addressDomain": "Dominio de correo",
       "apps": "Apps",
       "kits": "Kits de ciencia",
+      "features": "Funcionalidades",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Servicios conectados",
@@ -11087,6 +11088,12 @@
         "build_work_mb": "Espacio en disco de una compilación",
         "build_work_mbHint": "Se vacía cuando termina la compilación."
       },
+      "feature_openai_api": {
+        "name": "Otros programas hablan con Bragnan como si fuera un modelo",
+        "about": "Una dirección que habla como la de OpenAI: un editor, una app de chat o un script hecho para un modelo envía sus mensajes a Bragnan, que responde con lo que sabe y puede hacer. Cada programa necesita un token API de la persona para la que actúa.",
+        "value_on": "Activado: cada persona puede darle a un programa un token API",
+        "value_off": "Desactivado: la dirección no responde"
+      },
       "home_layout": {
         "name": "Disposición de la pantalla de inicio",
         "about": "Cómo está organizada la pantalla de inicio, para quienes no eligieron nada.",
@@ -11480,6 +11487,45 @@
       "both": "Hasta {amount}, durante {time}",
       "budgetAbout": "Lo que esta solicitud puede gastar y cuánto tiempo puede trabajar. Presiona para cambiarlo.",
       "budgetRemove": "Sin presupuesto propio"
+    }
+  },
+  "features": {
+    "title": "Lo que este Bragnan puede hacer",
+    "intro": "Todo lo que se puede activar o desactivar para todos aquí. Lo que desactives desaparece para todos y sus datos permanecen. Bragnan sabe lo que está desactivado y lo propone cuando una solicitud lo necesita.",
+    "search": "Buscar una funcionalidad",
+    "none": "Ninguna funcionalidad coincide.",
+    "filter": "Mostrar",
+    "all": "Todas",
+    "on": "Activada",
+    "off": "Desactivada",
+    "details": "Configuración",
+    "setUp": "Configurar",
+    "experimental": "Experimental",
+    "experimentalInfo": "Quienes hacen Bragnan aún no han podido probarla realmente. Está desactivada hasta que quieras usarla. Cuéntales lo que ves.",
+    "sensitive": "Sensible",
+    "sensitiveInfo": "Abre una vía de entrada o deja salir algo. Bragnan nunca la activa desde una conversación: lo haces tú, aquí.",
+    "turnedOn": "{name}: activada",
+    "turnedOff": "{name}: desactivada",
+    "groups": {
+      "web": "En la web",
+      "work": "Para trabajar y crear cosas",
+      "voice": "Voz",
+      "access": "Desde otros programas"
+    },
+    "fixed": {
+      "elsewhere": "Se configura en su propia pantalla.",
+      "no_sandbox": "Necesita la sandbox de código, que este servidor aún no tiene.",
+      "not_offered": "La sandbox de código de este servidor aún no la ofrece.",
+      "server": "Quien administra este servidor lo decide.",
+      "role": "Tu rol no te permite cambiarla."
+    },
+    "voice": {
+      "name": "Voz en este servidor",
+      "about": "Lo que la gente dice y lo que se lee en voz alta permanecen en este servidor, en lugar de pasar por su navegador. La voz funciona sin ello."
+    },
+    "openai_api": {
+      "how": "En el programa, elige un servicio «compatible con OpenAI», luego proporciona esta dirección, el modelo {model} y un token API.",
+      "token": "Crear un token API"
     }
   },
   "kits": {
