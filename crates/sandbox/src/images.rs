@@ -3,10 +3,12 @@
 //! The controller knows their names from the start; an administrator turning a feature on has its
 //! image pulled, turning it off has it removed (ADR-0045).
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
+use serde_json::json;
 
 use crate::docker::{Docker, DockerError};
 use crate::fit::ROOM_FOR_IMAGE;
@@ -48,10 +50,44 @@ pub struct ImageStatus {
     pub error: Option<String>,
 }
 
+/// An image made on this server from another one: what it holds may be used here, not given to others.
+#[derive(Debug, Clone)]
+pub struct Made {
+    /// The image it starts from.
+    pub from: String,
+    /// What is run in it, as root, with the engine's ordinary network.
+    pub script: &'static str,
+    /// The variables the image has besides those of the first one.
+    pub env: &'static [(&'static str, &'static str)],
+    /// How long before it is made again, to have what was published since.
+    pub renewed: Duration,
+}
+
+/// What the images made here are found by: it holds the name each was made under.
+const MADE: &str = "bragnan.made";
+/// Unpacking Google Chrome's package takes 1 GB for a few seconds, whatever dpkg is asked: less than Chrome itself.
+const MAKING_MEMORY: i64 = 3 << 29;
+const MAKING_TIMEOUT: Duration = Duration::from_secs(1800);
+
+/// Google Chrome, put by Google's own package beside Chromium in the image of the complete browser (ADR-0153).
+/// Its license lets a server install it and does not let Bragnan give it away. Without the packages Debian adds
+/// for a desktop, but for the certificates the download is checked with.
+pub const CHROME: &str = "echo 'APT::Install-Recommends \"false\";' >/etc/apt/apt.conf.d/99bragnan \
+     && apt-get update && apt-get install -y ca-certificates \
+     && cd /opt/bragnan-browser && node node_modules/playwright-core/cli.js install chrome \
+     && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*.deb \
+     && test -x /opt/google/chrome/chrome";
+/// A browser that opens pages nobody checked is not kept for long.
+pub const CHROME_RENEWED: Duration = Duration::from_secs(14 * 24 * 3600);
+
 /// An image pulled and removed on request.
 #[derive(Debug)]
 pub struct OnDemandImage {
     pub image: String,
+    /// `None`: it is pulled as it is.
+    made: Option<Made>,
+    /// Being made again, while the one there still serves.
+    renewing: AtomicBool,
     status: Mutex<ImageStatus>,
     /// Pulls that failed in a row, and when the last did.
     failures: Mutex<(usize, Option<Instant>)>,
@@ -74,9 +110,18 @@ impl OnDemandImage {
     pub fn with_state(image: String, state: ImageState) -> Self {
         Self {
             image,
+            made: None,
+            renewing: AtomicBool::new(false),
             status: Mutex::new(ImageStatus { state, error: None }),
             failures: Mutex::default(),
         }
+    }
+
+    /// The same, made on this server instead of pulled.
+    #[must_use]
+    pub fn made(mut self, made: Made) -> Self {
+        self.made = Some(made);
+        self
     }
 
     /// Lets the next call pull again at once, however many times it failed.
@@ -159,7 +204,10 @@ impl OnDemandImage {
                 }
             }
             match docker.image_exists(&self.image).await {
-                Ok(true) => self.status(),
+                Ok(true) => {
+                    self.renew_when_old(docker).await;
+                    self.status()
+                }
                 Ok(false) if !self.may_pull() => self.status(),
                 Ok(false) => {
                     self.set(ImageState::Downloading, None);
@@ -174,6 +222,7 @@ impl OnDemandImage {
                 return self.status();
             }
             self.forget_failures();
+            self.remove_replaced(docker).await;
             match docker.remove_image(&self.image).await {
                 Ok(()) | Err(DockerError::Refused { status: 404, .. }) => {
                     tracing::info!(image = %self.image, "removed the on-demand image");
@@ -206,7 +255,10 @@ impl OnDemandImage {
                 return;
             }
             tracing::info!(image = %me.image, "pulling an on-demand image");
-            let pulled = docker.pull_within(&me.image, PULL_TIMEOUT).await;
+            let pulled = match &me.made {
+                None => docker.pull_within(&me.image, PULL_TIMEOUT).await,
+                Some(made) => me.make(&docker, made).await,
+            };
             // The engine may report success without the image (a stream cut short): check.
             let present = docker.image_exists(&me.image).await.unwrap_or(false);
             match (pulled, present) {
@@ -229,6 +281,135 @@ impl OnDemandImage {
                     me.pull_failed("The download ended without the image.".into());
                 }
             }
+        });
+    }
+}
+
+/// Why an installation failed, in words an administrator can act on; everything it said goes to the log.
+async fn why_it_ended(docker: &Docker, id: &str, status: i64) -> String {
+    let said = docker.said(id, 40).await.unwrap_or_default();
+    tracing::warn!(status, said = %said, "an image could not be made");
+    if docker
+        .inspect(id)
+        .await
+        .is_ok_and(|c| c["State"]["OOMKilled"] == true)
+    {
+        return format!(
+            "the installation needs more than {} MB of memory",
+            MAKING_MEMORY >> 20
+        );
+    }
+    // Those of apt and curl name the cause; what comes after them only says that it failed.
+    let lines = || said.lines().map(str::trim).filter(|l| !l.is_empty());
+    let line = lines()
+        .find(|l| l.starts_with("E: ") || l.starts_with("curl: ("))
+        .or_else(|| lines().next_back())
+        .unwrap_or_default();
+    format!("the installation ended with status {status}: {line}")
+        .trim_end_matches(": ")
+        .to_owned()
+}
+
+impl OnDemandImage {
+    /// Makes the image: the one it starts from, a container of it that runs the script, and what that
+    /// container holds in the end.
+    async fn make(&self, docker: &Docker, made: &Made) -> Result<(), DockerError> {
+        let had = docker.image_exists(&made.from).await?;
+        if !had {
+            docker.pull_within(&made.from, PULL_TIMEOUT).await?;
+        }
+        let first = docker.inspect_image(&made.from).await?;
+        let config = &first["Config"];
+        // Not gVisor's: what is written there does not leave it. What runs is Debian's and Google's installer,
+        // before any page is opened.
+        let spec = json!({
+            "Image": made.from,
+            "User": "0:0",
+            "Entrypoint": ["sh", "-ec"],
+            "Cmd": [made.script],
+            "Labels": { "bragnan.sandbox": "run", "bragnan.sandbox.kind": "image" },
+            "HostConfig": {
+                "Memory": MAKING_MEMORY,
+                "PidsLimit": 512,
+                "CpuShares": crate::fit::CPU_SHARES,
+                "OomScoreAdj": crate::fit::OOM_SCORE,
+                "SecurityOpt": ["no-new-privileges"],
+                "CapDrop": ["ALL"],
+                "CapAdd": ["CHOWN", "DAC_OVERRIDE", "FOWNER", "FSETID", "SETGID", "SETUID"],
+            },
+        });
+        let name = format!("bragnan-img-{}", uuid::Uuid::new_v4().simple());
+        let id = docker.create(&name, &spec).await?;
+        let kept = async {
+            docker.start(&id).await?;
+            let status = docker.wait(&id, MAKING_TIMEOUT).await?;
+            if status != 0 {
+                return Err(DockerError::NotMade(why_it_ended(docker, &id, status).await));
+            }
+            let mut changes = vec![
+                format!("USER {}", config["User"].as_str().unwrap_or("65534:65534")),
+                format!("ENTRYPOINT {}", config["Entrypoint"]),
+                "CMD []".to_owned(),
+                // The marks of the container that made it are not those of the browsers started from it.
+                format!(
+                    "LABEL {MADE}={} bragnan.sandbox= bragnan.sandbox.kind=",
+                    self.image
+                ),
+            ];
+            changes.extend(made.env.iter().map(|(k, v)| format!("ENV {k}={v}")));
+            docker.commit(&id, &self.image, &changes).await
+        }
+        .await;
+        if let Err(e) = docker.remove(&id).await {
+            tracing::warn!(error = %e, "the container that made an image was not removed");
+        }
+        if !had && let Err(e) = docker.remove_image(&made.from).await {
+            tracing::debug!(error = %e, "the image another one was made from stays");
+        }
+        self.remove_replaced(docker).await;
+        kept
+    }
+
+    /// Those made before under the same name, which they lost to this one. One that a browser still uses goes the
+    /// next time. Those of another version are the installer's to remove, or another instance's.
+    async fn remove_replaced(&self, docker: &Docker) {
+        if self.made.is_none() {
+            return;
+        }
+        let old = docker
+            .replaced_images(&format!("{MADE}={}", self.image), &self.image)
+            .await;
+        for id in old.unwrap_or_default() {
+            if let Err(e) = docker.remove_image(&id).await {
+                tracing::debug!(error = %e, "an image made earlier stays for now");
+            }
+        }
+    }
+
+    /// Makes an old image again in the background; the one there serves meanwhile, and stays if that fails.
+    async fn renew_when_old(self: &Arc<Self>, docker: &Docker) {
+        let Some(made) = &self.made else { return };
+        let Ok(image) = docker.inspect_image(&self.image).await else {
+            return;
+        };
+        let old = image["Created"]
+            .as_str()
+            .and_then(|t| time::OffsetDateTime::parse(t, &time::format_description::well_known::Rfc3339).ok())
+            .is_some_and(|t| time::OffsetDateTime::now_utc() - t > made.renewed);
+        if !old || !self.may_pull() || self.renewing.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        let (me, docker, made) = (self.clone(), docker.clone(), made.clone());
+        tokio::spawn(async move {
+            match me.make(&docker, &made).await {
+                Ok(()) => me.forget_failures(),
+                Err(e) => {
+                    tracing::warn!(image = %me.image, error = %e, "could not renew an image made here");
+                    let mut f = me.failures.lock().unwrap_or_else(PoisonError::into_inner);
+                    *f = (f.0 + 1, Some(Instant::now()));
+                }
+            }
+            me.renewing.store(false, Ordering::SeqCst);
         });
     }
 }

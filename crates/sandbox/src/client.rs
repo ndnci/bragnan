@@ -5,6 +5,7 @@
 use std::time::Duration;
 
 use bragnan_core::blocks::{Blocked, Kind};
+use bragnan_core::browser_engines;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::Secret;
 use bragnan_net::{Policy, Url, reqwest};
@@ -27,6 +28,7 @@ pub struct SandboxClient {
     token: Secret<String>,
     internet: bool,
     browser: bool,
+    engine: String,
     builds: bool,
     workshop: bool,
     limits: crate::limits::Values,
@@ -67,6 +69,13 @@ pub struct Health {
     /// The browser's image, when the controller has one: pulled on demand (ADR-0045).
     #[serde(default)]
     pub browser_image: Option<crate::images::ImageStatus>,
+    /// Where each browser stands (ADR-0153); nothing when the controller has somebody's own image, or is of an
+    /// earlier version: it has one browser then.
+    #[serde(default)]
+    pub browsers: std::collections::BTreeMap<String, crate::images::ImageStatus>,
+    /// The browser recommended for this server.
+    #[serde(default)]
+    pub recommended_browser: Option<String>,
     /// Whether app builds work now (ADR-0032): the build image is on the host.
     #[serde(default)]
     pub builds: bool,
@@ -103,6 +112,9 @@ pub struct Rechecked {
     pub off: Option<crate::gate::Off>,
 }
 
+/// The browser that draws and costs the least.
+const DRAWS: &str = "light";
+
 /// An image pulled when its feature is turned on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Image {
@@ -122,6 +134,30 @@ impl Image {
 }
 
 impl Health {
+    /// The browser a choice stands for here; `None`: this controller has one, and no choice.
+    pub fn engine(&self, choice: &str) -> Option<&'static browser_engines::Engine> {
+        if self.browsers.is_empty() {
+            return None;
+        }
+        browser_engines::get(choice).or_else(|| browser_engines::get(self.recommended_browser.as_deref()?))
+    }
+
+    /// The browser that photographs apps: the one chosen, or the light one when that one draws nothing.
+    pub fn engine_that_draws(&self, choice: &str) -> Option<&'static browser_engines::Engine> {
+        self.engine(choice)
+            .filter(|e| e.draws)
+            .or_else(|| self.engine(DRAWS))
+    }
+
+    /// Whether a browser that draws is there now.
+    pub fn draws(&self, choice: &str) -> bool {
+        self.engine_that_draws(choice).map_or(self.browser, |e| {
+            self.browsers
+                .get(&e.id)
+                .is_some_and(|i| i.state == crate::images::ImageState::Ready)
+        })
+    }
+
     /// Where an image stands; `None`: the controller has none.
     pub fn image(&self, which: Image) -> Option<&crate::images::ImageStatus> {
         match which {
@@ -140,6 +176,7 @@ impl SandboxClient {
             Ok(c) => Some(
                 c.with_internet(sb.internet)
                     .with_browser(sb.browser)
+                    .with_engine(&sb.browser_engine)
                     .with_builds(sb.app_builds)
                     .with_workshop(sb.workshop)
                     .with_limits(sb.limits.clone()),
@@ -159,6 +196,7 @@ impl SandboxClient {
             token,
             internet: false,
             browser: false,
+            engine: browser_engines::AUTO.to_owned(),
             builds: false,
             workshop: false,
             limits: crate::limits::Values::new(),
@@ -193,6 +231,17 @@ impl SandboxClient {
 
     pub fn browser(&self) -> bool {
         self.browser
+    }
+
+    /// Which browser sessions open (ADR-0153): one of [`browser_engines::CHOICES`].
+    #[must_use]
+    pub fn with_engine(mut self, choice: &str) -> Self {
+        choice.clone_into(&mut self.engine);
+        self
+    }
+
+    pub fn engine(&self) -> &str {
+        &self.engine
     }
 
     /// Whether runs with internet access are offered (the controller decides where they go).
@@ -288,11 +337,32 @@ impl SandboxClient {
         on: bool,
         again: bool,
     ) -> Result<crate::images::ImageStatus, Error> {
+        if which == Image::Browser {
+            // The controller knows which one `auto` is, and has a single one beside somebody's own image.
+            match self.want_browser(&self.engine, on, again).await {
+                Err(e) if e.kind == ErrorKind::NotFound => {}
+                answer => return answer,
+            }
+        }
+        self.want(which.name(), on, again).await
+    }
+
+    /// The same for one browser (ADR-0153).
+    pub async fn want_browser(
+        &self,
+        engine: &str,
+        on: bool,
+        again: bool,
+    ) -> Result<crate::images::ImageStatus, Error> {
+        self.want(&format!("browser-{engine}"), on, again).await
+    }
+
+    async fn want(&self, image: &str, on: bool, again: bool) -> Result<crate::images::ImageStatus, Error> {
         self.send(
             reqwest::Method::PUT,
-            &format!("v1/images/{}", which.name()),
+            &format!("v1/images/{image}"),
             Some(&serde_json::json!({ "on": on, "again": again })),
-            if which == Image::Workshop {
+            if image == Image::Workshop.name() {
                 WORKSHOP_WAIT
             } else {
                 Duration::from_secs(90)
@@ -479,7 +549,16 @@ impl SandboxClient {
             .await
             .map_err(|_| Self::unavailable())?;
         let res = client.get(url).send().await.map_err(|_| Self::unavailable())?;
-        res.json().await.map_err(|_| Self::unavailable())
+        let mut health: Health = res.json().await.map_err(|_| Self::unavailable())?;
+        // The browser is the one chosen, wherever its state is read.
+        let chosen = health
+            .engine(&self.engine)
+            .and_then(|e| health.browsers.get(&e.id));
+        if let Some(image) = chosen.cloned() {
+            health.browser = image.state == crate::images::ImageState::Ready;
+            health.browser_image = Some(image);
+        }
+        Ok(health)
     }
 
     /// Tries again an engine that started nothing, and images that could not be downloaded; whether
@@ -497,6 +576,16 @@ impl SandboxClient {
     /// Starts a program that answers JSON-RPC on its standard streams (an MCP server over stdio).
     pub async fn open_session(&self, req: &SessionRequest) -> Result<SandboxSession, Error> {
         self.knows(req.out.as_ref()).await?;
+        let chosen;
+        let req = if req.browser && req.engine.is_none() {
+            chosen = SessionRequest {
+                engine: Some(self.engine.clone()),
+                ..req.clone()
+            };
+            &chosen
+        } else {
+            req
+        };
         // The queue, the network and the container's start.
         let longest = Duration::from_secs(90);
         let v: Value =

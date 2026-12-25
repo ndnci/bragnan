@@ -1024,6 +1024,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/sandbox/browser/try": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Starts the browser in use, asks it what a site would see, and closes it. It opens no site. */
+        post: operations["trySandboxBrowser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/sandbox/requests/{feature}": {
         parameters: {
             query?: never;
@@ -17118,6 +17135,47 @@ export interface components {
             created: boolean;
             title: string;
         };
+        /** @description One of the browsers the assistant can have (ADR-0153). Chosen with the setting `browser_engine`. */
+        SandboxBrowserEngine: {
+            /** @description The program, by its own name. */
+            browser: string;
+            /**
+             * Format: int64
+             * @description What its image takes on the disk.
+             */
+            disk_mb: number;
+            /** @description Pages can be watched, photographed and taken over. */
+            draws: boolean;
+            /** @description `full`, `light`, `chrome` or `text`. */
+            id: string;
+            image: components["schemas"]["SandboxBuildImage"];
+            /** @description Its image is made on this server, with what it downloads from its makers. */
+            made_here: boolean;
+            /**
+             * Format: int64
+             * @description The memory it took at most on the pages it was measured with.
+             */
+            memory_mb: number;
+            /** @description The one for this server. */
+            recommended: boolean;
+            /** @description The one in use while the browser is on. */
+            used: boolean;
+        };
+        /** @description What the assistant's browser is, and what a site sees of it. */
+        SandboxBrowserSeen: {
+            /** @description It says that a program drives it, as the standard asks. */
+            automated: boolean;
+            language: string;
+            name: string;
+            /**
+             * Format: int64
+             * @description How long it took to start, in milliseconds.
+             */
+            started_ms?: number;
+            time_zone: string;
+            user_agent: string;
+            version: string;
+        };
         /** @description Where an image of the sandbox pulled on demand stands. */
         SandboxBuildImage: {
             /** @description Why the last download or removal failed, as the container engine said. */
@@ -17130,6 +17188,11 @@ export interface components {
             /** @description Browser sessions work now: the controller has the browser image on its host. */
             browser: boolean;
             browser_image?: components["schemas"]["SandboxBuildImage"] | null;
+            /**
+             * @description The browsers there are to choose from (ADR-0153); none when the sandbox has an image of the
+             *     administrator's own.
+             */
+            browsers: components["schemas"]["SandboxBrowserEngine"][];
             build_image?: components["schemas"]["SandboxBuildImage"] | null;
             /** @description App builds work now: the controller has the build image on its host. */
             builds: boolean;
@@ -22243,6 +22306,57 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    trySandboxBrowser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxBrowserSeen"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

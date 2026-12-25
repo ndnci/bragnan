@@ -968,6 +968,41 @@
         "ready": "Browserens image er på serveren.",
         "failed": "Browserens image kunne ikke downloades: {error}. Slå indstillingen fra og til for at prøve igen."
       },
+      "browsers": {
+        "intro": "Kun den, du vælger, bliver på serveren. Den nye hentes først, derefter fjernes den gamle.",
+        "autoNow": "Her: {name}.",
+        "about": {
+          "full": "Den mest accepterede af websteder. Du kan se den live og overtage den for f.eks. at logge ind.",
+          "light": "Bruger mindre af en lille server. Du kan se den live og overtage den, men flere websteder afviser den eller tegner deres sider anderledes.",
+          "chrome": "Googles egen browser. Et par websteder, der afviser de andre, accepterer den; for de fleste ændrer der sig intet.",
+          "text": "Den hurtigste, og den bruger mindst. Den læser sider og udfylder formularer, men tegner intet: ingen live-visning, ingen skærmbilleder, og ingen kan overtage den for at logge ind eller svare på et websted, der spørger efter en person."
+        },
+        "recommended": "Anbefalet",
+        "recommendedInfo": "Den, der passer til denne servers hukommelse.",
+        "used": "I brug",
+        "usedInfo": "Den, som assistenten åbner sider med.",
+        "memory": "op til {memory} hukommelse",
+        "disk": "{disk} diskplads",
+        "downloading": "Downloader dets billede…",
+        "making": "Downloader Google Chrome og laver dets billede. Det tager et par minutter…",
+        "chromeTitle": "Brug Google Chrome?",
+        "chromeAsk": "Denne server downloader det fra Google, og Googles servicevilkår gælder for det. Bragnan må ikke udlevere det selv.",
+        "chromeConfirm": "Download og brug",
+        "ownImage": "Denne server navngiver selv billedet af sin browser (BRAGNAN_SANDBOX_BROWSER_IMAGE), så der er ikke noget andet at vælge her.",
+        "try": "Prøv det",
+        "tryLater": "Dets billede er ikke på serveren endnu.",
+        "seen": {
+          "title": "Hvad et websted ser",
+          "browser": "Browser",
+          "userAgent": "Hvordan den præsenterer sig",
+          "language": "Sprog",
+          "timeZone": "Tidszone",
+          "automated": "Siger, at et program styrer den",
+          "yes": "Ja",
+          "no": "Nej",
+          "started": "Tid til at starte"
+        }
+      },
       "app_builds": {
         "label": "Apps i Rust",
         "hint": "Assistenten skriver apps i JavaScript uden bygning. Tændt: den kan også bygge apps i Rust, når nogen beder om det: sandkassen downloader sit byggebillede (ca. {$buildImageGb} GB), og hver bygning tager minutter og op til {$buildMemoryGb} GB hukommelse. Slukket: billedet fjernes.",
@@ -7399,9 +7434,11 @@
     "take": "Tag kontrol",
     "giveBack": "Giv kontrol tilbage",
     "agent": "Din assistent kører. Tag kontrol for selv at klikke eller skrive; den venter, indtil du giver kontrol tilbage.",
+    "agentAlone": "Din assistent kører.",
     "yours": "Du har kontrol; din assistent venter. Kontrollen går tilbage til den kl. {time}, hvis du ikke foretager dig noget.",
     "ended": "Browseren er lukket.",
     "waiting": "Venter på det første billede af siden…",
+    "blank": "Denne servers browser læser sider uden at tegne dem: der er intet at se, og ingen kan overtage. En administrator kan vælge en anden browser i Administration, Instans.",
     "surface": "Webside: klik på billedet, skriv med tastaturet",
     "picture": "Billede af siden “{title}”",
     "type": "Skriv på siden",
@@ -10850,6 +10887,16 @@
         "count": "Hvor mange",
         "days": "Ikke ældre end, i dage",
         "gb": "Ikke mere end, i GB, samlet"
+      },
+      "browser_engine": {
+        "name": "Hvilken browser",
+        "about": "Browseren, som assistenten åbner websider med. De andre opbevares ikke på serveren.",
+        "engine": "Browser",
+        "engine_auto": "Automatisk: den anbefalede til denne server",
+        "engine_full": "Fuld browser",
+        "engine_light": "Let browser",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Kun tekst"
       },
       "sandbox_programs": {
         "name": "Programmer og browser",

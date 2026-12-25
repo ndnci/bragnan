@@ -25,3 +25,11 @@ The image of the tunnels (bragnan-tunnels) contains wireproxy, under the ISC Lic
 Tailscale Inc & contributors), under the BSD 3-Clause License. Their license texts are in the image,
 in /usr/share/doc/bragnan-tunnels.
 WireGuard is a registered trademark of Jason A. Donenfeld.
+
+The image of the browser that only reads (bragnan-sandbox-browser-text) contains Lightpanda, as its makers publish
+it, under the GNU Affero General Public License v3.0: a program of its own, that Bragnan starts and does not change. Its
+license is in the image, in /usr/share/doc/bragnan-browser-text, and its source at
+https://github.com/lightpanda-io/browser.
+
+Google Chrome is in none of Bragnan's images: a server whose administrator chooses it downloads it from Google, under
+Google's terms.

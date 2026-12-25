@@ -968,6 +968,41 @@
         "ready": "The browser's image is on the server.",
         "failed": "The browser's image could not be downloaded: {error}. Turn the option off and on to try again."
       },
+      "browsers": {
+        "intro": "Only the one you choose stays on the server. The new one is brought first, then the old one is removed.",
+        "autoNow": "Here: {name}.",
+        "about": {
+          "full": "The most accepted by sites. You can watch it live and take over, to sign in for example.",
+          "light": "Takes less of a small server. You can watch it live and take over, but more sites refuse it or draw their pages differently.",
+          "chrome": "Google's own browser. A few sites that refuse the others accept it; for most, nothing changes.",
+          "text": "The fastest, and it takes the least. It reads pages and fills in forms, but draws nothing: no live view, no screenshots, and nobody can take over to sign in or answer a site that asks for a person."
+        },
+        "recommended": "Recommended",
+        "recommendedInfo": "The one that fits the memory of this server.",
+        "used": "In use",
+        "usedInfo": "The one the assistant opens pages with.",
+        "memory": "up to {memory} of memory",
+        "disk": "{disk} of disk",
+        "downloading": "Downloading its image…",
+        "making": "Downloading Google Chrome and making its image. It takes a few minutes…",
+        "chromeTitle": "Use Google Chrome?",
+        "chromeAsk": "This server downloads it from Google, and Google's terms of service apply to it. Bragnan is not allowed to hand it out itself.",
+        "chromeConfirm": "Download and use",
+        "ownImage": "This server names the image of its browser itself (BRAGNAN_SANDBOX_BROWSER_IMAGE), so there is no other to choose here.",
+        "try": "Try it",
+        "tryLater": "Its image is not on the server yet.",
+        "seen": {
+          "title": "What a site sees",
+          "browser": "Browser",
+          "userAgent": "How it introduces itself",
+          "language": "Language",
+          "timeZone": "Time zone",
+          "automated": "Says that a program drives it",
+          "yes": "Yes",
+          "no": "No",
+          "started": "Time to start"
+        }
+      },
       "app_builds": {
         "label": "Apps in Rust",
         "hint": "The assistant writes apps in JavaScript, with no build. On, it can also build apps in Rust when someone asks: the sandbox downloads its build image (about {$buildImageGb} GB), and each build takes minutes and up to {$buildMemoryGb} GB of memory. Off, the image is removed.",
@@ -7399,9 +7434,11 @@
     "take": "Take control",
     "giveBack": "Give control back",
     "agent": "Your assistant is driving. Take control to click or type yourself; it waits until you give control back.",
+    "agentAlone": "Your assistant is driving.",
     "yours": "You are in control; your assistant waits. Control returns to it at {time} if you do nothing.",
     "ended": "The browser is closed.",
     "waiting": "Waiting for the first picture of the page…",
+    "blank": "This server's browser reads pages without drawing them: there is nothing to watch, and nobody can take over. An administrator can choose another browser in Administration, Instance.",
     "surface": "Web page: click on the picture, type with the keyboard",
     "picture": "Picture of the page “{title}”",
     "type": "Type into the page",
@@ -10850,6 +10887,16 @@
         "count": "How many",
         "days": "Not older than, in days",
         "gb": "Not more than, in GB, all together"
+      },
+      "browser_engine": {
+        "name": "Which browser",
+        "about": "The browser the assistant opens web pages with. The others are not kept on the server.",
+        "engine": "Browser",
+        "engine_auto": "Automatic: the one recommended for this server",
+        "engine_full": "Complete browser",
+        "engine_light": "Light browser",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Text only"
       },
       "sandbox_programs": {
         "name": "Programs and browser",

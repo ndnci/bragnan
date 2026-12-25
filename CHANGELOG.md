@@ -15,7 +15,12 @@ its Conventional Commits.
 - **Sites remember you.** Sign in once in your assistant's browser, and you are still signed in for the next requests. What
   sites leave is encrypted, given back to that site only and never shown to the model; private requests stay out of it.
   **My Bragnan → Assistant → Sites that remember you** has the list, **Forget** and a switch.
+- **Choose the browser.** Administration → Instance → Code sandbox has four: the complete one, a light one for small servers, Google
+  Chrome, and one that only reads, for very small servers. Each says how much memory and disk it takes and what it lacks, the one
+  that suits your server is marked, and **Try it** shows what a site sees. The installer asks too (`--browser`).
 - Pictures of a page no longer cover ordinary sentences taken for two-step keys.
+- A page with a very long run of letters, such as a font written in it, no longer freezes the assistant's browser. Two-step keys in the
+  middle of a sentence are now hidden from the model too.
 
 ### Windows and QR codes
 - **Large windows open on the whole screen.** Administration, My Bragnan, Files, the details of an answer and the other large
@@ -56,6 +61,8 @@ its Conventional Commits.
   **Settings**.
 
 ### Server
+- **An update leaves less behind.** Once the new version runs, the images of the versions before leave the disk: several GB each time
+  with the browser of the sandbox. What a container still uses stays, and so does what another Bragnan of the same server runs.
 - **What fills the disk.** **Administration → Server activity** shows what files, trash, database, backups, models and programs
   each take, the last thirty days as a chart, and in about how many days the disk is full at this pace.
 

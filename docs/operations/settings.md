@@ -114,6 +114,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Whether this installation is counted (`on` or `off`; nothing is sent until someone answers), a starting value that the app can change ([what is sent](install-count.md)) | `BRAGNAN_INSTALL_COUNT` |
 | Which backups the manager keeps: how many, not older than in days, not more than in GB (`0`: no limit) | `BRAGNAN_BACKUP_KEEP`, `BRAGNAN_BACKUP_KEEP_DAYS`, `BRAGNAN_BACKUP_KEEP_GB` |
 | What the code sandbox may take of the server ([Limits](sandbox.md#limits)); set in the environment of the sandbox itself, not of Bragnan | `BRAGNAN_SANDBOX_MAX_RUNS`, `BRAGNAN_SANDBOX_MEMORY_MB`, `BRAGNAN_SANDBOX_CPUS`, `BRAGNAN_SANDBOX_PIDS`, `BRAGNAN_SANDBOX_WORK_MB`, `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB`, `BRAGNAN_SANDBOX_WORKSHOP_MAX`, `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB`, `BRAGNAN_SANDBOX_WORKSHOP_CPUS`, `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB`, `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB`, `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`, `BRAGNAN_SANDBOX_BUILD_CPUS`, `BRAGNAN_SANDBOX_BUILD_WORK_MB` |
+| Which browser the assistant has (`auto`, `full`, `light`, `chrome` or `text`; [Which browser](sandbox.md#which-browser)) | `BRAGNAN_SANDBOX_BROWSER_ENGINE` |
 | The most memory each service may take, in **Administration → Server** where the [manager](manager.md) is installed, or with `./install.sh memory NAME MB`; read by `compose.yml` | `BRAGNAN_API_MEMORY`, `BRAGNAN_WORKER_MEMORY`, `BRAGNAN_WEB_MEMORY`, `BRAGNAN_VOICE_MEMORY`, `BRAGNAN_LOCAL_MODELS_MEMORY`, `BRAGNAN_ANTIVIRUS_MEMORY`, `BRAGNAN_SEARCH_MEMORY`, `BRAGNAN_SIGNAL_MEMORY` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose
@@ -124,6 +125,12 @@ files passed one for every setting, and those installs can be set in the app too
 How much Bragnan does without asking is in **Administration → Autonomy** ([guide](../guide/autonomy.md)), never in
 a variable. `BRAGNAN_INSTALL_MODE` (`careful`, `free_for_admins` or `free`), which the installer writes, only says
 what the first visit starts from.
+
+## Which browser
+
+Which [browser](sandbox.md#which-browser) the assistant has is in **Administration → Instance → Code sandbox**.
+`BRAGNAN_INSTALL_BROWSER` (`auto`, `full`, `light`, `chrome` or `text`), which the installer writes, is only read when the
+first account is made.
 
 ## Science kits
 

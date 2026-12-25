@@ -208,3 +208,89 @@ async fn the_build_image_follows_the_switch() {
     assert_eq!(h.build_image.unwrap().state, ImageState::Absent);
     assert!(!h.builds);
 }
+
+/// The browser that was chosen is the only one kept (ADR-0153), with one that draws while apps are photographed.
+#[tokio::test]
+async fn only_the_chosen_browser_stays() {
+    use bragnan_sandbox::images::ImageState;
+
+    let db = fresh_db().await;
+    let sandbox = bragnan_sandbox::testing::stand_in(ImageState::Ready).await;
+    let having = async |choice: &str, on: Features| {
+        let client = sandbox.client.clone().with_engine(choice);
+        features::reconcile_images(db.system(), on, Some(&client), false)
+            .await
+            .unwrap();
+        let mut all = sandbox.wanted();
+        all.retain(|i| i.starts_with("browser"));
+        all
+    };
+    let browsing = Features {
+        internet: true,
+        browser: true,
+        ..Features::default()
+    };
+    // Nobody chose: the one recommended, which is the complete one there.
+    assert_eq!(having("auto", browsing).await, ["browser"]);
+    assert_eq!(having("light", browsing).await, ["browser-light"]);
+    let with_apps = Features {
+        app_builds: true,
+        ..browsing
+    };
+    assert_eq!(having("text", browsing).await, ["browser-text"]);
+    assert_eq!(having("text", with_apps).await, ["browser-light", "browser-text"]);
+    assert_eq!(having("chrome", with_apps).await, ["browser-chrome"]);
+    assert!(having("chrome", Features::default()).await.is_empty());
+}
+
+/// A download that fails does not take away the browser that works.
+#[tokio::test]
+async fn the_browser_that_works_stays_until_the_new_one_is_there() {
+    use bragnan_sandbox::images::ImageState;
+
+    let db = fresh_db().await;
+    let sandbox = bragnan_sandbox::testing::stand_in(ImageState::Failed).await;
+    let on = Features {
+        internet: true,
+        browser: true,
+        ..Features::default()
+    };
+    for choice in ["light", "chrome"] {
+        let client = sandbox.client.clone().with_engine(choice);
+        features::reconcile_images(db.system(), on, Some(&client), false)
+            .await
+            .unwrap();
+    }
+    assert_eq!(sandbox.wanted(), ["browser-chrome", "browser-light"]);
+}
+
+/// The installer's answer is where the setting starts, saved by the owner (ADR-0153).
+#[tokio::test]
+async fn the_browser_told_to_the_installer_becomes_the_setting() {
+    use bragnan_core::config::Config;
+
+    let db = fresh_db().await;
+    let owner = seed(&db, Uuid::now_v7(), "admin@example.test", true).await;
+    let told = |browser: &'static str| {
+        Config::from_lookup(move |key| match key {
+            "BRAGNAN_MODE" => Some("test".into()),
+            "DATABASE_URL" => Some("postgres://localhost/x".into()),
+            "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+            "BRAGNAN_INSTALL_BROWSER" => Some(browser.into()),
+            _ => None,
+        })
+        .unwrap()
+    };
+    let saved = async || {
+        let all = bragnan_settings::load(db.system(), &env()).await.unwrap();
+        all.value("browser_engine", "engine").map(str::to_owned)
+    };
+    for nothing in ["", "auto"] {
+        let r = bragnan_agent::first_install::browser(&told(nothing), &db, &env(), owner).await;
+        r.unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(saved().await, None);
+    }
+    let r = bragnan_agent::first_install::browser(&told("light"), &db, &env(), owner).await;
+    r.unwrap_or_else(|e| panic!("{e}"));
+    assert_eq!(saved().await.as_deref(), Some("light"));
+}

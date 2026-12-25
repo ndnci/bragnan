@@ -330,6 +330,9 @@ pub struct Config {
     /// The installer was told to give memory search its model (`BRAGNAN_INSTALL_MEMORY_SEARCH`, `on` or
     /// `off`): downloaded once, when the first account is made (ADR-0062).
     pub install_memory_search: bool,
+    /// The browser the installer was told (`BRAGNAN_INSTALL_BROWSER`, ADR-0153): the setting `browser_engine` starts
+    /// from it when the first account is made, and is changed in Administration afterwards.
+    pub install_browser: Option<String>,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `mode`, `off`, `propose`, `apply` or `all`).
     pub learning: LearningRule,
     /// Whether requests are filed under topics by themselves, for who chose nothing.
@@ -729,6 +732,8 @@ pub struct SandboxConfig {
     /// needs `BRAGNAN_SANDBOX_BROWSER_IMAGE`, and pages are reached through its egress proxy, so
     /// `BRAGNAN_SANDBOX_INTERNET` must be on too.
     pub browser: bool,
+    /// Which browser (`BRAGNAN_SANDBOX_BROWSER_ENGINE`, ADR-0153): one of [`crate::browser_engines::CHOICES`].
+    pub browser_engine: String,
     /// Offer the app writing tools (`BRAGNAN_SANDBOX_APP_BUILDS`, default off, ADR-0032): the
     /// controller needs `BRAGNAN_SANDBOX_BUILD_IMAGE` to compile and test apps.
     pub app_builds: bool,
@@ -1430,6 +1435,17 @@ impl Config {
                 });
             }
         };
+        let install_browser = get("BRAGNAN_INSTALL_BROWSER")
+            .map(|v| v.trim().to_owned())
+            .filter(|v| !v.is_empty());
+        if let Some(b) = &install_browser
+            && !crate::browser_engines::CHOICES.contains(&b.as_str())
+        {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_INSTALL_BROWSER",
+                reason: format!("must be one of {}", crate::browser_engines::CHOICES.join(", ")),
+            });
+        }
         let learning = match get("BRAGNAN_LEARNING").as_deref().map(str::trim) {
             None | Some("") => LearningRule::ByMode,
             Some(value) => LearningRule::parse(value).ok_or_else(|| ConfigError::Invalid {
@@ -1772,6 +1788,7 @@ impl Config {
             install_mode,
             install_kits,
             install_memory_search,
+            install_browser,
             learning,
             topics,
             private_hours,
@@ -2482,6 +2499,16 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
             reason: "needs BRAGNAN_SANDBOX_INTERNET=true: the browser reaches pages through the sandbox's egress proxy".into(),
         });
     }
+    let browser_engine = get("BRAGNAN_SANDBOX_BROWSER_ENGINE")
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| crate::browser_engines::AUTO.to_owned());
+    if !crate::browser_engines::CHOICES.contains(&browser_engine.as_str()) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_SANDBOX_BROWSER_ENGINE",
+            reason: format!("must be one of {}", crate::browser_engines::CHOICES.join(", ")),
+        });
+    }
     let app_builds = parse_or(get, "BRAGNAN_SANDBOX_APP_BUILDS", false)?;
     let workshop = parse_or(get, "BRAGNAN_SANDBOX_WORKSHOP", false)?;
     let limits = crate::sandbox_limits::read(get).map_err(|key| ConfigError::Invalid {
@@ -2493,6 +2520,7 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
         token,
         internet,
         browser,
+        browser_engine,
         app_builds,
         workshop,
         limits,
@@ -3952,6 +3980,24 @@ mod tests {
         assert!(!chosen("off").unwrap_or_else(|e| panic!("{e}")));
         assert!(chosen(" on ").unwrap_or_else(|e| panic!("{e}")));
         assert!(chosen("yes please").is_err());
+    }
+
+    #[test]
+    fn the_installer_says_which_browser() {
+        let chosen = |value: &str| {
+            cfg(&[
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_INSTALL_BROWSER", value),
+            ])
+            .map(|c| c.install_browser)
+        };
+        assert_eq!(chosen("").unwrap_or_else(|e| panic!("{e}")), None);
+        assert_eq!(
+            chosen(" light ").unwrap_or_else(|e| panic!("{e}")).as_deref(),
+            Some("light")
+        );
+        assert!(chosen("netscape").is_err());
     }
 
     #[test]

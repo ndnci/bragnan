@@ -3,6 +3,7 @@
 pub mod access;
 pub mod app_links;
 pub mod blocks;
+pub mod browser_engines;
 pub mod config;
 pub mod error;
 pub mod host;

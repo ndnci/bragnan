@@ -267,7 +267,8 @@ function useSeen(view: RunView, runId: string, scene: Scene | undefined, discree
       source = new EventSource(`/api/v1/runs/${runId}/browser/frames?glance=true`, { withCredentials: true });
       source.addEventListener("frame", (e) => {
         const f = JSON.parse((e as MessageEvent<string>).data) as { type: string; data: string };
-        load(`data:${f.type};base64,${f.data}`);
+        // Empty from a browser that draws no page: the drawing of the scene stays.
+        if (f.data) load(`data:${f.type};base64,${f.data}`);
       });
       source.addEventListener("end", () => source?.close());
     };

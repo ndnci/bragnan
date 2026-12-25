@@ -968,6 +968,41 @@
         "ready": "L'immagine del browser è sul server.",
         "failed": "L'immagine del browser non è stata scaricata: {error}. Disattiva e riattiva l'opzione per riprovare."
       },
+      "browsers": {
+        "intro": "Solo quello che scegli rimane sul server. Il nuovo viene portato per primo, poi il vecchio viene rimosso.",
+        "autoNow": "Qui: {name}.",
+        "about": {
+          "full": "Il più accettato dai siti. Puoi guardarlo in diretta e prenderne il controllo, ad esempio per accedere.",
+          "light": "Occupa meno spazio su un server piccolo. Puoi guardarlo in diretta e prenderne il controllo, ma più siti lo rifiutano o visualizzano le pagine in modo diverso.",
+          "chrome": "Il browser di Google. Alcuni siti che rifiutano gli altri lo accettano; per la maggior parte, nulla cambia.",
+          "text": "Il più veloce e quello che occupa meno spazio. Legge le pagine e compila i moduli, ma non visualizza nulla: niente vista in diretta, niente screenshot, e nessuno può prenderne il controllo per accedere o rispondere a un sito che richiede una persona."
+        },
+        "recommended": "Consigliato",
+        "recommendedInfo": "Quello adatto alla memoria di questo server.",
+        "used": "In uso",
+        "usedInfo": "Quello con cui l'assistente apre le pagine.",
+        "memory": "fino a {memory} di memoria",
+        "disk": "{disk} di disco",
+        "downloading": "Scaricamento dell'immagine in corso…",
+        "making": "Scaricamento di Google Chrome e creazione dell'immagine. Ci vorranno alcuni minuti…",
+        "chromeTitle": "Usare Google Chrome?",
+        "chromeAsk": "Questo server lo scarica da Google, e si applicano i termini di servizio di Google. Bragnan non è autorizzato a distribuirlo direttamente.",
+        "chromeConfirm": "Scarica e usa",
+        "ownImage": "Questo server assegna il nome all'immagine del proprio browser (BRAGNAN_SANDBOX_BROWSER_IMAGE), quindi non c'è altro da scegliere qui.",
+        "try": "Provalo",
+        "tryLater": "La sua immagine non è ancora sul server.",
+        "seen": {
+          "title": "Cosa vede un sito",
+          "browser": "Browser",
+          "userAgent": "Come si presenta",
+          "language": "Lingua",
+          "timeZone": "Fuso orario",
+          "automated": "Dice che è guidato da un programma",
+          "yes": "Sì",
+          "no": "No",
+          "started": "Tempo di avvio"
+        }
+      },
       "app_builds": {
         "label": "App in Rust",
         "hint": "L’assistente scrive le app in JavaScript, senza compilazione. Attivo, può anche compilare app in Rust quando qualcuno lo chiede: la sandbox scarica la sua immagine di compilazione (circa {$buildImageGb} GB) e ogni compilazione richiede alcuni minuti e fino a {$buildMemoryGb} GB di memoria. Disattivo, l’immagine viene rimossa.",
@@ -7399,9 +7434,11 @@
     "take": "Prendi il controllo",
     "giveBack": "Restituisci il controllo",
     "agent": "Il tuo assistente sta guidando. Prendi il controllo per cliccare o scrivere tu; aspetterà finché non glielo restituisci.",
+    "agentAlone": "Il tuo assistente sta guidando.",
     "yours": "Hai il controllo; il tuo assistente aspetta. Torna a lui alle {time} se non fai nulla.",
     "ended": "Il browser è chiuso.",
     "waiting": "In attesa della prima immagine della pagina…",
+    "blank": "Il browser di questo server legge le pagine senza disegnarle: non c'è nulla da guardare e nessuno può subentrare. Un amministratore può scegliere un altro browser in Amministrazione, Istanza.",
     "surface": "Pagina web: clicca sull’immagine, scrivi con la tastiera",
     "picture": "Immagine della pagina «{title}»",
     "type": "Scrivi nella pagina",
@@ -10850,6 +10887,16 @@
         "count": "Quanti",
         "days": "Non più vecchi di, in giorni",
         "gb": "Non più di, in GB, tutti insieme"
+      },
+      "browser_engine": {
+        "name": "Quale browser",
+        "about": "Il browser con cui l'assistente apre le pagine web. Gli altri non vengono mantenuti sul server.",
+        "engine": "Browser",
+        "engine_auto": "Automatico: quello consigliato per questo server",
+        "engine_full": "Browser completo",
+        "engine_light": "Browser leggero",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Solo testo"
       },
       "sandbox_programs": {
         "name": "Programmi e browser",

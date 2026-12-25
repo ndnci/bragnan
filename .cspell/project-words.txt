@@ -956,7 +956,6 @@ xsession
 xsessionrc
 keccak
 minisign
-pkexec
 zipformer
 libritts
 FLEURS
@@ -970,4 +969,6 @@ tilda
 rofi
 wofi
 dmenu
+FSETID
 krunner
+Lightpanda

@@ -277,6 +277,7 @@ impl Session {
             allow: t.allow,
             out: None,
             browser: false,
+            engine: None,
         };
         let session = sandbox
             .open_session(&req)

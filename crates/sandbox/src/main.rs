@@ -27,7 +27,9 @@
 //!   them. In a container (Docker Compose), run networks have no gateway and this is not needed.
 //! - `BRAGNAN_SANDBOX_BROWSER_IMAGE`: the browser image (ADR-0028); browser sessions are offered
 //!   only when it is set. Pulled when an administrator turns the browser on and removed when they
-//!   turn it off (ADR-0045). `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` (follows the server, 1536 at most).
+//!   turn it off (ADR-0045). When it is Bragnan's own, the images of its other browsers are found beside it, and
+//!   an administrator chooses one in the app (ADR-0153). `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` (follows the server,
+//!   1536 at most).
 //! - `BRAGNAN_SANDBOX_BUILD_IMAGE`: the app build image (ADR-0032); app builds are offered only
 //!   when it is set. It is pulled when an administrator turns apps in Rust on and removed when
 //!   they turn them off (`PUT /v1/images/build`, ADR-0045), not when the controller starts. `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` and
@@ -48,9 +50,10 @@
 
 use std::sync::Arc;
 
+use bragnan_core::browser_engines;
 use bragnan_sandbox::docker::{Docker, valid_image};
 use bragnan_sandbox::gate;
-use bragnan_sandbox::images::OnDemandImage;
+use bragnan_sandbox::images::{self, Made, OnDemandImage};
 use bragnan_sandbox::limits::Decided;
 use bragnan_sandbox::runner::{self, Browser, Builds, Egress, Settings};
 use bragnan_sandbox::server::{Controller, router};
@@ -98,6 +101,33 @@ async fn on_demand(docker: &Docker, image: &str) -> Result<Arc<OnDemandImage>, S
         .map_err(|e| e.to_string())?;
     tracing::info!(%image, state = ?it.status().state, "image on demand");
     Ok(Arc::new(it))
+}
+
+/// Bragnan's browsers beside the complete one (ADR-0153), none when the image given is somebody's own. Chrome
+/// is not Bragnan's to give away: its image is made here, from the complete one.
+async fn other_browsers(docker: &Docker, given: &str) -> Result<Vec<(String, Arc<OnDemandImage>)>, String> {
+    let mut all = Vec::new();
+    for e in browser_engines::all().iter().filter(|e| !e.image.is_empty()) {
+        let Some(image) = browser_engines::image(given, e) else {
+            continue;
+        };
+        let it = OnDemandImage::new(docker, image)
+            .await
+            .map_err(|e| e.to_string())?;
+        let it = if e.made_here {
+            it.made(Made {
+                from: given.to_owned(),
+                script: images::CHROME,
+                env: &[("BROWSER_ENGINE", "chrome")],
+                renewed: images::CHROME_RENEWED,
+            })
+        } else {
+            it
+        };
+        tracing::info!(engine = %e.id, image = %it.image, state = ?it.status().state, "browser on demand");
+        all.push((e.id.clone(), Arc::new(it)));
+    }
+    Ok(all)
 }
 
 const NO_GVISOR: &str = "gVisor (runsc) is required and the container engine has no runsc runtime. \
@@ -179,10 +209,13 @@ async fn start() -> Result<(), String> {
             if !valid_image(&image) {
                 return Err("BRAGNAN_SANDBOX_BROWSER_IMAGE is not a valid image reference".into());
             }
-            let on_demand = on_demand(&docker, &image).await?;
+            let given = on_demand(&docker, &image).await?;
             Some(Browser {
-                image,
-                on_demand,
+                others: other_browsers(&docker, &image).await?,
+                on_demand: given,
+                recommended: browser_engines::recommended(machine.or_unknown().memory_mb)
+                    .map(|e| e.id.clone())
+                    .unwrap_or_default(),
                 memory_bytes: 0,
             })
         }

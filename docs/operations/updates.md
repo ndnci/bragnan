@@ -51,7 +51,9 @@ An instance that was there before this feature is told first, and nothing instal
 
 ## Updating with Docker Compose
 
-With the [installer](install.md), `./install.sh update` does steps 1, 3 and 4. By hand:
+With the [installer](install.md), `./install.sh update` does steps 1, 3 and 4. Once the new version runs, it removes
+the images of the versions before from the disk: several GB with the browser of the sandbox. They are downloaded again if you
+ever go back. The image of the update's own program goes at the next update. By hand:
 
 1. Make a backup and keep it until the new version runs well: `./install.sh backup` (`make backup`
    on a development stack).

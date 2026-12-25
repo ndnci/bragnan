@@ -149,9 +149,8 @@ impl Unit {
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
-            | "papers" | "mobile_push" | "sandbox_programs" | "sandbox_workshops" | "sandbox_builds" => {
-                Accept::Apply
-            }
+            | "papers" | "mobile_push" | "sandbox_programs" | "sandbox_workshops" | "sandbox_builds"
+            | "browser_engine" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -1054,6 +1053,17 @@ pub const UNITS: &[Unit] = &[
                 number(512, 16_384),
             ),
         ],
+    ),
+    // Which of Bragnan's own browsers (ADR-0153): their images stay the server's.
+    alone(
+        "browser_engine",
+        Group::Limits,
+        &[field(
+            "engine",
+            "BRAGNAN_SANDBOX_BROWSER_ENGINE",
+            Kind::Choice(bragnan_core::browser_engines::CHOICES),
+        )
+        .or(bragnan_core::browser_engines::AUTO)],
     ),
     alone(
         "sandbox_workshops",

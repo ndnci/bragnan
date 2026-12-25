@@ -1,17 +1,17 @@
 // @ts-check
-// The browser driver (ADR-0028, ADR-0151), started by the sandbox controller as a session: one Chromium
-// with its window on a virtual screen, driven with JSON-RPC 2.0, one message per line on standard input
-// and output. It runs as `nobody` in a read-only container without capabilities; its only way out is
-// the session's egress proxy, when the session has network at all. Nothing stays here: the profile
-// lives in /tmp and goes with the container. What the sites left is asked for by the server before that, and
+// The browser driver (ADR-0028, ADR-0151), started by the sandbox controller as a session: the browser of its
+// image (engine.mjs, ADR-0153), driven with JSON-RPC 2.0, one message per line on standard input and output. It
+// runs as `nobody` in a read-only container without capabilities; its only way out is the session's egress proxy,
+// when the session has network at all. Nothing stays here: the profile lives in /tmp and goes with the
+// container. What the sites left is asked for by the server before that, and
 // given back one site at a time, when that site is opened (ADR-0152).
 //
-// It is what it says it is: a real Chromium on Linux, in the language and at the time of the person, that
+// It is what it says it is: a real browser on Linux, in the language and at the time of the person, that
 // does not hide that it is driven. It does not solve CAPTCHAs: a page that asks for a person is reported,
 // and the person can take over (ADR-0151).
 
 import { createInterface } from "node:readline";
-import { chromium } from "playwright-core";
+import { contextOf, engineOf, startBrowser, VIEWPORT } from "./engine.mjs";
 import {
   bankCheck,
   checkPay,
@@ -42,12 +42,11 @@ import {
   restOf,
   twoFactorKeys,
   UploadParts,
+  versionOf,
 } from "./rules.mjs";
 import { decodeQr, isKeyCode } from "./qr.mjs";
-import { SCREEN, startScreen } from "./screen.mjs";
 
 const ACTION_TIMEOUT = 10_000;
-const VIEWPORT = { width: 1280, height: 800 };
 const NAVIGATION_TIMEOUT = 30_000;
 
 /** @typedef {import("playwright-core").Page} Page */
@@ -55,34 +54,13 @@ const NAVIGATION_TIMEOUT = 30_000;
 
 const proxy = process.env.HTTPS_PROXY || process.env.HTTP_PROXY;
 const locale = process.env.BROWSER_LOCALE || "en-US";
-const browser = await chromium.launch({
-  // A window, as people have: many sites refuse a browser without one, and draw their pages differently.
-  headless: false,
-  // The time zone is the one of the whole browser, rather than one put on each page.
-  env: { ...process.env, DISPLAY: await startScreen(), TZ: process.env.BROWSER_TIMEZONE || "UTC" },
-  // The container is the sandbox: no capabilities, so Chromium's own sandbox cannot start.
-  chromiumSandbox: false,
-  args: [
-    "--no-first-run",
-    "--disable-background-networking",
-    "--disable-sync",
-    `--lang=${locale}`,
-    // What the page does not have of the window: the tabs and the address.
-    `--window-size=${VIEWPORT.width},${VIEWPORT.height + 88}`,
-    "--window-position=40,40",
-  ],
-  // Every destination goes through the proxy, the loopback too (Chromium skips the proxy for it
-  // otherwise, and the container's own loopback has nothing to offer).
-  ...(proxy ? { proxy: { server: proxy, bypass: "<-loopback>" } } : {}),
-});
-const context = await browser.newContext({
-  acceptDownloads: true,
-  viewport: VIEWPORT,
-  // The one there is: else a page is told that the screen is as small as the page.
-  screen: SCREEN,
-  serviceWorkers: "block",
+const engine = engineOf(process.env.BROWSER_ENGINE);
+const browser = await startBrowser(engine, {
+  proxy,
   locale,
+  timezone: process.env.BROWSER_TIMEZONE || "UTC",
 });
+const context = await browser.newContext(contextOf(engine, locale));
 context.setDefaultTimeout(ACTION_TIMEOUT);
 context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
 
@@ -117,6 +95,15 @@ const MAX_VISITED = 200;
 let ownPage = false;
 /** A site that asks for a person this many times is not opened again in this browser. */
 const MAX_ASKED = 3;
+
+/** A picture of a page, from a browser that draws none (ADR-0153). */
+function needsPicture() {
+  if (engine.draws) return;
+  throw refusal(
+    `This instance's browser (${engine.name}) reads pages and draws none: there is no picture, and nobody can take it over.`,
+    "no_picture",
+  );
+}
 
 /** @param {Page} page */
 function track(page) {
@@ -303,6 +290,7 @@ const MAX_PICTURES = 20;
  * @returns {Promise<string[]>}
  */
 async function qrKeys(p) {
+  if (!engine.draws) return [];
   const keys = [];
   const pictures = p.locator("img, canvas, svg, [role=img], object, picture");
   const count = Math.min(await pictures.count(), 200);
@@ -540,6 +528,7 @@ const methods = {
       ...(await where(p)),
       status: now,
       remembers,
+      draws: engine.draws,
       refused,
       asks,
       rest: now === 429 && !asks ? Math.ceil(((resting.get(site) ?? 0) - Date.now()) / 1000) : undefined,
@@ -770,6 +759,7 @@ const methods = {
     return where(current);
   },
   async screenshot(params) {
+    needsPicture();
     const p = await page();
     if (await cardFilled(p)) {
       throw refusal("Card details are filled in on this page: no picture is taken of it.", "secret");
@@ -790,6 +780,7 @@ const methods = {
   // tools answered by sample outputs, captured as a PNG. Only the given files are served; any
   // other request is refused. The browser's tabs are not touched.
   async render(params) {
+    needsPicture();
     const v = checkPreview(params);
     const own = await browser.newContext({
       viewport: { width: v.width, height: v.height },
@@ -838,6 +829,7 @@ const methods = {
   // field holds something.
   async capture() {
     const p = await page();
+    if (!engine.draws) return { ...(await where(p)), skipped: "no_picture" };
     if ((await secrets(p)).length > 0 || (await cardFilled(p)))
       return { ...(await where(p)), skipped: "secret" };
     const data = await p.screenshot({ type: "jpeg", quality: 60 });
@@ -850,15 +842,47 @@ const methods = {
     // One line of the session holds four megabytes at most.
     return JSON.stringify(state).length < 3_000_000 ? state : { ...state, origins: [] };
   },
+  // What this browser is, and what a site sees of it (ADR-0153): on an empty page of ours, nothing is asked of
+  // anybody.
+  async about() {
+    // Lightpanda has one context: a page of ours beside the assistant's, there.
+    const own = engine.draws ? await browser.newContext(contextOf(engine, locale)) : null;
+    ownPage = !own;
+    const p = await (own ?? context).newPage().finally(() => {
+      ownPage = false;
+    });
+    try {
+      await p.route("**/*", (r) => r.fulfill({ contentType: "text/html", body: "<!doctype html>" }));
+      await p.goto(PREVIEW_ORIGIN);
+      const seen = await p.evaluate(() => ({
+        user_agent: navigator.userAgent,
+        language: navigator.language,
+        time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        automated: navigator.webdriver === true,
+      }));
+      // Its own number, where the image knows it better than what sites are told.
+      const version = process.env.BROWSER_VERSION || versionOf(seen.user_agent);
+      return { engine: engine.id, name: engine.name, version, draws: engine.draws, ...seen };
+    } finally {
+      await (own ?? p).close();
+    }
+  },
   async downloads() {
     return { downloads: downloads.splice(0) };
   },
   // Live view (BR-002): the latest screencast frame of the current tab, when newer than `after`.
   async frame(params) {
     const p = await page();
-    await screencast(p);
     const after = Number.isInteger(params.after) ? /** @type {number} */ (params.after) : -1;
     const shown = await where(p);
+    if (!engine.draws) {
+      // No picture: where it is, each time that changes.
+      const at = `${shown.url} ${shown.title}`;
+      if (at !== live.at) live.seq += 1;
+      live.at = at;
+      return { ...shown, seq: live.seq, changed: live.seq > after };
+    }
+    await screencast(p);
     if (!live.frame || live.page !== p) {
       // Nothing painted since the screencast started: take one picture.
       const data = await p.screenshot({ type: "jpeg", quality: 55 });
@@ -871,6 +895,7 @@ const methods = {
   },
   // Live view: what the person does while in control. Coordinates are CSS pixels of the viewport.
   async input(params) {
+    needsPicture();
     const p = await page();
     const input = checkInput(params);
     // The person is there: what the site asked for is being answered.
@@ -903,6 +928,7 @@ const live = {
   /** @type {import("playwright-core").CDPSession | null} */ cdp: null,
   /** @type {{ data: string, width: number, height: number } | null} */ frame: null,
   seq: 0,
+  /** Where a browser that draws nothing is. */ at: "",
 };
 
 /** Starts the CDP screencast on `p` (stopping it on the previous tab). @param {Page} p */
@@ -958,7 +984,8 @@ async function handle(line) {
     return;
   }
   const id = m.id;
-  if (m.method === "ping") return send({ jsonrpc: "2.0", id, result: {} });
+  if (m.method === "ping")
+    return send({ jsonrpc: "2.0", id, result: { engine: engine.id, draws: engine.draws } });
   if (m.method === "close") {
     if (id !== undefined) send({ jsonrpc: "2.0", id, result: {} });
     await browser.close();

@@ -968,6 +968,41 @@
         "ready": "Tarayıcının imajı sunucuda.",
         "failed": "Tarayıcının imajı indirilemedi: {error}. Tekrar denemek için seçeneği kapatıp açın."
       },
+      "browsers": {
+        "intro": "Sunucuda sadece seçtiğiniz kalır. İlk önce yenisi getirilir, sonra eskisi kaldırılır.",
+        "autoNow": "Burada: {name}.",
+        "about": {
+          "full": "Siteler tarafından en çok kabul edilen. Canlı izleyebilir ve devralabilirsiniz, örneğin giriş yapmak için.",
+          "light": "Küçük bir sunucudan daha az yer kaplar. Canlı izleyebilir ve devralabilirsiniz, ancak daha fazla site onu reddeder veya sayfalarını farklı çizer.",
+          "chrome": "Google'ın kendi tarayıcısı. Diğerlerini reddeden birkaç site onu kabul eder; çoğu için hiçbir şey değişmez.",
+          "text": "En hızlısı ve en az yer kaplar. Sayfaları okur ve formları doldurur, ancak hiçbir şey çizmez: canlı görüntü yok, ekran görüntüsü yok ve kimse giriş yapmak veya kişi isteyen bir siteye cevap vermek için devralamaz."
+        },
+        "recommended": "Önerilen",
+        "recommendedInfo": "Bu sunucunun belleğine uyan.",
+        "used": "Kullanımda",
+        "usedInfo": "Asistanın sayfaları açtığı tarayıcı.",
+        "memory": "{memory} belleğe kadar",
+        "disk": "{disk} disk",
+        "downloading": "Görüntüsü indiriliyor…",
+        "making": "Google Chrome indiriliyor ve görüntüsü oluşturuluyor. Birkaç dakika sürer…",
+        "chromeTitle": "Google Chrome kullanılsın mı?",
+        "chromeAsk": "Bu sunucu Google'dan indirir ve Google'ın hizmet şartları geçerlidir. Bragnan'ın kendisinin dağıtmasına izin verilmez.",
+        "chromeConfirm": "İndir ve kullan",
+        "ownImage": "Bu sunucu tarayıcısının görüntüsünü kendisi adlandırır (BRAGNAN_SANDBOX_BROWSER_IMAGE), bu nedenle burada seçilebilecek başka bir şey yok.",
+        "try": "Dene",
+        "tryLater": "Görüntüsü henüz sunucuda değil.",
+        "seen": {
+          "title": "Bir sitenin gördüğü",
+          "browser": "Tarayıcı",
+          "userAgent": "Kendini nasıl tanıttığı",
+          "language": "Dil",
+          "timeZone": "Saat dilimi",
+          "automated": "Bir program tarafından yönlendirildiğini söyler",
+          "yes": "Evet",
+          "no": "Hayır",
+          "started": "Başlatma zamanı"
+        }
+      },
       "app_builds": {
         "label": "Rust uygulamaları",
         "hint": "Asistan uygulamaları JavaScript ile yazar, derleme yapmaz. Açıkken, birisi istediğinde Rust uygulamaları da derleyebilir: kum havuzu derleme imajını indirir (yaklaşık {$buildImageGb} GB) ve her derleme dakikalar sürer ve {$buildMemoryGb} GB'a kadar bellek kullanır. Kapalıyken imaj kaldırılır.",
@@ -7399,9 +7434,11 @@
     "take": "Kontrolü al",
     "giveBack": "Kontrolü geri ver",
     "agent": "Asistanınız sürüyor. Kendiniz tıklamak veya yazmak için kontrolü alın; kontrolü geri verene kadar bekler.",
+    "agentAlone": "Asistanınız sürüş yapıyor.",
     "yours": "Kontrol sizde; asistanınız bekliyor. Hiçbir şey yapmazsanız kontrol {time} saatinde ona geri döner.",
     "ended": "Tarayıcı kapatıldı.",
     "waiting": "Sayfanın ilk resmi bekleniyor…",
+    "blank": "Bu sunucunun tarayıcısı sayfaları çizmeden okur: izlenecek bir şey yok ve kimse devralamaz. Bir yönetici, Yönetim, Örnek bölümünde başka bir tarayıcı seçebilir.",
     "surface": "Web sayfası: resme tıklayın, klavyeyle yazın",
     "picture": "“{title}” sayfasının resmi",
     "type": "Sayfaya yazın",
@@ -10850,6 +10887,16 @@
         "count": "Kaç tane",
         "days": "Gün olarak, bundan eski değil",
         "gb": "GB olarak, hepsi birlikte, bundan fazla değil"
+      },
+      "browser_engine": {
+        "name": "Hangi tarayıcı",
+        "about": "Asistanın web sayfalarını açtığı tarayıcı. Diğerleri sunucuda tutulmaz.",
+        "engine": "Tarayıcı",
+        "engine_auto": "Otomatik: bu sunucu için önerilen",
+        "engine_full": "Tam tarayıcı",
+        "engine_light": "Hafif tarayıcı",
+        "engine_chrome": "Google Chrome",
+        "engine_text": "Sadece metin"
       },
       "sandbox_programs": {
         "name": "Programlar ve tarayıcı",

@@ -215,6 +215,8 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
             "sites": c.settings().egress.as_ref().map(|e| e.rules.sites()).unwrap_or_default(),
             "browser": c.settings().browser.as_ref().is_some_and(|b| b.on_demand.ready()),
             "browser_image": c.settings().browser.as_ref().map(|b| b.on_demand.status()),
+            "browsers": c.settings().browser.as_ref().map(|b| b.states()).unwrap_or_default(),
+            "recommended_browser": c.settings().browser.as_ref().map(|b| b.recommended.clone()),
             // Builds work once the build image is on this host (it is pulled on demand).
             "builds": c.settings().builds.as_ref().is_some_and(|b| b.on_demand.ready()),
             "build_image": c.settings().builds.as_ref().map(|b| b.on_demand.status()),
@@ -298,7 +300,9 @@ async fn want_image(
         "browser" => s.browser.as_ref().map(|b| &b.on_demand),
         "build" => s.builds.as_ref().map(|b| &b.on_demand),
         "workshop" => s.workshop.as_ref().map(|w| &w.on_demand),
-        _ => None,
+        other => other
+            .strip_prefix("browser-")
+            .and_then(|id| s.browser.as_ref().and_then(|b| b.of(Some(id)))),
     };
     let Some(image) = image else {
         return problem(StatusCode::NOT_FOUND, "This sandbox has no such image.");

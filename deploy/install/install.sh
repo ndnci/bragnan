@@ -199,6 +199,13 @@ Science kits for the workshop (docs/operations/kits.md), none by default
                         medicine, maps, finance, optimisation, astronomy, signal, writing
   --no-kits             do not ask
 
+The assistant's browser (docs/operations/sandbox.md, The browser)
+  --browser NAME        auto: the one that suits this server's memory (the default)
+                        full: a complete Chromium    light: Chromium without a window
+                        chrome: Google Chrome        text: Lightpanda, which only reads
+                        with a terminal a first install asks. It is downloaded once an administrator
+                        turns the browser on, and changed in Administration, Instance
+
 The first administrator
   --admin-email E       create them at the end of the install (with a terminal the installer
   --admin-name N        asks; without one, these three create them, or a setup link is printed).
@@ -236,9 +243,12 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION=""
-LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
+LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-" INSTALL_BROWSER=""
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
+# The browsers of contracts/browser-engines.json, and the memory from which the complete one suits a server.
+BROWSERS="auto full light chrome text"
+BROWSER_FULL_FROM_MB=6000
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -321,6 +331,7 @@ while [ $# -gt 0 ]; do
     --mode) need_value "$@"; INSTALL_MODE="${2//-/_}"; shift ;;
     --kits) need_value "$@"; INSTALL_KITS="${2//,/ }"; shift ;;
     --no-kits) INSTALL_KITS="" ;;
+    --browser) need_value "$@"; INSTALL_BROWSER="$2"; shift ;;
     --manager) MANAGER=1 ;;
     --no-manager) MANAGER=-1 ;;
     --admin-email) need_value "$@"; ADMIN_EMAIL="$2"; shift ;;
@@ -349,6 +360,8 @@ if [ "$INSTALL_KITS" != - ]; then
     [[ " $KITS " == *" $kit "* ]] || die "--kits takes names among: ${KITS// /, }"
   done
 fi
+[ -z "$INSTALL_BROWSER" ] || [[ " $BROWSERS " == *" $INSTALL_BROWSER "* ]] ||
+  die "--browser takes one of: ${BROWSERS// /, }"
 case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;; esac
 [ -z "$HTTP_PORT" ] || [[ "$HTTP_PORT" =~ ^[0-9]+$ && "$HTTP_PORT" -ge 1 && "$HTTP_PORT" -le 65535 ]] ||
   die "--http-port is a port number"
@@ -1432,7 +1445,8 @@ sandbox() { # fresh: 1 on a first install, which may ask
   image="${prefix}bragnan-sandbox-build"
   current="$(env_get BRAGNAN_SANDBOX_BUILD_IMAGE)"
   case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_BUILD_IMAGE "$image:$VERSION_CHOSEN" ;; esac
-  # So is the browser image (about 2.5 GB), for when they turn the browser on (ADR-0091).
+  # So is the browser image (about 1.7 GB), for when they turn the browser on (ADR-0091). The images of the other
+  # browsers have its name and a suffix (ADR-0153).
   image="${prefix}bragnan-sandbox-browser"
   current="$(env_get BRAGNAN_SANDBOX_BROWSER_IMAGE)"
   case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_BROWSER_IMAGE "$image:$VERSION_CHOSEN" ;; esac
@@ -2431,6 +2445,47 @@ kits() { # fresh: 1 on a first install, which may ask
   info "kits installed in the background after the first account: ${INSTALL_KITS// /, }"
 }
 
+about_browser() { # what the question says of each
+  case "$1" in
+    auto) printf 'Automatic, recommended: the %s suits this server' "$2" ;;
+    full) printf 'Complete browser (Chromium): the most accepted by sites. You can watch it and take over' ;;
+    light) printf 'Light browser (Chromium without a window): takes less memory, more sites refuse it' ;;
+    chrome) printf 'Google Chrome: a few difficult sites accept it. Downloaded from Google, under its terms' ;;
+    text) printf 'Text only (Lightpanda): the fastest and smallest. Nobody can watch it or take over' ;;
+  esac
+}
+
+# Which browser the assistant opens pages with (ADR-0153): only the first account reads the answer, and nothing is
+# downloaded before an administrator turns the browser on. Afterwards it is in Administration, Instance.
+browser() { # fresh: 1 on a first install, which may ask
+  local n engine mem_kb suits="light browser"
+  if [ -z "$INSTALL_BROWSER" ]; then
+    [ "$1" = 1 ] && [ "$SANDBOX_ON" = 1 ] && can_ask || return 0
+    mem_kb="$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo 2>/dev/null || echo 0)"
+    [ "$((${mem_kb:-0} / 1024))" -lt "$BROWSER_FULL_FROM_MB" ] || suits="complete browser"
+    step "The assistant's browser"
+    say "  To open web pages. It is downloaded once you turn the browser on in Administration, Instance,"
+    say "  where you can also choose another one."
+    n=1
+    for engine in $BROWSERS; do
+      say "  $n. $(about_browser "$engine" "$suits")"
+      n=$((n + 1))
+    done
+    while :; do
+      ask "  Your choice (1 to $((n - 1)))" 1
+      [[ "$REPLY" =~ ^[0-9]$ ]] && [ "$REPLY" -ge 1 ] && [ "$REPLY" -lt "$n" ] && break
+    done
+    INSTALL_BROWSER="$(echo "$BROWSERS" | cut -d' ' -f"$REPLY")"
+  elif [ "$1" = 0 ]; then
+    warn "--browser is for a first install: choose it in Administration, Instance"
+    return 0
+  elif [ "$SANDBOX_ON" = 0 ]; then
+    warn "the browser runs in the code sandbox, which is off: --browser is left out"
+    return 0
+  fi
+  env_put BRAGNAN_INSTALL_BROWSER "$INSTALL_BROWSER"
+}
+
 # A clickable link where the terminal shows them (OSC 8), the plain address everywhere else.
 link() {
   if [ "$OUT_TTY" = 1 ] && [ "${TERM:-dumb}" != dumb ]; then
@@ -2605,6 +2660,7 @@ cmd_install() {
   count_installs "$fresh"
   models "$fresh"
   autonomy "$fresh"
+  browser "$fresh"
   kits "$fresh"
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy missing)"
@@ -2646,6 +2702,35 @@ go_back() { # from-version schema-before
   fi
   bring_up missing 300 || die "$from does not start either; see: cd $DIR && docker compose logs"
   [ -z "$aside" ] || info "the database as the new version left it is kept as $aside"
+}
+
+# The images of earlier versions, which nothing starts any more: several GB for each update, with those the sandbox
+# downloaded. Only published ones, which come back if somebody ever asks for that version again; never one a
+# container uses, nor a version another Bragnan of this server runs.
+old_images() { # says each one that can go
+  local prefix="${SERVER_CHOSEN%bragnan-server}" used others ref tag
+  # Built here: nothing could download them again.
+  case "$prefix" in "$SERVER_CHOSEN" | "") return 0 ;; esac
+  used="$(docker ps -a --format '{{.Image}}' 2>/dev/null || true)"
+  others="$(docker ps -a --format '{{.Label "com.docker.compose.project"}} {{.Image}}' 2>/dev/null |
+    awk -v mine="$(project)" 'NF == 2 && $1 != mine { print $2 }' || true)"
+  while IFS= read -r ref; do
+    tag="${ref##*:}"
+    case "$ref" in "$prefix"bragnan-*) ;; *) continue ;; esac
+    grep -qE '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$' <<<"$tag" || continue
+    [ "$tag" != "$VERSION_CHOSEN" ] || continue
+    [ "$(printf '%s\n' "$tag" "$VERSION_CHOSEN" | sort -V | head -n 1)" = "$tag" ] || continue
+    ! grep -qxF "$ref" <<<"$used" || continue
+    ! grep -qE "bragnan-[a-z-]+:${tag//./\\.}\$" <<<"$others" || continue
+    printf '%s\n' "$ref"
+  done < <(docker image ls --format '{{.Repository}}:{{.Tag}}' 2>/dev/null)
+}
+tidy_images() {
+  local ref gone=0
+  while IFS= read -r ref; do
+    if docker image rm "$ref" >/dev/null 2>&1; then gone=$((gone + 1)); fi
+  done < <(old_images)
+  [ "$gone" = 0 ] || info "$gone image(s) of earlier versions removed from the disk"
 }
 
 cmd_update() {
@@ -2709,6 +2794,7 @@ cmd_update() {
     die "$VERSION_CHOSEN did not start here, so $from runs again with your data as it was before the update"
   fi
   rm -f "$KEEP_DUMP" "$ENV_FILE.before-$STAMP"
+  tidy_images
   ok "$(project) now runs $VERSION_CHOSEN"
 }
 

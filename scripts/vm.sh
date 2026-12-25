@@ -250,7 +250,7 @@ cmd_try() {
     fi
     if [ "${VM_BROWSER:-0}" = 1 ]; then
       guest "docker build -q -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser:dev . >/dev/null"
-      features="$features BRAGNAN_SANDBOX_INTERNET=true BRAGNAN_SANDBOX_BROWSER=true"
+      features="$features BRAGNAN_SANDBOX_INTERNET=true BRAGNAN_SANDBOX_BROWSER=true BRAGNAN_SANDBOX_BROWSER_ENGINE=full"
     fi
     sandbox=--sandbox
   fi

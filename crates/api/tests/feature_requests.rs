@@ -7,11 +7,11 @@ use std::sync::Arc;
 
 use axum::{Router, body::Body};
 use bragnan_api::{AppState, router};
-use bragnan_core::config::Config;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_identity::bootstrap::{self, BootstrapState};
 use bragnan_sandbox::images::ImageState;
 use bragnan_sandbox::testing::stand_in;
+use bragnan_settings::Environment;
 use http::{Request, StatusCode, header};
 use http_body_util::BodyExt;
 use serde_json::{Value, json};
@@ -55,7 +55,8 @@ async fn instance(sandbox: &str) -> Instance {
     let sandbox = sandbox.to_owned();
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-workshop-{}", Uuid::now_v7()));
-    let cfg = Config::from_lookup(move |k| match k {
+    // What it is set with, for what changes a setting too: never the variables of the computer it runs on.
+    let environment = Environment::new(move |k| match k {
         "BRAGNAN_MODE" => Some("test".into()),
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
@@ -63,10 +64,13 @@ async fn instance(sandbox: &str) -> Instance {
         "BRAGNAN_SANDBOX_URL" => Some(sandbox.clone()),
         "BRAGNAN_SANDBOX_TOKEN" => Some(bragnan_sandbox::testing::TOKEN.to_owned()),
         _ => None,
-    })
-    .expect("config");
+    });
     let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
-    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let cfg = environment.load(db.system(), &envelope).await.expect("config");
+    let app = router(AppState {
+        environment,
+        ..AppState::new(cfg, db.clone(), envelope)
+    });
     let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
         .await
         .unwrap()
@@ -198,4 +202,39 @@ async fn only_an_administrator_answers() {
             .await
             .unwrap();
     assert_eq!(on, 0);
+}
+
+/// Which browser the assistant has (ADR-0153): the list with the one recommended, chosen as a setting, brought at once.
+#[tokio::test]
+async fn an_administrator_chooses_the_browser() {
+    let sandbox = stand_in(ImageState::Ready).await;
+    let i = instance(&sandbox.url).await;
+    let which = async |mark: &str| {
+        let (s, v) = i.ask("GET", "/admin/sandbox", Value::Null).await;
+        assert_eq!(s, StatusCode::OK);
+        let all = v["controller"]["browsers"].as_array().unwrap().clone();
+        assert_eq!(all.len(), 4);
+        let marked = all.iter().filter(|b| b[mark] == true);
+        marked
+            .map(|b| b["id"].as_str().unwrap().to_owned())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(which("recommended").await, ["full"]);
+    assert_eq!(which("used").await, ["full"]);
+
+    let choose = async |engine: Value| {
+        let body = json!({ "values": { "engine": engine } });
+        i.ask("PUT", "/admin/settings/browser_engine", body).await.0
+    };
+    assert_eq!(choose(json!("netscape")).await, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(choose(json!("light")).await, StatusCode::OK);
+    let jobs: i64 = sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = 'sandbox.build_image'")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(jobs, 1);
+
+    // Off, there is nothing to try.
+    let (s, _) = i.ask("POST", "/admin/sandbox/browser/try", Value::Null).await;
+    assert_eq!(s, StatusCode::CONFLICT);
 }
