@@ -36,7 +36,7 @@ If the browser cannot open the app, type in the app the code that the page shows
 minutes, and only in the app that asked for it.
 
 You can also start from **My Bragnan → Devices → Pair a device → Computer**. The app then shows which Bragnan
-the link is for, and waits for you to accept.
+the link is for, and waits for you to accept. If the link does not open the app, paste it in the place of the address.
 
 The app can be connected to several Bragnan, each in its own window: **Connections and options**, in the menu of
 the icon by the clock.
@@ -45,6 +45,7 @@ the icon by the clock.
 
 Closing the window leaves the app by the clock. Its menu opens Bragnan, says how many notifications are unread, and
 stops the app (**Quit Bragnan**). On GNOME, the icon needs the **AppIndicator** extension, which Ubuntu has.
+Without it, right-click Bragnan among your programs to open **Connections and options**, or start `bragnan-desktop --options`.
 
 If you [turned on your phrase](../operations/voice.md#a-phrase-that-wakes-bragnan) in the app, it listens for it with the window
 closed, and from the start of the computer if you chose **Start with the computer**. The window comes to the front when it hears

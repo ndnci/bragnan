@@ -22,6 +22,10 @@ export type Look = {
   shortcut: "works" | "system" | "taken" | "missing" | "off";
 };
 
+/** What the page asks about: an error of one question is not left under the next. */
+export const about = ({ offered, waiting }: Pick<Look, "offered" | "waiting">): string =>
+  offered ? `offered ${offered.host} ${offered.fingerprint}` : waiting ? `waiting ${waiting.host}` : "";
+
 /** The text at `path`, its values in their places. */
 export function say(texts: Texts, path: string, values: Record<string, string> = {}): string {
   let at: string | Texts | undefined = texts;

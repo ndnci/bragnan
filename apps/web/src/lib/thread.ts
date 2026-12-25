@@ -19,6 +19,8 @@ export interface ThreadList {
   requests: ThreadRequest[];
   /** There are older ones. */
   more: boolean;
+  /** When the server said so, or when the last one was sent. */
+  asOf: number;
 }
 
 /** The latest requests the server gave, after the older ones that were read before them. */
@@ -45,18 +47,26 @@ const same = (a: ThreadList, b: ThreadList) =>
 
 /**
  * The thread around the request on screen. Until the server says what its topic is, one just sent goes on with
- * the thread it was sent from. `was` itself when nothing changed.
+ * the thread it was sent from. `was` itself when nothing changed. `readAt`: when `topic` was read. What was kept of
+ * the topic from before the thread went on does not take away what came since: it is being read again.
  */
-export function threadOf(was: ThreadList | null, run: ShownRequest, topic: Topic | undefined): ThreadList {
+export function threadOf(
+  was: ThreadList | null,
+  run: ShownRequest,
+  topic: Topic | undefined,
+  readAt = 0,
+): ThreadList {
+  const known = was?.requests.some((r) => r.run_id === run.id);
+  if (was && known && readAt < was.asOf) return was;
   if (topic?.requests.some((r) => r.run_id === run.id)) {
     const id = topic.context_id ?? run.conversationId;
     const kept = was?.id === id ? was : null;
     const requests = kept ? joined(kept.requests, topic.requests) : topic.requests;
     const further = !!kept && requests.length > topic.requests.length;
-    const now = { id, title: topic.title, requests, more: further ? kept.more : topic.more };
+    const now = { id, title: topic.title, requests, more: further ? kept.more : topic.more, asOf: readAt };
     return was && same(was, now) ? was : now;
   }
-  if (was?.requests.some((r) => r.run_id === run.id)) return was;
+  if (was && known) return was;
   const own: ThreadRequest = {
     run_id: run.id,
     conversation_id: run.conversationId,
@@ -65,14 +75,14 @@ export function threadOf(was: ThreadList | null, run: ShownRequest, topic: Topic
     created_at: new Date().toISOString(),
   };
   if (was && run.fresh && was.requests.some((r) => r.conversation_id === run.conversationId))
-    return { ...was, requests: [...was.requests, own] };
-  return { id: run.conversationId, title: "", requests: [own], more: false };
+    return { ...was, requests: [...was.requests, own], asOf: Date.now() };
+  return { id: run.conversationId, title: "", requests: [own], more: false, asOf: 0 };
 }
 
 /** The thread around the request on screen, and the way further back. */
-export function useThread(run: ShownRequest, topic: Topic | undefined) {
-  const [list, setList] = useState<ThreadList>(() => threadOf(null, run, topic));
-  const now = threadOf(list, run, topic);
+export function useThread(run: ShownRequest, topic: Topic | undefined, readAt: number) {
+  const [list, setList] = useState<ThreadList>(() => threadOf(null, run, topic, readAt));
+  const now = threadOf(list, run, topic, readAt);
   if (now !== list) setList(now);
   const [reading, setReading] = useState(false);
   const [failed, setFailed] = useState(false);

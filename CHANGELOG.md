@@ -6,6 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
+### The home screen
+- **The phone app has the arrangements too**, in **Settings → Display**, with a picture of each: Presence, Messages with or without the sphere,
+  or one answer per screen. It follows the wide screen until you choose.
+- **Bragnan helps you choose.** In the window of the arrangements, write what you like in your own words, then **Ask Bragnan**: it shows the
+  ones that suit you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
+- Opening an earlier answer no longer makes the later ones leave the thread for a moment.
+
+## 0.12.0 — 2026-12-25
+
 ### Voice
 - **“Ok Bragnan”.** Say a phrase and Bragnan listens, with your hands busy or away from the screen. Choose yours in **My Bragnan →
   Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
@@ -13,6 +22,12 @@ its Conventional Commits.
   before the phrase. One press at the top of the screen pauses it. The app for computers listens with its
   window closed too, and comes to the front when you call it. The phone app listens while it is on the screen: turn it on in its
   **Settings**.
+
+### Your computer
+- Once your assistant has looked at your screen, it uses the mouse and the keyboard of your computer, and no longer its own browser by
+  mistake. It also finds a computer by its name.
+- The app for computers takes a link to pair pasted in the place of the address, and no longer shows an old error under the next question.
+- On Linux without an icon by the clock, right-click Bragnan among your programs to open **Connections and options**.
 
 ### The home screen
 - **Seven arrangements of the home screen, for you to choose.** **My Bragnan → Profile → Arrangement of the home screen** opens a window with
@@ -23,9 +38,7 @@ its Conventional Commits.
   - **Workbench**, with or without lines: your requests, the conversation in short bubbles, and on the right what Bragnan is doing now
     with the whole answer under it.
   - **Reading**: one large answer and nothing else.
-- **Bragnan helps you choose.** In the same window, write what you like in your own words, then **Ask Bragnan**: it shows the ones that suit
-  you, and says why. In the terminal: `bragnan settings layouts --ask "like a messenger"`.
-- **On a phone, an arrangement of its own**, in its browser and in the phone app (**Settings → Display**). It follows the wide screen
+- **On a phone, an arrangement of its own.** The same window has a second page for the browser of a phone, which follows the wide screen
   until you choose: Presence, Messages with or without the sphere, or one answer per screen, where a finger goes from one answer to the next.
 - **With or without the sphere, the live view and the steps.** Three switches in the same window, for every arrangement.
 - **Long conversations stay light.** A thread reads earlier answers as you scroll up, what you are reading does not move, and you find
@@ -50,6 +63,7 @@ its Conventional Commits.
 - **Copy what you asked** with the button beside your message; in the phone app, press your message for a moment too. The button that copies
   an answer now says so.
 - The bar at the top of a window is lighter in light mode.
+- The menu around the sphere always opens with its motion, also when you press it as soon as the page is there.
 
 ## 0.11.0 — 2026-12-25
 
