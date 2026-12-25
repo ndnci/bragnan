@@ -385,6 +385,8 @@
       "test": "Verbinding testen",
       "testOk": "{count, plural, one {# model beschikbaar} other {# modellen beschikbaar}}",
       "default": "Standaard",
+      "ending": "{model}, het standaardmodel, eindigt op {date}. Kies voor die dag een ander model.",
+      "endingTitle": "Dit model eindigt binnenkort",
       "makeDefault": "Standaard gebruiken",
       "enabled": "Ingeschakeld",
       "sharedBadge": "Gedeeld",
@@ -3001,6 +3003,9 @@
       "task": {
         "reminder": "Herinnering",
         "assigned": "Aan jou toegewezen"
+      },
+      "models": {
+        "ending": "Een model dat eindigt"
       },
       "person": {
         "birthday": "Verjaardag",
@@ -9795,7 +9800,9 @@
       }
     },
     "readsPictures": "Leest afbeeldingen.",
-    "textOnly": "Leest alleen tekst, geen afbeeldingen."
+    "textOnly": "Leest alleen tekst, geen afbeeldingen.",
+    "ends": "Zijn service stopt het op {date}.",
+    "ended": "Zijn service stopte het op {date}."
   },
   "modelTrouble": {
     "title": "De oorspronkelijke fout",

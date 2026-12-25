@@ -368,6 +368,7 @@ impl ChatProvider for ChatgptPlan {
                                     .map(str::to_owned),
                                 context_window: m.get("context_window").and_then(Value::as_u64),
                                 sees: None,
+                                ..ModelInfo::default()
                             })
                         })
                         .collect()

@@ -385,6 +385,8 @@
       "test": "接続テスト",
       "testOk": "{count, plural, one {# モデル利用可能} other {# モデル利用可能}}",
       "default": "デフォルト",
+      "ending": "{model}（デフォルトモデル）は{date}に終了します。それまでに別のモデルを選択してください。",
+      "endingTitle": "このモデルは間もなく終了します",
       "makeDefault": "デフォルトで使用",
       "enabled": "有効",
       "sharedBadge": "共有中",
@@ -3001,6 +3003,9 @@
       "task": {
         "reminder": "リマインダー",
         "assigned": "あなたに割り当て"
+      },
+      "models": {
+        "ending": "終了するモデル"
       },
       "person": {
         "birthday": "誕生日",
@@ -9795,7 +9800,9 @@
       }
     },
     "readsPictures": "画像を読み取れます。",
-    "textOnly": "テキストのみ対応。画像は読み取れません。"
+    "textOnly": "テキストのみ対応。画像は読み取れません。",
+    "ends": "そのサービスは{date}にモデルを停止します。",
+    "ended": "そのサービスは{date}にモデルを停止しました。"
   },
   "modelTrouble": {
     "title": "元のエラー",

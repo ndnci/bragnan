@@ -192,7 +192,7 @@ pub enum ChatEvent {
     },
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ModelInfo {
     pub id: String,
     pub display_name: Option<String>,
@@ -203,6 +203,12 @@ pub struct ModelInfo {
     /// Whether it sees the pictures it is sent, when the list says it ([`uses::sees_listed`]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sees: Option<bool>,
+    /// The day its service stops it (`2027-02-10`), when the list says it ([`uses::ends_listed`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ends: Option<String>,
+    /// The model its service recommends in its place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub instead: Option<String>,
 }
 
 impl ModelInfo {

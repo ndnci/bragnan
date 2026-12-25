@@ -385,6 +385,8 @@
       "test": "Probar conexión",
       "testOk": "{count, plural, one {# modelo disponible} other {# modelos disponibles}}",
       "default": "Predeterminado",
+      "ending": "{model}, el modelo predeterminado, finaliza el {date}. Elige otro antes de ese día.",
+      "endingTitle": "Este modelo finaliza pronto",
       "makeDefault": "Usar por defecto",
       "enabled": "Activado",
       "sharedBadge": "Compartido",
@@ -3001,6 +3003,9 @@
       "task": {
         "reminder": "Recordatorio",
         "assigned": "Asignada a ti"
+      },
+      "models": {
+        "ending": "Un modelo que finaliza"
       },
       "person": {
         "birthday": "Cumpleaños",
@@ -9795,7 +9800,9 @@
       }
     },
     "readsPictures": "Lee imágenes.",
-    "textOnly": "Solo lee texto, no imágenes."
+    "textOnly": "Solo lee texto, no imágenes.",
+    "ends": "Su servicio lo detiene el {date}.",
+    "ended": "Su servicio lo detuvo el {date}."
   },
   "modelTrouble": {
     "title": "El error original",

@@ -318,6 +318,8 @@ pub struct Choosable {
     pub model: String,
     /// Whether it sees pictures, when its provider says it.
     pub sees: Option<bool>,
+    /// The day its service stops it, when it says it.
+    pub ends: Option<String>,
 }
 
 /// The models the person may choose under `gate`, by provider: none when choosing is off.
@@ -331,19 +333,18 @@ pub async fn choosable(tx: &mut Tx, gate: &Gate) -> Result<Vec<Choosable>, Error
         .into_iter()
         .filter(|p| p.enabled && p.thinks())
     {
-        let sees: std::collections::HashMap<String, bool> = row
-            .listed()
-            .into_iter()
-            .filter_map(|m| Some((m.id, m.sees?)))
-            .collect();
+        let mut listed: std::collections::HashMap<String, _> =
+            row.listed().into_iter().map(|m| (m.id.clone(), m)).collect();
         for model in known_models(&row) {
             if gate.refuses(&model).is_none() {
+                let about = listed.remove(&model).unwrap_or_default();
                 out.push(Choosable {
                     provider_id: row.id,
                     provider_label: row.label.clone(),
                     provider_kind: row.kind.clone(),
                     shared: row.owner_user_id.is_none(),
-                    sees: sees.get(&model).copied(),
+                    sees: about.sees,
+                    ends: about.ends,
                     model,
                 });
             }

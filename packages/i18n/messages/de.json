@@ -385,6 +385,8 @@
       "test": "Verbindung testen",
       "testOk": "{count, plural, one {# Modell verfügbar} other {# Modelle verfügbar}}",
       "default": "Standard",
+      "ending": "{model}, das Standardmodell, endet am {date}. Wähle vor diesem Tag ein anderes aus.",
+      "endingTitle": "Dieses Modell endet bald",
       "makeDefault": "Als Standard verwenden",
       "enabled": "Aktiv",
       "sharedBadge": "Geteilt",
@@ -3001,6 +3003,9 @@
       "task": {
         "reminder": "Erinnerung",
         "assigned": "Dir zugewiesen"
+      },
+      "models": {
+        "ending": "Ein Modell, das endet"
       },
       "person": {
         "birthday": "Geburtstag",
@@ -9795,7 +9800,9 @@
       }
     },
     "readsPictures": "Liest Bilder.",
-    "textOnly": "Liest nur Text, keine Bilder."
+    "textOnly": "Liest nur Text, keine Bilder.",
+    "ends": "Sein Dienst stellt es am {date} ein.",
+    "ended": "Sein Dienst hat es am {date} eingestellt."
   },
   "modelTrouble": {
     "title": "Der ursprüngliche Fehler",
