@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### The app for computers
+- On Linux, the packages say who makes the app, its page and what it does, and software centers show its name, its icon and pictures of it once
+  it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
+
 ### Models that end
 - **Bragnan sees by itself that a model is about to stop.** It reads the list of each of your services again every day. The lists where
   you choose a model say “Its service stops it on…”, and Bragnan no longer picks such a model by itself.
