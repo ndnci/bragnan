@@ -44,6 +44,7 @@
     "memory.ingest": 1800,
     "memory.install_model": 1800,
     "memory.sweep": 600,
+    "models.refresh": 300,
     "notify.deliver": 60,
     "people.birthdays": 60,
     "robot.step": 600,

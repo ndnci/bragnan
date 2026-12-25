@@ -46,6 +46,7 @@ fn listed(m: &Value) -> Option<ModelInfo> {
         context_window: None,
         uses,
         sees: None,
+        ..ModelInfo::default()
     })
 }
 

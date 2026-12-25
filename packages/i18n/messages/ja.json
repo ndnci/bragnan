@@ -387,6 +387,10 @@
       "test": "接続テスト",
       "testOk": "{count, plural, one {# モデル利用可能} other {# モデル利用可能}}",
       "default": "デフォルト",
+      "ending": "{model}（デフォルトモデル）は{date}に終了します。それまでに別のモデルを選択してください。",
+      "endingTitle": "このモデルは間もなく終了します",
+      "over": "{model}（デフォルトモデル）は{date}に終了しました。別のモデルを選択してください。",
+      "overTitle": "このモデルは終了しました",
       "makeDefault": "デフォルトで使用",
       "enabled": "有効",
       "sharedBadge": "共有中",
@@ -1784,7 +1788,9 @@
       "backup_no_room": "このバックアップを安全に復元するにはディスクの空き容量が少なすぎます。",
       "private": "プライベートな会話は共有されません。その内容は残ることを意図していません。",
       "no_answer": "まだ共有する回答がありません。",
-      "too_many_links": "すでに多くのリンクがあります。最初に不要になったリンクを停止してください。"
+      "too_many_links": "すでに多くのリンクがあります。最初に不要になったリンクを停止してください。",
+      "feature_off": "これはここではオフになっています。管理者が管理の機能でオンにできます。",
+      "someone_else": "このタスクは他のユーザーのものです。"
     },
     "payload_too_large": "許可されたサイズを超えています。",
     "demo": "デモの一部ではありません。自分のBragnanでは機能します。"
@@ -3145,6 +3151,9 @@
         "assigned": "あなたに割り当て",
         "worked": "タスクの結果",
         "unfinished": "未完了のタスク"
+      },
+      "models": {
+        "ending": "終了するモデル"
       },
       "person": {
         "birthday": "誕生日",
@@ -9993,7 +10002,9 @@
       }
     },
     "readsPictures": "画像を読み取れます。",
-    "textOnly": "テキストのみ対応。画像は読み取れません。"
+    "textOnly": "テキストのみ対応。画像は読み取れません。",
+    "ends": "そのサービスは{date}にモデルを停止します。",
+    "ended": "そのサービスは{date}にモデルを停止しました。"
   },
   "modelTrouble": {
     "title": "元のエラー",
@@ -12180,13 +12191,14 @@
       "memory_ingest": "記憶用にファイルを読み取り中",
       "memory_install_model": "記憶検索モデルをインストール中",
       "memory_sweep": "記憶を整理中",
+      "models_refresh": "サービスの提供するモデルを再読込中",
       "notify_deliver": "通知を送信中",
       "people_birthdays": "誕生日を確認中",
       "robot_step": "ロボットをトレーニング中",
       "sandbox_build_image": "キットを準備中",
       "server_backup_nightly": "夜間バックアップを開始",
       "server_disk": "ディスクを占有しているものを測定",
-      "tasks_alone": "ブラグナンに残されたタスクを開始する",
+      "tasks_alone": "Bragnanに任せたタスクを開始する",
       "tasks_reminders": "タスクのリマインダー",
       "teaching_follow": "学習中の小さなモデルをフォロー中",
       "teaching_write": "小さなモデルのサンプルを書き込み中",

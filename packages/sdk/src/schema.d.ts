@@ -12236,6 +12236,11 @@ export interface components {
             links: components["schemas"]["ChatLink"][];
         };
         ChoosableModelDto: {
+            /**
+             * Format: date
+             * @description The day its service stops it, when it says it.
+             */
+            ends?: string | null;
             model: string;
             /** Format: uuid */
             provider_id: string;
@@ -15468,6 +15473,11 @@ export interface components {
             /** Format: int64 */
             context_window?: number | null;
             display_name?: string | null;
+            /**
+             * Format: date
+             * @description The day its service stops it, when it says it.
+             */
+            ends?: string | null;
             id: string;
             /**
              * @description What it is for: `chat`, `embedding`, `transcription`, `speech`, `image`, `video`, `music`,

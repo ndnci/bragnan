@@ -288,6 +288,7 @@ impl ChatProvider for Gemini {
                                     .map(str::to_string),
                                 context_window: m.get("inputTokenLimit").and_then(Value::as_u64),
                                 sees: None,
+                                ..ModelInfo::default()
                             })
                         })
                         .collect()

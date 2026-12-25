@@ -387,6 +387,10 @@
       "test": "Testa anslutning",
       "testOk": "{count, plural, one {# modell tillgänglig} other {# modeller tillgängliga}}",
       "default": "Standard",
+      "ending": "{model}, standardmodellen, upphör {date}. Välj en annan innan dess.",
+      "endingTitle": "Denna modell upphör snart",
+      "over": "{model}, standardmodellen, avslutades den {date}. Välj en annan.",
+      "overTitle": "Denna modell har avslutats",
       "makeDefault": "Använd som standard",
       "enabled": "Aktiverad",
       "sharedBadge": "Delad",
@@ -1784,7 +1788,9 @@
       "backup_no_room": "Disken har för lite ledigt utrymme för att återställa denna säkerhetskopia säkert.",
       "private": "En privat konversation delas inte: inget av den är avsett att finnas kvar.",
       "no_answer": "Det finns inget svar att dela än.",
-      "too_many_links": "Du har redan många länkar. Stoppa en du inte längre behöver först."
+      "too_many_links": "Du har redan många länkar. Stoppa en du inte längre behöver först.",
+      "feature_off": "Detta är avstängt här. En administratör kan slå på det under Administration, Funktioner.",
+      "someone_else": "Denna uppgift tillhör någon annan."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -3145,6 +3151,9 @@
         "assigned": "Tilldelad dig",
         "worked": "Resultat av en uppgift",
         "unfinished": "Uppgift inte klar"
+      },
+      "models": {
+        "ending": "En modell som upphör"
       },
       "person": {
         "birthday": "Födelsedag",
@@ -9993,7 +10002,9 @@
       }
     },
     "readsPictures": "Läser bilder.",
-    "textOnly": "Läser bara text, inte bilder."
+    "textOnly": "Läser bara text, inte bilder.",
+    "ends": "Dess tjänst stoppar den {date}.",
+    "ended": "Dess tjänst stoppade den {date}."
   },
   "modelTrouble": {
     "title": "Det ursprungliga felet",
@@ -12180,6 +12191,7 @@
       "memory_ingest": "Läser en fil för minnet",
       "memory_install_model": "Installerar minnessökningsmodellen",
       "memory_sweep": "Städar minnet",
+      "models_refresh": "Läser igen vilka modeller dina tjänster erbjuder",
       "notify_deliver": "Skickar aviseringar",
       "people_birthdays": "Letar efter födelsedagar",
       "robot_step": "Tränar en robot",
