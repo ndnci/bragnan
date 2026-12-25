@@ -428,6 +428,12 @@
       "about": "Discord-da sual verin və ya GitHub-da bir səhv və ya ideya bildirin. Hər ikisi ictimai yerdir: orada heç vaxt şifrə və ya şəxsi söhbət yerləşdirməyin.",
       "discord": "Discord-a qoşul",
       "issues": "GitHub-ı aç"
+    },
+    "layout": {
+      "about": "Yalnız ana ekran dəyişir. Telefonun brauzeri eyni şəkildə düzülür.",
+      "sphereHelp": "Kürə düzülüşə görə var və ya yoxdur. Onu götürə, olmayan yerdə isə kiçik bir kürə göstərə bilərsiniz.",
+      "previewHelp": "Bragnan işləyərkən, onun nə etdiyini görürsünüz: axtarır, yazır, göndərir… Telefonunuz bunu çəkir, server yox.",
+      "enlarge": "Daha böyük görün"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Keç",
     "sphere": "Onun rəngi və hərəkəti nə etdiyini göstərir. Danışmaq üçün kürəyə toxunun və ya onu barmağınızla çevirin.",
     "composer": "Burada istədiyinizi soruşun. Sancaq foto və fayl əlavə edir, mikrofon dediklərinizi yazır, + isə dərin araşdırmanı, modeli və ya büdcəni seçir. İşləyərkən nə etdiyi kürənin üstündə görünür.",
+    "composerPlain": "Burada istədiyinizi soruşun. Sancaq foto və fayl əlavə edir, mikrofon dediklərinizi yazır, + isə dərin araşdırmanı, modeli və ya büdcəni seçir. İşləyərkən nə etdiyi söhbətdə görünür.",
     "tabsTitle": "Və qalan hər şey",
     "tabs": "Gələn qutunuz, tapşırıqlarınız və fayllarınız. Sonuncu ikon yaddaşı və parametrləri açır, orada bu ikonların adlarını göstərə bilərsiniz."
   },

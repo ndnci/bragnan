@@ -428,6 +428,12 @@
       "about": "Stelle eine Frage auf Discord oder melde einen Fehler oder eine Idee auf GitHub. Beide sind öffentlich: poste dort niemals ein Passwort oder eine private Unterhaltung.",
       "discord": "Dem Discord beitreten",
       "issues": "GitHub öffnen"
+    },
+    "layout": {
+      "about": "Nur der Startbildschirm ändert sich. Der Browser eines Telefons ist genauso angeordnet.",
+      "sphereHelp": "Die Sphäre ist da oder nicht, je nach Anordnung. Du kannst sie entfernen oder eine kleine haben, wo keine ist.",
+      "previewHelp": "Während Bragnan arbeitet, siehst du, was es tut: suchen, schreiben, senden… Dein Telefon zeichnet es, nicht der Server.",
+      "enlarge": "Größer ansehen"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Überspringen",
     "sphere": "Farbe und Bewegung zeigen, was er gerade tut. Tippe auf die Kugel, um zu sprechen, oder drehe sie mit dem Finger.",
     "composer": "Frag hier, was du willst. Die Büroklammer fügt Fotos und Dateien hinzu, das Mikrofon schreibt, was du sagst, und mit dem + wählst du Deep Research, das Modell oder das Budget. Während er arbeitet, erscheint über der Kugel, was er tut.",
+    "composerPlain": "Frag hier, was du willst. Die Büroklammer fügt Fotos und Dateien hinzu, das Mikrofon schreibt, was du sagst, und mit dem + wählst du Deep Research, das Modell oder das Budget. Während er arbeitet, erscheint in der Unterhaltung, was er tut.",
     "tabsTitle": "Und alles andere",
     "tabs": "Dein Eingang, deine Aufgaben und deine Dateien. Das letzte Symbol öffnet das Gedächtnis und die Einstellungen, wo du die Namen dieser Symbole einblenden kannst."
   },

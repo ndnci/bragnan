@@ -428,6 +428,12 @@
       "about": "Ask a question on Discord, or report a bug or an idea on GitHub. Both are public: never post a password or a private conversation there.",
       "discord": "Join the Discord",
       "issues": "Open GitHub"
+    },
+    "layout": {
+      "about": "Only the home screen changes. The browser of a phone is arranged the same way.",
+      "sphereHelp": "The sphere is there or not as the arrangement has it. You can take it away, or have a small one where there is none.",
+      "previewHelp": "While Bragnan works, you see what it is doing: searching, writing, sending… Your phone draws it, not the server.",
+      "enlarge": "See it larger"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Skip",
     "sphere": "Its colour and its movement show what it is doing. Touch it to talk, or turn it with your finger.",
     "composer": "Ask for anything here. The paperclip adds photos and files, the microphone writes what you say, and the + chooses deep research, the model or the budget. While it works, what it is doing appears above the sphere.",
+    "composerPlain": "Ask for anything here. The paperclip adds photos and files, the microphone writes what you say, and the + chooses deep research, the model or the budget. While it works, what it is doing appears in the conversation.",
     "tabsTitle": "And everything else",
     "tabs": "Your inbox, your tasks and your files. The last icon opens the memory and the settings, where you can show the names of these icons."
   },

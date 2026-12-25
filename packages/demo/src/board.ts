@@ -207,6 +207,24 @@ export class DemoBoard {
     return { total: all.length, topics: all.slice(from, from + Number(asked.get("limit") ?? 50)) };
   }
 
+  /** The last requests, those that hold these words when there are some. */
+  recent(q: string | null, limit: number, shown: (text: string) => string): Item[] {
+    const words = wordsOf(q);
+    return [...this.requests]
+      .sort((a, b) => b.askedAt - a.askedAt)
+      .filter((r) => holds(`${shown(r.question)} ${shown(r.title)}`.toLowerCase(), words))
+      .slice(0, limit)
+      .map((r) => ({
+        run_id: r.run.id,
+        conversation_id: r.run.conversation_id,
+        question: r.question,
+        status: this.told(r).status,
+        context_id: r.card,
+        context_title: r.title,
+        created_at: this.iso(r.askedAt),
+      }));
+  }
+
   /** The requests that hold every word, or one of them (`any`), the last asked first. */
   search(q: string | null, shown: (text: string) => string, any = false): Item[] {
     const words = wordsOf(q).filter((w) => !any || w.length > 3);

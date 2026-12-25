@@ -428,6 +428,12 @@
       "about": "Ställ en fråga på Discord, eller rapportera en bugg eller en idé på GitHub. Båda är offentliga: lägg aldrig upp ett lösenord eller en privat konversation där.",
       "discord": "Gå med i Discord",
       "issues": "Öppna GitHub"
+    },
+    "layout": {
+      "about": "Endast hemskärmen ändras. Telefonens webbläsare är ordnad på samma sätt.",
+      "sphereHelp": "Sfären finns där eller inte, beroende på arrangemanget. Du kan ta bort den, eller ha en liten där det inte finns någon.",
+      "previewHelp": "Medan Bragnan arbetar ser du vad den gör: söker, skriver, skickar… Din telefon ritar det, inte servern.",
+      "enlarge": "Se större"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Hoppa över",
     "sphere": "Dess färg och rörelse visar vad den gör. Tryck på sfären för att prata, eller vrid den med fingret.",
     "composer": "Be om vad du vill här. Med gemet lägger du till bilder och filer, mikrofonen skriver det du säger, och med + väljer du djup forskning, modell eller budget. Medan den arbetar visas det den gör ovanför sfären.",
+    "composerPlain": "Be om vad du vill här. Med gemet lägger du till bilder och filer, mikrofonen skriver det du säger, och med + väljer du djup forskning, modell eller budget. Medan den arbetar visas det den gör i konversationen.",
     "tabsTitle": "Och allt annat",
     "tabs": "Din inkorg, dina uppgifter och dina filer. Den sista ikonen öppnar minnet och inställningarna, där du kan visa ikonernas namn."
   },

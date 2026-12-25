@@ -629,6 +629,11 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await page.goto("/");
   await send("Which boats leave in the morning?");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  // What the page keeps of the topic of this request is from before the next one, whatever the machine is busy with.
+  const alone = `/api/v1/runs/${new URL(page.url()).pathname.split("/").pop()}/topic`;
+  const topicAlone = await (await page.request.get(alone)).json();
+  expect(topicAlone.requests).toHaveLength(1);
+  await page.route(`**${alone}`, (route) => route.fulfill({ json: topicAlone }));
   await send("Which boats leave in the evening?");
   // The question before it stays, with its answer.
   const thread = page.getByTestId("thread");
@@ -641,6 +646,24 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   // An earlier answer takes the whole window from its own card, and is still in its place after.
   const morning = thread.locator("li").first();
   const at = (await morning.boundingBox())!.y;
+  // It is slow to be read again.
+  await page.unroute(`**${alone}`);
+  await page.route(`**${alone}`, async (route) => {
+    await new Promise((wait) => setTimeout(wait, 700));
+    await route.continue();
+  });
+  // Counted at each picture of the page: what leaves and comes back is not found by looking after.
+  await page.evaluate(() => {
+    const seen = { fewest: Infinity };
+    const look = () => {
+      const now = document.querySelectorAll('[data-testid="thread"] li').length;
+      seen.fewest = Math.min(seen.fewest, now);
+      requestAnimationFrame(look);
+    };
+    look();
+    Object.assign(window, { threadSeen: seen });
+  });
+  const again = page.waitForResponse(`**${alone}`);
   await morning.getByRole("button", { name: "Full screen" }).click();
   await expect(page.getByTestId("answer-full")).toContainText("Which boats leave in the morning?");
   await page.keyboard.press("Escape");
@@ -648,6 +671,13 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect(morning).toHaveAttribute("data-current", "true");
   await expect(replies).toHaveCount(2);
   expect(Math.abs((await morning.boundingBox())!.y - at)).toBeLessThanOrEqual(2);
+  await again;
+  await page.waitForTimeout(300);
+  expect(Math.abs((await morning.boundingBox())!.y - at)).toBeLessThanOrEqual(2);
+  expect(
+    await page.evaluate(() => (window as unknown as { threadSeen: { fewest: number } }).threadSeen.fewest),
+  ).toBe(2);
+  await page.unroute(`**${alone}`);
 
   // One being written keeps its last words in sight, down to its end.
   await send("Tell me a long story about boats [[words:800]]");

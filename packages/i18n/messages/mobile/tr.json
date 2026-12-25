@@ -428,6 +428,12 @@
       "about": "Discord'da bir soru sorun veya GitHub'da bir hata ya da fikir bildirin. Her ikisi de herkese açıktır: asla bir parola veya özel bir konuşmayı oraya göndermeyin.",
       "discord": "Discord'a katıl",
       "issues": "GitHub'ı aç"
+    },
+    "layout": {
+      "about": "Yalnızca ana ekran değişir. Bir telefonun tarayıcısı aynı şekilde düzenlenir.",
+      "sphereHelp": "Küre, düzene göre vardır ya da yoktur. Onu kaldırabilir ya da olmayan yerde küçük bir tane bulundurabilirsiniz.",
+      "previewHelp": "Bragnan çalışırken, ne yaptığını görürsünüz: arama, yazma, gönderme… Telefonunuz bunu çizer, sunucu değil.",
+      "enlarge": "Daha büyük görün"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Atla",
     "sphere": "Rengi ve hareketi ne yaptığını gösterir. Konuşmak için küreye dokunun veya parmağınızla döndürün.",
     "composer": "Burada istediğinizi sorun. Ataşla fotoğraf ve dosya ekleyin, mikrofon söylediklerinizi yazar; + ile de derin araştırmayı, modeli veya bütçeyi seçin. Çalışırken yaptığı şey kürenin üzerinde görünür.",
+    "composerPlain": "Burada istediğinizi sorun. Ataşla fotoğraf ve dosya ekleyin, mikrofon söylediklerinizi yazar; + ile de derin araştırmayı, modeli veya bütçeyi seçin. Çalışırken yaptığı şey sohbette görünür.",
     "tabsTitle": "Ve geri kalan her şey",
     "tabs": "Gelen kutunuz, görevleriniz ve dosyalarınız. Son simge belleği ve ayarları açar; ayarlarda bu simgelerin adlarını gösterebilirsiniz."
   },

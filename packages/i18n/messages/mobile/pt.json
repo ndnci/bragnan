@@ -428,6 +428,12 @@
       "about": "Faça uma pergunta no Discord ou reporte um bug ou uma ideia no GitHub. Ambos são públicos: nunca poste uma palavra-passe ou uma conversa privada lá.",
       "discord": "Entrar no Discord",
       "issues": "Abrir o GitHub"
+    },
+    "layout": {
+      "about": "Apenas o ecrã inicial muda. O navegador de um telefone é organizado da mesma forma.",
+      "sphereHelp": "A esfera está lá ou não, conforme a disposição. Pode removê-la, ou ter uma pequena onde não há nenhuma.",
+      "previewHelp": "Enquanto o Bragnan funciona, vê o que ele está a fazer: a pesquisar, a escrever, a enviar… O seu telefone desenha, não o servidor.",
+      "enlarge": "Ver maior"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Saltar",
     "sphere": "A sua cor e movimento mostram o que está a fazer. Toque na esfera para falar ou gire-a com o dedo.",
     "composer": "Peça o que quiser aqui. O clipe adiciona fotos e ficheiros, o microfone escreve o que diz, e com o + escolhe a pesquisa aprofundada, o modelo ou o orçamento. Enquanto trabalha, o que está a fazer aparece por cima da esfera.",
+    "composerPlain": "Peça o que quiser aqui. O clipe adiciona fotos e ficheiros, o microfone escreve o que diz, e com o + escolhe a pesquisa aprofundada, o modelo ou o orçamento. Enquanto trabalha, o que está a fazer aparece na conversa.",
     "tabsTitle": "E tudo o resto",
     "tabs": "A sua caixa de entrada, as suas tarefas e os seus ficheiros. O último ícone abre a memória e as definições, onde pode mostrar os nomes destes ícones."
   },

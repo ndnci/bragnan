@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Ana ekranın düzülüşü",
-      "about": "Yalnız ana ekran dəyişir, daxil olduğunuz hər brauzerdə. Telefon tətbiqi özününkünü saxlayır.",
+      "about": "Yalnız ana ekran dəyişir, daxil olduğunuz hər yerdə: brauzerlərdə və telefon tətbiqində.",
       "phoneLabel": "Telefonda ana ekranın təşkili",
       "screens": {
         "label": "Ekran",
@@ -1116,7 +1116,7 @@
         "drawings": "Çizgilər"
       },
       "phone": {
-        "about": "Telefonun brauzerində və onun qədər dar bir pəncərədə.",
+        "about": "Telefon tətbiqində, telefonun brauzerində və bir telefon qədər dar pəncərədə.",
         "names": {
           "presence": "Varlıq",
           "presence-thread": "Mesajlar, sfera ilə",
@@ -1145,7 +1145,7 @@
         "presence": "Ortada kürə və bir dəfəyə bir cavab. Oxlar mövzunun digər suallarına gedir.",
         "presence-thread": "Yuxarıda kürə. Onun altında mövzunun hər sualı və cavabı, bir-birinin ardınca: əvvəlkiləri oxumaq üçün yuxarı sürüşdürün.",
         "presence-wide": "Geniş ekranda kürə, onun addımları və etdikləri solda qalır. Cavab üçün sağda bütün yer var.",
-        "classic": "Sorğularınız qatlanan sütunda, söhbət ortada bir ip kimi, mesaj qutusu onun altında. Kürə yoxdur.",
+        "classic": "Sorğularınız qatlanan sütunda, söhbət ortada, mesajlar bir-birinin altında, mesaj qutusu onun altında. Kürə yoxdur.",
         "workbench": "Sorğularınız, sonra söhbət qısa baloncuklarda. Sağda Bragnanın hazırda nə etdiyi və bir xəttin altında bütün cavab.",
         "workbench-flow": "İş masası ilə eyni, xətlər olmadan: söhbət və cavab bir səhifədir.",
         "focus": "Bir böyük cavab və başqa heç nə. Sorğularınız mesaj qutusunun üstündəki düymənin arxasındadır."
@@ -11064,11 +11064,11 @@
       },
       "home_layout": {
         "name": "Ana ekranın tənzimlənməsi",
-        "about": "Heç nə seçməyənlər üçün ana ekranın brauzerdə necə tənzimləndiyi. Telefon tətbiqi özünü saxlayır.",
+        "about": "Ana ekranın necə təşkil edildiyi, heç nə seçməyənlər üçün.",
         "value_presence": "Presence: sfera ortada, bir dəfəyə bir cavab",
         "value_presence-thread": "Presence, bir mövzu olaraq: sfera yuxarıda, mövzunun hər sualı və cavabı ilə",
         "value_presence-wide": "Varlıq, geniş: geniş ekranda kürə, onun addımları və etdikləri solda qalır. Cavab üçün sağda bütün yer var.",
-        "value_classic": "Klassik: sorğularınız qatlanan sütunda, söhbət ortada bir ip kimi, mesaj qutusu onun altında. Kürə yoxdur.",
+        "value_classic": "Klassik: sorğularınız qatlanan sütunda, söhbət ortada, mesajlar bir-birinin altında, mesaj qutusu onun altında. Kürə yoxdur.",
         "value_workbench": "İş masası: sorğularınız, sonra söhbət qısa baloncuklarda. Sağda Bragnanın hazırda nə etdiyi və bir xəttin altında bütün cavab.",
         "value_workbench-flow": "İş masası, bir parça: iş masası ilə eyni, xətlər olmadan: söhbət və cavab bir səhifədir.",
         "value_focus": "Oxu: bir böyük cavab və başqa heç nə. Sorğularınız mesaj qutusunun üstündəki düymənin arxasındadır."

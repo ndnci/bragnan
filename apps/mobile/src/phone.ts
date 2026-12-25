@@ -5,6 +5,8 @@ import { secureStore } from "./secure";
 const DEFAULTS = {
   /** The names of the tabs under their icons. */
   tabNames: false,
+  /** The arrangements of the home screen are shown as they are, or drawn. */
+  layoutLook: "pictures" as "pictures" | "drawings",
   /** The first visit was shown around. */
   shownAround: false,
   /** The requests whose note about their topic was closed, the last ones. */

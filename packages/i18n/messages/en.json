@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Arrangement of the home screen",
-      "about": "Only the home screen changes, in every browser where you are signed in. The phone app keeps its own.",
+      "about": "Only the home screen changes, everywhere you are signed in: in browsers, and in the phone app.",
       "phoneLabel": "Arrangement of the home screen on a phone",
       "screens": {
         "label": "Screen",
@@ -1116,7 +1116,7 @@
         "drawings": "Drawings"
       },
       "phone": {
-        "about": "In the browser of a phone, and in a window as narrow as one.",
+        "about": "In the phone app, in the browser of a phone, and in a window as narrow as a phone.",
         "names": {
           "presence": "Presence",
           "presence-thread": "Messages, with the sphere",
@@ -11064,7 +11064,7 @@
       },
       "home_layout": {
         "name": "Arrangement of the home screen",
-        "about": "How the home screen is arranged in a browser, for who chose nothing. The phone app keeps its own.",
+        "about": "How the home screen is arranged, for who chose nothing.",
         "value_presence": "Presence: the sphere in the middle, and one answer at a time",
         "value_presence-thread": "Presence, as a thread: the sphere at the top, and every question of the topic with its answer",
         "value_presence-wide": "Presence, wide: on a wide screen, the sphere, its steps and what it is doing stay on the left. The answer has all the room on the right.",

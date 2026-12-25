@@ -41,6 +41,8 @@
     "./imports": "./src/imports.ts",
     "./waysOut": "./src/waysOut.ts",
     "./live": "./src/live.ts",
+    "./layouts": "./src/layouts.ts",
+    "./swipe": "./src/swipe.ts",
     "./answerApp": "./src/answerApp.ts",
     "./world.json": "./src/world.json",
     "./fonts/*": "./fonts/*"

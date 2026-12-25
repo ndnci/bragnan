@@ -5,6 +5,7 @@ import * as Clipboard from "expo-clipboard";
 import Svg, { Path } from "react-native-svg";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
+import { useLayout } from "@/layout";
 import { useApi } from "@/state";
 import { Icon } from "../icons";
 import { mix, useTheme } from "../theme";
@@ -82,9 +83,10 @@ export function Asked({ id, children }: { /** The request. */ id: string; childr
   );
 }
 
-/** Beside the small sphere: two lines at most, and all of it once touched. `children`: what can be done about it. */
+/** Beside the small sphere, or in its place where there is none: two lines at most, and all of it once touched. `children`: what can be done about it. */
 export function Said({ text, tone, children }: { text: string; tone: string; children?: ReactNode }) {
   const theme = useTheme();
+  const { sphere } = useLayout();
   /** The words that are shown whole: others that follow are short again. */
   const [whole, setWhole] = useState<string>();
   const color = mix(tone, theme.surface, 0.08);
@@ -100,7 +102,7 @@ export function Said({ text, tone, children }: { text: string; tone: string; chi
         {text}
       </Text>
       {children}
-      <Tail color={color} side="start" />
+      {sphere && <Tail color={color} side="start" />}
     </View>
   );
 }

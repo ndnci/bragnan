@@ -428,6 +428,12 @@
       "about": "Fai una domanda su Discord, oppure segnala un bug o un'idea su GitHub. Entrambi sono pubblici: non pubblicare mai una password o una conversazione privata.",
       "discord": "Unisciti a Discord",
       "issues": "Apri GitHub"
+    },
+    "layout": {
+      "about": "Solo la schermata principale cambia. Il browser di un telefono è disposto allo stesso modo.",
+      "sphereHelp": "La sfera c’è o non c’è, secondo la disposizione. Puoi toglierla, o averne una piccola dove non c’è.",
+      "previewHelp": "Mentre Bragnan lavora, vedi cosa sta facendo: cercare, scrivere, inviare… Il tuo telefono lo disegna, non il server.",
+      "enlarge": "Ingrandisci"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Salta",
     "sphere": "Il colore e i movimenti mostrano che cosa sta facendo. Toccala per parlare, o girala con il dito.",
     "composer": "Chiedi quello che vuoi qui. La graffetta aggiunge foto e file, il microfono scrive quello che dici, e con il + scegli la ricerca approfondita, il modello o il budget. Mentre lavora, quello che fa appare sopra la sfera.",
+    "composerPlain": "Chiedi quello che vuoi qui. La graffetta aggiunge foto e file, il microfono scrive quello che dici, e con il + scegli la ricerca approfondita, il modello o il budget. Mentre lavora, quello che fa appare nella conversazione.",
     "tabsTitle": "E tutto il resto",
     "tabs": "La posta in arrivo, le attività e i file. L’ultima icona apre la memoria e le impostazioni, dove puoi mostrare i nomi di queste icone."
   },

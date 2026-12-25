@@ -428,6 +428,12 @@
       "about": "Haz una pregunta en Discord, o reporta un error o una idea en GitHub. Ambos son públicos: nunca publiques una contraseña o una conversación privada allí.",
       "discord": "Unirse a Discord",
       "issues": "Abrir GitHub"
+    },
+    "layout": {
+      "about": "Solo la pantalla de inicio cambia. El navegador de un teléfono está dispuesto de la misma manera.",
+      "sphereHelp": "La esfera está o no según la disposición. Puedes quitarla, o tener una pequeña donde no hay ninguna.",
+      "previewHelp": "Mientras Bragnan funciona, ves lo que está haciendo: buscando, escribiendo, enviando… Tu teléfono lo dibuja, no el servidor.",
+      "enlarge": "Ver más grande"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Omitir",
     "sphere": "Su color y sus movimientos muestran lo que está haciendo. Tócala para hablar o gírala con el dedo.",
     "composer": "Pide lo que quieras aquí. El clip añade fotos y archivos, el micrófono escribe lo que dices, y con el + eliges la investigación profunda, el modelo o el presupuesto. Mientras trabaja, lo que hace aparece encima de la esfera.",
+    "composerPlain": "Pide lo que quieras aquí. El clip añade fotos y archivos, el micrófono escribe lo que dices, y con el + eliges la investigación profunda, el modelo o el presupuesto. Mientras trabaja, lo que hace aparece en la conversación.",
     "tabsTitle": "Y todo lo demás",
     "tabs": "Tu bandeja, tus tareas y tus archivos. El último icono abre la memoria y los ajustes, donde puedes mostrar los nombres de estos iconos."
   },

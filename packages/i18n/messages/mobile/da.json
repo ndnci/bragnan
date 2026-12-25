@@ -428,6 +428,12 @@
       "about": "Stil et spørgsmål på Discord, eller rapporter en fejl eller en idé på GitHub. Begge er offentlige: post aldrig en adgangskode eller en privat samtale der.",
       "discord": "Kom med på Discord",
       "issues": "Åbn GitHub"
+    },
+    "layout": {
+      "about": "Kun hjemmeskærmen ændres. Telefonens browser er arrangeret på samme måde.",
+      "sphereHelp": "Sfæren er der eller ej, alt efter arrangementet. Du kan fjerne den eller få en lille, hvor der ikke er nogen.",
+      "previewHelp": "Mens Bragnan arbejder, ser du hvad den gør: søger, skriver, sender… Din telefon tegner det, ikke serveren.",
+      "enlarge": "Se det større"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Spring over",
     "sphere": "Dens farve og bevægelse viser, hvad den laver. Tryk på kuglen for at tale, eller drej den med fingeren.",
     "composer": "Bed om hvad som helst her. Papirclipsen tilføjer billeder og filer, mikrofonen skriver det, du siger, og med + vælger du dybdegående research, model eller budget. Mens den arbejder, vises det, den laver, over kuglen.",
+    "composerPlain": "Bed om hvad som helst her. Papirclipsen tilføjer billeder og filer, mikrofonen skriver det, du siger, og med + vælger du dybdegående research, model eller budget. Mens den arbejder, vises det, den laver, i samtalen.",
     "tabsTitle": "Og alt det andet",
     "tabs": "Din indbakke, dine opgaver og dine filer. Det sidste ikon åbner hukommelsen og indstillingerne, hvor du kan vise navnene på ikonerne."
   },

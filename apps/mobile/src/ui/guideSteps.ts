@@ -14,12 +14,15 @@ export const places: Record<Step, RefObject<HostInstance | null>> = {
   tabs: createRef(),
 };
 
+/** Those that are on screen: some arrangements of the home screen have no sphere. */
+export const stepsHere = () => STEPS.filter((step) => step !== "sphere" || places.sphere.current !== null);
+
 let at: number | null = null;
 const listeners = new Set<() => void>();
 
 /** Goes to a step. Past the last one, or with null, it is over and does not come back by itself. */
 export function goGuide(to: number | null) {
-  at = to !== null && to >= 0 && to < STEPS.length ? to : null;
+  at = to !== null && to >= 0 && to < stepsHere().length ? to : null;
   if (at === null) void choose({ shownAround: true });
   listeners.forEach((l) => l());
 }

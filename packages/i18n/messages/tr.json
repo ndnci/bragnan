@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Ana ekranın düzeni",
-      "about": "Yalnızca ana ekran değişir, oturum açtığınız her tarayıcıda. Telefon uygulaması kendi düzenini korur.",
+      "about": "Yalnızca ana ekran değişir, oturum açtığınız her yerde: tarayıcılarda ve telefon uygulamasında.",
       "phoneLabel": "Telefonda ana ekran düzeni",
       "screens": {
         "label": "Ekran",
@@ -1116,7 +1116,7 @@
         "drawings": "Çizimler"
       },
       "phone": {
-        "about": "Bir telefon tarayıcısında ve bir telefon kadar dar bir pencerede.",
+        "about": "Telefon uygulamasında, bir telefonun tarayıcısında ve telefon kadar dar bir pencerede.",
         "names": {
           "presence": "Varlık",
           "presence-thread": "Küre ile mesajlar",
@@ -1145,7 +1145,7 @@
         "presence": "Ortadaki küre ve her seferinde bir cevap. Oklar, konunun diğer sorularına gider.",
         "presence-thread": "En üstteki küre. Altında, konunun her sorusu ve cevabı, birbiri ardına: öncekileri okumak için yukarı kaydırın.",
         "presence-wide": "Geniş ekranda küre, adımları ve yaptıkları solda kalır. Yanıt ise sağda tüm alanı kaplar.",
-        "classic": "İstekleriniz katlanan bir sütunda, sohbet ortada bir iplik gibi, mesaj kutusu altında. Küre yok.",
+        "classic": "İstekleriniz katlanan bir sütunda, sohbet ortada alt alta, mesaj kutusu altında. Küre yok.",
         "workbench": "İstekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
         "workbench-flow": "Çalışma Tezgahı ile aynı, çizgiler olmadan: sohbet ve yanıt tek sayfa.",
         "focus": "Tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."
@@ -11064,11 +11064,11 @@
       },
       "home_layout": {
         "name": "Ana ekran düzeni",
-        "about": "Hiçbir şey seçmeyenler için ana ekranın tarayıcıda nasıl düzenlendiği. Telefon uygulaması kendi düzenini korur.",
+        "about": "Hiçbir şey seçmeyenler için ana ekranın nasıl düzenlendiği.",
         "value_presence": "Varlık: küre ortada ve her seferinde bir cevap",
         "value_presence-thread": "Varlık, bir konu başlığı olarak: küre üstte ve konunun her sorusu cevabıyla birlikte",
         "value_presence-wide": "Varlık, geniş: geniş ekranda küre, adımları ve yaptıkları solda kalır. Yanıt sağda tüm alanı kaplar.",
-        "value_classic": "Klasik: istekleriniz katlanan bir sütunda, sohbet ortada bir iplik gibi, mesaj kutusu altında. Küre yok.",
+        "value_classic": "Klasik: istekleriniz katlanan bir sütunda, sohbet ortada alt alta, mesaj kutusu altında. Küre yok.",
         "value_workbench": "Çalışma Tezgahı: istekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
         "value_workbench-flow": "Çalışma Tezgahı, tek parça: Çalışma Tezgahı ile aynı, çizgiler olmadan: sohbet ve yanıt tek sayfa.",
         "value_focus": "Okuma: tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."

@@ -428,6 +428,12 @@
       "about": "Stel een vraag op Discord, of meld een bug of een idee op GitHub. Beide zijn openbaar: plaats daar nooit een wachtwoord of een privégesprek.",
       "discord": "Naar de Discord",
       "issues": "GitHub openen"
+    },
+    "layout": {
+      "about": "Alleen het startscherm verandert. De browser van een telefoon is op dezelfde manier ingedeeld.",
+      "sphereHelp": "De bol is er wel of niet, afhankelijk van de indeling. Je kunt hem weghalen, of een kleine hebben waar er geen is.",
+      "previewHelp": "Terwijl Bragnan werkt, zie je wat het doet: zoeken, schrijven, verzenden… Je telefoon tekent het, niet de server.",
+      "enlarge": "Groter bekijken"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Overslaan",
     "sphere": "De kleur en beweging laten zien wat het doet. Raak de bol aan om te praten, of draai hem met je vinger.",
     "composer": "Vraag hier wat je wilt. Met de paperclip voeg je foto’s en bestanden toe, de microfoon schrijft wat je zegt, en met + kies je diepgaand onderzoek, het model of het budget. Terwijl het werkt, verschijnt boven de bol wat het doet.",
+    "composerPlain": "Vraag hier wat je wilt. Met de paperclip voeg je foto’s en bestanden toe, de microfoon schrijft wat je zegt, en met + kies je diepgaand onderzoek, het model of het budget. Terwijl het werkt, verschijnt in het gesprek wat het doet.",
     "tabsTitle": "En al het andere",
     "tabs": "Je Postvak IN, je taken en je bestanden. Het laatste pictogram opent de geheugen en de instellingen, waar je de namen van deze pictogrammen kunt tonen."
   },

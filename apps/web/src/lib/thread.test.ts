@@ -42,6 +42,16 @@ describe("the requests of a thread", () => {
     expect(threadOf(filed, shown(3), topic([asked(1), asked(2), asked(3)], true))).toBe(filed);
   });
 
+  it("does not lose the last ones to what was kept from before them", () => {
+    const first = threadOf(null, shown(1), topic([asked(1)]), 1000);
+    const sent = threadOf(first, shown(2, { fresh: true }), undefined);
+    const both = threadOf(sent, shown(2), topic([asked(1), asked(2)]), sent.asOf + 1);
+    // The first one again: its topic was read when it was alone.
+    expect(threadOf(both, shown(1), topic([asked(1)]), 1000)).toBe(both);
+    // Read again, the server is right: the last one was moved elsewhere.
+    expect(ids(threadOf(both, shown(1), topic([asked(1)]), both.asOf + 1).requests)).toEqual(["r1"]);
+  });
+
   it("is another thread when the request is filed elsewhere", () => {
     const was = threadOf(null, shown(2), topic([asked(1), asked(2)]));
     const elsewhere = threadOf(was, shown(3, { fresh: true }), topic([asked(3)], false, "t2"));

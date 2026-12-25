@@ -23,6 +23,7 @@ const FILES = "/api/v1/files";
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
 const SEARCH = `${RUNS}/search`;
+const RECENT = `${RUNS}/recent`;
 /** What nobody reads on screen, which a search does not look at: identifiers, checksums, times, types of files. */
 const UNREAD =
   /^([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|[0-9a-f]{32,}|\d{4}-\d\d-\d\dT[\d:.]+(Z|[+-]\d\d:?\d\d)|(text|image|audio|video|font|application)\/[\w.+-]+)$/i;
@@ -253,6 +254,12 @@ export class DemoApi {
         return { tokens: Number(said?.tokens ?? 0), cost_micros: Number(said?.cost_micros ?? 0) };
       };
       return json(200, this.inWords(this.board.topics(url.searchParams, shown, used)));
+    }
+    // Those of the board, which can be opened: the recording's own list names others.
+    if (path === RECENT && this.options.cards) {
+      const { searchParams: asked } = url;
+      const recent = this.board.recent(asked.get("q"), Number(asked.get("limit") ?? 20), shown);
+      return json(200, this.inWords(recent));
     }
     if (path === SEARCH) {
       // One page has them all.

@@ -31,6 +31,20 @@ for (const [name, screen] of Object.entries(phones))
     }
   });
 
+test("the arrangements read as a conversation keep the sphere small, or have none", () => {
+  for (const screen of Object.values(phones)) {
+    const { orb, hologram, words } = placesOf(screen, true, true, { small: true });
+    assert.equal(orb.width, 44);
+    assert.equal(hologram, null);
+    assert.ok(words >= bottom(orb));
+    const talking = placesOf(screen, true, true, { small: true, bare: true });
+    assert.equal(talking.orb.width, 0);
+    assert.equal(talking.words, words, "the words start at the same place without it");
+    const rest = placesOf(screen, false, false, { bare: true });
+    assert.ok(rest.words >= screen.top && rest.words < screen.height - screen.composer);
+  }
+});
+
 test("the hologram needs room, and something to show", () => {
   assert.ok(placesOf(phones.usual, true, true).hologram);
   assert.equal(placesOf(phones.usual, true, false).hologram, null);

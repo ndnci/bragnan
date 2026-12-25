@@ -1103,7 +1103,7 @@
     },
     "layout": {
       "label": "Oppsett av startskjermen",
-      "about": "Bare startskjermen endres, i alle nettlesere der du er pålogget. Telefonappen beholder sin egen.",
+      "about": "Bare startskjermen endres, overalt hvor du er logget inn: i nettlesere og i telefonappen.",
       "phoneLabel": "Oppsett av startskjermen på en telefon",
       "screens": {
         "label": "Skjerm",
@@ -1116,7 +1116,7 @@
         "drawings": "Tegninger"
       },
       "phone": {
-        "about": "I nettleseren på en telefon, og i et vindu som er like smalt som en.",
+        "about": "I telefonappen, i nettleseren på en telefon og i et vindu så smalt som en telefon.",
         "names": {
           "presence": "Tilstedeværelse",
           "presence-thread": "Meldinger, med sfæren",
@@ -11064,7 +11064,7 @@
       },
       "home_layout": {
         "name": "Oppstilling av startskjermen",
-        "about": "Hvordan startskjermen er oppstilt i en nettleser, for de som ikke velger noe. Telefonappen har sin egen.",
+        "about": "Hvordan startskjermen er arrangert, for de som ikke valgte noe.",
         "value_presence": "Presence: sfæren i midten, og ett svar om gangen",
         "value_presence-thread": "Presence, som en tråd: sfæren øverst, og hvert spørsmål i emnet med sitt svar",
         "value_presence-wide": "Tilstedeværelse, bred: på en bred skjerm forblir sfæren, dens trinn og hva den gjør på venstre side. Svaret har all plass på høyre side.",

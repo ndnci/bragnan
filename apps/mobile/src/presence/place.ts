@@ -39,17 +39,22 @@ export const ASIDE = { size: 44, edge: 16, line: 56 };
 
 /**
  * `offering`: more than a greeting is under the sphere at rest, which leaves it the room. `reading`: there is
- * an answer to read, and `rtl` says which side the start of a line is.
+ * an answer to read, or a conversation that is always read that way (`small`), and `rtl` says which side the start of
+ * a line is. `bare`: this arrangement has no sphere, and its place is empty.
  */
 export function placesOf(
   s: Screen,
   talking: boolean,
   projecting: boolean,
-  { offering = false, reading = false, rtl = false } = {},
+  { offering = false, reading = false, small = false, bare = false, rtl = false } = {},
 ): Places {
   const middle = s.width / 2;
   const room = roomOf(s);
-  if (talking && reading) {
+  if (bare) {
+    const words = s.top + (talking ? ASIDE.line : Math.max(16, room * (offering ? 0.18 : 0.32)));
+    return { orb: square(middle, s.top, 0), hologram: null, words };
+  }
+  if (talking && (reading || small)) {
     const from = ASIDE.edge + ASIDE.size / 2;
     const orb = square(rtl ? s.width - from : from, s.top + (ASIDE.line - ASIDE.size) / 2, ASIDE.size);
     return { orb, hologram: null, words: s.top + ASIDE.line };

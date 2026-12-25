@@ -15,8 +15,9 @@ import {
 import Svg, { Path, Rect as Ring } from "react-native-svg";
 import { useTranslations } from "use-intl";
 import { cardPosition, holePath, spotlight, type Rect } from "@bragnan/presence/spotlight";
+import { useLayout } from "@/layout";
 import { useStill } from "@/presence/still";
-import { goGuide, places, STEPS, useGuide } from "./guideSteps";
+import { goGuide, places, stepsHere, useGuide } from "./guideSteps";
 import { Button, Note } from "./kit";
 import { useTheme } from "./theme";
 import { Text } from "@/ui/Text";
@@ -35,13 +36,17 @@ function Spotlight({ at }: { at: number }) {
   const shared = useTranslations("shared.guide");
   const theme = useTheme();
   const still = useStill();
-  const step = STEPS[at]!;
+  // The sphere projects what is done only where it is the middle of the screen; elsewhere it is in the conversation.
+  const { layout, sphere } = useLayout();
+  const projected = sphere && layout.flow !== "thread" && layout.id !== "focus";
+  const [steps] = useState(stepsHere);
+  const step = steps[at]!;
   const root = useRef<HostInstance>(null);
   const card = useRef<HostInstance>(null);
   const [screen, setScreen] = useState<{ width: number; height: number } | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [light, setLight] = useState<Rect | null>(null);
-  const last = at === STEPS.length - 1;
+  const last = at === steps.length - 1;
 
   // Follows the control, which can still be moving to its place.
   useEffect(() => {
@@ -163,10 +168,10 @@ function Spotlight({ at }: { at: number }) {
           {step === "tabs" ? t("tabsTitle") : shared(`${step}Title`)}
         </Text>
         <Text style={[styles.body, { color: theme.muted }]}>
-          {step === "inbox" ? shared("inbox") : t(step)}
+          {step === "inbox" ? shared("inbox") : t(step === "composer" && !projected ? "composerPlain" : step)}
         </Text>
         <View style={styles.row}>
-          <Note>{shared("progress", { at: at + 1, count: STEPS.length })}</Note>
+          <Note>{shared("progress", { at: at + 1, count: steps.length })}</Note>
           <View style={styles.buttons}>
             {at > 0 ? (
               <Button kind="plain" label={shared("back")} onPress={() => goGuide(at - 1)} />

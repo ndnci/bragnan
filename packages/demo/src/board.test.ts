@@ -65,6 +65,19 @@ describe("every request of the demo", () => {
     expect((await read("?states=unread")).topics.map((t) => t.run_id)).toEqual(["r3"]);
   });
 
+  it("lists the last requests, each of which opens with its topic", async () => {
+    const { api } = make();
+    const read = async (q: string) =>
+      (await api.handle("GET", at(`/api/v1/runs/recent${q}`), null).json()) as Item[];
+    const recent = await read("?limit=20");
+    expect(contract.problem(contract.find("GET", "/api/v1/runs/recent")!.answer!, recent)).toBeNull();
+    expect(recent.map((r) => r.run_id)).toEqual(["r1", "r2", "r3"]);
+    for (const r of recent)
+      expect(api.handle("GET", at(`/api/v1/runs/${String(r.run_id)}/topic`), null).status).toBe(200);
+    expect((await read("?q=garden&limit=20")).map((r) => r.run_id)).toEqual(["r2"]);
+    expect(await read("?limit=1")).toHaveLength(1);
+  });
+
   it("finds a request by its words, and by what is remembered of it", async () => {
     const { api, cards } = make();
     const found = (await api.handle("GET", at("/api/v1/runs/search?q=garden+stand"), null).json()) as Item[];

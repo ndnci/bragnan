@@ -428,6 +428,12 @@
       "about": "Posez une question sur Discord, ou signalez un bug ou une idée sur GitHub. Les deux sont publics : n’y publiez jamais un mot de passe ou une conversation privée.",
       "discord": "Rejoindre le Discord",
       "issues": "Ouvrir GitHub"
+    },
+    "layout": {
+      "about": "Seul l’écran d’accueil change. Le navigateur d’un téléphone est disposé de la même manière.",
+      "sphereHelp": "La sphère est là ou non selon la disposition. Vous pouvez la retirer, ou en avoir une petite là où il n’y en a pas.",
+      "previewHelp": "Pendant que Bragnan travaille, vous voyez ce qu’il fait : chercher, écrire, envoyer… C’est votre téléphone qui le dessine, pas le serveur.",
+      "enlarge": "Voir en plus grand"
     }
   },
   "filed": {
@@ -489,6 +495,7 @@
     "skip": "Passer",
     "sphere": "Sa couleur et ses mouvements montrent ce qu’il fait. Touchez-la pour parler, ou tournez-la avec le doigt.",
     "composer": "Demandez ce que vous voulez ici. Le trombone ajoute des photos et des fichiers, le micro écrit ce que vous dites, et le + choisit la recherche approfondie, le modèle ou le budget. Pendant qu’il travaille, ce qu’il fait apparaît au-dessus de la sphère.",
+    "composerPlain": "Demandez ce que vous voulez ici. Le trombone ajoute des photos et des fichiers, le micro écrit ce que vous dites, et le + choisit la recherche approfondie, le modèle ou le budget. Pendant qu’il travaille, ce qu’il fait apparaît dans la conversation.",
     "tabsTitle": "Et tout le reste",
     "tabs": "Votre boîte de réception, vos tâches et vos fichiers. La dernière icône ouvre la mémoire et les réglages, où vous pouvez afficher les noms de ces icônes."
   },

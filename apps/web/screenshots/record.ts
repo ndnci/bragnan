@@ -110,6 +110,15 @@ async function settle(page: Page) {
 /** A new account's first visit opens the setup assistant, then the guide: both are closed. */
 async function leaveFirstVisit(page: Page) {
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
+  // It opens once the page knows who visits: waited for when this is a first visit, or it would open over the
+  // first click. Asked in the page, the only place where the static demo answers.
+  const first = await page.evaluate(async () => {
+    const r = await fetch("/api/v1/me", { credentials: "same-origin" });
+    return (
+      r.ok && ((await r.json()) as { user: { onboarding_done: boolean } }).user.onboarding_done === false
+    );
+  });
+  if (first) await expect(wizard).toBeVisible();
   if (await wizard.isVisible().catch(() => false)) {
     for (let i = 0; i < 8; i++) {
       const finish = wizard.getByRole("button", { name: "Finish" });
