@@ -5855,7 +5855,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB). */
+        /**
+         * Upload a document as the raw request body (text, Markdown, HTML, email, PDF, Word, Excel,
+         *     PowerPoint, or a photo in PNG, JPEG or WebP; at most 25 MB).
+         */
         post: operations["uploadSource"];
         delete?: never;
         options?: never;
@@ -5874,6 +5877,26 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["forgetSource"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}/again": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read again a document that could not be read: a model that reads pictures was added meanwhile, a limit
+         *     was raised, a service is back.
+         */
+        post: operations["readSourceAgain"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -8391,6 +8414,22 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["removeTaskReminder"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startTaskWork"];
+        delete: operations["stopTaskWork"];
         options?: never;
         head?: never;
         patch?: never;
@@ -16256,6 +16295,8 @@ export interface components {
             sphere: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
+            /** @description The tasks left to the assistant are begun by it (ADR-0163). */
+            tasks_alone: boolean;
             /**
              * @description Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
              *     `propose` or `off`.
@@ -18622,6 +18663,7 @@ export interface components {
             separator: string;
         };
         TaskDetail: components["schemas"]["TaskRow"] & {
+            alone?: components["schemas"]["TaskWork"] | null;
             /** @description Tasks waiting for this one. */
             blocking: components["schemas"]["TaskRef"][];
             /** @description Tasks this one waits for. */
@@ -18700,6 +18742,7 @@ export interface components {
             /** Format: int32 */
             progress?: number | null;
             repeat?: components["schemas"]["TaskRepeat"] | null;
+            start?: components["schemas"]["TaskStart"] | null;
             status?: components["schemas"]["Status"] | null;
             /** @description Required when creating. */
             title?: string | null;
@@ -18759,9 +18802,45 @@ export interface components {
             title: string;
             /** Format: date-time */
             updated_at: string;
+            work?: components["schemas"]["TaskWorkState"] | null;
             /** Format: uuid */
             workspace_id: string;
         };
+        /**
+         * @description When it starts.
+         * @enum {string}
+         */
+        TaskStart: "soon" | "due";
+        /** @description Where the work of the assistant on a task stands. */
+        TaskWork: {
+            /** Format: uuid */
+            conversation_id?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** @description Why it still waits (`day_limit`, `budget`, `busy`), was stopped (`changed`), or the code of its error. */
+            reason?: string | null;
+            /**
+             * Format: uuid
+             * @description Its request, and the conversation that has it: only for the person it works for.
+             */
+            run_id?: string | null;
+            /** @description How the request stands, when it is theirs: it may wait for an answer. */
+            run_status?: string | null;
+            start_on: components["schemas"]["TaskStart"];
+            /** Format: date-time */
+            started_at?: string | null;
+            state: components["schemas"]["TaskWorkState"];
+            /**
+             * Format: uuid
+             * @description Who left it to their assistant.
+             */
+            user_id: string;
+        };
+        TaskWorkRequest: {
+            start: components["schemas"]["TaskStart"];
+        };
+        /** @enum {string} */
+        TaskWorkState: "waiting" | "working" | "review" | "failed" | "stopped";
         Teaching: {
             base_model?: string | null;
             /** Format: date-time */
@@ -19253,6 +19332,7 @@ export interface components {
             /** @description `layout`, `on` or `off`. */
             sphere?: string | null;
             steps_open?: boolean | null;
+            tasks_alone?: boolean | null;
             topics?: string | null;
         };
         UpdateProviderRequest: {
@@ -34939,6 +35019,43 @@ export interface operations {
             };
         };
     };
+    readSourceAgain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Source"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listSourceChunks: {
         parameters: {
             query?: never;
@@ -40807,6 +40924,100 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startTaskWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskWorkRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRow"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopTaskWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRow"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
             };
             404: {
                 headers: {
