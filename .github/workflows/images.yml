@@ -306,7 +306,8 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: ${{ runner.temp }}/digests
-          pattern: digests-${{ matrix.image }}-*
+          # Not `-*`: the name of an image starts like those of its variants (sandbox-browser, sandbox-browser-light).
+          pattern: digests-${{ matrix.image }}-{amd64,arm64}
           merge-multiple: true
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -335,6 +336,7 @@ jobs:
           while IFS= read -r tag; do [ -n "$tag" ] && args+=(-t "$tag"); done <<<"$TAGS"
           sources=()
           for digest in *; do sources+=("$IMAGE@sha256:$digest"); done
+          [ "${#sources[@]}" = 2 ] || { echo "::error::$IMAGE: ${#sources[@]} images to publish together, not one per processor"; exit 1; }
           docker buildx imagetools create "${args[@]}" "${sources[@]}"
           # The registry may need a moment before it finds the tag it has just accepted.
           for wait in 2 5 10 20 40 0; do
