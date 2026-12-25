@@ -16,7 +16,7 @@ its Conventional Commits.
 
 ### The home screen
 - **Seven arrangements of the home screen, for you to choose.** **My Bragnan → Profile → Arrangement of the home screen** opens a window with
-  a picture of each, taken from the version you run, which opens as large as the screen, a sentence, a search and filters. Nothing changes until you choose: yours stays the one you know.
+  a picture of each, taken from the version you run, which opens as large as the screen, or a drawing if you prefer, a sentence, a search and filters. Nothing changes until you choose: yours stays the one you know.
   - **Presence, as a thread**: every question of the topic and its answer under the sphere, read by scrolling.
   - **Presence, wide**: the sphere, its steps and what it is doing on the left, a large answer on the right.
   - **Classic**: your requests in a column that folds, the conversation as a thread.

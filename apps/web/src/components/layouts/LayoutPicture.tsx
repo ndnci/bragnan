@@ -2,11 +2,13 @@
 
 import { useComputedColorScheme } from "@mantine/core";
 import { IconArrowsMaximize } from "@tabler/icons-react";
+import { useLook } from "@/lib/layoutLook";
 import { type Layout, pictureOf } from "@/lib/layouts";
 import { Picture } from "../pictures/Picture";
 import { LayoutSketch } from "./LayoutSketch";
 
-/** What an arrangement looks like, in the colours in use: its picture, or a drawing when this build has none. */
+/** What an arrangement looks like, in the colours in use: its picture, or a drawing for who prefers them and when this
+ * build has none. */
 export function LayoutPicture({
   layout,
   phone = false,
@@ -20,7 +22,8 @@ export function LayoutPicture({
   onOpen?: () => void;
 }) {
   const theme = useComputedColorScheme("dark");
-  const src = pictureOf(layout.id, phone, theme);
+  const { look } = useLook();
+  const src = look === "pictures" ? pictureOf(layout.id, phone, theme) : undefined;
   if (!src) return <LayoutSketch layout={layout} phone={phone} />;
   return (
     <div className="layout-picture" data-phone={phone || undefined}>

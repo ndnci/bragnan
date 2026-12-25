@@ -4,6 +4,7 @@ import { Button, Chip, SegmentedControl, Switch, TextInput, useComputedColorSche
 import { IconCheck, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { setLook, useLook } from "@/lib/layoutLook";
 import {
   findLayouts,
   LAYOUTS,
@@ -43,6 +44,7 @@ export default function LayoutsWindow({
   onClose: () => void;
 }) {
   const t = useTranslations("settings.layout");
+  const { look, choice } = useLook();
   useHoldsEscape(opened, onClose);
   return (
     <LargeWindow
@@ -57,17 +59,30 @@ export default function LayoutsWindow({
       }
     >
       <div className="flex flex-col gap-4" data-testid="layouts-window">
-        <SegmentedControl
-          data-views
-          className="self-start"
-          aria-label={t("screens.label")}
-          value={screen}
-          onChange={(v) => onScreen(v === "phone" ? "phone" : "wide")}
-          data={[
-            { value: "wide", label: t("screens.wide") },
-            { value: "phone", label: t("screens.phone") },
-          ]}
-        />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SegmentedControl
+            data-views
+            aria-label={t("screens.label")}
+            value={screen}
+            onChange={(v) => onScreen(v === "phone" ? "phone" : "wide")}
+            data={[
+              { value: "wide", label: t("screens.wide") },
+              { value: "phone", label: t("screens.phone") },
+            ]}
+          />
+          {choice && (
+            <SegmentedControl
+              data-views
+              aria-label={t("looks.label")}
+              value={look}
+              onChange={(v) => setLook(v === "drawings" ? "drawings" : "pictures")}
+              data={[
+                { value: "pictures", label: t("looks.pictures") },
+                { value: "drawings", label: t("looks.drawings") },
+              ]}
+            />
+          )}
+        </div>
         <Choice key={screen} screen={screen} />
       </div>
     </LargeWindow>

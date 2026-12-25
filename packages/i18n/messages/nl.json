@@ -1110,6 +1110,11 @@
         "wide": "Breed scherm",
         "phone": "Telefoon"
       },
+      "looks": {
+        "label": "Hoe ze worden getoond",
+        "pictures": "Schermafbeeldingen",
+        "drawings": "Tekeningen"
+      },
       "phone": {
         "about": "In de browser van een telefoon, en in een venster dat zo smal is als een telefoon.",
         "names": {

@@ -32,7 +32,9 @@ export const PHONES: readonly Layout[] = contract.phones.map(({ id, zones }) => 
 export const PHONE_FRAME = { width: 24, height: 40 } as const;
 
 /** Those this version of the app has a picture of: `classic`, `phone-classic`. */
-const PICTURED = new Set((process.env.NEXT_PUBLIC_LAYOUT_PICTURES ?? "").split(",").filter(Boolean));
+export const PICTURED: ReadonlySet<string> = new Set(
+  (process.env.NEXT_PUBLIC_LAYOUT_PICTURES ?? "").split(",").filter(Boolean),
+);
 
 /** The picture of an arrangement, taken from this version of the app; without one it is drawn. */
 export function pictureOf(id: string, phone: boolean, theme: "light" | "dark", pictured = PICTURED) {
