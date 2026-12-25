@@ -405,7 +405,7 @@ What to know before:
 - **Whoever runs that browser can see** the pages everybody's assistant opens on this instance, and their sign-ins.
 - Each request has a private window of its own. What you have open there is neither read nor changed.
 - **Sites without encryption** (`http://`) do not open: Chrome refuses them in private windows. If you need one, start it with
-  `--disable-features=HttpsFirstModeIncognito` too.
+  `--disable-features=HttpsFirstBalancedModeAutoEnable` too.
 - Files it downloads stay where it is: the assistant says so. Sending it a file works.
 - A person's [way out](../guide/ways-out.md) does not apply to it: their assistant says so, rather than going out by another way.
 - An address on the Internet has to start with `wss://` or `https://`. The whole address is encrypted, as it often holds

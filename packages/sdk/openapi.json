@@ -53243,6 +53243,7 @@
           "disk_mb",
           "made_here",
           "remote",
+          "camouflage",
           "recommended",
           "used",
           "image"
@@ -53251,6 +53252,10 @@
           "browser": {
             "type": "string",
             "description": "The program, by its own name."
+          },
+          "camouflage": {
+            "type": "boolean",
+            "description": "It can leave out the marks of a program that drives it (ADR-0155)."
           },
           "disk_mb": {
             "type": "integer",

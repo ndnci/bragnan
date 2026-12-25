@@ -17120,6 +17120,8 @@ export interface components {
         SandboxBrowserEngine: {
             /** @description The program, by its own name. */
             browser: string;
+            /** @description It can leave out the marks of a program that drives it (ADR-0155). */
+            camouflage: boolean;
             /**
              * Format: int64
              * @description What its image takes on the disk.

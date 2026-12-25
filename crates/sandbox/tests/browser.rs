@@ -382,7 +382,7 @@ async fn the_browser_that_only_reads_fills_in_pages_and_has_no_picture() {
 /// The site has no HTTPS, which a complete Chrome refuses in a private window unless it is told not to.
 const ELSEWHERE: &str = r#"
 B=$(find /opt/browsers -type f \( -name chrome -o -name chrome-headless-shell -o -name headless_shell \) | head -1)
-"$B" --headless=new --no-sandbox --remote-debugging-port=9333 --user-data-dir=/tmp/p --disable-features=HttpsFirstModeIncognito \
+"$B" --headless=new --no-sandbox --remote-debugging-port=9333 --user-data-dir=/tmp/p --disable-features=HttpsFirstBalancedModeAutoEnable \
   "--host-resolver-rules=MAP shop.example.org 203.0.113.10, MAP trap.example.org 127.0.0.1" about:blank &
 exec node -e '
 const net = require("net"), http = require("http");
