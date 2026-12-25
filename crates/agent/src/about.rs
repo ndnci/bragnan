@@ -99,10 +99,12 @@ pub enum Account {
     Api,
     Github,
     CardIssuer,
+    /// The person's own computer (ADR-0144).
+    Computer,
 }
 
 impl Account {
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::Email,
         Self::Calendar,
         Self::Drive,
@@ -110,6 +112,7 @@ impl Account {
         Self::Api,
         Self::Github,
         Self::CardIssuer,
+        Self::Computer,
     ];
 }
 
@@ -124,6 +127,7 @@ pub struct Accounts {
     api: bool,
     github: bool,
     card_issuer: bool,
+    computer: bool,
 }
 
 impl Accounts {
@@ -136,7 +140,9 @@ impl Accounts {
                     EXISTS (SELECT 1 FROM mcp_servers) AS mcp,
                     EXISTS (SELECT 1 FROM api_connections) AS api,
                     EXISTS (SELECT 1 FROM github_accounts) AS github,
-                    EXISTS (SELECT 1 FROM card_issuers) AS card_issuer",
+                    EXISTS (SELECT 1 FROM card_issuers) AS card_issuer,
+                    EXISTS (SELECT 1 FROM computers c JOIN sessions s ON s.id = c.id
+                             WHERE s.revoked_at IS NULL AND s.expires_at > now()) AS computer",
         )
         .fetch_one(&mut **tx)
         .await
@@ -152,6 +158,7 @@ impl Accounts {
             Account::Api => self.api,
             Account::Github => self.github,
             Account::CardIssuer => self.card_issuer,
+            Account::Computer => self.computer,
         }
     }
 }
@@ -209,7 +216,7 @@ pub const THINGS: &[Thing] = &[
     // The web and code.
     thing("Web search", "/admin/services", "Searches the web for current information through a search service: SearXNG on this server, Brave, Tavily, Exa or Kagi.").needs(Needs::Feature(Feature::Search)),
     thing("Reading web pages", "/account/permissions", "Reads the page at an address, and scientific papers. Works without a search service.").role(Capability::Browser),
-    thing("Browser", "/admin/instance", "A real browser to open pages, fill forms, sign in and buy, with the person watching and able to take over.").needs(Needs::Feature(Feature::Browser)).role(Capability::Browser),
+    thing("Browser", "/admin/instance", "A real browser to open pages, fill forms, sign in and buy, with the person watching and able to take over. Sites remember the person from one request to the next, except in private ones: the list, and forgetting them, are in My Bragnan, Assistant (/account/agent).").needs(Needs::Feature(Feature::Browser)).role(Capability::Browser),
     thing("Running programs", "/admin/instance", "The code sandbox: calculations, file conversions, charts, scripts, away from the server.").needs(Needs::Feature(Feature::Code)).role(Capability::Code),
     thing("Programs that reach the internet", "/admin/instance", "Programs of the sandbox can call websites and services.").needs(Needs::Feature(Feature::Internet)).role(Capability::CodeOnline),
     thing("Workshop", "/account/workshop", "A Linux home where software is installed and kept between requests, with snapshots.").needs(Needs::Feature(Feature::Workshop)).role(Capability::Workshop),
@@ -244,9 +251,10 @@ pub const THINGS: &[Thing] = &[
     thing("Ways out", "/account/ways-out", "When a site refuses the address of this server, it can see another one: the connection of the person's home (Tailscale, or a WireGuard file of their internet box), which is free, a VPN or a proxy. They choose what goes through it and when: always, for some sites, or only when a site refuses. A card under the answer offers it when a site refused. You never add, change or turn one on by yourself.").role(Capability::Connect),
     thing("MCP servers", "/account/mcp", "Tools of other programs through the Model Context Protocol.").needs(Needs::Account(Account::Mcp)).role(Capability::Connect),
     thing("Chat apps", "/account/chats", "Talk to Bragnan from Telegram, WhatsApp, Discord, Slack, Signal, Matrix, Teams, SMS and others, and get notifications there.").needs(Needs::ChatApp),
+    thing("My computers", "/account/computers", "Files, programs, screen, mouse and keyboard of the person's own computer, through the desktop app or `bragnan computer` (which has no screen to show). What is allowed, and when it asks, is chosen on that computer only: folders to read or change, programs to run, seeing the screen, using the mouse and the keyboard on what it shows (Linux and Windows). The screen says what each one allows and what was done there, and disconnects it.").needs(Needs::Account(Account::Computer)).role(Capability::Connect),
     // Other ways in.
     thing("Phone app and browser extension", "/account/sessions", "Paired with a code: the phone for messages, files and approvals, the extension for the page being read."),
-    thing("Desktop app", "/account/sessions", "Bragnan in a window of its own on Linux, Windows and macOS: an icon by the clock, the notifications of the computer, a shortcut from any program. It is installed from the guide (Bragnan on your computer), then given the address of this Bragnan. It gives no access to the computer's files."),
+    thing("Desktop app", "/account/sessions", "Bragnan in a window of its own on Linux, Windows and macOS: an icon by the clock, the notifications of the computer, a shortcut from any program. It is installed from the guide (Bragnan on your computer), then given the address of this Bragnan. Its window gives no access to the computer; what the person allows there, folder by folder, is another thing: My computers."),
     thing("Voice", "/account/voice", "Speak instead of typing, answers read aloud, a hands-free conversation, a phrase of the person's own that wakes Bragnan (\"Ok Bragnan\"), device by device. The voice service runs on this server.").needs(Needs::Feature(Feature::Voice)),
     thing("Terminal", "/account/sessions", "`bragnan` on the person's own computer (Linux, macOS), paired with a code: talk, `bragnan ask` with what a pipe gives, approvals, files (`bragnan files edit` opens their editor), tasks, memory, their settings and, for administrators, those of the instance (`bragnan admin set`). `bragnan places` says what does the same as each screen, `bragnan api` reaches all the rest. Guide: Bragnan in a terminal."),
     thing("API and server commands", "/account/security", "API tokens let a program use Bragnan as the person; another `bragnan`, inside the server's container, administers the server."),
@@ -271,7 +279,7 @@ pub const THINGS: &[Thing] = &[
     thing("How free Bragnan is", "/admin/autonomy", "Careful, free for administrators, or free: what it does without asking, for whom, and what always asks.").role(Capability::Features),
     thing("Models on this server", "/admin/local-models", "Installs, downloads and removes models that run on this server, without a provider.").needs(Needs::Part(Part::LocalModels)).role(Capability::Models),
     thing("Backups and optional parts", "/admin/server", "Backups now or every night, which ones are kept, going back to one for everybody, antivirus, voice, code sandbox, email addresses, how much memory each service of Bragnan may take, restarting Bragnan or the server itself. Only a person can restore a backup, change that memory or restart either, from that screen.").role(Capability::Server),
-    thing("Server activity", "/admin/work", "What the server uses (processor, memory, disk, graphics cards, each part) and everything it works on, for everybody, with what takes longer than it should; only a person can stop something, from that screen.").role(Capability::Server),
+    thing("Server activity", "/admin/work", "What the server uses (processor, memory, disk, graphics cards, each part), what fills its disk and when it would be full, and everything it works on, for everybody, with what takes longer than it should; only a person can stop something, from that screen.").role(Capability::Server),
     thing("Updates", "/admin/updates", "New versions, what they change, installing one; which ones install themselves, and at what time.").role(Capability::Server),
     thing("Ways out for everyone", "/admin/shared-ways-out", "A VPN or a proxy that serves all members, for sites that refuse the address of this server. Tailscale and WireGuard need the “Tunnels” part, installed in Administration, Server.").role(Capability::Server),
     thing("Domains and proxies", "/admin/network", "Which proxies are trusted for the visitors' addresses (Cloudflare is recognised), and what private servers may be reached.").role(Capability::Server),
@@ -704,6 +712,7 @@ mod tests {
                 api: true,
                 github: true,
                 card_issuer: true,
+                computer: true,
             },
             has: all,
             tools: &[],

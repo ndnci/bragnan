@@ -66,6 +66,13 @@ fn every_tool() -> Registry {
             }),
         })
         .with_drives(drives, stores.clone())
+        .with_computers(&bragnan_agent::tools::computer::ComputerAccess {
+            stores: stores.clone(),
+            limits: bragnan_files::Limits {
+                default_quota: None,
+                scanning: false,
+            },
+        })
         .with_mail(Default::default())
         .with_calendar(Default::default())
         .with_apis(Arc::default())
@@ -200,6 +207,11 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
         ("calendar_delete_event", Stake::Erase),
         ("card_issue", Stake::Pay),
         ("change_instance_setting", Stake::Person),
+        ("computer_act", Stake::Person),
+        ("computer_change", Stake::Person),
+        ("computer_files", Stake::Person),
+        ("computer_look", Stake::Person),
+        ("computer_run", Stake::Person),
         ("drive_delete", Stake::Erase),
         ("request_feature", Stake::Person),
     ];

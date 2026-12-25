@@ -157,6 +157,7 @@
     "text_only": "Here I read text messages. Send photos, voice notes and files from the Bragnan app.",
     "bad_button": "This button is not valid.",
     "approvals_off": "Approvals from this chat are turned off. Answer in the Bragnan app.",
+    "approvals_hands": "Your assistant is using the mouse and keyboard of your computer, where this chat may be open. Answer in the Bragnan app.",
     "asks": "Your assistant asks: {summary}",
     "waits": "Your assistant waits for your approval in the Bragnan app: {summary}",
     "allow": "Allow",

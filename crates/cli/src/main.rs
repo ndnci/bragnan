@@ -554,6 +554,13 @@ enum DemoAction {
     },
 }
 
+const DEMO_EMAIL: &str = "demo@bragnan.invalid";
+
+/// Random, and nothing else: a password that holds the name of its address is refused.
+fn demo_password() -> String {
+    bragnan_core::token::issue("").plaintext.expose().clone()
+}
+
 fn parse_yes(s: &str) -> Result<bool, String> {
     Ok(s == "yes" || s == "true" || s == "1")
 }
@@ -798,12 +805,12 @@ async fn main() -> anyhow::Result<()> {
             else {
                 bail!("instance already initialized; demo seeding only works on a fresh instance");
             };
-            let password = format!("demo-{}", bragnan_core::token::issue("").plaintext.expose());
+            let password = demo_password();
             bootstrap::complete(
                 &db,
                 BootstrapInput {
                     token: token.expose().clone(),
-                    email: "demo@bragnan.invalid".into(),
+                    email: DEMO_EMAIL.into(),
                     password: password.clone(),
                     name: PersonName::split("Demo User (fictional)")?,
                     locale: "en".into(),
@@ -814,7 +821,7 @@ async fn main() -> anyhow::Result<()> {
             )
             .await?;
             println!(
-                "Demo administrator created (fictional data):\n  email:    demo@bragnan.invalid\n  password: {password}"
+                "Demo administrator created (fictional data):\n  email:    {DEMO_EMAIL}\n  password: {password}"
             );
         }
     }
@@ -873,4 +880,14 @@ async fn probe(url: &str) -> bool {
     let mut buf = vec![0u8; 64];
     let n = s.read(&mut buf).await.unwrap_or(0);
     String::from_utf8_lossy(&buf[..n]).starts_with("HTTP/1.1 200")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_demo_account_has_a_password_its_address_allows() {
+        bragnan_identity::password::check_policy(&demo_password(), DEMO_EMAIL).expect("accepted");
+    }
 }

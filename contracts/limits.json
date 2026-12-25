@@ -124,6 +124,11 @@
     "find": "MAX_DOCUMENT: usize = "
   },
   "apiOperations": { "value": 5000, "file": "crates/apis/src/lib.rs", "find": "MAX_OPERATIONS: usize = " },
+  "browserSiteDays": {
+    "value": 90,
+    "file": "crates/agent/src/browser_sites.rs",
+    "find": "DAYS: i32 = "
+  },
   "browserPictures": {
     "value": 100,
     "file": "crates/agent/src/browser_recording.rs",
@@ -147,6 +152,23 @@
     "value": 64,
     "file": "crates/db/migrations/20270103000001_mcp_stdio.sql",
     "find": "CHECK (cardinality(env_names) <= "
+  },
+  "computerRunMinutes": {
+    "value": 5,
+    "per": 60,
+    "file": "crates/computer/src/run.rs",
+    "find": "TIME: Duration = Duration::from_secs("
+  },
+  "computerLookMinutes": {
+    "value": 15,
+    "per": 60,
+    "file": "crates/computer/src/rights.rs",
+    "find": "HOLDS: Duration = Duration::from_secs("
+  },
+  "computerHistoryDays": {
+    "value": 90,
+    "file": "crates/agent/src/computers.rs",
+    "find": "KEPT_DAYS: i32 = "
   },
   "calendarDays": {
     "value": 7,

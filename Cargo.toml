@@ -35,6 +35,7 @@ bragnan-settings = { path = "crates/settings" }
 bragnan-agent = { path = "crates/agent" }
 bragnan-net = { path = "crates/net" }
 bragnan-paired = { path = "crates/paired" }
+bragnan-computer = { path = "crates/computer" }
 bragnan-storage = { path = "crates/storage" }
 bragnan-files = { path = "crates/files" }
 bragnan-drives = { path = "crates/drives" }
@@ -128,6 +129,8 @@ subtle = "2.6"
 chacha20poly1305 = "0.11"
 hkdf = "0.13"
 zeroize = { version = "1.9", features = ["derive"] }
+# Which site a host belongs to (the public suffix list, compiled in), for what sites leave in the browser (ADR-0152).
+psl = "2.1.284"
 # SSH client for imports over SSH (ADR-0057): curve25519 key exchange, Ed25519 and ECDSA host keys,
 # ChaCha20-Poly1305 and AES-GCM, with aws-lc-rs (no RSA, no OpenSSL).
 russh = { version = "0.66.1", default-features = false, features = ["aws-lc-rs", "cipher-aes-gcm", "key-ecdsa"] }

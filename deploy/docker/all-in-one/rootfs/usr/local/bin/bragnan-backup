@@ -27,7 +27,8 @@ finish() {
 }
 trap finish EXIT
 
-s6-setuidgid postgres pg_dump -h /run/postgresql -U postgres -d bragnan -Fc >"$work/database.dump"
+# Never the pictures of people's screens: they are of the moment only (ADR-0147).
+s6-setuidgid postgres pg_dump -h /run/postgresql -U postgres -d bragnan -Fc --exclude-table-data=computer_sights >"$work/database.dump"
 [ -s "$work/database.dump" ] || { echo "bragnan-backup: the database dump is empty" >&2; exit 1; }
 tar -C /data/objects -cf "$work/objects.tar" .
 key=false

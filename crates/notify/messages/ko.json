@@ -157,6 +157,7 @@
     "text_only": "여기서는 텍스트 메시지만 읽습니다. 사진, 음성 메모 및 파일은 Bragnan 앱에서 보내주세요.",
     "bad_button": "이 버튼은 유효하지 않습니다.",
     "approvals_off": "이 채팅의 승인이 꺼져 있습니다. Bragnan 앱에서 응답하세요.",
+    "approvals_hands": "당신의 어시스턴트가 이 채팅이 열려 있을 수 있는 당신 컴퓨터의 마우스와 키보드를 사용하고 있습니다. Bragnan 앱에서 답변하세요.",
     "asks": "어시스턴트가 묻습니다: {summary}",
     "waits": "어시스턴트가 Bragnan 앱에서 승인을 기다립니다: {summary}",
     "allow": "허용",

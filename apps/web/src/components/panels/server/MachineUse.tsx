@@ -6,11 +6,12 @@ import dynamic from "next/dynamic";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { InfoBadge } from "@/components/Explain";
-import { useServerUse, type ServerUse } from "@/lib/api";
+import { useServerDisk, useServerUse, type ServerUse } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { Card, ListSkeleton } from "../ui";
 
 const Trend = dynamic(() => import("@/components/answer/views/Trend").then((m) => m.Trend));
+const DiskUse = dynamic(() => import("./DiskUse").then((m) => m.DiskUse));
 
 /** Two minutes at one reading every two seconds. */
 const KEPT = 60;
@@ -25,6 +26,7 @@ export function MachineUse() {
   const [all, setAll] = useState(false);
   const history = useHistory(read.data, read.dataUpdatedAt);
   const size = useSize();
+  const disk = useServerDisk().data;
 
   if (read.isError) return <Alert color="red">{errorMessage(read.error, tc)}</Alert>;
   const now = read.data;
@@ -51,6 +53,7 @@ export function MachineUse() {
               name={t("disk")}
               percent={share(now.disk_bytes, now.disk_total_bytes)}
               detail={t("of", { used: size(now.disk_bytes), total: size(now.disk_total_bytes) })}
+              history={disk?.days.map((d) => share(d.used_bytes, d.total_bytes))}
             />
             {now.gpus.map((gpu, i) => (
               <Gauge
@@ -61,6 +64,7 @@ export function MachineUse() {
               />
             ))}
           </div>
+          {disk && <DiskUse disk={disk} size={size} />}
           {now.parts.length > 0 ? (
             <div>
               <Button

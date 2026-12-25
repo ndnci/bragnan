@@ -157,6 +157,7 @@
     "text_only": "此处仅读取文本消息。请从Bragnan应用发送照片、语音消息和文件。",
     "bad_button": "此按钮无效。",
     "approvals_off": "此聊天的审批已关闭。请在Bragnan应用中回复。",
+    "approvals_hands": "您的助手正在使用您电脑的鼠标和键盘，而此聊天可能处于打开状态。请在 Bragnan 应用中回答。",
     "asks": "您的助手询问：{summary}",
     "waits": "您的助手正在Bragnan应用中等待您的审批：{summary}",
     "allow": "允许",

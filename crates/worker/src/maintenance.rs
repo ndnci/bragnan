@@ -40,6 +40,10 @@ impl Handler for PrivateRequests {
             if gone > 0 {
                 tracing::info!(gone, "private conversations deleted");
             }
+            // And the pictures of a screen that a request looked at, when it waits for too long (ADR-0147).
+            bragnan_agent::sights::sweep(ctx.db())
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             Ok(())
         })
     }
@@ -103,6 +107,10 @@ impl Handler for Purge {
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?
                 .rows_affected();
+            // What was asked of people's computers (ADR-0144).
+            let computer_orders = bragnan_agent::computers::sweep(ctx.db())
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             // Private mode: kept one day so that the conversation stays readable, then deleted.
             let ephemeral = bragnan_agent::private::sweep_mode(ctx.db(), EPHEMERAL_RETENTION_DAYS)
                 .await
@@ -141,6 +149,7 @@ impl Handler for Purge {
                 jobs,
                 holds,
                 ephemeral,
+                computer_orders,
                 notifications,
                 oauth_attempts,
                 ssh_import_keys,

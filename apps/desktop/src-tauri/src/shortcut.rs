@@ -5,7 +5,7 @@ use tauri::{AppHandle, Manager as _};
 use tauri_plugin_global_shortcut::GlobalShortcutExt as _;
 
 use crate::desk::{Desk, SHORTCUTS, ShortcutState, held};
-use crate::window;
+use crate::{band, window};
 
 /// Takes the keys of the options, or leaves them.
 pub fn apply(app: &AppHandle) {
@@ -26,6 +26,7 @@ pub fn apply(app: &AppHandle) {
         },
     };
     *held(&desk.shortcut) = state;
+    band::keys_again(app);
 }
 
 /// Brings the window to the front, ready to talk.

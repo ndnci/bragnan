@@ -10,6 +10,7 @@ use tauri::utils::platform::bundle_type;
 use tauri_plugin_updater::{Error, Update, UpdaterExt as _};
 
 use crate::home::Trouble;
+use crate::work;
 
 /// The releases answer, or the person is told.
 const ANSWERS: Duration = Duration::from_secs(30);
@@ -21,6 +22,10 @@ static UPDATING: AtomicBool = AtomicBool::new(false);
 /// Downloads the latest version, checks it, puts it in the place of this one, and starts it.
 #[tauri::command]
 pub async fn update_now(app: AppHandle) -> Result<(), Trouble> {
+    // What is being done on this computer would end in the middle.
+    if work::state(&app).is_some_and(|s| s.now.is_some()) {
+        return Err("update_working");
+    }
     if UPDATING.swap(true, Ordering::SeqCst) {
         return Ok(());
     }

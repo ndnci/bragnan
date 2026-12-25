@@ -6,6 +6,41 @@ its Conventional Commits.
 
 ## Unreleased
 
+### The browser of the assistant
+- **A real browser.** Your assistant now browses with a complete Chromium, with a window, in your language and at your time, instead
+  of a reduced one that many sites refuse at once. Its download is a third smaller.
+- **A site that asks whether a person is there gets one.** Bragnan recognizes these checks (Cloudflare, reCAPTCHA, hCaptcha and
+  others), says so, and hands you the page. It never answers for you, does not insist, and leaves a site alone when it says that it
+  is asked too much.
+- **Sites remember you.** Sign in once in your assistant's browser, and you are still signed in for the next requests. What
+  sites leave is encrypted, given back to that site only and never shown to the model; private requests stay out of it.
+  **My Bragnan → Assistant → Sites that remember you** has the list, **Forget** and a switch.
+- Pictures of a page no longer cover ordinary sentences taken for two-step keys.
+
+### Windows and QR codes
+- **Large windows open on the whole screen.** Administration, My Bragnan, Files, the details of an answer and the other large
+  windows have a bar of their own at the top, with two dots at its right: green for the whole screen and back, red to close. A
+  double click on the bar does the same as green. This browser remembers your choice. On a phone, these windows take the whole
+  screen.
+- **Link a chat app with your phone.** Beside **Open Telegram**, WhatsApp, Messenger and the others, a QR code opens the same
+  link on your phone. Administration → Chat apps also has one for BotFather.
+
+### On your computer
+- **Bragnan works on your own computer, where you let it.** Turn it on under **This computer** in the app, or with
+  `bragnan computer` on a server, then choose the folders and the programs: it lists, finds, reads, writes, moves files, puts
+  them in the bin, and starts a program. For each one, you choose who asks you: the computer, Bragnan, or not each time. Nothing
+  is allowed at first, and nothing in Bragnan can change what you chose. **Stop everything** is by the clock.
+- **Bragnan can look at your screen when you ask for help with it**: “what does this error mean?”, “where do I click?”. Off at
+  first, chosen in the app under **This computer → Screen**, on Linux and Windows. One yes holds for one request, 15 minutes at
+  most. The windows of password managers are covered before the picture leaves your computer, you can open the very picture it
+  got, and it is deleted when the request ends.
+- **Bragnan can use the mouse and the keyboard for you**, on what your screen shows: press, fill in, write, scroll. Off at first,
+  chosen under **This computer → Mouse and keyboard**, on Linux and Windows. You are always asked, once for a request. A band at
+  the top of the screen says when it does; its **Stop** button, Ctrl+Alt+B or simply moving the mouse stops it. It never writes a
+  password, and stays out of password managers, terminals and Bragnan itself. On Wayland, it is on trial: buttons and fields only.
+- **My Bragnan → My computers**, also on the phone: which ones are connected, what each one allows, what was done there, and
+  **Disconnect**.
+
 ### Hosted instances
 - **Your subscription, in Bragnan.** When a service hosts your Bragnan, **Administration → Subscription** shows your plan, its
   price, the next payment, the people and the disk you use, and the credit left for the models. Move to a larger plan, add
@@ -19,6 +54,13 @@ its Conventional Commits.
   before the phrase. One press at the top of the screen pauses it. The app for computers listens with its
   window closed too, and comes to the front when you call it. The phone app listens while it is on the screen: turn it on in its
   **Settings**.
+
+### Server
+- **What fills the disk.** **Administration → Server activity** shows what files, trash, database, backups, models and programs
+  each take, the last thirty days as a chart, and in about how many days the disk is full at this pace.
+
+### Commands
+- `bragnan demo seed` makes its fictional account again: it refused its own password.
 
 ## 0.10.0 — 2026-12-24
 

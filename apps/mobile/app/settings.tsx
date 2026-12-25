@@ -11,6 +11,7 @@ import { disablePush, enablePush, type PushState } from "@/native";
 import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
 import { goGuide } from "@/ui/guideSteps";
+import { Computers } from "@/ui/Computers";
 import { useLeaveDemo } from "@/ui/Demo";
 import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
@@ -132,6 +133,8 @@ export default function Settings() {
 
       <VoiceSettings />
       <WakeSettings />
+
+      {!demo && <Computers />}
 
       <Title>{t("support.title")}</Title>
       <Note>{t("support.about")}</Note>

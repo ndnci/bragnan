@@ -458,7 +458,7 @@ pub async fn cancel(
     let run = runs::cancel(&state.db, ctx.scope(), id).await?;
     // One that was waiting is over at once, with no worker to close its browser.
     if let Some(client) = &state.sandbox {
-        bragnan_agent::browser_sessions::close_ended(&state.db, ctx.scope(), client).await;
+        bragnan_agent::browser_sessions::close_ended(&state.db, &state.envelope, ctx.scope(), client).await;
     }
     Ok(Json(run.into()))
 }

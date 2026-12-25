@@ -1,6 +1,6 @@
 # Threat model
 
-Version 20 · 2026-12-10. Update this page whenever a change adds an entry point, a trust boundary
+Version 21 · 2026-12-24. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -64,6 +64,8 @@ zero-knowledge.
 11. **Core → local models service.** When an administrator installed it, the API and the worker send
     LocalAI what people ask its models, with a token. It sits on the internal network and has a way
     out, to download models and their engines (ADR-0087).
+10. **Instance → a person's computer.** A computer somebody connects opens a stream to the instance and follows
+    signed orders, inside what was chosen on that computer (ADR-0144).
 
 ## Threats and mitigations
 
@@ -245,13 +247,14 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - The browser (BR-001, ADR-0028) is a sandbox session of the browser image: Chromium with one
   ephemeral profile, as `nobody`, read-only, without capabilities, with more memory, processes
   and shared memory than a run but the same isolation, closed after five idle minutes or thirty
-  minutes. The controller starts its own driver and takes no command or variables for it. Every
+  minutes. The controller starts its own driver and takes no command for it, and no
+  variable but a language and a time zone. Every
   page and resource goes through the session's egress proxy (the loopback too), so the
   allowlist and the SSRF guard apply to every request a page makes. Only http and https
   addresses open; what password fields hold never comes back to the model; page content reaches
   the model framed as data; opening a page and acting on it are external, sensitive tools;
-  downloads go to Files through the malware scan and are not opened. The driver does not hide
-  automation or get past CAPTCHAs and access restrictions.
+  downloads go to Files through the malware scan and are not opened. The driver says what it is, and
+  never answers a CAPTCHA or gets past an access restriction: the person can (ADR-0151).
 - The live view (BR-002, ADR-0029) shows the run's browser to its owner only (row-level security
   on `browser_sessions`; API tokens refused). The person's input reaches the driver only while
   they hold the control lock (audited, ten minutes from their last input); it is checked again by
@@ -655,6 +658,66 @@ reach everyone, and a person who could write to a kit could change what the othe
 **Residual:** the packages of a kit are as trustworthy as conda-forge and Bioconda at the time of the
 release; a package compromised there before the release would be in the kit for everyone who installs it.
 
+### A person's computer turned against them
+
+A page, an email or a file tells the assistant to read, change or run something on the person's computer; or somebody
+takes the instance and gives orders to the computers connected to it.
+
+- What is allowed (folders, programs, who asks) is chosen on the computer, kept there, and checked there at each order
+  (`crates/computer/src/rights.rs`). Nothing the instance sends widens it. Everything is off at first.
+- An order is signed by the key of the instance that the computer pinned when it was paired, is for that computer only,
+  ends after a short time, and has a number above the last one, kept on disk before anything is done
+  (`crates/computer/src/order.rs`): a proxy, a copy or a replay do nothing.
+- The tools ask in every mode of autonomy, free included. A folder or a program allowed "not each time" asks again for
+  every change once the request has read outside content.
+- Seeing the screen is a right of its own, off at first (ADR-0147). One acceptance holds for one request, 15 minutes at
+  most, counted on the computer (`crates/computer/src/follow.rs`). The windows of password managers are covered before
+  the picture leaves, password fields are not read, and a locked screen shows nothing
+  (`apps/desktop/src-tauri/src/screen/`). Password managers are recognized by their names and those of their files: one
+  that Bragnan does not know, or the panel that an extension opens in a browser, shows. The instance keeps the last picture
+  only, outside the logs of the database and its backups, until the request ends (`crates/agent/src/sights.rs`); only its
+  person can open it, and not with an API token.
+- Using the mouse and the keyboard is another right, always asked (ADR-0147), which a page on the screen could try to
+  profit from. An act is done only on what the last look of the same request showed, compared on the computer
+  (`apps/desktop/src-tauri/src/screen/hands.rs`) before each step; never in a password field, a password manager, a terminal,
+  what starts programs, a question of the system or Bragnan itself, and never with the keys of the system (`Keys::read` in `crates/computer/src/order.rs`). A
+  band shows it and stops it, and so does moving the mouse, except on Wayland, where no program knows of it. The rights are
+  kept in memory once they were lent: writing their file from another program changes nothing. An act is never approved in a
+  chat app. What stays: inside an open program, during an accepted request, the assistant can do what its person can, such as
+  writing a file that a program starts later.
+- What comes from a computer is outside content, with a limit of size.
+- Paths are resolved with their links, as the disk writes them, and opened inside the allowed folder; `..`, a link, or
+  a link changed between the check and the opening do not leave it (`crates/computer/src/files.rs`). Deleting uses the
+  bin of the system.
+- Some places stay closed inside an allowed folder, by where they are and not only by their names
+  (`crates/computer/src/reach.rs`): the rights, the journal and the sessions of Bragnan; the settings of programs in
+  the person's folder (`.config`, `.mozilla`, `AppData`, `Library`…), unless the person allows that very folder; the
+  allowed programs and the folders where programs are looked for, which are never changed. None of them, nor a folder
+  that holds one, can be moved or deleted: a folder that is renamed opens nothing.
+- A question shows the whole order (`crates/computer/src/said.rs`): a path that holds a new line is refused, a character
+  that shows nothing is replaced by a mark, and what cannot be read in one question is not asked.
+- Programs start without a shell, from a list of whole paths, never as an administrator, with a cleaned environment, a
+  limit of time and of output. When one ends or is stopped, what it started ends too. Bragnan's own program cannot be
+  allowed.
+- A request that is stopped closes its order, and an order that nobody waits for any more is neither given nor
+  finished: a worker that is cut off leaves nothing to be done later.
+- A computer's session is of its own kind: every route but those of the computer refuses it, so its theft gives nothing
+  of the person. Ending it closes the stream at once.
+- The computer keeps a journal whose lines are chained and whose end is kept apart, and does nothing it could not write
+  there. Refusals that are too many are counted, so that they do not push out what was done.
+- What the instance sends has a limit of size, and orders do not pile up on the computer.
+
+**What is left.** An instance that is broken into can use what was allowed "not each time", and can write what it wants in
+the question it shows. A program that is allowed is not held inside the allowed folders: it opens what the person can
+open, and many ordinary programs, `git` among them, run other commands when they are asked to. The computer says it
+when a program is allowed, and warns about those it knows; that list cannot be whole, nor can the list of the files
+that hold keys or that start by themselves outside of the person's settings. On Linux and macOS, a program that leaves
+its process group on purpose is not ended with the one that started it. Another program that writes in an allowed folder
+at the same moment could put a link in the place of a file just before it goes to the bin, or of the folder a program
+starts in. "Has read outside content" is known for one request: a sentence that an earlier answer took from a page is
+in the conversation of the next one. A program of the person's own account on that computer can change the file of the
+rights and rewrite the journal, as it can change everything else of theirs.
+
 ### Stolen platform token
 
 On Coolify, Dokploy or OpenShip, an administrator can give Bragnan a token of the platform, so that
@@ -875,8 +938,11 @@ signature test vector.
   run, quotas, every request through the egress proxy, downloads through the malware scan. A
   compromised Chromium is inside a locked-down container with no credentials and no way out but
   the proxy.
-- A page the person signs in to in the live view stays signed in for the rest of the run: the
-  agent can act on that account afterwards, with the same approvals as any page (ADR-0029).
+- A page the person signs in to in the live view stays signed in for the rest of the run, and for their
+  next ones (ADR-0152): the agent can act on that account afterwards, with the same approvals as any page (ADR-0029).
+  What a site left is sealed by the vault, given back when that very site is opened and never before, so a page of
+  another site has no session to use; the model never sees it, private requests neither use nor keep it, and the
+  person forgets one site or all of them.
 - Recordings (BR-003, ADR-0030) are off by default. When a person turns them on, a picture of
   the page after each of the assistant's steps goes to their own Files, never while they drive the
   browser or while a password field holds something, at most 100 per request, deleted for good

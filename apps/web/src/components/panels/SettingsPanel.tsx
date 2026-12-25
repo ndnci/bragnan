@@ -26,6 +26,7 @@ import { InfoBadge } from "../Explain";
 import { RoleNotice } from "../RoleNotice";
 import { BackupsSettings } from "./BackupsSettings";
 import { BrowserSettings } from "./BrowserSettings";
+import { BrowserSites } from "./BrowserSites";
 import { VoiceModelsSettings, VoiceSettings } from "./VoiceSettings";
 import { BudgetsSettings, InstanceLimitsSettings } from "./BudgetsSettings";
 import { DevicePairing } from "./DevicePairing";
@@ -52,6 +53,7 @@ import { AddressesAdmin } from "./AddressesAdmin";
 import { DomainsSettings } from "./DomainsSettings";
 import { MyAddresses } from "./MyAddresses";
 import { ChatsSettings } from "./ChatsSettings";
+import { ComputersSettings } from "./ComputersSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
@@ -99,6 +101,7 @@ export const sections: Record<string, React.ComponentType> = {
   sessions: Sessions,
   notifications: NotificationsSettings,
   chats: ChatsSettings,
+  computers: ComputersSettings,
   connections: ConnectionsSettings,
   apis: ApisSettings,
   waysOut: WaysOutSettings,
@@ -412,6 +415,7 @@ function Agent() {
       <TopicsFiling />
       <CorrectionsSettings />
       <LearningSettings />
+      <BrowserSites />
       <BrowserSettings />
     </div>
   );

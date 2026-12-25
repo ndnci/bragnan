@@ -23,7 +23,13 @@ const PAGE: &str = r#"<!doctype html><html><head><title>Orders</title></head><bo
 <label>Password <input type="password" name="password"></label>
 <button onclick="document.querySelector('h1').textContent = 'Signed in as ' + document.querySelector('[name=email]').value">Sign in</button>
 <a href="/report.csv">Get the report</a>
+<p></p><script>document.querySelector('p').textContent = ['Seen:', navigator.language,
+  Intl.DateTimeFormat().resolvedOptions().timeZone, screen.width, /Headless/.test(navigator.userAgent)].join(' ')</script>
 </body></html>"#;
+
+/// What Cloudflare answers before it shows a page, and a site that is asked too much.
+const CHECKED: &str = "HTTP/1.1 403 Forbidden\r\nContent-Type: text/html\r\ncf-mitigated: challenge\r\nContent-Length: 11\r\nConnection: close\r\n\r\nJust a sec.";
+const BUSY: &str = "HTTP/1.1 429 Too Many Requests\r\nContent-Type: text/html\r\nRetry-After: 90\r\nContent-Length: 5\r\nConnection: close\r\n\r\nLater";
 
 /// A small site on this host's loopback: a page and a file to download.
 async fn origin() -> u16 {
@@ -39,6 +45,10 @@ async fn origin() -> u16 {
                 let path = head.split_whitespace().nth(1).unwrap_or("/").to_owned();
                 let response = if path.starts_with("/report.csv") {
                     "HTTP/1.1 200 OK\r\nContent-Type: text/csv\r\nContent-Disposition: attachment; filename=\"report.csv\"\r\nContent-Length: 8\r\nConnection: close\r\n\r\nid,total".to_owned()
+                } else if path == "/checked" {
+                    CHECKED.to_owned()
+                } else if path == "/busy" {
+                    BUSY.to_owned()
                 } else {
                     format!(
                         "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{PAGE}",
@@ -51,6 +61,10 @@ async fn origin() -> u16 {
     });
     port
 }
+
+/// One at a time: the first checks that closing leaves no container behind, which the browser of another test
+/// would contradict.
+static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 async fn call(s: &SandboxSession, id: u64, method: &str, params: Value) -> Value {
     let reply = s
@@ -67,6 +81,7 @@ async fn call(s: &SandboxSession, id: u64, method: &str, params: Value) -> Value
 
 #[tokio::test]
 async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
+    let _one = ONE_AT_A_TIME.lock().await;
     let port = origin().await;
     let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
     let (c, _, docker) = controller_with(
@@ -81,7 +96,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
     .await;
     assert!(c.health().await.unwrap().browser);
 
-    // A browser session takes no command or variables of its own.
+    // A browser session takes no command of its own.
     let bad = SessionRequest {
         command: vec!["sh".into()],
         env: Default::default(),
@@ -98,7 +113,9 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
     let s = c
         .open_session(&SessionRequest {
             command: Vec::new(),
-            env: Default::default(),
+            env: [("BROWSER_LOCALE", "fr"), ("BROWSER_TIMEZONE", "Asia/Tokyo")]
+                .map(|(k, v)| (k.to_owned(), v.to_owned()))
+                .into(),
             network: true,
             allow: None,
             out: None,
@@ -115,6 +132,9 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
     let content = tree["result"]["content"].as_str().unwrap();
     assert!(content.contains("heading \"Your orders\""), "{content}");
     assert!(content.contains("button \"Sign in\""), "{content}");
+    // An ordinary browser, of the person: their language, their time, a screen of the usual size.
+    assert!(content.contains("Seen: fr Asia/Tokyo 1920 false"), "{content}");
+    assert_eq!(opened["result"]["asks"], Value::Null);
 
     // Typing and clicking; what a password field holds never comes back.
     call(
@@ -225,4 +245,51 @@ bragnan.ready().then(() => bragnan.call("greet", {})).then((r) => { document.get
     offline.close().await;
     assert!(docker.labeled(LABEL).await.unwrap().is_empty());
     assert!(docker.labeled_networks(LABEL).await.unwrap().is_empty());
+}
+
+/// A site that wants a person says so, three times at most; one that is asked too much is left alone.
+#[tokio::test]
+async fn a_site_that_refuses_is_not_hurried() {
+    let _one = ONE_AT_A_TIME.lock().await;
+    let port = origin().await;
+    let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
+    let egress = Egress {
+        rules: Arc::new(rules),
+        container: None,
+        subnets: Default::default(),
+    };
+    let (c, _, _) = controller_with(128, Some(egress), true).await;
+    let s = c
+        .open_session(&SessionRequest {
+            command: Vec::new(),
+            env: Default::default(),
+            network: true,
+            allow: None,
+            out: None,
+            browser: true,
+        })
+        .await
+        .unwrap();
+    let at = |path: &str| json!({ "url": format!("http://localhost:{port}{path}") });
+    for id in 1..=3 {
+        let r = call(&s, id, "open", at("/checked")).await;
+        assert_eq!(
+            r["result"]["asks"],
+            json!({ "by": "cloudflare", "whole": true }),
+            "{r}"
+        );
+    }
+    let r = call(&s, 4, "open", at("/checked")).await;
+    assert_eq!(r["error"]["data"]["reason"], "asks_person", "{r}");
+    // The person took over: what the site asked for is answered, and the assistant may go on.
+    call(&s, 5, "input", json!({ "kind": "click", "x": 10, "y": 10 })).await;
+    let r = call(&s, 6, "open", at("/busy")).await;
+    assert_eq!(
+        (&r["result"]["rest"], &r["result"]["asks"]),
+        (&json!(90), &Value::Null),
+        "{r}"
+    );
+    let r = call(&s, 7, "open", at("/")).await;
+    assert_eq!(r["error"]["data"]["reason"], "too_many_requests", "{r}");
+    s.close().await;
 }

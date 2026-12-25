@@ -12,6 +12,7 @@ use std::time::Duration;
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, Tx, db_err};
 use bragnan_sandbox::client::{SandboxClient, SandboxSession};
+use bragnan_vault::crypto::Envelope;
 use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -113,7 +114,7 @@ pub async fn insert(
         "INSERT INTO browser_sessions (run_id, tenant_id, user_id, session_id, way_out)
          VALUES ($1, $2, $3, $4, $5)
          ON CONFLICT (run_id) DO UPDATE SET session_id = EXCLUDED.session_id, control = 'agent',
-             control_until = NULL, created_at = now(), used_at = now(), way_out = EXCLUDED.way_out",
+             control_until = NULL, created_at = now(), used_at = now(), kept_at = NULL, way_out = EXCLUDED.way_out",
     )
     .bind(run_id)
     .bind(scope.tenant_id)
@@ -153,6 +154,20 @@ pub async fn visited(tx: &mut Tx, run_id: Uuid, host: &str, opened: bool) -> Res
     Ok(())
 }
 
+/// Whether what the sites of this browser left was last kept longer ago than `every`; it counts as kept now.
+pub async fn kept(tx: &mut Tx, run_id: Uuid, every: Duration) -> Result<bool, Error> {
+    sqlx::query(
+        "UPDATE browser_sessions SET kept_at = now()
+          WHERE run_id = $1 AND (kept_at IS NULL OR kept_at < now() - make_interval(secs => $2))",
+    )
+    .bind(run_id)
+    .bind(every.as_secs_f64())
+    .execute(&mut **tx)
+    .await
+    .map(|r| r.rows_affected() > 0)
+    .map_err(db_err)
+}
+
 pub async fn remove(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
     sqlx::query("DELETE FROM browser_sessions WHERE run_id = $1")
         .bind(run_id)
@@ -165,8 +180,8 @@ pub async fn remove(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
 /// Closes the browsers of the caller's requests that are over: nothing uses them any more, and each
 /// holds one of the sandbox's places and counts among the person's own. One the person is driving
 /// stays open: it closes when they leave it idle. A failure is only logged, since the controller
-/// closes an idle browser by itself.
-pub async fn close_ended(db: &Db, scope: Scope, client: &SandboxClient) {
+/// closes an idle browser by itself. What their sites left is kept first (ADR-0152).
+pub async fn close_ended(db: &Db, env: &Envelope, scope: Scope, client: &SandboxClient) {
     let ended = match take_ended(db, scope).await {
         Ok(ids) => ids,
         Err(e) => {
@@ -174,21 +189,22 @@ pub async fn close_ended(db: &Db, scope: Scope, client: &SandboxClient) {
             return;
         }
     };
-    for id in ended {
+    for (run_id, id) in ended {
         if let Some(session) = client.session(&id) {
+            crate::browser_sites::keep(db, env, scope, run_id, &session).await;
             session.close().await;
         }
     }
 }
 
-async fn take_ended(db: &Db, scope: Scope) -> Result<Vec<String>, Error> {
+async fn take_ended(db: &Db, scope: Scope) -> Result<Vec<(Uuid, String)>, Error> {
     let mut tx = db.scoped(scope).await?;
-    let ids = sqlx::query_scalar(
+    let ids = sqlx::query_as(
         "DELETE FROM browser_sessions b USING runs r
           WHERE r.id = b.run_id AND b.user_id = app_user()
             AND r.status IN ('succeeded', 'failed', 'cancelled')
             AND NOT (b.control = 'person' AND b.control_until > now())
-      RETURNING b.session_id",
+      RETURNING b.run_id, b.session_id",
     )
     .fetch_all(&mut *tx)
     .await

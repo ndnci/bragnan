@@ -19,6 +19,7 @@ use serde::Serialize;
 use serde_json::{Value, json};
 
 use crate::browser_recording::{self, Recording};
+use crate::browser_sites;
 use crate::voice;
 
 /// What a setting holds, and how the chat may change it.
@@ -108,6 +109,7 @@ pub const CATALOG: &[Setting] = &[
     // Browser.
     setting("browser.recording", "agent", "browserSettings.recording", "Keep a picture of each step Bragnan takes in its browser.", Kind::Choice { values: &["off", "captures"] }),
     setting("browser.retention_days", "agent", "browserSettings.days", "Days browser pictures are kept.", Kind::Number { min: 1.0, max: 365.0, whole: true }),
+    setting("browser.keep_sites", "agent", "browserSites.keep", "Sites remember the person in Bragnan's browser from one request to the next: signed in once, still signed in. Off forgets every site. The list, where one site is forgotten, is on the same screen.", TOGGLE),
     // In Settings only.
     setting("avatar", "general", "avatar.title", "The person's photo, drawn avatar or initials.", SCREEN),
     setting("permissions", "permissions", "settings.tabs.permissions", "What Bragnan may do on its own, ask first or never do.", SCREEN),
@@ -228,6 +230,7 @@ pub struct Snapshot {
     voice: voice::Settings,
     notify: bragnan_notify::settings::Settings,
     browser: browser_recording::Settings,
+    keep_sites: bool,
 }
 
 pub async fn snapshot(db: &Db, scope: Scope) -> Result<Snapshot, Error> {
@@ -236,12 +239,14 @@ pub async fn snapshot(db: &Db, scope: Scope) -> Result<Snapshot, Error> {
     let voice = voice::settings(&mut tx).await?;
     let notify = bragnan_notify::settings::get(&mut tx).await?;
     let browser = browser_recording::settings(&mut tx).await?;
+    let keep_sites = browser_sites::on(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Snapshot {
         me,
         voice,
         notify,
         browser,
+        keep_sites,
     })
 }
 
@@ -289,6 +294,7 @@ impl Snapshot {
                 Recording::Captures => "captures",
             }),
             "browser.retention_days" => json!(self.browser.retention_days),
+            "browser.keep_sites" => json!(self.keep_sites),
             _ => return None,
         })
     }
@@ -532,6 +538,11 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
             }
             let mut tx = db.scoped(scope).await?;
             browser_recording::set(&mut tx, scope, s).await?;
+            tx.commit().await.map_err(db_err)?;
+        }
+        "browser.keep_sites" => {
+            let mut tx = db.scoped(scope).await?;
+            browser_sites::set(&mut tx, scope, on).await?;
             tx.commit().await.map_err(db_err)?;
         }
         _ => {

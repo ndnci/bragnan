@@ -1111,6 +1111,17 @@ pub async fn download(tx: &mut Tx, id: Uuid, version: Option<i32>) -> Result<Dow
     })
 }
 
+/// The version that a file had at `then`: what a person agreed to is what they saw.
+pub async fn version_at(tx: &mut Tx, id: Uuid, then: OffsetDateTime) -> Result<i32, Error> {
+    sqlx::query_scalar("SELECT max(version) FROM file_versions WHERE file_id = $1 AND created_at <= $2")
+        .bind(id)
+        .bind(then)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
+        .and_then(|v: Option<i32>| v.ok_or_else(Error::not_found))
+}
+
 /// A version of a file (the current one by default) through the system path: share links, signed
 /// URLs and jobs, after their own checks. Trashed and quarantined files are refused.
 pub async fn download_system<'e, E>(exec: E, id: Uuid, version: Option<i32>) -> Result<Download, Error>

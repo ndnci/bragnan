@@ -223,6 +223,10 @@ const ENTRIES: Entry[] = [
     read: ({ id }) => ({ panel: "account", section: "training", view: id }),
   },
   {
+    path: "/account/computers/{id}",
+    read: ({ id }) => ({ panel: "account", section: "computers", entry: id }),
+  },
+  {
     path: "/account/import/conversations/{id}",
     read: ({ id }) => ({ panel: "account", section: "import", view: "conversations", entry: id }),
   },

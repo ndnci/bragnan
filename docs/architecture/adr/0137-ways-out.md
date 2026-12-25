@@ -1,6 +1,6 @@
 # ADR-0137: Ways out to the internet
 
-Status: Accepted · Date: 2026-12-24
+Status: Accepted, amended by ADR-0151 (a page that asks for a person, a site asked too much) · Date: 2026-12-24
 
 ## Context
 Some sites refuse every address of a data center, whatever is asked and however politely: an online supermarket refused the
