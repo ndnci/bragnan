@@ -855,7 +855,7 @@ body:has(.speech-line) .bar-shortcuts {
 [dir="rtl"] .speech-line:has([data-whole])::after {
   transform: scaleY(-1);
 }
-/* What was asked, off the sky behind it, with the button that copies it on its side. */
+/* What was asked, off the sky behind it, with its menu on its side. */
 .run-question {
   position: relative;
   padding: 5px 14px;
@@ -887,7 +887,7 @@ body:has(.speech-line) .bar-shortcuts {
   }
   .run-question {
     align-self: flex-end;
-    max-width: calc(100% - 79px);
+    max-width: calc(100% - 47px);
     margin-inline-end: 7px;
     padding: 8px 14px;
     border-radius: 20px;

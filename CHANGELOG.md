@@ -6,7 +6,9 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Your requests
+- Your message has one way to copy it instead of two: in its “…” menu, beside “Delete”. In the phone app, the same menu opens with that
+  button or by keeping your finger on the message. The button that copies an answer does not change.
 
 ## 0.12.1 — 2026-12-25
 

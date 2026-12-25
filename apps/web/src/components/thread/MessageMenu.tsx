@@ -1,13 +1,12 @@
 "use client";
 
 import { ActionIcon, Menu, Tooltip } from "@mantine/core";
-import { IconCopy, IconDots, IconTrash, type Icon } from "@tabler/icons-react";
+import { IconCheck, IconCopy, IconDots, IconTrash, type Icon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { wholeQuestion } from "@/lib/api";
 import { asWritten, copyText } from "@/lib/copyAnswer";
 import { useDeleteRequest } from "@/lib/deleteRequest";
-import { CopyAsked } from "../answer/CopyAsked";
 import { useCopying } from "../answer/useCopying";
 
 /** A finger that stays this long on a message asks what can be done with it. */
@@ -68,7 +67,7 @@ export function useMessageMenu() {
   return { opened, change, press };
 }
 
-/** Beside what the person asked: a button to copy it, and the menu of what else can be done with it. */
+/** Beside what the person asked: the menu of what can be done with it, which shows for a moment that it is copied. */
 export function MessageTools({
   runId,
   question,
@@ -82,13 +81,13 @@ export function MessageTools({
   menu: Pick<ReturnType<typeof useMessageMenu>, "opened" | "change">;
 }) {
   const t = useTranslations("message");
-  const tc = useTranslations("common");
+  const tc = useTranslations("answer.copy");
   const copying = useCopying();
   const remove = useDeleteRequest(runId);
   const actions: Action[] = [
     {
       id: "copy",
-      label: tc("copy"),
+      label: tc("asked"),
       icon: IconCopy,
       run: () =>
         void copying.run(async () => {
@@ -105,25 +104,32 @@ export function MessageTools({
       run: () => void remove(),
     },
   ];
+  const Mark = copying.state === "done" ? IconCheck : IconDots;
   return (
     <span className="asked-tools" data-no-picture>
-      <CopyAsked runId={runId} question={question} />
       <Menu opened={menu.opened} onChange={menu.change} position="bottom-start" withinPortal>
         <Tooltip label={t("options")}>
           <Menu.Target>
-            <ActionIcon variant="subtle" color="gray" size={32} radius="xl" aria-label={t("options")}>
-              <IconDots size={17} stroke={1.7} aria-hidden="true" />
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              size={32}
+              radius="xl"
+              aria-label={t("options")}
+              loading={copying.state === "working"}
+            >
+              <Mark size={17} stroke={1.7} aria-hidden="true" />
             </ActionIcon>
           </Menu.Target>
         </Tooltip>
         <Menu.Dropdown>
-          {actions.map(({ id, label, icon: Mark, danger, off, run }) => (
+          {actions.map(({ id, label, icon: Sign, danger, off, run }) => (
             <Menu.Item
               key={id}
               color={danger ? "red" : undefined}
               disabled={!!off}
               data-reason-shown
-              leftSection={<Mark size={16} aria-hidden="true" />}
+              leftSection={<Sign size={16} aria-hidden="true" />}
               onClick={run}
             >
               {label}

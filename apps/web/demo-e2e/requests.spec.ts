@@ -594,7 +594,10 @@ test("what was asked is copied, over its answer and in the whole window", async 
   const copied = () => page.evaluate(() => navigator.clipboard.readText());
   for (const place of [page.locator("main"), page.getByTestId("answer-full")]) {
     await page.evaluate(() => navigator.clipboard.writeText("before"));
-    await place.getByRole("button", { name: "Copy your request" }).click();
+    // One way to copy it, in the menu of the message.
+    await expect(place.getByRole("button", { name: "Copy your request" })).toHaveCount(0);
+    await place.getByRole("button", { name: "Options for this message" }).click();
+    await page.getByRole("menuitem", { name: "Copy your request" }).click();
     await expect.poll(copied).toBe(REQUEST);
     if (!(await page.getByTestId("answer-full").isVisible()))
       await page.getByTestId("answer-card").getByRole("button", { name: "Full screen" }).click();
