@@ -1103,6 +1103,29 @@
     "layout": {
       "label": "Disposizione della schermata iniziale",
       "about": "Solo la schermata iniziale cambia, in ogni browser in cui hai effettuato l'accesso. L'app del telefono mantiene la propria.",
+      "phoneLabel": "Disposizione della schermata principale su un telefono",
+      "screens": {
+        "label": "Schermo",
+        "wide": "Schermo largo",
+        "phone": "Telefono"
+      },
+      "phone": {
+        "about": "Nel browser di un telefono e in una finestra stretta come quella di un telefono.",
+        "names": {
+          "presence": "Presenza",
+          "presence-thread": "Messaggi, con la sfera",
+          "classic": "Messaggi",
+          "focus": "Una risposta per schermo"
+        },
+        "hints": {
+          "presence": "La sfera e una risposta alla volta. Quando c'è una risposta, la sfera diventa piccola in alto.",
+          "presence-thread": "La conversazione come in un'app di messaggistica, con una piccola sfera in alto che indica cosa sta facendo.",
+          "classic": "La conversazione come in un'app di messaggistica, su tutto lo schermo. Nessuna sfera.",
+          "focus": "Una risposta su tutto lo schermo. Scorri per passare alla domanda successiva dell'argomento o a quella precedente."
+        },
+        "sameAs": "Quello che hai su uno schermo largo dà «{name}» su un telefono.",
+        "follow": "Come su uno schermo largo"
+      },
       "names": {
         "presence": "Presenza",
         "presence-thread": "Presenza, come thread",

@@ -1103,6 +1103,29 @@
     "layout": {
       "label": "Disposición de la pantalla de inicio",
       "about": "Solo cambia la pantalla de inicio, en todos los navegadores donde hayas iniciado sesión. La app del teléfono mantiene la suya propia.",
+      "phoneLabel": "Disposición de la pantalla de inicio en un teléfono",
+      "screens": {
+        "label": "Pantalla",
+        "wide": "Pantalla ancha",
+        "phone": "Teléfono"
+      },
+      "phone": {
+        "about": "En el navegador de un teléfono y en una ventana tan estrecha como la de uno.",
+        "names": {
+          "presence": "Presencia",
+          "presence-thread": "Mensajes, con la esfera",
+          "classic": "Mensajes",
+          "focus": "Una respuesta por pantalla"
+        },
+        "hints": {
+          "presence": "La esfera y una respuesta a la vez. Una vez que hay una respuesta, la esfera es pequeña y está en la parte superior.",
+          "presence-thread": "La conversación como en una app de mensajería, con una pequeña esfera en la parte superior que indica lo que está haciendo.",
+          "classic": "La conversación como en una app de mensajería, en toda la pantalla. Sin esfera.",
+          "focus": "Una respuesta en toda la pantalla. Desliza para ir a la siguiente pregunta del tema o a la anterior."
+        },
+        "sameAs": "Lo que tienes en una pantalla ancha da «{name}» en un teléfono.",
+        "follow": "Igual que en una pantalla ancha"
+      },
       "names": {
         "presence": "Presencia",
         "presence-thread": "Presencia, como un hilo",

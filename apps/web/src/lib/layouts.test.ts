@@ -7,6 +7,10 @@ import {
   FRAME,
   layoutOf,
   LAYOUTS,
+  PHONE_FRAME,
+  phoneLayoutOf,
+  PHONES,
+  SAME,
   traitsOf,
   withSphere,
   type Layout,
@@ -30,6 +34,22 @@ describe("the arrangements of the home screen", () => {
     expect(layoutOf("presence", "presence-thread").id).toBe("presence");
     expect(layoutOf(undefined, undefined).id).toBe("presence");
     expect(layoutOf("from-a-later-version", "presence-thread").id).toBe("presence");
+  });
+
+  it("on a phone, follows the wide screen until another one is chosen for it", () => {
+    const same = Object.fromEntries(LAYOUTS.map((l) => [l.id, phoneLayoutOf(SAME, l).id]));
+    expect(same).toEqual({
+      presence: "presence",
+      "presence-thread": "presence-thread",
+      "presence-wide": "presence",
+      classic: "classic",
+      workbench: "classic",
+      "workbench-flow": "classic",
+      focus: "focus",
+    });
+    const workbench = LAYOUTS.find((l) => l.id === "workbench")!;
+    expect(phoneLayoutOf("focus", workbench).id).toBe("focus");
+    expect(phoneLayoutOf("from-a-later-version", workbench).id).toBe("classic");
   });
 
   it("finds them by words and by traits", () => {
@@ -77,17 +97,24 @@ describe("the arrangements of the home screen", () => {
   it("has a name, a sentence and a drawing for each, and its words for administrators", () => {
     const { names, hints } = en.settings.layout;
     const values: Record<string, string> = en.options.units.home_layout;
-    for (const { id, zones } of LAYOUTS) {
-      expect(names).toHaveProperty([id]);
-      expect(hints).toHaveProperty([id]);
-      expect(values).toHaveProperty([`value_${id}`]);
+    const drawn = ({ zones }: Layout, { width, height }: { width: number; height: number }) => {
       expect(zones.map((z) => z.kind)).toContain("box");
       for (const { at } of zones) {
         expect(at).toHaveLength(4);
-        expect(at[0]! + at[2]!).toBeLessThanOrEqual(FRAME.width);
-        expect(at[1]! + at[3]!).toBeLessThanOrEqual(FRAME.height);
+        expect(at[0]! + at[2]!).toBeLessThanOrEqual(width);
+        expect(at[1]! + at[3]!).toBeLessThanOrEqual(height);
       }
+    };
+    for (const layout of LAYOUTS) {
+      expect(names).toHaveProperty([layout.id]);
+      expect(hints).toHaveProperty([layout.id]);
+      expect(values).toHaveProperty([`value_${layout.id}`]);
+      drawn(layout, FRAME);
     }
+    const { phone } = en.settings.layout;
+    for (const layout of PHONES) drawn(layout, PHONE_FRAME);
+    expect(Object.keys(phone.names)).toEqual(PHONES.map((l) => l.id));
+    expect(Object.keys(phone.hints)).toEqual(PHONES.map((l) => l.id));
     expect(Object.keys(names)).toHaveLength(LAYOUTS.length);
   });
 });

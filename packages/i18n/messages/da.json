@@ -1103,6 +1103,29 @@
     "layout": {
       "label": "Arrangement af startskærmen",
       "about": "Kun startskærmen ændres, i alle browsere hvor du er logget ind. Telefonappen beholder sin egen.",
+      "phoneLabel": "Arrangement af startskærmen på en telefon",
+      "screens": {
+        "label": "Skærm",
+        "wide": "Bred skærm",
+        "phone": "Telefon"
+      },
+      "phone": {
+        "about": "I browseren på en telefon, og i et vindue så smalt som en telefon.",
+        "names": {
+          "presence": "Tilstedeværelse",
+          "presence-thread": "Beskeder, med kuglen",
+          "classic": "Beskeder",
+          "focus": "Et svar pr. skærm"
+        },
+        "hints": {
+          "presence": "Kuglen, og et svar ad gangen. Når der er et svar, er kuglen en lille en øverst.",
+          "presence-thread": "Samtalen som i en beskedapp, med en lille kugle øverst der fortæller, hvad den laver.",
+          "classic": "Samtalen som i en beskedapp, over hele skærmen. Ingen kugle.",
+          "focus": "Et svar over hele skærmen. Stryg for at gå til næste spørgsmål i emnet, eller til det forrige."
+        },
+        "sameAs": "Det, du har på en bred skærm, giver “{name}” på en telefon.",
+        "follow": "Samme som på en bred skærm"
+      },
       "names": {
         "presence": "Tilstedeværelse",
         "presence-thread": "Tilstedeværelse, som en tråd",

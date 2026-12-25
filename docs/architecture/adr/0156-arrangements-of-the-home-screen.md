@@ -22,6 +22,9 @@ to read the whole conversation as it went, by scrolling. Nobody should lose what
   by side, and each arrangement keeps its flow.
 - **The instance has one for who chose nothing** (`home_layout`, `BRAGNAN_HOME_LAYOUT`), set by those who set what the app
   offers. A person's own choice is `instance` until they choose, so that a change of the administrators reaches them.
+- **A phone has its own choice** (`preferences.layout_phone`), `same` until the person makes it: what the arrangement of
+  the wide screen leaves once nothing is side by side. `phones` of the contract lists those that differ there, with a
+  drawing of their own. With one answer per screen, a finger goes to the next question; the arrows stay.
 - **The sphere, the live view and the steps are switches, whatever the arrangement.** `sphere` is `layout` until the
   person says otherwise. Without it the 3D scene is not loaded, what it would project is a picture in the page, what it
   would say is there too, and the guide shows the menu of the avatar, which has the same places.

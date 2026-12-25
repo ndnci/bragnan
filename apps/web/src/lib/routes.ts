@@ -115,7 +115,7 @@ export function firstSection(panel: SectionsPanelId): string {
 
 /** Views inside a section that have an address of their own. */
 const SECTION_VIEWS: Record<string, readonly string[]> = {
-  general: ["layouts"],
+  general: ["layouts", "layouts-phone"],
   import: ["ssh", "conversations"],
 };
 

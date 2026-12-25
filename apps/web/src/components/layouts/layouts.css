@@ -6,6 +6,17 @@
   background: var(--sky);
   background-color: var(--bg);
 }
+/* A phone upright: as high as the drawings of a wide screen, in the middle of its card. */
+.layout-card .layout-sketch[data-phone] {
+  width: auto;
+  height: 230px;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.layout-sketch[data-phone] {
+  border-radius: 6px;
+}
 /* Drawn as it is read: the list is on the side a text starts from. */
 [dir="rtl"] .layout-sketch {
   transform: scaleX(-1);
@@ -64,4 +75,7 @@
 .layout-card[data-current] {
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent);
+}
+.layout-cards[data-screen="phone"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
 }

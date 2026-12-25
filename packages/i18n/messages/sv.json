@@ -1103,6 +1103,29 @@
     "layout": {
       "label": "Arrangemang av hemskärmen",
       "about": "Endast hemskärmen ändras, i varje webbläsare där du är inloggad. Telefonappen behåller sin egen.",
+      "phoneLabel": "Layout för hemskärmen på en telefon",
+      "screens": {
+        "label": "Skärm",
+        "wide": "Bred skärm",
+        "phone": "Telefon"
+      },
+      "phone": {
+        "about": "I en telefons webbläsare, och i ett fönster som är lika smalt som en sådan.",
+        "names": {
+          "presence": "Närvaro",
+          "presence-thread": "Meddelanden, med sfären",
+          "classic": "Meddelanden",
+          "focus": "Ett svar per skärm"
+        },
+        "hints": {
+          "presence": "Sfären, och ett svar i taget. När det finns ett svar är sfären en liten sådan högst upp.",
+          "presence-thread": "Konversationen som i en meddelandeapp, med en liten sfär högst upp som visar vad den gör.",
+          "classic": "Konversationen som i en meddelandeapp, över hela skärmen. Ingen sfär.",
+          "focus": "Ett svar över hela skärmen. Svep för att gå till nästa fråga i ämnet, eller till den föregående."
+        },
+        "sameAs": "Vad du har på en bred skärm ger ”{name}” på en telefon.",
+        "follow": "Samma som på en bred skärm"
+      },
       "names": {
         "presence": "Närvaro",
         "presence-thread": "Närvaro, som en tråd",

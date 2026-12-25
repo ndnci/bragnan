@@ -20,6 +20,12 @@ pub const INSTANCE: &str = "instance";
 /// The arrangements there are.
 pub const LAYOUTS: &[&str] = CHOICES.split_at(1).1;
 
+/// What a person chooses for their phone: as on a wide screen ([`SAME`]), or one of those that differ there.
+pub const PHONES: &[&str] = &[SAME, "presence", "presence-thread", "classic", "focus"];
+
+/// The arrangement of the wide screen, in the room a phone has.
+pub const SAME: &str = "same";
+
 /// Whether the sphere is there: as the arrangement has it, or always, or never.
 pub const SPHERE: &[&str] = &["layout", "on", "off"];
 
@@ -47,7 +53,15 @@ mod tests {
             .map(|l| l["id"].as_str().unwrap())
             .collect();
         assert_eq!(ids, LAYOUTS);
-        assert_eq!(CHOICES[0], INSTANCE);
+        let phones: Vec<&str> = contract["phones"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|l| l["id"].as_str().unwrap())
+            .collect();
+        assert_eq!(phones, PHONES[1..]);
+        assert!(phones.iter().all(|id| LAYOUTS.contains(id)));
+        assert_eq!((CHOICES[0], PHONES[0]), (INSTANCE, SAME));
         assert_eq!(find(" presence "), Some("presence"));
         assert_eq!(find(INSTANCE), None, "an instance has an arrangement of its own");
     }

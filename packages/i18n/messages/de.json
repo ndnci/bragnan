@@ -1103,6 +1103,29 @@
     "layout": {
       "label": "Anordnung des Startbildschirms",
       "about": "Nur der Startbildschirm ändert sich, in jedem Browser, in dem du angemeldet bist. Die Telefon-App behält ihre eigene.",
+      "phoneLabel": "Anordnung des Startbildschirms auf einem Telefon",
+      "screens": {
+        "label": "Bildschirm",
+        "wide": "Breitbildschirm",
+        "phone": "Telefon"
+      },
+      "phone": {
+        "about": "Im Browser eines Telefons und in einem ebenso schmalen Fenster.",
+        "names": {
+          "presence": "Präsenz",
+          "presence-thread": "Nachrichten mit der Kugel",
+          "classic": "Nachrichten",
+          "focus": "Eine Antwort pro Bildschirm"
+        },
+        "hints": {
+          "presence": "Die Kugel und jeweils eine Antwort. Sobald eine Antwort vorhanden ist, wird die Kugel oben klein.",
+          "presence-thread": "Die Unterhaltung wie in einer Messaging-App, mit einer kleinen Kugel oben, die anzeigt, was sie tut.",
+          "classic": "Die Unterhaltung wie in einer Messaging-App über den gesamten Bildschirm. Keine Kugel.",
+          "focus": "Eine Antwort über den gesamten Bildschirm. Wischen, um zur nächsten Frage des Themas oder zur vorherigen zu gelangen."
+        },
+        "sameAs": "Was du auf einem Breitbildschirm hast, ergibt auf einem Telefon „{name}“.",
+        "follow": "Gleich wie auf einem Breitbildschirm"
+      },
       "names": {
         "presence": "Präsenz",
         "presence-thread": "Präsenz, als Thread",

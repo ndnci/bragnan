@@ -1103,6 +1103,29 @@
     "layout": {
       "label": "Ana ekranın düzeni",
       "about": "Yalnızca ana ekran değişir, oturum açtığınız her tarayıcıda. Telefon uygulaması kendi düzenini korur.",
+      "phoneLabel": "Telefonda ana ekran düzeni",
+      "screens": {
+        "label": "Ekran",
+        "wide": "Geniş ekran",
+        "phone": "Telefon"
+      },
+      "phone": {
+        "about": "Bir telefon tarayıcısında ve bir telefon kadar dar bir pencerede.",
+        "names": {
+          "presence": "Varlık",
+          "presence-thread": "Küre ile mesajlar",
+          "classic": "Mesajlar",
+          "focus": "Ekran başına bir yanıt"
+        },
+        "hints": {
+          "presence": "Küre ve her seferinde bir yanıt. Bir yanıt olduğunda, küre üstte küçük bir küre haline gelir.",
+          "presence-thread": "Bir mesajlaşma uygulamasındaki gibi sohbet, üstte ne yaptığını söyleyen küçük bir küre ile.",
+          "classic": "Bir mesajlaşma uygulamasındaki gibi sohbet, tüm ekranı kaplar. Küre yok.",
+          "focus": "Tüm ekranı kaplayan bir yanıt. Konunun bir sonraki sorusuna veya bir öncekine geçmek için kaydırın."
+        },
+        "sameAs": "Geniş ekranda sahip olduğunuz şey, telefonda “{name}” olarak karşınıza çıkar.",
+        "follow": "Geniş ekrandakiyle aynı"
+      },
       "names": {
         "presence": "Varlık",
         "presence-thread": "Bir konuşma olarak Varlık",

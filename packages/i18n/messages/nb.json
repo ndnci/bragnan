@@ -1103,6 +1103,29 @@
     "layout": {
       "label": "Oppsett av startskjermen",
       "about": "Bare startskjermen endres, i alle nettlesere der du er pålogget. Telefonappen beholder sin egen.",
+      "phoneLabel": "Oppsett av startskjermen på en telefon",
+      "screens": {
+        "label": "Skjerm",
+        "wide": "Bred skjerm",
+        "phone": "Telefon"
+      },
+      "phone": {
+        "about": "I nettleseren på en telefon, og i et vindu som er like smalt som en.",
+        "names": {
+          "presence": "Tilstedeværelse",
+          "presence-thread": "Meldinger, med sfæren",
+          "classic": "Meldinger",
+          "focus": "Ett svar per skjerm"
+        },
+        "hints": {
+          "presence": "Sfæren, og ett svar om gangen. Når det er et svar, er sfæren en liten en øverst.",
+          "presence-thread": "Samtalen som i en meldingsapp, med en liten sfære øverst som forteller hva den gjør.",
+          "classic": "Samtalen som i en meldingsapp, over hele skjermen. Ingen sfære.",
+          "focus": "Ett svar over hele skjermen. Sveip for å gå til neste spørsmål i emnet, eller til det forrige."
+        },
+        "sameAs": "Det du har på en bred skjerm gir «{name}» på en telefon.",
+        "follow": "Samme som på en bred skjerm"
+      },
       "names": {
         "presence": "Tilstedeværelse",
         "presence-thread": "Tilstedeværelse, som en tråd",

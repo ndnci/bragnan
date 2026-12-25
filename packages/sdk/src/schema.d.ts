@@ -15905,10 +15905,12 @@ export interface components {
             /** @description The sphere projects what the assistant is doing, above it. */
             hologram: boolean;
             /**
-             * @description How the home screen of the web app is arranged: `presence` (one answer at a time) or
-             *     `presence-thread` (the whole topic, one under the other).
+             * @description How the home screen of the web app is arranged: `instance` (as `home_layout` says), or one of
+             *     `contracts/layouts.json`.
              */
             layout: string;
+            /** @description The same on a phone: `same` as on a wide screen, or one of the `phones` of `contracts/layouts.json`. */
+            layout_phone: string;
             /**
              * @description What the assistant does with what it learns from their requests: `instance` (as the instance
              *     does), `propose` or `off`.
@@ -18870,6 +18872,8 @@ export interface components {
             hologram?: boolean | null;
             /** @description `instance`, or one of `contracts/layouts.json`. */
             layout?: string | null;
+            /** @description `same`, or one of the `phones` of `contracts/layouts.json`. */
+            layout_phone?: string | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
             /** @description `layout`, `on` or `off`. */

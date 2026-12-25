@@ -691,6 +691,37 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await thread.getByTestId("thread-brief").first().click();
   await expect(answer.getByTestId("agent-reply")).toContainText("morning");
 
+  // A phone has its own: one answer per screen, and a finger goes from one to the other.
+  await page.goto("/account/general/layouts");
+  await page.getByTestId("layouts-window").getByText("Phone", { exact: true }).click();
+  await expect(page).toHaveURL(/\/account\/general\/layouts-phone$/);
+  await expect(page.locator(".layout-card[data-current]")).toContainText("Messages");
+  await page.getByRole("button", { name: "Choose: One answer per screen", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Same as on a wide screen" })).toBeVisible();
+  const wide = page.viewportSize()!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/requests/${id}`);
+  await expect(page.getByTestId("agent-reply")).toContainText("at night");
+  const slide = (from: number, to: number) =>
+    page.locator("main").evaluate(
+      (main, [from, to]) => {
+        const at = (x: number) => new Touch({ identifier: 1, target: main, clientX: x, clientY: 400 });
+        const tell = (type: string, touches: Touch[], changedTouches: Touch[]) =>
+          main.dispatchEvent(new TouchEvent(type, { bubbles: true, touches, changedTouches }));
+        tell("touchstart", [at(from!)], [at(from!)]);
+        tell("touchend", [], [at(to!)]);
+      },
+      [from, to],
+    );
+  await slide(80, 300);
+  await expect(page.getByTestId("agent-reply")).toContainText("word800");
+  await slide(300, 80);
+  await expect(page.getByTestId("agent-reply")).toContainText("at night");
+  await page.setViewportSize(wide);
+  await page.goto("/account/general/layouts-phone");
+  await page.getByRole("button", { name: "Same as on a wide screen" }).click();
+  await expect(page.locator(".layout-card[data-current]")).toContainText("Messages");
+
   // Back to what the instance starts with.
   await page.goto("/account/general/layouts");
   await page.getByRole("button", { name: "Do as the instance does" }).click();

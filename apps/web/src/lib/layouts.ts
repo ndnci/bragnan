@@ -22,14 +22,36 @@ export interface Layout {
 export const LAYOUTS: readonly Layout[] = contract.layouts;
 export const FRAME = { width: 64, height: 40 } as const;
 
+/** Those that differ on a phone, where nothing is side by side, with a drawing of their own. */
+export const PHONES: readonly Layout[] = contract.phones.map(({ id, zones }) => ({
+  ...LAYOUTS.find((l) => l.id === id)!,
+  list: "button",
+  split: "none",
+  zones,
+}));
+export const PHONE_FRAME = { width: 24, height: 40 } as const;
+
 /** Follows the instance, whatever its administrators choose. */
 export const OF_THE_INSTANCE = "instance";
+/** On a phone, follows the arrangement of the wide screen. */
+export const SAME = "same";
 
 /** The arrangement on screen, from what the person chose and what the instance starts with. */
 export function layoutOf(chosen: string | undefined, instance: string | undefined): Layout {
   const id = !chosen || chosen === OF_THE_INSTANCE ? instance : chosen;
   // One from a later version of the server: the usual one.
   return LAYOUTS.find((l) => l.id === id) ?? LAYOUTS[0]!;
+}
+
+/** The arrangement on a phone, from what the person chose for it and what they have on a wide screen. */
+export function phoneLayoutOf(chosen: string | undefined, wide: Layout): Layout {
+  return (
+    PHONES.find((l) => l.id === chosen) ??
+    PHONES.find((l) => l.id === wide.id) ??
+    // Side by side is for wide screens: what is left of it there.
+    PHONES.find((l) => l.flow === wide.flow && l.sphere === wide.sphere) ??
+    PHONES[0]!
+  );
 }
 
 /** Whether the sphere is there, from what the person said of it. */

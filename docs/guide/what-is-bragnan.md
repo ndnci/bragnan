@@ -21,7 +21,8 @@ above it, as a hologram, what it is doing: the calendar it reads, the page it op
 
 The home screen shows one answer at a time, under the sphere. You can arrange it another way in **My Bragnan → Profile →
 Arrangement of the home screen**: the conversation as a thread, your requests in a column, what Bragnan is doing beside the answer, or
-the answer alone, with or without the sphere. You can also ask for it: "show my conversations as a thread".
+the answer alone, with or without the sphere. A phone can have another one than your computer. You can
+also ask for it: "show my conversations as a thread".
 
 - **Memory.** It keeps what matters in **contexts** (a project, a trip, a client), with the source
   of each memory. You can see it, correct it, export it and delete it.

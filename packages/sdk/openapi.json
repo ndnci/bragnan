@@ -49846,6 +49846,7 @@
           "cards_private",
           "hologram",
           "layout",
+          "layout_phone",
           "sphere",
           "learning",
           "topics",
@@ -49913,7 +49914,11 @@
           },
           "layout": {
             "type": "string",
-            "description": "How the home screen of the web app is arranged: `presence` (one answer at a time) or\n`presence-thread` (the whole topic, one under the other)."
+            "description": "How the home screen of the web app is arranged: `instance` (as `home_layout` says), or one of\n`contracts/layouts.json`."
+          },
+          "layout_phone": {
+            "type": "string",
+            "description": "The same on a phone: `same` as on a wide screen, or one of the `phones` of `contracts/layouts.json`."
           },
           "learning": {
             "type": "string",
@@ -58514,6 +58519,13 @@
               "null"
             ],
             "description": "`instance`, or one of `contracts/layouts.json`."
+          },
+          "layout_phone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`same`, or one of the `phones` of `contracts/layouts.json`."
           },
           "learning": {
             "type": [

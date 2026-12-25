@@ -1103,6 +1103,29 @@
     "layout": {
       "label": "Indeling van het startscherm",
       "about": "Alleen het startscherm verandert, in elke browser waar je bent ingelogd. De telefoon-app behoudt zijn eigen indeling.",
+      "phoneLabel": "Indeling van het startscherm op een telefoon",
+      "screens": {
+        "label": "Scherm",
+        "wide": "Breed scherm",
+        "phone": "Telefoon"
+      },
+      "phone": {
+        "about": "In de browser van een telefoon, en in een venster dat zo smal is als een telefoon.",
+        "names": {
+          "presence": "Aanwezigheid",
+          "presence-thread": "Berichten, met de bol",
+          "classic": "Berichten",
+          "focus": "Eén antwoord per scherm"
+        },
+        "hints": {
+          "presence": "De bol, en één antwoord tegelijk. Zodra er een antwoord is, is de bol een kleine bol bovenaan.",
+          "presence-thread": "Het gesprek zoals in een berichtenapp, met een kleine bol bovenaan die aangeeft wat het doet.",
+          "classic": "Het gesprek zoals in een berichtenapp, over het hele scherm. Geen bol.",
+          "focus": "Eén antwoord over het hele scherm. Veeg om naar de volgende vraag van het onderwerp te gaan, of naar de vorige."
+        },
+        "sameAs": "Wat je op een breed scherm hebt, geeft “{name}” op een telefoon.",
+        "follow": "Hetzelfde als op een breed scherm"
+      },
       "names": {
         "presence": "Aanwezigheid",
         "presence-thread": "Aanwezigheid, als een gesprek",
