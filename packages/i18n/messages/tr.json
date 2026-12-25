@@ -974,7 +974,8 @@
           "full": "Siteler tarafından en çok kabul edilen. Canlı izleyebilir ve devralabilirsiniz, örneğin giriş yapmak için.",
           "light": "Küçük bir sunucudan daha az yer kaplar. Canlı izleyebilir ve devralabilirsiniz, ancak daha fazla site onu reddeder veya sayfalarını farklı çizer.",
           "chrome": "Google'ın kendi tarayıcısı. Diğerlerini reddeden birkaç site onu kabul eder; çoğu için hiçbir şey değişmez.",
-          "text": "En hızlısı ve en az yer kaplar. Sayfaları okur ve formları doldurur, ancak hiçbir şey çizmez: canlı görüntü yok, ekran görüntüsü yok ve kimse giriş yapmak veya kişi isteyen bir siteye cevap vermek için devralamaz."
+          "text": "En hızlısı ve en az yer kaplar. Sayfaları okur ve formları doldurur, ancak hiçbir şey çizmez: canlı görüntü yok, ekran görüntüsü yok ve kimse giriş yapmak veya kişi isteyen bir siteye cevap vermek için devralamaz.",
+          "own": "Başka bir yerde çalışan bir tarayıcı: Kendi bilgisayarınızdaki Chrome veya tarayıcı kiralayan bir hizmet. Siteler bu sunucunun değil, onun adresini görür. İndirdiği dosyalar bulunduğu yerde kalır."
         },
         "recommended": "Önerilen",
         "recommendedInfo": "Bu sunucunun belleğine uyan.",
@@ -987,6 +988,19 @@
         "chromeTitle": "Google Chrome kullanılsın mı?",
         "chromeAsk": "Bu sunucu Google'dan indirir ve Google'ın hizmet şartları geçerlidir. Bragnan'ın kendisinin dağıtmasına izin verilmez.",
         "chromeConfirm": "İndir ve kullan",
+        "ownTitle": "Kendi tarayıcınızı mı kullanmak istiyorsunuz?",
+        "ownAsk": "Sayfaları, bu sunucunun filtresinden değil, bulunduğu ağ üzerinden çıkar. Bu tarayıcıyı çalıştıran kişi, buradaki herkesin asistanlarının açtığı sayfaları ve kullandıkları oturum açma bilgilerini görebilir. Kendi özel penceresini açar: orada açık olan şeyler ne okunur ne değiştirilir ve özel ağınızın sayfaları reddedilir.",
+        "ownConfirm": "Devam",
+        "ownAddress": "Adresini değiştir",
+        "ownForget": "Adresini unut",
+        "ownForgetTitle": "Kendi tarayıcınızın adresini unutmak mı istiyorsunuz?",
+        "ownForgetAsk": "Bu sunucudan, sahip olabileceği anahtarla birlikte silinir. Tarayıcının kendisi olduğu gibi bırakılır. Tekrar kullanmak için adresini yeniden yazarsınız.",
+        "camouflageHint": "Bir sitenin tarayıcıyı bir programın yönettiğini görmesini sağlayan işaretleri kaldırır. Daha fazla site açılır, arama motorları da dahil; diğerleri hala reddeder.",
+        "camouflageUnable": "Bunu yalnızca tam tarayıcı ve Google Chrome yapabilir.",
+        "camouflageTitle": "Tarayıcıyı bir programın yönettiği gizlensin mi?",
+        "camouflageAsk": "Bazı siteler, kullanım koşullarında programları yasaklar: bu sunucunun adresini engelleyebilir veya asistanınızın oturum açtığı hesabı kapatabilirler. Kullandığınız sitelerin buna izin verip vermediğini kontrol etmek size kalmıştır. Asistanınız yine de bir kişi isteyen bir kontrolü yanıtlamaz, bir oturum açma veya ödemenin ötesine geçmez ve reddedildiğinde ısrar etmez.",
+        "camouflageConfirm": "Aç",
+        "camouflageOn": "Programları yasaklayan siteler, bu sunucunun adresini engelleyebilir veya asistanınızın oturum açtığı hesabı kapatabilir.",
         "ownImage": "Bu sunucu tarayıcısının görüntüsünü kendisi adlandırır (BRAGNAN_SANDBOX_BROWSER_IMAGE), bu nedenle burada seçilebilecek başka bir şey yok.",
         "try": "Dene",
         "tryLater": "Görüntüsü henüz sunucuda değil.",
@@ -1491,6 +1505,7 @@
       "invalid_country": "Listeden bir ülke seçin.",
       "auth_failed": "Sunucu bu kullanıcı adı ve parolayı reddetti.",
       "unreachable": "Sunucu bu adreste yanıt vermedi.",
+      "needs_tls": "Bu adres internette, başkalarının geçen verileri okuyabileceği bir yerde: wss:// veya https:// ile başlamalıdır.",
       "tls": "Güvenli bir bağlantı kurulamadı.",
       "tls_required": "Bu sunucuya TLS veya STARTTLS ile erişilmelidir.",
       "protocol": "Sunucu beklenmedik bir şekilde yanıt verdi.",
@@ -10817,7 +10832,24 @@
         "engine_full": "Tam tarayıcı",
         "engine_light": "Hafif tarayıcı",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Sadece metin"
+        "engine_text": "Sadece metin",
+        "engine_own": "Kendi tarayıcınız"
+      },
+      "own_browser": {
+        "name": "Kendi tarayıcınız",
+        "about": "Hangi tarayıcı altında kendi tarayıcınız seçildiğinde, tarayıcınızın bulunduğu yer.",
+        "steps": [
+          "O bilgisayarda Chrome'u, sürülebilir olacak şekilde ve bunun için ayrılmış bir profille başlatın. Kılavuzda her sistem için komut bulunur.",
+          "Bu sunucunun yalnızca Tailscale, WireGuard gibi özel bir ağ veya SSH tüneli üzerinden erişmesine izin verin. O bağlantı noktasını asla internete açmayın: erişen herkes tarayıcıyı kontrol eder.",
+          "Adresini buraya yazın. Tarayıcı kiralayan bir hizmet, içinde anahtarınız olan wss:// ile başlayan bir adres verir."
+        ],
+        "address": "Adres",
+        "addressHint": "Örneğin http://192.168.1.20:9222. Şifreli olarak saklanır ve sonrasında yalnızca ana bilgisayarı gösterilir."
+      },
+      "browser_camouflage": {
+        "name": "Daha az program gibi görün",
+        "about": "Bir sitenin tarayıcıyı bir programın yönettiğini görmesini sağlayan işaretleri kaldırır. Tam tarayıcı ve Google Chrome ile çalışır. Kullanım koşullarında programları yasaklayan siteler, bu sunucunun adresini engelleyebilir veya asistanın oturum açtığı hesabı kapatabilir.",
+        "enabled": "Bir programın yönettiğini gizle"
       },
       "sandbox_programs": {
         "name": "Programlar ve tarayıcı",

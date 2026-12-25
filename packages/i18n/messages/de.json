@@ -974,7 +974,8 @@
           "full": "Der von den meisten Seiten akzeptierte. Du kannst live zusehen und übernehmen, um dich z. B. anzumelden.",
           "light": "Benötigt weniger von einem kleinen Server. Du kannst live zusehen und übernehmen, aber mehr Seiten lehnen ihn ab oder stellen ihre Seiten anders dar.",
           "chrome": "Googles eigener Browser. Einige Seiten, die die anderen ablehnen, akzeptieren ihn; für die meisten ändert sich nichts.",
-          "text": "Der schnellste und benötigt am wenigsten. Er liest Seiten und füllt Formulare aus, zeichnet aber nichts: keine Live-Ansicht, keine Screenshots, und niemand kann übernehmen, um sich anzumelden oder eine Seite zu beantworten, die nach einer Person fragt."
+          "text": "Der schnellste und benötigt am wenigsten. Er liest Seiten und füllt Formulare aus, zeichnet aber nichts: keine Live-Ansicht, keine Screenshots, und niemand kann übernehmen, um sich anzumelden oder eine Seite zu beantworten, die nach einer Person fragt.",
+          "own": "Ein Browser, der bereits woanders läuft: Chrome auf einem deiner Computer oder ein Dienst, der Browser vermietet. Websites sehen dessen Adresse, nicht die dieses Servers. Dateien, die er herunterlädt, bleiben dort, wo er ist."
         },
         "recommended": "Empfohlen",
         "recommendedInfo": "Der, der zum Arbeitsspeicher dieses Servers passt.",
@@ -987,6 +988,19 @@
         "chromeTitle": "Google Chrome verwenden?",
         "chromeAsk": "Dieser Server lädt es von Google herunter, und Googles Nutzungsbedingungen gelten dafür. Bragnan darf es nicht selbst weitergeben.",
         "chromeConfirm": "Herunterladen und verwenden",
+        "ownTitle": "Eigenen Browser verwenden?",
+        "ownAsk": "Seine Seiten werden über das Netzwerk ausgegeben, in dem er sich befindet, nicht über den Filter dieses Servers. Wer diesen Browser betreibt, kann die Seiten sehen, die die Assistenten aller hier öffnen, und die Anmeldungen, die sie verwenden. Er öffnet ein eigenes privates Fenster: Was du dort geöffnet hast, wird weder gelesen noch geändert, und Seiten deines privaten Netzwerks werden abgelehnt.",
+        "ownConfirm": "Weiter",
+        "ownAddress": "Adresse ändern",
+        "ownForget": "Adresse vergessen",
+        "ownForgetTitle": "Die Adresse deines eigenen Browsers vergessen?",
+        "ownForgetAsk": "Die Adresse wird von diesem Server gelöscht, zusammen mit dem Schlüssel, den sie möglicherweise enthält. Der Browser selbst bleibt unverändert. Um ihn wieder zu verwenden, gib seine Adresse erneut ein.",
+        "camouflageHint": "Lässt die Merkmale weg, an denen eine Seite erkennt, dass ein Programm den Browser steuert. Mehr Seiten öffnen sich, darunter Suchmaschinen; andere verweigern weiterhin.",
+        "camouflageUnable": "Nur der vollständige Browser und Google Chrome können dies tun.",
+        "camouflageTitle": "Verbergen, dass ein Programm den Browser steuert?",
+        "camouflageAsk": "Manche Seiten verbieten Programme in ihren Nutzungsbedingungen: Sie können die Adresse dieses Servers blockieren oder das Konto schließen, mit dem sich dein Assistent anmeldet. Es liegt an dir zu prüfen, ob die von dir genutzten Seiten dies erlauben. Dein Assistent beantwortet weiterhin keine Überprüfung, die nach einer Person fragt, kommt nicht über eine Anmeldung oder Zahlung hinaus und besteht nicht darauf, wenn er abgewiesen wird.",
+        "camouflageConfirm": "Einschalten",
+        "camouflageOn": "Seiten, die Programme verbieten, können die Adresse dieses Servers blockieren oder das Konto schließen, mit dem sich dein Assistent anmeldet.",
         "ownImage": "Dieser Server benennt das Image seines Browsers selbst (BRAGNAN_SANDBOX_BROWSER_IMAGE), daher gibt es hier keine andere Auswahl.",
         "try": "Ausprobieren",
         "tryLater": "Sein Image ist noch nicht auf dem Server.",
@@ -1491,6 +1505,7 @@
       "invalid_country": "Wähle ein Land aus der Liste.",
       "auth_failed": "Der Server hat Benutzername und Passwort abgelehnt.",
       "unreachable": "Der Server hat unter dieser Adresse nicht geantwortet.",
+      "needs_tls": "Diese Adresse befindet sich im Internet, wo andere mitlesen könnten, was übertragen wird: Sie muss mit wss:// oder https:// beginnen.",
       "tls": "Es konnte keine sichere Verbindung aufgebaut werden.",
       "tls_required": "Dieser Server muss über TLS oder STARTTLS erreicht werden.",
       "protocol": "Der Server hat unerwartet geantwortet.",
@@ -10817,7 +10832,24 @@
         "engine_full": "Vollständiger Browser",
         "engine_light": "Leichter Browser",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Nur Text"
+        "engine_text": "Nur Text",
+        "engine_own": "Eigener Browser"
+      },
+      "own_browser": {
+        "name": "Eigener Browser",
+        "about": "Wo sich dein eigener Browser befindet, wenn er unter 'Welcher Browser' ausgewählt ist.",
+        "steps": [
+          "Starte auf diesem Computer Chrome so, dass es gesteuert werden kann, mit einem dafür vorgesehenen Profil. Die Anleitung enthält den Befehl für jedes System.",
+          "Lass nur diesen Server darauf zugreifen, über ein privates Netzwerk wie Tailscale oder WireGuard oder einen SSH-Tunnel. Öffne diesen Port niemals für das Internet: Wer darauf zugreift, kontrolliert den Browser.",
+          "Trage hier seine Adresse ein. Ein Dienst, der Browser vermietet, gibt eine Adresse, die mit wss:// beginnt und deinen Schlüssel enthält."
+        ],
+        "address": "Adresse",
+        "addressHint": "Zum Beispiel http://192.168.1.20:9222. Sie wird verschlüsselt gespeichert, und danach wird nur der Host angezeigt."
+      },
+      "browser_camouflage": {
+        "name": "Weniger wie ein Programm aussehen",
+        "about": "Lässt die Merkmale weg, an denen eine Seite erkennt, dass ein Programm den Browser steuert. Funktioniert mit dem vollständigen Browser und Google Chrome. Seiten, die Programme in ihren Nutzungsbedingungen verbieten, können die Adresse dieses Servers blockieren oder das Konto schließen, mit dem sich der Assistent anmeldet.",
+        "enabled": "Verbergen, dass ein Programm es steuert"
       },
       "sandbox_programs": {
         "name": "Programme und Browser",

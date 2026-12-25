@@ -226,8 +226,10 @@ pub(super) fn editable(state: &AppState, ctx: &AuthContext, id: &str) -> Result<
 
 /// Settings whose service is asked before they are saved (`answers`).
 fn has_service(unit: &Unit) -> bool {
-    matches!(unit.id, "google" | "microsoft" | "dropbox" | "oidc")
-        || bragnan_channels::Channel::of_setting(unit.id).is_some()
+    matches!(
+        unit.id,
+        "google" | "microsoft" | "dropbox" | "oidc" | "own_browser"
+    ) || bragnan_channels::Channel::of_setting(unit.id).is_some()
 }
 
 /// Each check sends a secret to another service: limited like sign-in attempts, apart from the
@@ -241,6 +243,25 @@ fn limit(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
             ErrorKind::RateLimited,
             "Too many attempts. Try again in a few minutes.",
         ));
+    }
+    Ok(())
+}
+
+/// Where somebody's own browser is (ADR-0154): over the internet, nobody on the way may read what it shows, nor
+/// the key in its address.
+async fn own_browser(cfg: &Config) -> Result<(), Error> {
+    use bragnan_core::browser_engines::Address;
+    let address = cfg
+        .sandbox
+        .as_ref()
+        .and_then(|s| Address::parse(s.own_browser.as_ref()?.expose()))
+        .ok_or_else(|| Error::field("address", "invalid"))?;
+    let found = tokio::net::lookup_host((address.host.as_str(), address.port))
+        .await
+        .map_err(|_| Error::field("setting", "unreachable"))?;
+    let public = found.into_iter().any(|a| !bragnan_net::is_non_public(a.ip()));
+    if public && !address.tls {
+        return Err(Error::field("address", "needs_tls"));
     }
     Ok(())
 }
@@ -260,6 +281,7 @@ async fn answers(cfg: &Config, unit: &Unit) -> Result<(), Error> {
         })
     };
     match unit.id {
+        "own_browser" => own_browser(cfg).await,
         "google" => app(Provider::Google).await,
         "microsoft" => app(Provider::Microsoft).await,
         "dropbox" => app(Provider::Dropbox).await,

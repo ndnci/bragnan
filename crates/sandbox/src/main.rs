@@ -106,11 +106,16 @@ async fn on_demand(docker: &Docker, image: &str) -> Result<Arc<OnDemandImage>, S
 /// Bragnan's browsers beside the complete one (ADR-0153), none when the image given is somebody's own. Chrome
 /// is not Bragnan's to give away: its image is made here, from the complete one.
 async fn other_browsers(docker: &Docker, given: &str) -> Result<Vec<(String, Arc<OnDemandImage>)>, String> {
-    let mut all = Vec::new();
+    let mut all: Vec<(String, Arc<OnDemandImage>)> = Vec::new();
     for e in browser_engines::all().iter().filter(|e| !e.image.is_empty()) {
         let Some(image) = browser_engines::image(given, e) else {
             continue;
         };
+        // Two that live in the same image: it is there for both, or for none.
+        if let Some(same) = all.iter().find(|(_, i)| i.image == image).map(|(_, i)| i.clone()) {
+            all.push((e.id.clone(), same));
+            continue;
+        }
         let it = OnDemandImage::new(docker, image)
             .await
             .map_err(|e| e.to_string())?;

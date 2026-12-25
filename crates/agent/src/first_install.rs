@@ -85,7 +85,7 @@ pub async fn browser(cfg: &Config, db: &Db, envelope: &Envelope, owner: Scope) -
 
 #[cfg(test)]
 mod tests {
-    use bragnan_core::browser_engines::{AUTO, CHOICES, all};
+    use bragnan_core::browser_engines::{AUTO, CHOICES, OWN, all};
 
     #[test]
     fn the_installer_offers_every_browser_in_order() {
@@ -95,10 +95,12 @@ mod tests {
             .find_map(|l| l.strip_prefix("BROWSERS=\""))
             .and_then(|l| l.strip_suffix('"'))
             .unwrap_or_else(|| panic!("no BROWSERS= line in the installer"));
-        assert_eq!(line.split(' ').collect::<Vec<_>>(), CHOICES);
+        // One's own needs an address, which is given in the app.
+        let offered: Vec<_> = CHOICES.iter().filter(|c| **c != OWN).copied().collect();
+        assert_eq!(line.split(' ').collect::<Vec<_>>(), offered);
         assert_eq!(CHOICES[0], AUTO);
         // What it says of each, and the memory from which it recommends the complete one.
-        for e in all() {
+        for e in all().iter().filter(|e| !e.remote) {
             assert!(script.contains(&format!("    {})", e.id)), "{}", e.id);
         }
         let from = all()

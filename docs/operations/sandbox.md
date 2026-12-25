@@ -154,7 +154,8 @@ The worker and the API:
 | `BRAGNAN_SANDBOX_TOKEN` / `_FILE` | — | The shared token, at least 32 characters. |
 | `BRAGNAN_SANDBOX_INTERNET` | `false` | Initially offer **Run code with internet access** (see below). |
 | `BRAGNAN_SANDBOX_BROWSER` | `false` | Initially offer the browser tools (see [The browser](#the-browser)); needs internet access. |
-| `BRAGNAN_SANDBOX_BROWSER_ENGINE` | chosen in the app, `auto` | Which browser: `auto`, `full`, `light`, `chrome` or `text` (see [Which browser](#which-browser)). Set here, the app cannot change it. |
+| `BRAGNAN_SANDBOX_BROWSER_ENGINE` | chosen in the app, `auto` | Which browser: `auto`, `full`, `light`, `chrome`, `text` or `own` (see [Which browser](#which-browser)). Set here, the app cannot change it. |
+| `BRAGNAN_SANDBOX_OWN_BROWSER` / `_FILE` | set in the app | With `own`, the address of [your own browser](#your-own-browser). |
 | `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Initially let the assistant build apps in Rust (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
 | `BRAGNAN_SANDBOX_WORKSHOP` | `false` | Initially give each person a workshop (see [Workshops](#workshops)); needs gVisor and the controller's `BRAGNAN_SANDBOX_WORKSHOP_IMAGE`. |
 
@@ -337,6 +338,7 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
 | Light browser (Chromium without a window) | smaller servers | 800 MB | 1.4 GB | yes |
 | Google Chrome | the few sites that refuse the others | 1,100 MB | 2.2 GB | yes |
 | Text only (Lightpanda) | reading, on a very small server | 300 MB | 0.35 GB | **no** |
+| [Your own](#your-own-browser) | Chrome on a computer of yours, or a rented one | 200 MB here | 0.35 GB | yes |
 
 - The memory is the highest seen while opening the same public pages one after the other, on amd64, on 2026-12-25. A
   heavy page can take more: the limit of each browser is in [Limits](#limits).
@@ -351,7 +353,68 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
 - **Try it** starts the browser in use and shows what a site sees of it: its name, its language, its time zone, and
   whether it says that a program drives it. It opens no site.
 
-**An image of your own.** Give `BRAGNAN_SANDBOX_BROWSER_IMAGE` another name than `bragnan-sandbox-browser`, or name it by its
+### Hiding that a program drives it
+
+A page can see that a program drives the browser, and some sites refuse on that alone. **Look less like a program**, under
+the list of browsers, leaves these marks out (design: ADR-0155). It is off unless an administrator turns it on.
+
+- It works with the **complete browser** and **Google Chrome**. Nothing more is downloaded.
+- The browser still says what it is. Nothing is made up about it, or about the computer.
+- **Weigh this first**: the terms of many sites forbid programs. They may block the address of your server, or close the
+  account the assistant signs in with.
+- It changes nothing for sites that refuse the address of your server: [your own browser](#your-own-browser) does.
+- The assistant still hands you a check that asks for a person, does not get past a sign-in or a payment, and does not insist.
+
+### Your own browser
+
+One that already runs elsewhere (design: ADR-0154): Chrome on a computer at home, whose address sites know, or a service
+that rents browsers. The sandbox keeps the small program that drives it, and no browser.
+
+1. On that computer, start Chrome with a profile kept for this. Close it to stop everything.
+
+   ```sh
+   # Linux
+   google-chrome --remote-debugging-port=9222 --user-data-dir="$HOME/.bragnan-browser"
+   # macOS
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir="$HOME/.bragnan-browser"
+   # Windows
+   "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="%LOCALAPPDATA%\bragnan-browser"
+   ```
+
+2. Chrome listens to its own computer only. Bring that port to your server through a private network, and nowhere else:
+   **whoever reaches it controls the browser**. With an SSH tunnel opened from that computer:
+
+   ```sh
+   ssh -N -R 172.17.0.1:9222:127.0.0.1:9222 you@your-server
+   ```
+
+   `172.17.0.1` is what containers call the server (`docker network inspect bridge`); the SSH server has to allow it
+   (`GatewayPorts clientspecified`). With Tailscale: `tailscale serve --tcp 9222 tcp://127.0.0.1:9222`, then the address
+   of that computer on your tailnet.
+3. In **Administration → Instance → Code sandbox → Which browser**, choose **Your own browser** and write its address:
+   `http://172.17.0.1:9222`, or the `wss://…` a service gives you. Then **Try it**.
+
+What to know before:
+
+- **Its pages do not go through the filter of the sandbox.** They go out by the network it is on. The driver itself keeps
+  it to the [sites you allow](#internet-access), and out of that private network: addresses such as `192.168.1.1`, names such as
+  `nas.local`, and public names that lead there. That is weaker than a filter: it is that browser that applies it. A browser
+  that itself goes out by a proxy on a private address is refused for the same reason.
+- **Live connections are not checked.** A page you allow can open one (a WebSocket) to a site you did not, as many chats
+  and dashboards do.
+- **Whoever runs that browser can see** the pages everybody's assistant opens on this instance, and their sign-ins.
+- Each request has a private window of its own. What you have open there is neither read nor changed.
+- **Sites without encryption** (`http://`) do not open: Chrome refuses them in private windows. If you need one, start it with
+  `--disable-features=HttpsFirstBalancedModeAutoEnable` too.
+- Files it downloads stay where it is: the assistant says so. Sending it a file works.
+- A person's [way out](../guide/ways-out.md) does not apply to it: their assistant says so, rather than going out by another way.
+- An address on the Internet has to start with `wss://` or `https://`. The whole address is encrypted, as it often holds
+  a key; the app shows its host only.
+- When that browser is off, the assistant says that it does not answer. Nothing else takes its place.
+
+### An image of your own
+
+Give `BRAGNAN_SANDBOX_BROWSER_IMAGE` another name than `bragnan-sandbox-browser`, or name it by its
 content (`…@sha256:…`): it is then the only browser, and the app offers no other. Start from
 `deploy/docker/sandbox-browser.Dockerfile`: the controller talks to `services/browser/src/driver.mjs` over standard input
 and output, as `nobody`, on a read-only disk with `/tmp` in memory. `BROWSER_ENGINE` in the image says which browser the

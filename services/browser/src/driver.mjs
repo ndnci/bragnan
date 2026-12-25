@@ -31,6 +31,9 @@ import {
   checkUrl,
   contentType,
   fileName,
+  isInside,
+  refusedInClear,
+  keptFrom,
   KEY_TEXT,
   maskKeys,
   personCheck,
@@ -38,6 +41,7 @@ import {
   previewHost,
   redact,
   showsKey,
+  siteLists,
   refusal,
   restOf,
   twoFactorKeys,
@@ -59,8 +63,39 @@ const browser = await startBrowser(engine, {
   proxy,
   locale,
   timezone: process.env.BROWSER_TIMEZONE || "UTC",
+  camouflage: process.env.BROWSER_CAMOUFLAGE === "1",
+}).catch(async (e) => {
+  if (!engine.remote) throw e;
+  // Somebody's own browser is off, or its address changed: said to whoever asks, rather than a driver that
+  // stops and is started again.
+  process.stderr.write("browser out of reach\n");
+  for await (const line of createInterface({ input: process.stdin })) {
+    const id = askedBy(line);
+    const message = `This instance's own browser does not answer: ${/** @type {Error} */ (e).message}`;
+    if (id !== undefined)
+      send({ jsonrpc: "2.0", id, error: { code: -32000, message, data: { reason: "own_browser" } } });
+  }
+  process.exit(0);
 });
+// Gone without us: the next page starts again from the beginning.
+if (engine.remote) browser.on("disconnected", () => process.exit(1));
 const context = await browser.newContext(contextOf(engine, locale));
+/** The sites somebody's own browser may show: no filter stands between it and them but this one (ADR-0154). */
+const lists = siteLists(process.env.BROWSER_SITES);
+/** Why the last page was kept from it, until it is said. @type {ReturnType<typeof keptFrom>} */
+let kept = null;
+/** What the last pages turned out to be, looked at before anything is read from them. */
+let looked = Promise.resolve();
+if (engine.remote) {
+  await context.route("**/*", (route) => {
+    const q = route.request();
+    if (!/^https?:/.test(q.url())) return route.continue();
+    const why = keptFrom(q.url(), lists);
+    if (!why) return route.continue();
+    if (q.isNavigationRequest()) kept = why;
+    return route.abort("blockedbyclient");
+  });
+}
 context.setDefaultTimeout(ACTION_TIMEOUT);
 context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
 
@@ -79,6 +114,28 @@ const cardValues = new Set();
 const cardGate = new Set();
 /** A payment was clicked: until the page shows no bank confirmation, the assistant waits. */
 let payPending = false;
+
+/** Says why a page was kept from somebody's own browser, once. */
+function sayKept() {
+  const why = kept;
+  kept = null;
+  if (why === "private_network")
+    throw refusal(
+      "This page is on the private network of this instance's own browser, which the assistant does not visit.",
+      why,
+    );
+  if (why)
+    throw refusal("This site is not one of those an administrator allows the assistant's browser.", why);
+}
+
+/** A public name can lead to a private network: the page is left before it is read.
+ * @param {Page} page @param {import("playwright-core").Response} r */
+async function lookAt(page, r) {
+  const at = await r.serverAddr().catch(() => null);
+  if (!at || !isInside(at.ipAddress)) return;
+  kept = "private_network";
+  await page.goto("about:blank").catch(() => undefined);
+}
 
 /** The last answer to the address of each page, for what only it says. */
 const answers = /** @type {WeakMap<Page, { status: number, headers: Record<string, string> }>} */ (
@@ -118,6 +175,8 @@ function track(page) {
     const q = r.request();
     if (q.isNavigationRequest() && r.frame() === page.mainFrame() && (r.status() < 300 || r.status() >= 400))
       answers.set(page, { status: r.status(), headers: r.headers() });
+    // Not only of pages: one could ask a name of its own that leads there.
+    if (engine.remote) looked = looked.then(() => lookAt(page, r));
   });
   page.on("framenavigated", (f) => {
     const host = f === page.mainFrame() ? hostOf(f.url()) : "";
@@ -131,6 +190,12 @@ function track(page) {
   page.on("download", (d) => {
     void (async () => {
       const name = fileName(d.suggestedFilename());
+      if (engine.remote) {
+        // It is written where that browser is, and nothing brings it here.
+        await d.cancel().catch(() => undefined);
+        downloads.push({ name, size: 0, refused: "own_browser" });
+        return;
+      }
       try {
         const path = await d.path();
         const { readFile, stat } = await import("node:fs/promises");
@@ -150,6 +215,8 @@ function track(page) {
 context.on("page", track);
 
 async function page() {
+  await looked;
+  if (kept) sayKept();
   if (!current) {
     await context.newPage(); // tracked by the "page" event
   }
@@ -504,7 +571,18 @@ const methods = {
     }
     const remembers = await giveBack(params.kept);
     const p = params.new_tab === true ? await context.newPage() : await page();
-    const response = await p.goto(url, { waitUntil: "domcontentloaded" });
+    const response = await p.goto(url, { waitUntil: "domcontentloaded" }).catch((e) => {
+      if (kept) sayKept();
+      if (engine.remote && refusedInClear(url, String(e)))
+        throw refusal(
+          "This instance's own browser does not open sites without encryption (http) in a private window. " +
+            "The guide of the code sandbox says how to start it so that it does.",
+          "not_encrypted",
+        );
+      throw e;
+    });
+    await looked;
+    if (kept) sayKept();
     const status = response?.status() ?? null;
     // What tells a site that refuses the server's address from a page that is private (ADR-0137): the
     // server reads it, the assistant never does.
@@ -861,7 +939,7 @@ const methods = {
         automated: navigator.webdriver === true,
       }));
       // Its own number, where the image knows it better than what sites are told.
-      const version = process.env.BROWSER_VERSION || versionOf(seen.user_agent);
+      const version = (!engine.remote && process.env.BROWSER_VERSION) || versionOf(seen.user_agent);
       return { engine: engine.id, name: engine.name, version, draws: engine.draws, ...seen };
     } finally {
       await (own ?? p).close();
@@ -957,6 +1035,15 @@ async function screencast(p) {
     maxWidth: VIEWPORT.width,
     maxHeight: VIEWPORT.height,
   });
+}
+
+/** The one a line waits for an answer to. @param {string} line @returns {unknown} */
+function askedBy(line) {
+  try {
+    return JSON.parse(line).id;
+  } catch {
+    return undefined;
+  }
 }
 
 /** @param {unknown} m */
