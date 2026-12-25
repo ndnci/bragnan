@@ -841,6 +841,14 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_ANSWER_LINKS", "on")],
     ),
     feature(
+        "feature_morning_brief",
+        &[switch("BRAGNAN_FEATURE_MORNING_BRIEF", "on")],
+    ),
+    feature(
+        "feature_read_scans",
+        &[switch("BRAGNAN_FEATURE_READ_SCANS", "on")],
+    ),
+    feature(
         "feature_office_files",
         &[switch("BRAGNAN_FEATURE_OFFICE_FILES", "on")],
     ),

@@ -347,7 +347,8 @@
       "localModels": "Lokala modeller",
       "waysOut": "Internetutgångar",
       "sharedWaysOut": "Internetutgångar",
-      "support": "Support"
+      "support": "Support",
+      "brief": "Morgonbriefing"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -729,7 +730,11 @@
       "currencyNeeds": "Välj en annan valuta först.",
       "needsAmount": "Ange ett belopp, ett antal token, eller båda.",
       "everyoneIntro": "Gränser för hela instansen eller för en arbetsyta, och de som personer sätter för sig själva. En hård gräns stoppar Bragnan; en mjuk varnar bara.",
-      "someone": "Någon annan"
+      "someone": "Någon annan",
+      "oneRequest": {
+        "about": "Modellvarv, åtgärder, tokens och hjälpare: en förfrågan som når en av dessa gränser pausar och frågar hur man ska gå vidare. De ställs in i {tab}, förutom beloppen här.",
+        "open": "Öppna dessa gränser"
+      }
     },
     "usage": {
       "title": "Användning, senaste {$usageDays} dagarna",
@@ -2063,7 +2068,9 @@
       "conclude": "Ge mig vad du har",
       "hint": "Ge den mer: lika mycket igen som instansen tillåter en förfrågan. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
       "hintCost": "Det fortsätter när du tar bort dess budget; en tid begränsar det fortfarande. En administratör kan ange priset för denna modell i Administration, Modeller, så att budgetar räknar med det. Ge mig vad du har: det skriver sin slutsats från vad det hittade, utan att starta något nytt.",
-      "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt."
+      "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
+      "setting": "Ändra denna gräns för varje förfrågan",
+      "hintAdmin": "En administratör kan höja den för varje förfrågan, i {tab}."
     },
     "reports": {
       "title": "Vad den delade på vägen"
@@ -2585,7 +2592,7 @@
       "statusesInfo": {
         "pending": "Bragnan läser fortfarande detta dokument. Dess passager kommer när det är klart.",
         "indexed": "Bragnan har läst det: kan hitta och citera det.",
-        "failed": "Bragnan fann ingen läsbar text i detta dokument."
+        "failed": "Bragnan kunde inte läsa detta dokument. Orsaken står under dess namn."
       },
       "noSpace": "Du är inte i något delat utrymme som du kan lägga till i. Skapa ett eller gå med i ett i Min Bragnan, under Personer.",
       "sharedIn": "Delat i {space}",
@@ -2595,7 +2602,28 @@
       "shareIntro": "Medlemmarna i det utrymme du väljer kan läsa ”{title}” och deras Bragnan kan citera det. Vad Bragnan lärde sig från det förblir ditt.",
       "shareWith": "Dela med",
       "shareButton": "Dela",
-      "sharedDone": "Delat i {space}."
+      "sharedDone": "Delat i {space}.",
+      "introScans": "Skannade sidor och foton av text (PNG, JPEG, WebP) läses också, av en modell som ser bilder: högst {$scanPages} sidor i ett dokument.",
+      "again": "Läs det igen",
+      "addModel": "Välj en modell",
+      "seen": "{count, plural, one {# sida läst från sin bild} other {# sidor lästa från sina bilder}}",
+      "seenInfo": "Dessa sidor var bilder, utan text i filen. {model} skrev ner vad de säger: ett ord eller en siffra kan vara fel.",
+      "unread": "{count, plural, one {# sida inte läst} other {# sidor inte lästa}}",
+      "unreadInfo": {
+        "too_many": "Dessa sidor är bilder. Bragnan läser högst {$scanPages} av dem i ett dokument.",
+        "no_model_sees": "Dessa sidor är bilder, och ingen av dina modeller läser bilder.",
+        "budget": "Dessa sidor är bilder, och en utgiftsgräns stoppade deras läsning.",
+        "other": "Dessa sidor är bilder, och modellen slutade svara innan slutet."
+      },
+      "why": {
+        "too_large": "Detta dokument är för stort för att läsas.",
+        "empty": "Bragnan hittade ingen text i detta dokument. Om dess sidor är bilder, kan läsning av skanningar vara avstängd på denna instans.",
+        "unreadable": "Denna fil är skadad, skyddad av ett lösenord eller i ett format som Bragnan inte läser.",
+        "no_model_sees": "Sidorna i detta dokument är bilder, och ingen av dina modeller läser bilder. Välj en som gör det, läs det sedan igen.",
+        "budget": "Sidorna i detta dokument är bilder, och att läsa dem skulle överskrida en utgiftsgräns. Höj den eller vänta, läs det sedan igen.",
+        "model_failed": "Sidorna i detta dokument är bilder, och modellen kunde inte läsa dem. Försök igen om en stund.",
+        "internal": "Något gick fel här när detta dokument lästes. Försök igen."
+      }
     },
     "notes": {
       "title": "Skriv en anteckning",
@@ -3431,6 +3459,7 @@
       "errors": {
         "missed": "missades medan offline",
         "budget": "månadsbudget nådd",
+        "feature_off": "morgonbriefingen är avstängd på denna instans",
         "busy": "föregående körning pågår fortfarande",
         "rate_limited": "för många körningar denna timme",
         "paused": "automatisering pausad",
@@ -9844,7 +9873,8 @@
       "protocol_error": "Modellens leverantör skickade ett svar som inte gick att förstå. Försök igen eller välj en annan modell.",
       "capability_unsupported": "Den här modellen kan inte göra det som förfrågan kräver. Välj en annan modell.",
       "model_without_tools": "Den här modellen kan inte använda verktyg, och förfrågan behöver dem. Välj en annan modell.",
-      "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det."
+      "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det.",
+      "empty_response": "Den här modellen skrev inget svar. Försök igen eller välj en annan modell."
     },
     "pictures": {
       "blind": "{model} läser inte bilder",
@@ -9912,6 +9942,7 @@
       "change_setting": "Ändra en inställning",
       "confirm_credential": "Bekräfta en ny inloggning",
       "create_automation": "Skapa en automatisering",
+      "set_morning_brief": "Ställ in morgonbriefingen",
       "create_automation_script": "Skriv ett automatiseringsprogram",
       "create_credential": "Spara en ny inloggning",
       "create_reminder": "Ställ in en påminnelse",
@@ -10001,7 +10032,8 @@
       "computer_act": "Använd min dators mus och tangentbord",
       "app_from_answer": "Skapa en app från ett svar",
       "app_page_apis": "Se API:erna som en app behöver",
-      "app_page_connect": "Anslut en app till ett API"
+      "app_page_connect": "Anslut en app till ett API",
+      "delete_requests": "Radera förfrågningar"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -10039,6 +10071,7 @@
       "change_setting": "Ändrar en inställning som tema, språk eller tysta timmar; aldrig säkerhet eller behörigheter.",
       "confirm_credential": "Behåller den nya inloggningen om registreringen fungerade, annars tas den bort.",
       "create_automation": "Ställer in arbete som utförs enligt ett schema eller vid en händelse, efter att du godkänt det.",
+      "set_morning_brief": "Ställer in, ändrar eller pausar din morgonbriefing, efter att du godkänt den.",
       "create_automation_script": "Skriver ett litet program för en automatisering; du godkänner det innan det körs.",
       "create_credential": "Skapar ett starkt lösenord för ett nytt konto och sparar det i ditt valv.",
       "create_reminder": "Påminner dig om något vid en given tidpunkt, en gång eller regelbundet.",
@@ -10128,7 +10161,8 @@
       "computer_act": "Trycker, skriver och scrollar på skärmen på din dator, när du har tillåtit det där.",
       "app_from_answer": "Gör om ett svar med inställningar eller knappar till en app som är din.",
       "app_page_apis": "Tittar på vilka API:er dina appar behöver, och vilka av dina anslutningar som passar.",
-      "app_page_connect": "Väljer vilken av dina API-anslutningar en app går via."
+      "app_page_connect": "Väljer vilken av dina API-anslutningar en app går via.",
+      "delete_requests": "Raderar tidigare förfrågningar du väljer, med deras svar."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -10166,6 +10200,7 @@
       "change_setting": "Ändrar en av dina inställningar när du ber om det: tema, språk, tidszon, namn, röst, aviseringar, tysta timmar, bilder i webbläsaren. Det som skyddar ditt konto, ditt lösenord och dessa behörigheter kan aldrig ändras på detta sätt.",
       "confirm_credential": "Berättar hur en registrering gick: den nya inloggningen stannar i ditt valv om det fungerade, och tas bort om webbplatsen avvisade den.",
       "create_automation": "Ställer in något som händer utan dig: enligt ett schema, en gång vid ett datum, eller när en uppgift skapas, slutförs eller tilldelas. Den kan sedan fråga Bragnan något, lägga till en uppgift eller meddela dig. Du godkänner varje automatisering innan den startar.",
+      "set_morning_brief": "Ställer in tid och dagar för din morgonbriefing, vad den tittar på (kalender, uppgifter, påminnelser, e-post, Bragnans inkorg) och vad du vill ha mer, eller pausar den. Det finns en för varje person. Du godkänner varje ändring innan den tillämpas, och varje brief är en förfrågan till din modell. Den tar aldrig bort din brief eller dess historik: du gör det på dess skärm.",
       "create_automation_script": "Skriver ett litet program som övervakar något åt dig, till exempel ett pris, en aktie eller nya jobberbjudanden, och körs av sig själv enligt ett schema. Det körs isolerat och når endast de listade webbplatserna. Du läser programmet och godkänner det innan det någonsin körs.",
       "create_credential": "Förbereder ett nytt konto på en webbplats: skapar ett starkt lösenord på servern och sparar inloggningen i ditt valv. Modellen ser aldrig lösenordet; den kan bara få det ifyllt på den webbplatsen.",
       "create_reminder": "Påminner dig om något vid den tid du anger, en gång eller varje dag, vardag, vecka eller månad. Den kommer under Påminnelser, och på din telefon och chattar när de är anslutna.",
@@ -10201,7 +10236,7 @@
       "mail_read": "Läser ett e-postmeddelande i din brevlåda: avsändare, mottagare, datum, ämne, text och namnen på dess bilagor. Det förblir oläst för dig.",
       "mail_search": "Söker i din inkorg eller en annan mapp i din brevlåda, efter avsändare, ord eller datum, nyast först. Ger datum, avsändare och ämne för varje e-post; inget markeras som läst.",
       "mail_send": "Skickar ett nytt e-postmeddelande eller ett svar från ett av dina e-postkonton. Du ser varje meddelande och godkänner det innan det skickas.",
-      "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller sparad i dina Filer, i flera delar när den är lång: textfiler, och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherad på denna server i en egen process. Inte bilder, inte heller bilder från skannade sidor.",
+      "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller som finns i dina filer, i flera delar när den är lång: textfiler, och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherade på denna server i en egen process. Skannade sidor och foton med text (PNG, JPEG, WebP) har ingen text att extrahera: en modell som ser bilder, en av dina, skriver ner vad de säger, högst {$scanPages} sidor, om inte administratören stängt av det.",
       "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som finns där, helt eller några avsnitt. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen eller en som ändrats sedan den lästes. Inte för PDF, kontorsdokument eller bilder.",
       "write_office_file": "Skriver ett Word-dokument, en Excel-arbetsbok eller en PowerPoint-presentation i dina Filer, på den här servern: ingenting skickas någonstans. Dess diagram och formler kan ändras i efterhand. Den använder endast bilder från dina Filer, och vägrar formler som skulle nå en webbplats, en annan fil eller ett program. Den skriver bara om en fil som den själv har skrivit, som en ny version: en av dina skrivs aldrig över.",
       "recall": "Söker i det den kommer ihåg om dig och de dokument du har gett den, för att svara med vad du redan har berättat. Varje resultat kommer med sin källa.",
@@ -10255,7 +10290,8 @@
       "computer_act": "Använder musen och tangentbordet på din dator i fönstret framför, en sak i taget: tryck på en knapp, fyll i ett fält, skriv, tryck på tangenter, scrolla. Den tittar på skärmen efter varje. Endast om du har tillåtit det på den datorn. Den frågar alltid: ditt ja, på datorn eller i Bragnan, gäller för den förfrågan, {$computerLookMinutes} minuter som mest, och täcker allt den gör där för det. Vad du själv gjorde med dessa program, kan den också göra: skicka, köpa eller ta bort. Ett band på skärmen säger när den arbetar, och stoppar den; att flytta musen stoppar den också. Den skriver aldrig i ett lösenordsfält, och håller sig borta från de lösenordshanterare den känner till, terminaler, frågorna från ditt system och Bragnan själv.",
       "app_from_answer": "Behåller ett tidigare svar i konversationen som sidan i en app, ord för ord, när du ber om det. Det är ett utkast som bara du kan se: innan det installeras blir du tillfrågad, och dina nycklar finns aldrig i det.",
       "app_page_apis": "Listar API:erna som sidorna i dina installerade appar läser eller skickar till, vad de begär där, och dina anslutningar till samma API:er. Det ser aldrig dina nycklar och ändrar ingenting.",
-      "app_page_connect": "Sätter upp en installerad app med en av dina egna anslutningar, endast till det API som appen skapades för. Du godkänner det först om du inte bestämt annat; din nyckel finns kvar i ditt valv, och du kan välja en annan anslutning på appens skärm."
+      "app_page_connect": "Sätter upp en installerad app med en av dina egna anslutningar, endast till det API som appen skapades för. Du godkänner det först om du inte bestämt annat; din nyckel finns kvar i ditt valv, och du kan välja en annan anslutning på appens skärm.",
+      "delete_requests": "Raderar de förfrågningar du ber den radera, till exempel kopior av en du skickat flera gånger, var och en med sitt svar och sina steg. Detta är permanent, och den visar dig listan först. Vad de skapade, såsom filer eller uppgifter, och dina minnen finns kvar. Den kan inte radera den förfrågan den svarar på, inte heller en som fortfarande är under arbete."
     }
   },
   "notFound": {
@@ -11120,6 +11156,12 @@
         "value_on": "På: personer vars roll tillåter det kan skapa länkar",
         "value_off": "Av: ingen länk skapas, och redan skapade länkar öppnar inget"
       },
+      "feature_read_scans": {
+        "name": "Läsa skanningar och foton",
+        "about": "Skannade sidor och foton av text har ingen text i filen: en modell som ser bilder skriver ner vad de säger, sida för sida. Det är en modell som varje person redan har, på denna server eller hos en leverantör, och den räknas mot deras utgiftsgränser.",
+        "value_on": "På: skanningar och foton läses",
+        "value_off": "Av: endast dokument som innehåller text läses"
+      },
       "feature_office_files": {
         "name": "Word-, Excel- och PowerPoint-filer",
         "about": "Bragnan skriver Word-dokument, Excel-arbetsböcker och PowerPoint-presentationer i Filer för den som frågar, på den här servern och utan sandlådan. När den är avstängd, förblir de redan skrivna kvar och visas fortfarande i Filer.",
@@ -11136,6 +11178,12 @@
         "value_workbench": "Arbetsbänk: dina förfrågningar, sedan konversationen i korta bubblor. Till höger, vad Bragnan gör nu, och under en linje hela svaret.",
         "value_workbench-flow": "Arbetsbänk, i ett stycke: samma som Arbetsbänk, utan linjerna: konversationen och svaret är en sida.",
         "value_focus": "Läsning: ett stort svar och inget annat. Dina förfrågningar finns bakom en knapp ovanför meddelanderutan."
+      },
+      "feature_morning_brief": {
+        "name": "Morgonbriefing",
+        "about": "Varje person kan be om en sammanfattning av sin dag, vid den tid de väljer. Ingenting skickas till någon som inte har slagit på den.",
+        "value_on": "På: varje person kan slå på sin egen i Min Bragnan, Morgonbriefing",
+        "value_off": "Av: ingen får en, och de som är inställda väntar"
       }
     },
     "amounts": {
@@ -11152,6 +11200,10 @@
     "models": {
       "title": "När en modell inte svarar",
       "intro": "En leverantör kan vara överbelastad eller oåtkomlig för tillfället. Bragnan försöker då igen, väntar lite längre varje gång, och låter en annan modell ta över om inget kommer. Personen ser det varje gång."
+    },
+    "requests": {
+      "title": "Vad en förfrågan får använda",
+      "intro": "En förfrågan som når en av dessa gränser pausar med vad den hittat, och frågar hur man ska gå vidare. De är inte belopp: dessa finns i {tab}."
     },
     "updates": {
       "title": "Hur uppdateringar kommer"
@@ -12251,5 +12303,64 @@
       "intro": "Bragnan är gratis och öppen källkod. Om du har nytta av det kan du ge en gång eller varje månad på GitHub Sponsors, till NDNCI, organisationen som gör det.",
       "open": "Stöd på GitHub"
     }
+  },
+  "message": {
+    "options": "Alternativ för detta meddelande",
+    "delete": "Radera",
+    "sure": "Radera denna förfrågan?",
+    "about": "Ditt meddelande, dess svar och dess steg raderas permanent. Vad det skapade, såsom filer eller uppgifter, och vad jag minns från det finns kvar.",
+    "working": "Stoppa den innan du raderar den.",
+    "deleted": "Förfrågan är raderad."
+  },
+  "brief": {
+    "title": "Morgonbriefing",
+    "intro": "Vid den tid du väljer tittar Bragnan på vad du markerar och berättar vad som är viktigt idag. Den kommer i din inkorg, och på din telefon och chattar när de är anslutna.",
+    "state": {
+      "on": "På",
+      "paused": "Pausad",
+      "off": "Av"
+    },
+    "send": "Skicka mig briefen",
+    "next": "Nästa: {when}",
+    "pausedHint": "Ingenting skickas förrän du slår på den igen.",
+    "time": "Tid",
+    "timeHint": "I din profils tidszon.",
+    "days": "Dagar",
+    "reads": "Vad den tittar på",
+    "readsHint": "Den läser bara: den ändrar inget, skickar inget och svarar ingen.",
+    "sources": {
+      "calendar": {
+        "name": "Kalender",
+        "about": "Idag, och vad som ska förberedas inför imorgon"
+      },
+      "tasks": {
+        "name": "Uppgifter",
+        "about": "De som är försenade eller förfaller idag"
+      },
+      "reminders": {
+        "name": "Påminnelser",
+        "about": "Dagens påminnelser"
+      },
+      "mail": {
+        "name": "E-post",
+        "about": "Det som kom sedan igår och väntar på något från dig"
+      },
+      "inbox": {
+        "name": "Bragnans inkorg",
+        "about": "Det du inte har läst än"
+      }
+    },
+    "noMail": "Anslut ett e-postkonto först, i Min Bragnan, E-post",
+    "words": "Något mer",
+    "wordsHint": "Med dina egna ord. Det frågas varje gång.",
+    "wordsExample": "Vädret i Lyon, och nyheterna om elcyklar",
+    "cost": "Varje brief är en förfrågan till din modell och räknas i din budget.",
+    "turnOn": "Slå på",
+    "turnedOn": "Din morgonbriefing är på",
+    "sendNow": "Skicka en nu",
+    "sentNow": "Din brief skrivs. Den kommer i din inkorg.",
+    "history": "Se de tidigare",
+    "remove": "Ta bort",
+    "removeConfirm": "Ta bort din morgonbriefing och dess historik? Du kan ställa in en ny när som helst."
   }
 }

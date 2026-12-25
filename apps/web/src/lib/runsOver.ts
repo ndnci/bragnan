@@ -15,5 +15,8 @@ export function keepOver(runId: string, view: RunView) {
   }
 }
 
+/** Forgets one: it was taken up again. */
+export const forgetOne = (runId: string) => over.delete(runId);
+
 /** Forgets every request that was read: another person may sign in on this tab. */
 export const forgetOver = () => over.clear();

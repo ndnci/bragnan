@@ -20,6 +20,7 @@ import { RunHistory } from "./automations/History";
 import { ScriptAutomation } from "./automations/Script";
 import { SignIns } from "./automations/SignIns";
 import { describeTrigger } from "./automations/describe";
+import { BriefSettings } from "./BriefSettings";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 /**
@@ -43,6 +44,15 @@ export default function AutomationsPanel() {
   usePanelPage(1, creating ? "new" : (selected ?? "list"));
 
   if (!list.data) return <PanelSkeleton />;
+
+  if (current?.purpose === "brief") {
+    return (
+      <div className="flex flex-col gap-4">
+        <BriefSettings onClose={() => setSelected()} />
+        <RunHistory automation={current} />
+      </div>
+    );
+  }
 
   if (current?.action === "script") {
     return (

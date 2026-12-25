@@ -19,6 +19,7 @@ import {
   useMe,
   requestQuery,
   useRequest,
+  useRetryRun,
   useSetupStatus,
   useStartRun,
   useSteerRun,
@@ -39,6 +40,7 @@ import { topicWays } from "@bragnan/client/topic";
 import { usePhone } from "@/lib/screen";
 import { useSwipe } from "@/lib/swipe";
 import { arrangement } from "@/lib/layouts";
+import { forgetOne } from "@/lib/runsOver";
 import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
@@ -109,7 +111,7 @@ export function Presence({ opening }: { opening?: string }) {
   const offered = useRef(false);
   const inboxCount = useInboxCount();
   const waiting = (inboxCount.data?.pending_approvals ?? 0) + (inboxCount.data?.pending_proposals ?? 0);
-  const { setColorScheme } = useMantineColorScheme();
+  const { colorScheme, setColorScheme } = useMantineColorScheme();
   const scheme = useComputedColorScheme("dark");
   // The size of the sphere's area with the menu open, measured on a stand-in that always has it:
   // the menu chooses between its circle and its list from that size, not from a sphere still growing.
@@ -126,6 +128,9 @@ export function Presence({ opening }: { opening?: string }) {
   // What the sphere says of the request on screen goes there (RunResult).
   const [beside, setBeside] = useState<HTMLDivElement | null>(null);
   const startRun = useStartRun();
+  const retryRun = useRetryRun();
+  /** How many times a request that failed was taken up again from here. */
+  const [tries, setTries] = useState(0);
   const cancelRun = useCancelRun();
   const steerRun = useSteerRun();
   const forgetPrivate = useDeletePrivate();
@@ -338,7 +343,39 @@ export function Presence({ opening }: { opening?: string }) {
     });
   };
 
-  /** Sends the request on screen again: its words as they were typed, with its files. */
+  /**
+   * Takes up a request that failed where it stopped: the same one, nothing is said twice in its
+   * conversation.
+   */
+  const retry = () => {
+    if (!run) return;
+    const chosen = useUi.getState().nextModel;
+    retryRun.mutate(
+      {
+        id: run.id,
+        model: chosen ? { provider_id: chosen.provider_id, model: chosen.model } : undefined,
+        workspace_id: place ?? undefined,
+      },
+      {
+        onSuccess: () => {
+          if (chosen) useUi.getState().setNextModel(null);
+          forgetOne(run.id);
+          setTries((n) => n + 1);
+          setRunning(true);
+        },
+        onError: (e) => {
+          fail(e);
+          if (e instanceof ApiError && e.fields.some((f) => f.field === "model" || f.field === "kept_model"))
+            void qc.invalidateQueries({ queryKey: modelChoiceKeys.all });
+        },
+      },
+    );
+  };
+
+  /**
+   * Asks again what was answered already, with a model that sees its pictures or once a site is allowed: its
+   * words as they were typed, with its files.
+   */
   const askAgain = async () => {
     if (!run) return;
     // One sent from here without files is known whole; a recent one is cut, its files are not known.
@@ -368,10 +405,12 @@ export function Presence({ opening }: { opening?: string }) {
   useEffect(() => {
     const user = me.data?.user;
     if (!user) return;
-    // Once per change: applying a theme, even the same one, stops every transition on the page.
+    // Once per change, and only a change: applying a theme, even the one that is there, stops every
+    // transition on the page.
     if (appliedTheme.current !== user.theme) {
       appliedTheme.current = user.theme;
-      setColorScheme(user.theme === "system" ? "auto" : (user.theme as "light" | "dark"));
+      const scheme = user.theme === "system" ? "auto" : (user.theme as "light" | "dark");
+      if (scheme !== colorScheme) setColorScheme(scheme);
     }
     if (user.locale !== locale) {
       setLocaleCookie(user.locale);
@@ -382,7 +421,7 @@ export function Presence({ opening }: { opening?: string }) {
       offered.current = true;
       setOnboardingOpen(true);
     }
-  }, [me.data, locale, router, setColorScheme, setOnboardingOpen]);
+  }, [me.data, locale, router, colorScheme, setColorScheme, setOnboardingOpen]);
 
   // Back from single sign-on, which only knows the home page: to the address asked for before it.
   const signedIn = !!me.data;
@@ -519,7 +558,8 @@ export function Presence({ opening }: { opening?: string }) {
 
   const result = run && (
     <RunResult
-      key={run.id}
+      // Taken up again, it is followed from its start.
+      key={`${run.id}:${tries}`}
       thread={threaded && !apart}
       runId={run.id}
       question={run.question}
@@ -538,8 +578,8 @@ export function Presence({ opening }: { opening?: string }) {
       projection={projection}
       discreet={!!run.private}
       onAsk={(text) => void send(text, [], false)}
-      onRetry={() => void askAgain()}
-      asking={startRun.isPending}
+      onRetry={(failed) => (failed ? retry() : void askAgain())}
+      asking={startRun.isPending || retryRun.isPending}
       topic={apart ? undefined : topic}
       onTopicRequest={openInTopic}
     />

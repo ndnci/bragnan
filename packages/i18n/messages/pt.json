@@ -347,7 +347,8 @@
       "localModels": "Modelos locais",
       "waysOut": "Vias de saída",
       "sharedWaysOut": "Vias de saída",
-      "support": "Apoio"
+      "support": "Apoio",
+      "brief": "Resumo matinal"
     },
     "appearance": "Aparência",
     "theme": "Tema",
@@ -729,7 +730,11 @@
       "currencyNeeds": "Escolha outra moeda primeiro.",
       "needsAmount": "Insira um valor, um número de tokens, ou ambos.",
       "everyoneIntro": "Limites em toda a instância ou num espaço de trabalho, e aqueles que as pessoas definem para si mesmas. Um limite rígido interrompe o Bragnan; um flexível apenas avisa.",
-      "someone": "Outra pessoa"
+      "someone": "Outra pessoa",
+      "oneRequest": {
+        "about": "Turnos de modelo, ações, tokens e ajudantes: um pedido que atinge um desses limites pausa e pergunta como prosseguir. Eles são definidos em {tab}, além dos valores monetários aqui.",
+        "open": "Abrir esses limites"
+      }
     },
     "usage": {
       "title": "Utilização, últimos {$usageDays} dias",
@@ -2063,7 +2068,9 @@
       "conclude": "Dê-me o que tem",
       "hint": "Dar mais: tanto quanto a instância permite para um pedido. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
       "hintCost": "Continua assim que retirar o seu orçamento; um tempo ainda o limita. Um administrador pode inserir o preço deste modelo em Administração, Modelos, para que os orçamentos o contabilizem. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada de novo.",
-      "hintOwn": "Continua assim que aumentar o que lhe deu. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo."
+      "hintOwn": "Continua assim que aumentar o que lhe deu. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
+      "setting": "Alterar este limite para cada pedido",
+      "hintAdmin": "Um administrador pode aumentá-lo para cada pedido, em {tab}."
     },
     "reports": {
       "title": "O que partilhou pelo caminho"
@@ -2585,7 +2592,7 @@
       "statusesInfo": {
         "pending": "O Bragnan ainda está a ler este documento. Os trechos aparecerão quando terminar.",
         "indexed": "O Bragnan leu-o: pode encontrá-lo e citá-lo.",
-        "failed": "O Bragnan não encontrou texto legível neste documento."
+        "failed": "Bragnan não conseguiu ler este documento. O motivo está escrito abaixo do seu nome."
       },
       "noSpace": "Não está em nenhum espaço partilhado ao qual possa adicionar. Crie um ou entre num, em O meu Bragnan, em Pessoas.",
       "sharedIn": "Partilhado em {space}",
@@ -2595,7 +2602,28 @@
       "shareIntro": "Os membros do espaço que escolher podem ler “{title}” e o Bragnan deles pode citá-lo. O que o Bragnan aprendeu com ele permanece seu.",
       "shareWith": "Partilhar com",
       "shareButton": "Partilhar",
-      "sharedDone": "Partilhado em {space}."
+      "sharedDone": "Partilhado em {space}.",
+      "introScans": "Páginas digitalizadas e fotos de texto (PNG, JPEG, WebP) também são lidas por um modelo que vê imagens: no máximo {$scanPages} páginas de um documento.",
+      "again": "Ler novamente",
+      "addModel": "Escolher um modelo",
+      "seen": "{count, plural, one {# página lida a partir da sua imagem} other {# páginas lidas a partir das suas imagens}}",
+      "seenInfo": "Estas páginas eram imagens, sem texto no ficheiro. {model} escreveu o que elas dizem: uma palavra ou figura pode estar errada.",
+      "unread": "{count, plural, one {# página não lida} other {# páginas não lidas}}",
+      "unreadInfo": {
+        "too_many": "Estas páginas são imagens. O Bragnan lê {$scanPages} delas num documento no máximo.",
+        "no_model_sees": "Estas páginas são imagens, e nenhum dos seus modelos lê imagens.",
+        "budget": "Estas páginas são imagens, e um limite de gastos interrompeu a leitura.",
+        "other": "Estas páginas são imagens, e o modelo parou de responder antes do fim."
+      },
+      "why": {
+        "too_large": "Este documento é grande demais para ser lido.",
+        "empty": "O Bragnan não encontrou texto neste documento. Se as suas páginas são imagens, a leitura de digitalizações pode estar desativada nesta instância.",
+        "unreadable": "Este ficheiro está danificado, protegido por palavra-passe ou num formato que o Bragnan não lê.",
+        "no_model_sees": "As páginas deste documento são imagens, e nenhum dos seus modelos lê imagens. Escolha um que leia e leia novamente.",
+        "budget": "As páginas deste documento são imagens, e lê-las excederia um limite de gastos. Aumente-o ou aguarde, e leia novamente.",
+        "model_failed": "As páginas deste documento são imagens, e o modelo não conseguiu lê-las. Tente novamente num momento.",
+        "internal": "Algo deu errado aqui ao ler este documento. Tente novamente."
+      }
     },
     "notes": {
       "title": "Escrever uma nota",
@@ -3431,6 +3459,7 @@
       "errors": {
         "missed": "perdido enquanto offline",
         "budget": "orçamento mensal atingido",
+        "feature_off": "o resumo matinal está desativado nesta instância",
         "busy": "execução anterior ainda em curso",
         "rate_limited": "muitas execuções nesta hora",
         "paused": "automação pausada",
@@ -9844,7 +9873,8 @@
       "protocol_error": "O fornecedor deste modelo enviou uma resposta que não foi possível compreender. Tente novamente ou escolha outro modelo.",
       "capability_unsupported": "Este modelo não consegue fazer o que o pedido exige. Escolha outro modelo.",
       "model_without_tools": "Este modelo não consegue usar ferramentas, e o pedido precisa delas. Escolha outro modelo.",
-      "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia."
+      "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia.",
+      "empty_response": "Este modelo não escreveu nenhuma resposta. Tente novamente ou escolha outro modelo."
     },
     "pictures": {
       "blind": "{model} não lê imagens",
@@ -9912,6 +9942,7 @@
       "change_setting": "Alterar uma definição",
       "confirm_credential": "Confirmar um novo início de sessão",
       "create_automation": "Criar uma automação",
+      "set_morning_brief": "Definir o resumo matinal",
       "create_automation_script": "Escrever um programa de automação",
       "create_credential": "Guardar um novo início de sessão",
       "create_reminder": "Definir um lembrete",
@@ -10001,7 +10032,8 @@
       "computer_act": "Usar o rato e o teclado do meu computador",
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
-      "app_page_connect": "Ligar uma aplicação a uma API"
+      "app_page_connect": "Ligar uma aplicação a uma API",
+      "delete_requests": "Eliminar pedidos"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -10039,6 +10071,7 @@
       "change_setting": "Altera uma preferência como tema, idioma ou horários de silêncio; nunca segurança ou permissões.",
       "confirm_credential": "Mantém o novo login se o registo funcionar, caso contrário o elimina.",
       "create_automation": "Configura um trabalho feito num cronograma ou num evento, após a sua aprovação.",
+      "set_morning_brief": "Configura, altera ou pausa o seu resumo matinal, após a sua aprovação.",
       "create_automation_script": "Escreve um pequeno programa para uma automação; aprova-o antes de executar.",
       "create_credential": "Cria uma palavra-passe forte para uma nova conta e mantém-na no seu cofre.",
       "create_reminder": "Lembra-o de algo num determinado horário, uma vez ou regularmente.",
@@ -10128,7 +10161,8 @@
       "computer_act": "Pressiona, escreve e rola no ecrã do seu computador, quando permitir isso lá.",
       "app_from_answer": "Transforma uma resposta com definições ou botões numa aplicação sua.",
       "app_page_apis": "Vê de que API as suas aplicações precisam e quais das suas ligações servem.",
-      "app_page_connect": "Escolhe por qual das suas ligações a API passa uma aplicação."
+      "app_page_connect": "Escolhe por qual das suas ligações a API passa uma aplicação.",
+      "delete_requests": "Elimina pedidos passados que escolher, juntamente com as suas respostas."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -10166,6 +10200,7 @@
       "change_setting": "Altera uma das suas preferências quando solicita: tema, idioma, fuso horário, nome, voz, notificações, horas de silêncio, imagens do navegador. O que protege a sua conta, a sua palavra-passe e estas permissões nunca pode ser alterado desta forma.",
       "confirm_credential": "Informa como foi um registo: o novo início de sessão permanece no seu cofre se funcionou e é removido se o site o recusou.",
       "create_automation": "Configura algo que acontece sem si: numa agenda, uma vez numa data, ou quando uma tarefa é criada, concluída ou atribuída. Pode então perguntar algo ao Bragnan, adicionar uma tarefa ou notificá-lo. Aprova cada automação antes de começar.",
+      "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele verifica (calendário, tarefas, lembretes, e-mail, a caixa de entrada do Bragnan) e o que desejar mais, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes de ser aplicada, e cada resumo é um pedido ao seu modelo. Ele nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
       "create_automation_script": "Escreve um pequeno programa que monitoriza algo para si, como um preço, um stock ou novas ofertas de emprego, e é executado automaticamente numa agenda. É executado em isolamento e acede apenas aos sites listados. Lê o programa e aprova-o antes de ser executado.",
       "create_credential": "Prepara uma nova conta num site: gera uma palavra-passe forte no servidor e guarda o início de sessão no seu cofre. O modelo nunca vê a palavra-passe; só pode tê-la preenchida nesse site.",
       "create_reminder": "Lembra-o de algo na hora que fornecer, uma vez ou todos os dias, dias úteis, semanas ou meses. Chega em Lembretes, e no seu telemóvel e chats quando estiverem ligados.",
@@ -10201,7 +10236,7 @@
       "mail_read": "Lê um e-mail da sua caixa de correio: remetente, destinatários, data, assunto, texto e os nomes dos seus anexos. Permanece não lido para si.",
       "mail_search": "Pesquisa na sua caixa de entrada ou noutra pasta da sua caixa de correio, por remetente, palavras ou datas, do mais recente para o mais antigo. Mostra a data, o remetente e o assunto de cada e-mail; nada é marcado como lido.",
       "mail_send": "Envia um novo e-mail ou uma resposta a partir de uma das suas contas de e-mail. Vê cada mensagem e aprova-a antes de ser enviada.",
-      "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou guardado nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraídos neste servidor num processo próprio. Não imagens, nem as imagens de páginas digitalizadas.",
+      "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou mantido nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraído neste servidor num processo próprio. Páginas digitalizadas e fotos de texto (PNG, JPEG, WebP) não têm texto para extrair: um modelo que vê imagens, um dos seus, escreve o que elas dizem, no máximo {$scanPages} páginas, a menos que o administrador o tenha desativado.",
       "write_file": "Escreve um ficheiro de texto nos seus Ficheiros (notas, Markdown, código, CSV, definições) ou altera um existente, inteiro ou algumas passagens. Cada alteração é uma nova versão: a anterior é mantida e pode voltar a ela em Ficheiros. Nunca altera um ficheiro que tenha partilhado por um link, um no lixo ou um que mudou desde que foi lido. Não para PDF, documentos do Office ou imagens.",
       "write_office_file": "Escreve um documento Word, uma pasta de trabalho Excel ou uma apresentação PowerPoint nos seus Arquivos, neste servidor: nada é enviado para lugar nenhum. Os seus gráficos e fórmulas podem ser alterados posteriormente. Usa apenas imagens dos seus Arquivos e recusa fórmulas que acessariam um site, outro ficheiro ou um programa. Reescreve apenas um ficheiro que ele mesmo escreveu, como uma nova versão: um dos seus ficheiros nunca é sobrescrito.",
       "recall": "Pesquisa o que se lembra sobre si e os documentos que lhe deu, para responder com o que já lhe disse. Cada resultado vem com a sua fonte.",
@@ -10255,7 +10290,8 @@
       "computer_act": "Usa o rato e o teclado do seu computador na janela à frente, uma coisa de cada vez: premir um botão, preencher um campo, escrever, premir teclas, deslocar. Olha para o ecrã após cada uma. Só se o permitiu naquele computador. Pergunta sempre: o seu sim, no computador ou no Bragnan, vale para esse pedido, {$computerLookMinutes} minutos no máximo, e cobre tudo o que fizer lá para isso. O que fez com esses programas, ele pode fazer também: enviar, comprar ou eliminar. Uma faixa no ecrã indica quando está a funcionar e interrompe-o; mover o rato também o interrompe. Nunca escreve num campo de palavra-passe e fica fora dos gestores de palavras-passe que conhece, terminais, as perguntas do seu sistema e do próprio Bragnan.",
       "app_from_answer": "Guarda uma resposta anterior da conversa como página de uma aplicação, palavra por palavra, quando o pede. É um rascunho que mais ninguém vê: antes de o instalar, é-lhe pedida autorização, e as suas chaves nunca lá estão.",
       "app_page_apis": "Lista as API que as páginas das suas aplicações instaladas leem ou para as quais enviam, o que lhes pedem, e as suas ligações às mesmas API. Nunca vê as suas chaves e não altera nada.",
-      "app_page_connect": "Configura uma aplicação instalada com uma das suas próprias ligações, apenas à API para a qual essa aplicação foi feita. Primeiro dá a sua aprovação, a menos que tenha decidido o contrário; a sua chave permanece no seu cofre, e pode escolher outra ligação no ecrã da aplicação."
+      "app_page_connect": "Configura uma aplicação instalada com uma das suas próprias ligações, apenas à API para a qual essa aplicação foi feita. Primeiro dá a sua aprovação, a menos que tenha decidido o contrário; a sua chave permanece no seu cofre, e pode escolher outra ligação no ecrã da aplicação.",
+      "delete_requests": "Elimina os pedidos que pedir para eliminar, por exemplo, as cópias de um que enviou várias vezes, cada um com a sua resposta e as suas etapas. Isto é definitivo, e primeiro mostra a lista. O que criaram, como ficheiros ou tarefas, e as suas memórias permanecem. Não é possível eliminar o pedido que está a ser respondido, nem um que ainda está em andamento."
     }
   },
   "notFound": {
@@ -11120,6 +11156,12 @@
         "value_on": "Ativado: pessoas cuja função permite podem criar links",
         "value_off": "Desativado: nenhum link é criado, e os já existentes não abrem nada"
       },
+      "feature_read_scans": {
+        "name": "Leitura de digitalizações e fotos",
+        "about": "Páginas digitalizadas e fotos de texto não têm texto no ficheiro: um modelo que vê imagens escreve o que elas dizem, página por página. É um modelo que cada pessoa já possui, neste servidor ou num provedor, e conta nos seus limites de gastos.",
+        "value_on": "Ativado: digitalizações e fotos são lidas",
+        "value_off": "Desativado: apenas documentos que contêm texto são lidos"
+      },
       "feature_office_files": {
         "name": "Ficheiros Word, Excel e PowerPoint",
         "about": "Bragnan escreve documentos Word, pastas de trabalho Excel e apresentações PowerPoint nos Arquivos da pessoa que pede, neste servidor e sem a sandbox. Desativado, os já escritos permanecem e ainda são exibidos nos Arquivos.",
@@ -11136,6 +11178,12 @@
         "value_workbench": "Bancada: os seus pedidos, depois a conversa em balões curtos. À direita, o que Bragnan está a fazer agora, e abaixo de uma linha a resposta completa.",
         "value_workbench-flow": "Bancada, numa só peça: o mesmo que Bancada, sem as linhas: a conversa e a resposta são uma página.",
         "value_focus": "Leitura: uma grande resposta e nada mais. Os seus pedidos estão atrás de um botão acima da caixa de mensagem."
+      },
+      "feature_morning_brief": {
+        "name": "Resumo matinal",
+        "about": "Cada pessoa pode solicitar um resumo do seu dia, no horário que escolher. Nada é enviado para quem não o ativou.",
+        "value_on": "Ativado: cada pessoa pode ativar o seu próprio em Meu Bragnan, Resumo matinal",
+        "value_off": "Desativado: ninguém recebe um, e os configurados aguardam"
       }
     },
     "amounts": {
@@ -11152,6 +11200,10 @@
     "models": {
       "title": "Quando um modelo não responde",
       "intro": "Um fornecedor pode estar sobrecarregado ou inacessível por um momento. O Bragnan tenta então novamente, esperando um pouco mais de cada vez, e deixa outro modelo assumir se nada chegar. A pessoa vê isso de cada vez."
+    },
+    "requests": {
+      "title": "O que um pedido pode usar",
+      "intro": "Um pedido que atinge um desses limites pausa com o que encontrou e pergunta como prosseguir. Eles não são valores monetários: esses estão em {tab}."
     },
     "updates": {
       "title": "Como as atualizações chegam"
@@ -12251,5 +12303,64 @@
       "intro": "O Bragnan é gratuito e de código aberto. Se lhe for útil, pode doar uma vez ou todos os meses no GitHub Sponsors, à NDNCI, a organização que o desenvolve.",
       "open": "Apoiar no GitHub"
     }
+  },
+  "message": {
+    "options": "Opções para esta mensagem",
+    "delete": "Eliminar",
+    "sure": "Eliminar este pedido?",
+    "about": "A sua mensagem, a resposta e as etapas são eliminadas permanentemente. O que o pedido criou, como ficheiros ou tarefas, e o que me lembro dele permanecem.",
+    "working": "Pare-o antes de o eliminar.",
+    "deleted": "O pedido foi eliminado."
+  },
+  "brief": {
+    "title": "Resumo matinal",
+    "intro": "No horário que escolher, o Bragnan verifica o que marcou e informa o que é importante hoje. Ele chega na sua caixa de entrada, e no seu telefone e chats quando estiverem ligados.",
+    "state": {
+      "on": "Ativado",
+      "paused": "Pausado",
+      "off": "Desativado"
+    },
+    "send": "Enviar o resumo",
+    "next": "Próximo: {when}",
+    "pausedHint": "Nada é enviado até que o ative novamente.",
+    "time": "Horário",
+    "timeHint": "No fuso horário do seu perfil.",
+    "days": "Dias",
+    "reads": "O que ele verifica",
+    "readsHint": "Ele apenas lê: não altera nada, não envia nada e não responde a ninguém.",
+    "sources": {
+      "calendar": {
+        "name": "Calendário",
+        "about": "Hoje, e o que preparar para amanhã"
+      },
+      "tasks": {
+        "name": "Tarefas",
+        "about": "Aquelas que estão atrasadas ou com vencimento hoje"
+      },
+      "reminders": {
+        "name": "Lembretes",
+        "about": "Os de hoje"
+      },
+      "mail": {
+        "name": "E-mail",
+        "about": "O que chegou desde ontem e aguarda algo de si"
+      },
+      "inbox": {
+        "name": "Caixa de entrada do Bragnan",
+        "about": "O que ainda não leu"
+      }
+    },
+    "noMail": "Ligue uma conta de e-mail primeiro, em Meu Bragnan, E-mail.",
+    "words": "Algo mais",
+    "wordsHint": "Nas suas próprias palavras. É perguntado todas as vezes.",
+    "wordsExample": "O clima em Lyon, e as notícias sobre bicicletas elétricas",
+    "cost": "Cada resumo é um pedido ao seu modelo e conta no seu orçamento.",
+    "turnOn": "Ativar",
+    "turnedOn": "O seu resumo matinal está ativado",
+    "sendNow": "Enviar um agora",
+    "sentNow": "O seu resumo está a ser escrito. Ele chega à sua caixa de entrada.",
+    "history": "Ver os anteriores",
+    "remove": "Remover",
+    "removeConfirm": "Remover o seu resumo matinal e o seu histórico? Pode configurar outro a qualquer momento."
   }
 }

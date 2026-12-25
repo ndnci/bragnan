@@ -63,6 +63,7 @@ export const SCENE_OF_TOOL = {
   remember: "memory",
   recall: "memory",
   forget_memory: "memory",
+  delete_requests: "memory",
   save_person: "memory",
   search_conversations: "talks",
   find_requests: "talks",
@@ -129,6 +130,7 @@ export const SCENE_OF_TOOL = {
 
   list_automations: "automation",
   create_automation: "automation",
+  set_morning_brief: "automation",
   create_automation_script: "automation",
   update_automation_script: "automation",
   test_automation_script: "automation",

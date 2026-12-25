@@ -664,7 +664,8 @@ export function useRunStream(runId: string, { kept = false, quiet = false } = {}
         stopped: phase === "queued" || phase === "running" ? null : v.stopped,
         concluding: p.conclude ?? (phase === "queued" || phase === "running" ? v.concluding : false),
         trouble: phase === "running" ? v.trouble : null,
-        error: p.error ?? v.error,
+        // Taken up again: why it had failed is over too.
+        error: phase === "queued" || phase === "running" ? null : (p.error ?? v.error),
         pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,
         cancelRequested: p.cancel_requested ?? v.cancelRequested,
       }));

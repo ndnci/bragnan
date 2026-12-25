@@ -54,6 +54,10 @@ export async function sentFrom(page: Page) {
           const request = input instanceof Request ? input.clone() : new Request(input, init);
           if (request.method === "POST" && request.url.endsWith("/api/v1/runs"))
             sent.push(await request.json());
+          if (request.method === "POST" && request.url.endsWith("/retry"))
+            Object.assign(window, {
+              retried: ((window as unknown as { retried?: number }).retried ?? 0) + 1,
+            });
           return answer(input, init);
         };
       },

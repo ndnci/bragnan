@@ -80,6 +80,7 @@ ruzstd.workspace = true
 serde_json.workspace = true
 
 [dev-dependencies]
+bragnan-memory = { workspace = true, features = ["testing"] }
 bragnan-channels = { workspace = true, features = ["testing"] }
 bragnan-cards = { workspace = true, features = ["testing"] }
 bragnan-drives = { workspace = true, features = ["testing"] }

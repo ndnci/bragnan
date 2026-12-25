@@ -15,6 +15,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         | "write_file"
         | "write_office_file"
         | "forget_memory"
+        | crate::erase::DELETE_REQUESTS
         | "rename_topic"
         | "save_person"
         | "create_task"
@@ -35,7 +36,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "app_from_answer" => &[Write],
         "app_page_connect" => &[Connect],
         "app_draft_publish" | "skill_publish" => &[Publish],
-        "create_automation" => &[Automations],
+        "create_automation" | "set_morning_brief" => &[Automations],
         "research_mode" => &[DeepResearch],
         "create_automation_script" | "update_automation_script" | "test_automation_script" => {
             &[Automations, Code]

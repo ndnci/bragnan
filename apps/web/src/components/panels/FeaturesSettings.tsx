@@ -8,8 +8,10 @@ import {
   IconHammer,
   IconLink,
   IconMicrophone,
+  IconScan,
   IconSearch,
   IconToggleRight,
+  IconSunrise,
   IconTool,
   IconWorld,
   IconWorldSearch,
@@ -36,6 +38,8 @@ const ICONS: Record<string, Icon> = {
   wake_phrase: IconEar,
   openai_api: IconApi,
   answer_links: IconLink,
+  morning_brief: IconSunrise,
+  read_scans: IconScan,
   office_files: IconFileTypePpt,
 };
 

@@ -66,6 +66,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.permissions", "what you may do without asking"),
     ("section.budgets", "your spending limits and usage"),
     ("section.notifications", "push, email, quiet hours"),
+    ("section.brief", "the morning brief: its time, its days, what it looks at"),
     ("section.email", "email accounts"),
     ("section.calendars", "calendar accounts (Google, Outlook, CalDAV, ICS links), calendars shown"),
     ("section.addresses", "the person's own addresses on this server's domain"),

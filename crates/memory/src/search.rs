@@ -323,7 +323,7 @@ pub async fn messages(
     let config = crate::store::text_config(text, &locale);
     const MINE: &str = "m.user_id = app_user() AND NOT m.ephemeral AND m.role IN ('user', 'agent')
          AND m.run_id IS DISTINCT FROM $3
-         AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.id = m.run_id AND r.trigger IN ('import', 'learning', 'teaching'))";
+         AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.id = m.run_id AND r.trigger IN ('import', 'learning', 'teaching', 'reading'))";
     let mut ranked: HashMap<Uuid, f32> = HashMap::new();
     let mut add = |ids: Vec<Uuid>| {
         for (rank, id) in ids.into_iter().enumerate() {

@@ -413,6 +413,16 @@ export function useResumeRun() {
   });
 }
 
+/** Takes up again a request that failed, with what it had already found: its conversation has it once. */
+export function useRetryRun() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & Schemas["RetryRequest"]) =>
+      unwrap(api.POST("/api/v1/runs/{id}/retry", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
+  });
+}
+
 /** A request as the server has it now: what it spent, and what it was given (ADR-0098). */
 export function useRunLimits(id: string, live: boolean, enabled = true) {
   return useQuery({
@@ -1999,6 +2009,13 @@ export function useForgetSource() {
   );
 }
 
+/** Asks for a document that could not be read to be read again. */
+export function useReadSourceAgain() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/memory/sources/{id}/again", { params: { path: { id } } })),
+  );
+}
+
 /** Shares a document with a space (read only for its other members), or makes it private again. */
 export function useShareSource() {
   return useMemoryMutation(
@@ -2836,6 +2853,31 @@ export function useAutomations() {
     queryKey: automationKeys.all,
     queryFn: () => unwrap(api.GET("/api/v1/automations")),
     refetchInterval: 30_000,
+  });
+}
+
+export type MorningBrief = Schemas["MorningBrief"];
+
+const briefKey = [...automationKeys.all, "brief"] as const;
+
+/** The morning brief of the person signed in (ADR-0159): an automation of its own kind. */
+export function useBrief() {
+  return useQuery({ queryKey: briefKey, queryFn: () => unwrap(api.GET("/api/v1/me/brief")) });
+}
+
+export function useSetBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewMorningBrief"]) => unwrap(api.PUT("/api/v1/me/brief", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useRemoveBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/me/brief")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
 

@@ -44,6 +44,11 @@ pub type ScriptFuture<'a> = Pin<Box<dyn Future<Output = Result<RunResult, Error>
 pub trait RunStarter: Send + Sync {
     fn start<'a>(&'a self, scope: Scope, text: String, automation: (Uuid, Uuid)) -> StartFuture<'a>;
 
+    /// Whether the instance has the morning brief (ADR-0159).
+    fn briefs(&self) -> bool {
+        true
+    }
+
     /// Runs a script automation's program in the code sandbox. The request names the approved
     /// sites; the implementation narrows them to what the instance allows. Errors:
     /// `Unavailable` (try again), `RateLimited` (busy), `Forbidden` with a field error naming why
@@ -293,7 +298,7 @@ struct Claimed {
     allowed: bool,
     script_id: Option<Uuid>,
     script_state: Value,
-    /// `automation`, `reminder` or `alert` (ADR-0068).
+    /// `automation`, `reminder`, `alert` (ADR-0068) or `brief` (ADR-0159).
     purpose: String,
 }
 
@@ -326,8 +331,7 @@ fn error_code(e: &Error) -> String {
         .collect()
 }
 
-fn agent_text(c: &Claimed) -> String {
-    let mut text = c.action_config["prompt"].as_str().unwrap_or("").to_owned();
+fn agent_text(c: &Claimed, mut text: String) -> String {
     text.push_str(&format!("\n\n— Automation “{}” ({}", c.name, c.trigger));
     if let Ok(when) = c
         .scheduled_for
@@ -522,7 +526,16 @@ async fn run_one(
             if over_budget(pool, c, now).await? {
                 return Ok(Outcome::Skip("budget"));
             }
-            start_agent(pool, starter, c, agent_text(c)).await
+            let asked = if c.purpose == "brief" {
+                if !starter.briefs() {
+                    return Ok(Outcome::Skip("feature_off"));
+                }
+                crate::brief::compose(pool, c.user_id, &c.action_config).await?
+            } else {
+                None
+            };
+            let asked = asked.unwrap_or_else(|| c.action_config["prompt"].as_str().unwrap_or("").to_owned());
+            start_agent(pool, starter, c, agent_text(c, asked)).await
         }
         Action::Script => run_script(db, starter, c, now).await,
     }

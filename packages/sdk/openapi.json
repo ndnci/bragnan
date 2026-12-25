@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.11.0"
+    "version": "0.13.0"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -16780,6 +16780,81 @@
         }
       }
     },
+    "/api/v1/me/brief": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "getMorningBrief",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyMorningBrief"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Sets the brief up or changes it; it is on afterwards.",
+        "operationId": "setMorningBrief",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewMorningBrief"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MorningBrief"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Removes the brief and its history.",
+        "operationId": "removeMorningBrief",
+        "responses": {
+          "204": {}
+        }
+      }
+    },
     "/api/v1/me/identities": {
       "get": {
         "tags": [
@@ -23377,6 +23452,45 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Deletes a request that is over, for good, with its answer and its steps. What it made, what was remembered from\nit and what it cost stay.",
+        "operationId": "deleteRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/runs/{id}/answer": {
@@ -24535,6 +24649,83 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/retry": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Takes up again a request that failed: the same one, with what it had already found. Nothing is added to\nits conversation.",
+        "operationId": "retryRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -35979,7 +36170,7 @@
           },
           "purpose": {
             "type": "string",
-            "description": "`automation`; `reminder` (sends its text at its time) or `alert` (a program that watches\nsomething), each with its messages in a subject of its own (ADR-0068)."
+            "description": "`automation`; `reminder` (sends its text at its time) or `alert` (a program that watches\nsomething), each with its messages in a subject of its own (ADR-0068); `brief`: what matters\ntoday (ADR-0159), set with `/me/brief`."
           },
           "run_at": {
             "type": [
@@ -36982,6 +37173,29 @@
             "format": "int64"
           }
         }
+      },
+      "BriefDay": {
+        "type": "string",
+        "enum": [
+          "MO",
+          "TU",
+          "WE",
+          "TH",
+          "FR",
+          "SA",
+          "SU"
+        ]
+      },
+      "BriefSource": {
+        "type": "string",
+        "description": "What the brief looks at.",
+        "enum": [
+          "calendar",
+          "tasks",
+          "reminders",
+          "mail",
+          "inbox"
+        ]
       },
       "BrowserInput": {
         "type": "object",
@@ -47903,6 +48117,82 @@
           }
         }
       },
+      "MorningBrief": {
+        "type": "object",
+        "required": [
+          "automation_id",
+          "on",
+          "time",
+          "days",
+          "reads",
+          "timezone"
+        ],
+        "properties": {
+          "automation_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The automation it is: its history, its pause and \"run now\" are there."
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefDay"
+            }
+          },
+          "last_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "next_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Not paused."
+          },
+          "reads": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefSource"
+            }
+          },
+          "time": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "words": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "MyMorningBrief": {
+        "type": "object",
+        "properties": {
+          "brief": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MorningBrief",
+                "description": "None until the person sets one up."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "MyRole": {
         "allOf": [
           {
@@ -48275,6 +48565,40 @@
           "link": {
             "type": "string",
             "description": "Send this link to the person. It works once, for 7 days."
+          }
+        }
+      },
+      "NewMorningBrief": {
+        "type": "object",
+        "description": "What a person chooses.",
+        "required": [
+          "time",
+          "days",
+          "reads"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefDay"
+            }
+          },
+          "reads": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefSource"
+            }
+          },
+          "time": {
+            "type": "string",
+            "description": "`HH:MM`, in the time zone of the profile."
+          },
+          "words": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Something more to ask, in their own words."
           }
         }
       },
@@ -53032,6 +53356,31 @@
               "null"
             ],
             "description": "Your password, when the sign-in is not recent (`needs_password`)."
+          }
+        }
+      },
+      "RetryRequest": {
+        "type": "object",
+        "description": "How a request that failed is tried again.",
+        "properties": {
+          "model": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChosenModelRequest",
+                "description": "The model for this try; without it, the person's kept choice or the settings."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The space the person is working in, whose setting says whether a model may be chosen."
           }
         }
       },

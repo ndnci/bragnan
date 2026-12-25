@@ -2,7 +2,7 @@
 
 import { ActionIcon, Alert, Button, Tooltip, UnstyledButton } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { modelFailure } from "@bragnan/client/modelTrouble";
+import { modelFailure, providerSaid } from "@bragnan/client/modelTrouble";
 import {
   IconAlertTriangle,
   IconBrowser,
@@ -407,14 +407,14 @@ function Failure({
   // A chosen model could not be used: choose another, or go back to the settings.
   const choiceFailed = error !== null && (CHOICE_RUN_ERRORS as readonly string[]).includes(error.code);
   // The model answered nothing after every attempt: the same again later, or another model now.
-  const modelFailed = error !== null && error.code.startsWith("provider_");
+  const failure = modelFailure(error?.code);
+  const modelFailed = error !== null && (failure !== null || error.code.startsWith("provider_"));
   const choice = useModelChoice(choicePlace(useCurrentWorkspace()), choiceFailed || modelFailed);
   const canChoose = choiceFailed || (modelFailed && choice.data?.allowed === true);
   const clearChoice = useClearModelChoice();
   const canReset = choiceFailed && (nextModel !== null || (choice.data?.kept ?? null) !== null);
   const tm = useTranslations("modelTrouble");
   if (!error) return null;
-  const failure = modelFailure(error.code);
   return (
     <Alert
       color="red"
@@ -473,7 +473,7 @@ function Failure({
           </Button>
         )}
       </div>
-      {failure && error.message && (
+      {providerSaid(failure) && error.message && (
         <div className="mt-1.5">
           <OriginalError text={error.message} apart />
         </div>

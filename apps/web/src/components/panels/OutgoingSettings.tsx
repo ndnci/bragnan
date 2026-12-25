@@ -70,7 +70,7 @@ function Account({ account: a, onEdit }: { account: OutgoingEmailAccount; onEdit
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-        <IconMailForward size={20} className="text-accent" aria-hidden="true" />
+        <IconMailForward size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         <div className="min-w-0 flex-[1_1_180px]">
           <b className="block truncate text-[13px] font-medium">
             {a.from_name ? `${a.from_name} · ${a.from_address}` : a.from_address}

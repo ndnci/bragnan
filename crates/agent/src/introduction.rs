@@ -15,7 +15,7 @@ pub const INTRODUCTION: &str = "introduction";
 pub const SAVING: [&str; 2] = ["remember", "save_person"];
 
 /// Offered whatever the words of the message: a person who says "I am a baker" uses none of theirs.
-pub const TOOLS: [&str; 7] = [
+pub const TOOLS: [&str; 8] = [
     "remember",
     "recall",
     "save_person",
@@ -23,6 +23,7 @@ pub const TOOLS: [&str; 7] = [
     "web_read",
     "create_reminder",
     "create_automation",
+    "set_morning_brief",
 ];
 
 /// How it is led, whatever the moment. [`guide`] adds where the conversation is.
