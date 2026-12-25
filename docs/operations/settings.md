@@ -105,6 +105,12 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |
 | Private conversations in the list beside the sphere until they are deleted (`on` or `off`; `on` by default) | `BRAGNAN_PRIVATE_LISTED` |
 | Whether people may have their devices listen for a phrase that wakes Bragnan (`on` or `off`; `on` by default) | `BRAGNAN_WAKE_PHRASE` |
+| Programs made for a model talk to Bragnan ([Bragnan in other programs](openai-address.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OPENAI_API` |
+| Links that show a copy of an answer ([Answers](../guide/answers.md#share-an-answer)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ANSWER_LINKS` |
+| The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
+| Scans and photos of text read by a model that sees pictures ([Models](../guide/models.md#scans-and-photos-of-text)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_READ_SCANS` |
+| Word, Excel and PowerPoint files written by Bragnan ([Files](../guide/features.md#files)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OFFICE_FILES` |
+| The assistant begins by itself the tasks people leave to it ([Tasks](../guide/tasks.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_TASKS_ALONE` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |
@@ -116,6 +122,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Which backups the manager keeps: how many, not older than in days, not more than in GB (`0`: no limit) | `BRAGNAN_BACKUP_KEEP`, `BRAGNAN_BACKUP_KEEP_DAYS`, `BRAGNAN_BACKUP_KEEP_GB` |
 | What the code sandbox may take of the server ([Limits](sandbox.md#limits)); set in the environment of the sandbox itself, not of Bragnan | `BRAGNAN_SANDBOX_MAX_RUNS`, `BRAGNAN_SANDBOX_MEMORY_MB`, `BRAGNAN_SANDBOX_CPUS`, `BRAGNAN_SANDBOX_PIDS`, `BRAGNAN_SANDBOX_WORK_MB`, `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB`, `BRAGNAN_SANDBOX_WORKSHOP_MAX`, `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB`, `BRAGNAN_SANDBOX_WORKSHOP_CPUS`, `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB`, `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB`, `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`, `BRAGNAN_SANDBOX_BUILD_CPUS`, `BRAGNAN_SANDBOX_BUILD_WORK_MB` |
 | Which browser the assistant has (`auto`, `full`, `light`, `chrome`, `text` or `own`; [Which browser](sandbox.md#which-browser)) | `BRAGNAN_SANDBOX_BROWSER_ENGINE` |
+| The browser of [the helpers of a big request](sandbox.md#the-browser-of-helpers) (`text`, `light` or `same` as the assistant) | `BRAGNAN_SANDBOX_HELPERS_BROWSER` |
 | Whether the browser [hides that a program drives it](sandbox.md#hiding-that-a-program-drives-it) (`true` or `false`), with `full` or `chrome` | `BRAGNAN_SANDBOX_BROWSER_CAMOUFLAGE` |
 | Where [your own browser](sandbox.md#your-own-browser) is, for the choice `own`; it may hold a key, and is encrypted | `BRAGNAN_SANDBOX_OWN_BROWSER` |
 | The most memory each service may take, in **Administration → Server** where the [manager](manager.md) is installed, or with `./install.sh memory NAME MB`; read by `compose.yml` | `BRAGNAN_API_MEMORY`, `BRAGNAN_WORKER_MEMORY`, `BRAGNAN_WEB_MEMORY`, `BRAGNAN_VOICE_MEMORY`, `BRAGNAN_LOCAL_MODELS_MEMORY`, `BRAGNAN_ANTIVIRUS_MEMORY`, `BRAGNAN_SEARCH_MEMORY`, `BRAGNAN_SIGNAL_MEMORY` |
@@ -132,8 +139,25 @@ what the first visit starts from.
 ## Which browser
 
 Which [browser](sandbox.md#which-browser) the assistant has is in **Administration → Instance → Code sandbox**.
-`BRAGNAN_INSTALL_BROWSER` (`auto`, `full`, `light`, `chrome` or `text`), which the installer writes, is only read when the
-first account is made.
+`BRAGNAN_INSTALL_BROWSER` (`auto`, `full`, `light`, `chrome` or `text`) and `BRAGNAN_INSTALL_HELPERS_BROWSER` (`text`, `light` or
+`same`), which the installer writes, are only read when the first account is made.
+
+## How many helpers at once
+
+The assistant decides how many helpers a request needs, within the limits of **Administration → Shared models → Deep research**: the
+helpers of one request in all, and those that work at the same time (4 unless changed, 50 at most). The form says how many suit
+this server: one for each 2 GB of memory, two for each processor at most, between 2 and 16. It is an estimate; above it, the form
+warns and still accepts.
+
+## Features
+
+**Administration → Features** has everything that is on or off for everyone, wherever its switch is: a setting of this page, the
+[code sandbox](sandbox.md), or a screen of its own. In the terminal, `bragnan features` shows the list, and
+`bragnan features on browser` or `off` changes it.
+
+The variable of a feature, such as `BRAGNAN_FEATURE_OPENAI_API=on`, decides for good. `BRAGNAN_INSTALL_FEATURES`, which the
+installer writes (`--features browser,workshop`, `--no-features wake_phrase`), is only read when the first account is made: the
+names of those that are on, or off with a dash, such as `browser,-wake_phrase`.
 
 ## The home screen
 

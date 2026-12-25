@@ -208,7 +208,7 @@ function AccountRow({
   return (
     <li className="flex flex-col gap-2 rounded-xl border border-line bg-surface px-3 py-2">
       <div className="flex flex-wrap items-center gap-3">
-        <Icon size={20} className="text-accent" aria-hidden="true" />
+        <Icon size={20} className="mt-0.5 self-start text-accent" aria-hidden="true" />
         {/* Wide enough for its name: on a phone, the badges and buttons go below. */}
         <div className="min-w-[10rem] flex-1">
           <b className="block truncate text-[13px] font-medium">{local ? t("own") : a.label}</b>

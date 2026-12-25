@@ -28,11 +28,14 @@ const RECENT = `${RUNS}/recent`;
 const UNREAD =
   /^([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|[0-9a-f]{32,}|\d{4}-\d\d-\d\dT[\d:.]+(Z|[+-]\d\d:?\d\d)|(text|image|audio|video|font|application)\/[\w.+-]+)$/i;
 const FIND = `${RUNS}/find`;
+/** Which arrangement of the home screen suits what is described (ADR-0156). */
+const SUGGEST = "/api/v1/me/layouts/suggest";
 /** `GET` and `POST` about one request of the board, and the removal of a card. */
 const TOPIC = /^\/api\/v1\/runs\/([^/]+)\/topic$/;
 const SEEN = /^\/api\/v1\/runs\/([^/]+)\/seen$/;
 const CANCEL = /^\/api\/v1\/runs\/([^/]+)\/cancel$/;
 const CARD = /^\/api\/v1\/runs\/board\/([^/]+)$/;
+const REQUEST = /^\/api\/v1\/runs\/([^/]+)$/;
 /** Milliseconds between two events of a request followed from its card alone. */
 const PACE = 450;
 const HOUR_MS = 3_600_000;
@@ -115,6 +118,8 @@ export interface DemoOptions {
   contract: ApiDocument;
   /** The demo's own answer to a request it has no recording of, in the page's language. */
   unknownReply: () => string;
+  /** The arrangements of the home screen and their texts, in the page's language: what the demo suggests from. */
+  arrangements?: (screen: "wide" | "phone") => { id: string; text: string }[];
   /** The recorded request that a text stands for (its translation, say), if any. */
   recordedRequest?: (text: string) => string | undefined;
   /** A recorded text in the page's language; a text the demo does not know stays as it is. */
@@ -227,6 +232,7 @@ export class DemoApi {
     }
     if (m === "POST" && path === RUNS) return this.startRun(input);
     if (m === "POST" && path === FIND) return this.find(input);
+    if (m === "POST" && path === SUGGEST) return this.suggest(input);
     if (m === "POST" && path === `${FILES}/upload`) return this.save(url, body);
     const seen = m === "POST" && SEEN.exec(path)?.[1];
     if (seen) {
@@ -236,6 +242,13 @@ export class DemoApi {
     const away = m === "DELETE" && CARD.exec(path)?.[1];
     if (away) {
       this.board.putAway(away);
+      return json(204, undefined);
+    }
+    const erased = m === "DELETE" && REQUEST.exec(path)?.[1];
+    if (erased && this.board.has(erased)) {
+      if (!this.board.erase(erased)) return problem(409, "It is still at work.", "conflict");
+      this.state.drop(erased, "id");
+      this.entries.delete(`GET ${path}`);
       return json(204, undefined);
     }
     const stopped = m === "POST" && CANCEL.exec(path)?.[1];
@@ -578,6 +591,24 @@ export class DemoApi {
         (r) => `- [${shown(String(r.title))}](/requests/${String(r.run_id)}): ${shown(String(r.question))}`,
       );
     return json(201, this.answered(text, lines.join("\n") || this.options.unknownReply()));
+  }
+
+  /** The arrangements that share the most words with what is described, three at most. */
+  private suggest(input: unknown): Response {
+    const said: Item = isItem(input) ? input : {};
+    const question = typeof said.question === "string" ? said.question.trim() : "";
+    const wordsOf = (text: string) =>
+      new Set(
+        text.toLowerCase().match(/[\p{L}\p{M}]{4,}|[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/gu) ?? [],
+      );
+    const asked = wordsOf(question);
+    const lines = (this.options.arrangements?.(said.screen === "phone" ? "phone" : "wide") ?? [])
+      .map((a) => ({ ...a, common: [...wordsOf(a.text)].filter((w) => asked.has(w)).length }))
+      .filter((a) => a.common > 0)
+      .sort((a, b) => b.common - a.common)
+      .slice(0, 3)
+      .map((a) => `- ${a.id}: ${a.text}`);
+    return json(201, this.answered(question, lines.join("\n") || this.options.unknownReply()));
   }
 
   /** A request made here, with its answer. */

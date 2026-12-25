@@ -53,6 +53,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::about::{About, Accounts, Parts, Person};
 use crate::approvals;
+use crate::arranging::Screen;
 use crate::attachments;
 use crate::autonomy;
 use crate::feature_requests::Here;
@@ -92,6 +93,10 @@ const MORE_OUTPUT_TOKENS: u32 = 16_384;
 const MAX_CONTINUATIONS: usize = 6;
 const CONTINUE: &str = "[System notice] Your answer was cut by the length limit of one reply. Go on exactly \
 where it stopped, in the middle of a word if need be: repeat nothing, announce nothing.";
+/// Said once to a model whose reply had not one word for the person: all of it went into thinking, or it
+/// stopped at once. Not every provider can turn thinking off, so it is asked in words as well.
+const ANSWER_NOW: &str = "[System notice] Your last reply was empty: nobody saw a word of it. Do not think at \
+length again: call the next tool now, or write your answer with what you already have.";
 const MAX_REPLY_CHARS: usize = 100_000;
 const DELTA_FLUSH: Duration = Duration::from_millis(80);
 const CONTROL_CHECK: Duration = Duration::from_secs(1);
@@ -252,8 +257,9 @@ struct PromptContext {
     skills: crate::skills::Index,
     /// How the request is private, if it is (ADR-0118).
     private: Option<Private>,
-    /// It only looks for past requests (ADR-0119).
-    finding: bool,
+    /// What it is for, when it is made for one thing alone: finding past requests (ADR-0119), or an arrangement of
+    /// the home screen (ADR-0156).
+    guide: Option<String>,
     /// The first conversation, where it gets to know the person: how many answers it already gave there.
     introducing: Option<i64>,
     /// The APIs they connected: the name calls and views give each, and the one people read.
@@ -403,7 +409,11 @@ async fn load_context(
         recall,
         skills,
         private,
-        finding: run.purpose.as_deref() == Some(crate::requests::FIND),
+        guide: match run.purpose.as_deref() {
+            Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
+            _ if run.trigger == crate::alone::TRIGGER => Some(crate::alone::GUIDE.to_owned()),
+            other => Screen::of(other).map(Screen::guide),
+        },
         introducing,
         apis,
     })
@@ -606,8 +616,8 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, bragnan: &str) -
              remember it.",
         );
     }
-    if c.finding {
-        context.push_str(crate::requests::FINDING);
+    if let Some(guide) = &c.guide {
+        context.push_str(guide);
     }
     if tools && !c.apis.is_empty() {
         let named: Vec<String> = c
@@ -1163,7 +1173,11 @@ async fn work(
         return Ok(Worked::Done);
     }
     let private = run.private.as_deref().and_then(Private::parse);
-    let finding = run.purpose.as_deref() == Some(crate::requests::FIND);
+    // The only tools of a request made for one thing.
+    let alone: Option<&[&str]> = match run.purpose.as_deref() {
+        Some(crate::requests::FIND) => Some(&crate::requests::FINDING_TOOLS),
+        other => Screen::of(other).map(|_| [].as_slice()),
+    };
     let introducing = run.purpose.as_deref() == Some(crate::introduction::INTRODUCTION);
     // Nothing about the person is saved before the assistant said a word to them.
     let answered = introducing && {
@@ -1180,7 +1194,7 @@ async fn work(
                 .map_err(retry)?;
             tx.commit().await.map_err(retry_db)?;
             let kept = tools.for_private(p, attached);
-            Some(if finding { kept.for_finding() } else { kept })
+            Some(alone.map_or(kept.clone(), |names| kept.only(names)))
         }
         None if introducing && !answered => Some(tools.without_saving()),
         None => None,
@@ -1333,7 +1347,7 @@ async fn work(
     };
     let active = AtomicUsize::new(if tier == Tier::Light { 0 } else { main_from });
     let said = if !main_tools {
-        (!finding).then(|| {
+        alone.is_none().then(|| {
             Said::Everything(if private == Some(Private::Blank) {
                 About::Instance
             } else {
@@ -1714,6 +1728,17 @@ struct ModelTurn {
     text: String,
     calls: Vec<Part>,
     cancelled: bool,
+}
+
+/// The same messages, the last of them saying to answer at once.
+fn told_to_answer(mut messages: Vec<ChatMessage>) -> Vec<ChatMessage> {
+    match messages.last_mut() {
+        Some(last) if last.role == Role::User => last.parts.push(Part::Text {
+            text: format!("\n\n{ANSWER_NOW}"),
+        }),
+        _ => messages.push(ChatMessage::text(Role::User, ANSWER_NOW)),
+    }
+    messages
 }
 
 /// The provider stopped because the reply reached its longest, in the words of each one.
@@ -2970,7 +2995,8 @@ impl AgentLoop<'_> {
 
     /// One streamed model call. `Ok(Err(end))` ends the loop (provider failure, spending limit).
     /// A reply cut by its longest length is gone on with, or asked again with more room when it had
-    /// said nothing yet: nobody gets half an answer without knowing.
+    /// said nothing yet: nobody gets half an answer without knowing. Still nothing: once more without
+    /// thinking, then the next model, if there is one.
     async fn call_model(
         &self,
         run: &Run,
@@ -2985,6 +3011,8 @@ impl AgentLoop<'_> {
         let mut apart = spoke_already(&messages);
         let mut continued = 0;
         let mut kept: Option<ModelTurn> = None;
+        // It said nothing at all: it is asked to answer at once.
+        let mut answer_now = false;
         loop {
             // A model that just kept failing is left alone while another one can answer.
             if again.step.is_none()
@@ -3022,6 +3050,7 @@ impl AgentLoop<'_> {
                 // A screen alone: its words say what is on it, and nobody has to be told of a picture.
                 sight::without_pictures(&seen, crate::sights::WORDS_ONLY)
             };
+            let sent = if answer_now { told_to_answer(sent) } else { sent };
             let (micros, tokens) = self.worst_case(cand, &sent, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
@@ -3054,7 +3083,7 @@ impl AgentLoop<'_> {
                 system: Some(self.system.clone()),
                 context: Some(self.context.clone()).filter(|c| !c.is_empty()),
                 reuse_history: self.reuse_history,
-                brief: false,
+                brief: answer_now,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
                 messages: sent,
                 max_tokens: room,
@@ -3261,10 +3290,27 @@ impl AgentLoop<'_> {
                 cost_micros: recorded.cost_micros.unwrap_or(0),
             };
 
+            let nothing = !cancelled
+                && provider_error.is_none()
+                && calls.is_empty()
+                && text.trim().is_empty()
+                && before.is_empty();
             let (status, summary) = if cancelled {
                 (StepStatus::Cancelled, "Stopped at your request.".to_string())
             } else if let Some(e) = &provider_error {
                 (StepStatus::Failed, e.message.clone())
+            } else if nothing {
+                (
+                    StepStatus::Failed,
+                    if cut {
+                        format!(
+                            "{} spent its whole reply thinking and answered nothing.",
+                            cand.model
+                        )
+                    } else {
+                        format!("{} answered nothing.", cand.model)
+                    },
+                )
             } else if cut {
                 (
                     StepStatus::Succeeded,
@@ -3309,6 +3355,20 @@ impl AgentLoop<'_> {
                         calls,
                         cancelled: false,
                     });
+                    continue;
+                }
+            }
+            if nothing {
+                if !answer_now {
+                    answer_now = true;
+                    continue;
+                }
+                if self
+                    .move_on(run, Some(step), "it answered nothing", !tools.is_empty())
+                    .await?
+                {
+                    answer_now = false;
+                    room = MAX_OUTPUT_TOKENS;
                     continue;
                 }
             }
@@ -4762,7 +4822,7 @@ mod tests {
                     recall: Recall::default(),
                     skills: crate::skills::Index::default(),
                     private,
-                    finding: false,
+                    guide: None,
                     introducing: None,
                     apis: Vec::new(),
                 },

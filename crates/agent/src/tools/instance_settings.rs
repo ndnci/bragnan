@@ -34,7 +34,10 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::Limits if unit.id == "backups" => "server",
         Group::Limits
             if unit.id.starts_with("sandbox_")
-                || matches!(unit.id, "browser_engine" | "own_browser" | "browser_camouflage") =>
+                || matches!(
+                    unit.id,
+                    "browser_engine" | "helpers_browser" | "own_browser" | "browser_camouflage"
+                ) =>
         {
             "instance"
         }
@@ -43,6 +46,7 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::Network => "network",
         Group::Models if unit.id == "wake_phrase" => "voices",
         Group::Models => "providers",
+        Group::Features if unit.feature().is_some() => "features",
         Group::Features => "instance",
     }
 }

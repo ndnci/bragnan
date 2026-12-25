@@ -203,14 +203,22 @@ test("pages carry a nonce-based Content-Security-Policy", async () => {
 test("setup assistant: simple steps, a model recommendation, advanced mode, then the guide", async () => {
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard).toBeVisible();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 6 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 8 · Profile" })).toBeVisible();
   await expect(wizard.getByText("nothing subscribes you to a paid service")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   // The mode chosen on the page before is in place, and can be changed here.
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 6 · Autonomy" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 8 · Autonomy" })).toBeVisible();
   await expect(wizard.getByText("Now: Careful")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 6 · Models" })).toBeVisible();
+  // What everyone has here, one switch each.
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 8 · Features" })).toBeVisible();
+  await expect(wizard.getByRole("switch", { name: "Waking Bragnan by voice" })).toBeChecked();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  // Proposed, and off: nobody receives one without asking for it.
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 8 · Morning brief" })).toBeVisible();
+  await expect(wizard.getByRole("button", { name: "Turn on" })).toBeVisible();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 8 · Models" })).toBeVisible();
   // The recommendation comes from this server's memory, shown to administrators.
   await expect(
     wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
@@ -221,21 +229,21 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 19 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 21 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 19 · Search on the web" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 21 · Search on the web" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 5 of 19 · Memory search" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 7 of 21 · Memory search" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 6 of 19 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 8 of 21 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByText("Simple", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 6 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 8 · Profile" })).toBeVisible();
   // Nobody chose a search service on this server yet: the simple mode asks too.
-  for (let i = 0; i < 3; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 6 · Search on the web" })).toBeVisible();
+  for (let i = 0; i < 5; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 8 · Search on the web" })).toBeVisible();
   for (let i = 0; i < 2; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 6 of 6 · Security" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 8 of 8 · Security" })).toBeVisible();
   await wizard.getByRole("button", { name: "Finish" }).click();
   await expect(wizard).toHaveCount(0);
 });
@@ -479,9 +487,11 @@ test("agent run: Stop ends the answer being written, and keeps what was written"
   await expect(reply).not.toContainText("word2000");
 });
 
+/** An event of a request, as its stream tells it. */
+const event = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
+
 /** The request on screen, as its stream would tell it while these tools are under way. */
 async function underWay(id: string, tools: string[]) {
-  const event = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
   await page.route(`**/api/v1/runs/${id}/events/stream**`, (route) =>
     route.fulfill({
       contentType: "text/event-stream",
@@ -573,7 +583,6 @@ async function longTopic(id: string, count: number) {
       json: { context_id: run(0), title: "A long topic", requests, more: end > 200 },
     });
   });
-  const event = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
   await page.route("**/api/v1/runs/10000000-*/events/stream**", (route) => {
     const n = Number(/8000-0*(\d+)\//.exec(route.request().url())![1]);
     // Of different heights, which nobody knows before they are read.
@@ -619,6 +628,24 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect(choice.getByTestId("layout-presence")).toHaveCount(0);
   await choice.getByRole("searchbox").fill("nothing like this");
   await expect(cards).toHaveCount(0);
+  // In one's own words, Bragnan says which one suits and why; the person still chooses.
+  const suggestions = "**/api/v1/runs/*/events/stream**";
+  await page.route(suggestions, (route) =>
+    route.fulfill({
+      contentType: "text/event-stream",
+      body:
+        event("message.created", { role: "assistant", content: "- classic: It reads like a messenger." }) +
+        event("run.status", { status: "succeeded" }),
+    }),
+  );
+  await choice.getByRole("button", { name: "Ask Bragnan" }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(choice.getByTestId("layout-classic")).toContainText("It reads like a messenger.");
+  await page.unroute(suggestions);
+  await choice.getByRole("button", { name: "Show them all" }).click();
+  await choice.getByRole("searchbox").fill("");
+  await choice.getByText("The whole topic", { exact: true }).click();
+  await expect(cards).toHaveCount(LAYOUTS);
   // Escape closes this window, not the panel under it.
   await page.keyboard.press("Escape");
   await expect(choice).toHaveCount(0);
@@ -687,6 +714,28 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect(replies.last()).toContainText("word800", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await expect.poll(left).toBeLessThanOrEqual(24);
+
+  // One that fails and is tried again is the same one: asked once, in its place, then with its answer.
+  const count = await thread.locator("li").count();
+  const comes = Math.ceil(Date.now() / 1000) + 8;
+  await send(`Are there boats on Sunday? [[nothing:${comes}]] [[say]] Two, at ten.`);
+  const tryAgain = page.getByRole("button", { name: "Try again", exact: true });
+  await expect(tryAgain).toBeVisible({ timeout: 30_000 });
+  const { pathname } = new URL(page.url());
+  await expect.poll(() => Date.now() / 1000, { timeout: 15_000 }).toBeGreaterThan(comes + 1);
+  await tryAgain.click();
+  await expect(replies.last()).toHaveText("Two, at ten.", { timeout: 30_000 });
+  await expect(tryAgain).toHaveCount(0);
+  const once = async () => {
+    expect(new URL(page.url()).pathname).toBe(pathname);
+    await expect(thread.locator("li")).toHaveCount(count + 1);
+    await expect(thread.getByText("Are there boats on Sunday?")).toHaveCount(1);
+  };
+  await once();
+  // Read again from its start, it does not stop where it had failed.
+  await page.reload();
+  await expect(replies.last()).toHaveText("Two, at ten.", { timeout: 30_000 });
+  await once();
 
   // Those near the screen are read when the page is loaded again: the last answer is a short one.
   await send("Which boats leave at night?");
@@ -969,6 +1018,63 @@ test("answers: quantities of cards change the total and the page, and nothing mo
   await expect(page.getByTestId("agent-reply").last()).toContainText("10 × Milk");
 });
 
+test("answers: one is shared by a link that anyone opens, until it is stopped", async ({ browser }) => {
+  const chart = {
+    title: "Boats per day",
+    type: "bar",
+    labels: ["Monday", "Tuesday"],
+    series: [{ name: "Boats", values: [4, 7] }],
+  };
+  const choice = { question: "Which one?", options: [{ label: "The early one" }, { label: "The late one" }] };
+  const block = (name: string, data: object) => "```view:" + name + "\n" + JSON.stringify(data) + "\n```";
+  await page.goto("/");
+  await send(
+    `[[say]] Two boats, see [the list](/files).\n\n${block("chart", chart)}\n\n${block("choices", choice)}\n`,
+  );
+  const reply = page.getByTestId("agent-reply").last();
+  await expect(reply).toContainText("The late one", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Other ways to copy" }).last().click();
+  await page.getByRole("menuitem", { name: "Share by link…" }).click();
+  const share = page.getByRole("dialog", { name: "Share by link" });
+  await expect(share).toContainText("a copy made now");
+  await page.screenshot({ path: "e2e/.results/share-answer.png" });
+  const serious = async (of: Page) => {
+    const found = await new AxeBuilder({ page: of }).analyze();
+    return found.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  };
+  await still();
+  expect(await serious(page)).toEqual([]);
+  await share.getByRole("button", { name: "Create a link" }).click();
+  const url = await share.getByLabel("Share link", { exact: true }).innerText();
+  expect(new URL(url).pathname).toBe("/shared");
+  await share.getByRole("button", { name: "Done" }).click();
+
+  // Someone without an account reads it: the chart is there, and nothing leads to the account.
+  const other = await browser.newContext();
+  const visitor = await other.newPage();
+  const asked: string[] = [];
+  visitor.on("request", (r) => asked.push(new URL(r.url()).pathname));
+  await visitor.goto(url);
+  await expect(visitor.getByText("Boats per day")).toBeVisible();
+  await expect(visitor.getByText("Two boats, see the list.", { exact: true })).toBeVisible();
+  await expect(visitor.locator('a[href="/files"]')).toHaveCount(0);
+  await expect(visitor.getByRole("button", { name: "The late one" })).toBeDisabled();
+  expect(asked.filter((path) => path.startsWith("/api/"))).toEqual(["/api/v1/shared/answer"]);
+  expect(await serious(visitor)).toEqual([]);
+  await visitor.screenshot({ path: "e2e/.results/shared-answer.png" });
+
+  // Stopped, it shows nothing any more.
+  await page.goto("/account/sessions");
+  const links = page.getByRole("list", { name: "Links to my answers" });
+  await expect(links).toContainText("opened 1 time");
+  await links.getByRole("button", { name: /^Revoke this link/ }).click();
+  await expect(links).toHaveCount(0);
+  await visitor.reload();
+  await expect(visitor.getByText("This link no longer works", { exact: false })).toBeVisible();
+  await other.close();
+});
+
 test("models: add a provider, test it and pick its model", async () => {
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
@@ -989,6 +1095,34 @@ test("models: add a provider, test it and pick its model", async () => {
   await page.screenshot({ path: "e2e/.results/settings-models.png" });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("features: one list, and other programs talk to Bragnan once it is turned on", async () => {
+  const models = async () => (await page.request.get("/api/v1/openai/models")).status();
+  expect(await models()).toBe(404);
+  await page.goto("/admin/features");
+  const panel = page.getByRole("dialog", { name: "Administration" });
+  const feature = (name: string) => panel.getByRole("listitem", { name });
+  // What needs more than a switch says where it is.
+  const search = feature("Search on the web");
+  await expect(search.getByRole("switch")).toBeDisabled();
+  await expect(search).toContainText("It is set up on its own screen.");
+  await panel.getByRole("searchbox", { name: "Search a feature" }).fill("like to a model");
+  await expect(panel.getByRole("listitem")).toHaveCount(1);
+  const address = feature("Other programs talk to Bragnan like to a model");
+  await expect(address.getByText("Sensitive")).toBeVisible();
+  await address.getByRole("switch").click({ force: true });
+  await expect(address.getByRole("switch")).toBeChecked();
+  await expect(address).toContainText("/api/v1/openai");
+  expect(await models()).toBe(200);
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await address.getByRole("switch").click({ force: true });
+  await expect(address.getByRole("switch")).not.toBeChecked();
+  expect(await models()).toBe(404);
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
 });
 
 test("tools: a sensitive action waits for approval, then runs; rules live in Permissions", async () => {
@@ -1564,7 +1698,29 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(dialog.getByText("Ready", { exact: true })).toBeVisible({ timeout: 30_000 });
   await dialog.getByRole("button", { name: "Show passages" }).click();
   await expect(dialog.getByText("The hotel is in Alfama, near the castle.")).toBeVisible();
+
+  // A photo of text has none in its file: a model that sees pictures reads it, and the page says so.
+  const letter = await page.context().newPage();
+  await letter.setViewportSize({ width: 620, height: 400 });
+  await letter.setContent("<h1>Rent for May</h1><p>820 EUR, due on the fifth.</p>");
+  const photo = await letter.screenshot();
+  await letter.close();
+  const add = dialog.locator('input[type="file"]');
+  await add.setInputFiles({ name: "rent.png", mimeType: "image/png", buffer: photo });
+  await expect(dialog.getByText("1 page read from its picture")).toBeVisible({ timeout: 30_000 });
+  // What cannot be read says why, and can be read again.
+  await add.setInputFiles({
+    name: "damaged.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.4 cut short"),
+  });
+  const damaged = dialog.getByRole("alert").filter({ hasText: "This file is damaged" });
+  await expect(damaged).toBeVisible({ timeout: 30_000 });
+  await damaged.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/memory-documents.png" });
+  await damaged.getByRole("button", { name: "Read it again" }).click();
+  await expect(damaged).toBeHidden();
+  await expect(damaged).toBeVisible({ timeout: 30_000 });
 
   await dialog.getByRole("tab", { name: "Memories" }).click();
   await dialog.getByRole("textbox", { name: "Search memory and documents" }).fill("Alfama hotel");
@@ -1907,6 +2063,34 @@ test("topics: a note that was closed does not come back with an approval, the me
   await expect(note).toHaveCount(0);
 });
 
+test("a message deleted: gone with its answer, its neighbour stays, and the last one leaves an empty screen", async () => {
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  const asked = page.getByRole("region", { name: "Your request" });
+  await page.getByRole("button", { name: "New conversation" }).click();
+  await send("Water the ficus on Mondays");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await send("Water the ficus on Mondays, please");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await expect(asked).toContainText("Mondays, please");
+  const remove = async () => {
+    await asked.getByRole("button", { name: "Options for this message" }).click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    const sure = page.getByRole("dialog", { name: "Delete this request?" });
+    await expect(sure).toContainText("for good");
+    await sure.getByRole("button", { name: "Delete", exact: true }).click();
+    await expect(sure).toHaveCount(0);
+  };
+  await remove();
+  // What was asked before takes its place, and no reload brings the other back.
+  await expect(asked).toContainText("Water the ficus on Mondays");
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await page.reload();
+  await expect(asked).toContainText("Water the ficus on Mondays", { timeout: 30_000 });
+  await expect(page.getByText("Mondays, please")).toHaveCount(0);
+  await remove();
+  await expect(asked).toHaveCount(0);
+});
+
 test("settings proposed: accepted under the answer, filled in for a key, or left as they are", async () => {
   const card = page.getByTestId("proposal");
   await page.getByRole("button", { name: "New conversation" }).click();
@@ -2086,6 +2270,58 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await page.screenshot({ path: "e2e/.results/inbox.png" });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("heading", { name: "Inbox" })).toHaveCount(0);
+});
+
+test("tasks left to Bragnan: done by itself, read, then marked done by the person", async () => {
+  // It begins at the worker's next minute tick, and its end is seen at the one after.
+  test.setTimeout(300_000);
+  await page.goto("/tasks");
+  const dialog = page.getByRole("dialog", { name: "Tasks" });
+  await dialog.getByRole("textbox", { name: "New task" }).fill("Compare two bikes");
+  await dialog.getByRole("button", { name: "Add", exact: true }).click();
+  await dialog.getByRole("button", { name: /^Compare two bikes/ }).click();
+  const editor = dialog.getByRole("region", { name: "Compare two bikes" });
+  await editor.getByRole("switch", { name: "Leave it to Bragnan" }).click();
+  const when = editor.getByLabel("When it begins");
+  await when.click();
+  await expect(page.getByRole("option", { name: /^On the day it is due/ })).toHaveAttribute(
+    "data-combobox-disabled",
+    "true",
+  );
+  await page.getByRole("option", { name: /^As soon as possible/ }).click();
+  await editor.getByRole("button", { name: "Save", exact: true }).click();
+  const work = editor.getByTestId("task-work");
+  await expect(work).toContainText("Bragnan will do it");
+  await expect(when).toBeVisible();
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/task-left.png" });
+
+  await expect(work).toContainText("To read", { timeout: 200_000 });
+  // It is not done before the person says so.
+  await expect(dialog.getByRole("checkbox", { name: "Mark “Compare two bikes” as done" })).not.toBeChecked();
+  await page.screenshot({ path: "e2e/.results/task-to-read.png" });
+  await work.getByRole("button", { name: "Read the result" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByText("Compare two bikes").first()).toBeVisible();
+
+  await page.goBack();
+  await work.getByRole("button", { name: "Mark as done" }).click();
+  await expect(work).toHaveCount(0);
+  await editor.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("dialog").last().getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(editor).toHaveCount(0);
+  await page.keyboard.press("Escape");
+
+  // Each person can keep it a mark.
+  await page.goto("/account/agent");
+  const card = page.getByRole("region", { name: "Tasks left to Bragnan" });
+  await expect(card.getByRole("switch")).toBeChecked();
+  await card.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/tasks-alone.png" });
+  await page.keyboard.press("Escape");
 });
 
 test("notifications: channels, outgoing email, a test that tells the truth and where it leads", async () => {
@@ -2331,6 +2567,40 @@ test("automations: a scheduled request by hand, with its preview, a manual run a
   await expect(page.getByRole("dialog").getByRole("region", { name: "Run history" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("morning brief: set up, sent by hand, found among the automations, then removed", async () => {
+  // The brief waits for the worker's next minute tick.
+  test.setTimeout(180_000);
+  await page.goto("/account/brief");
+  const dialog = page.getByRole("dialog", { name: "My Bragnan" });
+  const card = dialog.getByRole("region", { name: "Morning brief" });
+  await expect(card.getByText("Off", { exact: true })).toBeVisible();
+  await expect(card.getByRole("checkbox", { name: "Calendar" })).toBeChecked();
+  await expect(card.getByRole("checkbox", { name: "Email" })).not.toBeChecked();
+  await card.getByRole("checkbox", { name: "Reminders" }).click();
+  await card.getByRole("textbox", { name: "Something more" }).fill("The tide in Brest");
+  const found = await (await still()).include('[role="dialog"]').analyze();
+  expect(
+    found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id),
+  ).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/morning-brief.png" });
+  await card.getByRole("button", { name: "Turn on" }).click();
+  await expect(card.getByText("On", { exact: true })).toBeVisible();
+  await expect(card.getByText(/^Next one: /)).toBeVisible();
+
+  // Written now: it asks for what is ticked, and arrives in the inbox.
+  await card.getByRole("button", { name: "Send one now" }).click();
+  await card.getByRole("button", { name: "See the past ones" }).click();
+  const list = page.getByRole("dialog", { name: "Automations" });
+  await expect(list.getByRole("region", { name: "Run history" })).toContainText("Done", {
+    timeout: 150_000,
+  });
+  await expect(list.getByRole("textbox", { name: "Something more" })).toHaveValue("The tide in Brest");
+  await list.getByRole("button", { name: "Remove" }).click();
+  await page.getByRole("dialog", { name: "Are you sure?" }).getByRole("button", { name: "Remove" }).click();
+  await expect(list.getByRole("region", { name: "Your automations" })).not.toContainText("Morning brief");
+  await page.keyboard.press("Escape");
 });
 
 test("automations: New automation opens the chat with ideas to fill in", async () => {
@@ -2618,6 +2888,55 @@ async function fakeBucket(): Promise<{ endpoint: string; objects: Map<string, Bu
   const { port } = server.address() as AddressInfo;
   return { endpoint: `http://127.0.0.1:${port}`, objects, close: () => server.close() };
 }
+
+test("files: Word, Excel and PowerPoint files are written, shown under the answer and in Files", async () => {
+  await page.goto("/");
+  const made = page.getByRole("list", { name: "What was created" });
+  const sheets = {
+    name: "Trip budget",
+    sheets: [
+      {
+        name: "Costs",
+        columns: [{ title: "What" }, { title: "Price", format: "money", currency: "€" }],
+        rows: [
+          ["Train", 88.5],
+          ["Hotel", 240],
+        ],
+        total: "Total",
+      },
+      { name: "Notes", columns: [{ title: "Note" }], rows: [["Book early"]] },
+    ],
+  };
+  await send(`A budget [[tool:write_office_file ${JSON.stringify(sheets)}]]`);
+  // The total is worked out in the file, and shown as money.
+  await expect(made.getByRole("cell", { name: /328\.50/ })).toBeVisible({ timeout: 30_000 });
+  await made.getByText("Notes", { exact: true }).click();
+  await expect(made.getByRole("cell", { name: "Book early" })).toBeVisible();
+
+  const slides = {
+    name: "Trip",
+    slides: [
+      { kind: "cover", title: "Four days in Lyon" },
+      { title: "What we see", points: ["The old town", "The two rivers"] },
+    ],
+  };
+  await send(`Slides [[tool:write_office_file ${JSON.stringify(slides)}]]`);
+  const deck = page.frameLocator('iframe[title="Preview of Trip.pptx"]');
+  await expect(deck.getByText("Four days in Lyon")).toBeVisible({ timeout: 30_000 });
+  await expect(deck.getByText("The two rivers")).toBeAttached();
+
+  const letter = { name: "Letter", document: { text: "# To the hotel\n\nWe arrive **late**." } };
+  await send(`A letter [[tool:write_office_file ${JSON.stringify(letter)}]]`);
+  const page1 = page.frameLocator('iframe[title="Preview of Letter.docx"]');
+  await expect(page1.getByText("To the hotel")).toBeVisible({ timeout: 30_000 });
+
+  await made.getByRole("button", { name: "Open the file: Letter.docx" }).click();
+  await expect(page.getByRole("heading", { name: "Letter.docx" })).toBeVisible();
+  await expect(
+    page.getByRole("dialog").frameLocator('iframe[title="Preview of Letter.docx"]').getByText("late"),
+  ).toBeVisible({ timeout: 30_000 });
+  await page.keyboard.press("Escape");
+});
 
 test("composer: attached files go to Files and the agent receives them", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -3729,9 +4048,9 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await other.getByRole("button", { name: "Create my account" }).click();
   // A member gets the setup assistant too, without the instance's sections; it can wait.
   const wizard = other.getByRole("dialog", { name: "Set up your assistant" });
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 4 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 12 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 13 · Profile" })).toBeVisible();
   await wizard.getByRole("button", { name: "Later" }).click();
   await expect(wizard).toHaveCount(0);
   await expect(other.getByRole("heading", { name: "What’s on your mind, Lord?" })).toBeVisible();
@@ -6711,6 +7030,7 @@ test("settings: sections, theme and language", async () => {
     "Members",
     "Roles",
     "Autonomy",
+    "Features",
     "Instance",
     "Single sign-on",
     "Audit log",

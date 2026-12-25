@@ -243,6 +243,53 @@ async fn only_the_chosen_browser_stays() {
     assert!(having("chrome", Features::default()).await.is_empty());
 }
 
+/// Helpers have a light browser of their own (ADR-0161), brought beside the one of their request: not twice the same,
+/// not for somebody's own browser, and only once it is there.
+#[tokio::test]
+async fn helpers_have_a_light_browser_of_their_own() {
+    use bragnan_sandbox::images::ImageState;
+
+    let db = fresh_db().await;
+    let on = Features {
+        internet: true,
+        browser: true,
+        ..Features::default()
+    };
+    let sandbox = bragnan_sandbox::testing::stand_in(ImageState::Ready).await;
+    let having = async |choice: &str, helpers: &str| {
+        let client = sandbox.client.clone().with_engine(choice).with_helpers(helpers);
+        features::reconcile_images(db.system(), on, Some(&client), false)
+            .await
+            .unwrap();
+        let mut all = sandbox.wanted();
+        all.retain(|i| i.starts_with("browser"));
+        (all, client.browser_of_helper().await.map(|e| e.id.as_str()))
+    };
+    let two = |a: &str, b: &str| vec![a.to_owned(), b.to_owned()];
+    assert_eq!(
+        having("full", "text").await,
+        (two("browser", "browser-text"), Some("text"))
+    );
+    assert_eq!(
+        having("chrome", "light").await,
+        (two("browser-chrome", "browser-light"), Some("light"))
+    );
+    assert_eq!(
+        having("light", "light").await,
+        (vec!["browser-light".to_owned()], None)
+    );
+    assert_eq!(having("full", "same").await, (vec!["browser".to_owned()], None));
+    assert_eq!(having("own", "text").await.1, None);
+
+    let failing = bragnan_sandbox::testing::stand_in(ImageState::Failed).await;
+    let client = failing.client.clone().with_helpers("text");
+    assert_eq!(
+        client.browser_of_helper().await,
+        None,
+        "that of the request meanwhile"
+    );
+}
+
 /// A download that fails does not take away the browser that works.
 #[tokio::test]
 async fn the_browser_that_works_stays_until_the_new_one_is_there() {
@@ -297,4 +344,45 @@ async fn what_the_installer_was_told_becomes_the_settings() {
     let missed = settings(&told("light", "classic"), &db, &env(), owner).await;
     assert!(missed.is_empty(), "{missed:?}");
     assert_eq!(saved().await, (Some("light".into()), Some("classic".into())));
+}
+
+/// So are the features ticked in the installer, wherever their switch is (ADR-0157).
+#[tokio::test]
+async fn the_features_ticked_in_the_installer_are_on() {
+    use bragnan_agent::first_install::settings;
+    use bragnan_core::config::Config;
+
+    let db = fresh_db().await;
+    let owner = seed(&db, Uuid::now_v7(), "admin@example.test", true).await;
+    let told = |sandbox: bool| {
+        Config::from_lookup(move |key| match key {
+            "BRAGNAN_MODE" => Some("test".into()),
+            "DATABASE_URL" => Some("postgres://localhost/x".into()),
+            "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+            "BRAGNAN_SANDBOX_URL" if sandbox => Some("http://sandbox:8095".into()),
+            "BRAGNAN_SANDBOX_TOKEN" if sandbox => Some(bragnan_sandbox::testing::TOKEN.into()),
+            "BRAGNAN_INSTALL_FEATURES" => Some("browser,openai_api,-wake_phrase,teleport".into()),
+            _ => None,
+        })
+        .unwrap()
+    };
+    let now = async || {
+        let all = bragnan_settings::load(db.system(), &env()).await.unwrap();
+        let value = |setting| all.value(setting, "value").map(str::to_owned);
+        let sandbox = features::read(&db, owner, Features::default()).await.unwrap();
+        (value("feature_openai_api"), value("wake_phrase"), sandbox)
+    };
+    // Without a sandbox, what runs in it stays off.
+    let missed = settings(&told(false), &db, &env(), owner).await;
+    assert!(missed.is_empty(), "{missed:?}");
+    let (openai, wake, sandbox) = now().await;
+    assert_eq!((openai.as_deref(), wake.as_deref()), (Some("on"), Some("off")));
+    assert_eq!(sandbox, Features::default());
+    let missed = settings(&told(true), &db, &env(), owner).await;
+    assert!(missed.is_empty(), "{missed:?}");
+    let sandbox = now().await.2;
+    assert!(
+        sandbox.browser && sandbox.internet && !sandbox.workshop,
+        "{sandbox:?}"
+    );
 }

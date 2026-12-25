@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.12.0"
+    "version": "0.13.0"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -1764,6 +1764,107 @@
             }
           },
           "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/features": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "operationId": "listInstanceFeatures",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstanceFeature"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/features/{id}": {
+      "put": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Turns a feature on or off for everyone, wherever its switch is. 409 when it has none, or when it is not the\nadministrator's to move (`fixed` says why).",
+        "operationId": "setInstanceFeature",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstanceFeatureInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstanceFeature"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16574,6 +16675,72 @@
         }
       }
     },
+    "/api/v1/me/answer-links": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "listAnswerLinks",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "query",
+            "description": "Only those of this request.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnswerLink"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/answer-links/{id}": {
+      "delete": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Stops a link: it opens nothing any more, and what it showed is deleted.",
+        "operationId": "stopAnswerLink",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/avatar": {
       "put": {
         "tags": [
@@ -16610,6 +16777,81 @@
               }
             }
           }
+        }
+      }
+    },
+    "/api/v1/me/brief": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "getMorningBrief",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyMorningBrief"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Sets the brief up or changes it; it is on afterwards.",
+        "operationId": "setMorningBrief",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewMorningBrief"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MorningBrief"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Removes the brief and its history.",
+        "operationId": "removeMorningBrief",
+        "responses": {
+          "204": {}
         }
       }
     },
@@ -16763,6 +17005,63 @@
         "responses": {
           "204": {},
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/layouts/suggest": {
+      "post": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Asks the assistant which arrangements of the home screen suit what the person describes: a request of its\nown, private, without a tool, that knows nothing of the person and changes nothing. Its answer is a list, one\nline per arrangement: `- identifier: why it suits`, of `contracts/layouts.json`. Follow it, stop it and pay\nfor it as for any other; it is in no list, and deleted like private requests are.",
+        "operationId": "suggestLayouts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggestLayoutsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20391,6 +20690,53 @@
         }
       }
     },
+    "/api/v1/openai/chat/completions": {
+      "post": {
+        "tags": [
+          "openai"
+        ],
+        "summary": "The answer of the assistant to the last message, whole or as it is written (`stream`), as OpenAI writes it. The\nonly model is `bragnan`. Functions and pictures are refused; the other options of a model change nothing.",
+        "operationId": "openaiChatCompletions",
+        "requestBody": {
+          "description": "`model`, `messages` and `stream`, as OpenAI writes them",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The answer, or its pieces as server-sent events"
+          },
+          "400": {
+            "description": "Something of the request is not possible here"
+          },
+          "404": {
+            "description": "An administrator has not turned it on, or another model was asked for"
+          }
+        }
+      }
+    },
+    "/api/v1/openai/models": {
+      "get": {
+        "tags": [
+          "openai"
+        ],
+        "operationId": "openaiModels",
+        "responses": {
+          "200": {
+            "description": "The list of models, as OpenAI writes it: `bragnan`"
+          },
+          "404": {
+            "description": "An administrator has not turned it on"
+          }
+        }
+      }
+    },
     "/api/v1/people": {
       "get": {
         "tags": [
@@ -23106,6 +23452,45 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Deletes a request that is over, for good, with its answer and its steps. What it made, what was remembered from\nit and what it cost stay.",
+        "operationId": "deleteRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/runs/{id}/answer": {
@@ -23881,6 +24266,83 @@
         }
       }
     },
+    "/api/v1/runs/{id}/links": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Makes a link to the answer of a request, or to its whole conversation. It shows a copy made now, to anyone who has\nit, until it expires or is stopped.",
+        "operationId": "shareAnswer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAnswerLink"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedAnswerLink"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/live": {
       "put": {
         "tags": [
@@ -24187,6 +24649,83 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/retry": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Takes up again a request that failed: the same one, with what it had already found. Nothing is added to\nits conversation.",
+        "operationId": "retryRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -24598,6 +25137,54 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared/answer": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Public: what the link of this token shows.",
+        "operationId": "openSharedAnswer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SharedAnswerToken"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SharedAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32671,6 +33258,51 @@
           }
         }
       },
+      "AnswerLink": {
+        "type": "object",
+        "description": "A link to an answer, for the person who made it.",
+        "required": [
+          "id",
+          "run_id",
+          "title",
+          "exchanges",
+          "opened",
+          "expires_at",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exchanges": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many questions and answers it shows."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "opened": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many times it was opened."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The request whose answer it shows."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
       "AnswerProposal": {
         "type": "object",
         "required": [
@@ -35538,7 +36170,7 @@
           },
           "purpose": {
             "type": "string",
-            "description": "`automation`; `reminder` (sends its text at its time) or `alert` (a program that watches\nsomething), each with its messages in a subject of its own (ADR-0068)."
+            "description": "`automation`; `reminder` (sends its text at its time) or `alert` (a program that watches\nsomething), each with its messages in a subject of its own (ADR-0068); `brief`: what matters\ntoday (ADR-0159), set with `/me/brief`."
           },
           "run_at": {
             "type": [
@@ -36541,6 +37173,29 @@
             "format": "int64"
           }
         }
+      },
+      "BriefDay": {
+        "type": "string",
+        "enum": [
+          "MO",
+          "TU",
+          "WE",
+          "TH",
+          "FR",
+          "SA",
+          "SU"
+        ]
+      },
+      "BriefSource": {
+        "type": "string",
+        "description": "What the brief looks at.",
+        "enum": [
+          "calendar",
+          "tasks",
+          "reminders",
+          "mail",
+          "inbox"
+        ]
       },
       "BrowserInput": {
         "type": "object",
@@ -39609,6 +40264,22 @@
           }
         }
       },
+      "CreatedAnswerLink": {
+        "type": "object",
+        "required": [
+          "link",
+          "url"
+        ],
+        "properties": {
+          "link": {
+            "$ref": "#/components/schemas/AnswerLink"
+          },
+          "url": {
+            "type": "string",
+            "description": "The address to give, shown once."
+          }
+        }
+      },
       "CreatedApiToken": {
         "allOf": [
           {
@@ -40957,6 +41628,17 @@
             "description": "Turn it on for everyone, or leave it off. For what is set up on a screen (the web search, a chat\napp…), says that it is there now."
           }
         }
+      },
+      "FeatureFixed": {
+        "type": "string",
+        "description": "Why a feature is not turned on or off from the list.",
+        "enum": [
+          "elsewhere",
+          "no_sandbox",
+          "not_offered",
+          "server",
+          "role"
+        ]
       },
       "FeatureRequest": {
         "type": "object",
@@ -43561,6 +44243,64 @@
           }
         }
       },
+      "InstanceFeature": {
+        "type": "object",
+        "required": [
+          "id",
+          "group",
+          "on",
+          "sensitive",
+          "experimental",
+          "section"
+        ],
+        "properties": {
+          "experimental": {
+            "type": "boolean",
+            "description": "It could not be tried for real by those who made it."
+          },
+          "fixed": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FeatureFixed",
+                "description": "Why it cannot be changed here; nothing when it can."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "group": {
+            "type": "string",
+            "description": "The part of the list it is in: `web`, `work`, `voice` or `access`."
+          },
+          "id": {
+            "type": "string",
+            "description": "One of `contracts/features.json`."
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "section": {
+            "type": "string",
+            "description": "The section of Administration that has its details."
+          },
+          "sensitive": {
+            "type": "boolean",
+            "description": "It opens a way in, or lets something out."
+          }
+        }
+      },
+      "InstanceFeatureInput": {
+        "type": "object",
+        "required": [
+          "on"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        }
+      },
       "InstanceMaintenance": {
         "type": "object",
         "description": "The server is about to stop: what is under way finishes, and nothing else starts.",
@@ -43669,6 +44409,14 @@
           },
           "name": {
             "type": "string"
+          },
+          "recommended": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The number that suits this server, where its size matters: more is accepted."
           },
           "required": {
             "type": "boolean"
@@ -44413,6 +45161,14 @@
             "format": "uuid"
           }
         }
+      },
+      "LayoutScreen": {
+        "type": "string",
+        "description": "The screen an arrangement is looked for.",
+        "enum": [
+          "wide",
+          "phone"
+        ]
       },
       "LimitsRequest": {
         "type": "object",
@@ -46481,6 +47237,7 @@
           "workspaces",
           "instance_halted",
           "home_layout",
+          "features",
           "hosting_subscription"
         ],
         "properties": {
@@ -46493,6 +47250,13 @@
                 "type": "null"
               }
             ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What this instance offers, among the features with a switch of their own (ADR-0157)."
           },
           "home_layout": {
             "type": "string",
@@ -47361,6 +48125,82 @@
           }
         }
       },
+      "MorningBrief": {
+        "type": "object",
+        "required": [
+          "automation_id",
+          "on",
+          "time",
+          "days",
+          "reads",
+          "timezone"
+        ],
+        "properties": {
+          "automation_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The automation it is: its history, its pause and \"run now\" are there."
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefDay"
+            }
+          },
+          "last_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "next_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Not paused."
+          },
+          "reads": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefSource"
+            }
+          },
+          "time": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "words": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "MyMorningBrief": {
+        "type": "object",
+        "properties": {
+          "brief": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MorningBrief",
+                "description": "None until the person sets one up."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "MyRole": {
         "allOf": [
           {
@@ -47445,6 +48285,23 @@
           "user": {
             "type": "string",
             "description": "The account on the old server."
+          }
+        }
+      },
+      "NewAnswerLink": {
+        "type": "object",
+        "required": [
+          "expires_in_hours"
+        ],
+        "properties": {
+          "expires_in_hours": {
+            "type": "integer",
+            "format": "int64",
+            "description": "1 to 2160 hours (90 days)."
+          },
+          "whole": {
+            "type": "boolean",
+            "description": "Every question and answer of its conversation (the last 100), rather than this answer alone."
           }
         }
       },
@@ -47716,6 +48573,40 @@
           "link": {
             "type": "string",
             "description": "Send this link to the person. It works once, for 7 days."
+          }
+        }
+      },
+      "NewMorningBrief": {
+        "type": "object",
+        "description": "What a person chooses.",
+        "required": [
+          "time",
+          "days",
+          "reads"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefDay"
+            }
+          },
+          "reads": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefSource"
+            }
+          },
+          "time": {
+            "type": "string",
+            "description": "`HH:MM`, in the time zone of the profile."
+          },
+          "words": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Something more to ask, in their own words."
           }
         }
       },
@@ -52476,6 +53367,31 @@
           }
         }
       },
+      "RetryRequest": {
+        "type": "object",
+        "description": "How a request that failed is tried again.",
+        "properties": {
+          "model": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChosenModelRequest",
+                "description": "The model for this try; without it, the person's kept choice or the settings."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The space the person is working in, whose setting says whether a model may be chosen."
+          }
+        }
+      },
       "Robot": {
         "type": "object",
         "required": [
@@ -53353,6 +54269,7 @@
           "camouflage",
           "recommended",
           "used",
+          "helpers",
           "image"
         ],
         "properties": {
@@ -53372,6 +54289,10 @@
           "draws": {
             "type": "boolean",
             "description": "Pages can be watched, photographed and taken over."
+          },
+          "helpers": {
+            "type": "boolean",
+            "description": "The one the helpers of a request have, when it is not that of their request (ADR-0161)."
           },
           "id": {
             "type": "string",
@@ -55112,6 +56033,67 @@
           }
         }
       },
+      "SharedAnswer": {
+        "type": "object",
+        "description": "What a link shows.",
+        "required": [
+          "title",
+          "locale",
+          "exchanges",
+          "created_at",
+          "expires_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exchanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SharedExchange"
+            }
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "locale": {
+            "type": "string",
+            "description": "The language of whoever made it."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "SharedAnswerToken": {
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "SharedExchange": {
+        "type": "object",
+        "required": [
+          "question",
+          "answer"
+        ],
+        "properties": {
+          "answer": {
+            "type": "string",
+            "description": "Markdown, with its views: charts, tables, cards."
+          },
+          "question": {
+            "type": "string"
+          }
+        }
+      },
       "ShippedSkill": {
         "type": "object",
         "required": [
@@ -56502,6 +57484,23 @@
           },
           "openrouter": {
             "$ref": "#/components/schemas/OpenRouterConnectInfo"
+          }
+        }
+      },
+      "SuggestLayoutsRequest": {
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "How the person would like their home screen, in their own words.",
+            "maxLength": 2000
+          },
+          "screen": {
+            "$ref": "#/components/schemas/LayoutScreen",
+            "description": "The screen it is for."
           }
         }
       },
@@ -60723,6 +61722,10 @@
     {
       "name": "mcp",
       "description": "MCP: servers the assistant uses, and Bragnan's own MCP endpoint for other programs"
+    },
+    {
+      "name": "openai",
+      "description": "Bragnan behind an address that speaks like OpenAI's, for programs made for a model (off until an administrator turns it on)"
     },
     {
       "name": "github",

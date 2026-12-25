@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import type { RunView } from "@bragnan/client";
 import type { NextModel } from "@bragnan/client/modelChoice";
-import { originalError, shortModel, type PicturesUnseen } from "@bragnan/client/modelTrouble";
+import { originalError, providerSaid, shortModel, type PicturesUnseen } from "@bragnan/client/modelTrouble";
 import { useModels } from "./composer/message";
 import { MONO } from "./fonts";
 import { Button, Notice } from "./kit";
@@ -70,7 +70,7 @@ export function RunFailed({
           {view.failure && mayChoose && <Button small kind="plain" label={t("choose")} onPress={onChoose} />}
         </View>
       )}
-      {view.failure && view.error && <OriginalError text={view.error} />}
+      {providerSaid(view.failure) && view.error && <OriginalError text={view.error} />}
     </View>
   );
 }

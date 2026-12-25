@@ -42,7 +42,8 @@ zero-knowledge.
 3. **Model → tools.** Every tool call passes the policy engine and schema validation (ADR-0009).
 4. **Core → outside world.** Every outbound request passes the egress guard (`crates/net`).
 5. **Worker → document parsers.** Untrusted documents are parsed in a separate process with
-   limits (`crates/memory/src/extract.rs`).
+   limits (`crates/memory/src/extract.rs`). The pages of a scan are drawn in the same kind of process, then
+   read by a model without any tool: what it writes is as untrusted as the page (ADR-0160).
 6. **Core → code sandbox.** The worker and the API ask the sandbox controller to run code, with a
    token; the controller is the only process that reaches the container engine, and programs run
    in locked-down containers without network (ADR-0025). Web pages are rendered by a Chromium
@@ -304,6 +305,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 
 - Files are served with their own strict CSP and a sandbox. Share links store only a hash of the
   token and can expire, be revoked and be limited in downloads.
+- A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
+  the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
+  make one, and a private conversation has none.
 - Content goes to a remote model only when the user configured that provider. A remote embedding
   provider also needs `allow_remote`, because the text leaves the instance; local embeddings and
   lexical-only search need no outside service (ADR-0011). Private-mode messages are never embedded

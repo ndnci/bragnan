@@ -336,6 +336,7 @@
       "addressDomain": "Domaine des adresses",
       "apps": "Apps",
       "kits": "Kits scientifiques",
+      "features": "Fonctionnalités",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Services connectés",
@@ -346,7 +347,8 @@
       "localModels": "Modèles locaux",
       "waysOut": "Voies de sortie",
       "sharedWaysOut": "Voies de sortie",
-      "support": "Support"
+      "support": "Support",
+      "brief": "Résumé matinal"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -728,7 +730,11 @@
       "currencyNeeds": "Choisissez d’abord une autre devise.",
       "needsAmount": "Saisissez un montant, un nombre de tokens, ou les deux.",
       "everyoneIntro": "Les limites de toute l’instance ou d’un espace, et celles que chacun s’est fixées. Une limite stricte arrête Bragnan ; une limite souple prévient seulement.",
-      "someone": "Une autre personne"
+      "someone": "Une autre personne",
+      "oneRequest": {
+        "about": "Tours du modèle, actions, jetons et assistants : une demande qui atteint une de ces limites se met en pause et demande comment continuer. Elles se règlent dans {tab}, à part des montants d’ici.",
+        "open": "Ouvrir ces limites"
+      }
     },
     "usage": {
       "title": "Consommation, {$usageDays} derniers jours",
@@ -969,7 +975,7 @@
         "failed": "L’image du navigateur n’a pas pu être téléchargée : {error}. Désactivez puis réactivez l’option pour réessayer."
       },
       "browsers": {
-        "intro": "Seul celui que vous choisissez reste sur le serveur. Le nouveau est d’abord téléchargé, puis l’ancien est supprimé.",
+        "intro": "Seul celui que vous choisissez reste sur le serveur, avec celui des assistants. Le nouveau est apporté en premier, puis l’ancien est supprimé.",
         "autoNow": "Ici : {name}.",
         "about": {
           "full": "Le mieux accepté par les sites. Vous pouvez le regarder en direct et prendre la main, pour vous connecter par exemple.",
@@ -982,6 +988,10 @@
         "recommendedInfo": "Celui qui correspond à la mémoire vive de ce serveur.",
         "used": "En cours d’utilisation",
         "usedInfo": "Celui avec lequel l’assistant ouvre les pages.",
+        "helpers": "Aides",
+        "helpersInfo": "Le navigateur avec lequel les aides d’une grande demande ouvrent des pages. Une page qu’elles ne peuvent pas utiliser avec celui-ci revient à l’assistant.",
+        "helpersSame": "Chaque aide prend alors autant de mémoire vive que l’assistant.",
+        "helpersOwn": "Avec votre propre navigateur, les aides l’utilisent aussi : aucune page ne sort par ce serveur à la place.",
         "memory": "jusqu’à {memory} de mémoire vive",
         "disk": "{disk} de disque",
         "downloading": "Téléchargement de son image…",
@@ -1152,6 +1162,12 @@
       },
       "change": "Modifier",
       "search": "Rechercher une disposition",
+      "ask": {
+        "about": "Vous pouvez aussi décrire ce que vous aimez, puis demander à Bragnan : il choisit parmi celles-ci et explique pourquoi. Il utilise votre modèle, comme toute autre demande.",
+        "working": "Bragnan cherche celle qui vous convient…",
+        "suggested": "{count, plural, one {Bragnan suggère celle-ci.} other {Bragnan suggère celles-ci, la meilleure en premier.}}",
+        "all": "Toutes les afficher"
+      },
       "filters": "Afficher uniquement",
       "traits": {
         "one": "Une réponse à la fois",
@@ -1765,7 +1781,10 @@
       "damaged_backup": "Cette sauvegarde est endommagée : elle ne peut pas être restaurée.",
       "backup_encrypted": "Cette sauvegarde est chiffrée, et ce qui l’ouvre n’est pas sur ce serveur. Restaurez-la depuis le serveur.",
       "backup_no_checksum": "Cette sauvegarde n’a pas de somme de contrôle, donc rien ne dit qu’elle est intacte. Restaurez-la depuis le serveur.",
-      "backup_no_room": "Le disque a trop peu d’espace libre pour restaurer cette sauvegarde en toute sécurité."
+      "backup_no_room": "Le disque a trop peu d’espace libre pour restaurer cette sauvegarde en toute sécurité.",
+      "private": "Une conversation privée n’est pas partagée : rien de ce qu’elle contient n’est destiné à rester.",
+      "no_answer": "Il n’y a pas encore de réponse à partager.",
+      "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -2085,7 +2104,9 @@
       "conclude": "Voir ce qui a été trouvé",
       "hint": "Lui donner plus : encore autant que l’instance permet à une demande. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
       "hintCost": "Cela continue une fois que vous enlevez son budget ; un temps le limite encore. Un administrateur peut entrer le prix de ce modèle dans Administration, Modèles, pour que les budgets le prennent en compte. Donnez-moi ce que vous avez : il écrit sa conclusion à partir de ce qu’il a trouvé, sans rien démarrer de nouveau.",
-      "hintOwn": "Elle reprend dès que vous augmentez ce que vous lui avez donné. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau."
+      "hintOwn": "Elle reprend dès que vous augmentez ce que vous lui avez donné. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
+      "setting": "Changer cette limite pour toutes les demandes",
+      "hintAdmin": "Un administrateur peut l’augmenter pour toutes les demandes, dans {tab}."
     },
     "reports": {
       "title": "Ce qu’elle a partagé en chemin"
@@ -2249,7 +2270,23 @@
       "copied": "Copié.",
       "saved": "L’image est dans vos téléchargements.",
       "failed": "Impossible de copier. Sélectionnez le texte et copiez-le vous-même.",
-      "asked": "Copier votre demande"
+      "asked": "Copier votre demande",
+      "share": "Partager par lien…"
+    },
+    "share": {
+      "title": "Partager par lien",
+      "intro": "Toute personne disposant du lien peut lire la réponse, sans compte.",
+      "copy": "Le lien affiche une copie réalisée maintenant. Ce que vous demanderez plus tard n’y figure pas, et personne ne peut écrire à Bragnan ni voir votre compte.",
+      "files": "Les images, fichiers et ce que montrent vos services connectés ne sont pas inclus : leur nom ou leur description est affiché à la place.",
+      "stop": "Vous pouvez arrêter le lien à tout moment, ici ou dans Mon Bragnan, Appareils. La copie est alors supprimée.",
+      "what": "Que partager",
+      "answer": "Cette réponse",
+      "whole": "Toute la conversation",
+      "wholeHint": "Les {$sharedExchanges} dernières questions de ce sujet, avec leurs réponses. Relisez-les avant de partager.",
+      "already": "Liens vers cette réponse qui fonctionnent encore",
+      "mine": "Liens vers mes réponses",
+      "mineIntro": "Chacun de ces liens affiche une copie d’une réponse à toute personne qui le possède. Arrêtez ceux dont vous n’avez plus besoin.",
+      "summary": "{count, plural, one {# réponse} other {# réponses}} · créé le {created} · expire le {expires} · ouvert {opened, plural, one {# fois} other {# fois}}"
     }
   },
   "thread": {
@@ -2591,7 +2628,7 @@
       "statusesInfo": {
         "pending": "Bragnan lit encore ce document. Ses passages arriveront à la fin.",
         "indexed": "Bragnan l’a lu : il peut le retrouver et le citer.",
-        "failed": "Bragnan n’a trouvé aucun texte lisible dans ce document."
+        "failed": "Bragnan n’a pas pu lire ce document. La raison est indiquée sous son nom."
       },
       "noSpace": "Vous n’êtes dans aucun espace partagé où vous pouvez ajouter quelque chose. Créez-en un ou rejoignez-en un dans Mon Bragnan, sous Personnes.",
       "sharedIn": "Partagé dans {space}",
@@ -2601,7 +2638,28 @@
       "shareIntro": "Les membres de l’espace choisi pourront lire « {title} » et leur Bragnan pourra le citer. Ce que Bragnan en a appris reste à vous.",
       "shareWith": "Partager avec",
       "shareButton": "Partager",
-      "sharedDone": "Partagé dans {space}."
+      "sharedDone": "Partagé dans {space}.",
+      "introScans": "Les pages scannées et les photos de texte (PNG, JPEG, WebP) sont également lues, par un modèle qui voit des images : {$scanPages} pages d’un document au maximum.",
+      "again": "Relire",
+      "addModel": "Choisir un modèle",
+      "seen": "{count, plural, one {# page lue à partir de son image} other {# pages lues à partir de leur image}}",
+      "seenInfo": "Ces pages étaient des images, sans texte dans le fichier. {model} a retranscrit ce qu’elles disent : un mot ou un chiffre peut être erroné.",
+      "unread": "{count, plural, one {# page non lue} other {# pages non lues}}",
+      "unreadInfo": {
+        "too_many": "Ces pages sont des images. Bragnan lit au maximum {$scanPages} d’entre elles dans un seul document.",
+        "no_model_sees": "Ces pages sont des images, et aucun de vos modèles ne lit les images.",
+        "budget": "Ces pages sont des images, et une limite de dépenses a empêché leur lecture.",
+        "other": "Ces pages sont des images, et le modèle a cessé de répondre avant la fin."
+      },
+      "why": {
+        "too_large": "Ce document est trop volumineux pour être lu.",
+        "empty": "Bragnan n’a trouvé aucun texte dans ce document. Si ses pages sont des images, la lecture des scans peut être désactivée sur cette instance.",
+        "unreadable": "Ce fichier est endommagé, protégé par un mot de passe ou dans un format que Bragnan ne lit pas.",
+        "no_model_sees": "Les pages de ce document sont des images, et aucun de vos modèles ne lit les images. Choisissez-en un qui le fait, puis relisez-le.",
+        "budget": "Les pages de ce document sont des images, et leur lecture dépasserait une limite de dépenses. Augmentez-la ou attendez, puis relisez-le.",
+        "model_failed": "Les pages de ce document sont des images, et le modèle n’a pas pu les lire. Réessayez dans un instant.",
+        "internal": "Une erreur s’est produite lors de la lecture de ce document. Réessayez."
+      }
     },
     "notes": {
       "title": "Écrire une note",
@@ -2799,6 +2857,13 @@
       "more": "Tout afficher ({count})"
     }
   },
+  "tasksAlone": {
+    "title": "Tâches laissées à Bragnan",
+    "about": "Lorsque vous laissez une tâche à Bragnan, il la fait tout seul, dès que possible ou le jour de son échéance, et vous prévient quand vous pouvez lire le résultat. Vous marquez la tâche comme terminée vous-même.",
+    "label": "Faire les tâches que je laisse à Bragnan",
+    "help": "Une à la fois, et {$tasksAloneADay} en 24 heures au maximum. Chacune est une requête à votre modèle et compte dans votre budget ; ce qui nécessite votre accord vous est encore demandé. Désactivées, elles sont seulement marquées « Pour Bragnan ».",
+    "open": "Voir mes tâches"
+  },
   "tasks": {
     "place": "Afficher",
     "search": "Rechercher",
@@ -2842,6 +2907,47 @@
     "hasReminder": "Vous avez un rappel",
     "byAgent": "Ajoutée par Bragnan",
     "assignedToAgent": "Pour Bragnan",
+    "alone": {
+      "label": "Ce que Bragnan fait avec cette tâche",
+      "states": {
+        "marked": "Pour Bragnan",
+        "waiting": "Bragnan va le faire",
+        "working": "Bragnan s’en occupe",
+        "asking": "Nécessite votre réponse",
+        "review": "À lire",
+        "failed": "Non terminé",
+        "stopped": "Arrêté"
+      },
+      "about": {
+        "marked": "Cette tâche est seulement marquée : Bragnan ne la commence pas tout seul.",
+        "soon": "Bragnan commence dès qu’il le peut.",
+        "due": "Bragnan commence le jour de son échéance.",
+        "blocked": "Bragnan commence lorsque les tâches qu’il attend sont terminées.",
+        "proposed": "Bragnan commence une fois que vous acceptez cette tâche.",
+        "working": "Bragnan effectue cette tâche. Vous êtes prévenu quand vous pouvez lire le résultat.",
+        "asking": "Bragnan a une question, ou a besoin de votre accord, avant de continuer.",
+        "review": "Bragnan a terminé. Lisez le résultat, puis marquez la tâche comme terminée.",
+        "failed": "Quelque chose a arrêté Bragnan avant la fin.",
+        "stopped": "Bragnan ne fait plus cette tâche.",
+        "other": "Bragnan fait cette tâche pour {name}."
+      },
+      "why": {
+        "day_limit": "Il attend : {$tasksAloneADay} tâches ont déjà été commencées pour vous au cours des dernières 24 heures.",
+        "budget": "Il attend : votre budget est épuisé. Il commence quand il y en a à nouveau.",
+        "busy": "Il attend : autant de vos requêtes que permis sont en cours.",
+        "changed": "Quelqu’un d’autre a modifié cette tâche après que vous l’avez laissée à Bragnan. Relisez-la avant que Bragnan ne commence.",
+        "role": "Votre rôle ne permet plus à Bragnan de travailler tout seul."
+      },
+      "read": "Lire le résultat",
+      "open": "Ouvrir la requête",
+      "answer": "Répondre",
+      "stop": "Arrêter",
+      "notNow": "Ne pas le faire",
+      "begin": "Laisser Bragnan le faire",
+      "again": "Refaire",
+      "retry": "Réessayer",
+      "done": "Marquer comme terminé"
+    },
     "proposals": {
       "title": "Proposées par Bragnan",
       "intro": "Bragnan les a repérées sans que vous le demandiez. Elles restent ici tant que vous ne les acceptez pas.",
@@ -2932,6 +3038,20 @@
       "addNamed": "Ajouter « {name} »",
       "percent": "Progression en pourcentage",
       "agentHelp": "Marque la tâche « Pour Bragnan », afin qu’il la trouve lorsque vous lui demandez ce qu’il lui reste. Rien ne se lance tout seul : demandez-lui quand vous voulez qu’il le fasse.",
+      "agentAloneHelp": "Bragnan fait cette tâche tout seul et vous prévient quand vous pouvez lire le résultat. Vous la marquez comme terminée vous-même.",
+      "agentStart": "Quand il commence",
+      "agentStartInfo": "Une tâche à la fois, une fois que celles qu’il attend sont terminées.",
+      "agentStarts": {
+        "soon": {
+          "name": "Dès que possible",
+          "about": "En quelques minutes, quand rien d’autre n’est fait pour vous"
+        },
+        "due": {
+          "name": "Le jour de son échéance",
+          "about": "À son heure, ou à {$taskMorning}:00 quand elle n’en a pas"
+        }
+      },
+      "agentNeedsDate": "Donnez une date d’échéance à la tâche pour choisir son jour.",
       "agentAsk": "Demander maintenant",
       "agentAskHelp": "Prépare la demande dans le chat. Vous la lisez et l’envoyez.",
       "agentRequest": "Travaille sur ma tâche « {title} ».",
@@ -2961,7 +3081,9 @@
         "link_added": "a ajouté un lien",
         "link_removed": "a retiré un lien",
         "reminder_added": "a programmé un rappel",
-        "repeated": "a ajouté la suivante"
+        "repeated": "a ajouté la suivante",
+        "left": "a laissé à Bragnan",
+        "stopped": "a arrêté Bragnan"
       },
       "fields": {
         "title": "titre",
@@ -3020,7 +3142,9 @@
     "kinds": {
       "task": {
         "reminder": "Rappel",
-        "assigned": "Assignée à vous"
+        "assigned": "Assignée à vous",
+        "worked": "Résultat d’une tâche",
+        "unfinished": "Tâche non terminée"
       },
       "person": {
         "birthday": "Anniversaire",
@@ -3440,6 +3564,7 @@
       "errors": {
         "missed": "manquée hors ligne",
         "budget": "budget mensuel atteint",
+        "feature_off": "le résumé matinal est désactivé sur cette instance",
         "busy": "exécution précédente en cours",
         "rate_limited": "trop d’exécutions cette heure-ci",
         "paused": "automatisation en pause",
@@ -3875,6 +4000,15 @@
     "scanInfo": {
       "infected": "Une analyse antivirus a signalé ce fichier : impossible de l’ouvrir, de le télécharger ou de le partager.",
       "pending": "Le fichier passe une analyse antivirus."
+    },
+    "office": {
+      "sheets": "Feuilles",
+      "page": "Aperçu de {name}",
+      "rows": "Les {shown} premières lignes sur {total} sont affichées. Téléchargez le fichier pour toutes les voir.",
+      "failed": "Ce fichier ne peut pas être affiché ici. Téléchargez-le pour l’ouvrir.",
+      "approximate": "Cet aperçu est proche du fichier, mais pas exact : les polices et les sauts de page peuvent différer dans Word, Excel ou PowerPoint.",
+      "loading": "Lecture du fichier…",
+      "empty": "Cette feuille est vide."
     }
   },
   "storage": {
@@ -4036,7 +4170,8 @@
       "mcp": "Autre app (MCP)",
       "import": "Importer",
       "learning": "Apprendre d’une demande",
-      "teaching": "Rédaction d’exemples"
+      "teaching": "Rédaction d’exemples",
+      "task": "Tâche laissée à Bragnan"
     },
     "steps": "{count, plural, one {# étape} other {# étapes}}",
     "helpers": "{count, plural, one {# assistant} other {# assistants}}",
@@ -4921,6 +5056,12 @@
     "signIn": "{email} a déjà un compte ici. Connectez-vous, puis acceptez l’invitation dans Mon Bragnan, Personnes.",
     "otherAccount": "Cette invitation est pour {email}. Déconnectez-vous et connectez-vous avec ce compte pour l’accepter.",
     "create": "Créer mon compte"
+  },
+  "shared": {
+    "title": "Une réponse partagée",
+    "gone": "Ce lien ne fonctionne plus : il a expiré, ou la personne qui l’a créé l’a arrêté.",
+    "when": "Partagé le {created}. Le lien fonctionne jusqu’au {expires}.",
+    "note": "Ceci est une copie d’une réponse rédigée par un assistant IA. Vérifiez ce qui est important avant de vous y fier."
   },
   "sso": {
     "title": "Connexion avec {name}",
@@ -7581,7 +7722,8 @@
     "open": "Lancer l’assistant de configuration",
     "why": {
       "search": "Pour chercher des choses, votre assistant a besoin d’un service de recherche. SearXNG fonctionne sur ce serveur, sans compte ni clé ; les autres en demandent une.",
-      "memory": "Votre assistant retrouve ce dont il se souvient par les mots. Avec un petit modèle qui tourne sur ce serveur, il le retrouve aussi par le sens : « mon propriétaire » trouve « le propriétaire de l’appartement »."
+      "memory": "Votre assistant retrouve ce dont il se souvient par les mots. Avec un petit modèle qui tourne sur ce serveur, il le retrouve aussi par le sens : « mon propriétaire » trouve « le propriétaire de l’appartement ».",
+      "browser": "Avec un navigateur, votre assistant ouvre des pages, remplit des formulaires et se connecte pour vous, pendant que vous regardez si vous le souhaitez. Pour les grandes demandes, ses aides en ont un plus léger."
     },
     "recommend": {
       "comfortable": {
@@ -9238,6 +9380,8 @@
       "file_delete": "A supprimé un fichier",
       "file_link_create": "A créé un lien de partage pour un fichier",
       "file_link_revoke": "A révoqué un lien de partage",
+      "answer_link_create": "Lien créé vers une réponse",
+      "answer_link_stop": "Lien arrêté vers une réponse",
       "file_trash_empty": "A vidé la corbeille",
       "instance_identity": "A modifié l’identité de l’instance",
       "invitation_accepted": "A accepté une invitation",
@@ -9867,7 +10011,8 @@
       "protocol_error": "Le fournisseur de ce modèle a envoyé une réponse incompréhensible. Réessayez, ou choisissez un autre modèle.",
       "capability_unsupported": "Ce modèle ne sait pas faire ce que la demande exige. Choisissez un autre modèle.",
       "model_without_tools": "Ce modèle ne sait pas utiliser d’outils, et la demande en a besoin. Choisissez un autre modèle.",
-      "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit."
+      "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit.",
+      "empty_response": "Ce modèle n’a pas écrit de réponse. Réessayez, ou choisissez un autre modèle."
     },
     "pictures": {
       "blind": "{model} ne lit pas les images",
@@ -9935,12 +10080,14 @@
       "change_setting": "Changer un réglage",
       "confirm_credential": "Confirmer un nouvel identifiant",
       "create_automation": "Créer une automatisation",
+      "set_morning_brief": "Configurer le résumé matinal",
       "create_automation_script": "Écrire un programme d’automatisation",
       "create_credential": "Enregistrer un nouvel identifiant",
       "create_reminder": "Créer un rappel",
       "create_task": "Créer une tâche",
       "delegate": "Déléguer une sous-tâche",
       "delete_task": "Supprimer une tâche",
+      "take_task": "Prendre une tâche pour la réaliser seul",
       "drive_delete": "Supprimer d’un stockage en ligne",
       "drive_list": "Lister un stockage en ligne",
       "drive_read": "Lire un fichier d’un stockage en ligne",
@@ -9973,6 +10120,7 @@
       "mail_send": "Envoyer un e-mail",
       "read_file": "Lire un fichier dans Fichiers",
       "write_file": "Écrire un fichier texte dans Fichiers",
+      "write_office_file": "Écrire un fichier Word, Excel ou PowerPoint",
       "recall": "Chercher dans la mémoire",
       "remember": "Retenir quelque chose",
       "run_code": "Exécuter du code",
@@ -10024,7 +10172,8 @@
       "computer_act": "Utiliser la souris et le clavier de mon ordinateur",
       "app_from_answer": "Créer une app à partir d’une réponse",
       "app_page_apis": "Voir les API dont une app a besoin",
-      "app_page_connect": "Connecter une app à une API"
+      "app_page_connect": "Connecter une app à une API",
+      "delete_requests": "Supprimer des demandes"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -10062,12 +10211,14 @@
       "change_setting": "Change une préférence comme le thème, la langue ou les heures calmes ; jamais la sécurité ni les permissions.",
       "confirm_credential": "Garde le nouvel identifiant si l’inscription a réussi, sinon le supprime.",
       "create_automation": "Prépare un travail fait à heure fixe ou sur un événement, après votre accord.",
+      "set_morning_brief": "Configure, modifie ou met en pause votre résumé matinal, après votre approbation.",
       "create_automation_script": "Écrit un petit programme pour une automatisation ; vous l’approuvez avant.",
       "create_credential": "Crée un mot de passe solide pour un nouveau compte et le garde dans votre coffre.",
       "create_reminder": "Vous rappelle quelque chose à l’heure voulue, une fois ou régulièrement.",
       "create_task": "Ajoute une tâche, avec une date, une priorité, une liste ou un rappel.",
       "delegate": "Confie une partie du travail à un assistant, avec les mêmes permissions.",
       "delete_task": "Supprime définitivement une tâche et ses sous-tâches.",
+      "take_task": "Commence automatiquement l’une de vos tâches, après votre approbation.",
       "drive_delete": "Supprime un fichier ou un dossier d’un stockage en ligne ; vous demande à chaque fois.",
       "drive_list": "Montre vos stockages en ligne et le contenu de leurs dossiers.",
       "drive_read": "Lit le texte d’un fichier rangé sur un stockage en ligne.",
@@ -10100,6 +10251,7 @@
       "mail_send": "Envoie un e-mail depuis votre compte, après votre accord.",
       "read_file": "Lit le texte d’un de vos fichiers.",
       "write_file": "Écrit un fichier texte dans vos Fichiers, ou en modifie un.",
+      "write_office_file": "Écrit un fichier Word, Excel ou PowerPoint dans vos Fichiers.",
       "recall": "Cherche dans ses souvenirs et dans vos documents.",
       "remember": "Retient un fait, une préférence ou une décision sur vous ou vos proches.",
       "run_code": "Exécute un petit programme pour calculer ou convertir, isolé et hors ligne.",
@@ -10151,7 +10303,8 @@
       "computer_act": "Appuie, écrit et fait défiler sur l’écran de votre ordinateur, lorsque vous l’y avez autorisé.",
       "app_from_answer": "Transforme une réponse qui a des réglages ou des boutons en une de vos apps.",
       "app_page_apis": "Regarde de quelles API vos apps ont besoin, et lesquelles de vos connexions conviennent.",
-      "app_page_connect": "Choisit par laquelle de vos connexions API passe une app."
+      "app_page_connect": "Choisit par laquelle de vos connexions API passe une app.",
+      "delete_requests": "Supprime les anciennes demandes que vous choisissez, avec leurs réponses."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -10189,12 +10342,14 @@
       "change_setting": "Change une de vos préférences quand vous le demandez : thème, langue, fuseau horaire, nom, voix, notifications, heures calmes, images du navigateur. Ce qui protège votre compte, votre mot de passe et ces permissions ne peut jamais être changé ainsi.",
       "confirm_credential": "Dit comment une inscription s’est passée : le nouvel identifiant reste dans votre coffre si elle a réussi, et en est retiré si le site l’a refusée.",
       "create_automation": "Met en place quelque chose qui se produit sans vous : selon un planning, une fois à une date, lorsqu’une tâche est créée, terminée ou assignée, ou lorsque quelque chose se produit dans un service que vous avez connecté. Cela peut ensuite demander quelque chose à Bragnan, ajouter une tâche ou vous notifier. Vous approuvez chaque automatisation avant qu’elle ne démarre.",
+      "set_morning_brief": "Définit l’heure et les jours de votre résumé matinal, ce qu’il consulte (calendrier, tâches, rappels, e-mail, la boîte de réception de Bragnan) et ce que vous souhaitez de plus, ou le met en pause. Il y en a un par personne. Vous approuvez chaque modification avant qu’elle ne s’applique, et chaque résumé est une demande à votre modèle. Il ne supprime jamais votre résumé ni son historique : vous le faites sur son écran.",
       "create_automation_script": "Écrit un petit programme qui surveille quelque chose pour vous, comme un prix, un stock ou de nouvelles offres d’emploi, et qui tourne seul à heures fixes. Il est isolé et n’accède qu’aux sites indiqués. Vous lisez le programme et l’approuvez avant sa première exécution.",
       "create_credential": "Prépare un nouveau compte sur un site : crée un mot de passe solide sur le serveur et garde l’identifiant dans votre coffre. Le modèle ne voit jamais le mot de passe ; il peut seulement le faire remplir sur ce site.",
       "create_reminder": "Vous rappelle quelque chose à l’heure donnée, une fois ou chaque jour, jour ouvré, semaine ou mois. Le rappel arrive dans Rappels, et sur votre téléphone et vos messageries s’ils sont connectés.",
       "create_task": "Ajoute une tâche pour vous, avec des notes, une date, une priorité, une liste, des étiquettes, un rappel ou une tâche parente. Une tâche que vous n’avez pas demandée est seulement proposée : elle attend votre accord dans la boîte de réception.",
       "delegate": "Confie une partie indépendante d’un travail plus long à un assistant, qui la traite à part. Il a les mêmes permissions, jamais plus, et ne peut pas vous demander d’approuver quoi que ce soit.",
       "delete_task": "Supprime pour de bon une tâche et ses sous-tâches : impossible de les retrouver ensuite. Marquer une tâche comme annulée permet au contraire de la garder.",
+      "take_task": "Prend l’une de vos tâches pour la réaliser seul, dès que possible ou le jour de son échéance. Vous approuvez chaque tâche avant qu’elle ne soit prise. Chacune est une requête adressée à votre modèle et compte dans votre budget ; ce qui nécessite votre accord en cours de route vous est toujours demandé. Il ne marque jamais la tâche comme terminée : vous lisez d’abord le résultat. Une automatisation, ou une tâche en cours de réalisation seule, ne peut pas en prendre une autre.",
       "drive_delete": "Supprime un fichier ou un dossier d’un stockage en ligne. Google Drive, OneDrive et Dropbox le gardent dans leur corbeille ; WebDAV, Nextcloud et S3 le suppriment pour de bon. Votre accord est demandé à chaque fois.",
       "drive_list": "Liste les stockages en ligne que vous avez connectés (Google Drive, OneDrive, Dropbox, WebDAV ou Nextcloud, S3) et le contenu de leurs dossiers : noms et tailles, pas le contenu des fichiers.",
       "drive_read": "Lit le texte d’un fichier gardé sur un stockage en ligne, en plusieurs parties s’il est long. Fichiers texte seulement (texte simple, Markdown, CSV, JSON, code), pas les images, les PDF ni les documents bureautiques.",
@@ -10225,8 +10380,9 @@
       "mail_read": "Lit un email de votre messagerie : expéditeur, destinataires, date, objet, texte et noms des pièces jointes. Il reste non lu pour vous.",
       "mail_search": "Cherche dans votre boîte de réception ou un autre dossier de votre messagerie, par expéditeur, mots ou dates, du plus récent au plus ancien. Donne la date, l’expéditeur et l’objet de chaque email ; rien n’est marqué comme lu.",
       "mail_send": "Envoie un nouvel email ou une réponse depuis un de vos comptes de messagerie. Vous voyez chaque message et l’approuvez avant son envoi.",
-      "read_file": "Lit le texte d’un fichier joint à votre message ou conservé dans vos Fichiers, en plusieurs parties lorsqu’il est long : fichiers texte, et le texte des fichiers PDF, Word, Excel et PowerPoint et e-mails, extrait sur ce serveur dans un processus dédié. Pas d’images, ni les images de pages scannées.",
+      "read_file": "Lit le texte d’un fichier joint à votre message ou conservé dans vos Fichiers, en plusieurs parties lorsqu’il est long : fichiers texte, et texte des fichiers PDF, Word, Excel et PowerPoint ainsi que des e-mails, extrait sur ce serveur dans un processus qui lui est propre. Les pages scannées et les photos de texte (PNG, JPEG, WebP) n’ont pas de texte à extraire : un modèle qui voit des images, l’un des vôtres, écrit ce qu’elles disent, {$scanPages} pages au maximum, sauf si l’administrateur l’a désactivé.",
       "write_file": "Écrit un fichier texte dans vos Fichiers (notes, Markdown, code, CSV, réglages), ou en modifie un qui s’y trouve, en entier ou par passages. Chaque modification est une nouvelle version : la précédente est conservée et vous pouvez y revenir dans Fichiers. Il ne modifie jamais un fichier que vous avez partagé par un lien, un fichier dans la corbeille, ou un fichier qui a changé depuis sa lecture. Pas pour les PDF, documents bureautiques ou images.",
+      "write_office_file": "Écrit un document Word, un classeur Excel ou une présentation PowerPoint dans vos Fichiers, sur ce serveur : rien n’est envoyé ailleurs. Ses graphiques et formules peuvent être modifiés ultérieurement. Il utilise uniquement les images de vos Fichiers et refuse les formules qui accéderaient à un site web, un autre fichier ou un programme. Il ne réécrit qu’un fichier qu’il a lui-même écrit, en tant que nouvelle version : aucun de vos fichiers n’est jamais écrasé.",
       "recall": "Cherche dans ce que Bragnan a retenu de vous et dans les documents que vous lui avez confiés, pour répondre avec ce que vous avez déjà dit. Chaque résultat vient avec sa source.",
       "remember": "Retient un fait durable, une préférence, une décision ou une façon de faire, à propos de vous ou de personnes que vous connaissez. Une nouvelle valeur remplace l’ancienne, comme une nouvelle ville. Les mots de passe, numéros de carte et autres secrets n’y sont jamais gardés, et vous pouvez tout corriger ou effacer dans Mémoire.",
       "run_code": "Exécute un petit programme (Python, Node.js ou Bash) pour calculer, convertir ou analyser des données. Il est isolé : pas d’internet, aucun accès à vos fichiers sauf ceux qui lui sont confiés, et rien n’est gardé ensuite.",
@@ -10278,7 +10434,8 @@
       "computer_act": "Utilise la souris et le clavier de votre ordinateur dans la fenêtre active, une chose à la fois : appuyer sur un bouton, remplir un champ, écrire, appuyer sur des touches, faire défiler. Il regarde l’écran après chaque action. Seulement si vous l’avez autorisé sur cet ordinateur. Il demande toujours votre autorisation, sur l’ordinateur ou dans Bragnan, valable pour cette demande, {$computerLookMinutes} minutes au maximum, et couvre tout ce qu’il y fait pour cela. Ce que vous avez fait vous-même avec ces programmes, il peut le faire aussi : envoyer, acheter ou supprimer. Une bande à l’écran indique quand il fonctionne, et l’arrête ; déplacer la souris l’arrête aussi. Il n’écrit jamais dans un champ de mot de passe, et reste en dehors des gestionnaires de mots de passe qu’il connaît, des terminaux, des questions de votre système et de Bragnan lui-même.",
       "app_from_answer": "Garde une réponse de la conversation comme page d’une app, mot pour mot, quand vous le demandez. C’est un brouillon que vous seul voyez : l’installer vous demande d’abord votre accord, et vos clés n’y sont jamais.",
       "app_page_apis": "Liste les API que les pages de vos apps installées lisent ou auxquelles elles envoient, ce qu’elles leur demandent, et vos connexions aux mêmes API. Il ne voit jamais vos clés et ne change rien.",
-      "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app."
+      "app_page_connect": "Configure une app installée avec l’une de vos connexions, uniquement vers l’API pour laquelle cette app a été faite. Vous donnez d’abord votre accord, sauf si vous en avez décidé autrement ; votre clé reste dans votre coffre, et vous pouvez choisir une autre connexion sur l’écran de l’app.",
+      "delete_requests": "Supprime les demandes que vous lui demandez de supprimer, par exemple les copies d’une demande envoyée plusieurs fois, chacune avec sa réponse et ses étapes. C’est définitif, et la liste vous est montrée avant. Ce qu’elles ont créé, comme des fichiers ou des tâches, et vos souvenirs restent. L’outil ne peut supprimer ni la demande à laquelle il répond, ni une demande encore en cours."
     }
   },
   "notFound": {
@@ -10311,6 +10468,8 @@
     "listHint": "Un par ligne.",
     "noLimit": "0 : sans limite.",
     "range": "Entre {min} et {max}.",
+    "suits": "Recommandé pour ce serveur : {value}.",
+    "overSuits": "Ce serveur peut ralentir : pour sa mémoire vive et ses processeurs, {value} est recommandé.",
     "default": "Par défaut : {value}.",
     "errors": {
       "required": "À remplir.",
@@ -11069,11 +11228,19 @@
         "about": "Le navigateur avec lequel l’assistant ouvre les pages web. Les autres ne sont pas conservés sur le serveur.",
         "engine": "Navigateur",
         "engine_auto": "Automatique : celui recommandé pour ce serveur",
-        "engine_full": "Navigateur complet",
-        "engine_light": "Navigateur léger",
+        "engine_full": "Navigateur complet (Chromium)",
+        "engine_light": "Navigateur léger (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Texte uniquement",
+        "engine_text": "Texte uniquement (Lightpanda)",
         "engine_own": "Votre propre navigateur"
+      },
+      "helpers_browser": {
+        "name": "Navigateur des aides",
+        "about": "Pour les grandes demandes, l’assistant confie des parties du travail à des aides qui recherchent et lisent côte à côte. Un navigateur léger pour chacune maintient le serveur à l’aise.",
+        "engine": "Navigateur",
+        "engine_text": "Texte uniquement (Lightpanda)",
+        "engine_light": "Navigateur léger (Chromium)",
+        "engine_same": "Le même que l’assistant"
       },
       "own_browser": {
         "name": "Votre propre navigateur",
@@ -11131,6 +11298,30 @@
         "build_work_mb": "Espace disque d’une compilation",
         "build_work_mbHint": "Vidé à la fin de la compilation."
       },
+      "feature_openai_api": {
+        "name": "D’autres programmes parlent à Bragnan comme à un modèle",
+        "about": "Une adresse qui parle comme celle d’OpenAI : un éditeur, une app de chat ou un script conçu pour un modèle envoie ses messages à Bragnan, qui répond avec ce qu’il sait et peut faire. Chaque programme a besoin d’un jeton API de la personne pour laquelle il agit.",
+        "value_on": "Activé : chaque personne peut donner un jeton API à un programme",
+        "value_off": "Désactivé : l’adresse ne répond pas"
+      },
+      "feature_answer_links": {
+        "name": "Partager une réponse par lien",
+        "about": "Un bouton à côté de chaque réponse crée un lien qui affiche une copie de celle-ci, ou de toute sa conversation, à toute personne possédant le lien, sans compte. Cela nécessite un rôle autorisant le partage par lien.",
+        "value_on": "Activé : les personnes dont le rôle le permet peuvent créer des liens",
+        "value_off": "Désactivé : aucun lien n’est créé, et ceux déjà créés n’ouvrent rien"
+      },
+      "feature_read_scans": {
+        "name": "Lecture des scans et photos",
+        "about": "Les pages scannées et les photos de texte n’ont pas de texte dans le fichier : un modèle qui voit des images retranscrit ce qu’elles disent, page par page. C’est un modèle que chaque personne possède déjà, sur ce serveur ou chez un fournisseur, et il compte dans leurs limites de dépenses.",
+        "value_on": "Activé : les scans et photos sont lus",
+        "value_off": "Désactivé : seuls les documents contenant du texte sont lus"
+      },
+      "feature_office_files": {
+        "name": "Fichiers Word, Excel et PowerPoint",
+        "about": "Bragnan écrit des documents Word, des classeurs Excel et des présentations PowerPoint dans les Fichiers de la personne qui le demande, sur ce serveur et sans bac à sable. Désactivée, les fichiers déjà écrits restent et sont toujours affichés dans les Fichiers.",
+        "value_on": "Activé : les utilisateurs peuvent en demander",
+        "value_off": "Désactivé : Bragnan écrit uniquement des fichiers texte"
+      },
       "home_layout": {
         "name": "Disposition de l’écran d’accueil",
         "about": "Comment l’écran d’accueil est organisé, pour ceux qui n’ont rien choisi.",
@@ -11141,6 +11332,18 @@
         "value_workbench": "Atelier : vos demandes, puis la conversation en bulles courtes. À droite, ce que Bragnan est en train de faire et, sous un trait, la réponse entière.",
         "value_workbench-flow": "Atelier continu : comme Atelier, sans les traits : la conversation et la réponse forment une seule page.",
         "value_focus": "Lecture : une grande réponse et rien d’autre. Vos demandes sont derrière un bouton, au-dessus de la zone de message."
+      },
+      "feature_morning_brief": {
+        "name": "Résumé matinal",
+        "about": "Chaque personne peut demander un résumé de sa journée, à l’heure de son choix. Rien n’est envoyé à quelqu’un qui ne l’a pas activé.",
+        "value_on": "Activé : chaque personne peut activer le sien dans Mon Bragnan, Résumé matinal",
+        "value_off": "Désactivé : personne n’en reçoit, et ceux configurés attendent"
+      },
+      "feature_tasks_alone": {
+        "name": "Tâches réalisées seules",
+        "about": "L’assistant commence automatiquement les tâches que les gens lui laissent, une à la fois pour chaque personne, et les informe quand ils peuvent lire le résultat.",
+        "value_on": "Activé : une tâche laissée à Bragnan est effectuée sans redemander",
+        "value_off": "Désactivé : une tâche peut seulement être marquée pour Bragnan, et rien ne commence automatiquement"
       }
     },
     "amounts": {
@@ -11157,6 +11360,10 @@
     "models": {
       "title": "Quand un modèle ne répond pas",
       "intro": "Un fournisseur peut être surchargé ou injoignable un moment. Bragnan réessaie alors, en attendant un peu plus à chaque fois, puis laisse un autre modèle prendre le relais si rien ne vient. La personne le voit à chaque fois."
+    },
+    "requests": {
+      "title": "Ce qu’une demande peut utiliser",
+      "intro": "Une demande qui atteint une de ces limites se met en pause avec ce qu’elle a trouvé, et demande comment continuer. Ce ne sont pas des montants : ceux-ci sont dans {tab}."
     },
     "updates": {
       "title": "Comment arrivent les mises à jour"
@@ -11520,6 +11727,46 @@
       "both": "Jusqu’à {amount}, pendant {time}",
       "budgetAbout": "Ce que cette demande peut dépenser, et combien de temps elle peut travailler. Appuyez pour le changer.",
       "budgetRemove": "Sans budget propre"
+    }
+  },
+  "features": {
+    "title": "Ce que ce Bragnan peut faire",
+    "intro": "Tout ce qui peut être activé ou désactivé pour tout le monde ici. Ce que vous désactivez disparaît pour tout le monde, et ses données restent. Bragnan sait ce qui est désactivé et le propose lorsqu’une demande en a besoin.",
+    "search": "Rechercher une fonctionnalité",
+    "none": "Aucune fonctionnalité ne correspond.",
+    "filter": "Afficher",
+    "all": "Toutes",
+    "on": "Activée",
+    "off": "Désactivée",
+    "details": "Réglages",
+    "setUp": "Configurer",
+    "experimental": "Expérimentale",
+    "experimentalInfo": "Les personnes qui font Bragnan n’ont pas encore pu l’essayer en conditions réelles. Elle est désactivée tant que vous n’en voulez pas. Dites-leur ce que vous constatez.",
+    "sensitive": "Sensible",
+    "sensitiveInfo": "Elle ouvre une porte d’entrée, ou laisse sortir quelque chose. Bragnan ne l’active jamais depuis une conversation : c’est à vous de le faire, ici.",
+    "turnedOn": "{name} : activée",
+    "turnedOff": "{name} : désactivée",
+    "groups": {
+      "web": "Sur le web",
+      "work": "Pour travailler et créer",
+      "voice": "Voix",
+      "share": "Partager",
+      "access": "Depuis d’autres programmes"
+    },
+    "fixed": {
+      "elsewhere": "Elle se configure sur son propre écran.",
+      "no_sandbox": "Elle a besoin du bac à sable de code, que ce serveur n’a pas encore.",
+      "not_offered": "Le bac à sable de code de ce serveur ne la propose pas encore.",
+      "server": "La personne qui gère ce serveur en décide.",
+      "role": "Votre rôle ne vous permet pas de la modifier."
+    },
+    "voice": {
+      "name": "Voix sur ce serveur",
+      "about": "Ce que les gens disent et ce qui est lu à voix haute restent sur ce serveur, au lieu de passer par leur navigateur. La voix fonctionne sans cela."
+    },
+    "openai_api": {
+      "how": "Dans le programme, choisissez un service « compatible OpenAI », puis donnez cette adresse, le modèle {model} et un jeton API.",
+      "token": "Créer un jeton API"
     }
   },
   "kits": {
@@ -12216,5 +12463,64 @@
       "intro": "Bragnan est un logiciel libre et gratuit. S’il vous est utile, vous pouvez donner une fois ou chaque mois sur GitHub Sponsors, à NDNCI, l’organisation qui le développe.",
       "open": "Soutenir sur GitHub"
     }
+  },
+  "message": {
+    "options": "Options de ce message",
+    "delete": "Supprimer",
+    "sure": "Supprimer cette demande ?",
+    "about": "Votre message, sa réponse et ses étapes sont supprimés définitivement. Ce qu’elle a créé, comme des fichiers ou des tâches, et ce que j’en ai retenu restent.",
+    "working": "Arrêtez-la avant de la supprimer.",
+    "deleted": "La demande est supprimée."
+  },
+  "brief": {
+    "title": "Résumé matinal",
+    "intro": "À l’heure que vous choisissez, Bragnan regarde ce que vous avez coché et vous dit ce qui compte aujourd’hui. Il arrive dans votre boîte de réception, et sur votre téléphone et vos chats lorsqu’ils sont connectés.",
+    "state": {
+      "on": "Activé",
+      "paused": "En pause",
+      "off": "Désactivé"
+    },
+    "send": "M’envoyer le résumé",
+    "next": "Prochain : {when}",
+    "pausedHint": "Rien n’est envoyé tant que vous ne le réactivez pas.",
+    "time": "Heure",
+    "timeHint": "Dans le fuseau horaire de votre profil.",
+    "days": "Jours",
+    "reads": "Ce qu’il consulte",
+    "readsHint": "Il ne fait que lire : il ne change rien, n’envoie rien et ne répond à personne.",
+    "sources": {
+      "calendar": {
+        "name": "Calendrier",
+        "about": "Aujourd’hui, et ce qu’il faut préparer pour demain"
+      },
+      "tasks": {
+        "name": "Tâches",
+        "about": "Celles qui sont en retard ou à faire aujourd’hui"
+      },
+      "reminders": {
+        "name": "Rappels",
+        "about": "Ceux d’aujourd’hui"
+      },
+      "mail": {
+        "name": "e-mail",
+        "about": "Ce qui est arrivé depuis hier et attend quelque chose de vous"
+      },
+      "inbox": {
+        "name": "Boîte de réception de Bragnan",
+        "about": "Ce que vous n’avez pas encore lu"
+      }
+    },
+    "noMail": "Connectez d’abord un compte e-mail, dans Mon Bragnan, e-mail",
+    "words": "Quelque chose de plus",
+    "wordsHint": "Dans vos propres mots. Il est demandé à chaque fois.",
+    "wordsExample": "La météo à Lyon, et les actualités sur les vélos électriques",
+    "cost": "Chaque résumé est une demande à votre modèle, et compte dans votre budget.",
+    "turnOn": "Activer",
+    "turnedOn": "Votre résumé matinal est activé",
+    "sendNow": "Envoyer un maintenant",
+    "sentNow": "Votre résumé est en cours d’écriture. Il arrive dans votre boîte de réception.",
+    "history": "Voir les précédents",
+    "remove": "Supprimer",
+    "removeConfirm": "Supprimer votre résumé matinal et son historique ? Vous pouvez en configurer un autre à tout moment."
   }
 }

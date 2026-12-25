@@ -55,7 +55,7 @@ Those whose role allows it see every account in **Administration → Members**, 
 [give each one a role](roles.md). When someone leaves, **Deactivate** their account:
 
 - signing in is refused, with a password, a passkey or single sign-on;
-- they are signed out of every device, and their API tokens and file share links are revoked;
+- they are signed out of every device, their API tokens and file share links are revoked, and their links to answers are deleted;
 - their automations, chat links and email commands stop;
 - their data is kept, untouched.
 
@@ -86,7 +86,6 @@ administrators included, like any other member.
 
 - **SAML and SCIM.** Single sign-on works with OpenID Connect; accounts are not provisioned or
   removed from a directory. Deactivate an account by hand when someone leaves.
-- **OCR.** Scanned PDFs and pictures of text are not read; only documents that contain text are.
 - **Older Office formats** (`.doc`, `.xls`, `.ppt`) are refused: save them as `.docx`, `.xlsx` or
   `.pptx`. Speaker notes, comments and embedded pictures of Office files are not read.
 - **Shared memories.** Only documents are shared with a space; memories stay personal.

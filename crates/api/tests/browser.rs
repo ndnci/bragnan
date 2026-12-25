@@ -229,7 +229,7 @@ async fn the_owner_watches_and_takes_over_the_runs_browser() {
     .await
     .unwrap();
     let mut tx = i.db.scoped(scope).await.unwrap();
-    sessions::insert(&mut tx, scope, run, session.id(), None)
+    sessions::insert(&mut tx, scope, run, session.id(), None, false)
         .await
         .unwrap();
     tx.commit().await.unwrap();

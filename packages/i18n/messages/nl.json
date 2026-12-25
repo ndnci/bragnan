@@ -336,6 +336,7 @@
       "addressDomain": "E-maildomein",
       "apps": "Apps",
       "kits": "Wetenschapskits",
+      "features": "Functies",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Verbonden diensten",
@@ -346,7 +347,8 @@
       "localModels": "Lokale modellen",
       "waysOut": "Internetuitgangen",
       "sharedWaysOut": "Internetuitgangen",
-      "support": "Ondersteuning"
+      "support": "Ondersteuning",
+      "brief": "Ochtendbriefing"
     },
     "appearance": "Weergave",
     "theme": "Thema",
@@ -728,7 +730,11 @@
       "currencyNeeds": "Kies eerst een andere valuta.",
       "needsAmount": "Voer een bedrag, een aantal tokens, of beide in.",
       "everyoneIntro": "Limieten op de hele instantie of op een werkruimte, en die mensen voor zichzelf instellen. Een harde limiet stopt Bragnan; een zachte waarschuwt alleen.",
-      "someone": "Iemand anders"
+      "someone": "Iemand anders",
+      "oneRequest": {
+        "about": "Modelbeurten, acties, tokens en helpers: een verzoek dat een van deze limieten bereikt, pauzeert en vraagt hoe verder te gaan. Ze worden ingesteld in {tab}, los van de geldbedragen hier.",
+        "open": "Deze limieten openen"
+      }
     },
     "usage": {
       "title": "Gebruik, afgelopen {$usageDays} dagen",
@@ -969,7 +975,7 @@
         "failed": "De image van de browser kon niet worden gedownload: {error}. Schakel de optie uit en weer in om het opnieuw te proberen."
       },
       "browsers": {
-        "intro": "Alleen degene die je kiest blijft op de server. De nieuwe wordt eerst geplaatst, daarna wordt de oude verwijderd.",
+        "intro": "Alleen degene die je kiest blijft op de server, samen met die van de helpers. De nieuwe wordt eerst gebracht, daarna wordt de oude verwijderd.",
         "autoNow": "Hier: {name}.",
         "about": {
           "full": "De meest geaccepteerde door websites. Je kunt hem live bekijken en overnemen, om bijvoorbeeld in te loggen.",
@@ -982,6 +988,10 @@
         "recommendedInfo": "Degene die past bij het geheugen van deze server.",
         "used": "In gebruik",
         "usedInfo": "De browser die de assistent gebruikt om pagina's te openen.",
+        "helpers": "Hulpen",
+        "helpersInfo": "De browser waarmee de helpers van een groot verzoek pagina's openen. Een pagina die ze niet kunnen gebruiken, gaat terug naar de assistent.",
+        "helpersSame": "Elke helper gebruikt dan evenveel geheugen als de assistent.",
+        "helpersOwn": "Als je je eigen browser gebruikt, gebruiken de helpers die ook: er gaat geen pagina via deze server naar buiten.",
         "memory": "tot {memory} aan geheugen",
         "disk": "{disk} aan schijfruimte",
         "downloading": "Bezig met downloaden van de image…",
@@ -1152,6 +1162,12 @@
       },
       "change": "Wijzigen",
       "search": "Zoek een indeling",
+      "ask": {
+        "about": "Je kunt ook beschrijven wat je leuk vindt, en dan Bragnan vragen: het kiest uit deze en zegt waarom. Het gebruikt jouw model, net als elk ander verzoek.",
+        "working": "Bragnan kijkt welke het beste bij je past…",
+        "suggested": "{count, plural, one {Bragnan stelt deze voor.} other {Bragnan stelt deze voor, de beste eerst.}}",
+        "all": "Toon ze allemaal"
+      },
       "filters": "Toon alleen",
       "traits": {
         "one": "Eén antwoord tegelijk",
@@ -1765,7 +1781,10 @@
       "damaged_backup": "Deze back-up is beschadigd: hij kan niet worden teruggezet.",
       "backup_encrypted": "Deze back-up is versleuteld en wat hem opent staat niet op deze server. Herstel hem vanaf de server.",
       "backup_no_checksum": "Deze back-up heeft geen checksum, dus het is niet zeker dat hij compleet is. Herstel hem vanaf de server.",
-      "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen."
+      "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen.",
+      "private": "Een privégesprek wordt niet gedeeld: niets ervan is bedoeld om te blijven.",
+      "no_answer": "Er is nog geen antwoord om te delen.",
+      "too_many_links": "Je hebt al veel links. Stop eerst een link die je niet meer nodig hebt."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -2085,7 +2104,9 @@
       "conclude": "Geef me wat je hebt",
       "hint": "Geef het meer: nogmaals zoveel als de instantie één verzoek toestaat. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
       "hintCost": "Het gaat verder zodra je het budget verwijdert; een tijdslimiet beperkt het nog steeds. Een beheerder kan de prijs van dit model invoeren in Beheer, Modellen, zodat budgetten het meetellen. Geef me wat je hebt: het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te starten.",
-      "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten."
+      "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
+      "setting": "Deze limiet voor elk verzoek wijzigen",
+      "hintAdmin": "Een beheerder kan deze voor elk verzoek verhogen, in {tab}."
     },
     "reports": {
       "title": "Wat het onderweg deelde"
@@ -2249,7 +2270,23 @@
       "copied": "Gekopieerd.",
       "saved": "De afbeelding staat in je downloads.",
       "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf.",
-      "asked": "Je verzoek kopiëren"
+      "asked": "Je verzoek kopiëren",
+      "share": "Delen via link…"
+    },
+    "share": {
+      "title": "Delen via link",
+      "intro": "Iedereen die de link heeft, leest het antwoord zonder account.",
+      "copy": "De link toont een kopie die nu is gemaakt. Wat je later vraagt, staat er niet in en niemand kan naar Bragnan schrijven of jouw account zien.",
+      "files": "Afbeeldingen, bestanden en wat je verbonden services tonen, worden niet meegenomen: in plaats daarvan wordt hun naam of beschrijving getoond.",
+      "stop": "Je kunt de link op elk moment stoppen, hier of in Mijn Bragnan, Apparaten. De kopie wordt dan verwijderd.",
+      "what": "Wat te delen",
+      "answer": "Dit antwoord",
+      "whole": "Het hele gesprek",
+      "wholeHint": "De laatste {$sharedExchanges} vragen van dit onderwerp, met hun antwoorden. Lees ze opnieuw voordat je deelt.",
+      "already": "Links naar dit antwoord die nog werken",
+      "mine": "Links naar mijn antwoorden",
+      "mineIntro": "Elk van deze links toont een kopie van een antwoord aan iedereen die de link heeft. Stop de links die je niet meer nodig hebt.",
+      "summary": "{count, plural, one {# antwoord} other {# antwoorden}} · gemaakt {created} · stopt op {expires} · geopend {opened, plural, one {# keer} other {# keer}}"
     }
   },
   "thread": {
@@ -2591,7 +2628,7 @@
       "statusesInfo": {
         "pending": "Bragnan leest dit document nog. De passages verschijnen zodra het klaar is.",
         "indexed": "Bragnan heeft het gelezen: het kan het vinden en citeren.",
-        "failed": "Bragnan heeft geen leesbare tekst in dit document gevonden."
+        "failed": "Bragnan kon dit document niet lezen. De reden staat onder de naam."
       },
       "noSpace": "Je bevindt je in geen gedeelde ruimte waar je aan kunt toevoegen. Maak er een aan of word lid van een in Mijn Bragnan, onder Mensen.",
       "sharedIn": "Gedeeld in {space}",
@@ -2601,7 +2638,28 @@
       "shareIntro": "De leden van de door jou gekozen ruimte kunnen “{title}” lezen en hun Bragnan kan het citeren. Wat Bragnan ervan heeft geleerd, blijft van jou.",
       "shareWith": "Delen met",
       "shareButton": "Delen",
-      "sharedDone": "Gedeeld in {space}."
+      "sharedDone": "Gedeeld in {space}.",
+      "introScans": "Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) worden ook gelezen door een model dat afbeeldingen ziet: maximaal {$scanPages} pagina's van een document.",
+      "again": "Opnieuw lezen",
+      "addModel": "Model kiezen",
+      "seen": "{count, plural, one {# pagina gelezen van zijn afbeelding} other {# pagina's gelezen van hun afbeeldingen}}",
+      "seenInfo": "Deze pagina's waren afbeeldingen, zonder tekst in het bestand. {model} heeft opgeschreven wat er staat: een woord of cijfer kan fout zijn.",
+      "unread": "{count, plural, one {# pagina niet gelezen} other {# pagina's niet gelezen}}",
+      "unreadInfo": {
+        "too_many": "Deze pagina's zijn afbeeldingen. Bragnan leest er maximaal {$scanPages} van in één document.",
+        "no_model_sees": "Deze pagina's zijn afbeeldingen en geen van je modellen leest afbeeldingen.",
+        "budget": "Deze pagina's zijn afbeeldingen en een uitgavenlimiet heeft het lezen gestopt.",
+        "other": "Deze pagina's zijn afbeeldingen en het model is gestopt met antwoorden vóór het einde."
+      },
+      "why": {
+        "too_large": "Dit document is te groot om te worden gelezen.",
+        "empty": "Bragnan heeft geen tekst gevonden in dit document. Als de pagina's afbeeldingen zijn, is het lezen van scans mogelijk uitgeschakeld op deze instantie.",
+        "unreadable": "Dit bestand is beschadigd, beveiligd met een wachtwoord of in een vorm die Bragnan niet leest.",
+        "no_model_sees": "De pagina's van dit document zijn afbeeldingen en geen van je modellen leest afbeeldingen. Kies er een die dat wel doet en lees het opnieuw.",
+        "budget": "De pagina's van dit document zijn afbeeldingen en het lezen ervan overschrijdt een uitgavenlimiet. Verhoog deze of wacht en lees het opnieuw.",
+        "model_failed": "De pagina's van dit document zijn afbeeldingen en het model kon ze niet lezen. Probeer het over een moment opnieuw.",
+        "internal": "Er is iets misgegaan tijdens het lezen van dit document. Probeer het opnieuw."
+      }
     },
     "notes": {
       "title": "Een notitie schrijven",
@@ -2799,6 +2857,13 @@
       "more": "Alles tonen ({count})"
     }
   },
+  "tasksAlone": {
+    "title": "Taken overgelaten aan Bragnan",
+    "about": "Wanneer je een taak aan Bragnan overlaat, doet hij het zelf, zo snel mogelijk of op de vervaldag, en vertelt hij je wanneer je het resultaat kunt lezen. Je markeert de taak zelf als voltooid.",
+    "label": "Taken die ik aan Bragnan overlaat, uitvoeren",
+    "help": "Eén voor één, en maximaal {$tasksAloneADay} in 24 uur. Elk is een verzoek aan je model en telt mee in je budget; wat je goedkeuring nodig heeft, vraagt het nog aan jou. Uitgeschakeld worden ze alleen gemarkeerd als “Voor Bragnan”.",
+    "open": "Mijn taken bekijken"
+  },
   "tasks": {
     "place": "Weergeven",
     "search": "Zoeken",
@@ -2842,6 +2907,47 @@
     "hasReminder": "Je hebt een herinnering",
     "byAgent": "Toegevoegd door Bragnan",
     "assignedToAgent": "Voor Bragnan",
+    "alone": {
+      "label": "Wat Bragnan met deze taak doet",
+      "states": {
+        "marked": "Voor Bragnan",
+        "waiting": "Bragnan zal het doen",
+        "working": "Bragnan is ermee bezig",
+        "asking": "Wacht op jouw antwoord",
+        "review": "Te lezen",
+        "failed": "Niet voltooid",
+        "stopped": "Gestopt"
+      },
+      "about": {
+        "marked": "Deze taak is alleen gemarkeerd: Bragnan begint er niet zelf aan.",
+        "soon": "Bragnan begint zo snel mogelijk.",
+        "due": "Bragnan begint op de vervaldag.",
+        "blocked": "Bragnan begint wanneer de taken waarop het wacht, zijn voltooid.",
+        "proposed": "Bragnan begint wanneer je deze taak accepteert.",
+        "working": "Bragnan is deze taak aan het doen. Je krijgt te horen wanneer je het resultaat kunt lezen.",
+        "asking": "Bragnan heeft een vraag of heeft je goedkeuring nodig voordat het verder gaat.",
+        "review": "Bragnan is klaar. Lees het resultaat en markeer de taak als voltooid.",
+        "failed": "Iets heeft Bragnan gestopt voordat het klaar was.",
+        "stopped": "Bragnan doet deze taak niet meer.",
+        "other": "Bragnan doet deze taak voor {name}."
+      },
+      "why": {
+        "day_limit": "Het wacht: er zijn al {$tasksAloneADay} taken voor jou gestart in de afgelopen 24 uur.",
+        "budget": "Het wacht: je budget is op. Het begint wanneer er weer budget is.",
+        "busy": "Het wacht: het maximaal toegestane aantal van jouw verzoeken is in behandeling.",
+        "changed": "Iemand anders heeft deze taak gewijzigd nadat je hem aan Bragnan had overgelaten. Lees hem opnieuw voordat Bragnan begint.",
+        "role": "Je rol staat Bragnan niet meer toe om zelfstandig te werken."
+      },
+      "read": "Resultaat lezen",
+      "open": "Verzoek openen",
+      "answer": "Antwoorden",
+      "stop": "Stoppen",
+      "notNow": "Niet doen",
+      "begin": "Laat Bragnan het doen",
+      "again": "Opnieuw doen",
+      "retry": "Opnieuw proberen",
+      "done": "Markeren als voltooid"
+    },
     "proposals": {
       "title": "Voorgesteld door Bragnan",
       "intro": "Bragnan heeft deze opgemerkt zonder dat erom gevraagd werd. Ze blijven hier totdat je ze accepteert.",
@@ -2932,6 +3038,20 @@
       "addNamed": "“{name}” toevoegen",
       "percent": "Voortgang in procenten",
       "agentHelp": "Markeert de taak als “Voor Bragnan”, zodat hij deze vindt wanneer je vraagt wat er nog voor hem is. Niets start vanzelf: vraag het wanneer je het gedaan wilt hebben.",
+      "agentAloneHelp": "Bragnan doet deze taak zelfstandig en vertelt je wanneer je het resultaat kunt lezen. Je markeert hem zelf als voltooid.",
+      "agentStart": "Wanneer het begint",
+      "agentStartInfo": "Eén taak tegelijk, zodra de taken waarop het wacht, zijn voltooid.",
+      "agentStarts": {
+        "soon": {
+          "name": "Zo snel mogelijk",
+          "about": "Binnen enkele minuten, wanneer er niets anders voor je wordt gedaan"
+        },
+        "due": {
+          "name": "Op de vervaldag",
+          "about": "Op de geplande tijd, of om {$taskMorning}:00 als het geen tijd heeft"
+        }
+      },
+      "agentNeedsDate": "Geef de taak een vervaldatum om de dag te kiezen.",
       "agentAsk": "Vraag het nu",
       "agentAskHelp": "Bereidt de vraag voor in de chat. Je leest het en verzendt het.",
       "agentRequest": "Werk aan mijn taak “{title}”.",
@@ -2961,7 +3081,9 @@
         "link_added": "heeft een link toegevoegd",
         "link_removed": "heeft een link verwijderd",
         "reminder_added": "heeft een herinnering ingesteld",
-        "repeated": "heeft de volgende toegevoegd"
+        "repeated": "heeft de volgende toegevoegd",
+        "left": "overgelaten aan Bragnan",
+        "stopped": "Bragnan gestopt"
       },
       "fields": {
         "title": "titel",
@@ -3020,7 +3142,9 @@
     "kinds": {
       "task": {
         "reminder": "Herinnering",
-        "assigned": "Aan jou toegewezen"
+        "assigned": "Aan jou toegewezen",
+        "worked": "Resultaat van een taak",
+        "unfinished": "Taak niet voltooid"
       },
       "person": {
         "birthday": "Verjaardag",
@@ -3440,6 +3564,7 @@
       "errors": {
         "missed": "gemist terwijl offline",
         "budget": "maandelijks budget bereikt",
+        "feature_off": "de ochtendbriefing is uitgeschakeld op deze instantie",
         "busy": "vorige uitvoering loopt nog",
         "rate_limited": "te veel uitvoeringen dit uur",
         "paused": "automatisering gepauzeerd",
@@ -3875,6 +4000,15 @@
     "scanInfo": {
       "infected": "Een malwarescan heeft dit bestand gemarkeerd: het kan niet worden geopend, gedownload of gedeeld.",
       "pending": "Het bestand wordt gecontroleerd op malware."
+    },
+    "office": {
+      "sheets": "Bladen",
+      "page": "Voorbeeld van {name}",
+      "rows": "De eerste {shown} van de {total} regels worden getoond. Download het bestand om ze allemaal te zien.",
+      "failed": "Dit bestand kan hier niet worden weergegeven. Download het om het te openen.",
+      "approximate": "Dit voorbeeld is dicht bij het bestand, maar niet exact: lettertypen en pagina-einden kunnen afwijken in Word, Excel of PowerPoint.",
+      "loading": "Bestand wordt gelezen…",
+      "empty": "Dit blad is leeg."
     }
   },
   "storage": {
@@ -4036,7 +4170,8 @@
       "mcp": "Andere app (MCP)",
       "import": "Importeren",
       "learning": "Leren van een verzoek",
-      "teaching": "Voorbeelden schrijven"
+      "teaching": "Voorbeelden schrijven",
+      "task": "Taak overgelaten aan Bragnan"
     },
     "steps": "{count, plural, one {# stap} other {# stappen}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -4921,6 +5056,12 @@
     "signIn": "{email} heeft al een account hier. Meld je aan en accepteer de uitnodiging in Mijn Bragnan, Personen.",
     "otherAccount": "Deze uitnodiging is voor {email}. Meld je af en meld je aan met dat account om deze te accepteren.",
     "create": "Mijn account aanmaken"
+  },
+  "shared": {
+    "title": "Een gedeeld antwoord",
+    "gone": "Deze link werkt niet meer: hij is verlopen of de persoon die hem maakte, heeft hem gestopt.",
+    "when": "Gedeeld op {created}. De link werkt tot {expires}.",
+    "note": "Dit is een kopie van een antwoord geschreven door een AI-assistent. Controleer wat belangrijk is voordat je erop vertrouwt."
   },
   "sso": {
     "title": "Aanmelden met {name}",
@@ -7581,7 +7722,8 @@
     "open": "Voer de installatieassistent uit",
     "why": {
       "search": "Om dingen op te zoeken heeft je assistent een zoekdienst nodig. SearXNG draait op deze server, zonder account of sleutel; de anderen vragen erom.",
-      "memory": "Je assistent vindt wat hij onthoudt op basis van woorden. Met een klein model dat op deze server draait, vindt hij het ook op basis van betekenis: 'mijn verhuurder' vindt 'de eigenaar van het appartement'."
+      "memory": "Je assistent vindt wat hij onthoudt op basis van woorden. Met een klein model dat op deze server draait, vindt hij het ook op basis van betekenis: 'mijn verhuurder' vindt 'de eigenaar van het appartement'.",
+      "browser": "Met een browser opent je assistent pagina's, vult formulieren in en logt voor je in, terwijl je kunt toekijken als je wilt. Voor grote verzoeken hebben de helpers een lichtere browser."
     },
     "recommend": {
       "comfortable": {
@@ -9238,6 +9380,8 @@
       "file_delete": "Bestand verwijderd",
       "file_link_create": "Deellink voor bestand aangemaakt",
       "file_link_revoke": "Deellink ingetrokken",
+      "answer_link_create": "Een link naar een antwoord gemaakt",
+      "answer_link_stop": "Een link naar een antwoord gestopt",
       "file_trash_empty": "Prullenbak geleegd",
       "instance_identity": "Identiteit van de instantie gewijzigd",
       "invitation_accepted": "Uitnodiging geaccepteerd",
@@ -9867,7 +10011,8 @@
       "protocol_error": "De provider van dit model stuurde een antwoord dat niet te begrijpen was. Probeer het opnieuw of kies een ander model.",
       "capability_unsupported": "Dit model kan niet wat het verzoek nodig heeft. Kies een ander model.",
       "model_without_tools": "Dit model kan geen hulpmiddelen gebruiken, en het verzoek heeft die nodig. Kies een ander model.",
-      "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet."
+      "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet.",
+      "empty_response": "Dit model schreef geen antwoord. Probeer het opnieuw of kies een ander model."
     },
     "pictures": {
       "blind": "{model} leest geen afbeeldingen",
@@ -9935,12 +10080,14 @@
       "change_setting": "Wijzig een instelling",
       "confirm_credential": "Bevestig een nieuwe login",
       "create_automation": "Maak een automatisering",
+      "set_morning_brief": "Ochtendbriefing instellen",
       "create_automation_script": "Schrijf een automatiseringsprogramma",
       "create_credential": "Bewaar een nieuwe login",
       "create_reminder": "Stel een herinnering in",
       "create_task": "Maak een taak",
       "delegate": "Delegeer een subtaak",
       "delete_task": "Verwijder een taak",
+      "take_task": "Een taak overnemen om deze alleen uit te voeren",
       "drive_delete": "Verwijder van een schijf",
       "drive_list": "Lijst een schijf",
       "drive_read": "Lees een bestand op een schijf",
@@ -9973,6 +10120,7 @@
       "mail_send": "Verstuur een e-mail",
       "read_file": "Lees een bestand in Bestanden",
       "write_file": "Een tekstbestand schrijven in Bestanden",
+      "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
       "remember": "Iets onthouden",
       "run_code": "Code uitvoeren",
@@ -10024,7 +10172,8 @@
       "computer_act": "Gebruik de muis en het toetsenbord van mijn computer",
       "app_from_answer": "Een app maken van een antwoord",
       "app_page_apis": "De API's bekijken die een app nodig heeft",
-      "app_page_connect": "Een app met een API verbinden"
+      "app_page_connect": "Een app met een API verbinden",
+      "delete_requests": "Verwijder verzoeken"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -10062,12 +10211,14 @@
       "change_setting": "Wijzigt een voorkeur zoals thema, taal of stille uren; nooit beveiliging of machtigingen.",
       "confirm_credential": "Bewaart de nieuwe inloggegevens als de registratie is gelukt, verwijdert ze anders.",
       "create_automation": "Stelt werk in dat op een schema of bij een gebeurtenis wordt uitgevoerd, nadat je het goedkeurt.",
+      "set_morning_brief": "Stelt uw ochtendbriefing in, wijzigt of pauzeert deze, nadat u deze goedkeurt.",
       "create_automation_script": "Schrijft een klein programma voor een automatisering; je keurt het goed voordat het wordt uitgevoerd.",
       "create_credential": "Maakt een sterk wachtwoord voor een nieuw account en bewaart het in je kluis.",
       "create_reminder": "Herinnert je aan iets op een bepaald tijdstip, eenmalig of regelmatig.",
       "create_task": "Voegt een taak toe, met een datum, prioriteit, lijst of herinnering.",
       "delegate": "Geeft een deel van het werk aan een helper, met dezelfde machtigingen.",
       "delete_task": "Verwijdert een taak en zijn subtaken definitief.",
+      "take_task": "Start automatisch een van je taken, nadat je deze goedkeurt.",
       "drive_delete": "Verwijdert een bestand of map van een drive; vraagt elke keer om bevestiging.",
       "drive_list": "Toont je verbonden drives en wat hun mappen bevatten.",
       "drive_read": "Leest de tekst van een bestand dat in een drive is opgeslagen.",
@@ -10100,6 +10251,7 @@
       "mail_send": "Verzendt een e-mail vanaf je account, nadat je deze goedkeurt.",
       "read_file": "Leest de tekst van een van je bestanden.",
       "write_file": "Schrijft een tekstbestand in je Bestanden, of wijzigt er een.",
+      "write_office_file": "Schrijft een Word-, Excel- of PowerPoint-bestand in je Bestanden.",
       "recall": "Doorzoekt wat het onthoudt en je documenten.",
       "remember": "Bewaart een feit, een voorkeur of een beslissing over jou of mensen die je kent.",
       "run_code": "Voert een kort programma uit om te berekenen of te converteren, geïsoleerd en offline.",
@@ -10151,7 +10303,8 @@
       "computer_act": "Drukt, schrijft en scrollt op het scherm van je computer, wanneer je het daar hebt toegestaan.",
       "app_from_answer": "Zet een antwoord met instellingen of knoppen om in een app van jou.",
       "app_page_apis": "Kijkt welke API's jouw apps nodig hebben en welke van jouw verbindingen passen.",
-      "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt."
+      "app_page_connect": "Kiest welke van jouw API-verbindingen een app gebruikt.",
+      "delete_requests": "Verwijdert eerdere verzoeken die je kiest, samen met hun antwoorden."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -10189,12 +10342,14 @@
       "change_setting": "Wijzigt een van jouw voorkeuren wanneer je erom vraagt: thema, taal, tijdzone, naam, stem, meldingen, stille uren, afbeeldingen van de browser. Wat jouw account beschermt, jouw wachtwoord en deze machtigingen kunnen nooit op deze manier worden gewijzigd.",
       "confirm_credential": "Geeft aan hoe een registratie is verlopen: de nieuwe inloggegevens blijven in jouw kluis als het is gelukt en worden verwijderd als de site het heeft geweigerd.",
       "create_automation": "Stelt iets in dat zonder jou gebeurt: op een schema, eenmalig op een datum, wanneer een taak wordt aangemaakt, voltooid of toegewezen, of wanneer er iets gebeurt in een service die je hebt verbonden. Het kan dan Bragnan iets vragen, een taak toevoegen of je een melding sturen. Je keurt elke automatisering goed voordat deze start.",
+      "set_morning_brief": "Stelt de tijd en de dagen van uw ochtendbriefing in, waar hij naar kijkt (agenda, taken, herinneringen, e-mail, de inbox van Bragnan) en wat u nog meer wilt, of pauzeert hem. Er is er één per persoon. U keurt elke wijziging goed voordat deze van toepassing is, en elke brief is een verzoek aan uw model. Het verwijdert nooit uw brief of de geschiedenis ervan: u doet dat op het scherm ervan.",
       "create_automation_script": "Schrijft een klein programma dat iets voor je in de gaten houdt, zoals een prijs, een voorraad of nieuwe vacatures, en dat automatisch volgens een schema draait. Het draait geïsoleerd en bereikt alleen de vermelde sites. Jij leest het programma en keurt het goed voordat het ooit draait.",
       "create_credential": "Bereidt een nieuw account op een site voor: maakt een sterk wachtwoord op de server en bewaart de inloggegevens in jouw kluis. Het model ziet het wachtwoord nooit; het kan het alleen op die site laten invullen.",
       "create_reminder": "Herinnert je aan iets op het door jou opgegeven tijdstip, eenmalig of elke dag, weekdag, week of maand. Het verschijnt onder Herinneringen en op jouw telefoon en chats wanneer deze zijn verbonden.",
       "create_task": "Voegt een taak voor je toe, met notities, een datum, een prioriteit, een lijst, labels, een herinnering of een bovenliggende taak. Een taak waar je niet om hebt gevraagd, wordt alleen voorgesteld: deze wacht in jouw inbox totdat je deze accepteert.",
       "delegate": "Geeft een onafhankelijk deel van een grotere taak aan een helper om er apart aan te werken. De helper heeft dezelfde machtigingen, nooit meer, en kan je niet vragen om iets goed te keuren.",
       "delete_task": "Verwijdert een taak en de bijbehorende subtaken definitief: ze kunnen niet worden teruggehaald. Een taak als geannuleerd markeren, behoudt deze in plaats daarvan.",
+      "take_task": "Neemt een van je taken over om deze zelfstandig uit te voeren, zo snel mogelijk of op de vervaldag. Je keurt elke taak goed voordat deze wordt overgenomen. Elke taak is een verzoek aan je model en telt mee in je budget; wat onderweg je goedkeuring nodig heeft, wordt nog aan je gevraagd. Het markeert de taak nooit als voltooid: je leest eerst het resultaat. Een automatisering of een taak die alleen wordt uitgevoerd, kan geen andere taak overnemen.",
       "drive_delete": "Verwijdert een bestand of map van een aangesloten schijf. Google Drive, OneDrive en Dropbox bewaren het in hun prullenbak; WebDAV, Nextcloud en S3 verwijderen het definitief. Het vraagt je elke keer.",
       "drive_list": "Toont de schijven die je hebt aangesloten (Google Drive, OneDrive, Dropbox, WebDAV of Nextcloud, S3) en wat de mappen bevatten: namen en groottes, niet de inhoud van de bestanden.",
       "drive_read": "Leest de tekst van een bestand dat is opgeslagen op een aangesloten schijf, in meerdere delen wanneer het lang is. Alleen tekstbestanden (platte tekst, Markdown, CSV, JSON, code), geen afbeeldingen, PDF's of kantoordocumenten.",
@@ -10225,8 +10380,9 @@
       "mail_read": "Leest één e-mail uit jouw mailbox: afzender, ontvangers, datum, onderwerp, tekst en de namen van de bijlagen. Het blijft ongelezen voor jou.",
       "mail_search": "Doorzoekt jouw inbox of een andere map van jouw mailbox, op afzender, woorden of data, nieuwste eerst. Geeft de datum, afzender en onderwerp van elke e-mail; niets wordt als gelezen gemarkeerd.",
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van jouw e-mailaccounts. Je ziet elk bericht en keurt het goed voordat het wordt verzonden.",
-      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden is opgeslagen, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Geen afbeeldingen, noch de plaatjes van gescande pagina's.",
+      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden staat, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat ze zeggen, maximaal {$scanPages} pagina's, tenzij de beheerder het heeft uitgeschakeld.",
       "write_file": "Schrijft een tekstbestand in je Bestanden (notities, Markdown, code, CSV, instellingen), of wijzigt een bestaand bestand, geheel of enkele passages. Elke wijziging is een nieuwe versie: de vorige wordt bewaard en je kunt er in Bestanden naar terugkeren. Het wijzigt nooit een bestand dat je via een link hebt gedeeld, een bestand in de prullenbak, of een bestand dat is gewijzigd sinds het werd gelezen. Niet voor PDF, office-documenten of afbeeldingen.",
+      "write_office_file": "Schrijft een Word-document, een Excel-werkmap of een PowerPoint-presentatie in je Bestanden, op deze server: er wordt niets naar elders gestuurd. De grafieken en formules kunnen later worden gewijzigd. Het gebruikt alleen afbeeldingen uit je Bestanden en weigert formules die een website, een ander bestand of een programma zouden bereiken. Het overschrijft alleen een bestand dat het zelf heeft geschreven, als een nieuwe versie: een van jouw bestanden wordt nooit overschreven.",
       "recall": "Doorzoekt wat het over jou onthoudt en de documenten die je het hebt gegeven, om te antwoorden met wat je het al hebt verteld. Elk resultaat komt met zijn bron.",
       "remember": "Bewaart een blijvend feit, voorkeur, beslissing of manier van doen, over jou of mensen die je kent. Een nieuwe waarde vervangt de oude, zoals een nieuwe stad. Wachtwoorden, kaartnummers en andere geheimen worden hier nooit bewaard, en je kunt alles in Herinnering corrigeren of wissen.",
       "run_code": "Voert een kort programma uit (Python, Node.js of Bash) om gegevens te berekenen, converteren of analyseren. Het is geïsoleerd: geen internet, geen toegang tot jouw bestanden behalve die eraan worden gegeven, en er wordt niets bewaard.",
@@ -10278,7 +10434,8 @@
       "computer_act": "Gebruikt de muis en het toetsenbord van je computer in het voorste venster, één ding tegelijk: drukt op een knop, vult een veld in, typt, drukt op toetsen, scrollt. Het kijkt na elke handeling naar het scherm. Alleen als je het op die computer hebt toegestaan. Het vraagt altijd: je ja, op de computer of in Bragnan, geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor dat verzoek doet. Wat je zelf met deze programma's deed, kan het ook: verzenden, kopen of verwijderen. Een balk op het scherm geeft aan wanneer het werkt, en stopt het; het verplaatsen van de muis stopt het ook. Het schrijft nooit in een wachtwoordveld, en blijft weg van de wachtwoordbeheerders die het kent, terminals, de vragen van je systeem en Bragnan zelf.",
       "app_from_answer": "Bewaart een eerder antwoord van het gesprek woord voor woord als pagina van een app, wanneer je erom vraagt. Het is een concept dat alleen jij ziet: voor het installeren wordt eerst je toestemming gevraagd, en je sleutels staan er nooit in.",
       "app_page_apis": "Geeft een lijst van de API's die de pagina's van je geïnstalleerde apps lezen of waarnaar ze versturen, wat ze daar vragen, en je verbindingen met dezelfde API's. Het ziet je sleutels nooit en verandert niets.",
-      "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen."
+      "app_page_connect": "Stelt een geïnstalleerde app in met een van je eigen verbindingen, alleen met de API waarvoor die app is gemaakt. Je keurt het eerst goed, tenzij je anders hebt besloten; je sleutel blijft in je kluis, en je kunt op het scherm van de app een andere verbinding kiezen.",
+      "delete_requests": "Verwijdert de verzoeken die je vraagt te verwijderen, bijvoorbeeld de kopieën van een verzoek dat je meerdere keren hebt verzonden, elk met het antwoord en de stappen. Dit is definitief en het toont je eerst de lijst. Wat ze hebben gemaakt, zoals bestanden of taken, en jouw herinneringen blijven behouden. Het kan het verzoek waarmee het bezig is niet verwijderen, noch een verzoek dat nog in behandeling is."
     }
   },
   "notFound": {
@@ -10311,6 +10468,8 @@
     "listHint": "Eén per regel.",
     "noLimit": "0 betekent geen limiet.",
     "range": "Tussen {min} en {max}.",
+    "suits": "Aanbevolen voor deze server: {value}.",
+    "overSuits": "Deze server kan trager worden: voor zijn geheugen en processors wordt {value} aanbevolen.",
     "default": "Standaard: {value}.",
     "errors": {
       "required": "Vul dit in.",
@@ -11069,11 +11228,19 @@
         "about": "De browser waarmee de assistent webpagina's opent. De anderen worden niet op de server bewaard.",
         "engine": "Browser",
         "engine_auto": "Automatisch: de aanbevolen voor deze server",
-        "engine_full": "Volledige browser",
-        "engine_light": "Lichte browser",
+        "engine_full": "Volledige browser (Chromium)",
+        "engine_light": "Lichte browser (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Alleen tekst",
+        "engine_text": "Alleen tekst (Lightpanda)",
         "engine_own": "Jouw eigen browser"
+      },
+      "helpers_browser": {
+        "name": "Browser van de helpers",
+        "about": "Voor grote verzoeken geeft de assistent delen van het werk aan helpers die tegelijk zoeken en lezen. Een lichte browser per helper houdt de server ontspannen.",
+        "engine": "Browser",
+        "engine_text": "Alleen tekst (Lightpanda)",
+        "engine_light": "Lichte browser (Chromium)",
+        "engine_same": "Hetzelfde als de assistent"
       },
       "own_browser": {
         "name": "Jouw eigen browser",
@@ -11131,6 +11298,30 @@
         "build_work_mb": "Schijfruimte van een build",
         "build_work_mbHint": "Leeggemaakt wanneer de build eindigt."
       },
+      "feature_openai_api": {
+        "name": "Andere programma's praten met Bragnan als met een model",
+        "about": "Een adres dat spreekt zoals OpenAI dat doet: een editor, een chat-app of een script gemaakt voor een model stuurt zijn berichten naar Bragnan, die antwoordt met wat het weet en kan. Elk programma heeft een API-token nodig van de persoon voor wie het handelt.",
+        "value_on": "Aan: elke persoon kan een programma een API-token geven",
+        "value_off": "Uit: het adres antwoordt niet"
+      },
+      "feature_answer_links": {
+        "name": "Een antwoord delen via link",
+        "about": "Een knop naast elk antwoord maakt een link die een kopie toont van het antwoord of van het hele gesprek, voor iedereen die de link heeft, zonder account. Hiervoor is een rol nodig die delen via link toestaat.",
+        "value_on": "Aan: mensen wier rol het toestaat, kunnen links maken",
+        "value_off": "Uit: er wordt geen link gemaakt en bestaande links openen niets"
+      },
+      "feature_read_scans": {
+        "name": "Scans en foto's lezen",
+        "about": "Gescande pagina's en foto's van tekst bevatten geen tekst in het bestand: een model dat afbeeldingen ziet, schrijft op wat er staat, pagina voor pagina. Het is een model dat elke persoon al heeft, op deze server of bij een provider, en het telt mee in hun uitgavenlimieten.",
+        "value_on": "Aan: scans en foto's worden gelezen",
+        "value_off": "Uit: alleen documenten die tekst bevatten worden gelezen"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- en PowerPoint-bestanden",
+        "about": "Bragnan schrijft Word-documenten, Excel-werkmappen en PowerPoint-presentaties in de Bestanden van de persoon die erom vraagt, op deze server en zonder de sandbox. Uitgeschakeld blijven reeds geschreven bestanden behouden en worden nog steeds getoond in Bestanden.",
+        "value_on": "Aan: mensen kunnen erom vragen",
+        "value_off": "Uit: Bragnan schrijft alleen tekstbestanden"
+      },
       "home_layout": {
         "name": "Indeling van het startscherm",
         "about": "Hoe het startscherm is ingedeeld, voor wie niets heeft gekozen.",
@@ -11141,6 +11332,18 @@
         "value_workbench": "Werkbank: je verzoeken, dan het gesprek in korte bubbels. Aan de rechterkant wat Bragnan nu doet, en onder een lijn het volledige antwoord.",
         "value_workbench-flow": "Werkbank, in één geheel: hetzelfde als Werkbank, zonder de lijnen: het gesprek en het antwoord zijn één pagina.",
         "value_focus": "Lezen: één groot antwoord en niets anders. Je verzoeken zitten achter een knop boven het berichtvenster."
+      },
+      "feature_morning_brief": {
+        "name": "Ochtendbriefing",
+        "about": "Elke persoon kan een samenvatting van hun dag vragen, op het tijdstip dat zij kiezen. Er wordt niets verzonden naar iemand die het niet heeft ingeschakeld.",
+        "value_on": "Aan: elke persoon kan zijn eigen inschakelen in Mijn Bragnan, Ochtendbriefing",
+        "value_off": "Uit: niemand ontvangt er een, en degenen die zijn ingesteld wachten"
+      },
+      "feature_tasks_alone": {
+        "name": "Taken alleen uitvoeren",
+        "about": "De assistent start zelfstandig de taken die mensen aan hem overlaten, één voor één per persoon, en vertelt hen wanneer ze het resultaat kunnen lezen.",
+        "value_on": "Aan: een taak overgelaten aan Bragnan wordt uitgevoerd zonder opnieuw te vragen",
+        "value_off": "Uit: een taak kan alleen worden gemarkeerd voor Bragnan, en er start niets vanzelf"
       }
     },
     "amounts": {
@@ -11157,6 +11360,10 @@
     "models": {
       "title": "Wanneer een model niet antwoordt",
       "intro": "Een provider kan tijdelijk overbelast of onbereikbaar zijn. Bragnan probeert het dan opnieuw, elke keer iets langer wachtend, en laat een ander model het overnemen als er niets komt. De persoon ziet het elke keer."
+    },
+    "requests": {
+      "title": "Wat één verzoek mag gebruiken",
+      "intro": "Een verzoek dat een van deze limieten bereikt, pauzeert met wat het heeft gevonden en vraagt hoe verder te gaan. Het zijn geen geldbedragen: die staan in {tab}."
     },
     "updates": {
       "title": "Hoe updates binnenkomen"
@@ -11520,6 +11727,46 @@
       "both": "Tot {amount}, voor {time}",
       "budgetAbout": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Druk om te wijzigen.",
       "budgetRemove": "Zonder eigen budget"
+    }
+  },
+  "features": {
+    "title": "Wat deze Bragnan kan doen",
+    "intro": "Alles wat voor iedereen hier aan- of uitgezet kan worden. Wat je uitzet verdwijnt voor iedereen, en de gegevens blijven bewaard. Bragnan weet wat uit staat en stelt het voor wanneer een verzoek het nodig heeft.",
+    "search": "Zoek een functie",
+    "none": "Geen functie komt overeen.",
+    "filter": "Toon",
+    "all": "Alle",
+    "on": "Aan",
+    "off": "Uit",
+    "details": "Instellingen",
+    "setUp": "Instellen",
+    "experimental": "Experimenteel",
+    "experimentalInfo": "De mensen die Bragnan maken hebben het nog niet echt kunnen proberen. Het staat uit totdat jij het wilt. Vertel hen wat je ziet.",
+    "sensitive": "Gevoelig",
+    "sensitiveInfo": "Het opent een weg naar binnen, of laat iets naar buiten. Bragnan zet het nooit aan vanuit een gesprek: jij doet dat, hier.",
+    "turnedOn": "{name}: aan",
+    "turnedOff": "{name}: uit",
+    "groups": {
+      "web": "Op het web",
+      "work": "Om te werken en dingen te maken",
+      "voice": "Stem",
+      "share": "Om te delen",
+      "access": "Vanuit andere programma's"
+    },
+    "fixed": {
+      "elsewhere": "Het wordt op een eigen scherm ingesteld.",
+      "no_sandbox": "Het heeft de code sandbox nodig, die deze server nog niet heeft.",
+      "not_offered": "De code sandbox van deze server biedt het nog niet aan.",
+      "server": "Wie deze server beheert, beslist erover.",
+      "role": "Je rol staat niet toe dat je het wijzigt."
+    },
+    "voice": {
+      "name": "Spraak op deze server",
+      "about": "Wat mensen zeggen en wat wordt voorgelezen blijft op deze server, in plaats van via hun browser te gaan. Spraak werkt zonder dit."
+    },
+    "openai_api": {
+      "how": "Kies in het programma een “OpenAI-compatibele” dienst, geef dan dit adres, het model {model} en een API-token.",
+      "token": "Maak een API-token"
     }
   },
   "kits": {
@@ -12216,5 +12463,64 @@
       "intro": "Bragnan is gratis en open source. Als je er iets aan hebt, kun je eenmalig of elke maand doneren via GitHub Sponsors, aan NDNCI, de organisatie die het maakt.",
       "open": "Steunen op GitHub"
     }
+  },
+  "message": {
+    "options": "Opties voor dit bericht",
+    "delete": "Verwijderen",
+    "sure": "Dit verzoek verwijderen?",
+    "about": "Jouw bericht, het antwoord en de stappen worden definitief verwijderd. Wat het heeft gemaakt, zoals bestanden of taken, en wat ik ervan onthoud, blijft behouden.",
+    "working": "Stop het voordat je het verwijdert.",
+    "deleted": "Het verzoek is verwijderd."
+  },
+  "brief": {
+    "title": "Ochtendbriefing",
+    "intro": "Op het tijdstip dat u kiest, kijkt Bragnan naar wat u aanvinkt en vertelt u wat er vandaag toe doet. Het komt in uw inbox, en op uw telefoon en chats wanneer ze zijn verbonden.",
+    "state": {
+      "on": "Aan",
+      "paused": "Gepauzeerd",
+      "off": "Uit"
+    },
+    "send": "Stuur mij de brief",
+    "next": "Volgende: {when}",
+    "pausedHint": "Er wordt niets verzonden totdat u het weer inschakelt.",
+    "time": "Tijd",
+    "timeHint": "In de tijdzone van uw profiel.",
+    "days": "Dagen",
+    "reads": "Waar het naar kijkt",
+    "readsHint": "Het leest alleen: het verandert niets, verzendt niets en antwoordt niemand.",
+    "sources": {
+      "calendar": {
+        "name": "Agenda",
+        "about": "Vandaag, en wat u moet voorbereiden voor morgen"
+      },
+      "tasks": {
+        "name": "Taken",
+        "about": "Die te laat zijn of vandaag moeten worden afgerond"
+      },
+      "reminders": {
+        "name": "Herinneringen",
+        "about": "Die van vandaag"
+      },
+      "mail": {
+        "name": "E-mail",
+        "about": "Wat sinds gisteren is binnengekomen en wacht op iets van u"
+      },
+      "inbox": {
+        "name": "Inbox van Bragnan",
+        "about": "Wat u nog niet heeft gelezen"
+      }
+    },
+    "noMail": "Verbind eerst een e-mailaccount, in Mijn Bragnan, E-mail",
+    "words": "Iets meer",
+    "wordsHint": "In uw eigen woorden. Het wordt elke keer gevraagd.",
+    "wordsExample": "Het weer in Lyon, en het nieuws over elektrische fietsen",
+    "cost": "Elke brief is een verzoek aan uw model en telt mee in uw budget.",
+    "turnOn": "Inschakelen",
+    "turnedOn": "Uw ochtendbriefing is ingeschakeld",
+    "sendNow": "Stuur er nu een",
+    "sentNow": "Jouw brief wordt geschreven. Hij komt in jouw inbox.",
+    "history": "Bekijk de vorige",
+    "remove": "Verwijderen",
+    "removeConfirm": "Jouw ochtendbriefing en de geschiedenis ervan verwijderen? Je kunt op elk moment een nieuwe instellen."
   }
 }

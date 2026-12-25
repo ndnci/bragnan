@@ -16,10 +16,11 @@ import {
 } from "@bragnan/client/views";
 import { IconCheck, IconExternalLink, IconFile, IconMinus, IconPlus, IconSend } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useLayoutEffect, useState } from "react";
+import { useContext, useLayoutEffect, useState } from "react";
 import { useUi } from "@/lib/store";
 import { DisabledReason } from "../../Explain";
 import { webPicture } from "../../pictures/Picture";
+import { Outside } from "../outside";
 import { Came, useSend } from "../useSend";
 import { FactList } from "./figures";
 import { chartColor, Frame, Line, Prose, Tag, useAnswer, useWrite } from "./parts";
@@ -106,10 +107,13 @@ function Card({ at, item, picture }: { at: number; item: CardData; picture: bool
 /** Its place is kept from the start, and stays when there is no picture: nothing moves when it comes. */
 function Thumbnail({ item }: { item: CardData }) {
   const { id } = useAnswer();
+  const outside = useContext(Outside);
   const [gone, setGone] = useState(false);
-  const src = item.picture
-    ? `/api/v1/files/${item.picture}/picture`
-    : item.image && id && webPicture(id, item.image);
+  const src = outside
+    ? null
+    : item.picture
+      ? `/api/v1/files/${item.picture}/picture`
+      : item.image && id && webPicture(id, item.image);
   return (
     <div className="view-card-picture" style={{ color: chartColor(chartColorOf(item.title)) }}>
       {src && !gone ? (
@@ -136,6 +140,7 @@ function Action({
   const t = useTranslations("views");
   const { ask, asking } = useAnswer();
   const openFile = useUi((s) => s.openFile);
+  const outside = useContext(Outside);
   const look = { size: "compact-sm", variant: first ? "light" : "subtle", color: "accent" } as const;
   if (action.say) {
     const say = action.say;
@@ -172,6 +177,7 @@ function Action({
       </Button>
     );
   const file = action.file!;
+  if (outside) return null;
   return (
     <Button {...look} leftSection={<IconFile size={13} aria-hidden="true" />} onClick={() => openFile(file)}>
       {action.label}

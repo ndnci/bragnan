@@ -545,6 +545,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/features": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listInstanceFeatures"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/features/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Turns a feature on or off for everyone, wherever its switch is. 409 when it has none, or when it is not the
+         *     administrator's to move (`fixed` says why).
+         */
+        put: operations["setInstanceFeature"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/github": {
         parameters: {
             query?: never;
@@ -4976,6 +5012,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/answer-links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAnswerLinks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/answer-links/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stops a link: it opens nothing any more, and what it showed is deleted. */
+        delete: operations["stopAnswerLink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/avatar": {
         parameters: {
             query?: never;
@@ -4988,6 +5057,24 @@ export interface paths {
         put: operations["setAvatar"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMorningBrief"];
+        /** Sets the brief up or changes it; it is on afterwards. */
+        put: operations["setMorningBrief"];
+        post?: never;
+        /** Removes the brief and its history. */
+        delete: operations["removeMorningBrief"];
         options?: never;
         head?: never;
         patch?: never;
@@ -5067,6 +5154,28 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["acceptMyInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/layouts/suggest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Asks the assistant which arrangements of the home screen suit what the person describes: a request of its
+         *     own, private, without a tool, that knows nothing of the person and changes nothing. Its answer is a list, one
+         *     line per arrangement: `- identifier: why it suits`, of `contracts/layouts.json`. Follow it, stop it and pay
+         *     for it as for any other; it is in no list, and deleted like private requests are.
+         */
+        post: operations["suggestLayouts"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6280,6 +6389,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/openai/chat/completions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The answer of the assistant to the last message, whole or as it is written (`stream`), as OpenAI writes it. The
+         *     only model is `bragnan`. Functions and pictures are refused; the other options of a model change nothing.
+         */
+        post: operations["openaiChatCompletions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/openai/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["openaiModels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/people": {
         parameters: {
             query?: never;
@@ -7122,7 +7267,11 @@ export interface paths {
         get: operations["getRun"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Deletes a request that is over, for good, with its answer and its steps. What it made, what was remembered from
+         *     it and what it cost stay.
+         */
+        delete: operations["deleteRun"];
         options?: never;
         head?: never;
         patch?: never;
@@ -7370,6 +7519,26 @@ export interface paths {
         patch: operations["setRunLimits"];
         trace?: never;
     };
+    "/api/v1/runs/{id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Makes a link to the answer of a request, or to its whole conversation. It shows a copy made now, to anyone who has
+         *     it, until it expires or is stopped.
+         */
+        post: operations["shareAnswer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/live": {
         parameters: {
             query?: never;
@@ -7458,6 +7627,26 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["resumeRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Takes up again a request that failed: the same one, with what it had already found. Nothing is added to
+         *     its conversation.
+         */
+        post: operations["retryRun"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7590,6 +7779,23 @@ export interface paths {
         get: operations["downloadSharedFile"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: what the link of this token shows. */
+        post: operations["openSharedAnswer"];
         delete?: never;
         options?: never;
         head?: never;
@@ -9978,6 +10184,31 @@ export interface components {
             html: string;
             markdown: string;
         };
+        /** @description A link to an answer, for the person who made it. */
+        AnswerLink: {
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: int32
+             * @description How many questions and answers it shows.
+             */
+            exchanges: number;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int32
+             * @description How many times it was opened.
+             */
+            opened: number;
+            /**
+             * Format: uuid
+             * @description The request whose answer it shows.
+             */
+            run_id: string;
+            title: string;
+        };
         AnswerProposal: {
             /** @description `false`: it goes on as before, and is never proposed again. */
             accept: boolean;
@@ -10858,7 +11089,8 @@ export interface components {
             next_run_at?: string | null;
             /**
              * @description `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
-             *     something), each with its messages in a subject of its own (ADR-0068).
+             *     something), each with its messages in a subject of its own (ADR-0068); `brief`: what matters
+             *     today (ADR-0159), set with `/me/brief`.
              */
             purpose: string;
             /** Format: date-time */
@@ -11219,6 +11451,13 @@ export interface components {
             /** Format: int64 */
             unpriced_calls: number;
         };
+        /** @enum {string} */
+        BriefDay: "MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU";
+        /**
+         * @description What the brief looks at.
+         * @enum {string}
+         */
+        BriefSource: "calendar" | "tasks" | "reminders" | "mail" | "inbox";
         /**
          * @description What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of
          *     the picture (CSS pixels of the page's viewport).
@@ -12348,6 +12587,11 @@ export interface components {
             kind: string;
             name: string;
         };
+        CreatedAnswerLink: {
+            link: components["schemas"]["AnswerLink"];
+            /** @description The address to give, shown once. */
+            url: string;
+        };
         CreatedApiToken: components["schemas"]["ApiToken"] & {
             /** @description Shown this once; send it as `Authorization: Bearer <token>`. */
             token: string;
@@ -12800,6 +13044,11 @@ export interface components {
              */
             accept: boolean;
         };
+        /**
+         * @description Why a feature is not turned on or off from the list.
+         * @enum {string}
+         */
+        FeatureFixed: "elsewhere" | "no_sandbox" | "not_offered" | "server" | "role";
         /** @description A request to the administrators. */
         FeatureRequest: {
             /** Format: date-time */
@@ -13667,6 +13916,23 @@ export interface components {
              */
             sign_in_paths: string[];
         };
+        InstanceFeature: {
+            /** @description It could not be tried for real by those who made it. */
+            experimental: boolean;
+            fixed?: components["schemas"]["FeatureFixed"] | null;
+            /** @description The part of the list it is in: `web`, `work`, `voice` or `access`. */
+            group: string;
+            /** @description One of `contracts/features.json`. */
+            id: string;
+            on: boolean;
+            /** @description The section of Administration that has its details. */
+            section: string;
+            /** @description It opens a way in, or lets something out. */
+            sensitive: boolean;
+        };
+        InstanceFeatureInput: {
+            on: boolean;
+        };
         /** @description The server is about to stop: what is under way finishes, and nothing else starts. */
         InstanceMaintenance: {
             /** @description `update`, `restart` (Bragnan) or `reboot` (the server itself). */
@@ -13700,6 +13966,11 @@ export interface components {
              */
             min?: number | null;
             name: string;
+            /**
+             * Format: double
+             * @description The number that suits this server, where its size matters: more is accepted.
+             */
+            recommended?: number | null;
             required: boolean;
             /** @description For a secret: one is set. */
             set: boolean;
@@ -13965,6 +14236,11 @@ export interface components {
             /** Format: uuid */
             workspace_id?: string | null;
         };
+        /**
+         * @description The screen an arrangement is looked for.
+         * @enum {string}
+         */
+        LayoutScreen: "wide" | "phone";
         /** @description What changes in what a request may use; what is left out stays. */
         LimitsRequest: {
             /**
@@ -14656,6 +14932,8 @@ export interface components {
         };
         MeDto: {
             agent?: components["schemas"]["AgentDto"] | null;
+            /** @description What this instance offers, among the features with a switch of their own (ADR-0157). */
+            features: string[];
             /** @description The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`. */
             home_layout: string;
             /**
@@ -15033,6 +15311,27 @@ export interface components {
              */
             examples: number;
         };
+        MorningBrief: {
+            /**
+             * Format: uuid
+             * @description The automation it is: its history, its pause and "run now" are there.
+             */
+            automation_id: string;
+            days: components["schemas"]["BriefDay"][];
+            /** Format: date-time */
+            last_at?: string | null;
+            /** Format: date-time */
+            next_at?: string | null;
+            /** @description Not paused. */
+            on: boolean;
+            reads: components["schemas"]["BriefSource"][];
+            time: string;
+            timezone: string;
+            words?: string | null;
+        };
+        MyMorningBrief: {
+            brief?: components["schemas"]["MorningBrief"] | null;
+        };
         /** @description The role of the person of the transaction. */
         MyRole: components["schemas"]["RoleLimits"] & {
             capabilities: string[];
@@ -15062,6 +15361,15 @@ export interface components {
             port?: number;
             /** @description The account on the old server. */
             user: string;
+        };
+        NewAnswerLink: {
+            /**
+             * Format: int64
+             * @description 1 to 2160 hours (90 days).
+             */
+            expires_in_hours: number;
+            /** @description Every question and answer of its conversation (the last 100), rather than this answer alone. */
+            whole?: boolean;
         };
         /** @description A saved login the automation may use without asking, on one site (ADR-0043). */
         NewAutomationSignIn: {
@@ -15163,6 +15471,15 @@ export interface components {
             invitation: components["schemas"]["Invitation"];
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
+        };
+        /** @description What a person chooses. */
+        NewMorningBrief: {
+            days: components["schemas"]["BriefDay"][];
+            reads: components["schemas"]["BriefSource"][];
+            /** @description `HH:MM`, in the time zone of the profile. */
+            time: string;
+            /** @description Something more to ask, in their own words. */
+            words?: string | null;
         };
         /** @description What a person asks for. */
         NewOwnAddress: {
@@ -16785,6 +17102,15 @@ export interface components {
             /** @description Your password, when the sign-in is not recent (`needs_password`). */
             password?: string | null;
         };
+        /** @description How a request that failed is tried again. */
+        RetryRequest: {
+            model?: components["schemas"]["ChosenModelRequest"] | null;
+            /**
+             * Format: uuid
+             * @description The space the person is working in, whose setting says whether a model may be chosen.
+             */
+            workspace_id?: string | null;
+        };
         Robot: {
             /** Format: date-time */
             created_at: string;
@@ -17159,6 +17485,8 @@ export interface components {
             disk_mb: number;
             /** @description Pages can be watched, photographed and taken over. */
             draws: boolean;
+            /** @description The one the helpers of a request have, when it is not that of their request (ADR-0161). */
+            helpers: boolean;
             /** @description `full`, `light`, `chrome`, `text` or `own`. */
             id: string;
             image: components["schemas"]["SandboxBuildImage"];
@@ -17793,6 +18121,25 @@ export interface components {
              */
             workspace_id?: string | null;
         };
+        /** @description What a link shows. */
+        SharedAnswer: {
+            /** Format: date-time */
+            created_at: string;
+            exchanges: components["schemas"]["SharedExchange"][];
+            /** Format: date-time */
+            expires_at: string;
+            /** @description The language of whoever made it. */
+            locale: string;
+            title: string;
+        };
+        SharedAnswerToken: {
+            token: string;
+        };
+        SharedExchange: {
+            /** @description Markdown, with its views: charts, tables, cards. */
+            answer: string;
+            question: string;
+        };
         ShippedSkill: {
             category: string;
             /** @description In English; the interface translates the skills it knows. */
@@ -18253,6 +18600,12 @@ export interface components {
         Subscriptions: {
             chatgpt: components["schemas"]["ChatgptPlanInfo"];
             openrouter: components["schemas"]["OpenRouterConnectInfo"];
+        };
+        SuggestLayoutsRequest: {
+            /** @description How the person would like their home screen, in their own words. */
+            question: string;
+            /** @description The screen it is for. */
+            screen?: components["schemas"]["LayoutScreen"];
         };
         /** @description A column of a table, from its first rows. */
         TableColumn: {
@@ -20967,6 +21320,82 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listInstanceFeatures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceFeature"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setInstanceFeature: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstanceFeatureInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceFeature"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -32471,6 +32900,55 @@ export interface operations {
             };
         };
     };
+    listAnswerLinks: {
+        parameters: {
+            query?: {
+                /** @description Only those of this request. */
+                run?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnswerLink"][];
+                };
+            };
+        };
+    };
+    stopAnswerLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setAvatar: {
         parameters: {
             query?: never;
@@ -32499,6 +32977,81 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Problem"];
                 };
+            };
+        };
+    };
+    getMorningBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyMorningBrief"];
+                };
+            };
+        };
+    };
+    setMorningBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewMorningBrief"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MorningBrief"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeMorningBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -32634,6 +33187,53 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    suggestLayouts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuggestLayoutsRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35358,6 +35958,68 @@ export interface operations {
             };
         };
     };
+    openaiChatCompletions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `model`, `messages` and `stream`, as OpenAI writes them */
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description The answer, or its pieces as server-sent events */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Something of the request is not possible here */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description An administrator has not turned it on, or another model was asked for */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    openaiModels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The list of models, as OpenAI writes it: `bragnan` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description An administrator has not turned it on */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     listPeople: {
         parameters: {
             query?: {
@@ -37341,6 +38003,41 @@ export interface operations {
             };
         };
     };
+    deleteRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     copyAnswer: {
         parameters: {
             query?: never;
@@ -37840,6 +38537,63 @@ export interface operations {
             };
         };
     };
+    shareAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewAnswerLink"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedAnswerLink"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     settleLiveView: {
         parameters: {
             query?: never;
@@ -38058,6 +38812,63 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    retryRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -38380,6 +39191,45 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openSharedAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SharedAnswerToken"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedAnswer"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

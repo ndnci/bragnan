@@ -1,0 +1,119 @@
+{
+  "about": "What can be turned on or off on an instance (ADR-0157), in the order people read it. `name` and `about` are what the terminal and the installer show, in English; the web app has them in every language, and a test compares the names. Read by crates/core/src/features.rs, the web app and, compared by a test, the installer. `switch` says what turns it on: `own` (the setting `feature_<id>`, with its `default`), `setting` (another setting that is on or off), `sandbox` (a switch of the code sandbox), or `elsewhere` (it is set up, on the screen of `section`). `sensitive`: it opens a way in or lets something out, and it is accepted on its screen only. `experimental`: it could not be tried for real by those who made it. `tools`: what the assistant has only while it is on.",
+  "features": [
+    {
+      "id": "web_search",
+      "name": "Search on the web",
+      "about": "Bragnan searches the web with the service you choose",
+      "group": "web",
+      "switch": "elsewhere",
+      "section": "services"
+    },
+    {
+      "id": "internet",
+      "name": "Internet access for programs",
+      "about": "Programs in the sandbox may reach the sites it allows",
+      "group": "web",
+      "switch": "sandbox",
+      "section": "instance"
+    },
+    {
+      "id": "browser",
+      "name": "Browser",
+      "about": "Bragnan opens, reads and uses web pages",
+      "group": "web",
+      "switch": "sandbox",
+      "section": "instance"
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "about": "A space of each person where Bragnan installs software and keeps it",
+      "group": "work",
+      "switch": "sandbox",
+      "section": "instance"
+    },
+    {
+      "id": "app_builds",
+      "name": "Apps in Rust",
+      "about": "Bragnan also builds apps in Rust, which takes a large image",
+      "group": "work",
+      "switch": "sandbox",
+      "section": "instance"
+    },
+    {
+      "id": "voice",
+      "name": "Speech on this server",
+      "about": "What is said and read aloud stays on this server",
+      "group": "voice",
+      "switch": "elsewhere",
+      "section": "server"
+    },
+    {
+      "id": "wake_phrase",
+      "name": "Waking Bragnan by voice",
+      "about": "Devices may listen for a phrase, if their owner turns it on",
+      "group": "voice",
+      "switch": "setting",
+      "section": "voices"
+    },
+    {
+      "id": "openai_api",
+      "name": "Other programs talk to Bragnan like to a model",
+      "about": "An address that speaks like OpenAI, for editors, chat apps and scripts",
+      "group": "access",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features"
+    },
+    {
+      "id": "answer_links",
+      "name": "Sharing an answer by link",
+      "about": "A link shows a copy of an answer, or of a conversation, to anyone who has it",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "morning_brief",
+      "name": "Morning brief",
+      "about": "A summary of the day, at the time each person chooses, for those who turn it on",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["set_morning_brief"]
+    },
+    {
+      "id": "read_scans",
+      "name": "Reading scans and photos",
+      "about": "Scanned pages and photos of text are read by a model that sees pictures",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "office_files",
+      "name": "Word, Excel and PowerPoint files",
+      "about": "Bragnan writes them in Files, without the sandbox",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["write_office_file"]
+    },
+    {
+      "id": "tasks_alone",
+      "name": "Tasks done alone",
+      "about": "The assistant begins by itself the tasks people leave to it, and tells them when they can read the result",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["take_task"]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+/** What can be done with a message of one's own: copy it, or delete the request with its answer. */
+import { useRef } from "react";
+import { Alert, Pressable, StyleSheet, View } from "react-native";
+import { useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "use-intl";
+import { ApiError, unwrap } from "@bragnan/sdk";
+import { sayDeleted } from "@/deleted";
+import { useApi, useApp } from "@/state";
+import { Text } from "@/ui/Text";
+import { useFailure } from "../failure";
+import { Icon, type IconName } from "../icons";
+import { Sheet } from "../Sheet";
+import { useTheme } from "../theme";
+
+/** Something to do with a message. */
+interface Action {
+  id: string;
+  label: string;
+  icon: IconName;
+  danger?: boolean;
+  /** Why it cannot be done now. */
+  off?: string;
+  run: () => void;
+}
+
+/** Deletes a request with its answer once the person has confirmed it. */
+function useDeleteRequest(run: string, onDeleted?: () => void) {
+  const t = useTranslations("shared.message");
+  const tc = useTranslations("common");
+  const api = useApi();
+  const { instance } = useApp();
+  const qc = useQueryClient();
+  const failure = useFailure();
+  const remove = async () => {
+    try {
+      await unwrap(api.DELETE("/api/v1/runs/{id}", { params: { path: { id: run } } }));
+    } catch (e) {
+      Alert.alert(t("delete"), e instanceof ApiError && e.code === "conflict" ? t("working") : failure(e));
+      return;
+    }
+    for (const key of ["board", "topics", "topic"])
+      void qc.invalidateQueries({ queryKey: [key], refetchType: key === "topic" ? "none" : "active" });
+    qc.removeQueries({ queryKey: ["request", instance?.id, run] });
+    sayDeleted(run);
+    onDeleted?.();
+  };
+  return () =>
+    Alert.alert(t("sure"), t("about"), [
+      { text: tc("cancel"), style: "cancel" },
+      { text: t("delete"), style: "destructive", onPress: () => void remove() },
+    ]);
+}
+
+export function MessageMenu({
+  runId,
+  open,
+  busy,
+  onCopy,
+  onDeleted,
+  onClose,
+}: {
+  runId: string;
+  open: boolean;
+  /** It is not over. */
+  busy: boolean;
+  onCopy: () => void;
+  onDeleted?: () => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations("shared.message");
+  const tr = useTranslations("shared.reading");
+  const tc = useTranslations("common");
+  const theme = useTheme();
+  const remove = useDeleteRequest(runId, onDeleted);
+  /** An iPhone asks nothing before the sheet has left the screen. */
+  const chosen = useRef<(() => void) | null>(null);
+  const actions: Action[] = [
+    { id: "copy", label: tr("asked"), icon: "copy", run: onCopy },
+    {
+      id: "delete",
+      label: t("delete"),
+      icon: "trash",
+      danger: true,
+      off: busy ? t("working") : undefined,
+      run: remove,
+    },
+  ];
+  return (
+    <Sheet
+      open={open}
+      title={t("options")}
+      close={tc("cancel")}
+      onClose={onClose}
+      onGone={() => {
+        chosen.current?.();
+        chosen.current = null;
+      }}
+    >
+      <View>
+        {actions.map(({ id, label, icon, danger, off, run }) => (
+          <Pressable
+            key={id}
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            accessibilityHint={off}
+            accessibilityState={{ disabled: !!off }}
+            disabled={!!off}
+            onPress={() => {
+              chosen.current = run;
+              onClose();
+            }}
+            style={({ pressed }) => [styles.action, { opacity: off ? 0.5 : pressed ? 0.6 : 1 }]}
+          >
+            <Icon name={icon} color={danger ? theme.danger : theme.text} size={20} />
+            <View style={styles.words}>
+              <Text style={[styles.label, { color: danger ? theme.danger : theme.text }]}>{label}</Text>
+              {!!off && <Text style={[styles.off, { color: theme.muted }]}>{off}</Text>}
+            </View>
+          </Pressable>
+        ))}
+      </View>
+    </Sheet>
+  );
+}
+
+const styles = StyleSheet.create({
+  action: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 8 },
+  words: { flex: 1 },
+  label: { fontSize: 16, lineHeight: 22 },
+  off: { fontSize: 13, lineHeight: 18 },
+});

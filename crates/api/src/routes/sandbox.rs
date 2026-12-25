@@ -103,6 +103,8 @@ pub struct BrowserEngine {
     pub recommended: bool,
     /// The one in use while the browser is on.
     pub used: bool,
+    /// The one the helpers of a request have, when it is not that of their request (ADR-0161).
+    pub helpers: bool,
     pub image: BuildImage,
 }
 
@@ -111,6 +113,7 @@ fn browsers(
     sandbox: &bragnan_sandbox::client::SandboxClient,
 ) -> Vec<BrowserEngine> {
     let used = health.engine(sandbox.engine()).map(|e| e.id.as_str());
+    let helpers = sandbox.engine_of_helpers(health).map(|e| e.id.as_str());
     bragnan_core::browser_engines::all()
         .iter()
         .filter_map(|e| {
@@ -130,6 +133,7 @@ fn browsers(
                     .map(|a| a.place()),
                 recommended: health.recommended_browser.as_deref() == Some(e.id.as_str()),
                 used: used == Some(e.id.as_str()),
+                helpers: helpers == Some(e.id.as_str()),
                 image: health.browsers.get(&e.id)?.clone().into(),
             })
         })

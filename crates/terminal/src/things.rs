@@ -265,6 +265,64 @@ pub async fn request(client: &mut Client, said: Option<&str>) -> Result<String> 
     Ok(text(one, "run_id").to_owned())
 }
 
+/// Makes a link that shows a copy of an answer to anyone who has it.
+pub async fn share(client: &mut Client, said: Option<&str>, whole: bool, days: u32, out: Out) -> Result<()> {
+    let run = request(client, said).await?;
+    let made = client
+        .call(
+            Method::POST,
+            &format!("/api/v1/runs/{}/links", part(&run)),
+            Some(&json!({ "whole": whole, "expires_in_hours": days * 24 })),
+        )
+        .await?;
+    let what = if whole { "this conversation" } else { "this answer" };
+    out.done(
+        &made,
+        &format!(
+            "{}\nAnyone who has this link reads a copy of {what} for {days} days. It is not shown again.",
+            clean(text(&made, "url"))
+        ),
+    );
+    Ok(())
+}
+
+/// The links that show an answer, or a stop for one of them.
+pub async fn shared(client: &mut Client, stop: Option<&str>, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/me/answer-links").await?;
+    if let Some(said) = stop {
+        let one = pick(rows(&all), said, "id", "title")?;
+        client
+            .call(
+                Method::DELETE,
+                &format!("/api/v1/me/answer-links/{}", part(text(one, "id"))),
+                None,
+            )
+            .await?;
+        out.done(one, &format!("Stopped: {}", short(text(one, "title"), 60)));
+        return Ok(());
+    }
+    let table = rows(&all)
+        .iter()
+        .map(|l| {
+            vec![
+                tail(text(l, "id")),
+                when(l, "created_at"),
+                when(l, "expires_at"),
+                l["exchanges"].to_string(),
+                l["opened"].to_string(),
+                short(text(l, "title"), 50),
+            ]
+        })
+        .collect();
+    out.list(
+        &all,
+        &["ID", "MADE", "UNTIL", "ANSWERS", "OPENED", "WHAT"],
+        table,
+        "No link to an answer.",
+    );
+    Ok(())
+}
+
 /// Every helper of a request, those at work first, or a stop for one of them.
 pub async fn helpers(client: &mut Client, said: Option<&str>, stop: Option<u32>, out: Out) -> Result<()> {
     let run = request(client, said).await?;
@@ -325,6 +383,31 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
         _ => state,
     };
     out.done(&run, &format!("Request {}: {state}", tail(id)));
+    Ok(())
+}
+
+/// Takes a request that failed up again: the same one, with what it had found.
+pub async fn retry(client: &mut Client, id: &str) -> Result<()> {
+    client
+        .call(
+            Method::POST,
+            &format!("/api/v1/runs/{}/retry", part(id)),
+            Some(&json!({})),
+        )
+        .await?;
+    Ok(())
+}
+
+/// Deletes a request with its answer, once the person has read which one it is.
+pub async fn delete_request(client: &mut Client, said: &str, yes: bool, out: Out) -> Result<()> {
+    let id = request(client, Some(said)).await?;
+    let path = format!("/api/v1/runs/{}", part(&id));
+    let what = short(text(&client.get(&path).await?, "question"), 100);
+    if !yes && !ask::sure(&format!("Delete “{what}” and its answer for good?"))? {
+        return Ok(());
+    }
+    let gone = client.call(Method::DELETE, &path, None).await?;
+    out.done(&gone, "Deleted.");
     Ok(())
 }
 
@@ -783,7 +866,13 @@ pub async fn tasks(client: &mut Client, search: Option<&str>, all: bool, out: Ou
             };
             vec![
                 tail(text(t, "id")),
-                clean(text(t, "status")).replace('_', " "),
+                match text(t, "work") {
+                    "" | "stopped" => clean(text(t, "status")).replace('_', " "),
+                    "waiting" => "left to it".into(),
+                    "working" => "it works on it".into(),
+                    "review" => "to read".into(),
+                    other => clean(other),
+                },
                 due,
                 short(text(t, "title"), 90),
             ]
@@ -821,6 +910,37 @@ pub async fn task_state(client: &mut Client, said: &str, state: &str, out: Out) 
         &task,
         &format!("{}: {}", short(text(&task, "title"), 80), state.replace('_', " ")),
     );
+    Ok(())
+}
+
+/// The task `said` names, among the latest.
+async fn a_task(client: &mut Client, said: &str) -> Result<(String, String)> {
+    let all = client.get("/api/v1/tasks?limit=200&sort=updated").await?;
+    let one = pick(rows(&all), said, "id", "title")?;
+    let path = format!("/api/v1/tasks/{}/work", part(text(one, "id")));
+    Ok((path, short(text(one, "title"), 80)))
+}
+
+pub async fn task_leave(client: &mut Client, said: &str, on_its_day: bool, out: Out) -> Result<()> {
+    let (path, title) = a_task(client, said).await?;
+    let start = if on_its_day { "due" } else { "soon" };
+    let task = client.post(&path, &json!({ "start": start })).await?;
+    let when = if on_its_day {
+        "it begins on the day it is due"
+    } else {
+        "it begins within a few minutes, once the tasks it waits for are done"
+    };
+    out.done(
+        &task,
+        &format!("Left to your assistant: {title}\n{when}. You are told when it is finished: read it, then `bragnan tasks done`."),
+    );
+    Ok(())
+}
+
+pub async fn task_stop(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let (path, title) = a_task(client, said).await?;
+    let task = client.call(Method::DELETE, &path, None).await?;
+    out.done(&task, &format!("Your assistant no longer does it: {title}"));
     Ok(())
 }
 

@@ -242,6 +242,11 @@ impl Run {
                     return News::Nothing;
                 };
                 self.status = status;
+                if matches!(self.status.as_str(), "queued" | "running") {
+                    // Taken up again: why it had failed is over too.
+                    self.error = None;
+                    self.trouble = None;
+                }
                 if let Some(message) = text(&p["error"]["message"]) {
                     self.error = Some(message);
                     self.trouble = p["error"]["code"].as_str().and_then(crate::trouble::plainly);

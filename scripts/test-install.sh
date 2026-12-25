@@ -71,7 +71,7 @@ common=(--dir "$dir" --project "$project" --http-port "$port" --server-image "$S
   --web-image "$WEB_IMAGE" --version "$TAG" --yes)
 psql() { (cd "$dir" && docker compose exec -T postgres psql -U postgres -d bragnan -tAq -c "$1"); }
 objects() { docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=objects; }
-in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.1-pg17 sh -c "$1"; }
+in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.7-pg17 sh -c "$1"; }
 manager_up() { (cd "$dir" && docker compose exec -T manager bragnan-manager check); }
 manager_api() { (cd "$dir" && docker compose exec -T manager curl -fsS -H "Authorization: Bearer $(cat "$dir/manager/token")" "$@"); }
 # How the manager's job ended. It does not answer while a restore replaces it.
@@ -87,7 +87,7 @@ job_state() {
 }
 export -f manager_api
 export dir
-key_sum() { docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.1-pg17 sha256sum /s/master.key | cut -d' ' -f1; }
+key_sum() { docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.7-pg17 sha256sum /s/master.key | cut -d' ' -f1; }
 
 step "piped into a shell"
 check "a copy that is not from a release is refused when piped" bash -c \
@@ -130,9 +130,17 @@ check "with --browser it says which browser the assistant has" grep -q "would se
 check "an unknown browser is refused" bash -c "! '$installer' install --dir '$dir' --browser netscape --dry-run --yes >/dev/null 2>&1"
 "$installer" install "${common[@]}" --url "$url" --dry-run --no-sandbox --browser light >"$log" 2>&1
 check "without the sandbox no browser is chosen" bash -c "! grep -q BRAGNAN_INSTALL_BROWSER '$log'"
+"$installer" install "${common[@]}" --url "$url" --dry-run --helpers-browser same >"$log" 2>&1
+check "with --helpers-browser it says which one helpers have" grep -q "would set: BRAGNAN_INSTALL_HELPERS_BROWSER=same" "$log"
+check "a browser helpers cannot have is refused" bash -c "! '$installer' install --dir '$dir' --helpers-browser chrome --dry-run --yes >/dev/null 2>&1"
 "$installer" install "${common[@]}" --url "$url" --dry-run --layout classic >"$log" 2>&1
 check "with --layout it says how the home screen is arranged" grep -q "would set: BRAGNAN_INSTALL_LAYOUT=classic" "$log"
 check "an unknown arrangement is refused" bash -c "! '$installer' install --dir '$dir' --layout upside-down --dry-run --yes >/dev/null 2>&1"
+"$installer" install "${common[@]}" --url "$url" --dry-run --features openai_api --no-features wake_phrase >"$log" 2>&1
+check "with --features and --no-features it says what is on and off" grep -q "would set: BRAGNAN_INSTALL_FEATURES=-wake_phrase,openai_api" "$log"
+"$installer" install "${common[@]}" --url "$url" --dry-run --no-sandbox --features browser >"$log" 2>&1
+check "without the sandbox, what runs in it stays off" bash -c "! grep -q BRAGNAN_INSTALL_FEATURES '$log'"
+check "an unknown feature is refused" bash -c "! '$installer' install --dir '$dir' --features teleport --dry-run --yes >/dev/null 2>&1"
 
 step "install"
 # Not counted: this one lives for a few minutes.

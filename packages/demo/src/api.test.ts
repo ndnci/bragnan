@@ -186,6 +186,32 @@ describe("writes stay in memory", () => {
     expect(tasks[0]).toMatchObject({ title: "Buy figs", due_at: "2026-04-22T00:00:00Z", label_ids: [] });
   });
 
+  it("opening what a notice is about reads that notice, and nothing is refused", async () => {
+    const notice = (id: string, subject: Item) => ({ ...blank("Notification"), id, subject, read_at: null });
+    const api = make({
+      responses: {
+        "GET /api/v1/notifications/count": recorded({
+          unread: 2,
+          pending_approvals: 0,
+          pending_proposals: 0,
+        }),
+        "GET /api/v1/notifications?limit=50": recorded({
+          items: [notice("n1", { kind: "task", id: "t1" }), notice("n2", {})],
+          unread: 2,
+          pending_approvals: 0,
+          pending_proposals: 0,
+        }),
+      },
+    });
+    const seen = (subject: Item) =>
+      api.handle("POST", at("/api/v1/notifications/seen"), JSON.stringify(subject));
+    expect(await body(seen({ kind: "settings", id: "general" }))).toEqual({ updated: 0 });
+    expect(await body(seen({ kind: "task", id: "t1" }))).toEqual({ updated: 1 });
+    expect(await body(api.handle("GET", at("/api/v1/notifications/count"), null))).toMatchObject({
+      unread: 1,
+    });
+  });
+
   it("a change shows in the item and in its lists; a removal too", async () => {
     const api = make();
     const list = () => body(api.handle("GET", at("/api/v1/tasks?place=all&status=todo"), null));
@@ -258,6 +284,40 @@ describe("writes stay in memory", () => {
       settings: { admins: "free", ask_pay: false },
     });
     expect(await put("", careful)).toMatchObject({ mode: "careful" });
+  });
+
+  it("a feature turned on in the list is on where its switch is", async () => {
+    const feature = (id: string, fixed: string | null = null) => ({
+      ...blank("InstanceFeature"),
+      id,
+      on: false,
+      fixed,
+    });
+    const features = { internet: false, browser: false, app_builds: false, workshop: false };
+    const api = make({
+      responses: {
+        "GET /api/v1/admin/features": recorded([
+          feature("internet"),
+          feature("browser"),
+          feature("openai_api"),
+          feature("web_search", "elsewhere"),
+        ]),
+        "GET /api/v1/admin/sandbox": recorded({ features, chosen: false }),
+      },
+    });
+    const put = (id: string, on: boolean) =>
+      api.handle("PUT", at(`/api/v1/admin/features/${id}`), JSON.stringify({ on }));
+    const on = async (answer: ReturnType<typeof put>) =>
+      ((await body(answer)) as { id: string; on: boolean }[]).filter((f) => f.on).map((f) => f.id);
+    expect(await on(put("openai_api", true))).toEqual(["openai_api"]);
+    // The browser goes with the internet access of programs.
+    expect(await on(put("browser", true))).toEqual(["internet", "browser", "openai_api"]);
+    expect(await body(api.handle("GET", at("/api/v1/admin/sandbox"), null))).toMatchObject({
+      features: { internet: true, browser: true },
+      chosen: true,
+    });
+    expect(await on(put("internet", false))).toEqual(["openai_api"]);
+    expect((await put("web_search", true)).status).toBeGreaterThanOrEqual(400);
   });
 
   it("the models that create are kept, for their use only", async () => {

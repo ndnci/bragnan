@@ -200,5 +200,24 @@
   "github_assigned_title": "{repository}: assegnato a te",
   "github_mentioned_title": "{repository}: sei menzionato",
   "github_removed_title": "GitHub: {account} non è più collegato",
-  "github_removed_body": "Bragnan non raggiunge più i suoi repository. Aggiungilo di nuovo in Il mio Bragnan, GitHub."
+  "github_removed_body": "Bragnan non raggiunge più i suoi repository. Aggiungilo di nuovo in Il mio Bragnan, GitHub.",
+  "brief": {
+    "name": "Riepilogo mattutino",
+    "ask": "Scrivi il mio riepilogo mattutino: cosa conta oggi, in poche righe. Guarda:",
+    "calendar": "il mio calendario: oggi e cosa devo preparare per domani",
+    "tasks": "le mie attività in ritardo o in scadenza oggi",
+    "reminders": "i miei promemoria di oggi",
+    "mail": "le email ricevute da ieri che aspettano un mio riscontro",
+    "inbox": "cosa non ho ancora letto in Bragnan, riportato qui sotto",
+    "rules": "Inizia con ciò che non può aspettare e indica quando. Lascia fuori ciò che non ha nulla di nuovo. Se non puoi esaminare uno di questi, dillo in una riga alla fine. Solo leggi e racconta: non cambiare nulla, non inviare nulla e non rispondere a nessuno."
+  },
+  "task": {
+    "ask": "Esegui questa mia attività: {title}",
+    "notes": "Cosa dice:",
+    "steps": "Le sue sotto-attività ancora da fare:",
+    "links": "A cosa si collega:",
+    "worked": "Da leggere: {title}",
+    "unfinished": "Non finita: {title}",
+    "unfinished_body": "Qualcosa mi ha fermato prima della fine. Apri l'attività per vedere cosa è successo, o per farmi riprovare."
+  }
 }

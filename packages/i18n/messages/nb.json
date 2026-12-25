@@ -336,6 +336,7 @@
       "addressDomain": "E-postdomene",
       "apps": "Apper",
       "kits": "Vitenskapskit",
+      "features": "Funksjoner",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Tilkoblede tjenester",
@@ -346,7 +347,8 @@
       "localModels": "Lokale modeller",
       "waysOut": "Internettutganger",
       "sharedWaysOut": "Internettutganger",
-      "support": "Brukerstøtte"
+      "support": "Brukerstøtte",
+      "brief": "Morgenbriefing"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -728,7 +730,11 @@
       "currencyNeeds": "Velg en annen valuta først.",
       "needsAmount": "Angi et beløp, et antall tokens, eller begge deler.",
       "everyoneIntro": "Grenser for hele instansen eller for et arbeidsområde, og de som folk setter for seg selv. En hard grense stopper Bragnan; en myk grense varsler bare.",
-      "someone": "Noen andre"
+      "someone": "Noen andre",
+      "oneRequest": {
+        "about": "Modellturer, handlinger, tokens og hjelpere: en forespørsel som når en av disse grensene, stopper opp og spør hvordan du skal fortsette. De settes i {tab}, bortsett fra pengebeløpene her.",
+        "open": "Åpne disse grensene"
+      }
     },
     "usage": {
       "title": "Bruk, siste {$usageDays} dager",
@@ -969,7 +975,7 @@
         "failed": "Nettleserens avbildning kunne ikke lastes ned: {error}. Slå av og på alternativet for å prøve igjen."
       },
       "browsers": {
-        "intro": "Bare den du velger blir værende på serveren. Den nye hentes først, deretter fjernes den gamle.",
+        "intro": "Bare den du velger blir værende på serveren, sammen med den til hjelperne. Den nye hentes først, deretter fjernes den gamle.",
         "autoNow": "Her: {name}.",
         "about": {
           "full": "Den mest aksepterte av nettsteder. Du kan se den live og ta over, for eksempel for å logge inn.",
@@ -982,6 +988,10 @@
         "recommendedInfo": "Den som passer minnet på denne serveren.",
         "used": "I bruk",
         "usedInfo": "Den assistenten åpner sider med.",
+        "helpers": "Hjelpere",
+        "helpersInfo": "Den som hjelperne til en stor forespørsel åpner sider med. En side de ikke kan bruke med den, går tilbake til assistenten.",
+        "helpersSame": "Hver hjelper tar da like mye minne som assistenten.",
+        "helpersOwn": "Med din egen nettleser bruker hjelperne den også: ingen side går ut via denne serveren i stedet.",
         "memory": "opptil {memory} minne",
         "disk": "{disk} disk",
         "downloading": "Laster ned bildet…",
@@ -1152,6 +1162,12 @@
       },
       "change": "Endre",
       "search": "Søk etter en oppstilling",
+      "ask": {
+        "about": "Du kan også beskrive hva du liker, og deretter spørre Bragnan: den velger blant disse og sier hvorfor. Den bruker modellen din, som alle andre forespørsler.",
+        "working": "Bragnan ser på hvilken som passer deg…",
+        "suggested": "{count, plural, one {Bragnan foreslår denne.} other {Bragnan foreslår disse, den beste først.}}",
+        "all": "Vis dem alle"
+      },
       "filters": "Vis bare",
       "traits": {
         "one": "Ett svar om gangen",
@@ -1765,7 +1781,10 @@
       "damaged_backup": "Denne sikkerhetskopien er skadet: den kan ikke gjenopprettes.",
       "backup_encrypted": "Denne sikkerhetskopien er kryptert, og det som åpner den er ikke på denne serveren. Gjenopprett den fra serveren.",
       "backup_no_checksum": "Denne sikkerhetskopien har ingen sjekksum, så det er ikke sikkert at den er hel. Gjenopprett den fra serveren.",
-      "backup_no_room": "Disken har for lite plass igjen til å gjenopprette denne sikkerhetskopien trygt."
+      "backup_no_room": "Disken har for lite plass igjen til å gjenopprette denne sikkerhetskopien trygt.",
+      "private": "En privat samtale deles ikke: ingenting av den er ment å bli værende.",
+      "no_answer": "Det er ikke noe svar å dele ennå.",
+      "too_many_links": "Du har allerede mange lenker. Stopp en du ikke lenger trenger først."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -2085,7 +2104,9 @@
       "conclude": "Gi meg det du har",
       "hint": "Gi den mer: like mye til som instansen tillater én forespørsel. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
       "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon, Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
-      "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt."
+      "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
+      "setting": "Endre denne grensen for hver forespørsel",
+      "hintAdmin": "En administrator kan øke den for hver forespørsel, i {tab}."
     },
     "reports": {
       "title": "Hva den delte underveis"
@@ -2249,7 +2270,23 @@
       "copied": "Kopiert.",
       "saved": "Bildet er i nedlastingene dine.",
       "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv.",
-      "asked": "Kopier forespørselen din"
+      "asked": "Kopier forespørselen din",
+      "share": "Del via lenke…"
+    },
+    "share": {
+      "title": "Del via lenke",
+      "intro": "Alle som har lenken kan lese svaret, uten konto.",
+      "copy": "Lenken viser en kopi som er laget nå. Det du spør om senere er ikke med, og ingen kan skrive til Bragnan eller se kontoen din.",
+      "files": "Bilder, filer og hva de tilkoblede tjenestene dine viser er ikke inkludert: navnet eller beskrivelsen deres vises i stedet.",
+      "stop": "Du kan stoppe lenken når som helst, her eller i Min Bragnan, Enheter. Kopien blir da slettet.",
+      "what": "Hva skal deles",
+      "answer": "Dette svaret",
+      "whole": "Hele samtalen",
+      "wholeHint": "De siste {$sharedExchanges} spørsmålene i dette emnet, med svarene deres. Les dem igjen før du deler.",
+      "already": "Lenker til dette svaret som fortsatt fungerer",
+      "mine": "Lenker til svarene mine",
+      "mineIntro": "Hver av disse lenkene viser en kopi av et svar til alle som har den. Stopp dem du ikke lenger trenger.",
+      "summary": "{count, plural, one {# svar} other {# svar}} · opprettet {created} · stopper {expires} · åpnet {opened, plural, one {# gang} other {# ganger}}"
     }
   },
   "thread": {
@@ -2591,7 +2628,7 @@
       "statusesInfo": {
         "pending": "Bragnan leser fortsatt dette dokumentet. Avsnittene kommer når det er ferdig.",
         "indexed": "Bragnan leste det: det kan finne og sitere det.",
-        "failed": "Bragnan fant ingen lesbar tekst i dette dokumentet."
+        "failed": "Bragnan kunne ikke lese dette dokumentet. Årsaken står skrevet under navnet."
       },
       "noSpace": "Du er i ingen delt plass du kan legge til. Opprett en, eller bli med i en, i Min Bragnan, under Personer.",
       "sharedIn": "Delt i {space}",
@@ -2601,7 +2638,28 @@
       "shareIntro": "Medlemmene av plassen du velger kan lese «{title}» og deres Bragnan kan sitere det. Det Bragnan lærte fra det forblir ditt.",
       "shareWith": "Del med",
       "shareButton": "Del",
-      "sharedDone": "Delt i {space}."
+      "sharedDone": "Delt i {space}.",
+      "introScans": "Skannede sider og bilder av tekst (PNG, JPEG, WebP) leses også, av en modell som ser bilder: maks {$scanPages} sider av et dokument.",
+      "again": "Les det på nytt",
+      "addModel": "Velg en modell",
+      "seen": "{count, plural, one {# side lest fra bildet} other {# sider lest fra bildene}}",
+      "seenInfo": "Disse sidene var bilder, uten tekst i filen. {model} skrev ned hva de sier: et ord eller en figur kan være feil.",
+      "unread": "{count, plural, one {# side ikke lest} other {# sider ikke lest}}",
+      "unreadInfo": {
+        "too_many": "Disse sidene er bilder. Bragnan leser {$scanPages} av dem i ett dokument maksimalt.",
+        "no_model_sees": "Disse sidene er bilder, og ingen av modellene dine leser bilder.",
+        "budget": "Disse sidene er bilder, og en utgiftsgrense stoppet lesingen.",
+        "other": "Disse sidene er bilder, og modellen sluttet å svare før slutten."
+      },
+      "why": {
+        "too_large": "Dette dokumentet er for stort til å bli lest.",
+        "empty": "Bragnan fant ingen tekst i dette dokumentet. Hvis sidene er bilder, kan lesing av skanninger være avslått på denne instansen.",
+        "unreadable": "Denne filen er skadet, beskyttet med passord eller i et format Bragnan ikke leser.",
+        "no_model_sees": "Sidene i dette dokumentet er bilder, og ingen av modellene dine leser bilder. Velg en som gjør det, og les det på nytt.",
+        "budget": "Sidene i dette dokumentet er bilder, og lesing av dem ville overskride en utgiftsgrense. Øk den eller vent, og les det på nytt.",
+        "model_failed": "Sidene i dette dokumentet er bilder, og modellen kunne ikke lese dem. Prøv igjen om et øyeblikk.",
+        "internal": "Noe gikk galt her under lesing av dette dokumentet. Prøv igjen."
+      }
     },
     "notes": {
       "title": "Skriv et notat",
@@ -2799,6 +2857,13 @@
       "more": "Vis alle {count}"
     }
   },
+  "tasksAlone": {
+    "title": "Oppgaver overlatt til Bragnan",
+    "about": "Når du overlater en oppgave til Bragnan, gjør den den selv, så snart som mulig eller på forfallsdagen, og forteller deg når du kan lese resultatet. Du markerer selv oppgaven som utført.",
+    "label": "Gjør oppgavene jeg overlater til Bragnan",
+    "help": "Én om gangen, og høyst {$tasksAloneADay} i løpet av 24 timer. Hver er en forespørsel til modellen din og teller i budsjettet ditt; hva som trenger din godkjenning spør deg fortsatt. Når den er av, blir de bare merket «For Bragnan».",
+    "open": "Se oppgavene mine"
+  },
   "tasks": {
     "place": "Vis",
     "search": "Søk",
@@ -2842,6 +2907,47 @@
     "hasReminder": "Du har en påminnelse",
     "byAgent": "Lagt til av Bragnan",
     "assignedToAgent": "For Bragnan",
+    "alone": {
+      "label": "Hva Bragnan gjør med denne oppgaven",
+      "states": {
+        "marked": "For Bragnan",
+        "waiting": "Bragnan vil gjøre den",
+        "working": "Bragnan jobber med den",
+        "asking": "Trenger svar fra deg",
+        "review": "Til lesing",
+        "failed": "Ikke fullført",
+        "stopped": "Stoppet"
+      },
+      "about": {
+        "marked": "Denne oppgaven er bare merket: Bragnan starter den ikke av seg selv.",
+        "soon": "Bragnan begynner så snart den kan.",
+        "due": "Bragnan begynner på forfallsdagen.",
+        "blocked": "Bragnan begynner når oppgavene den venter på er gjort.",
+        "proposed": "Bragnan begynner når du godtar denne oppgaven.",
+        "working": "Bragnan gjør denne oppgaven. Du får beskjed når du kan lese resultatet.",
+        "asking": "Bragnan har et spørsmål, eller trenger din godkjenning, før den fortsetter.",
+        "review": "Bragnan er ferdig. Les resultatet, og marker deretter oppgaven som utført.",
+        "failed": "Noe stoppet Bragnan før slutten.",
+        "stopped": "Bragnan gjør ikke lenger denne oppgaven.",
+        "other": "Bragnan gjør denne oppgaven for {name}."
+      },
+      "why": {
+        "day_limit": "Den venter: {$tasksAloneADay} oppgaver ble allerede startet for deg de siste 24 timene.",
+        "budget": "Den venter: budsjettet ditt er brukt opp. Den begynner når det er mer igjen.",
+        "busy": "Den venter: så mange av dine forespørsler som tillatt er i gang.",
+        "changed": "En annen endret denne oppgaven etter at du overlot den til Bragnan. Les den på nytt før Bragnan begynner.",
+        "role": "Rollen din tillater ikke lenger at Bragnan jobber selvstendig."
+      },
+      "read": "Les resultatet",
+      "open": "Åpne forespørselen",
+      "answer": "Svar",
+      "stop": "Stopp",
+      "notNow": "Ikke gjør det",
+      "begin": "La Bragnan gjøre det",
+      "again": "Gjør det igjen",
+      "retry": "Prøv igjen",
+      "done": "Marker som utført"
+    },
     "proposals": {
       "title": "Foreslått av Bragnan",
       "intro": "Bragnan la merke til disse uten å bli spurt. De blir her til du godtar dem.",
@@ -2932,6 +3038,20 @@
       "addNamed": "Legg til «{name}»",
       "percent": "Fremdrift i prosent",
       "agentHelp": "Marker oppgaven «For Bragnan», slik at den finner den når du spør hva som er igjen. Ingenting starter av seg selv: spør den når du vil ha den utført.",
+      "agentAloneHelp": "Bragnan gjør denne oppgaven selv og forteller deg når du kan lese resultatet. Du markerer den selv som utført.",
+      "agentStart": "Når den begynner",
+      "agentStartInfo": "Én oppgave om gangen, når de den venter på er gjort.",
+      "agentStarts": {
+        "soon": {
+          "name": "Så snart som mulig",
+          "about": "Innen noen minutter, når ingenting annet blir gjort for deg"
+        },
+        "due": {
+          "name": "På forfallsdagen",
+          "about": "På sin tid, eller kl. {$taskMorning}:00 når den ikke har noen"
+        }
+      },
+      "agentNeedsDate": "Gi oppgaven en forfallsdato for å velge dagen.",
       "agentAsk": "Be den gjøre det nå",
       "agentAskHelp": "Forbereder forespørselen i chatten. Du leser den og sender den.",
       "agentRequest": "Arbeid med oppgaven min «{title}».",
@@ -2961,7 +3081,9 @@
         "link_added": "la til en lenke",
         "link_removed": "fjernet en lenke",
         "reminder_added": "satte en påminnelse",
-        "repeated": "la til den neste"
+        "repeated": "la til den neste",
+        "left": "overlot den til Bragnan",
+        "stopped": "stoppet Bragnan"
       },
       "fields": {
         "title": "tittel",
@@ -3020,7 +3142,9 @@
     "kinds": {
       "task": {
         "reminder": "Påminnelse",
-        "assigned": "Tildelt deg"
+        "assigned": "Tildelt deg",
+        "worked": "Resultat av en oppgave",
+        "unfinished": "Oppgave ikke fullført"
       },
       "person": {
         "birthday": "Bursdag",
@@ -3440,6 +3564,7 @@
       "errors": {
         "missed": "gikk glipp av mens den var offline",
         "budget": "månedlig budsjett nådd",
+        "feature_off": "morgenbriefingen er slått av på denne instansen",
         "busy": "forrige kjøring pågår fortsatt",
         "rate_limited": "for mange kjøringer denne timen",
         "paused": "automatisering satt på pause",
@@ -3875,6 +4000,15 @@
     "scanInfo": {
       "infected": "En skanning for skadelig programvare flagget denne filen: den kan ikke åpnes, lastes ned eller deles.",
       "pending": "Filen blir sjekket for skadelig programvare."
+    },
+    "office": {
+      "sheets": "Ark",
+      "page": "Forhåndsvisning av {name}",
+      "rows": "De første {shown} linjene av {total} vises. Last ned filen for å se alle.",
+      "failed": "Denne filen kunne ikke vises her. Last den ned for å åpne den.",
+      "approximate": "Denne forhåndsvisningen er nær filen, men ikke nøyaktig: skrifttyper og sideskift kan avvike i Word, Excel eller PowerPoint.",
+      "loading": "Leser filen…",
+      "empty": "Dette arket er tomt."
     }
   },
   "storage": {
@@ -4036,7 +4170,8 @@
       "mcp": "En annen app (MCP)",
       "import": "Import",
       "learning": "Læring fra en forespørsel",
-      "teaching": "Skriver eksempler"
+      "teaching": "Skriver eksempler",
+      "task": "Oppgave overlatt til Bragnan"
     },
     "steps": "{count, plural, one {# trinn} other {# trinn}}",
     "helpers": "{count, plural, one {# hjelper} other {# hjelpere}}",
@@ -4921,6 +5056,12 @@
     "signIn": "{email} har allerede en konto her. Logg inn, og godta deretter invitasjonen i Min Bragnan, Personer.",
     "otherAccount": "Denne invitasjonen er for {email}. Logg ut og logg inn med den kontoen for å godta den.",
     "create": "Opprett min konto"
+  },
+  "shared": {
+    "title": "Et delt svar",
+    "gone": "Denne lenken fungerer ikke lenger: den er utløpt, eller personen som laget den har stoppet den.",
+    "when": "Delt {created}. Lenken fungerer til {expires}.",
+    "note": "Dette er en kopi av et svar skrevet av en AI-assistent. Sjekk det som er viktig før du stoler på det."
   },
   "sso": {
     "title": "Logg inn med {name}",
@@ -6072,7 +6213,7 @@
         "description": "Leser molekyler fra SMILES eller filer og beregner deres egenskaper, likhet og bilder med RDKit."
       },
       "morning-brief": {
-        "title": "Min morgenbrief",
+        "title": "Min morgenbriefing",
         "description": "Forteller deg hvordan dagen din ser ut: avtaler, oppgaver som forfaller, og viktige e-poster."
       },
       "moving-home": {
@@ -7581,7 +7722,8 @@
     "open": "Kjør oppsettsassistenten",
     "why": {
       "search": "For å slå opp ting trenger assistenten din en søketjeneste. SearXNG kjører på denne serveren, uten konto eller nøkkel; de andre krever en.",
-      "memory": "Assistenten din finner det den husker ved hjelp av ordene. Med en liten modell som kjører på denne serveren, finner den det også etter betydning: «utleieren min» finner «eieren av leiligheten»."
+      "memory": "Assistenten din finner det den husker ved hjelp av ordene. Med en liten modell som kjører på denne serveren, finner den det også etter betydning: «utleieren min» finner «eieren av leiligheten».",
+      "browser": "Med en nettleser åpner assistenten din sider, fyller ut skjemaer og logger inn for deg, mens du ser på om du vil. For store forespørsler har hjelperne en lettere en."
     },
     "recommend": {
       "comfortable": {
@@ -9238,6 +9380,8 @@
       "file_delete": "Slettet en fil",
       "file_link_create": "Opprettet en delingslenke for en fil",
       "file_link_revoke": "Tilbakekalte en delingslenke",
+      "answer_link_create": "Opprettet en lenke til et svar",
+      "answer_link_stop": "Stoppet en lenke til et svar",
       "file_trash_empty": "Tømte papirkurven",
       "instance_identity": "Endret instansens identitet",
       "invitation_accepted": "Aksepterte en invitasjon",
@@ -9867,7 +10011,8 @@
       "protocol_error": "Leverandøren av denne modellen sendte et svar som ikke kunne forstås. Prøv igjen, eller velg en annen modell.",
       "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
       "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
-      "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det."
+      "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det.",
+      "empty_response": "Denne modellen skrev ikke noe svar. Prøv igjen, eller velg en annen modell."
     },
     "pictures": {
       "blind": "{model} leser ikke bilder",
@@ -9935,12 +10080,14 @@
       "change_setting": "Endre en innstilling",
       "confirm_credential": "Bekreft en ny pålogging",
       "create_automation": "Opprett en automatisering",
+      "set_morning_brief": "Sett morgenbriefingen",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Lagre en ny pålogging",
       "create_reminder": "Sett en påminnelse",
       "create_task": "Opprett en oppgave",
       "delegate": "Deleger en deloppgave",
       "delete_task": "Slett en oppgave",
+      "take_task": "Ta en oppgave for å gjøre den alene",
       "drive_delete": "Slett fra lagring på nett",
       "drive_list": "List opp lagring på nett",
       "drive_read": "Les en fil i lagring på nett",
@@ -9973,6 +10120,7 @@
       "mail_send": "Send en e-post",
       "read_file": "Les en fil i Filer",
       "write_file": "Skriv en tekstfil i Filer",
+      "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
       "remember": "Huske noe",
       "run_code": "Kjøre kode",
@@ -10024,7 +10172,8 @@
       "computer_act": "Bruk musen og tastaturet på datamaskinen min",
       "app_from_answer": "Lag en app fra et svar",
       "app_page_apis": "Se API-ene en app trenger",
-      "app_page_connect": "Koble en app til en API"
+      "app_page_connect": "Koble en app til en API",
+      "delete_requests": "Slett forespørsler"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -10062,12 +10211,14 @@
       "change_setting": "Endrer en innstilling som tema, språk eller stille timer; aldri sikkerhet eller tillatelser.",
       "confirm_credential": "Beholder den nye innloggingen hvis registreringen fungerte, fjerner den ellers.",
       "create_automation": "Setter opp arbeid som gjøres etter en tidsplan eller ved en hendelse, etter at du har godkjent det.",
+      "set_morning_brief": "Setter opp, endrer eller setter morgenbriefingen på pause, etter at du godkjenner den.",
       "create_automation_script": "Skriver et lite program for en automasjon; du godkjenner det før det kjører.",
       "create_credential": "Lager et sterkt passord for en ny konto og lagrer det i hvelvet ditt.",
       "create_reminder": "Minner deg på noe på et gitt tidspunkt, én gang eller regelmessig.",
       "create_task": "Legger til en oppgave med en dato, prioritet, liste eller påminnelse.",
       "delegate": "Gir én del av arbeidet til en hjelper, med de samme tillatelsene.",
       "delete_task": "Sletter en oppgave og dens underoppgaver for godt.",
+      "take_task": "Starter en av oppgavene dine av seg selv, etter at du godkjenner den.",
       "drive_delete": "Sletter en fil eller mappe i en stasjon; spør deg hver gang.",
       "drive_list": "Viser dine tilkoblede stasjoner og hva mappene deres inneholder.",
       "drive_read": "Leser teksten i en fil som er lagret i en stasjon.",
@@ -10100,6 +10251,7 @@
       "mail_send": "Sender en e-post fra kontoen din, etter at du godkjenner den.",
       "read_file": "Leser teksten i en av filene dine.",
       "write_file": "Skriver en tekstfil i Filer, eller endrer en.",
+      "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i filene dine.",
       "recall": "Søker i det den husker og dokumentene dine.",
       "remember": "Lagrer et faktum, en preferanse eller en beslutning om deg eller personer du kjenner.",
       "run_code": "Kjører et kort program for å beregne eller konvertere, isolert og offline.",
@@ -10151,7 +10303,8 @@
       "computer_act": "Trykker, skriver og ruller på skjermen til datamaskinen din, når du har tillatt det der.",
       "app_from_answer": "Gjør et svar med innstillinger eller knapper om til en av appene dine.",
       "app_page_apis": "Ser på hvilke API-er appene dine trenger, og hvilke av tilkoblingene dine som passer.",
-      "app_page_connect": "Velger hvilken av API-tilkoblingene dine en app går gjennom."
+      "app_page_connect": "Velger hvilken av API-tilkoblingene dine en app går gjennom.",
+      "delete_requests": "Sletter tidligere forespørsler du velger, med svarene deres."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -10189,12 +10342,14 @@
       "change_setting": "Endrer en av innstillingene dine når du ber om det: tema, språk, tidssone, navn, stemme, varsler, stille timer, bilder i nettleseren. Det som beskytter kontoen din, passordet ditt og disse tillatelsene kan aldri endres på denne måten.",
       "confirm_credential": "Sier hvordan en registrering gikk: den nye påloggingen blir i hvelvet ditt hvis det fungerte, og fjernes hvis nettstedet avviste den.",
       "create_automation": "Setter opp noe som skjer uten deg: etter en tidsplan, én gang på en dato, når en oppgave opprettes, fullføres eller tildeles, eller når noe skjer i en tjeneste du har koblet til. Den kan deretter spørre Bragnan om noe, legge til en oppgave eller varsle deg. Du godkjenner hver automatisering før den starter.",
+      "set_morning_brief": "Setter tid og dager for morgenbriefingen, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan) og hva du ønsker mer, eller setter den på pause. Det er én per person. Du godkjenner hver endring før den trer i kraft, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen eller historikken: du gjør det på skjermen.",
       "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en aksje eller nye jobbtilbud, og kjører av seg selv på en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Du leser programmet og godkjenner det før det noen gang kjører.",
       "create_credential": "Forbereder en ny konto på et nettsted: lager et sterkt passord på serveren og holder påloggingen i hvelvet ditt. Modellen ser aldri passordet; den kan bare få det fylt inn på det nettstedet.",
       "create_reminder": "Minner deg på noe på det tidspunktet du gir, én gang eller hver dag, ukedag, uke eller måned. Det kommer under Påminnelser, og på telefonen og chatter når de er tilkoblet.",
       "create_task": "Legger til en oppgave for deg, med notater, en dato, en prioritet, en liste, etiketter, en påminnelse eller en overordnet oppgave. En oppgave du ikke ba om blir bare foreslått: den venter i innboksen din til du godtar den.",
       "delegate": "Gir en uavhengig del av en større oppgave til en hjelper, for å jobbe med den separat. Hjelperen har de samme tillatelsene, aldri flere, og kan ikke be deg om å godkjenne noe.",
       "delete_task": "Sletter en oppgave og dens underoppgaver for godt: de kan ikke hentes tilbake. Å merke en oppgave som kansellert beholder den i stedet.",
+      "take_task": "Tar en av oppgavene dine for å gjøre den av seg selv, så snart som mulig eller på forfallsdagen. Du godkjenner hver enkelt før den blir tatt. Hver er en forespørsel til modellen din og teller i budsjettet ditt; det som trenger din godkjenning underveis, spør deg fortsatt. Den markerer aldri oppgaven som fullført: du leser resultatet først. En automatisering, eller en oppgave som blir gjort alene, kan ikke ta en annen.",
       "drive_delete": "Sletter en fil eller en mappe på en tilkoblet stasjon. Google Drive, OneDrive og Dropbox beholder den i søpla; WebDAV, Nextcloud og S3 sletter den for godt. Den spør deg hver gang.",
       "drive_list": "Lister opp stasjonene du har koblet til (Google Drive, OneDrive, Dropbox, WebDAV eller Nextcloud, S3) og hva mappene deres inneholder: navn og størrelser, ikke innholdet i filene.",
       "drive_read": "Leser teksten i en fil som er lagret på en tilkoblet stasjon, i flere deler når den er lang. Bare tekstfiler (ren tekst, Markdown, CSV, JSON, kode), ikke bilder, PDF eller kontordokumenter.",
@@ -10225,8 +10380,9 @@
       "mail_read": "Leser én e-post i postkassen din: avsender, mottakere, dato, emne, tekst og navnene på vedleggene. Den forblir ulest for deg.",
       "mail_search": "Søker i innboksen eller en annen mappe i postkassen din, etter avsender, ord eller datoer, nyeste først. Gir dato, avsender og emne for hver e-post; ingenting markeres som lest.",
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
-      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, utpakket på denne serveren i en egen prosess. Ikke bilder, eller bilder fra skannede sider.",
+      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider på det meste, med mindre administratoren har slått det av.",
       "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
+      "write_office_file": "Skriver et Word-dokument, en Excel-arbeidsbok eller en PowerPoint-presentasjon i filene dine, på denne serveren: ingenting sendes noe sted. Diagrammer og formler kan endres i etterkant. Den bruker kun bilder fra filene dine, og avviser formler som vil nå et nettsted, en annen fil eller et program. Den skriver kun på nytt en fil den selv har skrevet, som en ny versjon: dine filer blir aldri overskrevet.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
       "remember": "Lagrer et varig faktum, en preferanse, en beslutning eller en måte å gjøre ting på, om deg eller folk du kjenner. En ny verdi erstatter den gamle, for eksempel en ny by. Passord, kortnumre og andre hemmeligheter lagres aldri her, og du kan rette eller slette alt i Minne.",
       "run_code": "Kjører et kort program (Python, Node.js eller Bash) for å beregne, konvertere eller analysere data. Det er isolert: ikke internett, ingen tilgang til filene dine utenom de som blir gitt til det, og ingenting lagres etterpå.",
@@ -10278,7 +10434,8 @@
       "computer_act": "Bruker musen og tastaturet til datamaskinen din i vinduet foran, én ting om gangen: trykk på en knapp, fyll inn et felt, skriv, trykk på taster, rull. Den ser på skjermen etter hver handling. Bare hvis du har tillatt det på den datamaskinen. Den spør alltid: ditt ja, på datamaskinen eller i Bragnan, gjelder for den forespørselen, {$computerLookMinutes} minutter maks, og dekker alt den gjør der for den. Hva du selv gjorde med disse programmene, kan den også gjøre: sende, kjøpe eller slette. Et bånd på skjermen sier når den jobber, og stopper den; å flytte musen stopper den også. Den skriver aldri i et passordfelt, og holder seg unna passordbehandlerne den kjenner, terminaler, spørsmålene fra systemet ditt og Bragnan selv.",
       "app_from_answer": "Bevarer et tidligere svar i samtalen som siden til en app, ord for ord, når du ber om det. Det er et utkast bare du kan se: du blir spurt før det installeres, og nøklene dine er aldri i det.",
       "app_page_apis": "Lister opp API-ene som sidene til de installerte appene dine leser eller sender til, med hva de ber om, og tilkoblingene dine til de samme API-ene. Det ser aldri nøklene dine, og endrer ingenting.",
-      "app_page_connect": "Setter opp en installert app med en av dine egne tilkoblinger, bare til API-en den appen ble laget for. Du godkjenner det først, med mindre du har bestemt noe annet; nøkkelen din forblir i hvelvet ditt, og du kan velge en annen tilkobling på skjermen til appen."
+      "app_page_connect": "Setter opp en installert app med en av dine egne tilkoblinger, bare til API-en den appen ble laget for. Du godkjenner det først, med mindre du har bestemt noe annet; nøkkelen din forblir i hvelvet ditt, og du kan velge en annen tilkobling på skjermen til appen.",
+      "delete_requests": "Sletter forespørslene du ber den om å slette, for eksempel kopier av en du har sendt flere ganger, hver med sitt svar og sine trinn. Dette er permanent, og den viser deg listen først. Hva de har laget, som filer eller oppgaver, og minnene dine forblir. Den kan ikke slette forespørselen den svarer på, eller en som fortsatt er i arbeid."
     }
   },
   "notFound": {
@@ -10311,6 +10468,8 @@
     "listHint": "Én per linje.",
     "noLimit": "0 betyr ingen grense.",
     "range": "Mellom {min} og {max}.",
+    "suits": "Anbefalt for denne serveren: {value}.",
+    "overSuits": "Denne serveren kan bli treg: for minnet og prosessorene, anbefales {value}.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Fyll ut dette.",
@@ -11069,11 +11228,19 @@
         "about": "Nettleseren assistenten åpner nettsider med. De andre beholdes ikke på serveren.",
         "engine": "Nettleser",
         "engine_auto": "Automatisk: den anbefalte for denne serveren",
-        "engine_full": "Full nettleser",
-        "engine_light": "Lett nettleser",
+        "engine_full": "Full nettleser (Chromium)",
+        "engine_light": "Lett nettleser (Chromium)",
         "engine_chrome": "Google Chrome",
-        "engine_text": "Kun tekst",
+        "engine_text": "Kun tekst (Lightpanda)",
         "engine_own": "Din egen nettleser"
+      },
+      "helpers_browser": {
+        "name": "Hjelpernes nettleser",
+        "about": "For store forespørsler overlater assistenten deler av arbeidet til hjelpere som søker og leser side om side. En lett nettleser hver holder serveren avslappet.",
+        "engine": "Nettleser",
+        "engine_text": "Kun tekst (Lightpanda)",
+        "engine_light": "Lett nettleser (Chromium)",
+        "engine_same": "Samme som assistenten"
       },
       "own_browser": {
         "name": "Din egen nettleser",
@@ -11131,6 +11298,30 @@
         "build_work_mb": "Diskplass for en bygging",
         "build_work_mbHint": "Tømmes når byggingen er ferdig."
       },
+      "feature_openai_api": {
+        "name": "Andre programmer snakker med Bragnan som til en modell",
+        "about": "En adresse som snakker slik OpenAI gjør: et redigeringsprogram, en chatteapp eller et skript laget for en modell sender meldingene sine til Bragnan, som svarer med det den vet og kan gjøre. Hvert program trenger et API-token til personen det handler for.",
+        "value_on": "På: hver person kan gi et program et API-token",
+        "value_off": "Av: adressen svarer ikke"
+      },
+      "feature_answer_links": {
+        "name": "Dele et svar via lenke",
+        "about": "En knapp ved siden av hvert svar lager en lenke som viser en kopi av det, eller av hele samtalen, til alle som har lenken, uten konto. Det krever en rolle som kan dele via lenke.",
+        "value_on": "På: personer hvis rolle tillater det kan lage lenker",
+        "value_off": "Av: ingen lenke lages, og de som allerede er laget åpner ingenting"
+      },
+      "feature_read_scans": {
+        "name": "Lesing av skanninger og bilder",
+        "about": "Skannede sider og bilder av tekst har ingen tekst i filen: en modell som ser bilder skriver ned hva de sier, side for side. Det er en modell hver person allerede har, på denne serveren eller hos en leverandør, og den teller i deres utgiftsgrenser.",
+        "value_on": "På: skanninger og bilder leses",
+        "value_off": "Av: bare dokumenter som inneholder tekst leses"
+      },
+      "feature_office_files": {
+        "name": "Word-, Excel- og PowerPoint-filer",
+        "about": "Bragnan skriver Word-dokumenter, Excel-arbeidsbøker og PowerPoint-presentasjoner i filene til personen som spør, på denne serveren og uten sandkasse. Slått av, forblir de allerede skrevne filene, og vises fortsatt i filene.",
+        "value_on": "På: personer kan be om dem",
+        "value_off": "Av: Bragnan skriver kun tekstfiler"
+      },
       "home_layout": {
         "name": "Oppstilling av startskjermen",
         "about": "Hvordan startskjermen er arrangert, for de som ikke valgte noe.",
@@ -11141,6 +11332,18 @@
         "value_workbench": "Arbeidsbenk: dine forespørsler, deretter samtalen i korte bobler. Til høyre, hva Bragnan gjør nå, og under en linje hele svaret.",
         "value_workbench-flow": "Arbeidsbenk, i ett stykke: samme som Arbeidsbenk, uten linjene: samtalen og svaret er én side.",
         "value_focus": "Lesing: ett stort svar og ingenting annet. Dine forespørsler er bak en knapp over meldingsboksen."
+      },
+      "feature_morning_brief": {
+        "name": "Morgenbriefing",
+        "about": "Hver person kan be om et sammendrag av dagen sin, på det tidspunktet de velger. Ingenting sendes til noen som ikke har slått den på.",
+        "value_on": "På: hver person kan slå på sin egen i Min Bragnan, Morgenbriefing",
+        "value_off": "Av: ingen mottar en, og de som er satt opp venter"
+      },
+      "feature_tasks_alone": {
+        "name": "Oppgaver utført alene",
+        "about": "Assistenten starter av seg selv oppgavene folk overlater til den, én om gangen for hver person, og forteller dem når de kan lese resultatet.",
+        "value_on": "På: en oppgave overlatt til Bragnan blir gjort uten å spørre igjen",
+        "value_off": "Av: en oppgave kan bare merkes for Bragnan, og ingenting starter av seg selv"
       }
     },
     "amounts": {
@@ -11157,6 +11360,10 @@
     "models": {
       "title": "Når en modell ikke svarer",
       "intro": "En leverandør kan være overbelastet eller utilgjengelig et øyeblikk. Bragnan prøver da igjen, venter litt lenger hver gang, og lar en annen modell ta over hvis ingenting kommer. Personen ser det hver gang."
+    },
+    "requests": {
+      "title": "Hva én forespørsel kan bruke",
+      "intro": "En forespørsel som når en av disse grensene, stopper opp med det den fant, og spør hvordan du skal fortsette. De er ikke pengebeløp: de er i {tab}."
     },
     "updates": {
       "title": "Hvordan oppdateringer kommer"
@@ -11520,6 +11727,46 @@
       "both": "Opptil {amount}, i {time}",
       "budgetAbout": "Hva denne forespørselen kan bruke og hvor lenge den kan jobbe. Trykk for å endre.",
       "budgetRemove": "Uten eget budsjett"
+    }
+  },
+  "features": {
+    "title": "Hva denne Bragnan kan gjøre",
+    "intro": "Alt som kan slås på eller av for alle her. Det du slår av forsvinner for alle, og dataene blir værende. Bragnan vet hva som er av, og foreslår det når en forespørsel trenger det.",
+    "search": "Søk etter en funksjon",
+    "none": "Ingen funksjoner samsvarer.",
+    "filter": "Vis",
+    "all": "Alle",
+    "on": "På",
+    "off": "Av",
+    "details": "Innstillinger",
+    "setUp": "Sett opp",
+    "experimental": "Eksperimentell",
+    "experimentalInfo": "De som lager Bragnan har ikke kunnet prøve den på ordentlig ennå. Den er av inntil du vil ha den. Fortell dem hva du ser.",
+    "sensitive": "Sensitiv",
+    "sensitiveInfo": "Den åpner en vei inn, eller slipper noe ut. Bragnan slår den aldri på fra en samtale: det gjør du, her.",
+    "turnedOn": "{name}: på",
+    "turnedOff": "{name}: av",
+    "groups": {
+      "web": "På nettet",
+      "work": "For å jobbe og lage ting",
+      "voice": "Stemme",
+      "share": "Å dele",
+      "access": "Fra andre programmer"
+    },
+    "fixed": {
+      "elsewhere": "Den er satt opp på sin egen skjerm.",
+      "no_sandbox": "Den trenger kodesandkassen, som denne serveren ikke har ennå.",
+      "not_offered": "Kodesandkassen på denne serveren tilbyr den ikke ennå.",
+      "server": "Den som kjører denne serveren bestemmer det.",
+      "role": "Rollen din lar deg ikke endre det."
+    },
+    "voice": {
+      "name": "Tale på denne serveren",
+      "about": "Det folk sier og det som leses høyt blir værende på denne serveren, i stedet for å gå gjennom nettleseren deres. Tale fungerer uten det."
+    },
+    "openai_api": {
+      "how": "I programmet velger du en «OpenAI-kompatibel» tjeneste, og gir deretter denne adressen, modellen {model} og et API-token.",
+      "token": "Lag et API-token"
     }
   },
   "kits": {
@@ -12216,5 +12463,64 @@
       "intro": "Bragnan er gratis og åpen kildekode. Hvis du har nytte av det, kan du gi én gang eller hver måned på GitHub Sponsors, til NDNCI, organisasjonen som lager det.",
       "open": "Støtt på GitHub"
     }
+  },
+  "message": {
+    "options": "Alternativer for denne meldingen",
+    "delete": "Slett",
+    "sure": "Slette denne forespørselen?",
+    "about": "Meldingen din, svaret og trinnene slettes permanent. Hva den har laget, som filer eller oppgaver, og hva jeg husker fra den, blir værende.",
+    "working": "Stopp den før du sletter den.",
+    "deleted": "Forespørselen er slettet."
+  },
+  "brief": {
+    "title": "Morgenbriefing",
+    "intro": "På det tidspunktet du velger, ser Bragnan på hva du har krysset av og forteller deg hva som er viktig i dag. Den kommer i innboksen din, og på telefonen og chatter når de er tilkoblet.",
+    "state": {
+      "on": "På",
+      "paused": "Pauset",
+      "off": "Av"
+    },
+    "send": "Send meg briefen",
+    "next": "Neste: {when}",
+    "pausedHint": "Ingenting sendes før du slår den på igjen.",
+    "time": "Tid",
+    "timeHint": "I tidssonen til profilen din.",
+    "days": "Dager",
+    "reads": "Hva den ser på",
+    "readsHint": "Den leser bare: den endrer ingenting, sender ingenting og svarer ingen.",
+    "sources": {
+      "calendar": {
+        "name": "Kalender",
+        "about": "I dag, og hva du skal forberede til i morgen"
+      },
+      "tasks": {
+        "name": "Oppgaver",
+        "about": "De som er forsinket eller forfaller i dag"
+      },
+      "reminders": {
+        "name": "Påminnelser",
+        "about": "Dagens påminnelser"
+      },
+      "mail": {
+        "name": "E-post",
+        "about": "Det som har kommet siden i går og venter på noe fra deg"
+      },
+      "inbox": {
+        "name": "Innboks til Bragnan",
+        "about": "Det du ikke har lest ennå"
+      }
+    },
+    "noMail": "Koble til en e-postkonto først, i Min Bragnan, E-post",
+    "words": "Noe mer",
+    "wordsHint": "Med dine egne ord. Det blir spurt hver gang.",
+    "wordsExample": "Været i Lyon, og nyheter om elsykler",
+    "cost": "Hver brief er en forespørsel til modellen din, og teller i budsjettet ditt.",
+    "turnOn": "Slå på",
+    "turnedOn": "Morgenbriefingen din er på",
+    "sendNow": "Send en nå",
+    "sentNow": "Briefen din blir skrevet. Den kommer i innboksen din.",
+    "history": "Se de tidligere",
+    "remove": "Fjern",
+    "removeConfirm": "Fjerne morgenbriefingen og historikken? Du kan sette opp en ny når som helst."
   }
 }

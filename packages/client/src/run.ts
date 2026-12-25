@@ -296,8 +296,9 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       return {
         ...v,
         phase,
-        error: error?.message ?? v.error,
-        failure: error ? modelFailure(error.code) : v.failure,
+        // Taken up again: why it had failed is over too.
+        error: error?.message ?? (works ? null : v.error),
+        failure: error ? modelFailure(error.code) : works ? null : v.failure,
         limit: phase === "paused" ? v.limit : null,
         pausing: phase === "running" && told(p.pause_requested, v.pausing),
         stopping: !isTerminal(phase) && told(p.cancel_requested, v.stopping),

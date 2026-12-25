@@ -82,6 +82,31 @@ export function DueLabel({ task }: { task: Task }) {
   );
 }
 
+const WORK_COLORS = {
+  waiting: "gray",
+  working: "accent",
+  asking: "yellow",
+  review: "green",
+  failed: "red",
+  stopped: "gray",
+} as const;
+
+/** Where Bragnan stands with a task it does by itself (ADR-0163). */
+export function WorkBadge({ state }: { state: keyof typeof WORK_COLORS }) {
+  const t = useTranslations("tasks.alone");
+  return (
+    <InfoBadge
+      info={t(`about.${state === "waiting" ? "soon" : state}`)}
+      size="xs"
+      variant="light"
+      color={WORK_COLORS[state]}
+      leftSection={<IconRobot size={10} />}
+    >
+      {t(`states.${state}`)}
+    </InfoBadge>
+  );
+}
+
 /** Small facts under a task's title, in a fixed order. */
 export function TaskMeta({ task }: { task: Task }) {
   const t = useTranslations("tasks");
@@ -133,7 +158,8 @@ export function TaskMeta({ task }: { task: Task }) {
           <IconRobot size={12} aria-label={t("byAgent")} />
         </Tooltip>
       )}
-      {task.assignee_agent && <span>{t("assignedToAgent")}</span>}
+      {task.assignee_agent &&
+        (task.work ? <WorkBadge state={task.work} /> : <span>{t("assignedToAgent")}</span>)}
     </div>
   );
 }

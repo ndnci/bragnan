@@ -413,6 +413,16 @@ export function useResumeRun() {
   });
 }
 
+/** Takes up again a request that failed, with what it had already found: its conversation has it once. */
+export function useRetryRun() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & Schemas["RetryRequest"]) =>
+      unwrap(api.POST("/api/v1/runs/{id}/retry", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
+  });
+}
+
 /** A request as the server has it now: what it spent, and what it was given (ADR-0098). */
 export function useRunLimits(id: string, live: boolean, enabled = true) {
   return useQuery({
@@ -1178,6 +1188,37 @@ export function useRevokeApiToken() {
   });
 }
 
+// ── Links that show an answer (ADR-0158) ─────────────────────────────────────
+
+export type AnswerLink = Schemas["AnswerLink"];
+const answerLinkKeys = { all: ["answer-links"] as const };
+
+/** The links of the person that open; those of one request with `run`. */
+export function useAnswerLinks(run?: string) {
+  return useQuery({
+    queryKey: [...answerLinkKeys.all, run ?? null],
+    queryFn: () => unwrap(api.GET("/api/v1/me/answer-links", { params: { query: { run } } })),
+  });
+}
+
+export function useShareAnswer(run: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewAnswerLink"]) =>
+      unwrap(api.POST("/api/v1/runs/{id}/links", { params: { path: { id: run } }, body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: answerLinkKeys.all }),
+  });
+}
+
+export function useStopAnswerLink() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/me/answer-links/{id}", { params: { path: { id } } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: answerLinkKeys.all }),
+  });
+}
+
 // ── Two-step sign-in (B-008) ─────────────────────────────────────────────────
 
 export const twoFactorKeys = { status: ["two-factor"] as const };
@@ -1276,8 +1317,9 @@ export const sandboxKeys = { settings: ["admin", "sandbox"] as const };
 export type SandboxFeatures = Schemas["SandboxFeatures"];
 export type SandboxLimits = Schemas["SandboxLimits"];
 
-export function useSandboxSettings() {
+export function useSandboxSettings(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: sandboxKeys.settings,
     queryFn: () => unwrap(api.GET("/api/v1/admin/sandbox")),
     // While the image of a feature comes or goes (ADR-0045), its state is asked again.
@@ -1287,6 +1329,8 @@ export function useSandboxSettings() {
         image === "downloading" || image === (on ? "absent" : "ready");
       const busy =
         moving(d?.controller?.browser_image?.state, d?.features.browser || d?.features.app_builds) ||
+        (d?.features.browser &&
+          d.controller?.browsers.some((b) => b.helpers && moving(b.image.state, true))) ||
         moving(d?.controller?.build_image?.state, d?.features.app_builds) ||
         moving(d?.controller?.workshop_image?.state, d?.features.workshop);
       return busy ? 3000 : false;
@@ -1971,6 +2015,13 @@ export function useForgetSource() {
   );
 }
 
+/** Asks for a document that could not be read to be read again. */
+export function useReadSourceAgain() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/memory/sources/{id}/again", { params: { path: { id } } })),
+  );
+}
+
 /** Shares a document with a space (read only for its other members), or makes it private again. */
 export function useShareSource() {
   return useMemoryMutation(
@@ -2298,10 +2349,16 @@ export function useTasks(q: TaskQuery) {
   });
 }
 
+/** Between two looks at a task Bragnan is doing by itself. */
+const TASK_WORK_MS = 5_000;
+
 export function useTask(id: string | null) {
   return useQuery({
     queryKey: taskKeys.detail(id ?? ""),
     enabled: !!id,
+    // While Bragnan does it by itself, or is about to, where it stands is followed.
+    refetchInterval: (q) =>
+      ["waiting", "working"].includes(q.state.data?.alone?.state ?? "") ? TASK_WORK_MS : false,
     queryFn: () => unwrap(api.GET("/api/v1/tasks/{id}", { params: { path: { id: id ?? "" } } })),
   });
 }
@@ -2358,6 +2415,8 @@ export type TaskInput = {
   parent_id?: string | null;
   assignee_user_id?: string | null;
   assignee_agent?: boolean;
+  /** When Bragnan begins it by itself, once left to it. */
+  start?: Schemas["TaskStart"];
   position?: number;
   label_ids?: string[];
   needs_review?: boolean;
@@ -2376,6 +2435,19 @@ export function useUpdateTask() {
 export function useDeleteTask() {
   return useTaskMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/tasks/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Bragnan does the task by itself, or does it again (ADR-0163). */
+export function useStartTaskWork() {
+  return useTaskMutation(({ id, start }: { id: string; start: Schemas["TaskStart"] }) =>
+    unwrap(api.POST("/api/v1/tasks/{id}/work", { params: { path: { id } }, body: { start } })),
+  );
+}
+
+export function useStopTaskWork() {
+  return useTaskMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/tasks/{id}/work", { params: { path: { id } } })),
   );
 }
 
@@ -2808,6 +2880,31 @@ export function useAutomations() {
     queryKey: automationKeys.all,
     queryFn: () => unwrap(api.GET("/api/v1/automations")),
     refetchInterval: 30_000,
+  });
+}
+
+export type MorningBrief = Schemas["MorningBrief"];
+
+const briefKey = [...automationKeys.all, "brief"] as const;
+
+/** The morning brief of the person signed in (ADR-0159): an automation of its own kind. */
+export function useBrief() {
+  return useQuery({ queryKey: briefKey, queryFn: () => unwrap(api.GET("/api/v1/me/brief")) });
+}
+
+export function useSetBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewMorningBrief"]) => unwrap(api.PUT("/api/v1/me/brief", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useRemoveBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/me/brief")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
 
@@ -5163,6 +5260,30 @@ export function useWorkOnWorkshop() {
 
 export type ScienceKits = Schemas["ScienceKits"];
 export type ScienceKit = Schemas["ScienceKit"];
+
+export type InstanceFeature = Schemas["InstanceFeature"];
+const instanceFeaturesKey = ["admin", "features"] as const;
+
+/** What can be turned on or off for everyone (ADR-0157), whichever switch it has. */
+export function useInstanceFeatures() {
+  return useQuery({
+    queryKey: instanceFeaturesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/features")),
+  });
+}
+
+/** A feature changes what other screens offer: they are asked again. */
+export function useSetInstanceFeature() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/features/{id}", { params: { path: { id } }, body: { on } })),
+    onSuccess: (now) => {
+      qc.setQueryData(instanceFeaturesKey, now);
+      void qc.invalidateQueries({ predicate: (q) => q.queryKey[1] !== instanceFeaturesKey[1] });
+    },
+  });
+}
 
 const kitsKey = ["admin", "kits"] as const;
 

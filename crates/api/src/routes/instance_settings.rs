@@ -11,6 +11,7 @@ use axum::{
     extract::{Path, State},
 };
 use bragnan_core::config::Config;
+use bragnan_core::config::RequestLimits;
 use bragnan_core::{Error, error::ErrorKind};
 use bragnan_db::db_err;
 use bragnan_identity::session::AuthContext;
@@ -51,6 +52,8 @@ pub struct InstanceSettingField {
     pub max: Option<f64>,
     /// Zero is accepted too, and means "no limit".
     pub zero: bool,
+    /// The number that suits this server, where its size matters: more is accepted.
+    pub recommended: Option<f64>,
 }
 
 /// What is set together: a service, or one limit.
@@ -151,6 +154,7 @@ fn field(state: &AppState, stored: &Stored, unit: &Unit, source: Source, f: &Fie
         min,
         max,
         zero,
+        recommended: None,
     }
 }
 
@@ -158,6 +162,11 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<InstanceSettings, E
     let stored = stored(state).await?;
     let base = state.cfg.public_url.trim_end_matches('/');
     let (recent, has_password) = super::server::sign_in(state, ctx).await?;
+    let (memory, threads) = super::setup::machine().await;
+    let suits = |unit: &Unit, f: &Field| {
+        ((unit.id, f.name) == ("research", "at_once"))
+            .then(|| f64::from(RequestLimits::helpers_for(memory, threads)))
+    };
     let setting = |unit: &'static Unit| {
         let source = state.environment.source(unit, &stored);
         InstanceSetting {
@@ -173,7 +182,10 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<InstanceSettings, E
             fields: unit
                 .fields
                 .iter()
-                .map(|f| field(state, &stored, unit, source, f))
+                .map(|f| InstanceSettingField {
+                    recommended: suits(unit, f),
+                    ..field(state, &stored, unit, source, f)
+                })
                 .collect(),
             updated_at: (source == Source::App)
                 .then(|| stored.updated_at(unit.id))
@@ -329,7 +341,7 @@ async fn change(
     if unit.id == "update_channel" {
         super::updates::check_soon(&now).await?;
     }
-    if unit.id == "browser_engine" {
+    if matches!(unit.id, "browser_engine" | "helpers_browser") {
         super::sandbox::follow_browser(&now, ctx.scope()).await?;
     }
     // At once for the screen; the worker brings them again every minute.

@@ -200,5 +200,24 @@
   "github_assigned_title": "{repository}: sizə təyin edildi",
   "github_mentioned_title": "{repository}: siz qeyd olundunuz",
   "github_removed_title": "GitHub: {account} artıq bağlı deyil",
-  "github_removed_body": "Bragnan artıq bu hesabın repozitoriyalarına çata bilmir. Onu Mənim Bragnan, GitHub bölməsində yenidən əlavə edin."
+  "github_removed_body": "Bragnan artıq bu hesabın repozitoriyalarına çata bilmir. Onu Mənim Bragnan, GitHub bölməsində yenidən əlavə edin.",
+  "brief": {
+    "name": "Səhər brifinqi",
+    "ask": "Səhər brifinqimi yaz: bu gün nə vacibdir, bir neçə sətirdə. Bax:",
+    "calendar": "təqvimim: bu gün və sabaha hazırlamalı olduqlarım",
+    "tasks": "vaxtı keçmiş və ya bu gün son tarixi olan tapşırıqlarım",
+    "reminders": "bu günün xatırlatmalarım",
+    "mail": "dünəndən bəri gələn və məndən bir şey gözləyən e-poçtlar",
+    "inbox": "Bragnanda hələ oxumadıqlarım, aşağıda verilmişdir",
+    "rules": "Gözləyə bilməyənlə başla və nə vaxt olduğunu de. Yeni heç nə olmayanı burax. Bunlardan birinə baxa bilmirsənsə, sonda bir sətirdə de. Yalnız oxu və de: heç nəyi dəyişmə, heç nə göndərmə və heç kimə cavab vermə."
+  },
+  "task": {
+    "ask": "Bu tapşırığımı yerinə yetirin: {title}",
+    "notes": "Nə deyir:",
+    "steps": "Onun hələ ediləcək alt tapşırıqları:",
+    "links": "Nəyə bağlanır:",
+    "worked": "Oxumaq üçün: {title}",
+    "unfinished": "Bitməmiş: {title}",
+    "unfinished_body": "Bir şey məni sona çatmamış dayandırdı. Nə baş verdiyini görmək və ya yenidən cəhd etməyimi istəmək üçün tapşırığı açın."
+  }
 }

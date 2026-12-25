@@ -200,5 +200,24 @@
   "github_assigned_title": "{repository}: size atandı",
   "github_mentioned_title": "{repository}: sizden bahsedildi",
   "github_removed_title": "GitHub: {account} artık bağlı değil",
-  "github_removed_body": "Bragnan artık bu hesabın depolarına erişemiyor. Bragnan’ım, GitHub bölümünden tekrar ekleyin."
+  "github_removed_body": "Bragnan artık bu hesabın depolarına erişemiyor. Bragnan’ım, GitHub bölümünden tekrar ekleyin.",
+  "brief": {
+    "name": "Sabah özeti",
+    "ask": "Sabah özetimi yazın: bugün önemli olan şeyleri birkaç satırda anlatın. Şunlara bakın:",
+    "calendar": "takvimim: bugün ve yarın için hazırlamam gerekenler",
+    "tasks": "gecikmiş veya bugün teslim edilmesi gereken görevlerim",
+    "reminders": "bugünkü hatırlatıcılarım",
+    "mail": "dünden beri gelen ve benden bir şey bekleyen e-postalar",
+    "inbox": "Bragnan'da henüz okumadıklarım, aşağıda verilmiştir",
+    "rules": "Acele edilmesi gerekenlerle başlayın ve ne zaman olduğunu söyleyin. Yeni bir şey olmayanları atlayın. Bunlardan birine bakamazsanız, sonunda tek satırda belirtin. Sadece okuyun ve söyleyin: hiçbir şeyi değiştirmeyin, hiçbir şey göndermeyin ve kimseye cevap vermeyin."
+  },
+  "task": {
+    "ask": "Bu görevimi yapın: {title}",
+    "notes": "Ne diyor:",
+    "steps": "Hâlâ yapılacak alt görevleri:",
+    "links": "Nelere bağlanıyor:",
+    "worked": "Okunacak: {title}",
+    "unfinished": "Tamamlanmadı: {title}",
+    "unfinished_body": "Bir şey beni sona ulaşmadan durdurdu. Ne olduğunu görmek veya tekrar denememi sağlamak için görevi açın."
+  }
 }

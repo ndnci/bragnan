@@ -68,6 +68,7 @@ tokio.workspace = true
 tokio-util.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sha2.workspace = true
 csv.workspace = true
 sqlx.workspace = true
 base64.workspace = true
@@ -85,7 +86,6 @@ bragnan-paired.workspace = true
 rusqlite.workspace = true
 bragnan-channels = { workspace = true, features = ["testing"] }
 jsonschema.workspace = true
-sha2.workspace = true
 futures-util.workspace = true
 bragnan-cards = { workspace = true, features = ["testing"] }
 bragnan-apis = { workspace = true, features = ["testing"] }

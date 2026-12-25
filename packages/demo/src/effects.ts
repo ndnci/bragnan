@@ -452,6 +452,11 @@ export const EFFECTS: Record<string, Effect> = {
   },
   // Those named, or all of them.
   "POST /api/v1/notifications/read": read((n, { input }) => !input.ids || list(input.ids).includes(n.id)),
+  // What is open on screen says it by itself: refused, every visitor read an error nobody had asked for.
+  "POST /api/v1/notifications/seen": read((n, { input }) => {
+    const { kind, id, url } = isItem(n.subject) ? n.subject : ({} as Item);
+    return kind === input.kind && (id ?? url ?? null) === (input.id ?? null);
+  }),
   "POST /api/v1/subjects/{id}/read": read((n, { params }) => n.subject_id === params.id),
   "DELETE /api/v1/notifications/{id}": (s, w) => {
     if (!s.drop(w.params.id!)) return REFUSED;
@@ -501,6 +506,23 @@ export const EFFECTS: Record<string, Effect> = {
     b.features = input;
     b.chosen = true;
   }),
+  // One list, but each feature keeps the switch it has (ADR-0157).
+  "PUT /api/v1/admin/features/{id}": (s, { input, params }) => {
+    const all = items(s.entries.get(`GET ${V1}/admin/features`)?.body);
+    const one = all.find((f) => f.id === params.id);
+    if (!one || one.fixed) return REFUSED;
+    one.on = input.on === true;
+    const sandbox = s.object(`${V1}/admin/sandbox`);
+    if (sandbox && isItem(sandbox.features) && text(one.id) in sandbox.features) {
+      const features: Item = { ...sandbox.features, [text(one.id)]: one.on };
+      // The browser reaches pages through the internet access of programs.
+      if (one.id === "browser" && one.on) features.internet = true;
+      if (one.id === "internet" && !one.on) features.browser = false;
+      Object.assign(sandbox, { features, chosen: true });
+      for (const f of all) if (text(f.id) in features) f.on = features[text(f.id)];
+    }
+    return all;
+  },
   "PUT /api/v1/admin/server/backups": settings("/admin/server", (b, { input }) => {
     b.backups = { ...(isItem(b.backups) ? b.backups : {}), ...input };
   }),
@@ -848,6 +870,12 @@ export const EFFECTS: Record<string, Effect> = {
   "POST /api/v1/runs/{id}/cancel": run({ cancel_requested: true }),
   "POST /api/v1/runs/{id}/pause": run({ pause_requested: true }),
   "POST /api/v1/runs/{id}/resume": run({ pause_requested: false }),
+  "POST /api/v1/runs/{id}/retry": run({
+    status: "queued",
+    error_code: null,
+    error_message: null,
+    finished_at: null,
+  }),
   // What a request was given (ADR-0098): only what is sent changes.
   "PATCH /api/v1/runs/{id}/limits": (s, w) => {
     const change: Item = {};

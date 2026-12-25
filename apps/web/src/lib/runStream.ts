@@ -179,7 +179,10 @@ export interface ModelRouting {
   chosenBy: string | null;
 }
 
-/** Images, videos or sounds a model created in this request, kept in Files (ADR-0086). */
+/**
+ * Images, videos or sounds a model created in this request, kept in Files (ADR-0086); Office files the
+ * assistant wrote (ADR-0162), which name no model.
+ */
 export interface CreatedMedia {
   model: string;
   service: string;
@@ -666,7 +669,8 @@ export function useRunStream(runId: string, { kept = false, quiet = false } = {}
         stopped: phase === "queued" || phase === "running" ? null : v.stopped,
         concluding: p.conclude ?? (phase === "queued" || phase === "running" ? v.concluding : false),
         trouble: phase === "running" ? v.trouble : null,
-        error: p.error ?? v.error,
+        // Taken up again: why it had failed is over too.
+        error: phase === "queued" || phase === "running" ? null : (p.error ?? v.error),
         pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,
         cancelRequested: p.cancel_requested ?? v.cancelRequested,
       }));

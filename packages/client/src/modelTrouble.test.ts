@@ -1,10 +1,13 @@
 import { expect, it } from "vitest";
-import { modelFailure, originalError, picturesUnseen, shortModel } from "./modelTrouble";
+import { modelFailure, originalError, picturesUnseen, providerSaid, shortModel } from "./modelTrouble";
 
 it("tells a failure of the model from the others", () => {
   expect(modelFailure("provider_quota_exceeded")).toBe("quota_exceeded");
   expect(modelFailure("worker_lost")).toBeNull();
   expect(modelFailure(null)).toBeNull();
+  expect(modelFailure("empty_response")).toBe("empty_response");
+  expect(providerSaid("empty_response")).toBe(false);
+  expect(providerSaid("unavailable")).toBe(true);
 });
 
 it("lays out the words of a provider, and never loses them", () => {

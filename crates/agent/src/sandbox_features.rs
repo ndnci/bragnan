@@ -55,6 +55,30 @@ impl Features {
         }
     }
 
+    /// Once `id` is turned on or off, with what goes with it: the browser reaches pages through the internet
+    /// access of programs.
+    #[must_use]
+    pub fn turned(self, id: &str, on: bool) -> Self {
+        match id {
+            "internet" => Self {
+                internet: on,
+                browser: on && self.browser,
+                ..self
+            },
+            "browser" => Self {
+                internet: on || self.internet,
+                browser: on,
+                ..self
+            },
+            "app_builds" => Self {
+                app_builds: on,
+                ..self
+            },
+            "workshop" => Self { workshop: on, ..self },
+            _ => self,
+        }
+    }
+
     /// No internet, no browser: pages are reached through the sandbox's egress proxy.
     fn consistent(self) -> Self {
         Self {
@@ -154,7 +178,8 @@ pub async fn reconcile_images(
     Ok(())
 }
 
-/// The browser that was chosen (ADR-0153), and one that draws to photograph apps when that one does not. The others
+/// The browser that was chosen (ADR-0153), the one of helpers (ADR-0161), and one that draws to photograph apps when
+/// the first one does not. The others
 /// go once those are there: a download that fails does not leave the instance without a browser.
 async fn reconcile_browsers(
     sandbox: &bragnan_sandbox::client::SandboxClient,
@@ -167,7 +192,8 @@ async fn reconcile_browsers(
         .app_builds
         .then(|| health.engine_that_draws(sandbox.engine()))
         .flatten();
-    let kept: Vec<_> = [used, draws].into_iter().flatten().collect();
+    let helpers = on.browser.then(|| sandbox.engine_of_helpers(health)).flatten();
+    let kept: Vec<_> = [used, draws, helpers].into_iter().flatten().collect();
     // One's own browser is driven from the image of another one: that image stays for both.
     let stays = |id: &str| {
         bragnan_core::browser_engines::get(id).is_some_and(|e| kept.iter().any(|k| k.image == e.image))

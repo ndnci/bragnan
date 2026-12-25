@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use uuid::Uuid;
 
-use crate::{Actor, TaskRow, delete, event, get};
+use crate::{Actor, TaskRow, alone, delete, event, get};
 
 /// How often a task comes back.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, sqlx::Type, utoipa::ToSchema)]
@@ -144,6 +144,7 @@ pub(crate) async fn follow(tx: &mut Tx, actor: Actor, task: &TaskRow) -> Result<
     let mut first = None;
     while let Some((old, parent)) = left.pop() {
         let new = copy(tx, actor, old, parent, moved, &tz).await?;
+        alone::repeat(tx, old, new).await?;
         first.get_or_insert(new);
         let children: Vec<Uuid> =
             sqlx::query_scalar("SELECT id FROM tasks WHERE parent_id = $1 AND status <> 'cancelled'")

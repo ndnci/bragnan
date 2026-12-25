@@ -1,0 +1,42 @@
+"use client";
+
+import { Alert, Button, Loader } from "@mantine/core";
+import { IconPlayerStop } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useCancelRun } from "@/lib/api";
+import { isTerminal, type RunView } from "@/lib/runStream";
+import { useNotify } from "./panels/ui";
+
+/** How a question asked from a screen goes, whose answer is a list there: at work, stopped, or failed. */
+export function AskProgress({ id, run, working }: { id: string; run: RunView; working: string }) {
+  const t = useTranslations("allRequests");
+  const notify = useNotify();
+  const stop = useCancelRun();
+  return (
+    <>
+      {!isTerminal(run.phase) && (
+        <div className="flex items-center gap-3 text-sm text-muted">
+          <Loader size={16} aria-hidden="true" />
+          <span role="status" className="flex-1">
+            {run.cancelRequested ? t("stopping") : working}
+          </span>
+          <Button
+            size="xs"
+            variant="default"
+            leftSection={<IconPlayerStop size={14} aria-hidden="true" />}
+            loading={stop.isPending || run.cancelRequested}
+            onClick={() => stop.mutate(id, { onError: notify.error })}
+          >
+            {t("stop")}
+          </Button>
+        </div>
+      )}
+      {run.phase === "failed" && (
+        <Alert color="red" variant="light" title={t("findFailed")}>
+          {run.error?.message}
+        </Alert>
+      )}
+      {run.phase === "cancelled" && <p className="m-0 text-sm text-muted">{t("stopped")}</p>}
+    </>
+  );
+}
