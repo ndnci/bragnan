@@ -9807,7 +9807,8 @@
       "protocol_error": "O fornecedor deste modelo enviou uma resposta que não foi possível compreender. Tente novamente ou escolha outro modelo.",
       "capability_unsupported": "Este modelo não consegue fazer o que o pedido exige. Escolha outro modelo.",
       "model_without_tools": "Este modelo não consegue usar ferramentas, e o pedido precisa delas. Escolha outro modelo.",
-      "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia."
+      "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia.",
+      "empty_response": "Este modelo não escreveu nenhuma resposta. Tente novamente ou escolha outro modelo."
     },
     "pictures": {
       "blind": "{model} não lê imagens",

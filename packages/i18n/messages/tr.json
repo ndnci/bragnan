@@ -9807,7 +9807,8 @@
       "protocol_error": "Bu modelin sağlayıcısı anlaşılamayan bir yanıt gönderdi. Tekrar deneyin veya başka bir model seçin.",
       "capability_unsupported": "Bu model, isteğin gerektirdiğini yapamıyor. Başka bir model seçin.",
       "model_without_tools": "Bu model araç kullanamıyor, istek ise araç gerektiriyor. Başka bir model seçin.",
-      "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin."
+      "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin.",
+      "empty_response": "Bu model bir yanıt yazmadı. Tekrar deneyin veya başka bir model seçin."
     },
     "pictures": {
       "blind": "{model} resimleri okumuyor",

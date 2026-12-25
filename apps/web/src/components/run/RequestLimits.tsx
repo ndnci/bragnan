@@ -15,6 +15,7 @@ import { useBudgets, useConcludeRun, useRunLimits, useSetRunLimits, type LimitsC
 import { useCan } from "@/lib/access";
 import { formatMoney, MICROS, toMicros } from "@bragnan/client/money";
 import { DURATIONS, formatMinutes } from "@bragnan/client/requestLimits";
+import { longLabel } from "@/lib/longLabel";
 import { ownLimit } from "@/lib/requestLimits";
 import { isTerminal, LIMIT_REASONS, type RunView } from "@/lib/runStream";
 import { openRequestLimits } from "@/lib/showCard";
@@ -174,6 +175,7 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
             size="compact-sm"
             radius="xl"
             variant="subtle"
+            styles={longLabel}
             leftSection={<IconSettings size={14} aria-hidden="true" />}
             onClick={openRequestLimits}
           >

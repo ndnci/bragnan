@@ -16,6 +16,7 @@ Nothing yet.
   earlier version are no longer read by the model. In the terminal: `bragnan requests retry`.
 - **A model that thinks until it has no room left to answer no longer ends your request.** It is asked again, once, to answer without
   thinking at length, then another of your models takes over if there is one.
+- When it still writes nothing, the message says so in your language, and offers to choose another model.
 - **The limits of one request are easier to find.** When a request pauses at one, a button opens the setting for those who may change it;
   the others read who can. The setting has a card of its own, **What one request may use**, in Administration → Shared models, and
   Administration → Limits & prices leads to it.

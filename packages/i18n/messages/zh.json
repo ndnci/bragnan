@@ -9807,7 +9807,8 @@
       "protocol_error": "此模型的提供商返回了无法理解的响应。请重试，或选择其他模型。",
       "capability_unsupported": "此模型无法完成该请求所需的操作。请选择其他模型。",
       "model_without_tools": "此模型无法使用工具，而该请求需要工具。请选择其他模型。",
-      "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。"
+      "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。",
+      "empty_response": "此模型没有写出回答。请重试，或选择其他模型。"
     },
     "pictures": {
       "blind": "{model} 无法读取图片",

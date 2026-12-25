@@ -9807,7 +9807,8 @@
       "protocol_error": "Bu modelin təminatçısı anlaşılmayan cavab göndərdi. Yenidən cəhd edin və ya başqa model seçin.",
       "capability_unsupported": "Bu model sorğunun tələb etdiyini edə bilmir. Başqa model seçin.",
       "model_without_tools": "Bu model alətlərdən istifadə edə bilmir, sorğuya isə onlar lazımdır. Başqa model seçin.",
-      "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin."
+      "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin.",
+      "empty_response": "Bu model cavab yazmadı. Yenidən cəhd edin və ya başqa model seçin."
     },
     "pictures": {
       "blind": "{model} şəkilləri oxumur",

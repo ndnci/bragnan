@@ -9807,7 +9807,8 @@
       "protocol_error": "De provider van dit model stuurde een antwoord dat niet te begrijpen was. Probeer het opnieuw of kies een ander model.",
       "capability_unsupported": "Dit model kan niet wat het verzoek nodig heeft. Kies een ander model.",
       "model_without_tools": "Dit model kan geen hulpmiddelen gebruiken, en het verzoek heeft die nodig. Kies een ander model.",
-      "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet."
+      "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet.",
+      "empty_response": "Dit model schreef geen antwoord. Probeer het opnieuw of kies een ander model."
     },
     "pictures": {
       "blind": "{model} leest geen afbeeldingen",

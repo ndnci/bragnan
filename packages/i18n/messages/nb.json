@@ -9807,7 +9807,8 @@
       "protocol_error": "Leverandøren av denne modellen sendte et svar som ikke kunne forstås. Prøv igjen, eller velg en annen modell.",
       "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
       "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
-      "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det."
+      "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det.",
+      "empty_response": "Denne modellen skrev ikke noe svar. Prøv igjen, eller velg en annen modell."
     },
     "pictures": {
       "blind": "{model} leser ikke bilder",

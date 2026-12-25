@@ -591,7 +591,8 @@
         "protocol_error": "The provider of this model sent an answer that could not be understood. Try again, or choose another model.",
         "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
         "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
-        "model_without_pictures": "This model does not read pictures. Choose one that does."
+        "model_without_pictures": "This model does not read pictures. Choose one that does.",
+        "empty_response": "This model did not write an answer. Try again, or choose another model."
       },
       "pictures": {
         "blind": "{model} does not read pictures",
@@ -1727,7 +1728,8 @@
         "protocol_error": "Le fournisseur de ce modèle a envoyé une réponse incompréhensible. Réessayez, ou choisissez un autre modèle.",
         "capability_unsupported": "Ce modèle ne sait pas faire ce que la demande exige. Choisissez un autre modèle.",
         "model_without_tools": "Ce modèle ne sait pas utiliser d’outils, et la demande en a besoin. Choisissez un autre modèle.",
-        "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit."
+        "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit.",
+        "empty_response": "Ce modèle n’a pas écrit de réponse. Réessayez, ou choisissez un autre modèle."
       },
       "pictures": {
         "blind": "{model} ne lit pas les images",
@@ -2863,7 +2865,8 @@
         "protocol_error": "El proveedor de este modelo envió una respuesta que no se pudo entender. Vuelve a intentarlo o elige otro modelo.",
         "capability_unsupported": "Este modelo no puede hacer lo que necesita la solicitud. Elige otro modelo.",
         "model_without_tools": "Este modelo no puede usar herramientas, y la solicitud las necesita. Elige otro modelo.",
-        "model_without_pictures": "Este modelo no lee imágenes. Elige uno que las lea."
+        "model_without_pictures": "Este modelo no lee imágenes. Elige uno que las lea.",
+        "empty_response": "Este modelo no escribió ninguna respuesta. Vuelve a intentarlo o elige otro modelo."
       },
       "pictures": {
         "blind": "{model} no lee imágenes",
@@ -3999,7 +4002,8 @@
         "protocol_error": "Il fornitore di questo modello ha inviato una risposta incomprensibile. Riprova o scegli un altro modello.",
         "capability_unsupported": "Questo modello non sa fare ciò che serve alla richiesta. Scegli un altro modello.",
         "model_without_tools": "Questo modello non sa usare gli strumenti, e la richiesta ne ha bisogno. Scegli un altro modello.",
-        "model_without_pictures": "Questo modello non legge le immagini. Scegline uno che le legge."
+        "model_without_pictures": "Questo modello non legge le immagini. Scegline uno che le legge.",
+        "empty_response": "Questo modello non ha scritto alcuna risposta. Riprova o scegli un altro modello."
       },
       "pictures": {
         "blind": "{model} non legge le immagini",
@@ -5135,7 +5139,8 @@
         "protocol_error": "Der Anbieter dieses Modells hat eine unverständliche Antwort geschickt. Versuche es erneut oder wähle ein anderes Modell.",
         "capability_unsupported": "Dieses Modell kann nicht, was die Anfrage braucht. Wähle ein anderes Modell.",
         "model_without_tools": "Dieses Modell kann keine Werkzeuge benutzen, und die Anfrage braucht welche. Wähle ein anderes Modell.",
-        "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest."
+        "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest.",
+        "empty_response": "Dieses Modell hat keine Antwort geschrieben. Versuche es erneut oder wähle ein anderes Modell."
       },
       "pictures": {
         "blind": "{model} liest keine Bilder",
@@ -6271,7 +6276,8 @@
         "protocol_error": "De provider van dit model stuurde een antwoord dat niet te begrijpen was. Probeer het opnieuw of kies een ander model.",
         "capability_unsupported": "Dit model kan niet wat het verzoek nodig heeft. Kies een ander model.",
         "model_without_tools": "Dit model kan geen hulpmiddelen gebruiken, en het verzoek heeft die nodig. Kies een ander model.",
-        "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet."
+        "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet.",
+        "empty_response": "Dit model schreef geen antwoord. Probeer het opnieuw of kies een ander model."
       },
       "pictures": {
         "blind": "{model} leest geen afbeeldingen",
@@ -7407,7 +7413,8 @@
         "protocol_error": "O fornecedor deste modelo enviou uma resposta que não foi possível compreender. Tente novamente ou escolha outro modelo.",
         "capability_unsupported": "Este modelo não consegue fazer o que o pedido exige. Escolha outro modelo.",
         "model_without_tools": "Este modelo não consegue usar ferramentas, e o pedido precisa delas. Escolha outro modelo.",
-        "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia."
+        "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia.",
+        "empty_response": "Este modelo não escreveu nenhuma resposta. Tente novamente ou escolha outro modelo."
       },
       "pictures": {
         "blind": "{model} não lê imagens",
@@ -8543,7 +8550,8 @@
         "protocol_error": "Modellens leverantör skickade ett svar som inte gick att förstå. Försök igen eller välj en annan modell.",
         "capability_unsupported": "Den här modellen kan inte göra det som förfrågan kräver. Välj en annan modell.",
         "model_without_tools": "Den här modellen kan inte använda verktyg, och förfrågan behöver dem. Välj en annan modell.",
-        "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det."
+        "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det.",
+        "empty_response": "Den här modellen skrev inget svar. Försök igen eller välj en annan modell."
       },
       "pictures": {
         "blind": "{model} läser inte bilder",
@@ -9679,7 +9687,8 @@
         "protocol_error": "Udbyderen af denne model sendte et svar, der ikke kunne forstås. Prøv igen, eller vælg en anden model.",
         "capability_unsupported": "Denne model kan ikke det, anmodningen kræver. Vælg en anden model.",
         "model_without_tools": "Denne model kan ikke bruge værktøjer, og anmodningen har brug for dem. Vælg en anden model.",
-        "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør."
+        "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør.",
+        "empty_response": "Denne model skrev ikke noget svar. Prøv igen, eller vælg en anden model."
       },
       "pictures": {
         "blind": "{model} læser ikke billeder",
@@ -10815,7 +10824,8 @@
         "protocol_error": "Leverandøren av denne modellen sendte et svar som ikke kunne forstås. Prøv igjen, eller velg en annen modell.",
         "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
         "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
-        "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det."
+        "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det.",
+        "empty_response": "Denne modellen skrev ikke noe svar. Prøv igjen, eller velg en annen modell."
       },
       "pictures": {
         "blind": "{model} leser ikke bilder",
@@ -11951,7 +11961,8 @@
         "protocol_error": "Mallin tarjoaja lähetti vastauksen, jota ei voitu ymmärtää. Yritä uudelleen tai valitse toinen malli.",
         "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
         "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
-        "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee."
+        "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee.",
+        "empty_response": "Tämä malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
       },
       "pictures": {
         "blind": "{model} ei lue kuvia",
@@ -13087,7 +13098,8 @@
         "protocol_error": "此模型的提供商返回了无法理解的响应。请重试，或选择其他模型。",
         "capability_unsupported": "此模型无法完成该请求所需的操作。请选择其他模型。",
         "model_without_tools": "此模型无法使用工具，而该请求需要工具。请选择其他模型。",
-        "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。"
+        "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。",
+        "empty_response": "此模型没有写出回答。请重试，或选择其他模型。"
       },
       "pictures": {
         "blind": "{model} 无法读取图片",
@@ -14223,7 +14235,8 @@
         "protocol_error": "このモデルのプロバイダーから、解釈できない応答が返されました。もう一度お試しいただくか、別のモデルを選択してください。",
         "capability_unsupported": "このモデルでは、依頼に必要な処理ができません。別のモデルを選択してください。",
         "model_without_tools": "このモデルはツールを使えませんが、依頼にはツールが必要です。別のモデルを選択してください。",
-        "model_without_pictures": "このモデルは画像を読み取れません。画像を読み取れるモデルを選択してください。"
+        "model_without_pictures": "このモデルは画像を読み取れません。画像を読み取れるモデルを選択してください。",
+        "empty_response": "このモデルは回答を書きませんでした。もう一度お試しいただくか、別のモデルを選択してください。"
       },
       "pictures": {
         "blind": "{model} は画像を読み取れません",
@@ -15359,7 +15372,8 @@
         "protocol_error": "이 모델의 제공자가 이해할 수 없는 응답을 보냈습니다. 다시 시도하거나 다른 모델을 선택하세요.",
         "capability_unsupported": "이 모델은 요청에 필요한 작업을 할 수 없습니다. 다른 모델을 선택하세요.",
         "model_without_tools": "이 모델은 도구를 사용할 수 없지만 요청에는 도구가 필요합니다. 다른 모델을 선택하세요.",
-        "model_without_pictures": "이 모델은 이미지를 읽지 못합니다. 이미지를 읽는 모델을 선택하세요."
+        "model_without_pictures": "이 모델은 이미지를 읽지 못합니다. 이미지를 읽는 모델을 선택하세요.",
+        "empty_response": "이 모델이 답변을 작성하지 않았습니다. 다시 시도하거나 다른 모델을 선택하세요."
       },
       "pictures": {
         "blind": "이미지를 읽지 못하는 모델: {model}",
@@ -16495,7 +16509,8 @@
         "protocol_error": "أرسل مزود هذا النموذج إجابة تعذر فهمها. حاول مرة أخرى، أو اختر نموذجًا آخر.",
         "capability_unsupported": "لا يستطيع هذا النموذج القيام بما يتطلبه الطلب. اختر نموذجًا آخر.",
         "model_without_tools": "لا يستطيع هذا النموذج استخدام الأدوات، والطلب يحتاج إليها. اختر نموذجًا آخر.",
-        "model_without_pictures": "هذا النموذج لا يقرأ الصور. اختر نموذجًا يقرؤها."
+        "model_without_pictures": "هذا النموذج لا يقرأ الصور. اختر نموذجًا يقرؤها.",
+        "empty_response": "لم يكتب هذا النموذج أي إجابة. حاول مرة أخرى، أو اختر نموذجًا آخر."
       },
       "pictures": {
         "blind": "{model} لا يقرأ الصور",
@@ -17631,7 +17646,8 @@
         "protocol_error": "इस मॉडल के प्रदाता ने ऐसा उत्तर भेजा जो समझा नहीं जा सका। पुनः प्रयास करें, या दूसरा मॉडल चुनें।",
         "capability_unsupported": "यह मॉडल वह नहीं कर सकता जो अनुरोध के लिए ज़रूरी है। दूसरा मॉडल चुनें।",
         "model_without_tools": "यह मॉडल टूल का उपयोग नहीं कर सकता, और अनुरोध को उनकी ज़रूरत है। दूसरा मॉडल चुनें।",
-        "model_without_pictures": "यह मॉडल चित्र नहीं पढ़ता। ऐसा मॉडल चुनें जो पढ़ता हो।"
+        "model_without_pictures": "यह मॉडल चित्र नहीं पढ़ता। ऐसा मॉडल चुनें जो पढ़ता हो।",
+        "empty_response": "इस मॉडल ने कोई उत्तर नहीं लिखा। पुनः प्रयास करें, या दूसरा मॉडल चुनें।"
       },
       "pictures": {
         "blind": "{model} चित्र नहीं पढ़ता",
@@ -18767,7 +18783,8 @@
         "protocol_error": "Bu modelin təminatçısı anlaşılmayan cavab göndərdi. Yenidən cəhd edin və ya başqa model seçin.",
         "capability_unsupported": "Bu model sorğunun tələb etdiyini edə bilmir. Başqa model seçin.",
         "model_without_tools": "Bu model alətlərdən istifadə edə bilmir, sorğuya isə onlar lazımdır. Başqa model seçin.",
-        "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin."
+        "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin.",
+        "empty_response": "Bu model cavab yazmadı. Yenidən cəhd edin və ya başqa model seçin."
       },
       "pictures": {
         "blind": "{model} şəkilləri oxumur",
@@ -19903,7 +19920,8 @@
         "protocol_error": "Այս մոդելի մատակարարն ուղարկել է պատասխան, որը հնարավոր չեղավ հասկանալ։ Փորձեք կրկին կամ ընտրեք մեկ այլ մոդել։",
         "capability_unsupported": "Այս մոդելը չի կարող անել այն, ինչ պահանջում է հարցումը։ Ընտրեք մեկ այլ մոդել։",
         "model_without_tools": "Այս մոդելը չի կարող գործիքներ օգտագործել, իսկ հարցմանը դրանք պետք են։ Ընտրեք մեկ այլ մոդել։",
-        "model_without_pictures": "Այս մոդելը նկարներ չի կարդում։ Ընտրեք մեկը, որը կարդում է։"
+        "model_without_pictures": "Այս մոդելը նկարներ չի կարդում։ Ընտրեք մեկը, որը կարդում է։",
+        "empty_response": "Այս մոդելը պատասխան չգրեց։ Փորձեք կրկին կամ ընտրեք մեկ այլ մոդել։"
       },
       "pictures": {
         "blind": "{model}. նկարներ չի կարդում",
@@ -21039,7 +21057,8 @@
         "protocol_error": "ამ მოდელის პროვაიდერმა გამოგზავნა პასუხი, რომლის გაგებაც ვერ მოხერხდა. სცადეთ ხელახლა ან აირჩიეთ სხვა მოდელი.",
         "capability_unsupported": "ამ მოდელს არ შეუძლია ის, რაც მოთხოვნას სჭირდება. აირჩიეთ სხვა მოდელი.",
         "model_without_tools": "ამ მოდელს არ შეუძლია ხელსაწყოების გამოყენება, მოთხოვნას კი ისინი სჭირდება. აირჩიეთ სხვა მოდელი.",
-        "model_without_pictures": "ეს მოდელი სურათებს არ კითხულობს. აირჩიეთ ისეთი, რომელიც კითხულობს."
+        "model_without_pictures": "ეს მოდელი სურათებს არ კითხულობს. აირჩიეთ ისეთი, რომელიც კითხულობს.",
+        "empty_response": "ამ მოდელმა პასუხი არ დაწერა. სცადეთ ხელახლა ან აირჩიეთ სხვა მოდელი."
       },
       "pictures": {
         "blind": "{model} სურათებს არ კითხულობს",
@@ -22175,7 +22194,8 @@
         "protocol_error": "Bu modelin sağlayıcısı anlaşılamayan bir yanıt gönderdi. Tekrar deneyin veya başka bir model seçin.",
         "capability_unsupported": "Bu model, isteğin gerektirdiğini yapamıyor. Başka bir model seçin.",
         "model_without_tools": "Bu model araç kullanamıyor, istek ise araç gerektiriyor. Başka bir model seçin.",
-        "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin."
+        "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin.",
+        "empty_response": "Bu model bir yanıt yazmadı. Tekrar deneyin veya başka bir model seçin."
       },
       "pictures": {
         "blind": "{model} resimleri okumuyor",
@@ -23311,7 +23331,8 @@
         "protocol_error": "Провайдер этой модели прислал ответ, который не удалось понять. Повторите попытку или выберите другую модель.",
         "capability_unsupported": "Эта модель не умеет делать то, что нужно для запроса. Выберите другую модель.",
         "model_without_tools": "Эта модель не умеет пользоваться инструментами, а для запроса они нужны. Выберите другую модель.",
-        "model_without_pictures": "Эта модель не читает изображения. Выберите ту, которая читает."
+        "model_without_pictures": "Эта модель не читает изображения. Выберите ту, которая читает.",
+        "empty_response": "Эта модель не написала ответ. Повторите попытку или выберите другую модель."
       },
       "pictures": {
         "blind": "{model} не читает изображения",
@@ -24447,7 +24468,8 @@
         "protocol_error": "Постачальник цієї моделі надіслав відповідь, яку не вдалося зрозуміти. Спробуйте ще раз або оберіть іншу модель.",
         "capability_unsupported": "Ця модель не вміє робити те, що потрібно для запиту. Оберіть іншу модель.",
         "model_without_tools": "Ця модель не вміє користуватися інструментами, а для запиту вони потрібні. Оберіть іншу модель.",
-        "model_without_pictures": "Ця модель не читає зображення. Оберіть ту, яка читає."
+        "model_without_pictures": "Ця модель не читає зображення. Оберіть ту, яка читає.",
+        "empty_response": "Ця модель не написала відповіді. Спробуйте ще раз або оберіть іншу модель."
       },
       "pictures": {
         "blind": "{model} не читає зображення",

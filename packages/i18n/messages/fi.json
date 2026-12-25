@@ -9807,7 +9807,8 @@
       "protocol_error": "Mallin tarjoaja lähetti vastauksen, jota ei voitu ymmärtää. Yritä uudelleen tai valitse toinen malli.",
       "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
       "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
-      "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee."
+      "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee.",
+      "empty_response": "Tämä malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
     },
     "pictures": {
       "blind": "{model} ei lue kuvia",
