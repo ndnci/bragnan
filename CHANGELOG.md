@@ -26,6 +26,8 @@ its Conventional Commits.
 - When something needs a part that is not installed, such as voice or the code sandbox, an administrator gets a card to
   accept under the answer, instead of a link to a screen.
 - Ask again for something that waits at a limit in another request: it does it, instead of saying that the result will come.
+- It no longer says that voice has to be installed: speaking, and answers read aloud, work with your browser or phone. The voice service
+  of the server is for speech that stays on it.
 - It can say what Bragnan costs, and no longer says that a page it wrote is in your Files: you save it as a PDF with its button.
 
 ## 0.11.0 — 2026-12-25
