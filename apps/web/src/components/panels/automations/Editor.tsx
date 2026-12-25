@@ -36,6 +36,7 @@ import { DateTimeField, TimeField } from "../../DateField";
 import { Select } from "../../Select";
 import { PriorityIcon } from "../tasks/meta";
 import { TimeZoneSelect } from "../../TimeZoneSelect";
+import { ServiceEvent, useServiceEvent } from "./ServiceEvent";
 
 type Trigger = AutomationDefinition["trigger"];
 type Action = AutomationDefinition["action"];
@@ -49,6 +50,7 @@ const EVENTS = [
   "github.pull_request",
   "github.issue",
   "github.comment",
+  "mcp.event",
 ] as const;
 /** What GitHub says happened, per event (the `action` of its delivery); a push has none. */
 const GITHUB_ACTIONS: Record<string, readonly string[]> = {
@@ -108,6 +110,8 @@ export function AutomationEditor({
   const [eventRepository, setEventRepository] = useState<string>(str(filter.repository) || "any");
   const [eventAction, setEventAction] = useState<string>(str(filter.action) || "any");
   const github = eventKind.startsWith("github.");
+  const inService = trigger === "event" && eventKind === "mcp.event";
+  const service = useServiceEvent(a, inService);
   const repositories = useGithubRepositories(trigger === "event" && github);
   const [action, setAction] = useState<Action>(a?.action ?? "create_task");
   const [prompt, setPrompt] = useState(str(cfg.prompt));
@@ -154,14 +158,16 @@ export function AutomationEditor({
       event_kind: trigger === "event" ? eventKind : null,
       event_filter: (trigger !== "event"
         ? {}
-        : github
-          ? {
-              ...(eventRepository !== "any" ? { repository: eventRepository } : {}),
-              ...(eventAction !== "any" && GITHUB_ACTIONS[eventKind] ? { action: eventAction } : {}),
-            }
-          : eventPriority !== "any"
-            ? { priority: Number(eventPriority) }
-            : {}) as AutomationDefinition["event_filter"],
+        : inService
+          ? service.filter
+          : github
+            ? {
+                ...(eventRepository !== "any" ? { repository: eventRepository } : {}),
+                ...(eventAction !== "any" && GITHUB_ACTIONS[eventKind] ? { action: eventAction } : {}),
+              }
+            : eventPriority !== "any"
+              ? { priority: Number(eventPriority) }
+              : {}) as AutomationDefinition["event_filter"],
       action,
       action_config: config as AutomationDefinition["action_config"],
       concurrency: concurrency as AutomationDefinition["concurrency"],
@@ -171,8 +177,16 @@ export function AutomationEditor({
     };
   };
 
+  /** Whether the service and what happens in it are chosen; says what is missing otherwise. */
+  const isChosen = () => {
+    if (!inService || service.ready) return true;
+    service.check();
+    return false;
+  };
+
   const runPreview = () => {
     setError(null);
+    if (!isChosen()) return;
     preview.mutate(definition(), {
       onSuccess: setShown,
       onError: (e) => {
@@ -186,6 +200,7 @@ export function AutomationEditor({
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (!isChosen()) return;
     save.mutate(
       { id: a?.id ?? null, body: definition() },
       {
@@ -328,7 +343,7 @@ export function AutomationEditor({
                   setEventAction("any");
                 }}
               />
-              {!github ? (
+              {inService ? null : !github ? (
                 <Select
                   size="xs"
                   label={t("fields.eventPriority")}
@@ -379,6 +394,8 @@ export function AutomationEditor({
               )}
             </div>
           )}
+
+          {inService && <ServiceEvent of={service} follows={a?.follows} />}
 
           {trigger === "webhook" && <p className="m-0 text-xs text-muted">{t("webhook.intro")}</p>}
           {trigger === "manual" && <p className="m-0 text-xs text-muted">{t("manualIntro")}</p>}

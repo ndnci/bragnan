@@ -60,6 +60,7 @@ import { AnswerCard, AnswerHead } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
 import { Proposal } from "@/ui/Proposal";
+import { ServerScreen } from "@/ui/ServerScreen";
 
 import { PicturesNote, RunFailed } from "@/ui/ModelTrouble";
 import { SitesRefused } from "@/ui/SitesRefused";
@@ -811,6 +812,11 @@ export default function Chat() {
                       />
                     ))}
 
+                  {turn.view.steps
+                    .filter((s) => s.subject?.kind === "mcp_screen" && s.status === "succeeded")
+                    .map((s) => (
+                      <ServerScreen key={s.id} id={s.subject?.id ?? ""} runId={turn.runId} />
+                    ))}
                   <SitesRefused steps={turn.view.steps} />
                   {turn.view.unseen && (
                     <PicturesNote

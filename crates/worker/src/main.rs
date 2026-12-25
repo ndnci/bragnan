@@ -379,6 +379,9 @@ impl Process {
             envelope: envelope.clone(),
             tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
         })
+        .register(bragnan_worker::service_jobs::Events::from_config(
+            cfg, envelope, &oauth,
+        ))
         .register(bragnan_worker::mail_jobs::Commands {
             envelope: envelope.clone(),
             settings: mail_settings.clone(),
@@ -516,6 +519,11 @@ impl Process {
                 .with_mail(mail_settings.clone())
                 .with_calendar(calendar_settings.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))
+                .with_service_events(bragnan_agent::tools::mcp::McpAccess {
+                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                    oauth: oauth.clone(),
+                    sandbox: None,
+                })
                 .with_github(bragnan_github::Settings::from_config(cfg))
                 .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
                 .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(cfg))

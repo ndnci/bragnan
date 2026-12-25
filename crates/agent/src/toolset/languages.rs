@@ -254,7 +254,8 @@ async fn found(r: &Registry, requests: &[&str; 5], locale: &str) -> (usize, Vec<
 async fn a_request_finds_its_tool_in_every_language() {
     let r = Registry::builtin()
         .with_mail(bragnan_mail::Settings::default())
-        .with_calendar(bragnan_calendar::Settings::default());
+        .with_calendar(bragnan_calendar::Settings::default())
+        .with_service_events(Default::default());
     for tool in TOOLS {
         let known = r.get(tool).map(|t| t.def().core);
         assert_eq!(known, Some(false), "{tool} is there, and has to be found");

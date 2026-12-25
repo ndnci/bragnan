@@ -16,6 +16,7 @@ pub mod memory_jobs;
 pub mod notify_jobs;
 pub mod sandbox_jobs;
 pub mod server_jobs;
+pub mod service_jobs;
 pub mod task_jobs;
 pub mod training_jobs;
 pub mod updates;
@@ -168,6 +169,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(2);
         if let Err(e) = queue.enqueue(automations).await {
             tracing::warn!(error = %e, "could not schedule automations");
+        }
+        // What happened in the connected services, every minute (only those whose time has come).
+        let events = NewJob::new(DEFAULT_QUEUE, service_jobs::EVENTS_KIND, serde_json::json!({}))
+            .idempotency_key(format!("mcp.events:{}", now.unix_timestamp() / 60))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(events).await {
+            tracing::warn!(error = %e, "could not schedule the events of connected services");
         }
         // Commands by email, every two minutes (a no-op without accounts that accept them).
         let mail = NewJob::new(DEFAULT_QUEUE, mail_jobs::COMMANDS_KIND, serde_json::json!({}))

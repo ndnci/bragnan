@@ -127,6 +127,7 @@ export const SCENE_OF_TOOL = {
   create_audio: "sound",
 
   list_automations: "automation",
+  list_service_events: "automation",
   create_automation: "automation",
   create_automation_script: "automation",
   update_automation_script: "automation",

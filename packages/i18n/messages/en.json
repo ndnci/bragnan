@@ -1888,6 +1888,38 @@
         "choose": "Choose a search service"
       }
     },
+    "question": {
+      "title": "{server} asks you something",
+      "what": "What it asks",
+      "who": "This question comes from {server}, a service you connected, and your answer is sent there. Never write a password or a key in it.",
+      "open": "Open {site}",
+      "pageHint": "Do what the page asks, then come back here and continue.",
+      "choose": "Choose…",
+      "time": "Time",
+      "send": "Send",
+      "continue": "Continue",
+      "decline": "Do not answer",
+      "answered": "Answer sent.",
+      "declined": "You did not answer.",
+      "problem": {
+        "required": "This field is required.",
+        "out_of_range": "This is too short, too long, or out of range.",
+        "invalid": "This value is not valid."
+      }
+    },
+    "screen": {
+      "title": "Screen of {server}",
+      "sites": "it may use {sites}",
+      "gone": "A screen was here. It is gone with the server it came from.",
+      "failed": "This screen could not be shown.",
+      "wants": "The screen of {server} wants to use “{tool}”.",
+      "linkTitle": "Open this page?",
+      "opens": "The screen of {server} wants to open this page in a new tab:",
+      "open": "Open",
+      "linkDeclined": "You did not open this page.",
+      "elsewhere": "{server} shows this result in a screen of its own, which opens in the web app.",
+      "openElsewhere": "Open the screen"
+    },
     "fallback": "{from} did not answer; switched to {to} ({provider}).",
     "light": "Simple request: answered by the light model {model}.",
     "escalated": "{model} took over to act.",
@@ -3271,7 +3303,8 @@
       "github_push": "When code is pushed to GitHub",
       "github_pull_request": "When a GitHub pull request changes",
       "github_issue": "When a GitHub issue changes",
-      "github_comment": "When someone comments on GitHub"
+      "github_comment": "When someone comments on GitHub",
+      "mcp_event": "When something happens in a connected service"
     },
     "when": {
       "hourly": "{interval, plural, one {Every hour} other {Every # hours}} at minute {minute}",
@@ -3282,7 +3315,9 @@
       "once": "Once",
       "webhook": "On a signed webhook",
       "manual": "By hand",
-      "minutes": "{count, plural, one {Every minute} other {Every # minutes}}"
+      "minutes": "{count, plural, one {Every minute} other {Every # minutes}}",
+      "service": "When “{event}” happens in {service}",
+      "serviceGone": "When “{event}” happens in a service that is no longer connected"
     },
     "concurrency": {
       "skip": "Skip if still running",
@@ -3536,6 +3571,33 @@
       "labeled": "Labeled",
       "created": "Posted",
       "edited": "Edited"
+    },
+    "service": {
+      "service": "Service",
+      "chooseService": "Choose a service",
+      "connect": "Connect a service",
+      "event": "What happens there",
+      "chooseEvent": "Choose what happens",
+      "asking": "Asking {service}…",
+      "required": "Choose one.",
+      "hint": "Bragnan asks the service regularly what is new, and starts once for each event, from now on. What the service says is data to work on: it never counts as a request from you.",
+      "silent": "{service} does not say what happens in it, so it cannot start an automation. Services that can say so in their documentation, under “MCP Events”.",
+      "notAnswering": "{service} did not say what happens in it",
+      "obstacles": {
+        "only_sent": "Cannot start an automation: the service sends it to an address on the internet, and cannot be asked.",
+        "arguments": "Cannot start an automation: it wants details that no field here can hold."
+      },
+      "errors": {
+        "no_events": "This service no longer says what happens in it.",
+        "no_event": "This service does not announce this event.",
+        "arguments": "The details given are not those the service wants."
+      },
+      "gone": "Service removed",
+      "goneInfo": "The service this automation follows is no longer connected, so nothing starts it. Open the automation to choose another one.",
+      "off": "Service turned off",
+      "offInfo": "{service} is turned off in My Bragnan, Other apps: nothing starts this automation until it is on again.",
+      "noAnswer": "No answer from the service",
+      "againInfo": "Bragnan asks again, less and less often, then pauses the automation and tells you."
     }
   },
   "files": {
@@ -7431,6 +7493,10 @@
     "readOnlyInfo": "It only looks things up, so it runs without asking you.",
     "changesInfo": "It may change things in the other app, so it asks you first.",
     "destructiveInfo": "It may delete or overwrite things, so it asks you every time.",
+    "screen": "With a screen",
+    "screenInfo": "Its result is shown in a page of this server, under the answer. That page is kept apart from Bragnan: it only gets this result.",
+    "screenOnly": "For its screens",
+    "screenOnlyInfo": "Only the screens of this server use it. Your assistant does not see it.",
     "statusInfo": {
       "ok": "The server answers and your assistant can use its tools.",
       "review": "The server changed its tools. Look at the changes below and accept them, or not.",
@@ -9898,6 +9964,7 @@
       "github_repos": "List GitHub repositories",
       "github_search": "Search code on GitHub",
       "list_automations": "List automations",
+      "list_service_events": "List the events of services",
       "list_reminders": "List reminders",
       "list_tasks": "List tasks",
       "mail_draft": "Write an email draft",
@@ -10024,6 +10091,7 @@
       "github_repos": "Lists the repositories you opened to Bragnan.",
       "github_search": "Searches the code of a repository.",
       "list_automations": "Reads your automations: what starts them and when they run next.",
+      "list_service_events": "Asks your connected services what can happen in them, for an automation to start from.",
       "list_reminders": "Reads your coming reminders and how often they repeat.",
       "list_tasks": "Reads your tasks and the shared ones, by list, date or status.",
       "mail_draft": "Writes an email and leaves it in your drafts; nothing is sent.",
@@ -10120,7 +10188,7 @@
       "card_issue": "Makes a virtual card at the card issuer you connected, for a single purchase on a single site, limited to its amount. The model never sees the number, and the card closes by itself after the purchase. You approve it unless one of your purchase rules covers the site and the amount.",
       "change_setting": "Changes one of your preferences when you ask: theme, language, time zone, name, voice, notifications, quiet hours, pictures of the browser. What protects your account, your password and these permissions can never be changed this way.",
       "confirm_credential": "Says how a sign-up went: the new login stays in your vault if it worked, and is removed if the site refused it.",
-      "create_automation": "Sets up something that happens without you: on a schedule, once at a date, or when a task is created, completed or assigned. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
+      "create_automation": "Sets up something that happens without you: on a schedule, once at a date, when a task is created, completed or assigned, or when something happens in a service you connected. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
       "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. You read the program and approve it before it ever runs.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
       "create_reminder": "Reminds you of something at the time you give, once or every day, weekday, week or month. It arrives under Reminders, and on your phone and chats when they are connected.",
@@ -10150,6 +10218,7 @@
       "github_repos": "Lists the GitHub repositories you opened to Bragnan: name, main branch, private or public, and whether changes are possible. No other repository can be read or changed.",
       "github_search": "Searches the code of one of your repositories, on its main branch. Very large files are left out, and GitHub limits it to about ten searches a minute.",
       "list_automations": "Reads your automations: what starts each one, what it does, whether it is paused and when it runs next.",
+      "list_service_events": "Asks the services you connected (MCP) what can happen in them, such as a new incident or a new order, and what each event wants to know, so that an automation can start from it. It reads and changes nothing, and sends nothing of yours besides the access you gave to that service.",
       "list_reminders": "Reads your coming reminders, the next one first, with how often each repeats.",
       "list_tasks": "Reads your tasks and those shared in your spaces: the open ones unless you ask for others, by words, list, date or status.",
       "mail_draft": "Writes a new email or a reply and leaves it in the drafts of your mailbox, for you to review and send yourself. Nothing is sent.",

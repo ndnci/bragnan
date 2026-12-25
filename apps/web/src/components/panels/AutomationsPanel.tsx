@@ -20,6 +20,7 @@ import { RunHistory } from "./automations/History";
 import { ScriptAutomation } from "./automations/Script";
 import { SignIns } from "./automations/SignIns";
 import { describeTrigger } from "./automations/describe";
+import { useServiceProblem } from "./automations/ServiceEvent";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 /**
@@ -117,6 +118,36 @@ export default function AutomationsPanel() {
   );
 }
 
+/** What stops the service an automation follows from starting it. */
+function ServiceState({ automation: a }: { automation: Automation }) {
+  const t = useTranslations("automations.service");
+  const problem = useServiceProblem();
+  const f = a.follows;
+  if (!f)
+    return (
+      <InfoBadge info={t("goneInfo")} size="xs" variant="light" color="red">
+        {t("gone")}
+      </InfoBadge>
+    );
+  if (!f.enabled)
+    return (
+      <InfoBadge info={t("offInfo", { service: f.service })} size="xs" variant="light" color="gray">
+        {t("off")}
+      </InfoBadge>
+    );
+  if (!f.error) return null;
+  return (
+    <InfoBadge
+      info={`${problem(f.error, f.said)} ${t("againInfo")}`}
+      size="xs"
+      variant="light"
+      color="orange"
+    >
+      {t("noAnswer")}
+    </InfoBadge>
+  );
+}
+
 function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => void }) {
   const t = useTranslations("automations");
   const format = useFormatter();
@@ -161,6 +192,7 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
               {t("byAgent")}
             </InfoBadge>
           )}
+          {a.event_kind === "mcp.event" && <ServiceState automation={a} />}
           {!active && (
             <InfoBadge info={t("pausedInfo")} size="xs" variant="light" color="gray">
               {t("paused")}

@@ -91,6 +91,7 @@ export const TOOL_GROUPS = {
   creation: ["create_image", "create_video", "create_audio"],
   automations: [
     "list_automations",
+    "list_service_events",
     "create_automation",
     "create_automation_script",
     "update_automation_script",

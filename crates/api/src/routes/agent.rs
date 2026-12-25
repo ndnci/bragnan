@@ -313,6 +313,9 @@ pub struct ApprovalDto {
     pub batch_id: Uuid,
     /// The request keeps asking for addresses, and nothing lets it search the web here.
     pub search_missing: bool,
+    /// A connected service asks the person something, instead of an approval: answered with `reply`, or
+    /// declined with `approve: false`.
+    pub question: Option<bragnan_mcp::modern::Asks>,
     #[schema(format = DateTime)]
     pub expires_at: String,
     #[schema(format = DateTime)]
@@ -352,6 +355,7 @@ fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
         site: a.site,
         batch_id: a.batch_id,
         search_missing: a.search_missing,
+        question: a.question.map(|q| q.0),
         expires_at: rfc3339(a.expires_at),
         decided_at: a.decided_at.map(rfc3339),
         created_at: rfc3339(a.created_at),
@@ -381,6 +385,10 @@ pub struct DecideApprovalRequest {
     /// The same answer for those asked at the same time (`batch_id`).
     #[serde(default)]
     pub all: bool,
+    /// The answers to a `question`: for each one, by its `key`, an object with the value of each field, by its
+    /// `name`. A question with a `url` needs none.
+    #[schema(value_type = Option<Object>)]
+    pub reply: Option<serde_json::Value>,
 }
 
 #[utoipa::path(post, operation_id = "decideApproval", path = "/api/v1/approvals/{id}/decide", tag = "agent",
@@ -392,6 +400,10 @@ pub async fn decide_approval(
     Path(id): Path<Uuid>,
     Json(req): Json<DecideApprovalRequest>,
 ) -> ApiResult<Json<ApprovalDto>> {
+    if let Some(reply) = req.reply.as_ref().filter(|_| req.approve) {
+        let a = approvals::reply(&state.db, ctx.scope(), id, reply).await?;
+        return Ok(Json(approval_dto(&state, a)));
+    }
     let remember = Remember::parse(req.remember.as_deref().unwrap_or("once"))
         .ok_or_else(|| Error::field("remember", "invalid"))?;
     // The tool definition is looked up from the approval itself, never from the request.

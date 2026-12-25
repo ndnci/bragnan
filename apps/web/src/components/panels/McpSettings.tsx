@@ -219,6 +219,17 @@ function ToolLine({ tool, children }: { tool: McpToolEntry; children?: React.Rea
               {t("changes")}
             </InfoBadge>
           )}
+          {tool.audience === "screens" ? (
+            <InfoBadge info={t("screenOnlyInfo")} size="xs" variant="dot" color="gray">
+              {t("screenOnly")}
+            </InfoBadge>
+          ) : (
+            tool.has_screen && (
+              <InfoBadge info={t("screenInfo")} size="xs" variant="dot" color="accent">
+                {t("screen")}
+              </InfoBadge>
+            )
+          )}
         </div>
         {tool.description && <p className="m-0 mt-1 text-xs text-muted">{tool.description}</p>}
       </div>

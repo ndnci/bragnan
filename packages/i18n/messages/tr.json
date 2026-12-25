@@ -1888,6 +1888,38 @@
         "choose": "Bir arama hizmeti seçin"
       }
     },
+    "question": {
+      "title": "{server} size bir şey soruyor",
+      "what": "Ne sorduğu",
+      "who": "Bu soru, bağlandığınız bir hizmet olan {server}'dan geliyor ve cevabınız oraya gönderiliyor. İçine asla bir parola veya anahtar yazmayın.",
+      "open": "Açın {site}",
+      "pageHint": "Sayfanın istediğini yapın, ardından buraya dönün ve devam edin.",
+      "choose": "Seçin…",
+      "time": "Saat",
+      "send": "Gönderin",
+      "continue": "Devam edin",
+      "decline": "Cevap vermeyin",
+      "answered": "Cevap gönderildi.",
+      "declined": "Cevap vermediniz.",
+      "problem": {
+        "required": "Bu alan zorunludur.",
+        "out_of_range": "Bu çok kısa, çok uzun veya aralık dışı.",
+        "invalid": "Bu değer geçerli değil."
+      }
+    },
+    "screen": {
+      "title": "{server} ekranı",
+      "sites": "{sites} kullanabilir",
+      "gone": "Burada bir ekran vardı. Geldiği sunucuyla birlikte gitti.",
+      "failed": "Bu ekran gösterilemedi.",
+      "wants": "{server} ekranı “{tool}” kullanmak istiyor.",
+      "linkTitle": "Bu sayfayı açar mısınız?",
+      "opens": "{server} ekranı bu sayfayı yeni bir sekmede açmak istiyor:",
+      "open": "Açın",
+      "linkDeclined": "Bu sayfayı açmadınız.",
+      "elsewhere": "{server} bu sonucu kendi ekranında gösterir, bu ekran web uygulamasında açılır.",
+      "openElsewhere": "Ekranı açın"
+    },
     "fallback": "{from} cevap vermedi; {to} ({provider}) geçildi.",
     "light": "Basit istek: hafif model {model} tarafından cevaplandı.",
     "escalated": "{model} devraldı ve harekete geçti.",
@@ -3271,7 +3303,8 @@
       "github_push": "GitHub'a kod gönderildiğinde",
       "github_pull_request": "Bir GitHub çekme isteği değiştiğinde",
       "github_issue": "Bir GitHub sorunu değiştiğinde",
-      "github_comment": "Birisi GitHub'da yorum yaptığında"
+      "github_comment": "Birisi GitHub'da yorum yaptığında",
+      "mcp_event": "Bağlı bir hizmette bir şey olduğunda"
     },
     "when": {
       "hourly": "{interval, plural, one {Her saat} other {Her # saat}} {minute}. dakikada",
@@ -3282,7 +3315,9 @@
       "once": "Bir kez",
       "webhook": "İmzalı bir web kancasında",
       "manual": "Elle",
-      "minutes": "{count, plural, one {Her dakika} other {Her # dakika}}"
+      "minutes": "{count, plural, one {Her dakika} other {Her # dakika}}",
+      "service": "{service} hizmetinde “{event}” olduğunda",
+      "serviceGone": "Artık bağlı olmayan bir hizmette “{event}” olduğunda"
     },
     "concurrency": {
       "skip": "Hala çalışıyorsa atla",
@@ -3536,6 +3571,33 @@
       "labeled": "Etiketlendi",
       "created": "Yayınlandı",
       "edited": "Düzenlendi"
+    },
+    "service": {
+      "service": "Hizmet",
+      "chooseService": "Bir hizmet seçin",
+      "connect": "Bir hizmet bağlayın",
+      "event": "Orada ne oluyor",
+      "chooseEvent": "Ne olacağını seçin",
+      "asking": "{service} sorgulanıyor…",
+      "required": "Birini seçin.",
+      "hint": "Bragnan, hizmete düzenli olarak neyin yeni olduğunu sorar ve bundan sonra her olay için bir kez başlatır. Hizmetin söylediği şey, üzerinde çalışılacak veridir: asla sizin bir isteğiniz olarak sayılmaz.",
+      "silent": "{service} içinde ne olduğunu söylemez, bu nedenle bir otomasyon başlatamaz. Bunu söyleyebilen hizmetler, belgelerinde “MCP Events” altında belirtir.",
+      "notAnswering": "{service} içinde ne olduğunu söylemedi",
+      "obstacles": {
+        "only_sent": "Otomasyon başlatılamıyor: hizmet, onu internetteki bir adrese gönderiyor ve sorgulanamıyor.",
+        "arguments": "Otomasyon başlatılamıyor: buradaki hiçbir alanın tutamayacağı ayrıntılar istiyor."
+      },
+      "errors": {
+        "no_events": "Bu hizmet artık içinde ne olduğunu söylemiyor.",
+        "no_event": "Bu hizmet bu olayı bildirmiyor.",
+        "arguments": "Verilen ayrıntılar, hizmetin istediği ayrıntılar değil."
+      },
+      "gone": "Hizmet kaldırıldı",
+      "goneInfo": "Bu otomasyonun takip ettiği hizmet artık bağlı değil, bu yüzden hiçbir şey onu başlatmaz. Başka bir tane seçmek için otomasyonu açın.",
+      "off": "Hizmet kapatıldı",
+      "offInfo": "{service}, Bragnan'ım, Diğer uygulamalar bölümünde kapatıldı: tekrar açılana kadar bu otomasyonu hiçbir şey başlatmaz.",
+      "noAnswer": "Hizmetten yanıt yok",
+      "againInfo": "Bragnan tekrar sorar, giderek daha az sıklıkta, ardından otomasyonu duraklatır ve size bildirir."
     }
   },
   "files": {
@@ -7431,6 +7493,10 @@
     "readOnlyInfo": "Yalnızca bilgi arar, bu nedenle size sormadan çalışır.",
     "changesInfo": "Diğer uygulamada değişiklik yapabilir, bu nedenle önce size sorar.",
     "destructiveInfo": "Şeyleri silebilir veya üzerine yazabilir, bu nedenle her seferinde size sorar.",
+    "screen": "Ekranlı",
+    "screenInfo": "Sonucu, bu sunucunun bir sayfasında, yanıtın altında gösterilir. Bu sayfa Bragnan'dan ayrı tutulur: yalnızca bu sonucu alır.",
+    "screenOnly": "Yalnızca ekranları için",
+    "screenOnlyInfo": "Yalnızca bu sunucunun ekranları kullanır. Asistanınız bunu görmez.",
     "statusInfo": {
       "ok": "Sunucu yanıt veriyor ve asistanınız araçlarını kullanabilir.",
       "review": "Sunucu araçlarını değiştirdi. Aşağıdaki değişikliklere bakın ve kabul edin veya etmeyin.",
@@ -9898,6 +9964,7 @@
       "github_repos": "GitHub depolarını listele",
       "github_search": "GitHub'da kod ara",
       "list_automations": "Otomasyonları listele",
+      "list_service_events": "Hizmetlerin olaylarını listeleyin",
       "list_reminders": "Hatırlatıcıları listele",
       "list_tasks": "Görevleri listele",
       "mail_draft": "Bir e-posta taslağı yaz",
@@ -10024,6 +10091,7 @@
       "github_repos": "Bragnan'a açtığınız depoları listeler.",
       "github_search": "Bir deponun kodunda arama yapar.",
       "list_automations": "Otomasyonlarınızı okur: onları neyin başlattığını ve bir sonraki çalışma zamanlarını.",
+      "list_service_events": "Bağlı hizmetlerinize, bir otomasyonun başlaması için içlerinde neler olabileceğini sorar.",
       "list_reminders": "Gelecek hatırlatıcılarınızı ve ne sıklıkta tekrarlandıklarını okur.",
       "list_tasks": "Görevlerinizi ve paylaşılanları listeye, tarihe veya duruma göre okur.",
       "mail_draft": "Bir e-posta yazar ve taslaklarınızda bırakır; hiçbir şey gönderilmez.",
@@ -10120,7 +10188,7 @@
       "card_issue": "Bağladığınız kart çıkarıcıda, tek bir sitede tek bir satın alma için, tutarıyla sınırlı sanal bir kart oluşturur. Model numarayı asla görmez ve kart satın almadan sonra kendi kendine kapanır. Satın alma kurallarınızdan biri siteyi ve tutarı kapsamadığı sürece onaylarsınız.",
       "change_setting": "İstediğinizde tercihlerinizden birini değiştirir: tema, dil, saat dilimi, ad, ses, bildirimler, sessiz saatler, tarayıcı resimleri. Hesabınızı, parolanızı ve bu izinleri koruyan şeyler asla bu şekilde değiştirilemez.",
       "confirm_credential": "Bir kaydın nasıl gittiğini söyler: yeni giriş başarılıysa kasanızda kalır, site reddettiyse kaldırılır.",
-      "create_automation": "Siz olmadan gerçekleşen bir şey ayarlar: bir programa göre, bir tarihte bir kez veya bir görev oluşturulduğunda, tamamlandığında veya atandığında. Daha sonra Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
+      "create_automation": "Siz olmadan gerçekleşen bir şey ayarlar: bir zamanlamayla, bir tarihte bir kez, bir görev oluşturulduğunda, tamamlandığında veya atandığında ya da bağladığınız bir hizmette bir şey olduğunda. Ardından Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
       "create_automation_script": "Sizin için bir fiyat, bir hisse senedi veya yeni iş ilanları gibi bir şeyi izleyen ve bir programa göre kendi kendine çalışan küçük bir program yazar. Yalıtılmış olarak çalışır ve yalnızca listelenen sitelere erişir. Programı okur ve hiç çalıştırmadan önce onaylarsınız.",
       "create_credential": "Bir sitede yeni bir hesap hazırlar: sunucuda güçlü bir parola oluşturur ve giriş bilgilerini kasanızda tutar. Model parolayı asla görmez; yalnızca o sitede doldurulmasını sağlayabilir.",
       "create_reminder": "Belirttiğiniz zamanda, bir kez veya her gün, hafta içi, hafta veya ay sizi bir şey hakkında hatırlatır. Hatırlatıcılar altında ve bağlı olduklarında telefonunuzda ve sohbetlerinizde görünür.",
@@ -10150,6 +10218,7 @@
       "github_repos": "Bragnan'a açtığınız GitHub depolarını listeler: ad, ana dal, özel veya herkese açık ve değişikliklerin mümkün olup olmadığı. Başka hiçbir depo okunamaz veya değiştirilemez.",
       "github_search": "Depolarınızdan birinin kodunu, ana dalında arar. Çok büyük dosyalar hariç tutulur ve GitHub bunu dakikada yaklaşık on aramayla sınırlar.",
       "list_automations": "Otomasyonlarınızı okur: her birini neyin başlattığı, ne yaptığı, duraklatılıp duraklatılmadığı ve bir sonraki ne zaman çalışacağı.",
+      "list_service_events": "Bağladığınız hizmetlere (MCP) içlerinde neler olabileceğini (yeni bir olay veya yeni bir sipariş gibi) ve her olayın ne bilmek istediğini sorar, böylece bir otomasyon bundan başlayabilir. Hiçbir şey okumaz veya değiştirmez ve o hizmete verdiğiniz erişim dışında hiçbir şeyinizi göndermez.",
       "list_reminders": "Gelecek hatırlatıcılarınızı, önce bir sonrakini, her birinin ne sıklıkta tekrarlandığıyla birlikte okur.",
       "list_tasks": "Görevlerinizi ve alanlarınızda paylaşılanları okur: aksini istemediğiniz sürece açık olanlar, kelimelere, listeye, tarihe veya duruma göre.",
       "mail_draft": "Yeni bir e-posta veya yanıt yazar ve posta kutunuzun taslaklarında bırakır, sizin incelemeniz ve kendiniz göndermeniz için. Hiçbir şey gönderilmez.",

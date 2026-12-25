@@ -1888,6 +1888,38 @@
         "choose": "Wähle einen Suchdienst"
       }
     },
+    "question": {
+      "title": "{server} fragt dich etwas",
+      "what": "Was es fragt",
+      "who": "Diese Frage kommt von {server}, einem Dienst, den du verbunden hast, und deine Antwort wird dorthin gesendet. Gib niemals ein Passwort oder einen Schlüssel ein.",
+      "open": "{site} öffnen",
+      "pageHint": "Mach, was die Seite verlangt, und kehre dann hierher zurück, um fortzufahren.",
+      "choose": "Auswählen…",
+      "time": "Uhrzeit",
+      "send": "Senden",
+      "continue": "Fortfahren",
+      "decline": "Nicht antworten",
+      "answered": "Antwort gesendet.",
+      "declined": "Du hast nicht geantwortet.",
+      "problem": {
+        "required": "Dieses Feld ist erforderlich.",
+        "out_of_range": "Dies ist zu kurz, zu lang oder außerhalb des Bereichs.",
+        "invalid": "Dieser Wert ist ungültig."
+      }
+    },
+    "screen": {
+      "title": "Bildschirm von {server}",
+      "sites": "es kann {sites} verwenden",
+      "gone": "Hier war ein Bildschirm. Er ist mit dem Server, von dem er kam, verschwunden.",
+      "failed": "Dieser Bildschirm konnte nicht angezeigt werden.",
+      "wants": "Der Bildschirm von {server} möchte „{tool}“ verwenden.",
+      "linkTitle": "Diese Seite öffnen?",
+      "opens": "Der Bildschirm von {server} möchte diese Seite in einem neuen Tab öffnen:",
+      "open": "Öffnen",
+      "linkDeclined": "Du hast diese Seite nicht geöffnet.",
+      "elsewhere": "{server} zeigt dieses Ergebnis auf einem eigenen Bildschirm an, der in der Web-App geöffnet wird.",
+      "openElsewhere": "Bildschirm öffnen"
+    },
     "fallback": "{from} hat nicht geantwortet; gewechselt zu {to} ({provider}).",
     "light": "Einfache Anfrage: vom leichten Modell {model} beantwortet.",
     "escalated": "{model} hat übernommen, um zu handeln.",
@@ -3271,7 +3303,8 @@
       "github_push": "Wenn Code auf GitHub gepusht wird",
       "github_pull_request": "Wenn sich ein GitHub-Pull-Request ändert",
       "github_issue": "Wenn sich ein GitHub-Issue ändert",
-      "github_comment": "Wenn jemand auf GitHub kommentiert"
+      "github_comment": "Wenn jemand auf GitHub kommentiert",
+      "mcp_event": "Wenn etwas in einem verbundenen Dienst passiert"
     },
     "when": {
       "hourly": "{interval, plural, one {Jede Stunde} other {Alle # Stunden}} zur Minute {minute}",
@@ -3282,7 +3315,9 @@
       "once": "Einmal",
       "webhook": "Über einen signierten Webhook",
       "manual": "Manuell",
-      "minutes": "{count, plural, one {Jede Minute} other {Alle # Minuten}}"
+      "minutes": "{count, plural, one {Jede Minute} other {Alle # Minuten}}",
+      "service": "Wenn „{event}“ in {service} passiert",
+      "serviceGone": "Wenn „{event}“ in einem Dienst passiert, der nicht mehr verbunden ist"
     },
     "concurrency": {
       "skip": "Überspringen, solange noch aktiv",
@@ -3536,6 +3571,33 @@
       "labeled": "Mit Label versehen",
       "created": "Verfasst",
       "edited": "Bearbeitet"
+    },
+    "service": {
+      "service": "Dienst",
+      "chooseService": "Wähle einen Dienst",
+      "connect": "Einen Dienst verbinden",
+      "event": "Was dort passiert",
+      "chooseEvent": "Wähle, was passiert",
+      "asking": "{service} wird gefragt…",
+      "required": "Wähle einen aus.",
+      "hint": "Bragnan fragt den Dienst regelmäßig nach Neuigkeiten und startet ab sofort für jedes Ereignis einmal. Was der Dienst sagt, sind Daten, mit denen gearbeitet wird: Es zählt nie als eine Anfrage von dir.",
+      "silent": "{service} gibt nicht an, was darin passiert, daher kann es keine Automatisierung starten. Dienste, die dies können, geben es in ihrer Dokumentation unter „MCP Events“ an.",
+      "notAnswering": "{service} hat nicht mitgeteilt, was darin passiert",
+      "obstacles": {
+        "only_sent": "Kann keine Automatisierung starten: Der Dienst sendet sie an eine Internetadresse und kann nicht gefragt werden.",
+        "arguments": "Kann keine Automatisierung starten: Sie benötigt Details, die kein Feld hier aufnehmen kann."
+      },
+      "errors": {
+        "no_events": "Dieser Dienst gibt nicht mehr an, was darin passiert.",
+        "no_event": "Dieser Dienst kündigt dieses Ereignis nicht an.",
+        "arguments": "Die angegebenen Details entsprechen nicht denen, die der Dienst erwartet."
+      },
+      "gone": "Dienst entfernt",
+      "goneInfo": "Der Dienst, dem diese Automatisierung folgt, ist nicht mehr verbunden, daher startet nichts sie. Öffne die Automatisierung, um einen anderen auszuwählen.",
+      "off": "Dienst deaktiviert",
+      "offInfo": "{service} ist in „Mein Bragnan, Andere Apps“ deaktiviert: Nichts startet diese Automatisierung, bis er wieder aktiviert ist.",
+      "noAnswer": "Keine Antwort vom Dienst",
+      "againInfo": "Bragnan fragt erneut, immer seltener, und pausiert dann die Automatisierung und benachrichtigt dich."
     }
   },
   "files": {
@@ -7431,6 +7493,10 @@
     "readOnlyInfo": "Schaut nur nach und läuft daher ohne Rückfrage.",
     "changesInfo": "Kann in der anderen App etwas ändern, daher wirst du vorher gefragt.",
     "destructiveInfo": "Kann etwas löschen oder überschreiben, daher wirst du jedes Mal gefragt.",
+    "screen": "Mit einem Bildschirm",
+    "screenInfo": "Das Ergebnis wird auf einer Seite dieses Servers unter der Antwort angezeigt. Diese Seite wird von Bragnan getrennt gehalten: sie erhält nur dieses Ergebnis.",
+    "screenOnly": "Für seine Bildschirme",
+    "screenOnlyInfo": "Nur die Bildschirme dieses Servers verwenden es. Dein Assistent sieht es nicht.",
     "statusInfo": {
       "ok": "Der Server antwortet und dein Assistent kann seine Werkzeuge nutzen.",
       "review": "Der Server hat seine Werkzeuge geändert. Sieh dir die Änderungen unten an und akzeptiere sie oder nicht.",
@@ -9898,6 +9964,7 @@
       "github_repos": "GitHub-Repositorys auflisten",
       "github_search": "Code auf GitHub suchen",
       "list_automations": "Automationen auflisten",
+      "list_service_events": "Ereignisse von Diensten auflisten",
       "list_reminders": "Erinnerungen auflisten",
       "list_tasks": "Aufgaben auflisten",
       "mail_draft": "Einen E-Mail-Entwurf schreiben",
@@ -10024,6 +10091,7 @@
       "github_repos": "Listet die Repositorys auf, die du für Bragnan freigegeben hast.",
       "github_search": "Durchsucht den Code eines Repositorys.",
       "list_automations": "Liest deine Automatisierungen: was sie startet und wann sie laufen.",
+      "list_service_events": "Fragt deine verbundenen Dienste, was in ihnen passieren kann, damit eine Automatisierung von dort starten kann.",
       "list_reminders": "Liest deine nächsten Erinnerungen und wie oft sie sich wiederholen.",
       "list_tasks": "Liest deine und geteilte Aufgaben, nach Liste, Datum oder Status.",
       "mail_draft": "Schreibt eine E-Mail und legt sie in deine Entwürfe; nichts wird gesendet.",
@@ -10120,7 +10188,7 @@
       "card_issue": "Erstellt beim verbundenen Kartenanbieter eine virtuelle Karte für einen einzigen Kauf auf einer einzigen Website, begrenzt auf den Betrag. Das Modell sieht die Nummer nie, und die Karte schließt sich nach dem Kauf von selbst. Du genehmigst sie, außer eine deiner Kaufregeln deckt Website und Betrag ab.",
       "change_setting": "Ändert auf deine Bitte eine deiner Einstellungen: Design, Sprache, Zeitzone, Name, Stimme, Benachrichtigungen, Ruhezeiten, Bilder aus dem Browser. Was dein Konto schützt, dein Passwort und diese Rechte lassen sich so nie ändern.",
       "confirm_credential": "Hält fest, wie eine Registrierung ausging: Die neuen Zugangsdaten bleiben in deinem Tresor, wenn sie geklappt hat, und werden entfernt, wenn die Website sie abgelehnt hat.",
-      "create_automation": "Richtet etwas ein, das ohne dich geschieht: nach Zeitplan, einmal an einem Datum oder wenn eine Aufgabe angelegt, erledigt oder zugewiesen wird. Es kann dann Bragnan etwas fragen, eine Aufgabe anlegen oder dir Bescheid geben. Du gibst jede Automatisierung frei, bevor sie beginnt.",
+      "create_automation": "Richtet etwas ein, das ohne dich geschieht: nach einem Zeitplan, einmalig zu einem Datum, wenn eine Aufgabe erstellt, abgeschlossen oder zugewiesen wird, oder wenn etwas in einem von dir verbundenen Dienst passiert. Es kann dann Bragnan etwas fragen, eine Aufgabe hinzufügen oder dich benachrichtigen. Du genehmigst jede Automatisierung, bevor sie beginnt.",
       "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Bestand oder neue Stellenangebote, und nach Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Du liest das Programm und genehmigst es, bevor es zum ersten Mal läuft.",
       "create_credential": "Bereitet ein neues Konto auf einer Website vor: erzeugt auf dem Server ein starkes Passwort und legt die Zugangsdaten in deinem Tresor ab. Das Modell sieht das Passwort nie; es kann es nur auf dieser Website eintragen lassen.",
       "create_reminder": "Erinnert dich zur genannten Zeit an etwas, einmal oder jeden Tag, Werktag, jede Woche oder jeden Monat. Die Erinnerung kommt unter Erinnerungen an, und auf deinem Telefon und in deinen Chats, wenn sie verbunden sind.",
@@ -10150,6 +10218,7 @@
       "github_repos": "Listet die GitHub-Repositorys auf, die du für Bragnan freigegeben hast: Name, Hauptbranch, privat oder öffentlich und ob Änderungen möglich sind. Kein anderes Repository kann gelesen oder geändert werden.",
       "github_search": "Durchsucht den Code eines deiner Repositorys auf dem Hauptbranch. Sehr große Dateien bleiben außen vor, und GitHub erlaubt etwa zehn Suchen pro Minute.",
       "list_automations": "Liest deine Automatisierungen: was jede auslöst, was sie tut, ob sie pausiert ist und wann sie das nächste Mal läuft.",
+      "list_service_events": "Fragt die von dir verbundenen Dienste (MCP), was in ihnen passieren kann, wie z.B. ein neuer Vorfall oder eine neue Bestellung, und welche Informationen jedes Ereignis benötigt, damit eine Automatisierung daraus starten kann. Es liest und ändert nichts und sendet nichts von dir außer dem Zugriff, den du diesem Dienst gewährt hast.",
       "list_reminders": "Liest deine kommenden Erinnerungen, die nächste zuerst, und wie oft sich jede wiederholt.",
       "list_tasks": "Liest deine Aufgaben und die in deinen Arbeitsbereichen geteilten: die offenen, wenn du nichts anderes möchtest, nach Wörtern, Liste, Datum oder Status.",
       "mail_draft": "Schreibt eine neue E-Mail oder eine Antwort und legt sie in den Entwürfen deines Postfachs ab, damit du sie prüfst und selbst sendest. Gesendet wird nichts.",

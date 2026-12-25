@@ -109,6 +109,20 @@ pub struct CallbackQuery {
     pub code: Option<String>,
     /// Set by the service when the person cancelled or it refused.
     pub error: Option<String>,
+    /// Who the service says it is (RFC 9207).
+    pub iss: Option<String>,
+}
+
+/// Who Bragnan is, for the authorization server of an MCP server that takes no registration: it reads it at
+/// this address, which is the identifier Bragnan gives (ADR-0164). Nothing in it is secret or personal.
+#[utoipa::path(get, operation_id = "oauthClientDocument", path = "/api/v1/oauth/client.json", tag = "oauth",
+    responses((status = 200, body = Object)))]
+pub async fn client_document(State(state): State<AppState>) -> Response {
+    (
+        [(axum::http::header::CACHE_CONTROL, "public, max-age=3600")],
+        Json(bragnan_oauth::discovery::document(&state.oauth)),
+    )
+        .into_response()
 }
 
 /// Where services send the browser back. Always answers with a redirect into the web app; the
@@ -133,12 +147,13 @@ pub async fn callback(
         return back("connections", Failure::Expired.code());
     };
     let scope = ctx.scope();
-    let done = flow::complete(
+    let done = flow::complete_from(
         &state.db,
         &state.envelope,
         &state.oauth,
         scope,
         &st,
+        q.iss.as_deref(),
         q.code.as_deref(),
         q.error.as_deref(),
     )

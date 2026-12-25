@@ -6,7 +6,19 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Connected services
+- **An automation can start from what happens in a connected service (MCP)**: a new incident, a new order, a table that is booked.
+  Choose the service and what happens there in Automations, or ask in the chat. Bragnan asks the service what is new, so it
+  works on a server at home too; one that no longer answers is shown, and you are told when the automation is paused for it.
+- **A connected service (MCP) can ask you something in the middle of an action**: a date, a choice, or a page to open. The question
+  shows who asks, in the place where Bragnan asks for your approval, on the web, in the phone app and in the terminal. Your answer goes to that service
+  only, the assistant does not see the question, and not answering stops the action.
+- **A connected service can show its result in a screen of its own**: a map, a plan, a board, under the answer, and in the whole window if you
+  like. That page is kept apart: it gets this result and nothing of your conversation. What it wants to change asks you first, and what
+  it writes waits in the message box until you send it.
+- Bragnan speaks the newest revision of MCP (2026-07-28) and still the older ones, with the services you connect and with the apps that use
+  Bragnan. There is nothing to change.
+- Signing in also works at services that take no registration and read who Bragnan is at its own address, when your instance is on the internet.
 
 ## 0.12.0 — 2026-12-25
 

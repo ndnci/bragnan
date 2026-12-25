@@ -51,6 +51,16 @@ fn describe(a: &automations::Automation) -> String {
             a.timezone
         ),
         Trigger::Once => format!("once at {}", a.run_at.map(|t| t.to_string()).unwrap_or_default()),
+        Trigger::Event if a.event_kind.as_deref() == Some(automations::SERVICE_EVENT) => {
+            let event = a.event_filter["event"].as_str().unwrap_or_default();
+            match &a.follows {
+                Some(f) if f.error.is_some() => {
+                    format!("on “{event}” in {}, which did not answer last time", f.service)
+                }
+                Some(f) => format!("on “{event}” in {}", f.service),
+                None => format!("on “{event}” in a service that is no longer connected"),
+            }
+        }
         Trigger::Event => format!("on {}", a.event_kind.as_deref().unwrap_or_default()),
         Trigger::Webhook => "on a signed webhook".into(),
         Trigger::Manual => "by hand".into(),
@@ -131,7 +141,9 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Create an automation",
     description: "Sets up a routine for the user, after their approval: on a schedule (5-field cron, or an \
                   RRULE such as FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0), once at a date and time, or when \
-                  a task is created, completed or assigned. It then asks you something (action agent_run, \
+                  a task is created, completed or assigned, or when something happens in a service the user \
+                  connected (event_kind mcp.event, event_filter {server_id, event, arguments}: read them with \
+                  list_service_events first). It then asks you something (action agent_run, \
                   config {prompt}), creates a task (create_task, config {title, notes?, priority?, \
                   due_in_days?}; {date} in the title becomes the run's date) or sends a notification \
                   (notify, config {title, body?}). Times are in the user's time zone unless timezone is set.",
@@ -148,7 +160,12 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "event_kind": { "type": "string", "enum": automations::EVENT_KINDS },
             "event_filter": {
                 "type": "object",
-                "properties": { "priority": { "type": "integer", "minimum": 0, "maximum": 4 } },
+                "properties": {
+                    "priority": { "type": "integer", "minimum": 0, "maximum": 4 },
+                    "server_id": { "type": "string", "format": "uuid", "description": "mcp.event only" },
+                    "event": { "type": "string", "maxLength": 200, "description": "mcp.event only" },
+                    "arguments": { "type": "object", "description": "mcp.event only" }
+                },
                 "additionalProperties": false
             },
             "action": { "type": "string", "enum": ["agent_run", "create_task", "notify"] },

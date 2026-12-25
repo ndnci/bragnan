@@ -13,6 +13,7 @@ use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_mcp::client::{self, Failure, Target};
 use bragnan_mcp::servers::{self, New, Update};
 use bragnan_mcp::testing;
+use serde_json::{Value, json};
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
@@ -26,6 +27,7 @@ async fn add(db: &Db, scope: Scope, fake: &testing::FakeServer, private: &[Strin
         url: &fake.url,
         token: Some(TOKEN),
         private_origins: private,
+        known: None,
     })
     .await
     .unwrap();
@@ -91,6 +93,7 @@ async fn servers_are_checked_before_they_are_added() {
         url: &fake.url,
         token,
         private_origins: private,
+        known: None,
     };
     // Not allowed by the administrator: a server on this machine is refused before any request.
     assert_eq!(
@@ -230,6 +233,7 @@ async fn tools_run_with_policy_approvals_and_reviewed_definitions() {
         url: &fake.url,
         token: Some(TOKEN),
         private_origins: &private.private_origins,
+        known: None,
     })
     .await
     .unwrap();
@@ -333,6 +337,7 @@ async fn programs_run_over_stdio_in_the_sandbox() {
         env: vars.clone(),
         network: false,
         allow: None,
+        known: None,
     };
     assert_eq!(
         client::check_stdio(target(None)).await.unwrap_err(),
@@ -397,4 +402,262 @@ async fn programs_run_over_stdio_in_the_sandbox() {
     assert!(content.starts_with("Result from the MCP server “Greeter”"));
     // The sealed variable reached the program.
     assert!(content.contains("Bonjour-secret-greeting, Grace!"), "{content}");
+}
+
+/// Connects Ada to the newer server, and gives the tools of her runs.
+async fn tables(db: &Db, ada: Scope, fake: &testing::FakeServer) -> Registry {
+    let access = mcp::McpAccess {
+        private_origins: Arc::new(vec![fake.origin.clone()]),
+        ..Default::default()
+    };
+    let server = add(db, ada, fake, &access.private_origins).await;
+    assert_eq!(server.protocol_version.as_deref(), Some("2026-07-28"));
+    mcp::registry_for(db, ada, &Registry::builtin(), &access).await
+}
+
+async fn waiting(db: &Db, scope: Scope) -> Vec<approvals::Approval> {
+    let mut tx = db.scoped(scope).await.unwrap();
+    approvals::list_pending(&mut tx).await.unwrap()
+}
+
+#[tokio::test]
+async fn servers_without_a_handshake_are_spoken_to_in_their_revision() {
+    let fake = testing::start_modern(TOKEN).await;
+    let private = vec![fake.origin.clone()];
+    let target = |known| Target {
+        url: &fake.url,
+        token: Some(TOKEN),
+        private_origins: &private,
+        known,
+    };
+    let (info, tools) = client::check(target(None)).await.unwrap();
+    assert_eq!(
+        (info.name.as_str(), info.protocol_version.as_str()),
+        ("Fake tables", "2026-07-28")
+    );
+    // The tool whose mark cannot be a header is left out, like the one with an invalid name.
+    let names: Vec<&str> = tools.iter().map(|t| t.name.as_str()).collect();
+    assert_eq!(
+        names,
+        vec![
+            "search_notes",
+            "add_note",
+            "wipe_notes",
+            "book_table",
+            "show_plan",
+            "refresh_plan",
+            "close_restaurant"
+        ]
+    );
+    assert_eq!(fake.methods(), vec!["server/discover", "tools/list"]);
+
+    // Once its revision is known, it is not asked again.
+    client::check(target(Some("2026-07-28"))).await.unwrap();
+    assert_eq!(fake.methods()[2..], ["tools/list"]);
+
+    // It goes back to the older one: noticed, and spoken to that way.
+    fake.speak_modern(false);
+    let (info, _) = client::check(target(Some("2026-07-28"))).await.unwrap();
+    assert_eq!(info.protocol_version, "2025-06-18");
+    // And the other way round.
+    fake.speak_modern(true);
+    let (info, _) = client::check(target(Some("2025-06-18"))).await.unwrap();
+    assert_eq!(info.protocol_version, "2026-07-28");
+}
+
+#[tokio::test]
+async fn a_server_asks_the_person_and_goes_on_with_the_answer() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+    let fake = testing::start_modern(TOKEN).await;
+    let reg = tables(&db, ada, &fake).await;
+    let ask = r#"Book a table [[tool:mcp_notes_book_table {"place":"Chez Zoé"}]]"#;
+    let job = run_job(&db, ada, ask).await;
+    run(&db, &reg, &job).await;
+
+    // First the action, as for any other that changes something.
+    let action = waiting(&db, ada).await.remove(0);
+    assert!(action.question.is_none());
+    approvals::decide(&db, ada, action.id, true, Remember::Once, None)
+        .await
+        .unwrap();
+    run(&db, &reg, &job).await;
+
+    // Then what the server asks: its name, its words, its fields.
+    assert_eq!(status(&db, ada, job.run_id).await, "waiting_user");
+    let mut asked = waiting(&db, ada).await;
+    assert_eq!(asked.len(), 1);
+    let q = asked.remove(0);
+    let asks = &q.question.as_ref().unwrap().0;
+    assert_eq!(asks.server, "Notes");
+    assert_eq!(asks.questions[0].message, "When, and for how many?");
+    assert_eq!(asks.questions[0].fields.len(), 3);
+    assert!(!q.can_remember());
+    // Nothing of what the server keeps for itself leaves the database.
+    assert!(!serde_json::to_string(&q).unwrap().contains("table-1"));
+    let title: String =
+        sqlx::query_scalar("SELECT title FROM notifications ORDER BY created_at DESC, id DESC LIMIT 1")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(title, "Notes asks you something");
+
+    // A yes is not an answer, nor is one that does not fit, nor somebody else's.
+    let e = approvals::decide(&db, ada, q.id, true, Remember::Once, None)
+        .await
+        .unwrap_err();
+    assert_eq!(e.fields[0].field, "reply");
+    let e = approvals::reply(
+        &db,
+        ada,
+        q.id,
+        &json!({ "when": { "day": "2027-01-02", "seats": 12 } }),
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(e.fields[0].field, "seats");
+    let answer = json!({ "when": { "day": "2027-01-02", "seats": 4 } });
+    assert!(approvals::reply(&db, bob, q.id, &answer).await.is_err());
+    approvals::reply(&db, ada, q.id, &answer).await.unwrap();
+    assert!(
+        approvals::reply(&db, ada, q.id, &answer).await.is_err(),
+        "answered once"
+    );
+    run(&db, &reg, &job).await;
+    assert_eq!(status(&db, ada, job.run_id).await, "succeeded");
+    let (step, content) = last_tool_result(&db, ada, job.run_id).await;
+    assert_eq!(step, "succeeded");
+    assert!(
+        content.contains("Booked at Chez Zoé on 2027-01-02 for 4."),
+        "{content}"
+    );
+    assert_eq!(fake.calls().len(), 2);
+    // What was answered is forgotten once it was used.
+    let kept: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM approvals WHERE reply IS NOT NULL OR server_state IS NOT NULL",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert_eq!(kept, 0);
+}
+
+#[tokio::test]
+async fn not_answering_a_server_stops_its_action() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let fake = testing::start_modern(TOKEN).await;
+    let reg = tables(&db, ada, &fake).await;
+    let ask = r#"Book a table [[tool:mcp_notes_book_table {"place":"Zoe"}]]"#;
+    let job = run_job(&db, ada, ask).await;
+    for approve in [true, false] {
+        run(&db, &reg, &job).await;
+        let a = waiting(&db, ada).await.remove(0);
+        assert_eq!(a.question.is_some(), !approve);
+        approvals::decide(&db, ada, a.id, approve, Remember::Once, None)
+            .await
+            .unwrap();
+    }
+    run(&db, &reg, &job).await;
+    assert_eq!(status(&db, ada, job.run_id).await, "succeeded");
+    let (step, content) = last_tool_result(&db, ada, job.run_id).await;
+    assert_eq!(step, "cancelled");
+    assert!(content.contains("declined to answer"), "{content}");
+    assert_eq!(fake.calls().len(), 1, "it is not called again");
+}
+
+#[tokio::test]
+async fn a_server_shows_its_result_in_a_screen_that_calls_its_tools() {
+    use bragnan_mcp::screens;
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+    let fake = testing::start_modern(TOKEN).await;
+    let reg = tables(&db, ada, &fake).await;
+    // What is for the screen alone never reaches the assistant.
+    let names: Vec<&str> = reg.defs().map(|d| d.name).collect();
+    assert!(names.contains(&"mcp_notes_show_plan") && !names.contains(&"mcp_notes_refresh_plan"));
+
+    let job = run_job(&db, ada, "Which tables are free? [[tool:mcp_notes_show_plan {}]]").await;
+    run(&db, &reg, &job).await;
+    assert_eq!(status(&db, ada, job.run_id).await, "succeeded");
+    let (step, content) = last_tool_result(&db, ada, job.run_id).await;
+    assert_eq!(step, "succeeded");
+    assert!(content.contains("Two tables are free."), "{content}");
+    assert!(content.starts_with("The person sees this result"), "{content}");
+    // What is for the screen is not for the model.
+    assert!(!content.contains("drawn"), "{content}");
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let id: Uuid = sqlx::query_scalar("SELECT id FROM mcp_screens WHERE run_id = $1")
+        .bind(job.run_id)
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    let screen = screens::get(&mut tx, id).await.unwrap();
+    assert_eq!(
+        (screen.server_name.as_str(), screen.tool.as_str()),
+        ("Notes", "show_plan")
+    );
+    assert_eq!(screen.result["structuredContent"]["free"], json!([2, 5]));
+    assert_eq!(screen.result["_meta"]["drawn"], true);
+    let (html, policy) = screens::page(&mut tx, id).await.unwrap();
+    assert!(html.contains("<title>Plan</title>"));
+    // A public site is kept, an address of the network at home is not.
+    assert!(policy.contains("https://cdn.example.org") && !policy.contains("192.168"));
+    tx.commit().await.unwrap();
+    // It is hers alone.
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert!(screens::get(&mut tx, id).await.is_err() && screens::page(&mut tx, id).await.is_err());
+    drop(tx);
+
+    let access = mcp::McpAccess {
+        private_origins: Arc::new(vec![fake.origin.clone()]),
+        ..Default::default()
+    };
+    let env = env();
+    let call = |scope: Scope, tool: &'static str, args: Value, yes: bool| {
+        mcp::call_from_screen(&db, &env, &access, scope, id, tool, args, yes)
+    };
+    // It reads again through the tool made for it.
+    let mcp::ScreenCall::Done(again) = call(ada, "refresh_plan", json!({}), false).await.unwrap() else {
+        panic!("a tool that only reads does not ask");
+    };
+    assert_eq!(again["structuredContent"]["free"], json!([2, 5]));
+    // What changes something asks her first, as when the assistant does it.
+    let before = fake.calls().len();
+    let add = json!({ "text": "Table 2" });
+    assert!(matches!(
+        call(ada, "add_note", add.clone(), false).await.unwrap(),
+        mcp::ScreenCall::NeedsConfirmation { .. }
+    ));
+    assert_eq!(fake.calls().len(), before, "nothing was sent before her yes");
+    assert!(matches!(
+        call(ada, "add_note", add, true).await.unwrap(),
+        mcp::ScreenCall::Done(_)
+    ));
+    // Not a tool kept for the assistant, one that is not there, a server's question, nor anybody else.
+    for (scope, tool, args) in [
+        (ada, "close_restaurant", json!({})),
+        (ada, "nothing", json!({})),
+        (ada, "add_note", json!({ "text": 3 })),
+        (ada, "book_table", json!({ "place": "Zoe" })),
+        (bob, "refresh_plan", json!({})),
+    ] {
+        assert!(call(scope, tool, args, true).await.is_err(), "{tool}");
+    }
+
+    // The server is removed: its screens go with it, the request stays.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let server = servers::list(&mut tx).await.unwrap().remove(0);
+    servers::delete(&mut tx, ada, server.id).await.unwrap();
+    let left: i64 =
+        sqlx::query_scalar("SELECT (SELECT count(*) FROM mcp_screens) + (SELECT count(*) FROM mcp_pages)")
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap();
+    assert_eq!(left, 0);
+    tx.commit().await.unwrap();
+    assert_eq!(status(&db, ada, job.run_id).await, "succeeded");
 }

@@ -17,6 +17,8 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use bragnan_agent::mcp_server::{self, Access};
+use bragnan_agent::service_events;
+use bragnan_agent::tools::mcp::McpAccess;
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, audit, db_err};
 use bragnan_identity::api_tokens;
@@ -24,9 +26,11 @@ use bragnan_identity::session::AuthContext;
 use std::collections::BTreeMap;
 
 use bragnan_mcp::client::{self, StdioTarget, Target};
+use bragnan_mcp::events::EventInfo;
+use bragnan_mcp::modern;
 use bragnan_mcp::protocol;
 use bragnan_mcp::servers::{self, New, NewStdio, Server, Update};
-use bragnan_mcp::{PROTOCOL_VERSIONS, ToolInfo};
+use bragnan_mcp::{Audience, PROTOCOL_VERSIONS, ToolInfo};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use time::OffsetDateTime;
@@ -94,6 +98,9 @@ pub struct McpToolDto {
     /// The agent's name for it.
     pub agent_name: String,
     pub enabled: bool,
+    /// Its result is shown in a page of the server, in the answer.
+    pub has_screen: bool,
+    pub audience: Audience,
 }
 
 fn tool_dto(s: &Server, t: &ToolInfo) -> McpToolDto {
@@ -105,6 +112,8 @@ fn tool_dto(s: &Server, t: &ToolInfo) -> McpToolDto {
         destructive: t.destructive,
         agent_name: bragnan_mcp::agent_tool_name(&s.slug, &t.name),
         enabled: !s.disabled_tools.contains(&t.name),
+        has_screen: t.screen.is_some(),
+        audience: t.audience,
     }
 }
 
@@ -217,6 +226,7 @@ pub async fn create(
         url,
         token,
         private_origins: &state.cfg.mcp_private,
+        known: None,
     })
     .await;
     let (info, tools) = match checked {
@@ -251,7 +261,7 @@ async fn sites(
     bragnan_agent::sandbox_features::read_sites(&state.db, scope).await
 }
 
-async fn programs_sandbox(
+pub(super) async fn programs_sandbox(
     state: &AppState,
     scope: bragnan_db::Scope,
 ) -> Result<Option<bragnan_sandbox::client::SandboxClient>, Error> {
@@ -294,6 +304,7 @@ async fn create_program(
         env: env.clone(),
         network,
         allow: sites(state, ctx.scope(), network).await?,
+        known: None,
     })
     .await
     .map_err(|f| Error::field("command", f.code()))?;
@@ -349,6 +360,7 @@ pub async fn update(
             url,
             token: Some(t),
             private_origins: &state.cfg.mcp_private,
+            known: None,
         })
         .await
         .map_err(|f| Error::field("token", f.code()))?;
@@ -378,6 +390,7 @@ pub async fn update(
             env: env.clone(),
             network: body.network.unwrap_or(current.network),
             allow: sites(&state, ctx.scope(), body.network.unwrap_or(current.network)).await?,
+            known: None,
         })
         .await
         .map_err(|f| Error::field("env", f.code()))?;
@@ -429,6 +442,7 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
             env,
             network: current.network,
             allow: sites(state, scope, current.network).await?,
+            known: None,
         })
         .await
     } else {
@@ -441,6 +455,35 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
     };
     tx.commit().await.map_err(db_err)?;
     Ok(server)
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = McpEvents)]
+pub struct EventsDto {
+    /// Whether the service says what happens in it. A program never does: it only runs while it is used.
+    pub tells: bool,
+    pub events: Vec<EventInfo>,
+}
+
+/// What can happen in a connected service, for an automation to start from (ADR-0166). The service is asked now.
+#[utoipa::path(get, operation_id = "listMcpEvents", path = "/api/v1/mcp/servers/{id}/events", tag = "mcp",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = EventsDto), (status = 404, body = Problem), (status = 503, body = Problem)))]
+pub async fn events(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<EventsDto>> {
+    let access = McpAccess {
+        private_origins: std::sync::Arc::new(state.cfg.mcp_private.clone()),
+        oauth: state.oauth.clone(),
+        sandbox: None,
+    };
+    let all = service_events::list(&state.db, &state.envelope, &access, ctx.scope(), id).await?;
+    Ok(Json(EventsDto {
+        tells: all.is_some(),
+        events: all.unwrap_or_default(),
+    }))
 }
 
 type Checked = Result<(client::ServerInfo, Vec<ToolInfo>), client::Failure>;
@@ -459,6 +502,7 @@ async fn check_http(
                     url,
                     token: token.as_ref().map(|t| t.as_str()),
                     private_origins: &state.cfg.mcp_private,
+                    known: None,
                 })
                 .await
             }
@@ -709,7 +753,55 @@ fn origin_allowed(state: &AppState, headers: &HeaderMap) -> bool {
         .unwrap_or(false)
 }
 
-/// Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions).
+/// How long another program may keep the list of tools: what a person allows changes it.
+const TOOLS_TTL_MS: u64 = 60_000;
+const INSTRUCTIONS: &str = "Tools of the person's Bragnan assistant. Only tools they allow without asking are \
+                            listed; every call appears in their Activity.";
+
+fn itself() -> Value {
+    json!({ "name": "Bragnan", "version": env!("CARGO_PKG_VERSION") })
+}
+
+/// Checks a request of the revisions without a handshake (ADR-0164): what its headers say is what it says
+/// itself. The answer to give when it is not.
+fn refused_modern(headers: &HeaderMap, id: &Value, method: &str, params: &Value) -> Option<Response> {
+    let bad = |body: Value| Some(rpc(StatusCode::BAD_REQUEST, body));
+    let header = |name: &str| headers.get(name).and_then(|v| v.to_str().ok()).map(str::trim);
+    let declared = modern::declared(params);
+    let version = header("mcp-protocol-version");
+    if let Some(asked) = declared.or(version).filter(|v| !modern::is_modern(v)) {
+        let mut e = protocol::error(id, modern::UNSUPPORTED_VERSION, "Unsupported protocol version");
+        let supported: Vec<&str> = modern::MODERN.iter().chain(PROTOCOL_VERSIONS).copied().collect();
+        e["error"]["data"] = json!({ "supported": supported, "requested": asked });
+        return bad(e);
+    }
+    let mismatch = |name: &str| {
+        let words = format!("The header {name} is missing or does not match the request.");
+        bad(protocol::error(id, modern::HEADER_MISMATCH, &words))
+    };
+    if version.is_none() || version != declared {
+        return mismatch("MCP-Protocol-Version");
+    }
+    if header("mcp-method") != Some(method) {
+        return mismatch("Mcp-Method");
+    }
+    if method == "tools/call"
+        && header("mcp-name").and_then(modern::header_text).as_deref() != params["name"].as_str()
+    {
+        return mismatch("Mcp-Name");
+    }
+    if !modern::has_capabilities(params) {
+        return bad(protocol::error(
+            id,
+            -32602,
+            "The capabilities of the client are required.",
+        ));
+    }
+    None
+}
+
+/// Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions). A client of the
+/// revision 2026-07-28 says its version with each request; an older one starts with `initialize`.
 #[utoipa::path(post, operation_id = "mcpEndpoint", path = "/api/v1/mcp", tag = "mcp",
     request_body(content = Object, description = "A JSON-RPC 2.0 message (MCP)"),
     responses((status = 200, description = "A JSON-RPC response"), (status = 202, description = "A notification was received"),
@@ -724,14 +816,6 @@ pub async fn endpoint(
         return rpc(
             StatusCode::FORBIDDEN,
             json!({ "error": "This origin is not allowed." }),
-        );
-    }
-    if let Some(v) = headers.get("mcp-protocol-version").and_then(|v| v.to_str().ok())
-        && !PROTOCOL_VERSIONS.contains(&v)
-    {
-        return rpc(
-            StatusCode::BAD_REQUEST,
-            json!({ "error": "Unsupported MCP protocol version." }),
         );
     }
     if body.len() > MAX_MESSAGE {
@@ -764,8 +848,26 @@ pub async fn endpoint(
     };
     let params = msg.get("params").cloned().unwrap_or_else(|| json!({}));
     let scope = ctx.scope();
-    let reply = match method {
-        "initialize" => {
+    let older = headers
+        .get("mcp-protocol-version")
+        .and_then(|v| v.to_str().ok())
+        .is_none_or(|v| PROTOCOL_VERSIONS.contains(&v.trim()));
+    let modern = modern::declared(&params).is_some() || !older;
+    if modern && let Some(refused) = refused_modern(&headers, &id, method, &params) {
+        return refused;
+    }
+    let mut reply = match method {
+        "server/discover" if modern => protocol::result(
+            &id,
+            json!({
+                "supportedVersions": modern::MODERN.iter().chain(PROTOCOL_VERSIONS).collect::<Vec<_>>(),
+                "capabilities": { "tools": {} },
+                "instructions": INSTRUCTIONS,
+                "ttlMs": 3_600_000,
+                "cacheScope": "public"
+            }),
+        ),
+        "initialize" if !modern => {
             let asked = params["protocolVersion"].as_str().unwrap_or_default();
             let version = if PROTOCOL_VERSIONS.contains(&asked) {
                 asked
@@ -777,13 +879,12 @@ pub async fn endpoint(
                 json!({
                     "protocolVersion": version,
                     "capabilities": { "tools": { "listChanged": false } },
-                    "serverInfo": { "name": "Bragnan", "version": env!("CARGO_PKG_VERSION") },
-                    "instructions": "Tools of the person's Bragnan assistant. Only tools they allow \
-                                     without asking are listed; every call appears in their Activity."
+                    "serverInfo": itself(),
+                    "instructions": INSTRUCTIONS
                 }),
             )
         }
-        "ping" => protocol::result(&id, json!({})),
+        "ping" if !modern => protocol::result(&id, json!({})),
         "tools/list" => match registry(&state, &ctx).await {
             Ok(reg) => match mcp_server::tools(&state.db, scope, &reg, access).await {
                 Ok(defs) => {
@@ -800,7 +901,12 @@ pub async fn endpoint(
                             })
                         })
                         .collect();
-                    protocol::result(&id, json!({ "tools": tools }))
+                    let mut listed = json!({ "tools": tools });
+                    if modern {
+                        listed["ttlMs"] = json!(TOOLS_TTL_MS);
+                        listed["cacheScope"] = json!("private");
+                    }
+                    protocol::result(&id, listed)
                 }
                 Err(e) => internal(&id, &e),
             },
@@ -845,8 +951,19 @@ pub async fn endpoint(
                 Err(e) => internal(&id, &e),
             }
         }
-        _ => protocol::error(&id, -32601, "Method not found"),
+        _ => {
+            let status = if modern {
+                StatusCode::NOT_FOUND
+            } else {
+                StatusCode::OK
+            };
+            return rpc(status, protocol::error(&id, -32601, "Method not found"));
+        }
     };
+    if modern && let Some(result) = reply.get_mut("result") {
+        result["resultType"] = json!("complete");
+        result["_meta"] = json!({ modern::SERVER: itself() });
+    }
     rpc(StatusCode::OK, reply)
 }
 

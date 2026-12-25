@@ -44,6 +44,8 @@ pub const TOKENS_PURPOSE: &str = "oauth.tokens";
 pub const ATTEMPT_PURPOSE: &str = "oauth.attempt";
 /// Where services send the browser back, under the public URL.
 pub const CALLBACK_PATH: &str = "/api/v1/oauth/callback";
+/// Where an authorization server reads who Bragnan is ([`discovery::document`]).
+pub const DOCUMENT_PATH: &str = "/api/v1/oauth/client.json";
 
 /// Who issues the tokens.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
@@ -387,6 +389,12 @@ impl Clients {
             Err(http::TokenError::Failed(e)) => Err(e),
             Ok(_) | Err(http::TokenError::Rejected(_)) => Ok(()),
         }
+    }
+
+    /// The address of the document that says who Bragnan is, which is also its identifier for a server that
+    /// takes no registration.
+    pub fn document_uri(&self) -> String {
+        self.redirect_uri.replace(CALLBACK_PATH, DOCUMENT_PATH)
     }
 
     /// Checks an address before any request: a valid `http(s)` URL without credentials or

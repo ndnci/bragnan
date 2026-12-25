@@ -41,6 +41,7 @@ pub mod propose;
 pub mod reminders;
 pub mod research;
 pub mod robots;
+pub mod service_events;
 pub mod settings;
 pub mod show;
 pub mod skill_catalog;
@@ -250,6 +251,16 @@ pub enum ToolError {
     Missing(Missing),
     /// Something is full: the model is told what can be done, and the step shows it (ADR-0142).
     Full(String, Blocked),
+    /// The service asks the person something first: the call is made again with the answer (ADR-0164).
+    Asks(Box<ServerAsks>),
+}
+
+/// What a service asks during a call.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ServerAsks {
+    pub asks: bragnan_mcp::modern::Asks,
+    /// The service's own, given back with the answer.
+    pub state: Option<String>,
 }
 
 impl ToolError {
@@ -258,6 +269,7 @@ impl ToolError {
         match self {
             Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) | Self::Full(m, _) => m,
             Self::Missing(m) => m.why(),
+            Self::Asks(_) => "The service asks you something first.",
         }
     }
 
@@ -274,6 +286,11 @@ impl ToolError {
         match self {
             Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) => m.clone(),
             Self::Missing(m) => m.told(),
+            Self::Asks(_) => {
+                "The service asks the user something first, which cannot be answered from here. \
+                              Nothing was done."
+                    .into()
+            }
             Self::Full(m, b) => format!("{m} {}", b.told()),
         }
     }
@@ -300,6 +317,16 @@ pub trait Tool: Send + Sync {
     fn def(&self) -> &ToolDef;
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>>;
+
+    /// The same call once the person answered what the service asked ([`ToolError::Asks`]).
+    fn call_answered(
+        &self,
+        ctx: ToolCtx,
+        args: Value,
+        _answers: bragnan_mcp::modern::Answers,
+    ) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        self.call(ctx, args)
+    }
 
     /// After a crash during an External call: `Some(output)` if the effect is known to have
     /// happened (e.g. found by idempotency key), `None` if unknown. Default: unknown.
@@ -611,6 +638,16 @@ impl Registry {
         for t in apis::all(private, self.tunnels.clone()) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "API tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tool that says what can happen in the connected services (ADR-0166).
+    pub fn with_service_events(mut self, access: mcp::McpAccess) -> Self {
+        for t in service_events::all(access) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "event tool rejected");
             }
         }
         self

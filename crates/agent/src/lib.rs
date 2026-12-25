@@ -64,6 +64,7 @@ pub mod routing;
 pub mod runs;
 pub mod sandbox_features;
 pub mod script_grants;
+pub mod service_events;
 pub mod settings_catalog;
 pub mod shipped_skills;
 pub mod sight;

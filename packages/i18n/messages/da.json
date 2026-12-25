@@ -1888,6 +1888,38 @@
         "choose": "Vælg en søgetjeneste"
       }
     },
+    "question": {
+      "title": "{server} spørger dig om noget",
+      "what": "Hvad det spørger om",
+      "who": "Dette spørgsmål kommer fra {server}, en tjeneste du har tilknyttet, og dit svar sendes dertil. Skriv aldrig en adgangskode eller en nøgle i det.",
+      "open": "Åbn {site}",
+      "pageHint": "Gør hvad siden beder om, kom så tilbage her og fortsæt.",
+      "choose": "Vælg…",
+      "time": "Tidspunkt",
+      "send": "Send",
+      "continue": "Fortsæt",
+      "decline": "Svar ikke",
+      "answered": "Svar sendt.",
+      "declined": "Du svarede ikke.",
+      "problem": {
+        "required": "Dette felt er påkrævet.",
+        "out_of_range": "Dette er for kort, for langt eller uden for intervallet.",
+        "invalid": "Denne værdi er ikke gyldig."
+      }
+    },
+    "screen": {
+      "title": "{server}s skærm",
+      "sites": "den kan bruge {sites}",
+      "gone": "En skærm var her. Den er væk med serveren den kom fra.",
+      "failed": "Denne skærm kunne ikke vises.",
+      "wants": "{server}s skærm vil bruge “{tool}”.",
+      "linkTitle": "Åbn denne side?",
+      "opens": "{server}s skærm vil åbne denne side i en ny fane:",
+      "open": "Åbn",
+      "linkDeclined": "Du åbnede ikke denne side.",
+      "elsewhere": "{server} viser dette resultat på sin egen skærm, som åbnes i webappen.",
+      "openElsewhere": "Åbn skærmen"
+    },
     "fallback": "{from} svarede ikke; skiftede til {to} ({provider}).",
     "light": "Simpel anmodning: besvaret af letvægtsmodellen {model}.",
     "escalated": "{model} overtog for at handle.",
@@ -3271,7 +3303,8 @@
       "github_push": "Når kode skubbes til GitHub",
       "github_pull_request": "Når en GitHub pull request ændres",
       "github_issue": "Når en GitHub issue ændres",
-      "github_comment": "Når nogen kommenterer på GitHub"
+      "github_comment": "Når nogen kommenterer på GitHub",
+      "mcp_event": "Når noget sker i en tilknyttet tjeneste"
     },
     "when": {
       "hourly": "{interval, plural, one {Hver time} other {Hver # timer}} på minut {minute}",
@@ -3282,7 +3315,9 @@
       "once": "Én gang",
       "webhook": "Ved en signeret webhook",
       "manual": "Manuelt",
-      "minutes": "{count, plural, one {Hvert minut} other {Hvert # minut}}"
+      "minutes": "{count, plural, one {Hvert minut} other {Hvert # minut}}",
+      "service": "Når “{event}” sker i {service}",
+      "serviceGone": "Når “{event}” sker i en tjeneste, der ikke længere er tilknyttet"
     },
     "concurrency": {
       "skip": "Spring over, hvis den stadig kører",
@@ -3536,6 +3571,33 @@
       "labeled": "Mærket",
       "created": "Postet",
       "edited": "Redigeret"
+    },
+    "service": {
+      "service": "Tjeneste",
+      "chooseService": "Vælg en tjeneste",
+      "connect": "Forbind en tjeneste",
+      "event": "Hvad sker der der",
+      "chooseEvent": "Vælg hvad der sker",
+      "asking": "Spørger {service}…",
+      "required": "Vælg en.",
+      "hint": "Bragnan spørger jævnligt tjenesten, hvad der er nyt, og starter én gang for hver begivenhed, fra nu af. Hvad tjenesten siger, er data at arbejde på: det tæller aldrig som en anmodning fra dig.",
+      "silent": "{service} fortæller ikke, hvad der sker i den, så den kan ikke starte en automatisering. Tjenester, der kan, siger det i deres dokumentation under “MCP Events”.",
+      "notAnswering": "{service} fortalte ikke, hvad der sker i den",
+      "obstacles": {
+        "only_sent": "Kan ikke starte en automatisering: tjenesten sender det til en adresse på internettet og kan ikke spørges.",
+        "arguments": "Kan ikke starte en automatisering: den ønsker detaljer, som intet felt her kan indeholde."
+      },
+      "errors": {
+        "no_events": "Denne tjeneste fortæller ikke længere, hvad der sker i den.",
+        "no_event": "Denne tjeneste annoncerer ikke denne begivenhed.",
+        "arguments": "De givne detaljer er ikke dem, tjenesten ønsker."
+      },
+      "gone": "Tjeneste fjernet",
+      "goneInfo": "Tjenesten, som denne automatisering følger, er ikke længere tilknyttet, så intet starter den. Åbn automatiseringen for at vælge en anden.",
+      "off": "Tjeneste slukket",
+      "offInfo": "{service} er slukket i Min Bragnan, Andre apps: intet starter denne automatisering, før den er tændt igen.",
+      "noAnswer": "Intet svar fra tjenesten",
+      "againInfo": "Bragnan spørger igen, mindre og mindre ofte, pauser derefter automatiseringen og fortæller dig det."
     }
   },
   "files": {
@@ -7431,6 +7493,10 @@
     "readOnlyInfo": "Den slår kun ting op, så den kører uden at spørge dig.",
     "changesInfo": "Den kan ændre ting i den anden app, så den spørger dig først.",
     "destructiveInfo": "Den kan slette eller overskrive ting, så den spørger dig hver gang.",
+    "screen": "Med en skærm",
+    "screenInfo": "Dets resultat vises på en side på denne server, under svaret. Den side holdes adskilt fra Bragnan: den får kun dette resultat.",
+    "screenOnly": "Til dets skærme",
+    "screenOnlyInfo": "Kun denne servers skærme bruger det. Din assistent ser det ikke.",
     "statusInfo": {
       "ok": "Serveren svarer, og din assistent kan bruge dens værktøjer.",
       "review": "Serveren ændrede dens værktøjer. Se ændringerne nedenfor og accepter dem, eller ej.",
@@ -9898,6 +9964,7 @@
       "github_repos": "Vis GitHub-repositorier",
       "github_search": "Søg i kode på GitHub",
       "list_automations": "Vis automatiseringer",
+      "list_service_events": "Oplist begivenhederne for tjenester",
       "list_reminders": "Vis påmindelser",
       "list_tasks": "Vis opgaver",
       "mail_draft": "Skriv en e-mail-kladde",
@@ -10024,6 +10091,7 @@
       "github_repos": "Viser de lagre, du har åbnet for Bragnan.",
       "github_search": "Søger i koden for et lager.",
       "list_automations": "Læser dine automatiseringer: hvad der starter dem, og hvornår de kører næste gang.",
+      "list_service_events": "Spørger dine tilknyttede tjenester, hvad der kan ske i dem, for at en automatisering kan starte fra.",
       "list_reminders": "Læser dine kommende påmindelser og hvor ofte de gentages.",
       "list_tasks": "Læser dine opgaver og de delte, efter liste, dato eller status.",
       "mail_draft": "Skriver en e-mail og efterlader den i dine kladder; intet sendes.",
@@ -10120,7 +10188,7 @@
       "card_issue": "Opretter et virtuelt kort hos den kortudsteder, du har tilsluttet, til et enkelt køb på et enkelt websted, begrænset til dets beløb. Modellen ser aldrig nummeret, og kortet lukker af sig selv efter købet. Du godkender det, medmindre en af dine købsregler dækker webstedet og beløbet.",
       "change_setting": "Ændrer en af dine præferencer, når du beder om det: tema, sprog, tidszone, navn, stemme, notifikationer, stille timer, billeder i browseren. Hvad der beskytter din konto, din adgangskode og disse tilladelser, kan aldrig ændres på denne måde.",
       "confirm_credential": "Fortæller, hvordan en tilmelding gik: det nye login forbliver i din boks, hvis det virkede, og fjernes, hvis webstedet afviste det.",
-      "create_automation": "Opsætter noget, der sker uden dig: efter en tidsplan, én gang på en dato, eller når en opgave oprettes, fuldføres eller tildeles. Det kan derefter spørge Bragnan om noget, tilføje en opgave eller underrette dig. Du godkender hver automatisering, før den starter.",
+      "create_automation": "Opsætter noget, der sker uden dig: efter en tidsplan, én gang på en dato, når en opgave oprettes, fuldføres eller tildeles, eller når noget sker i en tjeneste, du har tilknyttet. Det kan derefter spørge Bragnan om noget, tilføje en opgave eller underrette dig. Du godkender hver automatisering, før den starter.",
       "create_automation_script": "Skriver et lille program, der overvåger noget for dig, såsom en pris, en aktie eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de angivne websteder. Du læser programmet og godkender det, før det nogensinde kører.",
       "create_credential": "Forbereder en ny konto på et websted: laver en stærk adgangskode på serveren og gemmer login i din boks. Modellen ser aldrig adgangskoden; den kan kun få den udfyldt på det pågældende websted.",
       "create_reminder": "Minder dig om noget på det tidspunkt, du angiver, én gang eller hver dag, hverdag, uge eller måned. Det ankommer under Påmindelser og på din telefon og chats, når de er tilsluttet.",
@@ -10150,6 +10218,7 @@
       "github_repos": "Viser de GitHub-repositories, du har åbnet for Bragnan: navn, hovedgren, privat eller offentlig, og om ændringer er mulige. Intet andet repository kan læses eller ændres.",
       "github_search": "Søger i koden i et af dine repositories på dets hovedgren. Meget store filer udelades, og GitHub begrænser det til omkring ti søgninger i minuttet.",
       "list_automations": "Læser dine automatiseringer: hvad der starter hver, hvad den gør, om den er sat på pause, og hvornår den kører næste gang.",
+      "list_service_events": "Spørger de tjenester, du har tilknyttet (MCP), hvad der kan ske i dem, såsom en ny hændelse eller en ny ordre, og hvad hver begivenhed ønsker at vide, så en automatisering kan starte fra den. Den læser og ændrer intet og sender intet af dit ud over den adgang, du gav til den tjeneste.",
       "list_reminders": "Læser dine kommende påmindelser, den næste først, med hvor ofte hver gentages.",
       "list_tasks": "Læser dine opgaver og dem, der deles i dine rum: de åbne, medmindre du beder om andre, efter ord, liste, dato eller status.",
       "mail_draft": "Skriver en ny e-mail eller et svar og efterlader den i kladdeområdet i din postkasse, så du kan gennemgå og sende den selv. Intet sendes.",

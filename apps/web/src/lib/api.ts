@@ -1443,17 +1443,20 @@ export function useDecideApproval() {
       approve,
       remember,
       all,
+      reply,
     }: {
       id: string;
       approve: boolean;
       remember?: Remember;
       /** The same answer for those asked at the same time. */
       all?: boolean;
+      /** What was answered to a service that asked something. */
+      reply?: Record<string, Record<string, unknown>>;
     }) =>
       unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id } },
-          body: { approve, remember, all: all ?? false },
+          body: { approve, remember, all: all ?? false, reply },
         }),
       ),
     onSuccess: () => {
@@ -5220,6 +5223,18 @@ export function useUpdateMcpServer() {
   );
 }
 
+/** What can happen in a connected service, asked now. */
+export function useMcpEvents(id: string | null) {
+  return useQuery({
+    queryKey: [...mcpKey, id, "events"],
+    enabled: id !== null,
+    retry: false,
+    // The service is asked each time: not again for a field that takes the focus back.
+    staleTime: 60_000,
+    queryFn: () => unwrap(api.GET("/api/v1/mcp/servers/{id}/events", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
 export function useCheckMcpServer() {
   return useMcpMutation((id: string) =>
     unwrap(api.POST("/api/v1/mcp/servers/{id}/check", { params: { path: { id } } })),
@@ -5248,6 +5263,38 @@ export function useMcpSignIn() {
 export function useMcpSignInAgain() {
   return useMcpMutation((id: string) =>
     unwrap(api.POST("/api/v1/mcp/servers/{id}/sign-in", { params: { path: { id } } })),
+  );
+}
+
+// The screens of connected servers in answers (ADR-0165).
+
+export type McpScreen = Schemas["McpScreen"];
+
+export function useMcpScreen(id: string) {
+  return useQuery({
+    queryKey: ["mcp", "screens", id],
+    queryFn: () => unwrap(api.GET("/api/v1/mcp/screens/{id}", { params: { path: { id } } })),
+    // What a call gave does not change.
+    staleTime: Infinity,
+    retry: (n, e) => n < 2 && !(e instanceof ApiError && e.status === 404),
+  });
+}
+
+/** The page of a screen, for a frame of its own. */
+export const mcpScreenPage = (id: string) => `/api/v1/mcp/screens/${id}/page`;
+
+/** Calls a tool of the same server for a screen. */
+export function callFromMcpScreen(
+  id: string,
+  tool: string,
+  args: Record<string, unknown>,
+  confirmed: boolean,
+) {
+  return unwrap(
+    api.POST("/api/v1/mcp/screens/{id}/call", {
+      params: { path: { id } },
+      body: { tool, args, confirmed },
+    }),
   );
 }
 

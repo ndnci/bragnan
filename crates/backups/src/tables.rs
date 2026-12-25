@@ -197,6 +197,10 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("mail_commands", LIVE),
     ("drives", LIVE),
     ("mcp_servers", LIVE),
+    // The screens of those servers in answers, gone with them.
+    ("mcp_pages", LIVE),
+    ("mcp_screens", LIVE),
+    ("mcp_watches", LIVE),
     ("github_accounts", LIVE),
     ("github_apps", LIVE),
     ("github_attempts", LIVE),

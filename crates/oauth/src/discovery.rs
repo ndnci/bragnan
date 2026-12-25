@@ -5,7 +5,9 @@
 //! 2. The metadata names the authorization server, whose own metadata is found at its
 //!    well-known addresses (RFC 8414, then OpenID Connect discovery). Its issuer must match.
 //! 3. It must support PKCE with S256; Bragnan then registers itself as a public client
-//!    (RFC 7591) and asks for tokens for that resource only (RFC 8707).
+//!    (RFC 7591), or gives the address of the document that describes it when the server takes
+//!    no registration (Client ID Metadata Documents, ADR-0164), and asks for tokens for that
+//!    resource only (RFC 8707).
 //!
 //! Servers from before protected resource metadata are tried at their own origin.
 
@@ -23,6 +25,10 @@ pub struct AuthServer {
     pub token_endpoint: String,
     pub registration_endpoint: Option<String>,
     pub revocation_endpoint: Option<String>,
+    /// It reads who a client is at the address given as its identifier.
+    pub reads_documents: bool,
+    /// It always says who it is when the person comes back (RFC 9207).
+    pub names_itself: bool,
     /// The protected resource tokens are asked for (RFC 8707).
     pub resource: String,
     pub scopes: Vec<String>,
@@ -202,7 +208,10 @@ pub async fn discover(clients: &Clients, server_url: &str) -> Result<AuthServer,
             None => Ok(None),
         }
     };
+    let says = |key: &str| meta.get(key).and_then(Value::as_bool).unwrap_or(false);
     Ok(AuthServer {
+        reads_documents: says("client_id_metadata_document_supported"),
+        names_itself: says("authorization_response_iss_parameter_supported"),
         issuer: announced,
         authorization_endpoint: endpoint("authorization_endpoint")?.ok_or(Failure::InvalidResponse)?,
         token_endpoint: endpoint("token_endpoint")?.ok_or(Failure::InvalidResponse)?,
@@ -213,20 +222,48 @@ pub async fn discover(clients: &Clients, server_url: &str) -> Result<AuthServer,
     })
 }
 
-/// Registers Bragnan as a client of the authorization server (RFC 7591), asking to be a public
-/// client; a server that insists on a secret gets to keep it in the sealed connection.
-pub async fn register(clients: &Clients, server: &AuthServer) -> Result<Registered, Failure> {
-    let endpoint = server
-        .registration_endpoint
-        .as_deref()
-        .ok_or(Failure::NoRegistration)?;
-    let mut body = json!({
+/// What Bragnan says of itself to an authorization server, at registration or in its document.
+fn description(clients: &Clients) -> Value {
+    let local = bragnan_net::Url::parse(&clients.redirect_uri)
+        .ok()
+        .and_then(|u| u.host_str().map(str::to_owned))
+        .is_some_and(|h| matches!(h.as_str(), "localhost" | "127.0.0.1" | "[::1]"));
+    json!({
         "client_name": "Bragnan",
         "redirect_uris": [clients.redirect_uri],
         "grant_types": ["authorization_code", "refresh_token"],
         "response_types": ["code"],
         "token_endpoint_auth_method": "none",
-    });
+        "application_type": if local { "native" } else { "web" },
+    })
+}
+
+/// The document an authorization server reads at [`Clients::document_uri`]: public, and the same for everyone.
+pub fn document(clients: &Clients) -> Value {
+    let mut d = description(clients);
+    d["client_id"] = json!(clients.document_uri());
+    d["client_uri"] = json!(clients.redirect_uri.strip_suffix(crate::CALLBACK_PATH));
+    d
+}
+
+/// Makes Bragnan known to the authorization server: by registering (RFC 7591), asking to be a public client
+/// (a server that insists on a secret gets to keep it in the sealed connection); or, when it takes no
+/// registration, by the address of its document. Registering comes first because it also works for an instance
+/// that the internet cannot reach.
+pub async fn register(clients: &Clients, server: &AuthServer) -> Result<Registered, Failure> {
+    let Some(endpoint) = server.registration_endpoint.as_deref() else {
+        let uri = clients.document_uri();
+        return if server.reads_documents && uri.starts_with("https://") {
+            Ok(Registered {
+                client_id: uri,
+                client_secret: None,
+                method: Method::None,
+            })
+        } else {
+            Err(Failure::NoRegistration)
+        };
+    };
+    let mut body = description(clients);
     if !server.scopes.is_empty() {
         body["scope"] = json!(server.scopes.join(" "));
     }

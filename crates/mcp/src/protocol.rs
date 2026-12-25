@@ -3,7 +3,7 @@
 
 use serde_json::{Value, json};
 
-use crate::{MAX_DESCRIPTION, ToolInfo};
+use crate::{Audience, MAX_DESCRIPTION, ToolInfo, screens};
 
 pub fn request(id: u64, method: &str, params: Value) -> Value {
     json!({ "jsonrpc": "2.0", "id": id, "method": method, "params": params })
@@ -57,6 +57,19 @@ pub fn tool_info(t: &Value) -> Option<ToolInfo> {
         }
         _ => None,
     };
+    let ui = &t["_meta"]["ui"];
+    let made_for = |who: &str| {
+        ui["visibility"]
+            .as_array()
+            .is_none_or(|all| all.iter().any(|v| v.as_str() == Some(who)))
+    };
+    let audience = match (made_for("model"), made_for("app")) {
+        (true, true) => Audience::Both,
+        (true, false) => Audience::Assistant,
+        (false, true) => Audience::Screens,
+        // For nobody.
+        (false, false) => return None,
+    };
     let ann = &t["annotations"];
     let read_only = ann["readOnlyHint"].as_bool().unwrap_or(false);
     Some(ToolInfo {
@@ -75,6 +88,12 @@ pub fn tool_info(t: &Value) -> Option<ToolInfo> {
         read_only,
         // The protocol's default is "may be destructive" unless the tool only reads.
         destructive: !read_only && ann["destructiveHint"].as_bool().unwrap_or(true),
+        screen: ui["resourceUri"]
+            .as_str()
+            // Its name before the extension was stable.
+            .or(t["_meta"]["ui/resourceUri"].as_str())
+            .and_then(screens::page_uri),
+        audience,
     })
 }
 

@@ -76,7 +76,7 @@ use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
 use crate::tools::files::READ_FILE;
 use crate::tools::research::{RESEARCH_MODE, SHARE_PROGRESS};
 use crate::tools::web::WEB_SEARCH;
-use crate::tools::{Effect, Registry, Risk, Tool, ToolCtx, ToolDef};
+use crate::tools::{Effect, Registry, Risk, Tool, ToolCtx, ToolDef, ToolError};
 use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
 use bragnan_memory::embed::SharedEmbedder;
@@ -3829,6 +3829,46 @@ impl AgentLoop<'_> {
                 }
             }
         }
+        // What the service asked the person during this call, and the answer (ADR-0164).
+        let asked_before = {
+            let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+            let asked = approvals::asked(&mut tx, run.id, call_id).await.map_err(retry)?;
+            tx.commit().await.map_err(retry_db)?;
+            asked
+        };
+        let (answers, rounds) = match asked_before {
+            approvals::Asked::Nothing => (None, 0),
+            approvals::Asked::Answered(answers, rounds) => (Some(answers), rounds),
+            approvals::Asked::Waiting => return self.park_for_approval(run).await,
+            approvals::Asked::Declined => {
+                return self
+                    .finish_call(
+                        run,
+                        step.id,
+                        StepStatus::Cancelled,
+                        "You declined to answer.",
+                        error_record(
+                            "The service asked the user something, and the user declined to answer. The \
+                             action was not done.",
+                        ),
+                    )
+                    .await;
+            }
+            approvals::Asked::Expired => {
+                return self
+                    .finish_call(
+                        run,
+                        step.id,
+                        StepStatus::Cancelled,
+                        "No answer was given in time; not done.",
+                        error_record(
+                            "The service asked the user something, and there was no answer in time. The \
+                             action was not done.",
+                        ),
+                    )
+                    .await;
+            }
+        };
         if step.status == StepStatus::WaitingUser {
             steps::set_status(self.db, self.scope, run.id, step.id, StepStatus::Running, None)
                 .await
@@ -3868,9 +3908,14 @@ impl AgentLoop<'_> {
 
         // What waits for a place says so with its step, and when it has it.
         let (told, mut heard) = tokio::sync::mpsc::unbounded_channel();
+        let answered = answers.is_some();
+        let call = match answers {
+            Some(answers) => tool.call_answered(ctx, args, answers),
+            None => tool.call(ctx, args),
+        };
         let mut calling = pin!(tokio::time::timeout(
             def.timeout,
-            bragnan_sandbox::waiting::listened(told, tool.call(ctx, args)),
+            bragnan_sandbox::waiting::listened(told, call),
         ));
         let mut waits: Option<Blocked> = None;
         let mut since = OffsetDateTime::now_utc();
@@ -3905,7 +3950,33 @@ impl AgentLoop<'_> {
                 r = &mut calling => break r,
             }
         };
+        if answered {
+            let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+            approvals::forget_replies(&mut tx, step.id).await.map_err(retry)?;
+            tx.commit().await.map_err(retry_db)?;
+        }
         match outcome {
+            Ok(Err(ToolError::Asks(wants))) if self.can_ask && rounds < approvals::MAX_ROUNDS => {
+                // First, as for an approval: a step that waits without a question is called again, and the
+                // service did nothing yet.
+                steps::set_status(
+                    self.db,
+                    self.scope,
+                    run.id,
+                    step.id,
+                    StepStatus::WaitingUser,
+                    Some("Waiting for your answer."),
+                )
+                .await
+                .map_err(retry)?;
+                let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+                let at = (call_id, rounds + 1);
+                approvals::question(&mut tx, self.scope, run.id, step.id, &def, at, &wants)
+                    .await
+                    .map_err(retry)?;
+                tx.commit().await.map_err(retry_db)?;
+                self.park_for_approval(run).await
+            }
             Ok(Ok(out)) => {
                 if !def.internal {
                     let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
