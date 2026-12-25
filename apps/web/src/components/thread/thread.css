@@ -60,6 +60,11 @@
 .thread-exchange > .asked {
   margin: 0;
 }
+@media (max-width: 639px), (max-height: 480px) {
+  .thread-exchange > .asked {
+    margin-block-end: -8px;
+  }
+}
 .thread-exchange > .sent-files {
   align-self: flex-end;
   margin: 0;

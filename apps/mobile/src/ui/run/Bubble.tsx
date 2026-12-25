@@ -134,8 +134,9 @@ export function Said({ text, tone, children }: { text: string; tone: string; chi
 
 const styles = StyleSheet.create({
   bubble: { borderRadius: 20, paddingHorizontal: 14 },
-  sent: { flexDirection: "row", alignItems: "center", alignSelf: "flex-end", maxWidth: "96%", gap: 2 },
-  options: { width: 36, height: 36, alignItems: "center", justifyContent: "center" },
+  // The menu is under the message: beside it, it would take the width of the words.
+  sent: { flexDirection: "column-reverse", alignItems: "flex-end", alignSelf: "flex-end", maxWidth: "96%" },
+  options: { width: 40, height: 30, alignItems: "center", justifyContent: "center" },
   asked: { flexShrink: 1, marginEnd: OUT, paddingVertical: 9 },
   question: { fontSize: 16, lineHeight: 22 },
   said: {
