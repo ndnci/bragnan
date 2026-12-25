@@ -3,7 +3,8 @@
     "error": "Jotain meni pieleen.",
     "role": "Roolisi tässä instanssissa ei salli tätä. Kysy joltakulta, joka hallinnoi ihmisiä siellä.",
     "cancel": "Peruuta",
-    "close": "Sulje"
+    "close": "Sulje",
+    "back": "Takaisin"
   },
   "pair": {
     "title": "Yhdistä Bragnaniisi",
@@ -62,5 +63,66 @@
     "moved": "{host} vastaa nyt osoitteessa {url}. Sen avain todistaa, että se on sama instanssi. Käytä uutta osoitetta?",
     "useAddress": "Käytä uutta osoitetta",
     "untrusted": "Palvelin osoitteessa {host} ei voi todistaa olevansa instanssisi. Sille ei lähetetä mitään ennen kuin se voi."
+  },
+  "hands": {
+    "title": "Toimi tässä selaimessa",
+    "intro": "Avustajasi voi avata, lukea ja käyttää sivuja täällä, valitsemillasi sivustoilla, joihin olet kirjautunut.",
+    "pointSites": "Aluksi mikään ei ole sallittua. Valitset jokaisen sivuston, täällä eikä missään muualla.",
+    "pointAsks": "Painamista, kirjoittamista tai valitsemista varten se kysyy aina ensin sinulta, kerran jokaista pyyntöä kohden.",
+    "pointPrivate": "Se ei koskaan lue eikä täytä salasanoja, koodeja ja pankkikortteja, eikä koskaan lähetä lomaketta, joka sisältää sellaisen.",
+    "pointSeen": "Kehys sivun ympärillä kertoo, kun se toimii siellä, ja siinä on painike sen pysäyttämiseksi.",
+    "start": "Ota käyttöön tässä selaimessa",
+    "off": "Bragnania hallinnoiva henkilö ei ole ottanut tätä käyttöön.",
+    "other": "Tämä selain toimii jo {name}:n kanssa. Katkaise yhteys siellä ensin.",
+    "using": "Bragnan käyttää tätä sivua",
+    "stop": "Pysäytä",
+    "ready": "Bragnan voi käyttää alla olevia sivustoja.",
+    "noSite": "Yhdistetty. Salli ensimmäinen sivusto alla.",
+    "paused": "Keskeytetty. Bragnan ei voi tehdä mitään tässä selaimessa.",
+    "pause": "Keskeytä",
+    "resume": "Aloita uudelleen",
+    "disconnect": "Katkaise yhteys",
+    "sites": "Sallitut sivustot",
+    "add": "Salli sivusto",
+    "addHelp": "Selaimesi pyytää sinua vahvistamaan. Vain tämä tarkka sivusto avataan: mail.example.com on eri sivusto kuin example.com.",
+    "allow": "Salli tämä sivusto",
+    "notASite": "Kirjoita sivuston osoite, kuten example.com.",
+    "denied": "Selaimesi ei antanut pääsyä tälle sivustolle.",
+    "remove": "Poista",
+    "removeSite": "Poista {site}",
+    "may": "Avustajasi voi",
+    "level": {
+      "read": "Lue sivut",
+      "use": "Lue sivut ja toimi niissä"
+    },
+    "asks": "Se kysyy sinulta",
+    "ask": {
+      "here": "Tässä selaimessa, jokaista pyyntöä kohden",
+      "app": "Bragnanissa, myös puhelimellasi, jokaista pyyntöä kohden",
+      "never": "Ei koskaan lukeakseen"
+    },
+    "alwaysAsks": "Toimiakseen sivulla se kysyy sinulta edelleen Bragnanissa, kerran jokaista pyyntöä kohden.",
+    "journal": "Mitä täällä tehtiin",
+    "did": {
+      "tabs": "Katso avoimia välilehtiä",
+      "open": "Avaa sivu",
+      "page": "Lue sivu",
+      "press": "Painoi",
+      "fill": "Kirjoitti",
+      "choose": "Valitse",
+      "scroll": "Vieritä",
+      "back": "Mene takaisin"
+    },
+    "howDone": "tehty",
+    "howNot": "ei tehty",
+    "question": "Bragnan kysyy sinulta",
+    "wantsRead": "Avustajasi haluaa lukea tämän sivuston sivuja.",
+    "wantsUse": "Avustajasi haluaa toimia tämän sivuston sivuilla.",
+    "first": "Ensimmäinen:",
+    "holdsRead": "Kyllä-vastauksesi koskee tätä pyyntöä ja tätä sivustoa, enintään {minutes} minuutin ajan.",
+    "holdsUse": "Kyllä-vastauksesi on voimassa kaikelle, mitä se tekee tällä sivustolla tätä pyyntöä varten, enintään {minutes} minuuttia. Mitä sinä voit tehdä siellä, se voi tehdä myös: lähettää, ostaa tai poistaa. Voit lopettaa sen milloin tahansa.",
+    "yes": "Salli",
+    "no": "Kieltäydy",
+    "nothingAsked": "Bragnan ei kysy enää mitään. Voit sulkea tämän ikkunan."
   }
 }

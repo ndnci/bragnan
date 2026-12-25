@@ -3,7 +3,8 @@
     "error": "Er is iets misgegaan.",
     "role": "Jouw rol op deze instantie staat dit niet toe. Vraag iemand die daar mensen beheert.",
     "cancel": "Annuleren",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "back": "Terug"
   },
   "pair": {
     "title": "Koppelen met je Bragnan",
@@ -62,5 +63,66 @@
     "moved": "{host} antwoordt nu op {url}. De sleutel bewijst dat het dezelfde instantie is. Het nieuwe adres gebruiken?",
     "useAddress": "Het nieuwe adres gebruiken",
     "untrusted": "De server op {host} kan niet bewijzen dat het je instantie is. Er wordt niets naar verzonden totdat het dat kan."
+  },
+  "hands": {
+    "title": "Handelen in deze browser",
+    "intro": "Je assistent kan hier pagina's openen, lezen en gebruiken, op de door jou gekozen sites, waar je bent ingelogd.",
+    "pointSites": "In eerste instantie is niets toegestaan. Jij kiest elke site, hier en nergens anders.",
+    "pointAsks": "Om iets in te drukken, te schrijven of te kiezen, vraagt het altijd eerst aan jou, eenmalig per verzoek.",
+    "pointPrivate": "Het leest of vult nooit wachtwoorden, codes en bankkaarten in, en verzendt nooit een formulier dat er een bevat.",
+    "pointSeen": "Een kader rond de pagina geeft aan wanneer het daar werkt, met een knop om het te stoppen.",
+    "start": "Inschakelen in deze browser",
+    "off": "De persoon die jouw Bragnan beheert, heeft dit niet ingeschakeld.",
+    "other": "Deze browser werkt al met {name}. Verbreek eerst de verbinding daar.",
+    "using": "Bragnan gebruikt deze pagina",
+    "stop": "Stoppen",
+    "ready": "Bragnan kan de onderstaande sites gebruiken.",
+    "noSite": "Verbonden. Sta hieronder een eerste site toe.",
+    "paused": "Gepauzeerd. Bragnan kan niets doen in deze browser.",
+    "pause": "Pauzeren",
+    "resume": "Opnieuw starten",
+    "disconnect": "Verbinding verbreken",
+    "sites": "Toegestane sites",
+    "add": "Een site toestaan",
+    "addHelp": "Je browser zal je vragen dit te bevestigen. Alleen deze specifieke site wordt geopend: mail.voorbeeld.com is een andere site dan voorbeeld.com.",
+    "allow": "Deze site toestaan",
+    "notASite": "Voer het adres van een site in, zoals voorbeeld.com.",
+    "denied": "Je browser heeft geen toegang gegeven tot deze site.",
+    "remove": "Verwijderen",
+    "removeSite": "{site} verwijderen",
+    "may": "Je assistent mag",
+    "level": {
+      "read": "De pagina's lezen",
+      "use": "De pagina's lezen en erin handelen"
+    },
+    "asks": "Het vraagt jou",
+    "ask": {
+      "here": "In deze browser, voor elk verzoek",
+      "app": "In Bragnan, ook op je telefoon, voor elk verzoek",
+      "never": "Nooit om te lezen"
+    },
+    "alwaysAsks": "Om in een pagina te handelen, vraagt het jou nog steeds in Bragnan, eenmalig per verzoek.",
+    "journal": "Wat hier is gedaan",
+    "did": {
+      "tabs": "Naar de open tabbladen kijken",
+      "open": "Een pagina openen",
+      "page": "Een pagina lezen",
+      "press": "Indrukken",
+      "fill": "Invullen",
+      "choose": "Kiezen in",
+      "scroll": "Scrollen",
+      "back": "Teruggaan"
+    },
+    "howDone": "gedaan",
+    "howNot": "niet gedaan",
+    "question": "Bragnan vraagt je",
+    "wantsRead": "Je assistent wil pagina's van deze site lezen.",
+    "wantsUse": "Je assistent wil handelen in de pagina's van deze site.",
+    "first": "Eerst:",
+    "holdsRead": "Je ja geldt voor dit verzoek en deze site, voor maximaal {minutes} minuten.",
+    "holdsUse": "Je ja geldt voor alles wat het op deze site doet voor dit verzoek, maximaal {minutes} minuten. Wat jij daar kunt doen, kan het ook: verzenden, kopen of verwijderen. Je kunt het op elk moment stoppen.",
+    "yes": "Toestaan",
+    "no": "Weigeren",
+    "nothingAsked": "Bragnan vraagt niets meer. Je kunt dit venster sluiten."
   }
 }

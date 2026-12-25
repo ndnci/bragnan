@@ -1885,7 +1885,14 @@
         "first_click": "Zuerst klicken",
         "first_type": "Zuerst schreiben",
         "first_keys": "Zuerst diese Tasten drücken",
-        "first_scroll": "Zuerst scrollen"
+        "first_scroll": "Zuerst scrollen",
+        "browser": "Browser",
+        "site": "Seite",
+        "page_to_open": "Zu öffnende Seite",
+        "page_press": "Drücke zuerst",
+        "page_fill": "Schreibe zuerst",
+        "page_choose": "Wähle zuerst",
+        "page_scroll": "Scrolle zuerst"
       },
       "oneByOne": "Eins nach dem anderen beantworten",
       "together": "Alle auf einmal beantworten ({count})",
@@ -4918,7 +4925,11 @@
       "delete": "In den Papierkorb legen",
       "run": "Programm starten",
       "look": "Auf den Bildschirm geschaut",
-      "act": "Maus und Tastatur"
+      "act": "Maus und Tastatur",
+      "tabs": "Offene Tabs ansehen",
+      "open": "Eine Seite öffnen",
+      "page": "Eine Seite lesen",
+      "use": "Auf einer Seite handeln"
     },
     "acts": {
       "press": "„{name}“ drücken",
@@ -4927,7 +4938,9 @@
       "type": "Einen Text schreiben",
       "keys": "{keys} drücken",
       "down": "Nach unten scrollen",
-      "up": "Nach oben scrollen"
+      "up": "Nach oben scrollen",
+      "choose": "„{choice}“ in „{name}“ auswählen",
+      "back": "Zur vorherigen Seite zurückgehen"
     },
     "outcomes": {
       "working": "In Bearbeitung",
@@ -4960,15 +4973,29 @@
     "way": "Verbindungsmethode",
     "ways": {
       "desktop": "Mit der App",
-      "terminal": "Ohne Fenster"
+      "terminal": "Ohne Fenster",
+      "browser": "Dein Browser"
     },
     "waysHelp": {
       "desktop": "Installiere die Bragnan-App auf dem Computer und verbinde sie mit deinem Bragnan. Öffne dann in der App „Dieser Computer“ und wähle, was dein Assistent dort tun darf. Vorher ist nichts erlaubt.",
-      "terminal": "Für einen Server oder einen Computer, den du über ein Terminal nutzt: Das Programm „bragnan“ erledigt alles allein. Es öffnet Dateien und startet Programme, sieht aber nicht den Bildschirm und verwendet keine Maus. Erstelle einen Code und führe dann den angezeigten Befehl aus."
+      "terminal": "Für einen Server oder einen Computer, den du über ein Terminal nutzt: Das Programm „bragnan“ erledigt alles allein. Es öffnet Dateien und startet Programme, sieht aber nicht den Bildschirm und verwendet keine Maus. Erstelle einen Code und führe dann den angezeigten Befehl aus.",
+      "browser": "Dein Assistent liest und nutzt die von dir ausgewählten Seiten, auf denen du angemeldet bist. Installiere in diesem Browser die Bragnan-Erweiterung und kopple sie in Geräte. Öffne dann in der Erweiterung „In diesem Browser handeln“: Vorher ist nichts erlaubt."
     },
     "connected": "Der Computer ist verbunden. Wähle dort, was darauf erlaubt ist.",
     "allowsHands": "Es darf die Maus und die Tastatur verwenden",
-    "hands": "Maus und Tastatur"
+    "hands": "Maus und Tastatur",
+    "allowsSites": "{count, plural, one {# Seite} other {# Seiten}}",
+    "siteRead": "Seiten lesen",
+    "siteWrite": "Seiten lesen und darin handeln",
+    "noSiteHelp": "Noch nichts. Wähle die Seiten in der Bragnan-Erweiterung dieses Browsers unter „In diesem Browser handeln“ aus.",
+    "chosenInBrowser": "Dies wird in der Erweiterung im Browser selbst ausgewählt. Bragnan zeigt es hier an und kann es nicht ändern.",
+    "askSite": {
+      "here": "fragt dich im Browser, einmal pro Anfrage",
+      "app": "fragt dich in Bragnan, einmal pro Anfrage",
+      "never": "fragt nicht zum Lesen; Handeln fragt immer"
+    },
+    "browser": "Browser",
+    "browserOff": "Ein Administrator kann dies in Verwaltung, Funktionen einschalten."
   },
   "people": {
     "forMe": "Einladungen für dich",
@@ -10177,7 +10204,9 @@
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
       "app_page_connect": "App mit einer API verbinden",
-      "delete_requests": "Anfragen löschen"
+      "delete_requests": "Anfragen löschen",
+      "my_browser_read": "Seiten in meinem Browser lesen",
+      "my_browser_act": "In meinem Browser handeln"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -10308,7 +10337,9 @@
       "app_from_answer": "Verwandelt eine Antwort mit Einstellungen oder Schaltflächen in eine eigene App.",
       "app_page_apis": "Prüft, welche APIs deine Apps benötigen und welche deiner Verbindungen passen.",
       "app_page_connect": "Wählt, über welche deiner API-Verbindungen eine App läuft.",
-      "delete_requests": "Löscht von dir ausgewählte vergangene Anfragen zusammen mit ihren Antworten."
+      "delete_requests": "Löscht von dir ausgewählte vergangene Anfragen zusammen mit ihren Antworten.",
+      "my_browser_read": "Öffnet und liest Seiten in deinem eigenen Browser auf den von dir erlaubten Seiten.",
+      "my_browser_act": "Drückt, schreibt und wählt in den Seiten deines eigenen Browsers auf den Seiten, auf denen du es erlaubt hast."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -10439,7 +10470,9 @@
       "app_from_answer": "Behält eine frühere Antwort des Gesprächs Wort für Wort als Seite einer App, wenn du darum bittest. Es ist ein Entwurf, den nur du siehst: Vor der Installation wirst du gefragt, und deine Schlüssel sind nie darin.",
       "app_page_apis": "Listet die APIs auf, die die Seiten deiner installierten Apps lesen oder an die sie senden, was sie dort abfragen, und deine Verbindungen zu denselben APIs. Es sieht deine Schlüssel nie und ändert nichts.",
       "app_page_connect": "Richtet eine installierte App mit einer deiner eigenen Verbindungen ein, nur zu der API, für die diese App erstellt wurde. Du gibst es zuerst frei, es sei denn, du hast anders entschieden; dein Schlüssel bleibt in deinem Tresor, und du kannst auf dem Bildschirm der App eine andere Verbindung wählen.",
-      "delete_requests": "Löscht die Anfragen, die du zum Löschen aufforderst, zum Beispiel die Kopien einer Anfrage, die du mehrfach gesendet hast, jeweils mit Antwort und Schritten. Dies ist endgültig, und es zeigt dir zuerst die Liste. Was sie erstellt haben, wie Dateien oder Aufgaben, und deine Erinnerungen bleiben erhalten. Es kann nicht die Anfrage löschen, die es gerade beantwortet, noch eine, die noch in Arbeit ist."
+      "delete_requests": "Löscht die Anfragen, die du zum Löschen aufforderst, zum Beispiel die Kopien einer Anfrage, die du mehrfach gesendet hast, jeweils mit Antwort und Schritten. Dies ist endgültig, und es zeigt dir zuerst die Liste. Was sie erstellt haben, wie Dateien oder Aufgaben, und deine Erinnerungen bleiben erhalten. Es kann nicht die Anfrage löschen, die es gerade beantwortet, noch eine, die noch in Arbeit ist.",
+      "my_browser_read": "Listet die Tabs auf, die eine von dir erlaubte Seite zeigen, öffnet eine Seite einer solchen Seite in einem neuen Tab und liest deren Text. Es ist dein eigener Browser: Die Seite kennt dich wie bei deinem Besuch. Nur die von dir in der Bragnan-Erweiterung ausgewählten Seiten; es sieht deine anderen Tabs, deinen Verlauf oder deine Cookies nicht. Es fragt dich, wie du es für jede Seite gewählt hast, dort oder in Bragnan, und dein Ja gilt für diese Anfrage, höchstens {$computerLookMinutes} Minuten. Es liest nie, was in einem Feld für ein Passwort, einen Code oder eine Bankkarte steht.",
+      "my_browser_act": "Drückt einen Knopf, füllt ein Feld aus, wählt in einer Liste, scrollt oder geht in einer Seite deines eigenen Browsers zurück, eine Sache nach der anderen, und liest die Seite nach jeder. Nur auf den Seiten, auf denen du es in der Bragnan-Erweiterung erlaubt hast. Es fragt immer: dein Ja, im Browser oder in Bragnan, gilt für diese Anfrage und diese Seite, höchstens {$computerLookMinutes} Minuten, und deckt alles ab, was es dort dafür tut. Was du auf dieser Seite tun kannst, kann es auch tun: senden, kaufen oder löschen. Ein Rahmen um die Seite zeigt an, wann es arbeitet, mit einem Knopf zum Stoppen. Es füllt nie ein Passwort, einen Code oder eine Bankkarte aus und sendet nie ein Formular, das eines enthält: diesen Teil machst du."
     }
   },
   "notFound": {
@@ -11360,6 +11393,12 @@
         "about": "Ein verbundener Dienst (MCP) kann sein Ergebnis auf einer eigenen Seite unter der Antwort anzeigen: eine Karte, ein Plan, eine Tafel. Diese Seite erhält nur dieses Ergebnis, und was sie ändern möchte, fragt zuerst die Person.",
         "value_on": "Ein: Die Seite wird unter der Antwort angezeigt",
         "value_off": "Aus: Ergebnisse werden als Text angezeigt, und frühere Bildschirme werden ausgeblendet"
+      },
+      "feature_your_browser": {
+        "name": "Handeln in den eigenen Browsern der Personen",
+        "about": "Mit der Bragnan-Erweiterung liest und nutzt der Assistent die Seiten, die jede Person in ihrem eigenen Browser erlaubt, wo sie angemeldet ist. Jede Person wählt die Seiten dort einzeln aus, und Handeln fragt immer zuerst. Was sie auf diesen Seiten tun können, kann es auch tun: Schalte dies nur für Personen ein, denen du zutraust, gut zu wählen.",
+        "value_on": "Ein: Jede Person kann ihren Browser verbinden",
+        "value_off": "Aus: Kein Browser kann erreicht werden"
       }
     },
     "amounts": {

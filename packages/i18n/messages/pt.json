@@ -1885,7 +1885,14 @@
         "first_click": "Primeiro, clique em",
         "first_type": "Primeiro, escreva",
         "first_keys": "Primeiro, prima estas teclas",
-        "first_scroll": "Primeiro, desloque"
+        "first_scroll": "Primeiro, desloque",
+        "browser": "Navegador",
+        "site": "Site",
+        "page_to_open": "Página a abrir",
+        "page_press": "Primeiro, pressione",
+        "page_fill": "Primeiro, escreva em",
+        "page_choose": "Primeiro, escolha em",
+        "page_scroll": "Primeiro, role"
       },
       "oneByOne": "Responder um por um",
       "together": "Responder todos de uma vez ({count})",
@@ -4918,7 +4925,11 @@
       "delete": "Colocar no lixo",
       "run": "Iniciar um programa",
       "look": "Olhar para o ecrã",
-      "act": "Rato e teclado"
+      "act": "Rato e teclado",
+      "tabs": "Olhe para as abas abertas",
+      "open": "Abra uma página",
+      "page": "Leia uma página",
+      "use": "Aja em uma página"
     },
     "acts": {
       "press": "Premir “{name}”",
@@ -4927,7 +4938,9 @@
       "type": "Escrever um texto",
       "keys": "Premir {keys}",
       "down": "Deslocar para baixo",
-      "up": "Deslocar para cima"
+      "up": "Deslocar para cima",
+      "choose": "Escolha “{choice}” em “{name}”",
+      "back": "Volte para a página anterior"
     },
     "outcomes": {
       "working": "Em andamento",
@@ -4960,15 +4973,29 @@
     "way": "Como ligar",
     "ways": {
       "desktop": "Com a aplicação",
-      "terminal": "Sem janela"
+      "terminal": "Sem janela",
+      "browser": "O seu navegador"
     },
     "waysHelp": {
       "desktop": "Instale a aplicação Bragnan naquele computador e ligue-a ao seu Bragnan. Em seguida, abra “Este computador” na aplicação e escolha o que o seu assistente pode fazer lá. Nada é permitido antes disso.",
-      "terminal": "Para um servidor, ou um computador que usa a partir de um terminal: o programa “bragnan” faz isso sozinho. Ele abre ficheiros e inicia programas, e não vê o ecrã nem usa o rato. Crie um código e execute o comando mostrado."
+      "terminal": "Para um servidor, ou um computador que usa a partir de um terminal: o programa “bragnan” faz isso sozinho. Ele abre ficheiros e inicia programas, e não vê o ecrã nem usa o rato. Crie um código e execute o comando mostrado.",
+      "browser": "O seu assistente lê e utiliza os sites que escolhe, onde está ligado. Nesse navegador, instale a extensão Bragnan e associe-a em Dispositivos. Depois, abra “Agir neste navegador” na extensão: nada é permitido antes disso."
     },
     "connected": "O computador está ligado. Escolha o que é permitido nele, ali.",
     "allowsHands": "Pode usar o rato e o teclado",
-    "hands": "Rato e teclado"
+    "hands": "Rato e teclado",
+    "allowsSites": "{count, plural, one {# site} other {# sites}}",
+    "siteRead": "Ler as páginas",
+    "siteWrite": "Ler as páginas e agir nelas",
+    "noSiteHelp": "Nada ainda. Escolha os sites na extensão Bragnan desse navegador, em “Agir neste navegador”.",
+    "chosenInBrowser": "Isto é escolhido na extensão, no próprio navegador. O Bragnan mostra aqui e não pode alterá-lo.",
+    "askSite": {
+      "here": "pede no navegador, uma vez por cada pedido",
+      "app": "pede no Bragnan, uma vez por cada pedido",
+      "never": "não pede para ler; agir sempre pede"
+    },
+    "browser": "Navegador",
+    "browserOff": "Um administrador pode ativar isto em Administração, Funcionalidades."
   },
   "people": {
     "forMe": "Convites para si",
@@ -10177,7 +10204,9 @@
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API",
-      "delete_requests": "Eliminar pedidos"
+      "delete_requests": "Eliminar pedidos",
+      "my_browser_read": "Ler páginas no meu navegador",
+      "my_browser_act": "Agir no meu navegador"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -10308,7 +10337,9 @@
       "app_from_answer": "Transforma uma resposta com definições ou botões numa aplicação sua.",
       "app_page_apis": "Vê de que API as suas aplicações precisam e quais das suas ligações servem.",
       "app_page_connect": "Escolhe por qual das suas ligações a API passa uma aplicação.",
-      "delete_requests": "Elimina pedidos passados que escolher, juntamente com as suas respostas."
+      "delete_requests": "Elimina pedidos passados que escolher, juntamente com as suas respostas.",
+      "my_browser_read": "Abre e lê páginas no seu próprio navegador, nos sites que permitiu lá.",
+      "my_browser_act": "Pressiona, escreve e escolhe nas páginas do seu próprio navegador, nos sites onde permitiu."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -10439,7 +10470,9 @@
       "app_from_answer": "Guarda uma resposta anterior da conversa como página de uma aplicação, palavra por palavra, quando o pede. É um rascunho que mais ninguém vê: antes de o instalar, é-lhe pedida autorização, e as suas chaves nunca lá estão.",
       "app_page_apis": "Lista as API que as páginas das suas aplicações instaladas leem ou para as quais enviam, o que lhes pedem, e as suas ligações às mesmas API. Nunca vê as suas chaves e não altera nada.",
       "app_page_connect": "Configura uma aplicação instalada com uma das suas próprias ligações, apenas à API para a qual essa aplicação foi feita. Primeiro dá a sua aprovação, a menos que tenha decidido o contrário; a sua chave permanece no seu cofre, e pode escolher outra ligação no ecrã da aplicação.",
-      "delete_requests": "Elimina os pedidos que pedir para eliminar, por exemplo, as cópias de um que enviou várias vezes, cada um com a sua resposta e as suas etapas. Isto é definitivo, e primeiro mostra a lista. O que criaram, como ficheiros ou tarefas, e as suas memórias permanecem. Não é possível eliminar o pedido que está a ser respondido, nem um que ainda está em andamento."
+      "delete_requests": "Elimina os pedidos que pedir para eliminar, por exemplo, as cópias de um que enviou várias vezes, cada um com a sua resposta e as suas etapas. Isto é definitivo, e primeiro mostra a lista. O que criaram, como ficheiros ou tarefas, e as suas memórias permanecem. Não é possível eliminar o pedido que está a ser respondido, nem um que ainda está em andamento.",
+      "my_browser_read": "Lista as abas que mostram um site que permitiu, abre uma página desse site numa nova aba e lê o seu texto. É o seu próprio navegador: o site conhece-o como quando o visita. Apenas os sites que escolheu na extensão Bragnan; não vê as suas outras abas, o seu histórico ou os seus cookies. Pede conforme escolheu para cada site, lá ou no Bragnan, e o seu sim vale para esse pedido, no máximo {$computerLookMinutes} minutos. Nunca lê o que está num campo de palavra-passe, código ou cartão bancário.",
+      "my_browser_act": "Pressiona um botão, preenche um campo, escolhe numa lista, desloca ou volta numa página do seu próprio navegador, uma coisa de cada vez, e lê a página após cada uma. Apenas nos sites onde permitiu, na extensão Bragnan. Pede sempre: o seu sim, no navegador ou no Bragnan, vale para esse pedido e esse site, no máximo {$computerLookMinutes} minutos, e abrange tudo o que faz lá para isso. O que pode fazer nesse site, ele também pode: enviar, comprar ou eliminar. Uma moldura à volta da página indica quando está a funcionar, com um botão para parar. Nunca preenche uma palavra-passe, um código ou um cartão bancário, e nunca envia um formulário que contenha um: faz essa parte."
     }
   },
   "notFound": {
@@ -11360,6 +11393,12 @@
         "about": "Um serviço ligado (MCP) pode mostrar o seu resultado numa página própria sob a resposta: um mapa, um plano, um quadro. Essa página obtém apenas este resultado, e, se desejar alterar algo, pede primeiro à pessoa.",
         "value_on": "Ativado: a página é exibida sob a resposta",
         "value_off": "Desativado: os resultados são exibidos como texto e os ecrãs anteriores ficam ocultos"
+      },
+      "feature_your_browser": {
+        "name": "Agir nos próprios navegadores das pessoas",
+        "about": "Com a extensão Bragnan, o assistente lê e utiliza os sites que cada pessoa permite no seu próprio navegador, onde está ligada. Cada pessoa escolhe os sites lá, um por um, e agir pede-lhes sempre primeiro. O que elas podem fazer nesses sites, ele também pode: ative isto apenas para pessoas em quem confia para escolher bem.",
+        "value_on": "Ativado: cada pessoa pode ligar o seu navegador",
+        "value_off": "Desativado: o navegador de ninguém pode ser alcançado"
       }
     },
     "amounts": {

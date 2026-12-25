@@ -1885,7 +1885,14 @@
         "first_click": "Klik først på",
         "first_type": "Skriv først",
         "first_keys": "Tryk først på disse taster",
-        "first_scroll": "Rul først"
+        "first_scroll": "Rul først",
+        "browser": "Browser",
+        "site": "Websted",
+        "page_to_open": "Side, der skal åbnes",
+        "page_press": "Tryk først på",
+        "page_fill": "Skriv først i",
+        "page_choose": "Vælg først i",
+        "page_scroll": "Rul først"
       },
       "oneByOne": "Svar én ad gangen",
       "together": "Svar alle på én gang ({count})",
@@ -4918,7 +4925,11 @@
       "delete": "Læg i papirkurven",
       "run": "Start et program",
       "look": "Se på skærmen",
-      "act": "Mus og tastatur"
+      "act": "Mus og tastatur",
+      "tabs": "Se på de åbne faner",
+      "open": "Åbn en side",
+      "page": "Læs en side",
+      "use": "Udfør handling på en side"
     },
     "acts": {
       "press": "Tryk på “{name}”",
@@ -4927,7 +4938,9 @@
       "type": "Skriv en tekst",
       "keys": "Tryk på {keys}",
       "down": "Rul ned",
-      "up": "Rul op"
+      "up": "Rul op",
+      "choose": "Vælg “{choice}” i “{name}”",
+      "back": "Gå tilbage til den forrige side"
     },
     "outcomes": {
       "working": "I gang",
@@ -4960,15 +4973,29 @@
     "way": "Sådan tilslutter du den",
     "ways": {
       "desktop": "Med appen",
-      "terminal": "Uden et vindue"
+      "terminal": "Uden et vindue",
+      "browser": "Din browser"
     },
     "waysHelp": {
       "desktop": "Installer Bragnan-appen på den computer, og tilslut den til din Bragnan. Åbn derefter “Denne computer” i appen, og vælg, hvad din assistent må gøre der. Intet er tilladt før det.",
-      "terminal": "Til en server eller en computer, du bruger fra en terminal: programmet “bragnan” gør det alene. Det åbner filer og starter programmer, og ser ikke skærmen eller bruger musen. Opret en kode, og kør derefter den viste kommando."
+      "terminal": "Til en server eller en computer, du bruger fra en terminal: programmet “bragnan” gør det alene. Det åbner filer og starter programmer, og ser ikke skærmen eller bruger musen. Opret en kode, og kør derefter den viste kommando.",
+      "browser": "Din assistent læser og bruger de websteder, du vælger, hvor du er logget ind. I den browser skal du installere Bragnan-udvidelsen og parre den i Enheder. Åbn derefter “Udfør handling i denne browser” i udvidelsen: intet er tilladt før det."
     },
     "connected": "Computeren er tilsluttet. Vælg, hvad der er tilladt på den, der.",
     "allowsHands": "Det må bruge musen og tastaturet",
-    "hands": "Mus og tastatur"
+    "hands": "Mus og tastatur",
+    "allowsSites": "{count, plural, one {# websted} other {# websteder}}",
+    "siteRead": "Læs siderne",
+    "siteWrite": "Læs siderne og udfør handlinger på dem",
+    "noSiteHelp": "Intet endnu. Vælg webstederne i Bragnan-udvidelsen i den browser, under “Udfør handling i denne browser”.",
+    "chosenInBrowser": "Dette er valgt i udvidelsen, i selve browseren. Bragnan viser det her og kan ikke ændre det.",
+    "askSite": {
+      "here": "spørger dig i browseren, én gang for hver anmodning",
+      "app": "spørger dig i Bragnan, én gang for hver anmodning",
+      "never": "spørger ikke om at læse; handling spørger altid"
+    },
+    "browser": "Browser",
+    "browserOff": "En administrator kan slå dette til i Administration, Funktioner."
   },
   "people": {
     "forMe": "Invitationer til dig",
@@ -10177,7 +10204,9 @@
       "app_from_answer": "Lav en app ud fra et svar",
       "app_page_apis": "Se de API'er, en app har brug for",
       "app_page_connect": "Forbind en app til et API",
-      "delete_requests": "Slet anmodninger"
+      "delete_requests": "Slet anmodninger",
+      "my_browser_read": "Læs sider i min browser",
+      "my_browser_act": "Udfør handling i min browser"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -10308,7 +10337,9 @@
       "app_from_answer": "Omdanner et svar med indstillinger eller knapper til en af dine apps.",
       "app_page_apis": "Ser på, hvilke API'er dine apps har brug for, og hvilke af dine forbindelser der passer.",
       "app_page_connect": "Vælger, hvilken af dine API-forbindelser en app går igennem.",
-      "delete_requests": "Sletter tidligere anmodninger, du vælger, sammen med deres svar."
+      "delete_requests": "Sletter tidligere anmodninger, du vælger, sammen med deres svar.",
+      "my_browser_read": "Åbner og læser sider i din egen browser, på de websteder, du har tilladt der.",
+      "my_browser_act": "Trykker, skriver og vælger i siderne i din egen browser, på de websteder, hvor du har tilladt det."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til {$addressDays} dage. Du godkender hver adresse, før den oprettes.",
@@ -10439,7 +10470,9 @@
       "app_from_answer": "Bevarer et tidligere svar fra samtalen som siden i en app, ord for ord, når du beder om det. Det er et udkast, som kun du kan se: du bliver spurgt, før det installeres, og dine nøgler er aldrig i det.",
       "app_page_apis": "Lister de API'er, som siderne i dine installerede apps læser fra eller sender til, med hvad de beder om, og dine forbindelser til de samme API'er. Det ser aldrig dine nøgler og ændrer intet.",
       "app_page_connect": "Opsætter en installeret app med en af dine egne forbindelser, kun til det API, som appen blev lavet til. Du godkender det først, medmindre du har besluttet andet; din nøgle forbliver i din boks, og du kan vælge en anden forbindelse på appens skærm.",
-      "delete_requests": "Sletter de anmodninger, du beder den om at slette, for eksempel kopier af en, du har sendt flere gange, hver med sit svar og sine trin. Dette er permanent, og den viser dig først listen. Det, de har oprettet, såsom filer eller opgaver, og dine erindringer forbliver. Den kan ikke slette den anmodning, den svarer på, eller en, der stadig er i gang."
+      "delete_requests": "Sletter de anmodninger, du beder den om at slette, for eksempel kopier af en, du har sendt flere gange, hver med sit svar og sine trin. Dette er permanent, og den viser dig først listen. Det, de har oprettet, såsom filer eller opgaver, og dine erindringer forbliver. Den kan ikke slette den anmodning, den svarer på, eller en, der stadig er i gang.",
+      "my_browser_read": "Viser fanerne, der viser et websted, du har tilladt, åbner en side på et sådant websted i en ny fane og læser dens tekst. Det er din egen browser: webstedet kender dig, som når du besøger det. Kun de websteder, du valgte i Bragnan-udvidelsen; den ser ikke dine andre faner, din historik eller dine cookies. Den spørger dig, som du valgte for hvert websted, der eller i Bragnan, og dit ja gælder for den anmodning, højst {$computerLookMinutes} minutter. Den læser aldrig, hvad der står i et felt til en adgangskode, en kode eller et betalingskort.",
+      "my_browser_act": "Trykker på en knap, udfylder et felt, vælger i en liste, ruller eller går tilbage på en side i din egen browser, én ting ad gangen, og læser siden efter hver handling. Kun på de websteder, hvor du har tilladt det, i Bragnan-udvidelsen. Den spørger altid: dit ja, i browseren eller i Bragnan, gælder for den anmodning og det websted, højst {$computerLookMinutes} minutter, og dækker alt, hvad den gør der for det. Hvad du kan gøre på det websted, kan den også gøre: sende, købe eller slette. En ramme omkring siden viser, når den arbejder, med en knap til at stoppe den. Den udfylder aldrig en adgangskode, en kode eller et betalingskort, og sender aldrig en formular, der indeholder sådan noget: den del gør du."
     }
   },
   "notFound": {
@@ -11360,6 +11393,12 @@
         "about": "En tilknyttet tjeneste (MCP) kan vise sit resultat på en side under svaret: et kort, en plan, en tavle. Den side får kun dette resultat, og hvad den vil ændre, spørger den personen først.",
         "value_on": "Til: siden vises under svaret",
         "value_off": "Fra: resultater vises som tekst, og tidligere skærme er skjult"
+      },
+      "feature_your_browser": {
+        "name": "Udfør handling i folks egne browsere",
+        "about": "Med Bragnan-udvidelsen læser og bruger assistenten de websteder, som hver person tillader i deres egen browser, hvor de er logget ind. Hver person vælger webstederne der, én efter én, og handling spørger dem altid først. Hvad de kan gøre på disse websteder, kan den også gøre: slå kun dette til for personer, du stoler på, at de vælger godt.",
+        "value_on": "Til: hver person kan tilslutte deres browser",
+        "value_off": "Fra: ingen browsers kan nås"
       }
     },
     "amounts": {

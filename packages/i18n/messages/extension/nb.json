@@ -3,7 +3,8 @@
     "error": "Noe gikk galt.",
     "role": "Rollen din på denne instansen tillater ikke dette. Spør noen som administrerer folk der.",
     "cancel": "Avbryt",
-    "close": "Lukk"
+    "close": "Lukk",
+    "back": "Tilbake"
   },
   "pair": {
     "title": "Koble til din Bragnan",
@@ -62,5 +63,66 @@
     "moved": "{host} svarer nå på {url}. Nøkkelen beviser at det er samme instans. Bruk den nye adressen?",
     "useAddress": "Bruk den nye adressen",
     "untrusted": "Serveren på {host} kan ikke bevise at det er din instans. Ingenting sendes til den før den kan."
+  },
+  "hands": {
+    "title": "Handle i denne nettleseren",
+    "intro": "Assistenten din kan åpne, lese og bruke sider her, på nettstedene du velger, der du er pålogget.",
+    "pointSites": "Ingenting er tillatt i starten. Du velger hvert nettsted, her og ingen andre steder.",
+    "pointAsks": "For å trykke, skrive eller velge noe, spør den deg alltid først, én gang per forespørsel.",
+    "pointPrivate": "Den leser eller fyller aldri ut passord, koder og bankkort, og sender aldri et skjema som inneholder slikt.",
+    "pointSeen": "En ramme rundt siden viser når den fungerer der, med en knapp for å stoppe den.",
+    "start": "Slå på i denne nettleseren",
+    "off": "Personen som administrerer Bragnan din har ikke slått på dette.",
+    "other": "Denne nettleseren fungerer allerede med {name}. Koble den fra der først.",
+    "using": "Bragnan bruker denne siden",
+    "stop": "Stopp",
+    "ready": "Bragnan kan bruke nettstedene nedenfor.",
+    "noSite": "Tilkoblet. Tillat et første nettsted nedenfor.",
+    "paused": "Pauset. Bragnan kan ikke gjøre noe i denne nettleseren.",
+    "pause": "Pause",
+    "resume": "Start igjen",
+    "disconnect": "Koble fra",
+    "sites": "Tillatte nettsteder",
+    "add": "Tillat et nettsted",
+    "addHelp": "Nettleseren din vil be deg om å bekrefte. Bare dette helt spesifikke nettstedet åpnes: mail.example.com er et annet nettsted enn example.com.",
+    "allow": "Tillat dette nettstedet",
+    "notASite": "Skriv adressen til et nettsted, for eksempel example.com.",
+    "denied": "Nettleseren din ga ikke tilgang til dette nettstedet.",
+    "remove": "Fjern",
+    "removeSite": "Fjern {site}",
+    "may": "Assistenten din kan",
+    "level": {
+      "read": "Les sidene",
+      "use": "Les sidene og handle i dem"
+    },
+    "asks": "Den spør deg",
+    "ask": {
+      "here": "I denne nettleseren, for hver forespørsel",
+      "app": "I Bragnan, også på telefonen din, for hver forespørsel",
+      "never": "Aldri for å lese"
+    },
+    "alwaysAsks": "For å handle på en side, spør den deg fortsatt i Bragnan, én gang per forespørsel.",
+    "journal": "Hva som ble gjort her",
+    "did": {
+      "tabs": "Se på de åpne fanene",
+      "open": "Åpne en side",
+      "page": "Les en side",
+      "press": "Trykk",
+      "fill": "Skriv i",
+      "choose": "Velg i",
+      "scroll": "Rull",
+      "back": "Gå tilbake"
+    },
+    "howDone": "utført",
+    "howNot": "ikke utført",
+    "question": "Bragnan spør deg",
+    "wantsRead": "Assistenten din vil lese sider på dette nettstedet.",
+    "wantsUse": "Assistenten din vil handle på sidene til dette nettstedet.",
+    "first": "Først:",
+    "holdsRead": "Ditt ja gjelder for denne forespørselen og dette nettstedet, i maks {minutes} minutter.",
+    "holdsUse": "Ditt ja gjelder for alt det gjør på dette nettstedet for denne forespørselen, i maks {minutes} minutter. Hva du kan gjøre der, kan det også gjøre: sende, kjøpe eller slette. Du kan stoppe det når som helst.",
+    "yes": "Tillat",
+    "no": "Avslå",
+    "nothingAsked": "Bragnan spør ikke lenger om noe. Du kan lukke dette vinduet."
   }
 }

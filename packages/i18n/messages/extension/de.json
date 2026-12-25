@@ -3,7 +3,8 @@
     "error": "Etwas ist schiefgelaufen.",
     "role": "Deine Rolle in dieser Instanz erlaubt dies nicht. Frage jemanden, der dort Personen verwaltet.",
     "cancel": "Abbrechen",
-    "close": "Schließen"
+    "close": "Schließen",
+    "back": "Zurück"
   },
   "pair": {
     "title": "Mit deinem Bragnan koppeln",
@@ -62,5 +63,66 @@
     "moved": "{host} antwortet jetzt unter {url}. Sein Schlüssel beweist, dass es dieselbe Instanz ist. Die neue Adresse verwenden?",
     "useAddress": "Neue Adresse verwenden",
     "untrusted": "Der Server {host} kann nicht beweisen, dass er deine Instanz ist. Ihm wird nichts gesendet, bis er es kann."
+  },
+  "hands": {
+    "title": "In diesem Browser handeln",
+    "intro": "Dein Assistent kann hier auf den von dir ausgewählten Seiten, bei denen du angemeldet bist, Seiten öffnen, lesen und nutzen.",
+    "pointSites": "Zunächst ist nichts erlaubt. Du wählst jede Seite aus, hier und nirgendwo sonst.",
+    "pointAsks": "Um etwas zu drücken, zu schreiben oder auszuwählen, fragt es dich immer zuerst, einmal pro Anfrage.",
+    "pointPrivate": "Es liest oder füllt niemals Passwörter, Codes und Bankkarten aus und sendet niemals ein Formular, das eines enthält.",
+    "pointSeen": "Ein Rahmen um die Seite zeigt an, wann es dort arbeitet, mit einer Schaltfläche zum Stoppen.",
+    "start": "In diesem Browser einschalten",
+    "off": "Die Person, die dein Bragnan verwaltet, hat dies nicht eingeschaltet.",
+    "other": "Dieser Browser arbeitet bereits mit {name}. Trenne ihn dort zuerst.",
+    "using": "Bragnan verwendet diese Seite",
+    "stop": "Stopp",
+    "ready": "Bragnan kann die folgenden Seiten verwenden.",
+    "noSite": "Verbunden. Erlaube unten eine erste Seite.",
+    "paused": "Pausiert. Bragnan kann in diesem Browser nichts tun.",
+    "pause": "Pause",
+    "resume": "Erneut starten",
+    "disconnect": "Trennen",
+    "sites": "Erlaubte Seiten",
+    "add": "Eine Seite erlauben",
+    "addHelp": "Dein Browser wird dich um Bestätigung bitten. Es wird nur genau diese Seite geöffnet: mail.example.com ist eine andere Seite als example.com.",
+    "allow": "Diese Seite erlauben",
+    "notASite": "Gib die Adresse einer Seite ein, z. B. example.com.",
+    "denied": "Dein Browser hat den Zugriff auf diese Seite nicht gewährt.",
+    "remove": "Entfernen",
+    "removeSite": "{site} entfernen",
+    "may": "Dein Assistent darf",
+    "level": {
+      "read": "Die Seiten lesen",
+      "use": "Die Seiten lesen und in ihnen handeln"
+    },
+    "asks": "Es fragt dich",
+    "ask": {
+      "here": "In diesem Browser, für jede Anfrage",
+      "app": "In Bragnan, auch auf deinem Telefon, für jede Anfrage",
+      "never": "Nie zum Lesen"
+    },
+    "alwaysAsks": "Um in einer Seite zu handeln, fragt es dich dennoch in Bragnan, einmal pro Anfrage.",
+    "journal": "Was hier getan wurde",
+    "did": {
+      "tabs": "Die geöffneten Tabs ansehen",
+      "open": "Eine Seite öffnen",
+      "page": "Eine Seite lesen",
+      "press": "Drücken",
+      "fill": "Eingeben in",
+      "choose": "Auswählen in",
+      "scroll": "Scrollen",
+      "back": "Zurückgehen"
+    },
+    "howDone": "erledigt",
+    "howNot": "nicht erledigt",
+    "question": "Bragnan fragt dich",
+    "wantsRead": "Dein Assistent möchte Seiten dieser Seite lesen.",
+    "wantsUse": "Dein Assistent möchte in den Seiten dieser Seite handeln.",
+    "first": "Zuerst:",
+    "holdsRead": "Dein Ja gilt für diese Anfrage und diese Seite, für höchstens {minutes} Minuten.",
+    "holdsUse": "Deine Zustimmung gilt für alles, was es auf dieser Seite für diese Anfrage tut, für maximal {minutes} Minuten. Was du dort tun kannst, kann es auch tun: senden, kaufen oder löschen. Du kannst es jederzeit beenden.",
+    "yes": "Zulassen",
+    "no": "Ablehnen",
+    "nothingAsked": "Bragnan fragt nichts mehr. Du kannst dieses Fenster schließen."
   }
 }

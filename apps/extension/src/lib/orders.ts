@@ -60,7 +60,7 @@ const WRITTEN = 5000;
 
 const bytes = (text: string) => new TextEncoder().encode(text);
 
-function fromBase64Url(text: string): Uint8Array {
+function fromBase64Url(text: string): Uint8Array<ArrayBuffer> {
   const raw = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
   return Uint8Array.from(raw, (c) => c.charCodeAt(0));
 }
@@ -80,10 +80,10 @@ export function isSite(name: string): boolean {
 /** The site of an address, or null for what is not a page of the web that can be allowed. */
 export function siteOf(address: string): string | null {
   if (address.length > LONGEST || !/^[\x21-\x7e]+$/.test(address)) return null;
-  const parts = /^https?:\/\/([^/?#\\]*)/.exec(address);
-  if (!parts || parts[1].includes("@")) return null;
+  const said = /^https?:\/\/([^/?#\\]*)/.exec(address)?.[1];
+  if (said === undefined || said.includes("@")) return null;
   const usual = address.startsWith("https") ? /:443$/ : /:80$/;
-  const host = parts[1]
+  const host = said
     .toLowerCase()
     .replace(/^www\./, "")
     .replace(usual, "");
@@ -124,7 +124,7 @@ function readAct(v: unknown): PageAct | null {
     back: () => only(v, ["act"]),
   };
   // Of its own: every object of JavaScript also has a "constructor".
-  return Object.hasOwn(rules, String(v.act)) && rules[String(v.act)]() ? (v as unknown as PageAct) : null;
+  return Object.hasOwn(rules, String(v.act)) && rules[String(v.act)]?.() ? (v as unknown as PageAct) : null;
 }
 
 function readWhat(v: unknown): What | null {
@@ -136,7 +136,7 @@ function readWhat(v: unknown): What | null {
     page: () => only(v, ["do", "site", "tab"], ["part"]) && at() && (v.part === undefined || natural(v.part)),
     use: () => only(v, ["do", "site", "tab", "act"]) && at() && readAct(v.act) !== null,
   };
-  return Object.hasOwn(rules, String(v.do)) && rules[String(v.do)]() ? (v as unknown as What) : null;
+  return Object.hasOwn(rules, String(v.do)) && rules[String(v.do)]?.() ? (v as unknown as What) : null;
 }
 
 /** The instance this browser obeys, what it calls it, and the number of the last order. */

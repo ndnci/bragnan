@@ -1,3 +1,4 @@
+// Pieces of patterns. cspell:ignore bcvv bcvc
 /**
  * What runs inside a page (ADR-0169), in the world of the extension: the page cannot call it nor change it. The browser
  * sends each function alone (`scripting.executeScript`): it uses nothing from outside of itself.

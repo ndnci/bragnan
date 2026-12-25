@@ -142,7 +142,7 @@ export async function question(): Promise<Question | null> {
 export function browserName(ua = navigator.userAgent): string {
   const known = [/(Firefox)\/(\d+)/, /(Edg)\/(\d+)/, /(OPR)\/(\d+)/, /(Chrome)\/(\d+)/];
   const found = known.map((k) => k.exec(ua)).find(Boolean);
-  if (!found) return "";
+  if (!found?.[1]) return "";
   const names: Record<string, string> = { Edg: "Edge", OPR: "Opera" };
   return `${names[found[1]] ?? found[1]} ${found[2]}`;
 }
