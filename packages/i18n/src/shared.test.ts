@@ -137,7 +137,7 @@ function shared() {
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
             models: only(
               web.modelChoice,
-              "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip readsPictures textOnly",
+              "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip readsPictures textOnly ends ended",
             ),
             modelTrouble: { ...web.modelTrouble, choose: web.run.chooseModel },
             wake: {

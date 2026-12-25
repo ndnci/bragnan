@@ -1,3 +1,4 @@
+// Pieces of patterns. cspell:ignore ymdhs idden
 import type JSZip from "jszip";
 
 /** A sheet of an Excel file, as text: what its cells show. */

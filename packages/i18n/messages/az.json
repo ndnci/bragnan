@@ -387,6 +387,10 @@
       "test": "Test bağlantısı",
       "testOk": "{count, plural, one {# model mövcuddur} other {# modellər mövcuddur}}",
       "default": "Varsayılan",
+      "ending": "{model}, standart model, {date} tarixində bitir. O gündən əvvəl başqa birini seçin.",
+      "endingTitle": "Bu model tezliklə bitir",
+      "over": "{model}, standart model, {date} tarixində sona çatdı. Başqa birini seçin.",
+      "overTitle": "Bu model sona çatdı",
       "makeDefault": "Varsayılan olaraq istifadə et",
       "enabled": "Aktiv",
       "sharedBadge": "Paylaşılan",
@@ -1784,7 +1788,10 @@
       "backup_no_room": "Diskdə bu ehtiyat nüsxəni təhlükəsiz şəkildə bərpa etmək üçün çox az yer qalıb.",
       "private": "Şəxsi söhbət paylaşılmır: ondan heç nə qalmaq üçün nəzərdə tutulmur.",
       "no_answer": "Hələ paylaşmaq üçün cavab yoxdur.",
-      "too_many_links": "Artıq çoxlu bağlantınız var. Əvvəlcə ehtiyacınız olmayan birini dayandırın."
+      "too_many_links": "Artıq çoxlu bağlantınız var. Əvvəlcə ehtiyacınız olmayan birini dayandırın.",
+      "feature_off": "Burada söndürülmüşdür. Administrator onu İdarəetmə, Xüsusiyyətlər bölməsində yandıra bilər.",
+      "someone_else": "Bu tapşırıq başqa bir şəxsə məxsusdur.",
+      "asks_too_much": "Bu xidmət Bragnanın vermədiyi bir şey tələb edir."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -3152,6 +3159,9 @@
         "assigned": "Sizə təyin edildi",
         "worked": "Tapşırığın nəticəsi",
         "unfinished": "Tapşırıq bitmədi"
+      },
+      "models": {
+        "ending": "Bitən bir model"
       },
       "person": {
         "birthday": "Ad günü",
@@ -10024,7 +10034,9 @@
       }
     },
     "readsPictures": "Şəkilləri oxuyur.",
-    "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
+    "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur.",
+    "ends": "Onun xidməti onu {date} tarixində dayandırır.",
+    "ended": "Onun xidməti onu {date} tarixində dayandırdı."
   },
   "modelTrouble": {
     "title": "İlkin xəta",
@@ -12229,6 +12241,7 @@
       "memory_ingest": "Yaddaş üçün faylın oxunması",
       "memory_install_model": "Yaddaş axtarış modelinin quraşdırılması",
       "memory_sweep": "Yaddaşın təmizlənməsi",
+      "models_refresh": "Xidmətlərinizin hansı modelləri təklif etdiyinin yenidən oxunması",
       "notify_deliver": "Bildirişlərin göndərilməsi",
       "people_birthdays": "Ad günlərinin axtarılması",
       "robot_step": "Robotun təlimi",

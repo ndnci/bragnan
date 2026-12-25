@@ -1,3 +1,4 @@
+// Pieces of a PDF. cspell:ignore nendobj nstartxref
 //! Pages of a document as pictures, when their text is not in the file (ADR-0160): the pages of a scan are
 //! photographs of paper. Here they are only drawn; a model that sees reads them (`bragnan_agent::scans`).
 //!

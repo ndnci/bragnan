@@ -4828,8 +4828,67 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions). */
+        /**
+         * Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions). A client of the
+         *     revision 2026-07-28 says its version with each request; an older one starts with `initialize`.
+         */
         post: operations["mcpEndpoint"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mcp/screens/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMcpScreen"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mcp/screens/{id}/call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Calls a tool of the same server for a screen. The person's rules apply: what would ask them first answers
+         *     `confirm` until it is called again with `confirmed`.
+         */
+        post: operations["callFromMcpScreen"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mcp/screens/{id}/page": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The page itself, for a frame: it has no origin of its own, no cookie, and reaches only the sites its server
+         *     declared.
+         */
+        get: operations["getMcpScreenPage"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4910,6 +4969,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["checkMcpServer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mcp/servers/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What can happen in a connected service, for an automation to start from (ADR-0166). The service is asked now. */
+        get: operations["listMcpEvents"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -5855,7 +5931,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB). */
+        /**
+         * Upload a document as the raw request body (text, Markdown, HTML, email, PDF, Word, Excel,
+         *     PowerPoint, or a photo in PNG, JPEG or WebP; at most 25 MB).
+         */
         post: operations["uploadSource"];
         delete?: never;
         options?: never;
@@ -5874,6 +5953,26 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["forgetSource"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}/again": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read again a document that could not be read: a model that reads pictures was added meanwhile, a limit
+         *     was raised, a service is back.
+         */
+        post: operations["readSourceAgain"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -6317,6 +6416,26 @@ export interface paths {
          *     outcome travels in the URL fragment (`/account/<section>#oauth=<outcome>`).
          */
         get: operations["oauthCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oauth/client.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Who Bragnan is, for the authorization server of an MCP server that takes no registration: it reads it at
+         *     this address, which is the identifier Bragnan gives (ADR-0164). Nothing in it is secret or personal.
+         */
+        get: operations["oauthClientDocument"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8391,6 +8510,22 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["removeTaskReminder"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startTaskWork"];
+        delete: operations["stopTaskWork"];
         options?: never;
         head?: never;
         patch?: never;
@@ -10951,6 +11086,7 @@ export interface components {
             expires_at: string;
             /** Format: uuid */
             id: string;
+            question?: components["schemas"]["ServerAsks"] | null;
             /**
              * @description `outside_content` when asked because the request had read outside content (a web page, an
              *     email, another service's answer) before this outgoing action, though the person's rules
@@ -11073,6 +11209,7 @@ export interface components {
             ends_at?: string | null;
             event_filter: Record<string, never>;
             event_kind?: string | null;
+            follows?: components["schemas"]["AutomationFollows"] | null;
             goal?: string | null;
             /** @description The webhook secret is set (only for webhook triggers; never returned). */
             has_webhook_secret: boolean;
@@ -11168,6 +11305,21 @@ export interface components {
              * @description Defaults to the owner's personal workspace.
              */
             workspace_id?: string | null;
+        };
+        /** @description The connected service an automation follows, and how that goes. */
+        AutomationFollows: {
+            /** @description The person turned the service on. */
+            enabled: boolean;
+            /**
+             * @description Why it did not, the last time: `no_events` (it does not say what happens in it), `no_event` (not this one),
+             *     `arguments` (it wants other details), or the code of a service that does not answer.
+             */
+            error?: string | null;
+            /** @description What the service itself said then. */
+            said?: string | null;
+            /** @description The last time it answered (RFC 3339). */
+            seen_at?: string | null;
+            service: string;
         };
         /** @description A planned run, for the calendar. */
         AutomationOccurrence: {
@@ -12084,6 +12236,11 @@ export interface components {
             links: components["schemas"]["ChatLink"][];
         };
         ChoosableModelDto: {
+            /**
+             * Format: date
+             * @description The day its service stops it, when it says it.
+             */
+            ends?: string | null;
             model: string;
             /** Format: uuid */
             provider_id: string;
@@ -12629,6 +12786,11 @@ export interface components {
              *     for critical tools.
              */
             remember?: string | null;
+            /**
+             * @description The answers to a `question`: for each one, by its `key`, an object with the value of each field, by its
+             *     `name`. A question with a `url` needs none.
+             */
+            reply?: Record<string, never> | null;
         };
         DeletedRecordings: {
             /** Format: int64 */
@@ -14833,6 +14995,56 @@ export interface components {
             /** Format: int64 */
             updated: number;
         };
+        /** @description Something that can happen at a server. */
+        McpEvent: {
+            description: string;
+            /** @description What it wants to know, such as which project. */
+            fields: components["schemas"]["ServerQuestionField"][];
+            /** @description As the server names it, such as `incident.created`. */
+            name: string;
+            obstacle?: components["schemas"]["McpEventObstacle"] | null;
+        };
+        /**
+         * @description Why an event cannot be followed from Bragnan.
+         * @enum {string}
+         */
+        McpEventObstacle: "only_sent" | "arguments";
+        McpEvents: {
+            events: components["schemas"]["McpEvent"][];
+            /** @description Whether the service says what happens in it. A program never does: it only runs while it is used. */
+            tells: boolean;
+        };
+        McpScreen: {
+            /** @description What the tool was given. */
+            arguments: Record<string, never>;
+            /** @description Whether the page wants a frame around it, when it says so. */
+            border?: boolean | null;
+            /** Format: uuid */
+            id: string;
+            /** @description What it gave: `content`, `structuredContent` and `_meta`. */
+            result: Record<string, never>;
+            /** @description The name the person gave to the server. */
+            server: string;
+            /** @description The other sites the page may use, as its server declared them. */
+            sites: string[];
+            /** @description The tool whose result it shows, as the server names it. */
+            tool: string;
+        };
+        McpScreenCall: {
+            args?: Record<string, never>;
+            /** @description The person confirmed this call in Bragnan (needed when the answer asked for it). */
+            confirmed?: boolean;
+            /** @description The tool, as the server names it. */
+            tool: string;
+        };
+        McpScreenCallResult: {
+            /** @description What the tool gave, when done. */
+            result?: Record<string, never> | null;
+            /** @description `done`, or `confirm` when the person must confirm before the tool runs. */
+            status: string;
+            /** @description What to show in the confirmation, when asked. */
+            title?: string | null;
+        };
         McpServer: {
             /** Format: date-time */
             checked_at?: string | null;
@@ -14920,12 +15132,20 @@ export interface components {
             /** @description The server's Streamable HTTP endpoint. */
             url: string;
         };
+        /**
+         * @description Who may call a tool of a server that has screens.
+         * @enum {string}
+         */
+        McpToolAudience: "both" | "assistant" | "screens";
         McpToolEntry: {
             /** @description The agent's name for it. */
             agent_name: string;
+            audience: components["schemas"]["McpToolAudience"];
             description: string;
             destructive: boolean;
             enabled: boolean;
+            /** @description Its result is shown in a page of the server, in the answer. */
+            has_screen: boolean;
             name: string;
             read_only: boolean;
             title?: string | null;
@@ -15253,6 +15473,11 @@ export interface components {
             /** Format: int64 */
             context_window?: number | null;
             display_name?: string | null;
+            /**
+             * Format: date
+             * @description The day its service stops it, when it says it.
+             */
+            ends?: string | null;
             id: string;
             /**
              * @description What it is for: `chat`, `embedding`, `transcription`, `speech`, `image`, `video`, `music`,
@@ -16256,6 +16481,8 @@ export interface components {
             sphere: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
+            /** @description The tasks left to the assistant are begun by it (ADR-0163). */
+            tasks_alone: boolean;
             /**
              * @description Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
              *     `propose` or `off`.
@@ -17797,6 +18024,11 @@ export interface components {
             /** @enum {string} */
             kind: "reboot";
         };
+        /** @description Questions, and the server that asks them: what the person is shown. */
+        ServerAsks: {
+            questions: components["schemas"]["ServerQuestion"][];
+            server: string;
+        };
         /**
          * @description Optional parts of an install, turned on and off with a click.
          * @enum {string}
@@ -17905,6 +18137,36 @@ export interface components {
             /** @description `bragnan`, `sandbox` (a program or a browser of the assistant) or `other` (not Bragnan's). */
             of: components["schemas"]["ServerPartOf"];
         };
+        /** @description What a server asks the person before it goes on. */
+        ServerQuestion: {
+            fields: components["schemas"]["ServerQuestionField"][];
+            /** @description The name the server gave it: its answer goes back under it. */
+            key: string;
+            /** @description In the words of the server. */
+            message: string;
+            /** @description A page to open, for what must not go through here (a sign-in, a payment). No field then. */
+            url?: string | null;
+        };
+        ServerQuestionChoice: {
+            title: string;
+            value: string;
+        };
+        ServerQuestionField: {
+            /** @description What can be picked, for `choice` and `choices`. */
+            choices: components["schemas"]["ServerQuestionChoice"][];
+            default?: Record<string, never> | null;
+            description?: string | null;
+            kind: components["schemas"]["ServerQuestionFieldKind"];
+            /** Format: double */
+            max?: number | null;
+            /** Format: double */
+            min?: number | null;
+            name: string;
+            required: boolean;
+            title: string;
+        };
+        /** @enum {string} */
+        ServerQuestionFieldKind: "text" | "email" | "url" | "date" | "date_time" | "number" | "integer" | "switch" | "choice" | "choices";
         /**
          * @description A service whose memory can be chosen.
          * @enum {string}
@@ -18622,6 +18884,7 @@ export interface components {
             separator: string;
         };
         TaskDetail: components["schemas"]["TaskRow"] & {
+            alone?: components["schemas"]["TaskWork"] | null;
             /** @description Tasks waiting for this one. */
             blocking: components["schemas"]["TaskRef"][];
             /** @description Tasks this one waits for. */
@@ -18700,6 +18963,7 @@ export interface components {
             /** Format: int32 */
             progress?: number | null;
             repeat?: components["schemas"]["TaskRepeat"] | null;
+            start?: components["schemas"]["TaskStart"] | null;
             status?: components["schemas"]["Status"] | null;
             /** @description Required when creating. */
             title?: string | null;
@@ -18759,9 +19023,45 @@ export interface components {
             title: string;
             /** Format: date-time */
             updated_at: string;
+            work?: components["schemas"]["TaskWorkState"] | null;
             /** Format: uuid */
             workspace_id: string;
         };
+        /**
+         * @description When it starts.
+         * @enum {string}
+         */
+        TaskStart: "soon" | "due";
+        /** @description Where the work of the assistant on a task stands. */
+        TaskWork: {
+            /** Format: uuid */
+            conversation_id?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** @description Why it still waits (`day_limit`, `budget`, `busy`), was stopped (`changed`), or the code of its error. */
+            reason?: string | null;
+            /**
+             * Format: uuid
+             * @description Its request, and the conversation that has it: only for the person it works for.
+             */
+            run_id?: string | null;
+            /** @description How the request stands, when it is theirs: it may wait for an answer. */
+            run_status?: string | null;
+            start_on: components["schemas"]["TaskStart"];
+            /** Format: date-time */
+            started_at?: string | null;
+            state: components["schemas"]["TaskWorkState"];
+            /**
+             * Format: uuid
+             * @description Who left it to their assistant.
+             */
+            user_id: string;
+        };
+        TaskWorkRequest: {
+            start: components["schemas"]["TaskStart"];
+        };
+        /** @enum {string} */
+        TaskWorkState: "waiting" | "working" | "review" | "failed" | "stopped";
         Teaching: {
             base_model?: string | null;
             /** Format: date-time */
@@ -19253,6 +19553,7 @@ export interface components {
             /** @description `layout`, `on` or `off`. */
             sphere?: string | null;
             steps_open?: boolean | null;
+            tasks_alone?: boolean | null;
             topics?: string | null;
         };
         UpdateProviderRequest: {
@@ -32318,6 +32619,130 @@ export interface operations {
             };
         };
     };
+    getMcpScreen: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["McpScreen"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    callFromMcpScreen: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["McpScreenCall"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["McpScreenCallResult"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMcpScreenPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": unknown;
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listMcpServers: {
         parameters: {
             query?: never;
@@ -32557,6 +32982,43 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMcpEvents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["McpEvents"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34939,6 +35401,43 @@ export interface operations {
             };
         };
     };
+    readSourceAgain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Source"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listSourceChunks: {
         parameters: {
             query?: never;
@@ -35821,6 +36320,8 @@ export interface operations {
                 code?: string | null;
                 /** @description Set by the service when the person cancelled or it refused. */
                 error?: string | null;
+                /** @description Who the service says it is (RFC 9207). */
+                iss?: string | null;
             };
             header?: never;
             path?: never;
@@ -35834,6 +36335,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    oauthClientDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -40807,6 +41327,100 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startTaskWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskWorkRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRow"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopTaskWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRow"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
             };
             404: {
                 headers: {

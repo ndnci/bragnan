@@ -11,8 +11,10 @@ use bragnan_core::ids::new_id;
 use bragnan_db::{Scope, Tx, db_err, sqlx};
 use bragnan_providers::{ModelUse, ProviderKind, media};
 use serde::Serialize;
+use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::model_ends::ending;
 use crate::providers::{self, ProviderRow};
 use crate::routing::{self, Choice, Profile, RouteOwner};
 
@@ -116,7 +118,7 @@ impl Makers {
 }
 
 /// The model of a provider used when nobody chose one: the one suggested for the service, among
-/// those it listed at its last test, else the first it listed.
+/// those it listed at its last test and that are not about to end, else the first it listed.
 pub fn suggested(row: &ProviderRow, wanted: ModelUse) -> Option<String> {
     if !makes(row, wanted) {
         return None;
@@ -126,12 +128,13 @@ pub fn suggested(row: &ProviderRow, wanted: ModelUse) -> Option<String> {
     if row.models.is_none() {
         return favourites.first().map(|m| (*m).to_owned());
     }
-    let listed = row.listed_for(wanted);
+    let today = OffsetDateTime::now_utc().date();
+    let listed = row.listed();
     favourites
         .iter()
-        .find(|f| listed.iter().any(|l| l == *f))
+        .find(|f| listed.iter().any(|l| l.id == **f && !ending(l, today)))
         .map(|f| (*f).to_owned())
-        .or_else(|| listed.into_iter().next())
+        .or_else(|| row.listed_for(wanted).into_iter().next())
 }
 
 /// The models that may create `wanted` for work in `workspace_id`.

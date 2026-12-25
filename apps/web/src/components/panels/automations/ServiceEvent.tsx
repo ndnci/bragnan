@@ -37,7 +37,7 @@ export function useServiceEvent(automation: Automation | null, on: boolean) {
   const servers = useMcpServers();
   const events = useMcpEvents(on ? server : null);
   // A program only runs while it is used: it follows nothing.
-  const followable = (servers.data ?? []).filter((s) => s.transport === "http");
+  const followable = (servers.data?.servers ?? []).filter((s) => s.transport === "http");
   const chosen = events.data?.events.find((e) => e.name === event);
   const same = server === kept.server_id && event === kept.event;
   const given = (same ? (kept.arguments ?? {}) : {}) as Record<string, unknown>;
@@ -59,7 +59,7 @@ export function useServiceEvent(automation: Automation | null, on: boolean) {
     events,
     followable,
     chosen,
-    fields: asks.questions[0].fields,
+    fields: asks.questions[0]?.fields ?? [],
     draft: draft[KEY],
     tried,
     /** Shows what is missing. */

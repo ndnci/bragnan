@@ -39,6 +39,7 @@ pub(crate) fn models(kind: ProviderKind) -> Vec<ModelInfo> {
             context_window: None,
             uses: e.uses.clone(),
             sees: None,
+            ..ModelInfo::default()
         })
         .collect()
 }

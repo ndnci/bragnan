@@ -387,6 +387,10 @@
       "test": "测试连接",
       "testOk": "{count, plural, one {# 个模型可用} other {# 个模型可用}}",
       "default": "默认",
+      "ending": "{model}（默认模型）将于 {date} 结束。请在当天之前选择另一个模型。",
+      "endingTitle": "此模型即将结束",
+      "over": "{model}（默认模型）已于 {date} 结束。请选择其他模型。",
+      "overTitle": "此模型已结束",
       "makeDefault": "默认使用",
       "enabled": "已启用",
       "sharedBadge": "共享",
@@ -1784,7 +1788,10 @@
       "backup_no_room": "磁盘剩余空间不足，无法安全恢复此备份。",
       "private": "私人对话不共享：其中的内容不应保留。",
       "no_answer": "尚无要分享的回答。",
-      "too_many_links": "您已有太多链接。请先停止一个不再需要的链接。"
+      "too_many_links": "您已有太多链接。请先停止一个不再需要的链接。",
+      "feature_off": "此功能已在此处关闭。管理员可以在“管理”的“功能”中开启。",
+      "someone_else": "此任务属于其他人。",
+      "asks_too_much": "此服务请求Bragnan不提供的内容。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -3152,6 +3159,9 @@
         "assigned": "已分配给您",
         "worked": "任务结果",
         "unfinished": "未完成的任务"
+      },
+      "models": {
+        "ending": "一个即将结束的模型"
       },
       "person": {
         "birthday": "生日",
@@ -10024,7 +10034,9 @@
       }
     },
     "readsPictures": "能读取图片。",
-    "textOnly": "仅读取文本，不读取图片。"
+    "textOnly": "仅读取文本，不读取图片。",
+    "ends": "其服务将于 {date} 停止该模型。",
+    "ended": "其服务已于 {date} 停止该模型。"
   },
   "modelTrouble": {
     "title": "原始错误",
@@ -12229,6 +12241,7 @@
       "memory_ingest": "为记忆读取文件",
       "memory_install_model": "安装记忆搜索模型",
       "memory_sweep": "整理记忆",
+      "models_refresh": "正在重新读取您的服务提供的模型",
       "notify_deliver": "发送通知",
       "people_birthdays": "查找生日",
       "robot_step": "训练机器人",

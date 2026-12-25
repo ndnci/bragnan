@@ -268,6 +268,9 @@
           "worked": "Result of a task",
           "unfinished": "Task not finished"
         },
+        "models": {
+          "ending": "A model that ends"
+        },
         "person": {
           "birthday": "Birthday",
           "birthday_soon": "Birthday soon"
@@ -620,7 +623,9 @@
         "label": "Chosen model: {model} ({about}). Change it"
       },
       "readsPictures": "Reads pictures.",
-      "textOnly": "Reads text only, no pictures."
+      "textOnly": "Reads text only, no pictures.",
+      "ends": "Its service stops it on {date}.",
+      "ended": "Its service stopped it on {date}."
     },
     "modelTrouble": {
       "title": "The original error",
@@ -1453,6 +1458,9 @@
           "worked": "Résultat d’une tâche",
           "unfinished": "Tâche non terminée"
         },
+        "models": {
+          "ending": "Un modèle qui s’arrête"
+        },
         "person": {
           "birthday": "Anniversaire",
           "birthday_soon": "Anniversaire bientôt"
@@ -1805,7 +1813,9 @@
         "label": "Modèle choisi : {model} ({about}). Le changer"
       },
       "readsPictures": "Lit les images.",
-      "textOnly": "Lit seulement le texte, pas les images."
+      "textOnly": "Lit seulement le texte, pas les images.",
+      "ends": "Son service l’arrête le {date}.",
+      "ended": "Son service l’a arrêté le {date}."
     },
     "modelTrouble": {
       "title": "L’erreur d’origine",
@@ -2638,6 +2648,9 @@
           "worked": "Resultado de una tarea",
           "unfinished": "Tarea no terminada"
         },
+        "models": {
+          "ending": "Un modelo que finaliza"
+        },
         "person": {
           "birthday": "Cumpleaños",
           "birthday_soon": "Cumpleaños pronto"
@@ -2990,7 +3003,9 @@
         "label": "Modelo elegido: {model} ({about}). Cambiarlo"
       },
       "readsPictures": "Lee imágenes.",
-      "textOnly": "Solo lee texto, no imágenes."
+      "textOnly": "Solo lee texto, no imágenes.",
+      "ends": "Su servicio lo detiene el {date}.",
+      "ended": "Su servicio lo detuvo el {date}."
     },
     "modelTrouble": {
       "title": "El error original",
@@ -3823,6 +3838,9 @@
           "worked": "Risultato di un'attività",
           "unfinished": "Attività non completata"
         },
+        "models": {
+          "ending": "Un modello che termina"
+        },
         "person": {
           "birthday": "Compleanno",
           "birthday_soon": "Compleanno in arrivo"
@@ -4175,7 +4193,9 @@
         "label": "Modello scelto: {model} ({about}). Cambialo"
       },
       "readsPictures": "Legge le immagini.",
-      "textOnly": "Legge solo il testo, non le immagini."
+      "textOnly": "Legge solo il testo, non le immagini.",
+      "ends": "Il suo servizio termina il {date}.",
+      "ended": "Il suo servizio è terminato il {date}."
     },
     "modelTrouble": {
       "title": "L’errore originale",
@@ -5008,6 +5028,9 @@
           "worked": "Ergebnis einer Aufgabe",
           "unfinished": "Aufgabe nicht abgeschlossen"
         },
+        "models": {
+          "ending": "Ein Modell, das endet"
+        },
         "person": {
           "birthday": "Geburtstag",
           "birthday_soon": "Geburtstag bald"
@@ -5360,7 +5383,9 @@
         "label": "Gewähltes Modell: {model} ({about}). Ändern"
       },
       "readsPictures": "Liest Bilder.",
-      "textOnly": "Liest nur Text, keine Bilder."
+      "textOnly": "Liest nur Text, keine Bilder.",
+      "ends": "Sein Dienst stellt es am {date} ein.",
+      "ended": "Sein Dienst hat es am {date} eingestellt."
     },
     "modelTrouble": {
       "title": "Der ursprüngliche Fehler",
@@ -6193,6 +6218,9 @@
           "worked": "Resultaat van een taak",
           "unfinished": "Taak niet voltooid"
         },
+        "models": {
+          "ending": "Een model dat eindigt"
+        },
         "person": {
           "birthday": "Verjaardag",
           "birthday_soon": "Binnenkort jarig"
@@ -6545,7 +6573,9 @@
         "label": "Gekozen model: {model} ({about}). Wijzig het"
       },
       "readsPictures": "Leest afbeeldingen.",
-      "textOnly": "Leest alleen tekst, geen afbeeldingen."
+      "textOnly": "Leest alleen tekst, geen afbeeldingen.",
+      "ends": "Zijn service stopt het op {date}.",
+      "ended": "Zijn service stopte het op {date}."
     },
     "modelTrouble": {
       "title": "De oorspronkelijke fout",
@@ -7378,6 +7408,9 @@
           "worked": "Resultado de uma tarefa",
           "unfinished": "Tarefa não concluída"
         },
+        "models": {
+          "ending": "Um modelo que termina"
+        },
         "person": {
           "birthday": "Aniversário",
           "birthday_soon": "Aniversário em breve"
@@ -7730,7 +7763,9 @@
         "label": "Modelo escolhido: {model} ({about}). Alterar"
       },
       "readsPictures": "Lê imagens.",
-      "textOnly": "Lê apenas texto, não imagens."
+      "textOnly": "Lê apenas texto, não imagens.",
+      "ends": "O serviço dele interrompe-o em {date}.",
+      "ended": "O serviço dele interrompeu-o em {date}."
     },
     "modelTrouble": {
       "title": "O erro original",
@@ -8563,6 +8598,9 @@
           "worked": "Resultat av en uppgift",
           "unfinished": "Uppgift inte klar"
         },
+        "models": {
+          "ending": "En modell som upphör"
+        },
         "person": {
           "birthday": "Födelsedag",
           "birthday_soon": "Födelsedag snart"
@@ -8915,7 +8953,9 @@
         "label": "Vald modell: {model} ({about}). Ändra"
       },
       "readsPictures": "Läser bilder.",
-      "textOnly": "Läser bara text, inte bilder."
+      "textOnly": "Läser bara text, inte bilder.",
+      "ends": "Dess tjänst stoppar den {date}.",
+      "ended": "Dess tjänst stoppade den {date}."
     },
     "modelTrouble": {
       "title": "Det ursprungliga felet",
@@ -9748,6 +9788,9 @@
           "worked": "Resultat af en opgave",
           "unfinished": "Opgave ikke færdig"
         },
+        "models": {
+          "ending": "En model, der slutter"
+        },
         "person": {
           "birthday": "Fødselsdag",
           "birthday_soon": "Fødselsdag snart"
@@ -10100,7 +10143,9 @@
         "label": "Valgt model: {model} ({about}). Skift den"
       },
       "readsPictures": "Læser billeder.",
-      "textOnly": "Læser kun tekst, ikke billeder."
+      "textOnly": "Læser kun tekst, ikke billeder.",
+      "ends": "Dens service stopper den {date}.",
+      "ended": "Dens service stoppede den {date}."
     },
     "modelTrouble": {
       "title": "Den oprindelige fejl",
@@ -10933,6 +10978,9 @@
           "worked": "Resultat av en oppgave",
           "unfinished": "Oppgave ikke fullført"
         },
+        "models": {
+          "ending": "En modell som avsluttes"
+        },
         "person": {
           "birthday": "Bursdag",
           "birthday_soon": "Bursdag snart"
@@ -11285,7 +11333,9 @@
         "label": "Valgt modell: {model} ({about}). Endre den"
       },
       "readsPictures": "Leser bilder.",
-      "textOnly": "Leser bare tekst, ikke bilder."
+      "textOnly": "Leser bare tekst, ikke bilder.",
+      "ends": "Tjenesten stopper den {date}.",
+      "ended": "Tjenesten stoppet den {date}."
     },
     "modelTrouble": {
       "title": "Den opprinnelige feilen",
@@ -12118,6 +12168,9 @@
           "worked": "Tehtävän tulos",
           "unfinished": "Tehtävä ei valmis"
         },
+        "models": {
+          "ending": "Malli, joka päättyy"
+        },
         "person": {
           "birthday": "Syntymäpäivä",
           "birthday_soon": "Syntymäpäivä pian"
@@ -12470,7 +12523,9 @@
         "label": "Valittu malli: {model} ({about}). Vaihda"
       },
       "readsPictures": "Lukee kuvia.",
-      "textOnly": "Lukee vain tekstiä, ei kuvia."
+      "textOnly": "Lukee vain tekstiä, ei kuvia.",
+      "ends": "Sen palvelu lopettaa sen {date}.",
+      "ended": "Sen palvelu lopetti sen {date}."
     },
     "modelTrouble": {
       "title": "Alkuperäinen virhe",
@@ -13303,6 +13358,9 @@
           "worked": "任务结果",
           "unfinished": "未完成的任务"
         },
+        "models": {
+          "ending": "一个即将结束的模型"
+        },
         "person": {
           "birthday": "生日",
           "birthday_soon": "即将到来的生日"
@@ -13655,7 +13713,9 @@
         "label": "已选模型：{model}（{about}）。更改"
       },
       "readsPictures": "能读取图片。",
-      "textOnly": "仅读取文本，不读取图片。"
+      "textOnly": "仅读取文本，不读取图片。",
+      "ends": "其服务将于 {date} 停止该模型。",
+      "ended": "其服务已于 {date} 停止该模型。"
     },
     "modelTrouble": {
       "title": "原始错误",
@@ -14488,6 +14548,9 @@
           "worked": "タスクの結果",
           "unfinished": "未完了のタスク"
         },
+        "models": {
+          "ending": "終了するモデル"
+        },
         "person": {
           "birthday": "誕生日",
           "birthday_soon": "もうすぐ誕生日"
@@ -14840,7 +14903,9 @@
         "label": "選択中のモデル: {model} ({about})。変更する"
       },
       "readsPictures": "画像を読み取れます。",
-      "textOnly": "テキストのみ対応。画像は読み取れません。"
+      "textOnly": "テキストのみ対応。画像は読み取れません。",
+      "ends": "そのサービスは{date}にモデルを停止します。",
+      "ended": "そのサービスは{date}にモデルを停止しました。"
     },
     "modelTrouble": {
       "title": "元のエラー",
@@ -15673,6 +15738,9 @@
           "worked": "작업 결과",
           "unfinished": "완료되지 않은 작업"
         },
+        "models": {
+          "ending": "종료 예정인 모델"
+        },
         "person": {
           "birthday": "생일",
           "birthday_soon": "곧 생일"
@@ -16025,7 +16093,9 @@
         "label": "선택한 모델: {model} ({about}). 변경하기"
       },
       "readsPictures": "이미지를 읽습니다.",
-      "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다."
+      "textOnly": "텍스트만 읽고 이미지는 읽지 못합니다.",
+      "ends": "서비스가 {date}에 중단됩니다.",
+      "ended": "서비스가 {date}에 중단되었습니다."
     },
     "modelTrouble": {
       "title": "원래 오류",
@@ -16858,6 +16928,9 @@
           "worked": "نتيجة مهمة",
           "unfinished": "مهمة غير مكتملة"
         },
+        "models": {
+          "ending": "نموذج ينتهي"
+        },
         "person": {
           "birthday": "عيد ميلاد",
           "birthday_soon": "عيد ميلاد قريب"
@@ -17210,7 +17283,9 @@
         "label": "النموذج المختار: {model} ({about}). تغييره"
       },
       "readsPictures": "يقرأ الصور.",
-      "textOnly": "يقرأ النص فقط، لا الصور."
+      "textOnly": "يقرأ النص فقط، لا الصور.",
+      "ends": "تتوقف خدمته في {date}.",
+      "ended": "توقفت خدمته في {date}."
     },
     "modelTrouble": {
       "title": "الخطأ الأصلي",
@@ -18043,6 +18118,9 @@
           "worked": "एक कार्य का परिणाम",
           "unfinished": "कार्य समाप्त नहीं हुआ"
         },
+        "models": {
+          "ending": "एक मॉडल जो समाप्त होता है"
+        },
         "person": {
           "birthday": "जन्मदिन",
           "birthday_soon": "जल्द ही जन्मदिन"
@@ -18395,7 +18473,9 @@
         "label": "चुना गया मॉडल: {model} ({about})। इसे बदलें"
       },
       "readsPictures": "चित्र पढ़ता है।",
-      "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।"
+      "textOnly": "केवल टेक्स्ट पढ़ता है, चित्र नहीं।",
+      "ends": "इसकी सेवा इसे {date} को बंद करती है।",
+      "ended": "इसकी सेवा ने इसे {date} को बंद कर दिया।"
     },
     "modelTrouble": {
       "title": "मूल त्रुटि",
@@ -19228,6 +19308,9 @@
           "worked": "Tapşırığın nəticəsi",
           "unfinished": "Tapşırıq bitmədi"
         },
+        "models": {
+          "ending": "Bitən bir model"
+        },
         "person": {
           "birthday": "Ad günü",
           "birthday_soon": "Tezliklə ad günü"
@@ -19580,7 +19663,9 @@
         "label": "Seçilmiş model: {model} ({about}). Dəyişdir"
       },
       "readsPictures": "Şəkilləri oxuyur.",
-      "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
+      "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur.",
+      "ends": "Onun xidməti onu {date} tarixində dayandırır.",
+      "ended": "Onun xidməti onu {date} tarixində dayandırdı."
     },
     "modelTrouble": {
       "title": "İlkin xəta",
@@ -20413,6 +20498,9 @@
           "worked": "Առաջադրանքի արդյունք",
           "unfinished": "Առաջադրանքն ավարտված չէ"
         },
+        "models": {
+          "ending": "Մոդել, որը ավարտվում է"
+        },
         "person": {
           "birthday": "Ծննդյան օր",
           "birthday_soon": "Շուտով ծննդյան օր"
@@ -20765,7 +20853,9 @@
         "label": "Ընտրված մոդել՝ {model} ({about})։ Փոխել այն"
       },
       "readsPictures": "Կարդում է նկարներ։",
-      "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։"
+      "textOnly": "Կարդում է միայն տեքստ, ոչ նկարներ։",
+      "ends": "Դրա ծառայությունը դադարեցվում է {date}-ին։",
+      "ended": "Դրա ծառայությունը դադարեցվել է {date}-ին։"
     },
     "modelTrouble": {
       "title": "Սկզբնական սխալը",
@@ -21598,6 +21688,9 @@
           "worked": "დავალების შედეგი",
           "unfinished": "დავალება არ დასრულებულა"
         },
+        "models": {
+          "ending": "მოდელი, რომელიც მთავრდება"
+        },
         "person": {
           "birthday": "დაბადების დღე",
           "birthday_soon": "მალე დაბადების დღე"
@@ -21950,7 +22043,9 @@
         "label": "არჩეული მოდელი: {model} ({about}). შეცვლა"
       },
       "readsPictures": "კითხულობს სურათებს.",
-      "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა."
+      "textOnly": "კითხულობს მხოლოდ ტექსტს, სურათებს არა.",
+      "ends": "მისი მომსახურება წყდება {date}-ში.",
+      "ended": "მისი მომსახურება შეწყდა {date}-ში."
     },
     "modelTrouble": {
       "title": "საწყისი შეცდომა",
@@ -22783,6 +22878,9 @@
           "worked": "Bir görevin sonucu",
           "unfinished": "Tamamlanmamış görev"
         },
+        "models": {
+          "ending": "Sona erecek bir model"
+        },
         "person": {
           "birthday": "Doğum Günü",
           "birthday_soon": "Yakında doğum günü"
@@ -23135,7 +23233,9 @@
         "label": "Seçilen model: {model} ({about}). Değiştir"
       },
       "readsPictures": "Resimleri okur.",
-      "textOnly": "Yalnızca metin okur, resimleri okumaz."
+      "textOnly": "Yalnızca metin okur, resimleri okumaz.",
+      "ends": "Hizmeti {date} tarihinde durduruluyor.",
+      "ended": "Hizmeti {date} tarihinde durduruldu."
     },
     "modelTrouble": {
       "title": "Özgün hata",
@@ -23968,6 +24068,9 @@
           "worked": "Результат задачи",
           "unfinished": "Задача не завершена"
         },
+        "models": {
+          "ending": "Модель, которая завершается"
+        },
         "person": {
           "birthday": "День рождения",
           "birthday_soon": "Скоро день рождения"
@@ -24320,7 +24423,9 @@
         "label": "Выбранная модель: {model} ({about}). Изменить"
       },
       "readsPictures": "Читает изображения.",
-      "textOnly": "Читает только текст, без изображений."
+      "textOnly": "Читает только текст, без изображений.",
+      "ends": "Её обслуживание прекращается {date}.",
+      "ended": "Её обслуживание было прекращено {date}."
     },
     "modelTrouble": {
       "title": "Исходная ошибка",
@@ -25153,6 +25258,9 @@
           "worked": "Результат завдання",
           "unfinished": "Завдання не завершено"
         },
+        "models": {
+          "ending": "Модель, яка закінчується"
+        },
         "person": {
           "birthday": "День народження",
           "birthday_soon": "Скоро день народження"
@@ -25505,7 +25613,9 @@
         "label": "Вибрана модель: {model} ({about}). Змінити"
       },
       "readsPictures": "Читає зображення.",
-      "textOnly": "Читає лише текст, без зображень."
+      "textOnly": "Читає лише текст, без зображень.",
+      "ends": "Її обслуговування припиняється {date}.",
+      "ended": "Її обслуговування припинилося {date}."
     },
     "modelTrouble": {
       "title": "Початкова помилка",

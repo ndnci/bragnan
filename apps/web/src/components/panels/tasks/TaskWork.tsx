@@ -57,9 +57,9 @@ export function TaskWork({ detail: d }: { detail: Detail }) {
       { onError: notify.error },
     );
   const request = work?.run_id;
+  const conversation = work?.conversation_id;
   const read = () =>
-    request &&
-    openRequest({ id: request, question: d.title, conversationId: work?.conversation_id ?? undefined });
+    request && conversation && openRequest({ id: request, question: d.title, conversationId: conversation });
   const name = people.data?.find((p) => p.user_id === work?.user_id)?.display_name;
 
   return (
@@ -85,7 +85,7 @@ export function TaskWork({ detail: d }: { detail: Detail }) {
       )}
       {d.can_edit && (
         <div className="flex flex-wrap justify-end gap-2">
-          {mine && request && (
+          {mine && request && conversation && (
             <Button size="xs" variant={asking || state === "review" ? "filled" : "default"} onClick={read}>
               {asking ? t("answer") : state === "review" ? t("read") : t("open")}
             </Button>

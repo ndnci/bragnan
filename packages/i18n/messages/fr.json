@@ -387,6 +387,10 @@
       "test": "Tester la connexion",
       "testOk": "{count, plural, one {# modèle disponible} other {# modèles disponibles}}",
       "default": "Par défaut",
+      "ending": "{model}, le modèle par défaut, s’arrête le {date}. Choisissez-en un autre avant cette date.",
+      "endingTitle": "Ce modèle s’arrête bientôt",
+      "over": "{model}, le modèle par défaut, est arrêté depuis le {date}. Choisissez-en un autre.",
+      "overTitle": "Ce modèle est arrêté",
       "makeDefault": "Utiliser par défaut",
       "enabled": "Activé",
       "sharedBadge": "Partagé",
@@ -1784,7 +1788,10 @@
       "backup_no_room": "Le disque a trop peu d’espace libre pour restaurer cette sauvegarde en toute sécurité.",
       "private": "Une conversation privée n’est pas partagée : rien de ce qu’elle contient n’est destiné à rester.",
       "no_answer": "Il n’y a pas encore de réponse à partager.",
-      "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin."
+      "too_many_links": "Vous avez déjà de nombreux liens. Arrêtez d’abord celui dont vous n’avez plus besoin.",
+      "feature_off": "C’est désactivé ici. Un administrateur peut l’activer dans Administration, Fonctionnalités.",
+      "someone_else": "Cette tâche appartient à quelqu’un d’autre.",
+      "asks_too_much": "Ce service demande quelque chose que Bragnan ne donne pas."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -3152,6 +3159,9 @@
         "assigned": "Assignée à vous",
         "worked": "Résultat d’une tâche",
         "unfinished": "Tâche non terminée"
+      },
+      "models": {
+        "ending": "Un modèle qui s’arrête"
       },
       "person": {
         "birthday": "Anniversaire",
@@ -10024,7 +10034,9 @@
       }
     },
     "readsPictures": "Lit les images.",
-    "textOnly": "Lit seulement le texte, pas les images."
+    "textOnly": "Lit seulement le texte, pas les images.",
+    "ends": "Son service l’arrête le {date}.",
+    "ended": "Son service l’a arrêté le {date}."
   },
   "modelTrouble": {
     "title": "L’erreur d’origine",
@@ -12229,6 +12241,7 @@
       "memory_ingest": "Lecture d’un fichier pour la mémoire",
       "memory_install_model": "Installation du modèle de recherche dans la mémoire",
       "memory_sweep": "Rangement de la mémoire",
+      "models_refresh": "Relecture des modèles que vos services offrent",
       "notify_deliver": "Envoi des notifications",
       "people_birthdays": "Recherche des anniversaires",
       "robot_step": "Entraînement d’un robot",
