@@ -70,6 +70,8 @@ mod tests {
         }
     }
 
+    // Only there: Git may write the file with the ends of lines of Windows.
+    #[cfg(target_os = "linux")]
     #[test]
     fn the_launcher_of_linux_opens_the_options_in_every_language() {
         let entry = include_str!("../linux.desktop");
