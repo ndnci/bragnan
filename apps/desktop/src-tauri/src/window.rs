@@ -33,11 +33,56 @@ pub fn of_instance(app: &AppHandle, id: &str) -> Option<WebviewWindow> {
 }
 
 fn show(window: &WebviewWindow) -> Result<()> {
+    aside(window, false);
     window.unminimize().ok();
     window.show()?;
     window.set_focus()?;
     Ok(())
 }
+
+/// WebKit opens the microphone only for a page that is on a screen. That of a hidden window is put on one that nobody
+/// sees for that moment, then back in its place: open, the microphone stays open.
+#[cfg(target_os = "linux")]
+pub fn aside(window: &WebviewWindow, yes: bool) {
+    use std::cell::RefCell;
+    use std::collections::HashMap;
+
+    use gtk::prelude::*;
+
+    thread_local! {
+        /// For each window, the screen that nobody sees and the place of its page.
+        static ASIDE: RefCell<HashMap<String, (gtk::OffscreenWindow, gtk::Box)>> = RefCell::default();
+    }
+    let (label, seen) = (window.label().to_owned(), window.is_visible().unwrap_or(true));
+    let moved = move |view: tauri::webview::PlatformWebview| {
+        let page = view.inner();
+        ASIDE.with_borrow_mut(|all| match (yes && !seen, all.remove(&label)) {
+            (true, None) => {
+                let Some(place) = page.parent().and_then(|p| p.downcast::<gtk::Box>().ok()) else {
+                    return;
+                };
+                let screen = gtk::OffscreenWindow::new();
+                screen.set_default_size(page.allocated_width().max(360), page.allocated_height().max(480));
+                place.remove(&page);
+                screen.add(&page);
+                screen.show_all();
+                all.insert(label, (screen, place));
+            }
+            (false, Some((screen, place))) => {
+                screen.remove(&page);
+                screen.close();
+                place.pack_start(&page, true, true, 0);
+                page.show();
+            }
+            (_, kept) => drop(kept.map(|k| all.insert(label, k))),
+        });
+    };
+    window.with_webview(moved).ok();
+}
+
+/// Windows opens it for a hidden page too. On macOS, it opens when the window is shown.
+#[cfg(not(target_os = "linux"))]
+pub fn aside(_: &WebviewWindow, _: bool) {}
 
 /// The app's own window: connections and options.
 pub fn home(app: &AppHandle) -> Result<()> {

@@ -5815,7 +5815,7 @@ test("voice: a phrase chosen by saying it wakes Bragnan, on the device that list
   const headers = { "x-csrf-token": await csrfToken() };
   const before = await (await page.request.get("/api/v1/voice/settings")).json();
   const providers = await (await page.request.get("/api/v1/providers")).json();
-  const offline = providers.find((p: { name: string }) => p.name === "Offline test model");
+  const offline = providers.find((p: { kind: string }) => p.kind === "fake");
   const settings = { ...before, mode: "provider", provider_id: offline.id, stt_model: null, tts_model: null };
   const set = (data: object) => page.request.put("/api/v1/voice/settings", { headers, data });
   expect((await set(settings)).ok()).toBe(true);

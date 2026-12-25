@@ -429,6 +429,7 @@ dependencies = [
  "enigo",
  "futures-util",
  "gethostname",
+ "gtk",
  "image",
  "notify-rust",
  "reqwest",

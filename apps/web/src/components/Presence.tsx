@@ -521,9 +521,10 @@ export function Presence({ opening }: { opening?: string }) {
           <RadialMenu areaSize={openSize} orbButton={orbButton} />
         </div>
         {/* At rest there is nothing to say; otherwise what it is doing, in the colour of the sphere.
-            With a request on screen the sphere says it in its own words. */}
+            With a request on screen the sphere says it in its own words. It takes no room of its own: what is below
+            stays where it is, and the page never scrolls for it. */}
         <div
-          className={`flex shrink-0 items-center justify-center gap-2 text-xs text-muted ${shown === "idle" || run ? "sr-only" : "mt-3"}`}
+          className={`flex shrink-0 items-center justify-center gap-2 text-xs text-muted ${shown === "idle" || run ? "sr-only" : "-mb-4"}`}
           role="status"
           aria-live="polite"
         >

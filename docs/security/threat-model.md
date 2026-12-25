@@ -1012,7 +1012,7 @@ for what leaves by their home.
   the engine. It stops with the app off the screen. An instance somebody took over could serve another page and listen while
   the app is on the screen, as it could with the web app: the phone shows that the microphone is open.
 - In the app for computers, the page listens in a hidden window, and the icon by the clock says so and pauses it. The page
-  says four words to the app and nothing else, with a secret its frames do not have (`apps/desktop/src-tauri/src/phrase.rs`).
+  says five words to the app and nothing else, with a secret its frames do not have (`apps/desktop/src-tauri/src/phrase.rs`).
 
 **Residual:** anyone who can talk near an open microphone in conversation mode, or who says the
 phrase near a device that listens for it, can send a message as the person; the usual approvals still apply to what the assistant does with it.

@@ -49,7 +49,9 @@ Bragnan". A microphone that stays open is a matter of trust before it is one of 
 - The app has to be open: a page that is closed hears nothing. **The app for computers goes on with its window closed**: the
   window is only hidden, and its page listens at full speed there (measured with WebKitGTK: the sound and the worker do not
   slow down, only the timers do). It opens hidden with the computer when the phrase was turned on, comes to the front when it
-  hears it, and the icon by the clock pauses it. A second engine in Rust would be lighter in memory, for the same model to
+  hears it, and the icon by the clock pauses it. WebKit opens the microphone only for a page that is on a screen, and leaves
+  it open afterwards: on Linux, the page of a hidden window is put on a screen that nobody sees for that moment. On macOS,
+  where this could not be tried, the window has to be opened once after the app started. A second engine in Rust would be lighter in memory, for the same model to
   carry, learn and keep up to date twice.
 - **The phone app listens while it is on the screen**, and never behind it: both systems keep that for calls and music. It
   runs the same engine, in a page of the instance that it opens and never shows (`/wake/phone.html`), because the JavaScript

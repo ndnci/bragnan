@@ -46,13 +46,13 @@ export function VoiceSettings() {
   const { data } = useVoiceSettings();
   if (!data) return <ListSkeleton rows={2} />;
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <VoiceForm
         key={`${data.mode}-${data.provider_id}-${data.voice}-${data.rate}-${data.speak_replies}-${data.conversation}`}
         initial={data}
       />
       <WakeSettings />
-    </>
+    </div>
   );
 }
 

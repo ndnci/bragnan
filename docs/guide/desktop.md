@@ -48,7 +48,8 @@ stops the app (**Quit Bragnan**). On GNOME, the icon needs the **AppIndicator** 
 
 If you [turned on your phrase](../operations/voice.md#a-phrase-that-wakes-bragnan) in the app, it listens for it with the window
 closed, and from the start of the computer if you chose **Start with the computer**. The window comes to the front when it hears
-it. **Stop listening for my phrase**, in the same menu, pauses it.
+it. **Stop listening for my phrase**, in the same menu, pauses it. On macOS, open the window once after the app started: the
+system gives the microphone to a window that was seen.
 
 In **Connections and options**:
 

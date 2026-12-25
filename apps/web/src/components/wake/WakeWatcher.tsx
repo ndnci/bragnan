@@ -33,7 +33,7 @@ function turn(signal: AbortSignal, begin: () => void) {
 export function WakeWatcher() {
   const user = useMe().data?.user.id;
   const { data } = useWakePhrase();
-  const { chosen, paused, choosing, attempt, set } = useWake();
+  const { chosen, paused, choosing, attempt, state, set } = useWake();
   const presence = useUi((s) => s.presence);
   const [ready, setReady] = useState(false);
   const [heard, setHeard] = useState(false);
@@ -145,10 +145,22 @@ export function WakeWatcher() {
   }, [wanted, chosen, phrase, paused, set]);
 
   // The app for computers keeps its window alive for this, and has its own button to pause it by the clock.
+  // It is told when the microphone is asked for: WebKit opens none for a page that is not on a screen.
   const known = !!user && !!data;
+  const word = !known
+    ? null
+    : !phrase || !chosen
+      ? "off"
+      : paused || state === "trouble"
+        ? "paused"
+        : state === "starting"
+          ? "opens"
+          : state === "watching" || state === "resting"
+            ? "listens"
+            : null;
   useEffect(() => {
-    if (known) tellDesktop(!phrase || !chosen ? "off" : paused ? "paused" : "listens");
-  }, [known, phrase, chosen, paused]);
+    if (word) tellDesktop(word);
+  }, [word]);
   useEffect(() => {
     const onDesktop = (e: Event) => {
       const said = (e as CustomEvent<{ listen?: unknown } | null>).detail?.listen;

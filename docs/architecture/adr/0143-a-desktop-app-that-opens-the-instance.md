@@ -27,8 +27,8 @@ one read what was meant for others: no command is the only rule that needs no tr
 
 What is native (the icon by the clock, the shortcut, notifications, starting with the computer, updates) is on the Rust side,
 which talks to the instance as a paired device. Rust may tell the page something, such as "listen now". The page asks
-Rust for nothing. It says four words, about the phrase that wakes Bragnan (ADR-0146): it listens, it is paused, it does not
-listen, the phrase was heard. Each is an address that the window refuses to go to, with a secret given to the page and not
+Rust for nothing. It says five words, about the phrase that wakes Bragnan (ADR-0146): it asks for the microphone, it listens,
+it is paused, it does not listen, the phrase was heard. Each is an address that the window refuses to go to, with a secret given to the page and not
 to its frames. The most an instance gets from them is its own window in front, while it listens.
 
 The window stays on the origin of the instance. Any other address opens in the person's browser.

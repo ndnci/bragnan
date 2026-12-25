@@ -22,6 +22,7 @@ use bragnan_paired::pair;
 use tauri::{AppHandle, Manager as _, RunEvent, Url};
 use tauri_plugin_deep_link::DeepLinkExt as _;
 use tauri_plugin_global_shortcut::ShortcutState;
+use tauri_plugin_window_state::StateFlags;
 
 use desk::Desk;
 
@@ -90,7 +91,9 @@ fn main() {
         )
         .plugin(tauri_plugin_autostart::Builder::new().args([HIDDEN]).build())
         .plugin(
+            // Not whether it was seen: with the computer, the app starts without a window.
             tauri_plugin_window_state::Builder::new()
+                .with_state_flags(StateFlags::all() - StateFlags::VISIBLE)
                 .with_denylist(&[window::HOME, work::QUESTIONS, band::BAND])
                 .build(),
         )

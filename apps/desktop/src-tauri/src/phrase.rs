@@ -1,5 +1,5 @@
 //! The phrase that wakes Bragnan (ADR-0146), in the app. The page of the instance listens, as in a browser: its window
-//! goes on when it is closed, because it is only hidden. The page can say four words to the app and nothing else, with
+//! goes on when it is closed, because it is only hidden. The page can say five words to the app and nothing else, with
 //! a secret that the frames inside it do not have (ADR-0143).
 
 use std::time::Duration;
@@ -21,6 +21,8 @@ const TRIES: [Duration; 4] = [
 pub enum Said {
     /// The phrase was heard: the window comes to the front.
     Heard,
+    /// It asks for the microphone.
+    Opens,
     Listens,
     Paused,
     /// The person does not want this computer to listen, or not any more.
@@ -43,6 +45,7 @@ pub fn read(to: &Url, secret: &str) -> Option<Said> {
     match to.path() {
         _ if !ours => None,
         "/heard" => Some(Said::Heard),
+        "/opens" => Some(Said::Opens),
         "/listens" => Some(Said::Listens),
         "/paused" => Some(Said::Paused),
         "/off" => Some(Said::Off),
@@ -61,9 +64,13 @@ pub fn said(app: &AppHandle, id: &str, said: Said) {
             }
             return;
         }
+        if let Some(window) = window::of_instance(&app, &id) {
+            window::aside(&window, said == Said::Opens);
+        }
+        let on = matches!(said, Said::Opens | Said::Listens);
         let state = match said {
             Said::Off => held(&desk.listening).remove(&id).map(|_| false),
-            said => held(&desk.listening).insert(id.clone(), said == Said::Listens),
+            _ => held(&desk.listening).insert(id.clone(), on),
         };
         let wanted = said != Said::Off;
         if desk.options().listens.contains(&id) != wanted {
@@ -76,7 +83,7 @@ pub fn said(app: &AppHandle, id: &str, said: Said) {
             })
             .ok();
         }
-        if state != Some(said == Said::Listens) || !wanted {
+        if state != Some(on) || !wanted {
             tray::refresh(&app);
         }
     });
@@ -116,9 +123,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_page_says_four_words_and_only_with_its_secret() {
+    fn the_page_says_five_words_and_only_with_its_secret() {
         let read = |url: &str| read(&url.parse().unwrap(), "abc");
         assert_eq!(read("bragnan://window/heard?s=abc"), Some(Said::Heard));
+        assert_eq!(read("bragnan://window/opens?s=abc"), Some(Said::Opens));
         assert_eq!(read("bragnan://window/listens?s=abc"), Some(Said::Listens));
         assert_eq!(read("bragnan://window/paused?s=abc"), Some(Said::Paused));
         assert_eq!(read("bragnan://window/off?s=abc"), Some(Said::Off));

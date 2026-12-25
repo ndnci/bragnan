@@ -24,7 +24,7 @@ import {
 import { useApp } from "@/state";
 import { setWake, useSaveWakePhrase, type WakeTrouble } from "@/wake";
 import { Icon } from "../icons";
-import { Button, Field, Note } from "../kit";
+import { Button, Field, Note, Notice } from "../kit";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
 import { Text } from "@/ui/Text";
@@ -149,7 +149,7 @@ export function WakeSetup({
             )}
             <Note>{t("setup.plan")}</Note>
             <Note>{t("onDevice")}</Note>
-            {trouble && <Note tone="danger">{tw(trouble)}</Note>}
+            {trouble && <Notice tone="danger">{tw(trouble)}</Notice>}
             <Button label={t("setup.start")} busy={opening > 0} onPress={() => void start()} />
           </>
         )}
@@ -208,16 +208,16 @@ export function WakeSetup({
             <Text accessibilityLiveRegion="polite" style={[styles.now, { color: theme.muted }]}>
               {t(talking ? "setup.hearing" : "setup.waiting")}
             </Text>
-            {setup.note && <Note tone="warn">{t(`setup.note.${setup.note}`)}</Note>}
+            {setup.note && <Notice>{t(`setup.note.${setup.note}`)}</Notice>}
             <Button kind="plain" label={t("setup.change")} onPress={stop} />
           </>
         )}
         {step === "done" && (
           <>
             {save.isError ? (
-              <Note tone="danger">{tc("error")}</Note>
+              <Notice tone="danger">{tc("error")}</Notice>
             ) : (
-              save.isSuccess && <Note tone="ok">{t("setup.done", { phrase: said })}</Note>
+              save.isSuccess && <Notice tone="ok">{t("setup.done", { phrase: said })}</Notice>
             )}
             <Button
               label={save.isError ? tc("retry") : tp("close")}

@@ -129,7 +129,7 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconCpu,
     search: ["settings.models", "settings.profiles"],
   },
-  { id: "voice", panel: "account", group: "assistant", icon: IconMicrophone, search: ["voice"] },
+  { id: "voice", panel: "account", group: "assistant", icon: IconMicrophone, search: ["voice", "wake"] },
   {
     id: "permissions",
     panel: "account",

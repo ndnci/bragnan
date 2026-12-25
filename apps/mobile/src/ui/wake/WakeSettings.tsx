@@ -7,7 +7,7 @@ import { SENSITIVITIES, USUAL_PHRASE, type Sensitivity } from "@bragnan/wake";
 import { choose, useChoices } from "@/phone";
 import { useApp } from "@/state";
 import { listenAgain, setWake, useForgetWakePhrase, useSaveWakePhrase, useWake, useWakePhrase } from "@/wake";
-import { Button, Label, Note, Row, Title, Toggle } from "../kit";
+import { Button, Label, Note, Notice, Row, Title, Toggle } from "../kit";
 import { Pick } from "../Pick";
 import { useTheme } from "../theme";
 import { Text } from "@/ui/Text";
@@ -64,7 +64,7 @@ export function WakeSettings() {
           </Row>
           {trouble && (
             <>
-              <Note tone="danger">{tw(trouble)}</Note>
+              <Notice tone="danger">{tw(trouble)}</Notice>
               {trouble === "denied" && (
                 <Button kind="plain" label={tw("openSettings")} onPress={() => void Linking.openSettings()} />
               )}
@@ -80,7 +80,7 @@ export function WakeSettings() {
           <Note>{t(`sensitivity.${kept.sensitivity}Hint`)}</Note>
           <Button kind="plain" label={t("another")} onPress={() => setOpen(true)} />
           <Button kind="danger" label={t("forget")} busy={forget.isPending} onPress={remove} />
-          {(save.isError || forget.isError) && <Note tone="danger">{tc("error")}</Note>}
+          {(save.isError || forget.isError) && <Notice tone="danger">{tc("error")}</Notice>}
         </>
       )}
       <Note>{t("privacy")}</Note>
