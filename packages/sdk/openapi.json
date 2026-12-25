@@ -43766,7 +43766,8 @@
           "messaging",
           "limits",
           "network",
-          "models"
+          "models",
+          "features"
         ]
       },
       "InstanceState": {
@@ -46403,8 +46404,8 @@
           "role",
           "workspaces",
           "instance_halted",
-          "hosting_subscription",
-          "home_layout"
+          "home_layout",
+          "hosting_subscription"
         ],
         "properties": {
           "agent": {
@@ -46416,6 +46417,10 @@
                 "type": "null"
               }
             ]
+          },
+          "home_layout": {
+            "type": "string",
+            "description": "The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`."
           },
           "hosting_account_url": {
             "type": [
@@ -46444,9 +46449,6 @@
             "items": {
               "$ref": "#/components/schemas/WorkspaceDto"
             }
-          },
-          "home_layout": {
-            "type": "string"
           }
         }
       },
@@ -49844,6 +49846,7 @@
           "cards_private",
           "hologram",
           "layout",
+          "sphere",
           "learning",
           "topics",
           "corrections",
@@ -49853,8 +49856,7 @@
           "corrections_approvals",
           "corrections_notifications",
           "corrections_drafts",
-          "header",
-          "sphere"
+          "header"
         ],
         "properties": {
           "cards_hours": {
@@ -49917,6 +49919,10 @@
             "type": "string",
             "description": "What the assistant does with what it learns from their requests: `instance` (as the instance\ndoes), `propose` or `off`."
           },
+          "sphere": {
+            "type": "string",
+            "description": "Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`."
+          },
           "steps_open": {
             "type": "boolean",
             "description": "The steps of a finished request are shown at the top of its answer."
@@ -49924,10 +49930,6 @@
           "topics": {
             "type": "string",
             "description": "Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,\n`propose` or `off`."
-          },
-          "sphere": {
-            "type": "string",
-            "description": "How the home screen of the web app is arranged: `presence` (one answer at a time) or\n`presence-thread` (the whole topic, one under the other)."
           }
         }
       },
@@ -58511,7 +58513,7 @@
               "string",
               "null"
             ],
-            "description": "`presence` or `presence-thread`."
+            "description": "`instance`, or one of `contracts/layouts.json`."
           },
           "learning": {
             "type": [
@@ -58519,6 +58521,13 @@
               "null"
             ],
             "description": "`instance`, `propose` or `off`."
+          },
+          "sphere": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`layout`, `on` or `off`."
           },
           "steps_open": {
             "type": [
@@ -58531,13 +58540,6 @@
               "string",
               "null"
             ]
-          },
-          "sphere": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "`presence` or `presence-thread`."
           }
         }
       },

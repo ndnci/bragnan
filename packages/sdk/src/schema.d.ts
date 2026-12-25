@@ -13739,7 +13739,7 @@ export interface components {
          * @description The screen a setting is on.
          * @enum {string}
          */
-        InstanceSettingsGroupId: "services" | "sign_in" | "messaging" | "limits" | "network" | "models";
+        InstanceSettingsGroupId: "services" | "sign_in" | "messaging" | "limits" | "network" | "models" | "features";
         /** @description What every screen follows: the version that answers, and what is about to stop it. */
         InstanceState: {
             maintenance?: components["schemas"]["InstanceMaintenance"] | null;
@@ -14637,6 +14637,8 @@ export interface components {
         };
         MeDto: {
             agent?: components["schemas"]["AgentDto"] | null;
+            /** @description The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`. */
+            home_layout: string;
             /**
              * @description Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
              *     else is told, and an instance people host themselves has none.
@@ -14653,7 +14655,6 @@ export interface components {
             role: components["schemas"]["MyRole"];
             user: components["schemas"]["UserDto"];
             workspaces: components["schemas"]["WorkspaceDto"][];
-            home_layout: string;
         };
         MemberBackup: {
             /**
@@ -15913,6 +15914,8 @@ export interface components {
              *     does), `propose` or `off`.
              */
             learning: string;
+            /** @description Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`. */
+            sphere: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
             /**
@@ -15920,11 +15923,6 @@ export interface components {
              *     `propose` or `off`.
              */
             topics: string;
-            /**
-             * @description How the home screen of the web app is arranged: `presence` (one answer at a time) or
-             *     `presence-thread` (the whole topic, one under the other).
-             */
-            sphere: string;
         };
         PressAnswerButton: components["schemas"]["AnswerView"] & {
             action: number;
@@ -18870,14 +18868,14 @@ export interface components {
             /** @description The whole list, empty for none. */
             header?: string[] | null;
             hologram?: boolean | null;
-            /** @description `presence` or `presence-thread`. */
+            /** @description `instance`, or one of `contracts/layouts.json`. */
             layout?: string | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
+            /** @description `layout`, `on` or `off`. */
+            sphere?: string | null;
             steps_open?: boolean | null;
             topics?: string | null;
-            /** @description `presence` or `presence-thread`. */
-            sphere?: string | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */
