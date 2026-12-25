@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Modal, Tooltip } from "@mantine/core";
+import { ActionIcon, Tooltip } from "@mantine/core";
 import { IconArrowLeft, IconTools } from "@tabler/icons-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
@@ -11,6 +11,7 @@ import { routeOf } from "@/lib/routes";
 import { useUi, type PanelId } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { useFormOpen } from "../FormModal";
+import { LargeWindow } from "../LargeWindow";
 import { RoleNotice } from "../RoleNotice";
 
 // Heavy modules are loaded only when their panel opens.
@@ -59,19 +60,11 @@ export function PanelHost() {
   const Icon = item?.icon;
 
   return (
-    <Modal
+    <LargeWindow
       opened={open}
       onClose={close}
       closeOnEscape={!formOpen && !guided}
       trapFocus={!guided}
-      size={980}
-      className="panel-modal"
-      centered
-      closeButtonProps={{
-        "aria-label": t("common.close"),
-        // Else the badge beside the name takes the focus, and its explanation covers the tabs.
-        ...{ "data-autofocus": true },
-      }}
       title={
         panel && (
           <div className="flex items-center gap-3">
@@ -102,7 +95,7 @@ export function PanelHost() {
       {panel && panel !== "account" && panel !== "admin" && <PanelScroll panel={panel} resume={!guided} />}
       <RoleNotice capability={item?.uses} />
       {Body ? <Body /> : <Unavailable />}
-    </Modal>
+    </LargeWindow>
   );
 }
 

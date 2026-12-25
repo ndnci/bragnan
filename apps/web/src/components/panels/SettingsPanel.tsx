@@ -26,6 +26,7 @@ import { InfoBadge } from "../Explain";
 import { RoleNotice } from "../RoleNotice";
 import { BackupsSettings } from "./BackupsSettings";
 import { BrowserSettings } from "./BrowserSettings";
+import { BrowserSites } from "./BrowserSites";
 import { VoiceModelsSettings, VoiceSettings } from "./VoiceSettings";
 import { BudgetsSettings, InstanceLimitsSettings } from "./BudgetsSettings";
 import { DevicePairing } from "./DevicePairing";
@@ -414,6 +415,7 @@ function Agent() {
       <TopicsFiling />
       <CorrectionsSettings />
       <LearningSettings />
+      <BrowserSites />
       <BrowserSettings />
     </div>
   );

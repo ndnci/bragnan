@@ -94,7 +94,7 @@
     "open": "Tämä tietokone",
     "title": "Mitä Bragnan saa tehdä tällä tietokoneella",
     "back": "Takaisin",
-    "intro": "Avustajasi osoitteessa {host} voi avata tiedostoja ja käynnistää ohjelmia täällä, vain ne, jotka valitset alla. Kukaan ei voi muuttaa tätä valintaa Bragnanistasi.",
+    "intro": "Avustajasi osoitteessa {host} voi avata tiedostoja, käynnistää ohjelmia, nähdä näyttösi ja käyttää hiirtäsi ja näppäimistöäsi täällä, vain sen mitä valitset alla. Kukaan ei voi muuttaa tätä valintaa Bragnanistasi.",
     "careful": "Jokainen, joka ottaa hallintaansa tuon Bragnanin, voi tehdä täällä sen, mitä olet sallinut, ilman kysymistä. Salli vain se, mitä tarvitset.",
     "on": "Anna sen toimia tällä tietokoneella",
     "off": "Sammuta",
@@ -113,11 +113,16 @@
     "programsHelp": "Se käynnistää nämä ohjelmat samalla tavalla kuin sinä, ja lukee mitä ne vastaavat. Ohjelma ei ole tallennettu kansioihisi: se voi avata mitä tahansa, mitä sinäkin voit avata.",
     "noProgram": "Ei vielä ohjelmaa.",
     "addProgram": "Lisää ohjelma…",
+    "screen": "Näyttö",
+    "screenHelp": "Se ottaa kuvan näytöstäsi ja lukee edessä olevan ikkunan auttaakseen sinua siinä, mitä sinulla on auki. Kyllä-vastauksesi on voimassa yhden pyynnön ajan, enintään {minutes} minuuttia. Sen tuntemien salasananhallintaohjelmien ikkunat peitetään, eikä lukittu näyttö näytä mitään.",
+    "screenMac": "Ei vielä macOS:ssä: macOS unohtaa tämän luvan jokaisessa päivityksessä, jos sovellus ei ole allekirjoitettu.",
+    "screenWayland": "Tässä järjestelmässä työpöytäsi kysyy sinulta myös kerran. Mitään ei voida nähdä, kun salasananhallintaohjelma on käynnissä, koska sen ikkunaa ei voida peittää täällä.",
     "may": "Mitä se saa tehdä",
     "read": "Vain luku",
     "write": "Luku ja muokkaus",
     "who": "Kuka kysyy sinulta",
     "asks": {
+      "off": "Ei sallittu",
       "here": "Kysy tällä tietokoneella",
       "app": "Kysy Bragnanissa",
       "never": "Ei aina"
@@ -141,10 +146,22 @@
       "move": "Siirrä tai nimeä uudelleen",
       "delete": "Laita roskakoriin",
       "run": "Käynnistä ohjelma",
+      "look": "Katso näyttöä",
       "rights": "Kerro, mikä on sallittua",
+      "put_back": "Toinen ohjelma muutti sitä, mikä täällä on sallittua: valintasi palautettiin",
       "stop": "Pysäytit kaiken",
       "start": "Annoit Bragnanin työskennellä uudelleen",
-      "other": "Käsky"
+      "other": "Käsky",
+      "act": "Hiiri ja näppäimistö"
+    },
+    "acts": {
+      "press": "Paina ”{name}”",
+      "click": "Klikkaa ”{name}”",
+      "fill": "Kirjoita kohtaan ”{name}”",
+      "type": "Kirjoita teksti",
+      "keys": "Paina {keys}",
+      "down": "Vieritä alas",
+      "up": "Vieritä ylös"
     },
     "outcomes": {
       "done": "valmis",
@@ -152,7 +169,13 @@
       "failed": "ei toiminut",
       "refused": "kielletty",
       "stopped": "pysäytetty"
-    }
+    },
+    "hands": "Hiiri ja näppäimistö",
+    "handsHelp": "Se painaa painikkeita, täyttää kenttiä ja vierittää edessä olevassa ikkunassa, mitä pyydät. Sinulta kysytään aina: kyllä-vastauksesi on voimassa yhden pyynnön ajan, enintään {minutes} minuuttia. Se pysähtyy, kun liikutat hiirtä. Se ei koskaan kirjoita salasanakenttään, ja pysyy poissa salasanojen hallinnoista, päätteistä, järjestelmäsi kysymyksistä ja Bragnanista itsestään.",
+    "handsFirst": "Salli ensin näyttö: se käyttää vain sitä, mitä se näkee.",
+    "handsHere": "Näytöstä kysytään tällä tietokoneella. Niin myös tästä: jokainen vaihe näyttää näytön.",
+    "handsMac": "Ei vielä macOS:llä: macOS unohtaa tämän luvan aina, kun allekirjoittamaton sovellus päivitetään.",
+    "handsWayland": "Kokeilussa tässä järjestelmässä: se painaa ja täyttää vain ne, joita ohjelmat tarjoavat ruudunlukijoille. Se ei voi liikuttaa hiirtä eikä kirjoittaa vapaasti. Muut ikkunat saattavat olla palkin päällä, jossa lukee 'Bragnan käyttää tietokonettasi': kellon vieressä oleva kuvake pysäyttää sen aina."
   },
   "ask": {
     "title": "{host} pyytää tekemään jotain tällä tietokoneella",
@@ -165,6 +188,9 @@
     "move": "Siirrä tai nimeä uudelleen",
     "delete": "Laita roskakoriin",
     "run": "Käynnistä tämä ohjelma",
+    "look": "Näe näyttösi",
+    "lookHelp": "Se vastaanottaa kuvan kaikesta, mitä nyt näkyy. Sulje ensin se, mitä sen ei pitäisi nähdä.",
+    "holds": "Kyllä-vastauksesi on voimassa tätä pyyntöä varten, enintään {minutes} minuuttia.",
     "count": "Kuinka monta: {count}",
     "words": "Sanat nimessä",
     "args": "Kanssa",
@@ -175,6 +201,21 @@
     "outside": "Tämä pyyntö on lukenut jotain ulkopuolelta, kuten verkkosivulta tai sähköpostista. Varmista, että pyysit tätä itse.",
     "no": "Kieltäydy",
     "yes": "Salli",
-    "ends": "Ilman vastausta pyyntö hylätään {minutes} minuutin kuluttua."
+    "ends": "Ilman vastausta pyyntö hylätään {minutes} minuutin kuluttua.",
+    "act": "Käytä hiirtäsi ja näppäimistöäsi",
+    "actHelp": "Se painaa, kirjoittaa ja vierittää edessä olevassa ikkunassa, kuten sinä tekisit. Pysy tietokoneellasi: nauha näytön yläreunassa kertoo, kun se toimii, ja pysäyttää sen milloin tahansa.",
+    "first": {
+      "press": "Ensin se painaa",
+      "fill": "Ensin se kirjoittaa",
+      "click": "Ensin se napsauttaa",
+      "type": "Ensin se kirjoittaa tämän",
+      "keys": "Ensin se painaa näitä näppäimiä",
+      "scroll": "Ensin se vierittää"
+    }
+  },
+  "hands": {
+    "using": "Bragnan käyttää hiirtäsi ja näppäimistöäsi",
+    "keys": "{host} · {keys} pysäyttää sen myös",
+    "stop": "Pysäytä"
   }
 }

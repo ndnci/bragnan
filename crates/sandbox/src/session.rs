@@ -5,8 +5,8 @@
 //! old.
 //!
 //! A browser session (ADR-0028) is the same with the browser image and its driver: more memory,
-//! processes and shared memory for Chromium, no command or variables from the caller, and five
-//! idle minutes in thirty at most, since an agent reads and thinks between two clicks.
+//! processes and shared memory for Chromium, no command from the caller, no variable but the language and
+//! the time zone of the person, and five idle minutes in thirty at most, since an agent reads and thinks between two clicks.
 //!
 //! The controller writes each message to the program and, when an answer is expected, reads lines
 //! until the answer with that ID. Notifications from the program are dropped; requests from it
@@ -45,6 +45,8 @@ pub const BROWSER_MAX_LIFE: Duration = Duration::from_secs(30 * 60);
 /// The same for a workshop (ADR-0090): its home stays, so nothing is lost when it closes.
 pub const IDLE_WORKSHOP: Duration = Duration::from_secs(10 * 60);
 pub const MAX_LIFE_WORKSHOP: Duration = Duration::from_secs(60 * 60);
+/// What a browser may be told: the language and the time zone it shows sites (ADR-0151).
+pub const BROWSER_ENV: [&str; 2] = ["BROWSER_LOCALE", "BROWSER_TIMEZONE"];
 /// Longest wait for one answer, in seconds.
 pub const MAX_WAIT: u32 = 300;
 const DEFAULT_WAIT: u32 = 60;
@@ -68,7 +70,8 @@ pub struct SessionRequest {
     /// With `network`, the way out everything goes by (ADR-0137). Nothing goes directly in its place.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub out: Option<bragnan_net::way_out::Written>,
-    /// Start the browser driver (ADR-0028) instead of a command: `command` and `env` stay empty.
+    /// Start the browser driver (ADR-0028) instead of a command: `command` stays empty, and `env` holds
+    /// nothing but [`BROWSER_ENV`].
     #[serde(default)]
     pub browser: bool,
 }
@@ -125,10 +128,18 @@ fn reserved(name: &str) -> bool {
 pub fn validate(req: &SessionRequest) -> Result<Vec<(String, String)>, RunError> {
     let invalid = |m: &str| RunError::Invalid(m.into());
     if req.browser {
-        return if req.command.is_empty() && req.env.is_empty() {
-            Ok(Vec::new())
+        let plain = |v: &String| {
+            (1..=64).contains(&v.len())
+                && v.bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"_-+/".contains(&b))
+        };
+        let known = |(k, v): (&String, &String)| BROWSER_ENV.contains(&k.as_str()) && plain(v);
+        return if req.command.is_empty() && req.env.iter().all(known) {
+            Ok(req.env.clone().into_iter().collect())
         } else {
-            Err(invalid("A browser session takes no command or variables."))
+            Err(invalid(
+                "A browser session takes no command, and only a language and a time zone.",
+            ))
         };
     }
     if req.command.is_empty() || req.command[0].trim().is_empty() {
@@ -268,7 +279,7 @@ impl Sessions {
             }
         };
         let spec = if req.browser {
-            settings.browser_spec(net.as_ref())
+            settings.browser_spec(net.as_ref(), &env)
         } else {
             settings.session_spec(net.as_ref(), &req.command, &env)
         };
@@ -580,6 +591,22 @@ mod tests {
             req(&["node"], &[("A-B", "x")]),
         ] {
             assert!(validate(&bad).is_err(), "{bad:?}");
+        }
+        let browser = |env: &[(&str, &str)]| SessionRequest {
+            browser: true,
+            ..req(&[], env)
+        };
+        let told = [
+            ("BROWSER_LOCALE", "fr"),
+            ("BROWSER_TIMEZONE", "America/Port-au-Prince"),
+        ];
+        assert_eq!(validate(&browser(&told)).map(|e| e.len()).ok(), Some(2));
+        for bad in [
+            ("BROWSER_LOCALE", "fr --no-proxy"),
+            ("BROWSER_LOCALE", ""),
+            ("DISPLAY", "1"),
+        ] {
+            assert!(validate(&browser(&[bad])).is_err(), "{bad:?}");
         }
         let long = "x".repeat(MAX_ARG + 1);
         assert!(validate(&req(&["node", &long], &[])).is_err());

@@ -20,8 +20,13 @@ fn main() {
         "work_change",
         "work_remove",
         "work_pause",
+        "work_screen",
+        "work_hands",
         "question",
         "answer",
+        "hands",
+        "hands_off",
+        "hands_shown",
     ]);
     if let Err(e) = tauri_build::try_build(tauri_build::Attributes::new().app_manifest(commands)) {
         panic!("{e:#}");

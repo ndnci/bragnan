@@ -230,6 +230,8 @@ pub struct ChatTexts {
     pub text_only: &'static str,
     pub bad_button: &'static str,
     pub approvals_off: &'static str,
+    /// It uses the mouse and the keyboard of the person's computer: it could press the button itself.
+    pub approvals_hands: &'static str,
     /// `{summary}`: what the assistant wants to do.
     pub asks: &'static str,
     /// `{summary}`

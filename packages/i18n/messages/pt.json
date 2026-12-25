@@ -1728,7 +1728,14 @@
         "files_to_delete": "Ficheiros para colocar no lixo",
         "program_to_run": "Programa para executar",
         "arguments": "Argumentos",
-        "starts_in": "Iniciar em"
+        "starts_in": "Iniciar em",
+        "for_minutes": "Para este pedido, no máximo em minutos",
+        "first_press": "Primeiro, prima",
+        "first_fill": "Primeiro, preencha",
+        "first_click": "Primeiro, clique em",
+        "first_type": "Primeiro, escreva",
+        "first_keys": "Primeiro, prima estas teclas",
+        "first_scroll": "Primeiro, desloque"
       },
       "oneByOne": "Responder um por um",
       "together": "Responder todos de uma vez ({count})",
@@ -1827,6 +1834,7 @@
     },
     "live": {
       "open": "Assistir ao navegador",
+      "screen": "Veja o que ele viu do meu ecrã",
       "pictures": "{count, plural, one {Veja a imagem do navegador} other {Veja as # imagens do navegador}}"
     },
     "stopping": "Estou a parar…",
@@ -4513,12 +4521,13 @@
   },
   "computers": {
     "title": "Os meus computadores",
-    "intro": "Deixe o seu assistente trabalhar no seu próprio computador: abrir ficheiros, organizá-los, iniciar programas. Escolhe o que ele pode fazer no computador em si, e ninguém pode mudar isso daqui.",
+    "intro": "Deixe o seu assistente trabalhar no seu próprio computador: abrir ficheiros, organizá-los, iniciar programas, ver o seu ecrã para o ajudar, e usar o rato e o teclado por si. Escolhe o que ele pode fazer no próprio computador, e ninguém pode mudar isso daqui.",
     "none": "Nenhum computador está ligado ao Bragnan.",
     "unnamed": "Computador sem nome",
     "connect": "Ligar um computador ao Bragnan",
     "nothingAllowed": "Nada é permitido ainda",
     "allows": "{folders, plural, =0 {Nenhuma pasta} one {# pasta} other {# pastas}}, {programs, plural, =0 {nenhum programa} one {# programa} other {# programas}}",
+    "allowsScreen": "Ele pode ver o ecrã",
     "limit": "Quem assumir o controlo deste Bragnan poderá fazer nos seus computadores o que permitir lá sem ser perguntado, e nada mais. Permita apenas o que precisa.",
     "all": "Todos os meus computadores",
     "gone": "Este computador já não está ligado ao Bragnan.",
@@ -4537,10 +4546,15 @@
     "folderRead": "Somente leitura",
     "folderWrite": "Ler e alterar",
     "program": "Iniciar este programa",
+    "screen": "Ver o ecrã",
     "ask": {
       "here": "pergunta-lhe no computador cada vez",
       "app": "pergunta-lhe no Bragnan cada vez",
       "never": "não pergunta cada vez"
+    },
+    "askOnce": {
+      "here": "pergunta-lhe no computador, uma vez por pedido",
+      "app": "pergunta-lhe no Bragnan, uma vez por pedido"
     },
     "disconnect": "Desligar do Bragnan",
     "disconnectAsk": "Desligar {name} do Bragnan? O que lá está a acontecer para, e o seu assistente deixa de o poder alcançar. Pode voltar a ligá-lo mais tarde.",
@@ -4559,7 +4573,18 @@
       "make_folder": "Criar uma pasta",
       "move": "Mover ou renomear",
       "delete": "Colocar no lixo",
-      "run": "Iniciar um programa"
+      "run": "Iniciar um programa",
+      "look": "Olhar para o ecrã",
+      "act": "Rato e teclado"
+    },
+    "acts": {
+      "press": "Premir “{name}”",
+      "click": "Clicar em “{name}”",
+      "fill": "Escrever em “{name}”",
+      "type": "Escrever um texto",
+      "keys": "Premir {keys}",
+      "down": "Deslocar para baixo",
+      "up": "Deslocar para cima"
     },
     "outcomes": {
       "working": "Em andamento",
@@ -4596,9 +4621,11 @@
     },
     "waysHelp": {
       "desktop": "Instale a aplicação Bragnan naquele computador e ligue-a ao seu Bragnan. Em seguida, abra “Este computador” na aplicação e escolha o que o seu assistente pode fazer lá. Nada é permitido antes disso.",
-      "terminal": "Para um servidor, ou um computador que usa a partir de um terminal: o programa “bragnan” faz isso sozinho. Ele abre ficheiros e inicia programas, e não vê o ecrã. Crie um código e execute o comando mostrado."
+      "terminal": "Para um servidor, ou um computador que usa a partir de um terminal: o programa “bragnan” faz isso sozinho. Ele abre ficheiros e inicia programas, e não vê o ecrã nem usa o rato. Crie um código e execute o comando mostrado."
     },
-    "connected": "O computador está ligado. Escolha o que é permitido nele, ali."
+    "connected": "O computador está ligado. Escolha o que é permitido nele, ali.",
+    "allowsHands": "Pode usar o rato e o teclado",
+    "hands": "Rato e teclado"
   },
   "people": {
     "forMe": "Convites para si",
@@ -6259,6 +6286,8 @@
     "thenWrite": "O chat aparece aqui como vinculado em alguns segundos. Em seguida, escreva para o seu assistente no {channel}.",
     "expires": "O código funciona uma vez, até {time}.",
     "open": "Abrir {channel}",
+    "qr": "Código QR que abre {channel}",
+    "scan": "Ou leia este código com o telefone que tem {channel}.",
     "notifyOnly": "Apenas notificações",
     "notifyOnlyIntro": "Estas aplicações só recebem as suas notificações: diga para onde cada uma as envia. O seu assistente não lê nada lá.",
     "notSet": "Não definido",
@@ -7379,6 +7408,29 @@
     "typeHint": "Vai para o campo selecionado na página. Fica oculto enquanto digita.",
     "send": "Enviar",
     "privacy": "O que digita vai apenas para a página e não é guardado. Palavras-passe permanecem ocultas do seu assistente."
+  },
+  "sight": {
+    "title": "O que o seu assistente viu do seu ecrã",
+    "seen": "{computer}, {date}",
+    "picture": "Imagem do ecrã de {computer}",
+    "waiting": "A aguardar a imagem…",
+    "gone": "Já não há imagem: o pedido terminou ou já passou muito tempo.",
+    "privacy": "Apenas a última imagem, conforme o seu assistente a recebeu. É eliminada quando o pedido termina."
+  },
+  "browserSites": {
+    "title": "Sites que se lembram de si",
+    "intro": "Quando inicia sessão num site no navegador do seu assistente, permanece com a sessão iniciada para os próximos pedidos, como no seu próprio navegador.",
+    "keep": "Permanecer com a sessão iniciada de um pedido para o próximo",
+    "keepHelp": "O que cada site deixa (os seus cookies) é encriptado neste servidor, devolvido apenas a esse site e nunca mostrado ao modelo. Um pedido privado não o usa nem lhe acrescenta nada. Um site não utilizado durante {$browserSiteDays} dias é esquecido.",
+    "off": "Desativar e esquecer",
+    "offConfirm": "Todos os sites da lista serão esquecidos e terá de iniciar sessão novamente na próxima vez. Desativar?",
+    "list": "Onde pode estar com a sessão iniciada",
+    "none": "Nenhum site ainda. O primeiro aparece depois de o seu assistente abrir uma página para si.",
+    "used": "Aberto {ago}",
+    "forget": "Esquecer {site}",
+    "forgetAll": "Esquecer todos",
+    "forgetAllConfirm": "Esquecer todos os sites da lista? Terá de iniciar sessão novamente na próxima vez.",
+    "more": "Mostrar todos ({count})"
   },
   "browserSettings": {
     "title": "Navegador",
@@ -9694,6 +9746,7 @@
       "computer_files": "Ler ficheiros no meu computador",
       "computer_change": "Alterar ficheiros no meu computador",
       "computer_run": "Executar um programa no meu computador",
+      "computer_look": "Ver o ecrã do meu computador",
       "github_commit": "Fazer commit no GitHub",
       "github_pull_request": "Abrir um pull request",
       "github_read": "Ler no GitHub",
@@ -9756,6 +9809,7 @@
       "propose_setting": "Propor uma definição",
       "teach_model": "Ensinar uma tarefa a um modelo pequeno",
       "train_robot": "Treinar um robô numa simulação",
+      "computer_act": "Usar o rato e o teclado do meu computador",
       "app_from_answer": "Criar uma aplicação a partir de uma resposta",
       "app_page_apis": "Ver as API de que uma aplicação precisa",
       "app_page_connect": "Ligar uma aplicação a uma API"
@@ -9818,6 +9872,7 @@
       "computer_files": "Lista, encontra e lê ficheiros nas pastas que permitiu no seu computador.",
       "computer_change": "Escreve, move e elimina ficheiros nas pastas que permitiu no seu computador.",
       "computer_run": "Inicia um programa que permitiu no seu computador e lê o que ele responde.",
+      "computer_look": "Olha para o ecrã do seu computador, quando permitiu isso.",
       "github_commit": "Guarda alterações em ficheiros num ramo separado, nunca no principal.",
       "github_pull_request": "Propõe as alterações de um ramo para revisão.",
       "github_read": "Lê um ficheiro ou uma pasta de um repositório.",
@@ -9880,6 +9935,7 @@
       "propose_setting": "Mostra um cartão com uma definição preenchida quando uma está no caminho do que pediu; nada muda antes de aceitar.",
       "teach_model": "Tem exemplos escritos para ensinar uma tarefa a um modelo pequeno e indica onde cada um se encontra.",
       "train_robot": "Faz um robô simulado aprender por tentativa e erro, e indica o seu desempenho.",
+      "computer_act": "Pressiona, escreve e rola no ecrã do seu computador, quando permitir isso lá.",
       "app_from_answer": "Transforma uma resposta com definições ou botões numa aplicação sua.",
       "app_page_apis": "Vê de que API as suas aplicações precisam e quais das suas ligações servem.",
       "app_page_connect": "Escolhe por qual das suas ligações a API passa uma aplicação."
@@ -9942,6 +9998,7 @@
       "computer_files": "Lista uma pasta, encontra ficheiros pelo nome, lê um ficheiro de texto ou copia um ficheiro para os seus Ficheiros para o abrir lá. Apenas nas pastas que escolheu nesse computador; aquelas que contêm chaves e palavras-passe permanecem sempre fora do alcance. Pergunta-lhe sempre, no computador ou no Bragnan, a menos que tenha escolhido o contrário para essa pasta, no próprio computador.",
       "computer_change": "Escreve um ficheiro de texto, copia um dos seus Ficheiros para lá, cria uma pasta, move, renomeia ou elimina. Apenas nas pastas onde permitiu alterações, nesse computador. O que elimina vai para o lixo do computador. Pergunta-lhe sempre, no computador ou no Bragnan, a menos que tenha escolhido o contrário para essa pasta. Depois de ler algo do exterior, pergunta-lhe sempre.",
       "computer_run": "Inicia um dos programas que permitiu nesse computador, com os seus argumentos, por no máximo {$computerRunMinutes} minutos, e lê o que ele responde. Não há linha de comandos: mais nada pode ser iniciado. O programa é executado como o utilizador, e pode fazer tudo o que o utilizador pode fazer com ele. Pergunta-lhe sempre, no computador ou no Bragnan, a menos que tenha escolhido o contrário para esse programa. Depois de ler algo do exterior, pergunta-lhe sempre.",
+      "computer_look": "Tira uma foto do ecrã do seu computador como ele está naquele momento, com os nomes das janelas e as palavras da que está à frente, para o ajudar com o que tem aberto. Somente se permitiu isso naquele computador. O seu sim, no computador ou no Bragnan, vale para este pedido, no máximo {$computerLookMinutes} minutos. As janelas dos gestores de palavras-passe que o Bragnan conhece são cobertas antes de a foto sair do computador, e um ecrã bloqueado não mostra nada. O modelo que responde vê a foto; o Bragnan elimina-a quando o pedido termina.",
       "github_commit": "Escreve e remove ficheiros de um repositório num único commit, num branch separado e nunca no principal. Apenas ficheiros de texto, até {$githubFiles} de uma vez. O seu branch principal muda apenas quando mescla o pull request.",
       "github_pull_request": "Abre um pull request num dos seus repositórios, para propor as alterações de um branch para revisão. Não o mescla.",
       "github_read": "Lê um ficheiro de um dos seus repositórios, ou lista uma pasta, no branch, tag ou commit que nomear.",
@@ -10004,6 +10061,7 @@
       "propose_setting": "Quando algo desligado, não configurado ou definido muito baixo impede que ele faça o que pediu, mostra um cartão abaixo da resposta com a definição preenchida, o valor atual e o novo. Nada muda até aceitar, com as mesmas verificações do ecrã: a sua palavra-passe para o que é sensível, e o próprio ecrã, preenchido, quando uma chave é necessária. O que a sua função não cobre é enviado para os seus administradores, se quiser. Nunca propõe uma chave, nem o que decide quem faz login ou qual código é confiável. Depois de ler uma página da web ou um e-mail, não preenche nenhum endereço e nada que peça uma palavra-passe.",
       "teach_model": "O assistente faz o seu modelo principal escrever os exemplos, o que conta no seu uso, e informa-o quando podem ser lidos. Não pode lê-los por si, escolher o serviço ou o seu preço, nem enviar nada: só o utilizador o faz, na página do modelo.",
       "train_robot": "O robô é simulado neste servidor, numa oficina sem internet, por {$robotMinutes} a {$robotMostMinutes} minutos, um de cada vez. O resultado, uma cena e uma tabela de números, vai para os seus Ficheiros. Não conduz nenhum robô real.",
+      "computer_act": "Usa o rato e o teclado do seu computador na janela à frente, uma coisa de cada vez: premir um botão, preencher um campo, escrever, premir teclas, deslocar. Olha para o ecrã após cada uma. Só se o permitiu naquele computador. Pergunta sempre: o seu sim, no computador ou no Bragnan, vale para esse pedido, {$computerLookMinutes} minutos no máximo, e cobre tudo o que fizer lá para isso. O que fez com esses programas, ele pode fazer também: enviar, comprar ou eliminar. Uma faixa no ecrã indica quando está a funcionar e interrompe-o; mover o rato também o interrompe. Nunca escreve num campo de palavra-passe e fica fora dos gestores de palavras-passe que conhece, terminais, as perguntas do seu sistema e do próprio Bragnan.",
       "app_from_answer": "Guarda uma resposta anterior da conversa como página de uma aplicação, palavra por palavra, quando o pede. É um rascunho que mais ninguém vê: antes de o instalar, é-lhe pedida autorização, e as suas chaves nunca lá estão.",
       "app_page_apis": "Lista as API que as páginas das suas aplicações instaladas leem ou para as quais enviam, o que lhes pedem, e as suas ligações às mesmas API. Nunca vê as suas chaves e não altera nada.",
       "app_page_connect": "Configura uma aplicação instalada com uma das suas próprias ligações, apenas à API para a qual essa aplicação foi feita. Primeiro dá a sua aprovação, a menos que tenha decidido o contrário; a sua chave permanece no seu cofre, e pode escolher outra ligação no ecrã da aplicação."
@@ -11544,6 +11602,33 @@
         "otherInfo": "Outro programa deste servidor. O Bragnan não o executa e não pode pará-lo."
       }
     },
+    "disk": {
+      "title": "O que ocupa o disco",
+      "readAt": "Medido {ago}",
+      "reading": "A medir…",
+      "never": "Ainda não medido",
+      "again": "Medir agora",
+      "parts": {
+        "files": "Ficheiros",
+        "trash": "Lixo",
+        "database": "Banco de dados",
+        "backups": "Cópias de segurança",
+        "models": "Modelos neste servidor",
+        "images": "Programas",
+        "rest": "Todo o resto"
+      },
+      "about": {
+        "images": "As imagens que o Docker mantém para executar programas: as do Bragnan e de qualquer outra coisa neste servidor.",
+        "rest": "O sistema, o que outros programas mantêm, e o que o Bragnan não consegue distinguir."
+      },
+      "noManager": "Cópias de segurança, modelos e programas só são contados quando o gestor está instalado, em Administração, Servidor.",
+      "month": "Os últimos 30 dias",
+      "used": "Usado",
+      "chart": "Usado nos últimos 30 dias: de {from} a {to}",
+      "tomorrow": "O disco é medido todos os dias: a partir de amanhã, um gráfico mostra aqui para onde está a ir.",
+      "full": "{count, plural, one {Nesse ritmo, cheio em cerca de # dia} other {Nesse ritmo, cheio em cerca de # dias}}",
+      "soon": "{count, plural, =0 {Nesse ritmo, o disco está cheio hoje.} one {Nesse ritmo, o disco estará cheio em cerca de # dia.} other {Nesse ritmo, o disco estará cheio em cerca de # dias.}} Esvazie o lixo, mantenha menos cópias de segurança ou dê ao servidor um disco maior."
+    },
     "kinds": {
       "agent_approval_expire": "A fechar uma pergunta que ninguém respondeu",
       "agent_research": "Pesquisa aprofundada",
@@ -11590,6 +11675,7 @@
       "robot_step": "A treinar um robô",
       "sandbox_build_image": "A preparar um kit",
       "server_backup_nightly": "A iniciar a cópia de segurança da noite",
+      "server_disk": "A medir o que ocupa o disco",
       "tasks_reminders": "Lembretes de tarefas",
       "teaching_follow": "A seguir um modelo pequeno que aprende",
       "teaching_write": "A escrever exemplos para um modelo pequeno",

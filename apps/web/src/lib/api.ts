@@ -3490,6 +3490,27 @@ export function useServerUse() {
   });
 }
 
+export type ServerDisk = Schemas["ServerDisk"];
+
+const diskKey = ["server", "disk"] as const;
+
+/** What fills the disk, as it was last measured; read again while it is being measured. */
+export function useServerDisk() {
+  return useQuery({
+    queryKey: diskKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/server/disk")),
+    refetchInterval: (q) => (q.state.data?.reading ? 2000 : false),
+  });
+}
+
+export function useReadServerDisk() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/server/disk")),
+    onSuccess: (disk) => client.setQueryData(diskKey, disk),
+  });
+}
+
 /** Everything the server works on (ADR-0124). */
 export function useServerWork() {
   return useQuery({
@@ -5401,6 +5422,27 @@ export function useRunBrowser(runId: string, enabled = true) {
   });
 }
 
+/** What the assistant saw last of the person's own screen, while it works on a request (ADR-0147). */
+export function useRunSight(runId: string, enabled: boolean) {
+  const qc = useQueryClient();
+  const queryKey = ["runs", runId, "sight"] as const;
+  return useQuery({
+    queryKey,
+    queryFn: async () => {
+      const last = qc.getQueryData<Schemas["ComputerSight"]>(queryKey);
+      const answer = await api.GET("/api/v1/runs/{id}/computer", {
+        params: { path: { id: runId }, query: { after: last?.id } },
+      });
+      // The one that is shown already is still the last.
+      return last && answer.response.status === 204 ? last : unwrap(Promise.resolve(answer));
+    },
+    enabled,
+    // Nothing of a screen stays in the memory of the page.
+    gcTime: 0,
+    refetchInterval: enabled ? 2_000 : false,
+  });
+}
+
 /** Takes over the page of a run's browser, or gives it back to the assistant. */
 export function useBrowserControl(runId: string) {
   const qc = useQueryClient();
@@ -5447,6 +5489,37 @@ export function useDeleteBrowserRecordings() {
       void qc.invalidateQueries({ queryKey: browserSettingsKey });
       void qc.invalidateQueries({ queryKey: fileKeys.all });
     },
+  });
+}
+
+const browserSitesKey = ["browser", "sites"] as const;
+export type BrowserSite = Schemas["BrowserSiteDto"];
+
+/** The sites that remember the person in the assistant's browser, and whether they may (ADR-0152). */
+export function useBrowserSites() {
+  return useQuery({
+    queryKey: browserSitesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/browser/sites")),
+  });
+}
+
+export function useSetBrowserSites() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (keep: boolean) => unwrap(api.PUT("/api/v1/browser/sites", { body: { keep } })),
+    onSuccess: (s) => qc.setQueryData(browserSitesKey, s),
+  });
+}
+
+/** Forgets one site, or all of them (`null`). */
+export function useForgetBrowserSites() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string | null) => {
+      if (id === null) await unwrap(api.DELETE("/api/v1/browser/sites"));
+      else await unwrap(api.DELETE("/api/v1/browser/sites/{id}", { params: { path: { id } } }));
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: browserSitesKey }),
   });
 }
 

@@ -427,4 +427,31 @@ mod tests {
         assert_eq!(free(&folder, wanted), folder.join("report (1).pdf"));
         std::fs::remove_dir_all(&folder).unwrap();
     }
+
+    /// A window whose capability is not in the list is shown empty: it can ask nothing of this side.
+    #[test]
+    fn every_window_of_the_app_has_its_capability() {
+        let conf: serde_json::Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        let mut listed: Vec<_> = conf["app"]["security"]["capabilities"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|c| c.as_str().unwrap().to_owned())
+            .collect();
+        let mut there: Vec<_> = std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/capabilities"))
+            .unwrap()
+            .map(|f| {
+                f.unwrap()
+                    .path()
+                    .file_stem()
+                    .unwrap()
+                    .to_str()
+                    .unwrap()
+                    .to_owned()
+            })
+            .collect();
+        listed.sort();
+        there.sort();
+        assert_eq!(listed, there);
+    }
 }

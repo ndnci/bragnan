@@ -1030,7 +1030,7 @@ pub async fn execute_with_files(
     // However it ended, its browser (and its helpers') gives its place back. A request that waits
     // for the person, or is tried again, keeps its own.
     if let Some(client) = tools.browsers() {
-        crate::browser_sessions::close_ended(db, asked, client).await;
+        crate::browser_sessions::close_ended(db, env, asked, client).await;
     }
     done
 }
@@ -2997,17 +2997,24 @@ impl AgentLoop<'_> {
             {
                 return Ok(Err(self.cost_unknown(run).await?));
             }
-            let with_pictures = sight::has_pictures(&messages);
+            // What a computer showed last goes with its words.
+            let seen = crate::sights::shown(self.db, self.scope, run.id, &messages)
+                .await
+                .map_err(retry)?;
+            let with_pictures = sight::has_pictures(&seen);
             if with_pictures {
                 self.toward_sight(run, !tools.is_empty()).await?;
             }
             let cand = self.current();
             let left_out =
                 with_pictures && (self.sight.refused.load(Ordering::Relaxed) || !self.sight.takes(cand));
-            let sent = if left_out {
-                sight::without_pictures(&messages, &self.unseen(run, cand).await)
+            let sent = if !left_out {
+                seen
+            } else if sight::has_pictures(&messages) {
+                sight::without_pictures(&seen, &self.unseen(run, cand).await)
             } else {
-                messages.clone()
+                // A screen alone: its words say what is on it, and nobody has to be told of a picture.
+                sight::without_pictures(&seen, crate::sights::WORDS_ONLY)
             };
             let (micros, tokens) = self.worst_case(cand, &sent, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)

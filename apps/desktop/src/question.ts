@@ -22,8 +22,13 @@ type Asked = {
     text: string | null;
     lines: number | null;
     size: number | null;
+    /** What is done first with the mouse or the keyboard, and on what. */
+    act: string | null;
+    first: string | null;
     outside: boolean;
     minutes: number;
+    /** The minutes a yes holds for the rest of the request. */
+    holds: number | null;
   };
 };
 
@@ -72,6 +77,9 @@ async function draw() {
       "section",
       { class: "asked" },
       make("h2", {}, t(`ask.${q.kind}`)),
+      (q.kind === "look" || q.kind === "act") && make("p", {}, t(`ask.${q.kind}Help`)),
+      q.holds !== null && make("p", {}, t("ask.holds", { minutes: String(q.holds) })),
+      q.act !== null && part(t(`ask.first.${q.act}`), q.first ?? ""),
       many && make("small", {}, t("ask.count", { count: count(q.paths.length) })),
       ...q.paths.map((path) => make("bdi", { class: "path" }, path)),
       q.words !== null && part(t("ask.words"), q.words),
@@ -82,7 +90,7 @@ async function draw() {
         make(
           "div",
           {},
-          make("small", {}, t("ask.text")),
+          q.act !== "type" && make("small", {}, t("ask.text")),
           q.lines !== null && make("small", {}, t("ask.lines", { lines: count(q.lines) })),
           make("pre", { tabIndex: 0 }, q.text),
         ),

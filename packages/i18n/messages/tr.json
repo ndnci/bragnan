@@ -1728,7 +1728,14 @@
         "files_to_delete": "Çöp kutusuna atılacak dosyalar",
         "program_to_run": "Çalıştırılacak program",
         "arguments": "Argümanlar",
-        "starts_in": "Başlangıç dizini"
+        "starts_in": "Başlangıç dizini",
+        "for_minutes": "Bu istek için, en fazla dakika cinsinden",
+        "first_press": "İlk olarak, basın",
+        "first_fill": "İlk olarak, yazın",
+        "first_click": "İlk olarak, tıklayın",
+        "first_type": "İlk olarak, yazın",
+        "first_keys": "İlk olarak, bu tuşlara basın",
+        "first_scroll": "İlk olarak, kaydırın"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -1827,6 +1834,7 @@
     },
     "live": {
       "open": "Tarayıcıyı izle",
+      "screen": "Ekranımda ne gördüğünü gör",
       "pictures": "{count, plural, one {Tarayıcının resmini gör} other {Tarayıcının # resmini gör}}"
     },
     "stopping": "Durduruyorum…",
@@ -4513,12 +4521,13 @@
   },
   "computers": {
     "title": "Bilgisayarlarım",
-    "intro": "Asistanınızın kendi bilgisayarınızda çalışmasına izin verin: dosyaları açın, sıralayın, programları başlatın. Bilgisayarın kendisinde ne yapabileceğini siz seçersiniz ve buradan kimse bunu değiştiremez.",
+    "intro": "Asistanınızın kendi bilgisayarınızda çalışmasına izin verin: dosyaları açar, sıralar, programları başlatır, size yardımcı olmak için ekranınızı görür ve sizin için fareyi ve klavyeyi kullanır. Bilgisayarın kendisinde ne yapabileceğini siz seçersiniz ve hiç kimse bunu buradan değiştiremez.",
     "none": "Hiçbir bilgisayar bağlı değil.",
     "unnamed": "Adsız bilgisayar",
     "connect": "Bir bilgisayar bağlayın",
     "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",
     "allows": "{folders, plural, =0 {Klasör yok} one {# klasör} other {# klasör}}, {programs, plural, =0 {program yok} one {# program} other {# program}}",
+    "allowsScreen": "Ekranı görebilir",
     "limit": "Bu Bragnan'ın kontrolünü ele geçiren, bilgisayarlarınızda orada izin verdiğiniz şeyleri sorulmadan yapabilir, daha fazlasını değil. Yalnızca ihtiyacınız olana izin verin.",
     "all": "Tüm bilgisayarlarım",
     "gone": "Bu bilgisayar artık bağlı değil.",
@@ -4537,10 +4546,15 @@
     "folderRead": "Salt okunur",
     "folderWrite": "Okuma ve değiştirme",
     "program": "Bu programı başlatın",
+    "screen": "Ekranı görün",
     "ask": {
       "here": "her seferinde bilgisayarda size sorar",
       "app": "her seferinde Bragnan'da size sorar",
       "never": "her seferinde sormaz"
+    },
+    "askOnce": {
+      "here": "bilgisayarda size sorar, her istek için bir kez",
+      "app": "Bragnan’da size sorar, her istek için bir kez"
     },
     "disconnect": "Bağlantıyı kesin",
     "disconnectAsk": "{name} bağlantısı kesilsin mi? Orada olanlar durur ve asistanınız ona artık ulaşamaz. Daha sonra tekrar bağlayabilirsiniz.",
@@ -4559,7 +4573,18 @@
       "make_folder": "Klasör oluşturma",
       "move": "Taşıma veya yeniden adlandırma",
       "delete": "Çöp kutusuna atma",
-      "run": "Bir program başlat"
+      "run": "Bir program başlat",
+      "look": "Ekrana bakın",
+      "act": "Fare ve klavye"
+    },
+    "acts": {
+      "press": "“{name}” öğesine basma",
+      "click": "“{name}” öğesine tıklama",
+      "fill": "“{name}” alanına yazma",
+      "type": "Bir metin yazma",
+      "keys": "{keys} tuşlarına basma",
+      "down": "Aşağı kaydırma",
+      "up": "Yukarı kaydırma"
     },
     "outcomes": {
       "working": "Devam ediyor",
@@ -4596,9 +4621,11 @@
     },
     "waysHelp": {
       "desktop": "Bilgisayara Bragnan uygulamasını kurun ve Bragnan'ınıza bağlayın. Ardından uygulamada “Bu bilgisayar”ı açın ve asistanınızın orada ne yapabileceğini seçin. Bundan önce hiçbir şeye izin verilmez.",
-      "terminal": "Bir sunucu veya terminalden kullandığınız bir bilgisayar için: “bragnan” programı tek başına çalışır. Dosyaları açar, programları başlatır ve ekranı görmez. Bir kod oluşturun, ardından gösterilen komutu çalıştırın."
+      "terminal": "Bir sunucu veya terminalden kullandığınız bir bilgisayar için: “bragnan” programı bunu tek başına yapar. Dosyaları açar ve programları başlatır, ekranı görmez veya fareyi kullanmaz. Bir kod oluşturun, ardından gösterilen komutu çalıştırın."
     },
-    "connected": "Bilgisayar bağlandı. Orada neye izin verileceğini seçin."
+    "connected": "Bilgisayar bağlandı. Orada neye izin verileceğini seçin.",
+    "allowsHands": "Fareyi ve klavyeyi kullanabilir",
+    "hands": "Fare ve klavye"
   },
   "people": {
     "forMe": "Sizin için davetler",
@@ -6259,6 +6286,8 @@
     "thenWrite": "Sohbet birkaç saniye içinde burada bağlı olarak görünür. Ardından {channel} üzerinde asistanınıza yazın.",
     "expires": "Kod bir kez kullanılabilir, {time} tarihine kadar geçerlidir.",
     "open": "{channel} aç",
+    "qr": "{channel} açan QR kodu",
+    "scan": "Ya da bu kodu {channel} bulunan telefonla tarayın.",
     "notifyOnly": "Yalnızca bildirimler",
     "notifyOnlyIntro": "Bu uygulamalar yalnızca bildirimlerinizi alır: her birinin nereye gönderdiğini söyleyin. Asistanınız orada hiçbir şey okumaz.",
     "notSet": "Ayarlanmamış",
@@ -7379,6 +7408,29 @@
     "typeHint": "Sayfada seçili alana gider. Yazarken gizlenir.",
     "send": "Gönder",
     "privacy": "Yazdıklarınız yalnızca sayfaya gider ve kaydedilmez. Parolalar asistanınızdan gizli kalır."
+  },
+  "sight": {
+    "title": "Asistanınızın ekranınızda gördükleri",
+    "seen": "{computer}, {date}",
+    "picture": "{computer} bilgisayarının ekran görüntüsü",
+    "waiting": "Görüntü bekleniyor…",
+    "gone": "Artık görüntü yok: istek sona erdi veya çok uzun zaman önceydi.",
+    "privacy": "Yalnızca asistanınızın aldığı son görüntü. İstek sona erdiğinde silinir."
+  },
+  "browserSites": {
+    "title": "Sizi hatırlayan siteler",
+    "intro": "Asistanınızın tarayıcısında bir siteye giriş yaptığınızda, kendi tarayıcınızda olduğu gibi sonraki isteklerinde de giriş yapmış olarak kalırsınız.",
+    "keep": "Bir istekten diğerine giriş yapmış olarak kalın",
+    "keepHelp": "Her sitenin bıraktığı (çerezleri) bu sunucuda şifrelenir, yalnızca o siteye geri verilir ve asla modele gösterilmez. Özel bir istek bunu kullanmaz ve buna bir şey eklemez. {$browserSiteDays} gün boyunca kullanılmayan bir site unutulur.",
+    "off": "Kapat ve unut",
+    "offConfirm": "Listedeki tüm siteler unutulur ve bir dahaki sefere yeniden giriş yaparsınız. Kapatılsın mı?",
+    "list": "Giriş yapmış olabileceğiniz yerler",
+    "none": "Henüz site yok. İlki, asistanınız sizin için bir sayfa açtıktan sonra görünür.",
+    "used": "{ago} açıldı",
+    "forget": "{site} sitesini unut",
+    "forgetAll": "Tümünü unut",
+    "forgetAllConfirm": "Listedeki tüm siteler unutulsun mu? Bir dahaki sefere yeniden giriş yaparsınız.",
+    "more": "Tümünü göster ({count})"
   },
   "browserSettings": {
     "title": "Tarayıcı",
@@ -9694,6 +9746,7 @@
       "computer_files": "Bilgisayarımdaki dosyaları okuyun",
       "computer_change": "Bilgisayarımdaki dosyaları değiştirin",
       "computer_run": "Bilgisayarımda bir program çalıştırın",
+      "computer_look": "Bilgisayarımın ekranını görün",
       "github_commit": "GitHub'da commit yap",
       "github_pull_request": "Bir pull request aç",
       "github_read": "GitHub'da oku",
@@ -9756,6 +9809,7 @@
       "propose_setting": "Ayar önerin",
       "teach_model": "Küçük bir modele bir görev öğret",
       "train_robot": "Bir simülasyonda robot eğit",
+      "computer_act": "Bilgisayarımın faresini ve klavyesini kullanın",
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
       "app_page_connect": "Bir uygulamayı bir API'ye bağla"
@@ -9818,6 +9872,7 @@
       "computer_files": "Bilgisayarınızda izin verdiğiniz klasörlerdeki dosyaları listeler, bulur ve okur.",
       "computer_change": "Bilgisayarınızda izin verdiğiniz klasörlerdeki dosyaları yazar, taşır ve siler.",
       "computer_run": "Bilgisayarınızda izin verdiğiniz bir programı başlatır ve verdiği yanıtı okur.",
+      "computer_look": "İzin verdiğinizde bilgisayarınızın ekranına bakar.",
       "github_commit": "Dosyalardaki değişiklikleri ana daldan ayrı bir dala kaydeder.",
       "github_pull_request": "Bir dalın değişikliklerini incelemeye sunar.",
       "github_read": "Bir depodaki dosyayı veya klasörü okur.",
@@ -9880,6 +9935,7 @@
       "propose_setting": "İstediğiniz şeyin önünde bir ayar olduğunda, size doldurulmuş bir ayar kartı gösterir; kabul etmeden önce hiçbir şey değişmez.",
       "teach_model": "Küçük bir modele bir görev öğretmek için yazılmış örnekler içerir ve her birinin durumunu belirtir.",
       "train_robot": "Simüle edilmiş bir robotun deneyerek öğrenmesini sağlar ve ne kadar iyi yaptığını belirtir.",
+      "computer_act": "İzin verdiğinizde, bilgisayarınızın ekranında tuşlara basar, yazar ve kaydırır.",
       "app_from_answer": "Ayarları veya düğmeleri olan bir yanıtı uygulamanıza dönüştürür.",
       "app_page_apis": "Uygulamalarınızın hangi API'lere ihtiyaç duyduğunu ve hangi bağlantılarınızın uygun olduğunu inceler.",
       "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer."
@@ -9942,6 +9998,7 @@
       "computer_files": "Bir klasörü listeler, dosyaları adına göre bulur, bir metin dosyasını okur veya bir dosyayı Dosyalarınıza kopyalayarak orada açar. Yalnızca o bilgisayarda seçtiğiniz klasörlerde; anahtarları ve parolaları tutanlar her zaman erişilemez durumdadır. Her seferinde, bilgisayarda veya Bragnan'da size sorar, o klasör için aksini seçmediyseniz, bilgisayarın kendisinde.",
       "computer_change": "Bir metin dosyası yazar, Dosyalarınızdan birini oraya kopyalar, bir klasör oluşturur, taşır, yeniden adlandırır veya siler. Yalnızca o bilgisayarda değişikliklere izin verdiğiniz klasörlerde. Sildikleri bilgisayarın çöp kutusuna gider. Her seferinde, bilgisayarda veya Bragnan'da size sorar, o klasör için aksini seçmediyseniz. Dışarıdan bir şey okuduktan sonra, her zaman size sorar.",
       "computer_run": "O bilgisayarda izin verdiğiniz programlardan birini, argümanlarıyla birlikte, en fazla {$computerRunMinutes} dakika boyunca başlatır ve yanıtını okur. Komut satırı yok: başka hiçbir şey başlatılamaz. Program sizin olarak çalışır ve onunla yapabileceğiniz her şeyi yapabilir. Her seferinde, bilgisayarda veya Bragnan'da size sorar, o program için aksini seçmediyseniz. Dışarıdan bir şey okuduktan sonra, her zaman size sorar.",
+      "computer_look": "Bilgisayarınızın o anki ekranının, açık olan pencerelerin adları ve öndeki pencerenin sözcükleriyle birlikte bir fotoğrafını çeker; açık olanlarla size yardımcı olmak için. Yalnızca o bilgisayarda izin verdiyseniz. Bilgisayarda veya Bragnan'da verdiğiniz onay, bu istek için en fazla {$computerLookMinutes} dakika geçerlidir. Bragnan'ın bildiği parola yöneticilerinin pencereleri, fotoğraf bilgisayardan ayrılmadan önce kapatılır ve kilitli bir ekran hiçbir şey göstermez. Yanıt veren model fotoğrafı görür; Bragnan, istek sona erdiğinde fotoğrafı siler.",
       "github_commit": "Bir deponun dosyalarını tek bir işlemede, ayrı bir dala ve asla ana dala yazmaz ve kaldırır. Yalnızca metin dosyaları, aynı anda en fazla {$githubFiles} tane. Ana dalınız yalnızca çekme isteğini birleştirdiğinizde değişir.",
       "github_pull_request": "Depolarınızdan birinde, bir dalın değişikliklerini incelemeye sunmak için bir çekme isteği açar. Birleştirmez.",
       "github_read": "Depolarınızdan birinin bir dosyasını okur veya belirttiğiniz dal, etiket veya işlemede bir klasörü listeler.",
@@ -10004,6 +10061,7 @@
       "propose_setting": "Bir şey kapalıyken, ayarlanmamışken veya çok düşük ayarlanmışken istediğiniz şeyi yapmasını engelliyorsa, cevabının altında ayarın doldurulduğu, mevcut değer ve yeni değerin olduğu bir kart gösterir. Kabul edene kadar hiçbir şey değişmez, ekranla aynı kontrollerle: hassas olanlar için parolanız ve bir anahtar gerektiğinde doldurulmuş ekranın kendisi. Rolünüzün kapsamadığı şeyler, isterseniz yöneticilerinize gönderilir. Asla bir anahtar, kimin oturum açacağını veya kimin koduna güvenileceğini belirleyen bir şey önermez. Bir web sayfası veya e-posta okuduktan sonra, hiçbir adres ve parola isteyen hiçbir şey doldurmaz.",
       "teach_model": "Asistan, ana modelinizin örnekleri yazmasını sağlar, bu kullanımınıza dahildir ve ne zaman okunabilir olduklarını size söyler. Örnekleri sizin için okuyamaz, hizmeti veya ücretini seçemez veya bir şey gönderemez: bunları yalnızca siz, model sayfasında yaparsınız.",
       "train_robot": "Robot, internet bağlantısı olmayan bir atölyede, bu sunucuda simüle edilir, {$robotMinutes} ila {$robotMostMinutes} dakika arası, bir seferde bir robot. Sonuç (bir sahne ve bir sayı tablosu) Dosyalarınıza gider. Gerçek bir robotu sürmez.",
+      "computer_act": "Önünüzdeki pencerede bilgisayarınızın faresini ve klavyesini kullanır, bir seferde bir iş: bir düğmeye basmak, bir alanı doldurmak, yazmak, tuşlara basmak, kaydırmak. Her birinin ardından ekrana bakar. Yalnızca o bilgisayarda izin verdiyseniz. Her zaman sorar: sizin onayınız, bilgisayarda veya Bragnan'da, bu istek için geçerlidir, en fazla {$computerLookMinutes} dakika sürer ve o istek için yaptığı her şeyi kapsar. Bu programlarla kendinizin yaptıklarını, o da yapabilir: gönderme, satın alma veya silme. Ekranda bir şerit, çalıştığında bunu belirtir ve durdurur; fareyi hareket ettirmek de durdurur. Parola alanına hiçbir zaman yazmaz ve bildiği parola yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur.",
       "app_from_answer": "İstediğinizde, konuşmanın önceki bir yanıtını kelimesi kelimesine bir uygulamanın sayfası olarak saklar. Yalnızca sizin görebildiğiniz bir taslaktır: yüklemeden önce sizden izin istenir ve anahtarlarınız asla içinde yer almaz.",
       "app_page_apis": "Yüklü uygulamalarınızın sayfalarının okuduğu veya gönderim yaptığı API'leri, onlardan ne istediklerini ve aynı API'lere olan bağlantılarınızı listeler. Anahtarlarınızı asla görmez ve hiçbir şeyi değiştirmez.",
       "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz."
@@ -11544,6 +11602,33 @@
         "otherInfo": "Bu sunucunun başka bir programı. Bragnan onu çalıştırmaz ve durduramaz."
       }
     },
+    "disk": {
+      "title": "Diski dolduran şeyler",
+      "readAt": "{ago} ölçüldü",
+      "reading": "Ölçülüyor…",
+      "never": "Henüz ölçülmedi",
+      "again": "Şimdi ölç",
+      "parts": {
+        "files": "Dosyalar",
+        "trash": "Çöp kutusu",
+        "database": "Veritabanı",
+        "backups": "Yedekler",
+        "models": "Bu sunucudaki modeller",
+        "images": "Programlar",
+        "rest": "Geri kalan her şey"
+      },
+      "about": {
+        "images": "Docker'ın programları çalıştırmak için tuttuğu imajlar: Bragnan'ın ve bu sunucudaki diğer her şeyin imajları.",
+        "rest": "Sistem, diğer programların tuttukları ve Bragnan'ın ayırt edemediği şeyler."
+      },
+      "noManager": "Yedekler, modeller ve programlar yalnızca yönetici yüklendiğinde sayılır, Yönetim, Sunucu bölümünde.",
+      "month": "Son 30 gün",
+      "used": "Kullanılan",
+      "chart": "Son 30 günde kullanılan: {from} - {to}",
+      "tomorrow": "Disk her gün ölçülür: yarından itibaren burada nasıl dolduğunu gösteren bir grafik görünecek.",
+      "full": "{count, plural, one {Bu hızla, yaklaşık # gün içinde dolar} other {Bu hızla, yaklaşık # gün içinde dolar}}",
+      "soon": "{count, plural, =0 {Bu hızla, disk bugün dolu.} one {Bu hızla, disk yaklaşık # gün içinde dolu olacak.} other {Bu hızla, disk yaklaşık # gün içinde dolu olacak.}} Çöpü boşaltın, daha az yedek tutun veya sunucuya daha büyük bir disk takın."
+    },
     "kinds": {
       "agent_approval_expire": "Kimsenin yanıtlamadığı bir soruyu kapatma",
       "agent_research": "Derin araştırma",
@@ -11590,6 +11675,7 @@
       "robot_step": "Bir robotu eğitme",
       "sandbox_build_image": "Bir kit hazırlama",
       "server_backup_nightly": "Gece yedeklemesini başlatma",
+      "server_disk": "Diski dolduran şeyleri ölçme",
       "tasks_reminders": "Görev hatırlatıcıları",
       "teaching_follow": "Öğrenen küçük bir modeli takip etme",
       "teaching_write": "Küçük bir model için örnekler yazma",

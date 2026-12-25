@@ -45,6 +45,16 @@ pub fn english_name(locale: &str) -> &'static str {
         .map_or("English", |(_, name)| name)
 }
 
+/// The language as a browser says it to sites: with a region where a browser has several of the language.
+pub fn of_browser(locale: &str) -> &'static str {
+    match supported(locale) {
+        "en" => "en-US",
+        "pt" => "pt-PT",
+        "zh" => "zh-CN",
+        other => other,
+    }
+}
+
 /// The direction a page in this language is read in, as the `dir` of HTML.
 pub fn direction(locale: &str) -> &'static str {
     if locale == "ar" { "rtl" } else { "ltr" }
@@ -60,6 +70,7 @@ mod tests {
         assert_eq!(supported("xx"), "en");
         assert_eq!(english_name("uk"), "Ukrainian");
         assert_eq!(english_name("xx"), "English");
+        assert_eq!((of_browser("zh"), of_browser("fr")), ("zh-CN", "fr"));
         assert_eq!((direction("ar"), direction("fr")), ("rtl", "ltr"));
     }
 }

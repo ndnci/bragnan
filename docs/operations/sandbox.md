@@ -281,7 +281,7 @@ BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest
 BRAGNAN_SANDBOX_EGRESS_ALLOW=*
 ```
 
-- The image is large (about 2.5 GB), and is downloaded only once the browser, or apps in Rust (for
+- The image is large (about 1.7 GB), and is downloaded only once the browser, or apps in Rust (for
   their screenshots), are on. Build it yourself with `docker build -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser .`.
 - A browser lasts while a request uses it: it closes when the request ends (unless you are driving
   it), after five idle minutes, or at thirty minutes. Each person has at most two at once, and each takes one of the
@@ -301,9 +301,14 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
   **Vault → Purchases** covers the payment. While card details are in the page, reads hide them,
   pictures are refused and only that payment step may click. When your bank asks you to confirm,
   the assistant hands the browser to you. Use a virtual card with a spending limit.
-- Nothing persists between requests: no cookies, no signed-in sessions. The assistant does not
-  type passwords; sites that need a sign-in, a CAPTCHA or block automated browsers are left to
-  you.
+- **Sites remember you** (ADR-0152): once signed in to a site in this browser, you are still signed in for your next
+  requests. What each site leaves (cookies, local storage) is sealed by the vault, given back only when the assistant
+  opens that site for you, and never shown to the model. My Bragnan → Assistant → **Sites that remember you** has the
+  list, **Forget** and a switch; a site unused for 90 days is forgotten. A private request neither uses it nor adds to
+  it. The rest of the browser goes with the request.
+- **It is a real browser** (ADR-0151): a complete Chromium with a window, in your language and at your time. When a
+  site asks whether a person is there (a CAPTCHA), the assistant says so and hands you the page; it never answers in
+  your place, and does not insist. A site that says it is asked too much is left alone for the time it says.
 - **Watch and take over** (ADR-0029): when a request used the browser, its result offers *Watch
   the browser*: pictures of the page as the assistant works. *Take control* lets you click, scroll
   and type on the page yourself; the assistant waits until you give control back (or ten minutes

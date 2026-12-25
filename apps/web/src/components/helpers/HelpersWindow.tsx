@@ -1,7 +1,7 @@
 "use client";
 
 import "./corona.css";
-import { Button, Modal, SegmentedControl, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, TextInput } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import {
   IconArrowLeft,
@@ -26,6 +26,7 @@ import { formatMoney } from "@bragnan/client/money";
 import { useUi } from "@/lib/store";
 import { confirmAction } from "../Confirm";
 import { useFormOpen } from "../FormModal";
+import { LargeWindow } from "../LargeWindow";
 import { RunDetail } from "../panels/activity/RunDetail";
 import { Empty, ListSkeleton, useNotify } from "../panels/ui";
 import { Select } from "../Select";
@@ -52,20 +53,15 @@ export function HelpersWindow({
   busy: boolean;
 }) {
   const t = useTranslations("helpers");
-  const tc = useTranslations("common");
   const formOpen = useFormOpen();
   const close = useUi((s) => s.closeHelpers);
   const open = useUi((s) => s.openHelpers);
   return (
-    <Modal
+    <LargeWindow
       opened
       onClose={close}
-      size={980}
-      className="panel-modal"
-      centered
       closeOnEscape={!formOpen}
       title={<span className="text-[19px] font-semibold tracking-[-0.4px]">{t("title")}</span>}
-      closeButtonProps={{ "aria-label": tc("close") }}
     >
       <div className="flex min-h-[440px] flex-col gap-4" data-testid="helpers-window">
         {helper ? (
@@ -85,7 +81,7 @@ export function HelpersWindow({
           <All runId={runId} busy={busy} onOpen={(id) => open(runId, id)} />
         )}
       </div>
-    </Modal>
+    </LargeWindow>
   );
 }
 

@@ -241,8 +241,18 @@ code {
   flex: 1 1 100%;
   color: var(--muted);
 }
-.asked {
-  max-height: 60vh;
+/* What is asked scrolls when it is long; who asks, the warning and the two answers never leave the window. */
+.asks {
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+}
+.asks > * {
+  flex: none;
+}
+.asks > .asked {
+  flex: 0 1 auto;
+  min-height: 0;
   overflow: auto;
 }
 .asked pre {
@@ -283,4 +293,31 @@ footer {
   .waiting img {
     animation: none;
   }
+}
+.band {
+  overflow: hidden;
+  background: var(--surface);
+}
+.band main {
+  max-width: none;
+  height: 100vh;
+  padding: 0 14px;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid var(--accent);
+}
+.band strong,
+.band small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.band strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.band div {
+  min-width: 0;
 }

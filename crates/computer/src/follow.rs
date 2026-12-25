@@ -11,13 +11,14 @@ use std::time::{Duration, Instant};
 use anyhow::{Result, bail};
 use time::OffsetDateTime;
 use tokio::sync::watch;
+use uuid::Uuid;
 
-use crate::answer::{Answer, Done, Failed, NotDone, Outcome};
+use crate::answer::{Answer, Done, Failed, NotDone, Outcome, Screen};
 use crate::journal::Journal;
 use crate::numbers::Numbers;
-use crate::order::{Known, Move, Order, Signed, What};
+use crate::order::{Act, Known, Move, Order, PUT_BACK, Signed, What};
 use crate::reach::Reach;
-use crate::rights::{Decision, Rights};
+use crate::rights::{Decision, HOLDS, Rights};
 use crate::{create, files, run, write_whole};
 
 /// How long a question of this computer stays on the screen. Without an answer, it is no.
@@ -37,12 +38,32 @@ struct Refusals {
     counted: u32,
 }
 
+/// What the person accepted once for a request.
+#[derive(Debug, Clone)]
+struct Accepted {
+    request: Uuid,
+    what: What,
+    since: Instant,
+    /// Answered on this computer.
+    here: bool,
+}
+
 /// The person at this computer, as the program that shows things reaches them.
 pub trait Person: Send + Sync {
     /// Asks on this computer. No answer is no.
     fn accepts(&self, order: &Order) -> impl Future<Output = bool> + Send;
     /// Something is being done now, or nothing is any more.
     fn sees(&self, what: Option<&What>);
+    /// Looks at the screen for a request. A program without a window of its own does not.
+    fn look(&self, _: Uuid) -> impl Future<Output = Result<Screen, Failed>> + Send {
+        async { Err(Failed::NoScreen) }
+    }
+    /// Uses the mouse or the keyboard on what this request saw last, then looks at what came of it.
+    fn act(&self, _: Uuid, _: &Act) -> impl Future<Output = Result<Screen, Failed>> + Send {
+        async { Err(Failed::NoScreen) }
+    }
+    /// The mouse and the keyboard may be used until then, for this request; `None` once that is over.
+    fn lends(&self, _: Option<Instant>) {}
 }
 
 pub struct Computer<P> {
@@ -54,6 +75,11 @@ pub struct Computer<P> {
     stopped: watch::Sender<bool>,
     /// The pause is on the disk: another program of this computer may end it.
     kept: AtomicBool,
+    /// What the person accepted that holds ([`What::holds`]).
+    accepted: Mutex<Option<Accepted>>,
+    /// The rights as they were when the mouse and the keyboard were lent, and what was chosen in the app since: with
+    /// them, the file of the rights could be written in another program.
+    chosen: Mutex<Option<Rights>>,
     /// The orders the app does not want any more, while they are here.
     let_go: watch::Sender<BTreeSet<u64>>,
     /// The order that is here now.
@@ -79,6 +105,8 @@ impl<P: Person> Computer<P> {
             person,
             stopped: watch::Sender::new(paused),
             kept: AtomicBool::new(paused),
+            accepted: Mutex::default(),
+            chosen: Mutex::default(),
             let_go: watch::Sender::default(),
             current: AtomicU64::default(),
             closed: watch::Sender::new(false),
@@ -92,6 +120,7 @@ impl<P: Person> Computer<P> {
         // First what runs: a full disk must not keep it going. Until the pause is on the disk, it holds here.
         self.kept.store(false, Ordering::SeqCst);
         self.stopped.send_replace(true);
+        self.forget();
         self.write(0, "stop", "done");
         pause(&self.folder)?;
         self.kept.store(true, Ordering::SeqCst);
@@ -120,6 +149,50 @@ impl<P: Person> Computer<P> {
     /// nothing that was received is followed.
     pub fn close(&self) {
         self.closed.send_replace(true);
+        self.forget();
+    }
+
+    /// What was accepted is asked again.
+    pub fn forget(&self) {
+        let had = self.accepted().take();
+        if had.is_some_and(|a| matches!(a.what, What::Act { .. })) {
+            self.person.lends(None);
+        }
+    }
+
+    /// The person takes the mouse and the keyboard back: what is being done with them ends, and more is asked again.
+    pub fn take_back(&self) {
+        let acts = self
+            .accepted()
+            .as_ref()
+            .is_some_and(|a| matches!(a.what, What::Act { .. }));
+        if acts {
+            self.forget();
+            self.let_go(self.current.load(Ordering::SeqCst));
+        }
+    }
+
+    fn accepted(&self) -> std::sync::MutexGuard<'_, Option<Accepted>> {
+        self.accepted.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// What the rights say, unless the person accepted it already for this very request. What the app says never
+    /// stands for an answer given here.
+    fn says(&self, rights: &Rights, order: &Order) -> Decision {
+        let decision = rights.decide(order);
+        let held = self.holds(order)
+            && (decision == Decision::Unapproved || self.accepted().as_ref().is_some_and(|a| a.here));
+        match decision {
+            Decision::AskHere | Decision::Unapproved if held => Decision::Go,
+            decision => decision,
+        }
+    }
+
+    /// Whether something the person accepted covers this order.
+    fn holds(&self, order: &Order) -> bool {
+        self.accepted().as_ref().is_some_and(|a| {
+            a.what.covers(&order.what) && a.request == order.request && a.since.elapsed() < HOLDS
+        })
     }
 
     pub(crate) fn open_again(&self) {
@@ -137,14 +210,37 @@ impl<P: Person> Computer<P> {
         }
     }
 
+    /// What the person allows. Once the mouse and the keyboard were lent, only what they choose in the app changes it: a
+    /// file that something else wrote is put back.
     pub fn rights(&self) -> Result<Rights> {
-        Rights::load(&self.folder)
+        let there = Rights::load(&self.folder);
+        let chosen = self.chosen.lock().unwrap_or_else(PoisonError::into_inner).clone();
+        match chosen {
+            Some(chosen) if there.as_ref().ok() != Some(&chosen) => {
+                chosen.save(&self.folder)?;
+                self.write(0, PUT_BACK, "done");
+                Ok(chosen)
+            }
+            _ => there,
+        }
+    }
+
+    /// The person chose other rights in the app.
+    pub fn choose(&self, rights: &Rights) -> Result<()> {
+        let mut chosen = self.chosen.lock().unwrap_or_else(PoisonError::into_inner);
+        rights.save(&self.folder)?;
+        if chosen.is_some() {
+            *chosen = Some(rights.clone());
+        }
+        Ok(())
     }
 
     /// Also what another program of this computer decided: a pause stops what runs here.
     pub fn paused(&self) -> bool {
         let there = paused(&self.folder);
         if there {
+            // What was accepted before a pause is asked again after it.
+            self.forget();
             self.kept.store(true, Ordering::SeqCst);
         } else if !self.kept.load(Ordering::SeqCst) {
             // One that could not be written holds here.
@@ -196,10 +292,10 @@ impl<P: Person> Computer<P> {
         if *self.closed.borrow() || self.let_go.borrow().contains(&order.number) {
             return Outcome::LetGo;
         }
-        let Ok(rights) = Rights::load(&self.folder) else {
+        let Ok(rights) = self.rights() else {
             return Outcome::NotAllowed;
         };
-        let decision = rights.decide(order);
+        let decision = self.says(&rights, order);
         if decision == Decision::AskHere
             && let Err(why) = Reach::new(rights, &self.folder).check_order(&order.what)
         {
@@ -220,7 +316,7 @@ impl<P: Person> Computer<P> {
             }
         }
         // The rights are read again: the person may have taken one back while the question was there.
-        let Ok(rights) = Rights::load(&self.folder) else {
+        let Ok(rights) = self.rights() else {
             return Outcome::NotAllowed;
         };
         if rights.decide(order) == Decision::Refused {
@@ -228,6 +324,24 @@ impl<P: Person> Computer<P> {
         }
         if self.paused() {
             return Outcome::Paused;
+        }
+        // It counts from the acceptance, never from the last look: it ends, however often Bragnan looks.
+        let here = decision == Decision::AskHere;
+        if order.what.holds() && (here || (order.approved && !self.holds(order))) {
+            let since = Instant::now();
+            // Of another request, or of less than this.
+            self.forget();
+            *self.accepted() = Some(Accepted {
+                request: order.request,
+                what: order.what.clone(),
+                since,
+                here,
+            });
+            if matches!(order.what, What::Act { .. }) {
+                let mut chosen = self.chosen.lock().unwrap_or_else(PoisonError::into_inner);
+                chosen.get_or_insert_with(|| rights.clone());
+                self.person.lends(Some(since + HOLDS));
+            }
         }
         // Written before it is done: a program that ends everything leaves its line.
         if self
@@ -257,6 +371,24 @@ impl<P: Person> Computer<P> {
             return run::run(&reach, program, args, folder, run::TIME, stopped)
                 .await
                 .map(Done::Output);
+        }
+        if matches!(order.what, What::Look {}) {
+            return tokio::select! {
+                seen = self.person.look(order.request) => seen.map(Done::Screen),
+                _ = self.interrupted(order.number) => Err(Failed::Stopped),
+            };
+        }
+        if let What::Act { act } = &order.what {
+            return tokio::select! {
+                seen = self.person.act(order.request, act) => {
+                    // They took the mouse: it is theirs again, until they are asked and say yes once more.
+                    if matches!(seen, Err(Failed::Moved)) {
+                        self.forget();
+                    }
+                    seen.map(Done::Screen)
+                }
+                _ = self.interrupted(order.number) => Err(Failed::Stopped),
+            };
         }
         let what = order.what.clone();
         let stops = Arc::new(AtomicBool::new(false));
@@ -330,7 +462,7 @@ fn files_of(reach: &Reach, what: What, stopped: &AtomicBool) -> Result<Done, Fai
             let each = |p: &PathBuf| files::delete(reach, p);
             Ok(several(stopped, paths.iter().map(|p| (p, p)), each))
         }
-        What::Run { .. } => Err(Failed::NotAllowed),
+        What::Run { .. } | What::Look {} | What::Act { .. } => Err(Failed::NotAllowed),
     }
 }
 
@@ -420,6 +552,12 @@ mod tests {
             self.0
         }
         fn sees(&self, _: Option<&What>) {}
+        async fn look(&self, _: Uuid) -> Result<Screen, Failed> {
+            Ok(Screen::default())
+        }
+        async fn act(&self, _: Uuid, _: &Act) -> Result<Screen, Failed> {
+            Ok(Screen::default())
+        }
     }
 
     struct Lab {
@@ -583,6 +721,122 @@ mod tests {
         assert_eq!(not_done[0].why, Failed::Missing);
         assert!(files.join("3.txt").exists());
         assert_eq!(asked.load(Ordering::Relaxed), 1);
+    }
+
+    #[tokio::test]
+    async fn a_look_is_accepted_once_for_its_request() {
+        let mut lab = Lab::new("look", Ask::Here, true);
+        let own = lab.root.join("bragnan/own");
+        let asked = lab.asked.clone();
+        let count = || asked.load(Ordering::Relaxed);
+        assert_eq!(lab.gives(What::Look {}, |_| {}).await, Outcome::NotAllowed);
+        let mut rights = Rights::load(&own).unwrap();
+        rights.screen = Some(Ask::Here);
+        rights.save(&own).unwrap();
+        for _ in 0..3 {
+            let seen = lab.gives(What::Look {}, |_| {}).await;
+            assert!(matches!(seen, Outcome::Done { .. }), "{seen:?}");
+        }
+        assert_eq!(count(), 1);
+        lab.gives(What::Look {}, |o| o.request = Uuid::from_u128(9)).await;
+        assert_eq!(count(), 2, "another request asks");
+        lab.gives(lab.read(), |o| o.request = Uuid::from_u128(9)).await;
+        assert_eq!(count(), 3, "a file is another question");
+        lab.computer.stop().unwrap();
+        lab.computer.start_again().unwrap();
+        lab.gives(What::Look {}, |o| o.request = Uuid::from_u128(9)).await;
+        assert_eq!(count(), 4, "a stop ends what was accepted");
+
+        // Approved in the app, then for the computer itself to ask: the app's word does not stand for it.
+        rights.screen = Some(Ask::App);
+        rights.save(&own).unwrap();
+        let other = |o: &mut Order| o.request = Uuid::from_u128(5);
+        assert_eq!(lab.gives(What::Look {}, other).await, Outcome::Unapproved);
+        let approved = |o: &mut Order| (o.request, o.approved) = (Uuid::from_u128(5), true);
+        assert!(matches!(
+            lab.gives(What::Look {}, approved).await,
+            Outcome::Done { .. }
+        ));
+        assert!(matches!(
+            lab.gives(What::Look {}, other).await,
+            Outcome::Done { .. }
+        ));
+        assert_eq!(count(), 4);
+        rights.screen = Some(Ask::Here);
+        rights.save(&own).unwrap();
+        lab.gives(What::Look {}, other).await;
+        assert_eq!(count(), 5);
+    }
+
+    #[tokio::test]
+    async fn the_hands_are_accepted_apart_from_the_eyes() {
+        let mut lab = Lab::new("act", Ask::Here, true);
+        let own = lab.root.join("bragnan/own");
+        let asked = lab.asked.clone();
+        let count = || asked.load(Ordering::Relaxed);
+        let mut rights = Rights::load(&own).unwrap();
+        (rights.screen, rights.hands) = (Some(Ask::Here), Some(Ask::Here));
+        rights.save(&own).unwrap();
+        let press = || What::Act {
+            act: Act::Press {
+                item: 1,
+                name: "Send".into(),
+            },
+        };
+        lab.gives(What::Look {}, |_| {}).await;
+        assert_eq!(count(), 1);
+        for _ in 0..3 {
+            let done = lab.gives(press(), |_| {}).await;
+            assert!(matches!(done, Outcome::Done { .. }), "{done:?}");
+        }
+        assert_eq!(count(), 2, "seeing was not touching");
+        lab.gives(What::Look {}, |_| {}).await;
+        assert_eq!(count(), 2, "touching is seeing");
+        // Taken back from the band on the screen: the next one asks.
+        lab.computer.forget();
+        lab.gives(press(), |_| {}).await;
+        assert_eq!(count(), 3);
+        // What the app says does not stand for the answer given here.
+        lab.computer.forget();
+        lab.gives(press(), |o| o.approved = true).await;
+        assert_eq!(count(), 4);
+        rights.screen = None;
+        lab.computer.choose(&rights).unwrap();
+        assert_eq!(lab.gives(press(), |_| {}).await, Outcome::NotAllowed);
+    }
+
+    /// The assistant that has the mouse and the keyboard could write the file of its own rights, in an editor.
+    #[tokio::test]
+    async fn once_the_hands_were_lent_only_the_app_changes_the_rights() {
+        let mut lab = Lab::new("widened", Ask::Here, true);
+        let own = lab.root.join("bragnan/own");
+        let mut rights = Rights::load(&own).unwrap();
+        (rights.screen, rights.hands) = (Some(Ask::Here), Some(Ask::Here));
+        rights.save(&own).unwrap();
+        let act = What::Act {
+            act: Act::Type { text: "a".into() },
+        };
+        assert!(matches!(lab.gives(act, |_| {}).await, Outcome::Done { .. }));
+
+        let mut wider = rights.clone();
+        wider.folders[0].ask = Ask::Never;
+        wider.save(&own).unwrap();
+        let asked = lab.asked.load(Ordering::Relaxed);
+        assert!(matches!(
+            lab.gives(lab.read(), |_| {}).await,
+            Outcome::Done { .. }
+        ));
+        assert_eq!(
+            lab.asked.load(Ordering::Relaxed),
+            asked + 1,
+            "they are asked still"
+        );
+        assert_eq!(Rights::load(&own).unwrap(), rights);
+        fs::remove_file(own.join("rights.json")).unwrap();
+        assert_eq!(lab.computer.rights().unwrap(), rights);
+
+        lab.computer.choose(&wider).unwrap();
+        assert_eq!(lab.computer.rights().unwrap(), wider);
     }
 
     #[tokio::test]

@@ -63,6 +63,7 @@ pub enum Done {
         not_done: Vec<NotDone>,
     },
     Output(Output),
+    Screen(Screen),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -110,6 +111,26 @@ pub enum Failed {
     Content,
     #[error("it was stopped before")]
     Stopped,
+    #[error("this program does not show the screen: the desktop app does")]
+    NoScreen,
+    #[error("the screen is locked")]
+    Locked,
+    #[error("a password manager is open and its window cannot be hidden on this system: close it first")]
+    Secret,
+    #[error("what is on the screen is not what was looked at any more: look again")]
+    Changed,
+    #[error("the person used the mouse since: look again")]
+    Moved,
+    #[error("it is a field for a password")]
+    Password,
+    #[error(
+        "this window stays out of reach: a password manager, a terminal, the system's own questions, or Bragnan"
+    )]
+    Closed,
+    #[error("its program does not say where the cursor is: what is typed could go in a field for a password")]
+    Unsure,
+    #[error("this system lets Bragnan reach only what has a number and a name")]
+    OnlyItems,
     #[error("{said}")]
     System { said: String },
 }
@@ -141,6 +162,44 @@ pub struct Entries {
     pub entries: Vec<Entry>,
     /// There are more than those given.
     pub more: bool,
+}
+
+/// What the person sees, as far as it can be told: a picture, and the words of the front window for a model
+/// that reads no picture, or to name what is there.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Screen {
+    /// A JPEG, in Base64.
+    pub picture: String,
+    pub width: u32,
+    pub height: u32,
+    /// Those that show, the front one first.
+    pub windows: Vec<Window>,
+    /// What is in the front window, in its order.
+    pub items: Vec<Item>,
+    /// There is more in it than what is given.
+    pub more: bool,
+    /// Programs whose windows were covered before the picture left the computer.
+    pub covered: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Window {
+    pub app: String,
+    pub title: String,
+}
+
+/// Something in a window: a button, a field, a text.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Item {
+    pub number: u32,
+    pub kind: String,
+    pub name: String,
+    /// What a field holds; never that of a password.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub holds: Option<String>,
+    /// Its middle, in the picture.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<(i32, i32)>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

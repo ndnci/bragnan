@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, CopyButton, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import { IconExternalLink, IconLink, IconTrash } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
@@ -28,7 +29,9 @@ import {
   SECRET_DESTINATIONS,
   split,
 } from "@/lib/chatApps";
+import { PHONE } from "@/lib/screen";
 import { useRelativeTime } from "@/lib/time";
+import { QrCode } from "../QrCode";
 import { OpenOption } from "./OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -109,6 +112,7 @@ function ChannelRow({ app, link }: { app: ChatApp; link?: ChatLink }) {
   useChats(!!code && !link);
   const Icon = CHAT_ICONS[app.id] ?? OTHER_CHAT_ICON;
   const name = app.title;
+  const phone = useMediaQuery(PHONE);
 
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
@@ -226,18 +230,23 @@ function ChannelRow({ app, link }: { app: ChatApp; link?: ChatLink }) {
             </p>
           </div>
           {code.url && (
-            <div>
-              <Button
-                component="a"
-                href={code.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                size="compact-sm"
-                variant="default"
-                rightSection={<IconExternalLink size={14} aria-hidden="true" />}
-              >
-                {t("open", { channel: name })}
-              </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              {/* On the phone itself, the button does it. */}
+              {!phone && <QrCode value={code.url} alt={t("qr", { channel: name })} size={132} />}
+              <div className="flex words flex-col items-start gap-2">
+                <Button
+                  component="a"
+                  href={code.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  size="compact-sm"
+                  variant="default"
+                  rightSection={<IconExternalLink size={14} aria-hidden="true" />}
+                >
+                  {t("open", { channel: name })}
+                </Button>
+                {!phone && <p className="m-0 text-xs text-muted">{t("scan", { channel: name })}</p>}
+              </div>
             </div>
           )}
         </div>

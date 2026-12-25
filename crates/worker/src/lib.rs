@@ -5,6 +5,7 @@ pub mod auto_updates;
 pub mod automation_jobs;
 pub mod calendar_jobs;
 pub mod chat_jobs;
+pub mod disk_jobs;
 pub mod file_jobs;
 pub mod github_jobs;
 pub mod host;
@@ -257,6 +258,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         .max_attempts(1);
         if let Err(e) = queue.enqueue(count).await {
             tracing::warn!(error = %e, "could not schedule the count of installations");
+        }
+        // What fills the disk, four times a day (ADR-0150).
+        let disk = NewJob::new(MAINTENANCE_QUEUE, disk_jobs::DISK_KIND, serde_json::json!({}))
+            .idempotency_key(format!("server.disk:{}", now.unix_timestamp() / disk_jobs::EVERY))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(disk).await {
+            tracing::warn!(error = %e, "could not schedule the reading of the disk");
         }
         // The nightly backup, once a day (a no-op unless an administrator turned it on).
         if now.hour() == server_jobs::NIGHTLY_HOUR {

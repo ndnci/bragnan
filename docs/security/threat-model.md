@@ -247,13 +247,14 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - The browser (BR-001, ADR-0028) is a sandbox session of the browser image: Chromium with one
   ephemeral profile, as `nobody`, read-only, without capabilities, with more memory, processes
   and shared memory than a run but the same isolation, closed after five idle minutes or thirty
-  minutes. The controller starts its own driver and takes no command or variables for it. Every
+  minutes. The controller starts its own driver and takes no command for it, and no
+  variable but a language and a time zone. Every
   page and resource goes through the session's egress proxy (the loopback too), so the
   allowlist and the SSRF guard apply to every request a page makes. Only http and https
   addresses open; what password fields hold never comes back to the model; page content reaches
   the model framed as data; opening a page and acting on it are external, sensitive tools;
-  downloads go to Files through the malware scan and are not opened. The driver does not hide
-  automation or get past CAPTCHAs and access restrictions.
+  downloads go to Files through the malware scan and are not opened. The driver says what it is, and
+  never answers a CAPTCHA or gets past an access restriction: the person can (ADR-0151).
 - The live view (BR-002, ADR-0029) shows the run's browser to its owner only (row-level security
   on `browser_sessions`; API tokens refused). The person's input reaches the driver only while
   they hold the control lock (audited, ten minutes from their last input); it is checked again by
@@ -669,6 +670,21 @@ takes the instance and gives orders to the computers connected to it.
   (`crates/computer/src/order.rs`): a proxy, a copy or a replay do nothing.
 - The tools ask in every mode of autonomy, free included. A folder or a program allowed "not each time" asks again for
   every change once the request has read outside content.
+- Seeing the screen is a right of its own, off at first (ADR-0147). One acceptance holds for one request, 15 minutes at
+  most, counted on the computer (`crates/computer/src/follow.rs`). The windows of password managers are covered before
+  the picture leaves, password fields are not read, and a locked screen shows nothing
+  (`apps/desktop/src-tauri/src/screen/`). Password managers are recognized by their names and those of their files: one
+  that Bragnan does not know, or the panel that an extension opens in a browser, shows. The instance keeps the last picture
+  only, outside the logs of the database and its backups, until the request ends (`crates/agent/src/sights.rs`); only its
+  person can open it, and not with an API token.
+- Using the mouse and the keyboard is another right, always asked (ADR-0147), which a page on the screen could try to
+  profit from. An act is done only on what the last look of the same request showed, compared on the computer
+  (`apps/desktop/src-tauri/src/screen/hands.rs`) before each step; never in a password field, a password manager, a terminal,
+  what starts programs, a question of the system or Bragnan itself, and never with the keys of the system (`Keys::read` in `crates/computer/src/order.rs`). A
+  band shows it and stops it, and so does moving the mouse, except on Wayland, where no program knows of it. The rights are
+  kept in memory once they were lent: writing their file from another program changes nothing. An act is never approved in a
+  chat app. What stays: inside an open program, during an accepted request, the assistant can do what its person can, such as
+  writing a file that a program starts later.
 - What comes from a computer is outside content, with a limit of size.
 - Paths are resolved with their links, as the disk writes them, and opened inside the allowed folder; `..`, a link, or
   a link changed between the check and the opening do not leave it (`crates/computer/src/files.rs`). Deleting uses the
@@ -922,8 +938,11 @@ signature test vector.
   run, quotas, every request through the egress proxy, downloads through the malware scan. A
   compromised Chromium is inside a locked-down container with no credentials and no way out but
   the proxy.
-- A page the person signs in to in the live view stays signed in for the rest of the run: the
-  agent can act on that account afterwards, with the same approvals as any page (ADR-0029).
+- A page the person signs in to in the live view stays signed in for the rest of the run, and for their
+  next ones (ADR-0152): the agent can act on that account afterwards, with the same approvals as any page (ADR-0029).
+  What a site left is sealed by the vault, given back when that very site is opened and never before, so a page of
+  another site has no session to use; the model never sees it, private requests neither use nor keep it, and the
+  person forgets one site or all of them.
 - Recordings (BR-003, ADR-0030) are off by default. When a person turns them on, a picture of
   the page after each of the assistant's steps goes to their own Files, never while they drive the
   browser or while a password field holds something, at most 100 per request, deleted for good

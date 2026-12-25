@@ -94,7 +94,7 @@
     "open": "Questo computer",
     "title": "Cosa può fare Bragnan su questo computer",
     "back": "Indietro",
-    "intro": "Il tuo assistente su {host} può aprire file e avviare programmi qui, solo quelli che scegli qui sotto. Nessuno può cambiare questa scelta dal tuo Bragnan.",
+    "intro": "Il tuo assistente su {host} può aprire file, avviare programmi, vedere il tuo schermo e usare il tuo mouse e la tua tastiera qui, solo ciò che scegli qui sotto. Nessuno può cambiare questa scelta dal tuo Bragnan.",
     "careful": "Chiunque prenda il controllo di quel Bragnan potrebbe fare qui ciò che permetti senza essere chiesto. Permetti solo ciò di cui hai bisogno.",
     "on": "Lascialo lavorare su questo computer",
     "off": "Spegni",
@@ -113,11 +113,16 @@
     "programsHelp": "Avvia questi programmi come fai tu e legge le loro risposte. Un programma non è contenuto nelle tue cartelle: può aprire tutto ciò che puoi aprire.",
     "noProgram": "Ancora nessun programma.",
     "addProgram": "Aggiungi un programma…",
+    "screen": "Schermo",
+    "screenHelp": "Scatta una foto del tuo schermo e legge la finestra in primo piano, per aiutarti con ciò che hai aperto. Il tuo sì vale per una richiesta, al massimo {minutes} minuti. Le finestre dei gestori di password che conosce sono coperte, e uno schermo bloccato non mostra nulla.",
+    "screenMac": "Non ancora su macOS: macOS dimentica questa autorizzazione a ogni aggiornamento di un'app che non è firmata.",
+    "screenWayland": "Su questo sistema, il tuo desktop ti chiede anche una volta. Non si può vedere nulla mentre è in esecuzione un gestore di password, perché la sua finestra non può essere coperta qui.",
     "may": "Cosa può fare",
     "read": "Solo lettura",
     "write": "Lettura e modifica",
     "who": "Chi ti chiede",
     "asks": {
+      "off": "Non consentito",
       "here": "Chiedi su questo computer",
       "app": "Chiedi in Bragnan",
       "never": "Non ogni volta"
@@ -141,10 +146,22 @@
       "move": "Sposta o rinomina",
       "delete": "Metti nel cestino",
       "run": "Avvia un programma",
+      "look": "Guarda lo schermo",
       "rights": "Dì cosa è consentito",
+      "put_back": "Un altro programma ha modificato ciò che è consentito qui: la tua scelta è stata ripristinata",
       "stop": "Hai fermato tutto",
       "start": "Hai fatto riprendere Bragnan",
-      "other": "Un comando"
+      "other": "Un comando",
+      "act": "Mouse e tastiera"
+    },
+    "acts": {
+      "press": "Premi «{name}»",
+      "click": "Fai clic su «{name}»",
+      "fill": "Scrivi in «{name}»",
+      "type": "Scrivi un testo",
+      "keys": "Premi {keys}",
+      "down": "Scorri verso il basso",
+      "up": "Scorri verso l’alto"
     },
     "outcomes": {
       "done": "fatto",
@@ -152,7 +169,13 @@
       "failed": "non ha funzionato",
       "refused": "rifiutato",
       "stopped": "fermato"
-    }
+    },
+    "hands": "Mouse e tastiera",
+    "handsHelp": "Preme pulsanti, compila campi e scorre nella finestra davanti, per ciò che chiedi. Ti viene sempre chiesto: il tuo sì vale per una richiesta, al massimo {minutes} minuti. Si ferma quando muovi il mouse. Non scrive mai in un campo password e si tiene lontano da gestori di password, terminali, le domande del tuo sistema e di Bragnan stesso.",
+    "handsFirst": "Prima concedi lo schermo: usa solo ciò che vede.",
+    "handsHere": "Per lo schermo, la domanda viene fatta su questo computer. Anche per questo: ogni passo mostra lo schermo.",
+    "handsMac": "Non ancora su macOS: macOS dimentica questa autorizzazione a ogni aggiornamento di un'app non firmata.",
+    "handsWayland": "In prova su questo sistema: preme e compila solo ciò che i programmi offrono agli screen reader. Non può né muovere il mouse né digitare liberamente. Altre finestre potrebbero sovrapporsi alla barra che dice che Bragnan sta usando il tuo computer: l'icona vicino all'orologio lo ferma sempre."
   },
   "ask": {
     "title": "{host} chiede di fare qualcosa su questo computer",
@@ -165,6 +188,9 @@
     "move": "Sposta o rinomina",
     "delete": "Metti nel cestino",
     "run": "Avvia questo programma",
+    "look": "Vedi il tuo schermo",
+    "lookHelp": "Riceve un'immagine di tutto ciò che viene mostrato ora. Chiudi prima ciò che non dovrebbe vedere.",
+    "holds": "Il tuo sì vale per questa richiesta, al massimo {minutes} minuti.",
     "count": "Quanti: {count}",
     "words": "Parole nel nome",
     "args": "Con",
@@ -175,6 +201,21 @@
     "outside": "Questa richiesta ha letto qualcosa dall'esterno, come una pagina web o un'email. Assicurati di averlo richiesto tu stesso.",
     "no": "Rifiuta",
     "yes": "Consenti",
-    "ends": "Senza risposta, viene rifiutato dopo {minutes} minuti."
+    "ends": "Senza risposta, viene rifiutato dopo {minutes} minuti.",
+    "act": "Usare il tuo mouse e la tua tastiera",
+    "actHelp": "Preme, scrive e scorre nella finestra davanti, come faresti tu. Resta al computer: una banda in cima allo schermo indica quando lo fa e lo ferma in qualsiasi momento.",
+    "first": {
+      "press": "Prima preme",
+      "fill": "Prima scrive in",
+      "click": "Prima clicca su",
+      "type": "Prima scrive questo",
+      "keys": "Prima preme questi tasti",
+      "scroll": "Prima scorre"
+    }
+  },
+  "hands": {
+    "using": "Bragnan sta usando il tuo mouse e la tua tastiera",
+    "keys": "{host} · {keys} lo ferma anche",
+    "stop": "Ferma"
   }
 }

@@ -94,7 +94,7 @@
     "open": "Denne datamaskinen",
     "title": "Hva Bragnan kan gjøre på denne datamaskinen",
     "back": "Tilbake",
-    "intro": "Assistenten din på {host} kan åpne filer og starte programmer her, bare de du velger nedenfor. Ingen kan endre dette valget fra din Bragnan.",
+    "intro": "Assistenten din på {host} kan åpne filer, starte programmer, se skjermen din og bruke musen og tastaturet ditt her, bare det du velger nedenfor. Ingen kan endre dette valget fra din Bragnan.",
     "careful": "Den som tar kontroll over den Bragnan kan gjøre her det du tillater uten å bli spurt. Tillat bare det du trenger.",
     "on": "La den jobbe på denne datamaskinen",
     "off": "Slå av",
@@ -113,11 +113,16 @@
     "programsHelp": "Den starter disse programmene slik du gjør, og leser hva de svarer. Et program er ikke lagret i mappene dine: det kan åpne alt du kan åpne.",
     "noProgram": "Ingen program ennå.",
     "addProgram": "Legg til et program…",
+    "screen": "Skjerm",
+    "screenHelp": "Det tar et bilde av skjermen din og leser vinduet foran, for å hjelpe deg med det du har åpent. Ditt ja gjelder for én forespørsel, {minutes} minutter maksimalt. Vinduene til passordbehandlerne den kjenner er tildekket, og en låst skjerm viser ingenting.",
+    "screenMac": "Ikke på macOS ennå: macOS glemmer denne tillatelsen ved hver oppdatering av en app som ikke er signert.",
+    "screenWayland": "På dette systemet spør skrivebordet ditt deg også, én gang. Ingenting kan sees mens en passordbehandler kjører, fordi vinduet ikke kan tildekkes her.",
     "may": "Hva den kan gjøre",
     "read": "Kun lese",
     "write": "Lese og endre",
     "who": "Hvem spør deg",
     "asks": {
+      "off": "Ikke tillatt",
       "here": "Spør på denne datamaskinen",
       "app": "Spør i Bragnan",
       "never": "Ikke hver gang"
@@ -141,10 +146,22 @@
       "move": "Flytt eller gi nytt navn",
       "delete": "Legg i søpla",
       "run": "Start et program",
+      "look": "Se på skjermen",
       "rights": "Si hva som er tillatt",
+      "put_back": "Et annet program endret hva som er tillatt her: valget ditt ble satt tilbake",
       "stop": "Du stoppet alt",
       "start": "Du lot Bragnan jobbe igjen",
-      "other": "En ordre"
+      "other": "En ordre",
+      "act": "Mus og tastatur"
+    },
+    "acts": {
+      "press": "Trykk på «{name}»",
+      "click": "Klikk på «{name}»",
+      "fill": "Skriv i «{name}»",
+      "type": "Skriv en tekst",
+      "keys": "Trykk på {keys}",
+      "down": "Rull ned",
+      "up": "Rull opp"
     },
     "outcomes": {
       "done": "ferdig",
@@ -152,7 +169,13 @@
       "failed": "fungerte ikke",
       "refused": "avvist",
       "stopped": "stoppet"
-    }
+    },
+    "hands": "Mus og tastatur",
+    "handsHelp": "Den trykker på knapper, fyller ut felt og ruller i vinduet foran, for det du ber om. Du blir alltid spurt: ditt ja gjelder for én forespørsel, {minutes} minutter maks. Den stopper når du beveger musen. Den skriver aldri i et passordfelt, og holder seg unna passordbehandlere, terminaler, spørsmålene fra systemet og Bragnan selv.",
+    "handsFirst": "Tillat skjermen først: den bruker bare det den ser.",
+    "handsHere": "For skjermen stilles spørsmålet på denne datamaskinen. Det gjelder også dette: hvert trinn viser skjermen.",
+    "handsMac": "Ikke på macOS ennå: macOS glemmer denne tillatelsen ved hver oppdatering av en app som ikke er signert.",
+    "handsWayland": "På prøve på dette systemet: det trykker og fyller kun inn det programmer tilbyr til skjermlesere. Det kan verken flytte musen eller skrive fritt. Andre vinduer kan være over båndet som sier at Bragnan bruker datamaskinen din: ikonet ved klokken stopper det alltid."
   },
   "ask": {
     "title": "{host} ber om å gjøre noe på denne datamaskinen",
@@ -165,6 +188,9 @@
     "move": "Flytt eller gi nytt navn",
     "delete": "Legg i søpla",
     "run": "Start dette programmet",
+    "look": "Se skjermen din",
+    "lookHelp": "Den mottar et bilde av alt som vises nå. Lukk først det den ikke skal se.",
+    "holds": "Ditt ja gjelder for denne forespørselen, {minutes} minutter maksimalt.",
     "count": "Hvor mange: {count}",
     "words": "Ord i navnet",
     "args": "Med",
@@ -175,6 +201,21 @@
     "outside": "Denne forespørselen har lest noe utenfra, for eksempel en nettside eller en e-post. Forsikre deg om at du ba om dette selv.",
     "no": "Avvis",
     "yes": "Tillat",
-    "ends": "Uten svar blir det avvist etter {minutes} minutter."
+    "ends": "Uten svar blir det avvist etter {minutes} minutter.",
+    "act": "Bruk musen og tastaturet ditt",
+    "actHelp": "Den trykker, skriver og ruller i vinduet foran, slik du ville gjort. Hold deg ved datamaskinen: et felt øverst på skjermen sier når den gjør det, og stopper den når som helst.",
+    "first": {
+      "press": "Først trykker den",
+      "fill": "Først skriver den i",
+      "click": "Først klikker den på",
+      "type": "Først skriver den dette",
+      "keys": "Først trykker den disse tastene",
+      "scroll": "Først ruller den"
+    }
+  },
+  "hands": {
+    "using": "Bragnan bruker musen og tastaturet ditt",
+    "keys": "{host} · {keys} stopper den også",
+    "stop": "Stopp"
   }
 }
