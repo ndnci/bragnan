@@ -1763,7 +1763,13 @@
         "program_to_run": "Program att köra",
         "arguments": "Argument",
         "starts_in": "Startar i",
-        "for_minutes": "För denna förfrågan, högst i minuter"
+        "for_minutes": "För denna förfrågan, högst i minuter",
+        "first_press": "Tryck först på",
+        "first_fill": "Skriv först i",
+        "first_click": "Klicka först på",
+        "first_type": "Skriv först",
+        "first_keys": "Tryck först på dessa tangenter",
+        "first_scroll": "Scrolla först"
       },
       "oneByOne": "Svara en i taget",
       "together": "Svara alla på en gång ({count})",
@@ -4549,7 +4555,7 @@
   },
   "computers": {
     "title": "Mina datorer",
-    "intro": "Låt din assistent arbeta på din egen dator: öppna filer, sortera dem, starta program, se din skärm för att hjälpa dig. Du väljer vad den får göra på datorn själv, och ingen kan ändra det härifrån.",
+    "intro": "Låt din assistent arbeta på din egen dator: öppna filer, sortera dem, starta program, se din skärm för att hjälpa dig, och använda musen och tangentbordet åt dig. Du väljer vad den får göra på datorn själv, och ingen kan ändra det härifrån.",
     "none": "Ingen dator är ansluten.",
     "unnamed": "Dator utan namn",
     "connect": "Anslut en dator",
@@ -4580,6 +4586,10 @@
       "app": "frågar dig i Bragnan varje gång",
       "never": "frågar inte varje gång"
     },
+    "askOnce": {
+      "here": "frågar dig på datorn, en gång per förfrågan",
+      "app": "frågar dig i Bragnan, en gång per förfrågan"
+    },
     "disconnect": "Koppla från",
     "disconnectAsk": "Koppla från {name}? Det som pågår där stoppas, och din assistent kan inte längre nå den. Du kan ansluta den igen senare.",
     "disconnected": "{name} är frånkopplad.",
@@ -4598,7 +4608,17 @@
       "move": "Flytta eller byt namn",
       "delete": "Lägg i papperskorgen",
       "run": "Starta ett program",
-      "look": "Titta på skärmen"
+      "look": "Titta på skärmen",
+      "act": "Mus och tangentbord"
+    },
+    "acts": {
+      "press": "Tryck på ”{name}”",
+      "click": "Klicka på ”{name}”",
+      "fill": "Skriv i ”{name}”",
+      "type": "Skriv en text",
+      "keys": "Tryck på {keys}",
+      "down": "Rulla ned",
+      "up": "Rulla upp"
     },
     "outcomes": {
       "working": "Pågår",
@@ -4635,9 +4655,11 @@
     },
     "waysHelp": {
       "desktop": "Installera Bragnan-appen på den datorn och anslut den till din Bragnan. Öppna sedan ”Den här datorn” i appen och välj vad din assistent får göra där. Inget är tillåtet innan dess.",
-      "terminal": "För en server, eller en dator du använder från en terminal: programmet ”bragnan” gör det själv. Det öppnar filer och startar program, och ser inte skärmen. Skapa en kod och kör sedan kommandot som visas."
+      "terminal": "För en server, eller en dator som du använder från en terminal: programmet ”Bragnan” gör det ensamt. Det öppnar filer och startar program, och ser inte skärmen eller använder musen. Skapa en kod, kör sedan kommandot som visas."
     },
-    "connected": "Datorn är ansluten. Välj vad som är tillåtet på den, där."
+    "connected": "Datorn är ansluten. Välj vad som är tillåtet på den, där.",
+    "allowsHands": "Det får använda musen och tangentbordet",
+    "hands": "Mus och tangentbord"
   },
   "people": {
     "forMe": "Inbjudningar till dig",
@@ -9752,6 +9774,7 @@
       "propose_setting": "Föreslå en inställning",
       "teach_model": "Lär en liten modell en uppgift",
       "train_robot": "Träna en robot i en simulering",
+      "computer_act": "Använd min dators mus och tangentbord",
       "app_from_answer": "Skapa en app från ett svar",
       "app_page_apis": "Se API:erna som en app behöver",
       "app_page_connect": "Anslut en app till ett API"
@@ -9877,6 +9900,7 @@
       "propose_setting": "Visar dig ett kort med en ifylld inställning när en är i vägen för det du bad om; inget ändras innan du accepterar.",
       "teach_model": "Har exempel skrivna för att lära en liten modell en uppgift, och anger var var och en står.",
       "train_robot": "Har en simulerad robot som lär sig genom att försöka, och anger hur bra den klarar sig.",
+      "computer_act": "Trycker, skriver och scrollar på skärmen på din dator, när du har tillåtit det där.",
       "app_from_answer": "Gör om ett svar med inställningar eller knappar till en app som är din.",
       "app_page_apis": "Tittar på vilka API:er dina appar behöver, och vilka av dina anslutningar som passar.",
       "app_page_connect": "Väljer vilken av dina API-anslutningar en app går via."
@@ -10002,6 +10026,7 @@
       "propose_setting": "När något som är avstängt, inte inställt eller inställt för lågt hindrar den från att göra det du bad om, visar den ett kort under sitt svar med inställningen ifylld, värdet nu och det nya. Inget ändras förrän du accepterar, med samma kontroller som skärmen: ditt lösenord för känsliga saker, och själva skärmen, ifylld, när en nyckel behövs. Det som din roll inte täcker skickas till dina administratörer, om du vill. Den föreslår aldrig en nyckel, inte heller det som bestämmer vem som loggar in eller vems kod som är betrodd. Efter att ha läst en webbsida eller ett e-postmeddelande fyller den inte i någon adress och inget som ber om ett lösenord.",
       "teach_model": "Assistenten låter din huvudmodell skriva exemplen, vilket räknas i din användning, och meddelar dig när de kan läsas. Den kan inte läsa dem åt dig, välja tjänsten eller dess pris, eller skicka något: bara du gör det, på modellens sida.",
       "train_robot": "Roboten simuleras på denna server, i en verkstad utan internet, i {$robotMinutes} till {$robotMostMinutes} minuter, en i taget. Resultatet, en scen och en tabell med siffror, går till dina Filer. Den styr ingen riktig robot.",
+      "computer_act": "Använder musen och tangentbordet på din dator i fönstret framför, en sak i taget: tryck på en knapp, fyll i ett fält, skriv, tryck på tangenter, scrolla. Den tittar på skärmen efter varje. Endast om du har tillåtit det på den datorn. Den frågar alltid: ditt ja, på datorn eller i Bragnan, gäller för den förfrågan, {$computerLookMinutes} minuter som mest, och täcker allt den gör där för det. Vad du själv gjorde med dessa program, kan den också göra: skicka, köpa eller ta bort. Ett band på skärmen säger när den arbetar, och stoppar den; att flytta musen stoppar den också. Den skriver aldrig i ett lösenordsfält, och håller sig borta från de lösenordshanterare den känner till, terminaler, frågorna från ditt system och Bragnan själv.",
       "app_from_answer": "Behåller ett tidigare svar i konversationen som sidan i en app, ord för ord, när du ber om det. Det är ett utkast som bara du kan se: innan det installeras blir du tillfrågad, och dina nycklar finns aldrig i det.",
       "app_page_apis": "Listar API:erna som sidorna i dina installerade appar läser eller skickar till, vad de begär där, och dina anslutningar till samma API:er. Det ser aldrig dina nycklar och ändrar ingenting.",
       "app_page_connect": "Sätter upp en installerad app med en av dina egna anslutningar, endast till det API som appen skapades för. Du godkänner det först om du inte bestämt annat; din nyckel finns kvar i ditt valv, och du kan välja en annan anslutning på appens skärm."

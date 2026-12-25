@@ -1763,7 +1763,13 @@
         "program_to_run": "İşə salınacaq proqram",
         "arguments": "Arqumentlər",
         "starts_in": "Başlanğıc qovluğu",
-        "for_minutes": "Bu sorğu üçün, ən çoxu dəqiqə ilə"
+        "for_minutes": "Bu sorğu üçün, ən çoxu dəqiqə ilə",
+        "first_press": "Əvvəlcə, basın",
+        "first_fill": "Əvvəlcə, yazın",
+        "first_click": "Əvvəlcə, klikləyin",
+        "first_type": "Əvvəlcə, yazın",
+        "first_keys": "Əvvəlcə, bu düymələri basın",
+        "first_scroll": "Əvvəlcə, sürüşdürün"
       },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
@@ -4549,7 +4555,7 @@
   },
   "computers": {
     "title": "Kompüterlərim",
-    "intro": "Köməkçinizin öz kompüterinizdə işləməsinə icazə verin: faylları açmaq, onları çeşidləmək, proqramları işə salmaq, sizə kömək etmək üçün ekranınızı görmək. Siz onun kompüterdə nə edə biləcəyini seçirsiniz və heç kim bunu buradan dəyişə bilməz.",
+    "intro": "Köməkçinizin öz kompüterinizdə işləməsinə icazə verin: faylları açmaq, onları çeşidləmək, proqramları işə salmaq, sizə kömək etmək üçün ekranınızı görmək və siçan və klaviaturadan sizin üçün istifadə etmək. Siz onun kompüterdə nə edə biləcəyini seçirsiniz və heç kim bunu buradan dəyişə bilməz.",
     "none": "Heç bir kompüter qoşulmayıb.",
     "unnamed": "Adsız kompüter",
     "connect": "Kompüteri qoşun",
@@ -4580,6 +4586,10 @@
       "app": "hər dəfə Bragnanda sizdən soruşur",
       "never": "hər dəfə soruşmur"
     },
+    "askOnce": {
+      "here": "sizdən kompüterdə, hər sorğu üçün bir dəfə soruşur",
+      "app": "sizdən Bragnanda, hər sorğu üçün bir dəfə soruşur"
+    },
     "disconnect": "Əlaqəni kəs",
     "disconnectAsk": "{name} ilə əlaqəni kəssin? Orada davam edən işlər dayanacaq və köməkçiniz artıq ona çata bilməyəcək. Daha sonra yenidən qoşa bilərsiniz.",
     "disconnected": "{name} ilə əlaqə kəsildi.",
@@ -4598,7 +4608,17 @@
       "move": "Köçür və ya adını dəyiş",
       "delete": "Zibil qutusuna at",
       "run": "Proqramı işə sal",
-      "look": "Ekrana baxın"
+      "look": "Ekrana baxın",
+      "act": "Siçan və klaviatura"
+    },
+    "acts": {
+      "press": "“{name}” düyməsini bas",
+      "click": "“{name}” üzərinə kliklə",
+      "fill": "“{name}” sahəsinə yaz",
+      "type": "Mətn yaz",
+      "keys": "{keys} düymələrini bas",
+      "down": "Aşağı sürüşdür",
+      "up": "Yuxarı sürüşdür"
     },
     "outcomes": {
       "working": "Davam edir",
@@ -4635,9 +4655,11 @@
     },
     "waysHelp": {
       "desktop": "Həmin kompüterə Bragnan tətbiqini quraşdırın və onu Bragnan hesabınıza qoşun. Sonra tətbiqdə 'Bu kompüter' bölməsini açın və köməkçinizin nə edə biləcəyini seçin. Bundan əvvəl heç nəyə icazə verilmir.",
-      "terminal": "Server və ya terminaldan istifadə etdiyiniz kompüter üçün: 'bragnan' proqramı təkbaşına işləyir. Faylları açır, proqramları işə salır və ekranı görmür. Bir kod yaradın, sonra göstərilən əmri işə salın."
+      "terminal": "Server və ya terminaldan istifadə etdiyiniz kompüter üçün: 'bragnan' proqramı təkbaşına işləyir. Faylları açır, proqramları işə salır və ekranı görmür, siçandan da istifadə etmir. Bir kod yaradın, sonra göstərilən əmri işə salın."
     },
-    "connected": "Kompüter qoşulub. Orada nəyə icazə verildiyini seçin."
+    "connected": "Kompüter qoşulub. Orada nəyə icazə verildiyini seçin.",
+    "allowsHands": "Siçan və klaviaturadan istifadə edə bilər",
+    "hands": "Siçan və klaviatura"
   },
   "people": {
     "forMe": "Sizin üçün dəvətlər",
@@ -9752,6 +9774,7 @@
       "propose_setting": "Parametr təklif et",
       "teach_model": "Kiçik bir modelə tapşırıq öyrət",
       "train_robot": "Simulyasiyada robot öyrət",
+      "computer_act": "Kompüterimin siçan və klaviaturasından istifadə edin",
       "app_from_answer": "Cavabdan tətbiq yarat",
       "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
       "app_page_connect": "Tətbiqi API-yə qoş"
@@ -9877,6 +9900,7 @@
       "propose_setting": "Sizə sorğunuzun qarşısında olan bir parametr doldurulmuş kart göstərir; qəbul etməzdən əvvəl heç nə dəyişmir.",
       "teach_model": "Kiçik bir modelə bir tapşırığı öyrətmək üçün yazılmış nümunələr var və hər birinin harada olduğunu göstərir.",
       "train_robot": "Simulyasiya edilmiş bir robotun sınaqla öyrənməsini təmin edir və nə qədər yaxşı iş gördüyünü göstərir.",
+      "computer_act": "Kompüterinizin ekranında basır, yazır və sürüşdürür, siz ona icazə verdikdə.",
       "app_from_answer": "Parametrləri və ya düymələri olan cavabı sizin tətbiqinizə çevirir.",
       "app_page_apis": "Tətbiqlərinizin hansı API-lərə ehtiyacı olduğuna və hansı əlaqələrinizin uyğun olduğuna baxır.",
       "app_page_connect": "Tətbiqin hansı API əlaqənizdən keçdiyini seçir."
@@ -10002,6 +10026,7 @@
       "propose_setting": "Bir şey söndürüldükdə, qurulmadıqda və ya çox aşağı qurulduqda, sorğunuzu yerinə yetirməsinə mane olur, cavabının altında parametr doldurulmuş, indiki dəyər və yeni dəyər olan bir kart göstərir. Qəbul edənə qədər heç nə dəyişmir, ekranla eyni yoxlamalarla: həssas şeylər üçün şifrəniz və açar lazım olduqda doldurulmuş ekranın özü. Rolunuzun əhatə etmədiyi şeylər, istəsəniz, administratorlarınıza göndərilir. Heç vaxt açar, kimin daxil olduğunu və ya kimin kodunun etibarlı olduğunu müəyyən edən şeyi təklif etmir. Veb səhifə və ya e-poçt oxuduqdan sonra heç bir ünvan və şifrə tələb edən heç bir şey doldurmur.",
       "teach_model": "Köməkçi əsas modelinizə nümunələri yazdırır, bu da istifadənizə daxildir və nə vaxt oxuna biləcəyini bildirir. O, sizin üçün nümunələri oxuya, xidməti və ya onun qiymətini seçə və ya heç nə göndərə bilməz: bunları yalnız siz, modelin səhifəsində edirsiniz.",
       "train_robot": "Robot bu serverdə, interneti olmayan bir emalatxanada, bir dəfəyə {$robotMinutes}-dən {$robotMostMinutes} dəqiqəyə qədər simulyasiya olunur. Nəticə, bir səhnə və rəqəmlər cədvəli, Fayllarınıza gedir. Heç bir real robotu idarə etmir.",
+      "computer_act": "Kompüterinizin siçan və klaviaturasından qarşınızdakı pəncərədə istifadə edir, bir anda bir şey: düymə basmaq, sahə doldurmaq, yazmaq, düymələrə basmaq, sürüşdürmək. Hər birindən sonra ekrana baxır. Yalnız siz ona həmin kompüterdə icazə verdikdə. Həmişə soruşur: sizin təsdiqiniz, kompüterdə və ya Bragnanda, bu sorğu üçün ən çox {$computerLookMinutes} dəqiqə etibarlıdır və bunun üçün orada etdiyi hər şeyi əhatə edir. Bu tətbiqlərlə özünüzün etdiklərinizi, o da edə bilər: göndərmək, almaq və ya silmək. Ekrandakı bir zolaq işlədiyini göstərir və onu dayandırır; siçanı hərəkət etdirmək də onu dayandırır. Heç vaxt şifrə sahəsinə yazmır və tanıdığı şifrə menecerlərindən, terminallardan, sisteminizin suallarından və Bragnanın özündən kənarda qalır.",
       "app_from_answer": "İstədiyiniz zaman söhbətin əvvəlki cavabını söz-söz tətbiqin səhifəsi kimi saxlayır. Bu, yalnız sizin görə biləcəyiniz qaralamadır: quraşdırmazdan əvvəl sizdən icazə istənilir və açarlarınız heç vaxt orada olmur.",
       "app_page_apis": "Quraşdırılmış tətbiqlərinizin səhifələrinin oxuduğu və ya göndərdiyi API-ləri, onlardan nə tələb etdiklərini və eyni API-lərə olan əlaqələrinizi sadalayır. Açarlarınızı heç vaxt görmür və heç nəyi dəyişmir.",
       "app_page_connect": "Quraşdırılmış tətbiqi öz əlaqələrinizdən biri ilə, yalnız həmin tətbiqin yaradıldığı API üçün qurur. Başqa cür qərar verməmisinizsə, əvvəlcə siz təsdiq edirsiniz; açarınız anbarınızda qalır və tətbiqin ekranında başqa əlaqə seçə bilərsiniz."

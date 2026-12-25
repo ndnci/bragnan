@@ -1,15 +1,19 @@
 //! Windows: the screen with xcap, the words of a window with UI Automation. Both may wait for another program:
 //! never on a thread that serves the app.
 
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
 use std::time::{Duration, Instant};
 
 use bragnan_computer::answer::Failed;
 use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System};
-use uiautomation::patterns::{UITextPattern, UIValuePattern};
-use uiautomation::types::{ControlType, Handle};
+use uiautomation::inputs::Mouse;
+use uiautomation::patterns::{UIInvokePattern, UITextPattern, UITogglePattern, UIValuePattern};
+use uiautomation::types::{ControlType, Handle, Point};
 use uiautomation::{UIAutomation, UIElement, UITreeWalker};
 
-use super::{Area, Seen, Shown, THINGS, Thing, WORDS};
+use super::hands::{Hands, Target, typed_in, writes};
+use super::{Area, Last, Seen, Shown, THINGS, Thing, WORDS};
 
 /// A window with thousands of things does not hold the look longer than this.
 const LONG: Duration = Duration::from_secs(3);
@@ -76,6 +80,8 @@ fn everything(programs: &Programs) -> uiautomation::Result<Vec<Shown>> {
                     width,
                     height,
                 },
+                loose: true,
+                ..Shown::default()
             });
         }
         next = walker.get_next_sibling(&w).ok();
@@ -83,7 +89,7 @@ fn everything(programs: &Programs) -> uiautomation::Result<Vec<Shown>> {
     Ok(all)
 }
 
-/// Those that show, the front one first, with the front one itself.
+/// Those that show, from the highest to the lowest, with the one the person works in.
 fn windows(programs: &Programs) -> Result<(Vec<Shown>, Option<xcap::Window>), Failed> {
     let mut all: Vec<(i32, Shown, xcap::Window)> = Vec::new();
     for w in xcap::Window::all().map_err(system)? {
@@ -101,10 +107,12 @@ fn windows(programs: &Programs) -> Result<(Vec<Shown>, Option<xcap::Window>), Fa
         all.push((
             w.z().unwrap_or(0),
             Shown {
+                id: w.id().map(u64::from).unwrap_or_default(),
                 app,
                 file,
                 title,
                 area,
+                ..Shown::default()
             },
             w,
         ));
@@ -115,11 +123,10 @@ fn windows(programs: &Programs) -> Result<(Vec<Shown>, Option<xcap::Window>), Fa
         .iter()
         .position(|(_, _, w)| w.is_focused().unwrap_or(false))
         .or_else(|| all.iter().position(|(_, s, _)| !s.title.is_empty()));
-    if let Some(front) = front {
-        let it = all.remove(front);
-        all.insert(0, it);
-    }
-    let first = front.and(all.first()).map(|(_, _, w)| w.clone());
+    let first = front.and_then(|at| all.get_mut(at)).map(|(_, shown, w)| {
+        shown.active = true;
+        w.clone()
+    });
     Ok((all.into_iter().map(|(_, s, _)| s).collect(), first))
 }
 
@@ -153,7 +160,7 @@ pub fn look() -> Result<Seen, Failed> {
     also.extend(after);
     also.extend(everything(&programs).map_err(system)?);
     let (things, more) = match front.as_ref().and_then(|w| w.id().ok()) {
-        Some(id) if !before.first().is_some_and(Shown::secret) => things(id).unwrap_or_default(),
+        Some(id) if !before.iter().any(|w| w.active && w.secret()) => things(id).unwrap_or_default(),
         _ => Default::default(),
     };
     // Locked meanwhile: what was read may be behind the lock.
@@ -167,6 +174,7 @@ pub fn look() -> Result<Seen, Failed> {
         also,
         things,
         more,
+        pointer: pointer(),
     })
 }
 
@@ -202,9 +210,10 @@ impl Walk {
 fn thing(element: &UIElement) -> Option<Thing> {
     let name = element.get_name().unwrap_or_default();
     let kind = element.get_control_type().ok()?;
+    let secret = element.is_password().unwrap_or(kind == ControlType::Edit);
     let holds = match kind {
         ControlType::Edit | ControlType::ComboBox | ControlType::Spinner | ControlType::Document
-            if !element.is_password().unwrap_or(true) =>
+            if !secret =>
         {
             held(element)
         }
@@ -221,13 +230,18 @@ fn thing(element: &UIElement) -> Option<Thing> {
         )
     });
     Some(Thing {
-        kind: element
-            .get_localized_control_type()
-            .unwrap_or_else(|_| format!("{kind:?}")),
+        kind: called(element, kind),
         name,
         holds,
         middle,
+        secret,
     })
+}
+
+fn called(element: &UIElement, kind: ControlType) -> String {
+    element
+        .get_localized_control_type()
+        .unwrap_or_else(|_| format!("{kind:?}"))
 }
 
 fn held(element: &UIElement) -> Option<String> {
@@ -253,4 +267,161 @@ fn things(window: u32) -> uiautomation::Result<(Vec<Thing>, bool)> {
     };
     walk.walk(&root, 0);
     Ok((walk.things, walk.more))
+}
+
+// ── The mouse and the keyboard ──────────────────────────────────────────────
+
+fn pointer() -> Option<(i32, i32)> {
+    let at = Mouse::get_cursor_pos().ok()?;
+    Some((at.get_x(), at.get_y()))
+}
+
+/// What is there now, for what is done to compare it each time.
+pub struct Eyes;
+
+impl Eyes {
+    /// With the menus and panels, when `all`: they are those that are not among the windows, and are smaller than a
+    /// screen, which the desktop itself is not.
+    pub fn windows(&self, all: bool) -> Result<Vec<Shown>, Failed> {
+        let programs = Programs::now()?;
+        let (there, _) = windows(&programs)?;
+        if !all {
+            return Ok(there);
+        }
+        let monitors = xcap::Monitor::all().map_err(system)?;
+        let whole = |w: &Shown| {
+            monitors.iter().any(|m| {
+                let size = m.width().and_then(|width| Ok((width, m.height()?)));
+                size.is_ok_and(|(width, height)| w.area.width >= width && w.area.height >= height)
+            })
+        };
+        let known = |w: &Shown| there.iter().any(|t| t.title == w.title && t.file == w.file);
+        let mut seen = everything(&programs).map_err(system)?;
+        seen.retain(|w| !known(w) && !whole(w));
+        seen.extend(there);
+        Ok(seen)
+    }
+
+    pub fn pointer(&self) -> Option<(i32, i32)> {
+        pointer()
+    }
+}
+
+pub async fn act(last: Last, target: Target, stopped: Arc<AtomicBool>) -> Result<(), Failed> {
+    tokio::task::spawn_blocking(move || done(last, target, stopped))
+        .await
+        .map_err(system)?
+}
+
+fn done(last: Last, target: Target, stopped: Arc<AtomicBool>) -> Result<(), Failed> {
+    let programs = Programs::now()?;
+    if locked(&programs, &windows(&programs)?.0) {
+        return Err(Failed::Locked);
+    }
+    let mut hands = Hands::new(last, Eyes, stopped)?;
+    let automation = UIAutomation::new().map_err(system)?;
+    match target {
+        Target::Thing(thing, None) => press(&automation, &mut hands, &thing)?,
+        Target::Thing(thing, Some(text)) => fill(&automation, &mut hands, &thing, &text)?,
+        Target::Point { at, double, right } => hands.click(at, double, right)?,
+        Target::Wheel { at, turns } => hands.wheel(at, turns)?,
+        Target::Text(text) => write(&automation, &mut hands, &text)?,
+        Target::Keys(keys) => {
+            focus(&automation, writes(&keys))?;
+            hands.keys(&keys)?;
+        }
+    }
+    hands.ends()
+}
+
+/// What was seen, where it was: what is under a point may be the picture or the words inside a button, and the button
+/// is around them. Anything else there is not what the order names.
+fn again(automation: &UIAutomation, thing: &Thing) -> Result<(UIElement, (i32, i32)), Failed> {
+    let (x, y) = thing.middle.ok_or(Failed::Changed)?;
+    let walker = automation.get_control_view_walker().map_err(system)?;
+    let mut next = automation.element_from_point(Point::new(x, y)).ok();
+    for _ in 0..DEEP {
+        let Some(element) = next else { break };
+        if element.is_password().unwrap_or(true) {
+            return Err(Failed::Password);
+        }
+        let same = element.get_name().unwrap_or_default() == thing.name
+            && element
+                .get_control_type()
+                .is_ok_and(|kind| called(&element, kind) == thing.kind);
+        if same {
+            return Ok((element, (x, y)));
+        }
+        next = walker.get_parent(&element).ok();
+    }
+    Err(Failed::Changed)
+}
+
+fn press(automation: &UIAutomation, hands: &mut Hands, thing: &Thing) -> Result<(), Failed> {
+    let (element, at) = again(automation, thing)?;
+    if let Ok(button) = element.get_pattern::<UIInvokePattern>() {
+        hands.go(Some(at))?;
+        if button.invoke().is_ok() {
+            return Ok(());
+        }
+    } else if let Ok(switch) = element.get_pattern::<UITogglePattern>() {
+        hands.go(Some(at))?;
+        if switch.toggle().is_ok() {
+            return Ok(());
+        }
+    }
+    hands.click(at, false, false)
+}
+
+fn fill(automation: &UIAutomation, hands: &mut Hands, thing: &Thing, text: &str) -> Result<(), Failed> {
+    let (element, at) = again(automation, thing)?;
+    hands.go(Some(at))?;
+    let set = element
+        .get_pattern::<UIValuePattern>()
+        .and_then(|p| p.set_value(text));
+    if set.is_ok() {
+        return Ok(());
+    }
+    element.set_focus().map_err(system)?;
+    focus(automation, true)?;
+    hands.empty()?;
+    write(automation, hands, text)
+}
+
+/// What has the focus may be written in, or gets no more than an order.
+fn focus(automation: &UIAutomation, writes: bool) -> Result<Option<UIElement>, Failed> {
+    // A window that has it itself does not say which of its fields will get what is typed.
+    let says = |e: &UIElement| {
+        e.get_control_type()
+            .is_ok_and(|k| !matches!(k, ControlType::Window | ControlType::Pane))
+    };
+    let element = automation.get_focused_element().ok().filter(says);
+    let thing = element.as_ref().map(|e| Thing {
+        // Its class names a terminal in every language.
+        kind: format!(
+            "{} {}",
+            e.get_classname().unwrap_or_default(),
+            e.get_localized_control_type().unwrap_or_default()
+        ),
+        secret: e.is_password().unwrap_or(true),
+        ..Thing::default()
+    });
+    typed_in(thing.as_ref(), writes)?;
+    Ok(element)
+}
+
+/// Line after line: an Enter may lead to another field, or another page, where a password is asked.
+fn write(automation: &UIAutomation, hands: &mut Hands, text: &str) -> Result<(), Failed> {
+    let into = focus(automation, true)?.ok_or(Failed::Unsure)?;
+    for (n, line) in text.split('\n').enumerate() {
+        if n > 0 {
+            hands.enter()?;
+            let now = focus(automation, true)?.ok_or(Failed::Unsure)?;
+            if !automation.compare_elements(&into, &now).unwrap_or(false) {
+                return Err(Failed::Changed);
+            }
+        }
+        hands.write(line)?;
+    }
+    Ok(())
 }

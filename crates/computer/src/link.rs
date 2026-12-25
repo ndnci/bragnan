@@ -118,6 +118,8 @@ impl Tells {
             "version": self.version,
             "rights": says.rights,
             "paused": says.paused,
+            // Said once, before the first order is received.
+            "starts": self.last.is_none(),
         });
         self.client.put("/api/v1/computer", &body).await?;
         self.last = Some(says);

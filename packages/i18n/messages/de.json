@@ -1763,7 +1763,13 @@
         "program_to_run": "Programm zum Ausführen",
         "arguments": "Argumente",
         "starts_in": "Startet in",
-        "for_minutes": "Für diese Anfrage, höchstens in Minuten"
+        "for_minutes": "Für diese Anfrage, höchstens in Minuten",
+        "first_press": "Zuerst drücken",
+        "first_fill": "Zuerst eingeben",
+        "first_click": "Zuerst klicken",
+        "first_type": "Zuerst schreiben",
+        "first_keys": "Zuerst diese Tasten drücken",
+        "first_scroll": "Zuerst scrollen"
       },
       "oneByOne": "Eins nach dem anderen beantworten",
       "together": "Alle auf einmal beantworten ({count})",
@@ -4549,7 +4555,7 @@
   },
   "computers": {
     "title": "Meine Computer",
-    "intro": "Lass deinen Assistenten auf deinem eigenen Computer arbeiten: Dateien öffnen, sortieren, Programme starten, deinen Bildschirm sehen, um dir zu helfen. Du wählst, was es auf dem Computer selbst tun darf, und niemand kann das von hier aus ändern.",
+    "intro": "Lass deinen Assistenten auf deinem eigenen Computer arbeiten: Dateien öffnen, sortieren, Programme starten, deinen Bildschirm sehen, um dir zu helfen, und Maus und Tastatur für dich bedienen. Du bestimmst, was er auf dem Computer selbst tun darf, und niemand kann das von hier aus ändern.",
     "none": "Kein Computer ist verbunden.",
     "unnamed": "Computer ohne Namen",
     "connect": "Computer verbinden",
@@ -4580,6 +4586,10 @@
       "app": "fragt dich jedes Mal in Bragnan",
       "never": "fragt nicht jedes Mal"
     },
+    "askOnce": {
+      "here": "fragt dich auf dem Computer, einmal pro Anfrage",
+      "app": "fragt dich in Bragnan, einmal pro Anfrage"
+    },
     "disconnect": "Trennen",
     "disconnectAsk": "{name} trennen? Was dort läuft, wird gestoppt, und dein Assistent kann nicht mehr darauf zugreifen. Du kannst es später wieder verbinden.",
     "disconnected": "{name} ist getrennt.",
@@ -4598,7 +4608,17 @@
       "move": "Verschieben oder umbenennen",
       "delete": "In den Papierkorb legen",
       "run": "Programm starten",
-      "look": "Auf den Bildschirm geschaut"
+      "look": "Auf den Bildschirm geschaut",
+      "act": "Maus und Tastatur"
+    },
+    "acts": {
+      "press": "„{name}“ drücken",
+      "click": "Auf „{name}“ klicken",
+      "fill": "In „{name}“ schreiben",
+      "type": "Einen Text schreiben",
+      "keys": "{keys} drücken",
+      "down": "Nach unten scrollen",
+      "up": "Nach oben scrollen"
     },
     "outcomes": {
       "working": "In Bearbeitung",
@@ -4635,9 +4655,11 @@
     },
     "waysHelp": {
       "desktop": "Installiere die Bragnan-App auf dem Computer und verbinde sie mit deinem Bragnan. Öffne dann in der App „Dieser Computer“ und wähle, was dein Assistent dort tun darf. Vorher ist nichts erlaubt.",
-      "terminal": "Für einen Server oder einen Computer, den du über ein Terminal nutzt: Das Programm „bragnan“ erledigt alles allein. Es öffnet Dateien und startet Programme und sieht den Bildschirm nicht. Erstelle einen Code und führe dann den angezeigten Befehl aus."
+      "terminal": "Für einen Server oder einen Computer, den du über ein Terminal nutzt: Das Programm „bragnan“ erledigt alles allein. Es öffnet Dateien und startet Programme, sieht aber nicht den Bildschirm und verwendet keine Maus. Erstelle einen Code und führe dann den angezeigten Befehl aus."
     },
-    "connected": "Der Computer ist verbunden. Wähle dort, was darauf erlaubt ist."
+    "connected": "Der Computer ist verbunden. Wähle dort, was darauf erlaubt ist.",
+    "allowsHands": "Es darf die Maus und die Tastatur verwenden",
+    "hands": "Maus und Tastatur"
   },
   "people": {
     "forMe": "Einladungen für dich",
@@ -9752,6 +9774,7 @@
       "propose_setting": "Einstellung vorschlagen",
       "teach_model": "Einem kleinen Modell eine Aufgabe beibringen",
       "train_robot": "Einen Roboter in einer Simulation trainieren",
+      "computer_act": "Maus und Tastatur meines Computers verwenden",
       "app_from_answer": "App aus einer Antwort erstellen",
       "app_page_apis": "APIs anzeigen, die eine App benötigt",
       "app_page_connect": "App mit einer API verbinden"
@@ -9877,6 +9900,7 @@
       "propose_setting": "Zeigt dir eine Karte mit einer ausgefüllten Einstellung, wenn eine im Weg dessen ist, was du angefragt hast; nichts ändert sich, bevor du akzeptierst.",
       "teach_model": "Lässt Beispiele schreiben, um einem kleinen Modell eine Aufgabe beizubringen, und zeigt, wo jedes steht.",
       "train_robot": "Lässt einen simulierten Roboter durch Versuche lernen und zeigt, wie gut er abschneidet.",
+      "computer_act": "Drückt, schreibt und scrollt auf dem Bildschirm Ihres Computers, wenn Sie es dort erlaubt haben.",
       "app_from_answer": "Verwandelt eine Antwort mit Einstellungen oder Schaltflächen in eine eigene App.",
       "app_page_apis": "Prüft, welche APIs deine Apps benötigen und welche deiner Verbindungen passen.",
       "app_page_connect": "Wählt, über welche deiner API-Verbindungen eine App läuft."
@@ -10002,6 +10026,7 @@
       "propose_setting": "Wenn etwas ausgeschaltet, nicht eingerichtet oder zu niedrig eingestellt ist und es daran hindert, das zu tun, was du angefragt hast, zeigt es unter seiner Antwort eine Karte mit der ausgefüllten Einstellung, dem aktuellen Wert und dem neuen Wert. Nichts ändert sich, bis du akzeptierst, mit denselben Prüfungen wie auf dem Bildschirm: dein Passwort für sensible Dinge und der Bildschirm selbst, ausgefüllt, wenn ein Schlüssel benötigt wird. Was deine Rolle nicht abdeckt, wird an deine Administratoren gesendet, wenn du möchtest. Es schlägt niemals einen Schlüssel vor, noch etwas, das entscheidet, wer sich anmeldet oder wessen Code vertraut wird. Nach dem Lesen einer Webseite oder einer E-Mail füllt es keine Adresse und nichts, das nach einem Passwort fragt, aus.",
       "teach_model": "Der Assistent lässt dein Hauptmodell die Beispiele schreiben, was in deine Nutzung einfließt, und teilt dir mit, wann sie gelesen werden können. Er kann sie nicht für dich lesen, den Dienst oder dessen Preis auswählen oder etwas senden: Nur du tust das, auf der Seite des Modells.",
       "train_robot": "Der Roboter wird auf diesem Server in einer Werkstatt ohne Internet simuliert, für {$robotMinutes} bis {$robotMostMinutes} Minuten, jeweils einer. Das Ergebnis, eine Szene und eine Zahlentabelle, geht in deine Files. Er steuert keinen echten Roboter.",
+      "computer_act": "Verwendet die Maus und die Tastatur Ihres Computers im vorderen Fenster, eine Sache nach der anderen: einen Knopf drücken, ein Feld ausfüllen, schreiben, Tasten drücken, scrollen. Es schaut nach jedem Schritt auf den Bildschirm. Nur wenn Sie es auf diesem Computer erlaubt haben. Es fragt immer: Ihre Zustimmung, auf dem Computer oder in Bragnan, gilt für diese Anfrage, höchstens {$computerLookMinutes} Minuten, und deckt alles ab, was es dort dafür tut. Was Sie selbst mit diesen Programmen gemacht haben, kann es auch tun: senden, kaufen oder löschen. Ein Band auf dem Bildschirm zeigt an, wann es arbeitet, und stoppt es; das Bewegen der Maus stoppt es ebenfalls. Es schreibt nie in ein Passwortfeld und hält sich von den ihm bekannten Passwortmanagern, Terminals, den Fragen Ihres Systems und Bragnan selbst fern.",
       "app_from_answer": "Behält eine frühere Antwort des Gesprächs Wort für Wort als Seite einer App, wenn du darum bittest. Es ist ein Entwurf, den nur du siehst: Vor der Installation wirst du gefragt, und deine Schlüssel sind nie darin.",
       "app_page_apis": "Listet die APIs auf, die die Seiten deiner installierten Apps lesen oder an die sie senden, was sie dort abfragen, und deine Verbindungen zu denselben APIs. Es sieht deine Schlüssel nie und ändert nichts.",
       "app_page_connect": "Richtet eine installierte App mit einer deiner eigenen Verbindungen ein, nur zu der API, für die diese App erstellt wurde. Du gibst es zuerst frei, es sei denn, du hast anders entschieden; dein Schlüssel bleibt in deinem Tresor, und du kannst auf dem Bildschirm der App eine andere Verbindung wählen."

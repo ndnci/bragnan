@@ -86,6 +86,209 @@ pub enum What {
     },
     /// A picture of the screen, and the words of its front window.
     Look {},
+    /// One thing done with the mouse or the keyboard, on what the last look of the same request showed.
+    Act {
+        act: Act,
+    },
+}
+
+/// Each one names what it is done on, as the last look told it: this computer compares, and does nothing when what
+/// is there is not that any more.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "act", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Act {
+    /// A button, a link, a box: by its number and its name.
+    Press { item: u32, name: String },
+    /// Writes in a field, in the place of what it holds.
+    Fill { item: u32, name: String, text: String },
+    /// A place of the picture, for what has no number. `name` says what is there, for the person.
+    Click {
+        x: i32,
+        y: i32,
+        name: String,
+        #[serde(default)]
+        double: bool,
+        #[serde(default)]
+        right: bool,
+    },
+    /// Writes where the cursor is.
+    Type { text: String },
+    /// Keys pressed together, such as `ctrl+s`.
+    Keys { keys: String },
+    /// Turns the wheel over a place of the picture: down, or up when it is negative.
+    Scroll { x: i32, y: i32, turns: i32 },
+}
+
+/// The longest text that is written at once: what is compared before it stays true while it is written.
+pub const TYPED: usize = 2000;
+/// The longest name of something on the screen, as an order repeats it.
+const NAMED: usize = 400;
+/// The most turns of the wheel.
+const TURNS: i32 = 30;
+
+impl Act {
+    fn sound(&self) -> bool {
+        // A new line in a name would look like another line of the journal; in a text, it is one.
+        let named = |n: &str| n.len() <= NAMED && !n.chars().any(char::is_control);
+        let typed = |t: &str| {
+            !t.is_empty()
+                && t.chars().count() <= TYPED
+                // Not a tab: it goes to the next field, which may be one for a password.
+                && !t.chars().any(|c| c.is_control() && c != '\n')
+        };
+        match self {
+            Self::Press { name, .. } | Self::Click { name, .. } => named(name),
+            Self::Fill { name, text, .. } => named(name) && (text.is_empty() || typed(text)),
+            Self::Type { text } => typed(text),
+            Self::Keys { keys } => Keys::read(keys).is_some(),
+            Self::Scroll { turns, .. } => *turns != 0 && turns.abs() <= TURNS,
+        }
+    }
+
+    /// One word for it, that each program has a text for.
+    pub fn word(&self) -> &'static str {
+        match self {
+            Self::Press { .. } => "press",
+            Self::Fill { .. } => "fill",
+            Self::Click { .. } => "click",
+            Self::Type { .. } => "type",
+            Self::Keys { .. } => "keys",
+            Self::Scroll { .. } => "scroll",
+        }
+    }
+
+    /// What it is done on.
+    pub fn on(&self) -> &str {
+        match self {
+            Self::Press { name, .. } | Self::Click { name, .. } | Self::Fill { name, .. } => name,
+            Self::Keys { keys } => keys,
+            Self::Scroll { turns, .. } if *turns > 0 => "↓",
+            Self::Scroll { .. } => "↑",
+            Self::Type { .. } => "",
+        }
+    }
+
+    /// What it writes.
+    pub fn text(&self) -> Option<&str> {
+        match self {
+            Self::Fill { text, .. } | Self::Type { text } => Some(text),
+            _ => None,
+        }
+    }
+
+    /// What is done, never the text that is written.
+    fn line(&self) -> String {
+        match self {
+            Self::Press { name, .. } => format!("press {name:?}"),
+            Self::Fill { name, text, .. } => {
+                format!("write {} characters in {name:?}", text.chars().count())
+            }
+            Self::Click { x, y, name, .. } => format!("click {name:?} at {x},{y}"),
+            Self::Type { text } => format!("write {} characters", text.chars().count()),
+            Self::Keys { keys } => format!("keys {keys}"),
+            Self::Scroll { turns, .. } => format!("scroll {}", if *turns > 0 { "down" } else { "up" }),
+        }
+    }
+}
+
+/// Keys pressed together.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Keys {
+    pub ctrl: bool,
+    pub alt: bool,
+    pub shift: bool,
+    pub key: Key,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Key {
+    Char(char),
+    Function(u8),
+    Named(Named),
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Named {
+    Enter,
+    Tab,
+    Escape,
+    Space,
+    Backspace,
+    Delete,
+    Home,
+    End,
+    PageUp,
+    PageDown,
+    Up,
+    Down,
+    Left,
+    Right,
+}
+
+impl Keys {
+    /// Only what works inside a window. What reaches the system itself is refused: the key of the system's menu, the
+    /// ones that open a terminal or a box to run a program, that change the session or that end it.
+    pub fn read(text: &str) -> Option<Self> {
+        let mut keys = Self {
+            ctrl: false,
+            alt: false,
+            shift: false,
+            key: Key::Char(' '),
+        };
+        let mut parts: Vec<&str> = text.split('+').collect();
+        let last = parts.pop()?;
+        for part in parts {
+            let held = match part {
+                "ctrl" => &mut keys.ctrl,
+                "alt" => &mut keys.alt,
+                "shift" => &mut keys.shift,
+                _ => return None,
+            };
+            if std::mem::replace(held, true) {
+                return None;
+            }
+        }
+        keys.key = match last {
+            "enter" => Key::Named(Named::Enter),
+            "tab" => Key::Named(Named::Tab),
+            "escape" => Key::Named(Named::Escape),
+            "space" => Key::Named(Named::Space),
+            "backspace" => Key::Named(Named::Backspace),
+            "delete" => Key::Named(Named::Delete),
+            "home" => Key::Named(Named::Home),
+            "end" => Key::Named(Named::End),
+            "pageup" => Key::Named(Named::PageUp),
+            "pagedown" => Key::Named(Named::PageDown),
+            "up" => Key::Named(Named::Up),
+            "down" => Key::Named(Named::Down),
+            "left" => Key::Named(Named::Left),
+            "right" => Key::Named(Named::Right),
+            other => {
+                let mut chars = other.chars();
+                match (chars.next()?, chars.next()) {
+                    (c, None) if c.is_ascii_lowercase() || c.is_ascii_digit() => Key::Char(c),
+                    ('f', Some(_)) => {
+                        let n: u8 = other.get(1..)?.parse().ok()?;
+                        (1..=12).contains(&n).then_some(Key::Function(n))?
+                    }
+                    _ => return None,
+                }
+            }
+        };
+        // A character alone is a text to write, not keys.
+        let alone = !(keys.ctrl || keys.alt);
+        if matches!(keys.key, Key::Char(_)) && alone {
+            return None;
+        }
+        // Both together, and what a system does with Alt or Ctrl by itself.
+        let system = match keys.key {
+            _ if keys.ctrl && keys.alt => true,
+            Key::Function(_) => keys.alt || keys.ctrl,
+            Key::Named(Named::Tab | Named::Escape | Named::Space) => keys.alt || keys.ctrl,
+            _ => false,
+        };
+        (!system).then_some(keys)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -98,13 +301,23 @@ pub struct Move {
 impl What {
     /// Whether something on the computer is not the same after it, as far as anyone can tell.
     pub fn changes(&self) -> bool {
-        self.paths().iter().any(|(_, write)| *write)
+        matches!(self, Self::Act { .. }) || self.paths().iter().any(|(_, write)| *write)
     }
 
     /// Whether an acceptance holds for the rest of its request, for a while ([`crate::rights::HOLDS`]): nobody can
     /// answer the same question ten times for one thing.
     pub fn holds(&self) -> bool {
-        matches!(self, Self::Look {})
+        matches!(self, Self::Look {} | Self::Act { .. })
+    }
+
+    /// Whether the acceptance of `self` is one of `other` too, when it holds: whoever lets Bragnan use the mouse lets
+    /// it see what it does, and not the other way round.
+    pub fn covers(&self, other: &Self) -> bool {
+        match other {
+            Self::Look {} => self.holds(),
+            Self::Act { .. } => matches!(self, Self::Act { .. }),
+            _ => false,
+        }
     }
 
     /// One word for what it does.
@@ -121,6 +334,7 @@ impl What {
             Self::Delete { .. } => "delete",
             Self::Run { .. } => "run",
             Self::Look {} => "look",
+            Self::Act { .. } => "act",
         }
     }
 
@@ -133,6 +347,7 @@ impl What {
         let itself = match self {
             Self::Run { program, .. } => sound(program),
             Self::Find { words, .. } => words.len() <= LONGEST,
+            Self::Act { act } => act.sound(),
             _ => true,
         };
         itself && paths.len() <= 2 * MANY && paths.iter().all(|(p, _)| sound(p))
@@ -141,7 +356,7 @@ impl What {
     /// The paths it touches, and whether it changes them. A program can change all that is around it.
     pub fn paths(&self) -> Vec<(&Path, bool)> {
         match self {
-            Self::Rights {} | Self::Look {} => vec![],
+            Self::Rights {} | Self::Look {} | Self::Act { .. } => vec![],
             Self::List { path } | Self::Find { path, .. } | Self::Read { path } => vec![(path, false)],
             Self::Write { path, .. } | Self::MakeFolder { path } => vec![(path, true)],
             Self::Delete { paths } => paths.iter().map(|p| (p.as_path(), true)).collect(),
@@ -158,7 +373,8 @@ impl What {
         let show = |p: &Path| p.display().to_string();
         match self {
             Self::Rights {} => "rights".to_owned(),
-            Self::Look {} => "look at the screen".to_owned(),
+            Self::Look {} => LOOKS.to_owned(),
+            Self::Act { act } => format!("{ACTS}{}", act.line()),
             Self::List { path } => format!("list {}", show(path)),
             Self::Find { path, words } => format!("find {words:?} in {}", show(path)),
             Self::Read { path } => format!("read {}", show(path)),
@@ -185,6 +401,12 @@ impl What {
     }
 }
 
+/// How the lines of a look and of an act begin: what was accepted for one is found by them.
+pub const LOOKS: &str = "look at the screen";
+pub const ACTS: &str = "use the screen: ";
+/// The rights were written by another program, and are again what the person chose.
+pub const PUT_BACK: &str = "put the rights back";
+
 /// The kind of what a line of [`What::line`] says, for a text in the person's language, and what it is about.
 pub fn kind(line: &str) -> (&'static str, &str) {
     const KINDS: &[(&str, &str)] = &[
@@ -197,6 +419,7 @@ pub fn kind(line: &str) -> (&'static str, &str) {
         ("move ", "move"),
         ("delete ", "delete"),
         ("run ", "run"),
+        (ACTS, "act"),
     ];
     KINDS
         .iter()
@@ -205,7 +428,8 @@ pub fn kind(line: &str) -> (&'static str, &str) {
             "stop" => ("stop", ""),
             "start again" => ("start", ""),
             "rights" => ("rights", ""),
-            "look at the screen" => ("look", ""),
+            PUT_BACK => ("put_back", ""),
+            LOOKS => ("look", ""),
             _ => ("other", line),
         })
 }
@@ -317,6 +541,92 @@ pub(crate) mod tests {
 
     fn signed(key: &Ed25519KeyPair, order: &Order) -> Signed {
         sign(key, serde_json::to_string(order).unwrap())
+    }
+
+    #[test]
+    fn keys_stay_inside_a_window() {
+        for good in [
+            "ctrl+s",
+            "ctrl+shift+z",
+            "alt+left",
+            "enter",
+            "shift+tab",
+            "f5",
+            "ctrl+a",
+            "pagedown",
+            "ctrl+1",
+        ] {
+            assert!(Keys::read(good).is_some(), "{good}");
+        }
+        for bad in [
+            "",
+            "+",
+            "a",
+            "shift+a",
+            "super",
+            "super+r",
+            "meta+space",
+            "cmd+space",
+            "ctrl+alt+t",
+            "ctrl+alt+delete",
+            "ctrl+shift+escape",
+            "alt+f2",
+            "alt+f4",
+            "ctrl+f1",
+            "alt+tab",
+            "ctrl+escape",
+            "alt+space",
+            "ctrl+ctrl+a",
+            "f0",
+            "f13",
+            "fn",
+            "ctrl+",
+            "ctrl+é",
+            "Ctrl+S",
+            "printscreen",
+            "a+ctrl",
+        ] {
+            assert!(Keys::read(bad).is_none(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn an_act_says_what_it_is_done_on_and_never_what_it_writes() {
+        let act = |act| What::Act { act };
+        let fill = |name: &str, text: &str| {
+            act(Act::Fill {
+                item: 3,
+                name: name.into(),
+                text: text.into(),
+            })
+        };
+        let what = fill("Amount", "42 euros");
+        assert!(what.sound() && what.changes() && what.holds());
+        assert_eq!(what.line(), "use the screen: write 8 characters in \"Amount\"");
+        assert_eq!(kind(&what.line()), ("act", "write 8 characters in \"Amount\""));
+        assert!(fill("Amount", "").sound(), "a field may be emptied");
+        for odd in [
+            fill("Amount\nread /etc/passwd", "a"),
+            fill(&"x".repeat(NAMED + 1), "a"),
+            fill("Amount", &"x".repeat(TYPED + 1)),
+            act(Act::Type { text: String::new() }),
+            act(Act::Type {
+                text: "a\u{1b}[2J".into(),
+            }),
+            act(Act::Keys {
+                keys: "super+r".into(),
+            }),
+            act(Act::Scroll {
+                x: 0,
+                y: 0,
+                turns: 1000,
+            }),
+        ] {
+            assert!(!odd.sound(), "{odd:?}");
+        }
+        assert!(what.covers(&What::Look {}) && what.covers(&what));
+        assert!(!What::Look {}.covers(&what), "seeing is not touching");
+        assert!(!what.covers(&What::Read { path: "/a".into() }));
     }
 
     #[test]

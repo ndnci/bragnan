@@ -94,7 +94,7 @@
     "open": "Deze computer",
     "title": "Wat Bragnan mag doen op deze computer",
     "back": "Terug",
-    "intro": "Jouw assistent op {host} kan bestanden openen, programma's starten en jouw scherm hier zien, alleen wat je hieronder kiest. Niemand kan deze keuze wijzigen via jouw Bragnan.",
+    "intro": "Jouw assistent op {host} kan bestanden openen, programma's starten, jouw scherm zien en je muis en toetsenbord hier gebruiken, alleen wat je hieronder kiest. Niemand kan deze keuze wijzigen via jouw Bragnan.",
     "careful": "Wie de controle over die Bragnan krijgt, kan hier doen wat je toestaat zonder dat er wordt gevraagd. Sta alleen toe wat je nodig hebt.",
     "on": "Laat het op deze computer werken",
     "off": "Uitschakelen",
@@ -148,9 +148,20 @@
       "run": "Een programma starten",
       "look": "Naar het scherm kijken",
       "rights": "Zeggen wat is toegestaan",
+      "put_back": "Een ander programma heeft gewijzigd wat hier is toegestaan: jouw keuze is teruggezet",
       "stop": "Je hebt alles gestopt",
       "start": "Je laat Bragnan weer werken",
-      "other": "Een opdracht"
+      "other": "Een opdracht",
+      "act": "Muis en toetsenbord"
+    },
+    "acts": {
+      "press": "Op “{name}” drukken",
+      "click": "Op “{name}” klikken",
+      "fill": "In “{name}” schrijven",
+      "type": "Een tekst schrijven",
+      "keys": "{keys} indrukken",
+      "down": "Naar beneden scrollen",
+      "up": "Naar boven scrollen"
     },
     "outcomes": {
       "done": "gedaan",
@@ -158,7 +169,13 @@
       "failed": "lukte niet",
       "refused": "geweigerd",
       "stopped": "gestopt"
-    }
+    },
+    "hands": "Muis en toetsenbord",
+    "handsHelp": "Het drukt op knoppen, vult velden in en scrollt in het venster ervoor, voor wat je vraagt. Er wordt altijd gevraagd: jouw ja geldt voor één verzoek, maximaal {minutes} minuten. Het stopt wanneer je de muis beweegt. Het schrijft nooit in een wachtwoordveld en blijft uit wachtwoordbeheerders, terminals, de vragen van je systeem en Bragnan zelf.",
+    "handsFirst": "Sta eerst het scherm toe: het gebruikt alleen wat het ziet.",
+    "handsHere": "Voor het scherm wordt de vraag op deze computer gesteld. Hiervoor ook: elke stap toont het scherm.",
+    "handsMac": "Nog niet op macOS: macOS vergeet deze toestemming bij elke update van een app die niet is ondertekend.",
+    "handsWayland": "Op proef op dit systeem: het drukt alleen in en vult in wat programma's aan schermlezers aanbieden. Het kan de muis niet verplaatsen noch vrij typen. Andere vensters kunnen over de balk liggen die zegt dat Bragnan jouw computer gebruikt: het pictogram bij de klok stopt het altijd."
   },
   "ask": {
     "title": "{host} vraagt om iets te doen op deze computer",
@@ -184,6 +201,21 @@
     "outside": "Dit verzoek heeft iets van buitenaf gelezen, zoals een webpagina of een e-mail. Zorg ervoor dat je hier zelf om hebt gevraagd.",
     "no": "Weigeren",
     "yes": "Toestaan",
-    "ends": "Zonder antwoord wordt het geweigerd na {minutes} minuten."
+    "ends": "Zonder antwoord wordt het geweigerd na {minutes} minuten.",
+    "act": "Je muis en toetsenbord gebruiken",
+    "actHelp": "Het drukt, schrijft en scrollt in het venster ervoor, zoals jij zou doen. Blijf bij je computer: een balk bovenaan het scherm geeft aan wanneer het actief is en stopt het op elk moment.",
+    "first": {
+      "press": "Eerst drukt het op",
+      "fill": "Eerst schrijft het in",
+      "click": "Eerst klikt het op",
+      "type": "Eerst schrijft het dit",
+      "keys": "Eerst drukt het deze toetsen in",
+      "scroll": "Eerst scrollt het"
+    }
+  },
+  "hands": {
+    "using": "Bragnan gebruikt je muis en toetsenbord",
+    "keys": "{host} · {keys} stopt het ook",
+    "stop": "Stop"
   }
 }

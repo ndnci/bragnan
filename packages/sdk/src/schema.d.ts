@@ -12008,6 +12008,7 @@ export interface components {
         /** @description What was chosen on the computer. Everything else is refused there. */
         ComputerRights: {
             folders: components["schemas"]["ComputerFolder"][];
+            hands?: components["schemas"]["ComputerAsk"] | null;
             programs: components["schemas"]["ComputerProgram"][];
             screen?: components["schemas"]["ComputerAsk"] | null;
         };
@@ -12029,6 +12030,8 @@ export interface components {
         ComputerTold: {
             paused: boolean;
             rights: components["schemas"]["ComputerRights"];
+            /** @description Its program has just started: it will never answer the orders that were taken before. */
+            starts?: boolean;
             /** @description `linux`, `macos` or `windows`. */
             system: string;
             version: string;

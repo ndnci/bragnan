@@ -157,6 +157,7 @@
     "text_only": "Täällä luen tekstiviestejä. Lähetä kuvia, ääniviestejä ja tiedostoja Bragnan-sovelluksesta.",
     "bad_button": "Tämä painike ei ole kelvollinen.",
     "approvals_off": "Hyväksynnät tästä keskustelusta on poistettu käytöstä. Vastaa Bragnan-sovelluksessa.",
+    "approvals_hands": "Avustajasi käyttää tietokoneesi hiirtä ja näppäimistöä, jossa tämä keskustelu saattaa olla auki. Vastaa Bragnan-sovelluksessa.",
     "asks": "Avustajasi kysyy: {summary}",
     "waits": "Avustajasi odottaa hyväksyntääsi Bragnan-sovelluksessa: {summary}",
     "allow": "Salli",

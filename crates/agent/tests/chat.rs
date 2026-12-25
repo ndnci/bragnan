@@ -322,6 +322,106 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     assert_eq!(audit, vec!["chat.linked", "chat.linked", "chat.unlinked"]);
 }
 
+/// The mouse of a computer of this person was used, so long ago.
+async fn hands_used(db: &Db, scope: Scope, minutes_ago: i32) {
+    let computer = Uuid::now_v7();
+    sqlx::query(
+        "INSERT INTO sessions (id, tenant_id, user_id, token_hash, kind, expires_at)
+         VALUES ($1, $2, $3, $4, 'computer', now() + interval '1 day')",
+    )
+    .bind(computer)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(computer.as_bytes().as_slice())
+    .execute(db.system())
+    .await
+    .unwrap();
+    sqlx::query("INSERT INTO computers (id, tenant_id, user_id, system) VALUES ($1, $2, $3, 'linux')")
+        .bind(computer)
+        .bind(scope.tenant_id)
+        .bind(scope.user_id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    sqlx::query(
+        "INSERT INTO computer_orders (id, tenant_id, user_id, computer_id, line, approved, outside, number, taken_at)
+         VALUES ($1, $2, $3, $4, $5, true, false, 1, now() - make_interval(mins => $6))",
+    )
+    .bind(Uuid::now_v7())
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(computer)
+    .bind(format!("{}press", bragnan_computer::order::ACTS))
+    .bind(minutes_ago)
+    .execute(db.system())
+    .await
+    .unwrap();
+}
+
+/// The chat may be open on the computer whose mouse the assistant uses: it would answer its own question.
+#[tokio::test]
+async fn nothing_is_allowed_from_a_chat_while_the_mouse_is_used() {
+    let db = fresh_db().await;
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+    let c = code(&db, ada, Channel::TELEGRAM).await;
+    let hello = text(1, "777", &format!("/start {c}"));
+    chat::handle(&db, &cl, Channel::TELEGRAM, hello).await.unwrap();
+
+    // Two requests that wait for a yes, each with its buttons.
+    let mut asked = Vec::new();
+    for (update, title) in [(2, "Pay the rent"), (3, "Water the plants")] {
+        let task = task(&db, ada, title).await;
+        let order = format!(r#"Delete it [[tool:delete_task {{"id":"{task}"}}]]"#);
+        chat::handle(&db, &cl, Channel::TELEGRAM, text(update, "777", &order))
+            .await
+            .unwrap();
+        let run = chat_run(&db).await;
+        run_once(&db, ada, run).await;
+        chat::relay(&db, &cl).await.unwrap();
+        let ask = sent(&calls, "sendMessage").pop().unwrap();
+        let row = &ask["reply_markup"]["inline_keyboard"][0];
+        let button = |i: usize| row[i]["callback_data"].as_str().unwrap().to_owned();
+        asked.push((task, run, button(0), button(1)));
+    }
+    let press = async |update: u32, data: &str| {
+        let pressed = Inbound {
+            update_id: update.to_string(),
+            from: "777".into(),
+            lang: None,
+            kind: Kind::Button {
+                data: data.into(),
+                callback_id: Some(format!("cb-{update}")),
+                message_ref: None,
+            },
+        };
+        chat::handle(&db, &cl, Channel::TELEGRAM, pressed).await.unwrap();
+        let told = sent(&calls, "answerCallbackQuery").pop().unwrap();
+        told["text"].as_str().unwrap().to_owned()
+    };
+
+    // Used a moment ago: no yes from here, and the request still waits. A no is always taken.
+    hands_used(&db, ada, 2).await;
+    let (rent, run, allow, _) = &asked[0];
+    assert!(press(4, allow).await.contains("mouse and keyboard"));
+    assert_eq!(status(&db, ada, *run).await, "waiting_user");
+    let (plants, _, _, deny) = &asked[1];
+    assert_eq!(press(5, deny).await, "Denied.");
+    assert!(exists(&db, *plants).await);
+
+    // Long after, the chat answers again, whatever the computers of other people do.
+    sqlx::query("UPDATE computer_orders SET taken_at = now() - interval '1 hour'")
+        .execute(db.system())
+        .await
+        .unwrap();
+    hands_used(&db, bob, 1).await;
+    assert_eq!(press(6, allow).await, "Allowed.");
+    run_once(&db, ada, *run).await;
+    assert!(!exists(&db, *rent).await);
+}
+
 #[tokio::test]
 async fn whatsapp_link_answer_and_the_24_hour_window() {
     let db = fresh_db().await;

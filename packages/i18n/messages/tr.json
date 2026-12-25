@@ -1763,7 +1763,13 @@
         "program_to_run": "Çalıştırılacak program",
         "arguments": "Argümanlar",
         "starts_in": "Başlangıç dizini",
-        "for_minutes": "Bu istek için, en fazla dakika cinsinden"
+        "for_minutes": "Bu istek için, en fazla dakika cinsinden",
+        "first_press": "İlk olarak, basın",
+        "first_fill": "İlk olarak, yazın",
+        "first_click": "İlk olarak, tıklayın",
+        "first_type": "İlk olarak, yazın",
+        "first_keys": "İlk olarak, bu tuşlara basın",
+        "first_scroll": "İlk olarak, kaydırın"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -4549,7 +4555,7 @@
   },
   "computers": {
     "title": "Bilgisayarlarım",
-    "intro": "Asistanınızın kendi bilgisayarınızda çalışmasına izin verin: dosyaları açın, sıralayın, programları başlatın, size yardımcı olmak için ekranınızı görün. Bilgisayarda ne yapmasına izin vereceğinizi siz seçersiniz ve bunu buradan kimse değiştiremez.",
+    "intro": "Asistanınızın kendi bilgisayarınızda çalışmasına izin verin: dosyaları açar, sıralar, programları başlatır, size yardımcı olmak için ekranınızı görür ve sizin için fareyi ve klavyeyi kullanır. Bilgisayarın kendisinde ne yapabileceğini siz seçersiniz ve hiç kimse bunu buradan değiştiremez.",
     "none": "Hiçbir bilgisayar bağlı değil.",
     "unnamed": "Adsız bilgisayar",
     "connect": "Bir bilgisayar bağlayın",
@@ -4580,6 +4586,10 @@
       "app": "her seferinde Bragnan'da size sorar",
       "never": "her seferinde sormaz"
     },
+    "askOnce": {
+      "here": "bilgisayarda size sorar, her istek için bir kez",
+      "app": "Bragnan’da size sorar, her istek için bir kez"
+    },
     "disconnect": "Bağlantıyı kesin",
     "disconnectAsk": "{name} bağlantısı kesilsin mi? Orada olanlar durur ve asistanınız ona artık ulaşamaz. Daha sonra tekrar bağlayabilirsiniz.",
     "disconnected": "{name} bağlantısı kesildi.",
@@ -4598,7 +4608,17 @@
       "move": "Taşıma veya yeniden adlandırma",
       "delete": "Çöp kutusuna atma",
       "run": "Bir program başlat",
-      "look": "Ekrana bakın"
+      "look": "Ekrana bakın",
+      "act": "Fare ve klavye"
+    },
+    "acts": {
+      "press": "“{name}” öğesine basma",
+      "click": "“{name}” öğesine tıklama",
+      "fill": "“{name}” alanına yazma",
+      "type": "Bir metin yazma",
+      "keys": "{keys} tuşlarına basma",
+      "down": "Aşağı kaydırma",
+      "up": "Yukarı kaydırma"
     },
     "outcomes": {
       "working": "Devam ediyor",
@@ -4635,9 +4655,11 @@
     },
     "waysHelp": {
       "desktop": "Bilgisayara Bragnan uygulamasını kurun ve Bragnan'ınıza bağlayın. Ardından uygulamada “Bu bilgisayar”ı açın ve asistanınızın orada ne yapabileceğini seçin. Bundan önce hiçbir şeye izin verilmez.",
-      "terminal": "Bir sunucu veya terminalden kullandığınız bir bilgisayar için: “bragnan” programı tek başına çalışır. Dosyaları açar, programları başlatır ve ekranı görmez. Bir kod oluşturun, ardından gösterilen komutu çalıştırın."
+      "terminal": "Bir sunucu veya terminalden kullandığınız bir bilgisayar için: “bragnan” programı bunu tek başına yapar. Dosyaları açar ve programları başlatır, ekranı görmez veya fareyi kullanmaz. Bir kod oluşturun, ardından gösterilen komutu çalıştırın."
     },
-    "connected": "Bilgisayar bağlandı. Orada neye izin verileceğini seçin."
+    "connected": "Bilgisayar bağlandı. Orada neye izin verileceğini seçin.",
+    "allowsHands": "Fareyi ve klavyeyi kullanabilir",
+    "hands": "Fare ve klavye"
   },
   "people": {
     "forMe": "Sizin için davetler",
@@ -9752,6 +9774,7 @@
       "propose_setting": "Ayar önerin",
       "teach_model": "Küçük bir modele bir görev öğret",
       "train_robot": "Bir simülasyonda robot eğit",
+      "computer_act": "Bilgisayarımın faresini ve klavyesini kullanın",
       "app_from_answer": "Bir yanıttan uygulama yap",
       "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
       "app_page_connect": "Bir uygulamayı bir API'ye bağla"
@@ -9877,6 +9900,7 @@
       "propose_setting": "İstediğiniz şeyin önünde bir ayar olduğunda, size doldurulmuş bir ayar kartı gösterir; kabul etmeden önce hiçbir şey değişmez.",
       "teach_model": "Küçük bir modele bir görev öğretmek için yazılmış örnekler içerir ve her birinin durumunu belirtir.",
       "train_robot": "Simüle edilmiş bir robotun deneyerek öğrenmesini sağlar ve ne kadar iyi yaptığını belirtir.",
+      "computer_act": "İzin verdiğinizde, bilgisayarınızın ekranında tuşlara basar, yazar ve kaydırır.",
       "app_from_answer": "Ayarları veya düğmeleri olan bir yanıtı uygulamanıza dönüştürür.",
       "app_page_apis": "Uygulamalarınızın hangi API'lere ihtiyaç duyduğunu ve hangi bağlantılarınızın uygun olduğunu inceler.",
       "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer."
@@ -10002,6 +10026,7 @@
       "propose_setting": "Bir şey kapalıyken, ayarlanmamışken veya çok düşük ayarlanmışken istediğiniz şeyi yapmasını engelliyorsa, cevabının altında ayarın doldurulduğu, mevcut değer ve yeni değerin olduğu bir kart gösterir. Kabul edene kadar hiçbir şey değişmez, ekranla aynı kontrollerle: hassas olanlar için parolanız ve bir anahtar gerektiğinde doldurulmuş ekranın kendisi. Rolünüzün kapsamadığı şeyler, isterseniz yöneticilerinize gönderilir. Asla bir anahtar, kimin oturum açacağını veya kimin koduna güvenileceğini belirleyen bir şey önermez. Bir web sayfası veya e-posta okuduktan sonra, hiçbir adres ve parola isteyen hiçbir şey doldurmaz.",
       "teach_model": "Asistan, ana modelinizin örnekleri yazmasını sağlar, bu kullanımınıza dahildir ve ne zaman okunabilir olduklarını size söyler. Örnekleri sizin için okuyamaz, hizmeti veya ücretini seçemez veya bir şey gönderemez: bunları yalnızca siz, model sayfasında yaparsınız.",
       "train_robot": "Robot, internet bağlantısı olmayan bir atölyede, bu sunucuda simüle edilir, {$robotMinutes} ila {$robotMostMinutes} dakika arası, bir seferde bir robot. Sonuç (bir sahne ve bir sayı tablosu) Dosyalarınıza gider. Gerçek bir robotu sürmez.",
+      "computer_act": "Önünüzdeki pencerede bilgisayarınızın faresini ve klavyesini kullanır, bir seferde bir iş: bir düğmeye basmak, bir alanı doldurmak, yazmak, tuşlara basmak, kaydırmak. Her birinin ardından ekrana bakar. Yalnızca o bilgisayarda izin verdiyseniz. Her zaman sorar: sizin onayınız, bilgisayarda veya Bragnan'da, bu istek için geçerlidir, en fazla {$computerLookMinutes} dakika sürer ve o istek için yaptığı her şeyi kapsar. Bu programlarla kendinizin yaptıklarını, o da yapabilir: gönderme, satın alma veya silme. Ekranda bir şerit, çalıştığında bunu belirtir ve durdurur; fareyi hareket ettirmek de durdurur. Parola alanına hiçbir zaman yazmaz ve bildiği parola yöneticilerinden, terminallerden, sisteminizin sorularından ve Bragnan'ın kendisinden uzak durur.",
       "app_from_answer": "İstediğinizde, konuşmanın önceki bir yanıtını kelimesi kelimesine bir uygulamanın sayfası olarak saklar. Yalnızca sizin görebildiğiniz bir taslaktır: yüklemeden önce sizden izin istenir ve anahtarlarınız asla içinde yer almaz.",
       "app_page_apis": "Yüklü uygulamalarınızın sayfalarının okuduğu veya gönderim yaptığı API'leri, onlardan ne istediklerini ve aynı API'lere olan bağlantılarınızı listeler. Anahtarlarınızı asla görmez ve hiçbir şeyi değiştirmez.",
       "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz."
