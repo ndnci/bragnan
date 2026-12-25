@@ -11,6 +11,7 @@ const demoFile = join(messages, "shared", "mobile-demo.json");
 type Texts = Record<string, unknown>;
 
 interface Web {
+  common: { copy: string };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
     approval: { outsideContent: string; unknownAddress: string; named: string; fields: Texts };
@@ -86,7 +87,8 @@ function shared() {
             },
             reading: {
               ...only(web.cards, "first previous next last noPrevious noNext position"),
-              ...only(web.answer.copy, "text picture copied failed"),
+              ...only(web.answer.copy, "text asked picture copied failed"),
+              copy: web.common.copy,
               none: web.answer.none,
               full: web.answer.fullScreen,
             },

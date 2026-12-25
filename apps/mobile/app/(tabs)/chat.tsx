@@ -141,6 +141,7 @@ export default function Chat() {
   const tc = useTranslations("common");
   const tp = useTranslations("shared.presence");
   const ts = useTranslations("shared");
+  const tn = useTranslations("cards");
   const toolName = useToolName();
   const router = useRouter();
   const theme = useTheme();
@@ -755,7 +756,7 @@ export default function Chat() {
                     land();
                   }}
                 >
-                  {!!turn.text && <Asked>{turn.text}</Asked>}
+                  {!!turn.text && <Asked id={turn.runId}>{turn.text}</Asked>}
                   <Sent runId={turn.runId} names={turn.files} />
                   {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
                     <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />
@@ -853,7 +854,7 @@ export default function Chat() {
         <View style={styles.foot}>
           <View style={styles.ways}>
             <RequestPill cards={cards} current={current} onOpen={(c) => void openCard(c)} onNew={leave} />
-            {turns.length > 0 && <Button small kind="plain" label={t("newTopic")} onPress={leave} />}
+            {turns.length > 0 && <Button small kind="plain" label={tn("new")} onPress={leave} />}
             <WakeChip short={turns.length > 0} />
             {!secret && (
               <PrivateStart

@@ -57,7 +57,7 @@
   align-items: center;
   gap: 12px;
 }
-.thread-exchange > .answer-asked {
+.thread-exchange > .asked {
   margin: 0;
 }
 .thread-exchange > .sent-files {

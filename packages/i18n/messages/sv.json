@@ -2123,7 +2123,7 @@
     "count": "{count, plural, one {# fråga} other {# frågor}}",
     "open": "Öppna denna förfrågan",
     "openLabel": "Öppna ”{title}”: {state}",
-    "new": "Ny förfrågan",
+    "new": "Ny konversation",
     "fold": "Fäll ihop förfrågningarna",
     "unfold": "Visa förfrågningarna",
     "putAway": "Lägg undan ”{title}”",
@@ -2207,7 +2207,6 @@
       "nameHint": "Lämna tomt för att ta svarets titel.",
       "make": "Skapa appen"
     },
-    "asked": "Du frågade:",
     "none": "Denna förfrågan har inget svar.",
     "copy": {
       "label": "Kopiera svaret",
@@ -2217,7 +2216,8 @@
       "save": "Spara som bild",
       "copied": "Kopierat.",
       "saved": "Bilden finns i dina nedladdningar.",
-      "failed": "Det gick inte att kopiera. Markera texten och kopiera den själv."
+      "failed": "Det gick inte att kopiera. Markera texten och kopiera den själv.",
+      "asked": "Kopiera din förfrågan"
     }
   },
   "thread": {

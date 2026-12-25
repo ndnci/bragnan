@@ -2123,7 +2123,7 @@
     "count": "{count, plural, one {# question} other {# questions}}",
     "open": "Open this request",
     "openLabel": "Open “{title}”: {state}",
-    "new": "New request",
+    "new": "New conversation",
     "fold": "Fold the requests",
     "unfold": "Show the requests",
     "putAway": "Put “{title}” away",
@@ -2207,7 +2207,6 @@
       "nameHint": "Leave it empty to take the title of the answer.",
       "make": "Make the app"
     },
-    "asked": "You asked:",
     "none": "This request has no answer.",
     "copy": {
       "label": "Copy the answer",
@@ -2217,7 +2216,8 @@
       "save": "Save as a picture",
       "copied": "Copied.",
       "saved": "The picture is in your downloads.",
-      "failed": "Could not copy. Select the text and copy it by hand."
+      "failed": "Could not copy. Select the text and copy it by hand.",
+      "asked": "Copy your request"
     }
   },
   "thread": {

@@ -2123,7 +2123,7 @@
     "count": "{count, plural, one {# kysymys} other {# kysymystä}}",
     "open": "Avaa tämä pyyntö",
     "openLabel": "Avaa ”{title}”: {state}",
-    "new": "Uusi pyyntö",
+    "new": "Uusi keskustelu",
     "fold": "Kutista pyynnöt",
     "unfold": "Näytä pyynnöt",
     "putAway": "Laita ”{title}” sivuun",
@@ -2207,7 +2207,6 @@
       "nameHint": "Jätä tyhjäksi, niin se ottaa vastauksen otsikon.",
       "make": "Tee sovellus"
     },
-    "asked": "Kysyit:",
     "none": "Tähän pyyntöön ei ole vastausta.",
     "copy": {
       "label": "Kopioi vastaus",
@@ -2217,7 +2216,8 @@
       "save": "Tallenna kuvana",
       "copied": "Kopioitu.",
       "saved": "Kuva on latauksissasi.",
-      "failed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse."
+      "failed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse.",
+      "asked": "Kopioi pyyntösi"
     }
   },
   "thread": {

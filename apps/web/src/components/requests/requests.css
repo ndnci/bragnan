@@ -259,6 +259,28 @@
 .request-pill:hover {
   background: var(--surface-2);
 }
+.request-pill[data-kind="new"] {
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.request-rail > .request-pill {
+  align-self: stretch;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-inline: 2px;
+  font-size: 13px;
+}
+/* What is above the message box, on one line. */
+.request-ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.request-ways:empty {
+  display: none;
+}
 .request-sheet {
   flex: none;
   width: 100%;

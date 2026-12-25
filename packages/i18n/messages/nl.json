@@ -2123,7 +2123,7 @@
     "count": "{count, plural, one {# vraag} other {# vragen}}",
     "open": "Open dit verzoek",
     "openLabel": "Open “{title}”: {state}",
-    "new": "Nieuw verzoek",
+    "new": "Nieuw gesprek",
     "fold": "Vouw de verzoeken in.",
     "unfold": "Toon de verzoeken",
     "putAway": "Leg “{title}” weg",
@@ -2207,17 +2207,17 @@
       "nameHint": "Laat leeg om de titel van het antwoord over te nemen.",
       "make": "App maken"
     },
-    "asked": "Je vroeg:",
     "none": "Dit verzoek heeft geen antwoord.",
     "copy": {
-      "label": "Kopieer het antwoord",
-      "text": "Kopieer het antwoord",
+      "label": "Antwoord kopiëren",
+      "text": "Antwoord kopiëren",
       "more": "Andere manieren om te kopiëren",
       "picture": "Kopiëren als afbeelding",
       "save": "Opslaan als afbeelding",
       "copied": "Gekopieerd.",
       "saved": "De afbeelding staat in je downloads.",
-      "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf."
+      "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf.",
+      "asked": "Je verzoek kopiëren"
     }
   },
   "thread": {

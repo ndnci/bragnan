@@ -49,7 +49,7 @@ export default function AnswerScreen() {
     <SafeAreaView edges={["bottom"]} style={[styles.whole, { backgroundColor: theme.bg }]}>
       <Stack.Screen options={{ title: topic.data?.title ?? "" }} />
       <ScrollView key={id} contentContainerStyle={styles.page}>
-        {request.data?.question && <Asked>{request.data.question}</Asked>}
+        {request.data?.question && <Asked id={id}>{request.data.question}</Asked>}
         <Sent runId={id} />
         {!view || !isTerminal(view.phase) ? (
           <SkeletonRows />
