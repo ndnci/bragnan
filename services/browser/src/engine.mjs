@@ -104,7 +104,9 @@ async function lightpanda(p) {
  */
 export function launcherOf(engine, p) {
   // The same program, whose types are its own.
-  return engine.camouflage && p.camouflage ? /** @type {typeof chromium} */ (/** @type {unknown} */ (patched)) : chromium;
+  return engine.camouflage && p.camouflage
+    ? /** @type {typeof chromium} */ (/** @type {unknown} */ (patched))
+    : chromium;
 }
 
 /** Starts the browser of this image. @param {Engine} engine @param {Person} p */
