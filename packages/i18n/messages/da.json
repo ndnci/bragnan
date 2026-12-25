@@ -57,6 +57,7 @@
     "fromAnother": "Jeg kommer fra en anden assistent",
     "state": {
       "idle": "Klar",
+      "watching": "Lytter efter sin frase",
       "listening": "Lytter",
       "transcribing": "Transskriberer",
       "thinking": "Tænker",
@@ -7669,6 +7670,78 @@
     "manageModels": "Stemmemodeller på denne server",
     "voicesNone": "Denne udbyder giver ingen liste over sine stemmer: skriv navnet på den, du ønsker."
   },
+  "wake": {
+    "title": "Væk Bragnan med stemmen",
+    "intro": "Sig “{phrase}” mens Bragnan er åben på denne enhed: den lytter, gør hvad du beder om og læser sit svar højt for dig, uden at røre noget.",
+    "quoted": "“{phrase}”",
+    "choose": "Vælg min frase",
+    "another": "Vælg en anden frase",
+    "forget": "Glem min frase",
+    "forgetConfirm": "Glem din frase? Ingen af dine enheder lytter efter den længere.",
+    "here": "Lyt på denne enhed",
+    "hereHint": "Mikrofonen forbliver åben mens Bragnan er åben her. Hver enhed har sin egen kontakt.",
+    "hereHintApp": "Mikrofonen forbliver åben, også når dette vindue er lukket, så længe Bragnan bliver ved uret. Ikonet dér sætter den på pause. Hver enhed har sin egen kontakt.",
+    "onDevice": "Mikrofonen lyttes kun på denne enhed: intet du siger sendes eller gemmes, før frasen høres.",
+    "privacy": "Bragnan gemmer din frase og de lyde den består af, til dine andre enheder; aldrig en optagelse. Den kender engelske lyde bedst: på et andet sprog virker en frase med flere tydelige stavelser bedre.",
+    "notAllowed": "Ikke tilgængelig: en administrator har slået lytning efter en frase fra på denne instans.",
+    "settings": "Indstillinger",
+    "pause": "Stop lytning for nu",
+    "resume": "Lyt igen",
+    "tryAgain": "Prøv igen",
+    "sensitivity": {
+      "label": "Hvor let den vækkes",
+      "low": "Sjældent ved en fejl",
+      "normal": "Balanceret",
+      "high": "Ved det mindste kald",
+      "lowHint": "Næsten intet andet vækker den. Du skal måske sige frasen to gange, eller tale tættere på.",
+      "normalHint": "Passer til de fleste rum.",
+      "highHint": "Høres længere væk og i støj. Noget andet kan vække den fra tid til anden."
+    },
+    "state": {
+      "starting": "Gør klar til at lytte",
+      "watching": "Lytter efter “{phrase}”",
+      "resting": "Lytter efter “{phrase}” igen om et øjeblik",
+      "paused": "Lytter ikke efter “{phrase}”",
+      "elsewhere": "En anden fane i denne browser lytter efter “{phrase}”",
+      "trouble": "Kan ikke lytte efter “{phrase}”"
+    },
+    "trouble": {
+      "denied": "Mikrofonen er blokeret for dette websted. Tillad det i webstedets indstillinger i din browser, og prøv derefter igen.",
+      "unavailable": "Ingen mikrofon svarer. Tilslut en, eller luk programmet der bruger den, og prøv derefter igen.",
+      "unsupported": "Denne browser kan ikke lytte efter en frase. Brug en nyere version af Chrome, Edge, Firefox eller Safari.",
+      "failed": "Det der lytter efter frasen startede ikke. Genindlæs siden, og prøv derefter igen."
+    },
+    "setup": {
+      "title": "Din frase",
+      "phrase": "Frasen der vækker Bragnan",
+      "phraseHint": "To eller tre ord som du ellers ikke siger, med tydelige stavelser.",
+      "problem": {
+        "short": "For kort: hverdagsord ville vække den. Tilføj et ord.",
+        "long": "For lang til at blive sagt i én omgang.",
+        "characters": "Brug kun bogstaver, tal og simpel tegnsætning."
+      },
+      "plan": "Du siger den et par gange, så Bragnan lærer hvordan du siger den, derefter beviser den at den hører den, og intet andet.",
+      "start": "Start",
+      "steps": {
+        "learn": "Sig din frase med din sædvanlige stemme, og vent derefter på næste mærke.",
+        "try": "Sig den igen. Den skal genkendes hver gang, uden en fejl.",
+        "other": "Sig nu noget andet, eller læs dette højt. Intet af det må vække Bragnan."
+      },
+      "other": "I morges lavede jeg kaffe, så kiggede jeg på vejret. Butikken åbner klokken ni, så der er stadig tid til at gå gennem haven, ringe til en ven og tage den lange vej rundt langs floden.",
+      "count": "{count} af {times}",
+      "waiting": "Venter på din stemme",
+      "hearing": "Nogen taler",
+      "change": "Skift frasen",
+      "note": {
+        "unclear": "Det var for kort eller for svagt. Tal lidt højere, tæt på mikrofonen.",
+        "missed": "Ikke genkendt. Den måde at sige det på læres også: sig det igen.",
+        "hard": "Denne frase er svær at genkende. En anden, længere eller med tydeligere stavelser, vil fungere bedre.",
+        "confused": "Noget andet blev opfattet som din frase, så det der lød som den blev sat til side. Sig din frase igen. Hvis dette gentager sig, vælg en længere.",
+        "silent": "Intet blev hørt. Læs teksten højt, eller tal om hvad som helst."
+      },
+      "done": "Færdig: denne enhed lytter nu efter “{phrase}”. Sig det, vent på de to toner, og tal så."
+    }
+  },
   "drafts": {
     "untitled": "Unavngiven app",
     "detailLine": "{id} {version} · revision {revision}",
@@ -10768,6 +10841,12 @@
         "about": "Om en privat samtale er på listen over anmodninger ved siden af sfæren, indtil den slettes, med den tid, den har tilbage. Hver person kan skjule sin.",
         "value_on": "Vist, medmindre personen skjuler dem",
         "value_off": "Skjult for alle; de forbliver i hukommelsen, indtil de slettes"
+      },
+      "wake_phrase": {
+        "name": "Væk Bragnan med stemmen",
+        "about": "Om folk må få deres enheder til at lytte efter en frase, såsom “Ok Bragnan”, mens appen er åben. Hver person vælger det for hver enhed. Det, der høres før frasen, forlader aldrig enheden.",
+        "value_on": "Tilladt, for dem der slår det til",
+        "value_off": "Fra: ingen enhed lytter"
       },
       "learning": {
         "name": "Læring fra anmodninger",

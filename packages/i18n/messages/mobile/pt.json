@@ -496,5 +496,13 @@
   "imports": {
     "server": "De um servidor (SSH), na aplicação web",
     "notRead": "Não foi possível ler este ficheiro: não parece o ficheiro comprimido de um assistente."
+  },
+  "wake": {
+    "here": "Ouvir neste telefone",
+    "hereHint": "O microfone permanece aberto enquanto o Bragnan estiver no ecrã. Fecha quando sai da aplicação ou o telefone bloqueia. Cada dispositivo tem o seu próprio interruptor.",
+    "denied": "O microfone está bloqueado para o Bragnan nas definições deste telefone.",
+    "openSettings": "Abrir as definições deste telefone",
+    "old": "O componente que exibe páginas da web neste telefone é muito antigo para reconhecer uma frase. No Android, atualize o “Android System WebView” na Play Store; no iPhone, atualize o iOS. Depois tente novamente.",
+    "failed": "O que escuta a frase não iniciou. Verifique se este telefone alcança a sua instância e tente novamente."
   }
 }

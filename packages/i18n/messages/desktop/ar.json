@@ -51,7 +51,9 @@
     "now": "على هذا الكمبيوتر الآن: {what}",
     "paused": "تم إيقاف Bragnan على هذا الكمبيوتر",
     "stop": "أوقف كل شيء",
-    "start": "دع Bragnan يعمل مرة أخرى"
+    "start": "دع Bragnan يعمل مرة أخرى",
+    "pauseListening": "توقف عن الاستماع لعبارتي",
+    "listenAgain": "استمع لعبارتي مرة أخرى"
   },
   "notes": {
     "stays": "Bragnan لا يزال هنا",

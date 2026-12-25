@@ -100,6 +100,7 @@ pub const CATALOG: &[Setting] = &[
     setting("voice.read_aloud", "voice", "voice.speakReplies", "Read Bragnan's answers aloud.", TOGGLE),
     setting("voice.conversation", "voice", "voice.conversation", "After an answer is read aloud, listen again (needs read_aloud).", TOGGLE),
     setting("voice.rate", "voice", "voice.rate", "Speaking rate of the voice.", Kind::Number { min: 0.5, max: 2.0, whole: false }),
+    setting("voice.wake_phrase", "voice", "wake.title", "The phrase that wakes Bragnan by voice, without touching anything: the person chooses it by saying it, then turns listening on for each of their devices.", SCREEN),
     // Notifications.
     setting("notifications.push", "notifications", "notificationSettings.channels.push", "Push notifications on the person's browsers and phones.", TOGGLE),
     setting("notifications.email", "notifications", "notificationSettings.channels.email", "Notifications by email.", TOGGLE),

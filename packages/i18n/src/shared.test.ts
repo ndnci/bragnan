@@ -30,6 +30,7 @@ interface Web {
   hologram: { label: string };
   cards: Texts;
   answer: Texts & { copy: Texts; app: Texts };
+  wake: Texts & { state: Texts };
   demo: Texts;
   errors: { demo: string; fields: Record<string, string> };
   memberBackups: Texts;
@@ -120,6 +121,13 @@ function shared() {
               "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip readsPictures textOnly",
             ),
             modelTrouble: { ...web.modelTrouble, choose: web.run.chooseModel },
+            wake: {
+              ...only(
+                web.wake,
+                "title intro quoted choose another forget forgetConfirm onDevice privacy notAllowed settings pause resume tryAgain sensitivity setup",
+              ),
+              state: only(web.wake.state, "starting watching resting paused trouble"),
+            },
             voice: {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),

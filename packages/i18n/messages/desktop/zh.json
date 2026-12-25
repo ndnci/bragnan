@@ -51,7 +51,9 @@
     "now": "本机当前：{what}",
     "paused": "Bragnan 在本机上已停止",
     "stop": "全部停止",
-    "start": "让 Bragnan 重新工作"
+    "start": "让 Bragnan 重新工作",
+    "pauseListening": "停止监听我的短语",
+    "listenAgain": "重新监听我的短语"
   },
   "notes": {
     "stays": "Bragnan 仍在运行",

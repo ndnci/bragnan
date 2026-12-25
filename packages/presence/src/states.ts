@@ -1,6 +1,8 @@
 /** What Bragnan is doing, as the sphere shows it. */
 export type PresenceState =
   | "idle"
+  /** At rest, and this device listens for the phrase that wakes it (ADR-0146). */
+  | "watching"
   | "listening"
   | "transcribing"
   | "thinking"
@@ -40,6 +42,7 @@ export type StateColor = "violet" | "cyan" | "blue" | "green" | "pink" | "amber"
  */
 export const sphereTargets: Record<PresenceState, SphereTarget> = {
   idle: { energy: 0.15, pulse: 0, dim: 0, stateMix: 0, state: "violet", spin: 0.12 },
+  watching: { energy: 0.18, pulse: 0, dim: 0, stateMix: 0.4, state: "cyan", spin: 0.12, breathe: 0.3 },
   listening: { energy: 0.5, pulse: 1, dim: 0, stateMix: 0.75, state: "cyan", spin: 0.18 },
   transcribing: { energy: 0.45, pulse: 0.5, dim: 0, stateMix: 0.6, state: "cyan", spin: 0.2 },
   thinking: { energy: 0.8, pulse: 0, dim: 0, stateMix: 0.75, state: "blue", spin: 0.45 },

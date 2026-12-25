@@ -26,8 +26,10 @@ holds it, a capability given at run time cannot be taken back, and a flaw of 202
 one read what was meant for others: no command is the only rule that needs no trust. Tauri older than 2.11.6 is refused.
 
 What is native (the icon by the clock, the shortcut, notifications, starting with the computer, updates) is on the Rust side,
-which talks to the instance as a paired device. Rust may tell the page something, such as "listen now". The page never asks
-Rust for anything.
+which talks to the instance as a paired device. Rust may tell the page something, such as "listen now". The page asks
+Rust for nothing. It says five words, about the phrase that wakes Bragnan (ADR-0146): it asks for the microphone, it listens,
+it is paused, it does not listen, the phrase was heard. Each is an address that the window refuses to go to, with a secret given to the page and not
+to its frames. The most an instance gets from them is its own window in front, while it listens.
 
 The window stays on the origin of the instance. Any other address opens in the person's browser.
 

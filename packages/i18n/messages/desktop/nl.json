@@ -51,7 +51,9 @@
     "now": "Nu op deze computer: {what}",
     "paused": "Bragnan is gestopt op deze computer",
     "stop": "Stop alles",
-    "start": "Laat Bragnan weer werken"
+    "start": "Laat Bragnan weer werken",
+    "pauseListening": "Stop met luisteren naar mijn zin",
+    "listenAgain": "Luister opnieuw naar mijn zin"
   },
   "notes": {
     "stays": "Bragnan is er nog",

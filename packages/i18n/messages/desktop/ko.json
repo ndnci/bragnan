@@ -51,7 +51,9 @@
     "now": "지금 이 컴퓨터에서: {what}",
     "paused": "Bragnan이 이 컴퓨터에서 중지되었습니다",
     "stop": "모두 중지",
-    "start": "Bragnan이 다시 작업하도록 허용"
+    "start": "Bragnan이 다시 작업하도록 허용",
+    "pauseListening": "내 문구 듣기 중지",
+    "listenAgain": "다시 내 문구 듣기"
   },
   "notes": {
     "stays": "Bragnan이 계속 실행 중입니다",

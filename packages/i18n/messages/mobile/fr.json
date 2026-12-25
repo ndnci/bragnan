@@ -496,5 +496,13 @@
   "imports": {
     "server": "Depuis un serveur (SSH), dans l’app web",
     "notRead": "Ce fichier n’a pas pu être lu comme l’archive d’un assistant."
+  },
+  "wake": {
+    "here": "Écouter sur ce téléphone",
+    "hereHint": "Le microphone reste ouvert tant que Bragnan est à l’écran. Il se ferme lorsque vous quittez l’application ou que le téléphone se verrouille. Chaque appareil possède son propre interrupteur.",
+    "denied": "Le microphone est bloqué pour Bragnan dans les paramètres de ce téléphone.",
+    "openSettings": "Ouvrir les paramètres de ce téléphone",
+    "old": "L’app qui affiche les pages web sur ce téléphone est trop ancienne pour écouter une phrase. Sur Android, mettez à jour « Android System WebView » dans le Play Store ; sur un iPhone, mettez à jour iOS. Réessayez ensuite.",
+    "failed": "Ce qui écoute la phrase n’a pas démarré. Vérifiez que ce téléphone atteint votre instance, puis réessayez."
   }
 }

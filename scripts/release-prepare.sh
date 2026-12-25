@@ -48,7 +48,7 @@ if [ "$new" != "$current" ]; then
 
   # JavaScript packages of the product, and the phone app's own version.
   for f in apps/web/package.json apps/mobile/package.json apps/extension/package.json apps/desktop/package.json \
-    packages/sdk/package.json packages/client/package.json packages/presence/package.json packages/i18n/package.json packages/reference/package.json \
+    packages/sdk/package.json packages/client/package.json packages/presence/package.json packages/wake/package.json packages/i18n/package.json packages/reference/package.json \
     services/voice/package.json services/browser/package.json; do
     sed -i "0,/\"version\": \"$current\"/ s//\"version\": \"$new\"/" "$f"
   done

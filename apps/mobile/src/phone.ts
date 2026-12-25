@@ -9,6 +9,8 @@ const DEFAULTS = {
   shownAround: false,
   /** The requests whose note about their topic was closed, the last ones. */
   closedNotes: [] as string[],
+  /** The instances whose phrase this phone listens for (ADR-0146). */
+  wakes: [] as string[],
 };
 type Choices = typeof DEFAULTS;
 
@@ -39,6 +41,13 @@ export async function closeNote(runId: string) {
   await loading;
   const closed = (choices ?? DEFAULTS).closedNotes.filter((id) => id !== runId);
   await choose({ closedNotes: [...closed, runId].slice(-20) });
+}
+
+/** The instance is forgotten: this phone listens for nothing of it. */
+export async function stopWaking(instance: string) {
+  await loading;
+  const { wakes } = choices ?? DEFAULTS;
+  if (wakes.includes(instance)) await choose({ wakes: wakes.filter((id) => id !== instance) });
 }
 
 /** Null until the phone has read them, an instant after the app opens. */

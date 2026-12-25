@@ -16,6 +16,7 @@ import type { Session } from "@bragnan/client";
 import { Listener } from "@bragnan/client/listening";
 import { canRecognize, recognize, type Recognition } from "./recognition";
 import { stopSpeaking } from "./speaker";
+import { quiet } from "./wake";
 
 /** `starting`: waiting for the microphone, or for the person to allow it. */
 export type VoicePhase = "idle" | "starting" | "listening" | "transcribing";
@@ -184,9 +185,13 @@ export function useVoice(
       const id = ++turn.current;
       setNote(null);
       setPhase("starting");
-      void (by === "system" ? withPhone(id, pauses) : withInstance(id, pauses, session)).catch(() =>
-        end(id, null, t("voiceFailed")),
-      );
+      void quiet()
+        .then(() => {
+          // Cancelled while the microphone was given back by what listens for the phrase.
+          if (id !== turn.current) return;
+          return by === "system" ? withPhone(id, pauses) : withInstance(id, pauses, session);
+        })
+        .catch(() => end(id, null, t("voiceFailed")));
     },
     [end, session, t, withInstance, withPhone],
   );

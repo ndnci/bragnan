@@ -25,3 +25,10 @@ regexes = ['''curve25519 key exchange''']
 description = "A PEM frame around a format placeholder: the key is made by the test when it runs"
 regexTarget = "match"
 regexes = ['''-----BEGIN [A-Z ]*PRIVATE KEY-----\\n\{\}\\n''']
+
+[[allowlists]]
+description = "The SHA-256 of the files of the engine that listens for the phrase, which are public"
+condition = "AND"
+regexTarget = "match"
+paths = ['''^packages/wake/engine\.json$''']
+regexes = ['''tokens\.txt": "[0-9a-f]{64}''']

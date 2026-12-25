@@ -10,7 +10,7 @@ LANGUAGE sql IMMUTABLE SET search_path = public AS $$
                         'dingtalk', 'ntfy', 'gotify', 'pushover', 'webhooks', 'together',
                         'tuning_localai') THEN 'connections'
         WHEN p_unit IN ('model_retries', 'model_failover', 'learning', 'request_limits', 'research',
-                        'topics', 'private_hours', 'private_listed') THEN 'models'
+                        'topics', 'private_hours', 'private_listed', 'wake_phrase') THEN 'models'
         WHEN p_unit IN ('home_layout') THEN 'features'
         ELSE 'server' END
 $$;

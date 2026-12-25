@@ -27,7 +27,13 @@ const demoConfig: NextConfig = {
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
-  transpilePackages: ["@bragnan/client", "@bragnan/i18n", "@bragnan/presence", "@bragnan/sdk"],
+  transpilePackages: [
+    "@bragnan/client",
+    "@bragnan/i18n",
+    "@bragnan/presence",
+    "@bragnan/sdk",
+    "@bragnan/wake",
+  ],
   env: { NEXT_PUBLIC_BRAGNAN_DEMO: "1", NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
@@ -35,7 +41,13 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   output: "standalone",
-  transpilePackages: ["@bragnan/client", "@bragnan/i18n", "@bragnan/presence", "@bragnan/sdk"],
+  transpilePackages: [
+    "@bragnan/client",
+    "@bragnan/i18n",
+    "@bragnan/presence",
+    "@bragnan/sdk",
+    "@bragnan/wake",
+  ],
   async rewrites() {
     return [
       { source: "/api/:path*", destination: `${apiUrl}/api/:path*` },
@@ -48,7 +60,19 @@ const config: NextConfig = {
   },
   async headers() {
     // The API sets its own headers (framing of file previews and app interfaces included).
-    return [{ source: "/((?!api/).*)", headers: securityHeaders }];
+    return [
+      { source: "/((?!api/).*)", headers: securityHeaders },
+      // What listens for the phrase (packages/wake): the engine and its model, whose version names their folder…
+      {
+        source: "/wake/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      // …and the small files around them, which also change with a version of Bragnan.
+      ...["/wake/phone.html", "/wake/:version/:file(worker.js|phone.js|tap.js)"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "no-cache" }],
+      })),
+    ];
   },
 };
 

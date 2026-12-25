@@ -496,5 +496,13 @@
   "imports": {
     "server": "Serverdən (SSH), veb tətbiqində",
     "notRead": "Bu fayl köməkçinin arxivi kimi oxuna bilmədi."
+  },
+  "wake": {
+    "here": "Bu telefondan dinləyin",
+    "hereHint": "Mikrofon Bragnan ekranda olduğu müddətcə açıq qalır. Tətbiqdən çıxdığınızda və ya telefon kilidləndikdə bağlanır. Hər bir cihazın öz keçidi var.",
+    "denied": "Bu telefonun parametrlərində Bragnan üçün mikrofon bloklanıb.",
+    "openSettings": "Bu telefonun parametrlərini açın",
+    "old": "Bu telefondakı veb səhifələri göstərən proqram bir ifadəni dinləmək üçün çox köhnədir. Android-də Play Store-da “Android System WebView” proqramını yeniləyin; iPhone-da isə iOS-u yeniləyin. Sonra yenidən cəhd edin.",
+    "failed": "Sözü dinləyən xidmət başlamadı. Bu telefonun sizin instansiyanıza çatdığını yoxlayın, sonra yenidən cəhd edin."
   }
 }

@@ -57,6 +57,7 @@
     "fromAnother": "Siirryn toisesta avustajasta",
     "state": {
       "idle": "Valmiina",
+      "watching": "Kuuntelee herätelausetta",
       "listening": "Kuuntelee",
       "transcribing": "Kirjoittaa puhetta",
       "thinking": "Ajattelee",
@@ -7669,6 +7670,78 @@
     "manageModels": "Tämän palvelimen äänimallit",
     "voicesNone": "Tämä tarjoaja ei anna listaa äänistään: kirjoita haluamasi äänen nimi."
   },
+  "wake": {
+    "title": "Herätä Bragnan äänellä",
+    "intro": "Sano ”{phrase}”, kun Bragnan on auki tällä laitteella: se kuuntelee, tekee mitä pyydät ja lukee vastauksensa sinulle, ilman että kosket mihinkään.",
+    "quoted": "”{phrase}”",
+    "choose": "Valitse oma lauseeni",
+    "another": "Valitse toinen lause",
+    "forget": "Unohda lauseeni",
+    "forgetConfirm": "Unohda lauseesi? Mikään laitteistasi ei enää kuuntele sitä.",
+    "here": "Kuuntele tällä laitteella",
+    "hereHint": "Mikrofoni pysyy auki, kun Bragnan on auki täällä. Jokaisella laitteella on oma kytkin.",
+    "hereHintApp": "Mikrofoni pysyy auki, myös kun tämä ikkuna on suljettu, niin kauan kuin Bragnan pysyy kellon luona. Siellä oleva kuvake keskeyttää sen. Jokaisella laitteella on oma kytkin.",
+    "onDevice": "Mikrofonia kuunnellaan vain tällä laitteella: mitään sanomaasi ei lähetetä tai tallenneta ennen kuin lause kuullaan.",
+    "privacy": "Bragnan säilyttää lauseesi ja sen äänet muita laitteitasi varten; ei koskaan tallennetta. Se tuntee englannin äänet parhaiten: toisella kielellä usean selkeän tavun lause toimii paremmin.",
+    "notAllowed": "Ei käytettävissä: ylläpitäjä on poistanut lauseen kuuntelun käytöstä tässä instanssissa.",
+    "settings": "Asetukset",
+    "pause": "Lopeta kuuntelu toistaiseksi",
+    "resume": "Kuuntele uudelleen",
+    "tryAgain": "Yritä uudelleen",
+    "sensitivity": {
+      "label": "Kuinka helposti se herää",
+      "low": "Harvoin vahingossa",
+      "normal": "Tasapainoinen",
+      "high": "Pienimmästäkin kutsusta",
+      "lowHint": "Mikään muu ei juuri herätä sitä. Saatat joutua sanomaan lauseen kahdesti tai puhumaan lähempää.",
+      "normalHint": "Sopiva useimpiin huoneisiin.",
+      "highHint": "Kuuluu kauempaa ja melussa. Jokin muu saattaa herättää sen silloin tällöin."
+    },
+    "state": {
+      "starting": "Valmistautuu kuuntelemaan",
+      "watching": "Kuuntelee ”{phrase}”",
+      "resting": "Kuuntelee ”{phrase}” uudelleen hetken kuluttua",
+      "paused": "Ei kuuntele ”{phrase}”",
+      "elsewhere": "Toinen tämän selaimen välilehti kuuntelee ”{phrase}”",
+      "trouble": "Ei voi kuunnella ”{phrase}”"
+    },
+    "trouble": {
+      "denied": "Mikrofoni on estetty tälle sivustolle. Salli se selaimen sivustoasetuksissa ja yritä uudelleen.",
+      "unavailable": "Mikrofoni ei vastaa. Yhdistä mikrofoni tai sulje sitä käyttävä ohjelma ja yritä uudelleen.",
+      "unsupported": "Tämä selain ei voi kuunnella lausetta. Käytä uutta versiota Chromesta, Edgestä, Firefoxista tai Safarista.",
+      "failed": "Lauseen kuuntelija ei käynnistynyt. Lataa sivu uudelleen ja yritä uudelleen."
+    },
+    "setup": {
+      "title": "Oma lauseesi",
+      "phrase": "Lause, joka herättää Bragnanin",
+      "phraseHint": "Kaksi tai kolme sanaa, joita et muuten sano, selkeillä tavuilla.",
+      "problem": {
+        "short": "Liian lyhyt: arkiset sanat herättäisivät sen. Lisää sana.",
+        "long": "Liian pitkä sanottavaksi yhdellä kertaa.",
+        "characters": "Käytä vain kirjaimia, numeroita ja yksinkertaisia välimerkkejä."
+      },
+      "plan": "Sanot sen muutaman kerran, jotta Bragnan oppii miten sanot sen, sitten se todistaa kuulevansa sen eikä mitään muuta.",
+      "start": "Aloita",
+      "steps": {
+        "learn": "Sano lauseesi tavallisella äänelläsi ja odota seuraavaa merkkiä.",
+        "try": "Sano se uudelleen. Se on tunnistettava joka kerta ilman virhettä.",
+        "other": "Sano nyt jotain muuta tai lue tämä ääneen. Mikään siitä ei saa herättää Bragnania."
+      },
+      "other": "Tänä aamuna tein kahvia, sitten katsoin säätä. Kauppa aukeaa yhdeksältä, joten on vielä aikaa käydä puutarhassa, soittaa ystävälle ja mennä pitkää reittiä joen kautta.",
+      "count": "{count} / {times}",
+      "waiting": "Odotetaan ääntäsi",
+      "hearing": "Joku puhuu",
+      "change": "Vaihda lausetta",
+      "note": {
+        "unclear": "Se oli liian lyhyt tai liian heikko. Puhu hieman kovempaa, lähellä mikrofonia.",
+        "missed": "Ei tunnistettu. Myös tuo tapa sanoa se opitaan: sano se uudelleen.",
+        "hard": "Tätä lausetta on vaikea tunnistaa. Toinen, pidempi tai selkeämpitavuinen, toimii paremmin.",
+        "confused": "Jokin muu otettiin lauseeksesi, joten se, mikä kuulosti siltä, jätettiin sivuun. Sano lauseesi uudelleen. Jos tämä toistuu, valitse pidempi.",
+        "silent": "Mitään ei kuultu. Lue teksti ääneen tai puhu mistä tahansa."
+      },
+      "done": "Valmis: tämä laite kuuntelee nyt ”{phrase}”. Sano se, odota kahta ääntä, sitten puhu."
+    }
+  },
   "drafts": {
     "untitled": "Nimetön sovellus",
     "detailLine": "{id} {version} · versio {revision}",
@@ -10768,6 +10841,12 @@
         "about": "Näkyykö yksityinen keskustelu pyyntöjen listalla pallon vieressä, kunnes se poistetaan, ja jäljellä oleva aika. Jokainen voi piilottaa omansa.",
         "value_on": "Näkyvissä, ellei henkilö piilota niitä",
         "value_off": "Piilotettu kaikilta; ne pysyvät muistissa, kunnes ne poistetaan"
+      },
+      "wake_phrase": {
+        "name": "Bragnanin herättäminen äänellä",
+        "about": "Voivatko ihmiset antaa laitteidensa kuunnella lausetta, kuten ”Ok Bragnan”, kun sovellus on auki. Jokainen henkilö valitsee sen jokaiselle laitteelle. Se, mitä kuullaan ennen lausetta, ei koskaan poistu laitteesta.",
+        "value_on": "Sallittu niille, jotka ottavat sen käyttöön",
+        "value_off": "Pois päältä: mikään laite ei kuuntele"
       },
       "learning": {
         "name": "Oppiminen pyynnöistä",
