@@ -29,9 +29,10 @@ most servers, much for one with 4 GB. Nobody could tell which browser it was, no
   so that a download that fails leaves a browser that works. Photographing apps needs a browser that draws: with
   `text`, the light one is kept too while apps in Rust are on.
 - **Google Chrome is put together on the server.** Its terms do not let Bragnan give it away: the controller starts the
-  complete browser's image, installs the package Google signs, and keeps the result under a name of its own. It is made
-  again after two weeks, for the security fixes. The script is fixed: nothing in it comes from a request. This container
-  runs without gVisor, whose files do not reach the image; it runs none of the assistant's code.
+  complete browser's image, installs the package it downloads from Google over HTTPS, and keeps the result under a name
+  of its own. It is made again after two weeks, for the security fixes. The script is fixed: nothing in it comes from a
+  request. This container runs without gVisor, whose files do not reach the image; it runs none of the assistant's code.
+  It needs 1.5 GB of memory for a few seconds, and what went wrong is said on the screen.
 - **`text` says what it lacks.** Its tools answer that there is no picture, and handing the page over is refused before the
   person is asked; the assistant says that another browser can be chosen, and proposes the setting.
 - **It is a setting of the instance** (`browser_engine`, ADR-0083), on the screen of the sandbox: what each one takes, what
@@ -43,8 +44,9 @@ most servers, much for one with 4 GB. Nobody could tell which browser it was, no
 ## Considered
 
 - **Obscura** as the browser that only reads: Apache-2.0, and it draws. Measured on the same eight pages, it took 552 MB
-  against 193 MB, was slower, and what sites leave could not be read back (ADR-0152). Lightpanda is AGPL-3.0: it runs
-  unchanged as a program of its own, in an image of its own that has its license and says where its source is.
+  against 193 MB for Lightpanda (298 MB since it also loads styles and frames), was slower, and what sites leave could
+  not be read back (ADR-0152). Lightpanda is AGPL-3.0: it runs unchanged as a program of its own, in an image of its own
+  that has its license and says where its source is.
 - **Recommending Google Chrome.** On twelve sites, one more opened (3 times of 3 against none) and another one half of
   the time; the rest did the same with both. That is not worth asking everybody to accept its terms.
 - **The address of a browser of one's own.** It comes after this, on its own: such a browser goes round the filter of

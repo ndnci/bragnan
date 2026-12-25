@@ -30,6 +30,9 @@ pub enum DockerError {
     Protocol,
     #[error("the container engine did not answer in time")]
     Timeout,
+    /// What was run to make an image ended without it, and why.
+    #[error("{0}")]
+    NotMade(String),
     /// The sandbox turned itself off ([`crate::gate`]): the engine was not asked.
     #[error("the sandbox is off: {0}")]
     Off(String),
@@ -521,6 +524,20 @@ impl Docker {
     }
 
     /// Inspects a container (`/containers/{id}/json`).
+    /// The last lines a container wrote, on either stream.
+    pub async fn said(&self, id: &str, lines: u32) -> Result<String, DockerError> {
+        let path = format!("/containers/{}/logs?stdout=1&stderr=1&tail={lines}", encode(id));
+        let (status, bytes) = self.request(Method::GET, &path, None, self.patience).await?;
+        if !status.is_success() {
+            return Err(DockerError::Protocol);
+        }
+        let mut both = Demux::default();
+        both.feed(&bytes, 16 * 1024, 16 * 1024);
+        Ok([both.stdout, both.stderr]
+            .map(|s| String::from_utf8_lossy(&s).into_owned())
+            .join("\n"))
+    }
+
     pub async fn inspect(&self, id: &str) -> Result<Value, DockerError> {
         self.call(Method::GET, &format!("/containers/{}/json", encode(id)), None)
             .await

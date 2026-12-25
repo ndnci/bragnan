@@ -65,12 +65,16 @@ pub struct Made {
 
 /// What the images made here are found by: it holds the name each was made under.
 const MADE: &str = "bragnan.made";
-const MAKING_MEMORY: i64 = 1 << 30;
+/// Unpacking Google Chrome's package takes 1 GB for a few seconds, whatever dpkg is asked: less than Chrome itself.
+const MAKING_MEMORY: i64 = 3 << 29;
 const MAKING_TIMEOUT: Duration = Duration::from_secs(1800);
 
 /// Google Chrome, put by Google's own package beside Chromium in the image of the complete browser (ADR-0153).
-/// Its license lets a server install it and does not let Bragnan give it away.
-pub const CHROME: &str = "cd /opt/bragnan-browser && node node_modules/playwright-core/cli.js install chrome \
+/// Its license lets a server install it and does not let Bragnan give it away. Without the packages Debian adds
+/// for a desktop, but for the certificates the download is checked with.
+pub const CHROME: &str = "echo 'APT::Install-Recommends \"false\";' >/etc/apt/apt.conf.d/99bragnan \
+     && apt-get update && apt-get install -y ca-certificates \
+     && cd /opt/bragnan-browser && node node_modules/playwright-core/cli.js install chrome \
      && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*.deb \
      && test -x /opt/google/chrome/chrome";
 /// A browser that opens pages nobody checked is not kept for long.
@@ -281,6 +285,31 @@ impl OnDemandImage {
     }
 }
 
+/// Why an installation failed, in words an administrator can act on; everything it said goes to the log.
+async fn why_it_ended(docker: &Docker, id: &str, status: i64) -> String {
+    let said = docker.said(id, 40).await.unwrap_or_default();
+    tracing::warn!(status, said = %said, "an image could not be made");
+    if docker
+        .inspect(id)
+        .await
+        .is_ok_and(|c| c["State"]["OOMKilled"] == true)
+    {
+        return format!(
+            "the installation needs more than {} MB of memory",
+            MAKING_MEMORY >> 20
+        );
+    }
+    // Those of apt and curl name the cause; what comes after them only says that it failed.
+    let lines = || said.lines().map(str::trim).filter(|l| !l.is_empty());
+    let line = lines()
+        .find(|l| l.starts_with("E: ") || l.starts_with("curl: ("))
+        .or_else(|| lines().next_back())
+        .unwrap_or_default();
+    format!("the installation ended with status {status}: {line}")
+        .trim_end_matches(": ")
+        .to_owned()
+}
+
 impl OnDemandImage {
     /// Makes the image: the one it starts from, a container of it that runs the script, and what that
     /// container holds in the end.
@@ -315,10 +344,7 @@ impl OnDemandImage {
             docker.start(&id).await?;
             let status = docker.wait(&id, MAKING_TIMEOUT).await?;
             if status != 0 {
-                return Err(DockerError::Refused {
-                    status: 500,
-                    message: format!("the installation ended with status {status}"),
-                });
+                return Err(DockerError::NotMade(why_it_ended(docker, &id, status).await));
             }
             let mut changes = vec![
                 format!("USER {}", config["User"].as_str().unwrap_or("65534:65534")),

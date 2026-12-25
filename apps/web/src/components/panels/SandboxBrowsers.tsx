@@ -93,7 +93,8 @@ function Choice({ browser: b, busy }: { browser: SandboxBrowser; busy: boolean }
       className={`flex flex-col gap-2 rounded-xl border px-3 py-2 ${b.used ? "border-accent" : "border-line"}`}
       data-testid={`browser-${b.id}`}
     >
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
+      {/* Reversed, the end of the line is its top. */}
+      <div className="flex flex-wrap-reverse items-end justify-between gap-x-3 gap-y-1">
         <Radio
           className="min-w-0 flex-[1_1_260px]"
           value={b.id}

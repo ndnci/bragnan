@@ -137,11 +137,14 @@ async fn an_image_is_made_here_renewed_and_removed() {
 
     // A script that fails leaves no image, and says so.
     let bad = OnDemandImage::new(&docker, name.clone()).await.unwrap();
-    let bad = Arc::new(bad.made(made("exit 3", Duration::MAX)));
+    let bad = Arc::new(bad.made(made(
+        "echo 'E: no room left' >&2; echo failed; exit 3",
+        Duration::MAX,
+    )));
     bad.want(&docker, true).await;
     let s = settled(&bad).await;
     assert_eq!(s.state, ImageState::Failed, "{s:?}");
-    assert!(s.error.unwrap().contains("status 3"));
+    assert!(s.error.unwrap().ends_with("with status 3: E: no room left"));
     assert!(!docker.image_exists(&name).await.unwrap());
 
     let image = OnDemandImage::new(&docker, name.clone()).await.unwrap();

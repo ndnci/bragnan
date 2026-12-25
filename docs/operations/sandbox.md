@@ -335,8 +335,8 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
 |---|---|---|---|---|
 | Complete browser (Chromium with a window) | servers with 6 GB of memory or more | 1,050 MB | 1.7 GB | yes |
 | Light browser (Chromium without a window) | smaller servers | 800 MB | 1.4 GB | yes |
-| Google Chrome | the few sites that refuse the others | 1,100 MB | 2.3 GB | yes |
-| Text only (Lightpanda) | reading, on a very small server | 200 MB | 0.35 GB | **no** |
+| Google Chrome | the few sites that refuse the others | 1,100 MB | 2.2 GB | yes |
+| Text only (Lightpanda) | reading, on a very small server | 300 MB | 0.35 GB | **no** |
 
 - The memory is the highest seen while opening the same public pages one after the other, on amd64, on 2026-12-25. A
   heavy page can take more: the limit of each browser is in [Limits](#limits).

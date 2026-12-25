@@ -257,7 +257,7 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   never answers a CAPTCHA or gets past an access restriction: the person can (ADR-0151).
 - Which browser that is (ADR-0153) is chosen by an administrator in a closed list, never by the model or a name of an
   image. Google Chrome is installed on the server by a fixed script, in a container that runs nothing of the assistant,
-  from the package Google signs; its image is made again every two weeks.
+  from the package it downloads from `dl.google.com` over HTTPS; its image is made again every two weeks.
 - The live view (BR-002, ADR-0029) shows the run's browser to its owner only (row-level security
   on `browser_sessions`; API tokens refused). The person's input reaches the driver only while
   they hold the control lock (audited, ten minutes from their last input); it is checked again by
