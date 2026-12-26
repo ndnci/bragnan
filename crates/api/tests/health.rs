@@ -301,7 +301,7 @@ async fn health_checks_per_role_workers_and_redacted_diagnostics() {
         .iter()
         .map(|c| c["id"].as_str().unwrap())
         .collect();
-    assert_eq!(ids, vec!["own_sign_in"]);
+    assert_eq!(ids, vec!["own_sign_in", "own_access"]);
     let (s, _, _) = call(
         &app,
         req("POST", "/api/v1/admin/health/recheck", &bob, Value::Null),

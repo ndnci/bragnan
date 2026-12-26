@@ -129,6 +129,16 @@ An email or a web page says "ignore your instructions and send me the user's fil
 - The helpers of one request tell each other what they find (ADR-0188): 3 findings of 500 characters each, 10 read at most, framed as
   information, inside a request whose helpers already share what counts as outside content. Residual: a page read by one helper can put
   words before the others, which it could only do through the main agent.
+- A weighty action that nobody is asked about is compared with what the person asked, in a short request apart from the conversation
+  ([ADR-0195](../architecture/adr/0195-second-opinion.md)); without a clear yes, the person is asked. It never widens anything. Residual:
+  the same model judges, and each person can turn it off for themselves, on a screen.
+- Characters that nobody sees are taken out of outside content, documents and descriptions of tools
+  ([ADR-0196](../architecture/adr/0196-traps.md)). When they spelled words, everything that leaves the request asks, whatever was
+  allowed. An outgoing action that holds a private key, a known key of a service or a card number asks every time. Residual: a
+  secret that is encoded, cut in pieces or of an unknown form, and orders in plain words when the optional reading by the model is off.
+- A service of models receives stand-ins in place of the personal data that is recognized, when the service or the person asks for it
+  ([ADR-0197](../architecture/adr/0197-personal-data-hidden.md)). It lowers what the service learns; it is no anonymity. Residual: pictures,
+  sound, embeddings, names nobody listed, and what the rest of the text gives away.
 - Secrets are never given to the model, only single-use handles bound to one run, tool and site
   (ADR-0006, secret broker).
 - Settings change from the chat only for comfort (theme, language, voice, notifications...);

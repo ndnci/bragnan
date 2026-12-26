@@ -155,6 +155,8 @@ const sidebar: DefaultTheme.Sidebar = {
       collapsed: true,
       items: [
         { text: "Threat model", link: "/security/threat-model" },
+        { text: "Watched actions", link: "/security/watched-actions" },
+        { text: "Hiding personal data", link: "/security/personal-data" },
         { text: "Data retention", link: "/security/data-retention" },
         { text: "Reporting a vulnerability", link: "/security/policy" },
       ],

@@ -1,6 +1,7 @@
 "use client";
 
-import { Anchor, Button } from "@mantine/core";
+import { Anchor, Button, Menu, Tooltip } from "@mantine/core";
+import { Alert } from "@/components/Alert";
 import {
   IconBrowser,
   IconCheck,
@@ -10,7 +11,7 @@ import {
   IconSearch,
   IconShieldQuestion,
 } from "@tabler/icons-react";
-import { whatIsAsked, type Shown } from "@bragnan/client/asked";
+import { whatIsAsked, whyAsked, type Shown } from "@bragnan/client/asked";
 import type { ServerAsks } from "@bragnan/client/question";
 import { useTranslations } from "next-intl";
 import { useId, useState, type ReactNode } from "react";
@@ -39,6 +40,8 @@ export interface Asked {
   /** What a connected service asks, instead of an approval. */
   question: ServerAsks | null;
   reason: string | null;
+  /** What it would send, or what does not fit (`secret`, `second_opinion`). */
+  reasonDetail: string | null;
   searchMissing: boolean;
 }
 
@@ -88,6 +91,7 @@ function ActionCard({
   // The assistant handed the browser over: the answer is "done" or "stop".
   const handover = onLive !== undefined;
   const action = title(first.tool, first.title);
+  const why = whyAsked(first.reason, first.reasonDetail);
   const answer = (approve: boolean, remember: Remember = "once") =>
     decide.mutate({ id: first.id, approve, remember, all: several }, { onError: notify.error });
   return (
@@ -137,11 +141,16 @@ function ActionCard({
           <What asked={first} />
         )}
       </div>
-      {first.reason && (
-        <p className="m-0 text-[11px] text-muted" data-testid="approval-outside-content">
-          {t(first.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}
-        </p>
-      )}
+      {why &&
+        (why.care ? (
+          <Alert color="orange" variant="light" p="xs" data-testid="approval-why">
+            {t(why.text, { why: first.reasonDetail ?? "" })}
+          </Alert>
+        ) : (
+          <p className="m-0 text-[11px] text-muted" data-testid="approval-outside-content">
+            {t(why.text)}
+          </p>
+        ))}
       {asked.some((a) => a.searchMissing) && <SearchMissing />}
       {handover && (
         <div className="flex flex-wrap items-center gap-2">

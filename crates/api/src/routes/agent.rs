@@ -304,8 +304,13 @@ pub struct ApprovalDto {
     /// `outside_content` when asked because the request had read outside content (a web page, an
     /// email, another service's answer) before this outgoing action, though the person's rules
     /// would have let it run; `unknown_address` when, after such content, it wants to open an address
-    /// that nobody gave it; absent when the tool's own rule asked.
+    /// that nobody gave it; `secret` when it would send a private key, the key of a service or the number of
+    /// a card; `trap` when the request met a text made to steer the assistant; `second_opinion` when another look
+    /// found that it does not fit what was asked; absent when the tool's own rule asked.
     pub reason: Option<String>,
+    /// For `secret`, what it would send: `private_key`, `key` or `card`. For `second_opinion`, what does not fit,
+    /// in the person's language; absent when no opinion could be given.
+    pub reason_detail: Option<String>,
     /// The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
     /// request.
     pub site: Option<String>,
@@ -352,6 +357,7 @@ fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
         status: a.status,
         remember: a.remember,
         reason: a.reason,
+        reason_detail: a.reason_detail,
         site: a.site,
         batch_id: a.batch_id,
         search_missing: a.search_missing,

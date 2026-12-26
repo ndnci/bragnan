@@ -1,3 +1,4 @@
+// cspell:ignore Lilas
 //! The person's own settings, and those of the instance for its administrators.
 
 use anyhow::{Context as _, Result, bail, ensure};
@@ -77,6 +78,21 @@ const MINE: &[(&str, &str, &str)] = &[
         "what it does when it looks over your memory: propose, apply (puts together what says the same) or off",
     ),
     (
+        "second-opinion",
+        "preferences.second_opinion",
+        "a second look at the weighty actions nobody asks you about: free (where it acts without asking), always or never",
+    ),
+    (
+        "hide-personal",
+        "preferences.hide_personal",
+        "your personal data is taken out of what is sent to models elsewhere: true or false",
+    ),
+    (
+        "hidden-words",
+        "preferences.hidden_words",
+        "what is hidden besides addresses and numbers: a street,the name of a relative… or none",
+    ),
+    (
         "cards-hours",
         "preferences.cards_hours",
         "hours the card of a finished request stays; 0: for good",
@@ -123,8 +139,8 @@ const MINE: &[(&str, &str, &str)] = &[
     ),
 ];
 
-/// The setting that is a list, written with commas.
-const LIST: &str = "preferences.header";
+/// The settings that are lists, written with commas.
+const LISTS: [&str; 2] = ["preferences.header", "preferences.hidden_words"];
 
 pub async fn mine(client: &mut Client, out: Out) -> Result<()> {
     let user = client.get("/api/v1/me").await?["user"].take();
@@ -160,8 +176,8 @@ fn change(name: &str, value: &str) -> Result<Value> {
         bail!("no setting “{}”: {}", clean(name), names.join(", "));
     };
     let value = match value {
-        "none" | "" if *at == LIST => json!([]),
-        all if *at == LIST => all.split(',').map(|i| json!(i.trim())).collect(),
+        "none" | "" if LISTS.contains(at) => json!([]),
+        all if LISTS.contains(at) => all.split(',').map(|i| json!(i.trim())).collect(),
         "true" => json!(true),
         "false" => json!(false),
         v => v.parse::<i64>().map_or_else(|_| json!(v), |n| json!(n)),
@@ -403,6 +419,10 @@ mod tests {
         assert_eq!(
             change("shortcuts", "none").unwrap(),
             json!({ "preferences": { "header": [] } })
+        );
+        assert_eq!(
+            change("hidden-words", "rue des Lilas, 42").unwrap(),
+            json!({ "preferences": { "hidden_words": ["rue des Lilas", "42"] } })
         );
         assert!(change("colour", "red").is_err());
     }

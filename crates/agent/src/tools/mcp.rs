@@ -40,17 +40,19 @@ fn def_for(server: &Server, t: &ToolInfo) -> ToolDef {
     } else {
         (Effect::External, Risk::Sensitive)
     };
-    let title = t.title.clone().unwrap_or_else(|| t.name.clone());
+    // The person reviewed what they could see: what they could not is not given to the model (ADR-0196).
+    let seen = |text: &str| bragnan_core::hidden::seen(text).text.into_owned();
+    let title = seen(t.title.as_deref().unwrap_or(&t.name));
     let description = if t.description.is_empty() {
         format!("{title} (MCP server: {})", server.name)
     } else {
-        format!("{} (MCP server: {})", t.description, server.name)
+        format!("{} (MCP server: {})", seen(&t.description), server.name)
     };
     ToolDef {
         name: intern(&agent_tool_name(&server.slug, &t.name)),
         description: intern(&description),
         title: intern(&format!("{}: {title}", server.name)),
-        parameters: t.input_schema.clone(),
+        parameters: crate::traps::visible(t.input_schema.clone()),
         effect,
         risk,
         // A program (stdio) is started for the call first.

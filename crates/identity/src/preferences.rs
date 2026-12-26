@@ -1,7 +1,8 @@
+// cspell:ignore Lilas
 //! How a person likes the app to show things: small choices made on the screen itself, kept with
 //! the account so that every device shows them alike (ADR-0092).
 
-use bragnan_core::{error::Error, layouts};
+use bragnan_core::{error::Error, layouts, personal, redact};
 use serde::{Deserialize, Serialize};
 
 /// What was chosen; a choice never made has its default, one from a later version is ignored.
@@ -55,6 +56,12 @@ pub struct Preferences {
     pub automation_care: bool,
     /// What the assistant does when it tidies their memory: one of [`MEMORY_TIDY`] (ADR-0191).
     pub memory_tidy: String,
+    /// Where a weighty action that nobody is asked about is looked at once more: one of [`SECOND_OPINION`].
+    pub second_opinion: String,
+    /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
+    pub hide_personal: bool,
+    /// What is hidden besides what is recognized by itself, whatever its capitals.
+    pub hidden_words: Vec<String>,
     /// The rows of the avatar's menu that also have a button in the bar at the top, between the search
     /// and the notifications: what [`header_item`] knows. The app shows them in the menu's order.
     pub header: Vec<String>,
@@ -108,6 +115,9 @@ pub const LEARNING: [&str; 3] = ["instance", "propose", "off"];
 /// The person answers what is proposed, what says the same is put together at once, or nothing is looked at (ADR-0191).
 pub const MEMORY_TIDY: [&str; 3] = ["propose", "apply", "off"];
 
+/// Where the assistant acts without asking, everywhere, or nowhere (ADR-0195).
+pub const SECOND_OPINION: [&str; 3] = ["free", "always", "never"];
+
 /// An hour, six, a day, three days, a week, a month, three months, for good.
 pub const CARD_HOURS: [i32; 8] = [1, 6, 24, 72, 168, 720, 2160, 0];
 
@@ -136,9 +146,31 @@ impl Default for Preferences {
             tasks_alone: true,
             automation_care: true,
             memory_tidy: MEMORY_TIDY[0].into(),
+            second_opinion: SECOND_OPINION[0].into(),
+            hide_personal: false,
+            hidden_words: Vec::new(),
             header: Vec::new(),
         }
     }
+}
+
+/// Why these words cannot be kept, as a stable code.
+fn check_words(words: &[String]) -> Result<(), &'static str> {
+    if words.len() > personal::MOST_WORDS {
+        return Err("too_many");
+    }
+    let length = personal::SHORTEST_WORD..=personal::LONGEST_WORD;
+    if words
+        .iter()
+        .any(|w| !length.contains(&w.trim().chars().count()) || w.chars().any(char::is_control))
+    {
+        return Err("length");
+    }
+    // This list is read by the app and shown in it: a password has the vault.
+    if words.iter().any(|w| redact::looks_like_secret(w)) {
+        return Err("contains_secret");
+    }
+    Ok(())
 }
 
 /// The choices to change; the others stay.
@@ -189,6 +221,12 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_tidy: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub second_opinion: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hide_personal: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hidden_words: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub header: Option<Vec<String>>,
 }
 
@@ -232,6 +270,16 @@ impl PreferencesUpdate {
         {
             return Err(Error::field("memory_tidy", "invalid"));
         }
+        if self
+            .second_opinion
+            .as_deref()
+            .is_some_and(|how| !SECOND_OPINION.contains(&how))
+        {
+            return Err(Error::field("second_opinion", "invalid"));
+        }
+        if let Some(words) = &self.hidden_words {
+            check_words(words).map_err(|code| Error::field("hidden_words", code))?;
+        }
         if self.topics.as_deref().is_some_and(|how| !TOPICS.contains(&how)) {
             return Err(Error::field("topics", "invalid"));
         }
@@ -253,6 +301,23 @@ impl PreferencesUpdate {
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
+
+    #[test]
+    fn hidden_words_are_short_and_no_secrets() {
+        let refused = |words: Vec<String>| {
+            let update = PreferencesUpdate {
+                hidden_words: Some(words),
+                ..PreferencesUpdate::default()
+            };
+            update.check().err().map(|e| e.fields[0].code.clone())
+        };
+        assert_eq!(refused(vec!["rue des Lilas".into(), "Li".into()]), None);
+        assert_eq!(refused(vec!["a ".into()]).as_deref(), Some("length"));
+        assert_eq!(refused(vec!["a".repeat(81)]).as_deref(), Some("length"));
+        assert_eq!(refused(vec!["ab".into(); 101]).as_deref(), Some("too_many"));
+        let token = format!("ghp_{}", "aB3dE6gH9jK2mN5pQ8sT1vW4xY7zA0cD3fG6");
+        assert_eq!(refused(vec![token]).as_deref(), Some("contains_secret"));
+    }
 
     #[test]
     fn missing_and_unknown_choices_do_not_matter() {

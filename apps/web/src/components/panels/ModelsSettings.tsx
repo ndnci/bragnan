@@ -1,6 +1,6 @@
 "use client";
 
-import { Anchor, Button, Checkbox, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Anchor, Button, Checkbox, PasswordInput, Switch, TextInput, Tooltip } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { notifications } from "@mantine/notifications";
 import {
@@ -39,6 +39,7 @@ import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Uses } from "./localModels/Rating";
+import { HidePersonalSettings } from "./HidePersonalSettings";
 import { ModelChoiceAdmin } from "./ModelChoiceSettings";
 import { OptionCard } from "./OptionsSettings";
 import { ProfileSettings } from "./ProfileSettings";
@@ -100,6 +101,7 @@ export function ModelsSettings() {
       )}
       <Subscriptions />
       {all.length > 0 && <ProfileSettings />}
+      {all.length > 0 && <HidePersonalSettings />}
     </div>
   );
 }
@@ -384,6 +386,11 @@ function ProviderCard({
             {t("local")}
           </InfoBadge>
         )}
+        {p.mask_personal && (
+          <InfoBadge info={tAll("hidePersonal.serviceHint")} variant="outline" color="teal">
+            {tAll("hidePersonal.badge")}
+          </InfoBadge>
+        )}
         {!p.managed && !p.built_in && manage && (
           <span className="ms-auto text-xs text-muted">
             {p.connection
@@ -437,6 +444,9 @@ function ProviderCard({
             <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
               {t("makeDefault")}
             </Button>
+          )}
+          {isAdmin && manage && (
+            <HidesPersonal provider={p} onChange={(on) => patch({ mask_personal: on })} />
           )}
         </div>
       ) : !p.editable || !manage ? (
@@ -502,6 +512,7 @@ function ProviderCard({
               checked={p.enabled}
               onChange={(e) => patch({ enabled: e.currentTarget.checked })}
             />
+            <HidesPersonal provider={p} onChange={(on) => patch({ mask_personal: on })} />
             {isAdmin && !p.connection && <ProviderSharing provider={p} notice={entry?.notice} />}
             {answers && !p.is_default && (
               <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
@@ -545,6 +556,20 @@ function ProviderCard({
         </div>
       )}
     </li>
+  );
+}
+
+/** Whether personal data is taken out of what this service receives (ADR-0197). */
+function HidesPersonal({ provider: p, onChange }: { provider: Provider; onChange: (on: boolean) => void }) {
+  const t = useTranslations("hidePersonal");
+  return (
+    <Tooltip label={t("serviceHint")} multiline w={300} events={{ hover: true, focus: true, touch: true }}>
+      <Switch
+        label={t("service")}
+        checked={p.mask_personal}
+        onChange={(e) => onChange(e.currentTarget.checked)}
+      />
+    </Tooltip>
   );
 }
 

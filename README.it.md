@@ -122,11 +122,13 @@ Legge 24 di questi: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemi
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan e
 Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazione può essere annullata e le automazioni arrivano sospese. L'archivio originale viene conservato, crittografato, finché non lo elimini. La [guida](docs/guide/import-from-another-assistant.md) spiega come ottenere il file da ciascuno e cosa alcuni di essi ne escludono.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Cosa fa
 
 - **Un ricordo che puoi vedere.** Ciò che impara viene archiviato per argomenti e progetti, con l’origine. Lo correggi, lo esporti o glielo fai dimenticare; la modalità privata gli impedisce di imparare.
+- **Una memoria sempre aggiornata.** Rilegge ciò che cambia nelle cartelle che scegli nei tuoi archivi online, trova nei tuoi contatti le persone che nomini e propone una volta a settimana quali ricordi unire o dimenticare.
 - **Lavoro, con approvazione.** Attività con una bacheca e un calendario, automazioni su pianificazione, su eventi o su webhook firmati, account di posta, file con versioni, link di condivisione e un editor per testo e codice. Qualunque cosa con un effetto all’esterno (invio, eliminazione, spesa) aspetta la tua decisione.
+- **Obiettivi che porta avanti.** Di’ cosa deve essere raggiunto: lavora turno dopo turno, controlla dopo ciascuno e ti dice quando è fatto o quando ha bisogno di te, entro il tuo budget.
 - **Tabelle tue.** Candidature, prospect, scorte, spese: le colonne che scegli, mostrate come tabella, carte, calendario o grafico. L’assistente e le tue automazioni le riempiono, ci contano e non aggiungono mai la stessa cosa due volte. File CSV ed Excel, ed esportazioni di Notion e Airtable, entrano.
 - **Da una registrazione ai suoi appunti.** Allega una riunione o un memo vocale: ciò che viene detto viene trascritto con i relativi orari, poi riassunto, con le decisioni prese e le attività da fare.
 - **Qualsiasi modello, budget reali.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateway come OpenRouter e Vercel AI Gateway, una dozzina di host di modelli aperti, qualsiasi server compatibile con OpenAI, o Ollama. Fallback tra modelli, prezzi che imposti e limiti di spesa controllati nel database prima di ogni chiamata.
@@ -141,6 +143,7 @@ Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazion
 - **Impara dal suo lavoro.** Dopo una richiesta difficile conserva ciò che ha funzionato come skill e corregge la skill che l’ha portato fuori strada. Le modifiche si applicano da sole o aspettano te, come scegli, e qualsiasi testo precedente può essere ripristinato.
 - **Ricerca approfondita, entro un budget.** Cerca sul web e su articoli scientifici, legge PDF e documenti office, invia aiutanti affiancati e riferisce durante il percorso; ogni richiesta può avere il proprio budget e tempo, modificati mentre è in esecuzione. I kit scientifici (dati, R, CAD, chimica, biologia…) danno alla sua officina gli strumenti di un campo.
 - **Ruoli e autonomia.** I ruoli dicono cosa ogni persona può fare e spendere; tre modalità, da attento a libero, impostano quanto l’assistente può fare senza chiedere, e tutto rimane regolabile.
+- **Controllato da un secondo sguardo.** Dove agisce senza chiedere, ogni azione importante viene verificata in anticipo rispetto alla tua richiesta. Ordini nascosti in pagine ed email vengono rimossi, chiavi e numeri di carta non escono mai senza di te, e i tuoi dati personali possono essere nascosti al servizio del tuo modello.
 - **Ovunque tu sia.** L’app web, un’app per telefono, un’estensione per browser e un comando per il tuo terminale, collegati direttamente alla tua istanza; ciò che condividi con esso da qualsiasi app del telefono; 22 app di chat, da Telegram, WhatsApp, Signal, Slack, Teams e Matrix a IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notifiche su ntfy, Gotify, Pushover o un tuo webhook firmato; voce nel browser o sul server. In 22 lingue, dall’inglese all’arabo, cinese e ucraino.
 - **Costruito per essere eseguito.** Un centro salute, statistiche, metriche Prometheus, avvisi di aggiornamento firmati, backup crittografati e ripristini sicuri.
 

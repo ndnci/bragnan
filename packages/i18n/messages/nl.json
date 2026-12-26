@@ -1872,6 +1872,14 @@
       "everyTime": "Kritieke acties vragen elke keer.",
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
       "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen.",
+      "why": {
+        "privateKey": "Het zou een privésleutel versturen. Wie die heeft, kan zich als jou aanmelden. Sta het alleen toe als je weet wie het ontvangt.",
+        "key": "Het zou de sleutel of het token van een dienst versturen. Wie die heeft, kan die dienst als jou gebruiken.",
+        "card": "Het zou het nummer van een betaalkaart versturen.",
+        "trap": "Dit verzoek las een tekst die bedoeld was om Bragnan te sturen. Tot het eindigt, wacht alles wat vertrekt op jou. Kijk goed naar wat er wordt verstuurd en naar wie.",
+        "secondOpinion": "Een tweede blik vond dat dit misschien niet is wat je vroeg: {why}",
+        "noOpinion": "Bragnan kon niet controleren of dit is wat je vroeg, dus vraagt het aan jou."
+      },
       "approve": "Toestaan",
       "deny": "Weigeren",
       "handover": {
@@ -1988,6 +1996,10 @@
         "askAdmin": "Een beheerder kan er een kiezen in Verbonden diensten.",
         "choose": "Kies een zoekdienst"
       }
+    },
+    "trap": {
+      "hidden": "Deze tekst bevatte woorden in tekens die niemand ziet, een bekende manier om een assistent opdrachten te geven. Bragnan heeft ze verwijderd. Wat dit verzoek nu verlaat, wacht op jou.",
+      "orders": "Deze tekst lijkt opdrachten te geven aan een assistent. Bragnan volgt ze niet op. Wat dit verzoek nu verlaat, wacht op jou."
     },
     "question": {
       "title": "{server} vraagt je iets",
@@ -3114,6 +3126,31 @@
     "help": "Na {$automationAnswers} antwoorden, of {$automationFailures} mislukkingen op rij. Er verandert niets voordat je het accepteert. Elke blik is één kort verzoek aan je model en telt mee in je budget.",
     "open": "Mijn automatiseringen bekijken"
   },
+  "secondOpinion": {
+    "title": "Een tweede mening",
+    "about": "Sommige acties worden uitgevoerd zonder het jou te vragen: het verzenden van een e-mail waarbij Bragnan vrij handelt, of wat je voorgoed hebt toegestaan. Net daarvoor vergelijkt een kort verzoek aan jouw model de actie met wat je vroeg. Als het niet past, vraagt Bragnan het jou en zegt waarom. Het kan er alleen voor zorgen dat Bragnan vaker vraagt, nooit minder.",
+    "label": "Bekijk een actie twee keer",
+    "value_free": "Waar Bragnan vrij handelt",
+    "value_always": "Elke gewichtige actie",
+    "value_never": "Nooit",
+    "hint_free": "Alleen waar een beheerder Bragnan laat handelen zonder het jou te vragen.",
+    "hint_always": "Ook voor de acties die je voorgoed hebt toegestaan. Elke blik is één kort verzoek meer en telt mee in jouw budget.",
+    "hint_never": "Wat is toegestaan, wordt meteen uitgevoerd."
+  },
+  "hidePersonal": {
+    "title": "Jouw persoonlijke gegevens",
+    "about": "Om je te antwoorden, stuurt Bragnan je gesprek naar de service van jouw model. Het kan eerst vervangen wat persoonlijk is: e-mailadressen, telefoonnummers, bankrekeningen, betaalkaarten, jouw naam en de woorden die jij hier opsomt. Het model ziet vervangers zoals person001@masked.invalid. De echte waarden zijn terug in het antwoord voordat je het leest, en in wat Bragnan voor je doet.",
+    "label": "Verberg mijn persoonlijke gegevens voor elke service",
+    "hint": "Modellen die op je eigen netwerk draaien, ontvangen nog steeds alles.",
+    "limits": "Verzonden zoals ze zijn: foto's, opnames, de documenten die je geheugenzoekopdracht leest, en namen die niet op jouw lijst staan. Een model dat vervangers ziet, kan iets minder goed antwoorden over namen en adressen.",
+    "words": "Verberg ook deze woorden",
+    "wordsHint": "De naam van een familielid, een straat, een bedrijf: maximaal {$hiddenWords}, één per keer. Hoofdletters maken niet uit. Geen wachtwoord hier: bewaar die in de kluis.",
+    "wordsPlaceholder": "Typ een woord, dan Enter",
+    "wordsUnused": "Gebruikt door de services die persoonlijke gegevens verbergen, en door allemaal zodra dit aan staat.",
+    "service": "Verberg persoonlijke gegevens",
+    "serviceHint": "Adressen, nummers en namen worden vervangen voordat een gesprek naar deze service gaat, voor iedereen die het gebruikt, en teruggezet in het antwoord.",
+    "badge": "Persoonlijke gegevens verborgen"
+  },
   "tasks": {
     "place": "Weergeven",
     "search": "Zoeken",
@@ -4030,6 +4067,7 @@
       },
       "instance": {
         "strain": "De server heeft het zwaar",
+        "security": "Beveiligingscontrole",
         "sandbox_off": "De code sandbox is uitgeschakeld",
         "sandbox_limits": "Limieten van de code-sandbox",
         "limit_reached": "Vaak bereikte limiet",
@@ -6135,6 +6173,13 @@
     "introAdmin": "Controles voor deze instantie en voor je account.",
     "introUser": "Controles voor je account. Je beheerder ziet de instantiecontroles.",
     "checkedAt": "Gecontroleerd om {time} · versie {version}.",
+    "views": {
+      "label": "Welke controles",
+      "all": "Alles",
+      "care": "Bekijken",
+      "security": "Beveiliging"
+    },
+    "nothingHere": "Niets te bekijken hier.",
     "refresh": "Opnieuw controleren",
     "diagnostics": "Diagnostiek downloaden",
     "diagnosticsSaved": "Diagnostiek gedownload.",
@@ -6145,6 +6190,7 @@
       "warning": "Aandacht nodig",
       "unknown": "Onbekend",
       "off": "Niet ingesteld",
+      "accepted": "Zo gelaten",
       "ok": "OK"
     },
     "category": {
@@ -6159,6 +6205,15 @@
         "warning": "Alleen je wachtwoord beschermt je account. Voeg tweestapsaanmelding of een passkey toe.",
         "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
         "action": "Beveiliging aanmelding openen"
+      },
+      "own_access": {
+        "title": "Jouw apparaten en tokens",
+        "ok": "Elk apparaat en token dat jouw account opent, is recent gebruikt.",
+        "warning": "Niet gebruikt voor {days} dagen, en ze kunnen nog steeds jouw account openen: {devices, plural, one {# apparaat} other {# apparaten}}, {tokens, plural, one {# API-token} other {# API-tokens}}. Sluit wat je niet meer gebruikt.",
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "action": "Bekijk ze",
+        "close": "Sluit ze allemaal",
+        "closed": "Gesloten. Een apparaat dat nog van jou is, kan opnieuw inloggen."
       },
       "database": {
         "title": "Database",
@@ -6213,7 +6268,46 @@
         "title": "Aanmelden beheerder",
         "ok": "Elke beheerder gebruikt tweestapsaanmelding of een passkey.",
         "warning": "{without, plural, one {# beheerder meldt} other {# beheerders melden}} zich alleen aan met een wachtwoord. Vraag hen om tweestapsaanmelding of een passkey toe te voegen.",
-        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld."
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "action": "Voeg de mijne toe"
+      },
+      "assistant_freedom": {
+        "title": "Vrijheid van de assistent",
+        "ok": "De assistent vraagt voordat hij handelt, voor iedereen die deze instantie niet beheert.",
+        "people": "De assistent handelt zonder te vragen voor {people, plural, one {# persoon} other {# mensen}} die deze instantie niet beheren. Wat het voor hen doet, kan geld kosten of de server verlaten.",
+        "rules": "{rules, plural, one {# actie die altijd vraagt, doet dat niet meer} other {# acties die altijd vragen, doen dat niet meer}}: betalen, een geheim tonen, definitief verwijderen, of iets naar buiten sturen of een adres openen na het lezen van wat van buiten komt.",
+        "both": "De assistent handelt zonder te vragen voor {people, plural, one {# persoon} other {# mensen}} die deze instantie niet beheren. Bovendien, {rules, plural, one {# actie die altijd vraagt, doet dat niet meer} other {# acties die altijd vragen, doen dat niet meer}}: betalen, een geheim tonen, definitief verwijderen, of iets naar buiten sturen of een adres openen na het lezen van wat van buiten komt.",
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "action": "Wijzig wat het mag doen"
+      },
+      "sensitive_features": {
+        "title": "Gevoelige functies",
+        "ok": "Geen functie die een toegang opent, is ingeschakeld.",
+        "warning": "Ingeschakeld, en ze openen een toegang of laten iets naar buiten: {list}. Houd degene die je gebruikt.",
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "action": "Open de functies"
+      },
+      "new_accounts": {
+        "title": "Nieuwe accounts",
+        "ok": "Niemand krijgt hier een account zonder uitgenodigd te zijn of te worden toegelaten door je eigen identiteitsprovider.",
+        "warning": "Iedereen kan een account openen bij {name}, en een eerste aanmelding creëert er hier een. Schakel het aanmaken van accounts uit, of gebruik een adres dat bij jouw organisatie hoort.",
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "action": "Open eenmalige aanmelding"
+      },
+      "idle_accounts": {
+        "title": "Accounts die niemand gebruikt",
+        "ok": "Elk account is in de afgelopen {days} dagen gebruikt.",
+        "warning": "{accounts, plural, one {# account vertoont geen teken van leven} other {# accounts vertonen geen teken van leven}} gedurende {days} dagen en kunnen nog steeds worden geopend. Schakel die van mensen die zijn vertrokken uit.",
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "action": "Bekijk de accounts"
+      },
+      "backup_secrecy": {
+        "title": "Privacy van back-ups",
+        "ok": "De laatste back-up is versleuteld.",
+        "warning": "De laatste back-up is niet versleuteld: wie het bestand vindt, kan lezen wat erin staat, behalve de geheimen van de kluis. Geef eenmalig je openbare sleutel om de volgende te versleutelen.",
+        "off": "Nog geen back-up om te bekijken.",
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "action": "Open back-ups"
       },
       "models": {
         "title": "Taalmodellen",
@@ -6361,7 +6455,13 @@
     "retry": "Probeer het nu opnieuw",
     "retryWorked": "Programma's starten weer in de sandbox.",
     "retryFailed": "Er start nog steeds niets in de sandbox.",
-    "retryAsked": "Bragnan probeert het binnen een paar minuten opnieuw."
+    "retryAsked": "Bragnan probeert het binnen een paar minuten opnieuw.",
+    "accept": {
+      "leave": "Zo laten",
+      "take": "Opnieuw bekijken",
+      "left": "Een beheerder heeft dit zo gelaten op {date}. Het komt terug wanneer het verandert.",
+      "saved": "Zo gelaten. Het komt terug wanneer het verandert."
+    }
   },
   "stats": {
     "period": "Periode",
@@ -12743,6 +12843,30 @@
         "about": "De assistent kan de telefoon-app vragen naar wat alleen de telefoon heeft: waar deze is, een contact, wat de agenda's bevatten, of een evenement om toe te voegen. De app laat zien wat er wordt gevraagd en waarom, en elke persoon stuurt het wel of niet. Niets wordt vanzelf gegeven, en niemands telefoon wordt gevolgd.",
         "value_on": "Aan: de assistent mag vragen, elke persoon beslist",
         "value_off": "Uit: telefoons worden nooit gevraagd"
+      },
+      "feature_security_check": {
+        "name": "Wekelijkse beveiligingscontrole",
+        "about": "Een keer per week kijkt Bragnan naar hoe de instantie is ingesteld: aanmelding van beheerders, vrijheid van de assistent, gevoelige functies, accounts die niemand gebruikt, back-ups. Beheerders krijgen een bericht wanneer er iets nieuws aandacht nodig heeft. Gezondheid heeft deze controles op elk moment.",
+        "value_on": "Aan: beheerders worden wekelijks op de hoogte gebracht van wat er nieuw is",
+        "value_off": "Uit: de controles zijn alleen in Gezondheid"
+      },
+      "feature_second_opinion": {
+        "name": "Een tweede mening",
+        "about": "Voordat een gewichtige actie waar niemand naar wordt gevraagd, wordt uitgevoerd, vergelijkt een kort verzoek aan het model deze met wat de persoon vroeg. Als het niet past, wordt de persoon gevraagd, met de reden. Het zorgt er alleen voor dat de assistent vaker vraagt.",
+        "value_on": "Aan: waar de assistent vrij handelt, en waar elke persoon het wil",
+        "value_off": "Uit: wat is toegestaan, wordt meteen uitgevoerd"
+      },
+      "feature_traps": {
+        "name": "Vallen en geheimen",
+        "about": "Tekens die niemand ziet, worden verwijderd uit de pagina's, e-mails en bestanden die Bragnan leest: een bekende manier om het opdrachten te geven. Zodra een verzoek zo'n tekst tegenkwam, wacht wat het verlaat op de persoon. Een actie die een privésleutel, de sleutel van een dienst of een kaartnummer zou versturen, vraagt altijd.",
+        "value_on": "Aan: er wordt niets voor verzonden en het kost niets",
+        "value_off": "Uit: teksten worden gelezen zoals ze binnenkomen"
+      },
+      "feature_trap_reader": {
+        "name": "Teksten twee keer lezen op vallen",
+        "about": "Voordat Bragnan een pagina, e-mail of bestand van buitenaf gebruikt, zegt het model of het opdrachten geeft aan een assistent. Het vindt vallen die in gewone woorden zijn geschreven. Elke tekst kost één kort verzoek meer en het antwoord komt iets later.",
+        "value_on": "Aan: elke tekst van buitenaf wordt nog een keer gelezen",
+        "value_off": "Uit: de andere beschermingen blijven"
       }
     },
     "amounts": {
@@ -13177,7 +13301,8 @@
       "work": "Om te werken en dingen te maken",
       "voice": "Stem",
       "share": "Om te delen",
-      "access": "Vanuit andere programma's"
+      "access": "Vanuit andere programma's",
+      "guard": "Om de wacht te houden"
     },
     "fixed": {
       "elsewhere": "Het wordt op een eigen scherm ingesteld.",
@@ -13614,6 +13739,7 @@
       "people_birthdays": "Verjaardagen zoeken",
       "robot_step": "Een robot trainen",
       "sandbox_build_image": "Een kit voorbereiden",
+      "security_check": "Beveiligingscontrole",
       "server_backup_nightly": "De nachtback-up starten",
       "server_disk": "Meten wat de schijf vult",
       "tables_import": "Een bestand importeren in een tabel",
@@ -14153,6 +14279,11 @@
       "title": "Dit nu stoppen?",
       "what": "Het eindigt waar het is. Wat niet af was, is verloren.",
       "do": "Stoppen"
+    },
+    "idleAccess": {
+      "title": "Deze apparaten en tokens sluiten?",
+      "what": "Ze openen je account niet langer. Een programma dat nog een van de tokens gebruikt, stopt met werken en een van je apparaten moet opnieuw inloggen.",
+      "do": "Sluit ze allemaal"
     }
   },
   "brief": {

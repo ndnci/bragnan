@@ -50,6 +50,7 @@ pub const OPTIONAL_KINDS: &[&str] = &[
     "memory.tidy_one",
     "models.refresh",
     "sandbox.build_image",
+    "security.check",
     "tables.import",
     "tasks.alone",
     "training.step",

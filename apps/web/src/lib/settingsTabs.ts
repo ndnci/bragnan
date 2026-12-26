@@ -147,7 +147,7 @@ export const settingsTabs: SettingsTab[] = [
     uses: "own_models",
     group: "assistant",
     icon: IconCpu,
-    search: ["settings.models", "settings.profiles"],
+    search: ["settings.models", "settings.profiles", "hidePersonal"],
   },
   { id: "voice", panel: "account", group: "assistant", icon: IconMicrophone, search: ["voice", "wake"] },
   {
@@ -313,6 +313,10 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_recordings",
       "options.units.feature_your_browser",
       "options.units.feature_your_phone",
+      "options.units.feature_security_check",
+      "options.units.feature_second_opinion",
+      "options.units.feature_traps",
+      "options.units.feature_trap_reader",
     ],
   },
   {

@@ -12,7 +12,8 @@ use bragnan_core::config::{ManagedProfileModels, ManagedProviderConfig, Mode};
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_core::ids::new_id;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
-use bragnan_providers::{ModelInfo, ModelUse, ProviderConfig, ProviderKind};
+use bragnan_identity::preferences::Preferences;
+use bragnan_providers::{Mask, ModelInfo, ModelUse, ProviderConfig, ProviderKind};
 use bragnan_vault::{Envelope, Sealed};
 use serde::Serialize;
 use serde_json::Value;
@@ -46,6 +47,8 @@ pub struct ProviderRow {
     pub created_at: OffsetDateTime,
     /// The sign-in it answers through instead of a key (a ChatGPT plan, ADR-0070).
     pub oauth_connection_id: Option<Uuid>,
+    /// Personal data is taken out of what is sent to it, for everyone who uses it (ADR-0197).
+    pub mask_personal: bool,
 }
 
 impl ProviderRow {
@@ -116,7 +119,7 @@ impl ProviderRow {
 const COLUMNS: &str =
     "id, owner_user_id, kind, label, base_url, allow_private, key_hint, ciphertext IS NOT NULL AS has_key,
      default_model, enabled, is_default, managed, profile_models, models, models_fetched_at, created_at,
-     oauth_connection_id";
+     oauth_connection_id, mask_personal";
 
 #[derive(Debug, Default)]
 pub struct NewProvider {
@@ -141,6 +144,8 @@ pub struct ProviderUpdate {
     pub is_default: Option<bool>,
     /// Share with everyone, or take back as the caller's own (administrators only).
     pub shared: Option<bool>,
+    /// Take personal data out of what is sent to it.
+    pub mask_personal: Option<bool>,
 }
 
 /// What depends on a provider besides the administrator asking, as counts.
@@ -282,6 +287,7 @@ pub async fn candidate(tx: &mut Tx, mode: Mode, new: &NewProvider) -> Result<Pro
         api_key: c.key.map(|k| Zeroizing::new(k.trim().to_string())),
         allow_private: new.allow_private,
         token: None,
+        mask: None,
     })
 }
 
@@ -638,7 +644,9 @@ pub async fn update(
         || up.base_url.is_some()
         || up.api_key.is_some()
         || (up.default_model.is_some() && !current.built_in())
-        || up.enabled.is_some();
+        || up.enabled.is_some()
+        // The host's service may be told less; what runs on this server keeps everything here.
+        || (up.mask_personal.is_some() && current.built_in());
     if current.fixed() && settings_touched {
         return Err(is_fixed(&current));
     }
@@ -707,6 +715,7 @@ pub async fn update(
             wrapped_dek = coalesce($10, wrapped_dek),
             ciphertext = coalesce($11, ciphertext),
             key_hint = coalesce($12, key_hint),
+            mask_personal = coalesce($13, mask_personal),
             updated_at = now()
          WHERE id = $1 RETURNING {COLUMNS}"
     )))
@@ -722,6 +731,7 @@ pub async fn update(
     .bind(sealed.as_ref().map(|s| s.wrapped_dek.clone()))
     .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
     .bind(up.api_key.as_deref().map(|k| key_hint(k)))
+    .bind(up.mask_personal)
     .fetch_optional(&mut **tx)
     .await
     .map_err(db_err)?
@@ -729,6 +739,9 @@ pub async fn update(
     let mut meta = serde_json::json!({ "key_changed": up.api_key.is_some() });
     if let Some(shared) = sharing {
         meta["shared"] = shared.into();
+    }
+    if let Some(on) = up.mask_personal {
+        meta["mask_personal"] = on.into();
     }
     audit(tx, audit_entry(scope, "provider.update", id, meta)).await?;
     Ok(row)
@@ -758,6 +771,37 @@ pub async fn delete(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
 
 /// (key_version, wrapped_dek, ciphertext), all NULL when no key is stored.
 type SealedKey = (Option<i32>, Option<Vec<u8>>, Option<Vec<u8>>);
+
+/// What is taken out of the conversations this person sends to a service (ADR-0197): asked for by the service's
+/// settings, or by the person for every service that is not on their own network.
+async fn mask(tx: &mut Tx, row: &ProviderRow) -> Result<Option<Mask>, Error> {
+    if row.built_in() {
+        return Ok(None);
+    }
+    let person: Option<(String, Option<String>, sqlx::types::Json<Preferences>)> =
+        sqlx::query_as("SELECT first_name, last_name, preferences FROM users WHERE id = app_user()")
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    let Some((first, last, preferences)) = person else {
+        return Ok(row.mask_personal.then(Mask::default));
+    };
+    let leaves = || async { !row.allow_private || !needs_private_address(row).await };
+    if !row.mask_personal && !(preferences.hide_personal && leaves().await) {
+        return Ok(None);
+    }
+    let last = last.unwrap_or_default();
+    let mut names = vec![first.trim().to_owned()];
+    // Somebody with one name alone has no other to hide.
+    if !last.trim().is_empty() {
+        names.push(format!("{} {}", names[0], last.trim()));
+        names.push(last.trim().to_owned());
+    }
+    Ok(Some(Mask {
+        words: preferences.0.hidden_words,
+        names,
+    }))
+}
 
 /// Decrypts the provider's settings into an adapter configuration.
 pub async fn config(
@@ -798,6 +842,7 @@ pub async fn config(
         api_key,
         allow_private: row.allow_private,
         token: None,
+        mask: mask(tx, &row).await?,
     };
     Ok((row, cfg))
 }

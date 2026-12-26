@@ -1872,6 +1872,14 @@
       "everyTime": "Critical actions ask every time.",
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
       "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out.",
+      "why": {
+        "privateKey": "It would send a private key. Whoever has it can sign in as you. Allow it only if you know who receives it.",
+        "key": "It would send the key or the token of a service. Whoever has it can use that service as you.",
+        "card": "It would send the number of a payment card.",
+        "trap": "This request read a text made to steer Bragnan. Until it ends, everything that leaves waits for you. Look closely at what is sent, and to whom.",
+        "secondOpinion": "A second look found that this may not be what you asked: {why}",
+        "noOpinion": "Bragnan could not check that this is what you asked, so it asks you."
+      },
       "approve": "Allow",
       "deny": "Refuse",
       "handover": {
@@ -1988,6 +1996,10 @@
         "askAdmin": "An administrator can choose one in Connected services.",
         "choose": "Choose a search service"
       }
+    },
+    "trap": {
+      "hidden": "This text held words in characters that nobody sees, a known way of giving orders to an assistant. Bragnan took them out. What leaves this request now waits for you.",
+      "orders": "This text seems to give orders to an assistant. Bragnan does not follow them. What leaves this request now waits for you."
     },
     "question": {
       "title": "{server} asks you something",
@@ -3114,6 +3126,31 @@
     "help": "After {$automationAnswers} answers, or {$automationFailures} failures in a row. Nothing changes before you accept it. Each look is one short request to your model and counts in your budget.",
     "open": "See my automations"
   },
+  "secondOpinion": {
+    "title": "A second opinion",
+    "about": "Some actions run without asking you: sending an email where Bragnan acts freely, or what you allowed for good. Just before, a short request to your model compares the action with what you asked. When it does not fit, Bragnan asks you and says why. It can only make Bragnan ask more, never less.",
+    "label": "Look twice at an action",
+    "value_free": "Where Bragnan acts freely",
+    "value_always": "Every weighty action",
+    "value_never": "Never",
+    "hint_free": "Only where an administrator lets Bragnan act without asking you.",
+    "hint_always": "Also for the actions you allowed for good. Each look is one short request more, and counts in your budget.",
+    "hint_never": "What is allowed runs at once."
+  },
+  "hidePersonal": {
+    "title": "Your personal data",
+    "about": "To answer you, Bragnan sends your conversation to the service of your model. It can first replace what is personal in it: email addresses, phone numbers, bank accounts, payment cards, your name, and the words you list here. The model sees stand-ins such as person001@masked.invalid. The real values are back in the answer before you read it, and in what Bragnan does for you.",
+    "label": "Hide my personal data from every service",
+    "hint": "Models that run on your own network still receive everything.",
+    "limits": "Sent as they are: pictures, recordings, the documents your memory search reads, and names that are not in your list. A model that sees stand-ins may answer a little less well about names and addresses.",
+    "words": "Also hide these words",
+    "wordsHint": "The name of a relative, a street, a company: up to {$hiddenWords}, one at a time. Capitals do not matter. No password here: keep those in the vault.",
+    "wordsPlaceholder": "Type a word, then Enter",
+    "wordsUnused": "Used by the services that hide personal data, and by all of them once this is on.",
+    "service": "Hide personal data",
+    "serviceHint": "Addresses, numbers and names are replaced before a conversation leaves for this service, for everyone who uses it, and put back in the answer.",
+    "badge": "Personal data hidden"
+  },
   "tasks": {
     "place": "Show",
     "search": "Search",
@@ -4030,6 +4067,7 @@
       },
       "instance": {
         "strain": "The server suffers",
+        "security": "Security check",
         "sandbox_off": "The code sandbox is off",
         "sandbox_limits": "Limits of the code sandbox",
         "limit_reached": "Limit often reached",
@@ -6135,6 +6173,13 @@
     "introAdmin": "Checks for this instance and for your account.",
     "introUser": "Checks for your account. Your administrator sees the instance checks.",
     "checkedAt": "Checked at {time} · version {version}.",
+    "views": {
+      "label": "Which checks",
+      "all": "Everything",
+      "care": "To look at",
+      "security": "Security"
+    },
+    "nothingHere": "Nothing to look at here.",
     "refresh": "Check again",
     "diagnostics": "Download diagnostics",
     "diagnosticsSaved": "Diagnostics downloaded.",
@@ -6145,6 +6190,7 @@
       "warning": "Needs attention",
       "unknown": "Unknown",
       "off": "Not set up",
+      "accepted": "Left as it is",
       "ok": "OK"
     },
     "category": {
@@ -6159,6 +6205,15 @@
         "warning": "Only your password protects your account. Add two-step sign-in or a passkey.",
         "unknown": "Bragnan could not check this. It is not counted as OK.",
         "action": "Open sign-in security"
+      },
+      "own_access": {
+        "title": "Your devices and tokens",
+        "ok": "Every device and token that opens your account was used lately.",
+        "warning": "Not used for {days} days, and they can still open your account: {devices, plural, one {# device} other {# devices}}, {tokens, plural, one {# API token} other {# API tokens}}. Close what you no longer use.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "See them",
+        "close": "Close them all",
+        "closed": "Closed. A device that is still yours can sign in again."
       },
       "database": {
         "title": "Database",
@@ -6213,7 +6268,46 @@
         "title": "Administrator sign-in",
         "ok": "Every administrator uses two-step sign-in or a passkey.",
         "warning": "{without, plural, one {# administrator signs} other {# administrators sign}} in with a password only. Ask them to add two-step sign-in or a passkey.",
-        "unknown": "Bragnan could not check this. It is not counted as OK."
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "Add mine"
+      },
+      "assistant_freedom": {
+        "title": "Freedom of the assistant",
+        "ok": "The assistant asks before it acts, for everyone who does not run this instance.",
+        "people": "The assistant acts without asking for {people, plural, one {# person} other {# people}} who do not run this instance. What it does for them can cost money or leave the server.",
+        "rules": "{rules, plural, one {# action that always asks no longer does} other {# actions that always ask no longer do}}: paying, showing a secret, deleting for good, or sending something out or opening an address after reading what comes from outside.",
+        "both": "The assistant acts without asking for {people, plural, one {# person} other {# people}} who do not run this instance. Besides, {rules, plural, one {# action that always asks no longer does} other {# actions that always ask no longer do}}: paying, showing a secret, deleting for good, or sending something out or opening an address after reading what comes from outside.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "Change what it may do"
+      },
+      "sensitive_features": {
+        "title": "Sensitive features",
+        "ok": "No feature that opens a way in is on.",
+        "warning": "On, and they open a way in or let something out: {list}. Keep those you use.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "Open the features"
+      },
+      "new_accounts": {
+        "title": "New accounts",
+        "ok": "Nobody gets an account here without being invited or let in by your own identity provider.",
+        "warning": "Anybody can open an account at {name}, and a first sign-in creates one here. Turn off the creation of accounts, or use an address that belongs to your organization.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "Open single sign-on"
+      },
+      "idle_accounts": {
+        "title": "Accounts nobody uses",
+        "ok": "Every account was used in the last {days} days.",
+        "warning": "{accounts, plural, one {# account shows no sign of life} other {# accounts show no sign of life}} for {days} days and can still be opened. Turn off those of people who left.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "See the accounts"
+      },
+      "backup_secrecy": {
+        "title": "Privacy of backups",
+        "ok": "The last backup is encrypted.",
+        "warning": "The last backup is not encrypted: whoever finds the file can read what is in it, except the secrets of the vault. Give your public key once to encrypt the next ones.",
+        "off": "No backup to look at yet.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "Open backups"
       },
       "models": {
         "title": "Language models",
@@ -6361,7 +6455,13 @@
     "retry": "Try again now",
     "retryWorked": "Programs start in the sandbox again.",
     "retryFailed": "Still nothing starts in the sandbox.",
-    "retryAsked": "Bragnan tries again within a few minutes."
+    "retryAsked": "Bragnan tries again within a few minutes.",
+    "accept": {
+      "leave": "Leave it as it is",
+      "take": "Look at it again",
+      "left": "An administrator left this as it is on {date}. It comes back when it changes.",
+      "saved": "Left as it is. It comes back when it changes."
+    }
   },
   "stats": {
     "period": "Period",
@@ -12743,6 +12843,30 @@
         "about": "The assistant can ask the phone app for what only the phone has: where it is, a contact, what its calendars hold, or an event to add. The app shows what is asked and why, and each person sends it or not. Nothing is given by itself, and nobody's phone is followed.",
         "value_on": "On: the assistant may ask, each person decides",
         "value_off": "Off: phones are never asked"
+      },
+      "feature_security_check": {
+        "name": "Weekly security check",
+        "about": "Once a week, Bragnan looks at how the instance is set up: sign-in of administrators, freedom of the assistant, sensitive features, accounts nobody uses, backups. Administrators get a message when something new needs care. Health has these checks at any time.",
+        "value_on": "On: administrators are told of what is new, once a week",
+        "value_off": "Off: the checks are only in Health"
+      },
+      "feature_second_opinion": {
+        "name": "A second opinion",
+        "about": "Before a weighty action that nobody is asked about, a short request to the model compares it with what the person asked. When it does not fit, the person is asked, with the reason. It only ever makes the assistant ask more.",
+        "value_on": "On: where the assistant acts freely, and wherever each person wants it",
+        "value_off": "Off: what is allowed runs at once"
+      },
+      "feature_traps": {
+        "name": "Traps and secrets",
+        "about": "Characters that nobody sees are taken out of the pages, emails and files Bragnan reads: a known way of giving it orders. Once a request met such a text, what leaves it waits for the person. An action that would send a private key, the key of a service or a card number always asks.",
+        "value_on": "On: nothing is sent anywhere for it, and it costs nothing",
+        "value_off": "Off: texts are read as they come"
+      },
+      "feature_trap_reader": {
+        "name": "Texts read twice for traps",
+        "about": "Before Bragnan uses a page, an email or a file from outside, the model says whether it gives orders to an assistant. It finds traps written in plain words. Each text costs one more short request, and the answer comes a little later.",
+        "value_on": "On: each text from outside is read once more",
+        "value_off": "Off: the other protections stay"
       }
     },
     "amounts": {
@@ -13177,7 +13301,8 @@
       "work": "To work and make things",
       "voice": "Voice",
       "share": "To share",
-      "access": "From other programs"
+      "access": "From other programs",
+      "guard": "To keep watch"
     },
     "fixed": {
       "elsewhere": "It is set up on its own screen.",
@@ -13614,6 +13739,7 @@
       "people_birthdays": "Looking for birthdays",
       "robot_step": "Training a robot",
       "sandbox_build_image": "Preparing a kit",
+      "security_check": "Security check",
       "server_backup_nightly": "Starting the backup of the night",
       "server_disk": "Measuring what fills the disk",
       "tables_import": "Importing a file into a table",
@@ -14153,6 +14279,11 @@
       "title": "Stop this now?",
       "what": "It ends where it is. What was not finished is lost.",
       "do": "Stop"
+    },
+    "idleAccess": {
+      "title": "Close these devices and tokens?",
+      "what": "They no longer open your account. A program that still uses one of the tokens stops working, and a device of yours has to sign in again.",
+      "do": "Close them all"
     }
   },
   "brief": {

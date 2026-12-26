@@ -124,6 +124,8 @@ pub const CATALOG: &[Setting] = &[
     setting("avatar", "general", "avatar.title", "The person's photo, drawn avatar or initials.", SCREEN),
     setting("permissions", "permissions", "settings.tabs.permissions", "What Bragnan may do on its own, ask first or never do.", SCREEN),
     setting("kill_switch", "permissions", "settings.permissions.killTitle", "Stop Bragnan at once.", SCREEN),
+    setting("second_opinion", "permissions", "secondOpinion.label", "Before a weighty action that nobody is asked about, you check once more, apart from the conversation, that it fits what the person asked, and ask them if it does not. `free`: where you act without asking; `always`: also for what they allowed for good; `never`: no second look. What it finds is never overruled by you.", SCREEN),
+    setting("hide_personal", "models", "hidePersonal.label", "Take the person's data out of what is sent to every model that is not on their own network: email addresses, phone numbers, bank accounts, payment cards, their name and the words they list there. Each gets a stand-in, and the real value is back before anybody reads the answer. Pictures, recordings and what is searched by meaning are sent as they are. A service can also be set to it for everyone, on its card.", SCREEN),
     setting("two_step_sign_in", "security", "security.title", "A code after the password at sign-in.", SCREEN),
     setting("passkeys", "security", "passkeys.title", "Sign in with a fingerprint, face or device PIN.", SCREEN),
     setting("api_tokens", "security", "apiTokens.title", "Tokens that let a program use Bragnan as the person.", SCREEN),

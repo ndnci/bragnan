@@ -121,11 +121,13 @@ Başka bir yerde oluşturduklarınız sizinle birlikte gelir: konuşmalar, belle
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve
 Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş olarak saklanır. [Kılavuz](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının neleri dışarıda bıraktığını anlatır.
 
-<!-- from 85b9b405cda5 -->
+<!-- from 7792b6f347be -->
 ## Ne İşe Yarar
 
 - **Görebildiğiniz bellek.** Öğrendikleri, nereden geldikleriyle birlikte konulara ve projelere göre dosyalanır. Siz düzeltir, dışa aktarır veya unutturursunuz; gizli mod öğrenmeyi durdurur.
+- **Güncel kalan bir bellek.** Çevrimiçi depolamanızda seçtiğiniz klasörlerde değişenleri yeniden okur, kişilerinizde adını verdiğiniz kişileri bulur ve haftada bir kez hangi anıların birleştirileceğini veya unutulacağını önerir.
 - **Onayla çalışma.** Panosu ve takvimi olan görevler, zamanlanmış otomasyonlar, etkinliklere veya imzalı webhook'lara bağlı tetikleyiciler, e-posta hesapları, sürüm geçmişi olan dosyalar, paylaşım bağlantıları ve metin/kod düzenleyici. Dışarıda bir etkisi olan her şey (gönderme, silme, harcama) sizin kararınızı bekler.
+- **Peşini bırakmadığı hedefler.** Ulaşılması gerekeni söyleyin: sıra sıra çalışır, her adımdan sonra kontrol eder ve bittiğinde ya da size ihtiyacı olduğunda, bütçeniz dahilinde haber verir.
 - **Kendi tablolarınız.** İş başvuruları, potansiyel müşteriler, stok, giderler: seçtiğiniz sütunlar; tablo, kart, takvim veya grafik olarak görüntülenir. Asistan ve otomasyonlarınız bunları doldurur, içlerinde sayar ve aynı şeyi asla iki kez eklemez. CSV ve Excel dosyaları ile Notion ve Airtable dışa aktarımları içe aktarılır.
 - **Bir kayıttan notlarına.** Bir toplantı veya sesli not ekleyin: söylenenler, zaman damgalarıyla yazılır, ardından özetlenir, alınan kararlar ve yapılacak görevlerle birlikte.
 - **Her model, gerçek bütçeler.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok; OpenRouter ve Vercel AI Gateway gibi ağ geçitleri; bir düzine açık model barındırıcısı; OpenAI uyumlu herhangi bir sunucu veya Ollama. Modeller arasında yedekleme, sizin belirlediğiniz fiyatlar ve her çağrı öncesinde veritabanında kontrol edilen harcama limitleri.
@@ -140,6 +142,7 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **Çalışmasından öğrenir.** Zor bir istekten sonra, işe yarayanı beceri olarak saklar ve onu yanlış yönlendiren beceriyi düzeltir. Değişiklikler sizin seçiminize göre kendiliğinden uygulanır veya sizi bekler; daha önceki herhangi bir metin geri getirilebilir.
 - **Bütçe dahilinde derin araştırma.** Web ve bilimsel makaleleri arar, PDF ve ofis belgelerini okur, yan yana yardımcılar gönderir ve yol boyunca rapor verir; her isteğin kendi bütçesi ve süresi olabilir, çalışırken değiştirilebilir. Bilim kitleri (veri, R, CAD, kimya, biyoloji…) atölyesine bir alanın araçlarını verir.
 - **Roller ve özerklik.** Roller, her kişinin ne yapabileceğini ve ne kadar harcayabileceğini belirler; temkinliden özgüre üç mod, asistanın sormadan ne kadar yapabileceğini ayarlar ve her şey ayarlanabilir kalır.
+- **İkinci bir bakışla izlenir.** Sormadan hareket ettiği yerlerde, her önemli eylem önce isteğinizle karşılaştırılır. Sayfalara ve e-postalara gizlenmiş emirler çıkarılır, anahtarlar ve kart numaraları sizsiz asla çıkmaz ve kişisel verileriniz modelinizin hizmetinden gizlenebilir.
 - **Her yerde olduğunuz yerde.** Web uygulaması, telefon uygulaması, tarayıcı uzantısı ve terminaliniz için bir komut, doğrudan örneğinize bağlanır; telefonunuzdaki herhangi bir uygulamadan onunla paylaştıklarınız; Telegram, WhatsApp, Signal, Slack, Teams ve Matrix'ten IRC, XMPP, LINE, Zalo, Feishu ve DingTalk'a 22 sohbet uygulaması; ntfy, Gotify, Pushover veya imzalı bir webhook'unuzda bildirimler; tarayıcıda veya sunucuda ses. İngilizceden Arapça, Çince ve Ukraynacaya 22 dilde.
 - **Çalıştırılmak üzere inşa edildi.** Bir sağlık merkezi, istatistikler, Prometheus metrikleri, imzalı güncelleme bildirimleri, şifrelenmiş yedeklemeler ve güvenli geri yüklemeler.
 

@@ -1872,6 +1872,14 @@
       "everyTime": "Kritiske handlinger spørger hver gang.",
       "outsideContent": "Spurgt fordi denne anmodning læste indhold fra ekstern kilde (en webside, en e-mail, en anden tjeneste), som kunne forsøge at styre Bragnan.",
       "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud.",
+      "why": {
+        "privateKey": "Det ville sende en privat nøgle. Den, der har den, kan logge ind som dig. Tillad det kun, hvis du ved, hvem der modtager den.",
+        "key": "Det ville sende nøglen eller tokenet til en tjeneste. Den, der har den, kan bruge tjenesten som dig.",
+        "card": "Det ville sende nummeret på et betalingskort.",
+        "trap": "Denne anmodning læste en tekst, der var lavet til at styre Bragnan. Indtil den er slut, venter alt, der forlader den, på dig. Se nøje på, hvad der sendes, og til hvem.",
+        "secondOpinion": "En anden gennemgang fandt, at dette måske ikke er, hvad du bad om: {why}",
+        "noOpinion": "Bragnan kunne ikke kontrollere, at dette er, hvad du bad om, så den spørger dig."
+      },
       "approve": "Tillad",
       "deny": "Afvis",
       "handover": {
@@ -1988,6 +1996,10 @@
         "askAdmin": "En administrator kan vælge en i Tilsluttede tjenester.",
         "choose": "Vælg en søgetjeneste"
       }
+    },
+    "trap": {
+      "hidden": "Denne tekst indeholdt ord i tegn, som ingen ser, en kendt måde at give ordrer til en assistent. Bragnan fjernede dem. Det, der forlader denne anmodning nu, venter på dig.",
+      "orders": "Denne tekst ser ud til at give ordrer til en assistent. Bragnan følger dem ikke. Det, der forlader denne anmodning nu, venter på dig."
     },
     "question": {
       "title": "{server} spørger dig om noget",
@@ -3114,6 +3126,31 @@
     "help": "Efter {$automationAnswers} svar eller {$automationFailures} fejl i træk. Intet ændres, før du accepterer det. Hvert kig er én kort anmodning til din model og tæller i dit budget.",
     "open": "Se mine automationer"
   },
+  "secondOpinion": {
+    "title": "En anden mening",
+    "about": "Nogle handlinger udføres uden at spørge dig: at sende en e-mail, hvor Bragnan handler frit, eller hvad du har tilladt for altid. Lige før sender en kort anmodning til din model, som sammenligner handlingen med, hvad du bad om. Når den ikke passer, spørger Bragnan dig og siger hvorfor. Det kan kun få Bragnan til at spørge mere, aldrig mindre.",
+    "label": "Se to gange på en handling",
+    "value_free": "Hvor Bragnan handler frit",
+    "value_always": "Hver vægtig handling",
+    "value_never": "Aldrig",
+    "hint_free": "Kun hvor en administrator lader Bragnan handle uden at spørge dig.",
+    "hint_always": "Også for de handlinger, du har tilladt for altid. Hver gennemgang er en kort anmodning mere og tæller i dit budget.",
+    "hint_never": "Det, der er tilladt, udføres med det samme."
+  },
+  "hidePersonal": {
+    "title": "Dine personlige data",
+    "about": "For at besvare dig sender Bragnan din samtale til din models tjeneste. Den kan først erstatte det, der er personligt i den: e-mailadresser, telefonnumre, bankkonti, betalingskort, dit navn og de ord, du angiver her. Modellen ser stedfortrædere som person001@masked.invalid. De rigtige værdier er tilbage i svaret, før du læser det, og i det, Bragnan gør for dig.",
+    "label": "Skjul mine personlige data for alle tjenester",
+    "hint": "Modeller, der kører på dit eget netværk, modtager stadig alt.",
+    "limits": "Sendes som de er: billeder, optagelser, de dokumenter, din hukommelsessøgning læser, og navne, der ikke er på din liste. En model, der ser stedfortrædere, kan svare lidt dårligere om navne og adresser.",
+    "words": "Skjul også disse ord",
+    "wordsHint": "Navnet på en slægtning, en gade, en virksomhed: op til {$hiddenWords}, én ad gangen. Store bogstaver betyder ikke noget. Ingen adgangskoder her: behold dem i boksen.",
+    "wordsPlaceholder": "Skriv et ord, tryk derefter Enter",
+    "wordsUnused": "Bruges af de tjenester, der skjuler personlige data, og af alle dem, når dette er slået til.",
+    "service": "Skjul personlige data",
+    "serviceHint": "Adresser, numre og navne erstattes, før en samtale forlader denne tjeneste, for alle, der bruger den, og sættes tilbage i svaret.",
+    "badge": "Personlige data skjult"
+  },
   "tasks": {
     "place": "Vis",
     "search": "Søg",
@@ -4030,6 +4067,7 @@
       },
       "instance": {
         "strain": "Serveren har det svært",
+        "security": "Sikkerhedstjek",
         "sandbox_off": "Kodesandboksen er slukket",
         "sandbox_limits": "Grænser for kodesandkassen",
         "limit_reached": "Grænse, der ofte nås",
@@ -6135,6 +6173,13 @@
     "introAdmin": "Kontroller for denne instans og for din konto.",
     "introUser": "Kontroller for din konto. Din administrator ser instanskontrollerne.",
     "checkedAt": "Tjekket {time} · version {version}.",
+    "views": {
+      "label": "Hvilke tjek",
+      "all": "Alt",
+      "care": "At se",
+      "security": "Sikkerhed"
+    },
+    "nothingHere": "Intet at se her.",
     "refresh": "Tjek igen",
     "diagnostics": "Download diagnostik",
     "diagnosticsSaved": "Diagnostik downloadet.",
@@ -6145,6 +6190,7 @@
       "warning": "Kræver opmærksomhed",
       "unknown": "Ukendt",
       "off": "Ikke opsat",
+      "accepted": "Ladt som det er",
       "ok": "OK"
     },
     "category": {
@@ -6159,6 +6205,15 @@
         "warning": "Kun din adgangskode beskytter din konto. Tilføj totrinslogin eller en adgangsnøgle.",
         "unknown": "Bragnan kunne ikke tjekke dette. Det tæller ikke som OK.",
         "action": "Åbn login-sikkerhed"
+      },
+      "own_access": {
+        "title": "Dine enheder og tokens",
+        "ok": "Hver enhed og token, der åbner din konto, er blevet brugt for nylig.",
+        "warning": "Ikke brugt i {days} dage, og de kan stadig åbne din konto: {devices, plural, one {# enhed} other {# enheder}}, {tokens, plural, one {# API-token} other {# API-tokens}}. Luk det, du ikke længere bruger.",
+        "unknown": "Bragnan kunne ikke tjekke dette. Det tælles ikke som OK.",
+        "action": "Se dem",
+        "close": "Luk alle",
+        "closed": "Lukket. En enhed, der stadig er din, kan logge ind igen."
       },
       "database": {
         "title": "Database",
@@ -6213,7 +6268,46 @@
         "title": "Administrator-login",
         "ok": "Hver administrator bruger totrins-login eller en adgangsnøgle.",
         "warning": "{without, plural, one {# administrator logger} other {# administratorer logger}} kun ind med en adgangskode. Bed dem om at tilføje totrins-login eller en adgangsnøgle.",
-        "unknown": "Bragnan kunne ikke kontrollere dette. Det tæller ikke som OK."
+        "unknown": "Bragnan kunne ikke kontrollere dette. Det tæller ikke som OK.",
+        "action": "Tilføj mine"
+      },
+      "assistant_freedom": {
+        "title": "Assistentens frihed",
+        "ok": "Assistenten spørger, før den handler, for alle, der ikke kører denne instans.",
+        "people": "Assistenten handler uden at spørge for {people, plural, one {# person} other {# personer}}, der ikke kører denne instans. Hvad den gør for dem, kan koste penge eller forlade serveren.",
+        "rules": "{rules, plural, one {# handling, der altid spørger, gør det ikke længere} other {# handlinger, der altid spørger, gør det ikke længere}}: betaling, visning af en hemmelighed, permanent sletning, eller at sende noget ud eller åbne en adresse efter at have læst, hvad der kommer udefra.",
+        "both": "Assistenten handler uden at spørge for {people, plural, one {# person} other {# personer}}, der ikke kører denne instans. Desuden {rules, plural, one {# handling, der altid spørger, gør det ikke længere} other {# handlinger, der altid spørger, gør det ikke længere}}: betaling, visning af en hemmelighed, permanent sletning, eller at sende noget ud eller åbne en adresse efter at have læst, hvad der kommer udefra.",
+        "unknown": "Bragnan kunne ikke tjekke dette. Det tælles ikke som OK.",
+        "action": "Ændr, hvad den må gøre"
+      },
+      "sensitive_features": {
+        "title": "Følsomme funktioner",
+        "ok": "Ingen funktion, der åbner en vej ind, er slået til.",
+        "warning": "Slået til, og de åbner en vej ind eller lukker noget ud: {list}. Behold dem, du bruger.",
+        "unknown": "Bragnan kunne ikke tjekke dette. Det tælles ikke som OK.",
+        "action": "Åbn funktionerne"
+      },
+      "new_accounts": {
+        "title": "Nye konti",
+        "ok": "Ingen får en konto her uden at være inviteret eller lukket ind af din egen identitetsudbyder.",
+        "warning": "Enhver kan åbne en konto på {name}, og en første loginside opretter en her. Slå oprettelse af konti fra, eller brug en adresse, der tilhører din organisation.",
+        "unknown": "Bragnan kunne ikke tjekke dette. Det tælles ikke som OK.",
+        "action": "Åbn single sign-on"
+      },
+      "idle_accounts": {
+        "title": "Konti ingen bruger",
+        "ok": "Hver konto blev brugt inden for de sidste {days} dage.",
+        "warning": "{accounts, plural, one {# konto viser intet livstegn} other {# konti viser intet livstegn}} i {days} dage og kan stadig åbnes. Slå dem fra, der tilhører personer, der er stoppet.",
+        "unknown": "Bragnan kunne ikke tjekke dette. Det tælles ikke som OK.",
+        "action": "Se kontiene"
+      },
+      "backup_secrecy": {
+        "title": "Sikkerhedskopiers fortrolighed",
+        "ok": "Den seneste sikkerhedskopi er krypteret.",
+        "warning": "Den seneste sikkerhedskopi er ikke krypteret: den, der finder filen, kan læse, hvad der er i den, bortset fra boksens hemmeligheder. Giv din offentlige nøgle én gang for at kryptere de næste.",
+        "off": "Ingen sikkerhedskopi at se på endnu.",
+        "unknown": "Bragnan kunne ikke tjekke dette. Det tælles ikke som OK.",
+        "action": "Åbn sikkerhedskopier"
       },
       "models": {
         "title": "Sprogmodeller",
@@ -6361,7 +6455,13 @@
     "retry": "Prøv igen nu",
     "retryWorked": "Programmer starter i sandkassen igen.",
     "retryFailed": "Stadig intet starter i sandkassen.",
-    "retryAsked": "Bragnan prøver igen inden for et par minutter."
+    "retryAsked": "Bragnan prøver igen inden for et par minutter.",
+    "accept": {
+      "leave": "Lad det være som det er",
+      "take": "Se på det igen",
+      "left": "En administrator lod dette være som det er den {date}. Det kommer tilbage, når det ændres.",
+      "saved": "Ladt som det er. Det kommer tilbage, når det ændres."
+    }
   },
   "stats": {
     "period": "Periode",
@@ -12743,6 +12843,30 @@
         "about": "Assistenten kan spørge telefonappen om hvad kun telefonen har: hvor den er, en kontakt, hvad dens kalendere indeholder, eller en begivenhed, der skal tilføjes. Appen viser hvad der bliver spurgt om og hvorfor, og hver person sender det eller ej. Intet gives af sig selv, og ingens telefon spores.",
         "value_on": "Til: assistenten må spørge, hver person beslutter",
         "value_off": "Fra: telefoner bliver aldrig spurgt"
+      },
+      "feature_security_check": {
+        "name": "Ugentligt sikkerhedstjek",
+        "about": "En gang om ugen ser Bragnan på, hvordan instansen er sat op: administratorers login, assistentens frihed, følsomme funktioner, konti ingen bruger, sikkerhedskopier. Administratorer får en besked, når noget nyt kræver opmærksomhed. Sundhed har disse tjek til enhver tid.",
+        "value_on": "Til: administratorer får besked om, hvad der er nyt, en gang om ugen",
+        "value_off": "Fra: tjekkene er kun i Health"
+      },
+      "feature_second_opinion": {
+        "name": "En anden mening",
+        "about": "Før en vægtig handling, som ingen bliver spurgt om, sammenligner en kort anmodning til modellen den med, hvad personen bad om. Når den ikke passer, bliver personen spurgt med begrundelsen. Det får kun assistenten til at spørge mere.",
+        "value_on": "Til: hvor assistenten handler frit, og hvor hver person ønsker det",
+        "value_off": "Fra: det, der er tilladt, udføres med det samme"
+      },
+      "feature_traps": {
+        "name": "Fælder og hemmeligheder",
+        "about": "Tegn, som ingen ser, fjernes fra de sider, e-mails og filer, Bragnan læser: en kendt måde at give den ordrer på. Når en anmodning har mødt sådan en tekst, venter det, der forlader den, på personen. En handling, der ville sende en privat nøgle, nøglen til en tjeneste eller et kortnummer, spørger altid.",
+        "value_on": "Til: intet sendes nogen steder for det, og det koster intet",
+        "value_off": "Fra: tekster læses, som de kommer"
+      },
+      "feature_trap_reader": {
+        "name": "Tekster, der læses to gange for fælder",
+        "about": "Før Bragnan bruger en side, en e-mail eller en fil udefra, siger modellen, om den giver ordrer til en assistent. Den finder fælder skrevet i almindelige ord. Hver tekst koster en kort anmodning mere, og svaret kommer lidt senere.",
+        "value_on": "Til: hver tekst udefra læses en gang mere",
+        "value_off": "Fra: de andre beskyttelser forbliver"
       }
     },
     "amounts": {
@@ -13177,7 +13301,8 @@
       "work": "Til at arbejde og skabe ting",
       "voice": "Stemme",
       "share": "At dele",
-      "access": "Fra andre programmer"
+      "access": "Fra andre programmer",
+      "guard": "At holde vagt"
     },
     "fixed": {
       "elsewhere": "Det er opsat på sin egen skærm.",
@@ -13614,6 +13739,7 @@
       "people_birthdays": "Søgning efter fødselsdage",
       "robot_step": "Træning af en robot",
       "sandbox_build_image": "Forberedelse af et kit",
+      "security_check": "Sikkerhedstjek",
       "server_backup_nightly": "Start af nattens backup",
       "server_disk": "Måler hvad der fylder disken",
       "tables_import": "Importerer en fil til en tabel",
@@ -14153,6 +14279,11 @@
       "title": "Stop dette nu?",
       "what": "Det slutter, hvor det er. Det, der ikke var færdigt, er tabt.",
       "do": "Stop"
+    },
+    "idleAccess": {
+      "title": "Luk disse enheder og tokens?",
+      "what": "De åbner ikke længere din konto. Et program, der stadig bruger et af tokens, holder op med at fungere, og en af dine enheder skal logge ind igen.",
+      "do": "Luk dem alle"
     }
   },
   "brief": {

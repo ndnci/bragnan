@@ -544,6 +544,7 @@ mod tests {
             models_fetched_at: None,
             created_at: time::OffsetDateTime::UNIX_EPOCH,
             oauth_connection_id: None,
+            mask_personal: false,
         }
     }
 

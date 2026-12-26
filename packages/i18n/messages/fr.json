@@ -1872,6 +1872,14 @@
       "everyTime": "Les actions critiques demandent à chaque fois.",
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
       "unknownAddress": "Demandé parce que cette demande a lu du contenu provenant de l’extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu’elle a lu. Une adresse peut transporter des données vers l’extérieur.",
+      "why": {
+        "privateKey": "Cela enverrait une clé privée. Quiconque la possède peut se connecter en votre nom. Autorisez-le uniquement si vous savez qui la reçoit.",
+        "key": "Cela enverrait la clé ou le jeton d’un service. Quiconque le possède peut utiliser ce service comme vous.",
+        "card": "Cela enverrait le numéro d’une carte de paiement.",
+        "trap": "Cette demande a lu un texte conçu pour manipuler Bragnan. Jusqu’à ce qu’elle se termine, tout ce qui en sort vous attend. Regardez attentivement ce qui est envoyé, et à qui.",
+        "secondOpinion": "D’après un deuxième avis, cela pourrait ne pas correspondre à votre demande : {why}",
+        "noOpinion": "Bragnan n’a pas pu vérifier que c’est bien ce que vous avez demandé : la question vous est donc posée."
+      },
       "approve": "Autoriser",
       "deny": "Refuser",
       "handover": {
@@ -1988,6 +1996,10 @@
         "askAdmin": "Un administrateur peut en choisir un dans Services connectés.",
         "choose": "Choisir un service de recherche"
       }
+    },
+    "trap": {
+      "hidden": "Ce texte contenait des mots en caractères que personne ne voit, une façon connue de donner des ordres à un assistant. Bragnan les a retirés. Ce qui sort de cette demande vous attend maintenant.",
+      "orders": "Ce texte semble donner des ordres à un assistant. Bragnan ne les suit pas. Ce qui sort de cette demande vous attend maintenant."
     },
     "question": {
       "title": "{server} vous demande quelque chose",
@@ -3114,6 +3126,31 @@
     "help": "Après {$automationAnswers} réponses, ou {$automationFailures} échecs consécutifs. Rien ne change avant que vous n’acceptiez. Chaque examen est une courte requête à votre modèle et compte dans votre budget.",
     "open": "Voir mes automatisations"
   },
+  "secondOpinion": {
+    "title": "Un deuxième avis",
+    "about": "Certaines actions se déroulent sans vous demander : envoyer un e-mail là où Bragnan agit librement, ou faire ce que vous avez autorisé pour de bon. Juste avant, une brève demande à votre modèle compare l’action avec ce que vous avez demandé. Si elle n’y correspond pas, Bragnan vous pose la question et dit pourquoi. Bragnan ne peut ainsi que demander plus souvent, jamais moins.",
+    "label": "Regarder une action une deuxième fois",
+    "value_free": "Là où Bragnan agit librement",
+    "value_always": "Chaque action importante",
+    "value_never": "Jamais",
+    "hint_free": "Uniquement là où un administrateur laisse Bragnan agir sans vous demander.",
+    "hint_always": "Aussi pour les actions que vous avez autorisées pour de bon. Chaque vérification est une demande courte supplémentaire, et compte dans votre budget.",
+    "hint_never": "Ce qui est autorisé s’exécute immédiatement."
+  },
+  "hidePersonal": {
+    "title": "Vos données personnelles",
+    "about": "Pour vous répondre, Bragnan envoie votre conversation au service de votre modèle. Il peut d’abord remplacer ce qui est personnel : adresses e-mail, numéros de téléphone, comptes bancaires, cartes de paiement, votre nom et les mots que vous listez ici. Le modèle voit des substituts comme person001@masked.invalid. Les vraies valeurs sont de retour dans la réponse avant que vous ne la lisiez, et dans ce que Bragnan fait pour vous.",
+    "label": "Masquer mes données personnelles à tous les services",
+    "hint": "Les modèles qui s’exécutent sur votre propre réseau reçoivent toujours tout.",
+    "limits": "Envoyés tels quels : images, enregistrements, les documents lus par la recherche dans votre mémoire, et les noms qui ne sont pas dans votre liste. Un modèle qui voit des substituts peut répondre un peu moins bien sur les noms et les adresses.",
+    "words": "Masquer également ces mots",
+    "wordsHint": "Le nom d’un proche, d’une rue, d’une entreprise : jusqu’à {$hiddenWords}, un à la fois. Les majuscules n’ont pas d’importance. Pas de mot de passe ici : le coffre est fait pour eux.",
+    "wordsPlaceholder": "Tapez un mot, puis Entrée",
+    "wordsUnused": "Utilisés par les services qui masquent les données personnelles, et par tous une fois cette option activée.",
+    "service": "Masquer les données personnelles",
+    "serviceHint": "Les adresses, numéros et noms sont remplacés avant qu’une conversation ne parte vers ce service, pour tous ceux qui l’utilisent, et remis dans la réponse.",
+    "badge": "Données personnelles masquées"
+  },
   "tasks": {
     "place": "Afficher",
     "search": "Rechercher",
@@ -4030,6 +4067,7 @@
       },
       "instance": {
         "strain": "Le serveur souffre",
+        "security": "Vérification de sécurité",
         "sandbox_off": "Le bac à sable de code est désactivé",
         "sandbox_limits": "Limites du bac à sable de code",
         "limit_reached": "Limite souvent atteinte",
@@ -6135,6 +6173,13 @@
     "introAdmin": "Vérifications de cette instance et de votre compte.",
     "introUser": "Vérifications de votre compte. Votre administrateur voit celles de l’instance.",
     "checkedAt": "Vérifié à {time} · version {version}.",
+    "views": {
+      "label": "Quelles vérifications",
+      "all": "Tout",
+      "care": "À regarder",
+      "security": "Sécurité"
+    },
+    "nothingHere": "Rien à regarder ici.",
     "refresh": "Vérifier à nouveau",
     "diagnostics": "Télécharger le diagnostic",
     "diagnosticsSaved": "Diagnostic téléchargé.",
@@ -6145,6 +6190,7 @@
       "warning": "À surveiller",
       "unknown": "Inconnu",
       "off": "Non configuré",
+      "accepted": "Laissé tel quel",
       "ok": "OK"
     },
     "category": {
@@ -6159,6 +6205,15 @@
         "warning": "Seul votre mot de passe protège votre compte. Ajoutez la connexion en deux étapes ou une clé d’accès.",
         "unknown": "Bragnan n’a pas pu le vérifier. Ce n’est pas compté comme OK.",
         "action": "Ouvrir la sécurité de connexion"
+      },
+      "own_access": {
+        "title": "Vos appareils et jetons",
+        "ok": "Tous les appareils et jetons qui ouvrent votre compte ont été utilisés récemment.",
+        "warning": "Inutilisés depuis {days} jours, et ils peuvent encore ouvrir votre compte : {devices, plural, one {# appareil} other {# appareils}}, {tokens, plural, one {# jeton API} other {# jetons API}}. Fermez ce que vous n’utilisez plus.",
+        "unknown": "Bragnan n’a pas pu vérifier cela. Ce n’est pas compté comme OK.",
+        "action": "Les voir",
+        "close": "Tout fermer",
+        "closed": "Fermé. Un appareil qui vous appartient encore peut se reconnecter."
       },
       "database": {
         "title": "Base de données",
@@ -6213,7 +6268,46 @@
         "title": "Connexion des administrateurs",
         "ok": "Chaque administrateur utilise la connexion en deux étapes ou une clé d’accès.",
         "warning": "{without, plural, one {# administrateur se connecte} other {# administrateurs se connectent}} avec un mot de passe seul. Demandez-leur d’ajouter la connexion en deux étapes ou une clé d’accès.",
-        "unknown": "Bragnan n’a pas pu le vérifier. Ce n’est pas compté comme OK."
+        "unknown": "Bragnan n’a pas pu le vérifier. Ce n’est pas compté comme OK.",
+        "action": "Ajouter le mien"
+      },
+      "assistant_freedom": {
+        "title": "Liberté de l’assistant",
+        "ok": "L’assistant demande avant d’agir, pour tous ceux qui n’administrent pas cette instance.",
+        "people": "L’assistant agit sans demander pour {people, plural, one {# personne} other {# personnes}} qui n’administrent pas cette instance. Ce qu’il fait pour elles peut coûter de l’argent ou quitter le serveur.",
+        "rules": "{rules, plural, one {# action qui demandait toujours ne le fait plus} other {# actions qui demandaient toujours ne le font plus}} : payer, montrer un secret, supprimer définitivement, ou envoyer quelque chose ou ouvrir une adresse après avoir lu ce qui vient de l’extérieur.",
+        "both": "L’assistant agit sans demander pour {people, plural, one {# personne} other {# personnes}} qui n’administrent pas cette instance. De plus, {rules, plural, one {# action qui demandait toujours ne le fait plus} other {# actions qui demandaient toujours ne le font plus}} : payer, montrer un secret, supprimer définitivement, ou envoyer quelque chose ou ouvrir une adresse après avoir lu ce qui vient de l’extérieur.",
+        "unknown": "Bragnan n’a pas pu vérifier cela. Ce n’est pas compté comme OK.",
+        "action": "Modifier ce qu’il peut faire"
+      },
+      "sensitive_features": {
+        "title": "Fonctionnalités sensibles",
+        "ok": "Aucune fonctionnalité qui ouvre une voie d’accès n’est activée.",
+        "warning": "Activées, et elles ouvrent une voie d’accès ou laissent sortir quelque chose : {list}. Gardez celles que vous utilisez.",
+        "unknown": "Bragnan n’a pas pu vérifier cela. Ce n’est pas compté comme OK.",
+        "action": "Ouvrir les fonctionnalités"
+      },
+      "new_accounts": {
+        "title": "Nouveaux comptes",
+        "ok": "Personne n’obtient de compte ici sans être invité ou autorisé par votre propre fournisseur d’identité.",
+        "warning": "N’importe qui peut ouvrir un compte sur {name}, et une première connexion en crée un ici. Désactivez la création de comptes, ou utilisez une adresse qui appartient à votre organisation.",
+        "unknown": "Bragnan n’a pas pu vérifier cela. Ce n’est pas compté comme OK.",
+        "action": "Ouvrir l’authentification unique"
+      },
+      "idle_accounts": {
+        "title": "Comptes inutilisés",
+        "ok": "Chaque compte a été utilisé au cours des {days} derniers jours.",
+        "warning": "{accounts, plural, one {# compte n’a pas servi} other {# comptes n’ont pas servi}} depuis {days} jours, et on peut encore s’y connecter. Désactivez ceux des personnes parties.",
+        "unknown": "Bragnan n’a pas pu vérifier cela. Ce n’est pas compté comme OK.",
+        "action": "Voir les comptes"
+      },
+      "backup_secrecy": {
+        "title": "Confidentialité des sauvegardes",
+        "ok": "La dernière sauvegarde est chiffrée.",
+        "warning": "La dernière sauvegarde n’est pas chiffrée : quiconque trouve le fichier peut lire son contenu, à l’exception des secrets du coffre. Fournissez une fois votre clé publique pour chiffrer les suivantes.",
+        "off": "Aucune sauvegarde à vérifier pour l’instant.",
+        "unknown": "Bragnan n’a pas pu vérifier cela. Ce n’est pas compté comme OK.",
+        "action": "Ouvrir les sauvegardes"
       },
       "models": {
         "title": "Modèles de langage",
@@ -6361,7 +6455,13 @@
     "retry": "Réessayer maintenant",
     "retryWorked": "Les programmes démarrent à nouveau dans le bac à sable.",
     "retryFailed": "Rien ne démarre encore dans le bac à sable.",
-    "retryAsked": "Bragnan réessaie dans quelques minutes."
+    "retryAsked": "Bragnan réessaie dans quelques minutes.",
+    "accept": {
+      "leave": "Laisser tel quel",
+      "take": "Vérifier à nouveau",
+      "left": "Un administrateur a laissé cela tel quel le {date}. Bragnan le signalera à nouveau si cela change.",
+      "saved": "Laissé tel quel. Bragnan le signalera à nouveau si cela change."
+    }
   },
   "stats": {
     "period": "Période",
@@ -12743,6 +12843,30 @@
         "about": "L’assistant peut demander à l’app téléphonique ce que seul le téléphone possède : où il se trouve, un contact, ce que contiennent ses calendriers, ou un événement à ajouter. L’app montre ce qui est demandé et pourquoi, et chaque personne l’envoie ou non. Rien n’est donné automatiquement, et le téléphone de personne n’est suivi.",
         "value_on": "Activé : l’assistant peut demander, chaque personne décide",
         "value_off": "Désactivé : les téléphones ne sont jamais interrogés"
+      },
+      "feature_security_check": {
+        "name": "Vérification de sécurité hebdomadaire",
+        "about": "Une fois par semaine, Bragnan examine la configuration de l’instance : connexion des administrateurs, liberté de l’assistant, fonctionnalités sensibles, comptes inutilisés, sauvegardes. Les administrateurs reçoivent un message lorsque quelque chose de nouveau demande votre attention. La page Santé a ces vérifications à tout moment.",
+        "value_on": "Activé : les administrateurs sont informés des nouveautés, une fois par semaine",
+        "value_off": "Désactivé : les vérifications se font uniquement dans Santé"
+      },
+      "feature_second_opinion": {
+        "name": "Un deuxième avis",
+        "about": "Avant une action importante qui se fait sans demander, une brève demande au modèle compare l’action avec ce que la personne a demandé. Si elle n’y correspond pas, la question est posée à la personne, avec la raison. L’assistant ne peut ainsi que demander plus souvent.",
+        "value_on": "Activé : là où l’assistant agit librement, et partout où chaque personne le souhaite",
+        "value_off": "Désactivé : ce qui est autorisé s’exécute immédiatement"
+      },
+      "feature_traps": {
+        "name": "Pièges et secrets",
+        "about": "Les caractères que personne ne voit sont retirés des pages, e-mails et fichiers que Bragnan lit : une façon connue de lui donner des ordres. Lorsqu’une demande rencontre un tel texte, ce qui en sort attend la personne. Une action qui enverrait une clé privée, la clé d’un service ou un numéro de carte demande toujours.",
+        "value_on": "Activé : rien n’est envoyé nulle part pour cela, et cela ne coûte rien",
+        "value_off": "Désactivé : les textes sont lus tels quels"
+      },
+      "feature_trap_reader": {
+        "name": "Textes lus deux fois pour détecter les pièges",
+        "about": "Avant que Bragnan n’utilise une page, un e-mail ou un fichier provenant de l’extérieur, le modèle indique s’il donne des ordres à un assistant. Il détecte les pièges écrits en clair. Chaque texte coûte une demande courte supplémentaire, et la réponse arrive un peu plus tard.",
+        "value_on": "Activé : chaque texte provenant de l’extérieur est lu une fois de plus",
+        "value_off": "Désactivé : les autres protections restent"
       }
     },
     "amounts": {
@@ -13177,7 +13301,8 @@
       "work": "Pour travailler et créer",
       "voice": "Voix",
       "share": "Partager",
-      "access": "Depuis d’autres programmes"
+      "access": "Depuis d’autres programmes",
+      "guard": "Pour veiller"
     },
     "fixed": {
       "elsewhere": "Elle se configure sur son propre écran.",
@@ -13614,6 +13739,7 @@
       "people_birthdays": "Recherche des anniversaires",
       "robot_step": "Entraînement d’un robot",
       "sandbox_build_image": "Préparation d’un kit",
+      "security_check": "Vérification de sécurité",
       "server_backup_nightly": "Lancement de la sauvegarde de la nuit",
       "server_disk": "Mesure de ce qui remplit le disque",
       "tables_import": "Import d’un fichier dans un tableau",
@@ -14153,6 +14279,11 @@
       "title": "Arrêter ce travail maintenant ?",
       "what": "Cela s’arrête là où il en est. Ce qui n’était pas terminé est perdu.",
       "do": "Arrêter"
+    },
+    "idleAccess": {
+      "title": "Fermer ces appareils et jetons ?",
+      "what": "Ils n’ouvrent plus votre compte. Un programme qui utilise encore l’un des jetons cesse de fonctionner, et l’un de vos appareils doit se reconnecter.",
+      "do": "Tout fermer"
     }
   },
   "brief": {

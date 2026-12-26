@@ -404,6 +404,10 @@ impl Process {
         .register(bragnan_worker::task_jobs::Alone {
             on: cfg.features.has(bragnan_tasks::alone::FEATURE),
         })
+        .register(bragnan_agent::security_check::Week {
+            on: cfg.features.has(bragnan_agent::security_check::FEATURE),
+            config: std::sync::Arc::new(cfg.clone()),
+        })
         .register(bragnan_worker::model_jobs::Refresh {
             envelope: envelope.clone(),
             mode: cfg.mode,

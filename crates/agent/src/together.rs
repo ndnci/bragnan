@@ -273,6 +273,7 @@ pub(crate) async fn show(
         is_error: false,
         subject: subject.clone(),
         blocked: None,
+        trap: None,
     };
     sqlx::query(
         "INSERT INTO run_steps (id, tenant_id, run_id, kind, status, title, tool, public_summary, tool_result,
@@ -330,6 +331,7 @@ fn over(content: String, summary: String, subject: Uuid) -> Wait {
             is_error: false,
             subject: Subject::new("run", subject),
             blocked: None,
+            trap: None,
         },
     )
 }
@@ -344,6 +346,7 @@ fn refused(e: ToolError) -> Result<Wait, Error> {
                 is_error: true,
                 subject: None,
                 blocked: None,
+                trap: None,
             },
         )),
         other => Err(Error::new(ErrorKind::Internal, other.shown().to_owned())),

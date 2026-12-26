@@ -602,6 +602,7 @@ function Approvals({ enabled }: { enabled: boolean }) {
       canRemember: a.can_remember,
       question: a.question ?? null,
       reason: a.reason ?? null,
+      reasonDetail: a.reason_detail ?? null,
       searchMissing: a.search_missing,
     };
     const batch = batches.get(a.batch_id);
