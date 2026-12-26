@@ -656,7 +656,7 @@ const APPLICATIONS: [string, string, string, number | null, number, string[], bo
   ["Harbour Labs", "Design lead", "Sent", 52_000, -4, ["Hybrid", "Design"], false],
   ["Kestrel Maps", "UX researcher", "Offer", 48_500, -21, ["Remote", "Research"], true],
   ["Lumen Garden", "Product designer", "Sent", null, -2, ["On site"], false],
-  ["Papertrail Press", "Art director", "Refused", 41_000, -30, ["On site", "Design"], true],
+  ["Paper Trail Press", "Art director", "Refused", 41_000, -30, ["On site", "Design"], true],
   ["Tidewater Energy", "Service designer", "Interview", 50_000, -9, ["Hybrid", "Research"], true],
   ["Orchard Bank", "UX researcher", "To send", 49_000, 2, ["Hybrid", "Research"], false],
   ["Blue Lantern", "Product designer", "To send", null, 4, ["Remote"], false],
