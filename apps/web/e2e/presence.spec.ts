@@ -4890,12 +4890,14 @@ test("local models: find one this server can run, download it, set it, use it, s
   const small = dialog.getByTestId("local-model-lfm2.5-230m");
   await expect(small.getByRole("img", { name: /^Runs well on this server/ })).toBeVisible();
   await small.getByRole("button", { name: "Download lfm2.5-230m" }).click();
+  await confirmWith("Download", "Download lfm2.5-230m?");
   await expect(small.getByRole("progressbar", { name: "Downloading lfm2.5-230m" })).toBeVisible();
 
   // A second one waits for its turn, then is stopped.
   await search.fill("sd-1.5-ggml");
   const draws = dialog.getByTestId("local-model-sd-1.5-ggml");
   await draws.getByRole("button", { name: "Download sd-1.5-ggml" }).click();
+  await confirmWith("Download", "Download sd-1.5-ggml?");
   await expect(draws.getByText("Waiting: models are downloaded one at a time.")).toBeVisible();
   await dialog
     .locator("label")
@@ -4907,6 +4909,7 @@ test("local models: find one this server can run, download it, set it, use it, s
   await expect(second.getByText(/^\d+%/)).toBeVisible({ timeout: 30_000 });
   await page.screenshot({ path: "e2e/.results/local-models-installed.png" });
   await second.getByRole("button", { name: "Cancel" }).click();
+  await confirmWith("Stop", "Stop installing sd-1.5-ggml?");
   await expect(second).toHaveCount(0);
   await expect(mine).toContainText("Default");
 
