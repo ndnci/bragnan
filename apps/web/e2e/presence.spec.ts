@@ -2514,6 +2514,7 @@ test("a message answered by another model beside the first, and the conversation
   const keep = answers.last().getByRole("button", { name: "Go on with this answer" });
   await expect(keep).toBeEnabled({ timeout: 30_000 });
   await expect(answers.last()).toContainText("winter vegetables");
+  await expect(answers.last()).toContainText(/Tokens\s*[1-9]/);
   await page.screenshot({ path: "e2e/.results/compare.png" });
   // It waits beside the conversation until it is kept: the conversation is then back with it, and the arrows go from one
   // to the other.
@@ -2534,7 +2535,7 @@ test("interpreter: what one side says is on both, each in its language, and is i
   await expect(mine.getByRole("button", { name: "Speak in English" })).toBeVisible();
   await pick(theirs.getByRole("combobox"), "Polish");
   await expect(theirs.getByRole("button", { name: "Speak in Polish" })).toContainText(/polski/i);
-  await box.getByRole("switch", { name: "Read aloud" }).uncheck();
+  await box.getByRole("switch", { name: /^Read aloud/ }).uncheck();
   await mine.getByRole("button", { name: "Type in English" }).click();
   await mine.getByRole("textbox", { name: "What to say in English" }).fill("[[say]] Dzień dobry");
   await mine.getByRole("button", { name: "Say it" }).click();
@@ -2548,7 +2549,7 @@ test("interpreter: what one side says is on both, each in its language, and is i
   await page.screenshot({ path: "e2e/.results/interpreter.png" });
   await box.getByRole("button", { name: "Start over" }).click();
   await expect(mine.getByRole("listitem")).toContainText("What is said will be written here.");
-  await box.getByRole("switch", { name: "Read aloud" }).check();
+  await box.getByRole("switch", { name: /^Read aloud/ }).check();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   const kept = await page.request.get("/api/v1/private-requests");
@@ -6390,9 +6391,11 @@ test("an app on the web: a visitor without an account uses its page, behind a pa
   await visitor.reload();
   await expect(visitor.getByText(/There is nothing at this address/)).toBeVisible();
   await outside.close();
-  await page.keyboard.press("Escape");
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  // One window at a time: its address, the app, then the list of apps.
+  for (const shown of [web, about, page.getByRole("dialog")]) {
+    await page.keyboard.press("Escape");
+    await expect(shown).toHaveCount(0);
+  }
   await turn(false);
 });
 

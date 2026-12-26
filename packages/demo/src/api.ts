@@ -201,15 +201,16 @@ export class DemoApi {
   /** Cards to look at from the start: two requests at work side by side, the others over. */
   private deal() {
     const at = this.now();
-    this.runs.forEach((recorded, i) => {
+    // The oldest first, as they were asked: each one follows the last of its topic.
+    for (const [i, recorded] of [...this.runs.entries()].reverse()) {
       const { run } = parse(recorded.created) as { run?: Item };
-      if (!run) return;
+      if (!run) continue;
       const how =
         i < 2
           ? { startedAt: at - i * 1_000, pace: i === 0 ? 1_400 : 2_400 }
           : { startedAt: at - i * HOUR_MS, pace: PACE, seen: i > 2 };
       this.board.add(run, recorded.request, recorded.events, how);
-    });
+    }
   }
 
   /** The cards of the requests as they are now. */

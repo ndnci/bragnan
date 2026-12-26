@@ -189,7 +189,8 @@ function OneAnswer({ answer: a, here, alone }: { answer: ComparedAnswer; here: b
           </div>
         )}
       </div>
-      {over && (
+      {/* The words end a moment before the server has counted them. */}
+      {OVER.includes(a.status) && (
         <dl className="compare-facts">
           {facts.map(([label, value]) => (
             <div key={label}>

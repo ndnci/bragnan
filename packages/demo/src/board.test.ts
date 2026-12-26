@@ -27,12 +27,13 @@ const run = (id: string, request: string, title?: string): RecordedRun => ({
   ].join(""),
 });
 
-function make() {
-  const runs = [
-    run("r1", "What should I pack?", "Trip to Lisbon"),
-    run("r2", "Where does the garden stand?"),
-    run("r3", "Which tasks are due?"),
-  ];
+const RUNS = [
+  run("r1", "What should I pack?", "Trip to Lisbon"),
+  run("r2", "Where does the garden stand?"),
+  run("r3", "Which tasks are due?"),
+];
+
+function make(runs = RUNS) {
   const options = {
     contract: document,
     unknownReply: () => "This is a demo.",
@@ -172,6 +173,20 @@ describe("the cards of the demo", () => {
     wait(1_000);
     api.handle("POST", at("/api/v1/runs"), JSON.stringify({ text: "Something else" }));
     expect(cards()).toHaveLength(4);
+  });
+
+  it("keeps every recorded question of a topic, in the order they were asked", async () => {
+    const older = ["r4", "r5"].map((id) => run(id, `Question ${id}`, "Trip to Lisbon"));
+    const { api, cards, wait } = make([...RUNS, ...older]);
+    const shown = async (id: string) =>
+      (
+        (await api.handle("GET", at(`/api/v1/runs/${id}/topic`), null).json()) as { requests: Item[] }
+      ).requests.map((r) => r.run_id);
+    expect(cards()[0]).toMatchObject({ run_id: "r1", requests: 3 });
+    expect(await shown("r4")).toEqual(["r5", "r4", "r1"]);
+    wait(60_000);
+    api.handle("POST", at("/api/v1/runs"), JSON.stringify({ text: "And if it rains?", context_id: "trip" }));
+    expect(await shown("new")).toEqual(["r5", "r4", "r1", "new"]);
   });
 
   it("asks a message again in other words, and goes from one version to the other", async () => {
