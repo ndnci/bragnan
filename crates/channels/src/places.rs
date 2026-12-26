@@ -1,3 +1,4 @@
+// A word of a test in French. cspell:ignore bien
 //! Groups and topics (ADR-0186): where, in a chat app, a conversation goes on.
 //!
 //! A person's private chat is one conversation. A topic of it, a group and a topic of a group are others: each is a

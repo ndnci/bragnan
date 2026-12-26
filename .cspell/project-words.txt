@@ -997,3 +997,7 @@ mediatype
 oars
 launchable
 bugtracker
+setjoingroups
+setprivacy
+tmid
+untopped

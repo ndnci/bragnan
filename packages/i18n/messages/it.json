@@ -6566,6 +6566,38 @@
         "placeholder": "Come lo fornisce {channel}",
         "invalid": "{channel} non accetta questa destinazione."
       }
+    },
+    "places": {
+      "title": "Gruppi e argomenti",
+      "intro": "Ogni gruppo, e ogni argomento al suo interno, è una conversazione a sé stante, con lo stesso assistente e la stessa memoria.",
+      "connect": "Collega un gruppo",
+      "add": "Aggiungi {address} al tuo gruppo su {channel}.",
+      "addAccount": "Aggiungi l'account di questo server al tuo gruppo su {channel}.",
+      "write": "Scrivi {command} nel gruppo.",
+      "shows": "Il gruppo appare qui entro pochi secondi.",
+      "hears": {
+        "telegram": "Per ricevere risposte lì senza menzionare il tuo assistente, rendi il suo bot amministratore del gruppo.",
+        "discord": "Per ricevere risposte lì senza menzionare il tuo assistente, un amministratore di questo server attiva «Message Content Intent» nel portale per sviluppatori di Discord."
+      },
+      "everybody": "In un gruppo, il tuo assistente risponde solo a te, ma tutti i presenti possono leggere le sue risposte: anche le tue attività, il tuo calendario o i tuoi file, se li richiedi lì.",
+      "unnamed": "Gruppo senza nome",
+      "unnamedTopic": "Argomento senza nome",
+      "outside": "Al di fuori di qualsiasi argomento",
+      "private": "Nella tua chat privata",
+      "since": "Connesso {date}",
+      "used": "Ultimo messaggio {date}",
+      "answers": "Cosa risponde il tuo assistente",
+      "all": "Ogni messaggio",
+      "allHint": "Tutto ciò che scrivi lì.",
+      "mention": "Solo quando menzionato",
+      "mentionHint": "Ciò che lo menziona, gli risponde o è un comando.",
+      "disconnect": "Disconnetti",
+      "disconnectConfirm": "Disconnettere {group}? Il tuo assistente smette di rispondere lì. Quanto detto rimane nell'app.",
+      "disconnected": "Gruppo disconnesso.",
+      "subjects": "A quale argomento della tua memoria si riferisce ciascuno:",
+      "subjectOf": "Argomento della tua memoria per {topic}",
+      "found": "Trovato per ogni richiesta",
+      "foundHint": "Il tuo assistente trova l'argomento da solo."
     }
   },
   "apis": {
@@ -10458,7 +10490,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Un bot a cui ognuno scrive in privato.",
+        "about": "Un bot a cui le persone scrivono, in privato, nei loro gruppi e negli argomenti.",
         "open": "BotFather",
         "steps": [
           "In Telegram, scrivi a @BotFather e invia /newbot.",
@@ -10466,7 +10498,9 @@
         ],
         "bot_token": "Token del bot",
         "webhook_secret": "Segreto del webhook",
-        "webhook_secretHint": "Solo per un server raggiungibile da internet: Telegram gli consegna allora i messaggi, firmati con questo segreto (da 16 a 256 lettere, cifre, - o _). Vuoto, Bragnan chiede da sé i nuovi messaggi a Telegram, cosa che funziona ovunque."
+        "webhook_secretHint": "Solo per un server raggiungibile da internet: Telegram gli consegna allora i messaggi, firmati con questo segreto (da 16 a 256 lettere, cifre, - o _). Vuoto, Bragnan chiede da sé i nuovi messaggi a Telegram, cosa che funziona ovunque.",
+        "topics": "Argomenti nelle chat private",
+        "topicsHint": "Nella chat privata con il bot, le persone possono aprire argomenti, ciascuno una conversazione a sé stante, e le notifiche arrivano nell'argomento a cui si riferiscono. Se non modificato, rimane come impostato con BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10495,9 +10529,10 @@
         "about": "Un bot a cui le persone scrivono in messaggi diretti. Devono condividere un server con esso.",
         "open": "Portale sviluppatori",
         "steps": [
-          "Nel Portale sviluppatori di Discord, crea un'applicazione, apri Bot e copia il suo token qui.",
-          "In Installazione, aggiungi il bot a un server in cui si trovano le persone che lo utilizzeranno: Discord permette loro di scrivere solo a un bot con cui condividono un server.",
-          "Bragnan mantiene aperta una connessione a Discord da solo: nulla deve raggiungere questo server da Internet."
+          "Nel portale per sviluppatori di Discord, crea un'applicazione, apri Bot e copia qui il suo token.",
+          "In Installazione, aggiungi il bot a un server in cui si trovano le persone che lo utilizzeranno: Discord consente loro di scrivere solo a un bot con cui condividono un server.",
+          "Bragnan mantiene aperta una connessione a Discord da solo: nulla deve raggiungere questo server da internet.",
+          "Per fargli rispondere nei canali di un server senza essere menzionato, attiva Message Content Intent in Bot. Senza di esso, legge solo ciò che lo menziona lì."
         ],
         "bot_token": "Token del bot"
       },
@@ -10506,9 +10541,9 @@
         "about": "Un'app del tuo workspace a cui le persone scrivono nella scheda Messaggi.",
         "open": "App Slack",
         "steps": [
-          "Crea un'app su Slack e attiva la Modalità Socket: copia qui il token a livello di app che crea, con connections:write.",
-          "In OAuth e Autorizzazioni, aggiungi gli ambiti del bot chat:write, im:history, files:write e users:read, installa l'app e copia qui il suo token del bot.",
-          "In App Home, attiva la scheda Messaggi. In Sottoscrizioni eventi, iscrivi il bot a message.im. Attiva l'interattività."
+          "Crea un'app su Slack e attiva la modalità Socket: copia qui il token a livello di app che genera, con connections:write.",
+          "In OAuth e Autorizzazioni, aggiungi gli ambiti del bot chat:write, im:history, files:read, files:write e users:read, e per i canali app_mentions:read, channels:history, groups:history, channels:read e groups:read. Installa l'app e copia qui il suo token del bot.",
+          "In Home dell'app, attiva la scheda Messaggi. In Sottoscrizioni eventi, iscrivi il bot a message.im e per i canali a app_mention, message.channels e message.groups. Attiva l'interattività."
         ],
         "bot_token": "Token del bot",
         "bot_tokenHint": "Inizia con xoxb-.",

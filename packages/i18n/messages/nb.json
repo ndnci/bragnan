@@ -6566,6 +6566,38 @@
         "placeholder": "Som {channel} oppgir det",
         "invalid": "{channel} godtar ikke denne destinasjonen."
       }
+    },
+    "places": {
+      "title": "Grupper og emner",
+      "intro": "Hver gruppe, og hvert emne i den, er en egen samtale, med samme assistent og samme minne.",
+      "connect": "Koble til en gruppe",
+      "add": "Legg til {address} i gruppen din på {channel}.",
+      "addAccount": "Legg til denne serverens konto i gruppen din på {channel}.",
+      "write": "Skriv {command} i gruppen.",
+      "shows": "Gruppen vises her innen noen sekunder.",
+      "hears": {
+        "telegram": "For å bli besvart der uten å nevne assistenten din, gjør boten dens til administrator av gruppen.",
+        "discord": "For å bli besvart der uten å nevne assistenten din, må en administrator av denne serveren slå på «Message Content Intent» i Discord Developer Portal."
+      },
+      "everybody": "I en gruppe svarer assistenten din bare deg, men alle der kan lese svarene: oppgavene dine, kalenderen din eller filene dine også, hvis du ber om dem der.",
+      "unnamed": "Gruppe uten navn",
+      "unnamedTopic": "Emne uten navn",
+      "outside": "Utenfor ethvert emne",
+      "private": "I din private chat",
+      "since": "Tilkoblet {date}",
+      "used": "Siste melding {date}",
+      "answers": "Hva assistenten din svarer",
+      "all": "Hver melding",
+      "allHint": "Alt du skriver der.",
+      "mention": "Bare når nevnt",
+      "mentionHint": "Det som nevner den, det som den svarer på, eller er en kommando.",
+      "disconnect": "Koble fra",
+      "disconnectConfirm": "Koble fra {group}? Assistenten din slutter å svare der. Det som er sagt, forblir i appen.",
+      "disconnected": "Gruppe frakoblet.",
+      "subjects": "Hvilket emne i minnet ditt hver enkelt handler om:",
+      "subjectOf": "Emne i minnet ditt for {topic}",
+      "found": "Funnet for hver forespørsel",
+      "foundHint": "Assistenten din finner emnet selv."
     }
   },
   "apis": {
@@ -10458,7 +10490,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "En bot folk skriver til, privat.",
+        "about": "En bot personer skriver til, privat, i gruppene sine og i emner.",
         "open": "BotFather",
         "steps": [
           "I Telegram, skriv til @BotFather og send /newbot.",
@@ -10466,7 +10498,9 @@
         ],
         "bot_token": "Bot-token",
         "webhook_secret": "Webhook-hemmelighet",
-        "webhook_secretHint": "Kun for en server som er tilgjengelig fra internett: Telegram leverer da meldinger til den, signert med denne hemmeligheten (16 til 256 bokstaver, sifre, - eller _). Når tom, spør Bragnan Telegram om nye meldinger selv, noe som fungerer overalt."
+        "webhook_secretHint": "Kun for en server som er tilgjengelig fra internett: Telegram leverer da meldinger til den, signert med denne hemmeligheten (16 til 256 bokstaver, sifre, - eller _). Når tom, spør Bragnan Telegram om nye meldinger selv, noe som fungerer overalt.",
+        "topics": "Emner i private chatter",
+        "topicsHint": "I den private chatten med boten kan personer åpne emner, hver sin egen samtale, og varsler kommer i emnet de handler om. Uendret forblir det som satt med BotFather."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10495,9 +10529,10 @@
         "about": "En bot som folk skriver til i direktemeldinger. De må dele en server med den.",
         "open": "Utviklerportal",
         "steps": [
-          "I Discord-utviklerportalen, opprett en applikasjon, åpne Bot og kopier tokenet her.",
-          "Under Installasjon, legg til boten i en server som folkene som skal bruke den er i: Discord lar dem bare skrive til en bot de deler en server med.",
-          "Bragnan holder en tilkobling til Discord åpen selv: ingenting trenger å nå denne serveren fra internett."
+          "I Discord Developer Portal, opprett en applikasjon, åpne Bot og kopier tokenet dens her.",
+          "Under Installation, legg til boten på en server der personene som skal bruke den er: Discord lar dem bare skrive til en bot de deler en server med.",
+          "Bragnan holder selv en tilkobling til Discord åpen: ingenting trenger å nå denne serveren fra internett.",
+          "For å la den svare i kanalene på en server uten å bli nevnt, slå på Message Content Intent under Bot. Uten den leser den bare det som nevner den der."
         ],
         "bot_token": "Bot-token"
       },
@@ -10506,9 +10541,9 @@
         "about": "En app i arbeidsområdet ditt som folk skriver til i Meldinger-fanen.",
         "open": "Slack-apper",
         "steps": [
-          "Opprett en app i Slack og slå på Socket Mode: kopier app-nivå-tokenet den lager, med connections:write, her.",
-          "I OAuth og tillatelser, legg til bot-omfangene chat:write, im:history, files:write og users:read, installer appen og kopier bot-tokenet her.",
-          "I App-hjem, slå på Meldinger-fanen. I Hendelsesabonnementer, abonner boten på message.im. Slå på Interaktivitet."
+          "Opprett en app på Slack og slå på Socket Mode: kopier app-nivå-tokenet den lager, med connections:write, her.",
+          "I OAuth & Permissions, legg til bot-omfangene chat:write, im:history, files:read, files:write og users:read, og for kanaler app_mentions:read, channels:history, groups:history, channels:read og groups:read. Installer appen og kopier bot-tokenet dens her.",
+          "I App Home, slå på Messages-fanen. I Event Subscriptions, abonner boten på message.im, og for kanaler på app_mention, message.channels og message.groups. Slå på Interactivity."
         ],
         "bot_token": "Bot-token",
         "bot_tokenHint": "Starter med xoxb-.",

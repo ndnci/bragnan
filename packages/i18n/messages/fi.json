@@ -6566,6 +6566,38 @@
         "placeholder": "Kuten {channel} antaa sen",
         "invalid": "{channel} ei hyväksy tätä kohdetta."
       }
+    },
+    "places": {
+      "title": "Ryhmät ja aiheet",
+      "intro": "Jokainen ryhmä ja sen jokainen aihe on oma keskustelunsa, samalla avustajalla ja samalla muistilla.",
+      "connect": "Yhdistä ryhmä",
+      "add": "Lisää {address} ryhmääsi kanavalla {channel}.",
+      "addAccount": "Lisää tämän palvelimen tili ryhmääsi kanavalla {channel}.",
+      "write": "Kirjoita {command} ryhmässä.",
+      "shows": "Ryhmä näkyy täällä muutamassa sekunnissa.",
+      "hears": {
+        "telegram": "Jotta sinulle vastataan siellä mainitsematta avustajaasi, tee sen botista ryhmän ylläpitäjä.",
+        "discord": "Jotta sinulle vastataan siellä mainitsematta avustajaasi, tämän palvelimen ylläpitäjä ottaa käyttöön ”Message Content Intent” -asetuksen Discord Developer Portalissa."
+      },
+      "everybody": "Ryhmässä avustajasi vastaa vain sinulle, mutta kaikki siellä voivat lukea sen vastaukset: tehtäväsi, kalenterisi tai tiedostosi, jos pyydät niitä siellä.",
+      "unnamed": "Ryhmä ilman nimeä",
+      "unnamedTopic": "Aihe ilman nimeä",
+      "outside": "Minkään aiheen ulkopuolella",
+      "private": "Yksityisessä keskustelussasi",
+      "since": "Yhdistetty {date}",
+      "used": "Viimeisin viesti {date}",
+      "answers": "Mihin avustajasi vastaa",
+      "all": "Jokaiseen viestiin",
+      "allHint": "Kaikkeen, mitä kirjoitat siellä.",
+      "mention": "Vain kun mainitaan",
+      "mentionHint": "Se, mikä mainitsee sen, vastaa sille tai on komento.",
+      "disconnect": "Katkaise yhteys",
+      "disconnectConfirm": "Katkaistaanko yhteys ryhmään {group}? Avustajasi lakkaa vastaamasta siellä. Sanottu jää sovellukseen.",
+      "disconnected": "Ryhmän yhteys katkaistu.",
+      "subjects": "Mikä muistisi aihe kukin on",
+      "subjectOf": "Muistisi aihe kohteelle {topic}",
+      "found": "Löydetty jokaiselle pyynnölle",
+      "foundHint": "Avustajasi löytää aiheen itse."
     }
   },
   "apis": {
@@ -10458,7 +10490,7 @@
       },
       "telegram": {
         "name": "Telegram",
-        "about": "Botti, jolle ihmiset kirjoittavat yksityisesti.",
+        "about": "Botti, jolle ihmiset kirjoittavat yksityisesti, ryhmissään ja aiheissa.",
         "open": "BotFather",
         "steps": [
           "Telegramissa kirjoita @BotFatherille ja lähetä /newbot.",
@@ -10466,7 +10498,9 @@
         ],
         "bot_token": "Bottitunnus",
         "webhook_secret": "Webhook-salaisuus",
-        "webhook_secretHint": "Vain internetistä tavoitettavalle palvelimelle: Telegram toimittaa sitten viestit tälle palvelimelle, allekirjoitettuna tällä salaisuudella (16–256 kirjainta, numeroa, - tai _). Kun tyhjä, Bragnan kysyy itse Telegramilta uusia viestejä, mikä toimii kaikkialla."
+        "webhook_secretHint": "Vain internetistä tavoitettavalle palvelimelle: Telegram toimittaa sitten viestit tälle palvelimelle, allekirjoitettuna tällä salaisuudella (16–256 kirjainta, numeroa, - tai _). Kun tyhjä, Bragnan kysyy itse Telegramilta uusia viestejä, mikä toimii kaikkialla.",
+        "topics": "Aiheet yksityisissä keskusteluissa",
+        "topicsHint": "Yksityisessä keskustelussa botin kanssa ihmiset voivat avata aiheita, joista jokainen on oma keskustelunsa, ja ilmoitukset saapuvat siihen aiheeseen, jota ne koskevat. Koskemattomana se pysyy BotFatherin asetusten mukaisena."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -10495,9 +10529,10 @@
         "about": "Botti, jolle ihmiset kirjoittavat suorissa viesteissä. Heidän täytyy jakaa palvelin sen kanssa.",
         "open": "Kehittäjäportaali",
         "steps": [
-          "Luo Discord-kehittäjäportaalissa sovellus, avaa Bot ja kopioi sen tunnus tähän.",
-          "Asenna botti Asennus-välilehdellä palvelimelle, jolla käyttäjät ovat: Discord sallii kirjoittamisen vain yhteisellä palvelimella olevalle botille.",
-          "Bragnan pitää yhteyden Discordiin auki itse: minkään ei tarvitse tavoittaa tätä palvelinta internetistä."
+          "Luo Discord Developer Portalissa sovellus, avaa Bot ja kopioi sen token tähän.",
+          "Asennuksen (Installation) alla lisää botti palvelimelle, jolla sitä käyttävät ihmiset ovat: Discord sallii heidän kirjoittaa vain botille, jonka kanssa he jakavat palvelimen.",
+          "Bragnan pitää itse yhteyttä Discordiin auki: minkään ei tarvitse saavuttaa tätä palvelinta internetistä.",
+          "Jotta se voi vastata palvelimen kanavilla ilman mainintaa, ota käyttöön Message Content Intent Bot-osiossa. Ilman sitä se lukee vain sen, mikä mainitsee sen siellä."
         ],
         "bot_token": "Bottitunnus"
       },
@@ -10506,9 +10541,9 @@
         "about": "Työtilasi sovellus, jolle ihmiset kirjoittavat sen Viestit-välilehdellä.",
         "open": "Slack-sovellukset",
         "steps": [
-          "Luo sovellus Slackissa ja ota Socket Mode käyttöön: kopioi sen luoma sovellustason tunnus, jolla on connections:write-oikeus, tähän.",
-          "Lisää OAuth & Permissions -osiossa bottialueet chat:write, im:history, files:write ja users:read, asenna sovellus ja kopioi sen bottitunnus tähän.",
-          "Ota App Home -osiossa Viestit-välilehti käyttöön. Tilaa Event Subscriptions -osiossa botti tapahtumalle message.im. Ota Interactivity käyttöön."
+          "Luo sovellus Slackissa ja ota käyttöön Socket Mode: kopioi sen luoma sovellustason token, jossa on connections:write, tähän.",
+          "OAuth & Permissions -osiossa lisää botin laajuudet chat:write, im:history, files:read, files:write ja users:read, sekä kanaville app_mentions:read, channels:history, groups:history, channels:read ja groups:read. Asenna sovellus ja kopioi sen bot-token tähän.",
+          "Ota App Home -osiossa käyttöön Messages-välilehti. Tilaa Event Subscriptions -osiossa botti tapahtumille message.im, ja kanaville app_mention, message.channels ja message.groups. Ota käyttöön Interactivity."
         ],
         "bot_token": "Bottitunnus",
         "bot_tokenHint": "Alkaa xoxb-.",
