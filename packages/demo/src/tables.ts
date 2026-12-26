@@ -425,7 +425,7 @@ export class DemoTables {
       const { archived, fields: _, ...rest } = input;
       Object.assign(k.table, given(rest));
       if (typeof archived === "boolean") k.table.archived_at = archived ? this.state.now() : null;
-      return k.table;
+      return this.detail(k);
     }
     if (second === "summary") return this.summary(k, input);
     if (second === "export") return NOT_HERE;
