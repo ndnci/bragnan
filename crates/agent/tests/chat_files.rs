@@ -314,6 +314,11 @@ async fn words_sent_while_the_files_are_taken_are_never_lost() {
         w.work().await;
         words.await.unwrap();
         w.work().await;
+        // Done at once: only a few requests of a person work at the same time.
+        sqlx::query("UPDATE runs SET status = 'succeeded', finished_at = now()")
+            .execute(w.db.system())
+            .await
+            .unwrap();
     }
     assert_eq!(w.waiting().await, 0);
     let asked: Vec<String> = w.requests().await.into_iter().map(|r| r.0).collect();
