@@ -6480,6 +6480,11 @@ test("mcp question: a server asks something, the person answers in a form, then 
   await page.getByRole("option", { name: "On the terrace" }).click();
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400);
+  // A long question stops under the header, and its buttons stay in sight.
+  const bar = (await page.getByRole("banner").boundingBox())!;
+  const bubble = (await page.getByTestId("run-speech").boundingBox())!;
+  expect(bubble.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  await expect(card.getByRole("button", { name: "Send", exact: true })).toBeInViewport({ ratio: 1 });
   await page.screenshot({ path: "e2e/.results/mcp-question.png" });
   const results = await (await still()).include('[data-testid="server-question"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
