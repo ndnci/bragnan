@@ -34,6 +34,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: false,
+    groups: false,
+    topics: "",
     window_hours: None,
     batches: false,
     buttons: true,
@@ -213,6 +215,7 @@ impl Teams {
             },
         };
         Some(Inbound {
+            at: crate::At::default(),
             update_id: id.to_owned(),
             from: conversation.to_owned(),
             lang: a["locale"].as_str().map(str::to_owned),

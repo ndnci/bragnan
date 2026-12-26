@@ -7,11 +7,15 @@
 //! Allow / Deny buttons when the person allowed approvals from that chat.
 //!
 //! Every update is handled once (`chat_updates`). An unlinked chat only ever gets instructions.
+//!
+//! In a group (ADR-0186), only the person who connected it is answered, where they wrote: whatever anybody else writes
+//! there is neither answered nor kept. A topic is a conversation of its own, in a group as in a private chat.
 //! What the assistant writes by itself is in the person's language, or in the one the chat app
 //! gives for a chat not linked yet.
 
 use bragnan_channels::links::{self, Link};
-use bragnan_channels::{Button, Channel, Clients, Inbound, Kind, Outgoing, first_time};
+use bragnan_channels::places::{self, Group};
+use bragnan_channels::{At, Button, Channel, Clients, Inbound, Kind, Outgoing, first_time};
 use bragnan_core::app_links;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, db_err, sqlx};
@@ -53,10 +57,24 @@ const APPROVAL: &str = "a:";
 /// Prefix of the data of an answer to press: `c:<run id>:<place in the list>`.
 const CHOICE: &str = "c:";
 
-/// Answers a chat that just wrote, linked or not: whatever window the app has is open.
-async fn reply(clients: &Clients, channel: Channel, to: &str, out: Outgoing) {
-    if let Err(e) = clients.reply(channel, to, &out).await {
-        tracing::info!(channel = channel.as_str(), error = %e.message, "chat reply not sent");
+/// The chat, group or topic that just wrote, linked or not: whatever window the app has is open.
+struct Room<'a> {
+    clients: &'a Clients,
+    channel: Channel,
+    to: String,
+    topic: Option<String>,
+}
+
+impl Room<'_> {
+    async fn reply(&self, out: Outgoing) {
+        let out = out.in_thread(self.topic.clone());
+        if let Err(e) = self.clients.reply(self.channel, &self.to, &out).await {
+            tracing::info!(channel = self.channel.as_str(), error = %e.message, "chat reply not sent");
+        }
+    }
+
+    async fn say(&self, text: impl Into<String>) {
+        self.reply(Outgoing::text(text)).await;
     }
 }
 
@@ -72,55 +90,213 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
     if !first_time(db, channel, &inbound.update_id).await? {
         return Ok(());
     }
-    let from = inbound.from.clone();
+    if let Kind::Moved { to } = &inbound.kind {
+        return places::moved(db, channel, &inbound.from, to).await;
+    }
+    let room = Room {
+        clients,
+        channel,
+        to: inbound.from.clone(),
+        topic: inbound.at.topic.as_ref().map(|t| t.id.clone()),
+    };
+    if inbound.at.group.is_some() {
+        in_group(db, &room, inbound).await
+    } else {
+        in_private(db, &room, inbound).await
+    }
+}
+
+async fn words_for(db: &Db, link: &Link) -> Result<&'static ChatTexts, Error> {
+    Ok(words(&locale_of(db, link.user_id).await?))
+}
+
+async fn in_private(db: &Db, room: &Room<'_>, inbound: Inbound) -> Result<(), Error> {
+    let channel = room.channel;
     // Until the chat is linked, the language the chat app gives.
-    let guess = inbound.locale();
-    let own = async |link: &Link| locale_of(db, link.user_id).await;
-    match inbound.kind {
-        Kind::Text { text, name } => {
-            if let Some(code) = links::code_in(&text) {
-                let answer = match links::redeem(db, channel, &code, &from, &name).await {
-                    Ok(Some(link)) => {
-                        let w = words(&own(&link).await?);
-                        let help = commands::written(channel, Command::Help);
-                        fill(w.linked, &[("stop", channel.about().stop), ("help", &help)])
-                    }
-                    // A linked person writing one word that looks like a code ("STRENGTH") is
-                    // talking to the assistant, unless they said it was a code.
-                    Ok(None) if !explicit_code(&text) => match links::find(db, channel, &from).await? {
-                        Some(link) => return start(db, clients, &link, text, None).await,
-                        None => words(guess).bad_code.to_owned(),
-                    },
-                    Ok(None) => words(guess).bad_code.to_owned(),
-                    Err(e) if e.kind == ErrorKind::Conflict => words(guess).taken.to_owned(),
-                    Err(e) => return Err(e),
-                };
-                reply(clients, channel, &from, Outgoing::text(answer)).await;
+    let guess = words(inbound.locale());
+    let sender = inbound.at.sender.clone().unwrap_or_default();
+    // Whether what looks like a code was one.
+    let mut refused = false;
+    if let Kind::Text { text, name } = &inbound.kind
+        && let Some(code) = links::code_in(text)
+    {
+        match links::redeem(db, channel, &code, &room.to, name).await {
+            Ok(Some(link)) => {
+                places::learn(db, &link, &sender).await?;
+                let w = words_for(db, &link).await?;
+                let help = commands::written(channel, Command::Help);
+                let said = fill(w.linked, &[("stop", channel.about().stop), ("help", &help)]);
+                room.say(said).await;
                 return Ok(());
             }
-            let Some(link) = links::find(db, channel, &from).await? else {
-                reply(clients, channel, &from, Outgoing::text(words(guess).not_linked)).await;
+            // A linked person writing one word that looks like a code ("STRENGTH") is talking to the
+            // assistant, unless they said it was a code.
+            Ok(None) if !explicit_code(text) => refused = true,
+            Ok(None) => {
+                room.say(guess.bad_code).await;
                 return Ok(());
+            }
+            Err(e) if e.kind == ErrorKind::Conflict => {
+                room.say(guess.taken).await;
+                return Ok(());
+            }
+            Err(e) => return Err(e),
+        }
+    }
+    let Some(link) = links::find(db, channel, &room.to).await? else {
+        // Another room of two (Matrix makes as many as wanted): a person known from their linked one connects it
+        // like a group, where they are alone with the assistant.
+        if channel.about().groups && places::person(db, channel, &sender).await?.is_some() {
+            let at = At {
+                group: Some(places::Named::default()),
+                mentioned: true,
+                ..inbound.at
             };
+            return in_group(db, room, Inbound { at, ..inbound }).await;
+        }
+        match &inbound.kind {
+            Kind::Topic { .. } => {}
+            Kind::Encrypted => room.say(guess.encrypted).await,
+            Kind::Button { callback_id, .. } => {
+                tell(room, callback_id.as_deref(), Some(guess.not_linked)).await
+            }
+            _ => {
+                room.say(if refused { guess.bad_code } else { guess.not_linked })
+                    .await
+            }
+        }
+        return Ok(());
+    };
+    places::learn(db, &link, &sender).await?;
+    let link = places::at(db, link, None, inbound.at.topic.as_ref()).await?;
+    act(db, room, link, None, inbound.kind).await
+}
+
+/// A message written in a group: only the person who connected it is answered. To anybody else, silence: a group is
+/// not told what the assistant is, nor who has an account.
+async fn in_group(db: &Db, room: &Room<'_>, inbound: Inbound) -> Result<(), Error> {
+    let channel = room.channel;
+    let Inbound { at, kind, .. } = inbound;
+    let group = places::find(db, channel, &room.to).await?;
+    let title = at.group.as_ref().and_then(|g| g.title.as_deref());
+    if let (Some(group), Some(title)) = (&group, title) {
+        places::rename(db, group, title).await?;
+    }
+    if let Kind::Renamed { from } = &kind {
+        if let (Some(group), Some(topic)) = (&group, &at.topic) {
+            places::renamed(db, group, from, topic).await?;
+        }
+        return Ok(());
+    }
+    // The name of a topic, whoever gave it: only kept where the group is connected.
+    if let Kind::Topic { .. } = kind {
+        if let Some(group) = &group
+            && let Some(link) = links::by_id(db, group.link_id).await?
+        {
+            places::at(db, link, Some(group), at.topic.as_ref()).await?;
+        }
+        return Ok(());
+    }
+    let link = match &at.sender {
+        Some(sender) => places::person(db, channel, sender).await?,
+        None => None,
+    };
+    let Some(link) = link else {
+        return unheard(room, &kind).await;
+    };
+    let asked = match &kind {
+        Kind::Text { text, .. } if commands::is_marked(text) => commands::read(text),
+        _ => Asked::Words,
+    };
+    let Some(group) = group else {
+        let here = matches!(&kind, Kind::Text { text, .. }
+            if matches!(commands::read(text), Asked::Command(Command::Here, _)));
+        if here && (at.mentioned || asked != Asked::Words) {
+            let after = match &kind {
+                Kind::Text { text, .. } => commands::after(text),
+                _ => "",
+            };
+            let link = Link {
+                external_id: room.to.clone(),
+                ..link
+            };
+            let said =
+                commands::connect(db, room.clients, &link, None, title.unwrap_or_default(), after).await?;
+            room.reply(said).await;
+        } else if at.mentioned || matches!(asked, Asked::Command(..)) {
+            let w = words_for(db, &link).await?;
+            let here = commands::written_in_group(channel, Command::Here);
+            room.say(fill(w.commands.group_unknown, &[("here", &here)])).await;
+        }
+        return Ok(());
+    };
+    if group.user_id != link.user_id {
+        return unheard(room, &kind).await;
+    }
+    let meant = group.every_message
+        || at.mentioned
+        || matches!(asked, Asked::Command(..))
+        || matches!(kind, Kind::Button { .. });
+    if !meant {
+        return Ok(());
+    }
+    let link = places::at(db, link, Some(&group), at.topic.as_ref()).await?;
+    act(db, room, link, Some(&group), kind).await
+}
+
+/// Someone the assistant does not answer: only the button they pressed is told that it was seen.
+async fn unheard(room: &Room<'_>, kind: &Kind) -> Result<(), Error> {
+    if let (Kind::Button { callback_id, .. }, Some(app)) = (kind, room.clients.get(room.channel))
+        && let Some(id) = callback_id
+    {
+        app.acknowledge(id, None).await;
+    }
+    Ok(())
+}
+
+/// Does what a linked person asked, where they asked it.
+async fn act(db: &Db, room: &Room<'_>, link: Link, group: Option<&Group>, kind: Kind) -> Result<(), Error> {
+    let (clients, channel) = (room.clients, room.channel);
+    match kind {
+        Kind::Text { text, .. } => {
             let text = match commands::read(&text) {
                 Asked::Words => text,
                 Asked::Unknown => {
-                    let w = words(&own(&link).await?);
-                    reply(clients, channel, &from, commands::unknown(channel, &w.commands)).await;
+                    let w = words_for(db, &link).await?;
+                    room.reply(commands::unknown(channel, &w.commands)).await;
+                    return Ok(());
+                }
+                Asked::Command(Command::Here, after) => {
+                    let said = match group {
+                        Some(g) => commands::connect(db, clients, &link, Some(g), "", after).await?,
+                        None => Outgoing::text(words_for(db, &link).await?.commands.here_private),
+                    };
+                    room.reply(said).await;
                     return Ok(());
                 }
                 Asked::Command(command, after) => {
                     match commands::answer(db, clients, &link, command, after).await? {
                         Done::Say(out) => {
-                            let w = words(&own(&link).await?);
+                            let w = words_for(db, &link).await?;
                             say(db, clients, &link, &out, w).await;
                             return Ok(());
                         }
                         Done::Quiet => return Ok(()),
                         Done::Unlink => {
-                            let w = words(&own(&link).await?);
-                            links::unlink_chat(db, channel, &from).await?;
-                            reply(clients, channel, &from, Outgoing::text(w.unlinked)).await;
+                            let w = words_for(db, &link).await?;
+                            let said = match group {
+                                Some(g) => {
+                                    let mut tx = db.scoped(link.scope()).await?;
+                                    places::remove_group(&mut tx, link.scope(), g.id).await?;
+                                    tx.commit().await.map_err(db_err)?;
+                                    w.commands.group_off
+                                }
+                                None => {
+                                    links::unlink_chat(db, channel, &room.to).await?;
+                                    w.unlinked
+                                }
+                            };
+                            room.say(said).await;
                             return Ok(());
                         }
                         Done::Start(words) => words,
@@ -135,13 +311,12 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
             if !channel.about().buttons
                 && let Some((data, message_ref)) = bragnan_channels::choices::take(db, &link, &text).await?
             {
-                let w = words(&own(&link).await?);
                 let pressed = Pressed {
                     data,
                     callback_id: None,
                     message_ref,
                 };
-                return press(db, clients, channel, &from, Some(link), w, pressed).await;
+                return press(db, room, &link, pressed).await;
             }
             start(db, clients, &link, text, None).await
         }
@@ -150,37 +325,30 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
             callback_id,
             message_ref,
         } => {
-            let link = links::find(db, channel, &from).await?;
-            let w = match &link {
-                Some(l) => words(&own(l).await?),
-                None => words(guess),
-            };
             let pressed = Pressed {
                 data,
                 callback_id,
                 message_ref,
             };
-            press(db, clients, channel, &from, link, w, pressed).await
+            press(db, room, &link, pressed).await
         }
-        Kind::Files { text, files, .. } => match links::find(db, channel, &from).await? {
-            Some(link) => chat_files::keep(db, &link, &text, &files).await,
-            None => {
-                reply(clients, channel, &from, Outgoing::text(words(guess).not_linked)).await;
-                Ok(())
-            }
-        },
+        Kind::Files { text, files, .. } => chat_files::keep(db, &link, &text, &files).await,
         Kind::Other | Kind::Encrypted => {
-            let encrypted = inbound.kind == Kind::Encrypted;
-            let answer = match links::find(db, channel, &from).await? {
-                Some(link) if encrypted => words(&own(&link).await?).encrypted,
-                Some(link) if channel.about().files => words(&own(&link).await?).not_read,
-                Some(link) => words(&own(&link).await?).text_only,
-                None if encrypted => words(guess).encrypted,
-                None => words(guess).not_linked,
-            };
-            reply(clients, channel, &from, Outgoing::text(answer)).await;
+            // In a group, a sticker is for everybody.
+            if group.is_some() {
+                return Ok(());
+            }
+            let w = words_for(db, &link).await?;
+            room.say(match kind {
+                Kind::Encrypted => w.encrypted,
+                _ if channel.about().files => w.not_read,
+                _ => w.text_only,
+            })
+            .await;
             Ok(())
         }
+        // The name was kept with the place.
+        Kind::Topic { .. } | Kind::Renamed { .. } | Kind::Moved { .. } => Ok(()),
     }
 }
 
@@ -191,59 +359,50 @@ struct Pressed {
     message_ref: Option<String>,
 }
 
+/// Tells the person who pressed a button what came of it: over the button where the app can, else as a message.
+async fn tell(room: &Room<'_>, callback_id: Option<&str>, notice: Option<&str>) {
+    let shown = match (room.clients.get(room.channel), callback_id) {
+        (Some(app), Some(id)) => app.acknowledge(id, notice).await,
+        _ => false,
+    };
+    if let (false, Some(n)) = (shown, notice) {
+        room.say(n).await;
+    }
+}
+
 /// Answers a press: a choice goes on as the person's next message, an approval is decided.
-async fn press(
-    db: &Db,
-    clients: &Clients,
-    channel: Channel,
-    from: &str,
-    link: Option<Link>,
-    w: &ChatTexts,
-    pressed: Pressed,
-) -> Result<(), Error> {
+async fn press(db: &Db, room: &Room<'_>, link: &Link, pressed: Pressed) -> Result<(), Error> {
     let Pressed {
         data,
         callback_id,
         message_ref,
     } = pressed;
-    let app = clients.get(channel);
-    if let (Some(link), Some(rest)) = (&link, data.strip_prefix(CHOICE)) {
-        if let (Some(app), Some(id)) = (app, callback_id.as_deref()) {
-            app.acknowledge(id, None).await;
-        }
-        return choose(db, clients, link, rest, message_ref.as_deref()).await;
+    let callback_id = callback_id.as_deref();
+    if let Some(rest) = data.strip_prefix(CHOICE) {
+        tell(room, callback_id, None).await;
+        return choose(db, room.clients, link, rest, message_ref.as_deref()).await;
     }
-    if let Some(link) = &link {
-        let said = if let Some(rest) = data.strip_prefix(commands::MODEL) {
-            Some(commands::choose_model(db, link, rest).await?)
-        } else if let Some(rest) = data.strip_prefix(commands::TASK) {
-            Some(commands::tick(db, link, rest).await?)
-        } else {
-            None
-        };
-        if let Some(out) = said {
-            // The list stays as it is: another of its lines may be pressed.
-            if let (Some(app), Some(id)) = (app, callback_id.as_deref()) {
-                app.acknowledge(id, None).await;
-            }
-            reply(clients, channel, from, out).await;
-            return Ok(());
-        }
-    }
-    let notice = match (&link, data.strip_prefix(APPROVAL)) {
-        (None, _) => Some(w.not_linked.to_owned()),
-        (Some(link), Some(rest)) => {
-            Some(answer_approval(db, clients, w, link, rest, message_ref.as_deref()).await?)
-        }
-        (Some(_), None) => None,
+    let said = if let Some(rest) = data.strip_prefix(commands::MODEL) {
+        Some(commands::choose_model(db, link, rest).await?)
+    } else if let Some(rest) = data.strip_prefix(commands::TASK) {
+        Some(commands::tick(db, link, rest).await?)
+    } else {
+        None
     };
-    let shown = match (app, callback_id.as_deref()) {
-        (Some(app), Some(id)) => app.acknowledge(id, notice.as_deref()).await,
-        _ => false,
-    };
-    if let (false, Some(n)) = (shown, notice) {
-        reply(clients, channel, from, Outgoing::text(n)).await;
+    if let Some(out) = said {
+        // The list stays as it is: another of its lines may be pressed.
+        tell(room, callback_id, None).await;
+        room.reply(out).await;
+        return Ok(());
     }
+    let notice = match data.strip_prefix(APPROVAL) {
+        Some(rest) => {
+            let w = words_for(db, link).await?;
+            Some(answer_approval(db, room.clients, w, link, rest, message_ref.as_deref()).await?)
+        }
+        None => None,
+    };
+    tell(room, callback_id, notice.as_deref()).await;
     Ok(())
 }
 
@@ -255,13 +414,14 @@ fn explicit_code(text: &str) -> bool {
 /// Starts a run for a message from a linked chat, like a message typed in the app.
 ///
 /// `follows`: the run whose question it answers; it goes on in the same conversation and subject. Any
-/// other message goes on with the chat's own conversation: nobody opens a request there.
+/// other message goes on with the conversation of the place it was written in: the private chat, a group, or one of
+/// their topics. Nobody opens a request there.
 async fn start(
     db: &Db,
     clients: &Clients,
     link: &Link,
     text: String,
-    follows: Option<Place>,
+    follows: Option<Thread>,
 ) -> Result<(), Error> {
     begin(db, clients, link, text, Vec::new(), follows).await
 }
@@ -283,7 +443,7 @@ async fn begin(
     link: &Link,
     text: String,
     attachments: Vec<Uuid>,
-    follows: Option<Place>,
+    follows: Option<Thread>,
 ) -> Result<(), Error> {
     let scope = link.scope();
     let (conversation_id, context_id) = match follows {
@@ -293,16 +453,20 @@ async fn begin(
             let last: Option<Uuid> = sqlx::query_scalar(
                 "SELECT r.conversation_id FROM chat_runs c JOIN runs r ON r.id = c.run_id
                    JOIN conversations v ON v.id = r.conversation_id AND v.archived_at IS NULL
-                   JOIN chat_links l ON l.id = c.link_id
-                 WHERE c.link_id = $1 AND (l.fresh_from IS NULL OR r.created_at >= l.fresh_from)
+                   JOIN chat_links l ON l.id = c.link_id LEFT JOIN chat_places p ON p.id = c.place_id
+                 WHERE c.link_id = $1 AND c.place_id IS NOT DISTINCT FROM $2
+                   AND r.created_at >= coalesce(CASE WHEN $2::uuid IS NULL THEN l.fresh_from ELSE p.fresh_from END,
+                                                '-infinity'::timestamptz)
                  ORDER BY r.created_at DESC LIMIT 1",
             )
             .bind(link.id)
+            .bind(link.place_id())
             .fetch_optional(&mut *tx)
             .await
             .map_err(db_err)?;
             tx.commit().await.map_err(db_err)?;
-            (last, None)
+            // The subject the person chose for this place; otherwise the assistant finds it.
+            (last, link.place.as_ref().and_then(|p| p.context_id))
         }
     };
     let run = match runs::start(
@@ -327,23 +491,24 @@ async fn begin(
         Err(e) => return Err(e),
     };
     let mut tx = db.scoped(scope).await?;
-    sqlx::query("INSERT INTO chat_runs (run_id, tenant_id, user_id, link_id) VALUES ($1, $2, $3, $4)")
-        .bind(run.id)
-        .bind(scope.tenant_id)
-        .bind(scope.user_id)
-        .bind(link.id)
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    sqlx::query(
+        "INSERT INTO chat_runs (run_id, tenant_id, user_id, link_id, place_id) VALUES ($1, $2, $3, $4, $5)",
+    )
+    .bind(run.id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(link.id)
+    .bind(link.place_id())
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
-    if let Some(app) = clients.get(link.channel) {
-        app.typing(&link.external_id).await;
-    }
+    clients.typing(link).await;
     Ok(())
 }
 
 /// Where a run is: its conversation, and its subject when it has one.
-type Place = (Uuid, Option<Uuid>);
+type Thread = (Uuid, Option<Uuid>);
 
 /// What a chat shows beside text.
 const SHOWS: Shows = Shows {
@@ -486,15 +651,23 @@ async fn answer_approval(
     }
 }
 
-type Finished = (Uuid, Uuid, String, Option<String>, Option<String>, String);
-type Report = (Uuid, Uuid, String);
-type Waiting = (Uuid, Uuid, String, String);
+type Finished = (
+    Uuid,
+    Uuid,
+    Option<Uuid>,
+    String,
+    Option<String>,
+    Option<String>,
+    String,
+);
+type Report = (Uuid, Uuid, Option<Uuid>, String);
+type Waiting = (Uuid, Uuid, Option<Uuid>, String, String);
 
 /// Sends answers of finished runs and approval requests of waiting ones (system path).
 pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
     let mut sent = 0;
     let finished: Vec<Finished> = sqlx::query_as(
-        "SELECT c.run_id, c.link_id, r.status::text, r.error_message,
+        "SELECT c.run_id, c.link_id, c.place_id, r.status::text, r.error_message,
                 (SELECT m.content FROM messages m WHERE m.run_id = r.id AND m.role = 'agent'
                  ORDER BY m.created_at DESC LIMIT 1), u.locale
          FROM chat_runs c JOIN runs r ON r.id = c.run_id JOIN users u ON u.id = c.user_id
@@ -504,7 +677,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
     .fetch_all(db.system())
     .await
     .map_err(db_err)?;
-    for (run_id, link_id, status, error, answer, locale) in finished {
+    for (run_id, link_id, place_id, status, error, answer, locale) in finished {
         // Marked first: an answer is never sent twice, even if sending fails.
         let claimed =
             sqlx::query("UPDATE chat_runs SET replied_at = now() WHERE run_id = $1 AND replied_at IS NULL")
@@ -513,7 +686,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
                 .await
                 .map_err(db_err)?
                 .rows_affected();
-        let Some(link) = links::by_id(db, link_id).await? else {
+        let Some(link) = places::by_id(db, link_id, place_id).await? else {
             continue;
         };
         if claimed == 0 {
@@ -547,7 +720,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
 
     // What long requests found on the way (ADR-0098), in the chat they came from.
     let reports: Vec<Report> = sqlx::query_as(
-        "SELECT p.id, c.link_id, p.content
+        "SELECT p.id, c.link_id, c.place_id, p.content
          FROM run_reports p JOIN chat_runs c ON c.run_id = p.run_id
          WHERE p.sent_at IS NULL AND c.replied_at IS NULL AND p.created_at > now() - interval '1 day'
          ORDER BY p.created_at LIMIT 50",
@@ -555,7 +728,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
     .fetch_all(db.system())
     .await
     .map_err(db_err)?;
-    for (report_id, link_id, content) in reports {
+    for (report_id, link_id, place_id, content) in reports {
         // Marked first: a report is never sent twice, even if sending fails.
         let claimed = sqlx::query("UPDATE run_reports SET sent_at = now() WHERE id = $1 AND sent_at IS NULL")
             .bind(report_id)
@@ -563,7 +736,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
             .await
             .map_err(db_err)?
             .rows_affected();
-        let Some(link) = links::by_id(db, link_id).await? else {
+        let Some(link) = places::by_id(db, link_id, place_id).await? else {
             continue;
         };
         if claimed == 0 {
@@ -582,7 +755,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
 
     let waiting: Vec<Waiting> = sqlx::query_as(
         // Those asked at the same time make one message, of the first that still waits.
-        "SELECT a.id, c.link_id,
+        "SELECT a.id, c.link_id, c.place_id,
                 (SELECT string_agg(b.summary, E'\n' ORDER BY b.created_at, b.id) FROM approvals b
                   WHERE coalesce(b.batch_id, b.id) = coalesce(a.batch_id, a.id) AND b.status = 'pending'),
                 u.locale
@@ -598,8 +771,8 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
     .fetch_all(db.system())
     .await
     .map_err(db_err)?;
-    for (approval_id, link_id, summary, locale) in waiting {
-        let Some(link) = links::by_id(db, link_id).await? else {
+    for (approval_id, link_id, place_id, summary, locale) in waiting {
+        let Some(link) = places::by_id(db, link_id, place_id).await? else {
             continue;
         };
         let inserted = sqlx::query(

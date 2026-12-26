@@ -30,7 +30,7 @@ fn update(message: Value) -> Option<Inbound> {
     m.as_object_mut()
         .unwrap()
         .extend(message.as_object().unwrap().clone());
-    telegram::parse_update(&json!({ "update_id": 7, "message": m }))
+    telegram::parse_update(&json!({ "update_id": 7, "message": m }), None)
 }
 
 #[test]

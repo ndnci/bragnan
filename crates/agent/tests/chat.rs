@@ -9,6 +9,7 @@ use bragnan_agent::executor::execute;
 use bragnan_agent::runs::{self, RunJob};
 use bragnan_agent::tools::Registry;
 use bragnan_channels::links;
+use bragnan_channels::places::{self, At, Named};
 use bragnan_channels::testing::FakeChats;
 use bragnan_channels::{Channel, Clients, Inbound, Kind};
 use bragnan_core::config::Mode;
@@ -31,6 +32,7 @@ fn texts(calls: &FakeChats) -> Vec<String> {
 
 fn text(id: u32, from: &str, text: &str) -> Inbound {
     Inbound {
+        at: At::default(),
         update_id: id.to_string(),
         from: from.into(),
         lang: None,
@@ -228,6 +230,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
         &cl,
         Channel::TELEGRAM,
         Inbound {
+            at: At::default(),
             update_id: "7".into(),
             from: "888".into(),
             lang: None,
@@ -250,6 +253,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
         &cl,
         Channel::TELEGRAM,
         Inbound {
+            at: At::default(),
             update_id: "8".into(),
             from: "777".into(),
             lang: None,
@@ -388,6 +392,7 @@ async fn nothing_is_allowed_from_a_chat_while_the_mouse_is_used() {
     }
     let press = async |update: u32, data: &str| {
         let pressed = Inbound {
+            at: At::default(),
             update_id: update.to_string(),
             from: "777".into(),
             lang: None,
@@ -446,6 +451,7 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
         &cl,
         Channel::WHATSAPP,
         Inbound {
+            at: At::default(),
             update_id: "wamid.sticker".into(),
             from: "33612345678".into(),
             lang: None,
@@ -583,6 +589,7 @@ async fn charts_are_pictures_and_a_question_is_answered_with_a_press() {
     assert!(data.len() <= 64);
 
     let press = |id: &str, from: &str, data: &str| Inbound {
+        at: At::default(),
         update_id: id.into(),
         from: from.into(),
         lang: None,
@@ -762,6 +769,7 @@ async fn an_encrypted_message_is_answered_with_what_to_do() {
     let calls = FakeChats::start().await;
     let cl = calls.clients();
     let encrypted = Inbound {
+        at: At::default(),
         update_id: "e1".into(),
         from: "9".into(),
         lang: Some("fr".into()),
@@ -869,6 +877,7 @@ async fn commands_are_answered_without_a_model_and_only_with_what_is_the_persons
     assert_eq!(buttons(&list), vec![format!("t:{}", rent.simple())]);
     for (id, which) in [(31, rent), (32, secret)] {
         let pressed = Inbound {
+            at: At::default(),
             update_id: id.to_string(),
             from: "777".into(),
             lang: None,
@@ -899,13 +908,6 @@ async fn a_new_conversation_a_stop_and_a_second_try_from_a_chat() {
     let cl = calls.clients();
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
     linked(&db, &cl, ada).await;
-    let conversation = async |run: Uuid| -> Uuid {
-        sqlx::query_scalar("SELECT conversation_id FROM runs WHERE id = $1")
-            .bind(run)
-            .fetch_one(db.system())
-            .await
-            .unwrap()
-    };
 
     let mut seen = Vec::new();
     for (id, words) in [
@@ -918,7 +920,7 @@ async fn a_new_conversation_a_stop_and_a_second_try_from_a_chat() {
         let run = chat_run(&db).await;
         run_once(&db, ada, run).await;
         chat::relay(&db, &cl).await.unwrap();
-        seen.push(conversation(run).await);
+        seen.push(conversation(&db, run).await);
     }
     assert_eq!(seen[0], seen[1]);
     assert_ne!(seen[1], seen[2]);
@@ -966,4 +968,143 @@ async fn telegram_gets_the_menu_in_every_language() {
     assert_eq!(first["command"], "new");
     assert!(first["description"].as_str().unwrap().starts_with("✨ "));
     assert_eq!(sent(&calls, "setChatMenuButton").len(), 1);
+}
+
+const GROUP: &str = "-1001";
+
+/// What somebody writes in the group, in a topic or outside of any.
+fn in_group(id: u32, sender: &str, topic: Option<&str>, mentioned: bool, words: &str) -> Inbound {
+    let mut message = text(id, GROUP, words);
+    message.at = At {
+        sender: Some(sender.into()),
+        group: Some(Named {
+            title: Some("Family".into()),
+        }),
+        mentioned,
+        ..At::default()
+    }
+    .in_topic(topic.map(str::to_owned), None);
+    message
+}
+
+#[tokio::test]
+async fn a_group_answers_who_connected_it_and_each_topic_is_a_conversation() {
+    let db = fresh_db().await;
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+    linked(&db, &cl, ada).await;
+    let c = code(&db, bob, Channel::TELEGRAM).await;
+    chat::handle(
+        &db,
+        &cl,
+        Channel::TELEGRAM,
+        text(2, "888", &format!("/start {c}")),
+    )
+    .await
+    .unwrap();
+    // One message, and what was written because of it.
+    let hears = async |message: Inbound| -> Vec<Value> {
+        let before = sent(&calls, "sendMessage").len();
+        chat::handle(&db, &cl, Channel::TELEGRAM, message).await.unwrap();
+        sent(&calls, "sendMessage").split_off(before)
+    };
+
+    // Not connected: silence, unless a linked person calls the assistant, who is told how to connect it.
+    assert!(hears(in_group(10, "999", None, true, "/here")).await.is_empty());
+    assert!(hears(in_group(11, "777", None, false, "Lunch?")).await.is_empty());
+    let how = hears(in_group(12, "777", None, true, "Hello")).await;
+    assert!(said(&how).contains("/here"), "{how:?}");
+    assert_eq!(how[0]["chat_id"], GROUP);
+
+    // Alone with the assistant (the stand-in says two people), everything is for it.
+    let connected = hears(in_group(13, "777", None, false, "/here")).await;
+    assert!(said(&connected).contains("everything you write"), "{connected:?}");
+    // Somebody else who has an account neither takes the group nor is answered in it.
+    assert!(hears(in_group(14, "888", None, true, "/here")).await.is_empty());
+    assert!(
+        hears(in_group(15, "888", None, true, "What is due today?"))
+            .await
+            .is_empty()
+    );
+    assert_eq!(runs_count(&db).await, 0);
+
+    // Each topic, the group outside of any and the private chat are conversations of their own.
+    let mut seen = Vec::new();
+    for (id, topic, words) in [
+        (20, None, "Hello"),
+        (21, Some("7"), "The trip"),
+        (22, Some("9"), "The house"),
+        (23, Some("7"), "And the hotel?"),
+        (24, None, "Thanks"),
+    ] {
+        assert!(hears(in_group(id, "777", topic, false, words)).await.is_empty());
+        let run = chat_run(&db).await;
+        run_once(&db, ada, run).await;
+        let before = sent(&calls, "sendMessage").len();
+        assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
+        // The answer comes back where it was asked.
+        let answer = sent(&calls, "sendMessage").split_off(before);
+        assert_eq!(answer[0]["chat_id"], GROUP);
+        let thread = answer[0]["message_thread_id"].as_i64().map(|t| t.to_string());
+        assert_eq!(thread.as_deref(), topic);
+        seen.push(conversation(&db, run).await);
+    }
+    told(&db, &cl, &calls, 25, "Just between us").await;
+    let private = conversation(&db, chat_run(&db).await).await;
+    assert_eq!((seen[0], seen[1]), (seen[4], seen[3]));
+    let mut all = vec![seen[0], seen[1], seen[2], private];
+    all.sort();
+    all.dedup();
+    assert_eq!(all.len(), 4);
+
+    // A new conversation in a topic leaves the others where they were.
+    for (id, topic, words) in [(30, "7", "/new Another trip"), (31, "9", "And the garden?")] {
+        hears(in_group(id, "777", Some(topic), false, words)).await;
+        seen.push(conversation(&db, chat_run(&db).await).await);
+    }
+    assert_ne!(seen[5], seen[1]);
+    assert_eq!(seen[6], seen[2]);
+
+    // Only when mentioned, or with a command.
+    let less = hears(in_group(40, "777", None, false, "/here mention")).await;
+    assert!(said(&less).contains("mention me"), "{less:?}");
+    let before = runs_count(&db).await;
+    assert!(
+        hears(in_group(41, "777", None, false, "Not for you"))
+            .await
+            .is_empty()
+    );
+    assert_eq!(runs_count(&db).await, before);
+    hears(in_group(42, "777", None, true, "For you")).await;
+    assert_eq!(runs_count(&db).await, before + 1);
+
+    // Only Ada sees her group. It is disconnected from itself, and her own chat stays linked.
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert!(places::groups(&mut tx).await.unwrap().is_empty());
+    drop(tx);
+    let mut tx = db.scoped(ada).await.unwrap();
+    let mine = places::groups(&mut tx).await.unwrap();
+    assert_eq!((mine.len(), mine[0].title.as_str()), (1, "Family"));
+    drop(tx);
+    let off = hears(in_group(50, "777", None, false, "/unlink")).await;
+    assert!(said(&off).contains("no longer connected"), "{off:?}");
+    let before = runs_count(&db).await;
+    assert!(
+        hears(in_group(51, "777", None, false, "Anybody?"))
+            .await
+            .is_empty()
+    );
+    assert_eq!(runs_count(&db).await, before);
+    let link = links::find(&db, Channel::TELEGRAM, "777").await.unwrap();
+    assert!(link.is_some());
+}
+
+async fn conversation(db: &Db, run: Uuid) -> Uuid {
+    sqlx::query_scalar("SELECT conversation_id FROM runs WHERE id = $1")
+        .bind(run)
+        .fetch_one(db.system())
+        .await
+        .unwrap()
 }

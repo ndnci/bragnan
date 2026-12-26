@@ -1,11 +1,17 @@
 // Names of its commands in French. cspell:ignore Choisir modèle
-//! Discord (<https://docs.discord.com/developers>): a bot of the Developer Portal. Direct messages
-//! only arrive over the Gateway, a WebSocket the worker keeps open (`DIRECT_MESSAGES` intent, which
-//! gives their text without the privileged message content intent), with its heartbeat; a lost
-//! connection is resumed. Buttons are message components; a press arrives over the Gateway too
+//! Discord (<https://docs.discord.com/developers>): a bot of the Developer Portal. Messages only
+//! arrive over the Gateway, a WebSocket the worker keeps open, with its heartbeat; a lost connection is
+//! resumed. Direct messages come with their text; so do those of a server that mention the bot, and the
+//! others only when the administrator turned on the message content intent.
+//!
+//! A server is a group, and each of its channels and threads a topic (ADR-0186): a thread is a channel with
+//! an id of its own, so that nothing else has to be asked to answer in it. Direct messages have no threads.
+//! Buttons are message components; a press arrives over the Gateway too
 //! and is acknowledged at once. Answers are Markdown, mentions never ping anyone.
 
+use std::collections::HashMap;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use bragnan_core::config::{Config, DiscordConfig};
@@ -18,8 +24,9 @@ use tokio::sync::{Mutex, OnceCell};
 use tokio::time::Instant;
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, Menus};
+use crate::places::{Named, unnamed};
 use crate::socket::{self, Read};
-use crate::{Api, Attached, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, At, Attached, GroupFacts, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "discord",
@@ -32,6 +39,8 @@ pub static ABOUT: About = About {
     stop: "/unlink",
     slash: "/",
     files: true,
+    groups: true,
+    topics: "channel",
     window_hours: None,
     batches: false,
     buttons: true,
@@ -49,8 +58,17 @@ fn build(cfg: &Config) -> Result<Option<Arc<dyn ChatChannel>>, Error> {
 /// A message holds at most 2,000 characters.
 const MAX_TEXT: usize = 2000;
 
-/// `DIRECT_MESSAGES`: messages and button presses in direct messages.
-const INTENTS: u64 = 1 << 12;
+/// `GUILDS`, `GUILD_MESSAGES` and `DIRECT_MESSAGES`: the servers with the names of their channels, and what is
+/// written there and in direct messages.
+const INTENTS: u64 = 1 | (1 << 9) | (1 << 12);
+
+/// `MESSAGE_CONTENT`: the text of every message of a server. Discord closes the connection of a bot that asks
+/// for it when it is not turned on in the Developer Portal: it is then asked for no more.
+const CONTENT: u64 = 1 << 15;
+const NOT_ALLOWED: u16 = 4014;
+
+/// How many names of servers and channels are kept.
+const NAMES: usize = 20_000;
 
 /// Discord resets a token after 1,000 identifications in a day: never more than one a minute.
 const IDENTIFY_GAP: Duration = Duration::from_secs(60);
@@ -73,6 +91,8 @@ struct Gateway {
     /// To resume after a lost connection: the session and where to resume it.
     session: Option<(String, String)>,
     identified: Option<Instant>,
+    /// The names of the servers, channels and threads, as the Gateway gives them.
+    names: HashMap<String, String>,
 }
 
 pub struct Discord {
@@ -81,6 +101,8 @@ pub struct Discord {
     /// The bot's user id and name.
     me: OnceCell<(String, String)>,
     gateway: Mutex<Gateway>,
+    /// The message content intent is not turned on.
+    deaf: AtomicBool,
 }
 
 /// A Discord id (a snowflake): digits only, so that it is safe in a path.
@@ -99,6 +121,7 @@ impl Discord {
             token: cfg.token.expose().clone(),
             me: OnceCell::new(),
             gateway: Mutex::new(Gateway::default()),
+            deaf: AtomicBool::new(false),
         })
     }
 
@@ -197,7 +220,9 @@ impl Discord {
                 g.identified = Some(Instant::now());
                 g.session = None;
                 g.seq = None;
-                let identify = json!({ "op": 2, "d": { "token": self.token, "intents": INTENTS,
+                let deaf = self.deaf.load(Ordering::Relaxed);
+                let intents = if deaf { INTENTS } else { INTENTS | CONTENT };
+                let identify = json!({ "op": 2, "d": { "token": self.token, "intents": intents,
                     "properties": { "os": std::env::consts::OS, "browser": "bragnan", "device": "bragnan" } } });
                 socket::send(&mut ws, &identify, "Discord").await?;
             }
@@ -222,11 +247,27 @@ impl Discord {
             let Some(ws) = g.ws.as_mut() else {
                 return Ok(out);
             };
-            let read = match socket::read(ws, until.min(beat_at), "Discord").await {
+            let read = match socket::read_or_code(ws, until.min(beat_at)).await {
                 Ok(r) => r,
-                Err(e) => {
+                Err(Some(NOT_ALLOWED)) if !self.deaf.swap(true, Ordering::Relaxed) => {
+                    tracing::info!(
+                        "Discord: the message content intent is off, only mentions are read in servers"
+                    );
+                    // Once, at the first connection: asked again at once, without that intent.
+                    let names = std::mem::take(&mut g.names);
+                    *g = Gateway {
+                        names,
+                        ..Gateway::default()
+                    };
+                    return Ok(out);
+                }
+                Err(_) => {
                     g.ws = None;
-                    return if out.is_empty() { Err(e) } else { Ok(out) };
+                    return if out.is_empty() {
+                        Err(unavailable("Discord"))
+                    } else {
+                        Ok(out)
+                    };
                 }
             };
             let v = match read {
@@ -257,7 +298,9 @@ impl Discord {
                             }
                         }
                         Some(t) => {
-                            if let Some((inbound, press)) = parse_dispatch(t, d, &me) {
+                            learn_names(t, d, &mut g.names);
+                            if let Some((mut inbound, press)) = parse_dispatch(t, d, &me) {
+                                name_places(&mut inbound, &g.names);
                                 if let Some(press) = press {
                                     self.acknowledge_press(&press).await;
                                 }
@@ -349,7 +392,8 @@ fn discord_locale(locale: &str) -> Option<&str> {
     }
 }
 
-/// The commands, each with what it does in every language (at most 100 characters), in direct messages.
+/// The commands, each with what it does in every language (at most 100 characters), in direct messages (context 1)
+/// and in servers (0).
 fn menu_body(menus: &Menus) -> Value {
     let Some((_, first)) = menus.first() else {
         return json!([]);
@@ -360,7 +404,8 @@ fn menu_body(menus: &Menus) -> Value {
             .filter_map(|(l, all)| Some((discord_locale(l)?.to_owned(), json!(all.get(i)?.line(100)))))
             .collect();
         let mut body = json!({ "type": 1, "name": c.name, "description": c.line(100),
-                               "description_localizations": said, "contexts": [1] });
+                               "description_localizations": said,
+                               "contexts": if c.in_groups { json!([0]) } else { json!([0, 1]) } });
         if c.words {
             body["options"] = json!([{ "type": 3, "name": "words", "description": "…", "required": false }]);
         }
@@ -377,19 +422,84 @@ fn press_of(d: &Value, command: bool) -> Option<Press> {
     })
 }
 
-/// One Gateway event; `None` for what is not a direct message of a person or a press of a button.
-pub fn parse_dispatch(t: &str, d: &Value, me: &str) -> Option<(Inbound, Option<Press>)> {
-    // Direct messages only: a server's messages have its id.
-    if d.get("guild_id").is_some_and(|g| !g.is_null()) {
-        return None;
+/// Keeps the names of the servers, channels and threads the bot is in.
+fn learn_names(t: &str, d: &Value, names: &mut HashMap<String, String>) {
+    let mut learn = |v: &Value| {
+        if let (Some(id), Some(name)) = (v["id"].as_str(), v["name"].as_str())
+            && (names.len() < NAMES || names.contains_key(id))
+        {
+            names.insert(id.to_owned(), name.chars().take(100).collect());
+        }
+    };
+    match t {
+        "GUILD_CREATE" => {
+            learn(d);
+            for list in ["channels", "threads"] {
+                d[list].as_array().into_iter().flatten().for_each(&mut learn);
+            }
+        }
+        "GUILD_UPDATE" | "CHANNEL_CREATE" | "CHANNEL_UPDATE" | "THREAD_CREATE" | "THREAD_UPDATE" => learn(d),
+        _ => {}
     }
+}
+
+fn name_places(i: &mut Inbound, names: &HashMap<String, String>) {
+    if let Some(g) = &mut i.at.group {
+        g.title = names.get(&i.from).cloned();
+        if let Some(t) = &mut i.at.topic {
+            t.title = names.get(&t.id).cloned();
+        }
+    }
+}
+
+/// Where an event happened: a direct channel, or a server and one of its channels or threads. The reference of a
+/// message of a server says its channel too, which changing it needs.
+fn place(d: &Value, user: &Value) -> Option<(String, At)> {
+    let channel = d["channel_id"].as_str().or(d["channel"]["id"].as_str())?;
+    let at = At::private(user["id"].as_str().map(str::to_owned));
+    Some(match d["guild_id"].as_str() {
+        None => (channel.to_owned(), at),
+        Some(guild) => {
+            let at = At {
+                group: Some(Named::default()),
+                ..at
+            };
+            (guild.to_owned(), at.in_topic(Some(channel.to_owned()), None))
+        }
+    })
+}
+
+fn message_ref(at: &At, id: &str) -> String {
+    match &at.topic {
+        Some(t) => format!("{}/{id}", t.id),
+        None => id.to_owned(),
+    }
+}
+
+/// One Gateway event; `None` for what is not a message of a person or a press of a button.
+pub fn parse_dispatch(t: &str, d: &Value, me: &str) -> Option<(Inbound, Option<Press>)> {
+    // In a server, the person is inside its member.
+    let user = if d["user"].is_object() {
+        &d["user"]
+    } else {
+        &d["member"]["user"]
+    };
     match t {
         "MESSAGE_CREATE" => {
             let author = &d["author"];
             if author["bot"].as_bool() == Some(true) || author["id"].as_str() == Some(me) {
                 return None;
             }
-            let text = d["content"].as_str().unwrap_or_default();
+            let (from, mut at) = place(d, author)?;
+            let mut text = d["content"].as_str().unwrap_or_default().to_owned();
+            if at.group.is_some() {
+                // A message or an answer to one; not a webhook, nor what Discord says by itself.
+                if !matches!(d["type"].as_i64(), None | Some(0 | 19)) || d["webhook_id"].is_string() {
+                    return None;
+                }
+                (text, at.mentioned) = unnamed(&text, &[&format!("<@{me}>"), &format!("<@!{me}>")]);
+                at.mentioned |= d["referenced_message"]["author"]["id"].as_str() == Some(me);
+            }
             // A voice message is one whose flags have this bit.
             let voice = d["flags"].as_u64().unwrap_or_default() & (1 << 13) != 0;
             let files = d["attachments"].as_array().into_iter().flatten().filter_map(|a| {
@@ -403,10 +513,11 @@ pub fn parse_dispatch(t: &str, d: &Value, me: &str) -> Option<(Inbound, Option<P
                 .as_str()
                 .or(author["username"].as_str())
                 .unwrap_or_default();
-            let kind = Kind::said(name, text, files.collect());
+            let kind = Kind::said(name, &text, files.collect());
             let inbound = Inbound {
                 update_id: d["id"].as_str()?.to_owned(),
-                from: d["channel_id"].as_str()?.to_owned(),
+                from,
+                at,
                 lang: None,
                 kind,
             };
@@ -414,29 +525,31 @@ pub fn parse_dispatch(t: &str, d: &Value, me: &str) -> Option<(Inbound, Option<P
         }
         // A message component (type 3): a button.
         "INTERACTION_CREATE" if d["type"].as_i64() == Some(3) => {
-            let channel = d["channel_id"].as_str().or(d["channel"]["id"].as_str())?;
+            let (from, at) = place(d, user)?;
+            let shown = d["message"]["id"].as_str().map(|id| message_ref(&at, id));
             let inbound = Inbound {
                 update_id: d["id"].as_str()?.to_owned(),
-                from: channel.to_owned(),
+                from,
+                at,
                 lang: d["locale"].as_str().map(|l| l.chars().take(16).collect()),
                 kind: Kind::Button {
                     data: d["data"]["custom_id"].as_str().unwrap_or_default().to_owned(),
                     callback_id: None,
-                    message_ref: d["message"]["id"].as_str().map(str::to_owned),
+                    message_ref: shown,
                 },
             };
             Some((inbound, Some(press_of(d, false)?)))
         }
         // A command of the menu (type 2), with the words written after it: as if it had been typed.
         "INTERACTION_CREATE" if d["type"].as_i64() == Some(2) => {
-            let channel = d["channel_id"].as_str().or(d["channel"]["id"].as_str())?;
-            let user = &d["user"];
+            let (from, at) = place(d, user)?;
             let name = user["global_name"].as_str().or(user["username"].as_str());
             let words = d["data"]["options"][0]["value"].as_str().unwrap_or_default();
             let text = format!("/{} {words}", d["data"]["name"].as_str()?);
             let inbound = Inbound {
                 update_id: d["id"].as_str()?.to_owned(),
-                from: channel.to_owned(),
+                from,
+                at,
                 lang: d["locale"].as_str().map(|l| l.chars().take(16).collect()),
                 kind: Kind::Text {
                     name: name.unwrap_or_default().chars().take(120).collect(),
@@ -481,10 +594,15 @@ impl ChatChannel for Discord {
 
     fn send<'a>(&'a self, to: &'a str, out: &'a Outgoing) -> Fut<'a, Result<String, Error>> {
         Box::pin(async move {
-            let path = format!("/channels/{}/messages", snowflake(to)?);
+            let topic = out.thread.as_deref();
+            let path = format!("/channels/{}/messages", snowflake(topic.unwrap_or(to))?);
             let body = message_body(out);
             let v = self.call("POST", &path, |r| r.json(&body)).await?;
-            Ok(v["id"].as_str().unwrap_or_default().to_owned())
+            let id = v["id"].as_str().unwrap_or_default();
+            Ok(match topic {
+                Some(t) if !id.is_empty() => format!("{t}/{id}"),
+                _ => id.to_owned(),
+            })
         })
     }
 
@@ -549,12 +667,23 @@ impl ChatChannel for Discord {
         })
     }
 
+    fn send_picture_in<'a>(
+        &'a self,
+        to: &'a str,
+        topic: Option<&'a str>,
+        png: Vec<u8>,
+        caption: String,
+    ) -> Fut<'a, Result<(), Error>> {
+        self.send_picture(topic.unwrap_or(to), png, caption)
+    }
+
     fn settle<'a>(&'a self, to: &'a str, message_ref: &'a str, text: &'a str) -> Fut<'a, Result<(), Error>> {
         Box::pin(async move {
+            let (channel, message) = message_ref.split_once('/').unwrap_or((to, message_ref));
             let path = format!(
                 "/channels/{}/messages/{}",
-                snowflake(to)?,
-                snowflake(message_ref)?
+                snowflake(channel)?,
+                snowflake(message)?
             );
             let content = Outgoing::text(text)
                 .rich()
@@ -568,6 +697,27 @@ impl ChatChannel for Discord {
         Box::pin(async move {
             if let Ok(to) = snowflake(to) {
                 let _ = self.call("POST", &format!("/channels/{to}/typing"), |r| r).await;
+            }
+        })
+    }
+
+    fn typing_in<'a>(&'a self, to: &'a str, topic: Option<&'a str>) -> Fut<'a, ()> {
+        self.typing(topic.unwrap_or(to))
+    }
+
+    fn group<'a>(&'a self, id: &'a str) -> Fut<'a, GroupFacts> {
+        Box::pin(async move {
+            let members = match snowflake(id) {
+                Ok(id) => self
+                    .call("GET", &format!("/guilds/{id}?with_counts=true"), |r| r)
+                    .await
+                    .ok()
+                    .and_then(|g| u32::try_from(g["approximate_member_count"].as_u64()?).ok()),
+                Err(_) => None,
+            };
+            GroupFacts {
+                members,
+                hears_all: Some(!self.deaf.load(Ordering::Relaxed)),
             }
         })
     }
@@ -594,6 +744,7 @@ mod tests {
         assert_eq!(
             inbound,
             Inbound {
+                at: At::private(Some("33".into())),
                 update_id: "11".into(),
                 from: "22".into(),
                 lang: None,
@@ -604,9 +755,6 @@ mod tests {
             }
         );
         assert_eq!(press, None);
-        let mut guild = dm.clone();
-        guild["guild_id"] = json!("44");
-        assert!(parse_dispatch("MESSAGE_CREATE", &guild, "99").is_none());
         let mut bot = dm.clone();
         bot["author"]["bot"] = json!(true);
         assert!(parse_dispatch("MESSAGE_CREATE", &bot, "99").is_none());
@@ -657,13 +805,45 @@ mod tests {
     }
 
     #[test]
-    fn the_menu_is_only_in_direct_messages_and_in_the_languages_discord_has() {
+    fn a_server_is_a_group_and_its_channels_are_topics() {
+        let mut names = HashMap::new();
+        let server = json!({ "id": "44", "name": "Home", "channels": [{ "id": "22", "name": "trips" }] });
+        learn_names("GUILD_CREATE", &server, &mut names);
+        let said = json!({ "id": "11", "guild_id": "44", "channel_id": "22", "content": "<@99> what now?", "type": 0,
+                           "author": { "id": "33", "username": "ada" } });
+        let (mut i, _) = parse_dispatch("MESSAGE_CREATE", &said, "99").unwrap_or_else(|| panic!("read"));
+        name_places(&mut i, &names);
+        assert_eq!(i.from, "44");
+        assert_eq!(i.at.sender.as_deref(), Some("33"));
+        assert!(i.at.mentioned);
+        assert_eq!(i.at.group.and_then(|g| g.title).as_deref(), Some("Home"));
+        let topic = i.at.topic.unwrap_or_else(|| panic!("topic"));
+        assert_eq!((topic.id.as_str(), topic.title.as_deref()), ("22", Some("trips")));
+        assert!(matches!(i.kind, Kind::Text { text, .. } if text == "what now?"));
+
+        for (key, value) in [("webhook_id", json!("5")), ("type", json!(18))] {
+            let mut other = said.clone();
+            other[key] = value;
+            assert!(parse_dispatch("MESSAGE_CREATE", &other, "99").is_none(), "{key}");
+        }
+        // There, the person who presses is inside the member, and the message says its channel.
+        let pressed = json!({ "id": "55", "type": 3, "token": "tok", "guild_id": "44", "channel_id": "22",
+                              "data": { "custom_id": "a:x:y" }, "message": { "id": "66" },
+                              "member": { "user": { "id": "33" } } });
+        let (i, _) = parse_dispatch("INTERACTION_CREATE", &pressed, "99").unwrap_or_else(|| panic!("press"));
+        assert_eq!(i.at.sender.as_deref(), Some("33"));
+        assert!(matches!(i.kind, Kind::Button { message_ref: Some(r), .. } if r == "22/66"));
+    }
+
+    #[test]
+    fn the_menu_is_in_the_languages_discord_has() {
         let menu = |title| {
             vec![crate::MenuCommand {
                 name: "model",
                 emoji: "🧠",
                 title,
                 words: true,
+                in_groups: false,
             }]
         };
         let body = menu_body(&[
@@ -677,7 +857,7 @@ mod tests {
             body[0]["description_localizations"],
             json!({ "fr": "🧠 Choisir le modèle", "en-US": "🧠 Choose the model" })
         );
-        assert_eq!(body[0]["contexts"], json!([1]));
+        assert_eq!(body[0]["contexts"], json!([0, 1]));
         assert_eq!(body[0]["options"][0]["required"], false);
         assert_eq!(menu_body(&[]), json!([]));
     }

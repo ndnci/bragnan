@@ -2,9 +2,11 @@
 //!
 //! Bragnan answers them by itself, from the database, with the rights of the person: no model, no cost,
 //! at once. [`ALL`] is the one list of them. [`menus`] gives it to the chat apps that show such a list
-//! beside their message box (Telegram's menu), and `/help` writes it in the others.
+//! beside their message box (Telegram's menu), and `/help` writes it in the others. What is about a conversation
+//! (`/new`, `/stop`, `/retry`) is about the one of the topic or group where it was sent (ADR-0186).
 
 use bragnan_channels::links::Link;
+use bragnan_channels::places::{self, Group};
 use bragnan_channels::{Button, Channel, Clients, MenuCommand, Outgoing};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Tx, db_err, sqlx};
@@ -44,6 +46,8 @@ pub enum Command {
     Automations,
     Usage,
     App,
+    /// Connects a group, and says what is answered there.
+    Here,
     Help,
     Unlink,
 }
@@ -61,6 +65,7 @@ pub const ALL: &[Command] = &[
     Command::Automations,
     Command::Usage,
     Command::App,
+    Command::Here,
     Command::Help,
     Command::Unlink,
 ];
@@ -80,6 +85,7 @@ impl Command {
             Command::Automations => "automations",
             Command::Usage => "usage",
             Command::App => "app",
+            Command::Here => "here",
             Command::Help => "help",
             Command::Unlink => "unlink",
         }
@@ -98,6 +104,7 @@ impl Command {
             Command::Automations => "⚙️",
             Command::Usage => "💰",
             Command::App => "🌐",
+            Command::Here => "💬",
             Command::Help => "❓",
             Command::Unlink => "🔌",
         }
@@ -116,6 +123,7 @@ impl Command {
             Command::Automations => w.automations,
             Command::Usage => w.usage,
             Command::App => w.app,
+            Command::Here => w.here,
             Command::Help => w.help,
             Command::Unlink => w.unlink,
         }
@@ -159,6 +167,18 @@ pub fn read(text: &str) -> Asked<'_> {
     }
 }
 
+/// Whether a message begins with the sign of a command: in a group, a single word is not one.
+pub fn is_marked(text: &str) -> bool {
+    text.trim_start().starts_with(['/', '!'])
+}
+
+/// What was written after the first word.
+pub fn after(text: &str) -> &str {
+    text.trim()
+        .split_once(char::is_whitespace)
+        .map_or("", |(_, a)| a.trim())
+}
+
 /// The list for the menu of a chat app, in one language.
 pub fn menu(locale: &str) -> Vec<MenuCommand> {
     let w = &texts(locale).chat.commands;
@@ -167,7 +187,8 @@ pub fn menu(locale: &str) -> Vec<MenuCommand> {
             name: c.name(),
             emoji: c.emoji(),
             title: c.title(w),
-            words: matches!(c, Command::New | Command::Model),
+            words: matches!(c, Command::New | Command::Model | Command::Here),
+            in_groups: matches!(c, Command::Here),
         })
         .collect()
 }
@@ -192,6 +213,69 @@ pub async fn main_language(db: &Db) -> Result<String, Error> {
 /// How a command is written in a chat app: `/help`, or `help` where the app keeps the slash for itself.
 pub fn written(channel: Channel, c: Command) -> String {
     format!("{}{}", channel.about().slash, c.name())
+}
+
+/// [`written`] in a group, where a single word is for everybody: `!help` where the app keeps the slash for itself.
+pub fn written_in_group(channel: Channel, c: Command) -> String {
+    let slash = channel.about().slash;
+    format!("{}{}", if slash.is_empty() { "!" } else { slash }, c.name())
+}
+
+/// Connects the group a linked person wrote in, or changes what they are answered there (`after`: `all`, `mention`, or
+/// nothing), and says it. `link` writes to that group.
+pub async fn connect(
+    db: &Db,
+    clients: &Clients,
+    link: &Link,
+    group: Option<&Group>,
+    title: &str,
+    after: &str,
+) -> Result<Outgoing, Error> {
+    let mut tx = db.scoped(link.scope()).await?;
+    let who = person(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    let w = who.words();
+    let facts = match clients.get(link.channel) {
+        Some(app) => app.group(&link.external_id).await,
+        None => bragnan_channels::GroupFacts::default(),
+    };
+    let every = match (after.to_ascii_lowercase().as_str(), group) {
+        ("all", _) => true,
+        ("mention", _) => false,
+        (_, Some(g)) => g.every_message,
+        // Alone with the assistant, everything is for it.
+        (_, None) => facts.members.is_some_and(|m| m <= 2),
+    };
+    match places::connect(db, link, &link.external_id, title, every).await {
+        Ok(_) => {}
+        Err(e) if e.kind == ErrorKind::Conflict => return Ok(Outgoing::text(w.group_taken)),
+        Err(e) => return Err(e),
+    }
+    let here = written_in_group(link.channel, Command::Here);
+    let (all, mention) = (format!("{here} all"), format!("{here} mention"));
+    let mut said = vec![
+        if every { w.group_all } else { w.group_mention }.to_owned(),
+        w.group_note.to_owned(),
+    ];
+    if !link.channel.about().topics.is_empty() {
+        said.push(w.group_topics.to_owned());
+    }
+    said.push(if every {
+        fill(w.group_less, &[("mention", &mention)])
+    } else {
+        fill(w.group_more, &[("all", &all)])
+    });
+    if every && facts.hears_all == Some(false) {
+        said.push(
+            if link.channel == Channel::DISCORD {
+                w.group_deaf_discord
+            } else {
+                w.group_deaf
+            }
+            .to_owned(),
+        );
+    }
+    Ok(Outgoing::text(said.join("\n\n")))
 }
 
 /// Who asks, and how to write to them.
@@ -303,11 +387,14 @@ pub async fn answer(
         Command::Stop => stop(db, link).await,
         Command::Retry => retry(db, link).await,
         Command::Unlink => Ok(Done::Unlink),
+        // Where it was sent decides: the caller answers it.
+        Command::Here => Ok(Done::Quiet),
         Command::Help => {
             let mut tx = db.scoped(link.scope()).await?;
             let who = person(&mut tx).await?;
             tx.commit().await.map_err(db_err)?;
-            Ok(Done::Say(help(link.channel, who.words())))
+            let in_group = link.place.as_ref().is_some_and(|p| p.in_group);
+            Ok(Done::Say(help(link.channel, in_group, who.words())))
         }
         Command::App => {
             let mut tx = db.scoped(link.scope()).await?;
@@ -338,10 +425,12 @@ pub async fn answer(
 }
 
 /// The list of the commands, for the apps without a menu.
-pub fn help(channel: Channel, w: &CommandTexts) -> Outgoing {
+pub fn help(channel: Channel, in_group: bool, w: &CommandTexts) -> Outgoing {
+    let write = if in_group { written_in_group } else { written };
     let lines = ALL
         .iter()
-        .map(|c| format!("{} {} · {}", c.emoji(), written(channel, *c), c.title(w)));
+        .filter(|c| in_group || **c != Command::Here)
+        .map(|c| format!("{} {} · {}", c.emoji(), write(channel, *c), c.title(w)));
     // As it is, without Markdown: a command is then pressed as such where the app makes links of them.
     let mut out = format!("{}\n", w.can);
     for l in lines {
@@ -361,8 +450,12 @@ pub fn unknown(channel: Channel, w: &CommandTexts) -> Outgoing {
 async fn new(db: &Db, link: &Link, after: &str) -> Result<Done, Error> {
     let mut tx = db.scoped(link.scope()).await?;
     let who = person(&mut tx).await?;
-    sqlx::query("UPDATE chat_links SET fresh_from = now() WHERE id = $1")
-        .bind(link.id)
+    let (fresh, id) = match link.place_id() {
+        Some(place) => ("UPDATE chat_places SET fresh_from = now() WHERE id = $1", place),
+        None => ("UPDATE chat_links SET fresh_from = now() WHERE id = $1", link.id),
+    };
+    sqlx::query(fresh)
+        .bind(id)
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
@@ -380,10 +473,12 @@ async fn stop(db: &Db, link: &Link) -> Result<Done, Error> {
     let who = person(&mut tx).await?;
     let going: Vec<Uuid> = sqlx::query_scalar(
         "SELECT r.id FROM chat_runs c JOIN runs r ON r.id = c.run_id
-         WHERE c.link_id = $1 AND r.status IN ('queued', 'running', 'waiting_user', 'paused')
+         WHERE c.link_id = $1 AND c.place_id IS NOT DISTINCT FROM $2
+           AND r.status IN ('queued', 'running', 'waiting_user', 'paused')
          ORDER BY r.created_at DESC LIMIT 20",
     )
     .bind(link.id)
+    .bind(link.place_id())
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -413,9 +508,10 @@ async fn retry(db: &Db, link: &Link) -> Result<Done, Error> {
     let who = person(&mut tx).await?;
     let last: Option<(Uuid, String)> = sqlx::query_as(
         "SELECT r.id, r.status::text FROM chat_runs c JOIN runs r ON r.id = c.run_id
-         WHERE c.link_id = $1 ORDER BY r.created_at DESC LIMIT 1",
+         WHERE c.link_id = $1 AND c.place_id IS NOT DISTINCT FROM $2 ORDER BY r.created_at DESC LIMIT 1",
     )
     .bind(link.id)
+    .bind(link.place_id())
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;

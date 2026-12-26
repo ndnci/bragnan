@@ -101,6 +101,7 @@ fn voice(id: &str) -> Attached {
 impl World {
     async fn says(&self, from: &str, kind: Kind) {
         let inbound = Inbound {
+            at: bragnan_channels::At::default(),
             update_id: self.next.fetch_add(1, Ordering::Relaxed).to_string(),
             from: from.into(),
             lang: None,

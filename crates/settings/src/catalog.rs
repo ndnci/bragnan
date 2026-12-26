@@ -359,6 +359,7 @@ pub const UNITS: &[Unit] = &[
                 "BRAGNAN_TELEGRAM_WEBHOOK_SECRET",
                 "BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE",
             ),
+            field("topics", "BRAGNAN_TELEGRAM_TOPICS", Kind::Toggle),
         ],
     },
     Unit {

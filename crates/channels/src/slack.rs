@@ -2,6 +2,10 @@
 //! connection (`apps.connections.open`, with the app-level token), so no public address is needed
 //! and nothing arrives by webhook; every envelope is acknowledged at once. Direct messages to the
 //! app (`message.im`) and its buttons (`block_actions`) are read; answers use Slack's `mrkdwn`.
+//!
+//! A channel the app was added to is a group, and a thread a topic, in a channel as in direct messages
+//! (ADR-0186). Every message of a channel arrives with `message.channels` or `message.groups`, only those that
+//! mention the app with `app_mention`: the same message may come both ways, and is then handled once.
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -14,8 +18,9 @@ use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
+use crate::places::{Named, unnamed};
 use crate::socket::{self, Read};
-use crate::{Api, Attached, FormBody, Inbound, Kind, Outgoing, unavailable};
+use crate::{Api, At, Attached, FormBody, Inbound, Kind, Outgoing, unavailable};
 
 pub static ABOUT: About = About {
     id: "slack",
@@ -28,6 +33,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: true,
+    groups: true,
+    topics: "thread",
     window_hours: None,
     batches: false,
     buttons: true,
@@ -48,6 +55,8 @@ const MAX_TEXT: usize = 3900;
 
 /// Who the app is: its bot user, its workspace and the app's id (for links).
 struct Me {
+    /// Its id, which mentions hold (`<@U123>`).
+    id: String,
     user: String,
     team: String,
     app: Option<String>,
@@ -132,6 +141,7 @@ impl Slack {
                     None => None,
                 };
                 Ok(Me {
+                    id: a["user_id"].as_str().unwrap_or_default().to_owned(),
                     user: a["user"].as_str().unwrap_or_default().to_owned(),
                     team: a["team_id"].as_str().unwrap_or_default().to_owned(),
                     app,
@@ -151,6 +161,7 @@ impl Slack {
 
     /// Waits a little for envelopes; acknowledges each one at once.
     async fn listen(&self) -> Result<Vec<Inbound>, Error> {
+        let me = &self.me().await?.id;
         let mut slot = self.socket.lock().await;
         if slot.is_none() {
             *slot = Some(self.connect().await?);
@@ -182,7 +193,7 @@ impl Slack {
                     if let Some(id) = v["envelope_id"].as_str() {
                         socket::send(ws, &json!({ "envelope_id": id }), "Slack").await?;
                     }
-                    out.extend(parse_envelope(&v));
+                    out.extend(parse_envelope(&v, me));
                     if !out.is_empty() {
                         return Ok(out);
                     }
@@ -192,27 +203,54 @@ impl Slack {
     }
 }
 
-/// One envelope of Socket Mode; `None` for what is not a direct message or a button of the app.
-pub fn parse_envelope(v: &Value) -> Option<Inbound> {
+/// Where a message is: direct messages have an id that begins with `D`, everything else is a group.
+fn place(channel: &str, user: Option<&str>, thread: Option<&str>) -> At {
+    let at = At {
+        group: (!channel.starts_with('D')).then(Named::default),
+        ..At::private(user.map(str::to_owned))
+    };
+    at.in_topic(thread.map(str::to_owned), None)
+}
+
+/// One envelope of Socket Mode; `None` for what is not a message of a person or a button of the app. `me`: the
+/// app's own user, to see that a message mentions it.
+pub fn parse_envelope(v: &Value, me: &str) -> Option<Inbound> {
     let p = &v["payload"];
     match v["type"].as_str()? {
         "events_api" => {
             let e = &p["event"];
             // Messages of people only: not the app's own, not edits or joins.
-            if e["type"].as_str() != Some("message")
-                || e["channel_type"].as_str() != Some("im")
+            if !matches!(e["type"].as_str(), Some("message" | "app_mention"))
                 || e.get("bot_id").is_some_and(|b| !b.is_null())
-                || e["subtype"].as_str().is_some_and(|s| s != "file_share")
+                || e["subtype"]
+                    .as_str()
+                    .is_some_and(|s| s != "file_share" && s != "thread_broadcast")
             {
                 return None;
             }
+            let channel = e["channel"].as_str()?;
+            let ts = e["ts"].as_str().unwrap_or_default();
+            let mut at = place(
+                channel,
+                e["user"].as_str(),
+                e["thread_ts"].as_str().filter(|t| *t != ts),
+            );
+            let mut text = e["text"].as_str().unwrap_or_default().to_owned();
+            let update_id = if at.group.is_some() {
+                (text, at.mentioned) = unnamed(&text, &[&format!("<@{me}>")]);
+                // The same for the two events of one message.
+                format!("{channel}:{ts}")
+            } else {
+                p["event_id"].as_str()?.to_owned()
+            };
             Some(Inbound {
-                update_id: p["event_id"].as_str()?.to_owned(),
-                from: e["channel"].as_str()?.to_owned(),
+                update_id,
+                from: channel.to_owned(),
+                at,
                 lang: None,
                 kind: Kind::said(
                     e["user"].as_str().unwrap_or_default(),
-                    &unescape(e["text"].as_str().unwrap_or_default()),
+                    &unescape(&text),
                     attached(e),
                 ),
             })
@@ -221,10 +259,12 @@ pub fn parse_envelope(v: &Value) -> Option<Inbound> {
             let channel = p["channel"]["id"]
                 .as_str()
                 .or(p["container"]["channel_id"].as_str())?;
-            if !channel.starts_with('D') {
-                return None;
-            }
             Some(Inbound {
+                at: place(
+                    channel,
+                    p["user"]["id"].as_str(),
+                    p["container"]["thread_ts"].as_str(),
+                ),
                 update_id: v["envelope_id"].as_str()?.to_owned(),
                 from: channel.to_owned(),
                 lang: p["user"]["locale"].as_str().map(|l| l.chars().take(16).collect()),
@@ -266,6 +306,14 @@ fn unescape(text: &str) -> String {
 
 /// The `chat.postMessage` body: `mrkdwn` text, and buttons in an actions block.
 pub fn message_body(channel: &str, out: &Outgoing) -> Value {
+    let mut body = untopped(channel, out);
+    if let Some(thread) = &out.thread {
+        body["thread_ts"] = json!(thread);
+    }
+    body
+}
+
+fn untopped(channel: &str, out: &Outgoing) -> Value {
     let rich = out.rich_headed();
     if out.buttons.is_empty() {
         return json!({ "channel": channel, "text": rich.fit(MAX_TEXT, crate::format::Rich::slack),
@@ -367,6 +415,16 @@ impl ChatChannel for Slack {
     }
 
     fn send_picture<'a>(&'a self, to: &'a str, png: Vec<u8>, caption: String) -> Fut<'a, Result<(), Error>> {
+        self.send_picture_in(to, None, png, caption)
+    }
+
+    fn send_picture_in<'a>(
+        &'a self,
+        to: &'a str,
+        topic: Option<&'a str>,
+        png: Vec<u8>,
+        caption: String,
+    ) -> Fut<'a, Result<(), Error>> {
         Box::pin(async move {
             let length = png.len().to_string();
             let form = [("filename", "chart.png"), ("length", length.as_str())];
@@ -393,8 +451,11 @@ impl ChatChannel for Slack {
             if !sent.status().is_success() {
                 return Err(unavailable("Slack"));
             }
-            let body = json!({ "files": [{ "id": file, "title": "chart.png" }], "channel_id": to,
-                               "initial_comment": caption });
+            let mut body = json!({ "files": [{ "id": file, "title": "chart.png" }], "channel_id": to,
+                                   "initial_comment": caption });
+            if let Some(thread) = topic {
+                body["thread_ts"] = json!(thread);
+            }
             self.call("files.completeUploadExternal", body).await.map(|_| ())
         })
     }
@@ -429,8 +490,9 @@ mod tests {
             "event": { "type": "message", "channel_type": "im", "channel": "D1", "user": "U1",
                        "text": "link ABCD2345 &amp; &lt;3" } } });
         assert_eq!(
-            parse_envelope(&dm),
+            parse_envelope(&dm, "BOT"),
             Some(Inbound {
+                at: At::private(Some("U1".into())),
                 update_id: "Ev1".into(),
                 from: "D1".into(),
                 lang: None,
@@ -443,22 +505,45 @@ mod tests {
         for (key, value) in [
             ("bot_id", json!("B1")),
             ("subtype", json!("message_changed")),
-            ("channel_type", json!("channel")),
+            ("type", json!("reaction_added")),
         ] {
             let mut other = dm.clone();
             other["payload"]["event"][key] = value;
-            assert_eq!(parse_envelope(&other), None, "{key}");
+            assert_eq!(parse_envelope(&other, "BOT"), None, "{key}");
         }
         let press = json!({ "envelope_id": "e2", "type": "interactive", "payload": { "type": "block_actions",
             "user": { "id": "U1" }, "channel": { "id": "D1" }, "container": { "message_ts": "171.5" },
             "actions": [{ "action_id": "b0", "value": "a:x:y" }] } });
         assert_eq!(
-            parse_envelope(&press).map(|i| i.kind),
+            parse_envelope(&press, "BOT").map(|i| i.kind),
             Some(Kind::Button {
                 data: "a:x:y".into(),
                 callback_id: None,
                 message_ref: Some("171.5".into())
             })
+        );
+    }
+
+    #[test]
+    fn a_channel_is_a_group_and_a_thread_is_a_topic() {
+        let said = |kind: &str| {
+            json!({ "envelope_id": "e1", "type": "events_api", "payload": { "event_id": kind,
+                "event": { "type": kind, "channel_type": "group", "channel": "G1", "user": "U1", "ts": "8.1",
+                           "thread_ts": "7.2", "text": "<@BOT> what now?" } } })
+        };
+        let read = |v: &Value| parse_envelope(v, "BOT").unwrap_or_else(|| panic!("read"));
+        let (one, two) = (read(&said("message")), read(&said("app_mention")));
+        assert_eq!(one.update_id, two.update_id, "one message, handled once");
+        assert!(one.at.group.is_some() && one.at.mentioned);
+        assert_eq!(one.at.sender.as_deref(), Some("U1"));
+        assert_eq!(one.at.topic.as_ref().map(|t| t.id.as_str()), Some("7.2"));
+        assert!(matches!(&one.kind, Kind::Text { text, .. } if text == "what now?"));
+        let answer = Outgoing::text("hi").in_thread(one.at.topic.map(|t| t.id));
+        assert_eq!(message_body("G1", &answer)["thread_ts"], "7.2");
+        assert!(
+            message_body("G1", &Outgoing::text("hi"))
+                .get("thread_ts")
+                .is_none()
         );
     }
 

@@ -314,6 +314,25 @@ pub struct CommandTexts {
     pub automations: &'static str,
     pub usage: &'static str,
     pub app: &'static str,
+    /// `/here`, which connects a group.
+    pub here: &'static str,
+    pub here_private: &'static str,
+    /// What `/here` answers in a group: what is answered there, then who reads it.
+    pub group_all: &'static str,
+    pub group_mention: &'static str,
+    pub group_note: &'static str,
+    pub group_topics: &'static str,
+    /// `{all}`: the command.
+    pub group_more: &'static str,
+    /// `{mention}`: the command.
+    pub group_less: &'static str,
+    /// Everything is wanted, but the app only gives what mentions the assistant.
+    pub group_deaf: &'static str,
+    pub group_deaf_discord: &'static str,
+    pub group_off: &'static str,
+    /// `{here}`: the command that connects it.
+    pub group_unknown: &'static str,
+    pub group_taken: &'static str,
     pub help: &'static str,
     pub unlink: &'static str,
     /// The first line of the list of commands.

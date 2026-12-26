@@ -41,6 +41,8 @@ pub static ABOUT: About = About {
     stop: "unlink",
     slash: "",
     files: false,
+    groups: false,
+    topics: "",
     window_hours: None,
     batches: false,
     buttons: false,
@@ -478,6 +480,7 @@ impl Irc {
         };
         let text = text.trim();
         Seen::Message(Inbound {
+            at: crate::At::default(),
             update_id,
             from: account.to_owned(),
             lang: None,
@@ -791,6 +794,7 @@ mod tests {
         assert_eq!(
             got,
             vec![Inbound {
+                at: crate::At::default(),
                 update_id: "ada:m1".into(),
                 from: "ada".into(),
                 lang: None,

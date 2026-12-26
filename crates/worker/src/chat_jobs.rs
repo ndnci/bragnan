@@ -23,6 +23,8 @@ use uuid::Uuid;
 struct Received {
     id: Uuid,
     link_id: Uuid,
+    #[serde(default)]
+    place_id: Option<Uuid>,
 }
 
 /// The files of a chat message.
@@ -39,7 +41,7 @@ impl Handler for Receive {
             let r: Received =
                 serde_json::from_value(job.payload).map_err(|e| JobError::Permanent(e.to_string()))?;
             receiver
-                .receive(r.id, r.link_id)
+                .receive(r.id, r.link_id, r.place_id)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))
         })
