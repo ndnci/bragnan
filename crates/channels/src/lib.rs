@@ -55,7 +55,7 @@ use bragnan_db::{Db, db_err, sqlx};
 use bragnan_net::{Policy, Url};
 use tokio::sync::Mutex;
 
-pub use channel::{ALL, About, Channel, ChatChannel, Destination, Hook, HookReply};
+pub use channel::{ALL, About, Channel, ChatChannel, Destination, Hook, HookReply, MenuCommand, Menus};
 pub use choices::ask;
 
 /// Longest text sent in one chat message (both APIs allow 4,096 characters).

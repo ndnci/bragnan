@@ -24,6 +24,7 @@ import {
   useComputers,
   useCreatePairing,
   useDisconnectComputer,
+  useSessions,
   type Computer,
   type ComputerOrder,
   type NewDevicePairing,
@@ -62,10 +63,13 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
   const tc = useTranslations();
   const allowed = useCan("connect");
   const all = useComputers();
+  const sessions = useSessions();
   const [adding, setAdding] = useState(false);
 
   if (all.isPending) return <PanelSkeleton />;
   if (all.isError) return <Alert color="red">{errorMessage(all.error, tc)}</Alert>;
+  const working = new Set(all.data.map((c) => c.device_id));
+  const off = (sessions.data ?? []).filter((s) => s.kind === "desktop" && !working.has(s.id));
   return (
     <Card
       id="computers"
@@ -84,9 +88,8 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
         </DisabledReason>
       }
     >
-      {all.data.length === 0 ? (
-        <Empty>{t("none")}</Empty>
-      ) : (
+      {all.data.length + off.length === 0 && <Empty>{t("none")}</Empty>}
+      {all.data.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
           {all.data.map((c) => {
             const Mark = isBrowser(c) ? IconWorldWww : IconDeviceDesktop;
@@ -110,6 +113,26 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
               </li>
             );
           })}
+        </ul>
+      )}
+      {off.length > 0 && (
+        <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("off.list")}>
+          {off.map((s) => (
+            <li key={s.id} className="flex items-start gap-3 rounded-xl border border-line px-3 py-2">
+              <IconDeviceDesktop size={20} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-start justify-between gap-3">
+                  <span className="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">
+                    {s.device_name ?? t("unnamed")}
+                  </span>
+                  <InfoBadge info={t("off.stateInfo")} variant="light" color="gray" className="shrink-0">
+                    {t("off.state")}
+                  </InfoBadge>
+                </span>
+                <span className="mt-0.5 block text-xs text-muted">{t("off.how")}</span>
+              </span>
+            </li>
+          ))}
         </ul>
       )}
       <p className="m-0 text-xs text-muted">{t("limit")}</p>

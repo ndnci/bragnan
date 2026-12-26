@@ -19,6 +19,14 @@
     "disconnectSure": "Verbinding van deze computer met {host} verbreken? Er wordt niets verwijderd op je Bragnan. Je kunt op elk moment opnieuw verbinding maken.",
     "another": "Een andere Bragnan verbinden"
   },
+  "fresh": {
+    "connected": "Verbonden met {host}",
+    "ask": "Mag jouw assistent ook op deze computer werken?",
+    "what": "Het kan dan bestanden openen, programma's starten en jouw scherm bekijken om je te helpen: alleen de mappen en programma's die je vervolgens kiest. Totdat je ja zegt, kan het hier niets doen.",
+    "yes": "Ja, kies wat het mag doen",
+    "later": "Niet nu, open Bragnan",
+    "where": "Je kunt te allen tijde van gedachten veranderen: kies “Deze computer” in dit venster, of in het menu van het pictogram bij de klok."
+  },
   "options": {
     "title": "Op deze computer",
     "notifications": "Meldingen tonen",
@@ -40,10 +48,26 @@
     "updating": "Bezig met bijwerken. De app start vanzelf opnieuw.",
     "update": "Zelf downloaden"
   },
+  "uninstall": {
+    "open": "Bragnan de-installeren…",
+    "title": "Bragnan van deze computer de-installeren?",
+    "what": "De app, de verbindingen en alles wat hij op deze computer heeft bewaard, worden verwijderd, samen met de lijst van wat jouw assistent hier heeft gedaan.",
+    "stays": "Er wordt niets verwijderd op jouw Bragnan: jouw gesprekken en bestanden blijven op de server staan. Je kunt de app op elk moment opnieuw installeren.",
+    "how": {
+      "package": "Jouw systeem vraagt om jouw wachtwoord en verwijdert vervolgens de app.",
+      "file": "Dit bestand wordt verwijderd: {path}",
+      "uninstaller": "De app wordt gesloten en Windows verwijdert deze.",
+      "trash": "De app wordt gesloten en de Finder toont deze: verplaats hem naar de prullenmand.",
+      "unknown": "De app weet niet hoe deze is geïnstalleerd. Wat hij heeft bewaard, wordt verwijderd en je verwijdert het programma zelf."
+    },
+    "yes": "De-installeren",
+    "doing": "Bragnan wordt gede-installeerd…"
+  },
   "tray": {
     "open": "Bragnan openen",
     "talk": "Praten met Bragnan",
     "unread": "Ongelezen meldingen: {count}",
+    "work": "Deze computer…",
     "settings": "Verbindingen en opties…",
     "update": "Bijwerken naar versie {version}…",
     "quit": "Bragnan afsluiten",
@@ -90,7 +114,10 @@
     "busy": "Een ander programma van deze computer werkt al voor deze Bragnan.",
     "rights": "Wat je hebt toegestaan kan niet worden gelezen. Er is niets toegestaan totdat je opnieuw kiest.",
     "not_allowed": "Dit kan niet worden toegestaan: de hele computer, een map met sleutels of wachtwoorden, Bragnan zelf, of iets dat geen programma is.",
-    "left_there": "Hier uitgeschakeld. Je Bragnan kon niet worden geïnformeerd: koppel deze computer los in Mijn Bragnan, Mijn computers."
+    "left_there": "Hier uitgeschakeld. Je Bragnan kon niet worden geïnformeerd: koppel deze computer los in Mijn Bragnan, Mijn computers.",
+    "uninstall": "De app kon niet worden verwijderd. Er is niets veranderd. Verwijder hem met de programma's van jouw systeem.",
+    "uninstall_working": "Bragnan is bezig op deze computer. Laat het afmaken of stop alles en de-installeer het dan.",
+    "uninstall_declined": "Er is niets verwijderd: jouw systeem heeft geen toestemming gekregen."
   },
   "work": {
     "open": "Deze computer",
@@ -104,6 +131,7 @@
     "start": "Laat het weer werken",
     "state": {
       "connecting": "Aan. Verbinding maken met jouw Bragnan…",
+      "empty": "Ingeschakeld en er is nog niets toegestaan. Voeg hieronder een map of programma toe, of laat het jouw scherm zien.",
       "ready": "Aan. Je assistent kan vragen om wat je hieronder toestaat.",
       "paused": "Gestopt door jou. Alles wordt geweigerd totdat je het weer laat werken."
     },

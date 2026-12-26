@@ -77,7 +77,7 @@ export default function ConnectPage() {
   return (
     <AuthShell title={t("title")} subtitle={asked.name ? t("asks", { name: asked.name }) : t("asksUnnamed")}>
       {created ? (
-        <Waiting created={created} onEnded={ended} onClose={leave} paired={t("done")} />
+        <Waiting created={created} onEnded={ended} onClose={leave} paired={t("connected")} />
       ) : (
         <div className="flex flex-col gap-3">
           <p className="m-0 text-sm font-medium text-ink">{t("account", { email: me.data.user.email })}</p>

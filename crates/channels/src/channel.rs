@@ -38,6 +38,9 @@ pub struct About {
     pub link: &'static str,
     /// What a person sends to unlink it. Empty when one-way.
     pub stop: &'static str,
+    /// The sign written before a command (`/tasks`). Empty where the app keeps the slash for its own
+    /// commands, or shows none: the name alone is then enough.
+    pub slash: &'static str,
     /// The service only lets a business answer within so many hours of the person's last message.
     pub window_hours: Option<i64>,
     /// Several notifications of a subject go as one message (each message counts there).
@@ -224,6 +227,29 @@ fn unsupported() -> Error {
     Error::new(ErrorKind::Conflict, "This chat app cannot do that.")
 }
 
+/// One line of the menu a chat app shows beside its message box.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MenuCommand {
+    /// What is written after the slash.
+    pub name: &'static str,
+    pub emoji: &'static str,
+    /// What it does, in the menu's language.
+    pub title: &'static str,
+    /// Words may be written after it.
+    pub words: bool,
+}
+
+impl MenuCommand {
+    /// The emoji, then what it does, at most `max` characters.
+    pub fn line(&self, max: usize) -> String {
+        let line = format!("{} {}", self.emoji, self.title);
+        line.chars().take(max).collect()
+    }
+}
+
+/// The commands, by language; the first one is also for every language the app does not find.
+pub type Menus = [(&'static str, Vec<MenuCommand>)];
+
 /// A configured chat app. The methods with a default are what not every app has.
 pub trait ChatChannel: Send + Sync + 'static {
     fn channel(&self) -> Channel;
@@ -328,6 +354,11 @@ pub trait ChatChannel: Send + Sync + 'static {
         true
     }
 
+    /// Gives the app the commands of its menu, when it has one that a bot fills.
+    fn set_menu<'a>(&'a self, _menus: &'a Menus) -> Fut<'a, Result<(), Error>> {
+        Box::pin(async { Ok(()) })
+    }
+
     /// Points the service at this instance's webhook, or away from it with `None` before polling.
     fn set_webhook<'a>(&'a self, _url: Option<&'a str>) -> Fut<'a, Result<(), Error>> {
         Box::pin(async { Ok(()) })
@@ -360,7 +391,7 @@ mod tests {
             );
             if a.two_way {
                 assert!(a.link.contains("{code}"), "{}", a.id);
-                assert!(!a.stop.is_empty(), "{}", a.id);
+                assert!(a.stop == format!("{}unlink", a.slash), "{}", a.id);
             } else {
                 // Nothing is written there: a person gives a destination instead of a code.
                 assert!(

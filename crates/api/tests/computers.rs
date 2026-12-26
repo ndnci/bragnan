@@ -1232,9 +1232,12 @@ async fn a_computer_connected_by_the_desktop_app_ends_with_it() {
             .await
             .unwrap();
     }
-    assert_eq!(lab.seen(there.id).await["there"], true);
+    let seen = lab.seen(there.id).await;
+    assert_eq!(seen["there"], true);
 
     let id = session.id.unwrap();
+    // My computers shows the app apart only while nobody turned this on in it.
+    assert_eq!(seen["device_id"], id);
     let (s, v) = lab
         .call(
             Method::DELETE,

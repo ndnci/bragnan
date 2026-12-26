@@ -24,14 +24,10 @@ const sample = (path: string) =>
 
 describe("the addresses of the app", () => {
   it("lead somewhere, and what is there has that one address", () => {
-    const first = new Map([
-      ["/account", "/account/general"],
-      ["/admin", "/admin/members"],
-    ]);
     for (const path of PATHS) {
       const route = routeOf(sample(path));
       expect(route, path).not.toBeNull();
-      expect(pathOf(route!), path).toBe(first.get(path) ?? sample(path));
+      expect(pathOf(route!), path).toBe(sample(path));
     }
     expect(new Set(PATHS).size).toBe(PATHS.length);
   });

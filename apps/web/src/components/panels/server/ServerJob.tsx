@@ -51,6 +51,18 @@ export function useJobTitle() {
   };
 }
 
+/** What a step of a job is, in words. */
+export function useJobStep() {
+  const t = useTranslations("server.job");
+  /** Checking a backup and coming back from it are not what an update says of them. */
+  return (job: ServerJob, step: string) =>
+    t(
+      job.action.kind === "restore" && (step === "verifying" || step === "going_back")
+        ? `restoring.${step}`
+        : `steps.${step}`,
+    );
+}
+
 /**
  * Asks the manager for one action: a window that says what will happen, asks for the password when
  * the sign-in is not recent, then follows the job until it is done.
@@ -171,9 +183,8 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
         : restarts
           ? [...restartSteps]
           : [];
-  /** Checking a backup and coming back from it are not what an update says of them. */
-  const say = (step: string) =>
-    t(restores && (step === "verifying" || step === "going_back") ? `restoring.${step}` : `steps.${step}`);
+  const stepOf = useJobStep();
+  const say = (step: string) => stepOf(job, step);
   if (job.step === "going_back") steps.push("going_back");
   const at = steps.indexOf(job.step);
   const tail = (log.data ?? "").trimEnd().split("\n").slice(-8).join("\n");

@@ -8,11 +8,13 @@ import { useGuide } from "@/lib/guide";
 import { placeOf } from "@/lib/menu";
 import { usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { routeOf } from "@/lib/routes";
-import { useUi, type PanelId } from "@/lib/store";
+import { usePhone } from "@/lib/screen";
+import { usePanelRoute, useUi, type PanelId } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { useFormOpen } from "../FormModal";
 import { LargeWindow } from "../LargeWindow";
 import { RoleNotice } from "../RoleNotice";
+import { SectionTitle } from "./SectionsList";
 
 // Heavy modules are loaded only when their panel opens.
 const MemoryPanel = dynamic(() => import("./MemoryPanel"));
@@ -58,6 +60,9 @@ export function PanelHost() {
   const Body = panel ? implemented[panel] : undefined;
   const item = placeOf(panel);
   const Icon = item?.icon;
+  const phone = usePhone();
+  const from = useUi((s) => !!s.trail && !!routeOf(s.trail.from)?.panel);
+  const { section, list: atList } = usePanelRoute(panel === "admin" ? "admin" : "account");
 
   return (
     <LargeWindow
@@ -66,28 +71,32 @@ export function PanelHost() {
       closeOnEscape={!formOpen && !guided}
       trapFocus={!guided}
       title={
-        panel && (
-          <div className="flex items-center gap-3">
-            <Back />
-            {Icon && (
-              <span className="grid h-[43px] w-[43px] place-items-center rounded-[15px] border border-line bg-surface text-accent">
-                <Icon size={20} stroke={1.55} aria-hidden="true" />
+        (panel === "account" || panel === "admin") && phone && !atList ? (
+          <SectionTitle panel={panel} section={section} back={from && <Back />} />
+        ) : (
+          panel && (
+            <div className="flex items-center gap-3">
+              <Back />
+              {Icon && (
+                <span className="grid h-[43px] w-[43px] place-items-center rounded-[15px] border border-line bg-surface text-accent">
+                  <Icon size={20} stroke={1.55} aria-hidden="true" />
+                </span>
+              )}
+              <span className="flex flex-col gap-1.5">
+                <span className="flex items-center gap-2.5 text-[19px] font-semibold leading-tight tracking-[-0.4px]">
+                  {t(`menu.items.${panel}.label`)}
+                  {(panel === "account" || panel === "admin") && (
+                    <InfoBadge variant="light" size="sm" info={t(`settings.scope.${panel}.info`)}>
+                      {t(`settings.scope.${panel}.label`)}
+                    </InfoBadge>
+                  )}
+                </span>
+                <span className="block text-xs leading-snug text-muted">
+                  {t(`menu.items.${panel}.description`)}
+                </span>
               </span>
-            )}
-            <span className="flex flex-col gap-1.5">
-              <span className="flex items-center gap-2.5 text-[19px] font-semibold leading-tight tracking-[-0.4px]">
-                {t(`menu.items.${panel}.label`)}
-                {(panel === "account" || panel === "admin") && (
-                  <InfoBadge variant="light" size="sm" info={t(`settings.scope.${panel}.info`)}>
-                    {t(`settings.scope.${panel}.label`)}
-                  </InfoBadge>
-                )}
-              </span>
-              <span className="block text-xs leading-snug text-muted">
-                {t(`menu.items.${panel}.description`)}
-              </span>
-            </span>
-          </div>
+            </div>
+          )
         )
       }
     >
