@@ -27,7 +27,7 @@ its Conventional Commits.
   it writes waits in the message box until you send it.
 - Bragnan speaks the newest revision of MCP (2026-07-28) and still the older ones, with the services you connect and with the apps that use
   Bragnan. There is nothing to change.
-- Signing in also works at services that take no registration and read who Bragnan is at its own address, when your instance is on the internet.
+- When you come back from signing in to a service that names itself, Bragnan checks that it is the one you were sent to.
 
 ### Recordings
 - **Notes of a meeting, from its recording.** Attach a sound or a video to a message, or name one that is in Files, and ask for its notes:
