@@ -728,6 +728,7 @@ dependencies = [
  "bragnan-net",
  "bragnan-notify",
  "bragnan-sandbox",
+ "bragnan-tables",
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-views",

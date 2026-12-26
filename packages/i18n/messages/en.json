@@ -3823,7 +3823,9 @@
       "github_push": "When code is pushed to GitHub",
       "github_pull_request": "When a GitHub pull request changes",
       "github_issue": "When a GitHub issue changes",
-      "github_comment": "When someone comments on GitHub"
+      "github_comment": "When someone comments on GitHub",
+      "table_row_added": "When a row is added to a table",
+      "table_value_set": "When a column of a table takes a value"
     },
     "when": {
       "hourly": "{interval, plural, one {Every hour} other {Every # hours}} at minute {minute}",
@@ -3888,7 +3890,10 @@
       "budget": "Monthly budget ({currency})",
       "budgetHelp": "Runs stop for the month once reached. Empty: no limit.",
       "repository": "Repository",
-      "githubAction": "Only when"
+      "githubAction": "Only when",
+      "table": "Table",
+      "column": "Column",
+      "takes": "Takes the value"
     },
     "preview": {
       "button": "Preview",
@@ -4089,6 +4094,16 @@
       "labeled": "Labeled",
       "created": "Posted",
       "edited": "Edited"
+    },
+    "table": {
+      "choose": "Choose a table",
+      "none": "You have no table yet that you can change.",
+      "make": "Open the tables",
+      "columnHelp": "A choice, tags or a checkbox.",
+      "noColumn": "This table has no choice, no tags and no checkbox.",
+      "ticked": "Ticked",
+      "unticked": "Unticked",
+      "quiet": "Rows written by an automation, or imported from a file, start nothing."
     }
   },
   "files": {

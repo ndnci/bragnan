@@ -3823,7 +3823,9 @@
       "github_push": "Quand du code est poussé sur GitHub",
       "github_pull_request": "Quand une pull request GitHub change",
       "github_issue": "Quand une issue GitHub change",
-      "github_comment": "Quand quelqu’un commente sur GitHub"
+      "github_comment": "Quand quelqu’un commente sur GitHub",
+      "table_row_added": "Quand une ligne est ajoutée à un tableau",
+      "table_value_set": "Quand une colonne d’un tableau prend une valeur"
     },
     "when": {
       "hourly": "{interval, plural, one {Toutes les heures} other {Toutes les # heures}} à la minute {minute}",
@@ -3888,7 +3890,10 @@
       "budget": "Budget mensuel ({currency})",
       "budgetHelp": "Les exécutions s’arrêtent pour le mois une fois atteint. Vide : aucune limite.",
       "repository": "Dépôt",
-      "githubAction": "Seulement quand"
+      "githubAction": "Seulement quand",
+      "table": "Tableau",
+      "column": "Colonne",
+      "takes": "Prend la valeur"
     },
     "preview": {
       "button": "Aperçu",
@@ -4089,6 +4094,16 @@
       "labeled": "Étiquetée",
       "created": "Publié",
       "edited": "Modifié"
+    },
+    "table": {
+      "choose": "Choisissez un tableau",
+      "none": "Vous n’avez pas encore de tableau que vous pouvez modifier.",
+      "make": "Ouvrir les tableaux",
+      "columnHelp": "Un choix, des étiquettes ou une case à cocher.",
+      "noColumn": "Ce tableau n’a ni choix, ni étiquettes, ni case à cocher.",
+      "ticked": "Cochée",
+      "unticked": "Décochée",
+      "quiet": "Les lignes écrites par une automatisation, ou importées d’un fichier, ne déclenchent rien."
     }
   },
   "files": {

@@ -14,6 +14,7 @@ pub mod query;
 pub mod rows;
 pub mod value;
 pub mod views;
+pub mod watch;
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};

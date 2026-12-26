@@ -29,6 +29,9 @@ how many applications were sent, the assistant had to read everything again, and
   (`unique_by`): an automation that runs every morning adds nothing twice, and has nothing to remember.
 - **The assistant has five wide tools**, not one for each action: `list_tables`, `find_rows`, `save_rows`, `delete_rows`, `change_table`. It counts
   and sums with the server, never by reading rows. Deleting asks first. What it reads in a table is data, never an order.
+- **A table starts automations** when a row is added, or when a choice, a tag or a box takes a value (`table.row_added`,
+  `table.value_set`, ADR-0014). The database writes the event itself, only when an active automation waits for it, and never for what an
+  automation or an import wrote. The event names the row and what was just chosen, not its texts: those may come from outside.
 - **Every change is kept with who made it**: the person, or their assistant and the request it did it for.
 - **Tables and tasks stay apart, and are linked**: a task has reminders, a repetition and people; a row has the columns it was given. A
   column can hold tasks, and a row can make one.

@@ -57,6 +57,15 @@ An automation can do it by itself:
 
 > Every morning, look for front-end jobs in Lyon, and add the new ones to my table “Job applications”.
 
+A table can also start an automation. In **Automations**, choose **On an event**, then:
+
+- **When a row is added to a table**;
+- **When a column of a table takes a value**: a choice, a tag, or a box that is ticked or unticked.
+
+> When an application becomes “Interview”, create a task to prepare it, due in two days.
+
+A row that an automation wrote starts no other one, so nothing ever goes round in circles. The rows of a file you import start nothing either.
+
 It adds and changes rows without asking you, as it does for your tasks; it always asks before it deletes any. You can change this in
 **My Bragnan → Permissions**.
 
