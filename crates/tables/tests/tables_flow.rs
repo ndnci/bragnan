@@ -5,10 +5,11 @@
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, Tx, sqlx};
+use bragnan_tables::pins::{self, PinRequest};
 use bragnan_tables::query::{self, Query, SummaryRequest};
 use bragnan_tables::rows::{self, Saved, Saving};
 use bragnan_tables::views::{self, ViewRequest};
-use bragnan_tables::{self as tables, Actor, Detail, FieldRequest, TableRequest, export};
+use bragnan_tables::{self as tables, Actor, Detail, FieldRequest, TableRequest, export, import};
 use serde_json::{Value, json};
 use uuid::Uuid;
 
@@ -220,6 +221,26 @@ async fn a_table_from_its_columns_to_its_totals() {
         .unwrap();
     let months: Vec<Option<&str>> = by_month.groups.iter().map(|g| g.value.as_deref()).collect();
     assert_eq!(months, [Some("2026-11-01"), Some("2026-12-01"), None]);
+
+    // A month of the calendar: its days are asked besides the conditions, even when one of those is enough.
+    let december = json!({ "field": "sent_on", "from": "2026-12-01", "to": "2026-12-31" });
+    let all = found(&mut tx, id, json!({ "days": december })).await;
+    assert_eq!(all, ["Acme"]);
+    let either = json!([
+        { "field": "company", "op": "is", "value": "Acme" },
+        { "field": "company", "op": "is", "value": "Cobalt" },
+    ]);
+    let one = found(
+        &mut tx,
+        id,
+        json!({ "days": december, "any": true, "conditions": either }),
+    )
+    .await;
+    assert_eq!(one, ["Acme"]);
+    let not_a_day: Query =
+        of(json!({ "days": { "field": "company", "from": "2026-12-01", "to": "2026-12-31" } }));
+    let refused = query::find_rows(&mut tx, id, &not_a_day).await.unwrap_err();
+    assert_eq!(code(&refused), ("company", "invalid"));
 
     let csv = export::csv(&mut tx, id, query::Filter::default(), vec![])
         .await
@@ -617,4 +638,265 @@ async fn a_table_is_of_its_workspace() {
         ErrorKind::NotFound
     );
     assert!(query::search(&mut tx, "acme", 5).await.unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn a_person_keeps_tables_on_their_home_screen() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let (ada, _) = user(&db, tenant, "ada").await;
+    let (bob, _) = user(&db, tenant, "bob").await;
+    let team = shared(&db, tenant, &[(ada.user_id, "owner"), (bob.user_id, "viewer")]).await;
+    let me = Actor::user(ada.user_id);
+    let on = |view_id| PinRequest {
+        view_id,
+        pinned: true,
+    };
+    let off = |view_id| PinRequest {
+        view_id,
+        pinned: false,
+    };
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let id = applications(&mut tx, me, Some(team)).await.table.id;
+    put(
+        &mut tx,
+        me,
+        id,
+        json!({ "rows": [
+            { "cells": { "company": "Acme", "stage": "Sent", "monthly": 3500 } },
+            { "cells": { "company": "Bolt", "stage": "To send", "monthly": 4000 } },
+        ] }),
+    )
+    .await
+    .unwrap();
+    let sent = json!({ "conditions": [{ "field": "stage", "op": "is", "value": "Sent" }] });
+    let list: ViewRequest = of(json!({ "name": "Sent", "kind": "grid", "config": { "filter": sent } }));
+    let list = views::create(&mut tx, id, list).await.unwrap().id;
+    let chart: ViewRequest = of(json!({ "name": "Pay", "kind": "chart",
+        "config": { "group_by": "stage", "measure": { "field": "monthly", "measure": "sum" } } }));
+    let chart = views::create(&mut tx, id, chart).await.unwrap().id;
+    for view in [None, Some(list), Some(chart), Some(list)] {
+        pins::set(&mut tx, id, on(view)).await.unwrap();
+    }
+    let kept = pins::list(&mut tx).await.unwrap();
+    let said: Vec<_> = kept
+        .iter()
+        .map(|p| {
+            (
+                p.name.as_str(),
+                p.count,
+                p.measured.as_ref().and_then(|m| m.value),
+            )
+        })
+        .collect();
+    assert_eq!(
+        said,
+        [
+            (kept[0].table_name.as_str(), 2, None),
+            ("Sent", 1, None),
+            ("Pay", 2, Some(7500.0))
+        ]
+    );
+    let nowhere = pins::set(&mut tx, id, on(Some(Uuid::now_v7())))
+        .await
+        .unwrap_err();
+    assert_eq!(nowhere.kind, ErrorKind::NotFound);
+    tx.commit().await.unwrap();
+
+    // Each has their own, a viewer too; what is deleted or put away leaves by itself.
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert!(pins::list(&mut tx).await.unwrap().is_empty());
+    pins::set(&mut tx, id, on(None)).await.unwrap();
+    assert_eq!(pins::list(&mut tx).await.unwrap().len(), 1);
+    tx.commit().await.unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    views::delete(&mut tx, id, list).await.unwrap();
+    pins::set(&mut tx, id, off(None)).await.unwrap();
+    let left = pins::list(&mut tx).await.unwrap();
+    assert_eq!(left.iter().map(|p| p.view_id).collect::<Vec<_>>(), [Some(chart)]);
+    tables::update(&mut tx, id, of(json!({ "archived": true })))
+        .await
+        .unwrap();
+    assert!(pins::list(&mut tx).await.unwrap().is_empty());
+}
+
+const JOBS: &[u8] = "Company;Stage;Sent on;Pay;Link;Paid
+Acme;Sent;03/04/2026;1 200,50 €;https://acme.test/1;Yes
+Globex;Sent;26/12/2026;900 €;https://globex.test/1;No
+Initech;Refused;soon;;https://initech.test/1;No
+;;;;;
+Hooli;Refused;01/02/2027;800 €;https://acme.test/1;Yes
+"
+.as_bytes();
+
+/// Runs the import, as the worker does.
+async fn imported(db: &Db, scope: Scope, content: &[u8], plan: Value) -> import::Import {
+    let mut tx = db.scoped(scope).await.unwrap();
+    let file = import::receive(&mut tx, "Jobs.csv", content.to_vec())
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let mut tx = db.scoped(scope).await.unwrap();
+    import::start(&mut tx, scope, file.id, of(plan)).await.unwrap();
+    tx.commit().await.unwrap();
+    import::run(db, file.id).await.unwrap();
+    let mut tx = db.scoped(scope).await.unwrap();
+    import::one(&mut tx, file.id).await.unwrap()
+}
+
+#[tokio::test]
+async fn a_file_becomes_a_table_and_one_wrong_line_loses_nothing() {
+    let db = fresh_db().await;
+    let (ada, _) = user(&db, Uuid::now_v7(), "ada").await;
+    let (bob, _) = user(&db, ada.tenant_id, "bob").await;
+
+    // What the file holds is guessed, and nothing is made.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let file = import::receive(&mut tx, "Jobs.csv", JOBS.to_vec()).await.unwrap();
+    let kinds: Vec<(&str, &str)> = file.sheets[0]
+        .columns
+        .iter()
+        .map(|c| (c.name.as_str(), c.kind.as_str()))
+        .collect();
+    assert_eq!(
+        kinds,
+        [
+            ("Company", "text"),
+            ("Stage", "choice"),
+            ("Sent on", "text"),
+            ("Pay", "money"),
+            ("Link", "url"),
+            ("Paid", "checkbox")
+        ]
+    );
+    assert_eq!(file.sheets[0].rows, 4);
+    assert!(tables::list(&mut tx, true).await.unwrap().is_empty());
+    tx.commit().await.unwrap();
+
+    // The person says that the third is a day, and that a link comes once.
+    let plan = |table: Option<Uuid>, by: Option<usize>| {
+        json!({ "table_id": table, "unique_by": by, "columns": [
+            { "from": 0, "name": "Firm", "kind": "text" },
+            { "from": 1, "kind": "choice" },
+            { "from": 2, "kind": "date", "day_order": "day_first" },
+            { "from": 3, "kind": "money", "options": { "currency": "EUR" } },
+            { "from": 4, "kind": "url" },
+            { "from": 5, "kind": "checkbox" },
+        ] })
+    };
+    // Someone else has no such file, and what is refused names its place.
+    let mut tx = db.scoped(bob).await.unwrap();
+    let e = import::start(&mut tx, bob, file.id, of(plan(None, None)))
+        .await
+        .unwrap_err();
+    assert_eq!(e.kind, ErrorKind::NotFound);
+    drop(tx);
+    let mut tx = db.scoped(ada).await.unwrap();
+    let e = import::start(
+        &mut tx,
+        ada,
+        file.id,
+        of(json!({ "columns": [{ "from": 0, "kind": "text" }, { "from": 1, "name": "company", "kind": "text" }] })),
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(e.fields[0].field, "columns.1.name");
+    drop(tx);
+
+    let done = imported(&db, ada, JOBS, plan(None, Some(4))).await;
+    assert_eq!((done.status.as_str(), done.made_table), ("done", true));
+    assert_eq!((done.total, done.done), (4, 4));
+    assert_eq!((done.skipped, done.emptied), (0, 1), "{:?}", done.notes);
+    assert_eq!(done.created + done.updated, 4);
+    assert_eq!(
+        done.notes,
+        json!([{ "row": 4, "column": "Sent on", "value": "soon", "code": "invalid" }])
+    );
+    let table = done.table_id.unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    let t = tables::detail(&mut tx, table).await.unwrap();
+    assert_eq!(t.table.name, "Jobs");
+    assert_eq!(
+        t.fields[1].options.choices.len(),
+        2,
+        "made from what is in the file"
+    );
+    // Hooli has the link of Acme: it changed its row instead of being added.
+    let page = query::find_rows(&mut tx, table, &of::<Query>(json!({})))
+        .await
+        .unwrap();
+    assert_eq!(page.total, 3);
+    let first = &page.rows[0].cells;
+    assert_eq!(first["firm"], "Hooli");
+    assert_eq!(first["sent_on"], "2027-02-01");
+    assert_eq!(first["paid"], true);
+    drop(tx);
+    // The file is gone with the last row, and a second run finds nothing to do.
+    let left: Option<Vec<u8>> = sqlx::query_scalar("SELECT content FROM data_imports WHERE id = $1")
+        .bind(done.id)
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert!(left.is_none());
+    import::run(&db, done.id).await.unwrap();
+
+    // Into the same table: its columns are named, a new one is made, and a row it refuses is left out alone.
+    let required = t.fields[0].id;
+    let mut tx = db.scoped(ada).await.unwrap();
+    tables::update_field(&mut tx, table, required, of(json!({ "required": true })))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let more = b"Company,Note\nUmbrella,call back\n,no name\nWayne,\n";
+    let done = imported(
+        &db,
+        ada,
+        more,
+        json!({ "table_id": table, "columns": [{ "from": 0, "into": "firm" }, { "from": 1, "kind": "text" }] }),
+    )
+    .await;
+    assert_eq!((done.created, done.skipped, done.made_table), (2, 1, false));
+    assert_eq!(done.notes[0]["code"], "required");
+    assert_eq!(done.notes[0]["row"], 3);
+
+    // More rows than one batch, and a stop in the middle.
+    let mut many = String::from("Name,Count\n");
+    for i in 0..600 {
+        many.push_str(&format!("row {i},{i}\n"));
+    }
+    let columns = json!({ "columns": [{ "from": 0, "kind": "text" }, { "from": 1, "kind": "number" }] });
+    let done = imported(&db, ada, many.as_bytes(), columns.clone()).await;
+    assert_eq!((done.created, done.done), (600, 600));
+    let mut tx = db.scoped(ada).await.unwrap();
+    let file = import::receive(&mut tx, "Jobs.csv", many.as_bytes().to_vec())
+        .await
+        .unwrap();
+    let started = import::start(&mut tx, ada, file.id, of(columns)).await.unwrap();
+    import::cancel(&mut tx, file.id).await.unwrap();
+    tx.commit().await.unwrap();
+    import::run(&db, file.id).await.unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    let stopped = import::one(&mut tx, file.id).await.unwrap();
+    assert_eq!((stopped.status.as_str(), stopped.done), ("cancelled", 0));
+    assert_eq!(
+        tables::get(&mut tx, started.table_id.unwrap())
+            .await
+            .unwrap()
+            .rows,
+        0
+    );
+    assert_eq!(import::list(&mut tx).await.unwrap().len(), 4);
+    drop(tx);
+
+    // A file nobody decided about goes after a day, with the accounts of the others.
+    let mut tx = db.scoped(ada).await.unwrap();
+    import::receive(&mut tx, "Jobs.csv", JOBS.to_vec()).await.unwrap();
+    tx.commit().await.unwrap();
+    let now = time::OffsetDateTime::now_utc();
+    assert_eq!(import::sweep(&db, now).await.unwrap(), 0);
+    assert_eq!(
+        import::sweep(&db, now + time::Duration::hours(25)).await.unwrap(),
+        5
+    );
 }

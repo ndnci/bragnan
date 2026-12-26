@@ -147,9 +147,11 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Create an automation",
     description: "Sets up a routine for the user, after their approval: on a schedule (5-field cron, or an \
                   RRULE such as FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0), once at a date and time, or when \
-                  a task is created, completed or assigned, or when something happens in a service the user \
-                  connected (event_kind mcp.event, event_filter {server_id, event, arguments}: read them with \
-                  list_service_events first). It then asks you something (action agent_run, \
+                  a task is created, completed or assigned, or when a table gets a row (table.row_added, with \
+                  event_filter.table_id) or a choice, a tag or a checkbox of a row takes a value \
+                  (table.value_set, with table_id, field and value), or when something happens in a service the \
+                  user connected (event_kind mcp.event, event_filter {server_id, event, arguments}: read them \
+                  with list_service_events first). It then asks you something (action agent_run, \
                   config {prompt}), creates a task (create_task, config {title, notes?, priority?, \
                   due_in_days?}; {date} in the title becomes the run's date) or sends a notification \
                   (notify, config {title, body?}). Times are in the user's time zone unless timezone is set.",
@@ -168,6 +170,9 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                 "type": "object",
                 "properties": {
                     "priority": { "type": "integer", "minimum": 0, "maximum": 4 },
+                    "table_id": { "type": "string", "maxLength": 36 },
+                    "field": { "type": "string", "maxLength": 80, "description": "The column, by its key or name" },
+                    "value": { "type": "string", "maxLength": 80, "description": "A choice by its name; true or false for a checkbox" },
                     "server_id": { "type": "string", "format": "uuid", "description": "mcp.event only" },
                     "event": { "type": "string", "maxLength": 200, "description": "mcp.event only" },
                     "arguments": { "type": "object", "description": "mcp.event only" }

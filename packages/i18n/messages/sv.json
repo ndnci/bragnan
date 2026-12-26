@@ -1812,6 +1812,10 @@
       "already_there": "En annan rad har redan detta värde, och kolumnen tar det bara en gång.",
       "last_field": "En tabell behåller minst en kolumn.",
       "used_by_formula": "En beräknad kolumn använder denna: ändra dess formel först.",
+      "too_many_pins": "Hemskärmen har så många tabeller som den kan visa. Ta bort en först.",
+      "not_a_table": "Den här filen innehåller ingen tabell som kan läsas. CSV, TSV, .xlsx och .zip från en Notion-export kan.",
+      "old_excel": "Det här är en gammal Excel-fil (.xls). Spara den som .xlsx och försök igen.",
+      "too_many_rows": "Det här bladet har fler rader än en tabell kan innehålla ({$tableRows}).",
       "feature_off": "Detta är avstängt här. En administratör kan slå på det under Administration, Funktioner.",
       "someone_else": "Denna uppgift tillhör någon annan.",
       "asks_too_much": "Denna tjänst ber om något som Bragnan inte ger."
@@ -3632,6 +3636,126 @@
         }
       }
     },
+    "looks": {
+      "title": "Hur raderna visas",
+      "grid": "Rader",
+      "columns": "Kort",
+      "calendar": "Kalender",
+      "chart": "Diagram",
+      "lacks": {
+        "choice": "Lägg till en kolumn med val, eller en kryssruta: korten sorteras efter den.",
+        "date": "Lägg till en kolumn med ett datum: den anger dagen för varje rad.",
+        "part": "Lägg till en kolumn med val, ett datum eller en text: raderna räknas efter den."
+      },
+      "laneBy": "En kolumn för varje",
+      "dayBy": "Dag för varje rad",
+      "by": "För varje",
+      "measure": "Vad som mäts",
+      "count": "Antal rader",
+      "measureOf": {
+        "sum": "{field}: totalt",
+        "average": "{field}: genomsnitt",
+        "least": "{field}: lägst",
+        "most": "{field}: högst"
+      },
+      "chartOf": "{what}, efter {by}",
+      "shape": "Ritad som",
+      "shapes": {
+        "bars": "Staplar",
+        "line": "Linje",
+        "pie": "Andelar"
+      },
+      "period": "Period",
+      "periods": {
+        "day": "Dag",
+        "week": "Vecka",
+        "month": "Månad",
+        "year": "År"
+      },
+      "nothingToDraw": "Inget att rita än: ingen rad har det som mäts.",
+      "noRowThatDay": "Ingen rad denna dag.",
+      "noCard": "Inget kort här.",
+      "addIn": "Lägg till en rad i {name}",
+      "someOnly": "De första {count, number} raderna av {total, number} visas här: ett filter eller en sökning visar de andra."
+    },
+    "pins": {
+      "title": "Dina tabeller på hemskärmen",
+      "add": "Behåll på hemskärmen",
+      "addView": "Behåll ”{name}” på hemskärmen",
+      "remove": "Ta bort från hemskärmen",
+      "added": "Den finns nu under hälsningen på din hemskärm.",
+      "removed": "Den finns inte längre på din hemskärm.",
+      "open": "{name}, {table}: {count}"
+    },
+    "import": {
+      "button": "Importera en fil",
+      "into": "Importera rader från en fil",
+      "title": "Importera en tabell",
+      "intoTitle": "Importera rader till ”{name}”",
+      "drop": "Släpp en fil här, eller välj den.",
+      "choose": "Välj en fil",
+      "formats": "CSV, TSV eller Excel (.xlsx), eller .zip från en Notion-export. Högst {$tableFileMb} MB och {$tableRows} rader.",
+      "whereTitle": "Var filen finns",
+      "where": {
+        "notion": "<b>Notion</b>: på databasens sida, ••• sedan Exportera, i formatet ”Markdown & CSV”. Ge .zip-filen som den är.",
+        "airtable": "<b>Airtable</b>: pilen bredvid vyns namn, sedan Ladda ner CSV.",
+        "sheets": "<b>Google Sheets</b>: Arkiv, Ladda ner, sedan Microsoft Excel eller CSV.",
+        "excel": "<b>Excel</b>: själva .xlsx-filen. En gammal .xls måste först sparas som .xlsx."
+      },
+      "other": "En annan fil",
+      "sheet": "Blad",
+      "sheetNumber": "Blad {number}",
+      "twice": "Rader som redan finns",
+      "addAll": "Lägg till varje rad",
+      "compare": "Jämför med ”{column}”",
+      "twiceAll": "Att importera samma fil igen lägger till dess rader en andra gång.",
+      "twiceBy": "En rad som har samma värde där uppdateras istället för att läggas till igen.",
+      "columns": "Kolumner",
+      "columnsAbout": "Vad varje kolumn innehåller gissades från dess värden. Ändra det som är fel, och avmarkera det du inte behöver.",
+      "samples": "Till exempel: {values}",
+      "noValue": "Inget värde i denna fil",
+      "newColumn": "En ny kolumn",
+      "dayOrder": "Hur dess datum skrivs",
+      "dayOrderAbout": "03/04 kan läsas på två sätt.",
+      "orders": {
+        "day_first": "Dag först (31/12)",
+        "month_first": "Månad först (12/31)"
+      },
+      "tooManyColumns": "Det är för många kolumner: denna tabell kan ta {count, plural, =0 {ingen annan} one {# till} other {# till}}. Avmarkera några av dem.",
+      "start": "Importera {count, plural, one {# rad} other {# rader}}",
+      "running": "Importerar ”{name}”",
+      "progress": "{done, number} av {total, number} rader",
+      "stop": "Stoppa",
+      "stopConfirm": "Stoppa importen av ”{name}”? De {count, plural, =0 {rader} one {# rad} other {# rader}} som redan skrivits finns kvar i tabellen.",
+      "done": "”{name}” importerades",
+      "failed": "”{name}” importerades inte till slutet",
+      "forget": "Visa inte detta mer",
+      "reasons": {
+        "table_full": "Tabellen har så många rader som den kan hålla ({$tableRows}).",
+        "table_gone": "Tabellen togs bort, eller så kan du inte längre skriva i den.",
+        "stopped": "Servern stoppade innan slutet. Det som skrevs finns i tabellen. Importera filen igen och jämför med en kolumn så att inget läggs till två gånger."
+      },
+      "created": "{count, plural, one {# rad tillagd} other {# rader tillagda}}",
+      "updated": "{count, plural, one {# rad uppdaterad} other {# rader uppdaterade}}",
+      "skipped": "{count, plural, one {# rad utelämnad} other {# rader utelämnade}}",
+      "emptied": "{count, plural, one {# cell lämnad tom} other {# celler lämnade tomma}}",
+      "showNotes": "Se vad som inte kunde behållas",
+      "hideNotes": "Dölj detaljerna",
+      "noteCell": "Rad {row}, {column}: ”{value}”.",
+      "noteRow": "Rad {row}, utelämnad.",
+      "moreNotes": "{count, plural, one {Och # annan} other {Och # andra}}"
+    },
+    "phone": {
+      "all": "Alla",
+      "more": "Visa mer",
+      "clear": "Töm den",
+      "elsewhere": "Personer, filer, uppgifter och rader från andra tabeller väljs i appen på en dator.",
+      "wider": "För att skapa en tabell, ändra dess kolumner eller importera en fil, använd appen på en dator.",
+      "hour": "Tid",
+      "notNumber": "Detta är inte ett nummer.",
+      "notHour": "Detta är inte en tid, till exempel 09:30.",
+      "twice": "En annan rad har redan detta värde, i en kolumn som bara tar varje värde en gång."
+    },
     "readOnly": "Du kan titta på den här tabellen, men inte ändra den.",
     "lastColumn": "En kolumn finns alltid kvar.",
     "linkedGone": "Tabellen som dessa rader fanns i finns inte längre."
@@ -3937,6 +4061,8 @@
       "github_pull_request": "När en GitHub-pull request ändras",
       "github_issue": "När en GitHub-issue ändras",
       "github_comment": "När någon kommenterar på GitHub",
+      "table_row_added": "När en rad läggs till i en tabell",
+      "table_value_set": "När en kolumn i en tabell får ett värde",
       "mcp_event": "När något händer i en kopplad tjänst"
     },
     "when": {
@@ -4004,7 +4130,10 @@
       "budget": "Månadsbudget ({currency})",
       "budgetHelp": "Körningar stoppas för månaden när den nås. Tom: ingen gräns.",
       "repository": "Repository",
-      "githubAction": "Endast när"
+      "githubAction": "Endast när",
+      "table": "Tabell",
+      "column": "Kolumn",
+      "takes": "Tar värdet"
     },
     "preview": {
       "button": "Förhandsgranska",
@@ -4205,6 +4334,16 @@
       "labeled": "Etiketterad",
       "created": "Publicerad",
       "edited": "Redigerad"
+    },
+    "table": {
+      "choose": "Välj en tabell",
+      "none": "Du har ingen tabell ännu som du kan ändra.",
+      "make": "Öppna tabellerna",
+      "columnHelp": "Ett val, taggar eller en kryssruta.",
+      "noColumn": "Denna tabell har inget val, inga taggar och ingen kryssruta.",
+      "ticked": "Kryssad",
+      "unticked": "Avkryssad",
+      "quiet": "Rader som skrivs av en automatisering, eller importeras från en fil, startar ingenting."
     },
     "service": {
       "service": "Tjänst",
@@ -12968,6 +13107,7 @@
       "sandbox_build_image": "Förbereder ett kit",
       "server_backup_nightly": "Startar nattens säkerhetskopiering",
       "server_disk": "Mäter vad som fyller disken",
+      "tables_import": "Importera en fil till en tabell",
       "tasks_alone": "Startar uppgifterna som lämnats till Bragnan",
       "tasks_reminders": "Uppgiftspåminnelser",
       "teaching_follow": "Följer en liten modell som lär sig",
@@ -13556,5 +13696,10 @@
     "history": "Se de tidigare",
     "remove": "Ta bort",
     "removeConfirm": "Ta bort din morgonbriefing och dess historik? Du kan ställa in en ny när som helst."
+  },
+  "lanes": {
+    "move": "Flytta",
+    "moveOne": "Flytta ”{name}”",
+    "to": "Flytta till"
   }
 }

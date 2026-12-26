@@ -21,6 +21,10 @@ export type ViewConfig = Schemas["TableViewConfig"];
 export type ViewRequest = Schemas["TableViewRequest"];
 export type RowDetail = Schemas["TableRowDetail"];
 export type RowEvent = Schemas["TableRowEvent"];
+export type Pin = Schemas["TablePin"];
+export type TableFile = Schemas["TableFile"];
+export type FileSheet = Schemas["TableFileSheet"];
+export type TableImport = Schemas["TableImport"];
 export type Labels = Record<string, string>;
 /** The cells by the key of their column: text, number, yes or no, or a list of ids. */
 export type Cell = string | number | boolean | string[] | null | undefined;
@@ -29,8 +33,27 @@ export type Row = Omit<Schemas["TableRow"], "cells"> & { cells: Cells };
 
 /** Rows shown at once. */
 export const PAGE = 100;
+/** What the server gives at once at most (`MAX_PAGE`): cards and a month are not in pages. */
+export const MOST_ROWS = 500;
 /** Someone else, an automation or the assistant may write in it: a table that is open is read again. */
 const AGAIN = 10_000;
+/** Columns of a table at most (`MAX_FIELDS`). */
+export const MOST_FIELDS = 60;
+/** What a column of a file can become (`import::KINDS`): the others name something of Bragnan, or are computed. */
+export const IMPORTED_KINDS: readonly FieldKind[] = [
+  "text",
+  "long_text",
+  "number",
+  "money",
+  "checkbox",
+  "date",
+  "date_time",
+  "choice",
+  "tags",
+  "url",
+  "email",
+  "phone",
+];
 
 export const EVERYTHING: ViewConfig = {
   filter: { conditions: [], any: false },
@@ -50,6 +73,8 @@ export const tableKeys = {
   detail: (id: string) => ["tables", "detail", id] as const,
   rows: (id: string, query: unknown) => ["tables", "rows", id, query] as const,
   row: (id: string, row: string) => ["tables", "row", id, row] as const,
+  pins: ["tables", "pins"] as const,
+  imports: ["tables", "imports"] as const,
   summary: (id: string, request: unknown) => ["tables", "summary", id, request] as const,
 };
 
@@ -214,6 +239,21 @@ export const useDeleteView = (id: string) =>
     unwrap(api.DELETE("/api/v1/tables/{id}/views/{view_id}", { params: { path: { id, view_id: view } } })),
   );
 
+/** What the person keeps on their home screen; read again now and then while they look at it. */
+export function useTablePins(enabled = true, every: number | false = false) {
+  return useQuery({
+    queryKey: tableKeys.pins,
+    enabled,
+    refetchInterval: every,
+    queryFn: () => unwrap(api.GET("/api/v1/tables/pins")),
+  });
+}
+
+export const usePinTable = (id: string) =>
+  useTableMutation((body: Schemas["TablePinRequest"]) =>
+    unwrap(api.PUT("/api/v1/tables/{id}/pin", { params: { path: { id } }, body })),
+  );
+
 /** The rows of a view, as a CSV file. */
 export function useExportTable(id: string) {
   return useMutation({
@@ -227,6 +267,82 @@ export function useExportTable(id: string) {
       ),
   });
 }
+
+/** A column of a file, and what the person makes of it. */
+export type Planned = {
+  /** Its place in the file. */
+  from: number;
+  take: boolean;
+  /** The key of the column of the table it goes in; empty when it is made. */
+  into: string;
+  name: string;
+  kind: FieldKind;
+  /** What the server read in its values: its options go with that kind only. */
+  guessed: FieldKind;
+  options: FieldOptions;
+  dayOrder: Schemas["TableDayOrder"] | null;
+};
+
+const plain = (name: string) => name.trim().toLowerCase();
+
+/** What is proposed: every column that holds something, in the column of the table that has its name. */
+export function startingPlan(sheet: FileSheet, fields: readonly Field[] = []): Planned[] {
+  const used = new Set<string>();
+  let made = 0;
+  return sheet.columns.map((c, from) => {
+    const same = fields.find(
+      (f) => plain(f.name) === plain(c.name) && IMPORTED_KINDS.includes(f.kind) && !used.has(f.key),
+    );
+    if (same) used.add(same.key);
+    // More columns than a table holds: the first ones.
+    const take = c.filled > 0 && (!!same || fields.length + made < MOST_FIELDS);
+    if (take && !same) made += 1;
+    return {
+      from,
+      take,
+      into: same?.key ?? "",
+      name: c.name,
+      kind: c.kind,
+      guessed: c.kind,
+      options: c.options,
+      dayOrder: c.day_order ?? null,
+    };
+  });
+}
+
+/** Reads a file and says what it holds; nothing is made of it yet. */
+export const useReadTableFile = () =>
+  useMutation({
+    mutationFn: (file: File) =>
+      unwrap(
+        api.POST("/api/v1/tables/imports", {
+          params: { query: { file_name: file.name } },
+          // The raw file is the body.
+          body: file as unknown as number[],
+          bodySerializer: (b: unknown) => b as BodyInit,
+          headers: { "content-type": "application/octet-stream" },
+        }),
+      ),
+  });
+
+export const useStartImport = () =>
+  useTableMutation(({ id, plan }: { id: string; plan: Schemas["TableImportRequest"] }) =>
+    unwrap(api.POST("/api/v1/tables/imports/{id}/start", { params: { path: { id } }, body: plan })),
+  );
+
+/** The person's imports of the last day: read again while one is under way. */
+export const useTableImports = () =>
+  useQuery({
+    queryKey: tableKeys.imports,
+    queryFn: () => unwrap(api.GET("/api/v1/tables/imports")),
+    refetchInterval: (q) => (q.state.data?.some((x) => x.status === "running") ? 1500 : false),
+  });
+
+/** Stops an import that is under way, or forgets one that is over. */
+export const useStopImport = () =>
+  useTableMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/tables/imports/{id}", { params: { path: { id } } })),
+  );
 
 /** What each kind of column can be compared with, in the order it is offered. */
 export function opsOf(kind: FieldKind): readonly Op[] {
