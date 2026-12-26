@@ -17,7 +17,7 @@ its Conventional Commits.
   it is installed. Ubuntu still says “Potentially unsafe” of any `.deb` that is not from its store: the guide explains it.
 
 ### Chat apps
-- **Matrix: a room that somebody else joined is no longer read.** After a third person joined a room linked to your Bragnan, what they wrote
+- **Matrix: a room that somebody else joined is no longer read as a private one**, but as a group, once you connect it. After a third person joined a room linked to your Bragnan, what they wrote
   there could be taken for yours. Bragnan now asks who is in the room each time a message arrives.
 
 ### Models that end
