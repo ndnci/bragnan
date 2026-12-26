@@ -76,6 +76,8 @@ export const assistantBrands: Record<string, Brand | null> = {
   mistral: "mistral",
   perplexity: "perplexity",
   openbot: null,
+  // One Bragnan does not know (ADR-0181).
+  other: null,
   nanobot: null,
   zeroclaw: null,
   nullclaw: null,

@@ -858,6 +858,10 @@ pub const UNITS: &[Unit] = &[
         "feature_outside_media",
         &[switch("BRAGNAN_FEATURE_OUTSIDE_MEDIA", "on")],
     ),
+    feature(
+        "feature_import_assistant",
+        &[switch("BRAGNAN_FEATURE_IMPORT_ASSISTANT", "on")],
+    ),
     feature("feature_tables", &[switch("BRAGNAN_FEATURE_TABLES", "on")]),
     // How long a private conversation stays after its last message (ADR-0118).
     alone(

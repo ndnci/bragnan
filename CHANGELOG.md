@@ -40,6 +40,12 @@ its Conventional Commits.
   were refused. **Sign in** is now beside them; for a server you already have, press **Check** once.
 - Sign-ins also work with services that read a client's own document instead of registering it (CIMD).
 
+### Moving in
+- **Bragnan can move you in by itself from the server of your old assistant.** In **My Bragnan → Import → From a server (SSH)**, choose **Ask
+  Bragnan to take care of it**: it finds the assistant, brings what it has, checks that nothing is missing, says what is left to do, and offers to
+  pause the old one. It asks before it changes anything there, unless you let it do the simple things alone. An administrator can turn it off.
+- An assistant that Bragnan does not know is no longer refused: its documents and its files are imported.
+
 ### Tables
 - **Tables of your own**, with the columns you choose: job applications, prospects, stock to watch, expenses. Start from a model, from
   nothing, or ask Bragnan to make it. Filters, groups, totals, views you keep, computed columns, links to people, files, tasks and rows of

@@ -450,7 +450,7 @@ mod tests {
 
     fn read(files: &[(&str, &str)]) -> Scan {
         let (dir, names) = folder(files);
-        let found = scan(&dir, &names).expect("recognised");
+        let found = scan(&dir, &names, false).expect("recognised");
         std::fs::remove_dir_all(dir).unwrap();
         found
     }
@@ -616,7 +616,7 @@ mod tests {
             ("a.db", "CREATE TABLE notes(id INTEGER)"),
         ] {
             let (dir, names) = folder(&[(name, text)]);
-            assert!(scan(&dir, &names).is_none(), "{name} {text}");
+            assert!(scan(&dir, &names, false).is_none(), "{name} {text}");
             std::fs::remove_dir_all(dir).unwrap();
         }
     }

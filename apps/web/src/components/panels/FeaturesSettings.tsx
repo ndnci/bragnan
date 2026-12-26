@@ -13,6 +13,7 @@ import {
   IconScan,
   IconSearch,
   IconToggleRight,
+  IconServerBolt,
   IconSunrise,
   IconTable,
   IconTool,
@@ -46,6 +47,7 @@ const ICONS: Record<string, Icon> = {
   read_scans: IconScan,
   office_files: IconFileTypePpt,
   outside_media: IconPlayerPlay,
+  import_assistant: IconServerBolt,
   tables: IconTable,
 };
 
