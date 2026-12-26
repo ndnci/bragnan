@@ -4083,6 +4083,7 @@
       "promptHelp": "Suoritetaan kuin viestinä sinulta, sinun oikeuksillasi; arkaluontoiset toiminnot kysyvät silti ensin.",
       "title": "Otsikko",
       "titleHelp": "'{date}' tulee suorituksen päivämääräksi.",
+      "rowHelp": "Suluissa olevan sarakkeen nimi, kuten '{Company}', muuttuu rivin sisällöksi otsikossa ja tekstissä.",
       "notes": "Muistiinpanot",
       "body": "Viesti",
       "priority": "Prioriteetti",

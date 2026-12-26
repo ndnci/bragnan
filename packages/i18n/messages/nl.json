@@ -4083,6 +4083,7 @@
       "promptHelp": "Wordt uitgevoerd als een bericht van jou, met jouw machtigingen; gevoelige acties vragen nog steeds eerst toestemming.",
       "title": "Titel",
       "titleHelp": "'{date}' wordt de datum van de uitvoering.",
+      "rowHelp": "De naam van een kolom tussen accolades, zoals '{Company}', wordt wat de rij daar zegt, in de titel en in de tekst.",
       "notes": "Notities",
       "body": "Bericht",
       "priority": "Prioriteit",

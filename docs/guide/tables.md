@@ -80,6 +80,9 @@ A table can also start an automation. In **Automations**, choose **On an event**
 
 > When an application becomes “Interview”, create a task to prepare it, due in two days.
 
+In the title and the text of the task or of the notification, the name of a column in braces becomes what the row says there:
+`Prepare {Company}` gives “Prepare Acme”. When the automation asks Bragnan something instead, Bragnan gets the whole row.
+
 A row that an automation wrote starts no other one, so nothing ever goes round in circles. The rows of a file you import start nothing either.
 
 It adds and changes rows without asking you, as it does for your tasks; it always asks before it deletes any. You can change this in
