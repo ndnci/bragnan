@@ -240,6 +240,10 @@ blockquote {
   border-radius: 12px;
   background: var(--surface);
 }
+/* In a page, its side is already that of the page. */
+main .notice {
+  margin-inline: 0;
+}
 .notice.danger {
   border-color: var(--danger);
 }
@@ -277,8 +281,8 @@ blockquote {
   margin: 0;
   padding-inline-start: 18px;
 }
-.list li > .site {
-  flex-direction: row;
+.list li > div.site {
+  flex-flow: row wrap;
   align-items: center;
 }
 .link.start {
