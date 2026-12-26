@@ -11225,8 +11225,8 @@
       },
       "feature_outside_media": {
         "name": "Videos und Audios von anderen Seiten",
-        "about": "Ein Link zu YouTube, Vimeo, Dailymotion, SoundCloud oder Spotify wird innerhalb der Antwort abgespielt. Die Seite wird vor dem Drücken von „Play here“ um nichts gebeten; sie erhält dann deine Adresse. PeerTube funktioniert ebenfalls, auf den unter Netzwerk und Vertrauen genannten Servern.",
-        "value_on": "Ein: Ein solcher Link hat einen „Play here“-Button",
+        "about": "Ein Link zu YouTube, Vimeo, Dailymotion, SoundCloud oder Spotify wird innerhalb der Antwort abgespielt. Die Seite wird vor dem Drücken von „Hier abspielen“ um nichts gebeten; sie erhält dann deine Adresse. PeerTube funktioniert ebenfalls, auf den unter Netzwerk und Vertrauen genannten Servern.",
+        "value_on": "Ein: Ein solcher Link hat einen „Hier abspielen“-Button",
         "value_off": "Aus: Ein solcher Link bleibt ein Link"
       },
       "feature_read_scans": {
