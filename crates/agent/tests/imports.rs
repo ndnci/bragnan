@@ -824,11 +824,14 @@ async fn what_is_left_aside_comes_later_from_the_same_archive() {
         id: "s3".into(),
         as_provider: false,
     }];
+    let before = count(&w, "SELECT count(*) FROM conversations").await;
+    let automations = automations_of(&w).await.len();
     let keys = run_import(&w.x, w.me, p.id, &ticked, &read).await.unwrap();
     let r = keys.report.unwrap();
     assert_eq!(r.secrets[2].outcome, "vault");
     assert!(r.check.unwrap().whole);
-    assert_eq!(count(&w, "SELECT count(*) FROM conversations").await, 2);
+    assert_eq!(count(&w, "SELECT count(*) FROM conversations").await, before);
+    assert_eq!(automations_of(&w).await.len(), automations);
 
     // Each time had its own backup before it, and undoing takes away what all of them brought.
     let saved = [first.backup_id, second.backup_id, third.backup_id];
