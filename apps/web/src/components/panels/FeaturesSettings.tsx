@@ -8,6 +8,7 @@ import {
   IconFileTypePpt,
   IconHammer,
   IconLink,
+  IconPlayerPlay,
   IconMicrophone,
   IconScan,
   IconSearch,
@@ -44,6 +45,7 @@ const ICONS: Record<string, Icon> = {
   morning_brief: IconSunrise,
   read_scans: IconScan,
   office_files: IconFileTypePpt,
+  outside_media: IconPlayerPlay,
   tables: IconTable,
 };
 

@@ -402,7 +402,6 @@
       "keyHint": "Key ending in {hint}",
       "noKey": "No key",
       "delete": "Remove",
-      "confirmDelete": "Click again to remove",
       "readOnly": "Managed by an administrator.",
       "managedBadge": "Included",
       "managed": "Comes with your hosting: there is nothing to set up.",
@@ -513,7 +512,6 @@
           "signInAgain": "Sign in again",
           "signInAgainWhy": "OpenAI no longer accepts this sign-in, or the plan was not allowed. Sign in again to keep using your plan.",
           "disconnect": "Disconnect",
-          "confirmDisconnect": "Click again to disconnect",
           "using": "Using ChatGPT plan: answers count towards your plan's limits."
         },
         "welcome": {
@@ -2448,6 +2446,15 @@
         "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
         "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out."
       }
+    },
+    "media": {
+      "video": "Video on {name}",
+      "sound": "To listen to on {name}",
+      "link": "On {name}",
+      "play": "Play here",
+      "stop": "Close the player",
+      "open": "Open on {name}",
+      "before": "Nothing is asked of {name} until you press “{play}”. It then receives your address and the one of this Bragnan."
     }
   },
   "memory": {
@@ -2921,7 +2928,6 @@
       "unarchive": "Restore",
       "archived": "archived",
       "delete": "Delete {name}",
-      "confirmDelete": "Delete the list",
       "new": "New list",
       "kindsInfo": {
         "list": "A plain list of tasks that go together.",
@@ -11425,6 +11431,11 @@
         "about": "Public keys of publishers. Apps signed with one of them are marked as trusted.",
         "example": "base64 public key"
       },
+      "video_sites": {
+        "name": "PeerTube servers",
+        "about": "Videos of these servers play inside an answer, after a click. Any other PeerTube video stays a link. Name only servers you trust: their page shows there.",
+        "example": "video.example.org"
+      },
       "update_channel": {
         "name": "Versions offered",
         "about": "Beta versions come earlier and may still have problems.",
@@ -11694,6 +11705,12 @@
         "about": "A button beside each answer makes a link that shows a copy of it, or of its whole conversation, to anyone who has the link, without an account. It needs a role that may share by link.",
         "value_on": "On: people whose role allows it can make links",
         "value_off": "Off: no link is made, and those already made open nothing"
+      },
+      "feature_outside_media": {
+        "name": "Videos and sounds of other sites",
+        "about": "A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify plays inside the answer. The site is asked for nothing before the person presses “Play here”; it then receives their address. PeerTube works too, on the servers named in Network and trust.",
+        "value_on": "On: such a link has a “Play here” button",
+        "value_off": "Off: such a link stays a link"
       },
       "feature_read_scans": {
         "name": "Reading scans and photos",
@@ -12560,6 +12577,7 @@
       "automations_tick": "Starting the automations that are due",
       "browser": "Browser of the assistant",
       "calendar_sync": "Calendar sync",
+      "chat_receive": "Files sent from a chat app",
       "domains_recheck": "Checking the domains",
       "files_migrate": "Moving files to another storage",
       "files_purge": "Emptying the trash",
@@ -12886,6 +12904,248 @@
     "about": "Your message, its answer and its steps are deleted for good. What it made, such as files or tasks, and what I remember from it stay.",
     "working": "Stop it before deleting it.",
     "deleted": "The request is deleted."
+  },
+  "confirms": {
+    "answerLink": {
+      "title": "Stop this link?",
+      "what": "Nobody can open what it shows any more, even those who already have it.",
+      "do": "Stop the link"
+    },
+    "apiToken": {
+      "title": "Revoke the token “{name}”?",
+      "what": "The programs that use it stop working at once. It cannot be brought back: you would create another one.",
+      "do": "Revoke"
+    },
+    "appVersion": {
+      "title": "Remove version {version}?",
+      "what": "It is deleted from this Bragnan. To offer it again, you would add its package again.",
+      "do": "Remove"
+    },
+    "appRequests": {
+      "title": "Decline these requests?",
+      "what": "The people who asked for this app are told.",
+      "do": "Decline"
+    },
+    "appSecret": {
+      "title": "Clear “{name}”?",
+      "what": "The value you gave is deleted, and the app cannot use it any more.",
+      "do": "Clear"
+    },
+    "skill": {
+      "title": "Delete “{name}”?",
+      "what": "Its steps and its files are deleted, and Bragnan no longer follows it.",
+      "do": "Delete"
+    },
+    "signIn": {
+      "title": "Remove {name} on {site}?",
+      "what": "This automation can no longer sign in there by itself.",
+      "do": "Remove"
+    },
+    "browserSite": {
+      "title": "Forget {site}?",
+      "what": "Your assistant is signed out of it in its browser. You sign in again the next time.",
+      "do": "Forget"
+    },
+    "download": {
+      "title": "Stop installing {name}?",
+      "what": "What has already been downloaded is deleted.",
+      "do": "Stop"
+    },
+    "fileVersion": {
+      "title": "Make version {n} current?",
+      "what": "The file goes back to what it was then. The version of today stays in the list.",
+      "do": "Make current"
+    },
+    "fileLink": {
+      "title": "Revoke this link?",
+      "what": "Nobody can download the file with it any more, even those who already have it.",
+      "do": "Revoke"
+    },
+    "vaultKeys": {
+      "title": "Re-encrypt the vault now?",
+      "what": "Every secret is encrypted again with the newest master key, in the background. Nothing stops working meanwhile.",
+      "do": "Re-encrypt"
+    },
+    "importing": {
+      "title": "Cancel this import?",
+      "what": "What was sent for it is deleted, and nothing is imported.",
+      "do": "Cancel the import"
+    },
+    "memory": {
+      "title": "Forget this memory?",
+      "what": "Bragnan no longer knows it, and it cannot be brought back.",
+      "do": "Forget"
+    },
+    "document": {
+      "title": "Forget “{title}”?",
+      "what": "Its text and everything Bragnan learned from it are deleted. They cannot be brought back.",
+      "do": "Forget"
+    },
+    "topic": {
+      "title": "Forget the topic “{name}”?",
+      "what": "Its memories and its documents are deleted with it, and cannot be brought back. Your messages stay.",
+      "do": "Forget"
+    },
+    "correction": {
+      "title": "Forget this correction?",
+      "what": "Bragnan no longer takes it into account. What you corrected stays as it is.",
+      "do": "Forget"
+    },
+    "planSignIn": {
+      "title": "Disconnect “{name}”?",
+      "what": "Its models can no longer answer here until you sign in again.",
+      "do": "Disconnect"
+    },
+    "modelService": {
+      "title": "Remove “{name}”?",
+      "what": "Its key is deleted and its models can no longer answer. What used them goes on with its next model.",
+      "do": "Remove"
+    },
+    "pushDevice": {
+      "title": "Remove {name}?",
+      "what": "It no longer receives your notifications. To get them again, turn them on from that device.",
+      "do": "Remove"
+    },
+    "passkey": {
+      "title": "Remove the passkey “{name}”?",
+      "what": "You can no longer sign in to Bragnan with it.",
+      "do": "Remove"
+    },
+    "invitationToMe": {
+      "title": "Decline the invitation to {place}?",
+      "what": "To join later, you would have to be invited again.",
+      "do": "Decline"
+    },
+    "leaving": {
+      "title": "Leave {place}?",
+      "what": "You no longer see what is shared there. To come back, you would have to be invited again.",
+      "do": "Leave"
+    },
+    "member": {
+      "title": "Remove {name}?",
+      "what": "They no longer have access to {place}.",
+      "do": "Remove"
+    },
+    "invitation": {
+      "title": "Revoke this invitation?",
+      "what": "Its link no longer works.",
+      "do": "Revoke"
+    },
+    "permission": {
+      "title": "Take back “{action}”?",
+      "what": "Bragnan asks you again before it does this.",
+      "do": "Take back"
+    },
+    "session": {
+      "title": "Sign out this device?",
+      "what": "Whoever uses it has to sign in again.",
+      "do": "Sign out"
+    },
+    "signOn": {
+      "title": "Unlink this account?",
+      "what": "You can no longer sign in to Bragnan with it.",
+      "do": "Unlink"
+    },
+    "taskList": {
+      "title": "Delete the list “{name}”?",
+      "what": "Its tasks go back to the inbox. The list cannot be brought back.",
+      "do": "Delete the list"
+    },
+    "taskLabel": {
+      "title": "Delete the label “{name}”?",
+      "what": "It is taken off every task that has it. The tasks stay.",
+      "do": "Delete the label"
+    },
+    "taskDependency": {
+      "title": "Stop waiting for “{title}”?",
+      "what": "This task can start without it. The other task stays.",
+      "do": "Stop waiting"
+    },
+    "taskLink": {
+      "title": "Remove the link “{title}”?",
+      "what": "Only the link goes away. What it leads to stays.",
+      "do": "Remove"
+    },
+    "taskReminder": {
+      "title": "Remove this reminder?",
+      "what": "You are no longer reminded of this task at that time.",
+      "do": "Remove"
+    },
+    "training": {
+      "title": "Stop “{name}” now?",
+      "what": "It ends where it is, and the time already spent on it is lost.",
+      "do": "Stop"
+    },
+    "platform": {
+      "title": "Disconnect {name}?",
+      "what": "Bragnan can no longer update itself from here until you connect it again.",
+      "do": "Disconnect"
+    },
+    "virtualCard": {
+      "title": "Close the card for {merchant}?",
+      "what": "It is closed for good: no payment goes through with it any more.",
+      "do": "Close the card"
+    },
+    "secretShare": {
+      "title": "Stop sharing with {name}?",
+      "what": "They no longer see this item. If they copied it, change it at the service it is for.",
+      "do": "Stop sharing"
+    },
+    "purchaseRule": {
+      "title": "Remove the rule for {merchant}?",
+      "what": "Bragnan asks you again before it buys there.",
+      "do": "Remove"
+    },
+    "budget": {
+      "title": "Delete this budget?",
+      "what": "Spending is no longer limited nor watched by it.",
+      "do": "Delete"
+    },
+    "price": {
+      "title": "Delete the price of {model}?",
+      "what": "The cost of its next answers is counted with the known price, when there is one.",
+      "do": "Delete"
+    },
+    "kit": {
+      "title": "Install {name}?",
+      "what": "{download} are downloaded, and it takes {disk} on this server.",
+      "do": "Install"
+    },
+    "localModel": {
+      "title": "Download {name}?",
+      "what": "{size} are downloaded, and it takes as much room on this server.",
+      "do": "Download"
+    },
+    "sandboxOn": {
+      "title": "Turn on “{name}”?",
+      "what": "It is on for everyone here, at once.",
+      "do": "Turn on"
+    },
+    "sandboxOff": {
+      "title": "Turn off “{name}”?",
+      "what": "It is off for everyone here, at once. What is using it now may fail.",
+      "do": "Turn off"
+    },
+    "modelsPartOn": {
+      "title": "Install the local models?",
+      "what": "{platform} deploys Bragnan again with this part, and restarts it.",
+      "do": "Install"
+    },
+    "modelsPartOff": {
+      "title": "Uninstall the local models?",
+      "what": "{platform} deploys Bragnan again without this part, and restarts it. The models of this server can no longer answer.",
+      "do": "Uninstall"
+    },
+    "ownAddress": {
+      "title": "Turn off this address?",
+      "what": "Bragnan no longer answers at {address}.",
+      "do": "Turn off"
+    },
+    "lateWork": {
+      "title": "Stop this now?",
+      "what": "It ends where it is. What was not finished is lost.",
+      "do": "Stop"
+    }
   },
   "brief": {
     "title": "Morning brief",

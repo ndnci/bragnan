@@ -40,6 +40,7 @@ use crate::{error, routes};
         routes::domains::serve_on_platform,
         routes::domains::remove,
         routes::domains::allowed,
+        routes::players::list,
         routes::addresses::admin_view,
         routes::addresses::set_up_domain,
         routes::addresses::check_domain,

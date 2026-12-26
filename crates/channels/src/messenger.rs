@@ -14,7 +14,7 @@ use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply, MenuCommand, Menus};
-use crate::{Api, Inbound, Kind, Outgoing, short_label, unavailable, with_long_labels};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, short_label, unavailable, with_long_labels};
 
 pub static ABOUT: About = About {
     id: "messenger",
@@ -26,6 +26,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "/unlink",
     slash: "/",
+    files: true,
     // Meta's standard messaging window.
     window_hours: Some(24),
     batches: true,
@@ -107,11 +108,20 @@ impl Messenger {
                         callback_id: None,
                         message_ref: None,
                     },
-                    (None, Some(text)) => Kind::Text {
-                        name: String::new(),
-                        text: text.to_owned(),
-                    },
-                    (None, None) => Kind::Other,
+                    (None, text) => {
+                        let files = message["attachments"].as_array().into_iter().flatten();
+                        let files = files.filter_map(|a| {
+                            let t = a["type"].as_str()?;
+                            // A sticker is no picture to look at; a shared page is a link.
+                            if !matches!(t, "image" | "audio" | "video" | "file")
+                                || !a["payload"]["sticker_id"].is_null()
+                            {
+                                return None;
+                            }
+                            Some(Attached::new(a["payload"]["url"].as_str())?.spoken(t == "audio"))
+                        });
+                        Kind::said("", text.unwrap_or_default(), files.collect())
+                    }
                 };
                 (message["mid"].as_str(), kind)
             } else if let Some(data) = postback["payload"].as_str() {
@@ -277,6 +287,15 @@ impl ChatChannel for Messenger {
         Ok(HookReply::Updates(self.parse(&payload)))
     }
 
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move { crate::media::at_address(&file.id, self.api.policy(), "Messenger", max).await })
+    }
+
     fn check(&self) -> Fut<'_, Result<(), Error>> {
         Box::pin(async {
             let client = self.api.client().await?;
@@ -405,15 +424,22 @@ mod tests {
               "message": { "mid": "m_5", "is_echo": true, "text": "our own" } },
             { "sender": { "id": "2468" }, "recipient": { "id": "9999" }, "timestamp": 6,
               "message": { "mid": "m_6", "text": "another page" } },
-            { "sender": { "id": "2468" }, "recipient": { "id": "1055" }, "timestamp": 7, "read": { "watermark": 1 } }
+            { "sender": { "id": "2468" }, "recipient": { "id": "1055" }, "timestamp": 7, "read": { "watermark": 1 } },
+            { "sender": { "id": "2468" }, "recipient": { "id": "1055" }, "timestamp": 8,
+              "message": { "mid": "m_8", "text": "and this", "attachments": [
+                { "type": "audio", "payload": { "url": "https://cdn.fbsbx.com/v/a.mp4" } },
+                { "type": "image", "payload": { "url": "https://scontent.xx.fbcdn.net/s.png", "sticker_id": 3 } }] } }
         ] }] });
         let got = page().parse(&payload);
-        assert_eq!(got.len(), 4, "{got:?}");
+        assert_eq!(got.len(), 5, "{got:?}");
         assert!(matches!(&got[0].kind, Kind::Text { text, .. } if text == "link ABCD"));
         assert_eq!((got[0].from.as_str(), got[0].update_id.as_str()), ("2468", "m_1"));
         assert!(matches!(&got[1].kind, Kind::Button { data, .. } if data == "a:1:y"));
         assert!(matches!(&got[2].kind, Kind::Button { data, .. } if data == "c:1:4"));
         assert!(matches!(&got[3].kind, Kind::Other));
+        // A voice message; the sticker beside it is left alone.
+        assert!(matches!(&got[4].kind, Kind::Files { text, files, .. }
+            if text == "and this" && files.len() == 1 && files[0].voice));
         assert!(
             page()
                 .parse(&json!({ "object": "whatsapp_business_account" }))

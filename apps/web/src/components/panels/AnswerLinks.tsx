@@ -4,6 +4,7 @@ import { ActionIcon, Tooltip } from "@mantine/core";
 import { IconLinkOff } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useAnswerLinks, useStopAnswerLink, type AnswerLink } from "@/lib/api";
+import { useSure } from "@/lib/useSure";
 import { Card, useNotify } from "./ui";
 
 /** The links that show the person's answers to others, to stop them (ADR-0158). Nothing without one. */
@@ -30,6 +31,7 @@ export function AnswerLinkList({
   const tf = useTranslations("files.links");
   const format = useFormatter();
   const notify = useNotify();
+  const sure = useSure();
   const stop = useStopAnswerLink();
   const day = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
   return (
@@ -58,7 +60,11 @@ export function AnswerLinkList({
               color="gray"
               aria-label={titled ? `${tf("revoke")}: ${l.title}` : tf("revoke")}
               loading={stop.isPending && stop.variables === l.id}
-              onClick={() => stop.mutate(l.id, { onSuccess: () => notify.saved(), onError: notify.error })}
+              onClick={() =>
+                void sure("answerLink", {}, () =>
+                  stop.mutate(l.id, { onSuccess: () => notify.saved(), onError: notify.error }),
+                )
+              }
             >
               <IconLinkOff size={16} aria-hidden="true" />
             </ActionIcon>

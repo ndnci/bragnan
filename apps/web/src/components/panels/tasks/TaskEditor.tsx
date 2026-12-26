@@ -51,6 +51,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { useUi } from "@/lib/store";
+import { useSure } from "@/lib/useSure";
 import { confirmAction } from "../../Confirm";
 import { DateTimeField } from "../../DateField";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
@@ -565,6 +566,7 @@ function Subtasks({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) 
 function Dependencies({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) => void }) {
   const t = useTranslations("tasks");
   const add = useAddDependency();
+  const sure = useSure();
   const removeDep = useRemoveDependency();
   const notify = useNotify();
   const candidates = useTasks({ place: "all", status: "todo,in_progress", sort: "updated" });
@@ -607,7 +609,9 @@ function Dependencies({ detail: d, onOpen }: { detail: Detail; onOpen: (id: stri
                     color="gray"
                     aria-label={t("editor.removeDependency", { title: x.title })}
                     onClick={() =>
-                      removeDep.mutate({ id: d.id, depends_on: x.id }, { onError: notify.error })
+                      void sure("taskDependency", { title: x.title }, () =>
+                        removeDep.mutate({ id: d.id, depends_on: x.id }, { onError: notify.error }),
+                      )
                     }
                   >
                     <IconX size={14} />
@@ -640,6 +644,7 @@ function Dependencies({ detail: d, onOpen }: { detail: Detail; onOpen: (id: stri
 
 function Links({ detail: d }: { detail: Detail }) {
   const t = useTranslations("tasks");
+  const sure = useSure();
   const removeLink = useRemoveTaskLink();
   const notify = useNotify();
   const [adding, setAdding] = useState(false);
@@ -687,7 +692,11 @@ function Links({ detail: d }: { detail: Detail }) {
                     variant="subtle"
                     color="gray"
                     aria-label={t("editor.removeLink", { title: l.title })}
-                    onClick={() => removeLink.mutate({ id: d.id, link_id: l.id }, { onError: notify.error })}
+                    onClick={() =>
+                      void sure("taskLink", { title: l.title }, () =>
+                        removeLink.mutate({ id: d.id, link_id: l.id }, { onError: notify.error }),
+                      )
+                    }
                   >
                     <IconX size={14} />
                   </ActionIcon>
@@ -749,6 +758,7 @@ function AddLink({ task, onDone }: { task: string; onDone: () => void }) {
 function Reminders({ detail: d }: { detail: Detail }) {
   const t = useTranslations("tasks");
   const format = useFormatter();
+  const sure = useSure();
   const removeReminder = useRemoveReminder();
   const notify = useNotify();
   const tz = useTimeZone();
@@ -788,7 +798,9 @@ function Reminders({ detail: d }: { detail: Detail }) {
                   color="gray"
                   aria-label={t("editor.removeReminder")}
                   onClick={() =>
-                    removeReminder.mutate({ id: d.id, reminder_id: r.id }, { onError: notify.error })
+                    void sure("taskReminder", {}, () =>
+                      removeReminder.mutate({ id: d.id, reminder_id: r.id }, { onError: notify.error }),
+                    )
                   }
                 >
                   <IconX size={14} />

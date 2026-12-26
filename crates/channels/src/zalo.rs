@@ -14,7 +14,7 @@ use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::{Api, Inbound, Kind, Outgoing, hex, unavailable};
+use crate::{Api, Attached, Inbound, Kind, Outgoing, hex, unavailable};
 
 pub static ABOUT: About = About {
     id: "zalo",
@@ -26,6 +26,7 @@ pub static ABOUT: About = About {
     link: "link {code}",
     stop: "unlink",
     slash: "",
+    files: true,
     window_hours: None,
     // The free plan allows a few thousand messages a month.
     batches: true,
@@ -95,7 +96,20 @@ impl Zalo {
                     .collect(),
                 text: text.to_owned(),
             },
-            _ => Kind::Other,
+            _ => {
+                let of = |key: &str, voice: bool| {
+                    Attached::new(m[key].as_str()).map(|f| f.named(m["file_name"].as_str()).spoken(voice))
+                };
+                let file = of("photo_url", false)
+                    .or_else(|| of("voice_url", true))
+                    .or_else(|| of("file_url", false));
+                let caption = m["caption"].as_str().filter(|_| file.is_some());
+                Kind::said(
+                    m["from"]["display_name"].as_str().unwrap_or_default(),
+                    caption.unwrap_or_default(),
+                    file.into_iter().collect(),
+                )
+            }
         };
         Some(Inbound {
             update_id: id.to_owned(),
@@ -189,6 +203,15 @@ impl ChatChannel for Zalo {
         }
         let event: Value = serde_json::from_slice(hook.body).map_err(|_| Error::field("body", "invalid"))?;
         Ok(HookReply::Updates(Self::parse(&event).into_iter().collect()))
+    }
+
+    fn fetch<'a>(
+        &'a self,
+        _from: &'a str,
+        file: &'a Attached,
+        max: usize,
+    ) -> Fut<'a, Result<Vec<u8>, Error>> {
+        Box::pin(async move { crate::media::at_address(&file.id, self.api.policy(), "Zalo", max).await })
     }
 
     fn check(&self) -> Fut<'_, Result<(), Error>> {

@@ -1069,6 +1069,7 @@ test("answers: one is shared by a link that anyone opens, until it is stopped", 
   const links = page.getByRole("list", { name: "Links to my answers" });
   await expect(links).toContainText("opened 1 time");
   await links.getByRole("button", { name: /^Revoke this link/ }).click();
+  await confirmWith("Stop the link", "Stop this link?");
   await expect(links).toHaveCount(0);
   await visitor.reload();
   await expect(visitor.getByText("This link no longer works", { exact: false })).toBeVisible();
@@ -1224,6 +1225,7 @@ test("tools: similar actions ask on one card, answered one by one or at once, fo
   const grants = page.getByTestId("tool-grants");
   await expect(grants.getByRole("listitem")).toContainText(["Delete a task"]);
   await grants.getByRole("button", { name: "Take back: Delete a task" }).click();
+  await confirmWith("Take back", "Take back “Delete a task”?");
   await expect(grants).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -1626,8 +1628,8 @@ async function openAccount(item: "My Bragnan" | "Administration") {
 }
 
 /** Answers yes in Bragnan's confirmation window, with its button naming the action. */
-async function confirmWith(button: string) {
-  const asked = page.getByRole("dialog", { name: "Are you sure?" });
+async function confirmWith(button: string, title: string | RegExp = "Are you sure?") {
+  const asked = page.getByRole("dialog", { name: title });
   await asked.getByRole("button", { name: button, exact: true }).click();
   await expect(asked).toHaveCount(0);
 }
@@ -1732,11 +1734,21 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(dialog.getByText("The hotel is in Alfama, near the castle.")).toBeVisible();
 
   // A photo of text has none in its file: a model that sees pictures reads it, and the page says so.
-  const letter = await page.context().newPage();
-  await letter.setViewportSize({ width: 620, height: 400 });
-  await letter.setContent("<h1>Rent for May</h1><p>820 EUR, due on the fifth.</p>");
-  const photo = await letter.screenshot();
-  await letter.close();
+  // Drawn, not taken from a second tab: Chromium sometimes refuses to capture one.
+  const drawn = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    [canvas.width, canvas.height] = [620, 400];
+    const pen = canvas.getContext("2d")!;
+    pen.fillStyle = "white";
+    pen.fillRect(0, 0, canvas.width, canvas.height);
+    pen.fillStyle = "black";
+    pen.font = "32px serif";
+    pen.fillText("Rent for May", 24, 60);
+    pen.font = "18px serif";
+    pen.fillText("820 EUR, due on the fifth.", 24, 110);
+    return canvas.toDataURL("image/png").replace(/^.*,/, "");
+  });
+  const photo = Buffer.from(drawn, "base64");
   const add = dialog.locator('input[type="file"]');
   await add.setInputFiles({ name: "rent.png", mimeType: "image/png", buffer: photo });
   await expect(dialog.getByText("1 page read from its picture")).toBeVisible({ timeout: 30_000 });
@@ -2083,6 +2095,7 @@ test("topics: a request about something else leaves what is on screen, and goes 
   await expect(line).toContainText("Goes to “Repair the old bicycle”");
   await expect(line).toContainText("not to “Balcony herbs in summer”");
   await line.getByRole("button", { name: /^Forget this correction/ }).click();
+  await confirmWith("Forget", "Forget this correction?");
   await expect(line).toHaveCount(0);
   // Whether it learns is a choice, for all of it and for each thing.
   const switchAll = page.getByTestId("corrections-switch");
@@ -2755,6 +2768,7 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await page.screenshot({ path: "e2e/.results/files-details.png", fullPage: true });
   await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await dialog.getByRole("button", { name: "Revoke this link" }).click();
+  await confirmWith("Revoke", "Revoke this link?");
   await expect(dialog.getByRole("list", { name: "Share links" })).toContainText("Revoked");
   expect((await page.request.fetch(url ?? "")).status()).toBe(404);
 
@@ -3595,6 +3609,7 @@ test("devices: the desktop app is connected from the browser", async () => {
   ).toContainText("Not turned on");
   await page.getByRole("tab", { name: "Devices" }).click();
   await device.getByRole("button", { name: "Sign out" }).click();
+  await confirmWith("Sign out", "Sign out this device?");
   await expect(device).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -3791,6 +3806,7 @@ test("API tokens: a read-only token for a script, used from outside, then revoke
 
   await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await dialog.getByRole("button", { name: "Revoke API token Dashboard script" }).click();
+  await confirmWith("Revoke", "Revoke the token “Dashboard script”?");
   await expect(dialog.getByText("No API tokens.")).toBeVisible();
   expect((await outside.request.get("/api/v1/me", { headers: auth })).status()).toBe(401);
   await outside.close();
@@ -4003,6 +4019,7 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Remove passkey Laptop" }).click();
+  await confirmWith("Remove", "Remove the passkey “Laptop”?");
   await expect(page.getByRole("dialog").getByText("No passkeys yet.")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -4932,12 +4949,14 @@ test("local models: find one this server can run, download it, set it, use it, s
   const small = dialog.getByTestId("local-model-lfm2.5-230m");
   await expect(small.getByRole("img", { name: /^Runs well on this server/ })).toBeVisible();
   await small.getByRole("button", { name: "Download lfm2.5-230m" }).click();
+  await confirmWith("Download", "Download lfm2.5-230m?");
   await expect(small.getByRole("progressbar", { name: "Downloading lfm2.5-230m" })).toBeVisible();
 
   // A second one waits for its turn, then is stopped.
   await search.fill("sd-1.5-ggml");
   const draws = dialog.getByTestId("local-model-sd-1.5-ggml");
   await draws.getByRole("button", { name: "Download sd-1.5-ggml" }).click();
+  await confirmWith("Download", "Download sd-1.5-ggml?");
   await expect(draws.getByText("Waiting: models are downloaded one at a time.")).toBeVisible();
   await dialog
     .locator("label")
@@ -4949,6 +4968,7 @@ test("local models: find one this server can run, download it, set it, use it, s
   await expect(second.getByText(/^\d+%/)).toBeVisible({ timeout: 30_000 });
   await page.screenshot({ path: "e2e/.results/local-models-installed.png" });
   await second.getByRole("button", { name: "Cancel" }).click();
+  await confirmWith("Stop", "Stop installing sd-1.5-ggml?");
   await expect(second).toHaveCount(0);
   await expect(mine).toContainText("Default");
 
@@ -5470,6 +5490,7 @@ test("skills: import a SKILL.md, review where it comes from, approve, edit and e
     .click();
   await expect(steps).toHaveValue(original);
   await dialog.getByRole("button", { name: "Delete" }).click();
+  await confirmWith("Delete", "Delete “Plan the meals”?");
   await expect(dialog.getByRole("list", { name: "Skills you removed" })).toContainText("Plan the meals");
   await dialog.getByRole("button", { name: "Put back · Plan the meals" }).click();
   await expect(dialog.getByRole("list", { name: "Skills you removed" })).toHaveCount(0);
@@ -6218,11 +6239,11 @@ test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then
   // Disconnecting revokes the sign-in at OpenAI; the account is offered for the next time.
   const disconnect = plan.getByRole("button", { name: "Disconnect" });
   await disconnect.click();
-  await plan.getByRole("button", { name: "Click again to disconnect" }).click();
+  await confirmWith("Disconnect", /^Disconnect “/);
   await expect(plan).toHaveCount(0);
   await expect(subs.getByRole("button", { name: "Continue as ada@example.org" })).toBeVisible();
   await router.getByRole("button", { name: "Remove" }).click();
-  await router.getByRole("button", { name: "Click again to remove" }).click();
+  await confirmWith("Remove", /^Remove “/);
   await expect(router).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);

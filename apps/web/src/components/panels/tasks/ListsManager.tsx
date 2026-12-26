@@ -14,6 +14,7 @@ import {
   useUpdateTaskList,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { useSure } from "@/lib/useSure";
 import { InfoBadge, SubmitButton, WordBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Empty, useNotify } from "../ui";
@@ -65,7 +66,7 @@ function Lists() {
   const remove = useDeleteTaskList();
   const notify = useNotify();
   const [adding, setAdding] = useState(false);
-  const [confirm, setConfirm] = useState<string | null>(null);
+  const sure = useSure();
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
@@ -114,29 +115,21 @@ function Lists() {
                       {l.archived_at ? <IconArchiveOff size={16} /> : <IconArchive size={16} />}
                     </ActionIcon>
                   </Tooltip>
-                  {confirm === l.id ? (
-                    <Button
-                      size="compact-xs"
-                      color="red"
-                      loading={remove.isPending}
+                  <Tooltip label={t("lists.delete", { name: l.name })}>
+                    <ActionIcon
+                      variant="subtle"
+                      color="gray"
+                      aria-label={t("lists.delete", { name: l.name })}
+                      loading={remove.isPending && remove.variables === l.id}
                       onClick={() =>
-                        remove.mutate(l.id, { onError: notify.error, onSettled: () => setConfirm(null) })
+                        void sure("taskList", { name: l.name }, () =>
+                          remove.mutate(l.id, { onError: notify.error }),
+                        )
                       }
                     >
-                      {t("lists.confirmDelete")}
-                    </Button>
-                  ) : (
-                    <Tooltip label={t("lists.delete", { name: l.name })}>
-                      <ActionIcon
-                        variant="subtle"
-                        color="gray"
-                        aria-label={t("lists.delete", { name: l.name })}
-                        onClick={() => setConfirm(l.id)}
-                      >
-                        <IconTrash size={16} />
-                      </ActionIcon>
-                    </Tooltip>
-                  )}
+                      <IconTrash size={16} />
+                    </ActionIcon>
+                  </Tooltip>
                 </>
               )}
             </li>
@@ -153,6 +146,7 @@ function Lists() {
 function Labels() {
   const t = useTranslations("tasks");
   const labels = useTaskLabels();
+  const sure = useSure();
   const remove = useDeleteTaskLabel();
   const notify = useNotify();
   const [adding, setAdding] = useState(false);
@@ -184,7 +178,11 @@ function Labels() {
                       variant="transparent"
                       color="gray"
                       aria-label={t("labels.delete", { name: l.name })}
-                      onClick={() => remove.mutate(l.id, { onError: notify.error })}
+                      onClick={() =>
+                        void sure("taskLabel", { name: l.name }, () =>
+                          remove.mutate(l.id, { onError: notify.error }),
+                        )
+                      }
                     >
                       <IconX size={10} />
                     </ActionIcon>
