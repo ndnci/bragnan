@@ -15631,12 +15631,6 @@ export interface components {
             /** Format: int64 */
             updated: number;
         };
-        McpProposal: {
-            /** @description The request had read a page, a message or a file from outside before it proposed this server. */
-            outside: boolean;
-            /** @description What the assistant says it is for. */
-            reason: string;
-        };
         /** @description Something that can happen at a server. */
         McpEvent: {
             description: string;
@@ -15655,6 +15649,12 @@ export interface components {
             events: components["schemas"]["McpEvent"][];
             /** @description Whether the service says what happens in it. A program never does: it only runs while it is used. */
             tells: boolean;
+        };
+        McpProposal: {
+            /** @description The request had read a page, a message or a file from outside before it proposed this server. */
+            outside: boolean;
+            /** @description What the assistant says it is for. */
+            reason: string;
         };
         McpScreen: {
             /** @description What the tool was given. */
